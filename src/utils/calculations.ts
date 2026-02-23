@@ -28,7 +28,7 @@ export function calculateBRT_dL(z: number, H0: number, C: number, alpha: number,
 }
 
 export function calculatePhiHybrid(z: number, Phi: number, Ce: number, alpha: number, beta: number): number {
-  const deltaS = Math.tanh(alpha * z + beta);
+  const deltaS = calculateDeltaS(z, alpha, beta);
   return (Phi * Ce) / (1 + deltaS);
 }
 
