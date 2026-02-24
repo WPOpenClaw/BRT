@@ -1,3 +1,7 @@
+@@ -1,11 +1,3 @@
+- A **full API schema document**  
+- A **data‑fetching architecture** for the BRT app  
+- A **validation pipeline** ensuring *no hallucinated or fabricated data* ever enters the system  
 ---
 
 # **API_AND_DATA_ARCHITECTURE.md**  
