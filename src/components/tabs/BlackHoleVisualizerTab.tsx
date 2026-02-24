@@ -158,7 +158,7 @@ export default function BlackHoleVisualizerTab() {
             </div>
 
             <div className="bg-slate-800/50 rounded-lg p-3 border border-slate-700">
-              <p className="text-[10px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 <strong>Legend:</strong><br />
                 Dark outer sphere = Event Horizon<br />
                 Wireframe = Transition Zone<br />

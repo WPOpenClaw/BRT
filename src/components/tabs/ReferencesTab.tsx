@@ -83,7 +83,7 @@ export default function ReferencesTab() {
                       <div className="flex items-center gap-2">
                         <h4 className="font-semibold text-slate-200">{source.name}</h4>
                         <span
-                          className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] font-medium ${typeColors[source.dataType]}`}
+                          className={`inline-flex items-center px-1.5 py-0.5 rounded border text-xs font-medium ${typeColors[source.dataType]}`}
                         >
                           {source.dataType}
                         </span>

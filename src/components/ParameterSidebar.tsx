@@ -24,7 +24,7 @@ function ParamSlider({ def, value, onChange }: { def: ParamDef; value: number; o
         onValueChange={([v]) => onChange(v)}
       />
       {def.description && (
-        <p className="text-[10px] text-slate-500">{def.description}</p>
+        <p className="text-xs text-slate-500">{def.description}</p>
       )}
     </div>
   );

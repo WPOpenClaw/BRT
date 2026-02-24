@@ -92,19 +92,19 @@ export default function JWSTTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={correctionCurve} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+              <ComposedChart data={correctionCurve} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 11 }} domain={[0.9, 1]} label={{ value: 'Correction Factor', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
-                <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '\u0394S(z)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0.9, 1]} label={{ value: 'Correction Factor', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: '\u0394S(z)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Line yAxisId="left" type="monotone" dataKey="correctionFactor" name="Mass Correction (1-\u0394S)" stroke="#818cf8" strokeWidth={3} dot={false} />
                 <Line yAxisId="right" type="monotone" dataKey="deltaS" name={'\u0394S(z)'} stroke="#34d399" strokeWidth={2} strokeDasharray="5 5" dot={false} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-[10px] text-slate-500 mt-2">M_true = M_inferred &times; (1 &minus; &Delta;S) &nbsp;|&nbsp; Higher z &rarr; larger correction</p>
+          <p className="text-xs text-slate-500 mt-2">M_true = M_inferred &times; (1 &minus; &Delta;S) &nbsp;|&nbsp; Higher z &rarr; larger correction</p>
         </CardContent>
       </Card>
 
@@ -120,12 +120,12 @@ export default function JWSTTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={galaxyData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+              <ComposedChart data={galaxyData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'log\u2081\u2080(M/M\u2609)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} domain={[7.5, 10]} />
+                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'log\u2081\u2080(M/M\u2609)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} domain={[7.5, 10]} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Scatter dataKey="logM_inferred" name="Standard Inferred Mass" fill="#f87171" shape="circle" />
                 <Scatter dataKey="logM_brt" name="BRT Corrected Mass" fill="#818cf8" shape="diamond" />
               </ComposedChart>
@@ -183,7 +183,7 @@ export default function JWSTTab() {
             <TableBody>
               {galaxyData.map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
-                  <TableCell className="font-medium text-slate-200 text-xs">{row.id}</TableCell>
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.id}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.z.toFixed(2)}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.deltaS}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.logM_inferred.toFixed(1)}</TableCell>

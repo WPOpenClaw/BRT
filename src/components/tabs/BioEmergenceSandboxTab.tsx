@@ -79,13 +79,13 @@ export default function BioEmergenceSandboxTab() {
             <div className="flex bg-slate-800 rounded-md border border-slate-700 p-1">
               <button
                 onClick={() => setBioSimType('luca')}
-                className={`text-xs px-3 py-1.5 rounded transition-colors ${bioSimType === 'luca' ? 'bg-emerald-900/50 text-emerald-300 font-medium' : 'text-slate-400'}`}
+                className={`text-sm px-3 py-1.5 rounded transition-colors ${bioSimType === 'luca' ? 'bg-emerald-900/50 text-emerald-300 font-medium' : 'text-slate-400'}`}
               >
                 LUCA (~400 Myr)
               </button>
               <button
                 onClick={() => setBioSimType('cambrian')}
-                className={`text-xs px-3 py-1.5 rounded transition-colors ${bioSimType === 'cambrian' ? 'bg-emerald-900/50 text-emerald-300 font-medium' : 'text-slate-400'}`}
+                className={`text-sm px-3 py-1.5 rounded transition-colors ${bioSimType === 'cambrian' ? 'bg-emerald-900/50 text-emerald-300 font-medium' : 'text-slate-400'}`}
               >
                 Cambrian (~50 Myr)
               </button>
@@ -97,38 +97,38 @@ export default function BioEmergenceSandboxTab() {
             {emergenceTime !== null ? (
               <div className="flex items-center gap-2 p-3 bg-slate-800 rounded-lg">
                 <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xs font-medium text-emerald-300">Emergence at {emergenceTime.toFixed(1)} Myr</span>
+                <span className="text-sm font-medium text-emerald-300">Emergence at {emergenceTime.toFixed(1)} Myr</span>
               </div>
             ) : (
               <div className="flex items-center gap-2 p-3 bg-slate-800 rounded-lg">
                 <div className="w-2 h-2 rounded-full bg-rose-400" />
-                <span className="text-xs font-medium text-rose-300">No Emergence (C_e &lt; 0.8)</span>
+                <span className="text-sm font-medium text-rose-300">No Emergence (C_e &lt; 0.8)</span>
               </div>
             )}
           </div>
 
           <div className="space-y-4">
             <div className="h-64">
-              <h4 className="text-xs font-medium text-slate-400 mb-2">Coherence Evolution (C_e)</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-2">Coherence Evolution (C_e)</h4>
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Time (Myr)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Time (Myr)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                   <Line type="monotone" dataKey="Ce" name="Integrated Coherence (C_e)" stroke="#34d399" strokeWidth={3} dot={false} />
-                  <ReferenceLine y={0.8} stroke="#f87171" strokeDasharray="5 5" label={{ value: 'Threshold (0.8)', fill: '#f87171', fontSize: 10, position: 'right' }} />
+                  <ReferenceLine y={0.8} stroke="#f87171" strokeDasharray="5 5" label={{ value: 'Threshold (0.8)', fill: '#f87171', fontSize: 13, position: 'right' }} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
             <div className="h-48">
-              <h4 className="text-xs font-medium text-slate-400 mb-2">Bounded Drift &Delta;S</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-2">Bounded Drift &Delta;S</h4>
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={simData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                <LineChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 13 }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                   <Line type="monotone" dataKey="deltaS" name={'\u0394S'} stroke="#818cf8" strokeWidth={2} dot={false} />
                 </LineChart>

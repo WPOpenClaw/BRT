@@ -14,8 +14,8 @@ interface ParamSliderProps {
 export function ParamSlider({ label, value, min, max, step, description, format, onChange }: ParamSliderProps) {
   const fmt = format || ((v: number) => v.toString());
   return (
-    <div className="space-y-1.5">
-      <div className="flex justify-between text-xs">
+    <div className="space-y-2">
+      <div className="flex justify-between text-sm">
         <span className="text-slate-400">{label}</span>
         <span className="font-mono text-slate-300">{fmt(value)}</span>
       </div>
@@ -27,7 +27,7 @@ export function ParamSlider({ label, value, min, max, step, description, format,
         onValueChange={([v]) => onChange(v)}
       />
       {description && (
-        <p className="text-[10px] text-slate-500">{description}</p>
+        <p className="text-xs text-slate-500">{description}</p>
       )}
     </div>
   );
