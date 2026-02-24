@@ -10,9 +10,9 @@ Contributions of all kinds are welcome — from code improvements to documentati
 
 BRT is built on three principles:
 
-1. **Minimalism** — The framework uses only three primitives (R, C, ΔS) and avoids unnecessary complexity.
-2. **Reproducibility** — All results must be backed by open data and open-source code.
-3. **Scientific Integrity** — Claims must be testable, falsifiable, and grounded in transparent methodology.
+1. Minimalism — The framework uses only three primitives (R, C, ΔS) and avoids unnecessary complexity.
+2. Reproducibility — All results must be backed by open data and open-source code.
+3. Scientific Integrity — Claims must be testable, falsifiable, and grounded in transparent methodology.
 
 Contributions should follow these principles.
 
@@ -21,111 +21,108 @@ Contributions should follow these principles.
 ## 🛠 How to Contribute
 
 ### 1. Fork the repository
-Click **Fork** in the top-right corner of the GitHub page.
+Click "Fork" in the top-right corner of the GitHub page.
 
 ### 2. Create a feature branch
-```bash
-git checkout -b feature/my-improvement
+
+    git checkout -b feature/my-improvement
 
 ### 3. Make your changes
+
 Please ensure:
 
-Code is clean and typed (TypeScript)
-
-Functions are documented
-
-UI components follow the existing structure
-
-Mathematical expressions match the LaTeX manuscript
+- Code is clean and typed (TypeScript)
+- Functions are documented
+- UI components follow the existing structure
+- Mathematical expressions match the LaTeX manuscript
 
 ### 4. Run the development server
-bash
-npm install
-npm run dev
+
+    npm install
+    npm run dev
 
 ### 5. Submit a Pull Request
+
 Include:
 
-A clear description of the change
+- A clear description of the change
+- Any relevant equations, plots, or reasoning
+- Links to datasets if applicable
 
-Any relevant equations, plots, or reasoning
+---
 
-Links to datasets if applicable
+## 📁 Repository Structure
 
-📁 Repository Structure
+    /app                – React frontend (14 tabs, 6 groups)
+    /src                – Core logic, parameter context, simulations
+    /paper              – LaTeX manuscript (bounded_resonance_theory.tex)
+    /data               – Public datasets used in tests
+    /figures            – TikZ/pgfplots figures
+    /references         – Bibliography and notes
 
-/app                – React frontend (14 tabs, 6 groups)
-/src                – Core logic, parameter context, simulations
-/paper              – LaTeX manuscript (bounded_resonance_theory.tex)
-/data               – Public datasets used in tests
-/figures            – TikZ/pgfplots figures
-/references         – Bibliography and notes
 Please place new files in the appropriate directory.
 
-🧪 Testing & Reproducibility
+---
+
+## 🧪 Testing & Reproducibility
+
 Before submitting a PR:
 
-Ensure the dev server builds with zero TypeScript errors
+- Ensure the dev server builds with zero TypeScript errors
+- Verify numerical outputs against the LaTeX equations
+- Confirm ΔS(z), C_e, Φ_hybrid, and metric expressions match the manuscript
+- Run any simulations you modify (Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim)
 
-Verify numerical outputs against the LaTeX equations
+---
 
-Confirm ΔS(z), C_e, Φ_hybrid, and metric expressions match the manuscript
+## 📐 Style Guidelines
 
-Run any simulations you modify (Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim)
+### Code
+- TypeScript preferred
+- Use functional components in React
+- Keep parameter definitions in ParameterContext
+- Avoid magic numbers — document constants
 
-📐 Style Guidelines
+### LaTeX
+- Use standard packages only (arXiv-safe)
+- Keep figures in TikZ/pgfplots
+- Ensure equations match the calculation engine
 
-TypeScript preferred
+### Documentation
+- Write clearly and concisely
+- Use KaTeX/MathJax syntax in Markdown when needed
 
-Use functional components in React
+---
 
-Keep parameter definitions in ParameterContext
+## 🧬 Scientific Contributions
 
-Avoid magic numbers — document constants
-
-LaTeX
-Use standard packages only (arXiv‑safe)
-
-Keep figures in TikZ/pgfplots
-
-Ensure equations match the calculation engine
-
-Documentation
-Write clearly and concisely
-
-Use KaTeX/MathJax syntax in Markdown when needed
-
-🧬 Scientific Contributions
 If you are contributing:
 
-new derivations
-
-new empirical tests
-
-new predictions
-
-new simulations
+- new derivations
+- new empirical tests
+- new predictions
+- new simulations
 
 Please include:
 
-a short explanation of the method
+- a short explanation of the method
+- references to public datasets
+- reproducible code
+- a comparison to existing BRT results
 
-references to public datasets
+---
 
-reproducible code
+## 🤝 Code of Conduct
 
-a comparison to existing BRT results
-
-🤝 Code of Conduct
-Be respectful, constructive, and collaborative.
+Be respectful, constructive, and collaborative.  
 This project welcomes contributors from all backgrounds and disciplines.
 
-📫 Contact
+---
+
+## 📫 Contact
+
 For major contributions or theoretical discussions, please contact:
 
-Stu Art  
-ORCID: 0009‑0004‑8489‑0449
+**Stu Art**  
+ORCID: 0009‑0004‑8489‑0449  
 Email: revdrstu@outlook.com
-
-Thank you for helping improve BRT.
-Your contributions push the theory — and the science — forward.
