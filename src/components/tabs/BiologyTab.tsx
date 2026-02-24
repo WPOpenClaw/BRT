@@ -1,0 +1,105 @@
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Badge } from '../ui/badge';
+import { Button } from '../ui/button';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
+import {
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceLine,
+} from 'recharts';
+import { dnaData, explanationTexts } from '../../data/datasets';
+
+export default function BiologyTab() {
+  const [showThreshold, setShowThreshold] = useState(true);
+
+  const loadExample = () => {
+    setShowThreshold(true);
+  };
+
+  const chartData = dnaData.map((d) => ({
+    ...d,
+    threshold: 0.8,
+  }));
+
+  return (
+    <div className="space-y-6">
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-xl">Biology</CardTitle>
+            <Badge variant="secondary">Emergence</Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.biology}</p>
+        </CardContent>
+      </Card>
+
+      {/* DNA Evolution Chart */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-base">DNA Evolution &amp; Emergence Thresholds</CardTitle>
+            <Button variant="outline" size="sm" onClick={loadExample}>Load Example</Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={chartData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="gen" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Generations', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Coherence (C_e)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Drift (\u0394S)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Line yAxisId="left" type="monotone" dataKey="Ce" name="Coherence (C_e)" stroke="#fbbf24" strokeWidth={3} dot={{ r: 5, fill: '#fbbf24' }} />
+                <Line yAxisId="right" type="monotone" dataKey="deltaS" name="Bounded Drift (\u0394S)" stroke="#34d399" strokeWidth={2} dot={{ r: 4 }} />
+                {showThreshold && (
+                  <ReferenceLine yAxisId="left" y={0.8} stroke="#f87171" strokeDasharray="5 5" label={{ value: 'Threshold (0.8)', fill: '#f87171', fontSize: 10, position: 'right' }} />
+                )}
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Emergence explanation */}
+          <div className="mt-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
+            <p className="text-sm text-slate-300">
+              <strong className="text-amber-400">Threshold Crossing:</strong> At generation ~2850, integrated coherence C_e crosses 0.8.
+              This marks the onset of stable self-replication. Before this threshold, drift dominates and no stable
+              structures persist. After crossing, bounded mutations enable faithful DNA copying &mdash; modeling LUCA emergence.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* DNA Data Table */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <CardTitle className="text-base">DNA &amp; LUCA Evolution Data</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow className="border-slate-700 hover:bg-slate-800/50">
+                <TableHead className="text-slate-400">Generations</TableHead>
+                <TableHead className="text-slate-400">&Delta;S</TableHead>
+                <TableHead className="text-slate-400">C_e</TableHead>
+                <TableHead className="text-slate-400">Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {dnaData.map((row, i) => (
+                <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
+                  <TableCell className="font-medium text-slate-200">{row.gen}</TableCell>
+                  <TableCell className="font-mono text-slate-300">{row.deltaS.toFixed(4)}</TableCell>
+                  <TableCell className="font-mono text-slate-300">{row.Ce.toFixed(3)}</TableCell>
+                  <TableCell className={`text-xs ${row.Ce >= 0.8 ? 'text-emerald-400' : 'text-slate-400'}`}>{row.status}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
