@@ -10,9 +10,11 @@ import { calculateDeltaS, calculateLambdaCDM_dL, calculateBRT_dL, calculatePhiHy
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 export default function CosmologyTab() {
-  const { params } = useParameters();
+  const { params, setParam, loadExample } = useParameters();
   const alpha = params.alpha;
   const beta = params.beta;
   const H0 = params.H0;
@@ -54,6 +56,16 @@ export default function CosmologyTab() {
           <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.cosmology}</p>
         </CardContent>
       </Card>
+
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => loadExample('cosmology')}>
+        <ParamSlider label="α (drift scale)" value={alpha} min={0.001} max={0.2} step={0.001} format={(v) => v.toFixed(3)} onChange={(v) => setParam('alpha', v)} description="Drift scale factor" />
+        <ParamSlider label="β (saturation)" value={beta} min={0.01} max={2} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('beta', v)} description="Drift saturation rate" />
+        <ParamSlider label="H₀ (km/s/Mpc)" value={H0} min={50} max={100} step={0.5} onChange={(v) => setParam('H0', v)} description="Hubble constant" />
+        <ParamSlider label="Ω_m" value={omegaM} min={0} max={1} step={0.01} onChange={(v) => setParam('omegaM', v)} description="Matter density" />
+        <ParamSlider label="Ω_Λ" value={omegaL} min={0} max={1} step={0.01} onChange={(v) => setParam('omegaL', v)} description="Dark energy density" />
+        <ParamSlider label="Φ (potential)" value={Phi} min={0.01} max={1} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('Phi', v)} description="Hybrid potential amplitude" />
+      </GuidedDemo>
 
       {/* Luminosity Distance Chart */}
       <Card className="bg-slate-900 border-slate-700">

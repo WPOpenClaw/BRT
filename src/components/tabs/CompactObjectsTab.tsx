@@ -9,9 +9,11 @@ import { compactObjectData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 export default function CompactObjectsTab() {
-  const { params } = useParameters();
+  const { params, setParam, loadExample } = useParameters();
   const deltaSCore = params.deltaSCore;
   const pressureFactor = params.pressureFactor;
 
@@ -38,6 +40,12 @@ export default function CompactObjectsTab() {
           <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.compactObjects}</p>
         </CardContent>
       </Card>
+
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => loadExample('compact')}>
+        <ParamSlider label="Core ΔS" value={deltaSCore} min={0.0001} max={0.01} step={0.0001} format={(v) => v.toFixed(4)} onChange={(v) => setParam('deltaSCore', v)} description="ΔS → 0 in neutron star core" />
+        <ParamSlider label="BRT Pressure Factor" value={pressureFactor} min={0.1} max={3.0} step={0.1} format={(v) => v.toFixed(2)} onChange={(v) => setParam('pressureFactor', v)} description="Effective pressure enhancement" />
+      </GuidedDemo>
 
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>

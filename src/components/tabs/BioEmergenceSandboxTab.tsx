@@ -6,9 +6,11 @@ import {
 } from 'recharts';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 export default function BioEmergenceSandboxTab() {
-  const { params } = useParameters();
+  const { params, setParam, loadExample } = useParameters();
   const energyGradient = params.energyGradient;
   const mutationRate = params.mutationRate;
   const [bioSimType, setBioSimType] = useState<'luca' | 'cambrian'>('luca');
@@ -57,11 +59,17 @@ export default function BioEmergenceSandboxTab() {
         <CardContent>
           <p className="text-sm text-slate-300 leading-relaxed">
             Simulate the emergence of complex biological structures like LUCA (Last Universal Common Ancestor)
-            or the Cambrian explosion. Adjust energy gradient and mutation drift rate in the sidebar to see how
+            or the Cambrian explosion. Adjust energy gradient and mutation drift rate to see how
             they affect the time required for integrated coherence (C_e) to cross the resilience threshold (0.8).
           </p>
         </CardContent>
       </Card>
+
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => loadExample('biosandbox')}>
+        <ParamSlider label="Energy Gradient" value={energyGradient} min={0.1} max={5.0} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => setParam('energyGradient', v)} description="External energy input" />
+        <ParamSlider label="Mutation Rate" value={mutationRate} min={0.001} max={0.1} step={0.001} format={(v) => v.toFixed(3)} onChange={(v) => setParam('mutationRate', v)} description="Mutation-driven drift" />
+      </GuidedDemo>
 
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>

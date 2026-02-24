@@ -9,9 +9,11 @@ import { clusterData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 export default function ClustersTab() {
-  const { params } = useParameters();
+  const { params, setParam, loadExample } = useParameters();
   const gasDisruption = params.gasDisruption;
   const galaxyRetention = params.galaxyRetention;
 
@@ -46,6 +48,12 @@ export default function ClustersTab() {
           <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.clusters}</p>
         </CardContent>
       </Card>
+
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => loadExample('clusters')}>
+        <ParamSlider label="Gas ΔS (shocked)" value={gasDisruption} min={0.1} max={0.95} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('gasDisruption', v)} description="Gas disruption drift" />
+        <ParamSlider label="Galaxy ΔS (retained)" value={galaxyRetention} min={0.01} max={0.5} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('galaxyRetention', v)} description="Galaxy retention drift" />
+      </GuidedDemo>
 
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>

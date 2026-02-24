@@ -10,9 +10,11 @@ import { calculateCoherenceSectorMass, calculateTrust } from '../../utils/calcul
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 export default function CollapseTab() {
-  const { params } = useParameters();
+  const { params, setParam, loadExample } = useParameters();
   const maxDensity = params.maxDensity;
   const boundingFactor = params.boundingFactor;
   const alpha = params.alpha;
@@ -82,6 +84,12 @@ export default function CollapseTab() {
           <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.collapse}</p>
         </CardContent>
       </Card>
+
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => loadExample('collapse')}>
+        <ParamSlider label="Max Density (ρ/ρ_P)" value={maxDensity} min={0.1} max={2.0} step={0.05} format={(v) => v.toFixed(2)} onChange={(v) => setParam('maxDensity', v)} description="Peak collapse density" />
+        <ParamSlider label="ΔS Saturation" value={boundingFactor} min={0.9} max={0.999} step={0.001} format={(v) => v.toFixed(3)} onChange={(v) => setParam('boundingFactor', v)} description="ΔS < 1 always (bounded)" />
+      </GuidedDemo>
 
       {/* Collapse Simulation */}
       <Card className="bg-slate-900 border-slate-700">

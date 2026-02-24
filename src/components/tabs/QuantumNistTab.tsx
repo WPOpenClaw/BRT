@@ -9,9 +9,11 @@ import { atomicData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 export default function QuantumNistTab() {
-  const { params } = useParameters();
+  const { params, setParam, loadExample } = useParameters();
   const deltaS = Math.pow(10, params.quantumDeltaS);
 
   const chartData = useMemo(() => {
@@ -40,6 +42,11 @@ export default function QuantumNistTab() {
           <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.quantumNist}</p>
         </CardContent>
       </Card>
+
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => loadExample('quantum')}>
+        <ParamSlider label="log₁₀(ΔS)" value={params.quantumDeltaS} min={-10} max={-1} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => setParam('quantumDeltaS', v)} description="Quantum-scale drift (logarithmic)" />
+      </GuidedDemo>
 
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>

@@ -59,6 +59,21 @@ export default function StatsExportsTab() {
         </CardContent>
       </Card>
 
+      {/* What this analysis shows */}
+      <Card className="bg-indigo-950/50 border-indigo-800/50">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-base text-indigo-300">What this analysis shows</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            This analysis compares BRT and &Lambda;CDM luminosity distance predictions across high-redshift
+            data (z&nbsp;=&nbsp;8.1&ndash;16.0). Both models show strong linear trends in this regime. BRT&rsquo;s bounded
+            drift &Delta;S produces systematically larger d_L values, which reduces inferred galaxy masses
+            at high z and addresses the JWST &ldquo;impossibly early galaxies&rdquo; tension.
+          </p>
+        </CardContent>
+      </Card>
+
       {/* Regression Comparison */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card className="bg-slate-900 border-slate-700">
