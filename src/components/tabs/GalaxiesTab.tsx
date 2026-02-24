@@ -1,22 +1,19 @@
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
-import { Button } from '../ui/button';
-import { Slider } from '../ui/slider';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, Scatter, BarChart, Bar,
 } from 'recharts';
 import { sparcData, sparcRotationCurve, mondComparisonData, explanationTexts } from '../../data/datasets';
+import { DataSourceBadge } from '../ui/data-source-badge';
+import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { useParameters } from '../../contexts/ParameterContext';
 
 export default function GalaxiesTab() {
-  const [deltaS, setDeltaS] = useState(0.15);
-  const [couplingK, setCouplingK] = useState(0.65);
-
-  const loadExample = () => {
-    setDeltaS(0.15);
-    setCouplingK(0.65);
-  };
+  const { params } = useParameters();
+  const deltaS = params.galDeltaS;
+  const couplingK = params.couplingK;
 
   const curveData = useMemo(() => {
     return sparcRotationCurve.map((d) => {
@@ -28,6 +25,25 @@ export default function GalaxiesTab() {
     });
   }, [deltaS, couplingK]);
 
+  // RAR data: g_bar vs g_obs log-log
+  const rarData = useMemo(() => {
+    const G = 4.3e-3; // G in (km/s)^2 * pc / M_sun
+    return sparcData.map((d) => {
+      const r_kpc = 10; // characteristic radius
+      const r_pc = r_kpc * 1000;
+      const M_sun = d.m_bar * 1e9;
+      const g_bar = G * M_sun / (r_pc * r_pc);
+      const g_obs = (d.v_obs * d.v_obs) / (r_kpc * 3.086e16 / 1e3);
+      const g_brt = g_bar * (1 + couplingK * Math.exp(-deltaS));
+      return {
+        galaxy: d.galaxy,
+        log_g_bar: parseFloat(Math.log10(Math.max(g_bar, 1e-15)).toFixed(3)),
+        log_g_obs: parseFloat(Math.log10(Math.max(g_obs, 1e-15)).toFixed(3)),
+        log_g_brt: parseFloat(Math.log10(Math.max(g_brt, 1e-15)).toFixed(3)),
+      };
+    });
+  }, [deltaS, couplingK]);
+
   return (
     <div className="space-y-6">
       <Card className="bg-slate-900 border-slate-700">
@@ -35,6 +51,7 @@ export default function GalaxiesTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Galaxies</CardTitle>
             <Badge variant="secondary">Rotation Curves</Badge>
+            <DataSourceBadge sourceId="sparc" />
           </div>
         </CardHeader>
         <CardContent>
@@ -42,51 +59,63 @@ export default function GalaxiesTab() {
         </CardContent>
       </Card>
 
-      {/* Guided Demo */}
+      {/* Rotation Curve */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-base">Guided Demo</CardTitle>
-            <Button variant="outline" size="sm" onClick={loadExample}>Load Example</Button>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Rotation Curve (UGC 2885)</CardTitle>
+            <ChartTypeBadge type="observational" />
+            <DataSourceBadge sourceId="sparc" />
           </div>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs">
-                  <span className="text-slate-400">Galactic &Delta;S</span>
-                  <span className="font-mono text-slate-300">{deltaS.toFixed(3)}</span>
-                </div>
-                <Slider min={0.01} max={0.5} step={0.01} value={[deltaS]} onValueChange={([v]) => setDeltaS(v)} />
-                <p className="text-[10px] text-slate-500">Low drift in galactic disk</p>
-              </div>
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs">
-                  <span className="text-slate-400">Coupling k (R&middot;C)</span>
-                  <span className="font-mono text-slate-300">{couplingK.toFixed(2)}</span>
-                </div>
-                <Slider min={0.1} max={2.0} step={0.05} value={[couplingK]} onValueChange={([v]) => setCouplingK(v)} />
-                <p className="text-[10px] text-slate-500">Coherence coupling constant</p>
-              </div>
-              <p className="text-[10px] text-slate-500 mt-4">V_brt = V_bar &middot; (1 + k &middot; exp(-&Delta;S))</p>
-            </div>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={curveData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="radius" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Radius (kpc)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Velocity (km/s)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Scatter dataKey="v_obs" name="Observed (SPARC)" fill="#e2e8f0" shape="circle" />
+                <Line type="monotone" dataKey="v_bar" name="Newtonian (Baryons)" stroke="#f87171" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+                <Line type="monotone" dataKey="v_brt_demo" name="BRT Model" stroke="#818cf8" strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="v_cdm" name={'\u039bCDM Halo'} stroke="#34d399" strokeWidth={2} strokeDasharray="3 3" dot={false} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+          <p className="text-[10px] text-slate-500 mt-2">V_brt = V_bar &middot; (1 + k &middot; exp(-&Delta;S))</p>
+        </CardContent>
+      </Card>
 
-            <div className="md:col-span-2 h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={curveData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="radius" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Radius (kpc)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Velocity (km/s)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
-                  <Scatter dataKey="v_obs" name="Observed" fill="#e2e8f0" shape="circle" />
-                  <Line type="monotone" dataKey="v_bar" name="Newtonian (Baryons)" stroke="#f87171" strokeWidth={2} strokeDasharray="5 5" dot={false} />
-                  <Line type="monotone" dataKey="v_brt_demo" name="BRT (No DM)" stroke="#818cf8" strokeWidth={3} dot={false} />
-                  <Line type="monotone" dataKey="v_cdm" name="CDM Halo" stroke="#34d399" strokeWidth={2} strokeDasharray="3 3" dot={false} />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </div>
+      {/* RAR Plot */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Radial Acceleration Relation (RAR)</CardTitle>
+            <ChartTypeBadge type="derived" />
+            <DataSourceBadge sourceId="sparc" />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={rarData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="log_g_bar" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'log\u2081\u2080(g_bar)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'log\u2081\u2080(g_obs)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Scatter dataKey="log_g_obs" name="Observed (SPARC)" fill="#e2e8f0" shape="circle" />
+                <Line type="monotone" dataKey="log_g_brt" name="BRT Model" stroke="#818cf8" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="log_g_bar" name="1:1 (No DM)" stroke="#f87171" strokeWidth={1} strokeDasharray="5 5" dot={false} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="mt-3 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
+            <p className="text-xs text-slate-400">
+              <strong className="text-indigo-400">RAR:</strong> The Radial Acceleration Relation shows observed gravitational acceleration vs baryonic prediction. Points above the 1:1 line indicate "missing mass." BRT explains the offset through coherence coupling without dark matter.
+            </p>
           </div>
         </CardContent>
       </Card>
@@ -143,7 +172,7 @@ export default function GalaxiesTab() {
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
                 <Bar dataKey="brt_chi2" name="BRT" fill="#818cf8" />
                 <Bar dataKey="mond_chi2" name="MOND" fill="#f87171" />
-                <Bar dataKey="cdm_chi2" name="\u039bCDM" fill="#34d399" />
+                <Bar dataKey="cdm_chi2" name={'\u039bCDM'} fill="#34d399" />
               </BarChart>
             </ResponsiveContainer>
           </div>

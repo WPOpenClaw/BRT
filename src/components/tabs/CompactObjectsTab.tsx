@@ -1,22 +1,19 @@
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
-import { Button } from '../ui/button';
-import { Slider } from '../ui/slider';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
 } from 'recharts';
 import { compactObjectData, explanationTexts } from '../../data/datasets';
+import { DataSourceBadge } from '../ui/data-source-badge';
+import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { useParameters } from '../../contexts/ParameterContext';
 
 export default function CompactObjectsTab() {
-  const [deltaSCore, setDeltaSCore] = useState(0.001);
-  const [pressureFactor, setPressureFactor] = useState(1.0);
-
-  const loadExample = () => {
-    setDeltaSCore(0.001);
-    setPressureFactor(1.0);
-  };
+  const { params } = useParameters();
+  const deltaSCore = params.deltaSCore;
+  const pressureFactor = params.pressureFactor;
 
   const chartData = useMemo(() => {
     return compactObjectData.map((d) => ({
@@ -34,6 +31,7 @@ export default function CompactObjectsTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Compact Objects</CardTitle>
             <Badge variant="secondary">Neutron Stars</Badge>
+            <DataSourceBadge sourceId="nicer" />
           </div>
         </CardHeader>
         <CardContent>
@@ -41,61 +39,33 @@ export default function CompactObjectsTab() {
         </CardContent>
       </Card>
 
-      {/* Guided Demo */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-base">Guided Demo</CardTitle>
-            <Button variant="outline" size="sm" onClick={loadExample}>Load Example</Button>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Neutron Star Radii</CardTitle>
+            <ChartTypeBadge type="observational" />
+            <DataSourceBadge sourceId="nicer" />
           </div>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs">
-                  <span className="text-slate-400">Core &Delta;S</span>
-                  <span className="font-mono text-slate-300">{deltaSCore.toFixed(4)}</span>
-                </div>
-                <Slider min={0.0001} max={0.01} step={0.0001} value={[deltaSCore]} onValueChange={([v]) => setDeltaSCore(v)} />
-                <p className="text-[10px] text-slate-500">&Delta;S &rarr; 0 in neutron star core</p>
-              </div>
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs">
-                  <span className="text-slate-400">BRT Pressure Factor</span>
-                  <span className="font-mono text-slate-300">{pressureFactor.toFixed(2)}</span>
-                </div>
-                <Slider min={0.1} max={3.0} step={0.1} value={[pressureFactor]} onValueChange={([v]) => setPressureFactor(v)} />
-                <p className="text-[10px] text-slate-500">Effective pressure enhancement from bounded drift</p>
-              </div>
-
-              <div className="bg-slate-800 rounded-lg p-3 mt-4">
-                <p className="text-xs text-slate-400 mb-2">BRT Enhancement:</p>
-                <p className="text-sm font-mono text-indigo-300">
-                  R_BRT = R_std &times; (1 + P / (1 + &Delta;S&times;10&sup3;))
-                </p>
-              </div>
-            </div>
-
-            <div className="md:col-span-2 h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 10 }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Radius (km)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} domain={[8, 16]} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
-                  <Bar dataKey="observed" name="NICER Observed" fill="#e2e8f0" />
-                  <Bar dataKey="standard" name="Standard EoS" fill="#f87171" />
-                  <Bar dataKey="brt" name="BRT Predicted" fill="#818cf8" />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 10 }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Radius (km)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} domain={[8, 16]} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Bar dataKey="observed" name="Observed (NICER)" fill="#e2e8f0" />
+                <Bar dataKey="standard" name="Standard EoS" fill="#f87171" />
+                <Bar dataKey="brt" name="BRT Model" fill="#818cf8" />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
+          <p className="text-[10px] text-slate-500 mt-2">R_BRT = R_std &times; (1 + P / (1 + &Delta;S&times;10&sup3;))</p>
         </CardContent>
       </Card>
 
-      {/* Data Table */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
           <CardTitle className="text-base">NICER Neutron Star Observations</CardTitle>

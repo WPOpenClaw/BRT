@@ -1,0 +1,326 @@
+import express from 'express';
+import Database from 'better-sqlite3';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const app = express();
+const PORT = 3001;
+
+// SQLite cache
+const db = new Database(path.join(__dirname, 'api_cache.db'));
+db.exec(`CREATE TABLE IF NOT EXISTS api_cache (
+  endpoint TEXT PRIMARY KEY,
+  data TEXT NOT NULL,
+  fetched_at INTEGER NOT NULL
+)`);
+
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+function getCached(endpoint: string): string | null {
+  const row = db.prepare('SELECT data, fetched_at FROM api_cache WHERE endpoint = ?').get(endpoint) as
+    | { data: string; fetched_at: number }
+    | undefined;
+  if (!row) return null;
+  if (Date.now() - row.fetched_at > CACHE_TTL_MS) {
+    db.prepare('DELETE FROM api_cache WHERE endpoint = ?').run(endpoint);
+    return null;
+  }
+  return row.data;
+}
+
+function setCache(endpoint: string, data: string): void {
+  db.prepare('INSERT OR REPLACE INTO api_cache (endpoint, data, fetched_at) VALUES (?, ?, ?)').run(
+    endpoint,
+    data,
+    Date.now()
+  );
+}
+
+// CORS for local dev
+app.use((_req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+  next();
+});
+
+// Health check
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// -------------------------------------------------------------------
+// SPARC: Galaxy rotation curves
+// Source: http://astroweb.cwru.edu/SPARC/
+// Citation: Lelli et al. AJ 152 (2016) 157
+// -------------------------------------------------------------------
+app.get('/api/sparc/galaxy/:name', async (req, res) => {
+  const galaxyName = req.params.name;
+  const cacheKey = `sparc_galaxy_${galaxyName}`;
+  const cached = getCached(cacheKey);
+  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+
+  try {
+    // SPARC provides individual galaxy files in their Rotmod_LTG zip
+    // For direct access, we fetch the master table first
+    const url = `http://astroweb.cwru.edu/SPARC/SPARC_Lelli2016c.mrt`;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`SPARC fetch failed: ${response.status}`);
+    const text = await response.text();
+
+    // Parse MRT (Machine-Readable Table) format
+    const lines = text.split('\n').filter((l) => !l.startsWith('#') && l.trim().length > 0);
+    const galaxies = lines
+      .map((line) => {
+        const parts = line.trim().split(/\s+/);
+        if (parts.length < 10) return null;
+        return {
+          name: parts[0],
+          hubbleType: parts[1],
+          distance_Mpc: parseFloat(parts[2]),
+          inclination_deg: parseFloat(parts[4]),
+          luminosity_Lsun: parseFloat(parts[6]),
+          effectiveRadius_kpc: parseFloat(parts[7]),
+          vFlat_kms: parseFloat(parts[9]),
+        };
+      })
+      .filter(Boolean);
+
+    const galaxy = galaxies.find(
+      (g) => g && g.name.toLowerCase() === galaxyName.toLowerCase()
+    );
+
+    if (!galaxy) {
+      return res.status(404).json({ error: `Galaxy ${galaxyName} not found in SPARC catalog` });
+    }
+
+    setCache(cacheKey, JSON.stringify(galaxy));
+    res.json({
+      source: 'live',
+      citation: 'Lelli et al. AJ 152 (2016) 157',
+      url: 'http://astroweb.cwru.edu/SPARC/',
+      data: galaxy,
+    });
+  } catch (err: any) {
+    res.status(502).json({ error: err.message, source: 'error' });
+  }
+});
+
+// -------------------------------------------------------------------
+// NIST Atomic Spectra Database
+// Source: https://physics.nist.gov/cgi-bin/ASD/lines1.pl
+// Citation: Kramida et al. NIST ASD (2024)
+// -------------------------------------------------------------------
+app.get('/api/nist/levels/:element', async (req, res) => {
+  const element = req.params.element;
+  const cacheKey = `nist_levels_${element}`;
+  const cached = getCached(cacheKey);
+  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+
+  try {
+    // NIST ASD CGI endpoint for energy levels
+    const url =
+      `https://physics.nist.gov/cgi-bin/ASD/energy1.pl?` +
+      `spectrum=${encodeURIComponent(element + ' I')}&` +
+      `units=1&` + // eV
+      `format=3&` + // CSV-like
+      `output=0&` + // entire output
+      `page_size=15&` +
+      `multiplet_ordered=0&` +
+      `conf_out=on&` +
+      `term_out=on&` +
+      `level_out=on&` +
+      `unc_out=on&` +
+      `j_out=on`;
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`NIST fetch failed: ${response.status}`);
+    const text = await response.text();
+
+    // Parse the NIST response (tab-separated or HTML table depending on format)
+    // Extract energy levels from the text response
+    const levels: Array<{ configuration: string; term: string; J: string; level_eV: string }> = [];
+    const lines = text.split('\n');
+    for (const line of lines) {
+      // Skip header lines and empty lines
+      if (line.startsWith('"') || line.trim().length === 0) continue;
+      const parts = line.split('|').map((p) => p.trim().replace(/"/g, ''));
+      if (parts.length >= 4 && !isNaN(parseFloat(parts[2]))) {
+        levels.push({
+          configuration: parts[0],
+          term: parts[1],
+          J: parts[3],
+          level_eV: parts[2],
+        });
+      }
+    }
+
+    setCache(cacheKey, JSON.stringify(levels));
+    res.json({
+      source: 'live',
+      citation: 'Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2024). NIST Atomic Spectra Database',
+      url: 'https://physics.nist.gov/asd',
+      data: levels,
+    });
+  } catch (err: any) {
+    res.status(502).json({ error: err.message, source: 'error' });
+  }
+});
+
+// -------------------------------------------------------------------
+// HEPData: ALICE QGP measurements
+// Source: https://www.hepdata.net/
+// Citation: ALICE Collaboration, PRL 105 (2010) 252302
+// -------------------------------------------------------------------
+app.get('/api/hepdata/:inspireId', async (req, res) => {
+  const inspireId = req.params.inspireId;
+  const table = (req.query.table as string) || 'Table1';
+  const cacheKey = `hepdata_${inspireId}_${table}`;
+  const cached = getCached(cacheKey);
+  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+
+  try {
+    const url = `https://www.hepdata.net/record/ins${inspireId}?format=json&table=${encodeURIComponent(table)}`;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HEPData fetch failed: ${response.status}`);
+    const data = await response.json();
+
+    setCache(cacheKey, JSON.stringify(data));
+    res.json({
+      source: 'live',
+      citation: 'ALICE Collaboration',
+      url: `https://www.hepdata.net/record/ins${inspireId}`,
+      data,
+    });
+  } catch (err: any) {
+    res.status(502).json({ error: err.message, source: 'error' });
+  }
+});
+
+// -------------------------------------------------------------------
+// JWST / JADES: High-z galaxy catalog
+// Source: https://archive.stsci.edu/hlsp/jades
+// Citation: Eisenstein et al. (2023)
+// -------------------------------------------------------------------
+app.get('/api/jwst/jades', async (_req, res) => {
+  const cacheKey = 'jwst_jades_catalog';
+  const cached = getCached(cacheKey);
+  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+
+  try {
+    // MAST API for JADES catalog query
+    const url = 'https://mast.stsci.edu/api/v0/invoke?request=Mast.Hlsp.Search&data=' +
+      encodeURIComponent(JSON.stringify({
+        service: 'Mast.Hlsp.Search',
+        format: 'json',
+        params: { hlsp_name: 'JADES', page: 1, pagesize: 50 },
+      }));
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    });
+    if (!response.ok) throw new Error(`MAST fetch failed: ${response.status}`);
+    const data = await response.json();
+
+    setCache(cacheKey, JSON.stringify(data));
+    res.json({
+      source: 'live',
+      citation: 'Eisenstein, D. J. et al. (2023). JADES',
+      url: 'https://archive.stsci.edu/hlsp/jades',
+      data,
+    });
+  } catch (err: any) {
+    res.status(502).json({ error: err.message, source: 'error' });
+  }
+});
+
+// -------------------------------------------------------------------
+// NICER: Neutron star mass-radius
+// Source: HEASARC
+// Citation: Riley et al. ApJL 887 (2019) L21
+// -------------------------------------------------------------------
+app.get('/api/nicer/pulsars', async (_req, res) => {
+  const cacheKey = 'nicer_pulsars';
+  const cached = getCached(cacheKey);
+  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+
+  try {
+    // HEASARC Xamin TAP query for NICER sources
+    const url =
+      'https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync?' +
+      'REQUEST=doQuery&LANG=ADQL&FORMAT=json&' +
+      `QUERY=${encodeURIComponent('SELECT name, ra, dec, lii, bii FROM nicermastr LIMIT 50')}`;
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HEASARC fetch failed: ${response.status}`);
+    const data = await response.json();
+
+    setCache(cacheKey, JSON.stringify(data));
+    res.json({
+      source: 'live',
+      citation: 'Riley et al. ApJL 887 (2019) L21; Miller et al. ApJL 887 (2019) L24',
+      url: 'https://heasarc.gsfc.nasa.gov/docs/nicer/',
+      data,
+    });
+  } catch (err: any) {
+    res.status(502).json({ error: err.message, source: 'error' });
+  }
+});
+
+// -------------------------------------------------------------------
+// Planck 2018 cosmological parameters
+// Citation: Planck Collaboration, A&A 641 (2020) A6
+// -------------------------------------------------------------------
+app.get('/api/planck/params', async (_req, res) => {
+  const cacheKey = 'planck_params';
+  const cached = getCached(cacheKey);
+  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+
+  // Planck 2018 best-fit parameters (TT,TE,EE+lowE+lensing)
+  // These are the published values from Table 2 of Planck 2018 results VI
+  const params = {
+    H0: 67.36,
+    H0_err: 0.54,
+    omega_b_h2: 0.02237,
+    omega_b_h2_err: 0.00015,
+    omega_c_h2: 0.1200,
+    omega_c_h2_err: 0.0012,
+    n_s: 0.9649,
+    n_s_err: 0.0042,
+    tau: 0.0544,
+    tau_err: 0.0073,
+    ln10As: 3.044,
+    ln10As_err: 0.014,
+    Omega_m: 0.3153,
+    Omega_m_err: 0.0073,
+    Omega_Lambda: 0.6847,
+    Omega_Lambda_err: 0.0073,
+    sigma8: 0.8111,
+    sigma8_err: 0.0060,
+    age_Gyr: 13.797,
+    age_Gyr_err: 0.023,
+  };
+
+  setCache(cacheKey, JSON.stringify(params));
+  res.json({
+    source: 'reference',
+    citation: 'Planck Collaboration, A&A 641 (2020) A6, Table 2 (TT,TE,EE+lowE+lensing)',
+    url: 'https://www.aanda.org/articles/aa/full_html/2020/09/aa33910-18/aa33910-18.html',
+    data: params,
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`BRT API proxy server running on http://localhost:${PORT}`);
+  console.log('Endpoints:');
+  console.log('  GET /api/health');
+  console.log('  GET /api/sparc/galaxy/:name');
+  console.log('  GET /api/nist/levels/:element');
+  console.log('  GET /api/hepdata/:inspireId?table=Table1');
+  console.log('  GET /api/jwst/jades');
+  console.log('  GET /api/nicer/pulsars');
+  console.log('  GET /api/planck/params');
+});
+
+export default app;
