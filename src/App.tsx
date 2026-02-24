@@ -14,31 +14,23 @@ import {
   BarChart3,
   CircleDot,
   FunctionSquare,
-  Star,
-  Flame,
-  Scale,
-  Link,
-  BookOpen,
+  FileText,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
 import HomeTab from './components/tabs/HomeTab';
 import CosmologyTab from './components/tabs/CosmologyTab';
-import JWSTTab from './components/tabs/JWSTTab';
 import GalaxiesTab from './components/tabs/GalaxiesTab';
 import ClustersTab from './components/tabs/ClustersTab';
 import CompactObjectsTab from './components/tabs/CompactObjectsTab';
 import QuantumNistTab from './components/tabs/QuantumNistTab';
-import QGPTab from './components/tabs/QGPTab';
-import BaryogenesisTab from './components/tabs/BaryogenesisTab';
 import BiologyTab from './components/tabs/BiologyTab';
-import ReplicatorChainTab from './components/tabs/ReplicatorChainTab';
 import CollapseTab from './components/tabs/CollapseTab';
 import BlackHoleVisualizerTab from './components/tabs/BlackHoleVisualizerTab';
 import BioEmergenceSandboxTab from './components/tabs/BioEmergenceSandboxTab';
 import QuantumSimulatorTab from './components/tabs/QuantumSimulatorTab';
 import DerivationsTab from './components/tabs/DerivationsTab';
 import StatsExportsTab from './components/tabs/StatsExportsTab';
-import ReferencesTab from './components/tabs/ReferencesTab';
+import PaperTab from './components/tabs/PaperTab';
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -52,7 +44,6 @@ const tabGroups = [
     label: 'Cosmology',
     tabs: [
       { value: 'cosmology', label: 'Cosmology', icon: Telescope },
-      { value: 'jwst', label: 'JWST', icon: Star },
     ],
   },
   {
@@ -64,22 +55,14 @@ const tabGroups = [
     ],
   },
   {
-    label: 'Quantum',
+    label: 'Quantum & Emergence',
     tabs: [
       { value: 'quantum', label: 'Quantum & NIST', icon: Atom },
-      { value: 'qgp', label: 'QGP', icon: Flame },
-      { value: 'baryogenesis', label: 'Baryogenesis', icon: Scale },
-    ],
-  },
-  {
-    label: 'Emergence',
-    tabs: [
       { value: 'biology', label: 'Biology', icon: Dna },
-      { value: 'replicator', label: 'Replicator Chain', icon: Link },
     ],
   },
   {
-    label: 'Strong-field',
+    label: 'Simulations',
     tabs: [
       { value: 'collapse', label: 'Collapse', icon: FlaskConical },
       { value: 'blackhole', label: '3D Black Hole', icon: Box },
@@ -92,7 +75,7 @@ const tabGroups = [
     tabs: [
       { value: 'derivations', label: 'Derivations & Math', icon: FunctionSquare },
       { value: 'stats', label: 'Stats & Exports', icon: BarChart3 },
-      { value: 'references', label: 'References', icon: BookOpen },
+      { value: 'paper', label: 'Paper', icon: FileText },
     ],
   },
 ];
@@ -153,22 +136,18 @@ export default function App() {
             <div className="max-w-[1400px] mx-auto px-6 py-6">
               <TabsContent value="home"><HomeTab /></TabsContent>
               <TabsContent value="cosmology"><CosmologyTab /></TabsContent>
-              <TabsContent value="jwst"><JWSTTab /></TabsContent>
               <TabsContent value="galaxies"><GalaxiesTab /></TabsContent>
               <TabsContent value="clusters"><ClustersTab /></TabsContent>
               <TabsContent value="compact"><CompactObjectsTab /></TabsContent>
               <TabsContent value="quantum"><QuantumNistTab /></TabsContent>
-              <TabsContent value="qgp"><QGPTab /></TabsContent>
-              <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
               <TabsContent value="biology"><BiologyTab /></TabsContent>
-              <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
               <TabsContent value="collapse"><CollapseTab /></TabsContent>
               <TabsContent value="blackhole"><BlackHoleVisualizerTab /></TabsContent>
               <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
               <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
               <TabsContent value="derivations"><DerivationsTab /></TabsContent>
               <TabsContent value="stats"><StatsExportsTab /></TabsContent>
-              <TabsContent value="references"><ReferencesTab /></TabsContent>
+              <TabsContent value="paper"><PaperTab /></TabsContent>
             </div>
           </main>
         </Tabs>

@@ -17,8 +17,8 @@ export const globalParamDefs: ParamDef[] = [
   { key: 'H0', label: 'H\u2080', min: 50, max: 100, step: 0.5, default: 70, description: 'Hubble constant (km/s/Mpc)' },
   { key: 'omegaM', label: '\u03A9_m', min: 0, max: 1, step: 0.01, default: 0.3, description: 'Matter density parameter' },
   { key: 'omegaL', label: '\u03A9_\u039B', min: 0, max: 1, step: 0.01, default: 0.7, description: 'Dark energy density parameter' },
-  { key: 'alpha', label: '\u03B1 (drift)', min: 0.001, max: 0.2, step: 0.001, default: 0.025, description: 'Drift scale factor', format: (v) => v.toFixed(3) },
-  { key: 'beta', label: '\u03B2 (drift)', min: 0.01, max: 2, step: 0.01, default: 0.4, description: 'Drift saturation rate', format: (v) => v.toFixed(2) },
+  { key: 'alpha', label: '\u03B1 (drift)', min: 0.1, max: 5, step: 0.1, default: 1, description: 'Drift scale factor', format: (v) => v.toFixed(1) },
+  { key: 'beta', label: '\u03B2 (drift)', min: 0.1, max: 5, step: 0.1, default: 1, description: 'Drift saturation rate', format: (v) => v.toFixed(1) },
 ];
 
 // Per-tab parameter definitions
@@ -40,14 +40,6 @@ export const tabParamDefs: Record<string, ParamDef[]> = {
   ],
   quantum: [
     { key: 'quantumDeltaS', label: 'log\u2081\u2080(\u0394S)', min: -10, max: -1, step: 0.1, default: -6, description: 'Quantum-scale drift (logarithmic)', format: (v) => v.toFixed(1) },
-  ],
-  qgp: [
-    { key: 'driftScale', label: 'Drift Scale', min: 0.5, max: 2.0, step: 0.05, default: 1.0, description: 'QGP drift scaling', format: (v) => v.toFixed(2) },
-    { key: 'viscosityFactor', label: 'Viscosity Factor', min: 0.5, max: 2.0, step: 0.05, default: 1.0, description: 'Shear viscosity scaling', format: (v) => v.toFixed(2) },
-  ],
-  baryogenesis: [
-    { key: 'coherenceScale', label: 'Coherence Scale', min: 0.5, max: 2.0, step: 0.05, default: 1.0, description: 'Coherence amplitude', format: (v) => v.toFixed(2) },
-    { key: 'cpViolation', label: 'CP Violation Strength', min: 0.1, max: 3.0, step: 0.1, default: 1.0, description: 'CP violation amplitude', format: (v) => v.toFixed(1) },
   ],
   collapse: [
     { key: 'maxDensity', label: 'Max Density (\u03C1/\u03C1_P)', min: 0.1, max: 2.0, step: 0.05, default: 1.0, description: 'Peak collapse density', format: (v) => v.toFixed(2) },
