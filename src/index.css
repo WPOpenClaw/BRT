@@ -1,1 +1,55 @@
 @import "tailwindcss";
+
+@theme {
+  --color-border: oklch(0.274 0.006 286);
+  --color-input: oklch(0.274 0.006 286);
+  --color-ring: oklch(0.541 0.281 264);
+  --color-background: oklch(0.129 0.042 264);
+  --color-foreground: oklch(0.984 0.003 247);
+  --color-primary: oklch(0.541 0.281 264);
+  --color-primary-foreground: oklch(0.984 0.003 247);
+  --color-secondary: oklch(0.208 0.042 265);
+  --color-secondary-foreground: oklch(0.984 0.003 247);
+  --color-destructive: oklch(0.577 0.245 27);
+  --color-destructive-foreground: oklch(0.984 0.003 247);
+  --color-muted: oklch(0.208 0.042 265);
+  --color-muted-foreground: oklch(0.704 0.04 256);
+  --color-accent: oklch(0.208 0.042 265);
+  --color-accent-foreground: oklch(0.984 0.003 247);
+  --color-popover: oklch(0.169 0.042 264);
+  --color-popover-foreground: oklch(0.984 0.003 247);
+  --color-card: oklch(0.169 0.042 264);
+  --color-card-foreground: oklch(0.984 0.003 247);
+  --radius-lg: 0.5rem;
+  --radius-md: calc(var(--radius-lg) - 2px);
+  --radius-sm: calc(var(--radius-lg) - 4px);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.129 0.042 264);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.274 0.006 286);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.372 0.013 258);
+}
