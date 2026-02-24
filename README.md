@@ -239,10 +239,3 @@ ORCID: 0009‑0004‑8489‑0449
 GitHub: [https://github.com/WPOpenClaw](https://github.com/WPOpenClaw)  
 
 ---
-
-TO-DO generate:
-
-- A **CONTRIBUTING.md**  
-- A **DATA_SOURCES.md** with citations  
-- A **ROADMAP.md** for the app  
-- A **landing page** for the GitHub repo  
