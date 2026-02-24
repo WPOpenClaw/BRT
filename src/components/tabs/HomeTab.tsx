@@ -1,6 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
 import { Badge } from '../ui/badge';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import { Sparkles, Radio, Waves, Rocket, Globe, Network, Users } from 'lucide-react';
+import { predictionsData } from '../../data/datasets';
 
 export default function HomeTab() {
   return (
@@ -84,6 +86,43 @@ export default function HomeTab() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Testable Predictions Table */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <div className="bg-rose-600/20 p-2 rounded-lg">
+              <Rocket size={20} className="text-rose-400" />
+            </div>
+            <div>
+              <CardTitle className="text-lg">Key Testable Predictions</CardTitle>
+              <p className="text-xs text-slate-400 mt-1">Five falsifiable predictions from BRT (Section 7 of the paper)</p>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow className="border-slate-700 hover:bg-slate-800/50">
+                <TableHead className="text-slate-400">Prediction</TableHead>
+                <TableHead className="text-slate-400">Magnitude</TableHead>
+                <TableHead className="text-slate-400">Strategy</TableHead>
+                <TableHead className="text-rose-400">Falsification Criterion</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {predictionsData.map((row, i) => (
+                <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.prediction}</TableCell>
+                  <TableCell className="font-mono text-indigo-300 text-xs">{row.magnitude}</TableCell>
+                  <TableCell className="text-slate-300 text-xs">{row.strategy}</TableCell>
+                  <TableCell className="text-rose-300 text-xs">{row.falsification}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
 
       {/* Coming Soon Cards */}
       <div>

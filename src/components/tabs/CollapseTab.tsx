@@ -8,6 +8,7 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart,
 } from 'recharts';
 import { planckData, explanationTexts } from '../../data/datasets';
+import { calculateCoherenceSectorMass, calculateTrust } from '../../utils/calculations';
 
 export default function CollapseTab() {
   const [maxDensity, setMaxDensity] = useState(1.0);
@@ -116,6 +117,49 @@ export default function CollapseTab() {
                 </ResponsiveContainer>
               </div>
             </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Coherence-Sector Mass Plot */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Coherence-Sector Mass m&kappa;&sup2;(&Delta;S)</CardTitle>
+            <Badge variant="secondary">Lagrangian</Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart
+                data={Array.from({ length: 96 }, (_, i) => {
+                  const ds = i * 0.01;
+                  return {
+                    deltaS: parseFloat(ds.toFixed(3)),
+                    mKappa2: parseFloat(calculateCoherenceSectorMass(ds).toFixed(4)),
+                    trust: parseFloat(calculateTrust(ds).toFixed(4)),
+                  };
+                })}
+                margin={{ top: 5, right: 20, bottom: 25, left: 20 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="deltaS" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '\u0394S', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'm\u03ba\u00b2', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 11 }} domain={[0, 1]} label={{ value: 'Trust', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Line yAxisId="left" type="monotone" dataKey="mKappa2" name="m\u03ba\u00b2(\u0394S)" stroke="#f472b6" strokeWidth={3} dot={false} />
+                <Line yAxisId="right" type="monotone" dataKey="trust" name="Trust = exp(-\u0394S)" stroke="#34d399" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="mt-3 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
+            <p className="text-xs text-slate-400">
+              <strong className="text-pink-400">m&kappa;&sup2;(&Delta;S) = 1 + 1.25 &middot; &Delta;S / (1 &minus; &Delta;S)</strong> &mdash;
+              The coherence-sector mass diverges as &Delta;S &rarr; 1&sup-;, but since &Delta;S is bounded, the mass remains finite.
+              At the transitional drift &Delta;S = 0.25, the stability condition yields the universal resilience threshold ResTh = 0.8.
+            </p>
           </div>
         </CardContent>
       </Card>
