@@ -1,20 +1,217 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# **📘 Bounded Resonance Theory (BRT)**  Stu Art(revdrstu@outlook.com)
+*A Minimal Wave‑Based Framework for Physics, Cosmology, and Emergence*
 
-# Run and deploy your AI Studio app
+Bounded Resonance Theory (BRT) is a unified, data‑driven scientific framework proposing that all physical and emergent structures arise from three primitives:
 
-This contains everything you need to run your app locally.
+- **Resonance (R)** — amplitude, stability, and mode structure  
+- **Cadence (C)** — frequency and phase regularity  
+- **Bounded Drift (ΔS)** — a universal modulation term derived from Loop Quantum Gravity (LQG), with  
+  \[
+  \Delta S = \tanh(\sigma), \quad |\Delta S| < 1
+  \]
 
-View your app in AI Studio: https://ai.studio/apps/b7289dce-6ed9-46c8-8f36-c7da544c4e08
+BRT is designed to be **empirically grounded**, **mathematically minimal**, and **testable** across more than 40 orders of magnitude.  
+This repository contains:
 
-## Run Locally
+- The full BRT manuscript (LaTeX)
+- Equations and derivations
+- Real‑world datasets and references
+- Code for visualisations and interactive tools
+- Documentation for building the BRT science app
 
-**Prerequisites:**  Node.js
+---
 
+## **🔍 Key Concepts**
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### **Resonance (R)**
+Represents the amplitude and stability of a mode.  
+In LQG terms, it corresponds to collective area/volume eigenvalues of spin‑network excitations.
+
+### **Cadence (C)**
+Represents phase regularity.  
+Microscopically, it maps to holonomy phase coherence across spin‑network loops.
+
+### **Bounded Drift (ΔS)**
+A universal modulation term derived from LQG holonomy corrections:
+\[
+1 - \frac{\rho}{\rho_c} = \sech^2 \sigma \quad\Rightarrow\quad \Delta S = \tanh \sigma
+\]
+
+This bound eliminates singularities and ensures finite behaviour in strong‑field regimes.
+
+### **Coherence Threshold (Cₑ ≥ 0.8)**
+A universal emergence threshold derived from the coherence‑sector Lagrangian.  
+When integrated coherence exceeds **0.8**, stable structures form — from Planck cores to atoms to galaxies to biological systems.
+
+---
+
+## **📊 Empirical Domains Covered**
+
+BRT is tested against real public datasets, including:
+
+- **Cosmology:** Planck, JWST (CEERS/JADES), reionization data  
+- **Galactic Dynamics:** SPARC rotation curves, RAR  
+- **Cluster Mergers:** Bullet Cluster, El Gordo, MACS J0416, Abell 2744  
+- **Neutron Stars:** NICER mass–radius constraints  
+- **Black Holes:** LIGO ringdown residuals, horizon regularisation  
+- **QGP:** ALICE/CMS elliptic flow and η/s  
+- **Baryogenesis:** CP‑violation amplification  
+- **Biological Emergence:** DNA fidelity thresholds, LUCA stability  
+
+All numerical values in this project must be **verifiable** and **sourced**.
+
+---
+
+## **📁 Repository Structure**
+
+```
+BRT/
+│
+├── paper/
+│   ├── brt_full.tex          # Full LaTeX manuscript
+│   ├── figures/              # TikZ and PNG figures
+│   └── references.bib        # BibTeX references
+│
+├── data/
+│   ├── sparc/                # SPARC rotation curves
+│   ├── planck/               # Planck cosmology data
+│   ├── jwst/                 # High‑z galaxy catalogs
+│   ├── nicer/                # Neutron star constraints
+│   └── qgp/                  # ALICE/CMS flow data
+│
+├── app/
+│   ├── src/                  # Frontend code (React/Next.js recommended)
+│   ├── api/                  # Data fetchers for real APIs
+│   └── charts/               # D3/Chart.js visualisations
+│
+└── README.md                 # You are here
+```
+
+---
+
+## **🧪 Scientific Integrity**
+
+This project follows strict rules:
+
+### **✔ Real‑world data only**
+No fabricated values.  
+If data is missing, the app must explicitly say so.
+
+### **✔ Transparent provenance**
+Every dataset must include:
+- Source name  
+- URL  
+- Citation  
+- Date accessed  
+
+### **✔ Reproducible calculations**
+All derived quantities must show:
+- The equation used  
+- The input data source  
+- Any assumptions  
+
+### **✔ Clear distinction between data and theory**
+Charts must label:
+- **Observed data**  
+- **BRT model curves**  
+- **Derived quantities**  
+
+---
+
+## **📱 BRT Science App (Rebuild)**
+
+The original AI Studio prototype broke — this repo includes the rebuild plan.
+
+### **Core Features**
+- ΔS(z) cosmological drift visualisation  
+- Time compression \(T^c = 1/(1 - \Delta S)\)  
+- Galaxy rotation curves (SPARC)  
+- Radial acceleration relation  
+- Black hole near‑horizon profiles  
+- Neutron star mass–radius bands  
+- QGP flow (v₂, η/s)  
+- Emergence threshold visualisation (Cₑ ≈ 0.8)
+
+### **Data Sources**
+- SPARC: [https://astroweb.cwru.edu/SPARC/](https://astroweb.cwru.edu/SPARC/)  
+- Planck 2018: `https://pla.esac.esa.int` [(pla.esac.esa.int in Bing)](https://www.bing.com/search?q="https%3A%2F%2Fpla.esac.esa.int%2F")  
+- JWST CEERS/JADES: public catalogs  
+- NICER: M–R posteriors  
+- ALICE/CMS: QGP flow data  
+- LIGO/Virgo: ringdown residuals  
+
+### **Tech Stack (Recommended)**
+- **Next.js + TypeScript**  
+- **D3.js** for scientific plots  
+- **FastAPI** backend for data fetching  
+- **Vercel** or **Netlify** for deployment  
+
+---
+
+## **🚀 Getting Started**
+
+### **1. Clone the repo**
+```bash
+git clone https://github.com/WPOpenClaw/BRT.git
+cd BRT
+```
+
+### **2. Install dependencies**
+(Example for a Next.js frontend)
+```bash
+cd app
+npm install
+```
+
+### **3. Run the development server**
+```bash
+npm run dev
+```
+
+### **4. Build the LaTeX paper**
+```bash
+cd paper
+pdflatex brt_full.tex
+```
+
+---
+
+## **🤝 Contributing**
+
+Contributions are welcome — especially:
+
+- Verified datasets  
+- Improved visualisations  
+- API integrations  
+- Error‑checked equations  
+- UI/UX improvements  
+- Scientific critiques  
+
+Please open an issue before submitting a PR.
+
+---
+
+## **📜 License**
+
+MIT License — see `LICENSE` for details.
+
+---
+
+## **📧 Contact**
+
+For questions, collaborations, or data contributions:
+
+**Stu Art**  
+ORCID: 0009‑0004‑8489‑0449  
+GitHub: [https://github.com/WPOpenClaw](https://github.com/WPOpenClaw)  
+
+---
+
+If you want, I can also generate:
+
+- A **CONTRIBUTING.md**  
+- A **DATA_SOURCES.md** with citations  
+- A **ROADMAP.md** for the app  
+- A **landing page** for the GitHub repo  
+
+Just tell me what you’d like.
