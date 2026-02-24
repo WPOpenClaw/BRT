@@ -1,4 +1,3 @@
-Title:
 Bounded Resonance Theory: A Minimal Wave‑Based Framework Linking Quantum Gravity, Cosmology, and Emergence
 
 Applicant:
@@ -110,3 +109,31 @@ Perform numerical simulations of structure formation under bounded drift.
 Compare BRT predictions with cosmological and astrophysical datasets.
 
 Explore emergence thresholds in condensed‑matter and biological systems.
+
+Why This Project Fits a German PhD
+Germany’s theoretical physics groups have strong expertise in:
+
+Loop Quantum Gravity
+
+Emergent gravity
+
+Cosmology and structure formation
+
+Mathematical physics
+
+Complex systems
+
+BRT sits precisely at the intersection of these fields and offers a minimal, testable framework with immediate empirical consequences.
+
+What I Bring
+A complete 30‑page manuscript (arXiv‑ready)
+
+A working open‑source simulation engine
+
+A unified theoretical framework
+
+Demonstrated ability to work independently
+
+Strong mathematical and computational skills
+
+I am seeking supervision to formalise, extend, and rigorously test BRT within a structured research environment.
