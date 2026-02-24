@@ -5,9 +5,9 @@ import { Button } from '../ui/button';
 import { Slider } from '../ui/slider';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, Scatter,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, Scatter, BarChart, Bar,
 } from 'recharts';
-import { sparcData, sparcRotationCurve, explanationTexts } from '../../data/datasets';
+import { sparcData, sparcRotationCurve, mondComparisonData, explanationTexts } from '../../data/datasets';
 
 export default function GalaxiesTab() {
   const [deltaS, setDeltaS] = useState(0.15);
@@ -121,6 +121,69 @@ export default function GalaxiesTab() {
               ))}
             </TableBody>
           </Table>
+        </CardContent>
+      </Card>
+
+      {/* MOND Comparison */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">BRT vs MOND vs &Lambda;CDM</CardTitle>
+            <Badge variant="secondary">Cross-Scale Comparison</Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="h-72 mb-6">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={mondComparisonData.filter(d => d.brt_chi2 !== null && d.mond_chi2 !== null && d.cdm_chi2 !== null)} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="scale" tick={{ fill: '#94a3b8', fontSize: 10 }} angle={-20} textAnchor="end" interval={0} height={60} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '\u03c7\u00b2_red', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} domain={[0, 6]} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Bar dataKey="brt_chi2" name="BRT" fill="#818cf8" />
+                <Bar dataKey="mond_chi2" name="MOND" fill="#f87171" />
+                <Bar dataKey="cdm_chi2" name="\u039bCDM" fill="#34d399" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          <Table>
+            <TableHeader>
+              <TableRow className="border-slate-700 hover:bg-slate-800/50">
+                <TableHead className="text-slate-400">Scale</TableHead>
+                <TableHead className="text-indigo-400">BRT</TableHead>
+                <TableHead className="text-rose-400">MOND</TableHead>
+                <TableHead className="text-emerald-400">&Lambda;CDM</TableHead>
+                <TableHead className="text-slate-400">Note</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {mondComparisonData.map((row, i) => (
+                <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.scale}</TableCell>
+                  <TableCell className="text-center">
+                    <span className={`inline-block w-4 h-4 rounded-full ${row.brt_match ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <span className={`inline-block w-4 h-4 rounded-full ${row.mond_match ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <span className={`inline-block w-4 h-4 rounded-full ${row.cdm_match ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+                  </TableCell>
+                  <TableCell className="text-xs text-slate-400">{row.note}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+
+          <div className="mt-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
+            <p className="text-sm text-slate-300">
+              <strong className="text-indigo-400">Key advantage:</strong> BRT matches SPARC rotation curves without modifying Newton&apos;s law (unlike MOND)
+              and succeeds at cluster scales where MOND fails. BRT requires no free acceleration parameter a&sub0; and naturally
+              extends to neutron star interiors &mdash; a domain where neither MOND nor &Lambda;CDM makes predictions.
+            </p>
+          </div>
         </CardContent>
       </Card>
     </div>

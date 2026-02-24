@@ -36,3 +36,42 @@ export function calculateCeAccumulation(deltaSValues: number[]): number[] {
     return cumSum;
   });
 }
+
+// Coherence-sector mass: m_κ²(ΔS) = 1 + 1.25 * ΔS / (1 - ΔS)
+// From the coherence-sector Lagrangian (Section 2.4 of paper)
+export function calculateCoherenceSectorMass(deltaS: number): number {
+  const denom = Math.max(1 - deltaS, 1e-10);
+  return 1 + 1.25 * deltaS / denom;
+}
+
+// LQG area operator: A = 8π γ ℓ_P² √(j(j+1))
+// γ ≈ 0.2375 (Immirzi parameter), ℓ_P ≈ 1.616e-35 m
+export function calculateLQGAreaOperator(j: number, gamma: number = 0.2375): number {
+  const lP2 = 1; // normalized to Planck units
+  return 8 * Math.PI * gamma * lP2 * Math.sqrt(j * (j + 1));
+}
+
+// Collective resonance: R ∝ √(Σ j_i(j_i+1))
+// Sum over spin-network edge spins
+export function calculateCollectiveResonance(spins: number[]): number {
+  const sum = spins.reduce((acc, j) => acc + j * (j + 1), 0);
+  return Math.sqrt(sum);
+}
+
+// Wilson-loop cadence: C = |⟨∏ h_e⟩|
+// Approximated as product of cos(θ_i) for edge phases
+export function calculateWilsonLoopCadence(phases: number[]): number {
+  const product = phases.reduce((acc, theta) => acc * Math.cos(theta), 1);
+  return Math.abs(product);
+}
+
+// Trust = exp(-ΔS)
+export function calculateTrust(deltaS: number): number {
+  return Math.exp(-deltaS);
+}
+
+// LQG curvature replacement: F → sin(μK)/μ
+export function calculateCurvatureReplacement(mu: number, K: number): number {
+  if (Math.abs(mu) < 1e-15) return K;
+  return Math.sin(mu * K) / mu;
+}

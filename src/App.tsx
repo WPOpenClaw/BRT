@@ -13,6 +13,9 @@ import {
   Waves,
   BarChart3,
   CircleDot,
+  Flame,
+  Scale,
+  Link,
 } from 'lucide-react';
 import HomeTab from './components/tabs/HomeTab';
 import CosmologyTab from './components/tabs/CosmologyTab';
@@ -26,6 +29,9 @@ import BlackHoleVisualizerTab from './components/tabs/BlackHoleVisualizerTab';
 import BioEmergenceSandboxTab from './components/tabs/BioEmergenceSandboxTab';
 import QuantumSimulatorTab from './components/tabs/QuantumSimulatorTab';
 import StatsExportsTab from './components/tabs/StatsExportsTab';
+import QGPTab from './components/tabs/QGPTab';
+import BaryogenesisTab from './components/tabs/BaryogenesisTab';
+import ReplicatorChainTab from './components/tabs/ReplicatorChainTab';
 
 const tabs = [
   { value: 'home', label: 'Home', icon: Home },
@@ -35,6 +41,9 @@ const tabs = [
   { value: 'compact', label: 'Compact Objects', icon: CircleDot },
   { value: 'quantum', label: 'Quantum & NIST', icon: Atom },
   { value: 'biology', label: 'Biology', icon: Dna },
+  { value: 'qgp', label: 'QGP', icon: Flame },
+  { value: 'baryogenesis', label: 'Baryogenesis', icon: Scale },
+  { value: 'replicator', label: 'Replicator Chain', icon: Link },
   { value: 'collapse', label: 'Collapse', icon: FlaskConical },
   { value: 'blackhole', label: '3D Black Hole', icon: Box },
   { value: 'biosandbox', label: 'Bio Sandbox', icon: Bug },
@@ -95,6 +104,9 @@ export default function App() {
             <TabsContent value="compact"><CompactObjectsTab /></TabsContent>
             <TabsContent value="quantum"><QuantumNistTab /></TabsContent>
             <TabsContent value="biology"><BiologyTab /></TabsContent>
+            <TabsContent value="qgp"><QGPTab /></TabsContent>
+            <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
+            <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
             <TabsContent value="collapse"><CollapseTab /></TabsContent>
             <TabsContent value="blackhole"><BlackHoleVisualizerTab /></TabsContent>
             <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
