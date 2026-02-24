@@ -26,3 +26,106 @@ Click **Fork** in the top-right corner of the GitHub page.
 ### 2. Create a feature branch
 ```bash
 git checkout -b feature/my-improvement
+
+### 3. Make your changes
+Please ensure:
+
+Code is clean and typed (TypeScript)
+
+Functions are documented
+
+UI components follow the existing structure
+
+Mathematical expressions match the LaTeX manuscript
+
+### 4. Run the development server
+bash
+npm install
+npm run dev
+
+### 5. Submit a Pull Request
+Include:
+
+A clear description of the change
+
+Any relevant equations, plots, or reasoning
+
+Links to datasets if applicable
+
+📁 Repository Structure
+
+/app                – React frontend (14 tabs, 6 groups)
+/src                – Core logic, parameter context, simulations
+/paper              – LaTeX manuscript (bounded_resonance_theory.tex)
+/data               – Public datasets used in tests
+/figures            – TikZ/pgfplots figures
+/references         – Bibliography and notes
+Please place new files in the appropriate directory.
+
+🧪 Testing & Reproducibility
+Before submitting a PR:
+
+Ensure the dev server builds with zero TypeScript errors
+
+Verify numerical outputs against the LaTeX equations
+
+Confirm ΔS(z), C_e, Φ_hybrid, and metric expressions match the manuscript
+
+Run any simulations you modify (Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim)
+
+📐 Style Guidelines
+
+TypeScript preferred
+
+Use functional components in React
+
+Keep parameter definitions in ParameterContext
+
+Avoid magic numbers — document constants
+
+LaTeX
+Use standard packages only (arXiv‑safe)
+
+Keep figures in TikZ/pgfplots
+
+Ensure equations match the calculation engine
+
+Documentation
+Write clearly and concisely
+
+Use KaTeX/MathJax syntax in Markdown when needed
+
+🧬 Scientific Contributions
+If you are contributing:
+
+new derivations
+
+new empirical tests
+
+new predictions
+
+new simulations
+
+Please include:
+
+a short explanation of the method
+
+references to public datasets
+
+reproducible code
+
+a comparison to existing BRT results
+
+🤝 Code of Conduct
+Be respectful, constructive, and collaborative.
+This project welcomes contributors from all backgrounds and disciplines.
+
+📫 Contact
+For major contributions or theoretical discussions, please contact:
+
+Stu Art  
+ORCID: 0009‑0004‑8489‑0449
+Email: revdrstu@outlook.com
+
+Thank you for helping improve BRT.
+Your contributions push the theory — and the science — forward.
