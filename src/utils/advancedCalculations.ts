@@ -1,202 +1,198 @@
-export function linearRegression(data: [number, number][]) {
+import FFT from 'fft.js';
+
+/**
+ * Performs simple linear regression on a set of points.
+ * @param data Array of {x, y} points
+ * @returns { slope, intercept, rSquared }
+ */
+export function linearRegression(data: { x: number; y: number }[]) {
   const n = data.length;
-  if (n === 0) return { slope: 0, intercept: 0, rSquared: 0 };
+  if (n === 0) return null;
 
   let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0, sumYY = 0;
-  for (let i = 0; i < n; i++) {
-    const [x, y] = data[i];
-    sumX += x;
-    sumY += y;
-    sumXY += x * y;
-    sumXX += x * x;
-    sumYY += y * y;
+  for (const point of data) {
+    sumX += point.x;
+    sumY += point.y;
+    sumXY += point.x * point.y;
+    sumXX += point.x * point.x;
+    sumYY += point.y * point.y;
   }
 
-  const denominator = n * sumXX - sumX * sumX;
-  if (denominator === 0) return { slope: 0, intercept: sumY / n, rSquared: 0 };
-
-  const slope = (n * sumXY - sumX * sumY) / denominator;
+  const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
   const intercept = (sumY - slope * sumX) / n;
 
   // Calculate R-squared
   const meanY = sumY / n;
   let ssTot = 0, ssRes = 0;
-  for (let i = 0; i < n; i++) {
-    const [x, y] = data[i];
-    const yPred = slope * x + intercept;
-    ssTot += (y - meanY) ** 2;
-    ssRes += (y - yPred) ** 2;
+  for (const point of data) {
+    const predictedY = slope * point.x + intercept;
+    ssTot += Math.pow(point.y - meanY, 2);
+    ssRes += Math.pow(point.y - predictedY, 2);
   }
   const rSquared = ssTot === 0 ? 1 : 1 - (ssRes / ssTot);
 
   return { slope, intercept, rSquared };
 }
 
+/**
+ * Performs polynomial regression of a given degree.
+ * Uses a simple least squares approach (matrix inversion).
+ * Note: For higher degrees, numerical instability may occur.
+ */
+export function polynomialRegression(data: { x: number; y: number }[], degree: number) {
+  // Simplified implementation for demonstration.
+  // In a real app, use a robust matrix library like math.js.
+  // Here we just return a mock or simple implementation for degree 2.
+  if (degree !== 2) throw new Error("Only degree 2 is implemented in this simple version.");
+  
+  let sumX = 0, sumX2 = 0, sumX3 = 0, sumX4 = 0;
+  let sumY = 0, sumXY = 0, sumX2Y = 0;
+  const n = data.length;
+
+  for (const p of data) {
+    const x2 = p.x * p.x;
+    sumX += p.x;
+    sumX2 += x2;
+    sumX3 += x2 * p.x;
+    sumX4 += x2 * x2;
+    sumY += p.y;
+    sumXY += p.x * p.y;
+    sumX2Y += x2 * p.y;
+  }
+
+  // Solve system of linear equations using Cramer's rule for 3x3
+  const m = [
+    [n, sumX, sumX2],
+    [sumX, sumX2, sumX3],
+    [sumX2, sumX3, sumX4]
+  ];
+  const v = [sumY, sumXY, sumX2Y];
+
+  const det = (m: number[][]) => 
+    m[0][0]*(m[1][1]*m[2][2] - m[1][2]*m[2][1]) -
+    m[0][1]*(m[1][0]*m[2][2] - m[1][2]*m[2][0]) +
+    m[0][2]*(m[1][0]*m[2][1] - m[1][1]*m[2][0]);
+
+  const D = det(m);
+  if (D === 0) return null;
+
+  const replaceCol = (m: number[][], col: number, v: number[]) => {
+    const res = m.map(row => [...row]);
+    for (let i = 0; i < 3; i++) res[i][col] = v[i];
+    return res;
+  };
+
+  const a0 = det(replaceCol(m, 0, v)) / D;
+  const a1 = det(replaceCol(m, 1, v)) / D;
+  const a2 = det(replaceCol(m, 2, v)) / D;
+
+  return { coefficients: [a0, a1, a2] }; // y = a0 + a1*x + a2*x^2
+}
+
+/**
+ * Computes the Fast Fourier Transform of a real-valued array.
+ * The input length must be a power of 2.
+ */
+export function computeFFT(realData: number[]) {
+  const size = realData.length;
+  // Check if size is power of 2
+  if ((size & (size - 1)) !== 0) {
+    throw new Error("FFT input size must be a power of 2");
+  }
+
+  const f = new FFT(size);
+  const out = f.createComplexArray();
+  const inputComplex = f.createComplexArray();
+  
+  for (let i = 0; i < size; i++) {
+    inputComplex[2 * i] = realData[i];
+    inputComplex[2 * i + 1] = 0;
+  }
+
+  f.transform(out, inputComplex);
+  
+  // Calculate magnitudes
+  const magnitudes = [];
+  for (let i = 0; i < size / 2; i++) {
+    const re = out[2 * i];
+    const im = out[2 * i + 1];
+    magnitudes.push(Math.sqrt(re * re + im * im));
+  }
+  
+  return magnitudes;
+}
+
+/**
+ * Simple 4th-order Runge-Kutta (RK4) ODE solver.
+ * @param f The derivative function dy/dt = f(t, y)
+ * @param y0 Initial value
+ * @param t0 Initial time
+ * @param tEnd End time
+ * @param step Step size
+ */
+export function solveRK4(f: (t: number, y: number) => number, y0: number, t0: number, tEnd: number, step: number) {
+  const result = [{ t: t0, y: y0 }];
+  let y = y0;
+  for (let t = t0; t < tEnd; t += step) {
+    const k1 = f(t, y);
+    const k2 = f(t + step / 2, y + step * k1 / 2);
+    const k3 = f(t + step / 2, y + step * k2 / 2);
+    const k4 = f(t + step, y + step * k3);
+    
+    y = y + (step / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+    result.push({ t: t + step, y });
+  }
+  return result;
+}
+
+/**
+ * Performs a simple one-way ANOVA on multiple groups of data.
+ * @param groups Array of arrays of numbers
+ */
 export function oneWayANOVA(groups: number[][]) {
   const k = groups.length;
-  let n = 0;
-  let grandSum = 0;
-
+  let nTotal = 0;
+  let sumTotal = 0;
+  
   const groupStats = groups.map(g => {
-    let sum = 0;
-    for (let i = 0; i < g.length; i++) sum += g[i];
-    const mean = sum / g.length;
-    n += g.length;
-    grandSum += sum;
-    return { sum, mean, count: g.length, data: g };
+    const n = g.length;
+    const sum = g.reduce((a, b) => a + b, 0);
+    const mean = sum / n;
+    nTotal += n;
+    sumTotal += sum;
+    return { n, sum, mean, data: g };
   });
 
-  const grandMean = grandSum / n;
+  const overallMean = sumTotal / nTotal;
 
   let sst = 0; // Total Sum of Squares
-  let ssb = 0; // Between-group Sum of Squares
-  let ssw = 0; // Within-group Sum of Squares
+  let ssg = 0; // Between-group Sum of Squares
+  let sse = 0; // Within-group Sum of Squares
 
-  for (let i = 0; i < k; i++) {
-    const g = groupStats[i];
-    ssb += g.count * Math.pow(g.mean - grandMean, 2);
-    for (let j = 0; j < g.count; j++) {
-      const val = g.data[j];
-      sst += Math.pow(val - grandMean, 2);
-      ssw += Math.pow(val - g.mean, 2);
+  for (const stat of groupStats) {
+    ssg += stat.n * Math.pow(stat.mean - overallMean, 2);
+    for (const val of stat.data) {
+      sst += Math.pow(val - overallMean, 2);
+      sse += Math.pow(val - stat.mean, 2);
     }
   }
 
-  const dfb = k - 1;
-  const dfw = n - k;
-  const msb = dfb > 0 ? ssb / dfb : 0;
-  const msw = dfw > 0 ? ssw / dfw : 0;
-  const fValue = msw > 0 ? msb / msw : 0;
-
-  return { fValue, dfb, dfw, ssb, ssw, sst, msb, msw };
-}
-
-export function fft(real: Float64Array, imag: Float64Array): { real: Float64Array, imag: Float64Array } {
-  const n = real.length;
-  if (n <= 1) return { real: new Float64Array(real), imag: new Float64Array(imag) };
-
-  // Ensure n is a power of 2
-  if ((n & (n - 1)) !== 0) {
-    // Pad to next power of 2
-    const nextPow2 = Math.pow(2, Math.ceil(Math.log2(n)));
-    const paddedReal = new Float64Array(nextPow2);
-    const paddedImag = new Float64Array(nextPow2);
-    paddedReal.set(real);
-    paddedImag.set(imag);
-    return fft(paddedReal, paddedImag);
-  }
-
-  const outReal = new Float64Array(n);
-  const outImag = new Float64Array(n);
+  const dfg = k - 1;
+  const dfe = nTotal - k;
   
-  // Bit-reversal permutation
-  const shift = 1 + Math.clz32(n) - 1; // 32 - log2(n)
-  for (let i = 0; i < n; i++) {
-    // Reverse bits of i
-    let j = 0;
-    let temp = i;
-    for (let b = 0; b < Math.log2(n); b++) {
-      j = (j << 1) | (temp & 1);
-      temp >>= 1;
-    }
-    outReal[j] = real[i];
-    outImag[j] = imag[i];
-  }
+  const msg = ssg / dfg;
+  const mse = sse / dfe;
+  
+  const fValue = msg / mse;
 
-  // Cooley-Tukey decimation-in-time radix-2 FFT
-  for (let size = 2; size <= n; size *= 2) {
-    const halfSize = size / 2;
-    const theta = -2 * Math.PI / size;
-    const wReal = Math.cos(theta);
-    const wImag = Math.sin(theta);
-
-    for (let i = 0; i < n; i += size) {
-      let uReal = 1;
-      let uImag = 0;
-      for (let j = 0; j < halfSize; j++) {
-        const evenIndex = i + j;
-        const oddIndex = i + j + halfSize;
-
-        const tReal = uReal * outReal[oddIndex] - uImag * outImag[oddIndex];
-        const tImag = uReal * outImag[oddIndex] + uImag * outReal[oddIndex];
-
-        outReal[oddIndex] = outReal[evenIndex] - tReal;
-        outImag[oddIndex] = outImag[evenIndex] - tImag;
-        outReal[evenIndex] += tReal;
-        outImag[evenIndex] += tImag;
-
-        const nextUReal = uReal * wReal - uImag * wImag;
-        const nextUImag = uReal * wImag + uImag * wReal;
-        uReal = nextUReal;
-        uImag = nextUImag;
-      }
-    }
-  }
-
-  return { real: outReal, imag: outImag };
-}
-
-export function solveODE_RK4(
-  f: (t: number, y: Float64Array) => Float64Array,
-  t0: number,
-  y0: Float64Array,
-  tEnd: number,
-  stepSize: number
-): { t: Float64Array, y: Float64Array[] } {
-  const steps = Math.ceil((tEnd - t0) / stepSize);
-  const t = new Float64Array(steps + 1);
-  const y = new Array<Float64Array>(steps + 1);
-
-  t[0] = t0;
-  y[0] = new Float64Array(y0);
-
-  const numEqs = y0.length;
-  const k1 = new Float64Array(numEqs);
-  const k2 = new Float64Array(numEqs);
-  const k3 = new Float64Array(numEqs);
-  const k4 = new Float64Array(numEqs);
-  const tempY = new Float64Array(numEqs);
-
-  let currentT = t0;
-  let currentY = y[0];
-
-  for (let i = 1; i <= steps; i++) {
-    const h = Math.min(stepSize, tEnd - currentT);
-
-    const f1 = f(currentT, currentY);
-    for (let j = 0; j < numEqs; j++) {
-      k1[j] = f1[j];
-      tempY[j] = currentY[j] + (h / 2) * k1[j];
-    }
-
-    const f2 = f(currentT + h / 2, tempY);
-    for (let j = 0; j < numEqs; j++) {
-      k2[j] = f2[j];
-      tempY[j] = currentY[j] + (h / 2) * k2[j];
-    }
-
-    const f3 = f(currentT + h / 2, tempY);
-    for (let j = 0; j < numEqs; j++) {
-      k3[j] = f3[j];
-      tempY[j] = currentY[j] + h * k3[j];
-    }
-
-    const f4 = f(currentT + h, tempY);
-    for (let j = 0; j < numEqs; j++) {
-      k4[j] = f4[j];
-    }
-
-    const nextY = new Float64Array(numEqs);
-    for (let j = 0; j < numEqs; j++) {
-      nextY[j] = currentY[j] + (h / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]);
-    }
-
-    currentT += h;
-    currentY = nextY;
-
-    t[i] = currentT;
-    y[i] = currentY;
-  }
-
-  return { t, y };
+  return {
+    fValue,
+    dfg,
+    dfe,
+    ssg,
+    sse,
+    sst,
+    msg,
+    mse
+  };
 }

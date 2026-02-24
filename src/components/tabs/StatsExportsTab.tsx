@@ -19,15 +19,17 @@ function downloadCSV(data: any[], filename: string) {
   URL.revokeObjectURL(link.href);
 }
 
+const defaultRegression = { slope: 0, intercept: 0, rSquared: 0 };
+
 export default function StatsExportsTab() {
   const brtRegression = useMemo(() => {
-    const data: [number, number][] = cosmologyData.map((d) => [d.z, d.dL_BRT_computed]);
-    return linearRegression(data);
+    const data = cosmologyData.map((d) => ({ x: d.z, y: d.dL_BRT_computed }));
+    return linearRegression(data) ?? defaultRegression;
   }, []);
 
   const lcdmRegression = useMemo(() => {
-    const data: [number, number][] = cosmologyData.map((d) => [d.z, d.dL_LCDM_computed]);
-    return linearRegression(data);
+    const data = cosmologyData.map((d) => ({ x: d.z, y: d.dL_LCDM_computed }));
+    return linearRegression(data) ?? defaultRegression;
   }, []);
 
   const regressionChartData = useMemo(() => {
