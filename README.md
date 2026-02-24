@@ -43,7 +43,8 @@ Bounded Resonance Theory (BRT) is a unified, data‑driven scientific framework 
   \Delta S = \tanh(\sigma), \quad |\Delta S| < 1
   \]
 
-BRT is designed to be **empirically grounded**, **mathematically minimal**, and **testable** across more than 40 orders of magnitude.  
+BRT is designed to be **empirically grounded**, **mathematically minimal**, and **testable** across more than 40 orders of magnitude.
+
 This repository contains:
 
 - The full BRT manuscript (LaTeX)
