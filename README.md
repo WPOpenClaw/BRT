@@ -2,6 +2,12 @@
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
 ![Made with TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)
 # **📘 Bounded Resonance Theory (BRT)**  Stu Art(revdrstu at outlook dot com)
+## 📚 How to Cite
+
+If you use BRT in academic work, please cite:
+
+Art, Stu. *Bounded Resonance Theory*. GitHub, 2026.
+
 *A Minimal Wave‑Based Framework for Physics, Cosmology, and Emergence*
 
 <img src="brt.jpg" width="100%" alt="Bounded Resonance Theory">
