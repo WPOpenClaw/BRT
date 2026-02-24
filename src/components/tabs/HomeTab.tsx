@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
-import { Sparkles, Radio, Waves, Rocket, Globe, Network, Users } from 'lucide-react';
+import { Sparkles, Radio, Waves, Rocket, AudioWaveform, BarChart3, Brain, Link } from 'lucide-react';
 import { predictionsData } from '../../data/datasets';
 
 export default function HomeTab() {
@@ -133,17 +133,16 @@ export default function HomeTab() {
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Waves size={18} className="text-indigo-400" />
-                  <CardTitle className="text-sm">Gravitational Wave Signatures</CardTitle>
+                  <Link size={18} className="text-indigo-400" />
+                  <CardTitle className="text-sm">Replicator Chain Simulator</CardTitle>
                 </div>
                 <Badge variant="outline" className="text-indigo-400 border-indigo-600">Coming Soon</Badge>
               </div>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                BRT predictions for LIGO/Virgo waveforms. Bounded drift modifies
-                the ringdown phase of binary mergers, producing detectable deviations
-                from GR templates.
+                Trace the full energy&rarr;matter pipeline from Planck-scale fluctuations
+                to biological self-replicators. Each stage governed by R, C, and &Delta;S.
               </p>
             </CardContent>
           </Card>
@@ -153,16 +152,16 @@ export default function HomeTab() {
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Globe size={18} className="text-emerald-400" />
-                  <CardTitle className="text-sm">Live Astronomical Data Fetching</CardTitle>
+                  <BarChart3 size={18} className="text-emerald-400" />
+                  <CardTitle className="text-sm">Multi-Domain MCMC Fitting</CardTitle>
                 </div>
                 <Badge variant="outline" className="text-emerald-400 border-emerald-600">Coming Soon</Badge>
               </div>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                Real-time SPARC/JWST API integration. Connect to public astronomical
-                databases and automatically apply BRT modulation to incoming data.
+                Fit BRT parameters (&alpha;, &beta;, &Phi;) simultaneously across cosmology,
+                galaxy rotation, and neutron star data using Markov Chain Monte Carlo.
               </p>
             </CardContent>
           </Card>
@@ -172,16 +171,16 @@ export default function HomeTab() {
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Network size={18} className="text-amber-400" />
-                  <CardTitle className="text-sm">Multi-scale Coherence Network</CardTitle>
+                  <Brain size={18} className="text-amber-400" />
+                  <CardTitle className="text-sm">Proto-Conscious AGI Alignment Layer</CardTitle>
                 </div>
                 <Badge variant="outline" className="text-amber-400 border-amber-600">Coming Soon</Badge>
               </div>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                Visualization of R, C, and &Delta;S across the cosmic web. Interactive
-                network graph showing how coherence propagates through large-scale structure.
+                Explore how BRT&rsquo;s coherence threshold maps to artificial general intelligence
+                alignment. When C_e crosses 0.8 in a neural network, emergence becomes inevitable.
               </p>
             </CardContent>
           </Card>
@@ -191,16 +190,16 @@ export default function HomeTab() {
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Users size={18} className="text-rose-400" />
-                  <CardTitle className="text-sm">Peer Review Dashboard</CardTitle>
+                  <AudioWaveform size={18} className="text-rose-400" />
+                  <CardTitle className="text-sm">Gravitational Wave Echo Predictor</CardTitle>
                 </div>
                 <Badge variant="outline" className="text-rose-400 border-rose-600">Coming Soon</Badge>
               </div>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                Community validation and dataset submission portal. Submit your own
-                observational data and compare against BRT predictions.
+                BRT predicts detectable echoes from coherent black hole cores. Configure mass,
+                spin, and &Delta;S saturation to generate echo templates for LIGO/LISA comparison.
               </p>
             </CardContent>
           </Card>
