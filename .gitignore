@@ -7,3 +7,13 @@ coverage/
 .env*
 !.env.example
 *.db
+
+# LaTeX build artifacts
+*.aux
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.bbl
+*.blg
