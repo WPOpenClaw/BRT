@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+title: "Bounded Resonance Theory (BRT)"
+abstract: "A minimal wave-based framework for physics, cosmology, and emergence, built on resonance (R), cadence (C), and a bounded drift variable ΔS derived from Loop Quantum Gravity holonomy corrections. Includes reproducible simulations, empirical tests, and an interactive research environment."
+authors:
+  - family-names: "Art"
+    given-names: "Stu"
+    orcid: "https://orcid.org/0009-0004-8489-0449"
+version: "1.0.0"
+date-released: "2026-02-24"
+repository-code: "https://github.com/WPOpenClaw/BRT"
+license: "MIT"
+keywords:
+  - physics
+  - cosmology
+  - emergence
+  - quantum gravity
+  - resonance theory
+  - simulations
+  - reproducibility
+preferred-citation:
+  type: article
+  title: "Bounded Resonance Theory: A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence"
+  authors:
+    - family-names: "Art"
+      given-names: "Stu"
+      orcid: "https://orcid.org/0009-0004-8489-0449"
+  year: 2026
+  journal: "arXiv"
+  doi: ""
+  url: "https://github.com/WPOpenClaw/BRT"
