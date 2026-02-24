@@ -7,6 +7,7 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceLine,
 } from 'recharts';
 import { dnaData, explanationTexts } from '../../data/datasets';
+import { ChartTypeBadge } from '../ui/chart-type-badge';
 
 export default function BiologyTab() {
   const [showThreshold, setShowThreshold] = useState(true);
@@ -38,7 +39,10 @@ export default function BiologyTab() {
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base">DNA Evolution &amp; Emergence Thresholds</CardTitle>
+            <div className="flex items-center gap-3">
+              <CardTitle className="text-base">DNA Evolution &amp; Emergence Thresholds</CardTitle>
+              <ChartTypeBadge type="model" />
+            </div>
             <Button variant="outline" size="sm" onClick={loadExample}>Load Example</Button>
           </div>
         </CardHeader>

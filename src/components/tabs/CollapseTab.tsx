@@ -1,23 +1,22 @@
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
-import { Button } from '../ui/button';
-import { Slider } from '../ui/slider';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceDot,
 } from 'recharts';
 import { planckData, explanationTexts } from '../../data/datasets';
 import { calculateCoherenceSectorMass, calculateTrust } from '../../utils/calculations';
+import { DataSourceBadge } from '../ui/data-source-badge';
+import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { useParameters } from '../../contexts/ParameterContext';
 
 export default function CollapseTab() {
-  const [maxDensity, setMaxDensity] = useState(1.0);
-  const [boundingFactor, setBoundingFactor] = useState(0.995);
-
-  const loadExample = () => {
-    setMaxDensity(1.0);
-    setBoundingFactor(0.995);
-  };
+  const { params } = useParameters();
+  const maxDensity = params.maxDensity;
+  const boundingFactor = params.boundingFactor;
+  const alpha = params.alpha;
+  const beta = params.beta;
 
   const simData = useMemo(() => {
     const points = [];
@@ -36,6 +35,39 @@ export default function CollapseTab() {
     return points;
   }, [maxDensity, boundingFactor]);
 
+  // BH radial profile data: ΔS(r), T^c(r)
+  const bhRadialData = useMemo(() => {
+    const points = [];
+    for (let i = 1; i <= 60; i++) {
+      const r_rs = 1.01 + (i / 60) * 19; // r/r_s from 1.01 to 20
+      const z_grav = 1 / Math.sqrt(1 - 1 / r_rs) - 1;
+      const dS = (alpha * z_grav) / (1 + beta * z_grav);
+      const Tc = 1 / (1 - Math.min(dS, 0.999));
+      points.push({
+        r_rs: parseFloat(r_rs.toFixed(2)),
+        z_grav: parseFloat(z_grav.toFixed(4)),
+        deltaS: parseFloat(dS.toFixed(6)),
+        Tc: parseFloat(Math.min(Tc, 1000).toFixed(1)),
+      });
+    }
+    return points;
+  }, [alpha, beta]);
+
+  // Standalone T^c vs ΔS with annotated regimes
+  const tcData = useMemo(() => {
+    const points = [];
+    for (let i = 0; i <= 200; i++) {
+      const ds = i * 0.005; // 0 to 1.0
+      if (ds >= 1) continue;
+      const tc = 1 / (1 - ds);
+      points.push({
+        deltaS: parseFloat(ds.toFixed(4)),
+        Tc: parseFloat(Math.min(tc, 500).toFixed(1)),
+      });
+    }
+    return points;
+  }, []);
+
   return (
     <div className="space-y-6">
       <Card className="bg-slate-900 border-slate-700">
@@ -43,6 +75,7 @@ export default function CollapseTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Collapse</CardTitle>
             <Badge variant="secondary">Singularity Prevention</Badge>
+            <DataSourceBadge sourceId="lqg" />
           </div>
         </CardHeader>
         <CardContent>
@@ -50,73 +83,115 @@ export default function CollapseTab() {
         </CardContent>
       </Card>
 
-      {/* Guided Demo */}
+      {/* Collapse Simulation */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-base">Guided Demo</CardTitle>
-            <Button variant="outline" size="sm" onClick={loadExample}>Load Example</Button>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">&Delta;S and Coherence vs Density</CardTitle>
+            <ChartTypeBadge type="model" />
+            <DataSourceBadge sourceId="brt_paper" />
           </div>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs">
-                  <span className="text-slate-400">Max Density (&rho;/&rho;_P)</span>
-                  <span className="font-mono text-slate-300">{maxDensity.toFixed(2)}</span>
-                </div>
-                <Slider min={0.1} max={2.0} step={0.05} value={[maxDensity]} onValueChange={([v]) => setMaxDensity(v)} />
-              </div>
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs">
-                  <span className="text-slate-400">&Delta;S Saturation Limit</span>
-                  <span className="font-mono text-slate-300">{boundingFactor.toFixed(3)}</span>
-                </div>
-                <Slider min={0.9} max={0.999} step={0.001} value={[boundingFactor]} onValueChange={([v]) => setBoundingFactor(v)} />
-                <p className="text-[10px] text-slate-500">&Delta;S &lt; 1 always (bounded)</p>
-              </div>
-
-              <div className="bg-slate-800 rounded-lg p-3 mt-4">
-                <p className="text-xs text-slate-400 mb-2">Key Result:</p>
-                <p className="text-xs text-emerald-400">
-                  T&#x1D9C; remains finite ({simData[simData.length - 1]?.Tc.toFixed(0)}) even at &rho;/&rho;_P = {maxDensity.toFixed(2)}
-                </p>
-                <p className="text-xs text-amber-400 mt-1">
-                  C_e stays above threshold ({simData[simData.length - 1]?.Ce.toFixed(2)} &gt; 0.8)
-                </p>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                  <XAxis dataKey="density" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '\u03c1/\u03c1_P', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
+                  <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                  <Line yAxisId="left" type="monotone" dataKey="deltaS" name={'\u0394S (Bounded Drift)'} stroke="#34d399" strokeWidth={2} dot={false} />
+                  <Line yAxisId="right" type="monotone" dataKey="Ce" name="C_e (Coherence)" stroke="#fbbf24" strokeWidth={2} dot={false} />
+                </ComposedChart>
+              </ResponsiveContainer>
             </div>
-
-            <div className="md:col-span-2 space-y-4">
-              <div className="h-56">
-                <h4 className="text-xs font-medium text-slate-400 mb-2">&Delta;S and Coherence vs Density</h4>
-                <ResponsiveContainer width="100%" height="100%">
-                  <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                    <XAxis dataKey="density" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '\u03c1/\u03c1_P', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                    <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                    <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                    <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                    <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
-                    <Line yAxisId="left" type="monotone" dataKey="deltaS" name="\u0394S (Bounded Drift)" stroke="#34d399" strokeWidth={2} dot={false} />
-                    <Line yAxisId="right" type="monotone" dataKey="Ce" name="C_e (Coherence)" stroke="#fbbf24" strokeWidth={2} dot={false} />
-                  </ComposedChart>
-                </ResponsiveContainer>
-              </div>
-              <div className="h-56">
-                <h4 className="text-xs font-medium text-slate-400 mb-2">Time Compression T&#x1D9C; vs Density</h4>
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={simData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                    <XAxis dataKey="density" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '\u03c1/\u03c1_P', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                    <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                    <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                    <Line type="monotone" dataKey="Tc" name="T\u1D9C (Time Compression)" stroke="#f87171" strokeWidth={2} dot={false} />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={simData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                  <XAxis dataKey="density" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '\u03c1/\u03c1_P', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Line type="monotone" dataKey="Tc" name={'T\u1d9c (Time Compression)'} stroke="#f87171" strokeWidth={2} dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
             </div>
+          </div>
+          <div className="bg-slate-800 rounded-lg p-3 mt-4">
+            <p className="text-xs text-emerald-400">
+              T&#x1D9C; remains finite ({simData[simData.length - 1]?.Tc.toFixed(0)}) even at &rho;/&rho;_P = {maxDensity.toFixed(2)}
+            </p>
+            <p className="text-xs text-amber-400 mt-1">
+              C_e stays above threshold ({simData[simData.length - 1]?.Ce.toFixed(2)} &gt; 0.8)
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* BH Radial Profile */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Black Hole Radial Profile &Delta;S(r), T&#x1D9C;(r)</CardTitle>
+            <ChartTypeBadge type="derived" />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={bhRadialData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="r_rs" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'r / r_s', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '\u0394S(r)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'T\u1d9c(r)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Line yAxisId="left" type="monotone" dataKey="deltaS" name={'\u0394S(r)'} stroke="#34d399" strokeWidth={2} dot={false} />
+                <Line yAxisId="right" type="monotone" dataKey="Tc" name={'T\u1d9c(r)'} stroke="#f87171" strokeWidth={2} dot={false} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="mt-3 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
+            <p className="text-xs text-slate-400">
+              <strong className="text-slate-200">Gravitational redshift:</strong> z_grav(r) = 1/&radic;(1 &minus; r_s/r) &minus; 1 &nbsp;|&nbsp;
+              &Delta;S(r) = &alpha;&middot;z_grav / (1 + &beta;&middot;z_grav) &nbsp;|&nbsp;
+              T&#x1D9C;(r) = 1/(1 &minus; &Delta;S)
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Standalone T^c Visualization */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Time Compression T&#x1D9C; vs &Delta;S</CardTitle>
+            <ChartTypeBadge type="model" />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={tcData} margin={{ top: 5, right: 30, bottom: 25, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="deltaS" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '\u0394S', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'T\u1d9c = 1/(1-\u0394S)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} domain={[0, 500]} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Line type="monotone" dataKey="Tc" name={'T\u1d9c'} stroke="#f472b6" strokeWidth={3} dot={false} />
+                <ReferenceDot x={0.02} y={1.02} r={6} fill="#34d399" stroke="#34d399" label={{ value: 'Galaxy disk', fill: '#34d399', fontSize: 9, position: 'right' }} />
+                <ReferenceDot x={0.5} y={2} r={6} fill="#fbbf24" stroke="#fbbf24" label={{ value: 'Cluster shock', fill: '#fbbf24', fontSize: 9, position: 'right' }} />
+                <ReferenceDot x={0.95} y={20} r={6} fill="#f87171" stroke="#f87171" label={{ value: 'BH horizon', fill: '#f87171', fontSize: 9, position: 'right' }} />
+                <ReferenceDot x={0.995} y={200} r={6} fill="#818cf8" stroke="#818cf8" label={{ value: 'Planck density', fill: '#818cf8', fontSize: 9, position: 'left' }} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="mt-3 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
+            <p className="text-xs text-slate-400">
+              <strong className="text-pink-400">T&#x1D9C; = 1/(1 &minus; &Delta;S)</strong> &mdash; Time compression diverges as &Delta;S &rarr; 1, but since &Delta;S = tanh(&sigma;) is bounded below 1, T&#x1D9C; remains finite at all physical densities. Annotated points show typical values for different astrophysical regimes.
+            </p>
           </div>
         </CardContent>
       </Card>
@@ -126,7 +201,7 @@ export default function CollapseTab() {
         <CardHeader>
           <div className="flex items-center gap-3">
             <CardTitle className="text-base">Coherence-Sector Mass m&kappa;&sup2;(&Delta;S)</CardTitle>
-            <Badge variant="secondary">Lagrangian</Badge>
+            <ChartTypeBadge type="model" />
           </div>
         </CardHeader>
         <CardContent>
@@ -149,16 +224,15 @@ export default function CollapseTab() {
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 11 }} domain={[0, 1]} label={{ value: 'Trust', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 11 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
-                <Line yAxisId="left" type="monotone" dataKey="mKappa2" name="m\u03ba\u00b2(\u0394S)" stroke="#f472b6" strokeWidth={3} dot={false} />
-                <Line yAxisId="right" type="monotone" dataKey="trust" name="Trust = exp(-\u0394S)" stroke="#34d399" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+                <Line yAxisId="left" type="monotone" dataKey="mKappa2" name={'m\u03ba\u00b2(\u0394S)'} stroke="#f472b6" strokeWidth={3} dot={false} />
+                <Line yAxisId="right" type="monotone" dataKey="trust" name={'Trust = exp(-\u0394S)'} stroke="#34d399" strokeWidth={2} strokeDasharray="5 5" dot={false} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
           <div className="mt-3 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-xs text-slate-400">
               <strong className="text-pink-400">m&kappa;&sup2;(&Delta;S) = 1 + 1.25 &middot; &Delta;S / (1 &minus; &Delta;S)</strong> &mdash;
-              The coherence-sector mass diverges as &Delta;S &rarr; 1&sup-;, but since &Delta;S is bounded, the mass remains finite.
-              At the transitional drift &Delta;S = 0.25, the stability condition yields the universal resilience threshold ResTh = 0.8.
+              The coherence-sector mass diverges as &Delta;S &rarr; 1&#x207B;, but since &Delta;S is bounded, the mass remains finite.
             </p>
           </div>
         </CardContent>

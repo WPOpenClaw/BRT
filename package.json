@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "server": "tsx server/api.ts",
+    "dev:full": "npx concurrently \"npm run dev\" \"npm run server\""
   },
   "dependencies": {
     "@google/genai": "^1.29.0",

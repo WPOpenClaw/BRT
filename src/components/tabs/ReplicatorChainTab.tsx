@@ -5,6 +5,7 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceLine, Area,
 } from 'recharts';
 import { replicatorChainData, explanationTexts } from '../../data/datasets';
+import { ChartTypeBadge } from '../ui/chart-type-badge';
 
 export default function ReplicatorChainTab() {
   const chartData = replicatorChainData.map((d, i) => ({
@@ -35,7 +36,10 @@ export default function ReplicatorChainTab() {
       {/* Pipeline Visualization */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
-          <CardTitle className="text-base">Coherence Evolution Through Cosmic Pipeline</CardTitle>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Coherence Evolution Through Cosmic Pipeline</CardTitle>
+            <ChartTypeBadge type="model" />
+          </div>
         </CardHeader>
         <CardContent>
           <div className="h-80">

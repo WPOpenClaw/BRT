@@ -8,6 +8,7 @@ import {
 import { cosmologyData, sparcData, atomicData, clusterData, compactObjectData, dnaData, planckData } from '../../data/datasets';
 import { linearRegression } from '../../utils/advancedCalculations';
 import Papa from 'papaparse';
+import { ChartTypeBadge } from '../ui/chart-type-badge';
 
 function downloadCSV(data: any[], filename: string) {
   const csv = Papa.unparse(data);
@@ -118,7 +119,10 @@ export default function StatsExportsTab() {
       {/* Regression Chart */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
-          <CardTitle className="text-base">BRT vs &Lambda;CDM: Scatter + Regression</CardTitle>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">BRT vs &Lambda;CDM: Scatter + Regression</CardTitle>
+            <ChartTypeBadge type="derived" />
+          </div>
         </CardHeader>
         <CardContent>
           <div className="h-80">
