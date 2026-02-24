@@ -1,5 +1,5 @@
-// Updated BRT Calculation Engine
-// ΔS(z) = α * z / (1 + β * z) with defaults α=0.025, β=0.4
+// BRT Calculation Engine
+// ΔS(z) = α * z / (1 + β * z) with defaults α=1, β=1
 
 export function calculateDeltaS(z: number, alpha: number, beta: number): number {
   return (alpha * z) / (1 + beta * z);
