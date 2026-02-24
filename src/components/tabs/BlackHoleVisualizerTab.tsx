@@ -7,6 +7,8 @@ import { Badge } from '../ui/badge';
 import { Slider } from '../ui/slider';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 function EventHorizon({ radius, opacity }: { radius: number; opacity: number }) {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -82,7 +84,7 @@ function InfoLabels({ deltaS, Tc, Ce }: { deltaS: number; Tc: number; Ce: number
 }
 
 export default function BlackHoleVisualizerTab() {
-  const { params } = useParameters();
+  const { params, setParam, loadExample } = useParameters();
   const coreDensity = params.coreDensity;
   const deltaSaturation = params.deltaSaturation;
   const [showSlice, setShowSlice] = useState(false);
@@ -114,6 +116,12 @@ export default function BlackHoleVisualizerTab() {
           </p>
         </CardContent>
       </Card>
+
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => loadExample('blackhole')}>
+        <ParamSlider label="Core Density" value={coreDensity} min={0.1} max={2.0} step={0.05} format={(v) => v.toFixed(2)} onChange={(v) => setParam('coreDensity', v)} description="BH core density parameter" />
+        <ParamSlider label="ΔS Saturation" value={deltaSaturation} min={0.9} max={0.999} step={0.001} format={(v) => v.toFixed(3)} onChange={(v) => setParam('deltaSaturation', v)} description="Maximum drift bound" />
+      </GuidedDemo>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <Card className="bg-slate-900 border-slate-700 lg:col-span-1">

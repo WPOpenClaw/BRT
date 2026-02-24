@@ -6,9 +6,11 @@ import {
 } from 'recharts';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 export default function QuantumSimulatorTab() {
-  const { params } = useParameters();
+  const { params, setParam, loadExample } = useParameters();
   const driftRate = params.driftRate;
   const initialN = params.initialN;
   const [simData, setSimData] = useState<any[]>([]);
@@ -59,6 +61,12 @@ export default function QuantumSimulatorTab() {
           </p>
         </CardContent>
       </Card>
+
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => loadExample('quantumsim')}>
+        <ParamSlider label="Drift Rate" value={driftRate} min={0.01} max={0.5} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('driftRate', v)} description="Decoherence drift rate" />
+        <ParamSlider label="Initial N" value={initialN} min={1} max={20} step={1} format={(v) => v.toFixed(0)} onChange={(v) => setParam('initialN', v)} description="Initial quantum number" />
+      </GuidedDemo>
 
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>

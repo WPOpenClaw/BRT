@@ -9,9 +9,11 @@ import { sparcData, sparcRotationCurve, mondComparisonData, explanationTexts } f
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 export default function GalaxiesTab() {
-  const { params } = useParameters();
+  const { params, setParam, loadExample } = useParameters();
   const deltaS = params.galDeltaS;
   const couplingK = params.couplingK;
 
@@ -58,6 +60,12 @@ export default function GalaxiesTab() {
           <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.galaxies}</p>
         </CardContent>
       </Card>
+
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => loadExample('galaxies')}>
+        <ParamSlider label="Galactic ΔS" value={deltaS} min={0.01} max={0.5} step={0.01} format={(v) => v.toFixed(3)} onChange={(v) => setParam('galDeltaS', v)} description="Low drift in galactic disk" />
+        <ParamSlider label="Coupling k (R·C)" value={couplingK} min={0.1} max={2.0} step={0.05} format={(v) => v.toFixed(2)} onChange={(v) => setParam('couplingK', v)} description="Coherence coupling constant" />
+      </GuidedDemo>
 
       {/* Rotation Curve */}
       <Card className="bg-slate-900 border-slate-700">

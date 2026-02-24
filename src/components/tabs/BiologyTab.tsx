@@ -1,20 +1,19 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
-import { Button } from '../ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceLine,
 } from 'recharts';
 import { dnaData, explanationTexts } from '../../data/datasets';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 export default function BiologyTab() {
+  const { params, setParam, loadExample: loadCtxExample } = useParameters();
   const [showThreshold, setShowThreshold] = useState(true);
-
-  const loadExample = () => {
-    setShowThreshold(true);
-  };
 
   const chartData = dnaData.map((d) => ({
     ...d,
@@ -35,15 +34,18 @@ export default function BiologyTab() {
         </CardContent>
       </Card>
 
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => { loadCtxExample('biosandbox'); setShowThreshold(true); }}>
+        <ParamSlider label="Energy Gradient" value={params.energyGradient} min={0.1} max={5.0} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => setParam('energyGradient', v)} description="External energy input" />
+        <ParamSlider label="Mutation Rate" value={params.mutationRate} min={0.001} max={0.1} step={0.001} format={(v) => v.toFixed(3)} onChange={(v) => setParam('mutationRate', v)} description="Mutation-driven drift" />
+      </GuidedDemo>
+
       {/* DNA Evolution Chart */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <CardTitle className="text-base">DNA Evolution &amp; Emergence Thresholds</CardTitle>
-              <ChartTypeBadge type="model" />
-            </div>
-            <Button variant="outline" size="sm" onClick={loadExample}>Load Example</Button>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">DNA Evolution &amp; Emergence Thresholds</CardTitle>
+            <ChartTypeBadge type="model" />
           </div>
         </CardHeader>
         <CardContent>
