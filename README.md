@@ -207,11 +207,9 @@ GitHub: [https://github.com/WPOpenClaw](https://github.com/WPOpenClaw)
 
 ---
 
-If you want, I can also generate:
+TO-DO generate:
 
 - A **CONTRIBUTING.md**  
 - A **DATA_SOURCES.md** with citations  
 - A **ROADMAP.md** for the app  
 - A **landing page** for the GitHub repo  
-
-Just tell me what you’d like.
