@@ -1,6 +1,7 @@
 # **📘 Bounded Resonance Theory (BRT)**  Stu Art(revdrstu at outlook dot com)
-<img src="brt.jpg" width="100%" alt="Bounded Resonance Theory">
 *A Minimal Wave‑Based Framework for Physics, Cosmology, and Emergence*
+<img src="brt.jpg" width="100%" alt="Bounded Resonance Theory">
+
 Bounded Resonance Theory (BRT) is a unified, data‑driven scientific framework proposing that all physical and emergent structures arise from three primitives:
 
 - **Resonance (R)** — amplitude, stability, and mode structure  
