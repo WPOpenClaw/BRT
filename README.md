@@ -1,6 +1,8 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
 ![Made with TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)
+![Reproducible Research](https://img.shields.io/badge/reproducible-yes-brightgreen)
+
 # **📘 Bounded Resonance Theory (BRT)**
 ## 📚 How to Cite
 
