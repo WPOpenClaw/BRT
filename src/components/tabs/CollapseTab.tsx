@@ -6,7 +6,7 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceDot,
 } from 'recharts';
 import { planckData, explanationTexts } from '../../data/datasets';
-import { calculateCoherenceSectorMass, calculateTrust } from '../../utils/calculations';
+import { calculateCoherenceSectorMass, calculateTrust, calculateTimeCompression } from '../../utils/calculations';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { useParameters } from '../../contexts/ParameterContext';
@@ -61,7 +61,7 @@ export default function CollapseTab() {
     for (let i = 0; i <= 200; i++) {
       const ds = i * 0.005; // 0 to 1.0
       if (ds >= 1) continue;
-      const tc = 1 / (1 - ds);
+      const tc = calculateTimeCompression(ds);
       points.push({
         deltaS: parseFloat(ds.toFixed(4)),
         Tc: parseFloat(Math.min(tc, 500).toFixed(1)),
