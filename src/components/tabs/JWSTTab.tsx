@@ -95,7 +95,7 @@ export default function JWSTTab() {
               <ComposedChart data={correctionCurve} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
-                <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0.9, 1]} label={{ value: 'Correction Factor', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0.93, 1]} label={{ value: 'Correction Factor', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: '\u0394S(z)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
@@ -134,32 +134,35 @@ export default function JWSTTab() {
         </CardContent>
       </Card>
 
-      {/* Paper Comparison Table */}
+      {/* High-z Distance Data */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
-          <CardTitle className="text-base">High-z Distance Data (Paper Comparison)</CardTitle>
+          <CardTitle className="text-base">High-z Distance &amp; Mass Correction (LQG Integral)</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow className="border-slate-700 hover:bg-slate-800/50">
                 <TableHead className="text-slate-400">z</TableHead>
-                <TableHead className="text-slate-400">&Delta;S (Paper)</TableHead>
-                <TableHead className="text-slate-400">d_L BRT (Paper)</TableHead>
-                <TableHead className="text-indigo-400">&Phi;_hybrid (Paper)</TableHead>
+                <TableHead className="text-slate-400">&Delta;S</TableHead>
+                <TableHead className="text-slate-400">d_L BRT [Gpc]</TableHead>
+                <TableHead className="text-slate-400">d_L &Lambda;CDM [Gpc]</TableHead>
+                <TableHead className="text-indigo-400">Mass Correction</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {cosmologyData.map((row, i) => (
+              {cosmologyData.filter(row => row.z >= 7).map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
                   <TableCell className="font-medium text-slate-200">{row.z.toFixed(2)}</TableCell>
-                  <TableCell className="font-mono text-slate-300">{row.deltaS_paper.toFixed(4)}</TableCell>
-                  <TableCell className="font-mono text-slate-300">{row.dL_BRT_paper.toFixed(2)}</TableCell>
-                  <TableCell className="font-mono text-indigo-300">{row.Phi_hybrid_paper.toFixed(3)}</TableCell>
+                  <TableCell className="font-mono text-slate-300">{row.deltaS.toFixed(4)}</TableCell>
+                  <TableCell className="font-mono text-slate-300">{row.dL_BRT.toFixed(2)}</TableCell>
+                  <TableCell className="font-mono text-slate-300">{row.dL_LCDM.toFixed(2)}</TableCell>
+                  <TableCell className="font-mono text-indigo-300">{(row.mass_correction * 100).toFixed(1)}%</TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
+          <p className="text-xs text-slate-500 mt-3">At z &gt; 12, BRT predicts ~5% lower stellar masses than &Lambda;CDM, testable with upcoming JWST spectroscopy.</p>
         </CardContent>
       </Card>
 

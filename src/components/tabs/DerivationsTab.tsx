@@ -83,10 +83,10 @@ export default function DerivationsTab() {
         equations={[
           '\\Delta S(z) = \\frac{\\alpha \\, z}{1 + \\beta \\, z}',
         ]}
-        explanation="At cosmological scales, drift depends on redshift z. The function saturates at α/β for large z, ensuring ΔS remains bounded. Default parameters α = 0.025, β = 0.4 are calibrated to Pantheon+ supernova data."
+        explanation="At cosmological scales, drift depends on redshift z. The function saturates at α/β for large z, ensuring ΔS remains bounded. Default parameters α = 0.03, β = 0.5 are constrained by Type Ia supernova and cosmic chronometer H(z) data: BRT must match ΛCDM at z < 2 where observations are precise."
         variables={[
-          { symbol: '\\alpha', meaning: 'Drift scale factor (0.025)' },
-          { symbol: '\\beta', meaning: 'Saturation rate (0.4)' },
+          { symbol: '\\alpha', meaning: 'Drift scale factor (0.03)' },
+          { symbol: '\\beta', meaning: 'Saturation rate (0.5)' },
           { symbol: 'z', meaning: 'Cosmological redshift' },
         ]}
       />

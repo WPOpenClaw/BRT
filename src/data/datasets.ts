@@ -1,21 +1,25 @@
 // Hardcoded cosmology dataset
-// Computed with defaults: α=β=1, H₀=67.4 km/s/Mpc, Ω_m=0.315, Ω_Λ=0.685, Φ=0.1
+// Computed with defaults: α=0.03, β=0.5, H₀=67.4 km/s/Mpc, Ω_m=0.315, Ω_Λ=0.685, Φ=0.1
 // d_L via LQG integral: d_L^BRT = (1+z)(c/H₀)∫dz'/[E(z')√(1-ΔS²)]
 // LQG Friedmann: H² = (8πG/3)ρ(1-ρ/ρ_c), sech²σ = 1-ΔS²
-// Paper columns: full LQG numerical integration (different ΔS parameterization).
+// With α=0.03, β=0.5: ΔS stays small at low z (matching ΛCDM), grows to ~5% at z=16
+// Saturation limit: ΔS → α/β = 0.06 as z → ∞
 export const cosmologyData = [
-  { z: 8.10, deltaS_computed: 0.8901, dL_BRT_computed: 113.32, dL_LCDM_computed: 83.35, Phi_hybrid_computed: 0.1093, deltaS_paper: 0.9943, dL_BRT_paper: 51.26, Phi_hybrid_paper: 0.050 },
-  { z: 8.70, deltaS_computed: 0.8969, dL_BRT_computed: 124.36, dL_LCDM_computed: 90.44, Phi_hybrid_computed: 0.1142, deltaS_paper: 0.9952, dL_BRT_paper: 70.60, Phi_hybrid_paper: 0.074 },
-  { z: 9.20, deltaS_computed: 0.9020, dL_BRT_computed: 133.71, dL_LCDM_computed: 96.39, Phi_hybrid_computed: 0.1183, deltaS_paper: 0.9959, dL_BRT_paper: 90.74, Phi_hybrid_paper: 0.098 },
-  { z: 9.80, deltaS_computed: 0.9074, dL_BRT_computed: 145.12, dL_LCDM_computed: 103.57, Phi_hybrid_computed: 0.1231, deltaS_paper: 0.9965, dL_BRT_paper: 120.55, Phi_hybrid_paper: 0.121 },
-  { z: 10.50, deltaS_computed: 0.9130, dL_BRT_computed: 158.66, dL_LCDM_computed: 111.99, Phi_hybrid_computed: 0.1286, deltaS_paper: 0.9971, dL_BRT_paper: 164.39, Phi_hybrid_paper: 0.169 },
-  { z: 11.40, deltaS_computed: 0.9194, dL_BRT_computed: 176.42, dL_LCDM_computed: 122.90, Phi_hybrid_computed: 0.1357, deltaS_paper: 0.9976, dL_BRT_paper: 237.78, Phi_hybrid_paper: 0.216 },
-  { z: 11.90, deltaS_computed: 0.9225, dL_BRT_computed: 186.45, dL_LCDM_computed: 128.99, Phi_hybrid_computed: 0.1396, deltaS_paper: 0.9979, dL_BRT_paper: 288.15, Phi_hybrid_paper: 0.240 },
-  { z: 12.80, deltaS_computed: 0.9275, dL_BRT_computed: 204.77, dL_LCDM_computed: 140.01, Phi_hybrid_computed: 0.1466, deltaS_paper: 0.9982, dL_BRT_paper: 398.85, Phi_hybrid_paper: 0.287 },
-  { z: 13.60, deltaS_computed: 0.9315, dL_BRT_computed: 221.34, dL_LCDM_computed: 149.86, Phi_hybrid_computed: 0.1527, deltaS_paper: 0.9984, dL_BRT_paper: 521.93, Phi_hybrid_paper: 0.334 },
-  { z: 14.40, deltaS_computed: 0.9351, dL_BRT_computed: 238.15, dL_LCDM_computed: 159.75, Phi_hybrid_computed: 0.1589, deltaS_paper: 0.9986, dL_BRT_paper: 671.60, Phi_hybrid_paper: 0.382 },
-  { z: 15.20, deltaS_computed: 0.9383, dL_BRT_computed: 255.19, dL_LCDM_computed: 169.68, Phi_hybrid_computed: 0.1649, deltaS_paper: 0.9988, dL_BRT_paper: 851.26, Phi_hybrid_paper: 0.429 },
-  { z: 16.00, deltaS_computed: 0.9412, dL_BRT_computed: 272.45, dL_LCDM_computed: 179.66, Phi_hybrid_computed: 0.1710, deltaS_paper: 0.9989, dL_BRT_paper: 1064.40, Phi_hybrid_paper: 0.500 },
+  { z: 0.50, deltaS: 0.012000, dL_BRT: 2.93, dL_LCDM: 2.93, Phi_hybrid: 0.0965, pct_enhancement: 0.002, mass_correction: 0.988000 },
+  { z: 1.00, deltaS: 0.020000, dL_BRT: 6.80, dL_LCDM: 6.80, Phi_hybrid: 0.1899, pct_enhancement: 0.007, mass_correction: 0.980000 },
+  { z: 2.00, deltaS: 0.030000, dL_BRT: 15.94, dL_LCDM: 15.94, Phi_hybrid: 0.2795, pct_enhancement: 0.016, mass_correction: 0.970000 },
+  { z: 3.00, deltaS: 0.036000, dL_BRT: 26.03, dL_LCDM: 26.02, Phi_hybrid: 0.3677, pct_enhancement: 0.023, mass_correction: 0.964000 },
+  { z: 5.00, deltaS: 0.042857, dL_BRT: 47.69, dL_LCDM: 47.68, Phi_hybrid: 0.4533, pct_enhancement: 0.033, mass_correction: 0.957143 },
+  { z: 7.00, deltaS: 0.046667, dL_BRT: 70.51, dL_LCDM: 70.48, Phi_hybrid: 0.5387, pct_enhancement: 0.040, mass_correction: 0.953333 },
+  { z: 8.00, deltaS: 0.048000, dL_BRT: 82.20, dL_LCDM: 82.17, Phi_hybrid: 0.6247, pct_enhancement: 0.042, mass_correction: 0.952000 },
+  { z: 9.00, deltaS: 0.049091, dL_BRT: 94.05, dL_LCDM: 94.01, Phi_hybrid: 0.7104, pct_enhancement: 0.044, mass_correction: 0.950909 },
+  { z: 10.00, deltaS: 0.050000, dL_BRT: 106.02, dL_LCDM: 105.97, Phi_hybrid: 0.7960, pct_enhancement: 0.046, mass_correction: 0.950000 },
+  { z: 11.00, deltaS: 0.050769, dL_BRT: 118.10, dL_LCDM: 118.04, Phi_hybrid: 0.8814, pct_enhancement: 0.048, mass_correction: 0.949231 },
+  { z: 12.00, deltaS: 0.051429, dL_BRT: 130.28, dL_LCDM: 130.21, Phi_hybrid: 0.9666, pct_enhancement: 0.049, mass_correction: 0.948571 },
+  { z: 13.00, deltaS: 0.052000, dL_BRT: 142.54, dL_LCDM: 142.47, Phi_hybrid: 1.0518, pct_enhancement: 0.051, mass_correction: 0.948000 },
+  { z: 14.00, deltaS: 0.052500, dL_BRT: 154.88, dL_LCDM: 154.80, Phi_hybrid: 1.1368, pct_enhancement: 0.052, mass_correction: 0.947500 },
+  { z: 15.00, deltaS: 0.052941, dL_BRT: 167.29, dL_LCDM: 167.20, Phi_hybrid: 1.2218, pct_enhancement: 0.053, mass_correction: 0.947059 },
+  { z: 16.00, deltaS: 0.053333, dL_BRT: 179.75, dL_LCDM: 179.66, Phi_hybrid: 1.3067, pct_enhancement: 0.054, mass_correction: 0.946667 },
 ];
 
 // Planck-scale simulation data

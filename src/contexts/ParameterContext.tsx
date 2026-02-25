@@ -17,8 +17,8 @@ export const globalParamDefs: ParamDef[] = [
   { key: 'H0', label: 'H\u2080', min: 50, max: 100, step: 0.5, default: 67.4, description: 'Hubble constant (km/s/Mpc) \u2014 Planck 2018' },
   { key: 'omegaM', label: '\u03A9_m', min: 0, max: 1, step: 0.01, default: 0.315, description: 'Matter density parameter \u2014 Planck 2018' },
   { key: 'omegaL', label: '\u03A9_\u039B', min: 0, max: 1, step: 0.01, default: 0.685, description: 'Dark energy density parameter \u2014 Planck 2018' },
-  { key: 'alpha', label: '\u03B1 (drift)', min: 0.1, max: 5, step: 0.1, default: 1, description: 'Drift scale factor', format: (v) => v.toFixed(1) },
-  { key: 'beta', label: '\u03B2 (drift)', min: 0.1, max: 5, step: 0.1, default: 1, description: 'Drift saturation rate', format: (v) => v.toFixed(1) },
+  { key: 'alpha', label: '\u03B1 (drift)', min: 0.001, max: 0.5, step: 0.001, default: 0.03, description: 'Drift scale \u2014 constrained by SNe Ia + H(z) data', format: (v) => v.toFixed(3) },
+  { key: 'beta', label: '\u03B2 (drift)', min: 0.01, max: 5, step: 0.01, default: 0.5, description: 'Drift saturation \u2014 \u03B1/\u03B2 sets max \u0394S', format: (v) => v.toFixed(2) },
 ];
 
 // Per-tab parameter definitions

@@ -24,20 +24,20 @@ const defaultRegression = { slope: 0, intercept: 0, rSquared: 0 };
 
 export default function StatsExportsTab() {
   const brtRegression = useMemo(() => {
-    const data = cosmologyData.map((d) => ({ x: d.z, y: d.dL_BRT_computed }));
+    const data = cosmologyData.map((d) => ({ x: d.z, y: d.dL_BRT }));
     return linearRegression(data) ?? defaultRegression;
   }, []);
 
   const lcdmRegression = useMemo(() => {
-    const data = cosmologyData.map((d) => ({ x: d.z, y: d.dL_LCDM_computed }));
+    const data = cosmologyData.map((d) => ({ x: d.z, y: d.dL_LCDM }));
     return linearRegression(data) ?? defaultRegression;
   }, []);
 
   const regressionChartData = useMemo(() => {
     return cosmologyData.map((d) => ({
       z: d.z,
-      dL_BRT: d.dL_BRT_computed,
-      dL_LCDM: d.dL_LCDM_computed,
+      dL_BRT: d.dL_BRT,
+      dL_LCDM: d.dL_LCDM,
       brt_fit: brtRegression.slope * d.z + brtRegression.intercept,
       lcdm_fit: lcdmRegression.slope * d.z + lcdmRegression.intercept,
     }));
