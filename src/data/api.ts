@@ -111,8 +111,8 @@ export async function fetchJADESCatalog(): Promise<{ data: any; source: string }
     return {
       data: cosmologyData.map(d => ({
         redshift: d.z,
-        deltaS: d.deltaS_paper,
-        dL_BRT: d.dL_BRT_paper,
+        deltaS: d.deltaS,
+        dL_BRT: d.dL_BRT,
       })),
       source: 'fallback',
     };

@@ -1,5 +1,6 @@
 // BRT Calculation Engine
-// ΔS(z) = α * z / (1 + β * z) with defaults α=1, β=1
+// ΔS(z) = α * z / (1 + β * z) with defaults α=0.03, β=0.5
+// Constrained by: SNe Ia (z<2 match ΛCDM), cosmic chronometer H(z), JWST mass tension
 
 export function calculateDeltaS(z: number, alpha: number, beta: number): number {
   return (alpha * z) / (1 + beta * z);
