@@ -7,7 +7,7 @@ export function calculateDeltaS(z: number, alpha: number, beta: number): number 
 
 export function calculateLambdaCDM_dL(z: number, H0: number, omegaM: number, omegaL: number): number {
   const c = 299792.458; // speed of light in km/s
-  const steps = 500;
+  const steps = 1000;
   const dz = z / steps;
   let integral = 0;
   for (let i = 0; i < steps; i++) {
@@ -28,7 +28,7 @@ export function calculateBRT_dL(
   H0: number, omegaM: number, omegaL: number
 ): number {
   const c = 299792.458; // km/s
-  const steps = 500;
+  const steps = 1000;
   const dz = z / steps;
   let integral = 0;
   for (let i = 0; i < steps; i++) {
