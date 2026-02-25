@@ -53,3 +53,12 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: oklch(0.372 0.013 258);
 }
+
+/* Better readability for scientific content */
+.katex {
+  font-size: 1.1em;
+}
+
+.katex-display {
+  margin: 0.75em 0;
+}

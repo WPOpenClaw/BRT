@@ -53,7 +53,7 @@ export default function StatsExportsTab() {
           </div>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-slate-300 leading-relaxed">
+          <p className="text-base text-slate-300 leading-relaxed">
             Side-by-side regression analysis for BRT vs &Lambda;CDM (z vs d_L). Export any dataset as CSV.
           </p>
         </CardContent>
@@ -65,7 +65,7 @@ export default function StatsExportsTab() {
           <CardTitle className="text-base text-indigo-300">What this analysis shows</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-slate-300 leading-relaxed">
+          <p className="text-base text-slate-300 leading-relaxed">
             This analysis compares BRT and &Lambda;CDM luminosity distance predictions across high-redshift
             data (z&nbsp;=&nbsp;8.1&ndash;16.0). Both models show strong linear trends in this regime. BRT&rsquo;s bounded
             drift &Delta;S produces systematically larger d_L values, which reduces inferred galaxy masses
@@ -144,10 +144,10 @@ export default function StatsExportsTab() {
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={regressionChartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'd_L', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'd_L', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Scatter dataKey="dL_BRT" name="BRT Data" fill="#818cf8" shape="circle" />
                 <Scatter dataKey="dL_LCDM" name="\u039bCDM Data" fill="#f87171" shape="diamond" />
                 <Line type="monotone" dataKey="brt_fit" name="BRT Fit" stroke="#818cf8" strokeWidth={1} strokeDasharray="5 5" dot={false} />

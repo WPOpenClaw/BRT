@@ -113,12 +113,12 @@ export default function BioEmergenceSandboxTab() {
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Time (Myr)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Time (Myr)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
+                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                   <Line type="monotone" dataKey="Ce" name="Integrated Coherence (C_e)" stroke="#34d399" strokeWidth={3} dot={false} />
-                  <ReferenceLine y={0.8} stroke="#f87171" strokeDasharray="5 5" label={{ value: 'Threshold (0.8)', fill: '#f87171', fontSize: 13, position: 'right' }} />
+                  <ReferenceLine y={0.8} stroke="#f87171" strokeDasharray="5 5" label={{ value: 'Threshold (0.8)', fill: '#f87171', fontSize: 14, position: 'right' }} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -127,8 +127,8 @@ export default function BioEmergenceSandboxTab() {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 13 }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 14 }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                   <Line type="monotone" dataKey="deltaS" name={'\u0394S'} stroke="#818cf8" strokeWidth={2} dot={false} />
                 </LineChart>

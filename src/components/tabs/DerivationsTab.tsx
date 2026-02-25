@@ -26,7 +26,7 @@ function DerivationSection({ title, badge, equations, explanation, variables }: 
             <BlockMath key={i} math={eq} />
           ))}
         </div>
-        <p className="text-sm text-slate-300 leading-relaxed">{explanation}</p>
+        <p className="text-base text-slate-300 leading-relaxed">{explanation}</p>
         {variables && variables.length > 0 && (
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2 pt-2">
             {variables.map((v, i) => (

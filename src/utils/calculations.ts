@@ -70,6 +70,12 @@ export function calculateTrust(deltaS: number): number {
   return Math.exp(-deltaS);
 }
 
+// Time Compression: T^c = 1 / (1 - ΔS)
+export function calculateTimeCompression(deltaS: number): number {
+  const denom = Math.max(1 - deltaS, 1e-10);
+  return 1 / denom;
+}
+
 // LQG curvature replacement: F → sin(μK)/μ
 export function calculateCurvatureReplacement(mu: number, K: number): number {
   if (Math.abs(mu) < 1e-15) return K;

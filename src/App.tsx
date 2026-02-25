@@ -93,10 +93,10 @@ export default function App() {
               <Waves size={22} className="text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight">
+              <h1 className="text-2xl font-bold tracking-tight">
                 WPOpenClaw / BRT: Bounded Resonance Theory
               </h1>
-              <p className="text-sm text-slate-400 font-medium">
+              <p className="text-base text-slate-400 font-medium">
                 Unified Framework for Cosmology, Quantum Mechanics &amp; Emergence
               </p>
             </div>
@@ -119,7 +119,7 @@ export default function App() {
                         <TabsTrigger
                           key={tab.value}
                           value={tab.value}
-                          className="rounded-none border-b-2 border-transparent data-[state=active]:border-indigo-500 data-[state=active]:bg-transparent data-[state=active]:text-indigo-400 data-[state=active]:shadow-none px-4 py-3 text-[13px] font-medium text-slate-400 hover:text-slate-200 transition-colors"
+                          className="rounded-none border-b-2 border-transparent data-[state=active]:border-indigo-500 data-[state=active]:bg-transparent data-[state=active]:text-indigo-400 data-[state=active]:shadow-none px-4 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors"
                         >
                           <Icon size={16} className="mr-1.5" />
                           {tab.label}
@@ -133,7 +133,7 @@ export default function App() {
           </div>
 
           <main className="flex-1 overflow-y-auto">
-            <div className="max-w-[1400px] mx-auto px-6 py-6">
+            <div className="max-w-[1400px] mx-auto px-6 py-8">
               <TabsContent value="home"><HomeTab /></TabsContent>
               <TabsContent value="cosmology"><CosmologyTab /></TabsContent>
               <TabsContent value="galaxies"><GalaxiesTab /></TabsContent>

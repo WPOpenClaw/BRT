@@ -53,14 +53,14 @@ export default function CosmologyTab() {
           </div>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.cosmology}</p>
+          <p className="text-base text-slate-300 leading-relaxed">{explanationTexts.cosmology}</p>
         </CardContent>
       </Card>
 
       {/* Guided Demo */}
       <GuidedDemo onLoadExample={() => loadExample('cosmology')}>
-        <ParamSlider label="α (drift scale)" value={alpha} min={0.001} max={0.2} step={0.001} format={(v) => v.toFixed(3)} onChange={(v) => setParam('alpha', v)} description="Drift scale factor" />
-        <ParamSlider label="β (saturation)" value={beta} min={0.01} max={2} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('beta', v)} description="Drift saturation rate" />
+        <ParamSlider label="α (drift scale)" value={alpha} min={0.1} max={5} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => setParam('alpha', v)} description="Drift scale factor (paper default: 1)" />
+        <ParamSlider label="β (saturation)" value={beta} min={0.1} max={5} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => setParam('beta', v)} description="Drift saturation rate (paper default: 1)" />
         <ParamSlider label="H₀ (km/s/Mpc)" value={H0} min={50} max={100} step={0.5} onChange={(v) => setParam('H0', v)} description="Hubble constant" />
         <ParamSlider label="Ω_m" value={omegaM} min={0} max={1} step={0.01} onChange={(v) => setParam('omegaM', v)} description="Matter density" />
         <ParamSlider label="Ω_Λ" value={omegaL} min={0} max={1} step={0.01} onChange={(v) => setParam('omegaL', v)} description="Dark energy density" />
@@ -81,10 +81,10 @@ export default function CosmologyTab() {
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={guidedData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'd_L(z)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'd_L(z)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Line type="monotone" dataKey="dL_BRT" name="BRT Model" stroke="#818cf8" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="dL_LCDM" name={'\u039bCDM'} stroke="#f87171" strokeWidth={2} strokeDasharray="5 5" dot={false} />
               </ComposedChart>
@@ -97,8 +97,8 @@ export default function CosmologyTab() {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={guidedData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} />
+                  <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                   <Line type="monotone" dataKey="deltaS" name={'\u0394S'} stroke="#34d399" strokeWidth={2} dot={false} />
                 </LineChart>
@@ -109,8 +109,8 @@ export default function CosmologyTab() {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={guidedData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} />
+                  <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                   <Line type="monotone" dataKey="Phi_hybrid" name={'\u03a6_hybrid'} stroke="#fbbf24" strokeWidth={2} dot={false} />
                 </LineChart>
