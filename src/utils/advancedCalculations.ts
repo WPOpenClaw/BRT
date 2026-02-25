@@ -1,5 +1,3 @@
-import FFT from 'fft.js';
-
 /**
  * Performs simple linear regression on a set of points.
  * @param data Array of {x, y} points
@@ -93,32 +91,31 @@ export function polynomialRegression(data: { x: number; y: number }[], degree: n
  * Computes the Fast Fourier Transform of a real-valued array.
  * The input length must be a power of 2.
  */
-export function computeFFT(realData: number[]) {
+export async function computeFFT(realData: number[]) {
   const size = realData.length;
-  // Check if size is power of 2
   if ((size & (size - 1)) !== 0) {
     throw new Error("FFT input size must be a power of 2");
   }
 
+  const FFT = (await import('fft.js')).default;
   const f = new FFT(size);
   const out = f.createComplexArray();
   const inputComplex = f.createComplexArray();
-  
+
   for (let i = 0; i < size; i++) {
     inputComplex[2 * i] = realData[i];
     inputComplex[2 * i + 1] = 0;
   }
 
   f.transform(out, inputComplex);
-  
-  // Calculate magnitudes
+
   const magnitudes = [];
   for (let i = 0; i < size / 2; i++) {
     const re = out[2 * i];
     const im = out[2 * i + 1];
     magnitudes.push(Math.sqrt(re * re + im * im));
   }
-  
+
   return magnitudes;
 }
 
