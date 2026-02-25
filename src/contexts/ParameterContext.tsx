@@ -62,6 +62,14 @@ export const tabParamDefs: Record<string, ParamDef[]> = {
     { key: 'cambrianDrift', label: 'Drift Rate', min: 0.001, max: 0.1, step: 0.001, default: 0.003, description: 'Mutation-driven entropy drift', format: (v) => v.toFixed(3) },
     { key: 'cambrianCoupling', label: 'Neighbor Coupling', min: 0.0, max: 1.0, step: 0.05, default: 0.3, description: 'Lattice neighbor influence strength', format: (v) => v.toFixed(2) },
   ],
+  baryogenesis: [
+    { key: 'coherenceScale', label: 'Coherence Scale', min: 0.1, max: 5.0, step: 0.1, default: 1.0, description: 'Coherence amplification factor', format: (v) => v.toFixed(1) },
+    { key: 'cpViolation', label: 'CP Violation', min: 0.001, max: 1.0, step: 0.001, default: 0.1, description: 'CP violation strength', format: (v) => v.toFixed(3) },
+  ],
+  qgp: [
+    { key: 'driftScale', label: 'Drift Scale', min: 0.5, max: 2.0, step: 0.1, default: 1.0, description: 'QGP drift scale factor', format: (v) => v.toFixed(1) },
+    { key: 'viscosityFactor', label: 'Viscosity Factor', min: 0.5, max: 2.0, step: 0.1, default: 1.0, description: 'Viscosity scaling factor', format: (v) => v.toFixed(1) },
+  ],
 };
 
 // Build defaults map
