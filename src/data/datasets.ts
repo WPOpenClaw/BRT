@@ -1,22 +1,21 @@
 // Hardcoded cosmology dataset
 // Computed with defaults: α=β=1, H₀=67.4 km/s/Mpc, Ω_m=0.315, Ω_Λ=0.685, Φ=0.1
-// d_L in Gpc. Self-consistency: dL_BRT / dL_LCDM = (1-ΔS) holds exactly.
-// From effective metric g_μν = (1-ΔS)η_μν: distances CONTRACT by (1-ΔS) at high z,
-// reducing inferred luminosity/mass and resolving JWST high-z tension.
-// Paper columns use different ΔS parameterization (full LQG numerical integration).
+// d_L via LQG integral: d_L^BRT = (1+z)(c/H₀)∫dz'/[E(z')√(1-ΔS²)]
+// LQG Friedmann: H² = (8πG/3)ρ(1-ρ/ρ_c), sech²σ = 1-ΔS²
+// Paper columns: full LQG numerical integration (different ΔS parameterization).
 export const cosmologyData = [
-  { z: 8.10, deltaS_computed: 0.8901, dL_BRT_computed: 9.16, dL_LCDM_computed: 83.35, Phi_hybrid_computed: 0.0089, deltaS_paper: 0.9943, dL_BRT_paper: 0.48, Phi_hybrid_paper: 0.007 },
-  { z: 8.70, deltaS_computed: 0.8969, dL_BRT_computed: 9.32, dL_LCDM_computed: 90.44, Phi_hybrid_computed: 0.0088, deltaS_paper: 0.9952, dL_BRT_paper: 0.43, Phi_hybrid_paper: 0.007 },
-  { z: 9.20, deltaS_computed: 0.9020, dL_BRT_computed: 9.45, dL_LCDM_computed: 96.39, Phi_hybrid_computed: 0.0087, deltaS_paper: 0.9959, dL_BRT_paper: 0.40, Phi_hybrid_paper: 0.007 },
-  { z: 9.80, deltaS_computed: 0.9074, dL_BRT_computed: 9.59, dL_LCDM_computed: 103.57, Phi_hybrid_computed: 0.0085, deltaS_paper: 0.9965, dL_BRT_paper: 0.36, Phi_hybrid_paper: 0.007 },
-  { z: 10.50, deltaS_computed: 0.9130, dL_BRT_computed: 9.74, dL_LCDM_computed: 111.99, Phi_hybrid_computed: 0.0084, deltaS_paper: 0.9971, dL_BRT_paper: 0.32, Phi_hybrid_paper: 0.007 },
-  { z: 11.40, deltaS_computed: 0.9194, dL_BRT_computed: 9.91, dL_LCDM_computed: 122.90, Phi_hybrid_computed: 0.0083, deltaS_paper: 0.9976, dL_BRT_paper: 0.29, Phi_hybrid_paper: 0.007 },
-  { z: 11.90, deltaS_computed: 0.9225, dL_BRT_computed: 10.00, dL_LCDM_computed: 128.99, Phi_hybrid_computed: 0.0082, deltaS_paper: 0.9979, dL_BRT_paper: 0.27, Phi_hybrid_paper: 0.007 },
-  { z: 12.80, deltaS_computed: 0.9275, dL_BRT_computed: 10.15, dL_LCDM_computed: 140.01, Phi_hybrid_computed: 0.0081, deltaS_paper: 0.9982, dL_BRT_paper: 0.25, Phi_hybrid_paper: 0.007 },
-  { z: 13.60, deltaS_computed: 0.9315, dL_BRT_computed: 10.26, dL_LCDM_computed: 149.86, Phi_hybrid_computed: 0.0080, deltaS_paper: 0.9984, dL_BRT_paper: 0.24, Phi_hybrid_paper: 0.007 },
-  { z: 14.40, deltaS_computed: 0.9351, dL_BRT_computed: 10.37, dL_LCDM_computed: 159.75, Phi_hybrid_computed: 0.0080, deltaS_paper: 0.9986, dL_BRT_paper: 0.22, Phi_hybrid_paper: 0.007 },
-  { z: 15.20, deltaS_computed: 0.9383, dL_BRT_computed: 10.47, dL_LCDM_computed: 169.68, Phi_hybrid_computed: 0.0079, deltaS_paper: 0.9988, dL_BRT_paper: 0.20, Phi_hybrid_paper: 0.007 },
-  { z: 16.00, deltaS_computed: 0.9412, dL_BRT_computed: 10.57, dL_LCDM_computed: 179.66, Phi_hybrid_computed: 0.0078, deltaS_paper: 0.9989, dL_BRT_paper: 0.20, Phi_hybrid_paper: 0.007 },
+  { z: 8.10, deltaS_computed: 0.8901, dL_BRT_computed: 113.32, dL_LCDM_computed: 83.35, Phi_hybrid_computed: 0.1093, deltaS_paper: 0.9943, dL_BRT_paper: 51.26, Phi_hybrid_paper: 0.050 },
+  { z: 8.70, deltaS_computed: 0.8969, dL_BRT_computed: 124.36, dL_LCDM_computed: 90.44, Phi_hybrid_computed: 0.1142, deltaS_paper: 0.9952, dL_BRT_paper: 70.60, Phi_hybrid_paper: 0.074 },
+  { z: 9.20, deltaS_computed: 0.9020, dL_BRT_computed: 133.71, dL_LCDM_computed: 96.39, Phi_hybrid_computed: 0.1183, deltaS_paper: 0.9959, dL_BRT_paper: 90.74, Phi_hybrid_paper: 0.098 },
+  { z: 9.80, deltaS_computed: 0.9074, dL_BRT_computed: 145.12, dL_LCDM_computed: 103.57, Phi_hybrid_computed: 0.1231, deltaS_paper: 0.9965, dL_BRT_paper: 120.55, Phi_hybrid_paper: 0.121 },
+  { z: 10.50, deltaS_computed: 0.9130, dL_BRT_computed: 158.66, dL_LCDM_computed: 111.99, Phi_hybrid_computed: 0.1286, deltaS_paper: 0.9971, dL_BRT_paper: 164.39, Phi_hybrid_paper: 0.169 },
+  { z: 11.40, deltaS_computed: 0.9194, dL_BRT_computed: 176.42, dL_LCDM_computed: 122.90, Phi_hybrid_computed: 0.1357, deltaS_paper: 0.9976, dL_BRT_paper: 237.78, Phi_hybrid_paper: 0.216 },
+  { z: 11.90, deltaS_computed: 0.9225, dL_BRT_computed: 186.45, dL_LCDM_computed: 128.99, Phi_hybrid_computed: 0.1396, deltaS_paper: 0.9979, dL_BRT_paper: 288.15, Phi_hybrid_paper: 0.240 },
+  { z: 12.80, deltaS_computed: 0.9275, dL_BRT_computed: 204.77, dL_LCDM_computed: 140.01, Phi_hybrid_computed: 0.1466, deltaS_paper: 0.9982, dL_BRT_paper: 398.85, Phi_hybrid_paper: 0.287 },
+  { z: 13.60, deltaS_computed: 0.9315, dL_BRT_computed: 221.34, dL_LCDM_computed: 149.86, Phi_hybrid_computed: 0.1527, deltaS_paper: 0.9984, dL_BRT_paper: 521.93, Phi_hybrid_paper: 0.334 },
+  { z: 14.40, deltaS_computed: 0.9351, dL_BRT_computed: 238.15, dL_LCDM_computed: 159.75, Phi_hybrid_computed: 0.1589, deltaS_paper: 0.9986, dL_BRT_paper: 671.60, Phi_hybrid_paper: 0.382 },
+  { z: 15.20, deltaS_computed: 0.9383, dL_BRT_computed: 255.19, dL_LCDM_computed: 169.68, Phi_hybrid_computed: 0.1649, deltaS_paper: 0.9988, dL_BRT_paper: 851.26, Phi_hybrid_paper: 0.429 },
+  { z: 16.00, deltaS_computed: 0.9412, dL_BRT_computed: 272.45, dL_LCDM_computed: 179.66, Phi_hybrid_computed: 0.1710, deltaS_paper: 0.9989, dL_BRT_paper: 1064.40, Phi_hybrid_paper: 0.500 },
 ];
 
 // Planck-scale simulation data
@@ -144,7 +143,7 @@ export const mondComparisonData = [
 
 // Explanation texts (verbatim from specification)
 export const explanationTexts: Record<string, string> = {
-  cosmology: "BRT modifies luminosity distance through bounded drift \u0394S(z). At low redshift, BRT matches Pantheon+ supernova distances without dark energy. At high redshift, \u0394S enhances d_L, reducing inferred JWST galaxy masses and resolving the 'impossibly early' problem.",
+  cosmology: "From LQG: H\u00B2 = (8\u03C0G/3)\u03C1(1\u2212\u03C1/\u03C1_c) with sech\u00B2\u03C3 = 1\u2212\u0394S\u00B2. BRT computes d_L via the holonomy-corrected integral d_L = (1+z)(c/H\u2080)\u222Bdz'/[E(z')\u221A(1\u2212\u0394S\u00B2)]. At low z, \u0394S \u2248 0 and BRT matches \u039BCDM. At high z, the 1/\u221A(1\u2212\u0394S\u00B2) correction enhances d_L. Mass corrections from g_\u03BC\u03BD = (1\u2212\u0394S)\u03B7_\u03BC\u03BD then reduce inferred JWST galaxy masses.",
   galaxies: "BRT explains flat rotation curves without dark matter. Resonance (R) and cadence (C) amplify the effective gravitational response under low drift \u0394S. This reproduces SPARC rotation curves using only baryonic mass.",
   clusters: "During cluster collisions, coherence is disrupted differently for gas and galaxies. Galaxies retain low drift and strong gravitational response, while shocked gas experiences higher drift and weaker response. This naturally produces lensing\u2013gas offsets without collisionless dark matter.",
   compactObjects: "NICER observations show neutron stars with larger radii than predicted by standard equations of state. In BRT, \u0394S \u2192 0 in the core increases effective pressure, supporting larger radii without exotic matter.",

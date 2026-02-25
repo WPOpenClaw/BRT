@@ -172,11 +172,11 @@ export default function DerivationsTab() {
         title="8. BRT Luminosity Distance"
         badge="Cosmology"
         equations={[
-          'd_L^{\\text{BRT}}(z) = d_L^{\\Lambda\\text{CDM}}(z) \\cdot (1 - \\Delta S(z))',
-          'd_L^{\\Lambda\\text{CDM}}(z) = \\frac{(1+z)}{H_0} \\int_0^z \\frac{dz\'}{E(z\')}',
+          'd_L^{\\text{BRT}}(z) = \\frac{(1+z)}{H_0} \\int_0^z \\frac{c \\, dz\'}{E(z\') \\sqrt{1 - \\Delta S(z\')^2}}',
           'E(z) = \\sqrt{\\Omega_m(1+z)^3 + \\Omega_\\Lambda}',
+          'H^2_{\\text{BRT}} = H_0^2 \\, E^2(z) \\cdot (1 - \\Delta S^2)',
         ]}
-        explanation="BRT modifies the standard ΛCDM luminosity distance by dividing by (1 − ΔS). At low redshift where ΔS ≈ 0, BRT matches ΛCDM exactly. At high redshift, the enhancement factor 1/(1 − ΔS) produces larger luminosity distances, reducing inferred masses of JWST galaxies."
+        explanation="From LQG: H² = (8πG/3)ρ(1 − ρ/ρ_c) where 1 − ρ/ρ_c = sech²σ = 1 − ΔS². The holonomy correction reduces H, increasing d_L. At low ΔS, BRT matches ΛCDM. At high ΔS the correction 1/√(1−ΔS²) enhances d_L. Mass inference is then corrected by the effective metric g_μν = (1−ΔS)η_μν."
         variables={[
           { symbol: 'd_L', meaning: 'Luminosity distance' },
           { symbol: 'H_0', meaning: 'Hubble constant' },
