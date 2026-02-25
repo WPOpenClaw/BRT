@@ -11,8 +11,6 @@ If you use BRT in academic work, please cite:
 
 Art, Stu. *Bounded Resonance Theory: A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence*. GitHub, 2026.
 
-*A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence*
-
 <img src="brt.jpg" width="100%" alt="Bounded Resonance Theory">
 
 ## Why BRT?
