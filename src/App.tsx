@@ -16,6 +16,11 @@ import {
   FunctionSquare,
   FileText,
   Layers,
+  Star,
+  Flame,
+  Scale,
+  Link,
+  BookOpen,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
 import HomeTab from './components/tabs/HomeTab';
@@ -33,6 +38,11 @@ import CambrianSimulationTab from './components/tabs/CambrianSimulationTab';
 import DerivationsTab from './components/tabs/DerivationsTab';
 import StatsExportsTab from './components/tabs/StatsExportsTab';
 import PaperTab from './components/tabs/PaperTab';
+import JWSTTab from './components/tabs/JWSTTab';
+import QGPTab from './components/tabs/QGPTab';
+import BaryogenesisTab from './components/tabs/BaryogenesisTab';
+import ReplicatorChainTab from './components/tabs/ReplicatorChainTab';
+import ReferencesTab from './components/tabs/ReferencesTab';
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -46,6 +56,7 @@ const tabGroups = [
     label: 'Cosmology',
     tabs: [
       { value: 'cosmology', label: 'Cosmology', icon: Telescope },
+      { value: 'jwst', label: 'JWST', icon: Star },
     ],
   },
   {
@@ -61,6 +72,9 @@ const tabGroups = [
     tabs: [
       { value: 'quantum', label: 'Quantum & NIST', icon: Atom },
       { value: 'biology', label: 'Biology', icon: Dna },
+      { value: 'qgp', label: 'QGP', icon: Flame },
+      { value: 'baryogenesis', label: 'Baryogenesis', icon: Scale },
+      { value: 'replicator', label: 'Replicator Chain', icon: Link },
     ],
   },
   {
@@ -79,6 +93,7 @@ const tabGroups = [
       { value: 'derivations', label: 'Derivations & Math', icon: FunctionSquare },
       { value: 'stats', label: 'Stats & Exports', icon: BarChart3 },
       { value: 'paper', label: 'Paper', icon: FileText },
+      { value: 'references', label: 'References', icon: BookOpen },
     ],
   },
 ];
@@ -151,7 +166,12 @@ export default function App() {
               <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
               <TabsContent value="derivations"><DerivationsTab /></TabsContent>
               <TabsContent value="stats"><StatsExportsTab /></TabsContent>
+              <TabsContent value="jwst"><JWSTTab /></TabsContent>
+              <TabsContent value="qgp"><QGPTab /></TabsContent>
+              <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
+              <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
               <TabsContent value="paper"><PaperTab /></TabsContent>
+              <TabsContent value="references"><ReferencesTab /></TabsContent>
             </div>
           </main>
         </Tabs>
