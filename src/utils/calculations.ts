@@ -6,6 +6,7 @@ export function calculateDeltaS(z: number, alpha: number, beta: number): number 
 }
 
 export function calculateLambdaCDM_dL(z: number, H0: number, omegaM: number, omegaL: number): number {
+  const c = 299792.458; // speed of light in km/s
   const steps = 500;
   const dz = z / steps;
   let integral = 0;
@@ -14,7 +15,8 @@ export function calculateLambdaCDM_dL(z: number, H0: number, omegaM: number, ome
     const E = Math.sqrt(omegaM * Math.pow(1 + zp, 3) + omegaL);
     integral += (1 / E) * dz;
   }
-  return ((1 + z) / H0) * integral;
+  // d_L = (1+z) * (c/H0) * integral, result in Mpc; convert to Gpc
+  return ((1 + z) * c / H0) * integral / 1000;
 }
 
 // d_L BRT = d_L_ΛCDM / (1 - ΔS)
