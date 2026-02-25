@@ -93,10 +93,10 @@ export default function QuantumSimulatorTab() {
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Time (t)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Time (t)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
+                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                   <Line type="monotone" dataKey="n_brt" name="BRT (Bounded)" stroke="#34d399" strokeWidth={3} dot={false} />
                   <Line type="monotone" dataKey="n_unbounded" name="Standard QM (Unbounded)" stroke="#f87171" strokeWidth={2} strokeDasharray="5 5" dot={false} />
                 </ComposedChart>
@@ -107,11 +107,11 @@ export default function QuantumSimulatorTab() {
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 13 }} />
-                  <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 13 }} />
-                  <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 13 }} />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 14 }} />
+                  <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} />
+                  <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
+                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                   <Line yAxisId="left" type="monotone" dataKey="coherence" name="Coherence" stroke="#fbbf24" strokeWidth={2} dot={false} />
                   <Line yAxisId="right" type="monotone" dataKey="deltaS" name={'\u0394S'} stroke="#818cf8" strokeWidth={2} dot={false} />
                 </ComposedChart>

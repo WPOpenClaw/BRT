@@ -39,7 +39,7 @@ export default function QuantumNistTab() {
           </div>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.quantumNist}</p>
+          <p className="text-base text-slate-300 leading-relaxed">{explanationTexts.quantumNist}</p>
         </CardContent>
       </Card>
 
@@ -61,10 +61,10 @@ export default function QuantumNistTab() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 13 }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: '|Energy| (eV)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 14 }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '|Energy| (eV)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Bar dataKey="nist" name="Observed (NIST)" fill="#e2e8f0" />
                 <Bar dataKey="brt" name="BRT Model" fill="#818cf8" />
               </BarChart>

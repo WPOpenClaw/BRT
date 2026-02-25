@@ -37,7 +37,7 @@ export default function CompactObjectsTab() {
           </div>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.compactObjects}</p>
+          <p className="text-base text-slate-300 leading-relaxed">{explanationTexts.compactObjects}</p>
         </CardContent>
       </Card>
 
@@ -60,10 +60,10 @@ export default function CompactObjectsTab() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 13 }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Radius (km)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} domain={[8, 16]} />
+                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 14 }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Radius (km)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} domain={[8, 16]} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Bar dataKey="observed" name="Observed (NICER)" fill="#e2e8f0" />
                 <Bar dataKey="standard" name="Standard EoS" fill="#f87171" />
                 <Bar dataKey="brt" name="BRT Model" fill="#818cf8" />
