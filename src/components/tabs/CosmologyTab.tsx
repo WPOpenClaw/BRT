@@ -118,7 +118,7 @@ export default function CosmologyTab() {
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 mt-4">&Delta;S(z) = &alpha; &middot; z / (1 + &beta; &middot; z) &nbsp;|&nbsp; d_L(BRT) = d_L(&Lambda;CDM) / (1 &minus; &Delta;S) &nbsp;|&nbsp; d_L in Gpc</p>
+          <p className="text-xs text-slate-500 mt-4">&Delta;S(z) = &alpha; &middot; z / (1 + &beta; &middot; z) &nbsp;|&nbsp; d_L(BRT) = d_L(&Lambda;CDM) &middot; (1 &minus; &Delta;S) &nbsp;|&nbsp; d_L in Gpc</p>
         </CardContent>
       </Card>
 

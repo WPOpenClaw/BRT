@@ -172,7 +172,7 @@ export default function DerivationsTab() {
         title="8. BRT Luminosity Distance"
         badge="Cosmology"
         equations={[
-          'd_L^{\\text{BRT}}(z) = \\frac{d_L^{\\Lambda\\text{CDM}}(z)}{1 - \\Delta S(z)}',
+          'd_L^{\\text{BRT}}(z) = d_L^{\\Lambda\\text{CDM}}(z) \\cdot (1 - \\Delta S(z))',
           'd_L^{\\Lambda\\text{CDM}}(z) = \\frac{(1+z)}{H_0} \\int_0^z \\frac{dz\'}{E(z\')}',
           'E(z) = \\sqrt{\\Omega_m(1+z)^3 + \\Omega_\\Lambda}',
         ]}

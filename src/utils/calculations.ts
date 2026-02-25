@@ -19,10 +19,11 @@ export function calculateLambdaCDM_dL(z: number, H0: number, omegaM: number, ome
   return ((1 + z) * c / H0) * integral / 1000;
 }
 
-// d_L BRT = d_L_ΛCDM / (1 - ΔS)
+// d_L BRT = d_L_ΛCDM * (1 - ΔS)
+// From effective metric g_μν = (1 - ΔS)η_μν: spatial distances contract by (1 - ΔS).
+// At high z (large ΔS), d_L shrinks → reduces inferred luminosity/mass → resolves JWST tension.
 export function calculateBRT_dL(dL_LCDM: number, deltaS: number): number {
-  const denom = Math.max(1 - deltaS, 1e-10);
-  return dL_LCDM / denom;
+  return dL_LCDM * (1 - deltaS);
 }
 
 // Φ_hybrid = Φ * C_e / (1 + ΔS)
