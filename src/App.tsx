@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './components/ui/tabs';
 import {
   Home,
@@ -23,26 +23,27 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
-import HomeTab from './components/tabs/HomeTab';
-import CosmologyTab from './components/tabs/CosmologyTab';
-import GalaxiesTab from './components/tabs/GalaxiesTab';
-import ClustersTab from './components/tabs/ClustersTab';
-import CompactObjectsTab from './components/tabs/CompactObjectsTab';
-import QuantumNistTab from './components/tabs/QuantumNistTab';
-import BiologyTab from './components/tabs/BiologyTab';
-import CollapseTab from './components/tabs/CollapseTab';
-import BlackHoleVisualizerTab from './components/tabs/BlackHoleVisualizerTab';
-import BioEmergenceSandboxTab from './components/tabs/BioEmergenceSandboxTab';
-import QuantumSimulatorTab from './components/tabs/QuantumSimulatorTab';
-import CambrianSimulationTab from './components/tabs/CambrianSimulationTab';
-import DerivationsTab from './components/tabs/DerivationsTab';
-import StatsExportsTab from './components/tabs/StatsExportsTab';
-import PaperTab from './components/tabs/PaperTab';
-import JWSTTab from './components/tabs/JWSTTab';
-import QGPTab from './components/tabs/QGPTab';
-import BaryogenesisTab from './components/tabs/BaryogenesisTab';
-import ReplicatorChainTab from './components/tabs/ReplicatorChainTab';
-import ReferencesTab from './components/tabs/ReferencesTab';
+
+const HomeTab = lazy(() => import('./components/tabs/HomeTab'));
+const CosmologyTab = lazy(() => import('./components/tabs/CosmologyTab'));
+const GalaxiesTab = lazy(() => import('./components/tabs/GalaxiesTab'));
+const ClustersTab = lazy(() => import('./components/tabs/ClustersTab'));
+const CompactObjectsTab = lazy(() => import('./components/tabs/CompactObjectsTab'));
+const QuantumNistTab = lazy(() => import('./components/tabs/QuantumNistTab'));
+const BiologyTab = lazy(() => import('./components/tabs/BiologyTab'));
+const CollapseTab = lazy(() => import('./components/tabs/CollapseTab'));
+const BlackHoleVisualizerTab = lazy(() => import('./components/tabs/BlackHoleVisualizerTab'));
+const BioEmergenceSandboxTab = lazy(() => import('./components/tabs/BioEmergenceSandboxTab'));
+const QuantumSimulatorTab = lazy(() => import('./components/tabs/QuantumSimulatorTab'));
+const CambrianSimulationTab = lazy(() => import('./components/tabs/CambrianSimulationTab'));
+const DerivationsTab = lazy(() => import('./components/tabs/DerivationsTab'));
+const StatsExportsTab = lazy(() => import('./components/tabs/StatsExportsTab'));
+const PaperTab = lazy(() => import('./components/tabs/PaperTab'));
+const JWSTTab = lazy(() => import('./components/tabs/JWSTTab'));
+const QGPTab = lazy(() => import('./components/tabs/QGPTab'));
+const BaryogenesisTab = lazy(() => import('./components/tabs/BaryogenesisTab'));
+const ReplicatorChainTab = lazy(() => import('./components/tabs/ReplicatorChainTab'));
+const ReferencesTab = lazy(() => import('./components/tabs/ReferencesTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -152,26 +153,28 @@ export default function App() {
 
           <main className="flex-1 overflow-y-auto">
             <div className="max-w-[1400px] mx-auto px-6 py-8">
-              <TabsContent value="home"><HomeTab /></TabsContent>
-              <TabsContent value="cosmology"><CosmologyTab /></TabsContent>
-              <TabsContent value="galaxies"><GalaxiesTab /></TabsContent>
-              <TabsContent value="clusters"><ClustersTab /></TabsContent>
-              <TabsContent value="compact"><CompactObjectsTab /></TabsContent>
-              <TabsContent value="quantum"><QuantumNistTab /></TabsContent>
-              <TabsContent value="biology"><BiologyTab /></TabsContent>
-              <TabsContent value="collapse"><CollapseTab /></TabsContent>
-              <TabsContent value="blackhole"><BlackHoleVisualizerTab /></TabsContent>
-              <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
-              <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
-              <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
-              <TabsContent value="derivations"><DerivationsTab /></TabsContent>
-              <TabsContent value="stats"><StatsExportsTab /></TabsContent>
-              <TabsContent value="jwst"><JWSTTab /></TabsContent>
-              <TabsContent value="qgp"><QGPTab /></TabsContent>
-              <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
-              <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
-              <TabsContent value="paper"><PaperTab /></TabsContent>
-              <TabsContent value="references"><ReferencesTab /></TabsContent>
+              <Suspense fallback={<div className="text-center py-20 text-slate-400">Loading...</div>}>
+                <TabsContent value="home"><HomeTab /></TabsContent>
+                <TabsContent value="cosmology"><CosmologyTab /></TabsContent>
+                <TabsContent value="galaxies"><GalaxiesTab /></TabsContent>
+                <TabsContent value="clusters"><ClustersTab /></TabsContent>
+                <TabsContent value="compact"><CompactObjectsTab /></TabsContent>
+                <TabsContent value="quantum"><QuantumNistTab /></TabsContent>
+                <TabsContent value="biology"><BiologyTab /></TabsContent>
+                <TabsContent value="collapse"><CollapseTab /></TabsContent>
+                <TabsContent value="blackhole"><BlackHoleVisualizerTab /></TabsContent>
+                <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
+                <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
+                <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
+                <TabsContent value="derivations"><DerivationsTab /></TabsContent>
+                <TabsContent value="stats"><StatsExportsTab /></TabsContent>
+                <TabsContent value="jwst"><JWSTTab /></TabsContent>
+                <TabsContent value="qgp"><QGPTab /></TabsContent>
+                <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
+                <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
+                <TabsContent value="paper"><PaperTab /></TabsContent>
+                <TabsContent value="references"><ReferencesTab /></TabsContent>
+              </Suspense>
             </div>
           </main>
         </Tabs>

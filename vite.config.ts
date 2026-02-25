@@ -22,5 +22,18 @@ export default defineConfig(() => {
         },
       },
     },
+    build: {
+      chunkSizeWarningLimit: 1500,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'vendor-three': ['three', '@react-three/fiber', '@react-three/drei'],
+            'vendor-recharts': ['recharts'],
+            'vendor-katex': ['katex', 'react-katex'],
+            'vendor-papaparse': ['papaparse'],
+          },
+        },
+      },
+    },
   };
 });
