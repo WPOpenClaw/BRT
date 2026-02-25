@@ -1,47 +1,63 @@
 # Contributing to Bounded Resonance Theory (BRT)
 
-Thank you for your interest in contributing to **Bounded Resonance Theory (BRT)**.  
-This project combines theoretical physics, cosmology, emergence theory, and reproducible computational tools.  
-Contributions of all kinds are welcome — from code improvements to documentation, data analysis, and theoretical discussion.
+Thank you for your interest in contributing to **Bounded Resonance Theory (BRT)**.
+This project combines theoretical physics, cosmology, emergence theory, and reproducible computational tools.
+Contributions of all kinds are welcome --- from code improvements to documentation, data analysis, and theoretical discussion.
 
 ---
 
-## 🧭 Project Philosophy
+## Project Philosophy
 
 BRT is built on three principles:
 
-1. Minimalism — The framework uses only three primitives (R, C, ΔS) and avoids unnecessary complexity.
-2. Reproducibility — All results must be backed by open data and open-source code.
-3. Scientific Integrity — Claims must be testable, falsifiable, and grounded in transparent methodology.
+1. **Minimalism** --- The framework uses only three primitives (R, C, ΔS) and avoids unnecessary complexity.
+2. **Reproducibility** --- All results must be backed by open data and open-source code.
+3. **Scientific Integrity** --- Claims must be testable, falsifiable, and grounded in transparent methodology.
 
 Contributions should follow these principles.
 
 ---
 
-## 🛠 How to Contribute
+## How to Contribute
 
 ### 1. Fork the repository
+
 Click "Fork" in the top-right corner of the GitHub page.
 
 ### 2. Create a feature branch
 
-    git checkout -b feature/my-improvement
+```bash
+git checkout -b feature/my-improvement
+```
 
 ### 3. Make your changes
 
 Please ensure:
 
 - Code is clean and typed (TypeScript)
-- Functions are documented
-- UI components follow the existing structure
+- Functions are documented where non-obvious
+- UI components follow the existing structure (shadcn/ui + Radix UI patterns)
 - Mathematical expressions match the LaTeX manuscript
+- New parameters are added to `ParameterContext.tsx`
 
 ### 4. Run the development server
 
-    npm install
-    npm run dev
+```bash
+npm install
+npm run dev
+```
 
-### 5. Submit a Pull Request
+The app runs at `http://localhost:3000`. Verify your changes in the browser.
+
+### 5. Type-check before submitting
+
+```bash
+npx tsc --noEmit
+```
+
+Ensure zero TypeScript errors.
+
+### 6. Submit a Pull Request
 
 Include:
 
@@ -51,50 +67,79 @@ Include:
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
-    /app                – React frontend (14 tabs, 6 groups)
-    /src                – Core logic, parameter context, simulations
-    /paper              – LaTeX manuscript (bounded_resonance_theory.tex)
-    /data               – Public datasets used in tests
-    /figures            – TikZ/pgfplots figures
-    /references         – Bibliography and notes
+```
+BRT/
+├── src/
+│   ├── main.tsx                    # React DOM entry point
+│   ├── index.css                   # Tailwind v4 theme
+│   ├── App.tsx                     # Main app (14 tabs, 6 groups)
+│   ├── components/
+│   │   ├── tabs/                   # Tab components (one per domain)
+│   │   └── ui/                     # Reusable UI (shadcn/ui style)
+│   ├── contexts/
+│   │   └── ParameterContext.tsx     # Global parameter state
+│   ├── data/
+│   │   ├── datasets.ts             # Hardcoded datasets from paper
+│   │   ├── latex-source.ts         # LaTeX source for Paper tab
+│   │   └── sources.ts              # Data source metadata
+│   ├── utils/
+│   │   ├── calculations.ts         # BRT calculation engine
+│   │   └── advancedCalculations.ts # Regression, FFT
+│   └── lib/
+│       └── utils.ts                # Tailwind class merger
+├── server/
+│   └── api.ts                      # Express API (port 3001)
+├── public/                         # Static assets (PDF)
+├── bounded_resonance_theory.tex    # LaTeX manuscript
+└── bounded_resonance_theory.pdf    # Compiled paper
+```
 
 Please place new files in the appropriate directory.
 
 ---
 
-## 🧪 Testing & Reproducibility
+## Testing and Reproducibility
 
 Before submitting a PR:
 
-- Ensure the dev server builds with zero TypeScript errors
+- Ensure the dev server builds with zero TypeScript errors (`npx tsc --noEmit`)
+- Run `npm run build` to verify production build succeeds
 - Verify numerical outputs against the LaTeX equations
-- Confirm ΔS(z), C_e, Φ_hybrid, and metric expressions match the manuscript
+- Confirm ΔS(z), Cₑ, Φ_hybrid, and metric expressions match the manuscript
 - Run any simulations you modify (Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim)
 
 ---
 
-## 📐 Style Guidelines
+## Style Guidelines
 
 ### Code
-- TypeScript preferred
-- Use functional components in React
-- Keep parameter definitions in ParameterContext
-- Avoid magic numbers — document constants
+
+- TypeScript (strict types preferred)
+- Functional React components with hooks
+- Keep parameter definitions in `ParameterContext`
+- Avoid magic numbers --- document constants
+- Use Recharts for data visualisation
+- Use KaTeX (react-katex) for equation rendering
 
 ### LaTeX
+
 - Use standard packages only (arXiv-safe)
 - Keep figures in TikZ/pgfplots
-- Ensure equations match the calculation engine
+- Ensure equations match the calculation engine in `src/utils/calculations.ts`
 
-### Documentation
-- Write clearly and concisely
-- Use KaTeX/MathJax syntax in Markdown when needed
+### UI
+
+- Follow existing dark theme (slate/indigo palette)
+- Use `text-base` for description text, `text-xl` for card titles
+- Use shadcn/ui card, badge, table, and slider components
+- Include `GuidedDemo` wrapper with `ParamSlider` controls for interactive tabs
+- Include `DataSourceBadge` and `ChartTypeBadge` on charts
 
 ---
 
-## 🧬 Scientific Contributions
+## Scientific Contributions
 
 If you are contributing:
 
@@ -112,17 +157,17 @@ Please include:
 
 ---
 
-## 🤝 Code of Conduct
+## Code of Conduct
 
-Be respectful, constructive, and collaborative.  
+Be respectful, constructive, and collaborative.
 This project welcomes contributors from all backgrounds and disciplines.
 
 ---
 
-## 📫 Contact
+## Contact
 
 For major contributions or theoretical discussions, please contact:
 
-**Stu Art**  
-ORCID: 0009‑0004‑8489‑0449  
+**Stu Art**
+ORCID: 0009-0004-8489-0449
 Email: revdrstu@outlook.com

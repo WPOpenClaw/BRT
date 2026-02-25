@@ -1,7 +1,8 @@
 # BRT Roadmap
+
 A forward-looking plan for the development of **Bounded Resonance Theory (BRT)** across theory, computation, simulations, and reproducibility.
 
-This roadmap outlines the major milestones planned for the project.  
+This roadmap outlines the major milestones planned for the project.
 It is intentionally modular so contributors can pick up any component.
 
 ---
@@ -9,139 +10,190 @@ It is intentionally modular so contributors can pick up any component.
 # 1. Core Theory Development
 
 ## 1.1 Effective Field Theory (EFT) Expansion
-- Formal derivation of the continuum limit of the lattice Hamiltonian  
-- Explicit equations of motion for R, C, and ΔS fields  
-- Perturbative expansion around low-ΔS and high-ΔS regimes  
+- Formal derivation of the continuum limit of the lattice Hamiltonian
+- Explicit equations of motion for R, C, and ΔS fields
+- Perturbative expansion around low-ΔS and high-ΔS regimes
 - Analytical solutions for simple geometries (spherical, planar)
 
 ## 1.2 Metric Sector
-- Full derivation of \( h_{\mu\nu}(R, C) \) from resonance modes  
-- Stress–energy tensor refinement  
-- Conservation laws and gauge considerations  
+- Full derivation of h_μν(R, C) from resonance modes
+- Stress-energy tensor refinement
+- Conservation laws and gauge considerations
 - Comparison to GR in weak-field and strong-field limits
 
 ## 1.3 Coherence Threshold Theory
-- Rigorous derivation of the \( C_e \approx 0.8 \) threshold  
-- Stability analysis of emergence transitions  
+- Rigorous derivation of the Cₑ ≈ 0.8 threshold
+- Stability analysis of emergence transitions
 - Links to phase transitions and critical phenomena
 
 ---
 
 # 2. Empirical Validation
 
-## 2.1 Cosmology
-- Full luminosity-distance pipeline for BRT vs ΛCDM  
-- Reionization modelling with ΔS(z)  
-- High‑z galaxy mass predictions (JWST)
+## 2.1 Cosmology --- DONE
+- [x] Full luminosity-distance pipeline for BRT vs ΛCDM
+- [x] High-z galaxy mass predictions (JWST, hardcoded dataset)
+- [x] ΔS(z) drift function visualisation with α, β sliders
+- [ ] Reionization modelling with ΔS(z)
+- [ ] Full Planck likelihood comparison
 
-## 2.2 Galactic & Cluster Dynamics
-- Automated SPARC fitting pipeline  
-- 2D lensing map generator for cluster mergers  
-- Comparison to MOND, emergent gravity, and ΛCDM
+## 2.2 Galactic & Cluster Dynamics --- DONE
+- [x] SPARC rotation curve fitting with interactive sliders
+- [x] Radial acceleration relation (RAR) chart
+- [x] Bullet Cluster, El Gordo, MACS J0416, Abell 2744 lensing offsets
+- [ ] Automated SPARC fitting pipeline
+- [ ] 2D lensing map generator for cluster mergers
+- [ ] Comparison to MOND, emergent gravity, and ΛCDM
 
-## 2.3 Compact Objects
-- BRT-modified TOV solver  
-- NICER posterior comparison  
-- Black hole echo predictions (LIGO/LISA)
+## 2.3 Compact Objects --- DONE
+- [x] NICER mass-radius chart with BRT corrections
+- [x] Interactive pressure factor and ΔS core sliders
+- [ ] BRT-modified TOV solver
+- [ ] NICER posterior comparison
+- [ ] Black hole echo predictions (LIGO/LISA)
 
-## 2.4 Quantum & Emergence
-- QGP flow simulation with BRT coherence  
-- Baryogenesis amplification model  
-- Biological emergence modelling (DNA, LUCA)
+## 2.4 Quantum & Emergence --- DONE
+- [x] NIST atomic spectra with drift correction
+- [x] DNA fidelity and LUCA emergence threshold
+- [ ] QGP flow simulation with BRT coherence
+- [ ] Baryogenesis amplification model
 
 ---
 
 # 3. Simulation Engine
 
-## 3.1 Collapse Simulator
-- Add energy injection modes  
-- Add multi-shell collapse  
-- Add export-to-CSV for time series
+## 3.1 Collapse Simulator --- DONE
+- [x] Density collapse with ΔS bounding
+- [x] T^c time compression visualisation
+- [x] m_κ² coherence-sector mass plot
+- [x] BH radial profile (ΔS(r), T^c(r))
+- [ ] Add energy injection modes
+- [ ] Add multi-shell collapse
+- [ ] Add export-to-CSV for time series
 
-## 3.2 3D Black Hole Simulator
-- Add horizon tracking  
-- Add echo prediction module  
-- Add curvature visualisation
+## 3.2 3D Black Hole Simulator --- DONE
+- [x] Three.js 3D visualisation (event horizon, transition zone, coherent core)
+- [x] Interactive ΔS, mass, and coherence sliders
+- [x] Real-time accretion disk and particle jets
+- [ ] Add horizon tracking
+- [ ] Add echo prediction module
+- [ ] Add curvature visualisation
 
-## 3.3 Bio Sandbox
-- Add genome-length scaling  
-- Add mutation–coherence coupling  
-- Add emergence threshold visualiser
+## 3.3 Bio Sandbox --- DONE
+- [x] LUCA and Cambrian emergence simulations
+- [x] Cₑ threshold visualisation with reference line
+- [x] Interactive energy gradient and mutation rate sliders
+- [ ] Add genome-length scaling
+- [ ] Add mutation-coherence coupling
 
-## 3.4 Quantum Simulator
-- Add multi-mode resonance interactions  
-- Add decoherence modelling  
-- Add ΔS-driven phase transitions
+## 3.4 Quantum Simulator --- DONE
+- [x] Decoherence simulation (BRT vs unbounded)
+- [x] Interactive drift rate and initial N sliders
+- [x] Coherence decay comparison charts
+- [ ] Add multi-mode resonance interactions
+- [ ] Add ΔS-driven phase transitions
 
 ---
 
-# 4. Frontend (React App)
+# 4. Frontend (React App) --- DONE
 
-## 4.1 UI Enhancements
-- Dark mode  
-- Mobile layout improvements  
-- Interactive equation tooltips  
-- Inline KaTeX rendering for all formulas
+## 4.1 UI --- Complete
+- [x] Dark scientific theme (slate/indigo Tailwind v4)
+- [x] 14 tabs across 6 groups
+- [x] Interactive sliders with Load Example buttons
+- [x] Inline KaTeX rendering for all formulas
+- [x] Responsive layout with overflow scroll tab navigation
+- [x] Data source and chart type badges on all charts
+- [ ] Mobile layout improvements
+- [ ] Interactive equation tooltips
 
-## 4.2 New Tabs
-- “Predictions” tab with interactive sliders  
-- “Compare Models” tab (BRT vs ΛCDM vs MOND)
+## 4.2 All 14 Tabs --- Complete
+- [x] Home (overview, primitives, predictions)
+- [x] Cosmology (ΔS(z), dL, Φ_hybrid)
+- [x] Galaxies (SPARC, RAR, MOND comparison)
+- [x] Clusters (Bullet, El Gordo offsets)
+- [x] Compact Objects (NICER M-R)
+- [x] Quantum & NIST (atomic drift)
+- [x] Biology (DNA, LUCA emergence)
+- [x] Collapse (density, T^c, m_κ²)
+- [x] 3D Black Hole Core Visualizer
+- [x] Biological Emergence Sandbox
+- [x] Interactive Quantum Simulator
+- [x] Derivations & Math (all KaTeX equations)
+- [x] Stats & Exports (regression, CSV/JSON)
+- [x] Paper (full abstract, equations, LaTeX viewer, PDF download)
 
-## 4.3 Data Integration
-- Load SPARC, NICER, and cluster data directly  
-- Add plotting tools for residuals and χ²
+## 4.3 Data Integration --- Complete
+- [x] Hardcoded high-z cosmology dataset from paper
+- [x] SPARC rotation curve data
+- [x] Cluster lensing offsets
+- [x] NICER M-R data
+- [x] NIST atomic data
+- [x] DNA/LUCA emergence data
+- [x] Planck-scale regularisation data
+- [ ] Add residuals and chi-squared plotting tools
 
 ---
 
 # 5. Documentation & Reproducibility
 
 ## 5.1 Paper
-- Submit to arXiv  
-- Add supplementary materials  
-- Add figure generation scripts
+- [x] Full LaTeX manuscript (bounded_resonance_theory.tex)
+- [x] PDF available in repository
+- [x] Paper tab with full LaTeX source viewer and PDF download
+- [ ] Submit to arXiv
+- [ ] Add supplementary materials
+- [ ] Add figure generation scripts
 
-## 5.2 Repo Documentation
-- Expand README with diagrams  
-- Add architecture overview  
-- Add API reference for calculation engine
+## 5.2 Repo Documentation --- Complete
+- [x] README with accurate structure, tech stack, and getting started
+- [x] CONTRIBUTING.md with guidelines
+- [x] DATA_SOURCES.md with full provenance
+- [x] ROADMAP.md (this file)
+- [x] API_ARCHITECTURE_AND_VALIDATION.md
+- [x] CITATION.cff
+- [ ] Add architecture overview diagram
+- [ ] Add API reference for calculation engine
 
 ## 5.3 Tutorials
-- “Getting Started with BRT” notebook  
-- “Reproducing SPARC Fits” notebook  
-- “Simulating Collapse” notebook
+- [ ] "Getting Started with BRT" notebook
+- [ ] "Reproducing SPARC Fits" notebook
+- [ ] "Simulating Collapse" notebook
 
 ---
 
 # 6. Infrastructure
 
 ## 6.1 Testing
-- Add Jest tests for core math functions  
-- Add snapshot tests for UI components  
-- Add numerical regression tests
+- [ ] Add Jest/Vitest tests for core math functions
+- [ ] Add snapshot tests for UI components
+- [ ] Add numerical regression tests
 
 ## 6.2 CI/CD
-- GitHub Actions for build + test  
-- Automatic LaTeX compilation  
-- Automatic deployment of demo app
+- [ ] GitHub Actions for build + type-check
+- [ ] Automatic LaTeX compilation
+- [ ] Automatic deployment of demo app
 
 ---
 
 # 7. Long-Term Vision
 
-- Full BRT Effective Field Theory  
-- BRT cosmological parameter inference  
-- BRT-based N‑body simulations  
-- Experimental proposals for coherence thresholds  
-- Cross-domain unification paper (physics → biology → AI)
+- Full BRT Effective Field Theory
+- BRT cosmological parameter inference
+- BRT-based N-body simulations
+- Experimental proposals for coherence thresholds
+- Cross-domain unification paper (physics to biology to AI)
 
 ---
 
 # Contributing
+
 See **CONTRIBUTING.md** for guidelines on how to get involved.
 
 ---
 
 # Contact
-**Stu Art**  
-ORCID: 0009‑0004‑8489‑0449  
+
+**Stu Art**
+ORCID: 0009-0004-8489-0449
 Email: revdrstu@outlook.com

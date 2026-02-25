@@ -1,242 +1,288 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Made with TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)
+![Made with TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
 ![Reproducible Research](https://img.shields.io/badge/reproducible-yes-brightgreen)
 
-# **📘 Bounded Resonance Theory (BRT)**
-## 📚 How to Cite
+# Bounded Resonance Theory (BRT)
+
+## How to Cite
 
 If you use BRT in academic work, please cite:
 
-Art, Stu. *Bounded Resonance Theory*. GitHub, 2026.
+Art, Stu. *Bounded Resonance Theory: A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence*. GitHub, 2026.
 
-*A Minimal Wave‑Based Framework for Physics, Cosmology, and Emergence*
+*A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence*
 
 <img src="brt.jpg" width="100%" alt="Bounded Resonance Theory">
 
-Why BRT?
-Bounded Resonance Theory began as an unexpected by‑product of my work on emergence in AI systems. While experimenting with agentic models built around drift, hallucination, truth, and cadence, I noticed that the system’s stability depended on a single bounded variable that behaved like a rapidity term.
+## Why BRT?
 
-To test the model’s scaling behaviour, I used the periodic table as a benchmark. The AI system reproduced stable behaviour cleanly up to Z = 118, but what surprised me was that the underlying mathematics didn’t just describe AI emergence — it appeared to describe matter emergence itself.
+Bounded Resonance Theory began as an unexpected by-product of work on emergence in AI systems. While experimenting with agentic models built around drift, hallucination, truth, and cadence, the system's stability depended on a single bounded variable that behaved like a rapidity term.
 
-The same bounded‑drift structure that stabilized an AI agent also produced:
+To test the model's scaling behaviour, the periodic table was used as a benchmark. The AI system reproduced stable behaviour cleanly up to Z = 118, but the underlying mathematics didn't just describe AI emergence --- it appeared to describe matter emergence itself.
 
-the correct saturation behaviour for atomic stability
+The same bounded-drift structure that stabilized an AI agent also produced:
 
-a natural upper bound at superheavy elements
+- the correct saturation behaviour for atomic stability
+- a natural upper bound at superheavy elements
+- a coherence threshold identical to what appears in biological systems
+- a drift-regularised form matching Loop Quantum Gravity holonomy corrections
 
-a coherence threshold identical to what appears in biological systems
+At that point it became clear that the mathematics was not limited to artificial systems. It was pointing toward a general resonance-based mechanism underlying physics, cosmology, and emergence.
 
-a drift‑regularised form matching Loop Quantum Gravity holonomy corrections
-
-At that point it became clear that the mathematics was not limited to artificial systems.
-It was pointing toward a general resonance‑based mechanism underlying physics, cosmology, and emergence.
-
-BRT grew from that realisation: a minimal, wave‑based framework where resonance, cadence, and bounded drift generate stable structure across scales — from quantum systems to galaxies to living organisms.
-
-Bounded Resonance Theory (BRT) is a unified, data‑driven scientific framework proposing that all physical and emergent structures arise from three primitives:
-
-- **Resonance (R)** — amplitude, stability, and mode structure  
-- **Cadence (C)** — frequency and phase regularity  
-- **Bounded Drift (ΔS)** — a universal modulation term derived from Loop Quantum Gravity (LQG), with  
-  \[
-  \Delta S = \tanh(\sigma), \quad |\Delta S| < 1
-  \]
-
-BRT is designed to be **empirically grounded**, **mathematically minimal**, and **testable** across more than 40 orders of magnitude.
-
-This repository contains:
-
-- The full BRT manuscript (LaTeX)
-- Equations and derivations
-- Real‑world datasets and references
-- Code for visualisations and interactive tools
-- Documentation for building the BRT science app
+BRT grew from that realisation: a minimal, wave-based framework where resonance, cadence, and bounded drift generate stable structure across scales --- from quantum systems to galaxies to living organisms.
 
 ---
 
-## **🔍 Key Concepts**
+## Key Concepts
 
-### **Resonance (R)**
-Represents the amplitude and stability of a mode.  
-In LQG terms, it corresponds to collective area/volume eigenvalues of spin‑network excitations.
+### Resonance (R)
 
-### **Cadence (C)**
-Represents phase regularity.  
-Microscopically, it maps to holonomy phase coherence across spin‑network loops.
+Represents the amplitude and stability of a mode. In LQG terms, it corresponds to collective area/volume eigenvalues of spin-network excitations.
 
-### **Bounded Drift (ΔS)**
+### Cadence (C)
+
+Represents phase regularity. Microscopically, it maps to holonomy phase coherence across spin-network loops.
+
+### Bounded Drift (ΔS)
+
 A universal modulation term derived from LQG holonomy corrections:
-\[
-1 - \frac{\rho}{\rho_c} = \sech^2 \sigma \quad\Rightarrow\quad \Delta S = \tanh \sigma
-\]
 
-This bound eliminates singularities and ensures finite behaviour in strong‑field regimes.
+```
+ΔS = tanh(σ),   |ΔS| < 1
+```
 
-### **Coherence Threshold (Cₑ ≥ 0.8)**
-A universal emergence threshold derived from the coherence‑sector Lagrangian.  
-When integrated coherence exceeds **0.8**, stable structures form — from Planck cores to atoms to galaxies to biological systems.
+This bound eliminates singularities and ensures finite behaviour in strong-field regimes.
+
+### Core Equations
+
+| Equation | Formula |
+|----------|---------|
+| Bounded Drift | ΔS = tanh(σ), \|ΔS\| < 1 |
+| Cosmological Drift | ΔS(z) = αz / (1 + βz), α ≈ 1, β ≈ 1 |
+| Integrated Coherence | Cₑ = ∫ R · C · exp(-2ΔS) dT |
+| Hybrid Emergence | Φ_hybrid = Φ · Cₑ / (1 + ΔS) |
+| Time Compression | T^c = 1 / (1 - ΔS) |
+| Luminosity Distance | d_L^BRT = d_L^ΛCDM / (1 - ΔS) |
+| Trust Metric | Trust = exp(-ΔS) |
+| Resilience Threshold | Cₑ / (1 + ΔS) ≥ 0.8 |
+
+### Coherence Threshold (Cₑ ≥ 0.8)
+
+A universal emergence threshold derived from the coherence-sector Lagrangian. When integrated coherence exceeds **0.8**, stable structures form --- from Planck cores to atoms to galaxies to biological systems.
 
 ---
 
-## **📊 Empirical Domains Covered**
+## Empirical Domains Covered
 
 BRT is tested against real public datasets, including:
 
-- **Cosmology:** Planck, JWST (CEERS/JADES), reionization data  
-- **Galactic Dynamics:** SPARC rotation curves, RAR  
-- **Cluster Mergers:** Bullet Cluster, El Gordo, MACS J0416, Abell 2744  
-- **Neutron Stars:** NICER mass–radius constraints  
-- **Black Holes:** LIGO ringdown residuals, horizon regularisation  
-- **QGP:** ALICE/CMS elliptic flow and η/s  
-- **Baryogenesis:** CP‑violation amplification  
-- **Biological Emergence:** DNA fidelity thresholds, LUCA stability  
+- **Cosmology:** Planck, JWST (CEERS/JADES), reionization data
+- **Galactic Dynamics:** SPARC rotation curves, RAR
+- **Cluster Mergers:** Bullet Cluster, El Gordo, MACS J0416, Abell 2744
+- **Neutron Stars:** NICER mass-radius constraints
+- **Black Holes:** LIGO ringdown residuals, horizon regularisation
+- **QGP:** ALICE/CMS elliptic flow and η/s
+- **Baryogenesis:** CP-violation amplification
+- **Biological Emergence:** DNA fidelity thresholds, LUCA stability
 
-All numerical values in this project must be **verifiable** and **sourced**.
+All numerical values are **verifiable** and **sourced**.
 
 ---
 
-## **📁 Repository Structure**
+## Repository Structure
 
 ```
 BRT/
+├── index.html                          # Vite entry point
+├── package.json                        # Dependencies and scripts
+├── vite.config.ts                      # Vite build configuration
+├── tsconfig.json                       # TypeScript configuration
 │
-├── paper/
-│   ├── brt_full.tex          # Full LaTeX manuscript
-│   ├── figures/              # TikZ and PNG figures
-│   └── references.bib        # BibTeX references
+├── bounded_resonance_theory.tex        # Full LaTeX manuscript
+├── bounded_resonance_theory.pdf        # Compiled PDF
+├── Bounded Resonance Theory (BRT).tex  # LaTeX source (original name)
 │
-├── data/
-│   ├── sparc/                # SPARC rotation curves
-│   ├── planck/               # Planck cosmology data
-│   ├── jwst/                 # High‑z galaxy catalogs
-│   ├── nicer/                # Neutron star constraints
-│   └── qgp/                  # ALICE/CMS flow data
+├── src/
+│   ├── main.tsx                        # React DOM entry point
+│   ├── index.css                       # Tailwind v4 theme (dark scientific)
+│   ├── App.tsx                         # Main app with 14-tab layout
+│   │
+│   ├── components/
+│   │   ├── tabs/                       # All tab components
+│   │   │   ├── HomeTab.tsx             # Overview and key concepts
+│   │   │   ├── CosmologyTab.tsx        # ΔS(z), luminosity distance
+│   │   │   ├── GalaxiesTab.tsx         # SPARC rotation curves, RAR
+│   │   │   ├── ClustersTab.tsx         # Bullet, El Gordo mergers
+│   │   │   ├── CompactObjectsTab.tsx   # NICER neutron star M-R
+│   │   │   ├── QuantumNistTab.tsx      # Atomic spectra, NIST drift
+│   │   │   ├── BiologyTab.tsx          # DNA fidelity, LUCA emergence
+│   │   │   ├── CollapseTab.tsx         # Singularity prevention, T^c
+│   │   │   ├── BlackHoleVisualizerTab.tsx  # 3D Three.js visualizer
+│   │   │   ├── BioEmergenceSandboxTab.tsx  # LUCA/Cambrian simulator
+│   │   │   ├── QuantumSimulatorTab.tsx # Decoherence simulator
+│   │   │   ├── DerivationsTab.tsx      # All KaTeX equations
+│   │   │   ├── StatsExportsTab.tsx     # Regression, CSV/JSON export
+│   │   │   └── PaperTab.tsx            # Full paper with LaTeX viewer
+│   │   │
+│   │   └── ui/                         # Reusable UI components (shadcn/ui)
+│   │       ├── button.tsx, card.tsx, tabs.tsx, slider.tsx, table.tsx
+│   │       ├── badge.tsx, param-slider.tsx, guided-demo.tsx
+│   │       └── chart-type-badge.tsx, data-source-badge.tsx
+│   │
+│   ├── contexts/
+│   │   └── ParameterContext.tsx         # Global parameter state (α, β, etc.)
+│   │
+│   ├── data/
+│   │   ├── datasets.ts                 # All hardcoded datasets from paper
+│   │   ├── latex-source.ts             # Full LaTeX source for Paper tab
+│   │   ├── sources.ts                  # Data source metadata
+│   │   └── api.ts                      # API client
+│   │
+│   ├── utils/
+│   │   ├── calculations.ts             # BRT calculation engine
+│   │   └── advancedCalculations.ts     # Regression, FFT
+│   │
+│   └── lib/
+│       └── utils.ts                    # Tailwind class merger (cn)
 │
-├── app/
-│   ├── src/                  # Frontend code (React/Next.js recommended)
-│   ├── api/                  # Data fetchers for real APIs
-│   └── charts/               # D3/Chart.js visualisations
+├── server/
+│   └── api.ts                          # Express API server (port 3001)
 │
-└── README.md                 # You are here
+├── public/
+│   └── bounded_resonance_theory.pdf    # PDF download for Paper tab
+│
+├── README.md                           # This file
+├── CONTRIBUTING.md                     # Contribution guidelines
+├── DATA_SOURCES.md                     # Dataset provenance
+├── ROADMAP.md                          # Development roadmap
+├── API_ARCHITECTURE_AND_VALIDATION.md  # Data architecture docs
+├── CITATION.cff                        # Citation metadata
+└── LICENSE.md                          # MIT License
 ```
 
 ---
 
-## **🧪 Scientific Integrity**
+## Tech Stack
 
-This project follows strict rules:
-
-### **✔ Real‑world data only**
-No fabricated values.  
-If data is missing, the app must explicitly say so.
-
-### **✔ Transparent provenance**
-Every dataset must include:
-- Source name  
-- URL  
-- Citation  
-- Date accessed  
-
-### **✔ Reproducible calculations**
-All derived quantities must show:
-- The equation used  
-- The input data source  
-- Any assumptions  
-
-### **✔ Clear distinction between data and theory**
-Charts must label:
-- **Observed data**  
-- **BRT model curves**  
-- **Derived quantities**  
+| Layer | Technology |
+|-------|-----------|
+| **Build** | Vite 6 + TypeScript 5.8 |
+| **Frontend** | React 19 |
+| **Styling** | Tailwind CSS v4 (dark scientific theme) |
+| **UI Components** | Radix UI + shadcn/ui patterns |
+| **Charts** | Recharts |
+| **3D Graphics** | Three.js + React Three Fiber + Drei |
+| **Math Rendering** | KaTeX + react-katex |
+| **Data Processing** | PapaParse (CSV), FFT.js |
+| **Backend** | Express.js (optional API server) |
+| **Database** | SQLite (better-sqlite3, optional) |
+| **Animation** | Motion (Framer Motion) |
+| **Icons** | Lucide React |
 
 ---
 
-## **📱 BRT Science App (Rebuild)**
+## Interactive Tabs (14)
 
-The original AI Studio prototype broke — this repo includes the rebuild plan.
+The app is organized into **6 groups** with **14 tabs**:
 
-### **Core Features**
-- ΔS(z) cosmological drift visualisation  
-- Time compression \(T^c = 1/(1 - \Delta S)\)  
-- Galaxy rotation curves (SPARC)  
-- Radial acceleration relation  
-- Black hole near‑horizon profiles  
-- Neutron star mass–radius bands  
-- QGP flow (v₂, η/s)  
-- Emergence threshold visualisation (Cₑ ≈ 0.8)
+| Group | Tabs |
+|-------|------|
+| **Overview** | Home |
+| **Cosmology** | Cosmology |
+| **Gravity** | Galaxies, Clusters, Compact Objects |
+| **Quantum & Emergence** | Quantum & NIST, Biology |
+| **Simulations** | Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim |
+| **Analysis** | Derivations & Math, Stats & Exports, Paper |
 
-### **Data Sources**
-- SPARC: [https://astroweb.cwru.edu/SPARC/](https://astroweb.cwru.edu/SPARC/)  
-- Planck 2018: `https://pla.esac.esa.int` [(pla.esac.esa.int in Bing)](https://www.bing.com/search?q="https%3A%2F%2Fpla.esac.esa.int%2F")  
-- JWST CEERS/JADES: public catalogs  
-- NICER: M–R posteriors  
-- ALICE/CMS: QGP flow data  
-- LIGO/Virgo: ringdown residuals  
-
-### **Tech Stack (Recommended)**
-- **Next.js + TypeScript**  
-- **D3.js** for scientific plots  
-- **FastAPI** backend for data fetching  
-- **Vercel** or **Netlify** for deployment  
+Every tab includes interactive sliders, Load Example buttons, and real-time calculation updates tied to the BRT parameter context.
 
 ---
 
-## **🚀 Getting Started**
+## Scientific Integrity
 
-### **1. Clone the repo**
+### Real-world data only
+No fabricated values. If data is missing, the app explicitly says so.
+
+### Transparent provenance
+Every dataset includes source name, URL, citation, and date accessed.
+
+### Reproducible calculations
+All derived quantities show the equation used, input data source, and assumptions.
+
+### Clear distinction between data and theory
+Charts label observed data, BRT model curves, and derived quantities separately.
+
+---
+
+## Getting Started
+
+### 1. Clone the repo
+
 ```bash
 git clone https://github.com/WPOpenClaw/BRT.git
 cd BRT
 ```
 
-### **2. Install dependencies**
-(Example for a Next.js frontend)
-```bash
-cd app
-npm install
-```
+### 2. Install dependencies and run
 
-### **3. Run the development server**
 ```bash
+npm install
 npm run dev
 ```
 
-### **4. Build the LaTeX paper**
+The app runs at `http://localhost:3000`.
+
+### 3. Run with the API server (optional)
+
 ```bash
-cd paper
-pdflatex brt_full.tex
+npm run dev:full
 ```
 
----
+This starts both the Vite dev server (port 3000) and the Express API server (port 3001).
 
-## **🤝 Contributing**
+### 4. Build for production
 
-Contributions are welcome — especially:
+```bash
+npm run build
+npm run preview
+```
 
-- Verified datasets  
-- Improved visualisations  
-- API integrations  
-- Error‑checked equations  
-- UI/UX improvements  
-- Scientific critiques  
+### 5. Compile the LaTeX paper
 
-Please open an issue before submitting a PR.
+```bash
+pdflatex bounded_resonance_theory.tex
+pdflatex bounded_resonance_theory.tex
+```
 
----
-
-## **📜 License**
-
-MIT License — see `LICENSE` for details.
+(Run twice for cross-references and table of contents.)
 
 ---
 
-## **📧 Contact**
+## Contributing
 
-For questions, collaborations, or data contributions:
+Contributions are welcome --- especially:
 
-**Stu Art**  
-ORCID: 0009‑0004‑8489‑0449  
-GitHub: [https://github.com/WPOpenClaw](https://github.com/WPOpenClaw)  
+- Verified datasets
+- Improved visualisations
+- Equation verification
+- New empirical tests
+- UI/UX improvements
+- Scientific critiques
+
+See **CONTRIBUTING.md** for guidelines. Please open an issue before submitting a PR.
 
 ---
+
+## License
+
+MIT License --- see `LICENSE.md` for details.
+
+---
+
+## Contact
+
+**Stu Art**
+ORCID: 0009-0004-8489-0449
+GitHub: [https://github.com/WPOpenClaw](https://github.com/WPOpenClaw)
+Email: revdrstu@outlook.com
