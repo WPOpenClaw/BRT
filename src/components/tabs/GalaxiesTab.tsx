@@ -79,12 +79,12 @@ export default function GalaxiesTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={curveData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+              <ComposedChart data={curveData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="radius" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Radius (kpc)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Velocity (km/s)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <XAxis dataKey="radius" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Radius (kpc)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Velocity (km/s)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Scatter dataKey="v_obs" name="Observed (SPARC)" fill="#e2e8f0" shape="circle" />
                 <Line type="monotone" dataKey="v_bar" name="Newtonian (Baryons)" stroke="#f87171" strokeWidth={2} strokeDasharray="5 5" dot={false} />
                 <Line type="monotone" dataKey="v_brt_demo" name="BRT Model" stroke="#818cf8" strokeWidth={3} dot={false} />
@@ -92,7 +92,7 @@ export default function GalaxiesTab() {
               </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-[10px] text-slate-500 mt-2">V_brt = V_bar &middot; (1 + k &middot; exp(-&Delta;S))</p>
+          <p className="text-xs text-slate-500 mt-2">V_brt = V_bar &middot; (1 + k &middot; exp(-&Delta;S))</p>
         </CardContent>
       </Card>
 
@@ -108,12 +108,12 @@ export default function GalaxiesTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={rarData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+              <ComposedChart data={rarData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="log_g_bar" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'log\u2081\u2080(g_bar)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'log\u2081\u2080(g_obs)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <XAxis dataKey="log_g_bar" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'log\u2081\u2080(g_bar)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'log\u2081\u2080(g_obs)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Scatter dataKey="log_g_obs" name="Observed (SPARC)" fill="#e2e8f0" shape="circle" />
                 <Line type="monotone" dataKey="log_g_brt" name="BRT Model" stroke="#818cf8" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="log_g_bar" name="1:1 (No DM)" stroke="#f87171" strokeWidth={1} strokeDasharray="5 5" dot={false} />
@@ -121,7 +121,7 @@ export default function GalaxiesTab() {
             </ResponsiveContainer>
           </div>
           <div className="mt-3 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
-            <p className="text-xs text-slate-400">
+            <p className="text-sm text-slate-400">
               <strong className="text-indigo-400">RAR:</strong> The Radial Acceleration Relation shows observed gravitational acceleration vs baryonic prediction. Points above the 1:1 line indicate "missing mass." BRT explains the offset through coherence coupling without dark matter.
             </p>
           </div>
@@ -174,10 +174,10 @@ export default function GalaxiesTab() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={mondComparisonData.filter(d => d.brt_chi2 !== null && d.mond_chi2 !== null && d.cdm_chi2 !== null)} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="scale" tick={{ fill: '#94a3b8', fontSize: 10 }} angle={-20} textAnchor="end" interval={0} height={60} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '\u03c7\u00b2_red', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} domain={[0, 6]} />
+                <XAxis dataKey="scale" tick={{ fill: '#94a3b8', fontSize: 13 }} angle={-20} textAnchor="end" interval={0} height={60} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: '\u03c7\u00b2_red', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} domain={[0, 6]} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Bar dataKey="brt_chi2" name="BRT" fill="#818cf8" />
                 <Bar dataKey="mond_chi2" name="MOND" fill="#f87171" />
                 <Bar dataKey="cdm_chi2" name={'\u039bCDM'} fill="#34d399" />
@@ -208,7 +208,7 @@ export default function GalaxiesTab() {
                   <TableCell className="text-center">
                     <span className={`inline-block w-4 h-4 rounded-full ${row.cdm_match ? 'bg-emerald-500' : 'bg-rose-500'}`} />
                   </TableCell>
-                  <TableCell className="text-xs text-slate-400">{row.note}</TableCell>
+                  <TableCell className="text-sm text-slate-400">{row.note}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

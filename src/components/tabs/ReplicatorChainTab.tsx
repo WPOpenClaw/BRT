@@ -46,14 +46,14 @@ export default function ReplicatorChainTab() {
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={chartData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="stage" tick={{ fill: '#94a3b8', fontSize: 9 }} angle={-30} textAnchor="end" interval={0} height={60} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} domain={[0, 1]} label={{ value: 'Value', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <XAxis dataKey="stage" tick={{ fill: '#94a3b8', fontSize: 13 }} angle={-30} textAnchor="end" interval={0} height={60} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 1]} label={{ value: 'Value', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Area type="monotone" dataKey="Ce" name="Coherence (C_e)" fill="#818cf8" fillOpacity={0.15} stroke="#818cf8" strokeWidth={3} dot={{ r: 5 }} />
                 <Line type="monotone" dataKey="deltaS" name="Bounded Drift (\u0394S)" stroke="#f87171" strokeWidth={2} dot={{ r: 4 }} />
                 <Line type="monotone" dataKey="trust" name="Trust" stroke="#34d399" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3 }} />
-                <ReferenceLine y={0.8} stroke="#fbbf24" strokeDasharray="5 5" label={{ value: 'ResTh = 0.8', fill: '#fbbf24', fontSize: 10, position: 'right' }} />
+                <ReferenceLine y={0.8} stroke="#fbbf24" strokeDasharray="5 5" label={{ value: 'ResTh = 0.8', fill: '#fbbf24', fontSize: 13, position: 'right' }} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -70,10 +70,10 @@ export default function ReplicatorChainTab() {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="stage" tick={{ fill: '#94a3b8', fontSize: 9 }} angle={-30} textAnchor="end" interval={0} height={60} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} domain={[0, 1]} />
+                <XAxis dataKey="stage" tick={{ fill: '#94a3b8', fontSize: 13 }} angle={-30} textAnchor="end" interval={0} height={60} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 1]} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Line type="monotone" dataKey="R" name="Resonance (R)" stroke="#818cf8" strokeWidth={2} dot={{ r: 4 }} />
                 <Line type="monotone" dataKey="C" name="Cadence (C)" stroke="#fbbf24" strokeWidth={2} dot={{ r: 4 }} />
                 <Line type="monotone" dataKey="Ms" name="M_s = R\u00b7C" stroke="#f472b6" strokeWidth={3} dot={{ r: 5 }} />
@@ -104,13 +104,13 @@ export default function ReplicatorChainTab() {
             <TableBody>
               {replicatorChainData.map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
-                  <TableCell className="font-medium text-slate-200 text-xs">{row.stage}</TableCell>
-                  <TableCell className="font-mono text-slate-300 text-xs">{row.energy_scale}</TableCell>
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.stage}</TableCell>
+                  <TableCell className="font-mono text-slate-300 text-sm">{row.energy_scale}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.deltaS.toFixed(3)}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.Ce.toFixed(2)}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.R.toFixed(2)}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.C.toFixed(2)}</TableCell>
-                  <TableCell className={`text-xs ${row.Ce >= 0.8 ? 'text-emerald-400' : 'text-slate-400'}`}>{row.output}</TableCell>
+                  <TableCell className={`text-sm ${row.Ce >= 0.8 ? 'text-emerald-400' : 'text-slate-400'}`}>{row.output}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

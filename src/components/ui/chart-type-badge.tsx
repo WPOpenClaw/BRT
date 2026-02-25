@@ -9,7 +9,7 @@ const config: Record<ChartType, { label: string; color: string; bg: string; bord
 export function ChartTypeBadge({ type }: { type: ChartType }) {
   const c = config[type];
   return (
-    <span className={`inline-flex items-center text-[10px] font-medium px-1.5 py-0.5 rounded border ${c.color} ${c.bg} ${c.border}`}>
+    <span className={`inline-flex items-center text-xs font-medium px-1.5 py-0.5 rounded border ${c.color} ${c.bg} ${c.border}`}>
       {c.label}
     </span>
   );

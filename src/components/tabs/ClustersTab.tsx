@@ -66,12 +66,12 @@ export default function ClustersTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+              <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 10 }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Offset (kpc)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 13 }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Offset (kpc)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Bar dataKey="gasOffset" name="Gas Offset (kpc)" fill="#f87171" />
                 <Bar dataKey="galaxyOffset" name="Galaxy Offset (kpc)" fill="#818cf8" />
               </BarChart>
@@ -80,12 +80,12 @@ export default function ClustersTab() {
 
           <div className="bg-slate-800 rounded-lg p-3 mt-4 space-y-2">
             {demoData.map((d) => (
-              <div key={d.component} className="flex justify-between text-xs">
+              <div key={d.component} className="flex justify-between text-sm">
                 <span className="text-slate-400">{d.component} grav. response:</span>
                 <span className="font-mono text-slate-200">{d.response}</span>
               </div>
             ))}
-            <div className="text-[10px] text-slate-500 mt-2 pt-2 border-t border-slate-700">
+            <div className="text-xs text-slate-500 mt-2 pt-2 border-t border-slate-700">
               Ratio: {(demoData[1].response / demoData[0].response).toFixed(2)}x (galaxies feel {((demoData[1].response / demoData[0].response - 1) * 100).toFixed(0)}% stronger gravity)
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function ClustersTab() {
             <TableBody>
               {clusterData.map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
-                  <TableCell className="font-medium text-slate-200 text-xs">{row.cluster}</TableCell>
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.cluster}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.gasOffset_kpc}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.galaxyOffset_kpc}</TableCell>
                   <TableCell className="text-slate-300">{row.lensingPeak}</TableCell>

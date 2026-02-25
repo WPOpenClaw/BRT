@@ -64,23 +64,23 @@ export default function BaryogenesisTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={simulationData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+              <ComposedChart data={simulationData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="step" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Evolution (hot \u2192 cold)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 11 }} domain={[0, 1]} label={{ value: 'C_e / \u0394S', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
-                <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                <XAxis dataKey="step" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Evolution (hot \u2192 cold)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 1]} label={{ value: 'C_e / \u0394S', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 13 }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Line yAxisId="left" type="monotone" dataKey="Ce" name="Coherence (C_e)" stroke="#fbbf24" strokeWidth={3} dot={false} />
                 <Line yAxisId="left" type="monotone" dataKey="deltaS" name={'Bounded Drift (\u0394S)'} stroke="#818cf8" strokeWidth={2} dot={false} />
                 <Line yAxisId="left" type="monotone" dataKey="trust" name="Trust" stroke="#34d399" strokeWidth={2} strokeDasharray="5 5" dot={false} />
-                <ReferenceLine yAxisId="left" y={0.8} stroke="#f87171" strokeDasharray="5 5" label={{ value: 'ResTh = 0.8', fill: '#f87171', fontSize: 10, position: 'right' }} />
+                <ReferenceLine yAxisId="left" y={0.8} stroke="#f87171" strokeDasharray="5 5" label={{ value: 'ResTh = 0.8', fill: '#f87171', fontSize: 13, position: 'right' }} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
 
           <div className="mt-4 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
-            <p className="text-[10px] text-slate-400">
+            <p className="text-xs text-slate-400">
               <strong className="text-amber-400">Observed value:</strong> &eta; = (6.1 &plusmn; 0.04) &times; 10&#x207B;&#x00B9;&#x2070; (Planck 2018)
             </p>
           </div>
@@ -106,12 +106,12 @@ export default function BaryogenesisTab() {
             <TableBody>
               {baryogenesisData.map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
-                  <TableCell className="font-medium text-slate-200 text-xs">{row.epoch}</TableCell>
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.epoch}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.T_GeV.toExponential(1)}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.deltaS.toFixed(2)}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.Ce.toFixed(2)}</TableCell>
                   <TableCell className="font-mono text-indigo-300">{row.eta.toExponential(1)}</TableCell>
-                  <TableCell className={`text-xs ${row.Ce >= 0.8 ? 'text-emerald-400' : 'text-slate-400'}`}>{row.phase}</TableCell>
+                  <TableCell className={`text-sm ${row.Ce >= 0.8 ? 'text-emerald-400' : 'text-slate-400'}`}>{row.phase}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

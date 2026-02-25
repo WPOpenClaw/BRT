@@ -79,12 +79,12 @@ export default function CosmologyTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={guidedData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+              <ComposedChart data={guidedData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'd_L(z)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'd_L(z)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Line type="monotone" dataKey="dL_BRT" name="BRT Model" stroke="#818cf8" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="dL_LCDM" name={'\u039bCDM'} stroke="#f87171" strokeWidth={2} strokeDasharray="5 5" dot={false} />
               </ComposedChart>
@@ -92,25 +92,25 @@ export default function CosmologyTab() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-            <div className="h-56">
-              <h4 className="text-xs font-medium text-slate-400 mb-2">Drift Function &Delta;S(z)</h4>
+            <div className="h-64">
+              <h4 className="text-sm font-medium text-slate-400 mb-2">Drift Function &Delta;S(z)</h4>
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={guidedData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                <LineChart data={guidedData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                   <Line type="monotone" dataKey="deltaS" name={'\u0394S'} stroke="#34d399" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
-            <div className="h-56">
-              <h4 className="text-xs font-medium text-slate-400 mb-2">&Phi;_hybrid(z)</h4>
+            <div className="h-64">
+              <h4 className="text-sm font-medium text-slate-400 mb-2">&Phi;_hybrid(z)</h4>
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={guidedData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+                <LineChart data={guidedData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 11 } }} />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                   <Line type="monotone" dataKey="Phi_hybrid" name={'\u03a6_hybrid'} stroke="#fbbf24" strokeWidth={2} dot={false} />
                 </LineChart>
@@ -118,7 +118,7 @@ export default function CosmologyTab() {
             </div>
           </div>
 
-          <p className="text-[10px] text-slate-500 mt-4">&Delta;S(z) = &alpha; &middot; z / (1 + &beta; &middot; z) &nbsp;|&nbsp; d_L(BRT) = d_L(&Lambda;CDM) / (1 &minus; &Delta;S)</p>
+          <p className="text-xs text-slate-500 mt-4">&Delta;S(z) = &alpha; &middot; z / (1 + &beta; &middot; z) &nbsp;|&nbsp; d_L(BRT) = d_L(&Lambda;CDM) / (1 &minus; &Delta;S)</p>
         </CardContent>
       </Card>
 

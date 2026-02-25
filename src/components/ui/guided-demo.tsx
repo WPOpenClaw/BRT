@@ -15,8 +15,8 @@ export function GuidedDemo({ children, onLoadExample, onReset }: GuidedDemoProps
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sliders size={16} className="text-indigo-400" />
-            <CardTitle className="text-sm">Guided Demo</CardTitle>
+            <Sliders size={18} className="text-indigo-400" />
+            <CardTitle className="text-base">Guided Demo</CardTitle>
           </div>
           <div className="flex gap-2">
             {onReset && (
@@ -32,7 +32,7 @@ export function GuidedDemo({ children, onLoadExample, onReset }: GuidedDemoProps
         </div>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {children}
         </div>
       </CardContent>

@@ -58,19 +58,19 @@ export default function CompactObjectsTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+              <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 10 }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: 'Radius (km)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} domain={[8, 16]} />
+                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 13 }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Radius (km)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} domain={[8, 16]} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Bar dataKey="observed" name="Observed (NICER)" fill="#e2e8f0" />
                 <Bar dataKey="standard" name="Standard EoS" fill="#f87171" />
                 <Bar dataKey="brt" name="BRT Model" fill="#818cf8" />
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-[10px] text-slate-500 mt-2">R_BRT = R_std &times; (1 + P / (1 + &Delta;S&times;10&sup3;))</p>
+          <p className="text-xs text-slate-500 mt-2">R_BRT = R_std &times; (1 + P / (1 + &Delta;S&times;10&sup3;))</p>
         </CardContent>
       </Card>
 
@@ -94,7 +94,7 @@ export default function CompactObjectsTab() {
             <TableBody>
               {compactObjectData.map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
-                  <TableCell className="font-medium text-slate-200 text-xs">{row.name}</TableCell>
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.name}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.mass_solar}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.radius_obs_km}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.radius_std_km}</TableCell>

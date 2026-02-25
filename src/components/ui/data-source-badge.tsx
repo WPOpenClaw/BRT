@@ -43,10 +43,10 @@ export function DataSourceBadge({ sourceId, className = '' }: DataSourceBadgePro
       <button
         onClick={() => setOpen(!open)}
         onMouseEnter={() => setOpen(true)}
-        className="inline-flex items-center gap-1 text-[10px] text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
         title={`Data source: ${source.shortName}`}
       >
-        <Info size={12} />
+        <Info size={14} />
         <span>{source.shortName}</span>
       </button>
 
@@ -55,7 +55,7 @@ export function DataSourceBadge({ sourceId, className = '' }: DataSourceBadgePro
           <div className="flex items-start justify-between gap-2 mb-2">
             <h4 className="font-semibold text-slate-200 text-sm">{source.name}</h4>
             <span
-              className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] font-medium whitespace-nowrap ${typeColors[source.dataType]}`}
+              className={`inline-flex items-center px-1.5 py-0.5 rounded border text-xs font-medium whitespace-nowrap ${typeColors[source.dataType]}`}
             >
               {typeLabels[source.dataType]}
             </span>

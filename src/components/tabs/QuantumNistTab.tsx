@@ -59,12 +59,12 @@ export default function QuantumNistTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 25, left: 20 }}>
+              <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 9 }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} label={{ value: '|Energy| (eV)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 11 } }} />
+                <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 13 }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: '|Energy| (eV)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 12 }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Bar dataKey="nist" name="Observed (NIST)" fill="#e2e8f0" />
                 <Bar dataKey="brt" name="BRT Model" fill="#818cf8" />
               </BarChart>
@@ -72,11 +72,11 @@ export default function QuantumNistTab() {
           </div>
 
           <div className="bg-slate-800 rounded-lg p-3 mt-4">
-            <p className="text-xs text-slate-400 mb-2">At &Delta;S = {deltaS.toExponential(1)}:</p>
-            <p className="text-xs text-slate-300">
+            <p className="text-sm text-slate-400 mb-2">At &Delta;S = {deltaS.toExponential(1)}:</p>
+            <p className="text-sm text-slate-300">
               BRT correction: {((1 - (1 - deltaS)) * 100).toExponential(2)}% deviation from NIST
             </p>
-            <p className="text-xs text-emerald-400 mt-1">
+            <p className="text-sm text-emerald-400 mt-1">
               {deltaS < 1e-4 ? 'Indistinguishable from standard QM' : deltaS < 0.01 ? 'Detectable in precision measurements' : 'Large deviation - non-physical regime'}
             </p>
           </div>
@@ -100,7 +100,7 @@ export default function QuantumNistTab() {
             <TableBody>
               {atomicData.map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
-                  <TableCell className="font-medium text-slate-200 text-xs">{row.element}</TableCell>
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.element}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.nist}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.brt}</TableCell>
                   <TableCell className="font-mono text-emerald-300">{row.diff}</TableCell>

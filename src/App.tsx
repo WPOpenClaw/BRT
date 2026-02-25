@@ -96,7 +96,7 @@ export default function App() {
               <h1 className="text-xl font-bold tracking-tight">
                 WPOpenClaw / BRT: Bounded Resonance Theory
               </h1>
-              <p className="text-xs text-slate-400 font-medium">
+              <p className="text-sm text-slate-400 font-medium">
                 Unified Framework for Cosmology, Quantum Mechanics &amp; Emergence
               </p>
             </div>
@@ -119,9 +119,9 @@ export default function App() {
                         <TabsTrigger
                           key={tab.value}
                           value={tab.value}
-                          className="rounded-none border-b-2 border-transparent data-[state=active]:border-indigo-500 data-[state=active]:bg-transparent data-[state=active]:text-indigo-400 data-[state=active]:shadow-none px-3 py-2.5 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors"
+                          className="rounded-none border-b-2 border-transparent data-[state=active]:border-indigo-500 data-[state=active]:bg-transparent data-[state=active]:text-indigo-400 data-[state=active]:shadow-none px-4 py-3 text-[13px] font-medium text-slate-400 hover:text-slate-200 transition-colors"
                         >
-                          <Icon size={14} className="mr-1.5" />
+                          <Icon size={16} className="mr-1.5" />
                           {tab.label}
                         </TabsTrigger>
                       );
