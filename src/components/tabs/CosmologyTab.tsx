@@ -30,7 +30,7 @@ export default function CosmologyTab() {
     return zValues.map((z, i) => {
       const deltaS = deltaSValues[i];
       const dL_LCDM = calculateLambdaCDM_dL(z, H0, omegaM, omegaL);
-      const dL_BRT = calculateBRT_dL(dL_LCDM, deltaS);
+      const dL_BRT = calculateBRT_dL(z, alpha, beta, H0, omegaM, omegaL);
       const phi_hybrid = calculatePhiHybrid(Phi, ceValues[i], deltaS);
       return {
         z: parseFloat(z.toFixed(2)),
@@ -118,7 +118,7 @@ export default function CosmologyTab() {
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 mt-4">&Delta;S(z) = &alpha; &middot; z / (1 + &beta; &middot; z) &nbsp;|&nbsp; d_L(BRT) = d_L(&Lambda;CDM) &middot; (1 &minus; &Delta;S) &nbsp;|&nbsp; d_L in Gpc</p>
+          <p className="text-xs text-slate-500 mt-4">&Delta;S(z) = &alpha; &middot; z / (1 + &beta; &middot; z) &nbsp;|&nbsp; d_L(BRT) = (1+z)&middot;(c/H&sub0;)&middot;&int; dz&prime;/[E(z&prime;)&middot;&radic;(1&minus;&Delta;S&sup2;)] &nbsp;|&nbsp; d_L in Gpc</p>
         </CardContent>
       </Card>
 

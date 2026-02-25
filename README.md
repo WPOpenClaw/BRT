@@ -61,7 +61,8 @@ This bound eliminates singularities and ensures finite behaviour in strong-field
 | Integrated Coherence | Cₑ = ∫ R · C · exp(-2ΔS) dT |
 | Hybrid Emergence | Φ_hybrid = Φ · Cₑ / (1 + ΔS) |
 | Time Compression | T^c = 1 / (1 - ΔS) |
-| Luminosity Distance | d_L^BRT = d_L^ΛCDM · (1 - ΔS) |
+| LQG Friedmann | H² = (8πG/3)ρ(1 − ρ/ρ_c), sech²σ = 1 − ΔS² |
+| Luminosity Distance | d_L^BRT = (1+z)(c/H₀)∫dz'/[E(z')√(1−ΔS²)] |
 | Trust Metric | Trust = exp(-ΔS) |
 | Resilience Threshold | Cₑ / (1 + ΔS) ≥ 0.8 |
 

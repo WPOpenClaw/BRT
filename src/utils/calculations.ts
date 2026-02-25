@@ -19,11 +19,26 @@ export function calculateLambdaCDM_dL(z: number, H0: number, omegaM: number, ome
   return ((1 + z) * c / H0) * integral / 1000;
 }
 
-// d_L BRT = d_L_ΛCDM * (1 - ΔS)
-// From effective metric g_μν = (1 - ΔS)η_μν: spatial distances contract by (1 - ΔS).
-// At high z (large ΔS), d_L shrinks → reduces inferred luminosity/mass → resolves JWST tension.
-export function calculateBRT_dL(dL_LCDM: number, deltaS: number): number {
-  return dL_LCDM * (1 - deltaS);
+// BRT Luminosity Distance via LQG holonomy-corrected Friedmann equation.
+// LQG: H² = (8πG/3)ρ(1 - ρ/ρ_c), with 1 - ρ/ρ_c = sech²σ = 1 - ΔS².
+// So H_BRT(z) = H₀·E(z)·√(1 - ΔS(z)²), giving:
+// d_L^BRT(z) = (1+z)·(c/H₀)·∫₀ᶻ dz' / [E(z')·√(1 - ΔS(z')²)]
+export function calculateBRT_dL(
+  z: number, alpha: number, beta: number,
+  H0: number, omegaM: number, omegaL: number
+): number {
+  const c = 299792.458; // km/s
+  const steps = 500;
+  const dz = z / steps;
+  let integral = 0;
+  for (let i = 0; i < steps; i++) {
+    const zp = (i + 0.5) * dz;
+    const E = Math.sqrt(omegaM * Math.pow(1 + zp, 3) + omegaL);
+    const deltaS = calculateDeltaS(zp, alpha, beta);
+    const sechSq = Math.max(1 - deltaS * deltaS, 1e-10); // sech²σ = 1 - ΔS²
+    integral += dz / (E * Math.sqrt(sechSq));
+  }
+  return ((1 + z) * c / H0) * integral / 1000; // Gpc
 }
 
 // Φ_hybrid = Φ * C_e / (1 + ΔS)

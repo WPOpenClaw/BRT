@@ -32,7 +32,7 @@ export default function JWSTTab() {
     return jwstGalaxies.map(g => {
       const deltaS = calculateDeltaS(g.z, alpha, beta);
       // BRT mass correction: M_true = M_inferred × (1 - ΔS)
-      // d_L^BRT = d_L^ΛCDM × (1-ΔS) contracts distances, reducing inferred mass at high z
+      // From effective metric g_μν = (1-ΔS)η_μν: inferred mass reduced by (1-ΔS) at high z
       const correctionFactor = 1 - deltaS;
       const logM_brt = g.logM_inferred + Math.log10(correctionFactor);
       return {

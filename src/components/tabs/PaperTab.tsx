@@ -61,7 +61,7 @@ const keyEquations = [
   },
   {
     label: 'BRT Luminosity Distance',
-    tex: 'd_L^{\\text{BRT}} = d_L^{\\Lambda\\text{CDM}} \\cdot (1 - \\Delta S)',
+    tex: 'd_L^{\\text{BRT}}(z) = \\frac{(1+z)}{H_0} \\int_0^z \\frac{c \\, dz\'}{E(z\') \\sqrt{1 - \\Delta S^2}}',
   },
   {
     label: 'Effective Metric',
