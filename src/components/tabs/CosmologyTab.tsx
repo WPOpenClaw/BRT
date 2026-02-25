@@ -82,7 +82,7 @@ export default function CosmologyTab() {
               <ComposedChart data={guidedData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'd_L(z)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'd_L(z) [Gpc]', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Line type="monotone" dataKey="dL_BRT" name="BRT Model" stroke="#818cf8" strokeWidth={2} dot={false} />
@@ -118,7 +118,7 @@ export default function CosmologyTab() {
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 mt-4">&Delta;S(z) = &alpha; &middot; z / (1 + &beta; &middot; z) &nbsp;|&nbsp; d_L(BRT) = d_L(&Lambda;CDM) / (1 &minus; &Delta;S)</p>
+          <p className="text-xs text-slate-500 mt-4">&Delta;S(z) = &alpha; &middot; z / (1 + &beta; &middot; z) &nbsp;|&nbsp; d_L(BRT) = d_L(&Lambda;CDM) / (1 &minus; &Delta;S) &nbsp;|&nbsp; d_L in Gpc</p>
         </CardContent>
       </Card>
 
@@ -133,8 +133,8 @@ export default function CosmologyTab() {
               <TableRow className="border-slate-700 hover:bg-slate-800/50">
                 <TableHead className="text-slate-400">z</TableHead>
                 <TableHead className="text-slate-400">&Delta;S (Computed)</TableHead>
-                <TableHead className="text-slate-400">d_L BRT (Computed)</TableHead>
-                <TableHead className="text-slate-400">d_L &Lambda;CDM (Computed)</TableHead>
+                <TableHead className="text-slate-400">d_L BRT [Gpc] (Computed)</TableHead>
+                <TableHead className="text-slate-400">d_L &Lambda;CDM [Gpc] (Computed)</TableHead>
                 <TableHead className="text-slate-400">&Phi;_hybrid (Computed)</TableHead>
                 <TableHead className="text-indigo-400">&Delta;S (Paper)</TableHead>
                 <TableHead className="text-indigo-400">d_L BRT (Paper)</TableHead>
