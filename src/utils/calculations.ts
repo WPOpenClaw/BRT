@@ -100,3 +100,22 @@ export function calculateCurvatureReplacement(mu: number, K: number): number {
   if (Math.abs(mu) < 1e-15) return K;
   return Math.sin(mu * K) / mu;
 }
+
+// The ACTUAL LQG ΔS from density: ΔS = √(ρ/ρ_c)
+// ρ_c = 0.41 × ρ_Pl ≈ 2.11e96 kg/m³
+// Returns the true LQG value (tiny at sub-Planck densities)
+export function calculateDeltaS_LQG(rho: number, rho_c: number = 2.11e96): number {
+  return Math.sqrt(Math.min(rho / rho_c, 1));
+}
+
+// Galaxy rotation: V_BRT = V_bar × (1 + k × exp(−ΔS))
+// k is an EXPLICIT free parameter — not derived from LQG
+export function calculateGalaxyRotation(v_bar: number, k: number, deltaS: number): number {
+  return v_bar * (1 + k * Math.exp(-deltaS));
+}
+
+// Neutron star radius: R_BRT = R_std × (1 + P / (1 + ΔS × 1000))
+// P is a free pressure factor — not derived from LQG
+export function calculateNSRadius(r_std: number, P: number, deltaS: number): number {
+  return r_std * (1 + P / (1 + deltaS * 1000));
+}

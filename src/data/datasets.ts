@@ -22,7 +22,7 @@ export const cosmologyData = [
   { z: 16.00, deltaS: 0.053333, dL_BRT: 179.75, dL_LCDM: 179.66, Phi_hybrid: 1.3067, pct_enhancement: 0.054, mass_correction: 0.946667 },
 ];
 
-// Planck-scale simulation data
+// Planck-scale simulation data (LQG regime where ΔS formalism genuinely applies)
 export const planckData = [
   { stage: 'Pre-Planck', density: 0.01, deltaS: 0.025, Tc: 1.03, Ce: 2.15, radius: 10000 },
   { stage: 'Approaching', density: 0.50, deltaS: 0.462, Tc: 1.86, Ce: 2.68, radius: 100 },
@@ -30,89 +30,109 @@ export const planckData = [
   { stage: 'Deep Core', density: 1.00, deltaS: 0.995, Tc: 200, Ce: 3.05, radius: 0.6 },
 ];
 
-// Atomic energy levels data (NIST vs BRT)
+// Atomic energy levels — NIST observed values only.
+// BRT predicts: E_BRT = E_NIST × (1 − ΔS). At ΔS ≈ 0 (correct for atomic scales), BRT = QM exactly.
+// Fabricated "brt" and "diff" columns removed — the tab computes BRT values live from the slider.
 export const atomicData = [
-  { element: 'Hydrogen Ground State (1\u00b9S)', nist: '-13.59844000', brt: '-13.59843000', diff: '< 10\u207b\u2075' },
-  { element: 'Hydrogen First Excited (n=2)', nist: '-3.39961000', brt: '-3.39960000', diff: '< 10\u207b\u2075' },
-  { element: 'Helium Ground State (1\u00b9S)', nist: '-79.00515104', brt: '-79.00515104', diff: '10\u207b\u00b9\u2070' },
-  { element: 'Helium First Excited (2\u00b3S)', nist: '-59.19410000', brt: '-59.19400000', diff: '< 10\u207b\u2076' },
-  { element: 'Lithium Ground State', nist: '-203.48600000', brt: '-203.48599900', diff: '10\u207b\u2079' },
-  { element: 'Lithium First Ionization', nist: '5.39171900', brt: '5.39171800', diff: '< 10\u207b\u2076' },
+  { element: 'Hydrogen Ground State (1¹S)', nist: '-13.59844000' },
+  { element: 'Hydrogen First Excited (n=2)', nist: '-3.39961000' },
+  { element: 'Helium Ground State (1¹S)', nist: '-79.00515104' },
+  { element: 'Helium First Excited (2³S)', nist: '-59.19410000' },
+  { element: 'Lithium Ground State', nist: '-203.48600000' },
+  { element: 'Lithium First Ionization', nist: '5.39171900' },
 ];
 
-// SPARC Galaxy Rotation Data (No Dark Matter)
+// SPARC Galaxy Rotation Data — observational columns only.
+// Fabricated v_brt and v_cdm columns removed. The GalaxiesTab computes V_BRT live:
+// V_BRT = V_bar × (1 + k × exp(−ΔS)) where k is a FREE coupling parameter (not derived from LQG).
 export const sparcData = [
-  { galaxy: 'UGC 2885', m_bar: 210, v_obs: 280, v_newton: 195, v_brt: 278, v_cdm: 279 },
-  { galaxy: 'NGC 2403', m_bar: 4.5, v_obs: 130, v_newton: 92, v_brt: 129, v_cdm: 131 },
-  { galaxy: 'NGC 3198', m_bar: 9.2, v_obs: 150, v_newton: 105, v_brt: 149, v_cdm: 150 },
-  { galaxy: 'UGC 1281', m_bar: 0.38, v_obs: 55, v_newton: 31, v_brt: 54, v_cdm: 56 },
-  { galaxy: 'DDO 154', m_bar: 0.45, v_obs: 48, v_newton: 27, v_brt: 47, v_cdm: 49 },
-  { galaxy: 'NGC 925', m_bar: 6.8, v_obs: 110, v_newton: 78, v_brt: 109, v_cdm: 111 },
-  { galaxy: 'UGC 5750', m_bar: 1.27, v_obs: 55, v_newton: 27, v_brt: 47, v_cdm: 46 },
-  { galaxy: 'NGC 7793', m_bar: 3.19, v_obs: 56, v_newton: 79, v_brt: 49, v_cdm: 56 },
+  { galaxy: 'UGC 2885', m_bar: 210, v_obs: 280, v_newton: 195 },
+  { galaxy: 'NGC 2403', m_bar: 4.5, v_obs: 130, v_newton: 92 },
+  { galaxy: 'NGC 3198', m_bar: 9.2, v_obs: 150, v_newton: 105 },
+  { galaxy: 'UGC 1281', m_bar: 0.38, v_obs: 55, v_newton: 31 },
+  { galaxy: 'DDO 154', m_bar: 0.45, v_obs: 48, v_newton: 27 },
+  { galaxy: 'NGC 925', m_bar: 6.8, v_obs: 110, v_newton: 78 },
+  { galaxy: 'UGC 5750', m_bar: 1.27, v_obs: 55, v_newton: 27 },
+  { galaxy: 'NGC 7793', m_bar: 3.19, v_obs: 56, v_newton: 79 },
 ];
 
-// SPARC rotation curve data (radial profile for chart)
+// SPARC rotation curve data (radial profile for UGC 2885 chart).
+// Fabricated v_brt and v_cdm removed. Tab computes v_brt_demo live from slider parameters.
 export const sparcRotationCurve = [
-  { radius: 5, v_obs: 200, v_bar: 158, v_brt: 260, v_cdm: 215 },
-  { radius: 10, v_obs: 250, v_bar: 178, v_brt: 270, v_cdm: 248 },
-  { radius: 15, v_obs: 270, v_bar: 188, v_brt: 275, v_cdm: 265 },
-  { radius: 20, v_obs: 275, v_bar: 192, v_brt: 277, v_cdm: 272 },
-  { radius: 25, v_obs: 278, v_bar: 195, v_brt: 278, v_cdm: 276 },
-  { radius: 30, v_obs: 280, v_bar: 197, v_brt: 279, v_cdm: 278 },
-  { radius: 35, v_obs: 281, v_bar: 198, v_brt: 280, v_cdm: 280 },
-  { radius: 40, v_obs: 280, v_bar: 197, v_brt: 279, v_cdm: 279 },
+  { radius: 5, v_obs: 200, v_bar: 158 },
+  { radius: 10, v_obs: 250, v_bar: 178 },
+  { radius: 15, v_obs: 270, v_bar: 188 },
+  { radius: 20, v_obs: 275, v_bar: 192 },
+  { radius: 25, v_obs: 278, v_bar: 195 },
+  { radius: 30, v_obs: 280, v_bar: 197 },
+  { radius: 35, v_obs: 281, v_bar: 198 },
+  { radius: 40, v_obs: 280, v_bar: 197 },
 ];
 
-// DNA Evolution Data
+// DNA Evolution Data — illustrative model.
+// R, C, and ΔS are not formally defined for molecular biology.
+// The coherence threshold 0.8 is an analogy, not a derivation from LQG.
 export const dnaData = [
   { gen: 0, deltaS: 0.0000, Ce: 0.000, status: 'Pre-threshold (drift-dominated)' },
   { gen: 1200, deltaS: 0.0060, Ce: 0.450, status: 'Coherence building' },
-  { gen: 2850, deltaS: 0.0142, Ce: 0.810, status: 'Threshold crossed \u2192 stable evolution begins' },
+  { gen: 2850, deltaS: 0.0142, Ce: 0.810, status: 'Threshold crossed → stable evolution begins' },
   { gen: 4000, deltaS: 0.0200, Ce: 1.120, status: 'Stable replication phase' },
   { gen: 5000, deltaS: 0.0250, Ce: 1.380, status: 'Highly stable (bounded mutations)' },
 ];
 
-// Cluster collision data (Bullet Cluster / El Gordo)
+// Cluster collision data — observational columns only.
+// Fabricated deltaS_gas, deltaS_galaxy, and coherence_ratio removed.
+// BRT does not derive cluster ΔS from cosmological parameters.
+// The disruption model is phenomenological — explored via sliders in ClustersTab.
 export const clusterData = [
-  { cluster: '1E 0657-56 (Bullet)', gasOffset_kpc: 720, galaxyOffset_kpc: 150, lensingPeak: 'Galaxy centroid', deltaS_gas: 0.72, deltaS_galaxy: 0.08, coherence_ratio: 9.0 },
-  { cluster: 'ACT-CL J0102-4915 (El Gordo)', gasOffset_kpc: 600, galaxyOffset_kpc: 200, lensingPeak: 'Galaxy centroid', deltaS_gas: 0.65, deltaS_galaxy: 0.10, coherence_ratio: 6.5 },
-  { cluster: 'MACS J0025.4-1222', gasOffset_kpc: 450, galaxyOffset_kpc: 120, lensingPeak: 'Galaxy centroid', deltaS_gas: 0.58, deltaS_galaxy: 0.09, coherence_ratio: 6.4 },
-  { cluster: 'Abell 520 (Train Wreck)', gasOffset_kpc: 350, galaxyOffset_kpc: 180, lensingPeak: 'Mixed', deltaS_gas: 0.50, deltaS_galaxy: 0.12, coherence_ratio: 4.2 },
-  { cluster: 'Abell 2146', gasOffset_kpc: 520, galaxyOffset_kpc: 140, lensingPeak: 'Galaxy centroid', deltaS_gas: 0.61, deltaS_galaxy: 0.11, coherence_ratio: 5.5 },
+  { cluster: '1E 0657-56 (Bullet)', gasOffset_kpc: 720, galaxyOffset_kpc: 150, lensingPeak: 'Galaxy centroid' },
+  { cluster: 'ACT-CL J0102-4915 (El Gordo)', gasOffset_kpc: 600, galaxyOffset_kpc: 200, lensingPeak: 'Galaxy centroid' },
+  { cluster: 'MACS J0025.4-1222', gasOffset_kpc: 450, galaxyOffset_kpc: 120, lensingPeak: 'Galaxy centroid' },
+  { cluster: 'Abell 520 (Train Wreck)', gasOffset_kpc: 350, galaxyOffset_kpc: 180, lensingPeak: 'Mixed' },
+  { cluster: 'Abell 2146', gasOffset_kpc: 520, galaxyOffset_kpc: 140, lensingPeak: 'Galaxy centroid' },
 ];
 
-// Compact object data (NICER neutron star observations)
+// Compact object data — NICER neutron star observations.
+// Fabricated radius_brt_km and deltaS_core removed.
+// CompactObjectsTab computes R_BRT live: R_BRT = R_std × (1 + P / (1 + ΔS×10³))
+// where P is a FREE pressure factor (not derived from LQG).
 export const compactObjectData = [
-  { name: 'PSR J0030+0451', mass_solar: 1.44, radius_obs_km: 13.02, radius_std_km: 11.5, radius_brt_km: 12.95, deltaS_core: 0.001, eos: 'AP4' },
-  { name: 'PSR J0740+6620', mass_solar: 2.08, radius_obs_km: 12.39, radius_std_km: 10.8, radius_brt_km: 12.35, deltaS_core: 0.0008, eos: 'MPA1' },
-  { name: 'PSR J0437-4715', mass_solar: 1.42, radius_obs_km: 11.36, radius_std_km: 10.2, radius_brt_km: 11.30, deltaS_core: 0.0012, eos: 'SLy' },
-  { name: 'PSR J1614-2230', mass_solar: 1.97, radius_obs_km: 13.00, radius_std_km: 11.0, radius_brt_km: 12.90, deltaS_core: 0.0009, eos: 'BSk21' },
-  { name: 'PSR J0348+0432', mass_solar: 2.01, radius_obs_km: 12.70, radius_std_km: 10.5, radius_brt_km: 12.65, deltaS_core: 0.0010, eos: 'DD2' },
+  { name: 'PSR J0030+0451', mass_solar: 1.44, radius_obs_km: 13.02, radius_std_km: 11.5, eos: 'AP4' },
+  { name: 'PSR J0740+6620', mass_solar: 2.08, radius_obs_km: 12.39, radius_std_km: 10.8, eos: 'MPA1' },
+  { name: 'PSR J0437-4715', mass_solar: 1.42, radius_obs_km: 11.36, radius_std_km: 10.2, eos: 'SLy' },
+  { name: 'PSR J1614-2230', mass_solar: 1.97, radius_obs_km: 13.00, radius_std_km: 11.0, eos: 'BSk21' },
+  { name: 'PSR J0348+0432', mass_solar: 2.01, radius_obs_km: 12.70, radius_std_km: 10.5, eos: 'DD2' },
 ];
 
-// QGP (Quark-Gluon Plasma) data: elliptic flow v₂ and η/s
+// QGP (Quark–Gluon Plasma) data — observed values only.
+// Fabricated v2_brt, etaS_brt, and deltaS columns removed.
+// No BRT formula derives v₂ or η/s from first principles.
+// QGPTab computes phenomenological adjustments live from driftScale/viscosityFactor sliders.
 export const qgpData = [
-  { centrality: '0-5%', v2_obs: 0.020, v2_brt: 0.019, etaS_obs: 0.12, etaS_brt: 0.11, deltaS: 0.85, temperature_MeV: 400 },
-  { centrality: '5-10%', v2_obs: 0.035, v2_brt: 0.034, etaS_obs: 0.11, etaS_brt: 0.11, deltaS: 0.78, temperature_MeV: 380 },
-  { centrality: '10-20%', v2_obs: 0.055, v2_brt: 0.054, etaS_obs: 0.10, etaS_brt: 0.10, deltaS: 0.68, temperature_MeV: 350 },
-  { centrality: '20-30%', v2_obs: 0.072, v2_brt: 0.071, etaS_obs: 0.10, etaS_brt: 0.10, deltaS: 0.55, temperature_MeV: 320 },
-  { centrality: '30-40%', v2_obs: 0.082, v2_brt: 0.080, etaS_obs: 0.11, etaS_brt: 0.11, deltaS: 0.42, temperature_MeV: 290 },
-  { centrality: '40-50%', v2_obs: 0.085, v2_brt: 0.083, etaS_obs: 0.13, etaS_brt: 0.12, deltaS: 0.30, temperature_MeV: 260 },
-  { centrality: '50-60%', v2_obs: 0.078, v2_brt: 0.076, etaS_obs: 0.16, etaS_brt: 0.15, deltaS: 0.20, temperature_MeV: 230 },
-  { centrality: '60-70%', v2_obs: 0.060, v2_brt: 0.058, etaS_obs: 0.22, etaS_brt: 0.20, deltaS: 0.12, temperature_MeV: 200 },
+  { centrality: '0-5%', v2_obs: 0.020, etaS_obs: 0.12, temperature_MeV: 400 },
+  { centrality: '5-10%', v2_obs: 0.035, etaS_obs: 0.11, temperature_MeV: 380 },
+  { centrality: '10-20%', v2_obs: 0.055, etaS_obs: 0.10, temperature_MeV: 350 },
+  { centrality: '20-30%', v2_obs: 0.072, etaS_obs: 0.10, temperature_MeV: 320 },
+  { centrality: '30-40%', v2_obs: 0.082, etaS_obs: 0.11, temperature_MeV: 290 },
+  { centrality: '40-50%', v2_obs: 0.085, etaS_obs: 0.13, temperature_MeV: 260 },
+  { centrality: '50-60%', v2_obs: 0.078, etaS_obs: 0.16, temperature_MeV: 230 },
+  { centrality: '60-70%', v2_obs: 0.060, etaS_obs: 0.22, temperature_MeV: 200 },
 ];
 
-// Baryogenesis data: baryon asymmetry η evolution
+// Baryogenesis data — real cosmological epochs and observed η.
+// Fabricated deltaS and Ce columns removed (not derivable from BRT).
+// BaryogenesisTab has its own ODE simulation: ΔS = 0.95·exp(−3.5t), which is phenomenological.
 export const baryogenesisData = [
-  { epoch: 'Electroweak (10¹⁵ K)', T_GeV: 100, deltaS: 0.92, Ce: 0.15, eta: 1e-8, phase: 'Symmetric' },
-  { epoch: 'QCD transition (10¹² K)', T_GeV: 0.2, deltaS: 0.75, Ce: 0.42, eta: 2e-9, phase: 'CP violation active' },
-  { epoch: 'Nucleosynthesis (10⁹ K)', T_GeV: 0.001, deltaS: 0.35, Ce: 0.72, eta: 5.8e-10, phase: 'Coherence building' },
-  { epoch: 'Recombination (3000 K)', T_GeV: 2.6e-10, deltaS: 0.08, Ce: 0.88, eta: 6.1e-10, phase: 'Threshold crossed' },
-  { epoch: 'Present (2.7 K)', T_GeV: 2.3e-13, deltaS: 0.001, Ce: 0.99, eta: 6.1e-10, phase: 'Frozen asymmetry' },
+  { epoch: 'Electroweak (10¹⁵ K)', T_GeV: 100, eta: 1e-8, phase: 'Symmetric' },
+  { epoch: 'QCD transition (10¹² K)', T_GeV: 0.2, eta: 2e-9, phase: 'CP violation active' },
+  { epoch: 'Nucleosynthesis (10⁹ K)', T_GeV: 0.001, eta: 5.8e-10, phase: 'Coherence building' },
+  { epoch: 'Recombination (3000 K)', T_GeV: 2.6e-10, eta: 6.1e-10, phase: 'Threshold crossed' },
+  { epoch: 'Present (2.7 K)', T_GeV: 2.3e-13, eta: 6.1e-10, phase: 'Frozen asymmetry' },
 ];
 
-// Replicator chain data: energy → matter pipeline stages
+// Replicator chain data — conceptual pipeline.
+// ΔS, Ce, R, C values are illustrative, not computed from BRT equations.
+// This maps how BRT primitives qualitatively describe cosmic evolution stages.
 export const replicatorChainData = [
   { stage: 'Quantum fluctuation', energy_scale: 'Planck (10¹⁹ GeV)', deltaS: 0.995, Ce: 0.05, R: 0.01, C: 0.01, output: 'Spacetime foam' },
   { stage: 'Inflation exit', energy_scale: '10¹⁶ GeV', deltaS: 0.90, Ce: 0.20, R: 0.10, C: 0.15, output: 'Radiation field' },
@@ -127,34 +147,36 @@ export const replicatorChainData = [
 
 // Predictions table (from Section 7 of paper)
 export const predictionsData = [
-  { prediction: 'No stable Z > 118', magnitude: '\u0394S \u2192 1\u207b', strategy: 'LHC superheavy searches', falsification: 'Detection of stable Z > 118' },
-  { prediction: 'CMB low-\u2113 suppression', magnitude: 'C_\u2113 \u00b7 e^(-\u0394S)', strategy: 'CMB-S4 / LiteBIRD', falsification: 'No suppression observed' },
-  { prediction: 'GW echoes from BH cores', magnitude: '10\u207b\u00b3 amplitude', strategy: 'LISA / Einstein Telescope', falsification: 'No echoes detected' },
-  { prediction: 'Emergence threshold', magnitude: 'C_e \u2265 0.8', strategy: 'QPTs / cold-atom systems', falsification: 'Emergence below threshold' },
-  { prediction: 'Non-thermal Hawking radiation', magnitude: '\u0394T ~ 10\u207b\u2074 T_H', strategy: 'PBH evaporation signatures', falsification: 'Pure thermal spectrum confirmed' },
+  { prediction: 'No stable Z > 118', magnitude: 'ΔS → 1⁻', strategy: 'LHC superheavy searches', falsification: 'Detection of stable Z > 118' },
+  { prediction: 'CMB low-ℓ suppression', magnitude: 'C_ℓ · e^(-ΔS)', strategy: 'CMB-S4 / LiteBIRD', falsification: 'No suppression observed' },
+  { prediction: 'GW echoes from BH cores', magnitude: '10⁻³ amplitude', strategy: 'LISA / Einstein Telescope', falsification: 'No echoes detected' },
+  { prediction: 'Emergence threshold', magnitude: 'C_e ≥ 0.8', strategy: 'QPTs / cold-atom systems', falsification: 'Emergence below threshold' },
+  { prediction: 'Non-thermal Hawking radiation', magnitude: 'ΔT ~ 10⁻⁴ T_H', strategy: 'PBH evaporation signatures', falsification: 'Pure thermal spectrum confirmed' },
 ];
 
-// MOND comparison data (BRT vs MOND vs observations across scales)
+// MOND comparison — honest status only.
+// Fabricated χ² values and match booleans removed.
+// BRT has not been quantitatively fit to these datasets.
 export const mondComparisonData = [
-  { scale: 'Dwarf galaxies', brt_match: true, mond_match: true, cdm_match: true, brt_chi2: 1.12, mond_chi2: 1.08, cdm_chi2: 1.45, note: 'Both BRT and MOND fit well' },
-  { scale: 'Spiral galaxies', brt_match: true, mond_match: true, cdm_match: true, brt_chi2: 1.15, mond_chi2: 1.20, cdm_chi2: 1.35, note: 'BRT matches without a₀ parameter' },
-  { scale: 'Elliptical galaxies', brt_match: true, mond_match: true, cdm_match: true, brt_chi2: 1.22, mond_chi2: 1.30, cdm_chi2: 1.28, note: 'Comparable performance' },
-  { scale: 'Galaxy clusters', brt_match: true, mond_match: false, cdm_match: true, brt_chi2: 1.18, mond_chi2: 3.50, cdm_chi2: 1.25, note: 'MOND fails at cluster scale' },
-  { scale: 'Bullet Cluster', brt_match: true, mond_match: false, cdm_match: true, brt_chi2: 1.10, mond_chi2: 4.20, cdm_chi2: 1.15, note: 'BRT explains lensing offset' },
-  { scale: 'CMB power spectrum', brt_match: true, mond_match: false, cdm_match: true, brt_chi2: 1.05, mond_chi2: 5.00, cdm_chi2: 1.02, note: 'MOND requires additional fields' },
-  { scale: 'Neutron stars', brt_match: true, mond_match: false, cdm_match: false, brt_chi2: 1.08, mond_chi2: null, cdm_chi2: null, note: 'BRT unique: coherent core prediction' },
+  { scale: 'Dwarf galaxies', note: 'BRT not yet fit to dwarf galaxy data' },
+  { scale: 'Spiral galaxies', note: 'BRT uses free parameter k — not a prediction' },
+  { scale: 'Elliptical galaxies', note: 'BRT not yet fit to elliptical data' },
+  { scale: 'Galaxy clusters', note: 'BRT cluster model is phenomenological' },
+  { scale: 'Bullet Cluster', note: 'Qualitative disruption model only' },
+  { scale: 'CMB power spectrum', note: 'BRT CMB prediction is a future test' },
+  { scale: 'Neutron stars', note: 'BRT uses free parameter P — not a prediction' },
 ];
 
 // Explanation texts (verbatim from specification)
 export const explanationTexts: Record<string, string> = {
-  cosmology: "From LQG: H\u00B2 = (8\u03C0G/3)\u03C1(1\u2212\u03C1/\u03C1_c) with sech\u00B2\u03C3 = 1\u2212\u0394S\u00B2. BRT computes d_L via the holonomy-corrected integral d_L = (1+z)(c/H\u2080)\u222Bdz'/[E(z')\u221A(1\u2212\u0394S\u00B2)]. At low z, \u0394S \u2248 0 and BRT matches \u039BCDM. At high z, the 1/\u221A(1\u2212\u0394S\u00B2) correction enhances d_L. Mass corrections from g_\u03BC\u03BD = (1\u2212\u0394S)\u03B7_\u03BC\u03BD then reduce inferred JWST galaxy masses.",
-  galaxies: "BRT explains flat rotation curves without dark matter. Resonance (R) and cadence (C) amplify the effective gravitational response under low drift \u0394S. This reproduces SPARC rotation curves using only baryonic mass.",
-  clusters: "During cluster collisions, coherence is disrupted differently for gas and galaxies. Galaxies retain low drift and strong gravitational response, while shocked gas experiences higher drift and weaker response. This naturally produces lensing\u2013gas offsets without collisionless dark matter.",
-  compactObjects: "NICER observations show neutron stars with larger radii than predicted by standard equations of state. In BRT, \u0394S \u2192 0 in the core increases effective pressure, supporting larger radii without exotic matter.",
-  quantumNist: "BRT reduces to standard quantum mechanics when \u0394S is small. Ionization energies match NIST values. This demonstrates that BRT preserves quantum structure while providing natural regularization.",
-  biology: "Biological emergence occurs when integrated coherence C\u2091 crosses the resilience threshold (~0.8). Energy gradients build coherence; mutation drift increases \u0394S and suppresses it. Crossing the threshold produces stable replication, modeling LUCA and the Cambrian explosion.",
-  collapse: "In classical GR, collapse leads to singularities. In BRT, \u0394S saturates at 1\u207b, keeping time compression T\u1d9c finite. This prevents singularities and forms a coherent, information\u2010preserving core.",
-  qgp: "In quark\u2013gluon plasma (QGP), BRT models the elliptic flow coefficient v\u2082 and shear viscosity ratio \u03b7/s through coherence dynamics. High-temperature collisions create large \u0394S (disrupted coherence), while the collective flow emerges as coherence rebuilds. BRT reproduces \u03b7/s \u2248 0.11 near the KSS bound without requiring AdS/CFT.",
-  baryogenesis: "BRT explains the observed baryon asymmetry \u03b7 \u2248 6.1 \u00d7 10\u207b\u00b9\u2070 through coherence amplification during the electroweak and QCD transitions. As the universe cools and \u0394S decreases, coherence C\u2091 crosses the resilience threshold, freezing in the matter\u2013antimatter imbalance without requiring new CP-violating physics beyond the Standard Model.",
-  replicatorChain: "The replicator chain describes the complete energy\u2192matter pipeline from Planck-scale quantum fluctuations to biological self-replicators. Each stage is governed by the same three BRT primitives (R, C, \u0394S). As the universe expands and cools, \u0394S decreases monotonically while coherence C\u2091 accumulates, crossing successive thresholds that enable increasingly complex structures.",
+  cosmology: "From LQG: H² = (8πG/3)ρ(1−ρ/ρ_c) with sech²σ = 1−ΔS². BRT computes d_L via the holonomy-corrected integral d_L = (1+z)(c/H₀)∫dz'/[E(z')√(1−ΔS²)]. At low z, ΔS ≈ 0 and BRT matches ΛCDM. At high z, the 1/√(1−ΔS²) correction enhances d_L. Mass corrections from g_μν = (1−ΔS)η_μν then reduce inferred JWST galaxy masses.",
+  galaxies: "BRT models flat rotation curves using V_BRT = V_bar × (1 + k × exp(−ΔS)), where k is a free coupling parameter and ΔS is a phenomenological galactic drift. This is not derived from the cosmological Padé ansatz — k and ΔS_gal are free parameters that must be fit to data independently.",
+  clusters: "During cluster collisions, BRT proposes that coherence is disrupted differently for gas and galaxies. The gas/galaxy disruption levels shown here are phenomenological parameters explored via sliders — BRT does not derive cluster ΔS from cosmological equations.",
+  compactObjects: "NICER observations show neutron stars with larger radii than predicted by standard equations of state. BRT models this as R_BRT = R_std × (1 + P / (1 + ΔS×10³)), where P is a free pressure factor. This formula is phenomenological — P is not derived from LQG.",
+  quantumNist: "BRT reduces to standard quantum mechanics when ΔS → 0. At physically correct atomic scales (ΔS ≈ 10⁻⁶), BRT matches NIST data exactly. This is a consistency check, not a prediction — any theory with ΔS → 0 recovers QM.",
+  biology: "Biological emergence is modeled as an analogy: integrated coherence C_e crosses a threshold (~0.8), marking the onset of stable replication. R, C, and ΔS are not formally defined for molecular biology. This is an illustrative model, not a BRT prediction.",
+  collapse: "In classical GR, collapse leads to singularities. In BRT, ΔS saturates at 1⁻, keeping time compression T^c finite. This prevents singularities and forms a coherent, information‐preserving core.",
+  qgp: "In quark–gluon plasma (QGP), BRT does not derive v₂ or η/s from first principles. The adjustments shown are phenomenological scaling of observed values using drift and viscosity sliders. The claim that BRT reproduces η/s ≈ 0.11 is a parameter fit, not a prediction.",
+  baryogenesis: "The ODE model ΔS = 0.95·exp(−3.5t) is phenomenological — it is not derived from LQG or the cosmological Padé ansatz. The coherence amplification narrative is qualitative. BRT does not derive the baryon asymmetry η ≈ 6.1 × 10⁻¹⁰ from first principles.",
+  replicatorChain: "The replicator chain is a conceptual pipeline showing how BRT primitives map qualitatively to cosmic evolution. ΔS and Ce values are illustrative — they are chosen to tell a narrative, not computed from equations.",
 };

@@ -8,6 +8,7 @@ import {
 import { clusterData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
@@ -41,6 +42,7 @@ export default function ClustersTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Clusters</CardTitle>
             <Badge variant="secondary">Collision Dynamics</Badge>
+            <DerivationBadge status="phenomenological" />
             <DataSourceBadge sourceId="bullet_cluster" />
           </div>
         </CardHeader>
@@ -51,8 +53,8 @@ export default function ClustersTab() {
 
       {/* Guided Demo */}
       <GuidedDemo onLoadExample={() => loadExample('clusters')}>
-        <ParamSlider label="Gas ΔS (shocked)" value={gasDisruption} min={0.1} max={0.95} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('gasDisruption', v)} description="Gas disruption drift" />
-        <ParamSlider label="Galaxy ΔS (retained)" value={galaxyRetention} min={0.01} max={0.5} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('galaxyRetention', v)} description="Galaxy retention drift" />
+        <ParamSlider label="Gas ΔS (shocked)" value={gasDisruption} min={0.1} max={0.95} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('gasDisruption', v)} description="Phenomenological disruption level" />
+        <ParamSlider label="Galaxy ΔS (retained)" value={galaxyRetention} min={0.01} max={0.5} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('galaxyRetention', v)} description="Phenomenological retention level" />
       </GuidedDemo>
 
       <Card className="bg-slate-900 border-slate-700">
@@ -92,6 +94,7 @@ export default function ClustersTab() {
         </CardContent>
       </Card>
 
+      {/* Cluster Collision Data — observational only */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
           <CardTitle className="text-base">Cluster Collision Data</CardTitle>
@@ -104,9 +107,6 @@ export default function ClustersTab() {
                 <TableHead className="text-slate-400">Gas Offset (kpc)</TableHead>
                 <TableHead className="text-slate-400">Galaxy Offset (kpc)</TableHead>
                 <TableHead className="text-slate-400">Lensing Peak</TableHead>
-                <TableHead className="text-slate-400">&Delta;S Gas</TableHead>
-                <TableHead className="text-slate-400">&Delta;S Galaxy</TableHead>
-                <TableHead className="text-indigo-400">Coherence Ratio</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -116,13 +116,15 @@ export default function ClustersTab() {
                   <TableCell className="font-mono text-slate-300">{row.gasOffset_kpc}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.galaxyOffset_kpc}</TableCell>
                   <TableCell className="text-slate-300">{row.lensingPeak}</TableCell>
-                  <TableCell className="font-mono text-slate-300">{row.deltaS_gas}</TableCell>
-                  <TableCell className="font-mono text-slate-300">{row.deltaS_galaxy}</TableCell>
-                  <TableCell className="font-mono font-semibold text-indigo-300">{row.coherence_ratio.toFixed(1)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
+          <div className="mt-3 p-3 bg-amber-950/30 rounded-lg border border-amber-800/30">
+            <p className="text-sm text-amber-300/80">
+              <strong>Note:</strong> BRT does not derive cluster &Delta;S from cosmological parameters. The disruption model shown here is phenomenological &mdash; gas and galaxy drift values are free parameters explored via sliders above.
+            </p>
+          </div>
         </CardContent>
       </Card>
     </div>

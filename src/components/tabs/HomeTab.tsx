@@ -3,6 +3,19 @@ import { Badge } from '../ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import { Sparkles, Radio, Waves, Rocket, AudioWaveform, BarChart3, Brain, Link } from 'lucide-react';
 import { predictionsData } from '../../data/datasets';
+import { DerivationBadge } from '../ui/derivation-badge';
+
+const modelStatus = [
+  { domain: 'Cosmology d_L', formula: 'Padé + LQG integral', status: 'derived' as const },
+  { domain: 'Singularity prevention', formula: 'ΔS = tanh(σ) < 1', status: 'derived' as const },
+  { domain: 'Atomic (QM recovery)', formula: 'ΔS → 0 recovers QM', status: 'derived' as const },
+  { domain: 'Galaxy rotation', formula: 'V_BRT = V_bar(1+k·e^{-ΔS})', status: 'phenomenological' as const },
+  { domain: 'Neutron stars', formula: 'R_BRT = R_std(1+P/(1+ΔS·10³))', status: 'phenomenological' as const },
+  { domain: 'Cluster dynamics', formula: 'Gas/galaxy disruption model', status: 'phenomenological' as const },
+  { domain: 'QGP elliptic flow', formula: 'No first-principles formula', status: 'illustrative' as const },
+  { domain: 'Baryogenesis', formula: 'Phenomenological ODE', status: 'illustrative' as const },
+  { domain: 'Biology / emergence', formula: 'R, C, ΔS undefined', status: 'illustrative' as const },
+];
 
 export default function HomeTab() {
   return (
@@ -17,13 +30,13 @@ export default function HomeTab() {
             <CardTitle className="text-2xl">Bounded Resonance Theory</CardTitle>
           </div>
           <CardDescription className="text-base text-slate-300 leading-relaxed">
-            Bounded Resonance Theory (BRT) is a unified framework that derives gravity,
-            quantum mechanics, and biological emergence from three primitives:
-            Resonance (R), Cadence (C), and Bounded Drift (&Delta;S). Rather than
-            introducing new particles or forces, BRT shows that observed phenomena
-            &mdash; dark matter effects, dark energy, singularity prevention, and the
-            emergence of life &mdash; arise naturally from the interplay of these
-            primitives under a single bounded constraint.
+            Bounded Resonance Theory (BRT) is a framework built on three primitives:
+            Resonance (R), Cadence (C), and Bounded Drift (&Delta;S), derived from
+            Loop Quantum Gravity. BRT has one rigorously derived computation chain
+            (cosmological d_L integral + singularity prevention) and several domains
+            where it offers phenomenological models with free parameters (galaxy rotation,
+            neutron stars) or illustrative analogies (QGP, baryogenesis, biology).
+            This dashboard honestly distinguishes derived predictions from phenomenological fits.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -86,6 +99,36 @@ export default function HomeTab() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Model Status Table */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-lg">Model Status by Domain</CardTitle>
+            <Badge variant="secondary">Honest Assessment</Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow className="border-slate-700 hover:bg-slate-800/50">
+                <TableHead className="text-slate-400">Domain</TableHead>
+                <TableHead className="text-slate-400">Formula</TableHead>
+                <TableHead className="text-slate-400">Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {modelStatus.map((row, i) => (
+                <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.domain}</TableCell>
+                  <TableCell className="font-mono text-slate-300 text-xs">{row.formula}</TableCell>
+                  <TableCell><DerivationBadge status={row.status} /></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
 
       {/* Testable Predictions Table */}
       <Card className="bg-slate-900 border-slate-700">

@@ -99,7 +99,7 @@ export default function DerivationsTab() {
           'm_\\kappa^2(\\Delta S) = 1 + \\frac{1.25 \\, \\Delta S}{1 - \\Delta S}',
           '\\Delta S_{\\text{typ}} \\approx 0.25',
         ]}
-        explanation="The coherence-sector Lagrangian introduces a mass term m_κ² that depends on ΔS. Setting m_κ² = 1 + 1.25·ΔS/(1−ΔS) and requiring the effective coherence field to remain perturbative yields ΔS_typ ≈ 0.25 as the characteristic drift scale for astrophysical systems."
+        explanation="The coherence-sector Lagrangian introduces a mass term m_κ² that depends on ΔS. Setting m_κ² = 1 + 1.25·ΔS/(1−ΔS) and requiring the effective coherence field to remain perturbative yields ΔS_typ ≈ 0.25. Note: this exceeds the cosmological maximum of α/β = 0.06. The cosmological and astrophysical ΔS regimes are not derived from the same formula."
         variables={[
           { symbol: '\\kappa', meaning: 'Coherence scalar field' },
           { symbol: 'm_\\kappa^2', meaning: 'Effective mass squared' },
@@ -231,7 +231,7 @@ export default function DerivationsTab() {
         equations={[
           'V_{\\text{BRT}}(r) = V_{\\text{bar}}(r) \\cdot \\left(1 + k \\cdot e^{-\\Delta S}\\right)',
         ]}
-        explanation="BRT enhances baryonic rotation velocities through the coherence coupling factor k·exp(−ΔS). In galactic disks where ΔS is small, the enhancement is significant — producing flat rotation curves from baryonic mass alone, without invoking dark matter halos."
+        explanation="BRT enhances baryonic rotation velocities through the coherence coupling factor k·exp(−ΔS). Note: k is a free coupling parameter — it is not derived from LQG or the cosmological Padé ansatz. The galactic ΔS is also phenomenological, not computed from the cosmological formula."
         variables={[
           { symbol: 'V_{\\text{BRT}}', meaning: 'BRT rotation velocity' },
           { symbol: 'V_{\\text{bar}}', meaning: 'Baryonic (Newtonian) velocity' },
@@ -245,7 +245,7 @@ export default function DerivationsTab() {
         equations={[
           'R_{\\text{BRT}} = R_{\\text{std}} \\times \\left(1 + \\frac{P}{1 + \\Delta S \\times 10^3}\\right)',
         ]}
-        explanation="In neutron star cores, ΔS → 0 maximizes the effective pressure enhancement, supporting larger radii than standard equations of state predict. This matches NICER observations without requiring exotic matter."
+        explanation="In neutron star cores, ΔS → 0 maximizes the effective pressure enhancement, supporting larger radii than standard equations of state predict. Note: P is a free pressure factor — it is not derived from LQG. The agreement with NICER data depends on the choice of P."
         variables={[
           { symbol: 'R_{\\text{BRT}}', meaning: 'BRT-corrected radius' },
           { symbol: 'R_{\\text{std}}', meaning: 'Standard EoS radius' },

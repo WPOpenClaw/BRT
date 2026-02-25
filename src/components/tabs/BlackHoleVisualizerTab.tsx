@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Slider } from '../ui/slider';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
@@ -104,6 +105,7 @@ export default function BlackHoleVisualizerTab() {
         <CardHeader>
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">3D Black Hole Core Visualizer</CardTitle>
+            <DerivationBadge status="derived" />
             <Badge variant="secondary">Three.js</Badge>
             <ChartTypeBadge type="model" />
           </div>

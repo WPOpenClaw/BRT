@@ -27,16 +27,16 @@ export const tabParamDefs: Record<string, ParamDef[]> = {
     { key: 'Phi', label: '\u03A6', min: 0.01, max: 1, step: 0.01, default: 0.1, description: 'Hybrid potential amplitude', format: (v) => v.toFixed(2) },
   ],
   galaxies: [
-    { key: 'galDeltaS', label: 'Galactic \u0394S', min: 0.01, max: 0.5, step: 0.01, default: 0.15, description: 'Low drift in galactic disk', format: (v) => v.toFixed(3) },
-    { key: 'couplingK', label: 'Coupling k (R\u00B7C)', min: 0.1, max: 2.0, step: 0.05, default: 0.65, description: 'Coherence coupling constant', format: (v) => v.toFixed(2) },
+    { key: 'galDeltaS', label: 'Galactic \u0394S', min: 0.01, max: 0.5, step: 0.01, default: 0.15, description: 'Phenomenological galactic drift (not from cosmological formula)', format: (v) => v.toFixed(3) },
+    { key: 'couplingK', label: 'Coupling k (R\u00B7C)', min: 0.1, max: 2.0, step: 0.05, default: 0.65, description: 'Free coupling parameter (not derived from LQG)', format: (v) => v.toFixed(2) },
   ],
   clusters: [
-    { key: 'gasDisruption', label: 'Gas \u0394S (shocked)', min: 0.1, max: 0.95, step: 0.01, default: 0.65, description: 'Gas disruption drift', format: (v) => v.toFixed(2) },
-    { key: 'galaxyRetention', label: 'Galaxy \u0394S (retained)', min: 0.01, max: 0.5, step: 0.01, default: 0.10, description: 'Galaxy retention drift', format: (v) => v.toFixed(2) },
+    { key: 'gasDisruption', label: 'Gas \u0394S (shocked)', min: 0.1, max: 0.95, step: 0.01, default: 0.65, description: 'Phenomenological gas disruption level', format: (v) => v.toFixed(2) },
+    { key: 'galaxyRetention', label: 'Galaxy \u0394S (retained)', min: 0.01, max: 0.5, step: 0.01, default: 0.10, description: 'Phenomenological galaxy retention level', format: (v) => v.toFixed(2) },
   ],
   compact: [
     { key: 'deltaSCore', label: 'Core \u0394S', min: 0.0001, max: 0.01, step: 0.0001, default: 0.001, description: '\u0394S \u2192 0 in neutron star core', format: (v) => v.toFixed(4) },
-    { key: 'pressureFactor', label: 'BRT Pressure Factor', min: 0.1, max: 3.0, step: 0.1, default: 1.0, description: 'Effective pressure enhancement', format: (v) => v.toFixed(2) },
+    { key: 'pressureFactor', label: 'BRT Pressure Factor', min: 0.1, max: 3.0, step: 0.1, default: 1.0, description: 'Free pressure factor P (not derived from LQG)', format: (v) => v.toFixed(2) },
   ],
   quantum: [
     { key: 'quantumDeltaS', label: 'log\u2081\u2080(\u0394S)', min: -10, max: -1, step: 0.1, default: -6, description: 'Quantum-scale drift (logarithmic)', format: (v) => v.toFixed(1) },
@@ -67,8 +67,8 @@ export const tabParamDefs: Record<string, ParamDef[]> = {
     { key: 'cpViolation', label: 'CP Violation', min: 0.001, max: 1.0, step: 0.001, default: 0.1, description: 'CP violation strength', format: (v) => v.toFixed(3) },
   ],
   qgp: [
-    { key: 'driftScale', label: 'Drift Scale', min: 0.5, max: 2.0, step: 0.1, default: 1.0, description: 'QGP drift scale factor', format: (v) => v.toFixed(1) },
-    { key: 'viscosityFactor', label: 'Viscosity Factor', min: 0.5, max: 2.0, step: 0.1, default: 1.0, description: 'Viscosity scaling factor', format: (v) => v.toFixed(1) },
+    { key: 'driftScale', label: 'Drift Scale', min: 0.5, max: 2.0, step: 0.1, default: 1.0, description: 'Phenomenological QGP drift scale', format: (v) => v.toFixed(1) },
+    { key: 'viscosityFactor', label: 'Viscosity Factor', min: 0.5, max: 2.0, step: 0.1, default: 1.0, description: 'Phenomenological viscosity scaling', format: (v) => v.toFixed(1) },
   ],
 };
 

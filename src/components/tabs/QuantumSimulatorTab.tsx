@@ -5,6 +5,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, Line,
 } from 'recharts';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
@@ -50,6 +51,7 @@ export default function QuantumSimulatorTab() {
         <CardHeader>
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Interactive Quantum Simulator</CardTitle>
+            <DerivationBadge status="phenomenological" />
             <Badge variant="secondary">Planck Scale</Badge>
           </div>
         </CardHeader>

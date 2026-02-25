@@ -9,6 +9,7 @@ import { cosmologyData } from '../../data/datasets';
 import { calculateDeltaS } from '../../utils/calculations';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 
 // High-z galaxy candidates from JWST observations
@@ -66,6 +67,7 @@ export default function JWSTTab() {
         <CardHeader>
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">JWST High-z Galaxies</CardTitle>
+            <DerivationBadge status="derived" />
             <Badge variant="secondary">Mass Corrections</Badge>
             <DataSourceBadge sourceId="jwst_jades" />
           </div>
