@@ -3,11 +3,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, Scatter, BarChart, Bar,
+  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, Scatter, Line,
 } from 'recharts';
 import { sparcData, sparcRotationCurve, mondComparisonData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
@@ -23,6 +24,17 @@ export default function GalaxiesTab() {
       return {
         ...d,
         v_brt_demo: parseFloat(v_brt_calc.toFixed(1)),
+      };
+    });
+  }, [deltaS, couplingK]);
+
+  // Compute BRT velocities live for SPARC table
+  const sparcComputed = useMemo(() => {
+    return sparcData.map((d) => {
+      const v_brt = d.v_newton * (1 + couplingK * Math.exp(-deltaS));
+      return {
+        ...d,
+        v_brt: parseFloat(v_brt.toFixed(1)),
       };
     });
   }, [deltaS, couplingK]);
@@ -53,6 +65,7 @@ export default function GalaxiesTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Galaxies</CardTitle>
             <Badge variant="secondary">Rotation Curves</Badge>
+            <DerivationBadge status="phenomenological" />
             <DataSourceBadge sourceId="sparc" />
           </div>
         </CardHeader>
@@ -63,8 +76,8 @@ export default function GalaxiesTab() {
 
       {/* Guided Demo */}
       <GuidedDemo onLoadExample={() => loadExample('galaxies')}>
-        <ParamSlider label="Galactic ΔS" value={deltaS} min={0.01} max={0.5} step={0.01} format={(v) => v.toFixed(3)} onChange={(v) => setParam('galDeltaS', v)} description="Low drift in galactic disk" />
-        <ParamSlider label="Coupling k (R·C)" value={couplingK} min={0.1} max={2.0} step={0.05} format={(v) => v.toFixed(2)} onChange={(v) => setParam('couplingK', v)} description="Coherence coupling constant" />
+        <ParamSlider label="Galactic ΔS" value={deltaS} min={0.01} max={0.5} step={0.01} format={(v) => v.toFixed(3)} onChange={(v) => setParam('galDeltaS', v)} description="Phenomenological galactic drift (not from cosmological formula)" />
+        <ParamSlider label="Coupling k (R·C)" value={couplingK} min={0.1} max={2.0} step={0.05} format={(v) => v.toFixed(2)} onChange={(v) => setParam('couplingK', v)} description="Free coupling parameter (not derived from LQG)" />
       </GuidedDemo>
 
       {/* Rotation Curve */}
@@ -87,12 +100,11 @@ export default function GalaxiesTab() {
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Scatter dataKey="v_obs" name="Observed (SPARC)" fill="#e2e8f0" shape="circle" />
                 <Line type="monotone" dataKey="v_bar" name="Newtonian (Baryons)" stroke="#f87171" strokeWidth={2} strokeDasharray="5 5" dot={false} />
-                <Line type="monotone" dataKey="v_brt_demo" name="BRT Model" stroke="#818cf8" strokeWidth={3} dot={false} />
-                <Line type="monotone" dataKey="v_cdm" name={'\u039bCDM Halo'} stroke="#34d399" strokeWidth={2} strokeDasharray="3 3" dot={false} />
+                <Line type="monotone" dataKey="v_brt_demo" name="BRT Model (live)" stroke="#818cf8" strokeWidth={3} dot={false} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-xs text-slate-500 mt-2">V_brt = V_bar &middot; (1 + k &middot; exp(-&Delta;S))</p>
+          <p className="text-xs text-slate-500 mt-2">V_brt = V_bar &middot; (1 + k &middot; exp(-&Delta;S)) &mdash; k and &Delta;S are free parameters</p>
         </CardContent>
       </Card>
 
@@ -110,8 +122,8 @@ export default function GalaxiesTab() {
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={rarData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="log_g_bar" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'log\u2081\u2080(g_bar)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'log\u2081\u2080(g_obs)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <XAxis dataKey="log_g_bar" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'log₁₀(g_bar)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'log₁₀(g_obs)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Scatter dataKey="log_g_obs" name="Observed (SPARC)" fill="#e2e8f0" shape="circle" />
@@ -122,13 +134,13 @@ export default function GalaxiesTab() {
           </div>
           <div className="mt-3 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-sm text-slate-400">
-              <strong className="text-indigo-400">RAR:</strong> The Radial Acceleration Relation shows observed gravitational acceleration vs baryonic prediction. Points above the 1:1 line indicate "missing mass." BRT explains the offset through coherence coupling without dark matter.
+              <strong className="text-indigo-400">RAR:</strong> The Radial Acceleration Relation shows observed gravitational acceleration vs baryonic prediction. Points above the 1:1 line indicate &ldquo;missing mass.&rdquo; BRT explains the offset through coherence coupling without dark matter.
             </p>
           </div>
         </CardContent>
       </Card>
 
-      {/* SPARC Data Table */}
+      {/* SPARC Data Table — live-computed BRT values */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
           <CardTitle className="text-base">SPARC Galaxy Comparison</CardTitle>
@@ -141,73 +153,49 @@ export default function GalaxiesTab() {
                 <TableHead className="text-slate-400">M_bar (10&sup9; M&odot;)</TableHead>
                 <TableHead className="text-slate-400">V_obs (flat)</TableHead>
                 <TableHead className="text-slate-400">Newtonian</TableHead>
-                <TableHead className="text-indigo-400">BRT (no DM)</TableHead>
-                <TableHead className="text-slate-400">CDM Halo</TableHead>
+                <TableHead className="text-indigo-400">BRT (computed)</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {sparcData.map((row, i) => (
+              {sparcComputed.map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
                   <TableCell className="font-medium text-slate-200">{row.galaxy}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.m_bar}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.v_obs}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.v_newton}</TableCell>
                   <TableCell className="font-mono font-semibold text-indigo-300">{row.v_brt}</TableCell>
-                  <TableCell className="font-mono text-slate-300">{row.v_cdm}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
+          <div className="mt-3 p-3 bg-amber-950/30 rounded-lg border border-amber-800/30">
+            <p className="text-sm text-amber-300/80">
+              <strong>Note:</strong> k is a free coupling parameter (not derived from LQG). With k={couplingK.toFixed(2)} and &Delta;S={deltaS.toFixed(3)}, BRT enhances velocities by ~{((couplingK * Math.exp(-deltaS)) * 100).toFixed(0)}%. This is phenomenological, not a prediction.
+            </p>
+          </div>
         </CardContent>
       </Card>
 
-      {/* MOND Comparison */}
+      {/* MOND Comparison — honest status */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <CardTitle className="text-base">BRT vs MOND vs &Lambda;CDM</CardTitle>
-            <Badge variant="secondary">Cross-Scale Comparison</Badge>
+            <CardTitle className="text-base">Cross-Scale Comparison Status</CardTitle>
+            <Badge variant="secondary">Honest Assessment</Badge>
           </div>
         </CardHeader>
         <CardContent>
-          <div className="h-72 mb-6">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={mondComparisonData.filter(d => d.brt_chi2 !== null && d.mond_chi2 !== null && d.cdm_chi2 !== null)} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="scale" tick={{ fill: '#94a3b8', fontSize: 14 }} angle={-20} textAnchor="end" interval={0} height={60} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u03c7\u00b2_red', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} domain={[0, 6]} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
-                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
-                <Bar dataKey="brt_chi2" name="BRT" fill="#818cf8" />
-                <Bar dataKey="mond_chi2" name="MOND" fill="#f87171" />
-                <Bar dataKey="cdm_chi2" name={'\u039bCDM'} fill="#34d399" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-
           <Table>
             <TableHeader>
               <TableRow className="border-slate-700 hover:bg-slate-800/50">
                 <TableHead className="text-slate-400">Scale</TableHead>
-                <TableHead className="text-indigo-400">BRT</TableHead>
-                <TableHead className="text-rose-400">MOND</TableHead>
-                <TableHead className="text-emerald-400">&Lambda;CDM</TableHead>
-                <TableHead className="text-slate-400">Note</TableHead>
+                <TableHead className="text-slate-400">Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {mondComparisonData.map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
                   <TableCell className="font-medium text-slate-200 text-sm">{row.scale}</TableCell>
-                  <TableCell className="text-center">
-                    <span className={`inline-block w-4 h-4 rounded-full ${row.brt_match ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                  </TableCell>
-                  <TableCell className="text-center">
-                    <span className={`inline-block w-4 h-4 rounded-full ${row.mond_match ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                  </TableCell>
-                  <TableCell className="text-center">
-                    <span className={`inline-block w-4 h-4 rounded-full ${row.cdm_match ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                  </TableCell>
                   <TableCell className="text-sm text-slate-400">{row.note}</TableCell>
                 </TableRow>
               ))}
@@ -216,9 +204,9 @@ export default function GalaxiesTab() {
 
           <div className="mt-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-sm text-slate-300">
-              <strong className="text-indigo-400">Key advantage:</strong> BRT matches SPARC rotation curves without modifying Newton&apos;s law (unlike MOND)
-              and succeeds at cluster scales where MOND fails. BRT requires no free acceleration parameter a&sub0; and naturally
-              extends to neutron star interiors &mdash; a domain where neither MOND nor &Lambda;CDM makes predictions.
+              <strong className="text-amber-400">Honest status:</strong> BRT has not been quantitatively fit to most of these datasets.
+              The galaxy rotation formula uses a free parameter k that must be independently calibrated.
+              Formal &chi;&sup2; comparison against MOND and &Lambda;CDM requires dedicated fitting work not yet performed.
             </p>
           </div>
         </CardContent>

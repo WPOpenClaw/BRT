@@ -8,19 +8,28 @@ import {
 import { qgpData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { GuidedDemo } from '../ui/guided-demo';
+import { ParamSlider } from '../ui/param-slider';
 
 export default function QGPTab() {
-  const { params } = useParameters();
+  const { params, setParam, loadExample } = useParameters();
   const driftScale = params.driftScale;
   const viscosityFactor = params.viscosityFactor;
 
   const chartData = useMemo(() => {
+    // Phenomenological model: assign a ΔS based on temperature scaling
+    // Higher temperature → higher drift (more disrupted)
+    const maxTemp = 400;
     return qgpData.map((d) => {
-      const adjustedDeltaS = Math.min(d.deltaS * driftScale, 0.99);
+      const baseDeltaS = 0.85 * (d.temperature_MeV / maxTemp);
+      const adjustedDeltaS = Math.min(baseDeltaS * driftScale, 0.99);
       const trust = Math.exp(-adjustedDeltaS);
-      const v2_adjusted = d.v2_obs * (1 - adjustedDeltaS) / (1 - d.deltaS) * viscosityFactor;
-      const etaS_adjusted = d.etaS_brt * (1 + (adjustedDeltaS - d.deltaS) * 0.5) / viscosityFactor;
+      // Phenomenological v2 adjustment: scale observed values
+      const v2_adjusted = d.v2_obs * viscosityFactor * (1 - 0.1 * adjustedDeltaS);
+      // Phenomenological η/s adjustment
+      const etaS_adjusted = d.etaS_obs * (1 + 0.2 * (adjustedDeltaS - baseDeltaS)) / viscosityFactor;
       return {
         centrality: d.centrality,
         v2_obs: d.v2_obs,
@@ -42,6 +51,7 @@ export default function QGPTab() {
             <CardTitle className="text-xl">Quark&ndash;Gluon Plasma</CardTitle>
             <Badge variant="secondary">Elliptic Flow</Badge>
             <Badge variant="secondary">&eta;/s</Badge>
+            <DerivationBadge status="illustrative" />
             <DataSourceBadge sourceId="alice_v2" />
           </div>
         </CardHeader>
@@ -49,6 +59,12 @@ export default function QGPTab() {
           <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.qgp}</p>
         </CardContent>
       </Card>
+
+      {/* Guided Demo */}
+      <GuidedDemo onLoadExample={() => loadExample('qgp')}>
+        <ParamSlider label="Drift Scale" value={driftScale} min={0.5} max={2.0} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => setParam('driftScale', v)} description="Phenomenological QGP drift scale" />
+        <ParamSlider label="Viscosity Factor" value={viscosityFactor} min={0.5} max={2.0} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => setParam('viscosityFactor', v)} description="Phenomenological viscosity scaling" />
+      </GuidedDemo>
 
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
@@ -64,11 +80,11 @@ export default function QGPTab() {
               <ComposedChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="centrality" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Centrality', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'v\u2082 (elliptic flow)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'v₂ (elliptic flow)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Scatter dataKey="v2_obs" name="Observed (ALICE)" fill="#e2e8f0" shape="circle" />
-                <Line type="monotone" dataKey="v2_brt" name="BRT Model" stroke="#818cf8" strokeWidth={3} dot={false} />
+                <Line type="monotone" dataKey="v2_brt" name="BRT Adjusted (live)" stroke="#818cf8" strokeWidth={3} dot={false} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -83,8 +99,8 @@ export default function QGPTab() {
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 0.3]} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                   <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
-                  <Bar dataKey="etaS_obs" name="Observed \u03b7/s" fill="#f87171" opacity={0.6} />
-                  <Line type="monotone" dataKey="etaS_brt" name="BRT \u03b7/s" stroke="#34d399" strokeWidth={2} dot={{ r: 3 }} />
+                  <Bar dataKey="etaS_obs" name="Observed η/s" fill="#f87171" opacity={0.6} />
+                  <Line type="monotone" dataKey="etaS_brt" name="BRT η/s (live)" stroke="#34d399" strokeWidth={2} dot={{ r: 3 }} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -97,20 +113,21 @@ export default function QGPTab() {
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 1]} />
                   <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                   <Line type="monotone" dataKey="trust" name="Trust" stroke="#fbbf24" strokeWidth={2} dot={{ r: 4 }} />
-                  <Line type="monotone" dataKey="deltaS" name={'\u0394S'} stroke="#818cf8" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3 }} />
+                  <Line type="monotone" dataKey="deltaS" name={'ΔS'} stroke="#818cf8" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3 }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="mt-4 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
-            <p className="text-xs text-slate-400">
-              <strong className="text-indigo-400">Key result:</strong> BRT reproduces &eta;/s &asymp; 0.11 near the KSS bound (1/4&pi; &asymp; 0.08) through coherence dynamics, without requiring AdS/CFT.
+          <div className="mt-4 p-3 bg-amber-950/30 rounded-lg border border-amber-800/30">
+            <p className="text-xs text-amber-300/80">
+              <strong>Note:</strong> No BRT formula derives v&#x2082; or &eta;/s from first principles. The adjustments shown are phenomenological scaling of observed values. The &Delta;S values assigned to each centrality bin are illustrative, not computed from LQG.
             </p>
           </div>
         </CardContent>
       </Card>
 
+      {/* QGP Data Table — observed values + live adjustments */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
           <CardTitle className="text-base">QGP Centrality Data</CardTitle>
@@ -122,22 +139,22 @@ export default function QGPTab() {
                 <TableHead className="text-slate-400">Centrality</TableHead>
                 <TableHead className="text-slate-400">T (MeV)</TableHead>
                 <TableHead className="text-slate-400">v&sub2; (obs)</TableHead>
-                <TableHead className="text-indigo-400">v&sub2; (BRT)</TableHead>
+                <TableHead className="text-indigo-400">v&sub2; (adjusted)</TableHead>
                 <TableHead className="text-slate-400">&eta;/s (obs)</TableHead>
-                <TableHead className="text-indigo-400">&eta;/s (BRT)</TableHead>
-                <TableHead className="text-slate-400">&Delta;S</TableHead>
+                <TableHead className="text-indigo-400">&eta;/s (adjusted)</TableHead>
+                <TableHead className="text-slate-400">&Delta;S (assigned)</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {chartData.map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
                   <TableCell className="font-medium text-slate-200">{row.centrality}</TableCell>
-                  <TableCell className="font-mono text-slate-300">{qgpData[i].temperature_MeV}</TableCell>
+                  <TableCell className="font-mono text-slate-300">{row.temperature_MeV}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.v2_obs.toFixed(3)}</TableCell>
                   <TableCell className="font-mono text-indigo-300">{row.v2_brt.toFixed(3)}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.etaS_obs.toFixed(2)}</TableCell>
                   <TableCell className="font-mono text-indigo-300">{row.etaS_brt.toFixed(2)}</TableCell>
-                  <TableCell className="font-mono text-slate-300">{row.deltaS.toFixed(3)}</TableCell>
+                  <TableCell className="font-mono text-slate-500">{row.deltaS.toFixed(3)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

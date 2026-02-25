@@ -3,10 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceLine,
+  Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceLine,
 } from 'recharts';
 import { dnaData, explanationTexts } from '../../data/datasets';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
@@ -27,6 +28,7 @@ export default function BiologyTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Biology</CardTitle>
             <Badge variant="secondary">Emergence</Badge>
+            <DerivationBadge status="illustrative" />
           </div>
         </CardHeader>
         <CardContent>
@@ -55,11 +57,11 @@ export default function BiologyTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="gen" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Generations', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Coherence (C_e)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
-                <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Drift (\u0394S)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Drift (ΔS)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Line yAxisId="left" type="monotone" dataKey="Ce" name="Coherence (C_e)" stroke="#fbbf24" strokeWidth={3} dot={{ r: 5, fill: '#fbbf24' }} />
-                <Line yAxisId="right" type="monotone" dataKey="deltaS" name="Bounded Drift (\u0394S)" stroke="#34d399" strokeWidth={2} dot={{ r: 4 }} />
+                <Line yAxisId="right" type="monotone" dataKey="deltaS" name="Bounded Drift (ΔS)" stroke="#34d399" strokeWidth={2} dot={{ r: 4 }} />
                 {showThreshold && (
                   <ReferenceLine yAxisId="left" y={0.8} stroke="#f87171" strokeDasharray="5 5" label={{ value: 'Threshold (0.8)', fill: '#f87171', fontSize: 14, position: 'right' }} />
                 )}
@@ -67,11 +69,17 @@ export default function BiologyTab() {
             </ResponsiveContainer>
           </div>
 
-          {/* Emergence explanation */}
-          <div className="mt-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
+          {/* Honest framing note */}
+          <div className="mt-4 p-4 bg-amber-950/30 rounded-lg border border-amber-800/30">
+            <p className="text-sm text-amber-300/80">
+              <strong>Illustrative model:</strong> R, C, and &Delta;S are not formally defined for molecular biology. The coherence threshold 0.8 is an analogy from the cosmological framework, not a derivation. This tab demonstrates the conceptual mapping, not a BRT prediction.
+            </p>
+          </div>
+
+          <div className="mt-2 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-sm text-slate-300">
               <strong className="text-amber-400">Threshold Crossing:</strong> At generation ~2850, integrated coherence C_e crosses 0.8.
-              This marks the onset of stable self-replication. Before this threshold, drift dominates and no stable
+              This marks the onset of stable self-replication in the model. Before this threshold, drift dominates and no stable
               structures persist. After crossing, bounded mutations enable faithful DNA copying &mdash; modeling LUCA emergence.
             </p>
           </div>

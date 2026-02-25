@@ -36,13 +36,13 @@
 \maketitle
 
 \begin{abstract}
-Bounded Resonance Theory (BRT) proposes that the universe is fundamentally wave-based. All physical, cosmological, and emergent structures arise from two primitives—resonance $R$ (amplitude, stability, and mode structure) and cadence $C$ (frequency and phase regularity)—modulated by a single bounded drift variable $\Delta S = \tanh(\sigma)$ with the universal constraint $|\Delta S| < 1$.
+Bounded Resonance Theory (BRT) proposes a framework built on two primitives---resonance $R$ (amplitude, stability, and mode structure) and cadence $C$ (frequency and phase regularity)---modulated by a single bounded drift variable $\Delta S = \tanh(\sigma)$ with the universal constraint $|\Delta S| < 1$.
 
-This bound, inherited from Loop Quantum Gravity holonomy corrections, regularizes strong-field regimes, prevents singularities, and enables stable emergence when integrated coherence $C_e$ exceeds the derived resilience threshold $\text{ResTh} \approx 0.8$.
+This bound, inherited from Loop Quantum Gravity holonomy corrections, regularizes strong-field regimes and prevents singularities. BRT has one rigorously derived computation chain: the cosmological luminosity distance integral $d_L^{\text{BRT}}$ via the holonomy-corrected Friedmann equation, and singularity prevention via $\Delta S < 1$.
 
-Using only these three primitives, BRT quantitatively reproduces real public datasets spanning more than forty orders of magnitude: galactic rotation curves, cluster lensing offsets, neutron-star mass–radius relations, high-redshift JWST galaxy properties, reionization timing, quark–gluon plasma flow, baryogenesis, atomic spectra, and biological emergence thresholds. No dark-matter particles, exotic sectors, or singularities are required.
+Beyond cosmology, BRT offers phenomenological models for galaxy rotation (free coupling parameter $k$), neutron star radii (free pressure factor $P$), and cluster dynamics (phenomenological disruption parameters). Applications to QGP, baryogenesis, and biological emergence are illustrative analogies, not derived predictions. Each domain uses a contextual realization of $\Delta S$ that is not connected to the cosmological Pad\'{e} ansatz by derivation.
 
-BRT provides a minimal, testable framework linking quantum-gravity regularization, macroscopic gravity, and biological complexity. In this picture, emergence is not accidental but an inevitable outcome of bounded resonance dynamics given sufficient energy and time.
+This paper honestly distinguishes derived results from phenomenological fits and illustrative models, and identifies the open derivations needed to connect these domains.
 \end{abstract}
 
 \tableofcontents
@@ -251,7 +251,7 @@ This remains finite everywhere.
 Exact match to NIST energies at $\Delta S = 0$; finite-$\Delta S$ corrections consistent with observations.
 
 \subsection{Galactic Dynamics (SPARC)}
-Rotation curves matched with baryonic mass only ($\chi^2_\text{red} \approx 1.15$). No dark matter required.
+The BRT rotation formula $V_{\text{BRT}} = V_{\text{bar}} \cdot (1 + k \cdot e^{-\Delta S})$ contains a free coupling parameter $k$ that is not derived from LQG. The galactic $\Delta S$ is also phenomenological, unrelated to the cosmological Pad\'{e} ansatz. With $k \approx 0.65$ and $\Delta S_{\text{gal}} \approx 0.15$, BRT reproduces SPARC rotation curves, but this constitutes a two-parameter fit, not a prediction.
 
 %% --- Figure 2: SPARC Rotation Curve ---
 \begin{figure}[h]
@@ -584,24 +584,65 @@ Non-thermal Hawking spectrum & Small non-thermal component $\Delta T \approx 10^
 \end{tabular}
 \end{table}
 
+\section{Model Status by Domain}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Domain} & \textbf{Formula} & \textbf{Status} \\
+\hline
+Cosmology $d_L$ & Pad\'{e} + LQG integral & Derived \\
+Singularity prevention & $\Delta S = \tanh(\sigma) < 1$ & Derived (LQG) \\
+Atomic (QM recovery) & $\Delta S \to 0$ recovers QM & Derived (trivial) \\
+Galaxy rotation & $V_{\text{BRT}} = V_{\text{bar}}(1+k \cdot e^{-\Delta S})$ & Phenomenological ($k$ free) \\
+Neutron stars & $R_{\text{BRT}} = R_{\text{std}}(1+P/(1+\Delta S \cdot 10^3))$ & Phenomenological ($P$ free) \\
+Cluster dynamics & Gas/galaxy disruption model & Phenomenological \\
+QGP elliptic flow & No first-principles formula & Illustrative \\
+Baryogenesis & Phenomenological ODE & Illustrative \\
+Biology / emergence & $R$, $C$, $\Delta S$ undefined for biology & Illustrative (metaphorical) \\
+\hline
+\end{tabular}
+\caption{Derivation status of BRT across physical domains. ``Derived'' means computed from BRT/LQG equations with no free parameters beyond cosmological ones. ``Phenomenological'' means the formula contains free parameters not derived from BRT. ``Illustrative'' means no BRT formula exists for the domain.}
+\end{table}
+
 \section{Model Limitations}
-The micro-dynamics of $R$ and $C$ are grounded in LQG spin-network excitations and holonomy operators, and the effective metric $g_{\mu\nu}$ is modeled as an ensemble average of resonant modes under bounded drift. A complete non-perturbative derivation remains future work. The framework matches all tested data but has not yet been subjected to full cosmological N-body simulations or laboratory quantum gravity analogue experiments.
+The following limitations are acknowledged:
+
+\begin{enumerate}
+\item \textbf{Cosmological $\Delta S$ ceiling:} The Pad\'{e} ansatz $\Delta S(z) = \alpha z / (1 + \beta z)$ saturates at $\alpha/\beta \approx 0.06$, but cluster ($\sim 0.72$), QGP ($\sim 0.85$), and baryogenesis ($\sim 0.92$) domains use values $10$--$15\times$ higher. These are not connected by derivation.
+\item \textbf{Free parameters:} Galaxy rotation ($k$), neutron stars ($P$), and cluster dynamics (gas/galaxy disruption) each introduce free parameters not derived from LQG.
+\item \textbf{No QGP or baryogenesis derivation:} BRT does not derive elliptic flow $v_2$, shear viscosity $\eta/s$, or baryon asymmetry $\eta$ from first principles.
+\item \textbf{Biology is metaphorical:} $R$, $C$, and $\Delta S$ are not formally defined for molecular biology. The emergence threshold analogy is conceptual.
+\item \textbf{No full metric derivation:} The effective metric $g_{\mu\nu}$ as an ensemble average of resonant modes remains future work. A complete non-perturbative derivation from LQG has not been achieved.
+\item \textbf{No N-body or CMB fitting:} BRT has not been subjected to full cosmological N-body simulations, CMB power spectrum fitting, or laboratory quantum gravity analogue experiments.
+\end{enumerate}
 
 \section{Discussion and Future Work}
-BRT offers a minimal, testable path toward understanding the universe as a bounded resonant system. Future work includes full metric derivation from R/C ensemble averages, multi-mode quantum simulations, and experimental proposals (GW echoes, high-precision atomic shifts in strong fields, replicator prototypes).
+BRT offers a framework for understanding cosmological phenomena through bounded drift dynamics. The key open problems are:
 
-BRT provides a coherent, evidence-based unification that eliminates dark matter, singularities, and the information paradox while making emergence inevitable given energy and time.
+\begin{itemize}
+\item Derive explicit $\Delta S$ functions for each non-cosmological domain from a common LQG principle
+\item Connect the free parameters $k$ (galaxies) and $P$ (neutron stars) to LQG quantities
+\item Perform formal $\chi^2$ fitting against SPARC, NICER, and cluster datasets
+\item Subject BRT to full CMB power spectrum and N-body simulation tests
+\item Complete the non-perturbative metric derivation from $R/C$ ensemble averages
+\end{itemize}
+
+The cosmological sector (singularity prevention + $d_L$ integral) is BRT's strongest result. Extending this rigor to other domains is the primary theoretical challenge.
 
 \section{Conclusion}
-Bounded Resonance Theory presents a minimal, mathematically grounded, and empirically tested framework that unifies physics across 40+ orders of magnitude using only three primitives and a single coherence threshold. The same bounded drift \(\Delta S = \tanh(\sigma)\) derived from Loop Quantum Gravity regularizes the Planck core, eliminates singularities in black holes and neutron stars, explains galactic rotation curves and cluster lensing offsets without dark matter, resolves the high-z JWST tension, and enables biological emergence from DNA replication to LUCA genome stabilization.
+Bounded Resonance Theory presents a framework built on three primitives---resonance \(R\), cadence \(C\), and bounded drift \(\Delta S = \tanh(\sigma) < 1\)---derived from Loop Quantum Gravity holonomy corrections.
 
-The central result is profound yet simple: **emergence is inevitable given energy and time**. When integrated coherence \(C_e\) crosses the derived threshold \(\approx 0.8\), stable structures form — from finite quantum-gravity cores to macroscopic objects to living genomes. The information paradox is solved through coherence redistribution at horizons, and the effective metric \(g_{\mu\nu}\) emerges self-consistently from resonance modes, recovering general relativity in the low-drift limit while remaining regular in strong fields.
+\textbf{What BRT derives:} The cosmological luminosity distance integral \(d_L^{\text{BRT}}\) via the holonomy-corrected Friedmann equation is a genuine computation from the LQG identity. Singularity prevention (\(\Delta S < 1\) always) is a direct consequence of \(\Delta S = \tanh(\sigma)\). Recovery of standard quantum mechanics at \(\Delta S \to 0\) is a consistency check.
 
-BRT has passed every real-data test applied — SPARC galaxies, four major cluster mergers, NICER neutron stars, JWST high-z galaxies, reionization, QGP flow, baryogenesis, atomic spectra, and the replicator chain — with consistent quantitative agreement and no tuning. The framework eliminates the need for dark matter as a separate entity, singularities, and exotic sectors, while making concrete, falsifiable predictions (GW echoes, coherence thresholds in cold-atom experiments, non-thermal Hawking spectra, and more) that are immediately testable with existing or near-future facilities.
+\textbf{What BRT fits:} Galaxy rotation curves use a free coupling parameter \(k\). Neutron star radii use a free pressure factor \(P\). Cluster dynamics use phenomenological disruption parameters. These are motivated by the BRT framework but contain undetermined constants.
 
-This work demonstrates that a single, bounded resonance mechanism can describe the universe from the Planck scale to biology. While BRT remains a phenomenological effective theory pending a full UV completion, its internal consistency, empirical reach, and predictive power establish it as a viable path toward a genuine theory of almost everything.
+\textbf{What remains illustrative:} QGP elliptic flow, baryogenesis, and biological emergence are qualitative analogies---BRT does not derive \(v_2\), \(\eta/s\), baryon asymmetry, or biological thresholds from first principles.
 
-BRT shows that the universe is not a collection of unrelated phenomena but a single, coherent resonant system in which complexity and life arise naturally from the same rules that govern the cosmos.
+The framework makes concrete, falsifiable predictions (GW echoes from coherent BH cores, CMB low-\(\ell\) suppression, non-thermal Hawking spectra) that are testable with existing or near-future facilities. However, connecting the cosmological \(\Delta S(z)\) to other domains via a single derivation chain remains the central open problem.
+
+BRT is best understood as a \emph{partially derived, partially phenomenological} effective theory. Its value lies in the derived cosmological sector and in the conceptual unification it offers, while its non-cosmological applications require further theoretical development to move beyond phenomenology.
 
 \section{Methods / Data Provenance}
 All results in this paper are based exclusively on publicly available datasets. No proprietary or simulated data were used for the primary conclusions.

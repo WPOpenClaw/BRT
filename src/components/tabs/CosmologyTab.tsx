@@ -9,6 +9,7 @@ import { cosmologyData, explanationTexts } from '../../data/datasets';
 import { calculateDeltaS, calculateLambdaCDM_dL, calculateBRT_dL, calculatePhiHybrid, calculateCeAccumulation } from '../../utils/calculations';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
@@ -48,6 +49,7 @@ export default function CosmologyTab() {
         <CardHeader>
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Cosmology</CardTitle>
+            <DerivationBadge status="derived" />
             <Badge variant="secondary">Luminosity Distance</Badge>
             <DataSourceBadge sourceId="planck2018" />
           </div>

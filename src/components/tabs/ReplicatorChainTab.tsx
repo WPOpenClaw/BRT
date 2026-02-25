@@ -6,6 +6,7 @@ import {
 } from 'recharts';
 import { replicatorChainData, explanationTexts } from '../../data/datasets';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 
 export default function ReplicatorChainTab() {
   const chartData = replicatorChainData.map((d, i) => ({
@@ -26,6 +27,7 @@ export default function ReplicatorChainTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Replicator Chain</CardTitle>
             <Badge variant="secondary">Energy &rarr; Matter Pipeline</Badge>
+            <DerivationBadge status="illustrative" />
           </div>
         </CardHeader>
         <CardContent>
@@ -51,11 +53,17 @@ export default function ReplicatorChainTab() {
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Area type="monotone" dataKey="Ce" name="Coherence (C_e)" fill="#818cf8" fillOpacity={0.15} stroke="#818cf8" strokeWidth={3} dot={{ r: 5 }} />
-                <Line type="monotone" dataKey="deltaS" name="Bounded Drift (\u0394S)" stroke="#f87171" strokeWidth={2} dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="deltaS" name="Bounded Drift (ΔS)" stroke="#f87171" strokeWidth={2} dot={{ r: 4 }} />
                 <Line type="monotone" dataKey="trust" name="Trust" stroke="#34d399" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3 }} />
                 <ReferenceLine y={0.8} stroke="#fbbf24" strokeDasharray="5 5" label={{ value: 'ResTh = 0.8', fill: '#fbbf24', fontSize: 13, position: 'right' }} />
               </ComposedChart>
             </ResponsiveContainer>
+          </div>
+
+          <div className="mt-4 p-3 bg-amber-950/30 rounded-lg border border-amber-800/30">
+            <p className="text-xs text-amber-300/80">
+              <strong>Conceptual pipeline:</strong> &Delta;S and C_e values are illustrative &mdash; chosen to tell a qualitative narrative, not computed from BRT equations. This maps how BRT primitives could describe cosmic evolution stages.
+            </p>
           </div>
         </CardContent>
       </Card>
@@ -76,7 +84,7 @@ export default function ReplicatorChainTab() {
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Line type="monotone" dataKey="R" name="Resonance (R)" stroke="#818cf8" strokeWidth={2} dot={{ r: 4 }} />
                 <Line type="monotone" dataKey="C" name="Cadence (C)" stroke="#fbbf24" strokeWidth={2} dot={{ r: 4 }} />
-                <Line type="monotone" dataKey="Ms" name="M_s = R\u00b7C" stroke="#f472b6" strokeWidth={3} dot={{ r: 5 }} />
+                <Line type="monotone" dataKey="Ms" name="M_s = R·C" stroke="#f472b6" strokeWidth={3} dot={{ r: 5 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -119,9 +127,8 @@ export default function ReplicatorChainTab() {
           <div className="mt-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-sm text-slate-300">
               <strong className="text-amber-400">Pipeline summary:</strong> From Planck-scale fluctuations to biological self-replicators,
-              the same three BRT primitives govern each transition. &Delta;S decreases monotonically as energy density drops,
-              while coherence C_e accumulates. Each stage crosses local thresholds that enable the next level of structural complexity.
-              The universal ResTh = 0.8 threshold marks the boundary between drift-dominated and coherence-dominated regimes.
+              the same three BRT primitives are used to describe each transition. &Delta;S decreases monotonically as energy density drops,
+              while coherence C_e accumulates. The values shown are illustrative &mdash; they represent a qualitative narrative, not quantitative predictions.
             </p>
           </div>
         </CardContent>

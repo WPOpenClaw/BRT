@@ -8,6 +8,7 @@ import {
 import { atomicData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
@@ -28,6 +29,21 @@ export default function QuantumNistTab() {
     });
   }, [deltaS]);
 
+  // Compute live BRT values for the table
+  const tableData = useMemo(() => {
+    return atomicData.map((d) => {
+      const nistVal = parseFloat(d.nist);
+      const brtVal = nistVal * (1 - deltaS);
+      const diff = Math.abs(nistVal - brtVal);
+      return {
+        element: d.element,
+        nist: d.nist,
+        brt: brtVal.toFixed(8),
+        diff: diff < 1e-10 ? '< 10⁻¹⁰' : diff.toExponential(1),
+      };
+    });
+  }, [deltaS]);
+
   return (
     <div className="space-y-6">
       <Card className="bg-slate-900 border-slate-700">
@@ -35,6 +51,7 @@ export default function QuantumNistTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Quantum &amp; NIST</CardTitle>
             <Badge variant="secondary">Ionization Energies</Badge>
+            <DerivationBadge status="derived" />
             <DataSourceBadge sourceId="nist_asd" />
           </div>
         </CardHeader>
@@ -66,7 +83,7 @@ export default function QuantumNistTab() {
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Bar dataKey="nist" name="Observed (NIST)" fill="#e2e8f0" />
-                <Bar dataKey="brt" name="BRT Model" fill="#818cf8" />
+                <Bar dataKey="brt" name="BRT Model (live)" fill="#818cf8" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -83,6 +100,7 @@ export default function QuantumNistTab() {
         </CardContent>
       </Card>
 
+      {/* Atomic Energy Table — live-computed BRT values */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
           <CardTitle className="text-base">Atomic Energy Levels (NIST vs BRT)</CardTitle>
@@ -93,16 +111,16 @@ export default function QuantumNistTab() {
               <TableRow className="border-slate-700 hover:bg-slate-800/50">
                 <TableHead className="text-slate-400">System</TableHead>
                 <TableHead className="text-slate-400">NIST Energy (eV)</TableHead>
-                <TableHead className="text-indigo-400">BRT Model</TableHead>
+                <TableHead className="text-indigo-400">BRT (computed)</TableHead>
                 <TableHead className="text-emerald-400">Difference</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {atomicData.map((row, i) => (
+              {tableData.map((row, i) => (
                 <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
                   <TableCell className="font-medium text-slate-200 text-sm">{row.element}</TableCell>
                   <TableCell className="font-mono text-slate-300">{row.nist}</TableCell>
-                  <TableCell className="font-mono text-slate-300">{row.brt}</TableCell>
+                  <TableCell className="font-mono text-indigo-300">{row.brt}</TableCell>
                   <TableCell className="font-mono text-emerald-300">{row.diff}</TableCell>
                 </TableRow>
               ))}
@@ -111,8 +129,7 @@ export default function QuantumNistTab() {
 
           <div className="mt-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-sm text-slate-300">
-              <strong className="text-slate-200">Atomic Precision:</strong> BRT recovers standard quantum mechanics exactly at &Delta;S = 0.
-              At realistic laboratory drift (&Delta;S &asymp; 10&#x207B;&#x2076;), BRT matches NIST data to extreme precision.
+              <strong className="text-slate-200">Consistency check:</strong> At &Delta;S &asymp; 0 (physically correct for atomic scales), BRT reproduces standard QM exactly. This is a necessary consistency requirement, not a prediction &mdash; any theory with &Delta;S &rarr; 0 recovers QM.
             </p>
           </div>
         </CardContent>

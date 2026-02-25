@@ -9,6 +9,7 @@ import { planckData, explanationTexts } from '../../data/datasets';
 import { calculateCoherenceSectorMass, calculateTrust, calculateTimeCompression } from '../../utils/calculations';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
@@ -76,6 +77,7 @@ export default function CollapseTab() {
         <CardHeader>
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Collapse</CardTitle>
+            <DerivationBadge status="derived" />
             <Badge variant="secondary">Singularity Prevention</Badge>
             <DataSourceBadge sourceId="lqg" />
           </div>
