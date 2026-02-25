@@ -15,6 +15,7 @@ import {
   CircleDot,
   FunctionSquare,
   FileText,
+  Layers,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
 import HomeTab from './components/tabs/HomeTab';
@@ -28,6 +29,7 @@ import CollapseTab from './components/tabs/CollapseTab';
 import BlackHoleVisualizerTab from './components/tabs/BlackHoleVisualizerTab';
 import BioEmergenceSandboxTab from './components/tabs/BioEmergenceSandboxTab';
 import QuantumSimulatorTab from './components/tabs/QuantumSimulatorTab';
+import CambrianSimulationTab from './components/tabs/CambrianSimulationTab';
 import DerivationsTab from './components/tabs/DerivationsTab';
 import StatsExportsTab from './components/tabs/StatsExportsTab';
 import PaperTab from './components/tabs/PaperTab';
@@ -68,6 +70,7 @@ const tabGroups = [
       { value: 'blackhole', label: '3D Black Hole', icon: Box },
       { value: 'biosandbox', label: 'Bio Sandbox', icon: Bug },
       { value: 'quantumsim', label: 'Quantum Sim', icon: Waves },
+      { value: 'cambrian', label: 'Cambrian Sim', icon: Layers },
     ],
   },
   {
@@ -145,6 +148,7 @@ export default function App() {
               <TabsContent value="blackhole"><BlackHoleVisualizerTab /></TabsContent>
               <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
               <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
+              <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
               <TabsContent value="derivations"><DerivationsTab /></TabsContent>
               <TabsContent value="stats"><StatsExportsTab /></TabsContent>
               <TabsContent value="paper"><PaperTab /></TabsContent>

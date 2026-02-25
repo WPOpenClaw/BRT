@@ -57,6 +57,11 @@ export const tabParamDefs: Record<string, ParamDef[]> = {
     { key: 'driftRate', label: 'Drift Rate', min: 0.01, max: 0.5, step: 0.01, default: 0.05, description: 'Decoherence drift rate', format: (v) => v.toFixed(2) },
     { key: 'initialN', label: 'Initial N', min: 1, max: 20, step: 1, default: 5, description: 'Initial quantum number', format: (v) => v.toFixed(0) },
   ],
+  cambrian: [
+    { key: 'cambrianRC', label: 'R\u00B7C Coupling', min: 0.1, max: 2.0, step: 0.05, default: 0.8, description: 'Replicator-coherence coupling strength', format: (v) => v.toFixed(2) },
+    { key: 'cambrianDrift', label: 'Drift Rate', min: 0.001, max: 0.1, step: 0.001, default: 0.003, description: 'Mutation-driven entropy drift', format: (v) => v.toFixed(3) },
+    { key: 'cambrianCoupling', label: 'Neighbor Coupling', min: 0.0, max: 1.0, step: 0.05, default: 0.3, description: 'Lattice neighbor influence strength', format: (v) => v.toFixed(2) },
+  ],
 };
 
 // Build defaults map
