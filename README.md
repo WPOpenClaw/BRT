@@ -44,7 +44,7 @@ Represents phase regularity. Microscopically, it maps to holonomy phase coherenc
 
 ### Bounded Drift (ΔS)
 
-A universal modulation term derived from LQG holonomy corrections:
+A universal modulation term inspired by LQG holonomy corrections:
 
 ```
 ΔS = tanh(σ),   |ΔS| < 1

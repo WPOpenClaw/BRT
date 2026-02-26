@@ -1,6 +1,6 @@
 ## Personal Statement
 
-My research centres on understanding how structure emerges across scales — from quantum systems to galaxies to biological organisation. This led me to develop Bounded Resonance Theory (BRT), a minimal framework built on three primitives: resonance (R), cadence (C), and a bounded drift variable ΔS derived from holonomy corrections in Loop Quantum Gravity.
+My research centres on understanding how structure emerges across scales — from quantum systems to galaxies to biological organisation. This led me to develop Bounded Resonance Theory (BRT), a minimal framework built on three primitives: resonance (R), cadence (C), and a bounded drift variable ΔS inspired by holonomy corrections in Loop Quantum Gravity.
 
 The origin of this work was unconventional. While experimenting with emergent behaviour in agentic AI systems — using drift, hallucination, truth, and cadence as stabilising variables — I used the periodic table as a scaling test. The system behaved cleanly up to Z = 118, but more importantly, the underlying mathematics resembled the structure of matter itself. The same bounded-drift dynamics that stabilised an AI agent also produced saturation behaviour, coherence thresholds, and metric corrections familiar from quantum gravity and cosmology.
 

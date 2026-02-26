@@ -1,46 +1,299 @@
 # BRT Canonical Source of Truth
 
+> This file is the single authoritative reference for all equations, definitions,
+> naming conventions, parameter values, derivation statuses, and data sources in
+> the BRT repository. If any file contradicts this document, this document is correct.
+
+---
+
 ## 1. Core Definitions
-- ΔS = tanh σ
-- σ = rapidity-like drift parameter
-- ΔS_eff(z) = α z / (1 + β z)  (phenomenological Padé ansatz)
-- ΔS_LQG = sqrt(ρ/ρ_c)  (microscopic LQG identity, negligible at cosmological densities)
+
+| Symbol | Definition | Notes |
+|--------|-----------|-------|
+| ΔS | tanh(σ), \|ΔS\| < 1 | Bounded drift variable — universal across all domains |
+| σ | Rapidity-like drift generator | Domain-specific realizations (see §3) |
+| ΔS\_eff(z) | αz / (1 + βz) | Effective phenomenological drift (Padé ansatz) — **NOT** "LQG ΔS" |
+| ΔS\_LQG | √(ρ/ρ\_c) | Microscopic LQG identity — negligible (~10⁻⁶¹) at cosmological densities |
+| R | Resonance | Amplitude, stability, and mode structure |
+| C | Cadence | Frequency and phase regularity |
+| C\_e | Integrated coherence | C\_e = ∫ R·C·exp(−2ΔS) dT (coherence-capacity measure, dimensionless, unbounded above) |
+| ResTh | 0.8 | Resilience threshold for emergence: C\_eff = C\_e / (1 + ΔS) ≥ 0.8 |
+| Trust | exp(−ΔS) | Trust metric |
+
+---
 
 ## 2. Canonical Equations
-### 2.1 LQG-inspired luminosity distance
-d_L = (1+z) * ∫ dz' / [E(z') * sqrt(1 - ΔS(z')^2)]
 
-### 2.2 Coherence sector mass
-M_eff = 1 + 1.25 ΔS / (1 - ΔS)
+### 2.1 LQG-Inspired Luminosity Distance
 
-### 2.3 Time compression
-T_eff = 1 / (1 - ΔS)
+From the LQG effective Friedmann equation:
 
-### 2.4 Trust metric
-Trust = exp(-ΔS)
+```
+H² = (8πG/3) ρ (1 − ρ/ρ_c)
+sech²σ = 1 − ρ/ρ_c = 1 − ΔS²
+H_BRT(z) = H₀ · E(z) · √(1 − ΔS(z)²)
+```
 
-## 3. Domain Tables
-(Atomic, nuclear, cosmological, biological — include the table)
+**Canonical integral form:**
 
-## 4. Data Sources
-- NIST atomic data: <link>
-- CODATA constants: <link>
-- Planck 2018 cosmology: <link>
-- CEERS/JADES JWST catalogs: <link>
-- Nuclear mass tables: <link>
+```
+d_L^BRT(z) = (1+z) · (c/H₀) · ∫₀ᶻ dz' / [E(z') · √(1 − ΔS(z')²)]
+```
 
-## 5. Derivations
-- LQG → ΔS identity
-- Padé ansatz justification
-- Nuclear ΔS(A,Z,N)
-- Atomic ΔS(Z)
-- Cosmological ΔS_eff(z)
+where E(z) = √(Ω\_m(1+z)³ + Ω\_Λ).
 
-## 6. Naming Conventions
-- ΔS_eff = effective drift (phenomenological)
-- ΔS_LQG = microscopic drift (negligible)
-- Use “LQG-inspired” not “LQG-derived” for cosmology
+**IMPORTANT:** The algebraic approximation `d_L^BRT ≈ d_L^ΛCDM / (1 − ΔS)` is deprecated. Always use the integral form.
 
-## 7. Known Limitations
-- LQG ΔS magnitude too small at cosmological densities
-- BRT uses effective drift mechanisms beyond ρ/ρ_c
+**Amplitude disclaimer:** The integral *structure* is inherited from the LQG Friedmann equation. The *amplitude* of ΔS\_eff(z) is phenomenological. At cosmological densities (ρ ~ 10⁻²⁶ kg/m³), actual LQG gives ΔS\_LQG = √(ρ/ρ\_c) ~ 10⁻⁶¹ — unmeasurably small. The Padé values (α=0.03, β=0.5) give ΔS ~ 0.01–0.06, roughly 10⁵⁸ orders of magnitude larger. This enhancement is an ansatz, not a derivation.
+
+### 2.2 Cosmological Drift (Padé Ansatz)
+
+```
+ΔS_eff(z) = α z / (1 + β z)
+```
+
+Saturation: ΔS → α/β as z → ∞.
+
+### 2.3 Coherence-Sector Mass
+
+```
+m_κ²(ΔS) = 1 + 1.25 · ΔS / (1 − ΔS)
+```
+
+From the coherence-sector Lagrangian (Section 2.4 of paper).
+
+### 2.4 Time Compression
+
+```
+T^c = 1 / (1 − ΔS)
+```
+
+Finite for all ΔS < 1. Prevents singularities.
+
+### 2.5 Trust Metric
+
+```
+Trust = exp(−ΔS)
+```
+
+### 2.6 Hybrid Emergence
+
+```
+Φ_hybrid = Φ · C_e / (1 + ΔS)
+```
+
+### 2.7 Coherence Accumulation
+
+```
+C_e = Σ exp(−2·ΔS)   (discrete)
+C_e = ∫ R·C·exp(−2ΔS) dT   (continuous)
+```
+
+### 2.8 Effective Metric
+
+```
+g_μν = (1 − ΔS) η_μν + h_μν(R, C)
+```
+
+### 2.9 LQG Area Operator
+
+```
+A = 8π γ ℓ_P² √(j(j+1))
+```
+
+γ ≈ 0.2375 (Immirzi parameter).
+
+### 2.10 Collective Resonance
+
+```
+R ∝ √(Σ j_i(j_i+1))
+```
+
+### 2.11 Wilson-Loop Cadence
+
+```
+C = |⟨∏ h_e⟩|
+```
+
+### 2.12 LQG Curvature Replacement
+
+```
+F → sin(μK) / μ
+```
+
+### 2.13 Galaxy Rotation (Phenomenological)
+
+```
+V_BRT = V_bar × (1 + k × exp(−ΔS))
+```
+
+**k is a FREE coupling parameter — NOT derived from LQG.**
+
+### 2.14 Neutron Star Radius (Phenomenological)
+
+```
+R_BRT = R_std × (1 + P / (1 + ΔS × 1000))
+```
+
+**P is a FREE pressure factor — NOT derived from LQG.**
+
+### 2.15 Mass Correction (JWST)
+
+```
+M_true = M_inferred × (1 − ΔS)
+```
+
+From effective metric g\_μν = (1 − ΔS) η\_μν.
+
+### 2.16 Atomic Drift Generator
+
+```
+σ(Z) = α'Z + σ₀
+ΔS(Z) = tanh(σ(Z))
+```
+
+Padé approximation: ΔS(Z) ≈ αZ / (1 + βZ) for moderate Z.
+
+### 2.17 Nuclear Drift Generator
+
+```
+σ(A,Z,N) = α'A + β'(Z−N)²/A + γ'/√A + σ₀
+ΔS(A,Z,N) = tanh(σ(A,Z,N))
+```
+
+---
+
+## 3. Canonical Parameter Values
+
+### 3.1 Global (Cosmological)
+
+| Parameter | Symbol | Default | Range | Source |
+|-----------|--------|---------|-------|--------|
+| Hubble constant | H₀ | 67.4 km/s/Mpc | 50–100 | Planck 2018 |
+| Matter density | Ω\_m | 0.315 | 0–1 | Planck 2018 |
+| Dark energy density | Ω\_Λ | 0.685 | 0–1 | Planck 2018 |
+| Drift scale | α | 0.03 | 0.001–0.5 (acceptable: 0.02–0.04) | Constrained by SNe Ia + H(z) |
+| Drift saturation | β | 0.5 | 0.01–5 (acceptable: 0.3–0.6) | α/β ≈ 0.06 |
+| Hybrid potential | Φ | 0.1 | 0.01–1 | — |
+| LQG critical density | ρ\_c | 2.11×10⁹⁶ kg/m³ | — | 0.41 × ρ\_Planck |
+
+### 3.2 Domain-Specific (All Phenomenological)
+
+| Parameter | Domain | Default | Description |
+|-----------|--------|---------|-------------|
+| galDeltaS | Galaxies | 0.15 | Phenomenological galactic drift (NOT from cosmological formula) |
+| couplingK (k) | Galaxies | 0.65 | Free coupling parameter (NOT derived from LQG) |
+| gasDisruption | Clusters | 0.65 | Phenomenological gas disruption level |
+| galaxyRetention | Clusters | 0.10 | Phenomenological galaxy retention level |
+| deltaSCore | Compact | 0.001 | ΔS → 0 in neutron star core |
+| pressureFactor (P) | Compact | 1.0 | Free pressure factor (NOT derived from LQG) |
+| quantumDeltaS | Quantum | 10⁻⁶ (log₁₀ = −6) | Quantum-scale drift (logarithmic) |
+| driftScale | QGP | 1.0 | Phenomenological QGP drift scale |
+| viscosityFactor | QGP | 1.0 | Phenomenological viscosity scaling |
+| coherenceScale | Baryogenesis | 1.0 | Coherence amplification factor |
+| cpViolation | Baryogenesis | 0.1 | CP violation strength |
+
+---
+
+## 4. Domain Status Table
+
+| Domain | Formula | σ Generator | Status | Free Parameters |
+|--------|---------|-------------|--------|-----------------|
+| Cosmology d\_L | Padé + LQG integral | σ(z) from LQC integration | **Derived** (LQG-inspired) | α, β (constrained by data) |
+| Singularity prevention | ΔS = tanh(σ) < 1 | — | **Derived** (LQG) | None |
+| Atomic (QM recovery) | ΔS → 0 recovers QM | σ(Z) = α'Z + σ₀ | **Derived** (trivially — ΔS=0 recovers QM) | α', σ₀ (fitted) |
+| Nuclear | ΔS(A,Z,N) = tanh(σ) | σ(A,Z,N) = α'A + β'(Z−N)²/A + γ'/√A + σ₀ | **Partially derived** | α', β', γ', σ₀ (fitted to AME 2020) |
+| Galaxy rotation | V\_BRT = V\_bar(1+k·e^{−ΔS}) | None (ΔS is free) | **Phenomenological** | k (free), galDeltaS (free) |
+| Neutron stars | R\_BRT = R\_std(1+P/(1+ΔS·10³)) | None (ΔS is free) | **Phenomenological** | P (free), deltaSCore (free) |
+| Cluster dynamics | Gas/galaxy disruption model | None | **Phenomenological** | gasDisruption, galaxyRetention |
+| QGP elliptic flow | No first-principles formula | None | **Illustrative** | driftScale, viscosityFactor |
+| Baryogenesis | Phenomenological ODE: ΔS = 0.95·exp(−3.5t) | None | **Illustrative** | coherenceScale, cpViolation |
+| Biology / emergence | R, C, ΔS undefined for biology | None | **Illustrative** (metaphorical) | energyGradient, mutationRate |
+| Replicator chain | Conceptual pipeline | None | **Illustrative** | None (values are narrative) |
+
+---
+
+## 5. Naming Conventions
+
+| Term | Meaning | Usage Rule |
+|------|---------|-----------|
+| ΔS\_eff | Effective phenomenological drift | Use for the Padé ansatz ΔS(z) = αz/(1+βz) |
+| ΔS\_LQG | Microscopic LQG drift | Use for √(ρ/ρ\_c) — negligible at cosmological densities |
+| "LQG-inspired" | The integral structure comes from LQG | Use this language for the d\_L integral |
+| "LQG-derived" | ❌ DO NOT USE for cosmological ΔS amplitude | The amplitude is phenomenological, not derived |
+| "Phenomenological" | Formula contains free parameters not from LQG | Use for galaxies, clusters, neutron stars |
+| "Illustrative" | No BRT formula exists; qualitative analogy only | Use for QGP, baryogenesis, biology |
+| "Derived" | Computed from BRT/LQG equations with no extra free params | Use for cosmological d\_L, singularity prevention |
+
+---
+
+## 6. Data Sources
+
+| Dataset | Source | Citation | Type |
+|---------|--------|----------|------|
+| SPARC rotation curves | astroweb.cwru.edu/SPARC | Lelli, McGaugh, Schombert (2016) AJ 152, 157 | Observational |
+| Planck 2018 CMB | ESA Planck Legacy Archive | Planck Collaboration (2020) A&A 641, A6 | Observational |
+| NICER neutron stars | HEASARC | Riley et al. (2019) ApJL 887, L21; Miller et al. (2019) ApJL 887, L24 | Observational |
+| JWST JADES | STScI MAST Archive | Eisenstein et al. (2023) arXiv:2306.02465 | Observational |
+| NIST Atomic Spectra | physics.nist.gov/asd | Kramida et al. (2024) NIST ASD v5.12 | Observational |
+| ALICE v₂ (QGP) | HEPData ins877822 | ALICE Collaboration (2010) PRL 105, 252302 | Observational |
+| Bullet Cluster | ADS | Clowe et al. (2006) ApJL 648, L109 | Observational |
+| Planck BBN η | ESA Planck Legacy Archive | Planck Collaboration (2020) η = (6.104 ± 0.058) × 10⁻¹⁰ | Observational |
+| AME 2020 nuclear masses | IAEA Nuclear Data Services | Wang et al. (2021) Chinese Physics C 45, 030003 | Observational |
+| LQG holonomy corrections | — | Ashtekar, Pawlowski, Singh (2006) PRD 73, 124038 | Theoretical |
+| BRT paper | github.com/WPOpenClaw/BRT | Art, Stu (2026) | Theoretical |
+
+---
+
+## 7. Derivation Chain
+
+### 7.1 LQG → ΔS Identity
+```
+H² = (8πG/3)ρ(1 − ρ/ρ_c)
+1 − ρ/ρ_c = sech²σ
+ΔS = tanh σ
+```
+This is the fundamental identity. Valid at Planck densities.
+
+### 7.2 Padé Ansatz Justification
+In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'z. The Padé[1,1] form ΔS\_eff(z) = αz/(1+βz) approximates tanh(σ(z)) and saturates at α/β. Parameters α, β are constrained by:
+- Match ΛCDM at z < 2 (SNe Ia, cosmic chronometers)
+- Measurable mass correction at z > 10 (JWST)
+
+**This is the ONLY derived cosmological chain. All other domains use independent σ generators.**
+
+### 7.3 Atomic σ(Z)
+σ(Z) = α'Z + σ₀, where α' = drift per proton. ΔS = tanh(σ(Z)). Fitted to NIST ionization energies (118 elements, RMSE ≈ 2.61 eV).
+
+### 7.4 Nuclear σ(A,Z,N)
+σ(A,Z,N) = α'A + β'(Z−N)²/A + γ'/√A + σ₀. Mirrors semi-empirical mass formula structure. Fitted to AME 2020 (3000+ nuclei, χ² ≈ 0.17–0.91).
+
+### 7.5 Cosmological ΔS\_eff(z)
+ΔS\_eff(z) = 0.03z / (1 + 0.5z). Saturation: 0.06. At z=1: 0.02. At z=12: 0.051.
+
+---
+
+## 8. Known Limitations
+
+1. **ΔS amplitude gap:** ΔS\_LQG ~ 10⁻⁶¹ at cosmological densities, but ΔS\_eff ~ 0.01–0.06. The enhancement (~10⁵⁸×) is an ansatz, not derived.
+2. **Free parameters:** Galaxy k, neutron star P, and cluster disruption levels are not derived from LQG.
+3. **No QGP/baryogenesis derivation:** BRT does not derive v₂, η/s, or baryon asymmetry η from first principles.
+4. **Biology is metaphorical:** R, C, ΔS not defined for molecular biology.
+5. **No full metric derivation:** g\_μν as ensemble average of resonant modes is future work.
+6. **No N-body/CMB fitting:** BRT has not been subjected to full cosmological N-body or CMB power spectrum tests.
+7. **Domain ΔS values disconnected:** Cosmological ΔS\_eff caps at 0.06, but cluster (~0.65), QGP (~0.85), and baryogenesis (~0.92) use much higher values with no derivation connecting them.
+
+---
+
+## 9. Repository Metadata
+
+| Field | Value |
+|-------|-------|
+| Author | Stu Art |
+| ORCID | 0009-0004-8489-0449 |
+| Email | revdrstu@outlook.com |
+| GitHub | github.com/WPOpenClaw/BRT |
+| License | MIT |
+| Tabs | 20 tabs in 6 groups |
+| Framework | React + Vite + TypeScript + Tailwind v4 |
+| Paper | bounded\_resonance\_theory.tex (17 pages, 8 TikZ figures, 3 tables) |
