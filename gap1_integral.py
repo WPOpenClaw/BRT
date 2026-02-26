@@ -75,7 +75,7 @@ print(f"    → 61 orders of magnitude too small")
 # Regime (b): Random walk — N Planck-length steps
 # Number of Planck lengths in Hubble distance
 L_Pl = 1.616e-35  # m (Planck length)
-d_H = 4.4e26      # m (Hubble distance c/H₀)
+d_H = 1.374e26    # m (Hubble distance c/H₀ ≈ 4.4 Gpc)
 N_Planck = d_H / L_Pl
 sigma_rw = np.sqrt(N_Planck) * delta_sigma
 
@@ -121,7 +121,7 @@ c2 = (1 + Ep0) / 2     # 0.7363
 # f''(0): E''(0) = (9Ω_m²/4 - 3Ω_m)/2 + 3Ω_m/2 = ...
 # Numerical: compute f''(0) by finite differences
 dz = 1e-6
-f0 = integrand_b(0.0 + 1e-10)
+f0 = integrand_b(0.0)
 f1 = integrand_b(dz)
 f2 = integrand_b(2*dz)
 fp0 = (f1 - f0) / dz

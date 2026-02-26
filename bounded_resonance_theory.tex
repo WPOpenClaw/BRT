@@ -10,7 +10,7 @@
 %   drift variable Delta S = tanh(sigma) < 1 prevents singularities and
 %   modifies the Friedmann equation. Derives sigma(z) as an integrated
 %   rapidity with effective IR scale M_* ~ 5.8 hbar H_0. Constrained
-%   against 35 H(z) measurements. Curvature-dependent bridging
+%   against 34 H(z) measurements. Curvature-dependent bridging
 %   (gamma=0.14) connects cosmological to galactic/cluster scales.
 %   Open-source code at github.com/WPOpenClaw/BRT.
 % ============================================================
@@ -49,7 +49,7 @@ Bounded Resonance Theory (BRT) proposes a framework built on two primitives---re
 
 This bound, inherited from Loop Quantum Gravity holonomy corrections, regularizes strong-field regimes and prevents singularities. BRT has one rigorously derived computation chain: the cosmological luminosity distance integral $d_L^{\text{BRT}}$ via the holonomy-corrected Friedmann equation, and singularity prevention via $\Delta S < 1$.
 
-The drift amplitude is set by a single effective infrared quantum-gravity scale $M_* \approx 5.8\,\hbar H_0$, related to the dark energy scale. A grid-search constraint analysis against 35 cosmic chronometer and BAO $H(z)$ measurements confirms that the Pad\'{e} parameters $(\alpha, \beta) = (0.03, 0.5)$ lie within the $1\sigma$ allowed region, with BRT deviations from $\Lambda$CDM below 0.05\% at $z < 2$.
+The drift amplitude is set by a single effective infrared quantum-gravity scale $M_* \approx 5.8\,\hbar H_0$, related to the dark energy scale. A grid-search constraint analysis against 34 cosmic chronometer and BAO $H(z)$ measurements confirms that the Pad\'{e} parameters $(\alpha, \beta) = (0.03, 0.5)$ lie within the $1\sigma$ allowed region, with BRT deviations from $\Lambda$CDM below 0.05\% at $z < 2$.
 
 A curvature-dependent bridging formula $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales, deriving galactic $\Delta S$ from cosmological parameters and reducing the galaxy sector to one free coupling parameter. Illustrative applications (QGP, baryogenesis, biology) are available in the interactive companion app but are not treated here.
 \end{abstract}
@@ -97,11 +97,11 @@ Identify the correction with rapidity:
 \subsection{Derivation of \texorpdfstring{$\Delta S(z)$}{Delta S(z)}: Integrated Rapidity and the Effective Quantum-Gravity Scale}
 
 \paragraph{The amplitude problem.}
-The identification $\sech^2\sigma = 1 - \rho/\rho_c$ in Section~2.2 gives $\Delta S = \sqrt{\rho/\rho_c}$ at leading order. At cosmological densities ($\rho \sim 10^{-26}\;\text{kg/m}^3$, $\rho_c \approx 2.1 \times 10^{96}\;\text{kg/m}^3$), the single-point correction is $\delta\sigma \sim 10^{-61}$. Consider three distinct accumulation scenarios for a photon traversing the Hubble distance $d_H \approx 4.4 \times 10^{26}\;\text{m}$:
+The identification $\sech^2\sigma = 1 - \rho/\rho_c$ in Section~2.2 gives $\Delta S = \sqrt{\rho/\rho_c}$ at leading order. At cosmological densities ($\rho \sim 10^{-26}\;\text{kg/m}^3$, $\rho_c \approx 2.1 \times 10^{96}\;\text{kg/m}^3$), the single-point correction is $\delta\sigma \sim 10^{-61}$. Consider three distinct accumulation scenarios for a photon traversing the Hubble distance $d_H = c/H_0 \approx 1.4 \times 10^{26}\;\text{m}$ ($\approx 4.4\;\text{Gpc}$):
 \begin{enumerate}
 \item[(a)] \emph{Coherent} (single crossing, $N = 1$): $\sigma \sim \delta\sigma \sim 10^{-61}$.
-\item[(b)] \emph{Random walk} ($N = d_H / l_{\text{Pl}} \approx 2.7 \times 10^{61}$ Planck-length cells): $\sigma \sim \sqrt{N}\,\delta\sigma \sim 10^{-31}$, still 29 orders of magnitude too small.
-\item[(c)] \emph{Partial coherence} ($N_{\text{corr}} = d_H / L_{\text{corr}}$ correlated cells with $L_{\text{corr}} \sim 1\;\text{Mpc}$): $\sigma \sim N_{\text{corr}}\,\delta\sigma \sim 10^{-58}$, 56 orders too small.
+\item[(b)] \emph{Random walk} ($N = d_H / l_{\text{Pl}} \approx 8.5 \times 10^{60}$ Planck-length cells): $\sigma \sim \sqrt{N}\,\delta\sigma \sim 10^{-31}$, still 29 orders of magnitude too small.
+\item[(c)] \emph{Partial coherence} ($N_{\text{corr}} = d_H / L_{\text{corr}}$ correlated cells with $L_{\text{corr}} \sim 1\;\text{Mpc}$): $\sigma \sim N_{\text{corr}}\,\delta\sigma \sim 10^{-57}$, 55 orders too small.
 \end{enumerate}
 No arrangement of Planck-density corrections produces $\sigma \sim 10^{-2}$. The shortfall is a direct consequence of the hierarchy $\rho_{\text{cosmo}} / \rho_c \sim 10^{-122}$. To bridge this gap, we require an effective infrared quantum-gravity scale $M_* \ll M_{\text{Pl}}$ that replaces $\rho_c$ in the cumulative correction.
 
@@ -133,7 +133,7 @@ I(z) \equiv \int_0^z f(z')\,dz' = z - c_2\,z^2 + \mathcal{O}(z^3),
 \]
 where $c_2 = (1 + 3\Omega_m/2)/2 = 0.736$ for $\Omega_m = 0.315$. Matching a Pad\'{e}$[1,1]$ rational approximant $P(z) = z/(1 + \beta\,z)$ to this Taylor series at $\mathcal{O}(z^2)$ gives $\beta_{\text{Taylor}} = c_2 \approx 0.74$. This provides $< 5\%$ relative error for $z \lesssim 1$, rising to $\sim$30\% at $z = 10$ as the Pad\'{e} saturates at $1/\beta$ while the exact integral approaches $I(\infty) \approx 0.951$.
 
-The fiducial value $\beta = 0.5$ used in this work is \emph{not} obtained from Taylor matching of the bare $f_{\text{LQC}} = 1$ integral. Instead, it parametrizes an effective $f_{\text{LQC}}(z) > 1$ at high $z$: the IR-enhanced form $f_{\text{LQC}} = E^{2n}$ with $n = 1$ gives $\beta_{\text{Taylor}} = 0.26$, so $\beta = 0.5$ corresponds to moderate enhancement ($n \approx 0.4$). The lower $\beta$ raises the saturation value from $\alpha/\beta = 0.041$ (at $\beta = 0.74$) to $\alpha/\beta = 0.060$ (at $\beta = 0.5$), providing the $\sim$5\% high-$z$ corrections required by JWST observations. The fiducial $\beta$ is constrained by data (Section~\ref{sec:constraints}).
+The fiducial value $\beta = 0.5$ used in this work is \emph{not} obtained from Taylor matching of the bare $f_{\text{LQC}} = 1$ integral. Instead, it parametrizes an effective $f_{\text{LQC}}(z) > 1$ at high $z$: the IR-enhanced form $f_{\text{LQC}} = E^{2n}$ with $n = 1$ gives $\beta_{\text{Taylor}} = 0.26$, so $\beta = 0.5$ corresponds to moderate enhancement ($n \approx 0.47$). The lower $\beta$ raises the saturation value from $\alpha/\beta = 0.041$ (at $\beta = 0.74$) to $\alpha/\beta = 0.060$ (at $\beta = 0.5$), providing the $\sim$5\% high-$z$ corrections required by JWST observations. The fiducial $\beta$ is constrained by data (Section~\ref{sec:constraints}).
 
 \paragraph{Pad\'{e} parametrization.}
 The integral in Eq.~\eqref{eq:sigma_integral} is thus approximated by a Pad\'{e}$[1,1]$ form:
@@ -141,7 +141,7 @@ The integral in Eq.~\eqref{eq:sigma_integral} is thus approximated by a Pad\'{e}
 \Delta S(z) \approx \tanh\sigma(z) \approx \sigma(z) = \frac{\alpha z}{1 + \beta z},
 \label{eq:pade}
 \end{equation}
-where the last approximation holds for $\sigma \ll 1$ (satisfied throughout the observationally relevant regime, $\sigma < 0.06$, where $|\tanh\sigma - \sigma| / \sigma < 0.1\%$). The parameters are:
+where the last approximation holds for $\sigma \ll 1$ (satisfied throughout the observationally relevant regime, $\sigma < 0.06$, where $|\tanh\sigma - \sigma| / \sigma < 0.2\%$). The parameters are:
 \begin{itemize}
 \item $\alpha \approx \mathcal{A} = (\hbar H_0 / M_* c^2)^2$ sets the low-$z$ slope, controlled by the single physical scale $M_*$;
 \item $\beta$ encodes the cosmological expansion history and $f_{\text{LQC}}$ structure: $\beta_{\text{Taylor}} \approx 0.74$ from the bare integral, with the fiducial $\beta = 0.5$ reflecting moderate IR enhancement.
@@ -334,7 +334,7 @@ A central question for BRT is how the cosmological drift $\Delta S_{\text{cosmo}
 where $z_{\text{form}}$ is the formation redshift of the structure, $\bar{\rho}(z)$ is the mean cosmic density, and $\gamma$ is a universal curvature-enhancement exponent. The bounded drift follows from $\Delta S_{\text{local}} = \tanh(\sigma_{\text{local}})$.
 
 \paragraph{Physical motivation from LQG holonomy corrections.}
-In LQG, the holonomy parameter $\bar{\mu}$ that controls loop corrections scales as $\bar{\mu} \propto 1/\sqrt{|p|}$, where $|p|$ is the area of the fiducial cell~\cite{LQG}. Inside a virialized structure with density contrast $\delta$, the local Ricci scalar scales as $R_{\text{local}} \sim 8\pi G\rho_{\text{local}} \propto (1+\delta)\bar{\rho}$. The accumulated rapidity along a photon path of proper length $\ell$ through such a region receives an enhancement from the locally stronger curvature:
+In LQG, the holonomy parameter $\bar{\mu}$ that controls loop corrections scales as $\bar{\mu} \propto 1/\sqrt{|p|}$, where $|p|$ is the area of the fiducial cell~\cite{LQG,LQG_improved}. Inside a virialized structure with density contrast $\delta$, the local Ricci scalar scales as $R_{\text{local}} \sim 8\pi G\rho_{\text{local}} \propto (1+\delta)\bar{\rho}$. The accumulated rapidity along a photon path of proper length $\ell$ through such a region receives an enhancement from the locally stronger curvature:
 \[
 \sigma \propto \int_0^\ell (R_{\text{local}})^s \, d\ell',
 \]
@@ -373,7 +373,7 @@ Cluster outskirts & $500$ & 0.3 & 0.017 & 0.019 & 0.021 & Predicted \\
 Before bridging, each galactic or cluster system requires two free parameters ($k$, $\Delta S_{\text{gal}}$). After bridging, $\Delta S_{\text{local}}$ is derived from the cosmological parameters ($\alpha$, $\beta$), the astrophysical inputs ($z_{\text{form}}$, $\delta$), and the single universal exponent $\gamma$, leaving only $k$ as a per-structure free parameter. For $N$ structures, the total parameter count drops from $2N$ to $N + 1$, a saving of $N - 1$ parameters. At $N = 5$ (two galaxy types, two cluster types, one dwarf), this reduces 10 parameters to 6.
 
 \paragraph{Sensitivity analysis.}
-The exponent $\gamma$ depends on the assumed $z_{\text{form}}$, $\delta$, and target $\Delta S_{\text{gal}}$. Varying these inputs across astrophysically reasonable ranges ($z_{\text{form}} \in [1, 4]$, $\delta \in [10^3, 10^7]$, $\Delta S_{\text{gal}} \in [0.10, 0.20]$) yields $\gamma \in [0.08, 0.20]$. The fiducial $\gamma = 0.14$ is representative of MW-class galaxies. The cluster predictions are stable: $\Delta S_{\text{cluster}} \in [0.02, 0.03]$ for $\gamma \in [0.12, 0.16]$, so the qualitative prediction that clusters experience much weaker drift than galaxies is robust.
+The exponent $\gamma$ depends on the assumed $z_{\text{form}}$, $\delta$, and target $\Delta S_{\text{gal}}$. Varying these inputs across astrophysically reasonable ranges ($z_{\text{form}} \in [1, 4]$, $\delta \in [10^3, 10^7]$, $\Delta S_{\text{gal}} \in [0.10, 0.20]$) yields $\gamma \in [0.06, 0.33]$. The wide range reflects sensitivity to extreme inputs (dwarf galaxies at $\delta = 10^3$ vs.\ massive galaxies at $\delta = 10^7$); for MW-class galaxies with $\delta \in [10^4, 10^6]$ and $z_{\text{form}} \in [1.5, 3]$, the range narrows to $\gamma \in [0.09, 0.21]$. The fiducial $\gamma = 0.14$ is representative of MW-class galaxies. The cluster predictions are stable: $\Delta S_{\text{cluster}} \in [0.02, 0.03]$ for $\gamma \in [0.12, 0.16]$, so the qualitative prediction that clusters experience much weaker drift than galaxies is robust.
 
 \paragraph{Limitations.}
 The power-law Eq.~\eqref{eq:bridging} is a leading-order approximation; higher-order corrections of the form $\mathcal{O}(\gamma_2 \ln(1+\delta))$ are neglected. The astrophysical inputs $z_{\text{form}}$ and $\delta$ must be specified externally (not derived from BRT), introducing dependence on structure formation models. The formula does not apply to objects at $z \approx 0$ with negligible cosmological drift (e.g., nearby neutron stars, where the phenomenological parameter $P$ is retained). A derivation of $\gamma$ from LQG vertex amplitudes remains future work; the power-law scaling should be regarded as a phenomenological ansatz motivated by the curvature dependence of holonomy corrections.
@@ -460,7 +460,7 @@ BRT modifies the Hubble parameter as $H_{\text{BRT}}(z) = H_0\,E(z)\,\sqrt{1 - \
 \[
 \chi^2(\alpha,\beta) = \sum_{i=1}^{34} \frac{[H_{\text{BRT}}(z_i;\alpha,\beta) - H_{\text{obs},i}]^2}{\sigma_i^2},
 \]
-assuming a Gaussian likelihood $\mathcal{L} \propto \exp(-\chi^2/2)$. The $\Lambda$CDM baseline ($\alpha = 0$) gives $\chi^2_{\Lambda\text{CDM}} = 16.85$ for 33 degrees of freedom ($\chi^2/\text{DOF} = 0.51$), indicating that the CC error bars are conservative.
+assuming a Gaussian likelihood $\mathcal{L} \propto \exp(-\chi^2/2)$. The $\Lambda$CDM baseline ($\alpha = 0$) gives $\chi^2_{\Lambda\text{CDM}} = 16.85$ for 34 degrees of freedom ($\chi^2/\text{DOF} = 0.50$), indicating that the CC error bars are conservative.
 
 \paragraph{Grid search.}
 For each point on a $200 \times 200$ grid ($\alpha \in [0.001, 0.10]$, $\beta \in [0.05, 2.0]$), we compute three metrics:
@@ -497,7 +497,7 @@ $z$ & $\Delta S(z)$ & $d_L^{\Lambda\text{CDM}}$ (Mpc) & $d_L^{\text{BRT}}$ (Mpc)
 \label{tab:dL_deviations}
 \end{table}
 
-\noindent All deviations are below the per-SN Pantheon+ precision ($\sim$1\%) by a factor of $\gtrsim$60. The $d_L$ constraint will not become binding until systematic uncertainties are reduced by an order of magnitude (LSST era).
+\noindent All deviations are below the binned Pantheon+ precision ($\sim$1\% per redshift bin) by a factor of $\gtrsim$60. The $d_L$ constraint will not become binding until systematic uncertainties are reduced by an order of magnitude (LSST era).
 
 \paragraph{JWST mass correction.}
 At the fiducial parameters, $\Delta S(z\!=\!12) = 0.051$, corresponding to a 5.1\% correction to inferred stellar masses. The Labb\'{e} et al.~\cite{Labbe2023} galaxies at $z = 7$--$9$ have $\Delta S = 0.047$--$0.049$, yielding corrected star-formation efficiencies $\varepsilon_{\text{corr}} = \varepsilon_{\text{raw}} \times (1 - \Delta S) \approx 0.48$---below the theoretical ceiling. The 3\% floor arises from the least-massive outlier in the sample (which still requires $\Delta S \geq 0.03$ to satisfy $\varepsilon < 0.3$), while the 10\% ceiling comes from the requirement that corrections at $z = 4$--$6$ not overshoot the well-measured stellar mass functions at those redshifts.
@@ -555,7 +555,7 @@ At the fiducial parameters, $\Delta S(z\!=\!12) = 0.051$, corresponding to a 5.1
 \end{figure}
 
 \paragraph{Key finding.}
-The fiducial $(\alpha, \beta) = (0.03, 0.5)$ is inside the 68\% credible region. BRT is \emph{automatically} consistent with all current low-$z$ cosmological data: $d_L$ deviations are $< 0.02\%$ at $z < 2$, well below Pantheon+ sensitivity. The constraining power comes entirely from the high-$z$ direction via JWST. A future MCMC analysis against the full Pantheon+ catalog (1701 SNe~Ia~\cite{Pantheon2022}) and DESI DR2~\cite{DESI2024} BAO data will sharpen these bounds, particularly on $\beta$. The current analysis is limited by the small number of $H(z)$ measurements (34 points) and their conservative error bars ($\chi^2/\text{DOF} = 0.51$).
+The fiducial $(\alpha, \beta) = (0.03, 0.5)$ is inside the 68\% credible region. BRT is \emph{automatically} consistent with all current low-$z$ cosmological data: $d_L$ deviations are $< 0.02\%$ at $z < 2$, well below Pantheon+ sensitivity. The constraining power comes entirely from the high-$z$ direction via JWST. A future MCMC analysis against the full Pantheon+ catalog (1701 SNe~Ia~\cite{Pantheon2022}) and DESI DR2~\cite{DESI2024} BAO data will sharpen these bounds, particularly on $\beta$. The current analysis is limited by the small number of $H(z)$ measurements (34 points) and their conservative error bars ($\chi^2/\text{DOF} = 0.50$); notably, the $H(z)$ data alone have weak constraining power within the plotted range, so the effective constraint on $\alpha$ is dominated by the JWST prior $\Delta S(12) \in [0.03, 0.10]$.
 
 \subsection{Atomic Physics}
 
@@ -864,7 +864,7 @@ BRT offers a framework for understanding cosmological phenomena through bounded 
 \begin{enumerate}
 \item \textbf{$\sigma(z)$ derivation:} The rapidity is derived as an integrated quantity along the photon geodesic (Eq.~\ref{eq:sigma_integral}), with the amplitude controlled by a single effective infrared scale $M_* \approx 5.8\,\hbar H_0$ (Eq.~\ref{eq:M_star}). Three naive accumulation scenarios (coherent, random walk, partial coherence) are shown to fail by 29--61 orders of magnitude, motivating the IR scale via UV/IR mixing~\cite{Cohen1999}. The explicit Taylor expansion of the integral yields $\beta_{\text{Taylor}} = 0.74$, with the fiducial $\beta = 0.5$ parametrizing effective IR enhancement ($f_{\text{LQC}} > 1$).
 \item \textbf{Data constraints:} A grid-search analysis against 34 $H(z)$ measurements with an explicit Gaussian likelihood confirms that $(\alpha, \beta) = (0.03, 0.5)$ lies inside the 68\% credible region ($\Delta\chi^2 = -0.04$). BRT $d_L$ deviations are $< 0.02\%$ at $z < 2$, automatically consistent with Pantheon+~\cite{Pantheon2022}. The JWST mass correction~\cite{Labbe2023,BoylanKolchin2023} provides the primary constraint at high $z$ (Section~\ref{sec:constraints}).
-\item \textbf{Scale bridging:} The curvature-dependent enhancement $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales (Section~\ref{sec:bridging}). Sensitivity analysis across $\gamma \in [0.12, 0.16]$ confirms stable predictions. This reduces galaxy rotation from two free parameters to one per structure, with net parameter savings of $N - 1$ for $N$ structures.
+\item \textbf{Scale bridging:} The curvature-dependent enhancement $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales (Section~\ref{sec:bridging}). Sensitivity analysis across MW-class inputs yields $\gamma \in [0.09, 0.21]$, with stable cluster predictions. This reduces galaxy rotation from two free parameters to one per structure, with net parameter savings of $N - 1$ for $N$ structures.
 \end{enumerate}
 
 The remaining open problems are:
@@ -901,11 +901,11 @@ BRT is best understood as a \emph{partially derived} effective theory with a thr
 All results in this paper are based exclusively on publicly available datasets. No proprietary or simulated data were used for the primary conclusions.
 
 \begin{itemize}
-    \item SPARC rotation curves: Lelli et al. (2016), public database (astroweb.case.edu/SPARC).
-    \item Bullet Cluster lensing and X-ray: Clowe et al. (2006, 2012), Chandra and HST public archives.
+    \item SPARC rotation curves: Lelli et al.~\cite{SPARC}, public database (astroweb.case.edu/SPARC).
+    \item Bullet Cluster lensing and X-ray: Clowe et al.~\cite{Bullet}, Chandra and HST public archives.
     \item El Gordo, MACS J0416, Abell 2744: Public HST/JWST Frontier Fields and Chandra archives (Caminha et al. 2023, Jauzac et al. 2016, etc.).
-    \item NICER neutron star data: Riley et al. (2019), Miller et al. (2019), public posterior files.
-    \item JWST high-z galaxies and reionization: CEERS/JADES public data releases (2025–2026 papers).
+    \item NICER neutron star data: Riley et al.~\cite{NICER}, Miller et al.~\cite{Miller2019}, Riley et al.~\cite{Riley2021}, public posterior files.
+    \item JWST high-z galaxies and reionization: CEERS/JADES~\cite{JWST} public data releases (2025--2026 papers).
     \item Planck CMB and baryogenesis: Planck 2018 public release.
     \item QGP: ALICE/CMS public Run-2 Pb-Pb data.
     \item Atomic spectra: NIST Atomic Spectra Database (public).
@@ -939,6 +939,7 @@ $\sigma$ & Rapidity-like parameter from LQG holonomy correction \\
 \bibitem{Labbe2023} Labb\'e et al., Nature 616 (2023) 266--269.
 \bibitem{BoylanKolchin2023} Boylan-Kolchin, Nature Astronomy 7 (2023) 731--735.
 \bibitem{LQG} Ashtekar, Pawlowski, Singh, Phys. Rev. D 73 (2006) 124038.
+\bibitem{LQG_improved} Ashtekar, Pawlowski, Singh, Phys. Rev. D 74 (2006) 084003.
 \bibitem{Bullet} Clowe et al., Astrophys. J. Lett. 648 (2006) L109.
 \bibitem{Moresco2016} Moresco et al., JCAP 05 (2016) 014.
 \bibitem{Miller2019} Miller et al., Astrophys. J. Lett. 887 (2019) L24.

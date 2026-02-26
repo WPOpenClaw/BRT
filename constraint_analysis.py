@@ -103,7 +103,7 @@ def chi2_Hz(alpha, beta, data):
 # ΛCDM baseline (α=0 → ΔS=0)
 chi2_LCDM = chi2_Hz(0, 1, all_data)
 N_data = len(all_data)
-N_params_LCDM = 1  # H₀ (fixed)
+N_params_LCDM = 0  # H₀ and Ωₘ fixed externally (Planck 2018), not fitted
 DOF = N_data - N_params_LCDM
 
 print("=" * 70)
