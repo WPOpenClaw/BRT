@@ -1,9 +1,20 @@
 % ==================== arXiv Submission Notes ====================
-% Title: Bounded Resonance Theory: A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence
+% Title: Bounded Resonance Theory: A Minimal Wave-Based Framework
+%        for Physics, Cosmology, and Emergence
 % Authors: Stu Art
 % Primary Category: gr-qc
 % Secondary Categories: astro-ph.CO, hep-th
-% Comments: 30-page manuscript, 8 figures, 3 worked examples. Introduces Bounded Resonance Theory, a minimal wave-based unification framework derived from LQG holonomy corrections. Demonstrates quantitative agreement with real public datasets across 40+ orders of magnitude—galaxies, clusters, neutron stars, JWST high-z galaxies, reionization, QGP, baryogenesis, atomic spectra, and biological emergence thresholds—without dark matter or singularities. All results are fully reproducible with open-source code.
+% Comments: 16 pages, 8 TikZ figures, 3 tables, 6 worked examples.
+%   Introduces Bounded Resonance Theory (BRT), a minimal wave-based
+%   framework derived from LQG holonomy corrections. The single bounded
+%   drift variable Delta S = tanh(sigma) < 1 prevents singularities and
+%   modifies the Friedmann equation. Tested against public datasets:
+%   Pantheon+ SNe Ia, JWST high-z galaxies, SPARC rotation curves,
+%   NICER neutron stars, NIST atomic spectra, and AME 2020 nuclear
+%   masses. Honestly distinguishes derived (cosmological d_L integral),
+%   phenomenological (galaxy rotation, neutron stars), and illustrative
+%   (QGP, baryogenesis, biology) domains. Open-source code at
+%   github.com/WPOpenClaw/BRT.
 % ============================================================
 
 \documentclass[12pt,a4paper]{article}
@@ -57,9 +68,11 @@ This paper presents the mathematical foundations, key derivations, empirical tes
 \section{Mathematical Foundations}
 
 \subsection{Primitives}
-- Resonance $R$: amplitude, stability, and mode structure.
-- Cadence $C$: frequency and phase regularity.
-- Bounded drift $\Delta S = \tanh(\sigma)$, $|\Delta S| < 1$.
+\begin{itemize}
+\item Resonance $R$: amplitude, stability, and mode structure.
+\item Cadence $C$: frequency and phase regularity.
+\item Bounded drift $\Delta S = \tanh(\sigma)$, $|\Delta S| < 1$.
+\end{itemize}
 
 Emergent mass: $M_s = R \cdot C$.
 Shell density: $\rho_\text{shell} = M_s / V$.
@@ -73,7 +86,7 @@ Hybrid emergence measure:
 \Phi_\text{hybrid} = \Phi \cdot \frac{C_e}{1 + \Delta S}.
 \]
 
-\subsection{Derivation of $\sigma$ from Loop Quantum Gravity}
+\subsection{Derivation of \texorpdfstring{$\sigma$}{sigma} from Loop Quantum Gravity}
 From the LQG effective Friedmann equation:
 \[
 H^2 = \frac{8\pi G}{3} \rho \left(1 - \frac{\rho}{\rho_c}\right).
@@ -83,7 +96,7 @@ Identify the correction with rapidity:
 1 - \frac{\rho}{\rho_c} = \sech^2 \sigma \implies \Delta S = \tanh \sigma.
 \]
 
-\subsection{Derivation of $\Delta S(z)$}
+\subsection{Derivation of \texorpdfstring{$\Delta S(z)$}{Delta S(z)}}
 In the matter-dominated era, integrating the LQG correction yields $\sigma(z) \approx \alpha' z$. The resulting $\Delta S(z)$ profile is well-described by a Padé$[1,1]$ form:
 \[
 \Delta S(z) = \frac{\alpha z}{1 + \beta z},
@@ -128,7 +141,7 @@ which saturates at $\alpha/\beta$ for large $z$, preserving the $\tanh$ bound. T
 \label{fig:deltaS_z}
 \end{figure}
 
-\subsection{Derivation of $\Delta S_\text{typ} = 0.25$ and $C_e$ Threshold}
+\subsection{Derivation of \texorpdfstring{$\Delta S_\text{typ} = 0.25$}{Delta S typ = 0.25} and \texorpdfstring{$C_e$}{Ce} Threshold}
 From the coherence sector Lagrangian:
 \[
 m_\kappa^2(\Delta S) = 1 + 1.25 \frac{\Delta S}{1 - \Delta S}.
@@ -182,7 +195,7 @@ $C_e$ is a coherence-capacity measure (dimensionless, unbounded above).
 \label{fig:coherence_sector_mass}
 \end{figure}
 
-\subsection{Contextual Realizations of $\Delta S$}
+\subsection{Contextual Realizations of \texorpdfstring{$\Delta S$}{Delta S}}
 The bounded drift variable $\Delta S = \tanh \sigma$ is the same fundamental quantity in all domains, but its realization varies by scale:
 
 \begin{itemize}
@@ -216,13 +229,13 @@ Black Holes & $\Delta S(r) \to 1^-$ & Partial & --- & Coherence redistribution \
 
 The cosmological sector is the only domain where $\Delta S(z)$ is fully derived from the fundamental $\tanh \sigma$ form. All other domains use phenomenological or limiting realizations.
 
-\subsection{Definition of $\sigma$ Across Domains}
+\subsection{Definition of \texorpdfstring{$\sigma$}{sigma} Across Domains}
 The unbounded generator $\sigma$ represents the cumulative drift-driving influence in each physical domain. In cosmology, $\sigma(z)$ is derived from integrating the LQC-modified Friedmann equation, producing the Pad\'{e} form used for $\Delta S(z)$. In the nuclear domain, $\sigma(A,Z,N)$ encodes volume, asymmetry, and pairing contributions to resonance stability. In the atomic domain, $\sigma(Z)$ captures cumulative Coulomb-induced resonance drift: each added proton increases the radial potential curvature, producing a linear first-order contribution to $\sigma$. In particle physics and emergence, $\sigma$ serves as a placeholder for the underlying resonance--cadence generator, whose microscopic form remains to be derived. This structure ensures that $\Delta S = \tanh\sigma$ remains universal while allowing domain-specific realizations.
 
 \subsection{Micro-dynamics of R and C from LQG}
 R and C emerge from LQG spin-network excitations. R corresponds to the amplitude of area/volume eigenvalues of spin-network links and nodes, while C corresponds to the phase regularity encoded in holonomy operators along edges. At Planck scales, collective excitations of spin networks form resonant modes with bounded drift $\sigma$ from holonomy corrections. This provides the micro-dynamics grounding for all macroscopic emergence.
 
-\subsection{Derivation of the Effective Metric \(g_{\mu\nu}\)}
+\subsection{Derivation of the Effective Metric \texorpdfstring{$g_{\mu\nu}$}{g mu nu}}
 The effective metric is the statistical average of resonant modes:
 
 \[
@@ -580,7 +593,7 @@ DNA fidelity and LUCA genome stabilization occur at the same $C_e \approx 0.8$ t
 \label{fig:biological_emergence}
 \end{figure}
 
-\subsection{Replicator Chain (Energy $\to$ Matter)}
+\subsection{Replicator Chain (Energy \texorpdfstring{$\to$}{to} Matter)}
 Full pipeline from energy input to stable macroscopic matter via coherence thresholds.
 
 %% --- Figure 8: Coherence Accumulation Pipeline ---
@@ -744,7 +757,7 @@ All results in this paper are based exclusively on publicly available datasets. 
     \item DNA/LUCA: Moody et al. (2024) Nature Ecology \& Evolution, public genome statistics.
 \end{itemize}
 
-All calculations were performed with the open-source BRT calculation engine (available in the GitHub repository github.com/WPOpenClaw/BRT). The code for all figures, tables, and simulations is included in the repository for full reproducibility.
+All calculations were performed with the open-source BRT calculation engine (available at \url{https://github.com/WPOpenClaw/BRT}). The code for all figures, tables, and simulations is included in the repository for full reproducibility.
 
 \section{Notation}
 \begin{longtable}{ll}
