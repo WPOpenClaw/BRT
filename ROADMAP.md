@@ -99,7 +99,7 @@ It is intentionally modular so contributors can pick up any component.
 
 ## 4.1 UI --- Complete
 - [x] Dark scientific theme (slate/indigo Tailwind v4)
-- [x] 14 tabs across 6 groups
+- [x] 20 tabs across 6 groups
 - [x] Interactive sliders with Load Example buttons
 - [x] Inline KaTeX rendering for all formulas
 - [x] Responsive layout with overflow scroll tab navigation
@@ -107,21 +107,27 @@ It is intentionally modular so contributors can pick up any component.
 - [ ] Mobile layout improvements
 - [ ] Interactive equation tooltips
 
-## 4.2 All 14 Tabs --- Complete
-- [x] Home (overview, primitives, predictions)
+## 4.2 All 20 Tabs --- Complete
+- [x] Home (overview, primitives, predictions, model status)
 - [x] Cosmology (ΔS(z), dL, Φ_hybrid)
+- [x] JWST (high-z mass corrections)
 - [x] Galaxies (SPARC, RAR, MOND comparison)
 - [x] Clusters (Bullet, El Gordo offsets)
 - [x] Compact Objects (NICER M-R)
 - [x] Quantum & NIST (atomic drift)
 - [x] Biology (DNA, LUCA emergence)
+- [x] QGP (quark-gluon plasma, ALICE/CMS)
+- [x] Baryogenesis (baryon asymmetry model)
+- [x] Replicator Chain (cosmic evolution pipeline)
 - [x] Collapse (density, T^c, m_κ²)
 - [x] 3D Black Hole Core Visualizer
 - [x] Biological Emergence Sandbox
 - [x] Interactive Quantum Simulator
+- [x] Cambrian Simulation (lattice model)
 - [x] Derivations & Math (all KaTeX equations)
 - [x] Stats & Exports (regression, CSV/JSON)
 - [x] Paper (full abstract, equations, LaTeX viewer, PDF download)
+- [x] References (data sources and citations)
 
 ## 4.3 Data Integration --- Complete
 - [x] Hardcoded high-z cosmology dataset from paper

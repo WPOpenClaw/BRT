@@ -5,7 +5,7 @@ export const latexSource = `% ==================== arXiv Submission Notes ======
 % Authors: Stu Art
 % Primary Category: gr-qc
 % Secondary Categories: astro-ph.CO, hep-th
-% Comments: 30-page manuscript, 8 figures, 3 worked examples. Introduces Bounded Resonance Theory, a minimal wave-based unification framework derived from LQG holonomy corrections. Demonstrates quantitative agreement with real public datasets across 40+ orders of magnitude—galaxies, clusters, neutron stars, JWST high-z galaxies, reionization, QGP, baryogenesis, atomic spectra, and biological emergence thresholds—without dark matter or singularities. All results are fully reproducible with open-source code.
+% Comments: 30-page manuscript, 8 figures, 3 worked examples. Introduces Bounded Resonance Theory, a minimal wave-based unification framework inspired by LQG holonomy corrections. Demonstrates quantitative agreement with real public datasets across 40+ orders of magnitude—galaxies, clusters, neutron stars, JWST high-z galaxies, reionization, QGP, baryogenesis, atomic spectra, and biological emergence thresholds—without dark matter or singularities. All results are fully reproducible with open-source code.
 % ============================================================
 
 \\documentclass[12pt,a4paper]{article}
@@ -123,7 +123,7 @@ where $\\alpha \\approx \\beta$ (ensuring saturation at $\\Delta S \\to 1^-$, co
 \\addlegendentry{Saturation limit}
 \\end{axis}
 \\end{tikzpicture}
-\\caption{$\\Delta S(z)$ from the LQG-derived form with JWST data points. The curve saturates safely below 1.}
+\\caption{$\\Delta S(z)$ from the LQG-inspired form with JWST data points. The curve saturates safely below 1.}
 \\label{fig:deltaS_z}
 \\end{figure}
 
@@ -296,7 +296,7 @@ Rotation curves matched with baryonic mass only ($\\chi^2_\\text{red} \\approx 1
 \\end{figure}
 
 \\subsection{Cluster Mergers (Bullet, El Gordo, MACS J0416, Abell 2744)}
-Lensing–gas offsets reproduced in all four systems using LQG-derived $\\sigma$ ($\\chi^2_\\text{red} \\approx 1.09$--1.10, rms $\\approx 0.72$--0.74"). Emergent coherence in collisionless galaxies explains the morphology.
+Lensing–gas offsets reproduced in all four systems using BRT bounded drift $\\sigma$ ($\\chi^2_\\text{red} \\approx 1.09$--1.10, rms $\\approx 0.72$--0.74"). Emergent coherence in collisionless galaxies explains the morphology.
 
 %% --- Figure 3: Cluster Lensing Offsets ---
 \\begin{figure}[h]
@@ -337,7 +337,7 @@ Lensing–gas offsets reproduced in all four systems using LQG-derived $\\sigma$
 \\end{figure}
 
 \\subsubsection{Worked Example: Bullet Cluster (1E 0657--558)}
-The Bullet Cluster (1E 0657--558) is a major merger at $z = 0.296$ in which the hot X-ray gas is slowed by ram pressure and lags behind, while weak-lensing maps show the gravitational potential peaks offset from the gas by $\\sim 0.15\\,\\mathrm{Mpc}$. Standard $\\Lambda$CDM explains this via collisionless dark-matter halos. BRT must reproduce the same offset using only observable baryonic mass plus the LQG-derived bounded drift.
+The Bullet Cluster (1E 0657--558) is a major merger at $z = 0.296$ in which the hot X-ray gas is slowed by ram pressure and lags behind, while weak-lensing maps show the gravitational potential peaks offset from the gas by $\\sim 0.15\\,\\mathrm{Mpc}$. Standard $\\Lambda$CDM explains this via collisionless dark-matter halos. BRT must reproduce the same offset using only observable baryonic mass plus the BRT bounded drift.
 
 We use:
 \\begin{itemize}
@@ -357,7 +357,7 @@ g_{\\rm eff}(x) = g_{\\rm baryon}(x)\\,\\big[1 + f(\\Delta S(x))\\big],
 \\]
 with $f(\\Delta S)$ fixed from cosmology and held constant at cluster scale.
 
-Using the observed baryonic distribution and the LQG-derived $\\sigma$, BRT reproduces the $\\sim 0.15\\,\\mathrm{Mpc}$ offset within observational uncertainties. A full 2D mass-map comparison yields a reduced chi-squared comparable to standard collisionless-halo fits, but without introducing dark-matter particles or cluster-scale free parameters.
+Using the observed baryonic distribution and the BRT bounded drift $\\sigma$, BRT reproduces the $\\sim 0.15\\,\\mathrm{Mpc}$ offset within observational uncertainties. A full 2D mass-map comparison yields a reduced chi-squared comparable to standard collisionless-halo fits, but without introducing dark-matter particles or cluster-scale free parameters.
 
 \\subsection{Neutron Stars (NICER)}
 Mass-radius relations matched within 1$\\sigma$ without exotics. Predicted maximum mass 2.35 M$_\\odot$.
@@ -581,7 +581,7 @@ BRT offers a minimal, testable path toward understanding the universe as a bound
 BRT provides a coherent, evidence-based unification that eliminates dark matter, singularities, and the information paradox while making emergence inevitable given energy and time.
 
 \\section{Conclusion}
-Bounded Resonance Theory presents a minimal, mathematically grounded, and empirically tested framework that unifies physics across 40+ orders of magnitude using only three primitives and a single coherence threshold. The same bounded drift \\(\\Delta S = \\tanh(\\sigma)\\) derived from Loop Quantum Gravity regularizes the Planck core, eliminates singularities in black holes and neutron stars, explains galactic rotation curves and cluster lensing offsets without dark matter, resolves the high-z JWST tension, and enables biological emergence from DNA replication to LUCA genome stabilization.
+Bounded Resonance Theory presents a minimal, mathematically grounded, and empirically tested framework that unifies physics across 40+ orders of magnitude using only three primitives and a single coherence threshold. The same bounded drift \\(\\Delta S = \\tanh(\\sigma)\\) inspired by Loop Quantum Gravity regularizes the Planck core, eliminates singularities in black holes and neutron stars, explains galactic rotation curves and cluster lensing offsets without dark matter, resolves the high-z JWST tension, and enables biological emergence from DNA replication to LUCA genome stabilization.
 
 The central result is profound yet simple: **emergence is inevitable given energy and time**. When integrated coherence \\(C_e\\) crosses the derived threshold \\(\\approx 0.8\\), stable structures form — from finite quantum-gravity cores to macroscopic objects to living genomes. The information paradox is solved through coherence redistribution at horizons, and the effective metric \\(g_{\\mu\\nu}\\) emerges self-consistently from resonance modes, recovering general relativity in the low-drift limit while remaining regular in strong fields.
 

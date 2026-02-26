@@ -55,7 +55,7 @@ export default function DerivationsTab() {
         </CardHeader>
         <CardContent>
           <p className="text-sm text-slate-300 leading-relaxed">
-            All key equations of Bounded Resonance Theory, derived from Loop Quantum Gravity
+            All key equations of Bounded Resonance Theory, inspired by Loop Quantum Gravity
             foundations. Each section shows the equation, its physical meaning, and variable definitions.
           </p>
         </CardContent>

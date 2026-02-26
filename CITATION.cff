@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it using the metadata below."
 title: "Bounded Resonance Theory (BRT)"
-abstract: "A minimal wave-based framework for physics, cosmology, and emergence, built on resonance (R), cadence (C), and a bounded drift variable ΔS derived from Loop Quantum Gravity holonomy corrections. Includes reproducible simulations, empirical tests, and an interactive research environment."
+abstract: "A minimal wave-based framework for physics, cosmology, and emergence, built on resonance (R), cadence (C), and a bounded drift variable ΔS inspired by Loop Quantum Gravity holonomy corrections. Includes reproducible simulations, empirical tests, and an interactive research environment."
 authors:
   - family-names: "Art"
     given-names: "Stu"

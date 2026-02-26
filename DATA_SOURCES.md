@@ -83,7 +83,7 @@ This document lists all real-world datasets, APIs, and peer-reviewed references 
 - Gas distributions
 - Offset distances
 
-**Notes:** Offsets are reproduced using LQG-derived σ without dark matter.
+**Notes:** Offsets are reproduced using BRT bounded drift σ (phenomenological) without dark matter.
 
 ---
 

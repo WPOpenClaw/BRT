@@ -45,7 +45,7 @@ const keyEquations = [
   },
   {
     label: 'Cosmological Drift',
-    tex: '\\Delta S(z) = \\frac{\\alpha\\, z}{1 + \\beta\\, z}, \\quad \\alpha \\approx 1,\\; \\beta \\approx 1',
+    tex: '\\Delta S(z) = \\frac{\\alpha\\, z}{1 + \\beta\\, z}, \\quad \\alpha = 0.03,\\; \\beta = 0.5',
   },
   {
     label: 'LQG Effective Friedmann Equation',
