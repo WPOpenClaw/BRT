@@ -112,7 +112,7 @@ export const dataSources: Record<string, DataSource> = {
     id: 'brt_paper',
     name: 'Bounded Resonance Theory Paper',
     shortName: 'BRT Paper',
-    citation: 'Stuart, A. (2026). Bounded Resonance Theory: A Minimal Wave-Based Framework.',
+    citation: 'Art, S. (2026). Bounded Resonance Theory: A Minimal Wave-Based Framework.',
     url: '',
     description: 'The BRT paper defining the three primitives (R, C, \u0394S) and deriving predictions across all domains.',
     dataType: 'theoretical',
