@@ -57,7 +57,7 @@ This bound eliminates singularities and ensures finite behaviour in strong-field
 | Equation | Formula |
 |----------|---------|
 | Bounded Drift | ΔS = tanh(σ), \|ΔS\| < 1 |
-| Cosmological Drift | ΔS(z) = αz / (1 + βz), α ≈ 1, β ≈ 1 |
+| Cosmological Drift | ΔS(z) = αz / (1 + βz), α = 0.03, β = 0.5 |
 | Integrated Coherence | Cₑ = ∫ R · C · exp(-2ΔS) dT |
 | Hybrid Emergence | Φ_hybrid = Φ · Cₑ / (1 + ΔS) |
 | Time Compression | T^c = 1 / (1 - ΔS) |
@@ -100,34 +100,40 @@ BRT/
 │
 ├── bounded_resonance_theory.tex        # Full LaTeX manuscript
 ├── bounded_resonance_theory.pdf        # Compiled PDF
-├── Bounded Resonance Theory (BRT).tex  # LaTeX source (original name)
 │
 ├── src/
 │   ├── main.tsx                        # React DOM entry point
 │   ├── index.css                       # Tailwind v4 theme (dark scientific)
-│   ├── App.tsx                         # Main app with 14-tab layout
+│   ├── App.tsx                         # Main app with 20-tab layout
 │   │
 │   ├── components/
-│   │   ├── tabs/                       # All tab components
+│   │   ├── tabs/                       # All 20 tab components
 │   │   │   ├── HomeTab.tsx             # Overview and key concepts
 │   │   │   ├── CosmologyTab.tsx        # ΔS(z), luminosity distance
+│   │   │   ├── JWSTTab.tsx             # High-z JWST mass corrections
 │   │   │   ├── GalaxiesTab.tsx         # SPARC rotation curves, RAR
 │   │   │   ├── ClustersTab.tsx         # Bullet, El Gordo mergers
 │   │   │   ├── CompactObjectsTab.tsx   # NICER neutron star M-R
 │   │   │   ├── QuantumNistTab.tsx      # Atomic spectra, NIST drift
 │   │   │   ├── BiologyTab.tsx          # DNA fidelity, LUCA emergence
+│   │   │   ├── QGPTab.tsx              # Quark-gluon plasma (ALICE/CMS)
+│   │   │   ├── BaryogenesisTab.tsx     # Baryon asymmetry model
+│   │   │   ├── ReplicatorChainTab.tsx  # Cosmic evolution pipeline
 │   │   │   ├── CollapseTab.tsx         # Singularity prevention, T^c
 │   │   │   ├── BlackHoleVisualizerTab.tsx  # 3D Three.js visualizer
 │   │   │   ├── BioEmergenceSandboxTab.tsx  # LUCA/Cambrian simulator
 │   │   │   ├── QuantumSimulatorTab.tsx # Decoherence simulator
+│   │   │   ├── CambrianSimulationTab.tsx # Cambrian lattice simulation
 │   │   │   ├── DerivationsTab.tsx      # All KaTeX equations
 │   │   │   ├── StatsExportsTab.tsx     # Regression, CSV/JSON export
-│   │   │   └── PaperTab.tsx            # Full paper with LaTeX viewer
+│   │   │   ├── PaperTab.tsx            # Full paper with LaTeX viewer
+│   │   │   └── ReferencesTab.tsx       # Data sources and references
 │   │   │
 │   │   └── ui/                         # Reusable UI components (shadcn/ui)
 │   │       ├── button.tsx, card.tsx, tabs.tsx, slider.tsx, table.tsx
-│   │       ├── badge.tsx, param-slider.tsx, guided-demo.tsx
-│   │       └── chart-type-badge.tsx, data-source-badge.tsx
+│   │       ├── param-slider.tsx, guided-demo.tsx
+│   │       ├── chart-type-badge.tsx, data-source-badge.tsx
+│   │       └── derivation-badge.tsx    # Derived/phenomenological/illustrative badges
 │   │
 │   ├── contexts/
 │   │   └── ParameterContext.tsx         # Global parameter state (α, β, etc.)
@@ -181,18 +187,18 @@ BRT/
 
 ---
 
-## Interactive Tabs (14)
+## Interactive Tabs (20)
 
-The app is organized into **6 groups** with **14 tabs**:
+The app is organized into **6 groups** with **20 tabs**:
 
 | Group | Tabs |
 |-------|------|
 | **Overview** | Home |
-| **Cosmology** | Cosmology |
+| **Cosmology** | Cosmology, JWST |
 | **Gravity** | Galaxies, Clusters, Compact Objects |
-| **Quantum & Emergence** | Quantum & NIST, Biology |
-| **Simulations** | Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim |
-| **Analysis** | Derivations & Math, Stats & Exports, Paper |
+| **Quantum & Emergence** | Quantum & NIST, Biology, QGP, Baryogenesis, Replicator Chain |
+| **Simulations** | Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim, Cambrian Sim |
+| **Analysis** | Derivations & Math, Stats & Exports, Paper, References |
 
 Every tab includes interactive sliders, Load Example buttons, and real-time calculation updates tied to the BRT parameter context.
 

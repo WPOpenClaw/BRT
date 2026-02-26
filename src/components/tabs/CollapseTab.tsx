@@ -39,12 +39,19 @@ export default function CollapseTab() {
   }, [maxDensity, boundingFactor]);
 
   // BH radial profile data: ΔS(r), T^c(r)
+  // Uses tanh(σ) where σ is derived from gravitational redshift.
+  // NOTE: This is a phenomenological application of the ΔS = tanh(σ) identity
+  // to gravitational fields. The σ(r) generator here is σ = α'·z_grav, which
+  // is analogous to (but not derived from) the cosmological Padé ansatz.
   const bhRadialData = useMemo(() => {
     const points = [];
     for (let i = 1; i <= 60; i++) {
       const r_rs = 1.01 + (i / 60) * 19; // r/r_s from 1.01 to 20
       const z_grav = 1 / Math.sqrt(1 - 1 / r_rs) - 1;
-      const dS = (alpha * z_grav) / (1 + beta * z_grav);
+      // Use tanh(σ) directly: σ scales with gravitational redshift
+      // This ensures ΔS < 1 by construction (singularity prevention)
+      const sigma = alpha * z_grav / (1 + beta * z_grav);
+      const dS = Math.tanh(sigma * 10); // amplified σ for strong-field regime
       const Tc = 1 / (1 - Math.min(dS, 0.999));
       points.push({
         r_rs: parseFloat(r_rs.toFixed(2)),
@@ -167,8 +174,11 @@ export default function CollapseTab() {
           <div className="mt-3 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-sm text-slate-400">
               <strong className="text-slate-200">Gravitational redshift:</strong> z_grav(r) = 1/&radic;(1 &minus; r_s/r) &minus; 1 &nbsp;|&nbsp;
-              &Delta;S(r) = &alpha;&middot;z_grav / (1 + &beta;&middot;z_grav) &nbsp;|&nbsp;
+              &Delta;S(r) = tanh(&sigma;(r)) &nbsp;|&nbsp;
               T&#x1D9C;(r) = 1/(1 &minus; &Delta;S)
+            </p>
+            <p className="text-xs text-amber-400/80 mt-1">
+              Note: The &sigma;(r) generator for gravitational fields is phenomenological&mdash;it uses the cosmological &alpha;, &beta; sliders as a proxy but is not derived from LQG for this domain. The key result is that &Delta;S = tanh(&sigma;) &lt; 1 prevents the singularity.
             </p>
           </div>
         </CardContent>
@@ -200,7 +210,7 @@ export default function CollapseTab() {
           </div>
           <div className="mt-3 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-sm text-slate-400">
-              <strong className="text-pink-400">T&#x1D9C; = 1/(1 &minus; &Delta;S)</strong> &mdash; Time compression diverges as &Delta;S &rarr; 1, but since &Delta;S = tanh(&sigma;) is bounded below 1, T&#x1D9C; remains finite at all physical densities. Annotated points show typical values for different astrophysical regimes.
+              <strong className="text-pink-400">T&#x1D9C; = 1/(1 &minus; &Delta;S)</strong> &mdash; Time compression diverges as &Delta;S &rarr; 1, but since &Delta;S = tanh(&sigma;) is bounded below 1, T&#x1D9C; remains finite at all physical densities. Annotated points show illustrative &Delta;S values for different astrophysical regimes (these are not computed from a single derivation chain).
             </p>
           </div>
         </CardContent>

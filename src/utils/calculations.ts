@@ -20,10 +20,21 @@ export function calculateLambdaCDM_dL(z: number, H0: number, omegaM: number, ome
   return ((1 + z) * c / H0) * integral / 1000;
 }
 
-// BRT Luminosity Distance via LQG holonomy-corrected Friedmann equation.
-// LQG: H² = (8πG/3)ρ(1 - ρ/ρ_c), with 1 - ρ/ρ_c = sech²σ = 1 - ΔS².
-// So H_BRT(z) = H₀·E(z)·√(1 - ΔS(z)²), giving:
-// d_L^BRT(z) = (1+z)·(c/H₀)·∫₀ᶻ dz' / [E(z')·√(1 - ΔS(z')²)]
+/**
+ * BRT Luminosity Distance via LQG holonomy-corrected Friedmann equation.
+ *
+ * From LQG: H² = (8πG/3)ρ(1 - ρ/ρ_c), where 1 - ρ/ρ_c = sech²σ = 1 - ΔS².
+ * This gives: H_BRT(z) = H₀·E(z)·√(1 - ΔS(z)²)
+ * And: d_L^BRT(z) = (1+z)·(c/H₀)·∫₀ᶻ dz' / [E(z')·√(1 - ΔS(z')²)]
+ *
+ * AMPLITUDE DISCLAIMER: The integral STRUCTURE is derived from LQG. However, the
+ * Padé ΔS(z) amplitude (α=0.03, β=0.5) is phenomenological. At cosmological densities
+ * (ρ ~ 10^-26 kg/m³), actual LQG gives ΔS = √(ρ/ρ_c) ~ 10^-61 — unmeasurably small.
+ * The Padé ansatz assumes accumulated drift over cosmic time, which is not yet derived
+ * from first principles. The amplitude is constrained by SNe Ia + H(z) data, not by LQG.
+ *
+ * @returns luminosity distance in Gpc
+ */
 export function calculateBRT_dL(
   z: number, alpha: number, beta: number,
   H0: number, omegaM: number, omegaL: number

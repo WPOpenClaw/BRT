@@ -42,7 +42,7 @@ All BRT formulas are implemented in `src/utils/calculations.ts`:
 |----------|---------|-----------------|
 | `calculateDeltaS(z, α, β)` | ΔS(z) = αz / (1 + βz) | Section 2.3 |
 | `calculateLambdaCDM_dL(z, H₀, Ωm, ΩΛ)` | Numerical integration of ΛCDM | Standard cosmology |
-| `calculateBRT_dL(dL_LCDM, ΔS)` | d_L^BRT = d_L^ΛCDM / (1 - ΔS) | Section 3.6 |
+| `calculateBRT_dL(z, α, β, H₀, Ωm, ΩΛ)` | d_L^BRT = (1+z)(c/H₀)∫dz'/[E(z')√(1−ΔS²)] | Section 3.7 (LQG integral) |
 | `calculatePhiHybrid(Φ, Cₑ, ΔS)` | Φ_hybrid = Φ · Cₑ / (1 + ΔS) | Section 2.1 |
 | `calculateCeAccumulation(ΔS[])` | Cₑ = Σ exp(-2ΔS) | Section 2.1 |
 | `calculateCoherenceSectorMass(ΔS)` | m_κ²(ΔS) = 1 + 1.25·ΔS/(1-ΔS) | Section 2.4 |
@@ -50,10 +50,13 @@ All BRT formulas are implemented in `src/utils/calculations.ts`:
 | `calculateTrust(ΔS)` | Trust = exp(-ΔS) | Section 2.1 |
 | `calculateLQGAreaOperator(j, γ)` | A = 8πγℓ_P²√(j(j+1)) | Section 2.5 |
 | `calculateCollectiveResonance(spins)` | R ∝ √(Σ j_i(j_i+1)) | Section 2.5 |
-| `calculateWilsonLoopCadence(phases)` | C = |⟨∏ h_e⟩| | Section 2.5 |
-| `calculateCurvatureReplacement(μ, K)` | F -> sin(μK)/μ | Appendix |
+| `calculateWilsonLoopCadence(phases)` | C = \|⟨∏ h_e⟩\| | Section 2.5 |
+| `calculateCurvatureReplacement(μ, K)` | F → sin(μK)/μ | Appendix |
+| `calculateDeltaS_LQG(ρ, ρ_c)` | ΔS = √(ρ/ρ_c) | Section 2.2 (actual LQG) |
+| `calculateGalaxyRotation(v_bar, k, ΔS)` | V_BRT = v_bar × (1 + k·exp(−ΔS)) | Section 3.4 (k free) |
+| `calculateNSRadius(r_std, P, ΔS)` | R_BRT = r_std × (1 + P/(1+ΔS·10³)) | Section 3.5 (P free) |
 
-Default parameters: α = 1, β = 1, H₀ = 67.4, Ωm = 0.315, ΩΛ = 0.685.
+Default parameters: α = 0.03, β = 0.5, H₀ = 67.4 km/s/Mpc, Ωm = 0.315, ΩΛ = 0.685.
 
 ---
 
@@ -61,7 +64,7 @@ Default parameters: α = 1, β = 1, H₀ = 67.4, Ωm = 0.315, ΩΛ = 0.685.
 
 All interactive parameters are managed through `src/contexts/ParameterContext.tsx`:
 
-- Global state shared across all 14 tabs
+- Global state shared across all 20 tabs
 - Each tab reads from the context and can set parameters via sliders
 - `loadExample(domain)` presets load tuned parameter sets per domain
 - Parameter ranges are validated at the slider level (min/max/step)
@@ -75,51 +78,50 @@ All datasets are hardcoded in `src/data/datasets.ts` and follow strict schemas.
 ### 4.1 Cosmology Data
 
 ```typescript
-{ z, deltaS_paper, deltaS_computed, dL_BRT_paper, dL_BRT_computed,
-  dL_LCDM_paper, dL_LCDM_computed, Phi_hybrid_paper, Phi_hybrid_computed }
+{ z, deltaS, dL_BRT, dL_LCDM, Phi_hybrid, pct_enhancement, mass_correction }
 ```
 
-**Source:** Paper Table 1, computed with α=1, β=1
+**Source:** Computed from LQG integral with α=0.03, β=0.5, H₀=67.4, Ωm=0.315, ΩΛ=0.685
 
 ### 4.2 SPARC Galaxy Data
 
 ```typescript
-{ galaxy, distance_Mpc, v_flat_obs, v_flat_brt, deltaS, Ce }
+{ galaxy, m_bar, v_obs, v_newton }
 ```
 
-**Source:** Lelli et al. (2016) SPARC database
+**Source:** Lelli et al. (2016) SPARC database. Observational columns only --- V_BRT is computed live from sliders.
 
 ### 4.3 Cluster Data
 
 ```typescript
-{ cluster, gasOffset_kpc, galaxyOffset_kpc, deltaS_gas, deltaS_galaxy, Ce }
+{ cluster, gasOffset_kpc, galaxyOffset_kpc, lensingPeak }
 ```
 
-**Source:** Clowe et al. (2006), Menanteau et al., Zitrin et al.
+**Source:** Clowe et al. (2006), Menanteau et al., Zitrin et al. Observational columns only --- ΔS not derivable from BRT.
 
 ### 4.4 Compact Object Data
 
 ```typescript
-{ name, mass_obs_Msun, radius_obs_km, radius_std_km, deltaS_core }
+{ name, mass_solar, radius_obs_km, radius_std_km, eos }
 ```
 
-**Source:** NICER Riley et al. (2019), Miller et al. (2019)
+**Source:** NICER Riley et al. (2019), Miller et al. (2019). R_BRT computed live from pressure factor P.
 
 ### 4.5 Atomic Data
 
 ```typescript
-{ element, Z, nist, brt, deltaS }
+{ element, nist }
 ```
 
-**Source:** NIST Atomic Spectra Database
+**Source:** NIST Atomic Spectra Database. BRT values computed live: E_BRT = E_NIST × (1 − ΔS).
 
 ### 4.6 DNA / Biology Data
 
 ```typescript
-{ organism, basePairs, errorRate, Ce, category }
+{ gen, deltaS, Ce, status }
 ```
 
-**Source:** Moody et al. (2024) Nature Ecology & Evolution
+**Source:** Illustrative model. R, C, ΔS not formally defined for molecular biology.
 
 ---
 
