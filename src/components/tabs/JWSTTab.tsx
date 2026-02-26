@@ -106,7 +106,7 @@ export default function JWSTTab() {
               </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-xs text-slate-500 mt-2">M_true = M_inferred &times; (1 &minus; &Delta;S) &nbsp;|&nbsp; Higher z &rarr; larger correction</p>
+          <p className="text-xs text-slate-400 italic mt-2">M_true = M_inferred &times; (1 &minus; &Delta;S) &nbsp;|&nbsp; Higher z &rarr; larger correction</p>
         </CardContent>
       </Card>
 
@@ -164,7 +164,7 @@ export default function JWSTTab() {
               ))}
             </TableBody>
           </Table>
-          <p className="text-xs text-slate-500 mt-3">At z &gt; 12, BRT predicts ~5% lower stellar masses than &Lambda;CDM, testable with upcoming JWST spectroscopy.</p>
+          <p className="text-xs text-slate-400 italic mt-3">At z &gt; 12, BRT predicts ~5% lower stellar masses than &Lambda;CDM, testable with upcoming JWST spectroscopy.</p>
         </CardContent>
       </Card>
 

@@ -104,7 +104,7 @@ export default function GalaxiesTab() {
               </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-xs text-slate-500 mt-2">V_brt = V_bar &middot; (1 + k &middot; exp(-&Delta;S)) &mdash; k and &Delta;S are free parameters</p>
+          <p className="text-xs text-slate-400 italic mt-2">V_brt = V_bar &middot; (1 + k &middot; exp(-&Delta;S)) &mdash; k and &Delta;S are free parameters</p>
         </CardContent>
       </Card>
 

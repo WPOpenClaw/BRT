@@ -95,7 +95,7 @@ export default function StatsExportsTab() {
                 <span className="font-mono text-emerald-400 font-bold">{brtRegression.rSquared.toFixed(6)}</span>
               </div>
               <div className="pt-3 border-t border-slate-700">
-                <p className="text-xs text-slate-500 font-mono">
+                <p className="text-xs text-slate-400 italic font-mono">
                   d_L = {brtRegression.slope.toFixed(2)}z + ({brtRegression.intercept.toFixed(2)})
                 </p>
               </div>
@@ -122,7 +122,7 @@ export default function StatsExportsTab() {
                 <span className="font-mono text-emerald-400 font-bold">{lcdmRegression.rSquared.toFixed(6)}</span>
               </div>
               <div className="pt-3 border-t border-slate-700">
-                <p className="text-xs text-slate-500 font-mono">
+                <p className="text-xs text-slate-400 italic font-mono">
                   d_L = {lcdmRegression.slope.toFixed(4)}z + ({lcdmRegression.intercept.toFixed(4)})
                 </p>
               </div>

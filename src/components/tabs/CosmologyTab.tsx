@@ -120,7 +120,7 @@ export default function CosmologyTab() {
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 mt-4">&Delta;S(z) = &alpha; &middot; z / (1 + &beta; &middot; z) &nbsp;|&nbsp; d_L(BRT) = (1+z)&middot;(c/H&sub0;)&middot;&int; dz&prime;/[E(z&prime;)&middot;&radic;(1&minus;&Delta;S&sup2;)] &nbsp;|&nbsp; d_L in Gpc</p>
+          <p className="text-xs text-slate-400 italic mt-4">&Delta;S(z) = &alpha; &middot; z / (1 + &beta; &middot; z) &nbsp;|&nbsp; d_L(BRT) = (1+z)&middot;(c/H&sub0;)&middot;&int; dz&prime;/[E(z&prime;)&middot;&radic;(1&minus;&Delta;S&sup2;)] &nbsp;|&nbsp; d_L in Gpc</p>
         </CardContent>
       </Card>
 
@@ -156,7 +156,7 @@ export default function CosmologyTab() {
               ))}
             </TableBody>
           </Table>
-          <p className="text-xs text-slate-500 mt-3">Mass correction = (1 &minus; &Delta;S) &times; 100%. At z=12, inferred JWST galaxy masses are reduced by ~5.1%, resolving part of the "too massive, too early" tension.</p>
+          <p className="text-xs text-slate-400 italic mt-3">Mass correction = (1 &minus; &Delta;S) &times; 100%. At z=12, inferred JWST galaxy masses are reduced by ~5.1%, resolving part of the "too massive, too early" tension.</p>
         </CardContent>
       </Card>
     </div>
