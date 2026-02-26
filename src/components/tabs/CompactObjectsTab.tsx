@@ -72,7 +72,7 @@ export default function CompactObjectsTab() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-xs text-slate-500 mt-2">R_BRT = R_std &times; (1 + P / (1 + &Delta;S&times;10&sup3;)) &mdash; P is a free parameter</p>
+          <p className="text-xs text-slate-400 italic mt-2">R_BRT = R_std &times; (1 + P / (1 + &Delta;S&times;10&sup3;)) &mdash; P is a free parameter</p>
         </CardContent>
       </Card>
 

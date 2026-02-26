@@ -6,7 +6,7 @@ export const latexSource = `% ==================== arXiv Submission Notes ======
 % Authors: Stu Art
 % Primary Category: gr-qc
 % Secondary Categories: astro-ph.CO, hep-th
-% Comments: 16 pages, 8 TikZ figures, 3 tables, 6 worked examples.
+% Comments: 14 pages, 6 TikZ figures, 3 tables, 6 worked examples.
 %   Introduces Bounded Resonance Theory (BRT), a minimal wave-based
 %   framework inspired by LQG holonomy corrections. The single bounded
 %   drift variable Delta S = tanh(sigma) < 1 prevents singularities and
@@ -53,9 +53,9 @@ Bounded Resonance Theory (BRT) proposes a framework built on two primitives---re
 
 This bound, inherited from Loop Quantum Gravity holonomy corrections, regularizes strong-field regimes and prevents singularities. BRT has one rigorously derived computation chain: the cosmological luminosity distance integral $d_L^{\\text{BRT}}$ via the holonomy-corrected Friedmann equation, and singularity prevention via $\\Delta S < 1$.
 
-Beyond cosmology, BRT offers phenomenological models for galaxy rotation (free coupling parameter $k$), neutron star radii (free pressure factor $P$), and cluster dynamics (phenomenological disruption parameters). Applications to QGP, baryogenesis, and biological emergence are illustrative analogies, not derived predictions. Each domain uses a contextual realization of $\\Delta S$ that is not connected to the cosmological Pad\\'{e} ansatz by derivation.
+Beyond cosmology, BRT offers phenomenological models for galaxy rotation (free coupling parameter $k$), neutron star radii (free pressure factor $P$), and cluster dynamics (phenomenological disruption parameters). Each domain uses a contextual realization of $\\Delta S$ that is not connected to the cosmological Pad\\'{e} ansatz by derivation.
 
-This paper honestly distinguishes derived results from phenomenological fits and illustrative models, and identifies the open derivations needed to connect these domains.
+This paper presents the derived and phenomenological sectors of BRT, honestly distinguishing between them, and identifies the open derivations needed to connect these domains. Illustrative applications (QGP, baryogenesis, biology) are available in the interactive companion app but are not treated here.
 \\end{abstract}
 
 \\tableofcontents
@@ -541,116 +541,6 @@ With $\\alpha = 0.03$, $\\beta = 0.5$ and Planck~2018 parameters ($H_0 = 67.4$, 
 
 The effective metric $g_{\\mu\\nu} = (1 - \\Delta S)\\,\\eta_{\\mu\\nu}$ implies that inferred masses from high-$z$ photometry are corrected by $M_{\\text{true}} = M_{\\text{inferred}} \\times (1 - \\Delta S)$. At $z > 12$, BRT predicts $\\sim$5\\% lower stellar masses than $\\Lambda$CDM, testable with upcoming JWST spectroscopy. This goes in the right direction to resolve the \`\`impossibly massive, too-early galaxy'' problem reported by Labb\\'e et al.~(2023) and Boylan-Kolchin (2023).
 
-\\subsection{Quark-Gluon Plasma (ALICE/CMS)}
-Elliptic flow and $\\eta/s \\approx 0.11$ reproduced from high $C$ under low $\\Delta S$.
-
-\\subsection{Baryogenesis}
-Observed $\\eta \\approx 6.1 \\times 10^{-10}$ reproduced from small CP violation amplified by coherence thresholds.
-
-\\subsection{Biological Emergence (DNA + LUCA)}
-DNA fidelity and LUCA genome stabilization occur at the same $C_e \\approx 0.8$ threshold.
-
-%% --- Figure 7: Biological Emergence C_e ---
-\\begin{figure}[h]
-\\centering
-\\begin{tikzpicture}
-\\begin{axis}[
-    xlabel={Generation},
-    ylabel={$C_e$},
-    xmin=0, xmax=5500,
-    ymin=0, ymax=1.6,
-    axis y line*=left,
-    grid=major,
-    legend style={at={(0.02,0.98)}, anchor=north west},
-    width=12cm,
-    height=8cm,
-    ylabel style={color=blue}
-]
-% C_e line (blue)
-\\addplot[blue, thick, mark=square*, mark size=2pt] coordinates {
-    (0,0) (1200,0.45) (2850,0.81) (4000,1.12) (5000,1.38)
-};
-\\addlegendentry{$C_e$ (coherence)}
-
-% Horizontal dashed line at C_e = 0.8
-\\addplot[black, dashed, thick] coordinates {(0,0.8) (5500,0.8)};
-\\node[anchor=south west, font=\\small] at (axis cs:3500,0.82) {ResTh $= 0.8$};
-\\end{axis}
-\\begin{axis}[
-    xmin=0, xmax=5500,
-    ymin=0, ymax=0.03,
-    axis y line*=right,
-    axis x line=none,
-    ylabel={$\\Delta S$},
-    ylabel style={color=red},
-    legend style={at={(0.98,0.55)}, anchor=east},
-    width=12cm,
-    height=8cm
-]
-% DeltaS line (red, secondary axis)
-\\addplot[red, thick, mark=triangle*, mark size=2pt] coordinates {
-    (0,0) (1200,0.006) (2850,0.0142) (4000,0.020) (5000,0.025)
-};
-\\addlegendentry{$\\Delta S$}
-\\end{axis}
-\\end{tikzpicture}
-\\caption{DNA evolution showing coherence threshold crossing at generation $\\sim$2850.}
-\\label{fig:biological_emergence}
-\\end{figure}
-
-\\subsection{Replicator Chain (Energy \\texorpdfstring{$\\to$}{to} Matter)}
-Full pipeline from energy input to stable macroscopic matter via coherence thresholds.
-
-%% --- Figure 8: Coherence Accumulation Pipeline ---
-\\begin{figure}[h]
-\\centering
-\\begin{tikzpicture}
-\\begin{axis}[
-    xlabel={Stage},
-    ylabel={$C_e$},
-    xmin=0.5, xmax=9.5,
-    ymin=0, ymax=1.1,
-    axis y line*=left,
-    grid=major,
-    legend style={at={(0.02,0.98)}, anchor=north west},
-    width=12cm,
-    height=8cm,
-    ylabel style={color=blue},
-    xtick={1,2,3,4,5,6,7,8,9}
-]
-% C_e area fill (blue)
-\\addplot[blue, thick, fill=blue!15, mark=square*, mark size=2pt] coordinates {
-    (1,0.05) (2,0.20) (3,0.45) (4,0.65) (5,0.78) (6,0.85) (7,0.92) (8,0.96) (9,0.99)
-} \\closedcycle;
-\\addlegendentry{$C_e$ (coherence)}
-
-% Horizontal dashed at C_e=0.8
-\\addplot[black, dashed, thick] coordinates {(0.5,0.8) (9.5,0.8)};
-\\node[anchor=south west, font=\\small] at (axis cs:6.5,0.82) {Emergence threshold};
-\\end{axis}
-\\begin{axis}[
-    xmin=0.5, xmax=9.5,
-    ymin=0, ymax=1.1,
-    axis y line*=right,
-    axis x line=none,
-    ylabel={$\\Delta S$},
-    ylabel style={color=red},
-    legend style={at={(0.98,0.98)}, anchor=north east},
-    width=12cm,
-    height=8cm,
-    xtick={1,2,3,4,5,6,7,8,9}
-]
-% DeltaS line (red)
-\\addplot[red, thick, mark=triangle*, mark size=2pt] coordinates {
-    (1,0.995) (2,0.90) (3,0.75) (4,0.55) (5,0.35) (6,0.15) (7,0.05) (8,0.02) (9,0.01)
-};
-\\addlegendentry{$\\Delta S$}
-\\end{axis}
-\\end{tikzpicture}
-\\caption{Coherence accumulation across cosmic pipeline. $\\Delta S$ decreases as $C_e$ builds toward emergence.}
-\\label{fig:coherence_pipeline}
-\\end{figure}
-
 \\subsection{Planck-Scale Regularization}
 Finite core at Planck density, $T^c$ finite, no singularity.
 
@@ -658,7 +548,7 @@ Finite core at Planck density, $T^c$ finite, no singularity.
 
 MOND successfully explains galactic rotation curves with one parameter ($a_0$), but struggles at cluster scales without additional components. BRT matches or exceeds MOND performance on SPARC while also succeeding on cluster mergers, high-z cosmology, and strong-field regimes using only three primitives.
 
-BRT is more ambitious: it unifies galactic dynamics with cluster lensing, strong-field gravity, and biological emergence under one mechanism.
+BRT is more ambitious: it unifies galactic dynamics with cluster lensing, and strong-field gravity under one mechanism.
 
 \\section{Related Work}
 BRT is related to but distinct from several approaches. MOND and emergent gravity models successfully describe galactic dynamics but struggle at cluster scales without additional components. LQG provides singularity resolution at the Planck scale; BRT incorporates its holonomy correction into a broader coherence framework. Holography and decoherence frameworks emphasize information preservation and emergence; BRT unifies these with a single bounded-drift mechanism across all scales.
@@ -696,9 +586,9 @@ Atomic (QM recovery) & $\\Delta S \\to 0$ recovers QM & Derived (trivial) \\\\
 Galaxy rotation & $V_{\\text{BRT}} = V_{\\text{bar}}(1+k \\cdot e^{-\\Delta S})$ & Phenomenological ($k$ free) \\\\
 Neutron stars & $R_{\\text{BRT}} = R_{\\text{std}}(1+P/(1+\\Delta S \\cdot 10^3))$ & Phenomenological ($P$ free) \\\\
 Cluster dynamics & Gas/galaxy disruption model & Phenomenological \\\\
-QGP elliptic flow & No first-principles formula & Illustrative \\\\
-Baryogenesis & Phenomenological ODE & Illustrative \\\\
-Biology / emergence & $R$, $C$, $\\Delta S$ undefined for biology & Illustrative (metaphorical) \\\\
+QGP elliptic flow & No first-principles formula & Illustrative (interactive app only) \\\\
+Baryogenesis & Phenomenological ODE & Illustrative (interactive app only) \\\\
+Biology / emergence & $R$, $C$, $\\Delta S$ undefined for biology & Illustrative (interactive app only) \\\\
 \\hline
 \\end{tabular}
 \\caption{Derivation status of BRT across physical domains. \`\`Derived'' means computed from BRT/LQG equations with no free parameters beyond cosmological ones. \`\`Phenomenological'' means the formula contains free parameters not derived from BRT. \`\`Illustrative'' means no BRT formula exists for the domain.}
@@ -741,7 +631,7 @@ Bounded Resonance Theory presents a framework built on three primitives---resona
 
 \\textbf{What BRT fits:} Galaxy rotation curves use a free coupling parameter \\(k\\). Neutron star radii use a free pressure factor \\(P\\). Cluster dynamics use phenomenological disruption parameters. These are motivated by the BRT framework but contain undetermined constants.
 
-\\textbf{What remains illustrative:} QGP elliptic flow, baryogenesis, and biological emergence are qualitative analogies---BRT does not derive \\(v_2\\), \\(\\eta/s\\), baryon asymmetry, or biological thresholds from first principles.
+Illustrative applications to QGP, baryogenesis, and biological emergence are explored in the interactive companion app but are not treated in this paper, as BRT does not derive \\(v_2\\), \\(\\eta/s\\), baryon asymmetry, or biological thresholds from first principles.
 
 The framework makes concrete, falsifiable predictions (GW echoes from coherent BH cores, CMB low-\\(\\ell\\) suppression, non-thermal Hawking spectra) that are testable with existing or near-future facilities. However, connecting the cosmological \\(\\Delta S(z)\\) to other domains via a single derivation chain remains the central open problem.
 

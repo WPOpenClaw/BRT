@@ -99,8 +99,32 @@ const tabGroups = [
   },
 ];
 
+// Find which group a tab belongs to
+function findGroupIndex(tabValue: string): number {
+  return tabGroups.findIndex(g => g.tabs.some(t => t.value === tabValue));
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
+  const [activeGroup, setActiveGroup] = useState(0);
+
+  // When a tab is selected, update the group too
+  const handleTabChange = (tabValue: string) => {
+    setActiveTab(tabValue);
+    setActiveGroup(findGroupIndex(tabValue));
+  };
+
+  // When a group is clicked, switch to its first tab (or stay if already in group)
+  const handleGroupClick = (groupIndex: number) => {
+    setActiveGroup(groupIndex);
+    const group = tabGroups[groupIndex];
+    const currentInGroup = group.tabs.some(t => t.value === activeTab);
+    if (!currentInGroup) {
+      setActiveTab(group.tabs[0].value);
+    }
+  };
+
+  const currentGroup = tabGroups[activeGroup];
 
   return (
     <ParameterProvider>
@@ -122,31 +146,45 @@ export default function App() {
           </div>
         </header>
 
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col min-w-0">
-          {/* Tab Navigation with groups */}
-          <div className="bg-slate-900/50 border-b border-slate-800 px-4 sticky top-[73px] z-10">
-            <div className="overflow-x-auto">
-              <TabsList className="bg-transparent gap-0 p-0 h-auto">
+        <Tabs value={activeTab} onValueChange={handleTabChange} className="flex-1 flex flex-col min-w-0">
+          {/* Two-level navigation */}
+          <div className="sticky top-[73px] z-10">
+            {/* Level 1: Group buttons */}
+            <div className="bg-slate-900 border-b border-slate-800 px-4">
+              <div className="flex gap-1 py-1.5">
                 {tabGroups.map((group, gi) => (
-                  <span key={group.label} className="inline-flex items-center">
-                    {gi > 0 && (
-                      <span className="mx-1 w-px h-5 bg-slate-700/50 inline-block" />
-                    )}
-                    {group.tabs.map((tab) => {
-                      const Icon = tab.icon;
-                      return (
-                        <TabsTrigger
-                          key={tab.value}
-                          value={tab.value}
-                          className="rounded-none border-b-2 border-transparent data-[state=active]:border-indigo-500 data-[state=active]:bg-transparent data-[state=active]:text-indigo-400 data-[state=active]:shadow-none px-4 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors"
-                        >
-                          <Icon size={16} className="mr-1.5" />
-                          {tab.label}
-                        </TabsTrigger>
-                      );
-                    })}
-                  </span>
+                  <button
+                    key={group.label}
+                    onClick={() => handleGroupClick(gi)}
+                    className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+                      gi === activeGroup
+                        ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30'
+                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                    }`}
+                  >
+                    {group.label}
+                    <span className="ml-1.5 text-xs opacity-60">{group.tabs.length}</span>
+                  </button>
                 ))}
+              </div>
+            </div>
+
+            {/* Level 2: Sub-tabs within selected group */}
+            <div className="bg-slate-900/50 border-b border-slate-800 px-4">
+              <TabsList className="bg-transparent gap-0 p-0 h-auto">
+                {currentGroup.tabs.map((tab) => {
+                  const Icon = tab.icon;
+                  return (
+                    <TabsTrigger
+                      key={tab.value}
+                      value={tab.value}
+                      className="rounded-none border-b-2 border-transparent data-[state=active]:border-indigo-500 data-[state=active]:bg-transparent data-[state=active]:text-indigo-400 data-[state=active]:shadow-none px-4 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors"
+                    >
+                      <Icon size={16} className="mr-1.5" />
+                      {tab.label}
+                    </TabsTrigger>
+                  );
+                })}
               </TabsList>
             </div>
           </div>
