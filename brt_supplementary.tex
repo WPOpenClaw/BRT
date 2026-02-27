@@ -1,10 +1,12 @@
-% ==================== Supplementary Material ====================
-% Title: Supplementary Material: Bounded Resonance Theory —
-%        Extended Framework and Additional Domains
-% Authors: Stu Art
-% Note: This file preserves content from the full BRT manuscript
-%       for future companion papers.
-% ============================================================
+% ==================== BRT Supplementary Material ====================
+% This file preserves all content trimmed from the main CQG submission.
+% These sections will form the basis of future companion papers on:
+%   - BRT as a cross-domain framework (atomic, nuclear, emergence)
+%   - Neutron star M-R predictions with BRT corrections
+%   - Cluster merger morphology and hydrodynamic simulations
+%
+% See companion app at github.com/WPOpenClaw/BRT for interactive explorations.
+% ====================================================================
 
 \documentclass[12pt,a4paper]{article}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -21,13 +23,12 @@
 \usetikzlibrary{arrows.meta,positioning,calc,decorations.markings,pgfplots.fillbetween,patterns}
 \geometry{margin=1in}
 \DeclareMathOperator{\sech}{sech}
-\usepackage{authblk}
 
-\title{\textbf{Supplementary Material: Bounded Resonance Theory}\\
-\large Extended Framework and Additional Domains}
+\title{\textbf{Bounded Resonance Theory: Supplementary Material}\\
+\large Cross-Domain Extensions and Detailed Derivations}
 
-\author[1]{Stu Art}
-\affil[1]{Independent Researcher \\ \texttt{revdrstu@outlook.com}}
+\author{Stu Art\\
+Independent Researcher \\ \texttt{revdrstu@outlook.com}}
 
 \date{February 27, 2026}
 
@@ -36,15 +37,15 @@
 \maketitle
 
 \begin{abstract}
-This document preserves content from the full BRT manuscript for future companion papers. The main paper focuses on the cosmological sector; the extended framework (primitives, multi-domain realizations, atomic and nuclear physics, and additional astrophysical applications) is collected here for reference and future development. See the companion app at \url{https://github.com/WPOpenClaw/BRT} for interactive explorations.
+This document collects supplementary material for Bounded Resonance Theory (BRT) that is not included in the main cosmology paper. These sections develop the broader BRT framework---including primitives ($R$, $C$), coherence thresholds, atomic and nuclear realizations, neutron star predictions, and cluster merger morphology---and will form the basis of future companion papers. All content here is consistent with the main paper's derivation chain but extends beyond the cosmological sector.
 \end{abstract}
 
 \tableofcontents
 
-%% ============================================================
-%% S1: BRT Primitives Framework
-%% ============================================================
-\section{BRT Primitives Framework}
+% ============================================================
+\section{BRT Framework Primitives}
+\label{sec:supp_primitives}
+% ============================================================
 
 \subsection{Primitives}
 \begin{itemize}
@@ -64,17 +65,14 @@ Hybrid emergence measure:
 \Phi_\text{hybrid} = \Phi \cdot \frac{C_e}{1 + \Delta S}.
 \]
 
-%% ============================================================
-%% S2: Full Notation Table
-%% ============================================================
+% ============================================================
 \section{Full Notation Table}
-
-\paragraph{Notation summary.}
-Table~\ref{tab:notation} collects the principal symbols used throughout the full BRT framework.
+\label{sec:supp_notation}
+% ============================================================
 
 \begin{table}[h]
 \centering
-\caption{Principal symbols and notation (full framework).}
+\caption{Principal symbols and notation (full version).}
 \begin{tabular}{ll}
 \toprule
 Symbol & Meaning \\
@@ -99,15 +97,15 @@ $\text{ResTh} \approx 0.8$ & Resilience threshold for emergence \\
 $k$ & Galaxy velocity coupling parameter \\
 \bottomrule
 \end{tabular}
-\label{tab:notation}
+\label{tab:supp_notation}
 \end{table}
 
-%% ============================================================
-%% S3: Coherence-Sector Mass and C_e Threshold
-%% ============================================================
-\section{Coherence-Sector Mass and \texorpdfstring{$C_e$}{Ce} Threshold}
+% ============================================================
+\section{Coherence-Sector Mass and $C_e$ Threshold}
+\label{sec:supp_coherence}
+% ============================================================
 
-\subsection{Derivation of \texorpdfstring{$\Delta S_\text{typ} = 0.25$}{Delta S typ = 0.25} and \texorpdfstring{$C_e$}{Ce} Threshold}
+\subsection{Derivation of $\Delta S_\text{typ} = 0.25$ and $C_e$ Threshold}
 From the coherence sector Lagrangian:
 \[
 m_\kappa^2(\Delta S) = 1 + 1.25 \frac{\Delta S}{1 - \Delta S}.
@@ -116,7 +114,6 @@ At the empirically consistent transitional drift $\Delta S_\text{typ} = 0.25$, t
 
 $C_e$ is a coherence-capacity measure (dimensionless, unbounded above).
 
-%% --- Figure: Coherence-Sector Mass m_kappa^2 ---
 \begin{figure}[h]
 \centering
 \begin{tikzpicture}
@@ -158,13 +155,13 @@ $C_e$ is a coherence-capacity measure (dimensionless, unbounded above).
 \end{axis}
 \end{tikzpicture}
 \caption{Coherence-sector mass divergence vs bounded drift, with drift suppression factor $\exp(-\Delta S)$ (right axis).}
-\label{fig:coherence_sector_mass}
+\label{fig:supp_coherence_sector_mass}
 \end{figure}
 
-%% ============================================================
-%% S4: Multi-Domain Realizations of Delta S
-%% ============================================================
-\section{Contextual Realizations of \texorpdfstring{$\Delta S$}{Delta S}}
+% ============================================================
+\section{Contextual Realizations of $\Delta S$}
+\label{sec:supp_realizations}
+% ============================================================
 
 The bounded drift variable $\Delta S = \tanh \sigma$ is the same fundamental quantity in all domains, but its realization varies by scale:
 
@@ -176,8 +173,6 @@ The bounded drift variable $\Delta S = \tanh \sigma$ is the same fundamental qua
 \item \textbf{Emergence/IIT}: $\Delta S$ modulates $\Phi_{\rm hybrid}$ via $C_e$ suppression. Phenomenological mapping; microscopic derivation is future work.
 \item \textbf{Black Holes}: $\Delta S(r) \to 1^-$ is the limiting case for coherence redistribution surfaces. Derived from the interior ODE and coherence sector.
 \end{itemize}
-
-A summary of how $\Delta S$ is realized in each domain is given in Table~\ref{tab:deltaS_summary}.
 
 \begin{table}[h]
 \centering
@@ -195,42 +190,40 @@ Emergence & $\Delta S(t)$ & No & --- & Conceptual \\
 Black Holes & $\Delta S(r) \to 1^-$ & Partial & --- & Coherence redistribution \\
 \bottomrule
 \end{tabular}
-\label{tab:deltaS_summary}
+\label{tab:supp_deltaS_summary}
 \end{table}
 
 The cosmological sector is the only domain where $\Delta S(z)$ is fully derived from the fundamental $\tanh \sigma$ form. All other domains use phenomenological or limiting realizations.
 
-%% ============================================================
-%% S5: sigma Across Domains
-%% ============================================================
-\section{Definition of \texorpdfstring{$\sigma$}{sigma} Across Domains}
+% ============================================================
+\section{Definition of $\sigma$ Across Domains}
+\label{sec:supp_sigma_domains}
+% ============================================================
 
 The unbounded generator $\sigma$ represents the cumulative drift-driving influence in each physical domain. In cosmology, $\sigma(z)$ is derived from integrating the LQC-modified Friedmann equation, producing the Pad\'{e} form used for $\Delta S(z)$. In the nuclear domain, $\sigma(A,Z,N)$ encodes volume, asymmetry, and pairing contributions to resonance stability. In the atomic domain, $\sigma(Z)$ captures cumulative Coulomb-induced resonance drift: each added proton increases the radial potential curvature, producing a linear first-order contribution to $\sigma$. In particle physics and emergence, $\sigma$ serves as a placeholder for the underlying resonance--cadence generator, whose microscopic form remains to be derived. This structure ensures that $\Delta S = \tanh\sigma$ remains universal while allowing domain-specific realizations.
 
-%% ============================================================
-%% S6: Micro-dynamics of R and C from LQG
-%% ============================================================
+% ============================================================
 \section{Micro-dynamics of R and C from LQG}
+\label{sec:supp_microdynamics}
+% ============================================================
 
 R and C emerge from LQG spin-network excitations. R corresponds to the amplitude of area/volume eigenvalues of spin-network links and nodes, while C corresponds to the phase regularity encoded in holonomy operators along edges. At Planck scales, collective excitations of spin networks form resonant modes with bounded drift $\sigma$ from holonomy corrections. This provides the micro-dynamics grounding for all macroscopic emergence.
 
-%% ============================================================
-%% S7: Effective Metric Derivation
-%% ============================================================
-\section{Derivation of the Effective Metric \texorpdfstring{$g_{\mu\nu}$}{g mu nu}}
+% ============================================================
+\section{Derivation of the Effective Metric $g_{\mu\nu}$}
+\label{sec:supp_metric}
+% ============================================================
 
 The effective metric is the statistical average of resonant modes:
-
 \[
 g_{\mu\nu} = (1 - \Delta S) \eta_{\mu\nu} + h_{\mu\nu}(R, C),
 \]
+where $h_{\mu\nu}$ is the perturbation sourced by resonance modes (satisfying $\square h_{\mu\nu} \propto R \cdot C$). In the low-$\Delta S$ limit this recovers the Einstein equations. In strong fields the $(1 - \Delta S)$ factor keeps the metric regular.
 
-where \(h_{\mu\nu}\) is the perturbation sourced by resonance modes (satisfying \(\square h_{\mu\nu} \propto R \cdot C\)). In the low-$\Delta S$ limit this recovers the Einstein equations. In strong fields the $(1 - \Delta S)$ factor keeps the metric regular.
-
-%% ============================================================
-%% S8: Atomic Physics
-%% ============================================================
-\section{Atomic Physics}
+% ============================================================
+\section{Atomic Physics (NIST)}
+\label{sec:supp_atomic}
+% ============================================================
 
 At $\Delta S = 0$, BRT recovers standard quantum mechanics exactly: all atomic energy levels match NIST values to machine precision. This is the correct physical limit for atomic scales, where $\rho/\rho_c \approx 0$.
 
@@ -254,10 +247,10 @@ The fitted coefficients $(m, n)$ encode the leading dependence of $F(\Delta S(Z)
 
 \textbf{Worked Example ($Z = 118$, Oganesson):} $\Delta S \approx 0.95$, predicted IE $\approx 8.89$~eV (matches recent calculations $8.888 \pm 0.044$~eV).
 
-%% ============================================================
-%% S9: Nuclear Physics (AME 2020)
-%% ============================================================
+% ============================================================
 \section{Nuclear Physics (AME 2020)}
+\label{sec:supp_nuclear}
+% ============================================================
 
 In the nuclear domain, the drift variable encodes the cumulative effect of nucleon addition on shell stability:
 \[
@@ -275,69 +268,13 @@ with isospin term $\delta_{\text{iso}} = q(Z-N)^2/A$ and pairing $\delta_0/A^{0.
 
 \textbf{Worked Example ($Z = 118$):} $\Delta S \to 0.98$ (near saturation), $BE/A$ drops sharply, no stable isotope predicted (consistent with experimental half-lives $< 1$~ms). The bounding constraint $\Delta S < 1$ predicts no stable elements with $Z > 118$ or extended island of stability beyond $A \approx 300$.
 
-%% ============================================================
-%% S10: Planck-Scale Regularization
-%% ============================================================
-\section{Planck-Scale Regularization}
-
-Finite core at Planck density, $T^c$ finite, no singularity.
-
-%% ============================================================
-%% S11: Full Predictions Table
-%% ============================================================
-\section{Full Predictions Table}
-
-BRT makes the following immediately testable, eyebrow-raising predictions:
-
-\begin{table}[h]
-\centering
-\caption{Key Testable Predictions}
-\begin{tabular}{lcll}
-\toprule
-Prediction & Magnitude / Equation & Observational Strategy & Falsification Criteria \\
-\midrule
-No stable $Z > 118$ & $\Delta S \to 1^-$ for $Z > 118$ & Superheavy searches (LHC) & Detection of stable $Z > 118$ \\
-Persistent CMB low-$\ell$ suppression & $C_\ell^{\text{BRT}} = C_\ell^{\Lambda\text{CDM}} \exp(-\Delta S(\ell))$ & CMB-S4, Simons Observatory & No low-$\ell$ suppression \\
-Small GW ringdown echoes & Amplitude $\sim 10^{-3}$, delay $\sim 0.1$--1 ms & LISA / Einstein Telescope & No echoes in ringdowns \\
-Coherence thresholds for emergence & $C_e \ge 0.8$ & Cold-atom QPTs, origin-of-life experiments & Emergence below threshold \\
-Non-thermal Hawking spectrum & Small non-thermal component $\Delta T \approx 10^{-4} T_H$ & Future PBH or analogue black hole studies & Pure thermal spectrum \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-%% ============================================================
-%% S12: Model Status by Domain
-%% ============================================================
-\section{Model Status by Domain}
-
-\begin{table}[h]
-\centering
-\begin{tabular}{|l|l|l|}
-\hline
-\textbf{Domain} & \textbf{Formula} & \textbf{Status} \\
-\hline
-Cosmology $d_L$ & LQG integral + Pad\'{e} ($M_*$, $\gamma_{\text{cosmo}}$) & Derived (1 free: $M_*$) \\
-Singularity prevention & $\Delta S = \tanh(\sigma) < 1$ & Derived (LQG) \\
-Atomic (QM recovery) & $\Delta S \to 0$ recovers QM & Derived (trivial) \\
-Galaxy rotation & Bridging $\to$ $\Delta S_{\text{gal}}$; $V_{\text{BRT}} = V_{\text{bar}}(1+k e^{-\Delta S})$ & Semi-derived ($k$ free, $\Delta S$ bridged) \\
-Cluster dynamics & Bridging $\to$ $\Delta S_{\text{cluster}}$; coherence disruption & Semi-derived ($\gamma$ from galaxies) \\
-Neutron stars & $R_{\text{BRT}} = R_{\text{std}}(1+P/(1+\Delta S \cdot 10^3))$ & Phenomenological ($P$ free) \\
-QGP elliptic flow & No first-principles formula & Illustrative (interactive app only) \\
-Baryogenesis & Phenomenological ODE & Illustrative (interactive app only) \\
-Biology / emergence & $R$, $C$, $\Delta S$ undefined for biology & Illustrative (interactive app only) \\
-\hline
-\end{tabular}
-\caption{Derivation status of BRT across physical domains. ``Derived'' means computed from BRT/LQG equations with one or zero free parameters. ``Semi-derived'' means the drift is bridged from cosmological parameters with the universal exponent $\gamma$, but one coupling constant remains free. ``Phenomenological'' means the formula contains free parameters not connected to BRT. ``Illustrative'' means no BRT formula exists for the domain.}
-\end{table}
-
-%% ============================================================
-%% S13: Neutron Stars (NICER) — Extended
-%% ============================================================
-\section{Neutron Stars (NICER)}
+% ============================================================
+\section{Neutron Stars (NICER): Detailed Analysis}
+\label{sec:supp_nicer}
+% ============================================================
 
 Mass-radius relations matched within 1$\sigma$ without exotics. Predicted maximum mass 2.35 M$_\odot$.
 
-%% --- Figure: NICER Mass-Radius ---
 \begin{figure}[h]
 \centering
 \begin{tikzpicture}
@@ -386,7 +323,7 @@ Mass-radius relations matched within 1$\sigma$ without exotics. Predicted maximu
 \end{axis}
 \end{tikzpicture}
 \caption{NICER mass-radius constraints with BRT predictions. BRT naturally supports larger radii via bounded drift.}
-\label{fig:nicer_mr}
+\label{fig:supp_nicer_mr}
 \end{figure}
 
 \subsubsection{Worked Example: NICER Mass--Radius Constraint}
@@ -400,12 +337,11 @@ modifies the Tolman--Oppenheimer--Volkoff (TOV) structure equations via the boun
 
 For a given equation of state (EoS), we compute the BRT M--R curve and compare it to the NICER posterior band. In the full data analysis, the BRT M--R curve passes through the high-probability region of the NICER posterior without requiring exotic matter or ad hoc modifications. The bounded factor $(1 - \Delta S)$ naturally limits the maximum mass to $\sim 2.3$--$2.4\,M_\odot$, consistent with current observations.
 
-%% ============================================================
-%% S14: Cluster Offsets Bar Chart
-%% ============================================================
-\section{Cluster Lensing Offsets}
+% ============================================================
+\section{Cluster Merger Offsets: Detailed Analysis}
+\label{sec:supp_clusters}
+% ============================================================
 
-%% --- Figure: Cluster Lensing Offsets ---
 \begin{figure}[h]
 \centering
 \begin{tikzpicture}
@@ -439,20 +375,83 @@ For a given equation of state (EoS), we compute the BRT M--R curve and compare i
 \addlegendentry{Galaxy offset}
 \end{axis}
 \end{tikzpicture}
-\caption{Cluster merger gas vs galaxy offsets. BRT reproduces lensing offsets via differential coherence disruption.}
-\label{fig:cluster_offsets}
+\caption{Cluster merger gas vs galaxy offsets. BRT offers an alternative effective description of lensing offsets via differential coherence disruption.}
+\label{fig:supp_cluster_offsets}
 \end{figure}
 
-%% ============================================================
-%% Bibliography
-%% ============================================================
-\begin{thebibliography}{99}
-\bibitem{Planck2018} Planck Collaboration, Astron. Astrophys. 641 (2020) A6.
-\bibitem{NICER} Riley et al., Astrophys. J. Lett. 887 (2019) L21; Miller et al., Astrophys. J. Lett. 887 (2019) L24.
-\bibitem{SPARC} Lelli et al., Astron. J. 152 (2016) 157.
-\bibitem{Miller2019} Miller et al., Astrophys. J. Lett. 887 (2019) L24.
-\bibitem{Riley2021} Riley et al., Astrophys. J. Lett. 918 (2021) L27.
-\bibitem{LQG} Ashtekar, Pawlowski, Singh, Phys. Rev. D 73 (2006) 124038.
-\end{thebibliography}
+% ============================================================
+\section{Planck-Scale Regularization}
+\label{sec:supp_planck}
+% ============================================================
+
+Finite core at Planck density, $T^c$ finite, no singularity.
+
+% ============================================================
+\section{Full Predictions Table}
+\label{sec:supp_predictions}
+% ============================================================
+
+\begin{table}[h]
+\centering
+\caption{Key Testable Predictions (full version)}
+\begin{tabular}{lcll}
+\toprule
+Prediction & Magnitude / Equation & Observational Strategy & Falsification Criteria \\
+\midrule
+No stable $Z > 118$ & $\Delta S \to 1^-$ for $Z > 118$ & Superheavy searches (LHC) & Detection of stable $Z > 118$ \\
+Persistent CMB low-$\ell$ suppression & $C_\ell^{\text{BRT}} = C_\ell^{\Lambda\text{CDM}} \exp(-\Delta S(\ell))$ & CMB-S4, Simons Observatory & No low-$\ell$ suppression \\
+Small GW ringdown echoes & Amplitude $\sim 10^{-3}$, delay $\sim 0.1$--1 ms & LISA / Einstein Telescope & No echoes in ringdowns \\
+Coherence thresholds for emergence & $C_e \ge 0.8$ & Cold-atom QPTs, origin-of-life experiments & Emergence below threshold \\
+Non-thermal Hawking spectrum & Small non-thermal component $\Delta T \approx 10^{-4} T_H$ & Future PBH or analogue black hole studies & Pure thermal spectrum \\
+\bottomrule
+\end{tabular}
+\label{tab:supp_predictions}
+\end{table}
+
+% ============================================================
+\section{Full Model Status by Domain}
+\label{sec:supp_model_status}
+% ============================================================
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Domain} & \textbf{Formula} & \textbf{Status} \\
+\hline
+Cosmology $d_L$ & LQG integral + Pad\'{e} ($M_*$, $\gamma_{\text{cosmo}}$) & Derived (1 free: $M_*$) \\
+Singularity prevention & $\Delta S = \tanh(\sigma) < 1$ & Derived (LQG) \\
+Atomic (QM recovery) & $\Delta S \to 0$ recovers QM & Derived (trivial) \\
+Galaxy rotation & Bridging $\to$ $\Delta S_{\text{gal}}$; $V_{\text{BRT}} = V_{\text{bar}}(1+k e^{-\Delta S})$ & Semi-derived ($k$ free, $\Delta S$ bridged) \\
+Cluster dynamics & Bridging $\to$ $\Delta S_{\text{cluster}}$; coherence disruption & Semi-derived ($\gamma$ from galaxies) \\
+Neutron stars & $R_{\text{BRT}} = R_{\text{std}}(1+P/(1+\Delta S \cdot 10^3))$ & Phenomenological ($P$ free) \\
+QGP elliptic flow & No first-principles formula & Illustrative (interactive app only) \\
+Baryogenesis & Phenomenological ODE & Illustrative (interactive app only) \\
+Biology / emergence & $R$, $C$, $\Delta S$ undefined for biology & Illustrative (interactive app only) \\
+\hline
+\end{tabular}
+\caption{Derivation status of BRT across physical domains. ``Derived'' means computed from BRT/LQG equations with one or zero free parameters. ``Semi-derived'' means the drift is bridged from cosmological parameters with the universal exponent $\gamma$, but one coupling constant remains free. ``Phenomenological'' means the formula contains free parameters not connected to BRT. ``Illustrative'' means no BRT formula exists for the domain.}
+\label{tab:supp_model_status}
+\end{table}
+
+% ============================================================
+\section{Data Sources (Extended)}
+\label{sec:supp_data}
+% ============================================================
+
+\begin{itemize}
+    \item SPARC rotation curves: Lelli et al., public database (astroweb.case.edu/SPARC).
+    \item Bullet Cluster lensing and X-ray: Clowe et al., Chandra and HST public archives.
+    \item El Gordo, MACS J0416, Abell 2744: Public HST/JWST Frontier Fields and Chandra archives.
+    \item NICER neutron star data: Riley et al., Miller et al., public posterior files.
+    \item JWST high-z galaxies and reionization: CEERS/JADES public data releases.
+    \item Planck CMB and baryogenesis: Planck 2018 public release.
+    \item QGP: ALICE/CMS public Run-2 Pb-Pb data.
+    \item Atomic spectra: NIST Atomic Spectra Database (public).
+    \item Nuclear masses: AME 2020, Wang et al. (2021) Chinese Physics C 45, 030003.
+    \item DNA/LUCA: Moody et al. (2024) Nature Ecology \& Evolution, public genome statistics.
+\end{itemize}
+
+All calculations were performed with the open-source BRT calculation engine (available at \url{https://github.com/WPOpenClaw/BRT}). The interactive companion app provides explorations across all domains listed above.
 
 \end{document}
