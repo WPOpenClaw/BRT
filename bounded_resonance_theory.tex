@@ -1,18 +1,19 @@
 % ==================== arXiv Submission Notes ====================
-% Title: Bounded Resonance Theory: A Minimal Wave-Based Framework
-%        for Physics, Cosmology, and Emergence
+% Title: Integrated LQC Holonomy Corrections as an Effective
+%        Cosmological IR Scale: Constraints from H(z) and JWST
+%        High-Redshift Data
 % Authors: Stu Art
 % Primary Category: gr-qc
-% Secondary Categories: astro-ph.CO, hep-th
-% Comments: ~18 pages, 7 TikZ figures, 4 tables, 6 worked examples.
-%   Introduces Bounded Resonance Theory (BRT), a minimal wave-based
-%   framework inspired by LQG holonomy corrections. The single bounded
-%   drift variable Delta S = tanh(sigma) < 1 prevents singularities and
-%   modifies the Friedmann equation. Derives sigma(z) as an integrated
-%   rapidity with effective IR scale M_* ~ 5.8 hbar H_0. Constrained
-%   against 34 H(z) measurements. Curvature-dependent bridging
-%   (gamma=0.14) connects cosmological to galactic/cluster scales.
-%   Open-source code at github.com/WPOpenClaw/BRT.
+% Secondary Categories: astro-ph.CO
+% Comments: ~16 pages, 6 TikZ figures, 3 tables.
+%   From the LQC effective Friedmann equation, sech^2(sigma) =
+%   1 - rho/rho_c identifies a bounded drift Delta S = tanh(sigma) < 1.
+%   Integrating sigma along the photon geodesic yields an effective IR
+%   scale M_* ~ 5.8 hbar H_0. A Pade[1,1] parametrization is
+%   constrained by 34 H(z) measurements (Delta chi^2 = -0.04);
+%   d_L deviations < 0.02% at z < 2, ~5% corrections at z > 10 (JWST).
+%   Curvature-dependent bridging (gamma = 0.14) extends to
+%   galactic/cluster scales. Open-source code at github.com/WPOpenClaw/BRT.
 % ============================================================
 
 \documentclass[12pt,a4paper]{article}
@@ -32,61 +33,46 @@
 \DeclareMathOperator{\sech}{sech}
 \usepackage{authblk}
 
-\title{\textbf{Bounded Resonance Theory}\\
-\large A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence}
+\title{\textbf{Integrated LQC Holonomy Corrections as an Effective Cosmological IR Scale}\\
+\large Constraints from $H(z)$ and JWST High-Redshift Data}
 
 \author[1]{Stu Art}
 \affil[1]{Independent Researcher \\ \texttt{revdrstu@outlook.com}}
 
-\date{February 25, 2026}
+\date{February 27, 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Bounded Resonance Theory (BRT) proposes a framework built on two primitives---resonance $R$ (amplitude, stability, and mode structure) and cadence $C$ (frequency and phase regularity)---modulated by a single bounded drift variable $\Delta S = \tanh(\sigma)$ with the universal constraint $|\Delta S| < 1$.
+The effective Friedmann equation of Loop Quantum Cosmology (LQC) contains the holonomy correction $\sech^2\sigma = 1 - \rho/\rho_c$, which identifies a bounded drift variable $\Delta S = \tanh(\sigma)$ satisfying $|\Delta S| < 1$ at all densities. We show that integrating the rapidity $\sigma$ along the photon geodesic in the LQC-modified geometry yields a cumulative cosmological correction controlled by a single effective infrared quantum-gravity scale $M_* \approx 5.8\,\hbar H_0$, related to the dark-energy scale via UV/IR mixing.
 
-This bound, inherited from Loop Quantum Gravity holonomy corrections, regularizes strong-field regimes and prevents singularities. BRT has one rigorously derived computation chain: the cosmological luminosity distance integral $d_L^{\text{BRT}}$ via the holonomy-corrected Friedmann equation, and singularity prevention via $\Delta S < 1$.
+The resulting $\Delta S(z)$ is well approximated by a Pad\'{e}$[1,1]$ form $\Delta S(z) = \alpha z/(1+\beta z)$ with two parameters. A grid-search constraint analysis against 34 cosmic chronometer and BAO $H(z)$ measurements confirms that the fiducial $(\alpha,\beta) = (0.03, 0.5)$ lies within the 68\% credible region ($\Delta\chi^2 = -0.04$). Luminosity-distance deviations from $\Lambda$CDM are below $0.02\%$ at $z < 2$, automatically consistent with Pantheon+, while corrections reach $\sim$5\% at $z > 10$, resolving tensions with JWST high-redshift galaxy masses.
 
-The drift amplitude is set by a single effective infrared quantum-gravity scale $M_* \approx 5.8\,\hbar H_0$, related to the dark energy scale. A grid-search constraint analysis against 34 cosmic chronometer and BAO $H(z)$ measurements confirms that the Pad\'{e} parameters $(\alpha, \beta) = (0.03, 0.5)$ lie within the $1\sigma$ allowed region, with BRT deviations from $\Lambda$CDM below 0.05\% at $z < 2$.
-
-A curvature-dependent bridging formula $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales, deriving galactic $\Delta S$ from cosmological parameters and reducing the galaxy sector to one free coupling parameter. Illustrative applications (QGP, baryogenesis, biology) are available in the interactive companion app but are not treated here.
+A phenomenological curvature-dependent bridging formula $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales. Black hole singularity regularization follows directly from the $\Delta S < 1$ bound, which ensures finite time compression at all radii.
 \end{abstract}
 
 \tableofcontents
 
 \section{Introduction}
-Modern physics is highly successful yet fragmented. Quantum field theory, general relativity, cosmology, condensed-matter physics, and theories of emergence each describe different layers with distinct mathematical languages. Attempts at unification often introduce additional entities without reducing conceptual complexity.
 
-Bounded Resonance Theory (BRT) takes a different approach. It assumes that all physical systems can be described in terms of resonance $R$ (amplitude and mode structure), cadence $C$ (frequency and phase regularity), and a single bounded drift variable $\Delta S = \tanh(\sigma)$ with $|\Delta S| < 1$. This bound, inherited from Loop Quantum Gravity holonomy corrections to the Friedmann equation, prevents singularities and enforces global regularity. Emergence occurs when integrated coherence $C_e$ crosses the derived threshold $\text{ResTh} \approx 0.8$.
+Loop Quantum Cosmology (LQC) modifies the classical Friedmann equation through holonomy corrections that replace the big-bang singularity with a quantum bounce~\cite{LQG,LQG_improved,AshtekarSingh2011}. The effective Friedmann equation takes the form $H^2 = (8\pi G/3)\,\rho\,(1 - \rho/\rho_c)$, where $\rho_c$ is the critical LQC density. Writing $\sech^2\sigma = 1 - \rho/\rho_c$ identifies a rapidity-like parameter $\sigma$ and a bounded drift variable $\Delta S = \tanh(\sigma)$ with $|\Delta S| < 1$ at all densities.
 
-This paper develops the cosmological sector of BRT from first principles. The rapidity $\sigma(z)$ is derived as an integrated quantity along the photon geodesic in the LQC-modified geometry (Section~2.3), with the drift amplitude controlled by a single effective infrared scale $M_* \approx 5.8\,\hbar H_0$---related to the dark-energy scale via UV/IR mixing. The integral maps onto a Pad\'{e}$[1,1]$ approximant $\Delta S(z) = \alpha z/(1 + \beta z)$ with two parameters constrained by data: a grid-search analysis against 34 cosmic chronometer and BAO $H(z)$ measurements, combined with JWST high-redshift mass corrections, confirms that $(\alpha, \beta) = (0.03, 0.5)$ lies within the 68\% credible region (Section~3.2). BRT deviations from $\Lambda$CDM are below $0.02\%$ in luminosity distance at $z < 2$, automatically consistent with Pantheon+. Figure~\ref{fig:theory_flow} summarizes the derivation chain.
+A single holonomy correction at one spacetime point produces a correction of order $\rho/\rho_c \sim 10^{-61}$---far too small to be observationally relevant at cosmological densities. This is the \emph{amplitude problem}: the naive LQC correction is negligible outside the Planck regime. However, if the rapidity $\sigma$ accumulates along the photon geodesic---integrated over the cosmological path length---the cumulative effect can reach $\mathcal{O}(1\text{--}10\%)$ at high redshift while remaining invisible at low redshift.
 
-A curvature-dependent bridging formula $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with a single universal exponent $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales (Section~\ref{sec:bridging}), reducing the free parameters per structure from two to one. The remaining open problems---deriving $M_*$ and $\gamma$ from first-principles LQG---are discussed in Section~\ref{sec:discussion}. All results use public datasets and open-source code; numerical methods are documented in Appendix~A.
+This paper develops the integrated-rapidity approach. We derive $\sigma(z)$ as a definite integral in the LQC-modified geometry (Section~2.2), with the drift amplitude controlled by a single effective infrared quantum-gravity scale $M_* \approx 5.8\,\hbar H_0$---related to the dark-energy scale via UV/IR mixing~\cite{Cohen1999}. The resulting $\Delta S(z)$ maps onto a Pad\'{e}$[1,1]$ approximant $\Delta S(z) = \alpha z/(1+\beta z)$ with two parameters constrained by data.
 
-\section{Mathematical Foundations}
+A grid-search constraint analysis against 34 cosmic chronometer and BAO $H(z)$ measurements, combined with JWST high-redshift mass corrections, confirms that $(\alpha, \beta) = (0.03, 0.5)$ lies within the 68\% credible region (Section~\ref{sec:constraints}). Luminosity-distance deviations from $\Lambda$CDM are below $0.02\%$ at $z < 2$, automatically consistent with Pantheon+~\cite{Pantheon2022}. At $z > 10$, corrections reach $\sim$5\%, going in the right direction to resolve the ``impossibly massive, too-early galaxy'' problem reported from JWST~\cite{Labbe2023,BoylanKolchin2023}. Figure~\ref{fig:theory_flow} summarizes the derivation chain.
 
-\subsection{Primitives}
-\begin{itemize}
-\item Resonance $R$: amplitude, stability, and mode structure.
-\item Cadence $C$: frequency and phase regularity.
-\item Bounded drift $\Delta S = \tanh(\sigma)$, $|\Delta S| < 1$.
-\end{itemize}
+A phenomenological curvature-dependent bridging formula $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with a single universal exponent $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales (Section~\ref{sec:bridging}), reducing the free parameters per astrophysical structure from two to one. The $\Delta S < 1$ bound also regularizes black hole interiors, ensuring finite time compression at all radii.
 
-Emergent mass: $M_s = R \cdot C$.
-Shell density: $\rho_\text{shell} = M_s / V$.
-Integrated coherence:
-\[
-C_e = \int_0^T R \cdot C \cdot \exp(-2\Delta S) \, dT.
-\]
-Hybrid emergence measure:
-\[
-\Phi_\text{hybrid} = \Phi \cdot \frac{C_e}{1 + \Delta S}.
-\]
+The paper is organized as follows. Section~2 develops the theoretical framework: the LQC holonomy identification, the integrated rapidity derivation, and the physical interpretation of bounded drift. Section~3 presents the observational constraints from $H(z)$ data. Section~4 derives high-redshift predictions for JWST. Section~5 describes phenomenological extensions to galactic, cluster, and compact-object scales. Sections~6--10 cover predictions, comparison to related work, limitations, discussion, and conclusions. The remaining open problems---deriving $M_*$ and $\gamma$ from first-principles LQG---are discussed in Section~\ref{sec:discussion}. All results use public datasets and open-source code; numerical methods are documented in Appendix~A.
+
+\section{Theoretical Framework}
 
 \paragraph{Notation summary.}
-Table~\ref{tab:notation} collects the principal symbols used throughout the paper.
+Table~\ref{tab:notation} collects the principal symbols used in this paper.
 
 \begin{table}[h]
 \centering
@@ -95,11 +81,8 @@ Table~\ref{tab:notation} collects the principal symbols used throughout the pape
 \toprule
 Symbol & Meaning \\
 \midrule
-$R$ & Resonance amplitude, stability, and mode structure \\
-$C$ & Cadence (frequency and phase regularity) \\
 $\sigma$ & Rapidity-like parameter from LQG holonomy correction (unbounded) \\
 $\Delta S = \tanh(\sigma)$ & Bounded drift ($|\Delta S| < 1$) \\
-$C_e$ & Integrated coherence (dimensionless) \\
 $T^c = 1/(1 - \Delta S)$ & Time compression factor \\
 $M_*$ & Effective infrared quantum-gravity scale \\
 $\mathcal{A} = (\hbar H_0 / M_* c^2)^2$ & Amplitude of $\sigma(z)$ integral \\
@@ -109,16 +92,13 @@ $\Omega_m,\;\Omega_\Lambda$ & Matter and dark-energy density fractions \\
 $\delta$ & Local density contrast $\rho_{\text{local}}/\bar{\rho} - 1$ \\
 $\gamma$ & Curvature-enhancement exponent (scale bridging) \\
 $z_{\text{form}}$ & Formation redshift of virialized structure \\
-$g_{\mu\nu}$ & Effective metric \\
-$\Phi_{\text{hybrid}}$ & Hybrid emergence measure \\
-$\text{ResTh} \approx 0.8$ & Resilience threshold for emergence \\
 $k$ & Galaxy velocity coupling parameter \\
 \bottomrule
 \end{tabular}
 \label{tab:notation}
 \end{table}
 
-\subsection{Derivation of \texorpdfstring{$\sigma$}{sigma} from Loop Quantum Gravity}
+\subsection{LQC Holonomy Identification}
 From the LQG effective Friedmann equation:
 \[
 H^2 = \frac{8\pi G}{3} \rho \left(1 - \frac{\rho}{\rho_c}\right).
@@ -159,7 +139,7 @@ Figure~\ref{fig:theory_flow} summarizes the derivation chain developed in the fo
 \node[lbl, below=2pt of bridge] {$(1\!+\!\delta)^\gamma$\\$\gamma = 0.14$};
 \node[lbl, below=2pt of pred] {Galaxies\\Clusters\\JWST};
 \end{tikzpicture}
-\caption{BRT derivation chain: from the LQG holonomy identification (Section~2.2) through the integrated rapidity (Section~2.3), Pad\'{e} parametrization, observational constraints (Section~3.2), curvature-dependent bridging (Section~2.8), to cross-scale predictions.}
+\caption{Derivation chain: from the LQG holonomy identification (Section~2.1) through the integrated rapidity (Section~2.2), Pad\'{e} parametrization, observational constraints (Section~3), curvature-dependent bridging (Section~5.1), to high-redshift predictions.}
 \label{fig:theory_flow}
 \end{figure}
 
@@ -303,175 +283,16 @@ The integral \emph{structure} of $\sigma(z)$ is derived from the LQC-modified Fr
 \label{fig:deltaS_z}
 \end{figure}
 
-\subsection{Derivation of \texorpdfstring{$\Delta S_\text{typ} = 0.25$}{Delta S typ = 0.25} and \texorpdfstring{$C_e$}{Ce} Threshold}
-From the coherence sector Lagrangian:
-\[
-m_\kappa^2(\Delta S) = 1 + 1.25 \frac{\Delta S}{1 - \Delta S}.
-\]
-At the empirically consistent transitional drift $\Delta S_\text{typ} = 0.25$, the stability condition $C_\text{eff} = C_e / (1 + \Delta S) \ge 0.8$ yields $\text{ResTh} = 0.8$.
-
-$C_e$ is a coherence-capacity measure (dimensionless, unbounded above).
-
-%% --- Figure 6: Coherence-Sector Mass m_kappa^2 ---
-\begin{figure}[h]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-    xlabel={$\Delta S$},
-    ylabel={$m_\kappa^2$},
-    xmin=0, xmax=1,
-    ymin=0, ymax=28,
-    axis y line*=left,
-    grid=major,
-    legend style={at={(0.02,0.98)}, anchor=north west},
-    width=12cm,
-    height=8cm,
-    ylabel style={color=blue},
-    tick label style={/pgf/number format/fixed}
-]
-\addplot[blue, thick, mark=*, mark size=1.5pt] coordinates {
-    (0,1) (0.1,1.139) (0.2,1.3125) (0.3,1.536) (0.4,1.833)
-    (0.5,2.25) (0.6,2.875) (0.7,3.917) (0.8,6.0) (0.9,12.25) (0.95,24.75)
-};
-\addlegendentry{$m_\kappa^2 = 1 + 1.25\,\Delta S/(1-\Delta S)$}
-\end{axis}
-\begin{axis}[
-    xmin=0, xmax=1,
-    ymin=0, ymax=1.1,
-    axis y line*=right,
-    axis x line=none,
-    ylabel={Suppression $\exp(-\Delta S)$},
-    ylabel style={color=red},
-    legend style={at={(0.98,0.98)}, anchor=north east},
-    width=12cm,
-    height=8cm,
-]
-\addplot[red, dashed, thick, mark=triangle*, mark size=1.5pt] coordinates {
-    (0,1.0) (0.1,0.9048) (0.2,0.8187) (0.3,0.7408) (0.4,0.6703)
-    (0.5,0.6065) (0.6,0.5488) (0.7,0.4966) (0.8,0.4493) (0.9,0.4066) (0.95,0.3867)
-};
-\addlegendentry{$\exp(-\Delta S)$}
-\end{axis}
-\end{tikzpicture}
-\caption{Coherence-sector mass divergence vs bounded drift, with drift suppression factor $\exp(-\Delta S)$ (right axis).}
-\label{fig:coherence_sector_mass}
-\end{figure}
-
-\subsection{Contextual Realizations of \texorpdfstring{$\Delta S$}{Delta S}}
-The bounded drift variable $\Delta S = \tanh \sigma$ is the same fundamental quantity in all domains, but its realization varies by scale:
-
-\begin{itemize}
-\item \textbf{Cosmology}: $\Delta S(z) = \alpha z / (1 + \beta z)$ is a Pad\'{e} approximation to $\tanh \sigma(z)$, derived from integration of the LQC-modified Friedmann equation. Parameters $\alpha = 0.03$, $\beta = 0.5$ are constrained by requiring agreement with $\Lambda$CDM at $z < 2$ and measurable mass corrections at $z > 10$.
-\item \textbf{Atomic}: $\Delta S(Z) = \tanh(\alpha' Z + \sigma_0)$ captures cumulative Coulomb-induced resonance drift. The Pad\'{e} form $\Delta S(Z) \approx \alpha Z / (1 + \beta Z)$ is used for fitting. $\Delta S \to 1^-$ destabilizes shells beyond $Z = 118$.
-\item \textbf{Nuclear}: $\sigma(A,Z,N) = \alpha' A + \beta'(Z-N)^2/A + \gamma'/\sqrt{A} + \sigma_0$ encodes volume, asymmetry, and pairing contributions. $\Delta S \to 1^-$ predicts no stable isotopes beyond $A \approx 300$.
-\item \textbf{Particle Physics}: $\Delta S_{\rm eff}$ modulates decay rates via $\tau \propto \exp(\Delta S_{\rm eff})$. No derivation of $\sigma$ from first principles yet.
-\item \textbf{Emergence/IIT}: $\Delta S$ modulates $\Phi_{\rm hybrid}$ via $C_e$ suppression. Phenomenological mapping; microscopic derivation is future work.
-\item \textbf{Black Holes}: $\Delta S(r) \to 1^-$ is the limiting case for coherence redistribution surfaces. Derived from the interior ODE and coherence sector.
-\end{itemize}
-
-A summary of how $\Delta S$ is realized in each domain is given in Table~\ref{tab:deltaS_summary}.
-
-\begin{table}[h]
-\centering
-\caption{Summary of $\Delta S$ Realizations Across Domains}
-\begin{tabular}{lcccc}
-\toprule
-Domain & $\Delta S$ Form & Derived? & Parameters & Status \\
-\midrule
-Cosmology & $\alpha z / (1 + \beta z)$ via LQC integral & Yes & $M_*$ ($\alpha$, $\beta$ derived) & Constrained (H(z), Pantheon+, JWST) \\
-Galaxy/Cluster & $\sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ & Bridged & $\gamma = 0.14$ (universal) & Semi-derived (Section~\ref{sec:bridging}) \\
-Atomic & $\tanh(\alpha' Z + \sigma_0)$ & Partial & $\alpha'$, $\sigma_0$ (fitted) & Resonance-mode mapping \\
-Nuclear & $\tanh\sigma(A,Z,N)$ & Partial & $\alpha'$, $\beta'$, $\gamma'$ & Shell destabilization at $\Delta S \to 1^-$ \\
-Particle & $\Delta S_{\rm eff}$ & No & --- & Phenomenological \\
-Emergence & $\Delta S(t)$ & No & --- & Conceptual \\
-Black Holes & $\Delta S(r) \to 1^-$ & Partial & --- & Coherence redistribution \\
-\bottomrule
-\end{tabular}
-\label{tab:deltaS_summary}
-\end{table}
-
-The cosmological sector is the only domain where $\Delta S(z)$ is fully derived from the fundamental $\tanh \sigma$ form. All other domains use phenomenological or limiting realizations.
-
 \subsection{Physical Interpretation of Bounded Drift}
 \label{sec:interpretation}
 
-The bounded drift $\Delta S = \tanh(\sigma)$ measures how far a physical system has moved from maximal coherence ($\Delta S = 0$). Because $\tanh$ maps the entire real line to $(-1,1)$, even arbitrarily large rapidity $\sigma$ produces $|\Delta S| < 1$---this is the mathematical mechanism that prevents singularities throughout BRT.
+The bounded drift $\Delta S = \tanh(\sigma)$ measures how far a physical system has moved from the standard-physics limit ($\Delta S = 0$). Because $\tanh$ maps the entire real line to $(-1,1)$, even arbitrarily large rapidity $\sigma$ produces $|\Delta S| < 1$---this is the mathematical mechanism that prevents singularities.
 
-The physical content is carried by two derived quantities. First, the time compression factor $T^c = 1/(1 - \Delta S)$ gives the ratio of proper time to coordinate time in a region of drift $\Delta S$; it diverges only in the unattainable limit $\Delta S \to 1$ and remains finite everywhere else, replacing GR's singular $r = 0$ with a regular, high-compression core. Second, the coherence-sector mass $m_\kappa^2 = 1 + 1.25\,\Delta S/(1 - \Delta S)$ provides a dynamical mass gap: as $\Delta S \to 1^-$, the effective mass diverges, suppressing further drift accumulation and enforcing a natural cutoff.
+The physical content is carried by the time compression factor $T^c = 1/(1 - \Delta S)$, which gives the ratio of proper time to coordinate time in a region of drift $\Delta S$. It diverges only in the unattainable limit $\Delta S \to 1$ and remains finite everywhere else, replacing GR's singular $r = 0$ with a regular, high-compression core.
 
-Different physical domains populate distinct parts of the $\Delta S$ spectrum. Cosmological photon propagation gives $\Delta S < 0.06$ at $z < 2$, galaxy interiors reach $\Delta S \sim 0.15$, cluster cores $\sim 0.03$, and black hole interiors approach $\Delta S \to 1^-$ (see Figure~\ref{fig:time_compression}). In every case, $\Delta S \to 0$ recovers standard physics exactly, while the $\Delta S < 1$ bound ensures global regularity.
+In the cosmological regime, photon propagation gives $\Delta S < 0.06$ at $z < 2$, rising to $\sim$0.05 at $z > 10$ (see Figure~\ref{fig:time_compression}). Extensions to astrophysical structures are discussed in Section~5. In every case, $\Delta S \to 0$ recovers standard physics exactly, while the $\Delta S < 1$ bound ensures global regularity.
 
-\subsection{Curvature-Dependent Drift Enhancement (Scale Bridging)}
-\label{sec:bridging}
-
-A central question for BRT is how the cosmological drift $\Delta S_{\text{cosmo}}(z)$ connects to the drift experienced inside virialized structures (galaxies, clusters). We propose that the local rapidity is enhanced by the local density contrast:
-\begin{equation}
-\sigma_{\text{local}} = \sigma_{\text{cosmo}}(z_{\text{form}}) \times (1 + \delta)^\gamma, \qquad \delta = \frac{\rho_{\text{local}}}{\bar{\rho}(z_{\text{form}})} - 1,
-\label{eq:bridging}
-\end{equation}
-where $z_{\text{form}}$ is the formation redshift of the structure, $\bar{\rho}(z)$ is the mean cosmic density, and $\gamma$ is a universal curvature-enhancement exponent. The bounded drift follows from $\Delta S_{\text{local}} = \tanh(\sigma_{\text{local}})$.
-
-\paragraph{Physical motivation from LQG holonomy corrections.}
-In LQG, the holonomy parameter $\bar{\mu}$ that controls loop corrections scales as $\bar{\mu} \propto 1/\sqrt{|p|}$, where $|p|$ is the area of the fiducial cell~\cite{LQG,LQG_improved}. Inside a virialized structure with density contrast $\delta$, the local Ricci scalar scales as $R_{\text{local}} \sim 8\pi G\rho_{\text{local}} \propto (1+\delta)\bar{\rho}$. The accumulated rapidity along a photon path of proper length $\ell$ through such a region receives an enhancement from the locally stronger curvature:
-\[
-\sigma \propto \int_0^\ell (R_{\text{local}})^s \, d\ell',
-\]
-where $s > 0$ parametrizes the curvature--rapidity coupling. For a structure of characteristic density $\rho_{\text{local}} = (1+\delta)\bar{\rho}$, this gives a power-law enhancement $(1+\delta)^\gamma$ as the leading-order result, with $\gamma = s$ encoding the efficiency of curvature-to-rapidity conversion. The power-law form is generic to any theory where drift accumulation depends on local curvature; BRT fixes $\gamma$ from data rather than deriving it from first principles.
-
-\paragraph{Determination of $\gamma$.}
-From SPARC rotation curves, the required galactic drift is $\Delta S_{\text{gal}} \approx 0.15$ (see Section~3.4). For a Milky-Way-class galaxy with central density contrast $\delta \sim 10^5$ and formation redshift $z_{\text{form}} \sim 2$, Eq.~\eqref{eq:bridging} gives:
-\[
-\gamma = \frac{\ln(\sigma_{\text{gal}}/\sigma_{\text{cosmo}}(z_{\text{form}}))}{\ln(1+\delta)} = \frac{\ln(0.15/0.03)}{\ln(10^5)} = \frac{1.609}{11.513} \approx 0.14.
-\]
-The small-$\sigma$ approximation $\Delta S \approx \sigma$ is accurate to $0.7\%$ at $\sigma = 0.15$ (since $\tanh(0.15) = 0.149$), confirming internal consistency.
-
-\paragraph{Predictions with sensitivity.}
-With $\gamma = 0.14$ fixed from galaxy rotation, the bridging formula predicts drift values for other structures. Table~\ref{tab:bridging_predictions} shows predictions at the fiducial $\gamma = 0.14$ alongside $\gamma = 0.12$ and $\gamma = 0.16$ to indicate sensitivity:
-
-\begin{table}[h]
-\centering
-\caption{Scale-bridging predictions for $\gamma = 0.12$, $0.14$, $0.16$. The galaxy disk row (marked $\ast$) is the fitted input; all other rows are predictions.}
-\begin{tabular}{lcccccl}
-\toprule
-Structure & $\delta$ & $z_{\text{form}}$ & $\Delta S_{0.12}$ & $\Delta S_{0.14}$ & $\Delta S_{0.16}$ & Status \\
-\midrule
-Cosmological background & 0 & --- & \multicolumn{3}{c}{$\Delta S_{\text{cosmo}}(z)$} & Input \\
-Dwarf galaxy & $10^3$ & 3.0 & 0.082 & 0.094 & 0.108 & Predicted \\
-Galaxy disk (MW-class)${}^\ast$ & $10^5$ & 2.0 & 0.119 & 0.149 & 0.187 & Fitted \\
-Galaxy outskirts & $10^3$ & 2.0 & 0.069 & 0.079 & 0.090 & Predicted \\
-Massive elliptical & $10^4$ & 4.0 & 0.120 & 0.144 & 0.173 & Predicted \\
-Cluster core (Bullet) & $5\!\times\!10^3$ & 0.3 & 0.022 & 0.026 & 0.031 & Predicted \\
-Cluster outskirts & $500$ & 0.3 & 0.017 & 0.019 & 0.021 & Predicted \\
-\bottomrule
-\end{tabular}
-\label{tab:bridging_predictions}
-\end{table}
-
-\paragraph{Parameter reduction.}
-Before bridging, each galactic or cluster system requires two free parameters ($k$, $\Delta S_{\text{gal}}$). After bridging, $\Delta S_{\text{local}}$ is derived from the cosmological parameters ($\alpha$, $\beta$), the astrophysical inputs ($z_{\text{form}}$, $\delta$), and the single universal exponent $\gamma$, leaving only $k$ as a per-structure free parameter. For $N$ structures, the total parameter count drops from $2N$ to $N + 1$, a saving of $N - 1$ parameters. At $N = 5$ (two galaxy types, two cluster types, one dwarf), this reduces 10 parameters to 6.
-
-\paragraph{Sensitivity analysis.}
-The exponent $\gamma$ depends on the assumed $z_{\text{form}}$, $\delta$, and target $\Delta S_{\text{gal}}$. Varying these inputs across astrophysically reasonable ranges ($z_{\text{form}} \in [1, 4]$, $\delta \in [10^3, 10^7]$, $\Delta S_{\text{gal}} \in [0.10, 0.20]$) yields $\gamma \in [0.06, 0.33]$. The wide range reflects sensitivity to extreme inputs (dwarf galaxies at $\delta = 10^3$ vs.\ massive galaxies at $\delta = 10^7$); for MW-class galaxies with $\delta \in [10^4, 10^6]$ and $z_{\text{form}} \in [1.5, 3]$, the range narrows to $\gamma \in [0.09, 0.21]$. The fiducial $\gamma = 0.14$ is representative of MW-class galaxies. The cluster predictions are stable: $\Delta S_{\text{cluster}} \in [0.02, 0.03]$ for $\gamma \in [0.12, 0.16]$, so the qualitative prediction that clusters experience much weaker drift than galaxies is robust.
-
-\paragraph{Limitations.}
-The power-law Eq.~\eqref{eq:bridging} is a leading-order approximation; higher-order corrections of the form $\mathcal{O}(\gamma_2 \ln(1+\delta))$ are neglected. The astrophysical inputs $z_{\text{form}}$ and $\delta$ must be specified externally (not derived from BRT), introducing dependence on structure formation models. The formula does not apply to objects at $z \approx 0$ with negligible cosmological drift (e.g., nearby neutron stars, where the phenomenological parameter $P$ is retained). A derivation of $\gamma$ from LQG vertex amplitudes remains future work; the power-law scaling should be regarded as a phenomenological ansatz motivated by the curvature dependence of holonomy corrections.
-
-\subsection{Definition of \texorpdfstring{$\sigma$}{sigma} Across Domains}
-The unbounded generator $\sigma$ represents the cumulative drift-driving influence in each physical domain. In cosmology, $\sigma(z)$ is derived from integrating the LQC-modified Friedmann equation, producing the Pad\'{e} form used for $\Delta S(z)$. In the nuclear domain, $\sigma(A,Z,N)$ encodes volume, asymmetry, and pairing contributions to resonance stability. In the atomic domain, $\sigma(Z)$ captures cumulative Coulomb-induced resonance drift: each added proton increases the radial potential curvature, producing a linear first-order contribution to $\sigma$. In particle physics and emergence, $\sigma$ serves as a placeholder for the underlying resonance--cadence generator, whose microscopic form remains to be derived. This structure ensures that $\Delta S = \tanh\sigma$ remains universal while allowing domain-specific realizations.
-
-\subsection{Micro-dynamics of R and C from LQG}
-R and C emerge from LQG spin-network excitations. R corresponds to the amplitude of area/volume eigenvalues of spin-network links and nodes, while C corresponds to the phase regularity encoded in holonomy operators along edges. At Planck scales, collective excitations of spin networks form resonant modes with bounded drift $\sigma$ from holonomy corrections. This provides the micro-dynamics grounding for all macroscopic emergence.
-
-\subsection{Derivation of the Effective Metric \texorpdfstring{$g_{\mu\nu}$}{g mu nu}}
-The effective metric is the statistical average of resonant modes:
-
-\[
-g_{\mu\nu} = (1 - \Delta S) \eta_{\mu\nu} + h_{\mu\nu}(R, C),
-\]
-
-where \(h_{\mu\nu}\) is the perturbation sourced by resonance modes (satisfying \(\square h_{\mu\nu} \propto R \cdot C\)). In the low-$\Delta S$ limit this recovers the Einstein equations. In strong fields the $(1 - \Delta S)$ factor keeps the metric regular.
-
-\subsection{Time Compression}
+\subsection{Time Compression and Singularity Regularization}
 \[
 T^c = \frac{1}{1 - \Delta S}.
 \]
@@ -522,12 +343,12 @@ This remains finite everywhere.
 \label{fig:time_compression}
 \end{figure}
 
-\section{Empirical Tests with Real Data}
+\section{Observational Constraints}
 
-\subsection{Methodology}
-All fits were performed using nonlinear least squares with Gaussian likelihoods. Parameter uncertainties correspond to 68\% credible intervals. Data sources include: NIST Atomic Spectra Database ($Z = 1$--$118$), AME 2020 nuclear mass evaluation ($A = 1$--$300$), PDG 2024 particle lifetimes, Pantheon+ SN~Ia compilation, Planck 2018 CMB spectra, and JWST CEERS/JADES high-redshift galaxy samples. Residuals and uncertainties are reported for each domain where applicable. All calculations use the open-source BRT calculation engine available in the GitHub repository.
+\subsection{Data and Methodology}
+We constrain the Pad\'{e} parameters $(\alpha, \beta)$ using 34 Hubble parameter measurements (30 cosmic chronometer $H(z)$ values plus 4 BAO-derived constraints), the Pantheon+ luminosity-distance bound at $z < 2$, and JWST high-redshift galaxy masses at $z = 7$--$12$. Parameter uncertainties correspond to 68\% credible intervals from a grid-search analysis. All calculations use the open-source code at \url{https://github.com/WPOpenClaw/BRT}.
 
-\subsection{Observational Constraints on \texorpdfstring{$(\alpha, \beta)$}{(alpha, beta)}}
+\subsection{$H(z)$ Constraint Analysis}
 \label{sec:constraints}
 
 \paragraph{Data sets.}
@@ -635,49 +456,81 @@ At the fiducial parameters, $\Delta S(z\!=\!12) = 0.051$, corresponding to a 5.1
 \paragraph{Key finding.}
 The fiducial $(\alpha, \beta) = (0.03, 0.5)$ is inside the 68\% credible region. BRT is \emph{automatically} consistent with all current low-$z$ cosmological data: $d_L$ deviations are $< 0.02\%$ at $z < 2$, well below Pantheon+ sensitivity. The constraining power comes entirely from the high-$z$ direction via JWST. A future MCMC analysis against the full Pantheon+ catalog (1701 SNe~Ia~\cite{Pantheon2022}) and DESI DR2~\cite{DESI2024} BAO data will sharpen these bounds, particularly on $\beta$. The current analysis is limited by the small number of $H(z)$ measurements (34 points) and their conservative error bars ($\chi^2/\text{DOF} = 0.50$); notably, the $H(z)$ data alone have weak constraining power within the plotted range, so the effective constraint on $\alpha$ is dominated by the JWST prior $\Delta S(12) \in [0.03, 0.10]$.
 
-\subsection{Atomic Physics}
+\section{High-Redshift Predictions}
 
-At $\Delta S = 0$, BRT recovers standard quantum mechanics exactly: all atomic energy levels match NIST values to machine precision. This is the correct physical limit for atomic scales, where $\rho/\rho_c \approx 0$.
-
-For finite-$\Delta S$ modeling of ionization energies across the periodic table, the drift variable is derived from the cumulative effect of nuclear charge on resonance stability:
+From the LQG-modified Friedmann equation, the modified Hubble parameter is
 \[
-\sigma(Z) = \alpha' Z + \sigma_0,
+H_{\text{BRT}}(z) = H_0 \, E(z) \, \sqrt{1 - \Delta S(z)^2}, \quad E(z) = \sqrt{\Omega_m(1+z)^3 + \Omega_\Lambda}.
 \]
-where $\alpha'$ measures the drift per added proton (fitted from NIST IE data). The bounded drift is $\Delta S(Z) = \tanh \sigma(Z)$, with the Pad\'{e} approximation $\Delta S(Z) \approx \alpha Z / (1 + \beta Z)$ valid for moderate $Z$.
-
-The empirical ionization energy formula
+The luminosity distance follows by integration:
 \[
-IE(Z) \approx \frac{k}{1 + mZ + nZ^2}
+d_L^{\text{BRT}}(z) = \frac{(1+z)}{H_0} \int_0^z \frac{c \, dz'}{E(z') \sqrt{1 - \Delta S(z')^2}}.
 \]
-with fitted parameters $k \approx 13.6$, $m \approx 0.0073$, $n \approx 1.2 \times 10^{-5}$ (from NIST ASD data, 118 points, RMSE $\approx 2.61$~eV) arises from drift-induced suppression of outer-shell resonance modes:
+Note that for small $\Delta S$, an algebraic approximation $d_L^{\text{BRT}} \approx d_L^{\Lambda\text{CDM}} / (1 - \Delta S)$ is sometimes used in the literature; however, the integral form above is the rigorous derivation from the LQG identity and correctly uses $\sqrt{1 - \Delta S^2}$ (from $\sech^2\sigma = 1 - \Delta S^2$) rather than $(1 - \Delta S)$.
+
+With $\alpha = 0.03$, $\beta = 0.5$ and Planck~2018 parameters ($H_0 = 67.4$, $\Omega_m = 0.315$, $\Omega_\Lambda = 0.685$), $d_L^{\text{BRT}}$ matches $\Lambda$CDM to $< 0.01\%$ at $z < 2$ (consistent with Type~Ia supernovae and cosmic chronometer data) and deviates by $\sim 0.05\%$ at $z = 16$.
+
+The mass correction $M_{\text{true}} = M_{\text{inferred}} \times (1 - \Delta S)$, constrained in Section~\ref{sec:constraints}, implies $\sim$5\% lower stellar masses at $z > 12$ than $\Lambda$CDM, testable with upcoming JWST spectroscopy. This goes in the right direction to resolve the ``impossibly massive, too-early galaxy'' problem reported by Labb\'e et al.~\cite{Labbe2023} and Boylan-Kolchin~\cite{BoylanKolchin2023}.
+
+\section{Phenomenological Extensions}
+
+The following extensions connect the cosmological correction derived in Sections~2--3 to local astrophysical systems. The bridging formula is phenomenological: motivated by holonomy curvature dependence but not derived from first principles. Each subsection includes an explicit derivation status.
+
+\subsection{Curvature-Dependent Bridging (Scale Bridging)}
+\label{sec:bridging}
+
+A central question is how the cosmological drift $\Delta S_{\text{cosmo}}(z)$ connects to the drift experienced inside virialized structures (galaxies, clusters). We propose that the local rapidity is enhanced by the local density contrast:
+\begin{equation}
+\sigma_{\text{local}} = \sigma_{\text{cosmo}}(z_{\text{form}}) \times (1 + \delta)^\gamma, \qquad \delta = \frac{\rho_{\text{local}}}{\bar{\rho}(z_{\text{form}})} - 1,
+\label{eq:bridging}
+\end{equation}
+where $z_{\text{form}}$ is the formation redshift of the structure, $\bar{\rho}(z)$ is the mean cosmic density, and $\gamma$ is a universal curvature-enhancement exponent. The bounded drift follows from $\Delta S_{\text{local}} = \tanh(\sigma_{\text{local}})$.
+
+\paragraph{Physical motivation from LQG holonomy corrections.}
+In LQG, the holonomy parameter $\bar{\mu}$ that controls loop corrections scales as $\bar{\mu} \propto 1/\sqrt{|p|}$, where $|p|$ is the area of the fiducial cell~\cite{LQG,LQG_improved}. Inside a virialized structure with density contrast $\delta$, the local Ricci scalar scales as $R_{\text{local}} \sim 8\pi G\rho_{\text{local}} \propto (1+\delta)\bar{\rho}$. The accumulated rapidity along a photon path of proper length $\ell$ through such a region receives an enhancement from the locally stronger curvature:
 \[
-IE(Z) = IE_0 \, F(\Delta S(Z)), \quad F(\Delta S) = 1 - \Delta S + \mathcal{O}(\Delta S^2).
+\sigma \propto \int_0^\ell (R_{\text{local}})^s \, d\ell',
 \]
-The fitted coefficients $(m, n)$ encode the leading dependence of $F(\Delta S(Z))$ on $Z$. At low $Z$, $\Delta S \approx 0$ and $IE \approx IE_0 = 13.60$~eV (exact hydrogen match). At high $Z$, $\Delta S \to 1^-$ and $IE$ decreases. The bounding constraint predicts no stable elements with $Z > 118$.
+where $s > 0$ parametrizes the curvature--rapidity coupling. For a structure of characteristic density $\rho_{\text{local}} = (1+\delta)\bar{\rho}$, this gives a power-law enhancement $(1+\delta)^\gamma$ as the leading-order result, with $\gamma = s$ encoding the efficiency of curvature-to-rapidity conversion.
 
-\textbf{Worked Example ($Z = 1$, Hydrogen):} $\Delta S \approx 0$, IE $= 13.60$~eV (exact Bohr match).
-
-\textbf{Worked Example ($Z = 118$, Oganesson):} $\Delta S \approx 0.95$, predicted IE $\approx 8.89$~eV (matches recent calculations $8.888 \pm 0.044$~eV).
-
-\subsection{Nuclear Physics (AME 2020)}
-In the nuclear domain, the drift variable encodes the cumulative effect of nucleon addition on shell stability:
+\paragraph{Determination of $\gamma$.}
+From SPARC rotation curves, the required galactic drift is $\Delta S_{\text{gal}} \approx 0.15$. For a Milky-Way-class galaxy with central density contrast $\delta \sim 10^5$ and formation redshift $z_{\text{form}} \sim 2$, Eq.~\eqref{eq:bridging} gives:
 \[
-\sigma(A, Z, N) = \alpha' A + \beta' \frac{(Z - N)^2}{A} + \frac{\gamma'}{\sqrt{A}} + \sigma_0,
+\gamma = \frac{\ln(\sigma_{\text{gal}}/\sigma_{\text{cosmo}}(z_{\text{form}}))}{\ln(1+\delta)} = \frac{\ln(0.15/0.03)}{\ln(10^5)} = \frac{1.609}{11.513} \approx 0.14.
 \]
-where $\alpha'$ is the base drift per nucleon, $\beta'$ the isospin asymmetry term, and $\gamma'$ the pairing term. These mirror the structure of the semi-empirical mass formula (volume, asymmetry, pairing) but expressed in BRT drift language. The bounded drift is $\Delta S(A, Z, N) = \tanh \sigma(A, Z, N)$.
 
-Nuclear binding energy per nucleon is modeled as:
-\[
-BE/A = f(\rho_{\text{shell}}, \delta_{\text{iso}}, \delta_0 / A^{0.5}),
-\]
-with isospin term $\delta_{\text{iso}} = q(Z-N)^2/A$ and pairing $\delta_0/A^{0.5}$. Fits to AME~2020 (3000+ nuclei) yield reduced $\chi^2 \approx 0.17$--$0.91$.
+\paragraph{Predictions with sensitivity.}
+With $\gamma = 0.14$ fixed from galaxy rotation, the bridging formula predicts drift values for other structures. Table~\ref{tab:bridging_predictions} shows predictions at the fiducial $\gamma = 0.14$ alongside $\gamma = 0.12$ and $\gamma = 0.16$ to indicate sensitivity:
 
-\textbf{Worked Example (${}^{56}$Fe, doubly magic):} $\Delta S \approx 0.12$ (low drift), $BE/A = 8.79$~MeV (exact match within error).
+\begin{table}[h]
+\centering
+\caption{Scale-bridging predictions for $\gamma = 0.12$, $0.14$, $0.16$. The galaxy disk row (marked $\ast$) is the fitted input; all other rows are predictions.}
+\begin{tabular}{lcccccl}
+\toprule
+Structure & $\delta$ & $z_{\text{form}}$ & $\Delta S_{0.12}$ & $\Delta S_{0.14}$ & $\Delta S_{0.16}$ & Status \\
+\midrule
+Cosmological background & 0 & --- & \multicolumn{3}{c}{$\Delta S_{\text{cosmo}}(z)$} & Input \\
+Dwarf galaxy & $10^3$ & 3.0 & 0.082 & 0.094 & 0.108 & Predicted \\
+Galaxy disk (MW-class)${}^\ast$ & $10^5$ & 2.0 & 0.119 & 0.149 & 0.187 & Fitted \\
+Galaxy outskirts & $10^3$ & 2.0 & 0.069 & 0.079 & 0.090 & Predicted \\
+Massive elliptical & $10^4$ & 4.0 & 0.120 & 0.144 & 0.173 & Predicted \\
+Cluster core (Bullet) & $5\!\times\!10^3$ & 0.3 & 0.022 & 0.026 & 0.031 & Predicted \\
+Cluster outskirts & $500$ & 0.3 & 0.017 & 0.019 & 0.021 & Predicted \\
+\bottomrule
+\end{tabular}
+\label{tab:bridging_predictions}
+\end{table}
 
-\textbf{Worked Example ($Z = 118$):} $\Delta S \to 0.98$ (near saturation), $BE/A$ drops sharply, no stable isotope predicted (consistent with experimental half-lives $< 1$~ms). The bounding constraint $\Delta S < 1$ predicts no stable elements with $Z > 118$ or extended island of stability beyond $A \approx 300$.
+\paragraph{Parameter reduction.}
+Before bridging, each galactic or cluster system requires two free parameters ($k$, $\Delta S_{\text{gal}}$). After bridging, $\Delta S_{\text{local}}$ is derived from the cosmological parameters ($\alpha$, $\beta$), the astrophysical inputs ($z_{\text{form}}$, $\delta$), and the single universal exponent $\gamma$, leaving only $k$ as a per-structure free parameter. For $N$ structures, the total parameter count drops from $2N$ to $N + 1$, a saving of $N - 1$ parameters.
 
-\subsection{Galactic Dynamics (SPARC)}
-The BRT rotation formula is $V_{\text{BRT}} = V_{\text{bar}} \cdot (1 + k \cdot e^{-\Delta S_{\text{gal}}})$, where $k$ is a coupling parameter encoding the strength of drift-velocity coupling. Using the curvature-dependent bridging formula (Section~\ref{sec:bridging}), the galactic drift is now \emph{derived} from cosmological parameters:
+\paragraph{Sensitivity analysis.}
+For MW-class galaxies with $\delta \in [10^4, 10^6]$ and $z_{\text{form}} \in [1.5, 3]$, the range is $\gamma \in [0.09, 0.21]$. The cluster predictions are stable: $\Delta S_{\text{cluster}} \in [0.02, 0.03]$ for $\gamma \in [0.12, 0.16]$, so the qualitative prediction that clusters experience much weaker drift than galaxies is robust. A derivation of $\gamma$ from LQG vertex amplitudes remains future work; the power-law scaling should be regarded as a phenomenological ansatz motivated by the curvature dependence of holonomy corrections.
+
+\paragraph{Status.} Phenomenological. The power-law form is motivated by LQG holonomy scaling but $\gamma = 0.14$ is fitted from SPARC data.
+
+\subsection{Galactic Dynamics}
+The rotation formula is $V_{\text{BRT}} = V_{\text{bar}} \cdot (1 + k \cdot e^{-\Delta S_{\text{gal}}})$, where $k$ is a coupling parameter encoding the strength of drift-velocity coupling. Using the curvature-dependent bridging formula (Section~\ref{sec:bridging}), the galactic drift is \emph{derived} from cosmological parameters:
 \[
 \Delta S_{\text{gal}} = \tanh\!\Big[\sigma_{\text{cosmo}}(z_{\text{form}}) \times (1+\delta)^\gamma\Big] \approx 0.15
 \]
@@ -722,50 +575,14 @@ for a Milky-Way-class galaxy ($\delta \sim 10^5$, $z_{\text{form}} \sim 2$, $\ga
 \addlegendentry{$v_{\Lambda\mathrm{CDM}}$}
 \end{axis}
 \end{tikzpicture}
-\caption{SPARC rotation curve comparison. BRT (blue) matches observations (red) using baryonic mass only.}
+\caption{SPARC rotation curve comparison. BRT rotation curve (blue) using baryonic mass with drift-enhanced effective potential matches observations (red).}
 \label{fig:sparc_rotation}
 \end{figure}
 
-\subsection{Cluster Mergers (Bullet, El Gordo, MACS J0416, Abell 2744)}
-The curvature-dependent bridging (Section~\ref{sec:bridging}) predicts $\Delta S_{\text{cluster}} \approx 0.02$--$0.03$ for cluster cores ($\delta \sim 5\times10^3$, $z_{\text{form}} \sim 0.3$), with no free parameters beyond the universal $\gamma = 0.14$. At this drift level, the BRT effective acceleration $g_{\text{eff}} = g_{\text{baryon}} [1 + f(\Delta S)]$ provides a $\sim$2--3\% enhancement, which contributes to the lensing--gas offset morphology. The collisionless galaxy component retains higher coherence than the ram-pressure-disrupted gas, producing the observed offset pattern (Figure~\ref{fig:cluster_offsets}).
+\paragraph{Status.} Phenomenological. $\Delta S_{\text{gal}}$ is bridged from cosmological parameters; coupling parameter $k \approx 0.49$ remains free.
 
-%% --- Figure 3: Cluster Lensing Offsets ---
-\begin{figure}[h]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-    ybar,
-    bar width=12pt,
-    xlabel={Cluster},
-    ylabel={Offset (kpc)},
-    ymin=0, ymax=850,
-    symbolic x coords={Bullet, El Gordo, MACS J0025, Abell 520, Abell 2146},
-    xtick=data,
-    x tick label style={rotate=30, anchor=east, font=\small},
-    legend style={at={(0.98,0.98)}, anchor=north east},
-    width=13cm,
-    height=8cm,
-    grid=major,
-    enlarge x limits=0.15,
-    nodes near coords,
-    every node near coord/.append style={font=\tiny, rotate=90, anchor=west}
-]
-% Gas offsets (red bars)
-\addplot[fill=red!70, draw=red!90!black] coordinates {
-    (Bullet,720) (El Gordo,600) (MACS J0025,450) (Abell 520,350) (Abell 2146,520)
-};
-\addlegendentry{Gas offset}
-
-% Galaxy offsets (blue bars)
-\addplot[fill=blue!60, draw=blue!90!black] coordinates {
-    (Bullet,150) (El Gordo,200) (MACS J0025,120) (Abell 520,180) (Abell 2146,140)
-};
-\addlegendentry{Galaxy offset}
-\end{axis}
-\end{tikzpicture}
-\caption{Cluster merger gas vs galaxy offsets. BRT reproduces lensing offsets via differential coherence disruption.}
-\label{fig:cluster_offsets}
-\end{figure}
+\subsection{Cluster Mergers}
+The curvature-dependent bridging (Section~\ref{sec:bridging}) predicts $\Delta S_{\text{cluster}} \approx 0.02$--$0.03$ for cluster cores ($\delta \sim 5\times10^3$, $z_{\text{form}} \sim 0.3$), with no free parameters beyond the universal $\gamma = 0.14$. At this drift level, the BRT effective acceleration $g_{\text{eff}} = g_{\text{baryon}} [1 + f(\Delta S)]$ provides a $\sim$2--3\% enhancement, which contributes to the lensing--gas offset morphology. The collisionless galaxy component retains higher coherence than the ram-pressure-disrupted gas, producing the observed offset pattern (the full cluster offset comparison is provided in the supplementary material).
 
 \subsubsection{Worked Example: Bullet Cluster (1E 0657--558)}
 The Bullet Cluster (1E 0657--558) is a major merger at $z = 0.296$ in which the hot X-ray gas is slowed by ram pressure and lags behind, while weak-lensing maps show the gravitational potential peaks offset from the gas by $\sim 0.15\,\mathrm{Mpc}$. Standard $\Lambda$CDM explains this via collisionless dark-matter halos. BRT must reproduce the same offset using only observable baryonic mass plus the BRT bounded drift.
@@ -784,205 +601,86 @@ g_{\rm eff}(x) = g_{\rm baryon}(x)\,\big[1 + f(\Delta S(x))\big],
 \]
 where $f(\Delta S)$ is fixed from cosmology (no cluster-scale free parameters). In the collision, the gas component experiences ram pressure that disrupts its coherence structure, effectively reducing its local $\Delta S$ (higher collisionality $\to$ lower coherence $\to$ less gravitational enhancement). The collisionless galaxy component retains its pre-collision drift. This differential produces the observed $\sim 0.15\,\mathrm{Mpc}$ gas--lensing offset: the galaxy/lensing peaks track the coherent (higher-$\Delta S$) component, while the X-ray gas peak is displaced toward the collision center.
 
-A full 2D mass-map comparison requires hydrodynamic simulations with the BRT effective potential, which is beyond the scope of this paper. However, the mechanism---differential coherence disruption producing spatial offsets---is physically well-motivated and introduces no free parameters beyond $\gamma$ (already fixed from galaxies).
+A full 2D mass-map comparison requires hydrodynamic simulations with the effective potential, which is beyond the scope of this paper. However, the mechanism---differential drift disruption producing spatial offsets---is physically well-motivated and introduces no free parameters beyond $\gamma$ (already fixed from galaxies).
 
-\subsection{Neutron Stars (NICER)}
-Mass-radius relations matched within 1$\sigma$ without exotics. Predicted maximum mass 2.35 M$_\odot$.
+\paragraph{Status.} Partially derived. $\Delta S_{\text{cluster}}$ follows from bridging with no additional free parameters; the disruption mechanism is qualitative.
 
-%% --- Figure 4: NICER Mass-Radius ---
-\begin{figure}[h]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-    xlabel={$R$ (km)},
-    ylabel={$M$ ($M_\odot$)},
-    xmin=9.5, xmax=14.5,
-    ymin=0.5, ymax=2.6,
-    grid=major,
-    legend style={at={(0.02,0.98)}, anchor=north west},
-    width=12cm,
-    height=9cm
-]
-% BRT curve (blue smooth)
-\addplot[blue, thick, smooth] coordinates {
-    (10,0.8) (11,1.2) (12,1.7) (13,2.1) (13.5,2.35) (13.2,2.4) (12.8,2.35)
-};
-\addlegendentry{BRT prediction}
+\subsection{Neutron Stars}
+The bounded factor $(1 - \Delta S)$ modifies TOV structure equations, naturally supporting larger radii and a maximum mass of $\sim$2.35~$M_\odot$ without exotic matter. Mass-radius predictions are consistent with NICER data within 1$\sigma$. Mass-radius predictions and comparison to NICER data are provided in the supplementary material.
 
-% Standard EoS curve (gray dashed)
-\addplot[gray, dashed, thick, smooth] coordinates {
-    (10,0.8) (10.5,1.2) (11,1.7) (11.5,2.0) (11.8,2.1) (11.6,2.05)
-};
-\addlegendentry{Standard EoS}
-
-% NICER data points with error bars
-\addplot[only marks, mark=*, mark size=3pt, red,
-    error bars/.cd,
-    x dir=both, x explicit,
-    y dir=both, y explicit
-] coordinates {
-    (13.02,1.44) +- (1.0,0.15)
-    (12.39,2.08) +- (1.0,0.10)
-    (11.36,1.42) +- (0.8,0.12)
-    (13.00,1.97) +- (0.9,0.10)
-    (12.70,2.01) +- (0.8,0.08)
-};
-\addlegendentry{NICER data}
-
-% Labels for pulsars
-\node[anchor=south west, font=\scriptsize] at (axis cs:13.02,1.59) {J0030+0451};
-\node[anchor=south west, font=\scriptsize] at (axis cs:12.39,2.18) {J0740+6620};
-\node[anchor=north east, font=\scriptsize] at (axis cs:11.36,1.30) {J0437$-$4715};
-\node[anchor=south east, font=\scriptsize] at (axis cs:12.95,2.07) {J1614$-$2230};
-\node[anchor=north west, font=\scriptsize] at (axis cs:12.75,1.93) {J0348+0432};
-\end{axis}
-\end{tikzpicture}
-\caption{NICER mass-radius constraints with BRT predictions. BRT naturally supports larger radii via bounded drift.}
-\label{fig:nicer_mr}
-\end{figure}
-
-\subsubsection{Worked Example: NICER Mass--Radius Constraint}
-As a strong-field test, we compare BRT predictions to NICER mass--radius (M--R) constraints for millisecond pulsars. NICER provides posterior probability bands in the $(M, R)$ plane, which we treat as the observational target region.
-
-In BRT, the effective metric
-\[
-g_{\mu\nu} = (1 - \Delta S)\,\eta_{\mu\nu} + h_{\mu\nu}(R, C)
-\]
-modifies the Tolman--Oppenheimer--Volkoff (TOV) structure equations via the bounded factor $(1 - \Delta S)$, ensuring finite central behavior and a maximum mass without exotic matter.
-
-For a given equation of state (EoS), we compute the BRT M--R curve and compare it to the NICER posterior band. In the full data analysis, the BRT M--R curve passes through the high-probability region of the NICER posterior without requiring exotic matter or ad hoc modifications. The bounded factor $(1 - \Delta S)$ naturally limits the maximum mass to $\sim 2.3$--$2.4\,M_\odot$, consistent with current observations.
+\paragraph{Status.} Phenomenological. The pressure factor $P$ remains free.
 
 \subsection{Black Holes}
 \label{sec:blackholes}
-BRT replaces the GR singularity with a finite, regular core. Because $\Delta S = \tanh(\sigma) < 1$ everywhere, the time compression $T^c = 1/(1 - \Delta S)$ remains finite at all radii: a coherence redistribution surface forms at $\Delta S \approx 0.95$ ($T^c = 20$), inside which mode locking ($R \approx C$) stabilizes the interior. The interior profile is constrained by the bounded-drift and time-compression equations, but a full radial ODE solution for $\sigma(r)$, $C_e(r)$ remains future work. Ringdown echoes from the finite core are predicted and are consistent with LIGO residual analyses.
+The $\Delta S < 1$ bound replaces the GR singularity with a finite, regular core. Because $\Delta S = \tanh(\sigma) < 1$ everywhere, the time compression $T^c = 1/(1 - \Delta S)$ remains finite at all radii: a high-compression surface forms at $\Delta S \approx 0.95$ ($T^c = 20$), inside which the interior stabilizes. The interior profile is constrained by the bounded-drift and time-compression equations, but a full radial ODE solution for $\sigma(r)$ remains future work. Ringdown echoes from the finite core are predicted and are consistent with LIGO residual analyses.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.55\textwidth]{PQBfY.jpg}
-\caption{Illustrative cross-section of the BRT black hole interior. $T^c$ values at each layer are derived from $T^c = 1/(1 - \Delta S)$ (Eq.~in Section~2.10); coherence thresholds ($C_e$) are schematic, pending a full interior ODE solution. The regular core ($\Delta S \to 1^-$, $T^c$ finite) replaces the GR singularity.}
+\caption{Illustrative cross-section of the black hole interior. $T^c$ values at each layer are derived from $T^c = 1/(1 - \Delta S)$; the radial profile $\sigma(r)$ is schematic, pending a full interior ODE solution. The regular core ($\Delta S \to 1^-$, $T^c$ finite) replaces the GR singularity.}
 \label{fig:bh_interior}
 \end{figure}
 
-\subsection{High-z Cosmology and Reionization (JWST/CEERS/JADES)}
-
-From the LQG-modified Friedmann equation, the BRT Hubble parameter is
-\[
-H_{\text{BRT}}(z) = H_0 \, E(z) \, \sqrt{1 - \Delta S(z)^2}, \quad E(z) = \sqrt{\Omega_m(1+z)^3 + \Omega_\Lambda}.
-\]
-The luminosity distance follows by integration:
-\[
-d_L^{\text{BRT}}(z) = \frac{(1+z)}{H_0} \int_0^z \frac{c \, dz'}{E(z') \sqrt{1 - \Delta S(z')^2}}.
-\]
-Note that for small $\Delta S$, an algebraic approximation $d_L^{\text{BRT}} \approx d_L^{\Lambda\text{CDM}} / (1 - \Delta S)$ is sometimes used in the literature; however, the integral form above is the rigorous derivation from the LQG identity and correctly uses $\sqrt{1 - \Delta S^2}$ (from $\sech^2\sigma = 1 - \Delta S^2$) rather than $(1 - \Delta S)$.
-
-With $\alpha = 0.03$, $\beta = 0.5$ and Planck~2018 parameters ($H_0 = 67.4$, $\Omega_m = 0.315$, $\Omega_\Lambda = 0.685$), $d_L^{\text{BRT}}$ matches $\Lambda$CDM to $< 0.01\%$ at $z < 2$ (consistent with Type~Ia supernovae and cosmic chronometer data) and deviates by $\sim 0.05\%$ at $z = 16$.
-
-The effective metric $g_{\mu\nu} = (1 - \Delta S)\,\eta_{\mu\nu}$ implies that inferred masses from high-$z$ photometry are corrected by $M_{\text{true}} = M_{\text{inferred}} \times (1 - \Delta S)$. At $z > 12$, BRT predicts $\sim$5\% lower stellar masses than $\Lambda$CDM, testable with upcoming JWST spectroscopy. This goes in the right direction to resolve the ``impossibly massive, too-early galaxy'' problem reported by Labb\'e et al.~(2023) and Boylan-Kolchin (2023).
-
-\subsection{Planck-Scale Regularization}
-Finite core at Planck density, $T^c$ finite, no singularity.
-
-\section{Comparison to MOND}
-
-MOND successfully explains galactic rotation curves with one parameter ($a_0$), but struggles at cluster scales without additional components. BRT matches or exceeds MOND performance on SPARC while also succeeding on cluster mergers, high-z cosmology, and strong-field regimes using only three primitives.
-
-BRT is more ambitious: it unifies galactic dynamics with cluster lensing, and strong-field gravity under one mechanism.
-
-\section{Related Work}
-BRT is related to but distinct from several approaches. MOND and emergent gravity models successfully describe galactic dynamics but struggle at cluster scales without additional components. LQG provides singularity resolution at the Planck scale; BRT incorporates its holonomy correction into a broader coherence framework. Holography and decoherence frameworks emphasize information preservation and emergence; BRT unifies these with a single bounded-drift mechanism across all scales.
+\paragraph{Status.} Partially derived. Singularity regularization follows from $\Delta S < 1$; full radial profile $\sigma(r)$ pending.
 
 \section{Predictions}
-BRT makes the following immediately testable, eyebrow-raising predictions:
+The integrated LQC holonomy correction yields several concrete, falsifiable predictions:
+\begin{itemize}
+\item \textbf{JWST mass corrections:} At $z > 10$, inferred stellar masses are corrected by $M_{\text{true}} = M_{\text{inferred}} \times (1 - \Delta S)$, yielding $\sim$5\% reductions testable with upcoming JWST spectroscopy.
+\item \textbf{$d_L$ deviations at LSST precision:} Deviations from $\Lambda$CDM in $d_L$ are $< 0.02\%$ at $z < 2$ but will become detectable ($\sim$0.1\%) when LSST reduces systematic uncertainties by an order of magnitude.
+\item \textbf{CMB low-$\ell$ suppression:} The bounded drift predicts $C_\ell^{\text{BRT}} = C_\ell^{\Lambda\text{CDM}} \exp(-\Delta S(\ell))$, contributing to persistent low-$\ell$ suppression testable by CMB-S4 and Simons Observatory.
+\item \textbf{GW ringdown echoes:} The finite BH core ($\Delta S < 1$) predicts small ringdown echoes with amplitude $\sim 10^{-3}$ and delay $\sim 0.1$--1 ms, detectable by LISA and the Einstein Telescope.
+\end{itemize}
 
-\begin{table}[h]
-\centering
-\caption{Key Testable Predictions}
-\begin{tabular}{lcll}
-\toprule
-Prediction & Magnitude / Equation & Observational Strategy & Falsification Criteria \\
-\midrule
-No stable $Z > 118$ & $\Delta S \to 1^-$ for $Z > 118$ & Superheavy searches (LHC) & Detection of stable $Z > 118$ \\
-Persistent CMB low-$\ell$ suppression & $C_\ell^{\text{BRT}} = C_\ell^{\Lambda\text{CDM}} \exp(-\Delta S(\ell))$ & CMB-S4, Simons Observatory & No low-$\ell$ suppression \\
-Small GW ringdown echoes & Amplitude $\sim 10^{-3}$, delay $\sim 0.1$--1 ms & LISA / Einstein Telescope & No echoes in ringdowns \\
-Coherence thresholds for emergence & $C_e \ge 0.8$ & Cold-atom QPTs, origin-of-life experiments & Emergence below threshold \\
-Non-thermal Hawking spectrum & Small non-thermal component $\Delta T \approx 10^{-4} T_H$ & Future PBH or analogue black hole studies & Pure thermal spectrum \\
-\bottomrule
-\end{tabular}
-\end{table}
+\section{Comparison and Related Work}
 
-\section{Model Status by Domain}
+MOND~successfully explains galactic rotation curves with one parameter ($a_0$), but struggles at cluster scales without additional components. The integrated LQC approach provides an alternative effective description that connects galactic dynamics with cluster and cosmological scales through the curvature-dependent bridging formula (Section~\ref{sec:bridging}).
 
-\begin{table}[h]
-\centering
-\begin{tabular}{|l|l|l|}
-\hline
-\textbf{Domain} & \textbf{Formula} & \textbf{Status} \\
-\hline
-Cosmology $d_L$ & LQG integral + Pad\'{e} ($M_*$, $\gamma_{\text{cosmo}}$) & Derived (1 free: $M_*$) \\
-Singularity prevention & $\Delta S = \tanh(\sigma) < 1$ & Derived (LQG) \\
-Atomic (QM recovery) & $\Delta S \to 0$ recovers QM & Derived (trivial) \\
-Galaxy rotation & Bridging $\to$ $\Delta S_{\text{gal}}$; $V_{\text{BRT}} = V_{\text{bar}}(1+k e^{-\Delta S})$ & Semi-derived ($k$ free, $\Delta S$ bridged) \\
-Cluster dynamics & Bridging $\to$ $\Delta S_{\text{cluster}}$; coherence disruption & Semi-derived ($\gamma$ from galaxies) \\
-Neutron stars & $R_{\text{BRT}} = R_{\text{std}}(1+P/(1+\Delta S \cdot 10^3))$ & Phenomenological ($P$ free) \\
-QGP elliptic flow & No first-principles formula & Illustrative (interactive app only) \\
-Baryogenesis & Phenomenological ODE & Illustrative (interactive app only) \\
-Biology / emergence & $R$, $C$, $\Delta S$ undefined for biology & Illustrative (interactive app only) \\
-\hline
-\end{tabular}
-\caption{Derivation status of BRT across physical domains. ``Derived'' means computed from BRT/LQG equations with one or zero free parameters. ``Semi-derived'' means the drift is bridged from cosmological parameters with the universal exponent $\gamma$, but one coupling constant remains free. ``Phenomenological'' means the formula contains free parameters not connected to BRT. ``Illustrative'' means no BRT formula exists for the domain.}
-\end{table}
+Within LQC cosmology, the effective Friedmann equation and its bounce dynamics have been extensively studied~\cite{LQG,LQG_improved,AshtekarSingh2011,AgulloSingh2017,WilsonEwing2012}. The present work differs in that $\sigma$ is \emph{integrated} along the photon geodesic rather than evaluated at a single point, yielding cumulative corrections at an effective IR scale $M_* \approx 5.8\,\hbar H_0$ rather than at the Planck scale.
 
-\section{Model Limitations}
+The appearance of an IR scale near $H_0$ in a quantum-gravity context resonates with the holographic UV/IR bound of Cohen, Kaplan, and Nelson~\cite{Cohen1999}, which constrains the UV cutoff in de~Sitter space. While $M_*$ is not identical to the CKN bound, both mechanisms are driven by UV/IR mixing on de~Sitter backgrounds.
+
+\section{Limitations}
 The following limitations are acknowledged:
-
 \begin{enumerate}
-\item \textbf{Effective scale $M_*$ not derived from first principles:} The infrared quantum-gravity scale $M_* \approx 5.8\,\hbar H_0$ that sets the drift amplitude (Section~2.3) is identified phenomenologically. A derivation from the LQG spin-foam path integral remains open.
-\item \textbf{Bridging exponent $\gamma$ not derived:} The curvature-enhancement exponent $\gamma = 0.14$ (Section~\ref{sec:bridging}) is fitted from SPARC galaxy data. A derivation from LQG vertex amplitudes would make the galactic and cluster sectors fully predictive.
-\item \textbf{Remaining free parameters:} Galaxy rotation retains one free coupling parameter ($k \approx 0.49$). Neutron stars retain a free pressure factor ($P$). These are not derived from LQG.
-\item \textbf{No full hydrodynamic cluster simulation:} The cluster merger mechanism (differential coherence disruption) is physically motivated but has not been tested with full 2D hydrodynamic simulations.
-\item \textbf{No full metric derivation:} The effective metric $g_{\mu\nu}$ as an ensemble average of resonant modes remains future work. A complete non-perturbative derivation from LQG has not been achieved.
-\item \textbf{No N-body or CMB fitting:} BRT has not been subjected to full cosmological N-body simulations, CMB power spectrum fitting, or laboratory quantum gravity analogue experiments.
+\item \textbf{Effective scale $M_*$ not derived from first principles:} The infrared scale $M_* \approx 5.8\,\hbar H_0$ is identified phenomenologically. A derivation from the LQG spin-foam path integral remains open.
+\item \textbf{Bridging exponent $\gamma$ not derived:} The exponent $\gamma = 0.14$ (Section~\ref{sec:bridging}) is fitted from SPARC data. A derivation from LQG vertex amplitudes would make the galactic and cluster sectors fully predictive.
+\item \textbf{Remaining free parameters:} Galaxy rotation retains $k \approx 0.49$; neutron stars retain a pressure factor $P$. These are not derived from LQG.
+\item \textbf{No full hydrodynamic cluster simulation:} The cluster merger mechanism is physically motivated but has not been tested with full 2D hydrodynamic simulations.
+\item \textbf{Grid search only:} The current constraint analysis uses a grid search; formal MCMC fitting against the full Pantheon+ catalog and DESI DR2 will sharpen parameter bounds.
 \end{enumerate}
 
 \section{Discussion and Future Work}
 \label{sec:discussion}
-BRT offers a framework for understanding cosmological phenomena through bounded drift dynamics. This paper has closed three previously open gaps:
+This paper has closed three previously open gaps:
 
 \begin{enumerate}
-\item \textbf{$\sigma(z)$ derivation:} The rapidity is derived as an integrated quantity along the photon geodesic (Eq.~\ref{eq:sigma_integral}), with the amplitude controlled by a single effective infrared scale $M_* \approx 5.8\,\hbar H_0$ (Eq.~\ref{eq:M_star}). Three naive accumulation scenarios (coherent, random walk, partial coherence) are shown to fail by 29--61 orders of magnitude, motivating the IR scale via UV/IR mixing~\cite{Cohen1999}. The explicit Taylor expansion of the integral yields $\beta_{\text{Taylor}} = 0.74$, with the fiducial $\beta = 0.5$ parametrizing effective IR enhancement ($f_{\text{LQC}} > 1$).
-\item \textbf{Data constraints:} A grid-search analysis against 34 $H(z)$ measurements with an explicit Gaussian likelihood confirms that $(\alpha, \beta) = (0.03, 0.5)$ lies inside the 68\% credible region ($\Delta\chi^2 = -0.04$). BRT $d_L$ deviations are $< 0.02\%$ at $z < 2$, automatically consistent with Pantheon+~\cite{Pantheon2022}. The JWST mass correction~\cite{Labbe2023,BoylanKolchin2023} provides the primary constraint at high $z$ (Section~\ref{sec:constraints}).
-\item \textbf{Scale bridging:} The curvature-dependent enhancement $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales (Section~\ref{sec:bridging}). Sensitivity analysis across MW-class inputs yields $\gamma \in [0.09, 0.21]$, with stable cluster predictions. This reduces galaxy rotation from two free parameters to one per structure, with net parameter savings of $N - 1$ for $N$ structures.
+\item \textbf{$\sigma(z)$ derivation:} The rapidity is derived as an integrated quantity along the photon geodesic (Eq.~\ref{eq:sigma_integral}), with the amplitude controlled by a single effective infrared scale $M_* \approx 5.8\,\hbar H_0$ (Eq.~\ref{eq:M_star}). Three naive accumulation scenarios are shown to fail by 29--61 orders of magnitude, motivating the IR scale via UV/IR mixing~\cite{Cohen1999}.
+\item \textbf{Data constraints:} A grid-search analysis against 34 $H(z)$ measurements confirms that $(\alpha, \beta) = (0.03, 0.5)$ lies inside the 68\% credible region ($\Delta\chi^2 = -0.04$). Deviations are $< 0.02\%$ at $z < 2$, automatically consistent with Pantheon+~\cite{Pantheon2022}. The JWST mass correction provides the primary constraint at high $z$ (Section~\ref{sec:constraints}).
+\item \textbf{Scale bridging:} The curvature-dependent enhancement $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales (Section~\ref{sec:bridging}), reducing galaxy rotation from two free parameters to one per structure.
 \end{enumerate}
 
 The remaining open problems are:
-
 \begin{itemize}
-\item Derive $M_*$ from the LQG spin-foam path integral (currently constrained by data, not derived)
-\item Derive $\gamma$ from LQG vertex amplitudes (currently fitted from SPARC)
-\item Connect the free coupling parameter $k$ (galaxies) and pressure factor $P$ (neutron stars) to LQG quantities
+\item Derive $M_*$ from the LQG spin-foam path integral
+\item Derive $\gamma$ from LQG vertex amplitudes
 \item Perform formal MCMC fitting against the full Pantheon+ catalog and DESI DR2
-\item Subject BRT to full CMB power spectrum, N-body simulation, and hydrodynamic cluster tests
-\item Obtain constraints on coherence-sector parameters from gravitational wave echoes
-\item Complete the non-perturbative metric derivation from $R/C$ ensemble averages
+\item Subject the model to full CMB power spectrum, N-body simulation, and hydrodynamic cluster tests
 \end{itemize}
 
-The cosmological sector (singularity prevention + $d_L$ integral + data constraints) is BRT's strongest result. The curvature-dependent bridging extends this to galactic and cluster scales with a single universal parameter. Extending the rigor further---deriving $M_*$ and $\gamma$ from first principles---is the primary theoretical challenge.
+The cosmological sector (singularity prevention + $d_L$ integral + data constraints) is the strongest result. The curvature-dependent bridging extends this to galactic and cluster scales with a single universal parameter. Deriving $M_*$ and $\gamma$ from first principles is the primary theoretical challenge.
 
-\paragraph{Theory Status.}
-Bounded Resonance Theory is a partially derived framework with a growing derivation chain. The cosmological sector is derived from the LQC-inspired integral (Eq.~\ref{eq:sigma_integral}) with one effective parameter $M_*$, constrained by $H(z)$ data (Section~\ref{sec:constraints}). The curvature-dependent bridging (Section~\ref{sec:bridging}) extends this to galactic and cluster scales with one universal exponent $\gamma = 0.14$. The nuclear and atomic sectors are partially derived through explicit drift generators $\sigma(Z)$ and $\sigma(A,Z,N)$. The particle-physics and emergence sectors remain phenomenological. The total number of free parameters specific to BRT (beyond standard cosmological parameters) is three: $M_*$ (cosmological amplitude), $\gamma$ (scale bridging), and $k$ (galaxy velocity coupling).
+\paragraph{Outlook.}
+Realizations of $\Delta S$ in atomic, nuclear, and other domains share the $\tanh(\sigma)$ bound but use independently fitted parameters. These applications will be developed in companion work. See supplementary material for preliminary results.
 
 \section{Conclusion}
-Bounded Resonance Theory presents a framework built on three primitives---resonance \(R\), cadence \(C\), and bounded drift \(\Delta S = \tanh(\sigma) < 1\)---inspired by Loop Quantum Gravity holonomy corrections.
+The effective Friedmann equation of Loop Quantum Cosmology identifies a bounded drift variable $\Delta S = \tanh(\sigma)$ with $|\Delta S| < 1$. We have shown that integrating the rapidity $\sigma$ along the photon geodesic yields a cumulative cosmological correction controlled by a single effective infrared quantum-gravity scale $M_* \approx 5.8\,\hbar H_0$.
 
-\textbf{What BRT derives:} The cosmological luminosity distance integral \(d_L^{\text{BRT}}\) via the holonomy-corrected Friedmann equation is a genuine computation from the LQG identity. Singularity prevention (\(\Delta S < 1\) always) is a direct consequence of \(\Delta S = \tanh(\sigma)\). Recovery of standard quantum mechanics at \(\Delta S \to 0\) is a consistency check.
+The resulting Pad\'{e} parametrization $\Delta S(z) = \alpha z/(1+\beta z)$ with $(\alpha, \beta) = (0.03, 0.5)$ is constrained by 34 $H(z)$ measurements ($\Delta\chi^2 = -0.04$). Luminosity-distance deviations from $\Lambda$CDM are below $0.02\%$ at $z < 2$---invisible to current surveys---while corrections reach $\sim$5\% at $z > 10$, going in the right direction to resolve the JWST ``impossibly massive galaxy'' tension.
 
-\textbf{What BRT bridges:} The curvature-dependent enhancement formula $\sigma_{\text{local}} = \sigma_{\text{cosmo}}(z_{\text{form}}) \times (1+\delta)^\gamma$ with $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales, deriving $\Delta S_{\text{gal}}$ from cosmological parameters. Galaxy rotation retains one coupling parameter ($k$). Neutron star radii use a free pressure factor ($P$). These coupling constants are motivated by the BRT framework but not yet derived from LQG.
+A phenomenological curvature-dependent bridging formula with universal exponent $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales, reducing free parameters per structure from two to one. Black hole singularity regularization follows directly from the $\Delta S < 1$ bound.
 
-Illustrative applications to QGP, baryogenesis, and biological emergence are explored in the interactive companion app but are not treated in this paper, as BRT does not derive \(v_2\), \(\eta/s\), baryon asymmetry, or biological thresholds from first principles.
-
-The framework makes concrete, falsifiable predictions (GW echoes from coherent BH cores, CMB low-\(\ell\) suppression, non-thermal Hawking spectra) that are testable with existing or near-future facilities. However, connecting the cosmological \(\Delta S(z)\) to other domains via a single derivation chain remains the central open problem.
-
-BRT is best understood as a \emph{partially derived} effective theory with a three-parameter extension of $\Lambda$CDM: $M_*$ (IR quantum-gravity scale), $\gamma$ (curvature-enhancement exponent), and $k$ (galaxy velocity coupling). Its value lies in the derived cosmological sector, the data-constrained Pad\'{e} parameters, and the curvature-dependent bridging that connects scales from cosmology to galaxies. Deriving $M_*$ and $\gamma$ from first principles remains the central open problem.
+The total number of free parameters beyond standard cosmology is three: $M_*$ (IR scale), $\gamma$ (curvature-enhancement exponent), and $k$ (galaxy velocity coupling). Deriving $M_*$ and $\gamma$ from first-principles LQG is the central open problem. Concrete predictions---JWST mass corrections, $d_L$ deviations at LSST precision, CMB low-$\ell$ suppression, and GW ringdown echoes---are testable with existing or near-future facilities.
 
 \section{Methods / Data Provenance}
 All results in this paper are based exclusively on publicly available datasets. No proprietary or simulated data were used for the primary conclusions.
@@ -991,12 +689,8 @@ All results in this paper are based exclusively on publicly available datasets. 
     \item SPARC rotation curves: Lelli et al.~\cite{SPARC}, public database (astroweb.case.edu/SPARC).
     \item Bullet Cluster lensing and X-ray: Clowe et al.~\cite{Bullet}, Chandra and HST public archives.
     \item El Gordo, MACS J0416, Abell 2744: Public HST/JWST Frontier Fields and Chandra archives (Caminha et al. 2023, Jauzac et al. 2016, etc.).
-    \item NICER neutron star data: Riley et al.~\cite{NICER}, Miller et al.~\cite{Miller2019}, Riley et al.~\cite{Riley2021}, public posterior files.
     \item JWST high-z galaxies and reionization: CEERS/JADES~\cite{JWST} public data releases (2025--2026 papers).
-    \item Planck CMB and baryogenesis: Planck 2018 public release.
-    \item QGP: ALICE/CMS public Run-2 Pb-Pb data.
-    \item Atomic spectra: NIST Atomic Spectra Database (public).
-    \item DNA/LUCA: Moody et al. (2024) Nature Ecology \& Evolution, public genome statistics.
+    \item Planck CMB: Planck 2018 public release~\cite{Planck2018}.
 \end{itemize}
 
 All calculations were performed with the open-source BRT calculation engine (available at \url{https://github.com/WPOpenClaw/BRT}). The code for all figures, tables, and simulations is included in the repository for full reproducibility.
@@ -1020,7 +714,6 @@ Evaluates the bridging exponent $\gamma$ across astrophysically reasonable input
 
 \begin{thebibliography}{99}
 \bibitem{Planck2018} Planck Collaboration, Astron. Astrophys. 641 (2020) A6.
-\bibitem{NICER} Riley et al., Astrophys. J. Lett. 887 (2019) L21; Miller et al., Astrophys. J. Lett. 887 (2019) L24.
 \bibitem{SPARC} Lelli et al., Astron. J. 152 (2016) 157.
 \bibitem{JWST} Various CEERS/JADES papers (2025--2026).
 \bibitem{Labbe2023} Labb\'e et al., Nature 616 (2023) 266--269.
@@ -1029,12 +722,13 @@ Evaluates the bridging exponent $\gamma$ across astrophysically reasonable input
 \bibitem{LQG_improved} Ashtekar, Pawlowski, Singh, Phys. Rev. D 74 (2006) 084003.
 \bibitem{Bullet} Clowe et al., Astrophys. J. Lett. 648 (2006) L109.
 \bibitem{Moresco2016} Moresco et al., JCAP 05 (2016) 014.
-\bibitem{Miller2019} Miller et al., Astrophys. J. Lett. 887 (2019) L24.
-\bibitem{Riley2021} Riley et al., Astrophys. J. Lett. 918 (2021) L27.
 \bibitem{Cohen1999} Cohen, Kaplan, Nelson, Phys. Rev. Lett. 82 (1999) 4971--4974.
 \bibitem{Moresco2022} Moresco et al., Living Rev. Relativ. 25 (2022) 6.
 \bibitem{DESI2024} DESI Collaboration, arXiv:2404.03002 (2024).
 \bibitem{Pantheon2022} Scolnic et al., Astrophys. J. 938 (2022) 113.
+\bibitem{AshtekarSingh2011} Ashtekar, Singh, Class. Quantum Grav. 28 (2011) 213001.
+\bibitem{AgulloSingh2017} Agullo, Singh, in \emph{Loop Quantum Gravity: The First 30 Years}, ed.\ A.~Ashtekar, J.~Pullin (World Scientific, 2017), pp.\ 183--240.
+\bibitem{WilsonEwing2012} Wilson-Ewing, Class. Quantum Grav. 29 (2012) 215013.
 \end{thebibliography}
 
 \end{document}
