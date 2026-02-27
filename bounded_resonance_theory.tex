@@ -59,9 +59,11 @@ A curvature-dependent bridging formula $\sigma_{\text{local}} = \sigma_{\text{co
 \section{Introduction}
 Modern physics is highly successful yet fragmented. Quantum field theory, general relativity, cosmology, condensed-matter physics, and theories of emergence each describe different layers with distinct mathematical languages. Attempts at unification often introduce additional entities without reducing conceptual complexity.
 
-Bounded Resonance Theory (BRT) takes a different approach. It assumes that all physical systems can be described in terms of resonance $R$, cadence $C$, and a bounded drift variable $\Delta S = \tanh(\sigma)$ with $|\Delta S| < 1$. This bound prevents divergences and enforces global regularity. Emergence occurs when integrated coherence $C_e$ crosses the derived threshold $\text{ResTh} \approx 0.8$.
+Bounded Resonance Theory (BRT) takes a different approach. It assumes that all physical systems can be described in terms of resonance $R$ (amplitude and mode structure), cadence $C$ (frequency and phase regularity), and a single bounded drift variable $\Delta S = \tanh(\sigma)$ with $|\Delta S| < 1$. This bound, inherited from Loop Quantum Gravity holonomy corrections to the Friedmann equation, prevents singularities and enforces global regularity. Emergence occurs when integrated coherence $C_e$ crosses the derived threshold $\text{ResTh} \approx 0.8$.
 
-This paper presents the mathematical foundations, key derivations, empirical tests on real data, and profound conclusions. All results use public datasets and are reproducible.
+This paper develops the cosmological sector of BRT from first principles. The rapidity $\sigma(z)$ is derived as an integrated quantity along the photon geodesic in the LQC-modified geometry (Section~2.3), with the drift amplitude controlled by a single effective infrared scale $M_* \approx 5.8\,\hbar H_0$---related to the dark-energy scale via UV/IR mixing. The integral maps onto a Pad\'{e}$[1,1]$ approximant $\Delta S(z) = \alpha z/(1 + \beta z)$ with two parameters constrained by data: a grid-search analysis against 34 cosmic chronometer and BAO $H(z)$ measurements, combined with JWST high-redshift mass corrections, confirms that $(\alpha, \beta) = (0.03, 0.5)$ lies within the 68\% credible region (Section~3.2). BRT deviations from $\Lambda$CDM are below $0.02\%$ in luminosity distance at $z < 2$, automatically consistent with Pantheon+. Figure~\ref{fig:theory_flow} summarizes the derivation chain.
+
+A curvature-dependent bridging formula $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with a single universal exponent $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales (Section~\ref{sec:bridging}), reducing the free parameters per structure from two to one. The remaining open problems---deriving $M_*$ and $\gamma$ from first-principles LQG---are discussed in Section~\ref{sec:discussion}. All results use public datasets and open-source code; numerical methods are documented in Appendix~A.
 
 \section{Mathematical Foundations}
 
@@ -74,15 +76,47 @@ This paper presents the mathematical foundations, key derivations, empirical tes
 
 Emergent mass: $M_s = R \cdot C$.
 Shell density: $\rho_\text{shell} = M_s / V$.
-Trust: $\text{Trust} = \exp(-\Delta S)$.
 Integrated coherence:
 \[
-C_e = \int_0^T \text{Trust} \cdot \rho_\text{shell} \, dT = \int_0^T R \cdot C \cdot \exp(-2\Delta S) \, dT.
+C_e = \int_0^T R \cdot C \cdot \exp(-2\Delta S) \, dT.
 \]
 Hybrid emergence measure:
 \[
 \Phi_\text{hybrid} = \Phi \cdot \frac{C_e}{1 + \Delta S}.
 \]
+
+\paragraph{Notation summary.}
+Table~\ref{tab:notation} collects the principal symbols used throughout the paper.
+
+\begin{table}[h]
+\centering
+\caption{Principal symbols and notation.}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning \\
+\midrule
+$R$ & Resonance amplitude, stability, and mode structure \\
+$C$ & Cadence (frequency and phase regularity) \\
+$\sigma$ & Rapidity-like parameter from LQG holonomy correction (unbounded) \\
+$\Delta S = \tanh(\sigma)$ & Bounded drift ($|\Delta S| < 1$) \\
+$C_e$ & Integrated coherence (dimensionless) \\
+$T^c = 1/(1 - \Delta S)$ & Time compression factor \\
+$M_*$ & Effective infrared quantum-gravity scale \\
+$\mathcal{A} = (\hbar H_0 / M_* c^2)^2$ & Amplitude of $\sigma(z)$ integral \\
+$\alpha,\;\beta$ & Pad\'{e} parameters for $\Delta S(z) = \alpha z/(1+\beta z)$ \\
+$E(z)$ & Normalized Hubble parameter $\sqrt{\Omega_m(1+z)^3 + \Omega_\Lambda}$ \\
+$\Omega_m,\;\Omega_\Lambda$ & Matter and dark-energy density fractions \\
+$\delta$ & Local density contrast $\rho_{\text{local}}/\bar{\rho} - 1$ \\
+$\gamma$ & Curvature-enhancement exponent (scale bridging) \\
+$z_{\text{form}}$ & Formation redshift of virialized structure \\
+$g_{\mu\nu}$ & Effective metric \\
+$\Phi_{\text{hybrid}}$ & Hybrid emergence measure \\
+$\text{ResTh} \approx 0.8$ & Resilience threshold for emergence \\
+$k$ & Galaxy velocity coupling parameter \\
+\bottomrule
+\end{tabular}
+\label{tab:notation}
+\end{table}
 
 \subsection{Derivation of \texorpdfstring{$\sigma$}{sigma} from Loop Quantum Gravity}
 From the LQG effective Friedmann equation:
@@ -93,6 +127,41 @@ Identify the correction with rapidity:
 \[
 1 - \frac{\rho}{\rho_c} = \sech^2 \sigma \implies \Delta S = \tanh \sigma.
 \]
+
+Figure~\ref{fig:theory_flow} summarizes the derivation chain developed in the following sections.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners=4pt, minimum height=1.1cm, minimum width=2.4cm,
+                text width=2.2cm, align=center, font=\small},
+    arr/.style={-{Stealth[length=5pt]}, thick},
+    lbl/.style={font=\scriptsize, text=black!60, align=center}
+]
+% Boxes
+\node[box, fill=blue!8] (lqg) {LQG\\Holonomy};
+\node[box, fill=blue!8, right=0.6cm of lqg] (sigma) {$\sigma(z)$\\Integral};
+\node[box, fill=blue!8, right=0.6cm of sigma] (pade) {Pad\'{e}\\Mapping};
+\node[box, fill=green!8, right=0.6cm of pade] (data) {Data\\Constraints};
+\node[box, fill=orange!8, right=0.6cm of data] (bridge) {Scale\\Bridging};
+\node[box, fill=red!8, right=0.6cm of bridge] (pred) {Predictions};
+% Arrows
+\draw[arr] (lqg) -- (sigma);
+\draw[arr] (sigma) -- (pade);
+\draw[arr] (pade) -- (data);
+\draw[arr] (data) -- (bridge);
+\draw[arr] (bridge) -- (pred);
+% Labels below
+\node[lbl, below=2pt of lqg] {$\sech^2\!\sigma$\\$= 1\!-\!\rho/\rho_c$};
+\node[lbl, below=2pt of sigma] {Eq.~(\ref{eq:sigma_integral})\\$M_* \approx 5.8\,\hbar H_0$};
+\node[lbl, below=2pt of pade] {$\Delta S = \frac{\alpha z}{1+\beta z}$};
+\node[lbl, below=2pt of data] {34 $H(z)$ + JWST\\$\Delta\chi^2\!=\!-0.04$};
+\node[lbl, below=2pt of bridge] {$(1\!+\!\delta)^\gamma$\\$\gamma = 0.14$};
+\node[lbl, below=2pt of pred] {Galaxies\\Clusters\\JWST};
+\end{tikzpicture}
+\caption{BRT derivation chain: from the LQG holonomy identification (Section~2.2) through the integrated rapidity (Section~2.3), Pad\'{e} parametrization, observational constraints (Section~3.2), curvature-dependent bridging (Section~2.8), to cross-scale predictions.}
+\label{fig:theory_flow}
+\end{figure}
 
 \subsection{Derivation of \texorpdfstring{$\Delta S(z)$}{Delta S(z)}: Integrated Rapidity and the Effective Quantum-Gravity Scale}
 
@@ -271,7 +340,7 @@ $C_e$ is a coherence-capacity measure (dimensionless, unbounded above).
     ymin=0, ymax=1.1,
     axis y line*=right,
     axis x line=none,
-    ylabel={Trust $= \exp(-\Delta S)$},
+    ylabel={Suppression $\exp(-\Delta S)$},
     ylabel style={color=red},
     legend style={at={(0.98,0.98)}, anchor=north east},
     width=12cm,
@@ -281,10 +350,10 @@ $C_e$ is a coherence-capacity measure (dimensionless, unbounded above).
     (0,1.0) (0.1,0.9048) (0.2,0.8187) (0.3,0.7408) (0.4,0.6703)
     (0.5,0.6065) (0.6,0.5488) (0.7,0.4966) (0.8,0.4493) (0.9,0.4066) (0.95,0.3867)
 };
-\addlegendentry{Trust $= \exp(-\Delta S)$}
+\addlegendentry{$\exp(-\Delta S)$}
 \end{axis}
 \end{tikzpicture}
-\caption{Coherence-sector mass divergence vs bounded drift, with trust metric.}
+\caption{Coherence-sector mass divergence vs bounded drift, with drift suppression factor $\exp(-\Delta S)$ (right axis).}
 \label{fig:coherence_sector_mass}
 \end{figure}
 
@@ -322,6 +391,15 @@ Black Holes & $\Delta S(r) \to 1^-$ & Partial & --- & Coherence redistribution \
 \end{table}
 
 The cosmological sector is the only domain where $\Delta S(z)$ is fully derived from the fundamental $\tanh \sigma$ form. All other domains use phenomenological or limiting realizations.
+
+\subsection{Physical Interpretation of Bounded Drift}
+\label{sec:interpretation}
+
+The bounded drift $\Delta S = \tanh(\sigma)$ measures how far a physical system has moved from maximal coherence ($\Delta S = 0$). Because $\tanh$ maps the entire real line to $(-1,1)$, even arbitrarily large rapidity $\sigma$ produces $|\Delta S| < 1$---this is the mathematical mechanism that prevents singularities throughout BRT.
+
+The physical content is carried by two derived quantities. First, the time compression factor $T^c = 1/(1 - \Delta S)$ gives the ratio of proper time to coordinate time in a region of drift $\Delta S$; it diverges only in the unattainable limit $\Delta S \to 1$ and remains finite everywhere else, replacing GR's singular $r = 0$ with a regular, high-compression core. Second, the coherence-sector mass $m_\kappa^2 = 1 + 1.25\,\Delta S/(1 - \Delta S)$ provides a dynamical mass gap: as $\Delta S \to 1^-$, the effective mass diverges, suppressing further drift accumulation and enforcing a natural cutoff.
+
+Different physical domains populate distinct parts of the $\Delta S$ spectrum. Cosmological photon propagation gives $\Delta S < 0.06$ at $z < 2$, galaxy interiors reach $\Delta S \sim 0.15$, cluster cores $\sim 0.03$, and black hole interiors approach $\Delta S \to 1^-$ (see Figure~\ref{fig:time_compression}). In every case, $\Delta S \to 0$ recovers standard physics exactly, while the $\Delta S < 1$ bound ensures global regularity.
 
 \subsection{Curvature-Dependent Drift Enhancement (Scale Bridging)}
 \label{sec:bridging}
@@ -859,6 +937,7 @@ The following limitations are acknowledged:
 \end{enumerate}
 
 \section{Discussion and Future Work}
+\label{sec:discussion}
 BRT offers a framework for understanding cosmological phenomena through bounded drift dynamics. This paper has closed three previously open gaps:
 
 \begin{enumerate}
@@ -914,22 +993,22 @@ All results in this paper are based exclusively on publicly available datasets. 
 
 All calculations were performed with the open-source BRT calculation engine (available at \url{https://github.com/WPOpenClaw/BRT}). The code for all figures, tables, and simulations is included in the repository for full reproducibility.
 
-\section{Notation}
-\begin{longtable}{ll}
-\toprule
-Symbol & Meaning \\
-\midrule
-$R$ & Resonance amplitude, stability, and mode structure \\
-$C$ & Cadence (frequency and phase regularity) \\
-$\Delta S = \tanh(\sigma)$ & Bounded drift ($|\Delta S| < 1$) \\
-$C_e$ & Integrated coherence (coherence-capacity measure) \\
-$\text{ResTh} \approx 0.8$ & Resilience threshold for emergence \\
-$T^c = 1/(1 - \Delta S)$ & Time compression factor \\
-$g_{\mu\nu}$ & Effective metric \\
-$\Phi_{\text{hybrid}}$ & Hybrid emergence measure \\
-$\sigma$ & Rapidity-like parameter from LQG holonomy correction \\
-\bottomrule
-\end{longtable}
+\appendix
+\section{Numerical Methods}
+\label{app:numerical}
+
+All numerical computations use the cosmological parameters $H_0 = 67.4\;\text{km/s/Mpc}$, $\Omega_m = 0.315$, $\Omega_\Lambda = 0.685$ (Planck~2018~\cite{Planck2018}).
+
+\paragraph{\texttt{gap1\_integral.py}.}
+Computes the integrated rapidity $\sigma(z)$ via Eq.~\eqref{eq:sigma_integral} using \texttt{scipy.integrate.quad} (default absolute tolerance $1.49 \times 10^{-8}$). Taylor coefficients $c_2$, $c_3$ are obtained from centered finite differences of the integrand at $z = 0$ with step size $h = 10^{-6}$. The Pad\'{e} comparison is evaluated at 500 redshift points over $z \in [0, 20]$. Output includes the three accumulation scenarios, $M_*$ values, and TikZ data for Figure~\ref{fig:deltaS_z}.
+
+\paragraph{\texttt{constraint\_analysis.py}.}
+Performs a grid search on a $200 \times 200$ uniform grid over $\alpha \in [0.001, 0.10]$, $\beta \in [0.05, 2.0]$. At each grid point, $\chi^2(\alpha,\beta)$ is computed from a Gaussian likelihood against 34 $H(z)$ measurements (30 cosmic chronometer + 4 BAO). The luminosity distance $d_L^{\text{BRT}}$ is computed via \texttt{scipy.integrate.quad}. Constraint contours combine $\Delta\chi^2 < 6.18$ (95\% CL), the Pantheon+ $d_L$ bound, and the JWST prior $\Delta S(12) \in [0.03, 0.10]$. Output includes the data for Figure~\ref{fig:constraints} and Table~\ref{tab:dL_deviations}.
+
+\paragraph{\texttt{gap3\_sensitivity.py}.}
+Evaluates the bridging exponent $\gamma$ across astrophysically reasonable input ranges ($z_{\text{form}} \in [1, 4]$, $\delta \in [10^3, 10^7]$, $\Delta S_{\text{gal}} \in [0.10, 0.20]$) and generates predictions for six structure types at $\gamma = 0.12$, $0.14$, $0.16$ (Table~\ref{tab:bridging_predictions}).
+
+\noindent All scripts are available at \url{https://github.com/WPOpenClaw/BRT}.
 
 \begin{thebibliography}{99}
 \bibitem{Planck2018} Planck Collaboration, Astron. Astrophys. 641 (2020) A6.
