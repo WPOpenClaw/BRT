@@ -511,8 +511,8 @@ This remains finite everywhere.
 \node[anchor=south east, font=\small, text=orange] at (axis cs:0.03,1.03) {Cluster};
 \addplot[only marks, mark=o, mark size=3pt, orange] coordinates {(0.026,1.027)};
 
-\node[anchor=south east, font=\small, text=red] at (axis cs:0.88,13) {BH surface};
-\addplot[only marks, mark=o, mark size=3pt, red] coordinates {(0.9,10)};
+\node[anchor=south east, font=\small, text=red] at (axis cs:0.93,25) {BH surface};
+\addplot[only marks, mark=o, mark size=3pt, red] coordinates {(0.95,20)};
 
 \node[anchor=south west, font=\small, text=purple] at (axis cs:0.995,200) {Planck};
 \addplot[only marks, mark=o, mark size=3pt, purple] coordinates {(0.995,200)};
@@ -853,7 +853,15 @@ modifies the Tolman--Oppenheimer--Volkoff (TOV) structure equations via the boun
 For a given equation of state (EoS), we compute the BRT M--R curve and compare it to the NICER posterior band. In the full data analysis, the BRT M--R curve passes through the high-probability region of the NICER posterior without requiring exotic matter or ad hoc modifications. The bounded factor $(1 - \Delta S)$ naturally limits the maximum mass to $\sim 2.3$--$2.4\,M_\odot$, consistent with current observations.
 
 \subsection{Black Holes}
-Finite cores with $T^c$ finite, $C_e > 0.8$. Information paradox solved via coherence redistribution. Ringdown echoes predicted consistent with LIGO residuals.
+\label{sec:blackholes}
+BRT replaces the GR singularity with a finite, regular core. Because $\Delta S = \tanh(\sigma) < 1$ everywhere, the time compression $T^c = 1/(1 - \Delta S)$ remains finite at all radii: a coherence redistribution surface forms at $\Delta S \approx 0.95$ ($T^c = 20$), inside which mode locking ($R \approx C$) stabilizes the interior. The interior profile is constrained by the bounded-drift and time-compression equations, but a full radial ODE solution for $\sigma(r)$, $C_e(r)$ remains future work. Ringdown echoes from the finite core are predicted and are consistent with LIGO residual analyses.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\textwidth]{PQBfY.jpg}
+\caption{Illustrative cross-section of the BRT black hole interior. $T^c$ values at each layer are derived from $T^c = 1/(1 - \Delta S)$ (Eq.~in Section~2.10); coherence thresholds ($C_e$) are schematic, pending a full interior ODE solution. The regular core ($\Delta S \to 1^-$, $T^c$ finite) replaces the GR singularity.}
+\label{fig:bh_interior}
+\end{figure}
 
 \subsection{High-z Cosmology and Reionization (JWST/CEERS/JADES)}
 
