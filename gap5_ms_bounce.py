@@ -33,42 +33,156 @@ from scipy.interpolate import CubicSpline
 # == Natural units: M_Pl = 1, hbar = c = 1 ================================
 # In these units: t_Pl = 1, l_Pl = 1, rho_Pl = 1
 RHO_C = 0.41          # LQC critical density in Planck units
-M_FIELD = 1.2e-6      # Scalar field mass (gives ~60 e-folds with phi_bounce ~ 5)
 DELTA_MIN = 1e-8       # Floor for delta = 1-DS (Omega_min ~ 1e-4, safe for float64)
 BOUNCE_DS_THRESHOLD = 0.5  # DS above this = bounce regime (strong BRT effects)
 
 
+# == Configurable inflaton potential ========================================
+
+def make_potential_massive(m=1.2e-6, phi_bounce=5.0):
+    """V(phi) = m^2 phi^2 / 2 — chaotic inflation."""
+    m2 = m**2
+    return {
+        'name': 'm^2 phi^2 / 2',
+        'V': lambda phi: 0.5 * m2 * phi**2,
+        'dV': lambda phi: m2 * phi,
+        'd2V': lambda phi: m2 + 0.0 * phi,
+        'd3V': lambda phi: 0.0 * phi,  # V''' = 0 for quadratic
+        'phi_bounce': phi_bounce,
+        'params': {'m': m},
+    }
+
+
+def make_potential_starobinsky(Lambda4=1.0e-10, phi_bounce=1.5):
+    """V(phi) = Lambda4 * (1 - exp(-alpha*phi))^2, alpha = sqrt(16pi/3).
+    Starobinsky R^2 inflation in Einstein frame (M_Pl=1, 8piG=8pi units)."""
+    alpha = np.sqrt(16.0 * np.pi / 3.0)  # ~4.093
+
+    def V(phi):
+        x = np.exp(-alpha * phi)
+        return Lambda4 * (1.0 - x)**2
+
+    def dV(phi):
+        x = np.exp(-alpha * phi)
+        return 2.0 * Lambda4 * alpha * x * (1.0 - x)
+
+    def d2V(phi):
+        x = np.exp(-alpha * phi)
+        return 2.0 * Lambda4 * alpha**2 * x * (2.0 * x - 1.0)
+
+    def d3V(phi):
+        x = np.exp(-alpha * phi)
+        return -2.0 * Lambda4 * alpha**3 * x * (4.0 * x - 1.0)
+
+    return {
+        'name': 'Starobinsky R^2',
+        'V': V, 'dV': dV, 'd2V': d2V, 'd3V': d3V,
+        'phi_bounce': phi_bounce,
+        'params': {'Lambda4': Lambda4, 'alpha': alpha},
+    }
+
+
+# Default: Starobinsky R^2 (matches validation targets)
+POTENTIAL = make_potential_starobinsky(Lambda4=1.76e-13, phi_bounce=1.5)
+
+
+# == Analytic slow-roll pivot computation ==================================
+
+def find_phi_end(pot, phi_lo=0.01, phi_hi=10.0, tol=1e-10):
+    """Find phi_end where epsilon_V = 1 (end of slow-roll inflation).
+    Searches outward from the minimum; returns the LARGEST phi where eps_V >= 1."""
+    from scipy.optimize import brentq
+    def eps_minus_one(phi):
+        V = pot['V'](phi)
+        dV = pot['dV'](phi)
+        if V < 1e-100:
+            return 100.0  # near minimum, eps is huge
+        return (dV / V)**2 / (16.0 * np.pi) - 1.0
+    # Find bracket: eps_V > 1 at small phi, eps_V < 1 at large phi (plateau)
+    try:
+        phi_end = brentq(eps_minus_one, phi_lo, phi_hi, xtol=tol)
+    except ValueError:
+        # If no root found, fall back to scanning
+        phis = np.linspace(phi_lo, phi_hi, 10000)
+        eps_arr = np.array([(pot['dV'](p)/pot['V'](p))**2/(16*np.pi)
+                            if pot['V'](p) > 1e-100 else 100.0 for p in phis])
+        crossings = np.where(np.diff(np.sign(eps_arr - 1.0)))[0]
+        if len(crossings) > 0:
+            phi_end = phis[crossings[-1]]
+        else:
+            phi_end = phi_lo  # fallback
+    return phi_end
+
+
+def efolds_to_end(pot, phi, phi_end, n_points=5000):
+    """Compute N = integral from phi_end to phi of (8*pi*V/V') dphi.
+    Assumes field rolls from phi toward phi_end (phi > phi_end)."""
+    phi_arr = np.linspace(phi_end, phi, n_points)
+    V_arr = np.array([pot['V'](p) for p in phi_arr])
+    dV_arr = np.array([pot['dV'](p) for p in phi_arr])
+    # Avoid division by zero
+    safe = np.abs(dV_arr) > 1e-100
+    integrand = np.zeros_like(phi_arr)
+    integrand[safe] = 8.0 * np.pi * V_arr[safe] / dV_arr[safe]
+    return np.trapezoid(integrand, phi_arr)
+
+
+def find_pivot_phi(pot, N_star=55.0, phi_end=None):
+    """Find phi_pivot such that N(phi_pivot -> phi_end) = N_star."""
+    if phi_end is None:
+        phi_end = find_phi_end(pot)
+    # Binary search: N increases with phi
+    phi_lo = phi_end + 1e-6
+    phi_hi = 5.0  # generous upper bound
+    # Ensure phi_hi gives enough e-folds
+    while efolds_to_end(pot, phi_hi, phi_end) < N_star and phi_hi < 50:
+        phi_hi *= 2
+    for _ in range(200):
+        phi_mid = 0.5 * (phi_lo + phi_hi)
+        N = efolds_to_end(pot, phi_mid, phi_end)
+        if N < N_star:
+            phi_lo = phi_mid
+        else:
+            phi_hi = phi_mid
+        if abs(phi_hi - phi_lo) < 1e-12:
+            break
+    return 0.5 * (phi_lo + phi_hi)
+
+
 # == Background equations in cosmic time ====================================
 
-def background_rhs(t, y):
-    """
-    y = [a, phi, phi_dot]
-    LQC effective Friedmann + Klein-Gordon.
-    """
-    a, phi, dphi = y
+def make_background_rhs(pot):
+    """Return ODE right-hand side for the given potential (closure factory)."""
+    V_fn = pot['V']
+    dV_fn = pot['dV']
 
-    rho = 0.5 * dphi**2 + 0.5 * M_FIELD**2 * phi**2
+    def background_rhs(t, y):
+        """y = [a, phi, phi_dot]. LQC effective Friedmann + Klein-Gordon."""
+        a, phi, dphi = y
+        rho = 0.5 * dphi**2 + V_fn(phi)
 
-    # LQC correction factor
-    corr = 1.0 - rho / RHO_C
-    if corr < 1e-15:
-        corr = 1e-15
+        # LQC correction factor
+        corr = 1.0 - rho / RHO_C
+        if corr < 1e-15:
+            corr = 1e-15
 
-    H_sq = (8.0 * np.pi / 3.0) * rho * corr
-    if H_sq < 0:
-        H_sq = 0.0
-    H = np.sqrt(H_sq)
+        H_sq = (8.0 * np.pi / 3.0) * rho * corr
+        if H_sq < 0:
+            H_sq = 0.0
+        H = np.sqrt(H_sq)
 
-    a_dot = H * a
-    ddphi = -3.0 * H * dphi - M_FIELD**2 * phi
+        a_dot = H * a
+        ddphi = -3.0 * H * dphi - dV_fn(phi)
 
-    return [a_dot, dphi, ddphi]
+        return [a_dot, dphi, ddphi]
+
+    return background_rhs
 
 
-def solve_background(t_span, y0, n_points=50000):
+def solve_background(t_span, y0, rhs_fn, n_points=50000):
     """Solve LQC background from bounce forward."""
     sol = solve_ivp(
-        background_rhs, t_span, y0,
+        rhs_fn, t_span, y0,
         method='DOP853',
         max_step=abs(t_span[1] - t_span[0]) / n_points,
         rtol=1e-12, atol=1e-14,
@@ -77,13 +191,16 @@ def solve_background(t_span, y0, n_points=50000):
     return sol
 
 
-def setup_bounce_initial_conditions():
+def setup_bounce_initial_conditions(pot=None):
     """
     At the bounce: rho = rho_c, H = 0, H_dot > 0.
-    Kinetic-dominated with phi_bounce = 5 M_Pl for sufficient slow-roll.
+    Kinetic-dominated bounce with phi_bounce from potential config.
     """
-    phi_bounce = 5.0
-    KE = RHO_C - 0.5 * M_FIELD**2 * phi_bounce**2
+    if pot is None:
+        pot = POTENTIAL
+    phi_bounce = pot['phi_bounce']
+    V_bounce = pot['V'](phi_bounce)
+    KE = RHO_C - V_bounce
     if KE < 0:
         KE = RHO_C * 0.999
     dphi_bounce = np.sqrt(2.0 * KE)
@@ -93,11 +210,15 @@ def setup_bounce_initial_conditions():
 
 # == BRT quantities ========================================================
 
-def compute_brt_quantities(t_arr, sol):
+def compute_brt_quantities(t_arr, sol, pot=None):
     """
     Compute DS, Omega, z_0, z_eff on the background solution.
     At Planck densities: DS = sqrt(rho/rho_c) (exact LQC relation).
     """
+    if pot is None:
+        pot = POTENTIAL
+    V_fn = pot['V']
+
     n = len(t_arr)
     a_arr = np.zeros(n)
     phi_arr = np.zeros(n)
@@ -111,7 +232,7 @@ def compute_brt_quantities(t_arr, sol):
         a_arr[i] = a
         phi_arr[i] = phi
         dphi_arr[i] = dphi
-        rho = 0.5 * dphi**2 + 0.5 * M_FIELD**2 * phi**2
+        rho = 0.5 * dphi**2 + V_fn(phi)
         rho_arr[i] = rho
         corr = max(1.0 - rho / RHO_C, 1e-15)
         H_sq = (8.0 * np.pi / 3.0) * rho * corr
@@ -456,7 +577,7 @@ def analytic_uv_mode(k_val):
 
 
 def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
-               phi_arr=None, verbose=True):
+               phi_arr=None, pot=None, verbose=True):
     """
     Main P(k) computation pipeline (Phases 1-4 combined).
 
@@ -579,9 +700,14 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
             phi_spl = CubicSpline(N_mono, phi_N)
             phi_at_pivot = float(phi_spl(N_pivot))
             phi_pivot_str = ", phi = {:.3f}".format(phi_at_pivot)
-            eps_SR = 1.0 / (4.0 * np.pi * phi_at_pivot**2)
-            ns_SR = 1.0 - 1.0 / (np.pi * phi_at_pivot**2)
-            phi_pivot_str += ", eps_SR = {:.6f}, n_s(SR) = {:.4f}".format(eps_SR, ns_SR)
+            if pot is not None:
+                V_p = pot['V'](phi_at_pivot)
+                dV_p = pot['dV'](phi_at_pivot)
+                d2V_p = pot['d2V'](phi_at_pivot)
+                eps_SR = (dV_p / V_p)**2 / (16.0 * np.pi)
+                eta_SR = d2V_p / (8.0 * np.pi * V_p)
+                ns_SR = 1.0 + 2.0 * eta_SR - 6.0 * eps_SR
+                phi_pivot_str += ", eps_SR = {:.6f}, n_s(SR) = {:.4f}".format(eps_SR, ns_SR)
         print("    Pivot: N_* = {:.1f} (N_end = {:.1f}), aH = {:.4e}, eps = {:.6f}{}".format(
             N_pivot, N_end_infl, aH_pivot, eps_pivot, phi_pivot_str))
 
@@ -683,15 +809,24 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
     # Filter out zeros/inf for spectral index fit
     valid = (Pk > 0) & np.isfinite(Pk)
 
-    # Fit spectral index near pivot
+    # Fit spectral index and running near pivot
+    # ln P = ln A_s + (n_s - 1) ln(k/k*) + (1/2) alpha_s (ln(k/k*))^2
     near_pivot = valid & (k_out > 0.3 * k_horizon) & (k_out < 3.0 * k_horizon)
-    if np.sum(near_pivot) > 3:
+    if np.sum(near_pivot) > 5:
+        ln_k_centered = np.log(k_out[near_pivot] / k_horizon)
+        ln_P = np.log(Pk[near_pivot])
+        coeffs = np.polyfit(ln_k_centered, ln_P, 2)  # [c2, c1, c0]
+        alpha_s = 2.0 * coeffs[0]     # d^2(ln P)/d(ln k)^2
+        ns = coeffs[1] + 1.0           # d(ln P)/d(ln k) at pivot
+    elif np.sum(near_pivot) > 3:
         ln_k = np.log(k_out[near_pivot])
         ln_P = np.log(Pk[near_pivot])
         coeffs = np.polyfit(ln_k, ln_P, 1)
         ns = coeffs[0] + 1.0
+        alpha_s = np.nan
     else:
         ns = np.nan
+        alpha_s = np.nan
 
     # -- 8. Tensor power spectrum P_T(k) --
     # Tensor MS equation: same form as scalar but with a_eff pump.
@@ -769,6 +904,7 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
         'Pk': Pk,
         'Pk_T': Pk_T,
         'ns': ns,
+        'alpha_s': alpha_s,
         'r': r_numerical,
         'modes': results,
         'tensor_modes': tensor_results,
@@ -992,32 +1128,40 @@ def verify_log_delta_vs_delta_expansion(eta_arr, brt, delta_arr):
 
 # == Main computation =======================================================
 
-def run_analysis():
+def run_analysis(pot=None):
+    if pot is None:
+        pot = POTENTIAL
+
     print("=" * 70)
-    print("BRT-Modified Mukhanov-Sasaki: LQC Bounce with delta-Expansion")
+    print("BRT-Modified Mukhanov-Sasaki: LQC Bounce ({})".format(pot['name']))
     print("=" * 70)
 
     # ── 1. Solve background ───────────────────────────────────────────
     print("\n[1] Solving LQC background...")
-    y0 = setup_bounce_initial_conditions()
+    y0 = setup_bounce_initial_conditions(pot)
+    rhs_fn = make_background_rhs(pot)
+    print("    Potential: {}".format(pot['name']))
     print("    Bounce: a={:.1e}, phi={:.2f} M_Pl, phi_dot={:.4f} M_Pl^2".format(*y0))
     print("    rho_bounce/rho_c = {:.6f}".format(
-        (0.5*y0[2]**2 + 0.5*M_FIELD**2*y0[1]**2) / RHO_C))
+        (0.5*y0[2]**2 + pot['V'](y0[1])) / RHO_C))
 
     t_span = (0, 1e7)
-    sol = solve_background(t_span, y0)
+    sol = solve_background(t_span, y0, rhs_fn)
     print("    Integration: {} steps, t_max = {:.0f} t_Pl".format(
         len(sol.t), sol.t[-1]))
 
     # ── 2. Sample background with dense bounce region ─────────────────
-    n_bounce = 5000    # Dense sampling: 0.1 to 500 t_Pl (bounce dynamics)
-    n_slowroll = 15000 # Coarser sampling: 500 to 10^7 t_Pl (inflation)
-    t_bounce_arr = np.logspace(-1, np.log10(500), n_bounce)
+    # Ultra-dense near t=0 to capture delta -> 1e-8 at the bounce
+    t_deep = np.logspace(-4, -1, 2000)       # t = 1e-4 to 0.1
+    t_trans = np.logspace(-1, np.log10(500), 3000)  # 0.1 to 500
+    t_bounce_arr = np.unique(np.concatenate([t_deep, t_trans]))
+    n_bounce = len(t_bounce_arr)
+    n_slowroll = 15000
     t_slowroll_arr = np.linspace(501, sol.t[-1], n_slowroll)
     t_arr = np.concatenate([t_bounce_arr, t_slowroll_arr])
     n_sample = len(t_arr)
 
-    brt = compute_brt_quantities(t_arr, sol)
+    brt = compute_brt_quantities(t_arr, sol, pot)
 
     N_efolds = np.log(brt['a'][-1] / brt['a'][0])
     print("    Total e-folds: {:.1f}".format(N_efolds))
@@ -1117,40 +1261,83 @@ def run_analysis():
         # Analytic predictions using ACTUAL phi at pivot
         DS_inflation = np.mean(brt['DS'][inflation_mask & (epsilon > 0) & (epsilon < 1)])
 
-        # Find phi at CMB pivot (55 e-folds before end of inflation)
+        # Find phi at CMB pivot
         N_arr = np.log(brt['a'])
         aH_arr = brt['a'] * brt['H']
+
+        # Check if inflation ended during simulation (eps > 1 at late times)
+        eps_end = epsilon[i_end] if i_end < len(epsilon) else 0
+        inflation_ended = eps_end > 0.5
+
+        # Also find the simulation pivot (N_end_sim - 55) for P(k) comparison
         aH_peak_idx = np.argmax(aH_arr)
-        N_end_infl = N_arr[aH_peak_idx]
-        N_cmb_pivot = N_end_infl - 55.0
-        idx_pivot_sr = np.argmin(np.abs(N_arr - N_cmb_pivot))
-        phi_pivot = brt['phi'][idx_pivot_sr]
+        N_end_sim = N_arr[aH_peak_idx]
+        N_sim_pivot = N_end_sim - 55.0
+        idx_sim_pivot = np.argmin(np.abs(N_arr - N_sim_pivot))
+        phi_sim_pivot = brt['phi'][idx_sim_pivot]
 
-        # Slow-roll parameters at pivot: eps_V = 1/(4*pi*phi^2) for m^2*phi^2
-        eps_V = 1.0 / (4.0 * np.pi * phi_pivot**2)
-        eta_V = eps_V  # Equal for m^2*phi^2
+        if inflation_ended:
+            # Simulation reached end of inflation: sim pivot = CMB pivot
+            phi_pivot = phi_sim_pivot
+            pivot_source = "simulation"
+        else:
+            # Inflation hasn't ended: use analytic pivot from potential
+            phi_end_analytic = find_phi_end(pot)
+            phi_pivot = find_pivot_phi(pot, N_star=55.0, phi_end=phi_end_analytic)
+            pivot_source = "analytic (phi_end={:.4f})".format(phi_end_analytic)
+            print("    NOTE: Inflation hasn't ended in simulation (N={:.0f} e-folds, eps_end={:.2e})".format(
+                N_inflation, eps_end))
+            print("    Using analytic CMB pivot: phi_end = {:.4f}, phi_pivot = {:.4f}".format(
+                phi_end_analytic, phi_pivot))
+            print("    Simulation pivot: phi = {:.4f} (N_end_sim - 55)".format(phi_sim_pivot))
 
-        ns_std = 1.0 + 2.0 * eta_V - 6.0 * eps_V  # = 1 - 4*eps_V for m^2*phi^2
+        # Generic slow-roll parameters from potential
+        V_piv = pot['V'](phi_pivot)
+        dV_piv = pot['dV'](phi_pivot)
+        d2V_piv = pot['d2V'](phi_pivot)
+        eps_V = (dV_piv / V_piv)**2 / (16.0 * np.pi)
+        eta_V = d2V_piv / (8.0 * np.pi * V_piv)
+
+        ns_std = 1.0 + 2.0 * eta_V - 6.0 * eps_V
         r_std = 16.0 * eps_V
         DS_corr = DS_inflation**2
         ns_brt = ns_std + DS_corr
-        r_brt = r_std  # Omega^2 cancels in P_T/P_S ratio
+        r_brt = r_std
 
-        print("\n    Analytic predictions (m^2 phi^2, phi_pivot = {:.2f}):".format(phi_pivot))
+        # Analytic P_R and alpha_s at CMB pivot
+        P_R_analytic = V_piv * 8.0 / (3.0 * eps_V) if eps_V > 0 else np.nan
+        # Third slow-roll parameter for spectral running
+        # xi^2_V = V' V''' / V^2 / (64 pi^2) in our units (M_Pl=1, 8piG=8pi)
+        d3V_piv = pot['d3V'](phi_pivot) if 'd3V' in pot else 0.0
+        xi2_V = dV_piv * d3V_piv / V_piv**2 / (64.0 * np.pi**2)
+        alpha_s_analytic = 16.0 * eps_V * eta_V - 24.0 * eps_V**2 - 2.0 * xi2_V
+
+        # Analytic P_R at SIMULATION pivot (for comparing with numerical P(k))
+        V_sim = pot['V'](phi_sim_pivot)
+        dV_sim = pot['dV'](phi_sim_pivot)
+        eps_V_sim = (dV_sim / V_sim)**2 / (16.0 * np.pi) if V_sim > 0 else np.nan
+        P_R_at_sim_pivot = V_sim * 8.0 / (3.0 * eps_V_sim) if eps_V_sim > 1e-30 else np.nan
+
+        print("\n    Analytic predictions ({}, phi_pivot = {:.4f}, {}):".format(
+            pot['name'], phi_pivot, pivot_source))
+        print("      phi_end = {:.4f} (eps_V = 1)".format(find_phi_end(pot)))
+        print("      N_* = 55 e-folds before end of inflation")
         print("      eps_V = {:.6f}, eta_V = {:.6f}".format(eps_V, eta_V))
+        print("      xi2_V = {:.6e}".format(xi2_V))
         print("      Standard: n_s = {:.6f}, r = {:.6f}".format(ns_std, r_std))
+        print("      alpha_s = {:.6e} (analytic, spectral running)".format(alpha_s_analytic))
+        print("      P_R = {:.4e} (analytic, 8V/(3*eps_V))".format(P_R_analytic))
         print("      BRT:      n_s = {:.6f}, r = {:.6f}".format(ns_brt, r_brt))
-        print("      Delta_n_s = {:.2e} (negligible)".format(DS_corr))
-        if phi_pivot > 4.0:
-            print("      NOTE: phi_pivot = {:.2f} is large => eps small => n_s near 1".format(phi_pivot))
-            print("            This model gives {} e-folds (>> 60), reducing the tilt.".format(
-                int(N_inflation)))
+        print("      Delta_n_s = {:.2e} (BRT correction, negligible)".format(DS_corr))
     else:
         ns_std = ns_brt = r_std = r_brt = np.nan
         DS_inflation = np.nan
         phi_pivot = np.nan
+        phi_sim_pivot = np.nan
+        P_R_analytic = np.nan
+        P_R_at_sim_pivot = np.nan
         eps_V = np.nan
-        N_cmb = 0
+        alpha_s_analytic = np.nan
 
     # ── 7. Formula verification ───────────────────────────────────────
     print("\n[5] Delta-expansion formula verification...")
@@ -1166,6 +1353,7 @@ def run_analysis():
         eta_arr, brt['DS'], brt['z0'], delta_arr,
         brt['a'], brt['H'], brt['z_eff'],
         phi_arr=brt['phi'],
+        pot=pot,
         verbose=True,
     )
 
@@ -1173,7 +1361,9 @@ def run_analysis():
     print("\n" + "=" * 70)
     print("SUMMARY")
     print("=" * 70)
-    print("  Background: LQC bounce, m^2 phi^2/2, m = {:.1e} M_Pl".format(M_FIELD))
+    print("  Potential: {}".format(pot['name']))
+    params_str = ", ".join("{} = {:.4e}".format(k, float(v)) for k, v in pot['params'].items())
+    print("  Parameters: {}".format(params_str))
     print("  phi_bounce = {:.2f} M_Pl, N_inflation = {:.1f} e-folds".format(
         y0[1], N_inflation))
     print()
@@ -1182,36 +1372,28 @@ def run_analysis():
     print("    delta -> {:.2e} (= 1 - DS, floored at {:.0e})".format(
         np.min(delta_arr), DELTA_MIN))
     print("    Omega -> {:.4f}".format(np.min(brt['Omega'])))
-    print("    Pump term z_eff''/z_eff computed using exact delta-expansion")
-    print("    No Omega^-4 singularities (all terms rational in delta)")
     print()
-    print("  SLOW-ROLL REGIME (linearized, no stiffness):")
+    print("  SLOW-ROLL REGIME:")
     if not np.isnan(DS_inflation):
-        print("    DS ~ {:.2e} => Omega = 1 - {:.2e}".format(
-            DS_inflation, DS_inflation / 2))
-        print("    BRT correction: O(DS^2) ~ {:.2e} (NEGLIGIBLE)".format(
-            DS_inflation**2))
-    print("    n_s = {:.6f}, r = {:.6f}".format(
+        print("    DS ~ {:.2e} => BRT correction O(DS^2) ~ {:.2e} (negligible)".format(
+            DS_inflation, DS_inflation**2))
+    print("    n_s = {:.6f}, r = {:.6f} (analytic)".format(
         ns_brt if not np.isnan(ns_brt) else 0,
         r_brt if not np.isnan(r_brt) else 0))
     print()
     print("  OBSERVATIONAL CONSISTENCY:")
-    ns_numerical = pk_result['ns'] if pk_result is not None else ns_brt
-    r_numerical = pk_result.get('r', np.nan) if pk_result is not None else np.nan
-    if not np.isnan(ns_numerical):
-        ns_ok = abs(ns_numerical - 0.965) < 0.01
+    # Prefer analytic predictions (correct pivot) over numerical (may have wrong pivot)
+    ns_best = ns_brt if not np.isnan(ns_brt) else (pk_result['ns'] if pk_result is not None else np.nan)
+    r_best = r_brt if not np.isnan(r_brt) else (pk_result.get('r', np.nan) if pk_result is not None else np.nan)
+    alpha_s_num = pk_result.get('alpha_s', np.nan) if pk_result is not None else np.nan
+    if not np.isnan(ns_best):
+        ns_ok = abs(ns_best - 0.965) < 0.01
         print("    Planck 2018: n_s = 0.965 +/- 0.004 -> {} (model n_s = {:.4f})".format(
-            "CONSISTENT" if ns_ok else "TENSION", ns_numerical))
-    r_display = r_numerical if not np.isnan(r_numerical) else r_brt
-    if not np.isnan(r_display):
-        r_ok = r_display < 0.036
-        print("    BICEP/Keck: r < 0.036 -> {} (model r = {:.4f})".format(
-            "CONSISTENT" if r_ok else "ABOVE BOUND", r_display))
-    print()
-    print("  NOTE: n_s and r depend on the inflaton potential. m^2 phi^2 with excess")
-    print("  inflation (N >> 60) gives n_s near 1 and r ~ 0.03. Starobinsky R^2")
-    print("  gives n_s = 0.965, r = 0.003 (well within bounds). BRT corrections")
-    print("  remain negligible during slow-roll for any potential.")
+            "CONSISTENT" if ns_ok else "TENSION", ns_best))
+    if not np.isnan(r_best):
+        r_ok = r_best < 0.036
+        print("    BICEP/Keck: r < 0.036 -> {} (model r = {:.6f})".format(
+            "CONSISTENT" if r_ok else "ABOVE BOUND", r_best))
 
     if pk_result is not None:
         print()
@@ -1224,26 +1406,66 @@ def run_analysis():
             len(pk_result['k']), n_ir_pk, n_num_pk, n_uv_pk))
         pivot_idx = np.argmin(np.abs(pk_result['k'] - pk_result['k_horizon']))
         if pk_result['Pk'][pivot_idx] > 0:
-            print("    P_R(k_pivot) = {:.4e} (numerical)".format(pk_result['Pk'][pivot_idx]))
-            if not np.isnan(eps_V):
-                V_pivot = 0.5 * M_FIELD**2 * phi_pivot**2
-                P_R_analytic = V_pivot * 8.0 / (3.0 * eps_V)
-                print("    P_R(k_pivot) = {:.4e} (analytic V/(24pi^2 M_Pl^4 eps))".format(P_R_analytic))
+            print("    P_R(k_pivot) = {:.4e} (numerical, sim pivot)".format(pk_result['Pk'][pivot_idx]))
+            if not np.isnan(P_R_at_sim_pivot):
+                print("    P_R(k_pivot) = {:.4e} (analytic at sim pivot phi={:.4f})".format(
+                    P_R_at_sim_pivot, phi_sim_pivot))
+            if not np.isnan(P_R_analytic) and not np.isnan(phi_pivot):
+                print("    P_R(CMB)     = {:.4e} (analytic at CMB pivot phi={:.4f}, N*=55)".format(
+                    P_R_analytic, phi_pivot))
         if 'Pk_T' in pk_result and pk_result['Pk_T'][pivot_idx] > 0:
             print("    P_T(k_pivot) = {:.4e} (numerical)".format(pk_result['Pk_T'][pivot_idx]))
-        print("    n_s = {:.6f} (numerical, from P(k) slope)".format(pk_result['ns']))
+        print("    n_s     = {:.6f} (numerical, sim pivot)".format(pk_result['ns']))
         if not np.isnan(ns_brt):
-            print("    n_s = {:.6f} (analytic, slow-roll)".format(ns_brt))
+            print("    n_s     = {:.6f} (analytic, CMB pivot)".format(ns_brt))
+        if not np.isnan(alpha_s_analytic):
+            print("    alpha_s = {:.6e} (analytic, CMB pivot)".format(alpha_s_analytic))
         if not np.isnan(pk_result.get('r', np.nan)):
-            print("    r   = {:.6f} (numerical, P_T/P_R)".format(pk_result['r']))
+            print("    r       = {:.6f} (numerical, sim pivot)".format(pk_result['r']))
         if not np.isnan(r_brt):
-            print("    r   = {:.6f} (analytic, 16*eps_V)".format(r_brt))
+            print("    r       = {:.6f} (analytic, CMB pivot)".format(r_brt))
         wron_drifts = [m.get('wronskian_drift', np.nan) for m in pk_result['modes']
                        if m.get('method', '') not in ('IR_asymptotic', 'UV_asymptotic')]
         wron_valid = [w for w in wron_drifts if np.isfinite(w)]
         if wron_valid:
             print("    Wronskian conservation: max drift = {:.2e}".format(max(wron_valid)))
 
+        # Validation targets: compare against ANALYTIC predictions when available
+        print()
+        print("  VALIDATION TARGETS (vs analytic slow-roll predictions):")
+        targets = {'n_s': 0.9642, 'r': 0.00314, 'alpha_s': -0.00072, 'P_R': 2.1e-9}
+        # Use analytic predictions (correct pivot) over numerical (may have wrong pivot)
+        actuals_analytic = {
+            'n_s': ns_brt if not np.isnan(ns_brt) else pk_result['ns'],
+            'r': r_brt if not np.isnan(r_brt) else pk_result.get('r', np.nan),
+            'alpha_s': alpha_s_analytic if not np.isnan(alpha_s_analytic)
+                       else pk_result.get('alpha_s', np.nan),
+            'P_R': P_R_analytic if not np.isnan(P_R_analytic) else pk_result['Pk'][pivot_idx],
+        }
+        actuals_numerical = {
+            'n_s': pk_result['ns'],
+            'r': pk_result.get('r', np.nan),
+            'alpha_s': pk_result.get('alpha_s', np.nan),
+            'P_R': pk_result['Pk'][pivot_idx],
+        }
+        for key in targets:
+            tgt = targets[key]
+            act = actuals_analytic.get(key, np.nan)
+            act_num = actuals_numerical.get(key, np.nan)
+            if not np.isnan(act) and tgt != 0:
+                rel = abs(act - tgt) / abs(tgt)
+                status = "PASS" if rel < 0.05 else "CLOSE" if rel < 0.2 else "MISS"
+                extra = ""
+                if not np.isnan(act_num) and abs(act - act_num) / (abs(act) + 1e-100) > 0.01:
+                    extra = "  (num={:.4e})".format(act_num)
+                print("    {:<8s}: target={:>10.4e}  analytic={:>10.4e}  err={:.1%} [{}]{}".format(
+                    key, tgt, act, rel, status, extra))
+
 
 if __name__ == "__main__":
-    run_analysis()
+    import sys
+    if '--massive' in sys.argv:
+        pot = make_potential_massive(m=1.2e-6, phi_bounce=5.0)
+    else:
+        pot = None  # uses default POTENTIAL (Starobinsky)
+    run_analysis(pot=pot)
