@@ -1,0 +1,78 @@
+======================================================================
+BRT-Modified Mukhanov-Sasaki: LQC Bounce (m^2 phi^2 / 2)
+======================================================================
+Run date: 2026-02-28
+Runtime: ~8 minutes
+Status: COMPLETE — full regression pass
+
+[1] Solving LQC background...
+    Potential: m^2 phi^2 / 2
+    Bounce: a=1.0e-03, phi=5.00 M_Pl, phi_dot=0.9055 M_Pl^2
+    rho_bounce/rho_c = 1.000000
+    Integration: 50155 steps, t_max = 10000000 t_Pl
+    Total e-folds: 154.5
+    rho_max/rho_c = 1.0000
+
+[2] Identifying regimes...
+    Bounce at t = 0.00 t_Pl (index 0)
+    Bounce regime: 2400 points, t < 0.3 t_Pl (delta < 0.5)
+    Slow-roll regime: t=22501 to 10000000 t_Pl, 150.5 e-folds
+
+[3] Bounce regime analysis (delta-expansion)...
+    delta-expansion pump term through bounce:
+      -(1/4)(delta')^2/delta^2 at bounce: -1.0095e+02
+      +(1/2) delta''/delta     at bounce: 1.0095e+02
+      +(delta'/delta)(z0'/z0)  at bounce: -2.0190e+02
+      BRT total                at bounce: -2.0190e+02
+      z_0''/z_0               at bounce: 2.0034e+02
+      z_eff''/z_eff           at bounce: -1.5662e+00
+      WKB factor (z_eff''/z_eff, BRT):   0.6826  -> suppression e^(-S) = 5.05e-01
+      WKB factor (z_0''/z_0, standard):  11.2671  -> suppression e^(-S) = 1.28e-05
+      Bounce scale k_crit (BRT):  7.17e-02 (modes with k >> k_crit unaffected)
+      Bounce scale k_crit (std):  1.42e+01
+      -> Moderate BRT mode suppression
+
+[4] Slow-roll regime analysis...
+    Analytic predictions (m^2 phi^2 / 2, phi_pivot = 2.9721, analytic (phi_end=0.2821)):
+      phi_end = 0.2821 (eps_V = 1)
+      N_* = 55 e-folds before end of inflation
+      eps_V = 0.009009, eta_V = 0.009009
+      Standard: n_s = 0.963964, r = 0.144144
+      P_R = 1.8825e-09 (analytic, 8V/(3*eps_V))
+      BRT: n_s = 0.963964, r = 0.144144
+      Delta_n_s = 6.63e-11 (BRT correction, negligible)
+
+[7] Computing primordial power spectrum P(k)...
+    Bounce propagation: k_crit = 4.2126e-03, threshold = 4.2126e-01
+    Bounce results: 0 propagated, 280 BD-exact (k >> k_crit), 0 failed
+    k_crit (bounce) = 4.2126e-03, k_horizon = 2.4772e+35, ratio = 5.88e+37
+    Integration: 0 IR, 280 numerical (280 DOP853, 0 Radau, 0 failed), 0 UV
+    ICs: 0 bounce-propagated, 280 Bunch-Davies
+    Wronskian check: max drift = 1.06e-07, median = 2.49e-08 (280 modes)
+
+    POWER SPECTRUM RESULTS:
+      P_R(k_pivot) = 3.0498e-08
+      n_s = 0.991021
+      P_T(k_pivot) = 1.0907e-09
+      r = P_T/P_R  = 0.035764
+
+SUMMARY:
+  Potential: m^2 phi^2 / 2
+  Parameters: m = 1.2000e-06
+  phi_bounce = 5.00 M_Pl, N_inflation = 150.5 e-folds
+
+  BOUNCE-PROPAGATED ICs:
+    k_crit (bounce scale) = 4.2126e-03
+    k_horizon / k_crit = 5.88e+37 (all CMB modes far above bounce scale)
+    Scalar: 0 bounce-propagated, 280 BD-exact
+    Tensor: 0 bounce-propagated
+
+  PRIMORDIAL POWER SPECTRUM:
+    P_R(k_pivot) = 3.0498e-08 (numerical, sim pivot)
+    P_R(CMB)     = 1.8825e-09 (analytic at CMB pivot, N*=55)
+    n_s = 0.991021 (numerical, sim pivot)
+    n_s = 0.963964 (analytic, CMB pivot)
+    r   = 0.035764 (numerical, sim pivot)
+    r   = 0.144144 (analytic, CMB pivot)
+
+REGRESSION STATUS: PASS (identical to previous runs)

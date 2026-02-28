@@ -21,6 +21,78 @@ What IS correct in this document:
 
 ---
 
+## SESSION RESULTS (2026-02-28)
+
+Full run outputs saved in `results/` directory.
+
+### 1. Pantheon+ MCMC (gap6_emcee.py) — COMPLETE
+
+Added 1580 Pantheon+ SNe Ia (Brout et al. 2022) binned into 20 redshift bins
+(z=0.012 to z=2.0) with analytic M_B marginalization. Combined with existing
+30 CC + 7 DESI BAO = 57 total data points.
+
+**Key result**: Δχ²(BRT−ΛCDM) = **+0.40** (threshold 2.30 for 68% CL) → **BRT PASSES**
+
+| Dataset | ΛCDM χ² | BRT χ² | Δχ² |
+|---------|---------|--------|-----|
+| CC (30 pts) | 14.79 | 14.80 | +0.01 |
+| DESI BAO (7 bins) | 30.88 | 31.26 | +0.38 |
+| Pantheon+ (20 bins) | 22.28 | 22.29 | +0.02 |
+| **Total** | **67.95** | **68.35** | **+0.40** |
+
+MCMC posterior (68% CI, JWST prior ON):
+- α = 0.057 [0.029, 0.085]
+- β = 1.06 [0.49, 1.63]
+- corr(α,β) = 0.686
+- ΔS(z=12) = 0.050 (JWST mass correction ~5%)
+- 128,000 samples, acceptance 65.9%
+
+### 2. Massive Potential Regression (--massive) — COMPLETE, PASS
+
+Regression test confirms no changes from previous results:
+- n_s = 0.991021 (numerical, sim pivot)
+- P_R = 3.0498e-08 (numerical)
+- r = 0.035764 (numerical, sim pivot)
+- 0 bounce-propagated, 280 BD-exact (all CMB modes 6×10³⁷ above bounce scale)
+- Wronskian max drift = 1.06e-07
+
+### 3. Starobinsky Bounce Propagation — PARTIAL (key results obtained)
+
+First successful propagation of ALL 280 Starobinsky modes through the LQC bounce.
+Terminated after ~45 min during mode integration (bounce propagation complete).
+
+**Critical finding: k_horizon / k_crit = 4.72×10⁻⁵** — for Starobinsky, the CMB
+scale is **21,000× BELOW the bounce scale**. This means bounce physics directly
+affects CMB modes in the Starobinsky configuration (unlike the massive potential
+where all modes are 6×10³⁷ above bounce scale).
+
+Bounce propagation results (280 modes):
+- Suppression range: 0.056 to 26.3 (modes see real bounce effects)
+- Wronskian conservation: 7.67e-12 (excellent)
+- Bounce-scale diagnostic shows oscillatory suppression pattern vs k/k_crit
+- Mode integration needs optimization for the short (16.7 e-fold) Starobinsky window
+
+### Bounce-Scale Suppression Profile (both potentials consistent)
+
+| k/k_crit | |u_k|² | Suppression (dB) | Wronskian drift |
+|----------|--------|------------------|-----------------|
+| 0.01 | 24.0 | +13.8 | 4.3e-14 |
+| 0.1 | 0.70 | -1.5 | 1.2e-13 |
+| 0.3 | 10.3 | +10.1 | 5.5e-13 |
+| 0.5 | 0.17 | -7.6 | 6.1e-13 |
+| 1.0 | 0.93 | -0.3 | 1.7e-12 |
+| 2.0 | 1.13 | +0.5 | 3.6e-12 |
+| 5.0 | 0.99 | -0.1 | 7.6e-12 |
+| 10 | 0.99 | -0.0 | 1.4e-11 |
+| 100 | 1.00 | -0.0 | 1.4e-10 |
+
+Pattern: oscillatory suppression/amplification for k < k_crit,
+converging to unity (no effect) for k >> k_crit. The BRT-modified pump
+(S_brt=0.68) produces much weaker suppression than the standard pump
+(S_std=11.3) due to the near-cancellation of z₀''/z₀ by the BRT correction.
+
+---
+
 Full Simulated Claude Response to the Optimised Prompt
 Bounded Resonance Theory (BRT) – Production-Ready Numerical Implementation Plan for Primordial Power Spectrum Through the Bounce
 Here is a concrete, compute-efficient, and physically rigorous plan to compute the full primordial scalar $  \mathcal{P}_\zeta(k)  $ and tensor $  \mathcal{P}_T(k)  $ power spectra through the quantum bounce in BRT, on consumer hardware (laptop with 16–32 GB RAM, optional GPU) in under 30 minutes with < 0.1 % error on $  n_s  $ and $  r  $.
