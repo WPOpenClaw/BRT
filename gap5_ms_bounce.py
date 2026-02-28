@@ -418,6 +418,239 @@ def mode_rhs_efolds(N, y, k_val, pump_of_N, aH_of_N):
     return [vp_re, vp_im, vpp_re, vpp_im]
 
 
+# == Bounce-propagated initial conditions ====================================
+#
+# In BRT/LQC, modes that are near or below the bounce characteristic scale
+# k_crit = sqrt(max|z_eff''/z_eff|) carry "bounce memory" — their amplitude
+# and phase differ from standard Bunch-Davies.
+#
+# For modes with k >> k_crit, BD ICs are exact (the mode oscillates through
+# the bounce unperturbed). For modes with k ~ k_crit or below, the bounce
+# pump term scatters the mode, producing suppression and phase shifts.
+#
+# Implementation:
+#   Phase 1: Evolve v_k'' + (k^2 - pump(eta)) v_k = 0 in conformal time
+#            through the symmetric bounce (eta < 0 → contraction, eta > 0 → expansion).
+#            Uses LQC symmetry: pump(-eta) = pump(eta).
+#   Phase 2: Hand off (v_k, dv_k/dN) to the standard e-fold solver for slow-roll.
+#
+# The bounce is symmetric in conformal time, so we extend the pump spline
+# to negative eta via reflection: pump_symmetric(eta) = pump(|eta|).
+
+def mode_rhs_conformal(eta, y, k_val, pump_fn):
+    """
+    MS equation in conformal time: v_k'' + (k^2 - pump(eta)) v_k = 0.
+
+    y = [Re(u_k), Im(u_k), Re(du_k/deta), Im(du_k/deta)]
+    where u_k = sqrt(2k) * v_k (rescaled, O(1) amplitude).
+    """
+    u_re, u_im, up_re, up_im = y
+    pump = float(pump_fn(abs(eta)))  # symmetric pump via |eta|
+    omega_sq = k_val**2 - pump
+
+    upp_re = -omega_sq * u_re
+    upp_im = -omega_sq * u_im
+
+    return [up_re, up_im, upp_re, upp_im]
+
+
+def propagate_mode_through_bounce(k_val, pump_spl, eta_bounce_end,
+                                  rtol=1e-10, atol=1e-13):
+    """
+    Evolve a single mode through the symmetric LQC bounce in conformal time.
+
+    Sets BD ICs at eta = -eta_bounce_end (deep in contracting phase),
+    evolves through the bounce at eta = 0, and returns the mode function
+    at eta = +eta_bounce_end.
+
+    Uses the LQC symmetry: pump(-eta) = pump(eta) to extend the pump
+    spline to negative conformal times.
+
+    Parameters
+    ----------
+    k_val : float
+        Comoving wavenumber.
+    pump_spl : CubicSpline
+        Pump term z_eff''/z_eff as function of conformal time (eta >= 0).
+    eta_bounce_end : float
+        Conformal time marking end of bounce region.
+
+    Returns
+    -------
+    dict with 'u_re', 'u_im', 'up_re', 'up_im' (conformal-time derivatives),
+         'suppression' (|u_k|^2 at exit vs 1.0 for BD), 'wronskian_drift'.
+    Returns None if integration fails.
+    """
+    eta_start = -eta_bounce_end
+    eta_end = eta_bounce_end
+
+    # BD ICs at eta_start: u_k = e^{-ik*eta_start} (rescaled)
+    # e^{-ik*eta_start} = cos(k*|eta_start|) + i*sin(k*|eta_start|)
+    # since eta_start < 0: -k*eta_start = k*|eta_start|
+    phase0 = k_val * eta_bounce_end  # = k * |eta_start|
+    u_re_0 = np.cos(phase0)
+    u_im_0 = np.sin(phase0)
+    # d/deta[e^{-ik*eta}] = -ik * e^{-ik*eta}
+    up_re_0 = k_val * np.sin(phase0)    # = k * sin(k*|eta_start|)
+    up_im_0 = -k_val * np.cos(phase0)   # = -k * cos(k*|eta_start|)
+
+    y0 = [u_re_0, u_im_0, up_re_0, up_im_0]
+
+    rhs = lambda eta, y: mode_rhs_conformal(eta, y, k_val, pump_spl)
+
+    sol = solve_ivp(
+        rhs, (eta_start, eta_end), y0,
+        method='Radau',
+        rtol=rtol, atol=atol,
+        dense_output=False,
+    )
+
+    if not sol.success or len(sol.y[0]) == 0:
+        # Fallback to DOP853
+        sol = solve_ivp(
+            rhs, (eta_start, eta_end), y0,
+            method='DOP853',
+            rtol=rtol * 10, atol=atol * 10,
+            dense_output=False,
+        )
+
+    if not sol.success or len(sol.y[0]) == 0:
+        return None
+
+    u_re = sol.y[0][-1]
+    u_im = sol.y[1][-1]
+    up_re = sol.y[2][-1]
+    up_im = sol.y[3][-1]
+
+    # Amplitude relative to BD (should be 1.0 for unaffected modes)
+    amplitude_sq = u_re**2 + u_im**2
+
+    # Wronskian check: W = u_k du_k*/deta - u_k* du_k/deta = 2ik
+    # Im(u_k* du_k/deta) = u_re*up_im - u_im*up_re should equal k
+    W_check = u_re * up_im - u_im * up_re
+    wronskian_drift = abs(W_check / (-k_val) - 1.0) if k_val > 0 else np.nan
+
+    return {
+        'u_re': u_re,
+        'u_im': u_im,
+        'up_re_eta': up_re,   # d/deta derivatives
+        'up_im_eta': up_im,
+        'amplitude_sq': amplitude_sq,
+        'suppression': amplitude_sq,  # vs 1.0 for BD
+        'wronskian_drift': wronskian_drift,
+        'n_steps': len(sol.t),
+    }
+
+
+def propagate_modes_through_bounce(k_arr, pump_spl, eta_bounce_end,
+                                   k_crit_factor=100.0, verbose=True):
+    """
+    Propagate all modes below k_crit through the symmetric bounce.
+
+    Modes with k > k_crit_factor * k_crit skip bounce propagation (BD ICs exact).
+    Modes with k <= k_crit_factor * k_crit are evolved through the full bounce.
+
+    Parameters
+    ----------
+    k_arr : array
+        Comoving wavenumber array.
+    pump_spl : CubicSpline
+        Conformal-time pump spline z_eff''/z_eff (eta >= 0 only).
+    eta_bounce_end : float
+        Conformal time marking end of bounce window.
+    k_crit_factor : float
+        Modes with k > k_crit_factor * k_crit use BD ICs.
+
+    Returns
+    -------
+    dict mapping k_val -> bounce IC dict, plus 'k_crit' and 'diagnostics'.
+    """
+    # Determine bounce characteristic scale
+    eta_eval = np.linspace(pump_spl.x[0], min(eta_bounce_end, pump_spl.x[-1]), 5000)
+    pump_vals = pump_spl(eta_eval)
+    pump_pos_max = max(np.max(pump_vals), 0.0)
+    k_crit = np.sqrt(pump_pos_max) if pump_pos_max > 0 else 0.0
+    k_threshold = k_crit_factor * k_crit
+
+    n_bounce = 0
+    n_skip = 0
+    n_fail = 0
+    bounce_ics = {}
+
+    if verbose:
+        print("    Bounce propagation: k_crit = {:.4e}, threshold = {:.4e}".format(
+            k_crit, k_threshold))
+
+    for k_val in k_arr:
+        if k_val > k_threshold:
+            n_skip += 1
+            continue
+
+        result = propagate_mode_through_bounce(k_val, pump_spl, eta_bounce_end)
+        if result is not None:
+            bounce_ics[k_val] = result
+            n_bounce += 1
+        else:
+            n_fail += 1
+
+    if verbose:
+        print("    Bounce results: {} propagated, {} BD-exact (k >> k_crit), {} failed".format(
+            n_bounce, n_skip, n_fail))
+        if n_bounce > 0:
+            supps = [bounce_ics[k]['suppression'] for k in bounce_ics]
+            print("    Suppression range: {:.4e} to {:.4e} (1.0 = no change)".format(
+                min(supps), max(supps)))
+            wrons = [bounce_ics[k]['wronskian_drift'] for k in bounce_ics
+                     if np.isfinite(bounce_ics[k]['wronskian_drift'])]
+            if wrons:
+                print("    Wronskian conservation (bounce): max drift = {:.2e}".format(
+                    max(wrons)))
+
+    return {
+        'ics': bounce_ics,
+        'k_crit': k_crit,
+        'k_threshold': k_threshold,
+        'n_propagated': n_bounce,
+        'n_skipped': n_skip,
+    }
+
+
+def diagnose_bounce_scale_modes(pump_spl, eta_bounce_end, verbose=True):
+    """
+    Diagnostic: integrate test modes near k_crit through the bounce.
+
+    Shows the actual suppression as a function of k/k_crit to verify
+    that the bounce propagation is working correctly.
+    """
+    eta_eval = np.linspace(pump_spl.x[0], min(eta_bounce_end, pump_spl.x[-1]), 5000)
+    pump_vals = pump_spl(eta_eval)
+    pump_pos_max = max(np.max(pump_vals), 0.0)
+    k_crit = np.sqrt(pump_pos_max) if pump_pos_max > 0 else 1.0
+
+    # Test modes spanning from well below to well above k_crit
+    k_test_ratios = [0.01, 0.1, 0.3, 0.5, 1.0, 2.0, 5.0, 10.0, 50.0, 100.0]
+    k_test = [r * k_crit for r in k_test_ratios]
+
+    if verbose:
+        print("\n    Bounce-scale mode diagnostic (k_crit = {:.4e}):".format(k_crit))
+        print("    {:>10s}  {:>10s}  {:>12s}  {:>12s}  {:>10s}  {:>8s}".format(
+            "k/k_crit", "k", "|u_k|^2", "suppression", "W_drift", "steps"))
+
+    for i, k_val in enumerate(k_test):
+        if k_val < 1e-6:
+            continue  # skip near-zero k
+        result = propagate_mode_through_bounce(k_val, pump_spl, eta_bounce_end)
+        if result is not None:
+            supp_db = 10 * np.log10(max(result['amplitude_sq'], 1e-300))
+            if verbose:
+                print("    {:>10.3f}  {:>10.4e}  {:>12.4e}  {:>10.1f} dB  {:>10.2e}  {:>8d}".format(
+                    k_test_ratios[i], k_val, result['amplitude_sq'],
+                    supp_db, result['wronskian_drift'], result['n_steps']))
+        elif verbose:
+            print("    {:>10.3f}  {:>10.4e}  FAILED".format(
+                k_test_ratios[i], k_val))
+
+
 def determine_windows(eta_arr, DS_arr):
     """
     Determine integration window boundaries (Opt 2).
@@ -463,7 +696,7 @@ def find_horizon_exit_N(k_val, N_arr, aH_arr):
 
 
 def integrate_single_mode(k_val, N_start, N_end, pump_of_N, aH_of_N, z_eff_of_N,
-                          N_bounce_end=None):
+                          N_bounce_end=None, bounce_ic=None):
     """
     Integrate a single k-mode in e-fold time N = ln(a).
 
@@ -478,15 +711,34 @@ def integrate_single_mode(k_val, N_start, N_end, pump_of_N, aH_of_N, z_eff_of_N,
     REGIME-AWARE SOLVER: If N_bounce_end is provided and N_start < N_bounce_end,
     uses Radau (stiff solver) directly instead of attempting DOP853 first.
 
-    Returns dict with: 'k', 'Pk', 'u_k_sq', 'z_eff_exit', 'n_steps', 'method'
+    Returns dict with: 'k', 'Pk', 'u_k_sq', 'z_eff_exit', 'n_steps', 'method',
+                        'ic_source' ('BD' or 'bounce')
+    bounce_ic : dict, optional
+        Bounce-propagated IC from propagate_mode_through_bounce().
+        Contains 'u_re', 'u_im', 'up_re_eta', 'up_im_eta' (conformal-time derivs).
+        If provided, these replace the standard BD ICs.
     """
     rhs = lambda N, y: mode_rhs_efolds(N, y, k_val, pump_of_N, aH_of_N)
 
-    # Rescaled BD initial conditions: u_k = sqrt(2k) * v_k
-    # |u_k|_init = 1  (O(1) for ALL modes — solver atol works correctly)
-    # du_k/dN = -ik/aH
     aH_start = float(aH_of_N(N_start))
-    y0 = [1.0, 0.0, 0.0, -k_val / max(aH_start, 1e-30)]
+
+    if bounce_ic is not None:
+        # Bounce-propagated ICs: convert d/deta to d/dN
+        # dv/dN = dv/deta * deta/dN = dv/deta / (aH)
+        aH_safe = max(aH_start, 1e-30)
+        y0 = [
+            bounce_ic['u_re'],
+            bounce_ic['u_im'],
+            bounce_ic['up_re_eta'] / aH_safe,
+            bounce_ic['up_im_eta'] / aH_safe,
+        ]
+        ic_source = 'bounce'
+    else:
+        # Standard rescaled BD initial conditions: u_k = sqrt(2k) * v_k
+        # |u_k|_init = 1  (O(1) for ALL modes — solver atol works correctly)
+        # du_k/dN = -ik/aH
+        y0 = [1.0, 0.0, 0.0, -k_val / max(aH_start, 1e-30)]
+        ic_source = 'BD'
 
     # Regime-aware solver selection
     if N_bounce_end is not None and N_start < N_bounce_end:
@@ -549,6 +801,7 @@ def integrate_single_mode(k_val, N_start, N_end, pump_of_N, aH_of_N, z_eff_of_N,
         'z_eff_exit': z_eff_end,
         'N_exit': N_end,
         'method': method_used,
+        'ic_source': ic_source,
         'n_steps': len(sol.t) if sol.success else 0,
         'wronskian_drift': wronskian_drift,
     }
@@ -606,9 +859,17 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
     u_spl = build_log_delta_spline(eta_mono, delta_eta)
     pump_spl = build_pump_spline(eta_mono, u_spl, spls['z0'])
 
+    # Tensor pump in conformal time: a_eff''/a_eff where a_eff = sqrt(delta)*a
+    # Same log-delta formula but with a(eta) replacing z_0(eta)
+    a_eta = a_arr[mono_mask]
+    a_spl = CubicSpline(eta_mono, a_eta)
+    pump_T_spl = build_pump_spline(eta_mono, u_spl, a_spl)
+
     if verbose:
         pump_max = np.max(np.abs(pump_spl(eta_mono)))
-        print("    Log-delta pump spline: max |pump| = {:.4e}".format(pump_max))
+        pump_T_max = np.max(np.abs(pump_T_spl(eta_mono)))
+        print("    Log-delta pump spline: max |pump_S| = {:.4e}, |pump_T| = {:.4e}".format(
+            pump_max, pump_T_max))
 
     # -- 3. Build e-fold coordinate system from FULL data --
     # Critical: use ALL data points (not just eta-monotonic subset)
@@ -728,10 +989,50 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
         print("    Bounce regime ends at N = {:.1f} (DS < {})".format(
             N_bounce_end, BOUNCE_DS_THRESHOLD))
 
+    # -- 5b. Bounce-propagated initial conditions --
+    # For modes with k <= k_crit_factor * k_crit, propagate through the
+    # symmetric LQC bounce to obtain modified ICs that carry bounce memory.
+    # For modes with k >> k_crit, BD ICs are exact (WKB adiabatic theorem).
+    #
+    # The conformal-time pump spline pump_spl gives z_eff''/z_eff(eta).
+    # We use the LQC symmetry pump(-eta) = pump(eta) to extend to eta < 0.
+
+    # Find eta where bounce regime ends (DS < threshold)
+    DS_eta = DS_arr[mono_mask]
+    bounce_eta_indices = np.where(DS_eta > 0.01)[0]  # wider region for mode propagation
+    if len(bounce_eta_indices) > 0:
+        eta_bounce_exit = eta_mono[bounce_eta_indices[-1]]
+    else:
+        eta_bounce_exit = eta_mono[min(100, len(eta_mono) - 1)]
+
+    # Propagate modes through bounce
+    bounce_result = propagate_modes_through_bounce(
+        k_arr, pump_spl, eta_bounce_exit, k_crit_factor=100.0, verbose=verbose)
+    bounce_ics = bounce_result['ics']
+    k_crit_bounce = bounce_result['k_crit']
+
+    # Also run bounce-scale diagnostic (modes near k_crit)
+    if verbose:
+        diagnose_bounce_scale_modes(pump_spl, eta_bounce_exit, verbose=True)
+
+    # Determine N at bounce exit for handoff (conformal time -> e-fold time)
+    # Find the N value closest to eta_bounce_exit
+    eta_of_N_spl = CubicSpline(N_mono, eta_N)
+    # eta is monotonic in N, so we can invert
+    N_at_bounce_exit = N_mono[np.argmin(np.abs(eta_N - eta_bounce_exit))]
+
+    if verbose:
+        print("\n    Bounce handoff: eta_exit = {:.4e}, N_exit = {:.1f}".format(
+            eta_bounce_exit, N_at_bounce_exit))
+        print("    k_crit (bounce) = {:.4e}, k_horizon = {:.4e}, ratio = {:.2e}".format(
+            k_crit_bounce, k_horizon,
+            k_horizon / max(k_crit_bounce, 1e-300)))
+
     # -- 6. Classify and integrate in e-fold time --
     results = []
     n_ir = n_uv = n_num = n_fail = 0
     n_radau = n_dop853 = 0
+    n_bounce_ic = 0
     total_steps = 0
 
     for i, k_val in enumerate(k_arr):
@@ -761,14 +1062,23 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
 
         else:
             # Numerical integration in e-fold time
-            # Start 5 e-folds before horizon exit (mode well sub-horizon)
-            N_start = max(N_exit - 5.0, N_mono[0])
-            # End 3 e-folds after exit (mode well frozen)
-            N_end_mode = min(N_exit + 3.0, N_mono[-1])
+            # Check if this mode has bounce-propagated ICs
+            mode_bounce_ic = bounce_ics.get(k_val, None)
+
+            if mode_bounce_ic is not None:
+                # Bounce-propagated: start at bounce exit, use propagated ICs
+                N_start = max(N_at_bounce_exit, N_mono[0])
+                N_end_mode = min(N_exit + 3.0, N_mono[-1])
+                n_bounce_ic += 1
+            else:
+                # Standard BD: start 5 e-folds before horizon exit
+                N_start = max(N_exit - 5.0, N_mono[0])
+                N_end_mode = min(N_exit + 3.0, N_mono[-1])
 
             res = integrate_single_mode(
                 k_val, N_start, N_end_mode, pump_of_N, aH_of_N, z_eff_of_N,
                 N_bounce_end=N_bounce_end,
+                bounce_ic=mode_bounce_ic,
             )
             results.append(res)
             if res['method'] == 'FAIL':
@@ -783,6 +1093,8 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
     if verbose:
         print("    Integration: {} IR, {} numerical ({} DOP853, {} Radau, {} failed), {} UV".format(
             n_ir, n_num, n_dop853, n_radau, n_fail, n_uv))
+        print("    ICs: {} bounce-propagated, {} Bunch-Davies".format(
+            n_bounce_ic, n_num - n_bounce_ic))
         print("    Total solver steps: {}".format(total_steps))
 
         # Wronskian conservation diagnostic
@@ -837,11 +1149,19 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
     # Factor: P_T / Pk_scalar_formula = 64π
     TENSOR_NORM = 64.0 * np.pi
 
+    # Tensor bounce propagation (using tensor pump a_eff''/a_eff)
+    bounce_result_T = propagate_modes_through_bounce(
+        k_arr, pump_T_spl, eta_bounce_exit, k_crit_factor=100.0, verbose=False)
+    bounce_ics_T = bounce_result_T['ics']
+
     if verbose:
         print("\n    Computing tensor power spectrum P_T(k)...")
+        print("    Tensor bounce: {} propagated, {} BD-exact".format(
+            bounce_result_T['n_propagated'], bounce_result_T['n_skipped']))
 
     tensor_results = []
     n_tensor_num = 0
+    n_tensor_bounce = 0
     for i, k_val in enumerate(k_arr):
         N_exit, exit_idx = find_horizon_exit_N(k_val, N_mono, aH_N)
 
@@ -859,11 +1179,18 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
             Pk_T = TENSOR_NORM * Pk_raw
             tensor_results.append({'k': k_val, 'Pk_T': Pk_T, 'method': 'IR_asymptotic'})
         else:
-            N_start = max(N_exit - 5.0, N_mono[0])
+            # Check for tensor bounce ICs
+            mode_bounce_ic_T = bounce_ics_T.get(k_val, None)
+            if mode_bounce_ic_T is not None:
+                N_start = max(N_at_bounce_exit, N_mono[0])
+                n_tensor_bounce += 1
+            else:
+                N_start = max(N_exit - 5.0, N_mono[0])
             N_end_mode = min(N_exit + 3.0, N_mono[-1])
             res_T = integrate_single_mode(
                 k_val, N_start, N_end_mode, pump_T_of_N, aH_of_N, a_eff_of_N,
                 N_bounce_end=N_bounce_end,
+                bounce_ic=mode_bounce_ic_T,
             )
             Pk_T = TENSOR_NORM * res_T['Pk']
             tensor_results.append({
@@ -909,7 +1236,14 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
         'modes': results,
         'tensor_modes': tensor_results,
         'pump_spl': pump_spl,
+        'pump_T_spl': pump_T_spl,
         'k_horizon': k_horizon,
+        'bounce_propagation': {
+            'k_crit': bounce_result['k_crit'],
+            'n_scalar_propagated': bounce_result['n_propagated'],
+            'n_tensor_propagated': bounce_result_T['n_propagated'],
+            'n_scalar_bd': bounce_result['n_skipped'],
+        },
     }
 
 
@@ -971,13 +1305,29 @@ def bounce_regime_analysis(t_arr, eta_arr, brt):
     d_eta = np.diff(eta_arr)
     integrand = np.sqrt(positive_pump[:-1])
     wkb_integral = np.sum(integrand * d_eta)
-    print("      Integrated WKB factor: {:.4f}".format(wkb_integral))
+
+    # Also compute standard WKB (z_0''/z_0 only, without BRT correction)
+    positive_pump_std = np.maximum(pump_std, 0.0)
+    integrand_std = np.sqrt(positive_pump_std[:-1])
+    wkb_integral_std = np.sum(integrand_std * d_eta)
+
+    # Bounce characteristic scale: k_crit = sqrt(max positive pump)
+    k_crit_brt = np.sqrt(max(np.max(positive_pump), 0.0))
+    k_crit_std = np.sqrt(max(np.max(positive_pump_std), 0.0))
+
+    print("      WKB factor (z_eff''/z_eff, BRT):   {:.4f}  -> suppression e^(-S) = {:.2e}".format(
+        wkb_integral, np.exp(-wkb_integral)))
+    print("      WKB factor (z_0''/z_0, standard):  {:.4f}  -> suppression e^(-S) = {:.2e}".format(
+        wkb_integral_std, np.exp(-wkb_integral_std)))
+    print("      Bounce scale k_crit (BRT):  {:.2e} (modes with k >> k_crit unaffected)".format(
+        k_crit_brt))
+    print("      Bounce scale k_crit (std):  {:.2e}".format(k_crit_std))
     if wkb_integral > 1.0:
-        print("      -> STRONG mode suppression (pre-inflationary erasure)")
+        print("      -> STRONG BRT mode suppression (pre-inflationary erasure)")
     elif wkb_integral > 0.1:
-        print("      -> Moderate mode suppression")
+        print("      -> Moderate BRT mode suppression")
     else:
-        print("      -> Weak mode suppression")
+        print("      -> Weak BRT mode suppression")
 
     # delta profile through the bounce
     print("\n    delta profile (delta = 1 - DS):")
@@ -1397,13 +1747,31 @@ def run_analysis(pot=None):
 
     if pk_result is not None:
         print()
+        print("  BOUNCE-PROPAGATED ICs:")
+        bp = pk_result.get('bounce_propagation', {})
+        k_crit_bp = bp.get('k_crit', 0)
+        print("    k_crit (bounce scale) = {:.4e}".format(k_crit_bp))
+        print("    k_horizon / k_crit = {:.2e} (ratio: how far CMB is from bounce scale)".format(
+            pk_result['k_horizon'] / max(k_crit_bp, 1e-300)))
+        print("    Scalar: {} bounce-propagated, {} BD-exact".format(
+            bp.get('n_scalar_propagated', 0), bp.get('n_scalar_bd', 0)))
+        print("    Tensor: {} bounce-propagated".format(bp.get('n_tensor_propagated', 0)))
+        if k_crit_bp > 0 and pk_result['k_horizon'] / k_crit_bp > 1e6:
+            print("    NOTE: All CMB modes are {:.0e}x above bounce scale.".format(
+                pk_result['k_horizon'] / k_crit_bp))
+            print("          BD ICs are exact for these modes (adiabatic theorem).")
+            print("          Bounce effects visible only at k ~ k_crit = {:.2e}".format(k_crit_bp))
+
+        print()
         print("  PRIMORDIAL POWER SPECTRUM (scalar + tensor):")
         print("    Computed via mode-by-mode integration (e-fold time, rescaled u_k)")
         n_ir_pk = sum(1 for m in pk_result['modes'] if m.get('method', '') == 'IR_asymptotic')
         n_num_pk = sum(1 for m in pk_result['modes'] if m.get('method', '') not in ('IR_asymptotic', 'UV_asymptotic'))
         n_uv_pk = sum(1 for m in pk_result['modes'] if m.get('method', '') == 'UV_asymptotic')
-        print("    {} k-modes ({} IR, {} numerical, {} UV)".format(
-            len(pk_result['k']), n_ir_pk, n_num_pk, n_uv_pk))
+        n_bounce_pk = sum(1 for m in pk_result['modes'] if m.get('ic_source', '') == 'bounce')
+        print("    {} k-modes ({} IR, {} numerical [{} bounce IC, {} BD IC], {} UV)".format(
+            len(pk_result['k']), n_ir_pk, n_num_pk, n_bounce_pk,
+            n_num_pk - n_bounce_pk, n_uv_pk))
         pivot_idx = np.argmin(np.abs(pk_result['k'] - pk_result['k_horizon']))
         if pk_result['Pk'][pivot_idx] > 0:
             print("    P_R(k_pivot) = {:.4e} (numerical, sim pivot)".format(pk_result['Pk'][pivot_idx]))
