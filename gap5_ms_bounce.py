@@ -27,7 +27,8 @@ Output: pump term through bounce, n_s, r, near-bounce suppression analysis
 """
 
 import numpy as np
-from scipy.integrate import solve_ivp
+from scipy.integrate import solve_ivp, cumulative_trapezoid
+from scipy.interpolate import CubicSpline
 
 # == Natural units: M_Pl = 1, hbar = c = 1 ================================
 # In these units: t_Pl = 1, l_Pl = 1, rho_Pl = 1
@@ -159,7 +160,572 @@ def safe_second_derivative(f, x):
     return safe_gradient(fp, x)
 
 
-# == Bounce regime: delta-expansion pump term ===============================
+def ensure_monotonic(x, y_dict=None):
+    """Filter arrays to ensure strictly monotonic x. Returns (x, mask) or (x, filtered_dict)."""
+    mask = np.ones(len(x), dtype=bool)
+    for i in range(1, len(x)):
+        if x[i] <= x[i - 1]:
+            mask[i] = False
+    x_mono = x[mask]
+    if y_dict is not None:
+        return x_mono, {k: v[mask] for k, v in y_dict.items()}, mask
+    return x_mono, mask
+
+
+# == Phase 1: Spline infrastructure (Opts 3, 4) ============================
+
+def build_conformal_time_spline(t_arr, a_arr):
+    """
+    Compute eta(t) = integral dt'/a(t') via cumulative trapezoid.
+    Returns (eta_arr, eta_of_t_spline).
+    """
+    integrand = 1.0 / np.maximum(a_arr, 1e-50)
+    eta_vals = np.zeros(len(t_arr))
+    eta_vals[1:] = cumulative_trapezoid(integrand, t_arr)
+    eta_spl = CubicSpline(t_arr, eta_vals)
+    return eta_vals, eta_spl
+
+
+def build_conformal_splines(eta_arr, z0_arr, delta_arr):
+    """
+    Build CubicSpline for z0(eta) and delta(eta) with analytic derivatives.
+    Eliminates np.gradient noise — spline derivatives are exact.
+    """
+    z0_spl = CubicSpline(eta_arr, z0_arr)
+    delta_spl = CubicSpline(eta_arr, delta_arr)
+    return {
+        'z0': z0_spl,
+        'z0_p': z0_spl.derivative(1),
+        'z0_pp': z0_spl.derivative(2),
+        'delta': delta_spl,
+        'delta_p': delta_spl.derivative(1),
+        'delta_pp': delta_spl.derivative(2),
+    }
+
+
+# == Phase 2: Log-delta reparametrization (Opt 1) ==========================
+
+def build_log_delta_spline(eta_arr, delta_arr):
+    """
+    Build spline for u(eta) = ln(delta(eta)).
+    No DELTA_MIN floor needed — u is finite for all delta > 0.
+    """
+    u_arr = np.log(np.maximum(delta_arr, 1e-300))
+    return CubicSpline(eta_arr, u_arr)
+
+
+def log_delta_pump_term(eta, u_spl, z0_spl):
+    """
+    Compute z_eff''/z_eff using log-delta parametrization (Opt 1).
+
+    u = ln(delta), delta = 1 - DS.
+    Pump = z0''/z0 + (1/2)u'' + (1/4)(u')^2 + u'*(z0'/z0)
+
+    No divisions by delta anywhere. u = -69 when delta = 1e-30 (normal float64).
+    """
+    u_p = u_spl.derivative(1)(eta)
+    u_pp = u_spl.derivative(2)(eta)
+    z0_val = z0_spl(eta)
+    z0_p = z0_spl.derivative(1)(eta)
+    z0_pp = z0_spl.derivative(2)(eta)
+
+    z0pp_over_z0 = np.where(np.abs(z0_val) > 1e-25, z0_pp / z0_val, 0.0)
+    z0p_over_z0 = np.where(np.abs(z0_val) > 1e-25, z0_p / z0_val, 0.0)
+
+    return z0pp_over_z0 + 0.5 * u_pp + 0.25 * u_p**2 + u_p * z0p_over_z0
+
+
+def build_pump_spline(eta_arr, u_spl, z0_spl):
+    """Evaluate log-delta pump term on grid and return spline for fast ODE callbacks."""
+    pump_arr = log_delta_pump_term(eta_arr, u_spl, z0_spl)
+    return CubicSpline(eta_arr, pump_arr)
+
+
+# == Phase 3: Mode integration & P(k) (Opts 6, 7, 8, 9) ===================
+
+def generate_k_modes(k_horizon, n_per_decade=8, n_decades_ir=3, n_decades_uv=2):
+    """
+    Generate non-uniform k-mode array (Opt 7).
+    ~50 modes total: dense near horizon, sparse in IR/UV tails.
+    """
+    k_min = k_horizon * 10**(-n_decades_ir)
+    k_max = k_horizon * 10**(n_decades_uv)
+
+    # Main log-spaced grid
+    n_main = n_per_decade * (n_decades_ir + n_decades_uv)
+    k_main = np.logspace(np.log10(k_min), np.log10(k_max), n_main)
+
+    # Extra clustering near horizon
+    k_near = np.logspace(np.log10(k_horizon * 0.3), np.log10(k_horizon * 3.0), 10)
+
+    k_all = np.unique(np.concatenate([k_main, k_near]))
+    return k_all
+
+
+def mode_rhs_logamp(eta, y, k_val, pump_spl):
+    """
+    MS equation in log-amplitude + phase form (Opts 6, 9).
+
+    v_k = exp(alpha + i*theta)
+    y = [alpha, theta, alpha', theta']
+
+    alpha'' = (theta')^2 - (alpha')^2 - omega_k^2
+    theta'' = -2 * alpha' * theta'
+    where omega_k^2 = k^2 - pump(eta)
+    """
+    alpha, theta, alphap, thetap = y
+    pump = float(pump_spl(eta))
+    omega_sq = k_val**2 - pump
+
+    alphapp = thetap**2 - alphap**2 - omega_sq
+    thetapp = -2.0 * alphap * thetap
+
+    return [alphap, thetap, alphapp, thetapp]
+
+
+def mode_rhs_standard(eta, y, k_val, pump_spl):
+    """
+    MS equation in standard Re/Im form (fallback).
+    y = [Re(v_k), Im(v_k), Re(v_k'), Im(v_k')]
+    """
+    v_re, v_im, vp_re, vp_im = y
+    pump = float(pump_spl(eta))
+    omega_sq = k_val**2 - pump
+    return [vp_re, vp_im, -omega_sq * v_re, -omega_sq * v_im]
+
+
+def mode_rhs_efolds(N, y, k_val, pump_of_N, aH_of_N):
+    """
+    MS equation in e-fold time N = ln(a), standard Re/Im form.
+
+    The MS equation v_k'' + (k^2 - pump)*v_k = 0 in conformal time
+    transforms to e-fold time via deta = dN/(aH):
+
+      d^2v/dN^2 + (1 - eps)*dv/dN + [(k/(aH))^2 - pump/(aH)^2]*v = 0
+
+    where eps = -d(ln H)/dN is the slow-roll parameter.
+    We compute eps from the aH spline derivative.
+    y = [Re(v_k), Im(v_k), Re(dv_k/dN), Im(dv_k/dN)]
+    """
+    v_re, v_im, vp_re, vp_im = y
+    aH = float(aH_of_N(N))
+    pump = float(pump_of_N(N))
+
+    if abs(aH) < 1e-100:
+        omega_N_sq = 0.0
+        friction = 1.0
+    else:
+        # pump_of_N returns pump/(aH)^2 (already divided in compute_Pk)
+        omega_N_sq = (k_val / aH)**2 - pump
+
+        # eps = 1 - d(ln(aH))/dN
+        daH_dN = float(aH_of_N.derivative()(N))
+        eps = 1.0 - daH_dN / aH
+        friction = 1.0 - eps
+
+    vpp_re = -friction * vp_re - omega_N_sq * v_re
+    vpp_im = -friction * vp_im - omega_N_sq * v_im
+
+    return [vp_re, vp_im, vpp_re, vpp_im]
+
+
+def bunch_davies_ic_logamp(k_val, eta_0):
+    """Bunch-Davies vacuum initial conditions in log-amplitude + phase form."""
+    alpha_0 = -0.5 * np.log(2.0 * k_val)
+    theta_0 = -k_val * eta_0
+    alphap_0 = 0.0
+    thetap_0 = -k_val
+    return [alpha_0, theta_0, alphap_0, thetap_0]
+
+
+def bunch_davies_ic_standard(k_val, eta_0):
+    """Bunch-Davies vacuum initial conditions in Re/Im form."""
+    amp = 1.0 / np.sqrt(2.0 * k_val)
+    return [amp, 0.0, 0.0, -np.sqrt(k_val / 2.0)]
+
+
+def check_wronskian_logamp(y, k_val):
+    """Check Wronskian W = 2k*exp(2*alpha). Should equal 1 for BD normalisation."""
+    alpha = y[0]
+    return 2.0 * k_val * np.exp(2.0 * alpha)
+
+
+def determine_windows(eta_arr, DS_arr):
+    """
+    Determine integration window boundaries (Opt 2).
+    Window A (DS > 0.99): deep bounce — mpmath pump verification
+    Window B (0.01 < DS < 0.99): transition — Radau
+    Window C (DS < 0.01): slow-roll — DOP853
+    Returns (eta_AB, eta_BC) or None if window doesn't exist.
+    """
+    eta_AB = None
+    eta_BC = None
+
+    # Find where DS first drops below 0.99 (leaving Window A)
+    mask_A = DS_arr > 0.99
+    if np.any(mask_A) and not np.all(mask_A):
+        idx = np.where(mask_A)[0][-1]
+        if idx + 1 < len(eta_arr):
+            eta_AB = eta_arr[idx + 1]
+
+    # Find where DS first drops below 0.01 (leaving Window B)
+    mask_B = DS_arr > 0.01
+    if np.any(mask_B) and not np.all(mask_B):
+        idx = np.where(mask_B)[0][-1]
+        if idx + 1 < len(eta_arr):
+            eta_BC = eta_arr[idx + 1]
+
+    return eta_AB, eta_BC
+
+
+def find_horizon_exit_N(k_val, N_arr, aH_arr):
+    """
+    Find e-fold number of horizon exit: where k = aH.
+    Returns (N_exit, index) or (None, None) if mode never exits.
+    """
+    diff = aH_arr - k_val
+    sign_changes = np.where(np.diff(np.sign(diff)))[0]
+    if len(sign_changes) > 0:
+        idx = sign_changes[-1]
+        f0, f1 = diff[idx], diff[idx + 1]
+        frac = -f0 / (f1 - f0) if abs(f1 - f0) > 1e-30 else 0.5
+        N_exit = N_arr[idx] + frac * (N_arr[idx + 1] - N_arr[idx])
+        return N_exit, idx
+    return None, None
+
+
+def integrate_single_mode(k_val, N_start, N_end, pump_of_N, aH_of_N, z_eff_of_N):
+    """
+    Integrate a single k-mode in e-fold time N = ln(a) (Opts 5, 6, 9).
+
+    Uses the e-fold MS equation:
+      d²v/dN² + (1-ε)dv/dN + [(k/aH)² - pump/(aH)²]*v = 0
+
+    RESCALING: We evolve u_k = sqrt(2k) * v_k so that all modes have O(1)
+    initial amplitude. The MS equation is linear, so u_k satisfies the same
+    equation. This prevents the solver's atol from swamping the signal when
+    k is large (amp = 1/sqrt(2k) ~ 10^-20 for k ~ 10^40 in Planck units).
+
+    Returns dict with: 'k', 'Pk', 'u_k_sq', 'z_eff_exit', 'n_steps', 'method'
+    """
+    rhs = lambda N, y: mode_rhs_efolds(N, y, k_val, pump_of_N, aH_of_N)
+
+    # Rescaled BD initial conditions: u_k = sqrt(2k) * v_k
+    # v_k = 1/sqrt(2k) * exp(-ik*eta)  =>  u_k = exp(-ik*eta)
+    # |u_k|_init = 1  (O(1) for ALL modes — solver atol works correctly)
+    # du_k/dN = sqrt(2k) * dv_k/dN = sqrt(2k) * (-ik/(sqrt(2k)*aH)) = -ik/aH
+    aH_start = float(aH_of_N(N_start))
+    y0 = [1.0, 0.0, 0.0, -k_val / max(aH_start, 1e-30)]
+
+    sol = solve_ivp(
+        rhs, (N_start, N_end), y0,
+        method='DOP853',
+        rtol=1e-10, atol=1e-13,
+        dense_output=False,
+    )
+
+    method_used = 'DOP853'
+    if not sol.success or len(sol.y[0]) == 0:
+        sol = solve_ivp(
+            rhs, (N_start, N_end), y0,
+            method='Radau',
+            rtol=1e-9, atol=1e-12,
+            dense_output=False,
+        )
+        method_used = 'Radau' if sol.success else 'FAIL'
+
+    if method_used != 'FAIL' and len(sol.y[0]) > 0:
+        u_re = sol.y[0][-1]
+        u_im = sol.y[1][-1]
+    else:
+        u_re, u_im = 1.0, 0.0
+
+    u_k_sq = u_re**2 + u_im**2
+    z_eff_end = float(z_eff_of_N(min(N_end, z_eff_of_N.x[-1])))
+
+    # P_R(k) = (k^3 / 2pi^2) * |v_k/z_eff|^2
+    #         = (k^3 / 2pi^2) * |u_k|^2 / (2k * z_eff^2)
+    #         = (k^2 / (4*pi^2)) * |u_k|^2 / z_eff^2
+    if abs(z_eff_end) > 1e-30:
+        Pk = (k_val**2 / (4.0 * np.pi**2)) * u_k_sq / z_eff_end**2
+    else:
+        Pk = 0.0
+
+    # Wronskian check: W_conformal = u_k du_k*/deta - u_k* du_k/deta
+    # = aH * [u_k du_k*/dN - u_k* du_k/dN] = 2i * aH * (u_im*up_re - u_re*up_im)
+    # For BD with u_k = sqrt(2k)*v_k: W_conformal = 2ki, so:
+    #   aH * (u_im*up_re - u_re*up_im) = k
+    wronskian_drift = np.nan
+    if method_used != 'FAIL' and len(sol.y[0]) > 0:
+        up_re = sol.y[2][-1]
+        up_im = sol.y[3][-1]
+        aH_end = float(aH_of_N(min(N_end, aH_of_N.x[-1])))
+        W_end = aH_end * (u_im * up_re - u_re * up_im)
+        wronskian_drift = abs(W_end / k_val - 1.0) if k_val > 0 else np.nan
+
+    return {
+        'k': k_val,
+        'Pk': Pk,
+        'u_k_sq': u_k_sq,
+        'z_eff_exit': z_eff_end,
+        'N_exit': N_end,
+        'method': method_used,
+        'n_steps': len(sol.t) if sol.success else 0,
+        'wronskian_drift': wronskian_drift,
+    }
+
+
+def analytic_ir_mode(k_val, eta_arr, z_eff_spl):
+    """
+    Super-horizon (deep IR) asymptotic: v_k ~ C * z_eff (Opt 8).
+    Growing mode dominates; C set by BD matching.
+    """
+    z_eff_0 = float(z_eff_spl(eta_arr[0]))
+    C = 1.0 / np.sqrt(2.0 * k_val) / max(abs(z_eff_0), 1e-30)
+    z_eff_end = float(z_eff_spl(eta_arr[-1]))
+    v_k_end = C * z_eff_end
+    alpha_end = np.log(max(abs(v_k_end), 1e-300))
+    return alpha_end, z_eff_end
+
+
+def analytic_uv_mode(k_val):
+    """
+    Deep UV asymptotic: v_k = 1/sqrt(2k) * exp(-ik*eta) (Opt 8).
+    Mode never exits horizon. P(k) ~ k^0 (scale-invariant).
+    """
+    alpha_end = -0.5 * np.log(2.0 * k_val)
+    return alpha_end
+
+
+def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
+               phi_arr=None, verbose=True):
+    """
+    Main P(k) computation pipeline (Phases 1-4 combined).
+
+    Uses e-fold time N = ln(a) as integration variable for mode equations.
+    This gives uniform resolution through inflation and avoids the conformal
+    time degeneracy (eta plateaus) that makes high-k integration impossible.
+
+    Returns dict: 'k', 'Pk', 'ns', 'modes', 'pump_spl', 'diagnostics'
+    """
+    # -- 1. Build conformal-time splines for pump term --
+    eta_mono, mono_mask = ensure_monotonic(eta_arr)
+    z0_eta = z0_arr[mono_mask]
+    delta_eta = delta_arr[mono_mask]
+
+    if len(eta_mono) < 20:
+        if verbose:
+            print("    ERROR: Too few monotonic eta points ({})".format(len(eta_mono)))
+        return None
+
+    spls = build_conformal_splines(eta_mono, z0_eta, delta_eta)
+
+    if verbose:
+        print("    Conformal-time splines: {} monotonic eta points".format(len(eta_mono)))
+
+    # -- 2. Log-delta pump spline (in conformal time) --
+    u_spl = build_log_delta_spline(eta_mono, delta_eta)
+    pump_spl = build_pump_spline(eta_mono, u_spl, spls['z0'])
+
+    if verbose:
+        pump_max = np.max(np.abs(pump_spl(eta_mono)))
+        print("    Log-delta pump spline: max |pump| = {:.4e}".format(pump_max))
+
+    # -- 3. Build e-fold coordinate system from FULL data --
+    # Critical: use ALL data points (not just eta-monotonic subset)
+    # because N = ln(a) is monotonic everywhere post-bounce, even when eta plateaus.
+    N_full = np.log(np.maximum(a_arr, 1e-300))
+    aH_full = a_arr * H_arr
+    z_eff_full = z_eff_arr
+    eta_full = eta_arr
+
+    # Ensure N is monotonic (a increases monotonically after bounce)
+    N_mono, N_mask = ensure_monotonic(N_full)
+    aH_N = aH_full[N_mask]
+    z_eff_N = z_eff_full[N_mask]
+    eta_N = eta_full[N_mask]
+    phi_N = phi_arr[N_mask] if phi_arr is not None else None
+
+    if len(N_mono) < 20:
+        if verbose:
+            print("    ERROR: Too few monotonic N points ({})".format(len(N_mono)))
+        return None
+
+    # Compute pump/(aH)^2 directly in e-fold coordinates.
+    # This avoids the conformal-time plateau issue.
+    # In e-fold time, the MS equation is:
+    #   v'' + (1-eps)v' + [(k/aH)^2 - pump/(aH)^2] v = 0
+    # where pump/(aH)^2 = z_eff''/(z_eff * (aH)^2)
+    # During slow-roll: z_eff ~ z_0 ~ a*dphi/H, and z_eff''/z_eff ~ 2(aH)^2
+    # so pump/(aH)^2 ~ 2. We compute this ratio directly from z_eff(N).
+    aH_of_N = CubicSpline(N_mono, aH_N)
+    z_eff_of_N = CubicSpline(N_mono, z_eff_N)
+
+    # Compute z_eff''/z_eff in conformal time from the N-based z_eff:
+    # d/deta = aH * d/dN, so z_eff'' = (aH)^2 [z_eff_NN + (1-eps) z_eff_N]
+    # where z_eff_N = dz_eff/dN, z_eff_NN = d^2z_eff/dN^2
+    # Then: pump = z_eff''/z_eff = (aH)^2 * [z_eff_NN/z_eff + (1-eps)*z_eff_N/z_eff]
+    # And pump/(aH)^2 = z_eff_NN/z_eff + (1-eps)*z_eff_N/z_eff
+    z_eff_N_deriv = z_eff_of_N.derivative(1)(N_mono)
+    z_eff_NN_deriv = z_eff_of_N.derivative(2)(N_mono)
+
+    # Epsilon from aH
+    daH_dN = aH_of_N.derivative(1)(N_mono)
+    eps_arr = 1.0 - daH_dN / np.maximum(aH_N, 1e-100)
+
+    # pump/(aH)^2 = z_eff_NN/z_eff + (1-eps)*z_eff_N/z_eff
+    z_eff_safe = np.where(np.abs(z_eff_N) > 1e-25, z_eff_N, 1e-25)
+    pump_over_aH2 = (z_eff_NN_deriv / z_eff_safe +
+                     (1.0 - eps_arr) * z_eff_N_deriv / z_eff_safe)
+    pump_over_aH2_spl = CubicSpline(N_mono, pump_over_aH2)
+
+    # Store pump_of_N = pump/(aH)^2 for mode equation (already divided)
+    pump_of_N = pump_over_aH2_spl
+
+    if verbose:
+        print("    E-fold range: N = {:.1f} to {:.1f} ({:.1f} e-folds, {} grid pts)".format(
+            N_mono[0], N_mono[-1], N_mono[-1] - N_mono[0], len(N_mono)))
+
+    # -- 4. Generate k-modes --
+    # Find end of inflation: peak aH (after which aH decreases as phi oscillates)
+    aH_peak_idx = np.argmax(aH_N)
+    N_end_infl = N_mono[aH_peak_idx]
+
+    # Pivot: 55 e-folds before end of inflation
+    N_pivot = N_end_infl - 55.0
+    if N_pivot < N_mono[0]:
+        N_pivot = N_mono[0] + 5.0
+    idx_pivot = np.searchsorted(N_mono, N_pivot)
+    aH_pivot = aH_N[min(idx_pivot, len(aH_N) - 1)]
+    k_horizon = aH_pivot
+
+    if verbose:
+        eps_pivot = float(1.0 - aH_of_N.derivative()(N_pivot) / aH_of_N(N_pivot))
+        phi_pivot_str = ""
+        if phi_N is not None:
+            phi_spl = CubicSpline(N_mono, phi_N)
+            phi_at_pivot = float(phi_spl(N_pivot))
+            phi_pivot_str = ", phi = {:.3f}".format(phi_at_pivot)
+            eps_SR = 1.0 / (4.0 * np.pi * phi_at_pivot**2)
+            ns_SR = 1.0 - 1.0 / (np.pi * phi_at_pivot**2)
+            phi_pivot_str += ", eps_SR = {:.6f}, n_s(SR) = {:.4f}".format(eps_SR, ns_SR)
+        print("    Pivot: N_* = {:.1f} (N_end = {:.1f}), aH = {:.4e}, eps = {:.6f}{}".format(
+            N_pivot, N_end_infl, aH_pivot, eps_pivot, phi_pivot_str))
+
+    k_arr = generate_k_modes(k_horizon)
+    if verbose:
+        print("    k-modes: {} modes, k_horizon = {:.4e}, range [{:.2e}, {:.2e}]".format(
+            len(k_arr), k_horizon, k_arr[0], k_arr[-1]))
+
+    # -- 5. Classify and integrate in e-fold time --
+    results = []
+    n_ir = n_uv = n_num = n_fail = 0
+    total_steps = 0
+
+    for i, k_val in enumerate(k_arr):
+        # Find horizon exit in e-fold coordinates
+        N_exit, exit_idx = find_horizon_exit_N(k_val, N_mono, aH_N)
+
+        if N_exit is None:
+            # Mode never exits horizon — deep UV asymptotic
+            Pk_val = (k_val**3 / (2.0 * np.pi**2)) / (2.0 * k_val) / max(z_eff_N[-1]**2, 1e-30)
+            results.append({
+                'k': k_val, 'Pk': Pk_val, 'method': 'UV_asymptotic', 'n_steps': 0,
+            })
+            n_uv += 1
+
+        elif exit_idx is not None and exit_idx < 10:
+            # Mode exits very early (deep IR) — super-horizon
+            z_eff_end = z_eff_N[-1]
+            z_eff_start = z_eff_N[0]
+            # Growing mode: v_k ~ z_eff, amplitude set by BD matching
+            C = 1.0 / np.sqrt(2.0 * k_val) / max(abs(z_eff_start), 1e-30)
+            v_k_sq = (C * z_eff_end)**2
+            Pk_val = (k_val**3 / (2.0 * np.pi**2)) * v_k_sq / max(z_eff_end**2, 1e-30)
+            results.append({
+                'k': k_val, 'Pk': Pk_val, 'method': 'IR_asymptotic', 'n_steps': 0,
+            })
+            n_ir += 1
+
+        else:
+            # Numerical integration in e-fold time
+            # Start 5 e-folds before horizon exit (mode well sub-horizon)
+            N_start = max(N_exit - 5.0, N_mono[0])
+            # End 3 e-folds after exit (mode well frozen)
+            N_end_mode = min(N_exit + 3.0, N_mono[-1])
+
+            res = integrate_single_mode(
+                k_val, N_start, N_end_mode, pump_of_N, aH_of_N, z_eff_of_N,
+            )
+            results.append(res)
+            if res['method'] == 'FAIL':
+                n_fail += 1
+            total_steps += res.get('n_steps', 0)
+            n_num += 1
+
+    if verbose:
+        print("    Integration: {} IR, {} numerical ({} failed), {} UV, {} total steps".format(
+            n_ir, n_num, n_fail, n_uv, total_steps))
+
+        # Wronskian conservation diagnostic
+        wron_drifts = [r.get('wronskian_drift', np.nan) for r in results
+                       if r.get('method', '') not in ('IR_asymptotic', 'UV_asymptotic')]
+        wron_valid = [w for w in wron_drifts if np.isfinite(w)]
+        if wron_valid:
+            print("    Wronskian check: max drift = {:.2e}, median = {:.2e} ({} modes)".format(
+                max(wron_valid), np.median(wron_valid), len(wron_valid)))
+
+        # Sample P(k) values near pivot
+        near_pivot_results = [r for r in results
+                              if 0.3 < r['k'] / k_horizon < 3.0
+                              and r.get('method', '') not in ('IR_asymptotic', 'UV_asymptotic')]
+        if near_pivot_results:
+            Pk_near = [r['Pk'] for r in near_pivot_results]
+            print("    Near-pivot modes: {} modes, P_R range [{:.4e}, {:.4e}]".format(
+                len(Pk_near), min(Pk_near), max(Pk_near)))
+
+    # -- 6. Assemble P(k) --
+    k_out = np.array([r['k'] for r in results])
+    Pk = np.array([r['Pk'] for r in results])
+
+    # Filter out zeros/inf for spectral index fit
+    valid = (Pk > 0) & np.isfinite(Pk)
+
+    # Fit spectral index near pivot
+    near_pivot = valid & (k_out > 0.3 * k_horizon) & (k_out < 3.0 * k_horizon)
+    if np.sum(near_pivot) > 3:
+        ln_k = np.log(k_out[near_pivot])
+        ln_P = np.log(Pk[near_pivot])
+        coeffs = np.polyfit(ln_k, ln_P, 1)
+        ns = coeffs[0] + 1.0
+    else:
+        ns = np.nan
+
+    if verbose:
+        print("\n    POWER SPECTRUM RESULTS:")
+        pivot_idx = np.argmin(np.abs(k_out - k_horizon))
+        if Pk[pivot_idx] > 0:
+            print("      P_R(k_pivot) = {:.4e}".format(Pk[pivot_idx]))
+        print("      n_s = {:.6f}".format(ns))
+
+        ir_mask = valid & (k_out < 0.1 * k_horizon)
+        if np.any(ir_mask) and Pk[pivot_idx] > 0:
+            P_ir_mean = np.mean(Pk[ir_mask])
+            suppression = P_ir_mean / Pk[pivot_idx]
+            print("      Low-ell suppression: P(k<0.1*k_pivot)/P(k_pivot) = {:.4e}".format(
+                suppression))
+
+    return {
+        'k': k_out,
+        'Pk': Pk,
+        'ns': ns,
+        'modes': results,
+        'pump_spl': pump_spl,
+        'k_horizon': k_horizon,
+    }
+
+
+# == Legacy: Bounce regime delta-expansion pump term ========================
 
 def bounce_regime_analysis(t_arr, eta_arr, brt):
     """
@@ -309,6 +875,69 @@ def verify_delta_expansion():
             DS_val, direct, delta_form, match))
 
 
+# == Log-delta vs delta-expansion cross-check ==============================
+
+def verify_log_delta_vs_delta_expansion(eta_arr, brt, delta_arr):
+    """
+    Cross-check: log-delta pump term must match delta-expansion pump term
+    everywhere delta > DELTA_MIN. This verifies Phase 2 algebra.
+    """
+    # Build monotonic arrays
+    eta_mono, mono_mask = ensure_monotonic(eta_arr)
+    z0_mono = brt['z0'][mono_mask]
+    delta_mono = delta_arr[mono_mask]
+    DS_mono = brt['DS'][mono_mask]
+
+    if len(eta_mono) < 20:
+        print("    Too few monotonic points for cross-check")
+        return
+
+    # Only check bounce region where BRT matters
+    bounce = DS_mono > 0.01
+    if np.sum(bounce) < 10:
+        print("    No significant BRT region for cross-check")
+        return
+
+    eta_b = eta_mono[bounce]
+    z0_b = z0_mono[bounce]
+    delta_b = delta_mono[bounce]
+
+    # Method 1: delta-expansion (old)
+    delta_p = safe_gradient(delta_b, eta_b)
+    delta_pp = safe_second_derivative(delta_b, eta_b)
+    z0_p = safe_gradient(z0_b, eta_b)
+    z0_pp = safe_second_derivative(z0_b, eta_b)
+    z0p_z0 = np.where(np.abs(z0_b) > 1e-25, z0_p / z0_b, 0.0)
+    z0pp_z0 = np.where(np.abs(z0_b) > 1e-25, z0_pp / z0_b, 0.0)
+    pump_old = z0pp_z0 - 0.25 * delta_p**2 / delta_b**2 + 0.5 * delta_pp / delta_b + (delta_p / delta_b) * z0p_z0
+
+    # Method 2: log-delta with splines (new)
+    spls = build_conformal_splines(eta_mono, z0_mono, delta_mono)
+    u_spl = build_log_delta_spline(eta_mono, delta_mono)
+    pump_new = log_delta_pump_term(eta_b, u_spl, spls['z0'])
+
+    # Compare (skip edges where np.gradient is noisy)
+    interior = slice(5, -5)
+    diff = np.abs(pump_new[interior] - pump_old[interior])
+    denom = np.maximum(np.abs(pump_old[interior]), 1e-30)
+    rel_err = diff / denom
+
+    # Expect agreement where delta is not near floor
+    good = delta_b[interior] > 10 * DELTA_MIN
+    if np.any(good):
+        max_err = np.max(rel_err[good])
+        med_err = np.median(rel_err[good])
+        print("    Log-delta vs delta-expansion (bounce region, {} pts):".format(np.sum(good)))
+        print("      Max relative error:    {:.2e}".format(max_err))
+        print("      Median relative error: {:.2e}".format(med_err))
+        if max_err < 0.1:
+            print("      -> CONSISTENT (differences from spline smoothing)")
+        else:
+            print("      -> WARNING: large discrepancy (check near-bounce numerics)")
+    else:
+        print("    No points with delta > 10*DELTA_MIN in bounce region")
+
+
 # == Main computation =======================================================
 
 def run_analysis():
@@ -433,29 +1062,62 @@ def run_analysis():
             sub_t_sr = sub_t_sr[mono_sr]
             sr_correction = slowroll_regime_analysis(sub_t_sr, sub_eta_sr, sub_brt_sr)
 
-        # Analytic predictions
+        # Analytic predictions using ACTUAL phi at pivot
         DS_inflation = np.mean(brt['DS'][inflation_mask & (epsilon > 0) & (epsilon < 1)])
-        N_cmb = min(N_inflation, 60.0)
-        ns_std = 1.0 - 2.0 / N_cmb
-        r_std = 8.0 / N_cmb
+
+        # Find phi at CMB pivot (55 e-folds before end of inflation)
+        N_arr = np.log(brt['a'])
+        aH_arr = brt['a'] * brt['H']
+        aH_peak_idx = np.argmax(aH_arr)
+        N_end_infl = N_arr[aH_peak_idx]
+        N_cmb_pivot = N_end_infl - 55.0
+        idx_pivot_sr = np.argmin(np.abs(N_arr - N_cmb_pivot))
+        phi_pivot = brt['phi'][idx_pivot_sr]
+
+        # Slow-roll parameters at pivot: eps_V = 1/(4*pi*phi^2) for m^2*phi^2
+        eps_V = 1.0 / (4.0 * np.pi * phi_pivot**2)
+        eta_V = eps_V  # Equal for m^2*phi^2
+
+        ns_std = 1.0 + 2.0 * eta_V - 6.0 * eps_V  # = 1 - 4*eps_V for m^2*phi^2
+        r_std = 16.0 * eps_V
         DS_corr = DS_inflation**2
         ns_brt = ns_std + DS_corr
         r_brt = r_std  # Omega^2 cancels in P_T/P_S ratio
 
-        print("\n    Analytic predictions (m^2 phi^2, N={:.0f}):".format(N_cmb))
+        print("\n    Analytic predictions (m^2 phi^2, phi_pivot = {:.2f}):".format(phi_pivot))
+        print("      eps_V = {:.6f}, eta_V = {:.6f}".format(eps_V, eta_V))
         print("      Standard: n_s = {:.6f}, r = {:.6f}".format(ns_std, r_std))
         print("      BRT:      n_s = {:.6f}, r = {:.6f}".format(ns_brt, r_brt))
         print("      Delta_n_s = {:.2e} (negligible)".format(DS_corr))
+        if phi_pivot > 4.0:
+            print("      NOTE: phi_pivot = {:.2f} is large => eps small => n_s near 1".format(phi_pivot))
+            print("            This model gives {} e-folds (>> 60), reducing the tilt.".format(
+                int(N_inflation)))
     else:
         ns_std = ns_brt = r_std = r_brt = np.nan
         DS_inflation = np.nan
+        phi_pivot = np.nan
+        eps_V = np.nan
         N_cmb = 0
 
     # ── 7. Formula verification ───────────────────────────────────────
     print("\n[5] Delta-expansion formula verification...")
     verify_delta_expansion()
 
-    # ── 8. Summary ────────────────────────────────────────────────────
+    # ── 8. Log-delta verification (Phase 2) ────────────────────────────
+    print("\n[6] Log-delta pump term verification...")
+    verify_log_delta_vs_delta_expansion(eta_arr, brt, delta_arr)
+
+    # ── 9. P(k) computation (Phase 3) ──────────────────────────────────
+    print("\n[7] Computing primordial power spectrum P(k)...")
+    pk_result = compute_Pk(
+        eta_arr, brt['DS'], brt['z0'], delta_arr,
+        brt['a'], brt['H'], brt['z_eff'],
+        phi_arr=brt['phi'],
+        verbose=True,
+    )
+
+    # ── 10. Summary ───────────────────────────────────────────────────
     print("\n" + "=" * 70)
     print("SUMMARY")
     print("=" * 70)
@@ -482,18 +1144,45 @@ def run_analysis():
         r_brt if not np.isnan(r_brt) else 0))
     print()
     print("  OBSERVATIONAL CONSISTENCY:")
-    if not np.isnan(ns_brt):
-        ns_ok = abs(ns_brt - 0.965) < 0.01
-        print("    Planck 2018: n_s = 0.965 +/- 0.004 -> {}".format(
-            "CONSISTENT" if ns_ok else "TENSION (m^2 phi^2)"))
+    ns_numerical = pk_result['ns'] if pk_result is not None else ns_brt
+    if not np.isnan(ns_numerical):
+        ns_ok = abs(ns_numerical - 0.965) < 0.01
+        print("    Planck 2018: n_s = 0.965 +/- 0.004 -> {} (model n_s = {:.4f})".format(
+            "CONSISTENT" if ns_ok else "TENSION", ns_numerical))
     if not np.isnan(r_brt):
         r_ok = r_brt < 0.036
-        print("    BICEP/Keck: r < 0.036 -> {}".format(
-            "CONSISTENT" if r_ok else "ABOVE BOUND (m^2 phi^2)"))
+        print("    BICEP/Keck: r < 0.036 -> {} (model r = {:.4f})".format(
+            "CONSISTENT" if r_ok else "ABOVE BOUND", r_brt))
     print()
-    print("  NOTE: r ~ 0.13 tension is a property of the m^2 phi^2 potential,")
-    print("  not BRT. Starobinsky R^2 gives n_s=0.965, r=0.003 (within bounds).")
-    print("  BRT corrections remain negligible during slow-roll for any potential.")
+    print("  NOTE: n_s and r depend on the inflaton potential. m^2 phi^2 with excess")
+    print("  inflation (N >> 60) gives n_s near 1 and r ~ 0.03. Starobinsky R^2")
+    print("  gives n_s = 0.965, r = 0.003 (well within bounds). BRT corrections")
+    print("  remain negligible during slow-roll for any potential.")
+
+    if pk_result is not None:
+        print()
+        print("  PRIMORDIAL POWER SPECTRUM P(k):")
+        print("    Computed via mode-by-mode integration (e-fold time, rescaled u_k)")
+        n_ir_pk = sum(1 for m in pk_result['modes'] if m.get('method', '') == 'IR_asymptotic')
+        n_num_pk = sum(1 for m in pk_result['modes'] if m.get('method', '') not in ('IR_asymptotic', 'UV_asymptotic'))
+        n_uv_pk = sum(1 for m in pk_result['modes'] if m.get('method', '') == 'UV_asymptotic')
+        print("    {} k-modes ({} IR, {} numerical, {} UV)".format(
+            len(pk_result['k']), n_ir_pk, n_num_pk, n_uv_pk))
+        pivot_idx = np.argmin(np.abs(pk_result['k'] - pk_result['k_horizon']))
+        if pk_result['Pk'][pivot_idx] > 0:
+            print("    P_R(k_pivot) = {:.4e} (numerical)".format(pk_result['Pk'][pivot_idx]))
+            if not np.isnan(eps_V):
+                V_pivot = 0.5 * M_FIELD**2 * phi_pivot**2
+                P_R_analytic = V_pivot * 8.0 / (3.0 * eps_V)
+                print("    P_R(k_pivot) = {:.4e} (analytic V/(24pi^2 M_Pl^4 eps))".format(P_R_analytic))
+        print("    n_s = {:.6f} (numerical, from P(k) slope)".format(pk_result['ns']))
+        if not np.isnan(ns_brt):
+            print("    n_s = {:.6f} (analytic, slow-roll)".format(ns_brt))
+        wron_drifts = [m.get('wronskian_drift', np.nan) for m in pk_result['modes']
+                       if m.get('method', '') not in ('IR_asymptotic', 'UV_asymptotic')]
+        wron_valid = [w for w in wron_drifts if np.isfinite(w)]
+        if wron_valid:
+            print("    Wronskian conservation: max drift = {:.2e}".format(max(wron_valid)))
 
 
 if __name__ == "__main__":

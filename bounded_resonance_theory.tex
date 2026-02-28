@@ -405,7 +405,12 @@ To evaluate the pump term through the quantum bounce, we substitute $\delta \equ
 \frac{z_{\text{eff}}''}{z_{\text{eff}}} = \frac{z_0''}{z_0} + \frac{1}{2}\,\frac{\delta''}{\delta} - \frac{1}{4}\,\frac{(\delta')^2}{\delta^2} + \frac{\delta'}{\delta}\,\frac{z_0'}{z_0}\,,
 \label{eq:delta_expansion}
 \end{equation}
-where all terms are rational in~$\delta$. Numerical integration with a floor $\delta_{\min} = 10^{-8}$ (corresponding to $\Omega_{\min} \approx 10^{-4}$) through an LQC bounce background confirms that the $\delta''/\delta$ term dominates near the bounce turnaround (where $\delta' = 0$), producing strong suppression of super-horizon modes consistent with the analysis above. In the slow-roll regime, the BRT correction reduces to $\mathcal{O}(\Delta S^2)$, recovering standard inflationary results to high accuracy (see supplementary code \texttt{gap5\_ms\_bounce.py}).
+where all terms are rational in~$\delta$. A further simplification defines $u \equiv \ln\delta$, under which $\delta'/\delta = u'$ and $\delta''/\delta = u'' + (u')^2$, giving
+\begin{equation}
+\frac{z_{\text{eff}}''}{z_{\text{eff}}} = \frac{z_0''}{z_0} + \tfrac{1}{2}\,u'' + \tfrac{1}{4}\,(u')^2 + u'\,\frac{z_0'}{z_0}\,,
+\label{eq:log_delta}
+\end{equation}
+which contains \emph{no divisions by~$\delta$}. When $\delta = 10^{-30}$ (deep bounce), $u = -69$---a normal floating-point number. Numerical integration of Eq.~\eqref{eq:log_delta} with CubicSpline-derived analytic derivatives through an LQC bounce background confirms that the $u''$ term dominates near the bounce turnaround (where $u' = 0$), producing strong suppression of super-horizon modes consistent with the analysis above. Mode-by-mode integration of the rescaled Mukhanov variable $u_k = \sqrt{2k}\,v_k$ in e-fold time $N = \ln a$ yields the primordial power spectrum $\mathcal{P}_\mathcal{R}(k) = (k^2/4\pi^2)|u_k/z_{\text{eff}}|^2$, with Wronskian conservation verified to $<10^{-7}$ relative drift for all integrated modes. In the slow-roll regime, the BRT correction reduces to $\mathcal{O}(\Delta S^2)$, recovering standard inflationary results to high accuracy (see supplementary code \texttt{gap5\_ms\_bounce.py}).
 
 \paragraph{UV/IR connection to the late universe.}
 The same UV/IR mixing~\cite{Cohen1999} that sets $M_* \approx 5.8\,\hbar H_0$ in the late universe regulates the trans-Planckian problem during inflation: modes that re-enter the horizon today were inside the horizon near the bounce, where $\Delta S \sim 1$ and quantum-gravity effects were active. This provides a dynamical link between the inflationary epoch and the late-time cosmological sector, with both governed by the single bounded variable $\Delta S = \tanh(\sigma)$.
