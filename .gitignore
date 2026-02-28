@@ -20,3 +20,8 @@ coverage/
 *.synctex.gz
 *.bbl
 *.blg
+
+# Large data files (Pantheon+ covariance matrix = 32 MB)
+Pantheon+SH0ES_STAT+SYS.cov
+Pantheon+SH0ES_STAT.cov
+sparc_data.mrt
