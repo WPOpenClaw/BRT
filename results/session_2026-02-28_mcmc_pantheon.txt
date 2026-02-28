@@ -1,0 +1,59 @@
+======================================================================
+BRT MCMC Constraint Analysis (CC + DESI + Pantheon+)
+======================================================================
+Run date: 2026-02-28
+Runtime: ~3 minutes
+Status: COMPLETE
+
+Data: 30 CC + 7 DESI DR2 BAO + 20 Pantheon+ bins = 57 data points
+Pantheon+ bins from 1580 SNe Ia (Brout et al. 2022, ApJ 938, 110)
+Source: github.com/PantheonPlusSH0ES/DataRelease
+
+CHI-SQUARED COMPARISON (fiducial α=0.03, β=0.5):
+
+                    CC (30)   DESI (7)    P+ (20)
+  ΛCDM χ²:           14.79      30.88      22.28
+  BRT χ²:            14.80      31.26      22.29
+
+  ΛCDM total χ²:  67.95
+  BRT  total χ²:  68.35
+  Δχ² (BRT−ΛCDM): +0.404
+  Threshold (68% CL, 2 dof): 2.30
+  → BRT PASSES at 68% CL (Δχ² well below threshold)
+
+MCMC RESULTS (emcee, 32 walkers, 5000 steps, 1000 burn-in):
+
+  JWST prior: ON (Gaussian, μ=0.065, σ=0.02 on ΔS(12))
+  Acceptance fraction: 65.9%
+  Total samples used: 128000
+  Effective sample size: ~42666
+
+  POSTERIOR (68% CI):
+    α = 0.0569 [0.0285, 0.0845]
+    β = 1.056  [0.493, 1.626]
+    corr(α, β) = 0.686
+
+  POSTERIOR (95% CI):
+    α ∈ [0.0120, 0.0971]
+    β ∈ [0.163, 1.931]
+
+  DERIVED QUANTITIES (at median):
+    ΔS(z=12) = 0.0499 (JWST mass correction ~5%)
+    α/β (saturation) = 0.0539
+
+  BEST-FIT:
+    α = 0.0091, β = 0.055
+    χ² = 68.02 (CC: 14.80, DESI: 30.95, P+: 22.28)
+
+PANTHEON+ DIAGNOSTIC (ΛCDM):
+  χ²_P+ = 22.28, dof = 19 (20 bins - 1 M_B), reduced χ² = 1.17
+  Marginalized M_B = -19.445 (consistent with SH0ES M_B = -19.25 + H0 offset)
+  BRT Δχ²_P+ = +0.018 (essentially zero)
+
+KEY FINDINGS:
+1. BRT is statistically indistinguishable from ΛCDM at current precision
+2. Pantheon+ adds the most constraining data (1580 SNe) but BRT deviations
+   are far below measurement sensitivity
+3. The fiducial (α=0.03, β=0.5) is inside the 68% credible region
+4. Strong α-β correlation (0.686) due to the ΔS = αz/(1+βz) degeneracy
+5. JWST prior drives the posterior toward higher α/β (ΔS(12) ~ 0.05-0.07)

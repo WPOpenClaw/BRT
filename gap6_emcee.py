@@ -5,8 +5,14 @@ gap6_emcee.py — BRT MCMC constraint analysis with emcee
 Upgrades the grid search in constraint_analysis.py to proper MCMC sampling
 using the emcee affine-invariant ensemble sampler.
 
-Data: 30 cosmic chronometer H(z) + 7 DESI DR2 BAO = 37 points
+Data: 30 cosmic chronometer H(z) + 7 DESI DR2 BAO + 1580 Pantheon+ SNe Ia
+      = 37 + 20 binned SN points = 57 data points total
 Optional: JWST mass prior on ΔS(z=12) ∈ [0.03, 0.10]
+
+Pantheon+ data: Brout et al. 2022 (ApJ 938, 110), Scolnic et al. 2022
+  Public release: github.com/PantheonPlusSH0ES/DataRelease
+  1580 non-calibrator SNe (z > 0.01), inverse-variance binned into 20 bins
+  Absolute magnitude M_B marginalized analytically
 
 Output: Posterior samples, credible intervals, best-fit (α, β)
 """
@@ -83,8 +89,54 @@ desi_dr2 = [
      "DH_rd": 8.632, "DH_rd_err": 0.101, "r_MH": -0.431},
 ]
 
+# ── Pantheon+ SN Ia binned data ──────────────────────────────────────
+# Brout et al. 2022 (ApJ 938, 110), Scolnic et al. 2022
+# 1580 non-calibrator SNe (z > 0.01), inverse-variance binned into 20 bins
+# m_b_corr = standardized corrected apparent magnitude = μ + M_B
+# M_B marginalized analytically in chi2_pantheon()
+# Source: github.com/PantheonPlusSH0ES/DataRelease/Pantheon+_Data/4_DISTANCES_AND_COVAR
+pantheon_z = np.array([
+    0.01190, 0.01542, 0.02021, 0.02607, 0.03380, 0.04535, 0.05799,
+    0.07568, 0.10406, 0.13472, 0.17751, 0.23048, 0.30351, 0.38989,
+    0.51683, 0.68490, 0.84773, 1.19160, 1.46585, 2.00358])
+pantheon_mb = np.array([
+    14.29394, 14.77536, 15.37332, 15.90509, 16.53212, 17.14550, 17.69717,
+    18.32611, 19.08514, 19.65034, 20.28983, 20.92880, 21.61824, 22.24553,
+    22.94228, 23.67644, 24.19554, 25.37219, 25.70822, 26.48561])
+pantheon_mb_err = np.array([
+    0.05384, 0.03080, 0.02368, 0.01793, 0.01748, 0.02233, 0.02862,
+    0.02880, 0.03872, 0.02110, 0.01624, 0.01464, 0.01389, 0.01628,
+    0.01958, 0.02499, 0.07246, 0.08792, 0.10576, 0.17338])
+pantheon_n_per_bin = np.array([
+    30, 78, 94, 140, 124, 66, 38, 44, 23, 70,
+    116, 172, 196, 143, 116, 94, 12, 12, 9, 3])
+
 
 # ── Likelihood ────────────────────────────────────────────────────────
+def mu_model(z, alpha, beta):
+    """BRT distance modulus: μ = 5 log10(d_L / Mpc) + 25."""
+    dm = D_M(z, alpha, beta)
+    dl = (1.0 + z) * dm  # luminosity distance in Mpc
+    return 5.0 * np.log10(dl) + 25.0
+
+def chi2_pantheon(alpha, beta):
+    """Pantheon+ χ² with analytic M_B marginalization.
+
+    The observed m_b = μ + M_B, so residual Δ_i = m_b_i - μ_model(z_i).
+    Marginalizing over M_B analytically:
+      χ² = A - B²/C
+    where A = Σ(Δ_i/σ_i)², B = Σ(Δ_i/σ_i²), C = Σ(1/σ_i²).
+    """
+    mu_pred = np.array([mu_model(z, alpha, beta) for z in pantheon_z])
+    delta = pantheon_mb - mu_pred  # includes unknown M_B offset
+    inv_var = 1.0 / pantheon_mb_err**2
+
+    A = np.sum(delta**2 * inv_var)
+    B = np.sum(delta * inv_var)
+    C = np.sum(inv_var)
+
+    return A - B**2 / C
+
 def chi2_cc(alpha, beta):
     z, H_obs, sigma = cc_data.T
     H_pred = np.array([H_BRT(zi, alpha, beta) for zi in z])
@@ -107,7 +159,7 @@ def chi2_desi(alpha, beta):
     return chi2
 
 def chi2_total(alpha, beta):
-    return chi2_cc(alpha, beta) + chi2_desi(alpha, beta)
+    return chi2_cc(alpha, beta) + chi2_desi(alpha, beta) + chi2_pantheon(alpha, beta)
 
 
 # ── Priors and posterior ──────────────────────────────────────────────
@@ -190,15 +242,34 @@ def metropolis_hastings(log_post, theta0, n_steps=10000, step_size=None):
 # ── Main ──────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     print("=" * 65)
-    print("BRT MCMC Constraint Analysis")
+    print("BRT MCMC Constraint Analysis (CC + DESI + Pantheon+)")
     print("=" * 65)
 
-    # Fiducial check
-    chi2_lcdm = chi2_total(1e-8, 0.5)
-    chi2_fid = chi2_total(0.03, 0.5)
-    print("\n  ΛCDM χ²:    {:.2f}".format(chi2_lcdm))
-    print("  BRT χ²:     {:.2f}".format(chi2_fid))
-    print("  Δχ²:        {:+.2f}".format(chi2_fid - chi2_lcdm))
+    # Fiducial check — separate χ² contributions
+    a_lcdm, b_lcdm = 1e-8, 0.5
+    a_fid, b_fid = 0.03, 0.5
+
+    chi2_cc_l = chi2_cc(a_lcdm, b_lcdm)
+    chi2_cc_f = chi2_cc(a_fid, b_fid)
+    chi2_d_l = chi2_desi(a_lcdm, b_lcdm)
+    chi2_d_f = chi2_desi(a_fid, b_fid)
+    chi2_p_l = chi2_pantheon(a_lcdm, b_lcdm)
+    chi2_p_f = chi2_pantheon(a_fid, b_fid)
+    chi2_lcdm = chi2_cc_l + chi2_d_l + chi2_p_l
+    chi2_fid = chi2_cc_f + chi2_d_f + chi2_p_f
+
+    print("\n  Data: 30 CC + 7 DESI DR2 BAO + 20 Pantheon+ bins = 57 points")
+    print("  Pantheon+ bins from 1580 SNe Ia (Brout et al. 2022)")
+    print("\n  {:18s} {:>10s} {:>10s} {:>10s}".format(
+        "", "CC (30)", "DESI (7)", "P+ (20)"))
+    print("  {:18s} {:10.2f} {:10.2f} {:10.2f}".format(
+        "ΛCDM χ²:", chi2_cc_l, chi2_d_l, chi2_p_l))
+    print("  {:18s} {:10.2f} {:10.2f} {:10.2f}".format(
+        "BRT χ²:", chi2_cc_f, chi2_d_f, chi2_p_f))
+    print("\n  ΛCDM total χ²:  {:.2f}".format(chi2_lcdm))
+    print("  BRT  total χ²:  {:.2f}".format(chi2_fid))
+    print("  Δχ² (BRT−ΛCDM): {:+.3f}".format(chi2_fid - chi2_lcdm))
+    print("  Threshold (68% CL, 2 dof): 2.30")
 
     # MCMC settings
     ndim = 2
@@ -276,8 +347,13 @@ if __name__ == "__main__":
     best_idx = np.argmax(log_prob)
     alpha_best = samples[best_idx, 0]
     beta_best = samples[best_idx, 1]
+    chi2_best = chi2_total(alpha_best, beta_best)
     print("\n  Best-fit: α = {:.4f}, β = {:.3f}".format(alpha_best, beta_best))
-    print("  Best-fit χ² = {:.2f}".format(chi2_total(alpha_best, beta_best)))
+    print("  Best-fit χ² = {:.2f} (CC: {:.2f}, DESI: {:.2f}, P+: {:.2f})".format(
+        chi2_best,
+        chi2_cc(alpha_best, beta_best),
+        chi2_desi(alpha_best, beta_best),
+        chi2_pantheon(alpha_best, beta_best)))
 
     # 95% credible intervals
     alpha_95lo = np.percentile(alpha_samples, 2.5)
