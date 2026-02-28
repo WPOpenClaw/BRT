@@ -39,14 +39,13 @@ All predictions recover GR/$\Lambda$CDM exactly at $\Delta S \to 0$ (solar-syste
 \section{Cosmological Expansion History: \texorpdfstring{$H(z)$}{H(z)} and Luminosity Distance}
 \label{sec:test_cosmo}
 
-\paragraph{Already in paper.}
-Grid search on 34 $H(z)$ points (30 cosmic chronometers + 4 early BAO) gives fiducial $(\alpha, \beta) = (0.03, 0.5)$ inside 68\% CL ($\Delta\chi^2 = -0.04$ vs $\Lambda$CDM). The $d_L$ deviation is $< 0.016\%$ at $z = 2$ (Table~2 of the main paper), well below Pantheon+ bin precision ($\sim$1\%).
+\paragraph{Already performed.}
+MCMC analysis (\texttt{emcee}, 32 walkers, 5000 steps) on 57 data points (30 cosmic chronometers + 7 DESI DR2 BAO + 20 Pantheon+ bins from 1580 SNe Ia with analytic $M_B$ marginalization) gives fiducial $(\alpha, \beta) = (0.03, 0.5)$ inside 68\% CL ($\Delta\chi^2 = +0.40$ vs $\Lambda$CDM). Posterior: $\alpha = 0.057\;[0.029,\,0.085]$, $\beta = 1.06\;[0.49,\,1.63]$ (68\% CI). The $d_L$ deviation is $< 0.016\%$ at $z = 2$, well below Pantheon+ bin precision ($\sim$1\%). Per-dataset breakdown: CC ($+0.01$), DESI ($+0.38$), Pantheon+ ($+0.02$).
 
-\paragraph{2026 upgrades (immediate, high-impact).}
+\paragraph{Remaining upgrades.}
 \begin{itemize}
-\item \textbf{DESI DR2 BAO} (March 2025 release): Sub-percent precision $H(z)$ and angular-diameter distance from $>$14 million galaxies/quasars, $z = 0.2$--$2.3$. Includes Ly$\alpha$ forest at $z > 2$ (0.65\% precision on BAO scale). DESI DR2 alone is consistent with $\Lambda$CDM; combined with CMB + SNe prefers evolving dark energy at 2.8--4.2$\sigma$ in CPL parametrization.
-\item \textbf{Full Pantheon+} (1701 SNe Ia): Distance-modulus precision improved by factor $\sim$2 at $z < 0.1$; systematic floor $\sim$0.01--0.02 mag.
-\item \textbf{Recommended analysis:} Full MCMC (\texttt{emcee} or \texttt{dynesty}) on joint likelihood $\chi^2_{\text{total}} = \chi^2_{H(z)} + \chi^2_{\text{Pantheon+}} + \text{Planck CMB priors}$. Compute $\Delta\chi^2$, AIC, and Bayes factor vs $\Lambda$CDM. Current BRT deviations remain $<$0.02\% at $z < 2$ (still undetectable), but the high-$z$ ($z > 10$) JWST anchor fixes $\alpha/\beta$ tightly.
+\item \textbf{Full Pantheon+ covariance}: Current analysis uses 20 binned distance moduli; the full $1701 \times 1701$ covariance matrix is available but not yet incorporated.
+\item \textbf{LSST (2026+)}: Will improve systematics by an order of magnitude; BRT deviations at $z < 2$ may become detectable when systematic floors are reduced below $\sim$0.01\%.
 \end{itemize}
 
 \paragraph{Falsification criteria.}
