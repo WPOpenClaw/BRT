@@ -243,10 +243,10 @@ def build_pump_spline(eta_arr, u_spl, z0_spl):
 
 # == Phase 3: Mode integration & P(k) (Opts 6, 7, 8, 9) ===================
 
-def generate_k_modes(k_horizon, n_per_decade=8, n_decades_ir=3, n_decades_uv=2):
+def generate_k_modes(k_horizon, n_per_decade=25, n_decades_ir=5, n_decades_uv=5):
     """
-    Generate non-uniform k-mode array (Opt 7).
-    ~50 modes total: dense near horizon, sparse in IR/UV tails.
+    Generate non-uniform k-mode array.
+    ~250+ modes total: 25/decade over 10 decades, dense near horizon.
     """
     k_min = k_horizon * 10**(-n_decades_ir)
     k_max = k_horizon * 10**(n_decades_uv)
@@ -255,43 +255,11 @@ def generate_k_modes(k_horizon, n_per_decade=8, n_decades_ir=3, n_decades_uv=2):
     n_main = n_per_decade * (n_decades_ir + n_decades_uv)
     k_main = np.logspace(np.log10(k_min), np.log10(k_max), n_main)
 
-    # Extra clustering near horizon
-    k_near = np.logspace(np.log10(k_horizon * 0.3), np.log10(k_horizon * 3.0), 10)
+    # Extra clustering near horizon (30 points in ±0.5 decades)
+    k_near = np.logspace(np.log10(k_horizon * 0.3), np.log10(k_horizon * 3.0), 30)
 
     k_all = np.unique(np.concatenate([k_main, k_near]))
     return k_all
-
-
-def mode_rhs_logamp(eta, y, k_val, pump_spl):
-    """
-    MS equation in log-amplitude + phase form (Opts 6, 9).
-
-    v_k = exp(alpha + i*theta)
-    y = [alpha, theta, alpha', theta']
-
-    alpha'' = (theta')^2 - (alpha')^2 - omega_k^2
-    theta'' = -2 * alpha' * theta'
-    where omega_k^2 = k^2 - pump(eta)
-    """
-    alpha, theta, alphap, thetap = y
-    pump = float(pump_spl(eta))
-    omega_sq = k_val**2 - pump
-
-    alphapp = thetap**2 - alphap**2 - omega_sq
-    thetapp = -2.0 * alphap * thetap
-
-    return [alphap, thetap, alphapp, thetapp]
-
-
-def mode_rhs_standard(eta, y, k_val, pump_spl):
-    """
-    MS equation in standard Re/Im form (fallback).
-    y = [Re(v_k), Im(v_k), Re(v_k'), Im(v_k')]
-    """
-    v_re, v_im, vp_re, vp_im = y
-    pump = float(pump_spl(eta))
-    omega_sq = k_val**2 - pump
-    return [vp_re, vp_im, -omega_sq * v_re, -omega_sq * v_im]
 
 
 def mode_rhs_efolds(N, y, k_val, pump_of_N, aH_of_N):
@@ -327,27 +295,6 @@ def mode_rhs_efolds(N, y, k_val, pump_of_N, aH_of_N):
     vpp_im = -friction * vp_im - omega_N_sq * v_im
 
     return [vp_re, vp_im, vpp_re, vpp_im]
-
-
-def bunch_davies_ic_logamp(k_val, eta_0):
-    """Bunch-Davies vacuum initial conditions in log-amplitude + phase form."""
-    alpha_0 = -0.5 * np.log(2.0 * k_val)
-    theta_0 = -k_val * eta_0
-    alphap_0 = 0.0
-    thetap_0 = -k_val
-    return [alpha_0, theta_0, alphap_0, thetap_0]
-
-
-def bunch_davies_ic_standard(k_val, eta_0):
-    """Bunch-Davies vacuum initial conditions in Re/Im form."""
-    amp = 1.0 / np.sqrt(2.0 * k_val)
-    return [amp, 0.0, 0.0, -np.sqrt(k_val / 2.0)]
-
-
-def check_wronskian_logamp(y, k_val):
-    """Check Wronskian W = 2k*exp(2*alpha). Should equal 1 for BD normalisation."""
-    alpha = y[0]
-    return 2.0 * k_val * np.exp(2.0 * alpha)
 
 
 def determine_windows(eta_arr, DS_arr):
@@ -394,9 +341,10 @@ def find_horizon_exit_N(k_val, N_arr, aH_arr):
     return None, None
 
 
-def integrate_single_mode(k_val, N_start, N_end, pump_of_N, aH_of_N, z_eff_of_N):
+def integrate_single_mode(k_val, N_start, N_end, pump_of_N, aH_of_N, z_eff_of_N,
+                          N_bounce_end=None):
     """
-    Integrate a single k-mode in e-fold time N = ln(a) (Opts 5, 6, 9).
+    Integrate a single k-mode in e-fold time N = ln(a).
 
     Uses the e-fold MS equation:
       d²v/dN² + (1-ε)dv/dN + [(k/aH)² - pump/(aH)²]*v = 0
@@ -406,33 +354,43 @@ def integrate_single_mode(k_val, N_start, N_end, pump_of_N, aH_of_N, z_eff_of_N)
     equation. This prevents the solver's atol from swamping the signal when
     k is large (amp = 1/sqrt(2k) ~ 10^-20 for k ~ 10^40 in Planck units).
 
+    REGIME-AWARE SOLVER: If N_bounce_end is provided and N_start < N_bounce_end,
+    uses Radau (stiff solver) directly instead of attempting DOP853 first.
+
     Returns dict with: 'k', 'Pk', 'u_k_sq', 'z_eff_exit', 'n_steps', 'method'
     """
     rhs = lambda N, y: mode_rhs_efolds(N, y, k_val, pump_of_N, aH_of_N)
 
     # Rescaled BD initial conditions: u_k = sqrt(2k) * v_k
-    # v_k = 1/sqrt(2k) * exp(-ik*eta)  =>  u_k = exp(-ik*eta)
     # |u_k|_init = 1  (O(1) for ALL modes — solver atol works correctly)
-    # du_k/dN = sqrt(2k) * dv_k/dN = sqrt(2k) * (-ik/(sqrt(2k)*aH)) = -ik/aH
+    # du_k/dN = -ik/aH
     aH_start = float(aH_of_N(N_start))
     y0 = [1.0, 0.0, 0.0, -k_val / max(aH_start, 1e-30)]
 
+    # Regime-aware solver selection
+    if N_bounce_end is not None and N_start < N_bounce_end:
+        primary_method = 'Radau'
+        fallback_method = 'DOP853'
+    else:
+        primary_method = 'DOP853'
+        fallback_method = 'Radau'
+
     sol = solve_ivp(
         rhs, (N_start, N_end), y0,
-        method='DOP853',
+        method=primary_method,
         rtol=1e-10, atol=1e-13,
         dense_output=False,
     )
 
-    method_used = 'DOP853'
+    method_used = primary_method
     if not sol.success or len(sol.y[0]) == 0:
         sol = solve_ivp(
             rhs, (N_start, N_end), y0,
-            method='Radau',
+            method=fallback_method,
             rtol=1e-9, atol=1e-12,
             dense_output=False,
         )
-        method_used = 'Radau' if sol.success else 'FAIL'
+        method_used = fallback_method if sol.success else 'FAIL'
 
     if method_used != 'FAIL' and len(sol.y[0]) > 0:
         u_re = sol.y[0][-1]
@@ -579,8 +537,23 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
                      (1.0 - eps_arr) * z_eff_N_deriv / z_eff_safe)
     pump_over_aH2_spl = CubicSpline(N_mono, pump_over_aH2)
 
-    # Store pump_of_N = pump/(aH)^2 for mode equation (already divided)
+    # Store pump_of_N = pump/(aH)^2 for scalar mode equation (already divided)
     pump_of_N = pump_over_aH2_spl
+
+    # -- Tensor pump term --
+    # Tensor MS equation uses a_eff''/a_eff instead of z_eff''/z_eff
+    # a_eff = Omega * a = sqrt(delta) * a
+    delta_N = np.maximum(1.0 - DS_arr[N_mask], DELTA_MIN)
+    a_eff_N = np.sqrt(delta_N) * a_arr[N_mask]
+    a_eff_of_N = CubicSpline(N_mono, a_eff_N)
+
+    a_eff_N_deriv = a_eff_of_N.derivative(1)(N_mono)
+    a_eff_NN_deriv = a_eff_of_N.derivative(2)(N_mono)
+
+    a_eff_safe = np.where(np.abs(a_eff_N) > 1e-25, a_eff_N, 1e-25)
+    pump_T_over_aH2 = (a_eff_NN_deriv / a_eff_safe +
+                       (1.0 - eps_arr) * a_eff_N_deriv / a_eff_safe)
+    pump_T_of_N = CubicSpline(N_mono, pump_T_over_aH2)
 
     if verbose:
         print("    E-fold range: N = {:.1f} to {:.1f} ({:.1f} e-folds, {} grid pts)".format(
@@ -617,9 +590,22 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
         print("    k-modes: {} modes, k_horizon = {:.4e}, range [{:.2e}, {:.2e}]".format(
             len(k_arr), k_horizon, k_arr[0], k_arr[-1]))
 
-    # -- 5. Classify and integrate in e-fold time --
+    # -- 5. Determine bounce end in e-fold coordinates (for solver selection) --
+    DS_N = DS_arr[N_mask]
+    bounce_end_indices = np.where(DS_N > BOUNCE_DS_THRESHOLD)[0]
+    if len(bounce_end_indices) > 0:
+        N_bounce_end = N_mono[bounce_end_indices[-1]]
+    else:
+        N_bounce_end = N_mono[0]
+
+    if verbose:
+        print("    Bounce regime ends at N = {:.1f} (DS < {})".format(
+            N_bounce_end, BOUNCE_DS_THRESHOLD))
+
+    # -- 6. Classify and integrate in e-fold time --
     results = []
     n_ir = n_uv = n_num = n_fail = 0
+    n_radau = n_dop853 = 0
     total_steps = 0
 
     for i, k_val in enumerate(k_arr):
@@ -656,16 +642,22 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
 
             res = integrate_single_mode(
                 k_val, N_start, N_end_mode, pump_of_N, aH_of_N, z_eff_of_N,
+                N_bounce_end=N_bounce_end,
             )
             results.append(res)
             if res['method'] == 'FAIL':
                 n_fail += 1
+            elif res['method'] == 'Radau':
+                n_radau += 1
+            else:
+                n_dop853 += 1
             total_steps += res.get('n_steps', 0)
             n_num += 1
 
     if verbose:
-        print("    Integration: {} IR, {} numerical ({} failed), {} UV, {} total steps".format(
-            n_ir, n_num, n_fail, n_uv, total_steps))
+        print("    Integration: {} IR, {} numerical ({} DOP853, {} Radau, {} failed), {} UV".format(
+            n_ir, n_num, n_dop853, n_radau, n_fail, n_uv))
+        print("    Total solver steps: {}".format(total_steps))
 
         # Wronskian conservation diagnostic
         wron_drifts = [r.get('wronskian_drift', np.nan) for r in results
@@ -701,12 +693,69 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
     else:
         ns = np.nan
 
+    # -- 8. Tensor power spectrum P_T(k) --
+    # Tensor MS equation: same form as scalar but with a_eff pump.
+    # NORMALIZATION: In our units (M_Pl=1, 8πG=8π), the canonical tensor
+    # Mukhanov variable is v_T = a_eff h / sqrt(32π), so h = sqrt(32π) v_T / a_eff.
+    # P_T (both polarizations) = (16k²/π) |u_T|²/a_eff²
+    # integrate_single_mode returns k²/(4π²) |u_T|²/a_eff² (scalar formula).
+    # Factor: P_T / Pk_scalar_formula = 64π
+    TENSOR_NORM = 64.0 * np.pi
+
     if verbose:
+        print("\n    Computing tensor power spectrum P_T(k)...")
+
+    tensor_results = []
+    n_tensor_num = 0
+    for i, k_val in enumerate(k_arr):
+        N_exit, exit_idx = find_horizon_exit_N(k_val, N_mono, aH_N)
+
+        if N_exit is None:
+            # UV asymptotic: same formula as scalar but with tensor normalization
+            Pk_raw = (k_val**2 / (4.0 * np.pi**2)) / max(a_eff_N[-1]**2, 1e-30)
+            Pk_T = TENSOR_NORM * Pk_raw
+            tensor_results.append({'k': k_val, 'Pk_T': Pk_T, 'method': 'UV_asymptotic'})
+        elif exit_idx is not None and exit_idx < 10:
+            # IR asymptotic: tensor frozen mode v_T ~ C × a_eff
+            a_eff_start = a_eff_N[0]
+            C_T = 1.0 / np.sqrt(2.0 * k_val) / max(abs(a_eff_start), 1e-30)
+            v_T_sq = (C_T * a_eff_N[-1])**2
+            Pk_raw = (k_val**3 / (2.0 * np.pi**2)) * v_T_sq / max(a_eff_N[-1]**2, 1e-30)
+            Pk_T = TENSOR_NORM * Pk_raw
+            tensor_results.append({'k': k_val, 'Pk_T': Pk_T, 'method': 'IR_asymptotic'})
+        else:
+            N_start = max(N_exit - 5.0, N_mono[0])
+            N_end_mode = min(N_exit + 3.0, N_mono[-1])
+            res_T = integrate_single_mode(
+                k_val, N_start, N_end_mode, pump_T_of_N, aH_of_N, a_eff_of_N,
+                N_bounce_end=N_bounce_end,
+            )
+            Pk_T = TENSOR_NORM * res_T['Pk']
+            tensor_results.append({
+                'k': k_val, 'Pk_T': Pk_T, 'method': res_T['method'],
+                'wronskian_drift': res_T.get('wronskian_drift', np.nan),
+            })
+            n_tensor_num += 1
+
+    Pk_T = np.array([r['Pk_T'] for r in tensor_results])
+
+    # Tensor-to-scalar ratio at pivot
+    pivot_idx = np.argmin(np.abs(k_out - k_horizon))
+    if Pk[pivot_idx] > 0 and Pk_T[pivot_idx] > 0:
+        r_numerical = Pk_T[pivot_idx] / Pk[pivot_idx]
+    else:
+        r_numerical = np.nan
+
+    if verbose:
+        print("    Tensor modes: {} numerically integrated".format(n_tensor_num))
         print("\n    POWER SPECTRUM RESULTS:")
-        pivot_idx = np.argmin(np.abs(k_out - k_horizon))
         if Pk[pivot_idx] > 0:
             print("      P_R(k_pivot) = {:.4e}".format(Pk[pivot_idx]))
         print("      n_s = {:.6f}".format(ns))
+        if Pk_T[pivot_idx] > 0:
+            print("      P_T(k_pivot) = {:.4e}".format(Pk_T[pivot_idx]))
+        if not np.isnan(r_numerical):
+            print("      r = P_T/P_R  = {:.6f}".format(r_numerical))
 
         ir_mask = valid & (k_out < 0.1 * k_horizon)
         if np.any(ir_mask) and Pk[pivot_idx] > 0:
@@ -718,8 +767,11 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
     return {
         'k': k_out,
         'Pk': Pk,
+        'Pk_T': Pk_T,
         'ns': ns,
+        'r': r_numerical,
         'modes': results,
+        'tensor_modes': tensor_results,
         'pump_spl': pump_spl,
         'k_horizon': k_horizon,
     }
@@ -1145,14 +1197,16 @@ def run_analysis():
     print()
     print("  OBSERVATIONAL CONSISTENCY:")
     ns_numerical = pk_result['ns'] if pk_result is not None else ns_brt
+    r_numerical = pk_result.get('r', np.nan) if pk_result is not None else np.nan
     if not np.isnan(ns_numerical):
         ns_ok = abs(ns_numerical - 0.965) < 0.01
         print("    Planck 2018: n_s = 0.965 +/- 0.004 -> {} (model n_s = {:.4f})".format(
             "CONSISTENT" if ns_ok else "TENSION", ns_numerical))
-    if not np.isnan(r_brt):
-        r_ok = r_brt < 0.036
+    r_display = r_numerical if not np.isnan(r_numerical) else r_brt
+    if not np.isnan(r_display):
+        r_ok = r_display < 0.036
         print("    BICEP/Keck: r < 0.036 -> {} (model r = {:.4f})".format(
-            "CONSISTENT" if r_ok else "ABOVE BOUND", r_brt))
+            "CONSISTENT" if r_ok else "ABOVE BOUND", r_display))
     print()
     print("  NOTE: n_s and r depend on the inflaton potential. m^2 phi^2 with excess")
     print("  inflation (N >> 60) gives n_s near 1 and r ~ 0.03. Starobinsky R^2")
@@ -1161,7 +1215,7 @@ def run_analysis():
 
     if pk_result is not None:
         print()
-        print("  PRIMORDIAL POWER SPECTRUM P(k):")
+        print("  PRIMORDIAL POWER SPECTRUM (scalar + tensor):")
         print("    Computed via mode-by-mode integration (e-fold time, rescaled u_k)")
         n_ir_pk = sum(1 for m in pk_result['modes'] if m.get('method', '') == 'IR_asymptotic')
         n_num_pk = sum(1 for m in pk_result['modes'] if m.get('method', '') not in ('IR_asymptotic', 'UV_asymptotic'))
@@ -1175,9 +1229,15 @@ def run_analysis():
                 V_pivot = 0.5 * M_FIELD**2 * phi_pivot**2
                 P_R_analytic = V_pivot * 8.0 / (3.0 * eps_V)
                 print("    P_R(k_pivot) = {:.4e} (analytic V/(24pi^2 M_Pl^4 eps))".format(P_R_analytic))
+        if 'Pk_T' in pk_result and pk_result['Pk_T'][pivot_idx] > 0:
+            print("    P_T(k_pivot) = {:.4e} (numerical)".format(pk_result['Pk_T'][pivot_idx]))
         print("    n_s = {:.6f} (numerical, from P(k) slope)".format(pk_result['ns']))
         if not np.isnan(ns_brt):
             print("    n_s = {:.6f} (analytic, slow-roll)".format(ns_brt))
+        if not np.isnan(pk_result.get('r', np.nan)):
+            print("    r   = {:.6f} (numerical, P_T/P_R)".format(pk_result['r']))
+        if not np.isnan(r_brt):
+            print("    r   = {:.6f} (analytic, 16*eps_V)".format(r_brt))
         wron_drifts = [m.get('wronskian_drift', np.nan) for m in pk_result['modes']
                        if m.get('method', '') not in ('IR_asymptotic', 'UV_asymptotic')]
         wron_valid = [w for w in wron_drifts if np.isfinite(w)]
