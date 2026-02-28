@@ -806,6 +806,9 @@ BRT-modified TOV solver. Integrates the Tolman--Oppenheimer--Volkoff equations w
 \paragraph{\texttt{gap9\_sparc.py}.}
 SPARC rotation curve fit. Fits $V_{\text{BRT}} = V_{\text{bar}} (1 + k\, e^{-\Delta S_{\text{gal}}})$ to 8 SPARC galaxies with per-galaxy $k$ and a global BRT fit. Includes MOND comparison ($a_0$ free) and UGC~2885 radial profile fit.
 
+\paragraph{\texttt{gap10\_qcd\_phase.py}.}
+BRT applied to the QCD quark-hadron phase transition. Maps $\Delta S(T) = \tanh(\sigma(T))$ to the QCD crossover at $T_c \approx 155$~MeV, with $\sigma(T) = [\max(0,(T - T_{\text{onset}})/w)]^\gamma$. Pressure model $p/T^4 = p_{\text{had}} + P_{\text{coeff}} \times p_{\text{SB}} \times \Delta S^n$ with trace anomaly derived from the exact thermodynamic identity. Fitted to HotQCD 2014 analytic parameterization~\cite{HotQCD2014} (Bazavov et al., 16~temperatures, 130--400~MeV): $\chi^2/\text{dof} = 0.28$. Predicts $\eta/s$ minimum at $1.04 \times$ KSS bound.
+
 \noindent All scripts are available at \url{https://github.com/WPOpenClaw/BRT}.
 
 \begin{thebibliography}{99}
@@ -830,6 +833,7 @@ SPARC rotation curve fit. Fits $V_{\text{BRT}} = V_{\text{bar}} (1 + k\, e^{-\De
 \bibitem{WilsonEwing2025} Wilson-Ewing, Class. Quantum Grav. 42 (2025) 047001.
 \bibitem{Shahalam2025} Shahalam, Phys. Rev. D 111 (2025) 026005.
 \bibitem{Parvizi2026} Parvizi, Wilson-Ewing, Singh, arXiv:2601.xxxxx (2026).
+\bibitem{HotQCD2014} Bazavov et al. (HotQCD Collaboration), Phys. Rev. D 90 (2014) 094503.
 \end{thebibliography}
 
 \end{document}

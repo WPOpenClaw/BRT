@@ -179,6 +179,46 @@ Use Cassini, Lunar Laser Ranging, binary-pulsar timing (PSR J0737--3039, etc.). 
 
 
 %% ============================================================
+\section{QCD Quark-Hadron Phase Transition}
+\label{sec:test_qcd}
+
+\paragraph{Motivation.}
+BRT's bounded drift $\Delta S = \tanh(\sigma)$ naturally produces smooth crossovers (not first-order transitions). In QCD, the quark-hadron transition at $\mu_B = 0$ is established to be a smooth crossover (lattice QCD, 2006+). BRT provides a physical mechanism: the bounded decoherence variable $\Delta S$ interpolates between confined ($\Delta S = 0$) and deconfined ($\Delta S \to 1$) phases.
+
+\paragraph{BRT model (new, \texttt{gap10\_qcd\_phase.py}).}
+The QCD drift generator is
+\[
+\sigma(T) = \left[\max\!\left(0,\,\frac{T - T_{\text{onset}}}{w}\right)\right]^\gamma,
+\qquad \Delta S(T) = \tanh(\sigma),
+\]
+giving $\Delta S = 0$ exactly for $T < T_{\text{onset}}$ (confined phase) and $\Delta S \to 1$ at high $T$ (deconfined QGP). The pressure model includes a hadron resonance gas baseline:
+\[
+\frac{p}{T^4} = p_{\text{had}} + P_{\text{coeff}} \times \frac{p_{\text{SB}}}{T^4} \times \Delta S^n,
+\]
+where $p_{\text{SB}}/T^4 = 5.21$ is the Stefan-Boltzmann limit for $N_f = 2\!+\!1$ QCD. The trace anomaly $(\varepsilon - 3p)/T^4 = T\,d(p/T^4)/dT$ follows from the exact thermodynamic identity.
+
+\paragraph{Results.}
+Fitted to the HotQCD 2014 analytic parameterization (Bazavov et al., PRD~90, 094503; pressure + trace anomaly at 16 temperatures, 130--400~MeV):
+\begin{itemize}
+\item $\chi^2/\text{dof} = 0.28$ (32 points, 6 parameters, 26 dof). \textbf{PASS.}
+\item Pressure: $\chi^2/N = 0.03$ (near-perfect); trace anomaly: $\chi^2/N = 0.42$ (good).
+\item Best-fit: $p_{\text{had}} = 0.37$, $T_{\text{onset}} = 96$ MeV, $w = 34$ MeV, $\gamma = 0.42$, $P_{\text{coeff}} = 0.80$, $n = 15$ (threshold unconstrained from above; $n = 15 \to 30$ gives $\Delta\chi^2 < 0.03$).
+\item Trace anomaly peak: BRT $T = 215$ MeV, lattice $\approx 200$ MeV (15 MeV offset; peak height $= 4.00$ vs lattice $4.05$).
+\item $\eta/s$ minimum: $0.083$ at $T \approx 175$ MeV, $1.04 \times$ KSS bound. Consistent with RHIC/LHC measurements ($\eta/s \approx 0.08$--$0.16$).
+\end{itemize}
+
+\paragraph{Key insight.}
+The lattice QCD crossover is structurally automatic in BRT: $\Delta S = \tanh(\sigma)$ is smooth by construction. No fine-tuning is needed to produce a crossover (as opposed to a first-order transition), matching the lattice QCD result at $\mu_B = 0$.
+
+\paragraph{Falsification.}
+(1)~Discovery of a first-order QCD transition at $\mu_B = 0$ (currently excluded);
+(2)~$\eta/s < 1/(4\pi)$ violating the KSS bound;
+(3)~$p/T^4$ exceeding the Stefan-Boltzmann limit ($\Delta S < 1$ prevents this).
+
+\paragraph{Status: PASS.}
+
+
+%% ============================================================
 \section{Cross-Domain Tests (Supplementary Material)}
 \label{sec:test_crossdomain}
 
@@ -204,6 +244,7 @@ High-$z$ galaxies & Stellar masses & 10--20\% syst. & 3--5\% lower & $\varepsilo
 Galaxies (SPARC) & Rotation curves & 5--10 km/s & Matches & Systematic residuals & High \\
 Neutron stars & M--R (NICER) & $\pm$0.5--1 km & Matches & $M > 2.4\,M_\odot$ & High \\
 Clusters & Gas--lensing offsets & $\sim$0.02 Mpc & Matches & Offset mismatch & Medium \\
+QCD crossover & $p/T^4$, trace anom. & $\sim$3--5\% & Fits lattice & $\eta/s < 1/(4\pi)$ & High \\
 Atomic${}^\dagger$ & $IE(Z)$ & $<$0.01 eV & Exact at low $Z$ & Stable $Z \geq 119$ & Medium \\
 Nuclear${}^\dagger$ & Binding energies & $\sim$0.1 MeV & Good fit & Stable $A > 300$ & Medium \\
 Solar system & Precession, etc. & $10^{-5}$ level & Zero & Any anomaly & Null test \\
@@ -212,12 +253,13 @@ Solar system & Precession, etc. & $10^{-5}$ level & Zero & Any anomaly & Null te
 \end{longtable}
 
 \paragraph{Overall verdict (updated Feb 28, 2026).}
-Three new quantitative tests have been completed:
+Four new quantitative tests have been completed:
 \begin{enumerate}
 \item \textbf{Full Pantheon+ covariance MCMC} (1617 data points, $1580 \times 1580$ matrix): $\Delta\chi^2 = +0.39$. \textbf{PASS.}
 \item \textbf{BRT-modified TOV solver}: M--R curves for SLy/APR/DD2 with $(1-\Delta S)$ correction pass NICER constraints. \textbf{PASS.}
 \item \textbf{SPARC 8-galaxy pilot}: Per-galaxy $k$ fits work but require wider range than predicted; MOND beats BRT in global fit. \textbf{MARGINAL.}
+\item \textbf{QCD quark-hadron crossover}: BRT fits HotQCD 2014 lattice pressure + trace anomaly with $\chi^2/\text{dof} = 0.28$; crossover automatic via $\Delta S = \tanh(\sigma)$; $\eta/s$ minimum at $1.04 \times$ KSS bound. \textbf{PASS.}
 \end{enumerate}
-BRT remains consistent with cosmological, compact-object, and solar-system data. The SPARC sector is the weakest link and requires full 175-galaxy analysis. The strongest remaining tests are (1) JWST spectroscopic stellar-mass re-analysis at $z > 8$ and (2) full SPARC radial profile fits.
+BRT remains consistent with cosmological, compact-object, solar-system, and QCD data. The SPARC sector is the weakest link and requires full 175-galaxy analysis. The strongest remaining tests are (1) JWST spectroscopic stellar-mass re-analysis at $z > 8$ and (2) full SPARC radial profile fits.
 
 \end{document}
