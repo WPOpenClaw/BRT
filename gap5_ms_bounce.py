@@ -34,6 +34,7 @@ from scipy.integrate import solve_ivp
 RHO_C = 0.41          # LQC critical density in Planck units
 M_FIELD = 1.2e-6      # Scalar field mass (gives ~60 e-folds with phi_bounce ~ 5)
 DELTA_MIN = 1e-8       # Floor for delta = 1-DS (Omega_min ~ 1e-4, safe for float64)
+BOUNCE_DS_THRESHOLD = 0.5  # DS above this = bounce regime (strong BRT effects)
 
 
 # == Background equations in cosmic time ====================================
@@ -149,7 +150,7 @@ def safe_gradient(f, x):
     """np.gradient with non-uniform spacing, handling edge cases."""
     if len(f) < 3:
         return np.zeros_like(f)
-    return np.gradient(f, x)
+    return np.gradient(f, x, edge_order=2)
 
 
 def safe_second_derivative(f, x):
@@ -351,7 +352,7 @@ def run_analysis():
 
     # Bounce regime: where delta < 0.5 (DS > 0.5, strong BRT effects)
     delta_arr = np.maximum(1.0 - brt['DS'], DELTA_MIN)
-    bounce_mask = delta_arr < 0.5
+    bounce_mask = delta_arr < (1.0 - BOUNCE_DS_THRESHOLD)
     n_bounce_pts = np.sum(bounce_mask)
     if n_bounce_pts > 0:
         t_bounce_end = t_arr[np.where(bounce_mask)[0][-1]]
