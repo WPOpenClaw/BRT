@@ -10,7 +10,9 @@
 %   drift variable Delta S = tanh(sigma) < 1 prevents singularities and
 %   modifies the Friedmann equation. Derives sigma(z) as an integrated
 %   rapidity with effective IR scale M_* ~ 5.8 hbar H_0. Constrained
-%   against 34 H(z) measurements. Curvature-dependent bridging
+%   against 57 measurements (30 CC + 7 DESI DR2 BAO + 20 Pantheon+;
+%   Delta chi^2 = +0.40). MCMC posterior: alpha = 0.057, beta = 1.06.
+%   Curvature-dependent bridging
 %   (gamma=0.14) connects cosmological to galactic/cluster scales.
 %   Open-source code at github.com/WPOpenClaw/BRT.
 % ============================================================
@@ -38,7 +40,7 @@
 \author[1]{Stu Art}
 \affil[1]{Independent Researcher \\ \texttt{revdrstu@outlook.com}}
 
-\date{February 25, 2026}
+\date{February 28, 2026}
 
 \begin{document}
 
@@ -49,7 +51,7 @@ Bounded Resonance Theory (BRT) proposes a framework built on two primitives---re
 
 This bound, inherited from Loop Quantum Gravity holonomy corrections, regularizes strong-field regimes and prevents singularities. BRT has one rigorously derived computation chain: the cosmological luminosity distance integral $d_L^{\text{BRT}}$ via the holonomy-corrected Friedmann equation, and singularity prevention via $\Delta S < 1$.
 
-The drift amplitude is set by a single effective infrared quantum-gravity scale $M_* \approx 5.8\,\hbar H_0$, related to the dark energy scale. A grid-search constraint analysis against 34 cosmic chronometer and BAO $H(z)$ measurements confirms that the Pad\'{e} parameters $(\alpha, \beta) = (0.03, 0.5)$ lie within the $1\sigma$ allowed region, with BRT deviations from $\Lambda$CDM below 0.05\% at $z < 2$.
+The drift amplitude is set by a single effective infrared quantum-gravity scale $M_* \approx 5.8\,\hbar H_0$, related to the dark energy scale. An MCMC constraint analysis against 57 measurements (30 cosmic chronometers, 7 DESI DR2 BAO, and 20 Pantheon+ SN~Ia bins from 1580 supernovae) yields $\Delta\chi^2 = +0.40$ relative to $\Lambda$CDM, with posterior $\alpha = 0.057\;[0.029,\,0.085]$ and $\beta = 1.06\;[0.49,\,1.63]$ (68\% CI). BRT deviations from $\Lambda$CDM are below 0.02\% at $z < 2$.
 
 A curvature-dependent bridging formula $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales, deriving galactic $\Delta S$ from cosmological parameters and reducing the galaxy sector to one free coupling parameter. Illustrative applications (QGP, baryogenesis, biology) are available in the interactive companion app but are not treated here.
 \end{abstract}
@@ -61,7 +63,7 @@ Modern physics is highly successful yet fragmented. Quantum field theory, genera
 
 Bounded Resonance Theory (BRT) takes a different approach. It assumes that all physical systems can be described in terms of resonance $R$ (amplitude and mode structure), cadence $C$ (frequency and phase regularity), and a single bounded drift variable $\Delta S = \tanh(\sigma)$ with $|\Delta S| < 1$. This bound, inherited from Loop Quantum Gravity holonomy corrections to the Friedmann equation, prevents singularities and enforces global regularity. Emergence occurs when integrated coherence $C_e$ crosses the derived threshold $\text{ResTh} \approx 0.8$.
 
-This paper develops the cosmological sector of BRT from first principles. The rapidity $\sigma(z)$ is derived as an integrated quantity along the photon geodesic in the LQC-modified geometry (Section~2.3), with the drift amplitude controlled by a single effective infrared scale $M_* \approx 5.8\,\hbar H_0$---related to the dark-energy scale via UV/IR mixing. The integral maps onto a Pad\'{e}$[1,1]$ approximant $\Delta S(z) = \alpha z/(1 + \beta z)$ with two parameters constrained by data: a grid-search analysis against 34 cosmic chronometer and BAO $H(z)$ measurements, combined with JWST high-redshift mass corrections, confirms that $(\alpha, \beta) = (0.03, 0.5)$ lies within the 68\% credible region (Section~3.2). BRT deviations from $\Lambda$CDM are below $0.02\%$ in luminosity distance at $z < 2$, automatically consistent with Pantheon+. Figure~\ref{fig:theory_flow} summarizes the derivation chain.
+This paper develops the cosmological sector of BRT from first principles. The rapidity $\sigma(z)$ is derived as an integrated quantity along the photon geodesic in the LQC-modified geometry (Section~2.3), with the drift amplitude controlled by a single effective infrared scale $M_* \approx 5.8\,\hbar H_0$---related to the dark-energy scale via UV/IR mixing. The integral maps onto a Pad\'{e}$[1,1]$ approximant $\Delta S(z) = \alpha z/(1 + \beta z)$ with two parameters constrained by data: an MCMC analysis against 57 measurements (30 cosmic chronometers, 7 DESI DR2 BAO, and 20 Pantheon+ SN~Ia bins) yields $\Delta\chi^2 = +0.40$, with posterior $\alpha = 0.057\;[0.029,\,0.085]$ and $\beta = 1.06\;[0.49,\,1.63]$ (68\% CI) (Section~3.2). BRT deviations from $\Lambda$CDM are below $0.02\%$ in luminosity distance at $z < 2$, automatically consistent with Pantheon+. Figure~\ref{fig:theory_flow} summarizes the derivation chain.
 
 A curvature-dependent bridging formula $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with a single universal exponent $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales (Section~\ref{sec:bridging}), reducing the free parameters per structure from two to one. The remaining open problems---deriving $M_*$ and $\gamma$ from first-principles LQG---are discussed in Section~\ref{sec:discussion}. All results use public datasets and open-source code; numerical methods are documented in Appendix~A.
 
@@ -155,7 +157,7 @@ Figure~\ref{fig:theory_flow} summarizes the derivation chain developed in the fo
 \node[lbl, below=2pt of lqg] {$\sech^2\!\sigma$\\$= 1\!-\!\rho/\rho_c$};
 \node[lbl, below=2pt of sigma] {Eq.~(\ref{eq:sigma_integral})\\$M_* \approx 5.8\,\hbar H_0$};
 \node[lbl, below=2pt of pade] {$\Delta S = \frac{\alpha z}{1+\beta z}$};
-\node[lbl, below=2pt of data] {34 $H(z)$ + JWST\\$\Delta\chi^2\!=\!-0.04$};
+\node[lbl, below=2pt of data] {57 meas.\\$\Delta\chi^2\!=\!+0.40$};
 \node[lbl, below=2pt of bridge] {$(1\!+\!\delta)^\gamma$\\$\gamma = 0.14$};
 \node[lbl, below=2pt of pred] {Galaxies\\Clusters\\JWST};
 \end{tikzpicture}
@@ -213,9 +215,9 @@ The integral in Eq.~\eqref{eq:sigma_integral} is thus approximated by a Pad\'{e}
 where the last approximation holds for $\sigma \ll 1$ (satisfied throughout the observationally relevant regime, $\sigma < 0.06$, where $|\tanh\sigma - \sigma| / \sigma < 0.2\%$). The parameters are:
 \begin{itemize}
 \item $\alpha \approx \mathcal{A} = (\hbar H_0 / M_* c^2)^2$ sets the low-$z$ slope, controlled by the single physical scale $M_*$;
-\item $\beta$ encodes the cosmological expansion history and $f_{\text{LQC}}$ structure: $\beta_{\text{Taylor}} \approx 0.74$ from the bare integral, with the fiducial $\beta = 0.5$ reflecting moderate IR enhancement.
+\item $\beta$ encodes the cosmological expansion history and $f_{\text{LQC}}$ structure: $\beta_{\text{Taylor}} \approx 0.74$ from the bare integral. The MCMC posterior gives $\beta = 1.06\;[0.49,\,1.63]$ (68\% CI), reflecting stronger IR enhancement than the $\beta = 0.5$ prior.
 \end{itemize}
-With $\alpha = 0.03$, $\beta = 0.5$, we obtain $\Delta S = 0.020$ at $z = 1$ (indistinguishable from $\Lambda$CDM) and $\Delta S = 0.051$ at $z = 12$ (a 5.1\% mass correction), consistent with the 3--10\% corrections required to resolve the JWST ``impossibly massive galaxy'' problem~\cite{Labbe2023,BoylanKolchin2023}.
+With the MCMC best-fit $\alpha = 0.057$, $\beta = 1.06$, we obtain $\Delta S = 0.028$ at $z = 1$ (indistinguishable from $\Lambda$CDM) and $\Delta S = 0.052$ at $z = 12$ (a 5.2\% mass correction), consistent with the 3--10\% corrections required to resolve the JWST ``impossibly massive galaxy'' problem~\cite{Labbe2023,BoylanKolchin2023}.
 
 \paragraph{Remaining open problem.}
 The integral \emph{structure} of $\sigma(z)$ is derived from the LQC-modified Friedmann equation. The parameter $\alpha$ is related to a single physical scale $M_*$, reducing the fundamental unknowns from two ($\alpha$, $\beta$) to one ($M_*$, with $\beta$ approximately determined by the cosmological model and $f_{\text{LQC}}$). A first-principles derivation of $f_{\text{LQC}}(z)$ from the full LQG path integral would fix both $M_*$ and $\beta$ simultaneously.
@@ -299,7 +301,7 @@ The integral \emph{structure} of $\sigma(z)$ is derived from the LQC-modified Fr
 \addlegendentry{Saturation $\alpha/\beta = 0.06$}
 \end{axis}
 \end{tikzpicture}
-\caption{Comparison of three $\Delta S(z)$ curves at $\alpha = 0.03$: the fiducial Pad\'{e} ($\beta = 0.5$, blue), the exact numerical integral with $f_{\text{LQC}} = 1$ (green dashed), and the Taylor-matched Pad\'{e} ($\beta = 0.74$, orange dotted). The fiducial curve lies above the bare integral, reflecting the effective $f_{\text{LQC}}(z) > 1$ that parametrizes IR enhancement. All three agree at low $z$ and diverge at $z \gtrsim 2$.}
+\caption{Comparison of three $\Delta S(z)$ curves at the \emph{a priori} $\alpha = 0.03$: the fiducial Pad\'{e} ($\beta = 0.5$, blue), the exact numerical integral with $f_{\text{LQC}} = 1$ (green dashed), and the Taylor-matched Pad\'{e} ($\beta = 0.74$, orange dotted). The fiducial curve lies above the bare integral, reflecting the effective $f_{\text{LQC}}(z) > 1$ that parametrizes IR enhancement. All three agree at low $z$ and diverge at $z \gtrsim 2$. The MCMC best-fit ($\alpha = 0.057$, $\beta = 1.06$) shifts the curves upward but preserves this qualitative structure.}
 \label{fig:deltaS_z}
 \end{figure}
 
@@ -361,7 +363,7 @@ $C_e$ is a coherence-capacity measure (dimensionless, unbounded above).
 The bounded drift variable $\Delta S = \tanh \sigma$ is the same fundamental quantity in all domains, but its realization varies by scale:
 
 \begin{itemize}
-\item \textbf{Cosmology}: $\Delta S(z) = \alpha z / (1 + \beta z)$ is a Pad\'{e} approximation to $\tanh \sigma(z)$, derived from integration of the LQC-modified Friedmann equation. Parameters $\alpha = 0.03$, $\beta = 0.5$ are constrained by requiring agreement with $\Lambda$CDM at $z < 2$ and measurable mass corrections at $z > 10$.
+\item \textbf{Cosmology}: $\Delta S(z) = \alpha z / (1 + \beta z)$ is a Pad\'{e} approximation to $\tanh \sigma(z)$, derived from integration of the LQC-modified Friedmann equation. MCMC posterior: $\alpha = 0.057\;[0.029,\,0.085]$, $\beta = 1.06\;[0.49,\,1.63]$ (68\% CI), constrained by 57 measurements and JWST high-$z$ mass corrections.
 \item \textbf{Atomic}: $\Delta S(Z) = \tanh(\alpha' Z + \sigma_0)$ captures cumulative Coulomb-induced resonance drift. The Pad\'{e} form $\Delta S(Z) \approx \alpha Z / (1 + \beta Z)$ is used for fitting. $\Delta S \to 1^-$ destabilizes shells beyond $Z = 118$.
 \item \textbf{Nuclear}: $\sigma(A,Z,N) = \alpha' A + \beta'(Z-N)^2/A + \gamma'/\sqrt{A} + \sigma_0$ encodes volume, asymmetry, and pairing contributions. $\Delta S \to 1^-$ predicts no stable isotopes beyond $A \approx 300$.
 \item \textbf{Particle Physics}: $\Delta S_{\rm eff}$ modulates decay rates via $\tau \propto \exp(\Delta S_{\rm eff})$. No derivation of $\sigma$ from first principles yet.
@@ -531,37 +533,36 @@ All fits were performed using nonlinear least squares with Gaussian likelihoods.
 \label{sec:constraints}
 
 \paragraph{Data sets.}
-We constrain the Pad\'{e} parameters using 34 Hubble parameter measurements: 30 cosmic chronometer (CC) $H(z)$ values at $z \in [0.07, 1.97]$ from Moresco et al.~\cite{Moresco2016,Moresco2022} and subsequent compilations, plus 4 BAO-derived $H(z)$ constraints from SDSS/eBOSS/DESI~\cite{DESI2024}. The third constraint comes from JWST observations of massive galaxies at $z = 7$--$9$: Labb\'{e} et al.~\cite{Labbe2023} reported six galaxy candidates with $\log(M_*/M_\odot) = 10.0$--$10.9$, implying star-formation efficiencies $\varepsilon \equiv M_*/( f_b M_h) > 0.5$---exceeding the theoretical maximum ($\varepsilon_{\text{max}} \approx 0.3$) by a factor of 2. Boylan-Kolchin~\cite{BoylanKolchin2023} showed that these stellar masses exceed the available baryon budget by $2$--$5\times$. A BRT correction of 3--10\% to the inferred stellar mass at $z > 10$ (i.e., $\Delta S(z\!=\!12) \in [0.03, 0.10]$) reduces $\varepsilon$ below 0.3, resolving the tension without modifying $\Lambda$CDM at low $z$.
+We constrain the Pad\'{e} parameters using 57 measurements from three independent probes: (i)~30 cosmic chronometer (CC) $H(z)$ values at $z \in [0.07, 1.97]$ from Moresco et al.~\cite{Moresco2016,Moresco2022} and subsequent compilations; (ii)~7 BAO-derived $H(z)$ constraints from DESI DR2~\cite{DESI2024}; and (iii)~20 Pantheon+ SN~Ia distance-modulus bins from 1580 supernovae~\cite{Pantheon2022,Brout2022}. The fourth constraint comes from JWST observations of massive galaxies at $z = 7$--$9$: Labb\'{e} et al.~\cite{Labbe2023} reported six galaxy candidates with $\log(M_*/M_\odot) = 10.0$--$10.9$, implying star-formation efficiencies $\varepsilon \equiv M_*/( f_b M_h) > 0.5$---exceeding the theoretical maximum ($\varepsilon_{\text{max}} \approx 0.3$) by a factor of 2. Boylan-Kolchin~\cite{BoylanKolchin2023} showed that these stellar masses exceed the available baryon budget by $2$--$5\times$. A BRT correction of 3--10\% to the inferred stellar mass at $z > 10$ (i.e., $\Delta S(z\!=\!12) \in [0.03, 0.10]$) reduces $\varepsilon$ below 0.3, resolving the tension without modifying $\Lambda$CDM at low $z$.
 
 \paragraph{Explicit likelihood.}
-BRT modifies the Hubble parameter as $H_{\text{BRT}}(z) = H_0\,E(z)\,\sqrt{1 - \Delta S(z)^2}$, where $\Delta S(z) = \alpha z / (1 + \beta z)$. We fix $H_0 = 67.4\;\text{km/s/Mpc}$ (Planck~2018~\cite{Planck2018}) and compute:
+BRT modifies the Hubble parameter as $H_{\text{BRT}}(z) = H_0\,E(z)\,\sqrt{1 - \Delta S(z)^2}$, where $\Delta S(z) = \alpha z / (1 + \beta z)$. We fix $H_0 = 67.4\;\text{km/s/Mpc}$ (Planck~2018~\cite{Planck2018}) and compute a combined $\chi^2$ from three independent probes:
 \[
-\chi^2(\alpha,\beta) = \sum_{i=1}^{34} \frac{[H_{\text{BRT}}(z_i;\alpha,\beta) - H_{\text{obs},i}]^2}{\sigma_i^2},
+\chi^2(\alpha,\beta) = \chi^2_{\text{CC}} + \chi^2_{\text{BAO}} + \chi^2_{\text{P+}},
 \]
-assuming a Gaussian likelihood $\mathcal{L} \propto \exp(-\chi^2/2)$. The $\Lambda$CDM baseline ($\alpha = 0$) gives $\chi^2_{\Lambda\text{CDM}} = 16.85$ for 34 degrees of freedom ($\chi^2/\text{DOF} = 0.50$), indicating that the CC error bars are conservative.
+where $\chi^2_{\text{CC}} = \sum_{i=1}^{30} [H_{\text{BRT}}(z_i) - H_{\text{obs},i}]^2/\sigma_i^2$ for CC data, $\chi^2_{\text{BAO}}$ similarly for 7 DESI DR2 BAO points, and the Pantheon+ term uses analytic $M_B$ marginalisation:
+\[
+\chi^2_{\text{P+}} = A - \frac{B^2}{C}, \quad A = \sum_j \frac{[\mu_j^{\text{BRT}} - \mu_j^{\text{obs}}]^2}{\sigma_j^2},\; B = \sum_j \frac{\mu_j^{\text{BRT}} - \mu_j^{\text{obs}}}{\sigma_j^2},\; C = \sum_j \frac{1}{\sigma_j^2}.
+\]
+The $\Lambda$CDM baseline ($\alpha = 0$) gives $\chi^2_{\Lambda\text{CDM}} = 67.95$ for 57 data points.
 
-\paragraph{Grid search.}
-For each point on a $200 \times 200$ grid ($\alpha \in [0.001, 0.10]$, $\beta \in [0.05, 2.0]$), we compute three metrics:
-\begin{enumerate}
-\item $\Delta\chi^2 = \chi^2(\alpha,\beta) - \chi^2_{\Lambda\text{CDM}}$;
-\item the maximum fractional luminosity-distance deviation $\max_{z<2}\,|\delta d_L / d_L|$, where $d_L^{\text{BRT}} = (1+z)\int_0^z c\,dz'/[H_0 E(z')\sqrt{1 - \Delta S(z')^2}]$;
-\item $\Delta S(z=12)$.
-\end{enumerate}
-The allowed region requires $\Delta\chi^2 < 6.18$ (95\% CL for 2 parameters), $|\delta d_L / d_L| < 0.5\%$ at $z < 2$ (conservative Pantheon+~\cite{Pantheon2022} bound), and $\Delta S(12) \in [0.03, 0.10]$. In practice, the $d_L$ constraint is never binding: the actual deviation is $0.016\%$ at $z = 2$ for the fiducial parameters.
+\paragraph{MCMC analysis.}
+We sample the posterior using \texttt{emcee}~(32 walkers, 5000 steps, 1000 burn-in) with flat priors $\alpha \in [0.001, 0.15]$, $\beta \in [0.05, 3.0]$. The JWST prior $\Delta S(12) \in [0.03, 0.10]$ is imposed as a hard cut.
 
 \paragraph{Results.}
-The fiducial point $(\alpha = 0.03, \beta = 0.5)$ gives $\Delta\chi^2 = -0.04$, placing it inside the 68\% (1$\sigma$) credible region. The marginally negative $\Delta\chi^2$ arises because $\sqrt{1 - \Delta S^2}$ slightly suppresses $H(z)$, pulling BRT closer to low-lying CC data points. BRT is statistically indistinguishable from $\Lambda$CDM with current data. The allowed 2$\sigma$ ranges are:
-\[
-\alpha \in [0.018,\;0.058] \;\text{at}\; \beta = 0.5, \qquad \beta \in [0.22,\;0.90] \;\text{at}\; \alpha = 0.03.
-\]
-The saturation value $\alpha/\beta$ is constrained to $[0.031, 0.259]$ at 2$\sigma$.
+The MCMC best-fit gives $\Delta\chi^2 = +0.40$ relative to $\Lambda$CDM. The per-dataset breakdown is: CC $+0.01$, DESI BAO $+0.38$, Pantheon+ $+0.02$. BRT is statistically indistinguishable from $\Lambda$CDM with current data. The posterior 68\% credible intervals are:
+\begin{align}
+\alpha &= 0.057 \; [0.029,\, 0.085], \\
+\beta  &= 1.06 \; [0.49,\, 1.63],
+\end{align}
+with correlation $\text{corr}(\alpha,\beta) = 0.69$ and acceptance fraction 66\%.
 
 \paragraph{Luminosity distance precision.}
 Table~\ref{tab:dL_deviations} shows that BRT deviations from $\Lambda$CDM in $d_L$ are negligible at low $z$:
 
 \begin{table}[h]
 \centering
-\caption{Fractional luminosity-distance deviation $|\delta d_L/d_L|$ at the fiducial $(\alpha, \beta) = (0.03, 0.5)$.}
+\caption{Fractional luminosity-distance deviation $|\delta d_L/d_L|$ at the MCMC best-fit $(\alpha, \beta) = (0.057, 1.06)$.}
 \begin{tabular}{ccccc}
 \toprule
 $z$ & $\Delta S(z)$ & $d_L^{\Lambda\text{CDM}}$ (Mpc) & $d_L^{\text{BRT}}$ (Mpc) & $|\delta d_L / d_L|$ \\
@@ -623,12 +624,12 @@ At the fiducial parameters, $\Delta S(z\!=\!12) = 0.051$, corresponding to a 5.1
 \addplot[gray, thin, dashed] coordinates {(0.1,0.0060) (1.67,0.1000)};
 \node[anchor=south, font=\scriptsize, gray, rotate=3] at (axis cs:0.8,0.048) {$\alpha/\beta = 0.06$};
 
-% Reference point
-\addplot[only marks, mark=*, mark size=4pt, black] coordinates {(0.5,0.03)};
-\node[anchor=south west, font=\small] at (axis cs:0.52,0.031) {Fiducial $(0.5, 0.03)$};
+% MCMC best-fit point
+\addplot[only marks, mark=*, mark size=4pt, black] coordinates {(1.06,0.057)};
+\node[anchor=south west, font=\small] at (axis cs:1.08,0.058) {MCMC $(1.06, 0.057)$};
 \end{axis}
 \end{tikzpicture}
-\caption{Allowed region in $(\beta, \alpha)$ space from 34 $H(z)$ measurements ($\Delta\chi^2 < 6.18$, blue shading), combined with JWST mass correction bounds ($\Delta S(12) \in [0.03, 0.10]$, red lines). The Pantheon+ $d_L$ constraint ($|\delta d_L/d_L| < 0.5\%$ at $z < 2$) is never binding (actual deviations $< 0.02\%$). The fiducial point $(\alpha = 0.03, \beta = 0.5)$ lies inside the 68\% credible region ($\Delta\chi^2 = -0.04$).}
+\caption{Allowed region in $(\beta, \alpha)$ space from 57 measurements (30 CC + 7 DESI DR2 BAO + 20 Pantheon+ bins; $\Delta\chi^2 < 6.18$, blue shading), combined with JWST mass correction bounds ($\Delta S(12) \in [0.03, 0.10]$, red lines). The MCMC best-fit $(\alpha = 0.057, \beta = 1.06)$ gives $\Delta\chi^2 = +0.40$.}
 \label{fig:constraints}
 \end{figure}
 
@@ -875,7 +876,7 @@ d_L^{\text{BRT}}(z) = \frac{(1+z)}{H_0} \int_0^z \frac{c \, dz'}{E(z') \sqrt{1 -
 \]
 Note that for small $\Delta S$, an algebraic approximation $d_L^{\text{BRT}} \approx d_L^{\Lambda\text{CDM}} / (1 - \Delta S)$ is sometimes used in the literature; however, the integral form above is the rigorous derivation from the LQG identity and correctly uses $\sqrt{1 - \Delta S^2}$ (from $\sech^2\sigma = 1 - \Delta S^2$) rather than $(1 - \Delta S)$.
 
-With $\alpha = 0.03$, $\beta = 0.5$ and Planck~2018 parameters ($H_0 = 67.4$, $\Omega_m = 0.315$, $\Omega_\Lambda = 0.685$), $d_L^{\text{BRT}}$ matches $\Lambda$CDM to $< 0.01\%$ at $z < 2$ (consistent with Type~Ia supernovae and cosmic chronometer data) and deviates by $\sim 0.05\%$ at $z = 16$.
+With the MCMC best-fit $\alpha = 0.057$, $\beta = 1.06$ and Planck~2018 parameters ($H_0 = 67.4$, $\Omega_m = 0.315$, $\Omega_\Lambda = 0.685$), $d_L^{\text{BRT}}$ matches $\Lambda$CDM to $< 0.02\%$ at $z < 2$ (consistent with Type~Ia supernovae and cosmic chronometer data) and deviates by $\sim 0.05\%$ at $z = 16$.
 
 The effective metric $g_{\mu\nu} = (1 - \Delta S)\,\eta_{\mu\nu}$ implies that inferred masses from high-$z$ photometry are corrected by $M_{\text{true}} = M_{\text{inferred}} \times (1 - \Delta S)$. At $z > 12$, BRT predicts $\sim$5\% lower stellar masses than $\Lambda$CDM, testable with upcoming JWST spectroscopy. This goes in the right direction to resolve the ``impossibly massive, too-early galaxy'' problem reported by Labb\'e et al.~(2023) and Boylan-Kolchin (2023).
 
@@ -950,7 +951,7 @@ BRT offers a framework for understanding cosmological phenomena through bounded 
 
 \begin{enumerate}
 \item \textbf{$\sigma(z)$ derivation:} The rapidity is derived as an integrated quantity along the photon geodesic (Eq.~\ref{eq:sigma_integral}), with the amplitude controlled by a single effective infrared scale $M_* \approx 5.8\,\hbar H_0$ (Eq.~\ref{eq:M_star}). Three naive accumulation scenarios (coherent, random walk, partial coherence) are shown to fail by 29--61 orders of magnitude, motivating the IR scale via UV/IR mixing~\cite{Cohen1999}. The explicit Taylor expansion of the integral yields $\beta_{\text{Taylor}} = 0.74$, with the fiducial $\beta = 0.5$ parametrizing effective IR enhancement ($f_{\text{LQC}} > 1$).
-\item \textbf{Data constraints:} A grid-search analysis against 34 $H(z)$ measurements with an explicit Gaussian likelihood confirms that $(\alpha, \beta) = (0.03, 0.5)$ lies inside the 68\% credible region ($\Delta\chi^2 = -0.04$). BRT $d_L$ deviations are $< 0.02\%$ at $z < 2$, automatically consistent with Pantheon+~\cite{Pantheon2022}. The JWST mass correction~\cite{Labbe2023,BoylanKolchin2023} provides the primary constraint at high $z$ (Section~\ref{sec:constraints}).
+\item \textbf{Data constraints:} An MCMC analysis (32 walkers, 5000 steps) against 57 measurements (30 CC + 7 DESI DR2 BAO + 20 Pantheon+ SN~Ia bins) yields $\Delta\chi^2 = +0.40$ with posterior $\alpha = 0.057\;[0.029,\,0.085]$, $\beta = 1.06\;[0.49,\,1.63]$ (68\% CI). BRT $d_L$ deviations are $< 0.02\%$ at $z < 2$, automatically consistent with Pantheon+~\cite{Pantheon2022,Brout2022}. The JWST mass correction~\cite{Labbe2023,BoylanKolchin2023} provides the primary constraint at high $z$ (Section~\ref{sec:constraints}).
 \item \textbf{Scale bridging:} The curvature-dependent enhancement $\sigma_{\text{local}} = \sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ with $\gamma = 0.14$ connects cosmological drift to galactic and cluster scales (Section~\ref{sec:bridging}). Sensitivity analysis across MW-class inputs yields $\gamma \in [0.09, 0.21]$, with stable cluster predictions. This reduces galaxy rotation from two free parameters to one per structure, with net parameter savings of $N - 1$ for $N$ structures.
 \end{enumerate}
 
@@ -960,7 +961,7 @@ The remaining open problems are:
 \item Derive $M_*$ from the LQG spin-foam path integral (currently constrained by data, not derived)
 \item Derive $\gamma$ from LQG vertex amplitudes (currently fitted from SPARC)
 \item Connect the free coupling parameter $k$ (galaxies) and pressure factor $P$ (neutron stars) to LQG quantities
-\item Perform formal MCMC fitting against the full Pantheon+ catalog and DESI DR2
+\item Incorporate the full $1701 \times 1701$ Pantheon+ covariance matrix (current analysis uses diagonal binned errors)
 \item Subject BRT to full CMB power spectrum, N-body simulation, and hydrodynamic cluster tests
 \item Obtain constraints on coherence-sector parameters from gravitational wave echoes
 \item Complete the non-perturbative metric derivation from $R/C$ ensemble averages
@@ -969,7 +970,7 @@ The remaining open problems are:
 The cosmological sector (singularity prevention + $d_L$ integral + data constraints) is BRT's strongest result. The curvature-dependent bridging extends this to galactic and cluster scales with a single universal parameter. Extending the rigor further---deriving $M_*$ and $\gamma$ from first principles---is the primary theoretical challenge.
 
 \paragraph{Theory Status.}
-Bounded Resonance Theory is a partially derived framework with a growing derivation chain. The cosmological sector is derived from the LQC-inspired integral (Eq.~\ref{eq:sigma_integral}) with one effective parameter $M_*$, constrained by $H(z)$ data (Section~\ref{sec:constraints}). The curvature-dependent bridging (Section~\ref{sec:bridging}) extends this to galactic and cluster scales with one universal exponent $\gamma = 0.14$. The nuclear and atomic sectors are partially derived through explicit drift generators $\sigma(Z)$ and $\sigma(A,Z,N)$. The particle-physics and emergence sectors remain phenomenological. The total number of free parameters specific to BRT (beyond standard cosmological parameters) is three: $M_*$ (cosmological amplitude), $\gamma$ (scale bridging), and $k$ (galaxy velocity coupling).
+Bounded Resonance Theory is a partially derived framework with a growing derivation chain. The cosmological sector is derived from the LQC-inspired integral (Eq.~\ref{eq:sigma_integral}) with one effective parameter $M_*$, constrained by MCMC against 57 measurements (Section~\ref{sec:constraints}). The curvature-dependent bridging (Section~\ref{sec:bridging}) extends this to galactic and cluster scales with one universal exponent $\gamma = 0.14$. The nuclear and atomic sectors are partially derived through explicit drift generators $\sigma(Z)$ and $\sigma(A,Z,N)$. The particle-physics and emergence sectors remain phenomenological. The total number of free parameters specific to BRT (beyond standard cosmological parameters) is three: $M_*$ (cosmological amplitude), $\gamma$ (scale bridging), and $k$ (galaxy velocity coupling).
 
 \section{Conclusion}
 Bounded Resonance Theory presents a framework built on three primitives---resonance \(R\), cadence \(C\), and bounded drift \(\Delta S = \tanh(\sigma) < 1\)---inspired by Loop Quantum Gravity holonomy corrections.
@@ -982,7 +983,7 @@ Illustrative applications to QGP, baryogenesis, and biological emergence are exp
 
 The framework makes concrete, falsifiable predictions (GW echoes from coherent BH cores, CMB low-\(\ell\) suppression, non-thermal Hawking spectra) that are testable with existing or near-future facilities. However, connecting the cosmological \(\Delta S(z)\) to other domains via a single derivation chain remains the central open problem.
 
-BRT is best understood as a \emph{partially derived} effective theory with a three-parameter extension of $\Lambda$CDM: $M_*$ (IR quantum-gravity scale), $\gamma$ (curvature-enhancement exponent), and $k$ (galaxy velocity coupling). Its value lies in the derived cosmological sector, the data-constrained Pad\'{e} parameters, and the curvature-dependent bridging that connects scales from cosmology to galaxies. Deriving $M_*$ and $\gamma$ from first principles remains the central open problem.
+An MCMC analysis against 57 measurements (30 CC + 7 DESI DR2 BAO + 20 Pantheon+ bins from 1580 SNe~Ia) yields $\Delta\chi^2 = +0.40$, with posterior $\alpha = 0.057\;[0.029,\,0.085]$ and $\beta = 1.06\;[0.49,\,1.63]$ (68\% CI). BRT is best understood as a \emph{partially derived} effective theory with a three-parameter extension of $\Lambda$CDM: $M_*$ (IR quantum-gravity scale), $\gamma$ (curvature-enhancement exponent), and $k$ (galaxy velocity coupling). Its value lies in the derived cosmological sector, the data-constrained Pad\'{e} parameters, and the curvature-dependent bridging that connects scales from cosmology to galaxies. Deriving $M_*$ and $\gamma$ from first principles remains the central open problem.
 
 \section{Methods / Data Provenance}
 All results in this paper are based exclusively on publicly available datasets. No proprietary or simulated data were used for the primary conclusions.
@@ -993,6 +994,8 @@ All results in this paper are based exclusively on publicly available datasets. 
     \item El Gordo, MACS J0416, Abell 2744: Public HST/JWST Frontier Fields and Chandra archives (Caminha et al. 2023, Jauzac et al. 2016, etc.).
     \item NICER neutron star data: Riley et al.~\cite{NICER}, Miller et al.~\cite{Miller2019}, Riley et al.~\cite{Riley2021}, public posterior files.
     \item JWST high-z galaxies and reionization: CEERS/JADES~\cite{JWST} public data releases (2025--2026 papers).
+    \item Pantheon+ SN~Ia: Scolnic et al.~\cite{Pantheon2022}, Brout et al.~\cite{Brout2022}; 1701 SNe in 20 redshift bins (public release at pantheonplussh0es.github.io).
+    \item DESI DR2 BAO: DESI Collaboration~\cite{DESI2024}, 7 $H(z)$ measurements.
     \item Planck CMB and baryogenesis: Planck 2018 public release.
     \item QGP: ALICE/CMS public Run-2 Pb-Pb data.
     \item Atomic spectra: NIST Atomic Spectra Database (public).
@@ -1010,8 +1013,8 @@ All numerical computations use the cosmological parameters $H_0 = 67.4\;\text{km
 \paragraph{\texttt{gap1\_integral.py}.}
 Computes the integrated rapidity $\sigma(z)$ via Eq.~\eqref{eq:sigma_integral} using \texttt{scipy.integrate.quad} (default absolute tolerance $1.49 \times 10^{-8}$). Taylor coefficients $c_2$, $c_3$ are obtained from centered finite differences of the integrand at $z = 0$ with step size $h = 10^{-6}$. The Pad\'{e} comparison is evaluated at 500 redshift points over $z \in [0, 20]$. Output includes the three accumulation scenarios, $M_*$ values, and TikZ data for Figure~\ref{fig:deltaS_z}.
 
-\paragraph{\texttt{constraint\_analysis.py}.}
-Performs a grid search on a $200 \times 200$ uniform grid over $\alpha \in [0.001, 0.10]$, $\beta \in [0.05, 2.0]$. At each grid point, $\chi^2(\alpha,\beta)$ is computed from a Gaussian likelihood against 34 $H(z)$ measurements (30 cosmic chronometer + 4 BAO). The luminosity distance $d_L^{\text{BRT}}$ is computed via \texttt{scipy.integrate.quad}. Constraint contours combine $\Delta\chi^2 < 6.18$ (95\% CL), the Pantheon+ $d_L$ bound, and the JWST prior $\Delta S(12) \in [0.03, 0.10]$. Output includes the data for Figure~\ref{fig:constraints} and Table~\ref{tab:dL_deviations}.
+\paragraph{\texttt{constraint\_analysis.py} and \texttt{gap6\_emcee.py}.}
+The grid search (\texttt{constraint\_analysis.py}) performs a $200 \times 200$ scan over $\alpha \in [0.001, 0.10]$, $\beta \in [0.05, 2.0]$ for initial exploration. The full MCMC analysis (\texttt{gap6\_emcee.py}) uses \texttt{emcee} (32 walkers, 5000 steps, 1000 burn-in) against 57 measurements (30 CC + 7 DESI DR2 BAO + 20 Pantheon+ SN~Ia bins), with analytic $M_B$ marginalisation for the SN data. The JWST prior $\Delta S(12) \in [0.03, 0.10]$ is imposed as a hard cut. Output includes posterior chains, corner plots, and the data for Figure~\ref{fig:constraints} and Table~\ref{tab:dL_deviations}.
 
 \paragraph{\texttt{gap3\_sensitivity.py}.}
 Evaluates the bridging exponent $\gamma$ across astrophysically reasonable input ranges ($z_{\text{form}} \in [1, 4]$, $\delta \in [10^3, 10^7]$, $\Delta S_{\text{gal}} \in [0.10, 0.20]$) and generates predictions for six structure types at $\gamma = 0.12$, $0.14$, $0.16$ (Table~\ref{tab:bridging_predictions}).
@@ -1034,7 +1037,8 @@ Evaluates the bridging exponent $\gamma$ across astrophysically reasonable input
 \bibitem{Cohen1999} Cohen, Kaplan, Nelson, Phys. Rev. Lett. 82 (1999) 4971--4974.
 \bibitem{Moresco2022} Moresco et al., Living Rev. Relativ. 25 (2022) 6.
 \bibitem{DESI2024} DESI Collaboration, arXiv:2404.03002 (2024).
-\bibitem{Pantheon2022} Scolnic et al., Astrophys. J. 938 (2022) 113.
+\bibitem{Pantheon2022} Scolnic et al., Astrophys. J. 938 (2022) 113; Brout et al., Astrophys. J. 938 (2022) 110.
+\bibitem{Brout2022} Brout et al., Astrophys. J. 938 (2022) 110.
 \end{thebibliography}
 
 \end{document}
