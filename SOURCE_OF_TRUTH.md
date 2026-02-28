@@ -273,7 +273,23 @@ In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'
 
 ---
 
-## 8. Known Limitations
+## 8. Numerical Precision Requirements
+
+**All numerical verification of BRT equations must use 128-bit (quad) precision or higher.**
+
+| Context | Minimum Precision | Rationale |
+|---------|------------------|-----------|
+| Symbolic algebra verification | 128-bit | Avoid false "verified" claims from float64 cancellation |
+| Finite-difference derivatives | 128-bit | Second derivatives of Ω require h² ≪ 1 with stable subtraction |
+| Near-bounce regime (ΔS → 1⁻) | 128-bit | Ω⁴ = (1−ΔS)² → 0 causes catastrophic cancellation in float64 |
+| Slow-roll regime (ΔS ~ 10⁻⁵) | 64-bit acceptable | Corrections are O(ΔS²) ~ 10⁻¹⁰, well above float64 floor |
+| Power spectrum P(k) integration | 128-bit | Mode function oscillations require stable accumulation |
+
+**Implementation:** Use Python `mpmath` (mp.prec=128 or higher), C/Fortran `__float128` / `REAL(16)`, or Mathematica arbitrary precision. Standard float64 (`double`) is **not sufficient** for verifying the Mukhanov–Sasaki expansion coefficients.
+
+---
+
+## 9. Known Limitations
 
 1. **ΔS amplitude gap:** ΔS\_LQG ~ 10⁻⁶¹ at cosmological densities, but ΔS\_eff ~ 0.01–0.06. The enhancement (~10⁵⁸×) is an ansatz, not derived.
 2. **Free parameters:** Galaxy k, neutron star P, and cluster disruption levels are not derived from LQG.
@@ -285,7 +301,7 @@ In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'
 
 ---
 
-## 9. Repository Metadata
+## 10. Repository Metadata
 
 | Field | Value |
 |-------|-------|
