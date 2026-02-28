@@ -721,8 +721,7 @@ Cohen, Kaplan, and Nelson~\cite{Cohen1999} showed that quantum gravity constrain
 \item The effective IR scale $M_* \approx 5.8\,\hbar H_0$ ($M_*/M_{\text{Pl}} \approx 10^{-61} = \sqrt{\rho_\Lambda/\rho_{\text{Pl}}}$) reorganizes the known cosmological-constant hierarchy into a single predictive variable, but the $\mathcal{O}(1)$ coefficient 5.8 is identified phenomenologically; a derivation from the EPRL/FK spin-foam path integral remains open.
 \item The bridging exponent $\gamma = 0.14$ is fitted from SPARC data; a derivation from LQG vertex amplitudes would make the galactic/cluster sectors fully predictive.
 \item Galaxy rotation retains one free coupling parameter ($k \approx 2.94$); neutron stars retain a free pressure factor ($P$). Neither is derived from LQG.
-\item The MCMC uses 20 binned Pantheon+ distance moduli; the full $1701 \times 1701$ covariance matrix has not yet been incorporated.
-\item No N-body simulations, CMB power spectrum fits, or hydrodynamic cluster simulations have been carried out.
+\item The full Pantheon+ $1580 \times 1580$ covariance MCMC (\texttt{gap7\_pantheon\_full.py}) confirms $\Delta\chi^2 = +0.39$, consistent with the binned analysis. However, N-body simulations, CMB power spectrum fits, and hydrodynamic cluster simulations have not been carried out.
 \end{enumerate}
 
 \section{Discussion and Future Work}
@@ -741,7 +740,6 @@ The remaining open problems are:
 \begin{itemize}
 \item Derive $M_*$ from the LQG spin-foam path integral
 \item Derive $\gamma$ from LQG vertex amplitudes
-\item Incorporate the full Pantheon+ $1701 \times 1701$ covariance matrix (current analysis uses 20 binned distance moduli)
 \item Complete mode integration for the Starobinsky potential through the bounce for a full CMB power spectrum prediction; perform N-body simulations
 \item Complete the black-hole interior ODE solution for $\sigma(r)$
 \end{itemize}
@@ -798,6 +796,15 @@ Computes $\chi^2(\alpha,\beta)$ against 30 CC $H(z)$ + 7 DESI DR2 BAO bins using
 
 \paragraph{\texttt{gap6\_emcee.py}.}
 MCMC constraint analysis using \texttt{emcee} (affine-invariant ensemble sampler, 32 walkers, 5000 steps, 1000 burn-in). Combines 30~CC $H(z)$ + 7~DESI~DR2~BAO + 20~Pantheon+ binned distance moduli (1580~SNe~Ia from Brout et al.~\cite{Pantheon2022}, inverse-variance weighted into 20 redshift bins, $z = 0.012$--$2.0$) with analytic $M_B$ marginalization. Optional JWST mass prior on $\Delta S(12)$. Yields $\Delta\chi^2 = +0.40$ with posterior $\alpha = 0.057\;[0.029,\,0.085]$, $\beta = 1.06\;[0.49,\,1.63]$ (68\% CI).
+
+\paragraph{\texttt{gap7\_pantheon\_full.py}.}
+Full Pantheon+ covariance MCMC. Loads the $1701 \times 1701$ stat+sys covariance matrix from the public Pantheon+SH0ES release, extracts the $1580 \times 1580$ sub-matrix for non-calibrator SNe ($z > 0.01$), and runs \texttt{emcee} (16 walkers, 200 steps) with analytic $M_B$ marginalization via the full covariance formula $\chi^2 = \Delta^T C^{-1} \Delta - (\mathbf{1}^T C^{-1} \Delta)^2 / (\mathbf{1}^T C^{-1} \mathbf{1})$. Combined with 30 CC + 7 DESI DR2 = 1617 total data points. Confirms $\Delta\chi^2 = +0.39$, reduced $\chi^2 = 0.89$ (1614 dof).
+
+\paragraph{\texttt{gap8\_tov.py}.}
+BRT-modified TOV solver. Integrates the Tolman--Oppenheimer--Volkoff equations with $(1 - \Delta S)$ pressure correction, where $\Delta S_{\text{core}} = \tanh(\alpha_{\text{eff}} \times (\varepsilon/\varepsilon_0)^\gamma)$ at local energy density $\varepsilon$. Piecewise-polytropic EoS approximations for SLy, APR, and DD2. Produces mass--radius curves and compares with NICER posteriors.
+
+\paragraph{\texttt{gap9\_sparc.py}.}
+SPARC rotation curve fit. Fits $V_{\text{BRT}} = V_{\text{bar}} (1 + k\, e^{-\Delta S_{\text{gal}}})$ to 8 SPARC galaxies with per-galaxy $k$ and a global BRT fit. Includes MOND comparison ($a_0$ free) and UGC~2885 radial profile fit.
 
 \noindent All scripts are available at \url{https://github.com/WPOpenClaw/BRT}.
 
