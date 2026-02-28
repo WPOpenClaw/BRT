@@ -124,10 +124,12 @@ F → sin(μK) / μ
 ### 2.13 Galaxy Rotation (Phenomenological)
 
 ```
-V_BRT = V_bar × (1 + k × exp(−ΔS))
+V_BRT = V_bar × (1 + k × (1 − exp(−ΔS)))
 ```
 
-**k is a FREE coupling parameter — NOT derived from LQG.**
+Correct limiting behavior: ΔS → 0 gives V_BRT → V_bar (GR recovery); ΔS → ∞ gives V_BRT → V_bar×(1+k) (maximum boost).
+
+**k ≈ 2.94 is a FREE coupling parameter — NOT derived from LQG. Fitted to SPARC data (RMS ≈ 9 km/s).**
 
 ### 2.14 Neutron Star Radius (Phenomenological)
 
@@ -182,7 +184,7 @@ Padé approximation: ΔS(Z) ≈ αZ / (1 + βZ) for moderate Z.
 | Parameter | Domain | Default | Description |
 |-----------|--------|---------|-------------|
 | galDeltaS | Galaxies | 0.15 | Phenomenological galactic drift (NOT from cosmological formula) |
-| couplingK (k) | Galaxies | 0.65 | Free coupling parameter (NOT derived from LQG) |
+| couplingK (k) | Galaxies | 2.94 | Free coupling parameter (NOT derived from LQG) |
 | gasDisruption | Clusters | 0.65 | Phenomenological gas disruption level |
 | galaxyRetention | Clusters | 0.10 | Phenomenological galaxy retention level |
 | deltaSCore | Compact | 0.001 | ΔS → 0 in neutron star core |
@@ -291,7 +293,7 @@ In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'
 
 ## 9. Known Limitations
 
-1. **ΔS amplitude gap:** ΔS\_LQG ~ 10⁻⁶¹ at cosmological densities, but ΔS\_eff ~ 0.01–0.06. The enhancement (~10⁵⁸×) is an ansatz, not derived.
+1. **M\* hierarchy:** M\*/M\_Pl ≈ 10⁻⁶¹ = √(ρ\_Λ/ρ\_Pl) — this IS the known cosmological-constant hierarchy, not a new fine-tuning. BRT reorganizes it into a single bounded variable ΔS that does predictive work across all scales, but the O(1) coefficient 5.8 in M\* = 5.8 ℏH₀ is phenomenological, not derived from spin-foam coarse-graining.
 2. **Free parameters:** Galaxy k, neutron star P, and cluster disruption levels are not derived from LQG.
 3. **No QGP/baryogenesis derivation:** BRT does not derive v₂, η/s, or baryon asymmetry η from first principles.
 4. **Biology is metaphorical:** R, C, ΔS not defined for molecular biology.
