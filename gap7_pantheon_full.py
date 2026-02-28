@@ -6,8 +6,9 @@ Upgrades gap6_emcee.py from 20 binned diagonal points to the full
 1580 non-calibrator SNe Ia with the complete stat+sys covariance matrix.
 
 Data files (already in repo):
-  Pantheon+SH0ES.dat          — 1701 SNe with zHD, m_b_corr, etc.
-  Pantheon+SH0ES_STAT+SYS.cov — 1701×1701 covariance matrix
+  Pantheon+SH0ES.dat              — 1701 SNe with zHD, m_b_corr, etc.
+  Pantheon+SH0ES_STAT+SYS.cov.gz — 1701×1701 covariance matrix (gzip compressed)
+  Auto-decompresses on first run if .cov not found.
 
 Combined dataset: 30 CC H(z) + 7 DESI DR2 BAO + 1580 Pantheon+ SNe
                 = 1617 data points total
@@ -19,6 +20,9 @@ import numpy as np
 from scipy.integrate import quad
 import time
 import sys
+import os
+import gzip
+import shutil
 
 try:
     import emcee
@@ -78,11 +82,30 @@ def load_pantheon_data():
     return z, mb, indices
 
 def load_covariance(indices, n_total=1701):
-    """Load full covariance and extract sub-matrix for selected SNe."""
-    print("  Loading Pantheon+SH0ES_STAT+SYS.cov (32 MB)...")
+    """Load full covariance and extract sub-matrix for selected SNe.
+
+    Automatically decompresses from .gz if the uncompressed file is missing.
+    """
+    cov_file = "Pantheon+SH0ES_STAT+SYS.cov"
+    cov_gz = cov_file + ".gz"
+
+    # Auto-decompress if needed
+    if not os.path.exists(cov_file) or os.path.getsize(cov_file) == 0:
+        if os.path.exists(cov_gz):
+            print("  Decompressing {} → {} ...".format(cov_gz, cov_file))
+            with gzip.open(cov_gz, 'rb') as f_in:
+                with open(cov_file, 'wb') as f_out:
+                    shutil.copyfileobj(f_in, f_out)
+            print("    Done ({:.1f} MB)".format(os.path.getsize(cov_file) / 1e6))
+        else:
+            print("  ERROR: Neither {} nor {} found.".format(cov_file, cov_gz))
+            print("  Download from: github.com/PantheonPlusSH0ES/DataRelease")
+            sys.exit(1)
+
+    print("  Loading {} ({:.0f} MB)...".format(cov_file, os.path.getsize(cov_file) / 1e6))
     t0 = time.time()
     # First line is dimension, rest is the flattened matrix
-    with open("Pantheon+SH0ES_STAT+SYS.cov", 'r') as f:
+    with open(cov_file, 'r') as f:
         n = int(f.readline().strip())
         assert n == n_total, "Expected {}, got {}".format(n_total, n)
         vals = np.fromfile(f, sep=' ', count=n*n)

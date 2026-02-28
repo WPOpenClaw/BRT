@@ -21,7 +21,7 @@ coverage/
 *.bbl
 *.blg
 
-# Large data files (Pantheon+ covariance matrix = 32 MB)
+# Large data files (uncompressed covariance = 32 MB; .gz version is tracked)
 Pantheon+SH0ES_STAT+SYS.cov
 Pantheon+SH0ES_STAT.cov
 sparc_data.mrt
