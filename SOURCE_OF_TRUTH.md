@@ -163,6 +163,62 @@ Padé approximation: ΔS(Z) ≈ αZ / (1 + βZ) for moderate Z.
 ΔS(A,Z,N) = tanh(σ(A,Z,N))
 ```
 
+### 2.18 Log-Delta Reparametrization (Bounce Pump Term)
+
+The delta-expansion pump term (§2 of paper) contains δ⁻¹ and δ⁻² divisions
+that are numerically dangerous as δ = 1 − ΔS → 0. The log-delta substitution
+`u = ln(δ)` eliminates all such singularities:
+
+```
+z_eff''/z_eff = z₀''/z₀ + (1/2)u'' + (1/4)(u')² + u'·(z₀'/z₀)
+```
+
+where `u' = δ'/δ`, `u'' = δ''/δ − (δ')²/δ²`.
+
+**Properties:**
+- No divisions by δ anywhere. When δ = 10⁻³⁰, u = −69 (normal float64).
+- All derivatives obtained analytically from CubicSpline (no np.gradient noise).
+- Verified against old delta-expansion: median relative error ~ 3×10⁻⁶.
+
+### 2.19 Primordial Power Spectrum P(k)
+
+Mode-by-mode integration of the Mukhanov-Sasaki equation through the LQC bounce:
+
+```
+v_k'' + (k² − z_eff''/z_eff) v_k = 0     (conformal time)
+```
+
+Transformed to e-fold time N = ln(a) for numerical stability:
+
+```
+d²v/dN² + (1−ε) dv/dN + [(k/aH)² − pump/(aH)²] v = 0
+```
+
+where ε = −Ḣ/H² and pump/(aH)² = z_eff_NN/z_eff + (1−ε)·z_eff_N/z_eff.
+
+**Rescaling:** Evolve u_k = √(2k)·v_k so all modes have O(1) initial amplitude
+(prevents solver atol from swamping the signal at large k).
+
+**Bunch-Davies initial conditions** (in e-fold time):
+
+```
+u_k(N₀) = 1,  du_k/dN(N₀) = −ik/(aH)
+```
+
+**Power spectrum:**
+
+```
+P_R(k) = (k³/2π²)|v_k/z_eff|² = (k²/4π²)|u_k/z_eff|²
+```
+
+evaluated 3 e-folds after horizon exit (k = aH).
+
+**Spectral index:** n_s − 1 = d ln P_R / d ln k, fitted from linear regression
+in (ln k, ln P_R) near the pivot scale.
+
+**Wronskian conservation:** The conformal-time Wronskian W = 2ki (for u_k)
+must be preserved. Max drift < 10⁻⁷ verified for all integrated modes.
+
 ---
 
 ## 3. Canonical Parameter Values
