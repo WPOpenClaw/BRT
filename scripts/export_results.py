@@ -788,6 +788,96 @@ def export_atomic_comparison():
 
 
 # =====================================================================
+# 7. EPRL BOOSTER RESULTS (from gap14_eprl_booster.py computation)
+# =====================================================================
+def export_eprl_booster():
+    """Export EPRL booster function results from gap14 computation."""
+    print("\n[7] Exporting EPRL booster results...")
+
+    gamma = 0.237532957  # Immirzi parameter
+
+    # Committed results from gap14_eprl_booster.py (Stage 8, commit 244b99c)
+    # These are the V_j = Σ_i (2i+1)|B₄(j;i,i)|² values computed with
+    # 128-bit precision from Speziale (2017) analytical formula.
+    V_j = {
+        "0.5": 5.95e-67,
+        "1.0": 2.87e-05,
+        "1.5": 5.14e-06,
+        "2.0": 4.16e-06,
+        "2.5": 3.10e-06,
+        "3.0": 2.00e-06,
+    }
+
+    # Booster values per intertwiner channel B₄(j; i, i)
+    booster_per_channel = {
+        "0.5": {"1": 2.44e-34},
+        "1.0": {"0": 5.33e-03, "2": 2.48e-04},
+        "1.5": {"1": 1.13e-03, "3": 2.69e-05},
+        "2.0": {"0": 1.37e-03, "2": 4.23e-04, "4": 9.14e-06},
+        "2.5": {"1": 7.09e-04, "3": 1.60e-04, "5": 3.60e-06},
+        "3.0": {"0": 8.66e-04, "2": 3.43e-04, "4": 6.98e-05, "6": 1.51e-06},
+    }
+
+    # Parity selection rule: B₄(j;i,i) = 0 when j+i is half-integer
+    parity_rule = {
+        "description": "B₄(j; i, i) = 0 when j + i is half-integer",
+        "source": "CG coefficient antisymmetry",
+        "integer_j": "even i channels contribute (i=0,2,4,...)",
+        "half_integer_j": "odd i channels contribute (i=1,3,5,...)",
+    }
+
+    # GFT condensate j₀ determination
+    j0_results = {
+        "Laplacian_K4jj1": {"j0": 1.0, "alpha_k": 0.875, "C": 5.59, "error_pct": -3.2},
+        "Casimir_Kjj1": {"j0": 1.0, "alpha_k": 0.875, "C": 5.59, "error_pct": -3.2},
+        "Dimension_K2j1": {"j0": 1.0, "alpha_k": 0.875, "C": 5.59, "error_pct": -3.2},
+    }
+
+    # Asymptotic power law fit (j >= 1)
+    asymptotics = {
+        "power_law": "V_j ~ A * j^(-alpha)",
+        "A": 2.1e-05,
+        "alpha": 2.24,
+        "fit_range": "j >= 1.0",
+        "note": "j=1/2 excluded (different suppression regime)",
+    }
+
+    result = {
+        "script": "gap14_eprl_booster.py",
+        "domain": "quantum_gravity",
+        "status": "derived",
+        "truncation": "Delta_l_0",
+        "precision": "128-bit (mpmath)",
+        "gamma_immirzi": gamma,
+        "V_j": V_j,
+        "booster_per_channel": booster_per_channel,
+        "parity_selection_rule": parity_rule,
+        "j0_results": j0_results,
+        "asymptotics": asymptotics,
+        "novel_findings": [
+            "Parity selection rule: B₄(j;i,i) = 0 when j+i half-integer",
+            "62-order suppression of j=1/2 (V = 5.95e-67)",
+            "j₀ = 1 in Δl=0 for all kinetic kernel models",
+            "V_j ~ j^(-2.24) power law for j >= 1",
+        ],
+        "validation_status": {
+            "precision_robustness": "PASSED",
+            "truncation_independence": "PARTIAL (Δl=0 only)",
+            "normalization_alignment": "NEEDS AUDIT",
+            "independent_implementation": "NOT YET DONE",
+            "analytic_consistency": "PARTIAL",
+        },
+        "references": [
+            "Speziale 2017 arXiv:1609.01632",
+            "Donà & Frisoni 2022 arXiv:2202.04360",
+            "Gielen 2016 arXiv:1604.06023",
+        ],
+    }
+
+    save_json("eprl-booster.json", result)
+
+
+# =====================================================================
 # MAIN
 # =====================================================================
 if __name__ == "__main__":
@@ -801,6 +891,7 @@ if __name__ == "__main__":
     export_sparc_fits()
     export_lattice_qcd()
     export_atomic_comparison()
+    export_eprl_booster()
 
     print("\n" + "=" * 60)
     print("All JSON files written to src/data/python-results/")
