@@ -31,6 +31,7 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap10_qcd_phase.py` | QCD phase transition | qgp | light | 1 | illustrative |
 | `gap12_atomic_nist.py` | Atomic ionisation (NIST) | atomic | light | 1.5 | derived |
 | `gap13_zgrav_predictions.py` | Max gravitational redshift | multi-domain | light | 0.3 | derived |
+| `gap14_eprl_booster.py` | EPRL spin-foam booster functions | quantum_gravity | moderate | 5 | derived |
 | `constraint_analysis.py` | Joint constraint analysis | cosmology | light | 0.3 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).

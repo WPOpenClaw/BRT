@@ -34,8 +34,9 @@ TIERS = {
         ("gap13_zgrav_predictions.py", "Gap 13: Maximum gravitational redshift predictions", 0.3),
     ],
     "moderate": [
-        ("gap6_emcee.py", "Gap 6: MCMC constraints (57 data points)",  5.0),
-        ("gap8_tov.py",   "Gap 8: TOV neutron star mass-radius",       8.0),
+        ("gap6_emcee.py",          "Gap 6: MCMC constraints (57 data points)",  5.0),
+        ("gap8_tov.py",            "Gap 8: TOV neutron star mass-radius",       8.0),
+        ("gap14_eprl_booster.py",  "Gap 14: EPRL spin-foam booster functions",  5.0),
     ],
     "heavy": [
         ("gap5_ms_bounce.py",     "Gap 5: Mukhanov-Sasaki bounce solver",          45.0),
