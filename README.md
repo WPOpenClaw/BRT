@@ -5,6 +5,18 @@
 
 # Bounded Resonance Theory (BRT)
 
+**A unified physics framework exploring how one simple math ingredient — bounded drift — connects atoms, galaxies, black holes, and the emergence of life.**
+
+### What this project does
+
+BRT is an interactive website with 20 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source.
+
+### Why it matters
+
+Physics has several big unsolved puzzles: dark matter, dark energy, black-hole singularities, and how complexity like life arises from simple ingredients. BRT proposes that one bounded mathematical term may link all of these. Whether the idea holds up or not, having a transparent, testable, interactive tool to explore it is valuable for researchers, students, and anyone curious about how the universe works.
+
+---
+
 ## How to Cite
 
 If you use BRT in academic work, please cite:
