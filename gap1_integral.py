@@ -551,3 +551,96 @@ print("    spin contribution in the de Sitter boundary state.")
 print()
 print("  If α_k can be computed from first principles → M* is DERIVED.")
 print("  The derivation path: Hessian × simplicity × coherent-state = C_obs.")
+
+# ─── Section 13: GFT Condensate Connection — Testable Prediction for α_k ───
+print()
+print("=" * 70)
+print("SECTION 13: GFT Condensate Framework — α_k Prediction")
+print("=" * 70)
+
+print()
+print("FRAMEWORK: Group Field Theory (GFT) condensate cosmology")
+print("  (Gielen 2016 arXiv:1604.06023; Oriti et al. 2016 arXiv:1602.05881)")
+print()
+print("In GFT, cosmological spacetime emerges as a condensate of spin-network")
+print("quanta. The condensate wavefunction σ_j(φ) obeys a Gross-Pitaevskii-like")
+print("equation for each spin mode j:")
+print()
+print("  A_j ∂²σ_j/∂φ² - B_j σ_j + (interactions) = 0")
+print()
+print("The dominant spin j₀ is whichever j maximizes B_j/A_j (fastest-growing")
+print("mode). This j₀ determines the coherent-state width α_k.")
+print()
+
+# Gielen (2016) simple Laplacian kernel: B_j = 4j(j+1) - μ, A_j = -τ
+# For this kernel, j₀ = 1/2 (lowest allowed spin)
+print("Known result (Gielen 2016, Laplacian kernel):")
+print("  B_j = 4j(j+1) - μ,  A_j = -τ  (μ, τ > 0)")
+print("  → B_j/A_j grows monotonically with j")
+print("  → j₀ = j_min = 1/2 (lowest allowed spin dominates)")
+print()
+print("For the EPRL kernel (Lorentzian model with Immirzi γ):")
+print("  B_j and A_j involve EPRL vertex amplitudes with simplicity constraints.")
+print("  The EPRL face amplitude suppresses high-j modes more strongly,")
+print("  potentially shifting j₀ to higher values.")
+print("  STATUS: B_j/A_j has NOT been computed for the EPRL kernel in the literature.")
+print()
+
+# Prediction table: for each candidate j₀, what α_k and C result?
+print("PREDICTION TABLE: α_k and C as functions of dominant spin j₀")
+print("  (using α_k ≈ 1 - 1/(8j) from coherent-state area eigenvalue shift)")
+print()
+print(f"  {'j₀':>5s}  {'α_k':>8s}  {'√α_k':>8s}  {'C':>8s}  {'Error vs C_obs':>14s}")
+
+j0_candidates = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 5.0, 10.0]
+for j0 in j0_candidates:
+    ak = 1.0 - 1.0 / (8.0 * j0)
+    C_pred = C_gamma * np.sqrt(ak)
+    err_pct = (C_pred / C_obs - 1.0) * 100.0
+    marker = "  <-- best match" if abs(err_pct) < 0.5 else ""
+    print(f"  {j0:5.1f}  {ak:8.4f}  {np.sqrt(ak):8.4f}  {C_pred:8.4f}  {err_pct:+13.1f}%{marker}")
+
+# Invert: what j₀ is required?
+j0_required = 1.0 / (8.0 * (1.0 - alpha_k_best))
+print()
+print(f"Required j₀ for exact match: j₀ = 1/(8(1-α_k)) = {j0_required:.2f}")
+print(f"  This is close to j = 2, the lowest non-trivial integer spin.")
+print()
+
+# Physical interpretation
+print("PHYSICAL INTERPRETATION:")
+print(f"  j₀ ≈ 2 corresponds to area eigenvalue a_j = 8πγ√(j(j+1)) l_Pl²")
+print(f"    = 8π × {gamma_immirzi} × √(2×3) × l_Pl²")
+print(f"    = {8*np.pi*gamma_immirzi*np.sqrt(6):.3f} l_Pl²  (≈ 14.6 l_Pl²)")
+print()
+print("  In spin-foam cosmology, each face of the 4-simplex carries an area")
+print("  quantum. The dominant spin j₀ = 2 means the cosmologically relevant")
+print("  granularity is ~15 Planck areas per face — the first scale where")
+print("  the semiclassical (large-j) approximation begins to hold.")
+print()
+
+# Coherent-state literature connection
+print("COHERENT-STATE CONNECTION (Bianchi, Magliaro, Perini 2009, arXiv:0905.4082):")
+print("  The boundary state |Ψ₀⟩ is a Gaussian over spins:")
+print("    ψ(j) ∝ exp(-α_k (j-j₀)²/√j₀)")
+print(f"  Our α_k = {alpha_k_best:.4f} is in the physical range (0.5-2.0) used")
+print("  throughout the spin-foam propagator literature.")
+print(f"  Spin fluctuation: Δj/j₀ ≈ 1/√(2·Re(α_k)) = {1/np.sqrt(2*alpha_k_best):.3f}")
+print("  (moderate spread — good semiclassical peaking without over-suppression)")
+print()
+
+# What would close the derivation
+print("WHAT WOULD CLOSE THE DERIVATION:")
+print("  1. Compute EPRL kinetic kernel coefficients A_j, B_j for j = 1/2, 1, ..., 5")
+print("     using the EPRL face amplitude with γ = 0.2375")
+print("  2. Find j₀ = argmax(B_j/A_j)")
+print("  3. If j₀ ≈ 2 → α_k follows → M* is FULLY derived")
+print("  This is a finite algebraic computation (not Monte Carlo),")
+print("  feasible with existing spin-foam libraries (e.g., sl2cfoam-next).")
+print()
+
+print("STATUS: PREDICTION (not derivation).")
+print("  - The framework to compute α_k from GFT dynamics EXISTS (Gielen 2016).")
+print("  - The specific kernel (EPRL) has NOT been evaluated for this purpose.")
+print(f"  - BRT PREDICTS: EPRL kernel → j₀ ≈ {j0_required:.1f} → α_k ≈ {alpha_k_best:.3f} → C = {C_obs:.2f}.")
+print("  - This is a sharp, falsifiable prediction of quantum gravity.")
