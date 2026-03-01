@@ -119,6 +119,50 @@ export const dataSources: Record<string, DataSource> = {
     hasLiveAPI: false,
   },
 
+  pantheon_shoes: {
+    id: 'pantheon_shoes',
+    name: 'Pantheon+SH0ES Type Ia Supernovae',
+    shortName: 'Pantheon+',
+    citation: 'Brout, D. et al. (2022). ApJ, 938, 110; Scolnic, D. et al. (2022). ApJ, 938, 113.',
+    url: 'https://github.com/PantheonPlusSH0ES/DataRelease',
+    description: '1701 SNe Ia with full statistical + systematic covariance. 1580 non-calibrator SNe used for BRT MCMC analysis.',
+    dataType: 'observational',
+    hasLiveAPI: false,
+  },
+
+  desi_dr2: {
+    id: 'desi_dr2',
+    name: 'DESI DR2 Baryon Acoustic Oscillations',
+    shortName: 'DESI DR2',
+    citation: 'DESI Collaboration (2024). DESI DR2 BAO measurements.',
+    url: 'https://data.desi.lbl.gov/',
+    description: '7 BAO measurements from DESI Data Release 2 covering z = 0.3\u20132.3.',
+    dataType: 'observational',
+    hasLiveAPI: false,
+  },
+
+  cosmic_chronometers: {
+    id: 'cosmic_chronometers',
+    name: 'Cosmic Chronometer H(z) Compilation',
+    shortName: 'CC H(z)',
+    citation: 'Moresco, M. et al. (2016). JCAP, 05, 014.',
+    url: 'https://ui.adsabs.harvard.edu/abs/2016JCAP...05..014M',
+    description: '30 differential age H(z) measurements from massive early-type galaxies.',
+    dataType: 'observational',
+    hasLiveAPI: false,
+  },
+
+  hotqcd_2014: {
+    id: 'hotqcd_2014',
+    name: 'HotQCD Lattice QCD Thermodynamics',
+    shortName: 'HotQCD',
+    citation: 'Bazavov, A. et al. (2014). PRD, 90, 094503.',
+    url: 'https://ui.adsabs.harvard.edu/abs/2014PhRvD..90i4503B',
+    description: 'Continuum-extrapolated lattice QCD thermodynamics for N_f = 2+1 quarks. Temperature range 130\u2013400 MeV.',
+    dataType: 'observational',
+    hasLiveAPI: false,
+  },
+
   planck_bbn: {
     id: 'planck_bbn',
     name: 'Planck BBN Baryon Asymmetry',

@@ -21,6 +21,7 @@ import {
   Scale,
   Link,
   BookOpen,
+  Target,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
 
@@ -44,6 +45,7 @@ const QGPTab = lazy(() => import('./components/tabs/QGPTab'));
 const BaryogenesisTab = lazy(() => import('./components/tabs/BaryogenesisTab'));
 const ReplicatorChainTab = lazy(() => import('./components/tabs/ReplicatorChainTab'));
 const ReferencesTab = lazy(() => import('./components/tabs/ReferencesTab'));
+const ConstraintsTab = lazy(() => import('./components/tabs/ConstraintsTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -91,6 +93,7 @@ const tabGroups = [
   {
     label: 'Analysis',
     tabs: [
+      { value: 'constraints', label: 'Constraints', icon: Target },
       { value: 'derivations', label: 'Derivations & Math', icon: FunctionSquare },
       { value: 'stats', label: 'Stats & Exports', icon: BarChart3 },
       { value: 'paper', label: 'Paper', icon: FileText },
@@ -204,6 +207,7 @@ export default function App() {
                 <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
                 <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
                 <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
+                <TabsContent value="constraints"><ConstraintsTab /></TabsContent>
                 <TabsContent value="derivations"><DerivationsTab /></TabsContent>
                 <TabsContent value="stats"><StatsExportsTab /></TabsContent>
                 <TabsContent value="jwst"><JWSTTab /></TabsContent>
