@@ -31,6 +31,7 @@ TIERS = {
         ("gap9_sparc.py",        "Gap 9: SPARC rotation curves",                   0.5),
         ("gap10_qcd_phase.py",   "Gap 10: QCD phase transition",                   1.0),
         ("gap12_atomic_nist.py", "Gap 12: Atomic ionisation energy comparison",    1.5),
+        ("gap13_zgrav_predictions.py", "Gap 13: Maximum gravitational redshift predictions", 0.3),
     ],
     "moderate": [
         ("gap6_emcee.py", "Gap 6: MCMC constraints (57 data points)",  5.0),

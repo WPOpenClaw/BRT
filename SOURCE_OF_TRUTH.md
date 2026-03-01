@@ -70,6 +70,14 @@ T^c = 1 / (1 − ΔS)
 
 Finite for all ΔS < 1. Prevents singularities.
 
+### 2.4b Maximum Gravitational Redshift
+
+```
+z_grav = 1 / √(1 − ΔS) − 1
+```
+
+From the effective metric g\_00 = −(1 − ΔS). Finite for all ΔS < 1. Testable prediction: no astrophysical system produces infinite gravitational redshift. See gap13\_zgrav\_predictions.py.
+
 ### 2.5 Trust Metric
 
 ```

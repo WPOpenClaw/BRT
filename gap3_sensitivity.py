@@ -177,3 +177,100 @@ for name, delta, z_form, status in structures:
 print(r"""\bottomrule
 \end{tabular}
 \end{center}""")
+
+# ─── Section 7: Conformal Metric Derivation of γ ───
+print()
+print("=" * 70)
+print("SECTION 7: Can γ Be Derived from the Conformal Metric?")
+print("=" * 70)
+
+# The effective metric is g_eff = (1-ΔS) g_μν (SOURCE_OF_TRUTH eq. 2.8).
+# Conformal factor: Ω² = (1-ΔS)
+# Under conformal rescaling g → Ω² g, the 4D Ricci scalar transforms as:
+#   R_eff = Ω⁻² (R - 6 □ln Ω)
+# In quasi-static limit (∇ΔS ≪ ΔS), the gradient terms are negligible:
+#   R_eff ≈ R / (1-ΔS)
+#
+# For a virialized halo with density contrast δ:
+#   ρ_local = ρ̄(z_form) × (1+δ)
+#   R_local ∝ ρ_local ∝ (1+δ)
+#
+# The bridging formula says:
+#   σ_local = σ_cosmo(z_form) × (1+δ)^γ
+# Taking ln and differentiating:
+#   γ = d ln σ / d ln(1+δ) = d ln σ / d ln ρ_local
+#
+# From the effective metric, the rapidity accumulation should scale with
+# the conformal curvature. The question is: what power of R enters?
+
+print()
+print("Test 1: Does γ = 1/(2d+1) with d=3 spatial dimensions?")
+d = 3
+gamma_dim = 1.0 / (2*d + 1)
+print(f"  γ_theory = 1/(2×{d}+1) = 1/{2*d+1} = {gamma_dim:.6f}")
+print(f"  γ_fitted = {gamma_fid:.6f}")
+print(f"  γ_exact  = {gamma_exact:.6f}")
+print(f"  Ratio (theory/fitted): {gamma_dim/gamma_fid:.4f}")
+print(f"  Match: {abs(gamma_dim - gamma_exact)/gamma_exact*100:.1f}% error")
+
+# Motivation: In d spatial dimensions, the holonomy parameter μ̄ scales as
+# μ̄ ∝ V^{-1/(2d)} where V is the fiducial cell volume.
+# The rapidity per unit path length: dσ/dℓ ∝ μ̄² ∝ V^{-1/d} ∝ ρ^{1/d}
+# Integrating over a virialized region of size R_vir:
+#   σ ∝ ρ^{1/d} × R_vir ∝ ρ^{1/d} × ρ^{-1/3} = ρ^{1/d - 1/3}
+# For d=3: σ ∝ ρ^{1/3 - 1/3} = ρ^0 → γ = 0 (WRONG)
+#
+# Alternative: if σ accumulates over CONFORMAL time (not proper distance):
+#   dσ/dτ ∝ μ̄² × a ∝ ρ^{1/d}
+# Total: σ ∝ ρ^{1/d} × τ_vir ∝ ρ^{1/d} × ρ^{-1/(2d)} = ρ^{1/(2d)}
+# For d=3: γ = 1/(2d) = 1/6 = 0.167 (close but not 1/7)
+
+print()
+print("Test 2: Does γ = 1/(2d) with d=3?")
+gamma_2d = 1.0 / (2*d)
+print(f"  γ_theory = 1/(2×{d}) = 1/{2*d} = {gamma_2d:.6f}")
+print(f"  Ratio (theory/fitted): {gamma_2d/gamma_fid:.4f}")
+print(f"  Match: {abs(gamma_2d - gamma_exact)/gamma_exact*100:.1f}% error")
+
+# The feedback agent's argument: from d ln ΔS / d ln R using the Padé form.
+# ΔS = αz/(1+βz), and R ∝ (1+z)³ for matter-dominated.
+# d ln ΔS / d ln z = 1/(1+βz)
+# d ln R / d ln z ≈ 3 (matter-dominated)
+# → d ln ΔS / d ln R ≈ 1/[3(1+βz)]
+# At z=0: γ → 1/3 (too large)
+# At z=2: γ → 1/[3(1+1)] = 1/6 = 0.167
+# At z=∞: γ → 0
+
+print()
+print("Test 3: Padé-based conformal scaling (feedback agent's argument)")
+print("  d ln ΔS / d ln R ≈ 1/[3(1+βz)] for matter-dominated R ∝ (1+z)³")
+for z_test in [0, 0.5, 1.0, 2.0, 3.0, 5.0]:
+    gamma_conformal = 1.0 / (3 * (1 + beta * z_test))
+    print(f"  z = {z_test:.1f}: γ_conformal = {gamma_conformal:.4f}")
+
+print()
+print("  At z_form = 2.0: γ_conformal = {:.4f}".format(1/(3*(1+beta*2))))
+print(f"  Fitted γ = {gamma_fid}")
+print(f"  Exact γ = {gamma_exact:.4f}")
+
+# The conformal argument gives γ(z=2) ≈ 0.167 (1/6), while fitted ≈ 0.14.
+# The discrepancy may come from:
+# 1. The quasi-static approximation (gradient terms not negligible)
+# 2. The mapping R ∝ (1+z)³ is only valid for matter-dominated era
+# 3. The virialized object doesn't follow cosmological expansion
+
+print()
+print("SUMMARY:")
+print("  The conformal metric argument gives γ ≈ 1/6 at z_form ≈ 2,")
+print("  which is within ~20% of the fitted γ = 0.14.")
+print()
+print("  Candidate derivations:")
+print(f"    1/(2d+1) = 1/7 = {1/7:.4f}  — {abs(1/7-gamma_exact)/gamma_exact*100:.1f}% from exact")
+print(f"    1/(2d)   = 1/6 = {1/6:.4f}  — {abs(1/6-gamma_exact)/gamma_exact*100:.1f}% from exact")
+print(f"    Padé at z=2:    {1/(3*(1+beta*2)):.4f}  — {abs(1/(3*(1+beta*2))-gamma_exact)/gamma_exact*100:.1f}% from exact")
+print()
+print("  STATUS: γ ≈ 1/7 is SUGGESTIVE (1.6% match) but the derivation")
+print("  has gaps. The dimensional argument 1/(2d+1) lacks rigorous")
+print("  justification from LQG vertex amplitudes. The conformal metric")
+print("  gives 1/6, not 1/7. REMAINS PHENOMENOLOGICAL pending a full")
+print("  derivation from LQG holonomy scaling in virialized environments.")
