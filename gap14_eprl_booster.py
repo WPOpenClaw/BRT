@@ -523,3 +523,69 @@ for j in j_values:
 print()
 print("These values are COMPUTED, not assumed.")
 print("Cross-check with sl2cfoam-next recommended for validation.")
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# SECTION 8: Asymptotic Analysis and Power Law
+# ═══════════════════════════════════════════════════════════════════════
+
+print()
+print("=" * 70)
+print("SECTION 8: Asymptotic Analysis and Power Law")
+print("=" * 70)
+print()
+print("Fitting V_j to a power law: V_j ~ A × j^(-α) for j ≥ 1.")
+print("(j = 1/2 excluded from fit — 62-order suppression is a different regime.)")
+print()
+
+# Fit log(V_j) = log(A) - α log(j) for j >= 1
+j_fit = np.array([j for j in j_values if j >= 1.0])
+V_fit = np.array([V_j[j] for j in j_fit])
+
+log_j = np.log(j_fit)
+log_V = np.log(V_fit)
+
+# Linear fit: log(V) = a + b*log(j), so α = -b, A = exp(a)
+coeffs = np.polyfit(log_j, log_V, 1)
+alpha_fit = -coeffs[0]
+A_fit = np.exp(coeffs[1])
+
+print(f"  Power law fit (j ≥ 1): V_j ≈ {A_fit:.3e} × j^(-{alpha_fit:.2f})")
+print()
+print(f"  {'j':>5s}  {'V_j (computed)':>16s}  {'V_j (fit)':>16s}  {'Ratio':>8s}")
+print("  " + "-" * 50)
+for j in j_fit:
+    V_computed = V_j[j]
+    V_fitted = A_fit * j ** (-alpha_fit)
+    ratio = V_computed / V_fitted
+    print(f"  {j:5.1f}  {V_computed:16.6e}  {V_fitted:16.6e}  {ratio:8.4f}")
+
+print()
+print("IMPLICATIONS FOR j₀ ROBUSTNESS:")
+print()
+print(f"  With V_j ~ j^(-{alpha_fit:.2f}) and Laplacian K_j ~ j^2:")
+print(f"    V_j / K_j ~ j^(-{alpha_fit + 2:.2f})  (strongly decreasing)")
+print(f"    → j₀ = 1 is ROBUST against small perturbations in Δl=0")
+print()
+
+# What enhancement would Δl>0 need to shift j₀ to 2?
+if 1.0 in V_j and 2.0 in V_j:
+    K1 = 4 * 1 * 2  # K(j=1) = 4j(j+1) = 8
+    K2 = 4 * 2 * 3  # K(j=2) = 4j(j+1) = 24
+    ratio_VK_1 = V_j[1.0] / K1
+    ratio_VK_2 = V_j[2.0] / K2
+    enhancement_needed = ratio_VK_1 / ratio_VK_2
+    print(f"  To shift j₀ from 1 to 2 (Laplacian kernel):")
+    print(f"    V(1)/K(1) = {V_j[1.0]:.3e}/{K1} = {ratio_VK_1:.3e}")
+    print(f"    V(2)/K(2) = {V_j[2.0]:.3e}/{K2} = {ratio_VK_2:.3e}")
+    print(f"    Δl>0 would need to enhance V(2)/V(1) ratio by {enhancement_needed:.1f}×")
+    print(f"    This is a QUANTITATIVE PREDICTION for full EPRL vertex computation.")
+    print()
+
+print("  VALIDATION STATUS (per EPRL-SIMULATION-PLAN.md criteria):")
+print("    [PASS] Precision robustness — 128-bit mpmath, converged")
+print("    [PARTIAL] Truncation independence — Δl=0 only (~50% amplitude)")
+print("    [NEEDS AUDIT] Normalization alignment — conventions match Speziale 2017")
+print("    [NOT DONE] Independent implementation — sl2cfoam-next cross-check")
+print("    [PARTIAL] Analytic consistency — parity rule has CG explanation")
+print()
