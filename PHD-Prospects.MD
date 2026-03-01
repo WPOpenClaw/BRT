@@ -1,0 +1,113 @@
+# PhD Prospects — Bounded Resonance Theory
+
+*Last updated: March 2026*
+
+---
+
+## Tier 1 — Direct LQC Fit (BRT extends their equations)
+
+### FAU Erlangen — Institute for Quantum Gravity
+
+- **Website**: [gravity.physik.fau.de](https://www.gravity.physik.fau.de/)
+- **Key people**: Thomas Thiemann (Chair), Kristina Giesel, Hanno Sahlmann
+- **Active PhD students**: Yes (Sathe, Kemper, Zeiss were at Les Houches 2025)
+- **Why BRT fits**: The sigma(z) function in BRT derives directly from their effective Friedmann equation. The open problem — deriving M* from the spin-foam path integral — maps onto their core research programme. The code portfolio (12 validation scripts, MCMC, public data) demonstrates computational physics capability.
+- **How to approach**: Email Giesel or Sahlmann directly with paper + gap12 result. In Germany, PhD positions are typically arranged by emailing the professor; formal advertisements often come second. The honest self-criticism (gap12 FAIL, sigma-genealogy table) will resonate with this group.
+- **Programme**: [Elite Graduate Programme in Physics](https://www.physics.nat.fau.eu/studies/elite-graduate-programme/)
+- **Networking opportunity**: [LQG Summer School 2026](https://indico.global/event/15268/) (Yangzhou, May 10–22)
+
+### Edward Wilson-Ewing — University of New Brunswick, Canada
+
+- **Website**: [UNB Faculty Page](https://www.unb.ca/faculty-staff/directory/science-fr-math/wilson-ewing-edward.html)
+- **Why BRT fits**: BRT cites his papers extensively; the integrated-rapidity idea extends his work on LQC cosmology.
+- **Note**: Not based in Germany. Worth emailing directly, but not a German PhD option unless via collaboration.
+
+---
+
+## Tier 2 — Strong Quantum Gravity Connections
+
+### Daniele Oriti — LMU Munich
+
+- **Website**: [LMU Oriti Group](https://www.theorie.physik.uni-muenchen.de/lsluest/oriti_group/members/group-leader/oriti/index.html)
+- **Key people**: Daniele Oriti (Group Leader)
+- **Why BRT fits**: GFT/spin-foam connection to M*. His group published "Cosmic Acceleration from Quantum Gravity" (December 2025) — directly relevant to the UV/IR mixing argument for M*.
+- **Note**: Munich is an excellent location for physics PhDs.
+
+### AEI Potsdam — Max Planck Institute for Gravitational Physics
+
+- **Website**: [aei.mpg.de](https://www.aei.mpg.de/)
+- **Key people**: Abhay Ashtekar (emeritus), various faculty in Quantum Gravity division
+- **Why BRT fits**: BRT literally cites their papers. The integrated-rapidity idea extends their work.
+- **PhD programme**: [IMPRS for Gravitational Wave Astronomy](https://www.aei.mpg.de/jobs) — positions in "Gravity at the Extreme: from Theory to Observation"
+- **Status**: December 2025 deadline passed; new rounds may open.
+
+### Goethe University Frankfurt — Quantum Gravity Group
+
+- **Website**: [hyperspace.uni-frankfurt.de](https://hyperspace.uni-frankfurt.de/)
+- **Key people**: Aristide Baratin and collaborators
+- **Why BRT fits**: GFT/spin-foam connection to M*; Frankfurt has a strong quantum gravity community.
+
+---
+
+## Tier 3 — Data / Phenomenology Angle
+
+### DESY Hamburg — Theory Group
+
+- **Website**: [DESY Theory Positions](https://theory-hamburg.desy.de/positions/index_eng.html)
+- **Key people**: Various (particle cosmology group)
+- **Why BRT fits**: The MCMC data pipeline (Pantheon+, DESI BAO) is directly useful. Particle cosmology, Cluster of Excellence "Quantum Universe".
+- **Status**: Review of applications began Feb 8, 2026 — **may still be accepting applications**.
+
+### IMPRS-HD Heidelberg — Max Planck / Heidelberg University
+
+- **Website**: [imprs-hd.mpg.de](https://www.imprs-hd.mpg.de/)
+- **Key people**: Various (cosmology and structure formation)
+- **Why BRT fits**: The data pipeline (MCMC, Pantheon+, DESI) is directly useful; cosmology/modified gravity research.
+- **Status**: Nov 2025 deadline passed. Next round likely autumn 2026.
+
+### University of Hamburg — Quantum Universe Cluster
+
+- **Why BRT fits**: Signatures of beyond-standard-model physics; modified gravity; neutron star mergers.
+- **Status**: Dec 2025 deadline passed for some positions; check for new openings.
+
+---
+
+## Relevant Recent Literature
+
+| Paper | Relevance |
+|-------|-----------|
+| [arXiv:2510.03882](https://arxiv.org/abs/2510.03882) — "Loop quantum inflation with inverse volume corrections in light of ACT data" (Parvizi et al., Oct 2025) | LQC + ACT data constraints; directly comparable methodology to BRT |
+| Oriti group — "Cosmic Acceleration from Quantum Gravity" (Dec 2025) | UV/IR mixing argument relevant to M* derivation |
+
+---
+
+## Strategy Summary
+
+### Strongest play: Email Kristina Giesel or Hanno Sahlmann at FAU Erlangen
+
+**Reasons:**
+1. BRT uses their equations — flattering and immediately credible
+2. Concrete open problem (derive M* from spin-foam) maps to their research programme
+3. The gap12 FAIL shows scientific maturity — tested own claim and reported honestly
+4. Code portfolio (12 validation scripts, MCMC, public data) shows computational ability
+5. FAU's Elite Graduate Programme is structured for exactly this kind of work
+
+### Immediate action: Check DESY Hamburg
+
+Their application window may still be open (reviews began Feb 8, 2026).
+
+### Medium-term: Prepare for autumn 2026 deadlines
+
+- IMPRS-HD Heidelberg (deadline likely Nov 2026)
+- AEI Potsdam IMPRS (deadline likely Dec 2026)
+
+---
+
+## Key Dates
+
+| Deadline | Programme | Status |
+|----------|-----------|--------|
+| Feb 8, 2026 | DESY Hamburg (review start) | **CHECK — may still accept** |
+| May 10–22, 2026 | LQG Summer School (Yangzhou) | Networking opportunity |
+| ~Nov 2026 | IMPRS-HD Heidelberg | Upcoming |
+| ~Dec 2026 | AEI Potsdam IMPRS | Upcoming |
