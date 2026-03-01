@@ -261,7 +261,10 @@ export default function CollapseTab() {
       {/* Planck-Scale Data */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
-          <CardTitle className="text-base">Planck-Scale Collapse Stages</CardTitle>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Planck-Scale Collapse Stages</CardTitle>
+            <DerivationBadge status="illustrative" />
+          </div>
         </CardHeader>
         <CardContent>
           <Table>
@@ -294,6 +297,11 @@ export default function CollapseTab() {
               <strong className="text-rose-400">Singularity Prevention:</strong> &Delta;S saturates at 0.995, never reaching 1.
               Time compression T&#x1D9C; reaches ~200 but remains finite. The coherence C_e stabilizes above 0.8,
               preserving information throughout the collapse process.
+            </p>
+            <p className="text-xs text-amber-400/80 mt-2">
+              Note: The specific &Delta;S, T&#x1D9C;, and C_e values in this table are illustrative &mdash; they demonstrate
+              the saturation mechanism but are not outputs of a numerical LQG simulation. The Mukhanov&ndash;Sasaki
+              bounce solver (gap5) produces different quantitative results.
             </p>
           </div>
         </CardContent>

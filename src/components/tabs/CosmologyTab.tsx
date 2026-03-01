@@ -61,8 +61,8 @@ export default function CosmologyTab() {
 
       {/* Guided Demo */}
       <GuidedDemo onLoadExample={() => loadExample('cosmology')}>
-        <ParamSlider label="α (drift scale)" value={alpha} min={0.001} max={0.5} step={0.001} format={(v) => v.toFixed(3)} onChange={(v) => setParam('alpha', v)} description="Drift scale — constrained by SNe Ia + H(z) data (default: 0.03)" />
-        <ParamSlider label="β (saturation)" value={beta} min={0.01} max={5} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('beta', v)} description="Drift saturation rate — α/β sets max ΔS (default: 0.5)" />
+        <ParamSlider label="α (drift scale)" value={alpha} min={0.001} max={0.5} step={0.001} format={(v) => v.toFixed(3)} onChange={(v) => setParam('alpha', v)} description="Drift scale — constrained by SNe Ia + H(z) data (default: 0.03)" constrainedRange={{ min: 0.029, max: 0.085, label: 'MCMC 68% CI' }} />
+        <ParamSlider label="β (saturation)" value={beta} min={0.01} max={5} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => setParam('beta', v)} description="Drift saturation rate — α/β sets max ΔS (default: 0.5)" constrainedRange={{ min: 0.49, max: 1.63, label: 'MCMC 68% CI' }} />
         <ParamSlider label="H₀ (km/s/Mpc)" value={H0} min={50} max={100} step={0.5} onChange={(v) => setParam('H0', v)} description="Hubble constant" />
         <ParamSlider label="Ω_m" value={omegaM} min={0} max={1} step={0.01} onChange={(v) => setParam('omegaM', v)} description="Matter density" />
         <ParamSlider label="Ω_Λ" value={omegaL} min={0} max={1} step={0.01} onChange={(v) => setParam('omegaL', v)} description="Dark energy density" />

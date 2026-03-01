@@ -51,7 +51,7 @@ export default function QuantumNistTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Quantum &amp; NIST</CardTitle>
             <Badge variant="secondary">Ionization Energies</Badge>
-            <DerivationBadge status="derived" />
+            <DerivationBadge status="consistency-check" />
             <DataSourceBadge sourceId="nist_asd" />
           </div>
         </CardHeader>
@@ -62,7 +62,7 @@ export default function QuantumNistTab() {
 
       {/* Guided Demo */}
       <GuidedDemo onLoadExample={() => loadExample('quantum')}>
-        <ParamSlider label="log₁₀(ΔS)" value={params.quantumDeltaS} min={-10} max={-1} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => setParam('quantumDeltaS', v)} description="Quantum-scale drift (logarithmic)" />
+        <ParamSlider label="log₁₀(ΔS)" value={params.quantumDeltaS} min={-10} max={-5} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => setParam('quantumDeltaS', v)} description="Quantum-scale drift (gap12: ΔS ≤ 10⁻⁶ at atomic scales)" />
       </GuidedDemo>
 
       <Card className="bg-slate-900 border-slate-700">

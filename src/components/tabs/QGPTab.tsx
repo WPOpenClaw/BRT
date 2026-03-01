@@ -51,7 +51,7 @@ export default function QGPTab() {
             <CardTitle className="text-xl">Quark&ndash;Gluon Plasma</CardTitle>
             <Badge variant="secondary">Elliptic Flow</Badge>
             <Badge variant="secondary">&eta;/s</Badge>
-            <DerivationBadge status="illustrative" />
+            <DerivationBadge status="phenomenological" />
             <DataSourceBadge sourceId="alice_v2" />
           </div>
         </CardHeader>
@@ -122,6 +122,11 @@ export default function QGPTab() {
           <div className="mt-4 p-3 bg-amber-950/30 rounded-lg border border-amber-800/30">
             <p className="text-xs text-amber-300/80">
               <strong>Note:</strong> No BRT formula derives v&#x2082; or &eta;/s from first principles. The adjustments shown are phenomenological scaling of observed values. The &Delta;S values assigned to each centrality bin are illustrative, not computed from LQG.
+            </p>
+          </div>
+          <div className="mt-2 p-3 bg-sky-950/30 rounded-lg border border-sky-800/30">
+            <p className="text-xs text-sky-300/80">
+              <strong>Data available:</strong> A lattice QCD fit (HotQCD 2014, 16 temperature points, 130&ndash;400 MeV) with &sigma;(T) onset model exists in the gap10 analysis script but is not yet surfaced in this tab.
             </p>
           </div>
         </CardContent>
