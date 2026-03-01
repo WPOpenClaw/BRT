@@ -3,7 +3,8 @@
 #        make test      (just tests)
 #        make export    (regenerate Python → JSON)
 
-.PHONY: all install install-py install-js export lint test build clean
+.PHONY: all install install-py install-js export lint test build clean \
+       verify run-light run-moderate run-heavy run-all
 
 all: install export lint test build
 
@@ -37,3 +38,20 @@ build:
 
 clean:
 	rm -rf dist node_modules/.vite
+
+# ── Local computation (run on your hardware) ────────────────
+
+verify:
+	python scripts/verify_data.py
+
+run-light: verify
+	python scripts/run_pipeline.py --tier light
+
+run-moderate: verify
+	python scripts/run_pipeline.py --tier moderate
+
+run-heavy: verify
+	python scripts/run_pipeline.py --tier heavy
+
+run-all: verify
+	python scripts/run_pipeline.py --tier all
