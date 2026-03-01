@@ -28,3 +28,6 @@ sparc_data.mrt
 
 # Pipeline run logs (commit selectively)
 results/run_*/
+
+# Claude Code context cache (generated, machine-specific)
+.claude/
