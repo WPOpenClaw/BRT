@@ -25,3 +25,6 @@ coverage/
 Pantheon+SH0ES_STAT+SYS.cov
 Pantheon+SH0ES_STAT.cov
 sparc_data.mrt
+
+# Pipeline run logs (commit selectively)
+results/run_*/
