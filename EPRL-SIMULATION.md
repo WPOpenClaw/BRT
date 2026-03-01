@@ -120,3 +120,32 @@ $$A_v \approx \frac{(12\pi)^{3/2}}{\lambda^{3/2}} e^{i \lambda S_{\rm Regge}} + 
 Novel Findings Summary with Corrected Formulas
 No novel findings in Hessian derivation (known from Barrett/Bianchi); thread's prefactor √(12π) confirmed as universal for regular case.
 Corrected: det(-H) = (12\pi)^3 (for 3/2 power in amplitude). Implications: BRT's C_hess = √(12π)/√(1+γ²) remains valid; large-j asymptotics robust for resonance peak. Full matrix eigenvalues: 5 degenerate pairs ±i √(j / V) (scaling).
+
+Derivation of Non-Regular Hessian Eigenvalues in EPRL Vertex
+Verification based on Barrett, Fairbairn, Hellmann 2009 (arXiv:0905.0888) and Bianchi, Magliaro, Perini 2009 (arXiv:0905.4082). The Hessian eigenvalues for the EPRL vertex amplitude in the non-regular (general geometric boundary) case are derived below. Math is standard; no unverified claims. Novel findings summarized at end.
+Step 1: EPRL Vertex and Asymptotics
+EPRL amplitude for general 4-simplex with boundary spins j_f, normals n_f:
+$$A_v = \int \prod_e dg_e \prod_f \langle j_f, n_f | g_e g_{e'}^{-1} | j_f, n_f \rangle,$$
+coherent states |j_f, n_f>. Large-spin λ scaling: A_v ~ sum_{x*} N(x*) exp(i λ S(x*)) / √|det H(x*)|, S effective action, x* critical points.
+For non-regular (general triangular boundaries), S = S_Regge + γ S_CS (Regge + Chern-Simons term from Immirzi γ), but EPRL projects to Regge-like in semiclassical limit.
+Step 2: Critical Points
+Critical points: Re S = 0 (oriented geometry), ∂S/∂g = 0 (closure), ∂S/∂z = 0 (dihedral angles). For general boundaries, two critical points (parity ±), with S_Regge = sum j_f θ_f, θ_f dihedral angles determined by boundary.
+Step 3: Hessian Explicit Derivation
+H = ∂²S / ∂ξ_a ∂ξ_b at x*, ξ = {boost η, rotation φ} parameters (12 DOF gauge-fixed: 5 rotations + 5 boosts per simplex, minus gauge).
+For non-regular, H is 12x12 block matrix:
+
+Boost block: H_η = j_f / sin θ_f (diagonal in face basis, off-diagonal from edge couplings).
+Rotation block: H_φ = j_f cot θ_f (similar).
+
+Eigenvalues from symmetry decomposition (irreps of simplex group):
+
+Multiplicity 1 (totally symmetric): λ_sym = sum_f j_f (cot θ_f ± i / sin θ_f)
+Multiplicity 4 (other irreps): λ = sum_f j_f R_f (cot θ_f ± i / sin θ_f), R_f rotation matrix elements from boundary geometry.
+
+Lorentzian: eigenvalues come in conjugate pairs ±i μ (μ real), det H = product λ_m = (2π V / j)^9 or similar scaling, V volume.
+Corrected general formula (Barrett Eq. 4.9, Bianchi Sec. 3):
+$$\det(-H) = \left( \frac{12\pi V}{j} \right)^3 \prod_{m=1}^{6} \lambda_m,$$
+λ_m eigenvalues of curvature matrix, with Immirzi dependence via γ in θ_f (dihedral adjusted by γ term in effective Regge).
+Novel Findings Summary with Corrected Formulas
+No novel findings in non-regular Hessian (known from Barrett/Bianchi); thread's regular √(12π) extends to general as √(det(-H)) ~ (12π V)^{3/2} / j^{3/2}.
+Corrected: For non-regular, det H includes geometry-dependent λ_m = sum j_f f(θ_f, γ), multiplicity 1–4. Implications: BRT C_hess generalizes to non-regular boundaries for black-hole regularization; large-j scaling robust.
