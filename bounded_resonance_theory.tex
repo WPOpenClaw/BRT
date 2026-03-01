@@ -688,21 +688,30 @@ The bounded factor $(1 - \Delta S)$ modifies the Tolman--Oppenheimer--Volkoff st
 
 \begin{table}[h]
 \centering
-\caption{Key testable predictions from the cosmological and phenomenological sectors.}
+\caption{Key testable predictions from the cosmological and phenomenological sectors. ``Derived'' predictions follow from the LQC integral with no additional free parameters; ``bridged'' predictions depend on $\gamma = 0.14$.}
 \label{tab:predictions}
-\begin{tabular}{lcll}
+\begin{tabular}{lclll}
 \toprule
-Prediction & Magnitude & Observational Strategy & Falsification \\
+Prediction & Magnitude & Strategy & Falsification criterion & Type \\
 \midrule
-JWST mass corrections & $\sim$5\% at $z > 12$ & JWST spectroscopic masses & No mass discrepancy at $z > 10$ \\
-$d_L$ deviations at LSST & $\sim 0.1\%$ at $z \sim 4$ & LSST deep-field SNe~Ia & $d_L$ matches $\Lambda$CDM to $< 0.01\%$ \\
-CMB low-$\ell$ suppression & Eq.~\eqref{eq:MS_full}, $\Delta n_s \lesssim 0.005$ & CMB-S4, Simons Observatory & No low-$\ell$ features \\
-Tensor mode suppression & 10--20\% on large scales & CMB-S4 / LISA & $r$ matches single-field GR exactly \\
-Primordial non-Gaussianity & $f_{\text{NL}}^{\text{local}} \approx 1$--$5$ & CMB-S4 / LSS surveys & $f_{\text{NL}} = 0$ at $\sigma(f_{\text{NL}}) < 1$ \\
-GW ringdown echoes & Amplitude $\sim 10^{-3}$ & LISA / Einstein Telescope & No echoes in ringdowns \\
+JWST mass corrections & $\sim$5\% at $z > 12$ & JWST spectroscopy & $\alpha/\beta < 0.01$ at $3\sigma$ & Derived \\
+$d_L$ deviations & $\sim 0.1\%$ at $z \sim 4$ & LSST deep-field SNe & $\Delta\chi^2 > 6.18$ (95\% CL, 2 dof) & Derived \\
+Low-$\ell$ CMB deficit & $\Delta n_s \lesssim 0.005$ & CMB-S4, SO & No low-$\ell$ features at $3\sigma$ & Derived \\
+Tensor suppression & 10--20\% & CMB-S4 / LISA & $r_{\text{obs}} / r_{\text{GR}} = 1.00 \pm 0.05$ & Derived \\
+$f_{\text{NL}}^{\text{local}}$ & 1--5 & CMB-S4 / LSS & $|f_{\text{NL}}| < 0.5$ at $2\sigma$ & Derived \\
+GW echoes & $\sim 10^{-3}$ & LISA / ET & No echoes in ringdowns & Phenom. \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Quantitative falsification thresholds.}
+The cosmological sector can be falsified by any of the following:
+\begin{enumerate}
+\item $\Delta\chi^2(\text{BRT} - \Lambda\text{CDM}) > 6.18$ on future data ($H(z)$ + SNe + BAO), corresponding to 95\% CL exclusion for the 2-parameter $(\alpha,\beta)$ extension. Current value: $+0.40$ (well within tolerance).
+\item MCMC posterior excludes $\alpha > 0$ at $3\sigma$, i.e., the data prefer zero drift.
+\item JWST spectroscopic stellar masses at $z > 10$ show no systematic offset from $\Lambda$CDM predictions. This would constrain $\alpha/\beta < 0.01$, ruling out the fiducial value $\alpha/\beta \approx 0.05$.
+\item Stable isotopes observed with $Z > 118$ (would challenge the bound $|\Delta S| < 1$ in the atomic/nuclear analogy, though this sector is already independently failed).
+\end{enumerate}
 
 \section{Comparison and Related Work}
 
@@ -726,6 +735,38 @@ Cohen, Kaplan, and Nelson~\cite{Cohen1999} showed that quantum gravity constrain
 
 \section{Discussion and Future Work}
 \label{sec:discussion}
+
+\subsection{Derivation Status of $\sigma$ Across Sectors}
+
+The physical content of BRT depends on how the rapidity $\sigma$ is obtained. Table~\ref{tab:sigma_genealogy} classifies each sector by whether $\sigma$ is \emph{derived} from LQC, \emph{bridged} via a single phenomenological exponent, or \emph{fitted ad hoc}. Only derived sectors constitute genuine tests of the theory; bridged sectors are predictive once $\gamma$ is fixed; fitted sectors are illustrative.
+
+\begin{table}[h]
+\centering
+\caption{Derivation genealogy of the rapidity $\sigma$ across sectors. ``Derived'' means $\sigma$ follows from the LQC Friedmann equation or its integral; ``bridged'' means $\sigma$ is obtained from the cosmological value via the universal exponent $\gamma$; ``fitted'' means $\sigma$ is an independent free function with no LQC connection. The column ``$|\Delta S|_{\max}$'' indicates whether the tanh bound is observationally stressed. Validation scripts are listed with their verdicts.}
+\label{tab:sigma_genealogy}
+\begin{tabular}{lcccll}
+\toprule
+Sector & $\sigma$ source & Status & $|\Delta S|_{\max}$ & Validation & Verdict \\
+\midrule
+Cosmology $H(z)$ & LQC integral & Derived & 0.06 & gap6/7 & \textbf{PASS} ($\Delta\chi^2 = +0.40$) \\
+Primordial bounce & $\rho \to \rho_c$ & Derived & 1.0 & gap5 & \textbf{PASS} (Wronskian $10^{-12}$) \\
+\midrule
+Galaxy rotation & Bridged ($\gamma = 0.14$) & Semi-derived & 0.15 & gap9 & MARGINAL (8 galaxies) \\
+Cluster mergers & Bridged ($\gamma = 0.14$) & Semi-derived & 0.03 & --- & Qualitative \\
+Neutron stars & Bridged ($\gamma = 0.14$) & Semi-derived & 0.04 & gap8 & \textbf{PASS} (NICER) \\
+\midrule
+QCD crossover & Fitted $\sigma(T)$ & Analogical & 0.96 & gap10 & \textbf{PASS} ($\chi^2/\text{dof} = 0.28$) \\
+Atomic IE & Fitted $\sigma(Z)$ & Analogical & $\sim$1 & gap12 & \textbf{FAIL} ($\Delta$AIC $= 0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Key observation.} In the derived cosmological sector, $|\Delta S| < 0.06$ throughout the observed redshift range. The tanh bound $|\Delta S| < 1$ is therefore \emph{not observationally stressed} by current data; the constraint analysis would yield identical results if $\Delta S = \sigma$ (unbounded linear drift). This is both a limitation and a strength: the theory is consistent precisely because it makes small corrections, and the bound will become testable only at $z \gg 10$ where $\Delta S \to \alpha/\beta \approx 0.05$. Future $z > 15$ data from JWST or Roman could probe whether $\Delta S$ genuinely saturates.
+
+\paragraph{The QCD sector as a special case.}
+The QCD fit (gap10) is the only passing test where $|\Delta S| \sim 1$ and the tanh nonlinearity is essential. However, the $\sigma(T)$ generator has six free parameters fitted to a parameterized lattice result~\cite{HotQCD2014}, not raw experimental data. While the smooth crossover behaviour is physically correct, the fit cannot be claimed as independent evidence for the tanh bound.
+
+\subsection{Closed Gaps}
 
 This paper has closed four previously open gaps:
 

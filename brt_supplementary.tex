@@ -163,44 +163,59 @@ $C_e$ is a coherence-capacity measure (dimensionless, unbounded above).
 \label{sec:supp_realizations}
 % ============================================================
 
-The bounded drift variable $\Delta S = \tanh \sigma$ is the same fundamental quantity in all domains, but its realization varies by scale:
+The bounded drift variable $\Delta S = \tanh \sigma$ appears across multiple physical domains. Its scientific status varies sharply depending on how $\sigma$ is obtained. We organize the sectors into three tiers:
 
+\paragraph{Tier 1: Derived from LQC (testable).}
 \begin{itemize}
-\item \textbf{Cosmology}: $\Delta S(z) = \alpha z / (1 + \beta z)$ is a Pad\'{e} approximation to $\tanh \sigma(z)$, derived from integration of the LQC-modified Friedmann equation. Parameters $\alpha = 0.03$, $\beta = 0.5$ are constrained by requiring agreement with $\Lambda$CDM at $z < 2$ and measurable mass corrections at $z > 10$.
-\item \textbf{Atomic}: $\Delta S(Z) = \tanh(\alpha' Z + \sigma_0)$ was proposed as a drift variable for ionization energies. \textbf{Quantitative testing (gap12) shows FAIL}: the resulting Pad\'{e} fit is algebraically identical to a generic rational function and $\Delta$AIC $= 0$ vs.\ null model. Retained as illustrative analogy only.
-\item \textbf{Nuclear}: $\sigma(A,Z,N) = \alpha' A + \beta'(Z-N)^2/A + \gamma'/\sqrt{A} + \sigma_0$ encodes volume, asymmetry, and pairing contributions. $\Delta S \to 1^-$ predicts no stable isotopes beyond $A \approx 300$.
-\item \textbf{Particle Physics}: $\Delta S_{\rm eff}$ modulates decay rates via $\tau \propto \exp(\Delta S_{\rm eff})$. No derivation of $\sigma$ from first principles yet.
-\item \textbf{Emergence/IIT}: $\Delta S$ modulates $\Phi_{\rm hybrid}$ via $C_e$ suppression. Phenomenological mapping; microscopic derivation is future work.
-\item \textbf{Black Holes}: $\Delta S(r) \to 1^-$ is the limiting case for coherence redistribution surfaces. Derived from the interior ODE and coherence sector.
+\item \textbf{Cosmology}: $\sigma(z)$ is obtained by integrating the LQC holonomy correction along the photon geodesic (Section~2 of the main paper). The Pad\'{e} form $\Delta S(z) = \alpha z / (1 + \beta z)$ matches the integral to second order. Parameters $(\alpha, \beta)$ are constrained by 57 measurements ($\Delta\chi^2 = +0.40$ vs.\ $\Lambda$CDM). This is the core result.
+\item \textbf{Primordial bounce}: $\sigma \to \infty$ as $\rho \to \rho_c$, so $\Delta S \to 1$, enforcing a non-singular bounce. The BRT-modified Mukhanov--Sasaki equation is exact. Validated numerically (gap5, Wronskian $10^{-12}$).
+\end{itemize}
+
+\paragraph{Tier 2: Bridged from cosmology (semi-predictive).}
+\begin{itemize}
+\item \textbf{Galaxy/Cluster}: $\sigma_{\rm local} = \sigma_{\rm cosmo}(z_{\rm form}) \times (1+\delta)^\gamma$ with $\gamma = 0.14$ (fitted from SPARC, single universal exponent). Predictive once $\gamma$ is fixed, but $\gamma$ itself is not derived from LQG.
+\item \textbf{Neutron stars}: Same bridging applied to nuclear densities. Passes NICER constraints (gap8), but the correction $\Delta S \approx 0.04$ is too small to distinguish from GR.
+\end{itemize}
+
+\paragraph{Tier 3: Fitted ad hoc (illustrative only).}
+\begin{itemize}
+\item \textbf{Atomic}: $\sigma(Z) = \alpha' Z + \sigma_0$ was proposed as a drift variable for ionization energies. \textbf{Quantitative testing (gap12) shows FAIL}: the resulting Pad\'{e} is algebraically identical to a generic rational function ($\Delta$AIC $= 0$). No connection to LQC. Retained as illustration only.
+\item \textbf{Nuclear}: $\sigma(A,Z,N)$ with 4 fitted parameters. Awaits gap-style quantitative testing.
+\item \textbf{QCD crossover}: $\sigma(T) = [(T - T_{\rm onset})/w]^\gamma$ with 6 free parameters. The tanh bound genuinely does work here ($|\Delta S| \sim 1$), producing the correct smooth crossover, but the $\sigma$ generator is not connected to LQC. Passes gap10 ($\chi^2/\text{dof} = 0.28$), but should be considered a consistency check, not independent evidence.
+\item \textbf{Particle physics, Emergence}: $\sigma$ not specified. Conceptual only.
+\item \textbf{Black Holes}: $\Delta S(r) \to 1^-$ prevents the singularity by construction. Interior ODE solution is future work.
 \end{itemize}
 
 \begin{table}[h]
 \centering
-\caption{Summary of $\Delta S$ Realizations Across Domains}
-\begin{tabular}{lcccc}
+\caption{Derivation genealogy of $\sigma$ across sectors. ``Max $|\Delta S|$'' indicates whether the tanh bound is observationally stressed in the data range used for validation.}
+\begin{tabular}{lcccll}
 \toprule
-Domain & $\Delta S$ Form & Derived? & Parameters & Status \\
+Sector & $\sigma$ source & Tier & Max $|\Delta S|$ & Validation & Verdict \\
 \midrule
-Cosmology & $\alpha z / (1 + \beta z)$ via LQC integral & Yes & $M_*$ ($\alpha$, $\beta$ derived) & Constrained (H(z), Pantheon+, JWST) \\
-Galaxy/Cluster & $\sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ & Bridged & $\gamma = 0.14$ (universal) & Semi-derived \\
-Atomic & $\tanh(\alpha' Z + \sigma_0)$ & \textbf{FAIL} & $\alpha'$, $\sigma_0$ (fitted) & Indistinguishable from generic Pad\'{e}; illustrative only \\
-Nuclear & $\tanh\sigma(A,Z,N)$ & Partial & $\alpha'$, $\beta'$, $\gamma'$ & Shell destabilization at $\Delta S \to 1^-$ \\
-Particle & $\Delta S_{\rm eff}$ & No & --- & Phenomenological \\
-Emergence & $\Delta S(t)$ & No & --- & Conceptual \\
-Black Holes & $\Delta S(r) \to 1^-$ & Partial & --- & Coherence redistribution \\
+Cosmology $H(z)$ & LQC integral & 1 & 0.06 & gap6/7 & \textbf{PASS} \\
+Primordial bounce & $\rho \to \rho_c$ & 1 & 1.0 & gap5 & \textbf{PASS} \\
+\midrule
+Galaxy rotation & Bridged & 2 & 0.15 & gap9 & MARGINAL \\
+Neutron stars & Bridged & 2 & 0.04 & gap8 & \textbf{PASS} \\
+\midrule
+QCD crossover & Fitted $\sigma(T)$ & 3 & 0.96 & gap10 & \textbf{PASS}$^*$ \\
+Atomic IE & Fitted $\sigma(Z)$ & 3 & $\sim$1 & gap12 & \textbf{FAIL} \\
+Nuclear BE & Fitted $\sigma(A,Z,N)$ & 3 & --- & --- & Untested \\
 \bottomrule
+\multicolumn{6}{l}{\footnotesize $^*$QCD passes but uses 6 free parameters on parameterized lattice data; see text.}
 \end{tabular}
 \label{tab:supp_deltaS_summary}
 \end{table}
 
-The cosmological sector is the only domain where $\Delta S(z)$ is fully derived from the fundamental $\tanh \sigma$ form. All other domains use phenomenological or limiting realizations.
+\textbf{Summary.} The cosmological sector (Tier~1) is the only domain where $\sigma$ is derived from the LQC Friedmann equation and the tanh bound follows from first principles. In the bridged sectors (Tier~2), the single exponent $\gamma = 0.14$ provides genuine predictive economy but is itself phenomenological. Tier~3 sectors use independently fitted $\sigma$ generators with no LQC connection; these should be cited as illustrative analogies, not evidence for BRT.
 
 % ============================================================
 \section{Definition of $\sigma$ Across Domains}
 \label{sec:supp_sigma_domains}
 % ============================================================
 
-The unbounded generator $\sigma$ represents the cumulative drift-driving influence in each physical domain. In cosmology, $\sigma(z)$ is derived from integrating the LQC-modified Friedmann equation, producing the Pad\'{e} form used for $\Delta S(z)$. In the nuclear domain, $\sigma(A,Z,N)$ encodes volume, asymmetry, and pairing contributions to resonance stability. In the atomic domain, $\sigma(Z)$ captures cumulative Coulomb-induced resonance drift: each added proton increases the radial potential curvature, producing a linear first-order contribution to $\sigma$. In particle physics and emergence, $\sigma$ serves as a placeholder for the underlying resonance--cadence generator, whose microscopic form remains to be derived. This structure ensures that $\Delta S = \tanh\sigma$ remains universal while allowing domain-specific realizations.
+The unbounded generator $\sigma$ represents the cumulative drift-driving influence in each physical domain. In cosmology, $\sigma(z)$ is derived from integrating the LQC-modified Friedmann equation, producing the Pad\'{e} form used for $\Delta S(z)$. In the nuclear domain, $\sigma(A,Z,N)$ encodes volume, asymmetry, and pairing contributions to resonance stability (fitted, not derived). In the atomic domain, the previous claim that $\sigma(Z) = \alpha' Z + \sigma_0$ ``captures cumulative Coulomb-induced resonance drift'' has been falsified by gap12: the resulting fit is algebraically identical to a generic rational function. In particle physics and emergence, $\sigma$ remains unspecified. We emphasize that only the cosmological $\sigma(z)$ has a derivation from the fundamental LQC equations; all other realizations are phenomenological or analogical (see Table~\ref{tab:supp_deltaS_summary}).
 
 % ============================================================
 \section{Micro-dynamics of R and C from LQG}
