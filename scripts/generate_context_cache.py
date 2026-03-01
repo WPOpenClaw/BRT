@@ -44,6 +44,7 @@ GAP_SCRIPTS = [
     ("gap9_sparc.py",        "SPARC rotation curves",          "galaxies",        "light",    "0.5",  "phenomenological"),
     ("gap10_qcd_phase.py",   "QCD phase transition",           "qgp",             "light",    "1",    "illustrative"),
     ("gap12_atomic_nist.py", "Atomic ionisation (NIST)",       "atomic",          "light",    "1.5",  "derived"),
+    ("gap13_zgrav_predictions.py", "Max gravitational redshift", "multi-domain",  "light",    "0.3",  "derived"),
     ("constraint_analysis.py","Joint constraint analysis",     "cosmology",       "light",    "0.3",  "derived"),
 ]
 

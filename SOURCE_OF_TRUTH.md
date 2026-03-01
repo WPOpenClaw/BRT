@@ -70,6 +70,14 @@ T^c = 1 / (1 − ΔS)
 
 Finite for all ΔS < 1. Prevents singularities.
 
+### 2.4b Maximum Gravitational Redshift
+
+```
+z_grav = 1 / √(1 − ΔS) − 1
+```
+
+From the effective metric g\_00 = −(1 − ΔS). Finite for all ΔS < 1. Testable prediction: no astrophysical system produces infinite gravitational redshift. See gap13\_zgrav\_predictions.py.
+
 ### 2.5 Trust Metric
 
 ```
@@ -349,7 +357,7 @@ In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'
 
 ## 9. Known Limitations
 
-1. **M\* hierarchy:** M\*/M\_Pl ≈ 10⁻⁶¹ = √(ρ\_Λ/ρ\_Pl) — this IS the known cosmological-constant hierarchy, not a new fine-tuning. BRT reorganizes it into a single bounded variable ΔS that does predictive work across all scales, but the O(1) coefficient 5.8 in M\* = 5.8 ℏH₀ is phenomenological, not derived from spin-foam coarse-graining.
+1. **M\* hierarchy:** M\*/M\_Pl ≈ 10⁻⁶¹ = √(ρ\_Λ/ρ\_Pl) — this IS the known cosmological-constant hierarchy, not a new fine-tuning. BRT reorganizes it into a single bounded variable ΔS that does predictive work across all scales. The O(1) coefficient C = 5.77 in M\* = C·ℏH₀ has a semi-analytic derivation path: C = √(12π)/√(1+γ²)·√α\_k where √(12π) is the Hessian prefactor from the regular Euclidean 4-simplex (Barrett et al. 2009), 1/√(1+γ²) is the Lorentzian EPRL simplicity constraint, and α\_k ≈ 0.934 is a coherent-state width correction (dominant spin j ≈ 1.9). The first two factors are derived; α\_k remains phenomenological pending computation of the dominant spin in the de Sitter boundary state. See gap1\_integral.py Section 12.
 2. **Free parameters:** Galaxy k, neutron star P, and cluster disruption levels are not derived from LQG.
 3. **No QGP/baryogenesis derivation:** BRT does not derive v₂, η/s, or baryon asymmetry η from first principles.
 4. **Biology is metaphorical:** R, C, ΔS not defined for molecular biology.
