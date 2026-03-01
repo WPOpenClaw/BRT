@@ -4,6 +4,7 @@ import { Badge } from '../ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
+  LineChart, Line, ScatterChart, Scatter, Cell, ComposedChart,
 } from 'recharts';
 import { compactObjectData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
@@ -12,6 +13,8 @@ import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
+
+import tovData from '../../data/python-results/tov-curves.json';
 
 export default function CompactObjectsTab() {
   const { params, setParam, loadExample } = useParameters();
@@ -42,6 +45,106 @@ export default function CompactObjectsTab() {
           <p className="text-base text-slate-300 leading-relaxed">{explanationTexts.compactObjects}</p>
         </CardContent>
       </Card>
+
+      {/* TOV Mass-Radius Curves (from gap8_tov.py) */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Mass&ndash;Radius Curves (TOV Solver)</CardTitle>
+            <DerivationBadge status="derived" />
+            <DataSourceBadge sourceId="nicer" />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="h-80">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis
+                  dataKey="R" type="number" name="Radius"
+                  domain={[8, 18]}
+                  tick={{ fill: '#94a3b8', fontSize: 12 }}
+                  label={{ value: 'Radius (km)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }}
+                />
+                <YAxis
+                  dataKey="M" type="number" name="Mass"
+                  domain={[0.2, 2.8]}
+                  tick={{ fill: '#94a3b8', fontSize: 12 }}
+                  label={{ value: 'Mass (M☉)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }}
+                />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
+                {/* TOV curves */}
+                {tovData.curves.map((curve: { label: string; M: number[]; R: number[]; eos: string; alpha: number }, idx: number) => {
+                  const colors: Record<string, string> = { SLy: '#818cf8', APR: '#34d399', DD2: '#fbbf24' };
+                  const dashes: Record<number, string> = { 0: '0', 0.03: '5 5', 0.05: '2 2' };
+                  const data = curve.M.map((m: number, i: number) => ({ M: m, R: curve.R[i] }));
+                  return (
+                    <Line
+                      key={idx}
+                      data={data}
+                      dataKey="M"
+                      name={curve.label}
+                      stroke={colors[curve.eos] || '#94a3b8'}
+                      strokeDasharray={dashes[curve.alpha] || '0'}
+                      strokeWidth={curve.alpha === 0 ? 2.5 : 1.5}
+                      dot={false}
+                      type="monotone"
+                    />
+                  );
+                })}
+                {/* NICER observations */}
+                <Scatter
+                  name="NICER"
+                  data={tovData.nicer.map((p: { name: string; M: number; R: number }) => ({ M: p.M, R: p.R }))}
+                  fill="#e2e8f0"
+                  shape="diamond"
+                >
+                  {tovData.nicer.map((_: unknown, i: number) => (
+                    <Cell key={i} fill="#e2e8f0" r={5} />
+                  ))}
+                </Scatter>
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* TOV Summary Table */}
+          <Table className="mt-4">
+            <TableHeader>
+              <TableRow className="border-slate-700">
+                <TableHead className="text-slate-400">EoS</TableHead>
+                <TableHead className="text-slate-400">Model</TableHead>
+                <TableHead className="text-slate-400">M_max (M&odot;)</TableHead>
+                <TableHead className="text-slate-400">R(M_max) (km)</TableHead>
+                <TableHead className="text-slate-400">R(1.4 M&odot;) (km)</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {tovData.curves.map((curve: { label: string; eos: string; alpha: number; M_max: number; R_Mmax: number; R_14: number | null }, i: number) => (
+                <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
+                  <TableCell className="font-medium text-slate-200 text-sm">{curve.eos}</TableCell>
+                  <TableCell className="text-slate-300 text-sm">{curve.alpha === 0 ? 'GR' : `BRT (α=${curve.alpha})`}</TableCell>
+                  <TableCell className="font-mono text-indigo-300">{curve.M_max?.toFixed(3)}</TableCell>
+                  <TableCell className="font-mono text-slate-300">{curve.R_Mmax?.toFixed(2)}</TableCell>
+                  <TableCell className="font-mono text-slate-300">{curve.R_14?.toFixed(2) ?? '—'}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+
+          <div className="mt-3 p-3 bg-sky-950/30 rounded-lg border border-sky-800/30">
+            <p className="text-xs text-sky-300/80">
+              <strong>TOV solver:</strong> Computed from gap8_tov.py using scipy.integrate.solve_ivp.
+              BRT modifies the TOV equation: dP/dr &times; (1 &minus; &Delta;S) where &Delta;S = tanh(&alpha;<sub>eff</sub> &times; (&epsilon;/&epsilon;&#x2080;)^0.14).
+              Solid lines = GR, dashed = BRT(&alpha;=0.03), dotted = BRT(&alpha;=0.05).
+              Diamonds = NICER observations.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Exploratory Mode: Phenomenological Sliders */}
+      <h3 className="text-lg font-semibold text-slate-300">Exploratory Mode (Phenomenological)</h3>
 
       {/* Guided Demo */}
       <GuidedDemo onLoadExample={() => loadExample('compact')}>

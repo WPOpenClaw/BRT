@@ -12,6 +12,9 @@ import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
+import { ReferenceLine } from 'recharts';
+
+import latticeData from '../../data/python-results/lattice-qcd.json';
 
 export default function QGPTab() {
   const { params, setParam, loadExample } = useParameters();
@@ -59,6 +62,98 @@ export default function QGPTab() {
           <p className="text-sm text-slate-300 leading-relaxed">{explanationTexts.qgp}</p>
         </CardContent>
       </Card>
+
+      {/* Lattice QCD Fit (from gap10 analysis) */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Lattice QCD Fit (HotQCD 2014)</CardTitle>
+            <DerivationBadge status="phenomenological" />
+            <DataSourceBadge sourceId="hotqcd_2014" />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Pressure p/T^4 fit */}
+            <div className="h-64">
+              <h4 className="text-sm font-medium text-slate-400 mb-2">Pressure p/T&#x2074; vs Temperature</h4>
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart data={latticeData.data_points} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                  <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'p/T⁴', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }} />
+                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
+                  <Scatter dataKey="p_T4_obs" name="HotQCD (obs)" fill="#e2e8f0" shape="circle" />
+                  <Line type="monotone" dataKey="p_T4_brt" name="BRT Fit" stroke="#818cf8" strokeWidth={2.5} dot={false} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+
+            {/* Sigma and DeltaS profiles */}
+            <div className="h-64">
+              <h4 className="text-sm font-medium text-slate-400 mb-2">&sigma;(T) and &Delta;S(T) Profiles</h4>
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={latticeData.profile} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                  <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} />
+                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
+                  <Line type="monotone" dataKey="deltaS" name="ΔS(T)" stroke="#818cf8" strokeWidth={2} dot={{ r: 3 }} />
+                  <Line type="monotone" dataKey="coherence" name="Coherence" stroke="#34d399" strokeWidth={2} dot={{ r: 3 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          {/* η/s prediction */}
+          <div className="h-64 mt-6">
+            <h4 className="text-sm font-medium text-slate-400 mb-2">Shear Viscosity &eta;/s from BRT</h4>
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={latticeData.eta_s} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'η/s', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
+                <Line type="monotone" dataKey="eta_s" name="BRT η/s" stroke="#fbbf24" strokeWidth={2.5} dot={{ r: 3 }} />
+                <ReferenceLine y={latticeData.KSS_bound} stroke="#f87171" strokeDasharray="8 4" label={{ value: 'KSS bound (1/4π)', fill: '#f87171', fontSize: 11, position: 'insideBottomRight' }} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Fit quality */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+            <div className="bg-slate-800/50 rounded-lg p-3 text-center">
+              <p className="text-xs text-slate-400">&chi;&sup2;/dof</p>
+              <p className="text-lg font-mono text-indigo-300">{latticeData.fit_quality.chi2_dof.toFixed(3)}</p>
+            </div>
+            <div className="bg-slate-800/50 rounded-lg p-3 text-center">
+              <p className="text-xs text-slate-400">T_onset</p>
+              <p className="text-lg font-mono text-slate-300">{latticeData.fit_params.T_onset.toFixed(0)} MeV</p>
+            </div>
+            <div className="bg-slate-800/50 rounded-lg p-3 text-center">
+              <p className="text-xs text-slate-400">Width</p>
+              <p className="text-lg font-mono text-slate-300">{latticeData.fit_params.w.toFixed(0)} MeV</p>
+            </div>
+            <div className="bg-slate-800/50 rounded-lg p-3 text-center">
+              <p className="text-xs text-slate-400">&gamma;</p>
+              <p className="text-lg font-mono text-slate-300">{latticeData.fit_params.gamma.toFixed(2)}</p>
+            </div>
+          </div>
+
+          <div className="mt-3 p-3 bg-sky-950/30 rounded-lg border border-sky-800/30">
+            <p className="text-xs text-sky-300/80">
+              <strong>Lattice QCD fit:</strong> BRT models the QGP crossover via &sigma;(T) = ((T&minus;T_onset)/w)^&gamma; with &Delta;S = tanh(&sigma;).
+              Fit to 16 HotQCD 2014 data points ({latticeData.fit_quality.n_pts} observables: pressure + trace anomaly). {latticeData.fit_quality.n_params} free parameters.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Exploratory Mode: Phenomenological Sliders */}
+      <h3 className="text-lg font-semibold text-slate-300">Exploratory Scaling (Phenomenological)</h3>
 
       {/* Guided Demo */}
       <GuidedDemo onLoadExample={() => loadExample('qgp')}>
@@ -126,7 +221,7 @@ export default function QGPTab() {
           </div>
           <div className="mt-2 p-3 bg-sky-950/30 rounded-lg border border-sky-800/30">
             <p className="text-xs text-sky-300/80">
-              <strong>Data available:</strong> A lattice QCD fit (HotQCD 2014, 16 temperature points, 130&ndash;400 MeV) with &sigma;(T) onset model exists in the gap10 analysis script but is not yet surfaced in this tab.
+              <strong>Lattice QCD data:</strong> The HotQCD 2014 fit (16 temperature points, 130&ndash;400 MeV) with &sigma;(T) onset model is shown above in the &ldquo;Lattice QCD Fit&rdquo; section.
             </p>
           </div>
         </CardContent>

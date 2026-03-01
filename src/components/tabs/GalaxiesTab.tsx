@@ -13,6 +13,8 @@ import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
 
+import sparcFits from '../../data/python-results/sparc-fits.json';
+
 export default function GalaxiesTab() {
   const { params, setParam, loadExample } = useParameters();
   const deltaS = params.galDeltaS;
@@ -73,6 +75,130 @@ export default function GalaxiesTab() {
           <p className="text-base text-slate-300 leading-relaxed">{explanationTexts.galaxies}</p>
         </CardContent>
       </Card>
+
+      {/* Fitted Results from gap9 analysis */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Fitted Results (gap9 Analysis)</CardTitle>
+            <DerivationBadge status="phenomenological" />
+            <DataSourceBadge sourceId="sparc" />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Model comparison */}
+            <div>
+              <h4 className="text-sm font-medium text-slate-400 mb-2">Model Comparison</h4>
+              <Table>
+                <TableHeader>
+                  <TableRow className="border-slate-700">
+                    <TableHead className="text-slate-400">Model</TableHead>
+                    <TableHead className="text-slate-400">&chi;&sup2;/dof</TableHead>
+                    <TableHead className="text-slate-400">Key Param</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow className="border-slate-800 hover:bg-slate-800/50">
+                    <TableCell className="font-medium text-indigo-300">BRT (global)</TableCell>
+                    <TableCell className="font-mono text-slate-300">{sparcFits.global_brt.chi2_dof.toFixed(2)}</TableCell>
+                    <TableCell className="font-mono text-slate-300">k = {sparcFits.global_brt.k.toFixed(3)}</TableCell>
+                  </TableRow>
+                  <TableRow className="border-slate-800 hover:bg-slate-800/50">
+                    <TableCell className="font-medium text-emerald-300">MOND</TableCell>
+                    <TableCell className="font-mono text-slate-300">{sparcFits.mond.chi2_dof.toFixed(2)}</TableCell>
+                    <TableCell className="font-mono text-slate-300">a&#x2080; = {sparcFits.mond.a0.toExponential(2)}</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+              <div className="mt-3 p-3 bg-amber-950/30 rounded-lg border border-amber-800/30">
+                <p className="text-xs text-amber-300/80">
+                  <strong>Note:</strong> MOND outperforms BRT global fit on this 8-galaxy sample. BRT&apos;s k is a free coupling constant, not derived from theory.
+                </p>
+              </div>
+            </div>
+
+            {/* Per-galaxy BRT fits */}
+            <div>
+              <h4 className="text-sm font-medium text-slate-400 mb-2">Per-Galaxy BRT Fits</h4>
+              <Table>
+                <TableHeader>
+                  <TableRow className="border-slate-700">
+                    <TableHead className="text-slate-400">Galaxy</TableHead>
+                    <TableHead className="text-slate-400">k</TableHead>
+                    <TableHead className="text-slate-400">&Delta;S</TableHead>
+                    <TableHead className="text-slate-400">Residual</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {sparcFits.per_galaxy.map((g, i) => (
+                    <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
+                      <TableCell className="text-slate-200 text-sm">{g.name}</TableCell>
+                      <TableCell className="font-mono text-slate-300">{g.k.toFixed(3)}</TableCell>
+                      <TableCell className="font-mono text-slate-300">{g.deltaS.toFixed(3)}</TableCell>
+                      <TableCell className={`font-mono ${Math.abs(g.residual) < 1 ? 'text-emerald-400' : 'text-amber-400'}`}>{g.residual.toFixed(1)}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </div>
+
+          {/* Galaxy comparison: Obs vs BRT vs MOND */}
+          <h4 className="text-sm font-medium text-slate-400 mt-6 mb-2">Velocity Comparison (8 SPARC Galaxies)</h4>
+          <Table>
+            <TableHeader>
+              <TableRow className="border-slate-700">
+                <TableHead className="text-slate-400">Galaxy</TableHead>
+                <TableHead className="text-slate-400">V_obs</TableHead>
+                <TableHead className="text-slate-400">V_Newton</TableHead>
+                <TableHead className="text-indigo-400">V_BRT</TableHead>
+                <TableHead className="text-emerald-400">V_MOND</TableHead>
+                <TableHead className="text-slate-400">&sigma;</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {sparcFits.comparison.map((g, i) => (
+                <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
+                  <TableCell className="font-medium text-slate-200 text-sm">{g.name}</TableCell>
+                  <TableCell className="font-mono text-slate-300">{g.V_obs}</TableCell>
+                  <TableCell className="font-mono text-slate-300">{g.V_newton}</TableCell>
+                  <TableCell className="font-mono text-indigo-300">{g.V_brt}</TableCell>
+                  <TableCell className="font-mono text-emerald-300">{g.V_mond}</TableCell>
+                  <TableCell className="font-mono text-slate-500">{g.V_err}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+
+          {/* UGC 2885 Radial Profile */}
+          <h4 className="text-sm font-medium text-slate-400 mt-6 mb-2">UGC 2885 Radial Profile (Fitted)</h4>
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={sparcFits.ugc2885_profile.data} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="r_kpc" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'Radius (kpc)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'Velocity (km/s)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }} domain={[100, 320]} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
+                <Scatter dataKey="V_obs" name="Observed" fill="#e2e8f0" shape="circle" />
+                <Line type="monotone" dataKey="V_bar" name="Baryonic" stroke="#f87171" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+                <Line type="monotone" dataKey="V_brt" name="BRT Fit" stroke="#818cf8" strokeWidth={2.5} dot={false} />
+                <Line type="monotone" dataKey="V_mond" name="MOND" stroke="#34d399" strokeWidth={2} strokeDasharray="8 4" dot={false} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="mt-2 p-3 bg-sky-950/30 rounded-lg border border-sky-800/30">
+            <p className="text-xs text-sky-300/80">
+              <strong>Profile fit:</strong> k={sparcFits.ugc2885_profile.fit.k.toFixed(3)}, &chi;&sup2;/dof={sparcFits.ugc2885_profile.fit.chi2_dof.toFixed(2)} (dof={sparcFits.ugc2885_profile.fit.dof}).
+              BRT uses radial-dependent &Delta;S with &delta;(r) = &delta;&#x2080;(5/r)^&alpha;_r.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Exploratory Mode: Phenomenological Sliders */}
+      <h3 className="text-lg font-semibold text-slate-300">Exploratory Mode (Phenomenological)</h3>
 
       {/* Guided Demo */}
       <GuidedDemo onLoadExample={() => loadExample('galaxies')}>
@@ -204,9 +330,9 @@ export default function GalaxiesTab() {
 
           <div className="mt-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-sm text-slate-300">
-              <strong className="text-amber-400">Honest status:</strong> BRT has not been quantitatively fit to most of these datasets.
-              The galaxy rotation formula uses a free parameter k that must be independently calibrated.
-              Formal &chi;&sup2; comparison against MOND and &Lambda;CDM requires dedicated fitting work not yet performed.
+              <strong className="text-amber-400">Honest status:</strong> BRT has been fit to 8 SPARC galaxies (see Fitted Results above).
+              MOND outperforms BRT on this sample (&chi;&sup2;/dof: {sparcFits.mond.chi2_dof.toFixed(1)} vs {sparcFits.global_brt.chi2_dof.toFixed(1)}).
+              BRT&apos;s free coupling k must be independently calibrated per galaxy; it is not derived from theory.
             </p>
           </div>
         </CardContent>
