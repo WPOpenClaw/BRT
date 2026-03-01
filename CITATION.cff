@@ -7,7 +7,7 @@ authors:
     given-names: "Stu"
     orcid: "https://orcid.org/0009-0004-8489-0449"
 version: "1.0.0"
-date-released: "2026-02-24"
+date-released: "2026-02-07"
 repository-code: "https://github.com/WPOpenClaw/BRT"
 license: "MIT"
 keywords:

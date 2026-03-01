@@ -368,6 +368,9 @@ In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'
 | Email | revdrstu@outlook.com |
 | GitHub | github.com/WPOpenClaw/BRT |
 | License | MIT |
-| Tabs | 20 tabs in 6 groups |
+| Inception date | February 7, 2026 |
+| Repository created | February 25, 2026 |
+| Date policy | Original date fixed; git history tracks revisions |
+| Tabs | 21 tabs in 6 groups |
 | Framework | React + Vite + TypeScript + Tailwind v4 |
 | Paper | bounded\_resonance\_theory.tex (17 pages, 8 TikZ figures, 3 tables) |
