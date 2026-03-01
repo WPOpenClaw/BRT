@@ -167,7 +167,7 @@ The bounded drift variable $\Delta S = \tanh \sigma$ is the same fundamental qua
 
 \begin{itemize}
 \item \textbf{Cosmology}: $\Delta S(z) = \alpha z / (1 + \beta z)$ is a Pad\'{e} approximation to $\tanh \sigma(z)$, derived from integration of the LQC-modified Friedmann equation. Parameters $\alpha = 0.03$, $\beta = 0.5$ are constrained by requiring agreement with $\Lambda$CDM at $z < 2$ and measurable mass corrections at $z > 10$.
-\item \textbf{Atomic}: $\Delta S(Z) = \tanh(\alpha' Z + \sigma_0)$ captures cumulative Coulomb-induced resonance drift. The Pad\'{e} form $\Delta S(Z) \approx \alpha Z / (1 + \beta Z)$ is used for fitting. $\Delta S \to 1^-$ destabilizes shells beyond $Z = 118$.
+\item \textbf{Atomic}: $\Delta S(Z) = \tanh(\alpha' Z + \sigma_0)$ was proposed as a drift variable for ionization energies. \textbf{Quantitative testing (gap12) shows FAIL}: the resulting Pad\'{e} fit is algebraically identical to a generic rational function and $\Delta$AIC $= 0$ vs.\ null model. Retained as illustrative analogy only.
 \item \textbf{Nuclear}: $\sigma(A,Z,N) = \alpha' A + \beta'(Z-N)^2/A + \gamma'/\sqrt{A} + \sigma_0$ encodes volume, asymmetry, and pairing contributions. $\Delta S \to 1^-$ predicts no stable isotopes beyond $A \approx 300$.
 \item \textbf{Particle Physics}: $\Delta S_{\rm eff}$ modulates decay rates via $\tau \propto \exp(\Delta S_{\rm eff})$. No derivation of $\sigma$ from first principles yet.
 \item \textbf{Emergence/IIT}: $\Delta S$ modulates $\Phi_{\rm hybrid}$ via $C_e$ suppression. Phenomenological mapping; microscopic derivation is future work.
@@ -183,7 +183,7 @@ Domain & $\Delta S$ Form & Derived? & Parameters & Status \\
 \midrule
 Cosmology & $\alpha z / (1 + \beta z)$ via LQC integral & Yes & $M_*$ ($\alpha$, $\beta$ derived) & Constrained (H(z), Pantheon+, JWST) \\
 Galaxy/Cluster & $\sigma_{\text{cosmo}} \times (1+\delta)^\gamma$ & Bridged & $\gamma = 0.14$ (universal) & Semi-derived \\
-Atomic & $\tanh(\alpha' Z + \sigma_0)$ & Partial & $\alpha'$, $\sigma_0$ (fitted) & Resonance-mode mapping \\
+Atomic & $\tanh(\alpha' Z + \sigma_0)$ & \textbf{FAIL} & $\alpha'$, $\sigma_0$ (fitted) & Indistinguishable from generic Pad\'{e}; illustrative only \\
 Nuclear & $\tanh\sigma(A,Z,N)$ & Partial & $\alpha'$, $\beta'$, $\gamma'$ & Shell destabilization at $\Delta S \to 1^-$ \\
 Particle & $\Delta S_{\rm eff}$ & No & --- & Phenomenological \\
 Emergence & $\Delta S(t)$ & No & --- & Conceptual \\
@@ -221,31 +221,31 @@ g_{\mu\nu} = (1 - \Delta S) \eta_{\mu\nu} + h_{\mu\nu}(R, C),
 where $h_{\mu\nu}$ is the perturbation sourced by resonance modes (satisfying $\square h_{\mu\nu} \propto R \cdot C$). In the low-$\Delta S$ limit this recovers the Einstein equations. In strong fields the $(1 - \Delta S)$ factor keeps the metric regular.
 
 % ============================================================
-\section{Atomic Physics (NIST)}
+\section{Atomic Physics (NIST) --- Illustrative Analogy Only}
 \label{sec:supp_atomic}
 % ============================================================
 
 At $\Delta S = 0$, BRT recovers standard quantum mechanics exactly: all atomic energy levels match NIST values to machine precision. This is the correct physical limit for atomic scales, where $\rho/\rho_c \approx 0$.
 
-For finite-$\Delta S$ modeling of ionization energies across the periodic table, the drift variable is derived from the cumulative effect of nuclear charge on resonance stability:
-\[
-\sigma(Z) = \alpha' Z + \sigma_0,
-\]
-where $\alpha'$ measures the drift per added proton (fitted from NIST IE data). The bounded drift is $\Delta S(Z) = \tanh \sigma(Z)$, with the Pad\'{e} approximation $\Delta S(Z) \approx \alpha Z / (1 + \beta Z)$ valid for moderate $Z$.
-
-The empirical ionization energy formula
+For finite-$\Delta S$ modeling of ionization energies across the periodic table, one may \emph{formally} assign a drift variable via $\sigma(Z) = \alpha' Z + \sigma_0$. The resulting Pad\'{e} form
 \[
 IE(Z) \approx \frac{k}{1 + mZ + nZ^2}
 \]
-with fitted parameters $k \approx 13.6$, $m \approx 0.0073$, $n \approx 1.2 \times 10^{-5}$ (from NIST ASD data, 118 points, RMSE $\approx 2.61$~eV) arises from drift-induced suppression of outer-shell resonance modes:
-\[
-IE(Z) = IE_0 \, F(\Delta S(Z)), \quad F(\Delta S) = 1 - \Delta S + \mathcal{O}(\Delta S^2).
-\]
-The fitted coefficients $(m, n)$ encode the leading dependence of $F(\Delta S(Z))$ on $Z$. At low $Z$, $\Delta S \approx 0$ and $IE \approx IE_0 = 13.60$~eV (exact hydrogen match). At high $Z$, $\Delta S \to 1^-$ and $IE$ decreases. The bounding constraint predicts no stable elements with $Z > 118$.
+with fitted parameters $k \approx 13.6$, $m \approx 0.0073$, $n \approx 1.2 \times 10^{-5}$ gives RMSE $\approx 2.67$~eV over 118 elements.
 
-\textbf{Worked Example ($Z = 1$, Hydrogen):} $\Delta S \approx 0$, IE $= 13.60$~eV (exact Bohr match).
+\textbf{Quantitative validation (\texttt{gap12\_atomic\_nist.py}) shows this sector FAILS:}
+\begin{itemize}
+\item The BRT Pad\'{e} form $k/(1 + mZ + nZ^2)$ is \emph{algebraically identical} to a generic rational null model ($\Delta$AIC $= 0$). The $\tanh(\sigma)$ label adds no explanatory power.
+\item The 4-parameter BRT model $IE = IE_0(1 - c_1 \tanh(\alpha' Z + \sigma_0))$ scores RMSE $= 2.675$~eV --- \emph{worse} than the 3-parameter Pad\'{e} despite having an extra parameter.
+\item All smooth models leave $\sim$72\% of IE variance unexplained. Ionization energies are dominated by periodic shell-filling structure (noble-gas peaks at 24.6~eV, alkali troughs at 3.9~eV) that no monotonic $\Delta S(Z)$ can capture.
+\item $\chi^2/\text{dof} \approx 29$ for all smooth models, including BRT.
+\end{itemize}
 
-\textbf{Worked Example ($Z = 118$, Oganesson):} $\Delta S \approx 0.95$, predicted IE $\approx 8.89$~eV (matches recent calculations $8.888 \pm 0.044$~eV).
+\textbf{Conclusion:} The atomic sector is an illustrative analogy showing that the $\tanh$ bound is algebraically compatible with a decreasing IE trend, but it is \emph{not} an empirical test of BRT. The periodic table's structure arises from quantum shell filling, not from any drift variable. This section is retained for completeness but should not be cited as evidence for BRT.
+
+\textbf{Worked Example ($Z = 1$, Hydrogen):} $\Delta S \approx 0$, IE $= 13.60$~eV (exact Bohr match --- trivially, since $\Delta S = 0$ recovers QM).
+
+\textbf{Worked Example ($Z = 118$, Oganesson):} $\Delta S \approx 0.95$, predicted IE $\approx 8.89$~eV (matches recent calculations $8.888 \pm 0.044$~eV --- but a generic Pad\'{e} with no BRT label gives the same value).
 
 % ============================================================
 \section{Nuclear Physics (AME 2020)}
