@@ -8,11 +8,11 @@ import { DerivationBadge } from '../ui/derivation-badge';
 const modelStatus = [
   { domain: 'Cosmology d_L', formula: 'Padé + LQG integral', status: 'derived' as const },
   { domain: 'Singularity prevention', formula: 'ΔS = tanh(σ) < 1', status: 'derived' as const },
-  { domain: 'Atomic (QM recovery)', formula: 'ΔS → 0 recovers QM', status: 'derived' as const },
+  { domain: 'Atomic (QM recovery)', formula: 'ΔS → 0 recovers QM (not a prediction)', status: 'consistency-check' as const },
   { domain: 'Galaxy rotation', formula: 'V_BRT = V_bar(1+k·e^{-ΔS})', status: 'phenomenological' as const },
   { domain: 'Neutron stars', formula: 'R_BRT = R_std(1+P/(1+ΔS·10³))', status: 'phenomenological' as const },
   { domain: 'Cluster dynamics', formula: 'Gas/galaxy disruption model', status: 'phenomenological' as const },
-  { domain: 'QGP elliptic flow', formula: 'No first-principles formula', status: 'illustrative' as const },
+  { domain: 'QGP elliptic flow', formula: 'Phenomenological scaling (lattice QCD data in gap10)', status: 'phenomenological' as const },
   { domain: 'Baryogenesis', formula: 'Phenomenological ODE', status: 'illustrative' as const },
   { domain: 'Biology / emergence', formula: 'R, C, ΔS undefined', status: 'illustrative' as const },
 ];
