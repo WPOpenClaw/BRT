@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: TypeScript type-check
+        run: npx tsc --noEmit
+
+      - name: Run tests
+        run: npx vitest run
+
+      - name: Build
+        run: npm run build
+
+  python-export:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install numpy scipy
+
+      - name: Run export pipeline
+        run: python scripts/export_results.py
+
+      - name: Verify JSON outputs
+        run: |
+          for f in constraint-contours mcmc-summary tov-curves sparc-fits lattice-qcd atomic-comparison; do
+            test -f "src/data/python-results/${f}.json" || { echo "MISSING: ${f}.json"; exit 1; }
+          done
+          echo "All 6 JSON files present"
