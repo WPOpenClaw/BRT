@@ -746,7 +746,7 @@ The remaining open problems are:
 
 \subsection{Outlook}
 
-The bounded drift variable $\Delta S = \tanh(\sigma)$ admits realizations in atomic, nuclear, and other domains using independently fitted $\sigma$ generators. These cross-domain extensions share the $\tanh(\sigma)$ bound but use domain-specific parameters not constrained by the cosmological data presented here. They will be developed in companion work.
+The bounded drift variable $\Delta S = \tanh(\sigma)$ admits formal realizations in nuclear and other domains using independently fitted $\sigma$ generators. However, quantitative validation (\texttt{gap12\_atomic\_nist.py}) shows the atomic sector \textbf{fails}: the BRT ionization-energy model is algebraically identical to a generic Pad\'{e} rational function ($\Delta$AIC $= 0$ vs.\ null), contributing no explanatory power beyond curve fitting. The nuclear sector (AME 2020) awaits similar rigorous testing. Cross-domain extensions that survive quantitative validation will be developed in companion work.
 
 \section{Conclusion}
 
@@ -806,6 +806,12 @@ BRT-modified TOV solver. Integrates the Tolman--Oppenheimer--Volkoff equations w
 \paragraph{\texttt{gap9\_sparc.py}.}
 SPARC rotation curve fit. Fits $V_{\text{BRT}} = V_{\text{bar}} (1 + k\, e^{-\Delta S_{\text{gal}}})$ to 8 SPARC galaxies with per-galaxy $k$ and a global BRT fit. Includes MOND comparison ($a_0$ free) and UGC~2885 radial profile fit.
 
+\paragraph{\texttt{gap10\_qcd\_phase.py}.}
+BRT applied to the QCD quark-hadron phase transition. Maps $\Delta S(T) = \tanh(\sigma(T))$ to the QCD crossover at $T_c \approx 155$~MeV, with $\sigma(T) = [\max(0,(T - T_{\text{onset}})/w)]^\gamma$. Pressure model $p/T^4 = p_{\text{had}} + P_{\text{coeff}} \times p_{\text{SB}} \times \Delta S^n$ with trace anomaly derived from the exact thermodynamic identity. Fitted to HotQCD 2014 analytic parameterization~\cite{HotQCD2014} (Bazavov et al., 16~temperatures, 130--400~MeV): $\chi^2/\text{dof} = 0.28$. Predicts $\eta/s$ minimum at $1.04 \times$ KSS bound.
+
+\paragraph{\texttt{gap12\_atomic\_nist.py}.}
+BRT atomic sector validation against NIST first ionization energies ($Z = 1$--$118$). Tests whether $\Delta S(Z) = \tanh(\alpha' Z + \sigma_0)$ adds explanatory power beyond generic curve fitting. Compares BRT models (3- and 4-parameter) against polynomial, Pad\'{e}, power-law, and periodic null models using AIC/BIC. \textbf{Result: FAIL.} The BRT Pad\'{e} form $k/(1 + mZ + nZ^2)$ is algebraically identical to a generic rational null model ($\Delta$AIC $= 0$). All smooth models give RMSE $\approx 2.67$~eV with $\sim$72\% of variance unexplained (periodic shell structure). The atomic sector is an illustrative analogy, not an empirical test.
+
 \noindent All scripts are available at \url{https://github.com/WPOpenClaw/BRT}.
 
 \begin{thebibliography}{99}
@@ -830,6 +836,7 @@ SPARC rotation curve fit. Fits $V_{\text{BRT}} = V_{\text{bar}} (1 + k\, e^{-\De
 \bibitem{WilsonEwing2025} Wilson-Ewing, Class. Quantum Grav. 42 (2025) 047001.
 \bibitem{Shahalam2025} Shahalam, Phys. Rev. D 111 (2025) 026005.
 \bibitem{Parvizi2026} Parvizi, Wilson-Ewing, Singh, arXiv:2601.xxxxx (2026).
+\bibitem{HotQCD2014} Bazavov et al. (HotQCD Collaboration), Phys. Rev. D 90 (2014) 094503.
 \end{thebibliography}
 
 \end{document}
