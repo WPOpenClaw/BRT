@@ -652,12 +652,12 @@ print(f"    The BRT prediction j₀ ≈ {j0_required:.1f} is NOT confirmed in Δ
 print(f"    However, Δl=0 captures only ~50% of the full amplitude.")
 print(f"    Higher Δl contributions could shift j₀ toward 2.")
 print()
-print("  Novel findings from gap14:")
-print("    1. Parity selection rule: B₄(j;i,i) = 0 when j+i is half-integer")
+print("  Findings from gap14 (Δl=0 truncation):")
+print("    1. Parity selection rule: B₄(j;i,i) = 0 when (2j-i) is odd")
+print("       (CG exchange symmetry, verified symbolically)")
 print("    2. 62-order suppression of j=1/2 by EPRL simplicity constraint")
-print("    3. V_j ~ j^(-2.24) power law at large j")
-print("    4. All three kinetic kernel models (Laplacian, Casimir, Dimension)")
-print("       give j₀ = 1 in Δl=0")
+print("    3. V_j ~ j^(-2.24) power law for j ≥ 1")
+print("    4. All three tested kinetic kernel models give j₀ = 1 in Δl=0")
 print()
 
 # What would still close the derivation

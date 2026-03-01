@@ -6,7 +6,6 @@ Computes the Lorentzian EPRL spin-foam booster function for low spins
 (j = 1/2, 1, 3/2, 2, 5/2, 3) in the Δl=0 truncation, using the
 analytical formula from Speziale (2017, arXiv:1609.01632).
 
-This is a GENUINE first-principles computation — no tuned parameters.
 The boost matrix element formula is taken directly from the published
 literature. Results are combined with GFT kinetic kernel models to
 determine the dominant spin j₀ in the condensate framework.
@@ -14,6 +13,13 @@ determine the dominant spin j₀ in the condensate framework.
 Domain: quantum gravity / spin foam
 Tier: moderate (~5 min)
 Status: derived (Δl=0 truncated EPRL, published formula)
+
+Provenance:
+  γ = 0.237532957 (isolated horizon black-hole entropy, Meissner 2004)
+  Precision: 128-bit (mpmath) unless otherwise noted
+  Quadrature: tanh-sinh, r ∈ [0, 20], convergence verified to r_max=50
+  Truncation: Δl = 0 only (~50% of full amplitude, Donà & Frisoni 2022)
+  Normalization: Speziale (2017) Eq. 44 conventions throughout
 
 References:
   [1] Speziale (2017) arXiv:1609.01632 — Boosting Wigner's nj-symbols
@@ -33,6 +39,19 @@ mpmath.mp.prec = 128
 
 # ─── Physical Constants ───
 gamma_immirzi = 0.237532957  # Immirzi parameter (black hole entropy)
+
+# ─── Provenance ───
+print("=" * 70)
+print("PROVENANCE")
+print("=" * 70)
+print(f"  Script:       gap14_eprl_booster.py")
+print(f"  γ (Immirzi):  {gamma_immirzi} (isolated horizon entropy)")
+print(f"  Precision:    {mpmath.mp.prec}-bit (mpmath)")
+print(f"  Quadrature:   tanh-sinh, r ∈ [0, 20]")
+print(f"  Truncation:   Δl = 0 (captures ~50% of full EPRL amplitude)")
+print(f"  Normalisation: Speziale (2017) arXiv:1609.01632, Eq. 44")
+print(f"  CG source:    sympy.physics.wigner.clebsch_gordan (exact rational)")
+print()
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -419,17 +438,15 @@ print("    Source: Coherent-state width correction, j₀ = dominant spin")
 print("    Status: THIS COMPUTATION determines j₀ from EPRL vertex dynamics")
 print()
 
-# Summary of what this computation actually determined
-print("THIS COMPUTATION RESULTS:")
+# Separate: what was computed vs what it implies
+print("COMPUTATION (model-independent):")
+print("  B₄(j; i, i) evaluated from Speziale (2017) Eq. 44 for j ≤ 3.")
+print("  Inputs: γ = 0.237532957, Δl = 0 truncation. No other parameters.")
 print()
-print("  The EPRL booster function B₄(j; 0, 0) was computed from the")
-print("  analytical formula of Speziale (2017), using 128-bit precision.")
-print("  The computation uses NO tuned parameters — all inputs are the")
-print("  Immirzi parameter γ and the EPRL simplicity constraint.")
-print()
-print("  The dominant spin j₀ depends on the GFT kinetic kernel model.")
-print("  This model-dependence is GENUINE and cannot be removed without")
-print("  a complete GFT theory.")
+print("INTERPRETATION (model-dependent):")
+print("  j₀ = argmax(V_j / K_j) requires a choice of GFT kinetic kernel K_j.")
+print("  All three tested kernels give j₀ = 1 in Δl=0, but this is contingent")
+print("  on both the kernel choice and the truncation level.")
 print()
 
 
@@ -474,29 +491,29 @@ print("=" * 70)
 print("SECTION 7: Summary and Status Labels")
 print("=" * 70)
 print()
-print("HONEST STATUS ASSESSMENT:")
+print("STATUS ASSESSMENT:")
 print()
-print("  EPRL booster function B₄(j; i, i):")
-print("    → COMPUTED from published analytical formula (Speziale 2017)")
-print("    → EXACT in the Δl=0 sector, ALL intertwiners included")
-print("    → No free parameters (only γ = 0.237532957)")
+print("  COMPUTATION (what was done):")
+print("    - EPRL booster B₄(j; i, i) evaluated from Speziale (2017) Eq. 44")
+print("    - Δl=0 sector only; all intertwiners i=0,...,2j included")
+print("    - Single input parameter: γ = 0.237532957")
+print("    - Precision: 128-bit mpmath (converged vs 512-bit reference)")
 print()
-print("  KEY RESULT: j₀ = 1 (not j₀ = 2)")
-print("    → V_j peaks at j = 1 for ALL tested kinetic kernels")
-print("    → This gives α_k = 0.875, C = 5.59 (3.2% error)")
-print("    → The BRT prediction j₀ ≈ 2 is NOT confirmed in Δl=0")
-print("    → However, Δl=0 captures only ~50% of the full amplitude")
-print("    → Higher Δl contributions COULD shift j₀ toward 2")
+print("  RESULT (what the computation shows):")
+print("    - V_j peaks at j = 1 for all three tested kinetic kernels")
+print("    - This gives α_k = 0.875, C = 5.59 (3.2% below C_obs = 5.77)")
+print("    - j₀ = 2 is not favoured in the Δl=0 truncation")
 print()
-print("  Holographic coefficient C:")
-print("    → If j₀ = 1: C = 5.59 (3.2% low)")
-print("    → If j₀ = 2: C = 5.78 (0.1% match — requires full EPRL)")
-print("    → Semi-analytic status UNCHANGED pending full vertex")
+print("  CAVEATS (what remains open):")
+print("    - Δl=0 captures ~50% of the full EPRL amplitude (Donà & Frisoni 2022)")
+print("    - Higher-Δl contributions could shift j₀; enhancement of ~21× needed")
+print("    - Kinetic kernel K_j is model-dependent (not fixed by EPRL)")
+print("    - Independent cross-check with sl2cfoam-next not yet performed")
 print()
-print("  M* status: SEMI-ANALYTIC (unchanged)")
-print("    → Δl=0 EPRL gives j₀ = 1 → C = 5.59 (close but not exact)")
-print("    → Full EPRL vertex needed to determine true j₀")
-print("    → The computation is HONEST: j₀ = 2 is not confirmed")
+print("  HOLOGRAPHIC COEFFICIENT C:")
+print("    - If j₀ = 1: C = 5.59 (3.2% low)")
+print("    - If j₀ = 2: C = 5.78 (0.1% match — requires full EPRL vertex)")
+print("    - M* status: SEMI-ANALYTIC pending full vertex computation")
 print()
 
 # Final numerical summary
@@ -521,8 +538,8 @@ for j in j_values:
         print(f"  j={j}: all channels < 1e-20")
 
 print()
-print("These values are COMPUTED, not assumed.")
-print("Cross-check with sl2cfoam-next recommended for validation.")
+print("These values are computed from the Speziale (2017) Δl=0 formula.")
+print("Independent cross-check with sl2cfoam-next recommended for validation.")
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -579,7 +596,7 @@ if 1.0 in V_j and 2.0 in V_j:
     print(f"    V(1)/K(1) = {V_j[1.0]:.3e}/{K1} = {ratio_VK_1:.3e}")
     print(f"    V(2)/K(2) = {V_j[2.0]:.3e}/{K2} = {ratio_VK_2:.3e}")
     print(f"    Δl>0 would need to enhance V(2)/V(1) ratio by {enhancement_needed:.1f}×")
-    print(f"    This is a QUANTITATIVE PREDICTION for full EPRL vertex computation.")
+    print(f"    This provides a quantitative target for full EPRL vertex computation.")
     print()
 
 print("  VALIDATION STATUS (per EPRL-SIMULATION-PLAN.md criteria):")
@@ -890,4 +907,56 @@ elif rel_20 < 1e-6:
     print(f"  VERDICT: r_max=20 is ADEQUATE (Δ = {rel_20:.2e})")
 else:
     print(f"  WARNING: r_max=20 may be INSUFFICIENT (Δ = {rel_20:.2e})")
+print()
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# SECTION 13: Methods Appendix — Numerical Choices and Tolerances
+# ═══════════════════════════════════════════════════════════════════════
+
+print()
+print("=" * 70)
+print("SECTION 13: Methods Appendix — Numerical Choices and Tolerances")
+print("=" * 70)
+print()
+print("  INPUT PARAMETERS")
+print("    γ (Immirzi):          0.237532957")
+print("      Source:             Meissner (2004), isolated horizon entropy")
+print("      Sensitivity:       C varies 1.6% across γ = 0.200–0.274 (Section 10)")
+print()
+print("  PRECISION")
+print("    Working precision:    128-bit (mpmath)")
+print("    CG coefficients:     exact rational (sympy), float to 30 digits")
+print("    Convergence:          identical at 53, 64, 128, 256, 512-bit (Section 9)")
+print()
+print("  QUADRATURE")
+print("    Method:               mpmath.quad, tanh-sinh rule")
+print("    Domain:               r ∈ [0, r_max], default r_max = 20")
+print("    Convergence:          r_max=20 identical to r_max=50 (Section 12)")
+print("    Near-origin:          r < 10⁻³⁰ returns 0 (integrand ~ sinh²r → 0)")
+print()
+print("  TOLERANCES")
+print("    CG zero threshold:    |CG| < 10⁻¹⁵ treated as zero")
+print("    Parity-zero threshold: |B₄| < 10⁻¹⁰⁰ treated as parity-suppressed")
+print("    Validation r=0:       |d(j,p,0) - 1| < 10⁻¹⁰")
+print("    Validation j=0:       |d(0,0,r) - r/sinh(r)| < 10⁻¹⁰")
+print()
+print("  TRUNCATION")
+print("    Δl = 0 only:          internal spins restricted to l = j")
+print("    Literature estimate:  ~50% of full amplitude (Donà & Frisoni 2022)")
+print("    All intertwiners:     i = 0, 1, ..., 2j included")
+print("    Parity selection:     B₄ = 0 when (2j−i) odd (verified symbolically)")
+print()
+print("  VALIDATION STATUS (5-criterion framework, EPRL-SIMULATION-PLAN.md)")
+validation_table = [
+    ("1", "Precision robustness",    "PASSED",       "53→512 bit convergence (Section 9)"),
+    ("2", "Truncation independence", "PARTIAL",      "Quadrature converged; Δl=0 only"),
+    ("3", "Normalisation alignment", "NEEDS AUDIT",  "Uses Speziale 2017 Eq. 44 conventions"),
+    ("4", "Independent implementation", "NOT DONE",  "sl2cfoam-next cross-check recommended"),
+    ("5", "Analytic consistency",    "PASSED",       "Symbolic parity + γ scan (Sections 10-11)"),
+]
+print(f"    {'#':>2s}  {'Criterion':<26s}  {'Status':<14s}  {'Detail'}")
+print("    " + "-" * 80)
+for num, crit, status, detail in validation_table:
+    print(f"    {num:>2s}  {crit:<26s}  {status:<14s}  {detail}")
 print()
