@@ -4,7 +4,8 @@
 #        make export    (regenerate Python → JSON)
 
 .PHONY: all install install-py install-js export lint test build clean \
-       verify run-light run-moderate run-heavy run-all
+       verify run-light run-moderate run-heavy run-all \
+       context-cache context-check
 
 all: install export lint test build
 
@@ -55,3 +56,11 @@ run-heavy: verify
 
 run-all: verify
 	python scripts/run_pipeline.py --tier all
+
+# ── Context cache (for Claude Code sessions) ─────────────────
+
+context-cache:
+	python scripts/generate_context_cache.py
+
+context-check:
+	python scripts/generate_context_cache.py --check
