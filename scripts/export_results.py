@@ -818,10 +818,10 @@ def export_eprl_booster():
         "3.0": {"0": 8.66e-04, "2": 3.43e-04, "4": 6.98e-05, "6": 1.51e-06},
     }
 
-    # Parity selection rule: B₄(j;i,i) = 0 when j+i is half-integer
+    # Parity selection rule: B₄(j;i,i) = 0 when (2j - i) is odd
     parity_rule = {
-        "description": "B₄(j; i, i) = 0 when j + i is half-integer",
-        "source": "CG coefficient antisymmetry",
+        "description": "B₄(j; i, i) = 0 when (2j - i) is odd, i.e. (-1)^{2j-i} = -1",
+        "source": "CG exchange symmetry: <j,m2;j,m1|i,M> = (-1)^{2j-i} <j,m1;j,m2|i,M>",
         "integer_j": "even i channels contribute (i=0,2,4,...)",
         "half_integer_j": "odd i channels contribute (i=1,3,5,...)",
     }
@@ -855,17 +855,26 @@ def export_eprl_booster():
         "j0_results": j0_results,
         "asymptotics": asymptotics,
         "novel_findings": [
-            "Parity selection rule: B₄(j;i,i) = 0 when j+i half-integer",
+            "Parity selection rule: B₄(j;i,i) = 0 when (2j-i) odd",
             "62-order suppression of j=1/2 (V = 5.95e-67)",
             "j₀ = 1 in Δl=0 for all kinetic kernel models",
             "V_j ~ j^(-2.24) power law for j >= 1",
         ],
         "validation_status": {
-            "precision_robustness": "PASSED",
-            "truncation_independence": "PARTIAL (Δl=0 only)",
-            "normalization_alignment": "NEEDS AUDIT",
-            "independent_implementation": "NOT YET DONE",
-            "analytic_consistency": "PARTIAL",
+            "precision_robustness": "PASSED (53-512 bit convergence, Section 9)",
+            "truncation_independence": "PARTIAL (quadrature converged; Δl=0 only)",
+            "normalization_alignment": "NEEDS AUDIT (Speziale 2017 Eq. 44 conventions)",
+            "independent_implementation": "NOT DONE (sl2cfoam-next cross-check recommended)",
+            "analytic_consistency": "PASSED (symbolic parity + γ scan, Sections 10-11)",
+        },
+        "provenance": {
+            "gamma_immirzi": 0.237532957,
+            "gamma_source": "isolated horizon entropy (Meissner 2004)",
+            "precision_bits": 128,
+            "quadrature_method": "tanh-sinh",
+            "quadrature_r_max": 20,
+            "truncation": "Delta_l = 0",
+            "cg_source": "sympy.physics.wigner.clebsch_gordan (exact rational)",
         },
         "references": [
             "Speziale 2017 arXiv:1609.01632",
