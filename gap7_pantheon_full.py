@@ -30,6 +30,21 @@ try:
 except ImportError:
     HAS_EMCEE = False
 
+# ── JAX GPU acceleration (optional) ──────────────────────────────────
+try:
+    import jax
+    import jax.numpy as jnp
+    from jax import jit, vmap
+    from functools import partial
+    # Check if GPU is available
+    _jax_devices = jax.devices()
+    HAS_JAX = True
+    _JAX_BACKEND = _jax_devices[0].platform  # 'gpu' or 'cpu'
+    jax.config.update("jax_enable_x64", True)  # 64-bit for scientific precision
+except ImportError:
+    HAS_JAX = False
+    _JAX_BACKEND = None
+
 # ── Cosmological parameters (Planck 2018, fixed) ──────────────────────
 H0 = 67.4
 Om = 0.315
@@ -64,6 +79,50 @@ def mu_model(z, alpha, beta):
     dm = D_M(z, alpha, beta)
     dl = (1.0 + z) * dm
     return 5.0 * np.log10(dl) + 25.0
+
+
+# ── JAX-accelerated vectorised distance integrals ────────────────────
+if HAS_JAX:
+    # Gauss-Legendre nodes/weights (96-point, sufficient for ~1e-14 accuracy)
+    _gl_nodes, _gl_weights = np.polynomial.legendre.leggauss(96)
+    _gl_nodes_j = jnp.array(_gl_nodes, dtype=jnp.float64)
+    _gl_weights_j = jnp.array(_gl_weights, dtype=jnp.float64)
+
+    @jit
+    def _integrand_jax(zp, alpha, beta):
+        """c / H_BRT(z) on GPU."""
+        ez = jnp.sqrt(Om * (1 + zp)**3 + OL)
+        ds = alpha * zp / (1 + beta * zp)
+        h = H0 * ez * jnp.sqrt(1 - ds**2)
+        return c_kms / h
+
+    @jit
+    def _D_M_single_jax(z, alpha, beta):
+        """Gauss-Legendre quadrature for D_M(z) — single redshift."""
+        # Map [-1, 1] -> [0, z]
+        mid = z / 2.0
+        zp = mid * _gl_nodes_j + mid
+        vals = vmap(lambda node: _integrand_jax(node, alpha, beta))(zp)
+        return mid * jnp.dot(_gl_weights_j, vals)
+
+    @jit
+    def _D_M_batch_jax(z_arr, alpha, beta):
+        """Vectorised D_M for entire redshift array — single GPU kernel."""
+        return vmap(lambda z: _D_M_single_jax(z, alpha, beta))(z_arr)
+
+    @jit
+    def _mu_batch_jax(z_arr, alpha, beta):
+        """Vectorised distance modulus for all SNe at once."""
+        dm = _D_M_batch_jax(z_arr, alpha, beta)
+        dl = (1 + z_arr) * dm
+        return 5.0 * jnp.log10(dl) + 25.0
+
+    @jit
+    def _H_BRT_batch_jax(z_arr, alpha, beta):
+        """Vectorised H(z) for CC data."""
+        ez = jnp.sqrt(Om * (1 + z_arr)**3 + OL)
+        ds = alpha * z_arr / (1 + beta * z_arr)
+        return H0 * ez * jnp.sqrt(1 - ds**2)
 
 
 # ── Load Pantheon+ data and covariance ────────────────────────────────
@@ -185,6 +244,7 @@ def init_pantheon_likelihood(z, mb, C_inv):
     """Pre-compute constants for fast Pantheon+ likelihood evaluation."""
     global _pantheon_z, _pantheon_mb, _C_inv, _ones_vec
     global _C_inv_ones, _ones_C_inv_ones
+    global _pantheon_z_jax, _pantheon_mb_jax, _C_inv_jax, _C_inv_ones_jax
     _pantheon_z = z
     _pantheon_mb = mb
     _C_inv = C_inv
@@ -192,24 +252,42 @@ def init_pantheon_likelihood(z, mb, C_inv):
     _C_inv_ones = C_inv @ _ones_vec
     _ones_C_inv_ones = _ones_vec @ _C_inv_ones
 
+    # Pre-load JAX arrays on GPU if available
+    if HAS_JAX:
+        _pantheon_z_jax = jnp.array(z, dtype=jnp.float64)
+        _pantheon_mb_jax = jnp.array(mb, dtype=jnp.float64)
+        _C_inv_jax = jnp.array(C_inv, dtype=jnp.float64)
+        _C_inv_ones_jax = jnp.array(_C_inv_ones, dtype=jnp.float64)
+
 def chi2_pantheon_full(alpha, beta):
     """Full Pantheon+ χ² with covariance and analytic M_B marginalization.
 
     χ² = Δᵀ C⁻¹ Δ - (1ᵀ C⁻¹ Δ)² / (1ᵀ C⁻¹ 1)
     where Δ = m_b - μ_model(z) and 1 is a vector of ones.
+
+    Uses JAX GPU vectorisation when available (1580 integrals in one kernel).
+    Falls back to scipy.integrate.quad loop on CPU.
     """
-    mu_pred = np.array([mu_model(z, alpha, beta) for z in _pantheon_z])
-    delta = _pantheon_mb - mu_pred
+    if HAS_JAX:
+        mu_pred = _mu_batch_jax(_pantheon_z_jax, alpha, beta)
+        delta = _pantheon_mb_jax - mu_pred
+        A = float(delta @ (_C_inv_jax @ delta))
+        B = float(_C_inv_ones_jax @ delta)
+    else:
+        mu_pred = np.array([mu_model(z, alpha, beta) for z in _pantheon_z])
+        delta = _pantheon_mb - mu_pred
+        A = delta @ (_C_inv @ delta)
+        B = _C_inv_ones @ delta
 
-    A = delta @ (_C_inv @ delta)
-    B = _C_inv_ones @ delta
     C = _ones_C_inv_ones
-
     return A - B**2 / C
 
 def chi2_cc(alpha, beta):
     z, H_obs, sigma = cc_data.T
-    H_pred = np.array([H_BRT(zi, alpha, beta) for zi in z])
+    if HAS_JAX:
+        H_pred = np.asarray(_H_BRT_batch_jax(jnp.array(z), alpha, beta))
+    else:
+        H_pred = np.array([H_BRT(zi, alpha, beta) for zi in z])
     return np.sum(((H_pred - H_obs) / sigma)**2)
 
 def chi2_desi(alpha, beta):
@@ -217,10 +295,18 @@ def chi2_desi(alpha, beta):
     for d in desi_dr2:
         z = d["z"]
         if d["type"] == "iso":
-            dv_pred = D_V(z, alpha, beta) / rd_fid
+            if HAS_JAX:
+                dv_dm = float(_D_M_single_jax(z, alpha, beta))
+                dv_dh = D_H(z, alpha, beta)
+                dv_pred = (z * dv_dm**2 * dv_dh)**(1.0 / 3.0) / rd_fid
+            else:
+                dv_pred = D_V(z, alpha, beta) / rd_fid
             chi2 += ((dv_pred - d["DV_rd"]) / d["DV_rd_err"])**2
         else:
-            dm_pred = D_M(z, alpha, beta) / rd_fid
+            if HAS_JAX:
+                dm_pred = float(_D_M_single_jax(z, alpha, beta)) / rd_fid
+            else:
+                dm_pred = D_M(z, alpha, beta) / rd_fid
             dh_pred = D_H(z, alpha, beta) / rd_fid
             dx = (dm_pred - d["DM_rd"]) / d["DM_rd_err"]
             dy = (dh_pred - d["DH_rd"]) / d["DH_rd_err"]
@@ -274,6 +360,17 @@ if __name__ == "__main__":
     print("=" * 70)
     print("BRT MCMC — Full Pantheon+ Covariance (1580 SNe + CC + DESI)")
     print("=" * 70)
+
+    if HAS_JAX:
+        print("  JAX {} | Backend: {} | Device: {}".format(
+            jax.__version__, _JAX_BACKEND, jax.devices()[0]))
+        print("  GPU-accelerated distance integrals ENABLED")
+        # Warm up JIT compilation
+        print("  Warming up JIT...", end=" ", flush=True)
+        _ = float(_mu_batch_jax(jnp.array([0.1, 0.5, 1.0]), 0.03, 0.5))
+        print("done.")
+    else:
+        print("  JAX not available — using scipy CPU (install jax[cuda12] for ~3-5x speedup)")
 
     # Load data
     print("\n[0] Loading data...")

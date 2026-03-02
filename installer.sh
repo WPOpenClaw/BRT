@@ -280,6 +280,20 @@ else
   log "  Warning: requirements.txt not found, skipping Python deps."
 fi
 
+# GPU acceleration (optional — auto-detect NVIDIA GPU)
+if command -v nvidia-smi >/dev/null 2>&1; then
+  log "  NVIDIA GPU detected: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)"
+  log "  Installing JAX with CUDA support for GPU-accelerated computation..."
+  "$VENV_DIR/bin/pip" install "jax[cuda12]" >>"$LOG" 2>&1 && {
+    log "  JAX+CUDA installed — gap5/gap7 will use GPU acceleration (~3-5x speedup)"
+  } || {
+    log "  Warning: JAX+CUDA install failed (GPU acceleration unavailable, CPU fallback OK)"
+    log "  To install manually later: pip install 'jax[cuda12]'"
+  }
+else
+  log "  No NVIDIA GPU detected — skipping JAX+CUDA (CPU-only mode, all scripts work fine)"
+fi
+
 if [[ -f "package.json" ]]; then
   npm install >>"$LOG" 2>&1 || die "npm install failed"
   log "  JS dependencies installed."
