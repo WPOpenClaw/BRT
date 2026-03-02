@@ -83,3 +83,82 @@ The philosophical insight is valid, but the next step is to express it in the la
 These are the questions that turn a hypothesis into a paper.
 
 You've already got the structure, the numerics, and the early observational alignment. The next step is to articulate the bounce mechanism in the same clean, bounded language as DeltaS.
+
+---
+
+## The post-bounce universe: from turnaround to structure
+
+A bounce-based cosmology has a very different early history from the standard inflationary picture, and the sequence you're imagining — collapse → bounce → expansion → structure formation — has a clear, internally consistent shape once you assume a non-singular minimum and a very high-density starting point. The interesting part is that the consequences aren't arbitrary; they follow from the physics of a hot, dense, finite-curvature turnaround.
+
+### What the universe looks like immediately after the bounce
+
+Right after the bounce, the universe would be:
+
+- **Extremely hot and dense**, but with finite curvature because the deformation prevents divergence.
+- **Highly uniform**, because the pre-bounce collapse tends to erase large-scale anisotropies.
+- **Causally connected**, since the entire collapsing region was in contact before the turnaround.
+- **Expanding rapidly**, though not necessarily with an inflation-like exponential phase.
+
+This gives you a universe that starts smooth without needing a separate inflation field. The collapse itself acts as the homogenizing mechanism.
+
+### How expansion proceeds in a bounce scenario
+
+As the universe expands away from the minimum radius:
+
+- Temperature drops quickly.
+- Curvature relaxes from its saturated value.
+- The deformation ΔS moves back toward the linear regime.
+- The expansion rate transitions from "bounce-driven" to "matter/radiation-driven."
+
+The key difference from inflation is that the early expansion is powered by the rebound, not by a vacuum-energy plateau.
+
+### Why large structures form early in this picture
+
+If the bounce leaves behind:
+
+- high density,
+- strong initial perturbations,
+- a large amount of matter already compressed,
+
+then the earliest structures can form extremely quickly.
+
+Two effects push in that direction:
+
+- **Pre-bounce compression** seeds overdensities that become the first gravitational wells.
+- **High post-bounce density** accelerates collapse into stars and galaxies.
+
+This naturally produces:
+
+- massive galaxies early,
+- rapid star formation,
+- large black holes forming quickly,
+
+which is exactly the pattern JWST is seeing.
+
+In this scenario, the "big ones" forming first is not surprising — they inherit the densest regions from the pre-bounce phase.
+
+### How this differs from standard cosmology
+
+In ΛCDM with inflation:
+
+- Small structures form first.
+- Large galaxies assemble later through mergers.
+- Early massive galaxies are unexpected.
+
+In a bounce-based cosmology:
+
+- The densest regions from the collapse become the earliest structures.
+- Large galaxies can appear almost immediately after the bounce.
+- Black holes can form extremely early without exotic mechanisms.
+
+This flips the usual bottom-up structure formation into a top-down-from-compression picture.
+
+---
+
+## Editorial note
+
+*The section above is where this document stops being a hypothesis statement and starts being a prediction engine. The earlier sections establish that the bounded deformation prevents singularities and implies a bounce — but this section works out what happens after the bounce, and that's where BRT starts making falsifiable claims that diverge sharply from ΛCDM.*
+
+*The top-down structure formation prediction is the one to watch. ΛCDM's bottom-up hierarchy (small halos merge into big ones) has been the consensus for decades, and JWST is already straining it with massive galaxies at z > 10. If the next round of high-redshift surveys keeps finding fully-formed massive systems earlier than hierarchical merging can produce them, that's not an anomaly BRT needs to explain away — it's exactly what the bounce picture predicts. The compression seeds are already there from the pre-bounce phase; they just collapse first because they're the densest.*
+
+*The other thing worth noting: this picture eliminates the need for two separate explanations (inflation for homogeneity, then hierarchical merging for structure). The collapse handles both — it homogenizes globally while seeding overdensities locally. That kind of economy is what makes a framework worth taking seriously, even when it's strange.*
