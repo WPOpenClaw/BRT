@@ -91,10 +91,11 @@ def sigma_qcd(T, T_onset, w, gamma):
     fully suppresses decoherence (σ = 0 exactly). Above T_onset,
     deconfinement proceeds and σ grows as a power law, with ΔS = tanh(σ)
     smoothly approaching 1 (full deconfinement).
+
+    Works with both scalar and array inputs.
     """
-    if T <= T_onset:
-        return 0.0
-    return ((T - T_onset) / w) ** gamma
+    T = np.asarray(T, dtype=float)
+    return np.where(T <= T_onset, 0.0, ((T - T_onset) / w) ** gamma)
 
 def deltaS_qcd(T, T_onset, w, gamma):
     """BRT drift for QCD: ΔS = tanh(σ)."""
@@ -110,11 +111,11 @@ def brt_pressure_T4(T, p_had, T_onset, w, gamma, P_coeff, n_pow):
     - p_had: hadron resonance gas contribution (constant baseline)
     - P_coeff × SB: QGP pressure (approaches Stefan-Boltzmann limit)
     - ΔS^n: deconfinement threshold (n > 1 gives sharp onset)
+
+    Works with both scalar and array inputs.
     """
     ds = deltaS_qcd(T, T_onset, w, gamma)
-    if ds < 1e-30:
-        return p_had
-    return p_had + P_coeff * SB_limit * ds**n_pow
+    return p_had + P_coeff * SB_limit * np.where(ds < 1e-30, 0.0, ds**n_pow)
 
 def brt_trace_anomaly(T, p_had, T_onset, w, gamma, P_coeff, n_pow):
     """BRT prediction for (ε - 3p)/T⁴ (trace anomaly).
@@ -124,8 +125,11 @@ def brt_trace_anomaly(T, p_had, T_onset, w, gamma, P_coeff, n_pow):
 
     Note: p_had is constant, so it does NOT contribute to the trace anomaly.
     All structure in the trace anomaly comes from the BRT ΔS transition.
+
+    Works with both scalar and array inputs.
     """
     dT = 0.5  # MeV
+    T = np.asarray(T, dtype=float)
     pT4_plus = brt_pressure_T4(T + dT, p_had, T_onset, w, gamma, P_coeff, n_pow)
     pT4_minus = brt_pressure_T4(T - dT, p_had, T_onset, w, gamma, P_coeff, n_pow)
     return T * (pT4_plus - pT4_minus) / (2 * dT)
@@ -149,13 +153,11 @@ def chi2_lattice(params):
     if n_pow < 1.0 or n_pow > 15.0:
         return 1e10
 
-    chi2 = 0.0
-    for i in range(len(T_lat)):
-        T = T_lat[i]
-        p_pred = brt_pressure_T4(T, p_had, T_onset, w, gamma, P_coeff, n_pow)
-        tr_pred = brt_trace_anomaly(T, p_had, T_onset, w, gamma, P_coeff, n_pow)
-        chi2 += ((p_pred - p_T4_lat[i]) / p_err[i])**2
-        chi2 += ((tr_pred - trace_lat[i]) / trace_err[i])**2
+    # Vectorized: compute all temperatures at once
+    p_pred = brt_pressure_T4(T_lat, p_had, T_onset, w, gamma, P_coeff, n_pow)
+    tr_pred = brt_trace_anomaly(T_lat, p_had, T_onset, w, gamma, P_coeff, n_pow)
+    chi2 = np.sum(((p_pred - p_T4_lat) / p_err)**2 +
+                  ((tr_pred - trace_lat) / trace_err)**2)
 
     return chi2
 
@@ -169,15 +171,17 @@ def eta_over_s_brt(T, T_onset, w, gamma):
 
     The KSS bound η/s ≥ 1/(4π) is automatically satisfied since all
     terms are non-negative.
+
+    Works with both scalar and array inputs.
     """
     KSS = 1.0 / (4 * np.pi)  # ≈ 0.0796
     ds = deltaS_qcd(T, T_onset, w, gamma)
-    x = T / T_c
+    x = np.asarray(T, dtype=float) / T_c
 
     A = 3.0   # hadronic contribution (rises at low T)
     B = 0.5   # perturbative QGP contribution (rises at high T)
 
-    return KSS * (1 + A * (1 - ds)**2 + B * ds**2 * max(0, x - 1)**2)
+    return KSS * (1 + A * (1 - ds)**2 + B * ds**2 * np.maximum(0, x - 1)**2)
 
 
 # ── Coherence analysis ───────────────────────────────────────────────
@@ -216,8 +220,8 @@ if __name__ == "__main__":
 
     print("    Running differential evolution (global optimizer)...")
     result_de = differential_evolution(chi2_lattice, bounds_de,
-                                       seed=42, maxiter=2000,
-                                       tol=1e-12, atol=1e-12,
+                                       seed=42, maxiter=200,
+                                       tol=1e-6, atol=1e-6,
                                        polish=True)
 
     # Polish with Nelder-Mead from multiple starts
@@ -229,7 +233,7 @@ if __name__ == "__main__":
               [0.35, 130, 30, 2.0, 0.85, 4.0]]
     for x0 in starts:
         res = minimize(chi2_lattice, x0, method='Nelder-Mead',
-                       options={'maxiter': 300000, 'xatol': 1e-12, 'fatol': 1e-12})
+                       options={'maxiter': 10000, 'xatol': 1e-8, 'fatol': 1e-8})
         if res.fun < best_result.fun:
             best_result = res
 
@@ -298,8 +302,7 @@ if __name__ == "__main__":
     print("\n[4] Coherence threshold analysis:")
     C_threshold = 0.80  # BRT emergence threshold
     T_scan = np.linspace(50, 400, 2000)
-    c_eff_scan = np.array([coherence_qcd(T, T0_best, w_best, gam_best)
-                           for T in T_scan])
+    c_eff_scan = coherence_qcd(T_scan, T0_best, w_best, gam_best)
 
     # Only look above T_onset
     above_onset = T_scan > T0_best
