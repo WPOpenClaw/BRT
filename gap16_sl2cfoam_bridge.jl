@@ -106,12 +106,12 @@ using SL2Cfoam
 
 # Map accuracy string to SL2Cfoam constant
 accuracy_map = Dict(
-    "LowAccuracy" => LowAccuracy,
     "NormalAccuracy" => NormalAccuracy,
     "HighAccuracy" => HighAccuracy,
     "VeryHighAccuracy" => VeryHighAccuracy,
 )
-accuracy = get(accuracy_map, get(config, "accuracy", "VeryHighAccuracy"), VeryHighAccuracy)
+accuracy_str = get(config, "accuracy", "VeryHighAccuracy")
+accuracy = get(accuracy_map, accuracy_str, VeryHighAccuracy)
 
 # Config: verbosity off, requested accuracy, Dl_max shells, no MPI
 sl2c_config = SL2Cfoam.Config(VerbosityOff, accuracy, Dl_max, 0)
