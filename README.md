@@ -135,34 +135,73 @@ make verify-claims                                # Quick claim verification
 
 ### sl2cfoam-next Setup (gap16)
 
-`gap16_full_vertex.py` computes full EPRL vertex amplitudes with arbitrary Dl truncation via [sl2cfoam-next](https://github.com/qg-cpt-marseille/sl2cfoam-next) (Gozzini 2021, arXiv:2107.13952). This requires Julia and a compiled C library. Setup on Ubuntu 20.04+:
+`gap16_full_vertex.py` computes full EPRL vertex amplitudes with arbitrary Dl truncation via [sl2cfoam-next](https://github.com/qg-cpt-marseille/sl2cfoam-next) (Gozzini 2021, arXiv:2107.13952). This requires Julia and a compiled C library with several external dependencies. Without sl2cfoam-next, the mock pipeline can be tested: `python gap16_full_vertex.py --mock`
+
+**Automated build (recommended):**
+
+```bash
+# 1. Install Julia (if not installed)
+curl -fsSL https://install.julialang.org | sh
+export PATH="$HOME/.juliaup/bin:$PATH"
+
+# 2. Build sl2cfoam-next and all dependencies
+bash scripts/build_sl2cfoam.sh
+
+# Or specify a custom install location and BLAS backend
+bash scripts/build_sl2cfoam.sh --prefix /opt/sl2cfoam-next --blas system
+```
+
+The script checks for system dependencies, clones sl2cfoam-next, downloads and builds wigxjpf and fastwigxj into `ext/`, precomputes Wigner symbol hash tables, and compiles the library. It is idempotent (safe to re-run).
+
+<details>
+<summary>Manual build steps (Ubuntu 20.04+)</summary>
 
 ```bash
 # 1. System dependencies
-sudo apt install -y libgmp-dev libmpfr-dev libmpc-dev build-essential
+sudo apt install -y lzip gcc g++ m4 make libquadmath0 libomp-dev \
+  libgmp3-dev libgsl-dev libgmp-dev libmpfr-dev libmpc-dev
+# MPFR >= 4.2.1 and MPC >= 1.3.1 may need source builds — see scripts/build_sl2cfoam.sh
 
-# 2. Julia (if not installed)
-curl -fsSL https://install.julialang.org | sh
-# Add to PATH: export PATH="$HOME/.juliaup/bin:$PATH"
-
-# 3. Clone and build sl2cfoam-next
+# 2. Clone sl2cfoam-next
 git clone https://github.com/qg-cpt-marseille/sl2cfoam-next
 cd sl2cfoam-next
-cd ext && make -j$(nproc) && cd ..
-make -j$(nproc)
 
-# 4. Julia packages
-julia -e 'using Pkg; Pkg.develop(path="julia/"); Pkg.add("JSON")'
+# 3. Build external dependencies (wigxjpf + fastwigxj)
+mkdir ext && cd ext
+wget http://fy.chalmers.se/subatom/wigxjpf/wigxjpf-1.13.tar.gz
+tar --transform 's/wigxjpf-[0-9.]*/wigxjpf/' -zxf wigxjpf-1.13.tar.gz
+cd wigxjpf && make -j$(nproc) && cd ..
+wget http://fy.chalmers.se/subatom/fastwigxj/fastwigxj-1.4.1.tar.gz
+tar -xf fastwigxj-1.4.1.tar.gz && mv fastwigxj-1.4.1 fastwigxj
+# GCC >= 10 fix: comment out wigner9j_canonicalize_Sr3 in fastwigxj/src/wigner9j_canonicalize.c
+cd fastwigxj && make -j$(nproc) && cd ../..
 
-# 5. Generate config and run
-cd /path/to/BRT
-julia gap16_sl2cfoam_bridge.jl --generate-config
-# Edit sl2cfoam_config.json to set fastwigxj_path to your sl2cfoam-next/data_sl2cfoam
-julia gap16_sl2cfoam_bridge.jl sl2cfoam_config.json
-python gap16_full_vertex.py
+# 4. Precompute Wigner symbol hash tables
+mkdir -p data_sl2cfoam
+ext/fastwigxj/bin/hash_js --max-E-3j=50 /dev/null data_sl2cfoam/table_50.3j
+ext/fastwigxj/bin/hash_js --max-E-6j=40 /dev/null data_sl2cfoam/table_40.6j
+
+# 5. Build sl2cfoam-next (use BLAS=system if MKL unavailable)
+make -j$(nproc)              # with MKL
+# make -j$(nproc) BLAS=system  # without MKL
 ```
 
-Without sl2cfoam-next, the mock pipeline can be tested: `python gap16_full_vertex.py --mock`
+</details>
+
+**Julia setup and running gap16:**
+
+```bash
+# Julia packages
+export LD_LIBRARY_PATH=/path/to/sl2cfoam-next/lib:$LD_LIBRARY_PATH
+julia -e 'using Pkg; Pkg.develop(path="/path/to/sl2cfoam-next/julia/"); Pkg.add("JSON")'
+
+# Generate config and run
+cd /path/to/BRT
+julia gap16_sl2cfoam_bridge.jl --generate-config
+# Edit gap16_config.json: set fastwigxj_path to /path/to/sl2cfoam-next/data_sl2cfoam
+julia gap16_sl2cfoam_bridge.jl gap16_config.json
+python gap16_full_vertex.py
+```
 
 ---
 
