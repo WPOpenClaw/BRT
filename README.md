@@ -23,7 +23,7 @@ If you use BRT in academic work, please cite:
 
 Art, Stu. *Bounded Resonance Theory: A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence*. GitHub, 2026.
 
-<img src="brt.jpg" width="100%" alt="Bounded Resonance Theory">
+<img src="public/brt-banner.jpg" width="100%" alt="Bounded Resonance Theory">
 
 ## Why BRT?
 
@@ -319,9 +319,6 @@ BRT/
 ├── vite.config.ts                      # Vite build configuration
 ├── tsconfig.json                       # TypeScript configuration
 │
-├── bounded_resonance_theory.tex        # Full LaTeX manuscript
-├── bounded_resonance_theory.pdf        # Compiled PDF
-│
 ├── gap*_*.py                           # 15 gap analysis scripts (see table above)
 ├── gap16_sl2cfoam_bridge.jl            # Julia bridge for sl2cfoam-next
 ├── verify_all_claims.py                # Anti-hallucination verification
@@ -381,13 +378,32 @@ BRT/
 │   └── api.ts                          # Express API server (port 3001)
 │
 ├── public/
-│   └── bounded_resonance_theory.pdf    # PDF download for Paper tab
+│   ├── bounded_resonance_theory.pdf    # PDF download for Paper tab
+│   ├── brt-banner.jpg                  # Header image
+│   ├── brt-black-hole-core.jpg         # BH interior diagram
+│   └── bh-interior-diagram.jpg         # BH diagram (alt)
+│
+├── paper/
+│   ├── bounded_resonance_theory.tex    # Main CQG submission
+│   ├── bounded_resonance_theory_FULL.tex  # Full version
+│   ├── brt_supplementary.tex           # Supplementary material
+│   ├── empirical_tests.tex             # Companion: empirical tests
+│   └── Makefile                        # pdflatex build targets
+│
+├── docs/
+│   ├── SOURCE_OF_TRUTH.md             # Canonical equation reference
+│   ├── ROADMAP.md                     # Development roadmap
+│   ├── DATA_SOURCES.md                # Dataset provenance
+│   ├── API_ARCHITECTURE.md            # Server architecture docs
+│   ├── DEPLOYMENT.md                  # Deployment guide
+│   └── ...                            # (+ 7 more docs)
+│
+├── data/external/
+│   ├── Pantheon+SH0ES.dat            # 1701 SNe Ia (Brout+2022)
+│   └── Pantheon+SH0ES_STAT+SYS.cov.gz  # Covariance matrix
 │
 ├── README.md                           # This file
 ├── CONTRIBUTING.md                     # Contribution guidelines
-├── DATA_SOURCES.md                     # Dataset provenance
-├── ROADMAP.md                          # Development roadmap
-├── API_ARCHITECTURE_AND_VALIDATION.md  # Data architecture docs
 ├── CITATION.cff                        # Citation metadata
 └── LICENSE.md                          # MIT License
 ```
@@ -522,6 +538,9 @@ npm run preview
 ### Compile the LaTeX paper
 
 ```bash
+cd paper
+make            # builds all 4 papers
+# or individually:
 pdflatex bounded_resonance_theory.tex
 pdflatex bounded_resonance_theory.tex
 ```

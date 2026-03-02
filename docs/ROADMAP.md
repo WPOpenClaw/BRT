@@ -156,7 +156,7 @@ It is intentionally modular so contributors can pick up any component.
 - [x] CONTRIBUTING.md with guidelines
 - [x] DATA_SOURCES.md with full provenance
 - [x] ROADMAP.md (this file)
-- [x] API_ARCHITECTURE_AND_VALIDATION.md
+- [x] API_ARCHITECTURE.md
 - [x] CITATION.cff
 - [ ] Add architecture overview diagram
 - [ ] Add API reference for calculation engine

@@ -92,8 +92,9 @@ BRT/
 ├── server/
 │   └── api.ts                      # Express API (port 3001)
 ├── public/                         # Static assets (PDF)
-├── bounded_resonance_theory.tex    # LaTeX manuscript
-└── bounded_resonance_theory.pdf    # Compiled paper
+├── paper/                          # LaTeX sources and compiled PDFs
+├── docs/                           # Project documentation
+└── data/external/                  # Observational datasets
 ```
 
 Please place new files in the appropriate directory.

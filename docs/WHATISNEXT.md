@@ -64,7 +64,7 @@ Nice to have, not blocking:
 
 ## What We Need To Do
 
-Things that benefit from more hands, outside expertise, or fresh eyes. If you're reading this and want to help, this is where to start. See [CONTRIBUTING.md](CONTRIBUTING.md) for the how.
+Things that benefit from more hands, outside expertise, or fresh eyes. If you're reading this and want to help, this is where to start. See [CONTRIBUTING.md](../CONTRIBUTING.md) for the how.
 
 ### For Publication Credibility
 
@@ -182,7 +182,7 @@ Every real research document should say what could go wrong:
 | [ROADMAP.md](ROADMAP.md) | Technical milestones and checkboxes |
 | [AUDIT.md](AUDIT.md) | Calculation verification and badge accuracy |
 | [SOURCE_OF_TRUTH.md](SOURCE_OF_TRUTH.md) | Canonical equations and known limitations |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | Dataset provenance and citations |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Local setup instructions |
 

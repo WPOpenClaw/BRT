@@ -22,9 +22,13 @@ coverage/
 *.blg
 
 # Large data files (uncompressed covariance = 32 MB; .gz version is tracked)
-Pantheon+SH0ES_STAT+SYS.cov
-Pantheon+SH0ES_STAT.cov
+data/external/Pantheon+SH0ES_STAT+SYS.cov
+data/external/Pantheon+SH0ES_STAT.cov
 sparc_data.mrt
+
+# Paper PDFs (build from .tex; keep public/ copy for web app)
+paper/*.pdf
+!public/bounded_resonance_theory.pdf
 
 # Pipeline run logs (commit selectively)
 results/run_*/
