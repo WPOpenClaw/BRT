@@ -24,23 +24,44 @@ log() {
 }
 
 # -------------------------------------------------------------------
+# 0. System package confirmation
+# -------------------------------------------------------------------
+DEPS=(
+  software-properties-common
+  git curl wget ca-certificates
+  build-essential pkg-config
+  cmake ninja-build
+  gfortran
+  m4
+  libblas-dev liblapack-dev libopenblas-dev
+  libffi-dev libssl-dev
+  libsqlite3-dev
+  libgmp-dev libmpfr-dev libmpc-dev libomp-dev libgsl-dev
+  libquadmath0
+  systemd-resolved
+)
+
+echo
+echo "The following system packages will be installed (or upgraded):"
+for p in "${DEPS[@]}"; do
+  echo "  - $p"
+done
+echo
+read -r -p "Proceed with installing these packages? [Y/n]: " ANSWER
+ANSWER=${ANSWER:-Y}
+
+if [[ "$ANSWER" =~ ^[Nn]$ ]]; then
+  echo "Aborting at user request."
+  exit 1
+fi
+
+# -------------------------------------------------------------------
 # 1. System packages
 # -------------------------------------------------------------------
 log "Step 1/8: Installing system packages..."
 
 sudo apt update >>"$LOG" 2>&1
-sudo apt install -y \
-  software-properties-common \
-  git curl wget ca-certificates \
-  build-essential pkg-config \
-  cmake ninja-build \
-  gfortran \
-  libblas-dev liblapack-dev libopenblas-dev \
-  libffi-dev libssl-dev \
-  libsqlite3-dev \
-  libgmp-dev libmpfr-dev libmpc-dev libomp-dev libgsl-dev \
-  libquadmath0 \
-  systemd-resolved >>"$LOG" 2>&1
+sudo apt install -y "${DEPS[@]}" >>"$LOG" 2>&1
 
 # -------------------------------------------------------------------
 # 2. DNS via systemd-resolved
@@ -199,7 +220,7 @@ if [[ ! -x "scripts/build_sl2cfoam.sh" ]]; then
   exit 1
 fi
 
-# First build (clones repo + initial compile)
+# First build (clone + initial compile)
 log "Running initial sl2cfoam-next build (clone + first compile)..."
 bash scripts/build_sl2cfoam.sh --prefix "$SL2C_PREFIX" --blas system >>"$LOG" 2>&1
 
@@ -217,7 +238,6 @@ if [[ -f "$MAKEFILE" ]]; then
 
   log "Makefile patched successfully."
 
-  # Second build (now with patched Makefile)
   log "Rebuilding sl2cfoam-next with patched Makefile..."
   bash scripts/build_sl2cfoam.sh --prefix "$SL2C_PREFIX" --blas system >>"$LOG" 2>&1
 else
