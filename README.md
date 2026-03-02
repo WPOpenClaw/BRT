@@ -448,23 +448,61 @@ Charts label observed data, BRT model curves, and derived quantities separately.
 
 ## Getting Started
 
-### 1. Clone the repo
+### Fresh Ubuntu Install (Full Automated Setup)
+
+If you are starting from a **clean Ubuntu system** (20.04+) with nothing pre-installed, use the one-command installer. It handles everything: system packages, DNS, git, Python 3.10, Node.js 20, Julia 1.10, sl2cfoam-next, and all project dependencies.
+
+```bash
+# Download and run the installer (requires sudo)
+curl -fsSL https://raw.githubusercontent.com/WPOpenClaw/BRT/main/installer.sh -o installer.sh
+chmod +x installer.sh
+./installer.sh
+```
+
+The installer will:
+1. Install all system packages (git, curl, build tools, math libraries)
+2. Fix DNS resolution if broken
+3. Clone the BRT repository into `~/BRT`
+4. Install Python 3.10 (via deadsnakes PPA) and create a virtual environment
+5. Install Node.js 20 (via nvm)
+6. Install Julia 1.10.4
+7. Install all Python and JS dependencies
+8. Build sl2cfoam-next (for gap16 quantum gravity calculations)
+9. Configure environment variables and shell integration
+
+**Installer options:**
+
+| Flag | Behaviour |
+|------|-----------|
+| `--fast` | Only build components that are missing (default) |
+| `--full` | Wipe builds and rebuild everything from scratch |
+| `--auto` | Non-interactive mode — skip all confirmation prompts (for CI) |
+
+After installation, open a new terminal (or `source ~/BRT/env.sh`) and verify:
+
+```bash
+cd ~/BRT
+source .venv/bin/activate
+python scripts/run_pipeline.py --tier light   # Run the science pipeline
+npm run dev                                    # Start the web app
+```
+
+Full log is written to `~/BRT_install.log` for troubleshooting.
+
+### Quick Start (existing dev environment)
+
+If you already have Node.js and git installed:
 
 ```bash
 git clone https://github.com/WPOpenClaw/BRT.git
 cd BRT
-```
-
-### 2. Install dependencies and run
-
-```bash
 npm install
 npm run dev
 ```
 
 The app runs at `http://localhost:3000`.
 
-### 3. Run with the API server (optional)
+### Run with the API server (optional)
 
 ```bash
 npm run dev:full
@@ -472,14 +510,14 @@ npm run dev:full
 
 This starts both the Vite dev server (port 3000) and the Express API server (port 3001).
 
-### 4. Build for production
+### Build for production
 
 ```bash
 npm run build
 npm run preview
 ```
 
-### 5. Compile the LaTeX paper
+### Compile the LaTeX paper
 
 ```bash
 pdflatex bounded_resonance_theory.tex
