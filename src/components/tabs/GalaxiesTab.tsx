@@ -13,10 +13,12 @@ import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
 
-import sparcFits from '../../data/python-results/sparc-fits.json';
+import sparcFitsFallback from '../../data/python-results/sparc-fits.json';
+import { usePipelineResult } from '../../hooks/usePipelineResult';
 
 export default function GalaxiesTab() {
   const { params, setParam, loadExample } = useParameters();
+  const { data: sparcFits } = usePipelineResult('sparc-fits', sparcFitsFallback);
   const deltaS = params.galDeltaS;
   const couplingK = params.couplingK;
 

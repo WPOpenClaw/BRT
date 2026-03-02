@@ -13,10 +13,12 @@ import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
 
-import atomicComparison from '../../data/python-results/atomic-comparison.json';
+import atomicComparisonFallback from '../../data/python-results/atomic-comparison.json';
+import { usePipelineResult } from '../../hooks/usePipelineResult';
 
 export default function QuantumNistTab() {
   const { params, setParam, loadExample } = useParameters();
+  const { data: atomicComparison } = usePipelineResult('atomic-comparison', atomicComparisonFallback);
   const deltaS = Math.pow(10, params.quantumDeltaS);
 
   const chartData = useMemo(() => {

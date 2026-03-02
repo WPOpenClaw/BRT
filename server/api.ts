@@ -1,5 +1,6 @@
 import express, { type Request, type Response, type NextFunction } from 'express';
 import Database from 'better-sqlite3';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -321,6 +322,76 @@ app.get('/api/planck/params', async (_req, res) => {
   });
 });
 
+// -------------------------------------------------------------------
+// Pipeline results: serve JSON from src/data/python-results/ live
+// -------------------------------------------------------------------
+const RESULTS_DIR = path.join(__dirname, '..', 'src', 'data', 'python-results');
+const sseClients = new Set<Response>();
+
+// SSE stream — must be defined BEFORE the :name param route
+app.get('/api/results/stream', (req, res) => {
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache',
+    'Connection': 'keep-alive',
+  });
+  res.write(`data: ${JSON.stringify({ type: 'connected' })}\n\n`);
+  sseClients.add(res);
+  req.on('close', () => sseClients.delete(res));
+});
+
+// Serve individual result files
+app.get('/api/results/:name', (req, res) => {
+  const name = req.params.name;
+  if (!/^[a-z0-9-]+$/.test(name)) {
+    return res.status(400).json({ error: 'Invalid result name' });
+  }
+  const filePath = path.join(RESULTS_DIR, `${name}.json`);
+  try {
+    const raw = fs.readFileSync(filePath, 'utf-8');
+    const stat = fs.statSync(filePath);
+    res.json({ source: 'pipeline', updatedAt: stat.mtimeMs, data: JSON.parse(raw) });
+  } catch {
+    res.status(404).json({ error: `Result '${name}' not found` });
+  }
+});
+
+// List available results
+app.get('/api/results', (_req, res) => {
+  try {
+    const files = fs.readdirSync(RESULTS_DIR)
+      .filter(f => f.endsWith('.json'))
+      .map(f => {
+        const stat = fs.statSync(path.join(RESULTS_DIR, f));
+        return { name: f.replace('.json', ''), updatedAt: stat.mtimeMs };
+      });
+    res.json({ results: files });
+  } catch {
+    res.json({ results: [] });
+  }
+});
+
+// Watch python-results/ for changes and push SSE updates
+let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+try {
+  fs.watch(RESULTS_DIR, (_eventType, filename) => {
+    if (!filename?.endsWith('.json')) return;
+    // Debounce: file writes can trigger multiple events
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      const name = filename.replace('.json', '');
+      const msg = JSON.stringify({ type: 'updated', name, timestamp: Date.now() });
+      console.log(`[BRT API] Pipeline result updated: ${name} → notifying ${sseClients.size} client(s)`);
+      for (const client of sseClients) {
+        client.write(`data: ${msg}\n\n`);
+      }
+    }, 300);
+  });
+  console.log(`[BRT API] Watching ${RESULTS_DIR} for live updates`);
+} catch (err: any) {
+  console.error('[BRT API] Could not watch results directory:', err.message);
+}
+
 // --- Catch-all error handler (prevents unhandled route errors from crashing) ---
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error('[BRT API] Route error:', err.message);
@@ -331,6 +402,9 @@ const server = app.listen(PORT, () => {
   console.log(`BRT API proxy server running on http://localhost:${PORT}`);
   console.log('Endpoints:');
   console.log('  GET /api/health');
+  console.log('  GET /api/results              (list pipeline results)');
+  console.log('  GET /api/results/stream        (SSE live updates)');
+  console.log('  GET /api/results/:name         (fetch pipeline result)');
   console.log('  GET /api/sparc/galaxy/:name');
   console.log('  GET /api/nist/levels/:element');
   console.log('  GET /api/hepdata/:inspireId?table=Table1');
