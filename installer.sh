@@ -1,19 +1,35 @@
-# chmod +x installer.sh
-# ./installer.sh          # fast mode (only build if missing)
-# ./installer.sh --fast   # same as above
-# ./installer.sh --full   # wipe builds and rebuild everything
-
 #!/usr/bin/env bash
+# BRT Scientific Environment Installer
+#
+# Usage:
+#   chmod +x installer.sh
+#   ./installer.sh          # fast mode (only build if missing)
+#   ./installer.sh --fast   # same as above
+#   ./installer.sh --full   # wipe builds and rebuild everything
+#   ./installer.sh --auto   # non-interactive (no prompts, for CI)
+
 set -euo pipefail
 
 MODE="fast"
+INTERACTIVE=1
 LOG="$HOME/BRT_install.log"
 
-if [[ "${1:-}" == "--full" ]]; then
-  MODE="full"
-elif [[ "${1:-}" == "--fast" ]]; then
-  MODE="fast"
-fi
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --full) MODE="full"; shift ;;
+    --fast) MODE="fast"; shift ;;
+    --auto) INTERACTIVE=0; shift ;;
+    -h|--help)
+      echo "Usage: ./installer.sh [--fast|--full] [--auto]"
+      echo "  --fast   Only build components that are missing (default)"
+      echo "  --full   Wipe builds and rebuild everything"
+      echo "  --auto   Non-interactive mode (skip all prompts)"
+      exit 0 ;;
+    *) echo "Unknown option: $1"; exit 1 ;;
+  esac
+done
+
+export DEBIAN_FRONTEND=noninteractive
 
 echo "=== BRT Scientific Environment Installer (mode: $MODE) ==="
 echo "Log: $LOG"
@@ -23,122 +39,222 @@ log() {
   echo "[$(date +'%H:%M:%S')] $*" | tee -a "$LOG"
 }
 
+die() {
+  log "FATAL: $*"
+  echo "See full log: $LOG"
+  exit 1
+}
+
 # -------------------------------------------------------------------
-# 0. System package confirmation
+# 0. Confirm package list with user
 # -------------------------------------------------------------------
 DEPS=(
   software-properties-common
-  git curl wget ca-certificates
+  git curl wget ca-certificates gnupg lsb-release
   build-essential pkg-config
   cmake ninja-build
   gfortran
-  m4
+  m4 lzip
   libblas-dev liblapack-dev libopenblas-dev
-  libffi-dev libssl-dev
-  libsqlite3-dev
+  libffi-dev libssl-dev zlib1g-dev
+  libsqlite3-dev libreadline-dev
   libgmp-dev libmpfr-dev libmpc-dev libomp-dev libgsl-dev
   libquadmath0
-  systemd-resolved
 )
 
-echo
-echo "The following system packages will be installed (or upgraded):"
-for p in "${DEPS[@]}"; do
-  echo "  - $p"
-done
-echo
-read -r -p "Proceed with installing these packages? [Y/n]: " ANSWER
-ANSWER=${ANSWER:-Y}
+if [[ "$INTERACTIVE" -eq 1 ]]; then
+  echo
+  echo "The following system packages will be installed (or upgraded):"
+  for p in "${DEPS[@]}"; do
+    echo "  - $p"
+  done
+  echo
+  read -r -p "Proceed with installing these packages? [Y/n]: " ANSWER
+  ANSWER=${ANSWER:-Y}
 
-if [[ "$ANSWER" =~ ^[Nn]$ ]]; then
-  echo "Aborting at user request."
-  exit 1
+  if [[ "$ANSWER" =~ ^[Nn]$ ]]; then
+    echo "Aborting at user request."
+    exit 1
+  fi
 fi
 
 # -------------------------------------------------------------------
 # 1. System packages
 # -------------------------------------------------------------------
-log "Step 1/8: Installing system packages..."
+log "Step 1/9: Installing system packages..."
 
-sudo apt update >>"$LOG" 2>&1
-sudo apt install -y "${DEPS[@]}" >>"$LOG" 2>&1
+sudo apt-get update >>"$LOG" 2>&1 || die "apt-get update failed"
+sudo apt-get install -y "${DEPS[@]}" >>"$LOG" 2>&1 || die "apt-get install failed"
+
+log "  System packages installed."
 
 # -------------------------------------------------------------------
-# 2. DNS via systemd-resolved
+# 2. DNS — ensure resolution works before any downloads
 # -------------------------------------------------------------------
-log "Step 2/8: Configuring DNS using systemd-resolved..."
+log "Step 2/9: Ensuring DNS resolution works..."
 
-sudo systemctl enable systemd-resolved >>"$LOG" 2>&1 || true
-sudo systemctl start systemd-resolved >>"$LOG" 2>&1 || true
+# Test DNS first; only fix if broken
+if ! ping -c 1 -W 3 github.com >>"$LOG" 2>&1; then
+  log "  DNS resolution failed — configuring fallback resolvers..."
 
-sudo bash -c 'cat > /etc/systemd/resolved.conf' <<EOF
+  # Try systemd-resolved if available
+  if command -v systemd-resolve >/dev/null 2>&1 || command -v resolvectl >/dev/null 2>&1; then
+    sudo systemctl enable systemd-resolved >>"$LOG" 2>&1 || true
+    sudo systemctl start systemd-resolved >>"$LOG" 2>&1 || true
+
+    sudo tee /etc/systemd/resolved.conf >/dev/null <<DNSEOF
 [Resolve]
-DNS=1.1.1.1
-FallbackDNS=8.8.8.8
-EOF
+DNS=1.1.1.1 8.8.8.8
+FallbackDNS=8.8.4.4 1.0.0.1
+DNSEOF
 
-sudo systemctl restart systemd-resolved >>"$LOG" 2>&1 || true
-sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf >>"$LOG" 2>&1 || true
+    sudo systemctl restart systemd-resolved >>"$LOG" 2>&1 || true
+    sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf >>"$LOG" 2>&1 || true
+  else
+    # Direct resolv.conf fallback (no systemd-resolved)
+    log "  systemd-resolved not available, writing /etc/resolv.conf directly..."
+    sudo tee /etc/resolv.conf >/dev/null <<DNSEOF
+nameserver 1.1.1.1
+nameserver 8.8.8.8
+DNSEOF
+  fi
 
-ping -c 3 github.com >>"$LOG" 2>&1 || log "Warning: DNS ping failed, continuing."
-
-# -------------------------------------------------------------------
-# 3. Python 3.10 via deadsnakes + venv
-# -------------------------------------------------------------------
-log "Step 3/8: Installing Python 3.10 via deadsnakes..."
-
-if ! command -v python3.10 >/dev/null 2>&1; then
-  sudo add-apt-repository -y ppa:deadsnakes/ppa >>"$LOG" 2>&1
-  sudo apt update >>"$LOG" 2>&1
-  sudo apt install -y python3.10 python3.10-venv python3.10-dev >>"$LOG" 2>&1
+  # Verify fix
+  if ping -c 2 -W 5 github.com >>"$LOG" 2>&1; then
+    log "  DNS resolution restored."
+  else
+    log "  WARNING: DNS still failing. Network downloads may not work."
+  fi
+else
+  log "  DNS resolution OK."
 fi
 
-PYTHON_BIN="/usr/bin/python3.10"
-mkdir -p "$HOME/BRT"
+# -------------------------------------------------------------------
+# 3. Clone / update BRT repo (needs git from step 1)
+# -------------------------------------------------------------------
+log "Step 3/9: Cloning or updating BRT repo into ~/BRT..."
+
+cd "$HOME"
+
+if [[ ! -d "$HOME/BRT/.git" ]]; then
+  log "  BRT repo not found — cloning fresh copy..."
+  # Remove any leftover non-git BRT directory
+  if [[ -d "$HOME/BRT" ]]; then
+    log "  Removing existing non-git ~/BRT directory..."
+    rm -rf "$HOME/BRT"
+  fi
+  git clone https://github.com/WPOpenClaw/BRT.git "$HOME/BRT" >>"$LOG" 2>&1 \
+    || die "git clone failed — check network/DNS"
+else
+  cd "$HOME/BRT"
+
+  if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
+    log "  Local changes detected in BRT repo."
+    if [[ "$INTERACTIVE" -eq 1 ]]; then
+      echo
+      echo "The BRT folder contains local modifications."
+      echo "Choose an option:"
+      echo "  1) Keep current local version (default)"
+      echo "  2) Discard local changes and pull latest from GitHub"
+      echo -n "Enter choice [1/2]: "
+      read -r choice
+      if [[ "$choice" == "2" ]]; then
+        log "  Resetting repo and pulling latest..."
+        git reset --hard HEAD >>"$LOG" 2>&1
+        git pull --rebase >>"$LOG" 2>&1 || log "  Warning: git pull failed, continuing with existing checkout."
+      else
+        log "  Keeping current local version."
+      fi
+    else
+      log "  Non-interactive mode: keeping current local version."
+    fi
+  else
+    log "  No local changes — pulling latest..."
+    git pull --rebase >>"$LOG" 2>&1 || log "  Warning: git pull failed, continuing with existing checkout."
+  fi
+fi
+
+cd "$HOME/BRT"
+
+# -------------------------------------------------------------------
+# 4. Python 3.10 via deadsnakes + venv (inside cloned repo)
+# -------------------------------------------------------------------
+log "Step 4/9: Installing Python 3.10 via deadsnakes..."
+
+if ! command -v python3.10 >/dev/null 2>&1; then
+  sudo add-apt-repository -y ppa:deadsnakes/ppa >>"$LOG" 2>&1 \
+    || die "add-apt-repository failed (is software-properties-common installed?)"
+  sudo apt-get update >>"$LOG" 2>&1
+  sudo apt-get install -y python3.10 python3.10-venv python3.10-dev >>"$LOG" 2>&1 \
+    || die "Python 3.10 installation failed"
+fi
+
+PYTHON_BIN="$(command -v python3.10)"
 VENV_DIR="$HOME/BRT/.venv"
 
-log "Creating Python venv at $VENV_DIR..."
+log "  Creating Python venv at $VENV_DIR..."
 if [[ ! -d "$VENV_DIR" ]]; then
-  "$PYTHON_BIN" -m venv "$VENV_DIR" >>"$LOG" 2>&1
+  "$PYTHON_BIN" -m venv "$VENV_DIR" >>"$LOG" 2>&1 || die "venv creation failed"
 fi
 
 "$VENV_DIR/bin/pip" install --upgrade pip wheel setuptools >>"$LOG" 2>&1
 
-# -------------------------------------------------------------------
-# 4. Node.js via nvm (Node 20)
-# -------------------------------------------------------------------
-log "Step 4/8: Installing Node.js (nvm + Node 20)..."
+log "  Python 3.10 + venv ready."
 
-if [[ ! -d "$HOME/.nvm" ]]; then
-  curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash >>"$LOG" 2>&1
-fi
+# -------------------------------------------------------------------
+# 5. Node.js via nvm (Node 20)
+# -------------------------------------------------------------------
+log "Step 5/9: Installing Node.js (nvm + Node 20)..."
 
 export NVM_DIR="$HOME/.nvm"
+
+if [[ ! -d "$NVM_DIR" ]]; then
+  curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash >>"$LOG" 2>&1 \
+    || die "nvm installation failed"
+fi
+
+# Source nvm into current shell
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 
+if ! command -v nvm >/dev/null 2>&1; then
+  die "nvm not available after install — check $LOG"
+fi
+
 if ! nvm ls 20 >/dev/null 2>&1; then
-  nvm install 20 >>"$LOG" 2>&1
+  nvm install 20 >>"$LOG" 2>&1 || die "Node 20 installation failed"
 fi
 nvm use 20 >>"$LOG" 2>&1
 nvm alias default 20 >>"$LOG" 2>&1
 
+log "  Node $(node --version) + npm $(npm --version) ready."
+
 # -------------------------------------------------------------------
-# 5. Julia 1.10.4 tarball
+# 6. Julia 1.10.4 tarball
 # -------------------------------------------------------------------
-log "Step 5/8: Installing Julia 1.10.4 (tarball)..."
+log "Step 6/9: Installing Julia 1.10.4 (tarball)..."
 
 JULIA_VERSION="1.10.4"
 JULIA_DIR="$HOME/julia"
 
-if [[ ! -d "$JULIA_DIR" ]]; then
-  mkdir -p "$JULIA_DIR"
+if [[ ! -x "$JULIA_DIR/bin/julia" ]]; then
+  log "  Downloading Julia $JULIA_VERSION..."
   cd "$HOME"
-  J_TARBALL="julia-$JULIA_VERSION-linux-x86_64.tar.gz"
+  J_TARBALL="julia-${JULIA_VERSION}-linux-x86_64.tar.gz"
+
   if [[ ! -f "$J_TARBALL" ]]; then
-    curl -L "https://julialang-s3.julialang.org/bin/linux/x64/1.10/$J_TARBALL" -o "$J_TARBALL" >>"$LOG" 2>&1
+    curl -fSL "https://julialang-s3.julialang.org/bin/linux/x64/1.10/$J_TARBALL" \
+      -o "$J_TARBALL" >>"$LOG" 2>&1 \
+      || die "Julia download failed"
   fi
+
+  # Extract to temp name, then move (avoid conflicts if ~/julia exists but is broken)
+  rm -rf "$HOME/julia-${JULIA_VERSION}" "$JULIA_DIR"
   tar -xzf "$J_TARBALL" >>"$LOG" 2>&1
-  mv "julia-$JULIA_VERSION" "$JULIA_DIR"
+  mv "$HOME/julia-${JULIA_VERSION}" "$JULIA_DIR"
+
+  log "  Julia extracted to $JULIA_DIR"
+else
+  log "  Julia already installed at $JULIA_DIR"
 fi
 
 export JULIA_HOME="$JULIA_DIR"
@@ -146,155 +262,182 @@ export PATH="$JULIA_HOME/bin:$PATH"
 export JULIA_NUM_THREADS="$(nproc)"
 export JULIA_CPU_TARGET="native"
 
-# -------------------------------------------------------------------
-# 6. Clone / update BRT repo
-# -------------------------------------------------------------------
-log "Step 6/8: Cloning or updating BRT repo into ~/BRT..."
-
-cd "$HOME"
-
-if [[ ! -d "$HOME/BRT/.git" ]]; then
-  log "BRT repo not found — cloning fresh copy..."
-  rm -rf "$HOME/BRT"
-  git clone https://github.com/WPOpenClaw/BRT.git "$HOME/BRT" >>"$LOG" 2>&1
-else
-  cd "$HOME/BRT"
-
-  if ! git diff --quiet || ! git diff --cached --quiet; then
-    log "Local changes detected in BRT repo."
-    echo
-    echo "The BRT folder contains local modifications."
-    echo "Choose an option:"
-    echo "  1) Keep current local version (default)"
-    echo "  2) Discard local changes and pull latest from GitHub"
-    echo -n "Enter choice [1/2]: "
-    read -r choice
-
-    if [[ "$choice" == "2" ]]; then
-      log "Resetting repo and pulling latest..."
-      git reset --hard HEAD >>"$LOG" 2>&1
-      git pull --rebase >>"$LOG" 2>&1 || log "Warning: git pull failed, continuing with existing checkout."
-    else
-      log "Keeping current local version."
-    fi
-
-  else
-    log "No local changes — pulling latest..."
-    git pull --rebase >>"$LOG" 2>&1 || log "Warning: git pull failed, continuing with existing checkout."
-  fi
-fi
-
-cd "$HOME/BRT"
+julia --version >>"$LOG" 2>&1 || die "Julia not working after install"
+log "  $(julia --version) ready."
 
 # -------------------------------------------------------------------
 # 7. Python & JS dependencies
 # -------------------------------------------------------------------
-log "Step 7/8: Installing Python and JS dependencies..."
+log "Step 7/9: Installing Python and JS dependencies..."
+
+cd "$HOME/BRT"
 
 if [[ -f "requirements.txt" ]]; then
-  "$VENV_DIR/bin/pip" install -r requirements.txt >>"$LOG" 2>&1
+  "$VENV_DIR/bin/pip" install -r requirements.txt >>"$LOG" 2>&1 \
+    || die "pip install -r requirements.txt failed"
+  log "  Python dependencies installed."
 else
-  log "Warning: requirements.txt not found, skipping Python deps."
+  log "  Warning: requirements.txt not found, skipping Python deps."
 fi
 
 if [[ -f "package.json" ]]; then
-  npm install >>"$LOG" 2>&1
+  npm install >>"$LOG" 2>&1 || die "npm install failed"
+  log "  JS dependencies installed."
 else
-  log "Warning: package.json not found, skipping JS deps."
+  log "  Warning: package.json not found, skipping JS deps."
 fi
 
 # -------------------------------------------------------------------
 # 8. Build sl2cfoam-next (two-pass build with Makefile patch)
 # -------------------------------------------------------------------
-log "Step 8/8: Building sl2cfoam-next stack..."
+log "Step 8/9: Building sl2cfoam-next stack..."
 
 SL2C_PREFIX="$HOME/sl2cfoam-next"
 
 if [[ "$MODE" == "full" ]]; then
-  log "Full mode: removing existing sl2cfoam-next at $SL2C_PREFIX..."
+  log "  Full mode: removing existing sl2cfoam-next at $SL2C_PREFIX..."
   rm -rf "$SL2C_PREFIX"
 fi
 
-if [[ ! -x "scripts/build_sl2cfoam.sh" ]]; then
-  log "Error: scripts/build_sl2cfoam.sh not found or not executable."
-  exit 1
+cd "$HOME/BRT"
+
+if [[ ! -f "scripts/build_sl2cfoam.sh" ]]; then
+  die "scripts/build_sl2cfoam.sh not found — is the BRT repo complete?"
 fi
 
 # First build (clone + initial compile)
-log "Running initial sl2cfoam-next build (clone + first compile)..."
-bash scripts/build_sl2cfoam.sh --prefix "$SL2C_PREFIX" --blas system >>"$LOG" 2>&1
+log "  Running initial sl2cfoam-next build (clone + first compile)..."
+bash scripts/build_sl2cfoam.sh --prefix "$SL2C_PREFIX" --blas system >>"$LOG" 2>&1 || {
+  log "  Warning: First sl2cfoam build pass had errors (may be expected, patching next)."
+}
 
-# Patch Makefile
-log "Patching sl2cfoam-next Makefile for missing symbols..."
-
+# Patch Makefile to fix missing linker symbols
 MAKEFILE="$SL2C_PREFIX/Makefile"
 
 if [[ -f "$MAKEFILE" ]]; then
+  log "  Patching sl2cfoam-next Makefile for missing symbols..."
   sed -i 's|^lib/libsl2cfoam.so:.*|lib/libsl2cfoam.so: $(OBJ)|' "$MAKEFILE"
   sed -i 's|$(CC) -shared -o $@.*|$(CC) -shared -o $@ $(OBJ) -lopenblas -lm -lgmp -lmpfr -lmpc -lgsl -lgslcblas|' "$MAKEFILE"
-
   sed -i 's|^bin/lib_test:.*|bin/lib_test: $(OBJ)|' "$MAKEFILE"
   sed -i 's|$(CC) -o $@.*|$(CC) -o $@ $(OBJ) -lopenblas -lm -lgmp -lmpfr -lmpc -lgsl -lgslcblas|' "$MAKEFILE"
+  log "  Makefile patched."
 
-  log "Makefile patched successfully."
-
-  log "Rebuilding sl2cfoam-next with patched Makefile..."
-  bash scripts/build_sl2cfoam.sh --prefix "$SL2C_PREFIX" --blas system >>"$LOG" 2>&1
+  # Force rebuild with patched Makefile
+  rm -f "$SL2C_PREFIX/lib/libsl2cfoam.so"
+  log "  Rebuilding sl2cfoam-next with patched Makefile..."
+  bash scripts/build_sl2cfoam.sh --prefix "$SL2C_PREFIX" --blas system >>"$LOG" 2>&1 \
+    || log "  Warning: sl2cfoam rebuild had errors — check $LOG"
 else
-  log "Warning: Makefile not found — cannot patch."
+  log "  Warning: Makefile not found at $MAKEFILE — cannot patch."
 fi
 
 # -------------------------------------------------------------------
-# Automatic Julia package setup
+# 9. Julia package setup + environment configuration
 # -------------------------------------------------------------------
-log "Running Julia package setup..."
+log "Step 9/9: Julia packages and environment configuration..."
 
-julia -e "using Pkg; Pkg.develop(path=\"$SL2C_PREFIX/julia\"); Pkg.add(\"JSON\")" >>"$LOG" 2>&1
+# Julia packages
+if [[ -x "$JULIA_DIR/bin/julia" && -d "$SL2C_PREFIX/julia" ]]; then
+  export LD_LIBRARY_PATH="$SL2C_PREFIX/lib:${LD_LIBRARY_PATH:-}"
+  julia -e "using Pkg; Pkg.develop(path=\"$SL2C_PREFIX/julia\"); Pkg.add(\"JSON\")" >>"$LOG" 2>&1 \
+    || log "  Warning: Julia package setup had errors — check $LOG"
+  log "  Julia packages configured."
+else
+  log "  Warning: Skipping Julia package setup (Julia or sl2cfoam-next missing)."
+fi
 
-# -------------------------------------------------------------------
-# Environment configuration
-# -------------------------------------------------------------------
-log "Writing environment configuration to ~/BRT/env.sh and updating ~/.bashrc..."
-
+# Write env.sh (sourced on every new shell)
 ENV_FILE="$HOME/BRT/env.sh"
 
-cat > "$ENV_FILE" << 'EOF'
+cat > "$ENV_FILE" << 'ENVEOF'
 # BRT + sl2cfoam-next environment
+# Auto-generated by installer.sh — source this in your shell
 
+# Python venv
+if [[ -f "$HOME/BRT/.venv/bin/activate" ]]; then
+  source "$HOME/BRT/.venv/bin/activate"
+fi
+
+# Julia
 export JULIA_HOME="$HOME/julia"
 export PATH="$JULIA_HOME/bin:$PATH"
 export JULIA_NUM_THREADS="$(nproc)"
 export JULIA_CPU_TARGET="native"
 
+# sl2cfoam-next
 export SL2CFOAM_ROOT="$HOME/sl2cfoam-next"
 export LD_LIBRARY_PATH="$SL2CFOAM_ROOT/lib:${LD_LIBRARY_PATH:-}"
 export LIBRARY_PATH="$SL2CFOAM_ROOT/lib:${LIBRARY_PATH:-}"
 export CPATH="$SL2CFOAM_ROOT/include:${CPATH:-}"
-
 export WIGXJPF_ROOT="$SL2CFOAM_ROOT/ext/wigxjpf"
 export FASTWIGXJ_ROOT="$SL2CFOAM_ROOT/ext/fastwigxj"
-
 export JULIA_LOAD_PATH="$SL2CFOAM_ROOT/julia:${JULIA_LOAD_PATH:-}"
 
+# Project
 export PYTHONPATH="$HOME/BRT:${PYTHONPATH:-}"
 
+# nvm / Node.js
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-EOF
+ENVEOF
 
+# Add to .bashrc if not already there
 if ! grep -q 'source "$HOME/BRT/env.sh"' "$HOME/.bashrc" 2>/dev/null; then
-  echo 'source "$HOME/BRT/env.sh"' >> "$HOME/.bashrc"
+  echo '' >> "$HOME/.bashrc"
+  echo '# BRT environment' >> "$HOME/.bashrc"
+  echo 'if [[ -f "$HOME/BRT/env.sh" ]]; then source "$HOME/BRT/env.sh"; fi' >> "$HOME/.bashrc"
 fi
 
-log "Installer finished successfully."
+log "  Environment written to $ENV_FILE"
+
+# -------------------------------------------------------------------
+# Smoke test
+# -------------------------------------------------------------------
+log "Running smoke tests..."
+
+ERRORS=0
+
+command -v git >/dev/null 2>&1 && log "  [OK] git" || { log "  [FAIL] git"; ERRORS=$((ERRORS+1)); }
+command -v python3.10 >/dev/null 2>&1 && log "  [OK] python3.10" || { log "  [FAIL] python3.10"; ERRORS=$((ERRORS+1)); }
+command -v node >/dev/null 2>&1 && log "  [OK] node $(node --version)" || { log "  [FAIL] node"; ERRORS=$((ERRORS+1)); }
+command -v npm >/dev/null 2>&1 && log "  [OK] npm $(npm --version)" || { log "  [FAIL] npm"; ERRORS=$((ERRORS+1)); }
+command -v julia >/dev/null 2>&1 && log "  [OK] $(julia --version)" || { log "  [FAIL] julia"; ERRORS=$((ERRORS+1)); }
+[[ -d "$HOME/BRT/.git" ]] && log "  [OK] BRT repo" || { log "  [FAIL] BRT repo"; ERRORS=$((ERRORS+1)); }
+[[ -d "$VENV_DIR" ]] && log "  [OK] Python venv" || { log "  [FAIL] Python venv"; ERRORS=$((ERRORS+1)); }
+[[ -f "$HOME/BRT/env.sh" ]] && log "  [OK] env.sh" || { log "  [FAIL] env.sh"; ERRORS=$((ERRORS+1)); }
+
+if [[ -f "$SL2C_PREFIX/lib/libsl2cfoam.so" ]]; then
+  log "  [OK] libsl2cfoam.so"
+else
+  log "  [WARN] libsl2cfoam.so not built (gap16 will need --mock)"
+fi
+
+if [[ "$ERRORS" -gt 0 ]]; then
+  log "Installer completed with $ERRORS errors — review $LOG"
+else
+  log "All smoke tests passed."
+fi
+
 echo
-echo "=== BRT + sl2cfoam-next environment ready ==="
-echo "Mode: $MODE"
-echo "Log file: $LOG"
+echo "==========================================================="
+echo "  BRT Scientific Environment — Installation Complete"
+echo "==========================================================="
 echo
-echo "Open a new shell or run:"
-echo "  source \$HOME/BRT/env.sh"
+echo "  Mode:     $MODE"
+echo "  Log:      $LOG"
+echo "  Errors:   $ERRORS"
 echo
-echo "Then try:"
-echo "  julia -e 'using SL2Cfoam'"
-echo "  python gap16_full_vertex.py"
+echo "  To activate the environment, open a new terminal or run:"
+echo "    source ~/BRT/env.sh"
+echo
+echo "  Quick tests:"
+echo "    python3.10 -c 'import numpy; print(numpy.__version__)'"
+echo "    node --version"
+echo "    julia -e 'println(\"Julia OK\")'"
+echo "    cd ~/BRT && npm run build"
+echo
+echo "  Run the science pipeline:"
+echo "    cd ~/BRT"
+echo "    source .venv/bin/activate"
+echo "    python scripts/run_pipeline.py --tier light"
+echo
