@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { type Request, type Response, type NextFunction } from 'express';
 import Database from 'better-sqlite3';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -6,6 +6,15 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = 3001;
+const FETCH_TIMEOUT_MS = 15_000; // 15s timeout for external API calls
+
+// --- Process-level crash protection ---
+process.on('uncaughtException', (err) => {
+  console.error('[BRT API] Uncaught exception (keeping server alive):', err.message);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('[BRT API] Unhandled rejection (keeping server alive):', reason);
+});
 
 // SQLite cache
 const db = new Database(path.join(__dirname, 'api_cache.db'));
@@ -64,7 +73,7 @@ app.get('/api/sparc/galaxy/:name', async (req, res) => {
     // SPARC provides individual galaxy files in their Rotmod_LTG zip
     // For direct access, we fetch the master table first
     const url = `http://astroweb.cwru.edu/SPARC/SPARC_Lelli2016c.mrt`;
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`SPARC fetch failed: ${response.status}`);
     const text = await response.text();
 
@@ -133,7 +142,7 @@ app.get('/api/nist/levels/:element', async (req, res) => {
       `unc_out=on&` +
       `j_out=on`;
 
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`NIST fetch failed: ${response.status}`);
     const text = await response.text();
 
@@ -181,7 +190,7 @@ app.get('/api/hepdata/:inspireId', async (req, res) => {
 
   try {
     const url = `https://www.hepdata.net/record/ins${inspireId}?format=json&table=${encodeURIComponent(table)}`;
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`HEPData fetch failed: ${response.status}`);
     const data = await response.json();
 
@@ -219,6 +228,7 @@ app.get('/api/jwst/jades', async (_req, res) => {
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
     if (!response.ok) throw new Error(`MAST fetch failed: ${response.status}`);
     const data = await response.json();
@@ -252,7 +262,7 @@ app.get('/api/nicer/pulsars', async (_req, res) => {
       'REQUEST=doQuery&LANG=ADQL&FORMAT=json&' +
       `QUERY=${encodeURIComponent('SELECT name, ra, dec, lii, bii FROM nicermastr LIMIT 50')}`;
 
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`HEASARC fetch failed: ${response.status}`);
     const data = await response.json();
 
@@ -311,7 +321,13 @@ app.get('/api/planck/params', async (_req, res) => {
   });
 });
 
-app.listen(PORT, () => {
+// --- Catch-all error handler (prevents unhandled route errors from crashing) ---
+app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+  console.error('[BRT API] Route error:', err.message);
+  res.status(500).json({ error: 'Internal server error', message: err.message });
+});
+
+const server = app.listen(PORT, () => {
   console.log(`BRT API proxy server running on http://localhost:${PORT}`);
   console.log('Endpoints:');
   console.log('  GET /api/health');
@@ -322,5 +338,23 @@ app.listen(PORT, () => {
   console.log('  GET /api/nicer/pulsars');
   console.log('  GET /api/planck/params');
 });
+
+// Keep connections alive longer to prevent premature drops
+server.keepAliveTimeout = 65_000;   // 65s (above typical LB idle timeout of 60s)
+server.headersTimeout = 66_000;     // must be > keepAliveTimeout
+
+// --- Graceful shutdown ---
+function shutdown(signal: string) {
+  console.log(`[BRT API] ${signal} received, shutting down gracefully...`);
+  server.close(() => {
+    db.close();
+    console.log('[BRT API] Server closed.');
+    process.exit(0);
+  });
+  // Force exit after 5s if connections don't drain
+  setTimeout(() => process.exit(1), 5000);
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
 export default app;
