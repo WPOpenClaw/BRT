@@ -166,6 +166,111 @@ Without sl2cfoam-next, the mock pipeline can be tested: `python gap16_full_verte
 
 ---
 
+## Command Reference
+
+### Quick Start (Frontend Only)
+
+```bash
+npm install && npm run dev          # Dev server at localhost:3000
+```
+
+### Quick Start (Full Stack)
+
+```bash
+make install                        # Install npm + Python deps
+make all                            # Full pipeline: export → lint → test → build
+```
+
+### Python Setup
+
+```bash
+pip install -r requirements.txt     # Core: numpy, scipy, mpmath, emcee, numba
+# Optional: pip install jax[cuda12_pip]   (GPU acceleration for gap5)
+```
+
+### Running Gap Scripts
+
+Individual scripts are self-contained — run any directly:
+
+```bash
+python gap1_integral.py             # Rapidity integral & Padé (~30 sec)
+python gap9_sparc.py                # SPARC rotation curves (~30 sec)
+python gap14_eprl_booster.py        # EPRL booster functions (~5 min)
+python gap15_gft_kernel.py          # GFT kinetic kernel (~8 min)
+python gap16_full_vertex.py --mock  # Full vertex mock pipeline (~1 min)
+```
+
+Or run by tier via the pipeline:
+
+```bash
+python scripts/run_pipeline.py --tier light      # 7 scripts, ~5 min
+python scripts/run_pipeline.py --tier moderate    # 4 scripts, ~30 min
+python scripts/run_pipeline.py --tier heavy       # 2 scripts, ~70 min
+python scripts/run_pipeline.py --tier all         # Everything
+python scripts/run_pipeline.py --gap gap1 gap7    # Specific scripts only
+python scripts/run_pipeline.py --tier all --skip-verify  # Skip data validation
+```
+
+### Verification & Export
+
+```bash
+python verify_all_claims.py                        # Full verification (~15 min)
+python verify_all_claims.py --skip-gap14 --skip-vitest  # Quick check (~2 min)
+python verify_all_claims.py --tier 1               # Analytic checks only (instant)
+python scripts/export_results.py                   # Python results → JSON for frontend
+python constraint_analysis.py                      # Joint constraint analysis
+```
+
+### Make Targets
+
+```bash
+make install          # npm ci + pip install
+make install-js       # npm ci only
+make install-py       # pip install -r requirements.txt only
+make export           # Run export_results.py
+make lint             # TypeScript type check (tsc --noEmit)
+make test             # Run vitest
+make build            # Production build
+make clean            # Remove dist/ and Vite cache
+make verify           # Validate Pantheon+ data files
+make run-light        # Pipeline: light tier
+make run-moderate     # Pipeline: moderate tier
+make run-heavy        # Pipeline: heavy tier
+make run-all          # Pipeline: all tiers
+make run-gap15        # Run gap15 directly
+make run-gap16-mock   # Run gap16 with mock data
+make run-gap16        # Run gap16 with real sl2cfoam-next
+make verify-claims    # Quick claim verification (--skip-gap14 --skip-vitest)
+make verify-claims-full  # Full claim verification
+make context-cache    # Regenerate all CLAUDE.md files
+make context-check    # Check CLAUDE.md freshness
+make all              # Full pipeline: install → export → lint → test → build
+```
+
+### npm Scripts
+
+```bash
+npm run dev           # Vite dev server (port 3000)
+npm run build         # Production build
+npm run preview       # Preview production build
+npm run clean         # Remove dist/
+npm run lint          # TypeScript type check
+npm run test          # Vitest (single run)
+npm run test:watch    # Vitest (watch mode)
+npm run server        # Express API server (port 3001)
+npm run dev:full      # Dev server + API server together
+```
+
+### Context Cache (for Claude Code)
+
+```bash
+python scripts/generate_context_cache.py           # Regenerate all CLAUDE.md
+python scripts/generate_context_cache.py --check   # Check freshness
+make context-cache                                 # Same via Make
+```
+
+---
+
 ## Repository Structure
 
 ```
