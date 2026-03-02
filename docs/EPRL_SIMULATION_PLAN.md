@@ -53,7 +53,7 @@ Immediate priorities (next 1–2 weeks)
 
 Reproducibility — make sure the key numerical results (e.g., the booster scans, the j‑dependence table, the j=1/2 suppression) can be reproduced from a clean clone.
 
-Verification — run the high‑precision numerics and validation checks described in EPRL-SIMULATION.md and the gap14_eprl_booster.py script to confirm the numbers and error bars. 
+Verification — run the high‑precision numerics and validation checks described in EPRL_SIMULATION.md and the gap14_eprl_booster.py script to confirm the numbers and error bars. 
 
 CI and tests — add automated tests and a CI job that runs the critical numeric checks (fast, lower‑precision smoke tests on PRs; full high‑precision runs on scheduled jobs or tagged releases). 
 
@@ -76,7 +76,7 @@ Add a GitHub Actions workflow: fast-checks.yml for PRs (unit tests + lint), nigh
 
 Document the numerical recipe
 
-In EPRL-SIMULATION.md or a new RUNNING_NUMERICS.md, list exact environment, commands, tolerances, and how to reproduce the 128‑bit runs and the validation checks referenced in the simulation notes. 
+In EPRL_SIMULATION.md or a new RUNNING_NUMERICS.md, list exact environment, commands, tolerances, and how to reproduce the 128‑bit runs and the validation checks referenced in the simulation notes. 
 
 Sensitivity and robustness
 
@@ -125,7 +125,7 @@ Pull the repo and run python3 -m venv venv && source venv/bin/activate && pip in
 
 Run the booster script with a low‑precision flag (if available) or a small spin set to confirm the pipeline runs end‑to‑end. Save the stdout and a small plot.
 
-Open EPRL-SIMULATION.md and add a short “How I ran this” section with the exact command you used and the output file path. Commit that change.
+Open EPRL_SIMULATION.md and add a short “How I ran this” section with the exact command you used and the output file path. Commit that change.
 
 Deliverables and success criteria
 Reproducibility — anyone can reproduce the key table/figure with the notebook and environment file.
@@ -137,7 +137,7 @@ Immediate priorities (next 1–2 weeks)
 
 Reproducibility — make sure the key numerical results (e.g., the booster scans, the j‑dependence table, the j=1/2 suppression) can be reproduced from a clean clone.
 
-Verification — run the high‑precision numerics and validation checks described in EPRL-SIMULATION.md and the gap14_eprl_booster.py script to confirm the numbers and error bars. 
+Verification — run the high‑precision numerics and validation checks described in EPRL_SIMULATION.md and the gap14_eprl_booster.py script to confirm the numbers and error bars. 
 
 CI and tests — add automated tests and a CI job that runs the critical numeric checks (fast, lower‑precision smoke tests on PRs; full high‑precision runs on scheduled jobs or tagged releases). 
 
@@ -160,7 +160,7 @@ Add a GitHub Actions workflow: fast-checks.yml for PRs (unit tests + lint), nigh
 
 Document the numerical recipe
 
-In EPRL-SIMULATION.md or a new RUNNING_NUMERICS.md, list exact environment, commands, tolerances, and how to reproduce the 128‑bit runs and the validation checks referenced in the simulation notes. 
+In EPRL_SIMULATION.md or a new RUNNING_NUMERICS.md, list exact environment, commands, tolerances, and how to reproduce the 128‑bit runs and the validation checks referenced in the simulation notes. 
 
 Sensitivity and robustness
 
@@ -209,7 +209,7 @@ Pull the repo and run python3 -m venv venv && source venv/bin/activate && pip in
 
 Run the booster script with a low‑precision flag (if available) or a small spin set to confirm the pipeline runs end‑to‑end. Save the stdout and a small plot.
 
-Open EPRL-SIMULATION.md and add a short “How I ran this” section with the exact command you used and the output file path. Commit that change.
+Open EPRL_SIMULATION.md and add a short “How I ran this” section with the exact command you used and the output file path. Commit that change.
 
 Deliverables and success criteria
 Reproducibility — anyone can reproduce the key table/figure with the notebook and environment file.
@@ -246,7 +246,7 @@ Clear, testable claim — the suppression of
 𝑗
  behaviour are concrete, falsifiable outputs.
 
-Existing code + documentation — you already have scripts and a detailed EPRL-SIMULATION.md, which reduces onboarding friction for reproducibility. 
+Existing code + documentation — you already have scripts and a detailed EPRL_SIMULATION.md, which reduces onboarding friction for reproducibility. 
 
 Good scope for sensitivity analysis — the problem naturally decomposes into parameter sweeps (Immirzi 
 𝛾
@@ -384,7 +384,7 @@ Practical numerical guide and worked examples for EPRL amplitudes.
 
 sl2cfoam and numerical Lorentzian recoupling literature for cross‑validation and implementation patterns. 
 
-Your repository and the EPRL-SIMULATION.md notes (use these as the canonical provenance for your experiments). 
+Your repository and the EPRL_SIMULATION.md notes (use these as the canonical provenance for your experiments). 
 
 Robustness — sensitivity study shows j₀ and suppression claims are stable within stated tolerances.
 

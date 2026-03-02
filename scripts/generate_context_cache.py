@@ -191,8 +191,8 @@ def generate_root_claude_md():
         "",
         "## Canonical Reference",
         "",
-        "SOURCE_OF_TRUTH.md is the **single authoritative reference** for all equations, parameters, and naming.",
-        "If any file contradicts it, SOURCE_OF_TRUTH.md is correct.",
+        "docs/SOURCE_OF_TRUTH.md is the **single authoritative reference** for all equations, parameters, and naming.",
+        "If any file contradicts it, docs/SOURCE_OF_TRUTH.md is correct.",
         "",
         "## Key Constraints",
         "",
@@ -200,7 +200,7 @@ def generate_root_claude_md():
         '- "Phenomenological" = free parameters not from LQG',
         '- "Illustrative" = no BRT formula exists, qualitative only',
         '- NEVER say "LQG-derived" for cosmological DeltaS amplitude',
-        "- 128-bit precision required for bounce regime verification (SOURCE_OF_TRUTH.md section 8)",
+        "- 128-bit precision required for bounce regime verification (docs/SOURCE_OF_TRUTH.md section 8)",
         "",
         "## Common Commands",
         "",
@@ -240,10 +240,10 @@ def generate_scripts_claude_md():
         "",
         "    gap scripts -> results/ -> export_results.py -> src/data/python-results/*.json -> frontend",
         "",
-        "## Data Files (repo root)",
+        "## Data Files (`data/external/`)",
         "",
-        "- `Pantheon+SH0ES.dat` — 1701 SNe Ia distance measurements (Brout+2022)",
-        "- `Pantheon+SH0ES_STAT+SYS.cov.gz` — 1701x1701 covariance matrix (gzip, ~10MB)",
+        "- `data/external/Pantheon+SH0ES.dat` — 1701 SNe Ia distance measurements (Brout+2022)",
+        "- `data/external/Pantheon+SH0ES_STAT+SYS.cov.gz` — 1701x1701 covariance matrix (gzip, ~10MB)",
         "",
     ]
     return "\n".join(lines)
@@ -360,7 +360,7 @@ SOURCE_FILES = [
     "scripts/run_pipeline.py",
     "scripts/export_results.py",
     "scripts/verify_data.py",
-    "SOURCE_OF_TRUTH.md",
+    "docs/SOURCE_OF_TRUTH.md",
 ] + [row[0] for row in GAP_SCRIPTS]
 
 

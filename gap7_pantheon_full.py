@@ -129,7 +129,7 @@ if HAS_JAX:
 def load_pantheon_data():
     """Load Pantheon+SH0ES.dat, select non-calibrator SNe with z > 0.01."""
     print("  Loading Pantheon+SH0ES.dat...")
-    data = np.genfromtxt("Pantheon+SH0ES.dat", names=True, dtype=None,
+    data = np.genfromtxt("data/external/Pantheon+SH0ES.dat", names=True, dtype=None,
                          encoding='utf-8', deletechars='')
     # Select non-calibrator SNe with z > 0.01
     mask = (data['IS_CALIBRATOR'] == 0) & (data['zHD'] > 0.01)
@@ -145,7 +145,7 @@ def load_covariance(indices, n_total=1701):
 
     Automatically decompresses from .gz if the uncompressed file is missing.
     """
-    cov_file = "Pantheon+SH0ES_STAT+SYS.cov"
+    cov_file = "data/external/Pantheon+SH0ES_STAT+SYS.cov"
     cov_gz = cov_file + ".gz"
 
     # Auto-decompress if needed

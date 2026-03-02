@@ -12,6 +12,10 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `src/utils/` | Calculation engine (mirrors Python) | `src/utils/CLAUDE.md` |
 | `src/contexts/` | Parameter definitions & state | `src/contexts/CLAUDE.md` |
 | `scripts/` | Pipeline, export, verification | `scripts/CLAUDE.md` |
+| `docs/` | All project documentation (SOURCE_OF_TRUTH, ROADMAP, etc.) | — |
+| `paper/` | LaTeX sources + compiled PDFs | — |
+| `data/external/` | Pantheon+SH0ES observational data | — |
+| `server/` | Express API server (proxy + pipeline results) | — |
 | Root `*.py` | 15 gap analysis scripts (see below) | This file |
 
 ## Root Python Scripts
@@ -42,8 +46,8 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 
 ## Canonical Reference
 
-SOURCE_OF_TRUTH.md is the **single authoritative reference** for all equations, parameters, and naming.
-If any file contradicts it, SOURCE_OF_TRUTH.md is correct.
+`docs/SOURCE_OF_TRUTH.md` is the **single authoritative reference** for all equations, parameters, and naming.
+If any file contradicts it, `docs/SOURCE_OF_TRUTH.md` is correct.
 
 ## Key Constraints
 
@@ -51,7 +55,7 @@ If any file contradicts it, SOURCE_OF_TRUTH.md is correct.
 - "Phenomenological" = free parameters not from LQG
 - "Illustrative" = no BRT formula exists, qualitative only
 - NEVER say "LQG-derived" for cosmological DeltaS amplitude
-- 128-bit precision required for bounce regime verification (SOURCE_OF_TRUTH.md section 8)
+- 128-bit precision required for bounce regime verification (`docs/SOURCE_OF_TRUTH.md` section 8)
 
 ## Common Commands
 
