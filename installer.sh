@@ -177,29 +177,53 @@ fi
 cd "$HOME/BRT"
 
 # -------------------------------------------------------------------
-# 4. Python 3.10 via deadsnakes + venv (inside cloned repo)
+# 4. Python 3.10+ via system or deadsnakes + venv (inside cloned repo)
 # -------------------------------------------------------------------
-log "Step 4/9: Installing Python 3.10 via deadsnakes..."
+log "Step 4/9: Setting up Python (3.10+ required)..."
 
-if ! command -v python3.10 >/dev/null 2>&1; then
-  sudo add-apt-repository -y ppa:deadsnakes/ppa >>"$LOG" 2>&1 \
-    || die "add-apt-repository failed (is software-properties-common installed?)"
-  sudo apt-get update >>"$LOG" 2>&1
-  sudo apt-get install -y python3.10 python3.10-venv python3.10-dev >>"$LOG" 2>&1 \
-    || die "Python 3.10 installation failed"
+# Find a suitable Python: prefer system python3 if >= 3.10, else try deadsnakes
+PYTHON_BIN=""
+MIN_MINOR=10
+
+# Check system python3 first
+if command -v python3 >/dev/null 2>&1; then
+  SYS_MINOR=$(python3 -c 'import sys; print(sys.version_info.minor)' 2>/dev/null || echo 0)
+  if [[ "$SYS_MINOR" -ge "$MIN_MINOR" ]]; then
+    PYTHON_BIN="$(command -v python3)"
+    log "  System Python 3.$SYS_MINOR found — no PPA needed."
+  fi
 fi
 
-PYTHON_BIN="$(command -v python3.10)"
+# If system python3 is too old, try deadsnakes (only works on Ubuntu <= 24.x)
+if [[ -z "$PYTHON_BIN" ]]; then
+  CODENAME=$(lsb_release -cs 2>/dev/null || echo "unknown")
+  log "  System Python < 3.$MIN_MINOR — trying deadsnakes PPA for $CODENAME..."
+
+  if sudo add-apt-repository -y ppa:deadsnakes/ppa >>"$LOG" 2>&1; then
+    sudo apt-get update >>"$LOG" 2>&1
+    sudo apt-get install -y python3.10 python3.10-venv python3.10-dev >>"$LOG" 2>&1 \
+      || die "Python 3.10 installation failed"
+    PYTHON_BIN="$(command -v python3.10)"
+  else
+    die "System Python is too old and deadsnakes PPA not available for $CODENAME. Install Python >= 3.10 manually."
+  fi
+fi
+
+# Ensure python3-venv is installed for the system Python
+if [[ "$PYTHON_BIN" != *"python3.10"* ]]; then
+  sudo apt-get install -y python3-venv python3-dev >>"$LOG" 2>&1 || true
+fi
+
 VENV_DIR="$HOME/BRT/.venv"
 
-log "  Creating Python venv at $VENV_DIR..."
+log "  Creating Python venv at $VENV_DIR (using $PYTHON_BIN)..."
 if [[ ! -d "$VENV_DIR" ]]; then
   "$PYTHON_BIN" -m venv "$VENV_DIR" >>"$LOG" 2>&1 || die "venv creation failed"
 fi
 
 "$VENV_DIR/bin/pip" install --upgrade pip wheel setuptools >>"$LOG" 2>&1
 
-log "  Python 3.10 + venv ready."
+log "  Python ($($PYTHON_BIN --version 2>&1)) + venv ready."
 
 # -------------------------------------------------------------------
 # 5. Node.js via nvm (Node 20)
@@ -431,7 +455,7 @@ log "Running smoke tests..."
 ERRORS=0
 
 command -v git >/dev/null 2>&1 && log "  [OK] git" || { log "  [FAIL] git"; ERRORS=$((ERRORS+1)); }
-command -v python3.10 >/dev/null 2>&1 && log "  [OK] python3.10" || { log "  [FAIL] python3.10"; ERRORS=$((ERRORS+1)); }
+command -v python3 >/dev/null 2>&1 && log "  [OK] python3 ($(python3 --version 2>&1))" || { log "  [FAIL] python3"; ERRORS=$((ERRORS+1)); }
 command -v node >/dev/null 2>&1 && log "  [OK] node $(node --version)" || { log "  [FAIL] node"; ERRORS=$((ERRORS+1)); }
 command -v npm >/dev/null 2>&1 && log "  [OK] npm $(npm --version)" || { log "  [FAIL] npm"; ERRORS=$((ERRORS+1)); }
 command -v julia >/dev/null 2>&1 && log "  [OK] $(julia --version)" || { log "  [FAIL] julia"; ERRORS=$((ERRORS+1)); }
