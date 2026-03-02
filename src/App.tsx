@@ -24,6 +24,7 @@ import {
   Target,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 const HomeTab = lazy(() => import('./components/tabs/HomeTab'));
 const CosmologyTab = lazy(() => import('./components/tabs/CosmologyTab'));
@@ -194,29 +195,31 @@ export default function App() {
 
           <main className="flex-1 overflow-y-auto">
             <div className="max-w-[1400px] mx-auto px-6 py-8">
-              <Suspense fallback={<div className="text-center py-20 text-slate-400">Loading...</div>}>
-                <TabsContent value="home"><HomeTab /></TabsContent>
-                <TabsContent value="cosmology"><CosmologyTab /></TabsContent>
-                <TabsContent value="galaxies"><GalaxiesTab /></TabsContent>
-                <TabsContent value="clusters"><ClustersTab /></TabsContent>
-                <TabsContent value="compact"><CompactObjectsTab /></TabsContent>
-                <TabsContent value="quantum"><QuantumNistTab /></TabsContent>
-                <TabsContent value="biology"><BiologyTab /></TabsContent>
-                <TabsContent value="collapse"><CollapseTab /></TabsContent>
-                <TabsContent value="blackhole"><BlackHoleVisualizerTab /></TabsContent>
-                <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
-                <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
-                <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
-                <TabsContent value="constraints"><ConstraintsTab /></TabsContent>
-                <TabsContent value="derivations"><DerivationsTab /></TabsContent>
-                <TabsContent value="stats"><StatsExportsTab /></TabsContent>
-                <TabsContent value="jwst"><JWSTTab /></TabsContent>
-                <TabsContent value="qgp"><QGPTab /></TabsContent>
-                <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
-                <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
-                <TabsContent value="paper"><PaperTab /></TabsContent>
-                <TabsContent value="references"><ReferencesTab /></TabsContent>
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={<div className="text-center py-20 text-slate-400">Loading...</div>}>
+                  <TabsContent value="home"><HomeTab /></TabsContent>
+                  <TabsContent value="cosmology"><CosmologyTab /></TabsContent>
+                  <TabsContent value="galaxies"><GalaxiesTab /></TabsContent>
+                  <TabsContent value="clusters"><ClustersTab /></TabsContent>
+                  <TabsContent value="compact"><CompactObjectsTab /></TabsContent>
+                  <TabsContent value="quantum"><QuantumNistTab /></TabsContent>
+                  <TabsContent value="biology"><BiologyTab /></TabsContent>
+                  <TabsContent value="collapse"><CollapseTab /></TabsContent>
+                  <TabsContent value="blackhole"><BlackHoleVisualizerTab /></TabsContent>
+                  <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
+                  <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
+                  <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
+                  <TabsContent value="constraints"><ConstraintsTab /></TabsContent>
+                  <TabsContent value="derivations"><DerivationsTab /></TabsContent>
+                  <TabsContent value="stats"><StatsExportsTab /></TabsContent>
+                  <TabsContent value="jwst"><JWSTTab /></TabsContent>
+                  <TabsContent value="qgp"><QGPTab /></TabsContent>
+                  <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
+                  <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
+                  <TabsContent value="paper"><PaperTab /></TabsContent>
+                  <TabsContent value="references"><ReferencesTab /></TabsContent>
+                </Suspense>
+              </ErrorBoundary>
             </div>
           </main>
         </Tabs>

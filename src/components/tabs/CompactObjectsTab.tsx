@@ -14,10 +14,12 @@ import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
 
-import tovData from '../../data/python-results/tov-curves.json';
+import tovDataFallback from '../../data/python-results/tov-curves.json';
+import { usePipelineResult } from '../../hooks/usePipelineResult';
 
 export default function CompactObjectsTab() {
   const { params, setParam, loadExample } = useParameters();
+  const { data: tovData } = usePipelineResult('tov-curves', tovDataFallback);
   const deltaSCore = params.deltaSCore;
   const pressureFactor = params.pressureFactor;
 

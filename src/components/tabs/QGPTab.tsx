@@ -14,10 +14,12 @@ import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
 import { ReferenceLine } from 'recharts';
 
-import latticeData from '../../data/python-results/lattice-qcd.json';
+import latticeDataFallback from '../../data/python-results/lattice-qcd.json';
+import { usePipelineResult } from '../../hooks/usePipelineResult';
 
 export default function QGPTab() {
   const { params, setParam, loadExample } = useParameters();
+  const { data: latticeData } = usePipelineResult('lattice-qcd', latticeDataFallback);
   const driftScale = params.driftScale;
   const viscosityFactor = params.viscosityFactor;
 

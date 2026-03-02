@@ -11,8 +11,9 @@ import { DataSourceBadge } from '../ui/data-source-badge';
 import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 
-import constraintData from '../../data/python-results/constraint-contours.json';
-import mcmcData from '../../data/python-results/mcmc-summary.json';
+import constraintDataFallback from '../../data/python-results/constraint-contours.json';
+import mcmcDataFallback from '../../data/python-results/mcmc-summary.json';
+import { usePipelineResult } from '../../hooks/usePipelineResult';
 
 // Color scale for delta-chi2 values
 function chi2Color(val: number): string {
@@ -26,6 +27,8 @@ export default function ConstraintsTab() {
   const { params } = useParameters();
   const currentAlpha = params.alpha;
   const currentBeta = params.beta;
+  const { data: constraintData } = usePipelineResult('constraint-contours', constraintDataFallback);
+  const { data: mcmcData } = usePipelineResult('mcmc-summary', mcmcDataFallback);
 
   // Build scatter data for contour heatmap (subsample for performance)
   const contourData = useMemo(() => {

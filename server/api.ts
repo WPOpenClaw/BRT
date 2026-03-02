@@ -1,11 +1,21 @@
-import express from 'express';
+import express, { type Request, type Response, type NextFunction } from 'express';
 import Database from 'better-sqlite3';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-const PORT = 3001;
+const PORT = parseInt(process.env.API_PORT || '3001', 10);
+const FETCH_TIMEOUT_MS = 15_000; // 15s timeout for external API calls
+
+// --- Process-level crash protection ---
+process.on('uncaughtException', (err) => {
+  console.error('[BRT API] Uncaught exception (keeping server alive):', err.message);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('[BRT API] Unhandled rejection (keeping server alive):', reason);
+});
 
 // SQLite cache
 const db = new Database(path.join(__dirname, 'api_cache.db'));
@@ -27,6 +37,16 @@ function getCached(endpoint: string): string | null {
     return null;
   }
   return row.data;
+}
+
+/** Parse cached JSON safely; returns null and purges entry on corruption */
+function parseCached(endpoint: string, raw: string): any | null {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    db.prepare('DELETE FROM api_cache WHERE endpoint = ?').run(endpoint);
+    return null;
+  }
 }
 
 function setCache(endpoint: string, data: string): void {
@@ -58,13 +78,13 @@ app.get('/api/sparc/galaxy/:name', async (req, res) => {
   const galaxyName = req.params.name;
   const cacheKey = `sparc_galaxy_${galaxyName}`;
   const cached = getCached(cacheKey);
-  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+  if (cached) { const parsed = parseCached(cacheKey, cached); if (parsed) return res.json({ source: 'cache', data: parsed }); }
 
   try {
     // SPARC provides individual galaxy files in their Rotmod_LTG zip
     // For direct access, we fetch the master table first
     const url = `http://astroweb.cwru.edu/SPARC/SPARC_Lelli2016c.mrt`;
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`SPARC fetch failed: ${response.status}`);
     const text = await response.text();
 
@@ -115,7 +135,7 @@ app.get('/api/nist/levels/:element', async (req, res) => {
   const element = req.params.element;
   const cacheKey = `nist_levels_${element}`;
   const cached = getCached(cacheKey);
-  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+  if (cached) { const parsed = parseCached(cacheKey, cached); if (parsed) return res.json({ source: 'cache', data: parsed }); }
 
   try {
     // NIST ASD CGI endpoint for energy levels
@@ -133,7 +153,7 @@ app.get('/api/nist/levels/:element', async (req, res) => {
       `unc_out=on&` +
       `j_out=on`;
 
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`NIST fetch failed: ${response.status}`);
     const text = await response.text();
 
@@ -177,11 +197,11 @@ app.get('/api/hepdata/:inspireId', async (req, res) => {
   const table = (req.query.table as string) || 'Table1';
   const cacheKey = `hepdata_${inspireId}_${table}`;
   const cached = getCached(cacheKey);
-  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+  if (cached) { const parsed = parseCached(cacheKey, cached); if (parsed) return res.json({ source: 'cache', data: parsed }); }
 
   try {
     const url = `https://www.hepdata.net/record/ins${inspireId}?format=json&table=${encodeURIComponent(table)}`;
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`HEPData fetch failed: ${response.status}`);
     const data = await response.json();
 
@@ -205,7 +225,7 @@ app.get('/api/hepdata/:inspireId', async (req, res) => {
 app.get('/api/jwst/jades', async (_req, res) => {
   const cacheKey = 'jwst_jades_catalog';
   const cached = getCached(cacheKey);
-  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+  if (cached) { const parsed = parseCached(cacheKey, cached); if (parsed) return res.json({ source: 'cache', data: parsed }); }
 
   try {
     // MAST API for JADES catalog query
@@ -219,6 +239,7 @@ app.get('/api/jwst/jades', async (_req, res) => {
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
     if (!response.ok) throw new Error(`MAST fetch failed: ${response.status}`);
     const data = await response.json();
@@ -243,7 +264,7 @@ app.get('/api/jwst/jades', async (_req, res) => {
 app.get('/api/nicer/pulsars', async (_req, res) => {
   const cacheKey = 'nicer_pulsars';
   const cached = getCached(cacheKey);
-  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+  if (cached) { const parsed = parseCached(cacheKey, cached); if (parsed) return res.json({ source: 'cache', data: parsed }); }
 
   try {
     // HEASARC Xamin TAP query for NICER sources
@@ -252,7 +273,7 @@ app.get('/api/nicer/pulsars', async (_req, res) => {
       'REQUEST=doQuery&LANG=ADQL&FORMAT=json&' +
       `QUERY=${encodeURIComponent('SELECT name, ra, dec, lii, bii FROM nicermastr LIMIT 50')}`;
 
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`HEASARC fetch failed: ${response.status}`);
     const data = await response.json();
 
@@ -275,7 +296,7 @@ app.get('/api/nicer/pulsars', async (_req, res) => {
 app.get('/api/planck/params', async (_req, res) => {
   const cacheKey = 'planck_params';
   const cached = getCached(cacheKey);
-  if (cached) return res.json({ source: 'cache', data: JSON.parse(cached) });
+  if (cached) { const parsed = parseCached(cacheKey, cached); if (parsed) return res.json({ source: 'cache', data: parsed }); }
 
   // Planck 2018 best-fit parameters (TT,TE,EE+lowE+lensing)
   // These are the published values from Table 2 of Planck 2018 results VI
@@ -311,10 +332,94 @@ app.get('/api/planck/params', async (_req, res) => {
   });
 });
 
-app.listen(PORT, () => {
+// -------------------------------------------------------------------
+// Pipeline results: serve JSON from src/data/python-results/ live
+// -------------------------------------------------------------------
+const RESULTS_DIR = path.join(__dirname, '..', 'src', 'data', 'python-results');
+const sseClients = new Set<Response>();
+
+// SSE stream — must be defined BEFORE the :name param route
+app.get('/api/results/stream', (req, res) => {
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache',
+    'Connection': 'keep-alive',
+  });
+  res.write(`data: ${JSON.stringify({ type: 'connected' })}\n\n`);
+  sseClients.add(res);
+  req.on('close', () => sseClients.delete(res));
+});
+
+// Serve individual result files
+app.get('/api/results/:name', (req, res) => {
+  const name = req.params.name;
+  if (!/^[a-z0-9-]+$/.test(name)) {
+    return res.status(400).json({ error: 'Invalid result name' });
+  }
+  const filePath = path.join(RESULTS_DIR, `${name}.json`);
+  try {
+    const raw = fs.readFileSync(filePath, 'utf-8');
+    const stat = fs.statSync(filePath);
+    res.json({ source: 'pipeline', updatedAt: stat.mtimeMs, data: JSON.parse(raw) });
+  } catch {
+    res.status(404).json({ error: `Result '${name}' not found` });
+  }
+});
+
+// List available results
+app.get('/api/results', (_req, res) => {
+  try {
+    const files = fs.readdirSync(RESULTS_DIR)
+      .filter(f => f.endsWith('.json'))
+      .map(f => {
+        const stat = fs.statSync(path.join(RESULTS_DIR, f));
+        return { name: f.replace('.json', ''), updatedAt: stat.mtimeMs };
+      });
+    res.json({ results: files });
+  } catch {
+    res.json({ results: [] });
+  }
+});
+
+// Watch python-results/ for changes and push SSE updates
+let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+if (fs.existsSync(RESULTS_DIR)) {
+  try {
+    fs.watch(RESULTS_DIR, (_eventType, filename) => {
+      if (!filename?.endsWith('.json')) return;
+      // Debounce: file writes can trigger multiple events
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        const name = filename.replace('.json', '');
+        const msg = JSON.stringify({ type: 'updated', name, timestamp: Date.now() });
+        console.log(`[BRT API] Pipeline result updated: ${name} → notifying ${sseClients.size} client(s)`);
+        for (const client of sseClients) {
+          try { client.write(`data: ${msg}\n\n`); } catch { sseClients.delete(client); }
+        }
+      }, 300);
+    });
+    console.log(`[BRT API] Watching ${RESULTS_DIR} for live updates`);
+  } catch (err: any) {
+    console.error('[BRT API] Could not watch results directory:', err.message);
+  }
+} else {
+  console.warn(`[BRT API] Results directory not found: ${RESULTS_DIR}`);
+  console.warn('[BRT API] Pipeline live-reload will be unavailable. Run: python scripts/export_results.py');
+}
+
+// --- Catch-all error handler (prevents unhandled route errors from crashing) ---
+app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+  console.error('[BRT API] Route error:', err.message);
+  res.status(500).json({ error: 'Internal server error', message: err.message });
+});
+
+const server = app.listen(PORT, () => {
   console.log(`BRT API proxy server running on http://localhost:${PORT}`);
   console.log('Endpoints:');
   console.log('  GET /api/health');
+  console.log('  GET /api/results              (list pipeline results)');
+  console.log('  GET /api/results/stream        (SSE live updates)');
+  console.log('  GET /api/results/:name         (fetch pipeline result)');
   console.log('  GET /api/sparc/galaxy/:name');
   console.log('  GET /api/nist/levels/:element');
   console.log('  GET /api/hepdata/:inspireId?table=Table1');
@@ -322,5 +427,32 @@ app.listen(PORT, () => {
   console.log('  GET /api/nicer/pulsars');
   console.log('  GET /api/planck/params');
 });
+
+server.on('error', (err: NodeJS.ErrnoException) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`[BRT API] Port ${PORT} is already in use.`);
+    console.error('[BRT API] Either stop the other process or set API_PORT=<number> to use a different port.');
+    process.exit(1);
+  }
+  throw err;
+});
+
+// Keep connections alive longer to prevent premature drops
+server.keepAliveTimeout = 65_000;   // 65s (above typical LB idle timeout of 60s)
+server.headersTimeout = 66_000;     // must be > keepAliveTimeout
+
+// --- Graceful shutdown ---
+function shutdown(signal: string) {
+  console.log(`[BRT API] ${signal} received, shutting down gracefully...`);
+  server.close(() => {
+    db.close();
+    console.log('[BRT API] Server closed.');
+    process.exit(0);
+  });
+  // Force exit after 5s if connections don't drain
+  setTimeout(() => process.exit(1), 5000);
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
 export default app;

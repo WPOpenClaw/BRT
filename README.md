@@ -491,7 +491,7 @@ Full log is written to `~/BRT_install.log` for troubleshooting.
 
 ### Quick Start (existing dev environment)
 
-If you already have Node.js and git installed:
+**Requires:** Node.js 20+ and npm 10+ (`nvm use` will pick up the `.nvmrc` if you use nvm).
 
 ```bash
 git clone https://github.com/WPOpenClaw/BRT.git
@@ -500,9 +500,11 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`.
+The app runs at `http://localhost:3000`. This starts the **frontend only** — all 21 tabs work with bundled fallback data.
 
-### Run with the API server (optional)
+### Run with the API server (recommended)
+
+For live external data (SPARC, NIST, JWST, NICER) and real-time pipeline updates:
 
 ```bash
 npm run dev:full
