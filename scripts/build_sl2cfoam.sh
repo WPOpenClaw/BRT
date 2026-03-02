@@ -200,7 +200,7 @@ HalfIntegers = "f0d1745a-41c9-11e9-1dd9-e5d34d218721"
 
 [compat]
 julia = "1.5"
-HalfIntegers = "0.2"
+HalfIntegers = "0.1, 1"
 TOML
 
     echo "  Generated Project.toml"
