@@ -226,42 +226,94 @@ fi
 log "  Python ($($PYTHON_BIN --version 2>&1)) + venv ready."
 
 # -------------------------------------------------------------------
-# 5. Node.js via nvm (Node 20)
+# 5. Node.js >= 20 (detect system, nvm, or nodesource — install only if missing)
 # -------------------------------------------------------------------
-log "Step 5/9: Installing Node.js (nvm + Node 20)..."
+log "Step 5/9: Setting up Node.js (>= 20 required)..."
 
-export NVM_DIR="$HOME/.nvm"
+NODE_OK=0
+MIN_NODE_MAJOR=20
 
-if [[ ! -d "$NVM_DIR" ]]; then
-  curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash >>"$LOG" 2>&1 \
-    || die "nvm installation failed"
+# Check if node is already available (system, nodesource, or nvm)
+if command -v node >/dev/null 2>&1; then
+  NODE_MAJOR=$(node -e 'console.log(process.version.split(".")[0].slice(1))' 2>/dev/null || echo 0)
+  if [[ "$NODE_MAJOR" -ge "$MIN_NODE_MAJOR" ]]; then
+    NODE_OK=1
+    log "  System Node v$NODE_MAJOR found — no install needed."
+  else
+    log "  System Node v$NODE_MAJOR is too old (need >= $MIN_NODE_MAJOR)."
+  fi
 fi
 
-# Source nvm into current shell
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+# Try sourcing nvm if node wasn't found but nvm exists
+if [[ "$NODE_OK" -eq 0 ]]; then
+  export NVM_DIR="$HOME/.nvm"
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 
-if ! command -v nvm >/dev/null 2>&1; then
-  die "nvm not available after install — check $LOG"
+  if command -v node >/dev/null 2>&1; then
+    NODE_MAJOR=$(node -e 'console.log(process.version.split(".")[0].slice(1))' 2>/dev/null || echo 0)
+    if [[ "$NODE_MAJOR" -ge "$MIN_NODE_MAJOR" ]]; then
+      NODE_OK=1
+      log "  Node v$NODE_MAJOR found via nvm."
+    fi
+  fi
 fi
 
-if ! nvm ls 20 >/dev/null 2>&1; then
-  nvm install 20 >>"$LOG" 2>&1 || die "Node 20 installation failed"
+# Last resort: install via nvm
+if [[ "$NODE_OK" -eq 0 ]]; then
+  log "  No suitable Node found — installing via nvm..."
+  export NVM_DIR="$HOME/.nvm"
+
+  if [[ ! -d "$NVM_DIR" ]]; then
+    curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash >>"$LOG" 2>&1 \
+      || die "nvm installation failed"
+  fi
+
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+  if ! command -v nvm >/dev/null 2>&1; then
+    die "nvm not available after install — check $LOG"
+  fi
+
+  if ! nvm ls 20 >/dev/null 2>&1; then
+    nvm install 20 >>"$LOG" 2>&1 || die "Node 20 installation failed"
+  fi
+  nvm use 20 >>"$LOG" 2>&1
+  nvm alias default 20 >>"$LOG" 2>&1
 fi
-nvm use 20 >>"$LOG" 2>&1
-nvm alias default 20 >>"$LOG" 2>&1
 
 log "  Node $(node --version) + npm $(npm --version) ready."
 
 # -------------------------------------------------------------------
-# 6. Julia 1.10.4 tarball
+# 6. Julia >= 1.10 (detect system or ~/julia, install tarball only if missing)
 # -------------------------------------------------------------------
-log "Step 6/9: Installing Julia 1.10.4 (tarball)..."
+log "Step 6/9: Setting up Julia (>= 1.10 required)..."
 
 JULIA_VERSION="1.10.4"
 JULIA_DIR="$HOME/julia"
+JULIA_OK=0
 
-if [[ ! -x "$JULIA_DIR/bin/julia" ]]; then
-  log "  Downloading Julia $JULIA_VERSION..."
+# Check system julia first
+if command -v julia >/dev/null 2>&1; then
+  JULIA_VER=$(julia -e 'print(VERSION)' 2>/dev/null || echo "0.0.0")
+  JULIA_MINOR=$(echo "$JULIA_VER" | cut -d. -f2)
+  if [[ "$JULIA_MINOR" -ge 10 ]]; then
+    JULIA_OK=1
+    log "  System Julia $JULIA_VER found — no install needed."
+  else
+    log "  System Julia $JULIA_VER is too old (need >= 1.10)."
+  fi
+fi
+
+# Check ~/julia install
+if [[ "$JULIA_OK" -eq 0 && -x "$JULIA_DIR/bin/julia" ]]; then
+  export PATH="$JULIA_DIR/bin:$PATH"
+  JULIA_OK=1
+  log "  Julia already installed at $JULIA_DIR"
+fi
+
+# Install from tarball as last resort
+if [[ "$JULIA_OK" -eq 0 ]]; then
+  log "  No suitable Julia found — downloading Julia $JULIA_VERSION..."
   cd "$HOME"
   J_TARBALL="julia-${JULIA_VERSION}-linux-x86_64.tar.gz"
 
@@ -271,18 +323,15 @@ if [[ ! -x "$JULIA_DIR/bin/julia" ]]; then
       || die "Julia download failed"
   fi
 
-  # Extract to temp name, then move (avoid conflicts if ~/julia exists but is broken)
   rm -rf "$HOME/julia-${JULIA_VERSION}" "$JULIA_DIR"
   tar -xzf "$J_TARBALL" >>"$LOG" 2>&1
   mv "$HOME/julia-${JULIA_VERSION}" "$JULIA_DIR"
 
+  export PATH="$JULIA_DIR/bin:$PATH"
   log "  Julia extracted to $JULIA_DIR"
-else
-  log "  Julia already installed at $JULIA_DIR"
 fi
 
-export JULIA_HOME="$JULIA_DIR"
-export PATH="$JULIA_HOME/bin:$PATH"
+export JULIA_HOME="${JULIA_DIR:-$(dirname $(dirname $(command -v julia)))}"
 export JULIA_NUM_THREADS="$(nproc)"
 export JULIA_CPU_TARGET="native"
 
