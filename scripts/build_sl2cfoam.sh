@@ -163,6 +163,50 @@ else
 fi
 echo ""
 
+# ── Section 2.5: Prepare Julia package structure ─────────────────────
+#
+# Julia >= 1.12 requires Pkg.develop() targets to have a Project.toml
+# and the main module at src/<Name>.jl.  The upstream repo places
+# SL2Cfoam.jl directly in julia/.  Restructure if needed.
+
+echo "── Preparing Julia package structure ────────────────────────────"
+
+JULIA_PKG_DIR="$SL2C_DIR/julia"
+
+if [[ -f "$JULIA_PKG_DIR/Project.toml" ]]; then
+    echo "  Project.toml already exists, skipping."
+else
+    # Move module into src/ (Julia convention)
+    mkdir -p "$JULIA_PKG_DIR/src"
+
+    if [[ -f "$JULIA_PKG_DIR/SL2Cfoam.jl" && ! -f "$JULIA_PKG_DIR/src/SL2Cfoam.jl" ]]; then
+        mv "$JULIA_PKG_DIR/SL2Cfoam.jl" "$JULIA_PKG_DIR/src/SL2Cfoam.jl"
+        echo "  Moved SL2Cfoam.jl -> src/SL2Cfoam.jl"
+    elif [[ -f "$JULIA_PKG_DIR/src/SL2Cfoam.jl" ]]; then
+        echo "  src/SL2Cfoam.jl already exists."
+    else
+        echo "  WARNING: SL2Cfoam.jl not found in $JULIA_PKG_DIR"
+        echo "  Julia package setup may be incomplete."
+    fi
+
+    # Generate Project.toml with fixed UUID for consistent package identity
+    cat > "$JULIA_PKG_DIR/Project.toml" <<'TOML'
+name = "SL2Cfoam"
+uuid = "d135829c-6438-4c5e-8a28-1ec64d2e0c57"
+version = "1.0.0"
+
+[deps]
+HalfIntegers = "f0d1745a-41c9-11e9-1dd9-e5d34d218721"
+
+[compat]
+julia = "1.5"
+HalfIntegers = "0.2"
+TOML
+
+    echo "  Generated Project.toml"
+fi
+echo ""
+
 # ── Section 3: Build wigxjpf ─────────────────────────────────────────
 
 echo "── Building wigxjpf ──────────────────────────────────────────────"
@@ -317,6 +361,13 @@ if [[ -s "$DATADIR/table_40.6j" ]]; then
     echo "  [OK] table_40.6j exists ($(du -h "$DATADIR/table_40.6j" | cut -f1))"
 else
     echo "  [FAIL] table_40.6j missing or empty"
+    ERRORS=$((ERRORS + 1))
+fi
+
+if [[ -f "$SL2C_DIR/julia/Project.toml" && -f "$SL2C_DIR/julia/src/SL2Cfoam.jl" ]]; then
+    echo "  [OK] Julia package structure (Project.toml + src/SL2Cfoam.jl)"
+else
+    echo "  [FAIL] Julia package structure incomplete"
     ERRORS=$((ERRORS + 1))
 fi
 
