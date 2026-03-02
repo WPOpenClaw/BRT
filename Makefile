@@ -3,8 +3,8 @@
 #        make test      (just tests)
 #        make export    (regenerate Python → JSON)
 
-.PHONY: all install install-py install-js export lint test build clean \
-       verify run-light run-moderate run-heavy run-all \
+.PHONY: all install install-py install-js export lint test build clean dev \
+       verify verify-build run-light run-moderate run-heavy run-all \
        run-gap15 run-gap16-mock run-gap16 verify-claims verify-claims-full \
        context-cache context-check
 
@@ -41,6 +41,13 @@ build:
 clean:
 	rm -rf dist node_modules/.vite
 
+dev:
+	npm run dev:full
+
+verify-build:
+	@test -f dist/index.html || (echo "ERROR: dist/index.html not found — run 'make build' first" && exit 1)
+	@echo "Build verified: dist/index.html exists"
+
 # ── Local computation (run on your hardware) ────────────────
 
 verify:
@@ -68,7 +75,7 @@ run-gap16-mock:
 
 # gap16 real run requires Julia + sl2cfoam-next (see README.md)
 run-gap16:
-	julia gap16_sl2cfoam_bridge.jl sl2cfoam_config.json
+	julia gap16_sl2cfoam_bridge.jl gap16_config.json
 	python gap16_full_vertex.py
 
 verify-claims:
