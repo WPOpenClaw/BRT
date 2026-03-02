@@ -207,6 +207,14 @@ TOML
 
     echo "  Generated Project.toml"
 fi
+
+# SL2Cfoam.jl uses @__DIR__/../lib to find libsl2cfoam.so.
+# After moving into julia/src/, that resolves to julia/lib/ instead of
+# the top-level lib/.  Create a symlink so the relative path works.
+if [[ ! -e "$JULIA_PKG_DIR/lib" ]]; then
+    ln -s "$SL2C_DIR/lib" "$JULIA_PKG_DIR/lib"
+    echo "  Created symlink: julia/lib -> ../lib"
+fi
 echo ""
 
 # ── Section 3: Build wigxjpf ─────────────────────────────────────────
