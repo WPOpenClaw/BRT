@@ -9,6 +9,7 @@
 | `export_results.py` | Converts Python analysis results to JSON for frontend |
 | `verify_data.py` | Validates Pantheon+ data files (checksums, row counts) |
 | `generate_context_cache.py` | Generates per-directory CLAUDE.md context files |
+| `build_sl2cfoam.sh` | Automates sl2cfoam-next C library build with ext dependencies |
 
 ## Pipeline Tiers
 
