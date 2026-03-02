@@ -101,6 +101,71 @@ All numerical values are **verifiable** and **sourced**.
 
 ---
 
+## Python Analysis Scripts
+
+BRT includes 15 self-contained gap analysis scripts that reproduce every numerical result. Run individually or via the pipeline:
+
+```bash
+python scripts/run_pipeline.py --tier light      # ~5 min total
+python scripts/run_pipeline.py --tier moderate    # ~30 min total
+python scripts/run_pipeline.py --tier heavy       # ~70 min total
+python scripts/run_pipeline.py --tier all         # Everything
+make verify-claims                                # Quick claim verification
+```
+
+| Script | Purpose | Domain | Tier |
+|--------|---------|--------|------|
+| `gap1_integral.py` | Rapidity integral & Pade approximation | Cosmology | Light |
+| `gap3_sensitivity.py` | Curvature bridging sensitivity | Cosmology | Light |
+| `gap4_desi_mcmc.py` | DESI DR2 BAO constraints | Cosmology | Light |
+| `gap5_ms_bounce.py` | Mukhanov-Sasaki bounce solver | Primordial | Heavy |
+| `gap6_emcee.py` | MCMC constraints (57 data points) | Cosmology | Moderate |
+| `gap7_pantheon_full.py` | Full Pantheon+ covariance MCMC | Cosmology | Heavy |
+| `gap8_tov.py` | TOV neutron star mass-radius | Compact Objects | Moderate |
+| `gap9_sparc.py` | SPARC rotation curves | Galaxies | Light |
+| `gap10_qcd_phase.py` | QCD phase transition | QGP | Light |
+| `gap12_atomic_nist.py` | Atomic ionisation (NIST data) | Atomic | Light |
+| `gap13_zgrav_predictions.py` | Max gravitational redshift | Multi-domain | Light |
+| `gap14_eprl_booster.py` | EPRL spin-foam booster V_j | Quantum Gravity | Moderate |
+| `gap15_gft_kernel.py` | EPRL-derived GFT kinetic kernel K_j | Quantum Gravity | Moderate |
+| `gap16_full_vertex.py` | Full Dl EPRL vertex analysis | Quantum Gravity | Moderate |
+| `verify_all_claims.py` | Anti-hallucination claim verification | Multi-domain | Moderate |
+
+**Tiers:** Light (<2 min), Moderate (5-15 min), Heavy (25-45 min).
+
+### sl2cfoam-next Setup (gap16)
+
+`gap16_full_vertex.py` computes full EPRL vertex amplitudes with arbitrary Dl truncation via [sl2cfoam-next](https://github.com/qg-cpt-marseille/sl2cfoam-next) (Gozzini 2021, arXiv:2107.13952). This requires Julia and a compiled C library. Setup on Ubuntu 20.04+:
+
+```bash
+# 1. System dependencies
+sudo apt install -y libgmp-dev libmpfr-dev libmpc-dev build-essential
+
+# 2. Julia (if not installed)
+curl -fsSL https://install.julialang.org | sh
+# Add to PATH: export PATH="$HOME/.juliaup/bin:$PATH"
+
+# 3. Clone and build sl2cfoam-next
+git clone https://github.com/qg-cpt-marseille/sl2cfoam-next
+cd sl2cfoam-next
+cd ext && make -j$(nproc) && cd ..
+make -j$(nproc)
+
+# 4. Julia packages
+julia -e 'using Pkg; Pkg.develop(path="julia/"); Pkg.add("JSON")'
+
+# 5. Generate config and run
+cd /path/to/BRT
+julia gap16_sl2cfoam_bridge.jl --generate-config
+# Edit sl2cfoam_config.json to set fastwigxj_path to your sl2cfoam-next/data_sl2cfoam
+julia gap16_sl2cfoam_bridge.jl sl2cfoam_config.json
+python gap16_full_vertex.py
+```
+
+Without sl2cfoam-next, the mock pipeline can be tested: `python gap16_full_vertex.py --mock`
+
+---
+
 ## Repository Structure
 
 ```
@@ -112,6 +177,11 @@ BRT/
 │
 ├── bounded_resonance_theory.tex        # Full LaTeX manuscript
 ├── bounded_resonance_theory.pdf        # Compiled PDF
+│
+├── gap*_*.py                           # 15 gap analysis scripts (see table above)
+├── gap16_sl2cfoam_bridge.jl            # Julia bridge for sl2cfoam-next
+├── verify_all_claims.py                # Anti-hallucination verification
+├── constraint_analysis.py              # Joint constraint analysis
 │
 ├── src/
 │   ├── main.tsx                        # React DOM entry point

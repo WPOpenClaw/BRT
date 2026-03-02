@@ -8,3 +8,6 @@ emcee>=3.1
 
 # Optional: GPU acceleration for gap5 Mukhanov-Sasaki solver
 # pip install "jax[cuda12_pip]" -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
+
+# Optional: gap16 requires Julia + sl2cfoam-next (C library, not a Python package)
+# See README.md "sl2cfoam-next Setup" section for installation instructions

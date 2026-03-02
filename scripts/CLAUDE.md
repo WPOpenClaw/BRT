@@ -12,8 +12,8 @@
 
 ## Pipeline Tiers
 
-    python scripts/run_pipeline.py --tier light      # gap1,3,4,9,10,12  (<2 min each)
-    python scripts/run_pipeline.py --tier moderate    # gap6,8            (5-8 min each)
+    python scripts/run_pipeline.py --tier light      # gap1,3,4,9,10,12,13  (<2 min each)
+    python scripts/run_pipeline.py --tier moderate    # gap6,8,14,15      (5-8 min each)
     python scripts/run_pipeline.py --tier heavy       # gap5,7            (25-45 min each)
     python scripts/run_pipeline.py --tier all
     python scripts/run_pipeline.py --gap gap1 gap7    # specific scripts
