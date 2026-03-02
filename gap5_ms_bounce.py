@@ -29,6 +29,9 @@ Output: pump term through bounce, n_s, r, near-bounce suppression analysis
 import numpy as np
 from scipy.integrate import solve_ivp, cumulative_trapezoid
 from scipy.interpolate import CubicSpline
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import multiprocessing
+import os
 
 # == Natural units: M_Pl = 1, hbar = c = 1 ================================
 # In these units: t_Pl = 1, l_Pl = 1, rho_Pl = 1
@@ -1029,11 +1032,15 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
             k_horizon / max(k_crit_bounce, 1e-300)))
 
     # -- 6. Classify and integrate in e-fold time --
-    results = []
+    # First pass: classify modes into IR/UV (instant) vs numerical (expensive)
+    results = [None] * len(k_arr)
     n_ir = n_uv = n_num = n_fail = 0
     n_radau = n_dop853 = 0
     n_bounce_ic = 0
     total_steps = 0
+
+    # Collect numerical integration tasks for parallel execution
+    num_tasks = []  # list of (index, k_val, N_start, N_end, bounce_ic_or_None)
 
     for i, k_val in enumerate(k_arr):
         # Find horizon exit in e-fold coordinates
@@ -1042,9 +1049,9 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
         if N_exit is None:
             # Mode never exits horizon — deep UV asymptotic
             Pk_val = (k_val**3 / (2.0 * np.pi**2)) / (2.0 * k_val) / max(z_eff_N[-1]**2, 1e-30)
-            results.append({
+            results[i] = {
                 'k': k_val, 'Pk': Pk_val, 'method': 'UV_asymptotic', 'n_steps': 0,
-            })
+            }
             n_uv += 1
 
         elif exit_idx is not None and exit_idx < 10:
@@ -1055,32 +1062,59 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
             C = 1.0 / np.sqrt(2.0 * k_val) / max(abs(z_eff_start), 1e-30)
             v_k_sq = (C * z_eff_end)**2
             Pk_val = (k_val**3 / (2.0 * np.pi**2)) * v_k_sq / max(z_eff_end**2, 1e-30)
-            results.append({
+            results[i] = {
                 'k': k_val, 'Pk': Pk_val, 'method': 'IR_asymptotic', 'n_steps': 0,
-            })
+            }
             n_ir += 1
 
         else:
-            # Numerical integration in e-fold time
-            # Check if this mode has bounce-propagated ICs
+            # Queue for numerical integration
             mode_bounce_ic = bounce_ics.get(k_val, None)
 
             if mode_bounce_ic is not None:
-                # Bounce-propagated: start at bounce exit, use propagated ICs
                 N_start = max(N_at_bounce_exit, N_mono[0])
                 N_end_mode = min(N_exit + 3.0, N_mono[-1])
                 n_bounce_ic += 1
             else:
-                # Standard BD: start 5 e-folds before horizon exit
                 N_start = max(N_exit - 5.0, N_mono[0])
                 N_end_mode = min(N_exit + 3.0, N_mono[-1])
 
-            res = integrate_single_mode(
-                k_val, N_start, N_end_mode, pump_of_N, aH_of_N, z_eff_of_N,
-                N_bounce_end=N_bounce_end,
-                bounce_ic=mode_bounce_ic,
-            )
-            results.append(res)
+            num_tasks.append((i, k_val, N_start, N_end_mode, mode_bounce_ic))
+            n_num += 1
+
+    # Parallel integration of numerical modes
+    n_workers = min(len(num_tasks), int(os.environ.get('BRT_WORKERS', os.cpu_count() or 4)))
+
+    def _integrate_task(task):
+        idx, k_val, N_start, N_end_mode, mode_bounce_ic = task
+        res = integrate_single_mode(
+            k_val, N_start, N_end_mode, pump_of_N, aH_of_N, z_eff_of_N,
+            N_bounce_end=N_bounce_end,
+            bounce_ic=mode_bounce_ic,
+        )
+        return idx, res
+
+    if n_workers > 1 and len(num_tasks) > 1:
+        if verbose:
+            print("    Parallel integration: {} modes across {} workers".format(
+                len(num_tasks), n_workers))
+        with ProcessPoolExecutor(max_workers=n_workers) as pool:
+            futures = {pool.submit(_integrate_task, t): t for t in num_tasks}
+            for future in as_completed(futures):
+                idx, res = future.result()
+                results[idx] = res
+                if res['method'] == 'FAIL':
+                    n_fail += 1
+                elif res['method'] == 'Radau':
+                    n_radau += 1
+                else:
+                    n_dop853 += 1
+                total_steps += res.get('n_steps', 0)
+    else:
+        # Single-threaded fallback
+        for task in num_tasks:
+            idx, res = _integrate_task(task)
+            results[idx] = res
             if res['method'] == 'FAIL':
                 n_fail += 1
             elif res['method'] == 'Radau':
@@ -1088,7 +1122,6 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
             else:
                 n_dop853 += 1
             total_steps += res.get('n_steps', 0)
-            n_num += 1
 
     if verbose:
         print("    Integration: {} IR, {} numerical ({} DOP853, {} Radau, {} failed), {} UV".format(
@@ -1159,27 +1192,28 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
         print("    Tensor bounce: {} propagated, {} BD-exact".format(
             bounce_result_T['n_propagated'], bounce_result_T['n_skipped']))
 
-    tensor_results = []
+    tensor_results = [None] * len(k_arr)
     n_tensor_num = 0
     n_tensor_bounce = 0
+    tensor_tasks = []
+
     for i, k_val in enumerate(k_arr):
         N_exit, exit_idx = find_horizon_exit_N(k_val, N_mono, aH_N)
 
         if N_exit is None:
             # UV asymptotic: same formula as scalar but with tensor normalization
             Pk_raw = (k_val**2 / (4.0 * np.pi**2)) / max(a_eff_N[-1]**2, 1e-30)
-            Pk_T = TENSOR_NORM * Pk_raw
-            tensor_results.append({'k': k_val, 'Pk_T': Pk_T, 'method': 'UV_asymptotic'})
+            Pk_T_val = TENSOR_NORM * Pk_raw
+            tensor_results[i] = {'k': k_val, 'Pk_T': Pk_T_val, 'method': 'UV_asymptotic'}
         elif exit_idx is not None and exit_idx < 10:
             # IR asymptotic: tensor frozen mode v_T ~ C × a_eff
             a_eff_start = a_eff_N[0]
             C_T = 1.0 / np.sqrt(2.0 * k_val) / max(abs(a_eff_start), 1e-30)
             v_T_sq = (C_T * a_eff_N[-1])**2
             Pk_raw = (k_val**3 / (2.0 * np.pi**2)) * v_T_sq / max(a_eff_N[-1]**2, 1e-30)
-            Pk_T = TENSOR_NORM * Pk_raw
-            tensor_results.append({'k': k_val, 'Pk_T': Pk_T, 'method': 'IR_asymptotic'})
+            Pk_T_val = TENSOR_NORM * Pk_raw
+            tensor_results[i] = {'k': k_val, 'Pk_T': Pk_T_val, 'method': 'IR_asymptotic'}
         else:
-            # Check for tensor bounce ICs
             mode_bounce_ic_T = bounce_ics_T.get(k_val, None)
             if mode_bounce_ic_T is not None:
                 N_start = max(N_at_bounce_exit, N_mono[0])
@@ -1187,17 +1221,32 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
             else:
                 N_start = max(N_exit - 5.0, N_mono[0])
             N_end_mode = min(N_exit + 3.0, N_mono[-1])
-            res_T = integrate_single_mode(
-                k_val, N_start, N_end_mode, pump_T_of_N, aH_of_N, a_eff_of_N,
-                N_bounce_end=N_bounce_end,
-                bounce_ic=mode_bounce_ic_T,
-            )
-            Pk_T = TENSOR_NORM * res_T['Pk']
-            tensor_results.append({
-                'k': k_val, 'Pk_T': Pk_T, 'method': res_T['method'],
-                'wronskian_drift': res_T.get('wronskian_drift', np.nan),
-            })
+            tensor_tasks.append((i, k_val, N_start, N_end_mode, mode_bounce_ic_T))
             n_tensor_num += 1
+
+    def _integrate_tensor_task(task):
+        idx, k_val, N_start, N_end_mode, mode_bounce_ic_T = task
+        res_T = integrate_single_mode(
+            k_val, N_start, N_end_mode, pump_T_of_N, aH_of_N, a_eff_of_N,
+            N_bounce_end=N_bounce_end,
+            bounce_ic=mode_bounce_ic_T,
+        )
+        Pk_T_val = TENSOR_NORM * res_T['Pk']
+        return idx, {
+            'k': k_val, 'Pk_T': Pk_T_val, 'method': res_T['method'],
+            'wronskian_drift': res_T.get('wronskian_drift', np.nan),
+        }
+
+    if n_workers > 1 and len(tensor_tasks) > 1:
+        with ProcessPoolExecutor(max_workers=n_workers) as pool:
+            futures = {pool.submit(_integrate_tensor_task, t): t for t in tensor_tasks}
+            for future in as_completed(futures):
+                idx, res = future.result()
+                tensor_results[idx] = res
+    else:
+        for task in tensor_tasks:
+            idx, res = _integrate_tensor_task(task)
+            tensor_results[idx] = res
 
     Pk_T = np.array([r['Pk_T'] for r in tensor_results])
 
