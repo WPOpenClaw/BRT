@@ -288,7 +288,7 @@ log "  Node $(node --version) + npm $(npm --version) ready."
 # -------------------------------------------------------------------
 log "Step 6/9: Setting up Julia (>= 1.10 required)..."
 
-JULIA_VERSION="1.10.4"
+JULIA_VERSION="1.10.7"
 JULIA_DIR="$HOME/julia"
 JULIA_OK=0
 
