@@ -37,6 +37,8 @@ TIERS = {
         ("gap6_emcee.py",          "Gap 6: MCMC constraints (57 data points)",  5.0),
         ("gap8_tov.py",            "Gap 8: TOV neutron star mass-radius",       8.0),
         ("gap14_eprl_booster.py",  "Gap 14: EPRL spin-foam booster functions",  5.0),
+        ("gap15_gft_kernel.py",    "Gap 15: EPRL-derived GFT kinetic kernel",   8.0),
+        # gap16 requires Julia + sl2cfoam-next — run manually, see README.md
     ],
     "heavy": [
         ("gap5_ms_bounce.py",     "Gap 5: Mukhanov-Sasaki bounce solver",          45.0),

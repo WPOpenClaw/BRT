@@ -5,6 +5,7 @@
 
 .PHONY: all install install-py install-js export lint test build clean \
        verify run-light run-moderate run-heavy run-all \
+       run-gap15 run-gap16-mock run-gap16 verify-claims verify-claims-full \
        context-cache context-check
 
 all: install export lint test build
@@ -56,6 +57,25 @@ run-heavy: verify
 
 run-all: verify
 	python scripts/run_pipeline.py --tier all
+
+# ── EPRL & verification targets ────────────────────────────────
+
+run-gap15:
+	python gap15_gft_kernel.py
+
+run-gap16-mock:
+	python gap16_full_vertex.py --mock
+
+# gap16 real run requires Julia + sl2cfoam-next (see README.md)
+run-gap16:
+	julia gap16_sl2cfoam_bridge.jl sl2cfoam_config.json
+	python gap16_full_vertex.py
+
+verify-claims:
+	python verify_all_claims.py --skip-gap14 --skip-vitest
+
+verify-claims-full:
+	python verify_all_claims.py
 
 # ── Context cache (for Claude Code sessions) ─────────────────
 
