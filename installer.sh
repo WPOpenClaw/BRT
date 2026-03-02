@@ -183,7 +183,7 @@ else
 fi
 
 # -------------------------------------------------------------------
-# 8. Build sl2cfoam-next (wigxjpf, fastwigxj, Wigner tables, libsl2cfoam)
+# 8. Build sl2cfoam-next (two-pass build with Makefile patch)
 # -------------------------------------------------------------------
 log "Step 8/8: Building sl2cfoam-next stack..."
 
@@ -199,6 +199,82 @@ if [[ ! -x "scripts/build_sl2cfoam.sh" ]]; then
   exit 1
 fi
 
-# First build (clones repo)
+# First build (clones repo + initial compile)
 log "Running initial sl2cfoam-next build (clone + first compile)..."
-bash scripts/build_sl2cfoam.sh --prefix "$SL2C_PREFIX" --blas system --skip-system-de
+bash scripts/build_sl2cfoam.sh --prefix "$SL2C_PREFIX" --blas system >>"$LOG" 2>&1
+
+# Patch Makefile
+log "Patching sl2cfoam-next Makefile for missing symbols..."
+
+MAKEFILE="$SL2C_PREFIX/Makefile"
+
+if [[ -f "$MAKEFILE" ]]; then
+  sed -i 's|^lib/libsl2cfoam.so:.*|lib/libsl2cfoam.so: $(OBJ)|' "$MAKEFILE"
+  sed -i 's|$(CC) -shared -o $@.*|$(CC) -shared -o $@ $(OBJ) -lopenblas -lm -lgmp -lmpfr -lmpc -lgsl -lgslcblas|' "$MAKEFILE"
+
+  sed -i 's|^bin/lib_test:.*|bin/lib_test: $(OBJ)|' "$MAKEFILE"
+  sed -i 's|$(CC) -o $@.*|$(CC) -o $@ $(OBJ) -lopenblas -lm -lgmp -lmpfr -lmpc -lgsl -lgslcblas|' "$MAKEFILE"
+
+  log "Makefile patched successfully."
+
+  # Second build (now with patched Makefile)
+  log "Rebuilding sl2cfoam-next with patched Makefile..."
+  bash scripts/build_sl2cfoam.sh --prefix "$SL2C_PREFIX" --blas system >>"$LOG" 2>&1
+else
+  log "Warning: Makefile not found — cannot patch."
+fi
+
+# -------------------------------------------------------------------
+# Automatic Julia package setup
+# -------------------------------------------------------------------
+log "Running Julia package setup..."
+
+julia -e "using Pkg; Pkg.develop(path=\"$SL2C_PREFIX/julia\"); Pkg.add(\"JSON\")" >>"$LOG" 2>&1
+
+# -------------------------------------------------------------------
+# Environment configuration
+# -------------------------------------------------------------------
+log "Writing environment configuration to ~/BRT/env.sh and updating ~/.bashrc..."
+
+ENV_FILE="$HOME/BRT/env.sh"
+
+cat > "$ENV_FILE" << 'EOF'
+# BRT + sl2cfoam-next environment
+
+export JULIA_HOME="$HOME/julia"
+export PATH="$JULIA_HOME/bin:$PATH"
+export JULIA_NUM_THREADS="$(nproc)"
+export JULIA_CPU_TARGET="native"
+
+export SL2CFOAM_ROOT="$HOME/sl2cfoam-next"
+export LD_LIBRARY_PATH="$SL2CFOAM_ROOT/lib:${LD_LIBRARY_PATH:-}"
+export LIBRARY_PATH="$SL2CFOAM_ROOT/lib:${LIBRARY_PATH:-}"
+export CPATH="$SL2CFOAM_ROOT/include:${CPATH:-}"
+
+export WIGXJPF_ROOT="$SL2CFOAM_ROOT/ext/wigxjpf"
+export FASTWIGXJ_ROOT="$SL2CFOAM_ROOT/ext/fastwigxj"
+
+export JULIA_LOAD_PATH="$SL2CFOAM_ROOT/julia:${JULIA_LOAD_PATH:-}"
+
+export PYTHONPATH="$HOME/BRT:${PYTHONPATH:-}"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+EOF
+
+if ! grep -q 'source "$HOME/BRT/env.sh"' "$HOME/.bashrc" 2>/dev/null; then
+  echo 'source "$HOME/BRT/env.sh"' >> "$HOME/.bashrc"
+fi
+
+log "Installer finished successfully."
+echo
+echo "=== BRT + sl2cfoam-next environment ready ==="
+echo "Mode: $MODE"
+echo "Log file: $LOG"
+echo
+echo "Open a new shell or run:"
+echo "  source \$HOME/BRT/env.sh"
+echo
+echo "Then try:"
+echo "  julia -e 'using SL2Cfoam'"
+echo "  python gap16_full_vertex.py"
