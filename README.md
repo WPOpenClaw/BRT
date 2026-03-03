@@ -223,9 +223,21 @@ make all                            # Full pipeline: export → lint → test �
 ### Python Setup
 
 ```bash
-pip install -r requirements.txt     # Core: numpy, scipy, mpmath, emcee, numba
+pip install -r requirements.txt     # Core: numpy, scipy, mpmath, emcee, numba + JupyterLab
 # Optional: pip install jax[cuda12_pip]   (GPU acceleration for gap5)
 ```
+
+### JupyterLab (Interactive Analysis)
+
+JupyterLab is included in the Python dependencies for interactive exploration, computation, and sharing results:
+
+```bash
+cd ~/BRT
+source .venv/bin/activate
+jupyter lab                          # Opens in browser at localhost:8888
+```
+
+All BRT modules are available inside notebooks — run gap scripts interactively, visualize results, and export to colleagues.
 
 ### Running Gap Scripts
 
@@ -298,6 +310,14 @@ npm run test          # Vitest (single run)
 npm run test:watch    # Vitest (watch mode)
 npm run server        # Express API server (port 3001)
 npm run dev:full      # Dev server + API server together
+```
+
+### Jupyter
+
+```bash
+jupyter lab                          # JupyterLab UI (port 8888)
+jupyter notebook                     # Classic notebook interface
+jupyter lab --no-browser --port 8888 # Headless (for remote/VM access)
 ```
 
 ### Context Cache (for Claude Code)
@@ -466,7 +486,7 @@ Charts label observed data, BRT model curves, and derived quantities separately.
 
 ### Fresh Ubuntu Install (Full Automated Setup)
 
-If you are starting from a **clean Ubuntu system** (20.04+) with nothing pre-installed, use the one-command installer. It handles everything: system packages, DNS, git, Python 3.10, Node.js 20, Julia 1.10, sl2cfoam-next, and all project dependencies.
+If you are starting from a **clean Ubuntu system** (22.04, 24.04, or 25.04) with nothing pre-installed, use the one-command installer. It handles everything: system packages, DNS, git, Python 3.10+, Node.js 20, Julia 1.11.5, JupyterLab, sl2cfoam-next, and all project dependencies.
 
 ```bash
 # Download and run the installer (requires sudo)
@@ -479,10 +499,10 @@ The installer will:
 1. Install all system packages (git, curl, build tools, math libraries)
 2. Fix DNS resolution if broken
 3. Clone the BRT repository into `~/BRT`
-4. Install Python 3.10 (via deadsnakes PPA) and create a virtual environment
+4. Install Python 3.10+ (system or via deadsnakes PPA) and create a virtual environment
 5. Install Node.js 20 (via nvm)
-6. Install Julia 1.10.4
-7. Install all Python and JS dependencies
+6. Install Julia 1.11.5
+7. Install all Python and JS dependencies (including JupyterLab)
 8. Build sl2cfoam-next (for gap16 quantum gravity calculations)
 9. Configure environment variables and shell integration
 
@@ -546,6 +566,86 @@ pdflatex bounded_resonance_theory.tex
 ```
 
 (Run twice for cross-references and table of contents.)
+
+---
+
+## Troubleshooting (Ubuntu Setup)
+
+### Julia `libopenlibm` executable stack error
+
+```
+ERROR: Unable to load dependent library .../libopenlibm.so
+Message: cannot enable executable stack as shared object requires: Invalid argument
+```
+
+This affects **Julia 1.10.x and 1.11.0–1.11.3** on systems with **glibc 2.41+** (Ubuntu 25.04+, Arch, Fedora 43+). The bundled `libopenlibm.so` requests an executable stack, which glibc 2.41 rejects for security. See [Julia #57250](https://github.com/JuliaLang/julia/issues/57250).
+
+> **Why does it work on Ubuntu 22.04/24.04 LTS but fail on 25.04?**
+> LTS releases ship older glibc versions (2.35 for 22.04, 2.39 for 24.04) that *warn* about executable stacks but still allow them. Ubuntu 25.04 (interim release) ships glibc 2.41, which *hard-rejects* them. Same Julia binary, different glibc behaviour.
+
+**Fix:** Upgrade to **Julia 1.11.4+** (the installer uses 1.11.5). Do **not** try to install `execstack` — the `prelink` package was removed from Ubuntu 22.04+ repos.
+
+```bash
+# Remove old Julia and re-run the installer
+rm -rf ~/julia
+./installer.sh --fast
+```
+
+The installer will detect the broken/old Julia install, remove it, and download 1.11.5 automatically.
+
+### DNS resolution fails during install
+
+The installer auto-detects and fixes broken DNS (common on fresh VMs). If it doesn't resolve, manually set DNS before running the installer:
+
+```bash
+sudo tee /etc/resolv.conf <<< $'nameserver 1.1.1.1\nnameserver 8.8.8.8'
+```
+
+### Python venv creation fails
+
+On Ubuntu 22.04+, `python3-venv` may not be installed by default:
+
+```bash
+sudo apt install -y python3-venv python3-dev
+```
+
+On Ubuntu 20.04, the system Python is 3.8 (too old). The installer uses the deadsnakes PPA to install Python 3.10 automatically. If deadsnakes fails:
+
+```bash
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install -y python3.10 python3.10-venv python3.10-dev
+```
+
+### sl2cfoam-next build fails (missing linker symbols)
+
+The installer runs a two-pass build with automatic Makefile patching. If you're building manually and see undefined symbol errors:
+
+```bash
+# Rebuild with explicit linker flags (no MKL)
+cd ~/sl2cfoam-next
+make clean
+make -j$(nproc) BLAS=system
+```
+
+If that still fails, ensure all math libraries are installed:
+
+```bash
+sudo apt install -y libopenblas-dev libgmp-dev libmpfr-dev libmpc-dev libgsl-dev libomp-dev
+```
+
+### Minimum system requirements
+
+The full pipeline (including heavy-tier MCMC) runs comfortably on modest hardware:
+
+| Resource | Minimum | Recommended |
+|----------|---------|-------------|
+| RAM | 4 GB | 8 GB+ |
+| CPU | 2 cores | 4 cores+ |
+| Disk | 5 GB | 10 GB |
+| GPU | Not required | NVIDIA (optional, for JAX acceleration) |
+
+Tested on: Ubuntu 24.04 LTS VM (4 GB RAM, dual-core, no GPU passthrough) and Ubuntu 25.04 desktop (glibc 2.41, Python 3.13, Node 22).
 
 ---
 

@@ -284,41 +284,63 @@ fi
 log "  Node $(node --version) + npm $(npm --version) ready."
 
 # -------------------------------------------------------------------
-# 6. Julia >= 1.10 (detect system or ~/julia, install tarball only if missing)
+# 6. Julia >= 1.11.4 (detect system or ~/julia, install tarball only if missing)
+#    Julia 1.11.4+ required for glibc 2.41+ compatibility (libopenlibm fix)
 # -------------------------------------------------------------------
-log "Step 6/9: Setting up Julia (>= 1.10 required)..."
+log "Step 6/9: Setting up Julia (>= 1.11.4 required)..."
 
-JULIA_VERSION="1.10.7"
+JULIA_VERSION="1.11.5"
+JULIA_MAJOR_MINOR="1.11"
 JULIA_DIR="$HOME/julia"
 JULIA_OK=0
+MIN_JULIA_MINOR=11
+MIN_JULIA_PATCH=4
+
+# Helper: check if a Julia binary meets the minimum version (1.11.4+)
+julia_version_ok() {
+  local jbin="$1"
+  local ver minor patch
+  ver=$("$jbin" -e 'print(VERSION)' 2>/dev/null || echo "0.0.0")
+  minor=$(echo "$ver" | cut -d. -f2)
+  patch=$(echo "$ver" | cut -d. -f3 | sed 's/[^0-9].*//')
+  if [[ "$minor" -gt "$MIN_JULIA_MINOR" ]]; then
+    echo "$ver"; return 0
+  elif [[ "$minor" -eq "$MIN_JULIA_MINOR" && "$patch" -ge "$MIN_JULIA_PATCH" ]]; then
+    echo "$ver"; return 0
+  fi
+  echo "$ver"; return 1
+}
 
 # Check system julia first
 if command -v julia >/dev/null 2>&1; then
-  JULIA_VER=$(julia -e 'print(VERSION)' 2>/dev/null || echo "0.0.0")
-  JULIA_MINOR=$(echo "$JULIA_VER" | cut -d. -f2)
-  if [[ "$JULIA_MINOR" -ge 10 ]]; then
-    JULIA_OK=1
+  JULIA_VER=$(julia_version_ok "$(command -v julia)") && JULIA_OK=1
+  if [[ "$JULIA_OK" -eq 1 ]]; then
     log "  System Julia $JULIA_VER found — no install needed."
   else
-    log "  System Julia $JULIA_VER is too old (need >= 1.10)."
+    log "  System Julia $JULIA_VER is too old (need >= $JULIA_MAJOR_MINOR.$MIN_JULIA_PATCH for glibc 2.41+ compatibility)."
   fi
 fi
 
-# Check ~/julia install
+# Check ~/julia install — verify it actually works (catches broken libopenlibm)
 if [[ "$JULIA_OK" -eq 0 && -x "$JULIA_DIR/bin/julia" ]]; then
   export PATH="$JULIA_DIR/bin:$PATH"
-  JULIA_OK=1
-  log "  Julia already installed at $JULIA_DIR"
+  if JULIA_VER=$(julia_version_ok "$JULIA_DIR/bin/julia" 2>/dev/null); then
+    JULIA_OK=1
+    log "  Julia $JULIA_VER already installed at $JULIA_DIR"
+  else
+    log "  Julia at $JULIA_DIR is too old ($JULIA_VER) or broken — will upgrade."
+    rm -rf "$JULIA_DIR"
+  fi
 fi
 
-# Install from tarball as last resort
+# Install from tarball
 if [[ "$JULIA_OK" -eq 0 ]]; then
   log "  No suitable Julia found — downloading Julia $JULIA_VERSION..."
   cd "$HOME"
   J_TARBALL="julia-${JULIA_VERSION}-linux-x86_64.tar.gz"
 
   if [[ ! -f "$J_TARBALL" ]]; then
-    curl -fSL "https://julialang-s3.julialang.org/bin/linux/x64/1.10/$J_TARBALL" \
+    curl -fSL "https://julialang-s3.julialang.org/bin/linux/x64/$JULIA_MAJOR_MINOR/$J_TARBALL" \
       -o "$J_TARBALL" >>"$LOG" 2>&1 \
       || die "Julia download failed"
   fi
@@ -348,7 +370,7 @@ cd "$HOME/BRT"
 if [[ -f "requirements.txt" ]]; then
   "$VENV_DIR/bin/pip" install -r requirements.txt >>"$LOG" 2>&1 \
     || die "pip install -r requirements.txt failed"
-  log "  Python dependencies installed."
+  log "  Python dependencies installed (includes JupyterLab)."
 else
   log "  Warning: requirements.txt not found, skipping Python deps."
 fi
@@ -546,4 +568,7 @@ echo "    cd ~/BRT && python scripts/run_pipeline.py --tier light"
 echo
 echo "  Start the web app:"
 echo "    cd ~/BRT && npm run dev"
+echo
+echo "  Launch JupyterLab (for interactive analysis):"
+echo "    cd ~/BRT && jupyter lab"
 echo
