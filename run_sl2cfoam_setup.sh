@@ -25,7 +25,10 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SL2CFOAM_DIR="$SCRIPT_DIR/external/sl2cfoam-next"
+
+# Use the same sl2cfoam location as installer.sh ($HOME/sl2cfoam-next)
+# Falls back to SL2CFOAM_ROOT env var if set by installer's env.sh
+SL2CFOAM_DIR="${SL2CFOAM_ROOT:-$HOME/sl2cfoam-next}"
 FASTWIGXJ_DATA="$SL2CFOAM_DIR/data_sl2cfoam"
 CONFIG_FILE="$SCRIPT_DIR/gap16_config.json"
 OUTPUT_FILE="$SCRIPT_DIR/gap16_vertex_data.json"
@@ -110,46 +113,74 @@ echo ""
 
 log "Step 3/7: Building sl2cfoam-next..."
 
-mkdir -p "$SCRIPT_DIR/external"
-
-if [[ -d "$SL2CFOAM_DIR" ]]; then
-    log "sl2cfoam-next already cloned at $SL2CFOAM_DIR"
+# If installer.sh already built sl2cfoam-next, reuse it
+if [[ -f "$SL2CFOAM_DIR/lib/libsl2cfoam.so" ]]; then
+    log "sl2cfoam-next already built at $SL2CFOAM_DIR (from installer.sh)"
+    log "Skipping clone/build — using existing installation."
+elif [[ -d "$SL2CFOAM_DIR" ]]; then
+    log "sl2cfoam-next directory exists at $SL2CFOAM_DIR but lib missing"
     cd "$SL2CFOAM_DIR" && git pull --ff-only 2>/dev/null || true
 else
-    log "Cloning sl2cfoam-next..."
+    log "Cloning sl2cfoam-next to $SL2CFOAM_DIR..."
     git clone https://github.com/qg-cpt-marseille/sl2cfoam-next.git "$SL2CFOAM_DIR"
 fi
 
 cd "$SL2CFOAM_DIR"
 
-# Build the C library
-if [[ ! -f "$SL2CFOAM_DIR/build/libsl2cfoam.so" ]]; then
+# Build the C library (check both build/ and lib/ layouts)
+if [[ -f "$SL2CFOAM_DIR/lib/libsl2cfoam.so" ]]; then
+    log "sl2cfoam-next already built (installer layout: lib/)."
+    SL2CFOAM_LIB="$SL2CFOAM_DIR/lib"
+elif [[ -f "$SL2CFOAM_DIR/build/libsl2cfoam.so" ]]; then
+    log "sl2cfoam-next already built (cmake layout: build/)."
+    SL2CFOAM_LIB="$SL2CFOAM_DIR/build"
+else
     log "Building sl2cfoam-next C library..."
-    mkdir -p build && cd build
 
-    # Try with CUDA first, fall back to CPU-only
-    if command -v nvcc &>/dev/null; then
-        log "CUDA detected — building with GPU support"
-        cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=ON 2>&1 || {
-            warn "CUDA build failed, falling back to CPU-only"
-            cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=OFF 2>&1
+    # Prefer installer's build script if available
+    if [[ -f "$SCRIPT_DIR/scripts/build_sl2cfoam.sh" ]]; then
+        log "Using BRT build script (scripts/build_sl2cfoam.sh)..."
+        bash "$SCRIPT_DIR/scripts/build_sl2cfoam.sh" --prefix "$SL2CFOAM_DIR" --blas system 2>&1 || {
+            warn "First pass had errors, retrying..."
+            bash "$SCRIPT_DIR/scripts/build_sl2cfoam.sh" --prefix "$SL2CFOAM_DIR" --blas system 2>&1 || true
         }
     else
-        warn "No CUDA detected — building CPU-only"
-        cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=OFF 2>&1
+        # Fallback: cmake build
+        mkdir -p build && cd build
+        if command -v nvcc &>/dev/null; then
+            log "CUDA detected — building with GPU support"
+            cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=ON 2>&1 || {
+                warn "CUDA build failed, falling back to CPU-only"
+                cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=OFF 2>&1
+            }
+        else
+            warn "No CUDA detected — building CPU-only"
+            cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=OFF 2>&1
+        fi
+        make -j"$(nproc)" 2>&1
     fi
 
-    make -j"$(nproc)" 2>&1
+    # Determine where the lib ended up
+    if [[ -f "$SL2CFOAM_DIR/lib/libsl2cfoam.so" ]]; then
+        SL2CFOAM_LIB="$SL2CFOAM_DIR/lib"
+    elif [[ -f "$SL2CFOAM_DIR/build/libsl2cfoam.so" ]]; then
+        SL2CFOAM_LIB="$SL2CFOAM_DIR/build"
+    else
+        err "libsl2cfoam.so not found after build — check logs"
+        exit 1
+    fi
     log "sl2cfoam-next built successfully."
-else
-    log "sl2cfoam-next already built."
 fi
 
 # Generate fastwigxj tables if not present
-if [[ ! -d "$FASTWIGXJ_DATA" ]]; then
+# Check both installer layout (ext/fastwigxj/) and default (data_sl2cfoam/)
+if [[ -d "$SL2CFOAM_DIR/ext/fastwigxj" ]]; then
+    FASTWIGXJ_DATA="$SL2CFOAM_DIR/ext/fastwigxj"
+    log "fastwigxj data found (installer layout)."
+elif [[ -d "$FASTWIGXJ_DATA" ]]; then
+    log "fastwigxj data already present."
+else
     log "Generating fastwigxj lookup tables (this takes a few minutes)..."
-    cd "$SL2CFOAM_DIR"
-    # The init script generates Wigner symbol tables
     if [[ -f "$SL2CFOAM_DIR/scripts/init_data.sh" ]]; then
         bash "$SL2CFOAM_DIR/scripts/init_data.sh" "$FASTWIGXJ_DATA"
     else
@@ -157,8 +188,6 @@ if [[ ! -d "$FASTWIGXJ_DATA" ]]; then
         warn "No init_data.sh found — you may need to generate tables manually."
         warn "Check: $SL2CFOAM_DIR/README.md"
     fi
-else
-    log "fastwigxj data already present."
 fi
 
 cd "$SCRIPT_DIR"
@@ -224,7 +253,9 @@ log "This will take 15-45 minutes depending on GPU..."
 echo ""
 
 # Set library path so Julia finds libsl2cfoam
-export LD_LIBRARY_PATH="${SL2CFOAM_DIR}/build:${LD_LIBRARY_PATH:-}"
+# Source env.sh if installer created it (sets all paths correctly)
+[[ -f "$SCRIPT_DIR/env.sh" ]] && source "$SCRIPT_DIR/env.sh"
+export LD_LIBRARY_PATH="${SL2CFOAM_LIB:-$SL2CFOAM_DIR/lib}:${LD_LIBRARY_PATH:-}"
 
 julia "$SCRIPT_DIR/gap16_sl2cfoam_bridge.jl" "$CONFIG_FILE" 2>&1 | tee "$SCRIPT_DIR/gap16_sl2cfoam.log"
 
