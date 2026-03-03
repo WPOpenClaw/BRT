@@ -42,6 +42,7 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `verify_all_claims.py` | Anti-hallucination verification | multi-domain | moderate | 15 | derived |
 | `constraint_analysis.py` | Joint constraint analysis | cosmology | light | 0.3 | derived |
 | `gap17_normalization_audit.py` | sl2cfoam normalization → M* | quantum_gravity | moderate | 5 | hypothesis |
+| `gap18_bounded_training.py` | Bounded drift training dynamics | ml_optimisation | light | 0.5 | hypothesis |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
 **Status:** derived = from BRT/LQG equations; phenomenological = free parameters; illustrative = qualitative only.
