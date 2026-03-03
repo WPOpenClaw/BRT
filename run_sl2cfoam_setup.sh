@@ -200,8 +200,12 @@ echo ""
 log "Step 4/8: Installing Julia packages..."
 
 # Install SL2Cfoam.jl and JSON
+# Note: JULIA_LOAD_PATH from env.sh may point at sl2cfoam-next/julia,
+# making it the active project. Pkg.activate() switches to the default
+# global environment so Pkg.develop doesn't conflict with the active project.
 julia -e "
 using Pkg
+Pkg.activate()
 sl2cfoam_julia = \"$SL2CFOAM_DIR/julia\"
 if isdir(sl2cfoam_julia)
     println(\"Installing SL2Cfoam.jl from: \", sl2cfoam_julia)

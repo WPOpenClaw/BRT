@@ -598,7 +598,9 @@ log "Step 9/9: Julia packages and environment configuration..."
 # Julia packages
 if [[ -x "$JULIA_DIR/bin/julia" && -d "$SL2C_PREFIX/julia" ]]; then
   export LD_LIBRARY_PATH="$SL2C_PREFIX/lib:${LD_LIBRARY_PATH:-}"
-  julia -e "using Pkg; Pkg.develop(path=\"$SL2C_PREFIX/julia\"); Pkg.add(\"JSON\")" >>"$LOG" 2>&1 \
+  # Pkg.activate() ensures we're in the default global environment, not the
+  # SL2Cfoam project (which JULIA_LOAD_PATH from env.sh may have activated).
+  julia -e "using Pkg; Pkg.activate(); Pkg.develop(path=\"$SL2C_PREFIX/julia\"); Pkg.add(\"JSON\")" >>"$LOG" 2>&1 \
     || log "  Warning: Julia package setup had errors — check $LOG"
   log "  Julia packages configured."
 
