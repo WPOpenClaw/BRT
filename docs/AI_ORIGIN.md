@@ -537,6 +537,7 @@ directly. The agentic training items would test the emergence hypothesis
 |----------|-------------|
 | `docs/SOURCE_OF_TRUTH.md` | Canonical equations and parameters |
 | `docs/BOUNDED_DRIFT_FRAMEWORK.md` | Computational framework (physics-independent) |
+| `docs/SOLACE_FORMAT.md` | The .solace file format — the original vault architecture |
 | `docs/ROADMAP.md` | Technical milestones |
 | `docs/WHATISNEXT.md` | Research priorities |
 | `gap18_bounded_training.py` | Training dynamics stabiliser (closes the loop) |

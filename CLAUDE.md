@@ -14,6 +14,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `scripts/` | Pipeline, export, verification | `scripts/CLAUDE.md` |
 | `docs/` | All project documentation (SOURCE_OF_TRUTH, ROADMAP, etc.) | — |
 | `docs/BOUNDED_DRIFT_FRAMEWORK.md` | Accelerator framework value + M* readiness | — |
+| `docs/SOLACE_FORMAT.md` | .solace file format — geometry-anchored document storage | — |
 | `paper/` | LaTeX sources + compiled PDFs | — |
 | `data/external/` | Pantheon+SH0ES observational data | — |
 | `server/` | Express API server (proxy + pipeline results) | — |
