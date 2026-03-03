@@ -264,7 +264,59 @@ built to test.
 
 ---
 
-## 4. Current Position
+## 4. Execution Plan: Normalization Audit → M*
+
+The following sequence fills the remaining slots. Each step has a corresponding
+section in `gap17_normalization_audit.py`.
+
+### Step 1: Lock the normalization constant c
+
+Run sl2cfoam-next on GPU (RTX 4080) for equal spins j = 0.5, 1, 1.5, 2, 2.5, 3.
+Compute `R(j) = A_v^{sl2cfoam}(j) / V_j^{gap14}` for each j.
+
+- If `R(j)` is approximately constant across j: **c = mean(R)**. Done.
+- If `R(j)` varies: refit the power law and delta with the corrected spectrum.
+
+**Input:** sl2cfoam-next vertex amplitudes (JSON)
+**Output:** normalization constant c (or refitted V_j spectrum)
+
+### Step 2: Recompute G(0) and m*
+
+Rescale `V_j → c × V_j`. Re-evaluate:
+
+```
+G(0) = Σ_j V_j / (α × j(j+1))
+m*  ≈ 1.48 × α*  →  1.48 × c × α*
+```
+
+**Input:** c from Step 1, V_j from gap14, K_j from gap15
+**Output:** corrected G(0), corrected m*
+
+### Step 3: Fix the kernel convention for α
+
+Choose the convention to live in (Laplacian / EPRL / GFT condensate).
+Translate α into Planck units so m*/m_Pl is a number, not a ratio.
+
+**Input:** m*/α from Step 2, convention choice
+**Output:** m*/m_Pl
+
+### Step 4: Decide matter-coupling scope
+
+- **Minimal version:** present m*/α and the normalized spectrum as a pure
+  LQG result. Publishable as-is.
+- **Ambitious version:** sketch the scalar propagator story and where m*
+  sits as an effective pole. More complete but requires additional analysis.
+
+**Script:** `gap17_normalization_audit.py`
+**Usage:**
+```
+python gap17_normalization_audit.py                          # placeholder data
+python gap17_normalization_audit.py --data gap17_sl2cfoam_data.json  # real data
+```
+
+---
+
+## 5. Current Position (updated 2026-03-03)
 
 The project is at the point where the next steps are **scientific exploration,
 not infrastructure building**:
@@ -290,7 +342,7 @@ not infrastructure building**:
 
 ---
 
-## 5. Key Properties (Machine-Readable Summary)
+## 6. Key Properties (Machine-Readable Summary)
 
 <!-- MACHINE-READABLE: structured metadata for automated tooling -->
 
@@ -367,7 +419,12 @@ mstar_derivation:
     - id: cross_domain
       description: "single DeltaS formula across all domains"
       structural: false
-  next_gate: "normalization audit"
+  next_gate: "normalization audit (gap17_normalization_audit.py)"
+  execution_plan:
+    step1: "Lock c = A_v^{sl2cfoam} / V_j^{gap14} — constant or j-dependent?"
+    step2: "Rescale V_j → c·V_j, recompute G(0) and m* = 1.48·c·α*"
+    step3: "Choose kernel convention, translate α to Planck units → m*/m_Pl"
+    step4: "Decide scope: minimal (m*/α) or ambitious (propagator pole)"
   verification: "verify_all_claims.py"
   precision: "128-bit available for bounce regime"
   test_count: 103
