@@ -3,7 +3,9 @@
 export_results.py — Generate JSON data files from BRT Python analysis scripts.
 
 Runs computations from gap6/gap8/gap9/gap10/gap12 and constraint_analysis,
-exports results as JSON to src/data/python-results/ for the web app.
+exports results as JSON to:
+  - src/data/python-results/  (frontend imports, git-tracked)
+  - public/results/           (flat archive, git-uploadable via browser)
 
 Usage:
     python scripts/export_results.py
@@ -13,6 +15,7 @@ Dependencies: numpy, scipy (no emcee needed — MCMC summary extracted from resu
 
 import json
 import os
+import shutil
 import sys
 import numpy as np
 from scipy.integrate import quad, solve_ivp
@@ -20,15 +23,22 @@ from scipy.optimize import minimize, differential_evolution
 import warnings
 warnings.filterwarnings("ignore")
 
-# Output directory
-OUT_DIR = os.path.join(os.path.dirname(__file__), '..', 'src', 'data', 'python-results')
+# Output directories
+SCRIPT_ROOT = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.join(SCRIPT_ROOT, '..')
+OUT_DIR = os.path.join(REPO_ROOT, 'src', 'data', 'python-results')
+PUBLIC_DIR = os.path.join(REPO_ROOT, 'public', 'results')
 os.makedirs(OUT_DIR, exist_ok=True)
+os.makedirs(PUBLIC_DIR, exist_ok=True)
 
 def save_json(filename, data):
-    path = os.path.join(OUT_DIR, filename)
-    with open(path, 'w') as f:
-        json.dump(data, f, indent=2)
-    print(f"  Wrote {path} ({os.path.getsize(path)} bytes)")
+    """Write JSON to both src/data/python-results/ and public/results/."""
+    for d in [OUT_DIR, PUBLIC_DIR]:
+        path = os.path.join(d, filename)
+        with open(path, 'w') as f:
+            json.dump(data, f, indent=2)
+    src_path = os.path.join(OUT_DIR, filename)
+    print(f"  Wrote {filename} ({os.path.getsize(src_path)} bytes) -> python-results/ + public/results/")
 
 
 # =====================================================================
@@ -903,5 +913,7 @@ if __name__ == "__main__":
     export_eprl_booster()
 
     print("\n" + "=" * 60)
-    print("All JSON files written to src/data/python-results/")
+    print("All JSON files written to:")
+    print(f"  Frontend:  src/data/python-results/")
+    print(f"  Uploadable: public/results/")
     print("=" * 60)

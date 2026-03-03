@@ -212,6 +212,14 @@ def main():
     with open(summary_path, "w") as f:
         json.dump(summary, f, indent=2)
 
+    # Also write to public/results/ for easy git upload via browser
+    public_dir = os.path.join(REPO_ROOT, "public", "results")
+    os.makedirs(public_dir, exist_ok=True)
+    public_summary = os.path.join(public_dir, f"pipeline-{tier_label}.json")
+    with open(public_summary, "w") as f:
+        json.dump(summary, f, indent=2)
+    print(f"  -> Also wrote {public_summary}")
+
     print("\n" + "=" * 60)
     print("PIPELINE SUMMARY")
     print("=" * 60)
