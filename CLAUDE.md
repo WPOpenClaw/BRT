@@ -13,6 +13,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `src/contexts/` | Parameter definitions & state | `src/contexts/CLAUDE.md` |
 | `scripts/` | Pipeline, export, verification | `scripts/CLAUDE.md` |
 | `docs/` | All project documentation (SOURCE_OF_TRUTH, ROADMAP, etc.) | — |
+| `docs/BOUNDED_DRIFT_FRAMEWORK.md` | Accelerator framework value + M* readiness | — |
 | `paper/` | LaTeX sources + compiled PDFs | — |
 | `data/external/` | Pantheon+SH0ES observational data | — |
 | `server/` | Express API server (proxy + pipeline results) | — |
@@ -56,6 +57,8 @@ If any file contradicts it, `docs/SOURCE_OF_TRUTH.md` is correct.
 - "Illustrative" = no BRT formula exists, qualitative only
 - NEVER say "LQG-derived" for cosmological DeltaS amplitude
 - 128-bit precision required for bounce regime verification (`docs/SOURCE_OF_TRUTH.md` section 8)
+- The bounded drift (tanh bounding) has standalone computational value independent of BRT physics — see `docs/BOUNDED_DRIFT_FRAMEWORK.md`
+- M* derivation pipeline (gap14→15→16) is scaffolded and ready for further study; the chain is incomplete but the infrastructure accepts new steps
 
 ## Common Commands
 

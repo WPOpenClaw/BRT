@@ -156,6 +156,8 @@ A concrete checklist for arXiv submission.
 
 Bigger-picture items that aren't urgent but matter for where this goes.
 
+- **Bounded drift as an accelerator framework** — Even if BRT's physics is wrong, the `tanh(sigma)` bounding trick is a standalone computational technique with provable guarantees: no divergence, smooth phase transitions, LCDM recovery at `alpha=0`. Any model expressible as `DeltaS(params)` can use the same pipeline. This makes the framework valuable regardless of the physics outcome. See [BOUNDED_DRIFT_FRAMEWORK.md](BOUNDED_DRIFT_FRAMEWORK.md) for the full analysis.
+- **M* derivation pipeline is ready for further study** — The gap14→15→16 EPRL chain, the tiered runner, the anti-hallucination verification, and the 128-bit infrastructure are all in place. The scaffolding accepts new derivation steps without rebuilding. A future closed-form M* calculation would propagate through the existing pipeline to updated predictions automatically.
 - **Automated deployment** — Build and deploy the app on every merge to main. The CI pipeline already builds; adding a deploy step to GitHub Pages or Vercel is straightforward.
 - **LaTeX in CI** — Auto-compile the PDF so it never drifts from the source. Currently the PDF is pre-compiled.
 - **Coverage reporting** — Track test coverage trends over time as tests are added.
@@ -182,6 +184,7 @@ Every real research document should say what could go wrong:
 | [ROADMAP.md](ROADMAP.md) | Technical milestones and checkboxes |
 | [AUDIT.md](AUDIT.md) | Calculation verification and badge accuracy |
 | [SOURCE_OF_TRUTH.md](SOURCE_OF_TRUTH.md) | Canonical equations and known limitations |
+| [BOUNDED_DRIFT_FRAMEWORK.md](BOUNDED_DRIFT_FRAMEWORK.md) | Accelerator framework value and M* readiness |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | Dataset provenance and citations |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Local setup instructions |
