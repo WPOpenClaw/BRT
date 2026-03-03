@@ -598,8 +598,8 @@ log "Step 9/9: Julia packages and environment configuration..."
 # Julia packages
 if [[ -x "$JULIA_DIR/bin/julia" && -d "$SL2C_PREFIX/julia" ]]; then
   export LD_LIBRARY_PATH="$SL2C_PREFIX/lib:${LD_LIBRARY_PATH:-}"
-  # Pkg.activate() ensures we're in the default global environment, not the
-  # SL2Cfoam project (which JULIA_LOAD_PATH from env.sh may have activated).
+  # Pkg.activate() ensures we target the default global environment, not
+  # the SL2Cfoam project (which JULIA_LOAD_PATH may have activated).
   julia -e "using Pkg; Pkg.activate(); Pkg.develop(path=\"$SL2C_PREFIX/julia\"); Pkg.add(\"JSON\")" >>"$LOG" 2>&1 \
     || log "  Warning: Julia package setup had errors — check $LOG"
   log "  Julia packages configured."
@@ -701,7 +701,11 @@ export LIBRARY_PATH="$SL2CFOAM_ROOT/lib:${LIBRARY_PATH:-}"
 export CPATH="$SL2CFOAM_ROOT/include:${CPATH:-}"
 export WIGXJPF_ROOT="$SL2CFOAM_ROOT/ext/wigxjpf"
 export FASTWIGXJ_ROOT="$SL2CFOAM_ROOT/ext/fastwigxj"
-export JULIA_LOAD_PATH="$SL2CFOAM_ROOT/julia:${JULIA_LOAD_PATH:-}"
+# Note: Do NOT put $SL2CFOAM_ROOT/julia first — that makes Julia treat
+# it as the active project, breaking Pkg.develop.  Pkg.develop already
+# registers SL2Cfoam in the default environment, so we just need the
+# default load path entries (@, @v#.#, @stdlib) plus the sl2cfoam path.
+export JULIA_LOAD_PATH="@:@v#.#:@stdlib:$SL2CFOAM_ROOT/julia:${JULIA_LOAD_PATH:-}"
 
 # Project
 export PYTHONPATH="$HOME/BRT:${PYTHONPATH:-}"
