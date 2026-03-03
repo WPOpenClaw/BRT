@@ -59,7 +59,7 @@ echo ""
 # STEP 1: System dependencies
 # ══════════════════════════════════════════════════════════════════════
 
-log "Step 1/7: Checking system dependencies..."
+log "Step 1/8: Checking system dependencies..."
 
 MISSING=()
 for pkg in cmake gcc gfortran make wget git; do
@@ -88,7 +88,7 @@ echo ""
 # STEP 2: Julia
 # ══════════════════════════════════════════════════════════════════════
 
-log "Step 2/7: Checking Julia..."
+log "Step 2/8: Checking Julia..."
 
 if ! command -v julia &>/dev/null; then
     warn "Julia not found. Installing Julia 1.11..."
@@ -111,7 +111,7 @@ echo ""
 # STEP 3: Clone and build sl2cfoam-next
 # ══════════════════════════════════════════════════════════════════════
 
-log "Step 3/7: Building sl2cfoam-next..."
+log "Step 3/8: Building sl2cfoam-next..."
 
 # If installer.sh already built sl2cfoam-next, reuse it
 if [[ -f "$SL2CFOAM_DIR/lib/libsl2cfoam.so" ]]; then
@@ -197,7 +197,17 @@ echo ""
 # STEP 4: Install Julia packages
 # ══════════════════════════════════════════════════════════════════════
 
-log "Step 4/7: Installing Julia packages..."
+log "Step 4/8: Installing Julia packages..."
+
+# Detect GPU for CUDA.jl installation
+HAS_GPU=0
+if command -v nvidia-smi &>/dev/null; then
+    GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
+    log "NVIDIA GPU detected: $GPU_NAME"
+    HAS_GPU=1
+else
+    log "No NVIDIA GPU — will use CPU (OpenMP, $(nproc) threads)"
+fi
 
 julia -e "
 using Pkg
@@ -215,17 +225,37 @@ end
 # JSON for I/O
 Pkg.add(\"JSON\")
 
+# GPU acceleration: install CUDA.jl if GPU detected
+if $HAS_GPU == 1
+    println(\"Installing CUDA.jl for GPU acceleration...\")
+    Pkg.add(\"CUDA\")
+    using CUDA
+    if CUDA.functional()
+        println(\"CUDA functional: \", CUDA.name(CUDA.device()))
+        println(\"GPU acceleration will be used for vertex computations.\")
+    else
+        println(\"WARNING: CUDA.jl installed but GPU not functional.\")
+        println(\"Falling back to CPU.\")
+    end
+else
+    println(\"No GPU — skipping CUDA.jl. Using CPU with OpenMP.\")
+end
+
 println(\"Julia packages installed.\")
 "
 
-log "Julia packages ready."
+if [[ "$HAS_GPU" -eq 1 ]]; then
+    log "Julia packages ready (with GPU support)."
+else
+    log "Julia packages ready (CPU-only)."
+fi
 echo ""
 
 # ══════════════════════════════════════════════════════════════════════
 # STEP 5: Generate config
 # ══════════════════════════════════════════════════════════════════════
 
-log "Step 5/7: Generating config..."
+log "Step 5/8: Generating config..."
 
 cat > "$CONFIG_FILE" <<JSONEOF
 {
@@ -248,8 +278,12 @@ echo ""
 # STEP 6: Run the bridge
 # ══════════════════════════════════════════════════════════════════════
 
-log "Step 6/7: Running sl2cfoam-next vertex computation..."
-log "This will take 15-45 minutes depending on GPU..."
+log "Step 6/8: Running sl2cfoam-next vertex computation..."
+if [[ "$HAS_GPU" -eq 1 ]]; then
+    log "Using GPU acceleration ($GPU_NAME) — estimated 15-30 min"
+else
+    log "Using CPU (OpenMP, $(nproc) threads) — estimated 30-45 min"
+fi
 echo ""
 
 # Set library path so Julia finds libsl2cfoam
@@ -272,7 +306,36 @@ echo ""
 # STEP 7: Run analysis pipeline
 # ══════════════════════════════════════════════════════════════════════
 
-log "Step 7/7: Running analysis..."
+log "Step 7/8: GPU/CPU validation suite..."
+echo ""
+
+VALIDATION_FILE="$SCRIPT_DIR/gap16_gpu_validation.json"
+
+if [[ -f "$SCRIPT_DIR/gap16_gpu_validation.jl" ]]; then
+    log "Running 3-part validation (numerics, throughput, determinism)..."
+    julia "$SCRIPT_DIR/gap16_gpu_validation.jl" "$CONFIG_FILE" 2>&1 | tee "$SCRIPT_DIR/gap16_validation.log"
+
+    if [[ -f "$VALIDATION_FILE" ]]; then
+        # Extract overall verdict
+        VERDICT=$(python3 -c "import json; print(json.load(open('$VALIDATION_FILE'))['overall'])" 2>/dev/null || echo "UNKNOWN")
+        if [[ "$VERDICT" == "PASS" ]]; then
+            log "Validation: PASS"
+        else
+            warn "Validation: $VERDICT — check gap16_validation.log"
+        fi
+    else
+        warn "Validation script ran but produced no output file."
+    fi
+else
+    warn "gap16_gpu_validation.jl not found — skipping validation."
+fi
+echo ""
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 8: Analysis pipeline
+# ══════════════════════════════════════════════════════════════════════
+
+log "Step 8/8: Running analysis..."
 
 echo ""
 log "--- gap16 analysis pipeline ---"
@@ -292,9 +355,11 @@ log "DONE"
 log "════════════════════════════════════════════════════"
 log ""
 log "Output files:"
-log "  $OUTPUT_FILE          — raw vertex data"
-log "  $SCRIPT_DIR/gap16_sl2cfoam.log    — computation log"
-log "  $SCRIPT_DIR/gap16_analysis.log    — analysis log"
+log "  $OUTPUT_FILE                       — raw vertex data"
+log "  $SCRIPT_DIR/gap16_gpu_validation.json  — GPU/CPU validation results"
+log "  $SCRIPT_DIR/gap16_sl2cfoam.log         — computation log"
+log "  $SCRIPT_DIR/gap16_validation.log       — validation log"
+log "  $SCRIPT_DIR/gap16_analysis.log         — analysis log"
 log ""
 log "Next steps:"
 log "  1. Check gap16_analysis.log Section 2 for Dl=0 cross-validation"

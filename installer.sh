@@ -488,6 +488,21 @@ if [[ -x "$JULIA_DIR/bin/julia" && -d "$SL2C_PREFIX/julia" ]]; then
   julia -e "using Pkg; Pkg.develop(path=\"$SL2C_PREFIX/julia\"); Pkg.add(\"JSON\")" >>"$LOG" 2>&1 \
     || log "  Warning: Julia package setup had errors — check $LOG"
   log "  Julia packages configured."
+
+  # GPU acceleration: install CUDA.jl if an NVIDIA GPU is detected
+  if command -v nvidia-smi &>/dev/null; then
+    GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
+    log "  NVIDIA GPU detected: $GPU_NAME"
+    log "  Installing CUDA.jl for GPU-accelerated vertex computations..."
+    julia -e 'using Pkg; Pkg.add("CUDA"); using CUDA; println("  CUDA functional: ", CUDA.functional())' >>"$LOG" 2>&1 \
+      || log "  Warning: CUDA.jl install had errors — GPU acceleration unavailable"
+
+    # Note: SL2CfoamGPU is part of sl2cfoam-next's Julia module, not a separate package.
+    # The bridge script (gap16_sl2cfoam_bridge.jl) loads it automatically when CUDA is available.
+    log "  GPU packages configured. gap16 bridge will auto-detect and use GPU."
+  else
+    log "  No NVIDIA GPU detected — gap16 will use CPU (OpenMP, $(nproc) threads)."
+  fi
 else
   log "  Warning: Skipping Julia package setup (Julia or sl2cfoam-next missing)."
 fi
@@ -575,6 +590,13 @@ if [[ -f "$SL2C_PREFIX/lib/libsl2cfoam.so" ]]; then
   log "  [OK] libsl2cfoam.so"
 else
   log "  [WARN] libsl2cfoam.so not built (gap16 will need --mock)"
+fi
+
+if command -v nvidia-smi &>/dev/null; then
+  GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
+  log "  [OK] NVIDIA GPU: $GPU_NAME (gap16 will use GPU acceleration)"
+else
+  log "  [INFO] No NVIDIA GPU — gap16 will use CPU (OpenMP, $(nproc) threads)"
 fi
 
 if [[ "$ERRORS" -gt 0 ]]; then
