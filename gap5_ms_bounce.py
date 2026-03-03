@@ -754,7 +754,7 @@ def integrate_single_mode(k_val, N_start, N_end, pump_of_N, aH_of_N, z_eff_of_N,
     sol = solve_ivp(
         rhs, (N_start, N_end), y0,
         method=primary_method,
-        rtol=1e-10, atol=1e-13,
+        rtol=1e-9, atol=1e-12,
         dense_output=False,
     )
 
@@ -763,7 +763,7 @@ def integrate_single_mode(k_val, N_start, N_end, pump_of_N, aH_of_N, z_eff_of_N,
         sol = solve_ivp(
             rhs, (N_start, N_end), y0,
             method=fallback_method,
-            rtol=1e-9, atol=1e-12,
+            rtol=1e-8, atol=1e-11,
             dense_output=False,
         )
         method_used = fallback_method if sol.success else 'FAIL'
@@ -1094,34 +1094,52 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
         )
         return idx, res
 
-    if n_workers > 1 and len(num_tasks) > 1:
+    def _tally_result(idx, res):
+        nonlocal n_fail, n_radau, n_dop853, total_steps
+        results[idx] = res
+        if res['method'] == 'FAIL':
+            n_fail += 1
+        elif res['method'] == 'Radau':
+            n_radau += 1
+        else:
+            n_dop853 += 1
+        total_steps += res.get('n_steps', 0)
+
+    remaining_tasks = list(num_tasks)
+
+    if n_workers > 1 and len(remaining_tasks) > 1:
         if verbose:
             print("    Parallel integration: {} modes across {} workers".format(
-                len(num_tasks), n_workers))
-        with ProcessPoolExecutor(max_workers=n_workers) as pool:
-            futures = {pool.submit(_integrate_task, t): t for t in num_tasks}
-            for future in as_completed(futures):
-                idx, res = future.result()
-                results[idx] = res
-                if res['method'] == 'FAIL':
-                    n_fail += 1
-                elif res['method'] == 'Radau':
-                    n_radau += 1
-                else:
-                    n_dop853 += 1
-                total_steps += res.get('n_steps', 0)
-    else:
-        # Single-threaded fallback
-        for task in num_tasks:
+                len(remaining_tasks), n_workers))
+        try:
+            with ProcessPoolExecutor(max_workers=n_workers) as pool:
+                futures = {pool.submit(_integrate_task, t): t for t in remaining_tasks}
+                done_idxs = set()
+                for future in as_completed(futures, timeout=3600):
+                    try:
+                        idx, res = future.result(timeout=600)
+                        _tally_result(idx, res)
+                        done_idxs.add(idx)
+                    except Exception as e:
+                        task = futures[future]
+                        print("    WARNING: Worker failed on mode idx={}: {}".format(
+                            task[0], e))
+                        n_fail += 1
+                remaining_tasks = [t for t in remaining_tasks if t[0] not in done_idxs]
+        except Exception as e:
+            print("    WARNING: ProcessPoolExecutor error: {}".format(e))
+            print("    Falling back to sequential for {} remaining modes".format(
+                len(remaining_tasks)))
+
+    # Sequential fallback for single-worker mode or any modes that failed above
+    for task in remaining_tasks:
+        try:
             idx, res = _integrate_task(task)
-            results[idx] = res
-            if res['method'] == 'FAIL':
-                n_fail += 1
-            elif res['method'] == 'Radau':
-                n_radau += 1
-            else:
-                n_dop853 += 1
-            total_steps += res.get('n_steps', 0)
+            _tally_result(idx, res)
+        except Exception as e:
+            print("    WARNING: Mode idx={} failed sequentially: {}".format(task[0], e))
+            results[task[0]] = {'k': task[1], 'Pk': 0.0, 'method': 'FAIL', 'n_steps': 0}
+            n_fail += 1
 
     if verbose:
         print("    Integration: {} IR, {} numerical ({} DOP853, {} Radau, {} failed), {} UV".format(
