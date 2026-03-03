@@ -23,7 +23,18 @@ Architecture:
 
 Domain: quantum gravity / spin foam / normalization
 Tier: moderate (~5 min analysis; sl2cfoam GPU compute time separate)
-Status: derived (analysis pipeline; extends gap14-15-16 chain)
+Status: HYPOTHESIS (analysis pipeline only — no physical predictions until
+        sl2cfoam-next data replaces placeholders and normalization is locked)
+
+IMPORTANT — Derivation status of each component:
+    V_j from gap14:         DERIVED (published formula, verified)
+    K_j from gap15:         DERIVED (published formula, verified)
+    R(j) = A_v / V_j:      DERIVED (ratio of computed quantities)
+    c (normalization):      HYPOTHESIS until sl2cfoam data fills this slot
+    G(0) formula:           HYPOTHESIS (GFT condensate ansatz, not derived from EPRL)
+    m* = 1.48 × α*:        HYPOTHESIS (coefficient from Gielen 2016 condensate model)
+    m*/m_Pl:                HYPOTHESIS (requires convention choice + matter coupling)
+    j₀ and C:              DERIVED (from gap14/gap15 data, no free parameters)
 
 Provenance:
     γ = 0.237532957 (isolated horizon black-hole entropy, Meissner 2004)
@@ -97,27 +108,74 @@ def load_sl2cfoam_data(filepath):
     """
     Load sl2cfoam-next vertex amplitude data from JSON.
 
-    Expected format:
+    Accepts two formats:
+
+    FORMAT A (sl2cfoam-next native — preferred):
+    {
+        "gamma": 0.237532957,
+        "face_amplitude": "sl2cfoam_default",
+        "edge_amplitude": "sl2cfoam_default",
+        "vertex_type": "Lorentzian_EPRL",
+        "spins": [
+            {"j": 0.5, "Av_real": ..., "Av_imag": ..., "Av_abs": ...},
+            {"j": 1.0, "Av_real": ..., "Av_imag": ..., "Av_abs": ...},
+            ...
+        ]
+    }
+
+    FORMAT B (simplified):
     {
         "gamma": 0.237532957,
         "source": "sl2cfoam-next",
         "amplitudes": {
-            "0.5": {"A_v": <float>, "Dl_max": <int>, "status": "computed"},
-            "1.0": {"A_v": <float>, "Dl_max": <int>, "status": "computed"},
+            "0.5": {"A_v": <float>, "status": "computed"},
             ...
-        },
-        "metadata": {
-            "gpu": "RTX 4080",
-            "precision": "...",
-            "date": "..."
         }
     }
     """
     with open(filepath) as f:
         data = json.load(f)
 
-    if abs(data.get("gamma", 0) - GAMMA) > 1e-6:
-        print(f"  WARNING: γ mismatch — file has {data['gamma']}, expected {GAMMA}")
+    gamma_file = data.get("gamma", 0)
+    if abs(gamma_file - GAMMA) > 1e-6:
+        print(f"  WARNING: γ mismatch — file has {gamma_file}, expected {GAMMA}")
+        print(f"  This MUST be resolved before results are physical.")
+
+    # Document face/edge amplitude conventions for normalization audit
+    face_amp = data.get("face_amplitude", "unknown")
+    edge_amp = data.get("edge_amplitude", "unknown")
+    vertex_type = data.get("vertex_type", "unknown")
+    print(f"  sl2cfoam conventions:")
+    print(f"    vertex_type:    {vertex_type}")
+    print(f"    face_amplitude: {face_amp}")
+    print(f"    edge_amplitude: {edge_amp}")
+    print(f"    γ (file):       {gamma_file}")
+    print()
+
+    # Normalize to internal format B if format A is detected
+    if "spins" in data and "amplitudes" not in data:
+        amplitudes = {}
+        for entry in data["spins"]:
+            j_str = str(entry["j"])
+            # Use Av_abs by default; fall back to |Av_real + i*Av_imag|
+            if "Av_abs" in entry:
+                A_v = entry["Av_abs"]
+            elif "Av_real" in entry and "Av_imag" in entry:
+                A_v = np.sqrt(entry["Av_real"]**2 + entry["Av_imag"]**2)
+            elif "Av_real" in entry:
+                A_v = abs(entry["Av_real"])
+            else:
+                print(f"  WARNING: No amplitude data for j={entry['j']}")
+                continue
+            amplitudes[j_str] = {
+                "A_v": A_v,
+                "status": "computed",
+                "Av_real": entry.get("Av_real"),
+                "Av_imag": entry.get("Av_imag"),
+                "Av_abs": entry.get("Av_abs"),
+            }
+        data["amplitudes"] = amplitudes
+        data["source"] = data.get("source", "sl2cfoam-next")
 
     return data
 
@@ -498,11 +556,15 @@ def print_summary(c, G0, G0_eprl, m_star, j0, C_pred, sl2cfoam_data):
     print()
 
     # Machine-readable output
+    c_status = "undetermined"
+    if c is not None:
+        c_status = "placeholder" if is_placeholder else "locked"
     results = {
         "script": "gap17_normalization_audit.py",
+        "status": "HYPOTHESIS" if is_placeholder else "derived",
         "gamma": GAMMA,
         "c": c,
-        "c_status": "locked" if c is not None else "undetermined",
+        "c_status": c_status,
         "G0_laplacian": G0,
         "G0_eprl": G0_eprl,
         "m_star_over_alpha": m_star,

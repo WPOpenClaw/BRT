@@ -160,17 +160,25 @@ The pipeline has produced validated numerical results at Δl = 0:
 
 **Power law:** `K_j ~ j^(2.77)`.
 
-**Derived quantities:**
+**Quantities derived from gap14/gap15 (no free parameters):**
 
-| Quantity | Value | Significance |
-|----------|-------|-------------|
-| Dynamical area gap j₀ | 1 | `argmax(V_j/K_j)` — not put in by hand |
-| Holographic coefficient C (Δl=0) | 5.59 | 3.2% below C_obs = 5.77 |
-| Holographic coefficient C (if j₀=2) | 5.78 | 0.1% match to C_obs — ideal closure |
-| Enhancement needed for j₀ shift | ~4.3× on V(2)/V(1) | Quantified threshold for higher-Δl |
-| Parity selection rule | B₄, B₂ = 0 when (2j-i) odd | Verified symbolically via CG antisymmetry |
-| Δl=0 capture fraction | ~50% of full amplitude | Per Donà & Frisoni 2022 |
-| Induced mass m* | ~1.48 α* | Finite; from GFT condensate analysis |
+| Quantity | Value | Status | Significance |
+|----------|-------|--------|-------------|
+| Dynamical area gap j₀ | 1 | Derived | `argmax(V_j/K_j)` — not put in by hand |
+| Holographic coefficient C (Δl=0) | 5.59 | Derived | 3.2% below C_obs = 5.77 |
+| Holographic coefficient C (if j₀=2) | 5.78 | Derived | 0.1% match to C_obs — conditional on j₀ shift |
+| Enhancement needed for j₀ shift | ~4.3× on V(2)/V(1) | Derived | Quantified threshold for higher-Δl |
+| Parity selection rule | B₄, B₂ = 0 when (2j-i) odd | Derived | Verified symbolically via CG antisymmetry |
+| Δl=0 capture fraction | ~50% of full amplitude | Literature | Per Donà & Frisoni 2022 |
+
+**Quantities that remain HYPOTHESIS (require additional steps):**
+
+| Quantity | Value | Status | What's needed |
+|----------|-------|--------|---------------|
+| Normalization constant c | Unknown | Hypothesis | sl2cfoam-next data (gap17) |
+| Induced mass m* | ~1.48 α* | Hypothesis | Coefficient from Gielen 2016 GFT condensate model; not derived from EPRL |
+| G(0) propagator | Computed | Hypothesis | GFT condensate ansatz for the sum; not a first-principles EPRL result |
+| M* in physical units | Unknown | Hypothesis | Requires c + kernel convention + matter coupling |
 
 ### 2.4 What Is Ready
 
@@ -188,6 +196,7 @@ The pipeline has produced validated numerical results at Δl = 0:
 | Power law fits | Validated | V_j and K_j scaling laws confirmed |
 | Quadrature convergence | Proven | `r_max=20` identical to `r_max=50` |
 | Test suite | Passing | 103 regression tests against Python reference values |
+| Normalization audit pipeline (`gap17`) | Hypothesis | Structural pipeline ready; placeholder data only — no physical results until sl2cfoam-next runs |
 
 ### 2.5 What Is Not Complete
 
@@ -390,15 +399,18 @@ eprl_pipeline:
     gap_percentage: 3.2
     C_if_j0_equals_2: 5.78
     enhancement_needed: "4.3x on V(2)/V(1)"
-    induced_mass: "m* ~ 1.48 alpha*"
+    induced_mass:
+      value: "m* ~ 1.48 alpha*"
+      status: "HYPOTHESIS — coefficient from Gielen 2016 GFT condensate, not derived from EPRL"
     parity_rule: "B4, B2 vanish when (2j-i) odd"
-    Dl0_capture: "~50% of full amplitude"
+    Dl0_capture: "~50% of full amplitude (Dona & Frisoni 2022)"
 
 mstar_derivation:
   target: "M* ~ 10^{-61} M_Pl from first principles"
-  current_status: "partially_complete"
+  current_status: "HYPOTHESIS — pipeline ready, physical results pending"
   pipeline_ready: true
   scripts_derived: ["gap14", "gap15", "gap16"]
+  scripts_hypothesis: ["gap17"]
   scripts_observational: ["gap6", "gap7", "gap4"]
   missing_steps:
     - id: normalization
@@ -421,10 +433,10 @@ mstar_derivation:
       structural: false
   next_gate: "normalization audit (gap17_normalization_audit.py)"
   execution_plan:
-    step1: "Lock c = A_v^{sl2cfoam} / V_j^{gap14} — constant or j-dependent?"
-    step2: "Rescale V_j → c·V_j, recompute G(0) and m* = 1.48·c·α*"
-    step3: "Choose kernel convention, translate α to Planck units → m*/m_Pl"
-    step4: "Decide scope: minimal (m*/α) or ambitious (propagator pole)"
+    step1: "Lock c = A_v^{sl2cfoam} / V_j^{gap14} — constant or j-dependent? [DERIVED once data exists]"
+    step2: "Rescale V_j → c·V_j, recompute G(0) and m* = 1.48·c·α* [HYPOTHESIS — GFT ansatz]"
+    step3: "Choose kernel convention, translate α to Planck units → m*/m_Pl [HYPOTHESIS — convention choice]"
+    step4: "Decide scope: minimal (m*/α) or ambitious (propagator pole) [HYPOTHESIS]"
   verification: "verify_all_claims.py"
   precision: "128-bit available for bounce regime"
   test_count: 103

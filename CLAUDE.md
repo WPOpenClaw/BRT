@@ -41,7 +41,7 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap16_full_vertex.py` | Full Dl EPRL vertex analysis | quantum_gravity | moderate | 5 | derived |
 | `verify_all_claims.py` | Anti-hallucination verification | multi-domain | moderate | 15 | derived |
 | `constraint_analysis.py` | Joint constraint analysis | cosmology | light | 0.3 | derived |
-| `gap17_normalization_audit.py` | sl2cfoam normalization → M* | quantum_gravity | moderate | 5 | derived |
+| `gap17_normalization_audit.py` | sl2cfoam normalization → M* | quantum_gravity | moderate | 5 | hypothesis |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
 **Status:** derived = from BRT/LQG equations; phenomenological = free parameters; illustrative = qualitative only.
