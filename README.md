@@ -486,7 +486,7 @@ Charts label observed data, BRT model curves, and derived quantities separately.
 
 ### Fresh Ubuntu Install (Full Automated Setup)
 
-If you are starting from a **clean Ubuntu system** (22.04 or 24.04 recommended) with nothing pre-installed, use the one-command installer. It handles everything: system packages, DNS, git, Python 3.10+, Node.js 20, Julia 1.10.7, JupyterLab, sl2cfoam-next, and all project dependencies.
+If you are starting from a **clean Ubuntu system** (22.04, 24.04, or 25.04) with nothing pre-installed, use the one-command installer. It handles everything: system packages, DNS, git, Python 3.10+, Node.js 20, Julia 1.11.5, JupyterLab, sl2cfoam-next, and all project dependencies.
 
 ```bash
 # Download and run the installer (requires sudo)
@@ -501,7 +501,7 @@ The installer will:
 3. Clone the BRT repository into `~/BRT`
 4. Install Python 3.10+ (system or via deadsnakes PPA) and create a virtual environment
 5. Install Node.js 20 (via nvm)
-6. Install Julia 1.10.7
+6. Install Julia 1.11.5
 7. Install all Python and JS dependencies (including JupyterLab)
 8. Build sl2cfoam-next (for gap16 quantum gravity calculations)
 9. Configure environment variables and shell integration
@@ -571,21 +571,24 @@ pdflatex bounded_resonance_theory.tex
 
 ## Troubleshooting (Ubuntu Setup)
 
-### `execstack`: Unable to locate package
+### Julia `libopenlibm` executable stack error
 
 ```
-E: Unable to locate package execstack
+ERROR: Unable to load dependent library .../libopenlibm.so
+Message: cannot enable executable stack as shared object requires: Invalid argument
 ```
 
-The `execstack` tool (from the `prelink` package) was **removed from Ubuntu 22.04+** repositories. If you see a Julia `libopenlibm` executable stack warning, you do **not** need `execstack` — use Julia **1.10.7 or later**, which fixes this issue. The installer already uses Julia 1.10.7.
+This affects **Julia 1.10.x and 1.11.0–1.11.3** on systems with **glibc 2.41+** (Ubuntu 25.04+, Arch, Fedora 43+). The bundled `libopenlibm.so` requests an executable stack, which glibc 2.41 rejects for security. See [Julia #57250](https://github.com/JuliaLang/julia/issues/57250).
 
-If you installed an older Julia manually, upgrade:
+**Fix:** Upgrade to **Julia 1.11.4+** (the installer uses 1.11.5). Do **not** try to install `execstack` — the `prelink` package was removed from Ubuntu 22.04+ repos.
 
 ```bash
 # Remove old Julia and re-run the installer
 rm -rf ~/julia
 ./installer.sh --fast
 ```
+
+The installer will detect the broken/old Julia install, remove it, and download 1.11.5 automatically.
 
 ### DNS resolution fails during install
 
