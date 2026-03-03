@@ -506,6 +506,7 @@ function recomputeBlockHash(block: {
     'CLAIM', 'COMPUTED', 'EXPECTED', 'TOLERANCE',
     'STATUS', 'DRIFT', 'DETAIL',
     'ARXIV_ID', 'ARXIV_VERSION', 'ARXIV_TITLE', 'ARXIV_PUBLISHED',
+    'AUTHOR', 'ORCID', 'ORCID_URI', 'AUTHOR_GITHUB', 'AUTHOR_VERIFIED',
     'COMPRESSION RESPONSE', 'KEY INSIGHT', 'RECOMMENDATION',
     'CHAIN ID', 'PROTOCOL', 'NOTE',
   ];
@@ -788,6 +789,51 @@ app.get('/api/verify/anchor/:file', (req: Request, res: Response) => {
   });
 });
 
+// GET /api/verify/author — verify the author identity anchor
+app.get('/api/verify/author', (_req: Request, res: Response) => {
+  const docsDir = path.join(__dirname, '..', 'docs');
+  const anchorPath = path.join(docsDir, 'AUTHOR.anchor.json');
+
+  if (!fs.existsSync(anchorPath)) {
+    return res.status(404).json({
+      error: 'No author anchor found',
+      hint: 'Run: python scripts/solace.py author-anchor <orcid> <name> --github <gh>',
+    });
+  }
+
+  const anchorData = JSON.parse(fs.readFileSync(anchorPath, 'utf-8'));
+
+  // Recompute identity hash
+  const orcid = anchorData.orcid || '';
+  const authorName = anchorData.author || '';
+  const github = anchorData.github || '';
+  let identityStr = `${orcid}:${authorName}`;
+  if (github) identityStr += `:${github}`;
+
+  const currentHash = crypto.createHash('sha256')
+    .update(identityStr, 'utf-8')
+    .digest('hex');
+
+  const storedHash = anchorData.identity_hash;
+  const valid = currentHash === storedHash;
+
+  res.json({
+    valid,
+    author: authorName,
+    orcid,
+    orcid_uri: `https://orcid.org/${orcid}`,
+    github: github || null,
+    identity_hash_match: valid,
+    stored_hash: storedHash,
+    computed_hash: currentHash,
+    anchor_block_hash: anchorData.hash,
+    timestamp: anchorData.timestamp,
+    detail: valid
+      ? `Author identity verified: ${authorName} (ORCID: ${orcid})`
+      : 'Author identity hash mismatch — anchor may have been tampered with',
+  });
+});
+
 // -------------------------------------------------------------------
 // Pipeline results: serve JSON from src/data/python-results/ live
 // -------------------------------------------------------------------
@@ -875,6 +921,7 @@ const server = app.listen(PORT, () => {
   console.log('  GET  /api/health');
   console.log('  POST /api/verify               (.solace block/chain verification)');
   console.log('  GET  /api/verify/anchor/:file   (file anchor verification)');
+  console.log('  GET  /api/verify/author         (author identity verification)');
   console.log('  GET  /api/results              (list pipeline results)');
   console.log('  GET  /api/results/stream        (SSE live updates)');
   console.log('  GET  /api/results/:name         (fetch pipeline result)');

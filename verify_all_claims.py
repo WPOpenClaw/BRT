@@ -40,7 +40,7 @@ from pathlib import Path
 # Optional .solace integration
 try:
     sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
-    from solace import SolaceChain, SolaceAnchor
+    from solace import SolaceChain, SolaceAnchor, SolaceAuthorAnchor
     HAS_SOLACE = True
 except ImportError:
     HAS_SOLACE = False
@@ -67,8 +67,16 @@ class VerificationReport:
         self.lines = []
         self.solace_enabled = solace_enabled and HAS_SOLACE
         self.solace_chain = None
+        self.author_fields = {}
         if self.solace_enabled:
             self.solace_chain = SolaceChain(chain_prefix="BRT-VERIFY")
+            # Load author identity if anchor exists
+            author_anchor = SolaceAuthorAnchor(
+                "0009-0004-8489-0449", "Stu Art", github="WpOpenClaw"
+            )
+            valid, _ = author_anchor.verify()
+            if valid:
+                self.author_fields = author_anchor.author_fields()
 
     def add(self, status, claim_id, message):
         """Add a result: status in {PASS, FAIL, WARN, SKIP, INFO}."""
@@ -78,14 +86,17 @@ class VerificationReport:
 
         # Add to .solace chain
         if self.solace_chain is not None:
+            fields = {
+                "EVENT": "CLAIM_VERIFICATION",
+                "CLAIM": claim_id,
+                "STATUS": status,
+                "DETAIL": message,
+            }
+            # Stamp with author identity
+            fields.update(self.author_fields)
             self.solace_chain.add(
                 filename=f"verify.{claim_id}.solace",
-                fields={
-                    "EVENT": "CLAIM_VERIFICATION",
-                    "CLAIM": claim_id,
-                    "STATUS": status,
-                    "DETAIL": message,
-                },
+                fields=fields,
             )
 
     def section(self, title):
@@ -817,6 +828,15 @@ def main():
             sot_valid, sot_details = sot_anchor.verify()
             print(f"\n  SOURCE_OF_TRUTH anchor: {'VALID' if sot_valid else 'DRIFT'}")
             print(f"  {sot_details}")
+
+        # Verify AUTHOR anchor if it exists
+        author_anchor = SolaceAuthorAnchor(
+            "0009-0004-8489-0449", "Stu Art", github="WpOpenClaw"
+        )
+        if author_anchor.anchor_json_path.exists():
+            auth_valid, auth_details = author_anchor.verify()
+            print(f"\n  AUTHOR anchor: {'VALID' if auth_valid else 'TAMPERED'}")
+            print(f"  {auth_details}")
 
     # Exit code
     sys.exit(1 if report.has_failures() else 0)

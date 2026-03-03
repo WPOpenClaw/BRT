@@ -49,6 +49,7 @@ class SolaceBlock:
         "CLAIM", "COMPUTED", "EXPECTED", "TOLERANCE",
         "STATUS", "DRIFT", "DETAIL",
         "ARXIV_ID", "ARXIV_VERSION", "ARXIV_TITLE", "ARXIV_PUBLISHED",
+        "AUTHOR", "ORCID", "ORCID_URI", "AUTHOR_GITHUB", "AUTHOR_VERIFIED",
         "COMPRESSION RESPONSE", "KEY INSIGHT", "RECOMMENDATION",
         "CHAIN ID", "PROTOCOL", "NOTE",
     ]
@@ -465,6 +466,152 @@ class SolaceAnchor:
 
 
 # ═══════════════════════════════════════════════════════════════════════
+# SolaceAuthorAnchor — tamper-evident author identity via ORCID
+# ═══════════════════════════════════════════════════════════════════════
+
+class SolaceAuthorAnchor:
+    """Anchors an author's identity using ORCID for tamper-evident provenance."""
+
+    def __init__(self, orcid, name, github=None, anchor_dir=None):
+        """
+        Create an author identity anchor.
+
+        Args:
+            orcid: ORCID identifier (e.g. "0009-0004-8489-0449")
+            name: Author's name as registered on ORCID
+            github: GitHub username (optional)
+            anchor_dir: Directory for anchor files (default: docs/)
+        """
+        self.orcid = orcid
+        self.name = name
+        self.github = github
+        self.anchor_dir = Path(anchor_dir) if anchor_dir else None
+
+    @property
+    def orcid_uri(self):
+        """Full ORCID URI."""
+        return f"https://orcid.org/{self.orcid}"
+
+    def _resolve_dir(self):
+        """Resolve anchor directory."""
+        if self.anchor_dir:
+            return self.anchor_dir
+        # Default: repo docs/ directory
+        repo_root = Path(__file__).resolve().parent.parent
+        return repo_root / "docs"
+
+    @property
+    def anchor_path(self):
+        """Path to the .solace author anchor file."""
+        return self._resolve_dir() / "AUTHOR.anchor.solace"
+
+    @property
+    def anchor_json_path(self):
+        """Path to the .json author anchor metadata."""
+        return self._resolve_dir() / "AUTHOR.anchor.json"
+
+    def create(self):
+        """Create the author identity anchor.
+
+        Returns:
+            SolaceBlock representing the author anchor
+        """
+        # Hash the identity string: "ORCID:name:github"
+        identity_str = f"{self.orcid}:{self.name}"
+        if self.github:
+            identity_str += f":{self.github}"
+        identity_hash = hashlib.sha256(identity_str.encode("utf-8")).hexdigest()
+
+        fields = {
+            "EVENT": "AUTHOR_ANCHOR_CREATED",
+            "AUTHOR": self.name,
+            "ORCID": self.orcid,
+            "ORCID_URI": self.orcid_uri,
+            "AUTHOR_VERIFIED": "ORCID_PUBLIC_RECORD",
+            "IDENTITY_HASH": identity_hash,
+            "STATUS": "ANCHORED",
+            "NOTE": (
+                f"Tamper-evident author identity anchor. "
+                f"Verify at {self.orcid_uri}"
+            ),
+        }
+        if self.github:
+            fields["AUTHOR_GITHUB"] = self.github
+
+        block = SolaceBlock(
+            filename="AUTHOR.anchor.solace",
+            chain_id=f"AUTHOR-{self.orcid}-{datetime.now(timezone.utc).strftime('%Y%m%d')}",
+            fields=fields,
+        )
+
+        # Save anchor
+        anchor_dir = self._resolve_dir()
+        anchor_dir.mkdir(parents=True, exist_ok=True)
+        with open(self.anchor_path, "w") as f:
+            f.write(block.render())
+
+        # Save JSON metadata
+        data = block.to_dict()
+        data["orcid"] = self.orcid
+        data["orcid_uri"] = self.orcid_uri
+        data["author"] = self.name
+        data["github"] = self.github
+        data["identity_hash"] = identity_hash
+        with open(self.anchor_json_path, "w") as f:
+            json.dump(data, f, indent=2)
+
+        return block
+
+    def verify(self):
+        """Verify the author anchor exists and identity hash matches.
+
+        Returns:
+            (is_valid, details) tuple
+        """
+        if not self.anchor_json_path.exists():
+            return False, "No author anchor file found"
+
+        with open(self.anchor_json_path) as f:
+            anchor_data = json.load(f)
+
+        stored_hash = anchor_data.get("identity_hash")
+        if not stored_hash:
+            return False, "Author anchor missing identity_hash"
+
+        # Recompute identity hash
+        identity_str = f"{self.orcid}:{self.name}"
+        if self.github:
+            identity_str += f":{self.github}"
+        current_hash = hashlib.sha256(identity_str.encode("utf-8")).hexdigest()
+
+        if current_hash == stored_hash:
+            return True, (
+                f"MATCH — Author identity verified: {self.name} "
+                f"(ORCID: {self.orcid})"
+            )
+        else:
+            return False, (
+                f"IDENTITY MISMATCH — author anchor has been tampered with\n"
+                f"  Stored hash:  {stored_hash[:32]}...\n"
+                f"  Current hash: {current_hash[:32]}..."
+            )
+
+    def author_fields(self):
+        """Return author fields for embedding in other .solace blocks.
+
+        Use this to stamp verification chains with author identity.
+        """
+        fields = {
+            "AUTHOR": self.name,
+            "ORCID": self.orcid,
+            "ORCID_URI": self.orcid_uri,
+        }
+        if self.github:
+            fields["AUTHOR_GITHUB"] = self.github
+        return fields
+
+
+# ═══════════════════════════════════════════════════════════════════════
 # CLI — verify chains, create anchors, inspect blocks
 # ═══════════════════════════════════════════════════════════════════════
 
@@ -498,6 +645,24 @@ def main():
     )
     chain_verify.add_argument("chain", help="Path to .solace or .json chain file")
 
+    # author-anchor create
+    author_anchor = sub.add_parser(
+        "author-anchor", help="Create author identity anchor from ORCID"
+    )
+    author_anchor.add_argument("orcid", help="ORCID identifier (e.g. 0009-0004-8489-0449)")
+    author_anchor.add_argument("name", help="Author name as registered on ORCID")
+    author_anchor.add_argument("--github", default=None, help="GitHub username")
+    author_anchor.add_argument("--dir", default=None, help="Directory for anchor files")
+
+    # author-verify
+    author_verify = sub.add_parser(
+        "verify-author", help="Verify author identity anchor"
+    )
+    author_verify.add_argument("orcid", help="ORCID identifier")
+    author_verify.add_argument("name", help="Author name")
+    author_verify.add_argument("--github", default=None, help="GitHub username")
+    author_verify.add_argument("--dir", default=None, help="Directory containing anchor files")
+
     # inspect
     inspect = sub.add_parser("inspect", help="Inspect a .solace file")
     inspect.add_argument("file", help=".solace file to inspect")
@@ -526,6 +691,29 @@ def main():
         if errors:
             for err in errors:
                 print(f"  ERROR: {err}")
+        return 0 if valid else 1
+
+    elif args.command == "author-anchor":
+        anchor = SolaceAuthorAnchor(
+            args.orcid, args.name, github=args.github, anchor_dir=args.dir
+        )
+        block = anchor.create()
+        print(f"Author anchor created: {anchor.anchor_path}")
+        print(f"  Author: {args.name}")
+        print(f"  ORCID:  {args.orcid}")
+        print(f"  URI:    {anchor.orcid_uri}")
+        if args.github:
+            print(f"  GitHub: {args.github}")
+        print(f"  Identity hash: {block.fields['IDENTITY_HASH']}")
+        print()
+        print(block.render())
+
+    elif args.command == "verify-author":
+        anchor = SolaceAuthorAnchor(
+            args.orcid, args.name, github=args.github, anchor_dir=args.dir
+        )
+        valid, details = anchor.verify()
+        print(f"{'VALID' if valid else 'INVALID'}: {details}")
         return 0 if valid else 1
 
     elif args.command == "inspect":

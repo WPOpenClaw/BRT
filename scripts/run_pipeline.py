@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 
 # Optional .solace integration
 try:
-    from solace import SolaceChain
+    from solace import SolaceChain, SolaceAuthorAnchor
     HAS_SOLACE = True
 except ImportError:
     HAS_SOLACE = False
@@ -187,8 +187,16 @@ def main():
 
     # Initialize .solace chain if requested
     solace_chain = None
+    author_fields = {}
     if args.solace and HAS_SOLACE:
         solace_chain = SolaceChain(chain_prefix=f"BRT-PIPELINE-{tier_label.upper()}")
+        # Load author identity if anchor exists
+        author_anchor = SolaceAuthorAnchor(
+            "0009-0004-8489-0449", "Stu Art", github="WpOpenClaw"
+        )
+        valid, _ = author_anchor.verify()
+        if valid:
+            author_fields = author_anchor.author_fields()
 
     results = []
     overall_start = time.time()
@@ -216,16 +224,18 @@ def main():
 
         # Add to .solace chain
         if solace_chain is not None:
+            block_fields = {
+                "EVENT": "PIPELINE_SCRIPT_COMPLETED",
+                "SCRIPT": filename,
+                "STATUS": result["status"],
+                "ELAPSED": f"{result['elapsed_seconds']}s",
+                "RETURN_CODE": str(result["returncode"]),
+                "LOG_FILE": result.get("log_file", ""),
+            }
+            block_fields.update(author_fields)
             solace_chain.add(
                 filename=f"pipeline.{filename.replace('.py', '')}.solace",
-                fields={
-                    "EVENT": "PIPELINE_SCRIPT_COMPLETED",
-                    "SCRIPT": filename,
-                    "STATUS": result["status"],
-                    "ELAPSED": f"{result['elapsed_seconds']}s",
-                    "RETURN_CODE": str(result["returncode"]),
-                    "LOG_FILE": result.get("log_file", ""),
-                },
+                fields=block_fields,
             )
 
     overall_elapsed = time.time() - overall_start
