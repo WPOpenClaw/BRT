@@ -199,6 +199,26 @@ echo ""
 
 log "Step 4/8: Installing Julia packages..."
 
+# Install SL2Cfoam.jl and JSON
+# Note: JULIA_LOAD_PATH from env.sh may point at sl2cfoam-next/julia,
+# making it the active project. Pkg.activate() switches to the default
+# global environment so Pkg.develop doesn't conflict with the active project.
+julia -e "
+using Pkg
+Pkg.activate()
+sl2cfoam_julia = \"$SL2CFOAM_DIR/julia\"
+if isdir(sl2cfoam_julia)
+    println(\"Installing SL2Cfoam.jl from: \", sl2cfoam_julia)
+    Pkg.develop(path=sl2cfoam_julia)
+else
+    println(\"WARNING: Julia wrapper not found at \", sl2cfoam_julia)
+    println(\"Trying Pkg.add...\")
+    Pkg.add(\"SL2Cfoam\")
+end
+Pkg.add(\"JSON\")
+println(\"Base Julia packages installed.\")
+"
+
 # Detect GPU for CUDA.jl installation
 HAS_GPU=0
 if command -v nvidia-smi &>/dev/null; then
@@ -209,44 +229,58 @@ else
     log "No NVIDIA GPU — will use CPU (OpenMP, $(nproc) threads)"
 fi
 
-julia -e "
-using Pkg
-# Install SL2Cfoam.jl from the local build
-sl2cfoam_julia = \"$SL2CFOAM_DIR/julia\"
-if isdir(sl2cfoam_julia)
-    println(\"Installing SL2Cfoam.jl from: \", sl2cfoam_julia)
-    Pkg.develop(path=sl2cfoam_julia)
-else
-    println(\"WARNING: Julia wrapper not found at \", sl2cfoam_julia)
-    println(\"Trying Pkg.add...\")
-    Pkg.add(\"SL2Cfoam\")
-end
-
-# JSON for I/O
-Pkg.add(\"JSON\")
-
-# GPU acceleration: install CUDA.jl if GPU detected
-if $HAS_GPU == 1
-    println(\"Installing CUDA.jl for GPU acceleration...\")
-    Pkg.add(\"CUDA\")
-    using CUDA
-    if CUDA.functional()
-        println(\"CUDA functional: \", CUDA.name(CUDA.device()))
-        println(\"GPU acceleration will be used for vertex computations.\")
-    else
-        println(\"WARNING: CUDA.jl installed but GPU not functional.\")
-        println(\"Falling back to CPU.\")
-    end
-else
-    println(\"No GPU — skipping CUDA.jl. Using CPU with OpenMP.\")
-end
-
-println(\"Julia packages installed.\")
-"
-
 if [[ "$HAS_GPU" -eq 1 ]]; then
+    # Check if CUDA.jl is already installed and functional (skip expensive download)
+    CUDA_ALREADY_OK=0
+    if julia -e 'using CUDA; CUDA.functional() || exit(1)' 2>/dev/null; then
+        CUDA_ALREADY_OK=1
+        log "CUDA.jl already installed and functional — skipping download."
+    fi
+
+    if [[ "$CUDA_ALREADY_OK" -eq 0 ]]; then
+        log "Installing CUDA.jl for GPU acceleration..."
+        log "This downloads ~2-4 GB of NVIDIA CUDA artifacts on first install."
+        log "Progress is shown below (may take 10-20 min on first run)..."
+        log ""
+
+        # Stage 1: Pkg.add("CUDA")
+        log "[1/3] Downloading CUDA.jl package..."
+        if julia -e 'using Pkg; Pkg.add("CUDA"); println("CUDA.jl package added.")' 2>&1; then
+            log "[1/3] Done."
+        else
+            warn "CUDA.jl package install failed. You can retry later: julia -e 'using Pkg; Pkg.add(\"CUDA\")'"
+        fi
+
+        # Stage 2: using CUDA — triggers artifact download (the big one)
+        log "[2/3] Downloading CUDA toolkit artifacts (this is the large download)..."
+        if julia -e 'using CUDA; println("CUDA artifacts downloaded.")' 2>&1; then
+            log "[2/3] Done."
+        else
+            warn "CUDA artifact download failed. You can retry later: julia -e 'using CUDA'"
+        fi
+
+        # Stage 3: Verify GPU is functional
+        log "[3/3] Verifying GPU access..."
+        if julia -e '
+            using CUDA
+            if CUDA.functional()
+                println("  GPU: ", CUDA.name(CUDA.device()))
+                println("  CUDA runtime: ", CUDA.runtime_version())
+                println("  GPU memory: ", round(CUDA.total_memory() / 1e9, digits=1), " GB")
+            else
+                println("  WARNING: CUDA.jl loaded but GPU not functional.")
+                exit(1)
+            end
+        ' 2>&1; then
+            log "[3/3] GPU verified."
+        else
+            warn "GPU verification failed — will fall back to CPU."
+        fi
+    fi
+
     log "Julia packages ready (with GPU support)."
 else
+    log "No GPU — skipping CUDA.jl. Using CPU with OpenMP."
     log "Julia packages ready (CPU-only)."
 fi
 echo ""

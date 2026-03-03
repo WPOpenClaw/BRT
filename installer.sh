@@ -3,10 +3,11 @@
 #
 # Usage:
 #   chmod +x installer.sh
-#   ./installer.sh          # fast mode (only build if missing)
-#   ./installer.sh --fast   # same as above
-#   ./installer.sh --full   # wipe builds and rebuild everything
-#   ./installer.sh --auto   # non-interactive (no prompts, for CI)
+#   ./installer.sh              # fast mode (only build if missing)
+#   ./installer.sh --fast       # same as above
+#   ./installer.sh --full       # wipe builds and rebuild everything (preserves cached artifacts)
+#   ./installer.sh --auto       # non-interactive mode (skip all prompts)
+#   ./installer.sh --uninstall  # remove all installed components
 
 set -euo pipefail
 
@@ -18,22 +19,20 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --full) MODE="full"; shift ;;
     --fast) MODE="fast"; shift ;;
+    --uninstall) MODE="uninstall"; shift ;;
     --auto) INTERACTIVE=0; shift ;;
     -h|--help)
-      echo "Usage: ./installer.sh [--fast|--full] [--auto]"
-      echo "  --fast   Only build components that are missing (default)"
-      echo "  --full   Wipe builds and rebuild everything"
-      echo "  --auto   Non-interactive mode (skip all prompts)"
+      echo "Usage: ./installer.sh [--fast|--full|--uninstall] [--auto]"
+      echo "  --fast       Only build components that are missing (default)"
+      echo "  --full       Wipe builds and rebuild everything (preserves cached artifacts)"
+      echo "  --uninstall  Remove all installed components (Julia, sl2cfoam, venv, CUDA artifacts)"
+      echo "  --auto       Non-interactive mode (skip all prompts)"
       exit 0 ;;
     *) echo "Unknown option: $1"; exit 1 ;;
   esac
 done
 
 export DEBIAN_FRONTEND=noninteractive
-
-echo "=== BRT Scientific Environment Installer (mode: $MODE) ==="
-echo "Log: $LOG"
-echo "Started: $(date)" | tee "$LOG"
 
 log() {
   echo "[$(date +'%H:%M:%S')] $*" | tee -a "$LOG"
@@ -44,6 +43,91 @@ die() {
   echo "See full log: $LOG"
   exit 1
 }
+
+# -------------------------------------------------------------------
+# Uninstall mode: remove all installed components
+# -------------------------------------------------------------------
+if [[ "$MODE" == "uninstall" ]]; then
+  echo "=== BRT Scientific Environment — Uninstall ==="
+  echo ""
+
+  if [[ "$INTERACTIVE" -eq 1 ]]; then
+    echo "This will remove:"
+    echo "  - ~/julia                  (Julia installation)"
+    echo "  - ~/sl2cfoam-next          (sl2cfoam-next + fastwigxj tables)"
+    echo "  - ~/BRT/.venv              (Python virtual environment)"
+    echo "  - ~/.julia                 (Julia packages + CUDA artifacts)"
+    echo "  - ~/BRT/env.sh             (environment config)"
+    echo "  - ~/BRT_install.log        (install log)"
+    echo "  - env.sh references from .bashrc / .profile"
+    echo ""
+    echo "It will NOT remove:"
+    echo "  - ~/BRT                    (the Git repository itself)"
+    echo "  - System packages (cmake, gcc, etc.)"
+    echo ""
+    read -rp "Proceed with uninstall? [y/N] " confirm
+    if [[ ! "$confirm" =~ ^[Yy] ]]; then
+      echo "Uninstall cancelled."
+      exit 0
+    fi
+  fi
+
+  echo "Started: $(date)" | tee "$LOG"
+  log "Uninstalling BRT environment..."
+
+  # Julia installation
+  if [[ -d "$HOME/julia" ]]; then
+    log "  Removing ~/julia..."
+    rm -rf "$HOME/julia"
+  fi
+
+  # sl2cfoam-next (includes fastwigxj tables)
+  if [[ -d "$HOME/sl2cfoam-next" ]]; then
+    log "  Removing ~/sl2cfoam-next..."
+    rm -rf "$HOME/sl2cfoam-next"
+  fi
+
+  # Julia packages and CUDA artifacts (~/.julia)
+  if [[ -d "$HOME/.julia" ]]; then
+    JULIA_SIZE=$(du -sh "$HOME/.julia" 2>/dev/null | cut -f1)
+    log "  Removing ~/.julia ($JULIA_SIZE — includes CUDA artifacts)..."
+    rm -rf "$HOME/.julia"
+  fi
+
+  # Python venv
+  if [[ -d "$HOME/BRT/.venv" ]]; then
+    log "  Removing Python venv..."
+    rm -rf "$HOME/BRT/.venv"
+  fi
+
+  # env.sh
+  if [[ -f "$HOME/BRT/env.sh" ]]; then
+    log "  Removing env.sh..."
+    rm -f "$HOME/BRT/env.sh"
+  fi
+
+  # Remove env.sh sourcing from .bashrc and .profile
+  for rcfile in "$HOME/.bashrc" "$HOME/.profile"; do
+    if [[ -f "$rcfile" ]] && grep -q 'BRT/env.sh' "$rcfile"; then
+      log "  Removing BRT env.sh reference from $(basename "$rcfile")..."
+      sed -i '/# BRT environment/d' "$rcfile"
+      sed -i '/BRT\/env\.sh/d' "$rcfile"
+    fi
+  done
+
+  # Install log (remove last)
+  log "  Uninstall complete."
+  echo ""
+  echo "  BRT environment removed. The ~/BRT repository is untouched."
+  echo "  To reinstall: cd ~/BRT && ./installer.sh"
+  echo ""
+  echo "  To also remove the repository: rm -rf ~/BRT"
+  exit 0
+fi
+
+echo "=== BRT Scientific Environment Installer (mode: $MODE) ==="
+echo "Log: $LOG"
+echo "Started: $(date)" | tee "$LOG"
 
 # Install pip packages one-by-one with visible progress.
 # Usage: pip_install_with_progress <pip_path> <requirements_file>
@@ -441,8 +525,37 @@ log "Step 8/9: Building sl2cfoam-next stack..."
 SL2C_PREFIX="$HOME/sl2cfoam-next"
 
 if [[ "$MODE" == "full" ]]; then
-  log "  Full mode: removing existing sl2cfoam-next at $SL2C_PREFIX..."
+  log "  Full mode: rebuilding sl2cfoam-next at $SL2C_PREFIX..."
+
+  # Preserve expensive-to-regenerate artifacts across rebuilds:
+  #   - ext/fastwigxj/  (Wigner symbol lookup tables, ~minutes to generate)
+  #   - data_sl2cfoam/  (alternative fastwigxj data location)
+  # These only need regeneration if the sl2cfoam version changes significantly.
+  # Use --uninstall to remove everything including cached artifacts.
+  PRESERVED_DIRS=()
+  for cache_dir in "$SL2C_PREFIX/ext/fastwigxj" "$SL2C_PREFIX/data_sl2cfoam"; do
+    if [[ -d "$cache_dir" ]]; then
+      tmp_cache="/tmp/brt_cache_$(basename "$cache_dir")_$$"
+      log "  Preserving $cache_dir -> $tmp_cache"
+      mv "$cache_dir" "$tmp_cache"
+      PRESERVED_DIRS+=("$tmp_cache:$cache_dir")
+    fi
+  done
+
   rm -rf "$SL2C_PREFIX"
+
+  # Restore preserved artifacts
+  for entry in "${PRESERVED_DIRS[@]:-}"; do
+    if [[ -n "$entry" ]]; then
+      tmp_path="${entry%%:*}"
+      orig_path="${entry##*:}"
+      if [[ -d "$tmp_path" ]]; then
+        mkdir -p "$(dirname "$orig_path")"
+        mv "$tmp_path" "$orig_path"
+        log "  Restored $orig_path"
+      fi
+    fi
+  done
 fi
 
 cd "$HOME/BRT"
@@ -485,7 +598,9 @@ log "Step 9/9: Julia packages and environment configuration..."
 # Julia packages
 if [[ -x "$JULIA_DIR/bin/julia" && -d "$SL2C_PREFIX/julia" ]]; then
   export LD_LIBRARY_PATH="$SL2C_PREFIX/lib:${LD_LIBRARY_PATH:-}"
-  julia -e "using Pkg; Pkg.develop(path=\"$SL2C_PREFIX/julia\"); Pkg.add(\"JSON\")" >>"$LOG" 2>&1 \
+  # Pkg.activate() ensures we're in the default global environment, not the
+  # SL2Cfoam project (which JULIA_LOAD_PATH from env.sh may have activated).
+  julia -e "using Pkg; Pkg.activate(); Pkg.develop(path=\"$SL2C_PREFIX/julia\"); Pkg.add(\"JSON\")" >>"$LOG" 2>&1 \
     || log "  Warning: Julia package setup had errors — check $LOG"
   log "  Julia packages configured."
 
@@ -493,9 +608,60 @@ if [[ -x "$JULIA_DIR/bin/julia" && -d "$SL2C_PREFIX/julia" ]]; then
   if command -v nvidia-smi &>/dev/null; then
     GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
     log "  NVIDIA GPU detected: $GPU_NAME"
-    log "  Installing CUDA.jl for GPU-accelerated vertex computations..."
-    julia -e 'using Pkg; Pkg.add("CUDA"); using CUDA; println("  CUDA functional: ", CUDA.functional())' >>"$LOG" 2>&1 \
-      || log "  Warning: CUDA.jl install had errors — GPU acceleration unavailable"
+
+    # Check if CUDA.jl is already installed and functional (skip expensive download)
+    CUDA_ALREADY_OK=0
+    if julia -e 'using CUDA; CUDA.functional() || exit(1)' >>"$LOG" 2>&1; then
+      CUDA_ALREADY_OK=1
+      log "  CUDA.jl already installed and functional — skipping download."
+    fi
+
+    if [[ "$CUDA_ALREADY_OK" -eq 0 ]]; then
+      log "  Installing CUDA.jl for GPU-accelerated vertex computations..."
+      log "  This downloads ~2-4 GB of NVIDIA CUDA artifacts on first install."
+      log "  Progress is shown below (may take 10-20 min on first run)..."
+      log ""
+
+      # Stage 1: Pkg.add("CUDA") — downloads Julia package + deps
+      log "  [1/3] Downloading CUDA.jl package..."
+      if julia -e 'using Pkg; Pkg.add("CUDA"); println("CUDA.jl package added.")' 2>&1 | tee -a "$LOG"; then
+        log "  [1/3] Done."
+      else
+        log "  Warning: CUDA.jl package install failed — GPU acceleration unavailable."
+        log "  You can retry later: julia -e 'using Pkg; Pkg.add(\"CUDA\")'"
+      fi
+
+      # Stage 2: using CUDA — triggers artifact download (the big one)
+      log "  [2/3] Downloading CUDA toolkit artifacts (this is the large download)..."
+      if julia -e '
+        using CUDA
+        println("CUDA artifacts downloaded successfully.")
+      ' 2>&1 | tee -a "$LOG"; then
+        log "  [2/3] Done."
+      else
+        log "  Warning: CUDA artifact download failed — GPU acceleration unavailable."
+        log "  You can retry later: julia -e 'using CUDA'"
+      fi
+
+      # Stage 3: Verify GPU is functional
+      log "  [3/3] Verifying GPU access..."
+      if julia -e '
+        using CUDA
+        if CUDA.functional()
+          println("  GPU: ", CUDA.name(CUDA.device()))
+          println("  CUDA runtime: ", CUDA.runtime_version())
+          println("  GPU memory: ", round(CUDA.total_memory() / 1e9, digits=1), " GB")
+        else
+          println("  WARNING: CUDA.jl loaded but GPU not functional.")
+          println("  Check nvidia-smi and CUDA driver compatibility.")
+          exit(1)
+        end
+      ' 2>&1 | tee -a "$LOG"; then
+        log "  [3/3] GPU verified."
+      else
+        log "  Warning: GPU verification failed — gap16 will fall back to CPU."
+      fi
+    fi
 
     # Note: SL2CfoamGPU is part of sl2cfoam-next's Julia module, not a separate package.
     # The bridge script (gap16_sl2cfoam_bridge.jl) loads it automatically when CUDA is available.
