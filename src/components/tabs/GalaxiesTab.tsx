@@ -24,7 +24,7 @@ export default function GalaxiesTab() {
 
   const curveData = useMemo(() => {
     return sparcRotationCurve.map((d) => {
-      const v_brt_calc = d.v_bar * (1 + couplingK * Math.exp(-deltaS));
+      const v_brt_calc = d.v_bar * (1 + couplingK * (1 - Math.exp(-deltaS)));
       return {
         ...d,
         v_brt_demo: parseFloat(v_brt_calc.toFixed(1)),
@@ -35,7 +35,7 @@ export default function GalaxiesTab() {
   // Compute BRT velocities live for SPARC table
   const sparcComputed = useMemo(() => {
     return sparcData.map((d) => {
-      const v_brt = d.v_newton * (1 + couplingK * Math.exp(-deltaS));
+      const v_brt = d.v_newton * (1 + couplingK * (1 - Math.exp(-deltaS)));
       return {
         ...d,
         v_brt: parseFloat(v_brt.toFixed(1)),
@@ -52,7 +52,7 @@ export default function GalaxiesTab() {
       const M_sun = d.m_bar * 1e9;
       const g_bar = G * M_sun / (r_pc * r_pc);
       const g_obs = (d.v_obs * d.v_obs) / (r_kpc * 3.086e16 / 1e3);
-      const g_brt = g_bar * (1 + couplingK * Math.exp(-deltaS));
+      const g_brt = g_bar * (1 + couplingK * (1 - Math.exp(-deltaS)));
       return {
         galaxy: d.galaxy,
         log_g_bar: parseFloat(Math.log10(Math.max(g_bar, 1e-15)).toFixed(3)),
@@ -232,7 +232,7 @@ export default function GalaxiesTab() {
               </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-xs text-slate-400 italic mt-2">V_brt = V_bar &middot; (1 + k &middot; exp(-&Delta;S)) &mdash; k and &Delta;S are free parameters</p>
+          <p className="text-xs text-slate-400 italic mt-2">V_brt = V_bar &middot; (1 + k &middot; (1 &minus; exp(-&Delta;S))) &mdash; k and &Delta;S are free parameters</p>
         </CardContent>
       </Card>
 
@@ -298,7 +298,7 @@ export default function GalaxiesTab() {
           </Table>
           <div className="mt-3 p-3 bg-amber-950/30 rounded-lg border border-amber-800/30">
             <p className="text-sm text-amber-300/80">
-              <strong>Note:</strong> k is a free coupling parameter (not derived from LQG). With k={couplingK.toFixed(2)} and &Delta;S={deltaS.toFixed(3)}, BRT enhances velocities by ~{((couplingK * Math.exp(-deltaS)) * 100).toFixed(0)}%. This is phenomenological, not a prediction.
+              <strong>Note:</strong> k is a free coupling parameter (not derived from LQG). With k={couplingK.toFixed(2)} and &Delta;S={deltaS.toFixed(3)}, BRT enhances velocities by ~{((couplingK * (1 - Math.exp(-deltaS))) * 100).toFixed(0)}%. This is phenomenological, not a prediction.
             </p>
           </div>
         </CardContent>

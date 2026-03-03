@@ -240,13 +240,14 @@ describe('calculateCeAccumulation', () => {
 });
 
 describe('calculateGalaxyRotation', () => {
-  // V_BRT = V_bar × (1 + k × exp(-ΔS))
+  // V_BRT = V_bar × (1 + k × (1 − exp(-ΔS)))
+  // GR recovery: ΔS→0 gives V_bar; max boost: ΔS→∞ gives V_bar×(1+k)
   const cases = [
-    { v_bar: 195, k: 0.65, ds: 0.01, expected: 320.4888164277 },
-    { v_bar: 195, k: 0.65, ds: 0.05, expected: 315.5683295555 },
-    { v_bar: 195, k: 0.65, ds: 0.15, expected: 304.0947360119 },
-    { v_bar: 195, k: 0.65, ds: 0.30, expected: 288.8987094714 },
-    { v_bar: 195, k: 0.65, ds: 0.50, expected: 271.8777611186 },
+    { v_bar: 195, k: 0.65, ds: 0.01, expected: 196.2611835723 },
+    { v_bar: 195, k: 0.65, ds: 0.05, expected: 201.1816704445 },
+    { v_bar: 195, k: 0.65, ds: 0.15, expected: 212.6552639881 },
+    { v_bar: 195, k: 0.65, ds: 0.30, expected: 227.8512905286 },
+    { v_bar: 195, k: 0.65, ds: 0.50, expected: 244.8722388814 },
   ];
 
   for (const { v_bar, k, ds, expected } of cases) {

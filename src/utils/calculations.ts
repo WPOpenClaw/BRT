@@ -119,10 +119,11 @@ export function calculateDeltaS_LQG(rho: number, rho_c: number = 2.11e96): numbe
   return Math.sqrt(Math.min(rho / rho_c, 1));
 }
 
-// Galaxy rotation: V_BRT = V_bar × (1 + k × exp(−ΔS))
+// Galaxy rotation: V_BRT = V_bar × (1 + k × (1 − exp(−ΔS)))
+// Correct limits: ΔS→0 → V_bar (GR recovery); ΔS→∞ → V_bar×(1+k) (max boost)
 // k is an EXPLICIT free parameter — not derived from LQG
 export function calculateGalaxyRotation(v_bar: number, k: number, deltaS: number): number {
-  return v_bar * (1 + k * Math.exp(-deltaS));
+  return v_bar * (1 + k * (1 - Math.exp(-deltaS)));
 }
 
 // Neutron star radius: R_BRT = R_std × (1 + P / (1 + ΔS × 1000))
