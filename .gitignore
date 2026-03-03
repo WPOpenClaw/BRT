@@ -43,6 +43,7 @@ external/
 # Gap16 pipeline outputs (generated at runtime, machine-specific)
 gap16_vertex_data.json
 gap16_config.json
+gap16_gpu_validation.json
 gap16_*.log
 
 # Claude Code context cache (generated, machine-specific)
