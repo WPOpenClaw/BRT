@@ -19,6 +19,13 @@ import sys
 import time
 from datetime import datetime, timezone
 
+# Optional .solace integration
+try:
+    from solace import SolaceChain
+    HAS_SOLACE = True
+except ImportError:
+    HAS_SOLACE = False
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS_DIR = os.path.join(REPO_ROOT, "results")
 
@@ -132,6 +139,10 @@ def main():
         "--skip-verify", action="store_true",
         help="Skip Pantheon data verification before heavy runs",
     )
+    parser.add_argument(
+        "--solace", action="store_true",
+        help="Emit .solace tamper-evident provenance chain for pipeline results",
+    )
     args = parser.parse_args()
 
     if not args.tier and not args.gap:
@@ -174,6 +185,11 @@ def main():
     print(f"  Output:    {run_dir}")
     print("=" * 60)
 
+    # Initialize .solace chain if requested
+    solace_chain = None
+    if args.solace and HAS_SOLACE:
+        solace_chain = SolaceChain(chain_prefix=f"BRT-PIPELINE-{tier_label.upper()}")
+
     results = []
     overall_start = time.time()
 
@@ -197,6 +213,20 @@ def main():
         result = run_script(script_path, log_path)
         results.append(result)
         print(f"  {result['status']} ({result['elapsed_seconds']:.1f}s)")
+
+        # Add to .solace chain
+        if solace_chain is not None:
+            solace_chain.add(
+                filename=f"pipeline.{filename.replace('.py', '')}.solace",
+                fields={
+                    "EVENT": "PIPELINE_SCRIPT_COMPLETED",
+                    "SCRIPT": filename,
+                    "STATUS": result["status"],
+                    "ELAPSED": f"{result['elapsed_seconds']}s",
+                    "RETURN_CODE": str(result["returncode"]),
+                    "LOG_FILE": result.get("log_file", ""),
+                },
+            )
 
     overall_elapsed = time.time() - overall_start
 
@@ -235,6 +265,19 @@ def main():
         print(f"  Skipped:    {summary['skipped']}")
     print(f"  Results:    {run_dir}")
     print("=" * 60)
+
+    # Save .solace provenance chain
+    if solace_chain is not None:
+        solace_path = os.path.join(run_dir, "provenance.solace")
+        solace_file, json_file = solace_chain.save(solace_path)
+        valid, errors = solace_chain.verify_all()
+        print(f"\n.solace provenance chain: {solace_file}")
+        print(f"  Blocks: {len(solace_chain.blocks)}")
+        print(f"  Chain integrity: {'VALID' if valid else 'BROKEN'}")
+        if errors:
+            for err in errors:
+                print(f"  ERROR: {err}")
+        print(f"  JSON metadata: {json_file}")
 
     sys.exit(1 if summary["failed"] > 0 else 0)
 
