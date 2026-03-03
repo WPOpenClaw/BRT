@@ -223,9 +223,21 @@ make all                            # Full pipeline: export → lint → test �
 ### Python Setup
 
 ```bash
-pip install -r requirements.txt     # Core: numpy, scipy, mpmath, emcee, numba
+pip install -r requirements.txt     # Core: numpy, scipy, mpmath, emcee, numba + JupyterLab
 # Optional: pip install jax[cuda12_pip]   (GPU acceleration for gap5)
 ```
+
+### JupyterLab (Interactive Analysis)
+
+JupyterLab is included in the Python dependencies for interactive exploration, computation, and sharing results:
+
+```bash
+cd ~/BRT
+source .venv/bin/activate
+jupyter lab                          # Opens in browser at localhost:8888
+```
+
+All BRT modules are available inside notebooks — run gap scripts interactively, visualize results, and export to colleagues.
 
 ### Running Gap Scripts
 
@@ -298,6 +310,14 @@ npm run test          # Vitest (single run)
 npm run test:watch    # Vitest (watch mode)
 npm run server        # Express API server (port 3001)
 npm run dev:full      # Dev server + API server together
+```
+
+### Jupyter
+
+```bash
+jupyter lab                          # JupyterLab UI (port 8888)
+jupyter notebook                     # Classic notebook interface
+jupyter lab --no-browser --port 8888 # Headless (for remote/VM access)
 ```
 
 ### Context Cache (for Claude Code)

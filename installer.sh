@@ -348,7 +348,7 @@ cd "$HOME/BRT"
 if [[ -f "requirements.txt" ]]; then
   "$VENV_DIR/bin/pip" install -r requirements.txt >>"$LOG" 2>&1 \
     || die "pip install -r requirements.txt failed"
-  log "  Python dependencies installed."
+  log "  Python dependencies installed (includes JupyterLab)."
 else
   log "  Warning: requirements.txt not found, skipping Python deps."
 fi
@@ -546,4 +546,7 @@ echo "    cd ~/BRT && python scripts/run_pipeline.py --tier light"
 echo
 echo "  Start the web app:"
 echo "    cd ~/BRT && npm run dev"
+echo
+echo "  Launch JupyterLab (for interactive analysis):"
+echo "    cd ~/BRT && jupyter lab"
 echo
