@@ -486,7 +486,7 @@ Charts label observed data, BRT model curves, and derived quantities separately.
 
 ### Fresh Ubuntu Install (Full Automated Setup)
 
-If you are starting from a **clean Ubuntu system** (20.04+) with nothing pre-installed, use the one-command installer. It handles everything: system packages, DNS, git, Python 3.10, Node.js 20, Julia 1.10, sl2cfoam-next, and all project dependencies.
+If you are starting from a **clean Ubuntu system** (22.04 or 24.04 recommended) with nothing pre-installed, use the one-command installer. It handles everything: system packages, DNS, git, Python 3.10+, Node.js 20, Julia 1.10.7, JupyterLab, sl2cfoam-next, and all project dependencies.
 
 ```bash
 # Download and run the installer (requires sudo)
@@ -499,10 +499,10 @@ The installer will:
 1. Install all system packages (git, curl, build tools, math libraries)
 2. Fix DNS resolution if broken
 3. Clone the BRT repository into `~/BRT`
-4. Install Python 3.10 (via deadsnakes PPA) and create a virtual environment
+4. Install Python 3.10+ (system or via deadsnakes PPA) and create a virtual environment
 5. Install Node.js 20 (via nvm)
-6. Install Julia 1.10.4
-7. Install all Python and JS dependencies
+6. Install Julia 1.10.7
+7. Install all Python and JS dependencies (including JupyterLab)
 8. Build sl2cfoam-next (for gap16 quantum gravity calculations)
 9. Configure environment variables and shell integration
 
@@ -566,6 +566,80 @@ pdflatex bounded_resonance_theory.tex
 ```
 
 (Run twice for cross-references and table of contents.)
+
+---
+
+## Troubleshooting (Ubuntu Setup)
+
+### `execstack`: Unable to locate package
+
+```
+E: Unable to locate package execstack
+```
+
+The `execstack` tool (from the `prelink` package) was **removed from Ubuntu 22.04+** repositories. If you see a Julia `libopenlibm` executable stack warning, you do **not** need `execstack` — use Julia **1.10.7 or later**, which fixes this issue. The installer already uses Julia 1.10.7.
+
+If you installed an older Julia manually, upgrade:
+
+```bash
+# Remove old Julia and re-run the installer
+rm -rf ~/julia
+./installer.sh --fast
+```
+
+### DNS resolution fails during install
+
+The installer auto-detects and fixes broken DNS (common on fresh VMs). If it doesn't resolve, manually set DNS before running the installer:
+
+```bash
+sudo tee /etc/resolv.conf <<< $'nameserver 1.1.1.1\nnameserver 8.8.8.8'
+```
+
+### Python venv creation fails
+
+On Ubuntu 22.04+, `python3-venv` may not be installed by default:
+
+```bash
+sudo apt install -y python3-venv python3-dev
+```
+
+On Ubuntu 20.04, the system Python is 3.8 (too old). The installer uses the deadsnakes PPA to install Python 3.10 automatically. If deadsnakes fails:
+
+```bash
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install -y python3.10 python3.10-venv python3.10-dev
+```
+
+### sl2cfoam-next build fails (missing linker symbols)
+
+The installer runs a two-pass build with automatic Makefile patching. If you're building manually and see undefined symbol errors:
+
+```bash
+# Rebuild with explicit linker flags (no MKL)
+cd ~/sl2cfoam-next
+make clean
+make -j$(nproc) BLAS=system
+```
+
+If that still fails, ensure all math libraries are installed:
+
+```bash
+sudo apt install -y libopenblas-dev libgmp-dev libmpfr-dev libmpc-dev libgsl-dev libomp-dev
+```
+
+### Minimum system requirements
+
+The full pipeline (including heavy-tier MCMC) runs comfortably on modest hardware:
+
+| Resource | Minimum | Recommended |
+|----------|---------|-------------|
+| RAM | 4 GB | 8 GB+ |
+| CPU | 2 cores | 4 cores+ |
+| Disk | 5 GB | 10 GB |
+| GPU | Not required | NVIDIA (optional, for JAX acceleration) |
+
+Tested on: Ubuntu 22.04 VM with 4 GB RAM, dual-core CPU, no GPU passthrough.
 
 ---
 
