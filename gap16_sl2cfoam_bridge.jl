@@ -53,6 +53,29 @@ using JSON
 using Dates
 
 # ──────────────────────────────────────────────────────────────────────
+# GPU detection: load SL2CfoamGPU + CUDA if available
+# ──────────────────────────────────────────────────────────────────────
+
+USE_GPU = false
+try
+    @eval using CUDA
+    if CUDA.functional()
+        @eval using SL2CfoamGPU
+        global USE_GPU = true
+        println("GPU detected: $(CUDA.name(CUDA.device()))")
+        println("  CUDA version: $(CUDA.runtime_version())")
+        println("  Using SL2CfoamGPU for vertex contractions")
+    else
+        println("CUDA.jl loaded but no functional GPU — using CPU")
+    end
+catch e
+    println("GPU acceleration not available (CUDA.jl or SL2CfoamGPU not installed)")
+    println("  To enable: julia -e 'using Pkg; Pkg.add(\"CUDA\"); Pkg.add(\"SL2CfoamGPU\")'")
+    println("  Continuing with CPU (OpenMP threads: $(Threads.nthreads()))")
+end
+println()
+
+# ──────────────────────────────────────────────────────────────────────
 # Parse config
 # ──────────────────────────────────────────────────────────────────────
 
@@ -147,7 +170,12 @@ for j in j_values
 
         # Compute vertex tensor
         # vertex_compute returns a Vertex object with .a (5D array)
-        v = vertex_compute(spins, Dl)
+        # GPU path: use vertex_compute on GPU when available
+        if USE_GPU
+            v = vertex_compute(spins, Dl; GPU=true)
+        else
+            v = vertex_compute(spins, Dl)
+        end
 
         dt = time() - t0
 

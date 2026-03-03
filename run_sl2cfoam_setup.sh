@@ -199,6 +199,16 @@ echo ""
 
 log "Step 4/7: Installing Julia packages..."
 
+# Detect GPU for CUDA.jl installation
+HAS_GPU=0
+if command -v nvidia-smi &>/dev/null; then
+    GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
+    log "NVIDIA GPU detected: $GPU_NAME"
+    HAS_GPU=1
+else
+    log "No NVIDIA GPU — will use CPU (OpenMP, $(nproc) threads)"
+fi
+
 julia -e "
 using Pkg
 # Install SL2Cfoam.jl from the local build
@@ -215,10 +225,30 @@ end
 # JSON for I/O
 Pkg.add(\"JSON\")
 
+# GPU acceleration: install CUDA.jl if GPU detected
+if $HAS_GPU == 1
+    println(\"Installing CUDA.jl for GPU acceleration...\")
+    Pkg.add(\"CUDA\")
+    using CUDA
+    if CUDA.functional()
+        println(\"CUDA functional: \", CUDA.name(CUDA.device()))
+        println(\"GPU acceleration will be used for vertex computations.\")
+    else
+        println(\"WARNING: CUDA.jl installed but GPU not functional.\")
+        println(\"Falling back to CPU.\")
+    end
+else
+    println(\"No GPU — skipping CUDA.jl. Using CPU with OpenMP.\")
+end
+
 println(\"Julia packages installed.\")
 "
 
-log "Julia packages ready."
+if [[ "$HAS_GPU" -eq 1 ]]; then
+    log "Julia packages ready (with GPU support)."
+else
+    log "Julia packages ready (CPU-only)."
+fi
 echo ""
 
 # ══════════════════════════════════════════════════════════════════════
@@ -249,7 +279,11 @@ echo ""
 # ══════════════════════════════════════════════════════════════════════
 
 log "Step 6/7: Running sl2cfoam-next vertex computation..."
-log "This will take 15-45 minutes depending on GPU..."
+if [[ "$HAS_GPU" -eq 1 ]]; then
+    log "Using GPU acceleration ($GPU_NAME) — estimated 15-30 min"
+else
+    log "Using CPU (OpenMP, $(nproc) threads) — estimated 30-45 min"
+fi
 echo ""
 
 # Set library path so Julia finds libsl2cfoam
