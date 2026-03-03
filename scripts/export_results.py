@@ -373,7 +373,7 @@ def export_sparc_fits():
     def deltaS_gal(delta, alpha_gal=0.03):
         return float(np.tanh(alpha_gal * delta**GAMMA_BRIDGE))
     def V_brt(V_bar, k, ds):
-        return V_bar * (1 + k * np.exp(-ds))
+        return V_bar * (1 + k * (1 - np.exp(-ds)))
     def V_mond(V_bar, r_kpc, a0=1.2e-10):
         r_m = r_kpc * 3.086e19
         g_bar = (V_bar * 1e3)**2 / r_m

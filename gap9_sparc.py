@@ -3,7 +3,7 @@
 gap9_sparc.py — BRT rotation curve fit for SPARC galaxies
 
 BRT rotation curve model:
-    V_BRT(r) = V_bar(r) × (1 + k × exp(-ΔS_gal))
+    V_BRT(r) = V_bar(r) × (1 + k × (1 − exp(-ΔS_gal)))
 
 where:
     ΔS_gal = tanh(α_eff × δ^γ)
@@ -17,7 +17,7 @@ Data: SPARC (Lelli, McGaugh, Schombert 2016, AJ 152, 157)
   ~15-20 km/s for massive spirals).
 
 Comparison models:
-  1. BRT: V = V_bar × (1 + k × exp(-ΔS))     [1-2 free params: k, ΔS]
+  1. BRT: V = V_bar × (1 + k × (1 − exp(-ΔS)))  [1-2 free params: k, ΔS]
   2. MOND: V⁴ = V_bar⁴ + V_bar² × a₀ × r     [1 free param: a₀]
   3. NFW DM: V² = V_bar² + V_NFW²(r, c, M200)  [2 free params: c, M200]
 """
@@ -76,8 +76,9 @@ def deltaS_gal(delta, alpha_gal=0.03):
     return np.tanh(alpha_gal * delta**GAMMA_BRIDGE)
 
 def V_brt(V_bar, k, deltaS):
-    """BRT rotation velocity."""
-    return V_bar * (1 + k * np.exp(-deltaS))
+    """BRT rotation velocity: V = V_bar × (1 + k × (1 − exp(−ΔS))).
+    GR recovery: ΔS→0 → V_bar; max boost: ΔS→∞ → V_bar×(1+k)."""
+    return V_bar * (1 + k * (1 - np.exp(-deltaS)))
 
 
 # ── MOND model ───────────────────────────────────────────────────────
@@ -170,7 +171,7 @@ def fit_ugc2885_profile():
     V_bar = data[:, 2]
     V_err = data[:, 3]
 
-    # BRT: V = V_bar × (1 + k × exp(-ΔS))
+    # BRT: V = V_bar × (1 + k × (1 − exp(-ΔS)))
     # ΔS depends on local density contrast; for radial profile,
     # δ decreases with radius. Use δ(r) = δ_0 × (r_0/r)^α_r
     # where δ_0 ≈ 10^4 at r=5 kpc.
@@ -197,7 +198,7 @@ if __name__ == "__main__":
     print("BRT SPARC Rotation Curve Analysis")
     print("=" * 70)
     print("Data: 8 SPARC galaxies (Lelli, McGaugh, Schombert 2016)")
-    print("Model: V_BRT = V_bar × (1 + k × exp(-ΔS_gal))")
+    print("Model: V_BRT = V_bar × (1 + k × (1 − exp(-ΔS_gal)))")
     print("  ΔS_gal = tanh(α × δ^{:.2f}), γ = {:.2f} (bridging)".format(
         GAMMA_BRIDGE, GAMMA_BRIDGE))
 

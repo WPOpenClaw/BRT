@@ -30,20 +30,23 @@ try:
 except ImportError:
     HAS_EMCEE = False
 
-# ── JAX GPU acceleration (optional) ──────────────────────────────────
-try:
-    import jax
-    import jax.numpy as jnp
-    from jax import jit, vmap
-    from functools import partial
-    # Check if GPU is available
-    _jax_devices = jax.devices()
-    HAS_JAX = True
-    _JAX_BACKEND = _jax_devices[0].platform  # 'gpu' or 'cpu'
-    jax.config.update("jax_enable_x64", True)  # 64-bit for scientific precision
-except ImportError:
+# ── JAX GPU acceleration (optional, disable with --no-jax) ───────────
+if '--no-jax' in sys.argv:
     HAS_JAX = False
     _JAX_BACKEND = None
+else:
+    try:
+        import jax
+        import jax.numpy as jnp
+        from jax import jit, vmap
+        from functools import partial
+        _jax_devices = jax.devices()
+        HAS_JAX = True
+        _JAX_BACKEND = _jax_devices[0].platform  # 'gpu' or 'cpu'
+        jax.config.update("jax_enable_x64", True)  # 64-bit for scientific precision
+    except ImportError:
+        HAS_JAX = False
+        _JAX_BACKEND = None
 
 # ── Cosmological parameters (Planck 2018, fixed) ──────────────────────
 H0 = 67.4
@@ -370,7 +373,10 @@ if __name__ == "__main__":
         _ = float(_mu_batch_jax(jnp.array([0.1, 0.5, 1.0]), 0.03, 0.5))
         print("done.")
     else:
-        print("  JAX not available — using scipy CPU (install jax[cuda12] for ~3-5x speedup)")
+        if '--no-jax' in sys.argv:
+            print("  JAX disabled (--no-jax flag) — using scipy CPU")
+        else:
+            print("  JAX not available — using scipy CPU (install jax[cuda12] for ~3-5x speedup)")
 
     # Load data
     print("\n[0] Loading data...")
@@ -441,13 +447,26 @@ if __name__ == "__main__":
     sys.stdout.flush()
 
     if HAS_EMCEE:
+        import gc
         pos = theta0 + 1e-3 * np.random.randn(nwalkers, ndim)
         sampler = emcee.EnsembleSampler(
             nwalkers, ndim,
             lambda theta: log_posterior(theta, use_jwst=use_jwst)
         )
         t0 = time.time()
-        sampler.run_mcmc(pos, nsteps, progress=True)
+        # Run in chunks to allow GPU memory cleanup between batches
+        chunk_size = 25
+        steps_done = 0
+        while steps_done < nsteps:
+            this_chunk = min(chunk_size, nsteps - steps_done)
+            pos = sampler.run_mcmc(pos, this_chunk, progress=True)
+            steps_done += this_chunk
+            # Clear JAX caches and force GC to prevent GPU memory fragmentation
+            if HAS_JAX:
+                jax.clear_caches()
+            gc.collect()
+            print("    [{}/{}] steps done, {:.1f} min elapsed".format(
+                steps_done, nsteps, (time.time() - t0) / 60), flush=True)
         mcmc_time = time.time() - t0
 
         samples = sampler.get_chain(discard=burnin, flat=True)
