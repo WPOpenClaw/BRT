@@ -501,7 +501,7 @@ cat > "$ENV_FILE" << 'ENVEOF'
 # Compatible with both bash and sh (sourced from .bashrc and .profile)
 
 # Guard against being sourced multiple times in the same shell
-if [ -n "$BRT_ENV_LOADED" ]; then return 0 2>/dev/null || true; fi
+if [ -n "${BRT_ENV_LOADED:-}" ]; then return 0 2>/dev/null || true; fi
 export BRT_ENV_LOADED=1
 
 # Julia
