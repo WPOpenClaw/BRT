@@ -1,0 +1,276 @@
+#!/usr/bin/env bash
+#
+# run_sl2cfoam_setup.sh — Install sl2cfoam-next and run the normalization cross-check
+#
+# Usage:
+#   chmod +x run_sl2cfoam_setup.sh
+#   ./run_sl2cfoam_setup.sh
+#
+# Prerequisites:
+#   - Ubuntu 22.04+ with CUDA-capable GPU (tested on RTX 4080)
+#   - Julia >= 1.9 (will be installed if missing)
+#   - cmake, gcc, gfortran, libgsl-dev, wget
+#
+# What this script does:
+#   1. Installs system dependencies
+#   2. Clones and builds sl2cfoam-next
+#   3. Installs Julia packages (SL2Cfoam.jl, JSON)
+#   4. Generates config for the BRT normalization cross-check
+#   5. Runs the bridge script to produce gap16_vertex_data.json
+#   6. Runs the Python analysis pipeline (gap16_full_vertex.py)
+#   7. Runs the m* propagator test suite
+#
+# Estimated time: ~30 min install + ~15-45 min compute (depends on GPU)
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SL2CFOAM_DIR="$SCRIPT_DIR/external/sl2cfoam-next"
+FASTWIGXJ_DATA="$SL2CFOAM_DIR/data_sl2cfoam"
+CONFIG_FILE="$SCRIPT_DIR/gap16_config.json"
+OUTPUT_FILE="$SCRIPT_DIR/gap16_vertex_data.json"
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+log()  { echo -e "${GREEN}[sl2cfoam]${NC} $*"; }
+warn() { echo -e "${YELLOW}[sl2cfoam]${NC} $*"; }
+err()  { echo -e "${RED}[sl2cfoam]${NC} $*" >&2; }
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 0: Check we're in the right place
+# ══════════════════════════════════════════════════════════════════════
+
+if [[ ! -f "$SCRIPT_DIR/gap14_eprl_booster.py" ]]; then
+    err "Run this script from the BRT repository root."
+    err "Expected to find gap14_eprl_booster.py in $SCRIPT_DIR"
+    exit 1
+fi
+
+log "BRT repository found at $SCRIPT_DIR"
+echo ""
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 1: System dependencies
+# ══════════════════════════════════════════════════════════════════════
+
+log "Step 1/7: Checking system dependencies..."
+
+MISSING=()
+for pkg in cmake gcc gfortran make wget git; do
+    if ! command -v "$pkg" &>/dev/null; then
+        MISSING+=("$pkg")
+    fi
+done
+
+# Check for GSL (needed by sl2cfoam-next)
+if ! pkg-config --exists gsl 2>/dev/null; then
+    MISSING+=("libgsl-dev")
+fi
+
+if [[ ${#MISSING[@]} -gt 0 ]]; then
+    warn "Missing: ${MISSING[*]}"
+    warn "Installing via apt..."
+    sudo apt-get update -qq
+    sudo apt-get install -y -qq cmake gcc gfortran make wget git libgsl-dev libgmp-dev
+    log "System dependencies installed."
+else
+    log "All system dependencies present."
+fi
+echo ""
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 2: Julia
+# ══════════════════════════════════════════════════════════════════════
+
+log "Step 2/7: Checking Julia..."
+
+if ! command -v julia &>/dev/null; then
+    warn "Julia not found. Installing Julia 1.11..."
+    JULIA_URL="https://julialang-s3.julialang.org/bin/linux/x64/1.11/julia-1.11.2-linux-x86_64.tar.gz"
+    JULIA_TAR="/tmp/julia.tar.gz"
+    JULIA_DIR="/opt/julia"
+
+    wget -q "$JULIA_URL" -O "$JULIA_TAR"
+    sudo mkdir -p "$JULIA_DIR"
+    sudo tar -xzf "$JULIA_TAR" -C "$JULIA_DIR" --strip-components=1
+    sudo ln -sf "$JULIA_DIR/bin/julia" /usr/local/bin/julia
+    rm -f "$JULIA_TAR"
+    log "Julia installed: $(julia --version)"
+else
+    log "Julia found: $(julia --version)"
+fi
+echo ""
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 3: Clone and build sl2cfoam-next
+# ══════════════════════════════════════════════════════════════════════
+
+log "Step 3/7: Building sl2cfoam-next..."
+
+mkdir -p "$SCRIPT_DIR/external"
+
+if [[ -d "$SL2CFOAM_DIR" ]]; then
+    log "sl2cfoam-next already cloned at $SL2CFOAM_DIR"
+    cd "$SL2CFOAM_DIR" && git pull --ff-only 2>/dev/null || true
+else
+    log "Cloning sl2cfoam-next..."
+    git clone https://github.com/qg-cpt-marseille/sl2cfoam-next.git "$SL2CFOAM_DIR"
+fi
+
+cd "$SL2CFOAM_DIR"
+
+# Build the C library
+if [[ ! -f "$SL2CFOAM_DIR/build/libsl2cfoam.so" ]]; then
+    log "Building sl2cfoam-next C library..."
+    mkdir -p build && cd build
+
+    # Try with CUDA first, fall back to CPU-only
+    if command -v nvcc &>/dev/null; then
+        log "CUDA detected — building with GPU support"
+        cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=ON 2>&1 || {
+            warn "CUDA build failed, falling back to CPU-only"
+            cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=OFF 2>&1
+        }
+    else
+        warn "No CUDA detected — building CPU-only"
+        cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=OFF 2>&1
+    fi
+
+    make -j"$(nproc)" 2>&1
+    log "sl2cfoam-next built successfully."
+else
+    log "sl2cfoam-next already built."
+fi
+
+# Generate fastwigxj tables if not present
+if [[ ! -d "$FASTWIGXJ_DATA" ]]; then
+    log "Generating fastwigxj lookup tables (this takes a few minutes)..."
+    cd "$SL2CFOAM_DIR"
+    # The init script generates Wigner symbol tables
+    if [[ -f "$SL2CFOAM_DIR/scripts/init_data.sh" ]]; then
+        bash "$SL2CFOAM_DIR/scripts/init_data.sh" "$FASTWIGXJ_DATA"
+    else
+        mkdir -p "$FASTWIGXJ_DATA"
+        warn "No init_data.sh found — you may need to generate tables manually."
+        warn "Check: $SL2CFOAM_DIR/README.md"
+    fi
+else
+    log "fastwigxj data already present."
+fi
+
+cd "$SCRIPT_DIR"
+echo ""
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 4: Install Julia packages
+# ══════════════════════════════════════════════════════════════════════
+
+log "Step 4/7: Installing Julia packages..."
+
+julia -e "
+using Pkg
+# Install SL2Cfoam.jl from the local build
+sl2cfoam_julia = \"$SL2CFOAM_DIR/julia\"
+if isdir(sl2cfoam_julia)
+    println(\"Installing SL2Cfoam.jl from: \", sl2cfoam_julia)
+    Pkg.develop(path=sl2cfoam_julia)
+else
+    println(\"WARNING: Julia wrapper not found at \", sl2cfoam_julia)
+    println(\"Trying Pkg.add...\")
+    Pkg.add(\"SL2Cfoam\")
+end
+
+# JSON for I/O
+Pkg.add(\"JSON\")
+
+println(\"Julia packages installed.\")
+"
+
+log "Julia packages ready."
+echo ""
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 5: Generate config
+# ══════════════════════════════════════════════════════════════════════
+
+log "Step 5/7: Generating config..."
+
+cat > "$CONFIG_FILE" <<JSONEOF
+{
+  "gamma": 0.237532957,
+  "j_values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
+  "Dl_max": 8,
+  "fastwigxj_path": "$FASTWIGXJ_DATA",
+  "output_path": "$OUTPUT_FILE",
+  "accuracy": "HighAccuracy"
+}
+JSONEOF
+
+log "Config written to $CONFIG_FILE"
+log "  Dl_max = 8 (good first pass; increase to 15 for publication)"
+log "  accuracy = HighAccuracy (use VeryHighAccuracy for final run)"
+cat "$CONFIG_FILE"
+echo ""
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 6: Run the bridge
+# ══════════════════════════════════════════════════════════════════════
+
+log "Step 6/7: Running sl2cfoam-next vertex computation..."
+log "This will take 15-45 minutes depending on GPU..."
+echo ""
+
+# Set library path so Julia finds libsl2cfoam
+export LD_LIBRARY_PATH="${SL2CFOAM_DIR}/build:${LD_LIBRARY_PATH:-}"
+
+julia "$SCRIPT_DIR/gap16_sl2cfoam_bridge.jl" "$CONFIG_FILE" 2>&1 | tee "$SCRIPT_DIR/gap16_sl2cfoam.log"
+
+if [[ -f "$OUTPUT_FILE" ]]; then
+    log "Vertex data written to $OUTPUT_FILE"
+else
+    err "Bridge script failed — no output file produced."
+    err "Check gap16_sl2cfoam.log for details."
+    exit 1
+fi
+echo ""
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 7: Run analysis pipeline
+# ══════════════════════════════════════════════════════════════════════
+
+log "Step 7/7: Running analysis..."
+
+echo ""
+log "--- gap16 analysis pipeline ---"
+python3 "$SCRIPT_DIR/gap16_full_vertex.py" --data "$OUTPUT_FILE" 2>&1 | tee "$SCRIPT_DIR/gap16_analysis.log"
+
+echo ""
+log "--- m* propagator tests ---"
+python3 "$SCRIPT_DIR/test_mstar_propagator.py" 2>&1 | tee -a "$SCRIPT_DIR/gap16_analysis.log"
+
+# ══════════════════════════════════════════════════════════════════════
+# SUMMARY
+# ══════════════════════════════════════════════════════════════════════
+
+echo ""
+log "════════════════════════════════════════════════════"
+log "DONE"
+log "════════════════════════════════════════════════════"
+log ""
+log "Output files:"
+log "  $OUTPUT_FILE          — raw vertex data"
+log "  $SCRIPT_DIR/gap16_sl2cfoam.log    — computation log"
+log "  $SCRIPT_DIR/gap16_analysis.log    — analysis log"
+log ""
+log "Next steps:"
+log "  1. Check gap16_analysis.log Section 2 for Dl=0 cross-validation"
+log "     → A_v(j)/V_j ratio should be ~constant across j"
+log "  2. Check Section 3 for V(2)/V(1) enhancement ratio"
+log "     → If > 6.30, j₀ shifts from 1 to 2"
+log "  3. For publication-quality: rerun with Dl_max=15, VeryHighAccuracy"
+log ""
+log "To rerun analysis only (no recompute):"
+log "  python3 gap16_full_vertex.py --data $OUTPUT_FILE"
