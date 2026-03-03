@@ -256,6 +256,7 @@ contain:
 | Asset | Value independent of BRT |
 |-------|--------------------------|
 | Bounded-drift numerical method | Provable stability for any ODE cosmology |
+| Bounded-drift training stabiliser | `DeltaW = tanh(eta*grad)` for ML (gap18) |
 | EPRL vertex pipeline | Reproducible, verified spin-foam computation |
 | Low-spin suppression result | V(j=0.5) ~ 10^{-67} — new EPRL finding |
 | Spectral power law | V ~ 0.203 × j^(-2.24) — characterises vertex |
@@ -270,6 +271,49 @@ The bounded drift is analogous to conformal compactification in numerical
 relativity. The EPRL pipeline is analogous to lattice QCD infrastructure —
 the code and methods outlive any particular physical hypothesis they were
 built to test.
+
+### 3.1 Application to ML Training Dynamics (gap18)
+
+The bounded drift identity applies directly to gradient-based optimisation:
+
+```
+Standard SGD:     DeltaW = -eta * grad_L            (unbounded)
+Gradient clipping: DeltaW = -eta * clip(grad_L)      (bounded, discontinuous)
+Bounded drift:    DeltaW = -tanh(eta * grad_L)       (bounded, smooth, C-inf)
+```
+
+The effective learning rate under bounded drift is:
+
+```
+eta_eff(sigma) = tanh(sigma) / sigma
+```
+
+This automatically interpolates between standard GD (small gradients, `eta_eff ~ 1`)
+and signSGD (large gradients, `eta_eff ~ 0`). The three cosmological guarantees
+transfer identically:
+
+| Property | Cosmology | Training |
+|----------|-----------|----------|
+| Boundedness | `|DeltaS| < 1` always | `|DeltaW| < 1` always |
+| No blow-ups | tanh saturates at singularities | tanh saturates at gradient spikes |
+| Implicit regularisation | Stiff ODEs damped | Large gradients damped |
+| Precision gate | FP128 when DeltaS > 0.99 | FP64 when `|sigma|` > 2.65 |
+
+**Empirical results from `gap18_bounded_training.py`:**
+
+- Rosenbrock: bounded drift stable at 2454x higher learning rate than SGD
+- MLP on moons (500 samples, 2->32->32->2): same accuracy (99.6%), zero instability events
+- Max `|DeltaW|` = 0.997 at eta=2.0 (never exceeds 1; DERIVED guarantee)
+- Precision switches: 2-3 per 500 epochs (matching DeltaS > 0.99 rarity)
+
+**Literature position (March 2026):** No prior work applies `tanh(eta*grad)` as a
+general-purpose update rule with formal stability guarantees. DyT (CVPR 2025) applies
+tanh to activations. SoftAdaClip uses it for differential privacy. The cosmological
+connection is entirely novel. See `gap18_bounded_training.py` references for details.
+
+**Origin:** The bounded drift framework was originally developed as an anti-hallucination
+mechanism for agentic AI before its physics applications were discovered.
+See `docs/AI_ORIGIN.md` for the full provenance.
 
 ---
 
@@ -373,6 +417,7 @@ bounded_drift:
     - stellar_structure
     - mcmc_parameter_estimation
     - spin_foam_quadrature
+    - ml_training_dynamics
     - any_model_expressible_as_DeltaS
   demonstrated_in:
     - gap1_integral.py
@@ -382,6 +427,8 @@ bounded_drift:
     - gap8_tov.py
     - gap14_eprl_booster.py
     - gap15_gft_kernel.py
+    - gap18_bounded_training.py
+  origin: "Anti-hallucination geometry for agentic AI (see docs/AI_ORIGIN.md)"
 
 eprl_pipeline:
   scripts: ["gap14", "gap15", "gap16"]
@@ -445,6 +492,7 @@ framework_value:
   if_brt_correct: "unified physics + computation"
   if_brt_incorrect:
     - "bounded-drift numerical method with provable stability"
+    - "bounded-drift training stabiliser for ML (gap18)"
     - "reproducible EPRL vertex pipeline"
     - "low-spin suppression result (V_j=0.5 ~ 10^{-67})"
     - "spectral power law V ~ 0.203 * j^{-2.24}"
@@ -467,8 +515,10 @@ framework_value:
 | Document | Relationship |
 |----------|-------------|
 | `docs/SOURCE_OF_TRUTH.md` | Canonical equations and parameters |
+| `docs/AI_ORIGIN.md` | AI origin, STOE genesis, feedback loop |
 | `docs/ROADMAP.md` | Technical milestones |
 | `docs/WHATISNEXT.md` | Research priorities and honest risks |
 | `docs/musings.md` | 10^61 hierarchy context |
 | `docs/HYPOTHESIS_BOUNCE_UNIVERSE.md` | Bounce cosmology specifics |
+| `gap18_bounded_training.py` | Training dynamics stabiliser (closes the loop) |
 | `CLAUDE.md` | Machine context for the full repository |

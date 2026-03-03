@@ -42,6 +42,10 @@ At that point it became clear that the mathematics was not limited to artificial
 
 BRT grew from that realisation: a minimal, wave-based framework where resonance, cadence, and bounded drift generate stable structure across scales --- from quantum systems to galaxies to living organisms.
 
+### The Feedback Loop
+
+The bounded drift identity has now returned to its origin. `gap18_bounded_training.py` applies `DeltaW = tanh(eta * grad_L)` to gradient-based optimisation, demonstrating that the same stability guarantees (boundedness, no blow-ups, implicit regularisation) that stabilised the original AI agent and cosmological evolution also stabilise neural network training. The same mathematical identity --- `tanh(sigma)` --- prevents hallucination in AI, singularities in cosmology, and divergence in training. See [docs/AI_ORIGIN.md](docs/AI_ORIGIN.md) for the full provenance from the original Symbolic Theory of Everything (STOE) through to BRT and back to ML.
+
 ---
 
 ## Key Concepts
@@ -130,6 +134,7 @@ make verify-claims                                # Quick claim verification
 | `gap15_gft_kernel.py` | EPRL-derived GFT kinetic kernel K_j | Quantum Gravity | Moderate |
 | `gap16_full_vertex.py` | Full Dl EPRL vertex analysis | Quantum Gravity | Moderate |
 | `verify_all_claims.py` | Anti-hallucination claim verification | Multi-domain | Moderate |
+| `gap18_bounded_training.py` | Bounded drift training dynamics | ML Optimisation | Light |
 
 **Tiers:** Light (<2 min), Moderate (5-15 min), Heavy (25-45 min).
 
