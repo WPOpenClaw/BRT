@@ -1,5 +1,6 @@
 import express, { type Request, type Response, type NextFunction } from 'express';
 import Database from 'better-sqlite3';
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -57,10 +58,14 @@ function setCache(endpoint: string, data: string): void {
   );
 }
 
+// JSON body parsing for POST endpoints
+app.use(express.json({ limit: '1mb' }));
+
 // CORS for local dev
 app.use((_req, res, next) => {
   res.header('Access-Control-Allow-Origin', '*');
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   next();
 });
 
@@ -333,6 +338,206 @@ app.get('/api/planck/params', async (_req, res) => {
 });
 
 // -------------------------------------------------------------------
+// .solace Verification API
+// Stateless tamper-evidence checking for .solace blocks and chains.
+// Any system with SHA256 can verify — no server state required.
+// See docs/SOLACE_FORMAT.md for format specification.
+// -------------------------------------------------------------------
+
+/** Recompute a .solace block hash from its fields (mirrors scripts/solace.py) */
+function recomputeBlockHash(block: {
+  filename: string;
+  chain_id: string;
+  fields: Record<string, string>;
+}): string {
+  // Known field order (must match scripts/solace.py SolaceBlock.KNOWN_FIELDS)
+  const KNOWN_FIELDS = [
+    'INFO', 'EVENT', 'TIMESTAMP', 'DESCRIPTION',
+    'CLAIM', 'COMPUTED', 'EXPECTED', 'TOLERANCE',
+    'STATUS', 'DRIFT', 'DETAIL',
+    'COMPRESSION RESPONSE', 'KEY INSIGHT', 'RECOMMENDATION',
+    'CHAIN ID', 'PROTOCOL', 'NOTE',
+  ];
+
+  const lines: string[] = [];
+  lines.push(`Filename: ${block.filename}`);
+  lines.push('Hash (SHA256): {hash}');
+  lines.push(`Chain ID: ${block.chain_id}`);
+  lines.push('');
+
+  // Render fields in canonical order
+  const rendered = new Set<string>();
+  for (const field of KNOWN_FIELDS) {
+    if (field in block.fields) {
+      const value = block.fields[field];
+      if (value.includes('\n')) {
+        lines.push(`[${field}]`);
+        lines.push(value);
+      } else {
+        lines.push(`[${field}] :: ${value}`);
+      }
+      rendered.add(field);
+    }
+  }
+
+  // Render any unknown fields at the end
+  for (const [field, value] of Object.entries(block.fields)) {
+    if (!rendered.has(field)) {
+      if (value.includes('\n')) {
+        lines.push(`[${field}]`);
+        lines.push(value);
+      } else {
+        lines.push(`[${field}] :: ${value}`);
+      }
+    }
+  }
+
+  lines.push(':: EOF ::');
+  const body = lines.join('\n');
+  return crypto.createHash('sha256').update(body, 'utf-8').digest('hex');
+}
+
+// POST /api/verify — verify a single block or full chain
+app.post('/api/verify', (req: Request, res: Response) => {
+  const { block, blocks } = req.body;
+
+  // Single block verification
+  if (block && !blocks) {
+    if (!block.filename || !block.chain_id || !block.fields || !block.hash) {
+      return res.status(400).json({
+        error: 'Block must have: filename, chain_id, fields, hash',
+      });
+    }
+
+    const recomputed = recomputeBlockHash(block);
+    const hash_valid = recomputed === block.hash;
+
+    return res.json({
+      hash_valid,
+      recomputed_hash: recomputed,
+      stored_hash: block.hash,
+      filename: block.filename,
+      chain_id: block.chain_id,
+    });
+  }
+
+  // Chain verification (array of blocks)
+  if (blocks && Array.isArray(blocks)) {
+    const results: Array<{
+      index: number;
+      filename: string;
+      hash_valid: boolean;
+      chain_valid: boolean;
+      error?: string;
+    }> = [];
+
+    let chain_intact = true;
+
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (!b.filename || !b.chain_id || !b.fields || !b.hash) {
+        results.push({
+          index: i,
+          filename: b.filename || 'unknown',
+          hash_valid: false,
+          chain_valid: false,
+          error: 'Missing required fields',
+        });
+        chain_intact = false;
+        continue;
+      }
+
+      const recomputed = recomputeBlockHash(b);
+      const hash_valid = recomputed === b.hash;
+
+      // Check chain linkage (PREV_HASH must match previous block's hash)
+      let chain_valid = true;
+      if (i > 0) {
+        const prev_hash = b.fields.PREV_HASH;
+        const expected = blocks[i - 1].hash;
+        if (prev_hash !== expected) {
+          chain_valid = false;
+          chain_intact = false;
+        }
+      }
+
+      if (!hash_valid) chain_intact = false;
+
+      results.push({
+        index: i,
+        filename: b.filename,
+        hash_valid,
+        chain_valid,
+      });
+    }
+
+    return res.json({
+      chain_valid: chain_intact,
+      block_count: blocks.length,
+      blocks_valid: results.filter(r => r.hash_valid).length,
+      blocks: results,
+    });
+  }
+
+  return res.status(400).json({
+    error: 'Request must contain "block" (single) or "blocks" (chain array)',
+    usage: {
+      single: 'POST { "block": { "filename": "...", "chain_id": "...", "hash": "...", "fields": {...} } }',
+      chain: 'POST { "blocks": [ ...array of block objects... ] }',
+    },
+  });
+});
+
+// GET /api/verify/anchor/:file — verify a SOURCE_OF_TRUTH-style anchor
+app.get('/api/verify/anchor/:file', (req: Request, res: Response) => {
+  const fileName = req.params.file;
+
+  // Validate filename (prevent path traversal)
+  if (!/^[a-zA-Z0-9_.-]+$/.test(fileName)) {
+    return res.status(400).json({ error: 'Invalid filename' });
+  }
+
+  const docsDir = path.join(__dirname, '..', 'docs');
+  const filePath = path.join(docsDir, fileName);
+  const anchorPath = path.join(docsDir, fileName.replace(/\.md$/, '') + '.anchor.json');
+
+  // Check file exists
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).json({ error: `File not found: ${fileName}` });
+  }
+
+  // Check anchor exists
+  if (!fs.existsSync(anchorPath)) {
+    return res.status(404).json({
+      error: `No anchor found for ${fileName}`,
+      hint: `Run: python scripts/solace.py anchor docs/${fileName} --dir docs`,
+    });
+  }
+
+  // Read anchor metadata
+  const anchorData = JSON.parse(fs.readFileSync(anchorPath, 'utf-8'));
+  const storedHash = anchorData.content_hash;
+
+  // Compute current hash
+  const content = fs.readFileSync(filePath);
+  const currentHash = crypto.createHash('sha256').update(content).digest('hex');
+
+  const valid = currentHash === storedHash;
+
+  res.json({
+    file: fileName,
+    anchor_valid: valid,
+    status: valid ? 'MATCH' : 'DRIFT',
+    stored_hash: storedHash,
+    current_hash: currentHash,
+    anchor_created: anchorData.timestamp,
+    detail: valid
+      ? `${fileName} unchanged since anchor`
+      : `${fileName} has been modified since anchor was created`,
+  });
+});
+
+// -------------------------------------------------------------------
 // Pipeline results: serve JSON from src/data/python-results/ live
 // -------------------------------------------------------------------
 const RESULTS_DIR = path.join(__dirname, '..', 'src', 'data', 'python-results');
@@ -416,16 +621,18 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
 const server = app.listen(PORT, () => {
   console.log(`BRT API proxy server running on http://localhost:${PORT}`);
   console.log('Endpoints:');
-  console.log('  GET /api/health');
-  console.log('  GET /api/results              (list pipeline results)');
-  console.log('  GET /api/results/stream        (SSE live updates)');
-  console.log('  GET /api/results/:name         (fetch pipeline result)');
-  console.log('  GET /api/sparc/galaxy/:name');
-  console.log('  GET /api/nist/levels/:element');
-  console.log('  GET /api/hepdata/:inspireId?table=Table1');
-  console.log('  GET /api/jwst/jades');
-  console.log('  GET /api/nicer/pulsars');
-  console.log('  GET /api/planck/params');
+  console.log('  GET  /api/health');
+  console.log('  POST /api/verify               (.solace block/chain verification)');
+  console.log('  GET  /api/verify/anchor/:file   (file anchor verification)');
+  console.log('  GET  /api/results              (list pipeline results)');
+  console.log('  GET  /api/results/stream        (SSE live updates)');
+  console.log('  GET  /api/results/:name         (fetch pipeline result)');
+  console.log('  GET  /api/sparc/galaxy/:name');
+  console.log('  GET  /api/nist/levels/:element');
+  console.log('  GET  /api/hepdata/:inspireId?table=Table1');
+  console.log('  GET  /api/jwst/jades');
+  console.log('  GET  /api/nicer/pulsars');
+  console.log('  GET  /api/planck/params');
 });
 
 server.on('error', (err: NodeJS.ErrnoException) => {
