@@ -46,5 +46,9 @@ gap16_config.json
 gap16_gpu_validation.json
 gap16_*.log
 
+# Gap17 pipeline outputs (generated at runtime, machine-specific)
+gap17_results.json
+gap17_sl2cfoam_data.json
+
 # Claude Code context cache (generated, machine-specific)
 .claude/
