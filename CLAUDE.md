@@ -13,6 +13,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `src/contexts/` | Parameter definitions & state | `src/contexts/CLAUDE.md` |
 | `scripts/` | Pipeline, export, verification | `scripts/CLAUDE.md` |
 | `docs/` | All project documentation (SOURCE_OF_TRUTH, ROADMAP, etc.) | — |
+| `docs/BOUNDED_DRIFT_FRAMEWORK.md` | Accelerator framework value + M* readiness | — |
 | `paper/` | LaTeX sources + compiled PDFs | — |
 | `data/external/` | Pantheon+SH0ES observational data | — |
 | `server/` | Express API server (proxy + pipeline results) | — |
@@ -40,6 +41,7 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap16_full_vertex.py` | Full Dl EPRL vertex analysis | quantum_gravity | moderate | 5 | derived |
 | `verify_all_claims.py` | Anti-hallucination verification | multi-domain | moderate | 15 | derived |
 | `constraint_analysis.py` | Joint constraint analysis | cosmology | light | 0.3 | derived |
+| `gap17_normalization_audit.py` | sl2cfoam normalization → M* | quantum_gravity | moderate | 5 | hypothesis |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
 **Status:** derived = from BRT/LQG equations; phenomenological = free parameters; illustrative = qualitative only.
@@ -56,6 +58,8 @@ If any file contradicts it, `docs/SOURCE_OF_TRUTH.md` is correct.
 - "Illustrative" = no BRT formula exists, qualitative only
 - NEVER say "LQG-derived" for cosmological DeltaS amplitude
 - 128-bit precision required for bounce regime verification (`docs/SOURCE_OF_TRUTH.md` section 8)
+- The bounded drift (tanh bounding) has standalone computational value independent of BRT physics — see `docs/BOUNDED_DRIFT_FRAMEWORK.md`
+- M* derivation pipeline (gap14→15→16) is scaffolded and ready for further study; the chain is incomplete but the infrastructure accepts new steps
 
 ## Common Commands
 
