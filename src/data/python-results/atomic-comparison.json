@@ -4,16 +4,16 @@
       "name": "BRT-A: IE0(1-c1*tanh)",
       "n_params": 4,
       "rmse": 2.6748,
-      "chi2": 3376.97,
+      "chi2": 3377.04,
       "dof": 114,
-      "chi2_dof": 29.6226,
-      "aic": 3384.97,
-      "bic": 3396.06,
+      "chi2_dof": 29.6232,
+      "aic": 3385.04,
+      "bic": 3396.13,
       "params": [
-        10.601764,
-        0.31509,
-        0.120079,
-        -1.546981
+        14.925167,
+        0.520694,
+        0.053235,
+        0.003763
       ]
     },
     {
@@ -34,17 +34,17 @@
     {
       "name": "BRT-C: a+b*tanh",
       "n_params": 4,
-      "rmse": 2.5676,
-      "chi2": 3111.8,
+      "rmse": 2.6748,
+      "chi2": 3377.04,
       "dof": 114,
-      "chi2_dof": 27.2965,
-      "aic": 3119.8,
-      "bic": 3130.88,
+      "chi2_dof": 29.6232,
+      "aic": 3385.04,
+      "bic": 3396.13,
       "params": [
-        10.689825,
-        -3.269975,
-        37.519454,
-        -396.026644
+        14.925108,
+        -7.771392,
+        0.053235,
+        0.003756
       ]
     },
     {
@@ -105,25 +105,25 @@
       "params": [
         13.145644,
         -0.318402,
-        3.84437
+        3.844371
       ]
     },
     {
       "name": "Periodic: trend+sin",
       "n_params": 6,
-      "rmse": 2.5953,
-      "chi2": 3179.09,
+      "rmse": 2.609,
+      "chi2": 3212.82,
       "dof": 112,
-      "chi2_dof": 28.3847,
-      "aic": 3191.09,
-      "bic": 3207.71,
+      "chi2_dof": 28.6859,
+      "aic": 3224.82,
+      "bic": 3241.44,
       "params": [
-        7.123616,
-        23.325809,
-        1.210691,
-        0.103784,
-        8.506192,
-        1.287333
+        7.013889,
+        23.156851,
+        1.151387,
+        -0.668969,
+        33.998605,
+        0.127761
       ]
     },
     {
@@ -136,34 +136,34 @@
       "aic": 3403.78,
       "bic": 3425.95,
       "params": [
-        5.05943,
-        -4.111631,
-        0.418017,
-        10.26282,
-        -10.226052,
-        18.73842,
-        -5.522169,
-        -4.687191
+        5.059433,
+        -4.111589,
+        -0.418017,
+        -0.26799,
+        0.10392,
+        18.738395,
+        -2.380575,
+        0.265852
       ]
     }
   ],
   "ranking_aic": [
-    "BRT-C: a+b*tanh",
     "Periodic: trend+sin",
     "BRT-B: k/(1+mZ+nZ2)",
     "Pade a/(1+bZ+cZ2)",
     "BRT-A: IE0(1-c1*tanh)",
+    "BRT-C: a+b*tanh",
     "Periodic-2: P8+P18",
     "Poly(3)",
     "Power a*Z^b+c",
     "Poly(2)"
   ],
   "ranking_bic": [
-    "BRT-C: a+b*tanh",
     "Periodic: trend+sin",
     "BRT-B: k/(1+mZ+nZ2)",
     "Pade a/(1+bZ+cZ2)",
     "BRT-A: IE0(1-c1*tanh)",
+    "BRT-C: a+b*tanh",
     "Periodic-2: P8+P18",
     "Poly(3)",
     "Power a*Z^b+c",
@@ -204,16 +204,16 @@
     ],
     "peak_to_trough_ratio": 6.31,
     "total_variance": 9.91,
-    "best_smooth_residual_var": 6.59,
-    "best_periodic_residual_var": 6.74,
-    "periodic_accounts_for_pct": -1.4
+    "best_smooth_residual_var": 7.12,
+    "best_periodic_residual_var": 6.81,
+    "periodic_accounts_for_pct": 3.1
   },
   "verdict": {
-    "overall": "MARGINAL",
-    "best_brt": "BRT-C: a+b*tanh",
+    "overall": "FAIL",
+    "best_brt": "BRT-B: k/(1+mZ+nZ2)",
     "best_null_same_k": "Pade a/(1+bZ+cZ2)",
-    "delta_aic": -245.9,
-    "delta_bic": -243.2,
+    "delta_aic": 0.0,
+    "delta_bic": 0.0,
     "reason": "All smooth models (including BRT tanh) miss periodic shell structure. BRT adds no explanatory power beyond generic curve fitting at atomic scales."
   },
   "n_elements": 118,
