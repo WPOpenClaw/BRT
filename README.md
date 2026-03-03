@@ -580,6 +580,9 @@ Message: cannot enable executable stack as shared object requires: Invalid argum
 
 This affects **Julia 1.10.x and 1.11.0–1.11.3** on systems with **glibc 2.41+** (Ubuntu 25.04+, Arch, Fedora 43+). The bundled `libopenlibm.so` requests an executable stack, which glibc 2.41 rejects for security. See [Julia #57250](https://github.com/JuliaLang/julia/issues/57250).
 
+> **Why does it work on Ubuntu 22.04/24.04 LTS but fail on 25.04?**
+> LTS releases ship older glibc versions (2.35 for 22.04, 2.39 for 24.04) that *warn* about executable stacks but still allow them. Ubuntu 25.04 (interim release) ships glibc 2.41, which *hard-rejects* them. Same Julia binary, different glibc behaviour.
+
 **Fix:** Upgrade to **Julia 1.11.4+** (the installer uses 1.11.5). Do **not** try to install `execstack` — the `prelink` package was removed from Ubuntu 22.04+ repos.
 
 ```bash
@@ -642,7 +645,7 @@ The full pipeline (including heavy-tier MCMC) runs comfortably on modest hardwar
 | Disk | 5 GB | 10 GB |
 | GPU | Not required | NVIDIA (optional, for JAX acceleration) |
 
-Tested on: Ubuntu 22.04 VM with 4 GB RAM, dual-core CPU, no GPU passthrough.
+Tested on: Ubuntu 24.04 LTS VM (4 GB RAM, dual-core, no GPU passthrough) and Ubuntu 25.04 desktop (glibc 2.41, Python 3.13, Node 22).
 
 ---
 
