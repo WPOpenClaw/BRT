@@ -45,6 +45,39 @@ die() {
   exit 1
 }
 
+# Install pip packages one-by-one with visible progress.
+# Usage: pip_install_with_progress <pip_path> <requirements_file>
+pip_install_with_progress() {
+  local pip_bin="$1" req_file="$2"
+  local pkgs=() line pkg
+  while IFS= read -r line; do
+    line="${line%%#*}"          # strip comments
+    line="${line#"${line%%[![:space:]]*}"}"  # trim leading space
+    line="${line%"${line##*[![:space:]]}"}"  # trim trailing space
+    [[ -z "$line" ]] && continue
+    pkgs+=("$line")
+  done < "$req_file"
+
+  local total=${#pkgs[@]} i=0
+  for pkg in "${pkgs[@]}"; do
+    i=$((i + 1))
+    # Extract bare package name for display
+    local name="${pkg%%[>=<\[]*}"
+    log "  [$i/$total] Installing $name..."
+    # Show pip's download progress on terminal, full output to log.
+    # Use a subshell + PIPESTATUS to check pip's exit code, not grep's.
+    set +o pipefail
+    "$pip_bin" install "$pkg" --retries 3 --timeout 60 2>&1 \
+        | tee -a "$LOG" | grep -E '(Downloading|━|Successfully installed|already satisfied)' || true
+    local pip_exit=${PIPESTATUS[0]}
+    set -o pipefail
+    if [[ "$pip_exit" -ne 0 ]]; then
+      die "pip install $pkg failed (package $i/$total)"
+    fi
+  done
+  log "  All $total Python packages installed."
+}
+
 # -------------------------------------------------------------------
 # 0. Confirm package list with user
 # -------------------------------------------------------------------
@@ -368,9 +401,7 @@ log "Step 7/9: Installing Python and JS dependencies..."
 cd "$HOME/BRT"
 
 if [[ -f "requirements.txt" ]]; then
-  "$VENV_DIR/bin/pip" install -r requirements.txt >>"$LOG" 2>&1 \
-    || die "pip install -r requirements.txt failed"
-  log "  Python dependencies installed (includes JupyterLab)."
+  pip_install_with_progress "$VENV_DIR/bin/pip" "requirements.txt"
 else
   log "  Warning: requirements.txt not found, skipping Python deps."
 fi
@@ -379,18 +410,24 @@ fi
 if command -v nvidia-smi >/dev/null 2>&1; then
   log "  NVIDIA GPU detected: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)"
   log "  Installing JAX with CUDA support for GPU-accelerated computation..."
-  "$VENV_DIR/bin/pip" install "jax[cuda12]" >>"$LOG" 2>&1 && {
+  log "  (jaxlib is ~100 MB — this may take a few minutes on slow connections)"
+  if "$VENV_DIR/bin/pip" install "jax[cuda12]" --retries 3 --timeout 120 2>&1 \
+      | tee -a "$LOG" | grep -E '(Downloading|━|Successfully installed|already satisfied)'; then
     log "  JAX+CUDA installed — gap5/gap7 will use GPU acceleration (~3-5x speedup)"
-  } || {
+  else
     log "  Warning: JAX+CUDA install failed (GPU acceleration unavailable, CPU fallback OK)"
     log "  To install manually later: pip install 'jax[cuda12]'"
-  }
+  fi
 else
   log "  No NVIDIA GPU detected — skipping JAX+CUDA (CPU-only mode, all scripts work fine)"
 fi
 
 if [[ -f "package.json" ]]; then
-  npm install >>"$LOG" 2>&1 || die "npm install failed"
+  log "  Installing JS dependencies..."
+  npm install --progress 2>&1 | tee -a "$LOG" \
+    | grep -E '(added|removed|npm warn|up to date)' || true
+  # Verify npm install actually succeeded
+  [[ -d "node_modules" ]] || die "npm install failed"
   log "  JS dependencies installed."
 else
   log "  Warning: package.json not found, skipping JS deps."
