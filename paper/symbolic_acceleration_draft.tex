@@ -474,6 +474,60 @@ After the anchor was corrected, the bound held and the answer
 was correct.  The $\tanh$ equation played no role; the structural
 pattern did.
 
+\subsection{Self-Similarity and Universality}
+\label{sec:universality}
+
+The bounded correction pattern is not merely present in multiple
+domains---it is \emph{self-similar across levels of abstraction}.
+During the preparation of this paper, the pattern manifested at
+every scale simultaneously:
+
+\begin{enumerate}
+    \item \textbf{Object level (physics):} $\Delta S = \tanh(\sigma)$
+          bounds cosmological drift in the BRT framework.
+    \item \textbf{Tool level (documents):} The \texttt{.solace} hash
+          chain bounds document integrity against tampering.
+    \item \textbf{Method level (AI reasoning):} The Source of Truth
+          anchor bounds reasoning drift against hallucination.
+    \item \textbf{Meta level (this paper):} The Source of Truth
+          \emph{itself} contained a stale value ($\alpha = 0.03$
+          vs.\ the actual posterior $0.057$).  The experiment exposed
+          it.  The correction was applied.  The correction was
+          documented in the paper.  The paper is about the pattern
+          that the correction instantiates.
+\end{enumerate}
+
+\noindent Level~4 is the critical observation.  The paper about
+bounded correction was itself subject to unbounded drift (a stale
+anchor), which was resolved by a bounded correction (updating the
+Source of Truth), which was then recorded as evidence in the paper
+about bounded correction.  The pattern is self-referential: the
+framework corrects itself by the same mechanism it describes.
+
+This self-similarity is not a coincidence but a consequence of
+\emph{universality}: the bounded correction pattern appears wherever
+a system must maintain coherence under perturbation.  The perturbation
+may be physical (energy density driving cosmological expansion),
+computational (gradient magnitude driving weight updates),
+informational (entropy driving document corruption), or epistemic
+(inference steps driving reasoning divergence).  In each case, the
+same structural requirement holds: a correction mechanism that is
+bounded by construction prevents the perturbation from driving the
+system to divergence.
+
+The universality claim is testable.  If the pattern is genuinely
+universal, it should appear in any domain where:
+\begin{itemize}
+    \item A quantity accumulates through iterative steps,
+    \item Unchecked accumulation leads to divergence or error, and
+    \item A bounding mechanism exists (or can be constructed) that
+          saturates the correction.
+\end{itemize}
+
+\noindent We observe that these three conditions hold for all four
+rows of Table~\ref{tab:analogy}, and we conjecture that they hold
+for any system that maintains coherence under iterated perturbation.
+
 % ============================================================
 \section{The Jenga Principle}
 \label{sec:jenga}
