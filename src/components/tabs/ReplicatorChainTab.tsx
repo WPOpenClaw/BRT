@@ -7,6 +7,7 @@ import {
 import { replicatorChainData, explanationTexts } from '../../data/datasets';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { DerivationBadge } from '../ui/derivation-badge';
+import { TruthLibraryAnchors } from '../ui/truth-library-anchors';
 
 export default function ReplicatorChainTab() {
   const chartData = replicatorChainData.map((d, i) => ({
@@ -133,6 +134,12 @@ export default function ReplicatorChainTab() {
           </div>
         </CardContent>
       </Card>
+
+      <TruthLibraryAnchors
+        domainIds={['cosmology', 'nuclear_physics', 'molecular_biology', 'ecology']}
+        title="Truth Library: Pipeline Stage Anchors"
+        description="Anchored constants spanning the replicator chain — from Planck cosmology through nucleosynthesis to molecular biology and ecology."
+      />
     </div>
   );
 }

@@ -40,7 +40,7 @@ These block publication or risk misrepresenting the work:
 - **Fix badge accuracy** — QuantumNistTab says "derived" but gap12 proved BRT adds nothing at atomic scales; CollapseTab Planck data and HomeTab model status need the same fix. See [AUDIT.md](AUDIT.md) section 4 for the full list.
 - **Sync the paper with computed results** — Make sure the MCMC numbers in the LaTeX match the JSON in `src/data/python-results/mcmc-summary.json` exactly. No rounding disagreements.
 - **Clean up hypothesis.md** — Contains a validation warning noting that mock numbers differ from real solver output. Stale claims will confuse collaborators.
-- ~~**Update docs to say 21 tabs**~~ — DONE. All docs now say 21 tabs.
+- ~~**Update docs to say 21 tabs**~~ — DONE. Now 23 tabs (added Truth Library + Cross-Domain).
 
 ### Do Soon
 
@@ -80,7 +80,7 @@ Things that benefit from more hands, outside expertise, or fresh eyes. If you're
 
 ### For the App
 
-- **UI component tests** — Snapshot tests for the 21 tabs (zero exist today).
+- **UI component tests** — Snapshot tests for the 23 tabs (zero exist today).
 - **Tutorial notebooks** — "Getting Started with BRT", "Reproducing SPARC Fits", "Simulating Collapse".
 - **Accessibility** — ARIA labels, keyboard navigation, screen reader support, `prefers-reduced-motion` support, high-contrast mode. Currently almost nothing.
 - **Architecture diagram** — A visual overview of how tabs, context, calculations, and data connect.

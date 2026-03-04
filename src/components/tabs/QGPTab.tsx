@@ -13,6 +13,7 @@ import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
 import { ReferenceLine } from 'recharts';
+import { TruthLibraryAnchors } from '../ui/truth-library-anchors';
 
 import latticeDataFallback from '../../data/python-results/lattice-qcd.json';
 import { usePipelineResult } from '../../hooks/usePipelineResult';
@@ -263,6 +264,12 @@ export default function QGPTab() {
           </Table>
         </CardContent>
       </Card>
+
+      <TruthLibraryAnchors
+        domainIds={['nuclear_physics', 'particle_physics', 'statistical_mechanics']}
+        title="Truth Library: Nuclear & QGP Anchors"
+        description="Anchored constants from AME 2020, PDG 2024, and NIST CODATA — binding energies, quark masses, thermodynamic constants."
+      />
     </div>
   );
 }
