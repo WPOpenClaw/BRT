@@ -37,8 +37,14 @@ import os
 import numpy as np
 
 # ─── Physical Constants ───
-GAMMA = 0.237532957
-C_OBS = 5.77
+sys.path.insert(0, str(os.path.dirname(os.path.abspath(__file__))))
+try:
+    from scripts.constants import LQG
+    GAMMA = LQG["gamma_immirzi"]
+    C_OBS = LQG["C_coefficient"]
+except ImportError:
+    GAMMA = 0.237532957
+    C_OBS = 5.77
 
 # ─── V_j(Dl=0) from gap14 (verified) ───
 V_J_GAP14 = {

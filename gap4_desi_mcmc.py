@@ -14,12 +14,20 @@ CC data: Moresco et al. (2016, 2022) compilations
 import numpy as np
 from scipy.integrate import quad
 
-# ── Cosmological parameters (Planck 2018, fixed) ──────────────────────
-H0 = 67.4          # km/s/Mpc
-Om = 0.315
-OL = 0.685
-c_kms = 299792.458  # km/s
-rd_fid = 147.09     # Mpc, Planck 2018 sound horizon
+# ── Cosmological parameters (from Truth Library / Planck 2018) ────────
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from scripts.constants import COSMO
+    H0 = COSMO["H0_Planck_km_s_Mpc"]
+    Om = COSMO["Omega_m"]
+    OL = COSMO["Omega_Lambda"]
+    c_kms = COSMO["c_km_s"]
+    rd_fid = COSMO["rd_fid_Mpc"]
+except ImportError:
+    H0 = 67.4; Om = 0.315; OL = 0.685
+    c_kms = 299792.458; rd_fid = 147.09
 
 # ── BRT model ─────────────────────────────────────────────────────────
 def E(z):

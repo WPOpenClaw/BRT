@@ -69,8 +69,16 @@ import mpmath
 mpmath.mp.prec = 128
 
 # ─── Physical Constants ───
-GAMMA = 0.237532957  # Immirzi parameter (black hole entropy)
-C_OBS = 5.77         # Observed holographic coefficient
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+try:
+    from scripts.constants import LQG
+    GAMMA = LQG["gamma_immirzi"]
+    C_OBS = LQG["C_coefficient"]
+except ImportError:
+    GAMMA = 0.237532957  # Immirzi parameter (black hole entropy)
+    C_OBS = 5.77         # Observed holographic coefficient
 
 # ─── V_j table from gap14 (verified by verify_all_claims.py) ───
 V_J_GAP14 = {

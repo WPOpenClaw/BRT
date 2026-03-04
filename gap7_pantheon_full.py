@@ -48,12 +48,17 @@ else:
         HAS_JAX = False
         _JAX_BACKEND = None
 
-# ── Cosmological parameters (Planck 2018, fixed) ──────────────────────
-H0 = 67.4
-Om = 0.315
-OL = 0.685
-c_kms = 299792.458
-rd_fid = 147.09
+# ── Cosmological parameters (from Truth Library / Planck 2018) ────────
+try:
+    from scripts.constants import COSMO
+    H0 = COSMO["H0_Planck_km_s_Mpc"]
+    Om = COSMO["Omega_m"]
+    OL = COSMO["Omega_Lambda"]
+    c_kms = COSMO["c_km_s"]
+    rd_fid = COSMO["rd_fid_Mpc"]
+except ImportError:
+    H0 = 67.4; Om = 0.315; OL = 0.685
+    c_kms = 299792.458; rd_fid = 147.09
 
 # ── BRT model ─────────────────────────────────────────────────────────
 def E(z):
