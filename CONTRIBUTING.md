@@ -74,7 +74,7 @@ BRT/
 ├── src/
 │   ├── main.tsx                    # React DOM entry point
 │   ├── index.css                   # Tailwind v4 theme
-│   ├── App.tsx                     # Main app (20 tabs, 6 groups)
+│   ├── App.tsx                     # Main app (21 tabs, 6 groups)
 │   ├── components/
 │   │   ├── tabs/                   # Tab components (one per domain)
 │   │   └── ui/                     # Reusable UI (shadcn/ui style)

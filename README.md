@@ -9,7 +9,7 @@
 
 ### What this project does
 
-BRT is an interactive website with 20 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source.
+BRT is an interactive website with 21 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source.
 
 ### Why it matters
 
@@ -412,7 +412,7 @@ BRT/
 ├── vite.config.ts                      # Vite build configuration
 ├── tsconfig.json                       # TypeScript configuration
 │
-├── gap*_*.py                           # 15 gap analysis scripts (see table above)
+├── gap*_*.py                           # 17 gap analysis scripts (see table above)
 ├── gap16_sl2cfoam_bridge.jl            # Julia bridge for sl2cfoam-next
 ├── verify_all_claims.py                # Anti-hallucination verification
 ├── constraint_analysis.py              # Joint constraint analysis
@@ -420,10 +420,10 @@ BRT/
 ├── src/
 │   ├── main.tsx                        # React DOM entry point
 │   ├── index.css                       # Tailwind v4 theme (dark scientific)
-│   ├── App.tsx                         # Main app with 20-tab layout
+│   ├── App.tsx                         # Main app with 21-tab layout
 │   │
 │   ├── components/
-│   │   ├── tabs/                       # All 20 tab components
+│   │   ├── tabs/                       # All 21 tab components
 │   │   │   ├── HomeTab.tsx             # Overview and key concepts
 │   │   │   ├── CosmologyTab.tsx        # ΔS(z), luminosity distance
 │   │   │   ├── JWSTTab.tsx             # High-z JWST mass corrections
@@ -440,6 +440,7 @@ BRT/
 │   │   │   ├── BioEmergenceSandboxTab.tsx  # LUCA/Cambrian simulator
 │   │   │   ├── QuantumSimulatorTab.tsx # Decoherence simulator
 │   │   │   ├── CambrianSimulationTab.tsx # Cambrian lattice simulation
+│   │   │   ├── ConstraintsTab.tsx      # Joint constraint contours
 │   │   │   ├── DerivationsTab.tsx      # All KaTeX equations
 │   │   │   ├── StatsExportsTab.tsx     # Regression, CSV/JSON export
 │   │   │   ├── PaperTab.tsx            # Full paper with LaTeX viewer
@@ -489,6 +490,8 @@ BRT/
 │   ├── DATA_SOURCES.md                # Dataset provenance
 │   ├── API_ARCHITECTURE.md            # Server architecture docs
 │   ├── DEPLOYMENT.md                  # Deployment guide
+│   ├── UNIVERSAL_TRUTH_LIBRARY_PLAN.md  # 26-domain absorption plan + results
+│   ├── BEYOND_SCIENCE_EXPANSION.md    # Law, language, cross-domain patterns
 │   └── ...                            # (+ 7 more docs)
 │
 ├── data/external/
@@ -522,9 +525,9 @@ BRT/
 
 ---
 
-## Interactive Tabs (20)
+## Interactive Tabs (21)
 
-The app is organized into **6 groups** with **20 tabs**:
+The app is organized into **6 groups** with **21 tabs**:
 
 | Group | Tabs |
 |-------|------|
@@ -533,7 +536,7 @@ The app is organized into **6 groups** with **20 tabs**:
 | **Gravity** | Galaxies, Clusters, Compact Objects |
 | **Quantum & Emergence** | Quantum & NIST, Biology, QGP, Baryogenesis, Replicator Chain |
 | **Simulations** | Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim, Cambrian Sim |
-| **Analysis** | Derivations & Math, Stats & Exports, Paper, References |
+| **Analysis** | Constraints, Derivations & Math, Stats & Exports, Paper, References |
 
 Every tab includes interactive sliders, Load Example buttons, and real-time calculation updates tied to the BRT parameter context.
 
@@ -817,6 +820,33 @@ The full pipeline (including heavy-tier MCMC) runs comfortably on modest hardwar
 | GPU | Not required | NVIDIA (optional, for JAX acceleration) |
 
 Tested on: Ubuntu 24.04 LTS VM (4 GB RAM, dual-core, no GPU passthrough) and Ubuntu 25.04 desktop (glibc 2.41, Python 3.13, Node 22).
+
+---
+
+## Universal Truth Library
+
+The repository includes a **Universal Truth Library** — 26 scientific domains absorbed into a machine-verifiable, hash-chained knowledge graph. Each domain has anchored constants from authoritative sources (NIST, CODATA, PDG, AME, IAU, NCBI, UNESCO), derived computations, and automated verification.
+
+**26 domains | 470+ anchored constants | 309 verified checks | all drift-zero**
+
+| Phase | Domains | Checks |
+|-------|---------|--------|
+| Cosmology & Biology | BRT Cosmology, Photosynthesis, Semiconductors, Enzyme Kinetics, Atmosphere | 58 |
+| Astrophysics & QM | Astrophysics, Black Hole Thermo, Cosmology, Particle Physics, Nuclear, Atomic, QM | 83 |
+| Classical & Applied Physics | Classical Mechanics, Electromagnetism, Stat Mech, Solid State, Optics, Fluids, Phys Chem | 84 |
+| All Science | Organic Chemistry, Molecular Biology, Geology, Oceanography, Ecology, Materials Science, Electrical Engineering | 84 |
+
+Every check uses the same pipeline: anchor from source → derive → verify → hash-chain (SOLACE format). 14 self-corrections were caught by the pipeline during absorption (not by inspection).
+
+### BRT Cross-Domain Recheck
+
+The library was used to test BRT's core claim — ΔS = tanh(σ), |ΔS| < 1 — against all 26 domains:
+
+- **Level 1 (Structural):** 14/14 bounding isomorphisms confirmed — tanh appears identically in ferromagnetism, Fermi-Dirac, logistic growth; isomorphically in enzyme kinetics, Langmuir adsorption, photosynthesis
+- **Level 2 (Numerical):** 12/12 BRT predictions consistent with anchored constants
+- **Level 3 (Universality):** 18/18 tested domains exhibit bounded response — every domain that models saturation independently discovered a function isomorphic to tanh(σ)
+
+Five universal mathematical patterns span all domains: exponential decay (12 domains), power laws (9), conservation laws (11), wave equations (8), and bounded response (18). See `scripts/brt_cross_domain_recheck.py` and `docs/BEYOND_SCIENCE_EXPANSION.md`.
 
 ---
 
