@@ -484,7 +484,7 @@ def main():
     all_results_flat = []
 
     for label in ["WITH JWST prior", "WITHOUT JWST prior"]:
-        use_jwst = label.startswith("WITH")
+        use_jwst = (label == "WITH JWST prior")
         print("\n  --- {} ---".format(label))
         print("  {:18s} {:>5s} {:>14s} {:>14s} {:>14s} {:>8s} {:>8s}".format(
             "Subset", "N", "alpha", "beta", "sat(a/b)", "P>10%", "P>18%"))
@@ -528,7 +528,7 @@ def main():
             seed=args.seed)
 
         for label in ["WITH JWST prior", "WITHOUT JWST prior"]:
-            use_jwst = label.startswith("WITH")
+            use_jwst = (label == "WITH JWST prior")
             print("\n  --- {} ---".format(label))
             print("  {:30s} {:>5s} {:>14s} {:>8s} {:>8s}".format(
                 "Subset", "N", "sat(a/b)", "P>10%", "P>18%"))
@@ -639,8 +639,16 @@ def main():
     }
 
     for cid, c in claims.items():
-        status_str = "[PASS]" if c["status"] == "PASS" else "[{}]".format(c["status"][:20])
+        if c["status"] == "PASS":
+            status_str = "[PASS]"
+        elif c["status"] == "FAIL":
+            status_str = "[FAIL]"
+        else:
+            status_str = "[INFO]"
         print("  {} {}: {}".format(status_str, cid, c["desc"]))
+        if cid == "C_gap19_4":
+            print("         JWST prior: {}".format(verdict_18_jwst))
+            print("         Flat prior: {}".format(verdict_18_flat))
 
     t_elapsed = time.time() - t_start
     print("\n  Total wall clock: {:.1f}s".format(t_elapsed))
