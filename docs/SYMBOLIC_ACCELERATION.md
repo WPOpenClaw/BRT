@@ -7,23 +7,51 @@
 
 ---
 
-## 1. The Core Discovery
+## 0. Origin — Why This Exists
 
-This project accidentally discovered — then deliberately refined — a method
-for accelerating AI-assisted reasoning through **symbolic anchoring**. The
-same bounded drift identity (`DeltaS = tanh(sigma)`, `|DeltaS| < 1`) that
-describes cosmological evolution also describes how structured context
-prevents reasoning drift in LLM interactions.
+This framework did not begin with physics. It began with a human need.
 
+The project originated as **STOE** — a safeguarding system designed to
+protect real-world data in AI workflows. The motivation was practical
+and personal: ensuring that AI systems working with a user's actual data
+could be held accountable, that outputs remained verifiable, and that
+trust could be established through structure rather than blind faith.
+
+From that safeguarding requirement came the `.solace` tamper-evident
+format — hash-linked, human-readable, auditable. From `.solace` came
+the anchoring patterns (source of truth, verification trails, status
+tags). From the anchoring patterns came the discovery that these same
+structures massively accelerate AI reasoning by compressing context.
+
+Only then did the physics enter. Bounded Resonance Theory adopted the
+same patterns, and the bounded drift identity (`|DeltaS| < 1`) was
+found to be the same mathematical structure operating at every layer —
+from cosmological evolution to document integrity to AI context management.
+
+**The science did not produce the method. The method enabled the science.**
+
+The humanity of this origin matters. This is not an optimisation trick
+discovered in a lab. It is a framework born from the need to keep AI
+honest with real people's real data. That ethical foundation — safeguarding
+first, acceleration as consequence — is what gives the approach its
+integrity and what matters to reviewers and to AI ethics.
+
+---
+
+## 1. The Mathematical Pattern
+
+The same bounded drift identity appears at every layer of the project.
 This is not metaphor. It is the same mathematical pattern applied at
 different scales:
 
 ```
-Physics:     |DeltaS| < 1    →  cosmological quantities stay finite
-Training:    |DeltaW| < 1    →  gradient updates stay bounded (gap18)
-Documents:   Hash + Chain    →  content integrity stays verifiable (.solace)
-AI context:  Anchors + SOT   →  reasoning stays grounded (this repo)
+Safeguarding: Hash + Chain    →  data integrity stays verifiable (.solace/STOE)
+Physics:      |DeltaS| < 1    →  cosmological quantities stay finite
+Training:     |DeltaW| < 1    →  gradient updates stay bounded (gap18)
+AI context:   Anchors + SOT   →  reasoning stays grounded (this repo)
 ```
+
+The ordering above is chronological: safeguarding came first.
 
 ---
 
