@@ -1,0 +1,159 @@
+{
+  "domain": "organic_chemistry",
+  "status": "absorbed",
+  "timestamp": "2026-03-04T15:53:20.777549+00:00",
+  "sources": [
+    "NIST Chemistry WebBook",
+    "CRC Handbook",
+    "Clayden Organic Chemistry"
+  ],
+  "anchors": {
+    "BDE_CH_kJmol": 411.0,
+    "BDE_CC_kJmol": 347.0,
+    "BDE_CCdouble_kJmol": 614.0,
+    "BDE_CCtriple_kJmol": 839.0,
+    "BDE_CO_kJmol": 360.0,
+    "BDE_COdouble_kJmol": 799.0,
+    "BDE_OH_kJmol": 459.0,
+    "BDE_NH_kJmol": 386.0,
+    "BDE_HH_kJmol": 436.0,
+    "dHf_CH4_kJmol": -74.87,
+    "dHf_C2H6_kJmol": -84.0,
+    "dHf_C2H4_kJmol": 52.47,
+    "dHf_C2H2_kJmol": 226.73,
+    "dHf_CH3OH_kJmol": -201.0,
+    "dHf_HCHO_kJmol": -108.6,
+    "dHf_CO2_kJmol": -393.51,
+    "dHf_H2O_kJmol": -241.83,
+    "dHf_C6H6_kJmol": 82.9,
+    "pKa_acetic_acid": 4.76,
+    "pKa_phenol": 9.99,
+    "pKa_ethanol": 15.9,
+    "pKa_water": 15.74,
+    "pKa_HCl": -7.0,
+    "benzene_RSE_kJmol": 150.0,
+    "Ea_SN2_CH3Br_kJmol": 90.0
+  },
+  "derived": {
+    "dH_comb_CH4_kJmol": -802.3,
+    "dH_comb_CH4_expected": -802.3,
+    "dH_comb_MeOH_kJmol": -676.2,
+    "dH_comb_MeOH_expected": -676.0,
+    "dH_hydro_ethylene_kJmol": -136.5,
+    "dH_hydro_ethylene_expected": -136.0,
+    "pi_bond_CC_kJmol": 267.0,
+    "pi_bond_CC_expected": 267.0,
+    "benzene_RSE_kJmol": 201.0,
+    "benzene_RSE_expected": 200.0,
+    "Ka_acetic_acid": 1.7378008287493764e-05,
+    "Ka_expected": 1.7378008287493764e-05,
+    "dG_acetic_kJmol": 27.2,
+    "dG_acetic_expected": 27.2,
+    "k_ratio_10K": 3.25,
+    "k_ratio_expected": 3.25,
+    "pi_bond_triple_kJmol": 246.0,
+    "pi_bond_triple_expected": 246.0,
+    "Kw_mol2L2": 1e-14,
+    "Kw_expected": 1e-14,
+    "pH_half_equiv": 4.76,
+    "pH_half_expected": 4.76,
+    "dH_hydro_acetylene_kJmol": -174.3,
+    "dH_hydro_acetylene_expected": -174.0
+  },
+  "verification": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "Combustion CH\u2084 [kJ/mol]",
+        "computed": -802.3,
+        "expected": -802.3,
+        "passed": true,
+        "detail": "-802.3 vs -802.3 (\u0394=0.00%)"
+      },
+      {
+        "name": "Combustion MeOH [kJ/mol]",
+        "computed": -676.2,
+        "expected": -676.0,
+        "passed": true,
+        "detail": "-676.2 vs -676 (\u0394=0.03%)"
+      },
+      {
+        "name": "Hydrogenation C\u2082H\u2084 [kJ/mol]",
+        "computed": -136.5,
+        "expected": -136.0,
+        "passed": true,
+        "detail": "-136.5 vs -136 (\u0394=0.37%)"
+      },
+      {
+        "name": "\u03c0 bond energy C=C [kJ/mol]",
+        "computed": 267.0,
+        "expected": 267.0,
+        "passed": true,
+        "detail": "267 vs 267 (\u0394=0.00%)"
+      },
+      {
+        "name": "Benzene RSE [kJ/mol]",
+        "computed": 201.0,
+        "expected": 200.0,
+        "passed": true,
+        "detail": "201 vs 200 (\u0394=0.50%)"
+      },
+      {
+        "name": "Ka acetic acid",
+        "computed": 1.7378008287493764e-05,
+        "expected": 1.7378008287493764e-05,
+        "passed": true,
+        "detail": "1.7378e-05 vs 1.7378e-05 (\u0394=0.00%)"
+      },
+      {
+        "name": "\u0394G\u00b0 acetic acid [kJ/mol]",
+        "computed": 27.2,
+        "expected": 27.2,
+        "passed": true,
+        "detail": "27.2 vs 27.2 (\u0394=0.00%)"
+      },
+      {
+        "name": "Arrhenius k\u2082/k\u2081 (10K)",
+        "computed": 3.25,
+        "expected": 3.25,
+        "passed": true,
+        "detail": "3.25 vs 3.25 (\u0394=0.00%)"
+      },
+      {
+        "name": "\u03c0 bond energy C\u2261C [kJ/mol]",
+        "computed": 246.0,
+        "expected": 246.0,
+        "passed": true,
+        "detail": "246 vs 246 (\u0394=0.00%)"
+      },
+      {
+        "name": "Kw autoionization",
+        "computed": 1e-14,
+        "expected": 1e-14,
+        "passed": true,
+        "detail": "1e-14 vs 1e-14 (\u0394=0.00%)"
+      },
+      {
+        "name": "Henderson-Hasselbalch pH",
+        "computed": 4.76,
+        "expected": 4.76,
+        "passed": true,
+        "detail": "4.76 vs 4.76 (\u0394=0.00%)"
+      },
+      {
+        "name": "Hydrogenation C\u2082H\u2082 [kJ/mol]",
+        "computed": -174.3,
+        "expected": -174.0,
+        "passed": true,
+        "detail": "-174.3 vs -174 (\u0394=0.17%)"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "ORGCHEM-VERIFY-20260304",
+    "blocks": 12,
+    "valid": true
+  }
+}

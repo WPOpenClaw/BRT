@@ -1,0 +1,158 @@
+{
+  "domain": "molecular_biology",
+  "status": "absorbed",
+  "timestamp": "2026-03-04T15:53:22.722885+00:00",
+  "sources": [
+    "NCBI Genetic Code",
+    "SantaLucia 1998",
+    "Alberts et al."
+  ],
+  "anchors": {
+    "n_codons": 64,
+    "n_stop_codons": 3,
+    "n_amino_acids": 20,
+    "n_sense_codons": 61,
+    "n_start_codons": 1,
+    "bp_per_turn_B": 10.5,
+    "rise_per_bp_nm": 0.34,
+    "helix_diameter_nm": 2.0,
+    "H_bonds_AT": 2,
+    "H_bonds_GC": 3,
+    "dH_AT_bp_kJmol": -7.2,
+    "dH_GC_bp_kJmol": -9.8,
+    "human_genome_bp": 3200000000.0,
+    "human_genes_approx": 20000,
+    "peptide_bond_length_nm": 0.133,
+    "phi_psi_alpha_helix": [
+      -57,
+      -47
+    ],
+    "alpha_helix_rise_nm": 0.15,
+    "alpha_helix_residues_per_turn": 3.6,
+    "dG_ATP_kJmol": -30.5,
+    "Tm_rule_AT_degC": 2,
+    "Tm_rule_GC_degC": 4
+  },
+  "derived": {
+    "codon_redundancy": 3.05,
+    "codon_redundancy_expected": 3.05,
+    "info_per_aa_bits": 4.322,
+    "info_per_aa_expected": 4.322,
+    "info_per_bp_bits": 2.0,
+    "info_per_bp_expected": 2.0,
+    "human_genome_MB": 800.0,
+    "human_genome_expected_MB": 800.0,
+    "B_DNA_pitch_nm": 3.57,
+    "B_DNA_pitch_expected_nm": 3.57,
+    "genome_length_m": 1.09,
+    "genome_length_expected_m": 1.09,
+    "alpha_helix_pitch_nm": 0.54,
+    "alpha_helix_pitch_expected_nm": 0.54,
+    "Tm_20mer_50GC_degC": 60,
+    "Tm_20mer_expected_degC": 60,
+    "max_ATP_per_glucose": 94.1,
+    "max_ATP_expected": 94.1,
+    "coding_fraction_pct": 0.94,
+    "coding_fraction_expected_pct": 0.94,
+    "avg_protein_kDa": 55.0,
+    "avg_protein_expected_kDa": 55.0,
+    "GC_AT_energy_ratio": 1.36,
+    "GC_AT_expected_ratio": 1.36
+  },
+  "verification": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "Codon redundancy (61/20)",
+        "computed": 3.05,
+        "expected": 3.05,
+        "passed": true,
+        "detail": "3.05 vs 3.05 (\u0394=0.00%)"
+      },
+      {
+        "name": "Info per amino acid [bits]",
+        "computed": 4.322,
+        "expected": 4.322,
+        "passed": true,
+        "detail": "4.322 vs 4.322 (\u0394=0.00%)"
+      },
+      {
+        "name": "Info per base pair [bits]",
+        "computed": 2.0,
+        "expected": 2.0,
+        "passed": true,
+        "detail": "2 vs 2 (\u0394=0.00%)"
+      },
+      {
+        "name": "Human genome size [MB]",
+        "computed": 800.0,
+        "expected": 800.0,
+        "passed": true,
+        "detail": "800 vs 800 (\u0394=0.00%)"
+      },
+      {
+        "name": "B-DNA pitch [nm]",
+        "computed": 3.57,
+        "expected": 3.57,
+        "passed": true,
+        "detail": "3.57 vs 3.57 (\u0394=0.00%)"
+      },
+      {
+        "name": "Genome length [m]",
+        "computed": 1.09,
+        "expected": 1.09,
+        "passed": true,
+        "detail": "1.09 vs 1.09 (\u0394=0.00%)"
+      },
+      {
+        "name": "\u03b1-helix pitch [nm]",
+        "computed": 0.54,
+        "expected": 0.54,
+        "passed": true,
+        "detail": "0.54 vs 0.54 (\u0394=0.00%)"
+      },
+      {
+        "name": "Tm 20-mer 50%GC [\u00b0C]",
+        "computed": 60,
+        "expected": 60,
+        "passed": true,
+        "detail": "60 vs 60 (\u0394=0.00%)"
+      },
+      {
+        "name": "Max ATP/glucose (theoretical)",
+        "computed": 94.1,
+        "expected": 94.1,
+        "passed": true,
+        "detail": "94.1 vs 94.1 (\u0394=0.00%)"
+      },
+      {
+        "name": "Coding fraction [%]",
+        "computed": 0.94,
+        "expected": 0.94,
+        "passed": true,
+        "detail": "0.94 vs 0.94 (\u0394=0.00%)"
+      },
+      {
+        "name": "Avg protein mass [kDa]",
+        "computed": 55.0,
+        "expected": 55.0,
+        "passed": true,
+        "detail": "55 vs 55 (\u0394=0.00%)"
+      },
+      {
+        "name": "GC/AT stacking ratio",
+        "computed": 1.36,
+        "expected": 1.36,
+        "passed": true,
+        "detail": "1.36 vs 1.36 (\u0394=0.00%)"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "MOLBIO-VERIFY-20260304",
+    "blocks": 12,
+    "valid": true
+  }
+}
