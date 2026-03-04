@@ -10,9 +10,18 @@ This is the natural form: the correction modifies the comoving distance element,
 and σ accumulates along the photon geodesic.
 """
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 import numpy as np
 from scipy import integrate
 from scipy.optimize import minimize_scalar
+
+try:
+    from scripts.constants import COSMO, FUND, LQG
+except ImportError:
+    COSMO = FUND = LQG = None
 
 # Planck 2018
 Omega_m = 0.315
@@ -58,7 +67,7 @@ print("SECTION 2: Why Naive Planck-Cell Accumulation Fails")
 print("=" * 70)
 
 rho_cosmo = 9.47e-27    # kg/m³ (current matter+Λ density)
-rho_c_LQC = 2.1e96      # kg/m³ (LQC critical density, ~0.41 ρ_Pl)
+rho_c_LQC = LQG["rho_c_kgm3"] if LQG else 2.1e96  # LQC critical density
 delta_sigma = np.sqrt(rho_cosmo / rho_c_LQC)
 
 print(f"\nInstantaneous LQC correction:")
@@ -237,8 +246,8 @@ print("SECTION 7: M_* Scale")
 print("=" * 70)
 
 H0_si = 2.184e-18  # s⁻¹
-hbar = 1.055e-34    # J·s
-eV = 1.602e-19      # J
+hbar = FUND["hbar_Js"] if FUND else 1.055e-34    # J·s
+eV = FUND["eV_J"] if FUND else 1.602e-19        # J
 M_Pl_eV = 1.221e28  # eV (Planck mass)
 H0_eV = hbar * H0_si / eV  # Hubble energy in eV
 
@@ -384,7 +393,7 @@ print(f"For A = α = {A_ref}: C = {1/np.sqrt(A_ref):.4f}")
 print()
 
 # Test Immirzi combinations
-gamma_immirzi = 0.2375
+gamma_immirzi = LQG["gamma_immirzi"] if LQG else 0.2375
 C_obs = 1 / np.sqrt(A_ref)
 print(f"Immirzi parameter γ = {gamma_immirzi}")
 print(f"Observed C = {C_obs:.4f}")
@@ -423,7 +432,7 @@ print("  and/or RG flow factors, not just the Immirzi parameter.")
 # UV/IR consistency: M*/M_Pl = √(ρ_Λ/ρ_Pl)
 print()
 print("UV/IR consistency check:")
-rho_Pl = 5.155e96    # kg/m³ (Planck density)
+rho_Pl = LQG["rho_Planck_kgm3"] if LQG else 5.155e96  # Planck density
 rho_L_over_rho_Pl = 1.3e-123  # ρ_Λ/ρ_Pl (observed)
 M_star_over_M_Pl = np.sqrt(rho_L_over_rho_Pl)
 print(f"  √(ρ_Λ/ρ_Pl) = {M_star_over_M_Pl:.3e}")

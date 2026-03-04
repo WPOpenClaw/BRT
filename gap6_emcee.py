@@ -28,12 +28,20 @@ except ImportError:
     print("WARNING: emcee not installed. Install with: pip install emcee")
     print("Falling back to simple Metropolis-Hastings sampler.")
 
-# ── Cosmological parameters (Planck 2018, fixed) ──────────────────────
-H0 = 67.4          # km/s/Mpc
-Om = 0.315
-OL = 0.685
-c_kms = 299792.458  # km/s
-rd_fid = 147.09     # Mpc, Planck 2018 sound horizon
+# ── Cosmological parameters (from Truth Library / Planck 2018) ────────
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from scripts.constants import COSMO, Timer
+    H0 = COSMO["H0_Planck_km_s_Mpc"]
+    Om = COSMO["Omega_m"]
+    OL = COSMO["Omega_Lambda"]
+    c_kms = COSMO["c_km_s"]
+    rd_fid = COSMO["rd_fid_Mpc"]
+except ImportError:
+    H0 = 67.4; Om = 0.315; OL = 0.685
+    c_kms = 299792.458; rd_fid = 147.09
 
 # ── BRT model ─────────────────────────────────────────────────────────
 def E(z):
@@ -294,13 +302,17 @@ if __name__ == "__main__":
         )
 
         # Run MCMC
+        import time as _t
+        _mcmc_start = _t.perf_counter()
         sampler.run_mcmc(pos, nsteps, progress=True)
+        _mcmc_elapsed = _t.perf_counter() - _mcmc_start
+        print(f"\n[TIMER] MCMC sampling ({nwalkers}×{nsteps}): {_mcmc_elapsed:.2f}s")
 
         # Extract samples after burn-in
         samples = sampler.get_chain(discard=burnin, flat=True)
         log_prob = sampler.get_log_prob(discard=burnin, flat=True)
 
-        print("\n  Acceptance fraction: {:.1%}".format(
+        print("  Acceptance fraction: {:.1%}".format(
             np.mean(sampler.acceptance_fraction)))
 
     else:

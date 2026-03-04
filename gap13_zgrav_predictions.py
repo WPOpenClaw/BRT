@@ -77,9 +77,13 @@ print("In BRT: z_grav = 1/√(1 - ΔS) - 1, finite because ΔS < 1.")
 print()
 print("For neutron stars (canonical 1.4 M☉, R=12 km):")
 
-G = 6.674e-11
-c = 2.998e8
-M_sun = 1.989e30
+try:
+    from scripts.constants import FUND, ASTRO
+    G = FUND["G_m3kgs2"]
+    c = FUND["c_m_s"]
+    M_sun = ASTRO["M_sun_kg"]
+except ImportError:
+    G = 6.674e-11; c = 2.998e8; M_sun = 1.989e30
 
 M_ns = 1.4 * M_sun
 R_ns = 12e3  # 12 km

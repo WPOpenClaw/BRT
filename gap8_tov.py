@@ -23,10 +23,17 @@ NICER data: PSR J0030+0451, J0740+6620, J0437-4715
 import numpy as np
 from scipy.integrate import solve_ivp
 
-# ── Constants (geometrized: G = c = 1) ──────────────────────────────
-G = 6.67430e-11       # m³ kg⁻¹ s⁻²
-c = 2.99792458e8      # m/s
-Msun = 1.98892e30     # kg
+# ── Constants (from Truth Library / NIST CODATA 2018) ────────────────
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from scripts.constants import FUND, ASTRO
+    G = FUND["G_m3kgs2"]
+    c = FUND["c_m_s"]
+    Msun = ASTRO["M_sun_kg"]
+except ImportError:
+    G = 6.67430e-11; c = 2.99792458e8; Msun = 1.98892e30
 km = 1e3              # m
 
 # Conversion factors

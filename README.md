@@ -210,13 +210,25 @@ python gap16_full_vertex.py
 
 ---
 
-## Computational Compression & Speed Estimates
+## Computational Architecture
 
-The bounded drift formulation `ΔS = tanh(σ)` is not just a physics model — it is a **computational compression technique** with measurable performance advantages over traditional cosmological solvers. This section documents the estimated speedups across the pipeline.
+### Shared Constants & Truth Library Integration
+
+All 17 gap scripts load physical constants from the **Universal Truth Library** via `scripts/constants.py`, which reads absorption JSONs from `public/results/` with hardcoded NIST CODATA 2018 fallbacks:
+
+- **Single-source constants**: H₀ = 67.36 km/s/Mpc (Planck 2018), Ωₘ = 0.3153, γ = 0.2375329572
+- **Automatic precision upgrade**: scripts previously using rounded values (e.g. H₀ = 67.4) now use full-precision anchors
+- **Zero-cost fallback**: if absorption JSONs are missing, hardcoded values ensure scripts still run standalone
+
+```python
+from scripts.constants import COSMO, LQG, FUND, Timer
+H0 = COSMO["H0_Planck_km_s_Mpc"]   # 67.36 (was 67.4)
+gamma = LQG["gamma_immirzi"]         # 0.2375329572
+```
 
 ### What bounded drift compresses
 
-Traditional cosmological simulations require separate solvers for different regimes (bounce, radiation, matter, Λ), each with its own stability constraints. Bounded drift replaces this with **one globally valid evolution variable** that guarantees `|ΔS| < 1` by construction. The result:
+The `ΔS = tanh(σ)` formulation provides **structural** computational advantages — elimination of failure modes rather than raw FLOP speedups:
 
 | Traditional approach | Bounded drift equivalent | What's eliminated |
 |---------------------|-------------------------|-------------------|
@@ -226,22 +238,9 @@ Traditional cosmological simulations require separate solvers for different regi
 | Hard prior walls in MCMC | Smooth `tanh` reparametrisation | Chain failures, rejection sampling |
 | 128-bit arithmetic everywhere | 128-bit only where `ΔS > 0.99` | Unnecessary precision cost |
 
-### Estimated speedups by component
-
-These are working estimates based on pipeline structure and comparison with mainstream solver behaviour. Benchmarking will refine them.
-
-| Component | Traditional bottleneck | BRT mechanism | Estimated speedup |
-|-----------|----------------------|---------------|-------------------|
-| **Bounce / stiff regimes** (`gap5`) | Tiny timesteps, instability, rejected steps | `tanh` saturates before blowup — large stable steps | **10–100x** |
-| **MCMC parameter scans** (`gap6`, `gap7`) | Chains wander into pathological regions, high rejection rate | Compactified state space, smooth posterior | **5–20x** effective |
-| **Luminosity distance integrals** (`gap1`) | Integrand diverges at high redshift | Integrand stays finite at all z | **3–10x** |
-| **TOV stellar structure** (`gap8`) | Pressure divergence at high density | Bounded corrections prevent mass-radius blowup | **5–15x** |
-| **EPRL spin-foam quadrature** (`gap14`, `gap15`) | Not computed by mainstream codes | `tanh-sinh` quadrature on bounded integrand; converges at `r_max=20` | **20–50x** for high-spin batches |
-| **End-to-end pipeline** (all tiers) | Sum of above bottlenecks | All components benefit simultaneously | **10–100x** overall |
-
 ### Precision compression
 
-The bounded drift enables **adaptive precision** rather than blanket high-precision arithmetic:
+Adaptive precision rather than blanket high-precision arithmetic:
 
 | Regime | `ΔS` range | Precision needed | Traditional requirement |
 |--------|-----------|-----------------|----------------------|
@@ -250,31 +249,22 @@ The bounded drift enables **adaptive precision** rather than blanket high-precis
 | High-curvature / bounce | `ΔS > 0.99` | 128-bit (mpmath) | 128-bit everywhere |
 | Near-singularity | `ΔS → 1` | 128-bit (verified vs 512-bit) | Solver fails or needs 256-bit+ |
 
-This means **~90% of computation runs at standard 64-bit precision**, with 128-bit reserved for the ~10% of points where `ΔS > 0.99`. Traditional approaches often require high precision globally because they lack a bounded variable to identify safe regions.
+~90% of computation runs at 64-bit precision, with 128-bit reserved for the ~10% of points where `ΔS > 0.99`.
 
-### What no other codebase currently combines
+### Pipeline timing
 
-Based on survey of mainstream cosmology and quantum gravity codes:
+Run `python scripts/run_pipeline.py --tier light` to generate per-script timing data. Results are saved to `results/run_<timestamp>/summary.json` with actual wall-clock seconds per script. The `Timer` context manager in `scripts/constants.py` provides sub-section timing within scripts.
 
-- Provably non-divergent ODE formulation (`|ΔS| < 1` hard bound)
-- Single evolution variable spanning bounce through ΛCDM
-- `tanh`-regularised evolution with implicit stability
-- Adaptive precision gated by a computable threshold (`ΔS > 0.99`)
-- GPU-accelerated EPRL vertex computations
-- Anti-hallucination verification pipeline (`verify_all_claims.py`)
-- ΛCDM recovery as a strict subset (`α = 0`)
+### Structural advantages (not yet benchmarked against external codes)
 
-### Implications for large-scale simulations
+The following are **structural properties** of the bounded drift formulation. Quantitative speedup comparisons against CLASS/CAMB/CosmoMC have not yet been performed:
 
-The architecture removes the three bottlenecks that typically limit cosmological simulation scale:
-
-1. **Stiffness** — `tanh` saturation eliminates the need for implicit solvers or tiny timesteps
-2. **Divergence** — bounded variables cannot blow up, regardless of regime
-3. **Precision waste** — adaptive precision avoids 128-bit arithmetic where it isn't needed
-
-This means scaling to large parameter surveys, high-resolution bounce simulations, or full spin-foam vertex calculations is **structurally supported** by the framework. The estimated 10–100x overall speedup translates directly into either faster results or larger problem sizes at the same wall-clock time.
-
-> **Status:** These are pre-benchmark estimates. Run `python scripts/run_pipeline.py --tier all` to generate timing data. Formal benchmarks comparing BRT integrators against CLASS/CAMB for equivalent problems are planned.
+- **No-divergence guarantee**: `|ΔS| < 1` by construction — integrators cannot blow up
+- **Single evolution variable**: one ODE spans bounce through ΛCDM (no regime switching)
+- **Implicit stability**: `tanh` saturation prevents runaway without implicit solvers
+- **Adaptive precision gating**: `ΔS > 0.99` threshold identifies where 128-bit is needed
+- **ΛCDM recovery**: exact `α = 0` limit, so any BRT result can be validated against standard codes
+- **Anti-hallucination verification**: `verify_all_claims.py` cross-checks all computed results
 
 ---
 

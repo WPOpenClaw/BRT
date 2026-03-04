@@ -38,7 +38,14 @@ from sympy import Rational, sqrt as sym_sqrt, N as sym_N
 mpmath.mp.prec = 128
 
 # ─── Physical Constants ───
-gamma_immirzi = 0.237532957  # Immirzi parameter (black hole entropy)
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+try:
+    from scripts.constants import LQG
+    gamma_immirzi = LQG["gamma_immirzi"]
+except ImportError:
+    gamma_immirzi = 0.237532957  # Immirzi parameter (black hole entropy)
 
 # ─── Provenance ───
 print("=" * 70)

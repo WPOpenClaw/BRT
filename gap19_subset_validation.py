@@ -48,14 +48,18 @@ except ImportError:
 
 
 # ═══════════════════════════════════════════════════════════════════════
-# Cosmological parameters and BRT model (from gap6_emcee.py lines 31-59)
+# Cosmological parameters (from Truth Library / Planck 2018)
 # ═══════════════════════════════════════════════════════════════════════
-
-H0 = 67.4          # km/s/Mpc (Planck 2018)
-Om = 0.315
-OL = 0.685
-c_kms = 299792.458  # km/s
-rd_fid = 147.09     # Mpc, Planck 2018 sound horizon
+try:
+    from scripts.constants import COSMO
+    H0 = COSMO["H0_Planck_km_s_Mpc"]
+    Om = COSMO["Omega_m"]
+    OL = COSMO["Omega_Lambda"]
+    c_kms = COSMO["c_km_s"]
+    rd_fid = COSMO["rd_fid_Mpc"]
+except ImportError:
+    H0 = 67.4; Om = 0.315; OL = 0.685
+    c_kms = 299792.458; rd_fid = 147.09
 
 
 def E(z):

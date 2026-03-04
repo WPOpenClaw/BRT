@@ -57,8 +57,14 @@ import os
 import numpy as np
 
 # ─── Physical Constants ───
-GAMMA = 0.237532957          # Immirzi parameter
-C_OBS = 5.77                 # Observed holographic coefficient
+sys.path.insert(0, str(os.path.dirname(os.path.abspath(__file__))))
+try:
+    from scripts.constants import LQG
+    GAMMA = LQG["gamma_immirzi"]
+    C_OBS = LQG["C_coefficient"]
+except ImportError:
+    GAMMA = 0.237532957          # Immirzi parameter
+    C_OBS = 5.77                 # Observed holographic coefficient
 ALPHA_STAR_DEFAULT = 1.0     # Placeholder — convention-dependent
 
 # ─── V_j(Δl=0) from gap14 (verified) ───
