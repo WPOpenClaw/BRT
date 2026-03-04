@@ -414,9 +414,14 @@ it was the only claim that was entirely fictitious.
 \label{sec:bounded_drift}
 % ============================================================
 
-The anchoring framework exhibits a mathematical structure analogous
-to bounded drift dynamics.  In the physics context from which this
-framework emerged~\cite{BRT2026}, the bounded drift identity
+The anchoring framework exhibits a \emph{structural} pattern---not
+a physical mechanism---that is shared with bounded drift dynamics.
+To be explicit: \textbf{the AI acceleration method does not use
+cosmological constants, LQG equations, or any physics whatsoever.}
+The connection is purely architectural.
+
+In the physics context from which this framework
+emerged~\cite{BRT2026}, the bounded drift identity
 
 \begin{equation}
     \Delta S = \tanh(\sigma), \quad |\Delta S| < 1
@@ -424,37 +429,50 @@ framework emerged~\cite{BRT2026}, the bounded drift identity
 \end{equation}
 
 ensures that cosmological quantities remain finite regardless of
-the magnitude of the driving variable $\sigma$.  The same structural
-pattern appears in AI context management:
+the magnitude of the driving variable $\sigma$.  The relevant
+abstraction is not the equation itself but the \emph{design pattern}
+it instantiates: a correction mechanism that is bounded by
+construction, preventing divergence regardless of input magnitude.
+
+This same design pattern appears, independently, in several domains:
 
 \begin{table}[h]
 \centering
-\caption{Bounded drift pattern across domains}
+\caption{Bounded correction as a design pattern (structural analogy only---no shared physics)}
 \label{tab:analogy}
-\begin{tabular}{lll}
+\begin{tabular}{llll}
 \toprule
-\textbf{Domain} & \textbf{Bound} & \textbf{Effect} \\
+\textbf{Domain} & \textbf{Bound} & \textbf{Effect} & \textbf{Mechanism} \\
 \midrule
-Cosmology & $|\Delta S| < 1$ & Quantities stay finite \\
-ML training & $|\Delta W| < 1$ & Gradient updates stay bounded \\
-Documents & Hash $+$ chain & Content integrity verifiable \\
-AI context & Anchors $+$ SOT & Reasoning stays grounded \\
+Cosmology & $|\Delta S| < 1$ & Quantities stay finite & $\tanh$ saturation \\
+ML training & $|\Delta W| < 1$ & Gradients stay bounded & Clipping / normalization \\
+Documents & Hash $+$ chain & Content stays verifiable & Cryptographic linking \\
+AI context & Anchors $+$ SOT & Reasoning stays grounded & Checkpoint verification \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-In the AI context case, the ``drift'' is reasoning divergence from
+\noindent Each row uses a \emph{different} mechanism to achieve
+the same structural property.  No cosmological constants appear in
+the AI context row.  No hash functions appear in the cosmology row.
+The shared property is that each system has a bounded correction
+that prevents unbounded drift, and each system's bound is enforced
+by a mechanism native to its own domain.
+
+In the AI context case, ``drift'' means reasoning divergence from
 ground truth over successive inference steps.  Without anchors, each
 step can introduce errors that compound: a misidentified parameter
 leads to a wrong equation, which leads to an incorrect physical
 prediction.  Anchors bound this drift by providing checkpoints
 against which intermediate results can be verified.
 
-The analogy is structural rather than quantitative: we do not claim
-that AI reasoning drift is literally governed by a $\tanh$ function.
-Rather, both systems share the property that a bounded correction
-mechanism prevents divergence, and the effectiveness of the bound
-depends on the density and quality of anchoring points.
+The live experiment in Appendix~\ref{app:experiment} provides a
+concrete example: the symbolic agent's error ($\alpha = 0.03$
+instead of $0.057$) was exactly a case of unbounded drift---one
+stale anchor propagated unchecked through the reasoning chain.
+After the anchor was corrected, the bound held and the answer
+was correct.  The $\tanh$ equation played no role; the structural
+pattern did.
 
 % ============================================================
 \section{The Jenga Principle}
@@ -768,6 +786,34 @@ This demonstrates a \emph{self-correcting feedback loop}: the act
 of using the anchoring framework exposes anchor deficiencies, which
 are then repaired, improving the framework for future use.  Each
 failure mode, once encountered, is permanently eliminated.
+
+\subsection{Validation: Second Run After Correction}
+
+To confirm the self-correcting property, the symbolic agent was
+re-run on the identical task after the anchor correction.  Results:
+
+\begin{table}[h]
+\centering
+\caption{Symbolic agent before and after anchor correction}
+\label{tab:before_after}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Metric} & \textbf{Run 1 (stale)} & \textbf{Run 2 (corrected)} \\
+\midrule
+Tokens consumed   & 23{,}256 & 23{,}515 \\
+Tool calls        & 1        & 1 \\
+Wall-clock time   & 16.3s    & 16.9s \\
+$\alpha$ reported & 0.03     & 0.057 \\
+Correct?          & \textbf{No} & \textbf{Yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The cost was identical (within noise); only the anchor
+content changed.  This confirms that symbolic acceleration's
+accuracy is determined entirely by anchor fidelity, not by compute
+investment.  Spending more tokens does not help if the anchor is
+wrong; fixing the anchor costs zero additional inference tokens.
 
 \subsection{Proposed Hybrid Architecture}
 
