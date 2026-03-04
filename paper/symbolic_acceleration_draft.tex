@@ -528,6 +528,81 @@ universal, it should appear in any domain where:
 rows of Table~\ref{tab:analogy}, and we conjecture that they hold
 for any system that maintains coherence under iterated perturbation.
 
+\subsection{The Illustrative Frontier}
+\label{sec:frontier}
+
+The reference physics codebase contains three categories of
+domain application, enforced by status tags (Pattern~5):
+\texttt{derived} (bounded correction formula exists and has no
+free parameters), \texttt{phenomenological} (formula exists but
+contains free parameters), and \texttt{illustrative} (the bounded
+correction pattern is qualitatively visible but no formula has been
+written).
+
+The illustrative domains are the most revealing.  Consider the QCD
+phase transition (\texttt{gap10\_qcd\_phase.py}, tagged
+\texttt{illustrative}).  All three universality conditions hold:
+
+\begin{enumerate}
+    \item \textbf{Iterative accumulation:} Energy density between
+          colour-charged quarks grows with separation.
+    \item \textbf{Divergence without bound:} The linear confining
+          potential $V(r) \sim \sigma r$ would diverge without a
+          transition mechanism.
+    \item \textbf{Bounding mechanism:} Confinement itself is the
+          bound---string breaking creates new hadrons rather than
+          allowing infinite energy accumulation.  The deconfinement
+          crossover at $T_c \approx 155$~MeV~\cite{HotQCD2014}
+          represents the system's transition between bounded regimes.
+\end{enumerate}
+
+\noindent The pattern is \emph{visible}: the system maintains
+coherence under perturbation via a bounding mechanism.  But the
+\texttt{illustrative} tag records that no explicit $\Delta S$
+formula has been derived for this domain.  The status tag is not
+saying ``this domain lacks the pattern.''  It is saying ``we can see
+the pattern but have not yet formalized the bound.''
+
+This reframes the status tags themselves.  What began as bookkeeping
+---a safeguard against overclaiming (Pattern~5)---turns out to be a
+\emph{map of the universality frontier}.  The \texttt{derived}
+domains are where the bounded correction has been formalized.  The
+\texttt{phenomenological} domains are where the form is known but
+the parameters are not yet derived from first principles.  The
+\texttt{illustrative} domains are where the pattern is visible but
+the formalization is missing.  The status tags trace the boundary
+between what has been captured and what remains open.
+
+\begin{table}[h]
+\centering
+\caption{Status tags as a universality map}
+\label{tab:status_universality}
+\begin{tabular}{llll}
+\toprule
+\textbf{Status} & \textbf{Pattern visible?} & \textbf{Formula exists?} & \textbf{Example} \\
+\midrule
+\texttt{derived}           & Yes & Yes (no free params) & Cosmological $\Delta S(z)$ \\
+\texttt{phenomenological}  & Yes & Yes (free params)    & SPARC rotation curves \\
+\texttt{illustrative}      & Yes & No                   & QCD phase transition \\
+\texttt{(absent)}          & ?   & No                   & Domains not yet examined \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The progression from absent $\to$ illustrative $\to$
+phenomenological $\to$ derived is the research programme implicit
+in the universality conjecture: for each domain where the three
+conditions hold, find the bounding mechanism and formalize it.
+The status tags track progress along this programme, and the
+anchoring framework (Patterns~1--5) ensures that each step is
+recorded, verified, and not lost.
+
+This is another instance of self-similarity
+(Section~\ref{sec:universality}): the status tags that prevent
+overclaiming (a bounded correction on epistemic drift) simultaneously
+serve as the map of where bounded corrections have and have not been
+formalized.  The bookkeeping \emph{is} the science.
+
 % ============================================================
 \section{The Jenga Principle}
 \label{sec:jenga}
