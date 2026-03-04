@@ -49,6 +49,18 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
 **Status:** derived = from BRT/LQG equations; phenomenological = free parameters; illustrative = qualitative only.
 
+## Reasoning Strategy: Symbolic-First Routing
+
+Use this codebase's documentation as the primary reasoning engine. It is empirically faster and more accurate than brute-force search for scoped queries (see `paper/symbolic_acceleration_draft.tex`, Appendix A).
+
+**Query routing order:**
+
+1. **Symbolic (fast path):** Check this routing table + `docs/SOURCE_OF_TRUTH.md` first. If the answer is there, stop. Do not search source code.
+2. **RAG-style (verification path):** If the query asks for a *computed result* (MCMC output, fit value, script result), search the relevant script or `results/` directory. Cross-check against SOURCE_OF_TRUTH — if they disagree, the script output is the measured value; flag the discrepancy.
+3. **Brute-force (fallback):** Only search the full codebase when neither anchors nor targeted retrieval can scope the query.
+
+**When to distrust anchors:** If a SOURCE_OF_TRUTH value has status `hypothesis` or if the query asks "what did the code actually produce?" — always verify against source. Anchors for `derived` values with no free parameters can be trusted without cross-check.
+
 ## Canonical Reference
 
 `docs/SOURCE_OF_TRUTH.md` is the **single authoritative reference** for all equations, parameters, and naming.

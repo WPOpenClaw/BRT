@@ -882,6 +882,28 @@ copying patterns rather than retraining models.  The ethical foundation
 efficiency gains do not come at the cost of verifiability or
 accountability.
 
+A further consequence is that the anchoring framework is
+\emph{safe to evolve}.  New ideas can enter the system at any
+confidence level---hypothesis, musing, speculative
+analogy---provided they carry an honest status tag.  The status
+tag is not a gate; it is a label.  Ideas tagged \texttt{hypothesis}
+are not suppressed; they are tested.  If they survive, they are
+promoted (\texttt{hypothesis} $\to$ \texttt{illustrative} $\to$
+\texttt{phenomenological} $\to$ \texttt{derived}).  If they fail,
+the verification trail records the failure and the reason, which
+is itself a contribution: knowing that a path was explored and
+found empty prevents future sessions from re-exploring it.
+
+This means that AI-assisted brainstorming---musings, speculative
+connections, ``what if'' observations---can safely contribute to a
+scientific project.  The only requirement is labelling.  Several
+key insights in this project (the bounded drift framework, the
+symbolic acceleration method itself, the self-correcting loop)
+originated as speculative observations in AI-assisted sessions
+that were subsequently tested, corrected, and promoted through the
+status hierarchy.  None would have survived without the status tags
+to prevent premature elevation to ``derived'' status.
+
 The most general lesson is architectural: for scoped domains where
 truth can be verified and anchored, structured documentation
 outperforms brute-force context loading by more than an order of
@@ -1156,6 +1178,68 @@ operating at different scales.  Their product ($\sim\!36\times$)
 is a theoretical upper bound under idealized conditions, not a
 measurement.  See Section~\ref{sec:limitations} for a full
 discussion of threats to validity.
+
+% ============================================================
+\section{Model Downgrade Test: Symbolic on a Lightweight Model}
+\label{app:haiku}
+% ============================================================
+
+A stronger test of symbolic acceleration is whether the anchoring
+framework enables \emph{model downgrade}: answering questions
+correctly on a cheaper, faster model that would normally require a
+more capable (and expensive) one.
+
+\subsection{Setup}
+
+Five diverse questions spanning navigation, canonical values,
+pipeline architecture, precision requirements, and MCMC posteriors
+were submitted to a single agent running Claude Haiku (Anthropic's
+smallest and cheapest model) with symbolic-first routing instructions.
+The agent was permitted to read \texttt{CLAUDE.md} (in system context)
+and \texttt{SOURCE\_OF\_TRUTH.md} (via one tool call).
+
+\subsection{Results}
+
+\begin{table}[h]
+\centering
+\caption{Haiku batch test: 5 questions, symbolic-first routing}
+\label{tab:haiku_batch}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Questions answered correctly & 5/5 \\
+Total tokens consumed & 23{,}930 \\
+Tool calls & 1 \\
+Wall-clock time & 12.5s \\
+Model & Haiku (cheapest tier) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent All five answers were verified correct against the
+canonical reference, including $\alpha_{\text{post}} = 0.057$
+(the value that previously tripped a symbolic Opus agent with a
+stale anchor).
+
+\subsection{Implications}
+
+The result demonstrates that symbolic acceleration enables
+\emph{model-tier arbitrage}: when the documentation carries
+verified answers, the AI's task reduces from reasoning to reading.
+Reading does not require the most capable model.  A brute-force
+approach to the same five questions on Opus would require
+$\sim\!50$--$75$ tool calls, $\sim\!5{,}000$--$10{,}000$ lines of
+source code, and several minutes of wall time.  The symbolic
+approach on Haiku required one tool call, 388 lines, and 12.5
+seconds.
+
+For users on compute-limited plans, this translates directly to
+budget: the same question answered symbolically on Haiku costs a
+fraction of the brute-force answer on Opus, with equivalent
+accuracy on anchor-resolved queries.  The documentation is not
+merely assisting the model---it is \emph{substituting} for model
+capability on scoped, verifiable tasks.
 
 % ============================================================
 % References

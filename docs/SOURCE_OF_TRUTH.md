@@ -338,7 +338,9 @@ In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'
 
 ### 7.5 Cosmological ΔS\_eff(z)
 **Fiducial:** ΔS\_eff(z) = 0.03z / (1 + 0.5z). Saturation: 0.06. At z=1: 0.02. At z=12: 0.051.
-**MCMC posterior (gap6\_emcee.py):** ΔS\_eff(z) = 0.057z / (1 + 1.06z). Saturation: 0.054. At z=1: 0.028. At z=12: 0.052. Δχ² = +0.40 vs ΛCDM.
+**MCMC posterior (gap6\_emcee.py):** ΔS\_eff(z) = 0.057z / (1 + 1.06z). Saturation: 0.054. At z=1: 0.028. At z=12: 0.052. Δχ² = +0.404 vs ΛCDM.
+
+**Prior sensitivity (gap19\_subset\_validation.py):** With JWST prior, 18% saturation is EXCLUDED (P < 1% for all subsets). Without JWST prior, 18% saturation is NOT EXCLUDED (P up to 10.8%). The JWST high-z constraint does real work bounding the upper tail. All 7 component subsets yield α, β within 0.5σ of full-data posterior — no single dataset dominates.
 
 ---
 
