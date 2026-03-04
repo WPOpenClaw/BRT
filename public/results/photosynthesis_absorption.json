@@ -1,0 +1,137 @@
+{
+  "domain": "photosynthesis",
+  "status": "absorbed",
+  "purpose": "Domain absorption test \u2014 verify framework generalization",
+  "timestamp": "2026-03-04T13:54:03.632341+00:00",
+  "constants": {
+    "hc_eV_nm": 1239.842,
+    "kJ_per_eV": 96.485
+  },
+  "anchors": {
+    "P680_wavelength_nm": 680,
+    "P680_ground_redox_V": 1.22,
+    "P680_excited_redox_V": -0.6,
+    "P700_wavelength_nm": 700,
+    "P700_ground_redox_V": 0.45,
+    "water_redox_V": 0.82,
+    "NADP_redox_V": -0.32,
+    "ferredoxin_redox_V": -0.42,
+    "quanta_per_O2_min": 8,
+    "quanta_per_O2_measured": 9.5,
+    "Fv_Fm_max": 0.83,
+    "quantum_yield_CO2": 0.093
+  },
+  "derived": {
+    "E_P680_eV": 1.8233,
+    "E_P700_eV": 1.7712,
+    "E_total_eV": 3.5945,
+    "E_P680_expected": 1.82,
+    "E_P700_expected": 1.77,
+    "energy_span_eV": 1.24,
+    "energy_span_expected": 1.24,
+    "thermodynamic_efficiency": 0.345,
+    "efficiency_expected": 0.345,
+    "P680_star_computed_V": -0.6033,
+    "P680_star_measured_V": -0.6,
+    "P700_star_computed_V": -1.3212,
+    "P700_star_expected_V": -1.32,
+    "E_P680_kJ_mol": 175.9,
+    "E_P700_kJ_mol": 170.9,
+    "E_P680_kJ_expected": 175.7,
+    "E_P700_kJ_expected": 170.7,
+    "min_photons_per_CO2": 8,
+    "measured_photons_per_CO2": 10.8,
+    "PSII_max_efficiency": 0.83,
+    "PSII_expected_range": "0.79-0.84"
+  },
+  "verification": {
+    "checks_total": 10,
+    "checks_passed": 10,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "E(P680) [eV]",
+        "computed": 1.8233,
+        "expected": 1.82,
+        "passed": true,
+        "detail": "1.8233 vs 1.8200 (\u0394=0.18%)"
+      },
+      {
+        "name": "E(P700) [eV]",
+        "computed": 1.7712,
+        "expected": 1.77,
+        "passed": true,
+        "detail": "1.7712 vs 1.7700 (\u0394=0.07%)"
+      },
+      {
+        "name": "Energy span [eV]",
+        "computed": 1.24,
+        "expected": 1.24,
+        "passed": true,
+        "detail": "1.2400 vs 1.2400 (\u0394=0.00%)"
+      },
+      {
+        "name": "Thermodynamic eff.",
+        "computed": 0.345,
+        "expected": 0.345,
+        "passed": true,
+        "detail": "0.3450 vs 0.3450 (\u0394=0.00%)"
+      },
+      {
+        "name": "P680* potential [V]",
+        "computed": -0.6033,
+        "expected": -0.6,
+        "passed": true,
+        "detail": "-0.6033 vs -0.6000 (\u0394=0.55%)"
+      },
+      {
+        "name": "P700* potential [V]",
+        "computed": -1.3212,
+        "expected": -1.32,
+        "passed": true,
+        "detail": "-1.3212 vs -1.3200 (\u0394=0.09%)"
+      },
+      {
+        "name": "E(P680) [kJ/mol]",
+        "computed": 175.9,
+        "expected": 175.7,
+        "passed": true,
+        "detail": "175.9000 vs 175.7000 (\u0394=0.11%)"
+      },
+      {
+        "name": "E(P700) [kJ/mol]",
+        "computed": 170.9,
+        "expected": 170.7,
+        "passed": true,
+        "detail": "170.9000 vs 170.7000 (\u0394=0.12%)"
+      },
+      {
+        "name": "Photons/CO2",
+        "computed": 10.8,
+        "expected": 10.8,
+        "passed": true,
+        "detail": "10.8000 vs 10.8000 (\u0394=0.00%)"
+      },
+      {
+        "name": "PSII max eff. (Fv/Fm)",
+        "computed": 0.83,
+        "expected": "0.79-0.84",
+        "passed": true,
+        "detail": "0.8300 in [0.79, 0.84]"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "PHOTO-VERIFY-20260304",
+    "blocks": 6,
+    "valid": true
+  },
+  "sources": [
+    "Govindjee Z-scheme: https://www.life.illinois.edu/govindjee/ZSchemeG.html",
+    "Emerson & Arnold (1932): quanta per O2",
+    "Hill & Bendall (1960): Z-scheme proposal",
+    "Ishikita et al. PNAS 2006: P680/P700 redox potentials",
+    "Long et al. 1993: quantum yield measurements",
+    "NIST CODATA 2018: fundamental constants"
+  ]
+}
