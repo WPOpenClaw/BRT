@@ -99,7 +99,7 @@ It is intentionally modular so contributors can pick up any component.
 
 ## 4.1 UI --- Complete
 - [x] Dark scientific theme (slate/indigo Tailwind v4)
-- [x] 20 tabs across 6 groups
+- [x] 21 tabs across 6 groups
 - [x] Interactive sliders with Load Example buttons
 - [x] Inline KaTeX rendering for all formulas
 - [x] Responsive layout with overflow scroll tab navigation

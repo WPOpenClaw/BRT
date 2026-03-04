@@ -18,7 +18,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `paper/` | LaTeX sources + compiled PDFs | — |
 | `data/external/` | Pantheon+SH0ES observational data | — |
 | `server/` | Express API server (proxy + pipeline results) | — |
-| Root `*.py` | 15 gap analysis scripts (see below) | This file |
+| Root `*.py` | 17 gap analysis scripts + 2 verification (see below) | This file |
 
 ## Root Python Scripts
 

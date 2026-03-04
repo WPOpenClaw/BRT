@@ -40,7 +40,7 @@ These block publication or risk misrepresenting the work:
 - **Fix badge accuracy** — QuantumNistTab says "derived" but gap12 proved BRT adds nothing at atomic scales; CollapseTab Planck data and HomeTab model status need the same fix. See [AUDIT.md](AUDIT.md) section 4 for the full list.
 - **Sync the paper with computed results** — Make sure the MCMC numbers in the LaTeX match the JSON in `src/data/python-results/mcmc-summary.json` exactly. No rounding disagreements.
 - **Clean up hypothesis.md** — Contains a validation warning noting that mock numbers differ from real solver output. Stale claims will confuse collaborators.
-- **Update docs to say 21 tabs** — README and ROADMAP still say 20, but ConstraintsTab was added in Stage 3.
+- ~~**Update docs to say 21 tabs**~~ — DONE. All docs now say 21 tabs.
 
 ### Do Soon
 
