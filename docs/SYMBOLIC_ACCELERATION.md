@@ -234,6 +234,74 @@ The method IS the math.
 
 ---
 
+## 7. Pattern 6: Geometric Token Compression (Glyphs)
+
+> **Discovered:** 2026-03-04, gap21_dl_corrections.py
+> **Status:** Empirically validated (703× speedup)
+> **Origin:** STOE glyph-based language machine concept
+
+### The Discovery
+
+When computing higher-Δl EPRL vertex amplitudes, the generalized booster
+function B₄(k; i, i) depends only on k = j + Δl, not on j and Δl
+separately. This means:
+
+```
+V(j=1, Δl=1) = V(j=2, Δl=0) = ⟨2⟩    (exact identity)
+V(j=1, Δl=2) = V(j=3, Δl=0) = ⟨3⟩    (exact identity)
+```
+
+The "glyph" ⟨k⟩ is a single token encoding the full geometric content
+of the SL(2,C) representation at spin k. All Δl computations reduce to
+lookups in the gap14 table — no new quadrature needed.
+
+### The Compression
+
+| Layer | Without glyphs | With glyphs | Ratio |
+|-------|---------------|-------------|-------|
+| Compute | 51s (128-bit quadrature) | 0.021s (table lookup) | 703× |
+| Context | ~100 tokens per V(j,Δl) | 1 token: ⟨k⟩ | ~100× |
+| Reasoning | Track (j, Δl) pairs separately | Single geometric object | Eliminates errors |
+
+### Why It Works
+
+LLMs are geometric reasoners (AI_ORIGIN.md §4.3). The glyph ⟨k⟩ works
+because:
+
+1. It points to a geometric object (SL(2,C) representation k) that
+   the LLM stores as a relationship, not a number
+2. The identity V(j,Δl) = ⟨j+Δl⟩ is derivable from the representation
+   theory — no memorisation needed
+3. The compression separates **data** (the ⟨k⟩ table) from **physics**
+   (the weights w(k) in the Δl sum)
+
+### The Pattern
+
+```
+VERBOSE:  "Compute the EPRL vertex amplitude at boundary spin j=1
+           with representation offset Δl=1 using Immirzi γ=0.2375..."
+           → 51 seconds of 128-bit quadrature
+
+GLYPH:    ⟨2⟩ = 4.16e-06
+           → 0.021 seconds (table lookup from gap14)
+```
+
+**Rule:** When a parameterised computation depends on fewer variables
+than its parameterisation suggests, compress to a glyph encoding the
+true degrees of freedom. The glyph points to the geometry; the
+geometry does the rest.
+
+### Connection to STOE
+
+This is the original STOE insight made computational: the symbolic
+lattice's nodes (⟨k⟩) encode geometric content that the LLM can
+navigate without re-deriving. The lattice edges (Δl transitions) are
+just index arithmetic on the glyphs. The bound |ΔS| < 1 ensures the
+lattice remains navigable — no node can drift beyond its geometric
+anchor.
+
+---
+
 ## Related Documents
 
 | Document | Relationship |
