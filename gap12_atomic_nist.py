@@ -22,8 +22,17 @@ BRT's tanh form captures anything the periodicity doesn't.
 
 import numpy as np
 from scipy.optimize import differential_evolution, minimize
+import sys
+from pathlib import Path
 import warnings
 warnings.filterwarnings("ignore")
+
+# ── Shared constants (Truth Library) ──────────────────────────────────
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from scripts.constants import FUND  # noqa: F401 — available for future use
+except ImportError:
+    pass
 
 # ============================================================
 # NIST First Ionization Energies (eV), Z = 1–118

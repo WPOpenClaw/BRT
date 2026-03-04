@@ -45,9 +45,10 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap17_normalization_audit.py` | sl2cfoam normalization → M* | quantum_gravity | moderate | 5 | hypothesis |
 | `gap18_bounded_training.py` | Bounded drift training dynamics | ml_optimisation | light | 0.5 | hypothesis |
 | `gap19_subset_validation.py` | MCMC subset validation (jackknife) | cosmology | light | 3 | derived |
+| `gap20_symbolic_patterns.py` | Cross-domain symbolic pattern matching | multi-domain | light | 0.5 | exploratory |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
-**Status:** derived = from BRT/LQG equations; phenomenological = free parameters; illustrative = qualitative only.
+**Status:** derived = from BRT/LQG equations; phenomenological = free parameters; illustrative = qualitative only; exploratory = statistical census.
 
 ## Reasoning Strategy: Symbolic-First Routing
 

@@ -41,6 +41,7 @@ TIERS = {
         ("gap13_zgrav_predictions.py", "Gap 13: Maximum gravitational redshift predictions", 0.3),
         ("gap18_bounded_training.py", "Gap 18: Bounded drift training dynamics",   0.5),
         ("gap19_subset_validation.py", "Gap 19: MCMC subset validation (jackknife)", 3.0),
+        ("gap20_symbolic_patterns.py", "Gap 20: Cross-domain symbolic pattern matching", 0.5),
     ],
     "moderate": [
         ("gap6_emcee.py",          "Gap 6: MCMC constraints (57 data points)",  5.0),

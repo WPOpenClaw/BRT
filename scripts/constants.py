@@ -133,6 +133,10 @@ COSMO = {
     # Derived convenience
     "c_km_s":             299792.458,  # speed of light in km/s
     "rd_fid_Mpc":         147.09,      # fiducial sound horizon (Planck)
+
+    # Primordial power spectrum (Planck 2018)
+    "A_s_Planck":         2.1e-9,      # scalar power spectrum amplitude
+    "r_BK_upper":         0.036,       # BICEP/Keck 2022 upper bound on r
 }
 
 # Common shorthand used by gap scripts
@@ -175,6 +179,16 @@ LQG = {
     # Effective IR scale
     "M_star_eV":          4.4e-33,
     "C_coefficient":      5.77,
+
+    # Bounce / primordial (gap5)
+    "rho_c_planck_units": 0.41,           # rho_c / rho_Planck (dimensionless)
+    "N_star_pivot":       55.0,           # e-folds from pivot to end of inflation
+
+    # Galactic bridging (gap9)
+    "gamma_bridge":       0.14,           # bridging exponent for galactic overdensity
+
+    # Precision gating (gap18)
+    "sigma_precision_thresh": 2.65,       # tanh(2.65) ≈ 0.99; mirrors ΔS > 0.99
 }
 
 
@@ -210,6 +224,31 @@ ASTRO = {
     "T_sun_K":     _astro.get("T_sun_K",      5772),
     "pc_m":        3.0856775814913673e16,
     "Mpc_m":       3.0856775814913673e22,
+
+    # Galactic dynamics (gap9)
+    "a0_MOND_ms2": 1.2e-10,             # MOND characteristic acceleration (m/s²)
+}
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# QCD PARAMETERS (HotQCD 2014, Bazavov et al. PRD 90, 094503)
+# ═══════════════════════════════════════════════════════════════════════
+
+QCD = {
+    "T_c_MeV":             155.0,                   # crossover temperature (HotQCD 2014)
+    "KSS_bound":           1.0 / (4 * math.pi),     # Kovtun-Son-Starinets η/s bound
+    "SB_pressure_Nf3":     95 * math.pi**2 / 180,   # Stefan-Boltzmann limit, Nf=2+1
+
+    # Analytic parameterization (Table 2)
+    "Tc_param_HotQCD_MeV": 154.0,
+    "ct_HotQCD":           3.8706,
+    "t0_HotQCD":           0.9761,
+    "an_HotQCD":          -8.7704,
+    "bn_HotQCD":           3.9200,
+    "dn_HotQCD":           0.3419,
+    "ad_HotQCD":          -1.2600,
+    "bd_HotQCD":           0.8425,
+    "dd_HotQCD":          -0.0475,
 }
 
 
@@ -253,6 +292,7 @@ if __name__ == "__main__":
     print(f"LQG:     {len(LQG)} parameters")
     print(f"NUCLEAR: {len(NUCLEAR)} values")
     print(f"ASTRO:   {len(ASTRO)} values")
+    print(f"QCD:     {len(QCD)} values")
     print()
     print(f"H0 = {H0} km/s/Mpc")
     print(f"c  = {c} m/s")

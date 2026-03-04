@@ -69,6 +69,15 @@ import os
 import json
 import time
 import numpy as np
+from pathlib import Path
+
+# ── Shared constants (Truth Library) ──────────────────────────────────
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from scripts.constants import LQG
+    SIGMA_THRESH = LQG["sigma_precision_thresh"]
+except ImportError:
+    SIGMA_THRESH = 2.65
 
 # ─── Constants ───────────────────────────────────────────────────────
 
@@ -77,9 +86,6 @@ MAX_ITER_ROSENBROCK = 5000
 MAX_ITER_MLP = 500
 CONVERGENCE_TOL = 1e-6
 DIVERGENCE_THRESHOLD = 1e15
-
-# Precision gating threshold — mirrors DeltaS > 0.99 in cosmology
-SIGMA_THRESH = 2.65  # tanh(2.65) = 0.99
 
 
 # ═══════════════════════════════════════════════════════════════════════

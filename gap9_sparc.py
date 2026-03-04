@@ -24,6 +24,20 @@ Comparison models:
 
 import numpy as np
 from scipy.optimize import minimize
+import sys
+from pathlib import Path
+
+# ── Shared constants (Truth Library) ──────────────────────────────────
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from scripts.constants import LQG, ASTRO
+    GAMMA_BRIDGE = LQG["gamma_bridge"]
+    _A0_MOND = ASTRO["a0_MOND_ms2"]
+    _KPC_M = ASTRO["pc_m"] * 1e3
+except ImportError:
+    GAMMA_BRIDGE = 0.14
+    _A0_MOND = 1.2e-10
+    _KPC_M = 3.086e19
 
 # ── SPARC galaxy data ────────────────────────────────────────────────
 # From datasets.ts and SPARC public database
@@ -69,7 +83,6 @@ def estimate_error(V_obs):
 
 
 # ── BRT model ────────────────────────────────────────────────────────
-GAMMA_BRIDGE = 0.14
 
 def deltaS_gal(delta, alpha_gal=0.03):
     """BRT galactic drift: ΔS = tanh(α × δ^γ)."""
@@ -82,7 +95,7 @@ def V_brt(V_bar, k, deltaS):
 
 
 # ── MOND model ───────────────────────────────────────────────────────
-def V_mond(V_bar, r_kpc, a0=1.2e-10):
+def V_mond(V_bar, r_kpc, a0=_A0_MOND):
     """Simple MOND interpolation (standard interpolation function).
 
     V⁴ = V_bar⁴ + a₀ × G × M_enc × V_bar² / V_bar²
@@ -91,7 +104,7 @@ def V_mond(V_bar, r_kpc, a0=1.2e-10):
     Using the 'simple' interpolation: ν(y) = 1/(1 - e^(-√y))
     where y = g_bar / a₀, g_bar = V_bar²/r.
     """
-    r_m = r_kpc * 3.086e19  # kpc to m
+    r_m = r_kpc * _KPC_M  # kpc to m
     g_bar = (V_bar * 1e3)**2 / r_m  # m/s²
     y = g_bar / a0
     # Simple interpolating function

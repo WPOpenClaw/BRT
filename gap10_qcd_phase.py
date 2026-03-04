@@ -35,22 +35,33 @@ Lattice QCD data: HotQCD 2014 (Bazavov et al., PRD 90, 094503)
 
 import numpy as np
 from scipy.optimize import minimize, differential_evolution
+import sys
+from pathlib import Path
 
-# ── Constants ─────────────────────────────────────────────────────────
-T_c = 155.0  # MeV, lattice QCD crossover temperature (HotQCD 2014)
-
-# Stefan-Boltzmann limit for Nf=2+1 QCD (ideal gas)
-# p/T⁴ = (π²/90) × [2(N²-1) + (7/4)×2×Nc×Nf] for SU(3), Nf=2+1
-# = (π²/90) × [16 + 31.5] = (π²/90) × 47.5 ≈ 5.209
-SB_limit = 95 * np.pi**2 / 180  # = 5.2094...
-
-
-# ── HotQCD 2014 analytic parameterization ────────────────────────────
-# Bazavov et al., PRD 90, 094503, Table 2
-_Tc_param = 154.0  # MeV (parameterization reference scale)
-_ct, _t0 = 3.8706, 0.9761
-_an, _bn, _dn = -8.7704, 3.9200, 0.3419
-_ad, _bd, _dd = -1.2600, 0.8425, -0.0475
+# ── Shared constants (Truth Library) ──────────────────────────────────
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from scripts.constants import QCD
+    T_c = QCD["T_c_MeV"]
+    SB_limit = QCD["SB_pressure_Nf3"]
+    _Tc_param = QCD["Tc_param_HotQCD_MeV"]
+    _ct = QCD["ct_HotQCD"]
+    _t0 = QCD["t0_HotQCD"]
+    _an = QCD["an_HotQCD"]
+    _bn = QCD["bn_HotQCD"]
+    _dn = QCD["dn_HotQCD"]
+    _ad = QCD["ad_HotQCD"]
+    _bd = QCD["bd_HotQCD"]
+    _dd = QCD["dd_HotQCD"]
+    _KSS = QCD["KSS_bound"]
+except ImportError:
+    T_c = 155.0
+    SB_limit = 95 * np.pi**2 / 180
+    _Tc_param = 154.0
+    _ct, _t0 = 3.8706, 0.9761
+    _an, _bn, _dn = -8.7704, 3.9200, 0.3419
+    _ad, _bd, _dd = -1.2600, 0.8425, -0.0475
+    _KSS = 1.0 / (4 * np.pi)
 
 def _p_T4_hotqcd(T):
     """HotQCD 2014 analytic parameterization for p/T⁴."""
@@ -174,14 +185,13 @@ def eta_over_s_brt(T, T_onset, w, gamma):
 
     Works with both scalar and array inputs.
     """
-    KSS = 1.0 / (4 * np.pi)  # ≈ 0.0796
     ds = deltaS_qcd(T, T_onset, w, gamma)
     x = np.asarray(T, dtype=float) / T_c
 
     A = 3.0   # hadronic contribution (rises at low T)
     B = 0.5   # perturbative QGP contribution (rises at high T)
 
-    return KSS * (1 + A * (1 - ds)**2 + B * ds**2 * np.maximum(0, x - 1)**2)
+    return _KSS * (1 + A * (1 - ds)**2 + B * ds**2 * np.maximum(0, x - 1)**2)
 
 
 # ── Coherence analysis ───────────────────────────────────────────────
@@ -322,7 +332,7 @@ if __name__ == "__main__":
     # 5. η/s prediction
     print("\n[5] Shear viscosity η/s prediction:")
     print("  {:>6s} {:>8s} {:>8s}".format("T(MeV)", "η/s_BRT", "ΔS"))
-    KSS = 1.0 / (4 * np.pi)
+    KSS = _KSS
     eta_min = 1e10
     T_eta_min = 0
     for T in np.arange(100, 450, 25):
