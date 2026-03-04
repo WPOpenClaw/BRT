@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "total_wall_clock_s": 0.9,
+  "total_wall_clock_s": 0.5,
   "library": {
     "n_constants": 639,
     "n_domains": 31,
@@ -49,8 +49,8 @@
       "n_targets": 50,
       "tolerance": 0.002,
       "null_expected": 36300,
-      "observed_raw": 74531,
-      "excess": 38230,
+      "observed_raw": 30834,
+      "excess": -5466,
       "fdr_q": 0.01,
       "fdr_discoveries": 1997
     },
@@ -3288,10 +3288,10 @@
     }
   ],
   "classifications": {
-    "CROSS-DOMAIN": 66566,
-    "TRIVIAL": 2995,
-    "BRT-LINK": 4966,
-    "KNOWN": 4
+    "CROSS-DOMAIN": 27626,
+    "TRIVIAL": 1272,
+    "BRT-LINK": 1935,
+    "KNOWN": 1
   },
   "fdr_classifications": {
     "CROSS-DOMAIN": 1621,
@@ -3307,7 +3307,7 @@
     "C_gap20_2": {
       "status": "PASS",
       "type": "DERIVED",
-      "desc": "Known relations recovered (4)"
+      "desc": "Known relations recovered (1)"
     },
     "C_gap20_3": {
       "status": "PASS",

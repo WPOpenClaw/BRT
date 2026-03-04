@@ -697,7 +697,7 @@ def main():
     print("[2] TIER 1 — PAIRWISE RATIO SCAN")
     print("=" * 70)
     t1_start = time.time()
-    raw_matches, n_pairs = scan_pairwise(constants, tolerance=0.005)
+    raw_matches, n_pairs = scan_pairwise(constants, tolerance=0.002)
     t1_time = time.time() - t1_start
     print(f"  Pairs scanned: {n_pairs:,}")
     print(f"  Raw matches (0.2% tolerance): {len(raw_matches):,}")
