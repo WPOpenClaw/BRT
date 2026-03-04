@@ -1,0 +1,199 @@
+{
+  "chain_id": "SEMI-VERIFY-20260304",
+  "chain_prefix": "SEMI-VERIFY",
+  "date": "20260304",
+  "block_count": 10,
+  "blocks": [
+    {
+      "filename": "semi.V_T_at_300K_[mV].solace",
+      "chain_id": "SEMI-VERIFY-20260304-001",
+      "hash": "c9612e9582b0b5486371ffc1854b776f872e57c4ec25b709f1f7ac06b2397014",
+      "timestamp": "2026-03-04T14:12:01Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "V_T at 300K [mV]",
+        "STATUS": "PASS",
+        "DETAIL": "25.852 vs 25.852 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-04T14:12:01Z",
+        "CHAIN ID": "SEMI-VERIFY-20260304-001"
+      }
+    },
+    {
+      "filename": "semi.kT_at_300K_[eV].solace",
+      "chain_id": "SEMI-VERIFY-20260304-002",
+      "hash": "6225c95eaea8f670ea021b4167663397fba3b18454f51b2bb5dd62cd2ea50fa4",
+      "timestamp": "2026-03-04T14:12:01Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "kT at 300K [eV]",
+        "STATUS": "PASS",
+        "DETAIL": "0.025852 vs 0.025852 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c9612e9582b0b5486371ffc1854b776f872e57c4ec25b709f1f7ac06b2397014",
+        "TIMESTAMP": "2026-03-04T14:12:01Z",
+        "CHAIN ID": "SEMI-VERIFY-20260304-002"
+      }
+    },
+    {
+      "filename": "semi.GaN_Si_band_gap_ratio.solace",
+      "chain_id": "SEMI-VERIFY-20260304-003",
+      "hash": "33486595ce2987a67199eaebe110343b01c32d19e3af3248f77d763056f2aeb7",
+      "timestamp": "2026-03-04T14:12:01Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "GaN/Si band gap ratio",
+        "STATUS": "PASS",
+        "DETAIL": "3.0268 vs 3.0268 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "6225c95eaea8f670ea021b4167663397fba3b18454f51b2bb5dd62cd2ea50fa4",
+        "TIMESTAMP": "2026-03-04T14:12:01Z",
+        "CHAIN ID": "SEMI-VERIFY-20260304-003"
+      }
+    },
+    {
+      "filename": "semi.Fermi_offset_[meV].solace",
+      "chain_id": "SEMI-VERIFY-20260304-004",
+      "hash": "ac1af07e9bee6f61e891fbb141325eed4c0232258f132e04f24b196ed5d19d8b",
+      "timestamp": "2026-03-04T14:12:01Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Fermi offset [meV]",
+        "STATUS": "PASS",
+        "DETAIL": "-12.73 vs -12.8 (\u0394=0.55%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "33486595ce2987a67199eaebe110343b01c32d19e3af3248f77d763056f2aeb7",
+        "TIMESTAMP": "2026-03-04T14:12:01Z",
+        "CHAIN ID": "SEMI-VERIFY-20260304-004"
+      }
+    },
+    {
+      "filename": "semi.Diode_I_Is_at_0.6V.solace",
+      "chain_id": "SEMI-VERIFY-20260304-005",
+      "hash": "4389e567c178e549924966c1001af88977f3f4f6b91153f44d0f4abe986bfdcf",
+      "timestamp": "2026-03-04T14:12:01Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Diode I/Is at 0.6V",
+        "STATUS": "PASS",
+        "DETAIL": "1.20104e+10 vs 1.20104e+10 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "ac1af07e9bee6f61e891fbb141325eed4c0232258f132e04f24b196ed5d19d8b",
+        "TIMESTAMP": "2026-03-04T14:12:01Z",
+        "CHAIN ID": "SEMI-VERIFY-20260304-005"
+      }
+    },
+    {
+      "filename": "semi.D_electron_[cm\u00b2_s].solace",
+      "chain_id": "SEMI-VERIFY-20260304-006",
+      "hash": "bb5fbb11fad8bb068e5d5fe6388dfbf40b7b9a8f6f6d4d1963d3cd28b708217b",
+      "timestamp": "2026-03-04T14:12:01Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "D_electron [cm\u00b2/s]",
+        "STATUS": "PASS",
+        "DETAIL": "36.19 vs 36.19 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "4389e567c178e549924966c1001af88977f3f4f6b91153f44d0f4abe986bfdcf",
+        "TIMESTAMP": "2026-03-04T14:12:01Z",
+        "CHAIN ID": "SEMI-VERIFY-20260304-006"
+      }
+    },
+    {
+      "filename": "semi.D_hole_[cm\u00b2_s].solace",
+      "chain_id": "SEMI-VERIFY-20260304-007",
+      "hash": "ca032707cbc74f3485c1bf3311d38c4a81d8bb4a07d7cc28f85d975ab9ff9a32",
+      "timestamp": "2026-03-04T14:12:01Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "D_hole [cm\u00b2/s]",
+        "STATUS": "PASS",
+        "DETAIL": "11.63 vs 11.63 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "bb5fbb11fad8bb068e5d5fe6388dfbf40b7b9a8f6f6d4d1963d3cd28b708217b",
+        "TIMESTAMP": "2026-03-04T14:12:01Z",
+        "CHAIN ID": "SEMI-VERIFY-20260304-007"
+      }
+    },
+    {
+      "filename": "semi.Si_resistivity_[\u03a9\u00b7cm].solace",
+      "chain_id": "SEMI-VERIFY-20260304-008",
+      "hash": "f88982c53338748bf8b10a1dc2d68b4a31ea27782333716542ede42805e1becb",
+      "timestamp": "2026-03-04T14:12:01Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Si resistivity [\u03a9\u00b7cm]",
+        "STATUS": "PASS",
+        "DETAIL": "334038 vs 330000 (\u0394=1.22%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "ca032707cbc74f3485c1bf3311d38c4a81d8bb4a07d7cc28f85d975ab9ff9a32",
+        "TIMESTAMP": "2026-03-04T14:12:01Z",
+        "CHAIN ID": "SEMI-VERIFY-20260304-008"
+      }
+    },
+    {
+      "filename": "semi.Si_emission_\u03bb_[nm].solace",
+      "chain_id": "SEMI-VERIFY-20260304-009",
+      "hash": "c780f57fc4e79b095d7ace3ce73551bdb4ce0578f4804acd200408d4615d95b6",
+      "timestamp": "2026-03-04T14:12:01Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Si emission \u03bb [nm]",
+        "STATUS": "PASS",
+        "DETAIL": "1107 vs 1107 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f88982c53338748bf8b10a1dc2d68b4a31ea27782333716542ede42805e1becb",
+        "TIMESTAMP": "2026-03-04T14:12:01Z",
+        "CHAIN ID": "SEMI-VERIFY-20260304-009"
+      }
+    },
+    {
+      "filename": "semi.GaAs_emission_\u03bb_[nm].solace",
+      "chain_id": "SEMI-VERIFY-20260304-010",
+      "hash": "c0a374b6da7bf0f0073201169b914a1fdaccb4230b45d62f2ec1eee99856a8ef",
+      "timestamp": "2026-03-04T14:12:01Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "GaAs emission \u03bb [nm]",
+        "STATUS": "PASS",
+        "DETAIL": "870.7 vs 870.7 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c780f57fc4e79b095d7ace3ce73551bdb4ce0578f4804acd200408d4615d95b6",
+        "TIMESTAMP": "2026-03-04T14:12:01Z",
+        "CHAIN ID": "SEMI-VERIFY-20260304-010"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-04T14:12:01.052248+00:00"
+}
