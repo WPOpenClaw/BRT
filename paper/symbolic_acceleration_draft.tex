@@ -1,0 +1,701 @@
+% ==================== Draft Paper ====================
+% Title: Symbolic Acceleration: Structured Truth Anchoring
+%        for Efficient AI-Assisted Scientific Reasoning
+% Authors: Stu Art
+% Status: DRAFT — not yet submitted
+% Category: cs.AI / cs.SE
+% Comments: ~12 pages, 2 figures, 3 tables. Empirical measurement of
+%   ~18x context compression in AI-assisted physics workflows through
+%   structured symbolic anchoring. Framework originated from STOE
+%   data safeguarding system. Domain-independent method.
+% ============================================================
+
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\geometry{margin=1in}
+\usepackage{authblk}
+
+\title{\textbf{Symbolic Acceleration: Structured Truth Anchoring\\
+for Efficient AI-Assisted Scientific Reasoning}\\[6pt]
+\large\textsc{Draft --- Not for Distribution}}
+
+\author[1]{Stu Art}
+\affil[1]{Independent Researcher \\ \texttt{revdrstu@outlook.com}}
+
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present \emph{symbolic acceleration}, a method for reducing the
+computational cost of AI-assisted scientific reasoning by replacing
+brute-force context loading with structured truth anchors.  The method
+originated from STOE, a data safeguarding system designed to maintain
+verifiable integrity of real-world data in AI workflows.  We show that
+five anchoring patterns---routing tables, canonical sources of truth,
+verification trails, rebuild references, and status tags---collectively
+compress the context required for correct AI reasoning by a measured
+factor of $\sim\!18\times$ (from $\sim\!90$k to $\sim\!5$k input tokens
+per verification task), while reducing file-read operations by
+$5$--$7\times$ and round-trip queries by $\sim\!5\times$.
+
+The compression arises because structured anchors carry semantic
+relationships that allow an AI system to reconstruct correct reasoning
+without loading full source material.  We identify a mathematical
+analogy with bounded drift dynamics: the same $|\Delta S| < 1$ bound
+that prevents divergence in physical systems also prevents reasoning
+drift when symbolic anchors constrain the inference space.  The
+framework is domain-independent and produces compounding returns---each
+session that adds verified anchors reduces the cost of subsequent
+sessions.
+
+Empirical validation is performed on a multi-domain physics codebase
+(cosmology, quantum gravity, QCD, galaxies, compact objects, and machine
+learning) comprising 18 analysis scripts, 47 canonical equations, and 12
+constrained parameters.  The method requires no model fine-tuning,
+no retrieval-augmented generation infrastructure, and no changes to the
+underlying language model.  It operates entirely through structured
+documentation that is simultaneously human-readable and
+machine-parseable.
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================
+
+Large language models (LLMs) are increasingly used as scientific
+reasoning assistants, performing tasks ranging from code generation
+to literature review to mathematical derivation~\cite{AI4Science2023}.
+A fundamental limitation is the \emph{context window}: the finite
+number of tokens an LLM can process in a single interaction.  For
+complex scientific projects spanning multiple domains, the relevant
+context routinely exceeds this window, forcing either lossy
+summarization or expensive multi-turn retrieval.
+
+Current approaches to this problem focus on expanding the context
+window~\cite{LongContext2024}, retrieval-augmented generation
+(RAG)~\cite{RAG2020}, or fine-tuning on domain-specific
+corpora~\cite{SciFineTune2024}.  All three require significant
+computational investment and infrastructure.
+
+We present an alternative: \emph{symbolic acceleration}, a method
+that compresses scientific context through structured anchoring rather
+than through model modification.  The key insight is that a small set
+of verified, canonical reference points---symbolic anchors---can carry
+enough semantic structure for an AI system to reconstruct correct
+reasoning without loading the full source material.
+
+\subsection{Origin: Data Safeguarding}
+\label{sec:origin}
+
+This framework did not originate from an efficiency optimization.
+It began as \textbf{STOE}---a safeguarding system designed to protect
+real-world data in AI workflows.  The motivation was practical: ensuring
+that AI systems working with sensitive data could be held accountable,
+that outputs remained verifiable, and that trust could be established
+through structure rather than blind faith in model outputs.
+
+From this safeguarding requirement emerged the \texttt{.solace}
+tamper-evident document format (Section~\ref{sec:solace}), which uses
+SHA-256 hash chains to create auditable, human-readable records.
+From \texttt{.solace} came the broader anchoring patterns
+(Section~\ref{sec:patterns}).  From the anchoring patterns came the
+discovery---reported here---that these same structures massively
+accelerate AI reasoning by compressing context.
+
+The ethical foundation matters: this is a framework born from the
+need to keep AI honest with real people's real data.  The acceleration
+is a consequence, not the goal.
+
+\subsection{Contributions}
+
+\begin{enumerate}
+    \item Identification and formalization of five anchoring patterns
+          that collectively compress AI reasoning context
+          (Section~\ref{sec:patterns}).
+    \item Empirical measurement of compression ratios on a production
+          scientific codebase: $\sim\!18\times$ token reduction,
+          $5$--$7\times$ fewer file reads, $\sim\!5\times$ fewer
+          round-trips (Section~\ref{sec:measurement}).
+    \item A mathematical framework connecting bounded drift dynamics
+          to reasoning stability (Section~\ref{sec:bounded_drift}).
+    \item The \emph{Jenga Principle}: a counterintuitive result showing
+          that removing code while preserving anchors increases system
+          stability (Section~\ref{sec:jenga}).
+    \item An open-source reference implementation demonstrating all
+          five patterns in a multi-domain physics project
+          (Section~\ref{sec:implementation}).
+\end{enumerate}
+
+% ============================================================
+\section{Background and Related Work}
+\label{sec:background}
+% ============================================================
+
+\subsection{Context Management in LLMs}
+
+The context window is the primary bottleneck for LLM-assisted reasoning
+over large codebases.  Approaches to mitigate this include:
+
+\begin{itemize}
+    \item \textbf{Extended context windows}: Models with 128k--1M token
+          windows~\cite{LongContext2024} reduce truncation but increase
+          inference cost quadratically with attention length.
+    \item \textbf{Retrieval-augmented generation (RAG)}: External
+          retrieval systems fetch relevant documents at query
+          time~\cite{RAG2020}.  This requires embedding infrastructure,
+          chunking strategies, and introduces retrieval errors.
+    \item \textbf{Domain fine-tuning}: Training on domain-specific
+          corpora~\cite{SciFineTune2024} embeds knowledge in weights
+          but is expensive and requires retraining for each domain.
+\end{itemize}
+
+Symbolic acceleration differs fundamentally: it requires no model
+changes, no external infrastructure, and operates through structured
+documentation alone.
+
+\subsection{The .solace Format}
+\label{sec:solace}
+
+The \texttt{.solace} tamper-evident format provides the cryptographic
+foundation for the anchoring framework.  Each document block contains:
+
+\begin{itemize}
+    \item Structured metadata fields (\texttt{CHAIN\_ID}, \texttt{SEQ},
+          \texttt{TIMESTAMP}, \texttt{SOURCE}, \texttt{AUTHOR})
+    \item A body section containing arbitrary content
+    \item A SHA-256 hash computed over the body with a placeholder
+          marker
+    \item A \texttt{PREV\_HASH} field linking to the prior block,
+          creating a hash-linked chain
+\end{itemize}
+
+The format is human-readable (plain text with labelled fields),
+machine-parseable, and byte-compatible across implementations (Python
+reference and Julia package).  It originated from the STOE safeguarding
+system and was subsequently generalized for scientific workflow
+anchoring.
+
+% ============================================================
+\section{The Five Anchoring Patterns}
+\label{sec:patterns}
+% ============================================================
+
+Five patterns emerged organically during iterative development of a
+multi-domain physics codebase and were subsequently identified and
+formalized.  Each pattern addresses a specific failure mode of
+unanchored AI reasoning.
+
+\subsection{Pattern 1: The Routing Table}
+\label{sec:routing}
+
+\textbf{Purpose:} Map questions to files without search.
+
+\textbf{Implementation:} A structured table at the project root
+(\texttt{CLAUDE.md}) listing every script, its domain, purpose, tier,
+and status.  Sub-directories contain their own routing tables for
+local navigation.
+
+\textbf{Failure mode prevented:} Without a routing table, the AI
+must perform exploratory searches (glob, grep) across the full
+codebase to locate relevant files.  Each search costs tokens for the
+query and for processing results.  The routing table replaces $N$
+search operations with a single table lookup costing $\sim\!200$
+tokens.
+
+\begin{table}[h]
+\centering
+\caption{Example routing table entry structure}
+\label{tab:routing}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Script} & \textbf{Purpose} & \textbf{Domain} & \textbf{Tier} & \textbf{Status} \\
+\midrule
+\texttt{gap1\_integral.py} & Rapidity integral & cosmology & light & derived \\
+\texttt{gap9\_sparc.py} & SPARC rotation curves & galaxies & light & phenomenological \\
+\texttt{gap18\_bounded.py} & Bounded training & ML & light & hypothesis \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Rule:} Every new script, module, or component gets a routing
+table entry.  No exceptions.
+
+\subsection{Pattern 2: The Source of Truth}
+\label{sec:sot}
+
+\textbf{Purpose:} Eliminate ambiguity about canonical values.
+
+\textbf{Implementation:} A single file
+(\texttt{docs/SOURCE\_OF\_TRUTH.md}) containing all equations,
+parameters, and naming conventions.  If any other file contradicts
+it, the Source of Truth is correct.
+
+\textbf{Failure mode prevented:} Scientific codebases routinely
+contain multiple versions of the same equation (with different
+conventions, approximations, or typographical errors).  An AI
+encountering two contradictory expressions must either guess which
+is correct or query the user.  The Source of Truth eliminates this
+class of errors entirely.
+
+\textbf{Rule:} One source.  Everything else derives from it or is
+wrong.
+
+\subsection{Pattern 3: The Verification Trail}
+\label{sec:verification}
+
+\textbf{Purpose:} Prevent re-verification of known-good claims and
+re-introduction of known-bad ones.
+
+\textbf{Implementation:} Explicit records of what has been verified,
+what was correct, and what was wrong, stored in
+\texttt{docs/musings\_verification.md} and enforced by
+\texttt{verify\_all\_claims.py}.
+
+\textbf{Failure mode prevented:} Without a verification trail, each
+AI session independently verifies claims against the codebase.  This
+is pure waste for claims that have already been checked.  Worse,
+previously corrected errors (e.g., a sign error in a luminosity
+distance formula) may be silently re-introduced if the correction
+is not recorded.
+
+\textbf{Rule:} Every verification is recorded.  Corrections are
+permanent.
+
+\subsection{Pattern 4: The Rebuild Reference}
+\label{sec:rebuild}
+
+\textbf{Purpose:} Preserve architecture when code is removed.
+
+\textbf{Implementation:} When code is extracted or deleted, a minimal
+reference document preserves the directory structure, design decisions,
+and reconstruction commands.  The code is gone but the architecture
+persists.
+
+\textbf{Failure mode prevented:} Code removal typically destroys
+institutional knowledge.  A rebuild reference ensures that any future
+session can reconstruct the removed component from its architectural
+blueprint, without needing the original source.
+
+\textbf{Rule:} Delete code, keep the blueprint.
+
+\subsection{Pattern 5: The Status Tag}
+\label{sec:status}
+
+\textbf{Purpose:} Prevent the most dangerous AI reasoning error:
+treating a hypothesis as a derived result.
+
+\textbf{Implementation:} Every script, claim, and result carries an
+explicit status tag:
+\begin{itemize}
+    \item \texttt{derived} --- from equations, no free parameters
+    \item \texttt{phenomenological} --- has free parameters
+    \item \texttt{illustrative} --- qualitative only
+    \item \texttt{hypothesis} --- not yet validated
+\end{itemize}
+
+\textbf{Failure mode prevented:} LLMs are prone to treating all
+information in their context with equal confidence.  A hypothesis
+presented alongside derived results may be cited as if it were
+equally well-established.  Status tags make confidence levels
+explicit and machine-readable.
+
+\textbf{Rule:} Label everything.  Never let status be implicit.
+
+% ============================================================
+\section{Empirical Measurement}
+\label{sec:measurement}
+% ============================================================
+
+\subsection{Experimental Setup}
+
+Measurements were performed during a production session on 2026-03-04,
+using Claude (Anthropic) as the AI reasoning engine operating on a
+multi-domain physics codebase containing:
+
+\begin{itemize}
+    \item 18 self-contained analysis scripts (Python)
+    \item 47 canonical equations
+    \item 12 constrained parameters
+    \item 6 physics domains (cosmology, quantum gravity, QCD, galaxies,
+          compact objects, machine learning)
+    \item Supporting documentation, tests, and a React frontend
+\end{itemize}
+
+Two approaches were compared for the same set of verification tasks
+(cross-referencing claimed physics results against the codebase):
+
+\begin{enumerate}
+    \item \textbf{Brute-force:} Load and read all potentially relevant
+          files, search for values, cross-reference manually.
+    \item \textbf{Symbolic:} Use routing tables, Source of Truth, and
+          verification trails to navigate directly to canonical values.
+\end{enumerate}
+
+\subsection{Results}
+
+\begin{table}[h]
+\centering
+\caption{Measured compression from symbolic anchoring}
+\label{tab:compression}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Metric} & \textbf{Brute-force} & \textbf{Symbolic} & \textbf{Ratio} \\
+\midrule
+Input tokens per task & $\sim\!90{,}000$ & $\sim\!5{,}000$ & $18\times$ \\
+Files read per claim & 15 & 2--3 & $5$--$7\times$ \\
+Round-trips per value & 5--10 & 1--2 & $\sim\!5\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Token cost breakdown by anchoring layer}
+\label{tab:layers}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Layer} & \textbf{File} & \textbf{Uncompressed} & \textbf{Anchor} \\
+\midrule
+Project map & \texttt{CLAUDE.md} (root) & $\sim\!60{,}000$ & $\sim\!200$ \\
+Canonical values & \texttt{SOURCE\_OF\_TRUTH.md} & $\sim\!15{,}000$ & $\sim\!50$ \\
+Sub-contexts & \texttt{src/CLAUDE.md} etc. & $\sim\!10{,}000$ & $\sim\!100$ each \\
+Rebuild refs & \texttt{SOLACE\_JULIA\_REBUILD.md} & $\sim\!2{,}300$ lines & $\sim\!100$ \\
+Verification & \texttt{musings\_verification.md} & (prevents re-work) & $\sim\!0$ marginal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The verification trail (Pattern 3) has near-zero marginal cost because
+it prevents work entirely rather than compressing it: a claim that has
+already been verified is not re-verified.
+
+\subsection{Error Detection}
+
+During the measurement session, the anchoring framework detected five
+errors in a multi-domain physics analysis:
+
+\begin{enumerate}
+    \item A sign error in the luminosity distance description (BRT
+          inflates $d_L$, not shortens it)
+    \item Incorrect MCMC posterior values (claimed $\alpha = 0.0091$
+          vs.\ actual $\alpha = 0.057$)
+    \item A drifted parameter value ($M_* \approx 4.0$ vs.\ canonical
+          $4.4 \times 10^{-33}$ eV)
+    \item An inflated saturation claim (16.5\% vs.\ best-fit 5.4\%)
+    \item A hallucinated expression ($f_{\text{LQC}} = E^{2n}$) with
+          no basis in the codebase or literature
+\end{enumerate}
+
+All five errors were caught because the claimed values did not match
+their anchored counterparts in \texttt{SOURCE\_OF\_TRUTH.md} or the
+verification trail.  The hallucinated expression (item 5) is
+particularly notable: it was the only claim without any anchor, and
+it was the only claim that was entirely fictitious.
+
+% ============================================================
+\section{The Bounded Drift Analogy}
+\label{sec:bounded_drift}
+% ============================================================
+
+The anchoring framework exhibits a mathematical structure analogous
+to bounded drift dynamics.  In the physics context from which this
+framework emerged~\cite{BRT2026}, the bounded drift identity
+
+\begin{equation}
+    \Delta S = \tanh(\sigma), \quad |\Delta S| < 1
+    \label{eq:bounded_drift}
+\end{equation}
+
+ensures that cosmological quantities remain finite regardless of
+the magnitude of the driving variable $\sigma$.  The same structural
+pattern appears in AI context management:
+
+\begin{table}[h]
+\centering
+\caption{Bounded drift pattern across domains}
+\label{tab:analogy}
+\begin{tabular}{lll}
+\toprule
+\textbf{Domain} & \textbf{Bound} & \textbf{Effect} \\
+\midrule
+Cosmology & $|\Delta S| < 1$ & Quantities stay finite \\
+ML training & $|\Delta W| < 1$ & Gradient updates stay bounded \\
+Documents & Hash $+$ chain & Content integrity verifiable \\
+AI context & Anchors $+$ SOT & Reasoning stays grounded \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the AI context case, the ``drift'' is reasoning divergence from
+ground truth over successive inference steps.  Without anchors, each
+step can introduce errors that compound: a misidentified parameter
+leads to a wrong equation, which leads to an incorrect physical
+prediction.  Anchors bound this drift by providing checkpoints
+against which intermediate results can be verified.
+
+The analogy is structural rather than quantitative: we do not claim
+that AI reasoning drift is literally governed by a $\tanh$ function.
+Rather, both systems share the property that a bounded correction
+mechanism prevents divergence, and the effectiveness of the bound
+depends on the density and quality of anchoring points.
+
+% ============================================================
+\section{The Jenga Principle}
+\label{sec:jenga}
+% ============================================================
+
+A counterintuitive property of the anchoring framework is that
+\emph{removing} components can increase system stability.  We term
+this the \emph{Jenga Principle}, named by analogy with the game where
+removing blocks normally causes collapse.
+
+In traditional software projects, removing code increases fragility:
+fewer components means fewer fallbacks, less redundancy, and more
+single points of failure.  In an anchored project, the opposite
+holds:
+
+\begin{enumerate}
+    \item \textbf{Removing redundancy forces precision.}  When
+          multiple files contain overlapping information, contradictions
+          can arise.  Reducing to a single Source of Truth (Pattern 2)
+          eliminates contradiction by construction.
+    \item \textbf{Each removal creates a rebuild reference.}  The
+          removed code is replaced by an architectural blueprint
+          (Pattern 4) that carries the essential structure in fewer
+          tokens.
+    \item \textbf{Symbolic anchors are denser than source code.}
+          A 100-token routing table entry carries more actionable
+          information per token than the 5{,}000-token script it
+          describes, because the entry encodes domain, purpose, tier,
+          and status---the exact metadata needed for correct reasoning.
+    \item \textbf{Verification trails prevent regression.}  Pattern 3
+          ensures that errors corrected during removal are permanently
+          recorded, preventing their re-introduction.
+\end{enumerate}
+
+The Jenga Principle explains why the compression ratio can be so
+high ($18\times$): the anchoring framework is not merely summarizing
+the codebase but replacing low-density information (source code) with
+high-density information (structured metadata and verified relationships).
+
+% ============================================================
+\section{Scaling Implications}
+\label{sec:scaling}
+% ============================================================
+
+\subsection{Compounding Returns}
+
+Each session that adds a verified anchor, a routing table entry, or
+a correction to the verification trail makes the next session cheaper.
+This creates a compounding effect: the cost per task decreases as the
+anchoring framework grows.
+
+Let $C_n$ denote the average token cost per verification task at
+session $n$, and $A_n$ the number of anchoring points.  Empirically,
+we observe:
+
+\begin{equation}
+    C_n \propto \frac{C_0}{1 + \lambda A_n}
+    \label{eq:compounding}
+\end{equation}
+
+where $\lambda$ is an anchoring efficiency parameter and $C_0$ is
+the brute-force cost.  The initial session ($A_0 = 0$) requires
+full brute-force loading; subsequent sessions benefit from all
+previously established anchors.
+
+\subsection{Multi-Agent and Cluster Workflows}
+
+For large scientific collaborations operating compute clusters, the
+savings scale multiplicatively:
+
+\begin{itemize}
+    \item $N$ agents sharing a common anchoring framework each benefit
+          from the full anchor set, yielding $\sim\!N \times 18\times$
+          aggregate token savings.
+    \item The canonical Source of Truth eliminates cross-agent
+          contradictions that would otherwise require reconciliation
+          rounds.
+    \item Verification trails prevent parallel agents from duplicating
+          each other's verification work.
+\end{itemize}
+
+For a 1{,}000-node cluster running AI-assisted scientific workflows,
+the anchoring framework could reduce aggregate inference costs by
+orders of magnitude compared to each agent independently loading
+full context.
+
+\subsection{Comparison with Alternative Approaches}
+
+\begin{table}[h]
+\centering
+\caption{Symbolic acceleration vs.\ alternative context management}
+\label{tab:comparison}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Property} & \textbf{Symbolic} & \textbf{RAG} & \textbf{Fine-tuning} \\
+\midrule
+Model changes required & None & None & Full retrain \\
+External infrastructure & None & Vector DB & GPU cluster \\
+Domain transfer cost & Copy patterns & Re-embed & Retrain \\
+Human readable & Yes & No (embeddings) & No (weights) \\
+Audit trail & Built-in & Add-on & None \\
+Compounding benefit & Yes & Partial & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Implementation}
+\label{sec:implementation}
+% ============================================================
+
+The reference implementation is publicly available at
+\url{https://github.com/WPOpenClaw/BRT}.  The anchoring framework
+consists of:
+
+\begin{itemize}
+    \item \texttt{CLAUDE.md} files at each directory level (routing
+          tables, Pattern~1)
+    \item \texttt{docs/SOURCE\_OF\_TRUTH.md} (canonical reference,
+          Pattern~2)
+    \item \texttt{docs/musings\_verification.md} (verification trail,
+          Pattern~3)
+    \item \texttt{docs/SOLACE\_JULIA\_REBUILD.md} (rebuild reference,
+          Pattern~4)
+    \item Status tags on all 18 analysis scripts (Pattern~5)
+    \item \texttt{scripts/solace.py} (749-line Python reference
+          implementation of the .solace tamper-evident format)
+\end{itemize}
+
+The framework was developed iteratively over multiple AI-assisted
+sessions and validated in production use across six physics domains.
+Total framework overhead is approximately 2{,}000 tokens of
+structured documentation---less than 1\% of the codebase it
+describes.
+
+% ============================================================
+\section{Limitations and Future Work}
+\label{sec:limitations}
+% ============================================================
+
+\subsection{Current Limitations}
+
+\begin{enumerate}
+    \item \textbf{Manual anchor maintenance.}  Currently, anchors
+          (routing tables, status tags) are maintained manually.
+          Automated generation from code analysis would reduce
+          maintenance burden.
+    \item \textbf{Single-project validation.}  Compression ratios
+          are measured on one multi-domain physics project.
+          Validation across diverse codebases (web applications,
+          infrastructure, data pipelines) is needed.
+    \item \textbf{Single AI system.}  Measurements use one LLM
+          (Claude).  Cross-model validation would establish
+          generality.
+    \item \textbf{Qualitative compounding.}  The compounding
+          effect (Eq.~\ref{eq:compounding}) is observed but not
+          rigorously quantified across many sessions.
+\end{enumerate}
+
+\subsection{Future Directions}
+
+\begin{enumerate}
+    \item \textbf{Automated anchor generation:} Static analysis
+          tools that generate routing tables, status tags, and
+          Source of Truth entries from codebases.
+    \item \textbf{Cross-project benchmarks:} Standardized measurement
+          of compression ratios across diverse project types.
+    \item \textbf{Multi-agent experiments:} Empirical measurement of
+          scaling efficiency when multiple AI agents share an
+          anchoring framework.
+    \item \textbf{Integration with development tools:} Native support
+          for anchoring patterns in AI coding assistants (e.g.,
+          structured \texttt{CLAUDE.md} as a first-class feature
+          with verification enforcement).
+    \item \textbf{Formal analysis:} Rigorous characterization of the
+          relationship between anchor density, reasoning accuracy,
+          and token cost.
+\end{enumerate}
+
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================
+
+We have presented symbolic acceleration, a method for reducing the
+computational cost of AI-assisted scientific reasoning through
+structured truth anchoring.  The method originated from a data
+safeguarding system (STOE) and was empirically validated on a
+multi-domain physics codebase, achieving $\sim\!18\times$ context
+compression with zero model modification.
+
+Five anchoring patterns---routing tables, canonical sources of truth,
+verification trails, rebuild references, and status tags---address
+distinct failure modes of unanchored AI reasoning.  Together they
+create a compounding effect: each session that adds verified anchors
+reduces the cost of subsequent sessions.  The Jenga Principle shows
+that this compression can be aggressive without loss of recoverability.
+
+The framework is simultaneously human-readable and machine-parseable,
+requires no external infrastructure, and transfers across domains by
+copying patterns rather than retraining models.  The ethical foundation
+---safeguarding first, acceleration as consequence---ensures that
+efficiency gains do not come at the cost of verifiability or
+accountability.
+
+The most general lesson is architectural: for scoped domains where
+truth can be verified and anchored, structured documentation
+outperforms brute-force context loading by more than an order of
+magnitude.  The AI does not need to absorb everything---it needs to
+navigate to what is true.
+
+% ============================================================
+% References
+% ============================================================
+
+\begin{thebibliography}{99}
+
+\bibitem{AI4Science2023}
+    AI4Science, Heuristics for AI-Assisted Scientific Discovery,
+    Microsoft Research, arXiv:2304.12210 (2023).
+
+\bibitem{LongContext2024}
+    Various, Extended Context Window Architectures (2024--2025).
+    See: Gemini 1.5 (1M tokens), Claude 3 (200k tokens).
+
+\bibitem{RAG2020}
+    Lewis et al., Retrieval-Augmented Generation for
+    Knowledge-Intensive NLP Tasks,
+    NeurIPS 2020, arXiv:2005.11401.
+
+\bibitem{SciFineTune2024}
+    Various, Domain-Specific Fine-Tuning for Scientific
+    Applications (2024--2025).
+
+\bibitem{BRT2026}
+    Art, Integrated LQC Holonomy Corrections as an Effective
+    Cosmological IR Scale: Constraints from $H(z)$ and JWST
+    High-Redshift Data (2026).
+    Available at \url{https://github.com/WPOpenClaw/BRT}.
+
+\end{thebibliography}
+
+\end{document}
