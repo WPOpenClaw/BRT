@@ -1,0 +1,150 @@
+{
+  "domain": "oceanography",
+  "status": "absorbed",
+  "timestamp": "2026-03-04T15:53:31.641891+00:00",
+  "sources": [
+    "UNESCO/IOC",
+    "Stewart Physical Oceanography",
+    "NOAA"
+  ],
+  "anchors": {
+    "rho_seawater_kgm3": 1025.0,
+    "salinity_avg_PSU": 35.0,
+    "T_surface_avg_C": 15.0,
+    "c_sound_seawater_ms": 1500.0,
+    "ocean_area_km2": 361000000.0,
+    "ocean_avg_depth_m": 3688.0,
+    "ocean_volume_km3": 1335000000.0,
+    "T_deep_ocean_C": 2.0,
+    "S_deep_ocean_PSU": 34.7,
+    "deep_water_dispersion": true,
+    "M2_period_hr": 12.42,
+    "Cp_seawater_JkgK": 3985.0,
+    "thermal_expansion_K": 0.0002,
+    "Omega_earth_rads": 7.2921e-05,
+    "Ekman_depth_typical_m": 100.0
+  },
+  "derived": {
+    "ocean_volume_km3": 1331000000.0,
+    "ocean_volume_expected": 1335000000.0,
+    "ocean_mass_kg": 1.368375e+21,
+    "ocean_mass_expected_kg": 1.37e+21,
+    "wave_speed_10s_ms": 15.61,
+    "wave_speed_expected_ms": 15.61,
+    "wavelength_10s_m": 156.1,
+    "wavelength_expected_m": 156.1,
+    "tsunami_speed_ms": 190.0,
+    "tsunami_speed_kph": 685.0,
+    "tsunami_expected_kph": 684.0,
+    "f_coriolis_45N": 0.00010312586718180846,
+    "f_coriolis_expected": 0.00010312586718180846,
+    "T_inertial_45N_hr": 16.92,
+    "T_inertial_expected_hr": 17.0,
+    "BV_period_min": 7.5,
+    "BV_period_expected_min": 7.5,
+    "salt_mass_kg": 4.7893125e+19,
+    "salt_expected_kg": 4.795e+19,
+    "ocean_heat_1K_J": 5.452974374999999e+24,
+    "ocean_heat_expected_J": 5.4594e+24,
+    "Rossby_radius_km": 39.0,
+    "Rossby_expected_km": 39.0,
+    "M2_period_hr": 12.42,
+    "M2_expected_hr": 12.42
+  },
+  "verification": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "Ocean volume [km\u00b3]",
+        "computed": 1331000000.0,
+        "expected": 1335000000.0,
+        "passed": true,
+        "detail": "1.331e+09 vs 1.335e+09 (\u0394=0.30%)"
+      },
+      {
+        "name": "Ocean mass [kg]",
+        "computed": 1.368375e+21,
+        "expected": 1.37e+21,
+        "passed": true,
+        "detail": "1.36837e+21 vs 1.37e+21 (\u0394=0.12%)"
+      },
+      {
+        "name": "Wave speed 10s [m/s]",
+        "computed": 15.61,
+        "expected": 15.61,
+        "passed": true,
+        "detail": "15.61 vs 15.61 (\u0394=0.00%)"
+      },
+      {
+        "name": "Wavelength 10s [m]",
+        "computed": 156.1,
+        "expected": 156.1,
+        "passed": true,
+        "detail": "156.1 vs 156.1 (\u0394=0.00%)"
+      },
+      {
+        "name": "Tsunami speed [km/h]",
+        "computed": 685.0,
+        "expected": 684.0,
+        "passed": true,
+        "detail": "685 vs 684 (\u0394=0.15%)"
+      },
+      {
+        "name": "Coriolis f(45\u00b0N) [rad/s]",
+        "computed": 0.00010312586718180846,
+        "expected": 0.00010312586718180846,
+        "passed": true,
+        "detail": "0.000103126 vs 0.000103126 (\u0394=0.00%)"
+      },
+      {
+        "name": "Inertial period 45\u00b0N [hr]",
+        "computed": 16.92,
+        "expected": 17.0,
+        "passed": true,
+        "detail": "16.92 vs 17 (\u0394=0.47%)"
+      },
+      {
+        "name": "Brunt-V\u00e4is\u00e4l\u00e4 period [min]",
+        "computed": 7.5,
+        "expected": 7.5,
+        "passed": true,
+        "detail": "7.5 vs 7.5 (\u0394=0.00%)"
+      },
+      {
+        "name": "Salt mass [kg]",
+        "computed": 4.7893125e+19,
+        "expected": 4.795e+19,
+        "passed": true,
+        "detail": "4.78931e+19 vs 4.795e+19 (\u0394=0.12%)"
+      },
+      {
+        "name": "Ocean heat capacity [J/K]",
+        "computed": 5.452974374999999e+24,
+        "expected": 5.4594e+24,
+        "passed": true,
+        "detail": "5.45297e+24 vs 5.4594e+24 (\u0394=0.12%)"
+      },
+      {
+        "name": "Rossby radius [km]",
+        "computed": 39.0,
+        "expected": 39.0,
+        "passed": true,
+        "detail": "39 vs 39 (\u0394=0.00%)"
+      },
+      {
+        "name": "M2 tidal period [hr]",
+        "computed": 12.42,
+        "expected": 12.42,
+        "passed": true,
+        "detail": "12.42 vs 12.42 (\u0394=0.00%)"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "OCEAN-VERIFY-20260304",
+    "blocks": 12,
+    "valid": true
+  }
+}
