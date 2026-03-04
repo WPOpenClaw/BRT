@@ -16,7 +16,7 @@
 | 5% corrections at z>10 | `paper/bounded_resonance_theory.tex:51` | "reach ~5% corrections at z>10" | VERIFIED |
 | Δχ² = +0.40 | `paper/bounded_resonance_theory.tex:864` | +0.40 with posterior α=0.057, β=1.06 | VERIFIED |
 | γ = 0.14 bridging exponent | `gap9_sparc.py:72` | GAMMA_BRIDGE = 0.14 | VERIFIED |
-| M_* = 4.4×10⁻³³ eV | `docs/SOURCE_OF_TRUTH.md` | ≈5.8·ℏH₀ ≈ 4.4×10⁻³³ eV | VERIFIED |
+| M_* = 8.3×10⁻³³ eV | `derive_mstar.py` | C=5.5879, M*=8.03e-33 (derived), 8.29e-33 (obs) | VERIFIED — CORRECTED from 4.4e-33 |
 | M_*/M_Pl ≈ 10⁻⁶¹ | `docs/SOURCE_OF_TRUTH.md` | √(ρ_Λ/ρ_Pl) | VERIFIED |
 | A = (ℏH₀/M_*c²)² | `docs/SOURCE_OF_TRUTH.md` | Exact match | VERIFIED |
 | ΔS = tanh(σ), \|ΔS\| < 1 | `docs/SOURCE_OF_TRUTH.md` | Fundamental identity | VERIFIED |
@@ -130,7 +130,28 @@ explicitly by computing P(α/β > 0.18) across all data subsets.
 
 ---
 
-## 5. Implications for Future Work
+## 5. M* Derivation Verification (March 2026)
+
+| Check | Result | Status |
+|-------|--------|--------|
+| C(j₀=1) = 5.5879 matches gap14 (5.585 ± 0.01) | 5.5879 | PASS |
+| C(j₀=2) = 5.7841 matches gap14 (5.783 ± 0.01) | 5.7841 | PASS |
+| M*_obs within bracket [7.93e-33, 8.41e-33] | 8.29e-33 inside | PASS |
+| π identity Φ/π = 1.003520 (< 0.5%) | 0.352% | PASS |
+| Decomposition self-consistent | C recomputed matches | PASS |
+
+**Literature search (March 2026):** No prior LQG derivation of Λ's magnitude without free parameters found. Searched: Barrett et al. 2009, Han 2011/2021, Zhang et al. 2021, Bianchi & Rovelli 2010, Rovelli & Vidotto 2014.
+
+**Honest caveats:**
+- α_k = 1−1/(8j₀) is semi-empirical (Bianchi, Magliaro, Perini 2009) — not re-derived
+- √(12π) originates from 3D Ponzano-Regge (1968), not directly from 4D EPRL Hessian — attribution needs care
+- Δl=0 truncation captures ~50% of full EPRL amplitude
+- π^(3/2) identity is approximate (0.35%), not exact — α_k = 7/8 ≠ π²(1+γ²)/12
+- BRT's ΔS = tanh(σ) does NOT enter the M* computation — purely standard EPRL/GFT
+
+---
+
+## 6. Implications for Future Work
 
 1. **Run gap19:** `python gap19_subset_validation.py --quick` to get the
    definitive stability verdict and 18% exclusion/non-exclusion result

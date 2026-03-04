@@ -48,6 +48,8 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap20_symbolic_patterns.py` | Cross-domain symbolic pattern matching | multi-domain | light | 0.5 | exploratory |
 | `derive_mstar.py` | First-principles M* = C·ℏH₀ derivation | quantum_gravity | light | 0.1 | derived |
 | `gap21_dl_corrections.py` | Higher-Δl vertex + glyph compression | quantum_gravity | moderate | 0.3 | derived |
+| `gap22_alpha_k_derivation.py` | α_k derivation via 3D→4D bridge | quantum_gravity | light | 0.1 | derived |
+| `gap23_hierarchy_bridge.py` | Planck-to-IR hierarchy bridge test | multi-domain | light | 0.1 | exploratory |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
 **Status:** derived = from BRT/LQG equations; phenomenological = free parameters; illustrative = qualitative only; exploratory = statistical census.

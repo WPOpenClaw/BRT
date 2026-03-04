@@ -15,8 +15,8 @@ Derivation chain:
   M* = C × ℏ × H₀
 
 where:
-  √(12π) = 6.1394   — Hessian prefactor, regular Euclidean 4-simplex
-                       (Barrett, Dowdall, Fairbairn, Hellmann, Pereira 2009)
+  √(12π) = 6.1394   — 6j-symbol asymptotic prefactor (Ponzano-Regge 1968,
+                       proved Roberts 1999); propagates to 4D via Barrett et al. 2009
   1/√(1+γ²) = 0.9725 — Lorentzian EPRL simplicity constraint
   α_k = 1 - 1/(8j₀)  — coherent-state width at dominant spin j₀
   γ = 0.237532957     — Immirzi parameter (Meissner 2004)
@@ -38,11 +38,15 @@ Provenance:
   H₀: Planck 2018 (67.36 ± 0.54 km/s/Mpc)
 
 References:
-  [1] Barrett et al. (2009) arXiv:0907.2440 — Asymptotic 4-simplex
-  [2] Speziale (2017) arXiv:1609.01632 — Boosting Wigner's nj-symbols
-  [3] Gielen (2016) arXiv:1604.06023 — GFT condensate cosmology
-  [4] Donà & Frisoni (2022) arXiv:2202.04360 — EPRL computation guide
-  [5] Meissner (2004) arXiv:gr-qc/0407052 — Immirzi parameter
+  [1] Ponzano & Regge (1968) — 6j-symbol asymptotics (√(12π) origin)
+  [1b] Roberts (1999) arXiv:math-ph/9812013 — rigorous proof of [1]
+  [2] Barrett et al. (2009) arXiv:0907.2440 — 4D EPRL asymptotic analysis
+  [2b] Kamiński et al. (2019) arXiv:1906.05258 — 4D Hessian non-degeneracy
+  [3] Speziale (2017) arXiv:1609.01632 — Boosting Wigner's nj-symbols
+  [4] Gielen (2016) arXiv:1604.06023 — GFT condensate cosmology
+  [5] Donà & Frisoni (2022) arXiv:2202.04360 — EPRL computation guide
+  [6] Meissner (2004) arXiv:gr-qc/0407052 — Immirzi parameter
+  [7] Bianchi, Magliaro, Perini (2009) arXiv:0905.4082 — coherent states (α_k)
 """
 
 import sys
@@ -153,8 +157,8 @@ def main():
     lorentz   = 1.0 / math.sqrt(1 + gamma**2)
 
     print(f"  Factor 1: √(12π) = {sqrt_12pi:.6f}")
-    print("    Source: Hessian determinant of regular Euclidean 4-simplex")
-    print("    Barrett, Dowdall, Fairbairn, Hellmann, Pereira (2009)")
+    print("    Source: 6j-symbol asymptotics (Ponzano-Regge 1968, proved Roberts 1999)")
+    print("    Propagates to 4D: Barrett et al. (2009), Kamiński et al. (2019)")
     print("    Status: DERIVED (pure geometry, no free parameters)")
     print()
 
