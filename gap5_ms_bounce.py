@@ -32,10 +32,27 @@ from scipy.interpolate import CubicSpline
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import multiprocessing
 import os
+import sys
+from pathlib import Path
+
+# ── Shared constants (Truth Library) ──────────────────────────────────
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from scripts.constants import LQG, COSMO
+    RHO_C = LQG["rho_c_planck_units"]
+    _N_STAR_PIVOT = LQG["N_star_pivot"]
+    _NS_PLANCK = COSMO["ns"]
+    _R_BK_UPPER = COSMO["r_BK_upper"]
+    _A_S_PLANCK = COSMO["A_s_Planck"]
+except ImportError:
+    RHO_C = 0.41
+    _N_STAR_PIVOT = 55.0
+    _NS_PLANCK = 0.9649
+    _R_BK_UPPER = 0.036
+    _A_S_PLANCK = 2.1e-9
 
 # == Natural units: M_Pl = 1, hbar = c = 1 ================================
 # In these units: t_Pl = 1, l_Pl = 1, rho_Pl = 1
-RHO_C = 0.41          # LQC critical density in Planck units
 DELTA_MIN = 1e-8       # Floor for delta = 1-DS (Omega_min ~ 1e-4, safe for float64)
 BOUNCE_DS_THRESHOLD = 0.5  # DS above this = bounce regime (strong BRT effects)
 
@@ -130,7 +147,7 @@ def efolds_to_end(pot, phi, phi_end, n_points=5000):
     return np.trapezoid(integrand, phi_arr)
 
 
-def find_pivot_phi(pot, N_star=55.0, phi_end=None):
+def find_pivot_phi(pot, N_star=_N_STAR_PIVOT, phi_end=None):
     """Find phi_pivot such that N(phi_pivot -> phi_end) = N_star."""
     if phi_end is None:
         phi_end = find_phi_end(pot)
@@ -1700,7 +1717,7 @@ def run_analysis(pot=None):
         else:
             # Inflation hasn't ended: use analytic pivot from potential
             phi_end_analytic = find_phi_end(pot)
-            phi_pivot = find_pivot_phi(pot, N_star=55.0, phi_end=phi_end_analytic)
+            phi_pivot = find_pivot_phi(pot, N_star=_N_STAR_PIVOT, phi_end=phi_end_analytic)
             pivot_source = "analytic (phi_end={:.4f})".format(phi_end_analytic)
             print("    NOTE: Inflation hasn't ended in simulation (N={:.0f} e-folds, eps_end={:.2e})".format(
                 N_inflation, eps_end))
@@ -1804,13 +1821,13 @@ def run_analysis(pot=None):
     r_best = r_brt if not np.isnan(r_brt) else (pk_result.get('r', np.nan) if pk_result is not None else np.nan)
     alpha_s_num = pk_result.get('alpha_s', np.nan) if pk_result is not None else np.nan
     if not np.isnan(ns_best):
-        ns_ok = abs(ns_best - 0.965) < 0.01
-        print("    Planck 2018: n_s = 0.965 +/- 0.004 -> {} (model n_s = {:.4f})".format(
-            "CONSISTENT" if ns_ok else "TENSION", ns_best))
+        ns_ok = abs(ns_best - _NS_PLANCK) < 0.01
+        print("    Planck 2018: n_s = {:.3f} +/- 0.004 -> {} (model n_s = {{:.4f}})".format(
+            _NS_PLANCK, "CONSISTENT" if ns_ok else "TENSION").format(ns_best))
     if not np.isnan(r_best):
-        r_ok = r_best < 0.036
-        print("    BICEP/Keck: r < 0.036 -> {} (model r = {:.6f})".format(
-            "CONSISTENT" if r_ok else "ABOVE BOUND", r_best))
+        r_ok = r_best < _R_BK_UPPER
+        print("    BICEP/Keck: r < {} -> {} (model r = {{:.6f}})".format(
+            _R_BK_UPPER, "CONSISTENT" if r_ok else "ABOVE BOUND").format(r_best))
 
     if pk_result is not None:
         print()
@@ -1868,7 +1885,7 @@ def run_analysis(pot=None):
         # Validation targets: compare against ANALYTIC predictions when available
         print()
         print("  VALIDATION TARGETS (vs analytic slow-roll predictions):")
-        targets = {'n_s': 0.9642, 'r': 0.00314, 'alpha_s': -0.00072, 'P_R': 2.1e-9}
+        targets = {'n_s': 0.9642, 'r': 0.00314, 'alpha_s': -0.00072, 'P_R': _A_S_PLANCK}
         # Use analytic predictions (correct pivot) over numerical (may have wrong pivot)
         actuals_analytic = {
             'n_s': ns_brt if not np.isnan(ns_brt) else pk_result['ns'],
