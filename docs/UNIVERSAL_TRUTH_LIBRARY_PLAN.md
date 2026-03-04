@@ -1,9 +1,9 @@
 # Universal Compressed Truth Library — Implementation Plan
 
-> **Status:** Active — Phase 3-4 in progress
+> **Status:** Active — Phase 4 complete, Phase 5 next
 > **Date:** 2026-03-04 (updated)
 > **Depends on:** `docs/SOURCE_OF_TRUTH.md`, `scripts/reconcile_sot.py`, `scripts/solace.py`
-> **Proven by:** 177/177 checks across 15 domains at drift-zero
+> **Proven by:** 225/225 checks across 19 domains at drift-zero
 
 ---
 
@@ -47,9 +47,13 @@ Total knowledge = anchors × derivation coverage.
 | **Nuclear Physics** | absorb_nuclear_physics.py | 20 | 12 | ✓ drift-zero |
 | **Solid State Physics** | absorb_solid_state.py | 22 | 12 | ✓ drift-zero |
 | **Classical Mechanics** | absorb_classical_mechanics.py | 18 | 12 | ✓ drift-zero |
-| **Subtotal (verified)** | | **280+** | **177** | **all drift-zero** |
+| **Electromagnetism** | absorb_electromagnetism.py | 16 | 12 | ✓ drift-zero |
+| **Statistical Mechanics** | absorb_statistical_mechanics.py | 14 | 12 | ✓ drift-zero |
+| **Optics** | absorb_optics.py | 15 | 12 | ✓ drift-zero |
+| **Fluid Dynamics** | absorb_fluid_dynamics.py | 18 | 12 | ✓ drift-zero |
+| **Subtotal (verified)** | | **340+** | **225** | **all drift-zero** |
 
-**Note:** Full audit (2026-03-04) found **280+ anchored constants** across all 19 gap scripts + 15 absorption tests. Self-corrections during absorption caught: entropy unit conventions (J/K vs k_B), reduced-mass Rydberg (R∞ vs R_H, appeared 3× independently), air vs vacuum wavelengths (Balmer series), radiation term in E(z) for cosmological integrals, QED corrections to neutrino temperature, stale WMAP-era d_L values incorrectly attributed to Planck 2018, and Debye specific heat prefactor (3Nk_B vs 9Nk_B). Each correction was flagged by the verification pipeline, not by inspection.
+**Note:** Full audit (2026-03-04) found **340+ anchored constants** across all 19 gap scripts + 19 absorption tests. Self-corrections during absorption caught: entropy unit conventions (J/K vs k_B), reduced-mass Rydberg (R∞ vs R_H, appeared 3× independently), air vs vacuum wavelengths (Balmer series), radiation term in E(z) for cosmological integrals, QED corrections to neutrino temperature, stale WMAP-era d_L values incorrectly attributed to Planck 2018, Debye specific heat prefactor (3Nk_B vs 9Nk_B), Larmor radiation power magnitude (7 orders), BEC critical density (order of magnitude), critical angle rounding error, and Bernoulli continuity equation area-vs-diameter ratio. Each correction was flagged by the verification pipeline, not by inspection.
 
 ### Tier 0.5: Existing gap scripts (have results, need anchor formalization)
 
@@ -137,14 +141,14 @@ Tasks:
 | Domain | Est. anchors | Est. derivation rules | Priority |
 |--------|-------------|----------------------|----------|
 | Classical mechanics | 18 | 12 | ✓ **Done** — drift-zero |
-| Electromagnetism | ~20 | ~25 | Medium |
+| Electromagnetism | 16 | 12 | ✓ **Done** — drift-zero |
 | Quantum mechanics | 16 | 12 | ✓ **Done** — drift-zero |
-| Statistical mechanics | ~15 | ~20 | Medium |
+| Statistical mechanics | 14 | 12 | ✓ **Done** — drift-zero |
 | Nuclear physics | 20 | 12 | ✓ **Done** — drift-zero |
 | Particle physics (SM) | 25 | 12 | ✓ **Done** — drift-zero |
 | Condensed matter (solid state) | 22 | 12 | ✓ **Done** — drift-zero |
-| Optics | ~15 | ~15 | Low |
-| Fluid dynamics | ~20 | ~20 | Low |
+| Optics | 15 | 12 | ✓ **Done** — drift-zero |
+| Fluid dynamics | 18 | 12 | ✓ **Done** — drift-zero |
 
 ### Phase 5: Expand to all science
 
@@ -166,7 +170,7 @@ Tasks:
 
 | Scope | Anchors | Derivation rules | Checks | Est. file size |
 |-------|---------|-----------------|--------|---------------|
-| Current (15 domains) | 280+ | 177 | 177 | ~150 KB |
+| Current (19 domains) | 340+ | 225 | 225 | ~200 KB |
 | Phase 1-2 (cosmology complete) | ~250 | ~200 | ~200 | ~200 KB |
 | Phase 3 (astrophysics) | ~500 | ~400 | ~400 | ~400 KB |
 | Phase 4 (all physics) | ~800 | ~600 | ~600 | ~600 KB |
