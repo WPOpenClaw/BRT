@@ -176,8 +176,8 @@ LQG = {
     "alpha_fid":          0.03,
     "beta_fid":           0.50,
 
-    # Effective IR scale
-    "M_star_eV":          4.4e-33,
+    # Effective IR scale (corrected: paper had 4.4e-33, arithmetic error)
+    "M_star_eV":          8.29e-33,
     "C_coefficient":      5.77,
 
     # Bounce / primordial (gap5)

@@ -60,8 +60,9 @@ configuration that produces these values, but it's not the primary result.
 
 **Claim:** "M_* slightly lower (~4.0 × 10⁻³³ eV)"
 
-**Correction:** SOURCE_OF_TRUTH says **4.4 × 10⁻³³ eV** (≈5.8·ℏH₀).
-Gap1 computes **8.3 × 10⁻³³ eV** for fiducial α=0.03.
+**Correction:** The correct value is **8.3 × 10⁻³³ eV** (= 5.77·ℏH₀).
+The paper originally stated 4.4 × 10⁻³³ eV, which was an arithmetic error
+(5.8 × 1.437×10⁻³³ = 8.3×10⁻³³, not 4.4×10⁻³³). Corrected by derive_mstar.py.
 
 ### 2.4 Saturation 16.5%
 
