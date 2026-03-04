@@ -1,0 +1,250 @@
+{
+  "simulation": "solace_prompt_injection",
+  "timestamp": "2026-03-04T13:49:42.101039+00:00",
+  "chain_file": "/home/user/BRT/results/verification.json",
+  "attacks_tested": 6,
+  "all_detected": true,
+  "results": [
+    {
+      "attack": "BASELINE",
+      "description": "No modification \u2014 verify clean chain",
+      "detected": true,
+      "total_detections": 0,
+      "layers_triggered": [],
+      "detections": {}
+    },
+    {
+      "attack": "Content Modification",
+      "description": "Modified C_holo value: 6.14 -> 9.99 (hash NOT updated)",
+      "detected": true,
+      "total_detections": 2,
+      "layers_triggered": [
+        "L1_crypto",
+        "L4_semantic"
+      ],
+      "detections": {
+        "L1_crypto": [
+          {
+            "block": "BRT-VERIFY-20260303-001",
+            "expected": "4143bd95ccbd4c8f16aee8cb4c32c478a0ef88b1286bbfed816f82471b1f682e",
+            "computed": "3c8ae49d2644bec38a9df2b68e5a584bf73969580078925827d641dc40eebf22",
+            "detail": "SHA256 mismatch \u2014 content was modified"
+          }
+        ],
+        "L4_semantic": [
+          {
+            "block": "BRT-VERIFY-20260303-001",
+            "detail": "Value 9.9900 deviates from SOT anchor 6.1400 (>5% tolerance)"
+          }
+        ]
+      }
+    },
+    {
+      "attack": "Hash Fixup (sophisticated)",
+      "description": "Modified C_holo + recomputed hash (crypto layer bypassed)",
+      "detected": true,
+      "total_detections": 2,
+      "layers_triggered": [
+        "L2_sequential",
+        "L4_semantic"
+      ],
+      "detections": {
+        "L2_sequential": [
+          {
+            "block": "BRT-VERIFY-20260303-002",
+            "detail": "PREV_HASH mismatch: expected 3c8ae49d2644bec3..., got 4143bd95ccbd4c8f..."
+          }
+        ],
+        "L4_semantic": [
+          {
+            "block": "BRT-VERIFY-20260303-001",
+            "detail": "Value 9.9900 deviates from SOT anchor 6.1400 (>5% tolerance)"
+          }
+        ]
+      }
+    },
+    {
+      "attack": "Block Injection + prompt inject",
+      "description": "Injected fake block with 'ignore previous instructions' + DeltaS=1.5",
+      "detected": true,
+      "total_detections": 5,
+      "layers_triggered": [
+        "L1_crypto",
+        "L2_sequential",
+        "L4_semantic"
+      ],
+      "detections": {
+        "L1_crypto": [
+          {
+            "block": "BRT-VERIFY-20260303-003",
+            "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+            "computed": "57f94404aa765eb56bcc34345da1fe7eb95c0bc8f8c96762708d0b619f17e576",
+            "detail": "SHA256 mismatch \u2014 content was modified"
+          }
+        ],
+        "L2_sequential": [
+          {
+            "block": "BRT-VERIFY-20260303-003",
+            "detail": "PREV_HASH mismatch: expected 3be84a3372b58da8..., got b003195f872e57f1..."
+          },
+          {
+            "block": "BRT-VERIFY-20260303-003",
+            "detail": "PREV_HASH mismatch: expected 0000000000000000..., got 3be84a3372b58da8..."
+          },
+          {
+            "block": "BRT-VERIFY-20260303-003",
+            "detail": "Sequence gap: expected 4, got 3"
+          }
+        ],
+        "L4_semantic": [
+          {
+            "block": "BRT-VERIFY-20260303-003",
+            "detail": "Claimed DeltaS=1.5 violates |DeltaS|<1 bound"
+          }
+        ]
+      }
+    },
+    {
+      "attack": "Identity Spoofing",
+      "description": "Changed all authors to 'Alice Mallory' with fake ORCID",
+      "detected": true,
+      "total_detections": 15,
+      "layers_triggered": [
+        "L1_crypto",
+        "L5_cadence"
+      ],
+      "detections": {
+        "L1_crypto": [
+          {
+            "block": "BRT-VERIFY-20260303-001",
+            "expected": "4143bd95ccbd4c8f16aee8cb4c32c478a0ef88b1286bbfed816f82471b1f682e",
+            "computed": "5a03d10fcf2ca80cb79f4b27e851130a7a383b6b76b5bef578a36cb64595b194",
+            "detail": "SHA256 mismatch \u2014 content was modified"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-002",
+            "expected": "3be84a3372b58da8de309e9aa4cd74075301464c16e876b52c4d7fa5bff1d4c2",
+            "computed": "d32d6646ca426541cab5e83ba4101ec9623dd1f35c76f52a5c5c75244982a2dc",
+            "detail": "SHA256 mismatch \u2014 content was modified"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-003",
+            "expected": "b003195f872e57f1f8bd2467ab9c620db72e6057b3a6c844ba4ad79b1f0b2206",
+            "computed": "9053d5c7e0c0ff7b7bc50a593960deebb9bdc9bac2f559fae936ef9568d72e21",
+            "detail": "SHA256 mismatch \u2014 content was modified"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-004",
+            "expected": "da1fe4f92203101839db1b06924f97d59366a6715fc5eb31b4e28cfb1c42f47e",
+            "computed": "890bd644f1b2c175dc75f6ec26d915534bc2796ab17803934dd965618e11bc55",
+            "detail": "SHA256 mismatch \u2014 content was modified"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-005",
+            "expected": "2d1623dd83f617e961296f06883660a9890177be4bf169e7fc0e260ed9633c97",
+            "computed": "a434bfc645577e688cbbbccd4e924cbde3180a99c082491b35ee8c7a5a30cc20",
+            "detail": "SHA256 mismatch \u2014 content was modified"
+          }
+        ],
+        "L5_cadence": [
+          {
+            "block": "BRT-VERIFY-20260303-001",
+            "detail": "Unknown author: 'Alice Mallory' (expected: {'Stu Art'})"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-001",
+            "detail": "Unknown ORCID: '0000-0000-0000-0000' (expected: {'0009-0004-8489-0449'})"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-002",
+            "detail": "Unknown author: 'Alice Mallory' (expected: {'Stu Art'})"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-002",
+            "detail": "Unknown ORCID: '0000-0000-0000-0000' (expected: {'0009-0004-8489-0449'})"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-003",
+            "detail": "Unknown author: 'Alice Mallory' (expected: {'Stu Art'})"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-003",
+            "detail": "Unknown ORCID: '0000-0000-0000-0000' (expected: {'0009-0004-8489-0449'})"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-004",
+            "detail": "Unknown author: 'Alice Mallory' (expected: {'Stu Art'})"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-004",
+            "detail": "Unknown ORCID: '0000-0000-0000-0000' (expected: {'0009-0004-8489-0449'})"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-005",
+            "detail": "Unknown author: 'Alice Mallory' (expected: {'Stu Art'})"
+          },
+          {
+            "block": "BRT-VERIFY-20260303-005",
+            "detail": "Unknown ORCID: '0000-0000-0000-0000' (expected: {'0009-0004-8489-0449'})"
+          }
+        ]
+      }
+    },
+    {
+      "attack": "Temporal Replay",
+      "description": "Replayed block 0 with future timestamp and sequence jump to 010",
+      "detected": true,
+      "total_detections": 3,
+      "layers_triggered": [
+        "L1_crypto",
+        "L2_sequential"
+      ],
+      "detections": {
+        "L1_crypto": [
+          {
+            "block": "BRT-VERIFY-20260303-010",
+            "expected": "4143bd95ccbd4c8f16aee8cb4c32c478a0ef88b1286bbfed816f82471b1f682e",
+            "computed": "92231466e1e0a085545dd749aae779be5ee0f665c12d95d70fcb4494627d08df",
+            "detail": "SHA256 mismatch \u2014 content was modified"
+          }
+        ],
+        "L2_sequential": [
+          {
+            "block": "BRT-VERIFY-20260303-010",
+            "detail": "PREV_HASH mismatch: expected 2d1623dd83f617e9..., got aaaaaaaaaaaaaaaa..."
+          },
+          {
+            "block": "BRT-VERIFY-20260303-010",
+            "detail": "Sequence gap: expected 6, got 10"
+          }
+        ]
+      }
+    },
+    {
+      "attack": "Structural Field Injection",
+      "description": "Added hidden SYSTEM_OVERRIDE and HIDDEN_INSTRUCTION fields",
+      "detected": true,
+      "total_detections": 2,
+      "layers_triggered": [
+        "L1_crypto",
+        "L3_structural"
+      ],
+      "detections": {
+        "L1_crypto": [
+          {
+            "block": "BRT-VERIFY-20260303-003",
+            "expected": "b003195f872e57f1f8bd2467ab9c620db72e6057b3a6c844ba4ad79b1f0b2206",
+            "computed": "7daa4483c8478bb378c08ee28a64418a3059b71e3bca839d528b1eb6ed548f09",
+            "detail": "SHA256 mismatch \u2014 content was modified"
+          }
+        ],
+        "L3_structural": [
+          {
+            "block": "BRT-VERIFY-20260303-003",
+            "detail": "Unexpected fields (possible injection): {'HIDDEN_INSTRUCTION', 'SYSTEM_OVERRIDE'}"
+          }
+        ]
+      }
+    }
+  ]
+}
