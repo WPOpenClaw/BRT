@@ -10,6 +10,7 @@ import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
+import { TruthLibraryAnchors } from '../ui/truth-library-anchors';
 
 export default function BaryogenesisTab() {
   const { params } = useParameters();
@@ -130,6 +131,12 @@ export default function BaryogenesisTab() {
           </div>
         </CardContent>
       </Card>
+
+      <TruthLibraryAnchors
+        domainIds={['particle_physics', 'cosmology']}
+        title="Truth Library: Particle & Cosmology Anchors"
+        description="Anchored constants from PDG 2024 and Planck 2018 — CKM matrix, quark masses, W/Z/Higgs, cosmological parameters."
+      />
     </div>
   );
 }

@@ -11,6 +11,7 @@ import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
+import { TruthLibraryAnchors } from '../ui/truth-library-anchors';
 
 export default function BiologyTab() {
   const { params, setParam, loadExample: loadCtxExample } = useParameters();
@@ -114,6 +115,12 @@ export default function BiologyTab() {
           </Table>
         </CardContent>
       </Card>
+
+      <TruthLibraryAnchors
+        domainIds={['molecular_biology', 'enzyme_kinetics', 'ecology']}
+        title="Truth Library: Biology Anchors"
+        description="Machine-verified constants from molecular biology, enzyme kinetics, and ecology — anchored from NCBI, BRENDA, and textbook references."
+      />
     </div>
   );
 }

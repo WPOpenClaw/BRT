@@ -22,6 +22,8 @@ import {
   Link,
   BookOpen,
   Target,
+  Library,
+  GitCompare,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -47,6 +49,8 @@ const BaryogenesisTab = lazy(() => import('./components/tabs/BaryogenesisTab'));
 const ReplicatorChainTab = lazy(() => import('./components/tabs/ReplicatorChainTab'));
 const ReferencesTab = lazy(() => import('./components/tabs/ReferencesTab'));
 const ConstraintsTab = lazy(() => import('./components/tabs/ConstraintsTab'));
+const TruthLibraryTab = lazy(() => import('./components/tabs/TruthLibraryTab'));
+const CrossDomainTab = lazy(() => import('./components/tabs/CrossDomainTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -94,6 +98,8 @@ const tabGroups = [
   {
     label: 'Analysis',
     tabs: [
+      { value: 'truthlibrary', label: 'Truth Library', icon: Library },
+      { value: 'crossdomain', label: 'Cross-Domain', icon: GitCompare },
       { value: 'constraints', label: 'Constraints', icon: Target },
       { value: 'derivations', label: 'Derivations & Math', icon: FunctionSquare },
       { value: 'stats', label: 'Stats & Exports', icon: BarChart3 },
@@ -209,6 +215,8 @@ export default function App() {
                   <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
                   <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
                   <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
+                  <TabsContent value="truthlibrary"><TruthLibraryTab /></TabsContent>
+                  <TabsContent value="crossdomain"><CrossDomainTab /></TabsContent>
                   <TabsContent value="constraints"><ConstraintsTab /></TabsContent>
                   <TabsContent value="derivations"><DerivationsTab /></TabsContent>
                   <TabsContent value="stats"><StatsExportsTab /></TabsContent>

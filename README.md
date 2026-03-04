@@ -9,7 +9,7 @@
 
 ### What this project does
 
-BRT is an interactive website with 21 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source.
+BRT is an interactive website with 23 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source.
 
 ### Why it matters
 
@@ -440,6 +440,8 @@ BRT/
 │   │   │   ├── BioEmergenceSandboxTab.tsx  # LUCA/Cambrian simulator
 │   │   │   ├── QuantumSimulatorTab.tsx # Decoherence simulator
 │   │   │   ├── CambrianSimulationTab.tsx # Cambrian lattice simulation
+│   │   │   ├── TruthLibraryTab.tsx      # 26-domain truth library dashboard
+│   │   │   ├── CrossDomainTab.tsx      # Cross-domain isomorphism visualizer
 │   │   │   ├── ConstraintsTab.tsx      # Joint constraint contours
 │   │   │   ├── DerivationsTab.tsx      # All KaTeX equations
 │   │   │   ├── StatsExportsTab.tsx     # Regression, CSV/JSON export
@@ -525,9 +527,9 @@ BRT/
 
 ---
 
-## Interactive Tabs (21)
+## Interactive Tabs (23)
 
-The app is organized into **6 groups** with **21 tabs**:
+The app is organized into **6 groups** with **23 tabs**:
 
 | Group | Tabs |
 |-------|------|
@@ -536,7 +538,7 @@ The app is organized into **6 groups** with **21 tabs**:
 | **Gravity** | Galaxies, Clusters, Compact Objects |
 | **Quantum & Emergence** | Quantum & NIST, Biology, QGP, Baryogenesis, Replicator Chain |
 | **Simulations** | Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim, Cambrian Sim |
-| **Analysis** | Constraints, Derivations & Math, Stats & Exports, Paper, References |
+| **Analysis** | Truth Library, Cross-Domain, Constraints, Derivations & Math, Stats & Exports, Paper, References |
 
 Every tab includes interactive sliders, Load Example buttons, and real-time calculation updates tied to the BRT parameter context.
 
@@ -612,7 +614,7 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`. This starts the **frontend only** — all 21 tabs work with bundled fallback data.
+The app runs at `http://localhost:3000`. This starts the **frontend only** — all 23 tabs work with bundled fallback data.
 
 ### Run with the API server (recommended)
 

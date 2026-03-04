@@ -20,7 +20,7 @@ A minimal wave-based framework unifying cosmology, gravity, and emergence throug
 Key components:
 - Full LaTeX manuscript with derivations  
 - TypeScript calculation engine  
-- React-based simulation environment (21 tabs, 6 groups)
+- React-based simulation environment (23 tabs, 6 groups)
 - Collapse simulator, 3D black hole simulator, bio-emergence sandbox, quantum resonance simulator  
 - Reproducible datasets and figure-generation pipeline  
 - Public GitHub repository with ROADMAP, CONTRIBUTING, LICENSE, and CITATION
