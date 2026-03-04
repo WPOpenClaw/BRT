@@ -14,6 +14,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `scripts/` | Pipeline, export, verification | `scripts/CLAUDE.md` |
 | `docs/` | All project documentation (SOURCE_OF_TRUTH, ROADMAP, etc.) | — |
 | `docs/BOUNDED_DRIFT_FRAMEWORK.md` | Accelerator framework value + M* readiness | — |
+| `docs/SOLACE_FORMAT.md` | .solace file format — geometry-anchored document storage | — |
 | `paper/` | LaTeX sources + compiled PDFs | — |
 | `data/external/` | Pantheon+SH0ES observational data | — |
 | `server/` | Express API server (proxy + pipeline results) | — |
@@ -42,6 +43,7 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `verify_all_claims.py` | Anti-hallucination verification | multi-domain | moderate | 15 | derived |
 | `constraint_analysis.py` | Joint constraint analysis | cosmology | light | 0.3 | derived |
 | `gap17_normalization_audit.py` | sl2cfoam normalization → M* | quantum_gravity | moderate | 5 | hypothesis |
+| `gap18_bounded_training.py` | Bounded drift training dynamics | ml_optimisation | light | 0.5 | hypothesis |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
 **Status:** derived = from BRT/LQG equations; phenomenological = free parameters; illustrative = qualitative only.

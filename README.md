@@ -42,6 +42,10 @@ At that point it became clear that the mathematics was not limited to artificial
 
 BRT grew from that realisation: a minimal, wave-based framework where resonance, cadence, and bounded drift generate stable structure across scales --- from quantum systems to galaxies to living organisms.
 
+### The Feedback Loop
+
+The bounded drift identity has now returned to its origin. `gap18_bounded_training.py` applies `DeltaW = tanh(eta * grad_L)` to gradient-based optimisation, demonstrating that the same stability guarantees (boundedness, no blow-ups, implicit regularisation) that stabilised the original AI agent and cosmological evolution also stabilise neural network training. The same mathematical identity --- `tanh(sigma)` --- prevents hallucination in AI, singularities in cosmology, and divergence in training. See [docs/AI_ORIGIN.md](docs/AI_ORIGIN.md) for the full provenance from the original Symbolic Theory of Everything (STOE) through to BRT and back to ML.
+
 ---
 
 ## Key Concepts
@@ -130,6 +134,7 @@ make verify-claims                                # Quick claim verification
 | `gap15_gft_kernel.py` | EPRL-derived GFT kinetic kernel K_j | Quantum Gravity | Moderate |
 | `gap16_full_vertex.py` | Full Dl EPRL vertex analysis | Quantum Gravity | Moderate |
 | `verify_all_claims.py` | Anti-hallucination claim verification | Multi-domain | Moderate |
+| `gap18_bounded_training.py` | Bounded drift training dynamics | ML Optimisation | Light |
 
 **Tiers:** Light (<2 min), Moderate (5-15 min), Heavy (25-45 min).
 
@@ -634,6 +639,104 @@ pdflatex bounded_resonance_theory.tex
 ```
 
 (Run twice for cross-references and table of contents.)
+
+---
+
+## Remote Desktop Setup (Running BRT from Another Machine)
+
+If your BRT server is connected to a shared display (e.g. a TV) and you want to run the science pipeline remotely from a laptop or VM on the same network, here's how to set up remote desktop access using **Remmina** (RDP).
+
+### Recommended Architecture
+
+| Role | OS | Why |
+|------|----|-----|
+| **Server** (BRT runs here) | Ubuntu 25.04 (Plucky Puffin) | Newer kernel, better GPU/driver support |
+| **Client** (you remote in) | Ubuntu 24.04.2 LTS | Stable, lightweight — just runs Remmina |
+
+> **Why not LTS on the server?** Conventional wisdom says LTS for servers, but that assumes web servers and databases. For a GPU-accelerated physics pipeline, 25.04 gives you a newer kernel, newer Mesa/NVIDIA drivers, and better GPU compositing out of the box.
+
+### Option A: GNOME Remote Desktop (recommended)
+
+Ubuntu 25.04 ships GNOME 48 with the most mature built-in RDP support yet. It works natively with Wayland (no GPU compositing sacrifice) and supports **persistent sessions** — if you disconnect, your terminal session survives.
+
+**On the server (Ubuntu 25.04):**
+
+```bash
+# 1. Get the server's local IP (note this before leaving the machine)
+hostname -I
+
+# 2. Enable Remote Desktop via GUI:
+#    Settings > System > Remote Desktop
+#    - Toggle "Remote Desktop" ON
+#    - Toggle "Remote Control" ON  (without this, it's view-only)
+#    - Set a username and password
+
+# 3. Verify it's listening
+ss -tlnp | grep 3389
+```
+
+**On the client (Ubuntu 24.04 LTS):**
+
+```bash
+# Remmina is usually pre-installed on Ubuntu Desktop, but if not:
+sudo apt install -y remmina remmina-plugin-rdp
+```
+
+Then in Remmina:
+1. Click **+** to create a new connection
+2. Protocol: **RDP**
+3. Server: the IP from `hostname -I` (e.g. `192.168.1.42`)
+4. Username/password: what you set in Remote Desktop settings
+5. Color depth: **RemoteFX (32 bpp)** — full quality on LAN
+6. Network type: **LAN**
+7. **Save and Connect**
+
+### Option B: xrdp (fallback)
+
+If GNOME Remote Desktop is unreliable (black screens, connection drops), xrdp is the battle-tested alternative. **Downside:** xrdp requires Xorg, so you lose Wayland GPU compositing.
+
+**On the server (Ubuntu 25.04):**
+
+```bash
+# 1. Install xrdp
+sudo apt update
+sudo apt install -y xrdp
+
+# 2. Add xrdp to ssl-cert group
+sudo adduser xrdp ssl-cert
+
+# 3. Switch from Wayland to Xorg (xrdp doesn't support Wayland)
+sudo sed -i 's/#WaylandEnable=false/WaylandEnable=false/' /etc/gdm3/custom.conf
+
+# 4. Reboot for Xorg to take effect
+sudo reboot
+
+# 5. Enable and start xrdp
+sudo systemctl enable xrdp
+sudo systemctl start xrdp
+
+# 6. Allow RDP through firewall (LAN only)
+sudo ufw allow from 192.168.0.0/16 to any port 3389
+```
+
+Client setup is the same as Option A — Remmina, RDP protocol, server IP.
+
+### Once Connected
+
+From your remote session, run the BRT pipeline:
+
+```bash
+cd ~/BRT
+source .venv/bin/activate
+python scripts/run_pipeline.py --tier light   # ~5 min
+npm run dev                                    # Web app at localhost:3000
+```
+
+### Tips
+
+- **Static IP:** To avoid looking up the server IP each time, assign a static IP via your router's DHCP reservation settings, or configure one on the server in Settings > Network.
+- **SSH as backup:** If the desktop session is unresponsive, you can always SSH in to run the pipeline headlessly: `ssh user@192.168.1.42`
+- **Performance:** On LAN, RDP latency should be negligible. If it feels sluggish, try lowering the color depth to **High Color (16 bpp)** in Remmina.
 
 ---
 

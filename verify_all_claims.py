@@ -37,6 +37,14 @@ import sys
 import time
 from pathlib import Path
 
+# Optional .solace integration
+try:
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+    from solace import SolaceChain, SolaceAnchor, SolaceAuthorAnchor
+    HAS_SOLACE = True
+except ImportError:
+    HAS_SOLACE = False
+
 # ─── Configuration ───
 REPO_ROOT = Path(__file__).resolve().parent
 GAMMA_IMMIRZI = 0.237532957
@@ -54,15 +62,42 @@ MCMC_TOL_DCHI2 = 0.1       # absolute tolerance on delta_chi2
 class VerificationReport:
     """Collects and formats verification results."""
 
-    def __init__(self):
+    def __init__(self, solace_enabled=False):
         self.results = []
         self.lines = []
+        self.solace_enabled = solace_enabled and HAS_SOLACE
+        self.solace_chain = None
+        self.author_fields = {}
+        if self.solace_enabled:
+            self.solace_chain = SolaceChain(chain_prefix="BRT-VERIFY")
+            # Load author identity if anchor exists
+            author_anchor = SolaceAuthorAnchor(
+                "0009-0004-8489-0449", "Stu Art", github="WpOpenClaw"
+            )
+            valid, _ = author_anchor.verify()
+            if valid:
+                self.author_fields = author_anchor.author_fields()
 
     def add(self, status, claim_id, message):
         """Add a result: status in {PASS, FAIL, WARN, SKIP, INFO}."""
         self.results.append((status, claim_id, message))
         tag = f"[{status:4s}]"
         self.lines.append(f"  {tag} {claim_id}: {message}")
+
+        # Add to .solace chain
+        if self.solace_chain is not None:
+            fields = {
+                "EVENT": "CLAIM_VERIFICATION",
+                "CLAIM": claim_id,
+                "STATUS": status,
+                "DETAIL": message,
+            }
+            # Stamp with author identity
+            fields.update(self.author_fields)
+            self.solace_chain.add(
+                filename=f"verify.{claim_id}.solace",
+                fields=fields,
+            )
 
     def section(self, title):
         self.lines.append("")
@@ -725,9 +760,11 @@ def main():
                         help="Run only specified tier (1-6)")
     parser.add_argument("--output", type=str, default=None,
                         help="Also write report to this file")
+    parser.add_argument("--solace", action="store_true",
+                        help="Emit .solace tamper-evident chain alongside report")
     args = parser.parse_args()
 
-    report = VerificationReport()
+    report = VerificationReport(solace_enabled=args.solace)
 
     run_all = args.tier == 0
 
@@ -766,6 +803,40 @@ def main():
         with open(args.output, "w") as f:
             f.write(output)
         print(f"\nReport also written to: {args.output}")
+
+    # Emit .solace chain
+    if report.solace_chain is not None:
+        solace_dir = REPO_ROOT / "results"
+        solace_dir.mkdir(exist_ok=True)
+        solace_path = solace_dir / "verification.solace"
+        solace_path, json_path = report.solace_chain.save(solace_path)
+        valid, errors = report.solace_chain.verify_all()
+        print(f"\n.solace chain: {solace_path}")
+        print(f"  Blocks: {len(report.solace_chain.blocks)}")
+        print(f"  Chain integrity: {'VALID' if valid else 'BROKEN'}")
+        if errors:
+            for err in errors:
+                print(f"  ERROR: {err}")
+        print(f"  JSON metadata: {json_path}")
+
+        # Also verify SOURCE_OF_TRUTH anchor if it exists
+        sot_anchor = SolaceAnchor(
+            REPO_ROOT / "docs" / "SOURCE_OF_TRUTH.md",
+            anchor_dir=REPO_ROOT / "docs",
+        )
+        if sot_anchor.anchor_json_path.exists():
+            sot_valid, sot_details = sot_anchor.verify()
+            print(f"\n  SOURCE_OF_TRUTH anchor: {'VALID' if sot_valid else 'DRIFT'}")
+            print(f"  {sot_details}")
+
+        # Verify AUTHOR anchor if it exists
+        author_anchor = SolaceAuthorAnchor(
+            "0009-0004-8489-0449", "Stu Art", github="WpOpenClaw"
+        )
+        if author_anchor.anchor_json_path.exists():
+            auth_valid, auth_details = author_anchor.verify()
+            print(f"\n  AUTHOR anchor: {'VALID' if auth_valid else 'TAMPERED'}")
+            print(f"  {auth_details}")
 
     # Exit code
     sys.exit(1 if report.has_failures() else 0)

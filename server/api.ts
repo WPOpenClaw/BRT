@@ -1,5 +1,6 @@
 import express, { type Request, type Response, type NextFunction } from 'express';
 import Database from 'better-sqlite3';
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -57,10 +58,14 @@ function setCache(endpoint: string, data: string): void {
   );
 }
 
+// JSON body parsing for POST endpoints
+app.use(express.json({ limit: '1mb' }));
+
 // CORS for local dev
 app.use((_req, res, next) => {
   res.header('Access-Control-Allow-Origin', '*');
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   next();
 });
 
@@ -333,6 +338,503 @@ app.get('/api/planck/params', async (_req, res) => {
 });
 
 // -------------------------------------------------------------------
+// arXiv: Paper metadata for scientific claim anchoring
+// Source: https://export.arxiv.org/api/
+// Usage: GET /api/arxiv?id=2401.12345
+//        GET /api/arxiv?search=bounded+resonance+theory&max=5
+// -------------------------------------------------------------------
+
+interface ArxivEntry {
+  id: string;
+  title: string;
+  authors: string[];
+  published: string;
+  updated: string;
+  summary: string;
+  categories: string[];
+  version: string;
+  pdf_url: string;
+  abs_url: string;
+}
+
+/** Parse arXiv Atom XML into structured JSON entries */
+function parseArxivXML(xml: string): ArxivEntry[] {
+  const entries: ArxivEntry[] = [];
+
+  // Split on <entry> tags
+  const entryBlocks = xml.split('<entry>').slice(1);
+
+  for (const block of entryBlocks) {
+    const entry = block.split('</entry>')[0];
+
+    const getTag = (tag: string): string => {
+      const m = entry.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`));
+      return m ? m[1].trim() : '';
+    };
+
+    const getAttr = (tag: string, attr: string): string => {
+      const m = entry.match(new RegExp(`<${tag}[^>]*${attr}="([^"]*)"[^>]*/>`));
+      return m ? m[1] : '';
+    };
+
+    // Extract arXiv ID and version from the <id> URL
+    const rawId = getTag('id'); // e.g. http://arxiv.org/abs/2401.12345v2
+    const idMatch = rawId.match(/abs\/([^v]+)(v\d+)?$/);
+    const arxivId = idMatch ? idMatch[1] : rawId;
+    const version = idMatch && idMatch[2] ? idMatch[2] : 'v1';
+
+    // Extract authors
+    const authors: string[] = [];
+    const authorMatches = entry.matchAll(/<author>\s*<name>([^<]+)<\/name>/g);
+    for (const am of authorMatches) {
+      authors.push(am[1].trim());
+    }
+
+    // Extract categories
+    const categories: string[] = [];
+    const catMatches = entry.matchAll(/<category[^>]*term="([^"]+)"/g);
+    for (const cm of catMatches) {
+      categories.push(cm[1]);
+    }
+
+    // Extract PDF link
+    const pdfUrl = getAttr('link', 'title') === 'pdf'
+      ? getAttr('link', 'href')
+      : `https://arxiv.org/pdf/${arxivId}`;
+
+    // Clean title and summary (remove newlines, collapse whitespace)
+    const title = getTag('title').replace(/\s+/g, ' ');
+    const summary = getTag('summary').replace(/\s+/g, ' ');
+
+    entries.push({
+      id: arxivId,
+      title,
+      authors,
+      published: getTag('published'),
+      updated: getTag('updated'),
+      summary,
+      categories,
+      version,
+      pdf_url: `https://arxiv.org/pdf/${arxivId}`,
+      abs_url: `https://arxiv.org/abs/${arxivId}`,
+    });
+  }
+
+  return entries;
+}
+
+// GET /api/arxiv — fetch arXiv paper metadata
+app.get('/api/arxiv', async (req: Request, res: Response) => {
+  const id = req.query.id as string | undefined;
+  const search = req.query.search as string | undefined;
+  const maxResults = Math.min(parseInt(req.query.max as string || '10', 10), 50);
+
+  if (!id && !search) {
+    return res.status(400).json({
+      error: 'Provide ?id=<arxiv_id> or ?search=<query>',
+      examples: [
+        '/api/arxiv?id=2401.12345',
+        '/api/arxiv?id=0902.1170,1609.01632',
+        '/api/arxiv?search=loop+quantum+gravity&max=5',
+      ],
+    });
+  }
+
+  // Build arXiv API URL
+  let apiUrl: string;
+  let cacheKey: string;
+
+  if (id) {
+    // Direct ID lookup — supports comma-separated IDs
+    const cleanIds = id.replace(/\s/g, '');
+    apiUrl = `https://export.arxiv.org/api/query?id_list=${encodeURIComponent(cleanIds)}&max_results=${maxResults}`;
+    cacheKey = `arxiv_id_${cleanIds}`;
+  } else {
+    apiUrl = `https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(search!)}&start=0&max_results=${maxResults}&sortBy=relevance&sortOrder=descending`;
+    cacheKey = `arxiv_search_${search}_${maxResults}`;
+  }
+
+  // Check cache
+  const cached = getCached(cacheKey);
+  if (cached) {
+    const parsed = parseCached(cacheKey, cached);
+    if (parsed) return res.json({ source: 'cache', ...parsed });
+  }
+
+  try {
+    const response = await fetch(apiUrl, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    if (!response.ok) throw new Error(`arXiv API returned ${response.status}`);
+    const xml = await response.text();
+
+    const entries = parseArxivXML(xml);
+
+    if (entries.length === 0) {
+      return res.status(404).json({
+        error: id ? `No arXiv entry found for: ${id}` : `No results for: ${search}`,
+      });
+    }
+
+    const result = {
+      query: id ? { id } : { search, max_results: maxResults },
+      count: entries.length,
+      entries: id && !id.includes(',') ? entries[0] : entries,
+    };
+
+    setCache(cacheKey, JSON.stringify(result));
+    res.json({ source: 'live', ...result });
+  } catch (err: any) {
+    res.status(502).json({ error: err.message, source: 'error' });
+  }
+});
+
+// -------------------------------------------------------------------
+// .solace Verification API
+// Stateless tamper-evidence checking for .solace blocks and chains.
+// Any system with SHA256 can verify — no server state required.
+// See docs/SOLACE_FORMAT.md for format specification.
+// -------------------------------------------------------------------
+
+/** Recompute a .solace block hash from its fields (mirrors scripts/solace.py) */
+function recomputeBlockHash(block: {
+  filename: string;
+  chain_id: string;
+  fields: Record<string, string>;
+}): string {
+  // Known field order (must match scripts/solace.py SolaceBlock.KNOWN_FIELDS)
+  const KNOWN_FIELDS = [
+    'INFO', 'EVENT', 'TIMESTAMP', 'DESCRIPTION',
+    'CLAIM', 'COMPUTED', 'EXPECTED', 'TOLERANCE',
+    'STATUS', 'DRIFT', 'DETAIL',
+    'ARXIV_ID', 'ARXIV_VERSION', 'ARXIV_TITLE', 'ARXIV_PUBLISHED',
+    'AUTHOR', 'ORCID', 'ORCID_URI', 'AUTHOR_GITHUB', 'AUTHOR_VERIFIED',
+    'COMPRESSION RESPONSE', 'KEY INSIGHT', 'RECOMMENDATION',
+    'CHAIN ID', 'PROTOCOL', 'NOTE',
+  ];
+
+  const lines: string[] = [];
+  lines.push(`Filename: ${block.filename}`);
+  lines.push('Hash (SHA256): {hash}');
+  lines.push(`Chain ID: ${block.chain_id}`);
+  lines.push('');
+
+  // Render fields in canonical order
+  const rendered = new Set<string>();
+  for (const field of KNOWN_FIELDS) {
+    if (field in block.fields) {
+      const value = block.fields[field];
+      if (value.includes('\n')) {
+        lines.push(`[${field}]`);
+        lines.push(value);
+      } else {
+        lines.push(`[${field}] :: ${value}`);
+      }
+      rendered.add(field);
+    }
+  }
+
+  // Render any unknown fields at the end
+  for (const [field, value] of Object.entries(block.fields)) {
+    if (!rendered.has(field)) {
+      if (value.includes('\n')) {
+        lines.push(`[${field}]`);
+        lines.push(value);
+      } else {
+        lines.push(`[${field}] :: ${value}`);
+      }
+    }
+  }
+
+  lines.push(':: EOF ::');
+  const body = lines.join('\n');
+  return crypto.createHash('sha256').update(body, 'utf-8').digest('hex');
+}
+
+/** Verify arXiv metadata in a .solace block against live arXiv API */
+async function verifyArxivAnchor(fields: Record<string, string>): Promise<{
+  arxiv_valid: boolean;
+  arxiv_details: Record<string, any>;
+} | null> {
+  const arxivId = fields.ARXIV_ID;
+  if (!arxivId) return null; // No arXiv anchor — skip
+
+  try {
+    const url = `https://export.arxiv.org/api/query?id_list=${encodeURIComponent(arxivId)}&max_results=1`;
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    if (!response.ok) {
+      return { arxiv_valid: false, arxiv_details: { error: `arXiv API returned ${response.status}` } };
+    }
+
+    const xml = await response.text();
+    const entries = parseArxivXML(xml);
+
+    if (entries.length === 0) {
+      return { arxiv_valid: false, arxiv_details: { error: `arXiv ID ${arxivId} not found` } };
+    }
+
+    const paper = entries[0];
+    const checks: Record<string, { expected: string; actual: string; match: boolean }> = {};
+
+    // Check arXiv ID
+    checks.id = { expected: arxivId, actual: paper.id, match: paper.id === arxivId };
+
+    // Check version if anchored
+    if (fields.ARXIV_VERSION) {
+      checks.version = {
+        expected: fields.ARXIV_VERSION,
+        actual: paper.version,
+        match: paper.version === fields.ARXIV_VERSION,
+      };
+    }
+
+    // Check title if anchored
+    if (fields.ARXIV_TITLE) {
+      // Normalize whitespace for comparison
+      const normalizedExpected = fields.ARXIV_TITLE.replace(/\s+/g, ' ').trim();
+      const normalizedActual = paper.title.replace(/\s+/g, ' ').trim();
+      checks.title = {
+        expected: normalizedExpected,
+        actual: normalizedActual,
+        match: normalizedExpected === normalizedActual,
+      };
+    }
+
+    // Check published date if anchored
+    if (fields.ARXIV_PUBLISHED) {
+      checks.published = {
+        expected: fields.ARXIV_PUBLISHED,
+        actual: paper.published,
+        match: paper.published.startsWith(fields.ARXIV_PUBLISHED),
+      };
+    }
+
+    const allMatch = Object.values(checks).every(c => c.match);
+
+    return {
+      arxiv_valid: allMatch,
+      arxiv_details: {
+        paper_id: paper.id,
+        paper_title: paper.title,
+        paper_version: paper.version,
+        paper_published: paper.published,
+        checks,
+      },
+    };
+  } catch (err: any) {
+    return { arxiv_valid: false, arxiv_details: { error: err.message } };
+  }
+}
+
+// POST /api/verify — verify a single block or full chain
+// Checks: hash integrity, chain linkage, and optionally arXiv anchors
+app.post('/api/verify', async (req: Request, res: Response) => {
+  const { block, blocks, check_arxiv } = req.body;
+
+  // Single block verification
+  if (block && !blocks) {
+    if (!block.filename || !block.chain_id || !block.fields || !block.hash) {
+      return res.status(400).json({
+        error: 'Block must have: filename, chain_id, fields, hash',
+      });
+    }
+
+    const recomputed = recomputeBlockHash(block);
+    const hash_valid = recomputed === block.hash;
+
+    const result: Record<string, any> = {
+      hash_valid,
+      recomputed_hash: recomputed,
+      stored_hash: block.hash,
+      filename: block.filename,
+      chain_id: block.chain_id,
+    };
+
+    // Optional arXiv cross-verification
+    if (check_arxiv && block.fields.ARXIV_ID) {
+      const arxivResult = await verifyArxivAnchor(block.fields);
+      if (arxivResult) {
+        result.arxiv_valid = arxivResult.arxiv_valid;
+        result.arxiv_details = arxivResult.arxiv_details;
+      }
+    }
+
+    return res.json(result);
+  }
+
+  // Chain verification (array of blocks)
+  if (blocks && Array.isArray(blocks)) {
+    const results: Array<{
+      index: number;
+      filename: string;
+      hash_valid: boolean;
+      chain_valid: boolean;
+      arxiv_valid?: boolean;
+      arxiv_details?: Record<string, any>;
+      error?: string;
+    }> = [];
+
+    let chain_intact = true;
+
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (!b.filename || !b.chain_id || !b.fields || !b.hash) {
+        results.push({
+          index: i,
+          filename: b.filename || 'unknown',
+          hash_valid: false,
+          chain_valid: false,
+          error: 'Missing required fields',
+        });
+        chain_intact = false;
+        continue;
+      }
+
+      const recomputed = recomputeBlockHash(b);
+      const hash_valid = recomputed === b.hash;
+
+      // Check chain linkage (PREV_HASH must match previous block's hash)
+      let chain_valid = true;
+      if (i > 0) {
+        const prev_hash = b.fields.PREV_HASH;
+        const expected = blocks[i - 1].hash;
+        if (prev_hash !== expected) {
+          chain_valid = false;
+          chain_intact = false;
+        }
+      }
+
+      if (!hash_valid) chain_intact = false;
+
+      const blockResult: typeof results[number] = {
+        index: i,
+        filename: b.filename,
+        hash_valid,
+        chain_valid,
+      };
+
+      // Optional arXiv cross-verification per block
+      if (check_arxiv && b.fields.ARXIV_ID) {
+        const arxivResult = await verifyArxivAnchor(b.fields);
+        if (arxivResult) {
+          blockResult.arxiv_valid = arxivResult.arxiv_valid;
+          blockResult.arxiv_details = arxivResult.arxiv_details;
+        }
+      }
+
+      results.push(blockResult);
+    }
+
+    return res.json({
+      chain_valid: chain_intact,
+      block_count: blocks.length,
+      blocks_valid: results.filter(r => r.hash_valid).length,
+      blocks: results,
+    });
+  }
+
+  return res.status(400).json({
+    error: 'Request must contain "block" (single) or "blocks" (chain array)',
+    usage: {
+      single: 'POST { "block": { ... }, "check_arxiv": true }',
+      chain: 'POST { "blocks": [ ... ], "check_arxiv": true }',
+    },
+  });
+});
+
+// GET /api/verify/anchor/:file — verify a SOURCE_OF_TRUTH-style anchor
+app.get('/api/verify/anchor/:file', (req: Request, res: Response) => {
+  const fileName = req.params.file;
+
+  // Validate filename (prevent path traversal)
+  if (!/^[a-zA-Z0-9_.-]+$/.test(fileName)) {
+    return res.status(400).json({ error: 'Invalid filename' });
+  }
+
+  const docsDir = path.join(__dirname, '..', 'docs');
+  const filePath = path.join(docsDir, fileName);
+  const anchorPath = path.join(docsDir, fileName.replace(/\.md$/, '') + '.anchor.json');
+
+  // Check file exists
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).json({ error: `File not found: ${fileName}` });
+  }
+
+  // Check anchor exists
+  if (!fs.existsSync(anchorPath)) {
+    return res.status(404).json({
+      error: `No anchor found for ${fileName}`,
+      hint: `Run: python scripts/solace.py anchor docs/${fileName} --dir docs`,
+    });
+  }
+
+  // Read anchor metadata
+  const anchorData = JSON.parse(fs.readFileSync(anchorPath, 'utf-8'));
+  const storedHash = anchorData.content_hash;
+
+  // Compute current hash
+  const content = fs.readFileSync(filePath);
+  const currentHash = crypto.createHash('sha256').update(content).digest('hex');
+
+  const valid = currentHash === storedHash;
+
+  res.json({
+    file: fileName,
+    anchor_valid: valid,
+    status: valid ? 'MATCH' : 'DRIFT',
+    stored_hash: storedHash,
+    current_hash: currentHash,
+    anchor_created: anchorData.timestamp,
+    detail: valid
+      ? `${fileName} unchanged since anchor`
+      : `${fileName} has been modified since anchor was created`,
+  });
+});
+
+// GET /api/verify/author — verify the author identity anchor
+app.get('/api/verify/author', (_req: Request, res: Response) => {
+  const docsDir = path.join(__dirname, '..', 'docs');
+  const anchorPath = path.join(docsDir, 'AUTHOR.anchor.json');
+
+  if (!fs.existsSync(anchorPath)) {
+    return res.status(404).json({
+      error: 'No author anchor found',
+      hint: 'Run: python scripts/solace.py author-anchor <orcid> <name> --github <gh>',
+    });
+  }
+
+  const anchorData = JSON.parse(fs.readFileSync(anchorPath, 'utf-8'));
+
+  // Recompute identity hash
+  const orcid = anchorData.orcid || '';
+  const authorName = anchorData.author || '';
+  const github = anchorData.github || '';
+  let identityStr = `${orcid}:${authorName}`;
+  if (github) identityStr += `:${github}`;
+
+  const currentHash = crypto.createHash('sha256')
+    .update(identityStr, 'utf-8')
+    .digest('hex');
+
+  const storedHash = anchorData.identity_hash;
+  const valid = currentHash === storedHash;
+
+  res.json({
+    valid,
+    author: authorName,
+    orcid,
+    orcid_uri: `https://orcid.org/${orcid}`,
+    github: github || null,
+    identity_hash_match: valid,
+    stored_hash: storedHash,
+    computed_hash: currentHash,
+    anchor_block_hash: anchorData.hash,
+    timestamp: anchorData.timestamp,
+    detail: valid
+      ? `Author identity verified: ${authorName} (ORCID: ${orcid})`
+      : 'Author identity hash mismatch — anchor may have been tampered with',
+  });
+});
+
+// -------------------------------------------------------------------
 // Pipeline results: serve JSON from src/data/python-results/ live
 // -------------------------------------------------------------------
 const RESULTS_DIR = path.join(__dirname, '..', 'src', 'data', 'python-results');
@@ -416,16 +918,21 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
 const server = app.listen(PORT, () => {
   console.log(`BRT API proxy server running on http://localhost:${PORT}`);
   console.log('Endpoints:');
-  console.log('  GET /api/health');
-  console.log('  GET /api/results              (list pipeline results)');
-  console.log('  GET /api/results/stream        (SSE live updates)');
-  console.log('  GET /api/results/:name         (fetch pipeline result)');
-  console.log('  GET /api/sparc/galaxy/:name');
-  console.log('  GET /api/nist/levels/:element');
-  console.log('  GET /api/hepdata/:inspireId?table=Table1');
-  console.log('  GET /api/jwst/jades');
-  console.log('  GET /api/nicer/pulsars');
-  console.log('  GET /api/planck/params');
+  console.log('  GET  /api/health');
+  console.log('  POST /api/verify               (.solace block/chain verification)');
+  console.log('  GET  /api/verify/anchor/:file   (file anchor verification)');
+  console.log('  GET  /api/verify/author         (author identity verification)');
+  console.log('  GET  /api/results              (list pipeline results)');
+  console.log('  GET  /api/results/stream        (SSE live updates)');
+  console.log('  GET  /api/results/:name         (fetch pipeline result)');
+  console.log('  GET  /api/sparc/galaxy/:name');
+  console.log('  GET  /api/nist/levels/:element');
+  console.log('  GET  /api/hepdata/:inspireId?table=Table1');
+  console.log('  GET  /api/jwst/jades');
+  console.log('  GET  /api/nicer/pulsars');
+  console.log('  GET  /api/planck/params');
+  console.log('  GET  /api/arxiv?id=...         (arXiv paper metadata)');
+  console.log('  GET  /api/arxiv?search=...     (arXiv search)');
 });
 
 server.on('error', (err: NodeJS.ErrnoException) => {
