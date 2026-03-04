@@ -44,7 +44,7 @@ where E(z) = √(Ω\_m(1+z)³ + Ω\_Λ).
 
 **IMPORTANT:** The algebraic approximation `d_L^BRT ≈ d_L^ΛCDM / (1 − ΔS)` is deprecated. Always use the integral form.
 
-**Amplitude disclaimer:** The integral *structure* is inherited from the LQG Friedmann equation. The *amplitude* of ΔS\_eff(z) is phenomenological. At cosmological densities (ρ ~ 10⁻²⁶ kg/m³), actual LQG gives ΔS\_LQG = √(ρ/ρ\_c) ~ 10⁻⁶¹ — unmeasurably small. The Padé values (α=0.03, β=0.5) give ΔS ~ 0.01–0.06, roughly 10⁵⁸ orders of magnitude larger. This enhancement is an ansatz, not a derivation.
+**Amplitude disclaimer:** The integral *structure* is inherited from the LQG Friedmann equation. The *amplitude* of ΔS\_eff(z) is phenomenological. At cosmological densities (ρ ~ 10⁻²⁶ kg/m³), actual LQG gives ΔS\_LQG = √(ρ/ρ\_c) ~ 10⁻⁶¹ — unmeasurably small. The Padé fiducial values (α\_fid=0.03, β\_fid=0.5) give ΔS ~ 0.01–0.06; the MCMC posterior (α\_post=0.057, β\_post=1.06) gives ΔS ~ 0.03–0.054. Both are roughly 10⁵⁸ orders of magnitude larger than the LQG prediction. This enhancement is an ansatz, not a derivation.
 
 ### 2.2 Cosmological Drift (Padé Ansatz)
 
@@ -238,8 +238,10 @@ must be preserved. Max drift < 10⁻⁷ verified for all integrated modes.
 | Hubble constant | H₀ | 67.4 km/s/Mpc | 50–100 | Planck 2018 |
 | Matter density | Ω\_m | 0.315 | 0–1 | Planck 2018 |
 | Dark energy density | Ω\_Λ | 0.685 | 0–1 | Planck 2018 |
-| Drift scale | α | 0.03 | 0.001–0.5 (acceptable: 0.02–0.04) | Constrained by SNe Ia + H(z) |
-| Drift saturation | β | 0.5 | 0.01–5 (acceptable: 0.3–0.6) | α/β ≈ 0.06 |
+| Drift scale (fiducial) | α\_fid | 0.03 | 0.001–0.5 | Padé ansatz starting point |
+| Drift scale (MCMC posterior) | α\_post | 0.057 | [0.029, 0.085] (68% CI) | gap6\_emcee.py, 57 pts (30 CC + 7 DESI + 20 Pantheon+) |
+| Drift saturation (fiducial) | β\_fid | 0.5 | 0.01–5 | Padé ansatz starting point |
+| Drift saturation (MCMC posterior) | β\_post | 1.06 | [0.49, 1.63] (68% CI) | gap6\_emcee.py, 57 pts |
 | Hybrid potential | Φ | 0.1 | 0.01–1 | — |
 | LQG critical density | ρ\_c | 2.11×10⁹⁶ kg/m³ | — | 0.41 × ρ\_Planck |
 
@@ -335,7 +337,8 @@ In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'
 σ(A,Z,N) = α'A + β'(Z−N)²/A + γ'/√A + σ₀. Mirrors semi-empirical mass formula structure. Fitted to AME 2020 (3000+ nuclei, χ² ≈ 0.17–0.91).
 
 ### 7.5 Cosmological ΔS\_eff(z)
-ΔS\_eff(z) = 0.03z / (1 + 0.5z). Saturation: 0.06. At z=1: 0.02. At z=12: 0.051.
+**Fiducial:** ΔS\_eff(z) = 0.03z / (1 + 0.5z). Saturation: 0.06. At z=1: 0.02. At z=12: 0.051.
+**MCMC posterior (gap6\_emcee.py):** ΔS\_eff(z) = 0.057z / (1 + 1.06z). Saturation: 0.054. At z=1: 0.028. At z=12: 0.052. Δχ² = +0.40 vs ΛCDM.
 
 ---
 
