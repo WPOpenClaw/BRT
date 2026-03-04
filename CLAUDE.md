@@ -46,6 +46,7 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap18_bounded_training.py` | Bounded drift training dynamics | ml_optimisation | light | 0.5 | hypothesis |
 | `gap19_subset_validation.py` | MCMC subset validation (jackknife) | cosmology | light | 3 | derived |
 | `gap20_symbolic_patterns.py` | Cross-domain symbolic pattern matching | multi-domain | light | 0.5 | exploratory |
+| `derive_mstar.py` | First-principles M* = C·ℏH₀ derivation | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
 **Status:** derived = from BRT/LQG equations; phenomenological = free parameters; illustrative = qualitative only; exploratory = statistical census.
