@@ -1,0 +1,237 @@
+# Universal Compressed Truth Library — Implementation Plan
+
+> **Status:** Active plan
+> **Date:** 2026-03-04
+> **Depends on:** `docs/SOURCE_OF_TRUTH.md`, `scripts/reconcile_sot.py`, `scripts/solace.py`
+> **Proven by:** 58/58 checks across 5 domains at drift-zero
+
+---
+
+## 1. Architecture
+
+Every domain in the library follows the same pattern:
+
+```
+ANCHOR (measured/NIST)  →  DERIVE (equations)  →  VERIFY (compare)  →  CHAIN (solace)
+```
+
+Each domain produces:
+- `anchors.json` — minimal set of measured constants
+- `derive.py` — computation rules (equations only, no approximation)
+- `results/*.json` — computed outputs
+- `results/*.solace` — tamper-evident verification chain
+
+The library is the set of all anchor files + derivation rules.
+Total knowledge = anchors × derivation coverage.
+
+---
+
+## 2. What We Already Have
+
+### Tier 0: Fully anchored and verified (drift-zero confirmed)
+
+| Domain | Script | Anchors | Checks | Status |
+|--------|--------|---------|--------|--------|
+| BRT cosmology | gap6_emcee.py + reconcile_sot.py | 14 | 14 | ✓ drift-zero |
+| Photosynthesis | photosynthesis_absorption_test.py | 12 | 10 | ✓ drift-zero |
+| Semiconductors | absorb_semiconductor.py | 11 | 10 | ✓ drift-zero |
+| Enzyme kinetics | absorb_enzyme_kinetics.py | 25 | 13 | ✓ drift-zero |
+| Atmospheric physics | absorb_atmosphere.py | 10 | 11 | ✓ drift-zero |
+| **Subtotal (verified)** | | **72** | **58** | **all drift-zero** |
+
+**Note:** Full audit (2026-03-04) found **256+ anchored constants** across all 19 gap scripts + 4 absorption tests. The 72 above are the *verified* subset with automated drift checks. The remaining ~184 exist in gap script outputs but need formalization into the anchor+derive+verify pattern.
+
+### Tier 0.5: Existing gap scripts (have results, need anchor formalization)
+
+| Domain | Script | Has JSON? | Needs |
+|--------|--------|-----------|-------|
+| Rapidity integral | gap1_integral.py | — | Extract anchors, add verification |
+| Curvature bridging | gap3_sensitivity.py | — | Extract anchors |
+| DESI BAO | gap4_desi_mcmc.py | — | Formalize DESI data anchors |
+| Mukhanov-Sasaki | gap5_ms_bounce.py | — | 128-bit anchors (heavy) |
+| Full Pantheon+ | gap7_pantheon_full.py | — | Full covariance anchors (4080) |
+| TOV neutron stars | gap8_tov.py | tov-curves.json | Extract mass-radius anchors |
+| SPARC galaxies | gap9_sparc.py | sparc-fits.json | Per-galaxy rotation anchors |
+| QCD phase | gap10_qcd_phase.py | lattice-qcd.json | Lattice QCD reference values |
+| Atomic NIST | gap12_atomic_nist.py | atomic-comparison.json | NIST ionization energies |
+| Gravitational z | gap13_zgrav_predictions.py | — | Max z_grav anchors |
+| EPRL booster | gap14_eprl_booster.py | eprl-booster.json | Spin-foam anchors |
+| GFT kernel | gap15_gft_kernel.py | — | GFT coefficient anchors |
+| Full vertex | gap16_full_vertex.py | — | Vertex amplitude anchors |
+| Normalization | gap17_normalization_audit.py | — | sl2cfoam reference values |
+| Bounded training | gap18_bounded_training.py | gap18 JSON | ML training dynamics |
+| Subset validation | gap19_subset_validation.py | gap19 JSON | Already integrated |
+
+---
+
+## 3. Expansion Plan — Cosmology & Astrophysics First
+
+### Phase 1: Formalize existing (no new computation needed)
+
+**Target:** Convert all Tier 0.5 scripts to the anchor+derive+verify+chain pattern.
+**Effort:** ~1 day. No GPU needed.
+**Output:** ~15 additional domain entries, ~100+ new anchored values.
+
+Tasks:
+1. Write `scripts/formalize_gap.py` — template that reads a gap script's output JSON, extracts anchor values, generates verification checks, and wraps in SOLACE chain
+2. Run it against all gap scripts that already have JSON output (gap8, gap9, gap10, gap12, gap14, gap18, gap19)
+3. For scripts without JSON output, run them to generate output first
+4. Update `reconcile_sot.py` claim registry with new entries
+
+### Phase 2: Expand cosmology anchors (4080 required)
+
+**Target:** High-precision MCMC results that become the cosmological anchor set.
+**Effort:** ~2-3 days compute on 4080.
+**Output:** Definitive BRT cosmological parameters with full uncertainty.
+
+Tasks:
+1. **gap7_pantheon_full.py** on 4080 — Full 1701-SN Pantheon+ covariance MCMC
+   - Current: 20-bin compressed version (gap6)
+   - Target: Full dataset with proper covariance matrix
+   - Output: Definitive α, β posterior with full Pantheon+ constraint
+   - Estimated time: ~25 min on 4080
+
+2. **gap4_desi_mcmc.py** on 4080 — DESI DR2 BAO constraints
+   - 7 BAO measurements as anchored data points
+   - Cross-check against gap6/gap7 posteriors
+   - Estimated time: ~5 min
+
+3. **gap5_ms_bounce.py** on 4080 — Mukhanov-Sasaki bounce solver
+   - 128-bit precision required
+   - Produces primordial power spectrum anchors
+   - Estimated time: ~45 min
+   - Output: P(k) values that become primordial cosmology anchors
+
+4. **gap6_emcee.py** rerun on 4080 — Higher walker count, more steps
+   - Current: 32 walkers × 5000 steps
+   - Target: 128 walkers × 20000 steps (4× more effective samples)
+   - Tighter posteriors → more precise anchors
+
+### Phase 3: Astrophysics domain expansion
+
+**Target:** Adjacent domains that share constants with cosmology.
+**Effort:** ~1 week (research + anchoring).
+**No GPU needed** — these are literature-anchored.
+
+| Sub-domain | Key anchors | Sources |
+|------------|------------|---------|
+| Stellar physics | Main sequence, HR diagram, Eddington limit | Astrophysical constants (IAU) |
+| Nuclear astrophysics | pp chain, CNO cycle, binding energies | AME 2020, NUBASE |
+| Galactic dynamics | Tully-Fisher, M-σ relation, NFW profile | SDSS, Gaia DR3 |
+| CMB | T_CMB=2.7255K, H₀, Ω_m, Ω_Λ | Planck 2018 |
+| Gravitational waves | Chirp mass formula, ISCO, merger rates | LIGO O4 |
+| Black hole thermodynamics | Hawking temperature, Bekenstein entropy | Derived from G,ℏ,c,k |
+
+### Phase 4: Expand to all physics
+
+| Domain | Est. anchors | Est. derivation rules | Priority |
+|--------|-------------|----------------------|----------|
+| Classical mechanics | ~15 | ~20 | Low (well-known) |
+| Electromagnetism | ~20 | ~25 | Medium |
+| Quantum mechanics | ~30 | ~30 | High |
+| Statistical mechanics | ~15 | ~20 | Medium |
+| Nuclear physics | ~50 | ~30 | High (AME 2020 data) |
+| Particle physics (SM) | ~25 | ~20 | High |
+| Condensed matter | ~40 | ~30 | Medium |
+| Optics | ~15 | ~15 | Low |
+| Fluid dynamics | ~20 | ~20 | Low |
+
+### Phase 5: Expand to all science
+
+| Field | Est. anchors | Notes |
+|-------|-------------|-------|
+| Chemistry (physical) | ~100 | Bond energies, thermodynamic tables |
+| Chemistry (organic) | ~200 | Reaction enthalpies, pKa values |
+| Biochemistry | ~150 | Enzyme kinetics (started), metabolic pathways |
+| Molecular biology | ~50 | Codon table, base pairing energies |
+| Geology | ~80 | Mineral properties, plate velocities |
+| Oceanography | ~40 | Salinity, thermohaline constants |
+| Ecology | ~30 | Lotka-Volterra, carrying capacity data |
+| Materials science | ~100 | Elastic moduli, thermal conductivity |
+| Electrical engineering | ~60 | Component specs, signal processing |
+
+---
+
+## 4. Estimated Library Size at Full Scale
+
+| Scope | Anchors | Derivation rules | Checks | Est. file size |
+|-------|---------|-----------------|--------|---------------|
+| Current (5 domains) | 72 | 58 | 58 | ~50 KB |
+| Phase 1-2 (cosmology complete) | ~250 | ~200 | ~200 | ~200 KB |
+| Phase 3 (astrophysics) | ~500 | ~400 | ~400 | ~400 KB |
+| Phase 4 (all physics) | ~800 | ~600 | ~600 | ~600 KB |
+| Phase 5 (all science) | ~2000 | ~1500 | ~1500 | ~2 MB |
+
+**~2000 anchored facts to encode all of established science.**
+That's the compressed truth kernel. Everything else derives from it.
+
+For comparison:
+- GPT-4 weights: ~1.8 TB
+- Claude weights: similar order
+- This library: **~2 MB**
+
+The ratio is ~10⁶:1. A million times smaller, and every answer is verifiable.
+
+---
+
+## 5. 4080 Compute Pipeline
+
+### Hardware
+- GPU: NVIDIA RTX 4080
+- VRAM: 16 GB
+- Use case: MCMC sampling (emcee is CPU, but cupy/JAX can accelerate)
+
+### Priority queue for 4080 runs
+
+| Priority | Script | Time est. | Output |
+|----------|--------|-----------|--------|
+| 1 | gap7_pantheon_full.py | 25 min | Full Pantheon+ posterior |
+| 2 | gap6_emcee.py (high-res) | 15 min | Tighter α,β constraints |
+| 3 | gap4_desi_mcmc.py | 5 min | DESI BAO fit |
+| 4 | gap5_ms_bounce.py | 45 min | Primordial P(k) |
+| 5 | verify_all_claims.py | 15 min | Full claim verification |
+| | **Total** | **~1.75 hr** | **Cosmology anchor set** |
+
+### Post-4080 workflow
+1. Run scripts → collect JSON outputs
+2. `scripts/export_results.py` → standardize format
+3. `scripts/reconcile_sot.py` → verify against SOT
+4. Update SOT with any improved values
+5. Re-run reconciliation → confirm drift-zero
+6. Commit anchor set as the definitive cosmological truth kernel
+
+---
+
+## 6. Quality Gates
+
+Every domain absorption must pass before merging into the library:
+
+1. **Drift-zero:** All verifiable claims match computed results
+2. **Chain valid:** SOLACE chain integrity verified
+3. **Source anchored:** Every anchor traces to a published source (NIST, BRENDA, IAU, etc.)
+4. **Status tagged:** Each value labeled as `derived`, `phenomenological`, or `illustrative`
+5. **Cross-domain consistent:** Shared constants (h, c, k_B, etc.) match across all domains
+
+---
+
+## 7. What This Enables
+
+Once the library exists:
+
+1. **Instant verified answers:** Query → check anchors → derive → verify → respond. No weight search.
+2. **Hallucination-proof computation:** Every answer has a proof chain. If it's not derivable from anchors, the system says so.
+3. **Domain-crossing inference:** Constants shared across domains enable cross-domain reasoning. The same k_B that appears in semiconductors appears in atmospheric physics.
+4. **New domain absorption:** Any researcher can add their domain by providing anchors + derivation rules. The framework validates automatically.
+5. **Injection-resistant knowledge:** The SOLACE chain protects the entire library from tampering in LLM context.
+
+---
+
+## Related Documents
+
+| Document | Relationship |
+|----------|-------------|
+| `docs/SOURCE_OF_TRUTH.md` | First domain's anchor set (BRT cosmology) |
+| `docs/SOLACE_FORMAT.md` | Tamper-evident chain specification |
+| `docs/BOUNDED_DRIFT_FRAMEWORK.md` | The mathematical principle behind bounded verification |
+| `paper/symbolic_acceleration_draft.tex` | Theoretical basis for symbolic-first routing |
+| `scripts/reconcile_sot.py` | Automated drift-zero verification engine |
