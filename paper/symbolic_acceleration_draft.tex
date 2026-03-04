@@ -743,6 +743,80 @@ describes.
 \label{sec:limitations}
 % ============================================================
 
+\subsection{Threats to Validity}
+
+We identify six threats to the claims made in this paper and
+assess their severity honestly.
+
+\begin{enumerate}
+    \item \textbf{$N=1$ experiment (high severity).}  The live
+          three-way comparison (Appendix~\ref{app:experiment}) used
+          one question, one trial per approach, and one codebase.
+          No statistical significance can be claimed from a single
+          data point.  The results are suggestive, not conclusive.
+          A rigorous evaluation requires a benchmark suite of
+          diverse queries with multiple trials per condition.
+
+    \item \textbf{Conflated compression metrics (moderate severity).}
+          The paper reports two different compression measurements:
+          $\sim\!18\times$ (estimated from token costs across a full
+          verification session, Section~\ref{sec:measurement}) and
+          $\sim\!2.4\times$ (measured in the live single-query
+          experiment, Appendix~\ref{app:experiment}).  These measure
+          different things---session-level amortized cost vs.\
+          single-query cost---but the paper must not allow readers
+          to conflate them.  The $36\times$ combined figure
+          (Eq.~\ref{eq:hybrid_cost}) multiplies two uncertain
+          estimates and should be read as a projection, not a
+          measurement.
+
+    \item \textbf{Confirmation bias in universality
+          (moderate severity).}  The three universality conditions
+          (Section~\ref{sec:universality})---iterative accumulation,
+          divergence without bound, saturating correction---are
+          sufficiently general that many systems could be
+          shoehorned into them.  A thermostat, a speed limiter,
+          or a bank balance cap would all qualify.  If every bounded
+          system satisfies the conditions, the claim is trivially
+          true and scientifically vacuous.  The conditions need
+          sharpening: specifically, the accumulation must be
+          \emph{epistemic or physical drift over inference/evolution
+          steps}, not any bounded quantity.  We have not yet
+          established this sharper criterion rigorously.
+
+    \item \textbf{Oversimplified physics analogies
+          (moderate severity).}  The QCD confinement example
+          (Section~\ref{sec:frontier}) reduces a rich, non-perturbative
+          phenomenon---with asymptotic freedom, running coupling,
+          chiral symmetry breaking, and an unresolved crossover vs.\
+          first-order transition debate---to ``energy accumulates and
+          is bounded.''  This caricatures the physics.  The
+          \texttt{illustrative} status tag is appropriate precisely
+          because the mapping is incomplete, but the paper should not
+          imply that a pattern match constitutes understanding.
+
+    \item \textbf{Self-similarity may be mundane
+          (low--moderate severity).}  The ``meta level'' observation
+          (the SOT had a stale value that was corrected) could be
+          described more simply: documentation had a bug, and it was
+          fixed.  Calling this ``self-referential bounded correction''
+          risks over-interpreting an ordinary editorial process.  The
+          observation is genuinely interesting---the fix \emph{was}
+          triggered by the framework's own verification mechanism,
+          not by a human noticing the error---but we should be
+          transparent that the interpretation carries rhetorical
+          weight beyond its evidential strength.
+
+    \item \textbf{Experimental design bias (low severity).}
+          The symbolic agent received \texttt{CLAUDE.md} in its
+          system context for free, while the brute-force agent was
+          forbidden from reading it.  This biases the tool-call
+          comparison.  Additionally, grep is a rough proxy for
+          embedding-based RAG; real RAG systems have different
+          failure modes (e.g., semantic drift in embedding space)
+          that were not tested.
+\end{enumerate}
+
 \subsection{Current Limitations}
 
 \begin{enumerate}
@@ -1072,11 +1146,16 @@ The expected cost for a mixed workload (estimated 60\% navigation,
 
 compared to $C_{\text{brute}} = 54{,}972$, yielding a $2.0\times$
 improvement.  For anchor-dominated workloads (90\% navigation), the
-improvement reaches $\sim\!2.4\times$.  Combined with the $18\times$
-per-query compression from Section~\ref{sec:measurement}, the total
-acceleration for an anchored codebase with hybrid routing is
-$\sim\!18 \times 2.0 = 36\times$ relative to a fully unanchored
-brute-force baseline.
+improvement reaches $\sim\!2.4\times$.
+
+\textbf{Caveat:} These projections are based on a single query
+($N=1$).  The $18\times$ session-level compression from
+Section~\ref{sec:measurement} and the $2.0\times$ query-level
+routing improvement measured here are different quantities
+operating at different scales.  Their product ($\sim\!36\times$)
+is a theoretical upper bound under idealized conditions, not a
+measurement.  See Section~\ref{sec:limitations} for a full
+discussion of threats to validity.
 
 % ============================================================
 % References
