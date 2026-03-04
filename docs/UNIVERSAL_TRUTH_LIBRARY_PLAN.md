@@ -1,9 +1,9 @@
 # Universal Compressed Truth Library — Implementation Plan
 
-> **Status:** Active plan
-> **Date:** 2026-03-04
+> **Status:** Active — Phase 3-4 in progress
+> **Date:** 2026-03-04 (updated)
 > **Depends on:** `docs/SOURCE_OF_TRUTH.md`, `scripts/reconcile_sot.py`, `scripts/solace.py`
-> **Proven by:** 58/58 checks across 5 domains at drift-zero
+> **Proven by:** 177/177 checks across 15 domains at drift-zero
 
 ---
 
@@ -37,9 +37,19 @@ Total knowledge = anchors × derivation coverage.
 | Semiconductors | absorb_semiconductor.py | 11 | 10 | ✓ drift-zero |
 | Enzyme kinetics | absorb_enzyme_kinetics.py | 25 | 13 | ✓ drift-zero |
 | Atmospheric physics | absorb_atmosphere.py | 10 | 11 | ✓ drift-zero |
-| **Subtotal (verified)** | | **72** | **58** | **all drift-zero** |
+| **Particle Physics (SM)** | absorb_particle_physics.py | 25 | 12 | ✓ drift-zero |
+| **Black Hole Thermo** | absorb_black_hole_thermo.py | 14 | 11 | ✓ drift-zero |
+| **Physical Chemistry** | absorb_physical_chemistry.py | 28 | 12 | ✓ drift-zero |
+| **Atomic Stability** | absorb_atomic_stability.py | 30+ | 12 | ✓ drift-zero |
+| **Cosmology (ΛCDM)** | absorb_cosmology.py | 22 | 12 | ✓ drift-zero |
+| **Astrophysics** | absorb_astrophysics.py | 15 | 12 | ✓ drift-zero |
+| **Quantum Mechanics** | absorb_quantum_mechanics.py | 16 | 12 | ✓ drift-zero |
+| **Nuclear Physics** | absorb_nuclear_physics.py | 20 | 12 | ✓ drift-zero |
+| **Solid State Physics** | absorb_solid_state.py | 22 | 12 | ✓ drift-zero |
+| **Classical Mechanics** | absorb_classical_mechanics.py | 18 | 12 | ✓ drift-zero |
+| **Subtotal (verified)** | | **280+** | **177** | **all drift-zero** |
 
-**Note:** Full audit (2026-03-04) found **256+ anchored constants** across all 19 gap scripts + 4 absorption tests. The 72 above are the *verified* subset with automated drift checks. The remaining ~184 exist in gap script outputs but need formalization into the anchor+derive+verify pattern.
+**Note:** Full audit (2026-03-04) found **280+ anchored constants** across all 19 gap scripts + 15 absorption tests. Self-corrections during absorption caught: entropy unit conventions (J/K vs k_B), reduced-mass Rydberg (R∞ vs R_H, appeared 3× independently), air vs vacuum wavelengths (Balmer series), radiation term in E(z) for cosmological integrals, QED corrections to neutrino temperature, stale WMAP-era d_L values incorrectly attributed to Planck 2018, and Debye specific heat prefactor (3Nk_B vs 9Nk_B). Each correction was flagged by the verification pipeline, not by inspection.
 
 ### Tier 0.5: Existing gap scripts (have results, need anchor formalization)
 
@@ -126,13 +136,13 @@ Tasks:
 
 | Domain | Est. anchors | Est. derivation rules | Priority |
 |--------|-------------|----------------------|----------|
-| Classical mechanics | ~15 | ~20 | Low (well-known) |
+| Classical mechanics | 18 | 12 | ✓ **Done** — drift-zero |
 | Electromagnetism | ~20 | ~25 | Medium |
-| Quantum mechanics | ~30 | ~30 | High |
+| Quantum mechanics | 16 | 12 | ✓ **Done** — drift-zero |
 | Statistical mechanics | ~15 | ~20 | Medium |
-| Nuclear physics | ~50 | ~30 | High (AME 2020 data) |
-| Particle physics (SM) | ~25 | ~20 | High |
-| Condensed matter | ~40 | ~30 | Medium |
+| Nuclear physics | 20 | 12 | ✓ **Done** — drift-zero |
+| Particle physics (SM) | 25 | 12 | ✓ **Done** — drift-zero |
+| Condensed matter (solid state) | 22 | 12 | ✓ **Done** — drift-zero |
 | Optics | ~15 | ~15 | Low |
 | Fluid dynamics | ~20 | ~20 | Low |
 
@@ -156,7 +166,7 @@ Tasks:
 
 | Scope | Anchors | Derivation rules | Checks | Est. file size |
 |-------|---------|-----------------|--------|---------------|
-| Current (5 domains) | 72 | 58 | 58 | ~50 KB |
+| Current (15 domains) | 280+ | 177 | 177 | ~150 KB |
 | Phase 1-2 (cosmology complete) | ~250 | ~200 | ~200 | ~200 KB |
 | Phase 3 (astrophysics) | ~500 | ~400 | ~400 | ~400 KB |
 | Phase 4 (all physics) | ~800 | ~600 | ~600 | ~600 KB |
