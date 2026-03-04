@@ -37,12 +37,20 @@
     "M_star_obs_eV": 8.290736520639169e-33,
     "gap_pct": -3.1554749314542385
   },
+  "delta_S_self_consistency": {
+    "M_star_gap_pct": 3.1554749314542274,
+    "JWST_DS_lower_pct": 3.0,
+    "JWST_DS_upper_pct": 10.0,
+    "gap_within_JWST_bounds": true,
+    "interpretation": "bare M* (LQG) vs dressed M* (observation) differ by \u0394S"
+  },
   "verification": {
     "V1_sigma_3D_correct": true,
     "V2_broadening_consistent": true,
     "V3_alpha_k_matches_BMP": true,
     "V4_C_matches_derive_mstar": true,
-    "V5_M_star_within_bracket": true
+    "V5_M_star_within_bracket": true,
+    "V6_gap_within_JWST_DS_bounds": true
   },
   "overall": "PASS"
 }
