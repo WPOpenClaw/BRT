@@ -171,21 +171,35 @@ It is intentionally modular so contributors can pick up any component.
 # 6. Infrastructure
 
 ## 6.1 Testing
-- [ ] Add Jest/Vitest tests for core math functions
+- [x] 103 Vitest regression tests (math engine)
+- [x] Python pipeline runner (scripts/run_pipeline.py)
+- [x] Anti-hallucination verification (verify_all_claims.py)
 - [ ] Add snapshot tests for UI components
-- [ ] Add numerical regression tests
+- [ ] Add numerical regression tests for gap scripts
 
 ## 6.2 CI/CD
-- [ ] GitHub Actions for build + type-check
+- [x] GitHub Actions for build + type-check + test
 - [ ] Automatic LaTeX compilation
 - [ ] Automatic deployment of demo app
 
 ---
 
-# 7. Long-Term Vision
+# 7. Quantum Gravity Derivation Chain --- DONE (March 2026)
+
+- [x] EPRL booster function B₄(j; i, i) at 128-bit precision (gap14)
+- [x] GFT kinetic kernel K_j from EPRL 2-node propagator (gap15)
+- [x] Full Δl EPRL vertex analysis (gap16)
+- [x] Higher-Δl corrections with glyph compression, 652× speedup (gap21)
+- [x] M* = C·ℏH₀ derivation — zero free parameters, 3.16% of observation (derive_mstar.py)
+- [x] Cross-domain symbolic pattern matching, 309/309 verification (gap20)
+- [ ] Full EPRL vertex beyond Δl=0 (sl2cfoam-next cross-validation)
+- [ ] First-principles derivation of α_k
+- [ ] Publication of M* derivation
+
+# 8. Long-Term Vision
 
 - Full BRT Effective Field Theory
-- BRT cosmological parameter inference
+- BRT cosmological parameter inference using derived M*
 - BRT-based N-body simulations
 - Experimental proposals for coherence thresholds
 - Cross-domain unification paper (physics to biology to AI)

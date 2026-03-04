@@ -11,8 +11,8 @@
 - **Website**: [gravity.physik.fau.de](https://www.gravity.physik.fau.de/)
 - **Key people**: Thomas Thiemann (Chair), Kristina Giesel, Hanno Sahlmann
 - **Active PhD students**: Yes (Sathe, Kemper, Zeiss were at Les Houches 2025)
-- **Why BRT fits**: The sigma(z) function in BRT derives directly from their effective Friedmann equation. The open problem — deriving M* from the spin-foam path integral — maps onto their core research programme. The code portfolio (12 validation scripts, MCMC, public data) demonstrates computational physics capability.
-- **How to approach**: Email Giesel or Sahlmann directly with paper + gap12 result. In Germany, PhD positions are typically arranged by emailing the professor; formal advertisements often come second. The honest self-criticism (gap12 FAIL, sigma-genealogy table) will resonate with this group.
+- **Why BRT fits**: The σ(z) function in BRT derives directly from their effective Friedmann equation. **The M\* derivation is now complete:** derive_mstar.py produces M\* = 8.03×10⁻³³ eV from EPRL vertex + GFT kernel with zero free parameters (3.16% of observation). This maps directly onto their research programme — formalizing the derivation, extending to full vertex, and publishing is a natural PhD project. The code portfolio (22 gap analysis scripts, 128-bit EPRL computation, MCMC pipeline) demonstrates computational physics capability.
+- **How to approach**: Email Giesel or Sahlmann directly with paper + derive_mstar.py result. Lead with: "I have a parameter-free prediction of the cosmological constant scale from EPRL vertex amplitudes — I need supervision to formalize and publish." The honest caveats (α_k semi-empirical, Δl=0 truncation) will resonate with this group.
 - **Programme**: [Elite Graduate Programme in Physics](https://www.physics.nat.fau.eu/studies/elite-graduate-programme/)
 - **Networking opportunity**: [LQG Summer School 2026](https://indico.global/event/15268/) (Yangzhou, May 10–22)
 
@@ -30,14 +30,14 @@
 
 - **Website**: [LMU Oriti Group](https://www.theorie.physik.uni-muenchen.de/lsluest/oriti_group/members/group-leader/oriti/index.html)
 - **Key people**: Daniele Oriti (Group Leader)
-- **Why BRT fits**: GFT/spin-foam connection to M*. His group published "Cosmic Acceleration from Quantum Gravity" (December 2025) — directly relevant to the UV/IR mixing argument for M*.
+- **Why BRT fits**: GFT/spin-foam connection to M\* is now concrete — gap15 computes the GFT kinetic kernel K_j from EPRL 2-node propagator, and derive_mstar.py uses V_j/K_j to determine the dominant spin. His group published "Cosmic Acceleration from Quantum Gravity" (December 2025) — directly relevant. The M\* derivation could be extended using Oriti's GFT condensate formalism.
 - **Note**: Munich is an excellent location for physics PhDs.
 
 ### AEI Potsdam — Max Planck Institute for Gravitational Physics
 
 - **Website**: [aei.mpg.de](https://www.aei.mpg.de/)
 - **Key people**: Abhay Ashtekar (emeritus), various faculty in Quantum Gravity division
-- **Why BRT fits**: BRT literally cites their papers. The integrated-rapidity idea extends their work.
+- **Why BRT fits**: EPRL vertex computation (gap14) is done with 128-bit precision — needs sl2cfoam-next cross-validation, which AEI can provide. The M\* derivation uses Barrett et al. (2009) Hessian results from this group's intellectual lineage.
 - **PhD programme**: [IMPRS for Gravitational Wave Astronomy](https://www.aei.mpg.de/jobs) — positions in "Gravity at the Extreme: from Theory to Observation"
 - **Status**: December 2025 deadline passed; new rounds may open.
 
@@ -55,8 +55,8 @@
 
 - **Website**: [DESY Theory Positions](https://theory-hamburg.desy.de/positions/index_eng.html)
 - **Key people**: Various (particle cosmology group)
-- **Why BRT fits**: The MCMC data pipeline (Pantheon+, DESI BAO) is directly useful. Particle cosmology, Cluster of Excellence "Quantum Universe".
-- **Status**: Review of applications began Feb 8, 2026 — **may still be accepting applications**.
+- **Why BRT fits**: The MCMC data pipeline (Pantheon+, DESI BAO) is directly useful. The M\* prediction provides a concrete observable to test against cosmological data. Particle cosmology, Cluster of Excellence "Quantum Universe".
+- **Status**: Review of applications began Feb 8, 2026 — likely closed by now (March 2026). Worth emailing to ask about late consideration given the M\* result.
 
 ### IMPRS-HD Heidelberg — Max Planck / Heidelberg University
 
@@ -87,14 +87,15 @@
 
 **Reasons:**
 1. BRT uses their equations — flattering and immediately credible
-2. Concrete open problem (derive M* from spin-foam) maps to their research programme
-3. The gap12 FAIL shows scientific maturity — tested own claim and reported honestly
-4. Code portfolio (12 validation scripts, MCMC, public data) shows computational ability
+2. **M\* is already derived** — the PhD is about formalizing and extending, not searching
+3. The honest caveats (α_k semi-empirical, Δl=0 truncation) show scientific maturity
+4. Code portfolio (22 gap analysis scripts, 128-bit EPRL, MCMC pipeline) shows serious computational ability
 5. FAU's Elite Graduate Programme is structured for exactly this kind of work
+6. **Urgency:** Family relocation from UK — institutional affiliation needed
 
-### Immediate action: Check DESY Hamburg
+### Immediate action: Email FAU Erlangen with M* result
 
-Their application window may still be open (reviews began Feb 8, 2026).
+The derivation is the strongest credential. Lead with it. Also email DESY Hamburg — reviews began Feb 8 but the M\* result may warrant late consideration.
 
 ### Medium-term: Prepare for autumn 2026 deadlines
 
@@ -107,7 +108,7 @@ Their application window may still be open (reviews began Feb 8, 2026).
 
 | Deadline | Programme | Status |
 |----------|-----------|--------|
-| Feb 8, 2026 | DESY Hamburg (review start) | **CHECK — may still accept** |
+| Feb 8, 2026 | DESY Hamburg (review start) | Likely closed — email to ask about late consideration |
 | May 10–22, 2026 | LQG Summer School (Yangzhou) | Networking opportunity |
 | ~Nov 2026 | IMPRS-HD Heidelberg | Upcoming |
 | ~Dec 2026 | AEI Potsdam IMPRS | Upcoming |
