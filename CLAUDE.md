@@ -8,7 +8,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 | Directory | Contents | Context file |
 |-----------|----------|--------------|
-| `src/` | React 19 frontend (23 tabs, 6 groups) | `src/CLAUDE.md` |
+| `src/` | React 19 frontend (25 tabs, 6 groups) | `src/CLAUDE.md` |
 | `src/utils/` | Calculation engine (mirrors Python) | `src/utils/CLAUDE.md` |
 | `src/contexts/` | Parameter definitions & state | `src/contexts/CLAUDE.md` |
 | `scripts/` | Pipeline, export, verification | `scripts/CLAUDE.md` |

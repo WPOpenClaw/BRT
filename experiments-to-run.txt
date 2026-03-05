@@ -1,0 +1,97 @@
+BRT Experiments Quick Reference
+================================
+
+After running installer.sh, open a new terminal (or: source ~/BRT/env.sh)
+then: cd ~/BRT && source .venv/bin/activate
+
+
+A) LIGHT TIER — Quick validation (~5 min total)
+------------------------------------------------
+python scripts/run_pipeline.py --tier light
+
+Runs these scripts individually if you prefer:
+  python gap1_integral.py              # Rapidity integral & Pade (~30s)
+  python gap3_sensitivity.py           # Curvature bridging sensitivity (~20s)
+  python gap4_desi_mcmc.py             # DESI DR2 BAO constraints (~1 min)
+  python gap9_sparc.py                 # SPARC rotation curves (~30s)
+  python gap10_qcd_phase.py            # QCD phase transition (~1 min)
+  python gap12_atomic_nist.py          # Atomic ionisation NIST (~1.5 min)
+  python gap13_zgrav_predictions.py    # Max gravitational redshift (~20s)
+  python gap18_bounded_training.py     # Bounded drift training dynamics (~30s)
+  python derive_mstar.py              # First-principles M* derivation (~10s)
+  python gap22_alpha_k_derivation.py   # Alpha_k via 3D->4D bridge (~10s)
+  python gap23_hierarchy_bridge.py     # Planck-to-IR hierarchy bridge (~10s)
+  python gap24_geometric_universality.py  # f(z)=1/(2pi) + Lorenz (~1 min)
+  python gap25_iron_unified.py         # Iron cross-domain (8 domains) (~1 min)
+  python gap26_iron_geometry.py        # Iron geometric fingerprint (~10s)
+  python gap27_iron_deep.py            # Iron deep structure (~1 min)
+  python gap28_ratio_clusters.py       # Iron ratio cluster analysis (~10s)
+  python gap29_bounded_friedmann.py    # Bounded Friedmann equation (~10s)
+  python gap30_carbon_universality.py  # Carbon universality test (~10s)
+  python constraint_analysis.py        # Joint constraint analysis (~20s)
+
+
+B) MODERATE TIER — Core physics (~30 min total)
+------------------------------------------------
+python scripts/run_pipeline.py --tier moderate
+
+Key scripts:
+  python gap6_emcee.py                 # MCMC constraints, 57 data points (~5 min)
+  python gap8_tov.py                   # TOV neutron star mass-radius (~8 min)
+  python gap14_eprl_booster.py         # EPRL spin-foam booster (~5 min)
+  python gap15_gft_kernel.py           # GFT kinetic kernel (~8 min)
+  python gap16_full_vertex.py --mock   # Full vertex mock pipeline (~1 min)
+  python gap17_normalization_audit.py  # sl2cfoam normalization audit (~5 min)
+  python gap20_symbolic_patterns.py    # Cross-domain symbolic patterns (~30s)
+  python gap21_dl_corrections.py       # Higher-Dl vertex corrections (~20s)
+
+
+C) HEAVY TIER — Full MCMC + bounce (~70 min total)
+---------------------------------------------------
+python scripts/run_pipeline.py --tier heavy
+
+  python gap5_ms_bounce.py             # Mukhanov-Sasaki bounce solver (~45 min)
+  python gap7_pantheon_full.py         # Full Pantheon+ covariance MCMC (~25 min)
+  python gap19_subset_validation.py    # MCMC subset validation jackknife (~30 min)
+
+
+D) VERIFICATION — Anti-hallucination checks
+--------------------------------------------
+python verify_all_claims.py                       # Full verification (~15 min)
+python verify_all_claims.py --skip-gap14 --skip-vitest  # Quick check (~2 min)
+python verify_all_claims.py --tier 1              # Analytic checks only (instant)
+python test_mstar_propagator.py                   # M* propagator unit tests (24 tests)
+
+
+E) FULL PIPELINE — Everything
+------------------------------
+python scripts/run_pipeline.py --tier all
+
+
+F) FRONTEND — Build & serve the web app
+----------------------------------------
+npm run build                          # Production build
+npm run dev                            # Dev server at localhost:3000
+npm run dev:full                       # Dev + API server (live data)
+npx vitest run                         # Run 126 frontend tests
+npx tsc --noEmit                       # TypeScript type check
+
+
+G) LATEX PAPER — Compile
+-------------------------
+cd paper && make                       # Build all 4 papers
+cd paper && pdflatex bounded_resonance_theory.tex  # Main paper (run twice)
+
+
+H) JUPYTER — Interactive analysis
+-----------------------------------
+jupyter lab                            # Opens at localhost:8888
+
+
+NOTES
+-----
+- After installer.sh, all tools (python, node, julia) are on PATH automatically
+- GPU acceleration (JAX/CUDA) is auto-detected — no config needed
+- For gap16 with real sl2cfoam-next: python gap16_full_vertex.py (no --mock)
+- Results saved to results/run_<timestamp>/summary.json
+- Full log from installer: ~/BRT_install.log

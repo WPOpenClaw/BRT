@@ -67,9 +67,9 @@ BRT sits precisely at the intersection of these fields and offers a minimal, tes
 
 What I Bring
 - A **novel, parameter-free prediction of the cosmological constant scale** — verified by literature search as unprecedented in LQG
-- 22 self-contained gap analysis scripts with 128-bit EPRL computation
+- 30+ self-contained analysis scripts with 128-bit EPRL computation
 - A complete 30-page manuscript (arXiv-ready)
-- A working open-source simulation engine (React + TypeScript, 23 tabs)
+- A working open-source simulation engine (React + TypeScript, 25 tabs)
 - Full MCMC pipeline (Pantheon+, DESI BAO, emcee)
 - Python + TypeScript + LaTeX computational physics stack
 - Demonstrated ability to work independently and produce complete research programs

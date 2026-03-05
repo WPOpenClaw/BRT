@@ -1,0 +1,146 @@
+arXiv Submission Instructions for BRT Paper
+============================================
+Source: https://trevorcampbell.me/html/arxiv.html (Trevor Campbell)
+Verified against: paper/bounded_resonance_theory.tex
+
+--- PREPARATION ---
+
+1. CREATE A WORKING COPY
+   cp -r paper/ tmp_arxiv/
+   Work only in this copy. Never modify originals during submission prep.
+   [VERIFIED: paper/ directory exists with .tex, .pdf, .aux, .log, .out, .toc files]
+
+2. MERGE APPENDICES (if split)
+   Our paper already has \appendix at line 934 with appendix sections inline
+   through \end{document} at line 1105. No separate appendix files to merge.
+   [VERIFIED: appendix is already part of bounded_resonance_theory.tex -- NO ACTION NEEDED]
+
+3. REMOVE JOURNAL-SPECIFIC TEXT
+   For initial arXiv posting (unpublished), remove any submission-related
+   language from style files. Our paper uses standard \documentclass[12pt,a4paper]{article}
+   with no journal-specific .sty or .cls files.
+   [VERIFIED: no .sty or .cls files in paper/ -- NO ACTION NEEDED]
+
+4. FLATTEN DIRECTORY STRUCTURE
+   Move all files from subdirectories into the root tmp_arxiv/ folder.
+   Update \includegraphics or \input paths accordingly.
+   Our paper uses TikZ figures (inline, no external image files) and no
+   \includegraphics calls, so no figure files to flatten.
+   [VERIFIED: no figures/ subdirectory, 0 \includegraphics calls -- NO ACTION NEEDED]
+
+5. DELETE UNNECESSARY FILES
+   Remove from tmp_arxiv/:
+   - .git/ and any hidden files
+   - Unused .tex files (brt_supplementary.tex, empirical_tests.tex,
+     symbolic_acceleration_draft.tex, bounded_resonance_theory_FULL.tex)
+     unless submitting those too
+   - All rendered PDFs (.pdf)
+   - LaTeX intermediates: .aux, .log, .out, .toc, .blg, .bbl (keep .bbl -- see step 9)
+   - Makefile (not needed by arXiv)
+   [VERIFIED: paper/ contains .aux, .log, .out, .toc, .pdf files that must be removed]
+
+   Commands:
+     cd tmp_arxiv/
+     rm -f *.pdf *.aux *.log *.out *.toc *.blg Makefile
+     rm -f brt_supplementary.tex empirical_tests.tex
+     rm -f symbolic_acceleration_draft.tex bounded_resonance_theory_FULL.tex
+
+6. REMOVE ALL COMMENTS
+   Strip % comments from all .tex files. Be careful not to remove
+   \% (escaped percent signs used in text).
+   NOTE: The arXiv submission header comments (lines 1-16) with title/author
+   metadata can be kept or removed -- arXiv ignores them, but they're useful
+   for your records.
+   [NOT YET VERIFIED: manual review needed before stripping]
+
+7. ADD COMPILATION DIRECTIVE
+   After \end{document}, append:
+     \typeout{get arXiv to do 4 passes: Label(s) may have changed. Rerun}
+   This forces arXiv to run enough LaTeX passes for cross-references.
+   [ACTION REQUIRED at line 1105]
+
+8. COMPILE AND VERIFY
+   Test compilation in tmp_arxiv/:
+     cd tmp_arxiv/ && pdflatex bounded_resonance_theory.tex
+   Ensure no errors. Our paper uses pgfplots (compat=1.18) and TikZ --
+   arXiv supports these but compilation may be slower.
+   [ACTION REQUIRED: test compile before upload]
+
+--- BIBLIOGRAPHY ---
+
+9. KEEP .bbl FILE
+   After successful compilation, keep the .bbl file. Delete other generated
+   files (.aux, .log, .out, .toc).
+   Our paper uses \begin{thebibliography}{99} (inline bibliography at line 1079),
+   NOT \bibliography{}.bib. This means no .bbl is generated separately --
+   the bibliography is already embedded in the .tex file.
+   [VERIFIED: uses \begin{thebibliography} -- no .bbl/.bib handling needed]
+
+10. DELETE .bib FILE
+    Not applicable -- we have no .bib file. Bibliography is inline.
+    [VERIFIED: no .bib files in paper/ -- NO ACTION NEEDED]
+
+--- PACKAGING ---
+
+11. CREATE TARBALL
+    cd tmp_arxiv/ && tar -cvvf ../ax.tar *
+    This creates the upload archive one level up.
+    [ACTION REQUIRED]
+
+--- AFTER UPLOAD ---
+
+12. REVIEW EXTRACTED FILES
+    After uploading to arXiv, inspect the file list arXiv shows.
+    Request removal of anything unnecessary that slipped through.
+
+13. CHECK COMPILATION OUTPUT
+    Review arXiv's pdflatex output log and the generated PDF.
+    Pay special attention to TikZ/pgfplots rendering.
+
+--- METADATA ---
+
+14. FORMAT ABSTRACT
+    Remove all LaTeX syntax from the abstract for the arXiv web form:
+    - Remove \sech, $...$, \Delta, \tanh, \sigma, \hbar, \approx etc.
+    - Replace with Unicode or plain text equivalents
+    - Remove all newline breaks and extra whitespace
+    - Our abstract references: LQC, sech^2, Delta S = tanh(sigma),
+      M* ~ 5.8 hbar H_0 -- all need plain-text conversion
+    [ACTION REQUIRED: prepare plain-text abstract]
+
+15. FORMAT TITLE
+    Strip LaTeX syntax and use initial caps:
+    "Integrated LQC Holonomy Corrections as an Effective Cosmological IR Scale:
+     Constraints from H(z) and JWST High-Redshift Data"
+    Remove \textbf{}, $...$ math delimiters.
+    [VERIFIED: title from tex file header comments is already mostly plain text]
+
+16. FORMAT AUTHORS
+    Plain text, full names, commas between multiple authors:
+    "Stu Art"
+    [VERIFIED: single author from tex file]
+
+17. SELECT SUBJECT AREA
+    Primary: gr-qc (General Relativity and Quantum Cosmology)
+    Secondary: astro-ph.CO (Cosmology and Nongalactic Astrophysics)
+    [VERIFIED: specified in tex file header comments]
+
+18. SHARE PASSWORD
+    After posting, arXiv provides a paper password.
+    Send this to all coauthors so they can claim ownership.
+    [N/A for single author, but save the password for your records]
+
+--- QUICK CHECKLIST ---
+
+[ ] Working copy created (tmp_arxiv/)
+[ ] Unnecessary files removed
+[ ] Comments stripped from .tex
+[ ] \typeout directive added after \end{document}
+[ ] Test compilation passes
+[ ] Post-compile cleanup done (keep only .tex and .bbl if applicable)
+[ ] Tarball created
+[ ] Plain-text abstract prepared
+[ ] Metadata ready (title, author, categories)
+[ ] Upload to arxiv.org
+[ ] Verify rendered PDF on arXiv
+[ ] Save paper password
