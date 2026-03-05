@@ -47,7 +47,7 @@ def save_json(filename, data):
 def export_constraint_contours():
     print("\n[1] Exporting constraint contours...")
 
-    H0 = 67.4; Om = 0.315; OL = 0.685; c_kms = 299792.458
+    H0 = 67.36; Om = 0.3153; OL = 0.6847; c_kms = 299792.458
     rd_fid = 147.09
 
     def E(z): return np.sqrt(Om * (1 + z)**3 + OL)
