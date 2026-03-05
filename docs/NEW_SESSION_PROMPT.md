@@ -1,0 +1,43 @@
+# New Session Prompt for Claude Code
+
+Copy-paste this into the first message of any new Claude Code session working on BRT.
+
+---
+
+## Prompt
+
+```
+MANDATORY FIRST ACTION: Read /home/user/BRT/CLAUDE.md in full before doing anything else. Do not skim. Do not skip the "Symbolic Integrity Rules" section.
+
+You are working on BRT (Bounded Resonance Theory) — a physics theory encoded as computation. The repo structure IS the architecture. The 35+ Python scripts, docs/, and directory layout are all intentional.
+
+HARD RULES:
+- Do NOT reorganize, flatten, merge, or move files or directories
+- Do NOT delete scripts you think are "unused" — every gap script is intentional
+- Do NOT consolidate docs/ into root or merge files together
+- Do NOT "clean up" the repo structure — read CLAUDE.md to understand why it exists
+- Do NOT create branches unless explicitly told to
+- Do NOT add hedging language or status downgrades to scripts marked "derived"
+
+THE FAILURE MODE: Previous AI sessions saw 35 Python scripts and 15 docs and assumed "bloat." They flattened directories and deleted files. This destroyed months of work. The structure encodes the theory. Read it before you touch it.
+
+After reading CLAUDE.md, tell me what you understand about the project and ask what I need.
+```
+
+---
+
+## Why this prompt exists
+
+Claude Code sessions (and other AI coding agents) pattern-match "many files = messy repo" and immediately try to reorganize. BRT's file structure is not accidental — each gap script represents a specific analysis in the theory's verification chain, and the directory layout mirrors the conceptual architecture.
+
+Previous sessions have:
+- Merged all docs into a single file, losing cross-references
+- Deleted gap scripts they deemed "redundant"
+- Flattened src/ subdirectories into root
+- Renamed files to "improve" naming, breaking import chains
+
+The CLAUDE.md file contains all the guardrails, but only if the session reads it first. This prompt forces that ordering.
+
+## Notes on chain-of-memory prompts
+
+If you previously used long "continuance prompts" with chain IDs, agent names, and memory restoration commands — those don't work with Claude Code. Each Claude Code session starts completely fresh with no memory of prior sessions. The repo itself (especially CLAUDE.md, docs/SOURCE_OF_TRUTH.md, and the git history) IS the persistent memory. That's the design — the code is the archive, not the chat history.
