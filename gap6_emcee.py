@@ -185,13 +185,19 @@ def log_prior(theta):
     return 0.0
 
 def log_prior_jwst(theta):
-    """Prior including JWST mass constraint: ΔS(z=12) ∈ [0.03, 0.10]"""
+    """Prior including JWST mass constraint: ΔS(z=12) ∈ [0.03, 0.10]
+
+    NOTE: This is an external observational constraint, not a BRT prediction.
+    The Gaussian prior (μ=0.065, σ=0.02) pulls the posterior toward higher ΔS.
+    Results WITH and WITHOUT this prior are reported separately. The prior-free
+    run is the unbiased BRT constraint; the JWST prior tests compatibility only.
+    """
     lp = log_prior(theta)
     if not np.isfinite(lp):
         return -np.inf
     alpha, beta = theta
     ds12 = deltaS(12.0, alpha, beta)
-    # Gaussian prior: mean=0.065, sigma=0.02
+    # Gaussian prior: mean=0.065, sigma=0.02 (external JWST constraint)
     lp += -0.5 * ((ds12 - 0.065) / 0.02)**2
     return lp
 
@@ -277,6 +283,9 @@ if __name__ == "__main__":
     print("\n  ΛCDM total χ²:  {:.2f}".format(chi2_lcdm))
     print("  BRT  total χ²:  {:.2f}".format(chi2_fid))
     print("  Δχ² (BRT−ΛCDM): {:+.3f}".format(chi2_fid - chi2_lcdm))
+    print("  NOTE: Positive Δχ² means BRT fits WORSE than ΛCDM (higher χ²).")
+    print("  BRT is statistically consistent with ΛCDM (Δχ² < 2.30 threshold")
+    print("  for 68% CL with 2 extra dof), but slightly disfavored, not preferred.")
     print("  Threshold (68% CL, 2 dof): 2.30")
 
     # MCMC settings

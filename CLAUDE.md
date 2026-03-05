@@ -34,8 +34,8 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap7_pantheon_full.py` | Full Pantheon+ covariance MCMC | cosmology | heavy | 25 | derived |
 | `gap8_tov.py` | TOV neutron star mass-radius | compact_objects | moderate | 8 | phenomenological |
 | `gap9_sparc.py` | SPARC rotation curves | galaxies | light | 0.5 | phenomenological |
-| `gap10_qcd_phase.py` | QCD phase transition | qgp | light | 1 | illustrative |
-| `gap12_atomic_nist.py` | Atomic ionisation (NIST) | atomic | light | 1.5 | derived |
+| `gap10_qcd_phase.py` | QCD phase transition | qgp | light | 1 | phenomenological |
+| `gap12_atomic_nist.py` | Atomic ionisation (NIST) | atomic | light | 1.5 | exploratory |
 | `gap13_zgrav_predictions.py` | Max gravitational redshift | multi-domain | light | 0.3 | derived |
 | `gap14_eprl_booster.py` | EPRL spin-foam booster functions | quantum_gravity | moderate | 5 | derived |
 | `gap15_gft_kernel.py` | EPRL-derived GFT kinetic kernel | quantum_gravity | moderate | 8 | derived |
@@ -46,7 +46,7 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap18_bounded_training.py` | Bounded drift training dynamics | ml_optimisation | light | 0.5 | hypothesis |
 | `gap19_subset_validation.py` | MCMC subset validation (jackknife) | cosmology | heavy | 30 | derived |
 | `gap20_symbolic_patterns.py` | Cross-domain symbolic pattern matching | multi-domain | light | 0.5 | exploratory |
-| `derive_mstar.py` | First-principles M* = C·ℏH₀ derivation | quantum_gravity | light | 0.1 | derived |
+| `derive_mstar.py` | First-principles M* = C·ℏH₀ derivation | quantum_gravity | light | 0.1 | C derived; j₀ data-driven |
 | `gap21_dl_corrections.py` | Higher-Δl vertex + glyph compression | quantum_gravity | moderate | 0.3 | derived |
 | `gap22_alpha_k_derivation.py` | α_k derivation via 3D→4D bridge | quantum_gravity | light | 0.1 | derived |
 | `gap23_hierarchy_bridge.py` | Planck-to-IR hierarchy bridge test | multi-domain | light | 0.1 | exploratory |

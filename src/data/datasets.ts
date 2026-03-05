@@ -1,5 +1,5 @@
 // Hardcoded cosmology dataset
-// Computed with defaults: α=0.03, β=0.5, H₀=67.4 km/s/Mpc, Ω_m=0.315, Ω_Λ=0.685, Φ=0.1
+// Computed with defaults: α=0.03, β=0.5, H₀=67.36 km/s/Mpc, Ω_m=0.3153, Ω_Λ=0.6847, Φ=0.1
 // d_L via LQG integral: d_L^BRT = (1+z)(c/H₀)∫dz'/[E(z')√(1-ΔS²)]
 // LQG Friedmann: H² = (8πG/3)ρ(1-ρ/ρ_c), sech²σ = 1-ΔS²
 // With α=0.03, β=0.5: ΔS stays small at low z (matching ΛCDM), grows to ~5% at z=16

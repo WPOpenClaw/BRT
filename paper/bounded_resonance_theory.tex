@@ -496,7 +496,7 @@ The cosmological constraint analysis uses 57 measurements: 30 cosmic chronometer
 We constrain the Pad\'{e} parameters using 57 measurements: 30 cosmic chronometer (CC) $H(z)$ values at $z \in [0.07, 1.97]$ from Moresco et al.~\cite{Moresco2016,Moresco2022} and subsequent compilations, 7 DESI DR2 BAO distance constraints (BGS, LRG1--3+ELG1, ELG2, QSO, Ly$\alpha$) at $z = 0.30$--$2.33$~\cite{DESIDR2,DESILya} (per-bin $2\times 2$ covariance matrices for anisotropic measurements), and 20 Pantheon+ SN~Ia binned distance moduli from 1580 supernovae~\cite{Pantheon2022} ($z = 0.012$--$2.0$, inverse-variance weighted bins, analytic $M_B$ marginalization). An additional constraint comes from JWST observations of massive galaxies at $z = 7$--$9$: Labb\'{e} et al.~\cite{Labbe2023} reported six galaxy candidates with $\log(M_*/M_\odot) = 10.0$--$10.9$, implying star-formation efficiencies $\varepsilon \equiv M_*/( f_b M_h) > 0.5$---exceeding the theoretical maximum ($\varepsilon_{\text{max}} \approx 0.3$) by a factor of 2. Boylan-Kolchin~\cite{BoylanKolchin2023} showed that these stellar masses exceed the available baryon budget by $2$--$5\times$. A BRT correction of 3--10\% to the inferred stellar mass at $z > 10$ (i.e., $\Delta S(z\!=\!12) \in [0.03, 0.10]$) eases this tension: for objects with $\varepsilon_{\text{raw}} \lesssim 0.33$, the correction alone brings $\varepsilon$ below 0.3, while for the most massive outliers ($\varepsilon_{\text{raw}} > 0.5$), it reduces the discrepancy by $\sim$5--10\% without modifying $\Lambda$CDM at low $z$.
 
 \paragraph{Explicit likelihood.}
-BRT modifies the Hubble parameter as $H_{\text{BRT}}(z) = H_0\,E(z)\,\sqrt{1 - \Delta S(z)^2}$, where $\Delta S(z) = \alpha z / (1 + \beta z)$. We fix $H_0 = 67.4\;\text{km/s/Mpc}$ (Planck~2018~\cite{Planck2018}) and compute the total $\chi^2$ as a sum of CC and BAO contributions:
+BRT modifies the Hubble parameter as $H_{\text{BRT}}(z) = H_0\,E(z)\,\sqrt{1 - \Delta S(z)^2}$, where $\Delta S(z) = \alpha z / (1 + \beta z)$. We fix $H_0 = 67.36\;\text{km/s/Mpc}$ (Planck~2018~\cite{Planck2018}) and compute the total $\chi^2$ as a sum of CC and BAO contributions:
 \[
 \chi^2 = \sum_{i=1}^{30} \frac{[H_{\text{BRT}}(z_i) - H_{\text{obs},i}]^2}{\sigma_i^2} + \sum_{j=1}^{7} \boldsymbol{\Delta}_j^T \, C_j^{-1} \, \boldsymbol{\Delta}_j + \chi^2_{\text{P+}},
 \]
@@ -614,7 +614,7 @@ d_L^{\text{BRT}}(z) = \frac{(1+z)}{H_0} \int_0^z \frac{c \, dz'}{E(z') \sqrt{1 -
 \]
 For small $\Delta S$, an algebraic approximation $d_L^{\text{BRT}} \approx d_L^{\Lambda\text{CDM}} / (1 - \Delta S)$ is sometimes used; however, the integral form above is the rigorous derivation from the LQG identity and correctly uses $\sqrt{1 - \Delta S^2}$ (from $\sech^2\sigma = 1 - \Delta S^2$) rather than $(1 - \Delta S)$.
 
-With $\alpha = 0.03$, $\beta = 0.5$ and Planck~2018 parameters ($H_0 = 67.4$, $\Omega_m = 0.315$, $\Omega_\Lambda = 0.685$), $d_L^{\text{BRT}}$ matches $\Lambda$CDM to $< 0.01\%$ at $z < 2$ and deviates by $\sim 0.05\%$ at $z = 16$.
+With $\alpha = 0.03$, $\beta = 0.5$ and Planck~2018 parameters ($H_0 = 67.36$, $\Omega_m = 0.3153$, $\Omega_\Lambda = 0.6847$), $d_L^{\text{BRT}}$ matches $\Lambda$CDM to $< 0.01\%$ at $z < 2$ and deviates by $\sim 0.05\%$ at $z = 16$.
 
 The effective metric $g_{\mu\nu} = (1 - \Delta S)\,\eta_{\mu\nu}$ implies that inferred masses from high-$z$ photometry are corrected by $M_{\text{true}} = M_{\text{inferred}} \times (1 - \Delta S)$. At $z > 12$, BRT predicts $\sim$5\% lower stellar masses than $\Lambda$CDM, testable with upcoming JWST spectroscopy. This goes in the right direction to resolve the ``impossibly massive, too-early galaxy'' problem reported by Labb\'e et al.~(2023) and Boylan-Kolchin~(2023).
 
@@ -935,7 +935,7 @@ All calculations were performed with the open-source code at \url{https://github
 \section{Numerical Methods}
 \label{app:numerical}
 
-All numerical computations use the cosmological parameters $H_0 = 67.4\;\text{km/s/Mpc}$, $\Omega_m = 0.315$, $\Omega_\Lambda = 0.685$ (Planck~2018~\cite{Planck2018}).
+All numerical computations use the cosmological parameters $H_0 = 67.36\;\text{km/s/Mpc}$, $\Omega_m = 0.3153$, $\Omega_\Lambda = 0.6847$ (Planck~2018~\cite{Planck2018}).
 
 \paragraph{\texttt{gap1\_integral.py}.}
 Computes the integrated rapidity $\sigma(z)$ via Eq.~\eqref{eq:sigma_integral} using \texttt{scipy.integrate.quad} (default absolute tolerance $1.49 \times 10^{-8}$). Taylor coefficients $c_2$, $c_3$ are obtained from centered finite differences of the integrand at $z = 0$ with step size $h = 10^{-6}$. The Pad\'{e} comparison is evaluated at 500 redshift points over $z \in [0, 20]$. Output includes the three accumulation scenarios, $M_*$ values, and TikZ data for Figure~\ref{fig:deltaS_z}.

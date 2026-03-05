@@ -8,9 +8,9 @@ Global params affect multiple tabs; per-tab params are scoped.
 
 | Key | Default |
 |-----|---------|
-| `H0` | 67.4 |
-| `omegaM` | 0.315 |
-| `omegaL` | 0.685 |
+| `H0` | 67.36 |
+| `omegaM` | 0.3153 |
+| `omegaL` | 0.6847 |
 | `alpha` | 0.03 |
 | `beta` | 0.5 |
 

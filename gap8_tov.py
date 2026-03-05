@@ -47,7 +47,12 @@ n0 = 0.16             # fm⁻³
 eps0 = 150.0          # MeV/fm³ (≈ nuclear saturation energy density)
 
 # ── BRT correction ───────────────────────────────────────────────────
-GAMMA_BRIDGE = 0.14   # bridging exponent from paper
+# NOTE on parameter provenance: alpha_eff=0.03 and GAMMA_BRIDGE=0.14
+# are borrowed from cosmological/galactic BRT fits (gap3, gap9), NOT
+# fitted to neutron star observations. No comparison to actual NICER
+# mass-radius data constrains these values in the compact object sector.
+# Future work: constrain alpha_eff directly from NICER posteriors.
+GAMMA_BRIDGE = 0.14   # bridging exponent from BRT cosmology (gap3/gap23)
 
 def deltaS_core(eps, alpha_eff=0.03):
     """BRT drift parameter for compact object interior.

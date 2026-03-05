@@ -235,9 +235,9 @@ must be preserved. Max drift < 10⁻⁷ verified for all integrated modes.
 
 | Parameter | Symbol | Default | Range | Source |
 |-----------|--------|---------|-------|--------|
-| Hubble constant | H₀ | 67.4 km/s/Mpc | 50–100 | Planck 2018 |
-| Matter density | Ω\_m | 0.315 | 0–1 | Planck 2018 |
-| Dark energy density | Ω\_Λ | 0.685 | 0–1 | Planck 2018 |
+| Hubble constant | H₀ | 67.36 km/s/Mpc | 50–100 | Planck 2018 (Aghanim et al. 2020) |
+| Matter density | Ω\_m | 0.3153 | 0–1 | Planck 2018 |
+| Dark energy density | Ω\_Λ | 0.6847 | 0–1 | Planck 2018 |
 | Drift scale (fiducial) | α\_fid | 0.03 | 0.001–0.5 | Padé ansatz starting point |
 | Drift scale (MCMC posterior) | α\_post | 0.057 | [0.029, 0.085] (68% CI) | gap6\_emcee.py, 57 pts (30 CC + 7 DESI + 20 Pantheon+) |
 | Drift saturation (fiducial) | β\_fid | 0.5 | 0.01–5 | Padé ansatz starting point |

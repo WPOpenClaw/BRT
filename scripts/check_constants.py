@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CANONICAL = {
     "rho_c": (2.11e96, 1e93),       # LQC critical density, tolerance
     "gamma": (0.2375, 1e-3),         # Immirzi parameter (truncated form)
-    "H0": (67.4, 0.5),              # Hubble constant (some scripts use 67.36)
+    "H0": (67.36, 0.5),             # Hubble constant (Planck 2018 best-fit)
     "alpha": (0.03, 1e-6),           # BRT fiducial alpha
     "beta": (0.5, 1e-6),             # BRT fiducial beta
 }

@@ -8,7 +8,8 @@ BRT rotation curve model:
 where:
     ΔS_gal = tanh(α_eff × δ^γ)
     δ = ρ_local / ρ_crit = overdensity
-    γ = 0.14 (bridging exponent from BRT)
+    γ = 0.14 (bridging exponent from BRT; see gap3_sensitivity.py and
+              scripts/constants.py LQG["gamma_bridge"])
     k = free coupling per galaxy (or global)
 
 Data: SPARC (Lelli, McGaugh, Schombert 2016, AJ 152, 157)

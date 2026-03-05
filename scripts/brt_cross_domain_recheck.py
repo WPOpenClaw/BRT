@@ -50,9 +50,9 @@ BRT = {
     "bound": 1.0,  # |ΔS| < 1 always
 
     # Cosmological parameters (Planck 2018)
-    "H0_km_s_Mpc": 67.4,
-    "Omega_m": 0.315,
-    "Omega_Lambda": 0.685,
+    "H0_km_s_Mpc": 67.36,
+    "Omega_m": 0.3153,
+    "Omega_Lambda": 0.6847,
 
     # MCMC posterior (gap6_emcee.py, 57 points)
     "alpha_post": 0.057,
