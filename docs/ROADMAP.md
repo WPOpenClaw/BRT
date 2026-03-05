@@ -196,7 +196,24 @@ It is intentionally modular so contributors can pick up any component.
 - [ ] First-principles derivation of α_k
 - [ ] Publication of M* derivation
 
-# 8. Long-Term Vision
+# 8. Genesis Geometry & Video Pipeline --- DONE (March 2026)
+
+- [x] 3D bounded-response manifold (GenesisGeometryTab): UV seed + Fe/C anchors + IR cosmos
+- [x] Interactive sigma/scale sliders with live identity verification
+- [x] Cinematic playback controller (4-act, 120s, 22 keyframes)
+- [x] WebM video capture via MediaRecorder API
+- [x] Python sigma-field exporter: PLY point cloud (32K pts), NPZ archive, keyframe CSV
+- [x] Identity verified: tanh^2 + sech^2 = 1.000000000000000 across all sample points
+- [x] Findings document: docs/GENESIS_GEOMETRY.md
+- [x] SOURCE_OF_TRUTH section 8g
+- [ ] Angular structure mapping (ratio clusters -> theta/phi coordinates)
+- [ ] Geodesic flow lines (fusion, triple-alpha, cosmological expansion as paths)
+- [ ] DeltaS = 1 isosurface rendering
+- [ ] Volumetric sigma field (voxel grid with transfer functions)
+- [ ] Production Blender render at 128+ resolution
+- [ ] Narrated video with audio sync
+
+# 9. Long-Term Vision
 
 - Full BRT Effective Field Theory
 - BRT cosmological parameter inference using derived M*

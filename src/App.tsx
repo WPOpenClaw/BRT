@@ -24,6 +24,7 @@ import {
   Target,
   Library,
   GitCompare,
+  Globe,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -52,6 +53,7 @@ const ConstraintsTab = lazy(() => import('./components/tabs/ConstraintsTab'));
 const TruthLibraryTab = lazy(() => import('./components/tabs/TruthLibraryTab'));
 const CrossDomainTab = lazy(() => import('./components/tabs/CrossDomainTab'));
 const IronCrossDomainTab = lazy(() => import('./components/tabs/IronCrossDomainTab'));
+const GenesisGeometryTab = lazy(() => import('./components/tabs/GenesisGeometryTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -94,6 +96,7 @@ const tabGroups = [
       { value: 'biosandbox', label: 'Bio Sandbox', icon: Bug },
       { value: 'quantumsim', label: 'Quantum Sim', icon: Waves },
       { value: 'cambrian', label: 'Cambrian Sim', icon: Layers },
+      { value: 'genesis', label: 'Genesis Geometry', icon: Globe },
     ],
   },
   {
@@ -227,6 +230,7 @@ export default function App() {
                   <TabsContent value="qgp"><QGPTab /></TabsContent>
                   <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
                   <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
+                  <TabsContent value="genesis"><GenesisGeometryTab /></TabsContent>
                   <TabsContent value="paper"><PaperTab /></TabsContent>
                   <TabsContent value="references"><ReferencesTab /></TabsContent>
                 </Suspense>
