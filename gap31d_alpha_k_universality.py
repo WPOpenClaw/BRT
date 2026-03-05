@@ -55,7 +55,7 @@ NUCLEI = {
     # Alpha-process nuclei (stellar He burning → Si burning)
     "Ne-20": {"A":  20, "BE_A": 8.0325,  "process": "C burning",     "note": "Neon-20"},
     "Mg-24": {"A":  24, "BE_A": 8.2607,  "process": "C burning",     "note": "Magnesium-24"},
-    "Si-28": {"A":  28, "BE_A": 8.4477,  "process": "O burning",     "note": "Silicon-28 (doubly magic)"},
+    "Si-28": {"A":  28, "BE_A": 8.4477,  "process": "O burning",     "note": "Silicon-28 (alpha-process)"},
     "S-32":  {"A":  32, "BE_A": 8.4932,  "process": "O burning",     "note": "Sulfur-32"},
     "Ar-36": {"A":  36, "BE_A": 8.5199,  "process": "Si burning",    "note": "Argon-36"},
     "Ca-40": {"A":  40, "BE_A": 8.5513,  "process": "Si burning",    "note": "Calcium-40 (doubly magic)"},

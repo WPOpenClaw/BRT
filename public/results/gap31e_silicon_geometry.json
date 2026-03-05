@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "wall_clock_s": 54.3,
+  "wall_clock_s": 54.0,
   "n_constants": 65,
   "n_domains": 10,
   "convergence": {
@@ -34,8 +34,8 @@
     "n_trials": 2000
   },
   "geometric_checks": {
-    "passed": 12,
-    "total": 13
+    "passed": 11,
+    "total": 12
   },
   "cross_element_bridges": {
     "passed": 9,
@@ -58,7 +58,7 @@
       "error_pct": 2.227
     }
   },
-  "finding": "Silicon (65 constants, 10 domains):\n  Convergence index: CI = +2.7141 (superlinear)\n  Glyph similarity: Si-C = 0.965, Si-Fe = 0.917, C-Fe = 0.908 (mean = 0.930)\n  Shuffle: z = +0.697 (p = 0.2570)\n  Geometric checks: 12/13 pass\n  Cross-element bridges: 9/12 pass\n  Binding triad: C/Fe ~ 7/8, Si/Fe ~ 15/16, Si/C ~ 9/8",
+  "finding": "Silicon (65 constants, 10 domains):\n  Convergence index: CI = +2.7141 (superlinear)\n  Glyph similarity: Si-C = 0.965, Si-Fe = 0.917, C-Fe = 0.908 (mean = 0.930)\n  Shuffle: z = +0.697 (p = 0.2570)\n  Geometric checks: 11/12 pass\n  Cross-element bridges: 9/12 pass\n  Binding triad: C/Fe ~ 7/8, Si/Fe ~ 15/16, Si/C ~ 9/8",
   "tests": [
     {
       "name": "Convergence index > 0",
@@ -73,16 +73,6 @@
     {
       "name": "Triad mean cosine > 0.5",
       "section": "Glyph",
-      "computed": 1.0,
-      "expected": 1.0,
-      "error_pct": 0.0,
-      "tolerance_pct": 0.01,
-      "unit": "",
-      "status": "PASS"
-    },
-    {
-      "name": "Si-28 Z/N ratio",
-      "section": "Si geometry",
       "computed": 1.0,
       "expected": 1.0,
       "error_pct": 0.0,

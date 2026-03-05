@@ -3,9 +3,9 @@
 Gap 31e: Silicon Deep Geometry — The Third Element
 
 Silicon completes the triad: Carbon (life), Iron (stability), Silicon (structure).
-Si-28 is doubly magic (Z=14, N=14), the alpha-process product of O-burning,
-the basis of semiconductor technology, and shares diamond cubic structure
-with carbon. Testing whether BRT's geometric organizing principles extend
+Si-28 is the alpha-process product of O-burning (Z=14, N=14 — note: NOT
+doubly magic; magic numbers are 2, 8, 20, 28, 50, 82, 126), the basis
+of semiconductor technology, and shares diamond cubic structure with carbon. Testing whether BRT's geometric organizing principles extend
 to the element that bridges carbon's chemistry and iron's nuclear physics.
 
 Analysis:
@@ -86,7 +86,7 @@ LAYER1 = {
     # Nuclear
     "Si28_A":               {"value": 28,          "domain": "Nuclear",     "desc": "Si-28 mass number"},
     "Si28_Z":               {"value": 14,          "domain": "Nuclear",     "desc": "Atomic number"},
-    "Si28_N":               {"value": 14,          "domain": "Nuclear",     "desc": "Neutron number (doubly magic)"},
+    "Si28_N":               {"value": 14,          "domain": "Nuclear",     "desc": "Neutron number"},
     "Si28_BE_A_MeV":        {"value": 8.4477,      "domain": "Nuclear",     "desc": "Binding energy per nucleon"},
     "Si28_total_BE_MeV":    {"value": 236.537,     "domain": "Nuclear",     "desc": "Total binding energy"},
     "Si28_mass_amu":        {"value": 27.9769265,  "domain": "Nuclear",     "desc": "Atomic mass"},
@@ -391,13 +391,7 @@ def silicon_geometry_checks():
     n_pass = 0
     n_total = 0
 
-    # 1. Si-28 doubly magic: Z = N = 14 = 2 * 7
-    n_total += 1
-    if record_test("Si-28 Z/N ratio", "Si geometry",
-                    14/14, 1.0, 0.01, ""):
-        n_pass += 1
-
-    # 2. Si-28 BE/A ratio to Fe-56
+    # 1. Si-28 BE/A ratio to Fe-56
     n_total += 1
     if record_test("BE/A(Si-28) / BE/A(Fe-56)", "Si geometry",
                     8.4477 / 8.7903, 15/16, 3.0, ""):
