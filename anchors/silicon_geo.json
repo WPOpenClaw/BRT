@@ -1,0 +1,90 @@
+{
+  "silicon_anchors": [
+    {
+      "name": "BE/A(Si)/BE/A(Fe)",
+      "value": 0.961025220982219,
+      "target": "15/16",
+      "target_value": 0.9375,
+      "error_pct": 2.5094
+    },
+    {
+      "name": "Si_lattice/C_lattice",
+      "value": 1.5225399495374266,
+      "target": "3/2",
+      "target_value": 1.5,
+      "error_pct": 1.5027
+    },
+    {
+      "name": "Si_gap/C_gap",
+      "value": 0.2047531992687386,
+      "target": "1/5",
+      "target_value": 0.2,
+      "error_pct": 2.3766
+    },
+    {
+      "name": "SiSi_bond/CC_bond",
+      "value": 1.525974025974026,
+      "target": "3/2",
+      "target_value": 1.5,
+      "error_pct": 1.7316
+    },
+    {
+      "name": "SiO_E/SiSi_E",
+      "value": 2.0,
+      "target": "2",
+      "target_value": 2.0,
+      "error_pct": 0.0
+    },
+    {
+      "name": "mu_e/mu_h",
+      "value": 3.111111111111111,
+      "target": "pi",
+      "target_value": 3.141592653589793,
+      "error_pct": 0.9703
+    },
+    {
+      "name": "Si_Debye/Fe_Debye",
+      "value": 1.372340425531915,
+      "target": "4/3",
+      "target_value": 1.3333333333333333,
+      "error_pct": 2.9255
+    },
+    {
+      "name": "SiOSi_angle/tet_angle",
+      "value": 1.315428884625925,
+      "target": "4/3",
+      "target_value": 1.3333333333333333,
+      "error_pct": 1.3428
+    },
+    {
+      "name": "Si_Young/Fe_Young",
+      "value": 0.6161137440758294,
+      "target": "phi-1",
+      "target_value": 0.6180339887498949,
+      "error_pct": 0.3107
+    },
+    {
+      "name": "BE/A(Si)/BE/A(C)",
+      "value": 1.0999466152784467,
+      "target": "9/8",
+      "target_value": 1.125,
+      "error_pct": 2.227
+    },
+    {
+      "name": "Si_phonon/SiO2_stretch",
+      "value": 0.4846511627906977,
+      "target": "1/2",
+      "target_value": 0.5,
+      "error_pct": 3.0698
+    },
+    {
+      "name": "tet_angle_rad",
+      "value": 1.9106119321581925,
+      "target": "2",
+      "target_value": 2.0,
+      "error_pct": 4.4694
+    }
+  ],
+  "n_pass": 12,
+  "n_total": 12
+}
