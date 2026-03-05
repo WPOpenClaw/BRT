@@ -11,6 +11,7 @@ DESI DR2 BAO data: arXiv:2503.14738 (Table IV), arXiv:2503.14739 (Lyα)
 CC data: Moresco et al. (2016, 2022) compilations
 """
 
+import json
 import numpy as np
 from scipy.integrate import quad
 
@@ -175,3 +176,38 @@ if __name__ == "__main__":
     print(f"\n  Key finding: BRT deviations are 0.001-0.01σ at all DESI bins")
     print(f"  DESI DR2 adds essentially zero discriminating power between BRT and ΛCDM")
     print(f"  The JWST high-z prior remains the dominant constraint on (α, β)")
+
+    # ── JSON Export ──
+    ROOT = Path(__file__).resolve().parent
+    RESULTS_DIR = ROOT / "public" / "results"
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    deviations = []
+    for d in desi_dr2:
+        z = d["z"]
+        ds = deltaS(z, 0.03, 0.5)
+        if d["type"] == "iso":
+            dv_b = D_V(z, 0.03, 0.5) / rd_fid
+            dv_l = D_V(z, 1e-8, 0.5) / rd_fid
+            deviations.append({"z": z, "deltaS": round(ds, 5), "delta": round(abs(dv_b - dv_l), 5),
+                "sigma": d["DV_rd_err"], "type": "iso"})
+        else:
+            dm_b = D_M(z, 0.03, 0.5) / rd_fid
+            dm_l = D_M(z, 1e-8, 0.5) / rd_fid
+            deviations.append({"z": z, "deltaS": round(ds, 5), "delta": round(abs(dm_b - dm_l), 5),
+                "sigma": d["DM_rd_err"], "type": "aniso"})
+
+    output = {
+        "script": "gap4_desi_mcmc.py", "domain": "cosmology", "status": "derived",
+        "n_data": 37, "breakdown": {"cc": 30, "desi": 7},
+        "parameters": {"H0": H0, "Omega_m": Om, "Omega_Lambda": OL, "alpha": 0.03, "beta": 0.5},
+        "chi2_lcdm": {"total": round(chi2_lcdm, 2), "cc": round(chi2_cc_l, 2), "desi": round(chi2_d_l, 2)},
+        "chi2_brt": {"total": round(chi2_fid, 2), "cc": round(chi2_cc_f, 2), "desi": round(chi2_d_f, 2)},
+        "delta_chi2": round(dchi2, 3),
+        "deviations": deviations,
+        "finding": "BRT deviations are 0.001-0.01sigma at all DESI bins; JWST prior dominates",
+    }
+    out_path = RESULTS_DIR / "gap4_desi_bao.json"
+    with open(out_path, "w") as f:
+        json.dump(output, f, indent=2)
+    print(f"\n  Results -> {out_path}")

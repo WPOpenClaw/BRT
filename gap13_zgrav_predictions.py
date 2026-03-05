@@ -12,7 +12,9 @@ Time compression:       T^c    = 1/(1 - ΔS)
 Testable with: EHT spectra, X-ray iron Kα lines, NS surface redshifts.
 """
 
+import json
 import numpy as np
+from pathlib import Path
 
 # ─── BRT parameters from SOURCE_OF_TRUTH.md ───
 alpha = 0.03
@@ -147,3 +149,37 @@ print("At z=12 (JWST regime): ΔS ≈ 0.051, z_grav correction ≈ 2.6%")
 print("At z=14: ΔS ≈ 0.053, z_grav correction ≈ 2.8%")
 print("These corrections are within the systematic uncertainty of JWST")
 print("mass estimates and could explain the 'too massive' galaxy tension.")
+
+# ─── JSON Export ───
+ROOT = Path(__file__).resolve().parent
+RESULTS_DIR = ROOT / "public" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+domain_results = []
+for name, ds, source, test in domains:
+    z_g = 1.0 / np.sqrt(1 - ds) - 1
+    t_c = 1.0 / (1 - ds)
+    domain_results.append({"domain": name, "deltaS": round(ds, 6),
+        "z_grav": round(float(z_g), 8), "T_c": round(float(t_c), 6), "testable_with": test})
+
+cosmo_results = []
+for z in z_cosmo:
+    ds = delta_s_cosmo(z)
+    z_g = 1.0 / np.sqrt(1 - ds) - 1
+    corr = ds / (1 - ds) * 100
+    cosmo_results.append({"z": z, "deltaS": round(ds, 6),
+        "z_grav": round(float(z_g), 8), "correction_pct": round(corr, 4)})
+
+output = {
+    "script": "gap13_zgrav_predictions.py", "domain": "multi-domain", "status": "derived",
+    "formula": "z_grav = 1/sqrt(1-DeltaS) - 1",
+    "parameters": {"alpha": alpha, "beta": beta},
+    "domain_predictions": domain_results,
+    "ns_comparison": {"compactness": round(compactness, 6), "z_gr": round(z_gr, 4),
+        "z_brt": round(z_brt, 6), "brt_correction_pct": round(ds_ns / compactness * 100, 2)},
+    "cosmological_zgrav": cosmo_results,
+}
+out_path = RESULTS_DIR / "gap13_zgrav_predictions.json"
+with open(out_path, "w") as f:
+    json.dump(output, f, indent=2)
+print(f"\n  Results -> {out_path}")

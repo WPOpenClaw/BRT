@@ -59,6 +59,7 @@ References:
   [5] Oriti, Sindoni, Wilson-Ewing (2016) arXiv:1602.05881 — GFT condensate
 """
 
+import json
 import sys
 import os
 import time
@@ -625,3 +626,23 @@ if ratios_eprl:
     print(f"  C_pred = {C_pred_eprl:.4f}  (C_obs = {C_OBS})")
     print(f"  Discrepancy: {err_pct:+.2f}%")
     print()
+
+# ── JSON Export ──
+ROOT = _Path(__file__).resolve().parent
+RESULTS_DIR = ROOT / "public" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+output = {
+    "script": "gap15_gft_kernel.py", "domain": "quantum_gravity", "status": "derived",
+    "parameters": {"gamma_immirzi": GAMMA, "C_obs": C_OBS, "precision_bits": 128},
+    "V_j_gap14": {str(k): float(v) for k, v in V_J_GAP14.items()},
+    "K_j_eprl": {str(k): float(v) for k, v in K_j_eprl.items()} if K_j_eprl else {},
+    "ratios_V_over_K": {str(k): float(v) for k, v in ratios_eprl.items()} if ratios_eprl else {},
+    "j0_eprl": float(j0_eprl) if 'j0_eprl' in dir() else None,
+    "C_pred": round(float(C_pred_eprl), 4) if 'C_pred_eprl' in dir() else None,
+    "error_pct": round(float(err_pct), 2) if 'err_pct' in dir() else None,
+}
+out_path = RESULTS_DIR / "gap15_gft_kernel.json"
+with open(out_path, "w") as f:
+    json.dump(output, f, indent=2)
+print(f"  Results -> {out_path}")

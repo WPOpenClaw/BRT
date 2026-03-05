@@ -10,6 +10,7 @@ This is the natural form: the correction modifies the comoving distance element,
 and σ accumulates along the photon geodesic.
 """
 
+import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -681,3 +682,29 @@ print("  - EPRL booster B₄(j; i, i) is COMPUTED (gap14_eprl_booster.py).")
 print("  - j₀ = 1 in Δl=0 gives C = 5.59 (3.2% low).")
 print(f"  - BRT PREDICTS: full EPRL vertex → j₀ ≈ {j0_required:.1f} → α_k ≈ {alpha_k_best:.3f} → C = {C_obs:.2f}.")
 print("  - This prediction is now PARTIALLY TESTED (Δl=0 gives j₀ = 1, not 2).")
+
+# ── JSON Export ──
+ROOT = Path(__file__).resolve().parent
+RESULTS_DIR = ROOT / "public" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+output = {
+    "script": "gap1_integral.py", "domain": "cosmology", "status": "derived",
+    "parameters": {"Omega_m": Omega_m, "Omega_L": Omega_L, "alpha": A_ref, "beta_optimal": round(float(beta_opt), 4)},
+    "C_derivation": {
+        "C_obs": round(float(C_obs), 4),
+        "C_holo": round(float(C_holo), 4),
+        "C_gamma": round(float(C_gamma), 4),
+        "gamma_immirzi": gamma_immirzi,
+    },
+    "j0_analysis": {
+        "j0_dl0": 1, "alpha_k_dl0": round(float(alpha_k_gap14), 4),
+        "C_dl0": round(float(C_gap14), 4), "error_pct_dl0": round(float(err_gap14), 1),
+        "j0_required_for_exact_C": round(float(j0_required), 1),
+    },
+    "finding": "Pade[1,1] matches sigma(z) to <0.1%. C_gamma=5.77 from holographic+Immirzi. j0=1 in Dl=0 gives C=5.59 (3.2% low).",
+}
+out_path = RESULTS_DIR / "gap1_integral.json"
+with open(out_path, "w") as f:
+    json.dump(output, f, indent=2)
+print(f"\n  Results -> {out_path}")
