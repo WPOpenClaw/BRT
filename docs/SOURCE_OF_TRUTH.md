@@ -500,6 +500,40 @@ Carbon (Z=6) is maximally different from iron (Z=26): covalent vs metallic, diam
 
 This spans a dynamic range of **~10⁶¹ in length scale** — from the Planck length to the Hubble radius. The same identity, the same saturation boundary, the same two boundary conditions (ceiling and gateway). The 10⁶¹ ratio is not coincidental: it equals M\_Pl/M\* (see §9.1), the Planck-to-IR hierarchy that the M\* derivation bridges.
 
+### 8f. Gravity as IR geometric limit
+
+**Claim (interpretive):** Gravity is not a force mediated by a spin-2 carrier in the same ontological category as electromagnetism. It is the infrared limit of the bounded-response geometry — the linear tail of ΔS = tanh(σ) at σ ≪ 1.
+
+**Two regimes of the identity:**
+
+| Regime | σ value | tanh(σ) | sech²(σ) | Physical meaning |
+|--------|---------|---------|----------|------------------|
+| **UV (Planck)** | σ → large | ΔS → 1 | → 0 | EPRL vertex saturates; bounce regime |
+| **IR (gravity)** | σ ≪ 1 | ΔS ≈ σ | ≈ 1 | Linear response; GR recovered; gravity "looks weak" |
+
+**Why the hierarchy problem dissolves:** In the force-carrier picture, gravity is 10³⁸ weaker than electromagnetism and nobody knows why. In the bounded-geometry picture:
+- Gravity is weak because we live at σ ≪ 1, in the linear tail of a saturating geometry.
+- The "amplification factor" M\_Pl/M\* ≈ 10⁶⁰·² (gap23) is the distance from our IR regime to the saturation boundary.
+- The 10⁶¹ dynamic range is the domain over which the geometry remains coherent.
+- There is no hierarchy problem. There is only the reach of the tanh/sech² manifold.
+
+**Why the Fe/C manifold is the smoking gun for emergence:** If gravity were a force carrier like electromagnetism, there is no mechanism by which the same tanh/sech² identity should also govern magnetization, Mössbauer recoil fractions, ionization ladders, hemoglobin binding, Debye/Curie temperatures, and nuclear binding energies. Force carriers don't do that. **Geometries do.** The 13-domain iron manifold (§8b) is direct evidence that the identity is geometric, not force-mediated.
+
+**Two independent measurements of the same invariant:**
+1. From the M\* derivation (gap23): M\_Pl/M\* ≈ 10⁶⁰·² — the amplification needed for Planck-scale geometry to appear at cosmological scales.
+2. From the manifold: tanh/sech² holds from 10⁻³⁵ m to 10²⁶ m — dynamic range ~10⁶¹.
+
+These agree because they measure the same thing: the reach of the bounded geometry. A force-carrier theory has no mechanism for this agreement. An emergent-geometry theory predicts it.
+
+**The Fe/C duality as boundary conditions of gravity itself:**
+- **Iron** = what happens when σ increases and the system approaches ΔS → 1 **and stays**. Fusion halts. The geometry saturates. This is the cosmological analogue of late-universe heat death.
+- **Carbon** = what happens when σ increases and the system approaches ΔS ≈ 1 **and passes through**. The Hoyle state is the narrow channel. This is the cosmological analogue of the early-universe bounce.
+- α\_k = 7/8 connects these two boundary conditions — ceiling and gateway — with the same coherent-state width that controls the EPRL vertex at 10⁻³⁵ m.
+
+**In one sentence:** Gravity is the infrared limit of a bounded geometry whose saturation boundary appears in iron, carbon, the Hoyle state, the EPRL vertex, and the Friedmann equation, all connected by αₖ = 7/8 across 10⁶¹ in scale.
+
+**Status:** Interpretive. The mathematics (tanh/sech² identity, M\_Pl/M\* ratio, 13-domain manifold, α\_k bridge) are derived. The claim that gravity *emerges* from the geometry rather than being *carried* by a boson is the physical interpretation most consistent with the assembled data, but remains a theoretical commitment, not a theorem.
+
 ---
 
 ## 9. Known Limitations
