@@ -1,0 +1,151 @@
+{
+  "script": "gap31b_shuffle_deep.py",
+  "status": "EXPLORATORY",
+  "timestamp": "2026-03-05T19:11:06Z",
+  "results": [
+    {
+      "element": "Iron",
+      "target_set": "full",
+      "tolerance": 0.005,
+      "real_count": 234,
+      "shuffled_mean": 228.6,
+      "shuffled_std": 4.59,
+      "z_score": 1.176,
+      "p_value": 0.1424,
+      "n_trials": 10000,
+      "seed": 9070
+    },
+    {
+      "element": "Iron",
+      "target_set": "full",
+      "tolerance": 0.0025,
+      "real_count": 128,
+      "shuffled_mean": 125.53,
+      "shuffled_std": 3.89,
+      "z_score": 0.636,
+      "p_value": 0.3179,
+      "n_trials": 10000,
+      "seed": 5354
+    },
+    {
+      "element": "Iron",
+      "target_set": "full",
+      "tolerance": 0.001,
+      "real_count": 64,
+      "shuffled_mean": 61.4,
+      "shuffled_std": 2.85,
+      "z_score": 0.912,
+      "p_value": 0.2421,
+      "n_trials": 10000,
+      "seed": 396
+    },
+    {
+      "element": "Iron",
+      "target_set": "geo13",
+      "tolerance": 0.005,
+      "real_count": 68,
+      "shuffled_mean": 70.46,
+      "shuffled_std": 2.99,
+      "z_score": -0.822,
+      "p_value": 0.846,
+      "n_trials": 10000,
+      "seed": 260
+    },
+    {
+      "element": "Iron",
+      "target_set": "geo13",
+      "tolerance": 0.0025,
+      "real_count": 42,
+      "shuffled_mean": 43.36,
+      "shuffled_std": 2.47,
+      "z_score": -0.549,
+      "p_value": 0.795,
+      "n_trials": 10000,
+      "seed": 9136
+    },
+    {
+      "element": "Iron",
+      "target_set": "geo13",
+      "tolerance": 0.001,
+      "real_count": 22,
+      "shuffled_mean": 21.69,
+      "shuffled_std": 1.77,
+      "z_score": 0.173,
+      "p_value": 0.5985,
+      "n_trials": 10000,
+      "seed": 4402
+    },
+    {
+      "element": "Carbon",
+      "target_set": "full",
+      "tolerance": 0.005,
+      "real_count": 2118,
+      "shuffled_mean": 2122.58,
+      "shuffled_std": 12.48,
+      "z_score": -0.367,
+      "p_value": 0.6645,
+      "n_trials": 2000,
+      "seed": 327
+    },
+    {
+      "element": "Carbon",
+      "target_set": "full",
+      "tolerance": 0.0025,
+      "real_count": 1218,
+      "shuffled_mean": 1244.36,
+      "shuffled_std": 11.3,
+      "z_score": -2.333,
+      "p_value": 0.986,
+      "n_trials": 2000,
+      "seed": 7728
+    },
+    {
+      "element": "Carbon",
+      "target_set": "full",
+      "tolerance": 0.001,
+      "real_count": 670,
+      "shuffled_mean": 698.35,
+      "shuffled_std": 9.35,
+      "z_score": -3.031,
+      "p_value": 0.996,
+      "n_trials": 2000,
+      "seed": 4486
+    },
+    {
+      "element": "Carbon",
+      "target_set": "geo13",
+      "tolerance": 0.005,
+      "real_count": 644,
+      "shuffled_mean": 652.44,
+      "shuffled_std": 8.74,
+      "z_score": -0.966,
+      "p_value": 0.842,
+      "n_trials": 2000,
+      "seed": 6229
+    },
+    {
+      "element": "Carbon",
+      "target_set": "geo13",
+      "tolerance": 0.0025,
+      "real_count": 393,
+      "shuffled_mean": 415.97,
+      "shuffled_std": 7.03,
+      "z_score": -3.268,
+      "p_value": 0.9975,
+      "n_trials": 2000,
+      "seed": 3435
+    },
+    {
+      "element": "Carbon",
+      "target_set": "geo13",
+      "tolerance": 0.001,
+      "real_count": 255,
+      "shuffled_mean": 278.89,
+      "shuffled_std": 6.15,
+      "z_score": -3.884,
+      "p_value": 0.999,
+      "n_trials": 2000,
+      "seed": 6008
+    }
+  ]
+}
