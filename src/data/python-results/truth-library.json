@@ -2692,9 +2692,9 @@
     "brtParameters": {
       "equation": "\u0394S = tanh(\u03c3)",
       "bound": 1.0,
-      "H0_km_s_Mpc": 67.4,
-      "Omega_m": 0.315,
-      "Omega_Lambda": 0.685,
+      "H0_km_s_Mpc": 67.36,
+      "Omega_m": 0.3153,
+      "Omega_Lambda": 0.6847,
       "alpha_post": 0.057,
       "alpha_err": 0.028,
       "beta_post": 1.06,

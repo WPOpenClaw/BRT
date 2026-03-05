@@ -537,7 +537,7 @@ d_L^{\\text{BRT}}(z) = \\frac{(1+z)}{H_0} \\int_0^z \\frac{c \\, dz'}{E(z') \\sq
 \\]
 Note that for small $\\Delta S$, an algebraic approximation $d_L^{\\text{BRT}} \\approx d_L^{\\Lambda\\text{CDM}} / (1 - \\Delta S)$ is sometimes used in the literature; however, the integral form above is the rigorous derivation from the LQG identity and correctly uses $\\sqrt{1 - \\Delta S^2}$ (from $\\sech^2\\sigma = 1 - \\Delta S^2$) rather than $(1 - \\Delta S)$.
 
-With $\\alpha = 0.03$, $\\beta = 0.5$ and Planck~2018 parameters ($H_0 = 67.4$, $\\Omega_m = 0.315$, $\\Omega_\\Lambda = 0.685$), $d_L^{\\text{BRT}}$ matches $\\Lambda$CDM to $< 0.01\\%$ at $z < 2$ (consistent with Type~Ia supernovae and cosmic chronometer data) and deviates by $\\sim 0.05\\%$ at $z = 16$.
+With $\\alpha = 0.03$, $\\beta = 0.5$ and Planck~2018 parameters ($H_0 = 67.36$, $\\Omega_m = 0.3153$, $\\Omega_\\Lambda = 0.6847$), $d_L^{\\text{BRT}}$ matches $\\Lambda$CDM to $< 0.01\\%$ at $z < 2$ (consistent with Type~Ia supernovae and cosmic chronometer data) and deviates by $\\sim 0.05\\%$ at $z = 16$.
 
 The effective metric $g_{\\mu\\nu} = (1 - \\Delta S)\\,\\eta_{\\mu\\nu}$ implies that inferred masses from high-$z$ photometry are corrected by $M_{\\text{true}} = M_{\\text{inferred}} \\times (1 - \\Delta S)$. At $z > 12$, BRT predicts $\\sim$5\\% lower stellar masses than $\\Lambda$CDM, testable with upcoming JWST spectroscopy. This goes in the right direction to resolve the \`\`impossibly massive, too-early galaxy'' problem reported by Labb\\'e et al.~(2023) and Boylan-Kolchin (2023).
 

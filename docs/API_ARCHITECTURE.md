@@ -56,7 +56,7 @@ All BRT formulas are implemented in `src/utils/calculations.ts`:
 | `calculateGalaxyRotation(v_bar, k, ΔS)` | V_BRT = v_bar × (1 + k·exp(−ΔS)) | Section 3.4 (k free) |
 | `calculateNSRadius(r_std, P, ΔS)` | R_BRT = r_std × (1 + P/(1+ΔS·10³)) | Section 3.5 (P free) |
 
-Default parameters: α = 0.03, β = 0.5, H₀ = 67.4 km/s/Mpc, Ωm = 0.315, ΩΛ = 0.685.
+Default parameters: α = 0.03, β = 0.5, H₀ = 67.36 km/s/Mpc, Ωm = 0.3153, ΩΛ = 0.6847.
 
 ---
 
@@ -81,7 +81,7 @@ All datasets are hardcoded in `src/data/datasets.ts` and follow strict schemas.
 { z, deltaS, dL_BRT, dL_LCDM, Phi_hybrid, pct_enhancement, mass_correction }
 ```
 
-**Source:** Computed from LQG integral with α=0.03, β=0.5, H₀=67.4, Ωm=0.315, ΩΛ=0.685
+**Source:** Computed from LQG integral with α=0.03, β=0.5, H₀=67.36, Ωm=0.3153, ΩΛ=0.6847
 
 ### 4.2 SPARC Galaxy Data
 

@@ -26,10 +26,10 @@ import {
   calculateNSRadius,
 } from '../calculations';
 
-// Default cosmological parameters (Planck 2018)
-const H0 = 67.4;
-const omegaM = 0.315;
-const omegaL = 0.685;
+// Default cosmological parameters (Planck 2018, Aghanim et al. 2020)
+const H0 = 67.36;
+const omegaM = 0.3153;
+const omegaL = 0.6847;
 const alpha = 0.03;
 const beta = 0.5;
 
@@ -72,13 +72,13 @@ describe('calculateLambdaCDM_dL — Standard luminosity distance', () => {
   // Reference: scipy.integrate.quad
   // JS uses 1000-step midpoint rule; expected accuracy < 0.001% vs quad
   const cases = [
-    { z: 0.5,  expected: 2.9270804792 },
-    { z: 1.0,  expected: 6.8025258347 },
-    { z: 2.0,  expected: 15.9362261774 },
-    { z: 5.0,  expected: 47.6760409063 },
-    { z: 10.0, expected: 105.9710814941 },
-    { z: 12.0, expected: 130.2138407367 },
-    { z: 16.0, expected: 179.6573170934 },
+    { z: 0.5,  expected: 2.9285188469 },
+    { z: 1.0,  expected: 6.8053850748 },
+    { z: 2.0,  expected: 15.9417288560 },
+    { z: 5.0,  expected: 47.6892798448 },
+    { z: 10.0, expected: 105.9975998387 },
+    { z: 12.0, expected: 130.2457705959 },
+    { z: 16.0, expected: 179.7001796583 },
   ];
 
   for (const { z, expected } of cases) {
@@ -94,13 +94,13 @@ describe('calculateLambdaCDM_dL — Standard luminosity distance', () => {
 describe('calculateBRT_dL — LQG holonomy-corrected luminosity distance', () => {
   // Reference: scipy.integrate.quad with sech²σ = 1 - ΔS² correction
   const cases = [
-    { z: 0.5,  expected: 2.9271536242 },
-    { z: 1.0,  expected: 6.8030042279 },
-    { z: 2.0,  expected: 15.9387656363 },
-    { z: 5.0,  expected: 47.6917942798 },
-    { z: 10.0, expected: 106.0201327083 },
-    { z: 12.0, expected: 130.2782229692 },
-    { z: 16.0, expected: 179.7544101408 },
+    { z: 0.5,  expected: 2.9285920241 },
+    { z: 1.0,  expected: 6.8058636308 },
+    { z: 2.0,  expected: 15.9442689336 },
+    { z: 5.0,  expected: 47.7050359373 },
+    { z: 10.0, expected: 106.0466584761 },
+    { z: 12.0, expected: 130.3101623617 },
+    { z: 16.0, expected: 179.7972866967 },
   ];
 
   for (const { z, expected } of cases) {
@@ -358,10 +358,10 @@ describe('cosmologyData consistency — full pipeline verification', () => {
   // Verify that cosmologyData entries can be reproduced from calculations.ts
   const cosmologyData = [
     { z: 0.50, deltaS: 0.012000, dL_BRT: 2.93, dL_LCDM: 2.93, mass_correction: 0.988000 },
-    { z: 1.00, deltaS: 0.020000, dL_BRT: 6.80, dL_LCDM: 6.80, mass_correction: 0.980000 },
-    { z: 5.00, deltaS: 0.042857, dL_BRT: 47.69, dL_LCDM: 47.68, mass_correction: 0.957143 },
-    { z: 12.00, deltaS: 0.051429, dL_BRT: 130.28, dL_LCDM: 130.21, mass_correction: 0.948571 },
-    { z: 16.00, deltaS: 0.053333, dL_BRT: 179.75, dL_LCDM: 179.66, mass_correction: 0.946667 },
+    { z: 1.00, deltaS: 0.020000, dL_BRT: 6.81, dL_LCDM: 6.81, mass_correction: 0.980000 },
+    { z: 5.00, deltaS: 0.042857, dL_BRT: 47.71, dL_LCDM: 47.69, mass_correction: 0.957143 },
+    { z: 12.00, deltaS: 0.051429, dL_BRT: 130.31, dL_LCDM: 130.25, mass_correction: 0.948571 },
+    { z: 16.00, deltaS: 0.053333, dL_BRT: 179.80, dL_LCDM: 179.70, mass_correction: 0.946667 },
   ];
 
   for (const row of cosmologyData) {

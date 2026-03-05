@@ -19,7 +19,7 @@ In many “quantum cosmology” or “Planck-black-hole-universe” models (Alfo
 
 Inflation, the horizon/flatness problems, and the monopole problem all require the universe to have expanded by ~60 e-folds or more, which is numerically tied to this same 10⁶¹ scale (the flatness parameter |1–Ω| must have been <10⁻⁶¹ at Planck time to reach |1–Ω| < 10⁻² today without inflation).
 Why Has It Not Been Derived from First Principles?
-It is observational, not a fundamental constant. H₀ (or Λ or ρ_Λ) is measured (Planck 2018: H₀ ≈ 67.4 km s⁻¹ Mpc⁻¹, Ω_Λ ≈ 0.685). No microscopic theory predicts its value.
+It is observational, not a fundamental constant. H₀ (or Λ or ρ_Λ) is measured (Planck 2018: H₀ ≈ 67.36 km s⁻¹ Mpc⁻¹, Ω_Λ ≈ 0.6847). No microscopic theory predicts its value.
 Core unsolved issues:
 
 Cosmological constant problem: QFT predicts vacuum energy ~ Mₚ⁴ (or at least TeV⁴ or QCD scale), but reality is ~10⁻¹²⁰ smaller. Supersymmetry, technicolor, etc., help but do not solve the exact tiny positive value.
