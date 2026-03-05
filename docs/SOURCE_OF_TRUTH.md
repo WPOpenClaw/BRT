@@ -490,6 +490,16 @@ Carbon (Z=6) is maximally different from iron (Z=26): covalent vs metallic, diam
 
 **This is not chemistry. This is not nuclear physics. This is the geometry of saturation.**
 
+**Dynamic range:** The same bounded-response geometry, encoded in tanh²(σ) + sech²(σ) = 1, appears consistently across three scale regimes:
+
+| Scale | Domain | ΔS = tanh(σ) realization | Length scale |
+|-------|--------|--------------------------|-------------|
+| **Planck / LQG** | EPRL vertex, coherent-state width α\_k, booster functions | Vertex amplitude bounded, j₀ = 1 dominant | ~10⁻³⁵ m |
+| **Nuclear / atomic / condensed** | Fe-56 ceiling, C-12 gateway, magnetization, ionization, Debye, Mössbauer, hemoglobin | Binding saturation, M/M\_s = tanh, Hill isomorphism | ~10⁻¹⁵ to 10⁻⁸ m |
+| **Cosmology** | Bounded Friedmann equation, H² = (8πG/3)ρ·sech²(σ) | Bounce at ρ\_c, no singularity, GR recovered | ~10²⁶ m |
+
+This spans a dynamic range of **~10⁶¹ in length scale** — from the Planck length to the Hubble radius. The same identity, the same saturation boundary, the same two boundary conditions (ceiling and gateway). The 10⁶¹ ratio is not coincidental: it equals M\_Pl/M\* (see §9.1), the Planck-to-IR hierarchy that the M\* derivation bridges.
+
 ---
 
 ## 9. Known Limitations
