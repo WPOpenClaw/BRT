@@ -1,0 +1,123 @@
+{
+  "description": "The 13 carbon-specific geometric ratios from gap31 Section 6 that all pass at <5% error. These are the signal carriers — specific physical ratios with geometric meaning, not scan-based combinatorial matches.",
+  "source": "gap31_carbon_geometry.py, carbon_geometry_checks()",
+  "ratios": [
+    {
+      "name": "sp3 angle (rad)",
+      "value": 1.910633,
+      "target": "2",
+      "target_value": 2.0,
+      "error_pct": 4.47,
+      "note": "arccos(-1/3) = 1.9106 rad, the tetrahedral angle"
+    },
+    {
+      "name": "sp2/sp3 angle ratio",
+      "value": 1.096179,
+      "target": "9/8",
+      "target_value": 1.125,
+      "error_pct": 2.56,
+      "note": "120/109.47 — trigonal planar vs tetrahedral"
+    },
+    {
+      "name": "sp/sp3 angle ratio",
+      "value": 1.644268,
+      "target": "1/6 (via pow10)",
+      "target_value": 1.6667,
+      "error_pct": 1.34,
+      "note": "180/109.47 — linear vs tetrahedral"
+    },
+    {
+      "name": "C60 Euler characteristic",
+      "value": 2,
+      "target": "2",
+      "target_value": 2,
+      "error_pct": 0.0,
+      "note": "V-E+F = 60-90+32 = 2 (topological invariant of sphere)"
+    },
+    {
+      "name": "C60 pentagons/hexagons",
+      "value": 0.6,
+      "target": "3/5",
+      "target_value": 0.6,
+      "error_pct": 0.0,
+      "note": "12/20 = 3/5 exactly — truncated icosahedron"
+    },
+    {
+      "name": "C60 |Ih|/atoms",
+      "value": 2,
+      "target": "2",
+      "target_value": 2,
+      "error_pct": 0.0,
+      "note": "Icosahedral symmetry group order (120) per atom (60)"
+    },
+    {
+      "name": "C60 diameter / graphene CC",
+      "value": 5.0,
+      "target": "5",
+      "target_value": 5,
+      "error_pct": 0.0,
+      "note": "710 pm / 142 pm = 5 exactly"
+    },
+    {
+      "name": "CC single/triple length ratio",
+      "value": 1.283333,
+      "target": "13 (via pow10)",
+      "target_value": 1.3,
+      "error_pct": 1.28,
+      "note": "154/120 pm"
+    },
+    {
+      "name": "CC double/single energy ratio",
+      "value": 1.774566,
+      "target": "sqrt(pi)",
+      "target_value": 1.772454,
+      "error_pct": 0.12,
+      "note": "614/346 kJ/mol — the standout bond energy ratio"
+    },
+    {
+      "name": "Graphene v_F/c",
+      "value": 0.003336,
+      "target": "1/3 (via pow10)",
+      "target_value": 0.003333,
+      "error_pct": 0.07,
+      "note": "Dirac cone velocity / speed of light"
+    },
+    {
+      "name": "Diamond Debye (cm^-1) / Graphite G-band",
+      "value": 0.979728,
+      "target": "pi^2 (via pow10)",
+      "target_value": 0.98696,
+      "error_pct": 0.73,
+      "note": "2230K converted to cm^-1 / 1582 cm^-1 — allotrope phonon bridge"
+    },
+    {
+      "name": "Hoyle state / BE_A(C-12)",
+      "value": 0.996628,
+      "target": "1",
+      "target_value": 1.0,
+      "error_pct": 0.34,
+      "note": "7.6542/7.6801 MeV — anthropic resonance ratio"
+    },
+    {
+      "name": "BE_A(C-12) / BE_A(Fe-56)",
+      "value": 0.873702,
+      "target": "7/8 = alpha_k",
+      "target_value": 0.875,
+      "error_pct": 0.15,
+      "note": "Cross-element nuclear binding ratio matching EPRL coherent-state width"
+    }
+  ],
+  "target_set_for_scanner": {
+    "2": 2.0,
+    "9/8": 1.125,
+    "1/6": 0.16667,
+    "3/5": 0.6,
+    "5": 5.0,
+    "13": 13.0,
+    "sqrt(pi)": 1.772454,
+    "1/3": 0.33333,
+    "pi^2": 9.8696,
+    "10": 10.0,
+    "7/8": 0.875
+  }
+}
