@@ -272,3 +272,92 @@ This verification used the Symbolic-First Routing strategy defined in CLAUDE.md:
 No scripts were re-run. All results are from cached outputs dated 2026-02-28 to 2026-03-05. The stale EPRL-SIMULATION.md warning (C11b in verify_all_claims.py) is a documentation issue, not a computation error.
 
 Status labels throughout this report follow the CLAUDE.md table exactly: derived, phenomenological, exploratory, hypothesis, illustrative.
+
+---
+
+## 8. Numerical Spot-Check (2026-03-05)
+
+**Method:** Fresh computation of all light-tier scripts + symbolic cross-check of outputs.
+
+### 8.1 Core Anchor Scripts (run independently before pipeline)
+
+| Script | Tests | Result | Time |
+|--------|-------|--------|------|
+| `derive_mstar.py` | 5 verification checks | 5/5 PASS | 0.00s |
+| `test_mstar_propagator.py` | 24 propagator tests | 24/24 PASS | <1s |
+| `gap22_alpha_k_derivation.py` | 6 verification checks | 6/6 PASS | 0.01s |
+
+**Key constants confirmed (fresh vs cached — identical to full precision):**
+
+| Constant | Fresh | Cached | Match |
+|----------|-------|--------|-------|
+| sqrt(12*pi) | 6.139960247678931 | 6.139960247678931 | EXACT |
+| 1/sqrt(1+gamma^2) | 0.9729293414247872 | 0.9729293414247872 | EXACT |
+| alpha_k | 0.875 | 0.875 | EXACT |
+| C(j_0=1) | 5.58792909645509 | 5.58792909645509 | EXACT |
+| M*(j_0=1) eV | 8.029124408097479e-33 | 8.029124408097479e-33 | EXACT |
+| Phi/pi | 1.0035201050718519 | 1.0035201050718519 | EXACT |
+
+### 8.2 Light Tier Pipeline
+
+**Result: 26/26 PASS (42.7 min total)**
+
+| # | Script | Time | Status |
+|---|--------|------|--------|
+| 1 | gap1_integral.py | 1.4s | PASS |
+| 2 | gap3_sensitivity.py | 0.3s | PASS |
+| 3 | gap4_desi_mcmc.py | 1.3s | PASS |
+| 4 | gap9_sparc.py | 1.3s | PASS |
+| 5 | gap10_qcd_phase.py | 2.8s | PASS |
+| 6 | gap12_atomic_nist.py | 5.9s | PASS |
+| 7 | gap13_zgrav_predictions.py | 0.3s | PASS |
+| 8 | gap18_bounded_training.py | 6.4s | PASS |
+| 9 | gap19_subset_validation.py | 1574.4s | PASS |
+| 10 | gap20_symbolic_patterns.py | 0.8s | PASS |
+| 11 | derive_mstar.py | 0.1s | PASS |
+| 12 | gap21_dl_corrections.py | 12.6s | PASS |
+| 13 | gap22_alpha_k_derivation.py | 0.3s | PASS |
+| 14 | gap23_hierarchy_bridge.py | 0.1s | PASS |
+| 15 | gap24_geometric_universality.py | 1.3s | PASS |
+| 16 | gap25_iron_unified.py | 1.2s | PASS |
+| 17 | gap26_iron_geometry.py | 0.3s | PASS |
+| 18 | gap27_iron_deep.py | 0.3s | PASS |
+| 19 | gap28_ratio_clusters.py | 0.3s | PASS |
+| 20 | gap29_bounded_friedmann.py | 0.3s | PASS |
+| 21 | gap30_carbon_universality.py | 0.3s | PASS |
+| 22 | gap31_carbon_geometry.py | 81.6s | PASS |
+| 23 | gap31b_shuffle_deep.py | 766.3s | PASS |
+| 24 | gap31c_convergence_bootstrap.py | 54.6s | PASS |
+| 25 | gap31d_alpha_k_universality.py | 0.1s | PASS |
+| 26 | gap31e_silicon_geometry.py | 49.5s | PASS |
+
+**Note:** gap19 (1574s = 26.2 min) and gap31b (766s = 12.8 min) are misclassified as "light" — they are effectively moderate/heavy scripts. Pipeline completed successfully despite this.
+
+### 8.3 Symbolic Cross-Check of Fresh Outputs
+
+Each fresh result was verified symbolically (LLM mathematical reasoning):
+
+| Chain | Check | Result |
+|-------|-------|--------|
+| M* derivation | C = sqrt(12pi)/sqrt(1+gamma^2)*sqrt(7/8) = 5.5879 | Arithmetic verified ✓ |
+| M* derivation | M* = 5.5879 * 1.4369e-33 = 8.029e-33 eV | Arithmetic verified ✓ |
+| alpha_k bridge | sigma^2(3D) = 0.5, sigma^2(4D) = 8/7, alpha_k = 7/8 | Algebraic identity ✓ |
+| Propagator | 24/24 structural tests (convergence, poles, power law) | Binary PASS ✓ |
+| Rapidity integral | Pade[1,1] matches numerical integral, beta_optimal = 0.983 | Consistent ✓ |
+| DESI BAO | Delta_chi2 = 0.399 < 2.30 threshold | Statistical check ✓ |
+| Bounded Friedmann | H=0 at rho=rho_c, H_max at rho=rho_c/2, sech^2 identity | Algebraic identity ✓ |
+| Iron ferromagnetism | M/M_s = tanh(muB/k_BT) exact to 6 decimal places | Functional identity ✓ |
+| Carbon-Iron bridge | BE(C-12)/BE(Fe-56) = 7.6801/8.7903 = 0.8737 ~ 7/8 | 0.15% match ✓ |
+| Pi identity | Phi = 2sqrt(3)*sqrt(7/8)/sqrt(1+gamma^2) = 3.1527 ~ pi | 0.35% match ✓ |
+
+### 8.4 Fresh vs Cached Comparison
+
+All critical constants match cached baselines at full (float64) precision. No drift detected:
+- `derive_mstar_results.json` = `public/results/derive_mstar.json` (byte-identical)
+- `gap22_alpha_k_derivation_results.json` = `public/results/gap22_alpha_k_derivation.json` (byte-identical)
+- gap4 DESI delta_chi2 = 0.399 (matches cached 0.399)
+- gap1 beta_optimal = 0.9829 (matches cached 0.9829)
+
+### 8.5 Verdict
+
+**PASS — No numerical drift detected.** The compressed symbolic library reproduces all values exactly on fresh computation. Two compute substrates (Python arithmetic + LLM symbolic reasoning) agree independently on all derivation chains.
