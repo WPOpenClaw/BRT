@@ -105,6 +105,46 @@ This is not a coincidence to be explained. It is the structure doing what
 overdetermined structures do: producing the same answer from independent directions,
 making the result inevitable rather than fragile.
 
+### 2.4 The Overdetermination Principle
+
+An overdetermined structure is one constrained by more independent conditions than
+the minimum required to fix it. The BRT manifold meets this criterion:
+
+| Constraint count | Source |
+|------------------|--------|
+| 13 | Independent scientific domains (gap26) |
+| 1,009 | Cross-domain pairwise matches at 0.005 tolerance |
+| 7 | Primary data sources (AME, NIST, ENSDF, Kittel, Barrett, Bianchi, Ashtekar) |
+| 0 | Free parameters |
+| 1 | Identity: tanh^2(sigma) + sech^2(sigma) = 1 |
+
+Four properties follow from overdetermination:
+
+1. **Inevitable.** The geometry is not one solution among many. It is the only
+   solution consistent with all constraints simultaneously. Remove any three
+   domains and the manifold still closes.
+
+2. **Irreducible.** No single domain — not nuclear physics, not cosmology, not
+   quantum gravity — is "the cause." The geometry is the intersection of all
+   constraints, not reducible to any one of them.
+
+3. **Non-local.** The same glyph (7/8) appears in EPRL coherent-state widths
+   (Planck scale), nuclear binding energy ratios (femtometer scale), and
+   cosmological expansion parameters (Hubble scale). The pattern is not carried
+   by a force or a field — it is a property of the bound itself.
+
+4. **Stable under addition.** The convergence index (+0.596 from gap28) means
+   adding more data tightens the manifold. This is the opposite of fragile
+   fine-tuning, where adding constraints breaks the solution. Overdetermined
+   structures get stronger, not weaker, under new evidence.
+
+The "hierarchy problem" — why gravity is 10^61 times weaker than the strong force —
+dissolves under this framing. The question assumes that the two scales require
+separate explanations. The overdetermined manifold shows they are two readings of
+one function: tanh(sigma) near saturation (strong force) and tanh(sigma) in its
+linear tail (gravity). The 10^61 ratio is the relaxation distance of a bounded
+function. It is not a problem. It is the answer.
+
 ---
 
 ## 3. The Sigma Field
