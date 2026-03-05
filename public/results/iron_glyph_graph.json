@@ -1,0 +1,923 @@
+{
+  "description": "Iron glyph network graph \u2014 nodes=domains, edges=cross-domain ratio matches",
+  "domain_graph": {
+    "nodes": [
+      {
+        "id": "Ferromagnetism",
+        "color": "#f4a261",
+        "domain": "Ferromagnetism"
+      },
+      {
+        "id": "Nuclear",
+        "color": "#e63946",
+        "domain": "Nuclear"
+      },
+      {
+        "id": "Phases",
+        "color": "#780000",
+        "domain": "Phases"
+      },
+      {
+        "id": "Solid_State",
+        "color": "#e9c46a",
+        "domain": "Solid_State"
+      },
+      {
+        "id": "Electron",
+        "color": "#ff006e",
+        "domain": "Electron"
+      },
+      {
+        "id": "Materials",
+        "color": "#606c38",
+        "domain": "Materials"
+      },
+      {
+        "id": "Biochemistry",
+        "color": "#264653",
+        "domain": "Biochemistry"
+      },
+      {
+        "id": "Astrophysics",
+        "color": "#457b9d",
+        "domain": "Astrophysics"
+      },
+      {
+        "id": "Isotopes",
+        "color": "#bc6c25",
+        "domain": "Isotopes"
+      },
+      {
+        "id": "Mossbauer",
+        "color": "#003049",
+        "domain": "Mossbauer"
+      },
+      {
+        "id": "EM",
+        "color": "#9b2226",
+        "domain": "EM"
+      },
+      {
+        "id": "Ionization",
+        "color": "#8338ec",
+        "domain": "Ionization"
+      },
+      {
+        "id": "Stellar",
+        "color": "#2a9d8f",
+        "domain": "Stellar"
+      }
+    ],
+    "edges": [
+      {
+        "source": "Ferromagnetism",
+        "target": "Nuclear",
+        "weight": 34
+      },
+      {
+        "source": "Phases",
+        "target": "Solid_State",
+        "weight": 32
+      },
+      {
+        "source": "Ferromagnetism",
+        "target": "Phases",
+        "weight": 26
+      },
+      {
+        "source": "Nuclear",
+        "target": "Solid_State",
+        "weight": 24
+      },
+      {
+        "source": "Nuclear",
+        "target": "Phases",
+        "weight": 23
+      },
+      {
+        "source": "Electron",
+        "target": "Phases",
+        "weight": 23
+      },
+      {
+        "source": "Materials",
+        "target": "Phases",
+        "weight": 22
+      },
+      {
+        "source": "Biochemistry",
+        "target": "Ferromagnetism",
+        "weight": 22
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Solid_State",
+        "weight": 22
+      },
+      {
+        "source": "Ferromagnetism",
+        "target": "Solid_State",
+        "weight": 21
+      },
+      {
+        "source": "Biochemistry",
+        "target": "Nuclear",
+        "weight": 20
+      },
+      {
+        "source": "Electron",
+        "target": "Ferromagnetism",
+        "weight": 20
+      },
+      {
+        "source": "Biochemistry",
+        "target": "Electron",
+        "weight": 20
+      },
+      {
+        "source": "Materials",
+        "target": "Nuclear",
+        "weight": 18
+      },
+      {
+        "source": "Electron",
+        "target": "Nuclear",
+        "weight": 18
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Phases",
+        "weight": 18
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Biochemistry",
+        "weight": 18
+      },
+      {
+        "source": "Electron",
+        "target": "Isotopes",
+        "weight": 18
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Nuclear",
+        "weight": 17
+      },
+      {
+        "source": "Ferromagnetism",
+        "target": "Mossbauer",
+        "weight": 17
+      },
+      {
+        "source": "Isotopes",
+        "target": "Solid_State",
+        "weight": 17
+      },
+      {
+        "source": "Materials",
+        "target": "Solid_State",
+        "weight": 17
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Isotopes",
+        "weight": 16
+      },
+      {
+        "source": "Mossbauer",
+        "target": "Solid_State",
+        "weight": 16
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Materials",
+        "weight": 15
+      },
+      {
+        "source": "EM",
+        "target": "Electron",
+        "weight": 15
+      },
+      {
+        "source": "Biochemistry",
+        "target": "Phases",
+        "weight": 15
+      },
+      {
+        "source": "Electron",
+        "target": "Materials",
+        "weight": 14
+      },
+      {
+        "source": "Isotopes",
+        "target": "Nuclear",
+        "weight": 14
+      },
+      {
+        "source": "Ionization",
+        "target": "Phases",
+        "weight": 14
+      },
+      {
+        "source": "EM",
+        "target": "Phases",
+        "weight": 14
+      },
+      {
+        "source": "Biochemistry",
+        "target": "Solid_State",
+        "weight": 14
+      },
+      {
+        "source": "Ferromagnetism",
+        "target": "Materials",
+        "weight": 14
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Ferromagnetism",
+        "weight": 14
+      },
+      {
+        "source": "Ferromagnetism",
+        "target": "Stellar",
+        "weight": 13
+      },
+      {
+        "source": "EM",
+        "target": "Isotopes",
+        "weight": 13
+      },
+      {
+        "source": "Ionization",
+        "target": "Solid_State",
+        "weight": 13
+      },
+      {
+        "source": "Mossbauer",
+        "target": "Phases",
+        "weight": 13
+      },
+      {
+        "source": "EM",
+        "target": "Materials",
+        "weight": 13
+      },
+      {
+        "source": "Isotopes",
+        "target": "Materials",
+        "weight": 12
+      },
+      {
+        "source": "Ferromagnetism",
+        "target": "Ionization",
+        "weight": 12
+      },
+      {
+        "source": "EM",
+        "target": "Nuclear",
+        "weight": 12
+      },
+      {
+        "source": "EM",
+        "target": "Ionization",
+        "weight": 12
+      },
+      {
+        "source": "Mossbauer",
+        "target": "Nuclear",
+        "weight": 11
+      },
+      {
+        "source": "Phases",
+        "target": "Stellar",
+        "weight": 11
+      },
+      {
+        "source": "Isotopes",
+        "target": "Mossbauer",
+        "weight": 11
+      },
+      {
+        "source": "Ferromagnetism",
+        "target": "Isotopes",
+        "weight": 11
+      },
+      {
+        "source": "Electron",
+        "target": "Solid_State",
+        "weight": 11
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Mossbauer",
+        "weight": 11
+      },
+      {
+        "source": "Materials",
+        "target": "Mossbauer",
+        "weight": 11
+      },
+      {
+        "source": "Biochemistry",
+        "target": "Materials",
+        "weight": 10
+      },
+      {
+        "source": "Isotopes",
+        "target": "Phases",
+        "weight": 10
+      },
+      {
+        "source": "Ionization",
+        "target": "Nuclear",
+        "weight": 10
+      },
+      {
+        "source": "Biochemistry",
+        "target": "EM",
+        "weight": 10
+      },
+      {
+        "source": "Biochemistry",
+        "target": "Mossbauer",
+        "weight": 10
+      },
+      {
+        "source": "Ionization",
+        "target": "Isotopes",
+        "weight": 9
+      },
+      {
+        "source": "Electron",
+        "target": "Mossbauer",
+        "weight": 9
+      },
+      {
+        "source": "Astrophysics",
+        "target": "EM",
+        "weight": 9
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Electron",
+        "weight": 9
+      },
+      {
+        "source": "Ionization",
+        "target": "Materials",
+        "weight": 8
+      },
+      {
+        "source": "Biochemistry",
+        "target": "Isotopes",
+        "weight": 8
+      },
+      {
+        "source": "Solid_State",
+        "target": "Stellar",
+        "weight": 8
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Ionization",
+        "weight": 7
+      },
+      {
+        "source": "Electron",
+        "target": "Stellar",
+        "weight": 7
+      },
+      {
+        "source": "EM",
+        "target": "Ferromagnetism",
+        "weight": 7
+      },
+      {
+        "source": "Biochemistry",
+        "target": "Ionization",
+        "weight": 6
+      },
+      {
+        "source": "Astrophysics",
+        "target": "Stellar",
+        "weight": 6
+      },
+      {
+        "source": "Isotopes",
+        "target": "Stellar",
+        "weight": 5
+      },
+      {
+        "source": "Materials",
+        "target": "Stellar",
+        "weight": 5
+      },
+      {
+        "source": "Biochemistry",
+        "target": "Stellar",
+        "weight": 4
+      },
+      {
+        "source": "EM",
+        "target": "Mossbauer",
+        "weight": 4
+      },
+      {
+        "source": "Mossbauer",
+        "target": "Stellar",
+        "weight": 3
+      },
+      {
+        "source": "Ionization",
+        "target": "Stellar",
+        "weight": 3
+      },
+      {
+        "source": "Ionization",
+        "target": "Mossbauer",
+        "weight": 3
+      },
+      {
+        "source": "EM",
+        "target": "Solid_State",
+        "weight": 3
+      },
+      {
+        "source": "Nuclear",
+        "target": "Stellar",
+        "weight": 3
+      },
+      {
+        "source": "Electron",
+        "target": "Ionization",
+        "weight": 1
+      }
+    ],
+    "total_nodes": 13,
+    "total_edges": 77,
+    "connected": true
+  },
+  "fine_graph": {
+    "nodes": [
+      "Fe56_A",
+      "Fe56_N_neutrons",
+      "Fe56_Z",
+      "Fe57_E_Moss_keV",
+      "Fe_10Dq_Fe2_cm-1",
+      "Fe_C_diff_Q_Jmol",
+      "Fe_Ka_energy_eV",
+      "Fe_Ka_energy_keV",
+      "Fe_chandrasekhar_Msun",
+      "Fe_exchange_J_meV",
+      "Fe_fusion_T_ign_K",
+      "Fe_g_J",
+      "Fe_yield_strength_MPa",
+      "Fe_zeta_3d_cm-1",
+      "Hb_Fe_atoms",
+      "Hb_Hill_n",
+      "Hb_P50_mmHg"
+    ],
+    "edges": [
+      {
+        "source": "Fe_C_diff_Q_Jmol",
+        "target": "Fe56_A",
+        "ratio": 1428.57142857,
+        "target_symbol": "1/7",
+        "error": 1.5916157281026246e-16,
+        "domain_a": "Nuclear",
+        "domain_b": "Materials"
+      },
+      {
+        "source": "Fe56_A",
+        "target": "Fe_yield_strength_MPa",
+        "ratio": 0.224,
+        "target_symbol": "EPRL_Vj_exp",
+        "error": 1.2390881971262906e-16,
+        "domain_a": "Nuclear",
+        "domain_b": "Materials"
+      },
+      {
+        "source": "Fe56_A",
+        "target": "Fe_Ka_energy_keV",
+        "ratio": 8.75,
+        "target_symbol": "7/8",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Astrophysics"
+      },
+      {
+        "source": "Fe56_A",
+        "target": "Hb_Hill_n",
+        "ratio": 20.0,
+        "target_symbol": "1/5",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Biochemistry"
+      },
+      {
+        "source": "Hb_Hill_n",
+        "target": "Fe56_A",
+        "ratio": 0.05,
+        "target_symbol": "1/2",
+        "error": 1.3877787807814457e-16,
+        "domain_a": "Nuclear",
+        "domain_b": "Biochemistry"
+      },
+      {
+        "source": "Fe56_Z",
+        "target": "Hb_P50_mmHg",
+        "ratio": 1.0,
+        "target_symbol": "10",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Biochemistry"
+      },
+      {
+        "source": "Hb_P50_mmHg",
+        "target": "Fe56_Z",
+        "ratio": 1.0,
+        "target_symbol": "10",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Biochemistry"
+      },
+      {
+        "source": "Fe56_N_neutrons",
+        "target": "Fe_exchange_J_meV",
+        "ratio": 1.66666667,
+        "target_symbol": "1/6",
+        "error": 1.332267629550188e-16,
+        "domain_a": "Nuclear",
+        "domain_b": "Ferromagnetism"
+      },
+      {
+        "source": "Fe_exchange_J_meV",
+        "target": "Fe56_N_neutrons",
+        "ratio": 0.6,
+        "target_symbol": "3/5",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Ferromagnetism"
+      },
+      {
+        "source": "Fe_yield_strength_MPa",
+        "target": "Fe56_N_neutrons",
+        "ratio": 8.33333333,
+        "target_symbol": "5/6",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Materials"
+      },
+      {
+        "source": "Fe56_N_neutrons",
+        "target": "Hb_Fe_atoms",
+        "ratio": 7.5,
+        "target_symbol": "3/4",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Biochemistry"
+      },
+      {
+        "source": "Fe56_N_neutrons",
+        "target": "Fe_g_J",
+        "ratio": 20.0,
+        "target_symbol": "1/5",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_g_J",
+        "target": "Fe56_N_neutrons",
+        "ratio": 0.05,
+        "target_symbol": "1/2",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe56_N_neutrons",
+        "target": "Fe_zeta_3d_cm-1",
+        "ratio": 0.075,
+        "target_symbol": "3/4",
+        "error": 1.850371707708594e-16,
+        "domain_a": "Nuclear",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_exchange_J_meV",
+        "target": "Fe_chandrasekhar_Msun",
+        "ratio": 12.5,
+        "target_symbol": "1/8",
+        "error": 0.0,
+        "domain_a": "Ferromagnetism",
+        "domain_b": "Stellar"
+      },
+      {
+        "source": "Fe_chandrasekhar_Msun",
+        "target": "Fe_exchange_J_meV",
+        "ratio": 0.08,
+        "target_symbol": "8",
+        "error": 0.0,
+        "domain_a": "Ferromagnetism",
+        "domain_b": "Stellar"
+      },
+      {
+        "source": "Fe_exchange_J_meV",
+        "target": "Fe_g_J",
+        "ratio": 12.0,
+        "target_symbol": "12",
+        "error": 0.0,
+        "domain_a": "Ferromagnetism",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_C_diff_Q_Jmol",
+        "target": "Fe_Ka_energy_eV",
+        "ratio": 12.5,
+        "target_symbol": "1/8",
+        "error": 0.0,
+        "domain_a": "Materials",
+        "domain_b": "Astrophysics"
+      },
+      {
+        "source": "Fe_Ka_energy_eV",
+        "target": "Fe_C_diff_Q_Jmol",
+        "ratio": 0.08,
+        "target_symbol": "8",
+        "error": 0.0,
+        "domain_a": "Materials",
+        "domain_b": "Astrophysics"
+      },
+      {
+        "source": "Fe_C_diff_Q_Jmol",
+        "target": "Hb_Fe_atoms",
+        "ratio": 20000.0,
+        "target_symbol": "1/5",
+        "error": 0.0,
+        "domain_a": "Materials",
+        "domain_b": "Biochemistry"
+      },
+      {
+        "source": "Hb_Fe_atoms",
+        "target": "Fe_C_diff_Q_Jmol",
+        "ratio": 5e-05,
+        "target_symbol": "1/2",
+        "error": 0.0,
+        "domain_a": "Materials",
+        "domain_b": "Biochemistry"
+      },
+      {
+        "source": "Fe_C_diff_Q_Jmol",
+        "target": "Fe_zeta_3d_cm-1",
+        "ratio": 200.0,
+        "target_symbol": "1/5",
+        "error": 0.0,
+        "domain_a": "Materials",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_zeta_3d_cm-1",
+        "target": "Fe_C_diff_Q_Jmol",
+        "ratio": 0.005,
+        "target_symbol": "1/2",
+        "error": 0.0,
+        "domain_a": "Materials",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_zeta_3d_cm-1",
+        "target": "Hb_Hill_n",
+        "ratio": 142.85714286,
+        "target_symbol": "1/7",
+        "error": 0.0,
+        "domain_a": "Biochemistry",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Hb_Fe_atoms",
+        "target": "Fe_zeta_3d_cm-1",
+        "ratio": 0.01,
+        "target_symbol": "10",
+        "error": 0.0,
+        "domain_a": "Biochemistry",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_zeta_3d_cm-1",
+        "target": "Hb_Fe_atoms",
+        "ratio": 100.0,
+        "target_symbol": "10",
+        "error": 0.0,
+        "domain_a": "Biochemistry",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_chandrasekhar_Msun",
+        "target": "Fe57_E_Moss_keV",
+        "ratio": 0.1,
+        "target_symbol": "10",
+        "error": 1.3877787807814457e-16,
+        "domain_a": "Stellar",
+        "domain_b": "Mossbauer"
+      },
+      {
+        "source": "Fe57_E_Moss_keV",
+        "target": "Fe_chandrasekhar_Msun",
+        "ratio": 10.0,
+        "target_symbol": "10",
+        "error": 0.0,
+        "domain_a": "Stellar",
+        "domain_b": "Mossbauer"
+      },
+      {
+        "source": "Hb_Fe_atoms",
+        "target": "Fe56_N_neutrons",
+        "ratio": 0.13333333,
+        "target_symbol": "4/3",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Biochemistry"
+      },
+      {
+        "source": "Fe_zeta_3d_cm-1",
+        "target": "Fe56_N_neutrons",
+        "ratio": 13.33333333,
+        "target_symbol": "4/3",
+        "error": 1.332267629550188e-16,
+        "domain_a": "Nuclear",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_exchange_J_meV",
+        "target": "Fe57_E_Moss_keV",
+        "ratio": 1.25,
+        "target_symbol": "1/8",
+        "error": 0.0,
+        "domain_a": "Ferromagnetism",
+        "domain_b": "Mossbauer"
+      },
+      {
+        "source": "Fe56_A",
+        "target": "Fe_C_diff_Q_Jmol",
+        "ratio": 0.0007,
+        "target_symbol": "7",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Materials"
+      },
+      {
+        "source": "Fe56_A",
+        "target": "Fe_Ka_energy_eV",
+        "ratio": 0.00875,
+        "target_symbol": "7/8",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Astrophysics"
+      },
+      {
+        "source": "Fe56_Z",
+        "target": "Fe_10Dq_Fe2_cm-1",
+        "ratio": 0.0025,
+        "target_symbol": "1/4",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_10Dq_Fe2_cm-1",
+        "target": "Fe56_Z",
+        "ratio": 400.0,
+        "target_symbol": "2/5",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe56_N_neutrons",
+        "target": "Fe_yield_strength_MPa",
+        "ratio": 0.12,
+        "target_symbol": "12",
+        "error": 0.0,
+        "domain_a": "Nuclear",
+        "domain_b": "Materials"
+      },
+      {
+        "source": "Fe_exchange_J_meV",
+        "target": "Fe_fusion_T_ign_K",
+        "ratio": 1e-08,
+        "target_symbol": "2/3",
+        "error": 0.0,
+        "domain_a": "Ferromagnetism",
+        "domain_b": "Stellar"
+      },
+      {
+        "source": "Fe_fusion_T_ign_K",
+        "target": "Fe_exchange_J_meV",
+        "ratio": 150000000.0,
+        "target_symbol": "3/2",
+        "error": 0.0,
+        "domain_a": "Ferromagnetism",
+        "domain_b": "Stellar"
+      },
+      {
+        "source": "Fe57_E_Moss_keV",
+        "target": "Fe_exchange_J_meV",
+        "ratio": 0.8,
+        "target_symbol": "8",
+        "error": 0.0,
+        "domain_a": "Ferromagnetism",
+        "domain_b": "Mossbauer"
+      },
+      {
+        "source": "Fe_g_J",
+        "target": "Fe_exchange_J_meV",
+        "ratio": 0.08333333,
+        "target_symbol": "5/6",
+        "error": 1.6653345369377346e-16,
+        "domain_a": "Ferromagnetism",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Hb_Hill_n",
+        "target": "Fe_zeta_3d_cm-1",
+        "ratio": 0.007,
+        "target_symbol": "7",
+        "error": 1.2390881971262908e-16,
+        "domain_a": "Biochemistry",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Hb_P50_mmHg",
+        "target": "Fe_10Dq_Fe2_cm-1",
+        "ratio": 0.0025,
+        "target_symbol": "1/4",
+        "error": 0.0,
+        "domain_a": "Biochemistry",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_10Dq_Fe2_cm-1",
+        "target": "Hb_P50_mmHg",
+        "ratio": 400.0,
+        "target_symbol": "2/5",
+        "error": 0.0,
+        "domain_a": "Biochemistry",
+        "domain_b": "Electron"
+      },
+      {
+        "source": "Fe_C_diff_Q_Jmol",
+        "target": "Fe_Ka_energy_keV",
+        "ratio": 12500.0,
+        "target_symbol": "1/8",
+        "error": 0.0,
+        "domain_a": "Materials",
+        "domain_b": "Astrophysics"
+      },
+      {
+        "source": "Fe_Ka_energy_keV",
+        "target": "Fe_C_diff_Q_Jmol",
+        "ratio": 8e-05,
+        "target_symbol": "8",
+        "error": 0.0,
+        "domain_a": "Materials",
+        "domain_b": "Astrophysics"
+      }
+    ],
+    "total_nodes": 17,
+    "total_edges": 45
+  },
+  "growth": {
+    "trajectory": [
+      {
+        "stage": "gap25 (8 domains)",
+        "constants": 33,
+        "domains": 8,
+        "matches": 416,
+        "cross_domain": 373,
+        "connected": "8/8"
+      },
+      {
+        "stage": "gap26+27 (13 domains)",
+        "constants": 57,
+        "domains": 13,
+        "matches": 1069,
+        "cross_domain": 1009,
+        "connected": "13/13"
+      }
+    ],
+    "scaling": {
+      "constants_ratio": 1.7272727272727273,
+      "matches_ratio": 2.5697115384615383,
+      "cross_domain_ratio": 2.7050938337801607,
+      "note": "Matches grow ~2.6x for ~1.7x constants \u2014 superlinear growth indicates genuine cross-domain structure, not noise"
+    },
+    "stability": {
+      "connectivity_preserved": true,
+      "dominant_target_preserved": "7/8 = alpha_k (top target in both)",
+      "note": "Adding 5 new physics layers did not fragment the graph. The glyph is stable under refinement."
+    }
+  }
+}
