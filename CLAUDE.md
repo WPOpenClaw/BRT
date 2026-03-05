@@ -18,7 +18,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `paper/` | LaTeX sources + compiled PDFs | — |
 | `data/external/` | Pantheon+SH0ES observational data | — |
 | `server/` | Express API server (proxy + pipeline results) | — |
-| Root `*.py` | 17 gap analysis scripts + 2 verification (see below) | This file |
+| Root `*.py` | 22 gap analysis scripts + 3 verification/test (see below) | This file |
 
 ## Root Python Scripts
 
@@ -44,13 +44,14 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `constraint_analysis.py` | Joint constraint analysis | cosmology | light | 0.3 | derived |
 | `gap17_normalization_audit.py` | sl2cfoam normalization → M* | quantum_gravity | moderate | 5 | hypothesis |
 | `gap18_bounded_training.py` | Bounded drift training dynamics | ml_optimisation | light | 0.5 | hypothesis |
-| `gap19_subset_validation.py` | MCMC subset validation (jackknife) | cosmology | light | 3 | derived |
+| `gap19_subset_validation.py` | MCMC subset validation (jackknife) | cosmology | heavy | 30 | derived |
 | `gap20_symbolic_patterns.py` | Cross-domain symbolic pattern matching | multi-domain | light | 0.5 | exploratory |
 | `derive_mstar.py` | First-principles M* = C·ℏH₀ derivation | quantum_gravity | light | 0.1 | derived |
 | `gap21_dl_corrections.py` | Higher-Δl vertex + glyph compression | quantum_gravity | moderate | 0.3 | derived |
 | `gap22_alpha_k_derivation.py` | α_k derivation via 3D→4D bridge | quantum_gravity | light | 0.1 | derived |
 | `gap23_hierarchy_bridge.py` | Planck-to-IR hierarchy bridge test | multi-domain | light | 0.1 | exploratory |
 | `gap24_geometric_universality.py` | f(z)=1/(2π) + bounded Lorenz integrator | multi-domain | light | 1 | exploratory |
+| `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
 **Status:** derived = from BRT/LQG equations; phenomenological = free parameters; illustrative = qualitative only; exploratory = statistical census.
@@ -80,7 +81,7 @@ If any file contradicts it, `docs/SOURCE_OF_TRUTH.md` is correct.
 - NEVER say "LQG-derived" for cosmological DeltaS amplitude
 - 128-bit precision required for bounce regime verification (`docs/SOURCE_OF_TRUTH.md` section 8)
 - The bounded drift (tanh bounding) has standalone computational value independent of BRT physics — see `docs/BOUNDED_DRIFT_FRAMEWORK.md`
-- M* derivation pipeline (gap14→15→16) is scaffolded and ready for further study; the chain is incomplete but the infrastructure accepts new steps
+- M* derivation pipeline: gap14→15→16 (EPRL chain, scaffolded) + gap21→22→23→24 (corrections, α_k, hierarchy bridge, geometric universality). derive_mstar.py provides the standalone first-principles calculation
 
 ## Common Commands
 

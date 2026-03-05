@@ -640,7 +640,7 @@ def main():
                 "target_within_95CI": within_2sigma,
             },
             "interpretation": (
-                "f(z_peak) matches 1/(2pi) to 0.5%. "
+                f"f(z_peak) matches 1/(2pi) to {abs(f_peak - target_1_2pi)/target_1_2pi*100:.2f}%. "
                 "1/(2pi) is the standard azimuthal normalization — "
                 "could arise from EPRL booster 1/(4pi) × factor of 2 from face pairing."
             ),

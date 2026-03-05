@@ -92,7 +92,7 @@
       "log10_enhancement": 59.92535609253648,
       "enhancement": 8.420853125044054e+59
     },
-    "SOT_correction": "SOURCE_OF_TRUTH says 10^58; actual ~10^59.4"
+    "SOT_note": "Enhancement ~10^59.4 (SOURCE_OF_TRUTH updated to match)"
   },
   "self_consistency": {
     "M_star_gap_pct": 3.1468708311522486,

@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "total_wall_clock_s": 1.113,
+  "total_wall_clock_s": 1.155,
   "part_A": {
     "hypothesis": "f(z_peak) = 1/(2pi) in hierarchy bridge",
     "z_peak": 0.8,
@@ -21,7 +21,7 @@
       "target_within_1sigma": true,
       "target_within_95CI": true
     },
-    "interpretation": "f(z_peak) matches 1/(2pi) to 0.5%. 1/(2pi) is the standard azimuthal normalization \u2014 could arise from EPRL booster 1/(4pi) \u00d7 factor of 2 from face pairing."
+    "interpretation": "f(z_peak) matches 1/(2pi) to 0.99%. 1/(2pi) is the standard azimuthal normalization \u2014 could arise from EPRL booster 1/(4pi) \u00d7 factor of 2 from face pairing."
   },
   "part_B": {
     "system": "Lorenz attractor",

@@ -458,7 +458,7 @@ def main():
                 "log10_enhancement": log_enh_sat,
                 "enhancement": enhancement_sat,
             },
-            "SOT_correction": f"SOURCE_OF_TRUTH says 10^58; actual ~10^{log_enh_z1:.1f}",
+            "SOT_note": f"Enhancement ~10^{log_enh_z1:.1f} (SOURCE_OF_TRUTH updated to match)",
         },
         "self_consistency": {
             "M_star_gap_pct": gap_frac * 100,

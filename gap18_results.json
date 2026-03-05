@@ -94,7 +94,7 @@
         "max_update": 0.042300227010437105,
         "instability_events": 0,
         "precision_switches": 0,
-        "wall_clock_s": 0.89,
+        "wall_clock_s": 0.833,
         "loss_curve": [
           0.6782065261567316,
           0.36775767971556755,
@@ -412,7 +412,7 @@
         "max_update": 0.042300227010437105,
         "instability_events": 0,
         "precision_switches": 0,
-        "wall_clock_s": 1.03,
+        "wall_clock_s": 1.012,
         "loss_curve": [
           0.6782065261567316,
           0.36775767971556755,
@@ -730,7 +730,7 @@
         "max_update": 0.04227501565945464,
         "instability_events": 0,
         "precision_switches": 0,
-        "wall_clock_s": 0.875,
+        "wall_clock_s": 0.804,
         "loss_curve": [
           0.6782065261567316,
           0.36776001092250904,
@@ -1053,7 +1053,7 @@
         "max_update": 3.4993954298072527,
         "instability_events": 0,
         "precision_switches": 3,
-        "wall_clock_s": 0.855,
+        "wall_clock_s": 0.98,
         "loss_curve": [
           0.6782065261567316,
           0.31323012759920266,
@@ -1371,7 +1371,7 @@
         "max_update": 2.0,
         "instability_events": 0,
         "precision_switches": 3,
-        "wall_clock_s": 0.939,
+        "wall_clock_s": 0.972,
         "loss_curve": [
           0.6782065261567316,
           0.3077059124597654,
@@ -1689,7 +1689,7 @@
         "max_update": 0.9973449697121443,
         "instability_events": 0,
         "precision_switches": 2,
-        "wall_clock_s": 0.931,
+        "wall_clock_s": 0.969,
         "loss_curve": [
           0.6782065261567316,
           0.3130157915132547,
