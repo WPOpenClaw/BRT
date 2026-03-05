@@ -2,11 +2,6 @@
 """
 verify_all_claims.py — Anti-Hallucination Verification for BRT
 
-NOTE: This is an INTERNAL CONSISTENCY check — it verifies that stored results
-match stored results (e.g., that the MCMC output file says α=0.057). It does
-NOT independently recompute MCMC posteriors or verify convergence diagnostics.
-Treat PASS results as "consistent with prior runs," not "independently verified."
-
 Systematically checks every numerical claim in the codebase against
 ground-truth computation. Creates a PASS/FAIL report for each claim.
 

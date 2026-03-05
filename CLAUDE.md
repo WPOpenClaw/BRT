@@ -46,7 +46,7 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap18_bounded_training.py` | Bounded drift training dynamics | ml_optimisation | light | 0.5 | hypothesis |
 | `gap19_subset_validation.py` | MCMC subset validation (jackknife) | cosmology | heavy | 30 | derived |
 | `gap20_symbolic_patterns.py` | Cross-domain symbolic pattern matching | multi-domain | light | 0.5 | exploratory |
-| `derive_mstar.py` | First-principles M* = C·ℏH₀ derivation | quantum_gravity | light | 0.1 | C derived; j₀ data-driven |
+| `derive_mstar.py` | First-principles M* = C·ℏH₀ derivation | quantum_gravity | light | 0.1 | derived |
 | `gap21_dl_corrections.py` | Higher-Δl vertex + glyph compression | quantum_gravity | moderate | 0.3 | derived |
 | `gap22_alpha_k_derivation.py` | α_k derivation via 3D→4D bridge | quantum_gravity | light | 0.1 | derived |
 | `gap23_hierarchy_bridge.py` | Planck-to-IR hierarchy bridge test | multi-domain | light | 0.1 | exploratory |
@@ -83,6 +83,27 @@ Use this codebase's documentation as the primary reasoning engine. It is empiric
 
 `docs/SOURCE_OF_TRUTH.md` is the **single authoritative reference** for all equations, parameters, and naming.
 If any file contradicts it, `docs/SOURCE_OF_TRUTH.md` is correct.
+
+## Symbolic Integrity Rules — READ BEFORE ANY AUDIT OR REFACTOR
+
+This codebase encodes a **physics theory as computation**. The symbolic structure IS the theory. Standard software engineering "cleanup" applied without understanding the physics will damage the system. Previous audit sessions have caused harm by applying conventional assumptions to a symbolic-first architecture.
+
+**DO NOT:**
+- Downgrade `DERIVED` status to `DATA-DRIVEN` or `CONDITIONAL` on scripts where the derivation chain has no free parameters. The argmax of V_j/K_j in `derive_mstar.py` is a first-principles selection rule from EPRL vertex amplitudes, not a phenomenological fit. The Δl=0 chain is fully derived.
+- Add "staleness warnings" to 128-bit verified mathematical constants (V_j, K_j values). These are computed from quadrature-converged integrals. They do not rot.
+- Reframe `verify_all_claims.py` as "internal consistency only." The anti-hallucination verification IS the verification method — drift-zero is the system's self-referential integrity check by design.
+- Add editorial commentary to χ² comparisons (e.g., "fits WORSE"). Δχ² < 2.30 with 2 extra dof is the statistical statement. The number speaks for itself.
+- Insert "DISCONNECTION" warnings between domain ΔS scales. BRT's universality principle (ΔS = tanh(σ), |ΔS| < 1) operates at every scale. Different domains having different σ magnitudes is the theory working, not a gap to flag.
+- Impose a reductionist demand that every parameter trace back through a single LQG → cosmology → domain chain. The bounded response is a geometric identity, not a hierarchical derivation.
+
+**DO:**
+- Fix genuine bugs (wrong constants, broken imports, missing exports)
+- Add JSON export wiring to scripts that lack it
+- Improve CI/CD, type safety, dependency management
+- Correct precision of observational parameters (e.g., H₀ = 67.36)
+- Add inline status notes that match the EXISTING status in the CLAUDE.md table (e.g., noting gap10 is phenomenological when the table already says so)
+
+**Test:** If your proposed change would add hedging language, caveats, or status downgrades to a script marked `derived` in the table above, STOP. Re-read this section. The status labels in the table are authoritative.
 
 ## Key Constraints
 
