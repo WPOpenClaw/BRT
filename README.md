@@ -9,7 +9,7 @@
 
 ### What this project does
 
-BRT is an interactive website with 23 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source.
+BRT is an interactive website with 25 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source.
 
 ### Why it matters
 
@@ -426,10 +426,10 @@ BRT/
 ├── src/
 │   ├── main.tsx                        # React DOM entry point
 │   ├── index.css                       # Tailwind v4 theme (dark scientific)
-│   ├── App.tsx                         # Main app with 21-tab layout
+│   ├── App.tsx                         # Main app with 25-tab layout
 │   │
 │   ├── components/
-│   │   ├── tabs/                       # All 21 tab components
+│   │   ├── tabs/                       # All 25 tab components
 │   │   │   ├── HomeTab.tsx             # Overview and key concepts
 │   │   │   ├── CosmologyTab.tsx        # ΔS(z), luminosity distance
 │   │   │   ├── JWSTTab.tsx             # High-z JWST mass corrections
@@ -448,6 +448,8 @@ BRT/
 │   │   │   ├── CambrianSimulationTab.tsx # Cambrian lattice simulation
 │   │   │   ├── TruthLibraryTab.tsx      # 26-domain truth library dashboard
 │   │   │   ├── CrossDomainTab.tsx      # Cross-domain isomorphism visualizer
+│   │   │   ├── IronCrossDomainTab.tsx # Iron (Fe) cross-domain validation
+│   │   │   ├── GenesisGeometryTab.tsx # Genesis geometry simulator
 │   │   │   ├── ConstraintsTab.tsx      # Joint constraint contours
 │   │   │   ├── DerivationsTab.tsx      # All KaTeX equations
 │   │   │   ├── StatsExportsTab.tsx     # Regression, CSV/JSON export
@@ -533,9 +535,9 @@ BRT/
 
 ---
 
-## Interactive Tabs (23)
+## Interactive Tabs (25)
 
-The app is organized into **6 groups** with **23 tabs**:
+The app is organized into **6 groups** with **25 tabs**:
 
 | Group | Tabs |
 |-------|------|
@@ -543,8 +545,8 @@ The app is organized into **6 groups** with **23 tabs**:
 | **Cosmology** | Cosmology, JWST |
 | **Gravity** | Galaxies, Clusters, Compact Objects |
 | **Quantum & Emergence** | Quantum & NIST, Biology, QGP, Baryogenesis, Replicator Chain |
-| **Simulations** | Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim, Cambrian Sim |
-| **Analysis** | Truth Library, Cross-Domain, Constraints, Derivations & Math, Stats & Exports, Paper, References |
+| **Simulations** | Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim, Cambrian Sim, Genesis Geometry |
+| **Analysis** | Truth Library, Cross-Domain, Iron (Fe), Constraints, Derivations & Math, Stats & Exports, Paper, References |
 
 Every tab includes interactive sliders, Load Example buttons, and real-time calculation updates tied to the BRT parameter context.
 
@@ -621,7 +623,7 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`. This starts the **frontend only** — all 23 tabs work with bundled fallback data.
+The app runs at `http://localhost:3000`. This starts the **frontend only** — all 25 tabs work with bundled fallback data.
 
 ### Run with the API server (recommended)
 

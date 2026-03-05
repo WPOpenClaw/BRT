@@ -24,7 +24,7 @@ Key components:
 - EPRL vertex amplitude and GFT kinetic kernel derivation chain (gap14→gap15→gap21→derive_mstar)
 - Full MCMC pipeline (Pantheon+, DESI BAO, emcee)
 - Full LaTeX manuscript with derivations
-- TypeScript calculation engine + React simulation environment (23 tabs, 6 groups)
+- TypeScript calculation engine + React simulation environment (25 tabs, 6 groups)
 - Reproducible datasets, figure-generation pipeline, CI/CD
 - Public GitHub repository with ROADMAP, CONTRIBUTING, LICENSE, and CITATION
 
@@ -73,8 +73,8 @@ First parameter-free prediction of cosmological constant scale from LQG:
 M\* = √(12π)/√(1+γ²) × √(1−1/8j₀) × ℏH₀ = 8.03×10⁻³³ eV (3.16% of observed value)
 
 ### **Software**
-- 22 Python gap analysis scripts (EPRL vertex, GFT kernel, MCMC, glyph compression)
-- BRT Simulation Suite (React + TypeScript, 23 tabs)
+- 30+ Python analysis scripts (EPRL vertex, GFT kernel, MCMC, iron/carbon universality)
+- BRT Simulation Suite (React + TypeScript, 25 tabs)
 - derive_mstar.py — complete M\* derivation chain
 - Full CI/CD pipeline with 103 regression tests
 
