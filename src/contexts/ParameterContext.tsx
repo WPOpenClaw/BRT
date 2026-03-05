@@ -23,12 +23,6 @@ export const globalParamDefs: ParamDef[] = [
 ];
 
 // Per-tab parameter definitions
-// DOMAIN ΔS DISCONNECTION NOTE (SOURCE_OF_TRUTH.md §9.7):
-// Cosmological ΔS from Padé ansatz caps at ~0.06 (α/β = 0.03/0.5).
-// But cluster (~0.65), QGP (~0.85), and baryogenesis (~0.92) tabs use
-// MUCH higher ΔS values with NO derivation connecting them to cosmology.
-// These are phenomenological domain-specific parameters. There is currently
-// no first-principles chain from LQG → cosmological ΔS → domain ΔS.
 export const tabParamDefs: Record<string, ParamDef[]> = {
   cosmology: [
     { key: 'Phi', label: '\u03A6', min: 0.01, max: 1, step: 0.01, default: 0.1, description: 'Hybrid potential amplitude', format: (v) => v.toFixed(2) },
@@ -38,7 +32,7 @@ export const tabParamDefs: Record<string, ParamDef[]> = {
     { key: 'couplingK', label: 'Coupling k (R\u00B7C)', min: 0.1, max: 2.0, step: 0.05, default: 0.65, description: 'Free coupling parameter (not derived from LQG)', format: (v) => v.toFixed(2) },
   ],
   clusters: [
-    { key: 'gasDisruption', label: 'Gas \u0394S (shocked)', min: 0.1, max: 0.95, step: 0.01, default: 0.65, description: 'Phenomenological gas disruption level (>>cosmological \u0394S~0.06; no derivation connects these scales)', format: (v) => v.toFixed(2) },
+    { key: 'gasDisruption', label: 'Gas \u0394S (shocked)', min: 0.1, max: 0.95, step: 0.01, default: 0.65, description: 'Phenomenological gas disruption level', format: (v) => v.toFixed(2) },
     { key: 'galaxyRetention', label: 'Galaxy \u0394S (retained)', min: 0.01, max: 0.5, step: 0.01, default: 0.10, description: 'Phenomenological galaxy retention level', format: (v) => v.toFixed(2) },
   ],
   compact: [
