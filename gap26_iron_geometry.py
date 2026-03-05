@@ -115,6 +115,36 @@ IRON_CONSTANTS = {
     # ── Stellar Physics ──
     "Fe_fusion_T_ign_K":     {"value": 2.7e9,       "domain": "Stellar",     "desc": "Silicon→Iron ignition temperature"},
     "Fe_chandrasekhar_Msun": {"value": 1.44,        "domain": "Stellar",     "desc": "Chandrasekhar limit (Fe WD)"},
+
+    # ── Isotope Structure (gap27) ──
+    "Fe54_abundance_pct":    {"value": 5.845,        "domain": "Isotopes",    "desc": "Fe-54 natural abundance"},
+    "Fe56_abundance_pct":    {"value": 91.754,       "domain": "Isotopes",    "desc": "Fe-56 natural abundance"},
+    "Fe57_abundance_pct":    {"value": 2.119,        "domain": "Isotopes",    "desc": "Fe-57 natural abundance"},
+    "Fe57_nuclear_mu_muN":   {"value": 0.09062293,   "domain": "Isotopes",    "desc": "Fe-57 nuclear magnetic moment"},
+
+    # ── Phase Transitions (gap27) ──
+    "Fe_T_alpha_gamma_K":    {"value": 1185.0,       "domain": "Phases",      "desc": "BCC→FCC transition temperature"},
+    "Fe_T_gamma_delta_K":    {"value": 1667.0,       "domain": "Phases",      "desc": "FCC→BCC transition temperature"},
+    "Fe_T_melt_K":           {"value": 1811.0,       "domain": "Phases",      "desc": "Iron melting point"},
+    "Fe_T_boil_K":           {"value": 3134.0,       "domain": "Phases",      "desc": "Iron boiling point"},
+    "Fe_FCC_window_K":       {"value": 482.0,        "domain": "Phases",      "desc": "FCC stability window width"},
+    "Fe_L_melt_kJmol":       {"value": 13.81,        "domain": "Phases",      "desc": "Latent heat of melting"},
+
+    # ── Mossbauer (gap27) ──
+    "Fe57_E_Moss_keV":       {"value": 14.4,         "domain": "Mossbauer",   "desc": "Fe-57 Mossbauer gamma energy"},
+    "Fe57_B_hf_T":           {"value": 33.0,         "domain": "Mossbauer",   "desc": "Fe-57 hyperfine field (300K)"},
+    "Fe57_f_recoil_300K":    {"value": 0.769,        "domain": "Mossbauer",   "desc": "Recoil-free fraction at 300K"},
+
+    # ── Ionization (gap27) ──
+    "Fe_IE1_eV":             {"value": 7.9024,       "domain": "Ionization",  "desc": "First ionization energy"},
+    "Fe_IE2_eV":             {"value": 16.1878,      "domain": "Ionization",  "desc": "Second ionization energy"},
+    "Fe_IE3_eV":             {"value": 30.652,       "domain": "Ionization",  "desc": "Third ionization energy (3d)"},
+
+    # ── Electron Config (gap27) ──
+    "Fe_g_J":                {"value": 1.5,          "domain": "Electron",    "desc": "Lande g-factor for 5D4"},
+    "Fe_mu_eff_free_muB":    {"value": 6.708,        "domain": "Electron",    "desc": "Free-ion effective moment"},
+    "Fe_zeta_3d_cm-1":       {"value": 400.0,        "domain": "Electron",    "desc": "Spin-orbit coupling constant"},
+    "Fe_10Dq_Fe2_cm-1":      {"value": 10400.0,      "domain": "Electron",    "desc": "Crystal field Fe2+ high-spin"},
 }
 
 

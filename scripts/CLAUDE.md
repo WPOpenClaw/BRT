@@ -9,7 +9,6 @@
 | `export_results.py` | Converts Python analysis results to JSON for frontend |
 | `verify_data.py` | Validates Pantheon+ data files (checksums, row counts) |
 | `generate_context_cache.py` | Generates per-directory CLAUDE.md context files |
-| `build_sl2cfoam.sh` | Automates sl2cfoam-next C library build with ext dependencies |
 
 ## Pipeline Tiers
 
@@ -23,7 +22,7 @@
 
     gap scripts -> results/ -> export_results.py -> src/data/python-results/*.json -> frontend
 
-## Data Files (repo root)
+## Data Files (`data/external/`)
 
-- `Pantheon+SH0ES.dat` — 1701 SNe Ia distance measurements (Brout+2022)
-- `Pantheon+SH0ES_STAT+SYS.cov.gz` — 1701x1701 covariance matrix (gzip, ~10MB)
+- `data/external/Pantheon+SH0ES.dat` — 1701 SNe Ia distance measurements (Brout+2022)
+- `data/external/Pantheon+SH0ES_STAT+SYS.cov.gz` — 1701x1701 covariance matrix (gzip, ~10MB)

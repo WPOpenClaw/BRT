@@ -52,7 +52,8 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap23_hierarchy_bridge.py` | Planck-to-IR hierarchy bridge test | multi-domain | light | 0.1 | exploratory |
 | `gap24_geometric_universality.py` | f(z)=1/(2π) + bounded Lorenz integrator | multi-domain | light | 1 | exploratory |
 | `gap25_iron_unified.py` | Iron (Fe) cross-domain BRT validation (8 domains) | multi-domain | light | 1 | derived |
-| `gap26_iron_geometry.py` | Iron geometric fingerprint in symbolic pattern space | multi-domain | light | 0.1 | exploratory |
+| `gap26_iron_geometry.py` | Iron geometric fingerprint in symbolic pattern space (13 domains) | multi-domain | light | 0.1 | exploratory |
+| `gap27_iron_deep.py` | Iron deep structure: isotopes, phases, Mossbauer, ionization, electron config | multi-domain | light | 1 | derived+exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).

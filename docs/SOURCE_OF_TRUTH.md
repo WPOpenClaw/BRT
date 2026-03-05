@@ -377,10 +377,11 @@ In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'
 
 **gap25 results:** 10/10 tests PASS across all 8 domains.
 
-**gap26 iron geometry results (symbolic pattern space):**
-- 33 iron constants, 51 symbolic targets, 416 ratio matches (373 cross-domain)
-- Domain connectivity graph: **FULLY CONNECTED** (all 8 domains reachable through ratio chains)
-- Top glyph targets: **7/8 = α\_k** (18 hits), EPRL V\_j exponent 2.24 (15 hits), integer 10 (12 hits)
+**gap26 iron geometry results (symbolic pattern space, extended with gap27 constants):**
+- 57 iron constants, 51 symbolic targets, 1069 ratio matches (1009 cross-domain)
+- Domain connectivity graph: **FULLY CONNECTED** (all 13 domains reachable through ratio chains)
+- Original 8 domains + 5 new: Isotopes, Phases, Mossbauer, Ionization, Electron Config
+- Top glyph targets: **7/8 = α\_k**, integer 56, EPRL V\_j exponent 2.24
 - T\_Curie/Θ\_Debye = 1043/470 = 2.219 ≈ EPRL V\_j exponent 2.24 (0.9% match)
 - Fe magnetic moment 2.22 μ\_B ≈ EPRL V\_j exponent 2.24 (0.9% match)
 - Fe Kα × 1/(2π) = 1.019 keV (gap24 geometric factor yields ≈ 1)
@@ -388,7 +389,16 @@ In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'
 - Total BE(Fe-56)/π² = 49.88 (0.25% from integer 50)
 - 8/10 BRT structural checks < 5% error
 
-**Status:** gap25 = derived (quantitative validation); gap26 = EXPLORATORY (geometric census). The cross-domain ratio coincidences are reported, not claimed as physics.
+**gap27 iron deep structure results (5 new layers):**
+- **Isotopes:** 4 stable (Fe-54/56/57/58), Fe-56 at 91.75% (Shannon entropy 0.50 bits of 2.00 max, 75% compression). Fe-54 has N=28 (magic number). Fe-57 is the only stable isotope with nuclear spin (I=1/2) — enables Mossbauer.
+- **Phases:** 5 transitions: Curie (1043K) → α→γ (1185K) → γ→δ (1667K) → melt (1811K) → boil (3134K). Re-entrant BCC: iron prefers BCC, FCC is a 482K window. T\_melt/T\_Curie = 1.736 ≈ √3 (0.25% match).
+- **Mossbauer:** Fe-57 at 14.4 keV. E\_Moss/E\_Kα = 9/4 **EXACT**. Resolution ΔE/E = 3.2×10⁻¹³ (highest in all spectroscopy). Recoil-free fraction f ∈ [0,1] — bounded (BRT structure). B\_hf = 33 T (660,000× Earth's field, yet finite).
+- **Ionization:** 26 stages forming shell-by-shell staircase. IE3/IE2 = 1.89 (4s→3d shell crossing). IE9/IE8 = 1.55 (3d→3p). Each shell is a bounded plateau — ΔS = tanh(σ) at atomic scale.
+- **Electron:** Ground state ⁵D₄ (S=2, L=2, J=4). g\_J = 3/2 **EXACT** (angular momentum coupling). Spin crossover (high→low spin) is a binary bounded transition at 10Dq = P.
+- **Key finding:** IE1(Fe)/BE\_A(Fe-56) = 7.9024/8.7903 = 0.899 ≈ 7/8 = α\_k (2.7% match). Atomic ionization and nuclear binding scales bridged through the same EPRL coherent-state width correction that dominates gap26 glyph.
+- **14/14 tests PASS.**
+
+**Status:** gap25 = derived (quantitative validation); gap26 = EXPLORATORY (geometric census); gap27 = derived (nuclear/atomic data) + exploratory (ratio analysis). The cross-domain ratio coincidences are reported, not claimed as physics.
 
 ---
 
