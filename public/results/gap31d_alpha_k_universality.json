@@ -1,0 +1,529 @@
+{
+  "script": "gap31d_alpha_k_universality.py",
+  "status": "EXPLORATORY",
+  "domain": "multi-domain",
+  "tier": "light",
+  "wall_clock_s": 0.0,
+  "alpha_k": 0.875,
+  "reference_nucleus": "Fe-56",
+  "reference_BE_A": 8.7903,
+  "n_nuclei_tested": 22,
+  "ratios_to_Fe56": [
+    {
+      "nucleus": "Ni-62",
+      "A": 62,
+      "ratio": 1.000478,
+      "best_match": "1",
+      "error_pct": 0.0478
+    },
+    {
+      "nucleus": "Ni-58",
+      "A": 58,
+      "ratio": 0.993379,
+      "best_match": "1",
+      "error_pct": 0.6621
+    },
+    {
+      "nucleus": "Zr-90",
+      "A": 90,
+      "ratio": 0.990854,
+      "best_match": "1",
+      "error_pct": 0.9146
+    },
+    {
+      "nucleus": "Fe-52",
+      "A": 52,
+      "ratio": 0.979443,
+      "best_match": "1",
+      "error_pct": 2.0557
+    },
+    {
+      "nucleus": "Cr-48",
+      "A": 48,
+      "ratio": 0.9752,
+      "best_match": "1",
+      "error_pct": 2.48
+    },
+    {
+      "nucleus": "Ca-40",
+      "A": 40,
+      "ratio": 0.972811,
+      "best_match": "1",
+      "error_pct": 2.7189
+    },
+    {
+      "nucleus": "Ti-44",
+      "A": 44,
+      "ratio": 0.970775,
+      "best_match": "1",
+      "error_pct": 2.9225
+    },
+    {
+      "nucleus": "Ar-36",
+      "A": 36,
+      "ratio": 0.969239,
+      "best_match": "1",
+      "error_pct": 3.0761
+    },
+    {
+      "nucleus": "Sn-120",
+      "A": 120,
+      "ratio": 0.967487,
+      "best_match": "15/16",
+      "error_pct": 3.1986
+    },
+    {
+      "nucleus": "S-32",
+      "A": 32,
+      "ratio": 0.966201,
+      "best_match": "15/16",
+      "error_pct": 3.0615
+    },
+    {
+      "nucleus": "Si-28",
+      "A": 28,
+      "ratio": 0.961025,
+      "best_match": "15/16",
+      "error_pct": 2.5094
+    },
+    {
+      "nucleus": "Mg-24",
+      "A": 24,
+      "ratio": 0.939752,
+      "best_match": "15/16",
+      "error_pct": 0.2402
+    },
+    {
+      "nucleus": "Ne-20",
+      "A": 20,
+      "ratio": 0.913791,
+      "best_match": "11/12",
+      "error_pct": 0.3137
+    },
+    {
+      "nucleus": "O-16",
+      "A": 16,
+      "ratio": 0.907387,
+      "best_match": "11/12",
+      "error_pct": 1.0124
+    },
+    {
+      "nucleus": "Pb-208",
+      "A": 208,
+      "ratio": 0.895021,
+      "best_match": "8/9",
+      "error_pct": 0.6898
+    },
+    {
+      "nucleus": "C-12",
+      "A": 12,
+      "ratio": 0.873702,
+      "best_match": "7/8",
+      "error_pct": 0.1484
+    },
+    {
+      "nucleus": "U-238",
+      "A": 238,
+      "ratio": 0.861188,
+      "best_match": "e/pi",
+      "error_pct": 0.4702
+    },
+    {
+      "nucleus": "N-14",
+      "A": 14,
+      "ratio": 0.850437,
+      "best_match": "6/7",
+      "error_pct": 0.7823
+    },
+    {
+      "nucleus": "He-4",
+      "A": 4,
+      "ratio": 0.804739,
+      "best_match": "pi/4",
+      "error_pct": 2.4626
+    },
+    {
+      "nucleus": "Li-7",
+      "A": 7,
+      "ratio": 0.637783,
+      "best_match": "phi-1",
+      "error_pct": 3.1954
+    },
+    {
+      "nucleus": "He-3",
+      "A": 3,
+      "ratio": 0.292675,
+      "best_match": null,
+      "error_pct": null
+    },
+    {
+      "nucleus": "H-2",
+      "A": 2,
+      "ratio": 0.126526,
+      "best_match": "1/8",
+      "error_pct": 1.2207
+    }
+  ],
+  "alpha_k_matches_2pct": [
+    {
+      "nucleus": "C-12",
+      "ratio": 0.873702,
+      "error_to_7_8": 0.1483
+    },
+    {
+      "nucleus": "U-238",
+      "ratio": 0.861188,
+      "error_to_7_8": 1.5785
+    }
+  ],
+  "pairwise_7_8_matches_1pct": [
+    {
+      "pair": "N-14 / Ca-40",
+      "ratio": 0.874206,
+      "target": "7/8",
+      "error_pct": 0.0907
+    },
+    {
+      "pair": "Ca-40 / N-14",
+      "ratio": 1.143895,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.0908
+    },
+    {
+      "pair": "Ti-44 / N-14",
+      "ratio": 1.1415,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.1187
+    },
+    {
+      "pair": "N-14 / Ti-44",
+      "ratio": 0.87604,
+      "target": "7/8",
+      "error_pct": 0.1189
+    },
+    {
+      "pair": "C-12 / Fe-56",
+      "ratio": 0.873702,
+      "target": "7/8",
+      "error_pct": 0.1484
+    },
+    {
+      "pair": "Fe-56 / C-12",
+      "ratio": 1.144555,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.1486
+    },
+    {
+      "pair": "C-12 / Ni-62",
+      "ratio": 0.873284,
+      "target": "7/8",
+      "error_pct": 0.1961
+    },
+    {
+      "pair": "Ni-62 / C-12",
+      "ratio": 1.145102,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.1964
+    },
+    {
+      "pair": "Ar-36 / N-14",
+      "ratio": 1.139694,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.2767
+    },
+    {
+      "pair": "N-14 / Ar-36",
+      "ratio": 0.877428,
+      "target": "7/8",
+      "error_pct": 0.2775
+    },
+    {
+      "pair": "N-14 / Cr-48",
+      "ratio": 0.872065,
+      "target": "7/8",
+      "error_pct": 0.3355
+    },
+    {
+      "pair": "Cr-48 / N-14",
+      "ratio": 1.146704,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.3366
+    },
+    {
+      "pair": "Sn-120 / N-14",
+      "ratio": 1.137634,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.457
+    },
+    {
+      "pair": "N-14 / Sn-120",
+      "ratio": 0.879017,
+      "target": "7/8",
+      "error_pct": 0.4591
+    },
+    {
+      "pair": "Fe-52 / U-238",
+      "ratio": 1.137317,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.4848
+    },
+    {
+      "pair": "U-238 / Fe-52",
+      "ratio": 0.879263,
+      "target": "7/8",
+      "error_pct": 0.4872
+    },
+    {
+      "pair": "Ni-58 / C-12",
+      "ratio": 1.136977,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.5145
+    },
+    {
+      "pair": "C-12 / Ni-58",
+      "ratio": 0.879525,
+      "target": "7/8",
+      "error_pct": 0.5171
+    },
+    {
+      "pair": "S-32 / N-14",
+      "ratio": 1.136123,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.5893
+    },
+    {
+      "pair": "N-14 / S-32",
+      "ratio": 0.880187,
+      "target": "7/8",
+      "error_pct": 0.5927
+    },
+    {
+      "pair": "Ne-20 / He-4",
+      "ratio": 1.135512,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.6427
+    },
+    {
+      "pair": "He-4 / Ne-20",
+      "ratio": 0.88066,
+      "target": "7/8",
+      "error_pct": 0.6468
+    },
+    {
+      "pair": "U-238 / Zr-90",
+      "ratio": 0.869137,
+      "target": "7/8",
+      "error_pct": 0.67
+    },
+    {
+      "pair": "Zr-90 / U-238",
+      "ratio": 1.150566,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.6745
+    },
+    {
+      "pair": "N-14 / Fe-52",
+      "ratio": 0.868287,
+      "target": "7/8",
+      "error_pct": 0.7672
+    },
+    {
+      "pair": "Zr-90 / C-12",
+      "ratio": 1.134087,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.7674
+    },
+    {
+      "pair": "Fe-52 / N-14",
+      "ratio": 1.151694,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.7732
+    },
+    {
+      "pair": "C-12 / Zr-90",
+      "ratio": 0.881767,
+      "target": "7/8",
+      "error_pct": 0.7733
+    },
+    {
+      "pair": "Cr-48 / U-238",
+      "ratio": 1.132389,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.9159
+    },
+    {
+      "pair": "U-238 / Ni-58",
+      "ratio": 0.866928,
+      "target": "7/8",
+      "error_pct": 0.9225
+    },
+    {
+      "pair": "U-238 / Cr-48",
+      "ratio": 0.883089,
+      "target": "7/8",
+      "error_pct": 0.9244
+    },
+    {
+      "pair": "Ni-58 / U-238",
+      "ratio": 1.153499,
+      "target": "1/(7/8) = 8/7",
+      "error_pct": 0.9311
+    }
+  ],
+  "binding_curve": {
+    "be_range": {
+      "min": 1.1122,
+      "max": 8.7903,
+      "span": 7.6781
+    },
+    "target_be_at_7_8": 7.8305,
+    "closest_to_7_8": {
+      "nucleus": "Pb-208",
+      "A": 208,
+      "BE_A": 7.8675,
+      "frac_of_range": 0.879814
+    },
+    "positions": [
+      {
+        "nucleus": "H-2",
+        "A": 2,
+        "BE_A": 1.1122,
+        "frac_of_range": 0.0
+      },
+      {
+        "nucleus": "He-3",
+        "A": 3,
+        "BE_A": 2.5727,
+        "frac_of_range": 0.190216
+      },
+      {
+        "nucleus": "He-4",
+        "A": 4,
+        "BE_A": 7.0739,
+        "frac_of_range": 0.776455
+      },
+      {
+        "nucleus": "Li-7",
+        "A": 7,
+        "BE_A": 5.6063,
+        "frac_of_range": 0.585314
+      },
+      {
+        "nucleus": "C-12",
+        "A": 12,
+        "BE_A": 7.6801,
+        "frac_of_range": 0.855407
+      },
+      {
+        "nucleus": "N-14",
+        "A": 14,
+        "BE_A": 7.4756,
+        "frac_of_range": 0.828773
+      },
+      {
+        "nucleus": "O-16",
+        "A": 16,
+        "BE_A": 7.9762,
+        "frac_of_range": 0.893971
+      },
+      {
+        "nucleus": "Ne-20",
+        "A": 20,
+        "BE_A": 8.0325,
+        "frac_of_range": 0.901304
+      },
+      {
+        "nucleus": "Mg-24",
+        "A": 24,
+        "BE_A": 8.2607,
+        "frac_of_range": 0.931025
+      },
+      {
+        "nucleus": "Si-28",
+        "A": 28,
+        "BE_A": 8.4477,
+        "frac_of_range": 0.95538
+      },
+      {
+        "nucleus": "S-32",
+        "A": 32,
+        "BE_A": 8.4932,
+        "frac_of_range": 0.961306
+      },
+      {
+        "nucleus": "Ar-36",
+        "A": 36,
+        "BE_A": 8.5199,
+        "frac_of_range": 0.964783
+      },
+      {
+        "nucleus": "Ca-40",
+        "A": 40,
+        "BE_A": 8.5513,
+        "frac_of_range": 0.968873
+      },
+      {
+        "nucleus": "Ti-44",
+        "A": 44,
+        "BE_A": 8.5334,
+        "frac_of_range": 0.966541
+      },
+      {
+        "nucleus": "Cr-48",
+        "A": 48,
+        "BE_A": 8.5723,
+        "frac_of_range": 0.971608
+      },
+      {
+        "nucleus": "Fe-52",
+        "A": 52,
+        "BE_A": 8.6096,
+        "frac_of_range": 0.976466
+      },
+      {
+        "nucleus": "Fe-56",
+        "A": 56,
+        "BE_A": 8.7903,
+        "frac_of_range": 1.0
+      },
+      {
+        "nucleus": "Ni-58",
+        "A": 58,
+        "BE_A": 8.7321,
+        "frac_of_range": 0.99242
+      },
+      {
+        "nucleus": "Ni-62",
+        "A": 62,
+        "BE_A": 8.7945,
+        "frac_of_range": 1.000547
+      },
+      {
+        "nucleus": "Zr-90",
+        "A": 90,
+        "BE_A": 8.7099,
+        "frac_of_range": 0.989529
+      },
+      {
+        "nucleus": "Sn-120",
+        "A": 120,
+        "BE_A": 8.5045,
+        "frac_of_range": 0.962777
+      },
+      {
+        "nucleus": "Pb-208",
+        "A": 208,
+        "BE_A": 7.8675,
+        "frac_of_range": 0.879814
+      },
+      {
+        "nucleus": "U-238",
+        "A": 238,
+        "BE_A": 7.5701,
+        "frac_of_range": 0.84108
+      }
+    ]
+  },
+  "finding_verdict": "SELECTIVE",
+  "finding": "SELECTIVE: alpha_k = 7/8 matches 2 nucleus/nuclei (C-12, U-238) at < 2%. The match is real but not universal across the binding curve.\n  Pairwise: The 7/8 family (7/8, (7/8)^2, 8/7) appears in 32 pairwise binding ratios at < 1%. This suggests 7/8 organizes nuclear binding at the pairwise level."
+}

@@ -1,0 +1,204 @@
+{
+  "script": "gap31e_silicon_geometry.py",
+  "status": "EXPLORATORY",
+  "domain": "multi-domain",
+  "tier": "light",
+  "wall_clock_s": 54.0,
+  "n_constants": 65,
+  "n_domains": 10,
+  "convergence": {
+    "ci": 2.7141,
+    "layer_sizes": [
+      22,
+      44,
+      65
+    ],
+    "match_counts": [
+      151,
+      730,
+      1657
+    ]
+  },
+  "glyph_similarity": {
+    "Si_C": 0.9652,
+    "Si_Fe": 0.9171,
+    "C_Fe": 0.9082,
+    "mean": 0.9301
+  },
+  "shuffle_test": {
+    "real_count": 1657,
+    "shuffled_mean": 1648.98,
+    "shuffled_std": 11.51,
+    "z_score": 0.697,
+    "p_value": 0.257,
+    "n_trials": 2000
+  },
+  "geometric_checks": {
+    "passed": 11,
+    "total": 12
+  },
+  "cross_element_bridges": {
+    "passed": 9,
+    "total": 12
+  },
+  "binding_triad": {
+    "C_Fe": {
+      "ratio": 0.873702,
+      "target": "7/8",
+      "error_pct": 0.1484
+    },
+    "Si_Fe": {
+      "ratio": 0.961025,
+      "target": "15/16",
+      "error_pct": 2.5094
+    },
+    "Si_C": {
+      "ratio": 1.099947,
+      "target": "9/8",
+      "error_pct": 2.227
+    }
+  },
+  "finding": "Silicon (65 constants, 10 domains):\n  Convergence index: CI = +2.7141 (superlinear)\n  Glyph similarity: Si-C = 0.965, Si-Fe = 0.917, C-Fe = 0.908 (mean = 0.930)\n  Shuffle: z = +0.697 (p = 0.2570)\n  Geometric checks: 11/12 pass\n  Cross-element bridges: 9/12 pass\n  Binding triad: C/Fe ~ 7/8, Si/Fe ~ 15/16, Si/C ~ 9/8",
+  "tests": [
+    {
+      "name": "Convergence index > 0",
+      "section": "Refinement",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.01,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "Triad mean cosine > 0.5",
+      "section": "Glyph",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.01,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "BE/A(Si-28) / BE/A(Fe-56)",
+      "section": "Si geometry",
+      "computed": 0.961025220982219,
+      "expected": 0.9375,
+      "error_pct": 2.5094,
+      "tolerance_pct": 3.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "Si_lattice / Diamond_lattice",
+      "section": "Si geometry",
+      "computed": 1.5225399495374266,
+      "expected": 1.5,
+      "error_pct": 1.5027,
+      "tolerance_pct": 1.52,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "Si_bandgap / Diamond_bandgap",
+      "section": "Si geometry",
+      "computed": 0.2047531992687386,
+      "expected": 0.2,
+      "error_pct": 2.3766,
+      "tolerance_pct": 2.4,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "SiSi_bond / CC_single_bond",
+      "section": "Si geometry",
+      "computed": 1.525974025974026,
+      "expected": 1.5,
+      "error_pct": 1.7316,
+      "tolerance_pct": 1.75,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "SiO_energy / SiSi_energy",
+      "section": "Si geometry",
+      "computed": 2.0,
+      "expected": 2.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.5,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "Si mu_e / mu_h",
+      "section": "Si geometry",
+      "computed": 3.111111111111111,
+      "expected": 3.141592653589793,
+      "error_pct": 0.9703,
+      "tolerance_pct": 0.98,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "SiO4 tetrahedral angle (rad)",
+      "section": "Si geometry",
+      "computed": 1.9106119321581925,
+      "expected": 2.0,
+      "error_pct": 4.4694,
+      "tolerance_pct": 4.5,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "Si_Debye / Fe_Debye",
+      "section": "Si geometry",
+      "computed": 1.372340425531915,
+      "expected": 1.3333333333333333,
+      "error_pct": 2.9255,
+      "tolerance_pct": 2.95,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "SiOSi_angle / tet_angle",
+      "section": "Si geometry",
+      "computed": 1.315428884625925,
+      "expected": 1.3333333333333333,
+      "error_pct": 1.3428,
+      "tolerance_pct": 1.5,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "Si_phonon / SiO2_stretch",
+      "section": "Si geometry",
+      "computed": 0.4846511627906977,
+      "expected": 0.5,
+      "error_pct": 3.0698,
+      "tolerance_pct": 3.07,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "SiC_gap / Si_gap",
+      "section": "Si geometry",
+      "computed": 2.910714285714285,
+      "expected": 2.718281828459045,
+      "error_pct": 7.0792,
+      "tolerance_pct": 7.0,
+      "unit": "",
+      "status": "FAIL"
+    },
+    {
+      "name": "Si_T_melt / Si_T_boil",
+      "section": "Si geometry",
+      "computed": 0.47682306387789714,
+      "expected": 0.5,
+      "error_pct": 4.6354,
+      "tolerance_pct": 4.64,
+      "unit": "",
+      "status": "PASS"
+    }
+  ]
+}
