@@ -576,7 +576,9 @@ The identity tanh²(σ) + sech²(σ) = 1 was rendered as a three-layer 3D object
 
 **Export formats:** PLY point cloud (736 KB), NumPy archive (267 KB), keyframe CSV (Blender camera), WebM video (browser capture), animation JSON (editable screenplay).
 
-**What stabilizes the scene:** The manifold is over-determined. Every number comes from a published primary source (AME 2020, NIST, ENSDF, Kittel, Barrett et al., Ashtekar et al.). No free parameters. The convergence index from gap28 (+0.596) shows superlinear growth under added data — the manifold tightens, not loosens.
+**What stabilizes the scene:** The manifold is overdetermined — constrained from 13 domains, 1,009 cross-domain connections (gap26), 7 independent primary sources (AME 2020, NIST, ENSDF, Kittel, Barrett et al., Bianchi et al., Ashtekar et al.). No free parameters. The convergence index from gap28 (+0.596) shows superlinear growth under added data — the manifold tightens, not loosens.
+
+**The 10⁶¹ span is the reduction, not the mystery.** The overdetermined geometry produces the same answer from independent directions. The "hierarchy" is what the single function tanh(σ) looks like when read from the linear end. From the geometry's own frame, there is no hierarchy — there is one identity relaxing from saturation to linearity across 61 orders of magnitude. The span is the consequence, not the cause.
 
 **Files:** `src/components/tabs/GenesisGeometryTab.tsx` (interactive tab), `video/genesis_animation.json` (screenplay), `video/export_sigma_field.py` (exporter), `video/CinematicController.tsx` (camera driver + recorder), `video/genesis_pointcloud.ply`, `video/genesis_field.npz`, `video/genesis_keyframes.csv`.
 

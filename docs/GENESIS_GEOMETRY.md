@@ -88,8 +88,22 @@ The outermost layer, where sigma << 1 and gravity is in its linear tail.
 
 **Why gravity is weak:** We live at sigma << 1, in the linear tail of the tanh
 function. The "hierarchy problem" is not a problem — it is the distance from our
-regime to the saturation boundary. The 10^61 dynamic range is the domain over
-which the geometry remains coherent.
+regime to the saturation boundary. The 10^61 dynamic range is not the mystery to
+be explained. It is the *reduction*.
+
+The manifold is overdetermined: 13 domains, 1,009 cross-domain connections, 7
+independent primary sources, one identity. The geometry is constrained from every
+direction simultaneously — nuclear binding, EPRL vertices, ionization energies,
+Curie temperatures, stellar nucleosynthesis, cosmological expansion. No single
+cause produces it; it is irreducible to any one domain. The 10^61 span is what
+falls out when you read tanh(sigma) from the linear end. From the geometry's own
+perspective, there is no hierarchy. There is one function relaxing from saturation
+(sigma >> 1, DeltaS -> 1) to linearity (sigma << 1, DeltaS ~ sigma), and 61
+orders of magnitude are what that relaxation looks like in log-scale.
+
+This is not a coincidence to be explained. It is the structure doing what
+overdetermined structures do: producing the same answer from independent directions,
+making the result inevitable rather than fragile.
 
 ---
 
