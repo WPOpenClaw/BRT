@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "total_wall_clock_s": 0.5,
+  "total_wall_clock_s": 0.4,
   "library": {
     "n_constants": 639,
     "n_domains": 31,
@@ -49,14 +49,14 @@
       "n_targets": 50,
       "tolerance": 0.002,
       "null_expected": 36300,
-      "observed_raw": 30834,
-      "excess": -5466,
+      "observed_raw": 30847,
+      "excess": -5453,
       "fdr_q": 0.01,
-      "fdr_discoveries": 1997
+      "fdr_discoveries": 1989
     },
     "tier2": {
       "n_curated_pairs": 3081,
-      "cross_domain_triples": 62
+      "cross_domain_triples": 63
     }
   },
   "tier1_fdr_survivors": [
@@ -1810,28 +1810,9 @@
     },
     {
       "name_a": "M_star_eV",
-      "name_b": "specific_metabolic_ratio",
+      "name_b": "dHf_C6H6_kJmol",
       "domain_a": "LQG",
-      "domain_b": "ecology",
-      "ratio": 2e-34,
-      "target_name": "1/5",
-      "target_value": 2.0000000000000003e-34,
-      "pow10": -33,
-      "rel_error": 2.1382117680737562e-16,
-      "log_dist": 0.0,
-      "cross_domain": true,
-      "involves_brt": true,
-      "p_raw": 1e-20,
-      "p_bonf": 1.81503e-15,
-      "surprise": 14.741116192266006,
-      "classification": "BRT-LINK",
-      "explanation": "Cross-domain match involving BRT/LQG parameter"
-    },
-    {
-      "name_a": "M_star_eV",
-      "name_b": "H2O_vap_enthalpy_kJmol",
-      "domain_a": "LQG",
-      "domain_b": "physical_chemistry",
+      "domain_b": "organic_chemistry",
       "ratio": 1e-34,
       "target_name": "10",
       "target_value": 1e-34,
@@ -1951,6 +1932,25 @@
       "target_value": 0.000577,
       "pow10": -4,
       "rel_error": 1.8790332278778237e-16,
+      "log_dist": 0.0,
+      "cross_domain": true,
+      "involves_brt": true,
+      "p_raw": 1e-20,
+      "p_bonf": 1.81503e-15,
+      "surprise": 14.741116192266006,
+      "classification": "BRT-LINK",
+      "explanation": "Cross-domain match involving BRT/LQG parameter"
+    },
+    {
+      "name_a": "rho_c_planck_units",
+      "name_b": "NS_typical_radius_km",
+      "domain_a": "LQG",
+      "domain_b": "astrophysics",
+      "ratio": 0.040999999999999995,
+      "target_name": "rho_c/rho_Pl",
+      "target_value": 0.041,
+      "pow10": -1,
+      "rel_error": 1.692413147294446e-16,
       "log_dist": 0.0,
       "cross_domain": true,
       "involves_brt": true,
@@ -3289,14 +3289,14 @@
   ],
   "classifications": {
     "CROSS-DOMAIN": 27626,
-    "TRIVIAL": 1272,
-    "BRT-LINK": 1935,
+    "TRIVIAL": 1270,
+    "BRT-LINK": 1950,
     "KNOWN": 1
   },
   "fdr_classifications": {
     "CROSS-DOMAIN": 1621,
-    "TRIVIAL": 136,
-    "BRT-LINK": 240
+    "TRIVIAL": 135,
+    "BRT-LINK": 233
   },
   "claims": {
     "C_gap20_1": {
@@ -3312,7 +3312,7 @@
     "C_gap20_3": {
       "status": "PASS",
       "type": "EXPLORATORY",
-      "desc": "Cross-domain FDR discoveries (1861)"
+      "desc": "Cross-domain FDR discoveries (1854)"
     }
   },
   "overall": "PASS"
