@@ -107,7 +107,7 @@ All numerical values are **verifiable** and **sourced**.
 
 ## Python Analysis Scripts
 
-BRT includes 15 self-contained gap analysis scripts that reproduce every numerical result. Run individually or via the pipeline:
+BRT includes 30+ self-contained analysis scripts that reproduce every numerical result. Run individually or via the pipeline:
 
 ```bash
 python scripts/run_pipeline.py --tier light      # ~5 min total
@@ -134,7 +134,23 @@ make verify-claims                                # Quick claim verification
 | `gap15_gft_kernel.py` | EPRL-derived GFT kinetic kernel K_j | Quantum Gravity | Moderate |
 | `gap16_full_vertex.py` | Full Dl EPRL vertex analysis | Quantum Gravity | Moderate |
 | `verify_all_claims.py` | Anti-hallucination claim verification | Multi-domain | Moderate |
+| `gap17_normalization_audit.py` | sl2cfoam normalization to M* | Quantum Gravity | Moderate |
 | `gap18_bounded_training.py` | Bounded drift training dynamics | ML Optimisation | Light |
+| `gap19_subset_validation.py` | MCMC subset validation (jackknife) | Cosmology | Heavy |
+| `gap20_symbolic_patterns.py` | Cross-domain symbolic pattern matching | Multi-domain | Light |
+| `derive_mstar.py` | First-principles M* = C·hbar·H0 derivation | Quantum Gravity | Light |
+| `gap21_dl_corrections.py` | Higher-Dl vertex + glyph compression | Quantum Gravity | Moderate |
+| `gap22_alpha_k_derivation.py` | Alpha_k derivation via 3D-4D bridge | Quantum Gravity | Light |
+| `gap23_hierarchy_bridge.py` | Planck-to-IR hierarchy bridge test | Multi-domain | Light |
+| `gap24_geometric_universality.py` | f(z)=1/(2pi) + bounded Lorenz integrator | Multi-domain | Light |
+| `gap25_iron_unified.py` | Iron cross-domain BRT validation (8 domains) | Multi-domain | Light |
+| `gap26_iron_geometry.py` | Iron geometric fingerprint (13 domains) | Multi-domain | Light |
+| `gap27_iron_deep.py` | Iron deep structure: isotopes, phases, Mossbauer | Multi-domain | Light |
+| `gap28_ratio_clusters.py` | Iron ratio cluster analysis | Multi-domain | Light |
+| `gap29_bounded_friedmann.py` | Bounded-response Friedmann equation | Cosmology | Light |
+| `gap30_carbon_universality.py` | Carbon universality test | Multi-domain | Light |
+| `constraint_analysis.py` | Joint constraint analysis | Cosmology | Light |
+| `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | Quantum Gravity | Light |
 
 **Tiers:** Light (<2 min), Moderate (5-15 min), Heavy (25-45 min).
 
@@ -581,6 +597,7 @@ The installer will:
 | `--fast` | Only build components that are missing (default) |
 | `--full` | Wipe builds and rebuild everything from scratch |
 | `--auto` | Non-interactive mode — skip all confirmation prompts (for CI) |
+| `--uninstall` | Remove all installed components (Julia, sl2cfoam, venv, CUDA artifacts) |
 
 After installation, open a new terminal (or `source ~/BRT/env.sh`) and verify:
 
