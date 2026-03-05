@@ -2,7 +2,7 @@
 # src/ -- React Frontend
 
 React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4.
-24 interactive tabs in 6 groups, lazy-loaded.
+21 interactive tabs in 6 groups, lazy-loaded.
 
 ## Tab Groups
 
@@ -11,7 +11,7 @@ React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4.
 - **Gravity:** Galaxies (`galaxies`), Clusters (`clusters`), Compact Objects (`compact`)
 - **Quantum & Emergence:** Quantum & NIST (`quantum`), Biology (`biology`), QGP (`qgp`), Baryogenesis (`baryogenesis`), Replicator Chain (`replicator`)
 - **Simulations:** Collapse (`collapse`), 3D Black Hole (`blackhole`), Bio Sandbox (`biosandbox`), Quantum Sim (`quantumsim`), Cambrian Sim (`cambrian`)
-- **Analysis:** Truth Library (`truthlibrary`), Cross-Domain (`crossdomain`), Iron/Fe (`iron`), Constraints (`constraints`), Derivations & Math (`derivations`), Stats & Exports (`stats`), Paper (`paper`), References (`references`)
+- **Analysis:** Truth Library (`truthlibrary`), Cross-Domain (`crossdomain`), Iron (Fe) (`iron`), Constraints (`constraints`), Derivations & Math (`derivations`), Stats & Exports (`stats`), Paper (`paper`), References (`references`)
 
 ## Key Directories
 
