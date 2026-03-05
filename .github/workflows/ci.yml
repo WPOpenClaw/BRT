@@ -44,7 +44,10 @@ jobs:
           cache: pip
 
       - name: Install Python dependencies
-        run: pip install numpy scipy
+        run: pip install numpy scipy sympy mpmath ruff
+
+      - name: Lint Python
+        run: ruff check --output-format=github .
 
       - name: Run export pipeline
         run: python scripts/export_results.py
@@ -55,3 +58,37 @@ jobs:
             test -f "src/data/python-results/${f}.json" || { echo "MISSING: ${f}.json"; exit 1; }
           done
           echo "All 6 JSON files present"
+
+      - name: Validate JSON content
+        run: |
+          python -c "
+          import json, sys
+          files = ['constraint-contours','mcmc-summary','tov-curves','sparc-fits','lattice-qcd','atomic-comparison']
+          for name in files:
+              path = f'src/data/python-results/{name}.json'
+              with open(path) as f:
+                  data = json.load(f)
+              if not data:
+                  print(f'EMPTY: {name}.json', file=sys.stderr)
+                  sys.exit(1)
+              print(f'  OK: {name}.json ({len(str(data))} chars)')
+          print('All 6 JSON files valid')
+          "
+
+  python-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install numpy scipy sympy mpmath
+
+      - name: Run M* propagator tests
+        run: python test_mstar_propagator.py
