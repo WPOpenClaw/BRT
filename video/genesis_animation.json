@@ -1,0 +1,324 @@
+{
+  "title": "BRT Genesis: Planck Seed to Earth",
+  "version": "1.0.0",
+  "description": "Camera path and narrative beats for a cinematic flythrough of the bounded-response manifold, from the Planck-scale EPRL vertex through nuclear Fe/C anchors to the Hubble-scale cosmos.",
+  "resolution": { "width": 3840, "height": 2160 },
+  "fps": 60,
+  "duration_seconds": 120,
+  "total_frames": 7200,
+  "background_color": "#050510",
+
+  "physics": {
+    "master_identity": "tanh^2(sigma) + sech^2(sigma) = 1",
+    "delta_s": "tanh(sigma)",
+    "response": "sech^2(sigma)",
+    "alpha_k": 0.875,
+    "sigma_max": 4.0,
+    "sigma_field_width": 25
+  },
+
+  "scale_anchors": {
+    "planck":  { "log10_m": -35, "label": "Planck length",      "sigma": "large", "regime": "saturated" },
+    "nuclear": { "log10_m": -15, "label": "Nuclear (fm)",        "sigma": "mid",   "regime": "Fe/C boundary" },
+    "atomic":  { "log10_m": -10, "label": "Atomic (angstrom)",   "sigma": "mid",   "regime": "transition" },
+    "earth":   { "log10_m":   7, "label": "Earth radius",        "sigma": "small", "regime": "linear" },
+    "solar":   { "log10_m":  11, "label": "Solar system",        "sigma": "small", "regime": "linear" },
+    "galaxy":  { "log10_m":  21, "label": "Milky Way",           "sigma": "small", "regime": "linear" },
+    "hubble":  { "log10_m":  26, "label": "Hubble radius",       "sigma": "tiny",  "regime": "GR recovered" }
+  },
+
+  "acts": [
+    {
+      "act": 1,
+      "name": "The Seed",
+      "time_range": [0, 25],
+      "description": "Camera inside the Planck core. sigma is large, DeltaS -> 1. The EPRL vertex pulses.",
+      "keyframes": [
+        {
+          "time": 0,
+          "camera": { "position": [-4, 0, 0.5], "lookAt": [-4, 0, 0], "fov": 70 },
+          "overlay": {
+            "title": "",
+            "subtitle": "",
+            "fade": "in",
+            "duration": 3
+          }
+        },
+        {
+          "time": 3,
+          "camera": { "position": [-4, 0, 0.5], "lookAt": [-4, 0, 0], "fov": 70 },
+          "overlay": {
+            "title": "tanh^2(sigma) + sech^2(sigma) = 1",
+            "subtitle": "The master identity",
+            "fade": "in",
+            "duration": 4
+          }
+        },
+        {
+          "time": 7,
+          "camera": { "position": [-4, 0.5, 2.0], "lookAt": [-4, 0, 0], "fov": 60 },
+          "overlay": {
+            "title": "10^-35 m : The Planck Scale",
+            "subtitle": "sigma is large. DeltaS -> 1. The system is saturated.",
+            "fade": "crossfade",
+            "duration": 5
+          }
+        },
+        {
+          "time": 12,
+          "camera": { "position": [-4, 1.0, 3.0], "lookAt": [-4, 0, 0], "fov": 55 },
+          "overlay": {
+            "title": "EPRL Coherent-State Width",
+            "subtitle": "alpha_k = 7/8 = 0.875 — the shape of the seed geometry",
+            "fade": "crossfade",
+            "duration": 5
+          }
+        },
+        {
+          "time": 17,
+          "camera": { "position": [-3, 0.5, 4.0], "lookAt": [-2, 0, 0], "fov": 55 },
+          "overlay": {
+            "title": "Not a field. Not a particle.",
+            "subtitle": "A bounded 3-geometry whose IR shadow will appear as gravity.",
+            "fade": "crossfade",
+            "duration": 5
+          }
+        },
+        {
+          "time": 22,
+          "camera": { "position": [-1, 0.5, 5.0], "lookAt": [0, 0, 0], "fov": 50 },
+          "overlay": {
+            "title": "",
+            "subtitle": "",
+            "fade": "out",
+            "duration": 3
+          }
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "name": "The Anchors",
+      "time_range": [25, 65],
+      "description": "Fly outward to the Fe/C shell. Watch the nuclear fixed points emerge.",
+      "keyframes": [
+        {
+          "time": 25,
+          "camera": { "position": [0, 2.0, 5.0], "lookAt": [0, 0, 0], "fov": 50 },
+          "overlay": {
+            "title": "10^-15 m : Nuclear Structure",
+            "subtitle": "The Planck geometry becomes visible in binding energy.",
+            "fade": "in",
+            "duration": 5
+          }
+        },
+        {
+          "time": 30,
+          "camera": { "position": [0, 3.0, 3.0], "lookAt": [0, 1.2, 0], "fov": 45 },
+          "overlay": {
+            "title": "Fe-56 : The Ceiling",
+            "subtitle": "BE/A = 8.7903 MeV — sigma -> infinity, DeltaS -> 1, fusion halts.",
+            "fade": "crossfade",
+            "duration": 6
+          }
+        },
+        {
+          "time": 36,
+          "camera": { "position": [0, 2.0, 3.0], "lookAt": [0, 0, 0], "fov": 45 },
+          "overlay": {
+            "title": "The Ratio",
+            "subtitle": "BE/A(C-12) / BE/A(Fe-56) = 0.8737 ≈ 7/8 = alpha_k",
+            "fade": "crossfade",
+            "duration": 6
+          },
+          "highlight": {
+            "element": "bridge_line",
+            "glow_intensity": 2.0,
+            "color": "#fbbf24"
+          }
+        },
+        {
+          "time": 42,
+          "camera": { "position": [0, -1.0, 3.0], "lookAt": [0, -1.2, 0], "fov": 45 },
+          "overlay": {
+            "title": "C-12 : The Gateway",
+            "subtitle": "BE/A = 7.6801 MeV — DeltaS ≈ 1, the Hoyle state passes through.",
+            "fade": "crossfade",
+            "duration": 6
+          }
+        },
+        {
+          "time": 48,
+          "camera": { "position": [1.5, 0, 5.0], "lookAt": [0, 0, 0], "fov": 50 },
+          "overlay": {
+            "title": "Two Critical Points on One Manifold",
+            "subtitle": "Fe-56 terminal. C-12 transitional. Same geometry, different boundary conditions.",
+            "fade": "crossfade",
+            "duration": 7
+          }
+        },
+        {
+          "time": 55,
+          "camera": { "position": [1.0, 0, 6.0], "lookAt": [0, 0, 0], "fov": 50 },
+          "overlay": {
+            "title": "The Genesis Moment",
+            "subtitle": "The geometry that exists at 10^-35 m becomes visible at 10^-15 m.",
+            "fade": "crossfade",
+            "duration": 7
+          }
+        },
+        {
+          "time": 62,
+          "camera": { "position": [2.0, 0.5, 6.0], "lookAt": [2.0, 0, 0], "fov": 50 },
+          "overlay": {
+            "title": "",
+            "subtitle": "",
+            "fade": "out",
+            "duration": 3
+          }
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "name": "The Shadow",
+      "time_range": [65, 95],
+      "description": "Continue outward to the cosmological boundary. Bounded Friedmann. Earth marker.",
+      "keyframes": [
+        {
+          "time": 65,
+          "camera": { "position": [4, 1.0, 5.0], "lookAt": [4, 0, 0], "fov": 50 },
+          "overlay": {
+            "title": "10^26 m : The Hubble Radius",
+            "subtitle": "sigma << 1. DeltaS ≈ sigma. The geometry is in its linear tail.",
+            "fade": "in",
+            "duration": 5
+          }
+        },
+        {
+          "time": 70,
+          "camera": { "position": [4, 0, 4.0], "lookAt": [4, 0, 0], "fov": 45 },
+          "overlay": {
+            "title": "Gravity Looks Weak",
+            "subtitle": "Because we live 60 orders of magnitude from the saturation boundary.",
+            "fade": "crossfade",
+            "duration": 5
+          }
+        },
+        {
+          "time": 75,
+          "camera": { "position": [4, -0.5, 4.5], "lookAt": [4, 0, 0], "fov": 45 },
+          "overlay": {
+            "title": "sech^2(sigma) ≈ 1",
+            "subtitle": "General relativity recovered. The hierarchy problem dissolves.",
+            "fade": "crossfade",
+            "duration": 5
+          }
+        },
+        {
+          "time": 80,
+          "camera": { "position": [2.5, 0, 5.0], "lookAt": [2.0, 0, 0], "fov": 50 },
+          "overlay": {
+            "title": "Earth",
+            "subtitle": "log10(r) ≈ 7 m. Not the protagonist — a point in a geometry whose characters are Fe, C, and the bound.",
+            "fade": "crossfade",
+            "duration": 6
+          },
+          "marker": {
+            "label": "Earth",
+            "position": [2.5, -0.3, 0],
+            "scale": 0.05,
+            "color": "#22c55e",
+            "log10_m": 7
+          }
+        },
+        {
+          "time": 86,
+          "camera": { "position": [0, 0, 8.0], "lookAt": [0, 0, 0], "fov": 55 },
+          "overlay": {
+            "title": "The Bounded Friedmann Equation",
+            "subtitle": "Early bounce echoes carbon (gateway). Late saturation echoes iron (ceiling).",
+            "fade": "crossfade",
+            "duration": 6
+          }
+        },
+        {
+          "time": 92,
+          "camera": { "position": [0, 2.0, 9.0], "lookAt": [0, -1.0, 0], "fov": 50 },
+          "overlay": {
+            "title": "",
+            "subtitle": "",
+            "fade": "out",
+            "duration": 3
+          }
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "name": "The Unity",
+      "time_range": [95, 120],
+      "description": "Pull back to see all three layers. Show the tanh/sech2 curves. Final title card.",
+      "keyframes": [
+        {
+          "time": 95,
+          "camera": { "position": [0, 3.0, 12.0], "lookAt": [0, -1.0, 0], "fov": 55 },
+          "overlay": {
+            "title": "One Identity. Three Scales. All of Physics.",
+            "subtitle": "",
+            "fade": "in",
+            "duration": 6
+          }
+        },
+        {
+          "time": 101,
+          "camera": { "position": [0, 2.0, 11.0], "lookAt": [0, -2.0, -1], "fov": 50 },
+          "overlay": {
+            "title": "tanh^2(sigma) + sech^2(sigma) = 1",
+            "subtitle": "From 10^-35 m to 10^26 m. Always.",
+            "fade": "crossfade",
+            "duration": 6
+          }
+        },
+        {
+          "time": 107,
+          "camera": { "position": [0, 1.0, 10.0], "lookAt": [0, 0, 0], "fov": 50 },
+          "overlay": {
+            "title": "DeltaS = tanh(sigma), |DeltaS| < 1",
+            "subtitle": "Bounded Resonance Theory",
+            "fade": "crossfade",
+            "duration": 6
+          }
+        },
+        {
+          "time": 113,
+          "camera": { "position": [0, 1.0, 10.0], "lookAt": [0, 0, 0], "fov": 50 },
+          "overlay": {
+            "title": "BRT",
+            "subtitle": "",
+            "fade": "crossfade",
+            "duration": 4
+          }
+        },
+        {
+          "time": 117,
+          "camera": { "position": [0, 1.0, 10.0], "lookAt": [0, 0, 0], "fov": 50 },
+          "overlay": {
+            "title": "",
+            "subtitle": "",
+            "fade": "out",
+            "duration": 3
+          }
+        }
+      ]
+    }
+  ],
+
+  "rendering_notes": {
+    "interpolation": "cubic_bezier for camera, linear for overlays",
+    "bloom": "enable on emissive materials (UV seed, Fe, C)",
+    "post_processing": ["bloom", "vignette", "chromatic_aberration_subtle"],
+    "audio_sync": "Narrative beats align with act transitions at t=0,25,65,95",
+    "export_formats": ["mp4_h265_4k", "webm_vp9_1080p", "png_sequence"]
+  }
+}

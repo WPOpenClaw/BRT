@@ -7,6 +7,7 @@ import { Badge } from '../ui/badge';
 import { Slider } from '../ui/slider';
 import { DerivationBadge } from '../ui/derivation-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
+import CinematicController, { startCanvasRecording, downloadBlob } from '../../../video/CinematicController';
 
 // ─── Physics ───────────────────────────────────────────────────────
 // tanh²(σ) + sech²(σ) = 1 is the master identity.
@@ -325,6 +326,59 @@ export default function GenesisGeometryTab() {
   const [sigmaMax, setSigmaMax] = useState(3.0);
   const [scaleSlider, setScaleSlider] = useState(0); // -35 to +26
 
+  // Cinematic playback state
+  const [cinePlaying, setCinePlaying] = useState(false);
+  const [cineTime, setCineTime] = useState(0);
+  const [cineAct, setCineAct] = useState('');
+  const [cineOverlay, setCineOverlay] = useState<{ title: string; subtitle: string } | null>(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const recorderRef = useRef<{ stop: () => Promise<Blob> } | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const handleTimeUpdate = useCallback((time: number, act: string, overlay: { title: string; subtitle: string } | null) => {
+    setCineTime(time);
+    setCineAct(act);
+    setCineOverlay(overlay);
+  }, []);
+
+  const handleCineComplete = useCallback(() => {
+    setCinePlaying(false);
+    if (recorderRef.current) {
+      recorderRef.current.stop().then((blob) => {
+        downloadBlob(blob, `brt_genesis_${Date.now()}.webm`);
+        setIsRecording(false);
+        recorderRef.current = null;
+      });
+    }
+  }, []);
+
+  const startPlayback = useCallback((record: boolean) => {
+    setCinePlaying(true);
+    setCineTime(0);
+    if (record) {
+      // Find the canvas element after a tick
+      requestAnimationFrame(() => {
+        const canvas = document.querySelector('.genesis-canvas canvas') as HTMLCanvasElement;
+        if (canvas) {
+          canvasRef.current = canvas;
+          recorderRef.current = startCanvasRecording(canvas, 60);
+          setIsRecording(true);
+        }
+      });
+    }
+  }, []);
+
+  const stopPlayback = useCallback(() => {
+    setCinePlaying(false);
+    if (recorderRef.current) {
+      recorderRef.current.stop().then((blob) => {
+        downloadBlob(blob, `brt_genesis_${Date.now()}.webm`);
+        setIsRecording(false);
+        recorderRef.current = null;
+      });
+    }
+  }, []);
+
   const logScale = SCALE_UV + ((scaleSlider + 35) / 61) * (SCALE_IR - SCALE_UV);
   const sigma = sigmaField(logScale, sigmaMax);
   const deltaS = Math.tanh(sigma);
@@ -393,6 +447,39 @@ export default function GenesisGeometryTab() {
               <p className="text-xs text-slate-300">Dynamic range: 10<sup>61</sup></p>
             </div>
 
+            <div className="bg-slate-800/50 rounded-lg p-3 border border-slate-700 space-y-2">
+              <p className="text-xs font-medium text-slate-400">Cinematic Playback</p>
+              <div className="flex gap-2">
+                {!cinePlaying ? (
+                  <>
+                    <button
+                      onClick={() => startPlayback(false)}
+                      className="flex-1 px-2 py-1.5 text-xs bg-purple-600 hover:bg-purple-500 text-white rounded transition-colors"
+                    >
+                      Play
+                    </button>
+                    <button
+                      onClick={() => startPlayback(true)}
+                      className="flex-1 px-2 py-1.5 text-xs bg-red-700 hover:bg-red-600 text-white rounded transition-colors"
+                    >
+                      Record
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    onClick={stopPlayback}
+                    className="flex-1 px-2 py-1.5 text-xs bg-slate-600 hover:bg-slate-500 text-white rounded transition-colors"
+                  >
+                    {isRecording ? 'Stop & Save' : 'Stop'}
+                  </button>
+                )}
+              </div>
+              <p className="text-xs text-slate-500">
+                Play: 2-min cinematic flythrough (Planck to Earth).
+                Record: captures WebM video to download.
+              </p>
+            </div>
+
             <div className="bg-slate-800/50 rounded-lg p-3 border border-slate-700">
               <p className="text-xs text-slate-400">
                 <strong>Legend:</strong><br />
@@ -411,7 +498,32 @@ export default function GenesisGeometryTab() {
         {/* 3D Scene */}
         <Card className="bg-slate-900 border-slate-700 lg:col-span-3">
           <CardContent className="p-2">
-            <div className="h-[600px] rounded-lg overflow-hidden bg-slate-950">
+            <div className="h-[600px] rounded-lg overflow-hidden bg-slate-950 genesis-canvas relative">
+              {/* Cinematic overlay */}
+              {cinePlaying && cineOverlay && (cineOverlay.title || cineOverlay.subtitle) && (
+                <div className="absolute inset-0 z-10 pointer-events-none flex flex-col items-center justify-end pb-16">
+                  {cineOverlay.title && (
+                    <p className="text-white text-2xl font-light tracking-wide text-center px-8 drop-shadow-lg">
+                      {cineOverlay.title}
+                    </p>
+                  )}
+                  {cineOverlay.subtitle && (
+                    <p className="text-slate-300 text-sm mt-2 text-center px-8 drop-shadow-md">
+                      {cineOverlay.subtitle}
+                    </p>
+                  )}
+                </div>
+              )}
+              {/* Cinematic HUD */}
+              {cinePlaying && (
+                <div className="absolute top-3 left-3 z-10 pointer-events-none">
+                  <div className="bg-black/60 rounded px-3 py-1.5 text-xs text-slate-300 space-y-0.5">
+                    <p>Act: <span className="text-white font-medium">{cineAct}</span></p>
+                    <p>Time: <span className="font-mono text-white">{cineTime.toFixed(1)}s</span> / 120s</p>
+                    {isRecording && <p className="text-red-400 font-medium">REC</p>}
+                  </div>
+                </div>
+              )}
               <Canvas camera={{ position: [0, 1, 9], fov: 50 }}>
                 <ambientLight intensity={0.25} />
                 <pointLight position={[5, 5, 5]} intensity={0.8} color="#818cf8" />
@@ -425,14 +537,23 @@ export default function GenesisGeometryTab() {
                 <ScaleBridge />
                 <TanhSurface sigmaMax={sigmaMax} />
 
-                <OrbitControls
-                  enablePan
-                  enableZoom
-                  enableRotate
-                  autoRotate={false}
-                  minDistance={3}
-                  maxDistance={20}
+                <CinematicController
+                  playing={cinePlaying}
+                  speed={1}
+                  onTimeUpdate={handleTimeUpdate}
+                  onComplete={handleCineComplete}
                 />
+
+                {!cinePlaying && (
+                  <OrbitControls
+                    enablePan
+                    enableZoom
+                    enableRotate
+                    autoRotate={false}
+                    minDistance={3}
+                    maxDistance={20}
+                  />
+                )}
 
                 {/* Background */}
                 <mesh>

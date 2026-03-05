@@ -1,0 +1,25 @@
+frame,time_s,cam_x,cam_y,cam_z,look_x,look_y,look_z,fov,title,subtitle
+0,0,-4,0,0.5,-4,0,0,70,,
+180,3,-4,0,0.5,-4,0,0,70,tanh^2(sigma) + sech^2(sigma) = 1,The master identity
+420,7,-4,0.5,2.0,-4,0,0,60,10^-35 m : The Planck Scale,sigma is large. DeltaS -> 1. The system is saturated.
+720,12,-4,1.0,3.0,-4,0,0,55,EPRL Coherent-State Width,alpha_k = 7/8 = 0.875 — the shape of the seed geometry
+1020,17,-3,0.5,4.0,-2,0,0,55,Not a field. Not a particle.,A bounded 3-geometry whose IR shadow will appear as gravity.
+1320,22,-1,0.5,5.0,0,0,0,50,,
+1500,25,0,2.0,5.0,0,0,0,50,10^-15 m : Nuclear Structure,The Planck geometry becomes visible in binding energy.
+1800,30,0,3.0,3.0,0,1.2,0,45,Fe-56 : The Ceiling,BE/A = 8.7903 MeV — sigma -> infinity; DeltaS -> 1; fusion halts.
+2160,36,0,2.0,3.0,0,0,0,45,The Ratio,BE/A(C-12) / BE/A(Fe-56) = 0.8737 ≈ 7/8 = alpha_k
+2520,42,0,-1.0,3.0,0,-1.2,0,45,C-12 : The Gateway,BE/A = 7.6801 MeV — DeltaS ≈ 1; the Hoyle state passes through.
+2880,48,1.5,0,5.0,0,0,0,50,Two Critical Points on One Manifold,Fe-56 terminal. C-12 transitional. Same geometry; different boundary conditions.
+3300,55,1.0,0,6.0,0,0,0,50,The Genesis Moment,The geometry that exists at 10^-35 m becomes visible at 10^-15 m.
+3720,62,2.0,0.5,6.0,2.0,0,0,50,,
+3900,65,4,1.0,5.0,4,0,0,50,10^26 m : The Hubble Radius,sigma << 1. DeltaS ≈ sigma. The geometry is in its linear tail.
+4200,70,4,0,4.0,4,0,0,45,Gravity Looks Weak,Because we live 60 orders of magnitude from the saturation boundary.
+4500,75,4,-0.5,4.5,4,0,0,45,sech^2(sigma) ≈ 1,General relativity recovered. The hierarchy problem dissolves.
+4800,80,2.5,0,5.0,2.0,0,0,50,Earth,log10(r) ≈ 7 m. Not the protagonist — a point in a geometry whose characters are Fe; C; and the bound.
+5160,86,0,0,8.0,0,0,0,55,The Bounded Friedmann Equation,Early bounce echoes carbon (gateway). Late saturation echoes iron (ceiling).
+5520,92,0,2.0,9.0,0,-1.0,0,50,,
+5700,95,0,3.0,12.0,0,-1.0,0,55,One Identity. Three Scales. All of Physics.,
+6060,101,0,2.0,11.0,0,-2.0,-1,50,tanh^2(sigma) + sech^2(sigma) = 1,From 10^-35 m to 10^26 m. Always.
+6420,107,0,1.0,10.0,0,0,0,50,DeltaS = tanh(sigma); |DeltaS| < 1,Bounded Resonance Theory
+6780,113,0,1.0,10.0,0,0,0,50,BRT,
+7020,117,0,1.0,10.0,0,0,0,50,,
