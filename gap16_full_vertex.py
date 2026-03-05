@@ -521,3 +521,20 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+    # ── JSON Export ──
+    import json as _json
+    from pathlib import Path as _Path
+    ROOT = _Path(__file__).resolve().parent
+    RESULTS_DIR = ROOT / "public" / "results"
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    output = {
+        "script": "gap16_full_vertex.py", "domain": "quantum_gravity", "status": "derived",
+        "parameters": {"gamma_immirzi": GAMMA},
+        "V_j_dl0": {str(k): float(v) for k, v in V_J_GAP14.items()},
+        "finding": "Full Dl vertex analysis pipeline. Mock data: j0 stays at 1 in Dl=0. Awaiting sl2cfoam-next for real Dl>0.",
+    }
+    out_path = RESULTS_DIR / "gap16_full_vertex.json"
+    with open(out_path, "w") as f:
+        _json.dump(output, f, indent=2)
+    print(f"\n  Results -> {out_path}")

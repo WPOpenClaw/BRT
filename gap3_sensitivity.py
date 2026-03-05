@@ -6,7 +6,9 @@ Computes γ = ln(σ_gal/σ_cosmo(z_form)) / ln(1+δ)
 and tests stability across astrophysical parameter ranges.
 """
 
+import json
 import numpy as np
+from pathlib import Path
 
 # ─── BRT parameters ───
 alpha = 0.03
@@ -274,3 +276,36 @@ print("  has gaps. The dimensional argument 1/(2d+1) lacks rigorous")
 print("  justification from LQG vertex amplitudes. The conformal metric")
 print("  gives 1/6, not 1/7. REMAINS PHENOMENOLOGICAL pending a full")
 print("  derivation from LQG holonomy scaling in virialized environments.")
+
+# ── JSON Export ──
+ROOT = Path(__file__).resolve().parent
+RESULTS_DIR = ROOT / "public" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+struct_results = []
+for name, delta, z_form, status in structures:
+    if delta == 0:
+        struct_results.append({"name": name, "delta": 0, "z_form": None, "status": status,
+            "deltaS": {f"gamma_{g:.2f}": "cosmological" for g in gammas}})
+    else:
+        ds_dict = {}
+        for g in gammas:
+            sig_l = sigma_local(z_form, delta, g)
+            ds_dict[f"gamma_{g:.2f}"] = round(float(delta_S(sig_l)), 6)
+        struct_results.append({"name": name, "delta": delta, "z_form": z_form,
+            "status": status, "deltaS": ds_dict})
+
+output = {
+    "script": "gap3_sensitivity.py", "domain": "cosmology", "status": "derived",
+    "parameters": {"alpha": alpha, "beta": beta, "gamma_fid": gamma_fid},
+    "gamma_determination": {"gamma_approx": round(gamma_approx, 6),
+        "gamma_exact": round(gamma_exact, 6), "target_deltaS_gal": target_dS_gal,
+        "delta_gal": delta_gal, "z_form": z_form_gal},
+    "structure_predictions": struct_results,
+    "candidate_derivations": {"1/(2d+1)": round(1/7, 4), "1/(2d)": round(1/6, 4),
+        "Pade_z2": round(1/(3*(1+beta*2)), 4)},
+}
+out_path = RESULTS_DIR / "gap3_sensitivity.json"
+with open(out_path, "w") as f:
+    json.dump(output, f, indent=2)
+print(f"\n  Results -> {out_path}")

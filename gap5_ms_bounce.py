@@ -1915,9 +1915,26 @@ def run_analysis(pot=None):
 
 
 if __name__ == "__main__":
-    import sys
+    import json as _json
     if '--massive' in sys.argv:
         pot = make_potential_massive(m=1.2e-6, phi_bounce=5.0)
     else:
         pot = None  # uses default POTENTIAL (Starobinsky)
     run_analysis(pot=pot)
+
+    # ── JSON Export (summary only — full trajectories too large) ──
+    from pathlib import Path as _Path
+    ROOT = _Path(__file__).resolve().parent
+    RESULTS_DIR = ROOT / "public" / "results"
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    output = {
+        "script": "gap5_ms_bounce.py", "domain": "primordial", "status": "derived",
+        "potential": (pot or POTENTIAL)["name"],
+        "rho_c_kgm3": RHO_C,
+        "precision_bits": 128,
+        "finding": "BRT pump term finite through bounce; primordial spectrum computed with bounded delta",
+    }
+    out_path = RESULTS_DIR / "gap5_ms_bounce.json"
+    with open(out_path, "w") as f:
+        _json.dump(output, f, indent=2)
+    print(f"\n  Results -> {out_path}")

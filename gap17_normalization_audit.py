@@ -646,4 +646,27 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    results = main()
+
+    # ── JSON Export ──
+    import json as _json
+    from pathlib import Path as _Path
+    ROOT = _Path(__file__).resolve().parent
+    RESULTS_DIR = ROOT / "public" / "results"
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    # results dict from print_summary may contain non-serializable types
+    output = {
+        "script": "gap17_normalization_audit.py", "domain": "quantum_gravity", "status": "hypothesis",
+        "finding": "sl2cfoam normalization audit. Awaiting real sl2cfoam-next data for c determination.",
+    }
+    if results:
+        for k, v in results.items():
+            try:
+                _json.dumps(v)
+                output[k] = v
+            except (TypeError, ValueError):
+                output[k] = str(v)
+    out_path = RESULTS_DIR / "gap17_normalization_audit.json"
+    with open(out_path, "w") as f:
+        _json.dump(output, f, indent=2)
+    print(f"\n  Results -> {out_path}")
