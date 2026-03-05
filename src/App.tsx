@@ -51,6 +51,7 @@ const ReferencesTab = lazy(() => import('./components/tabs/ReferencesTab'));
 const ConstraintsTab = lazy(() => import('./components/tabs/ConstraintsTab'));
 const TruthLibraryTab = lazy(() => import('./components/tabs/TruthLibraryTab'));
 const CrossDomainTab = lazy(() => import('./components/tabs/CrossDomainTab'));
+const IronCrossDomainTab = lazy(() => import('./components/tabs/IronCrossDomainTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -100,6 +101,7 @@ const tabGroups = [
     tabs: [
       { value: 'truthlibrary', label: 'Truth Library', icon: Library },
       { value: 'crossdomain', label: 'Cross-Domain', icon: GitCompare },
+      { value: 'iron', label: 'Iron (Fe)', icon: Atom },
       { value: 'constraints', label: 'Constraints', icon: Target },
       { value: 'derivations', label: 'Derivations & Math', icon: FunctionSquare },
       { value: 'stats', label: 'Stats & Exports', icon: BarChart3 },
@@ -217,6 +219,7 @@ export default function App() {
                   <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
                   <TabsContent value="truthlibrary"><TruthLibraryTab /></TabsContent>
                   <TabsContent value="crossdomain"><CrossDomainTab /></TabsContent>
+                  <TabsContent value="iron"><IronCrossDomainTab /></TabsContent>
                   <TabsContent value="constraints"><ConstraintsTab /></TabsContent>
                   <TabsContent value="derivations"><DerivationsTab /></TabsContent>
                   <TabsContent value="stats"><StatsExportsTab /></TabsContent>
