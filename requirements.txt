@@ -1,13 +1,20 @@
+# Core dependencies (matches pyproject.toml [project.dependencies])
 numpy>=1.24
 scipy>=1.10
+
+# Full analysis suite (matches pyproject.toml [project.optional-dependencies.full])
 mpmath>=1.3
 sympy>=1.12
 numba>=0.58
 matplotlib>=3.7
 emcee>=3.1
+
+# Dev tools (matches pyproject.toml [project.optional-dependencies.dev])
 jupyterlab>=4.0
 notebook>=7.0
 ipykernel>=6.25
+ruff>=0.4
+pytest>=7.0
 
 # Optional: GPU acceleration for gap5 Mukhanov-Sasaki solver
 # pip install "jax[cuda12_pip]" -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html

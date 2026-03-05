@@ -13,10 +13,10 @@ Outputs: contour coordinates for TikZ figure in the paper.
 import numpy as np
 from scipy import integrate
 
-# ─── Cosmological parameters (Planck 2018) ───
-H0 = 67.4       # km/s/Mpc
-Omega_m = 0.315
-Omega_L = 0.685
+# ─── Cosmological parameters (Planck 2018, Aghanim et al. 2020) ───
+H0 = 67.36      # km/s/Mpc (matches scripts/constants.py)
+Omega_m = 0.3153
+Omega_L = 0.6847
 c_km = 299792.458  # km/s
 
 def E(z):

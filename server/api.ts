@@ -11,11 +11,25 @@ const PORT = parseInt(process.env.API_PORT || '3001', 10);
 const FETCH_TIMEOUT_MS = 15_000; // 15s timeout for external API calls
 
 // --- Process-level crash protection ---
+// Track consecutive uncaught exceptions; exit after MAX_CRASHES to avoid
+// running in a degraded state. Use a process manager (PM2, systemd) to restart.
+const MAX_CRASHES = 5;
+let crashCount = 0;
+let lastCrashTime = 0;
+
 process.on('uncaughtException', (err) => {
-  console.error('[BRT API] Uncaught exception (keeping server alive):', err.message);
+  const now = Date.now();
+  if (now - lastCrashTime > 60_000) crashCount = 0;
+  crashCount++;
+  lastCrashTime = now;
+  console.error(`[BRT API] Uncaught exception (${crashCount}/${MAX_CRASHES}):`, err.message);
+  if (crashCount >= MAX_CRASHES) {
+    console.error('[BRT API] Too many uncaught exceptions, shutting down.');
+    process.exit(1);
+  }
 });
 process.on('unhandledRejection', (reason) => {
-  console.error('[BRT API] Unhandled rejection (keeping server alive):', reason);
+  console.error('[BRT API] Unhandled rejection:', reason);
 });
 
 // SQLite cache
@@ -61,13 +75,28 @@ function setCache(endpoint: string, data: string): void {
 // JSON body parsing for POST endpoints
 app.use(express.json({ limit: '1mb' }));
 
-// CORS for local dev
+// CORS — permissive for local dev. For production, restrict Access-Control-Allow-Origin
+// to your deployment domain and add proper authentication.
 app.use((_req, res, next) => {
   res.header('Access-Control-Allow-Origin', '*');
-  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
   res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   next();
 });
+
+// Optional API key authentication — set API_KEY env var to enable
+const API_KEY = process.env.API_KEY;
+if (API_KEY) {
+  app.use((req, res, next) => {
+    if (req.path === '/api/health') return next();
+    const provided = req.headers.authorization?.replace('Bearer ', '');
+    if (provided !== API_KEY) {
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
+    }
+    next();
+  });
+}
 
 // Health check
 app.get('/api/health', (_req, res) => {

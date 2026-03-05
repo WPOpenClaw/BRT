@@ -2,7 +2,7 @@
 """
 constants.py — Shared constants loaded from the Universal Truth Library.
 
-Instead of hardcoding `H0 = 67.4` in every gap script, import from here:
+Instead of hardcoding `H0 = 67.36` in every gap script, import from here:
 
     from scripts.constants import COSMO, FUND, LQG
 
