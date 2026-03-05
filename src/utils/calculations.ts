@@ -1,5 +1,6 @@
 // BRT Calculation Engine
-// ΔS(z) = α * z / (1 + β * z) with defaults α=0.03, β=0.5
+// Uses Padé[1,1] ansatz: ΔS(z) = α * z / (1 + β * z) — NOT tanh(σ) directly.
+// The Padé form is the cosmological amplitude model; tanh bounds the underlying σ.
 // Constrained by: SNe Ia (z<2 match ΛCDM), cosmic chronometer H(z), JWST mass tension
 
 export function calculateDeltaS(z: number, alpha: number, beta: number): number {

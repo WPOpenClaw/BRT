@@ -2,6 +2,11 @@
 """
 gap12_atomic_nist.py  –  BRT Atomic Sector: Ionization Energy Test
 ======================================================================
+Status: EXPLORATORY — The BRT model IE(Z) = IE₀(1 - c₁·tanh(α'Z+σ₀)) has
+4 free parameters fitted to NIST data. The tanh functional form appearing in BRT
+does not make atomic ionization a BRT prediction. This script honestly tests
+whether BRT adds anything beyond generic curve fitting (spoiler: it does not).
+
 Question: Does BRT's ΔS = tanh(σ) add anything beyond generic curve fitting
           when applied to first ionization energies across the periodic table?
 

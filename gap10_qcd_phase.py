@@ -2,6 +2,10 @@
 """
 gap10_qcd_phase.py — BRT applied to QCD quark-hadron phase transition
 
+Status: PHENOMENOLOGICAL — 6 free parameters (p_had, T_onset, w, γ, P_coeff, n)
+are fitted to HotQCD lattice data. The tanh(σ) functional form is from BRT, but
+the parameters are not derived from LQG or any first-principles calculation.
+
 Maps BRT's bounded drift ΔS = tanh(σ) to the QCD crossover transition.
 
 Physical picture:
