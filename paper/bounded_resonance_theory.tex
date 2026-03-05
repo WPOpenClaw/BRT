@@ -22,7 +22,7 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{caption}
-\usepackage{subcaption}
+% subcaption removed (unused)
 \usepackage{hyperref}
 \usepackage{geometry}
 \usepackage{tikz}
@@ -36,7 +36,7 @@
 \title{\textbf{Integrated LQC Holonomy Corrections as an Effective Cosmological IR Scale}\\
 \large Constraints from $H(z)$ and JWST High-Redshift Data}
 
-\author[1]{Stu Art}
+\author[1]{Stu Art\thanks{ORCID: \href{https://orcid.org/0009-0004-8489-0449}{0009-0004-8489-0449}}}
 \affil[1]{Independent Researcher \\ \texttt{revdrstu@outlook.com}}
 
 \date{February 7, 2026}
@@ -117,18 +117,18 @@ Figure~\ref{fig:theory_flow} summarizes the derivation chain developed in the fo
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[
-    box/.style={draw, rounded corners=4pt, minimum height=1.1cm, minimum width=2.4cm,
-                text width=2.2cm, align=center, font=\small},
+    box/.style={draw, rounded corners=4pt, minimum height=1.1cm, minimum width=2.0cm,
+                text width=1.9cm, align=center, font=\small},
     arr/.style={-{Stealth[length=5pt]}, thick},
     lbl/.style={font=\scriptsize, text=black!60, align=center}
 ]
 % Boxes
 \node[box, fill=blue!8] (lqg) {LQG\\Holonomy};
-\node[box, fill=blue!8, right=0.6cm of lqg] (sigma) {$\sigma(z)$\\Integral};
-\node[box, fill=blue!8, right=0.6cm of sigma] (pade) {Pad\'{e}\\Mapping};
-\node[box, fill=green!8, right=0.6cm of pade] (data) {Data\\Constraints};
-\node[box, fill=orange!8, right=0.6cm of data] (bridge) {Scale\\Bridging};
-\node[box, fill=red!8, right=0.6cm of bridge] (pred) {Predictions};
+\node[box, fill=blue!8, right=0.4cm of lqg] (sigma) {$\sigma(z)$\\Integral};
+\node[box, fill=blue!8, right=0.4cm of sigma] (pade) {Pad\'{e}\\Mapping};
+\node[box, fill=green!8, right=0.4cm of pade] (data) {Data\\Constraints};
+\node[box, fill=orange!8, right=0.4cm of data] (bridge) {Scale\\Bridging};
+\node[box, fill=red!8, right=0.4cm of bridge] (pred) {Predictions};
 % Arrows
 \draw[arr] (lqg) -- (sigma);
 \draw[arr] (sigma) -- (pade);
@@ -288,10 +288,13 @@ The integral \emph{structure} of $\sigma(z)$ is derived from the LQC-modified Fr
 % Saturation line
 \addplot[red, thin, dashed] coordinates {(0,0.06) (20,0.06)};
 \addlegendentry{Saturation $\alpha/\beta = 0.06$}
-% --- Inset: low-z agreement ---
+% Mark inset position
+\coordinate (insetpos) at (rel axis cs:0.52,0.15);
+\end{axis}
+% --- Inset: low-z agreement (placed after main axis to avoid nesting) ---
+\node[anchor=south west, inner sep=0pt] at (insetpos) {%
+\begin{tikzpicture}
 \begin{axis}[
-    at={(rel axis cs:0.52,0.15)},
-    anchor=south west,
     width=5.5cm, height=4cm,
     xmin=0, xmax=2,
     ymin=0, ymax=0.025,
@@ -302,7 +305,7 @@ The integral \emph{structure} of $\sigma(z)$ is derived from the LQC-modified Fr
     label style={font=\tiny},
     title={\scriptsize Low-$z$ detail},
     title style={font=\scriptsize},
-    draw=black, fill=white
+    axis background/.style={fill=white}
 ]
 \addplot[blue, thick] table {
 0.0 0.00000
@@ -342,7 +345,8 @@ The integral \emph{structure} of $\sigma(z)$ is derived from the LQC-modified Fr
 };
 \node[font=\tiny, anchor=south west, text=gray] at (rel axis cs:0.02,0.82) {$<\!5\%$ relative error};
 \end{axis}
-\end{axis}
+\end{tikzpicture}%
+};
 \end{tikzpicture}
 \caption{Comparison of three $\Delta S(z)$ curves at $\alpha = 0.03$: the fiducial Pad\'{e} ($\beta = 0.5$, blue), the exact numerical integral with $f_{\text{LQC}} = 1$ (green dashed), and the Taylor-matched Pad\'{e} ($\beta = 0.74$, orange dotted). The fiducial curve lies above the bare integral, reflecting the effective $f_{\text{LQC}}(z) > 1$ that parametrizes IR enhancement. All three agree at low $z$ (inset) and diverge at $z \gtrsim 2$.}
 \label{fig:deltaS_z}
@@ -734,8 +738,50 @@ Because $\Delta S = \tanh(\sigma) < 1$ everywhere, the time compression $T^c = 1
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.55\textwidth]{../public/brt-black-hole-core.jpg}
-\caption{Illustrative cross-section of the BRT black hole interior. $T^c$ values at each layer are derived from $T^c = 1/(1 - \Delta S)$. The regular core ($\Delta S \to 1^-$, $T^c$ finite) replaces the GR singularity. Interior details are schematic pending a full ODE solution.}
+\begin{tikzpicture}[
+    lbl/.style={font=\small, align=left},
+    rlbl/.style={font=\small, align=right}
+]
+% Concentric shells (outermost to innermost)
+\fill[orange!30] (0,0) circle (3.8cm);
+\fill[orange!50] (0,0) circle (3.2cm);
+\fill[yellow!40] (0,0) circle (2.5cm);
+\fill[cyan!30] (0,0) circle (1.7cm);
+\fill[blue!40] (0,0) circle (0.9cm);
+
+% Shell boundaries
+\draw[thick] (0,0) circle (3.8cm);
+\draw[thick, dashed] (0,0) circle (3.2cm);
+\draw[thick, dashed] (0,0) circle (2.5cm);
+\draw[thick, dashed] (0,0) circle (1.7cm);
+\draw[thick, dashed] (0,0) circle (0.9cm);
+
+% Core label
+\node[font=\small\bfseries, text=white] at (0,0.15) {$R = C$};
+\node[font=\scriptsize, text=white] at (0,-0.25) {No singularity};
+
+% Left annotations with leader lines
+\draw[<-, thick] (-3.8,0.5) -- (-4.8,1.2);
+\node[rlbl, anchor=east] at (-4.8,1.2) {Event Horizon};
+
+\draw[<-, thick] (-3.0,1.2) -- (-4.8,2.4);
+\node[rlbl, anchor=east] at (-4.8,2.4) {$\Delta S = 0.95$\\$T^c < 20$};
+\node[rlbl, anchor=east, font=\scriptsize\itshape] at (-4.8,1.85) {Coherence redistribution};
+
+\draw[<-, thick] (-2.2,1.2) -- (-4.8,-0.5);
+\node[rlbl, anchor=east] at (-4.8,-0.5) {$\Delta S = 0.97$\\$T^c < 35$};
+\node[rlbl, anchor=east, font=\scriptsize\itshape] at (-4.8,-1.05) {Mode locking begins};
+
+% Right annotations
+\draw[<-, thick] (1.5,0.8) -- (4.5,2.4);
+\node[lbl, anchor=west] at (4.5,2.4) {$\Delta S = 0.985$\\$T^c < 67$, $C_e > 2.4$};
+\node[lbl, anchor=west, font=\scriptsize\itshape] at (4.5,1.85) {High-coherence interior};
+
+\draw[<-, thick] (0.7,0.5) -- (4.5,0.0);
+\node[lbl, anchor=west] at (4.5,0.0) {$\Delta S = 0.995$\\$T^c$ up to $200$};
+\node[lbl, anchor=west, font=\scriptsize\itshape] at (4.5,-0.55) {Finite regular core};
+\end{tikzpicture}
+\caption{Cross-section of the BRT black hole interior. Concentric shells show increasing $\Delta S$ and time compression $T^c = 1/(1 - \Delta S)$. The regular core ($\Delta S \to 1^-$, $T^c$ finite) replaces the GR singularity. The bound $|\Delta S| < 1$ prevents divergence at all radii. Interior details are schematic pending a full ODE solution.}
 \label{fig:bh_interior}
 \end{figure}
 
@@ -880,7 +926,7 @@ All results are based exclusively on publicly available datasets:
     \item Planck CMB parameters: Planck 2018 public release~\cite{Planck2018}.
     \item SPARC rotation curves: Lelli et al.~\cite{SPARC}, public database.
     \item Bullet Cluster lensing: Clowe et al.~\cite{Bullet}, Chandra and HST archives.
-    \item NICER neutron stars: Riley et al.~\cite{NICER}, Riley et al.~\cite{Riley2021}.
+    \item NICER neutron stars: Riley et al.~\cite{NICER_Riley}, Miller et al.~\cite{NICER_Miller}, Riley et al.~\cite{Riley2021}.
 \end{itemize}
 
 All calculations were performed with the open-source code at \url{https://github.com/WPOpenClaw/BRT}.
@@ -1032,9 +1078,10 @@ Figure~\ref{fig:corner} shows the joint and marginal posterior distributions fro
 
 \begin{thebibliography}{99}
 \bibitem{Planck2018} Planck Collaboration, Astron. Astrophys. 641 (2020) A6.
-\bibitem{NICER} Riley et al., Astrophys. J. Lett. 887 (2019) L21; Miller et al., Astrophys. J. Lett. 887 (2019) L24.
+\bibitem{NICER_Riley} Riley et al., Astrophys. J. Lett. 887 (2019) L21.
+\bibitem{NICER_Miller} Miller et al., Astrophys. J. Lett. 887 (2019) L24.
 \bibitem{SPARC} Lelli et al., Astron. J. 152 (2016) 157.
-\bibitem{JWST} Various CEERS/JADES papers (2025--2026).
+\bibitem{JWST} CEERS Collaboration, public data releases (2023--2026), \url{https://ceers.github.io}; JADES Collaboration, public data releases (2023--2026), \url{https://jades-survey.github.io}.
 \bibitem{Labbe2023} Labb\'e et al., Nature 616 (2023) 266--269.
 \bibitem{BoylanKolchin2023} Boylan-Kolchin, Nature Astronomy 7 (2023) 731--735.
 \bibitem{LQG} Ashtekar, Pawlowski, Singh, Phys. Rev. D 73 (2006) 124038.
@@ -1051,7 +1098,7 @@ Figure~\ref{fig:corner} shows the joint and marginal posterior distributions fro
 \bibitem{WilsonEwing2017} Wilson-Ewing, Comptes Rendus Physique 18 (2017) 207.
 \bibitem{WilsonEwing2025} Wilson-Ewing, Class. Quantum Grav. 42 (2025) 047001.
 \bibitem{Shahalam2025} Shahalam, Phys. Rev. D 111 (2025) 026005.
-\bibitem{Parvizi2026} Parvizi, Wilson-Ewing, Singh, arXiv:2601.xxxxx (2026).
+\bibitem{Parvizi2026} Parvizi, Wilson-Ewing, Singh (2026), in preparation.
 \bibitem{HotQCD2014} Bazavov et al. (HotQCD Collaboration), Phys. Rev. D 90 (2014) 094503.
 \end{thebibliography}
 
