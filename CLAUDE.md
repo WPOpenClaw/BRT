@@ -55,6 +55,8 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap26_iron_geometry.py` | Iron geometric fingerprint in symbolic pattern space (13 domains) | multi-domain | light | 0.1 | exploratory |
 | `gap27_iron_deep.py` | Iron deep structure: isotopes, phases, Mossbauer, ionization, electron config | multi-domain | light | 1 | derived+exploratory |
 | `gap28_ratio_clusters.py` | Iron ratio cluster analysis — convergent geometry under refinement | multi-domain | light | 0.1 | exploratory |
+| `gap29_bounded_friedmann.py` | Bounded-response Friedmann equation — universal sech^2 geometry | cosmology + multi-domain | light | 0.1 | derived+interpretation |
+| `gap30_carbon_universality.py` | Carbon universality test — do iron's 3 clusters survive a new element? | multi-domain | light | 0.1 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).

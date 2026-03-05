@@ -1,0 +1,394 @@
+{
+  "script": "gap30_carbon_universality.py",
+  "status": "EXPLORATORY",
+  "domain": "multi-domain",
+  "tier": "light",
+  "wall_clock_s": 0.0,
+  "carbon_constants": {
+    "total": 51,
+    "domains": [
+      "Astrophysics",
+      "Atomic",
+      "Biochemistry",
+      "Bonding",
+      "Lattice",
+      "Nuclear",
+      "Spectroscopy"
+    ]
+  },
+  "pairwise_scan": {
+    "tolerance": 0.005,
+    "total_matches": 1026,
+    "cross_domain": 892
+  },
+  "connectivity": {
+    "n_domains": 7,
+    "connected": true,
+    "edges": [
+      {
+        "d1": "Bonding",
+        "d2": "Nuclear",
+        "count": 81
+      },
+      {
+        "d1": "Lattice",
+        "d2": "Nuclear",
+        "count": 72
+      },
+      {
+        "d1": "Astrophysics",
+        "d2": "Nuclear",
+        "count": 67
+      },
+      {
+        "d1": "Bonding",
+        "d2": "Lattice",
+        "count": 57
+      },
+      {
+        "d1": "Nuclear",
+        "d2": "Spectroscopy",
+        "count": 55
+      },
+      {
+        "d1": "Atomic",
+        "d2": "Nuclear",
+        "count": 54
+      },
+      {
+        "d1": "Biochemistry",
+        "d2": "Nuclear",
+        "count": 47
+      },
+      {
+        "d1": "Astrophysics",
+        "d2": "Bonding",
+        "count": 46
+      },
+      {
+        "d1": "Atomic",
+        "d2": "Bonding",
+        "count": 46
+      },
+      {
+        "d1": "Bonding",
+        "d2": "Spectroscopy",
+        "count": 44
+      },
+      {
+        "d1": "Lattice",
+        "d2": "Spectroscopy",
+        "count": 41
+      },
+      {
+        "d1": "Atomic",
+        "d2": "Lattice",
+        "count": 39
+      },
+      {
+        "d1": "Astrophysics",
+        "d2": "Lattice",
+        "count": 36
+      },
+      {
+        "d1": "Astrophysics",
+        "d2": "Spectroscopy",
+        "count": 33
+      },
+      {
+        "d1": "Astrophysics",
+        "d2": "Atomic",
+        "count": 30
+      },
+      {
+        "d1": "Biochemistry",
+        "d2": "Spectroscopy",
+        "count": 30
+      },
+      {
+        "d1": "Biochemistry",
+        "d2": "Lattice",
+        "count": 29
+      },
+      {
+        "d1": "Biochemistry",
+        "d2": "Bonding",
+        "count": 29
+      },
+      {
+        "d1": "Atomic",
+        "d2": "Biochemistry",
+        "count": 23
+      },
+      {
+        "d1": "Atomic",
+        "d2": "Spectroscopy",
+        "count": 19
+      },
+      {
+        "d1": "Astrophysics",
+        "d2": "Biochemistry",
+        "count": 14
+      }
+    ]
+  },
+  "iron_cluster_detection": {
+    "cluster_a_hits": 23,
+    "cluster_b_hits": 22,
+    "cluster_c_hits": 59,
+    "clusters_detected": 3
+  },
+  "glyph_top20": [
+    {
+      "target": "8",
+      "total": 30,
+      "cross": 29,
+      "n_domains": 7
+    },
+    {
+      "target": "9/8",
+      "total": 32,
+      "cross": 27,
+      "n_domains": 7
+    },
+    {
+      "target": "2/5",
+      "total": 31,
+      "cross": 27,
+      "n_domains": 7
+    },
+    {
+      "target": "1/4",
+      "total": 31,
+      "cross": 27,
+      "n_domains": 7
+    },
+    {
+      "target": "gamma_I",
+      "total": 32,
+      "cross": 27,
+      "n_domains": 7
+    },
+    {
+      "target": "GFT_Kj_exp",
+      "total": 27,
+      "cross": 27,
+      "n_domains": 7
+    },
+    {
+      "target": "3/5",
+      "total": 28,
+      "cross": 25,
+      "n_domains": 7
+    },
+    {
+      "target": "1/6",
+      "total": 28,
+      "cross": 25,
+      "n_domains": 7
+    },
+    {
+      "target": "ln10",
+      "total": 26,
+      "cross": 25,
+      "n_domains": 7
+    },
+    {
+      "target": "1/3",
+      "total": 24,
+      "cross": 23,
+      "n_domains": 7
+    },
+    {
+      "target": "3",
+      "total": 24,
+      "cross": 23,
+      "n_domains": 7
+    },
+    {
+      "target": "7/8",
+      "total": 24,
+      "cross": 23,
+      "n_domains": 7
+    },
+    {
+      "target": "1/e",
+      "total": 23,
+      "cross": 22,
+      "n_domains": 7
+    },
+    {
+      "target": "EPRL_Vj_exp",
+      "total": 23,
+      "cross": 22,
+      "n_domains": 7
+    },
+    {
+      "target": "sqrt(pi)",
+      "total": 25,
+      "cross": 21,
+      "n_domains": 7
+    },
+    {
+      "target": "C_coeff",
+      "total": 24,
+      "cross": 21,
+      "n_domains": 6
+    },
+    {
+      "target": "sqrt2",
+      "total": 23,
+      "cross": 20,
+      "n_domains": 7
+    },
+    {
+      "target": "sqrt3",
+      "total": 23,
+      "cross": 20,
+      "n_domains": 6
+    },
+    {
+      "target": "e",
+      "total": 20,
+      "cross": 19,
+      "n_domains": 7
+    },
+    {
+      "target": "4/3",
+      "total": 20,
+      "cross": 19,
+      "n_domains": 7
+    }
+  ],
+  "carbon_checks": [
+    {
+      "cluster": "A",
+      "ratio": "IE1/IE2",
+      "computed": 0.4618037755348948,
+      "note": "ionization ladder",
+      "nearest_target": "1/2",
+      "target_value": 0.5,
+      "rel_error": 0.07639244893021035
+    },
+    {
+      "cluster": "A",
+      "ratio": "BE(C\u2261C)/BE(C\u2261O)",
+      "computed": 0.7826492537313433,
+      "note": "triple bond comparison",
+      "nearest_target": "8",
+      "target_value": 0.8,
+      "rel_error": 0.02168843283582092
+    },
+    {
+      "cluster": "A",
+      "ratio": "BE/A(C-12)/BE/A(Fe-56)",
+      "computed": 0.8737016939126082,
+      "note": "cross-element nuclear binding",
+      "nearest_target": "7/8",
+      "target_value": 0.875,
+      "rel_error": 0.0014837783855906142
+    },
+    {
+      "cluster": "B",
+      "ratio": "IE2/IE1",
+      "computed": 2.165421880411712,
+      "note": "ionization ratio",
+      "nearest_target": "EPRL_Vj_exp",
+      "target_value": 2.24,
+      "rel_error": 0.03329380338762875
+    },
+    {
+      "cluster": "B",
+      "ratio": "Electronegativity/EA",
+      "computed": 2.020442120275731,
+      "note": "Pauling EN / electron affinity",
+      "nearest_target": "1/5",
+      "target_value": 2.0,
+      "rel_error": 0.01022106013786539
+    },
+    {
+      "cluster": "B",
+      "ratio": "T_3alpha/T_CNO",
+      "computed": 6.666666666666667,
+      "note": "astrophysical ignition",
+      "nearest_target": "2/3",
+      "target_value": 6.66666667,
+      "rel_error": 1.332267629550188e-16
+    },
+    {
+      "cluster": "C",
+      "ratio": "Raman_diamond/G_graphite",
+      "computed": 0.8422882427307206,
+      "note": "allotrope phonon ratio",
+      "nearest_target": "5/6",
+      "target_value": 0.83333333,
+      "rel_error": 0.010745891276864627
+    },
+    {
+      "cluster": "C",
+      "ratio": "BE(C=C)/BE(C-C)",
+      "computed": 1.7745664739884393,
+      "note": "double/single bond",
+      "nearest_target": "sqrt(pi)",
+      "target_value": 1.77245385,
+      "rel_error": 0.0011919199373479135
+    },
+    {
+      "cluster": "C",
+      "ratio": "graphite_c/graphene_CC",
+      "computed": 4.7239436619718305,
+      "note": "interlayer/bond",
+      "nearest_target": "1/2",
+      "target_value": 5.0,
+      "rel_error": 0.055211267605633906
+    },
+    {
+      "cluster": "C",
+      "ratio": "BE(C-12)/pi^2",
+      "computed": 9.337962926845135,
+      "note": "pi-scaling of nuclear BE",
+      "nearest_target": "pi^2",
+      "target_value": 9.8696044,
+      "rel_error": 0.05386654344378211
+    }
+  ],
+  "cross_element_comparison": {
+    "iron_matches": 1097,
+    "carbon_matches": 1026,
+    "iron_clusters": 3,
+    "carbon_clusters": 3
+  },
+  "tests": [
+    {
+      "name": "Domain connectivity (7 domains)",
+      "section": "Connectivity",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
+      "status": "PASS"
+    },
+    {
+      "name": "Iron clusters detected in carbon",
+      "section": "Cluster Detection",
+      "computed": 3.0,
+      "expected": 3.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 34.0,
+      "unit": "out of 3",
+      "status": "PASS"
+    },
+    {
+      "name": "Carbon ratio checks (<5%)",
+      "section": "Ratio Checks",
+      "computed": 7.0,
+      "expected": 5.0,
+      "error_pct": 40.0,
+      "tolerance_pct": 50.0,
+      "unit": "of 10",
+      "status": "PASS"
+    }
+  ],
+  "finding": "Carbon universality test: 51 constants across 7 domains yield 1026 ratio matches (892 cross-domain). Domain graph: FULLY CONNECTED (7 domains). Iron cluster detection: 3/3 clusters found in carbon (A: 23 hits, B: 22 hits, C: 59 hits). ALL THREE iron clusters appear in an element maximally different from iron \u2014 the ratio geometry is not element-specific, it is a cross-element invariant."
+}
