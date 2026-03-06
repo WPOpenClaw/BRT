@@ -400,11 +400,14 @@ All six factors in the M* derivation chain confirmed independently. Rounding dif
 Three independent substrates now agree on all derivation chains:
 
 1. **Python scripts** — deterministic computation (Sections 2, 8.1–8.2)
-2. **LLM symbolic reasoning** — mathematical cross-check (Sections 4, 8.3)
-3. **External independent recomputation** — third-party analysis (this section)
+2. **LLM symbolic reasoning (Session A)** — this session's mathematical cross-check (Sections 4, 8.3), including fresh pipeline run + symbolic verification
+3. **LLM symbolic reasoning (Session B)** — independent Claude session recomputed all cached values from `public/results/` JSON files without access to Session A's context
+
+Sessions A and B are independent soft-peer reviews: separate context windows, no shared state, each performing symbolic arithmetic from the same anchors. Session B's results (this section) serve as the **baseline for future session testing** — any new Claude session can read these documented values and verify against them without re-running scripts.
 
 ### 9.5 Reproducibility Note
 
 - All values reproducible via: `git clone` → `pip install -r requirements.txt` → `python scripts/run_pipeline.py --tier light`
 - External data dependencies: Pantheon+SH0ES in `data/external/`
 - 128-bit constants are quadrature-converged (no version or platform sensitivity)
+- **Future session test:** A new Claude session should read `CLAUDE.md` + `docs/SOURCE_OF_TRUTH.md` + `public/results/derive_mstar.json`, recompute the M* chain symbolically, and compare against the values in Section 9.2. Agreement confirms the symbolic-first routing is session-independent.
