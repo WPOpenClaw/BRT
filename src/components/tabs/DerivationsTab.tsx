@@ -1,7 +1,16 @@
+import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
+import {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
+  ResponsiveContainer, Cell,
+} from 'recharts';
 import 'katex/dist/katex.min.css';
 import { BlockMath, InlineMath } from 'react-katex';
+import { DerivationBadge } from '../ui/derivation-badge';
+import eprlFallback from '../../data/python-results/eprl-booster.json';
+import { usePipelineResult } from '../../hooks/usePipelineResult';
 
 interface DerivationSectionProps {
   title: string;
@@ -252,6 +261,162 @@ export default function DerivationsTab() {
           { symbol: 'P', meaning: 'BRT pressure factor' },
         ]}
       />
+
+      <EPRLBoosterSection />
     </div>
+  );
+}
+
+// ── EPRL Booster Data Section ──
+
+function EPRLBoosterSection() {
+  const { data: eprl } = usePipelineResult('eprl-booster', eprlFallback);
+
+  const vjData = useMemo(() => {
+    return Object.entries(eprl.V_j).map(([j, v]) => ({
+      j: `j=${j}`,
+      jNum: parseFloat(j),
+      V_j: v as number,
+      log10: Math.log10(v as number),
+    }));
+  }, [eprl]);
+
+  const j0 = eprl.j0_results?.Laplacian_K4jj1;
+
+  return (
+    <>
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader className="pb-3">
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">14. EPRL Vertex Spectrum</CardTitle>
+            <DerivationBadge status="derived" />
+            <Badge variant="secondary">gap14</Badge>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="bg-slate-950/50 rounded-lg p-4 space-y-2">
+            <BlockMath math="V_j = \sum_i (2i+1) |B_4(j;\,i,i)|^2" />
+            <BlockMath math={`V_j \\sim ${eprl.asymptotics?.A ?? '2.1 \\times 10^{-5}'} \\cdot j^{-${eprl.asymptotics?.alpha ?? 2.24}} \\quad (j \\geq 1)`} />
+            <BlockMath math="j_0 = \\operatorname{argmax}\\!\\left(\\frac{V_j}{K_j}\\right) = 1" />
+          </div>
+          <p className="text-base text-slate-300 leading-relaxed">
+            Spectral weights V<sub>j</sub> from the EPRL 4-node spin-foam vertex amplitude
+            (Speziale 2017, Eq. 44). Computed at {eprl.precision} precision with
+            Immirzi parameter {'\u03B3'} = {eprl.gamma_immirzi}. The dominant spin j<sub>0</sub> = 1
+            emerges from argmax(V<sub>j</sub>/K<sub>j</sub>) with no free parameters.
+          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* V_j bar chart (log scale) */}
+            <div>
+              <h4 className="text-sm font-medium text-slate-400 mb-2">
+                Spectral Weights V<sub>j</sub> (log<sub>10</sub> scale)
+              </h4>
+              <ResponsiveContainer width="100%" height={240}>
+                <BarChart data={vjData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                  <XAxis dataKey="j" tick={{ fill: '#94a3b8', fontSize: 12 }} />
+                  <YAxis
+                    tick={{ fill: '#94a3b8', fontSize: 11 }}
+                    label={{ value: 'log₁₀(Vⱼ)', angle: -90, position: 'insideLeft', fill: '#94a3b8', fontSize: 12 }}
+                  />
+                  <Tooltip
+                    contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569' }}
+                    formatter={(_value: number, _name: string, props) => [
+                      `${(props?.payload?.V_j as number)?.toExponential(2) ?? _value}`,
+                      'V_j',
+                    ]}
+                  />
+                  <Bar dataKey="log10" radius={[4, 4, 0, 0]}>
+                    {vjData.map((entry, i) => (
+                      <Cell
+                        key={i}
+                        fill={entry.jNum === 1.0 ? '#22c55e' : '#6366f1'}
+                      />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+              <p className="text-xs text-slate-500 mt-1">
+                Green bar = dominant mode j<sub>0</sub> = 1. Note 62-order suppression at j = 1/2.
+              </p>
+            </div>
+
+            {/* Key derived quantities table */}
+            <div>
+              <h4 className="text-sm font-medium text-slate-400 mb-2">Derived Quantities</h4>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Quantity</TableHead>
+                    <TableHead>Value</TableHead>
+                    <TableHead>Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell className="font-mono text-xs">j<sub>0</sub></TableCell>
+                    <TableCell>{j0?.j0}</TableCell>
+                    <TableCell><DerivationBadge status="derived" /></TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-mono text-xs">{'\u03B1'}<sub>k</sub> = 1 - 1/(8j<sub>0</sub>)</TableCell>
+                    <TableCell>{j0?.alpha_k}</TableCell>
+                    <TableCell><DerivationBadge status="derived" /></TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-mono text-xs">C (holographic)</TableCell>
+                    <TableCell>{j0?.C}</TableCell>
+                    <TableCell><DerivationBadge status="derived" /></TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-mono text-xs">C vs C<sub>obs</sub></TableCell>
+                    <TableCell>{j0?.error_pct}%</TableCell>
+                    <TableCell><Badge variant="secondary">{'\u0394'}l=0</Badge></TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-mono text-xs">Power law exponent</TableCell>
+                    <TableCell>{eprl.asymptotics?.alpha}</TableCell>
+                    <TableCell><DerivationBadge status="derived" /></TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-mono text-xs">{'\u03B3'} (Immirzi)</TableCell>
+                    <TableCell>{eprl.gamma_immirzi}</TableCell>
+                    <TableCell><Badge variant="secondary">input</Badge></TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </div>
+          </div>
+
+          {/* Parity selection rule */}
+          <div className="bg-indigo-950/30 border border-indigo-800/50 rounded-lg p-3">
+            <h4 className="text-sm font-medium text-indigo-300 mb-1">Parity Selection Rule</h4>
+            <p className="text-xs text-slate-400">
+              {eprl.parity_selection_rule?.description}. {eprl.parity_selection_rule?.integer_j}; {eprl.parity_selection_rule?.half_integer_j}.
+            </p>
+          </div>
+
+          {/* Novel findings */}
+          <div className="space-y-1">
+            <h4 className="text-sm font-medium text-slate-400">Novel Findings</h4>
+            <ul className="text-xs text-slate-400 space-y-1 list-disc list-inside">
+              {eprl.novel_findings?.map((f: string, i: number) => (
+                <li key={i}>{f}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Provenance */}
+          <div className="flex flex-wrap gap-2 text-xs text-slate-500">
+            <span>Quadrature: {eprl.provenance?.quadrature_method} (r<sub>max</sub>={eprl.provenance?.quadrature_r_max})</span>
+            <span>|</span>
+            <span>Precision: {eprl.provenance?.precision_bits}-bit</span>
+            <span>|</span>
+            <span>Truncation: {eprl.truncation}</span>
+          </div>
+        </CardContent>
+      </Card>
+    </>
   );
 }

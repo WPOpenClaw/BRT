@@ -91,7 +91,7 @@ describe('SSE event format', () => {
 });
 
 describe('result name validation', () => {
-  const validNames = ['sparc-fits', 'tov-curves', 'lattice-qcd', 'mcmc-summary', 'atomic-comparison', 'constraint-contours'];
+  const validNames = ['sparc-fits', 'tov-curves', 'lattice-qcd', 'mcmc-summary', 'atomic-comparison', 'constraint-contours', 'eprl-booster', 'iron-cross-domain', 'truth-library'];
   const invalidNames = ['../etc/passwd', 'UPPER', 'with spaces', 'with_underscores', ''];
 
   it.each(validNames)('"%s" matches the API regex', (name) => {
