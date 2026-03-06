@@ -305,7 +305,7 @@ def main():
     # For V_j: use V(1.0) and V(1.5) to estimate curvature
     if 1.0 in V_j and 1.5 in V_j and V_j[1.0] > 0 and V_j[1.5] > 0:
         dj_nn = 0.5
-        log_ratio_V = math.log(V_j[j0]) - math.log(V_j[j0 + dj_nn])
+        _log_ratio_V = math.log(V_j[j0]) - math.log(V_j[j0 + dj_nn])
         # log(V(j₀)) - log(V(j₀+δj)) = δj²/(2σ²) + b·δj
         # For symmetric: log_ratio ≈ δj²/(2σ²)
         # But V_j is asymmetric (power law decay), so use both sides if possible

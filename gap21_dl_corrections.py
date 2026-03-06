@@ -585,7 +585,7 @@ def main():
     print()
 
     best = min(results.values(), key=lambda d: abs(d["gap_pct"]))
-    best_label = [k for k, v in results.items() if v is best][0]
+    _best_label = [k for k, v in results.items() if v is best][0]
 
     for label, data in results.items():
         marker = " ← closest" if data is best else ""

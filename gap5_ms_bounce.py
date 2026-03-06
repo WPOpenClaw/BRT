@@ -515,7 +515,8 @@ def propagate_mode_through_bounce(k_val, pump_spl, eta_bounce_end,
 
     y0 = [u_re_0, u_im_0, up_re_0, up_im_0]
 
-    rhs = lambda eta, y: mode_rhs_conformal(eta, y, k_val, pump_spl)
+    def rhs(eta, y):
+        return mode_rhs_conformal(eta, y, k_val, pump_spl)
 
     sol = solve_ivp(
         rhs, (eta_start, eta_end), y0,
@@ -737,7 +738,8 @@ def integrate_single_mode(k_val, N_start, N_end, pump_of_N, aH_of_N, z_eff_of_N,
         Contains 'u_re', 'u_im', 'up_re_eta', 'up_im_eta' (conformal-time derivs).
         If provided, these replace the standard BD ICs.
     """
-    rhs = lambda N, y: mode_rhs_efolds(N, y, k_val, pump_of_N, aH_of_N)
+    def rhs(N, y):
+        return mode_rhs_efolds(N, y, k_val, pump_of_N, aH_of_N)
 
     aH_start = float(aH_of_N(N_start))
 
@@ -1036,7 +1038,7 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
 
     # Determine N at bounce exit for handoff (conformal time -> e-fold time)
     # Find the N value closest to eta_bounce_exit
-    eta_of_N_spl = CubicSpline(N_mono, eta_N)
+    _eta_of_N_spl = CubicSpline(N_mono, eta_N)
     # eta is monotonic in N, so we can invert
     N_at_bounce_exit = N_mono[np.argmin(np.abs(eta_N - eta_bounce_exit))]
 
@@ -1355,7 +1357,7 @@ def bounce_regime_analysis(t_arr, eta_arr, brt):
     delta_pp = safe_second_derivative(delta, eta_arr)
 
     # z_0'/z_0 and z_0''/z_0 (with floor to avoid 0/0 at bounce where H=0)
-    z0_floor = np.maximum(np.abs(z0), 1e-30) * np.sign(z0 + 1e-100)
+    _z0_floor = np.maximum(np.abs(z0), 1e-30) * np.sign(z0 + 1e-100)
     z0_p = safe_gradient(z0, eta_arr)
     z0_pp = safe_second_derivative(z0, eta_arr)
     z0p_over_z0 = np.where(np.abs(z0) > 1e-25, z0_p / z0, 0.0)
@@ -1689,7 +1691,7 @@ def run_analysis(pot=None):
             sub_brt_sr = {k: v[mono_sr] for k, v in sub_brt_sr.items()}
             sub_eta_sr = sub_eta_sr[mono_sr]
             sub_t_sr = sub_t_sr[mono_sr]
-            sr_correction = slowroll_regime_analysis(sub_t_sr, sub_eta_sr, sub_brt_sr)
+            _sr_correction = slowroll_regime_analysis(sub_t_sr, sub_eta_sr, sub_brt_sr)
 
         # Analytic predictions using ACTUAL phi at pivot
         DS_inflation = np.mean(brt['DS'][inflation_mask & (epsilon > 0) & (epsilon < 1)])
@@ -1818,7 +1820,7 @@ def run_analysis(pot=None):
     # Prefer analytic predictions (correct pivot) over numerical (may have wrong pivot)
     ns_best = ns_brt if not np.isnan(ns_brt) else (pk_result['ns'] if pk_result is not None else np.nan)
     r_best = r_brt if not np.isnan(r_brt) else (pk_result.get('r', np.nan) if pk_result is not None else np.nan)
-    alpha_s_num = pk_result.get('alpha_s', np.nan) if pk_result is not None else np.nan
+    _alpha_s_num = pk_result.get('alpha_s', np.nan) if pk_result is not None else np.nan
     if not np.isnan(ns_best):
         ns_ok = abs(ns_best - _NS_PLANCK) < 0.01
         print("    Planck 2018: n_s = {:.3f} +/- 0.004 -> {} (model n_s = {{:.4f}})".format(

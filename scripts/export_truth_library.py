@@ -96,7 +96,7 @@ def main():
         phase = PHASE_MAP.get(domain_id, 0)
 
         anchors_dict = data.get("anchors", {})
-        derived_dict = data.get("derived", {})
+        _derived_dict = data.get("derived", {})
         verif = data.get("verification", {})
 
         n_anchors = len(anchors_dict)

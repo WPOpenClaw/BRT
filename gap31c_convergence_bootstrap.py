@@ -32,7 +32,7 @@ RESULTS_DIR = ROOT / "public" / "results"
 
 # Import constants from gap31b
 sys.path.insert(0, str(ROOT))
-from gap31b_shuffle_deep import CARBON, IRON, FULL_TARGETS, make_scanner
+from gap31b_shuffle_deep import CARBON, IRON, FULL_TARGETS, make_scanner  # noqa: E402
 
 # ══════════════════════════════════════════════════════════════════════════
 # CONVERGENCE INDEX COMPUTATION
@@ -131,7 +131,7 @@ def leave_one_domain_out(constants):
     domains = sorted(set(v["domain"] for v in constants.values()))
     names = list(constants.keys())
     N = len(names)
-    sizes = [max(5, N // 3), max(10, 2 * N // 3), N]
+    _sizes = [max(5, N // 3), max(10, 2 * N // 3), N]
 
     results = []
     count_fn = make_scanner(FULL_TARGETS)

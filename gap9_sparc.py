@@ -110,7 +110,7 @@ def V_mond(V_bar, r_kpc, a0=_A0_MOND):
     y = g_bar / a0
     # Simple interpolating function
     nu = 0.5 + 0.5 * np.sqrt(1 + 4.0 / y)
-    V_mond = V_bar * nu**0.25  # V_MOND² = V_bar² × ν → V = V_bar × ν^0.5...
+    _V_mond = V_bar * nu**0.25  # V_MOND² = V_bar² × ν → V = V_bar × ν^0.5...
     # Actually: g_obs = g_bar × ν(g_bar/a₀), so V² = V_bar² × ν
     return V_bar * np.sqrt(nu)
 

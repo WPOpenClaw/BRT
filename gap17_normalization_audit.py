@@ -629,7 +629,7 @@ def main():
         if os.path.exists(default_file):
             print(f"  Found {default_file}, loading...")
             sl2cfoam_data = load_sl2cfoam_data(default_file)
-            use_placeholder = False
+            _use_placeholder = False
         else:
             sl2cfoam_data = generate_placeholder_data()
 

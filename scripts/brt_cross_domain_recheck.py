@@ -107,7 +107,7 @@ def level1_structural():
     x_test = 1.5  # μB/k_BT
     M_ratio = math.tanh(x_test)
     DeltaS_test = math.tanh(x_test)
-    match = abs(M_ratio - DeltaS_test) < 1e-15
+    _match = abs(M_ratio - DeltaS_test) < 1e-15
     checks.append({
         "domain": "Statistical Mechanics",
         "function": "M/M_s = tanh(μB/k_BT)",
@@ -323,7 +323,7 @@ def level1_structural():
     print("  [BNDG] Hill function: gene expression bounded + sigmoidal")
 
     print()
-    n_bounding = len(checks)
+    _n_bounding = len(checks)
     n_exact_tanh = sum(1 for c in checks if c["match"] in ["IDENTICAL", "CONTAINS tanh", "ISOMORPHIC"])
     n_bounded = sum(1 for c in checks if c["passed"])
     print("  STRUCTURAL RESULTS:")
@@ -406,7 +406,7 @@ def level2_numerical():
 
     dL_BRT_z1 = integrate_dL(1.0)
     # ΛCDM at z=1 (Planck 2018): d_L ≈ 6607 Mpc
-    dL_LCDM_z1 = integrate_dL(1.0)  # Same integral but with ΔS
+    _dL_LCDM_z1 = integrate_dL(1.0)  # Same integral but with ΔS
     # Pure ΛCDM (ΔS=0):
     def integrate_dL_LCDM(z_max, n=10000):
         dz = z_max / n

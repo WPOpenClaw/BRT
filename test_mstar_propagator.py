@@ -449,7 +449,7 @@ def test_propagator_pole():
     G0 = G_values[0]
     Gprime0 = -sum(V_J[j] / (alpha * j * (j + 1))**2 for j in j_vals)
     mstar_sq_eff = -G0 / Gprime0
-    Z_eff = G0 * mstar_sq_eff / (mstar_sq_eff)  # = G(0)... let me redo
+    _Z_eff = G0 * mstar_sq_eff / (mstar_sq_eff)  # = G(0)... let me redo
 
     # Better: fit Z and m*² from G(0) and G(p²_test)
     p2_test = 1e-5
@@ -591,7 +591,7 @@ def main():
     print()
 
     G0 = test_G0_convergence()
-    mstar = test_mstar_computation(G0)
+    _mstar = test_mstar_computation(G0)
     test_j1_dominance(G0)
     test_power_law_consistency()
     test_kernel_sensitivity()

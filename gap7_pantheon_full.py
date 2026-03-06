@@ -57,8 +57,11 @@ try:
     c_kms = COSMO["c_km_s"]
     rd_fid = COSMO["rd_fid_Mpc"]
 except ImportError:
-    H0 = 67.36; Om = 0.3153; OL = 0.6847
-    c_kms = 299792.458; rd_fid = 147.09
+    H0 = 67.36
+    Om = 0.3153
+    OL = 0.6847
+    c_kms = 299792.458
+    rd_fid = 147.09
 
 # ── BRT model ─────────────────────────────────────────────────────────
 def E(z):
@@ -189,12 +192,12 @@ def load_covariance(indices, n_total=1701):
 
     # Verify positive definite via Cholesky
     try:
-        L = np.linalg.cholesky(C_sub)
+        _L = np.linalg.cholesky(C_sub)
         print("    Cholesky decomposition: OK (positive definite)")
     except np.linalg.LinAlgError:
         print("    WARNING: Matrix not positive definite, adding regularization")
         C_sub += 1e-10 * np.eye(n_sub)
-        L = np.linalg.cholesky(C_sub)
+        _L = np.linalg.cholesky(C_sub)
 
     return C_sub
 
