@@ -1,0 +1,101 @@
+{
+  "script": "gap3_sensitivity.py",
+  "domain": "cosmology",
+  "status": "derived",
+  "parameters": {
+    "alpha": 0.03,
+    "beta": 0.5,
+    "gamma_fid": 0.14
+  },
+  "gamma_determination": {
+    "gamma_approx": 0.139794,
+    "gamma_exact": 0.140452,
+    "target_deltaS_gal": 0.15,
+    "delta_gal": 100000.0,
+    "z_form": 2.0
+  },
+  "structure_predictions": [
+    {
+      "name": "Cosmological background",
+      "delta": 0,
+      "z_form": null,
+      "status": "Input",
+      "deltaS": {
+        "gamma_0.12": "cosmological",
+        "gamma_0.14": "cosmological",
+        "gamma_0.16": "cosmological"
+      }
+    },
+    {
+      "name": "Dwarf galaxy (\u03b4~10\u00b3)",
+      "delta": 1000.0,
+      "z_form": 3.0,
+      "status": "Predicted",
+      "deltaS": {
+        "gamma_0.12": 0.082295,
+        "gamma_0.14": 0.094421,
+        "gamma_0.16": 0.108309
+      }
+    },
+    {
+      "name": "Galaxy disk (MW-class)",
+      "delta": 100000.0,
+      "z_form": 2.0,
+      "status": "Fitted (\u03b3)",
+      "deltaS": {
+        "gamma_0.12": 0.118868,
+        "gamma_0.14": 0.149233,
+        "gamma_0.16": 0.187059
+      }
+    },
+    {
+      "name": "Galaxy outskirts (\u03b4~10\u00b3)",
+      "delta": 1000.0,
+      "z_form": 2.0,
+      "status": "Predicted",
+      "deltaS": {
+        "gamma_0.12": 0.068626,
+        "gamma_0.14": 0.078756,
+        "gamma_0.16": 0.090366
+      }
+    },
+    {
+      "name": "Massive elliptical (\u03b4~10\u2074)",
+      "delta": 10000.0,
+      "z_form": 4.0,
+      "status": "Predicted",
+      "deltaS": {
+        "gamma_0.12": 0.120215,
+        "gamma_0.14": 0.144221,
+        "gamma_0.16": 0.172856
+      }
+    },
+    {
+      "name": "Cluster core (Bullet)",
+      "delta": 5000.0,
+      "z_form": 0.3,
+      "status": "Predicted",
+      "deltaS": {
+        "gamma_0.12": 0.021745,
+        "gamma_0.14": 0.025782,
+        "gamma_0.16": 0.030567
+      }
+    },
+    {
+      "name": "Cluster outskirts",
+      "delta": 500,
+      "z_form": 0.3,
+      "status": "Predicted",
+      "deltaS": {
+        "gamma_0.12": 0.0165,
+        "gamma_0.14": 0.018684,
+        "gamma_0.16": 0.021157
+      }
+    }
+  ],
+  "candidate_derivations": {
+    "1/(2d+1)": 0.1429,
+    "1/(2d)": 0.1667,
+    "Pade_z2": 0.1667
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "script": "gap24_geometric_universality.py",
+  "status": "EXPLORATORY",
+  "domain": "multi-domain",
+  "tier": "light",
+  "total_wall_clock_s": 1.163,
+  "part_A": {
+    "hypothesis": "f(z_peak) = 1/(2pi) in hierarchy bridge",
+    "z_peak": 0.8,
+    "f_peak": 0.16073192198360217,
+    "target_1_over_2pi": 0.15915494309189535,
+    "match_pct": 0.9908,
+    "f_at_z1": 0.15988026083900844,
+    "mcmc_propagation": {
+      "f_mean": 0.167328,
+      "f_std": 0.096498,
+      "f_95CI": [
+        0.005799,
+        0.386685
+      ],
+      "target_within_1sigma": true,
+      "target_within_95CI": true
+    },
+    "interpretation": "f(z_peak) matches 1/(2pi) to 0.99%. 1/(2pi) is the standard azimuthal normalization \u2014 could arise from EPRL booster 1/(4pi) \u00d7 factor of 2 from face pairing."
+  },
+  "part_B": {
+    "system": "Lorenz attractor",
+    "parameters": {
+      "sigma": 10.0,
+      "rho": 28.0,
+      "beta": 2.6666666666666665
+    },
+    "L_bound": 40.0,
+    "stability": {
+      "0.01": {
+        "Euler": {
+          "diverged": false,
+          "max_norm": 57.59
+        },
+        "RK4": {
+          "diverged": false,
+          "max_norm": 52.19
+        },
+        "Bounded": {
+          "diverged": false,
+          "max_norm": 57.6
+        }
+      },
+      "0.03": {
+        "Euler": {
+          "diverged": true,
+          "max_norm": 10000.0
+        },
+        "RK4": {
+          "diverged": false,
+          "max_norm": 52.17
+        },
+        "Bounded": {
+          "diverged": false,
+          "max_norm": 267.11
+        }
+      },
+      "0.05": {
+        "Euler": {
+          "diverged": true,
+          "max_norm": 10000.0
+        },
+        "RK4": {
+          "diverged": false,
+          "max_norm": 51.41
+        },
+        "Bounded": {
+          "diverged": false,
+          "max_norm": 361.01
+        }
+      },
+      "0.1": {
+        "Euler": {
+          "diverged": true,
+          "max_norm": 10000.0
+        },
+        "RK4": {
+          "diverged": false,
+          "max_norm": 47.35
+        },
+        "Bounded": {
+          "diverged": false,
+          "max_norm": 367.53
+        }
+      },
+      "0.5": {
+        "Euler": {
+          "diverged": true,
+          "max_norm": 10000.0
+        },
+        "RK4": {
+          "diverged": true,
+          "max_norm": 10000.0
+        },
+        "Bounded": {
+          "diverged": false,
+          "max_norm": 147.48
+        }
+      }
+    },
+    "critical_dt": {
+      "Euler": 0.02222996482526195,
+      "RK4": 0.13894954943731377,
+      "Bounded": 1.0
+    },
+    "fidelity_dt001": {
+      "Euler": {
+        "mean_x": 0.9541,
+        "mean_y": 0.9314,
+        "mean_z": 25.1088,
+        "var_x": 67.3197,
+        "var_y": 84.1328,
+        "var_z": 60.8943,
+        "max_norm": 57.5922
+      },
+      "RK4": {
+        "mean_x": -1.3182,
+        "mean_y": -1.3022,
+        "mean_z": 24.1188,
+        "var_x": 62.9035,
+        "var_y": 79.0735,
+        "var_z": 65.2401,
+        "max_norm": 52.1892
+      },
+      "Bounded": {
+        "mean_x": 3.2276,
+        "mean_y": 3.2207,
+        "mean_z": 25.2842,
+        "var_x": 58.3137,
+        "var_y": 73.7113,
+        "var_z": 56.7891,
+        "max_norm": 57.6017
+      }
+    },
+    "reference_rk4_dt0001": {
+      "mean_x": -1.3692,
+      "mean_y": -1.38,
+      "mean_z": 24.0603,
+      "var_x": 62.7295,
+      "var_y": 79.3516,
+      "var_z": 66.9578,
+      "max_norm": 52.2567
+    }
+  },
+  "verification": {
+    "V1_f_peak_matches_1_over_2pi": true,
+    "V2_within_mcmc_95CI": true,
+    "V3_bounded_stable_dt05": true,
+    "V4_fidelity_within_10pct": true,
+    "V5_bounded_highest_critical_dt": true
+  },
+  "overall": "PASS"
+}

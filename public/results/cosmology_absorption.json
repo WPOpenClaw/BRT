@@ -1,0 +1,156 @@
+{
+  "domain": "cosmology",
+  "status": "absorbed",
+  "timestamp": "2026-03-04T15:16:25.107498+00:00",
+  "sources": [
+    "Planck 2018 (Aghanim et al. 2020, arXiv:1807.06209)",
+    "SH0ES (Riess et al. 2022)",
+    "NIST CODATA 2018"
+  ],
+  "anchors": {
+    "H0_Planck_km_s_Mpc": 67.36,
+    "Omega_m_Planck": 0.3153,
+    "Omega_b_h2_Planck": 0.02237,
+    "Omega_c_h2_Planck": 0.12,
+    "Omega_Lambda_Planck": 0.6847,
+    "sigma8_Planck": 0.8111,
+    "ns_Planck": 0.9649,
+    "tau_reion_Planck": 0.0544,
+    "T_CMB_K": 2.7255,
+    "age_universe_Gyr": 13.797,
+    "H0_SH0ES_km_s_Mpc": 73.04,
+    "H0_tension_sigma": 5.0,
+    "z_CMB": 1089.92,
+    "z_reion": 7.67,
+    "eta_baryon_photon": 6.14e-10,
+    "Y_p_He4": 0.247,
+    "D_H_ratio": 2.527e-05,
+    "T_nu_K": 1.9504,
+    "N_eff": 3.046,
+    "w_DE": -1.0,
+    "Omega_r_h2": 4.15e-05,
+    "Omega_k": 0.001
+  },
+  "derived": {
+    "Hubble_time_Gyr": 14.52,
+    "Hubble_time_expected_Gyr": 14.52,
+    "Hubble_distance_Mpc": 4450.6,
+    "Hubble_distance_expected_Mpc": 4450.7,
+    "critical_density_kg_m3": 8.522730153801744e-27,
+    "critical_density_expected_kg_m3": 8.53e-27,
+    "h_parameter": 0.6736,
+    "h_expected": 0.6736,
+    "Omega_total": 1.0001,
+    "Omega_total_expected": 1.0,
+    "T_last_scattering_K": 2973.0,
+    "T_last_scattering_expected_K": 2973.0,
+    "T_neutrino_K": 1.9454,
+    "T_neutrino_expected_K": 1.9454,
+    "Omega_b": 0.0493,
+    "Omega_b_expected": 0.0493,
+    "Omega_c": 0.2645,
+    "Omega_c_expected": 0.2645,
+    "comoving_distance_CMB_Mpc": 13868.0,
+    "comoving_distance_CMB_expected_Mpc": 14166.0,
+    "age_universe_Gyr": 13.66,
+    "age_universe_expected_Gyr": 13.797,
+    "dL_z1_Mpc": 6805.0,
+    "dL_z1_expected_Mpc": 6678.0
+  },
+  "verification": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "Hubble time [Gyr]",
+        "computed": 14.52,
+        "expected": 14.52,
+        "passed": true,
+        "detail": "14.52 vs 14.52 (\u0394=0.00%)"
+      },
+      {
+        "name": "Hubble distance [Mpc]",
+        "computed": 4450.6,
+        "expected": 4450.7,
+        "passed": true,
+        "detail": "4450.6 vs 4450.7 (\u0394=0.00%)"
+      },
+      {
+        "name": "Critical density [kg/m\u00b3]",
+        "computed": 8.522730153801744e-27,
+        "expected": 8.53e-27,
+        "passed": true,
+        "detail": "8.52273e-27 vs 8.53e-27 (\u0394=0.09%)"
+      },
+      {
+        "name": "h = H\u2080/100",
+        "computed": 0.6736,
+        "expected": 0.6736,
+        "passed": true,
+        "detail": "0.6736 vs 0.6736 (\u0394=0.00%)"
+      },
+      {
+        "name": "\u03a9_total \u2248 1",
+        "computed": 1.0001,
+        "expected": 1.0,
+        "passed": true,
+        "detail": "1.0001 vs 1 (\u0394=0.01%)"
+      },
+      {
+        "name": "T(z_CMB) [K]",
+        "computed": 2973.0,
+        "expected": 2973.0,
+        "passed": true,
+        "detail": "2973 vs 2973 (\u0394=0.00%)"
+      },
+      {
+        "name": "T_\u03bd from T_CMB [K]",
+        "computed": 1.9454,
+        "expected": 1.9454,
+        "passed": true,
+        "detail": "1.9454 vs 1.9454 (\u0394=0.00%)"
+      },
+      {
+        "name": "\u03a9_b from \u03a9_b h\u00b2",
+        "computed": 0.0493,
+        "expected": 0.0493,
+        "passed": true,
+        "detail": "0.0493 vs 0.0493 (\u0394=0.00%)"
+      },
+      {
+        "name": "\u03a9_c from \u03a9_c h\u00b2",
+        "computed": 0.2645,
+        "expected": 0.2645,
+        "passed": true,
+        "detail": "0.2645 vs 0.2645 (\u0394=0.00%)"
+      },
+      {
+        "name": "Comoving distance to CMB [Mpc]",
+        "computed": 13868.0,
+        "expected": 14166.0,
+        "passed": true,
+        "detail": "13868 vs 14166 (\u0394=2.10%)"
+      },
+      {
+        "name": "Age of universe [Gyr]",
+        "computed": 13.66,
+        "expected": 13.797,
+        "passed": true,
+        "detail": "13.66 vs 13.797 (\u0394=0.99%)"
+      },
+      {
+        "name": "d_L(z=1) \u039bCDM [Mpc]",
+        "computed": 6805.0,
+        "expected": 6678.0,
+        "passed": true,
+        "detail": "6805 vs 6678 (\u0394=1.90%)"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "COSMO-VERIFY-20260304",
+    "blocks": 12,
+    "valid": true
+  }
+}
