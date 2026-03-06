@@ -20,7 +20,9 @@
 
 ## Data Flow
 
-    gap scripts -> results/ -> export_results.py -> src/data/python-results/*.json -> frontend
+    gap scripts -> public/results/           (full JSON/PNG output)
+    run_pipeline.py -> results/              (timestamped run logs, gitignored)
+    export_results.py -> src/data/python-results/ + public/results/  (9 curated app JSONs)
 
 ## Data Files (`data/external/`)
 
