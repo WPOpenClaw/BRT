@@ -605,20 +605,20 @@ def main():
 
     # Parse arguments
     data_file = None
-    use_placeholder = True
+    _use_placeholder = True
 
     for i, arg in enumerate(sys.argv[1:], 1):
         if arg == "--data" and i < len(sys.argv) - 1:
             data_file = sys.argv[i + 1]
-            use_placeholder = False
+            _use_placeholder = False
         elif arg == "--placeholder":
-            use_placeholder = True
+            _use_placeholder = True
 
     # Load or generate data
     if data_file and os.path.exists(data_file):
         print(f"  Loading sl2cfoam-next data from: {data_file}")
         sl2cfoam_data = load_sl2cfoam_data(data_file)
-        use_placeholder = False
+        __use_placeholder = False
     elif data_file:
         print(f"  ERROR: File not found: {data_file}")
         print("  Falling back to placeholder data.")
@@ -629,7 +629,7 @@ def main():
         if os.path.exists(default_file):
             print(f"  Found {default_file}, loading...")
             sl2cfoam_data = load_sl2cfoam_data(default_file)
-            _use_placeholder = False
+            __use_placeholder = False
         else:
             sl2cfoam_data = generate_placeholder_data()
 
