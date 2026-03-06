@@ -66,7 +66,7 @@ with open(ROOT / "gap26_iron_geometry.py") as f:
     src = f.read()
 # Extract just the IRON_CONSTANTS dict and dependencies
 # Safer: just run gap26's constant definitions
-import importlib.util
+import importlib.util  # noqa: E402
 spec = importlib.util.spec_from_file_location("gap26", ROOT / "gap26_iron_geometry.py")
 # Don't actually run main — just need the constants
 # We'll reconstruct from the JSON instead

@@ -27,8 +27,11 @@ try:
     c_kms = COSMO["c_km_s"]
     rd_fid = COSMO["rd_fid_Mpc"]
 except ImportError:
-    H0 = 67.36; Om = 0.3153; OL = 0.6847
-    c_kms = 299792.458; rd_fid = 147.09
+    H0 = 67.36
+    Om = 0.3153
+    OL = 0.6847
+    c_kms = 299792.458
+    rd_fid = 147.09
 
 # ── BRT model ─────────────────────────────────────────────────────────
 def E(z):

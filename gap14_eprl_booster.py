@@ -39,8 +39,8 @@ from sympy import Rational, N as sym_N
 mpmath.mp.prec = 256
 
 # ─── Physical Constants ───
-import sys as _sys
-from pathlib import Path as _Path
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 try:
     from scripts.constants import LQG

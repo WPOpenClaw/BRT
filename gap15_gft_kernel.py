@@ -68,8 +68,8 @@ import mpmath
 mpmath.mp.prec = 256
 
 # ─── Physical Constants ───
-import sys as _sys
-from pathlib import Path as _Path
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 try:
     from scripts.constants import LQG
@@ -106,8 +106,8 @@ KINETIC_ADHOC = {
 # Instead, we reimplement the 3 shared functions identically.
 # These are verified to match gap14 by verify_all_claims.py (Tier 3).
 
-from sympy.physics.wigner import clebsch_gordan
-from sympy import Rational, N as sym_N
+from sympy.physics.wigner import clebsch_gordan  # noqa: E402
+from sympy import Rational, N as sym_N  # noqa: E402
 
 cg_cache = {}
 

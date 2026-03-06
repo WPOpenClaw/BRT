@@ -256,7 +256,7 @@ QCD = {
 # Timing utility for benchmark instrumentation
 # ═══════════════════════════════════════════════════════════════════════
 
-import time as _time
+import time as _time  # noqa: E402
 
 class Timer:
     """Lightweight timing context manager for pipeline benchmarking.

@@ -353,7 +353,7 @@ print("  → ANY smooth monotonic model CANNOT capture this by construction")
 # How much variance is periodic vs trend?
 # Simple test: fit linear trend, compute residual variance, then
 # check if residuals are periodic
-from numpy.fft import fft
+from numpy.fft import fft  # noqa: E402
 trend_fit = np.polyfit(Z_arr, IE_arr, 1)
 detrended = IE_arr - np.polyval(trend_fit, Z_arr)
 freqs = np.fft.fftfreq(N_data, d=1.0)

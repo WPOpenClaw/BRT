@@ -1470,7 +1470,7 @@ def verify_delta_expansion():
     Uses mpmath for arbitrary precision if available.
     """
     try:
-        from mpmath import mp, mpf, diff
+        from mpmath import mp
         mp.dps = 50
         print("\n    [mpmath verification at 50-digit precision]")
     except ImportError:

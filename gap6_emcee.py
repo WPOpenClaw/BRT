@@ -33,15 +33,18 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
-    from scripts.constants import COSMO, Timer
+    from scripts.constants import COSMO
     H0 = COSMO["H0_Planck_km_s_Mpc"]
     Om = COSMO["Omega_m"]
     OL = COSMO["Omega_Lambda"]
     c_kms = COSMO["c_km_s"]
     rd_fid = COSMO["rd_fid_Mpc"]
 except ImportError:
-    H0 = 67.36; Om = 0.3153; OL = 0.6847
-    c_kms = 299792.458; rd_fid = 147.09
+    H0 = 67.36
+    Om = 0.3153
+    OL = 0.6847
+    c_kms = 299792.458
+    rd_fid = 147.09
 
 # ── BRT model ─────────────────────────────────────────────────────────
 def E(z):

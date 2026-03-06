@@ -219,8 +219,12 @@ def integrate(stepper, dt, T, x0=(1.0, 1.0, 1.0), max_norm=1e4):
             break
 
         peak_norm = max(peak_norm, norm)
-        sum_x += x; sum_y += y; sum_z += z
-        sum_x2 += x*x; sum_y2 += y*y; sum_z2 += z*z
+        sum_x += x
+        sum_y += y
+        sum_z += z
+        sum_x2 += x*x
+        sum_y2 += y*y
+        sum_z2 += z*z
         n_valid += 1
 
     if n_valid > 0:
