@@ -419,17 +419,17 @@ def measure_refinement_stability():
     # per constant than the originals did — the manifold is converging
     superlinear = n_match_ratio > n_const_ratio
 
-    print(f"  Layer 1 (core 8 domains):")
+    print("  Layer 1 (core 8 domains):")
     print(f"    Constants: {len(LAYER1_CONSTANTS)}")
     print(f"    Matches:   {len(m1)} ({n1_cross} cross-domain)")
     print(f"    Domains:   {len(d1_all)}, connected: {d1_conn}")
     print()
-    print(f"  Layer 1+2 (full 13 domains):")
+    print("  Layer 1+2 (full 13 domains):")
     print(f"    Constants: {len(full_constants)}")
     print(f"    Matches:   {len(m_full)} ({n_full_cross} cross-domain)")
     print(f"    Domains:   {len(d_full_all)}, connected: {d_full_conn}")
     print()
-    print(f"  REFINEMENT METRICS:")
+    print("  REFINEMENT METRICS:")
     print(f"    Constants growth:     {n_const_ratio:.2f}x ({len(LAYER1_CONSTANTS)} → {len(full_constants)})")
     print(f"    Match growth:         {n_match_ratio:.2f}x ({len(m1)} → {len(m_full)})")
     print(f"    Cross-domain growth:  {n_cross_ratio:.2f}x ({n1_cross} → {n_full_cross})")
@@ -440,16 +440,16 @@ def measure_refinement_stability():
 
     # Connectivity preservation
     if d1_conn and d_full_conn:
-        print(f"    Connectivity:         PRESERVED (connected → connected)")
+        print("    Connectivity:         PRESERVED (connected → connected)")
         new_domains = d_full_all - d1_all
         print(f"    New domains added:    {len(new_domains)} — {', '.join(sorted(new_domains))}")
-        print(f"    All integrated:       YES (graph remains fully connected)")
+        print("    All integrated:       YES (graph remains fully connected)")
     elif not d1_conn and d_full_conn:
-        print(f"    Connectivity:         GAINED (fragmented → connected)")
+        print("    Connectivity:         GAINED (fragmented → connected)")
     elif d1_conn and not d_full_conn:
-        print(f"    Connectivity:         LOST (connected → fragmented) ← WARNING")
+        print("    Connectivity:         LOST (connected → fragmented) ← WARNING")
     else:
-        print(f"    Connectivity:         NONE (fragmented in both layers)")
+        print("    Connectivity:         NONE (fragmented in both layers)")
     print()
 
     # Convergence index = (match_growth / constant_growth) - 1
@@ -492,7 +492,7 @@ def measure_refinement_stability():
     overlap = top5_l1_names & top5_full_names
     print()
     print(f"    Top-5 overlap: {len(overlap)}/5 individual targets retained")
-    print(f"    → Individual targets shuffle as new integer scales enter")
+    print("    → Individual targets shuffle as new integer scales enter")
     print()
 
     # CLUSTER-LEVEL stability (more meaningful than individual targets)
@@ -529,7 +529,7 @@ def measure_refinement_stability():
     print(f"    Clusters surviving: {clusters_surviving}/3")
     print(f"    → {'STABLE' if clusters_surviving == 3 else 'PARTIALLY STABLE' if clusters_surviving >= 2 else 'UNSTABLE'} "
           f"cluster structure")
-    print(f"    Note: individual targets shuffle; CLUSTER STRUCTURE is what persists")
+    print("    Note: individual targets shuffle; CLUSTER STRUCTURE is what persists")
     print()
 
     return {
@@ -609,7 +609,7 @@ def main():
     for cname, cinfo in CLUSTERS.items():
         print(f"  {cname}")
         print(f"    {cinfo['description']}")
-        print(f"    Evidence:")
+        print("    Evidence:")
         for e in cinfo["evidence"]:
             print(f"      • {e}")
         print()
@@ -618,12 +618,12 @@ def main():
     b_vals = [2.22, 1043.0/470.0, 2.24]
     b_mean = np.mean(b_vals)
     b_std = np.std(b_vals)
-    print(f"  Cluster B internal statistics:")
+    print("  Cluster B internal statistics:")
     print(f"    Values: {', '.join(f'{v:.4f}' for v in b_vals)}")
     print(f"    Mean:   {b_mean:.4f}")
     print(f"    Std:    {b_std:.4f} ({b_std/b_mean*100:.2f}% relative)")
     print(f"    Range:  {max(b_vals) - min(b_vals):.4f}")
-    print(f"    → Three independent measurements from magnetic, thermal,")
+    print("    → Three independent measurements from magnetic, thermal,")
     print(f"      and quantum gravity domains cluster within {b_std/b_mean*100:.1f}%")
     print()
 

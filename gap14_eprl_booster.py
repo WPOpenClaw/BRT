@@ -32,7 +32,7 @@ References:
 import numpy as np
 import mpmath
 from sympy.physics.wigner import clebsch_gordan
-from sympy import Rational, sqrt as sym_sqrt, N as sym_N
+from sympy import Rational, N as sym_N
 
 # 256-bit precision for EPRL vertex amplitudes (upgraded from 128-bit;
 # external verification identified rounding at float64 display boundaries)
@@ -52,13 +52,13 @@ except ImportError:
 print("=" * 70)
 print("PROVENANCE")
 print("=" * 70)
-print(f"  Script:       gap14_eprl_booster.py")
+print("  Script:       gap14_eprl_booster.py")
 print(f"  γ (Immirzi):  {gamma_immirzi} (isolated horizon entropy)")
 print(f"  Precision:    {mpmath.mp.prec}-bit (mpmath)")
-print(f"  Quadrature:   tanh-sinh, r ∈ [0, 20]")
-print(f"  Truncation:   Δl = 0 (captures ~50% of full EPRL amplitude)")
-print(f"  Normalisation: Speziale (2017) arXiv:1609.01632, Eq. 44")
-print(f"  CG source:    sympy.physics.wigner.clebsch_gordan (exact rational)")
+print("  Quadrature:   tanh-sinh, r ∈ [0, 20]")
+print("  Truncation:   Δl = 0 (captures ~50% of full EPRL amplitude)")
+print("  Normalisation: Speziale (2017) arXiv:1609.01632, Eq. 44")
+print("  CG source:    sympy.physics.wigner.clebsch_gordan (exact rational)")
 print()
 
 
@@ -411,11 +411,11 @@ for model_name, K_func in kinetic_models.items():
         print(f"    Error vs C_obs = {C_obs}: {err_pct:+.2f}%")
 
         if abs(err_pct) < 2.0:
-            print(f"    *** CONSISTENT with BRT prediction ***")
+            print("    *** CONSISTENT with BRT prediction ***")
         elif j0 == 0.5:
-            print(f"    Note: j₀ = 1/2 reproduces known Gielen (2016) result")
+            print("    Note: j₀ = 1/2 reproduces known Gielen (2016) result")
         else:
-            print(f"    Note: j₀ ≠ 2, see discussion below")
+            print("    Note: j₀ ≠ 2, see discussion below")
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -590,7 +590,7 @@ print("IMPLICATIONS FOR j₀ ROBUSTNESS:")
 print()
 print(f"  With V_j ~ j^(-{alpha_fit:.2f}) and Laplacian K_j ~ j^2:")
 print(f"    V_j / K_j ~ j^(-{alpha_fit + 2:.2f})  (strongly decreasing)")
-print(f"    → j₀ = 1 is ROBUST against small perturbations in Δl=0")
+print("    → j₀ = 1 is ROBUST against small perturbations in Δl=0")
 print()
 
 # What enhancement would Δl>0 need to shift j₀ to 2?
@@ -600,11 +600,11 @@ if 1.0 in V_j and 2.0 in V_j:
     ratio_VK_1 = V_j[1.0] / K1
     ratio_VK_2 = V_j[2.0] / K2
     enhancement_needed = ratio_VK_1 / ratio_VK_2
-    print(f"  To shift j₀ from 1 to 2 (Laplacian kernel):")
+    print("  To shift j₀ from 1 to 2 (Laplacian kernel):")
     print(f"    V(1)/K(1) = {V_j[1.0]:.3e}/{K1} = {ratio_VK_1:.3e}")
     print(f"    V(2)/K(2) = {V_j[2.0]:.3e}/{K2} = {ratio_VK_2:.3e}")
     print(f"    Δl>0 would need to enhance V(2)/V(1) ratio by {enhancement_needed:.1f}×")
-    print(f"    This provides a quantitative target for full EPRL vertex computation.")
+    print("    This provides a quantitative target for full EPRL vertex computation.")
     print()
 
 print("  VALIDATION STATUS (per EPRL-SIMULATION-PLAN.md criteria):")

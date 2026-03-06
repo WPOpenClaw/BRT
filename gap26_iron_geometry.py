@@ -25,7 +25,6 @@ Status: EXPLORATORY — geometric census, interpretation required
 """
 
 import sys
-import os
 import json
 import math
 import time

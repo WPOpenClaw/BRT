@@ -241,14 +241,14 @@ for z in [7, 8, 9, 10, 12, 15]:
     # BRT interpretation: inferred M* is corrected by factor (1 - ΔS)
     print(f"z = {z:2d}: ΔS = {ds:.4f} → {correction_pct:.1f}% stellar mass correction")
 
-print(f"\nLabbé et al. (2023): 6 galaxies at z=7-9 with log(M*/M☉) = 10.0-10.9")
-print(f"  Star formation efficiency ε ≡ M*/M_h × f_b > 0.5 (exceeds 2× theoretical max)")
+print("\nLabbé et al. (2023): 6 galaxies at z=7-9 with log(M*/M☉) = 10.0-10.9")
+print("  Star formation efficiency ε ≡ M*/M_h × f_b > 0.5 (exceeds 2× theoretical max)")
 print(f"  BRT at z=8: ΔS = {DeltaS(8, 0.03, 0.5):.4f} → {DeltaS(8, 0.03, 0.5)*100:.1f}% reduction")
 print(f"  Corrected ε: 0.5 × (1 - {DeltaS(8, 0.03, 0.5):.4f}) = {0.5*(1-DeltaS(8, 0.03, 0.5)):.3f}")
-print(f"\nBoylan-Kolchin (2023): masses exceed baryon budget by 2-5×")
+print("\nBoylan-Kolchin (2023): masses exceed baryon budget by 2-5×")
 print(f"  BRT at z=12: ΔS = {DeltaS(12, 0.03, 0.5):.4f} → {DeltaS(12, 0.03, 0.5)*100:.1f}% correction")
-print(f"  3% floor: least-massive outlier still requires ΔS ≥ 0.03")
-print(f"  10% ceiling: ΔS > 0.10 overshoots mass functions at z=4-6")
+print("  3% floor: least-massive outlier still requires ΔS ≥ 0.03")
+print("  10% ceiling: ΔS > 0.10 overshoots mass functions at z=4-6")
 
 # ─── TikZ contour coordinates ───
 print()

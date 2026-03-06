@@ -114,13 +114,13 @@ record_test("Isotope abundances sum to 100%", "Isotopes",
 # BRT interpretation: Fe-56 dominance (91.75%) is a saturation
 # The abundance distribution is EXTREMELY peaked — bounded by nuclear stability
 print(f"\n  Fe-56 dominance: {91.754}% of all iron")
-print(f"  Shannon entropy of abundance distribution:")
+print("  Shannon entropy of abundance distribution:")
 abundances = [iso["abundance_pct"] / 100 for iso in ISOTOPES.values()]
 H_iso = -sum(p * math.log2(p) for p in abundances if p > 0)
 H_max = math.log2(4)  # maximum entropy for 4 isotopes
 print(f"    H = {H_iso:.4f} bits (of {H_max:.4f} max)")
 print(f"    Compression: {1 - H_iso/H_max:.1%} — highly non-uniform")
-print(f"    → Nuclear stability SELECTS Fe-56 overwhelmingly")
+print("    → Nuclear stability SELECTS Fe-56 overwhelmingly")
 
 # Test: Fe-54 neutron number is magic
 record_test("Fe-54 N=28 is magic number", "Isotopes",
@@ -230,8 +230,8 @@ lh_values = [p["latent_heat_kJ_mol"] for p in PHASES]
 print(f"\n  Latent heat hierarchy: {lh_values}")
 print(f"  Ratio L_melt/L_alpha-gamma = {13.81/0.90:.1f}x")
 print(f"  Ratio L_boil/L_melt = {340.0/13.81:.1f}x")
-print(f"  → Each phase boundary carries MORE energy but ALL are FINITE")
-print(f"  → BRT: ΔS at each transition is bounded, magnitude increases")
+print("  → Each phase boundary carries MORE energy but ALL are FINITE")
+print("  → BRT: ΔS at each transition is bounded, magnitude increases")
 
 # Test: phase transition temperatures are in correct order
 for i in range(len(T_values) - 1):
@@ -247,10 +247,10 @@ record_test("T_Curie < T_melt (magnetism lost before melting)", "Phases",
 # Re-entrant BCC: alpha(BCC) -> gamma(FCC) -> delta(BCC)
 # This is remarkable — iron RETURNS to BCC after an FCC excursion
 # BRT interpretation: the system oscillates between bounded states
-print(f"\n  RE-ENTRANT BCC: alpha(BCC, <1185K) -> gamma(FCC) -> delta(BCC, >1667K)")
+print("\n  RE-ENTRANT BCC: alpha(BCC, <1185K) -> gamma(FCC) -> delta(BCC, >1667K)")
 print(f"  FCC window: {1667 - 1185} K wide")
 print(f"  FCC fraction of solid range: {(1667-1185)/(1811-0)*100:.1f}%")
-print(f"  → Iron's preferred structure is BCC; FCC is an intermediate excursion")
+print("  → Iron's preferred structure is BCC; FCC is an intermediate excursion")
 
 phase_data = {
     "transitions": all_transitions,
@@ -286,7 +286,7 @@ MOSSBAUER = {
     "f_4K": 0.925,              # Recoil-free fraction at 4.2K
 }
 
-print(f"  Fe-57 Mossbauer transition: I=1/2 -> I*=3/2")
+print("  Fe-57 Mossbauer transition: I=1/2 -> I*=3/2")
 print(f"  Gamma energy: {MOSSBAUER['gamma_energy_keV']} keV")
 print(f"  Natural linewidth: {MOSSBAUER['natural_linewidth_eV']:.2e} eV")
 print(f"  Energy resolution: {MOSSBAUER['natural_linewidth_eV'] / (MOSSBAUER['gamma_energy_keV'] * 1e3):.2e}")
@@ -296,11 +296,11 @@ print()
 # f = exp(-k²<x²>) where <x²> is mean-square displacement
 # At T=0: f -> 1 (fully recoil-free); at T -> inf: f -> 0
 # This is EXACTLY a bounded response to temperature
-print(f"  Recoil-free fraction (Lamb-Mossbauer factor):")
+print("  Recoil-free fraction (Lamb-Mossbauer factor):")
 print(f"    f(4.2K)  = {MOSSBAUER['f_4K']}")
 print(f"    f(300K)  = {MOSSBAUER['f_300K']}")
 print(f"    Ratio:     {MOSSBAUER['f_300K']/MOSSBAUER['f_4K']:.4f}")
-print(f"    → f is BOUNDED in [0,1] — exactly BRT structure")
+print("    → f is BOUNDED in [0,1] — exactly BRT structure")
 print()
 
 # The recoil-free fraction follows Debye model:
@@ -312,11 +312,11 @@ M_Fe57 = 56.9353928 * 1.66053906660e-27  # kg
 E_recoil = E_gamma_J**2 / (2 * M_Fe57 * c**2)
 E_recoil_eV = E_recoil / e_ch
 
-print(f"  Recoil energy E_R:")
+print("  Recoil energy E_R:")
 print(f"    E_R = E_gamma^2 / (2Mc^2) = {E_recoil_eV:.6e} eV")
 print(f"    E_R / E_gamma = {E_recoil_eV / (MOSSBAUER['gamma_energy_keV']*1e3):.6e}")
 print(f"    → Recoil is {E_recoil_eV/(MOSSBAUER['natural_linewidth_eV']):.0f}x the natural linewidth")
-print(f"    → Without recoil-free effect, Mossbauer spectroscopy impossible!")
+print("    → Without recoil-free effect, Mossbauer spectroscopy impossible!")
 print()
 
 # Verify recoil-free fraction from Debye model
@@ -332,24 +332,24 @@ record_test("Mossbauer f(300K) Debye model", "Mossbauer",
 # Hyperfine field — bounded by the maximum atomic magnetic field
 # B_hf = 33 T is one of the largest internal fields in any material
 B_hf = MOSSBAUER["B_hf_300K_T"]
-print(f"  Hyperfine magnetic field at Fe-57 nucleus:")
+print("  Hyperfine magnetic field at Fe-57 nucleus:")
 print(f"    B_hf(300K) = {B_hf} T")
 print(f"    B_hf(4.2K) = {MOSSBAUER['B_hf_4K_T']} T")
-print(f"    This is ~660,000x Earth's magnetic field (0.05 mT)")
-print(f"    Yet it is BOUNDED — it cannot exceed the atomic-scale limit")
+print("    This is ~660,000x Earth's magnetic field (0.05 mT)")
+print("    Yet it is BOUNDED — it cannot exceed the atomic-scale limit")
 print()
 
 # Mossbauer energy resolution is spectacularly high
 resolution = MOSSBAUER["natural_linewidth_eV"] / (MOSSBAUER["gamma_energy_keV"] * 1e3)
 print(f"  Energy resolution: ΔE/E = {resolution:.2e}")
-print(f"  This is the HIGHEST energy resolution in all of spectroscopy")
-print(f"  Equivalent to measuring the width of a hair from Earth to Moon distance")
+print("  This is the HIGHEST energy resolution in all of spectroscopy")
+print("  Equivalent to measuring the width of a hair from Earth to Moon distance")
 
 # Key ratio: gamma energy / Kalpha energy
 gamma_ka_ratio = 14.4 / 6.4
 print(f"\n  E_Mossbauer / E_Kalpha = {gamma_ka_ratio:.4f} = {14.4/6.4:.4f}")
 print(f"    = 9/4 = {9/4:.4f} ({abs(gamma_ka_ratio - 9/4)/(9/4)*100:.2f}% off)")
-print(f"    → Simple fraction! Nuclear (14.4 keV) vs atomic (6.4 keV) scales")
+print("    → Simple fraction! Nuclear (14.4 keV) vs atomic (6.4 keV) scales")
 
 record_test("E_Mossbauer/E_Kalpha ~ 9/4", "Mossbauer",
             gamma_ka_ratio, 2.25, 0.1, "")
@@ -405,7 +405,7 @@ shell_labels = (
     ["1s"] * 2
 )
 
-print(f"  Iron ionization energies (NIST ASD / CRC):")
+print("  Iron ionization energies (NIST ASD / CRC):")
 print(f"  {'IE':>4s}  {'Shell':>5s}  {'Energy (eV)':>12s}  {'ΔIE (eV)':>10s}  {'Ratio':>8s}")
 print("  " + "-" * 50)
 
@@ -499,32 +499,32 @@ J_val = 4
 g_J = 1 + (J_val*(J_val+1) + S_val*(S_val+1) - L_val*(L_val+1)) / (2*J_val*(J_val+1))
 mu_eff_free = g_J * math.sqrt(J_val * (J_val + 1))
 
-print(f"  Ground state: [Ar] 3d^6 4s^2")
-print(f"  Term symbol: ^5D_4")
+print("  Ground state: [Ar] 3d^6 4s^2")
+print("  Term symbol: ^5D_4")
 print(f"    S = {S_val}, L = {L_val}, J = {J_val}")
 print(f"    Lande g-factor g_J = {g_J:.4f}")
 print(f"    Free-ion mu_eff = g_J * sqrt(J(J+1)) = {mu_eff_free:.4f} mu_B")
-print(f"    Experimental (solid): ~5.4 mu_B (orbital quenching)")
-print(f"    Measured per atom: 2.22 mu_B (ordered ferromagnet)")
+print("    Experimental (solid): ~5.4 mu_B (orbital quenching)")
+print("    Measured per atom: 2.22 mu_B (ordered ferromagnet)")
 print()
 
 # Spin-orbit coupling
 zeta_3d = 400  # cm^-1 for neutral Fe
-print(f"  Spin-orbit coupling constant zeta(3d):")
+print("  Spin-orbit coupling constant zeta(3d):")
 print(f"    Fe(0):   ~{zeta_3d} cm^-1")
-print(f"    Fe(II):  ~430 cm^-1")
-print(f"    Fe(III): ~460 cm^-1")
+print("    Fe(II):  ~430 cm^-1")
+print("    Fe(III): ~460 cm^-1")
 
 # Convert to energy
 zeta_eV = zeta_3d * 1.23984e-4  # cm^-1 to eV
 print(f"    Fe(0) in eV: {zeta_eV:.5f} eV")
 print(f"    Ratio zeta/IE1 = {zeta_eV/7.9024:.6f}")
 print(f"    → Spin-orbit is {7.9024/zeta_eV:.0f}x smaller than ionization")
-print(f"    → It's a PERTURBATION — bounded correction to the main energy")
+print("    → It's a PERTURBATION — bounded correction to the main energy")
 print()
 
 # Crystal field
-print(f"  Crystal field splitting 10Dq (octahedral):")
+print("  Crystal field splitting 10Dq (octahedral):")
 cf_data = {
     "Fe2+_high_spin": {"10Dq_cm-1": 10400, "complex": "[Fe(H2O)6]2+"},
     "Fe3+_high_spin": {"10Dq_cm-1": 13700, "complex": "[Fe(H2O)6]3+"},
@@ -541,12 +541,12 @@ for name, cf in cf_data.items():
 # transition controlled by 10Dq vs pairing energy
 # For Fe2+: pairing energy P ≈ 17600 cm^-1
 P_pair = 17600  # cm^-1
-print(f"\n  SPIN CROSSOVER (high-spin <-> low-spin):")
+print("\n  SPIN CROSSOVER (high-spin <-> low-spin):")
 print(f"    Pairing energy P(Fe2+) ≈ {P_pair} cm^-1")
 print(f"    High-spin when 10Dq < P: {10400} < {P_pair} (YES -> high spin)")
 print(f"    Low-spin when 10Dq > P: {33000} > {P_pair} (YES -> low spin)")
-print(f"    Crossover at 10Dq ≈ P: the spin state SWITCHES")
-print(f"    → This is a BOUNDED binary transition — exactly tanh-like")
+print("    Crossover at 10Dq ≈ P: the spin state SWITCHES")
+print("    → This is a BOUNDED binary transition — exactly tanh-like")
 
 # Test: g_J calculation
 record_test("Lande g-factor g_J = 1.5 for ^5D_4", "Electron Config",
@@ -734,9 +734,9 @@ print(f"    IE1 / (2pi) = {r8:.4f} eV")
 
 # Record the most interesting finding
 print(f"\n  STANDOUT: IE1/BE_A = {r3:.4f} vs alpha_k = 7/8 = 0.875")
-print(f"    Iron's first ionization energy / nuclear binding per nucleon")
+print("    Iron's first ionization energy / nuclear binding per nucleon")
 print(f"    matches the EPRL coherent-state width correction at {abs(r3-7/8)/(7/8)*100:.2f}%")
-print(f"    This bridges ATOMIC and NUCLEAR scales through a BRT constant")
+print("    This bridges ATOMIC and NUCLEAR scales through a BRT constant")
 
 record_test("IE1/BE_A ~ alpha_k = 7/8", "Cross-Layer",
             r3, 0.875, 5.0, "ratio")
@@ -781,17 +781,17 @@ for t in results["tests"]:
 print()
 
 print("  IRON DEEP STRUCTURE — 5 NEW LAYERS:")
-print(f"    1. Isotopes:      4 stable, Fe-56 dominates at 91.75% (Fe-54 has N=28 magic)")
+print("    1. Isotopes:      4 stable, Fe-56 dominates at 91.75% (Fe-54 has N=28 magic)")
 print(f"    2. Phases:        5 transitions, re-entrant BCC, FCC window = {482} K")
-print(f"    3. Mossbauer:     Fe-57 at 14.4 keV, E_Moss/E_Ka = 9/4, f bounded in [0,1]")
-print(f"    4. Ionization:    26 stages, staircase of bounded plateaus")
-print(f"    5. Electron:      ^5D_4, g_J = 3/2 exact, spin crossover is binary bounded")
+print("    3. Mossbauer:     Fe-57 at 14.4 keV, E_Moss/E_Ka = 9/4, f bounded in [0,1]")
+print("    4. Ionization:    26 stages, staircase of bounded plateaus")
+print("    5. Electron:      ^5D_4, g_J = 3/2 exact, spin crossover is binary bounded")
 print()
 print("  KEY FINDING:")
 print(f"    IE1(Fe) / BE_A(Fe-56) = {r3:.4f} ≈ 7/8 = alpha_k")
-print(f"    → Atomic and nuclear scales linked through EPRL coherent-state width")
-print(f"    → Same constant (7/8) that dominates the gap26 iron glyph")
-print(f"    → Reported as COINCIDENCE (exploratory); FDR testing in gap26 framework")
+print("    → Atomic and nuclear scales linked through EPRL coherent-state width")
+print("    → Same constant (7/8) that dominates the gap26 iron glyph")
+print("    → Reported as COINCIDENCE (exploratory); FDR testing in gap26 framework")
 print()
 print("  BOUNDED SATURATION appears at EVERY SCALE:")
 print("    Nuclear (BE/A saturates) → Atomic (IE staircase) → ")

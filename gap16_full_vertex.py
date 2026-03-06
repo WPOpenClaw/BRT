@@ -437,12 +437,12 @@ def section6_summary(V_table, Dl_max, is_mock):
     enhancement = V_ratio_full / V_ratio_0 if V_ratio_0 > 0 else 0
 
     print("  DERIVATION CHAIN STATUS:")
-    print(f"    C = √(12π)/√(1+γ²) × √α_k")
-    print(f"        Factor 1: √(12π) = 6.1394       [DERIVED — Barrett 2009]")
-    print(f"        Factor 2: 1/√(1+γ²) = 0.9725    [DERIVED — EPRL simplicity]")
-    print(f"        Factor 3: √α_k where j₀→α_k     [THIS COMPUTATION]")
+    print("    C = √(12π)/√(1+γ²) × √α_k")
+    print("        Factor 1: √(12π) = 6.1394       [DERIVED — Barrett 2009]")
+    print("        Factor 2: 1/√(1+γ²) = 0.9725    [DERIVED — EPRL simplicity]")
+    print("        Factor 3: √α_k where j₀→α_k     [THIS COMPUTATION]")
     print()
-    print(f"  KEY RATIOS:")
+    print("  KEY RATIOS:")
     print(f"    V(2)/V(1) at Dl=0:          {V_ratio_0:.4f}")
     print(f"    V(2)/V(1) at Dl={best_Dl:d}:         {V_ratio_full:.4f}")
     print(f"    Enhancement:                {enhancement:.1f}×")
@@ -455,7 +455,7 @@ def section6_summary(V_table, Dl_max, is_mock):
         alpha_k = 1 - 1 / (8 * j0)
         C = np.sqrt(12 * np.pi) / np.sqrt(1 + GAMMA**2) * np.sqrt(alpha_k)
         print(f"  VERDICT: j₀ = 2, C = {C:.4f} ({(C/C_OBS-1)*100:+.2f}% from C_obs)")
-        print(f"  THE DERIVATION CHAIN IS CLOSED.")
+        print("  THE DERIVATION CHAIN IS CLOSED.")
     else:
         j0 = 1
         alpha_k = 1 - 1 / (8 * j0)
@@ -463,8 +463,8 @@ def section6_summary(V_table, Dl_max, is_mock):
         print(f"  VERDICT: j₀ = 1, C = {C:.4f} ({(C/C_OBS-1)*100:+.2f}% from C_obs)")
         gap = K_ratio / V_ratio_full
         print(f"  Gap: V(2)/V(1) needs {gap:.1f}× more enhancement to shift j₀.")
-        print(f"  Possible sources: K_j at higher Dl, {{15j}}/{{6j}} corrections,")
-        print(f"  or structural gap requiring holographic renormalization.")
+        print("  Possible sources: K_j at higher Dl, {15j}/{6j} corrections,")
+        print("  or structural gap requiring holographic renormalization.")
     print()
 
 
@@ -484,10 +484,10 @@ def main():
     print("=" * 70)
     print("PROVENANCE")
     print("=" * 70)
-    print(f"  Script:       gap16_full_vertex.py")
+    print("  Script:       gap16_full_vertex.py")
     print(f"  γ (Immirzi):  {GAMMA}")
-    print(f"  V_j(Dl=0):    gap14_eprl_booster.py (verified)")
-    print(f"  K_j(Dl=0):    gap15_gft_kernel.py (EPRL propagator)")
+    print("  V_j(Dl=0):    gap14_eprl_booster.py (verified)")
+    print("  K_j(Dl=0):    gap15_gft_kernel.py (EPRL propagator)")
     print()
 
     if use_mock:
@@ -501,8 +501,8 @@ def main():
         data = load_data(data_file)
     else:
         print(f"  ERROR: Data file '{data_file}' not found.")
-        print(f"  Run with --mock for synthetic data, or generate real data with:")
-        print(f"    julia gap16_sl2cfoam_bridge.jl gap16_config.json")
+        print("  Run with --mock for synthetic data, or generate real data with:")
+        print("    julia gap16_sl2cfoam_bridge.jl gap16_config.json")
         sys.exit(1)
 
     Dl_max = data.get("Dl_max", 15)

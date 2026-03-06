@@ -30,7 +30,6 @@ import json
 import math
 import sys
 import time
-import numpy as np
 from pathlib import Path
 from collections import defaultdict
 
@@ -491,12 +490,12 @@ def main():
     print()
     print(f"  CLUSTERS DETECTED IN CARBON: {clusters_detected}/3")
     if clusters_detected == 3:
-        print(f"  → ALL THREE iron clusters present in carbon!")
-        print(f"  → The geometry is NOT element-specific — it's universal.")
+        print("  → ALL THREE iron clusters present in carbon!")
+        print("  → The geometry is NOT element-specific — it's universal.")
     elif clusters_detected >= 2:
-        print(f"  → Majority of iron clusters present — partial universality.")
+        print("  → Majority of iron clusters present — partial universality.")
     else:
-        print(f"  → Iron clusters do NOT generalize to carbon.")
+        print("  → Iron clusters do NOT generalize to carbon.")
     print()
 
     record_test("Iron clusters detected in carbon", "Cluster Detection",

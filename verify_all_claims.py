@@ -30,7 +30,6 @@ Claims verified:
 
 import argparse
 import math
-import os
 import re
 import subprocess
 import sys

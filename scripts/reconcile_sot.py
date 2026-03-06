@@ -17,9 +17,7 @@ Exit codes:
 """
 
 import json
-import os
 import sys
-import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 

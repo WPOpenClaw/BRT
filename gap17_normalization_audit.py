@@ -97,12 +97,12 @@ J_VALUES = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
 print("=" * 70)
 print("PROVENANCE")
 print("=" * 70)
-print(f"  Script:        gap17_normalization_audit.py")
+print("  Script:        gap17_normalization_audit.py")
 print(f"  γ (Immirzi):   {GAMMA} (isolated horizon entropy)")
-print(f"  V_j source:    gap14_eprl_booster.py (verified)")
-print(f"  K_j source:    gap15_gft_kernel.py (verified)")
+print("  V_j source:    gap14_eprl_booster.py (verified)")
+print("  K_j source:    gap15_gft_kernel.py (verified)")
 print(f"  C_obs:         {C_OBS}")
-print(f"  sl2cfoam ref:  Gozzini (2021) arXiv:2107.13952")
+print("  sl2cfoam ref:  Gozzini (2021) arXiv:2107.13952")
 print()
 
 
@@ -145,13 +145,13 @@ def load_sl2cfoam_data(filepath):
     gamma_file = data.get("gamma", 0)
     if abs(gamma_file - GAMMA) > 1e-6:
         print(f"  WARNING: γ mismatch — file has {gamma_file}, expected {GAMMA}")
-        print(f"  This MUST be resolved before results are physical.")
+        print("  This MUST be resolved before results are physical.")
 
     # Document face/edge amplitude conventions for normalization audit
     face_amp = data.get("face_amplitude", "unknown")
     edge_amp = data.get("edge_amplitude", "unknown")
     vertex_type = data.get("vertex_type", "unknown")
-    print(f"  sl2cfoam conventions:")
+    print("  sl2cfoam conventions:")
     print(f"    vertex_type:    {vertex_type}")
     print(f"    face_amplitude: {face_amp}")
     print(f"    edge_amplitude: {edge_amp}")
@@ -273,7 +273,7 @@ def step1_lock_normalization(sl2cfoam_data):
     R_std = np.std(valid_ratios)
     R_cv = R_std / R_mean if R_mean > 0 else float('inf')  # coefficient of variation
 
-    print(f"  R(j) for j ≥ 1:")
+    print("  R(j) for j ≥ 1:")
     print(f"    Mean:  {R_mean:.6f}")
     print(f"    Std:   {R_std:.6f}")
     print(f"    CV:    {R_cv:.4f}  (coefficient of variation)")
@@ -284,18 +284,18 @@ def step1_lock_normalization(sl2cfoam_data):
     if R_cv < CONSTANCY_THRESHOLD:
         c = R_mean
         print(f"  RESULT: R(j) is approximately constant (CV < {CONSTANCY_THRESHOLD:.0%})")
-        print(f"  ──────────────────────────────────────")
+        print("  ──────────────────────────────────────")
         print(f"  │  c = {c:.6f}                       │")
-        print(f"  ──────────────────────────────────────")
+        print("  ──────────────────────────────────────")
         print()
         print(f"  Interpretation: gap14 normalization is off by factor c = {c:.4f}")
         print(f"  Corrected spectrum: V_j^{'{corrected}'} = {c:.4f} × V_j^{'{gap14}'}")
     else:
         c = None
         print(f"  RESULT: R(j) varies significantly (CV = {R_cv:.2%} > {CONSTANCY_THRESHOLD:.0%})")
-        print(f"  The normalization is j-dependent — gap14 power law needs refitting.")
+        print("  The normalization is j-dependent — gap14 power law needs refitting.")
         print()
-        print(f"  Refitting V_j with sl2cfoam amplitudes...")
+        print("  Refitting V_j with sl2cfoam amplitudes...")
 
         # Refit power law: log(A_v) = log(a) + b*log(j) for j >= 1
         js_fit = [j for j in J_VALUES if j >= 1.0 and j in ratios]
@@ -306,9 +306,9 @@ def step1_lock_normalization(sl2cfoam_data):
             b, log_a = np.polyfit(log_j, log_A, 1)
             a = np.exp(log_a)
             print(f"  Refitted power law: V_j ~ {a:.4f} × j^({b:.2f})")
-            print(f"  (Compare gap14: V ~ 0.203 × j^(-2.24))")
+            print("  (Compare gap14: V ~ 0.203 × j^(-2.24))")
         else:
-            print(f"  Not enough data points for refit (need ≥ 2 for j ≥ 1)")
+            print("  Not enough data points for refit (need ≥ 2 for j ≥ 1)")
 
     return c, ratios
 
@@ -386,7 +386,7 @@ def step2_recompute_mstar(c, alpha_star=ALPHA_STAR_DEFAULT):
     m_star_laplacian = 1.48 * c_eff * alpha_star
     m_star_eprl_note = "requires α convention from EPRL kernel"
 
-    print(f"  Induced mass m*:")
+    print("  Induced mass m*:")
     print(f"    Laplacian:  m* ≈ 1.48 × c × α* = 1.48 × {c_eff:.6f} × α*"
           f" = {m_star_laplacian:.6f} × α*")
     print(f"    EPRL:       {m_star_eprl_note}")
@@ -447,7 +447,7 @@ def step3_kernel_convention(c, m_star_alpha):
     print()
 
     # For now, present the ratio form (convention-independent)
-    print(f"  Convention-independent result:")
+    print("  Convention-independent result:")
     print(f"    m* = {m_star_alpha:.6f} × α*")
     print(f"    m*/m_Pl = {m_star_alpha:.6f} × (α* in Planck units)")
     print()
@@ -473,9 +473,9 @@ def step4_j0_and_C(c):
     # j₀ determination
     print("  j₀ = argmax(V_j / K_j):")
     print()
-    print(f"  NOTE: c cancels in V_j/K_j IF K_j is also rescaled by c.")
-    print(f"        If only V_j is rescaled (K_j from gap15 unchanged),")
-    print(f"        j₀ shifts proportional to the j-dependence of c.")
+    print("  NOTE: c cancels in V_j/K_j IF K_j is also rescaled by c.")
+    print("        If only V_j is rescaled (K_j from gap15 unchanged),")
+    print("        j₀ shifts proportional to the j-dependence of c.")
     print()
 
     ratios = {}
@@ -496,7 +496,7 @@ def step4_j0_and_C(c):
     alpha_k = 1 - 1 / (8 * j0)
     C_pred = np.sqrt(12 * np.pi) / np.sqrt(1 + GAMMA**2) * np.sqrt(alpha_k)
 
-    print(f"  Holographic coefficient:")
+    print("  Holographic coefficient:")
     print(f"    α_k = 1 - 1/(8·j₀) = 1 - 1/{8*j0:.0f} = {alpha_k:.6f}")
     print(f"    C = √(12π)/√(1+γ²) × √α_k = {C_pred:.4f}")
     print(f"    C_obs = {C_OBS}")
@@ -504,12 +504,12 @@ def step4_j0_and_C(c):
     print()
 
     if j0 == 1.0:
-        print(f"  j₀ = 1 (same as Δl=0 result from gap14)")
-        print(f"  The 3.2% gap persists. Higher-Δl data may shift j₀ to 2.")
+        print("  j₀ = 1 (same as Δl=0 result from gap14)")
+        print("  The 3.2% gap persists. Higher-Δl data may shift j₀ to 2.")
         print(f"  At j₀ = 2: C = {np.sqrt(12*np.pi)/np.sqrt(1+GAMMA**2)*np.sqrt(1-1/16):.4f}"
               f" (0.1% match)")
     elif j0 == 2.0:
-        print(f"  j₀ = 2 — higher-Δl contributions have shifted the peak!")
+        print("  j₀ = 2 — higher-Δl contributions have shifted the peak!")
         print(f"  C = {C_pred:.4f} vs C_obs = {C_OBS} → {abs(C_pred - C_OBS)/C_OBS*100:.1f}% gap")
 
     return j0, C_pred
@@ -552,12 +552,12 @@ def print_summary(c, G0, G0_eprl, m_star, j0, C_pred, sl2cfoam_data):
         print("    3. Re-run this script with --data gap17_sl2cfoam_data.json")
     elif c is not None:
         print(f"    1. c = {c:.4f} is locked. Propagate to gap14/gap15 outputs.")
-        print(f"    2. Choose kernel convention (A/B/C) for α in Planck units.")
-        print(f"    3. Compute m*/m_Pl and compare to M* ~ 10^{{-61}} target.")
+        print("    2. Choose kernel convention (A/B/C) for α in Planck units.")
+        print("    3. Compute m*/m_Pl and compare to M* ~ 10^{-61} target.")
     else:
-        print(f"    1. c is j-dependent → refit V_j power law from sl2cfoam data.")
-        print(f"    2. Recompute G(0) and m* with refitted spectrum.")
-        print(f"    3. Check if j₀ shifts with corrected spectrum.")
+        print("    1. c is j-dependent → refit V_j power law from sl2cfoam data.")
+        print("    2. Recompute G(0) and m* with refitted spectrum.")
+        print("    3. Check if j₀ shifts with corrected spectrum.")
 
     print()
 
@@ -621,7 +621,7 @@ def main():
         use_placeholder = False
     elif data_file:
         print(f"  ERROR: File not found: {data_file}")
-        print(f"  Falling back to placeholder data.")
+        print("  Falling back to placeholder data.")
         sl2cfoam_data = generate_placeholder_data()
     else:
         # Check for default data file

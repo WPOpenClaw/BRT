@@ -20,7 +20,6 @@ Outputs:
 """
 
 import json
-import math
 import sys
 from pathlib import Path
 from collections import defaultdict
@@ -457,7 +456,7 @@ for g in GROWTH["trajectory"]:
           f"{g['connected']} connected")
 print()
 print(f"  Scaling: {57/33:.2f}x constants -> {1069/416:.2f}x matches (superlinear)")
-print(f"  Stability: dominant target (7/8) preserved, full connectivity preserved")
+print("  Stability: dominant target (7/8) preserved, full connectivity preserved")
 print()
 
 # Print the killer table

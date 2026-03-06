@@ -37,7 +37,6 @@ References:
 """
 
 import sys
-import os
 import json
 import math
 import time
@@ -149,7 +148,7 @@ def main():
     print(f"  log₁₀(M_Pl/M*) = {log10_R:.2f}")
     print()
     print(f"  M*/M_Pl     = {M_star_derived_eV/m_Pl_eV:.4e}")
-    print(f"  ≈ √(ρ_Λ/ρ_Pl) — the cosmological constant hierarchy")
+    print("  ≈ √(ρ_Λ/ρ_Pl) — the cosmological constant hierarchy")
     print()
 
     # Also show with observed M*
@@ -248,7 +247,7 @@ def main():
     print("  The hierarchy bridge gives the RIGHT AMPLITUDE (f ~ O(0.1–0.5))")
     print("  but overpredicts at high z because:")
     print()
-    print(f"    ΔS_predicted ~ √(ρ(z)/ρ_c) × (M_Pl/M*)  grows as ~ (1+z)^(3/2)")
+    print("    ΔS_predicted ~ √(ρ(z)/ρ_c) × (M_Pl/M*)  grows as ~ (1+z)^(3/2)")
     print(f"    ΔS_eff = αz/(1+βz)                       saturates at α/β = {saturation:.4f}")
     print()
     print("  The SATURATION is the tanh bound |ΔS| < 1 doing its job:")
@@ -297,13 +296,13 @@ def main():
     enhancement_sat = saturation / ds_lqg_z0
     log_enh_sat = math.log10(enhancement_sat)
 
-    print(f"  At z=1:")
+    print("  At z=1:")
     print(f"    ΔS_eff     = {ds_eff_z1:.4e}")
     print(f"    ΔS_LQG     = {ds_lqg_z1:.4e}")
     print(f"    Enhancement = {enhancement_z1:.4e}")
     print(f"    log₁₀      = {log_enh_z1:.2f}")
     print()
-    print(f"  Saturation vs z≈0:")
+    print("  Saturation vs z≈0:")
     print(f"    ΔS_eff(sat) = {saturation:.4f}")
     print(f"    ΔS_LQG(0)   = {ds_lqg_z0:.4e}")
     print(f"    Enhancement  = {enhancement_sat:.4e}")
@@ -311,7 +310,7 @@ def main():
     print()
     print(f"  SOURCE_OF_TRUTH says '10⁵⁸' — actual enhancement is ~10^{log_enh_z1:.1f}")
     print(f"  M_Pl/M* = 10^{log10_R:.1f}")
-    print(f"  These are the SAME hierarchy (within O(1) geometric factor)")
+    print("  These are the SAME hierarchy (within O(1) geometric factor)")
     print()
 
     # ═════════════════════════════════════════════════════════════════
@@ -331,8 +330,8 @@ def main():
     print(f"  Gap = {gap_frac*100:.2f}%")
     print()
     print(f"  ΔS_eff(z=12, MCMC) = {ds_eff_z12*100:.2f}%")
-    print(f"  JWST allowed range: [3%, 10%]")
-    print(f"  M* gap sits at lower bound of JWST range: CONSISTENT")
+    print("  JWST allowed range: [3%, 10%]")
+    print("  M* gap sits at lower bound of JWST range: CONSISTENT")
     print()
 
     # ═════════════════════════════════════════════════════════════════

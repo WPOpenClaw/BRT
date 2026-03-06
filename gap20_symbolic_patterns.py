@@ -39,13 +39,11 @@ Provenance:
 """
 
 import sys
-import os
 import json
 import math
 import time
 import numpy as np
 from pathlib import Path
-from itertools import combinations
 from collections import defaultdict
 
 # ── Shared constants (Truth Library) ──────────────────────────────────
@@ -793,7 +791,7 @@ def main():
     print(f"  Constants: {len(constants)}")
     print(f"  Pairs: {n_pairs:,}")
     print(f"  Targets: {len(TARGETS)}")
-    print(f"  Tolerance: 0.2% (log10)")
+    print("  Tolerance: 0.2% (log10)")
     print(f"  FDR threshold: q={FDR_Q}")
     print(f"  Null expected matches: ~{int(null_expected):,}")
     print(f"  Observed raw matches: {len(raw_matches):,}")

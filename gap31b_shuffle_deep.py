@@ -20,7 +20,6 @@ import sys
 import time
 import numpy as np
 from pathlib import Path
-from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "public" / "results"

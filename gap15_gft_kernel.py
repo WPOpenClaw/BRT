@@ -60,8 +60,6 @@ References:
 """
 
 import json
-import sys
-import os
 import time
 import numpy as np
 import mpmath
@@ -194,13 +192,13 @@ def boosted_pair(j, i_int, M, r_mp, d_cache, gamma=GAMMA):
 print("=" * 70)
 print("PROVENANCE")
 print("=" * 70)
-print(f"  Script:       gap15_gft_kernel.py")
+print("  Script:       gap15_gft_kernel.py")
 print(f"  γ (Immirzi):  {GAMMA} (isolated horizon entropy)")
 print(f"  Precision:    {mpmath.mp.prec}-bit (mpmath)")
-print(f"  Quadrature:   tanh-sinh, r ∈ [0, 20]")
-print(f"  Truncation:   Δl = 0 (captures ~50% of full EPRL amplitude)")
-print(f"  Normalisation: Speziale (2017) arXiv:1609.01632, Eq. 44")
-print(f"  CG source:    sympy.physics.wigner.clebsch_gordan (exact rational)")
+print("  Quadrature:   tanh-sinh, r ∈ [0, 20]")
+print("  Truncation:   Δl = 0 (captures ~50% of full EPRL amplitude)")
+print("  Normalisation: Speziale (2017) arXiv:1609.01632, Eq. 44")
+print("  CG source:    sympy.physics.wigner.clebsch_gordan (exact rational)")
 print()
 
 print("=" * 70)
@@ -409,7 +407,7 @@ print()
 # Normalize K_j^EPRL to compare scaling with ad hoc models
 # Use j=1 as reference point
 K1_eprl = K_j_eprl[1.0]
-print(f"EPRL Kinetic Kernel K_j (Δl=0):")
+print("EPRL Kinetic Kernel K_j (Δl=0):")
 print(f"  {'j':>5s}  {'K_j^EPRL':>14s}  {'K_j/K(1)':>10s}  {'4j(j+1)':>8s}  {'ratio':>10s}")
 print("  " + "-" * 55)
 
@@ -478,7 +476,7 @@ if ratios_eprl:
     err_pct = (C_pred_eprl / C_OBS - 1) * 100
 
     print()
-    print(f"  RESULT (EPRL kernel, Δl=0):")
+    print("  RESULT (EPRL kernel, Δl=0):")
     print(f"    j₀ = {j0_eprl}")
     print(f"    α_k = 1 - 1/(8×{j0_eprl}) = {alpha_k_eprl:.6f}")
     print(f"    C = √(12π)/√(1+γ²) × √α_k = {C_pred_eprl:.4f}")
@@ -614,14 +612,14 @@ if ratios_eprl:
     print("=" * 70)
     print()
     print(f"  j₀ (EPRL kernel) = {j0_eprl}")
-    print(f"  j₀ (Laplacian)   = 1.0")
+    print("  j₀ (Laplacian)   = 1.0")
     if j0_eprl == 1.0:
-        print(f"  → Same result. EPRL propagator has similar j-scaling to Laplacian.")
+        print("  → Same result. EPRL propagator has similar j-scaling to Laplacian.")
         print(f"  → Need higher-Δl or {'{'}15j{'}'}/{'{'}6j{'}'} corrections to distinguish.")
     elif j0_eprl == 2.0:
-        print(f"  → EPRL kernel shifts j₀ from 1 to 2!")
+        print("  → EPRL kernel shifts j₀ from 1 to 2!")
         print(f"  → C = {C_pred_eprl:.4f} vs C_obs = {C_OBS} ({err_pct:+.2f}%)")
-        print(f"  → Derivation chain CLOSED (pending open questions above).")
+        print("  → Derivation chain CLOSED (pending open questions above).")
     print()
     print(f"  C_pred = {C_pred_eprl:.4f}  (C_obs = {C_OBS})")
     print(f"  Discrepancy: {err_pct:+.2f}%")

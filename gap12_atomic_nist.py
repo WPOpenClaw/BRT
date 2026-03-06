@@ -26,7 +26,7 @@ BRT's tanh form captures anything the periodicity doesn't.
 """
 
 import numpy as np
-from scipy.optimize import differential_evolution, minimize
+from scipy.optimize import differential_evolution
 import sys
 from pathlib import Path
 import warnings
@@ -311,7 +311,7 @@ print("=" * 70)
 brt3 = [r for r in results if "BRT-B" in r["name"]][0]
 null3 = sorted([r for r in results if r["n_params"] == 3 and "BRT" not in r["name"]],
                key=lambda x: x["rmse"])
-print(f"\n  3-parameter models:")
+print("\n  3-parameter models:")
 print(f"    BRT-B:   RMSE = {brt3['rmse']:.3f} eV  χ²/dof = {brt3['chi2_dof']:.3f}")
 for n in null3:
     delta = brt3["rmse"] - n["rmse"]
@@ -325,7 +325,7 @@ brt4 = sorted([r for r in results if "BRT" in r["name"] and r["n_params"] == 4],
 null4 = sorted([r for r in results if r["n_params"] == 4 and "BRT" not in r["name"]],
                key=lambda x: x["rmse"])
 if brt4 and null4:
-    print(f"\n  4-parameter models:")
+    print("\n  4-parameter models:")
     for b in brt4:
         print(f"    {b['name'][:40]:40s}  RMSE = {b['rmse']:.3f} eV")
     for n in null4:
@@ -348,7 +348,7 @@ print(f"  Noble gas IE:  {[f'{ie:.1f}' for ie in noble_ie]}")
 print(f"  Alkali IE:     {[f'{ie:.1f}' for ie in alkali_ie]}")
 print(f"  Peak-to-trough ratio: {max(noble_ie)/min(alkali_ie):.1f}×")
 print(f"  This periodic structure spans {max(noble_ie) - min(alkali_ie):.1f} eV")
-print(f"  → ANY smooth monotonic model CANNOT capture this by construction")
+print("  → ANY smooth monotonic model CANNOT capture this by construction")
 
 # How much variance is periodic vs trend?
 # Simple test: fit linear trend, compute residual variance, then
@@ -363,7 +363,7 @@ pos_mask = freqs > 0
 dominant_freq = freqs[pos_mask][np.argmax(power[pos_mask])]
 dominant_period = 1.0 / dominant_freq if dominant_freq > 0 else np.inf
 print(f"\n  FFT dominant period in detrended IE: {dominant_period:.1f} elements")
-print(f"  (Expected: ~8 for rows 2-3, ~18 for rows 4-5)")
+print("  (Expected: ~8 for rows 2-3, ~18 for rows 4-5)")
 
 # Fraction of variance in periodic vs smooth
 total_var = np.var(IE_arr)
@@ -426,8 +426,8 @@ print(f"  AIC interpretation: {aic_verdict}")
 brt_b = [r for r in results if "BRT-B" in r["name"]][0]
 pade_null = [r for r in results if "Padé" in r["name"]][0]
 if abs(brt_b["rmse"] - pade_null["rmse"]) < 0.001:
-    print(f"\n  NOTE: BRT-B k/(1+mZ+nZ²) IS the Padé null model — same formula.")
-    print(f"  The 'BRT' label adds no physics; it's just a rational function.")
+    print("\n  NOTE: BRT-B k/(1+mZ+nZ²) IS the Padé null model — same formula.")
+    print("  The 'BRT' label adds no physics; it's just a rational function.")
 
 # Overall
 print("\n  " + "-" * 60)
@@ -461,11 +461,11 @@ print(f"\n  OVERALL VERDICT: {overall}")
 print(f"  Reason: {reason}")
 
 if overall in ("FAIL", "MARGINAL"):
-    print(f"\n  Recommendation: The atomic sector should be labeled as")
-    print(f"  'illustrative analogy' not 'empirical test'. The BRT tanh")
-    print(f"  bound has no special role here — any smooth function of Z")
-    print(f"  fits equally well (or better). The periodic table's structure")
-    print(f"  comes from quantum shell filling, not from any drift variable.")
+    print("\n  Recommendation: The atomic sector should be labeled as")
+    print("  'illustrative analogy' not 'empirical test'. The BRT tanh")
+    print("  bound has no special role here — any smooth function of Z")
+    print("  fits equally well (or better). The periodic table's structure")
+    print("  comes from quantum shell filling, not from any drift variable.")
 
 print("\n" + "=" * 70)
 print("Done.")

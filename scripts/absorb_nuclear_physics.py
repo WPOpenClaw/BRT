@@ -23,7 +23,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from scripts.solace import SolaceBlock, SolaceChain
+from scripts.solace import SolaceChain
 
 ROOT = Path(__file__).resolve().parent.parent
 

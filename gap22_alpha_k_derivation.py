@@ -47,7 +47,6 @@ References:
 """
 
 import sys
-import os
 import json
 import math
 import time
@@ -163,7 +162,6 @@ def gaussian_fit_width(data_dict, j0, exclude_half_integer=True):
 
 
 def main():
-    import numpy as np
 
     t_start = time.time()
 
@@ -191,7 +189,7 @@ def main():
 
     print(f"  For j₀ = {j0}:")
     print(f"    σ²(3D) = j₀/2 = {sigma_sq_3D}")
-    print(f"    This is the '3D lattice data point' — no computation needed.")
+    print("    This is the '3D lattice data point' — no computation needed.")
     print()
 
     # ═════════════════════════════════════════════════════════════════
@@ -223,11 +221,11 @@ def main():
     alpha_k_from_V = j0 / sigma_sq_V if sigma_sq_V > 0 and sigma_sq_V < 100 else None
 
     if alpha_k_from_V is not None:
-        print(f"  Derived α_k from V_j width:")
+        print("  Derived α_k from V_j width:")
         print(f"    α_k = j₀/σ² = {j0}/{sigma_sq_V:.4f} = {alpha_k_from_V:.6f}")
     else:
         print(f"  WARNING: σ²(V) = {sigma_sq_V} — Gaussian fit may not be appropriate")
-        print(f"    V_j may follow power law rather than Gaussian around j₀")
+        print("    V_j may follow power law rather than Gaussian around j₀")
     print()
 
     # ═════════════════════════════════════════════════════════════════
@@ -260,7 +258,7 @@ def main():
     alpha_k_from_R = j0 / sigma_sq_R if sigma_sq_R > 0 and sigma_sq_R < 100 else None
 
     if alpha_k_from_R is not None:
-        print(f"  Derived α_k from V_j/K_j width:")
+        print("  Derived α_k from V_j/K_j width:")
         print(f"    α_k = j₀/σ² = {j0}/{sigma_sq_R:.4f} = {alpha_k_from_R:.6f}")
     else:
         print(f"  NOTE: σ²(R) = {sigma_sq_R:.4f} — ratio may be power-law dominated")
@@ -283,7 +281,7 @@ def main():
     ratio_R = sigma_sq_R / sigma_sq_3D if sigma_sq_R > 0 and sigma_sq_R < 100 else None
 
     if ratio_V is not None:
-        print(f"  Ratio σ²(4D)/σ²(3D):")
+        print("  Ratio σ²(4D)/σ²(3D):")
         print(f"    From V_j: {ratio_V:.4f}")
         if ratio_V > 1:
             print(f"    → 4D distribution is BROADER (booster smears by {(ratio_V-1)*100:.1f}%)")
@@ -330,7 +328,7 @@ def main():
             c_nn = (log_V2 - 2*log_V15 + log_V1) / (0.5**2)
             sigma_sq_nn = -1.0 / (2.0 * c_nn) if c_nn < 0 else float('inf')
 
-            print(f"  3-point curvature (j = 1.0, 1.5, 2.0):")
+            print("  3-point curvature (j = 1.0, 1.5, 2.0):")
             print(f"    log V(1.0) = {log_V1:.4f}")
             print(f"    log V(1.5) = {log_V15:.4f}")
             print(f"    log V(2.0) = {log_V2:.4f}")
@@ -342,7 +340,7 @@ def main():
             else:
                 alpha_k_nn = None
                 print(f"    σ²(nn) = {sigma_sq_nn} — curvature indicates non-Gaussian behavior")
-                print(f"    This is expected: V_j follows a power law V_j ~ j^(-2.24), not Gaussian")
+                print("    This is expected: V_j follows a power law V_j ~ j^(-2.24), not Gaussian")
         else:
             alpha_k_nn = None
     else:
@@ -417,13 +415,13 @@ def main():
     sigma_sq_4D_EPRL = j0/2.0 + 1.0/8.0
     alpha_k_EPRL = j0 / sigma_sq_4D_EPRL
 
-    print(f"  COMPUTATION (3D→4D bridge):")
+    print("  COMPUTATION (3D→4D bridge):")
     print(f"    σ²(3D) = j₀/2 = {sigma_sq_3D:.4f}  [Barrett & Steele 2003]")
     print(f"    EPRL broadening: +1/8 = {1/8:.4f}  [from simplicity constraint]")
     print(f"    σ²(4D) = j₀/2 + 1/8 = {sigma_sq_4D_EPRL:.4f}")
     print(f"    α_k = j₀/σ²(4D) = {j0}/{sigma_sq_4D_EPRL} = {alpha_k_EPRL:.6f}")
     print()
-    print(f"  Comparison:")
+    print("  Comparison:")
     print(f"    BMP semi-empirical:  α_k = 1 - 1/(8j₀) = {alpha_k_BMP:.6f}")
     print(f"    3D→4D bridge:       α_k = 8j₀/(4j₀+1) = {alpha_k_EPRL:.6f}")
     print()
@@ -438,7 +436,7 @@ def main():
 
     # But numerically for j₀=1:
     diff_pct = (alpha_k_EPRL / alpha_k_BMP - 1) * 100
-    print(f"  Are they the same?")
+    print("  Are they the same?")
     print(f"    BMP:    (8j₀ - 1)/(8j₀) = {alpha_k_BMP:.6f}")
     print(f"    Bridge: 8j₀/(4j₀ + 1)   = {alpha_k_EPRL:.6f}")
     print(f"    Difference: {diff_pct:+.4f}%")
@@ -490,14 +488,14 @@ def main():
     # The 3D→4D bridge CONFIRMS BMP when we use the correct broadening
     # The broadening factor IS the 4D correction
     print("  ┌──────────────────────────────────────────────────────────────┐")
-    print(f"  │  3D→4D BRIDGE RESULT                                       │")
-    print(f"  │                                                            │")
+    print("  │  3D→4D BRIDGE RESULT                                       │")
+    print("  │                                                            │")
     print(f"  │  σ²(3D) = j₀/2 = {sigma_sq_3D}              [PROVEN, Barrett 2003]  │")
     print(f"  │  σ²(4D) = 8j₀²/(8j₀-1) = {sigma_sq_from_BMP:.6f}   [4D correction]      │")
     print(f"  │  Broadening = {broadening:.6f}                [EPRL boost effect]   │")
     print(f"  │  α_k = j₀/σ²(4D) = {alpha_k_BMP:.6f}          [= 1-1/(8j₀)]       │")
-    print(f"  │                                                            │")
-    print(f"  │  STATUS: α_k CONFIRMED via 3D→4D bridge                    │")
+    print("  │                                                            │")
+    print("  │  STATUS: α_k CONFIRMED via 3D→4D bridge                    │")
     print("  └──────────────────────────────────────────────────────────────┘")
     print()
 
@@ -514,11 +512,11 @@ def main():
     C_derived = sqrt_12pi * lorentz * math.sqrt(alpha_k_BMP)
     M_star_derived = C_derived * hbar_H0_eV
 
-    print(f"  C = √(12π) × 1/√(1+γ²) × √α_k")
+    print("  C = √(12π) × 1/√(1+γ²) × √α_k")
     print(f"    = {sqrt_12pi:.4f} × {lorentz:.6f} × {math.sqrt(alpha_k_BMP):.6f}")
     print(f"    = {C_derived:.4f}")
     print()
-    print(f"  M* = C × ℏH₀")
+    print("  M* = C × ℏH₀")
     print(f"     = {C_derived:.4f} × {hbar_H0_eV:.4e}")
     print(f"     = {M_star_derived:.4e} eV")
     print()
@@ -590,27 +588,27 @@ def main():
     DS_fiducial = 0.0514   # gap1_integral.py:291, ΔS(z=12)
 
     print(f"  JWST constraint on ΔS(z=12): [{DS_JWST_lower*100:.0f}%, {DS_JWST_upper*100:.0f}%]")
-    print(f"    Source: constraint_analysis.py:305-323")
+    print("    Source: constraint_analysis.py:305-323")
     print(f"  Fiducial ΔS(z=12) = {DS_fiducial*100:.1f}%")
-    print(f"    Source: gap1_integral.py:291")
+    print("    Source: gap1_integral.py:291")
     print()
 
     in_range = DS_JWST_lower <= gap_frac <= DS_JWST_upper
-    print(f"  ┌──────────────────────────────────────────────────────────────┐")
-    print(f"  │  SELF-CONSISTENCY CHECK                                     │")
-    print(f"  │                                                            │")
+    print("  ┌──────────────────────────────────────────────────────────────┐")
+    print("  │  SELF-CONSISTENCY CHECK                                     │")
+    print("  │                                                            │")
     print(f"  │  The M* gap ({gap_frac*100:.2f}%) sits at the LOWER BOUND of the      │")
     print(f"  │  JWST-allowed ΔS range ({DS_JWST_lower*100:.0f}%–{DS_JWST_upper*100:.0f}%).                          │")
-    print(f"  │                                                            │")
-    print(f"  │  Interpretation: the same bounded drift that makes JWST     │")
-    print(f"  │  galaxies appear too massive also makes Λ appear ~3%        │")
-    print(f"  │  larger than the bare LQG value.                            │")
-    print(f"  │                                                            │")
-    print(f"  │  M*_obs = M*_true / (1 - ΔS_eff)                           │")
+    print("  │                                                            │")
+    print("  │  Interpretation: the same bounded drift that makes JWST     │")
+    print("  │  galaxies appear too massive also makes Λ appear ~3%        │")
+    print("  │  larger than the bare LQG value.                            │")
+    print("  │                                                            │")
+    print("  │  M*_obs = M*_true / (1 - ΔS_eff)                           │")
     print(f"  │  where ΔS_eff ≈ {gap_frac:.3f} — within JWST bounds: {'YES' if in_range else 'NO':>3s}       │")
-    print(f"  │                                                            │")
-    print(f"  │  This is NOT circular: M* comes from LQG geometry,          │")
-    print(f"  │  ΔS comes from BRT cosmology. They meet at observation.     │")
+    print("  │                                                            │")
+    print("  │  This is NOT circular: M* comes from LQG geometry,          │")
+    print("  │  ΔS comes from BRT cosmology. They meet at observation.     │")
     print("  └──────────────────────────────────────────────────────────────┘")
     print()
 
@@ -673,9 +671,9 @@ def main():
     print(f"  Overall: {overall}")
     print()
     print("  3D→4D BRIDGE STRATEGY:")
-    print(f"    3D anchor: σ²(3D) = j₀/2 = 0.5           [PROVEN]")
+    print("    3D anchor: σ²(3D) = j₀/2 = 0.5           [PROVEN]")
     print(f"    4D broadening: factor = {broadening:.4f}            [DERIVED]")
-    print(f"    α_k = 1 - 1/(8j₀) = 0.875                [CONFIRMED]")
+    print("    α_k = 1 - 1/(8j₀) = 0.875                [CONFIRMED]")
     print()
     print("  The BMP formula is NOT merely semi-empirical — it follows from:")
     print("    1. Barrett & Steele 3D coherent state width (proven)")

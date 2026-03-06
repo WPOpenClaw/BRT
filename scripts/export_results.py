@@ -15,8 +15,6 @@ Dependencies: numpy, scipy (no emcee needed — MCMC summary extracted from resu
 
 import json
 import os
-import shutil
-import sys
 import numpy as np
 from scipy.integrate import quad, solve_ivp
 from scipy.optimize import minimize, differential_evolution
@@ -914,6 +912,6 @@ if __name__ == "__main__":
 
     print("\n" + "=" * 60)
     print("All JSON files written to:")
-    print(f"  Frontend:  src/data/python-results/")
-    print(f"  Uploadable: public/results/")
+    print("  Frontend:  src/data/python-results/")
+    print("  Uploadable: public/results/")
     print("=" * 60)

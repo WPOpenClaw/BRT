@@ -30,7 +30,6 @@ import numpy as np
 from scipy.integrate import solve_ivp, cumulative_trapezoid
 from scipy.interpolate import CubicSpline
 from concurrent.futures import ProcessPoolExecutor, as_completed
-import multiprocessing
 import os
 import sys
 from pathlib import Path

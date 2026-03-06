@@ -800,7 +800,7 @@ def main():
     print(f"  Silicon: {np.count_nonzero(si_arr)}/{len(all_keys)} nonzero components")
     print(f"  Carbon:  {np.count_nonzero(c_arr)}/{len(all_keys)} nonzero")
     print(f"  Iron:    {np.count_nonzero(fe_arr)}/{len(all_keys)} nonzero")
-    print(f"  Saved: embeddings/silicon.npy, embeddings/triad_embeddings.npy, embeddings/meta.csv")
+    print("  Saved: embeddings/silicon.npy, embeddings/triad_embeddings.npy, embeddings/meta.csv")
     print()
 
     # ══════════════════════════════════════════════════════════════
@@ -885,7 +885,7 @@ def main():
         json.dump(anchor_json, f, indent=2)
     np.save(str(ANCHOR_DIR / "silicon_geo.npy"),
             np.array([a["value"] for a in si_anchors]))
-    print(f"  Saved: anchors/silicon_geo.json, anchors/silicon_geo.npy")
+    print("  Saved: anchors/silicon_geo.json, anchors/silicon_geo.npy")
     print()
 
     output["anchors"] = {"passed": n_anchor_pass, "total": len(si_anchors)}

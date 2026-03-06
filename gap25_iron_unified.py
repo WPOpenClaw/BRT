@@ -22,7 +22,6 @@ of BRT's core claim ΔS = tanh(σ).
 
 import json
 import sys
-import os
 import numpy as np
 from pathlib import Path
 from scipy.integrate import quad
@@ -278,7 +277,7 @@ debye_curve = [{"T_K": round(float(T), 1),
 
 print()
 print(f"  At T >> Θ_D: C_V → {C_max:.2f} J/(mol·K) (SATURATED)")
-print(f"  BRT interpretation: bounded response C_V/C_max < 1")
+print("  BRT interpretation: bounded response C_V/C_max < 1")
 
 domain_solid = {
     "domain": "Solid State Physics",
@@ -580,7 +579,7 @@ e_charge = 1.602176634e-19   # C
 m_e = 9.1093837015e-31       # kg
 
 mu_B_calc = e_charge * hbar / (2 * m_e)
-print(f"  Bohr magneton μ_B:")
+print("  Bohr magneton μ_B:")
 print(f"    NIST value:    {mu_B:.10e} J/T")
 print(f"    Calculated:    {mu_B_calc:.10e} J/T")
 print(f"    Discrepancy:   {abs(mu_B - mu_B_calc)/mu_B * 100:.6f}%")

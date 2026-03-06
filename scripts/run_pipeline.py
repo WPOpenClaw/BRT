@@ -198,7 +198,7 @@ def main():
 
     total_est = sum(s[2] for s in scripts)
     print("=" * 60)
-    print(f"BRT Pipeline Runner")
+    print("BRT Pipeline Runner")
     print(f"  Tier:      {tier_label}")
     print(f"  Scripts:   {len(scripts)}")
     print(f"  Estimated: {total_est:.0f} min")

@@ -22,12 +22,10 @@ Status: EXPLORATORY — stability validation
 """
 
 import json
-import math
 import sys
 import time
 import numpy as np
 from pathlib import Path
-from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "public" / "results"
@@ -237,7 +235,7 @@ def main():
         print()
         print(f"    Domains with CI > 0: {n_positive}/{len(lodo)}")
         if n_positive == len(lodo):
-            print(f"    -> CI is positive regardless of which domain is removed")
+            print("    -> CI is positive regardless of which domain is removed")
         else:
             fragile = [r["dropped_domain"] for r in lodo if r["ci"] <= 0]
             print(f"    -> CI depends on: {', '.join(fragile)}")

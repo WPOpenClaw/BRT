@@ -244,7 +244,6 @@ def integrate(stepper, dt, T, x0=(1.0, 1.0, 1.0), max_norm=1e4):
 
 def find_critical_dt(stepper, T=50.0, dt_range=(0.001, 1.0), n_test=50):
     """Find maximum stable dt via binary search."""
-    import math as _m
     dt_lo, dt_hi = dt_range
     # Log-spaced test points
     dts = [dt_lo * (dt_hi / dt_lo) ** (i / (n_test - 1)) for i in range(n_test)]
@@ -399,7 +398,7 @@ def main():
     print()
     print("  Lorenz system: dx/dt=σ(y-x), dy/dt=x(ρ-z)-y, dz/dt=xy-βz")
     print(f"  Parameters: σ={SIGMA_L}, ρ={RHO_L}, β={BETA_L:.4f}")
-    print(f"  Initial condition: (1, 1, 1)")
+    print("  Initial condition: (1, 1, 1)")
     print()
     print("  Euler:   x_{n+1} = x_n + dt·F(x_n)")
     print("  RK4:     standard 4th-order Runge-Kutta")
@@ -456,7 +455,7 @@ def main():
 
     # Reference: RK4 at dt=0.001
     ref_stats, ref_div = integrate(step_rk4, 0.001, T_sim)
-    print(f"  Reference (RK4 dt=0.001):")
+    print("  Reference (RK4 dt=0.001):")
     print(f"    mean(x)={ref_stats['mean_x']:.4f}, mean(y)={ref_stats['mean_y']:.4f}, mean(z)={ref_stats['mean_z']:.4f}")
     print(f"    var(x)={ref_stats['var_x']:.2f}, var(y)={ref_stats['var_y']:.2f}, var(z)={ref_stats['var_z']:.2f}")
     print()
@@ -487,7 +486,7 @@ def main():
         # Use variance of z as the primary fidelity metric (most robust)
         var_z_err = abs(bounded_stats["var_z"] - ref_stats["var_z"]) / ref_stats["var_z"]
         mean_z_err = abs(bounded_stats["mean_z"] - ref_stats["mean_z"]) / max(abs(ref_stats["mean_z"]), 1.0)
-        print(f"  Bounded vs Reference:")
+        print("  Bounded vs Reference:")
         print(f"    var(z) relative error: {var_z_err*100:.1f}%")
         print(f"    mean(z) relative error: {mean_z_err*100:.1f}%")
     else:
@@ -611,7 +610,7 @@ def main():
     print("    The bounded drift identity tanh(σ) provides universal stability")
     print("    across cosmology, ML, and dynamical systems. The geometric factor")
     if v1:
-        print(f"    f(z)≈1/(2π) at peak suggests a solid-angle normalization origin.")
+        print("    f(z)≈1/(2π) at peak suggests a solid-angle normalization origin.")
     else:
         print(f"    f(z)={f_peak:.4f} at peak is O(1) but does not match 1/(2π) precisely.")
     print()
