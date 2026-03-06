@@ -40,7 +40,7 @@ TIERS = {
         ("gap12_atomic_nist.py", "Gap 12: Atomic ionisation energy comparison",    1.5),
         ("gap13_zgrav_predictions.py", "Gap 13: Maximum gravitational redshift predictions", 0.3),
         ("gap18_bounded_training.py", "Gap 18: Bounded drift training dynamics",   0.5),
-        ("gap19_subset_validation.py", "Gap 19: MCMC subset validation (jackknife)", 3.0),
+        # gap19 moved to heavy tier (actual runtime ~26 min)
         ("gap20_symbolic_patterns.py", "Gap 20: Cross-domain symbolic pattern matching", 0.5),
         ("derive_mstar.py",           "Derive M*: First-principles M* = C·ℏH₀",       0.1),
         ("gap21_dl_corrections.py",    "Gap 21: Higher-Δl vertex + glyph compression",   0.3),
@@ -53,22 +53,24 @@ TIERS = {
         ("gap28_ratio_clusters.py",    "Gap 28: Iron ratio cluster analysis",            0.1),
         ("gap29_bounded_friedmann.py", "Gap 29: Bounded-response Friedmann equation",    0.1),
         ("gap30_carbon_universality.py", "Gap 30: Carbon universality test",             0.1),
-        ("gap31_carbon_geometry.py",   "Gap 31: Carbon deep geometry",                   0.1),
-        ("gap31b_shuffle_deep.py",     "Gap 31b: Deep shuffle analysis",                 0.1),
-        ("gap31c_convergence_bootstrap.py", "Gap 31c: Convergence index bootstrap",      0.1),
+        ("gap31_carbon_geometry.py",   "Gap 31: Carbon deep geometry",                   1.5),
+        # gap31b moved to moderate tier (actual runtime ~13 min)
+        ("gap31c_convergence_bootstrap.py", "Gap 31c: Convergence index bootstrap",      1.0),
         ("gap31d_alpha_k_universality.py", "Gap 31d: α_k universality",                 0.1),
-        ("gap31e_silicon_geometry.py",  "Gap 31e: Silicon deep geometry",                0.1),
+        ("gap31e_silicon_geometry.py",  "Gap 31e: Silicon deep geometry",                1.0),
     ],
     "moderate": [
         ("gap6_emcee.py",          "Gap 6: MCMC constraints (57 data points)",  5.0),
         ("gap8_tov.py",            "Gap 8: TOV neutron star mass-radius",       8.0),
         ("gap14_eprl_booster.py",  "Gap 14: EPRL spin-foam booster functions",  5.0),
         ("gap15_gft_kernel.py",    "Gap 15: EPRL-derived GFT kinetic kernel",   8.0),
+        ("gap31b_shuffle_deep.py", "Gap 31b: Deep shuffle analysis",           13.0),
         # gap16 requires Julia + sl2cfoam-next — run manually, see README.md
     ],
     "heavy": [
         ("gap5_ms_bounce.py",     "Gap 5: Mukhanov-Sasaki bounce solver",          45.0),
         ("gap7_pantheon_full.py", "Gap 7: Full Pantheon+ covariance MCMC (1617 pts)", 25.0),
+        ("gap19_subset_validation.py", "Gap 19: MCMC subset validation (jackknife)", 26.0),
     ],
 }
 
