@@ -377,7 +377,7 @@ if __name__ == "__main__":
         print("  GPU-accelerated distance integrals ENABLED")
         # Warm up JIT compilation
         print("  Warming up JIT...", end=" ", flush=True)
-        _ = float(_mu_batch_jax(jnp.array([0.1, 0.5, 1.0]), 0.03, 0.5))
+        _ = _mu_batch_jax(jnp.array([0.1, 0.5, 1.0]), 0.03, 0.5).block_until_ready()
         print("done.")
     else:
         if '--no-jax' in sys.argv:

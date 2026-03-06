@@ -30,6 +30,7 @@ import numpy as np
 from scipy.integrate import solve_ivp, cumulative_trapezoid
 from scipy.interpolate import CubicSpline
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from functools import partial
 import os
 import sys
 import time
@@ -851,6 +852,33 @@ def analytic_uv_mode(k_val):
     return alpha_end
 
 
+def _integrate_scalar_task(task, pump_of_N, aH_of_N, z_eff_of_N, N_bounce_end):
+    """Module-level wrapper for scalar mode integration (picklable)."""
+    idx, k_val, N_start, N_end_mode, mode_bounce_ic = task
+    res = integrate_single_mode(
+        k_val, N_start, N_end_mode, pump_of_N, aH_of_N, z_eff_of_N,
+        N_bounce_end=N_bounce_end,
+        bounce_ic=mode_bounce_ic,
+    )
+    return idx, res
+
+
+def _integrate_tensor_task_toplevel(task, pump_T_of_N, aH_of_N, a_eff_of_N,
+                                     N_bounce_end, TENSOR_NORM):
+    """Module-level wrapper for tensor mode integration (picklable)."""
+    idx, k_val, N_start, N_end_mode, mode_bounce_ic_T = task
+    res_T = integrate_single_mode(
+        k_val, N_start, N_end_mode, pump_T_of_N, aH_of_N, a_eff_of_N,
+        N_bounce_end=N_bounce_end,
+        bounce_ic=mode_bounce_ic_T,
+    )
+    Pk_T_val = TENSOR_NORM * res_T['Pk']
+    return idx, {
+        'k': k_val, 'Pk_T': Pk_T_val, 'method': res_T['method'],
+        'wronskian_drift': res_T.get('wronskian_drift', np.nan),
+    }
+
+
 def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
                phi_arr=None, pot=None, verbose=True):
     """
@@ -1104,14 +1132,9 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
     # Parallel integration of numerical modes
     n_workers = min(len(num_tasks), int(os.environ.get('BRT_WORKERS', os.cpu_count() or 4)))
 
-    def _integrate_task(task):
-        idx, k_val, N_start, N_end_mode, mode_bounce_ic = task
-        res = integrate_single_mode(
-            k_val, N_start, N_end_mode, pump_of_N, aH_of_N, z_eff_of_N,
-            N_bounce_end=N_bounce_end,
-            bounce_ic=mode_bounce_ic,
-        )
-        return idx, res
+    _integrate_task = partial(_integrate_scalar_task,
+                               pump_of_N=pump_of_N, aH_of_N=aH_of_N,
+                               z_eff_of_N=z_eff_of_N, N_bounce_end=N_bounce_end)
 
     def _tally_result(idx, res):
         nonlocal n_fail, n_radau, n_dop853, total_steps
@@ -1288,18 +1311,11 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
             tensor_tasks.append((i, k_val, N_start, N_end_mode, mode_bounce_ic_T))
             n_tensor_num += 1
 
-    def _integrate_tensor_task(task):
-        idx, k_val, N_start, N_end_mode, mode_bounce_ic_T = task
-        res_T = integrate_single_mode(
-            k_val, N_start, N_end_mode, pump_T_of_N, aH_of_N, a_eff_of_N,
-            N_bounce_end=N_bounce_end,
-            bounce_ic=mode_bounce_ic_T,
-        )
-        Pk_T_val = TENSOR_NORM * res_T['Pk']
-        return idx, {
-            'k': k_val, 'Pk_T': Pk_T_val, 'method': res_T['method'],
-            'wronskian_drift': res_T.get('wronskian_drift', np.nan),
-        }
+    _integrate_tensor_task = partial(_integrate_tensor_task_toplevel,
+                                      pump_T_of_N=pump_T_of_N, aH_of_N=aH_of_N,
+                                      a_eff_of_N=a_eff_of_N,
+                                      N_bounce_end=N_bounce_end,
+                                      TENSOR_NORM=TENSOR_NORM)
 
     _t_start_tensor = time.time()
     _n_done_tensor = 0
