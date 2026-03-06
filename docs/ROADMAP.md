@@ -36,6 +36,9 @@ It is intentionally modular so contributors can pick up any component.
 - [x] ΔS(z) drift function visualisation with α, β sliders
 - [ ] Reionization modelling with ΔS(z)
 - [ ] Full Planck likelihood comparison
+- [ ] Euclid DR1 weak-lensing constraints on Ωₘ and σ₈
+- [ ] DESI DR3 BAO + full-shape analysis update
+- [ ] Stochastic gravitational-wave siren H₀ measurement
 
 ## 2.2 Galactic & Cluster Dynamics --- DONE
 - [x] SPARC rotation curve fitting with interactive sliders

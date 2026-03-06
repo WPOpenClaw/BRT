@@ -568,6 +568,29 @@ Charts label observed data, BRT model curves, and derived quantities separately.
 
 ---
 
+## Observational Data Status (March 2026)
+
+**Current constants are unchanged.** Planck 2018 (H₀ = 67.36 km/s/Mpc, Ωₘ = 0.3153) remains the latest CMB consensus. SH0ES (H₀ = 73.04 ± 1.04) remains the latest local distance-ladder measurement. No values in `scripts/constants.py` or `docs/SOURCE_OF_TRUTH.md` have been modified.
+
+### What we're monitoring
+
+| Development | Status | Impact on BRT |
+|-------------|--------|---------------|
+| **JWST dark matter maps** | JWST-GLIMPSE and UNCOVER surveys producing high-z dark matter maps; independent H₀ ≈ 72.6 from lensed SNe | Validates high-z predictions in JWSTTab; H₀ tension persists |
+| **DESI DR2** | BAO + full-shape analysis hints at dynamical dark energy (w₀ ≈ −0.83, wₐ ≈ −0.75 at ~2.8σ) | Would favour BRT's ΔS(z) drift over constant Λ if confirmed; `gap4_desi_mcmc.py` already uses DR2 |
+| **Euclid** | First cosmological results (weak lensing, galaxy clustering) released; DR1 data expected | Independent Ωₘ, σ₈ constraints to cross-check BRT cosmology fits |
+| **Stochastic sirens** | LIGO-Virgo-KAGRA O4 run ongoing; stochastic gravitational-wave background H₀ measurement expected | Model-independent H₀ could resolve the tension and update our constants |
+
+### What will trigger constant updates
+
+- A new Planck or CMB-S4 release with revised H₀ or Ωₘ
+- Convergence of local and CMB H₀ measurements to a single value
+- DESI DR3 confirming or ruling out dynamical dark energy at ≥5σ
+
+Until then, the codebase uses Planck 2018 values with SH0ES as a documented alternative.
+
+---
+
 ## Getting Started
 
 ### Fresh Ubuntu Install (Full Automated Setup)
