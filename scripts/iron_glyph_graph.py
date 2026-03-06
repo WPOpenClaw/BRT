@@ -20,7 +20,6 @@ Outputs:
 """
 
 import json
-import math
 import sys
 from pathlib import Path
 from collections import defaultdict
@@ -67,7 +66,7 @@ with open(ROOT / "gap26_iron_geometry.py") as f:
     src = f.read()
 # Extract just the IRON_CONSTANTS dict and dependencies
 # Safer: just run gap26's constant definitions
-import importlib.util
+import importlib.util  # noqa: E402
 spec = importlib.util.spec_from_file_location("gap26", ROOT / "gap26_iron_geometry.py")
 # Don't actually run main — just need the constants
 # We'll reconstruct from the JSON instead
@@ -457,7 +456,7 @@ for g in GROWTH["trajectory"]:
           f"{g['connected']} connected")
 print()
 print(f"  Scaling: {57/33:.2f}x constants -> {1069/416:.2f}x matches (superlinear)")
-print(f"  Stability: dominant target (7/8) preserved, full connectivity preserved")
+print("  Stability: dominant target (7/8) preserved, full connectivity preserved")
 print()
 
 # Print the killer table

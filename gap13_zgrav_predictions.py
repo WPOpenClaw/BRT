@@ -85,7 +85,9 @@ try:
     c = FUND["c_m_s"]
     M_sun = ASTRO["M_sun_kg"]
 except ImportError:
-    G = 6.674e-11; c = 2.998e8; M_sun = 1.989e30
+    G = 6.674e-11
+    c = 2.998e8
+    M_sun = 1.989e30
 
 M_ns = 1.4 * M_sun
 R_ns = 12e3  # 12 km

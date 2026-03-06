@@ -20,7 +20,6 @@ import sys
 import time
 import numpy as np
 from pathlib import Path
-from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "public" / "results"
@@ -406,7 +405,7 @@ def main():
     print()
 
     any_sig = len(sig_results) > 0
-    geo_better = sum(1 for tol in tolerances for elem in elements
+    _geo_better = sum(1 for tol in tolerances for elem in elements
                      if any(r["z_score"] for r in all_results
                             if r["element"] == elem and r["target_set"] == "geo13"
                             and r["tolerance"] == tol)

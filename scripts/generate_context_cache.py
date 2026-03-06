@@ -25,7 +25,6 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKSUMS_PATH = os.path.join(REPO_ROOT, ".claude", "checksums.json")

@@ -15,8 +15,6 @@ Dependencies: numpy, scipy (no emcee needed — MCMC summary extracted from resu
 
 import json
 import os
-import shutil
-import sys
 import numpy as np
 from scipy.integrate import quad, solve_ivp
 from scipy.optimize import minimize, differential_evolution
@@ -47,7 +45,10 @@ def save_json(filename, data):
 def export_constraint_contours():
     print("\n[1] Exporting constraint contours...")
 
-    H0 = 67.36; Om = 0.3153; OL = 0.6847; c_kms = 299792.458
+    H0 = 67.36
+    Om = 0.3153
+    OL = 0.6847
+    c_kms = 299792.458
     rd_fid = 147.09
 
     def E(z): return np.sqrt(Om * (1 + z)**3 + OL)
@@ -268,16 +269,23 @@ def export_mcmc_summary():
 def export_tov_curves():
     print("\n[3] Exporting TOV mass-radius curves...")
 
-    G = 6.67430e-11; c = 2.99792458e8; Msun = 1.98892e30; km = 1e3
-    MeV_fm3_to_Pa = 1.6022e32; MeV_fm3_to_kg_m3 = 1.7827e15
-    eps0 = 150.0; GAMMA_BRIDGE = 0.14
+    G = 6.67430e-11
+    c = 2.99792458e8
+    Msun = 1.98892e30
+    km = 1e3
+    MeV_fm3_to_Pa = 1.6022e32
+    MeV_fm3_to_kg_m3 = 1.7827e15
+    eps0 = 150.0
+    GAMMA_BRIDGE = 0.14
 
     def deltaS_core(eps, alpha_eff=0.03):
-        if eps <= 0: return 0.0
+        if eps <= 0:
+            return 0.0
         return np.tanh(alpha_eff * (eps / eps0)**GAMMA_BRIDGE)
 
     def _polytropic_eos(eps_MeV, P_sat, Gl, Gm, Gh):
-        if eps_MeV <= 0: return 0.0
+        if eps_MeV <= 0:
+            return 0.0
         x = eps_MeV / 150.0
         if x < 0.2:
             return P_sat * 0.2**Gm * (x / 0.2)**Gl
@@ -286,31 +294,44 @@ def export_tov_curves():
         else:
             return P_sat * 5.0**Gm * (x / 5.0)**Gh
 
-    eos_sly = lambda e: _polytropic_eos(e, 3.5, 1.5, 2.4, 1.8)
-    eos_apr = lambda e: _polytropic_eos(e, 5.0, 1.5, 2.5, 1.9)
-    eos_dd2 = lambda e: _polytropic_eos(e, 6.5, 1.5, 2.6, 2.0)
+    def eos_sly(e):
+        return _polytropic_eos(e, 3.5, 1.5, 2.4, 1.8)
+
+    def eos_apr(e):
+        return _polytropic_eos(e, 5.0, 1.5, 2.5, 1.9)
+
+    def eos_dd2(e):
+        return _polytropic_eos(e, 6.5, 1.5, 2.6, 2.0)
 
     def invert_eos(P, eos, lo=1e-3, hi=3000.0, tol=1e-6):
-        if P <= 0: return 0.0
+        if P <= 0:
+            return 0.0
         for _ in range(100):
             mid = 0.5 * (lo + hi)
-            if eos(mid) < P: lo = mid
-            else: hi = mid
-            if (hi - lo) / (hi + lo) < tol: break
+            if eos(mid) < P:
+                lo = mid
+            else:
+                hi = mid
+            if (hi - lo) / (hi + lo) < tol:
+                break
         return 0.5 * (lo + hi)
 
     def tov_rhs(r, y, eos, alpha_eff):
         P, m = y
-        if P < 1e-10: return [0.0, 0.0]
+        if P < 1e-10:
+            return [0.0, 0.0]
         eps = invert_eos(P, eos)
-        if eps < 1e-10: return [0.0, 0.0]
+        if eps < 1e-10:
+            return [0.0, 0.0]
         P_Pa = P * MeV_fm3_to_Pa
         eps_kg = eps * MeV_fm3_to_kg_m3
         m_kg = m * Msun
         r_m = r
-        if r_m < 1.0: return [0.0, 0.0]
+        if r_m < 1.0:
+            return [0.0, 0.0]
         rs = 2 * G * m_kg / c**2
-        if r_m <= rs: return [0.0, 0.0]
+        if r_m <= rs:
+            return [0.0, 0.0]
         num = (eps_kg * c**2 + P_Pa) * (m_kg + 4*np.pi*r_m**3 * P_Pa / c**2)
         den = r_m * (r_m - rs) * c**2
         dPdr = -G * num / den
@@ -322,11 +343,13 @@ def export_tov_curves():
 
     def solve_tov(eps_c, eos, alpha_eff=0.0):
         P_c = eos(eps_c)
-        if P_c <= 0: return 0.0, 0.0
+        if P_c <= 0:
+            return 0.0, 0.0
         r0 = 10.0
         m0 = 4/3 * np.pi * r0**3 * eps_c * MeV_fm3_to_kg_m3 / Msun
         def event(r, y, e, a): return y[0] - 1e-8
-        event.terminal = True; event.direction = -1
+        event.terminal = True
+        event.direction = -1
         sol = solve_ivp(tov_rhs, [r0, 30*km], [P_c, m0],
                         args=(eos, alpha_eff), method='RK45',
                         events=event, max_step=50.0, rtol=1e-8, atol=1e-10)
@@ -411,7 +434,8 @@ def export_sparc_fits():
     # Global BRT fit
     def chi2_brt_global(params):
         k, alpha_gal = params
-        if k < 0 or k > 2 or alpha_gal < 0.001 or alpha_gal > 0.2: return 1e10
+        if k < 0 or k > 2 or alpha_gal < 0.001 or alpha_gal > 0.2:
+            return 1e10
         chi2 = 0.0
         for g in galaxies:
             ds = deltaS_gal(g["delta"], alpha_gal)
@@ -426,7 +450,8 @@ def export_sparc_fits():
     for g in galaxies:
         def chi2_k(params, gal=g):
             k = params[0]
-            if k < 0 or k > 3: return 1e10
+            if k < 0 or k > 3:
+                return 1e10
             ds = deltaS_gal(gal["delta"], 0.03)
             return ((V_brt(gal["V_new"], k, ds) - gal["V_obs"]) / estimate_error(gal["V_obs"]))**2
         res = minimize(chi2_k, [0.5], method='Nelder-Mead')
@@ -442,7 +467,8 @@ def export_sparc_fits():
     # MOND global fit
     def chi2_mond_global(params):
         a0 = params[0] * 1e-10
-        if a0 < 0.1e-10 or a0 > 5e-10: return 1e10
+        if a0 < 0.1e-10 or a0 > 5e-10:
+            return 1e10
         chi2 = 0.0
         for g in galaxies:
             V_pred = V_mond(g["V_new"], g["R_last"], a0)
@@ -527,7 +553,8 @@ def export_lattice_qcd():
     T_c = 155.0
     SB_limit = 95 * np.pi**2 / 180
 
-    _Tc_p = 154.0; _ct, _t0 = 3.8706, 0.9761
+    _Tc_p = 154.0
+    _ct, _t0 = 3.8706, 0.9761
     _an, _bn, _dn = -8.7704, 3.9200, 0.3419
     _ad, _bd, _dd = -1.2600, 0.8425, -0.0475
 
@@ -548,13 +575,15 @@ def export_lattice_qcd():
     trace_err = np.maximum(0.10, 0.05 * trace_lat + 0.05)
 
     def sigma_qcd(T, T_onset, w, gamma):
-        if T <= T_onset: return 0.0
+        if T <= T_onset:
+            return 0.0
         return ((T - T_onset) / w) ** gamma
     def deltaS_qcd(T, T_onset, w, gamma):
         return np.tanh(sigma_qcd(T, T_onset, w, gamma))
     def brt_pressure_T4(T, p_had, T_onset, w, gamma, P_coeff, n_pow):
         ds = deltaS_qcd(T, T_onset, w, gamma)
-        if ds < 1e-30: return p_had
+        if ds < 1e-30:
+            return p_had
         return p_had + P_coeff * SB_limit * ds**n_pow
     def brt_trace(T, p_had, T_onset, w, gamma, P_coeff, n_pow):
         dT = 0.5
@@ -582,10 +611,13 @@ def export_lattice_qcd():
                 [0.2,110,40,1.0,0.7,5], [0.35,130,30,2.0,0.85,4]]:
         r = minimize(chi2_lattice, x0, method='Nelder-Mead',
                      options={'maxiter': 300000, 'xatol': 1e-12, 'fatol': 1e-12})
-        if r.fun < best.fun: best = r
+        if r.fun < best.fun:
+            best = r
 
     p_had, T0, w, gam, P_coeff, n_pow = best.x
-    n_pts = 2 * len(T_lat); n_params = 6; dof = n_pts - n_params
+    n_pts = 2 * len(T_lat)
+    n_params = 6
+    dof = n_pts - n_params
 
     # Build comparison table
     data_points = []
@@ -701,7 +733,8 @@ def export_atomic_comparison():
     def fit_model(model_func, bounds, n_params, name):
         def chi2(params):
             pred = model_func(Z_arr, *params)
-            if np.any(np.isnan(pred)) or np.any(np.isinf(pred)): return 1e12
+            if np.any(np.isnan(pred)) or np.any(np.isinf(pred)):
+                return 1e12
             return np.sum(((IE_arr - pred) / sigma)**2)
         result = differential_evolution(chi2, bounds, seed=42, maxiter=5000, tol=1e-12, polish=True)
         pred = model_func(Z_arr, *result.x)
@@ -914,6 +947,6 @@ if __name__ == "__main__":
 
     print("\n" + "=" * 60)
     print("All JSON files written to:")
-    print(f"  Frontend:  src/data/python-results/")
-    print(f"  Uploadable: public/results/")
+    print("  Frontend:  src/data/python-results/")
+    print("  Uploadable: public/results/")
     print("=" * 60)

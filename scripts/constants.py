@@ -256,7 +256,7 @@ QCD = {
 # Timing utility for benchmark instrumentation
 # ═══════════════════════════════════════════════════════════════════════
 
-import time as _time
+import time as _time  # noqa: E402
 
 class Timer:
     """Lightweight timing context manager for pipeline benchmarking.
@@ -306,4 +306,4 @@ if __name__ == "__main__":
     if from_absorption:
         print(f"\n✓ Loaded from absorption JSONs (H0={from_absorption})")
     else:
-        print(f"\n⚠ Using hardcoded fallbacks (absorption JSONs not found)")
+        print("\n⚠ Using hardcoded fallbacks (absorption JSONs not found)")

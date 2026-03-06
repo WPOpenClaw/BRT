@@ -35,7 +35,7 @@ from datetime import datetime, timezone
 
 # Import SOLACE chain builder
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from scripts.solace import SolaceBlock, SolaceChain
+from scripts.solace import SolaceChain
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -311,11 +311,11 @@ def main():
     print("-" * 70)
     checks = verify_results(derived)
 
-    all_pass = True
+    _all_pass = True
     for c in checks:
         status = "PASS" if c["passed"] else "FAIL"
         if not c["passed"]:
-            all_pass = False
+            _all_pass = False
         print("  [{:4s}] {:<25s} {}".format(status, c["name"], c["detail"]))
     print()
 

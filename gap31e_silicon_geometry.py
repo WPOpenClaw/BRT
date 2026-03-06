@@ -557,9 +557,9 @@ def main():
     print(f"  Match counts: {counts}")
     print(f"  Convergence Index: CI = {ci:+.4f}")
     if ci > 0:
-        print(f"  -> Superlinear: adding physics layers concentrates matches")
+        print("  -> Superlinear: adding physics layers concentrates matches")
     else:
-        print(f"  -> Sublinear or flat")
+        print("  -> Sublinear or flat")
     print()
 
     record_test("Convergence index > 0", "Refinement",
@@ -588,11 +588,11 @@ def main():
     mean_cos = (cos_si_c + cos_si_fe + cos_c_fe) / 3
     print(f"  Mean pairwise similarity: {mean_cos:.4f}")
     if mean_cos > 0.7:
-        print(f"  -> Strong triad coherence: all three elements share geometric DNA")
+        print("  -> Strong triad coherence: all three elements share geometric DNA")
     elif mean_cos > 0.5:
-        print(f"  -> Moderate coherence: partial geometric overlap")
+        print("  -> Moderate coherence: partial geometric overlap")
     else:
-        print(f"  -> Weak coherence: elements have distinct fingerprints")
+        print("  -> Weak coherence: elements have distinct fingerprints")
     print()
 
     record_test("Triad mean cosine > 0.5", "Glyph",
@@ -623,11 +623,11 @@ def main():
     print()
 
     if shuf["z_score"] < -2:
-        print(f"  -> Significant DEPLETION: within-domain correlations suppress cross-domain hits")
+        print("  -> Significant DEPLETION: within-domain correlations suppress cross-domain hits")
     elif shuf["z_score"] > 2:
-        print(f"  -> Significant ENRICHMENT: real structure exceeds null")
+        print("  -> Significant ENRICHMENT: real structure exceeds null")
     else:
-        print(f"  -> Not significant: scanner cannot distinguish signal from target density noise")
+        print("  -> Not significant: scanner cannot distinguish signal from target density noise")
     print()
 
     # ── 4. Silicon geometric checks ──────────────────────────────
@@ -658,13 +658,13 @@ def main():
     print()
 
     # The triad: C→Si→Fe forms a sequence of simple fractions
-    print(f"  The C → Si → Fe binding triad:")
-    print(f"    C/Fe  = 7/8  = 0.875   (0.15% error)")
-    print(f"    Si/Fe = 15/16 = 0.9375  (2.51% error)")
-    print(f"    Si/C  = 9/8  = 1.125   (2.30% error)")
+    print("  The C → Si → Fe binding triad:")
+    print("    C/Fe  = 7/8  = 0.875   (0.15% error)")
+    print("    Si/Fe = 15/16 = 0.9375  (2.51% error)")
+    print("    Si/C  = 9/8  = 1.125   (2.30% error)")
     print()
-    print(f"  Note: 7/8 * 9/8 = 63/64, while 15/16 * 1 = 15/16")
-    print(f"  The ratios are consistent: (C/Fe) * (Si/C) = 7/8 * (Si/C)")
+    print("  Note: 7/8 * 9/8 = 63/64, while 15/16 * 1 = 15/16")
+    print("  The ratios are consistent: (C/Fe) * (Si/C) = 7/8 * (Si/C)")
     print(f"  Actual: {ratio_c_fe:.6f} * {ratio_si_c:.6f} = {ratio_c_fe * ratio_si_c:.6f} = Si/Fe")
     print()
 

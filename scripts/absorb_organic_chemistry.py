@@ -24,7 +24,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from scripts.solace import SolaceBlock, SolaceChain
+from scripts.solace import SolaceChain
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -90,7 +90,7 @@ def compute_derived():
 
     # 2. Combustion of ethanol:
     #    C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O
-    dH_comb_EtOH = (2 * ANCHORS["dHf_CO2_kJmol"]
+    _dH_comb_EtOH = (2 * ANCHORS["dHf_CO2_kJmol"]
                     + 3 * ANCHORS["dHf_H2O_kJmol"]
                     - ANCHORS["dHf_CH3OH_kJmol"])  # Using methanol as proxy
     # Actually for methanol: 2CH₃OH + 3O₂ → 2CO₂ + 4H₂O ... let's do methanol properly

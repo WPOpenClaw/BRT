@@ -31,7 +31,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from scripts.solace import SolaceBlock, SolaceChain
+from scripts.solace import SolaceChain
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -234,7 +234,7 @@ def compute_derived():
     # 9. Relativistic correction indicator: Z×α approaches 1
     #    For Z>137, Zα > 1 and the Dirac equation breaks down
     Z_alpha_118 = 118 * alpha_fs
-    Z_alpha_137 = 137 * alpha_fs
+    _Z_alpha_137 = 137 * alpha_fs
     results["Z_alpha_118"] = round(Z_alpha_118, 4)
     results["Z_alpha_expected_118"] = round(118 / 137.036, 4)
 
@@ -366,11 +366,11 @@ def main():
 
     checks = verify_results(derived)
 
-    all_pass = True
+    _all_pass = True
     for c in checks:
         status = "PASS" if c["passed"] else "FAIL"
         if not c["passed"]:
-            all_pass = False
+            _all_pass = False
         print("  [{:4s}] {:<30s} {}".format(status, c["name"], c["detail"]))
 
     n_pass = sum(1 for c in checks if c["passed"])

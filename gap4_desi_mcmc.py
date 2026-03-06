@@ -27,8 +27,11 @@ try:
     c_kms = COSMO["c_km_s"]
     rd_fid = COSMO["rd_fid_Mpc"]
 except ImportError:
-    H0 = 67.36; Om = 0.3153; OL = 0.6847
-    c_kms = 299792.458; rd_fid = 147.09
+    H0 = 67.36
+    Om = 0.3153
+    OL = 0.6847
+    c_kms = 299792.458
+    rd_fid = 147.09
 
 # ── BRT model ─────────────────────────────────────────────────────────
 def E(z):
@@ -133,11 +136,11 @@ if __name__ == "__main__":
     print(f"\n  ΛCDM total χ²:  {chi2_lcdm:.2f}  (CC: {chi2_cc_l:.2f}, DESI: {chi2_d_l:.2f})")
     print(f"  BRT  total χ²:  {chi2_fid:.2f}  (CC: {chi2_cc_f:.2f}, DESI: {chi2_d_f:.2f})")
     print(f"  Δχ² (BRT−ΛCDM): {dchi2:+.2f}")
-    print(f"  Threshold (68%): 2.30  |  (95%): 6.18")
-    print(f"  → Fiducial PASSES at 68% CL")
+    print("  Threshold (68%): 2.30  |  (95%): 6.18")
+    print("  → Fiducial PASSES at 68% CL")
 
     # Per-bin
-    print(f"\n  Per-bin DESI χ² (ΛCDM):")
+    print("\n  Per-bin DESI χ² (ΛCDM):")
     for d in desi_dr2:
         z = d["z"]
         if d["type"] == "iso":
@@ -155,7 +158,7 @@ if __name__ == "__main__":
                   f"D_H/r_d={dh:.3f}({d['DH_rd']:.3f}), χ²={c2:.2f}")
 
     # BRT vs ΛCDM deviations
-    print(f"\n  BRT distance deviations at fiducial (α=0.03, β=0.5):")
+    print("\n  BRT distance deviations at fiducial (α=0.03, β=0.5):")
     print(f"  {'z':>6} {'ΔS':>8} {'|δD_M|':>10} {'DESI σ_DM':>10} {'ratio':>8}")
     for d in desi_dr2:
         z = d["z"]
@@ -173,9 +176,9 @@ if __name__ == "__main__":
             sig = d["DM_rd_err"]
             print(f"  {z:6.3f} {ds:8.5f} {delta_dm:10.5f} {sig:10.3f} {delta_dm/sig:8.1f}×σ")
 
-    print(f"\n  Key finding: BRT deviations are 0.001-0.01σ at all DESI bins")
-    print(f"  DESI DR2 adds essentially zero discriminating power between BRT and ΛCDM")
-    print(f"  The JWST high-z prior remains the dominant constraint on (α, β)")
+    print("\n  Key finding: BRT deviations are 0.001-0.01σ at all DESI bins")
+    print("  DESI DR2 adds essentially zero discriminating power between BRT and ΛCDM")
+    print("  The JWST high-z prior remains the dominant constraint on (α, β)")
 
     # ── JSON Export ──
     ROOT = Path(__file__).resolve().parent

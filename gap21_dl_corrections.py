@@ -46,7 +46,6 @@ import math
 import time
 from pathlib import Path
 
-import numpy as np
 import mpmath
 from sympy.physics.wigner import clebsch_gordan
 from sympy import Rational, N as sym_N
@@ -216,8 +215,8 @@ def main():
     print("PROVENANCE")
     print(f"  γ (Immirzi):  {gamma_immirzi}")
     print(f"  Precision:    {mpmath.mp.prec}-bit (mpmath)")
-    print(f"  Formula:      Speziale (2017) Eq. 44, generalized to k = j + Δl")
-    print(f"  Quadrature:   tanh-sinh, r ∈ [0, 20]")
+    print("  Formula:      Speziale (2017) Eq. 44, generalized to k = j + Δl")
+    print("  Quadrature:   tanh-sinh, r ∈ [0, 20]")
     print()
 
     # ═══════════════════════════════════════════════════════════════════
@@ -336,7 +335,7 @@ def main():
     eligible = {j: v for j, v in ratios_uniform.items() if j >= 1.0}
     j0_uniform = max(eligible, key=eligible.get)
     print(f"  → j₀ (uniform weights) = {j0_uniform}")
-    print(f"    (j=0.5 excluded: half-integer suppression, ⟨0.5⟩ ≈ 0)")
+    print("    (j=0.5 excluded: half-integer suppression, ⟨0.5⟩ ≈ 0)")
     if 1.0 in ratios_uniform and 2.0 in ratios_uniform:
         dom = ratios_uniform[1.0] / ratios_uniform[2.0]
         print(f"    Dominance V(1)/K(1) / [V(2)/K(2)] = {dom:.2f}×")
@@ -393,7 +392,7 @@ def main():
     eligible_p = {j: v for j, v in ratios_planch.items() if j >= 1.0}
     j0_planch = max(eligible_p, key=eligible_p.get)
     print(f"  → j₀ (Plancherel weights) = {j0_planch}")
-    print(f"    (j=0.5 excluded: half-integer suppression)")
+    print("    (j=0.5 excluded: half-integer suppression)")
     if 1.0 in ratios_planch and 2.0 in ratios_planch:
         dom = ratios_planch[1.0] / ratios_planch[2.0]
         print(f"    Dominance V(1)/K(1) / [V(2)/K(2)] = {dom:.2f}×")
@@ -429,7 +428,7 @@ def main():
     # Check: does j₀=2 from Plancherel close the gap?
     if j0_planch == 2.0:
         C_j2 = results["Plancherel Δl sum"]["C"]
-        print(f"  *** Plancherel weights shift j₀ to 2! ***")
+        print("  *** Plancherel weights shift j₀ to 2! ***")
         print(f"  C(j₀=2) = {C_j2:.4f} vs C_obs = {C_obs}")
         print(f"  Gap closes from -3.16% to {results['Plancherel Δl sum']['gap_pct']:+.2f}%")
     print()
@@ -586,7 +585,7 @@ def main():
     print()
 
     best = min(results.values(), key=lambda d: abs(d["gap_pct"]))
-    best_label = [k for k, v in results.items() if v is best][0]
+    _best_label = [k for k, v in results.items() if v is best][0]
 
     for label, data in results.items():
         marker = " ← closest" if data is best else ""

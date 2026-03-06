@@ -50,7 +50,6 @@ References:
 """
 
 import sys
-import os
 import json
 import math
 import time
@@ -184,7 +183,7 @@ def main():
     alpha_k_15 = 1.0 - 1.0 / (8.0 * j0_15)
     C_j15 = sqrt_12pi * lorentz * math.sqrt(alpha_k_15)
 
-    print(f"  Factor 3: √α_k where α_k = 1 - 1/(8j₀)")
+    print("  Factor 3: √α_k where α_k = 1 - 1/(8j₀)")
     print()
     print(f"    j₀ = 1:   α_k = 7/8  = {alpha_k_1:.6f}   √α_k = {math.sqrt(alpha_k_1):.6f}")
     print(f"    j₀ = 3/2: α_k = 11/12 = {alpha_k_15:.6f}  √α_k = {math.sqrt(alpha_k_15):.6f}")
@@ -224,14 +223,14 @@ def main():
     j0_computed = max(ratios, key=ratios.get)
     print()
     print(f"  → j₀ = {j0_computed} (Δl=0, gap14+gap15)")
-    print(f"    Status: DERIVED (no free parameters)")
+    print("    Status: DERIVED (no free parameters)")
     print()
 
     # Enhancement needed for j₀ → 2
     if 1.0 in ratios and 2.0 in ratios:
         enhancement = ratios[1.0] / ratios[2.0]
-        print(f"  Enhancement needed for j₀ → 2:")
-        print(f"    V(2)/K(2) must exceed V(1)/K(1)")
+        print("  Enhancement needed for j₀ → 2:")
+        print("    V(2)/K(2) must exceed V(1)/K(1)")
         print(f"    Current ratio: V(1)/K(1) / [V(2)/K(2)] = {enhancement:.1f}×")
         print(f"    i.e., higher-Δl must enhance j=2 by {enhancement:.1f}× relative to j=1")
         print()
@@ -270,11 +269,11 @@ def main():
     print()
 
     print("  ┌─────────────────────────────────────────────────────────┐")
-    print(f"  │  KEY RESULT: Φ(j₀=1) = 2√3·√(7/8)/√(1+γ²) ≈ π       │")
+    print("  │  KEY RESULT: Φ(j₀=1) = 2√3·√(7/8)/√(1+γ²) ≈ π       │")
     print(f"  │              {Phi_j1:.6f} vs {math.pi:.6f}                      │")
     print(f"  │              Error: {(Phi_j1/math.pi - 1)*100:+.4f}%                           │")
-    print(f"  │                                                         │")
-    print(f"  │  => C(j₀=1) = Φ × √π ≈ π × √π = π^(3/2)             │")
+    print("  │                                                         │")
+    print("  │  => C(j₀=1) = Φ × √π ≈ π × √π = π^(3/2)             │")
     print(f"  │     C_computed = {C_j1:.4f}                               │")
     print(f"  │     π^(3/2)    = {math.pi**1.5:.4f}                               │")
     print(f"  │     Error:     {(C_j1/math.pi**1.5 - 1)*100:+.4f}%                           │")
@@ -295,11 +294,11 @@ def main():
 
     # Connection to gap20's sqrt(3) finding
     print("  CONNECTION TO gap20:")
-    print(f"    gap20 found: ρ_c/ρ_Pl ÷ γ = √3 (0.34% error)")
-    print(f"    This derivation: √(12π) = 2√3 × √π")
-    print(f"    The SAME √3 from SU(2) at j=1 appears in BOTH:")
-    print(f"      - The 4-simplex Hessian (12 = 4 × 3 edges)")
-    print(f"      - The LQC bounce density (area gap ~√3)")
+    print("    gap20 found: ρ_c/ρ_Pl ÷ γ = √3 (0.34% error)")
+    print("    This derivation: √(12π) = 2√3 × √π")
+    print("    The SAME √3 from SU(2) at j=1 appears in BOTH:")
+    print("      - The 4-simplex Hessian (12 = 4 × 3 edges)")
+    print("      - The LQC bounce density (area gap ~√3)")
     print()
 
     # ═════════════════════════════════════════════════════════════════
@@ -312,7 +311,7 @@ def main():
 
     # Natural IR scale
     hbar_H0_eV = hbar_eV_s * H0_si
-    print(f"  Natural IR scale:")
+    print("  Natural IR scale:")
     print(f"    ℏ = {hbar_eV_s:.6e} eV·s")
     print(f"    H₀ = {H0_si:.6e} s⁻¹  ({H0_km_s_Mpc} km/s/Mpc)")
     print(f"    ℏH₀ = {hbar_H0_eV:.6e} eV")
@@ -322,7 +321,7 @@ def main():
     M_star_j2 = C_j2 * hbar_H0_eV
     M_star_pi = math.pi**1.5 * hbar_H0_eV
 
-    print(f"  M* derivation:")
+    print("  M* derivation:")
     print(f"    M*(j₀=1)     = {C_j1:.4f} × {hbar_H0_eV:.4e} = {M_star_j1:.4e} eV")
     print(f"    M*(j₀=2)     = {C_j2:.4f} × {hbar_H0_eV:.4e} = {M_star_j2:.4e} eV")
     print(f"    M*(π^(3/2))  = {math.pi**1.5:.4f} × {hbar_H0_eV:.4e} = {M_star_pi:.4e} eV")
@@ -349,13 +348,13 @@ def main():
     # Δl truncation (dominant systematic)
     dC_Dl = abs(C_j2 - C_j1) / C_j1 * 100
 
-    print(f"  Source                   Affects   Magnitude")
-    print(f"  ─────────────────────────────────────────────")
+    print("  Source                   Affects   Magnitude")
+    print("  ─────────────────────────────────────────────")
     print(f"  H₀ (Planck 2018)         M*        ±{dM_H0:.1f}%")
     print(f"  γ (Meissner vs DL)       C         ±{dC_gamma:.1f}%")
     print(f"  Δl truncation (j₀ shift) C         +{dC_Dl:.1f}% (if j₀→2)")
-    print(f"  128-bit precision        V_j, K_j  <0.01% (verified)")
-    print(f"  Quadrature convergence   V_j       <0.01% (verified r_max)")
+    print("  128-bit precision        V_j, K_j  <0.01% (verified)")
+    print("  Quadrature convergence   V_j       <0.01% (verified r_max)")
     print()
 
     # Combined for j₀=1 scenario
@@ -367,7 +366,7 @@ def main():
     # M* bracket
     M_lower = C_j1 * (1 - dM_total_j1/100) * hbar_H0_eV
     M_upper = C_j2 * (1 + dM_total_j1/100) * hbar_H0_eV
-    print(f"  M* bracket (all systematics):")
+    print("  M* bracket (all systematics):")
     print(f"    [{M_lower:.2e}, {M_upper:.2e}] eV")
     print(f"    M*_obs = {M_star_obs_eV:.1e} eV — {'WITHIN' if M_lower <= M_star_obs_eV <= M_upper else 'OUTSIDE'} bracket")
     print()
@@ -387,7 +386,7 @@ def main():
     sqrt_ratio = math.sqrt(rho_Lambda / rho_Pl)
     M_star_from_ratio = sqrt_ratio * m_Pl_eV
 
-    print(f"  CHECK 1: M*/M_Pl hierarchy")
+    print("  CHECK 1: M*/M_Pl hierarchy")
     print(f"    ρ_Λ = Ω_Λ × ρ_crit = {rho_Lambda:.4e} kg/m³")
     print(f"    ρ_Pl = {rho_Pl:.4e} kg/m³")
     print(f"    √(ρ_Λ/ρ_Pl) = {sqrt_ratio:.4e}")
@@ -398,15 +397,15 @@ def main():
     print()
 
     # Check 2: ℏH₀ is the natural IR scale
-    print(f"  CHECK 2: ℏH₀ as natural IR scale")
+    print("  CHECK 2: ℏH₀ as natural IR scale")
     print(f"    ℏH₀ = {hbar_H0_eV:.6e} eV")
     print(f"    Hubble time = 1/H₀ = {1/H0_si:.4e} s = {1/H0_si/(3.156e7):.2f} Gyr")
-    print(f"    M* = C × ℏH₀ means M* is O(1) × the minimum")
-    print(f"    energy resolvable in a Hubble time.")
+    print("    M* = C × ℏH₀ means M* is O(1) × the minimum")
+    print("    energy resolvable in a Hubble time.")
     print()
 
     # Check 3: C decomposition consistency
-    print(f"  CHECK 3: Decomposition consistency")
+    print("  CHECK 3: Decomposition consistency")
     C_recomputed = sqrt_12pi * lorentz * math.sqrt(alpha_k_1)
     print(f"    Direct:       C = {C_j1:.8f}")
     print(f"    Recomputed:   C = {C_recomputed:.8f}")
@@ -414,7 +413,7 @@ def main():
     print()
 
     # Check 4: π identity numerical verification at higher precision
-    print(f"  CHECK 4: π identity at extended precision")
+    print("  CHECK 4: π identity at extended precision")
     # 2√3 × √(7/8) / √(1+γ²) vs π
     Phi_exact = 2 * math.sqrt(3) / math.sqrt(1 + gamma**2) * math.sqrt(7/8)
     print(f"    Φ = 2√3·√(7/8)/√(1+γ²) = {Phi_exact:.10f}")
@@ -542,7 +541,7 @@ def main():
     print()
     print(f"  Overall: {overall}")
     print()
-    print(f"  M* = C × ℏH₀")
+    print("  M* = C × ℏH₀")
     print(f"     = {C_j1:.4f} × {hbar_H0_eV:.4e} eV")
     print(f"     = {M_star_j1:.4e} eV  (Δl=0, DERIVED)")
     print()

@@ -19,7 +19,6 @@ Usage:
 """
 
 import json
-import hashlib
 import copy
 import re
 import sys

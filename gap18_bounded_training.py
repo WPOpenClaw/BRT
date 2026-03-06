@@ -429,13 +429,13 @@ def main():
     print("=" * 70)
     print("PROVENANCE")
     print("=" * 70)
-    print(f"  Script:          gap18_bounded_training.py")
-    print(f"  Domain:          ml_optimisation")
-    print(f"  Tier:            light")
-    print(f"  Status:          HYPOTHESIS")
-    print(f"  Identity:        DeltaW = tanh(eta * grad_L), |DeltaW| < 1")
-    print(f"  Derived from:    DeltaS = tanh(sigma) (SOURCE_OF_TRUTH.md S1)")
-    print(f"  Physics:         NONE -- this is a computational technique")
+    print("  Script:          gap18_bounded_training.py")
+    print("  Domain:          ml_optimisation")
+    print("  Tier:            light")
+    print("  Status:          HYPOTHESIS")
+    print("  Identity:        DeltaW = tanh(eta * grad_L), |DeltaW| < 1")
+    print("  Derived from:    DeltaS = tanh(sigma) (SOURCE_OF_TRUTH.md S1)")
+    print("  Physics:         NONE -- this is a computational technique")
     print(f"  Precision gate:  FP64 when |sigma| > {SIGMA_THRESH} (mirrors DeltaS > 0.99)")
     print(f"  Seed:            {SEED}")
     print()
@@ -488,7 +488,7 @@ def main():
 
     lr_safe = 0.001
     print(f"  Learning rate: eta = {lr_safe} (safe regime)")
-    print(f"  Start:         (-1, 1)   Target: (1, 1)")
+    print("  Start:         (-1, 1)   Target: (1, 1)")
     print(f"  Max iters:     {MAX_ITER_ROSENBROCK}")
     print()
     results_safe = experiment_rosenbrock(lr=lr_safe)
@@ -536,13 +536,13 @@ def main():
     print()
     lr_mlp = 0.1
     n_samples = 500
-    print(f"  Network:          2 -> 32 -> 32 -> 2 (ReLU, softmax)")
+    print("  Network:          2 -> 32 -> 32 -> 2 (ReLU, softmax)")
     print(f"  Dataset:          moons ({n_samples} samples, noise=0.15)")
-    print(f"  Loss:             cross-entropy")
+    print("  Loss:             cross-entropy")
     print(f"  Learning rate:    eta = {lr_mlp}")
     print(f"  Epochs:           {MAX_ITER_MLP}")
     print(f"  Precision gate:   FP64 when |sigma| > {SIGMA_THRESH}")
-    print(f"  Activation:       ReLU (NOT tanh -- distinct from update rule)")
+    print("  Activation:       ReLU (NOT tanh -- distinct from update rule)")
     print()
 
     results_mlp = experiment_mlp(lr=lr_mlp, n_samples=n_samples)
@@ -590,7 +590,7 @@ def main():
     claims.append(("C_gap18_1", status, "DERIVED"))
     print(f"  [{status}] C_gap18_1: |DeltaW| < 1 for bounded drift at eta={lr_mlp}")
     print(f"           max |DeltaW| = {bd_mod.get('max_update', 0):.6f}")
-    print(f"           Status: DERIVED (|tanh(x)| < 1 for all finite x)")
+    print("           Status: DERIVED (|tanh(x)| < 1 for all finite x)")
     print()
 
     # C_gap18_1b: Boundedness at stress LR (DERIVED)
@@ -609,7 +609,7 @@ def main():
     print(f"  [{status}] C_gap18_2: Bounded drift critical eta > SGD critical eta")
     print(f"           SGD:           {sgd_crit:.6f}")
     print(f"           Bounded Drift: {bd_crit:.6f}")
-    print(f"           Status: HYPOTHESIS (empirical)")
+    print("           Status: HYPOTHESIS (empirical)")
     print()
 
     # C_gap18_3: Zero instability events for bounded drift (HYPOTHESIS)
@@ -620,7 +620,7 @@ def main():
     print(f"  [{status}] C_gap18_3: Zero instability events for bounded drift")
     print(f"           Moderate LR: {bd_mod.get('instability_events', 0)}")
     print(f"           Stress LR:   {bd_stress.get('instability_events', 0)}")
-    print(f"           Status: HYPOTHESIS (empirical)")
+    print("           Status: HYPOTHESIS (empirical)")
     print()
 
     # C_gap18_4: BD stable where SGD diverges at stress LR (HYPOTHESIS)

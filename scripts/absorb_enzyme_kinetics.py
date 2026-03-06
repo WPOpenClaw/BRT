@@ -21,7 +21,6 @@ Usage:
 """
 
 import json
-import math
 import sys
 from pathlib import Path
 from datetime import datetime, timezone

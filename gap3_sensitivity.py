@@ -111,7 +111,7 @@ for z_f in [0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0]:
             row += f"  {g:10.4f}"
         print(row)
 
-print(f"\n(b) γ vs target ΔS_gal at δ=10⁵, z_form=2:")
+print("\n(b) γ vs target ΔS_gal at δ=10⁵, z_form=2:")
 print(f"{'ΔS_gal':>8s}  {'γ':>8s}")
 for ds_target in [0.05, 0.10, 0.12, 0.15, 0.18, 0.20, 0.25, 0.30]:
     sc = sigma_cosmo(2.0)
@@ -125,12 +125,12 @@ print("SECTION 4: Parameter Counting")
 print("=" * 70)
 
 N_structures = 5  # example: MW disk, outskirts, Bullet core, outskirts, dwarf
-print(f"\nBefore bridging:")
-print(f"  Per galaxy: 2 free params (k, ΔS_gal)")
+print("\nBefore bridging:")
+print("  Per galaxy: 2 free params (k, ΔS_gal)")
 print(f"  For {N_structures} structures: {2*N_structures} params")
-print(f"\nAfter bridging:")
-print(f"  Universal: 1 param (γ)")
-print(f"  Per galaxy: 1 free param (k)")
+print("\nAfter bridging:")
+print("  Universal: 1 param (γ)")
+print("  Per galaxy: 1 free param (k)")
 print(f"  For {N_structures} structures: {1 + N_structures} params")
 print(f"\nReduction: {2*N_structures} → {1 + N_structures} = saved {N_structures - 1} params")
 

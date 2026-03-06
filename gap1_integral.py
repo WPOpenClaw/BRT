@@ -71,16 +71,16 @@ rho_cosmo = 9.47e-27    # kg/m³ (current matter+Λ density)
 rho_c_LQC = LQG["rho_c_kgm3"] if LQG else 2.1e96  # LQC critical density
 delta_sigma = np.sqrt(rho_cosmo / rho_c_LQC)
 
-print(f"\nInstantaneous LQC correction:")
+print("\nInstantaneous LQC correction:")
 print(f"  ρ_cosmo = {rho_cosmo:.2e} kg/m³")
 print(f"  ρ_c     = {rho_c_LQC:.2e} kg/m³")
 print(f"  δσ = √(ρ/ρ_c) = {delta_sigma:.2e}")
 
 # Regime (a): Coherent — single crossing
 # Photon crosses entire Hubble volume = one coherent accumulation
-print(f"\n(a) Coherent accumulation (N=1 Hubble crossing):")
+print("\n(a) Coherent accumulation (N=1 Hubble crossing):")
 print(f"    σ ~ δσ × 1 = {delta_sigma:.2e}")
-print(f"    → 61 orders of magnitude too small")
+print("    → 61 orders of magnitude too small")
 
 # Regime (b): Random walk — N Planck-length steps
 # Number of Planck lengths in Hubble distance
@@ -89,7 +89,7 @@ d_H = 1.374e26    # m (Hubble distance c/H₀ ≈ 4.4 Gpc)
 N_Planck = d_H / L_Pl
 sigma_rw = np.sqrt(N_Planck) * delta_sigma
 
-print(f"\n(b) Random walk (N = d_H/l_Pl Planck cells):")
+print("\n(b) Random walk (N = d_H/l_Pl Planck cells):")
 print(f"    N = d_H/l_Pl = {N_Planck:.2e}")
 print(f"    σ ~ √N × δσ = {sigma_rw:.2e}")
 print(f"    → {np.log10(0.03/sigma_rw):.0f} orders of magnitude too small")
@@ -100,13 +100,13 @@ L_corr = 3.086e22  # 1 Mpc in meters
 N_corr = d_H / L_corr
 sigma_partial = N_corr * delta_sigma
 
-print(f"\n(c) Partial coherence (L_corr ~ 1 Mpc):")
+print("\n(c) Partial coherence (L_corr ~ 1 Mpc):")
 print(f"    N_corr = d_H/L_corr = {N_corr:.2e}")
 print(f"    σ ~ N_corr × δσ = {sigma_partial:.2e}")
 print(f"    → {np.log10(0.03/sigma_partial):.0f} orders of magnitude too small")
 
-print(f"\nConclusion: No arrangement of Planck-density cells produces σ ~ 0.01--0.1.")
-print(f"An effective IR scale M_* ≪ M_Pl is required.")
+print("\nConclusion: No arrangement of Planck-density cells produces σ ~ 0.01--0.1.")
+print("An effective IR scale M_* ≪ M_Pl is required.")
 
 # ─── Section 3: Explicit Taylor coefficients ───
 print()
@@ -142,13 +142,13 @@ c1 = f0             # = 1
 c2_num = -fp0 / 2   # should match c2 above
 c3_num = fpp0 / 6
 
-print(f"\nIntegrand f(z) = 1/((1+z)E(z)):")
+print("\nIntegrand f(z) = 1/((1+z)E(z)):")
 print(f"  f(0)  = {f0:.6f}")
 print(f"  f'(0) = {fp0:.6f}  (analytic: -(1 + E'(0)) = {-(1 + Ep0):.6f})")
 print(f"  f''(0) = {fpp0:.4f}")
 print()
-print(f"Taylor expansion: I(z) = z - c₂z² + c₃z³ + ...")
-print(f"  c₁ = 1 (exact)")
+print("Taylor expansion: I(z) = z - c₂z² + c₃z³ + ...")
+print("  c₁ = 1 (exact)")
 print(f"  c₂ = (1 + 3Ωₘ/2)/2 = {c2:.6f}  (numerical: {c2_num:.6f})")
 print(f"  c₃ = {c3_num:.6f}")
 print()
@@ -156,7 +156,7 @@ print()
 # Padé[1,1] matching: P(z) = z/(1+βz) = z - βz² + β²z³ - ...
 # Match c₂: β = c₂ = 0.7363
 beta_taylor = c2
-print(f"Padé[1,1] matching: P(z) = z/(1 + βz)")
+print("Padé[1,1] matching: P(z) = z/(1 + βz)")
 print(f"  Match at O(z²): β_Taylor = c₂ = {beta_taylor:.4f}")
 print(f"  Padé O(z³) coefficient: β² = {beta_taylor**2:.4f}")
 print(f"  Exact O(z³) coefficient: c₃ = {c3_num:.4f}")
@@ -291,16 +291,16 @@ print()
 print("=" * 70)
 print("SECTION 9: Summary for Paper")
 print("=" * 70)
-print(f"\nα = (ℏH₀ / M_*c²)²")
+print("\nα = (ℏH₀ / M_*c²)²")
 print(f"β_Taylor = c₂ = {c2:.4f} (from matching I(z) at z=0)")
 print(f"β_optimal = {beta_opt:.4f} (least-squares over z ∈ [0.1, 20])")
-print(f"β_paper = 0.50 (fiducial, parametrizes effective f_LQC ≠ 1)")
+print("β_paper = 0.50 (fiducial, parametrizes effective f_LQC ≠ 1)")
 print()
-print(f"Key observation: β=0.50 vs β_Taylor=0.74")
-print(f"  β=0.50 raises saturation α/β from 0.041 to 0.060")
+print("Key observation: β=0.50 vs β_Taylor=0.74")
+print("  β=0.50 raises saturation α/β from 0.041 to 0.060")
 print(f"  ΔS(z=12): β=0.50 → {pade(12, 0.03, 0.50):.4f}, β=0.74 → {pade(12, 0.03, 0.74):.4f}")
-print(f"  The lower β is consistent with f_LQC(z) > 1 at high z,")
-print(f"  which enhances corrections and slows convergence.")
+print("  The lower β is consistent with f_LQC(z) > 1 at high z,")
+print("  which enhances corrections and slows convergence.")
 
 # ─── Section 10: Analytic σ Integral Family ───
 print()
@@ -379,8 +379,8 @@ print()
 print("Physical interpretation of β:")
 print("  β encodes the effective power n of the LQC correction function f_LQC(z).")
 print(f"  β = 0.50 (fiducial) lies between n=0 (β_Taylor={c2:.2f}) and n=1/2 (no saturation).")
-print(f"  This means the effective f_LQC falls between pure 1/E(z) and constant,")
-print(f"  consistent with a moderately redshift-dependent LQC correction.")
+print("  This means the effective f_LQC falls between pure 1/E(z) and constant,")
+print("  consistent with a moderately redshift-dependent LQC correction.")
 
 # ─── Section 11: M* Derivation Path & Coefficient Tests ───
 print()
@@ -389,7 +389,7 @@ print("SECTION 11: M* Scale — Derivation Path & Immirzi Tests")
 print("=" * 70)
 
 # Reproduce and extend Section 7 with coefficient analysis
-print(f"\nM_* = ℏH₀ / √A = C × ℏH₀, where C = 1/√A")
+print("\nM_* = ℏH₀ / √A = C × ℏH₀, where C = 1/√A")
 print(f"For A = α = {A_ref}: C = {1/np.sqrt(A_ref):.4f}")
 print()
 
@@ -439,7 +439,7 @@ M_star_over_M_Pl = np.sqrt(rho_L_over_rho_Pl)
 print(f"  √(ρ_Λ/ρ_Pl) = {M_star_over_M_Pl:.3e}")
 print(f"  M*/M_Pl = ℏH₀/(√A × M_Pl) = {H0_eV/(np.sqrt(A_ref)*M_Pl_eV):.3e}")
 print(f"  Ratio: {(H0_eV/(np.sqrt(A_ref)*M_Pl_eV)) / M_star_over_M_Pl:.2f}")
-print(f"  → Match within O(1) factor: Cohen-Kaplan-Nelson UV/IR relation HOLDS.")
+print("  → Match within O(1) factor: Cohen-Kaplan-Nelson UV/IR relation HOLDS.")
 print()
 print("DERIVATION PATH (what would close the loop):")
 print("  1. Compute EPRL/FK graviton propagator on de Sitter 2-complex")
@@ -488,7 +488,7 @@ print("  C_holo = √(12π)")
 # Computation chain
 C_holo = np.sqrt(12 * np.pi)
 print()
-print(f"Step 1: Hessian prefactor")
+print("Step 1: Hessian prefactor")
 print(f"  C_holo = √(12π) = {C_holo:.4f}")
 print(f"  Ratio to C_obs = {C_holo/C_obs:.4f} (overestimates by {(C_holo/C_obs - 1)*100:.1f}%)")
 
@@ -497,8 +497,8 @@ print(f"  Ratio to C_obs = {C_holo/C_obs:.4f} (overestimates by {(C_holo/C_obs -
 # (this is the factor from the simplicity constraint in the Lorentzian EPRL model)
 C_gamma = C_holo / np.sqrt(1 + gamma_immirzi**2)
 print()
-print(f"Step 2: Immirzi correction (Lorentzian EPRL simplicity constraint)")
-print(f"  The EPRL simplicity constraint introduces factor 1/√(1+γ²)")
+print("Step 2: Immirzi correction (Lorentzian EPRL simplicity constraint)")
+print("  The EPRL simplicity constraint introduces factor 1/√(1+γ²)")
 print(f"  γ = {gamma_immirzi} (Immirzi parameter from black hole entropy)")
 print(f"  1/√(1+γ²) = {1/np.sqrt(1+gamma_immirzi**2):.6f}")
 print(f"  C_γ = C_holo / √(1+γ²) = {C_gamma:.4f}")
@@ -517,9 +517,9 @@ print(f"  Ratio to C_obs = {C_gamma/C_obs:.4f} (overestimates by {(C_gamma/C_obs
 
 alpha_k_values = [0.90, 0.92, 0.94, 0.96, 0.98]
 print()
-print(f"Step 3: Coherent-state width correction")
-print(f"  Spin-foam coherent states have finite spread → area eigenvalue shift")
-print(f"  Effective correction factor α_k depends on dominant spin j:")
+print("Step 3: Coherent-state width correction")
+print("  Spin-foam coherent states have finite spread → area eigenvalue shift")
+print("  Effective correction factor α_k depends on dominant spin j:")
 print()
 print(f"  {'α_k':>6s}  {'C_final':>8s}  {'Ratio':>8s}  {'Error %':>8s}")
 for alpha_k in alpha_k_values:
@@ -541,11 +541,11 @@ j_from_alpha = 1.0 / (8 * (1 - alpha_k_best))  # from α_k ≈ 1 - 1/(8j)
 print()
 print(f"  If α_k ≈ 1 - 1/(8j), then j ≈ {j_from_alpha:.2f}")
 print(f"  This corresponds to a dominant spin j ≈ {j_from_alpha:.1f},")
-print(f"  reasonable for the lowest non-trivial spin-foam configuration.")
+print("  reasonable for the lowest non-trivial spin-foam configuration.")
 
 print()
 print("SUMMARY OF DERIVATION CHAIN:")
-print(f"  C = √(12π) × 1/√(1+γ²) × √α_k")
+print("  C = √(12π) × 1/√(1+γ²) × √α_k")
 print(f"    = {C_holo:.4f} × {1/np.sqrt(1+gamma_immirzi**2):.4f} × √({alpha_k_best:.4f})")
 print(f"    = {C_best:.4f}")
 print(f"    = C_obs = {C_obs:.4f}  ✓")
@@ -614,12 +614,12 @@ for j0 in j0_candidates:
 j0_required = 1.0 / (8.0 * (1.0 - alpha_k_best))
 print()
 print(f"Required j₀ for exact match: j₀ = 1/(8(1-α_k)) = {j0_required:.2f}")
-print(f"  This is close to j = 2, the lowest non-trivial integer spin.")
+print("  This is close to j = 2, the lowest non-trivial integer spin.")
 print()
 
 # Physical interpretation
 print("PHYSICAL INTERPRETATION:")
-print(f"  j₀ ≈ 2 corresponds to area eigenvalue a_j = 8πγ√(j(j+1)) l_Pl²")
+print("  j₀ ≈ 2 corresponds to area eigenvalue a_j = 8πγ√(j(j+1)) l_Pl²")
 print(f"    = 8π × {gamma_immirzi} × √(2×3) × l_Pl²")
 print(f"    = {8*np.pi*gamma_immirzi*np.sqrt(6):.3f} l_Pl²  (≈ 14.6 l_Pl²)")
 print()
@@ -659,8 +659,8 @@ C_gap14 = C_gamma * np.sqrt(alpha_k_gap14)
 err_gap14 = (C_gap14 / C_obs - 1.0) * 100.0
 print(f"    j₀ = 1 → α_k = {alpha_k_gap14:.4f} → C = {C_gap14:.4f} ({err_gap14:+.1f}%)")
 print(f"    The BRT prediction j₀ ≈ {j0_required:.1f} is NOT confirmed in Δl=0.")
-print(f"    However, Δl=0 captures only ~50% of the full amplitude.")
-print(f"    Higher Δl contributions could shift j₀ toward 2.")
+print("    However, Δl=0 captures only ~50% of the full amplitude.")
+print("    Higher Δl contributions could shift j₀ toward 2.")
 print()
 print("  Findings from gap14 (Δl=0 truncation):")
 print("    1. Parity selection rule: B₄(j;i,i) = 0 when (2j-i) is odd")

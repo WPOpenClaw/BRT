@@ -234,8 +234,8 @@ def test_power_law_consistency():
     slope, intercept = np.polyfit(log_j, log_s, 1)
 
     print(f"\n  Summand fit: s_j ~ j^{{{slope:.2f}}}")
-    print(f"  Expected:    s_j ~ j^{{-4.24}}")
-    print(f"  (V_j ~ j^{{-2.24}} / j² = j^{{-4.24}})")
+    print("  Expected:    s_j ~ j^{-4.24}")
+    print("  (V_j ~ j^{-2.24} / j² = j^{-4.24})")
     print()
 
     print(f"  {'j':>5s}  {'s_j (computed)':>14s}  {'s_j (fit)':>14s}  {'ratio':>8s}")
@@ -449,7 +449,7 @@ def test_propagator_pole():
     G0 = G_values[0]
     Gprime0 = -sum(V_J[j] / (alpha * j * (j + 1))**2 for j in j_vals)
     mstar_sq_eff = -G0 / Gprime0
-    Z_eff = G0 * mstar_sq_eff / (mstar_sq_eff)  # = G(0)... let me redo
+    _Z_eff = G0 * mstar_sq_eff / (mstar_sq_eff)  # = G(0)... let me redo
 
     # Better: fit Z and m*² from G(0) and G(p²_test)
     p2_test = 1e-5
@@ -516,7 +516,7 @@ def test_higher_spin_corrections():
     # The correction to m* is approximately δ/2 (from √(1+δ) ≈ 1+δ/2)
     mstar_correction = delta / 2
     print(f"\n  Correction to m*: ~{mstar_correction*100:.1f}%")
-    print(f"  (from 1/√(1+δ) ≈ 1 - δ/2 for small δ)")
+    print("  (from 1/√(1+δ) ≈ 1 - δ/2 for small δ)")
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -591,7 +591,7 @@ def main():
     print()
 
     G0 = test_G0_convergence()
-    mstar = test_mstar_computation(G0)
+    _mstar = test_mstar_computation(G0)
     test_j1_dominance(G0)
     test_power_law_consistency()
     test_kernel_sensitivity()

@@ -23,7 +23,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from scripts.solace import SolaceBlock, SolaceChain
+from scripts.solace import SolaceChain
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -128,7 +128,7 @@ def compute_derived():
     #    Steel vs aluminum vs titanium
     ss_steel = ANCHORS["E_steel_GPa"] / (ANCHORS["rho_steel_kgm3"] / 1000)
     ss_aluminum = ANCHORS["E_aluminum_GPa"] / (ANCHORS["rho_aluminum_kgm3"] / 1000)
-    ss_titanium = ANCHORS["E_titanium_GPa"] / (ANCHORS["rho_titanium_kgm3"] / 1000)
+    _ss_titanium = ANCHORS["E_titanium_GPa"] / (ANCHORS["rho_titanium_kgm3"] / 1000)
     results["specific_stiffness_steel"] = round(ss_steel, 1)
     results["specific_stiffness_aluminum"] = round(ss_aluminum, 1)
     # Steel and aluminum have similar specific stiffness (~25-26)

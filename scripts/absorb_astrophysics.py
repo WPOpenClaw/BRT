@@ -26,7 +26,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from scripts.solace import SolaceBlock, SolaceChain
+from scripts.solace import SolaceChain
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -276,11 +276,11 @@ def main():
     derived = compute_derived()
     checks = verify_results(derived)
 
-    all_pass = True
+    _all_pass = True
     for c in checks:
         status = "PASS" if c["passed"] else "FAIL"
         if not c["passed"]:
-            all_pass = False
+            _all_pass = False
         print("  [{:4s}] {:<35s} {}".format(status, c["name"], c["detail"]))
 
     n_pass = sum(1 for c in checks if c["passed"])

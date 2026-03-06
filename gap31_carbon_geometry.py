@@ -747,7 +747,7 @@ def main():
 
     # Cluster detection
     n_det, ca, cb, cc = count_clusters_detected(full_hist)
-    print(f"  CLUSTER DETECTION:")
+    print("  CLUSTER DETECTION:")
     print(f"    A (alpha_k=7/8): {ca:3d} cross-domain hits")
     print(f"    B (2.22-2.24):   {cb:3d} cross-domain hits")
     print(f"    C (pi-scaled):   {cc:3d} cross-domain hits")
@@ -769,7 +769,7 @@ def main():
     cosine = glyph_cmp["cosine_similarity"]
 
     print(f"  Cosine similarity: {cosine:.4f}")
-    print(f"    (1.0 = identical fingerprint, 0.0 = orthogonal)")
+    print("    (1.0 = identical fingerprint, 0.0 = orthogonal)")
     print()
     print(f"  Carbon top-5:  {', '.join(glyph_cmp['carbon_top5'])}")
     print(f"  Iron top-5:    {', '.join(glyph_cmp['iron_top5'])}")
@@ -845,7 +845,7 @@ def main():
         print()
 
     geo_pass_rate = n_close / len(geo_checks) if geo_checks else 0
-    record_test(f"Geometric ratio checks (>50% pass at <5%)", "Geometry",
+    record_test("Geometric ratio checks (>50% pass at <5%)", "Geometry",
                 1.0 if geo_pass_rate > 0.5 else 0.0, 1.0, 0.0,
                 f"{n_close} of {len(geo_checks)}")
 

@@ -704,7 +704,7 @@ def generate_plots(triad_cosines, binding_data, rotation_results, null_cosines,
     # LODO traces
     for elem, lodo in lodo_data.items():
         color = {"Si": "green", "C": "orange", "Fe": "blue"}[elem]
-        domains = [r["dropped"] for r in lodo]
+        _domains = [r["dropped"] for r in lodo]
         cis = [r["ci"] for r in lodo]
         ax2.scatter(range(len(cis)), cis, c=color, label=elem, s=40, alpha=0.7)
         ax2.plot(range(len(cis)), cis, c=color, alpha=0.3)
@@ -800,7 +800,7 @@ def main():
     print(f"  Silicon: {np.count_nonzero(si_arr)}/{len(all_keys)} nonzero components")
     print(f"  Carbon:  {np.count_nonzero(c_arr)}/{len(all_keys)} nonzero")
     print(f"  Iron:    {np.count_nonzero(fe_arr)}/{len(all_keys)} nonzero")
-    print(f"  Saved: embeddings/silicon.npy, embeddings/triad_embeddings.npy, embeddings/meta.csv")
+    print("  Saved: embeddings/silicon.npy, embeddings/triad_embeddings.npy, embeddings/meta.csv")
     print()
 
     # ══════════════════════════════════════════════════════════════
@@ -885,7 +885,7 @@ def main():
         json.dump(anchor_json, f, indent=2)
     np.save(str(ANCHOR_DIR / "silicon_geo.npy"),
             np.array([a["value"] for a in si_anchors]))
-    print(f"  Saved: anchors/silicon_geo.json, anchors/silicon_geo.npy")
+    print("  Saved: anchors/silicon_geo.json, anchors/silicon_geo.npy")
     print()
 
     output["anchors"] = {"passed": n_anchor_pass, "total": len(si_anchors)}
@@ -910,7 +910,7 @@ def main():
             result = shuffle_test(elem_data, FULL_TARGETS, tol, n_trials=n_trials)
             dt = time.time() - t0
             # Don't store full array in JSON
-            counts_arr = result.pop("shuffled_counts")
+            _counts_arr = result.pop("shuffled_counts")
             shuffle_results[key] = result
             print(f"  {elem_name} tol={tol:.4f}: real={result['real_count']}, "
                   f"null={result['shuffled_mean']:.0f}+/-{result['shuffled_std']:.1f}, "

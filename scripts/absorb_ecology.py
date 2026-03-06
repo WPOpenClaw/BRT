@@ -24,7 +24,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from scripts.solace import SolaceBlock, SolaceChain
+from scripts.solace import SolaceChain
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -120,7 +120,7 @@ def compute_derived():
 
     # 7. Specific metabolic rate (per kg) scales as M^(-1/4)
     #    Ratio mouse/elephant:
-    specific_ratio = (M_mouse / M_elephant) ** 0.25
+    _specific_ratio = (M_mouse / M_elephant) ** 0.25
     # Invert: mouse has higher specific rate
     mouse_elephant_specific = (M_elephant / M_mouse) ** (-0.25)
     results["specific_metabolic_ratio"] = round(1/mouse_elephant_specific, 0)
