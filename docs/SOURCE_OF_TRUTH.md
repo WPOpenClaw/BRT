@@ -356,7 +356,7 @@ In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'
 | Slow-roll regime (ΔS ~ 10⁻⁵) | 64-bit acceptable | Corrections are O(ΔS²) ~ 10⁻¹⁰, well above float64 floor |
 | Power spectrum P(k) integration | 128-bit | Mode function oscillations require stable accumulation |
 
-**Implementation:** Use Python `mpmath` (mp.prec=128 or higher), C/Fortran `__float128` / `REAL(16)`, or Mathematica arbitrary precision. Standard float64 (`double`) is **not sufficient** for verifying the Mukhanov–Sasaki expansion coefficients.
+**Implementation:** Use Python `mpmath` (mp.prec=256 for EPRL vertex workflows; mp.prec=128 minimum for bounce regime). C/Fortran `__float128` / `REAL(16)`, or Mathematica arbitrary precision are acceptable alternatives. Standard float64 (`double`) is **not sufficient** for verifying the Mukhanov–Sasaki expansion coefficients. The 128→256 upgrade was prompted by external cross-validation (Grok/xAI) identifying rounding at display boundaries in intermediate M* chain values.
 
 ---
 

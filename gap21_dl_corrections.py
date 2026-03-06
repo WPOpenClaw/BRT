@@ -51,8 +51,8 @@ import mpmath
 from sympy.physics.wigner import clebsch_gordan
 from sympy import Rational, N as sym_N
 
-# 128-bit precision
-mpmath.mp.prec = 128
+# 256-bit precision for higher-Dl vertex corrections (upgraded from 128-bit)
+mpmath.mp.prec = 256
 
 # ── Constants ──
 sys.path.insert(0, str(Path(__file__).resolve().parent))
