@@ -54,16 +54,16 @@ jobs:
 
       - name: Verify JSON outputs
         run: |
-          for f in constraint-contours mcmc-summary tov-curves sparc-fits lattice-qcd atomic-comparison; do
+          for f in constraint-contours mcmc-summary tov-curves sparc-fits lattice-qcd atomic-comparison eprl-booster iron-cross-domain truth-library; do
             test -f "src/data/python-results/${f}.json" || { echo "MISSING: ${f}.json"; exit 1; }
           done
-          echo "All 6 JSON files present"
+          echo "All 9 JSON files present"
 
       - name: Validate JSON content
         run: |
           python -c "
           import json, sys
-          files = ['constraint-contours','mcmc-summary','tov-curves','sparc-fits','lattice-qcd','atomic-comparison']
+          files = ['constraint-contours','mcmc-summary','tov-curves','sparc-fits','lattice-qcd','atomic-comparison','eprl-booster','iron-cross-domain','truth-library']
           for name in files:
               path = f'src/data/python-results/{name}.json'
               with open(path) as f:
@@ -72,7 +72,7 @@ jobs:
                   print(f'EMPTY: {name}.json', file=sys.stderr)
                   sys.exit(1)
               print(f'  OK: {name}.json ({len(str(data))} chars)')
-          print('All 6 JSON files valid')
+          print('All 9 JSON files valid')
           "
 
   python-test:

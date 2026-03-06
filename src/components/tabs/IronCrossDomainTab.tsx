@@ -43,7 +43,7 @@ const DOMAIN_MATCH_TYPES: Record<string, string> = {
 };
 
 export default function IronCrossDomainTab() {
-  const { data } = usePipelineResult('gap25_iron_cross_domain', fallbackData);
+  const { data } = usePipelineResult('iron-cross-domain', fallbackData);
   const { domains, tests, summary } = data as typeof fallbackData;
 
   // Ferromagnetism tanh curve
