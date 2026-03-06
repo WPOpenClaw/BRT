@@ -57,11 +57,11 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap28_ratio_clusters.py` | Iron ratio cluster analysis — convergent geometry under refinement | multi-domain | light | 0.1 | exploratory |
 | `gap29_bounded_friedmann.py` | Bounded-response Friedmann equation — universal sech^2 geometry | cosmology + multi-domain | light | 0.1 | derived+interpretation |
 | `gap30_carbon_universality.py` | Carbon universality test — do iron's 3 clusters survive a new element? | multi-domain | light | 0.1 | exploratory |
-| `gap31_carbon_geometry.py` | Carbon deep geometry — refinement, shuffle test, glyph comparison | multi-domain | light | 0.1 | exploratory |
-| `gap31b_shuffle_deep.py` | Deep shuffle analysis — multi-tolerance, selective targets, 10k perms | multi-domain | light | 0.1 | exploratory |
-| `gap31c_convergence_bootstrap.py` | Convergence index bootstrap — stability under subsampling | multi-domain | light | 0.1 | exploratory |
+| `gap31_carbon_geometry.py` | Carbon deep geometry — refinement, shuffle test, glyph comparison | multi-domain | light | 1.5 | exploratory |
+| `gap31b_shuffle_deep.py` | Deep shuffle analysis — multi-tolerance, selective targets, 10k perms | multi-domain | moderate | 13 | exploratory |
+| `gap31c_convergence_bootstrap.py` | Convergence index bootstrap — stability under subsampling | multi-domain | light | 1 | exploratory |
 | `gap31d_alpha_k_universality.py` | α_k universality — does 7/8 organize nuclear binding? | multi-domain | light | 0.1 | exploratory |
-| `gap31e_silicon_geometry.py` | Silicon deep geometry — the third element (C, Fe, Si triad) | multi-domain | light | 0.1 | exploratory |
+| `gap31e_silicon_geometry.py` | Silicon deep geometry — the third element (C, Fe, Si triad) | multi-domain | light | 1 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
