@@ -261,6 +261,7 @@ These are acknowledged in SOURCE_OF_TRUTH section 9 and the scripts themselves:
 
 7. **128-bit precision may be insufficient for EPRL vertex workflows.** External verification (Grok) identified rounding differences beyond float64 in intermediate M* chain display values. For V_j amplitudes (especially j=0.5 at 10^(-67)) and bounce regime coefficients, 256-bit mpmath precision (mp.prec=256) is recommended. Current 128-bit is adequate for j>=1 amplitudes but leaves no margin for Δl>0 corrections where cancellations may amplify rounding. Affected scripts: gap14, gap15, gap16, gap21, verify_all_claims.py Tier 3.
 
+
 ---
 
 ## 7. Methodology Notes
