@@ -110,9 +110,9 @@ All numerical values are **verifiable** and **sourced**.
 BRT includes 30+ self-contained analysis scripts that reproduce every numerical result. Run individually or via the pipeline:
 
 ```bash
-python scripts/run_pipeline.py --tier light      # ~5 min total
-python scripts/run_pipeline.py --tier moderate    # ~30 min total
-python scripts/run_pipeline.py --tier heavy       # ~70 min total
+python scripts/run_pipeline.py --tier light      # 24 scripts, ~12 min
+python scripts/run_pipeline.py --tier moderate    # 5 scripts, ~39 min
+python scripts/run_pipeline.py --tier heavy       # 3 scripts, ~96 min
 python scripts/run_pipeline.py --tier all         # Everything
 make verify-claims                                # Quick claim verification
 ```
@@ -333,9 +333,9 @@ python gap16_full_vertex.py --mock  # Full vertex mock pipeline (~1 min)
 Or run by tier via the pipeline:
 
 ```bash
-python scripts/run_pipeline.py --tier light      # 7 scripts, ~5 min
-python scripts/run_pipeline.py --tier moderate    # 4 scripts, ~30 min
-python scripts/run_pipeline.py --tier heavy       # 2 scripts, ~70 min
+python scripts/run_pipeline.py --tier light      # 24 scripts, ~12 min
+python scripts/run_pipeline.py --tier moderate    # 5 scripts, ~39 min
+python scripts/run_pipeline.py --tier heavy       # 3 scripts, ~96 min
 python scripts/run_pipeline.py --tier all         # Everything
 python scripts/run_pipeline.py --gap gap1 gap7    # Specific scripts only
 python scripts/run_pipeline.py --tier all --skip-verify  # Skip data validation
@@ -418,7 +418,7 @@ BRT/
 ├── vite.config.ts                      # Vite build configuration
 ├── tsconfig.json                       # TypeScript configuration
 │
-├── gap*_*.py                           # 17 gap analysis scripts (see table above)
+├── gap*_*.py                           # 34 gap analysis scripts (see table above)
 ├── gap16_sl2cfoam_bridge.jl            # Julia bridge for sl2cfoam-next
 ├── verify_all_claims.py                # Anti-hallucination verification
 ├── constraint_analysis.py              # Joint constraint analysis

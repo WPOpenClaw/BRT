@@ -277,8 +277,35 @@ else
       read -r choice
       if [[ "$choice" == "2" ]]; then
         log "  Resetting repo and pulling latest..."
+        # Back up locally-generated pipeline results before resetting
+        _backup_dir=$(mktemp -d "/tmp/brt_results_backup.XXXXXX")
+        if [[ -d "public/results" ]]; then
+          cp -a public/results "$_backup_dir/public_results" 2>/dev/null
+        fi
+        if [[ -d "src/data/python-results" ]]; then
+          cp -a src/data/python-results "$_backup_dir/python_results" 2>/dev/null
+        fi
+        if [[ -d "results" ]]; then
+          cp -a results "$_backup_dir/run_results" 2>/dev/null
+        fi
         git reset --hard HEAD >>"$LOG" 2>&1
+        # Clean untracked files in output dirs that block pull (new tracked files upstream)
+        git clean -fd -- public/results/ src/data/python-results/ >>"$LOG" 2>&1
         git pull --rebase >>"$LOG" 2>&1 || log "  Warning: git pull failed, continuing with existing checkout."
+        # Restore local results (newer pipeline outputs overwrite older committed ones)
+        if [[ -d "$_backup_dir/public_results" ]]; then
+          cp -a "$_backup_dir/public_results"/. public/results/ 2>/dev/null
+          log "  Restored local pipeline results in public/results/"
+        fi
+        if [[ -d "$_backup_dir/python_results" ]]; then
+          cp -a "$_backup_dir/python_results"/. src/data/python-results/ 2>/dev/null
+          log "  Restored local pipeline results in src/data/python-results/"
+        fi
+        if [[ -d "$_backup_dir/run_results" ]]; then
+          cp -a "$_backup_dir/run_results"/. results/ 2>/dev/null
+          log "  Restored local run logs in results/"
+        fi
+        rm -rf "$_backup_dir"
       else
         log "  Keeping current local version."
       fi
@@ -287,7 +314,11 @@ else
     fi
   else
     log "  No local changes — pulling latest..."
-    git pull --rebase >>"$LOG" 2>&1 || log "  Warning: git pull failed, continuing with existing checkout."
+    git pull --rebase >>"$LOG" 2>&1 || {
+      log "  Pull failed — likely untracked files conflict. Cleaning output dirs and retrying..."
+      git clean -fd -- public/results/ src/data/python-results/ >>"$LOG" 2>&1
+      git pull --rebase >>"$LOG" 2>&1 || log "  Warning: git pull retry failed, continuing with existing checkout."
+    }
   fi
 fi
 

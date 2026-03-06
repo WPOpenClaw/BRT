@@ -32,6 +32,7 @@ from scipy.interpolate import CubicSpline
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import os
 import sys
+import time
 from pathlib import Path
 
 # ── Shared constants (Truth Library) ──────────────────────────────────
@@ -1125,6 +1126,21 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
 
     remaining_tasks = list(num_tasks)
 
+    _t_start_scalar = time.time()
+    _n_done_scalar = 0
+    _n_total_scalar = len(remaining_tasks)
+
+    def _print_progress(label, done, total, t0):
+        elapsed = time.time() - t0
+        pct = 100.0 * done / total if total > 0 else 100.0
+        if done > 0 and done < total:
+            eta = elapsed * (total - done) / done
+            print("\r    {} {}/{} ({:.0f}%) — {:.0f}s elapsed, ~{:.0f}s remaining   ".format(
+                label, done, total, pct, elapsed, eta), end='', flush=True)
+        else:
+            print("\r    {} {}/{} ({:.0f}%) — {:.0f}s elapsed   ".format(
+                label, done, total, pct, elapsed), end='', flush=True)
+
     if n_workers > 1 and len(remaining_tasks) > 1:
         if verbose:
             print("    Parallel integration: {} modes across {} workers".format(
@@ -1138,14 +1154,18 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
                         idx, res = future.result(timeout=600)
                         _tally_result(idx, res)
                         done_idxs.add(idx)
+                        _n_done_scalar += 1
+                        if verbose and _n_done_scalar % max(1, _n_total_scalar // 20) == 0:
+                            _print_progress("Scalar modes:", _n_done_scalar, _n_total_scalar, _t_start_scalar)
                     except Exception as e:
                         task = futures[future]
-                        print("    WARNING: Worker failed on mode idx={}: {}".format(
+                        print("\n    WARNING: Worker failed on mode idx={}: {}".format(
                             task[0], e))
                         n_fail += 1
+                        _n_done_scalar += 1
                 remaining_tasks = [t for t in remaining_tasks if t[0] not in done_idxs]
         except Exception as e:
-            print("    WARNING: ProcessPoolExecutor error: {}".format(e))
+            print("\n    WARNING: ProcessPoolExecutor error: {}".format(e))
             print("    Falling back to sequential for {} remaining modes".format(
                 len(remaining_tasks)))
 
@@ -1154,10 +1174,18 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
         try:
             idx, res = _integrate_task(task)
             _tally_result(idx, res)
+            _n_done_scalar += 1
+            if verbose and _n_done_scalar % max(1, _n_total_scalar // 20) == 0:
+                _print_progress("Scalar modes:", _n_done_scalar, _n_total_scalar, _t_start_scalar)
         except Exception as e:
-            print("    WARNING: Mode idx={} failed sequentially: {}".format(task[0], e))
+            print("\n    WARNING: Mode idx={} failed sequentially: {}".format(task[0], e))
             results[task[0]] = {'k': task[1], 'Pk': 0.0, 'method': 'FAIL', 'n_steps': 0}
             n_fail += 1
+            _n_done_scalar += 1
+
+    if verbose and _n_total_scalar > 0:
+        print("\r    Scalar modes: {}/{} (100%) — {:.0f}s elapsed                    ".format(
+            _n_done_scalar, _n_total_scalar, time.time() - _t_start_scalar))
 
     if verbose:
         print("    Integration: {} IR, {} numerical ({} DOP853, {} Radau, {} failed), {} UV".format(
@@ -1273,16 +1301,30 @@ def compute_Pk(eta_arr, DS_arr, z0_arr, delta_arr, a_arr, H_arr, z_eff_arr,
             'wronskian_drift': res_T.get('wronskian_drift', np.nan),
         }
 
+    _t_start_tensor = time.time()
+    _n_done_tensor = 0
+    _n_total_tensor = len(tensor_tasks)
+
     if n_workers > 1 and len(tensor_tasks) > 1:
         with ProcessPoolExecutor(max_workers=n_workers) as pool:
             futures = {pool.submit(_integrate_tensor_task, t): t for t in tensor_tasks}
             for future in as_completed(futures):
                 idx, res = future.result()
                 tensor_results[idx] = res
+                _n_done_tensor += 1
+                if verbose and _n_done_tensor % max(1, _n_total_tensor // 20) == 0:
+                    _print_progress("Tensor modes:", _n_done_tensor, _n_total_tensor, _t_start_tensor)
     else:
         for task in tensor_tasks:
             idx, res = _integrate_tensor_task(task)
             tensor_results[idx] = res
+            _n_done_tensor += 1
+            if verbose and _n_done_tensor % max(1, _n_total_tensor // 20) == 0:
+                _print_progress("Tensor modes:", _n_done_tensor, _n_total_tensor, _t_start_tensor)
+
+    if verbose and _n_total_tensor > 0:
+        print("\r    Tensor modes: {}/{} (100%) — {:.0f}s elapsed                    ".format(
+            _n_done_tensor, _n_total_tensor, time.time() - _t_start_tensor))
 
     Pk_T = np.array([r['Pk_T'] for r in tensor_results])
 
@@ -1570,9 +1612,10 @@ def run_analysis(pot=None):
     print("=" * 70)
     print("BRT-Modified Mukhanov-Sasaki: LQC Bounce ({})".format(pot['name']))
     print("=" * 70)
+    _t_analysis_start = time.time()
 
     # ── 1. Solve background ───────────────────────────────────────────
-    print("\n[1] Solving LQC background...")
+    print("\n[1/7] Solving LQC background...")
     y0 = setup_bounce_initial_conditions(pot)
     rhs_fn = make_background_rhs(pot)
     print("    Potential: {}".format(pot['name']))
@@ -1603,7 +1646,7 @@ def run_analysis(pot=None):
     print("    rho_max/rho_c = {:.4f}".format(np.max(brt['rho']) / RHO_C))
 
     # ── 3. Identify regimes ───────────────────────────────────────────
-    print("\n[2] Identifying regimes...")
+    print("\n[2/7] Identifying regimes...")
 
     # Find bounce point
     bounce_idx = np.argmax(brt['rho'])
@@ -1646,7 +1689,7 @@ def run_analysis(pot=None):
     eta_arr = compute_conformal_time(t_arr, brt['a'])
 
     # ── 5. BOUNCE REGIME: delta-expansion pump term ───────────────────
-    print("\n[3] Bounce regime analysis (delta-expansion)...")
+    print("\n[3/7] Bounce regime analysis (delta-expansion)...")
 
     # Use wider region for bounce analysis: all points with delta < 0.99
     # (DS > 0.01, i.e. any non-trivial BRT effect)
@@ -1674,7 +1717,7 @@ def run_analysis(pot=None):
         print("    WARNING: No significant BRT region found")
 
     # ── 6. SLOW-ROLL REGIME: linearized correction ────────────────────
-    print("\n[4] Slow-roll regime analysis...")
+    print("\n[4/7] Slow-roll regime analysis...")
 
     if np.any(inflation_mask):
         sr_idx = np.where(inflation_mask)[0]
@@ -1775,15 +1818,15 @@ def run_analysis(pot=None):
         alpha_s_analytic = np.nan
 
     # ── 7. Formula verification ───────────────────────────────────────
-    print("\n[5] Delta-expansion formula verification...")
+    print("\n[5/7] Delta-expansion formula verification...")
     verify_delta_expansion()
 
     # ── 8. Log-delta verification (Phase 2) ────────────────────────────
-    print("\n[6] Log-delta pump term verification...")
+    print("\n[6/7] Log-delta pump term verification...")
     verify_log_delta_vs_delta_expansion(eta_arr, brt, delta_arr)
 
     # ── 9. P(k) computation (Phase 3) ──────────────────────────────────
-    print("\n[7] Computing primordial power spectrum P(k)...")
+    print("\n[7/7] Computing primordial power spectrum P(k)...")
     pk_result = compute_Pk(
         eta_arr, brt['DS'], brt['z0'], delta_arr,
         brt['a'], brt['H'], brt['z_eff'],
@@ -1793,8 +1836,9 @@ def run_analysis(pot=None):
     )
 
     # ── 10. Summary ───────────────────────────────────────────────────
+    _total_elapsed = time.time() - _t_analysis_start
     print("\n" + "=" * 70)
-    print("SUMMARY")
+    print("SUMMARY  (total time: {:.1f}s = {:.1f} min)".format(_total_elapsed, _total_elapsed / 60))
     print("=" * 70)
     print("  Potential: {}".format(pot['name']))
     params_str = ", ".join("{} = {:.4e}".format(k, float(v)) for k, v in pot['params'].items())
