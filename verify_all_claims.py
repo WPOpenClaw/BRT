@@ -364,7 +364,7 @@ def tier3_independent_vj(report):
 
     print("  Computing V(j=1.0) independently (~3-5 minutes)...")
 
-    mpmath.mp.prec = 128
+    mpmath.mp.prec = 256
     gamma = mpmath.mpf("0.237532957")
 
     # Independent boost matrix element — Speziale 2017 Eq. 44

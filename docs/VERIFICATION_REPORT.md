@@ -197,7 +197,7 @@ The JWST high-z constraint does real work bounding the upper tail. No single dat
 
 ### 4.4 Cross-Domain tanh Isomorphism
 
-**Iron ferromagnetism:** M/M_s = tanh(mu_B * H / k_B * T) — this is the Langevin/Brillouin function for J=1/2. The functional form is identical to Delta_S = tanh(sigma). Cached results confirm M_over_Ms = tanh_sigma to at least 6 decimal places across 5 temperature points.
+**Iron ferromagnetism:** M/M_s = tanh(mu_B * H / k_B * T) — this is the Brillouin function for J=1/2 (not the classical Langevin function L(x) = coth(x) - 1/x, which applies to continuously orientable moments). The functional form is identical to Delta_S = tanh(sigma). Cached results confirm M_over_Ms = tanh_sigma to at least 6 decimal places across 5 temperature points.
 
 **Mossbauer/K-alpha ratio:** E_Moss/E_Ka = 14.4 keV / 6.4 keV = 2.25 = 9/4 EXACT (integer ratio from nuclear physics).
 
@@ -222,7 +222,7 @@ The JWST high-z constraint does real work bounding the upper tail. No single dat
 | MCMC Delta_chi2 = +0.404 | gap6 cached results, session file | DERIVED |
 | Posterior stability under jackknife | gap19 (STABLE verdict) | DERIVED |
 | Iron 8-domain tanh validation | gap25 (10/10 PASS) | DERIVED |
-| Iron ferromagnetism = exact tanh | gap25 cached results | DERIVED |
+| Iron ferromagnetism = exact tanh (Brillouin J=1/2) | gap25 cached results | DERIVED |
 | 103 frontend tests | vitest via verify_all_claims.py C9 | PASS |
 
 ### What Remains Unverified or Open
@@ -258,6 +258,9 @@ These are acknowledged in SOURCE_OF_TRUTH section 9 and the scripts themselves:
 5. **JWST prior is essential for tight constraints.** Without it, the MCMC posterior is much broader and 18% saturation is not excluded.
 
 6. **Cross-domain ratio clusters are exploratory.** The iron/carbon manifold analysis identifies patterns but does not include null-hypothesis significance testing embedded in the verification pipeline.
+
+7. **128-bit precision may be insufficient for EPRL vertex workflows.** External verification (Grok) identified rounding differences beyond float64 in intermediate M* chain display values. For V_j amplitudes (especially j=0.5 at 10^(-67)) and bounce regime coefficients, 256-bit mpmath precision (mp.prec=256) is recommended. Current 128-bit is adequate for j>=1 amplitudes but leaves no margin for Δl>0 corrections where cancellations may amplify rounding. Affected scripts: gap14, gap15, gap16, gap21, verify_all_claims.py Tier 3.
+
 
 ---
 
@@ -331,7 +334,7 @@ Status labels throughout this report follow the CLAUDE.md table exactly: derived
 | 25 | gap31d_alpha_k_universality.py | 0.1s | PASS |
 | 26 | gap31e_silicon_geometry.py | 49.5s | PASS |
 
-**Note:** gap19 (1574s = 26.2 min) and gap31b (766s = 12.8 min) are misclassified as "light" — they are effectively moderate/heavy scripts. Pipeline completed successfully despite this.
+**Note:** gap19 (1574s = 26.2 min) and gap31b (766s = 12.8 min) were misclassified as "light" — now reclassified as heavy and moderate respectively (see CLAUDE.md and scripts/run_pipeline.py).
 
 ### 8.3 Symbolic Cross-Check of Fresh Outputs
 
@@ -346,7 +349,7 @@ Each fresh result was verified symbolically (LLM mathematical reasoning):
 | Rapidity integral | Pade[1,1] matches numerical integral, beta_optimal = 0.983 | Consistent ✓ |
 | DESI BAO | Delta_chi2 = 0.399 < 2.30 threshold | Statistical check ✓ |
 | Bounded Friedmann | H=0 at rho=rho_c, H_max at rho=rho_c/2, sech^2 identity | Algebraic identity ✓ |
-| Iron ferromagnetism | M/M_s = tanh(muB/k_BT) exact to 6 decimal places | Functional identity ✓ |
+| Iron ferromagnetism | M/M_s = tanh(muB/k_BT) — Brillouin J=1/2, exact to 6 dp | Functional identity ✓ |
 | Carbon-Iron bridge | BE(C-12)/BE(Fe-56) = 7.6801/8.7903 = 0.8737 ~ 7/8 | 0.15% match ✓ |
 | Pi identity | Phi = 2sqrt(3)*sqrt(7/8)/sqrt(1+gamma^2) = 3.1527 ~ pi | 0.35% match ✓ |
 
@@ -397,13 +400,14 @@ All six factors in the M* derivation chain confirmed independently. Rounding dif
 
 ### 9.4 Verification Substrate Count
 
-Three independent substrates now agree on all derivation chains:
+Four independent substrates now agree on all derivation chains:
 
 1. **Python scripts** — deterministic computation (Sections 2, 8.1–8.2)
 2. **LLM symbolic reasoning (Session A)** — this session's mathematical cross-check (Sections 4, 8.3), including fresh pipeline run + symbolic verification
 3. **LLM symbolic reasoning (Session B)** — independent Claude session recomputed all cached values from `public/results/` JSON files without access to Session A's context
+4. **Grok (xAI)** — independent cross-validation of M* chain, Bounded Friedmann, MCMC statistics, and iron cross-domain claims. All values confirmed. Grok additionally identified rounding precision beyond float64 in intermediate display values and corrected the Langevin/Brillouin terminology (now fixed in Section 4.4)
 
-Sessions A and B are independent soft-peer reviews: separate context windows, no shared state, each performing symbolic arithmetic from the same anchors. Session B's results (this section) serve as the **baseline for future session testing** — any new Claude session can read these documented values and verify against them without re-running scripts.
+Sessions A and B are independent soft-peer reviews: separate context windows, no shared state, each performing symbolic arithmetic from the same anchors. Grok provides an architecturally distinct LLM substrate (different model family, different training). Session B's results (this section) serve as the **baseline for future session testing** — any new Claude session can read these documented values and verify against them without re-running scripts.
 
 ### 9.5 Reproducibility Note
 

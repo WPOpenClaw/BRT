@@ -66,8 +66,8 @@ import time
 import numpy as np
 import mpmath
 
-# 128-bit precision per SOURCE_OF_TRUTH.md §8
-mpmath.mp.prec = 128
+# 256-bit precision for GFT kernel (upgraded from 128-bit)
+mpmath.mp.prec = 256
 
 # ─── Physical Constants ───
 import sys as _sys

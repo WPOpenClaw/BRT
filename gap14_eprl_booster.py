@@ -34,8 +34,9 @@ import mpmath
 from sympy.physics.wigner import clebsch_gordan
 from sympy import Rational, sqrt as sym_sqrt, N as sym_N
 
-# 128-bit precision per SOURCE_OF_TRUTH.md §8
-mpmath.mp.prec = 128
+# 256-bit precision for EPRL vertex amplitudes (upgraded from 128-bit;
+# external verification identified rounding at float64 display boundaries)
+mpmath.mp.prec = 256
 
 # ─── Physical Constants ───
 import sys as _sys
@@ -638,7 +639,7 @@ for prec in precision_levels:
     print(f"  {prec:4d}-bit: B₄(j=1, i=0) = {B4_val:.15e}")
 
 # Restore working precision
-mpmath.mp.prec = 128
+mpmath.mp.prec = 256
 
 # Report relative changes
 print()
