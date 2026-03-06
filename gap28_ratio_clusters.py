@@ -524,7 +524,7 @@ def measure_refinement_stability():
         print(f"    {cname:>20s}  {l1_h:8d}  {full_h:10d}  {growth:7.2f}x  "
               f"{'YES' if survives else 'NO':>9s}")
 
-    clusters_surviving = sum(1 for l, f in [(l1_a, full_a), (l1_b, full_b), (l1_c, full_c)] if f >= l)
+    clusters_surviving = sum(1 for lbl, f in [(l1_a, full_a), (l1_b, full_b), (l1_c, full_c)] if f >= lbl)
     print()
     print(f"    Clusters surviving: {clusters_surviving}/3")
     print(f"    → {'STABLE' if clusters_surviving == 3 else 'PARTIALLY STABLE' if clusters_surviving >= 2 else 'UNSTABLE'} "

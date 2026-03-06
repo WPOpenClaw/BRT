@@ -39,7 +39,6 @@ else:
         import jax
         import jax.numpy as jnp
         from jax import jit, vmap
-        from functools import partial
         _jax_devices = jax.devices()
         HAS_JAX = True
         _JAX_BACKEND = _jax_devices[0].platform  # 'gpu' or 'cpu'
