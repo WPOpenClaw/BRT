@@ -196,11 +196,11 @@ def main():
     derived = compute_derived()
     checks = verify_results(derived)
 
-    all_pass = True
+    _all_pass = True
     for c in checks:
         status = "PASS" if c["passed"] else "FAIL"
         if not c["passed"]:
-            all_pass = False
+            _all_pass = False
         print("  [{:4s}] {:<30s} {}".format(status, c["name"], c["detail"]))
 
     n_pass = sum(1 for c in checks if c["passed"])
