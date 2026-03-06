@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "wall_clock_s": 92.2,
+  "wall_clock_s": 81.3,
   "expanded_constants": {
     "total": 74,
     "domains": [
@@ -346,5 +346,5 @@
       "status": "PASS"
     }
   ],
-  "finding": "Carbon deep geometry: 74 constants across 11 domains (4 new: Geometry, Fullerene, Graphene, Organic). 2322 ratio matches (2118 cross-domain), fully connected graph.\n\nLayered refinement: convergence index = +2.752 (superlinear \u2014 manifold tightens). All 3 iron clusters survive all 3 layers.\n\nGlyph comparison: iron-carbon cosine similarity = 0.9102. STRONG SIMILARITY \u2014 same geometric organizing principles.\n\nShuffle test \u2014 METHODOLOGICAL CLOSURE:\n  Carbon: z = -0.95, p = 0.8580\n  Iron:   z = -1.15, p = 0.9150\n  Both elements show cluster hits within shuffle noise.\n  -> The scanner measures target density, not physical structure.\n  -> Specific geometric ratios (Section 6) are the signal carriers.\n\nAllotrope sub-manifolds:\n  Intra-allotrope similarity: 0.6827\n  Allotrope-iron similarity:  0.7582\n  Universal structure dominates.\n\nCarbon-specific geometry: 13/13 ratios within 5% of symbolic targets. Notable: C-12/Fe-56 binding energy ratio = 0.874 approx 7/8 = alpha_k (0.15%% error), C=C/C-C bond energy = sqrt(pi) (0.12%% error), C60 pentagons/hexagons = 3/5 exactly."
+  "finding": "Carbon deep geometry: 74 constants across 11 domains (4 new: Geometry, Fullerene, Graphene, Organic). 2322 ratio matches (2118 cross-domain), fully connected graph.\n\nLayered refinement: convergence index = +2.752 (superlinear \u2014 manifold tightens). All 3 iron clusters survive all 3 layers.\n\nGlyph comparison: iron-carbon cosine similarity = 0.9102. STRONG SIMILARITY \u2014 same geometric organizing principles.\n\nShuffle test \u2014 METHODOLOGICAL CLOSURE:\n  Carbon: z = -0.95, p = 0.8580\n  Iron:   z = -1.15, p = 0.9150\n  Both elements show cluster hits within shuffle noise.\n  -> The scanner measures target density, not physical structure.\n  -> Specific geometric ratios (Section 6) are the signal carriers.\n\nAllotrope sub-manifolds:\n  Intra-allotrope similarity: 0.6827\n  Allotrope-iron similarity:  0.7582\n  Universal structure dominates.\n\nCarbon-specific geometry: 13/13 ratios within 5% of symbolic targets. Notable: C-12/Fe-56 binding energy ratio = 0.874 approx 7/8 = alpha_k (0.15% error), C=C/C-C bond energy = sqrt(pi) (0.12% error), C60 pentagons/hexagons = 3/5 exactly."
 }
