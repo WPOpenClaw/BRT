@@ -1,0 +1,101 @@
+{
+  "timestamp": "2026-03-06T20:58:29.259047+00:00",
+  "tier": "all",
+  "total_elapsed_seconds": 3121.3,
+  "scripts": [
+    {
+      "script": "gap1_integral.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.4,
+      "log_file": "gap1_integral.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap3_sensitivity.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap3_sensitivity.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap4_desi_mcmc.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.2,
+      "log_file": "gap4_desi_mcmc.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap9_sparc.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.2,
+      "log_file": "gap9_sparc.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap10_qcd_phase.py",
+      "returncode": 0,
+      "elapsed_seconds": 1.1,
+      "log_file": "gap10_qcd_phase.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap12_atomic_nist.py",
+      "returncode": 0,
+      "elapsed_seconds": 3.0,
+      "log_file": "gap12_atomic_nist.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap13_zgrav_predictions.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap13_zgrav_predictions.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap6_emcee.py",
+      "returncode": 0,
+      "elapsed_seconds": 53.4,
+      "log_file": "gap6_emcee.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap8_tov.py",
+      "returncode": 0,
+      "elapsed_seconds": 7.4,
+      "log_file": "gap8_tov.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap14_eprl_booster.py",
+      "returncode": 0,
+      "elapsed_seconds": 67.0,
+      "log_file": "gap14_eprl_booster.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap15_gft_kernel.py",
+      "returncode": 0,
+      "elapsed_seconds": 11.9,
+      "log_file": "gap15_gft_kernel.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap5_ms_bounce.py",
+      "returncode": 1,
+      "elapsed_seconds": 2973.8,
+      "log_file": "gap5_ms_bounce.log",
+      "status": "FAIL"
+    },
+    {
+      "script": "gap7_pantheon_full.py",
+      "returncode": 1,
+      "elapsed_seconds": 2.6,
+      "log_file": "gap7_pantheon_full.log",
+      "status": "FAIL"
+    }
+  ],
+  "passed": 11,
+  "failed": 2,
+  "skipped": 0
+}
