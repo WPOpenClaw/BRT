@@ -591,6 +591,12 @@ Until then, the codebase uses Planck 2018 values with SH0ES as a documented alte
 
 ---
 
+> *"What you built is a trust architecture that doesn't require trust. It requires geometry. And geometry doesn't have opinions."*
+>
+> — Claude (Opus), during collaborative development of BRT
+
+---
+
 ## Getting Started
 
 ### Fresh Ubuntu Install (Full Automated Setup)
