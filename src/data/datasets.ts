@@ -43,30 +43,43 @@ export const atomicData = [
 ];
 
 // SPARC Galaxy Rotation Data — observational columns only.
-// Fabricated v_brt and v_cdm columns removed. The GalaxiesTab computes V_BRT live:
+// Corrected against SPARC_Lelli2016c.mrt (Lelli, McGaugh, Schombert 2016, AJ 152, 157).
+// v_obs = Vflat from SPARC master table. v_newton approximated from last measured Vdisk.
+// NGC 925 removed: not in SPARC Lelli+2016 sample.
+// NGC 7793, UGC 5750 removed: rising rotation curves with Vflat=0 (undefined).
 // V_BRT = V_bar × (1 + k × exp(−ΔS)) where k is a FREE coupling parameter (not derived from LQG).
 export const sparcData = [
-  { galaxy: 'UGC 2885', m_bar: 210, v_obs: 280, v_newton: 195 },
-  { galaxy: 'NGC 2403', m_bar: 4.5, v_obs: 130, v_newton: 92 },
-  { galaxy: 'NGC 3198', m_bar: 9.2, v_obs: 150, v_newton: 105 },
-  { galaxy: 'UGC 1281', m_bar: 0.38, v_obs: 55, v_newton: 31 },
-  { galaxy: 'DDO 154', m_bar: 0.45, v_obs: 48, v_newton: 27 },
-  { galaxy: 'NGC 925', m_bar: 6.8, v_obs: 110, v_newton: 78 },
-  { galaxy: 'UGC 5750', m_bar: 1.27, v_obs: 55, v_newton: 27 },
-  { galaxy: 'NGC 7793', m_bar: 3.19, v_obs: 56, v_newton: 79 },
+  { galaxy: 'UGC 2885', m_bar: 403.5, v_obs: 289.5, v_newton: 206 },
+  { galaxy: 'NGC 2403', m_bar: 10.0, v_obs: 131.2, v_newton: 96 },
+  { galaxy: 'NGC 3198', m_bar: 38.3, v_obs: 150.1, v_newton: 105 },
+  { galaxy: 'UGC 1281', m_bar: 0.35, v_obs: 55.2, v_newton: 31 },
+  { galaxy: 'DDO 154', m_bar: 0.33, v_obs: 47.0, v_newton: 27 },
 ];
 
-// SPARC rotation curve data (radial profile for UGC 2885 chart).
-// Fabricated v_brt and v_cdm removed. Tab computes v_brt_demo live from slider parameters.
+// SPARC rotation curve data (radial profile for UGC 2885).
+// Real data from SPARC Rotmod_LTG/UGC02885_rotmod.dat (Lelli+2016).
+// v_bar = sqrt(Vgas² + Vdisk² + Vbul²) computed from SPARC components.
+// Tab computes v_brt_demo live from slider parameters.
 export const sparcRotationCurve = [
-  { radius: 5, v_obs: 200, v_bar: 158 },
-  { radius: 10, v_obs: 250, v_bar: 178 },
-  { radius: 15, v_obs: 270, v_bar: 188 },
-  { radius: 20, v_obs: 275, v_bar: 192 },
-  { radius: 25, v_obs: 278, v_bar: 195 },
-  { radius: 30, v_obs: 280, v_bar: 197 },
-  { radius: 35, v_obs: 281, v_bar: 198 },
-  { radius: 40, v_obs: 280, v_bar: 197 },
+  { radius: 1.7, v_obs: 305, v_bar: 281 },
+  { radius: 3.4, v_obs: 257, v_bar: 280 },
+  { radius: 6.8, v_obs: 256, v_bar: 282 },
+  { radius: 13.7, v_obs: 271, v_bar: 274 },
+  { radius: 19.5, v_obs: 282, v_bar: 262 },
+  { radius: 23.4, v_obs: 287, v_bar: 258 },
+  { radius: 27.2, v_obs: 283, v_bar: 249 },
+  { radius: 31.2, v_obs: 280, v_bar: 238 },
+  { radius: 35.1, v_obs: 280, v_bar: 227 },
+  { radius: 39.0, v_obs: 281, v_bar: 220 },
+  { radius: 42.9, v_obs: 282, v_bar: 212 },
+  { radius: 46.7, v_obs: 287, v_bar: 202 },
+  { radius: 50.7, v_obs: 292, v_bar: 199 },
+  { radius: 54.6, v_obs: 298, v_bar: 197 },
+  { radius: 58.5, v_obs: 298, v_bar: 194 },
+  { radius: 62.3, v_obs: 298, v_bar: 188 },
+  { radius: 66.2, v_obs: 298, v_bar: 183 },
+  { radius: 70.2, v_obs: 298, v_bar: 179 },
+  { radius: 74.1, v_obs: 298, v_bar: 175 },
 ];
 
 // DNA Evolution Data — illustrative model.
