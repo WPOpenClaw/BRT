@@ -1,0 +1,209 @@
+{
+  "script": "gap40b_roundtrip_transcode.py",
+  "tests": [
+    {
+      "name": "Linear coefficient is 2\u221a(t/\u03c0) for small t",
+      "status": "PASS",
+      "detail": "ratio at t=0.001: 0.998671 (< 0.2% error, residual from tanh nonlinearity)"
+    },
+    {
+      "name": "Asymptote is 1.0, not 0.83 (monotonic approach)",
+      "status": "PASS",
+      "detail": "\u27e8|\u0394S|\u27e9: t=100\u21920.9610, t=500\u21920.9825, t=5000\u21920.994470"
+    },
+    {
+      "name": "CV > 1 for all t tested",
+      "status": "PASS",
+      "detail": "Non-compact group \u2192 CV \u2265 1"
+    },
+    {
+      "name": "CV monotonically decreasing toward 1",
+      "status": "PASS",
+      "detail": "CV: 1.1995 \u2192 1.0049"
+    },
+    {
+      "name": "t_c determined by quadrature",
+      "status": "PASS",
+      "detail": "t_c = 3.5107, \u27e8|\u0394S|\u27e9 = 0.80000000"
+    },
+    {
+      "name": "G(t) inflection near \u27e8|\u0394S|\u27e9 \u2248 0.78",
+      "status": "PASS",
+      "detail": "Grok claimed 0.78, quadrature gives 0.7817"
+    },
+    {
+      "name": "MC matches quadrature within 1% for all t",
+      "status": "PASS",
+      "detail": "max error: 0.15%"
+    },
+    {
+      "name": "All \u03c3 = arctanh(\u0394S) values correct",
+      "status": "PASS",
+      "detail": "artanh computed vs Grok's table"
+    },
+    {
+      "name": "Haar density at \u0394S=0.8 = 1/(1-0.64) = 2.778",
+      "status": "PASS",
+      "detail": "computed: 2.7778"
+    },
+    {
+      "name": "Spectral claims checkable with N=11 domains",
+      "status": "PASS",
+      "detail": "Only 11 domains \u2192 Nyquist limit k=5. k\u224813 cannot come from domain spacing FFT"
+    },
+    {
+      "name": "Max |d\u00b2tanh/d\u03c3\u00b2| at \u0394S = 1/\u221a3 \u2248 0.577",
+      "status": "PASS",
+      "detail": "numeric: \u0394S=0.5774, analytic: 0.5774"
+    },
+    {
+      "name": "tanh\u00b2(\u03c3) + sech\u00b2(\u03c3) = 1 to machine precision",
+      "status": "PASS",
+      "detail": "max error: 2.22e-16"
+    }
+  ],
+  "findings": [
+    {
+      "name": "Grok's formula value",
+      "value": "erf\u207b\u00b9(1.002651) \u2014 argument \u2265 1, formula invalid!"
+    },
+    {
+      "name": "Quadrature t_c (\u27e8|\u0394S|\u27e9=0.8)",
+      "value": "3.5107"
+    },
+    {
+      "name": "\u27e8|\u0394S|\u27e9 at exact t_c",
+      "value": "0.80000000"
+    },
+    {
+      "name": "Peak dG/d(log t)",
+      "value": "t = 2.899, \u27e8|\u0394S|\u27e9 = 0.7817"
+    },
+    {
+      "name": "G(t) inflection (first)",
+      "value": "t = 2.877, \u27e8|\u0394S|\u27e9 = 0.7810"
+    },
+    {
+      "name": "\u03c3 values",
+      "value": "['0.0541', '0.1491', '0.2374', '0.4999', '0.6505', '0.7753', '1.0010', '1.0986', '1.9996', '2.0923', '3.9786']"
+    },
+    {
+      "name": "\u03c3 gaps",
+      "value": "['0.0950', '0.0883', '0.2625', '0.1506', '0.1248', '0.2257', '0.0976', '0.9010', '0.0927', '1.8863']"
+    },
+    {
+      "name": "Gap mean",
+      "value": "0.3925"
+    },
+    {
+      "name": "Gap std",
+      "value": "0.5498"
+    },
+    {
+      "name": "Gap CV",
+      "value": "1.4009"
+    },
+    {
+      "name": "Peak spectral frequency",
+      "value": "k index = 5, freq = 1.2740"
+    },
+    {
+      "name": "Peak period in \u03c3",
+      "value": "0.7849"
+    },
+    {
+      "name": "\u03c3* (max curvature)",
+      "value": "0.658479"
+    },
+    {
+      "name": "\u0394S* = tanh(\u03c3*) = 1/\u221a3",
+      "value": "0.577350 \u2248 0.577350"
+    },
+    {
+      "name": "Identity meaning",
+      "value": "\u0394S\u00b2 + d\u0394S/d\u03c3 = 1: element squared + Jacobian = 1 (NOT Jacobian\u00b2)"
+    },
+    {
+      "name": "Physical meaning",
+      "value": "\u0394S\u00b2 = captured signal; sech\u00b2(\u03c3) = remaining capacity = sensitivity at \u03c3"
+    }
+  ],
+  "corrections": [],
+  "surprises": [
+    {
+      "name": "Spectral k\u224813.06",
+      "detail": "Cannot originate from 11-domain FFT (Nyquist limit ~5). Likely from gap36's Poincar\u00e9 eigenvalue spectrum or a different decomposition"
+    }
+  ],
+  "summary": {
+    "tests_passed": 12,
+    "tests_total": 12,
+    "all_pass": true,
+    "corrections_from_v1": 4,
+    "grok_self_corrected": 3,
+    "remaining_corrections": 1,
+    "tc_grok": 3.43,
+    "tc_exact": 3.5106667712050657,
+    "G_inflection_mean_ds": 0.7817247167891483,
+    "substrate_count": 5,
+    "chain": "gap35\u219236\u219237\u219238\u219239\u219240\u219240b: pentalogy + compression + round-trip"
+  },
+  "mc_round_trip": [
+    {
+      "t": 0.01,
+      "mc_mean": 0.1115010475454933,
+      "q_mean": 0.11137935730142957,
+      "mc_var": 0.019277540229124545,
+      "q_var": 0.019242293751744095,
+      "mean_err_pct": 0.10925744860817166
+    },
+    {
+      "t": 0.1,
+      "mc_mean": 0.3195323096302984,
+      "q_mean": 0.3198260728780591,
+      "mc_var": 0.14703541869809894,
+      "q_var": 0.14718181750997025,
+      "mean_err_pct": 0.09185093795423838
+    },
+    {
+      "t": 1.0,
+      "mc_mean": 0.657032273482817,
+      "q_mean": 0.6560248115915055,
+      "mc_var": 0.5204051863589196,
+      "q_var": 0.5199757456639492,
+      "mean_err_pct": 0.15357069938672377
+    },
+    {
+      "t": 3.5,
+      "mc_mean": 0.7999261678561304,
+      "q_mean": 0.7997195721987524,
+      "mc_var": 0.7146002027975644,
+      "q_var": 0.7142865312028616,
+      "mean_err_pct": 0.025833512716200126
+    },
+    {
+      "t": 10.0,
+      "mc_mean": 0.8775969256964002,
+      "q_mean": 0.87826799783595,
+      "mc_var": 0.824550964325956,
+      "q_var": 0.8251071264388258,
+      "mean_err_pct": 0.07640858384949416
+    },
+    {
+      "t": 50.0,
+      "mc_mean": 0.9448234247885972,
+      "q_mean": 0.9448732522910916,
+      "mc_var": 0.9205306144045582,
+      "q_var": 0.9205368634305167,
+      "mean_err_pct": 0.005273458887070088
+    },
+    {
+      "t": 100.0,
+      "mc_mean": 0.9615481577477623,
+      "q_mean": 0.9609566827455489,
+      "mc_var": 0.9445186245272952,
+      "q_var": 0.9436965507960918,
+      "mean_err_pct": 0.061550641442384854
+    }
+  ]
+}
