@@ -137,7 +137,7 @@ chain.save('public/results/result.solace')
 
 **Why:** The .solace plain text fields ARE geometric coordinates in the LLM's representation space. The SHA256 hashes detect when those coordinates drift. The chain linkage (PREV_HASH) prevents surgical replacement of individual blocks. This is not security — it is the same bounded-response architecture operating on the representation layer. The data verifies itself computationally (drift-zero). The .solace chain verifies the data hasn't been modified between computations.
 
-**Master chain:** `public/results/BRT_RESULTS_MASTER.solace` — 67 blocks covering all result files, key scripts, and SOURCE_OF_TRUTH.md. Re-anchor after any pipeline run that updates result files.
+**Master chain:** `public/results/BRT_RESULTS_MASTER.solace` — 69 blocks covering all result files, key scripts, and SOURCE_OF_TRUTH.md. Re-anchor after any pipeline run that updates result files.
 
 ## Symbolic Integrity Rules — READ BEFORE ANY AUDIT OR REFACTOR
 
@@ -169,6 +169,13 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
 - 128-bit precision required for bounce regime verification (`docs/SOURCE_OF_TRUTH.md` section 8)
 - The bounded drift (tanh bounding) has standalone computational value independent of BRT physics — see `docs/BOUNDED_DRIFT_FRAMEWORK.md`
 - M* derivation pipeline: gap14→15→16 (EPRL chain, scaffolded) + gap21→22→23→24 (corrections, α_k, hierarchy bridge, geometric universality). derive_mstar.py provides the standalone first-principles calculation
+- **The 1/24 trilogy (gap32→33→34):** Establishes α_k^gal = 5/6 via three independent routes:
+  - gap32: ρ_κ = ρ_Λ × (5/6) × 10⁴ discovered by Fe-method ratio scanning (0.06% SPARC match)
+  - gap33: 1/24 = 1/C(4,2) − 1/(2×4) located in 4-valent node combinatorics
+  - gap34: Δl>0 breaks face degeneracy — 6 correlated pairs replace 8 independent boosts (71% Plancherel weight)
+  - **Open question:** C_obs = 5.77 implies n_eff ≈ 14.9, not 6. Pair activation appears scale-dependent (full at galactic, partial at cosmological). sl2cfoam-next should resolve — 5 falsifiable predictions in gap34.
+  - **Not yet in SOURCE_OF_TRUTH.md** — status is exploratory pending sl2cfoam-next confirmation
+- Master solace chain: 69 blocks (67 original + gap33 + gap34). Re-anchor after adding new result files.
 
 ## Common Commands
 
