@@ -386,3 +386,43 @@ if __name__ == "__main__":
     print("\n  Total samples used: {}".format(len(samples)))
     print("  Effective sample size: ~{}".format(
         len(samples) // max(1, int(1.0 / (1.0 - abs(corr))))))
+
+    # ── JSON Export ──
+    import json
+    from pathlib import Path
+    ROOT = Path(__file__).resolve().parent
+    RESULTS_DIR = ROOT / "public" / "results"
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    output = {
+        "script": "gap6_emcee.py",
+        "domain": "cosmology",
+        "status": "derived",
+        "posterior": {
+            "alpha_median": float(alpha_median),
+            "alpha_lo": float(alpha_lo),
+            "alpha_hi": float(alpha_hi),
+            "beta_median": float(beta_median),
+            "beta_lo": float(beta_lo),
+            "beta_hi": float(beta_hi),
+        },
+        "best_fit": {
+            "alpha": float(alpha_best),
+            "beta": float(beta_best),
+            "chi2": float(chi2_best),
+        },
+        "credible_95": {
+            "alpha": [float(alpha_95lo), float(alpha_95hi)],
+            "beta": [float(beta_95lo), float(beta_95hi)],
+        },
+        "correlation": float(corr),
+        "derived": {
+            "deltaS_z12": float(ds12),
+            "saturation": float(sat),
+        },
+        "n_samples": len(samples),
+    }
+    out_path = RESULTS_DIR / "gap6_emcee.json"
+    with open(out_path, "w") as f:
+        json.dump(output, f, indent=2, default=str)
+    print(f"\n  Results -> {out_path}")

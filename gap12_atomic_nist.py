@@ -469,3 +469,47 @@ if overall in ("FAIL", "MARGINAL"):
 
 print("\n" + "=" * 70)
 print("Done.")
+
+# ── JSON Export ──
+import json
+ROOT = Path(__file__).resolve().parent
+RESULTS_DIR = ROOT / "public" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+output = {
+    "script": "gap12_atomic_nist.py",
+    "domain": "atomic",
+    "status": "exploratory",
+    "model_comparison": [
+        {
+            "name": r["name"],
+            "n_params": int(r["n_params"]),
+            "rmse": float(r["rmse"]),
+            "chi2_dof": float(r["chi2_dof"]),
+            "aic": float(r["aic"]),
+            "bic": float(r["bic"])
+        }
+        for r in results
+    ],
+    "best_brt": {
+        "name": best_brt["name"],
+        "rmse": float(best_brt["rmse"]),
+        "aic": float(best_brt["aic"])
+    },
+    "best_null": {
+        "name": best_null_same_k["name"],
+        "rmse": float(best_null_same_k["rmse"]),
+        "aic": float(best_null_same_k["aic"])
+    },
+    "delta_aic": float(delta_aic_same),
+    "verdict": overall,
+    "periodic_analysis": {
+        "dominant_period": float(dominant_period),
+        "total_variance": float(total_var),
+        "periodic_variance_fraction": float((best_smooth - best_periodic) / total_var)
+    }
+}
+out_path = RESULTS_DIR / "gap12_atomic_nist.json"
+with open(out_path, "w") as f:
+    json.dump(output, f, indent=2, default=str)
+print(f"\n  Results -> {out_path}")

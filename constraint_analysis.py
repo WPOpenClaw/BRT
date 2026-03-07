@@ -345,3 +345,35 @@ Constraints (2σ): α ∈ [0.018, 0.058], β ∈ [0.22, 0.90]
 JWST bounds: 3% ≤ ΔS(12) ≤ 10%
 Pantheon+ constraint (|δd_L| < 0.5%): never binding (actual < 0.02%)
 """)
+
+# ── JSON Export ──
+import json
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent
+RESULTS_DIR = ROOT / "public" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+output = {
+    "script": "constraint_analysis.py",
+    "domain": "cosmology",
+    "status": "derived",
+    "chi2_LCDM": float(chi2_LCDM),
+    "chi2_ref": float(chi2_ref),
+    "delta_chi2_ref": float(delta_chi2[i_ref, j_ref]),
+    "N_data": int(N_data),
+    "DOF": int(DOF),
+    "reference_point": {
+        "alpha": 0.03,
+        "beta": 0.5,
+        "deltaS_z1": float(DeltaS(1, 0.03, 0.5)),
+        "deltaS_z12": float(DeltaS(12, 0.03, 0.5))
+    },
+    "allowed_ranges_2sigma": {
+        "alpha_at_beta05": [float(allowed_alpha_2s[0]), float(allowed_alpha_2s[-1])] if len(allowed_alpha_2s) > 0 else None,
+        "beta_at_alpha003": [float(allowed_beta_2s[0]), float(allowed_beta_2s[-1])] if len(allowed_beta_2s) > 0 else None
+    }
+}
+out_path = RESULTS_DIR / "constraint_analysis.json"
+with open(out_path, "w") as f:
+    json.dump(output, f, indent=2, default=str)
+print(f"\n  Results -> {out_path}")

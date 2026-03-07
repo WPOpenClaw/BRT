@@ -18,7 +18,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `paper/` | LaTeX sources + compiled PDFs | — |
 | `data/external/` | Pantheon+SH0ES observational data | — |
 | `server/` | Express API server (proxy + pipeline results) | — |
-| Root `*.py` | 22 gap analysis scripts + 3 verification/test (see below) | This file |
+| Root `*.py` | 34 gap analysis scripts + 4 verification/test/utility (see below) | This file |
 
 ## Root Python Scripts
 
@@ -62,6 +62,7 @@ Each script is **self-contained** (no cross-imports). Run independently or via `
 | `gap31c_convergence_bootstrap.py` | Convergence index bootstrap — stability under subsampling | multi-domain | light | 1 | exploratory |
 | `gap31d_alpha_k_universality.py` | α_k universality — does 7/8 organize nuclear binding? | multi-domain | light | 0.1 | exploratory |
 | `gap31e_silicon_geometry.py` | Silicon deep geometry — the third element (C, Fe, Si triad) | multi-domain | light | 1 | exploratory |
+| `gap31f_silicon_full.py` | Silicon full pipeline — robustness, topology, visualizations | multi-domain | moderate | 5 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).

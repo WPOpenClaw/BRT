@@ -1,0 +1,69 @@
+{
+  "script": "gap14_eprl_booster.py",
+  "domain": "quantum_gravity",
+  "status": "derived",
+  "gamma_immirzi": 0.2375329572,
+  "precision": "128-bit",
+  "spins": {
+    "0.5": {
+      "V_j": 5.948116707611772e-67,
+      "K_j": 3.0,
+      "V_j_over_K_j": 1.982705569203924e-67
+    },
+    "1.0": {
+      "V_j": 2.8748855039140503e-05,
+      "K_j": 8.0,
+      "V_j_over_K_j": 3.593606879892563e-06
+    },
+    "1.5": {
+      "V_j": 5.1406289215316425e-06,
+      "K_j": 15.0,
+      "V_j_over_K_j": 3.4270859476877617e-07
+    },
+    "2.0": {
+      "V_j": 4.164178787664584e-06,
+      "K_j": 24.0,
+      "V_j_over_K_j": 1.7350744948602434e-07
+    },
+    "2.5": {
+      "V_j": 3.1031941667639915e-06,
+      "K_j": 35.0,
+      "V_j_over_K_j": 8.866269047897118e-08
+    },
+    "3.0": {
+      "V_j": 1.996965149964366e-06,
+      "K_j": 48.0,
+      "V_j_over_K_j": 4.1603440624257624e-08
+    }
+  },
+  "j0_dominant": 1.0,
+  "alpha_k": 0.875,
+  "C_derived": 5.58792909645509,
+  "validation_status": {
+    "1": {
+      "criterion": "Precision robustness",
+      "status": "PASSED",
+      "detail": "53\u2192512 bit convergence (Section 9)"
+    },
+    "2": {
+      "criterion": "Truncation independence",
+      "status": "PARTIAL",
+      "detail": "Quadrature converged; \u0394l=0 only"
+    },
+    "3": {
+      "criterion": "Normalisation alignment",
+      "status": "NEEDS AUDIT",
+      "detail": "Uses Speziale 2017 Eq. 44 conventions"
+    },
+    "4": {
+      "criterion": "Independent implementation",
+      "status": "NOT DONE",
+      "detail": "sl2cfoam-next cross-check recommended"
+    },
+    "5": {
+      "criterion": "Analytic consistency",
+      "status": "PASSED",
+      "detail": "Symbolic parity + \u03b3 scan (Sections 10-11)"
+    }
+  }
+}

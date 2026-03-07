@@ -333,3 +333,46 @@ if __name__ == "__main__":
     print("\n  Note: This is a proof-of-concept with 8 galaxies.")
     print("  Full SPARC (175 galaxies) analysis requires external data download.")
     print("=" * 70)
+
+    # ── JSON Export ──
+    import json
+    ROOT = Path(__file__).resolve().parent
+    RESULTS_DIR = ROOT / "public" / "results"
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    output = {
+        "script": "gap9_sparc.py",
+        "domain": "galaxies",
+        "status": "phenomenological",
+        "global_fit": {
+            "k": float(k_glob),
+            "alpha_gal": float(alpha_glob),
+            "chi2": float(chi2_brt),
+            "chi2_dof": float(chi2_brt / 6)
+        },
+        "mond_fit": {
+            "a0": float(a0_best),
+            "chi2": float(chi2_mond),
+            "chi2_dof": float(chi2_mond / 7)
+        },
+        "per_galaxy": [
+            {
+                "name": r["name"],
+                "k": float(r["k"]),
+                "deltaS": float(r["deltaS"]),
+                "V_obs": float(r["V_obs"]),
+                "V_pred": float(r["V_pred"])
+            }
+            for r in per_gal
+        ],
+        "ugc2885_profile_fit": {
+            "k": float(k_p),
+            "delta_0": float(delta_0),
+            "alpha_r": float(alpha_r),
+            "chi2": float(chi2_prof)
+        }
+    }
+    out_path = RESULTS_DIR / "gap9_sparc.json"
+    with open(out_path, "w") as f:
+        json.dump(output, f, indent=2, default=str)
+    print(f"\n  Results -> {out_path}")
