@@ -506,7 +506,7 @@ def tier3_independent_vj(report):
 # ═══════════════════════════════════════════════════════════════════════
 
 def tier4_vitest(report):
-    """Run vitest and count passing tests vs AUDIT.md claim of 103."""
+    """Run vitest and count passing tests vs AUDIT.md claim of 129."""
     report.section("TIER 4: VITEST COUNT")
 
     # Check if node/npx is available
@@ -545,7 +545,7 @@ def tier4_vitest(report):
     m = re.search(r'Tests\s+(\d+)\s+passed', clean_output)
     if m:
         actual_count = int(m.group(1))
-        claimed = 103
+        claimed = 129
         if actual_count == claimed:
             report.add("PASS", "C9",
                        f"vitest: {actual_count} tests passed "
@@ -668,14 +668,14 @@ def tier5_consistency(report):
         report.add("SKIP", "C11", "gap14_eprl_booster.py not found")
 
     # Check EPRL-SIMULATION.md for stale claims (local file or git)
-    eprl_path = REPO_ROOT / "EPRL-SIMULATION.md"
+    eprl_path = REPO_ROOT / "docs" / "EPRL_SIMULATION.md"
     eprl_text = None
     if eprl_path.exists():
         eprl_text = eprl_path.read_text()
     else:
         try:
             proc = subprocess.run(
-                ["git", "show", "remotes/origin/main:EPRL-SIMULATION.md"],
+                ["git", "show", "remotes/origin/main:docs/EPRL_SIMULATION.md"],
                 capture_output=True, text=True,
                 cwd=str(REPO_ROOT),
                 timeout=10

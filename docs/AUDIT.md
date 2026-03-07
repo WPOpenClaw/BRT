@@ -120,6 +120,6 @@ From `results/session_2026-02-28_mcmc_pantheon.txt` (57 data points: 30 CC + 7 D
 
 **Code quality:** Good — explicit disclaimers about phenomenological vs derived quantities, proper clamping for edge cases.
 
-**Test coverage:** 103 regression tests now cover all calculation functions with Python reference values.
+**Test coverage:** 129 regression tests now cover all calculation functions with Python reference values.
 
 **Remaining work:** Badge fixes (Stage 2), surfacing Python results (Stage 3), CI/CD (Stage 4).
