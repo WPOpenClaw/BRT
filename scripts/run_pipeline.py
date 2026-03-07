@@ -62,6 +62,7 @@ TIERS = {
         ("gap31d_alpha_k_universality.py", "Gap 31d: α_k universality",                 0.1),
         ("gap31e_silicon_geometry.py",  "Gap 31e: Silicon deep geometry",                1.0),
         ("gap35_rapidity_composition.py", "Gap 35: Rapidity composition law",              0.1),
+        ("gap36_hyperbolic_geometry.py", "Gap 36: Hyperbolic geometry of bounded drift",   0.1),
         ("constraint_analysis.py",     "Constraint analysis: Joint cosmic constraints",  0.3),
     ],
     "moderate": [
