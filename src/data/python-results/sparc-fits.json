@@ -1,222 +1,262 @@
 {
   "global_brt": {
-    "k": 2.0,
-    "alpha_gal": 0.0362,
-    "chi2": 117.06,
-    "dof": 6,
-    "chi2_dof": 19.509
+    "k": 2.3126,
+    "a0_brt": 6.828e-12,
+    "chi2": 1.55,
+    "dof": 3,
+    "chi2_dof": 0.517,
+    "model": "acceleration-driven: V^2 = V^2_bar * [1 + k * tanh(a0/g_bar)]"
   },
   "mond": {
-    "a0": 1.163e-11,
-    "chi2": 75.61,
-    "dof": 7,
-    "chi2_dof": 10.801
+    "a0": 3.039e-11,
+    "chi2": 1.14,
+    "dof": 4,
+    "chi2_dof": 0.284
   },
   "per_galaxy": [
     {
       "name": "UGC 2885",
-      "k": 2.9999,
-      "deltaS": 0.1085,
-      "V_obs": 280,
-      "V_pred": 255.1,
-      "residual": -24.9
+      "k": 1.0067,
+      "deltaS": 0.9685,
+      "V_obs": 289.5,
+      "V_pred": 289.5,
+      "residual": 0.0
     },
     {
       "name": "NGC 2403",
-      "k": 2.9999,
-      "deltaS": 0.0985,
-      "V_obs": 130,
-      "V_pred": 117.9,
-      "residual": -12.1
+      "k": 0.962,
+      "deltaS": 0.9021,
+      "V_obs": 131.2,
+      "V_pred": 131.2,
+      "residual": 0.0
     },
     {
       "name": "NGC 3198",
-      "k": 3.0,
-      "deltaS": 0.1011,
-      "V_obs": 150,
-      "V_pred": 135.3,
-      "residual": -14.7
+      "k": 1.0435,
+      "deltaS": 1.0,
+      "V_obs": 150.1,
+      "V_pred": 150.1,
+      "residual": 0.0
     },
     {
       "name": "UGC 1281",
-      "k": 3.0,
-      "deltaS": 0.0867,
-      "V_obs": 55,
-      "V_pred": 38.7,
-      "residual": -16.3
+      "k": 2.1707,
+      "deltaS": 1.0,
+      "V_obs": 55.2,
+      "V_pred": 55.2,
+      "residual": -0.0
     },
     {
       "name": "DDO 154",
-      "k": 3.0,
-      "deltaS": 0.0833,
-      "V_obs": 48,
-      "V_pred": 33.5,
-      "residual": -14.5
-    },
-    {
-      "name": "NGC 925",
-      "k": 2.9999,
-      "deltaS": 0.0955,
-      "V_obs": 110,
-      "V_pred": 99.3,
-      "residual": -10.7
-    },
-    {
-      "name": "UGC 5750",
-      "k": 3.0,
-      "deltaS": 0.0895,
-      "V_obs": 55,
-      "V_pred": 33.9,
-      "residual": -21.1
-    },
-    {
-      "name": "NGC 7793",
-      "k": 0.0,
-      "deltaS": 0.0918,
-      "V_obs": 56,
-      "V_pred": 79.0,
-      "residual": 23.0
+      "k": 2.0302,
+      "deltaS": 1.0,
+      "V_obs": 47.0,
+      "V_pred": 47.0,
+      "residual": -0.0
     }
   ],
   "comparison": [
     {
       "name": "UGC 2885",
-      "V_obs": 280,
-      "V_newton": 195,
-      "V_brt": 242.8,
-      "V_mond": 221.7,
-      "V_err": 22.4
+      "V_obs": 289.5,
+      "V_newton": 206,
+      "V_brt": 277.5,
+      "V_mond": 282.0,
+      "V_err": 23.2
     },
     {
       "name": "NGC 2403",
-      "V_obs": 130,
-      "V_newton": 92,
-      "V_brt": 112.6,
-      "V_mond": 114.5,
-      "V_err": 10.4
+      "V_obs": 131.2,
+      "V_newton": 96,
+      "V_brt": 127.7,
+      "V_mond": 130.1,
+      "V_err": 10.5
     },
     {
       "name": "NGC 3198",
-      "V_obs": 150,
+      "V_obs": 150.1,
       "V_newton": 105,
-      "V_brt": 129.1,
-      "V_mond": 133.1,
+      "V_brt": 161.7,
+      "V_mond": 159.7,
       "V_err": 12.0
     },
     {
       "name": "UGC 1281",
-      "V_obs": 55,
+      "V_obs": 55.2,
       "V_newton": 31,
-      "V_brt": 37.2,
-      "V_mond": 47.0,
+      "V_brt": 52.8,
+      "V_mond": 52.1,
       "V_err": 5.0
     },
     {
       "name": "DDO 154",
-      "V_obs": 48,
+      "V_obs": 47.0,
       "V_newton": 27,
-      "V_brt": 32.2,
-      "V_mond": 43.1,
-      "V_err": 5.0
-    },
-    {
-      "name": "NGC 925",
-      "V_obs": 110,
-      "V_newton": 78,
-      "V_brt": 95.0,
-      "V_mond": 100.1,
-      "V_err": 8.8
-    },
-    {
-      "name": "UGC 5750",
-      "V_obs": 55,
-      "V_newton": 27,
-      "V_brt": 32.5,
-      "V_mond": 46.6,
-      "V_err": 5.0
-    },
-    {
-      "name": "NGC 7793",
-      "V_obs": 56,
-      "V_newton": 79,
-      "V_brt": 95.6,
-      "V_mond": 93.8,
+      "V_brt": 47.3,
+      "V_mond": 47.4,
       "V_err": 5.0
     }
   ],
   "ugc2885_profile": {
     "fit": {
-      "k": 3.0,
-      "delta_0": 78806.0,
-      "alpha_r": 0.0,
-      "chi2": 3.32,
-      "dof": 5,
-      "chi2_dof": 0.665
+      "k": 19.9999,
+      "a0_brt": 1.326e-12,
+      "chi2": 115.82,
+      "dof": 17,
+      "chi2_dof": 6.813
     },
     "data": [
       {
-        "r_kpc": 5.0,
-        "V_obs": 200.0,
-        "V_bar": 158.0,
-        "V_err": 15.0,
-        "V_brt": 221.7,
-        "V_mond": 163.2
+        "r_kpc": 1.7,
+        "V_obs": 305.0,
+        "V_bar": 281.0,
+        "V_err": 7.0,
+        "V_brt": 283.5,
+        "V_mond": 283.8
       },
       {
-        "r_kpc": 10.0,
-        "V_obs": 250.0,
-        "V_bar": 178.0,
-        "V_err": 12.0,
-        "V_brt": 249.8,
-        "V_mond": 186.9
+        "r_kpc": 3.4,
+        "V_obs": 257.0,
+        "V_bar": 280.0,
+        "V_err": 7.0,
+        "V_brt": 284.9,
+        "V_mond": 285.4
       },
       {
-        "r_kpc": 15.0,
-        "V_obs": 270.0,
-        "V_bar": 188.0,
-        "V_err": 10.0,
-        "V_brt": 263.8,
-        "V_mond": 200.2
+        "r_kpc": 6.8,
+        "V_obs": 256.0,
+        "V_bar": 282.0,
+        "V_err": 5.0,
+        "V_brt": 291.7,
+        "V_mond": 292.3
       },
       {
-        "r_kpc": 20.0,
-        "V_obs": 275.0,
-        "V_bar": 192.0,
-        "V_err": 10.0,
-        "V_brt": 269.5,
-        "V_mond": 207.4
+        "r_kpc": 13.7,
+        "V_obs": 271.0,
+        "V_bar": 274.0,
+        "V_err": 5.0,
+        "V_brt": 293.8,
+        "V_mond": 293.7
       },
       {
-        "r_kpc": 25.0,
-        "V_obs": 278.0,
-        "V_bar": 195.0,
-        "V_err": 10.0,
-        "V_brt": 273.7,
-        "V_mond": 213.4
+        "r_kpc": 19.5,
+        "V_obs": 282.0,
+        "V_bar": 262.0,
+        "V_err": 5.0,
+        "V_brt": 290.9,
+        "V_mond": 289.2
       },
       {
-        "r_kpc": 30.0,
+        "r_kpc": 23.4,
+        "V_obs": 287.0,
+        "V_bar": 258.0,
+        "V_err": 5.0,
+        "V_brt": 292.8,
+        "V_mond": 289.8
+      },
+      {
+        "r_kpc": 27.2,
+        "V_obs": 283.0,
+        "V_bar": 249.0,
+        "V_err": 5.0,
+        "V_brt": 290.3,
+        "V_mond": 285.4
+      },
+      {
+        "r_kpc": 31.2,
         "V_obs": 280.0,
-        "V_bar": 197.0,
-        "V_err": 10.0,
-        "V_brt": 276.5,
-        "V_mond": 218.2
+        "V_bar": 238.0,
+        "V_err": 5.0,
+        "V_brt": 286.7,
+        "V_mond": 279.1
       },
       {
-        "r_kpc": 35.0,
+        "r_kpc": 35.1,
+        "V_obs": 280.0,
+        "V_bar": 227.0,
+        "V_err": 5.0,
+        "V_brt": 283.3,
+        "V_mond": 272.7
+      },
+      {
+        "r_kpc": 39.0,
         "V_obs": 281.0,
-        "V_bar": 198.0,
-        "V_err": 10.0,
-        "V_brt": 277.9,
-        "V_mond": 221.8
+        "V_bar": 220.0,
+        "V_err": 5.0,
+        "V_brt": 283.4,
+        "V_mond": 269.7
       },
       {
-        "r_kpc": 40.0,
-        "V_obs": 280.0,
+        "r_kpc": 42.9,
+        "V_obs": 282.0,
+        "V_bar": 212.0,
+        "V_err": 5.0,
+        "V_brt": 282.9,
+        "V_mond": 265.6
+      },
+      {
+        "r_kpc": 46.7,
+        "V_obs": 287.0,
+        "V_bar": 202.0,
+        "V_err": 5.0,
+        "V_brt": 281.1,
+        "V_mond": 259.5
+      },
+      {
+        "r_kpc": 50.7,
+        "V_obs": 292.0,
+        "V_bar": 199.0,
+        "V_err": 5.0,
+        "V_brt": 284.7,
+        "V_mond": 259.8
+      },
+      {
+        "r_kpc": 54.6,
+        "V_obs": 298.0,
         "V_bar": 197.0,
-        "V_err": 10.0,
-        "V_brt": 276.5,
-        "V_mond": 223.5
+        "V_err": 5.0,
+        "V_brt": 288.9,
+        "V_mond": 260.8
+      },
+      {
+        "r_kpc": 58.5,
+        "V_obs": 298.0,
+        "V_bar": 194.0,
+        "V_err": 5.0,
+        "V_brt": 292.3,
+        "V_mond": 260.8
+      },
+      {
+        "r_kpc": 62.3,
+        "V_obs": 298.0,
+        "V_bar": 188.0,
+        "V_err": 5.0,
+        "V_brt": 293.7,
+        "V_mond": 257.7
+      },
+      {
+        "r_kpc": 66.2,
+        "V_obs": 298.0,
+        "V_bar": 183.0,
+        "V_err": 5.0,
+        "V_brt": 295.9,
+        "V_mond": 255.6
+      },
+      {
+        "r_kpc": 70.2,
+        "V_obs": 298.0,
+        "V_bar": 179.0,
+        "V_err": 5.0,
+        "V_brt": 298.9,
+        "V_mond": 254.3
+      },
+      {
+        "r_kpc": 74.1,
+        "V_obs": 298.0,
+        "V_bar": 175.0,
+        "V_err": 5.0,
+        "V_brt": 301.8,
+        "V_mond": 252.8
       }
     ]
   }

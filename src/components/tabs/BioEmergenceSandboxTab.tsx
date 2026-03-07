@@ -15,7 +15,7 @@ export default function BioEmergenceSandboxTab() {
   const energyGradient = params.energyGradient;
   const mutationRate = params.mutationRate;
   const [bioSimType, setBioSimType] = useState<'luca' | 'cambrian'>('luca');
-  const [simData, setSimData] = useState<any[]>([]);
+  const [simData, setSimData] = useState<{ time: number; deltaS: number; Ce: number; threshold: number; status: string }[]>([]);
   const [emergenceTime, setEmergenceTime] = useState<number | null>(null);
 
   const runSim = useCallback(() => {

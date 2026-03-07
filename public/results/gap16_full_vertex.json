@@ -1,0 +1,17 @@
+{
+  "script": "gap16_full_vertex.py",
+  "domain": "quantum_gravity",
+  "status": "derived",
+  "parameters": {
+    "gamma_immirzi": 0.2375329572
+  },
+  "V_j_dl0": {
+    "0.5": 5.95e-67,
+    "1.0": 2.87e-05,
+    "1.5": 5.14e-06,
+    "2.0": 4.16e-06,
+    "2.5": 3.1e-06,
+    "3.0": 2e-06
+  },
+  "finding": "Full Dl vertex analysis pipeline. Mock data: j0 stays at 1 in Dl=0. Awaiting sl2cfoam-next for real Dl>0."
+}

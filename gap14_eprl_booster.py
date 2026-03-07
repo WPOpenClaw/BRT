@@ -29,6 +29,8 @@ References:
   [5] Bianchi, Magliaro, Perini (2009) arXiv:0905.4082 — Coherent states
 """
 
+import json
+
 import numpy as np
 import mpmath
 from sympy.physics.wigner import clebsch_gordan
@@ -968,3 +970,46 @@ print("    " + "-" * 80)
 for num, crit, status, detail in validation_table:
     print(f"    {num:>2s}  {crit:<26s}  {status:<14s}  {detail}")
 print()
+
+# ── JSON Export ──
+ROOT = _Path(__file__).resolve().parent
+RESULTS_DIR = ROOT / "public" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+# Build per-spin results using the Laplacian kernel (standard choice)
+def K_laplacian(j): return 4 * j * (j + 1)
+spin_data = {}
+ratios_export = {}
+for j in j_values:
+    K_val = K_laplacian(j)
+    vj_val = float(V_j[j])
+    ratio_val = vj_val / K_val if K_val != 0 else None
+    spin_data[str(j)] = {
+        "V_j": vj_val,
+        "K_j": float(K_val),
+        "V_j_over_K_j": float(ratio_val) if ratio_val is not None else None,
+    }
+    if ratio_val is not None:
+        ratios_export[j] = ratio_val
+
+j0_dom = max(ratios_export, key=ratios_export.get)
+alpha_k_val = 1 - 1 / (8 * j0_dom)
+C_derived_val = float(np.sqrt(12 * np.pi) / np.sqrt(1 + gamma_immirzi ** 2) * np.sqrt(alpha_k_val))
+
+output = {
+    "script": "gap14_eprl_booster.py",
+    "domain": "quantum_gravity",
+    "status": "derived",
+    "gamma_immirzi": float(gamma_immirzi),
+    "precision": "128-bit",
+    "spins": spin_data,
+    "j0_dominant": float(j0_dom),
+    "alpha_k": float(alpha_k_val),
+    "C_derived": C_derived_val,
+    "validation_status": {num: {"criterion": crit, "status": st, "detail": det}
+                          for num, crit, st, det in validation_table},
+}
+out_path = RESULTS_DIR / "gap14_eprl_booster.json"
+with open(out_path, "w") as f:
+    json.dump(output, f, indent=2, default=str)
+print(f"\n  Results -> {out_path}")

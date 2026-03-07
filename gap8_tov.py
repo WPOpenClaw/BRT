@@ -403,3 +403,50 @@ if __name__ == "__main__":
     print("  ΔS at 10× saturation:    {:.4f}".format(deltaS_core(10*eps0, 0.03)))
     print("  Effect: BRT slightly reduces pressure gradient → larger radii")
     print("=" * 70)
+
+    # ── JSON Export ──
+    import json
+    ROOT = Path(__file__).resolve().parent
+    RESULTS_DIR = ROOT / "public" / "results"
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    eos_results = {}
+    for key, res in all_results.items():
+        eos_results[key] = {
+            "M_max": float(res['M_max']),
+            "R_Mmax": float(res['R_Mmax']),
+            "R_14": float(res['R_14']),
+        }
+
+    nicer_comparison = []
+    for name, M_obs, M_err, R_obs, R_lo, R_hi in nicer_data:
+        entry = {"name": name, "M_obs": float(M_obs), "R_obs": float(R_obs)}
+        key_gr = "SLy_GR"
+        key_brt = "SLy_BRT(α=0.03)"
+        if key_gr in all_results and key_brt in all_results:
+            M_gr = all_results[key_gr]['M']
+            R_gr_arr = all_results[key_gr]['R']
+            M_brt = all_results[key_brt]['M']
+            R_brt_arr = all_results[key_brt]['R']
+            if M_gr.min() < M_obs < M_gr.max():
+                entry["R_GR"] = float(np.interp(M_obs, M_gr[M_gr.argsort()], R_gr_arr[M_gr.argsort()]))
+            if M_brt.min() < M_obs < M_brt.max():
+                entry["R_BRT"] = float(np.interp(M_obs, M_brt[M_brt.argsort()], R_brt_arr[M_brt.argsort()]))
+        nicer_comparison.append(entry)
+
+    output = {
+        "script": "gap8_tov.py",
+        "domain": "compact_objects",
+        "status": "phenomenological",
+        "eos_results": eos_results,
+        "deltaS": {
+            "nuclear_saturation": float(deltaS_core(eps0, 0.03)),
+            "5x_saturation": float(deltaS_core(5*eps0, 0.03)),
+            "10x_saturation": float(deltaS_core(10*eps0, 0.03)),
+        },
+        "nicer_comparison": nicer_comparison,
+    }
+    out_path = RESULTS_DIR / "gap8_tov.json"
+    with open(out_path, "w") as f:
+        json.dump(output, f, indent=2, default=str)
+    print(f"\n  Results -> {out_path}")

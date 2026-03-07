@@ -548,3 +548,46 @@ if __name__ == "__main__":
     else:
         print("RESULT: FAIL — BRT excluded at 95% CL (Δχ² = {:+.3f} > 6.18)".format(dchi2))
     print("=" * 70)
+
+    # ── JSON Export ──
+    import json
+    from pathlib import Path
+    ROOT = Path(__file__).resolve().parent
+    RESULTS_DIR = ROOT / "public" / "results"
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    output = {
+        "script": "gap7_pantheon_full.py",
+        "domain": "cosmology",
+        "status": "derived",
+        "posterior": {
+            "alpha_median": float(a_med),
+            "alpha_lo_68": float(a_lo),
+            "alpha_hi_68": float(a_hi),
+            "beta_median": float(b_med),
+            "beta_lo_68": float(b_lo),
+            "beta_hi_68": float(b_hi),
+            "alpha_lo_95": float(a_95lo),
+            "alpha_hi_95": float(a_95hi),
+            "beta_lo_95": float(b_95lo),
+            "beta_hi_95": float(b_95hi),
+        },
+        "best_fit": {
+            "alpha": float(a_best),
+            "beta": float(b_best),
+            "chi2": float(chi2_best),
+        },
+        "chi2_lcdm": float(chi2_lcdm),
+        "delta_chi2": float(chi2_best - chi2_lcdm),
+        "n_data": int(n_data),
+        "dof": int(dof),
+        "chi2_reduced": float(chi2_red),
+        "derived": {
+            "deltaS_z12": float(ds12),
+            "saturation": float(sat),
+        },
+    }
+    out_path = RESULTS_DIR / "gap7_pantheon_full.json"
+    with open(out_path, "w") as f:
+        json.dump(output, f, indent=2, default=str)
+    print(f"\n  Results -> {out_path}")

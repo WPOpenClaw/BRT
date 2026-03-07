@@ -402,62 +402,103 @@ def export_tov_curves():
 def export_sparc_fits():
     print("\n[4] Exporting SPARC rotation curve fits...")
 
+    KPC_M = 3.086e19
+
+    # Acceleration-driven BRT (primary model)
+    def V_brt_accel(V_bar, r_kpc, k, a0_brt):
+        """V² = V²_bar × [1 + k × tanh(a₀_BRT / g_bar)]"""
+        r_m = r_kpc * KPC_M
+        g_bar = max((V_bar * 1e3)**2 / r_m, 1e-20)
+        deltaS = np.tanh(a0_brt / g_bar)
+        V2 = (V_bar * 1e3)**2 * (1 + k * deltaS)
+        return np.sqrt(max(V2, 0)) / 1e3
+
+    def V_brt_accel_arr(V_bar_arr, r_arr, k, a0_brt):
+        """Vectorized version for arrays."""
+        r_m = r_arr * KPC_M
+        g_bar = np.where(V_bar_arr > 0, (V_bar_arr * 1e3)**2 / r_m, 1e-20)
+        deltaS = np.tanh(a0_brt / g_bar)
+        V2 = (V_bar_arr * 1e3)**2 * (1 + k * deltaS)
+        return np.sqrt(np.maximum(V2, 0)) / 1e3
+
+    # Overdensity BRT (legacy)
     GAMMA_BRIDGE = 0.14
     def deltaS_gal(delta, alpha_gal=0.03):
         return float(np.tanh(alpha_gal * delta**GAMMA_BRIDGE))
-    def V_brt(V_bar, k, ds):
+    def V_brt_ovd(V_bar, k, ds):
         return V_bar * (1 + k * (1 - np.exp(-ds)))
+
+    # MOND
     def V_mond(V_bar, r_kpc, a0=1.2e-10):
-        r_m = r_kpc * 3.086e19
+        r_m = r_kpc * KPC_M
         g_bar = (V_bar * 1e3)**2 / r_m
         y = g_bar / a0
         nu = 0.5 + 0.5 * np.sqrt(1 + 4.0 / y)
         return V_bar * np.sqrt(nu)
+
+    def V_mond_arr(V_bar_arr, r_arr, a0=1.2e-10):
+        r_m = r_arr * KPC_M
+        g_bar = np.where(V_bar_arr > 0, (V_bar_arr * 1e3)**2 / r_m, 1e-20)
+        y = g_bar / a0
+        nu = 0.5 + 0.5 * np.sqrt(1 + 4.0 / y)
+        return V_bar_arr * np.sqrt(nu)
+
     def estimate_error(V_obs):
         return max(5.0, 0.08 * V_obs)
 
+    # Corrected against SPARC_Lelli2016c.mrt (Lelli, McGaugh, Schombert 2016)
+    # NGC 925 removed: not in SPARC Lelli+2016 sample
+    # NGC 7793, UGC 5750 removed: rising curves with Vflat=0
     galaxies = [
-        {"name":"UGC 2885","M_bar":210.0,"V_obs":280,"V_new":195,"R_last":40,"type":"Sb","delta":1e4},
-        {"name":"NGC 2403","M_bar":4.5,"V_obs":130,"V_new":92,"R_last":20,"type":"Scd","delta":5e3},
-        {"name":"NGC 3198","M_bar":9.2,"V_obs":150,"V_new":105,"R_last":30,"type":"Sc","delta":6e3},
-        {"name":"UGC 1281","M_bar":0.38,"V_obs":55,"V_new":31,"R_last":8,"type":"Im","delta":2e3},
-        {"name":"DDO 154","M_bar":0.45,"V_obs":48,"V_new":27,"R_last":8,"type":"Im","delta":1.5e3},
-        {"name":"NGC 925","M_bar":6.8,"V_obs":110,"V_new":78,"R_last":18,"type":"Sd","delta":4e3},
-        {"name":"UGC 5750","M_bar":1.27,"V_obs":55,"V_new":27,"R_last":12,"type":"Sd","delta":2.5e3},
-        {"name":"NGC 7793","M_bar":3.19,"V_obs":56,"V_new":79,"R_last":10,"type":"Sd","delta":3e3},
+        {"name":"UGC 2885","M_bar":403.5,"V_obs":289.5,"V_new":206,"R_last":74.1,"type":"Sb","delta":1e4},
+        {"name":"NGC 2403","M_bar":10.0,"V_obs":131.2,"V_new":96,"R_last":15.1,"type":"Scd","delta":5e3},
+        {"name":"NGC 3198","M_bar":38.3,"V_obs":150.1,"V_new":105,"R_last":35.7,"type":"Sc","delta":6e3},
+        {"name":"UGC 1281","M_bar":0.35,"V_obs":55.2,"V_new":31,"R_last":5.3,"type":"Im","delta":2e3},
+        {"name":"DDO 154","M_bar":0.33,"V_obs":47.0,"V_new":27,"R_last":5.0,"type":"Im","delta":1.5e3},
     ]
+    # Real UGC 2885 radial profile from SPARC Rotmod_LTG/UGC02885_rotmod.dat
+    # V_bar = sqrt(Vgas² + Vdisk² + Vbul²) from SPARC components
     ugc2885_profile = np.array([
-        [5,200,158,15],[10,250,178,12],[15,270,188,10],[20,275,192,10],
-        [25,278,195,10],[30,280,197,10],[35,281,198,10],[40,280,197,10],
+        [1.7,305,281,7],[3.4,257,280,7],[6.8,256,282,5],[13.7,271,274,5],
+        [19.5,282,262,5],[23.4,287,258,5],[27.2,283,249,5],[31.2,280,238,5],
+        [35.1,280,227,5],[39.0,281,220,5],[42.9,282,212,5],[46.7,287,202,5],
+        [50.7,292,199,5],[54.6,298,197,5],[58.5,298,194,5],[62.3,298,188,5],
+        [66.2,298,183,5],[70.2,298,179,5],[74.1,298,175,5],
     ])
 
-    # Global BRT fit
-    def chi2_brt_global(params):
-        k, alpha_gal = params
-        if k < 0 or k > 2 or alpha_gal < 0.001 or alpha_gal > 0.2:
+    # Global BRT (acceleration-driven) fit
+    def chi2_brt_accel_global(params):
+        k, log_a0 = params
+        if k < 0.01 or k > 20 or log_a0 < -12 or log_a0 > -8:
             return 1e10
+        a0 = 10**log_a0
         chi2 = 0.0
         for g in galaxies:
-            ds = deltaS_gal(g["delta"], alpha_gal)
-            V_pred = V_brt(g["V_new"], k, ds)
+            V_pred = V_brt_accel(g["V_new"], g["R_last"], k, a0)
             chi2 += ((V_pred - g["V_obs"]) / estimate_error(g["V_obs"]))**2
         return chi2
-    res_brt = minimize(chi2_brt_global, [0.5, 0.03], method='Nelder-Mead')
-    k_glob, alpha_glob = res_brt.x
+    res_brt = minimize(chi2_brt_accel_global, [1.0, -9.9], method='Nelder-Mead',
+                       options={"maxiter": 10000})
+    k_glob = float(res_brt.x[0])
+    a0_brt_glob = float(10**res_brt.x[1])
 
-    # Per-galaxy BRT
+    # Per-galaxy BRT (acceleration)
     per_galaxy = []
     for g in galaxies:
         def chi2_k(params, gal=g):
-            k = params[0]
-            if k < 0 or k > 3:
+            k, log_a0 = params
+            if k < 0.01 or k > 20 or log_a0 < -12 or log_a0 > -8:
                 return 1e10
-            ds = deltaS_gal(gal["delta"], 0.03)
-            return ((V_brt(gal["V_new"], k, ds) - gal["V_obs"]) / estimate_error(gal["V_obs"]))**2
-        res = minimize(chi2_k, [0.5], method='Nelder-Mead')
+            a0 = 10**log_a0
+            V_pred = V_brt_accel(gal["V_new"], gal["R_last"], k, a0)
+            return ((V_pred - gal["V_obs"]) / estimate_error(gal["V_obs"]))**2
+        res = minimize(chi2_k, [1.0, -9.9], method='Nelder-Mead')
         k_best = float(res.x[0])
-        ds = deltaS_gal(g["delta"], 0.03)
-        V_pred = V_brt(g["V_new"], k_best, ds)
+        a0_best_g = float(10**res.x[1])
+        V_pred = V_brt_accel(g["V_new"], g["R_last"], k_best, a0_best_g)
+        r_m = g["R_last"] * KPC_M
+        g_bar = (g["V_new"] * 1e3)**2 / r_m
+        ds = float(np.tanh(a0_best_g / g_bar))
         per_galaxy.append({
             "name": g["name"], "k": round(k_best, 4), "deltaS": round(ds, 4),
             "V_obs": g["V_obs"], "V_pred": round(float(V_pred), 1),
@@ -475,69 +516,72 @@ def export_sparc_fits():
             chi2 += ((V_pred - g["V_obs"]) / estimate_error(g["V_obs"]))**2
         return chi2
     res_mond = minimize(chi2_mond_global, [1.2], method='Nelder-Mead')
-    a0_best = float(res_mond.x[0] * 1e-10)
+    a0_mond_best = float(res_mond.x[0] * 1e-10)
 
-    # Galaxy comparison table
+    # Galaxy comparison table (using acceleration BRT)
     comparison = []
     for g in galaxies:
-        ds = deltaS_gal(g["delta"], alpha_glob)
-        V_b = V_brt(g["V_new"], k_glob, ds)
-        V_m = V_mond(g["V_new"], g["R_last"], a0_best)
+        V_b = V_brt_accel(g["V_new"], g["R_last"], k_glob, a0_brt_glob)
+        V_m = V_mond(g["V_new"], g["R_last"], a0_mond_best)
         comparison.append({
             "name": g["name"], "V_obs": g["V_obs"], "V_newton": g["V_new"],
             "V_brt": round(float(V_b), 1), "V_mond": round(float(V_m), 1),
             "V_err": round(estimate_error(g["V_obs"]), 1),
         })
 
-    # UGC 2885 profile fit
+    # UGC 2885 profile fit (acceleration-driven BRT)
     def chi2_profile(params):
-        k, delta_0, alpha_r = params
-        if k < 0 or k > 3 or delta_0 < 100 or delta_0 > 1e6 or alpha_r < 0 or alpha_r > 3:
+        k, log_a0 = params
+        if k < 0.01 or k > 20 or log_a0 < -12 or log_a0 > -8:
             return 1e10
+        a0 = 10**log_a0
         chi2 = 0.0
         for row in ugc2885_profile:
             r, V_obs, V_bar, V_err = row
-            delta_r = delta_0 * (5.0 / r)**alpha_r
-            ds = deltaS_gal(delta_r, 0.03)
-            V_pred = V_brt(V_bar, k, ds)
+            V_pred = V_brt_accel(V_bar, r, k, a0)
             chi2 += ((V_pred - V_obs) / V_err)**2
         return chi2
-    res_prof = minimize(chi2_profile, [0.5, 1e4, 0.5], method='Nelder-Mead')
-    k_p, delta_0, alpha_r = res_prof.x
+    res_prof = minimize(chi2_profile, [1.0, -9.9], method='Nelder-Mead',
+                        options={"maxiter": 10000})
+    k_p = float(res_prof.x[0])
+    a0_p = float(10**res_prof.x[1])
 
-    # Build profile table with BRT + MOND predictions
+    # Build profile table with BRT(accel) + MOND predictions
+    r_arr = ugc2885_profile[:, 0]
+    V_bar_arr = ugc2885_profile[:, 2]
+    V_brt_arr = V_brt_accel_arr(V_bar_arr, r_arr, k_p, a0_p)
+    V_mond_arr_out = V_mond_arr(V_bar_arr, r_arr, a0_mond_best)
+
     profile_data = []
-    for row in ugc2885_profile:
+    for i, row in enumerate(ugc2885_profile):
         r, V_obs, V_bar, V_err = row
-        delta_r = delta_0 * (5.0 / r)**alpha_r
-        ds = deltaS_gal(delta_r, 0.03)
-        V_b = V_brt(V_bar, k_p, ds)
-        V_m = V_mond(V_bar, r, a0_best)
         profile_data.append({
             "r_kpc": float(r), "V_obs": float(V_obs), "V_bar": float(V_bar),
-            "V_err": float(V_err), "V_brt": round(float(V_b), 1),
-            "V_mond": round(float(V_m), 1),
+            "V_err": float(V_err), "V_brt": round(float(V_brt_arr[i]), 1),
+            "V_mond": round(float(V_mond_arr_out[i]), 1),
         })
 
+    n_gal = len(galaxies)
+    n_prof = len(ugc2885_profile)
     result = {
         "global_brt": {
-            "k": round(float(k_glob), 4),
-            "alpha_gal": round(float(alpha_glob), 4),
+            "k": round(k_glob, 4),
+            "a0_brt": float(f"{a0_brt_glob:.3e}"),
             "chi2": round(float(res_brt.fun), 2),
-            "dof": 6, "chi2_dof": round(float(res_brt.fun / 6), 3),
+            "dof": max(1, n_gal - 2), "chi2_dof": round(float(res_brt.fun / max(1, n_gal - 2)), 3),
+            "model": "acceleration-driven: V^2 = V^2_bar * [1 + k * tanh(a0/g_bar)]",
         },
         "mond": {
-            "a0": float(f"{a0_best:.3e}"),
+            "a0": float(f"{a0_mond_best:.3e}"),
             "chi2": round(float(res_mond.fun), 2),
-            "dof": 7, "chi2_dof": round(float(res_mond.fun / 7), 3),
+            "dof": max(1, n_gal - 1), "chi2_dof": round(float(res_mond.fun / max(1, n_gal - 1)), 3),
         },
         "per_galaxy": per_galaxy,
         "comparison": comparison,
         "ugc2885_profile": {
-            "fit": {"k": round(float(k_p), 4), "delta_0": round(float(delta_0), 0),
-                    "alpha_r": round(float(alpha_r), 3),
+            "fit": {"k": round(k_p, 4), "a0_brt": float(f"{a0_p:.3e}"),
                     "chi2": round(float(res_prof.fun), 2),
-                    "dof": 5, "chi2_dof": round(float(res_prof.fun / 5), 3)},
+                    "dof": max(1, n_prof - 2), "chi2_dof": round(float(res_prof.fun / max(1, n_prof - 2)), 3)},
             "data": profile_data,
         },
     }

@@ -38,6 +38,8 @@ src/data/python-results/*.zip
 src/data/python-results/*.txt
 
 # sl2cfoam-next local build (built by installer.sh, machine-specific)
+# Note: this matches /external/ at root for sl2cfoam, but also catches
+# data/external/. SPARC data must be force-added with git add -f.
 external/
 
 # Gap16 pipeline outputs (generated at runtime, machine-specific)

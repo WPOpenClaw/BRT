@@ -6,7 +6,9 @@ Usage:
     python scripts/run_pipeline.py --tier light
     python scripts/run_pipeline.py --tier moderate
     python scripts/run_pipeline.py --tier heavy
+    python scripts/run_pipeline.py --tier sl2cfoam       # Julia + GPU (needs sl2cfoam-next)
     python scripts/run_pipeline.py --tier all
+    python scripts/run_pipeline.py --tier light --verify  # run tier then verify
     python scripts/run_pipeline.py --gap gap1 gap7       # specific scripts
     python scripts/run_pipeline.py --tier all --skip-verify
 """
@@ -14,6 +16,7 @@ Usage:
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -58,6 +61,7 @@ TIERS = {
         ("gap31c_convergence_bootstrap.py", "Gap 31c: Convergence index bootstrap",      1.0),
         ("gap31d_alpha_k_universality.py", "Gap 31d: α_k universality",                 0.1),
         ("gap31e_silicon_geometry.py",  "Gap 31e: Silicon deep geometry",                1.0),
+        ("constraint_analysis.py",     "Constraint analysis: Joint cosmic constraints",  0.3),
     ],
     "moderate": [
         ("gap6_emcee.py",          "Gap 6: MCMC constraints (57 data points)",  5.0),
@@ -65,14 +69,26 @@ TIERS = {
         ("gap14_eprl_booster.py",  "Gap 14: EPRL spin-foam booster functions",  5.0),
         ("gap15_gft_kernel.py",    "Gap 15: EPRL-derived GFT kinetic kernel",   8.0),
         ("gap31b_shuffle_deep.py", "Gap 31b: Deep shuffle analysis",           13.0),
-        # gap16 requires Julia + sl2cfoam-next — run manually, see README.md
+        ("gap31f_silicon_full.py", "Gap 31f: Silicon full pipeline",             5.0),
     ],
     "heavy": [
         ("gap5_ms_bounce.py",     "Gap 5: Mukhanov-Sasaki bounce solver",          45.0),
         ("gap7_pantheon_full.py", "Gap 7: Full Pantheon+ covariance MCMC (1617 pts)", 25.0),
         ("gap19_subset_validation.py", "Gap 19: MCMC subset validation (jackknife)", 26.0),
     ],
+    "sl2cfoam": [
+        ("gap16_sl2cfoam_bridge.jl",    "Gap 16 Bridge: EPRL vertex computation (Julia)", 30.0),
+        ("gap16_gpu_validation.jl",     "Gap 16 GPU: Validation suite (Julia)",            5.0),
+        ("gap16_full_vertex.py",        "Gap 16: Full EPRL vertex analysis",               5.0),
+        ("gap17_normalization_audit.py", "Gap 17: sl2cfoam normalization → M*",            5.0),
+    ],
 }
+
+# Verification scripts — run after tier with --verify
+VERIFY_SCRIPTS = [
+    ("test_mstar_propagator.py", "Verify: M* propagator unit tests (24 tests)", 0.1),
+    ("verify_all_claims.py",     "Verify: Anti-hallucination claim verification", 15.0),
+]
 
 
 def get_scripts_for_tier(tier_name):
@@ -82,6 +98,67 @@ def get_scripts_for_tier(tier_name):
             scripts.extend(TIERS[t])
         return scripts
     return list(TIERS.get(tier_name, []))
+
+
+def detect_gpu():
+    """Detect GPU via nvidia-smi. Returns GPU name or None."""
+    try:
+        result = subprocess.run(
+            ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+            capture_output=True, text=True, timeout=10,
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            return result.stdout.strip().split("\n")[0]
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        pass
+    return None
+
+
+def check_sl2cfoam_ready():
+    """Pre-flight checks for sl2cfoam tier. Returns (ready, messages)."""
+    messages = []
+    ready = True
+
+    # Check Julia
+    if not shutil.which("julia"):
+        messages.append("ERROR: julia not found on PATH.")
+        messages.append("  Install Julia or run: bash run_sl2cfoam_setup.sh")
+        ready = False
+    else:
+        try:
+            result = subprocess.run(
+                ["julia", "--version"], capture_output=True, text=True, timeout=10,
+            )
+            messages.append(f"  Julia: {result.stdout.strip()}")
+        except (subprocess.TimeoutExpired, OSError):
+            messages.append("  Julia: found but --version failed")
+
+    # Check GPU
+    gpu_name = detect_gpu()
+    if gpu_name:
+        messages.append(f"  GPU: {gpu_name}")
+    else:
+        messages.append("  GPU: none (CPU mode — sl2cfoam will use OpenMP)")
+
+    # Check sl2cfoam installation
+    config_path = os.path.join(REPO_ROOT, "gap16_config.json")
+    sl2cfoam_dir = os.path.join(REPO_ROOT, "sl2cfoam-next")
+    if os.path.isfile(config_path) or os.path.isdir(sl2cfoam_dir):
+        messages.append("  sl2cfoam-next: found")
+    else:
+        messages.append("WARNING: sl2cfoam-next not found.")
+        messages.append("  Run: bash run_sl2cfoam_setup.sh")
+        # Not fatal — Julia bridge may still work if sl2cfoam is installed elsewhere
+
+    return ready, messages
+
+
+def get_interpreter(filename):
+    """Return the interpreter command for a script file."""
+    if filename.endswith(".jl"):
+        julia = shutil.which("julia")
+        return julia if julia else "julia"
+    return sys.executable
 
 
 def get_scripts_by_name(gap_names):
@@ -105,26 +182,27 @@ def verify_pantheon_data():
     return verify_all(quiet=False)
 
 
-def run_script(script_path, log_path):
+def run_script(script_path, log_path, timeout=7200):
     start = time.time()
     env = os.environ.copy()
     env["MPLBACKEND"] = "Agg"
+    interpreter = get_interpreter(os.path.basename(script_path))
 
     try:
         result = subprocess.run(
-            [sys.executable, script_path],
+            [interpreter, script_path],
             cwd=REPO_ROOT,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
             env=env,
-            timeout=7200,
+            timeout=timeout,
         )
         returncode = result.returncode
         output = result.stdout
     except subprocess.TimeoutExpired:
         returncode = -1
-        output = "TIMEOUT: Script exceeded 2-hour limit.\n"
+        output = f"TIMEOUT: Script exceeded {timeout // 60}-minute limit.\n"
 
     elapsed = time.time() - start
 
@@ -148,12 +226,16 @@ def run_script(script_path, log_path):
 def main():
     parser = argparse.ArgumentParser(description="Run BRT analysis pipeline")
     parser.add_argument(
-        "--tier", choices=["light", "moderate", "heavy", "all"],
+        "--tier", choices=["light", "moderate", "heavy", "sl2cfoam", "all"],
         help="Run all scripts in the specified tier",
     )
     parser.add_argument(
         "--gap", nargs="+",
         help="Run specific gap scripts (e.g., gap1 gap7)",
+    )
+    parser.add_argument(
+        "--verify", action="store_true",
+        help="Run verification after tier (test_mstar_propagator + verify_all_claims)",
     )
     parser.add_argument(
         "--skip-verify", action="store_true",
@@ -180,6 +262,19 @@ def main():
         print("ERROR: No scripts selected.")
         sys.exit(1)
 
+    # sl2cfoam pre-flight checks
+    is_sl2cfoam = (tier_label == "sl2cfoam")
+    if is_sl2cfoam:
+        print("=" * 60)
+        print("sl2cfoam pre-flight checks")
+        print("=" * 60)
+        ready, messages = check_sl2cfoam_ready()
+        for msg in messages:
+            print(msg)
+        if not ready:
+            sys.exit(1)
+        print()
+
     # Verify Pantheon data before heavy runs
     needs_heavy = any("gap7" in s[0] or "gap5" in s[0] for s in scripts)
     if needs_heavy and not args.skip_verify:
@@ -197,12 +292,25 @@ def main():
     os.makedirs(run_dir, exist_ok=True)
 
     total_est = sum(s[2] for s in scripts)
+    if args.verify:
+        total_est += sum(s[2] for s in VERIFY_SCRIPTS)
+
     print("=" * 60)
     print("BRT Pipeline Runner")
     print(f"  Tier:      {tier_label}")
     print(f"  Scripts:   {len(scripts)}")
+    if args.verify:
+        print(f"  Verify:    {len(VERIFY_SCRIPTS)} scripts after tier")
     print(f"  Estimated: {total_est:.0f} min")
     print(f"  Output:    {run_dir}")
+
+    # Show GPU info for sl2cfoam tier
+    gpu_name = detect_gpu() if is_sl2cfoam else None
+    if gpu_name:
+        print(f"  GPU:       {gpu_name}")
+    elif is_sl2cfoam:
+        print("  GPU:       none (CPU mode)")
+
     print("=" * 60)
 
     # Initialize .solace chain if requested
@@ -221,9 +329,14 @@ def main():
     results = []
     overall_start = time.time()
 
+    # Use longer timeout for sl2cfoam (Julia vertex computation can take 30+ min)
+    script_timeout = 3600 if is_sl2cfoam else 7200
+
     for i, (filename, display, est_min) in enumerate(scripts, 1):
         script_path = os.path.join(REPO_ROOT, filename)
-        log_name = filename.replace(".py", ".log")
+        # Handle both .py and .jl extensions
+        base = filename.rsplit(".", 1)[0]
+        log_name = base + ".log"
         log_path = os.path.join(run_dir, log_name)
 
         print(f"\n[{i}/{len(scripts)}] {display}")
@@ -238,12 +351,13 @@ def main():
             })
             continue
 
-        result = run_script(script_path, log_path)
+        result = run_script(script_path, log_path, timeout=script_timeout)
         results.append(result)
         print(f"  {result['status']} ({result['elapsed_seconds']:.1f}s)")
 
         # Add to .solace chain
         if solace_chain is not None:
+            solace_name = base  # filename without extension
             block_fields = {
                 "EVENT": "PIPELINE_SCRIPT_COMPLETED",
                 "SCRIPT": filename,
@@ -254,9 +368,49 @@ def main():
             }
             block_fields.update(author_fields)
             solace_chain.add(
-                filename=f"pipeline.{filename.replace('.py', '')}.solace",
+                filename=f"pipeline.{solace_name}.solace",
                 fields=block_fields,
             )
+
+    # --verify: run verification scripts after tier
+    if args.verify:
+        print("\n" + "=" * 60)
+        print("VERIFICATION PHASE")
+        print("=" * 60)
+        for j, (vfile, vdisplay, vest) in enumerate(VERIFY_SCRIPTS, 1):
+            vpath = os.path.join(REPO_ROOT, vfile)
+            vbase = vfile.rsplit(".", 1)[0]
+            vlog = os.path.join(run_dir, vbase + ".log")
+
+            print(f"\n[V{j}/{len(VERIFY_SCRIPTS)}] {vdisplay}")
+            print(f"  Est: {vest:.0f} min | {vfile}")
+
+            if not os.path.isfile(vpath):
+                print(f"  SKIP: {vpath} not found")
+                results.append({
+                    "script": vfile, "status": "SKIP", "phase": "verify",
+                    "returncode": -1, "elapsed_seconds": 0, "log_file": "",
+                })
+                continue
+
+            vresult = run_script(vpath, vlog)
+            vresult["phase"] = "verify"
+            results.append(vresult)
+            print(f"  {vresult['status']} ({vresult['elapsed_seconds']:.1f}s)")
+
+            if solace_chain is not None:
+                block_fields = {
+                    "EVENT": "PIPELINE_VERIFY_COMPLETED",
+                    "SCRIPT": vfile,
+                    "STATUS": vresult["status"],
+                    "ELAPSED": f"{vresult['elapsed_seconds']}s",
+                    "RETURN_CODE": str(vresult["returncode"]),
+                }
+                block_fields.update(author_fields)
+                solace_chain.add(
+                    filename=f"pipeline.{vbase}.solace",
+                    fields=block_fields,
+                )
 
     overall_elapsed = time.time() - overall_start
 
@@ -268,7 +422,10 @@ def main():
         "passed": sum(1 for r in results if r["status"] == "PASS"),
         "failed": sum(1 for r in results if r["status"] == "FAIL"),
         "skipped": sum(1 for r in results if r["status"] == "SKIP"),
+        "verified": args.verify,
     }
+    if is_sl2cfoam:
+        summary["gpu"] = gpu_name or "none"
     summary_path = os.path.join(run_dir, "summary.json")
     with open(summary_path, "w") as f:
         json.dump(summary, f, indent=2)

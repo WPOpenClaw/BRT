@@ -425,3 +425,41 @@ if __name__ == "__main__":
         print("  Note: n → ∞ (threshold power unconstrained from above;")
         print("        n=15→30 gives Δχ²/dof < 0.03 — sharp onset robust)")
     print("=" * 70)
+
+    # ── JSON Export ──
+    import json
+    ROOT = Path(__file__).resolve().parent
+    RESULTS_DIR = ROOT / "public" / "results"
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    output = {
+        "script": "gap10_qcd_phase.py",
+        "domain": "qgp",
+        "status": "phenomenological",
+        "fit_parameters": {
+            "p_had": float(p_had_best),
+            "T_onset": float(T0_best),
+            "w": float(w_best),
+            "gamma": float(gam_best),
+            "P_coeff": float(P_best),
+            "n": float(n_best)
+        },
+        "chi2": float(chi2_best),
+        "dof": int(dof),
+        "chi2_dof": float(chi2_best / dof),
+        "derived": {
+            "sigma_Tc": float(sigma_Tc),
+            "deltaS_Tc": float(dS_Tc),
+            "T_peak": float(T_peak),
+            "peak_val": float(peak_val)
+        },
+        "eta_s": {
+            "minimum": float(eta_min),
+            "T_at_minimum": float(T_eta_min),
+            "ratio_to_KSS": float(eta_min / KSS)
+        }
+    }
+    out_path = RESULTS_DIR / "gap10_qcd_phase.json"
+    with open(out_path, "w") as f:
+        json.dump(output, f, indent=2, default=str)
+    print(f"\n  Results -> {out_path}")
