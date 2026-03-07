@@ -416,19 +416,24 @@ def export_sparc_fits():
     def estimate_error(V_obs):
         return max(5.0, 0.08 * V_obs)
 
+    # Corrected against SPARC_Lelli2016c.mrt (Lelli, McGaugh, Schombert 2016)
+    # NGC 925 removed: not in SPARC Lelli+2016 sample
+    # NGC 7793, UGC 5750 removed: rising curves with Vflat=0
     galaxies = [
-        {"name":"UGC 2885","M_bar":210.0,"V_obs":280,"V_new":195,"R_last":40,"type":"Sb","delta":1e4},
-        {"name":"NGC 2403","M_bar":4.5,"V_obs":130,"V_new":92,"R_last":20,"type":"Scd","delta":5e3},
-        {"name":"NGC 3198","M_bar":9.2,"V_obs":150,"V_new":105,"R_last":30,"type":"Sc","delta":6e3},
-        {"name":"UGC 1281","M_bar":0.38,"V_obs":55,"V_new":31,"R_last":8,"type":"Im","delta":2e3},
-        {"name":"DDO 154","M_bar":0.45,"V_obs":48,"V_new":27,"R_last":8,"type":"Im","delta":1.5e3},
-        {"name":"NGC 925","M_bar":6.8,"V_obs":110,"V_new":78,"R_last":18,"type":"Sd","delta":4e3},
-        {"name":"UGC 5750","M_bar":1.27,"V_obs":55,"V_new":27,"R_last":12,"type":"Sd","delta":2.5e3},
-        {"name":"NGC 7793","M_bar":3.19,"V_obs":56,"V_new":79,"R_last":10,"type":"Sd","delta":3e3},
+        {"name":"UGC 2885","M_bar":403.5,"V_obs":289.5,"V_new":206,"R_last":74.1,"type":"Sb","delta":1e4},
+        {"name":"NGC 2403","M_bar":10.0,"V_obs":131.2,"V_new":96,"R_last":15.1,"type":"Scd","delta":5e3},
+        {"name":"NGC 3198","M_bar":38.3,"V_obs":150.1,"V_new":105,"R_last":35.7,"type":"Sc","delta":6e3},
+        {"name":"UGC 1281","M_bar":0.35,"V_obs":55.2,"V_new":31,"R_last":5.3,"type":"Im","delta":2e3},
+        {"name":"DDO 154","M_bar":0.33,"V_obs":47.0,"V_new":27,"R_last":5.0,"type":"Im","delta":1.5e3},
     ]
+    # Real UGC 2885 radial profile from SPARC Rotmod_LTG/UGC02885_rotmod.dat
+    # V_bar = sqrt(Vgas² + Vdisk² + Vbul²) from SPARC components
     ugc2885_profile = np.array([
-        [5,200,158,15],[10,250,178,12],[15,270,188,10],[20,275,192,10],
-        [25,278,195,10],[30,280,197,10],[35,281,198,10],[40,280,197,10],
+        [1.7,305,281,7],[3.4,257,280,7],[6.8,256,282,5],[13.7,271,274,5],
+        [19.5,282,262,5],[23.4,287,258,5],[27.2,283,249,5],[31.2,280,238,5],
+        [35.1,280,227,5],[39.0,281,220,5],[42.9,282,212,5],[46.7,287,202,5],
+        [50.7,292,199,5],[54.6,298,197,5],[58.5,298,194,5],[62.3,298,188,5],
+        [66.2,298,183,5],[70.2,298,179,5],[74.1,298,175,5],
     ])
 
     # Global BRT fit
@@ -497,7 +502,7 @@ def export_sparc_fits():
         chi2 = 0.0
         for row in ugc2885_profile:
             r, V_obs, V_bar, V_err = row
-            delta_r = delta_0 * (5.0 / r)**alpha_r
+            delta_r = delta_0 * (1.7 / r)**alpha_r
             ds = deltaS_gal(delta_r, 0.03)
             V_pred = V_brt(V_bar, k, ds)
             chi2 += ((V_pred - V_obs) / V_err)**2
@@ -524,12 +529,12 @@ def export_sparc_fits():
             "k": round(float(k_glob), 4),
             "alpha_gal": round(float(alpha_glob), 4),
             "chi2": round(float(res_brt.fun), 2),
-            "dof": 6, "chi2_dof": round(float(res_brt.fun / 6), 3),
+            "dof": len(galaxies) - 2, "chi2_dof": round(float(res_brt.fun / max(1, len(galaxies) - 2)), 3),
         },
         "mond": {
             "a0": float(f"{a0_best:.3e}"),
             "chi2": round(float(res_mond.fun), 2),
-            "dof": 7, "chi2_dof": round(float(res_mond.fun / 7), 3),
+            "dof": len(galaxies) - 1, "chi2_dof": round(float(res_mond.fun / max(1, len(galaxies) - 1)), 3),
         },
         "per_galaxy": per_galaxy,
         "comparison": comparison,
@@ -537,7 +542,7 @@ def export_sparc_fits():
             "fit": {"k": round(float(k_p), 4), "delta_0": round(float(delta_0), 0),
                     "alpha_r": round(float(alpha_r), 3),
                     "chi2": round(float(res_prof.fun), 2),
-                    "dof": 5, "chi2_dof": round(float(res_prof.fun / 5), 3)},
+                    "dof": len(ugc2885_profile) - 3, "chi2_dof": round(float(res_prof.fun / max(1, len(ugc2885_profile) - 3)), 3)},
             "data": profile_data,
         },
     }

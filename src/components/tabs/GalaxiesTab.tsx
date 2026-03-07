@@ -115,7 +115,7 @@ export default function GalaxiesTab() {
               </Table>
               <div className="mt-3 p-3 bg-amber-950/30 rounded-lg border border-amber-800/30">
                 <p className="text-xs text-amber-300/80">
-                  <strong>Note:</strong> MOND outperforms BRT global fit on this 8-galaxy sample. BRT&apos;s k is a free coupling constant, not derived from theory.
+                  <strong>Note:</strong> MOND outperforms BRT global fit on this 5-galaxy sample. BRT&apos;s k is a free coupling constant, not derived from theory.
                 </p>
               </div>
             </div>
@@ -147,7 +147,7 @@ export default function GalaxiesTab() {
           </div>
 
           {/* Galaxy comparison: Obs vs BRT vs MOND */}
-          <h4 className="text-sm font-medium text-slate-400 mt-6 mb-2">Velocity Comparison (8 SPARC Galaxies)</h4>
+          <h4 className="text-sm font-medium text-slate-400 mt-6 mb-2">Velocity Comparison (SPARC Galaxies)</h4>
           <Table>
             <TableHeader>
               <TableRow className="border-slate-700">
@@ -180,7 +180,7 @@ export default function GalaxiesTab() {
               <ComposedChart data={sparcFits.ugc2885_profile.data} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="r_kpc" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'Radius (kpc)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'Velocity (km/s)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }} domain={[100, 320]} />
+                <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'Velocity (km/s)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }} domain={[100, 380]} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
                 <Scatter dataKey="V_obs" name="Observed" fill="#e2e8f0" shape="circle" />
@@ -332,9 +332,10 @@ export default function GalaxiesTab() {
 
           <div className="mt-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-sm text-slate-300">
-              <strong className="text-amber-400">Honest status:</strong> BRT has been fit to 8 SPARC galaxies (see Fitted Results above).
-              MOND outperforms BRT on this sample (&chi;&sup2;/dof: {sparcFits.mond.chi2_dof.toFixed(1)} vs {sparcFits.global_brt.chi2_dof.toFixed(1)}).
+              <strong className="text-amber-400">Honest status:</strong> BRT has been fit to 5 SPARC galaxies (see Fitted Results above).
+              MOND outperforms BRT on rotation curves (&chi;&sup2;/dof: {sparcFits.mond.chi2_dof.toFixed(1)} vs {sparcFits.global_brt.chi2_dof.toFixed(1)}).
               BRT&apos;s free coupling k must be independently calibrated per galaxy; it is not derived from theory.
+              See the JWST tab for high-z &ldquo;impossible galaxies&rdquo; where BRT&apos;s mass correction provides advantages MOND cannot match.
             </p>
           </div>
         </CardContent>
