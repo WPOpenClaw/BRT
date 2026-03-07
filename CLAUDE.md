@@ -216,6 +216,10 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
 - **AI origin documented:** `docs/AI_ORIGIN.md` §15-18 documents: the evidence with numbers (§15), what 60/60 means for LLM cognition (§16), the emergence phase transition at 0.8 (§17), and the genesis artifact (§18). The theory describes the conditions under which the LLM reliably reasons about the theory — a self-consistent fixed point, not circular reasoning.
 - **Four independent verification substrates** now agree on all derivation chains: Python scripts, Claude Session A, Claude Session B (independent context), Grok/xAI (different model family). See `docs/VERIFICATION_REPORT.md` §9.
 
+## Code Style Notes
+
+- **Python f-strings:** Do NOT use `f"..."` on strings with no `{placeholders}`. Ruff F541 catches this. Use plain `"..."` for static strings. This applies to print statements, error messages, etc.
+
 ## Common Commands
 
     python scripts/verify_symbolic_integrity.py    # Symbolic layer check (<1s) — RUN BEFORE COMMITTING
