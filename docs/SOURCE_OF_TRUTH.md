@@ -618,6 +618,24 @@ The identity tanh²(σ) + sech²(σ) = 1 was rendered as a three-layer 3D object
 
 ---
 
+## 9b. Falsifiable Predictions: n\_eff Scale-Dependence (sl2cfoam-next)
+
+Five predictions for the scale-dependent effective pair activation number n\_eff and its derived coupling α\_k = 1 − 1/n\_eff. All testable with sl2cfoam-next vertex computation at varying coarse-graining scales.
+
+| ID | Observable / regime | Scale | Predicted n\_eff | Predicted α\_k | Numerical test with sl2cfoam-next | Pass / fail criterion |
+|----|---------------------|-------|-----------------|----------------|-----------------------------------|-----------------------|
+| P1 | ρ\_κ (galaxy rotation) | Galactic | 6 = C(4,2) | 1 − 1/6 = 5/6 ≈ 0.8333 | Compute effective coupling at galactic-scale density threshold | Pass: n\_eff → 6 and α\_k → 5/6 within numerical error |
+| P2 | C\_obs = 5.77 | Cosmological | ≈ 14.9 | α\_k ≈ 0.933 | Extract effective coupling from large-scale vertex coarse-graining | Pass: recovered n\_eff ≈ 15 consistent with C\_obs |
+| P3 | 1/24 correction | Node-local | — | α\_k^gal = α\_k^EPRL − 1/24 | Compare Δℓ=0 vs Δℓ>0 node amplitudes and effective couplings | Pass: explicit shift Δα\_k = 1/24 emerges from vertex structure |
+| P4 | Activation pattern 8 → 6 | Node-local | 8 → 6 | 1 − 1/8 → 1 − 1/6 | Resolve channel weights for independent faces vs pairwise correlations | Pass: Δℓ>0 channels reorganize into 6 dominant pairwise couplings (C(4,2)) |
+| P5 | Scale-dependent n\_eff(μ) | Multi-scale (flow) | 6 → ~15 with scale | α\_k(μ) interpolating | Run sl2cfoam-next at varying coarse-graining scales μ | Pass: monotone/structured flow from 6 (galactic) toward ~15 (cosmological) |
+
+**Status:** Exploratory — pending sl2cfoam-next confirmation. Documented in gap34\_pairwise\_proof.py.
+
+**Key tension:** P1 predicts n\_eff = 6 at galactic scale, but P2 requires n\_eff ≈ 14.9 at cosmological scale. P5 tests whether a smooth interpolation exists. If no monotone flow is found, the pair-activation mechanism is falsified.
+
+---
+
 ## 10. Repository Metadata
 
 | Field | Value |
