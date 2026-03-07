@@ -1,0 +1,279 @@
+{
+  "script": "gap35_rapidity_composition.py",
+  "author": "Claude (Opus 4.6)",
+  "domain": "multi-domain",
+  "status": "exploratory",
+  "question": "Does \u0394S = tanh(\u03c3) compose like relativistic velocity?",
+  "domains": {
+    "cosmological_z1": {
+      "dS": 0.02,
+      "sigma": 0.02000267,
+      "source": "gap6 MCMC median at z=1",
+      "scale": "Hubble"
+    },
+    "cosmological_z2": {
+      "dS": 0.04,
+      "sigma": 0.04002135,
+      "source": "gap6 MCMC median at z=2",
+      "scale": "Hubble"
+    },
+    "cosmological_sat": {
+      "dS": 0.06,
+      "sigma": 0.06007216,
+      "source": "\u03b1/\u03b2 saturation limit",
+      "scale": "Hubble"
+    },
+    "jwst_z12": {
+      "dS": 0.05,
+      "sigma": 0.05004173,
+      "source": "gap6 \u0394S(z=12) MCMC",
+      "scale": "reionization"
+    },
+    "galaxy_outer": {
+      "dS": 0.15,
+      "sigma": 0.15114044,
+      "source": "SOT galDeltaS default",
+      "scale": "galactic outer"
+    },
+    "galaxy_sparc": {
+      "dS": 0.1,
+      "sigma": 0.10033535,
+      "source": "gap9 typical SPARC fit",
+      "scale": "galactic disk"
+    },
+    "neutron_star_core": {
+      "dS": 0.001,
+      "sigma": 0.001,
+      "source": "SOT deltaSCore",
+      "scale": "compact core"
+    },
+    "neutron_star_surf": {
+      "dS": 0.03,
+      "sigma": 0.030009,
+      "source": "gap8 TOV surface",
+      "scale": "compact surface"
+    },
+    "cluster_gas": {
+      "dS": 0.65,
+      "sigma": 0.77529871,
+      "source": "SOT gasDisruption",
+      "scale": "cluster"
+    },
+    "qcd_Tc": {
+      "dS": 0.5,
+      "sigma": 0.54930614,
+      "source": "gap10 at T=Tc",
+      "scale": "QGP transition"
+    },
+    "qcd_2Tc": {
+      "dS": 0.85,
+      "sigma": 1.25615281,
+      "source": "gap10 at T=2Tc",
+      "scale": "QGP deconfined"
+    },
+    "baryogenesis_peak": {
+      "dS": 0.92,
+      "sigma": 1.58902692,
+      "source": "SOT baryogenesis",
+      "scale": "electroweak"
+    }
+  },
+  "composition_tests": [
+    {
+      "system": "Neutron star in galaxy",
+      "dS_composed": 0.12961117,
+      "dS_naive": 0.13,
+      "dS_max": 0.1,
+      "sigma_total": 0.13034435,
+      "dS_from_sigma": 0.12961117,
+      "composition_error": 2.78e-17,
+      "bound_preserved": true,
+      "naive_violates": false
+    },
+    {
+      "system": "Galaxy in cosmological background",
+      "dS_composed": 0.16949153,
+      "dS_naive": 0.17,
+      "dS_max": 0.15,
+      "sigma_total": 0.1711431,
+      "dS_from_sigma": 0.16949153,
+      "composition_error": 2.78e-17,
+      "bound_preserved": true,
+      "naive_violates": false
+    },
+    {
+      "system": "Neutron star in cosmological background",
+      "dS_composed": 0.04997002,
+      "dS_naive": 0.05,
+      "dS_max": 0.03,
+      "sigma_total": 0.05001167,
+      "dS_from_sigma": 0.04997002,
+      "composition_error": 6.94e-18,
+      "bound_preserved": true,
+      "naive_violates": false
+    },
+    {
+      "system": "Full nesting: NS \u2192 galaxy \u2192 cosmos",
+      "dS_composed": 0.14922434,
+      "dS_naive": 0.15,
+      "dS_max": 0.1,
+      "sigma_total": 0.15034702,
+      "dS_from_sigma": 0.14922434,
+      "composition_error": 2.78e-17,
+      "bound_preserved": true,
+      "naive_violates": false
+    },
+    {
+      "system": "QGP in early universe",
+      "dS_composed": 0.52941176,
+      "dS_naive": 0.54,
+      "dS_max": 0.5,
+      "sigma_total": 0.5893275,
+      "dS_from_sigma": 0.52941176,
+      "composition_error": 0.0,
+      "bound_preserved": true,
+      "naive_violates": false
+    },
+    {
+      "system": "Cluster in cosmological background",
+      "dS_composed": 0.66140178,
+      "dS_naive": 0.67,
+      "dS_max": 0.65,
+      "sigma_total": 0.79530137,
+      "dS_from_sigma": 0.66140178,
+      "composition_error": 1.11e-16,
+      "bound_preserved": true,
+      "naive_violates": false
+    },
+    {
+      "system": "Baryogenesis + QGP",
+      "dS_composed": 0.99326599,
+      "dS_naive": 1.77,
+      "dS_max": 0.92,
+      "sigma_total": 2.84517973,
+      "dS_from_sigma": 0.99326599,
+      "composition_error": 0.0,
+      "bound_preserved": true,
+      "naive_violates": true
+    }
+  ],
+  "hierarchy": [
+    {
+      "domain": "baryogenesis_peak",
+      "label": "Planck/EW scale",
+      "sigma_local": 1.58902692,
+      "sigma_cumulative": 1.58902692,
+      "dS_cumulative": 0.92
+    },
+    {
+      "domain": "qcd_2Tc",
+      "label": "QGP scale",
+      "sigma_local": 1.25615281,
+      "sigma_cumulative": 2.84517973,
+      "dS_cumulative": 0.99326599
+    },
+    {
+      "domain": "neutron_star_surf",
+      "label": "Compact objects",
+      "sigma_local": 0.030009,
+      "sigma_cumulative": 2.87518873,
+      "dS_cumulative": 0.99365702
+    },
+    {
+      "domain": "galaxy_sparc",
+      "label": "Galactic dynamics",
+      "sigma_local": 0.10033535,
+      "sigma_cumulative": 2.97552408,
+      "dS_cumulative": 0.9948073
+    },
+    {
+      "domain": "cosmological_z1",
+      "label": "Hubble flow",
+      "sigma_local": 0.02000267,
+      "sigma_cumulative": 2.99552675,
+      "dS_cumulative": 0.99501042
+    }
+  ],
+  "sigma_total": 2.99552675,
+  "dS_total": 0.99501042,
+  "n_eff_composition": {
+    "alpha_k_galactic": 0.8333333333333334,
+    "alpha_k_cosmo": 0.933,
+    "sigma_galactic": 1.19894764,
+    "sigma_cosmo": 1.68106793,
+    "sigma_extra": 0.48212029,
+    "alpha_k_extra": 0.44794007
+  },
+  "algebraic_tests": {
+    "associativity_error": 2.22e-16,
+    "identity_error": 0.0,
+    "inverse_error": 0.0,
+    "commutativity_error": 0.0,
+    "all_pass": true
+  },
+  "pairwise_stats": {
+    "n_pairs": 66,
+    "composed_min": 0.021,
+    "composed_max": 0.993266,
+    "composed_mean": 0.499738,
+    "naive_violations": 9
+  },
+  "rapidity_glyph": {
+    "n_ratios": 66,
+    "histogram": [
+      1,
+      2,
+      1,
+      1,
+      5,
+      4,
+      3,
+      1,
+      4,
+      2,
+      3,
+      3,
+      0,
+      4,
+      4,
+      6,
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      0,
+      4,
+      3
+    ],
+    "bin_edges": [
+      0.0,
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1,
+      0.12,
+      0.14,
+      0.16,
+      0.18,
+      0.2,
+      0.22,
+      0.24,
+      0.26,
+      0.28,
+      0.3,
+      0.32,
+      0.34,
+      0.36,
+      0.38,
+      0.4,
+      0.42,
+      0.44,
+      0.46,
+      0.48,
+      0.5
+    ]
+  }
+}

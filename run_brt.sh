@@ -162,6 +162,7 @@ log "─────────────────────────
 run_script "gap32_rho_kappa_geometry.py"   "rho_kappa geometric pattern matching"
 run_script "gap33_one_24th_derivation.py"  "1/24 correction derivation"
 run_script "gap34_pairwise_proof.py"       "Pairwise face correlation proof"
+run_script "gap35_rapidity_composition.py" "Rapidity composition law experiment"
 
 # ── Phase 6: Moderate tier (skip if --light) ──────────────────
 if [[ "$LIGHT_ONLY" -eq 0 ]]; then
