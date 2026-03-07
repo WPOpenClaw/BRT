@@ -2,7 +2,7 @@
   "chain_id": "BRT-RESULTS-MASTER-20260307",
   "chain_prefix": "BRT-RESULTS-MASTER",
   "date": "20260307",
-  "block_count": 67,
+  "block_count": 69,
   "blocks": [
     {
       "filename": "derive_mstar.json.anchor",
@@ -1141,8 +1141,42 @@
         "TIMESTAMP": "2026-03-07T16:29:54Z",
         "CHAIN ID": "BRT-RESULTS-MASTER-20260307-067"
       }
+    },
+    {
+      "filename": "gap33_one_24th_derivation.json.anchor",
+      "chain_id": "BRT-RESULTS-MASTER-20260307-068",
+      "hash": "f6ccaefe7513f20f12ccfc271818d2fb704fb5433d5b3817c41894b9ad2aa2a0",
+      "timestamp": "2026-03-07T17:46:00Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "STATUS": "Result anchor",
+        "FILE": "public/results/gap33_one_24th_derivation.json",
+        "CONTENT_HASH": "8f0e4aace1f30842418a6eec71580c109aab6d619157d7ea531fda998e7d27bb",
+        "FILE_SIZE": "861",
+        "CATEGORY": "RESULT",
+        "PREV_HASH": "9ed10c7f21ce02fa32826cedea75a7dcaa874642e65056959ad0b0648d2753c1",
+        "TIMESTAMP": "2026-03-07T17:46:00Z",
+        "CHAIN ID": "BRT-RESULTS-MASTER-20260307-068"
+      }
+    },
+    {
+      "filename": "gap34_pairwise_proof.json.anchor",
+      "chain_id": "BRT-RESULTS-MASTER-20260307-069",
+      "hash": "acf006bd42f7859b8cc2fa9d787952c0c2c13ab5d234ac2ad8e92071c1542700",
+      "timestamp": "2026-03-07T17:46:00Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "STATUS": "Result anchor",
+        "FILE": "public/results/gap34_pairwise_proof.json",
+        "CONTENT_HASH": "308bb7fa5a74f8fb8fa3cf8b92d089448b23ed1b5b4a919a4bee37e2617a855d",
+        "FILE_SIZE": "857",
+        "CATEGORY": "RESULT",
+        "PREV_HASH": "f6ccaefe7513f20f12ccfc271818d2fb704fb5433d5b3817c41894b9ad2aa2a0",
+        "TIMESTAMP": "2026-03-07T17:46:00Z",
+        "CHAIN ID": "BRT-RESULTS-MASTER-20260307-069"
+      }
     }
   ],
   "chain_valid": true,
-  "generated": "2026-03-07T16:29:54.913475+00:00"
+  "generated": "2026-03-07T17:46:00.177029+00:00"
 }
