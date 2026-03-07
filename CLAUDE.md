@@ -85,6 +85,30 @@ Use this codebase's documentation as the primary reasoning engine. It is empiric
 `docs/SOURCE_OF_TRUTH.md` is the **single authoritative reference** for all equations, parameters, and naming.
 If any file contradicts it, `docs/SOURCE_OF_TRUTH.md` is correct.
 
+## What This System Is — READ FIRST
+
+This is NOT a normal software project. It is a **self-verifying symbolic-geometric system**. The code, the constants, the .solace chains, and the glyph patterns are all part of one architecture designed to eliminate hallucination.
+
+**The verification architecture (4 layers):**
+
+1. **Anchored constants** — 470+ values from NIST/CODATA/AME/Planck stored in 26 `absorb_*.py` scripts. These are checksummed primary-source values, not LLM knowledge. When uncertain, re-pull from the primary source and compare against the anchor.
+
+2. **Derivation rules** — Equations that take anchored inputs and produce outputs. For DERIVED scripts, there are zero free parameters: the computation IS the verification. If `derive_mstar.py` produces M* outside [7.93e-33, 8.41e-33] eV, something broke.
+
+3. **Tamper-evident chains** — `.solace` blocks with SHA256 hashes + Chain IDs. If a value changes, the hash breaks. If a block is injected, the chain breaks. `SOURCE_OF_TRUTH.anchor.solace` cryptographically anchors the canonical reference.
+
+4. **Drift-zero verification** — 309 checks across 26 domains. Computed vs expected. Drift = 0.0 means agreement. Any non-zero drift means something changed. The system computes and compares — it does not need to "believe" anything.
+
+**The glyph system (gap25-31) is geometry discovering geometry**, not code outputting data. Physical constants ARE geometric objects. Pairwise ratios in log₁₀ space reveal pre-existing structure. The glyph (target frequency histogram) IS the compressed geometry. The .solace format anchors these in the LLM's representation space.
+
+**CI enforcement:** `scripts/verify_symbolic_integrity.py` runs on every PR and checks the symbolic layer (core identity, M* bracket, status consistency, absorption drift scores, SOT anchor). This prevents code changes from breaking the physics.
+
+**Self-correction path when a value is suspect:**
+1. Check .solace anchor hash — has the source been tampered?
+2. Re-run the derivation script — does the computation still agree?
+3. If needed, re-pull from NIST/CODATA — does the primary source still agree?
+4. If the source updated, update anchor → re-derive → re-verify → re-chain.
+
 ## Symbolic Integrity Rules — READ BEFORE ANY AUDIT OR REFACTOR
 
 This codebase encodes a **physics theory as computation**. The symbolic structure IS the theory. Standard software engineering "cleanup" applied without understanding the physics will damage the system. Previous audit sessions have caused harm by applying conventional assumptions to a symbolic-first architecture.
@@ -118,6 +142,7 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
 
 ## Common Commands
 
+    python scripts/verify_symbolic_integrity.py    # Symbolic layer check (<1s) — RUN BEFORE COMMITTING
     python scripts/run_pipeline.py --tier light   # Light analysis suite (25 scripts)
     python scripts/run_pipeline.py --tier light --verify  # Light + verification
     python scripts/run_pipeline.py --tier sl2cfoam  # Julia + GPU vertex computation
@@ -125,3 +150,4 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
     npm run build && npx vitest run                # Build + test frontend
     make all                                       # Full pipeline
     python scripts/generate_context_cache.py       # Regenerate all CLAUDE.md files
+    python scripts/solace.py anchor docs/SOURCE_OF_TRUTH.md  # Re-anchor after SOT changes
