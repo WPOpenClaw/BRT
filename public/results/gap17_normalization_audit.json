@@ -1,0 +1,18 @@
+{
+  "script": "gap17_normalization_audit.py",
+  "domain": "quantum_gravity",
+  "status": "HYPOTHESIS",
+  "finding": "sl2cfoam normalization audit. Awaiting real sl2cfoam-next data for c determination.",
+  "gamma": 0.2375329572,
+  "c": 1.0,
+  "c_status": "placeholder",
+  "G0_laplacian": 1.693495238095238e-05,
+  "G0_eprl": 5.2654280107879365e-06,
+  "m_star_over_alpha": 1.48,
+  "j0": 1.0,
+  "C_predicted": 5.58792909645509,
+  "C_observed": 5.77,
+  "C_gap_percent": 3.1554749314542376,
+  "data_source": "PLACEHOLDER \u2014 not sl2cfoam-next",
+  "is_placeholder": true
+}

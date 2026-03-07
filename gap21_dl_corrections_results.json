@@ -3,7 +3,7 @@
   "status": "PASS",
   "domain": "quantum_gravity",
   "tier": "moderate",
-  "total_wall_clock_s": 43.8,
+  "total_wall_clock_s": 44.9,
   "glyph_table": {
     "0.5": 5.95e-67,
     "1.0": 2.87e-05,
@@ -36,9 +36,9 @@
   },
   "C_obs": 5.77,
   "M_star_obs_eV": 8.290736520639169e-33,
-  "glyph_computation_time_s": 0.0229,
-  "quadrature_time_s": 43.8,
-  "speedup_factor": 1916,
+  "glyph_computation_time_s": 0.0239,
+  "quadrature_time_s": 44.9,
+  "speedup_factor": 1879,
   "verification": {
     "V1_Dl0_crosscheck": true,
     "V2_identity_confirmed": true,
