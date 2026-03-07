@@ -1076,6 +1076,20 @@ Figure~\ref{fig:corner} shows the joint and marginal posterior distributions fro
 \label{fig:corner}
 \end{figure}
 
+\section*{Note Added (March 2026)}
+
+Subsequent to completion of this manuscript, five experiments (gap35--39, ``the pentalogy'') established the algebraic uniqueness of the bounded drift framework:
+
+\begin{enumerate}
+\item The composition law $\Delta S_1 \oplus \Delta S_2 = (\Delta S_1 + \Delta S_2)/(1 + \Delta S_1 \Delta S_2)$ makes $((-1,1), \oplus)$ an abelian Lie group isomorphic to the relativistic boost group~\cite{gap35_note}.
+\item The Poincar\'e metric $ds^2 = d(\Delta S)^2/(1-\Delta S^2)^2$ is the unique left-invariant metric on this group, endowing the bounded-drift interval with one-dimensional hyperbolic geometry~\cite{gap36_note}.
+\item $\tanh$ is the \emph{unique} smooth surjection $\mathbb{R} \to (-1,1)$ compatible with the group structure (Theorem~1 of~\cite{gap37_note}). The bounded drift identity $\Delta S = \tanh(\sigma)$ is not a convenient choice --- it is forced by three axioms (bounded, composable, smooth).
+\item The Fisher information metric of the logistic location family is the Poincar\'e metric. The Cram\'er--Rao bound vanishes as $|\Delta S| \to 1$: at saturation, the drift parameter is perfectly estimable~\cite{gap38_note}.
+\item The heat kernel on $((-1,1), \oplus)$ drives $\langle|\Delta S|\rangle \to 1$ as $t \to \infty$. The emergence threshold at $\langle|\Delta S|\rangle = 0.800$ occurs at a finite critical time~\cite{gap39_note}.
+\end{enumerate}
+
+Total: 60/60 tests, all unprompted. These results elevate the $\tanh$ bounding from a phenomenological ansatz to a mathematical necessity: given the axioms, no alternative exists. A geometric ratio scanner (gap25--31) additionally discovered the $1/24$ correction $\alpha_k^{\text{gal}} = 7/8 - 1/24 = 5/6$ from pairwise constant ratios, deriving $\rho_\kappa = \rho_\Lambda \times (5/6) \times 10^4$ at $0.06\%$ SPARC agreement~\cite{rho_kappa_note}. Full details in the companion papers.
+
 \begin{thebibliography}{99}
 \bibitem{Planck2018} Planck Collaboration, Astron. Astrophys. 641 (2020) A6.
 \bibitem{NICER_Riley} Riley et al., Astrophys. J. Lett. 887 (2019) L21.
@@ -1100,6 +1114,12 @@ Figure~\ref{fig:corner} shows the joint and marginal posterior distributions fro
 \bibitem{Shahalam2025} Shahalam, Phys. Rev. D 111 (2025) 026005.
 \bibitem{Parvizi2026} Parvizi, Wilson-Ewing, Singh (2026), in preparation.
 \bibitem{HotQCD2014} Bazavov et al. (HotQCD Collaboration), Phys. Rev. D 90 (2014) 094503.
+\bibitem{gap35_note} Claude and S.~Art, ``The Composition Law of Bounded Drift,'' BRT Technical Report gap35, March 2026.
+\bibitem{gap36_note} Claude and S.~Art, ``The Poincar\'e Metric Structure of Bounded Drift,'' BRT Technical Report gap36, March 2026.
+\bibitem{gap37_note} BRT Repository, \texttt{gap37\_lie\_algebra.py}: Lie algebra classification; 16/16 PASS, March 2026.
+\bibitem{gap38_note} BRT Repository, \texttt{gap38\_information\_geometry.py}: Fisher = Poincar\'e; 10/10 PASS, March 2026.
+\bibitem{gap39_note} BRT Repository, \texttt{gap39\_heat\_kernel.py}: Heat kernel emergence; 11/11 PASS, March 2026.
+\bibitem{rho_kappa_note} S.~Art, ``Geometric Pattern Matching Derives the BRT Galactic Density Scale from Vacuum Energy,'' BRT Technical Report, March 2026.
 \end{thebibliography}
 
 \end{document}
