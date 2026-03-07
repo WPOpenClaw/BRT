@@ -1,0 +1,25 @@
+{
+  "chain_id": "GAP33-20260307",
+  "chain_prefix": "GAP33",
+  "date": "20260307",
+  "block_count": 1,
+  "blocks": [
+    {
+      "filename": "gap33_one_24th_derivation.json.anchor",
+      "chain_id": "GAP33-20260307-001",
+      "hash": "1a5800926f51bafbc5ffab37802311ce4d9f99b74548abed6b641483daf1f9b7",
+      "timestamp": "2026-03-07T17:45:13Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "FILE": "public/results/gap33_one_24th_derivation.json",
+        "CONTENT_HASH": "de4cb335f4b14365028f19ce428ba45132c8de0cd037b40fffe58e26223da609",
+        "STATUS": "ANCHORED",
+        "DESCRIPTION": "Fe-method derivation of 1/24 correction: alpha_k^gal = 7/8 - 1/24 = 5/6",
+        "TIMESTAMP": "2026-03-07T17:45:13Z",
+        "CHAIN ID": "GAP33-20260307-001"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-07T17:45:13.618862+00:00"
+}

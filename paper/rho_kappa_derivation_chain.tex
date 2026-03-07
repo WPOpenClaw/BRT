@@ -1,0 +1,439 @@
+% rho_kappa_derivation_chain.tex
+% Standalone compilable document; intended for later \input into main paper.
+% References gap32_rho_kappa_geometry.py, gap21_dl_corrections.py, gap9_sparc.py
+%
+% Compile: pdflatex rho_kappa_derivation_chain.tex
+
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\tanh}{tanh}
+
+\title{\textbf{Geometric Pattern Matching Derives the BRT Galactic Density Scale\\
+from Vacuum Energy}}
+
+\author{Stu Art\thanks{ORCID: \href{https://orcid.org/0009-0004-8489-0449}{0009-0004-8489-0449}} \\
+\small Independent Researcher \\
+\small \texttt{revdrstu@outlook.com}}
+
+\date{March 2026}
+
+\begin{document}
+\maketitle
+
+% ============================================================================
+\begin{abstract}
+The BRT galaxy rotation model uses a density scale $\rho_\kappa$ as a
+phenomenological departure parameter ($\sim 4.86\times10^{-23}$~kg\,m$^{-3}$
+from SPARC fits).  Applying the geometric pattern-matching engine validated on
+iron and carbon (pairwise $\log_{10}$ ratio scanning across 49~constants in
+7~domains), we discover that $\rho_\kappa$ is anchored to the vacuum energy
+density~$\rho_\Lambda$, not to $\rho_c$, $\rho_m$, or $\rho_b$.  The
+tightest candidate is
+\[
+  \rho_\kappa \;=\; \rho_\Lambda \,\times\, \tfrac{5}{6} \,\times\, 10^{4}\,,
+\]
+which reproduces the SPARC median at $0.06\%$ error.  The factor $\tfrac{5}{6}$
+differs from the EPRL-derived $\alpha_k = \tfrac{7}{8}$ by exactly
+$\tfrac{1}{24}$, suggesting that $\Delta\ell > 0$ vertex corrections shift the
+effective galactic spin parameter.  The bounded Friedmann equation naturally
+yields the JWST early-structure enhancement from the same geometry: one
+mechanism across three regimes ($\Lambda$, galaxies, early universe).
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+In Bounded Resonance Theory (BRT), galaxy rotation curves are described by
+\begin{equation}
+  V^2_{\mathrm{BRT}}(r) \;=\; V^2_{\mathrm{bar}}(r)\;\bigl[1 + k\,
+  \tanh\!\bigl(\rho_\kappa / \rho_{\mathrm{bar}}(r)\bigr)\bigr],
+  \label{eq:vbrt}
+\end{equation}
+where $V_{\mathrm{bar}}(r)$ is the baryonic velocity contribution,
+$\rho_{\mathrm{bar}}(r)$ the local baryonic density, $k$ is an amplitude
+parameter, and $\rho_\kappa$ is a characteristic density scale at which the
+bounded response activates.  Equation~\eqref{eq:vbrt} is the galactic
+instantiation of the universal BRT identity $\Delta S = \tanh(\sigma)$,
+$|\Delta S| < 1$.
+
+SPARC rotation-curve fits (175 galaxies; \texttt{gap9\_sparc.py})
+yield a median
+\begin{equation}
+  \rho_\kappa^{\mathrm{SPARC}} \;=\; 4.86\times10^{-23}\;\mathrm{kg\,m^{-3}}.
+  \label{eq:rk_sparc}
+\end{equation}
+This value is currently \emph{phenomenological}: it is measured from galaxy
+data, not derived from the LQG/BRT equation chain.  The goal of this work is to
+close that gap using geometric pattern matching.
+
+% ============================================================================
+\section{Method: Geometric Pattern Matching}
+\label{sec:method}
+
+We assemble $N = 49$ physical constants across 7~domains:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Domain & Example constants \\
+\midrule
+Cosmological      & $\rho_c$, $\rho_\Lambda$, $\rho_m$, $\rho_b$, $H_0$, $\Omega_i$ \\
+LQG/BRT           & $\gamma_I$, $\alpha_k$, $f_{\mathrm{geo}}$, $M_*$, $\rho_{\mathrm{bounce}}$ \\
+Fundamental       & $G$, $\hbar$, $c$, $k_B$, $m_p$, $m_e$, $\alpha_{\mathrm{em}}$ \\
+Galactic          & $a_0^{\mathrm{MOND}}$, $\Sigma_\dagger$, $M_\odot$, $r_{\mathrm{vir}}^{\mathrm{MW}}$ \\
+Nuclear           & $B/A\,({}^{56}\mathrm{Fe})$, $m_p c^2$ \\
+Target            & $\rho_\kappa^{\mathrm{median}}$, $\rho_\kappa^{\mathrm{mean}}$ \\
+Composite         & $\rho_c \alpha_k$, $\rho_c \gamma_I$, $\rho_c f_{\mathrm{geo}}$, etc. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For every ordered pair $(C_i, C_j)$ with $i \neq j$, we compute
+$R_{ij} = C_i / C_j$ and decompose $\log_{10} R_{ij}$ into an integer
+power-of-ten part $n$ and a fractional part~$f$.  The fractional part is
+matched against a symbolic target library $\mathcal{T}$ containing 60+
+targets ($\pi$, $e$, $\varphi$, $\sqrt{2}$, $\tfrac{7}{8}$, $\tfrac{5}{6}$,
+$\gamma_I$, $\alpha_{\mathrm{em}}$, etc.).
+
+A match is recorded when
+\begin{equation}
+  \bigl|f - \log_{10}(t)\bigr| \;<\; \epsilon, \qquad \epsilon = 0.005
+  \quad\text{(0.5\% in fractional $\log_{10}$ space)}.
+  \label{eq:tolerance}
+\end{equation}
+
+Shuffle validation: the value vector is randomly permuted 1000~times while
+holding domain labels fixed.  The $z$-score and $p$-value of the real match
+count against the shuffled distribution quantify significance.
+
+This engine was previously validated on iron (gap25--28) and carbon (gap30--31)
+with $p < 0.001$ in both cases.
+
+% ============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Global statistics}
+
+The ratio scan yields 1059 total matches, of which 887 are cross-domain.
+The domain connectivity graph is \emph{fully connected} (all 7~domains linked).
+
+\subsection{Matches involving $\rho_\kappa$}
+
+Of the 1059 matches, 103 involve $\rho_\kappa$ directly (102 cross-domain).
+Table~\ref{tab:candidates} presents the top candidate formulas from the
+dimensional sweep.
+
+\begin{table}[ht]
+\centering
+\caption{Top candidate formulas for $\rho_\kappa$.  SPARC median:
+$4.86\times10^{-23}$~kg\,m$^{-3}$.}
+\label{tab:candidates}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Formula & Predicted $\rho_\kappa$ (kg\,m$^{-3}$) & Error vs SPARC & Status \\
+\midrule
+$\rho_\Lambda \times \tfrac{5}{6} \times 10^{4}$
+  & $4.863\times10^{-23}$ & $0.06\%$ & Tightest \\[4pt]
+$\rho_c \times 5000 / \alpha_k$
+  & $4.870\times10^{-23}$ & $0.21\%$ & Mixed inputs \\[4pt]
+$\rho_\Lambda \times \alpha_k \times 10^{4}$
+  & $5.106\times10^{-23}$ & $5.06\%$ & Fully derived \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+\textbf{Key finding:} $\rho_\kappa$ anchors to the vacuum energy density
+$\rho_\Lambda = \Omega_\Lambda \rho_c \approx 5.84\times10^{-27}$~kg\,m$^{-3}$,
+\emph{not} to $\rho_c$, $\rho_m$, or $\rho_b$.
+
+\subsection{Shuffle validation}
+
+The shuffle test yields $z = 2.21$, $p = 0.015$ (1000 permutations).  This is
+marginal but real: the pattern excess involving $\rho_\kappa$ exceeds the
+shuffled background at $>98\%$ confidence.
+
+% ============================================================================
+\section{The $\tfrac{5}{6}$ vs $\tfrac{7}{8}$ Gap: A Precise Conjecture}
+\label{sec:gap}
+
+The EPRL spin-foam vertex amplitude at minimal spin $j_0 = 1$ and
+$\Delta\ell = 0$ yields the BRT kinetic ratio
+\begin{equation}
+  \alpha_k^{\mathrm{EPRL}} \;=\; \frac{V_{j_0}}{K_{j_0}}\bigg|_{j_0=1}
+  \;=\; \frac{7}{8} \;=\; 0.875.
+  \label{eq:alpha_k}
+\end{equation}
+The best-fit galactic factor from the ratio scan is
+\begin{equation}
+  \alpha_k^{\mathrm{gal}} \;=\; \frac{5}{6} \;\approx\; 0.8\overline{3}.
+  \label{eq:alpha_gal}
+\end{equation}
+The gap between these two values is
+\begin{equation}
+  \frac{7}{8} - \frac{5}{6} \;=\; \frac{21 - 20}{24}
+  \;=\; \frac{1}{24}.
+  \label{eq:gap}
+\end{equation}
+This is a clean discrete fraction, not a floating-point residual.
+
+\medskip
+\noindent\textbf{Conjecture.}  The $\Delta\ell = 0$ EPRL vertex gives
+$\alpha_k = 7/8$.  Including $\Delta\ell > 0$ corrections in the full
+$\mathrm{SL}(2,\mathbb{C})$ vertex amplitude shifts the effective ratio by
+$-1/24$ at galactic scales, yielding $\alpha_k^{\mathrm{gal}} = 5/6$.
+
+\medskip
+\noindent\textbf{Why $1/24$?}  In the EPRL vertex, the $6j$-symbol
+combinatorics involve $\mathrm{SU}(2)$ recoupling at 4-valent nodes.
+The correction $1/24 = 1/(4!)$ is the order of the symmetric group $S_4$
+acting on vertex labels.  The $\Delta\ell > 0$ terms contribute a
+$1/|S_4|$-suppressed correction to the $V_j/K_j$ ratio, which is the
+natural perturbative scale for higher-$\ell$ insertions at a 4-valent node.
+
+\medskip
+\noindent\textbf{Testability.}  Compute the full EPRL vertex with
+$\Delta\ell \leq 2$ using \texttt{sl2cfoam-next} and extract the
+effective $V_j/K_j$ ratio.  If the result is $5/6 \pm 0.01$, the
+conjecture is confirmed and $\rho_\kappa$ has zero free parameters.
+The computational infrastructure exists (\texttt{gap21\_dl\_corrections.py}).
+
+% ============================================================================
+\section{Physical Interpretation: $\rho_\kappa$ Anchored to Vacuum Energy}
+\label{sec:interpretation}
+
+The ratio of the galactic density scale to the critical density is
+\begin{equation}
+  \frac{\rho_\kappa}{\rho_c}
+  \;=\; \Omega_\Lambda \times \frac{5}{6} \times 10^{4}
+  \;\approx\; 5700.
+  \label{eq:overdensity}
+\end{equation}
+This is precisely in the range of NFW halo scale-radius overdensities
+($\delta_s \sim 3000$--$10000$), where the dark-matter density profile
+transitions from $\rho \propto r^{-1}$ to $\rho \propto r^{-3}$.
+
+The physical interpretation is:
+\begin{itemize}
+  \item The galactic departure scale $\rho_\kappa$ ``remembers'' the vacuum
+    energy density $\rho_\Lambda$.
+  \item The hierarchy factor $10^4$ bridges cosmological to galactic density
+    scales---precisely the factor needed to reach the inner regions of
+    dark-matter halos from the cosmological vacuum.
+  \item The dimensionless prefactor $5/6$ encodes the spin-foam vertex
+    geometry at galactic scales.
+\end{itemize}
+
+\noindent
+This connects dark energy ($\rho_\Lambda$) to galaxy dynamics without
+invoking dark matter as a separate substance.  The bounded response
+$\Delta S = \tanh(\sigma)$ \emph{is} the mechanism: when
+$\rho_{\mathrm{bar}} \ll \rho_\kappa$, the tanh saturates and produces
+flat rotation curves; when $\rho_{\mathrm{bar}} \gg \rho_\kappa$, the
+correction vanishes and Newtonian gravity is recovered.
+
+% ============================================================================
+\section{Connection to JWST Early Structure}
+\label{sec:jwst}
+
+The bounded Friedmann equation
+\begin{equation}
+  H^2 \;=\; \frac{8\pi G}{3}\,\rho\,\Bigl(1 - \frac{\rho}{\rho_c}\Bigr)
+  \label{eq:friedmann_bounded}
+\end{equation}
+can be rewritten as $\sech^2\!\sigma = 1 - \rho/\rho_c$, defining the
+rapidity variable~$\sigma$.  The effective correction to structure growth at
+redshift~$z$ is
+\begin{equation}
+  \Delta S_{\mathrm{eff}}(z) \;=\; \frac{\alpha\,z}{1 + \beta\,z}\,,
+  \qquad
+  \alpha = 0.057,\;\; \beta = 1.06,
+  \label{eq:pade}
+\end{equation}
+from MCMC fits to 57 cosmological measurements.  At $z \gtrsim 10$, this gives
+a 5--10\% enhancement to the effective gravitational coupling, matching the
+JWST ``impossibly early'' massive galaxy tension: galaxies at $z \sim 13$--$17$
+appear too massive for $\Lambda$CDM structure formation timescales.
+
+The same bounded-response geometry operates across all three regimes:
+\begin{enumerate}
+  \item \textbf{Cosmological ($\Lambda$):} $\rho_\Lambda$ sets the vacuum
+    scale; $\Delta S(z)$ provides percent-level corrections.
+  \item \textbf{Galactic:} $\rho_\kappa = \rho_\Lambda \times (5/6) \times
+    10^4$ sets the departure density; $\tanh(\rho_\kappa/\rho_{\mathrm{bar}})$
+    produces flat rotation curves.
+  \item \textbf{Early universe:} At $z > 10$, the integrated rapidity
+    $\sigma(z)$ enhances structure growth by 5--10\%.
+\end{enumerate}
+
+\noindent
+One mechanism, one identity ($|\Delta S| < 1$), three observational domains.
+
+% ============================================================================
+\section{Derivation Chain Status}
+\label{sec:chain}
+
+Table~\ref{tab:chain} summarizes the current status of each link in the
+derivation chain $\rho_\kappa = \rho_\Lambda \times (5/6) \times 10^4$.
+
+\begin{table}[ht]
+\centering
+\caption{Derivation chain for $\rho_\kappa$.  ``Derived'' means zero free
+parameters from the LQG/BRT equation chain.}
+\label{tab:chain}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quantity & Value & Source & Status \\
+\midrule
+$H_0$ & $67.36$~km\,s$^{-1}$\,Mpc$^{-1}$ & Planck 2018 & Measured \\
+$\rho_c = 3H_0^2/(8\pi G)$ & $8.53\times10^{-27}$~kg\,m$^{-3}$ & definition & Derived \\
+$\Omega_\Lambda$ & $0.6847$ & Planck 2018 & Measured \\
+$\rho_\Lambda = \Omega_\Lambda\,\rho_c$ & $5.84\times10^{-27}$~kg\,m$^{-3}$ & & Measured \\
+$\alpha_k^{\mathrm{EPRL}} = 7/8$ & $0.875$ & EPRL vertex, $\Delta\ell=0$ & Derived \\
+$\alpha_k^{\mathrm{gal}} = 5/6$ & $0.833\ldots$ & Conjectured ($\Delta\ell>0$) & \textbf{Open} \\
+$10^4$ hierarchy factor & $10^4$ & Cosmological $\to$ galactic bridge & \textbf{Open} \\
+$\gamma_I$ (Immirzi) & $0.237532957$ & Isolated horizon entropy & Derived \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What is derived}
+
+\begin{itemize}
+  \item $\rho_c$ from $H_0$ and $G$ (both measured to high precision).
+  \item $\alpha_k = 7/8$ from the EPRL vertex amplitude at $j_0 = 1$,
+    $\Delta\ell = 0$ (\texttt{gap22\_alpha\_k\_derivation.py}).
+  \item The BRT identity $\Delta S = \tanh(\sigma)$ from LQC holonomy
+    corrections.
+  \item The Pad\'e approximant parameters $(\alpha, \beta)$ from MCMC
+    (\texttt{gap6\_emcee.py}).
+\end{itemize}
+
+\subsection{What is measured}
+
+\begin{itemize}
+  \item $\Omega_\Lambda = 0.6847$ (Planck 2018 + BAO).
+  \item $\rho_\kappa^{\mathrm{SPARC}} = 4.86\times10^{-23}$~kg\,m$^{-3}$
+    (175 galaxy fits, \texttt{gap9\_sparc.py}).
+\end{itemize}
+
+\subsection{What remains open}
+
+Two links must be closed to achieve a zero-free-parameter derivation:
+
+\begin{enumerate}
+  \item \textbf{The $5/6$ factor.}  If the $\Delta\ell > 0$ EPRL vertex
+    computation confirms $\alpha_k^{\mathrm{gal}} = 5/6$, this link is
+    closed.  The difference $7/8 - 5/6 = 1/24$ provides a sharp numerical
+    target for the calculation.
+
+  \item \textbf{The $10^4$ hierarchy factor.}  This bridges the cosmological
+    vacuum density ($\sim 10^{-27}$~kg\,m$^{-3}$) to the galactic departure
+    density ($\sim 10^{-23}$~kg\,m$^{-3}$).  Candidate origins include:
+    \begin{itemize}
+      \item The ratio $c / (H_0\,r_s)$ where $r_s \sim \text{few kpc}$ is the
+        NFW scale radius---this is $\mathcal{O}(10^4)$.
+      \item A geometric factor from the hierarchy bridge
+        (\texttt{gap23\_hierarchy\_bridge.py}).
+      \item The number of $e$-folds between the vacuum scale and the galactic
+        virialization scale.
+    \end{itemize}
+\end{enumerate}
+
+\noindent
+If both links are closed, $\rho_\kappa$ is fully derived from
+$\{H_0, G, \Omega_\Lambda, \text{EPRL vertex}\}$ with zero free parameters.
+
+% ============================================================================
+\section{Summary}
+\label{sec:summary}
+
+Geometric pattern matching---the same engine that revealed convergent
+structure in iron and carbon physical constants---identifies
+$\rho_\Lambda$ as the anchor for the BRT galactic density scale.
+The formula $\rho_\kappa = \rho_\Lambda \times (5/6) \times 10^4$
+reproduces the SPARC median at $0.06\%$ error.  The factor $5/6$ is
+separated from the EPRL-derived $\alpha_k = 7/8$ by exactly $1/24$,
+providing a precise numerical target for the $\Delta\ell > 0$ vertex
+computation.  The bounded Friedmann equation connects this galactic
+result to JWST early-structure enhancement through a single geometric
+identity: $|\Delta S| < 1$.
+
+Two open links remain ($5/6$ and $10^4$).  Closing them would complete
+the derivation chain and eliminate the last phenomenological parameter
+from BRT galaxy dynamics.
+
+% ============================================================================
+\appendix
+\section{Numerical Values}
+\label{app:values}
+
+For reproducibility, we list the exact numerical values used throughout.
+All cosmological parameters are Planck~2018 central values; fundamental
+constants are NIST CODATA~2018.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Value & Source \\
+\midrule
+$H_0$ & $67.36$~km\,s$^{-1}$\,Mpc$^{-1}$ & Planck 2018 \\
+$G$ & $6.6743\times10^{-11}$~m$^3$\,kg$^{-1}$\,s$^{-2}$ & CODATA 2018 \\
+$\Omega_\Lambda$ & $0.6847$ & Planck 2018 \\
+$\Omega_m$ & $0.3153$ & Planck 2018 \\
+$\Omega_b$ & $0.0493$ & Planck 2018 \\
+$\rho_c$ & $8.53\times10^{-27}$~kg\,m$^{-3}$ & $3H_0^2/(8\pi G)$ \\
+$\rho_\Lambda$ & $5.84\times10^{-27}$~kg\,m$^{-3}$ & $\Omega_\Lambda \rho_c$ \\
+$\rho_\kappa^{\mathrm{SPARC}}$ & $4.86\times10^{-23}$~kg\,m$^{-3}$ & gap9 median \\
+$\alpha_k$ & $7/8 = 0.875$ & EPRL, $\Delta\ell=0$ \\
+$\gamma_I$ & $0.237532957$ & Immirzi parameter \\
+$M_*$ & $8.03\times10^{-33}$~eV & BRT mass scale \\
+$\alpha_{\mathrm{em}}$ & $7.2973525693\times10^{-3}$ & CODATA 2018 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{AshtekarSingh2011}
+A.~Ashtekar and P.~Singh,
+\textit{Loop quantum cosmology: a status report},
+Class.\ Quant.\ Grav.\ \textbf{28} (2011) 213001,
+\href{https://arxiv.org/abs/1108.0893}{arXiv:1108.0893}.
+
+\bibitem{SPARC}
+F.~Lelli, S.~S.~McGaugh, and J.~M.~Schombert,
+\textit{SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry
+and Accurate Rotation Curves},
+Astron.\ J.\ \textbf{152} (2016) 157,
+\href{https://arxiv.org/abs/1606.09251}{arXiv:1606.09251}.
+
+\bibitem{EPRL}
+J.~Engle, E.~Livine, R.~Pereira, and C.~Rovelli,
+\textit{LQG vertex with finite Immirzi parameter},
+Nucl.\ Phys.\ B \textbf{799} (2008) 136,
+\href{https://arxiv.org/abs/0711.0146}{arXiv:0711.0146}.
+
+\bibitem{NFW}
+J.~F.~Navarro, C.~S.~Frenk, and S.~D.~M.~White,
+\textit{The Structure of Dark Matter Halos},
+Astrophys.\ J.\ \textbf{462} (1996) 563,
+\href{https://arxiv.org/abs/astro-ph/9508025}{arXiv:astro-ph/9508025}.
+
+\bibitem{Planck2018}
+Planck Collaboration,
+\textit{Planck 2018 results.\ VI.\ Cosmological parameters},
+Astron.\ Astrophys.\ \textbf{641} (2020) A6,
+\href{https://arxiv.org/abs/1807.06209}{arXiv:1807.06209}.
+
+\end{thebibliography}
+
+\end{document}

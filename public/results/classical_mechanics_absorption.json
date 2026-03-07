@@ -1,7 +1,7 @@
 {
   "domain": "classical_mechanics",
   "status": "absorbed",
-  "timestamp": "2026-03-04T15:30:53.165996+00:00",
+  "timestamp": "2026-03-07T16:39:55.201374+00:00",
   "sources": [
     "NIST CODATA 2018",
     "IAU 2015 nominal values",
@@ -145,7 +145,7 @@
     ]
   },
   "chain": {
-    "chain_id": "CLASSICAL-VERIFY-20260304",
+    "chain_id": "CLASSICAL-VERIFY-20260307",
     "blocks": 12,
     "valid": true
   }

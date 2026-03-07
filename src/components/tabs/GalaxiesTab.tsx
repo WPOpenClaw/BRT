@@ -104,7 +104,7 @@ export default function GalaxiesTab() {
                   <TableRow className="border-slate-800 hover:bg-slate-800/50">
                     <TableCell className="font-medium text-indigo-300">BRT (global)</TableCell>
                     <TableCell className="font-mono text-slate-300">{sparcFits.global_brt.chi2_dof.toFixed(2)}</TableCell>
-                    <TableCell className="font-mono text-slate-300">k = {sparcFits.global_brt.k.toFixed(3)}, ρ_κ = {sparcFits.global_brt.rho_kappa?.toExponential?.(1) ?? sparcFits.global_brt.a0_brt?.toExponential?.(1) ?? 'N/A'}</TableCell>
+                    <TableCell className="font-mono text-slate-300">k = {sparcFits.global_brt.k.toFixed(3)}, a₀ = {sparcFits.global_brt.a0_brt?.toExponential?.(1) ?? 'N/A'}</TableCell>
                   </TableRow>
                   <TableRow className="border-slate-800 hover:bg-slate-800/50">
                     <TableCell className="font-medium text-emerald-300">MOND</TableCell>
@@ -192,7 +192,7 @@ export default function GalaxiesTab() {
           </div>
           <div className="mt-2 p-3 bg-sky-950/30 rounded-lg border border-sky-800/30">
             <p className="text-xs text-sky-300/80">
-              <strong>Profile fit:</strong> k={sparcFits.ugc2885_profile.fit.k.toFixed(3)}, ρ_κ={sparcFits.ugc2885_profile.fit.rho_kappa?.toExponential?.(1) ?? sparcFits.ugc2885_profile.fit.a0_brt?.toExponential?.(1) ?? 'N/A'}, &chi;&sup2;/dof={sparcFits.ugc2885_profile.fit.chi2_dof.toFixed(2)} (dof={sparcFits.ugc2885_profile.fit.dof}).
+              <strong>Profile fit:</strong> k={sparcFits.ugc2885_profile.fit.k.toFixed(3)}, a₀={sparcFits.ugc2885_profile.fit.a0_brt?.toExponential?.(1) ?? 'N/A'}, &chi;&sup2;/dof={sparcFits.ugc2885_profile.fit.chi2_dof.toFixed(2)} (dof={sparcFits.ugc2885_profile.fit.dof}).
               BRT uses density-driven &Delta;S = tanh(ρ_κ/ρ_bar) — bounded response to local density geometry.
             </p>
           </div>

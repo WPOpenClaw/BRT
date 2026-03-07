@@ -1,0 +1,25 @@
+{
+  "chain_id": "GAP34-20260307",
+  "chain_prefix": "GAP34",
+  "date": "20260307",
+  "block_count": 1,
+  "blocks": [
+    {
+      "filename": "gap34_pairwise_proof.json.anchor",
+      "chain_id": "GAP34-20260307-001",
+      "hash": "d0ad82144acd242485ab073afdc241e754ff1ffb226057a09d5a7cf5080ae6ed",
+      "timestamp": "2026-03-07T17:45:13Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "FILE": "public/results/gap34_pairwise_proof.json",
+        "CONTENT_HASH": "35adb4049dd7da3a37441a0e45b5bcf0ddd7371c424a5634ed1e70d8f73ed159",
+        "STATUS": "ANCHORED",
+        "DESCRIPTION": "Symbolic proof: Dl>0 activates pairwise face correlations at C(4,2) dominance",
+        "TIMESTAMP": "2026-03-07T17:45:13Z",
+        "CHAIN ID": "GAP34-20260307-001"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-07T17:45:13.619857+00:00"
+}

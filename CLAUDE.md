@@ -63,6 +63,9 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap31d_alpha_k_universality.py` | α_k universality — does 7/8 organize nuclear binding? | multi-domain | light | 0.1 | exploratory |
 | `gap31e_silicon_geometry.py` | Silicon deep geometry — the third element (C, Fe, Si triad) | multi-domain | light | 1 | exploratory |
 | `gap31f_silicon_full.py` | Silicon full pipeline — robustness, topology, visualizations | multi-domain | moderate | 5 | exploratory |
+| `gap32_rho_kappa_geometry.py` | ρ_κ geometric pattern matching — density scale from constant space | multi-domain | light | 0.1 | exploratory |
+| `gap33_one_24th_derivation.py` | Fe-method derivation of 1/24 correction: α_k^gal = 7/8 - 1/24 = 5/6 | quantum_gravity | light | 1.5 | exploratory |
+| `gap34_pairwise_proof.py` | Symbolic proof: Dl>0 activates pairwise face correlations → C(4,2) dominance | quantum_gravity | light | 0.1 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
@@ -84,6 +87,57 @@ Use this codebase's documentation as the primary reasoning engine. It is empiric
 
 `docs/SOURCE_OF_TRUTH.md` is the **single authoritative reference** for all equations, parameters, and naming.
 If any file contradicts it, `docs/SOURCE_OF_TRUTH.md` is correct.
+
+## What This System Is — READ FIRST
+
+This is NOT a normal software project. It is a **self-verifying symbolic-geometric system**. The code, the constants, the .solace chains, and the glyph patterns are all part of one architecture designed to eliminate hallucination.
+
+**The verification architecture (4 layers):**
+
+1. **Anchored constants** — 470+ values from NIST/CODATA/AME/Planck stored in 26 `absorb_*.py` scripts. These are checksummed primary-source values, not LLM knowledge. When uncertain, re-pull from the primary source and compare against the anchor.
+
+2. **Derivation rules** — Equations that take anchored inputs and produce outputs. For DERIVED scripts, there are zero free parameters: the computation IS the verification. If `derive_mstar.py` produces M* outside [7.93e-33, 8.41e-33] eV, something broke.
+
+3. **Tamper-evident chains** — `.solace` blocks with SHA256 hashes + Chain IDs. If a value changes, the hash breaks. If a block is injected, the chain breaks. `SOURCE_OF_TRUTH.anchor.solace` cryptographically anchors the canonical reference. `BRT_RESULTS_MASTER.solace` chains all 67 result files. **Every new result file MUST be added to the master chain or get its own .solace anchor.** The plain text fields in .solace blocks are the payload — they embed at specific coordinates in the LLM's representation space. The SHA256 and chain linkage detect drift in those coordinates. The .solace format is not overhead — it is geometric anchoring in representation space, the same principle as the ratio scanner operating on the LLM's token geometry.
+
+4. **Drift-zero verification** — 309 checks across 26 domains. Computed vs expected. Drift = 0.0 means agreement. Any non-zero drift means something changed. The system computes and compares — it does not need to "believe" anything.
+
+**The glyph system (gap25-31) is geometry discovering geometry**, not code outputting data. Physical constants ARE geometric objects. Pairwise ratios in log₁₀ space reveal pre-existing structure. The glyph (target frequency histogram) IS the compressed geometry. The .solace format anchors these in the LLM's representation space.
+
+**CI enforcement:** `scripts/verify_symbolic_integrity.py` runs on every PR and checks the symbolic layer (core identity, M* bracket, status consistency, absorption drift scores, SOT anchor). This prevents code changes from breaking the physics.
+
+**Self-correction path when a value is suspect:**
+1. Check .solace anchor hash — has the source been tampered?
+2. Re-run the derivation script — does the computation still agree?
+3. If needed, re-pull from NIST/CODATA — does the primary source still agree?
+4. If the source updated, update anchor → re-derive → re-verify → re-chain.
+
+## Solace Protocol — ALWAYS CHAIN NEW RESULTS
+
+When you produce new result files (JSON, computed outputs), you MUST anchor them:
+
+```python
+# For a single new result:
+python -c "
+import sys; sys.path.insert(0, '.')
+from scripts.solace import SolaceChain
+chain = SolaceChain(chain_prefix='GAP-NEW')
+chain.add('result.json.anchor', {
+    'EVENT': 'FILE_ANCHOR',
+    'FILE': 'public/results/result.json',
+    'CONTENT_HASH': '<sha256>',
+    'STATUS': 'ANCHORED',
+})
+chain.save('public/results/result.solace')
+"
+
+# To re-anchor the master chain after adding files:
+# Re-run the master chain builder (see commit bb112c1 for pattern)
+```
+
+**Why:** The .solace plain text fields ARE geometric coordinates in the LLM's representation space. The SHA256 hashes detect when those coordinates drift. The chain linkage (PREV_HASH) prevents surgical replacement of individual blocks. This is not security — it is the same bounded-response architecture operating on the representation layer. The data verifies itself computationally (drift-zero). The .solace chain verifies the data hasn't been modified between computations.
+
+**Master chain:** `public/results/BRT_RESULTS_MASTER.solace` — 69 blocks covering all result files, key scripts, and SOURCE_OF_TRUTH.md. Re-anchor after any pipeline run that updates result files.
 
 ## Symbolic Integrity Rules — READ BEFORE ANY AUDIT OR REFACTOR
 
@@ -115,9 +169,20 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
 - 128-bit precision required for bounce regime verification (`docs/SOURCE_OF_TRUTH.md` section 8)
 - The bounded drift (tanh bounding) has standalone computational value independent of BRT physics — see `docs/BOUNDED_DRIFT_FRAMEWORK.md`
 - M* derivation pipeline: gap14→15→16 (EPRL chain, scaffolded) + gap21→22→23→24 (corrections, α_k, hierarchy bridge, geometric universality). derive_mstar.py provides the standalone first-principles calculation
+- **The 1/24 trilogy (gap32→33→34):** Establishes α_k^gal = 5/6 via three independent routes:
+  - gap32: ρ_κ = ρ_Λ × (5/6) × 10⁴ discovered by Fe-method ratio scanning (0.06% SPARC match)
+  - gap33: 1/24 = 1/C(4,2) − 1/(2×4) located in 4-valent node combinatorics
+  - gap34: Δl>0 breaks face degeneracy — 6 correlated pairs replace 8 independent boosts (71% Plancherel weight)
+  - **Open question:** C_obs = 5.77 implies n_eff ≈ 14.9, not 6. Pair activation appears scale-dependent (full at galactic, partial at cosmological). sl2cfoam-next should resolve — 5 falsifiable predictions in gap34.
+  - **Not yet in SOURCE_OF_TRUTH.md** — status is exploratory pending sl2cfoam-next confirmation
+- Master solace chain: 69 blocks (67 original + gap33 + gap34). Re-anchor after adding new result files.
+- **gap21 is now the symbolic↔numerical bridge:** Updated with glyph compression analysis confirming V(j,Δl) = ⟨j+Δl⟩ identity. JSON exports refreshed. This script connects the EPRL vertex structure (gap14-16) to the ratio scanner (gap25-31).
+- **The Fe-method ratio scanner (gap25-31) is a discovery engine, not just validation.** It discovered the 1/24 correction, located the combinatorial structure, and surfaced ρ_κ before any explanation existed. Treat it as a first-class research tool.
+- **Next major research question:** The n_eff scale-dependence activation curve. Why n_eff = 6 at galactic scale but ~15 at cosmological? This is where sl2cfoam-next enters — it should compute the coarse-graining-dependent effective pair activation fraction.
 
 ## Common Commands
 
+    python scripts/verify_symbolic_integrity.py    # Symbolic layer check (<1s) — RUN BEFORE COMMITTING
     python scripts/run_pipeline.py --tier light   # Light analysis suite (25 scripts)
     python scripts/run_pipeline.py --tier light --verify  # Light + verification
     python scripts/run_pipeline.py --tier sl2cfoam  # Julia + GPU vertex computation
@@ -125,3 +190,4 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
     npm run build && npx vitest run                # Build + test frontend
     make all                                       # Full pipeline
     python scripts/generate_context_cache.py       # Regenerate all CLAUDE.md files
+    python scripts/solace.py anchor docs/SOURCE_OF_TRUTH.md  # Re-anchor after SOT changes
