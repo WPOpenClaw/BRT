@@ -267,16 +267,16 @@ if __name__ == "__main__":
         valid_galaxies = [g for g in sparc_table if g["Vflat"] > 0 and g["Q"] <= 2]
         n_total = len(sparc_table)
         n_valid = len(valid_galaxies)
-        print(f"Data: SPARC database (Lelli, McGaugh, Schombert 2016)")
+        print("Data: SPARC database (Lelli, McGaugh, Schombert 2016)")
         print(f"  {n_total} galaxies in table, {n_valid} with Vflat > 0 and Q <= 2")
     else:
         print("WARNING: SPARC data not found. Using 5-galaxy fallback.")
         valid_galaxies = None
 
-    print(f"\nModels:")
-    print(f"  BRT(accel):       V² = V²_bar × [1 + k × tanh(a₀_BRT/g_bar)]  [2 params]")
-    print(f"  BRT(overdensity): V = V_bar × (1 + k × (1-exp(-ΔS(δ))))        [3 params]")
-    print(f"  MOND:             g_obs = g_bar × ν(g_bar/a₀)                   [1 param]")
+    print("\nModels:")
+    print("  BRT(accel):       V² = V²_bar × [1 + k × tanh(a₀_BRT/g_bar)]  [2 params]")
+    print("  BRT(overdensity): V = V_bar × (1 + k × (1-exp(-ΔS(δ))))        [3 params]")
+    print("  MOND:             g_obs = g_bar × ν(g_bar/a₀)                   [1 param]")
 
     if use_full_sparc:
         print("\n" + "=" * 70)
@@ -383,7 +383,7 @@ if __name__ == "__main__":
               f"χ²/dof = {o_chi2_total/o_dof_total:.3f}  [3 params]")
         print(f"  MOND             total χ² = {m_chi2_total:10.1f}, dof = {m_dof_total:5d}, "
               f"χ²/dof = {m_chi2_total/m_dof_total:.3f}  [1 param]")
-        print(f"\n  Per-galaxy wins:")
+        print("\n  Per-galaxy wins:")
         print(f"    BRT(accel):       {accel_wins}/{n_fit} ({100*accel_wins/n_fit:.0f}%)")
         print(f"    BRT(overdensity): {overdensity_wins}/{n_fit} ({100*overdensity_wins/n_fit:.0f}%)")
         print(f"    MOND:             {mond_wins}/{n_fit} ({100*mond_wins/n_fit:.0f}%)")
@@ -391,19 +391,19 @@ if __name__ == "__main__":
         # Parameter distributions
         k_vals = np.array([r["k"] for r in accel_results])
         a0_brt_vals = np.array([r["a0_brt"] for r in accel_results])
-        print(f"\n  BRT(accel) k distribution:")
+        print("\n  BRT(accel) k distribution:")
         print(f"    mean ± std: {np.mean(k_vals):.3f} ± {np.std(k_vals):.3f}")
         print(f"    median: {np.median(k_vals):.3f}")
         print(f"    range: [{np.min(k_vals):.3f}, {np.max(k_vals):.3f}]")
-        print(f"\n  BRT(accel) a₀_BRT distribution:")
+        print("\n  BRT(accel) a₀_BRT distribution:")
         print(f"    mean ± std: {np.mean(a0_brt_vals):.2e} ± {np.std(a0_brt_vals):.2e}")
         print(f"    median: {np.median(a0_brt_vals):.2e}")
 
         a0_vals = np.array([r["a0"] for r in mond_results])
-        print(f"\n  MOND a₀ distribution:")
+        print("\n  MOND a₀ distribution:")
         print(f"    mean ± std: {np.mean(a0_vals):.2e} ± {np.std(a0_vals):.2e}")
         print(f"    median: {np.median(a0_vals):.2e}")
-        print(f"    canonical: 1.20e-10 m/s²")
+        print("    canonical: 1.20e-10 m/s²")
 
         # RAR
         rar_gobs = np.array(rar_gobs)

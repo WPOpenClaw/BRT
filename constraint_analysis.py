@@ -10,6 +10,9 @@ Computes the allowed region in (α, β) space using:
 Outputs: contour coordinates for TikZ figure in the paper.
 """
 
+import json
+from pathlib import Path
+
 import numpy as np
 from scipy import integrate
 
@@ -347,8 +350,6 @@ Pantheon+ constraint (|δd_L| < 0.5%): never binding (actual < 0.02%)
 """)
 
 # ── JSON Export ──
-import json
-from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "public" / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)

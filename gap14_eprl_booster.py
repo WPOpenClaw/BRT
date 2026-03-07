@@ -29,6 +29,8 @@ References:
   [5] Bianchi, Magliaro, Perini (2009) arXiv:0905.4082 — Coherent states
 """
 
+import json
+
 import numpy as np
 import mpmath
 from sympy.physics.wigner import clebsch_gordan
@@ -970,14 +972,12 @@ for num, crit, status, detail in validation_table:
 print()
 
 # ── JSON Export ──
-import json
-from pathlib import Path
-ROOT = Path(__file__).resolve().parent
+ROOT = _Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "public" / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Build per-spin results using the Laplacian kernel (standard choice)
-K_laplacian = lambda j: 4 * j * (j + 1)
+def K_laplacian(j): return 4 * j * (j + 1)
 spin_data = {}
 ratios_export = {}
 for j in j_values:

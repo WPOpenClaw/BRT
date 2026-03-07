@@ -25,6 +25,8 @@ Any smooth monotonic function of Z will miss this. The honest test is whether
 BRT's tanh form captures anything the periodicity doesn't.
 """
 
+import json
+
 import numpy as np
 from scipy.optimize import differential_evolution
 import sys
@@ -471,7 +473,6 @@ print("\n" + "=" * 70)
 print("Done.")
 
 # ── JSON Export ──
-import json
 ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "public" / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
