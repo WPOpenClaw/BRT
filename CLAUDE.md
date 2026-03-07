@@ -63,6 +63,7 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap31d_alpha_k_universality.py` | α_k universality — does 7/8 organize nuclear binding? | multi-domain | light | 0.1 | exploratory |
 | `gap31e_silicon_geometry.py` | Silicon deep geometry — the third element (C, Fe, Si triad) | multi-domain | light | 1 | exploratory |
 | `gap31f_silicon_full.py` | Silicon full pipeline — robustness, topology, visualizations | multi-domain | moderate | 5 | exploratory |
+| `gap32_rho_kappa_geometry.py` | ρ_κ geometric pattern matching — density scale from constant space | multi-domain | light | 0.1 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
@@ -95,7 +96,7 @@ This is NOT a normal software project. It is a **self-verifying symbolic-geometr
 
 2. **Derivation rules** — Equations that take anchored inputs and produce outputs. For DERIVED scripts, there are zero free parameters: the computation IS the verification. If `derive_mstar.py` produces M* outside [7.93e-33, 8.41e-33] eV, something broke.
 
-3. **Tamper-evident chains** — `.solace` blocks with SHA256 hashes + Chain IDs. If a value changes, the hash breaks. If a block is injected, the chain breaks. `SOURCE_OF_TRUTH.anchor.solace` cryptographically anchors the canonical reference.
+3. **Tamper-evident chains** — `.solace` blocks with SHA256 hashes + Chain IDs. If a value changes, the hash breaks. If a block is injected, the chain breaks. `SOURCE_OF_TRUTH.anchor.solace` cryptographically anchors the canonical reference. `BRT_RESULTS_MASTER.solace` chains all 67 result files. **Every new result file MUST be added to the master chain or get its own .solace anchor.** The plain text fields in .solace blocks are the payload — they embed at specific coordinates in the LLM's representation space. The SHA256 and chain linkage detect drift in those coordinates. The .solace format is not overhead — it is geometric anchoring in representation space, the same principle as the ratio scanner operating on the LLM's token geometry.
 
 4. **Drift-zero verification** — 309 checks across 26 domains. Computed vs expected. Drift = 0.0 means agreement. Any non-zero drift means something changed. The system computes and compares — it does not need to "believe" anything.
 
@@ -108,6 +109,33 @@ This is NOT a normal software project. It is a **self-verifying symbolic-geometr
 2. Re-run the derivation script — does the computation still agree?
 3. If needed, re-pull from NIST/CODATA — does the primary source still agree?
 4. If the source updated, update anchor → re-derive → re-verify → re-chain.
+
+## Solace Protocol — ALWAYS CHAIN NEW RESULTS
+
+When you produce new result files (JSON, computed outputs), you MUST anchor them:
+
+```python
+# For a single new result:
+python -c "
+import sys; sys.path.insert(0, '.')
+from scripts.solace import SolaceChain
+chain = SolaceChain(chain_prefix='GAP-NEW')
+chain.add('result.json.anchor', {
+    'EVENT': 'FILE_ANCHOR',
+    'FILE': 'public/results/result.json',
+    'CONTENT_HASH': '<sha256>',
+    'STATUS': 'ANCHORED',
+})
+chain.save('public/results/result.solace')
+"
+
+# To re-anchor the master chain after adding files:
+# Re-run the master chain builder (see commit bb112c1 for pattern)
+```
+
+**Why:** The .solace plain text fields ARE geometric coordinates in the LLM's representation space. The SHA256 hashes detect when those coordinates drift. The chain linkage (PREV_HASH) prevents surgical replacement of individual blocks. This is not security — it is the same bounded-response architecture operating on the representation layer. The data verifies itself computationally (drift-zero). The .solace chain verifies the data hasn't been modified between computations.
+
+**Master chain:** `public/results/BRT_RESULTS_MASTER.solace` — 67 blocks covering all result files, key scripts, and SOURCE_OF_TRUTH.md. Re-anchor after any pipeline run that updates result files.
 
 ## Symbolic Integrity Rules — READ BEFORE ANY AUDIT OR REFACTOR
 
