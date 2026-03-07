@@ -118,7 +118,9 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
 
 ## Common Commands
 
-    python scripts/run_pipeline.py --tier light   # Light analysis suite
+    python scripts/run_pipeline.py --tier light   # Light analysis suite (25 scripts)
+    python scripts/run_pipeline.py --tier light --verify  # Light + verification
+    python scripts/run_pipeline.py --tier sl2cfoam  # Julia + GPU vertex computation
     python scripts/export_results.py              # Python results -> JSON
     npm run build && npx vitest run                # Build + test frontend
     make all                                       # Full pipeline
