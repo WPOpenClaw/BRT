@@ -155,15 +155,25 @@ run_script "gap20_symbolic_patterns.py"   "Cross-domain symbolic patterns"
 run_script "gap23_hierarchy_bridge.py"    "Planck-to-IR hierarchy bridge"
 run_script "gap24_geometric_universality.py" "f(z)=1/(2pi) + bounded Lorenz"
 
-# ── Phase 5: 1/24 trilogy ─────────────────────────────────────
+# ── Phase 5: 1/24 trilogy + pentalogy + hexalogy ─────────────
 log ""
-log "Phase 5: 1/24 trilogy (~2 min)"
+log "Phase 5: 1/24 trilogy + pentalogy + hexalogy (~4 min)"
 log "────────────────────────────────────────"
+# 1/24 trilogy
 run_script "gap32_rho_kappa_geometry.py"   "rho_kappa geometric pattern matching"
 run_script "gap33_one_24th_derivation.py"  "1/24 correction derivation"
 run_script "gap34_pairwise_proof.py"       "Pairwise face correlation proof"
-run_script "gap35_rapidity_composition.py" "Rapidity composition law experiment"
-run_script "gap36_hyperbolic_geometry.py" "Hyperbolic geometry of bounded drift"
+# Pentalogy: algebraic uniqueness (60/60, derived)
+run_script "gap35_rapidity_composition.py" "Rapidity composition law"
+run_script "gap36_hyperbolic_geometry.py"  "Hyperbolic geometry of bounded drift"
+run_script "gap37_lie_algebra.py"          "Lie algebra classification (16/16)"
+run_script "gap38_information_geometry.py" "Fisher=Poincare metric (10/10)"
+run_script "gap39_heat_kernel.py"          "Heat kernel + emergence threshold (11/11)"
+# Hexalogy: verification substrates
+run_script "gap40_information_compression.py"  "Entropy gap compression (6/6)"
+run_script "gap40b_roundtrip_transcode.py"     "Round-trip transcode (12/12)"
+run_script "gap40c_boiling_point.py"           "Three-threshold cascade (15/15)"
+run_script "gap40d_grok_absorption.py"         "Grok hexalogy absorption (19/19)"
 
 # ── Phase 6: Moderate tier (skip if --light) ──────────────────
 if [[ "$LIGHT_ONLY" -eq 0 ]]; then
@@ -173,6 +183,8 @@ if [[ "$LIGHT_ONLY" -eq 0 ]]; then
   run_script "gap6_emcee.py"              "MCMC constraints (57 pts)"
   run_script "gap8_tov.py"                "TOV neutron star mass-radius"
   run_script "gap15_gft_kernel.py"        "EPRL-derived GFT kinetic kernel"
+  run_script "gap16_full_vertex.py"       "Full Dl EPRL vertex analysis"
+  run_script "gap17_normalization_audit.py" "sl2cfoam normalization audit"
   run_script "gap31b_shuffle_deep.py"     "Deep shuffle analysis"
   run_script "gap31f_silicon_full.py"     "Silicon full pipeline"
 fi
