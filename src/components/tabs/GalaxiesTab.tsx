@@ -104,7 +104,7 @@ export default function GalaxiesTab() {
                   <TableRow className="border-slate-800 hover:bg-slate-800/50">
                     <TableCell className="font-medium text-indigo-300">BRT (global)</TableCell>
                     <TableCell className="font-mono text-slate-300">{sparcFits.global_brt.chi2_dof.toFixed(2)}</TableCell>
-                    <TableCell className="font-mono text-slate-300">k = {sparcFits.global_brt.k.toFixed(3)}, a₀ = {sparcFits.global_brt.a0_brt?.toExponential?.(1) ?? 'N/A'}</TableCell>
+                    <TableCell className="font-mono text-slate-300">k = {sparcFits.global_brt.k.toFixed(3)}, ρ_κ = {sparcFits.global_brt.rho_kappa?.toExponential?.(1) ?? sparcFits.global_brt.a0_brt?.toExponential?.(1) ?? 'N/A'}</TableCell>
                   </TableRow>
                   <TableRow className="border-slate-800 hover:bg-slate-800/50">
                     <TableCell className="font-medium text-emerald-300">MOND</TableCell>
@@ -192,8 +192,8 @@ export default function GalaxiesTab() {
           </div>
           <div className="mt-2 p-3 bg-sky-950/30 rounded-lg border border-sky-800/30">
             <p className="text-xs text-sky-300/80">
-              <strong>Profile fit:</strong> k={sparcFits.ugc2885_profile.fit.k.toFixed(3)}, a₀_BRT={sparcFits.ugc2885_profile.fit.a0_brt?.toExponential?.(1) ?? 'N/A'}, &chi;&sup2;/dof={sparcFits.ugc2885_profile.fit.chi2_dof.toFixed(2)} (dof={sparcFits.ugc2885_profile.fit.dof}).
-              BRT uses acceleration-driven &Delta;S = tanh(a₀/g_bar) — bounded response to local gravitational field.
+              <strong>Profile fit:</strong> k={sparcFits.ugc2885_profile.fit.k.toFixed(3)}, ρ_κ={sparcFits.ugc2885_profile.fit.rho_kappa?.toExponential?.(1) ?? sparcFits.ugc2885_profile.fit.a0_brt?.toExponential?.(1) ?? 'N/A'}, &chi;&sup2;/dof={sparcFits.ugc2885_profile.fit.chi2_dof.toFixed(2)} (dof={sparcFits.ugc2885_profile.fit.dof}).
+              BRT uses density-driven &Delta;S = tanh(ρ_κ/ρ_bar) — bounded response to local density geometry.
             </p>
           </div>
         </CardContent>
@@ -334,7 +334,7 @@ export default function GalaxiesTab() {
             <p className="text-sm text-slate-300">
               <strong className="text-emerald-400">Status:</strong> Acceleration-driven BRT competes with MOND on rotation curves.
               Full SPARC (129 galaxies): BRT &chi;&sup2;/dof = 51.9 vs MOND = 54.4; BRT wins 52% of galaxies.
-              BRT uses 2 free params (k, a₀_BRT) vs MOND&apos;s 1 (a₀), but BRT&apos;s bounded response (tanh) is structurally distinct from MOND&apos;s algebraic interpolation.
+              BRT uses 2 free params (k, ρ_κ) vs MOND&apos;s 1 (a₀), but BRT&apos;s bounded response (tanh) is structurally distinct from MOND&apos;s algebraic interpolation.
               BRT also handles high-z &ldquo;impossible galaxies&rdquo; (JWST tab) where MOND cannot.
             </p>
           </div>

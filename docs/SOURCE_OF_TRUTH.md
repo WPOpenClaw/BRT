@@ -139,6 +139,26 @@ Correct limiting behavior: ΔS → 0 gives V_BRT → V_bar (GR recovery); ΔS �
 
 **k ≈ 2.94 is a FREE coupling parameter — NOT derived from LQG. Fitted to SPARC data (RMS ≈ 9 km/s).**
 
+### 2.13b Galaxy Rotation — Geometric (Phenomenological)
+
+```
+V²_BRT(r) = V²_bar(r) × [1 + k × tanh(ρ_κ / ρ_bar(r))]
+```
+
+where ρ_bar(r) is the baryonic density from Poisson inversion of V_bar(r):
+
+```
+ρ_bar(r) = (1/4πG) × (1/r²) × d(r² g_bar)/dr,   g_bar = V²_bar/r
+```
+
+σ(r) = ρ_κ / ρ_bar(r) is a density ratio — geometric, not force-based.
+Cosmology departs from GR at HIGH density (ρ → ρ_c, bounce).
+Galaxies depart from GR at LOW density (ρ → 0, outer halo).
+Same bounded-response geometry, opposite regime.
+
+**ρ_κ is a FREE density scale — NOT derived from LQG.**
+**k is a FREE coupling — NOT derived from LQG.**
+
 ### 2.14 Neutron Star Radius (Phenomenological)
 
 ```
