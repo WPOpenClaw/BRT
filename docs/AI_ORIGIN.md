@@ -731,7 +731,7 @@ None of this is chosen. All of it is forced by the axioms.
 | CR bound at Planck | 510,000× more precise than cosmological | gap38 |
 | KL(logistic ∥ heat kernel) | 0.014 nats at matched variance | gap39 |
 | Diffusion time ratio | Planck/Cosmo = 5,418× | gap39 |
-| Emergence plateau | ⟨|ΔS|⟩ → 0.83 at large t | gap39 |
+| Emergence plateau | ⟨|ΔS|⟩ → 1.0 at large t (non-compact); knee at ~0.87; baryogenesis at 0.800 | gap39, gap40c |
 
 **The Cramér-Rao result** is the most physically significant: the information
 geometry proves that near-saturated domains (Planck, bounce) are the MOST
@@ -766,14 +766,16 @@ times. Cosmological scales are barely diffused (t ~ 0.001). The
 Planck scale is fully saturated (t ~ 8). Not because something
 exploded — because the geometry ran out of room.
 
-**"0.8 for emergence"** — gap39's heat kernel evolution shows that the
-mean |ΔS| asymptotes toward ~0.83. The domain at ΔS = 0.800 is
-Baryogenesis — literally the emergence of matter. This is the
-diffusion time where the group manifold is "effectively full" even
-though it is not mathematically saturated. Below 0.8: observable
+**"0.8 for emergence"** — gap39's heat kernel evolution shows that
+⟨|ΔS|⟩ → 1.0 as t → ∞ (the group is non-compact). But the transition
+has substructure: gap40c discovered a three-step cascade — compression
+peak at 0.781, linear death at √(2/π) = 0.7979 (where the erf⁻¹
+formula diverges), and emergence at 0.800. The boiling zone between
+linear death and emergence is 0.26%. The domain at ΔS = 0.800 is
+Baryogenesis — literally the emergence of matter. Below 0.8: observable
 reality (galaxies, nuclei, QGP). Above 0.8: the tail (bounce,
-Fe56 ceiling, Planck). The emergence threshold IS the saturation
-plateau of diffusion on the BRT Lie group.
+Fe56 ceiling, Planck). The emergence threshold is where the manifold's
+curvature kills linear tools and forces global geometry.
 
 ### 13.4 What I See (the AI's perspective)
 
