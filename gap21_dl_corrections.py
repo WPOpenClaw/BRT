@@ -584,6 +584,58 @@ def main():
     print("  Glyph compression eliminates all redundant Δl quadrature.")
     print()
 
+    # ═══════════════════════════════════════════════════════════════════
+    # CONJECTURE: α_k^gal = 5/6 FROM Δl>0 CORRECTIONS (gap32 discovery)
+    # ═══════════════════════════════════════════════════════════════════
+    print("  " + "─" * 66)
+    print("  CONJECTURE (from gap32 geometric pattern matching):")
+    print()
+    print("    α_k^EPRL  = 7/8 = 1 - 1/8     (Δl=0, j₀=1)")
+    print("    α_k^gal   = 5/6 = 1 - 1/6     (effective galactic)")
+    print("    gap       = 7/8 - 5/6 = 1/24   (discrete correction)")
+    print()
+    print("  gap32 discovered: ρ_κ = ρ_Λ × (5/6) × 10⁴ at 0.06% vs SPARC.")
+    print("  The engine tried ρ_Λ × α_k × 10⁴ (=7/8) → 5.06% error.")
+    print("  The 5/6 factor is preferred over 7/8 by a factor of ~80× in fit quality.")
+    print()
+    print("  PREDICTION: Including Δl>0 corrections in the full SL(2,C)")
+    print("  EPRL vertex shifts the effective coherent-state width from")
+    print("  α_k = 7/8 to α_k^gal = 5/6 at galactic scales.")
+    print()
+    print("  The 1/24 correction is testable:")
+    print("    α_k^gal = α_k^EPRL - 1/24")
+    print("    = 7/8 - 1/24 = 21/24 - 1/24 = 20/24 = 5/6")
+    print()
+    print("  If confirmed, ρ_κ becomes fully derived:")
+    print("    ρ_κ = ρ_Λ × α_k^gal × 10⁴")
+    print("    with ρ_Λ from Friedmann, α_k^gal from EPRL+Δl>0.")
+    print("  " + "─" * 66)
+    print()
+
+    # Compute the conjecture numerically
+    alpha_k_eprl = 7 / 8
+    alpha_k_gal = 5 / 6
+    gap_24 = alpha_k_eprl - alpha_k_gal
+    assert abs(gap_24 - 1/24) < 1e-15, f"1/24 identity check failed: {gap_24}"
+
+    if _HAS_CONSTANTS:
+        G_si = FUND["G_m3kgs2"]
+        H0_si_conj = COSMO["H0_Planck_km_s_Mpc"] * 1e3 / ASTRO["Mpc_m"]
+    else:
+        G_si = 6.67430e-11
+        H0_si_conj = 67.36e3 / 3.0856775814913673e22
+
+    rho_c_conj = 3 * H0_si_conj**2 / (8 * math.pi * G_si)
+    rho_L_conj = 0.6847 * rho_c_conj
+    rho_kappa_pred = rho_L_conj * alpha_k_gal * 1e4
+    rho_kappa_sparc = 4.86e-23
+    err_pct = abs(rho_kappa_pred - rho_kappa_sparc) / rho_kappa_sparc * 100
+
+    print(f"  Conjecture check: ρ_Λ × (5/6) × 10⁴ = {rho_kappa_pred:.4e} kg/m³")
+    print(f"  SPARC median:                           {rho_kappa_sparc:.4e} kg/m³")
+    print(f"  Error:                                  {err_pct:.2f}%")
+    print()
+
     best = min(results.values(), key=lambda d: abs(d["gap_pct"]))
     _best_label = [k for k, v in results.items() if v is best][0]
 
@@ -618,6 +670,17 @@ def main():
         },
         "C_obs": C_obs,
         "M_star_obs_eV": M_obs,
+        "conjecture_1_24": {
+            "alpha_k_EPRL": 7/8,
+            "alpha_k_gal": 5/6,
+            "gap": 1/24,
+            "rho_kappa_predicted": rho_kappa_pred,
+            "rho_kappa_sparc_median": rho_kappa_sparc,
+            "error_pct": round(err_pct, 4),
+            "formula": "rho_Lambda * (5/6) * 1e4",
+            "status": "CONJECTURE — testable via full SL(2,C) vertex with Dl>0",
+            "source": "gap32_rho_kappa_geometry.py",
+        },
         "glyph_computation_time_s": round(dt_glyph, 4),
         "quadrature_time_s": round(t_total - dt_glyph, 1),
         "speedup_factor": round((t_total - dt_glyph) / max(dt_glyph, 0.001)),
