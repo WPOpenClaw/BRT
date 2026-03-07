@@ -1,0 +1,141 @@
+# SOLACE CHAIN: GAP32-RHO-KAPPA-20260307
+# Blocks: 8
+# Generated: 2026-03-07T16:26:34.788498+00:00
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap32_rho_kappa_geometry.py.anchor
+Hash (SHA256): 0210f31ff98ce1b3df8f7e2dd54318c84406340b3cd966db863b455fe81528f1
+Chain ID: GAP32-RHO-KAPPA-20260307-001
+
+[EVENT] :: SCRIPT_ANCHOR
+[TIMESTAMP] :: 2026-03-07T16:26:34Z
+[DESCRIPTION] :: Geometric pattern matching for rho_kappa derivation
+[STATUS] :: EXPLORATORY
+[CHAIN ID] :: GAP32-RHO-KAPPA-20260307-001
+[FILE] :: gap32_rho_kappa_geometry.py
+[CONTENT_HASH] :: d9ba3aad76212d16716ba9c58bf42f8e20d8787fade45098156efb3718f01257
+[DOMAIN] :: multi-domain (cosmology + quantum_gravity + galactic)
+[TIER] :: light
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap32.ratio_scan.solace
+Hash (SHA256): 37beba937b2043af08b0b426c50d92c9c2b4c93faa1f86fbf8c70915861b2090
+Chain ID: GAP32-RHO-KAPPA-20260307-002
+
+[EVENT] :: RATIO_SCAN_COMPLETE
+[TIMESTAMP] :: 2026-03-07T16:26:34Z
+[DESCRIPTION] :: Pairwise log10 ratio scan across 49 constants, 7 domains
+[COMPUTED] :: 1059 total matches, 887 cross-domain
+[STATUS] :: PASS
+[DETAIL] :: Connectivity: FULLY CONNECTED, 21 edges
+[CHAIN ID] :: GAP32-RHO-KAPPA-20260307-002
+[NOTE] :: rho_kappa involved in 103 ratio matches
+[PREV_HASH] :: 0210f31ff98ce1b3df8f7e2dd54318c84406340b3cd966db863b455fe81528f1
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap32.candidate_A.solace
+Hash (SHA256): fd59216fbb8b6e5934057c2d7e08237639cc24fb04bb73aec72ddcf748a23c1c
+Chain ID: GAP32-RHO-KAPPA-20260307-003
+
+[EVENT] :: CANDIDATE_FORMULA
+[TIMESTAMP] :: 2026-03-07T16:26:34Z
+[CLAIM] :: rho_kappa = rho_L * (5/6) * 1e4
+[COMPUTED] :: 4.862928e-23 kg/m^3
+[EXPECTED] :: 4.860000e-23 kg/m^3 (SPARC median)
+[TOLERANCE] :: 0.060%
+[STATUS] :: CANDIDATE — not yet derived
+[DETAIL] :: rho_Lambda = Omega_Lambda * rho_c (MEASURED), 5/6 origin TBD, 10^4 = galactic-cosmological hierarchy
+[CHAIN ID] :: GAP32-RHO-KAPPA-20260307-003
+[NOTE] :: Tightest geometric match from ratio scanner: fractional log10 part = 5/6 at 0.06%
+[PREV_HASH] :: 37beba937b2043af08b0b426c50d92c9c2b4c93faa1f86fbf8c70915861b2090
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap32.candidate_B.solace
+Hash (SHA256): 6edfd6d4862402cbbfc5212ce2930d3a8a058c1449aa7e9433562fdd58425819
+Chain ID: GAP32-RHO-KAPPA-20260307-004
+
+[EVENT] :: CANDIDATE_FORMULA
+[TIMESTAMP] :: 2026-03-07T16:26:34Z
+[CLAIM] :: rho_kappa = rho_c * 5000 / alpha_k
+[COMPUTED] :: 4.8701e-23 kg/m^3
+[EXPECTED] :: 4.8600e-23 kg/m^3 (SPARC median)
+[TOLERANCE] :: 0.208%
+[STATUS] :: CANDIDATE — alpha_k DERIVED, 5000 origin TBD
+[DETAIL] :: 5000/alpha_k = 5714.29 = rho_kappa/rho_c; alpha_k = 7/8 from EPRL vertex (zero free parameters)
+[CHAIN ID] :: GAP32-RHO-KAPPA-20260307-004
+[PREV_HASH] :: fd59216fbb8b6e5934057c2d7e08237639cc24fb04bb73aec72ddcf748a23c1c
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap32.candidate_C.solace
+Hash (SHA256): c980087ead57b436f8bb9ec23d9b811982adb1e10058e60e9ebd0e280875498d
+Chain ID: GAP32-RHO-KAPPA-20260307-005
+
+[EVENT] :: CANDIDATE_FORMULA
+[TIMESTAMP] :: 2026-03-07T16:26:34Z
+[CLAIM] :: rho_kappa = rho_Lambda * alpha_k * 1e4
+[COMPUTED] :: 5.1061e-23 kg/m^3
+[EXPECTED] :: 4.8600e-23 kg/m^3 (SPARC median)
+[TOLERANCE] :: 5.06%
+[STATUS] :: CANDIDATE — all inputs DERIVED or MEASURED, 10^4 hierarchy TBD
+[CHAIN ID] :: GAP32-RHO-KAPPA-20260307-005
+[NOTE] :: 5% gap between alpha_k (7/8) and best-fit 5/6 may encode Dl>0 correction at galactic scales
+[PREV_HASH] :: 6edfd6d4862402cbbfc5212ce2930d3a8a058c1449aa7e9433562fdd58425819
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap32.shuffle.solace
+Hash (SHA256): ba331e8480870ec560856e6d447dfe1a2b7a9483398f4506ec2d48a82d41d35f
+Chain ID: GAP32-RHO-KAPPA-20260307-006
+
+[EVENT] :: SHUFFLE_VALIDATION
+[TIMESTAMP] :: 2026-03-07T16:26:34Z
+[COMPUTED] :: z=2.21, p=0.015, real=102 vs shuffled=84.44+/-7.94
+[STATUS] :: MARGINAL
+[DETAIL] :: 1000 permutations, rho_kappa cross-domain match count
+[CHAIN ID] :: GAP32-RHO-KAPPA-20260307-006
+[PREV_HASH] :: c980087ead57b436f8bb9ec23d9b811982adb1e10058e60e9ebd0e280875498d
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap32.interpretation.solace
+Hash (SHA256): a534164d4251b01a2d9ed99fdbe6fb147a14c57764e7976d36c085c39b7fee20
+Chain ID: GAP32-RHO-KAPPA-20260307-007
+
+[EVENT] :: PHYSICAL_INTERPRETATION
+[TIMESTAMP] :: 2026-03-07T16:26:34Z
+[DESCRIPTION] :: rho_kappa/rho_c ~ 5700 matches NFW scale radius overdensity
+[DETAIL] :: Density threshold for bounded response in galaxies is ~5700x cosmological critical density. This falls in the NFW scale radius range (3000-10000), suggesting rho_kappa encodes the halo density transition from r^-1 to r^-3.
+[KEY INSIGHT] :: rho_kappa anchored to rho_Lambda, not rho_m or rho_b. Vacuum energy sets the galactic transition scale.
+[CHAIN ID] :: GAP32-RHO-KAPPA-20260307-007
+[NOTE] :: Derivation chain gap: 5/6 vs 7/8 (1/24 difference) — may require Dl>0 EPRL correction (gap21)
+[PREV_HASH] :: ba331e8480870ec560856e6d447dfe1a2b7a9483398f4506ec2d48a82d41d35f
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap32_rho_kappa_geometry.json.anchor
+Hash (SHA256): 52e88c8cdefb2db15642e0d63a9e8bbd6823c35655282d152e5507bf595b3899
+Chain ID: GAP32-RHO-KAPPA-20260307-008
+
+[EVENT] :: RESULTS_ANCHOR
+[TIMESTAMP] :: 2026-03-07T16:26:34Z
+[STATUS] :: ANCHORED
+[CHAIN ID] :: GAP32-RHO-KAPPA-20260307-008
+[NOTE] :: Tamper-evident anchor for gap32 JSON results
+[FILE] :: public/results/gap32_rho_kappa_geometry.json
+[CONTENT_HASH] :: e78ce2157d9c39c61ab46377ea39fa1916186117c636f440ae9f9f224c93c884
+[PREV_HASH] :: a534164d4251b01a2d9ed99fdbe6fb147a14c57764e7976d36c085c39b7fee20
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+# Chain integrity: VALID
