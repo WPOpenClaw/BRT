@@ -14,7 +14,7 @@ export default function QuantumSimulatorTab() {
   const { params, setParam, loadExample } = useParameters();
   const driftRate = params.driftRate;
   const initialN = params.initialN;
-  const [simData, setSimData] = useState<any[]>([]);
+  const [simData, setSimData] = useState<{ time: number; deltaS: number; n_brt: number; n_unbounded: number; coherence: number }[]>([]);
 
   const runSim = useCallback(() => {
     const steps = 100;

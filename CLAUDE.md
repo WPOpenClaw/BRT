@@ -22,7 +22,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Root Python Scripts
 
-Each script is **self-contained** (no cross-imports). Run independently or via `scripts/run_pipeline.py`.
+Each script is **self-contained** (no cross-imports except gap31c/e/f which share data dictionaries from `gap31b_shuffle_deep`). Run independently or via `scripts/run_pipeline.py`.
 
 | Script | Purpose | Domain | Tier | ~Min | Status |
 |--------|---------|--------|------|------|--------|
