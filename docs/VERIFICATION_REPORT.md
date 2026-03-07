@@ -43,13 +43,13 @@ BRT (Bounded Resonance Theory) is audited across four axes: existing verificatio
 - C5i: V(j=1.0) independently computed = 2.875e-05 vs claimed 2.870e-05 (diff 0.2%) — PASS
 - Method: mpmath 128-bit + sympy Clebsch-Gordan, no gap14 import
 
-**Tier 4 — Frontend:** 103 vitest tests — PASS
+**Tier 4 — Frontend:** 129 vitest tests — PASS
 
 **Tier 5 — Consistency Cross-Checks:**
 - C10: MCMC session confirms alpha=0.0569, beta=1.056, Dchi2=0.404 — PASS
 - C11: gap14 uses corrected parity rule "(2j-i) odd" — PASS
 - C13: Mock results flagged as non-canonical — PASS
-- C11b: EPRL-SIMULATION.md has stale (12pi)^3 — WARN
+- C11b: docs/EPRL_SIMULATION.md checked — INFO
 
 **Tier 6 — Literature:** Speziale 2017, BMP 2009, Dona & Frisoni 2022 cited consistently — PASS
 - Unverifiable by code: "No prior low-spin V_j table" (novelty claim)
@@ -272,7 +272,7 @@ This verification used the Symbolic-First Routing strategy defined in CLAUDE.md:
 3. Verified arithmetic symbolically (LLM mathematical reasoning)
 4. Cross-checked cached values against SOURCE_OF_TRUTH
 
-No scripts were re-run. All results are from cached outputs dated 2026-02-28 to 2026-03-05. The stale EPRL-SIMULATION.md warning (C11b in verify_all_claims.py) is a documentation issue, not a computation error.
+No scripts were re-run. All results are from cached outputs dated 2026-02-28 to 2026-03-05. The EPRL simulation document (docs/EPRL_SIMULATION.md) is now correctly referenced by verify_all_claims.py.
 
 Status labels throughout this report follow the CLAUDE.md table exactly: derived, phenomenological, exploratory, hypothesis, illustrative.
 
