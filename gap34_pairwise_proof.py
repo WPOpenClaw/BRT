@@ -55,8 +55,8 @@ from itertools import combinations
 
 # Optional: use sympy for exact CG computation
 try:
-    from sympy.physics.wigner import clebsch_gordan, wigner_6j
-    from sympy import Rational, N as sym_N, sqrt as sym_sqrt, S
+    from sympy.physics.wigner import clebsch_gordan  # noqa: F401
+    from sympy import Rational, N as sym_N  # noqa: F401
     HAS_SYMPY = True
 except ImportError:
     HAS_SYMPY = False
@@ -112,7 +112,7 @@ def analyze_node_topology():
     # one pairing is chosen by the 2-complex topology.
 
     n_pairings = math.factorial(valence) // (math.factorial(2)**2 * math.factorial(valence//2))
-    print(f"  DISTINCT PAIRINGS OF 4 FACES INTO 2 PAIRS:")
+    print("  DISTINCT PAIRINGS OF 4 FACES INTO 2 PAIRS:")
     pairings = []
     for p1 in pairs:
         p2 = tuple(f for f in faces if f not in p1)
@@ -315,7 +315,7 @@ def analyze_cg_structure_j1():
     for i, data in cg_data.items():
         all_coupling_pairs.update(data["pairs"])
 
-    print(f"  TOTAL independent (p1,p2) coupling pairs across all i:")
+    print("  TOTAL independent (p1,p2) coupling pairs across all i:")
     print(f"    {sorted(all_coupling_pairs)}")
     print(f"    Count: {len(all_coupling_pairs)}")
     print()
@@ -403,10 +403,10 @@ def analyze_degeneracy_breaking():
 
     # Mathematical identity
     print("  MATHEMATICAL IDENTITY:")
-    print(f"    C(4,2) = 6 = 3 × 2")
-    print(f"    = (number of pairings) × (pairs per pairing)")
-    print(f"    = [4!/(2!^2 × 2!)] × 2")
-    print(f"    = 3 × 2 = 6")
+    print("    C(4,2) = 6 = 3 × 2")
+    print("    = (number of pairings) × (pairs per pairing)")
+    print("    = [4!/(2!^2 × 2!)] × 2")
+    print("    = 3 × 2 = 6")
     print()
 
     # The alpha_k connection
@@ -508,7 +508,7 @@ def numerical_verification():
         0.5: 5.95e-67, 1.0: 2.87e-05, 1.5: 5.14e-06,
         2.0: 4.16e-06, 2.5: 3.10e-06, 3.0: 2.00e-06,
     }
-    K_j = {
+    _K_j = {  # retained for reference
         0.5: 1.335, 1.0: 5.988, 1.5: 16.94,
         2.0: 37.70, 2.5: 72.26, 3.0: 125.1,
     }
@@ -538,7 +538,7 @@ def numerical_verification():
 
     k_eff = weighted_k / total_weight if total_weight > 0 else j
     print(f"    Boundary spin j = {j}")
-    print(f"    Plancherel-weighted effective k:")
+    print("    Plancherel-weighted effective k:")
     print(f"      k_eff = {k_eff:.6f}")
     print()
 
@@ -587,8 +587,8 @@ def numerical_verification():
     print()
     if dlgt0_frac > 50:
         print(f"    *** Dl>0 channels dominate ({dlgt0_frac:.0f}% > 50%) ***")
-        print(f"    → Pairwise correlations are ACTIVATED")
-        print(f"    → n_eff = C(4,2) = 6 is the correct effective count")
+        print("    → Pairwise correlations are ACTIVATED")
+        print("    → n_eff = C(4,2) = 6 is the correct effective count")
     print()
 
     return {
@@ -643,22 +643,22 @@ def sl2cfoam_predictions():
     # 5.77 = sqrt(12pi) / sqrt(1+gamma^2) × sqrt(alpha_k)
     # alpha_k = (5.77 / (sqrt(12pi) × lorentz))^2
     alpha_k_obs = (C_obs / (sqrt_12pi * lorentz))**2
-    j0_obs = 1 / (8 * (1 - alpha_k_obs)) if alpha_k_obs < 1 else float('inf')
+    _ = 1 / (8 * (1 - alpha_k_obs)) if alpha_k_obs < 1 else float('inf')
     n_eff_obs = 1 / (1 - alpha_k_obs) if alpha_k_obs < 1 else float('inf')
 
     print(f"  P5. What C_obs = {C_obs} actually requires:")
     print(f"      alpha_k = (C_obs / sqrt(12pi) × lorentz)^2 = {alpha_k_obs:.6f}")
-    print(f"      If alpha_k = 1 - 1/(n_eff × j0) with j0=1:")
+    print("      If alpha_k = 1 - 1/(n_eff × j0) with j0=1:")
     print(f"        n_eff = 1/(1 - alpha_k) = {n_eff_obs:.4f}")
     print(f"        → n_eff ≈ {n_eff_obs:.1f}")
     print()
 
     if abs(n_eff_obs - 6) < 0.5:
-        print(f"      *** n_eff ≈ 6 ≈ C(4,2) — consistent with pairwise prediction! ***")
+        print("      *** n_eff ≈ 6 ≈ C(4,2) — consistent with pairwise prediction! ***")
     elif n_eff_obs > 6:
         print(f"      n_eff = {n_eff_obs:.1f} > 6 — observed alpha_k is BETWEEN 5/6 and 7/8")
-        print(f"      This suggests partial Dl>0 activation (not all pair channels contribute)")
-        print(f"      Physical: galactic-scale coarse-graining activates fraction of pairs")
+        print("      This suggests partial Dl>0 activation (not all pair channels contribute)")
+        print("      Physical: galactic-scale coarse-graining activates fraction of pairs")
 
     print()
 
@@ -717,14 +717,14 @@ def main():
     print("PART 4: Pair Degeneracy Breaking at Dl>0")
     print("=" * 70)
     print()
-    degen = analyze_degeneracy_breaking()
+    analyze_degeneracy_breaking()
 
     # Part 5: Intertwiner dimension
     print("=" * 70)
     print("PART 5: Intertwiner Dimension Argument")
     print("=" * 70)
     print()
-    intw = intertwiner_dimension_argument()
+    intertwiner_dimension_argument()
 
     # Part 6: Numerical verification
     print("=" * 70)
@@ -782,8 +782,8 @@ def main():
         if abs(n_eff_obs - 6) < 0.5:
             print("       Consistent with n_eff = C(4,2) = 6  ✓")
         elif 6 < n_eff_obs < 8:
-            print(f"       Between 6 and 8: partial Dl>0 activation")
-            print(f"       sl2cfoam-next should determine the exact fraction")
+            print("       Between 6 and 8: partial Dl>0 activation")
+            print("       sl2cfoam-next should determine the exact fraction")
     print()
 
     print("  STATUS: STRUCTURAL DERIVATION (pending sl2cfoam-next confirmation)")

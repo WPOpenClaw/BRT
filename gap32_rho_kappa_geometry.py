@@ -27,7 +27,6 @@ Status: EXPLORATORY — searching for geometric structure, not claiming derivati
 
 import json
 import math
-import sys
 import time
 import numpy as np
 from pathlib import Path
@@ -345,7 +344,6 @@ def extract_rho_kappa_matches(matches):
                     # => rho_kappa ~ partner / (target * 10^n)
                     direction = "rho_kappa = partner / (target * 10^n)"
 
-                nt = nearest_target(m["value"])
                 partner_status = DERIVATION_STATUS.get(partner, "UNKNOWN")
 
                 rk_matches.append({

@@ -48,7 +48,6 @@ import math
 import time
 import random
 from pathlib import Path
-from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parent
 
@@ -493,7 +492,7 @@ def main():
     print()
 
     # ── Phase 1: Constant Space ──
-    print(f"Phase 1: EPRL vertex constant space")
+    print("Phase 1: EPRL vertex constant space")
     print(f"  {len(CONSTANTS)} quantities across", end=" ")
     domains = set(c["domain"] for c in CONSTANTS.values())
     print(f"{len(domains)} domains: {sorted(domains)}")
@@ -672,13 +671,13 @@ def main():
     # 5/6 = 7/8 - 1/24 ... YES, but what IS 1/24 in vertex space?
 
     print("  HYPOTHESIS A: 1/24 = 1/|S_4|")
-    print(f"    S_4 is the symmetric group on 4 elements.")
-    print(f"    |S_4| = 4! = 24")
-    print(f"    The EPRL 4-valent node has symmetry group S_4.")
-    print(f"    1/24 = 1/|S_4| is the symmetry factor of the node.")
+    print("    S_4 is the symmetric group on 4 elements.")
+    print("    |S_4| = 4! = 24")
+    print("    The EPRL 4-valent node has symmetry group S_4.")
+    print("    1/24 = 1/|S_4| is the symmetry factor of the node.")
     print()
     print("  HYPOTHESIS B: 1/24 = (node_valence) / |S_4| × 1")
-    print(f"    = 4/24 × ... no, that gives 1/6.")
+    print("    = 4/24 × ... no, that gives 1/6.")
     print()
 
     # Concrete test: does 1/|S_4| show up in the vertex?
@@ -689,13 +688,13 @@ def main():
     # automorphism group of the dual 2-complex.
 
     print("  HYPOTHESIS C: 1/24 from Regge calculus")
-    print(f"    In Ponzano-Regge / Turaev-Viro, the 4-simplex state sum")
-    print(f"    divides by |Aut(simplex)| = |S_5| = 120 for 5 nodes.")
-    print(f"    But the 4-VALENT node symmetry is |S_4| = 24.")
-    print(f"    The ratio |S_5|/|S_4| = 120/24 = 5 = simplex_nodes.")
+    print("    In Ponzano-Regge / Turaev-Viro, the 4-simplex state sum")
+    print("    divides by |Aut(simplex)| = |S_5| = 120 for 5 nodes.")
+    print("    But the 4-VALENT node symmetry is |S_4| = 24.")
+    print("    The ratio |S_5|/|S_4| = 120/24 = 5 = simplex_nodes.")
     print()
-    print(f"    Key identity: 1/(node_valence!) = 1/4! = 1/24")
-    print(f"    This is exactly the symmetry factor per node.")
+    print("    Key identity: 1/(node_valence!) = 1/4! = 1/24")
+    print("    This is exactly the symmetry factor per node.")
     print()
 
     # What about vertex amplitude ratios?
@@ -710,7 +709,7 @@ def main():
     # gap21 found p ≈ 2.24
     p_est = math.log(GLYPH[1.0]/GLYPH[2.0]) / math.log(2.0)
     print(f"    Power law exponent estimate: p = {p_est:.4f}")
-    print(f"    (gap21 found p ≈ 2.24)")
+    print("    (gap21 found p ≈ 2.24)")
     print()
 
     # ── Phase 6: The 5/6 Formula ──
@@ -785,7 +784,7 @@ def main():
     print(f"  n_eff(Dl=0)  = 2 × node_valence = 2 × 4 = {n_dl0}")
     print(f"  n_eff(Dl>0)  = C(valence, 2)    = C(4,2) = {n_full}")
     print(f"  1/n_full - 1/n_dl0 = 1/{n_full} - 1/{n_dl0} = {1/n_full - 1/n_dl0:.15f}")
-    print(f"  = 1/24 ✓")
+    print("  = 1/24 ✓")
     print()
 
     # Now check: does ANY of this show up in the Fe scan?
