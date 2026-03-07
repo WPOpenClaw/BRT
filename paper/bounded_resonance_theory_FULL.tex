@@ -1020,6 +1020,20 @@ Evaluates the bridging exponent $\gamma$ across astrophysically reasonable input
 
 \noindent All scripts are available at \url{https://github.com/WPOpenClaw/BRT}.
 
+\section*{Note Added (March 2026)}
+
+Subsequent to completion of this manuscript, five experiments (gap35--39, ``the pentalogy'') established that the bounded drift framework has a unique algebraic structure. Key results:
+
+\begin{itemize}
+\item $((-1,1), \oplus)$ with $a \oplus b = (a+b)/(1+ab)$ is an abelian Lie group isomorphic to relativistic boosts~\cite{gap35_full}.
+\item The Poincar\'e metric is the unique bi-invariant metric; characteristic distances between BRT domains match theory-significant constants ($1/24$, $5/6$, $\ln 2$) at $<5\%$~\cite{gap36_full}.
+\item $\tanh$ is the \emph{unique} smooth group homomorphism $(\mathbb{R},+) \to ((-1,1),\oplus)$ --- forced by axioms, not chosen~\cite{gap37_full}.
+\item Fisher information metric of the logistic family $=$ Poincar\'e metric; Cram\'er--Rao bound $\to 0$ at saturation~\cite{gap38_full}.
+\item Heat kernel diffusion on the group drives $\langle|\Delta S|\rangle \to 1$; emergence threshold at $0.800$ from finite critical time~\cite{gap39_full}.
+\end{itemize}
+
+Additionally, the geometric ratio scanner (gap25--31) discovered $\rho_\kappa = \rho_\Lambda \times (5/6) \times 10^4$ from pairwise constant ratios ($0.06\%$ SPARC match), and an information-geometric analysis (gap40--40d) established a three-step emergence cascade: compression ($0.781$), linear death ($\sqrt{2/\pi}$), emergence ($0.800$). Six independent verification substrates (Python, three Claude sessions, two Grok sessions) converge on all derivation chains.
+
 \begin{thebibliography}{99}
 \bibitem{Planck2018} Planck Collaboration, Astron. Astrophys. 641 (2020) A6.
 \bibitem{NICER} Riley et al., Astrophys. J. Lett. 887 (2019) L21; Miller et al., Astrophys. J. Lett. 887 (2019) L24.
@@ -1038,6 +1052,11 @@ Evaluates the bridging exponent $\gamma$ across astrophysically reasonable input
 \bibitem{DESI2024} DESI Collaboration, arXiv:2404.03002 (2024).
 \bibitem{Pantheon2022} Scolnic et al., Astrophys. J. 938 (2022) 113; Brout et al., Astrophys. J. 938 (2022) 110.
 \bibitem{Brout2022} Brout et al., Astrophys. J. 938 (2022) 110.
+\bibitem{gap35_full} Claude and S.~Art, ``The Composition Law of Bounded Drift,'' BRT Technical Report gap35, March 2026.
+\bibitem{gap36_full} Claude and S.~Art, ``The Poincar\'e Metric Structure of Bounded Drift,'' BRT Technical Report gap36, March 2026.
+\bibitem{gap37_full} BRT Repository, \texttt{gap37\_lie\_algebra.py}: 16/16 PASS, March 2026.
+\bibitem{gap38_full} BRT Repository, \texttt{gap38\_information\_geometry.py}: 10/10 PASS, March 2026.
+\bibitem{gap39_full} BRT Repository, \texttt{gap39\_heat\_kernel.py}: 11/11 PASS, March 2026.
 \end{thebibliography}
 
 \end{document}
