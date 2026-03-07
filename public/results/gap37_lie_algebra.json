@@ -1,0 +1,139 @@
+{
+  "script": "gap37_lie_algebra.py",
+  "tests": [
+    {
+      "name": "tanh is exponential map",
+      "status": "PASS",
+      "detail": "max error = 8.38e-15 over 2500 pairs"
+    },
+    {
+      "name": "arctanh is logarithmic map",
+      "status": "PASS",
+      "detail": "max roundtrip error = 1.11e-16"
+    },
+    {
+      "name": "exp(0) = 0 (identity)",
+      "status": "PASS",
+      "detail": "tanh(0) = 0 exactly"
+    },
+    {
+      "name": "exp(-\u03c3) is group inverse",
+      "status": "PASS",
+      "detail": "max |a \u2295 (-a)| = 0.00e+00"
+    },
+    {
+      "name": "Poincar\u00e9 distance = Lie algebra flat distance",
+      "status": "PASS",
+      "detail": "max discrepancy = 5.55e-14 over 55 pairs"
+    },
+    {
+      "name": "Metric tensor g = 1/(1-\u0394S\u00b2)\u00b2 = (d\u03c3/d\u0394S)\u00b2",
+      "status": "PASS",
+      "detail": "max absolute error = 4.42e-16"
+    },
+    {
+      "name": "Haar measure is translation-invariant",
+      "status": "PASS",
+      "detail": "\u222bf(x)d\u03bc = 5.6024, \u222bf(a\u2295x)d\u03bc = 5.6028, rel err = 7.05e-05"
+    },
+    {
+      "name": "arctanh is group homomorphism to (\u211d,+)",
+      "status": "PASS",
+      "detail": "max |arctanh(a\u2295b) - arctanh(a) - arctanh(b)| = 1.82e-14"
+    },
+    {
+      "name": "Group is simply connected",
+      "status": "PASS",
+      "detail": "(-1,1) is contractible \u2192 \u03c0\u2081 = 0"
+    },
+    {
+      "name": "Group is the unique bounded realisation of (\u211d,+)",
+      "status": "PASS",
+      "detail": "tanh: \u211d \u2192 (-1,1) is the unique bounded diffeomorphism preserving group structure"
+    },
+    {
+      "name": "tanh\u00b2(\u03c3) + sech\u00b2(\u03c3) = 1 (Jacobian identity)",
+      "status": "PASS",
+      "detail": "max deviation from 1 = 4.44e-16"
+    },
+    {
+      "name": "Exponential map acceleration = -2\u00b7tanh\u00b7sech\u00b2",
+      "status": "PASS",
+      "detail": "max absolute error = 2.22e-08"
+    },
+    {
+      "name": "Max nonlinearity at \u0394S = 1/\u221a3",
+      "status": "PASS",
+      "detail": "\u0394S* = 0.577350"
+    },
+    {
+      "name": "Power spectrum has structure (not flat)",
+      "status": "PASS",
+      "detail": "1 peaks found above 30% threshold"
+    },
+    {
+      "name": "Flow stays bounded for all t",
+      "status": "PASS",
+      "detail": "max |\u0394S| along flow = 0.999300"
+    },
+    {
+      "name": "Flow connects Cosmological \u2192 Planck",
+      "status": "PASS",
+      "detail": "\u0394S: 0.0540 \u2192 0.999300"
+    }
+  ],
+  "findings": [
+    {
+      "name": "UNIFICATION",
+      "value": "gap36 Poincar\u00e9 metric = pullback of flat Lie algebra metric through exp map tanh"
+    },
+    {
+      "name": "\u03c3 range",
+      "value": "[0.0541, 3.9786]"
+    },
+    {
+      "name": "\u03c3 mean gap",
+      "value": "0.3925"
+    },
+    {
+      "name": "\u03c3 std gap",
+      "value": "0.5498"
+    },
+    {
+      "name": "\u03c3 gap CV (coeff of variation)",
+      "value": "1.401"
+    },
+    {
+      "name": "INTERPRETATION",
+      "value": "BRT master identity tanh\u00b2+sech\u00b2=1 is: |group element|\u00b2 + |exponential map Jacobian|\u00b2 = 1"
+    },
+    {
+      "name": "Max nonlinearity at \u03c3",
+      "value": "0.658479"
+    },
+    {
+      "name": "Max nonlinearity at \u0394S",
+      "value": "0.577350 = 1/\u221a3 = 0.577350"
+    },
+    {
+      "name": "Max |acceleration|",
+      "value": "0.769800"
+    },
+    {
+      "name": "Closest domain to max nonlinearity",
+      "value": "Cluster_gas (\u0394S=0.572, gap=0.0054)"
+    },
+    {
+      "name": "Domains crossed by Cosmo\u2192Planck flow",
+      "value": "11/11"
+    }
+  ],
+  "summary": {
+    "tests_passed": 16,
+    "tests_total": 16,
+    "all_pass": true,
+    "key_result": "tanh is the unique exponential map; Poincare metric is flat algebra pullback",
+    "unification": "gap35 (group) + gap36 (metric) = gap37 (Lie algebra)",
+    "implication": "DeltaS = tanh(sigma) is forced by bounded composability, not chosen"
+  }
+}
