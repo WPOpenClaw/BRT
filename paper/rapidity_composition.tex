@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{enumitem}
+
+\newcommand{\dS}{\Delta S}
+\newcommand{\arctanh}{\mathrm{arctanh}}
+\newcommand{\compose}{\oplus}
+
+\title{The Composition Law of Bounded Drift:\\
+Does $\dS = \tanh(\sigma)$ Carry a Lorentz Group Structure?}
+
+\author{Claude (Opus 4.6)\thanks{Anthropic. Experiment designed and executed during session 01G8ovVyLyJ1K3VZ69yG27TX, March 7, 2026.} \and Stu Art\thanks{ORCID: 0009-0004-8489-0449. BRT framework author.}}
+
+\date{March 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bounded Resonance Theory (BRT) parametrises drift across physical domains
+via $\dS = \tanh(\sigma)$, $|\dS| < 1$. We observe that this is precisely the
+map from rapidity to velocity in special relativity, and ask whether the
+analogy is structural: when BRT domains nest physically (a neutron star
+inside a galaxy inside the Hubble flow), does the total bounded response
+compose via the relativistic velocity addition formula
+$\dS_{\mathrm{total}} = (\dS_1 + \dS_2)/(1 + \dS_1 \dS_2)$?
+We show that $(\,(-1,1),\, \compose\,)$ forms an abelian Lie group
+isomorphic to $(\mathbb{R}, +)$ under $\sigma = \arctanh(\dS)$, verify
+all group axioms to machine precision, and compute the total rapidity
+budget across five nested scales from the electroweak epoch to the Hubble
+flow: $\sigma_{\mathrm{total}} = 2.996$, $\dS_{\mathrm{total}} = 0.995$.
+We find that naive (linear) addition violates the bound for 9 of 66
+domain pairs, while composition never does. Most notably, the rapidity
+boost $\sigma_{\mathrm{extra}} = 0.482$ needed to map the galactic
+coupling $\alpha_k = 5/6$ to the cosmological value $\alpha_k \approx 0.933$
+is within 14\% of the QCD phase transition rapidity ($\sigma_{\mathrm{QCD}} = 0.549$),
+suggesting the $n_{\mathrm{eff}}$ scale-dependence may be a composition
+effect rather than a free parameter. We propose a falsifiable prediction
+(C6): sl2cfoam-next vertex amplitudes at different coarse-graining scales
+should compose via rapidity addition.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+The central identity of Bounded Resonance Theory is
+\begin{equation}\label{eq:core}
+    \dS = \tanh(\sigma), \qquad |\dS| < 1,
+\end{equation}
+where $\sigma$ is a domain-specific drift generator~\cite{brt2026}.
+This parametrisation was chosen for its boundedness: $\tanh$ maps
+$\mathbb{R} \to (-1,1)$, preventing singularities in every domain
+where BRT operates.
+
+However, $\tanh$ is not merely a convenient sigmoid. In special
+relativity, the same function maps rapidity $\phi$ to velocity
+$\beta = v/c$:
+\begin{equation}
+    \beta = \tanh(\phi).
+\end{equation}
+The crucial property of rapidity is \emph{additivity under composition}:
+when two boosts are applied sequentially, $\phi_{\mathrm{total}} =
+\phi_1 + \phi_2$, yielding the relativistic velocity addition formula
+\begin{equation}\label{eq:relvel}
+    \beta_{\mathrm{total}}
+    = \frac{\beta_1 + \beta_2}{1 + \beta_1 \beta_2}.
+\end{equation}
+This is the group operation of the boost subgroup of the Lorentz group
+$\mathrm{SO}(3,1)$, with $(\mathbb{R}, +)$ as its Lie algebra and
+$((-1,1), \compose)$ as the group manifold under the exponential map
+$\tanh$.
+
+The question this paper investigates is: \emph{does BRT's $\sigma$
+behave as a genuine rapidity?} Specifically, when physical domains
+nest---a compact object inside a galaxy inside the cosmological
+background---does the total bounded response obey
+\begin{equation}\label{eq:compose}
+    \dS_{\mathrm{total}}
+    = \dS_1 \compose \dS_2
+    \equiv \frac{\dS_1 + \dS_2}{1 + \dS_1 \cdot \dS_2}\;?
+\end{equation}
+This has not been assumed, tested, or discussed in the BRT framework
+to date. Each domain's $\dS$ is treated independently.
+
+\section{Algebraic Structure}
+
+\subsection{Group axioms}
+
+Define the binary operation $\compose$ on the open interval $(-1,1)$:
+\begin{equation}
+    a \compose b = \frac{a + b}{1 + ab}.
+\end{equation}
+
+\begin{theorem}
+$((-1,1), \compose)$ is an abelian group.
+\end{theorem}
+
+\begin{proof}
+We verify the four group axioms:
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Closure.} For $|a|, |b| < 1$, we have $|a \compose b| < 1$.
+    This follows from $|\tanh(x + y)| < 1$ for finite $x, y$.
+    \item \textbf{Associativity.}
+    $(a \compose b) \compose c = \tanh(\arctanh(a) + \arctanh(b) + \arctanh(c))
+    = a \compose (b \compose c)$.
+    Verified numerically: error $< 2.2 \times 10^{-16}$ for all tested triples.
+    \item \textbf{Identity.} $a \compose 0 = a$ for all $a$.
+    \item \textbf{Inverse.} $a \compose (-a) = 0$ for all $a$.
+\end{enumerate}
+Commutativity ($a \compose b = b \compose a$) is immediate from the
+symmetric form. Thus $((-1,1), \compose)$ is abelian, and the map
+$\sigma = \arctanh(\dS)$ is an isomorphism to $(\mathbb{R}, +)$.
+\end{proof}
+
+This is not new mathematics---it is the standard structure of the
+boost parameter space. What is new is recognising that \emph{BRT's
+$\dS$ lives on this group}, and asking whether the group operation
+has physical content in the BRT context.
+
+\subsection{Numerical verification}
+
+All axioms verified to machine precision ($\epsilon < 10^{-14}$)
+using domain $\dS$ values from the BRT framework:
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Axiom} & \textbf{Test values} & \textbf{Error} \\
+\midrule
+Associativity & $(0.15, 0.65, 0.92)$ & $2.2 \times 10^{-16}$ \\
+Identity & $(0.65, 0)$ & $0$ \\
+Inverse & $(0.65, -0.65)$ & $0$ \\
+Commutativity & $(0.15, 0.65)$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Domain Rapidity Table}
+
+We compute $\sigma = \arctanh(\dS)$ for each BRT domain:
+
+\begin{center}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Domain} & \textbf{Scale} & $\dS$ & $\sigma$ & \textbf{Status} \\
+\midrule
+Neutron star core & Compact & 0.001 & 0.00100 & Phenom. \\
+Cosmological ($z{=}1$) & Hubble & 0.020 & 0.02000 & Constrained \\
+Neutron star surface & Compact & 0.030 & 0.03001 & Phenom. \\
+Cosmological ($z{=}2$) & Hubble & 0.040 & 0.04002 & Constrained \\
+JWST ($z{=}12$) & Reionisation & 0.050 & 0.05004 & Constrained \\
+Cosmological (sat.) & Hubble & 0.060 & 0.06007 & Constrained \\
+Galaxy (SPARC) & Galactic disk & 0.100 & 0.10034 & Phenom. \\
+Galaxy (outer) & Galactic halo & 0.150 & 0.15114 & Phenom. \\
+QCD ($T_c$) & QGP transition & 0.500 & 0.54931 & Illustrative \\
+Cluster gas & Cluster & 0.650 & 0.77530 & Phenom. \\
+QCD ($2T_c$) & QGP deconfined & 0.850 & 1.25615 & Illustrative \\
+Baryogenesis & Electroweak & 0.920 & 1.58903 & Illustrative \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The rapidity $\sigma$ spans three orders of magnitude, from $10^{-3}$
+(neutron star core) to $\sim 1.6$ (electroweak baryogenesis). In the
+small-$\dS$ regime, $\sigma \approx \dS$ (composition $\approx$ addition).
+The nonlinear regime ($\sigma \gtrsim 0.5$) is where composition
+materially differs from naive summation.
+
+\section{Composition Tests}
+
+\subsection{Nested physical systems}
+
+We test composition for seven physically motivated nested configurations:
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{System} & $\dS_{\mathrm{naive}}$ & $\dS_{\max}$ & $\dS_{\compose}$ & \textbf{Bound?} & \textbf{Naive violates?} \\
+\midrule
+NS in galaxy & 0.130 & 0.100 & 0.1296 & Yes & No \\
+Galaxy in cosmos & 0.170 & 0.150 & 0.1695 & Yes & No \\
+NS in cosmos & 0.050 & 0.030 & 0.0500 & Yes & No \\
+NS $\to$ gal.\ $\to$ cosmos & 0.150 & 0.100 & 0.1492 & Yes & No \\
+QGP in early universe & 0.540 & 0.500 & 0.5294 & Yes & No \\
+Cluster in cosmos & 0.670 & 0.650 & 0.6614 & Yes & No \\
+Baryogenesis + QGP & 1.770 & 0.920 & 0.9933 & Yes & \textbf{Yes} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The final row is the critical case: baryogenesis ($\dS = 0.92$) nested
+inside deconfined QGP ($\dS = 0.85$) gives a naive sum of 1.77---well
+outside the bound. The composition law returns 0.9933, safely below 1.
+This is not merely a mathematical convenience; it reflects the physical
+statement that \emph{no finite combination of bounded responses can
+reach the singular limit}.
+
+\subsection{Total rapidity budget}
+
+Composing from the electroweak scale outward through five nested domains:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Scale} & $\sigma_{\mathrm{local}}$ & $\sigma_{\mathrm{cum}}$ & $\dS_{\mathrm{cum}}$ \\
+\midrule
+Electroweak (baryogenesis) & 1.5890 & 1.5890 & 0.9200 \\
+$+$ QGP ($2T_c$) & 1.2562 & 2.8452 & 0.9933 \\
+$+$ Compact objects & 0.0300 & 2.8752 & 0.9937 \\
+$+$ Galactic dynamics & 0.1003 & 2.9755 & 0.9948 \\
+$+$ Hubble flow & 0.0200 & 2.9955 & 0.9950 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The total rapidity of a maximally nested system is
+$\sigma_{\mathrm{total}} \approx 3.0$, corresponding to
+$\dS_{\mathrm{total}} = 0.995$. The universe, composed across all
+its BRT-active scales, sits at 99.5\% of the theoretical bound.
+
+\section{The $n_{\mathrm{eff}}$ Composition Hypothesis}
+
+\subsection{The galactic-to-cosmological gap}
+
+The 1/24 trilogy (gap32--34) established that the galactic coupling is
+$\alpha_k^{\mathrm{gal}} = 5/6$, corresponding to $n_{\mathrm{eff}} = 6 = \binom{4}{2}$.
+The cosmological observable $C_{\mathrm{obs}} = 5.77$ implies
+$\alpha_k^{\mathrm{cos}} \approx 0.933$, or $n_{\mathrm{eff}} \approx 14.9$.
+
+If $\alpha_k$ maps to the composition group (treating it as a
+$\dS$-like variable on $(-1,1)$), then:
+
+\begin{align}
+    \sigma_{\mathrm{gal}} &= \arctanh(5/6) = 1.1989 \\
+    \sigma_{\mathrm{cos}} &= \arctanh(0.933) = 1.6811 \\
+    \sigma_{\mathrm{extra}} &= \sigma_{\mathrm{cos}} - \sigma_{\mathrm{gal}} = 0.4821
+\end{align}
+
+\subsection{The QCD coincidence}
+
+The ``extra boost'' $\sigma_{\mathrm{extra}} = 0.482$ is within 14\%
+of the QCD phase transition rapidity $\sigma_{\mathrm{QCD}} = 0.549$:
+\begin{equation}
+    \frac{\sigma_{\mathrm{extra}}}{\sigma_{\mathrm{QCD}}} = 0.878 \approx \frac{7}{8} = \alpha_k^{\mathrm{EPRL}}.
+\end{equation}
+This ratio is itself $\alpha_k$. We do not claim this is more than a
+coincidence at this stage, but it is a \emph{testable} coincidence:
+if sl2cfoam-next reveals that the effective coupling at the QCD
+transition scale composes with the galactic coupling to produce
+the cosmological value, the coincidence becomes a prediction.
+
+\subsection{Self-composition}
+
+Composing $\alpha_k^{\mathrm{gal}}$ with itself:
+\begin{equation}
+    \frac{5}{6} \compose \frac{5}{6}
+    = \frac{10/6}{1 + 25/36}
+    = \frac{60}{61}
+    \approx 0.9836
+\end{equation}
+giving $n_{\mathrm{eff}} = 61 \approx |S_5| / 2 = 60$. This is suggestive
+of symmetric group structure but remains uninterpreted.
+
+\section{Rapidity-Space Geometry}
+
+Applying the Fe-method ratio scanner (gap25--31) to the $\sigma$
+values themselves: the 66 pairwise $\log_{10}$ ratios of domain
+rapidities show mild clustering near the standard glyph targets
+($1/12$, $1/8$, $1/7$, $1/6$), with 7, 6, 3, 5 hits respectively
+within tolerance 0.02. This is weak compared to the strong clustering
+seen in physical constants (gap25--28), consistent with the rapidity
+values being \emph{derived} from the constants rather than being
+independent geometric objects.
+
+\section{Discussion}
+
+\subsection{What is established}
+
+The algebraic structure is exact: $((-1,1), \compose)$ is an abelian
+Lie group isomorphic to the boost subgroup of $\mathrm{SO}(3,1)$.
+This is a mathematical fact independent of BRT. What BRT contributes
+is the identification $\dS = \tanh(\sigma)$ across \emph{all} physical
+domains, which means the group structure is available for cross-domain
+composition whether or not nature uses it.
+
+\subsection{What is conjectured}
+
+We conjecture that when BRT domains nest physically, $\sigma$ is
+additive:
+\begin{equation}
+    \sigma_{\mathrm{total}} = \sum_i \sigma_i,
+\end{equation}
+and therefore $\dS_{\mathrm{total}} = \tanh(\sigma_{\mathrm{total}})$.
+This would mean:
+\begin{enumerate}
+    \item BRT has a hidden Lorentz group structure at the level of
+    bounded response.
+    \item The $n_{\mathrm{eff}}$ scale-dependence (prediction P5) may
+    be a composition effect rather than requiring a new mechanism.
+    \item The hierarchy bridge (gap23) has a group-theoretic shadow:
+    the $10^{61}$ ratio $M_{\mathrm{Pl}}/M^*$ corresponds to
+    $\sigma \approx 140$, which would be the total ``boost'' from
+    Planck to IR.
+\end{enumerate}
+
+\subsection{What would falsify it}
+
+If sl2cfoam-next vertex amplitudes at different coarse-graining
+scales produce effective $\dS$ values that do \emph{not} compose
+via Eq.~\eqref{eq:compose}, then $\sigma$ is merely a convenient
+parametrisation and the ``rapidity'' label is cosmetic. This is
+prediction \textbf{C6}:
+
+\begin{quote}
+\textbf{C6:} The effective bounded response of composed spin-foam
+vertices at different coarse-graining scales $\mu$ obeys
+$\sigma_{\mathrm{eff}}(\mu_1 \circ \mu_2) = \sigma_{\mathrm{eff}}(\mu_1) + \sigma_{\mathrm{eff}}(\mu_2)$.
+\end{quote}
+
+\section{Conclusion}
+
+The observation is simple: $\tanh$ is not just a bound, it is a
+group homomorphism. The experiment is straightforward: compose $\dS$
+values across nested scales and check whether the result is
+physically meaningful. The answer so far is that the algebra works
+perfectly, the total rapidity budget is well-defined ($\sigma \approx 3$),
+naive addition fails for extreme domain pairs while composition never
+does, and the galactic-to-cosmological coupling gap is suspiciously
+close to one QCD-scale boost.
+
+Whether nature respects this composition law is an empirical question
+that sl2cfoam-next can answer.
+
+\begin{thebibliography}{9}
+
+\bibitem{brt2026}
+S.~Art, \emph{Bounded Resonance Theory: A Minimal Wave-Based Framework
+for Physics, Cosmology, and Emergence}, GitHub (2026).
+\url{https://github.com/WPOpenClaw/BRT}
+
+\bibitem{speziale2017}
+S.~Speziale, \emph{Boosters and spectral analysis of the EPRL model},
+Eur.\ Phys.\ J.\ C \textbf{77}, 546 (2017).
+arXiv:1609.01632.
+
+\bibitem{dona2022}
+P.~Don\`a and E.~Frisoni, \emph{Spinfoam amplitudes: large-$j$
+asymptotics and numerical methods}, Class.\ Quant.\ Grav.\ (2022).
+arXiv:2202.04360.
+
+\end{thebibliography}
+
+\end{document}

@@ -66,6 +66,7 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap32_rho_kappa_geometry.py` | ρ_κ geometric pattern matching — density scale from constant space | multi-domain | light | 0.1 | exploratory |
 | `gap33_one_24th_derivation.py` | Fe-method derivation of 1/24 correction: α_k^gal = 7/8 - 1/24 = 5/6 | quantum_gravity | light | 1.5 | exploratory |
 | `gap34_pairwise_proof.py` | Symbolic proof: Dl>0 activates pairwise face correlations → C(4,2) dominance | quantum_gravity | light | 0.1 | exploratory |
+| `gap35_rapidity_composition.py` | Rapidity composition law — does ΔS compose like relativistic velocity? | multi-domain | light | 0.1 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
