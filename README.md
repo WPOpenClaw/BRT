@@ -624,14 +624,34 @@ The installer will:
 | `--auto` | Non-interactive mode — skip all confirmation prompts (for CI) |
 | `--uninstall` | Remove all installed components (Julia, sl2cfoam, venv, CUDA artifacts) |
 
-After installation, open a new terminal (or `source ~/BRT/env.sh`) and verify:
+After installation, open a new terminal (or `source ~/BRT/env.sh`) and run:
 
 ```bash
 cd ~/BRT
-source .venv/bin/activate
-python scripts/run_pipeline.py --tier light   # Run the science pipeline
-npm run dev                                    # Start the web app
+bash run_brt.sh             # Run the full science pipeline in priority order
+bash push_results.sh --force-main   # Push results to GitHub
+npm run dev                 # Start the web app
 ```
+
+**`run_brt.sh` options:**
+
+| Flag | What it runs | Estimated time |
+|------|-------------|----------------|
+| `--light` | Light tier + export | ~12 min |
+| *(default)* | Light + moderate + export | ~55 min |
+| `--heavy` | All tiers including heavy | ~150 min |
+| `--verify` | Add verification pass | +15 min |
+| `--all` | Heavy + verify (full run) | ~165 min |
+
+Scripts run in priority order: core derived results first, then observational constraints, discovery engine (Fe/C/Si scanner), remaining light, moderate, heavy. Results export to `public/results/` and `src/data/python-results/`.
+
+**`push_results.sh` options:**
+
+| Flag | Behaviour |
+|------|-----------|
+| *(default)* | Push to a `results/<timestamp>` branch |
+| `--force-main` | Commit and push directly to main |
+| `--to-main` | Push branch then merge into main |
 
 Full log is written to `~/BRT_install.log` for troubleshooting.
 
