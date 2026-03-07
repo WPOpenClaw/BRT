@@ -2,36 +2,42 @@
 """
 gap9_sparc.py — BRT rotation curve fit for SPARC galaxies
 
-BRT acceleration-driven model:
+BRT geometric model (density-based σ via Poisson inversion):
     V²_BRT(r) = V²_bar(r) × [1 + k × ΔS(r)]
-    ΔS(r) = tanh(a₀_BRT / g_bar(r))
+    ΔS(r) = tanh(ρ_κ / ρ_bar(r))
 
 where:
-    g_bar(r) = V²_bar(r) / r       (baryonic gravitational acceleration)
-    a₀_BRT = critical acceleration  (analogous to MOND's a₀)
-    k = coupling strength            (max velocity² boost when ΔS → 1)
+    ρ_bar(r) = baryonic density from Poisson inversion of V_bar(r)
+             = (1/4πG) × (1/r²) × d(r² g_bar)/dr,  g_bar = V²_bar/r
+    ρ_κ = critical density scale (below which bounded response activates)
+    k = coupling strength (max velocity² boost when ΔS → 1)
 
-Key insight: ΔS is driven by the local acceleration, not overdensity.
-In low-acceleration regimes (large r), a₀/g_bar → large, ΔS → 1, maximum boost.
-In high-acceleration regimes (small r), a₀/g_bar → 0, ΔS → 0, Newtonian recovery.
-This gives the correct radial dependence for flat rotation curves.
+σ generator is a density ratio — geometric, not force-based.
+Cosmology: σ ∝ ρ/ρ_c  (high density → departure from GR at bounce)
+Galaxies:  σ ∝ ρ_κ/ρ   (low density → departure from GR in outer halo)
+Same bounded-response geometry, opposite regime of the saturation curve.
+
+In dense inner regions: ρ_bar >> ρ_κ, σ → 0, ΔS → 0, GR recovered.
+In dilute outer regions: ρ_bar << ρ_κ, σ → large, ΔS → 1, maximum boost.
+The radial density falloff naturally produces flat rotation curves.
 
 Structurally different from MOND:
-    MOND: ν(x) = 0.5 + 0.5√(1 + 4/x)     — algebraic, divergent as x → 0
-    BRT:  ν(x) = 1 + k × tanh(1/x)         — bounded, saturates at 1+k
+    MOND: modifies the force law g_obs = g_bar × ν(x)  — force-carrier paradigm
+    BRT:  modifies the metric response V² = V²_bar × [1 + k·tanh(σ)] — geometric paradigm
 
 Data: SPARC (Lelli, McGaugh, Schombert 2016, AJ 152, 157)
   175 galaxies with full radial rotation curves from data/external/SPARC/.
   Falls back to 5 representative galaxies if SPARC files not found.
 
 Comparison models:
-  1. BRT (acceleration): V² = V²_bar × [1 + k × tanh(a₀_BRT/g_bar)]  [2 params: k, a₀_BRT]
-  2. BRT (overdensity):  V = V_bar × (1 + k × (1 − exp(-ΔS(δ))))     [3 params: k, δ₀, α_r]
-  3. MOND: g_obs = g_bar × ν(g_bar/a₀)                                [1 param: a₀]
+  1. BRT (geometric):    V² = V²_bar × [1 + k × tanh(ρ_κ/ρ_bar)]     [2 params: k, ρ_κ]
+  2. BRT (overdensity):  V = V_bar × (1 + k × (1 − exp(-ΔS(δ))))      [3 params: k, δ₀, α_r]
+  3. MOND: g_obs = g_bar × ν(g_bar/a₀)                                 [1 param: a₀]
 """
 
 import numpy as np
 from scipy.optimize import minimize
+from scipy.interpolate import CubicSpline
 import sys
 from pathlib import Path
 
@@ -142,22 +148,54 @@ fallback_galaxies = [
 # MODELS
 # ══════════════════════════════════════════════════════════════════════
 
-# ── BRT acceleration-driven (NEW) ────────────────────────────────────
+# ── BRT geometric (density-based σ via Poisson inversion) ────────────
 
-def V_brt_accel(V_bar, r_kpc, k, a0_brt):
-    """Acceleration-driven BRT: V² = V²_bar × [1 + k × tanh(a₀_BRT / g_bar)].
+def compute_density_profile(V_bar, r_kpc):
+    """Poisson inversion: ρ_bar(r) from V_bar(r).
 
-    g_bar = V²_bar / r is the baryonic acceleration at radius r.
-    ΔS(r) = tanh(a₀_BRT / g_bar) — bounded response to acceleration deficit.
-
-    - g_bar >> a₀: ΔS → 0, V → V_bar (Newtonian recovery)
-    - g_bar << a₀: ΔS → 1, V² → V²_bar × (1+k) (maximum bounded boost)
-    - g_bar = a₀: ΔS = tanh(1) ≈ 0.76 (transition regime)
+    Uses CubicSpline for stable derivatives (same pattern as gap5_ms_bounce.py).
+    Returns (density_kg_m3, valid_mask) or None if too few points.
     """
     r_m = r_kpc * _KPC_M
-    g_bar = np.where(V_bar > 0, (V_bar * 1e3)**2 / r_m, 1e-20)
-    deltaS = np.tanh(a0_brt / g_bar)
-    V2_boost = (V_bar * 1e3)**2 * (1 + k * deltaS)
+    V_ms = V_bar * 1e3  # km/s → m/s
+
+    # g_bar = V²_bar / r (metric potential gradient, weak-field limit)
+    valid = (r_m > 0) & (V_ms > 0)
+    if np.sum(valid) < 4:
+        return None
+
+    g_bar = V_ms[valid]**2 / r_m[valid]
+
+    # Spline g_bar(r) for stable derivative
+    g_spl = CubicSpline(r_m[valid], g_bar)
+    dg_dr = g_spl(r_m[valid], 1)  # analytic first derivative from spline
+
+    # Spherical Poisson: ρ = (1/4πG) × (1/r²) × d(r²g)/dr
+    #                      = (1/4πG) × (2g/r + dg/dr)
+    rho = (1.0 / (4.0 * np.pi * _G)) * (2.0 * g_bar / r_m[valid] + dg_dr)
+
+    # Physical density must be non-negative; clip to floor
+    rho = np.maximum(rho, 1e-30)
+
+    return rho, valid
+
+
+def V_brt_geometric(V_bar, r_kpc, k, rho_kappa, rho_profile, valid_mask):
+    """Geometric BRT: V² = V²_bar × [1 + k × tanh(ρ_κ / ρ_bar(r))].
+
+    σ(r) = ρ_κ / ρ_bar(r)  — density ratio (geometric, not force-based)
+    ΔS(r) = tanh(σ(r))      — bounded response
+
+    ρ_bar(r) from Poisson inversion of V_bar(r).
+    ρ_κ = critical density scale (free parameter, geometric).
+
+    - ρ_bar >> ρ_κ (dense): σ → 0, ΔS → 0, GR recovered
+    - ρ_bar << ρ_κ (dilute): σ → large, ΔS → 1, bounded boost
+    """
+    sigma = rho_kappa / rho_profile
+    deltaS = np.tanh(sigma)
+    V_ms = V_bar[valid_mask] * 1e3
+    V2_boost = V_ms**2 * (1.0 + k * deltaS)
     return np.sqrt(np.maximum(V2_boost, 0)) / 1e3
 
 
@@ -187,24 +225,33 @@ def V_mond_radial(V_bar, r_kpc, a0=_A0_MOND):
 # FITTERS
 # ══════════════════════════════════════════════════════════════════════
 
-def fit_brt_accel(rc, Vbar):
-    """Fit acceleration-driven BRT. Free params: k, a₀_BRT (2 params)."""
+def fit_brt_geometric(rc, Vbar):
+    """Fit geometric BRT. Free params: k, ρ_κ (2 params).
+
+    Pre-computes density profile via Poisson inversion, then fits
+    the density-ratio σ generator.
+    """
     r = rc["r_kpc"]
     Vobs = rc["Vobs"]
     errV = rc["errV"]
 
-    def chi2(params):
-        k, log_a0 = params
-        if k < 0.01 or k > 20 or log_a0 < -12 or log_a0 > -8:
-            return 1e10
-        a0 = 10**log_a0
-        Vpred = V_brt_accel(Vbar, r, k, a0)
-        safe_err = np.maximum(errV, 1.0)
-        return np.sum(((Vpred - Vobs) / safe_err)**2)
+    density_result = compute_density_profile(Vbar, r)
+    if density_result is None:
+        return None, None, None
+    rho_profile, valid_mask = density_result
 
-    result = minimize(chi2, [1.0, -9.9], method='Nelder-Mead',
+    def chi2(params):
+        k, log_rho_k = params
+        if k < 0.01 or k > 20 or log_rho_k < -30 or log_rho_k > -18:
+            return 1e10
+        rho_k = 10**log_rho_k
+        Vpred = V_brt_geometric(Vbar, r, k, rho_k, rho_profile, valid_mask)
+        safe_err = np.maximum(errV[valid_mask], 1.0)
+        return np.sum(((Vpred - Vobs[valid_mask]) / safe_err)**2)
+
+    result = minimize(chi2, [1.0, -24.0], method='Nelder-Mead',
                       options={"maxiter": 10000, "xatol": 1e-8, "fatol": 1e-8})
-    return result
+    return result, rho_profile, valid_mask
 
 
 def fit_brt_overdensity(rc, Vbar):
@@ -260,7 +307,7 @@ if __name__ == "__main__":
 
     print("=" * 70)
     print("BRT SPARC Rotation Curve Analysis")
-    print("  Three-way: BRT(accel) vs BRT(overdensity) vs MOND")
+    print("  Three-way: BRT(geometric) vs BRT(overdensity) vs MOND")
     print("=" * 70)
 
     if use_full_sparc:
@@ -274,7 +321,7 @@ if __name__ == "__main__":
         valid_galaxies = None
 
     print("\nModels:")
-    print("  BRT(accel):       V² = V²_bar × [1 + k × tanh(a₀_BRT/g_bar)]  [2 params]")
+    print("  BRT(geometric):   V² = V²_bar × [1 + k × tanh(ρ_κ/ρ_bar)]     [2 params]")
     print("  BRT(overdensity): V = V_bar × (1 + k × (1-exp(-ΔS(δ))))        [3 params]")
     print("  MOND:             g_obs = g_bar × ν(g_bar/a₀)                   [1 param]")
 
@@ -283,7 +330,7 @@ if __name__ == "__main__":
         print("[1] Per-galaxy rotation curve fits")
         print("=" * 70)
 
-        accel_results = []
+        geometric_results = []
         overdensity_results = []
         mond_results = []
         rar_gobs = []
@@ -300,11 +347,15 @@ if __name__ == "__main__":
             Vbar = compute_Vbar(rc)
             n_pts = len(rc["r_kpc"])
 
-            # BRT acceleration-driven (2 params)
-            res_a = fit_brt_accel(rc, Vbar)
-            k_a, log_a0_a = res_a.x
-            chi2_a = res_a.fun
-            dof_a = max(1, n_pts - 2)
+            # BRT geometric (density-based σ, 2 params)
+            res_g, rho_profile, valid_mask = fit_brt_geometric(rc, Vbar)
+            if res_g is None:
+                skipped.append(gname + " (too few pts for Poisson)")
+                continue
+            k_g, log_rho_k = res_g.x
+            chi2_g = res_g.fun
+            n_valid = int(np.sum(valid_mask))
+            dof_g = max(1, n_valid - 2)
 
             # BRT overdensity (3 params)
             res_o = fit_brt_overdensity(rc, Vbar)
@@ -318,10 +369,10 @@ if __name__ == "__main__":
             chi2_m = res_m.fun
             dof_m = max(1, n_pts - 1)
 
-            accel_results.append({
-                "name": gname, "n_pts": n_pts,
-                "k": float(k_a), "a0_brt": float(10**log_a0_a),
-                "chi2": float(chi2_a), "chi2_dof": float(chi2_a / dof_a),
+            geometric_results.append({
+                "name": gname, "n_pts": n_pts, "n_valid": n_valid,
+                "k": float(k_g), "rho_kappa": float(10**log_rho_k),
+                "chi2": float(chi2_g), "chi2_dof": float(chi2_g / dof_g),
                 "Vflat": ginfo["Vflat"], "eVflat": ginfo["eVflat"]
             })
             overdensity_results.append({
@@ -342,62 +393,62 @@ if __name__ == "__main__":
             rar_gobs.extend(g_obs.tolist())
             rar_gbar.extend(g_bar.tolist())
 
-        n_fit = len(accel_results)
+        n_fit = len(geometric_results)
         print(f"\n  Fitted: {n_fit} galaxies, Skipped: {len(skipped)}")
 
         # Per-galaxy table
-        print(f"\n  {'Galaxy':12s} {'Npts':>5s} | {'χ²/dof_A':>9s} {'k_A':>6s} {'a0_BRT':>10s}"
+        print(f"\n  {'Galaxy':12s} {'Npts':>5s} | {'χ²/dof_G':>9s} {'k_G':>6s} {'ρ_κ':>10s}"
               f" | {'χ²/dof_O':>9s} | {'χ²/dof_M':>9s} | {'Winner':>8s}")
         print("  " + "-" * 90)
 
-        accel_wins = 0
+        geometric_wins = 0
         overdensity_wins = 0
         mond_wins = 0
-        for ar_r, odr, mr in zip(accel_results, overdensity_results, mond_results):
-            scores = {"BRT_acc": ar_r["chi2_dof"], "BRT_ovd": odr["chi2_dof"], "MOND": mr["chi2_dof"]}
+        for gr, odr, mr in zip(geometric_results, overdensity_results, mond_results):
+            scores = {"BRT_geo": gr["chi2_dof"], "BRT_ovd": odr["chi2_dof"], "MOND": mr["chi2_dof"]}
             winner = min(scores, key=scores.get)
-            if winner == "BRT_acc":
-                accel_wins += 1
+            if winner == "BRT_geo":
+                geometric_wins += 1
             elif winner == "BRT_ovd":
                 overdensity_wins += 1
             else:
                 mond_wins += 1
-            print(f"  {ar_r['name']:12s} {ar_r['n_pts']:5d} | {ar_r['chi2_dof']:9.2f} "
-                  f"{ar_r['k']:6.2f} {ar_r['a0_brt']:10.2e}"
+            print(f"  {gr['name']:12s} {gr['n_pts']:5d} | {gr['chi2_dof']:9.2f} "
+                  f"{gr['k']:6.2f} {gr['rho_kappa']:10.2e}"
                   f" | {odr['chi2_dof']:9.2f} | {mr['chi2_dof']:9.2f} | {winner:>8s}")
 
         # Global statistics
-        a_chi2_total = sum(r["chi2"] for r in accel_results)
+        g_chi2_total = sum(r["chi2"] for r in geometric_results)
         o_chi2_total = sum(r["chi2"] for r in overdensity_results)
         m_chi2_total = sum(r["chi2"] for r in mond_results)
-        a_dof_total = sum(max(1, r["n_pts"] - 2) for r in accel_results)
+        g_dof_total = sum(max(1, r.get("n_valid", r["n_pts"]) - 2) for r in geometric_results)
         o_dof_total = sum(max(1, r["n_pts"] - 3) for r in overdensity_results)
         m_dof_total = sum(max(1, r["n_pts"] - 1) for r in mond_results)
 
         print(f"\n  {'='*70}")
         print(f"  SUMMARY ({n_fit} galaxies)")
         print(f"  {'='*70}")
-        print(f"  BRT(accel)       total χ² = {a_chi2_total:10.1f}, dof = {a_dof_total:5d}, "
-              f"χ²/dof = {a_chi2_total/a_dof_total:.3f}  [2 params]")
+        print(f"  BRT(geometric)   total χ² = {g_chi2_total:10.1f}, dof = {g_dof_total:5d}, "
+              f"χ²/dof = {g_chi2_total/g_dof_total:.3f}  [2 params: k, ρ_κ]")
         print(f"  BRT(overdensity) total χ² = {o_chi2_total:10.1f}, dof = {o_dof_total:5d}, "
               f"χ²/dof = {o_chi2_total/o_dof_total:.3f}  [3 params]")
         print(f"  MOND             total χ² = {m_chi2_total:10.1f}, dof = {m_dof_total:5d}, "
               f"χ²/dof = {m_chi2_total/m_dof_total:.3f}  [1 param]")
         print("\n  Per-galaxy wins:")
-        print(f"    BRT(accel):       {accel_wins}/{n_fit} ({100*accel_wins/n_fit:.0f}%)")
+        print(f"    BRT(geometric):   {geometric_wins}/{n_fit} ({100*geometric_wins/n_fit:.0f}%)")
         print(f"    BRT(overdensity): {overdensity_wins}/{n_fit} ({100*overdensity_wins/n_fit:.0f}%)")
         print(f"    MOND:             {mond_wins}/{n_fit} ({100*mond_wins/n_fit:.0f}%)")
 
         # Parameter distributions
-        k_vals = np.array([r["k"] for r in accel_results])
-        a0_brt_vals = np.array([r["a0_brt"] for r in accel_results])
-        print("\n  BRT(accel) k distribution:")
+        k_vals = np.array([r["k"] for r in geometric_results])
+        rho_k_vals = np.array([r["rho_kappa"] for r in geometric_results])
+        print("\n  BRT(geometric) k distribution:")
         print(f"    mean ± std: {np.mean(k_vals):.3f} ± {np.std(k_vals):.3f}")
         print(f"    median: {np.median(k_vals):.3f}")
         print(f"    range: [{np.min(k_vals):.3f}, {np.max(k_vals):.3f}]")
-        print("\n  BRT(accel) a₀_BRT distribution:")
-        print(f"    mean ± std: {np.mean(a0_brt_vals):.2e} ± {np.std(a0_brt_vals):.2e}")
-        print(f"    median: {np.median(a0_brt_vals):.2e}")
+        print("\n  BRT(geometric) ρ_κ distribution (kg/m³):")
+        print(f"    mean ± std: {np.mean(rho_k_vals):.2e} ± {np.std(rho_k_vals):.2e}")
+        print(f"    median: {np.median(rho_k_vals):.2e}")
 
         a0_vals = np.array([r["a0"] for r in mond_results])
         print("\n  MOND a₀ distribution:")
@@ -417,9 +468,9 @@ if __name__ == "__main__":
             log_ratio = np.log10(rar_gobs / rar_gbar)
             print(f"    log10(g_obs/g_bar) mean ± std: {np.mean(log_ratio):.3f} ± {np.std(log_ratio):.3f}")
 
-        # Use accel model as primary BRT for export
-        brt_results = accel_results
-        brt_wins = accel_wins
+        # Use geometric model as primary BRT for export
+        brt_results = geometric_results
+        brt_wins = geometric_wins
 
     else:
         # ── Fallback mode ──
@@ -452,14 +503,14 @@ if __name__ == "__main__":
 
         brt_results = [{"name": g["name"], "k": k_glob, "chi2": chi2_brt,
                         "Vflat": g["V_obs"]} for g in fallback_galaxies]
-        accel_results = brt_results
+        geometric_results = brt_results
         overdensity_results = brt_results
         mond_results = []
         rar_gobs = np.array([])
         rar_gbar = np.array([])
         n_fit = n_gal
         brt_wins = n_gal
-        accel_wins = n_gal
+        geometric_wins = n_gal
         overdensity_wins = 0
         mond_wins = 0
 
@@ -477,11 +528,11 @@ if __name__ == "__main__":
                        else "hardcoded fallback (5 galaxies)",
         "n_galaxies_fit": n_fit,
         "models": {
-            "brt_accel": {
-                "description": "V^2 = V^2_bar * [1 + k * tanh(a0_BRT/g_bar)]",
+            "brt_geometric": {
+                "description": "V^2 = V^2_bar * [1 + k * tanh(rho_kappa/rho_bar)]",
                 "n_params": 2,
-                "results": accel_results[:20] if use_full_sparc else accel_results,
-                "wins": accel_wins,
+                "results": geometric_results[:20] if use_full_sparc else geometric_results,
+                "wins": geometric_wins,
             },
             "brt_overdensity": {
                 "description": "V = V_bar * (1 + k * (1-exp(-dS(delta))))",
@@ -497,19 +548,19 @@ if __name__ == "__main__":
             },
         },
         "summary": {
-            "accel_wins": accel_wins,
+            "geometric_wins": geometric_wins,
             "overdensity_wins": overdensity_wins,
             "mond_wins": mond_wins,
         }
     }
 
     if use_full_sparc:
-        output["summary"]["brt_accel_chi2_dof"] = float(a_chi2_total / a_dof_total)
+        output["summary"]["brt_geometric_chi2_dof"] = float(g_chi2_total / g_dof_total)
         output["summary"]["brt_overdensity_chi2_dof"] = float(o_chi2_total / o_dof_total)
         output["summary"]["mond_chi2_dof"] = float(m_chi2_total / m_dof_total)
-        output["summary"]["k_accel_mean"] = float(np.mean(k_vals))
-        output["summary"]["k_accel_std"] = float(np.std(k_vals))
-        output["summary"]["a0_brt_median"] = float(np.median(a0_brt_vals))
+        output["summary"]["k_geometric_mean"] = float(np.mean(k_vals))
+        output["summary"]["k_geometric_std"] = float(np.std(k_vals))
+        output["summary"]["rho_kappa_median"] = float(np.median(rho_k_vals))
         output["summary"]["a0_mond_median"] = float(np.median(a0_vals))
         output["rar"] = {
             "n_points": len(rar_gobs),
