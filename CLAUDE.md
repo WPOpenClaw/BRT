@@ -176,6 +176,9 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
   - **Open question:** C_obs = 5.77 implies n_eff ≈ 14.9, not 6. Pair activation appears scale-dependent (full at galactic, partial at cosmological). sl2cfoam-next should resolve — 5 falsifiable predictions in gap34.
   - **Not yet in SOURCE_OF_TRUTH.md** — status is exploratory pending sl2cfoam-next confirmation
 - Master solace chain: 69 blocks (67 original + gap33 + gap34). Re-anchor after adding new result files.
+- **gap21 is now the symbolic↔numerical bridge:** Updated with glyph compression analysis confirming V(j,Δl) = ⟨j+Δl⟩ identity. JSON exports refreshed. This script connects the EPRL vertex structure (gap14-16) to the ratio scanner (gap25-31).
+- **The Fe-method ratio scanner (gap25-31) is a discovery engine, not just validation.** It discovered the 1/24 correction, located the combinatorial structure, and surfaced ρ_κ before any explanation existed. Treat it as a first-class research tool.
+- **Next major research question:** The n_eff scale-dependence activation curve. Why n_eff = 6 at galactic scale but ~15 at cosmological? This is where sl2cfoam-next enters — it should compute the coarse-graining-dependent effective pair activation fraction.
 
 ## Common Commands
 
