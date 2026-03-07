@@ -3,7 +3,7 @@
   "status": "DERIVED",
   "domain": "quantum_gravity",
   "tier": "light",
-  "total_wall_clock_s": 0.01,
+  "total_wall_clock_s": 0.0,
   "inputs": {
     "gamma_immirzi": 0.2375329572,
     "H0_km_s_Mpc": 67.36,

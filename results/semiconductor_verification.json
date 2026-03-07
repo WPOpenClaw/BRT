@@ -1,14 +1,14 @@
 {
-  "chain_id": "SEMI-VERIFY-20260304",
+  "chain_id": "SEMI-VERIFY-20260307",
   "chain_prefix": "SEMI-VERIFY",
-  "date": "20260304",
+  "date": "20260307",
   "block_count": 10,
   "blocks": [
     {
       "filename": "semi.V_T_at_300K_[mV].solace",
-      "chain_id": "SEMI-VERIFY-20260304-001",
-      "hash": "c9612e9582b0b5486371ffc1854b776f872e57c4ec25b709f1f7ac06b2397014",
-      "timestamp": "2026-03-04T14:12:01Z",
+      "chain_id": "SEMI-VERIFY-20260307-001",
+      "hash": "ce7823db02944087e80093262448af76f556c808832c4ae4617f646df9391a56",
+      "timestamp": "2026-03-07T16:39:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "V_T at 300K [mV]",
@@ -18,15 +18,15 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "TIMESTAMP": "2026-03-04T14:12:01Z",
-        "CHAIN ID": "SEMI-VERIFY-20260304-001"
+        "TIMESTAMP": "2026-03-07T16:39:56Z",
+        "CHAIN ID": "SEMI-VERIFY-20260307-001"
       }
     },
     {
       "filename": "semi.kT_at_300K_[eV].solace",
-      "chain_id": "SEMI-VERIFY-20260304-002",
-      "hash": "6225c95eaea8f670ea021b4167663397fba3b18454f51b2bb5dd62cd2ea50fa4",
-      "timestamp": "2026-03-04T14:12:01Z",
+      "chain_id": "SEMI-VERIFY-20260307-002",
+      "hash": "464bbb6a94308325ea46a5ca9e7ed4f07686cf5f423508b80ec2dc44cbff212c",
+      "timestamp": "2026-03-07T16:39:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "kT at 300K [eV]",
@@ -36,16 +36,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "c9612e9582b0b5486371ffc1854b776f872e57c4ec25b709f1f7ac06b2397014",
-        "TIMESTAMP": "2026-03-04T14:12:01Z",
-        "CHAIN ID": "SEMI-VERIFY-20260304-002"
+        "PREV_HASH": "ce7823db02944087e80093262448af76f556c808832c4ae4617f646df9391a56",
+        "TIMESTAMP": "2026-03-07T16:39:56Z",
+        "CHAIN ID": "SEMI-VERIFY-20260307-002"
       }
     },
     {
       "filename": "semi.GaN_Si_band_gap_ratio.solace",
-      "chain_id": "SEMI-VERIFY-20260304-003",
-      "hash": "33486595ce2987a67199eaebe110343b01c32d19e3af3248f77d763056f2aeb7",
-      "timestamp": "2026-03-04T14:12:01Z",
+      "chain_id": "SEMI-VERIFY-20260307-003",
+      "hash": "687b4f15f1cdcf3f39fcf848dbeb6cbd840b71f67a857c38f04f5b840ff5d92b",
+      "timestamp": "2026-03-07T16:39:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "GaN/Si band gap ratio",
@@ -55,16 +55,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "6225c95eaea8f670ea021b4167663397fba3b18454f51b2bb5dd62cd2ea50fa4",
-        "TIMESTAMP": "2026-03-04T14:12:01Z",
-        "CHAIN ID": "SEMI-VERIFY-20260304-003"
+        "PREV_HASH": "464bbb6a94308325ea46a5ca9e7ed4f07686cf5f423508b80ec2dc44cbff212c",
+        "TIMESTAMP": "2026-03-07T16:39:56Z",
+        "CHAIN ID": "SEMI-VERIFY-20260307-003"
       }
     },
     {
       "filename": "semi.Fermi_offset_[meV].solace",
-      "chain_id": "SEMI-VERIFY-20260304-004",
-      "hash": "ac1af07e9bee6f61e891fbb141325eed4c0232258f132e04f24b196ed5d19d8b",
-      "timestamp": "2026-03-04T14:12:01Z",
+      "chain_id": "SEMI-VERIFY-20260307-004",
+      "hash": "db40cb0528c20573f80b739285eac061692bd93401333b505b3845f3881ce011",
+      "timestamp": "2026-03-07T16:39:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Fermi offset [meV]",
@@ -74,16 +74,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "33486595ce2987a67199eaebe110343b01c32d19e3af3248f77d763056f2aeb7",
-        "TIMESTAMP": "2026-03-04T14:12:01Z",
-        "CHAIN ID": "SEMI-VERIFY-20260304-004"
+        "PREV_HASH": "687b4f15f1cdcf3f39fcf848dbeb6cbd840b71f67a857c38f04f5b840ff5d92b",
+        "TIMESTAMP": "2026-03-07T16:39:56Z",
+        "CHAIN ID": "SEMI-VERIFY-20260307-004"
       }
     },
     {
       "filename": "semi.Diode_I_Is_at_0.6V.solace",
-      "chain_id": "SEMI-VERIFY-20260304-005",
-      "hash": "4389e567c178e549924966c1001af88977f3f4f6b91153f44d0f4abe986bfdcf",
-      "timestamp": "2026-03-04T14:12:01Z",
+      "chain_id": "SEMI-VERIFY-20260307-005",
+      "hash": "e027d4a16f3362b917848be3bf8b94d19089a56ec00bbf1b91e24481783d5e7f",
+      "timestamp": "2026-03-07T16:39:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Diode I/Is at 0.6V",
@@ -93,16 +93,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "ac1af07e9bee6f61e891fbb141325eed4c0232258f132e04f24b196ed5d19d8b",
-        "TIMESTAMP": "2026-03-04T14:12:01Z",
-        "CHAIN ID": "SEMI-VERIFY-20260304-005"
+        "PREV_HASH": "db40cb0528c20573f80b739285eac061692bd93401333b505b3845f3881ce011",
+        "TIMESTAMP": "2026-03-07T16:39:56Z",
+        "CHAIN ID": "SEMI-VERIFY-20260307-005"
       }
     },
     {
       "filename": "semi.D_electron_[cm\u00b2_s].solace",
-      "chain_id": "SEMI-VERIFY-20260304-006",
-      "hash": "bb5fbb11fad8bb068e5d5fe6388dfbf40b7b9a8f6f6d4d1963d3cd28b708217b",
-      "timestamp": "2026-03-04T14:12:01Z",
+      "chain_id": "SEMI-VERIFY-20260307-006",
+      "hash": "afd12ac1b458a682715dcc08f6676648006daa36d0047ef45d04fa61a1a79f71",
+      "timestamp": "2026-03-07T16:39:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "D_electron [cm\u00b2/s]",
@@ -112,16 +112,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "4389e567c178e549924966c1001af88977f3f4f6b91153f44d0f4abe986bfdcf",
-        "TIMESTAMP": "2026-03-04T14:12:01Z",
-        "CHAIN ID": "SEMI-VERIFY-20260304-006"
+        "PREV_HASH": "e027d4a16f3362b917848be3bf8b94d19089a56ec00bbf1b91e24481783d5e7f",
+        "TIMESTAMP": "2026-03-07T16:39:56Z",
+        "CHAIN ID": "SEMI-VERIFY-20260307-006"
       }
     },
     {
       "filename": "semi.D_hole_[cm\u00b2_s].solace",
-      "chain_id": "SEMI-VERIFY-20260304-007",
-      "hash": "ca032707cbc74f3485c1bf3311d38c4a81d8bb4a07d7cc28f85d975ab9ff9a32",
-      "timestamp": "2026-03-04T14:12:01Z",
+      "chain_id": "SEMI-VERIFY-20260307-007",
+      "hash": "caf84ca20bf9b69597b66db1969d6fa789d356d65d0d38fc68a11ce993197c13",
+      "timestamp": "2026-03-07T16:39:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "D_hole [cm\u00b2/s]",
@@ -131,16 +131,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "bb5fbb11fad8bb068e5d5fe6388dfbf40b7b9a8f6f6d4d1963d3cd28b708217b",
-        "TIMESTAMP": "2026-03-04T14:12:01Z",
-        "CHAIN ID": "SEMI-VERIFY-20260304-007"
+        "PREV_HASH": "afd12ac1b458a682715dcc08f6676648006daa36d0047ef45d04fa61a1a79f71",
+        "TIMESTAMP": "2026-03-07T16:39:56Z",
+        "CHAIN ID": "SEMI-VERIFY-20260307-007"
       }
     },
     {
       "filename": "semi.Si_resistivity_[\u03a9\u00b7cm].solace",
-      "chain_id": "SEMI-VERIFY-20260304-008",
-      "hash": "f88982c53338748bf8b10a1dc2d68b4a31ea27782333716542ede42805e1becb",
-      "timestamp": "2026-03-04T14:12:01Z",
+      "chain_id": "SEMI-VERIFY-20260307-008",
+      "hash": "e9d07648a171c58a2caee795948c0d001e8906c067ba3e36851976609c8cdd7d",
+      "timestamp": "2026-03-07T16:39:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Si resistivity [\u03a9\u00b7cm]",
@@ -150,16 +150,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "ca032707cbc74f3485c1bf3311d38c4a81d8bb4a07d7cc28f85d975ab9ff9a32",
-        "TIMESTAMP": "2026-03-04T14:12:01Z",
-        "CHAIN ID": "SEMI-VERIFY-20260304-008"
+        "PREV_HASH": "caf84ca20bf9b69597b66db1969d6fa789d356d65d0d38fc68a11ce993197c13",
+        "TIMESTAMP": "2026-03-07T16:39:56Z",
+        "CHAIN ID": "SEMI-VERIFY-20260307-008"
       }
     },
     {
       "filename": "semi.Si_emission_\u03bb_[nm].solace",
-      "chain_id": "SEMI-VERIFY-20260304-009",
-      "hash": "c780f57fc4e79b095d7ace3ce73551bdb4ce0578f4804acd200408d4615d95b6",
-      "timestamp": "2026-03-04T14:12:01Z",
+      "chain_id": "SEMI-VERIFY-20260307-009",
+      "hash": "122309d58605e1bd073ac53f2f2dc3db29b8070661cc40b6ddca804f49b485db",
+      "timestamp": "2026-03-07T16:39:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Si emission \u03bb [nm]",
@@ -169,16 +169,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "f88982c53338748bf8b10a1dc2d68b4a31ea27782333716542ede42805e1becb",
-        "TIMESTAMP": "2026-03-04T14:12:01Z",
-        "CHAIN ID": "SEMI-VERIFY-20260304-009"
+        "PREV_HASH": "e9d07648a171c58a2caee795948c0d001e8906c067ba3e36851976609c8cdd7d",
+        "TIMESTAMP": "2026-03-07T16:39:56Z",
+        "CHAIN ID": "SEMI-VERIFY-20260307-009"
       }
     },
     {
       "filename": "semi.GaAs_emission_\u03bb_[nm].solace",
-      "chain_id": "SEMI-VERIFY-20260304-010",
-      "hash": "c0a374b6da7bf0f0073201169b914a1fdaccb4230b45d62f2ec1eee99856a8ef",
-      "timestamp": "2026-03-04T14:12:01Z",
+      "chain_id": "SEMI-VERIFY-20260307-010",
+      "hash": "b5d7045ad25b6decf8a77c1ff6d857dc96b95c6cffc1fcf9fc6ff7094f14a2d0",
+      "timestamp": "2026-03-07T16:39:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "GaAs emission \u03bb [nm]",
@@ -188,12 +188,12 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "c780f57fc4e79b095d7ace3ce73551bdb4ce0578f4804acd200408d4615d95b6",
-        "TIMESTAMP": "2026-03-04T14:12:01Z",
-        "CHAIN ID": "SEMI-VERIFY-20260304-010"
+        "PREV_HASH": "122309d58605e1bd073ac53f2f2dc3db29b8070661cc40b6ddca804f49b485db",
+        "TIMESTAMP": "2026-03-07T16:39:56Z",
+        "CHAIN ID": "SEMI-VERIFY-20260307-010"
       }
     }
   ],
   "chain_valid": true,
-  "generated": "2026-03-04T14:12:01.052248+00:00"
+  "generated": "2026-03-07T16:39:56.756744+00:00"
 }

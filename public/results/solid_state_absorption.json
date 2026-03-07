@@ -1,7 +1,7 @@
 {
   "domain": "solid_state_physics",
   "status": "absorbed",
-  "timestamp": "2026-03-04T15:30:40.137334+00:00",
+  "timestamp": "2026-03-07T16:39:56.840847+00:00",
   "sources": [
     "NIST CODATA 2018",
     "Ashcroft & Mermin, Solid State Physics",
@@ -150,7 +150,7 @@
     ]
   },
   "chain": {
-    "chain_id": "SOLIDSTATE-VERIFY-20260304",
+    "chain_id": "SOLIDSTATE-VERIFY-20260307",
     "blocks": 12,
     "valid": true
   }
