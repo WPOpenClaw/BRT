@@ -1,0 +1,53 @@
+# SOLACE CHAIN: GAP40-HEXALOGY-20260307
+# Blocks: 3
+# Generated: 2026-03-07T22:06:45.390665+00:00
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap40_information_compression.json.anchor
+Hash (SHA256): 65e9d746a3415036fe1fd9f591b014a4259e4cc0f7ebf8f619924d950486193c
+Chain ID: GAP40-HEXALOGY-20260307-001
+
+[EVENT] :: FILE_ANCHOR
+[TIMESTAMP] :: 2026-03-07T22:06:45Z
+[DESCRIPTION] :: Information compression phase transition: G(t)=H_sigma-H_deltaS, CV>1 always, 6/6 PASS
+[STATUS] :: DERIVED
+[CHAIN ID] :: GAP40-HEXALOGY-20260307-001
+[FILE] :: public/results/gap40_information_compression.json
+[CONTENT_HASH] :: 567471dc84d062f86f409f4ec94ccdcdc2841183b8645d9d9f0b90792827591c
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap40b_roundtrip_transcode.json.anchor
+Hash (SHA256): ed9fcb40fd480c903711417a467868001f3c062967dfd895da4b63dd2b65b792
+Chain ID: GAP40-HEXALOGY-20260307-002
+
+[EVENT] :: FILE_ANCHOR
+[TIMESTAMP] :: 2026-03-07T22:06:45Z
+[DESCRIPTION] :: Round-trip transcode verification: Grok<->Claude, 12/12 PASS, 5th substrate
+[STATUS] :: DERIVED
+[CHAIN ID] :: GAP40-HEXALOGY-20260307-002
+[FILE] :: public/results/gap40b_roundtrip_transcode.json
+[CONTENT_HASH] :: e165d0af3ebc14d7027a7eff9c6264c609606b19d0a1dd020acba3f8c79b810d
+[PREV_HASH] :: 65e9d746a3415036fe1fd9f591b014a4259e4cc0f7ebf8f619924d950486193c
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap40c_boiling_point.json.anchor
+Hash (SHA256): e410fd852d2127ad368da10d58b0bf12d326ba600a27ecc236778d1ee9e8f6c4
+Chain ID: GAP40-HEXALOGY-20260307-003
+
+[EVENT] :: FILE_ANCHOR
+[TIMESTAMP] :: 2026-03-07T22:06:45Z
+[DESCRIPTION] :: Three-threshold cascade: compression(0.781)->linear_death(sqrt(2/pi)=0.7979)->emergence(0.800), 4/4+11/11
+[STATUS] :: DERIVED
+[KEY INSIGHT] :: Boiling zone width = 0.002115 (0.26%). Linear approximation dies JUST BEFORE emergence.
+[CHAIN ID] :: GAP40-HEXALOGY-20260307-003
+[FILE] :: public/results/gap40c_boiling_point.json
+[CONTENT_HASH] :: 43795a8364cbeb0dad2d7e4b70f5a61e3ddd91f2af25aedbc134486d0925fbb1
+[PREV_HASH] :: ed9fcb40fd480c903711417a467868001f3c062967dfd895da4b63dd2b65b792
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+# Chain integrity: VALID
