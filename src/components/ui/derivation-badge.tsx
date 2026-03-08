@@ -1,6 +1,6 @@
 import { cn } from '../../lib/utils';
 
-export type DerivationStatus = 'derived' | 'phenomenological' | 'illustrative' | 'consistency-check';
+export type DerivationStatus = 'derived' | 'phenomenological' | 'illustrative' | 'exploratory' | 'consistency-check';
 
 interface DerivationBadgeProps {
   status: DerivationStatus;
@@ -22,6 +22,11 @@ const config: Record<DerivationStatus, { label: string; title: string; colors: s
     label: 'Illustrative',
     title: 'Conceptual model — not a BRT prediction',
     colors: 'bg-rose-500/20 text-rose-400 border-rose-500/30',
+  },
+  exploratory: {
+    label: 'Exploratory',
+    title: 'Statistical census — structure discovered, not yet derived',
+    colors: 'bg-violet-500/20 text-violet-400 border-violet-500/30',
   },
   'consistency-check': {
     label: 'Consistency Check',
