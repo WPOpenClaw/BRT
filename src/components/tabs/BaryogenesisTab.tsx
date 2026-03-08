@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import {
   Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceLine,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { baryogenesisData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
@@ -72,7 +73,7 @@ export default function BaryogenesisTab() {
                 <XAxis dataKey="step" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Evolution (hot → cold)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 1]} label={{ value: 'C_e / ΔS', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 13 }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Line yAxisId="left" type="monotone" dataKey="Ce" name="Coherence (C_e)" stroke="#fbbf24" strokeWidth={3} dot={false} />
                 <Line yAxisId="left" type="monotone" dataKey="deltaS" name={'Bounded Drift (ΔS)'} stroke="#818cf8" strokeWidth={2} dot={false} />

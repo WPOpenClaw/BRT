@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import {
   Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceLine,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { dnaData, explanationTexts } from '../../data/datasets';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { DerivationBadge } from '../ui/derivation-badge';
@@ -59,7 +60,7 @@ export default function BiologyTab() {
                 <XAxis dataKey="gen" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Generations', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Coherence (C_e)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Drift (ΔS)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 14 } }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Line yAxisId="left" type="monotone" dataKey="Ce" name="Coherence (C_e)" stroke="#fbbf24" strokeWidth={3} dot={{ r: 5, fill: '#fbbf24' }} />
                 <Line yAxisId="right" type="monotone" dataKey="deltaS" name="Bounded Drift (ΔS)" stroke="#34d399" strokeWidth={2} dot={{ r: 4 }} />

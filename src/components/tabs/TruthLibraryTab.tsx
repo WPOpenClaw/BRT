@@ -7,6 +7,7 @@ import {
   ResponsiveContainer, BarChart, Bar, Cell, Legend,
 } from 'recharts';
 import { DerivationBadge } from '../ui/derivation-badge';
+import { BRTTooltip } from '../ui/brt-tooltip';
 
 import truthLibraryFallback from '../../data/python-results/truth-library.json';
 import { usePipelineResult } from '../../hooks/usePipelineResult';
@@ -139,10 +140,7 @@ export default function TruthLibraryTab() {
               <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
               <XAxis type="number" stroke="#94a3b8" />
               <YAxis type="category" dataKey="label" width={200} stroke="#94a3b8" tick={{ fontSize: 12 }} />
-              <Tooltip
-                contentStyle={{ background: '#1e293b', border: '1px solid #475569', borderRadius: 8 }}
-                formatter={(value: number, name: string) => [value, name === 'checks' ? 'Checks' : name === 'anchors' ? 'Anchors' : 'Domains']}
-              />
+              <Tooltip content={<BRTTooltip />} />
               <Legend />
               <Bar dataKey="checks" fill="#34d399" name="Checks Passed" />
               <Bar dataKey="anchors" fill="#818cf8" name="Anchors" />
@@ -272,16 +270,13 @@ export default function TruthLibraryTab() {
                 label={{ value: 'Computed Value', angle: -90, position: 'insideLeft', fill: '#94a3b8' }}
               />
               <Tooltip
-                contentStyle={{ background: '#1e293b', border: '1px solid #475569', borderRadius: 8 }}
-                formatter={(value: number) => formatNumber(value)}
-                labelFormatter={() => ''}
                 content={({ payload }) => {
                   if (!payload || payload.length === 0) return null;
                   const p = payload[0].payload;
                   return (
-                    <div className="bg-slate-800 border border-slate-600 rounded-lg p-3 text-sm">
+                    <div className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 shadow-xl text-sm">
                       <div className="font-medium text-slate-200">{p.claim}</div>
-                      <div className="text-slate-400">{p.domain}</div>
+                      <div className="text-slate-400 text-xs">{p.domain}</div>
                       <div className="text-xs mt-1 text-slate-300">
                         Expected: {formatNumber(p.expected)} | Computed: {formatNumber(p.computed)}
                       </div>

@@ -6,6 +6,7 @@ import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip,
   Legend, ResponsiveContainer, Cell, ReferenceLine,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { DerivationBadge } from '../ui/derivation-badge';
@@ -175,11 +176,7 @@ export default function ConstraintsTab() {
                     label={{ value: 'α (drift scale)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }}
                   />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }}
-                    formatter={(value: number, name: string) => {
-                      if (name === 'Δχ²') return [value.toFixed(2), 'Δχ²'];
-                      return [value.toFixed(4), name];
-                    }}
+                    content={<BRTTooltip />}
                   />
                   {/* Heatmap points */}
                   <Scatter name="Δχ²" data={contourData} dataKey="alpha">
@@ -230,9 +227,7 @@ export default function ConstraintsTab() {
                     tick={{ fill: '#94a3b8', fontSize: 12 }}
                     label={{ value: 'α', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }}
                   />
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }}
-                  />
+                  <Tooltip content={<BRTTooltip />} />
                   {/* Posterior samples */}
                   <Scatter name="Posterior samples" data={posteriorScatter} fill="#818cf8" fillOpacity={0.4} r={2} />
                   {/* Median */}

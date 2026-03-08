@@ -4,6 +4,7 @@ import { Badge } from '../ui/badge';
 import {
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, Line,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
@@ -97,7 +98,7 @@ export default function QuantumSimulatorTab() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Time (t)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Tooltip content={<BRTTooltip />} />
                   <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                   <Line type="monotone" dataKey="n_brt" name="BRT (Bounded)" stroke="#34d399" strokeWidth={3} dot={false} />
                   <Line type="monotone" dataKey="n_unbounded" name="Standard QM (Unbounded)" stroke="#f87171" strokeWidth={2} strokeDasharray="5 5" dot={false} />
@@ -112,7 +113,7 @@ export default function QuantumSimulatorTab() {
                   <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Tooltip content={<BRTTooltip />} />
                   <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                   <Line yAxisId="left" type="monotone" dataKey="coherence" name="Coherence" stroke="#fbbf24" strokeWidth={2} dot={false} />
                   <Line yAxisId="right" type="monotone" dataKey="deltaS" name={'\u0394S'} stroke="#818cf8" strokeWidth={2} dot={false} />

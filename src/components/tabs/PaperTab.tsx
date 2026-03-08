@@ -205,7 +205,7 @@ export default function PaperTab() {
           <CardTitle className="text-xl">The Three Primitives</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <div className="bg-blue-900/20 border border-blue-800/30 rounded-lg p-5">
               <h4 className="font-semibold text-blue-400 mb-3 text-base">
                 <InlineMath math="R" /> — Resonance

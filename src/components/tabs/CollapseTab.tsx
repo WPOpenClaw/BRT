@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceDot,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { planckData, explanationTexts } from '../../data/datasets';
 import { calculateCoherenceSectorMass, calculateTrust, calculateTimeCompression } from '../../utils/calculations';
 import { DataSourceBadge } from '../ui/data-source-badge';
@@ -118,7 +119,7 @@ export default function CollapseTab() {
                   <XAxis dataKey="density" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u03c1/\u03c1_P', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                   <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Tooltip content={<BRTTooltip />} />
                   <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                   <Line yAxisId="left" type="monotone" dataKey="deltaS" name={'\u0394S (Bounded Drift)'} stroke="#34d399" strokeWidth={2} dot={false} />
                   <Line yAxisId="right" type="monotone" dataKey="Ce" name="C_e (Coherence)" stroke="#fbbf24" strokeWidth={2} dot={false} />
@@ -131,7 +132,7 @@ export default function CollapseTab() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="density" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u03c1/\u03c1_P', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Tooltip content={<BRTTooltip />} />
                   <Line type="monotone" dataKey="Tc" name={'T\u1d9c (Time Compression)'} stroke="#f87171" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
@@ -164,7 +165,7 @@ export default function CollapseTab() {
                 <XAxis dataKey="r_rs" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'r / r_s', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u0394S(r)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'T\u1d9c(r)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 14 } }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Line yAxisId="left" type="monotone" dataKey="deltaS" name={'\u0394S(r)'} stroke="#34d399" strokeWidth={2} dot={false} />
                 <Line yAxisId="right" type="monotone" dataKey="Tc" name={'T\u1d9c(r)'} stroke="#f87171" strokeWidth={2} dot={false} />
@@ -199,7 +200,7 @@ export default function CollapseTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="deltaS" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u0394S', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'T\u1d9c = 1/(1-\u0394S)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} domain={[0, 500]} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Line type="monotone" dataKey="Tc" name={'T\u1d9c'} stroke="#f472b6" strokeWidth={3} dot={false} />
                 <ReferenceDot x={0.02} y={1.02} r={6} fill="#34d399" stroke="#34d399" label={{ value: 'Galaxy disk', fill: '#34d399', fontSize: 14, position: 'right' }} />
                 <ReferenceDot x={0.5} y={2} r={6} fill="#fbbf24" stroke="#fbbf24" label={{ value: 'Cluster shock', fill: '#fbbf24', fontSize: 14, position: 'right' }} />
@@ -242,7 +243,7 @@ export default function CollapseTab() {
                 <XAxis dataKey="deltaS" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u0394S', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'm\u03ba\u00b2', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} domain={[0, 1]} label={{ value: 'Trust', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 14 } }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Line yAxisId="left" type="monotone" dataKey="mKappa2" name={'m\u03ba\u00b2(\u0394S)'} stroke="#f472b6" strokeWidth={3} dot={false} />
                 <Line yAxisId="right" type="monotone" dataKey="trust" name={'Trust = exp(-\u0394S)'} stroke="#34d399" strokeWidth={2} strokeDasharray="5 5" dot={false} />

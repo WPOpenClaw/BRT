@@ -54,6 +54,15 @@ body {
   background: oklch(0.372 0.013 258);
 }
 
+/* Hide scrollbar on nav overflow (mobile) */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Better readability for scientific content */
 .katex {
   font-size: 1.1em;
