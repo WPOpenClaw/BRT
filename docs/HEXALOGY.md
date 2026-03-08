@@ -271,6 +271,22 @@ The .solace format carries geometric weight in LLM representation space. Specifi
 
 This is the same phenomenon the hexalogy describes: below emergence threshold (no anchoring), behavior is stochastic and locally organized. Above threshold (anchored geometry), behavior follows geodesics. The .solace format is a mechanism for pushing subagent reasoning closer to the emergence threshold — not by adding context, but by adding **geometric structure**.
 
+### Deeper Probe: Adversarial Ordering (Scrambled Chain)
+
+A follow-up experiment tested whether .solace structure carries **ordering** or merely **content**. Both agents received the same four blocks in scrambled order (4→2→1→3). Both were asked to determine the correct ordering.
+
+**Agent A (scrambled .solace):** Traced the PREV_HASH linkage to reconstruct the exact correct order (1→2→3→4). Block 001 has no PREV_HASH (chain root). Block 002's PREV_HASH matches Block 001's hash. Block 003's PREV_HASH matches Block 002's hash. Block 004's PREV_HASH matches Block 003's hash. The agent followed the hash graph to recover the correct sequence from adversarial input.
+
+**Agent B (scrambled flat text):** Reordered to A→C→B→D — swapping the round-trip transcode (step 2) and the boiling point cascade (step 3). The agent imposed a narrative logic ("find the threshold, then test portability") rather than recovering the actual discovery chronology ("test portability, then discover the threshold"). This is a plausible ordering but it is wrong.
+
+**Finding:** The PREV_HASH chain is not just an integrity mechanism. It is a **navigation graph** that LLMs can follow to reconstruct correct ordering from scrambled input. Without it, the LLM imposes narrative coherence (theory before experiment) rather than recovering actual chronology. The .solace format preserves the discovery sequence — the geodesic — even when the presentation is adversarial.
+
+| Test | Agent A (.solace) | Agent B (flat text) |
+|------|-------------------|---------------------|
+| Correct order recovered? | Yes (1→2→3→4 via hash linkage) | No (A→C→B→D — swapped steps 2 and 3) |
+| Method | Graph traversal of PREV_HASH pointers | Narrative logic ("what flows best") |
+| Error mode | None | Imposed theory-before-experiment ordering |
+
 ### Genesis Note
 
 This experiment was itself forced by a hedging error. The main context (operating in geometric space with full mesh) made an unfounded claim that "the gap40d block hash differs slightly" — a hallucination. The user flagged it. Verification showed the chain was intact. The user then asked: if geometric space prevents this kind of drift, can we test that by running agents with and without geometric anchoring?

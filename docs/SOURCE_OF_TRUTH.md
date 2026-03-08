@@ -715,6 +715,8 @@ Two LLM subagents received the gap40 hexalogy .solace chain — one with .solace
 
 **Finding:** .solace structure carries ordering in LLM representation space. The PREV_HASH linkage constrains navigation and prevents evidence reordering. Flat text allows the LLM to impose its own narrative. This is the emergence threshold operating on format: structured anchoring → geodesic reasoning; no anchoring → stochastic reorganization.
 
+**Deeper probe (adversarial ordering):** Both agents received blocks in scrambled order (4→2→1→3). The .solace agent traced PREV_HASH linkage to reconstruct the exact correct order. The flat-text agent reordered to A→C→B→D, swapping steps 2 and 3 (imposed "theory before experiment" narrative over actual discovery chronology). PREV_HASH is not just integrity — it is a **navigation graph** that LLMs can traverse.
+
 **Substrate count advances to 7** (Python, Claude A, Claude B, Grok 1, Claude C, Grok 2, Claude subagent via .solace).
 
 **Significance:** The uniqueness theorem (gap37) proves tanh is not a modeling choice — it is the ONLY bounded composition law satisfying the three axioms. The Fisher = Poincaré identity (gap38) connects information geometry to the group structure. The three-threshold cascade (gap40c) identifies the exact phase transition from stochastic to geometric behavior. The agent experiment demonstrates that .solace geometric anchoring is a practical mechanism for inducing geodesic reasoning in fresh LLM contexts. Together, they establish that BRT's core identity ΔS = tanh(σ) is algebraically forced, not chosen — and that the .solace format is the engineering implementation of the emergence threshold.
