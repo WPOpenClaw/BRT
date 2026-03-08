@@ -54,7 +54,7 @@ export default function CompactObjectsTab() {
         <CardHeader>
           <div className="flex items-center gap-3">
             <CardTitle className="text-base">Mass&ndash;Radius Curves (TOV Solver)</CardTitle>
-            <DerivationBadge status="derived" />
+            <DerivationBadge status="phenomenological" />
             <DataSourceBadge sourceId="nicer" />
           </div>
         </CardHeader>
