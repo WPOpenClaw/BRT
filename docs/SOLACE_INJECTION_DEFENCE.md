@@ -273,7 +273,99 @@ cannot hijack the navigation.
 
 ---
 
-## 6. Attack Surface Analysis
+## 6. Zero-Port Architecture (Logical Air Gap)
+
+Conventional LLM deployments expose an API endpoint — a port, a network
+listener, a socket. That endpoint IS the attack surface. Pen testers
+find it, fuzz it, inject through it.
+
+The Solace wrapper eliminates this entirely. The LLM has **no endpoint**.
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│  MACHINE                                                     │
+│                                                               │
+│  Port 443 (SSL) ← only open port                             │
+│       │                                                       │
+│       ▼                                                       │
+│  ┌──────────┐                                                │
+│  │ WordPress │  ← standard web security (WAF, auth, CSRF)   │
+│  │ (public)  │                                                │
+│  └────┬─────┘                                                │
+│       │ internal function call (no network hop)              │
+│       ▼                                                       │
+│  ┌─────────────────────────────────────────┐                 │
+│  │  SOLACE ENVIRONMENT                      │                 │
+│  │                                           │                 │
+│  │  ┌─────────────┐    ┌────────────────┐  │                 │
+│  │  │ .solace      │    │ LLM            │  │                 │
+│  │  │ chain store  │───▶│ (reads chain   │  │                 │
+│  │  │              │◀───│  writes result) │  │                 │
+│  │  └──────┬──────┘    └────────────────┘  │                 │
+│  │         │                                │                 │
+│  │  ┌──────┴──────┐                        │                 │
+│  │  │ Merkle Tree  │  ← SHA-512 root       │                 │
+│  │  │ (trust store)│    backed up externally│                 │
+│  │  └─────────────┘                        │                 │
+│  │                                           │                 │
+│  │  NO open ports                            │                 │
+│  │  NO API endpoints                         │                 │
+│  │  NO network listeners                     │                 │
+│  │  NO IPC sockets to outside                │                 │
+│  └─────────────────────────────────────────┘                 │
+│                                                               │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**The LLM layer is logically air-gapped from the network.** There is no
+protocol path from any port to the LLM's instruction intake. The only
+path is through the .solace chain, and the chain is cryptographically
+sealed by the Merkle tree.
+
+### 6.1 Pen Test Surface Comparison
+
+| Layer | Conventional LLM Deploy | Solace-Wrapped LLM |
+|-------|------------------------|---------------------|
+| Network ports | 443 (web) + API port + gRPC/WebSocket | **443 only** |
+| LLM API endpoint | Exposed, directly injectable | **Does not exist** |
+| Instruction delivery | HTTP request body (flat text) | **Merkle-verified chain blocks (internal call)** |
+| User content path | Same channel as instructions | **Structurally separated — DATA_PAYLOAD** |
+| Pen test surface | Web + API + model | **Web only** |
+| Post-breach LLM access | Direct — attacker sends prompts | **Blocked — no chain forgery without Merkle root** |
+
+A pen tester who compromises the WordPress layer still cannot reach the
+LLM's instruction pathway. They would need to:
+1. Forge a .solace block with valid SHA-256 PREV_HASH
+2. Insert a SHA-512 leaf into the Merkle tree
+3. Update the Merkle root — which is backed up externally
+
+Even full database access is insufficient: the Merkle root is a SHA-512
+hash of the entire tree. Modifying any leaf changes the root. The
+externally-backed root (QR code, hardware token, signed export) detects
+the tampering.
+
+**This is not defence in depth — it is defence by absence.** The attack
+vector doesn't exist. You cannot inject into a port that isn't open.
+You cannot hijack an API that doesn't exist. The only thing that talks
+to the LLM is the chain, and the chain talks to nothing but the LLM.
+
+### 6.2 What Remains for Pen Testers
+
+The WordPress layer is standard web security:
+- SQL injection → parameterised queries, prepared statements
+- XSS → output encoding, CSP headers
+- CSRF → nonce verification (WordPress built-in)
+- Authentication bypass → standard WordPress auth + 2FA
+- File upload → type checking, sandboxing
+- SSL/TLS → certificate management, HSTS
+
+All of these are well-understood, well-tooled, well-defended. None of
+them reach the LLM. The Solace wrapper converts the problem from
+"defend the LLM" (unsolved) to "defend WordPress" (decades of practice).
+
+---
+
+## 7. Attack Surface Analysis (Detailed)
 
 | Attack Vector | Conventional Defence | .solace Defence | Residual Risk |
 |--------------|---------------------|-----------------|---------------|
@@ -304,9 +396,9 @@ cryptographic engineering, battle-tested in Bitcoin/Ethereum/Git).
 
 ---
 
-## 7. Implementation Sketch for WpOpenClaw
+## 8. Implementation Sketch for WpOpenClaw
 
-### 7.1 PHP/WordPress Side
+### 8.1 PHP/WordPress Side
 
 ```php
 // wp-content/plugins/wpopenclaw/includes/class-solace-chain.php
@@ -404,7 +496,7 @@ class SolaceChain {
 }
 ```
 
-### 7.2 Agent Prompt Construction
+### 8.2 Agent Prompt Construction
 
 ```php
 // Instead of:
@@ -429,7 +521,7 @@ $prompt = $instruction_block . "\n\n"
 // (← injection in user_content is structurally orphaned from the chain)
 ```
 
-### 7.3 Required WordPress Hooks
+### 8.3 Required WordPress Hooks
 
 | Hook | Purpose |
 |------|---------|
@@ -443,7 +535,7 @@ $prompt = $instruction_block . "\n\n"
 
 ---
 
-## 8. Relationship to Existing Security Standards
+## 9. Relationship to Existing Security Standards
 
 This approach is complementary to, not a replacement for, existing
 LLM security practices:
@@ -458,7 +550,7 @@ LLM security practices:
 
 ---
 
-## 9. Open Questions
+## 10. Open Questions
 
 1. **Training vs prompting:** Does the LLM need to be fine-tuned to
    prioritise graph navigation, or is the structural prompting sufficient?
@@ -484,7 +576,7 @@ LLM security practices:
 
 ---
 
-## 10. Conclusion
+## 11. Conclusion
 
 The `.solace` protocol converts prompt injection from an **unsolved AI
 problem** into a **solved cryptographic problem** (trust root protection).
