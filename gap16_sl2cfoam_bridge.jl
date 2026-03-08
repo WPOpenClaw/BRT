@@ -136,8 +136,11 @@ accuracy_map = Dict(
 accuracy_str = get(config, "accuracy", "VeryHighAccuracy")
 accuracy = get(accuracy_map, accuracy_str, VeryHighAccuracy)
 
-# Config: verbosity off, requested accuracy, Dl_max shells, no MPI
-sl2c_config = SL2Cfoam.Config(VerbosityOff, accuracy, Dl_max, 0)
+# max_spin must cover boundary spin + shell truncation
+# Config(verbosity, accuracy, max_spin, max_MB_mem_per_thread)
+max_spin = Int(ceil(maximum(j_values))) + Dl_max
+max_spin = max(max_spin, 100)  # minimum 100 for wigxjpf factorial table headroom
+sl2c_config = SL2Cfoam.Config(VerbosityOff, accuracy, max_spin, 0)
 SL2Cfoam.cinit(fastwigxj_path, gamma, sl2c_config)
 
 println("sl2cfoam-next initialized successfully.")

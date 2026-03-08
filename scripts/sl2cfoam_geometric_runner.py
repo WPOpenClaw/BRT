@@ -79,6 +79,13 @@ def generate_bridge_config(run, output_path, sl2cfoam_root=None):
 
     if sl2cfoam_root:
         config["fastwigxj_path"] = str(Path(sl2cfoam_root) / "data_sl2cfoam")
+    else:
+        # Default location
+        for candidate in ["/sl2cfoam-next", os.path.expanduser("~/sl2cfoam-next")]:
+            data_path = os.path.join(candidate, "data_sl2cfoam")
+            if os.path.isdir(data_path):
+                config["fastwigxj_path"] = data_path
+                break
 
     # For runs that specify explicit Dl_values (not just Dl_max),
     # we still use Dl_max but note the targeted values
@@ -403,9 +410,15 @@ def check_prerequisites():
     if not BRIDGE_SCRIPT.exists():
         issues.append(f"Bridge script missing: {BRIDGE_SCRIPT}")
 
-    sl2cfoam_root = os.environ.get("SL2CFOAM_ROOT", os.path.expanduser("~/sl2cfoam-next"))
+    sl2cfoam_root = os.environ.get("SL2CFOAM_ROOT", "")
+    if not sl2cfoam_root or not os.path.isdir(sl2cfoam_root):
+        # Check common locations
+        for candidate in [os.path.expanduser("~/sl2cfoam-next"), "/sl2cfoam-next"]:
+            if os.path.isdir(candidate) and os.path.exists(os.path.join(candidate, "lib", "libsl2cfoam.so")):
+                sl2cfoam_root = candidate
+                break
     if not os.path.isdir(sl2cfoam_root):
-        issues.append(f"sl2cfoam-next not found at {sl2cfoam_root}. Run: ./run_sl2cfoam_setup.sh")
+        issues.append("sl2cfoam-next not found. Run: ./run_sl2cfoam_setup.sh")
 
     return issues, sl2cfoam_root
 
@@ -416,6 +429,16 @@ def run_bridge(config_path, timeout_s=3600):
     print(f"  Executing: {' '.join(cmd)}")
     print(f"  Timeout: {timeout_s}s")
 
+    # Set up sl2cfoam environment
+    env = os.environ.copy()
+    sl2cfoam_root = env.get("SL2CFOAM_ROOT", "/sl2cfoam-next")
+    env["LD_LIBRARY_PATH"] = f"{sl2cfoam_root}/lib:" + env.get("LD_LIBRARY_PATH", "")
+    env["JULIA_LOAD_PATH"] = f"@:@v#.#:@stdlib:{sl2cfoam_root}/julia:" + env.get("JULIA_LOAD_PATH", "")
+    # System MPFR with float128 support (Julia-bundled MPFR may lack it)
+    mpfr_path = "/usr/lib/x86_64-linux-gnu/libmpfr.so.6"
+    if os.path.exists(mpfr_path):
+        env["LD_PRELOAD"] = mpfr_path
+
     start = time.time()
     try:
         result = subprocess.run(
@@ -424,6 +447,7 @@ def run_bridge(config_path, timeout_s=3600):
             text=True,
             timeout=timeout_s,
             cwd=str(ROOT),
+            env=env,
         )
         elapsed = time.time() - start
 
