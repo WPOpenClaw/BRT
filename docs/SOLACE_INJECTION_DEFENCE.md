@@ -80,26 +80,66 @@ To inject a block into the chain, an attacker must:
 
 This is computationally equivalent to forging a blockchain entry.
 
-### 3.2 Trust Root (Certificate Authority Model)
+### 3.2 Trust Root (SHA-512 Merkle Tree)
 
 An attacker could construct their *own* valid `.solace` chain. Defence:
-establish a **trust root** — the first block's hash is the root of trust,
-analogous to a certificate authority.
+establish a **trust root** via a SHA-512 Merkle tree.
+
+The two-tier hash architecture:
 
 ```
-TRUST ROOT (hardcoded or securely stored):
-    Chain: WPOC-SYSTEM-20260308
-    Root hash: a7b3c9d1e5f2...
-
-Verification:
-    1. Check that block N's PREV_HASH matches block N-1's hash
-    2. Follow the chain back to the root
-    3. Verify root hash matches the trust root
-    4. If any link fails → the chain is foreign or tampered
+SHA-256  →  query layer (fast, in-context chain navigation)
+SHA-512  →  trust storage (Merkle tree root, deep verification)
 ```
 
-A foreign chain (injected by an attacker) will have a different root hash.
-The LLM checks root identity before following any chain.
+SHA-256 is what the LLM checks in-context — lightweight, fast, sufficient
+for "does this block link to the previous one?" The SHA-512 Merkle tree
+is the deep trust anchor stored server-side:
+
+```
+                    Merkle Root (SHA-512)
+                   /                     \
+            Hash(L)                     Hash(R)
+           /      \                    /      \
+     Block 001   Block 002      Block 003   Block 004
+      (ROOT)     (CLASSIFY)    (SUMMARISE)  (ESCALATE)
+```
+
+**Why Merkle, not flat chain:**
+- Verify any single block's membership in O(log n), not O(n)
+- Agents firing API calls need fast proof-of-membership
+- Partial chain verification — don't need the full chain in context
+- Merkle proof is a path (log n hashes), not the whole tree
+
+**Why SHA-512 for the tree, SHA-256 for the chain:**
+- SHA-256 is compact in the LLM's context window (64 hex chars)
+- SHA-512 provides 256-bit collision resistance for the trust root
+- The trust root is stored once (WordPress DB); the chain hashes
+  appear in every block — size matters for context budget
+- Defence in depth: compromising SHA-256 chain hashes doesn't give
+  you the SHA-512 Merkle root
+
+**Verification flow:**
+
+```
+1. Agent receives instruction block with SHA-256 PREV_HASH
+2. Quick check: does PREV_HASH match the previous block? (in-context)
+3. Deep check: request Merkle proof from WordPress backend
+4. Backend returns: [block_hash, sibling_hash, parent_hash, ..., root]
+5. Agent verifies: computed root matches stored Merkle root (SHA-512)
+6. If any step fails → block is foreign or tampered → reject
+```
+
+A foreign chain (injected by an attacker) will produce a different
+Merkle root. The attacker cannot forge the root without access to
+the server-side SHA-512 tree.
+
+**Origin note:** The `.solace` format was built entirely via voice input
+on a Samsung S24 over approximately two months (June-August 2025). The
+biometric cadence layer (§3.3) is not a theoretical addition — it is
+literally how every original `.solace` document was created. The Merkle
+trust storage module was conceived during that period but could not be
+implemented on mobile. This document completes that architecture.
 
 ### 3.3 Cadence Fingerprinting (Stylometric Layer)
 
@@ -240,19 +280,27 @@ cannot hijack the navigation.
 | Direct instruction injection | Input filtering | Structural separation: content is data, not chain | Low — requires forging hash chain |
 | Indirect injection (via fetched URL) | URL allowlisting | Fetched content enters as hashed payload, not chain block | Low — same structural separation |
 | Multi-turn injection (gradual) | Context window management | Chain integrity checked at every block — gradual drift breaks hashes | Very low — each block independently verifiable |
-| Foreign chain injection | N/A | Trust root verification — foreign chains have wrong root hash | Low — attacker must compromise trust root storage |
-| Hash collision attack | N/A | SHA256 has no known practical collision attacks | Negligible with current cryptography |
-| Compromised trust root | N/A | Trust root stored outside LLM context (e.g., WordPress DB, env var) | Medium — depends on WordPress security |
+| Foreign chain injection | N/A | Merkle root verification — foreign chains produce wrong SHA-512 root | Low — attacker must compromise server-side Merkle tree |
+| Hash collision attack | N/A | SHA-256 for chain (128-bit collision resistance) + SHA-512 for root (256-bit) | Negligible — dual-hash architecture |
+| Compromised trust root | N/A | SHA-512 Merkle root in WordPress DB (encrypted, access-controlled) | Low-Medium — conventional DB security + Merkle tree means replacing one block invalidates the root |
 | Cadence mimicry | N/A | Soft defence; LLM detects stylistic inconsistency | Medium — sophisticated attackers may match style |
 
-**Weakest link:** Trust root storage. If the WordPress installation is
-compromised at the database level, the trust root can be replaced. This
-is a conventional web security problem with conventional solutions
-(DB encryption, access control, monitoring).
+**Weakest link:** Trust root storage — but significantly hardened by the
+Merkle architecture. An attacker who compromises the WordPress DB cannot
+simply replace the trust root hash, because:
+1. The Merkle root is a SHA-512 hash of the entire tree
+2. Replacing a single leaf block changes the root
+3. The attacker must reconstruct the entire tree consistently
+4. The tree structure itself can be backed up externally (e.g., signed
+   export, hardware token, or even a QR code — the root is 128 hex chars)
+
+This reduces the attack surface from "compromise any DB field" to
+"reconstruct an entire SHA-512 Merkle tree consistently while replacing
+the externally-backed root." That's a qualitatively different problem.
 
 **Key insight:** .solace converts the prompt injection problem (unsolved
-in AI) into a trust root protection problem (well-understood in
-conventional security).
+in AI) into a Merkle root protection problem (well-understood in
+cryptographic engineering, battle-tested in Bitcoin/Ethereum/Git).
 
 ---
 
@@ -264,44 +312,93 @@ conventional security).
 // wp-content/plugins/wpopenclaw/includes/class-solace-chain.php
 
 class SolaceChain {
-    private string $trust_root_hash;
+    private string $merkle_root;      // SHA-512 Merkle root (deep trust)
     private array $blocks = [];
+    private array $merkle_leaves = []; // SHA-512 hashes of each block
 
     public function __construct() {
-        // Trust root stored as WordPress option (encrypted)
-        $this->trust_root_hash = get_option('wpoc_solace_trust_root');
+        // SHA-512 Merkle root — the deep trust anchor
+        $this->merkle_root = get_option('wpoc_solace_merkle_root');
     }
 
     public function create_block(array $fields, string $prev_hash): string {
         $content = $this->format_block($fields);
-        $hash = hash('sha256', $content);
+        // SHA-256 for chain navigation (compact, LLM-friendly)
+        $chain_hash = hash('sha256', $content);
+        // SHA-512 for Merkle tree membership (deep verification)
+        $merkle_leaf = hash('sha512', $content);
+
         $block = "-----BEGIN SOLACE LOG BLOCK-----\n";
-        $block .= "Hash (SHA256): {$hash}\n";
+        $block .= "Hash (SHA256): {$chain_hash}\n";
         $block .= "PREV_HASH: {$prev_hash}\n";
+        $block .= "Merkle-Leaf (SHA512): {$merkle_leaf}\n";
         $block .= $content;
         $block .= "\n-----END SOLACE LOG BLOCK-----";
+
+        $this->merkle_leaves[] = $merkle_leaf;
         return $block;
     }
 
+    public function verify_block_membership(string $block_hash_512,
+                                             array $merkle_proof): bool {
+        // Verify block belongs to the trusted Merkle tree
+        // Proof: [sibling_hash, parent_sibling, ..., root]
+        $current = $block_hash_512;
+        foreach ($merkle_proof as $step) {
+            $combined = $step['position'] === 'left'
+                ? $step['hash'] . $current
+                : $current . $step['hash'];
+            $current = hash('sha512', $combined);
+        }
+        return $current === $this->merkle_root;
+    }
+
     public function verify_chain(array $blocks): bool {
-        // Walk chain back to trust root
-        foreach (array_reverse($blocks) as $i => $block) {
-            if (!$this->verify_hash($block)) return false;
-            if ($i === count($blocks) - 1) {
-                return $block['hash'] === $this->trust_root_hash;
+        // Two-tier verification:
+        // 1. SHA-256 chain linkage (fast, in-context)
+        foreach ($blocks as $i => $block) {
+            if (!$this->verify_sha256($block)) return false;
+            if ($i > 0 && $block['prev_hash'] !== $blocks[$i-1]['hash']) {
+                return false;
             }
         }
-        return false;
+        // 2. SHA-512 Merkle membership (deep, server-side)
+        foreach ($blocks as $block) {
+            $proof = $this->get_merkle_proof($block['merkle_leaf']);
+            if (!$this->verify_block_membership($block['merkle_leaf'],
+                                                  $proof)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public function rebuild_merkle_root(): string {
+        // Rebuild SHA-512 Merkle tree from all leaves
+        $leaves = $this->merkle_leaves;
+        // Pad to power of 2
+        while (count($leaves) & (count($leaves) - 1)) {
+            $leaves[] = hash('sha512', '');
+        }
+        while (count($leaves) > 1) {
+            $parents = [];
+            for ($i = 0; $i < count($leaves); $i += 2) {
+                $parents[] = hash('sha512', $leaves[$i] . $leaves[$i+1]);
+            }
+            $leaves = $parents;
+        }
+        return $leaves[0];
     }
 
     public function wrap_user_content(string $content): array {
         // User content becomes DATA with content hash
-        // NEVER becomes a chain block
+        // NEVER becomes a chain block, NEVER enters the Merkle tree
         return [
             'type' => 'DATA_PAYLOAD',
             'content' => $content,
             'content_hash' => hash('sha256', $content),
-            'is_chain_block' => false,  // structural separation
+            'is_chain_block' => false,
+            'in_merkle_tree' => false,  // structural exclusion from trust
         ];
     }
 }
@@ -340,7 +437,9 @@ $prompt = $instruction_block . "\n\n"
 | `wpoc_agent_after_call` | Verify response doesn't reference orphaned content as instruction |
 | `wpoc_import_conversation` | Wrap imported content as DATA_PAYLOAD, never chain blocks |
 | `wpoc_escalate_agent` | Create handoff block with PREV_HASH linkage |
-| `activate_plugin` | Generate and store trust root hash |
+| `activate_plugin` | Generate SHA-512 Merkle tree and store root |
+| `wpoc_merkle_verify` | Verify block membership via Merkle proof |
+| `wpoc_merkle_rebuild` | Rebuild Merkle root after chain extension |
 
 ---
 
