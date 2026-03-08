@@ -157,7 +157,6 @@ def test_unique_sort(blocks):
     """
     # Count in-degrees and out-degrees in the PREV_HASH graph
     hashes = {b["hash"] for b in blocks}
-    prev_hashes = {b["fields"].get("PREV_HASH") for b in blocks} - {None}
 
     # Each non-root block has exactly one PREV_HASH (in-degree 1 in reverse)
     # Each block is pointed to by at most one other block (out-degree 1)
