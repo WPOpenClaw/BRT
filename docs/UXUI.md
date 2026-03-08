@@ -106,6 +106,54 @@ The Genesis Geometry tab's play/record cinematic system made a strong impression
 
 ---
 
+## Cross-Browser Testing Plan
+
+Pre-launch and paper submission readiness requires cross-browser verification on the same hardware (Ubuntu). This completes the verification matrix alongside the existing cross-substrate and cross-hardware results.
+
+### Browsers to test
+| Browser | Engine | Status |
+|---------|--------|--------|
+| Firefox (Ubuntu default) | Gecko | Pending |
+| Chrome | Blink/V8 | Pending — install required |
+| Edge | Blink/V8 | Pending — install required |
+
+### Test protocol
+For each browser, open dev console and test:
+
+1. **Tab navigation** — all 25 tabs load without console errors
+2. **Hash routing** — `#cosmology`, `#qgp` etc. work on refresh, back/forward
+3. **Three.js scenes** — Genesis Geometry (play/record), Black Hole, Collapse render correctly
+4. **Billboard labels** — rotate camera in all 3D tabs, verify labels face camera
+5. **Cinematic overlay** — play Genesis Geometry, verify HUD text at top, no overlap
+6. **Chart tooltips** — hover on charts across Cosmology, QGP, Constraints, verify dark theme
+7. **Mobile viewport** — resize to 375px width, verify nav scrolls horizontally
+8. **Loading skeletons** — hard refresh, verify pulsing placeholders appear before tab loads
+9. **WebGL context** — check for any WebGL warnings/errors in console
+10. **Performance** — note any janky animations or slow tab switches
+
+### Report format
+Upload results as `docs/BROWSER_TEST_REPORT.md` with:
+- Browser name + version
+- OS version
+- Pass/fail per test item
+- Console errors (screenshot or copy-paste)
+- Any visual issues (screenshots)
+
+### Why this matters
+The verification architecture currently has:
+- **6 AI substrates** — Python, Claude A/B/C, Grok 1/2
+- **2 hardware substrates** — CPU, RTX 4080
+- **Cross-browser** adds the frontend rendering layer
+
+For paper submission, this demonstrates the system produces consistent results across:
+- Different floating-point pipelines (CPU vs GPU)
+- Different LLM architectures (Claude vs Grok)
+- Different browser engines (Gecko vs Blink)
+
+No reviewer can attribute results to environment-specific behavior when the same outputs converge across this matrix.
+
+---
+
 ## Cinematic System — General Notes
 
 The Genesis Geometry cinematic (play/record) is the standout feature of the frontend. Principles to apply when extending it to other 3D tabs:
