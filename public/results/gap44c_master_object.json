@@ -1,0 +1,28 @@
+{
+  "chain_id": "GAP44C-MO-20260308",
+  "chain_prefix": "GAP44C-MO",
+  "date": "20260308",
+  "block_count": 1,
+  "blocks": [
+    {
+      "filename": "gap44c_anchor",
+      "chain_id": "GAP44C-MO-20260308-001",
+      "hash": "437335e292b64d6786b268cdc9d24cd00c2902dcefc06c371a1fe03155968b74",
+      "timestamp": "2026-03-08T17:02:42Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "FILE": "public/results/gap44c_master_object.json",
+        "CONTENT_HASH": "e54839827386d99ce4f739ac6f387b0ad3fd1d8f6c67b7e03de57a0ce5a8446c",
+        "STATUS": "ANCHORED",
+        "SCRIPT": "gap44c_master_object.py",
+        "DOMAIN": "multi-domain",
+        "PASS_COUNT": "10/10",
+        "KEY_IDENTITY": "Pascal 3 views: Direct C(n,k) + Fibonacci antidiagonals + Tesla mod-9 fractal",
+        "TIMESTAMP": "2026-03-08T17:02:42Z",
+        "CHAIN ID": "GAP44C-MO-20260308-001"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-08T17:02:42.790760+00:00"
+}
