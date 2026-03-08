@@ -1,7 +1,7 @@
 {
   "script": "gap31f_silicon_full.py",
   "status": "EXPLORATORY",
-  "timestamp": "20260305T194909",
+  "timestamp": "20260308T103813",
   "n_constants": 74,
   "n_domains": 10,
   "domains": [
@@ -17,9 +17,9 @@
     "Spectroscopy"
   ],
   "glyph_similarity": {
-    "Si-C": 0.9748772636570738,
+    "Si-C": 0.9748772636570736,
     "Si-Fe": 0.920958583203768,
-    "C-Fe": 0.9142304839745451
+    "C-Fe": 0.914230483974545
   },
   "rotation_null": {
     "Si-C": {
@@ -402,24 +402,27 @@
   "persistence": {
     "Si": {
       "n_points": 44,
-      "H0_features": 43,
+      "H0_features": 44,
       "H0_max_persistence": 1.006374,
-      "H1_features": 1,
-      "H1_max_persistence": 0.0
+      "H1_features": 0,
+      "H1_max_persistence": 0,
+      "note": "gtda not installed \u2014 H0 only (MST fallback)"
     },
     "C": {
       "n_points": 44,
-      "H0_features": 43,
+      "H0_features": 44,
       "H0_max_persistence": 1.009063,
-      "H1_features": 1,
-      "H1_max_persistence": 0.0
+      "H1_features": 0,
+      "H1_max_persistence": 0,
+      "note": "gtda not installed \u2014 H0 only (MST fallback)"
     },
     "Fe": {
       "n_points": 44,
-      "H0_features": 43,
+      "H0_features": 44,
       "H0_max_persistence": 1.023141,
-      "H1_features": 1,
-      "H1_max_persistence": 0.0
+      "H1_features": 0,
+      "H1_max_persistence": 0,
+      "note": "gtda not installed \u2014 H0 only (MST fallback)"
     }
   },
   "bottleneck_distances": {
@@ -427,6 +430,6 @@
     "Si-Fe": 0.016767,
     "C-Fe": 0.014078
   },
-  "finding": "Silicon full pipeline (74 constants, 10 domains):\n  Triad cosines: Si-C=0.975, Si-Fe=0.921, C-Fe=0.914 (mean=0.937)\n  Rotation null: all cosines z > 6 (p < 0.0000)\n  Bootstrap CI: Si [+1.65, +2.96], P(>0) = 100%\n  Mass-controlled binding: C/Fe p=0.3400, Si/Fe p=0.6667\n  Alpha_k enrichment: 10 pairs, uniform z=+0.0, stratified z=+0.0\n  Persistence: Si H1=1, C H1=1, Fe H1=1\n  Anchors: 12/12 pass",
-  "wall_clock_s": 296.2
+  "finding": "Silicon full pipeline (74 constants, 10 domains):\n  Triad cosines: Si-C=0.975, Si-Fe=0.921, C-Fe=0.914 (mean=0.937)\n  Rotation null: all cosines z > 6 (p < 0.0000)\n  Bootstrap CI: Si [+1.65, +2.96], P(>0) = 100%\n  Mass-controlled binding: C/Fe p=0.3400, Si/Fe p=0.6667\n  Alpha_k enrichment: 10 pairs, uniform z=+0.0, stratified z=+0.0\n  Persistence: Si H1=0, C H1=0, Fe H1=0\n  Anchors: 12/12 pass",
+  "wall_clock_s": 228.0
 }

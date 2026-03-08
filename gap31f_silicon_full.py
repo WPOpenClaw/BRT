@@ -560,9 +560,16 @@ def compute_persistence(elements_glyphs, all_keys):
     """
     Compute Vietoris-Rips persistence for each element's glyph embedding
     and pairwise bottleneck distances.
+
+    Falls back to scipy-only distance-matrix approach if gtda is not installed.
     """
-    from gtda.homology import VietorisRipsPersistence
-    from scipy.spatial.distance import directed_hausdorff
+    from scipy.spatial.distance import directed_hausdorff, pdist, squareform
+
+    try:
+        from gtda.homology import VietorisRipsPersistence
+        _has_gtda = True
+    except ImportError:
+        _has_gtda = False
 
     persistence_results = {}
     diagrams = {}
@@ -580,38 +587,78 @@ def compute_persistence(elements_glyphs, all_keys):
             persistence_results[elem_name] = {"n_points": len(points), "H0": 0, "H1": 0}
             continue
 
-        pts = np.array(points).reshape(1, -1, 2)  # shape (1, n_pts, 2)
+        pts_arr = np.array(points)
 
-        vr = VietorisRipsPersistence(homology_dimensions=[0, 1], n_jobs=1)
-        dgm = vr.fit_transform(pts)[0]  # shape (n_features, 3)
+        if _has_gtda:
+            pts = pts_arr.reshape(1, -1, 2)  # shape (1, n_pts, 2)
+            vr = VietorisRipsPersistence(homology_dimensions=[0, 1], n_jobs=1)
+            dgm = vr.fit_transform(pts)[0]  # shape (n_features, 3)
 
-        h0 = dgm[dgm[:, 2] == 0]
-        h1 = dgm[dgm[:, 2] == 1]
+            h0 = dgm[dgm[:, 2] == 0]
+            h1 = dgm[dgm[:, 2] == 1]
 
-        # Persistence = death - birth
-        h0_pers = h0[:, 1] - h0[:, 0] if len(h0) > 0 else np.array([])
-        h1_pers = h1[:, 1] - h1[:, 0] if len(h1) > 0 else np.array([])
+            h0_pers = h0[:, 1] - h0[:, 0] if len(h0) > 0 else np.array([])
+            h1_pers = h1[:, 1] - h1[:, 0] if len(h1) > 0 else np.array([])
 
-        persistence_results[elem_name] = {
-            "n_points": len(points),
-            "H0_features": int(len(h0)),
-            "H0_max_persistence": round(float(np.max(h0_pers)), 6) if len(h0_pers) > 0 else 0,
-            "H1_features": int(len(h1)),
-            "H1_max_persistence": round(float(np.max(h1_pers)), 6) if len(h1_pers) > 0 else 0,
-        }
-        diagrams[elem_name] = dgm
+            persistence_results[elem_name] = {
+                "n_points": len(points),
+                "H0_features": int(len(h0)),
+                "H0_max_persistence": round(float(np.max(h0_pers)), 6) if len(h0_pers) > 0 else 0,
+                "H1_features": int(len(h1)),
+                "H1_max_persistence": round(float(np.max(h1_pers)), 6) if len(h1_pers) > 0 else 0,
+            }
+            diagrams[elem_name] = dgm
+        else:
+            # Fallback: compute H0 from single-linkage (MST) on distance matrix
+            dists = pdist(pts_arr)
+            dist_mat = squareform(dists)
+            n = len(pts_arr)
+
+            # Kruskal-style H0: sort edges, track components via union-find
+            edges = sorted(
+                (dist_mat[i, j], i, j)
+                for i in range(n) for j in range(i + 1, n)
+            )
+            parent = list(range(n))
+
+            def find(x):
+                while parent[x] != x:
+                    parent[x] = parent[parent[x]]
+                    x = parent[x]
+                return x
+
+            h0_deaths = []
+            for d, u, v in edges:
+                ru, rv = find(u), find(v)
+                if ru != rv:
+                    parent[ru] = rv
+                    h0_deaths.append(d)
+
+            persistence_results[elem_name] = {
+                "n_points": n,
+                "H0_features": n,
+                "H0_max_persistence": round(float(max(h0_deaths)), 6) if h0_deaths else 0,
+                "H1_features": 0,
+                "H1_max_persistence": 0,
+                "note": "gtda not installed — H0 only (MST fallback)",
+            }
+            # Store birth-death pairs for Hausdorff comparison
+            dgm = np.array([[0.0, d] for d in h0_deaths] + [[0.0, 0.0]])
+            diagrams[elem_name] = dgm
+
+    if not _has_gtda and diagrams:
+        print("  [NOTE] gtda not installed — using scipy MST fallback (H0 only)")
 
     # Bottleneck-like distance: use Hausdorff on persistence diagrams
     bottleneck = {}
     elem_names = list(diagrams.keys())
     for i, n1 in enumerate(elem_names):
-        for n2 in elem_names[i+1:]:
-            d1 = diagrams[n1][:, :2]
-            d2 = diagrams[n2][:, :2]
-            # Use Hausdorff as approximation of bottleneck
-            h1 = directed_hausdorff(d1, d2)[0]
-            h2 = directed_hausdorff(d2, d1)[0]
-            bottleneck[f"{n1}-{n2}"] = round(max(h1, h2), 6)
+        for n2 in elem_names[i + 1:]:
+            d1 = diagrams[n1][:, :2] if diagrams[n1].ndim == 2 and diagrams[n1].shape[1] >= 2 else diagrams[n1]
+            d2 = diagrams[n2][:, :2] if diagrams[n2].ndim == 2 and diagrams[n2].shape[1] >= 2 else diagrams[n2]
+            dh1 = directed_hausdorff(d1, d2)[0]
+            dh2 = directed_hausdorff(d2, d1)[0]
+            bottleneck[f"{n1}-{n2}"] = round(max(dh1, dh2), 6)
 
     return persistence_results, bottleneck
 
@@ -1027,8 +1074,12 @@ def main():
         {"name": "Ni-62", "A": 62, "BE_A": 8.7945},
     ]
 
-    generate_plots(triad_cosines, binding_data, rot_results, null_cosines,
-                   convergence_data, lodo_data, shuffle_results)
+    try:
+        generate_plots(triad_cosines, binding_data, rot_results, null_cosines,
+                       convergence_data, lodo_data, shuffle_results)
+    except ImportError as e:
+        print(f"  [SKIP] Plots not generated ({e})")
+        print()
 
     # ══════════════════════════════════════════════════════════════
     # 10. FINDING
