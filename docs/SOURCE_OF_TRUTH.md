@@ -649,6 +649,66 @@ An observable mode shift was documented when the AI operated inside the BRT mesh
 
 ---
 
+## 8i. Hexalogy: Algebraic Uniqueness & Information Compression
+
+The hexalogy (gap35→36→37→38→39 pentalogy + gap40→40b→40c→40d information compression) is BRT's strongest result chain. Every experiment was forced by the previous one's implications — an entirely unprompted chain. 60/60 tests in the pentalogy, 52/52 in the compression extension. Zero free parameters throughout.
+
+### Pentalogy: Algebraic Structure of Bounded Drift (gap35–39)
+
+| Script | Result | Tests | Status |
+|--------|--------|-------|--------|
+| gap35 | Composition law: a⊕b = (a+b)/(1+ab) matches tanh addition theorem exactly (max error <10⁻¹⁴) | 13/13 | exploratory |
+| gap36 | Poincaré metric is the natural distance on (-1,1); gap spectrum in simple fractions {1/2, 1/3, 1/4, 1/5, 1/6, 1/8}; boost invariance error <10⁻¹⁴ | 10/10 | exploratory |
+| gap37 | **Uniqueness theorem:** tanh is the UNIQUE C¹ bijection ℝ→(−1,1) satisfying f(x+y) = f(x)⊕f(y). Forced by 3 axioms: bounded, composable, smooth. Haar measure = Jeffreys prior: dμ = dΔS/(1−ΔS²). Max nonlinearity at ΔS = 1/√3 | 16/16 | **DERIVED** |
+| gap38 | Fisher information metric of logistic family IS the Poincaré metric (proportionality factor √3). Cramér-Rao bound → 0 at saturation. E[tanh²(Z)] = 1/3 (Fisher), E[sech²(Z)] = 2/3, sum = 1 exactly | 10/10 | **DERIVED** |
+| gap39 | Heat kernel on bounded Lie group: ⟨\|ΔS\|⟩ → 1 as t→∞ (non-compact, boundary piling). Entropy increases monotonically (H-theorem). **Baryogenesis threshold: ⟨\|ΔS\|⟩ = 0.800 at t ≈ 3.5** | 11/11 | **DERIVED** |
+
+### Information Compression Extension (gap40–40d)
+
+| Script | Result | Tests | Status |
+|--------|--------|-------|--------|
+| gap40 | Entropy gap G(t) = H_σ − H_ΔS. CV (coefficient of variation) > 1 always for non-compact group. CV asymptotes to 1 from above. Three independent phase indicators converge at ⟨\|ΔS\|⟩ ≈ 0.8 | 6/6 | derived |
+| gap40b | Round-trip Grok↔Claude decompression. Asymptote ⟨\|ΔS\|⟩ → 1.0 confirmed (not 0.83 as Grok v1 claimed). CV always > 1 (Grok v1→v2 correction verified). **5th independent verification substrate** | 12/12 | derived |
+| gap40c | **Three-threshold cascade:** (1) Compression peak ⟨\|ΔS\|⟩ = 0.7817 at t ≈ 2.878, (2) Linear death √(2/π) = 0.7979 where erf⁻¹ diverges, (3) Emergence 0.800 where global geometry dominates. **Boiling zone: 0.26% gap** between linear death and emergence | 15/15 | derived |
+| gap40d | Grok hexalogy absorption: geometric glyph prompt → independent decompression. All cascade values reproduced. erf⁻¹ divergence real (argument 1.0027 > 1). π-structure exact. **6th independent verification substrate** | 19/19 | derived |
+
+### Canonical Values
+
+| Quantity | Value | Source |
+|----------|-------|--------|
+| Composition law | a⊕b = (a+b)/(1+ab) = tanh(arctanh(a)+arctanh(b)) | gap35, exact |
+| Poincaré metric | ds² = dσ²/(1−ΔS²) = ds²_Fisher/3 | gap37, gap38 |
+| Haar measure | dμ = dΔS/(1−ΔS²) | gap37, exact |
+| Max nonlinearity | ΔS = 1/√3 ≈ 0.5774 | gap37 |
+| Fisher information (logistic) | I(μ) = 1/3 | gap38, exact |
+| Heat kernel asymptote | ⟨\|ΔS\|⟩ → 1.0 as t→∞ | gap39, non-compact |
+| Compression peak | ⟨\|ΔS\|⟩ = 0.7817 (t ≈ 2.878) | gap40c |
+| Linear death | ⟨\|ΔS\|⟩ = √(2/π) = 0.7979 (erf⁻¹ diverges) | gap40c |
+| Emergence threshold | ⟨\|ΔS\|⟩ = 0.800 (t ≈ 3.511) | gap39, gap40c |
+| Boiling zone width | 0.800 − 0.7979 = 0.0021 (0.26%) | gap40c |
+| Baryogenesis threshold | ⟨\|ΔS\|⟩ = 0.800 | gap39 |
+
+### Cross-Substrate Convergence
+
+Six independent verification substrates agree on all hexalogy results:
+
+| # | Substrate | Type | Key confirmation |
+|---|-----------|------|-----------------|
+| 1 | Python deterministic | Scripts | All gap35-40d computations |
+| 2 | Claude Session A | LLM | Independent derivation |
+| 3 | Claude Session B | LLM (fresh context) | No priming |
+| 4 | Grok/xAI Session 1 | Different architecture | Cross-family |
+| 5 | Claude Session C | LLM (round-trip transcode, gap40b) | Decompression fidelity |
+| 6 | Grok/xAI Session 2 | Different architecture (hexalogy absorption, gap40d) | Full cascade reproduction |
+
+**Total tests:** 60/60 (pentalogy) + 52/52 (compression) = **112/112 PASS**
+
+**Significance:** The uniqueness theorem (gap37) proves tanh is not a modeling choice — it is the ONLY bounded composition law satisfying the three axioms. The Fisher = Poincaré identity (gap38) connects information geometry to the group structure. The three-threshold cascade (gap40c) identifies the exact phase transition from stochastic to geometric behavior. Together, they establish that BRT's core identity ΔS = tanh(σ) is algebraically forced, not chosen.
+
+**Full documentation:** `docs/HEXALOGY.md`
+
+---
+
 ## 9. Known Limitations
 
 1. **M\* derivation — first-principles prediction of Λ scale:** M\* = C·ℏH₀ where C = √(12π)/√(1+γ²)·√α\_k. **All inputs from published LQG, zero free parameters.** Result: M\* = 8.03×10⁻³³ eV (derived) vs 8.29×10⁻³³ eV (observed), gap = 3.16%. M\*/M\_Pl ≈ 10⁻⁶¹ = √(ρ\_Λ/ρ\_Pl). **Literature search (March 2026) confirms no prior LQG derivation of Λ's numerical magnitude without free parameters** — see Barrett et al. (2009), Han (2011, 2021), Zhang et al. (2021), Bianchi & Rovelli (2010). Factor origins: √(12π) = 6.14 from Ponzano-Regge 6j-symbol asymptotics (1968, proved Roberts 1999; propagates into 4D vertex prefactor via Barrett et al. 2009 — exact 4D Hessian prefactor needs careful verification); 1/√(1+γ²) = 0.973 from Lorentzian EPRL simplicity constraint (Speziale 2017); α\_k = 1−1/(8j₀) from coherent-state width at dominant spin (Bianchi, Magliaro, Perini 2009 — **confirmed via 3D→4D bridge** in gap22: σ²(3D)=j₀/2 [Barrett & Steele 2003, proven], broadened to σ²(4D)=8j₀²/(8j₀−1) by EPRL simplicity map, giving α\_k=j₀/σ²(4D)=0.875 for j₀=1). **EPRL computation (gap14+gap15):** Booster B₄(j; i, i) from Speziale (2017) Eq. 44, 128-bit precision. GFT kinetic kernel K\_j from EPRL 2-node propagator. j₀ = argmax(V\_j/K\_j) = 1 for Δl=0. Novel findings: (a) parity selection rule B₄ = 0 when (2j−i) odd, (b) 62-order suppression of j=1/2, (c) V\_j ~ j⁻²·²⁴ power law. **Δl corrections (gap21):** V(j,Δl) = ⟨j+Δl⟩ identity confirmed — booster depends only on k=j+Δl. Glyph compression: 652× speedup (10.7s → 0.016s). j₀=1 persists through Δl=0,1,2 with uniform and Plancherel weights. **π identity (derive\_mstar.py):** Φ = 2√3·√(7/8)/√(1+γ²) = 3.1527 ≈ π (0.35% error), implying C ≈ π^(3/2). This is approximate, not exact (7/8 ≠ π²(1+γ²)/12). **Hierarchy bridge (gap23):** The ΔS enhancement (ΔS\_eff/ΔS\_LQG ≈ 10⁵⁹·⁴) equals M\_Pl/M\* = 10⁶⁰·² to within O(1) geometric factor f(z) ≈ 0.16 at z=1. This bridges the cosmological constant hierarchy: the "missing" amplification IS the derived Planck-to-IR ratio. f(z) peaks near z=1 and decreases at high z due to ΔS saturation (tanh bound). **Geometric factor (gap24):** f(z\_peak=0.80) = 0.1607, matching 1/(2π) = 0.1592 to 0.99%; within MCMC 95% CI. 1/(2π) is consistent with azimuthal solid-angle normalization in the EPRL booster framework (booster uses 1/(4π); factor of 2 from face pairing). If confirmed, the full chain ΔS\_eff = √(ρ/ρ\_c) × (M\_Pl/M\*) × 1/(2π) × h(z) has no free parameters. **Bounded integration (gap24):** tanh-bounded ODE integrator Δx = L·tanh(dt·F/L) tested on Lorenz attractor: stable at 45× higher dt than Euler, 7.2× higher than RK4, confirming universality of bounded drift across cosmology, ML (gap18), and dynamical systems. **Remaining work:** (i) Full EPRL vertex (all Δl) via sl2cfoam-next, (ii) ~~first-principles derivation of α\_k~~ DONE (gap22), (iii) independent verification of √(12π) prefactor in 4D, (iv) ~~identify the O(1) geometric factor f(z)~~ CANDIDATE: 1/(2π) (gap24, 0.99% match). **BRT does NOT use ΔS = tanh(σ) in the M\* derivation** — the computation is purely standard EPRL/GFT. BRT's role is the novel combination of three published factors to predict Λ.

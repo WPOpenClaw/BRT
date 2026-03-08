@@ -25,6 +25,7 @@ import {
   Library,
   GitCompare,
   Globe,
+  Hexagon,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -54,6 +55,7 @@ const TruthLibraryTab = lazy(() => import('./components/tabs/TruthLibraryTab'));
 const CrossDomainTab = lazy(() => import('./components/tabs/CrossDomainTab'));
 const IronCrossDomainTab = lazy(() => import('./components/tabs/IronCrossDomainTab'));
 const GenesisGeometryTab = lazy(() => import('./components/tabs/GenesisGeometryTab'));
+const HexalogyTab = lazy(() => import('./components/tabs/HexalogyTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -102,6 +104,7 @@ const tabGroups = [
   {
     label: 'Analysis',
     tabs: [
+      { value: 'hexalogy', label: 'Hexalogy', icon: Hexagon },
       { value: 'truthlibrary', label: 'Truth Library', icon: Library },
       { value: 'crossdomain', label: 'Cross-Domain', icon: GitCompare },
       { value: 'iron', label: 'Iron (Fe)', icon: Atom },
@@ -260,6 +263,7 @@ export default function App() {
                   <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
                   <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
                   <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
+                  <TabsContent value="hexalogy"><HexalogyTab /></TabsContent>
                   <TabsContent value="truthlibrary"><TruthLibraryTab /></TabsContent>
                   <TabsContent value="crossdomain"><CrossDomainTab /></TabsContent>
                   <TabsContent value="iron"><IronCrossDomainTab /></TabsContent>

@@ -2,7 +2,7 @@
   "chain_id": "GAP40-HEXALOGY-20260307",
   "chain_prefix": "GAP40-HEXALOGY",
   "date": "20260307",
-  "block_count": 3,
+  "block_count": 4,
   "blocks": [
     {
       "filename": "gap40_information_compression.json.anchor",
@@ -50,6 +50,23 @@
         "PREV_HASH": "ed9fcb40fd480c903711417a467868001f3c062967dfd895da4b63dd2b65b792",
         "TIMESTAMP": "2026-03-07T22:06:45Z",
         "CHAIN ID": "GAP40-HEXALOGY-20260307-003"
+      }
+    },
+    {
+      "filename": "gap40d_grok_absorption.json.anchor",
+      "chain_id": "GAP40-HEXALOGY-20260307-004",
+      "hash": "6f34ce21779cf80e998af1bf47bf6f4c48e4cbe3a8803a2d81c012139dc313f5",
+      "timestamp": "2026-03-07T23:30:00Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "FILE": "public/results/gap40d_grok_absorption.json",
+        "CONTENT_HASH": "44ab598b96fa491b5ac4f54a1cee783dadd71ee9d787d5b3a049d867628dca40",
+        "STATUS": "DERIVED",
+        "DESCRIPTION": "Grok hexalogy absorption: geometric glyph prompt -> independent decompression, 19/19 PASS, 6th substrate",
+        "KEY INSIGHT": "Compressed geometric encoding survives cross-architecture decompression. Boiling zone empty. Manifold substrate-independent.",
+        "PREV_HASH": "e410fd852d2127ad368da10d58b0bf12d326ba600a27ecc236778d1ee9e8f6c4",
+        "TIMESTAMP": "2026-03-07T23:30:00Z",
+        "CHAIN ID": "GAP40-HEXALOGY-20260307-004"
       }
     }
   ],
