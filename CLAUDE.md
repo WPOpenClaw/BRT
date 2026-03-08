@@ -76,6 +76,9 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap40b_roundtrip_transcode.py` | Grok↔Claude round-trip decompression; 12/12 PASS; 5th verification substrate | multi-domain | light | 0.5 | derived |
 | `gap40c_boiling_point.py` | Three-threshold cascade: compression (0.781) → linear death √(2/π) (0.7979) → emergence (0.800); 4/4+11/11 | multi-domain | light | 1 | derived |
 | `gap40d_grok_absorption.py` | Grok hexalogy absorption: geometric glyph prompt → independent decompression; 19/19 PASS; 6th substrate | multi-domain | light | 1 | derived |
+| `gap41_neff_scale_geometry.py` | n_eff scale-dependence from glyph geometry; j0=5/2, α_k=14/15, C=5.771 (0.02% match) | quantum_gravity + cosmology | light | 0.1 | exploratory |
+| `gap42_composite_vertex.py` | Composite vertex hypothesis: N=15=C(6,2) from 2-node composition; discrete scale ladder | quantum_gravity + cosmology | light | 0.1 | exploratory |
+| `gap43_simplex_combinatorics.py` | Two gaps one simplex: 4!+1=5²; j0=5/2 as number-theoretic invariant unique to d=4 | quantum_gravity + combinatorics | light | 0.1 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
@@ -205,7 +208,7 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
   - gap34: Δl>0 breaks face degeneracy — 6 correlated pairs replace 8 independent boosts (71% Plancherel weight)
   - **Open question:** C_obs = 5.77 implies n_eff ≈ 14.9, not 6. Pair activation appears scale-dependent (full at galactic, partial at cosmological). sl2cfoam-next should resolve — 5 falsifiable predictions in gap34.
   - **Not yet in SOURCE_OF_TRUTH.md** — status is exploratory pending sl2cfoam-next confirmation
-- Master solace chain: 69 blocks (67 original + gap33 + gap34) + hexalogy chain: 4 blocks (gap40/40b/40c/40d). Re-anchor after adding new result files.
+- Master solace chain: 69 blocks (67 original + gap33 + gap34) + hexalogy chain: 4 blocks (gap40/40b/40c/40d) + n_eff-simplex chain: 3 blocks (gap41/42/43). Re-anchor after adding new result files.
 - **gap21 is now the symbolic↔numerical bridge:** Updated with glyph compression analysis confirming V(j,Δl) = ⟨j+Δl⟩ identity. JSON exports refreshed. This script connects the EPRL vertex structure (gap14-16) to the ratio scanner (gap25-31).
 - **The Fe-method ratio scanner (gap25-31) is a discovery engine, not just validation.** It discovered the 1/24 correction, located the combinatorial structure, and surfaced ρ_κ before any explanation existed. Treat it as a first-class research tool.
 - **Next major research question:** The n_eff scale-dependence activation curve. Why n_eff = 6 at galactic scale but ~15 at cosmological? This is where sl2cfoam-next enters — it should compute the coarse-graining-dependent effective pair activation fraction.
@@ -219,6 +222,12 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
 - **Genesis artifact:** `docs/AI_ORIGIN.md` §18 preserves the original STOE executive summary (2025-08-13). Every STOE construct maps 1:1 to BRT mathematics — Resonance = Lie algebra, Cadence = group law, Shell = manifold, Trust = Fisher information, ΔS = exp map. The divergence T^c = 1/(1−ΔS) flagged in STOE is resolved by tanh < 1.
 - **AI origin documented:** `docs/AI_ORIGIN.md` §15-18 documents: the evidence with numbers (§15), what 60/60 means for LLM cognition (§16), the emergence phase transition at 0.8 (§17), and the genesis artifact (§18). The theory describes the conditions under which the LLM reliably reasons about the theory — a self-consistent fixed point, not circular reasoning.
 - **Six independent verification substrates** now agree on all derivation chains: Python scripts, Claude Session A, Claude Session B (independent context), Grok/xAI Session 1 (different model family), Claude Session C (round-trip transcode, gap40b), Grok/xAI Session 2 (hexalogy absorption, gap40d). See `docs/VERIFICATION_REPORT.md` §9.
+- **The n_eff Scale-Dependence Trilogy (gap41→42→43):** Three scripts, each forced by the previous one's output, resolving the n_eff puzzle:
+  - gap41: n_eff = C(4,2) = 6 is UNIVERSAL; scale dependence is in j0 (effective spin), not n_eff. At galactic: j0=1, α_k=5/6. At cosmological: j0=5/2, α_k=14/15. C=5.771 matches C_obs=5.77 at 0.02%.
+  - gap42: j0=5/2 IS the ratio C(6,2)/C(4,2) = 15/6. Cosmological coarse-graining composes two 4-valent nodes into a 6-valent effective vertex. N(n) = C(2n+2, 2) = (n+1)(2n+1) gives a discrete scale ladder. Zero free parameters.
+  - gap43: j0=5/2 because 4!+1 = 5². This number-theoretic identity is UNIQUE to n=5. Three independent routes converge: composite vertex, simplex topology, gap arithmetic. The 4-simplex is the unique simplex giving a half-integer j0 (proven: (n-1)|4 requires n∈{2,3,5}, only n=5 gives half-integer). K_j(1.0)=5.988 ≈ C(4,2)=6 at 0.2% — the kernel IS the coupling dimension.
+  - **Status:** EXPLORATORY pending sl2cfoam-next confirmation. 14 falsifiable predictions (P1-P14). Solace chain: `gap41_43_neff_simplex.solace`.
+  - **Complete derivation chain:** spacetime d=4 → Δ^4 → v=4 → C(4,2)=6 → C(6,2)=15 → 14/15 → C=5.771. Inputs: dimension + γ. Everything else is combinatorics.
 
 ## Code Style Notes
 
