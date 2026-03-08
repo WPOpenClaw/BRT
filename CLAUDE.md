@@ -80,6 +80,8 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap42_composite_vertex.py` | Composite vertex hypothesis: N=15=C(6,2) from 2-node composition; discrete scale ladder | quantum_gravity + cosmology | light | 0.1 | exploratory |
 | `gap43_simplex_combinatorics.py` | Two gaps one simplex: 4!+1=5²; j0=5/2 as number-theoretic invariant unique to d=4 | quantum_gravity + combinatorics | light | 0.1 | exploratory |
 | `gap44_periodic_table_geometry.py` | Periodic table as geometric object: C(n,2) in block capacities, parent glyph, Z=118 boundary | multi-domain | light | 1 | exploratory |
+| `gap44b_grandfather_geometry.py` | Grandfather geometry: Pascal's triangle at d=4; 44/44 structural numbers are C(n,k); 7-level chain | multi-domain | light | 1 | exploratory |
+| `gap44c_master_object.py` | Master object: Pascal 3 views — Direct C(n,k) + Fibonacci antidiagonals + Tesla mod-9 fractal | multi-domain | light | 1 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
