@@ -1,0 +1,127 @@
+{
+  "script": "gap42_composite_vertex.py",
+  "status": "EXPLORATORY",
+  "domain": "quantum_gravity + cosmology",
+  "tier": "light",
+  "key_result": {
+    "formula": "N(n) = C(2n+2, 2) = (n+1)(2n+1)",
+    "j0_formula": "j0(n) = (n+1)(2n+1)/6",
+    "galactic": {
+      "n": 1,
+      "N": 6,
+      "j0": 1,
+      "alpha_k": "5/6",
+      "C": 5.453
+    },
+    "cosmological": {
+      "n": 2,
+      "N": 15,
+      "j0": 2.5,
+      "alpha_k": "14/15",
+      "C": 5.7712
+    },
+    "C_obs": 5.77,
+    "error_pct": 0.0206,
+    "free_parameters": 0
+  },
+  "scale_ladder": [
+    {
+      "n_nodes": 1,
+      "v_eff": 4,
+      "N_coupling": 6,
+      "alpha_k": 0.8333333333333334,
+      "alpha_k_fraction": "5/6",
+      "C": 5.453260413106983
+    },
+    {
+      "n_nodes": 2,
+      "v_eff": 6,
+      "N_coupling": 15,
+      "alpha_k": 0.9333333333333333,
+      "alpha_k_fraction": "14/15",
+      "C": 5.7711883550217715
+    },
+    {
+      "n_nodes": 3,
+      "v_eff": 8,
+      "N_coupling": 28,
+      "alpha_k": 0.9642857142857143,
+      "alpha_k_fraction": "27/28",
+      "C": 5.8661035739065435
+    },
+    {
+      "n_nodes": 4,
+      "v_eff": 10,
+      "N_coupling": 45,
+      "alpha_k": 0.9777777777777777,
+      "alpha_k_fraction": "44/45",
+      "C": 5.906999603541611
+    },
+    {
+      "n_nodes": 5,
+      "v_eff": 12,
+      "N_coupling": 66,
+      "alpha_k": 0.9848484848484849,
+      "alpha_k_fraction": "65/66",
+      "C": 5.928319083633285
+    },
+    {
+      "n_nodes": 6,
+      "v_eff": 14,
+      "N_coupling": 91,
+      "alpha_k": 0.989010989010989,
+      "alpha_k_fraction": "90/91",
+      "C": 5.940834020685347
+    },
+    {
+      "n_nodes": 7,
+      "v_eff": 16,
+      "N_coupling": 120,
+      "alpha_k": 0.9916666666666667,
+      "alpha_k_fraction": "119/120",
+      "C": 5.94880479327235
+    },
+    {
+      "n_nodes": 8,
+      "v_eff": 18,
+      "N_coupling": 153,
+      "alpha_k": 0.9934640522875817,
+      "alpha_k_fraction": "152/153",
+      "C": 5.954193426380041
+    },
+    {
+      "n_nodes": 9,
+      "v_eff": 20,
+      "N_coupling": 190,
+      "alpha_k": 0.9947368421052631,
+      "alpha_k_fraction": "189/190",
+      "C": 5.958006352976519
+    }
+  ],
+  "combinatorial_identity": {
+    "N1": 6,
+    "N2": 15,
+    "ratio": 2.5,
+    "j0_formula": "j0(n) = (n+1)(2n+1)/6",
+    "identity": "n_eff \u00d7 j0(n) = C(2n+2, 2)"
+  },
+  "verification": {
+    "C_obs": 5.77,
+    "alpha_k_obs": 0.9329490044589706,
+    "alpha_k_14_15": 0.9333333333333333,
+    "error_pct": 0.041178093681727895,
+    "N_coupling": 15,
+    "v_eff": 6,
+    "n_nodes": 2,
+    "pass": true
+  },
+  "sl2cfoam_predictions": {
+    "n_predictions": 10,
+    "P6": "2-vertex amplitude gives N_eff = C(6,2) = 15",
+    "P7": "Discrete scale ladder: N = C(2n+2, 2)",
+    "P8": "Saturation limit: C = 5.973747",
+    "P9": "Gap spectrum from vertex composition",
+    "P10": "Cosmological constant ratio 28/25 between scales"
+  },
+  "runtime_s": 0.0
+}
