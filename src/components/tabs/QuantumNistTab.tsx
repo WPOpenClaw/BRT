@@ -56,7 +56,7 @@ export default function QuantumNistTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Quantum &amp; NIST</CardTitle>
             <Badge variant="secondary">Ionization Energies</Badge>
-            <DerivationBadge status="consistency-check" />
+            <DerivationBadge status="exploratory" />
             <DataSourceBadge sourceId="nist_asd" />
           </div>
         </CardHeader>
@@ -145,7 +145,7 @@ export default function QuantumNistTab() {
         <CardHeader>
           <div className="flex items-center gap-3">
             <CardTitle className="text-base">Null-Model Comparison (gap12 Analysis)</CardTitle>
-            <DerivationBadge status="consistency-check" />
+            <DerivationBadge status="exploratory" />
             <DataSourceBadge sourceId="nist_asd" />
           </div>
         </CardHeader>
