@@ -1,0 +1,19 @@
+{
+  "filename": "RELEASE_INTEGRITY.md.anchor.solace",
+  "chain_id": "ANCHOR-RELEASE_INTEGRITY-20260308",
+  "hash": "1a658616ae86e87211ca7a2cca3b87a1e991e602fff7b4b5f8a9eff846f1d1e9",
+  "timestamp": "2026-03-08T13:59:13Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "RELEASE_INTEGRITY.md",
+    "CONTENT_HASH": "66d3c24a8fd1389c57f0ae151e1f2dbebf10bb317843ea118c4c4ad1d8164f94",
+    "FILE_SIZE": "13479",
+    "LINE_COUNT": "347",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for RELEASE_INTEGRITY.md",
+    "TIMESTAMP": "2026-03-08T13:59:13Z",
+    "CHAIN ID": "ANCHOR-RELEASE_INTEGRITY-20260308"
+  },
+  "anchored_file": "/home/user/BRT/docs/RELEASE_INTEGRITY.md",
+  "content_hash": "66d3c24a8fd1389c57f0ae151e1f2dbebf10bb317843ea118c4c4ad1d8164f94"
+}
