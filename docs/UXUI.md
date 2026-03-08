@@ -10,18 +10,17 @@ Last updated: 2026-03-08
 ### 1. Black Hole Visualizer broken
 - **Tab:** 3D Black Hole (`blackhole`)
 - **File:** `src/components/tabs/BlackHoleVisualizerTab.tsx`
-- **Status:** Not rendering / non-functional
-- **Priority:** HIGH — fix or temporarily disable
+- **Status:** Compiles and type-checks clean. Needs browser testing to diagnose runtime rendering issue. Labels upgraded to HTML overlay HUD.
+- **Priority:** HIGH — needs visual debugging in browser
 
-### 2. 3D label orientation (all Three.js scenes)
-- **Problem:** `<Text>` labels in Three.js scenes are fixed in world space. When the user rotates the camera with OrbitControls, labels face away and disappear.
-- **Affected files:** `BlackHoleVisualizerTab.tsx` (InfoLabels), `GenesisGeometryTab.tsx` (all `<Text>` elements)
-- **Fix:** Use `@react-three/drei` `Billboard` wrapper or `<Text>` with `billboard` prop so labels always face the camera regardless of rotation.
+### 2. 3D label orientation (DONE)
+- **Fixed:** All `<Text>` elements in `BlackHoleVisualizerTab.tsx` and `GenesisGeometryTab.tsx` wrapped in `<Billboard>` from `@react-three/drei`. Labels now always face the camera regardless of rotation.
+- **Black hole HUD:** Dynamic values (ΔS, T^c, C_e) moved from in-scene Text to HTML overlay positioned at top-left of canvas.
+- **Commit:** `e325228`
 
-### 3. Cinematic overlay text overlaps scene content
-- **Problem:** When Play is pressed on Genesis Geometry, the overlay title/subtitle renders at `justify-end pb-16` (bottom of frame) and can overlap 3D labels or other HUD text.
-- **File:** `GenesisGeometryTab.tsx` lines 502-515
-- **Fix:** Move cinematic overlay text to the **top** of the frame where there is unused space. Use `justify-start pt-6` instead of `justify-end pb-16`. Reserve the top strip for BRT-related dynamic information (act name, sigma values, ΔS readout) during playback.
+### 3. Cinematic overlay text (DONE)
+- **Fixed:** Genesis Geometry overlay text moved from `justify-end pb-16` (bottom) to top strip with flexbox layout. Act/time HUD on left, cinematic title centered, no overlap with 3D content.
+- **Commit:** `e325228`
 
 ---
 
@@ -30,7 +29,7 @@ Last updated: 2026-03-08
 The Genesis Geometry tab's play/record cinematic system made a strong impression. The Black Hole visualizer should get the same treatment:
 
 ### Phase 1: Fix and restore
-- Debug and fix the current rendering failure
+- Debug runtime rendering failure in browser (compiles fine)
 - Verify Three.js scene initializes correctly with current dependencies
 
 ### Phase 2: Add cinematic playback
@@ -38,24 +37,22 @@ The Genesis Geometry tab's play/record cinematic system made a strong impression
 - Design a cinematic sequence: zoom into core, sweep ΔS from 0→saturation, show singularity prevention, pull back to full structure
 - Add Play / Record buttons matching Genesis Geometry's UI
 
-### Phase 3: Improve label system
-- Replace fixed `<Text>` with billboard-mode labels that always face camera
-- Move dynamic values (ΔS, T^c, C_e) to an HTML overlay HUD (top of canvas frame) rather than in-scene Text — this prevents them from rotating away and allows proper formatting
-- During cinematic playback, use the top strip for act titles and live BRT values
+### Phase 3: Improve label system (DONE — Phase 3 complete)
+- Billboard-mode labels that always face camera ✓
+- Dynamic values moved to HTML overlay HUD ✓
+- Top strip reserved for cinematic playback ✓
 
 ---
 
-## Quick Wins (< 1 hour each)
+## Quick Wins
 
-### 4. URL hash routing
-- **Current:** Tab state is `useState` only — refresh or share always lands on Home
-- **Fix:** Sync `activeTab` with `window.location.hash` (`#cosmology`, `#qgp`). Read hash on mount, update on tab change. Enables bookmarking and link sharing.
-- **File:** `App.tsx`
+### 4. URL hash routing (DONE)
+- **Fixed:** Tab state synced with `window.location.hash`. Supports bookmarking (`#cosmology`), link sharing, and browser back/forward. Reads hash on mount, validates against known tab values.
+- **Commit:** `e325228`
 
-### 5. Loading skeletons
-- **Current:** Suspense fallback is plain text: `"Loading..."`
-- **Fix:** Create a `TabSkeleton` component with pulsing card placeholders matching the typical tab layout. Prevents layout shift on lazy load.
-- **File:** `App.tsx` line 210
+### 5. Loading skeletons (DONE)
+- **Fixed:** Pulsing card placeholders with `animate-pulse` replace "Loading..." text. Layout matches typical tab structure (header card + 3-column grid).
+- **Commit:** `e325228`
 
 ### 6. Chart subtitle spacing (DONE)
 - **Fixed:** `mb-2` → `mb-4` on grey `<h4>` chart subtitles across 7 tab files.
@@ -65,15 +62,13 @@ The Genesis Geometry tab's play/record cinematic system made a strong impression
 
 ## Medium Effort
 
-### 7. Custom chart tooltips
-- **Current:** Default Recharts tooltips — white background, generic styling, no units
-- **Fix:** Custom tooltip component with slate-900 background, proper units (Mpc, eV, z), formatted numbers. Apply globally via a shared `BRTTooltip` component.
-- **Files:** All tabs using Recharts (CosmologyTab, GalaxiesTab, QGPTab, ConstraintsTab, etc.)
+### 7. Custom chart tooltips (DONE)
+- **Fixed:** Created `BRTTooltip` component (`src/components/ui/brt-tooltip.tsx`) with slate-900 background, color swatches, and smart number formatting (exponential for very small/large, fixed-point otherwise). Applied across 19 tab files, replacing 30+ inline `contentStyle` declarations.
+- **Commit:** `e325228`
 
-### 8. Mobile navigation
-- **Current:** Two-level tab bar (6 group buttons + sub-tabs) overflows on small screens
-- **Fix:** Add `overflow-x-auto` with scroll snap on the sub-tab row. On mobile (`< md`), collapse group buttons to icons only or use a dropdown.
-- **File:** `App.tsx` lines 166-204
+### 8. Mobile navigation (DONE)
+- **Fixed:** Both nav levels now have `overflow-x-auto` with hidden scrollbars via `.scrollbar-hide` CSS utility. Group buttons have `whitespace-nowrap`. Sub-tabs container has `w-max min-w-full`.
+- **Commit:** `e325228`
 
 ### 9. Sticky parameter panel
 - **Current:** Sliders on Cosmology/Galaxies tabs scroll out of view
@@ -83,14 +78,13 @@ The Genesis Geometry tab's play/record cinematic system made a strong impression
 - **Current:** `usePipelineResult` hook returns `source: 'live' | 'fallback'` but the UI never shows which is active
 - **Fix:** Add a small badge in card headers showing data source. "Live" (green) vs "Cached" (amber) with timestamp.
 
-### 11. Responsive grid breakpoints
-- **Current:** HomeTab primitives grid jumps 1→3 columns (`grid-cols-1 md:grid-cols-3`)
-- **Fix:** Add intermediate breakpoint: `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`
-- **File:** `HomeTab.tsx` line 52
+### 11. Responsive grid breakpoints (DONE)
+- **Fixed:** Added `md:grid-cols-2` intermediate breakpoint on HomeTab, CrossDomainTab, PaperTab, GenesisGeometryTab. Grids now go 1→2→3 columns instead of jumping 1→3.
+- **Commit:** `e325228`
 
 ---
 
-## Larger Improvements
+## Remaining Improvements
 
 ### 12. Tab search / quick filter
 - With 25 tabs across 6 groups, a quick-filter search box in the nav would help users find content. Cmd+K / Ctrl+K pattern.
