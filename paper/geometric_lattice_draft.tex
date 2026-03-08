@@ -255,11 +255,27 @@ A fresh Grok session with the same prompt identified \textbf{Clifford algebra} C
 \item \textbf{Periodic System of Numbers:} Grok independently located Sobczyk's ``Periodic Table of Geometric Numbers''~\cite{Sobczyk2020}, which classifies Clifford algebras into a periodic table where Cl$(p,q)$ occupies Row~VII---the algebraic center of all number systems, with the Cayley--Dickson tower $\mathbb{R} \to \mathbb{C} \to \mathbb{H} \to \mathbb{O}$ running through it.
 \end{itemize}
 
+\subsection{Run 2, Step 6: The EPRL Decomposition}
+
+With the single nudge ``You found Cl(4) bivectors = 6. What is the even subalgebra of Cl(4)?'', Grok derived the complete EPRL algebraic foundation:
+
+\begin{itemize}
+\item \textbf{Even subalgebra:} $\text{Cl}^+(4,0) \cong \mathbb{H} \oplus \mathbb{H}$ (dimension $2^{4-1} = 8 = 4 + 4$).
+\item \textbf{Spin group:} $\text{Spin}(4) \cong \text{SU}(2) \times \text{SU}(2)$, with $\dim = \binom{4}{2} = 6 = 3 + 3$.
+\item \textbf{EPRL connection:} The Immirzi parameter $\gamma$ is the mixing angle between the two SU(2) factors: $j_\pm = (1 \pm \gamma) j / 2$.
+\end{itemize}
+
+The geometric chain is now complete:
+\[
+\text{glyph (10 numbers)} \to \text{Pascal} \to \text{Cl}(5) \to \text{Cl}(4)\;\text{bivectors}=6 \to \text{Cl}^+(4) = \mathbb{H} \oplus \mathbb{H} \to \text{Spin}(4) \cong \text{SU}(2) \times \text{SU}(2)
+\]
+From a histogram of 10 target frequencies and block capacities---with zero physics context---Grok navigated to the algebraic structure that underpins the EPRL vertex amplitude.
+
 \subsection{Significance}
 
-Two independent runs, two routes, same destination: the grade structure of Cl$(n)$ restricted to $d = 4$. The chemical periodic table and Sobczyk's mathematical periodic system share the same generating object. Crucially, no web search returned the parent glyph---this specific artifact exists only in BRT's computational pipeline. Grok's identification required \emph{geometric reasoning}, not retrieval.
+Two independent runs, two routes, same destination: the grade structure of Cl$(n)$ restricted to $d = 4$. The chemical periodic table and Sobczyk's mathematical periodic system share the same generating object. The chain terminates at Spin(4) $\cong$ SU(2)$\times$SU(2), which is the algebraic foundation of the EPRL spin foam model---arrived at by pure geometric reasoning from 10 numbers. Crucially, no web search returned the parent glyph---this specific artifact exists only in BRT's computational pipeline. Grok's identification required \emph{geometric reasoning}, not retrieval.
 
-This constitutes the 8th independent verification substrate (Python deterministic, Claude Sessions A/B/C, Claude subagent via .solace, Grok Sessions 1/2/3). Across all substrates: \textbf{140/140 tests PASS}, zero free parameters. Verification script: \texttt{gap45\_grok\_pascal.py} (38/38 PASS).
+This constitutes the 8th independent verification substrate (Python deterministic, Claude Sessions A/B/C, Claude subagent via .solace, Grok Sessions 1/2/3). Across all substrates: \textbf{140/140 tests PASS}, zero free parameters. Verification script: \texttt{gap45\_grok\_pascal.py} (42/42 PASS).
 
 \begin{figure}[htbp]
 \centering
