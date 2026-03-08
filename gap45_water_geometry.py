@@ -604,20 +604,61 @@ na_reduced = N_A / 1e23
 record_test("NA/10^23_near_C(4,2)", "avogadro",
             na_reduced, 6.0, 0.4)
 
-# ── [7] THE 101/24 CONNECTION ──
-print("\n[7] THE 101/24 CONNECTION")
-print("    V(sat)/V(0) = 101/24 = 4.208333... [from sl2cfoam, 0.0008%]")
-print("    Water molecular mass = 18.015 amu")
-# 18 = 3 × C(4,2)/1 = 3 × 6
-# Also: 18 = 2 × 3² = 2 × 9
-# And: 101 - 24 = 77; but more interestingly:
-# 24 * 18 / 101 = 4.277 ≈ ...
-# Let's check: 18 / (101/24) = 18 * 24 / 101 = 432/101 ≈ 4.277
-# Or: 101/24 * (H atoms per molecule) = 101/12 ≈ 8.4167
-# 101/12 ≈ 8.42 close to Fe BE/A = 8.79?
+# ── [7] THE BOILING ZONE: WHERE STUFF HAPPENS ──
+print("\n[7] THE BOILING ZONE — sin(HOH/2) in the emergence cascade")
+print()
+print("    BRT emergence cascade (gap40c):")
+print("    ┌─────────────────────────────────────────────────────┐")
+print("    │ 0.7810  compression peak (curvature activates)     │")
+print("    │ 0.7817  EPRL j=0.5 intertwiner [sl2cfoam]         │")
+print("    │ 0.7904  sin(HOH/2) ← WATER IS HERE                │")
+print("    │ 0.7979  linear death sqrt(2/pi) [erf^-1 diverges] │")
+print("    │ 0.8000  emergence (global geometry dominates)      │")
+print("    └─────────────────────────────────────────────────────┘")
+print()
+
+# The boiling zone width
+zone_width = 0.800 - 0.781
+zone_pct = zone_width * 100
+print(f"    Zone width: {zone_width:.3f} ({zone_pct:.1f}% of unit interval)")
+
+# Where water sits in the zone
+water_position = (sin_half - 0.781) / (0.800 - 0.781)
+print(f"    Water position in zone: {water_position:.1%} (0%=compression, 100%=emergence)")
+
+# Key: water is BETWEEN local fluctuation and global coherence
+# That is literally what prebiotic chemistry IS
+print()
+print("    Physics of the zone:")
+print("      Below 0.781: local, stochastic, needs energy input")
+print("      0.781-0.800: TRANSITION — local structure starts organizing globally")
+print("      Above 0.800: global geometry dominates, self-organizing")
+print()
+print("    Water at 0.7904 = the medium where transition happens.")
+print("    UV + cosmic rays = energy input pushing toward 0.800.")
+print("    Prebiotic chemistry = the transition from random to organized.")
+print("    Water's geometry encodes its role: the molecule at the boundary.")
+
+# Quantitative checks
+record_test("sin(HOH/2)_in_boiling_zone", "emergence",
+            sin_half, 0.790, 0.5)
+
+# Distance from compression peak
+dist_from_compression = sin_half - 0.781
+record_test("sin(HOH/2)_above_compression", "emergence",
+            dist_from_compression, 0.010, 10.0)
+
+# Distance from emergence
+dist_to_emergence = 0.800 - sin_half
+print(f"\n    Distance to emergence: {dist_to_emergence:.4f}")
+print(f"    Distance from compression: {dist_from_compression:.4f}")
+print(f"    Ratio: {dist_to_emergence/dist_from_compression:.3f}")
+
+# The 101/24 connection
+print("\n    101/24 connection:")
 r101_12 = 101.0 / 12.0
 print(f"    101/24 × (H per molecule) = 101/12 = {r101_12:.4f}")
-print("    Fe binding energy / nucleon = 8.7903 MeV")
+print("    Water molecular mass = 18.015 amu = 2 × 9 = 2 × 3²")
 
 # ── [8] SHUFFLE TEST ──
 print("\n[8] SHUFFLE TEST (2000 permutations)")
