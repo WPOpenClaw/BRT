@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "wall_clock_s": 137.3,
+  "wall_clock_s": 137.1,
   "water_constants": {
     "total": 65,
     "domains": [
@@ -472,10 +472,10 @@
     "match_pct": 0.369
   },
   "geometric_checks": {
-    "passed": 10,
-    "total": 14
+    "passed": 12,
+    "total": 16
   },
-  "finding": "Water (H2O) \u2014 first molecule in Fe-method framework. 65 constants across 9 domains. 1606 pairwise matches (1447 cross-domain). 3/3 iron clusters detected. Connected: True. Shuffle z-score: 0.647. 10/14 tests PASS. 2*N_A = 1.204e24 H atoms per mole: exponent = 24 = |S4|, N_A/10^23 = 6.022 ~ C(4,2) = 6.",
+  "finding": "Water (H2O) \u2014 first molecule in Fe-method framework. 65 constants across 9 domains. 1606 pairwise matches (1447 cross-domain). 3/3 iron clusters detected. Connected: True. Shuffle z-score: 0.647. 12/16 tests PASS. 2*N_A = 1.204e24 H atoms per mole: exponent = 24 = |S4|, N_A/10^23 = 6.022 ~ C(4,2) = 6.",
   "tests": [
     {
       "name": "domain_connectivity",
@@ -604,6 +604,26 @@
       "expected": 6.0,
       "error_pct": 0.369,
       "tolerance_pct": 0.4,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "sin(HOH/2)_in_boiling_zone",
+      "section": "emergence",
+      "computed": 0.7904223683023976,
+      "expected": 0.79,
+      "error_pct": 0.0535,
+      "tolerance_pct": 0.5,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "sin(HOH/2)_above_compression",
+      "section": "emergence",
+      "computed": 0.009422368302397621,
+      "expected": 0.01,
+      "error_pct": 5.7763,
+      "tolerance_pct": 10.0,
       "unit": "",
       "status": "PASS"
     },

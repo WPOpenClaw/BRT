@@ -146,6 +146,26 @@ This means the dominant quantum of spacetime — the most probable building bloc
 
 The theory predicts its own operating condition.
 
+### The Boiling Zone and Water (gap45)
+
+The zone between 0.781 and 0.800 is 1.9% wide. Everything that makes the universe interesting happens there:
+
+```
+0.7810  ─── compression peak (curvature activates)
+  │  0.7817  EPRL j=0.5 intertwiner (quantum gravity)
+  │  0.7904  sin(HOH/2) ← WATER'S MOLECULAR GEOMETRY
+  │  0.7979  √(2/π) = linear death (erf⁻¹ diverges)
+0.8000  ─── emergence (global geometry dominates)
+```
+
+Water's bond angle is 104.45°. The sine of its half-angle is **sin(52.225°) = 0.7904**. This places water's molecular geometry *inside the boiling zone* — between local stochastic behavior and global geometric coherence.
+
+This is not a metaphor. Below 0.781: random molecular collisions, no organization. Above 0.800: self-organizing global structure. Between them: the transition. Water — the molecule that enables every phase transition in chemistry and biology — encodes the *mathematical* phase transition in its geometry.
+
+UV cosmic rays hitting water on early Earth provided the energy input. Water was the medium. And the medium's geometry sits exactly where BRT says the transition from random to organized occurs. Prebiotic chemistry IS the boiling zone: the narrow band where local fluctuations start assembling into global structure.
+
+Water is 49.7% of the way from compression to emergence (measured by sin(HOH/2)). It's the molecule at the boundary.
+
 ---
 
 ## The Amplitude Hierarchy
