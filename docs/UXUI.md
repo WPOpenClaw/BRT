@@ -108,12 +108,16 @@ The Genesis Geometry tab's play/record cinematic system made a strong impression
 
 ## Cross-Browser Testing Plan
 
-Pre-launch and paper submission readiness requires cross-browser verification on the same hardware (Ubuntu). This completes the verification matrix alongside the existing cross-substrate and cross-hardware results.
+Pre-launch and paper submission readiness requires cross-browser verification. This completes the verification matrix alongside the existing cross-substrate and cross-hardware results.
+
+### Test environment
+- **OS:** Ubuntu 24.04.3 LTS (Noble Numbat)
+- **Early pipeline tests** completed on this same OS — results in `public/results/`
 
 ### Browsers to test
 | Browser | Engine | Status |
 |---------|--------|--------|
-| Firefox (Ubuntu default) | Gecko | Pending |
+| Firefox (Ubuntu 24.04 default) | Gecko | Pending |
 | Chrome | Blink/V8 | Pending — install required |
 | Edge | Blink/V8 | Pending — install required |
 
