@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "wall_clock_s": 0.1,
+  "wall_clock_s": 0.0,
   "clusters": {
     "A: \u03b1_k = 7/8": {
       "description": "EPRL coherent-state width correction",

@@ -1,7 +1,7 @@
 {
   "domain": "particle_physics_standard_model",
   "status": "absorbed",
-  "timestamp": "2026-03-07T16:39:56.482484+00:00",
+  "timestamp": "2026-03-04T14:52:30.090307+00:00",
   "source": "PDG 2024 (pdg.lbl.gov)",
   "anchors": {
     "electron_mass_GeV": 0.000510999,
@@ -147,7 +147,7 @@
     ]
   },
   "chain": {
-    "chain_id": "PDG-VERIFY-20260307",
+    "chain_id": "PDG-VERIFY-20260304",
     "blocks": 12,
     "valid": true
   }
