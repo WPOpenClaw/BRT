@@ -1,0 +1,63 @@
+{
+  "run_id": "RUN-5-PARITY-SELECTION",
+  "prediction": "P10: B4(j; i, i) = 0 when (2j - i) is odd",
+  "status": "FALSIFIED",
+  "timestamp": "2026-03-08T18:08:52.366659",
+  "gamma": 0.237532957,
+  "method": "sl2cfoam-next EPRL vertex, wigxjpf direct (no fastwigxj hash tables)",
+  "finding": "Parity selection rule NOT confirmed. Odd-parity amplitudes are NOT suppressed.",
+  "detail": "Suppression ratios (mean|odd|/mean|even|) vary from 0.10 to 1.76 across j=0.5..3.0. No systematic suppression at gamma=0.237.",
+  "physics_interpretation": "The parity rule from gap34 assumed ideal face-decoupled structure. The real EPRL vertex with non-trivial Immirzi parameter gamma=0.237 breaks this symmetry.",
+  "V_j_at_Dl0": {
+    "0.5": 4.2020195401551446e-14,
+    "1.0": 3.864740828417184e-17,
+    "1.5": 1.0163642153397969e-19,
+    "2.0": 3.6880245749897684e-21,
+    "2.5": 1.1587310920498724e-22,
+    "3.0": 1.544306382585735e-23
+  },
+  "parity_analysis": {
+    "0.5": {
+      "n_odd": 1,
+      "n_even": 1,
+      "mean_odd": 3.976908620977738e-08,
+      "mean_even": 1.1610141426584883e-07,
+      "suppression_ratio": 0.34253748295188025
+    },
+    "1.0": {
+      "n_odd": 1,
+      "n_even": 2,
+      "mean_odd": 1.5225090249258594e-09,
+      "mean_even": 1.4512174392952628e-09,
+      "suppression_ratio": 1.0491253644699978
+    },
+    "1.5": {
+      "n_odd": 2,
+      "n_even": 2,
+      "mean_odd": 1.1147889400708986e-11,
+      "mean_even": 1.0774697275623537e-10,
+      "suppression_ratio": 0.10346359731080103
+    },
+    "2.0": {
+      "n_odd": 2,
+      "n_even": 3,
+      "mean_odd": 1.3098368394637547e-11,
+      "mean_even": 7.449259411840772e-12,
+      "suppression_ratio": 1.7583450475382
+    },
+    "2.5": {
+      "n_odd": 3,
+      "n_even": 3,
+      "mean_odd": 9.385784092858394e-13,
+      "mean_even": 2.155245356014385e-12,
+      "suppression_ratio": 0.4354856428140124
+    },
+    "3.0": {
+      "n_odd": 3,
+      "n_even": 4,
+      "mean_odd": 4.646797871568038e-13,
+      "mean_even": 5.120753504388551e-13,
+      "suppression_ratio": 0.9074441617987808
+    }
+  }
+}
