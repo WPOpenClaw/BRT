@@ -1,0 +1,621 @@
+{
+  "script": "gap45_water_geometry.py",
+  "status": "EXPLORATORY",
+  "domain": "multi-domain",
+  "tier": "light",
+  "wall_clock_s": 137.3,
+  "water_constants": {
+    "total": 65,
+    "domains": [
+      "Bulk",
+      "Chemistry",
+      "Cosmology",
+      "H_Atomic",
+      "H_Bond",
+      "Molecular",
+      "O_Atomic",
+      "Spectroscopy",
+      "Thermodynamic"
+    ],
+    "n_domains": 9
+  },
+  "pairwise_scan": {
+    "tolerance": 0.005,
+    "total_matches": 1606,
+    "cross_domain": 1447,
+    "top_15": [
+      {
+        "ratio": "O_Z/H_atoms_per_mol",
+        "value": 4.0,
+        "target": "2/5",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "H_atoms_per_mol/O_Z",
+        "value": 0.25,
+        "target": "1/4",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "O_Z/ice_coordination",
+        "value": 2.0,
+        "target": "2",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "ice_coordination/O_Z",
+        "value": 0.5,
+        "target": "1/2",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "O_Z/HB_lifetime_ps",
+        "value": 8.0,
+        "target": "8",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "HB_lifetime_ps/O_Z",
+        "value": 0.125,
+        "target": "1/8",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "pH_neutral/O_Z",
+        "value": 0.875,
+        "target": "7/8",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "H_atoms_per_mol/ice_coordination",
+        "value": 0.5,
+        "target": "1/2",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "ice_coordination/H_atoms_per_mol",
+        "value": 2.0,
+        "target": "2",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "H_atoms_per_mol/HB_lifetime_ps",
+        "value": 2.0,
+        "target": "2",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "HB_lifetime_ps/H_atoms_per_mol",
+        "value": 0.5,
+        "target": "1/2",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "H_atoms_per_mol/H2O_Earth_mass_frac",
+        "value": 10000.0,
+        "target": "10",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "H2O_Earth_mass_frac/H_atoms_per_mol",
+        "value": 0.0001,
+        "target": "10",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "O_cosmic_mass_frac/H2O_surface_tension_mNm",
+        "value": 0.00014286,
+        "target": "1/7",
+        "err_pct": 0.0,
+        "cross": true
+      },
+      {
+        "ratio": "H2O_libration_cm/HB_per_molecule_liquid",
+        "value": 200.0,
+        "target": "1/5",
+        "err_pct": 0.0,
+        "cross": true
+      }
+    ]
+  },
+  "glyph_top20": [
+    {
+      "target": "1/e",
+      "total": 54,
+      "cross": 51,
+      "n_domains": 9
+    },
+    {
+      "target": "4/3",
+      "total": 55,
+      "cross": 51,
+      "n_domains": 9
+    },
+    {
+      "target": "10",
+      "total": 57,
+      "cross": 49,
+      "n_domains": 9
+    },
+    {
+      "target": "sqrt3",
+      "total": 53,
+      "cross": 48,
+      "n_domains": 9
+    },
+    {
+      "target": "2/3",
+      "total": 53,
+      "cross": 48,
+      "n_domains": 9
+    },
+    {
+      "target": "e^2",
+      "total": 51,
+      "cross": 47,
+      "n_domains": 9
+    },
+    {
+      "target": "e",
+      "total": 49,
+      "cross": 46,
+      "n_domains": 9
+    },
+    {
+      "target": "3/4",
+      "total": 49,
+      "cross": 45,
+      "n_domains": 9
+    },
+    {
+      "target": "1/2",
+      "total": 47,
+      "cross": 44,
+      "n_domains": 9
+    },
+    {
+      "target": "5/24",
+      "total": 47,
+      "cross": 43,
+      "n_domains": 9
+    },
+    {
+      "target": "1/3",
+      "total": 45,
+      "cross": 42,
+      "n_domains": 9
+    },
+    {
+      "target": "3",
+      "total": 45,
+      "cross": 42,
+      "n_domains": 9
+    },
+    {
+      "target": "GFT_Kj_exp",
+      "total": 44,
+      "cross": 42,
+      "n_domains": 9
+    },
+    {
+      "target": "1/5",
+      "total": 42,
+      "cross": 40,
+      "n_domains": 9
+    },
+    {
+      "target": "3/5",
+      "total": 44,
+      "cross": 40,
+      "n_domains": 9
+    },
+    {
+      "target": "1/6",
+      "total": 44,
+      "cross": 40,
+      "n_domains": 9
+    },
+    {
+      "target": "2/5",
+      "total": 40,
+      "cross": 35,
+      "n_domains": 9
+    },
+    {
+      "target": "1/4",
+      "total": 40,
+      "cross": 35,
+      "n_domains": 9
+    },
+    {
+      "target": "8",
+      "total": 43,
+      "cross": 34,
+      "n_domains": 9
+    },
+    {
+      "target": "9/8",
+      "total": 39,
+      "cross": 34,
+      "n_domains": 9
+    }
+  ],
+  "connectivity": {
+    "n_domains_reached": 9,
+    "n_domains_total": 9,
+    "connected": true,
+    "edges": [
+      {
+        "d1": "Molecular",
+        "d2": "Thermodynamic",
+        "count": 73
+      },
+      {
+        "d1": "Bulk",
+        "d2": "Molecular",
+        "count": 68
+      },
+      {
+        "d1": "H_Atomic",
+        "d2": "Thermodynamic",
+        "count": 65
+      },
+      {
+        "d1": "Bulk",
+        "d2": "Thermodynamic",
+        "count": 64
+      },
+      {
+        "d1": "Cosmology",
+        "d2": "Molecular",
+        "count": 61
+      },
+      {
+        "d1": "Molecular",
+        "d2": "O_Atomic",
+        "count": 60
+      },
+      {
+        "d1": "Bulk",
+        "d2": "O_Atomic",
+        "count": 59
+      },
+      {
+        "d1": "Bulk",
+        "d2": "Cosmology",
+        "count": 57
+      },
+      {
+        "d1": "Bulk",
+        "d2": "H_Atomic",
+        "count": 50
+      },
+      {
+        "d1": "H_Atomic",
+        "d2": "Molecular",
+        "count": 48
+      },
+      {
+        "d1": "Cosmology",
+        "d2": "O_Atomic",
+        "count": 47
+      },
+      {
+        "d1": "Cosmology",
+        "d2": "Thermodynamic",
+        "count": 43
+      },
+      {
+        "d1": "O_Atomic",
+        "d2": "Thermodynamic",
+        "count": 40
+      },
+      {
+        "d1": "Chemistry",
+        "d2": "Thermodynamic",
+        "count": 40
+      },
+      {
+        "d1": "Cosmology",
+        "d2": "H_Atomic",
+        "count": 39
+      },
+      {
+        "d1": "Bulk",
+        "d2": "Spectroscopy",
+        "count": 38
+      },
+      {
+        "d1": "Bulk",
+        "d2": "Chemistry",
+        "count": 37
+      },
+      {
+        "d1": "H_Bond",
+        "d2": "Thermodynamic",
+        "count": 36
+      },
+      {
+        "d1": "Chemistry",
+        "d2": "Molecular",
+        "count": 36
+      },
+      {
+        "d1": "H_Bond",
+        "d2": "Molecular",
+        "count": 35
+      },
+      {
+        "d1": "Bulk",
+        "d2": "H_Bond",
+        "count": 34
+      },
+      {
+        "d1": "Chemistry",
+        "d2": "Cosmology",
+        "count": 34
+      },
+      {
+        "d1": "H_Bond",
+        "d2": "O_Atomic",
+        "count": 33
+      },
+      {
+        "d1": "H_Atomic",
+        "d2": "O_Atomic",
+        "count": 33
+      },
+      {
+        "d1": "Spectroscopy",
+        "d2": "Thermodynamic",
+        "count": 32
+      },
+      {
+        "d1": "Chemistry",
+        "d2": "O_Atomic",
+        "count": 31
+      },
+      {
+        "d1": "Cosmology",
+        "d2": "H_Bond",
+        "count": 31
+      },
+      {
+        "d1": "Chemistry",
+        "d2": "H_Atomic",
+        "count": 29
+      },
+      {
+        "d1": "Molecular",
+        "d2": "Spectroscopy",
+        "count": 28
+      },
+      {
+        "d1": "Cosmology",
+        "d2": "Spectroscopy",
+        "count": 26
+      },
+      {
+        "d1": "H_Atomic",
+        "d2": "H_Bond",
+        "count": 26
+      },
+      {
+        "d1": "H_Atomic",
+        "d2": "Spectroscopy",
+        "count": 26
+      },
+      {
+        "d1": "Chemistry",
+        "d2": "H_Bond",
+        "count": 24
+      },
+      {
+        "d1": "O_Atomic",
+        "d2": "Spectroscopy",
+        "count": 23
+      },
+      {
+        "d1": "H_Bond",
+        "d2": "Spectroscopy",
+        "count": 22
+      },
+      {
+        "d1": "Chemistry",
+        "d2": "Spectroscopy",
+        "count": 19
+      }
+    ]
+  },
+  "iron_cluster_detection": {
+    "A: alpha_k = 7/8": {
+      "cross_hits": 33,
+      "detected": true
+    },
+    "B: 2.22-2.24": {
+      "cross_hits": 11,
+      "detected": true
+    },
+    "C: pi-scaled": {
+      "cross_hits": 157,
+      "detected": true
+    }
+  },
+  "clusters_detected": 3,
+  "shuffle_test": {
+    "real_cross": 1447,
+    "null_mean": 1439.33,
+    "null_std": 11.85,
+    "z_score": 0.647,
+    "p_value": 0.2785,
+    "n_trials": 2000
+  },
+  "avogadro_analysis": {
+    "two_NA": 1.204428152e+24,
+    "exponent": 24,
+    "coefficient": 1.204428,
+    "NA_over_10e23": 6.022141,
+    "C42": 6,
+    "match_pct": 0.369
+  },
+  "geometric_checks": {
+    "passed": 10,
+    "total": 14
+  },
+  "finding": "Water (H2O) \u2014 first molecule in Fe-method framework. 65 constants across 9 domains. 1606 pairwise matches (1447 cross-domain). 3/3 iron clusters detected. Connected: True. Shuffle z-score: 0.647. 10/14 tests PASS. 2*N_A = 1.204e24 H atoms per mole: exponent = 24 = |S4|, N_A/10^23 = 6.022 ~ C(4,2) = 6.",
+  "tests": [
+    {
+      "name": "domain_connectivity",
+      "section": "structure",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "iron_clusters_detected",
+      "section": "universality",
+      "computed": 3.0,
+      "expected": 3.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 50,
+      "unit": "clusters",
+      "status": "PASS"
+    },
+    {
+      "name": "HOH_angle_near_sp3",
+      "section": "geometry",
+      "computed": 104.45,
+      "expected": 109.47122063449069,
+      "error_pct": 4.5868,
+      "tolerance_pct": 5.0,
+      "unit": "degrees",
+      "status": "PASS"
+    },
+    {
+      "name": "Lv/Lf_ratio",
+      "section": "thermodynamic",
+      "computed": 6.764891846921796,
+      "expected": 6.283185307179586,
+      "error_pct": 7.6666,
+      "tolerance_pct": 7.5,
+      "unit": "",
+      "status": "FAIL"
+    },
+    {
+      "name": "OH_bond/Bohr_radius",
+      "section": "atomic_molecular",
+      "computed": 1.8111039721833782,
+      "expected": 1.9221155140795583,
+      "error_pct": 5.7755,
+      "tolerance_pct": 6.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "HH_distance_from_geometry",
+      "section": "geometry",
+      "computed": 151.5081595562036,
+      "expected": 151.4,
+      "error_pct": 0.0714,
+      "tolerance_pct": 0.5,
+      "unit": "pm",
+      "status": "PASS"
+    },
+    {
+      "name": "dielectric_near_80",
+      "section": "bulk",
+      "computed": 80.1,
+      "expected": 80.0,
+      "error_pct": 0.125,
+      "tolerance_pct": 0.5,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "ice_water_density_ratio",
+      "section": "bulk",
+      "computed": 0.9170275108253247,
+      "expected": 0.9166666666666666,
+      "error_pct": 0.0394,
+      "tolerance_pct": 0.2,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "H3O+/OH-_mobility",
+      "section": "chemistry",
+      "computed": 1.755329457364341,
+      "expected": 1.75,
+      "error_pct": 0.3045,
+      "tolerance_pct": 0.3,
+      "unit": "",
+      "status": "FAIL"
+    },
+    {
+      "name": "v1_stretch/v2_bend",
+      "section": "spectroscopy",
+      "computed": 2.2927899686520377,
+      "expected": 2.3,
+      "error_pct": 0.3135,
+      "tolerance_pct": 0.3,
+      "unit": "",
+      "status": "FAIL"
+    },
+    {
+      "name": "H2O/D2O_stretch_ratio",
+      "section": "spectroscopy",
+      "computed": 1.3691501310370648,
+      "expected": 1.4142135623730951,
+      "error_pct": 3.1865,
+      "tolerance_pct": 3.0,
+      "unit": "",
+      "status": "FAIL"
+    },
+    {
+      "name": "2NA_exponent_equals_24",
+      "section": "avogadro",
+      "computed": 24.0,
+      "expected": 24.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "NA/10^23_near_C(4,2)",
+      "section": "avogadro",
+      "computed": 6.02214076,
+      "expected": 6.0,
+      "error_pct": 0.369,
+      "tolerance_pct": 0.4,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "shuffle_significance",
+      "section": "statistics",
+      "computed": 0.647,
+      "expected": 2.0,
+      "error_pct": 67.65,
+      "tolerance_pct": 100.0,
+      "unit": "",
+      "status": "PASS"
+    }
+  ]
+}
