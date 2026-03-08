@@ -6,6 +6,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   LineChart, Line, ScatterChart, Scatter, Cell, ComposedChart,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { compactObjectData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
@@ -74,7 +75,7 @@ export default function CompactObjectsTab() {
                   tick={{ fill: '#94a3b8', fontSize: 12 }}
                   label={{ value: 'Mass (M☉)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }}
                 />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
                 {/* TOV curves */}
                 {tovData.curves.map((curve: { label: string; M: number[]; R: number[]; eos: string; alpha: number }, idx: number) => {
@@ -169,7 +170,7 @@ export default function CompactObjectsTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 14 }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Radius (km)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} domain={[8, 16]} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Bar dataKey="observed" name="Observed (NICER)" fill="#e2e8f0" />
                 <Bar dataKey="standard" name="Standard EoS" fill="#f87171" />

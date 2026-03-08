@@ -6,6 +6,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Cell,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import 'katex/dist/katex.min.css';
 import { BlockMath, InlineMath } from 'react-katex';
 import { DerivationBadge } from '../ui/derivation-badge';
@@ -320,13 +321,7 @@ function EPRLBoosterSection() {
                     tick={{ fill: '#94a3b8', fontSize: 11 }}
                     label={{ value: 'log₁₀(Vⱼ)', angle: -90, position: 'insideLeft', fill: '#94a3b8', fontSize: 12 }}
                   />
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569' }}
-                    formatter={(_value: number, _name: string, props) => [
-                      `${(props?.payload?.V_j as number)?.toExponential(2) ?? _value}`,
-                      'V_j',
-                    ]}
-                  />
+                  <Tooltip content={<BRTTooltip />} />
                   <Bar dataKey="log10" radius={[4, 4, 0, 0]}>
                     {vjData.map((entry, i) => (
                       <Cell

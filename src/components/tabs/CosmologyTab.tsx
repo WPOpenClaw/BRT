@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { cosmologyData, explanationTexts } from '../../data/datasets';
 import { calculateDeltaS, calculateLambdaCDM_dL, calculateBRT_dL, calculatePhiHybrid, calculateCeAccumulation } from '../../utils/calculations';
 import { DataSourceBadge } from '../ui/data-source-badge';
@@ -85,7 +86,7 @@ export default function CosmologyTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'd_L(z) [Gpc]', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Line type="monotone" dataKey="dL_BRT" name="BRT Model" stroke="#818cf8" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="dL_LCDM" name={'\u039bCDM'} stroke="#f87171" strokeWidth={2} strokeDasharray="5 5" dot={false} />
@@ -101,7 +102,7 @@ export default function CosmologyTab() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Tooltip content={<BRTTooltip />} />
                   <Line type="monotone" dataKey="deltaS" name={'\u0394S'} stroke="#34d399" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
@@ -113,7 +114,7 @@ export default function CosmologyTab() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Tooltip content={<BRTTooltip />} />
                   <Line type="monotone" dataKey="Phi_hybrid" name={'\u03a6_hybrid'} stroke="#fbbf24" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>

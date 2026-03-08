@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { clusterData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
@@ -72,7 +73,7 @@ export default function ClustersTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 14 }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Offset (kpc)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Bar dataKey="gasOffset" name="Gas Offset (kpc)" fill="#f87171" />
                 <Bar dataKey="galaxyOffset" name="Galaxy Offset (kpc)" fill="#818cf8" />

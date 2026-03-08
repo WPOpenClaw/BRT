@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, Scatter,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { cosmologyData } from '../../data/datasets';
 import { calculateDeltaS } from '../../utils/calculations';
 import { DataSourceBadge } from '../ui/data-source-badge';
@@ -99,7 +100,7 @@ export default function JWSTTab() {
                 <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0.93, 1]} label={{ value: 'Correction Factor', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: '\u0394S(z)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 13 } }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Line yAxisId="left" type="monotone" dataKey="correctionFactor" name="Mass Correction (1-\u0394S)" stroke="#818cf8" strokeWidth={3} dot={false} />
                 <Line yAxisId="right" type="monotone" dataKey="deltaS" name={'\u0394S(z)'} stroke="#34d399" strokeWidth={2} strokeDasharray="5 5" dot={false} />
@@ -126,7 +127,7 @@ export default function JWSTTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'log\u2081\u2080(M/M\u2609)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} domain={[7.5, 10]} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Scatter dataKey="logM_inferred" name="Standard Inferred Mass" fill="#f87171" shape="circle" />
                 <Scatter dataKey="logM_brt" name="BRT Corrected Mass" fill="#818cf8" shape="diamond" />

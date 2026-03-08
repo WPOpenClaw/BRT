@@ -1,6 +1,6 @@
 import { useState, useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
+import { OrbitControls, Text, Billboard } from '@react-three/drei';
 import * as THREE from 'three';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
@@ -73,14 +73,11 @@ function SlicePlane({ visible, position }: { visible: boolean; position: number 
   );
 }
 
-function InfoLabels({ deltaS, Tc, Ce }: { deltaS: number; Tc: number; Ce: number }) {
+function InfoLabels() {
   return (
-    <group>
+    <Billboard follow lockX={false} lockY={false} lockZ={false}>
       <Text position={[0, 3, 0]} fontSize={0.2} color="#94a3b8" anchorX="center">BRT Black Hole Core</Text>
-      <Text position={[-3, 2.2, 0]} fontSize={0.15} color="#34d399" anchorX="left">{`\u0394S = ${deltaS.toFixed(3)}`}</Text>
-      <Text position={[-3, 1.9, 0]} fontSize={0.15} color="#f87171" anchorX="left">{`T\u1D9C = ${Tc.toFixed(1)}`}</Text>
-      <Text position={[-3, 1.6, 0]} fontSize={0.15} color="#fbbf24" anchorX="left">{`C_e = ${Ce.toFixed(2)}`}</Text>
-    </group>
+    </Billboard>
   );
 }
 
@@ -173,7 +170,17 @@ export default function BlackHoleVisualizerTab() {
 
         <Card className="bg-slate-900 border-slate-700 lg:col-span-3">
           <CardContent className="p-2">
-            <div className="h-[500px] rounded-lg overflow-hidden bg-slate-950">
+            <div className="h-[500px] rounded-lg overflow-hidden bg-slate-950 relative">
+              {/* HTML overlay HUD — always visible regardless of camera rotation */}
+              <div className="absolute top-3 left-3 z-10 pointer-events-none">
+                <div className="bg-black/60 backdrop-blur-sm rounded px-3 py-2 text-xs space-y-0.5">
+                  <p className="text-slate-300 font-medium mb-1">BRT Black Hole Core</p>
+                  <p><span className="text-emerald-400">&Delta;S:</span> <span className="font-mono text-white">{deltaS.toFixed(4)}</span></p>
+                  <p><span className="text-rose-400">T&#x1D9C;:</span> <span className="font-mono text-white">{Math.min(Tc, 500).toFixed(1)}</span></p>
+                  <p><span className="text-amber-400">C_e:</span> <span className="font-mono text-white">{Ce.toFixed(3)}</span></p>
+                  <p><span className="text-indigo-400">Core R:</span> <span className="font-mono text-white">{coreRadius.toFixed(2)}</span></p>
+                </div>
+              </div>
               <Canvas camera={{ position: [0, 2, 5], fov: 50 }}>
                 <ambientLight intensity={0.3} />
                 <pointLight position={[5, 5, 5]} intensity={1} color="#818cf8" />
@@ -183,7 +190,7 @@ export default function BlackHoleVisualizerTab() {
                 <TransitionZone innerRadius={transitionInner} outerRadius={transitionOuter} deltaS={deltaS} />
                 <CoherentCore radius={coreRadius} Ce={Ce} />
                 <SlicePlane visible={showSlice} position={slicePos} />
-                <InfoLabels deltaS={deltaS} Tc={Math.min(Tc, 500)} Ce={Ce} />
+                <InfoLabels />
                 <OrbitControls enablePan enableZoom enableRotate autoRotate={false} minDistance={2} maxDistance={15} />
                 <mesh>
                   <sphereGeometry args={[50, 32, 32]} />

@@ -8,6 +8,7 @@ import {
   ReferenceLine,
 } from 'recharts';
 import { DerivationBadge } from '../ui/derivation-badge';
+import { BRTTooltip } from '../ui/brt-tooltip';
 
 import fallbackData from '../../data/python-results/iron-cross-domain.json';
 import { usePipelineResult } from '../../hooks/usePipelineResult';
@@ -206,7 +207,7 @@ export default function IronCrossDomainTab() {
                   label={{ value: 'M/M_s = tanh(σ)', angle: -90, position: 'insideLeft', fill: '#94a3b8' }}
                 />
                 <Tooltip
-                  contentStyle={{ background: '#1e293b', border: '1px solid #475569', borderRadius: 8 }}
+                  content={<BRTTooltip />}
                   formatter={(value: number) => [value.toFixed(4), 'M/M_s']}
                 />
                 <ReferenceLine y={1} stroke="#22c55e44" strokeDasharray="4 4" />
@@ -253,7 +254,7 @@ export default function IronCrossDomainTab() {
                   label={{ value: 'BE/A (MeV)', angle: -90, position: 'insideLeft', fill: '#94a3b8' }}
                 />
                 <Tooltip
-                  contentStyle={{ background: '#1e293b', border: '1px solid #475569', borderRadius: 8 }}
+                  content={<BRTTooltip />}
                   formatter={(value: number) => [`${value.toFixed(4)} MeV`, 'BE/A']}
                 />
                 <Bar dataKey="bea" radius={[4, 4, 0, 0]}>
@@ -299,7 +300,7 @@ export default function IronCrossDomainTab() {
                   label={{ value: 'Y (O₂ saturation)', angle: -90, position: 'insideLeft', fill: '#94a3b8' }}
                 />
                 <Tooltip
-                  contentStyle={{ background: '#1e293b', border: '1px solid #475569', borderRadius: 8 }}
+                  content={<BRTTooltip />}
                   formatter={(value: number) => [value.toFixed(4), 'Saturation']}
                 />
                 <ReferenceLine y={1} stroke="#60a5fa44" strokeDasharray="4 4" />
@@ -342,7 +343,7 @@ export default function IronCrossDomainTab() {
                   label={{ value: 'C_V / 3Nk_B', angle: -90, position: 'insideLeft', fill: '#94a3b8' }}
                 />
                 <Tooltip
-                  contentStyle={{ background: '#1e293b', border: '1px solid #475569', borderRadius: 8 }}
+                  content={<BRTTooltip />}
                   formatter={(value: number) => [value.toFixed(4), 'C_V/C_max']}
                 />
                 <ReferenceLine y={1} stroke="#fbbf2444" strokeDasharray="4 4" label={{ value: 'Dulong-Petit', fill: '#fbbf24', fontSize: 10 }} />

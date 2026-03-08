@@ -7,6 +7,7 @@ import {
   Legend, ResponsiveContainer, BarChart, Bar, Cell,
 } from 'recharts';
 import { DerivationBadge } from '../ui/derivation-badge';
+import { BRTTooltip } from '../ui/brt-tooltip';
 
 import truthLibraryFallback from '../../data/python-results/truth-library.json';
 import { usePipelineResult } from '../../hooks/usePipelineResult';
@@ -115,7 +116,7 @@ export default function CrossDomainTab() {
 
       {/* Level results */}
       {crossDomain && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <Card className="bg-slate-900 border-green-800">
             <CardContent className="pt-4">
               <div className="text-center">
@@ -205,7 +206,7 @@ export default function CrossDomainTab() {
                 label={{ value: 'Response (bounded)', angle: -90, position: 'insideLeft', fill: '#94a3b8' }}
               />
               <Tooltip
-                contentStyle={{ background: '#1e293b', border: '1px solid #475569', borderRadius: 8 }}
+                content={<BRTTooltip />}
                 formatter={(value: number) => value.toFixed(4)}
               />
               <Legend />
@@ -245,7 +246,7 @@ export default function CrossDomainTab() {
               <XAxis type="number" stroke="#94a3b8" domain={[0, 20]} label={{ value: 'Domains', position: 'bottom', fill: '#94a3b8' }} />
               <YAxis type="category" dataKey="pattern" width={160} stroke="#94a3b8" tick={{ fontSize: 12 }} />
               <Tooltip
-                contentStyle={{ background: '#1e293b', border: '1px solid #475569', borderRadius: 8 }}
+                content={<BRTTooltip />}
                 formatter={(value: number) => [`${value} domains`, 'Count']}
               />
               <Bar dataKey="count" radius={[0, 4, 4, 0]}>

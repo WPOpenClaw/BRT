@@ -5,6 +5,7 @@ import { Button } from '../ui/button';
 import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Line, ComposedChart,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { cosmologyData, sparcData, atomicData, clusterData, compactObjectData, dnaData, planckData } from '../../data/datasets';
 import { linearRegression } from '../../utils/advancedCalculations';
 import Papa from 'papaparse';
@@ -146,7 +147,7 @@ export default function StatsExportsTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Redshift (z)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'd_L', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
                 <Scatter dataKey="dL_BRT" name="BRT Data" fill="#818cf8" shape="circle" />
                 <Scatter dataKey="dL_LCDM" name="\u039bCDM Data" fill="#f87171" shape="diamond" />

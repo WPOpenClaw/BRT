@@ -4,6 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, ReferenceLine, Area,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { replicatorChainData, explanationTexts } from '../../data/datasets';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
 import { DerivationBadge } from '../ui/derivation-badge';
@@ -51,7 +52,7 @@ export default function ReplicatorChainTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="stage" tick={{ fill: '#94a3b8', fontSize: 13 }} angle={-30} textAnchor="end" interval={0} height={60} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 1]} label={{ value: 'Value', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Area type="monotone" dataKey="Ce" name="Coherence (C_e)" fill="#818cf8" fillOpacity={0.15} stroke="#818cf8" strokeWidth={3} dot={{ r: 5 }} />
                 <Line type="monotone" dataKey="deltaS" name="Bounded Drift (ΔS)" stroke="#f87171" strokeWidth={2} dot={{ r: 4 }} />
@@ -81,7 +82,7 @@ export default function ReplicatorChainTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="stage" tick={{ fill: '#94a3b8', fontSize: 13 }} angle={-30} textAnchor="end" interval={0} height={60} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 1]} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Line type="monotone" dataKey="R" name="Resonance (R)" stroke="#818cf8" strokeWidth={2} dot={{ r: 4 }} />
                 <Line type="monotone" dataKey="C" name="Cadence (C)" stroke="#fbbf24" strokeWidth={2} dot={{ r: 4 }} />

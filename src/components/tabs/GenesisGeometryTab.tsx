@@ -1,6 +1,6 @@
 import { useState, useRef, useMemo, useCallback } from 'react';
 import { Canvas, useFrame, ThreeEvent } from '@react-three/fiber';
-import { OrbitControls, Text, Line } from '@react-three/drei';
+import { OrbitControls, Text, Line, Billboard } from '@react-three/drei';
 import * as THREE from 'three';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
@@ -83,15 +83,17 @@ function UVSeed({ sigmaMax }: { sigmaMax: number }) {
           roughness={0.2}
         />
       </mesh>
-      <Text position={[0, 1.8, 0]} fontSize={0.18} color="#c4b5fd" anchorX="center">
-        UV Seed (Planck)
-      </Text>
-      <Text position={[0, -1.6, 0]} fontSize={0.13} color="#a78bfa" anchorX="center">
-        {`\u03C3 = ${sigma.toFixed(2)}  \u0394S = ${deltaS.toFixed(4)}`}
-      </Text>
-      <Text position={[0, -1.9, 0]} fontSize={0.13} color="#a78bfa" anchorX="center">
-        {`sech\u00B2 = ${sech2.toFixed(4)}  \u03B1\u2096 = ${ALPHA_K}`}
-      </Text>
+      <Billboard>
+        <Text position={[0, 1.8, 0]} fontSize={0.18} color="#c4b5fd" anchorX="center">
+          UV Seed (Planck)
+        </Text>
+        <Text position={[0, -1.6, 0]} fontSize={0.13} color="#a78bfa" anchorX="center">
+          {`\u03C3 = ${sigma.toFixed(2)}  \u0394S = ${deltaS.toFixed(4)}`}
+        </Text>
+        <Text position={[0, -1.9, 0]} fontSize={0.13} color="#a78bfa" anchorX="center">
+          {`sech\u00B2 = ${sech2.toFixed(4)}  \u03B1\u2096 = ${ALPHA_K}`}
+        </Text>
+      </Billboard>
     </group>
   );
 }
@@ -124,12 +126,14 @@ function FeCAnchors({ sigmaMax }: { sigmaMax: number }) {
             roughness={0.1}
           />
         </mesh>
-        <Text position={[0, 1.1, 0]} fontSize={0.15} color="#fb923c" anchorX="center">
-          Fe-56 Ceiling
-        </Text>
-        <Text position={[0, 0.85, 0]} fontSize={0.11} color="#fdba74" anchorX="center">
-          {`BE/A = ${FE56_BEA} MeV  \u0394S \u2192 1 (stay)`}
-        </Text>
+        <Billboard>
+          <Text position={[0, 1.1, 0]} fontSize={0.15} color="#fb923c" anchorX="center">
+            Fe-56 Ceiling
+          </Text>
+          <Text position={[0, 0.85, 0]} fontSize={0.11} color="#fdba74" anchorX="center">
+            {`BE/A = ${FE56_BEA} MeV  \u0394S \u2192 1 (stay)`}
+          </Text>
+        </Billboard>
       </group>
 
       {/* Carbon — gateway (bottom) */}
@@ -146,12 +150,14 @@ function FeCAnchors({ sigmaMax }: { sigmaMax: number }) {
             opacity={0.85}
           />
         </mesh>
-        <Text position={[0, -1.0, 0]} fontSize={0.15} color="#22d3ee" anchorX="center">
-          C-12 Gateway
-        </Text>
-        <Text position={[0, -1.25, 0]} fontSize={0.11} color="#67e8f9" anchorX="center">
-          {`BE/A = ${C12_BEA} MeV  \u0394S \u2248 1 (pass through)`}
-        </Text>
+        <Billboard>
+          <Text position={[0, -1.0, 0]} fontSize={0.15} color="#22d3ee" anchorX="center">
+            C-12 Gateway
+          </Text>
+          <Text position={[0, -1.25, 0]} fontSize={0.11} color="#67e8f9" anchorX="center">
+            {`BE/A = ${C12_BEA} MeV  \u0394S \u2248 1 (pass through)`}
+          </Text>
+        </Billboard>
       </group>
 
       {/* Bridge line Fe <-> C showing α_k ratio */}
@@ -163,16 +169,20 @@ function FeCAnchors({ sigmaMax }: { sigmaMax: number }) {
         dashSize={0.1}
         gapSize={0.05}
       />
-      <Text position={[0.8, 0, 0]} fontSize={0.13} color="#fbbf24" anchorX="left">
-        {`\u03B1\u2096 = ${BEA_RATIO.toFixed(4)} \u2248 7/8`}
-      </Text>
+      <Billboard>
+        <Text position={[0.8, 0, 0]} fontSize={0.13} color="#fbbf24" anchorX="left">
+          {`\u03B1\u2096 = ${BEA_RATIO.toFixed(4)} \u2248 7/8`}
+        </Text>
+      </Billboard>
 
-      <Text position={[0, 2.6, 0]} fontSize={0.16} color="#94a3b8" anchorX="center">
-        Mid-Scale Anchors
-      </Text>
-      <Text position={[0, -2.6, 0]} fontSize={0.11} color="#64748b" anchorX="center">
-        {`\u03C3 = ${sigma.toFixed(2)}  \u0394S = ${deltaS.toFixed(4)}`}
-      </Text>
+      <Billboard>
+        <Text position={[0, 2.6, 0]} fontSize={0.16} color="#94a3b8" anchorX="center">
+          Mid-Scale Anchors
+        </Text>
+        <Text position={[0, -2.6, 0]} fontSize={0.11} color="#64748b" anchorX="center">
+          {`\u03C3 = ${sigma.toFixed(2)}  \u0394S = ${deltaS.toFixed(4)}`}
+        </Text>
+      </Billboard>
     </group>
   );
 }
@@ -217,15 +227,17 @@ function IRCosmos({ sigmaMax }: { sigmaMax: number }) {
           roughness={0.7}
         />
       </mesh>
-      <Text position={[0, 1.8, 0]} fontSize={0.18} color="#93c5fd" anchorX="center">
-        IR Cosmos (Hubble)
-      </Text>
-      <Text position={[0, -1.6, 0]} fontSize={0.13} color="#60a5fa" anchorX="center">
-        {`\u03C3 = ${sigma.toFixed(4)}  \u0394S \u2248 \u03C3 (linear)`}
-      </Text>
-      <Text position={[0, -1.9, 0]} fontSize={0.13} color="#60a5fa" anchorX="center">
-        {`sech\u00B2 \u2248 ${sech2.toFixed(6)} \u2192 GR recovered`}
-      </Text>
+      <Billboard>
+        <Text position={[0, 1.8, 0]} fontSize={0.18} color="#93c5fd" anchorX="center">
+          IR Cosmos (Hubble)
+        </Text>
+        <Text position={[0, -1.6, 0]} fontSize={0.13} color="#60a5fa" anchorX="center">
+          {`\u03C3 = ${sigma.toFixed(4)}  \u0394S \u2248 \u03C3 (linear)`}
+        </Text>
+        <Text position={[0, -1.9, 0]} fontSize={0.13} color="#60a5fa" anchorX="center">
+          {`sech\u00B2 \u2248 ${sech2.toFixed(6)} \u2192 GR recovered`}
+        </Text>
+      </Billboard>
     </group>
   );
 }
@@ -243,9 +255,11 @@ function ScaleBridge() {
         dashSize={0.15}
         gapSize={0.08}
       />
-      <Text position={[-2, 0.4, 0]} fontSize={0.1} color="#a78bfa" anchorX="center">
-        10^-35 m ... 10^-12 m
-      </Text>
+      <Billboard>
+        <Text position={[-2, 0.4, 0]} fontSize={0.1} color="#a78bfa" anchorX="center">
+          10^-35 m ... 10^-12 m
+        </Text>
+      </Billboard>
 
       {/* Mid → IR */}
       <Line
@@ -256,17 +270,21 @@ function ScaleBridge() {
         dashSize={0.15}
         gapSize={0.08}
       />
-      <Text position={[2, 0.4, 0]} fontSize={0.1} color="#60a5fa" anchorX="center">
-        10^-12 m ... 10^26 m
-      </Text>
+      <Billboard>
+        <Text position={[2, 0.4, 0]} fontSize={0.1} color="#60a5fa" anchorX="center">
+          10^-12 m ... 10^26 m
+        </Text>
+      </Billboard>
 
       {/* Dynamic range label */}
-      <Text position={[0, -3.5, 0]} fontSize={0.16} color="#cbd5e1" anchorX="center">
-        Dynamic range: ~10^61 in length scale
-      </Text>
-      <Text position={[0, -3.9, 0]} fontSize={0.12} color="#94a3b8" anchorX="center">
-        tanh^2(sigma) + sech^2(sigma) = 1   everywhere
-      </Text>
+      <Billboard>
+        <Text position={[0, -3.5, 0]} fontSize={0.16} color="#cbd5e1" anchorX="center">
+          Dynamic range: ~10^61 in length scale
+        </Text>
+        <Text position={[0, -3.9, 0]} fontSize={0.12} color="#94a3b8" anchorX="center">
+          tanh^2(sigma) + sech^2(sigma) = 1   everywhere
+        </Text>
+      </Billboard>
     </group>
   );
 }
@@ -299,12 +317,14 @@ function TanhSurface({ sigmaMax }: { sigmaMax: number }) {
     <group>
       <Line points={points} color="#34d399" lineWidth={2} />
       <Line points={sech2Points} color="#f472b6" lineWidth={2} />
-      <Text position={[-4.5, -1.5, -2]} fontSize={0.12} color="#34d399" anchorX="right">
-        tanh(sigma)
-      </Text>
-      <Text position={[-4.5, -1.0, -2]} fontSize={0.12} color="#f472b6" anchorX="right">
-        sech^2(sigma)
-      </Text>
+      <Billboard>
+        <Text position={[-4.5, -1.5, -2]} fontSize={0.12} color="#34d399" anchorX="right">
+          tanh(sigma)
+        </Text>
+        <Text position={[-4.5, -1.0, -2]} fontSize={0.12} color="#f472b6" anchorX="right">
+          sech^2(sigma)
+        </Text>
+      </Billboard>
       {/* Saturation line at ΔS = 1 */}
       <Line
         points={[[-4, -1, -2], [4, -1, -2]]}
@@ -314,9 +334,11 @@ function TanhSurface({ sigmaMax }: { sigmaMax: number }) {
         dashSize={0.2}
         gapSize={0.1}
       />
-      <Text position={[4.3, -1, -2]} fontSize={0.1} color="#475569" anchorX="left">
-        |DS| = 1
-      </Text>
+      <Billboard>
+        <Text position={[4.3, -1, -2]} fontSize={0.1} color="#475569" anchorX="left">
+          |DS| = 1
+        </Text>
+      </Billboard>
     </group>
   );
 }
@@ -499,28 +521,33 @@ export default function GenesisGeometryTab() {
         <Card className="bg-slate-900 border-slate-700 lg:col-span-3">
           <CardContent className="p-2">
             <div className="h-[600px] rounded-lg overflow-hidden bg-slate-950 genesis-canvas relative">
-              {/* Cinematic overlay */}
-              {cinePlaying && cineOverlay && (cineOverlay.title || cineOverlay.subtitle) && (
-                <div className="absolute inset-0 z-10 pointer-events-none flex flex-col items-center justify-end pb-16">
-                  {cineOverlay.title && (
-                    <p className="text-white text-2xl font-light tracking-wide text-center px-8 drop-shadow-lg">
-                      {cineOverlay.title}
-                    </p>
-                  )}
-                  {cineOverlay.subtitle && (
-                    <p className="text-slate-300 text-sm mt-2 text-center px-8 drop-shadow-md">
-                      {cineOverlay.subtitle}
-                    </p>
-                  )}
-                </div>
-              )}
-              {/* Cinematic HUD */}
+              {/* Cinematic HUD — top strip for BRT info + overlay text */}
               {cinePlaying && (
-                <div className="absolute top-3 left-3 z-10 pointer-events-none">
-                  <div className="bg-black/60 rounded px-3 py-1.5 text-xs text-slate-300 space-y-0.5">
-                    <p>Act: <span className="text-white font-medium">{cineAct}</span></p>
-                    <p>Time: <span className="font-mono text-white">{cineTime.toFixed(1)}s</span> / 120s</p>
-                    {isRecording && <p className="text-red-400 font-medium">REC</p>}
+                <div className="absolute top-0 left-0 right-0 z-10 pointer-events-none">
+                  <div className="flex items-start justify-between px-4 pt-3">
+                    {/* Left: act + time */}
+                    <div className="bg-black/60 backdrop-blur-sm rounded px-3 py-1.5 text-xs text-slate-300 space-y-0.5">
+                      <p>Act: <span className="text-white font-medium">{cineAct}</span></p>
+                      <p>Time: <span className="font-mono text-white">{cineTime.toFixed(1)}s</span> / 120s</p>
+                      {isRecording && <p className="text-red-400 font-medium">REC</p>}
+                    </div>
+                    {/* Center: cinematic overlay title */}
+                    {cineOverlay && (cineOverlay.title || cineOverlay.subtitle) && (
+                      <div className="flex-1 text-center px-4">
+                        {cineOverlay.title && (
+                          <p className="text-white text-xl font-light tracking-wide drop-shadow-lg">
+                            {cineOverlay.title}
+                          </p>
+                        )}
+                        {cineOverlay.subtitle && (
+                          <p className="text-slate-300 text-sm mt-1 drop-shadow-md">
+                            {cineOverlay.subtitle}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                    {/* Right spacer for balance */}
+                    <div className="w-24" />
                   </div>
                 </div>
               )}
@@ -567,7 +594,7 @@ export default function GenesisGeometryTab() {
       </div>
 
       {/* Interpretation cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <Card className="bg-slate-900 border-purple-800/30">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm text-purple-400">UV: The Seed</CardTitle>

@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ComposedChart, Bar, Scatter,
 } from 'recharts';
+import { BRTTooltip } from '../ui/brt-tooltip';
 import { qgpData, explanationTexts } from '../../data/datasets';
 import { DataSourceBadge } from '../ui/data-source-badge';
 import { ChartTypeBadge } from '../ui/chart-type-badge';
@@ -85,7 +86,7 @@ export default function QGPTab() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'p/T⁴', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Tooltip content={<BRTTooltip />} />
                   <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
                   <Scatter dataKey="p_T4_obs" name="HotQCD (obs)" fill="#e2e8f0" shape="circle" />
                   <Line type="monotone" dataKey="p_T4_brt" name="BRT Fit" stroke="#818cf8" strokeWidth={2.5} dot={false} />
@@ -101,7 +102,7 @@ export default function QGPTab() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Tooltip content={<BRTTooltip />} />
                   <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
                   <Line type="monotone" dataKey="deltaS" name="ΔS(T)" stroke="#818cf8" strokeWidth={2} dot={{ r: 3 }} />
                   <Line type="monotone" dataKey="coherence" name="Coherence" stroke="#34d399" strokeWidth={2} dot={{ r: 3 }} />
@@ -118,7 +119,7 @@ export default function QGPTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'η/s', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
                 <Line type="monotone" dataKey="eta_s" name="BRT η/s" stroke="#fbbf24" strokeWidth={2.5} dot={{ r: 3 }} />
                 <ReferenceLine y={latticeData.KSS_bound} stroke="#f87171" strokeDasharray="8 4" label={{ value: 'KSS bound (1/4π)', fill: '#f87171', fontSize: 11, position: 'insideBottomRight' }} />
@@ -179,7 +180,7 @@ export default function QGPTab() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="centrality" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Centrality', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'v₂ (elliptic flow)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                 <Scatter dataKey="v2_obs" name="Observed (ALICE)" fill="#e2e8f0" shape="circle" />
                 <Line type="monotone" dataKey="v2_brt" name="BRT Adjusted (live)" stroke="#818cf8" strokeWidth={3} dot={false} />
@@ -195,7 +196,7 @@ export default function QGPTab() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="centrality" tick={{ fill: '#94a3b8', fontSize: 13 }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 0.3]} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Tooltip content={<BRTTooltip />} />
                   <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
                   <Bar dataKey="etaS_obs" name="Observed η/s" fill="#f87171" opacity={0.6} />
                   <Line type="monotone" dataKey="etaS_brt" name="BRT η/s (live)" stroke="#34d399" strokeWidth={2} dot={{ r: 3 }} />
@@ -209,7 +210,7 @@ export default function QGPTab() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="centrality" tick={{ fill: '#94a3b8', fontSize: 13 }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 1]} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px', color: '#e2e8f0' }} />
+                  <Tooltip content={<BRTTooltip />} />
                   <Line type="monotone" dataKey="trust" name="Trust" stroke="#fbbf24" strokeWidth={2} dot={{ r: 4 }} />
                   <Line type="monotone" dataKey="deltaS" name={'ΔS'} stroke="#818cf8" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3 }} />
                 </LineChart>
