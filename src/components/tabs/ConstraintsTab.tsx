@@ -333,7 +333,7 @@ export default function ConstraintsTab() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Best-Fit Point (maximum likelihood)</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Best-Fit Point (maximum likelihood)</h4>
               <Table>
                 <TableBody>
                   <TableRow className="border-slate-800">
@@ -352,7 +352,7 @@ export default function ConstraintsTab() {
               </Table>
             </div>
             <div>
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Data Breakdown</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Data Breakdown</h4>
               <Table>
                 <TableBody>
                   <TableRow className="border-slate-800">

@@ -79,7 +79,7 @@ export default function QGPTab() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Pressure p/T^4 fit */}
             <div className="h-64">
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Pressure p/T&#x2074; vs Temperature</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Pressure p/T&#x2074; vs Temperature</h4>
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={latticeData.data_points} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
@@ -95,7 +95,7 @@ export default function QGPTab() {
 
             {/* Sigma and DeltaS profiles */}
             <div className="h-64">
-              <h4 className="text-sm font-medium text-slate-400 mb-2">&sigma;(T) and &Delta;S(T) Profiles</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">&sigma;(T) and &Delta;S(T) Profiles</h4>
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={latticeData.profile} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
@@ -112,7 +112,7 @@ export default function QGPTab() {
 
           {/* η/s prediction */}
           <div className="h-64 mt-6">
-            <h4 className="text-sm font-medium text-slate-400 mb-2">Shear Viscosity &eta;/s from BRT</h4>
+            <h4 className="text-sm font-medium text-slate-400 mb-4">Shear Viscosity &eta;/s from BRT</h4>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={latticeData.eta_s} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
@@ -189,7 +189,7 @@ export default function QGPTab() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
             <div className="h-64">
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Shear Viscosity &eta;/s vs Centrality</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Shear Viscosity &eta;/s vs Centrality</h4>
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
@@ -203,7 +203,7 @@ export default function QGPTab() {
               </ResponsiveContainer>
             </div>
             <div className="h-64">
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Trust = exp(-&Delta;S) vs Centrality</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Trust = exp(-&Delta;S) vs Centrality</h4>
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />

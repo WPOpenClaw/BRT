@@ -111,7 +111,7 @@ export default function BioEmergenceSandboxTab() {
 
           <div className="space-y-4">
             <div className="h-64">
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Coherence Evolution (C_e)</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Coherence Evolution (C_e)</h4>
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
@@ -125,7 +125,7 @@ export default function BioEmergenceSandboxTab() {
               </ResponsiveContainer>
             </div>
             <div className="h-48">
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Bounded Drift &Delta;S</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Bounded Drift &Delta;S</h4>
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />

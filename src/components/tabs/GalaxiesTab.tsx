@@ -91,7 +91,7 @@ export default function GalaxiesTab() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Model comparison */}
             <div>
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Model Comparison</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Model Comparison</h4>
               <Table>
                 <TableHeader>
                   <TableRow className="border-slate-700">
@@ -122,7 +122,7 @@ export default function GalaxiesTab() {
 
             {/* Per-galaxy BRT fits */}
             <div>
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Per-Galaxy BRT Fits</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Per-Galaxy BRT Fits</h4>
               <Table>
                 <TableHeader>
                   <TableRow className="border-slate-700">

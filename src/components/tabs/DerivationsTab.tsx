@@ -309,7 +309,7 @@ function EPRLBoosterSection() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* V_j bar chart (log scale) */}
             <div>
-              <h4 className="text-sm font-medium text-slate-400 mb-2">
+              <h4 className="text-sm font-medium text-slate-400 mb-4">
                 Spectral Weights V<sub>j</sub> (log<sub>10</sub> scale)
               </h4>
               <ResponsiveContainer width="100%" height={240}>
@@ -344,7 +344,7 @@ function EPRLBoosterSection() {
 
             {/* Key derived quantities table */}
             <div>
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Derived Quantities</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Derived Quantities</h4>
               <Table>
                 <TableHeader>
                   <TableRow>
