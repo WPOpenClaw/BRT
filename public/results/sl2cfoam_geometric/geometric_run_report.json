@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-03-08T18:10:01.326942",
+  "gamma": 0.237532957,
+  "runs_executed": [
+    "RUN-1-SINGLE-VERTEX"
+  ],
+  "reports": [
+    {
+      "run_id": "RUN-1-SINGLE-VERTEX",
+      "status": "FAILED",
+      "elapsed_s": 805.7187027931213
+    }
+  ],
+  "speedup_factor": "5-6x from geometric targeting"
+}
