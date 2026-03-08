@@ -181,7 +181,7 @@ print("  Grok says: t_c ≈ 3.43")
 print("  Grok formula: t_c = [erf⁻¹(0.8√(π/2))]² / 2")
 
 # Grok's analytic estimate
-from scipy.special import erfinv
+from scipy.special import erfinv  # noqa: E402
 grok_arg = 0.8 * np.sqrt(np.pi / 2)
 if grok_arg < 1.0:
     grok_tc = erfinv(grok_arg)**2 / 2
@@ -320,7 +320,7 @@ test("All σ = arctanh(ΔS) values correct",
      "artanh computed vs Grok's table")
 
 # Haar measure density check: dμ/dΔS = 1/(1-ΔS²)
-print(f"\n  Haar density 1/(1-ΔS²) at each domain:")
+print("\n  Haar density 1/(1-ΔS²) at each domain:")
 for name, d in DOMAINS.items():
     ds = d["ΔS"]
     haar = 1.0 / (1 - ds**2)
@@ -456,7 +456,7 @@ scorecard = [
     ("CV<1 post → CV asymptotes 1 from above", "CORRECTED", "non-compact geometry accepted"),
     (f"t_c ≈ 3.43 → {tc_exact:.2f}", "STILL PENDING",
      "erf⁻¹ formula uses linear approx; tanh nonlinearity shifts threshold"),
-    (f"G inflection at ⟨|ΔS|⟩ ≈ 0.78", "CONFIRMED",
+    ("G inflection at ⟨|ΔS|⟩ ≈ 0.78", "CONFIRMED",
      f"quadrature gives {m_peak:.4f}"),
 ]
 
