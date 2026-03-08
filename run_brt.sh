@@ -183,8 +183,7 @@ if [[ "$LIGHT_ONLY" -eq 0 ]]; then
   run_script "gap6_emcee.py"              "MCMC constraints (57 pts)"
   run_script "gap8_tov.py"                "TOV neutron star mass-radius"
   run_script "gap15_gft_kernel.py"        "EPRL-derived GFT kinetic kernel"
-  run_script "gap16_full_vertex.py"       "Full Dl EPRL vertex analysis"
-  run_script "gap17_normalization_audit.py" "sl2cfoam normalization audit"
+  # gap16/gap17 require sl2cfoam-next (Julia) — not in default pipeline
   run_script "gap31b_shuffle_deep.py"     "Deep shuffle analysis"
   run_script "gap31f_silicon_full.py"     "Silicon full pipeline"
 fi
