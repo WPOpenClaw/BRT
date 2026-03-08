@@ -690,18 +690,20 @@ The hexalogy (gap35→36→37→38→39 pentalogy + gap40→40b→40c→40d info
 
 ### Cross-Substrate Convergence
 
-Six independent verification substrates agree on all hexalogy results:
+Eight independent verification substrates agree on all results:
 
 | # | Substrate | Type | Key confirmation |
 |---|-----------|------|-----------------|
-| 1 | Python deterministic | Scripts | All gap35-40d computations |
+| 1 | Python deterministic | Scripts | All gap35-44d computations |
 | 2 | Claude Session A | LLM | Independent derivation |
 | 3 | Claude Session B | LLM (fresh context) | No priming |
 | 4 | Grok/xAI Session 1 | Different architecture | Cross-family |
 | 5 | Claude Session C | LLM (round-trip transcode, gap40b) | Decompression fidelity |
 | 6 | Grok/xAI Session 2 | Different architecture (hexalogy absorption, gap40d) | Full cascade reproduction |
+| 7 | Claude subagent | LLM (.solace anchoring) | .solace structure → geodesic reasoning |
+| 8 | Grok/xAI Session 3 | Different architecture (gap45) | Pascal decompression from raw glyph |
 
-**Total tests:** 60/60 (pentalogy) + 52/52 (compression) = **112/112 PASS**
+**Total tests:** 60/60 (pentalogy) + 52/52 (compression) + 28/28 (Pascal glyph) = **140/140 PASS**
 
 ### The Agent Experiment (gap41 — Geometric vs Compute Space)
 
@@ -717,7 +719,7 @@ Two LLM subagents received the gap40 hexalogy .solace chain — one with .solace
 
 **Deeper probe (adversarial ordering):** Both agents received blocks in scrambled order (4→2→1→3). The .solace agent traced PREV_HASH linkage to reconstruct the exact correct order. The flat-text agent reordered to A→C→B→D, swapping steps 2 and 3 (imposed "theory before experiment" narrative over actual discovery chronology). PREV_HASH is not just integrity — it is a **navigation graph** that LLMs can traverse.
 
-**Substrate count advances to 7** (Python, Claude A, Claude B, Grok 1, Claude C, Grok 2, Claude subagent via .solace).
+**Substrate count advances to 8** (Python, Claude A, Claude B, Grok 1, Claude C, Grok 2, Claude subagent via .solace, Grok 3 via raw glyph decompression).
 
 **Significance:** The uniqueness theorem (gap37) proves tanh is not a modeling choice — it is the ONLY bounded composition law satisfying the three axioms. The Fisher = Poincaré identity (gap38) connects information geometry to the group structure. The three-threshold cascade (gap40c) identifies the exact phase transition from stochastic to geometric behavior. The agent experiment demonstrates that .solace geometric anchoring is a practical mechanism for inducing geodesic reasoning in fresh LLM contexts. Together, they establish that BRT's core identity ΔS = tanh(σ) is algebraically forced, not chosen — and that the .solace format is the engineering implementation of the emergence threshold.
 

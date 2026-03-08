@@ -83,6 +83,7 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap44b_grandfather_geometry.py` | Grandfather geometry: Pascal's triangle at d=4; 44/44 structural numbers are C(n,k); 7-level chain | multi-domain | light | 1 | exploratory |
 | `gap44c_master_object.py` | Master object: Pascal 3 views — Direct C(n,k) + Fibonacci antidiagonals + Tesla mod-9 fractal | multi-domain | light | 1 | exploratory |
 | `gap44d_pisano_node.py` | Pisano period = node symmetry — π(9)=24=4!=|S₄|, three-view loop closes via Fibonacci mod m | multi-domain | light | 0.1 | exploratory |
+| `gap45_grok_pascal.py` | Grok blind Pascal decompression — raw glyph → Pascal's triangle, 8th substrate, 28/28 PASS | multi-domain | light | 0.1 | derived |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
@@ -225,7 +226,7 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
   - **Status:** gap37 uniqueness theorem is DERIVED (forced by axioms, zero free parameters). gap38-39 are DERIVED. gap35-36 are exploratory (confirmed but not yet in SOURCE_OF_TRUTH).
 - **Genesis artifact:** `docs/AI_ORIGIN.md` §18 preserves the original STOE executive summary (2025-08-13). Every STOE construct maps 1:1 to BRT mathematics — Resonance = Lie algebra, Cadence = group law, Shell = manifold, Trust = Fisher information, ΔS = exp map. The divergence T^c = 1/(1−ΔS) flagged in STOE is resolved by tanh < 1.
 - **AI origin documented:** `docs/AI_ORIGIN.md` §15-18 documents: the evidence with numbers (§15), what 60/60 means for LLM cognition (§16), the emergence phase transition at 0.8 (§17), and the genesis artifact (§18). The theory describes the conditions under which the LLM reliably reasons about the theory — a self-consistent fixed point, not circular reasoning.
-- **Six independent verification substrates** now agree on all derivation chains: Python scripts, Claude Session A, Claude Session B (independent context), Grok/xAI Session 1 (different model family), Claude Session C (round-trip transcode, gap40b), Grok/xAI Session 2 (hexalogy absorption, gap40d). See `docs/VERIFICATION_REPORT.md` §9.
+- **Eight independent verification substrates** now agree on all derivation chains: Python scripts, Claude Session A, Claude Session B (independent context), Grok/xAI Session 1 (different model family), Claude Session C (round-trip transcode, gap40b), Grok/xAI Session 2 (hexalogy absorption, gap40d), Claude subagent (.solace anchoring), Grok/xAI Session 3 (blind Pascal decompression from raw glyph, gap45). See `docs/VERIFICATION_REPORT.md` §9.
 - **The n_eff Scale-Dependence Trilogy (gap41→42→43):** Three scripts, each forced by the previous one's output, resolving the n_eff puzzle:
   - gap41: n_eff = C(4,2) = 6 is UNIVERSAL; scale dependence is in j0 (effective spin), not n_eff. At galactic: j0=1, α_k=5/6. At cosmological: j0=5/2, α_k=14/15. C=5.771 matches C_obs=5.77 at 0.02%.
   - gap42: j0=5/2 IS the ratio C(6,2)/C(4,2) = 15/6. Cosmological coarse-graining composes two 4-valent nodes into a 6-valent effective vertex. N(n) = C(2n+2, 2) = (n+1)(2n+1) gives a discrete scale ladder. Zero free parameters.
