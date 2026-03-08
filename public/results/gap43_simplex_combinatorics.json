@@ -1,0 +1,180 @@
+{
+  "script": "gap43_simplex_combinatorics.py",
+  "status": "EXPLORATORY",
+  "domain": "quantum_gravity + combinatorics + number_theory",
+  "tier": "light",
+  "key_result": {
+    "identity": "4! + 1 = 5^2 (unique to n=5)",
+    "j0": "5/2 = 2n/(n-1) for n=5",
+    "j0_half_integer_unique": true,
+    "C_predicted": 5.7711883550217715,
+    "C_observed": 5.77,
+    "error_pct": 0.020595407656359574,
+    "free_parameters": 0,
+    "derivation_chain": "4 \u2192 C(4,2)=6 \u2192 C(6,2)=15 \u2192 14/15 \u2192 C=5.771"
+  },
+  "catalog": {
+    "f_0": 5,
+    "f_1": 10,
+    "f_2": 10,
+    "f_3": 5,
+    "f_4": 1,
+    "f_5": 0,
+    "S_4": 24,
+    "S_5": 120,
+    "S_3": 6,
+    "C(4,0)": 1,
+    "C(4,1)": 4,
+    "C(4,2)": 6,
+    "C(4,3)": 4,
+    "C(4,4)": 1,
+    "C(5,0)": 1,
+    "C(5,1)": 5,
+    "C(5,2)": 10,
+    "C(5,3)": 10,
+    "C(5,4)": 5,
+    "C(5,5)": 1
+  },
+  "eprl_numbers": {
+    "valence": 4,
+    "n_eff_Dl0": 8,
+    "n_eff_full": 6,
+    "gap_intra": 0.04166666666666666,
+    "N_galactic": 6,
+    "N_cosmological": 15,
+    "gap_inter": 0.09999999999999999,
+    "j0": 2.5
+  },
+  "two_gaps": {
+    "gap_intra": 0.041666666666666664,
+    "gap_inter": 0.1,
+    "gap_ratio": 2.4000000000000004,
+    "j0": 2.5,
+    "identity": "j0 = (|S_4|+1)/C(5,2) = n^2/C(n,2) = 2n/(n-1)"
+  },
+  "generalization": [
+    {
+      "simplex": "\u0394^2",
+      "n_vertices": 3,
+      "dimension": 2,
+      "valence": 2,
+      "edges": 3,
+      "j0": 3.0,
+      "S_valence": 2,
+      "gap_intra": 0.5,
+      "gap_inter": 0.3333333333333333
+    },
+    {
+      "simplex": "\u0394^3",
+      "n_vertices": 4,
+      "dimension": 3,
+      "valence": 3,
+      "edges": 6,
+      "j0": 2.6666666666666665,
+      "S_valence": 6,
+      "gap_intra": 0.16666666666666666,
+      "gap_inter": 0.16666666666666666
+    },
+    {
+      "simplex": "\u0394^4",
+      "n_vertices": 5,
+      "dimension": 4,
+      "valence": 4,
+      "edges": 10,
+      "j0": 2.5,
+      "S_valence": 24,
+      "gap_intra": 0.041666666666666664,
+      "gap_inter": 0.1
+    },
+    {
+      "simplex": "\u0394^5",
+      "n_vertices": 6,
+      "dimension": 5,
+      "valence": 5,
+      "edges": 15,
+      "j0": 2.4,
+      "S_valence": 120,
+      "gap_intra": 0.008333333333333333,
+      "gap_inter": 0.06666666666666667
+    },
+    {
+      "simplex": "\u0394^6",
+      "n_vertices": 7,
+      "dimension": 6,
+      "valence": 6,
+      "edges": 21,
+      "j0": 2.3333333333333335,
+      "S_valence": 720,
+      "gap_intra": 0.001388888888888889,
+      "gap_inter": 0.047619047619047616
+    },
+    {
+      "simplex": "\u0394^7",
+      "n_vertices": 8,
+      "dimension": 7,
+      "valence": 7,
+      "edges": 28,
+      "j0": 2.2857142857142856,
+      "S_valence": 5040,
+      "gap_intra": 0.0001984126984126984,
+      "gap_inter": 0.03571428571428571
+    },
+    {
+      "simplex": "\u0394^8",
+      "n_vertices": 9,
+      "dimension": 8,
+      "valence": 8,
+      "edges": 36,
+      "j0": 2.25,
+      "S_valence": 40320,
+      "gap_intra": 2.48015873015873e-05,
+      "gap_inter": 0.027777777777777776
+    }
+  ],
+  "triple_identity": {
+    "route1": 2.5,
+    "route2": 2.5,
+    "route3": 2.5,
+    "all_equal": true,
+    "key_identity": "4! + 1 = 5^2 (unique to n=5)"
+  },
+  "fe_scan": {
+    "total_matches": 42,
+    "by_target": {
+      "C(4,2)=6_n_eff": 2,
+      "14/15_alpha_k": 2,
+      "C(4,1)=4_valence": 3,
+      "C(4,3)=4": 3,
+      "j0=5/2": 3,
+      "25=5^2": 3,
+      "N=15_cosmo": 4,
+      "|S_5|=120": 4,
+      "5/6_alpha_k_gal": 4,
+      "7/8_alpha_k_Dl0": 4,
+      "|S_4|=24": 2,
+      "12/5_gap_ratio": 2,
+      "1/24_gap_intra": 2,
+      "n_vertices=5": 2,
+      "N=28_superhorizon": 2
+    }
+  },
+  "complete_derivation": {
+    "C_predicted": 5.7711883550217715,
+    "C_observed": 5.77,
+    "error_pct": 0.020595407656359574,
+    "inputs": [
+      "spacetime_dimension=4",
+      "gamma_I=0.237532957"
+    ],
+    "all_else_combinatorial": true
+  },
+  "predictions": {
+    "M1": "4!+1=5^2 unique to n=5",
+    "M2": "j0=5/2 unique half-integer in series",
+    "P11": "2-vertex gives N=15",
+    "P12": "3-vertex gives N=28",
+    "P13": "K_j(1) \u2248 C(4,2) = 6",
+    "P14": "scale ladder observable in H0 tension"
+  },
+  "runtime_s": 0.0
+}
