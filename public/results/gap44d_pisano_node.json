@@ -1,0 +1,28 @@
+{
+  "chain_id": "GAP44D-PN-20260308",
+  "chain_prefix": "GAP44D-PN",
+  "date": "20260308",
+  "block_count": 1,
+  "blocks": [
+    {
+      "filename": "gap44d_anchor",
+      "chain_id": "GAP44D-PN-20260308-001",
+      "hash": "bd69980ac7be15ff61dbfa28ff3570e78eba4e239574fa573c49862e30769ff3",
+      "timestamp": "2026-03-08T17:18:44Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "FILE": "public/results/gap44d_pisano_node.json",
+        "CONTENT_HASH": "fd3c45161f68f166b33d533140d18f2edbc7463cca66796595789cbf33a2fc9b",
+        "STATUS": "ANCHORED",
+        "SCRIPT": "gap44d_pisano_node.py",
+        "DOMAIN": "number_theory + quantum_gravity",
+        "PASS_COUNT": "8/8",
+        "KEY_IDENTITY": "\u03c0(9)=24=4\\!=|S\u2084|; \u03c0(4)=6=C(4,2); \u03c0(11)=10=C(5,2); three views close loop",
+        "TIMESTAMP": "2026-03-08T17:18:44Z",
+        "CHAIN ID": "GAP44D-PN-20260308-001"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-08T17:18:44.777635+00:00"
+}
