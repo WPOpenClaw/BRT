@@ -164,7 +164,6 @@ def poincare_metric_tensor(ds_val):
 
 def pullback_check(ds_val, epsilon=1e-8):
     """Compare metric tensor to numerical pullback of flat metric."""
-    sigma = np.arctanh(ds_val)
     # d(sigma)/d(ΔS) at this point
     dsigma_dDS = 1.0 / (1.0 - ds_val**2)
     # Pullback: ds² = (dσ/dΔS)² dΔS² → g_ΔS = (dσ/dΔS)²
@@ -389,11 +388,11 @@ for i, k in enumerate(k_values):
     power_spectrum[i] = abs(ft)**2
 
 # Find peaks in the power spectrum
-from scipy.signal import find_peaks
+from scipy.signal import find_peaks  # noqa: E402
 peaks, props = find_peaks(power_spectrum, height=len(DOMAINS)**2 * 0.3,
                           distance=100)
 
-print(f"  Power spectrum peaks (amplitude > 30% of max):")
+print("  Power spectrum peaks (amplitude > 30% of max):")
 print(f"  {'k':<12} {'|F(k)|²':<15} {'Period 2π/k':<15}")
 print(f"  {'-'*42}")
 for p in peaks:

@@ -58,7 +58,6 @@ import hashlib
 import numpy as np
 from pathlib import Path
 from scipy import integrate, optimize
-from scipy.special import erfinv, erf
 
 RESULTS = {"script": "gap40c_boiling_point.py", "tests": [], "findings": [],
            "thresholds": {}, "cross_checks": []}
@@ -155,7 +154,7 @@ def neg_dG_dlogt(log_t_val):
     G_minus = entropy_sigma(t_val * np.exp(-dt)) - entropy_deltaS(t_val * np.exp(-dt))
     return -(G_plus - G_minus) / (2 * dt)
 
-from scipy.optimize import minimize_scalar
+from scipy.optimize import minimize_scalar  # noqa: E402
 result = minimize_scalar(neg_dG_dlogt, bounds=(np.log(t_lo), np.log(t_hi)), method='bounded')
 t_peak_exact = np.exp(result.x)
 m_peak_exact = mean_abs_deltaS(t_peak_exact)
@@ -344,7 +343,7 @@ test("QGP is the last pre-boiling domain",
 
 # Cluster_gas nearest to max nonlinearity (gap37 finding)
 cross_check("Cluster_gas ≈ 1/√3", DOMAINS["Cluster_gas"], ds_max_nonlin, 0.01,
-            f"nearest domain to max nonlinearity")
+            "nearest domain to max nonlinearity")
 
 
 # ══════════════════════════════════════════════════════════════════

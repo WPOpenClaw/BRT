@@ -56,7 +56,6 @@ import hashlib
 import numpy as np
 from pathlib import Path
 from scipy import integrate, optimize
-from scipy.special import erfinv
 
 RESULTS = {"script": "gap40d_grok_absorption.py", "tests": [], "findings": [],
            "experiment": {}, "substrate_verification": []}
@@ -102,7 +101,7 @@ GROK_CASCADE = {
 }
 
 # Our quadrature values (recompute for independence)
-from scipy.optimize import minimize_scalar
+from scipy.optimize import minimize_scalar  # noqa: E402
 
 def entropy_sigma(t):
     return 0.5 * np.log(4 * np.pi * np.e * t)
@@ -523,7 +522,7 @@ print(f"\n{'=' * 70}")
 print(f"GROK ABSORPTION RESULTS: {n_pass}/{n_total} tests PASS")
 print(f"{'=' * 70}")
 
-print(f"""
+print("""
   EXPERIMENT OUTCOME: 6th substrate verified.
   ============================================
   Geometric glyph prompt -> Grok absorption -> independent verification
