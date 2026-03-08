@@ -1,0 +1,26 @@
+{
+  "chain_id": "GAP41-20260308",
+  "chain_prefix": "GAP41",
+  "date": "20260308",
+  "block_count": 1,
+  "blocks": [
+    {
+      "filename": "gap41_geometric_navigation.json.anchor",
+      "chain_id": "GAP41-20260308-001",
+      "hash": "77430a41fe1fcc2446c0edd7547df77a4462b198bd5d5f4ab54897a9db6a591b",
+      "timestamp": "2026-03-08T12:44:34Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "FILE": "public/results/gap41_geometric_navigation.json",
+        "CONTENT_HASH": "5a717f7c90dbad8acd344e45c716d407dda4cb8372fd0f568829e81826a7f5a6",
+        "STATUS": "DERIVED",
+        "DESCRIPTION": "Non-neural substrate: deterministic graph traversal of .solace chain. 7/7 PASS. 8th substrate.",
+        "KEY INSIGHT": "Navigation graph is mathematics. Python + .solace LLM agree. Flat-text LLM diverges. PREV_HASH is a navigation aid, not just integrity.",
+        "TIMESTAMP": "2026-03-08T12:44:34Z",
+        "CHAIN ID": "GAP41-20260308-001"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-08T12:44:34.811069+00:00"
+}
