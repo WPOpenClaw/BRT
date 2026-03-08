@@ -95,7 +95,7 @@ export default function CosmologyTab() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
             <div className="h-64">
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Drift Function &Delta;S(z)</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Drift Function &Delta;S(z)</h4>
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={guidedData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
@@ -107,7 +107,7 @@ export default function CosmologyTab() {
               </ResponsiveContainer>
             </div>
             <div className="h-64">
-              <h4 className="text-sm font-medium text-slate-400 mb-2">&Phi;_hybrid(z)</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">&Phi;_hybrid(z)</h4>
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={guidedData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />

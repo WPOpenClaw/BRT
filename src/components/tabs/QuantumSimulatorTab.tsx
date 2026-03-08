@@ -91,7 +91,7 @@ export default function QuantumSimulatorTab() {
 
           <div className="space-y-4">
             <div className="h-64">
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Particle Number Expectation &langle;n&rangle;</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Particle Number Expectation &langle;n&rangle;</h4>
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
@@ -105,7 +105,7 @@ export default function QuantumSimulatorTab() {
               </ResponsiveContainer>
             </div>
             <div className="h-48">
-              <h4 className="text-sm font-medium text-slate-400 mb-2">Coherence &amp; Bounded Drift Evolution</h4>
+              <h4 className="text-sm font-medium text-slate-400 mb-4">Coherence &amp; Bounded Drift Evolution</h4>
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
