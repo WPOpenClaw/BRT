@@ -86,7 +86,7 @@ run_script() {
 
   log "  Running $label ($script)..."
 
-  if MPLBACKEND=Agg "$PYTHON" "$script" > "$logfile" 2>&1; then
+  if MPLBACKEND=Agg "$PYTHON" "$script" 2>&1 | tee "$logfile"; then
     local elapsed=$(( SECONDS - start ))
     log "  PASS (${elapsed}s)"
     PASS=$((PASS + 1))
