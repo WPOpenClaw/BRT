@@ -256,7 +256,6 @@ def part2_general_formula():
         # The gap: 1/N(n) - 1/N(n+1)
         N_n = ladder[i]["N_coupling"]
         N_n1 = ladder[i+1]["N_coupling"]
-        gap = 1/N_n - 1/N_n1
         print(f"  {n:>3d}→{n+1:<3d}  {dak:>14.10f}  {dC:>10.6f}  1/{N_n}-1/{N_n1}")
     print()
 
@@ -730,7 +729,6 @@ def part7_sl2cfoam_predictions():
     print("        Compute 3-vertex amplitude and verify N=28.")
     print()
     print("    P8. SATURATION LIMIT:")
-    ak_sat = 1 - 1/math.comb(4, 2)  # single vertex
     C_sat = sqrt_12pi * lorentz  # infinite composition
     print(f"        As n→∞: C → sqrt(12pi)×lorentz = {C_sat:.6f}")
     print("        This is the full spin foam sum.")

@@ -297,10 +297,6 @@ def part3_generalization():
         # Inter gap: 1/C(n, 2)
         gap_inter = 1 / edges
 
-        # For the N = C(v_eff, 2) formula:
-        n_eff_gen = math.comb(valence, 2)
-        v_eff_2 = 2 * valence - 2 + 4  # composite, but this doesn't generalize simply
-
         simplex_name = f"Δ^{dim}"
 
         print(f"  {simplex_name:>10s}  {n:>3d}  {valence:>8d}  {edges:>6d}  {j0_gen:>12.6f}  "

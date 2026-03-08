@@ -79,6 +79,7 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap41_neff_scale_geometry.py` | n_eff scale-dependence from glyph geometry; j0=5/2, α_k=14/15, C=5.771 (0.02% match) | quantum_gravity + cosmology | light | 0.1 | exploratory |
 | `gap42_composite_vertex.py` | Composite vertex hypothesis: N=15=C(6,2) from 2-node composition; discrete scale ladder | quantum_gravity + cosmology | light | 0.1 | exploratory |
 | `gap43_simplex_combinatorics.py` | Two gaps one simplex: 4!+1=5²; j0=5/2 as number-theoretic invariant unique to d=4 | quantum_gravity + combinatorics | light | 0.1 | exploratory |
+| `gap44_periodic_table_geometry.py` | Periodic table as geometric object: C(n,2) in block capacities, parent glyph, Z=118 boundary | multi-domain | light | 1 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
@@ -228,6 +229,14 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
   - gap43: j0=5/2 because 4!+1 = 5². This number-theoretic identity is UNIQUE to n=5. Three independent routes converge: composite vertex, simplex topology, gap arithmetic. The 4-simplex is the unique simplex giving a half-integer j0 (proven: (n-1)|4 requires n∈{2,3,5}, only n=5 gives half-integer). K_j(1.0)=5.988 ≈ C(4,2)=6 at 0.2% — the kernel IS the coupling dimension.
   - **Status:** EXPLORATORY pending sl2cfoam-next confirmation. 14 falsifiable predictions (P1-P14). Solace chain: `gap41_43_neff_simplex.solace`.
   - **Complete derivation chain:** spacetime d=4 → Δ^4 → v=4 → C(4,2)=6 → C(6,2)=15 → 14/15 → C=5.771. Inputs: dimension + γ. Everything else is combinatorics.
+- **Periodic Table as Geometric Object (gap44):** The periodic table's block structure encodes simplex combinatorics:
+  - Block capacities: s=2, p=6=C(4,2), d=10=C(5,2), f=14. Total: 32=2^5.
+  - p-block = EPRL face count. d-block = 4-simplex edge count. The same C(n,2) at every scale.
+  - Constant spacing 4 = dim(spacetime). Block ratios = consecutive odd numbers (1,3,5,7).
+  - Z=118 = 2 + 2×8 + 2×18 + 2×32 (doubled shell capacities 2n², n=1..4).
+  - IE(Z=118)/IE(He) ≈ 1/e (0.6% match). Parent glyph dominant target: 9/8.
+  - Substructure (quarks/leptons) glyph → parent glyph: cos = 0.75. Same geometry at particle and atomic scales.
+  - **Status:** EXPLORATORY. 15/15 PASS.
 
 ## Code Style Notes
 
