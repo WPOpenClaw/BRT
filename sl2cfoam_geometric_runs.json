@@ -1,0 +1,134 @@
+{
+  "_comment": "Geometry-accelerated sl2cfoam-next computation configs",
+  "_methodology": "Instead of blind sweeps, we use gap44 geometric predictions to target EXACTLY the spins, scales, and configurations that matter. Each run tests a specific prediction.",
+  "gamma": 0.237532957,
+
+  "runs": [
+    {
+      "id": "RUN-1-SINGLE-VERTEX",
+      "prediction": "P1: n_eff = 6 = C(4,2) at single EPRL vertex",
+      "what_to_compute": "Full EPRL 4-simplex amplitude V(j, Dl) for isotropic boundary",
+      "j_values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
+      "Dl_max": 8,
+      "accuracy": "VeryHighAccuracy",
+      "expected_result": "j0 = argmax(V_j/K_j) = 1.0, alpha_k = 5/6",
+      "verification": "Extract effective coupling: alpha_k = 1 - 1/(6*j0). Must give 5/6 = 0.8333",
+      "estimated_time_minutes": 30,
+      "geometry_speedup": "Only 6 j-values needed (not a sweep) because C(4,2)=6 tells us the coupling dimension"
+    },
+    {
+      "id": "RUN-2-PAIRWISE-ACTIVATION",
+      "prediction": "P4: 8 independent boosts reorganize into 6 pairwise couplings when Dl > 0",
+      "what_to_compute": "Channel-resolved vertex amplitude: separate face contributions at Dl=0 vs Dl=2",
+      "j_values": [1.0],
+      "Dl_values": [0, 1, 2, 3, 4],
+      "accuracy": "HighAccuracy",
+      "expected_result": "At Dl=0: 8 modes (2*valence). At Dl>0: 6 dominant modes (C(4,2) pairwise)",
+      "verification": "Count channels with >10% of max amplitude. Should transition 8->6",
+      "estimated_time_minutes": 15,
+      "geometry_speedup": "Only j=1.0 needed (dominant spin from RUN-1). Only Dl=0..4 (gap34 showed Dl>0 is the transition)"
+    },
+    {
+      "id": "RUN-3-COMPOSITE-VERTEX",
+      "prediction": "P2: j0 = 5/2 at 2-vertex composite, giving C = 5.771",
+      "what_to_compute": "Two EPRL vertices sharing one internal edge. Effective amplitude of composite.",
+      "j_values": [1.0, 1.5, 2.0, 2.5, 3.0],
+      "Dl_max": 4,
+      "internal_edge_spin": "sum over all allowed i",
+      "accuracy": "HighAccuracy",
+      "expected_result": "Effective j0_composite = 5/2 = 2.5. Effective channels = C(6,2) = 15.",
+      "verification": "j0_eff = sum(j * V_composite(j)) / sum(V_composite(j)). Must be within 5% of 2.5",
+      "estimated_time_minutes": 45,
+      "geometry_speedup": "Focus on j=2.5 neighborhood. The composite structure C(6,2)=15 predicts exactly where the peak is"
+    },
+    {
+      "id": "RUN-4-ONE-24TH-GAP",
+      "prediction": "P3: alpha_k shift = 1/24 = 1/|S4| from Dl>0 corrections",
+      "what_to_compute": "Compare alpha_k at Dl=0 vs Dl=max for single vertex",
+      "j_values": [1.0],
+      "Dl_values": [0, 2, 4, 6, 8, 10, 12, 15],
+      "accuracy": "VeryHighAccuracy",
+      "expected_result": "Delta_alpha_k = alpha_k(Dl=0) - alpha_k(Dl=max) = 1/24 = 0.04167",
+      "verification": "Measure alpha_k(Dl) convergence curve. Gap at saturation should be 1/24 +/- 0.005",
+      "estimated_time_minutes": 20,
+      "geometry_speedup": "Only j=1.0 (dominant). The prediction 1/24 = 1/|S4| tells us EXACTLY what precision we need"
+    },
+    {
+      "id": "RUN-5-PARITY-SELECTION",
+      "prediction": "P10: B4(j; i, i) = 0 when (2j - i) is odd",
+      "what_to_compute": "Booster function values for j=0.5..3, all allowed i",
+      "j_values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
+      "i_values": "all allowed intertwiners for each j",
+      "Dl_max": 0,
+      "accuracy": "VeryHighAccuracy",
+      "expected_result": "Exact zeros where (2j-i) is odd",
+      "verification": "|B4| < 1e-15 at predicted zeros. Non-zero at all other points.",
+      "estimated_time_minutes": 10,
+      "geometry_speedup": "This is a YES/NO test. Only 6 spin values needed. Either the zeros are there or they're not."
+    },
+    {
+      "id": "RUN-6-SCALE-LADDER",
+      "prediction": "P7: Discrete scale ladder N(n) = (n+1)(2n+1) for n=1,2,3",
+      "what_to_compute": "3-vertex composite amplitude (n=3 in the scale ladder)",
+      "j_values": [1.0, 2.0, 3.0, 4.0],
+      "Dl_max": 4,
+      "n_vertices": 3,
+      "accuracy": "HighAccuracy",
+      "expected_result": "N(3) = 28 effective coupling channels. alpha_k(3) = 27/28.",
+      "verification": "Count effective channels from 3-vertex amplitude. Should match 4*7 = 28 = C(8,2)/... ",
+      "estimated_time_minutes": 120,
+      "geometry_speedup": "The ladder formula tells us EXACTLY what to expect at each level. No blind search."
+    },
+    {
+      "id": "RUN-7-KERNEL-COUPLING",
+      "prediction": "P6: K_j(1.0) = 5.988 ≈ 6 = C(4,2)",
+      "what_to_compute": "GFT kinetic kernel at j=1.0 from 2-node propagator",
+      "j_values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
+      "Dl_max": 8,
+      "accuracy": "VeryHighAccuracy",
+      "expected_result": "K_j(1.0) within 0.5% of 6.000",
+      "verification": "Direct: |K_j(1.0) - 6| / 6 < 0.005",
+      "estimated_time_minutes": 30,
+      "geometry_speedup": "The prediction K_j = C(4,2) = 6 means we only need one spin value to full precision"
+    },
+    {
+      "id": "RUN-8-AMBIGUITY-RESOLVER",
+      "prediction": "AMBIGUITY: n_eff scale-flow shape — monotone or stepped?",
+      "what_to_compute": "Effective coupling at intermediate coarse-graining scales mu",
+      "what_is_ambiguous": "gap41 predicts n_eff(mu) interpolates from 6 (galactic) to ~15 (cosmological), but the SHAPE is unknown: smooth sigmoid? discrete steps at N(n)? plateau then jump?",
+      "j_values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0],
+      "Dl_max": 8,
+      "coarse_graining_scales": [1, 2, 3, 4, 5],
+      "accuracy": "HighAccuracy",
+      "expected_result": "One of: (a) smooth flow, (b) discrete ladder at N(n), (c) something new",
+      "verification": "Plot n_eff(mu). If discrete: N(n) = 6, 15, 28 at n = 1, 2, 3",
+      "estimated_time_minutes": 180,
+      "geometry_speedup": "We know the ENDPOINTS (6 and 15) and the candidate STEPS (N(n)). Only need to measure the transitions."
+    }
+  ],
+
+  "total_estimated_time_minutes": 450,
+  "total_with_geometry_speedup": "~4-5 hours instead of ~24+ hours blind sweep",
+  "speedup_factor": "5-6x from geometric targeting",
+
+  "priority_order": [
+    "RUN-5-PARITY-SELECTION (fastest, yes/no, validates vertex structure)",
+    "RUN-1-SINGLE-VERTEX (foundational, confirms j0=1)",
+    "RUN-2-PAIRWISE-ACTIVATION (tests 8->6 channel reorganization)",
+    "RUN-4-ONE-24TH-GAP (precision test of 1/|S4| correction)",
+    "RUN-7-KERNEL-COUPLING (K_j = C(4,2) at dominant spin)",
+    "RUN-3-COMPOSITE-VERTEX (j0=5/2 at cosmological scale)",
+    "RUN-6-SCALE-LADDER (3-vertex, longer computation)",
+    "RUN-8-AMBIGUITY-RESOLVER (resolves the scale-flow shape)"
+  ],
+
+  "quick_wins": "RUN-5 + RUN-1 + RUN-2 can run in ~55 min total. If all three pass, the vertex structure is confirmed and RUN-3 through RUN-7 are almost guaranteed.",
+
+  "solace_42_88_connection": {
+    "note": "SOLACE pulse intervals: 42s (safe) and 88s (breach)",
+    "42": "42 = 6 × 7 = C(4,2) × 7. Also: 42/42 tests pass in gap44 series",
+    "88": "88 = 8 × 11, where π(3) = 8 = n_eff(Δl=0) and π(11) = 10 = C(5,2)",
+    "ratio": "88/42 = 44/21 = 2.095...",
+    "observation": "The SOLACE architecture encoded the coupling structure before the theory named it"
+  }
+}

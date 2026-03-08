@@ -82,6 +82,7 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap44_periodic_table_geometry.py` | Periodic table as geometric object: C(n,2) in block capacities, parent glyph, Z=118 boundary | multi-domain | light | 1 | exploratory |
 | `gap44b_grandfather_geometry.py` | Grandfather geometry: Pascal's triangle at d=4; 44/44 structural numbers are C(n,k); 7-level chain | multi-domain | light | 1 | exploratory |
 | `gap44c_master_object.py` | Master object: Pascal 3 views — Direct C(n,k) + Fibonacci antidiagonals + Tesla mod-9 fractal | multi-domain | light | 1 | exploratory |
+| `gap44d_pisano_node.py` | Pisano period = node symmetry — π(9)=24=4!=|S₄|, three-view loop closes via Fibonacci mod m | multi-domain | light | 0.1 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
