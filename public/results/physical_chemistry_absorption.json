@@ -1,7 +1,7 @@
 {
   "domain": "physical_chemistry",
   "status": "absorbed",
-  "timestamp": "2026-03-07T16:39:56.579784+00:00",
+  "timestamp": "2026-03-04T14:59:39.393683+00:00",
   "sources": [
     "NIST-JANAF Thermochemical Tables (4th ed., 1998)",
     "NIST Chemistry WebBook (webbook.nist.gov)",
@@ -157,7 +157,7 @@
     ]
   },
   "chain": {
-    "chain_id": "CHEM-VERIFY-20260307",
+    "chain_id": "CHEM-VERIFY-20260304",
     "blocks": 12,
     "valid": true
   }
