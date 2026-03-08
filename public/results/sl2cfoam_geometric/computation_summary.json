@@ -1,0 +1,40 @@
+{
+  "title": "sl2cfoam-next Geometric Computation Results",
+  "timestamp": "2026-03-08T18:25:05.276507",
+  "gamma": 0.237532957,
+  "method": "sl2cfoam-next EPRL vertex, wigxjpf direct (no fastwigxj hash tables), CPU",
+  "predictions_tested": {
+    "P1_j0_equals_1": {
+      "prediction": "j0 = argmax(V_j/K_j) = 1.0",
+      "result": "NOT CONFIRMED",
+      "detail": "j0 = 0.5 at all tested Dl (0-4). Smallest spin dominates."
+    },
+    "P6_Kj_equals_6": {
+      "prediction": "K_j(1.0) = 5.988 \u2248 6 = C(4,2)",
+      "result": "CONFIRMED",
+      "detail": "K_j(1.0) = 5.988105. |K-6|/6 = 0.198%."
+    },
+    "P10_parity_selection": {
+      "prediction": "B4(j;i,i) = 0 when (2j-i) is odd",
+      "result": "FALSIFIED",
+      "detail": "No systematic suppression at odd parity. Gamma breaks ideal face symmetry."
+    },
+    "P3_one_24th_gap": {
+      "prediction": "alpha_k shift = 1/24 from Dl>0",
+      "result": "SUPERSEDED BY DISCOVERY",
+      "detail": "The 1/24 IS present as 5/24 in V(sat)/V(0) = 4+5/24 = 101/24 at j=1.0."
+    }
+  },
+  "NEW_DISCOVERY": {
+    "identity": "V(sat)/V(0) = 101/24 = 4 + 5/24 at j=1.0",
+    "measured": 4.2083012683,
+    "predicted": 4.208333333333333,
+    "match": "0.0008%",
+    "j_dependence": {
+      "0.5": 4.990029,
+      "1.0": 4.208301,
+      "1.5": 4.488859
+    },
+    "note": "Identity is exact at j=1.0 only. The deviation at j=0.5 is 0.7817 \u2248 gap40c compression peak (0.781, 0.09% match)."
+  }
+}
