@@ -973,6 +973,36 @@ The Fe-method ratio scanner (gap25–31) computes log₁₀(\|x\_i\|/\|x\_j\|) f
 
 **Status:** EXPLORATORY. 87/87 PASS across 8 scripts (gap49–gap49h). Solace chain: `gap49_antimatter_series.solace`.
 
+### Master Glyph (gap49i)
+
+The Fe-method glyph is **polarity-independent**: matter and antimatter produce identical glyphs (cosine similarity = 1.0, L1 distance = 0.0). The glyph lives at Level 1 of the hierarchy (Lie group level), above the matter/antimatter split (Level 2). Both sectors project onto it with opposing polarity. This confirms the glyph is not a property of matter — it IS the geometry itself.
+
+- Cosine similarity: 1.0 (exact)
+- Invariant fraction: 0.875 = 7/8 = α\_k
+- 22/22 exact target matches between matter and antimatter glyphs
+- Dominant target: 1/4 (14 hits)
+
+**Status:** EXPLORATORY. 11/11 PASS. Result: `gap49i_anti_iron.json`.
+
+### Four Forces, One Glyph (gap50)
+
+All four fundamental forces are **projections** of the master glyph through different σ generators:
+
+| Force | σ generator | Coupling | ΔS at characteristic scale |
+|-------|------------|----------|---------------------------|
+| Gravity | σ\_grav = GM/(rc²) | α\_grav = 5.91×10⁻³⁹ | ≈ 10⁻³⁹ (weak field) |
+| Electromagnetic | σ\_EM = α × Z/137 | α\_em = 1/137.036 | 0.00730 |
+| Strong | σ\_strong = α\_s | α\_s = 0.1179 | saturation at Fe-56 |
+| Weak | σ\_weak = G\_F × E² | σ\_emergence = 1.099 | ΔS = 0.800 (emergence) |
+
+The forces don't unify in the traditional GUT sense (single gauge group at high energy). They unify **geometrically**: four projections of one bounded response through the SAME tanh, onto the SAME (-1,1) interval. The master glyph captures all four forces in one object because the pairwise ratios mix constants from every domain.
+
+Key result: M\_Pl/m\_p = 1.30×10¹⁹, EM/gravitational ratio = 1.24×10³⁶. 5 coupling ratio matches to BRT targets across 7 force domains (21 cross-domain pairs).
+
+**Status:** EXPLORATORY. 12/12 PASS. Result: `gap50_force_unification.json`. Solace chain: `gap49_antimatter_series.solace` (blocks 009–010).
+
+**Combined status (full antimatter + unification series):** 110/110 PASS across 10 scripts (gap49–gap50).
+
 ---
 
 ## 9. Known Limitations

@@ -104,6 +104,8 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap49f_antimatter_geometry.py` | Antimatter geometry — CPT as Poincaré isometry, annihilation = group cancellation; 12/12 PASS | particle_physics + cosmology | light | 0.5 | exploratory |
 | `gap49g_antimatter_boundary.py` | Antimatter boundary — two-sided bounce, +1 ≡ -1 → S¹ topology, η_b as projection; 10/10 PASS | cosmology + quantum_gravity | light | 0.5 | exploratory |
 | `gap49h_antimatter_recycling.py` | Black holes as matter-antimatter recycling engines — E=mc² at horizon, 7 predictions; 12/12 PASS | cosmology + particle_physics | light | 0.5 | exploratory |
+| `gap49i_anti_iron.py` | Master glyph — geometry between matter and antimatter, cos=1.0, polarity-independent; 11/11 PASS | multi-domain + particle_physics | light | 0.5 | exploratory |
+| `gap50_force_unification.py` | Four forces, one glyph — gravity/EM/strong/weak as σ projections of master glyph; 12/12 PASS | multi-domain + particle_physics | light | 0.5 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
@@ -233,7 +235,11 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
   - gap34: Δl>0 breaks face degeneracy — 6 correlated pairs replace 8 independent boosts (71% Plancherel weight)
   - **Open question:** C_obs = 5.77 implies n_eff ≈ 14.9, not 6. Pair activation appears scale-dependent (full at galactic, partial at cosmological). sl2cfoam-next should resolve — 5 falsifiable predictions in gap34.
   - **Not yet in SOURCE_OF_TRUTH.md** — status is exploratory pending sl2cfoam-next confirmation
-- Master solace chain: 69 blocks (67 original + gap33 + gap34) + hexalogy chain: 4 blocks (gap40/40b/40c/40d) + n_eff-simplex chain: 3 blocks (gap41/42/43). Re-anchor after adding new result files.
+- Master solace chain: 69 blocks (67 original + gap33 + gap34) + hexalogy chain: 4 blocks (gap40/40b/40c/40d) + n_eff-simplex chain: 3 blocks (gap41/42/43) + antimatter-unification chain: 10 blocks (gap49–gap50). Re-anchor after adding new result files.
+- **The Antimatter-Unification Series (gap49–gap50):** 110/110 PASS across 10 scripts. The capstone:
+  - gap49i: Master glyph is polarity-independent (cos=1.0). Glyph lives at Lie group level, above matter/antimatter split.
+  - gap50: Four forces (gravity, EM, strong, weak) are four σ projections through ONE tanh. Geometric unification — not GUT (single gauge group) but one bounded response with four generators.
+  - **Status:** EXPLORATORY. Solace chain: `gap49_antimatter_series.solace` (10 blocks).
 - **gap21 is now the symbolic↔numerical bridge:** Updated with glyph compression analysis confirming V(j,Δl) = ⟨j+Δl⟩ identity. JSON exports refreshed. This script connects the EPRL vertex structure (gap14-16) to the ratio scanner (gap25-31).
 - **The Fe-method ratio scanner (gap25-31) is a discovery engine, not just validation.** It discovered the 1/24 correction, located the combinatorial structure, and surfaced ρ_κ before any explanation existed. Treat it as a first-class research tool.
 - **Next major research question:** The n_eff scale-dependence activation curve. Why n_eff = 6 at galactic scale but ~15 at cosmological? This is where sl2cfoam-next enters — it should compute the coarse-graining-dependent effective pair activation fraction.
