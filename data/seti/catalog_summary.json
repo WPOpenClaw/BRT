@@ -1,0 +1,34 @@
+{
+  "data_dir": "/home/user/BRT/data/seti",
+  "files": {
+    "exotica": "/home/user/BRT/data/seti/bl_exotica_sidereal.csv",
+    "primary": "/home/user/BRT/data/seti/bl_primary_vizier_direct.csv",
+    "archive": null
+  },
+  "sources": {
+    "exotica": {
+      "url": "https://seti.berkeley.edu/exotica/BLExoticaCatalog_20E_Sidereal.csv",
+      "reference": "Lacki+2021, ApJS, 257, 42",
+      "arxiv": "2006.11304"
+    },
+    "primary": {
+      "vizier": "J/PASP/129/054501",
+      "reference": "Isaacson+2017, PASP, 129, 054501",
+      "arxiv": "1701.06227"
+    },
+    "archive": {
+      "url": "https://seti.berkeley.edu/opendata",
+      "api": "https://blpd0.ssl.berkeley.edu/api/query",
+      "reference": "Lebofsky+2019, PASP, 131, 124505",
+      "arxiv": "1906.07391"
+    },
+    "gaia": {
+      "tap": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "catalog": "I/355/gaiadr3"
+    },
+    "apogee": {
+      "vizier": "III/286",
+      "reference": "SDSS DR17"
+    }
+  }
+}

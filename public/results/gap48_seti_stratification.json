@@ -1,0 +1,628 @@
+{
+  "script": "gap48_seti_stratification",
+  "status": "exploratory",
+  "tests_passed": 9,
+  "tests_total": 10,
+  "brt_zone": {
+    "inner_kpc": 4.76,
+    "outer_kpc": 11.0
+  },
+  "r_cross_kpc": 4.76,
+  "r_sun_kpc": 8.2,
+  "feh_gradient_dex_per_kpc": -0.06,
+  "tier1_results": [
+    {
+      "name": "Proxima Centauri",
+      "l_deg": 313.9,
+      "b_deg": -1.9,
+      "d_pc": 1.3,
+      "spt": "M5.5V",
+      "feh_obs": 0.21,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.1991,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Alpha Centauri A",
+      "l_deg": 315.8,
+      "b_deg": -0.7,
+      "d_pc": 1.34,
+      "spt": "G2V",
+      "feh_obs": 0.2,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.199,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Alpha Centauri B",
+      "l_deg": 315.8,
+      "b_deg": -0.7,
+      "d_pc": 1.34,
+      "spt": "K1V",
+      "feh_obs": 0.23,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.199,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Barnard's Star",
+      "l_deg": 31.2,
+      "b_deg": 14.1,
+      "d_pc": 1.83,
+      "spt": "M4V",
+      "feh_obs": -0.39,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.1985,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Wolf 359",
+      "l_deg": 244.1,
+      "b_deg": 56.3,
+      "d_pc": 2.39,
+      "spt": "M6.5V",
+      "feh_obs": 0.09,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2006,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Lalande 21185",
+      "l_deg": 187.6,
+      "b_deg": 65.4,
+      "d_pc": 2.55,
+      "spt": "M2V",
+      "feh_obs": -0.2,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2011,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Sirius A",
+      "l_deg": 227.2,
+      "b_deg": -8.9,
+      "d_pc": 2.64,
+      "spt": "A1V",
+      "feh_obs": 0.5,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2018,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Luyten 726-8A",
+      "l_deg": 167.0,
+      "b_deg": -77.8,
+      "d_pc": 2.69,
+      "spt": "M5.5V",
+      "feh_obs": -0.02,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2006,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Ross 154",
+      "l_deg": 11.3,
+      "b_deg": -10.1,
+      "d_pc": 2.97,
+      "spt": "M3.5V",
+      "feh_obs": -0.24,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.1971,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Ross 248",
+      "l_deg": 115.6,
+      "b_deg": -15.3,
+      "d_pc": 3.16,
+      "spt": "M5.5V",
+      "feh_obs": -0.27,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2013,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Epsilon Eridani",
+      "l_deg": 195.8,
+      "b_deg": -48.1,
+      "d_pc": 3.22,
+      "spt": "K2V",
+      "feh_obs": -0.09,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2021,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Lacaille 9352",
+      "l_deg": 0.2,
+      "b_deg": -49.5,
+      "d_pc": 3.29,
+      "spt": "M1.5V",
+      "feh_obs": -0.15,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.1979,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Ross 128",
+      "l_deg": 270.0,
+      "b_deg": 59.6,
+      "d_pc": 3.37,
+      "spt": "M4V",
+      "feh_obs": -0.02,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "EZ Aquarii A",
+      "l_deg": 47.0,
+      "b_deg": -57.0,
+      "d_pc": 3.4,
+      "spt": "M5V",
+      "feh_obs": 0.0,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.1987,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "61 Cygni A",
+      "l_deg": 82.3,
+      "b_deg": -5.8,
+      "d_pc": 3.5,
+      "spt": "K5V",
+      "feh_obs": -0.33,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.1995,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "61 Cygni B",
+      "l_deg": 82.3,
+      "b_deg": -5.8,
+      "d_pc": 3.5,
+      "spt": "K7V",
+      "feh_obs": -0.38,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.1995,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Procyon A",
+      "l_deg": 213.7,
+      "b_deg": 13.0,
+      "d_pc": 3.51,
+      "spt": "F5IV-V",
+      "feh_obs": -0.04,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2028,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Struve 2398A",
+      "l_deg": 91.0,
+      "b_deg": 26.0,
+      "d_pc": 3.54,
+      "spt": "M3V",
+      "feh_obs": -0.21,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2001,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Groombridge 34A",
+      "l_deg": 117.0,
+      "b_deg": -17.2,
+      "d_pc": 3.56,
+      "spt": "M1.5V",
+      "feh_obs": -0.14,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2015,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "DX Cancri",
+      "l_deg": 206.9,
+      "b_deg": 32.4,
+      "d_pc": 3.58,
+      "spt": "M6.5V",
+      "feh_obs": 0.0,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2027,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Tau Ceti",
+      "l_deg": 173.1,
+      "b_deg": -73.4,
+      "d_pc": 3.65,
+      "spt": "G8.5V",
+      "feh_obs": -0.55,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.201,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Epsilon Indi A",
+      "l_deg": 336.2,
+      "b_deg": -48.0,
+      "d_pc": 3.64,
+      "spt": "K5V",
+      "feh_obs": -0.06,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.1978,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "GJ 1061",
+      "l_deg": 256.4,
+      "b_deg": -45.7,
+      "d_pc": 3.67,
+      "spt": "M5.5V",
+      "feh_obs": -0.08,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2006,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "YZ Ceti",
+      "l_deg": 175.2,
+      "b_deg": -74.5,
+      "d_pc": 3.72,
+      "spt": "M4.5V",
+      "feh_obs": -0.14,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.201,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Luyten's Star",
+      "l_deg": 212.5,
+      "b_deg": 10.4,
+      "d_pc": 3.8,
+      "spt": "M3.5V",
+      "feh_obs": -0.1,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2032,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Teegarden's Star",
+      "l_deg": 207.9,
+      "b_deg": 42.2,
+      "d_pc": 3.83,
+      "spt": "M7V",
+      "feh_obs": -0.19,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2025,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "SCR 1845-6357",
+      "l_deg": 333.0,
+      "b_deg": -22.0,
+      "d_pc": 3.85,
+      "spt": "M8.5V",
+      "feh_obs": 0.0,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.1968,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Kapteyn's Star",
+      "l_deg": 249.4,
+      "b_deg": -36.0,
+      "d_pc": 3.91,
+      "spt": "M1V",
+      "feh_obs": -0.86,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2011,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Lacaille 8760",
+      "l_deg": 348.6,
+      "b_deg": -36.2,
+      "d_pc": 3.97,
+      "spt": "M0V",
+      "feh_obs": -0.1,
+      "feh_pred": 0.0,
+      "R_gal_kpc": 8.1969,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Kruger 60A",
+      "l_deg": 103.0,
+      "b_deg": -10.0,
+      "d_pc": 4.0,
+      "spt": "M3V",
+      "feh_obs": 0.0,
+      "feh_pred": -0.0,
+      "R_gal_kpc": 8.2009,
+      "in_brt_zone": "True"
+    }
+  ],
+  "tier2_stats": {
+    "N": 1672,
+    "R_gal_min": 8.1506,
+    "R_gal_max": 8.2485,
+    "R_gal_mean": 8.1996,
+    "frac_in_brt_zone": 1.0
+  },
+  "beam_profiles": {
+    "GC (l=0, b=0)": {
+      "l": 0,
+      "b": 0,
+      "zone_fraction": 0.484,
+      "cross_distances_kpc": [
+        3.46,
+        12.99
+      ],
+      "R_gal_at_10kpc": 1.8
+    },
+    "GC (l=0, b=10)": {
+      "l": 0,
+      "b": 10,
+      "zone_fraction": 0.49,
+      "cross_distances_kpc": [
+        3.5,
+        13.19
+      ],
+      "R_gal_at_10kpc": 1.65
+    },
+    "l=45, b=0": {
+      "l": 45,
+      "b": 0,
+      "zone_fraction": 0.756,
+      "cross_distances_kpc": [],
+      "R_gal_at_10kpc": 7.16
+    },
+    "l=90, b=0": {
+      "l": 90,
+      "b": 0,
+      "zone_fraction": 0.366,
+      "cross_distances_kpc": [],
+      "R_gal_at_10kpc": 12.93
+    },
+    "l=135, b=0": {
+      "l": 135,
+      "b": 0,
+      "zone_fraction": 0.178,
+      "cross_distances_kpc": [],
+      "R_gal_at_10kpc": 16.83
+    },
+    "Anticenter (l=180, b=0)": {
+      "l": 180,
+      "b": 0,
+      "zone_fraction": 0.14,
+      "cross_distances_kpc": [],
+      "R_gal_at_10kpc": 18.2
+    },
+    "Anticenter (l=180, b=15)": {
+      "l": 180,
+      "b": 15,
+      "zone_fraction": 0.146,
+      "cross_distances_kpc": [],
+      "R_gal_at_10kpc": 17.86
+    },
+    "l=270, b=0": {
+      "l": 270,
+      "b": 0,
+      "zone_fraction": 0.366,
+      "cross_distances_kpc": [],
+      "R_gal_at_10kpc": 12.93
+    }
+  },
+  "volume_efficiency": {
+    "f_brt_zone": 0.3777,
+    "f_inner_excluded": 0.5463,
+    "f_outer_excluded": 0.0759,
+    "search_volume_reduction": 2.65,
+    "C42_match": false,
+    "BRT_zone_kpc": [
+      4.76,
+      11.0
+    ]
+  },
+  "survey_efficiencies": [
+    {
+      "name": "Breakthrough Listen (GBT)",
+      "brt_efficiency": 1.0
+    },
+    {
+      "name": "Breakthrough Listen (Parkes)",
+      "brt_efficiency": 1.0
+    },
+    {
+      "name": "Phoenix (ATA/Jodrell Bank)",
+      "brt_efficiency": 0.95
+    },
+    {
+      "name": "SERENDIP (piggyback)",
+      "brt_efficiency": 0.17
+    },
+    {
+      "name": "SETI@home (Arecibo)",
+      "brt_efficiency": 0.25
+    }
+  ],
+  "metallicity_profile": {
+    "R_gal_kpc": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      16
+    ],
+    "FeH": [
+      0.372,
+      0.312,
+      0.252,
+      0.192,
+      0.132,
+      0.072,
+      0.012,
+      -0.048,
+      -0.108,
+      -0.168,
+      -0.228,
+      -0.348,
+      -0.468
+    ],
+    "rocky_threshold": -0.5,
+    "earth_threshold": -0.2
+  },
+  "target_criteria": {
+    "galaxy_level": {
+      "type": "Massive spiral (Hubble T \u2264 5)",
+      "V_flat_min_km_s": 100,
+      "branch": "accel (time-dominated)",
+      "fraction_of_all_galaxies": 0.465
+    },
+    "radial_zone": {
+      "R_gal_min_kpc": 4.76,
+      "R_gal_max_kpc": 11.0,
+      "description": "Beyond crossover radius, inside GHZ"
+    },
+    "metallicity": {
+      "FeH_min": -0.2,
+      "description": "Sufficient iron for rocky planet formation",
+      "auto_satisfied_in_zone": true
+    },
+    "stellar": {
+      "spectral_types": [
+        "F5-K7",
+        "early M"
+      ],
+      "description": "Long-lived main sequence with habitable zones"
+    },
+    "sky_direction_priority": {
+      "optimal": {
+        "l_range": [
+          120,
+          240
+        ],
+        "b_range": [
+          -30,
+          30
+        ],
+        "description": "Anticenter hemisphere, moderate latitude",
+        "reason": "R_gal > R_sun for most stars, iron-rich, low confusion"
+      },
+      "acceptable": {
+        "l_range": [
+          60,
+          300
+        ],
+        "b_range": [
+          -60,
+          60
+        ],
+        "description": "Outer Galaxy directions"
+      },
+      "avoid": {
+        "l_range": [
+          330,
+          30
+        ],
+        "b_range": [
+          -10,
+          10
+        ],
+        "description": "Galactic center direction, inner Galaxy",
+        "reason": "Stars at R_gal < r_cross (disordered regime)"
+      }
+    }
+  },
+  "reanalysis_plan": {
+    "phase_1_data_acquisition": {
+      "description": "Download and cross-match target catalogs",
+      "steps": [
+        "Download BL primary target list from seti.berkeley.edu",
+        "Cross-match with Gaia DR3 (CDS/VizieR TAP query)",
+        "Extract: parallax \u2192 distance, l, b \u2192 R_gal",
+        "Cross-match with APOGEE DR17 for [Fe/H], [alpha/Fe]",
+        "Cross-match with GALAH DR3 for southern targets"
+      ],
+      "tools": "astroquery, pyvo, topcat",
+      "data_volume": "~10 MB catalogs"
+    },
+    "phase_2_stratification": {
+      "description": "Bin targets by BRT geometric parameters",
+      "bins": [
+        "R_gal < 4.76 kpc (inside r_cross)",
+        "4.76 \u2264 R_gal \u2264 8.2 kpc (inner BRT zone)",
+        "8.2 < R_gal \u2264 11.0 kpc (outer BRT zone)",
+        "R_gal > 11.0 kpc (beyond GHZ)"
+      ],
+      "expected_result": "For BL primary targets (d < 50 pc): ALL in bin 2-3 (R_gal \u2248 8.2 kpc). The test requires extending to more distant targets."
+    },
+    "phase_3_hit_analysis": {
+      "description": "Analyze turboSETI hit statistics by R_gal bin",
+      "steps": [
+        "Download turboSETI hit lists from BL data releases",
+        "Match hits to targets",
+        "Compute hit rate per target per observation hour by R_gal bin",
+        "Test P7: hit rate should be higher at R_gal > r_cross",
+        "Compute upper limits on EIRP by R_gal bin"
+      ],
+      "caveat": "BL primary targets are all at R_gal \u2248 8.2 kpc, so the direct test requires extending to BL extended targets or other surveys with more distant targets."
+    },
+    "phase_4_directional_test": {
+      "description": "Test BRT sky direction prediction using BL data",
+      "steps": [
+        "For each BL target, compute the direction vector from Sun",
+        "Group targets by whether their line of sight intersects R_gal < r_cross at ANY distance along the beam",
+        "Compare: beams that stay in BRT zone vs beams that cross r_cross",
+        "BRT prediction: beams toward GC cross r_cross at d \u2248 3-4 kpc, so any signal from beyond that distance is in the disordered zone"
+      ],
+      "key_insight": "Even for a pointed survey, the BEAM samples different R_gal at different distances. BL integrates over the full beam, so signals from background sources at R_gal < r_cross would come from the disordered regime."
+    }
+  },
+  "predictions": [
+    {
+      "id": "S1",
+      "prediction": "BL targets toward Galactic anticenter (l \u2248 180\u00b0) should show higher average [Fe/H] than targets toward GC (l \u2248 0\u00b0) at distances d > 1 kpc",
+      "test": "Cross-match BL extended targets with APOGEE, bin by l",
+      "falsified_if": "No [Fe/H] difference between l \u2248 0\u00b0 and l \u2248 180\u00b0"
+    },
+    {
+      "id": "S2",
+      "prediction": "SERENDIP/SETI@home signals of interest should cluster at R_gal > 5 kpc (BRT zone) more than at R_gal < 5 kpc",
+      "test": "Stratify archived signal candidates by estimated R_gal",
+      "falsified_if": "Uniform distribution of candidates across R_gal"
+    },
+    {
+      "id": "S3",
+      "prediction": "Wide-field surveys should find more technologically-promising narrowband hits per beam-hour in the anticenter hemisphere (l = 120-240\u00b0) than in the GC hemisphere (l = 300-60\u00b0)",
+      "test": "Re-analyze SERENDIP hit database by Galactic longitude",
+      "falsified_if": "Hit rate is isotropic or higher toward GC"
+    },
+    {
+      "id": "S4",
+      "prediction": "Future surveys (SKA, ngVLA) targeting globular clusters (typically R_gal < 5 kpc) should yield fewer detections per unit time than surveys of open clusters (R_gal > 5 kpc)",
+      "test": "Compare SETI efficiency: globular vs open cluster targets",
+      "falsified_if": "Globular clusters show equal or higher signal density"
+    },
+    {
+      "id": "S5",
+      "prediction": "Exoplanet host stars with detected biosignatures (future JWST/HWO) should preferentially lie at R_gal \u2208 [4.76, 11.0] kpc",
+      "test": "Stratify future biosignature detections by R_gal",
+      "falsified_if": "Biosignatures found equally at all R_gal"
+    },
+    {
+      "id": "S6",
+      "prediction": "The GC beam crosses r_cross at d \u2248 3.4 kpc. Stars observed by BL at d < 3.4 kpc toward GC are still in the BRT zone, but the transition should be visible in the metallicity distribution of BL extended targets.",
+      "test": "Plot [Fe/H] vs R_gal for BL extended targets near GC direction",
+      "falsified_if": "No metallicity transition near R_gal = 5 kpc"
+    }
+  ]
+}
