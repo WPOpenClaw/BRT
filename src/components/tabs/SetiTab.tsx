@@ -126,7 +126,7 @@ export default function SetiTab() {
               <ResponsiveContainer width="50%" height={200}>
                 <PieChart>
                   <Pie data={partitionData} cx="50%" cy="50%" outerRadius={80}
-                    dataKey="count" nameKey="name" label={({ name, count }) => `${count}`}>
+                    dataKey="count" nameKey="name" label={({ value }: { value: number }) => `${value}`}>
                     {partitionData.map((_, i) => (
                       <Cell key={i} fill={COLORS[i]} />
                     ))}
