@@ -41,7 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
-    from scripts.constants import ASTRO, FUND
+    from scripts.constants import ASTRO
     _KPC_M = ASTRO["pc_m"] * 1e3
 except ImportError:
     _KPC_M = 3.086e19
@@ -91,13 +91,10 @@ def galactocentric_radius(l_deg, b_deg, d_kpc, R_sun=R_SUN_KPC):
     # Heliocentric Cartesian (toward GC, l=0, b=0)
     x = d_kpc * np.cos(b) * np.cos(ell)
     y = d_kpc * np.cos(b) * np.sin(ell)
-    z = d_kpc * np.sin(b)
 
     # Galactocentric (Sun at x = R_sun from center)
     X_gc = R_sun - x
     Y_gc = y
-    Z_gc = z
-
     R_gal = np.sqrt(X_gc**2 + Y_gc**2)
     return R_gal
 
@@ -237,7 +234,7 @@ def stratify_by_brt_zone(tier1, d_pc, l_deg, b_deg, spt_labels, feh):
 
         results["tier1"].append({
             "name": name,
-            "l_deg": l,
+            "l_deg": ell,
             "b_deg": b,
             "d_pc": d,
             "spt": spt,
@@ -585,12 +582,12 @@ def beam_rgal_profile():
         cross_distances = d_kpc[1:][cross_mask != 0]
 
         profiles[name] = {
-            "l": l,
+            "l": ell,
             "b": b,
             "zone_fraction": round(float(zone_fraction), 3),
             "cross_distances_kpc": [round(float(d), 2) for d in cross_distances],
             "R_gal_at_10kpc": round(float(
-                galactocentric_radius(l, b, np.array([10.0]))[0]), 2),
+                galactocentric_radius(ell, b, np.array([10.0]))[0]), 2),
         }
 
     return profiles
@@ -610,8 +607,6 @@ def volume_efficiency():
     # MW disk: exponential profile, R_disk = 2.6 kpc, h_z = 0.3 kpc
     # Total disk stellar mass ~ integral of exp(-R/R_d) × 2πR dR
     R_d = R_DISK_KPC
-    h_z = 0.3  # thin disk scale height
-
     # Integrate stellar density over BRT zone vs total disk
     # Σ(R) ∝ exp(-R/R_d), so stellar mass in annulus:
     # M(R1,R2) = ∫[R1,R2] 2πR × exp(-R/R_d) dR
@@ -629,9 +624,6 @@ def volume_efficiency():
     f_brt = disk_mass_fraction(BRT_ZONE_INNER, BRT_ZONE_OUTER)
     f_inner = disk_mass_fraction(0, BRT_ZONE_INNER)
     f_outer = disk_mass_fraction(BRT_ZONE_OUTER, 30)
-
-    # Total disk (all radii)
-    f_total = disk_mass_fraction(0, 30)
 
     # Search efficiency = 1/f_brt (how much sky you can skip)
     search_reduction = 1.0 / f_brt

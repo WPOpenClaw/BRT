@@ -208,7 +208,7 @@ def analyze_habcat(targets):
         t["in_brt_zone"] = bool(in_zone[i])
         t["spt_group"] = spectral_group(t["bv"])
 
-    return targets, R_gal, l, b, feh_pred, in_zone
+    return targets, R_gal, ell, b, feh_pred, in_zone
 
 
 # ══════════════════════════════════════════════════════════════════════

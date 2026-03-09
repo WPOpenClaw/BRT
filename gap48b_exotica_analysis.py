@@ -165,7 +165,7 @@ def analyze_targets(targets):
         t["d_kpc"] = d_kpc
 
         if d_kpc > 0 and d_kpc < 100:  # Only MW targets (d < 100 kpc)
-            t["R_gal_kpc"] = galactocentric_radius(l, b, d_kpc)
+            t["R_gal_kpc"] = galactocentric_radius(ell, b, d_kpc)
             t["feh_pred"] = metallicity_at_radius(t["R_gal_kpc"])
             t["in_brt_zone"] = (R_CROSS_KPC <= t["R_gal_kpc"] <= R_GHZ_OUTER_KPC)
             t["is_galactic"] = True
