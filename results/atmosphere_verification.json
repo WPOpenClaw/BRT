@@ -1,14 +1,14 @@
 {
-  "chain_id": "ATMOS-VERIFY-20260307",
+  "chain_id": "ATMOS-VERIFY-20260309",
   "chain_prefix": "ATMOS-VERIFY",
-  "date": "20260307",
+  "date": "20260309",
   "block_count": 11,
   "blocks": [
     {
       "filename": "atmos.T_eff_(no_greenhouse)_[K].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-001",
-      "hash": "ae3a2fb3af3eef5144c64512586027849cfd40ce43400b43e54a6711597500a3",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-001",
+      "hash": "d52878ba0f8b8fd55699b9ce5a108bf682de3f382b91ce077219abd1b5d04289",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "T_eff (no greenhouse) [K]",
@@ -18,15 +18,15 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-001"
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-001"
       }
     },
     {
       "filename": "atmos.Greenhouse_effect_[K].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-002",
-      "hash": "44188a1d4c4cbd2d441af38395b93385163813c85b32a76b52fc64873dbb737b",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-002",
+      "hash": "73819e31b29a9d5d3f1390272311ed2ceed1cee5fd41306fa892add50ebe49a6",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Greenhouse effect [K]",
@@ -36,16 +36,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "ae3a2fb3af3eef5144c64512586027849cfd40ce43400b43e54a6711597500a3",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-002"
+        "PREV_HASH": "d52878ba0f8b8fd55699b9ce5a108bf682de3f382b91ce077219abd1b5d04289",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-002"
       }
     },
     {
       "filename": "atmos.Earth_peak_\u03bb_[\u03bcm].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-003",
-      "hash": "48bcf45ee61e109dd24c3bfd236446894e0a58b6a4f1cd28e3fa226aaf533acf",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-003",
+      "hash": "e8c65826e4586ec515123ab248ae735510eb6fe101f61c5cc0fe08af5d221202",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Earth peak \u03bb [\u03bcm]",
@@ -55,16 +55,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "44188a1d4c4cbd2d441af38395b93385163813c85b32a76b52fc64873dbb737b",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-003"
+        "PREV_HASH": "73819e31b29a9d5d3f1390272311ed2ceed1cee5fd41306fa892add50ebe49a6",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-003"
       }
     },
     {
       "filename": "atmos.Sun_peak_\u03bb_[\u03bcm].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-004",
-      "hash": "9f9348dbc63ec61e3d96ceab8f14665b354f80d9430cd4525916a205f4108198",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-004",
+      "hash": "b33aa8e8fb8e701562b45b528ff8bf27fec4850b4a433c04e7ae8f75dc0b4d4f",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Sun peak \u03bb [\u03bcm]",
@@ -74,16 +74,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "48bcf45ee61e109dd24c3bfd236446894e0a58b6a4f1cd28e3fa226aaf533acf",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-004"
+        "PREV_HASH": "e8c65826e4586ec515123ab248ae735510eb6fe101f61c5cc0fe08af5d221202",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-004"
       }
     },
     {
       "filename": "atmos.\u0394F_current_CO2_[W_m\u00b2].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-005",
-      "hash": "84bd6c0e0bdc84dafe8b8261362de3aba9432de466737f12d5b74cf62abb8cc3",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-005",
+      "hash": "b6de0117d42131afd1c9fbb0020e47952110c19f29613cc6b27da6ea8dee58f8",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u0394F current CO2 [W/m\u00b2]",
@@ -93,16 +93,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "9f9348dbc63ec61e3d96ceab8f14665b354f80d9430cd4525916a205f4108198",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-005"
+        "PREV_HASH": "b33aa8e8fb8e701562b45b528ff8bf27fec4850b4a433c04e7ae8f75dc0b4d4f",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-005"
       }
     },
     {
       "filename": "atmos.\u0394F_2\u00d7CO2_[W_m\u00b2].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-006",
-      "hash": "fd87a2bf9ef7e422385b6aae2e7f442ba120005f92055e4a8eaf5fe2b3fff3be",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-006",
+      "hash": "3c5b5bb2e344ca697e61f90c40ebb527961e9818e501b8c7f5bc266c83c4513f",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u0394F 2\u00d7CO2 [W/m\u00b2]",
@@ -112,16 +112,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "84bd6c0e0bdc84dafe8b8261362de3aba9432de466737f12d5b74cf62abb8cc3",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-006"
+        "PREV_HASH": "b6de0117d42131afd1c9fbb0020e47952110c19f29613cc6b27da6ea8dee58f8",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-006"
       }
     },
     {
       "filename": "atmos.\u0394T_2\u00d7CO2_no-feedback_[K].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-007",
-      "hash": "c9eeebf3a5e2b11adb8238fb3d0f46765407d05908a7cfb947b8fa0379683dad",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-007",
+      "hash": "0bc41eb4f6a88c9e26e1183b73b1b9cedc11a786160679675bfd4fcd3a42ef89",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u0394T 2\u00d7CO2 no-feedback [K]",
@@ -131,16 +131,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "fd87a2bf9ef7e422385b6aae2e7f442ba120005f92055e4a8eaf5fe2b3fff3be",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-007"
+        "PREV_HASH": "3c5b5bb2e344ca697e61f90c40ebb527961e9818e501b8c7f5bc266c83c4513f",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-007"
       }
     },
     {
       "filename": "atmos.CO2_band_\u03bd\u0303to\u03bb_[\u03bcm].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-008",
-      "hash": "d081c1d94cfa3ad25c9605ff8e267afd6935f42258cad82e1346d41ebecd7d88",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-008",
+      "hash": "6703d76ef5f4ee080d937da63a75943696593daedb79ddcbe5c51f081a1c1a89",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "CO2 band \u03bd\u0303\u2192\u03bb [\u03bcm]",
@@ -150,16 +150,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "c9eeebf3a5e2b11adb8238fb3d0f46765407d05908a7cfb947b8fa0379683dad",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-008"
+        "PREV_HASH": "0bc41eb4f6a88c9e26e1183b73b1b9cedc11a786160679675bfd4fcd3a42ef89",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-008"
       }
     },
     {
       "filename": "atmos.Global_avg_solar_[W_m\u00b2].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-009",
-      "hash": "16117c230f77b947c22578c64ea5965838c66b6e7b8184ccf8bfdbf5250c0176",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-009",
+      "hash": "29ef38b552a2d1686fdfc2b0d17011c13792ffd2caac16dbea3096fbd60127b7",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Global avg solar [W/m\u00b2]",
@@ -169,16 +169,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "d081c1d94cfa3ad25c9605ff8e267afd6935f42258cad82e1346d41ebecd7d88",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-009"
+        "PREV_HASH": "6703d76ef5f4ee080d937da63a75943696593daedb79ddcbe5c51f081a1c1a89",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-009"
       }
     },
     {
       "filename": "atmos.Absorbed_solar_[W_m\u00b2].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-010",
-      "hash": "c085045f36d01bc42e3ade6210375144338804021012f2ed98d84463c3b735c5",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-010",
+      "hash": "05a197ced881daf4711f0ba39a6f07886908b262651b11e0ef7fee6348122760",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Absorbed solar [W/m\u00b2]",
@@ -188,16 +188,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "16117c230f77b947c22578c64ea5965838c66b6e7b8184ccf8bfdbf5250c0176",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-010"
+        "PREV_HASH": "29ef38b552a2d1686fdfc2b0d17011c13792ffd2caac16dbea3096fbd60127b7",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-010"
       }
     },
     {
       "filename": "atmos.Surface_emission_[W_m\u00b2].solace",
-      "chain_id": "ATMOS-VERIFY-20260307-011",
-      "hash": "358d9376eb54f3f90e98ae614abaf3d5d9c6ec82d99d1a3c581fa05bd7f83ea1",
-      "timestamp": "2026-03-07T16:39:54Z",
+      "chain_id": "ATMOS-VERIFY-20260309-011",
+      "hash": "d38290b13bbcb45e7436b756a86bc4495367847fe7de403c4b5b8e60ee1a961b",
+      "timestamp": "2026-03-09T18:32:56Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Surface emission [W/m\u00b2]",
@@ -207,12 +207,12 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "c085045f36d01bc42e3ade6210375144338804021012f2ed98d84463c3b735c5",
-        "TIMESTAMP": "2026-03-07T16:39:54Z",
-        "CHAIN ID": "ATMOS-VERIFY-20260307-011"
+        "PREV_HASH": "05a197ced881daf4711f0ba39a6f07886908b262651b11e0ef7fee6348122760",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATMOS-VERIFY-20260309-011"
       }
     }
   ],
   "chain_valid": true,
-  "generated": "2026-03-07T16:39:54.924986+00:00"
+  "generated": "2026-03-09T18:32:56.303018+00:00"
 }
