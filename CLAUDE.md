@@ -10,8 +10,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **126 result JSONs**, 12 solace chains, 24 absorption anchors, 309 drift-zero checks
 - **Capstone:** Four forces as four σ projections of one master glyph (gap50, 12/12 PASS)
 - **Algebraic foundation:** tanh is the UNIQUE bounded composition law; Poincaré is the UNIQUE metric (gap37, proven)
-- **Nine verification substrates** agree on all derivation chains (Python, 3× Claude, 3× Grok/xAI, subagent, this session)
-- **Full pipeline:** 46/46 scripts PASS in 63 min on RTX 4080. Results: `public/results/pipeline_4080_analysis.json`
+- **Eight verification substrates** agree on all derivation chains (Python, 3× Claude, 3× Grok/xAI, subagent). See `docs/VERIFICATION_REPORT.md` §9.
+- **Full pipeline:** 70/70 light tier PASS in 15.4 min. 338 derived tests at 100%. 385/392 overall (98.2%). Results: `public/results/pipeline-light.json`
+- **Three-layer verification (March 2026):** Pipeline recompute (70/70) + anti-hallucination (16/16) + absorption re-run (24/24 drift-zero). See `docs/VERIFICATION_REPORT.md` §10.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index

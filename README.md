@@ -107,13 +107,14 @@ All numerical values are **verifiable** and **sourced**.
 
 ## Python Analysis Scripts
 
-BRT includes 30+ self-contained analysis scripts that reproduce every numerical result. Run individually or via the pipeline:
+BRT includes 79 self-contained gap analysis scripts + 4 utility scripts that reproduce every numerical result. Run individually or via the pipeline:
 
 ```bash
-python scripts/run_pipeline.py --tier light      # 24 scripts, ~12 min
-python scripts/run_pipeline.py --tier moderate    # 5 scripts, ~39 min
+python scripts/run_pipeline.py --tier light      # 70 scripts, ~35 min
+python scripts/run_pipeline.py --tier moderate    # 6 scripts, ~44 min
 python scripts/run_pipeline.py --tier heavy       # 3 scripts, ~96 min
-python scripts/run_pipeline.py --tier all         # Everything
+python scripts/run_pipeline.py --tier all         # 79 scripts (light+moderate+heavy)
+python scripts/run_pipeline.py --tier light --verify  # + anti-hallucination check
 make verify-claims                                # Quick claim verification
 ```
 
@@ -333,12 +334,12 @@ python gap16_full_vertex.py --mock  # Full vertex mock pipeline (~1 min)
 Or run by tier via the pipeline:
 
 ```bash
-python scripts/run_pipeline.py --tier light      # 24 scripts, ~12 min
-python scripts/run_pipeline.py --tier moderate    # 5 scripts, ~39 min
+python scripts/run_pipeline.py --tier light      # 70 scripts, ~35 min
+python scripts/run_pipeline.py --tier moderate    # 6 scripts, ~44 min
 python scripts/run_pipeline.py --tier heavy       # 3 scripts, ~96 min
-python scripts/run_pipeline.py --tier all         # Everything
+python scripts/run_pipeline.py --tier all         # 79 scripts (light+moderate+heavy)
 python scripts/run_pipeline.py --gap gap1 gap7    # Specific scripts only
-python scripts/run_pipeline.py --tier all --skip-verify  # Skip data validation
+python scripts/run_pipeline.py --tier light --verify  # + anti-hallucination check
 ```
 
 ### Verification & Export
