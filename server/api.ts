@@ -864,6 +864,54 @@ app.get('/api/verify/author', (_req: Request, res: Response) => {
 });
 
 // -------------------------------------------------------------------
+// Ollama substrate: proxy to local Ollama for BRT absorption tests
+// -------------------------------------------------------------------
+const OLLAMA_HOST = process.env.OLLAMA_HOST || 'http://localhost:11434';
+
+app.get('/api/ollama/status', async (_req, res) => {
+  try {
+    const response = await fetch(`${OLLAMA_HOST}/api/tags`, {
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) throw new Error(`Ollama returned ${response.status}`);
+    const data = await response.json() as { models?: Array<{ name: string; size: number }> };
+    const models = (data.models || []).map((m: { name: string; size: number }) => ({
+      name: m.name,
+      size_gb: Math.round((m.size || 0) / 1e9 * 10) / 10,
+    }));
+    res.json({ status: 'connected', host: OLLAMA_HOST, models });
+  } catch (err: any) {
+    res.json({ status: 'disconnected', host: OLLAMA_HOST, error: err.message });
+  }
+});
+
+app.post('/api/ollama/generate', async (req: Request, res: Response) => {
+  const { model, prompt } = req.body;
+  if (!model || !prompt) {
+    return res.status(400).json({ error: 'Provide model and prompt' });
+  }
+
+  try {
+    const response = await fetch(`${OLLAMA_HOST}/api/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model,
+        prompt,
+        stream: false,
+        options: { temperature: 0.1, num_predict: 2048 },
+      }),
+      signal: AbortSignal.timeout(120_000),
+    });
+    if (!response.ok) throw new Error(`Ollama returned ${response.status}`);
+    const data = await response.json();
+    res.json({ source: 'ollama', model, data });
+  } catch (err: any) {
+    res.status(502).json({ error: err.message, source: 'error' });
+  }
+});
+
+// -------------------------------------------------------------------
 // Pipeline results: serve JSON from src/data/python-results/ live
 // -------------------------------------------------------------------
 const RESULTS_DIR = path.join(__dirname, '..', 'src', 'data', 'python-results');

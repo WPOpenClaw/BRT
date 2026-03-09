@@ -1,0 +1,22 @@
+{
+  "name": "@brt/openclaw-plugin",
+  "version": "0.1.0",
+  "description": "BRT (Bounded Resonance Theory) plugin for OpenClaw — exposes pipeline, verification, and results tools",
+  "type": "module",
+  "main": "dist/index.js",
+  "openclaw": {
+    "extensions": ["./dist/index.js"]
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.2"
+  },
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WPOpenClaw/BRT.git"
+  }
+}
