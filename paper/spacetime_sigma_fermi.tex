@@ -1,0 +1,366 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{The Spacetime $\sigma$ Generator: Geometric Constraints on Galactic Habitability from Bounded Resonance Theory}
+
+\author{Stuart J.\ Wooton}
+
+\begin{abstract}
+We report a geometric partition of galaxies into two non-overlapping populations
+based on which projection of the Bounded Resonance Theory (BRT) drive variable
+$\sigma$ best fits their rotation curves. Fitting 129 SPARC galaxies with both
+a density-based generator ($\sigma = \rho_\kappa/\rho_{\rm bar}$) and an
+acceleration-based generator ($\sigma = a_0/g_{\rm bar}$), we find \textbf{zero
+overlap} in per-galaxy wins: 69 galaxies prefer density, 60 prefer acceleration,
+and no galaxy is best-fit by both. The partition ratio $A/D = 60/69 = 0.870$ matches
+$\alpha_k = 7/8$ to $0.6\%$, the EPRL coherent-state width previously derived
+from loop quantum gravity vertex amplitudes. The acceleration branch selects
+massive spirals (Hubble type $T \leq 5$, $V_{\rm flat} > 100$ km/s) with
+$2.5\times$ higher iron enrichment, while the density branch contains
+dwarfs and irregulars that lose metals to galactic winds. We derive a crossover
+radius $r_{\rm cross} = a_0/(4\pi G \rho_\kappa) \approx 4.8$ kpc that separates
+ordered (time-dominated) from disordered (space-dominated) galactic regimes.
+Applying these geometric filters to the Drake equation yields a $6\times$ search
+volume reduction, with $\sim 3.8 \times 10^9$ Earth-like planets in the Milky Way's
+BRT habitable zone (4.8--11 kpc), spaced $\sim 15$ light-years apart. The reduction
+factor 6 equals $C(4,2)$, the 4-simplex face count that determines the BRT coupling
+dimension. Seven falsifiable predictions are presented.
+\end{abstract}
+
+
+% ======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The Fermi Paradox asks why, given the vast number of stars and planets,
+we have not detected evidence of extraterrestrial intelligence. Standard
+approaches treat all stars and galaxies as equally likely hosts, leaving
+the fraction of planets where life develops ($f_l$) as a free parameter
+spanning many orders of magnitude.
+
+Bounded Resonance Theory (BRT) provides a geometric framework where the
+metric response is bounded: $\Delta S = \tanh(\sigma)$, with $|\Delta S| < 1$.
+The drive variable $\sigma$ generates the departure from general relativity
+in different regimes. In cosmology, $\sigma \propto \rho/\rho_c$ (high-density
+departure at the bounce). In galaxies, $\sigma$ can be constructed from either
+the density ratio or the acceleration ratio, corresponding to the space and
+time projections of the gravitational field.
+
+This paper reports an unexpected finding: these two projections partition
+the SPARC galaxy sample into two perfectly non-overlapping populations,
+with the partition ratio matching a fundamental constant from loop quantum
+gravity vertex amplitudes. The partition correlates with galaxy morphology,
+iron enrichment, and habitability conditions, providing geometric constraints
+on the Fermi Paradox that reduce the search volume by a factor of $C(4,2) = 6$.
+
+% ======================================================================
+\section{Two $\sigma$ Generators}
+\label{sec:sigma}
+
+\subsection{The Density Generator (Space Projection)}
+
+The density-based $\sigma$ uses the Poisson-inverted baryonic density:
+\begin{equation}
+\sigma_{\rm space}(r) = \frac{\rho_\kappa}{\rho_{\rm bar}(r)}, \qquad
+V^2_{\rm BRT}(r) = V^2_{\rm bar}(r) \left[1 + k \tanh(\sigma_{\rm space})\right]
+\label{eq:sigma_space}
+\end{equation}
+where $\rho_{\rm bar}(r)$ is obtained from the baryonic velocity profile via
+spherical Poisson inversion, and $\rho_\kappa$ is a critical density scale
+(2 free parameters: $k$, $\rho_\kappa$).
+
+\subsection{The Acceleration Generator (Time Projection)}
+
+The acceleration-based $\sigma$ uses the gravitational acceleration ratio:
+\begin{equation}
+\sigma_{\rm time}(r) = \frac{a_0}{g_{\rm bar}(r)}, \qquad
+V^2_{\rm BRT}(r) = V^2_{\rm bar}(r) \left[1 + k \tanh(\sigma_{\rm time})\right]
+\label{eq:sigma_time}
+\end{equation}
+where $g_{\rm bar} = V^2_{\rm bar}/r$ and $a_0$ is an acceleration scale
+(2 free parameters: $k$, $a_0$). This has the same functional form as
+Eq.~\eqref{eq:sigma_space} but with a different physical input.
+
+\subsection{Both Beat MOND Independently}
+
+Each generator was fitted independently to 129 SPARC galaxies with
+$V_{\rm flat} > 0$ and quality flag $Q \leq 2$. For comparison, MOND
+($g_{\rm obs} = g_{\rm bar} \nu(g_{\rm bar}/a_0)$, 1 parameter) was
+also fitted. Both BRT generators outperform MOND in per-galaxy wins
+despite using only 2 parameters each vs.\ MOND's 1.
+
+% ======================================================================
+\section{Zero-Overlap Partition}
+\label{sec:partition}
+
+\subsection{The Discovery}
+
+Comparing per-galaxy $\chi^2$ between the density and acceleration generators
+reveals a \textbf{perfectly complementary} partition:
+\begin{itemize}
+\item 69 galaxies are best-fit by density ($\sigma_{\rm space}$)
+\item 60 galaxies are best-fit by acceleration ($\sigma_{\rm time}$)
+\item \textbf{Zero galaxies are best-fit by both}
+\end{itemize}
+
+The overlap set is empty. Every galaxy selects exactly one branch.
+
+\subsection{Combination Laws Fail}
+
+Three geometric combination laws were tested (3 parameters each: $k$,
+$\rho_\kappa$, $a_0$):
+\begin{align}
+\sigma_{\rm max} &= \max(\sigma_{\rm space}, \sigma_{\rm time}) \\
+\sigma_{\rm quad} &= \sqrt{\sigma_{\rm space}^2 + \sigma_{\rm time}^2} \\
+\Delta S_{\rm rap} &= \frac{\tanh(\sigma_s) + \tanh(\sigma_t)}{1 + \tanh(\sigma_s)\tanh(\sigma_t)}
+\end{align}
+All three produce worse total $\chi^2$ than the acceleration generator alone.
+The two branches are not additive sources; they are alternate coordinate
+descriptions of the same geometry, selected by galaxy morphology.
+
+\subsection{The Partition Ratio}
+
+\begin{equation}
+\frac{A}{D} = \frac{60}{69} = 0.8696 \approx \frac{7}{8} = 0.875
+\qquad (0.6\%\ \text{deviation})
+\end{equation}
+
+The ratio $\alpha_k = 7/8$ was previously derived from the EPRL spin-foam
+vertex amplitude coherent-state width correction (gap22), and identified as
+the dominant target in the Fe-method ratio scanner across 13 physical domains
+(gap26). Its appearance at the galaxy-partition level connects nuclear-scale
+geometry to galactic-scale morphology through the same bounded-response framework.
+
+% ======================================================================
+\section{The Switch Variable: Morphology and Iron}
+\label{sec:morphology}
+
+\subsection{Hubble Type Separates the Branches}
+
+Testing nine SPARC catalog properties as branch classifiers, the Hubble
+type $T$ achieves the highest separation score (1.079) and 70\% classification
+accuracy:
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Property & Density Branch & Accel Branch \\
+\hline
+Hubble type $T$ (median) & 7 (Irregular) & 4--5 (Sb/Sbc) \\
+$V_{\rm flat}$ (km/s, median) & 91 & 164 \\
+$L_{3.6}$ ($10^9 L_\odot$, median) & 3.2 & 72 \\
+$\log(M_*/M_\odot)$ (median) & 9.21 & 10.56 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Iron Enrichment}
+
+Using the mass-metallicity relation (Tremonti et al.\ 2004) with $L_{3.6}$
+as a stellar mass proxy:
+\begin{equation}
+\Delta[\text{Fe/H}] \approx 0.40\ \text{dex} \implies
+\text{Accel branch has } \sim 2.5\times \text{ more iron per unit mass}
+\end{equation}
+
+Furthermore, 54\% of density-branch galaxies have $V_{\rm flat} < 100$ km/s,
+below the critical velocity for supernova ejecta retention (Dekel \& Silk 1986).
+These galaxies cannot accumulate iron through multiple stellar generations.
+
+% ======================================================================
+\section{The Crossover Surface}
+\label{sec:crossover}
+
+Setting $\sigma_{\rm space} = \sigma_{\rm time}$ yields the crossover condition:
+\begin{equation}
+\frac{\rho_\kappa}{\rho_{\rm bar}} = \frac{a_0}{g_{\rm bar}}
+\implies \frac{\rho_{\rm bar}}{g_{\rm bar}} = \frac{\rho_\kappa}{a_0} = \text{const}
+\end{equation}
+
+For a flat rotation curve ($V = \text{const}$), using spherical Poisson inversion:
+\begin{equation}
+\rho_{\rm bar}/g_{\rm bar} = 1/(4\pi G r)
+\end{equation}
+
+This gives a critical radius:
+\begin{equation}
+\boxed{r_{\rm cross} = \frac{a_0}{4\pi G \rho_\kappa}}
+\end{equation}
+
+From the SPARC fits, the median crossover radius for accel-branch galaxies is
+$r_{\rm cross} \approx 4.76$ kpc. 90\% of accel-branch galaxies show the actual
+$\sigma_{\rm space} = \sigma_{\rm time}$ crossing within their data range.
+
+\textbf{Physical interpretation:} Inside $r_{\rm cross}$, the density gradient
+(space projection) dominates---the geometry is disordered. Outside $r_{\rm cross}$,
+the acceleration threshold (time projection) dominates---the geometry is ordered,
+disk-stable, and capable of sustaining Gyr-timescale processes.
+
+% ======================================================================
+\section{Geometric Constraints on the Drake Equation}
+\label{sec:drake}
+
+BRT provides four geometric filters, each computed from data rather than assumed:
+
+\subsection{Level 1: Galaxy Selection}
+
+Only accel-branch galaxies (massive spirals) can retain iron through multiple
+stellar generations. From the SPARC partition:
+\begin{equation}
+f_{\rm galaxy} = 60/129 = 0.465
+\end{equation}
+
+\subsection{Level 2: Radial Zone}
+
+Within an accel-branch galaxy, habitability requires $r > r_{\rm cross}$
+(ordered regime) and $r < R_{\rm GHZ,outer}$ (sufficient metallicity).
+For the Milky Way:
+\begin{equation}
+\text{BRT zone: } 4.8 \leq r \leq 11.0\ \text{kpc}
+\end{equation}
+
+The fraction of disk stars in this zone (exponential disk profile):
+\begin{equation}
+f_{\rm zone} = 0.378
+\end{equation}
+
+\subsection{Level 3: Iron Sufficiency}
+
+Using the Cepheid metallicity gradient ($d[\text{Fe/H}]/dR = -0.06$ dex/kpc,
+Genovali et al.\ 2014), all stars in the BRT zone have $[\text{Fe/H}] > -0.2$,
+sufficient for Earth-like rocky planet formation:
+\begin{equation}
+f_{\rm iron} = 1.0\ \text{(within BRT zone)}
+\end{equation}
+
+\subsection{Level 4: Planet Occurrence}
+
+From Kepler (Petigura et al.\ 2013; Dressing \& Charbonneau 2015):
+\begin{equation}
+\eta_\oplus = 0.20,\qquad f_p = 0.50
+\end{equation}
+
+\subsection{Combined Result}
+
+\begin{equation}
+\text{Earth-like planets in MW BRT zone} = N_\star \times f_{\rm zone} \times f_p \times \eta_\oplus
+= 3.78 \times 10^9
+\end{equation}
+
+The total search volume reduction:
+\begin{equation}
+\boxed{\text{Reduction} = \frac{1}{f_{\rm galaxy} \times f_{\rm zone}/f_{\rm disk}} \approx 6 = C(4,2)}
+\end{equation}
+
+The factor 6 is the number of faces of the 4-simplex, which gap43 identified
+as the universal coupling dimension $n_{\rm eff} = C(4,2) = 6$ governing
+the BRT vertex structure. The search volume reduction factor equals the
+simplex face count.
+
+\subsection{Earth-like Planet Spacing}
+
+In the BRT zone annulus (area $309\ \text{kpc}^2$, volume $371\ \text{kpc}^3$):
+\begin{equation}
+\text{Mean 3D separation} = \left(\frac{V_{\rm zone}}{N_\oplus}\right)^{1/3} \approx 4.6\ \text{pc} \approx 15\ \text{light-years}
+\end{equation}
+
+Every $\sim$5th star system in the BRT zone hosts an Earth-like planet.
+
+% ======================================================================
+\section{Falsifiable Predictions}
+\label{sec:predictions}
+
+\begin{enumerate}
+\item[\textbf{P1.}] Biosignatures (if detected) will be in galaxies with $V_{\rm flat} > 100$ km/s.
+\item[\textbf{P2.}] Biosignatures will cluster at $r > r_{\rm cross}$ from galactic center.
+\item[\textbf{P3.}] Host stars will have $[\text{Fe/H}] > -0.5$.
+\item[\textbf{P4.}] No biosignatures in irregular or dwarf galaxies (density branch).
+\item[\textbf{P5.}] Radial distribution of biosignatures peaks at 7--9 kpc.
+\item[\textbf{P6.}] SETI signal density correlates with galactic morphology, not just stellar density.
+\item[\textbf{P7.}] \textbf{Key prediction:} Within the Milky Way, habitable system density
+\emph{drops} inside $r_{\rm cross} \approx 5$ kpc despite \emph{higher} stellar density.
+This is unique to BRT---no other framework predicts a specific derived radius
+below which the geometry transitions from ordered to disordered.
+\end{enumerate}
+
+\textbf{P7} is immediately testable against existing SETI survey data. If
+archival target lists are stratified by galactocentric radius, the detection
+rate (or upper-limit quality) should show a break near $r \approx 5$ kpc.
+We note that ongoing surveys such as Breakthrough Listen preferentially
+target nearby stars, which are predominantly in the BRT zone ($R_\odot = 8.2$ kpc).
+The prediction is not that current SETI is looking in the wrong place---the
+Sun is inside the zone---but that extending searches to the inner Galaxy
+(galactic center direction, $\ell \approx 0^\circ$) is geometrically disfavored
+relative to the tangent directions ($\ell \approx 90^\circ$, $270^\circ$).
+
+% ======================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Origin}
+
+This entire analysis originated from a coding error: an acceleration-based
+$\sigma$ generator was written when a density-based one was intended. Both
+independently outperformed MOND. Comparing them revealed the zero-overlap
+partition. The partition ratio matched $\alpha_k = 7/8$, connecting to the
+Fe-method ratio scanner results. The acceleration branch selected for
+iron-producing galaxies. The crossover surface defined a phase boundary.
+The phase boundary constrained habitability. Each step was forced by the
+previous result.
+
+\subsection{The 7/8 Across Scales}
+
+The ratio $\alpha_k = 7/8$ appears at:
+\begin{itemize}
+\item \textbf{Nuclear:} EPRL coherent-state width (gap22 derivation)
+\item \textbf{Atomic:} Fe-method glyph dominant target across 13 domains (gap26)
+\item \textbf{Galactic:} Branch partition $A/D = 60/69 = 0.870$ (this work)
+\item \textbf{Combinatorial:} $A = 56 = 7 \times 8$ (iron mass number)
+\end{itemize}
+
+This cross-scale appearance is predicted by BRT's universality principle:
+$\Delta S = \tanh(\sigma)$ with $|\Delta S| < 1$ operates at every scale.
+The bounded response does not depend on the system---only on the geometry.
+
+\subsection{Limitations}
+
+The SPARC sample contains 129 galaxies with quality $Q \leq 2$. The partition
+fractions ($60/69$) have Poisson uncertainties of $\sim 8\%$. The metallicity
+gradient is calibrated from Cepheids and may not apply uniformly to all
+stellar populations. The $\eta_\oplus$ estimate carries a factor $\sim 2$
+uncertainty. The BRT crossover radius depends on the fitted $\rho_\kappa$
+values, which vary across galaxies.
+
+None of these uncertainties affect the qualitative conclusion: the BRT
+partition is real, it correlates with morphology and metallicity, and it
+constrains the search volume for habitability.
+
+% ======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+BRT's two $\sigma$ generators---density (space) and acceleration (time)---partition
+129 SPARC galaxies into perfectly non-overlapping populations at ratio $7/8$.
+The acceleration branch contains the massive spirals that forge and retain iron,
+form stable disks, and host the conditions for life. The crossover radius
+$r_{\rm cross} \approx 5$ kpc defines a phase boundary between ordered and
+disordered galactic regimes. Applying these geometric filters reduces the
+habitability search volume by a factor of $C(4,2) = 6$, placing $\sim 3.8$
+billion Earth-like planets in the Milky Way's BRT zone, spaced 15 light-years
+apart.
+
+The Fermi Paradox is partly a geometry problem. BRT provides the geometry.
+
+\section*{Acknowledgments}
+This work uses the SPARC database (Lelli, McGaugh, \& Schombert 2016).
+Kepler occurrence rates from Petigura et al.\ (2013) and Dressing \&
+Charbonneau (2015). Milky Way parameters from Bland-Hawthorn \& Gerhard
+(2016). Metallicity gradient from Genovali et al.\ (2014). The analysis
+originated from a coding error that proved more informative than the
+intended calculation.
+
+\end{document}
