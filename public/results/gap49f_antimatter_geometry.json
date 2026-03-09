@@ -1,0 +1,90 @@
+{
+  "script": "gap49f_antimatter_geometry.py",
+  "description": "Antimatter in BRT \u2014 the missing -DeltaS sector",
+  "pass_count": 12,
+  "total_count": 12,
+  "key_values": {
+    "eta_b": 6.104e-10,
+    "sigma_baryogenesis": 6.104e-10,
+    "DS_emergence": 0.8,
+    "J_CP": 3.18e-05,
+    "baryogenesis_efficiency": 1.9194968553459118e-05,
+    "glyph_cos_similarity": 0.9761870601839527,
+    "mu_pbar_over_mu_p": 0.9999999998209712,
+    "H_Hbar_freq_diff_Hz": 17.0,
+    "annihilation_residual": 0.0
+  },
+  "antimatter_constants": {
+    "positron_mass_MeV": 0.51099895,
+    "antiproton_mass_MeV": 938.27208816,
+    "antiproton_mag_moment_muN": -2.7928473441,
+    "positron_mag_moment_muB": 1.00115965218128,
+    "antiproton_lifetime_s": "inf",
+    "antineutron_lifetime_s": 878.4,
+    "antimuon_lifetime_s": 2.1969811e-06,
+    "Hbar_1S2S_Hz": 2466061413187018.0,
+    "antiproton_charge_C": -1.602176634e-19
+  },
+  "tests": [
+    {
+      "name": "CPT is exact Poincar\u00e9 isometry: d(-a,-b) = d(a,b)",
+      "status": "PASS",
+      "detail": "max error = 0.00e+00"
+    },
+    {
+      "name": "CPT mass test: e\u207a/e\u207b mass ratio = 1",
+      "status": "PASS",
+      "detail": "|m/m\u0304| = 1.000000000000000"
+    },
+    {
+      "name": "CPT mass test: p\u0304/p mass ratio = 1",
+      "status": "PASS",
+      "detail": "|m/m\u0304| = 1.000000000000000"
+    },
+    {
+      "name": "CPT mass test: \u03bc\u207a/\u03bc\u207b lifetime ratio = 1",
+      "status": "PASS",
+      "detail": "|m/m\u0304| = 1.000000000000000"
+    },
+    {
+      "name": "Antiproton magnetic moment: |\u03bc_p\u0304/\u03bc_p| = 1 (BASE 2017)",
+      "status": "PASS",
+      "detail": "|\u03bc_p\u0304/\u03bc_p| = 0.999999999821, precision ~ 10\u207b\u00b9\u2070"
+    },
+    {
+      "name": "H vs H\u0304 1S-2S: consistent with CPT (ALPHA 2018)",
+      "status": "PASS",
+      "detail": "\u0394\u03bd = 17 Hz, \u0394\u03bd/\u03bd = 6.89e-15"
+    },
+    {
+      "name": "Baryogenesis at emergence threshold DeltaS = 0.800",
+      "status": "PASS",
+      "detail": "Sakharov condition 3 is automatic at BRT phase transition"
+    },
+    {
+      "name": "CPT glyph invariance: matter glyph \u2248 antimatter glyph",
+      "status": "PASS",
+      "detail": "cos(glyph_M, glyph_A) = 0.9762"
+    },
+    {
+      "name": "Cross-domain (M\u2194A) ratios hit BRT targets",
+      "status": "PASS",
+      "detail": "49 cross-domain hits at 3% tolerance"
+    },
+    {
+      "name": "eta_b is in deep linear regime of tanh",
+      "status": "PASS",
+      "detail": "tanh(\u03c3) \u2248 \u03c3 for \u03c3 = 6.104e-10"
+    },
+    {
+      "name": "Annihilation = group cancellation: a \u2295 (-a) = 0",
+      "status": "PASS",
+      "detail": "Matter-antimatter pair \u2192 vacuum state"
+    },
+    {
+      "name": "Residual after asymmetric annihilation ~ O(eta_b)",
+      "status": "PASS",
+      "detail": "residual = 8.139e-10, \u03b7_b = 6.104e-10 (ratio 1.33)"
+    }
+  ]
+}
