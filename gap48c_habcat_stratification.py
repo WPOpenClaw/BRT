@@ -68,17 +68,17 @@ def equatorial_to_galactic(ra_deg, dec_deg):
     num = np.cos(dec) * np.sin(ra - ra_ngp)
     den = (np.cos(dec_ngp) * np.sin(dec) -
            np.sin(dec_ngp) * np.cos(dec) * np.cos(ra - ra_ngp))
-    l = l_ncp - np.arctan2(num, den)
+    ell = l_ncp - np.arctan2(num, den)
 
-    return np.degrees(l) % 360, np.degrees(b)
+    return np.degrees(ell) % 360, np.degrees(b)
 
 
 def galactocentric_radius(l_deg, b_deg, d_kpc, R_sun=R_SUN_KPC):
     """Compute galactocentric radius from Galactic coordinates + distance."""
-    l = np.radians(l_deg)
+    ell = np.radians(l_deg)
     b = np.radians(b_deg)
-    x = d_kpc * np.cos(b) * np.cos(l)
-    y = d_kpc * np.cos(b) * np.sin(l)
+    x = d_kpc * np.cos(b) * np.cos(ell)
+    y = d_kpc * np.cos(b) * np.sin(ell)
     X_gc = R_sun - x
     Y_gc = y
     return np.sqrt(X_gc**2 + Y_gc**2)
@@ -193,14 +193,14 @@ def analyze_habcat(targets):
     d_pc = np.array([t["d_pc"] for t in targets])
     d_kpc = d_pc / 1000.0
 
-    l, b = equatorial_to_galactic(ra, dec)
-    R_gal = galactocentric_radius(l, b, d_kpc)
+    ell, b = equatorial_to_galactic(ra, dec)
+    R_gal = galactocentric_radius(ell, b, d_kpc)
     feh_pred = FEH_SOLAR + FEH_GRADIENT * (R_gal - R_SUN_KPC)
 
     in_zone = (R_gal >= R_CROSS_KPC) & (R_gal <= R_GHZ_OUTER_KPC)
 
     for i, t in enumerate(targets):
-        t["l_deg"] = float(l[i])
+        t["l_deg"] = float(ell[i])
         t["b_deg"] = float(b[i])
         t["d_kpc"] = float(d_kpc[i])
         t["R_gal_kpc"] = float(R_gal[i])
@@ -208,7 +208,7 @@ def analyze_habcat(targets):
         t["in_brt_zone"] = bool(in_zone[i])
         t["spt_group"] = spectral_group(t["bv"])
 
-    return targets, R_gal, l, b, feh_pred, in_zone
+    return targets, R_gal, ell, b, feh_pred, in_zone
 
 
 # ══════════════════════════════════════════════════════════════════════
@@ -306,10 +306,10 @@ if __name__ == "__main__":
 
     # Split by Galactic longitude quadrants
     quadrants = [
-        ("GC (l < 45° or l > 315°)", lambda l: (l < 45) | (l > 315)),
-        ("l = 45-135° (leading)", lambda l: (l >= 45) & (l < 135)),
-        ("Anticenter (l = 135-225°)", lambda l: (l >= 135) & (l < 225)),
-        ("l = 225-315° (trailing)", lambda l: (l >= 225) & (l < 315)),
+        ("GC (l < 45° or l > 315°)", lambda lon: (lon < 45) | (lon > 315)),
+        ("l = 45-135° (leading)", lambda lon: (lon >= 45) & (lon < 135)),
+        ("Anticenter (l = 135-225°)", lambda lon: (lon >= 135) & (lon < 225)),
+        ("l = 225-315° (trailing)", lambda lon: (lon >= 225) & (lon < 315)),
     ]
 
     print(f"\n  {'Quadrant':35s} {'N':>6s} {'<R_gal>':>8s} {'med':>8s} "
