@@ -1,0 +1,41 @@
+{
+  "script": "gap47d_iron_selection.py",
+  "domain": "galaxies + astrobiology",
+  "status": "exploratory",
+  "n_galaxies": 129,
+  "n_density": 69,
+  "n_accel": 60,
+  "iron_proxies": {
+    "L36_median": {
+      "density": 3.232,
+      "accel": 72.055
+    },
+    "Vflat_median": {
+      "density": 91.4,
+      "accel": 163.7
+    },
+    "logMstar_median": {
+      "density": 9.208441356438568,
+      "accel": 10.556634122667495
+    },
+    "FeH_estimate": {
+      "density": -0.23746759306842957,
+      "accel": 0.1669902368002485
+    },
+    "iron_enrichment_ratio": 2.537802552570424
+  },
+  "metal_retention": {
+    "V_crit_kms": 100.0,
+    "density_below_Vcrit_pct": 53.6231884057971,
+    "accel_below_Vcrit_pct": 20.0
+  },
+  "acceleration_scale": {
+    "a0_MOND": 1.2e-10,
+    "cH0": 6.543917044718081e-13,
+    "a0_over_cH0": 183.37640770806826,
+    "r_crit_density_kpc": 2.256111712737221,
+    "r_crit_accel_kpc": 7.237116563079197
+  },
+  "tests_passed": 6,
+  "total_tests": 7
+}
