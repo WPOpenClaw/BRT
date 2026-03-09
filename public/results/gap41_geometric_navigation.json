@@ -1,26 +1,57 @@
 {
-  "chain_id": "GAP41-20260308",
-  "chain_prefix": "GAP41",
-  "date": "20260308",
-  "block_count": 1,
-  "blocks": [
+  "script": "gap41_geometric_navigation.py",
+  "tests": [
     {
-      "filename": "gap41_geometric_navigation.json.anchor",
-      "chain_id": "GAP41-20260308-001",
-      "hash": "77430a41fe1fcc2446c0edd7547df77a4462b198bd5d5f4ab54897a9db6a591b",
-      "timestamp": "2026-03-08T12:44:34Z",
-      "fields": {
-        "EVENT": "FILE_ANCHOR",
-        "FILE": "public/results/gap41_geometric_navigation.json",
-        "CONTENT_HASH": "5a717f7c90dbad8acd344e45c716d407dda4cb8372fd0f568829e81826a7f5a6",
-        "STATUS": "DERIVED",
-        "DESCRIPTION": "Non-neural substrate: deterministic graph traversal of .solace chain. 7/7 PASS. 8th substrate.",
-        "KEY INSIGHT": "Navigation graph is mathematics. Python + .solace LLM agree. Flat-text LLM diverges. PREV_HASH is a navigation aid, not just integrity.",
-        "TIMESTAMP": "2026-03-08T12:44:34Z",
-        "CHAIN ID": "GAP41-20260308-001"
-      }
+      "name": "Ordering reconstruction from scrambled input",
+      "status": "PASS",
+      "detail": "Unique topological sort found"
+    },
+    {
+      "name": "Unique topological sort",
+      "status": "PASS",
+      "detail": "{\"is_linear_chain\": true, \"roots\": 1, \"leaves\": 1, \"max_branching\": 1}"
+    },
+    {
+      "name": "All content hashes verified",
+      "status": "PASS",
+      "detail": "3/3"
+    },
+    {
+      "name": "All block hashes verified",
+      "status": "PASS",
+      "detail": "3/3"
+    },
+    {
+      "name": "Structural properties extracted without semantic content",
+      "status": "PASS",
+      "detail": "{\"chain_length\": 3, \"first_timestamp\": \"2026-03-07T22:06:45Z\", \"last_timestamp\": \"2026-03-07T22:06:45Z\", \"file_types\": [\".json\"], \"all_derived\": true, \"chain_prefix\": [\"GAP40-HEXALOGY-20260307\"], \"blocks_with_insights\": 1}"
+    },
+    {
+      "name": "Navigation equivalence: Python = LLM traversal",
+      "status": "PASS",
+      "detail": "match=True"
+    },
+    {
+      "name": "Flat-text agent divergence confirmed",
+      "status": "PASS",
+      "detail": "Flat-text swapped positions 2 and 3"
     }
   ],
-  "chain_valid": true,
-  "generated": "2026-03-08T12:44:34.811069+00:00"
+  "findings": [
+    {
+      "name": "Graph structure",
+      "value": "{\"is_linear_chain\": true, \"roots\": 1, \"leaves\": 1, \"max_branching\": 1}"
+    },
+    {
+      "name": "Structural properties",
+      "value": "{\"chain_length\": 3, \"first_timestamp\": \"2026-03-07T22:06:45Z\", \"last_timestamp\": \"2026-03-07T22:06:45Z\", \"file_types\": [\".json\"], \"all_derived\": true, \"chain_prefix\": [\"GAP40-HEXALOGY-20260307\"], \"blocks_with_insights\": 1}"
+    },
+    {
+      "name": "Navigation divergence",
+      "value": "LLM+Python agree on 001\u2192002\u2192003\u2192004. Flat-text agent imposed 001\u2192003\u2192002\u2192004. PREV_HASH graph has unique traversal matching geometric agents."
+    }
+  ],
+  "substrate": "Python deterministic (non-neural)",
+  "substrate_number": 8,
+  "note": "8th substrate: deterministic graph traversal confirms navigation graph structure. Same ordering as LLM substrate 7. Flat-text LLM diverged. The .solace PREV_HASH chain is a well-defined DAG with unique topological sort \u2014 the navigation is mathematics, not neural pattern-matching."
 }
