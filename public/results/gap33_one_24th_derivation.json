@@ -1,25 +1,97 @@
 {
-  "chain_id": "GAP33-20260307",
-  "chain_prefix": "GAP33",
-  "date": "20260307",
-  "block_count": 1,
-  "blocks": [
-    {
-      "filename": "gap33_one_24th_derivation.json.anchor",
-      "chain_id": "GAP33-20260307-001",
-      "hash": "1a5800926f51bafbc5ffab37802311ce4d9f99b74548abed6b641483daf1f9b7",
-      "timestamp": "2026-03-07T17:45:13Z",
-      "fields": {
-        "EVENT": "FILE_ANCHOR",
-        "FILE": "public/results/gap33_one_24th_derivation.json",
-        "CONTENT_HASH": "de4cb335f4b14365028f19ce428ba45132c8de0cd037b40fffe58e26223da609",
-        "STATUS": "ANCHORED",
-        "DESCRIPTION": "Fe-method derivation of 1/24 correction: alpha_k^gal = 7/8 - 1/24 = 5/6",
-        "TIMESTAMP": "2026-03-07T17:45:13Z",
-        "CHAIN ID": "GAP33-20260307-001"
+  "script": "gap33_one_24th_derivation.py",
+  "status": "EXPLORATORY",
+  "domain": "quantum_gravity",
+  "tier": "light",
+  "n_constants": 65,
+  "n_domains": 9,
+  "n_ratio_matches": 1774,
+  "n_cross_domain": 1536,
+  "one_24th_family": {
+    "ratio_matches": 266,
+    "cross_domain": 234,
+    "algebraic_expressions": 22,
+    "top_algebraic": [
+      {
+        "formula": "1/S4_order",
+        "value": 0.041666666666666664,
+        "rel_error": 0.0,
+        "type": "direct"
+      },
+      {
+        "formula": "enh_u(k=2.5) * 1/S4_order",
+        "value": 0.041666666666666664,
+        "rel_error": 0.0,
+        "type": "product"
+      },
+      {
+        "formula": "enh_u(k=3.0) * 1/S4_order",
+        "value": 0.041666666666666664,
+        "rel_error": 0.0,
+        "type": "product"
+      },
+      {
+        "formula": "enh_p(k=2.5) * 1/S4_order",
+        "value": 0.041666666666666664,
+        "rel_error": 0.0,
+        "type": "product"
+      },
+      {
+        "formula": "enh_p(k=3.0) * 1/S4_order",
+        "value": 0.041666666666666664,
+        "rel_error": 0.0,
+        "type": "product"
+      },
+      {
+        "formula": "1/node_valence * node_valence/S4_order",
+        "value": 0.041666666666666664,
+        "rel_error": 0.0,
+        "type": "product"
+      },
+      {
+        "formula": "1/S4_order / enh_u(k=2.5)",
+        "value": 0.041666666666666664,
+        "rel_error": 0.0,
+        "type": "ratio"
+      },
+      {
+        "formula": "1/S4_order / enh_u(k=3.0)",
+        "value": 0.041666666666666664,
+        "rel_error": 0.0,
+        "type": "ratio"
+      },
+      {
+        "formula": "1/S4_order / enh_p(k=2.5)",
+        "value": 0.041666666666666664,
+        "rel_error": 0.0,
+        "type": "ratio"
+      },
+      {
+        "formula": "1/S4_order / enh_p(k=3.0)",
+        "value": 0.041666666666666664,
+        "rel_error": 0.0,
+        "type": "ratio"
       }
-    }
-  ],
-  "chain_valid": true,
-  "generated": "2026-03-07T17:45:13.618862+00:00"
+    ]
+  },
+  "derivation": {
+    "n_eff_Dl0": 8,
+    "n_eff_Dl0_origin": "2 \u00d7 node_valence = 2 \u00d7 4",
+    "n_eff_full": 6,
+    "n_eff_full_origin": "C(node_valence, 2) = C(4,2)",
+    "alpha_k_EPRL": 0.875,
+    "alpha_k_gal": 0.8333333333333334,
+    "gap": 0.041666666666666664,
+    "gap_origin": "1/C(4,2) - 1/(2\u00d74) = 1/6 - 1/8",
+    "physical_interpretation": "Dl>0 activates pairwise face correlations at 4-valent node"
+  },
+  "shuffle": {
+    "real_count": 234,
+    "shuffle_mean": 236.56,
+    "shuffle_std": 4.65,
+    "z_score": -0.55,
+    "p_value": 0.752
+  },
+  "difference_matches_1_24": 36,
+  "runtime_s": 32.8
 }
