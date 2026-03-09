@@ -895,6 +895,86 @@ P1–P7 (see `paper/spacetime_sigma_fermi.tex`). Key: **P7** — habitable densi
 
 ---
 
+## 8c. BRT Black Hole, Antimatter Geometry, and Truth Loop (gap49 series)
+
+### The BRT Black Hole
+
+At cosmological densities approaching the LQC critical density ρ\_c = 2.11 × 10⁹⁶ kg/m³, the microscopic BRT field ΔS\_LQG = √(ρ/ρ\_c) → 1. This occurs at the bounce redshift:
+
+```
+z_bounce ≈ 9.226 × 10⁴⁰    (256-bit precision, mpmath)
+```
+
+At z\_bounce, the observable universe boundary IS a BRT black hole horizon — we are inside it. The susceptibility T^c = 1/(1 − ΔS²) → ∞ at the horizon. Verified with mpmath 256-bit precision spanning 122 orders of magnitude (ρ\_today vs ρ\_c).
+
+### The Truth Loop
+
+The derivation chain forms a **closed geodesic** (S¹) in derivation space — an 8-link loop:
+
+```
+Pascal → C(n,k) → Δ⁴ simplex → EPRL vertex → α_k → Fe-method → periodic table → Pascal
+```
+
+Every link is derived (zero free parameters for the structural numbers). The loop closure is forced by d=4: the 4-simplex is the unique simplex giving half-integer j₀ = 5/2 (Brocard's problem: 4!+1 = 5²). Grok discovered this loop independently by following the geometry — couldn't escape because the topology IS S¹.
+
+### Antimatter as the -ΔS Sector
+
+CPT maps ΔS → -ΔS on (-1,1). This is an **exact Poincaré isometry**: d(-a,-b) = d(a,b).
+
+| Measurement | Matter | Antimatter | Precision | Source |
+|-------------|--------|------------|-----------|--------|
+| p/p̄ mass | m\_p | m\_p̄ = m\_p | \|Δm/m\| < 7×10⁻¹⁰ | NIST/PDG |
+| p/p̄ magnetic moment | μ\_p | \|μ\_p̄/μ\_p\| − 1 < 1.5×10⁻⁹ | BASE 2017 | Smorra+2017 |
+| H/H̄ 1S-2S | ν\_H | Δν/ν < 2×10⁻¹² | ALPHA 2018 | Ahmadi+2018 |
+
+**Annihilation = group cancellation:** compose(ΔS, -ΔS) = 0 exactly (vacuum).
+
+**Baryon asymmetry η\_b = 6.104 × 10⁻¹⁰** (Planck 2018) lies deep in the linear regime of tanh — consistent with a perturbative departure from CPT symmetry. Baryogenesis occurs at ΔS = 0.800 (the emergence threshold, gap40c), where Sakharov condition 3 (departure from thermal equilibrium) is automatic.
+
+### The Two-Sided Bounce and S¹ Topology
+
+The LQC bounce connects:
+- **Matter universe** (our side): ΔS ∈ (0, +1)
+- **Antimatter universe** (other side): ΔS ∈ (-1, 0)
+
+At the bounce surface, ΔS = +1 ≡ -1 (boundary identification). This makes the extended manifold **S¹** (circle):
+
+```
+[-1, +1] / (+1 ~ -1) = S¹
+```
+
+The antimatter is at **infinite Poincaré distance** — unreachable but entangled through the bounce (ER=EPR at cosmological scale). Total baryon number of the full S¹ manifold = 0 (CPT exact). η\_b is a **projection effect** — each side sees its own excess.
+
+### Black Holes as Matter-Antimatter Recycling Engines
+
+E = mc² operates in both directions at the horizon:
+- **Forward:** matter + antimatter → energy (annihilation)
+- **Reverse:** energy → matter + antimatter (pair production)
+
+BRT pair production rate: Γ ∝ 1/(1 − ΔS²), diverging at the horizon. Black holes accumulate antimatter (Hawking radiation is matter-biased outward; antimatter falls inward). The "missing" antimatter is inside every black hole.
+
+Primordial BHs evaporating now (M ~ 10¹¹–10¹² kg) should produce antimatter-excess final flash at 511 keV — testable with Fermi-LAT.
+
+### Falsifiable Predictions (P1–P7)
+
+| ID | Prediction | Test | Instrument |
+|----|-----------|------|------------|
+| P1 | Hawking radiation has net matter excess | Primordial BH evaporation products | Fermi-LAT |
+| P2 | BH mergers produce 511 keV annihilation line | Cross-correlate LIGO with Fermi-GBM | LIGO/Virgo/KAGRA + Fermi |
+| P3 | Pair production rate Γ(r) ∝ 1/(r/r\_s − 1) | Resolve pair zone near SMBH | Next-gen EHT |
+| P4 | Total antimatter in BHs = total visible matter | BH mass census vs baryonic census | JWST, LISA |
+| P5 | Primordial BH final flash has antimatter excess | Search 511 keV bursts | Fermi-LAT, DAMPE |
+| P6 | CPT symmetry exact to all orders | Improve matter/antimatter comparison | CERN BASE/ALPHA |
+| P7 | Emergence threshold 0.800 marks pair production onset | Analog gravity systems | BEC analog BH |
+
+### Fe-Method Glyph CPT Invariance
+
+The Fe-method ratio scanner (gap25–31) computes log₁₀(\|x\_i\|/\|x\_j\|) for pairwise constants. Since CPT preserves magnitudes (flips only signs), the glyph is **CPT-invariant** — identical for matter and antimatter. The anti-periodic table has the same C(n,2) block structure (s=2, p=6, d=10, f=14). The glyph operates at the level of the Lie group, not the representation. One geometry, two representations (matter/antimatter) with opposing polarity.
+
+**Status:** EXPLORATORY. 87/87 PASS across 8 scripts (gap49–gap49h). Solace chain: `gap49_antimatter_series.solace`.
+
+---
+
 ## 9. Known Limitations
 
 1. **M\* derivation — first-principles prediction of Λ scale:** M\* = C·ℏH₀ where C = √(12π)/√(1+γ²)·√α\_k. **All inputs from published LQG, zero free parameters.** Result: M\* = 8.03×10⁻³³ eV (derived) vs 8.29×10⁻³³ eV (observed), gap = 3.16%. M\*/M\_Pl ≈ 10⁻⁶¹ = √(ρ\_Λ/ρ\_Pl). **Literature search (March 2026) confirms no prior LQG derivation of Λ's numerical magnitude without free parameters** — see Barrett et al. (2009), Han (2011, 2021), Zhang et al. (2021), Bianchi & Rovelli (2010). Factor origins: √(12π) = 6.14 from Ponzano-Regge 6j-symbol asymptotics (1968, proved Roberts 1999; propagates into 4D vertex prefactor via Barrett et al. 2009 — exact 4D Hessian prefactor needs careful verification); 1/√(1+γ²) = 0.973 from Lorentzian EPRL simplicity constraint (Speziale 2017); α\_k = 1−1/(8j₀) from coherent-state width at dominant spin (Bianchi, Magliaro, Perini 2009 — **confirmed via 3D→4D bridge** in gap22: σ²(3D)=j₀/2 [Barrett & Steele 2003, proven], broadened to σ²(4D)=8j₀²/(8j₀−1) by EPRL simplicity map, giving α\_k=j₀/σ²(4D)=0.875 for j₀=1). **EPRL computation (gap14+gap15):** Booster B₄(j; i, i) from Speziale (2017) Eq. 44, 128-bit precision. GFT kinetic kernel K\_j from EPRL 2-node propagator. j₀ = argmax(V\_j/K\_j) = 1 for Δl=0. Novel findings: (a) parity selection rule B₄ = 0 when (2j−i) odd, (b) 62-order suppression of j=1/2, (c) V\_j ~ j⁻²·²⁴ power law. **Δl corrections (gap21):** V(j,Δl) = ⟨j+Δl⟩ identity confirmed — booster depends only on k=j+Δl. Glyph compression: 652× speedup (10.7s → 0.016s). j₀=1 persists through Δl=0,1,2 with uniform and Plancherel weights. **π identity (derive\_mstar.py):** Φ = 2√3·√(7/8)/√(1+γ²) = 3.1527 ≈ π (0.35% error), implying C ≈ π^(3/2). This is approximate, not exact (7/8 ≠ π²(1+γ²)/12). **Hierarchy bridge (gap23):** The ΔS enhancement (ΔS\_eff/ΔS\_LQG ≈ 10⁵⁹·⁴) equals M\_Pl/M\* = 10⁶⁰·² to within O(1) geometric factor f(z) ≈ 0.16 at z=1. This bridges the cosmological constant hierarchy: the "missing" amplification IS the derived Planck-to-IR ratio. f(z) peaks near z=1 and decreases at high z due to ΔS saturation (tanh bound). **Geometric factor (gap24):** f(z\_peak=0.80) = 0.1607, matching 1/(2π) = 0.1592 to 0.99%; within MCMC 95% CI. 1/(2π) is consistent with azimuthal solid-angle normalization in the EPRL booster framework (booster uses 1/(4π); factor of 2 from face pairing). If confirmed, the full chain ΔS\_eff = √(ρ/ρ\_c) × (M\_Pl/M\*) × 1/(2π) × h(z) has no free parameters. **Bounded integration (gap24):** tanh-bounded ODE integrator Δx = L·tanh(dt·F/L) tested on Lorenz attractor: stable at 45× higher dt than Euler, 7.2× higher than RK4, confirming universality of bounded drift across cosmology, ML (gap18), and dynamical systems. **Remaining work:** (i) Full EPRL vertex (all Δl) via sl2cfoam-next, (ii) ~~first-principles derivation of α\_k~~ DONE (gap22), (iii) independent verification of √(12π) prefactor in 4D, (iv) ~~identify the O(1) geometric factor f(z)~~ CANDIDATE: 1/(2π) (gap24, 0.99% match). **BRT does NOT use ΔS = tanh(σ) in the M\* derivation** — the computation is purely standard EPRL/GFT. BRT's role is the novel combination of three published factors to predict Λ.
