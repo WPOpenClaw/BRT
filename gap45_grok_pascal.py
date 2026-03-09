@@ -312,11 +312,11 @@ test("Block differences = constant 4",
      f"differences = {ratios_consecutive}")
 
 # Block capacities as 2(2l+1) for l=0,1,2,3
-for l, (block_name, capacity) in enumerate(BLOCKS.items()):
-    expected = 2 * (2*l + 1)
-    test(f"{block_name}-block = 2(2·{l}+1) = {expected}",
+for ell, (block_name, capacity) in enumerate(BLOCKS.items()):
+    expected = 2 * (2*ell + 1)
+    test(f"{block_name}-block = 2(2·{ell}+1) = {expected}",
          capacity == expected,
-         f"l={l}, 2(2l+1)={expected}")
+         f"l={ell}, 2(2l+1)={expected}")
 
 
 # ======================================================================
