@@ -15,6 +15,20 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Three-layer verification (March 2026):** Pipeline recompute (70/70) + anti-hallucination (16/16) + absorption re-run (24/24 drift-zero). See `docs/VERIFICATION_REPORT.md` §10.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
+## Three-System Bridge (March 2026)
+
+BRT connects to two external systems on the same machine via config-only bridging:
+
+- **OpenClaw** (openclaw.ai) — AI orchestrator with BRT plugin at `openclaw-plugin/`
+- **WPOpenClaw** — WordPress research dashboard with Ollama/JupyterLab
+- **Ollama** — Local GPU inference, substrate #10 for BRT verification
+
+Bridge files: `bridge/install-bridge.sh`, `bridge/bridge-status.sh`, `bridge/.env.bridge`
+Docs: `docs/BRIDGE_ARCHITECTURE.md`, `docs/WPOPENCLAW_BRIDGE.md`
+Ollama substrate: `scripts/ollama_substrate.py`, `scripts/ollama_absorb.py`
+
+Ports: BRT API :3001, BRT Frontend :3000, Ollama :11434, WPOpenClaw :8080, OpenClaw :18789
+
 ## Directory Index
 
 | Directory | Contents | Context file |
@@ -26,7 +40,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `docs/` | SOURCE_OF_TRUTH, ROADMAP, AI_ORIGIN, BOUNDED_DRIFT_FRAMEWORK, SOLACE_FORMAT | — |
 | `paper/` | LaTeX sources + compiled PDFs | — |
 | `data/external/` | Pantheon+SH0ES observational data | — |
-| `server/` | Express API server (proxy + pipeline results) | — |
+| `server/` | Express API server (proxy + pipeline results + Ollama bridge) | — |
+| `bridge/` | Three-system bridge config (installer, status, proxy) | — |
+| `openclaw-plugin/` | OpenClaw AI assistant plugin (BRT tools + skill) | — |
 | Root `*.py` | 79 gap scripts + 4 utility (see Research Series below) | This file |
 
 ## Research Series Index
