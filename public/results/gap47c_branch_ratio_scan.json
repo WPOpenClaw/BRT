@@ -1,0 +1,759 @@
+{
+  "script": "gap47c_branch_ratio_scan.py",
+  "domain": "galaxies + multi-domain",
+  "status": "exploratory",
+  "n_galaxies": 129,
+  "n_density": 69,
+  "n_accel": 60,
+  "branch_fraction": {
+    "density": 0.5348837209302325,
+    "accel": 0.46511627906976744
+  },
+  "constants_scanned": 80,
+  "total_matches": 2637,
+  "cross_domain_matches": 2043,
+  "target_histogram": {
+    "7": {
+      "total": 36,
+      "cross": 24,
+      "n_domains": 7
+    },
+    "1/7": {
+      "total": 47,
+      "cross": 33,
+      "n_domains": 8
+    },
+    "1/3": {
+      "total": 72,
+      "cross": 54,
+      "n_domains": 8
+    },
+    "1/8": {
+      "total": 51,
+      "cross": 41,
+      "n_domains": 8
+    },
+    "8": {
+      "total": 69,
+      "cross": 55,
+      "n_domains": 8
+    },
+    "3/4": {
+      "total": 48,
+      "cross": 36,
+      "n_domains": 8
+    },
+    "1/5": {
+      "total": 29,
+      "cross": 25,
+      "n_domains": 8
+    },
+    "5": {
+      "total": 34,
+      "cross": 27,
+      "n_domains": 8
+    },
+    "2/3": {
+      "total": 71,
+      "cross": 46,
+      "n_domains": 8
+    },
+    "3/2": {
+      "total": 71,
+      "cross": 46,
+      "n_domains": 8
+    },
+    "56": {
+      "total": 63,
+      "cross": 51,
+      "n_domains": 8
+    },
+    "26": {
+      "total": 65,
+      "cross": 50,
+      "n_domains": 8
+    },
+    "7/8": {
+      "total": 70,
+      "cross": 57,
+      "n_domains": 8
+    },
+    "C_coeff": {
+      "total": 73,
+      "cross": 53,
+      "n_domains": 8
+    },
+    "12": {
+      "total": 58,
+      "cross": 45,
+      "n_domains": 8
+    },
+    "10": {
+      "total": 29,
+      "cross": 26,
+      "n_domains": 6
+    },
+    "3": {
+      "total": 72,
+      "cross": 54,
+      "n_domains": 8
+    },
+    "4/3": {
+      "total": 63,
+      "cross": 51,
+      "n_domains": 8
+    },
+    "9/8": {
+      "total": 73,
+      "cross": 56,
+      "n_domains": 8
+    },
+    "5/6": {
+      "total": 58,
+      "cross": 45,
+      "n_domains": 8
+    },
+    "pi": {
+      "total": 51,
+      "cross": 41,
+      "n_domains": 8
+    },
+    "1/pi": {
+      "total": 51,
+      "cross": 41,
+      "n_domains": 8
+    },
+    "ln2": {
+      "total": 45,
+      "cross": 33,
+      "n_domains": 7
+    },
+    "sqrt(pi)": {
+      "total": 54,
+      "cross": 46,
+      "n_domains": 8
+    },
+    "sqrt3": {
+      "total": 72,
+      "cross": 52,
+      "n_domains": 8
+    },
+    "1/2": {
+      "total": 28,
+      "cross": 24,
+      "n_domains": 8
+    },
+    "1/(2pi)": {
+      "total": 61,
+      "cross": 46,
+      "n_domains": 8
+    },
+    "2pi": {
+      "total": 61,
+      "cross": 46,
+      "n_domains": 8
+    },
+    "gamma_I": {
+      "total": 67,
+      "cross": 55,
+      "n_domains": 8
+    },
+    "9/4": {
+      "total": 36,
+      "cross": 29,
+      "n_domains": 8
+    },
+    "1/6": {
+      "total": 65,
+      "cross": 53,
+      "n_domains": 8
+    },
+    "3/5": {
+      "total": 65,
+      "cross": 53,
+      "n_domains": 8
+    },
+    "pi^2": {
+      "total": 44,
+      "cross": 34,
+      "n_domains": 8
+    },
+    "1/phi": {
+      "total": 53,
+      "cross": 42,
+      "n_domains": 8
+    },
+    "phi": {
+      "total": 53,
+      "cross": 42,
+      "n_domains": 8
+    },
+    "e": {
+      "total": 57,
+      "cross": 40,
+      "n_domains": 8
+    },
+    "1/e": {
+      "total": 67,
+      "cross": 45,
+      "n_domains": 8
+    },
+    "sqrt2": {
+      "total": 40,
+      "cross": 30,
+      "n_domains": 7
+    },
+    "4pi": {
+      "total": 33,
+      "cross": 26,
+      "n_domains": 8
+    },
+    "2": {
+      "total": 33,
+      "cross": 26,
+      "n_domains": 8
+    },
+    "ln10": {
+      "total": 62,
+      "cross": 49,
+      "n_domains": 8
+    },
+    "alpha_em": {
+      "total": 53,
+      "cross": 46,
+      "n_domains": 8
+    },
+    "1/alpha": {
+      "total": 68,
+      "cross": 59,
+      "n_domains": 8
+    },
+    "GFT_Kj_exp": {
+      "total": 55,
+      "cross": 41,
+      "n_domains": 8
+    },
+    "e^2": {
+      "total": 43,
+      "cross": 37,
+      "n_domains": 8
+    },
+    "EPRL_Vj_exp": {
+      "total": 38,
+      "cross": 26,
+      "n_domains": 8
+    },
+    "2/5": {
+      "total": 65,
+      "cross": 53,
+      "n_domains": 8
+    },
+    "1/4": {
+      "total": 65,
+      "cross": 53,
+      "n_domains": 8
+    }
+  },
+  "cross_domain_histogram": {
+    "1/3": {
+      "total": 54,
+      "n_domains": 8
+    },
+    "1/8": {
+      "total": 41,
+      "n_domains": 8
+    },
+    "8": {
+      "total": 55,
+      "n_domains": 8
+    },
+    "3/4": {
+      "total": 36,
+      "n_domains": 8
+    },
+    "1/5": {
+      "total": 25,
+      "n_domains": 8
+    },
+    "5": {
+      "total": 27,
+      "n_domains": 8
+    },
+    "2/3": {
+      "total": 46,
+      "n_domains": 8
+    },
+    "3/2": {
+      "total": 46,
+      "n_domains": 8
+    },
+    "56": {
+      "total": 51,
+      "n_domains": 8
+    },
+    "26": {
+      "total": 50,
+      "n_domains": 8
+    },
+    "7/8": {
+      "total": 57,
+      "n_domains": 8
+    },
+    "C_coeff": {
+      "total": 53,
+      "n_domains": 8
+    },
+    "7": {
+      "total": 24,
+      "n_domains": 7
+    },
+    "1/7": {
+      "total": 33,
+      "n_domains": 8
+    },
+    "10": {
+      "total": 26,
+      "n_domains": 6
+    },
+    "12": {
+      "total": 45,
+      "n_domains": 8
+    },
+    "3": {
+      "total": 54,
+      "n_domains": 8
+    },
+    "4/3": {
+      "total": 51,
+      "n_domains": 8
+    },
+    "9/8": {
+      "total": 56,
+      "n_domains": 8
+    },
+    "5/6": {
+      "total": 45,
+      "n_domains": 8
+    },
+    "ln2": {
+      "total": 33,
+      "n_domains": 7
+    },
+    "sqrt(pi)": {
+      "total": 46,
+      "n_domains": 8
+    },
+    "sqrt3": {
+      "total": 52,
+      "n_domains": 8
+    },
+    "1/2": {
+      "total": 24,
+      "n_domains": 8
+    },
+    "gamma_I": {
+      "total": 55,
+      "n_domains": 8
+    },
+    "9/4": {
+      "total": 29,
+      "n_domains": 8
+    },
+    "1/6": {
+      "total": 53,
+      "n_domains": 8
+    },
+    "3/5": {
+      "total": 53,
+      "n_domains": 8
+    },
+    "pi^2": {
+      "total": 34,
+      "n_domains": 8
+    },
+    "1/phi": {
+      "total": 42,
+      "n_domains": 8
+    },
+    "phi": {
+      "total": 42,
+      "n_domains": 8
+    },
+    "sqrt2": {
+      "total": 30,
+      "n_domains": 7
+    },
+    "4pi": {
+      "total": 26,
+      "n_domains": 8
+    },
+    "ln10": {
+      "total": 49,
+      "n_domains": 8
+    },
+    "alpha_em": {
+      "total": 46,
+      "n_domains": 8
+    },
+    "1/alpha": {
+      "total": 59,
+      "n_domains": 8
+    },
+    "GFT_Kj_exp": {
+      "total": 41,
+      "n_domains": 8
+    },
+    "e^2": {
+      "total": 37,
+      "n_domains": 8
+    },
+    "2": {
+      "total": 26,
+      "n_domains": 8
+    },
+    "EPRL_Vj_exp": {
+      "total": 26,
+      "n_domains": 8
+    },
+    "1/(2pi)": {
+      "total": 46,
+      "n_domains": 8
+    },
+    "2pi": {
+      "total": 46,
+      "n_domains": 8
+    },
+    "1/e": {
+      "total": 45,
+      "n_domains": 8
+    },
+    "e": {
+      "total": 40,
+      "n_domains": 8
+    },
+    "pi": {
+      "total": 41,
+      "n_domains": 8
+    },
+    "1/pi": {
+      "total": 41,
+      "n_domains": 8
+    },
+    "2/5": {
+      "total": 53,
+      "n_domains": 8
+    },
+    "1/4": {
+      "total": 53,
+      "n_domains": 8
+    }
+  },
+  "iron_clusters": {
+    "A_seven_eighths": 57,
+    "B_2p22": 26,
+    "C_pi_scaled": 254
+  },
+  "dominant_target": "1/alpha",
+  "top_cross_matches": [
+    {
+      "ratio_expr": "D_med_T/A_mean_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "accel_branch",
+      "value": 3.33333333,
+      "target": "1/3",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "D_med_T/Fe56_A",
+      "domain_a": "density_branch",
+      "domain_b": "nuclear",
+      "value": 0.125,
+      "target": "1/8",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "Fe56_A/D_med_T",
+      "domain_a": "density_branch",
+      "domain_b": "nuclear",
+      "value": 8.0,
+      "target": "8",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "D_med_T/alpha_k",
+      "domain_a": "density_branch",
+      "domain_b": "BRT",
+      "value": 8.0,
+      "target": "8",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "alpha_k/D_med_T",
+      "domain_a": "density_branch",
+      "domain_b": "BRT",
+      "value": 0.125,
+      "target": "1/8",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "D_med_SBeff/A_med_SBeff",
+      "domain_a": "density_branch",
+      "domain_b": "accel_branch",
+      "value": 0.75,
+      "target": "3/4",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "D_med_Reff/A_med_T",
+      "domain_a": "density_branch",
+      "domain_b": "accel_branch",
+      "value": 0.2,
+      "target": "1/5",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "A_med_T/D_med_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "accel_branch",
+      "value": 5.0,
+      "target": "5",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "D_med_Reff/A_med_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "accel_branch",
+      "value": 0.66666667,
+      "target": "2/3",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "A_med_Reff/D_med_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "accel_branch",
+      "value": 1.5,
+      "target": "3/2",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "D_med_Reff/ratio_A/D_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "branch_ratio",
+      "value": 0.66666667,
+      "target": "2/3",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "ratio_A/D_Reff/D_med_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "branch_ratio",
+      "value": 1.5,
+      "target": "3/2",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "Fe56_A/D_med_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "nuclear",
+      "value": 56.0,
+      "target": "56",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "Fe56_Z/D_med_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "nuclear",
+      "value": 26.0,
+      "target": "26",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "alpha_k/D_med_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "BRT",
+      "value": 0.875,
+      "target": "7/8",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "C_coeff/D_med_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "BRT",
+      "value": 5.77,
+      "target": "C_coeff",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "A_med_T/ratio_A/D_T",
+      "domain_a": "accel_branch",
+      "domain_b": "branch_ratio",
+      "value": 7.0,
+      "target": "7",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "ratio_A/D_T/A_med_T",
+      "domain_a": "accel_branch",
+      "domain_b": "branch_ratio",
+      "value": 0.14285714,
+      "target": "1/7",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "A_med_Reff/ratio_A/D_Reff",
+      "domain_a": "accel_branch",
+      "domain_b": "branch_ratio",
+      "value": 1.0,
+      "target": "10",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "ratio_A/D_Reff/A_med_Reff",
+      "domain_a": "accel_branch",
+      "domain_b": "branch_ratio",
+      "value": 1.0,
+      "target": "10",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "A_med_D_Mpc/ratio_A/D_Reff",
+      "domain_a": "accel_branch",
+      "domain_b": "branch_ratio",
+      "value": 12.0,
+      "target": "12",
+      "rel_error": 0.0,
+      "log_dist": 0.0,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "A_med_SBeff/D_med_L36",
+      "domain_a": "density_branch",
+      "domain_b": "accel_branch",
+      "value": 1.25,
+      "target": "1/8",
+      "rel_error": 0.0,
+      "log_dist": 4.163336342344337e-17,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "A_mean_Reff/D_med_T",
+      "domain_a": "density_branch",
+      "domain_b": "accel_branch",
+      "value": 0.3,
+      "target": "3",
+      "rel_error": 1.850371707708594e-16,
+      "log_dist": 5.551115123125783e-17,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "ratio_A/D_Reff/A_med_T",
+      "domain_a": "accel_branch",
+      "domain_b": "branch_ratio",
+      "value": 0.3,
+      "target": "3",
+      "rel_error": 1.850371707708594e-16,
+      "log_dist": 5.551115123125783e-17,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "A_med_SBeff/D_med_SBeff",
+      "domain_a": "density_branch",
+      "domain_b": "accel_branch",
+      "value": 1.33333333,
+      "target": "4/3",
+      "rel_error": 1.6653345369377348e-16,
+      "log_dist": 6.938893903907228e-17,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "ratio_A/D_SBeff/D_med_Reff",
+      "domain_a": "density_branch",
+      "domain_b": "branch_ratio",
+      "value": 1.33333333,
+      "target": "4/3",
+      "rel_error": 1.6653345369377348e-16,
+      "log_dist": 6.938893903907228e-17,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "A_med_Reff/ratio_A/D_SBeff",
+      "domain_a": "accel_branch",
+      "domain_b": "branch_ratio",
+      "value": 1.125,
+      "target": "9/8",
+      "rel_error": 1.9737298215558337e-16,
+      "log_dist": 9.020562075079397e-17,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "D_med_L36/A_med_SBeff",
+      "domain_a": "density_branch",
+      "domain_b": "accel_branch",
+      "value": 0.8,
+      "target": "8",
+      "rel_error": 0.0,
+      "log_dist": 1.1102230246251565e-16,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "D_med_Reff/ratio_A/D_SBeff",
+      "domain_a": "density_branch",
+      "domain_b": "branch_ratio",
+      "value": 0.75,
+      "target": "3/4",
+      "rel_error": 1.4802973661668753e-16,
+      "log_dist": 1.1102230246251565e-16,
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "A_med_T/ratio_A/D_Reff",
+      "domain_a": "accel_branch",
+      "domain_b": "branch_ratio",
+      "value": 3.33333333,
+      "target": "1/3",
+      "rel_error": 1.332267629550188e-16,
+      "log_dist": 1.1102230246251565e-16,
+      "cross_domain": true
+    }
+  ]
+}
