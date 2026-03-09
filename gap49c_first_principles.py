@@ -48,6 +48,7 @@ import math
 import numpy as np
 from pathlib import Path
 from fractions import Fraction
+from scipy import integrate as integ
 
 ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "public" / "results"
@@ -220,7 +221,6 @@ print("  The 1/4 is absorbed into the scale of σ. (gap38)")
 print()
 
 # Verify: Fisher information of logistic is 1/4
-from scipy import integrate as integ
 
 def logistic_pdf(x, mu=0):
     """Logistic PDF."""

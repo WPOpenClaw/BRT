@@ -88,7 +88,6 @@ class DeepDivePDF(FPDF):
     def bullet(self, text):
         self.set_font("Helvetica", "", 10.5)
         self.set_text_color(30, 30, 30)
-        x = self.get_x()
         self.cell(8, 5.5, "-")
         self.multi_cell(0, 5.5, text.strip())
         self.ln(1)
@@ -115,8 +114,6 @@ class DeepDivePDF(FPDF):
     def callout(self, text):
         self.set_fill_color(255, 250, 230)
         self.set_draw_color(200, 180, 100)
-        x = self.get_x()
-        y = self.get_y()
         self.set_font("Helvetica", "I", 10)
         self.set_text_color(80, 60, 0)
         self.multi_cell(180, 5.5, text.strip(), border=1, fill=True)

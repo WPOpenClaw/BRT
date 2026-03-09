@@ -54,6 +54,7 @@ Status: EXPLORATORY — geometric interpretation of exact LQG identity
 """
 
 import json
+from math import comb
 import numpy as np
 from pathlib import Path
 import mpmath
@@ -400,7 +401,6 @@ print()
 
 # Test: does the loop actually close?
 # Pascal row 5: [1, 5, 10, 10, 5, 1] — contains C(5,2)=10 and sum=32=2^5
-from math import comb
 pascal_row_5 = [comb(5, k) for k in range(6)]
 pt_blocks = [2, 6, 10, 14]  # s, p, d, f block capacities
 
