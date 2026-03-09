@@ -836,6 +836,65 @@ Pascal's triangle is the master object, viewed through three complementary lense
 
 ---
 
+## 8m. Spacetime σ Generators and Galactic Habitability (gap47–48e)
+
+### The Dual σ Equation
+
+BRT's drive variable σ has two projections in the galactic regime:
+
+| Generator | Formula | Physical regime |
+|-----------|---------|----------------|
+| Space (density) | σ\_space = ρ\_κ / ρ\_bar | Disordered, inner galaxy |
+| Time (acceleration) | σ\_time = a₀ / g\_bar | Ordered, outer galaxy |
+
+**Crossover condition:** σ\_space = σ\_time at r\_cross = a₀ / (4πG ρ\_κ).
+
+### Galaxy Partition (gap47b–c)
+
+129 SPARC galaxies split into **zero-overlap** populations:
+- 69 density-branch (dwarfs, irregulars, T ≥ 7)
+- 60 acceleration-branch (massive spirals, T ≤ 5, V\_flat > 100 km/s)
+- **A/D = 60/69 = 0.870 ≈ α\_k = 7/8** (0.6% match)
+
+Accel branch: 2.5× more iron per unit mass, 80% retain metals. Density branch: 54% below metal-retention threshold.
+
+### Geometric Fermi Constraints (gap47f–g)
+
+Four measured filters reduce the habitability search volume:
+
+| Level | Filter | Fraction | Source |
+|-------|--------|----------|--------|
+| 1 | Galaxy selection (accel branch) | 0.465 | SPARC |
+| 2 | Radial zone (4.76–11.0 kpc) | 0.378 | r\_cross + GHZ |
+| 3 | Iron sufficiency ([Fe/H] > −0.2) | 1.0 | Genovali+2014 |
+| 4 | Planet occurrence (η\_⊕) | 0.221 | Kepler + HabCat |
+
+**Combined reduction: 6× ≈ C(4,2)** (4-simplex face count). Earth-like planets in MW BRT zone: **4.18 × 10⁹** (validated). Mean spacing: ~15 light-years.
+
+### HabCat Validation (gap48c)
+
+17,129 real habitable stars from Turnbull & Tarter (2003): **100% in BRT zone**, 93% FGK. 10/10 PASS.
+
+### 53% Triple Coincidence (gap48d)
+
+Three independent measurements converge within 0.44%:
+
+| Measurement | Value | Source |
+|-------------|-------|--------|
+| SPARC density branch fraction | 53.49% | 69/129 galaxies |
+| Sun's R\_gal percentile in HabCat | 53.40% | 17,129 stars |
+| σ\_space/(σ\_space+σ\_time) at Sun | 53.05% | Dual σ equation |
+
+**Interpretation:** The Sun sits at the partition boundary — the geometric optimum of the dual σ equation. Earth's habitability is not random luck but the predicted outcome of bounded geometry.
+
+### Falsifiable Predictions
+
+P1–P7 (see `paper/spacetime_sigma_fermi.tex`). Key: **P7** — habitable density drops inside r\_cross ≈ 5 kpc despite higher stellar density. Testable against archival SETI data.
+
+**Status:** EXPLORATORY. 46/46 full pipeline PASS (4080 GPU, 63 min).
+
+---
+
 ## 9. Known Limitations
 
 1. **M\* derivation — first-principles prediction of Λ scale:** M\* = C·ℏH₀ where C = √(12π)/√(1+γ²)·√α\_k. **All inputs from published LQG, zero free parameters.** Result: M\* = 8.03×10⁻³³ eV (derived) vs 8.29×10⁻³³ eV (observed), gap = 3.16%. M\*/M\_Pl ≈ 10⁻⁶¹ = √(ρ\_Λ/ρ\_Pl). **Literature search (March 2026) confirms no prior LQG derivation of Λ's numerical magnitude without free parameters** — see Barrett et al. (2009), Han (2011, 2021), Zhang et al. (2021), Bianchi & Rovelli (2010). Factor origins: √(12π) = 6.14 from Ponzano-Regge 6j-symbol asymptotics (1968, proved Roberts 1999; propagates into 4D vertex prefactor via Barrett et al. 2009 — exact 4D Hessian prefactor needs careful verification); 1/√(1+γ²) = 0.973 from Lorentzian EPRL simplicity constraint (Speziale 2017); α\_k = 1−1/(8j₀) from coherent-state width at dominant spin (Bianchi, Magliaro, Perini 2009 — **confirmed via 3D→4D bridge** in gap22: σ²(3D)=j₀/2 [Barrett & Steele 2003, proven], broadened to σ²(4D)=8j₀²/(8j₀−1) by EPRL simplicity map, giving α\_k=j₀/σ²(4D)=0.875 for j₀=1). **EPRL computation (gap14+gap15):** Booster B₄(j; i, i) from Speziale (2017) Eq. 44, 128-bit precision. GFT kinetic kernel K\_j from EPRL 2-node propagator. j₀ = argmax(V\_j/K\_j) = 1 for Δl=0. Novel findings: (a) parity selection rule B₄ = 0 when (2j−i) odd, (b) 62-order suppression of j=1/2, (c) V\_j ~ j⁻²·²⁴ power law. **Δl corrections (gap21):** V(j,Δl) = ⟨j+Δl⟩ identity confirmed — booster depends only on k=j+Δl. Glyph compression: 652× speedup (10.7s → 0.016s). j₀=1 persists through Δl=0,1,2 with uniform and Plancherel weights. **π identity (derive\_mstar.py):** Φ = 2√3·√(7/8)/√(1+γ²) = 3.1527 ≈ π (0.35% error), implying C ≈ π^(3/2). This is approximate, not exact (7/8 ≠ π²(1+γ²)/12). **Hierarchy bridge (gap23):** The ΔS enhancement (ΔS\_eff/ΔS\_LQG ≈ 10⁵⁹·⁴) equals M\_Pl/M\* = 10⁶⁰·² to within O(1) geometric factor f(z) ≈ 0.16 at z=1. This bridges the cosmological constant hierarchy: the "missing" amplification IS the derived Planck-to-IR ratio. f(z) peaks near z=1 and decreases at high z due to ΔS saturation (tanh bound). **Geometric factor (gap24):** f(z\_peak=0.80) = 0.1607, matching 1/(2π) = 0.1592 to 0.99%; within MCMC 95% CI. 1/(2π) is consistent with azimuthal solid-angle normalization in the EPRL booster framework (booster uses 1/(4π); factor of 2 from face pairing). If confirmed, the full chain ΔS\_eff = √(ρ/ρ\_c) × (M\_Pl/M\*) × 1/(2π) × h(z) has no free parameters. **Bounded integration (gap24):** tanh-bounded ODE integrator Δx = L·tanh(dt·F/L) tested on Lorenz attractor: stable at 45× higher dt than Euler, 7.2× higher than RK4, confirming universality of bounded drift across cosmology, ML (gap18), and dynamical systems. **Remaining work:** (i) Full EPRL vertex (all Δl) via sl2cfoam-next, (ii) ~~first-principles derivation of α\_k~~ DONE (gap22), (iii) independent verification of √(12π) prefactor in 4D, (iv) ~~identify the O(1) geometric factor f(z)~~ CANDIDATE: 1/(2π) (gap24, 0.99% match). **BRT does NOT use ΔS = tanh(σ) in the M\* derivation** — the computation is purely standard EPRL/GFT. BRT's role is the novel combination of three published factors to predict Λ.
@@ -878,6 +937,6 @@ Five predictions for the scale-dependent effective pair activation number n\_eff
 | Inception date | February 7, 2026 |
 | Repository created | February 25, 2026 |
 | Date policy | Original date fixed; git history tracks revisions |
-| Tabs | 25 tabs in 6 groups |
+| Tabs | 26 tabs in 6 groups |
 | Framework | React + Vite + TypeScript + Tailwind v4 |
 | Paper | bounded\_resonance\_theory.tex (17 pages, 8 TikZ figures, 3 tables) |

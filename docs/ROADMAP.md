@@ -102,7 +102,7 @@ It is intentionally modular so contributors can pick up any component.
 
 ## 4.1 UI --- Complete
 - [x] Dark scientific theme (slate/indigo Tailwind v4)
-- [x] 25 tabs across 6 groups
+- [x] 26 tabs across 6 groups
 - [x] Interactive sliders with Load Example buttons
 - [x] Inline KaTeX rendering for all formulas
 - [x] Responsive layout with overflow scroll tab navigation
@@ -216,7 +216,38 @@ It is intentionally modular so contributors can pick up any component.
 - [ ] Production Blender render at 128+ resolution
 - [ ] Narrated video with audio sync
 
-# 9. Long-Term Vision
+# 9. Spacetime σ Generators & Galactic Habitability --- DONE (March 2026)
+
+- [x] Dual σ framework: density (space) and acceleration (time) generators (gap47)
+- [x] SPARC 129-galaxy partition: 69 density + 60 accel, zero overlap (gap47b)
+- [x] Partition ratio A/D = 0.870 ≈ α_k = 7/8 at 0.6% (gap47c)
+- [x] Iron enrichment: accel branch 2.5× more Fe/unit mass (gap47d)
+- [x] Crossover radius r_cross ≈ 4.76 kpc from σ_space = σ_time (gap47e)
+- [x] Fermi geometric constraints: 4 levels, 6× = C(4,2) reduction (gap47f)
+- [x] BRT Drake equation: 3.78B Earth-like planets in MW zone (gap47g)
+- [x] SETI stratification + Breakthrough Listen cross-match (gap48)
+- [x] HabCat validation: 17,129 stars, 100% in BRT zone, 93% FGK (gap48c)
+- [x] 53% triple coincidence: SPARC fraction = Sun percentile = σ ratio, 0.44% (gap48d)
+- [x] Validated Fermi recalculation: 4.18B planets, η_Earth = 0.221 (gap48e)
+- [x] LaTeX paper: spacetime_sigma_fermi.tex
+- [ ] Gaia DR3 cross-match for spectroscopic [Fe/H] validation
+- [ ] Breakthrough Listen archival stratification by galactocentric radius (P7 test)
+- [ ] Extension to TESS/Kepler exoplanet host distribution
+
+# 10. Full Pipeline Validation --- DONE (March 2026)
+
+- [x] 46/46 scripts PASS on RTX 4080 (63 min total)
+- [x] BRT ≈ ΛCDM on Pantheon+ 1617 SNe (Δχ² = 0.076)
+- [x] Saturation robust at 5–6% across 7 jackknife subsets
+- [x] 37/37 pentalogy+hexalogy at machine precision
+- [x] K_j(1.0) = 5.988 ≈ C(4,2) = 6 at 0.2%
+- [x] C-Fe-Si triad z > 6.0 against null
+- [x] 128-bit bounce finite through primordial regime
+- [x] Bounded Drift: 2450× stability over SGD
+- [x] gap12 honest null: BRT adds nothing to atomic IE (correctly reported)
+- [x] Pipeline analysis: public/results/pipeline_4080_analysis.json
+
+# 11. Long-Term Vision
 
 - Full BRT Effective Field Theory
 - BRT cosmological parameter inference using derived M*

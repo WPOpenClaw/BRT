@@ -84,6 +84,18 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap44c_master_object.py` | Master object: Pascal 3 views — Direct C(n,k) + Fibonacci antidiagonals + Tesla mod-9 fractal | multi-domain | light | 1 | exploratory |
 | `gap44d_pisano_node.py` | Pisano period = node symmetry — π(9)=24=4!=|S₄|, three-view loop closes via Fibonacci mod m | multi-domain | light | 0.1 | exploratory |
 | `gap45_grok_pascal.py` | Grok blind Pascal decompression — raw glyph → Pascal's triangle, 8th substrate, 28/28 PASS | multi-domain | light | 0.1 | derived |
+| `gap47_spacetime_sigma.py` | Spacetime σ generator framework — two projections (space/time) of bounded drift | galaxies | light | 0.5 | exploratory |
+| `gap47b_branch_classifier.py` | Galaxy branch classification — 129 SPARC galaxies → 69 density + 60 accel, zero overlap | galaxies | light | 0.5 | exploratory |
+| `gap47c_branch_ratio_scan.py` | Branch partition ratio A/D = 60/69 = 0.870 ≈ 7/8 (0.6% match to α_k) | galaxies | light | 0.3 | exploratory |
+| `gap47d_iron_selection.py` | Iron enrichment: accel branch 2.5× more Fe/unit mass; 54% density branch below V_crit | galaxies | light | 0.5 | exploratory |
+| `gap47e_crossover_surface.py` | Crossover radius r_cross = a₀/(4πGρ_κ) ≈ 4.76 kpc; ordered/disordered phase boundary | galaxies | light | 0.5 | exploratory |
+| `gap47f_fermi_geometry.py` | BRT geometric Fermi constraints — 4 levels, 6× search volume reduction = C(4,2); 7/7 PASS | astrobiology + galaxies | light | 0.5 | exploratory |
+| `gap47g_drake_brt.py` | BRT-modified Drake equation — 3.78 billion Earth-like planets in MW BRT zone; 8/8 PASS | astrobiology + galaxies | light | 0.3 | exploratory |
+| `gap48_seti_stratification.py` | SETI target stratification by BRT zone; Breakthrough Listen cross-match | astrobiology | light | 1 | exploratory |
+| `gap48b_exotica_analysis.py` | Breakthrough Listen Exotica catalog analysis — BRT zone membership | astrobiology | light | 0.5 | exploratory |
+| `gap48c_habcat_stratification.py` | HabCat 17,129 stars: 100% in BRT zone, 93% FGK, directional asymmetry; 10/10 PASS | astrobiology | light | 1 | exploratory |
+| `gap48d_partition_geometry.py` | 53% triple coincidence: SPARC density fraction = Sun's HabCat percentile = σ ratio (0.44%); 5/6 PASS | astrobiology + galaxies | light | 0.3 | exploratory |
+| `gap48e_fermi_recalculation.py` | Validated Fermi recalculation with HabCat — 4.18B planets, η_Earth=0.221; 10/10 PASS | astrobiology + galaxies | light | 0.5 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
@@ -241,6 +253,21 @@ This codebase encodes a **physics theory as computation**. The symbolic structur
   - IE(Z=118)/IE(He) ≈ 1/e (0.6% match). Parent glyph dominant target: 9/8.
   - Substructure (quarks/leptons) glyph → parent glyph: cos = 0.75. Same geometry at particle and atomic scales.
   - **Status:** EXPLORATORY. 15/15 PASS.
+
+- **The Spacetime σ Series (gap47→48e):** Two σ generators partition SPARC galaxies into ordered/disordered phases:
+  - gap47: σ_space = ρ_κ/ρ_bar (density) and σ_time = a₀/g_bar (acceleration). Zero overlap: 69 density, 60 accel.
+  - gap47c: Partition ratio A/D = 60/69 = 0.870 ≈ 7/8 = α_k (0.6% match)
+  - gap47d: Accel branch has 2.5× more iron per unit mass; 54% density branch loses metals
+  - gap47e: Crossover r_cross = a₀/(4πGρ_κ) ≈ 4.76 kpc (ordered/disordered boundary)
+  - gap47f: 4 geometric filters → 6× search volume reduction = C(4,2). BRT zone: 4.8–11 kpc
+  - gap47g: BRT Drake equation → 3.78 billion Earth-like planets in MW BRT zone, ~15 ly spacing
+  - gap48: SETI target stratification against Breakthrough Listen catalogs
+  - gap48c: HabCat validation — 17,129 real stars, 100% in BRT zone, 93% FGK (10/10 PASS)
+  - gap48d: **53% triple coincidence** — SPARC density fraction (53.49%) = Sun's HabCat percentile (53.40%) = σ_space/(σ_space+σ_time) at Sun (53.05%), all within 0.44%
+  - gap48e: Validated recalculation — η_Earth = 0.221 (HabCat-weighted), 4.18B planets (+10.6%), 10/10 PASS
+  - **Status:** EXPLORATORY. LaTeX paper: `paper/spacetime_sigma_fermi.tex`. Data: `data/seti/`.
+  - **The dual equation:** σ = max(σ_space, σ_time). The Sun sits at the partition boundary. The 53% identity constrains the habitable peak at R_sun = 8.2 kpc. Earth is at the geometric optimum.
+- **Full 4080 pipeline run (March 2026):** 46/46 scripts PASS in 63 min. Key: BRT ≈ ΛCDM on Pantheon+ (Δχ²=0.076, 1617 SNe), saturation 5–6% stable, 37/37 pentalogy+hexalogy at machine precision, K_j(1.0) = 5.988 ≈ C(4,2) at 0.2%. Results: `public/results/pipeline_4080_analysis.json`.
 
 ## Code Style Notes
 
