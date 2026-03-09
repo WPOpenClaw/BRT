@@ -96,6 +96,14 @@ Each script is **self-contained** (no cross-imports except gap31c/e/f which shar
 | `gap48c_habcat_stratification.py` | HabCat 17,129 stars: 100% in BRT zone, 93% FGK, directional asymmetry; 10/10 PASS | astrobiology | light | 1 | exploratory |
 | `gap48d_partition_geometry.py` | 53% triple coincidence: SPARC density fraction = Sun's HabCat percentile = σ ratio (0.44%); 5/6 PASS | astrobiology + galaxies | light | 0.3 | exploratory |
 | `gap48e_fermi_recalculation.py` | Validated Fermi recalculation with HabCat — 4.18B planets, η_Earth=0.221; 10/10 PASS | astrobiology + galaxies | light | 0.5 | exploratory |
+| `gap49_brt_blackhole.py` | Universe inside BRT black hole — DeltaS → 1 at LQC bounce (z ≈ 9.2×10⁴⁰); truth loop; 10/10 PASS | cosmology + quantum_gravity | light | 0.5 | exploratory |
+| `gap49b_seti_triad.py` | SETI geometric triad — 4 candidate systems, 5-criteria viability scoring; 10/10 PASS | astrobiology | light | 0.5 | exploratory |
+| `gap49c_first_principles.py` | First-principles derivation — 3 axioms + d=4 → truth loop closes; 20/20 PASS | multi-domain | light | 0.5 | derived |
+| `gap49d_candidate_planets.py` | Candidate planets — 14 exoplanets scored against 6 BRT filters; 5/5 PASS | astrobiology | light | 0.3 | exploratory |
+| `gap49e_quantum_cosmic_web.py` | Quantum cosmic web — filaments as entanglement channels, node degree = 4; 8/8 PASS | cosmology + quantum_gravity | light | 0.5 | exploratory |
+| `gap49f_antimatter_geometry.py` | Antimatter geometry — CPT as Poincaré isometry, annihilation = group cancellation; 12/12 PASS | particle_physics + cosmology | light | 0.5 | exploratory |
+| `gap49g_antimatter_boundary.py` | Antimatter boundary — two-sided bounce, +1 ≡ -1 → S¹ topology, η_b as projection; 10/10 PASS | cosmology + quantum_gravity | light | 0.5 | exploratory |
+| `gap49h_antimatter_recycling.py` | Black holes as matter-antimatter recycling engines — E=mc² at horizon, 7 predictions; 12/12 PASS | cosmology + particle_physics | light | 0.5 | exploratory |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | quantum_gravity | light | 0.1 | derived |
 
 **Tiers:** light (<2 min), moderate (5-8 min), heavy (25-45 min).
