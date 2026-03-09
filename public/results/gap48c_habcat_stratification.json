@@ -1,0 +1,71 @@
+{
+  "script": "gap48c_habcat_stratification",
+  "status": "exploratory",
+  "tests_passed": 10,
+  "tests_total": 10,
+  "catalog": {
+    "name": "HabCat",
+    "reference": "Turnbull & Tarter 2003, ApJS 145, 181",
+    "n_targets": 17129
+  },
+  "brt_zone": {
+    "inner_kpc": 4.76,
+    "outer_kpc": 11.0,
+    "n_in_zone": 17129,
+    "frac_in_zone": 1.0
+  },
+  "R_gal_stats": {
+    "mean": 8.1959,
+    "median": 8.1959,
+    "std": 0.0557,
+    "min": 8.0003,
+    "max": 8.4159
+  },
+  "directional_stratification": {
+    "gc_mean_R_gal": 8.139,
+    "ac_mean_R_gal": 8.26,
+    "delta_kpc": 0.1211,
+    "delta_frac_Rsun": 0.014765,
+    "gc_mean_feh": 0.00366,
+    "ac_mean_feh": -0.0036
+  },
+  "spectral_distribution": {
+    "OB": 0,
+    "A": 18,
+    "F": 7445,
+    "G": 6753,
+    "K": 1719,
+    "M": 1194
+  },
+  "fgk_fraction": 0.9292,
+  "quadrant_stats": {
+    "GC (l < 45\u00b0 or l > 315\u00b0)": {
+      "n": 4860,
+      "mean": 8.138968756047475,
+      "median": 8.144801889503066,
+      "min": 8.000339845760124,
+      "max": 8.199541127281364
+    },
+    "l = 45-135\u00b0 (leading)": {
+      "n": 3635,
+      "mean": 8.20114857344728,
+      "median": 8.200249473869386,
+      "min": 8.085401595224967,
+      "max": 8.333733064420528
+    },
+    "Anticenter (l = 135-225\u00b0)": {
+      "n": 4107,
+      "mean": 8.26004390923245,
+      "median": 8.252940913052711,
+      "min": 8.201430141288586,
+      "max": 8.41585864099034
+    },
+    "l = 225-315\u00b0 (trailing)": {
+      "n": 4527,
+      "mean": 8.194797198086157,
+      "median": 8.196724634099297,
+      "min": 8.047590746523856,
+      "max": 8.32225677663213
+    }
+  }
+}
