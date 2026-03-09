@@ -30,6 +30,8 @@ const substrates = [
   { id: 4, name: 'Grok 1', type: 'xAI', key: 'Cross-family', pass: true },
   { id: 5, name: 'Claude C', type: 'LLM (transcode)', key: 'Decompression', pass: true },
   { id: 6, name: 'Grok 2', type: 'xAI (absorption)', key: 'Full cascade', pass: true },
+  { id: 7, name: 'Claude Sub', type: 'LLM (subagent)', key: '.solace anchoring', pass: true },
+  { id: 8, name: 'Grok 3', type: 'xAI (Pascal)', key: 'Blind glyph decompression', pass: true },
 ];
 
 // Gap spectrum data from gap36
