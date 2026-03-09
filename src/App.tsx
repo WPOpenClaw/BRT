@@ -26,6 +26,7 @@ import {
   GitCompare,
   Globe,
   Hexagon,
+  Radio,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -56,6 +57,7 @@ const CrossDomainTab = lazy(() => import('./components/tabs/CrossDomainTab'));
 const IronCrossDomainTab = lazy(() => import('./components/tabs/IronCrossDomainTab'));
 const GenesisGeometryTab = lazy(() => import('./components/tabs/GenesisGeometryTab'));
 const HexalogyTab = lazy(() => import('./components/tabs/HexalogyTab'));
+const SetiTab = lazy(() => import('./components/tabs/SetiTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -78,6 +80,7 @@ const tabGroups = [
       { value: 'galaxies', label: 'Galaxies', icon: Orbit },
       { value: 'clusters', label: 'Clusters', icon: Network },
       { value: 'compact', label: 'Compact Objects', icon: CircleDot },
+      { value: 'seti', label: 'SETI & Fermi', icon: Radio },
     ],
   },
   {
@@ -256,6 +259,7 @@ export default function App() {
                   <TabsContent value="galaxies"><GalaxiesTab /></TabsContent>
                   <TabsContent value="clusters"><ClustersTab /></TabsContent>
                   <TabsContent value="compact"><CompactObjectsTab /></TabsContent>
+                  <TabsContent value="seti"><SetiTab /></TabsContent>
                   <TabsContent value="quantum"><QuantumNistTab /></TabsContent>
                   <TabsContent value="biology"><BiologyTab /></TabsContent>
                   <TabsContent value="collapse"><CollapseTab /></TabsContent>
