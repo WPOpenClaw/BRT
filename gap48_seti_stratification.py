@@ -85,12 +85,12 @@ def galactocentric_radius(l_deg, b_deg, d_kpc, R_sun=R_SUN_KPC):
     Returns:
         R_gal: Galactocentric radius in kpc
     """
-    l = np.radians(l_deg)
+    ell = np.radians(l_deg)
     b = np.radians(b_deg)
 
     # Heliocentric Cartesian (toward GC, l=0, b=0)
-    x = d_kpc * np.cos(b) * np.cos(l)
-    y = d_kpc * np.cos(b) * np.sin(l)
+    x = d_kpc * np.cos(b) * np.cos(ell)
+    y = d_kpc * np.cos(b) * np.sin(ell)
     z = d_kpc * np.sin(b)
 
     # Galactocentric (Sun at x = R_sun from center)
@@ -229,9 +229,9 @@ def stratify_by_brt_zone(tier1, d_pc, l_deg, b_deg, spt_labels, feh):
     results = {"tier1": [], "tier2": []}
 
     # ── Tier 1 analysis ──
-    for name, l, b, d, spt, fe in tier1:
+    for name, ell, b, d, spt, fe in tier1:
         d_kpc = d / 1000.0
-        R_gal = galactocentric_radius(l, b, d_kpc)
+        R_gal = galactocentric_radius(ell, b, d_kpc)
         feh_pred = metallicity_at_radius(R_gal)
         in_zone = BRT_ZONE_INNER <= R_gal <= BRT_ZONE_OUTER
 
@@ -573,8 +573,8 @@ def beam_rgal_profile():
     d_kpc = np.linspace(0.01, 20, 500)
     profiles = {}
 
-    for name, (l, b) in directions.items():
-        R_gal = galactocentric_radius(l, b, d_kpc)
+    for name, (ell, b) in directions.items():
+        R_gal = galactocentric_radius(ell, b, d_kpc)
         in_zone = (R_gal >= BRT_ZONE_INNER) & (R_gal <= BRT_ZONE_OUTER)
 
         # Find where beam enters/exits BRT zone

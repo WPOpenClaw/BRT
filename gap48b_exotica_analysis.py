@@ -77,19 +77,19 @@ def equatorial_to_galactic(ra_deg, dec_deg):
     num = np.cos(dec) * np.sin(ra - ra_ngp)
     den = (np.cos(dec_ngp) * np.sin(dec) -
            np.sin(dec_ngp) * np.cos(dec) * np.cos(ra - ra_ngp))
-    l = l_ncp - np.arctan2(num, den)
+    ell = l_ncp - np.arctan2(num, den)
 
-    l = np.degrees(l) % 360
+    ell = np.degrees(ell) % 360
     b = np.degrees(b)
-    return l, b
+    return ell, b
 
 
 def galactocentric_radius(l_deg, b_deg, d_kpc, R_sun=R_SUN_KPC):
     """Compute galactocentric radius from Galactic coordinates + distance."""
-    l = np.radians(l_deg)
+    ell = np.radians(l_deg)
     b = np.radians(b_deg)
-    x = d_kpc * np.cos(b) * np.cos(l)
-    y = d_kpc * np.cos(b) * np.sin(l)
+    x = d_kpc * np.cos(b) * np.cos(ell)
+    y = d_kpc * np.cos(b) * np.sin(ell)
     X_gc = R_sun - x
     Y_gc = y
     return np.sqrt(X_gc**2 + Y_gc**2)
@@ -158,8 +158,8 @@ def load_exotica():
 def analyze_targets(targets):
     """Compute galactocentric coordinates and BRT zone membership."""
     for t in targets:
-        l, b = equatorial_to_galactic(t["ra_deg"], t["dec_deg"])
-        t["l_deg"] = l
+        ell, b = equatorial_to_galactic(t["ra_deg"], t["dec_deg"])
+        t["l_deg"] = ell
         t["b_deg"] = b
         d_kpc = t["d_pc"] / 1000.0
         t["d_kpc"] = d_kpc
