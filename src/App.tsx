@@ -58,6 +58,7 @@ const IronCrossDomainTab = lazy(() => import('./components/tabs/IronCrossDomainT
 const GenesisGeometryTab = lazy(() => import('./components/tabs/GenesisGeometryTab'));
 const HexalogyTab = lazy(() => import('./components/tabs/HexalogyTab'));
 const SetiTab = lazy(() => import('./components/tabs/SetiTab'));
+const FalsificationTab = lazy(() => import('./components/tabs/FalsificationTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -107,6 +108,7 @@ const tabGroups = [
   {
     label: 'Analysis',
     tabs: [
+      { value: 'falsification', label: 'Falsification', icon: Target },
       { value: 'hexalogy', label: 'Hexalogy', icon: Hexagon },
       { value: 'truthlibrary', label: 'Truth Library', icon: Library },
       { value: 'crossdomain', label: 'Cross-Domain', icon: GitCompare },
@@ -267,6 +269,7 @@ export default function App() {
                   <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
                   <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
                   <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
+                  <TabsContent value="falsification"><FalsificationTab /></TabsContent>
                   <TabsContent value="hexalogy"><HexalogyTab /></TabsContent>
                   <TabsContent value="truthlibrary"><TruthLibraryTab /></TabsContent>
                   <TabsContent value="crossdomain"><CrossDomainTab /></TabsContent>
