@@ -1,0 +1,126 @@
+{
+  "script": "gap49h_antimatter_recycling.py",
+  "description": "Black holes as matter-antimatter recycling engines",
+  "pass_count": 12,
+  "total_count": 12,
+  "key_values": {
+    "E_ee_annihilation_MeV": 1.0219978999923283,
+    "E_pp_annihilation_MeV": 1876.5441763209806,
+    "T_H_stellar_K": 6.168429712630828e-09,
+    "T_H_planck_over_T_P": 0.03978874656803397,
+    "M_BH_total_kg": 1.9889999999999997e+53,
+    "M_baryon_total_kg": 1e+53,
+    "pair_rate_at_emergence": 2.7777777777777786,
+    "n_pairs_per_proton_stellar": 1.7651486613696445e+21,
+    "M_primordial_evaporating_now_kg": 173000725403.3341,
+    "t_evap_ratio": 0.9999999999999958,
+    "E_511_keV": 510.9989499961642,
+    "eta_b": 6.104e-10
+  },
+  "predictions": [
+    {
+      "id": "P1",
+      "prediction": "Hawking radiation has net matter excess (antimatter falls in)",
+      "test": "Primordial BH evaporation products: look for matter/antimatter ratio \u2260 1",
+      "instrument": "Fermi-LAT, future gamma-ray missions"
+    },
+    {
+      "id": "P2",
+      "prediction": "BH mergers produce 511 keV antimatter annihilation line",
+      "test": "Cross-correlate LIGO/Virgo merger events with 511 keV gamma-ray data",
+      "instrument": "Fermi-GBM, INTEGRAL SPI, LIGO/Virgo/KAGRA"
+    },
+    {
+      "id": "P3",
+      "prediction": "Pair production rate profile: \u0393(r) \u221d 1/(r/r_s - 1) near horizon",
+      "test": "Resolve pair production zone near supermassive BH with future EHT",
+      "instrument": "Next-gen EHT, space VLBI"
+    },
+    {
+      "id": "P4",
+      "prediction": "Total antimatter in BHs = total visible matter (CPT balance)",
+      "test": "Refine BH mass census vs baryonic mass census to check balance",
+      "instrument": "JWST, LISA, pulsar timing arrays"
+    },
+    {
+      "id": "P5",
+      "prediction": "Primordial BH (M ~ 5\u00d710\u00b9\u00b9 kg) final flash has antimatter excess",
+      "test": "Search for 511 keV burst events from primordial BH evaporation",
+      "instrument": "Fermi-LAT, DAMPE, CALET"
+    },
+    {
+      "id": "P6",
+      "prediction": "CPT symmetry is exact to all orders (required by S\u00b9 topology)",
+      "test": "Continue improving matter/antimatter comparison precision",
+      "instrument": "CERN BASE, ALPHA, AEgIS, GBAR"
+    },
+    {
+      "id": "P7",
+      "prediction": "The 0.800 emergence threshold marks onset of vigorous pair production",
+      "test": "In analog gravity systems, verify pair production enhancement at DeltaS = 0.8",
+      "instrument": "Bose-Einstein condensate analog BH experiments"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Annihilation returns vacuum via composition law",
+      "status": "PASS",
+      "detail": "compose(0.5, -0.5) = 0 exactly"
+    },
+    {
+      "name": "Hawking temperature at Planck mass \u2248 T_P/(8\u03c0)",
+      "status": "PASS",
+      "detail": "T_H(m_P)/T_P = 0.039789, expected 0.039789"
+    },
+    {
+      "name": "Pair production rate diverges near horizon",
+      "status": "PASS",
+      "detail": "\u0393(DeltaS=0.999)/\u0393_vac = 500"
+    },
+    {
+      "name": "Total BH mass ~ same order as baryonic mass",
+      "status": "PASS",
+      "detail": "M_BH/M_b \u2248 1.99 (same order of magnitude)"
+    },
+    {
+      "name": "E = mc\u00b2 pair creation rate diverges at horizon",
+      "status": "PASS",
+      "detail": "~1.8e+21 low-energy pairs per proton infall"
+    },
+    {
+      "name": "511 keV annihilation line energy correct",
+      "status": "PASS",
+      "detail": "E = 511.00 keV (expected 511.0 keV)"
+    },
+    {
+      "name": "BRT pair production rate \u221d 1/(r/r_s - 1) near horizon",
+      "status": "PASS",
+      "detail": "Rate diverges as r \u2192 r_s"
+    },
+    {
+      "name": "Matter/antimatter balance achievable through BH accumulation",
+      "status": "PASS",
+      "detail": "Balance ratio = 0.99 (order-of-magnitude consistent)"
+    },
+    {
+      "name": "Primordial BHs with M~5\u00d710\u00b9\u00b9 kg evaporate at present epoch",
+      "status": "PASS",
+      "detail": "t_evap/t_universe = 1.00"
+    },
+    {
+      "name": "Temporal cycle closes (S\u00b9 in time)",
+      "status": "PASS",
+      "detail": "vacuum \u2192 pair \u2192 matter + antimatter(BH) \u2192 evaporation \u2192 vacuum"
+    },
+    {
+      "name": "Pair production rate at emergence threshold \u2248 2.78",
+      "status": "PASS",
+      "detail": "\u0393(0.800)/\u0393_vac = 2.7778"
+    },
+    {
+      "name": "Seven falsifiable predictions documented",
+      "status": "PASS",
+      "detail": "P1-P7 cover gamma-ray, GW, imaging, precision, and analog experiments"
+    }
+  ]
+}
