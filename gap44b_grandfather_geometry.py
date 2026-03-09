@@ -584,7 +584,7 @@ print()
 print("  Block capacities 2(2l+1) for l=0..⌊d/2⌋-1:")
 for d in range(2, 8):
     max_l = d // 2
-    caps = [2 * (2 * l + 1) for l in range(max_l)]
+    caps = [2 * (2 * ell + 1) for ell in range(max_l)]
     total = sum(caps)
     print(f"    d={d}: l=0..{max_l-1}, caps={caps}, total={total}", end="")
     if total > 0:
@@ -604,7 +604,7 @@ record("d=4 unique: d!+1 is perfect square",
        math.factorial(4) + 1 == 25 and int(math.sqrt(25)) ** 2 == 25,
        "4!+1 = 25 = 5²")
 
-total_cap_d4 = sum(2 * (2 * l + 1) for l in range(2))  # l=0,1 only for d=4? No...
+total_cap_d4 = sum(2 * (2 * ell + 1) for ell in range(2))  # l=0,1 only for d=4? No...
 # Actually for d=4, max angular momentum quantum number l goes up to 3 (s,p,d,f)
 # l_max = n-1 where n is the principal quantum number
 # The 4 blocks correspond to l=0,1,2,3

@@ -31,7 +31,7 @@ import json
 import math
 import sys
 from pathlib import Path
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -251,7 +251,6 @@ print()
 
 # 24 appears as Pisano period for m = 6, 9, 12, 16, 18, 24
 # That's the MOST COMMON Pisano period value in this range!
-from collections import Counter
 pi_counts = Counter(pisano.values())
 print("  Most common Pisano periods (m=2..30):")
 for val, count in pi_counts.most_common(8):
