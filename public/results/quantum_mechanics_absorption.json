@@ -1,7 +1,7 @@
 {
   "domain": "quantum_mechanics",
   "status": "absorbed",
-  "timestamp": "2026-03-07T16:39:56.669425+00:00",
+  "timestamp": "2026-03-09T18:32:58.953201+00:00",
   "sources": [
     "NIST CODATA 2018",
     "NIST Atomic Spectra Database"
@@ -142,7 +142,7 @@
     ]
   },
   "chain": {
-    "chain_id": "QM-VERIFY-20260307",
+    "chain_id": "QM-VERIFY-20260309",
     "blocks": 12,
     "valid": true
   }

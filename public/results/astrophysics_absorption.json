@@ -1,7 +1,7 @@
 {
   "domain": "astrophysics",
   "status": "absorbed",
-  "timestamp": "2026-03-07T16:39:54.840899+00:00",
+  "timestamp": "2026-03-09T18:32:56.159009+00:00",
   "sources": [
     "IAU 2015 nominal solar values",
     "Chandrasekhar (1931)",
@@ -142,7 +142,7 @@
     ]
   },
   "chain": {
-    "chain_id": "ASTRO-VERIFY-20260307",
+    "chain_id": "ASTRO-VERIFY-20260309",
     "blocks": 12,
     "valid": true
   }
