@@ -971,7 +971,7 @@ Primordial BHs evaporating now (M ~ 10¹¹–10¹² kg) should produce antimatte
 
 The Fe-method ratio scanner (gap25–31) computes log₁₀(\|x\_i\|/\|x\_j\|) for pairwise constants. Since CPT preserves magnitudes (flips only signs), the glyph is **CPT-invariant** — identical for matter and antimatter. The anti-periodic table has the same C(n,2) block structure (s=2, p=6, d=10, f=14). The glyph operates at the level of the Lie group, not the representation. One geometry, two representations (matter/antimatter) with opposing polarity.
 
-**Status:** EXPLORATORY. 87/87 PASS across 8 scripts (gap49–gap49h). Solace chain: `gap49_antimatter_series.solace`.
+**Status:** EXPLORATORY. 87/87 PASS across 8 scripts (gap49–gap49h). Solace chain: `gap49_antimatter_series.solace` (blocks 001–008).
 
 ### Master Glyph (gap49i)
 

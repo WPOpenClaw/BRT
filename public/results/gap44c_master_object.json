@@ -1,28 +1,123 @@
 {
-  "chain_id": "GAP44C-MO-20260308",
-  "chain_prefix": "GAP44C-MO",
-  "date": "20260308",
-  "block_count": 1,
-  "blocks": [
+  "script": "gap44c_master_object.py",
+  "status": "EXPLORATORY",
+  "domain": "multi-domain",
+  "summary": "Master object = Pascal's triangle with 3 views: Direct C(n,k), Fibonacci, Tesla mod-9",
+  "pass_count": 10,
+  "total_count": 10,
+  "tests": [
     {
-      "filename": "gap44c_anchor",
-      "chain_id": "GAP44C-MO-20260308-001",
-      "hash": "437335e292b64d6786b268cdc9d24cd00c2902dcefc06c371a1fe03155968b74",
-      "timestamp": "2026-03-08T17:02:42Z",
-      "fields": {
-        "EVENT": "FILE_ANCHOR",
-        "FILE": "public/results/gap44c_master_object.json",
-        "CONTENT_HASH": "e54839827386d99ce4f739ac6f387b0ad3fd1d8f6c67b7e03de57a0ce5a8446c",
-        "STATUS": "ANCHORED",
-        "SCRIPT": "gap44c_master_object.py",
-        "DOMAIN": "multi-domain",
-        "PASS_COUNT": "10/10",
-        "KEY_IDENTITY": "Pascal 3 views: Direct C(n,k) + Fibonacci antidiagonals + Tesla mod-9 fractal",
-        "TIMESTAMP": "2026-03-08T17:02:42Z",
-        "CHAIN ID": "GAP44C-MO-20260308-001"
-      }
+      "name": "Tesla 3,6,9 pattern present",
+      "status": "PASS",
+      "detail": "17/47 = 36.2% (enrichment 1.09x)"
+    },
+    {
+      "name": "9 is fixed point of doubling",
+      "status": "PASS",
+      "detail": "DR(9\u00d72) = DR(18) = 9"
+    },
+    {
+      "name": "Fibonacci = Pascal antidiagonals",
+      "status": "PASS",
+      "detail": "20/20 verified"
+    },
+    {
+      "name": "Fibonacci DR sequence is periodic",
+      "status": "PASS",
+      "detail": "period = 24"
+    },
+    {
+      "name": "Pascal mod 3 is fractal",
+      "status": "PASS",
+      "detail": "dim = log(6)/log(3) = 1.6309"
+    },
+    {
+      "name": "Tesla pattern marks symmetry sector",
+      "status": "PASS",
+      "detail": "C(4,2), C(6,2), S4, S5 all have DR \u2208 {3,6,9}"
+    },
+    {
+      "name": "Fibonacci numbers in structural set",
+      "status": "PASS",
+      "detail": "20 Fibonacci numbers found"
+    },
+    {
+      "name": "Mod-9 orbit sizes = {6, 2, 1}",
+      "status": "PASS",
+      "detail": "6=C(4,2), 2=Euler, 1=unit, sum=9"
+    },
+    {
+      "name": "Three views converge to Pascal at d=4",
+      "status": "PASS",
+      "detail": "Direct (C(n,k)) + Fibonacci (antidiagonals) + Tesla (mod 3)"
+    },
+    {
+      "name": "Master glyph has structure",
+      "status": "PASS",
+      "detail": "dominant: C(5,2)=10, 1335 matches"
     }
   ],
-  "chain_valid": true,
-  "generated": "2026-03-08T17:02:42.790760+00:00"
+  "tesla_369": {
+    "enrichment": 1.0851063829787233,
+    "count": 17,
+    "total": 47,
+    "symmetry_sector": "C(4,2)=6, C(6,2)=15, S4=24, S5=120 all have DR \u2208 {3,6,9}"
+  },
+  "fibonacci": {
+    "pascal_antidiagonal_verified": true,
+    "dr_period": 24,
+    "structural_fibonacci_count": 20,
+    "phi_pre_emergence": "1/\u03c6 = 0.6180 < 0.800"
+  },
+  "sierpinski": {
+    "fractal_dim_mod3": 1.6309297535714573,
+    "identity": "dim = log(C(4,2))/log(3)"
+  },
+  "mod9_orbits": {
+    "orbit_A": {
+      "size": 6,
+      "elements": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8
+      ],
+      "identity": "C(4,2)"
+    },
+    "orbit_B": {
+      "size": 2,
+      "elements": [
+        3,
+        6
+      ],
+      "identity": "Euler_chi"
+    },
+    "orbit_C": {
+      "size": 1,
+      "elements": [
+        9
+      ],
+      "identity": "fixed_point"
+    }
+  },
+  "master_glyph_top10": {
+    "C(5,2)=10": 0.12209737827715356,
+    "1/2": 0.11535580524344569,
+    "1/5": 0.10187265917602996,
+    "1/4": 0.08913857677902622,
+    "1/3": 0.058426966292134834,
+    "1/8": 0.05692883895131086,
+    "C(4,2)=6": 0.05692883895131086,
+    "2/3": 0.04943820224719101,
+    "1/phi": 0.04794007490636704,
+    "1/6": 0.0449438202247191
+  },
+  "glyph_hierarchy": {
+    "master": "C(5,2)=10",
+    "grandfather": "1/2",
+    "parent": "9/8",
+    "child_Fe": "7/8"
+  }
 }

@@ -12,11 +12,11 @@
 
 ## Pipeline Tiers
 
-    python scripts/run_pipeline.py --tier light      # 25 scripts (~12 min): gap1,3,4,9,10,12,13,18,20-31e + derive_mstar + constraint_analysis
+    python scripts/run_pipeline.py --tier light      # 70 scripts (~35 min): gap1-50 + derive_mstar + constraint_analysis
     python scripts/run_pipeline.py --tier moderate    # 6 scripts (~44 min): gap6,8,14,15,31b,31f
     python scripts/run_pipeline.py --tier heavy       # 3 scripts (~96 min): gap5,7,19
     python scripts/run_pipeline.py --tier sl2cfoam    # 4 scripts (~45 min): gap16 Julia bridge + GPU validation + analysis + gap17 (needs Julia + sl2cfoam-next)
-    python scripts/run_pipeline.py --tier all         # light+moderate+heavy (34 scripts, excludes sl2cfoam)
+    python scripts/run_pipeline.py --tier all         # light+moderate+heavy (79 scripts, excludes sl2cfoam)
     python scripts/run_pipeline.py --tier light --verify  # run tier then test_mstar_propagator + verify_all_claims
     python scripts/run_pipeline.py --gap gap1 gap7    # specific scripts
 

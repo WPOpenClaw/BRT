@@ -1,7 +1,7 @@
 {
   "domain": "ecology",
   "status": "absorbed",
-  "timestamp": "2026-03-07T16:39:55.419124+00:00",
+  "timestamp": "2026-03-09T18:32:57.002392+00:00",
   "sources": [
     "May 1973",
     "Odum Ecology",
@@ -142,7 +142,7 @@
     ]
   },
   "chain": {
-    "chain_id": "ECO-VERIFY-20260307",
+    "chain_id": "ECO-VERIFY-20260309",
     "blocks": 12,
     "valid": true
   }
