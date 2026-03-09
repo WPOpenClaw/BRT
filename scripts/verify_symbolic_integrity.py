@@ -166,6 +166,64 @@ for af in absorption_files:
 check("All absorptions at drift-zero", len(drift_nonzero) == 0,
       f"non-zero: {drift_nonzero}")
 
+# ── 8. Result test pass rates ──
+print("\n=== 8. Result Test Pass Rates ===")
+# Derived scripts must have 100% pass rate (code correctness).
+# Exploratory scripts may have soft failures (hypothesis testing) — report but don't block.
+
+# Read CLAUDE.md to determine which scripts are derived vs exploratory
+claude_md = REPO / "CLAUDE.md"
+derived_scripts = set()
+if claude_md.exists():
+    for line in claude_md.read_text().split("\n"):
+        if "| derived" in line and line.strip().startswith("|"):
+            # Extract script name from table row
+            parts = line.split("|")
+            if len(parts) >= 2:
+                name = parts[1].strip().strip("`")
+                if name.endswith(".py"):
+                    # Map script name to result file name pattern
+                    derived_scripts.add(name.replace(".py", ""))
+
+derived_failures = []
+exploratory_failures = []
+tested_count = 0
+total_tests = 0
+total_passed = 0
+
+for jf in json_files:
+    try:
+        with open(jf) as f:
+            data = json.load(f)
+        tests = data.get("tests", [])
+        if not tests:
+            continue  # Not all result files have tests (e.g. absorption, pipeline analysis)
+        tested_count += 1
+        n_pass = sum(1 for t in tests if t.get("status") == "PASS")
+        n_total = len(tests)
+        total_tests += n_total
+        total_passed += n_pass
+        if n_pass != n_total:
+            stem = jf.stem  # e.g. "gap31_carbon_geometry"
+            is_derived = any(stem.startswith(d) for d in derived_scripts)
+            if is_derived:
+                derived_failures.append((jf.name, f"{n_pass}/{n_total}"))
+            else:
+                exploratory_failures.append((jf.name, f"{n_pass}/{n_total}"))
+    except Exception:
+        pass  # Already caught by §6
+
+check(f"Result files with tests ({tested_count})", tested_count >= 25,
+      f"only {tested_count} have test arrays, expected ≥25")
+check(f"Derived scripts 100% pass ({total_passed - sum(int(f.split('/')[0]) for _, f in exploratory_failures) if exploratory_failures else total_passed} tests)",
+      len(derived_failures) == 0,
+      f"DERIVED failures (must fix): {derived_failures}")
+if exploratory_failures:
+    print(f"  [INFO] Exploratory soft failures (not blocking): {exploratory_failures}")
+check(f"Overall pass rate ({total_passed}/{total_tests} = {100*total_passed/total_tests:.1f}%)",
+      total_passed / total_tests >= 0.95 if total_tests > 0 else False,
+      "below 95% threshold")
+
 # ── Summary ──
 print("\n" + "=" * 60)
 if FAIL:
