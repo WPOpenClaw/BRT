@@ -510,7 +510,6 @@ print(f"  INTELLIGENT LIFE PLANETS:    {N_intelligent:.2e}")
 print()
 
 # Average spacing
-import math
 MW_disk_area_kpc2 = math.pi * (11.0**2 - 4.8**2)  # BRT zone annulus
 MW_disk_area_ly2 = MW_disk_area_kpc2 * (3262**2)    # kpc to ly
 spacing_ly = math.sqrt(MW_disk_area_ly2 / N_intelligent)
