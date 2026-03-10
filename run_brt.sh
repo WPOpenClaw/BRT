@@ -235,7 +235,7 @@ run_script "gap53_higgs_pascal.py"              "Higgs field in Pascal's triangl
 run_script "gap54_luca_pascal.py"               "Genetic code from Pascal at d=4 (26/26)"
 run_script "gap55_coupling_pascal.py"           "Coupling constants from Pascal windows (15/15)"
 run_script "gap56_dual137_uniqueness.py"        "Dual-137 uniqueness — 1/alpha from d=4 (23/23)"
-run_script "gap57_fermi_geometric.py"           "Fermi constant from geometric space (21/21)"
+run_script "gap57_fermi_geometric.py"           "Fermi constant from geometric space (26/26)"
 
 # ── Phase 6: Moderate tier (skip if --light) ──────────────────
 if [[ "$LIGHT_ONLY" -eq 0 ]]; then
