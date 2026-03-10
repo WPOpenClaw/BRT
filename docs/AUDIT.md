@@ -74,7 +74,7 @@ The JS midpoint rule (1000 steps) compared to scipy.integrate.quad:
 
 ## 3. Parameter Slider Ranges vs MCMC Posteriors
 
-From `results/session_2026-02-28_mcmc_pantheon.txt` (57 data points: 30 CC + 7 DESI + 20 Pantheon+):
+From `logs/session_2026-02-28_mcmc_pantheon.txt` (57 data points: 30 CC + 7 DESI + 20 Pantheon+):
 
 | Parameter | MCMC Median | 68% CI | 95% CI | Slider Range | Issue |
 |-----------|-------------|--------|--------|-------------|-------|

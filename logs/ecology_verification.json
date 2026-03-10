@@ -1,0 +1,237 @@
+{
+  "chain_id": "ECO-VERIFY-20260309",
+  "chain_prefix": "ECO-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "eco.Trophic_level_4_energy_[kcal].solace",
+      "chain_id": "ECO-VERIFY-20260309-001",
+      "hash": "eb90b3bd3a0f83dac8d9ab1fa303858242db1bac96e99f9bd679de018402b648",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Trophic level 4 energy [kcal]",
+        "STATUS": "PASS",
+        "DETAIL": "10 vs 10 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "eco.Logistic_doubling_time_[yr].solace",
+      "chain_id": "ECO-VERIFY-20260309-002",
+      "hash": "05c8337c356b3703e4cbeb911330d6429b5e0bc51142c1a860c7b4ddd4916aa6",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Logistic doubling time [yr]",
+        "STATUS": "PASS",
+        "DETAIL": "1.39 vs 1.39 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "eb90b3bd3a0f83dac8d9ab1fa303858242db1bac96e99f9bd679de018402b648",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "eco.Bacterial_generations_24h.solace",
+      "chain_id": "ECO-VERIFY-20260309-003",
+      "hash": "1887d4d86358612d3a3402ea9b5baf47f1c9f5a67e6933c4a21662b82bf8c8da",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Bacterial generations 24h",
+        "STATUS": "PASS",
+        "DETAIL": "72 vs 72 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "05c8337c356b3703e4cbeb911330d6429b5e0bc51142c1a860c7b4ddd4916aa6",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "eco.Bacteria_24h_log\u2081\u2080(N).solace",
+      "chain_id": "ECO-VERIFY-20260309-004",
+      "hash": "7252a0ab3785ea56624f915e7b7888797590d372806acdb0bdcc4048ab47b682",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Bacteria 24h log\u2081\u2080(N)",
+        "STATUS": "PASS",
+        "DETAIL": "21.7 vs 21.7 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "1887d4d86358612d3a3402ea9b5baf47f1c9f5a67e6933c4a21662b82bf8c8da",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "eco.SAR_10\u00d7_area_factor.solace",
+      "chain_id": "ECO-VERIFY-20260309-005",
+      "hash": "0c28dd34366a63f665f0a025204a4a090846bbaea3920a7187a8d58a96dc6a19",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "SAR 10\u00d7 area factor",
+        "STATUS": "PASS",
+        "DETAIL": "1.78 vs 1.78 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "7252a0ab3785ea56624f915e7b7888797590d372806acdb0bdcc4048ab47b682",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "eco.Kleiber_elephant_mouse.solace",
+      "chain_id": "ECO-VERIFY-20260309-006",
+      "hash": "8f8654cd313d6bc3c18c66e1998def1f57c1c33e5cf3d67f8af352bafdcec19a",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Kleiber elephant/mouse",
+        "STATUS": "PASS",
+        "DETAIL": "11180 vs 11180 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0c28dd34366a63f665f0a025204a4a090846bbaea3920a7187a8d58a96dc6a19",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "eco.Specific_metabolic_scaling.solace",
+      "chain_id": "ECO-VERIFY-20260309-007",
+      "hash": "5de0dba68692c7c59afd7227c21b991b29443e6f80edd192aa4ff34fc23bc86b",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Specific metabolic scaling",
+        "STATUS": "PASS",
+        "DETAIL": "22 vs 22 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "8f8654cd313d6bc3c18c66e1998def1f57c1c33e5cf3d67f8af352bafdcec19a",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "eco.Shannon_H_max_(S=100).solace",
+      "chain_id": "ECO-VERIFY-20260309-008",
+      "hash": "a8a0682ffe262ffa696d6c896abc402310489d369ecf1292a47c5a770114d37e",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Shannon H_max (S=100)",
+        "STATUS": "PASS",
+        "DETAIL": "4.605 vs 4.605 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "5de0dba68692c7c59afd7227c21b991b29443e6f80edd192aa4ff34fc23bc86b",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "eco.Global_NPP_[PgC_yr].solace",
+      "chain_id": "ECO-VERIFY-20260309-009",
+      "hash": "d81848370a999fc7549e655f93b00ea2f5dcaa57aab2c5f8af99945aa9c8d61a",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Global NPP [PgC/yr]",
+        "STATUS": "PASS",
+        "DETAIL": "170 vs 170 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a8a0682ffe262ffa696d6c896abc402310489d369ecf1292a47c5a770114d37e",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "eco.Species_described_[%].solace",
+      "chain_id": "ECO-VERIFY-20260309-010",
+      "hash": "631d8d770b9f1d3656ab209390ba89bc0913556efa427acd59c7fd6da1555bc8",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Species described [%]",
+        "STATUS": "PASS",
+        "DETAIL": "17.2 vs 17.2 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d81848370a999fc7549e655f93b00ea2f5dcaa57aab2c5f8af99945aa9c8d61a",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "eco.Redfield_C:N_ratio.solace",
+      "chain_id": "ECO-VERIFY-20260309-011",
+      "hash": "8440717aa057b9a3a0a81917a585bfc931244955ec9bffe1f1e7982bb96bac5c",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Redfield C:N ratio",
+        "STATUS": "PASS",
+        "DETAIL": "6.62 vs 6.62 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "631d8d770b9f1d3656ab209390ba89bc0913556efa427acd59c7fd6da1555bc8",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "eco.Logistic_max_growth_rate.solace",
+      "chain_id": "ECO-VERIFY-20260309-012",
+      "hash": "71b4689504820ac16277f3af38f4a96cd2a6e2f31843f31838be12f693be0144",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Logistic max growth rate",
+        "STATUS": "PASS",
+        "DETAIL": "125 vs 125 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "8440717aa057b9a3a0a81917a585bfc931244955ec9bffe1f1e7982bb96bac5c",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "ECO-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:57.004373+00:00"
+}

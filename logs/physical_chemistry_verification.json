@@ -1,0 +1,237 @@
+{
+  "chain_id": "CHEM-VERIFY-20260309",
+  "chain_prefix": "CHEM-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "chem.CH\u2084_combustion_\u0394H\u00b0_[kJ_mol].solace",
+      "chain_id": "CHEM-VERIFY-20260309-001",
+      "hash": "b40c86d301eae9d4c6dae7c4c5c3ab1e8fe07b0fc10845289412e7b5f75354af",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "CH\u2084 combustion \u0394H\u00b0 [kJ/mol]",
+        "STATUS": "PASS",
+        "DETAIL": "-890.31 vs -890.36 (\u0394=0.01%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "chem.H\u2082O_formation_\u0394S\u00b0_[J_(mol\u00b7K)].solace",
+      "chain_id": "CHEM-VERIFY-20260309-002",
+      "hash": "05de765fb3099385e8091b9d987f8d9000ef8df6caed488776b8856fe0738dd0",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "H\u2082O formation \u0394S\u00b0 [J/(mol\u00b7K)]",
+        "STATUS": "PASS",
+        "DETAIL": "-163.31 vs -163.31 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "b40c86d301eae9d4c6dae7c4c5c3ab1e8fe07b0fc10845289412e7b5f75354af",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "chem.Gibbs-Helmholtz_\u0394G\u00b0_[kJ_mol].solace",
+      "chain_id": "CHEM-VERIFY-20260309-003",
+      "hash": "2924196b3d6778f02fbc23c19c20fda134dcf2c204b419f2a69cb05dd365fabb",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Gibbs-Helmholtz \u0394G\u00b0 [kJ/mol]",
+        "STATUS": "PASS",
+        "DETAIL": "-237.14 vs -237.14 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "05de765fb3099385e8091b9d987f8d9000ef8df6caed488776b8856fe0738dd0",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "chem.log\u2081\u2080(K)_for_H\u2082O_formation.solace",
+      "chain_id": "CHEM-VERIFY-20260309-004",
+      "hash": "ef3d265b7be16266a7a3deb7fb153d6312de1ff53340e08710a0130239351b72",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "log\u2081\u2080(K) for H\u2082O formation",
+        "STATUS": "PASS",
+        "DETAIL": "41.5 vs 41.5 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "2924196b3d6778f02fbc23c19c20fda134dcf2c204b419f2a69cb05dd365fabb",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "chem.Daniell_cell_E\u00b0_[V].solace",
+      "chain_id": "CHEM-VERIFY-20260309-005",
+      "hash": "fa8fde604e0ba27ba4c0a4396d937b8c44e1d834bbd1c1da8ea01e25b5ce1edc",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Daniell cell E\u00b0 [V]",
+        "STATUS": "PASS",
+        "DETAIL": "1.102 vs 1.1 (\u0394=0.18%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "ef3d265b7be16266a7a3deb7fb153d6312de1ff53340e08710a0130239351b72",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "chem.Daniell_\u0394G\u00b0_[kJ_mol].solace",
+      "chain_id": "CHEM-VERIFY-20260309-006",
+      "hash": "dd9790da5948375239521a2361d6a235917f9dfdd9776ee48227e8e741559ebf",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Daniell \u0394G\u00b0 [kJ/mol]",
+        "STATUS": "PASS",
+        "DETAIL": "-212.65 vs -212.3 (\u0394=0.16%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "fa8fde604e0ba27ba4c0a4396d937b8c44e1d834bbd1c1da8ea01e25b5ce1edc",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "chem.Nernst_slope_RT_2F_[mV].solace",
+      "chain_id": "CHEM-VERIFY-20260309-007",
+      "hash": "0af2dac5ada2ae4389669458cb0a07b353b4bb6a8e628bdb7613deccfce9aacc",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Nernst slope RT/2F [mV]",
+        "STATUS": "PASS",
+        "DETAIL": "12.85 vs 12.85 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "dd9790da5948375239521a2361d6a235917f9dfdd9776ee48227e8e741559ebf",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "chem.k_B_=_R_N_A_[J_K].solace",
+      "chain_id": "CHEM-VERIFY-20260309-008",
+      "hash": "0d49add335ec06186d77c059212e30f96a90f09590b3efeb88d05f24fb2ac3f3",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "k_B = R/N_A [J/K]",
+        "STATUS": "PASS",
+        "DETAIL": "1.38065e-23 vs 1.38065e-23 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0af2dac5ada2ae4389669458cb0a07b353b4bb6a8e628bdb7613deccfce9aacc",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "chem.H\u2082O_vaporisation_\u0394H_[kJ_mol].solace",
+      "chain_id": "CHEM-VERIFY-20260309-009",
+      "hash": "417b6836616c751e0a626fff1b73c3b833103c11a2772796ccdbfca5c3635fb8",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "H\u2082O vaporisation \u0394H [kJ/mol]",
+        "STATUS": "PASS",
+        "DETAIL": "44 vs 44.01 (\u0394=0.02%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0d49add335ec06186d77c059212e30f96a90f09590b3efeb88d05f24fb2ac3f3",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "chem.Rydberg_constant_[m\u207b\u00b9].solace",
+      "chain_id": "CHEM-VERIFY-20260309-010",
+      "hash": "3ca76c6789edc1b467ea31a04b58215640421c03b55b8e6d58abf149cb5b861b",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Rydberg constant [m\u207b\u00b9]",
+        "STATUS": "PASS",
+        "DETAIL": "1.09675e+07 vs 1.09678e+07 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "417b6836616c751e0a626fff1b73c3b833103c11a2772796ccdbfca5c3635fb8",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "chem.H\u2082O_\u0394S_vap_[J_(mol\u00b7K)].solace",
+      "chain_id": "CHEM-VERIFY-20260309-011",
+      "hash": "c4c3793fd8a3081f416d8728e270a8f1a5bf7e4ab6f9afe19d0e03e99c43ebb1",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "H\u2082O \u0394S_vap [J/(mol\u00b7K)]",
+        "STATUS": "PASS",
+        "DETAIL": "109 vs 109 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "3ca76c6789edc1b467ea31a04b58215640421c03b55b8e6d58abf149cb5b861b",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "chem.F_=_N_A\u00d7e_[C_mol].solace",
+      "chain_id": "CHEM-VERIFY-20260309-012",
+      "hash": "32c711d11434a8c290b8c02b9c1f42c14dedca744b6aab96c57f061434c96d3c",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "F = N_A\u00d7e [C/mol]",
+        "STATUS": "PASS",
+        "DETAIL": "96485.3 vs 96485.3 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c4c3793fd8a3081f416d8728e270a8f1a5bf7e4ab6f9afe19d0e03e99c43ebb1",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "CHEM-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:58.820339+00:00"
+}

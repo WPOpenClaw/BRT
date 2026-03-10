@@ -1,0 +1,237 @@
+{
+  "chain_id": "CLASSICAL-VERIFY-20260309",
+  "chain_prefix": "CLASSICAL-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "classical.Surface_gravity_g_[m_s\u00b2].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-001",
+      "hash": "fe806c3da122769c7d41a8724ac815f633859aee8bc0a80f33f2e38f0cedcbab",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Surface gravity g [m/s\u00b2]",
+        "STATUS": "PASS",
+        "DETAIL": "9.798 vs 9.80665 (\u0394=0.09%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "classical.Escape_velocity_Earth_[km_s].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-002",
+      "hash": "e9c2936ef52f6d4b35f645276c61bec3cba506694427dd1c0238e129a539676a",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Escape velocity Earth [km/s]",
+        "STATUS": "PASS",
+        "DETAIL": "11.18 vs 11.186 (\u0394=0.05%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "fe806c3da122769c7d41a8724ac815f633859aee8bc0a80f33f2e38f0cedcbab",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "classical.Escape_velocity_Moon_[km_s].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-003",
+      "hash": "23d06de697329caf24d9abd561437f80107eaf6b58c46ef19e49650c840ce4c9",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Escape velocity Moon [km/s]",
+        "STATUS": "PASS",
+        "DETAIL": "2.38 vs 2.38 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e9c2936ef52f6d4b35f645276c61bec3cba506694427dd1c0238e129a539676a",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "classical.Kepler_T_Earth_[s].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-004",
+      "hash": "8b7f9734c8968cefbf87912f77f6e84b229c0c1712a1db1e0d8a063a1254cff1",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Kepler T_Earth [s]",
+        "STATUS": "PASS",
+        "DETAIL": "3.15548e+07 vs 3.15581e+07 (\u0394=0.01%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "23d06de697329caf24d9abd561437f80107eaf6b58c46ef19e49650c840ce4c9",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "classical.Kepler_T_Moon_[s].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-005",
+      "hash": "0490feb02a411e1e9ebffebc6eecd6d7a5c1b4671eec356dfe813434e14a82b1",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Kepler T_Moon [s]",
+        "STATUS": "PASS",
+        "DETAIL": "2.37184e+06 vs 2.36062e+06 (\u0394=0.48%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "8b7f9734c8968cefbf87912f77f6e84b229c0c1712a1db1e0d8a063a1254cff1",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "classical.Schwarzschild_radius_Sun_[m].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-006",
+      "hash": "c65ba223dec53278fc463798266d085a8eaaf532b4ea50688fa2b4f2cf7a5530",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Schwarzschild radius Sun [m]",
+        "STATUS": "PASS",
+        "DETAIL": "2954 vs 2953 (\u0394=0.03%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0490feb02a411e1e9ebffebc6eecd6d7a5c1b4671eec356dfe813434e14a82b1",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "classical.Orbital_velocity_Earth_[km_s].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-007",
+      "hash": "afe743ba1fa8fdd9d3f52773a85ab3fc0b32a6cfdf40d747a99d3c7f164d9190",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Orbital velocity Earth [km/s]",
+        "STATUS": "PASS",
+        "DETAIL": "29.79 vs 29.78 (\u0394=0.03%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c65ba223dec53278fc463798266d085a8eaaf532b4ea50688fa2b4f2cf7a5530",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "classical.Pendulum_T_(1m)_[s].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-008",
+      "hash": "0c8516e81aefb35ccb4e1b095ef157753a7a1699680570bc616b08bd984875a0",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Pendulum T (1m) [s]",
+        "STATUS": "PASS",
+        "DETAIL": "2.006 vs 2.006 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "afe743ba1fa8fdd9d3f52773a85ab3fc0b32a6cfdf40d747a99d3c7f164d9190",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "classical.Mercury_GR_precession_[\u2033_cy].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-009",
+      "hash": "e423482ab8dd25c2a019c309ba4448cae699fbfa11025fa6772ecf5ae9efd41d",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Mercury GR precession [\u2033/cy]",
+        "STATUS": "PASS",
+        "DETAIL": "42.99 vs 42.98 (\u0394=0.02%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0c8516e81aefb35ccb4e1b095ef157753a7a1699680570bc616b08bd984875a0",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "classical.L1_Lagrange_point_[km].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-010",
+      "hash": "445b41d771531eda8142b5340bd9c6b73dfb869aae2e7db3e3c55923ae475ad2",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "L1 Lagrange point [km]",
+        "STATUS": "PASS",
+        "DETAIL": "1.49646e+06 vs 1.5e+06 (\u0394=0.24%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e423482ab8dd25c2a019c309ba4448cae699fbfa11025fa6772ecf5ae9efd41d",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "classical.Tidal_acceleration_Moon_[m_s\u00b2].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-011",
+      "hash": "bb3e3b4c8d01914a57f2eb53811a4c960b22f844fb880e95e5892bc53646a372",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Tidal acceleration Moon [m/s\u00b2]",
+        "STATUS": "PASS",
+        "DETAIL": "1.1005e-06 vs 1.1e-06 (\u0394=0.05%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "445b41d771531eda8142b5340bd9c6b73dfb869aae2e7db3e3c55923ae475ad2",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "classical.Gravitational_binding_E_[J].solace",
+      "chain_id": "CLASSICAL-VERIFY-20260309-012",
+      "hash": "f81bfba2fa9a9db6511fad782111f1a2294fb6c8563a9a2ceaee05ec7f0fc363",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Gravitational binding E [J]",
+        "STATUS": "PASS",
+        "DETAIL": "2.23941e+32 vs 2.24e+32 (\u0394=0.03%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "bb3e3b4c8d01914a57f2eb53811a4c960b22f844fb880e95e5892bc53646a372",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "CLASSICAL-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:56.709965+00:00"
+}

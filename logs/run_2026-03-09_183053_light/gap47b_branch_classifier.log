@@ -1,0 +1,77 @@
+# Script: gap47b_branch_classifier.py
+# Started: 2026-03-09T18:41:01.931483+00:00
+# Elapsed: 7.7s
+# Return code: 0
+# ============================================================
+
+==============================================================================
+gap47b: BRANCH CLASSIFIER + GEOMETRIC COMBINATION LAWS
+==============================================================================
+  SPARC: 129 galaxies
+
+PHASE 1: Classify galaxies into density vs accel branches
+------------------------------------------------------------------------------
+  ... classified 20/129
+  ... classified 40/129
+  ... classified 60/129
+  ... classified 80/129
+  ... classified 100/129
+  ... classified 120/129
+
+  Total: 129, Density: 69, Accel: 60
+
+  PROPERTY COMPARISON: density branch vs accel branch
+  ----------------------------------------------------------------------
+  V_flat (km/s)           density_med=   91.40  accel_med=  163.70  sep=1.026  acc=70.5%
+  Hubble type             density_med=    7.00  accel_med=    4.00  sep=1.079  acc=69.8%
+  Luminosity (1e9 L☉)     density_med=    3.23  accel_med=   72.06  sep=0.689  acc=70.5%
+  SB_eff (L☉/pc²)         density_med=    3.03  accel_med=    4.04  sep=0.385  acc=58.1%
+  SB_disk (L☉/pc²)        density_med=    2.42  accel_med=    2.87  sep=0.195  acc=56.6%
+  R_disk (kpc)            density_med=   47.08  accel_med=  439.49  sep=0.587  acc=70.5%
+  R_eff (kpc)             density_med=    1.00  accel_med=    1.50  sep=0.411  acc=55.0%
+  M_HI (1e9 M☉)           density_med=    1.68  accel_med=    3.30  sep=0.200  acc=64.3%
+  Distance (Mpc)          density_med=   15.20  accel_med=   18.00  sep=0.107  acc=51.9%
+
+  Best separator: T (separation score = 1.079)
+
+==============================================================================
+PHASE 2: Geometric combination laws (3 params each: k, ρ_κ, a₀)
+==============================================================================
+
+  Models:
+    max:       σ = max(σ_space, σ_time)          — dominant curvature wins
+    quadrature: σ = √(σ_s² + σ_t²)               — spacetime interval
+    rapidity:  ΔS = (ΔS_s ⊕ ΔS_t)               — BRT composition law
+
+  ... fitted 20/129
+  ... fitted 40/129
+  ... fitted 60/129
+  ... fitted 80/129
+  ... fitted 100/129
+  ... fitted 120/129
+
+==============================================================================
+  RESULTS (129 galaxies)
+==============================================================================
+
+  Model               total χ²     dof    χ²/dof  params      wins
+  ----------------------------------------------------------------
+  density             158560.1    2673    59.319       2    49 (38%)
+  accel               138697.9    2673    51.888       2    42 (33%)
+  max                 159599.0    2544    62.735       3     9 (7%)
+  quadrature          154550.4    2544    60.751       3     3 (2%)
+  rapidity            154729.9    2544    60.821       3     7 (5%)
+  mond                152484.7    2802    54.420       1    19 (15%)
+
+  Best individual: accel (χ²/dof = 51.888)
+  Best combined:   quadrature (χ²/dof = 60.751)
+  Improvement:     -11.4%
+
+  RAPIDITY COMPOSITION (the BRT combination law):
+    vs density:    +2.4%
+    vs accel:      -11.6%
+    vs MOND:       -1.5%
+    Beats BOTH density and accel: 13/129 (10%)
+
+==============================================================================
+  Results -> /home/user/BRT/public/results/gap47b_branch_classifier.json

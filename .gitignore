@@ -30,8 +30,10 @@ sparc_data.mrt
 paper/*.pdf
 !public/bounded_resonance_theory.pdf
 
-# Pipeline run logs (local only — summary copied to public/results/)
-/results/
+# Pipeline run logs (pushed via push_results.sh)
+# Individual .log files are gitignored globally (line 9: *.log) but
+# force-added by push_results.sh when pushing run logs.
+/logs/
 
 # Zips and non-JSON in python-results (only *.json should be tracked)
 src/data/python-results/*.zip

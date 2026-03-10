@@ -25,7 +25,7 @@
 ## Data Flow
 
     gap scripts -> public/results/           (full JSON/PNG output)
-    run_pipeline.py -> results/              (timestamped run logs, gitignored)
+    run_pipeline.py -> logs/                 (timestamped run logs, pushed via push_results.sh)
     export_results.py -> src/data/python-results/ + public/results/  (9 curated app JSONs)
 
 ## Data Files (`data/external/`)

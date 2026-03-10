@@ -1,0 +1,237 @@
+{
+  "chain_id": "MOLBIO-VERIFY-20260309",
+  "chain_prefix": "MOLBIO-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "molbio.Codon_redundancy_(61_20).solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-001",
+      "hash": "6d89a95ec42bb68e87fecf1d3e2479814b188bf771064d1f7e90aa485c5ad555",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Codon redundancy (61/20)",
+        "STATUS": "PASS",
+        "DETAIL": "3.05 vs 3.05 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "molbio.Info_per_amino_acid_[bits].solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-002",
+      "hash": "b4d960d481ad827bf58b96152d02a68e4382a0f8e421d56a3cfbe27f9dbc7ee2",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Info per amino acid [bits]",
+        "STATUS": "PASS",
+        "DETAIL": "4.322 vs 4.322 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "6d89a95ec42bb68e87fecf1d3e2479814b188bf771064d1f7e90aa485c5ad555",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "molbio.Info_per_base_pair_[bits].solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-003",
+      "hash": "d6fca52d831c6d71b30bb155931dd5d2fd7693111fa74eb8f0fdeabd6ef5ecc3",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Info per base pair [bits]",
+        "STATUS": "PASS",
+        "DETAIL": "2 vs 2 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "b4d960d481ad827bf58b96152d02a68e4382a0f8e421d56a3cfbe27f9dbc7ee2",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "molbio.Human_genome_size_[MB].solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-004",
+      "hash": "011b96e8a3addb4c524c5060ef7a939a51bfb999ea51ecd3b1aedf078ec6364a",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Human genome size [MB]",
+        "STATUS": "PASS",
+        "DETAIL": "800 vs 800 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d6fca52d831c6d71b30bb155931dd5d2fd7693111fa74eb8f0fdeabd6ef5ecc3",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "molbio.B-DNA_pitch_[nm].solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-005",
+      "hash": "f34d647c15380d52aa356cfbd3c6d1bdfff8ed57d709ab54784c6204ac24821a",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "B-DNA pitch [nm]",
+        "STATUS": "PASS",
+        "DETAIL": "3.57 vs 3.57 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "011b96e8a3addb4c524c5060ef7a939a51bfb999ea51ecd3b1aedf078ec6364a",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "molbio.Genome_length_[m].solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-006",
+      "hash": "822ff63675105dde122b8ebded2e10d8f24b7ac01307164b93eab27eee04c998",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Genome length [m]",
+        "STATUS": "PASS",
+        "DETAIL": "1.09 vs 1.09 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f34d647c15380d52aa356cfbd3c6d1bdfff8ed57d709ab54784c6204ac24821a",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "molbio.\u03b1-helix_pitch_[nm].solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-007",
+      "hash": "36fe3ee3230cb2041432950a92d8fa04cd1acc71d1ed9f8a93d82463926f5da8",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "\u03b1-helix pitch [nm]",
+        "STATUS": "PASS",
+        "DETAIL": "0.54 vs 0.54 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "822ff63675105dde122b8ebded2e10d8f24b7ac01307164b93eab27eee04c998",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "molbio.Tm_20-mer_50%GC_[\u00b0C].solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-008",
+      "hash": "88d3bf311d618184d6f6e9111e3abedc66e9eb761445ebd78d9dda09920bfd29",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Tm 20-mer 50%GC [\u00b0C]",
+        "STATUS": "PASS",
+        "DETAIL": "60 vs 60 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "36fe3ee3230cb2041432950a92d8fa04cd1acc71d1ed9f8a93d82463926f5da8",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "molbio.Max_ATP_glucose_(theoretical).solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-009",
+      "hash": "a39c875496b2b8cfc888d79e5a1c546d8cb128de1e9ae6eb9a61c829d0b6283c",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Max ATP/glucose (theoretical)",
+        "STATUS": "PASS",
+        "DETAIL": "94.1 vs 94.1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "88d3bf311d618184d6f6e9111e3abedc66e9eb761445ebd78d9dda09920bfd29",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "molbio.Coding_fraction_[%].solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-010",
+      "hash": "d1c2720ef4a1ad70c7487ec66446605f0750b113a15b4edd564b0499f5a4ab4a",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Coding fraction [%]",
+        "STATUS": "PASS",
+        "DETAIL": "0.94 vs 0.94 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a39c875496b2b8cfc888d79e5a1c546d8cb128de1e9ae6eb9a61c829d0b6283c",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "molbio.Avg_protein_mass_[kDa].solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-011",
+      "hash": "5ad78773c52f1f3673bcbdbd5b7b9af0975bc8a100553f8350605b7153fef5da",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Avg protein mass [kDa]",
+        "STATUS": "PASS",
+        "DETAIL": "55 vs 55 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d1c2720ef4a1ad70c7487ec66446605f0750b113a15b4edd564b0499f5a4ab4a",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "molbio.GC_AT_stacking_ratio.solace",
+      "chain_id": "MOLBIO-VERIFY-20260309-012",
+      "hash": "af2c50ce239ace6df7ca6b5d8582be58a49778f29c59fb50ba2a4bcb564d6c1b",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "GC/AT stacking ratio",
+        "STATUS": "PASS",
+        "DETAIL": "1.36 vs 1.36 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "5ad78773c52f1f3673bcbdbd5b7b9af0975bc8a100553f8350605b7153fef5da",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MOLBIO-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:57.950646+00:00"
+}

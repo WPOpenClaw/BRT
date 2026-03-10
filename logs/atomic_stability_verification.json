@@ -1,0 +1,237 @@
+{
+  "chain_id": "ATOMIC-VERIFY-20260309",
+  "chain_prefix": "ATOMIC-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "atomic.\u0394S_monotonicity_(1\u2192118).solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-001",
+      "hash": "b0dea5bce52d55ddd53e65524d96ec0d316e500ac52f4333b193bab9990a914d",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "\u0394S monotonicity (1\u2192118)",
+        "STATUS": "PASS",
+        "DETAIL": "1 vs 1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "atomic.\u0394S(118)_<_critical.solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-002",
+      "hash": "a823c1bd31d15c9cd46e0e77fef16e36cbc615688264ffd69bd5b30f7e51e9a7",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "\u0394S(118) < critical",
+        "STATUS": "PASS",
+        "DETAIL": "1 vs 1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "b0dea5bce52d55ddd53e65524d96ec0d316e500ac52f4333b193bab9990a914d",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "atomic.\u0394S_saturation_\u2192_1.solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-003",
+      "hash": "1d2f79ae6b731bf0fd586f7455af416319f01608b29642b37cd99171d60db7ca",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "\u0394S saturation \u2192 1",
+        "STATUS": "PASS",
+        "DETAIL": "1 vs 1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a823c1bd31d15c9cd46e0e77fef16e36cbc615688264ffd69bd5b30f7e51e9a7",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "atomic.B_A_Fe-56_[MeV].solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-004",
+      "hash": "6b4eb7a04bca1d8a49c7f195242ea249d30ead21ea53f309208a4399fdc0961b",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "B/A Fe-56 [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "8.843 vs 8.79 (\u0394=0.60%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "1d2f79ae6b731bf0fd586f7455af416319f01608b29642b37cd99171d60db7ca",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "atomic.B_A_Pb-208_[MeV].solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-005",
+      "hash": "87f57a34d8e1f382c942c45caf1e797849e3381d14562c81b4134b49205fe513",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "B/A Pb-208 [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "7.841 vs 7.867 (\u0394=0.33%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "6b4eb7a04bca1d8a49c7f195242ea249d30ead21ea53f309208a4399fdc0961b",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "atomic.B_A_U-238_[MeV].solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-006",
+      "hash": "cfeed626a5701fd1b63d2c33818b062e3dc515489f427b2a058c450e8f68d545",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "B/A U-238 [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "7.611 vs 7.57 (\u0394=0.54%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "87f57a34d8e1f382c942c45caf1e797849e3381d14562c81b4134b49205fe513",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "atomic.B_A_O-16_[MeV].solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-007",
+      "hash": "5810a9a51ea91e9b83e7509e21d885cb1aca348f0de61bbe3d40fbe4d885d992",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "B/A O-16 [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "7.937 vs 7.976 (\u0394=0.49%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "cfeed626a5701fd1b63d2c33818b062e3dc515489f427b2a058c450e8f68d545",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "atomic.Peak_B_A_at_A\u224856.solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-008",
+      "hash": "48402001d735253009f804f8450bc748598fd0eb75d0d511a71781e1ccc8e0c3",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Peak B/A at A\u224856",
+        "STATUS": "PASS",
+        "DETAIL": "58 vs 56 (\u0394=3.57%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "5810a9a51ea91e9b83e7509e21d885cb1aca348f0de61bbe3d40fbe4d885d992",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "atomic.Z=120_below_stability.solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-009",
+      "hash": "99db1634cb0f6ccc07ae0aca43f471b2152b1a924a791c0d18d73929fa5935c1",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Z=120 below stability",
+        "STATUS": "PASS",
+        "DETAIL": "1 vs 1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "48402001d735253009f804f8450bc748598fd0eb75d0d511a71781e1ccc8e0c3",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "atomic.IE(He)_IE(H)_ratio.solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-010",
+      "hash": "a24446080951d68d15280ff308fc111fc0248cda140dda1b0a3ecb1e8759f1c0",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "IE(He)/IE(H) ratio",
+        "STATUS": "PASS",
+        "DETAIL": "1.808 vs 1.808 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "99db1634cb0f6ccc07ae0aca43f471b2152b1a924a791c0d18d73929fa5935c1",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "atomic.Noble_gas_IE_maximum.solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-011",
+      "hash": "60cfc33a8d6000512f61b40d3a9b9e7d0a5629f4de7ec56a3d080ac501d27dbb",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Noble gas IE maximum",
+        "STATUS": "PASS",
+        "DETAIL": "2 vs 2 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a24446080951d68d15280ff308fc111fc0248cda140dda1b0a3ecb1e8759f1c0",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "atomic.Alkali_IE_minimum_(Cs<Xe).solace",
+      "chain_id": "ATOMIC-VERIFY-20260309-012",
+      "hash": "007c7f7184c256e90bd59beccd3ab686402520118b29d503f769e80e54dd7062",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Alkali IE minimum (Cs<Xe)",
+        "STATUS": "PASS",
+        "DETAIL": "1 vs 1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "60cfc33a8d6000512f61b40d3a9b9e7d0a5629f4de7ec56a3d080ac501d27dbb",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "ATOMIC-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:56.453153+00:00"
+}

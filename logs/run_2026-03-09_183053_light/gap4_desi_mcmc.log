@@ -1,0 +1,40 @@
+# Script: gap4_desi_mcmc.py
+# Started: 2026-03-09T18:31:01.348804+00:00
+# Elapsed: 1.3s
+# Return code: 0
+# ============================================================
+
+=================================================================
+BRT Constraint Analysis: 30 CC + 7 DESI DR2 BAO = 37 points
+=================================================================
+
+  ΛCDM total χ²:  47.06  (CC: 14.81, DESI: 32.25)
+  BRT  total χ²:  47.46  (CC: 14.82, DESI: 32.64)
+  Δχ² (BRT−ΛCDM): +0.40
+  Threshold (68%): 2.30  |  (95%): 6.18
+  → Fiducial PASSES at 68% CL
+
+  Per-bin DESI χ² (ΛCDM):
+    z=0.295: D_V/r_d pred=8.057 obs=7.932, χ²=1.64
+    z=0.510: D_M/r_d=13.501(13.588) D_H/r_d=22.741(21.863), χ²=4.50
+    z=0.706: D_M/r_d=17.702(17.431) D_H/r_d=20.171(20.050), χ²=4.60
+    z=0.934: D_M/r_d=21.996(21.576) D_H/r_d=17.571(17.641), χ²=8.39
+    z=1.317: D_M/r_d=28.027(27.598) D_H/r_d=14.098(13.719), χ²=11.76
+    z=1.491: D_M/r_d=30.368(29.710) D_H/r_d=12.834(13.040), χ²=1.22
+    z=2.330: D_M/r_d=39.186(38.990) D_H/r_d=8.618(8.632), χ²=0.14
+
+  BRT distance deviations at fiducial (α=0.03, β=0.5):
+       z       ΔS     |δD_M|  DESI σ_DM    ratio
+   0.295  0.00771    0.00013      0.098      0.0×σ
+   0.510  0.01219    0.00035      0.167      0.0×σ
+   0.706  0.01565    0.00076      0.156      0.0×σ
+   0.934  0.01910    0.00141      0.152      0.0×σ
+   1.317  0.02382    0.00281      0.264      0.0×σ
+   1.491  0.02563    0.00352      0.630      0.0×σ
+   2.330  0.03229    0.00724      0.530      0.0×σ
+
+  Key finding: BRT deviations are 0.001-0.01σ at all DESI bins
+  DESI DR2 adds essentially zero discriminating power between BRT and ΛCDM
+  The JWST high-z prior remains the dominant constraint on (α, β)
+
+  Results -> /home/user/BRT/public/results/gap4_desi_bao.json

@@ -18,7 +18,7 @@
 #   bash run_brt.sh --verify     # add verification pass
 #   bash run_brt.sh --all        # heavy + verify (full run)
 #
-# Results go to: results/run_<timestamp>_priority/
+# Run logs go to: logs/run_<timestamp>_priority/
 # JSON exports to: public/results/ + src/data/python-results/
 
 set -euo pipefail
@@ -59,7 +59,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 TIMESTAMP=$(date +"%Y-%m-%d_%H%M%S")
-RUN_DIR="results/run_${TIMESTAMP}_priority"
+RUN_DIR="logs/run_${TIMESTAMP}_priority"
 mkdir -p "$RUN_DIR"
 
 LOG="$RUN_DIR/run_brt.log"

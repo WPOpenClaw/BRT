@@ -289,8 +289,8 @@ else
         if [[ -d "src/data/python-results" ]]; then
           cp -a src/data/python-results "$_backup_dir/python_results" 2>/dev/null
         fi
-        if [[ -d "results" ]]; then
-          cp -a results "$_backup_dir/run_results" 2>/dev/null
+        if [[ -d "logs" ]]; then
+          cp -a logs "$_backup_dir/run_logs" 2>/dev/null
         fi
         git reset --hard HEAD >>"$LOG" 2>&1
         # Clean untracked files in output dirs that block pull (new tracked files upstream)
@@ -305,9 +305,9 @@ else
           cp -a "$_backup_dir/python_results"/. src/data/python-results/ 2>/dev/null
           log "  Restored local pipeline results in src/data/python-results/"
         fi
-        if [[ -d "$_backup_dir/run_results" ]]; then
-          cp -a "$_backup_dir/run_results"/. results/ 2>/dev/null
-          log "  Restored local run logs in results/"
+        if [[ -d "$_backup_dir/run_logs" ]]; then
+          cp -a "$_backup_dir/run_logs"/. logs/ 2>/dev/null
+          log "  Restored local run logs in logs/"
         fi
         rm -rf "$_backup_dir"
       else

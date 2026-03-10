@@ -1,0 +1,218 @@
+{
+  "chain_id": "BHTHERMO-VERIFY-20260309",
+  "chain_prefix": "BHTHERMO-VERIFY",
+  "date": "20260309",
+  "block_count": 11,
+  "blocks": [
+    {
+      "filename": "bh.Schwarzschild_radius_[m].solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-001",
+      "hash": "c96b4c0c01a31089ef1b227454208c3dae35eaec97937c7f7d41d1a3cf87b3f3",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Schwarzschild radius [m]",
+        "STATUS": "PASS",
+        "DETAIL": "2954.01 vs 2953.25 (\u0394=0.03%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "bh.Hawking_temperature_[K].solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-002",
+      "hash": "b2fd910172bfd78df7ed904c0b7aee8295062485244d1aeb9fcbd5fb3d90b95b",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Hawking temperature [K]",
+        "STATUS": "PASS",
+        "DETAIL": "6.16868e-08 vs 6.17e-08 (\u0394=0.02%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c96b4c0c01a31089ef1b227454208c3dae35eaec97937c7f7d41d1a3cf87b3f3",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "bh.Bekenstein_entropy_[k_B].solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-003",
+      "hash": "00c25f2d3f2ccd92ed77b5bb8f12c973d58963d78d7498ff2172d1c0f8e28087",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Bekenstein entropy [k_B]",
+        "STATUS": "PASS",
+        "DETAIL": "1.04943e+77 vs 1.05e+77 (\u0394=0.05%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "b2fd910172bfd78df7ed904c0b7aee8295062485244d1aeb9fcbd5fb3d90b95b",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "bh.T_H_consistency_(\u03ba_route).solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-004",
+      "hash": "c6bf2e07ecc2ddd2ba35b335ed9358f4a17e5ecbf94c0cff05eabef1ee648668",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "T_H consistency (\u03ba route)",
+        "STATUS": "PASS",
+        "DETAIL": "6.16868e-08 vs 6.16868e-08 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "00c25f2d3f2ccd92ed77b5bb8f12c973d58963d78d7498ff2172d1c0f8e28087",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "bh.Hawking_luminosity_[W].solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-005",
+      "hash": "5f9d0175c35c2ed85de38d40b335ca018f54994d4729ebe713fb20f5e0db2303",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Hawking luminosity [W]",
+        "STATUS": "PASS",
+        "DETAIL": "9.00354e-29 vs 9e-29 (\u0394=0.04%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c6bf2e07ecc2ddd2ba35b335ed9358f4a17e5ecbf94c0cff05eabef1ee648668",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "bh.Evaporation_time_[yr].solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-006",
+      "hash": "721dc446c260c2c4e61b1e71a868c6768f528ea4787128e6bb7532fd98a9e65d",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Evaporation time [yr]",
+        "STATUS": "PASS",
+        "DETAIL": "2.09711e+67 vs 2.1e+67 (\u0394=0.14%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "5f9d0175c35c2ed85de38d40b335ca018f54994d4729ebe713fb20f5e0db2303",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "bh.Planck_length_[m].solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-007",
+      "hash": "f5b5c02477975e8b175694e3a11108f35fb408205d6b88d69184389ea398359d",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Planck length [m]",
+        "STATUS": "PASS",
+        "DETAIL": "1.61626e-35 vs 1.61626e-35 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "721dc446c260c2c4e61b1e71a868c6768f528ea4787128e6bb7532fd98a9e65d",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "bh.Planck_mass_[kg].solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-008",
+      "hash": "d1b6f9385351077a324258c9cb6b0938cb076f33ef48dc8209bf4fb17565baed",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Planck mass [kg]",
+        "STATUS": "PASS",
+        "DETAIL": "2.17643e-08 vs 2.17643e-08 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f5b5c02477975e8b175694e3a11108f35fb408205d6b88d69184389ea398359d",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "bh.Entropy_scaling_(S\u221dM\u00b2).solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-009",
+      "hash": "ea03253bc82d8f172859c94b7facb1ab5f589721dcef70c300f030ee9fcd2b5b",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Entropy scaling (S\u221dM\u00b2)",
+        "STATUS": "PASS",
+        "DETAIL": "100 vs 100 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d1b6f9385351077a324258c9cb6b0938cb076f33ef48dc8209bf4fb17565baed",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "bh.Temperature_scaling_(T\u221d1_M).solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-010",
+      "hash": "d2e9525eba12237323aaedac027d12399e54a8a2afd44fde64347746902887d9",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Temperature scaling (T\u221d1/M)",
+        "STATUS": "PASS",
+        "DETAIL": "10 vs 10 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "ea03253bc82d8f172859c94b7facb1ab5f589721dcef70c300f030ee9fcd2b5b",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "bh.First_law_(TdS_dM_=_c\u00b2).solace",
+      "chain_id": "BHTHERMO-VERIFY-20260309-011",
+      "hash": "a11d5b5d109c71da517335e35c803fe84a22d9bf6f0c1c42fe3c5df0c05cf25c",
+      "timestamp": "2026-03-09T18:32:56Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "First law (TdS/dM = c\u00b2)",
+        "STATUS": "PASS",
+        "DETAIL": "8.98755e+16 vs 8.98755e+16 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d2e9525eba12237323aaedac027d12399e54a8a2afd44fde64347746902887d9",
+        "TIMESTAMP": "2026-03-09T18:32:56Z",
+        "CHAIN ID": "BHTHERMO-VERIFY-20260309-011"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:56.567996+00:00"
+}

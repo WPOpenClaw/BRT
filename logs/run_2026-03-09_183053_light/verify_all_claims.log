@@ -1,0 +1,52 @@
+# Script: verify_all_claims.py
+# Started: 2026-03-09T18:46:17.704801+00:00
+# Elapsed: 294.2s
+# Return code: 0
+# ============================================================
+
+  Running gap14_eprl_booster.py (this takes ~5-10 minutes)...
+  Computing V(j=1.0) independently (~3-5 minutes)...
+  Running vitest...
+======================================================================
+VERIFICATION REPORT — verify_all_claims.py
+Run: 2026-03-09 18:46:17
+Repo: /home/user/BRT
+======================================================================
+
+TIER 1: ANALYTIC CHECKS
+  [PASS] C1: C_holo = 6.1400 (claimed 6.14, diff 0.0006%)
+  [PASS] C2: C_gamma = 5.9737 (claimed 5.97, diff 0.0627%)
+  [PASS] C3: alpha_k = 0.93408 (claimed 0.9341, diff 0.00002)
+  [INFO] C3b: j_required = 1.896 (claimed ~1.9)
+  [PASS] C12: gap1 line 469: det H = (12pi)^5 (correct)
+
+TIER 2: GAP14 RECOMPUTE
+  [PASS] C4: V(j=0.5) gap14=5.948e-67 vs gap1=5.950e-67 (diff 0.0%)
+  [PASS] C5: V(j=1.0) gap14=2.875e-05 vs gap1=2.870e-05 (diff 0.2%)
+  [PASS] C6: V(j=1.5) gap14=5.141e-06 vs gap1=5.140e-06 (diff 0.0%)
+  [PASS] C7: V(j=2.0) gap14=4.164e-06 vs gap1=4.160e-06 (diff 0.1%)
+  [PASS] C8: Validation: 4/4 passed (precision=PASS, gamma_scan=PASS, parity=PASS, quadrature=PASS)
+
+TIER 3: INDEPENDENT V_j RECOMPUTATION
+  [PASS] C5i: V(j=1.0) independent=2.875e-05 vs claimed=2.870e-05 (diff 0.2%)
+  [INFO] C5i-detail: B4(j=1,i=0)=2.616288e-03, B4(j=1,i=2)=2.093031e-03
+
+TIER 4: VITEST COUNT
+  [WARN] C9: vitest: 153 tests passed (AUDIT.md claims 129)
+
+TIER 5: CONSISTENCY CROSS-CHECKS
+  [PASS] C10: MCMC session file confirms: alpha=0.0569, beta=1.056, Dchi2=0.404
+  [PASS] C13: hypothesis-validation-log.md flags mock results (14.73, 0.9642) as non-canonical in header
+  [PASS] C11: gap14 uses corrected parity rule: (2j-i) odd
+  [WARN] C11b: EPRL-SIMULATION.md has known stale claims: stale (12pi)^3
+
+TIER 6: LITERATURE SPOT-CHECK
+  [PASS] Lit1: Speziale 2017 arXiv:1609.01632 cited consistently
+  [PASS] Lit2: Bianchi-Magliaro-Perini 2009 arXiv:0905.4082 cited
+  [PASS] Lit3: Dona & Frisoni 2022 arXiv:2202.04360 cited
+  [INFO] Lit-note: Cannot verify by code: 'No prior low-spin V_j table' (novelty claim)
+  [INFO] Lit-note2: Cannot verify by code: Barrett et al. 2009 Hessian det = (12pi)^5 (would need to check arXiv:0902.1170 directly)
+
+======================================================================
+SUMMARY: 16 PASS / 2 WARN / 4 INFO
+======================================================================

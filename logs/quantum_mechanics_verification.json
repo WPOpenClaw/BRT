@@ -1,0 +1,237 @@
+{
+  "chain_id": "QM-VERIFY-20260309",
+  "chain_prefix": "QM-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "qm.\u03b1_from_e,\u03b5\u2080,\u0127,c.solace",
+      "chain_id": "QM-VERIFY-20260309-001",
+      "hash": "f3416b9c9401f37617057024cfaa94c6dfbb9d4825abfebf892486cad7f4f24f",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "\u03b1 from e,\u03b5\u2080,\u0127,c",
+        "STATUS": "PASS",
+        "DETAIL": "0.00729735 vs 0.00729735 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "qm.Bohr_radius_a\u2080_[m].solace",
+      "chain_id": "QM-VERIFY-20260309-002",
+      "hash": "abfd2a2994dcf87bc9eb7b863e23ec9f1ab3ce40e753cb83848a11178506ee26",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Bohr radius a\u2080 [m]",
+        "STATUS": "PASS",
+        "DETAIL": "5.29177e-11 vs 5.29177e-11 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f3416b9c9401f37617057024cfaa94c6dfbb9d4825abfebf892486cad7f4f24f",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "qm.Rydberg_energy_[eV].solace",
+      "chain_id": "QM-VERIFY-20260309-003",
+      "hash": "6603c59e8ac2ab2ff8b812f49dec3a01af53e7f132c481cdf3e11ddace7be40a",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Rydberg energy [eV]",
+        "STATUS": "PASS",
+        "DETAIL": "13.6057 vs 13.6057 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "abfd2a2994dcf87bc9eb7b863e23ec9f1ab3ce40e753cb83848a11178506ee26",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "qm.Lyman-\u03b1_wavelength_[nm].solace",
+      "chain_id": "QM-VERIFY-20260309-004",
+      "hash": "f59314657acd90a0a331ed00e25a3d592c1aefb6288301d3c18dddac779de66c",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Lyman-\u03b1 wavelength [nm]",
+        "STATUS": "PASS",
+        "DETAIL": "121.568 vs 121.567 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "6603c59e8ac2ab2ff8b812f49dec3a01af53e7f132c481cdf3e11ddace7be40a",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "qm.Balmer-\u03b1_(H\u03b1)_[nm].solace",
+      "chain_id": "QM-VERIFY-20260309-005",
+      "hash": "3b6e45c579715149bed9502bbedd9dd1a1b20e1ecfa1466598d45890dddf7f30",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Balmer-\u03b1 (H\u03b1) [nm]",
+        "STATUS": "PASS",
+        "DETAIL": "656.47 vs 656.461 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f59314657acd90a0a331ed00e25a3d592c1aefb6288301d3c18dddac779de66c",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "qm.Balmer-\u03b2_(H\u03b2)_[nm].solace",
+      "chain_id": "QM-VERIFY-20260309-006",
+      "hash": "925194b6cbc04454bcae9b4aec80f27ba4c828904cb8dc0bfd90e02add52b8c2",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Balmer-\u03b2 (H\u03b2) [nm]",
+        "STATUS": "PASS",
+        "DETAIL": "486.274 vs 486.274 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "3b6e45c579715149bed9502bbedd9dd1a1b20e1ecfa1466598d45890dddf7f30",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "qm.Compton_wavelength_[m].solace",
+      "chain_id": "QM-VERIFY-20260309-007",
+      "hash": "33dbc4b99d9254502ac2a12b14f82e3885495e5a0180e9cfd47bf6018cc69d41",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Compton wavelength [m]",
+        "STATUS": "PASS",
+        "DETAIL": "2.42631e-12 vs 2.42631e-12 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "925194b6cbc04454bcae9b4aec80f27ba4c828904cb8dc0bfd90e02add52b8c2",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "qm.de_Broglie_\u03bb_(1_eV_e\u207b)_[nm].solace",
+      "chain_id": "QM-VERIFY-20260309-008",
+      "hash": "fd53681c861a6876feadd388f175bbeae8b2ee19a858611e3ba5244462a863c0",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "de Broglie \u03bb (1 eV e\u207b) [nm]",
+        "STATUS": "PASS",
+        "DETAIL": "1.226 vs 1.226 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "33dbc4b99d9254502ac2a12b14f82e3885495e5a0180e9cfd47bf6018cc69d41",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "qm.Zero-point_energy_[eV].solace",
+      "chain_id": "QM-VERIFY-20260309-009",
+      "hash": "b61bb02fdb0146896c7212111c6f3e0643ce58ed46fa0c9d6887ed37d5dccc3c",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Zero-point energy [eV]",
+        "STATUS": "PASS",
+        "DETAIL": "0.032911 vs 0.032911 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "fd53681c861a6876feadd388f175bbeae8b2ee19a858611e3ba5244462a863c0",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "qm.Tunneling_probability.solace",
+      "chain_id": "QM-VERIFY-20260309-010",
+      "hash": "0691ed05f2781ea533dc59a44219ba2fc72dde810cc4f29a1c04ea7f4349df9d",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Tunneling probability",
+        "STATUS": "PASS",
+        "DETAIL": "0.358928 vs 0.358928 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "b61bb02fdb0146896c7212111c6f3e0643ce58ed46fa0c9d6887ed37d5dccc3c",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "qm.Hartree_energy_[eV].solace",
+      "chain_id": "QM-VERIFY-20260309-011",
+      "hash": "154772423fe6b598f54ca95b6958c776e50d3e492ae398d57ce6f6efe5d1c254",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Hartree energy [eV]",
+        "STATUS": "PASS",
+        "DETAIL": "27.2114 vs 27.2114 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0691ed05f2781ea533dc59a44219ba2fc72dde810cc4f29a1c04ea7f4349df9d",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "qm.Magnetic_flux_quantum_[Wb].solace",
+      "chain_id": "QM-VERIFY-20260309-012",
+      "hash": "f126e41a4233b847e5e77ec8a54ad0a66ac83bfa7ef04259c6584672fe1e1f7e",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Magnetic flux quantum [Wb]",
+        "STATUS": "PASS",
+        "DETAIL": "2.06783e-15 vs 2.06783e-15 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "154772423fe6b598f54ca95b6958c776e50d3e492ae398d57ce6f6efe5d1c254",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "QM-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:58.954879+00:00"
+}

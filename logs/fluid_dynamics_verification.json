@@ -1,0 +1,237 @@
+{
+  "chain_id": "FLUIDS-VERIFY-20260309",
+  "chain_prefix": "FLUIDS-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "fluids.Reynolds_number_(pipe).solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-001",
+      "hash": "36462d7670ae43c86ec917ab7256e9c944ef5e4e60b0dbae7a052168fbbadf6e",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Reynolds number (pipe)",
+        "STATUS": "PASS",
+        "DETAIL": "24905 vs 24905 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "fluids.Speed_of_sound_air_[m_s].solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-002",
+      "hash": "db8b925b29d424d45de52394619748022321f8a8715d554af526085d4bf08ae3",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Speed of sound air [m/s]",
+        "STATUS": "PASS",
+        "DETAIL": "343.2 vs 343.2 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "36462d7670ae43c86ec917ab7256e9c944ef5e4e60b0dbae7a052168fbbadf6e",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "fluids.Bernoulli_\u0394P_[kPa].solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-003",
+      "hash": "02841a2a2a8df51904f55d8bce340d81d1b8b5d095cea1866aa5d57b4aa7eccc",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Bernoulli \u0394P [kPa]",
+        "STATUS": "PASS",
+        "DETAIL": "-29.9 vs -29.9 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "db8b925b29d424d45de52394619748022321f8a8715d554af526085d4bf08ae3",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "fluids.Stokes_drag_[\u03bcN].solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-004",
+      "hash": "30381ecf9cf03b579f11806e02ed4ed1df92d54660c20a840457e9248c41692e",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Stokes drag [\u03bcN]",
+        "STATUS": "PASS",
+        "DETAIL": "0.1889 vs 0.1889 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "02841a2a2a8df51904f55d8bce340d81d1b8b5d095cea1866aa5d57b4aa7eccc",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "fluids.Terminal_velocity_(Stokes)_[m_.solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-005",
+      "hash": "f725ca97bf524f749fa48a516eda3390111dfd2bf6e00858dc1c308f8b8f28bd",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Terminal velocity (Stokes) [m/s]",
+        "STATUS": "PASS",
+        "DETAIL": "29.76 vs 29.76 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "30381ecf9cf03b579f11806e02ed4ed1df92d54660c20a840457e9248c41692e",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "fluids.Capillary_rise_[mm].solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-006",
+      "hash": "086ad062fcb6e49cd6f953a338767a0516491b7f08bb9e08c2491de511b3f0ca",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Capillary rise [mm]",
+        "STATUS": "PASS",
+        "DETAIL": "29.7 vs 29.7 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f725ca97bf524f749fa48a516eda3390111dfd2bf6e00858dc1c308f8b8f28bd",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "fluids.Poiseuille_flow_Q_[L_s].solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-007",
+      "hash": "0fc6b43b765db55a739599669d8c41ccd8914fb9c4cb5fe1eb4bb0f43aedff10",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Poiseuille flow Q [L/s]",
+        "STATUS": "PASS",
+        "DETAIL": "24.82 vs 24.82 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "086ad062fcb6e49cd6f953a338767a0516491b7f08bb9e08c2491de511b3f0ca",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "fluids.Mach_number_(jet).solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-008",
+      "hash": "e8b303bdb7545ee9e18348e996777b74a1e82656bf92301abdbc012a97a1e61d",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Mach number (jet)",
+        "STATUS": "PASS",
+        "DETAIL": "0.728 vs 0.728 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0fc6b43b765db55a739599669d8c41ccd8914fb9c4cb5fe1eb4bb0f43aedff10",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "fluids.Hydrostatic_P_10m_[kPa].solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-009",
+      "hash": "79d17a792cad174e9270cdeaa7a88e55e830d419b3d37de5ab514db706707d62",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Hydrostatic P 10m [kPa]",
+        "STATUS": "PASS",
+        "DETAIL": "199.2 vs 199.2 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e8b303bdb7545ee9e18348e996777b74a1e82656bf92301abdbc012a97a1e61d",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "fluids.Kinematic_viscosity_\u03bd_[m\u00b2_s].solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-010",
+      "hash": "77809e48aa4ef56fbdae412453754506e5909a518d5d319180c09c8a4b7bb4cf",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Kinematic viscosity \u03bd [m\u00b2/s]",
+        "STATUS": "PASS",
+        "DETAIL": "1.00381e-06 vs 1.004e-06 (\u0394=0.02%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "79d17a792cad174e9270cdeaa7a88e55e830d419b3d37de5ab514db706707d62",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "fluids.Weber_number_(jet).solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-011",
+      "hash": "95d501a7347c8d2a03ded201ac2720cdfa19b748f102733de8b95a49eaf19ce1",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Weber number (jet)",
+        "STATUS": "PASS",
+        "DETAIL": "2742 vs 2742 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "77809e48aa4ef56fbdae412453754506e5909a518d5d319180c09c8a4b7bb4cf",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "fluids.Froude_number_(ship).solace",
+      "chain_id": "FLUIDS-VERIFY-20260309-012",
+      "hash": "d17b89dc9a0f85f0d8d0c0ef94ed87f416dcc15ae4b3f1eab6926f1104f5faf1",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Froude number (ship)",
+        "STATUS": "PASS",
+        "DETAIL": "0.319 vs 0.319 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "95d501a7347c8d2a03ded201ac2720cdfa19b748f102733de8b95a49eaf19ce1",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "FLUIDS-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:57.535442+00:00"
+}

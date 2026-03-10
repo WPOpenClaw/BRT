@@ -31,7 +31,7 @@ except ImportError:
     HAS_SOLACE = False
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RESULTS_DIR = os.path.join(REPO_ROOT, "results")
+LOGS_DIR = os.path.join(REPO_ROOT, "logs")
 
 # Scripts that support GPU acceleration via JAX or CUDA
 GPU_CAPABLE_SCRIPTS = {
@@ -382,7 +382,7 @@ def main():
 
     # Create timestamped output directory
     timestamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
-    run_dir = os.path.join(RESULTS_DIR, f"run_{timestamp}_{tier_label}")
+    run_dir = os.path.join(LOGS_DIR, f"run_{timestamp}_{tier_label}")
     os.makedirs(run_dir, exist_ok=True)
 
     total_est = sum(s[2] for s in scripts)

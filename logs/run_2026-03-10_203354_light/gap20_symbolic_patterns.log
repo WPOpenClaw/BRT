@@ -1,0 +1,203 @@
+# Script: gap20_symbolic_patterns.py
+# Started: 2026-03-10T20:34:18.881452+00:00
+# Elapsed: 0.7s
+# Return code: 0
+# ============================================================
+
+======================================================================
+gap20_symbolic_patterns.py
+Cross-Domain Symbolic Pattern Matching
+======================================================================
+
+======================================================================
+PROVENANCE
+======================================================================
+  Script:     gap20_symbolic_patterns.py
+  Domain:     multi-domain
+  Tier:       light
+  Status:     EXPLORATORY
+  FDR:        Benjamini-Hochberg at q=0.01 (strict)
+  Tolerance:  0.2% in log10 space
+
+======================================================================
+[1] CONSTANT LIBRARY CENSUS
+======================================================================
+  Total constants loaded: 639
+  Domains: 31
+  Positive: 603, Negative: 36
+  Curated (from dicts): 83
+  Symbolic targets: 50
+
+    atomic_stability                 49
+    organic_chemistry                34
+    particle_physics                 34
+    geology                          32
+    physical_chemistry               30
+    materials_science                28
+    solid_state                      27
+    fluid_dynamics                   24
+    electrical_engineering           22
+    oceanography                     22
+    ... and 21 more domains
+
+======================================================================
+[2] TIER 1 — PAIRWISE RATIO SCAN
+======================================================================
+  Pairs scanned: 181,503
+  Raw matches (0.2% tolerance): 30,847
+  Time: 0.3s
+
+  FDR survivors (q=0.01): 1989
+  Expected false positives (null): ~90751
+
+  Classification of ALL raw matches:
+    KNOWN          :     1 total,    0 FDR-surviving
+    BRT-LINK       :  1950 total,  233 FDR-surviving
+    CROSS-DOMAIN   : 27626 total, 1621 FDR-surviving
+    TRIVIAL        :  1270 total,  135 FDR-surviving
+
+  TOP FDR-SURVIVING MATCHES (ranked by surprise):
+  Rank   Surp  Class                                 A                          B         Ratio        Target       Err
+  -------------------------------------------------------------------------------------------------------------------
+     1   14.7  CROSS-DOMAIN                      c_m_s                     c_km_s    1.0000e+03            10   0.0000%
+     2   14.7  CROSS-DOMAIN                    hbar_Js          heisenberg_min_Js    2.0000e+00           1/5   0.0000%
+     3   14.7  CROSS-DOMAIN         H0_Planck_km_s_Mpc                h_parameter    1.0000e+02            10   0.0000%
+     4   14.7  CROSS-DOMAIN                 Omega_c_h2             C_D_Stokes_Re1    5.0000e-03           1/2   0.0000%
+     5   14.7  CROSS-DOMAIN                 Omega_c_h2   thermal_stress_steel_MPa    5.0000e-04           1/2   0.0000%
+     6   14.7  TRIVIAL                      Omega_c_h2                 r_BK_upper    3.3333e+00           1/3   0.0000%
+     7   14.7  CROSS-DOMAIN                 Omega_c_h2                 Redfield_N    7.5000e-03           3/4   0.0000%
+     8   14.7  CROSS-DOMAIN                 Omega_c_h2              f_mains_US_Hz    2.0000e-03           1/5   0.0000%
+     9   14.7  CROSS-DOMAIN                 Omega_c_h2              Mohs_feldspar    2.0000e-02           1/5   0.0000%
+    10   14.7  BRT-LINK                     Omega_c_h2                  alpha_fid    4.0000e+00           2/5   0.0000%
+    11   14.7  CROSS-DOMAIN                 Omega_c_h2                  V_f_LED_V    6.0000e-02           3/5   0.0000%
+    12   14.7  CROSS-DOMAIN                 Omega_c_h2                     albedo    4.0000e-01             4   0.0000%
+    13   14.7  CROSS-DOMAIN                 Omega_c_h2                  V_f_LED_V    6.0000e-02             6   0.0000%
+    14   14.7  CROSS-DOMAIN                 Omega_c_h2          SAR_z_continental    8.0000e-01             8   0.0000%
+    15   14.7  CROSS-DOMAIN                 Omega_c_h2       equipartition_3D_kBT    8.0000e-02             8   0.0000%
+    16   14.7  CROSS-DOMAIN                 Omega_c_h2                    a_P_MeV    1.0000e-02            10   0.0000%
+    17   14.7  CROSS-DOMAIN                 Omega_c_h2                a0_MOND_ms2    1.0000e+09            10   0.0000%
+    18   14.7  CROSS-DOMAIN                 Omega_c_h2     NPP_terrestrial_PgC_yr    1.0000e-03            10   0.0000%
+    19   14.7  CROSS-DOMAIN                 Omega_c_h2                     r_0_fm    1.0000e-01            10   0.0000%
+    20   14.7  CROSS-DOMAIN                 eta_baryon         BDE_CCdouble_kJmol    1.0000e-12            10   0.0000%
+    21   14.7  CROSS-DOMAIN           H0_tension_sigma       entropy_10M_1M_ratio    5.0000e-02           1/2   0.0000%
+    22   14.7  CROSS-DOMAIN           H0_tension_sigma                    Omega_k    5.0000e+03           1/2   0.0000%
+    23   14.7  CROSS-DOMAIN           H0_tension_sigma              R_example_ohm    5.0000e-03           1/2   0.0000%
+    24   14.7  CROSS-DOMAIN           H0_tension_sigma                C_example_F    5.0000e+06           1/2   0.0000%
+    25   14.7  CROSS-DOMAIN           H0_tension_sigma                L_example_H    5.0000e+02           1/2   0.0000%
+    26   14.7  CROSS-DOMAIN           H0_tension_sigma               Shannon_B_Hz    5.0000e-06           1/2   0.0000%
+    27   14.7  CROSS-DOMAIN           H0_tension_sigma        catalase_efficiency    5.0000e-08           1/2   0.0000%
+    28   14.7  CROSS-DOMAIN           H0_tension_sigma   chymotrypsin_turnover_us    5.0000e-04           1/2   0.0000%
+    29   14.7  CROSS-DOMAIN           H0_tension_sigma                  Kw_mol2L2    5.0000e+14           1/2   0.0000%
+    30   14.7  CROSS-DOMAIN           H0_tension_sigma           Kleiber_exponent    6.6667e+00           2/3   0.0000%
+    31   14.7  CROSS-DOMAIN           H0_tension_sigma    chymotrypsin_efficiency    7.5000e-05           3/4   0.0000%
+    32   14.7  CROSS-DOMAIN           H0_tension_sigma         alpha_prime_atomic    2.0000e+02           1/5   0.0000%
+    33   14.7  CROSS-DOMAIN           H0_tension_sigma              SAR_z_islands    2.0000e+01           1/5   0.0000%
+    34   14.7  CROSS-DOMAIN           H0_tension_sigma    atlantic_spreading_cmyr    2.0000e+00           1/5   0.0000%
+    35   14.7  CROSS-DOMAIN           H0_tension_sigma       NS_typical_radius_km    5.0000e-01             5   0.0000%
+    36   14.7  CROSS-DOMAIN           H0_tension_sigma                  B_earth_T    1.0000e+05            10   0.0000%
+    37   14.7  BRT-LINK                     A_s_Planck                  alpha_err    7.5000e-08           3/4   0.0000%
+    38   14.7  CROSS-DOMAIN                 A_s_Planck      CO2_preindustrial_ppm    7.5000e-12           3/4   0.0000%
+    39   14.7  CROSS-DOMAIN                 A_s_Planck  acetylcholinesterase_efficiency    7.5000e-18           3/4   0.0000%
+    40   14.7  CROSS-DOMAIN                 A_s_Planck      Bekenstein_S_1Msun_kB    2.0000e-86           1/5   0.0000%
+    41   14.7  CROSS-DOMAIN                 A_s_Planck              bp_per_turn_B    2.0000e-10           1/5   0.0000%
+    42   14.7  CROSS-DOMAIN                 A_s_Planck         evap_time_1Msun_yr    1.0000e-76            10   0.0000%
+    43   14.7  CROSS-DOMAIN                 r_BK_upper  bacterial_generations_24h    5.0000e-04           1/2   0.0000%
+    44   14.7  CROSS-DOMAIN                 r_BK_upper     Coulomb_barrier_pp_MeV    6.0000e-02           3/5   0.0000%
+    45   14.7  CROSS-DOMAIN                 r_BK_upper     Coulomb_barrier_pp_MeV    6.0000e-02             6   0.0000%
+    46   14.7  CROSS-DOMAIN                 r_BK_upper        P700_ground_redox_V    8.0000e-02             8   0.0000%
+    47   14.7  CROSS-DOMAIN                 r_BK_upper  alpha_helix_residues_per_turn    1.0000e-02            10   0.0000%
+    48   14.7  CROSS-DOMAIN                 r_BK_upper               BDE_CO_kJmol    1.0000e-04            10   0.0000%
+    49   14.7  BRT-LINK                     r_BK_upper                  alpha_fid    1.2000e+00            12   0.0000%
+    50   14.7  CROSS-DOMAIN                 r_BK_upper                     albedo    1.2000e-01            12   0.0000%
+
+======================================================================
+[3] TIER 2 — COMPOUND RELATIONS (A ≈ B × C)
+======================================================================
+  Curated pairs checked: 3,081
+  Cross-domain triples found: 63
+  Time: 0.0s
+
+  TOP 20 COMPOUND RELATIONS:
+    #  Expression                                                         Err  Domains
+  --------------------------------------------------------------------------------
+    1  gamma_bridge ≈ H0_tension_sigma × alpha_err                    0.0000%    2
+    2  a_C_MeV ≈ H0_tension_sigma × gamma_bridge                      0.0000%    3
+    3  l_Planck_m ≈ c_m_s × t_Planck_s                                0.0000%    2
+    4  sigma_precision_thresh ≈ Omega_Lambda × ct_HotQCD              0.0075%    3
+    5  a_A_MeV ≈ sigma_precision_thresh × BA_Fe56                     0.0399%    2
+    6  rho_c_planck_units ≈ age_Gyr × alpha_fid                       0.0488%    2
+    7  H0_SH0ES_km_s_Mpc ≈ R_JmolK × BA_Fe56                          0.0638%    3
+    8  r_BK_upper ≈ c_m_s × a0_MOND_ms2                               0.0692%    3
+    9  a_C_MeV ≈ BA_Fe56 × KSS_bound                                  0.0700%    2
+   10  KSS_bound ≈ alpha_fid × sigma_precision_thresh                 0.0974%    2
+   11  Omega_Lambda ≈ alpha_post × a_P_MeV                            0.1022%    3
+   12  gamma_bridge ≈ rho_c_planck_units × dn_HotQCD                  0.1279%    2
+   13  dn_HotQCD ≈ Omega_Lambda × beta_fid                            0.1316%    3
+   14  BA_Fe56 ≈ alpha_post × Tc_param_HotQCD_MeV                     0.1399%    3
+   15  R_JmolK ≈ T_CMB_K × N_eff                                      0.1514%    2
+   16  Ry_eV ≈ Y_p × N_star_pivot                                     0.1521%    3
+   17  Ry_eV ≈ T_CMB_K × H0_tension_sigma                             0.1603%    2
+   18  u_kg ≈ t_Planck_s × pc_m                                       0.1822%    3
+   19  Omega_Lambda ≈ sigma8 × bd_HotQCD                              0.1969%    2
+   20  a_C_MeV ≈ alpha_fid × a_A_MeV                                  0.2071%    2
+
+======================================================================
+[4] BRT-SPECIFIC STRUCTURAL CHECKS
+======================================================================
+  rho_c_planck / gamma_immirzi              = 1.726076  ≈ sqrt3         (err=0.3449%)
+    0.41 / 0.2375 = 1.726076
+  C_coefficient / pi                        = 1.836648  ≈ sqrt(pi)      (err=3.6218%)
+    5.77 / pi = 1.836648
+  C_coefficient / (4*ln2)                   = 2.081088  ≈ 1/5           (err=4.0544%)
+    5.77 / (4*ln2) = 2.081088
+  C_coefficient^2 / (16*pi^2)               = 0.210830  ≈ 1/5           (err=5.4149%)
+    5.77^2 / (16pi^2) = 0.210830
+  alpha_post / gamma_bridge                 = 0.407143  ≈ rho_c/rho_Pl  (err=0.6969%)
+    0.057 / 0.14 = 0.407143
+  Milgrom: a0_MOND / (c*H0/(2pi))           = 1.152097  ≈ pi/e          (err=0.3142%)
+    a0=1.20e-10, cH0/2pi=1.04e-10, ratio=1.1521
+  EPRL V_j_exp / K_j_exp                    = 0.808664  ≈ 8             (err=1.0830%)
+    2.24 / 2.77 = 0.808664
+  EPRL K_j - V_j exponents                  = 0.530000  ≈ alpha/beta_sat  (err=1.8519%)
+    2.77 - 2.24 = 0.5300
+  gamma_immirzi / Dreyer_value              = 1.864700  ≈ sqrt(pi)      (err=5.2044%)
+    gamma=0.2375, ln2/(pi*sqrt3)=0.1274, ratio=1.864700
+
+======================================================================
+[5] STATISTICAL SUMMARY
+======================================================================
+  Constants: 639
+  Pairs: 181,503
+  Targets: 50
+  Tolerance: 0.2% (log10)
+  FDR threshold: q=0.01
+  Null expected matches: ~36,300
+  Observed raw matches: 30,847
+  Excess over null: -5,453
+  FDR discoveries: 1989
+
+======================================================================
+[6] VERIFICATION
+======================================================================
+  [PASS] C_gap20_1: BH-FDR correction applied at q=0.01
+  [PASS] C_gap20_2: Known relations recovered (1 found)
+  [PASS] C_gap20_3: Cross-domain FDR discoveries (1854 found)
+
+======================================================================
+SUMMARY
+======================================================================
+  Overall: PASS
+  Library: 639 constants across 31 domains
+  FDR discoveries: 1989 (at q=0.01)
+    KNOWN:        0
+    BRT-LINK:     233
+    CROSS-DOMAIN: 1621
+    TRIVIAL:      135
+  Triple relations: 63 cross-domain
+  BRT structural checks: 9
+  Total wall clock: 0.4s
+
+  Results saved to gap20_results.json
+  Also saved to /home/user/BRT/public/results/gap20_symbolic_patterns.json
+
+======================================================================
