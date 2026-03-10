@@ -26,7 +26,8 @@ References:
   PG(n, F_q): projective space of dimension n over F_q
 """
 
-from math import comb, sqrt, log, acos
+import json
+from math import acos, comb, factorial, log, sqrt
 
 # ============================================================
 # Test infrastructure
@@ -423,7 +424,6 @@ test("|Borel| = N_gen^(C(d,2)) * 2^(d-1)",
      f"|B| = {borel_size} = 3^6 * 2^3")
 
 # Weyl group |W| = d!
-from math import factorial
 test("Weyl group W = S_d, |W| = d!",
      factorial(D) == 24,
      f"|W| = {D}! = {factorial(D)} = |PGL(2, F_3)|")
@@ -553,7 +553,6 @@ else:
 print("=" * 60)
 
 # JSON export
-import json
 
 results_dict = {
     "script": "gap59_mass_geometry_explore.py",
