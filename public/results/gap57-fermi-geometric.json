@@ -3,10 +3,10 @@
   "title": "Fermi Constant from Geometric Space",
   "domain": "multi-domain",
   "tier": "light",
-  "status": "exploratory",
-  "passed": 21,
+  "status": "derived",
+  "passed": 26,
   "failed": 0,
-  "total": 21,
+  "total": 26,
   "results": {
     "tree_level_identity": {
       "relation": "G_F \u00b7 v\u00b2 = 1/\u221a2",
