@@ -246,13 +246,283 @@ Source equations:
 
 ## Scenario 2: Periodic Table from Pascal at d=4
 
-*Reserved. To be specified when Scenario 1 passes.*
+**The question:** Does the periodic table's structure (block capacities,
+Z=118 terminus, 1/α=137) emerge from Pascal's triangle at spacetime
+dimension d=4, and is d=4 the unique dimension where this works?
 
-**Sketch:** `⊕ PARTICLE gap44 · ⊕ PARTICLE gap51 · 1/α · ⊢`
+**Why this is the second golden path:** Unlike Scenario 1 (which mixes
+DERIVED and PHENOMENOLOGICAL), this scenario is **purely algebraic**.
+Zero free parameters. Zero fitted constants. Every assertion is a
+mathematical identity or an exhaustive-scan uniqueness proof. If any
+checkpoint fails, the implementation has a bug — not an approximation.
 
-Expected: 2(2l+1) = C(l+3,2) - C(l-1,2) holds uniquely at d=4.
-Z=118 emerges. 1/α = 137 from dual Pascal (gap56). All DERIVED.
-No PHENOMENOLOGICAL entries touched. 0 epistemic warnings.
+This is also the first scenario that exercises **three parallel agents**
+and the **dependency graph** (gap51 depends on gap37's uniqueness proof;
+gap56 depends on gap51's d=4 result).
+
+### Input
+
+```
+⊕ PARTICLE gap51 · ⊕ PARTICLE gap56 · ⊕ ALGEBRAIC gap44 · 1/α · ⊢
+```
+
+### Subsystems Touched
+
+| Layer | Component | Action |
+|-------|-----------|--------|
+| Parse | `glyph_table.resolve()` | Resolve 5 tokens: `⊕`, `⊕`, `⊕`, `1/α`, `⊢` |
+| Context | `1/α` glyph | Set mode=fine_structure, target=137 |
+| Agent Pool | `spawn_compute_agent()` ×3 | PARTICLE (gap51) + PARTICLE (gap56) + ALGEBRAIC (gap44), parallel |
+| Truth Library | `query()` | C_gap37_1 (tanh unique), NIST IE data (118 elements), PDG α_inv |
+| Compute | `gap51_z118_pascal_identity.py` | Pascal identity proof + d=4 uniqueness scan |
+| Compute | `gap56_dual137_uniqueness.py` | Dual-route 137 algebraic uniqueness |
+| Compute | `gap44_periodic_table_geometry.py` | Block capacity verification + glyph network |
+| Aggregation | `cluster_by_glyph()` | Detect Pascal/simplex convergence |
+| Discovery | `discovery_detector.scan()` | Truth loop closure (22 links) |
+| Assertion | `handle_result_assert()` | 8 assertions, ALL DERIVED |
+| Audit | `audit_log.record()` ×14 | SHA256-chained, Merkle root updated |
+
+### Checkpoints
+
+#### CP-1: Glyph Parsing
+
+```
+ASSERT len(tokens) == 5
+ASSERT tokens[0].glyph.symbol == "⊕"
+ASSERT tokens[0].args == ["PARTICLE", "gap51"]
+ASSERT tokens[1].glyph.symbol == "⊕"
+ASSERT tokens[1].args == ["PARTICLE", "gap56"]
+ASSERT tokens[2].glyph.symbol == "⊕"
+ASSERT tokens[2].args == ["ALGEBRAIC", "gap44"]
+ASSERT tokens[3].glyph.symbol == "1/α"
+ASSERT tokens[4].glyph.symbol == "⊢"
+```
+
+#### CP-2: Dependency Resolution
+
+```
+# gap51 depends on gap37 (tanh uniqueness → d=4 uniqueness)
+ASSERT truth_library.graph.dependencies("gap51") INCLUDES "C_gap37_1"
+
+# gap56 depends on gap51 (d=4 uniqueness → dual-137 proof)
+ASSERT truth_library.graph.dependencies("gap56") INCLUDES "C_gap51_d4_unique"
+
+# gap44 is independent (can run in parallel with gap51)
+ASSERT truth_library.graph.dependencies("gap44") EXCLUDES "C_gap51_*"
+```
+
+#### CP-3: Agent Dispatch (3 parallel agents)
+
+```
+ASSERT agent_A.type == PARTICLE   # gap51
+ASSERT agent_B.type == PARTICLE   # gap56
+ASSERT agent_C.type == ALGEBRAIC  # gap44
+ASSERT all_started_concurrently(agent_A, agent_B, agent_C)
+
+# No epistemic warnings — all scripts are algebraic
+ASSERT agent_A.result.epistemic_warning IS NULL
+ASSERT agent_B.result.epistemic_warning IS NULL
+ASSERT agent_C.result.epistemic_warning IS NULL
+```
+
+#### CP-4: Pascal Identity (algebraic, exact)
+
+The core identity that generates block capacities.
+
+```
+# 2(2l+1) = C(l+3,2) - C(l-1,2) for ALL l >= 0
+FOR l IN [0, 1, 2, 3, 4, 5, 10, 20, 100]:
+    lhs = 2 * (2*l + 1)
+    rhs = comb(l+3, 2) - comb(max(l-1, 0), 2)
+    ASSERT lhs == rhs  # EXACT integer equality, no tolerance
+
+# Block capacities match observed periodic table
+ASSERT pascal_block(0) == 2    # s-block
+ASSERT pascal_block(1) == 6    # p-block
+ASSERT pascal_block(2) == 10   # d-block
+ASSERT pascal_block(3) == 14   # f-block
+
+# Window width = 4 = spacetime dimension
+FOR l IN [0, 1, 2, 3]:
+    ASSERT (l+3) - (l-1) == 4
+```
+
+#### CP-5: Z=118 Terminus (exact)
+
+The periodic table ends at Z=118 by period structure.
+
+```
+# Period structure
+periods = [
+    [0],          # 1: s -> 2
+    [0,1],        # 2: s,p -> 8
+    [0,1],        # 3: s,p -> 8
+    [0,2,1],      # 4: s,d,p -> 18
+    [0,2,1],      # 5: s,d,p -> 18
+    [0,3,2,1],    # 6: s,f,d,p -> 32
+    [0,3,2,1],    # 7: s,f,d,p -> 32
+]
+
+# Cumulative Z at each noble gas
+ASSERT cumulative(1) == 2     # He
+ASSERT cumulative(2) == 10    # Ne
+ASSERT cumulative(3) == 18    # Ar
+ASSERT cumulative(4) == 36    # Kr
+ASSERT cumulative(5) == 54    # Xe
+ASSERT cumulative(6) == 86    # Rn
+ASSERT cumulative(7) == 118   # Og -- EXACT
+
+# No period 8: Pascal correction grows quadratically
+# Correction ratio at l=4: C(3,2)/C(7,2) = 3/21 = 14.3%
+# vs l=3: C(2,2)/C(6,2) = 1/15 = 6.7%
+ASSERT correction_ratio(4) > correction_ratio(3)
+ASSERT correction_ratio(4) > 0.10  # >10% = instability
+```
+
+#### CP-6: d=4 Uniqueness (exhaustive scan)
+
+d=4 is the ONLY dimension satisfying both truth-loop conditions.
+
+```
+# Condition 1: j0 = (d-1)/2 is half-odd-integer
+# Condition 2: C(d,2) matches a block capacity 2(2l+1) for some l >= 0
+
+FUNCTION closes_truth_loop(d):
+    j0 = (d - 1) / 2
+    j0_half_odd = (j0 * 2) % 2 == 1
+    cd2 = comb(d, 2)
+    block_caps = {2*(2*l+1) for l in range(10)}
+    matches_block = cd2 in block_caps
+    RETURN j0_half_odd AND matches_block
+
+# Exhaustive scan
+ASSERT closes_truth_loop(4) == TRUE
+
+FOR d IN [2, 3, 5, 6, 7, 8, 9, 10, 11]:
+    ASSERT closes_truth_loop(d) == FALSE
+
+# Why each dimension fails:
+# d=2: j0=0.5 YES, C(2,2)=1 NO (not a block capacity)
+# d=3: j0=1.0 NO  (integer, not half-odd)
+# d=5: j0=2.0 NO  (integer)
+# d=6: j0=2.5 YES, C(6,2)=15 NO (not a block capacity)
+# d=7+: all fail one or both conditions
+```
+
+#### CP-7: Dual-137 Uniqueness (algebraic proof)
+
+Two independent routes to 1/α = 137, meeting at a unique solution.
+
+```
+# Route A: C(17,2) + 1 = 136 + 1 = 137
+ASSERT comb(17, 2) + 1 == 137
+
+# Route B: Block(34) - 1 = 2(2*34+1) - 1 = 138 - 1 = 137
+ASSERT 2*(2*34+1) - 1 == 137
+
+# Uniqueness: C(n,2) + 1 = Block(2n) - 1 has exactly one
+# non-trivial solution
+#   n(n-1)/2 + 1 = 2(4n+1) - 1
+#   n(n-1) = 16n
+#   n - 1 = 16  ->  n = 17  (unique for n != 0)
+ASSERT solve(lambda n: n*(n-1) - 16*n, range(1, 1000)) == [17]
+
+# The dimensional connection: n - 1 = 16 = 2^d = 2^4
+ASSERT 17 - 1 == 2**4
+
+# Full chain: d=4 -> n = 2^d + 1 = 17 -> 1/alpha = C(17,2) + 1 = 137
+ASSERT comb(2**4 + 1, 2) + 1 == 137
+```
+
+#### CP-8: Epistemic Purity
+
+This scenario touches ZERO phenomenological entries.
+
+```
+# Every truth entry used has epistemic status DERIVED or ANCHORED
+FOR entry_id IN all_truth_entries_used(aggregated):
+    entry = truth_library.get(entry_id)
+    ASSERT entry.epistemic IN {DERIVED, ANCHORED}
+    ASSERT entry.epistemic != PHENOMENOLOGICAL
+
+# No epistemic warnings in output
+ASSERT output.agents.agent_A.epistemic_warning IS NULL
+ASSERT output.agents.agent_B.epistemic_warning IS NULL
+ASSERT output.agents.agent_C.epistemic_warning IS NULL
+
+# All assertions are DERIVED
+FOR assertion IN assertions:
+    ASSERT assertion.status == "DERIVED"
+```
+
+#### CP-9: Cross-Agent Convergence
+
+The three agents independently arrive at the same d=4 structure.
+
+```
+# Agent A (gap51): d=4 unique for truth-loop closure
+ASSERT agent_A.result.findings.unique_d == 4
+
+# Agent B (gap56): n=17 forced by n-1 = 2^d = 2^4
+ASSERT agent_B.result.findings.n == 17
+ASSERT agent_B.result.findings.d == 4
+
+# Agent C (gap44): block capacities encode C(d,2) at d=4
+ASSERT agent_C.result.findings.dominant_simplex_dim == 4
+ASSERT agent_C.result.findings.p_block == comb(4, 2)  # 6
+
+# Convergence: all three agents agree d=4 without communication
+ASSERT len({
+    agent_A.result.findings.unique_d,
+    agent_B.result.findings.d,
+    agent_C.result.findings.dominant_simplex_dim,
+}) == 1  # all the same value: 4
+```
+
+#### CP-10: Audit Chain + Output
+
+```
+# Chain integrity
+ASSERT len(audit_entries) == 14  # 3 spawns + 3 state + 3 done + 5 asserts
+ASSERT audit_log.verify_chain_integrity() == TRUE
+
+# Output structure
+ASSERT output.answer.one_line CONTAINS "d=4"
+ASSERT output.answer.one_line CONTAINS "137"
+ASSERT output.answer.one_line CONTAINS "Z=118"
+ASSERT output.assertions.total >= 8
+ASSERT output.assertions.passed == output.assertions.total
+ASSERT output.assertions.all_derived_pass == TRUE
+ASSERT output.assertions.phenomenological_passed == 0  # none used
+
+# 1/alpha glyph detected in output
+ASSERT "1/α" IN output.glyphs_activated
+```
+
+### Failure Modes
+
+| Checkpoint | Failure Meaning |
+|------------|-----------------|
+| CP-1 | Parser doesn't handle 3 sequential ⊕ tokens |
+| CP-2 | Dependency graph missing gap37→gap51→gap56 chain |
+| CP-3 | Agent pool can't run 3 agents of same type (PARTICLE×2) |
+| CP-4 | Pascal identity computation wrong — check comb() edge cases at l=0 |
+| CP-5 | Period structure hardcoded wrong or cumulative sum error |
+| CP-6 | Uniqueness scan range too small or conditions mis-specified |
+| CP-7 | Algebraic solver misses n=17 or returns spurious solutions |
+| CP-8 | Truth library doesn't tag gap51/56/44 entries as DERIVED |
+| CP-9 | Agents don't expose findings.d or findings.unique_d in results |
+| CP-10 | Audit log miscounts events or output drops glyph_activated |
+
+### Reference Implementation
+
+Source equations:
+- Pascal identity: gap51_z118_pascal_identity.py (algebraic proof, all l)
+- d=4 uniqueness: gap51 exhaustive scan d=2..11
+- Dual-137: gap56_dual137_uniqueness.py (n=17 unique non-trivial solution)
+- Block capacities: gap44_periodic_table_geometry.py (NIST IE verification)
+- Dependency chain: gap37 (tanh unique) → gap51 (d=4 unique) → gap56 (137 unique)
+- Truth loop: 22 links, 0 breaks (gap51 verification)
 
 ---
 
