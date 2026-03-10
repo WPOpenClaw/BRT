@@ -609,10 +609,6 @@ def dispatch(glyph_sequence: str) -> dict[str, Any]:
             # Assert: tanh identity holds (if tanh context)
             if context.get("mode") == "bounded_response":
                 n_total += 1
-                identity_ok = all(
-                    abs(tanh(s)**2 + (1/((e_s := pow(2.718281828, s)) + pow(2.718281828, -s)) * 2)**2 - 1) < 1e-12
-                    for s in [0, 0.5, 1, 2, 5, 10]
-                )
                 # Use proper sech²
                 identity_ok = all(
                     abs(tanh(s)**2 + 1/(pow(2.718281828, 2*s) + 2 + pow(2.718281828, -2*s)) * 4 - 1) < 1e-10
