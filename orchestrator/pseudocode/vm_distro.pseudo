@@ -1,0 +1,370 @@
+# ============================================================
+# VM / UBUNTU REMIX — Reproducible BRT-OS Distribution
+# ============================================================
+# Packages the entire BRT ecosystem into a deterministic,
+# install-and-go environment. Two tiers:
+#   1. VM image (Packer + Vagrant) — fastest first step
+#   2. Ubuntu Remix ISO — polished long-term distribution
+# ============================================================
+
+# ---- Directory Layout ----
+
+"""
+brt-distro/
+├── iso/                        # Ubuntu remix configs
+│   ├── preseed.cfg             # Automated install answers
+│   ├── casper/                 # Live CD customization
+│   │   ├── filesystem.manifest
+│   │   └── filesystem.squashfs
+│   ├── grub/
+│   │   └── grub.cfg            # Boot menu with BRT branding
+│   └── build-iso.sh            # Cubic/LiveCD workflow
+│
+├── vm/                         # VM build configs
+│   ├── Vagrantfile             # Dev/test VM
+│   ├── packer/
+│   │   ├── brt-os.pkr.hcl     # Packer template (HCL2)
+│   │   ├── http/
+│   │   │   └── preseed.cfg    # Unattended install
+│   │   └── scripts/
+│   │       ├── base.sh         # OS setup
+│   │       ├── python.sh       # Python env
+│   │       ├── node.sh         # Node.js env
+│   │       ├── brt.sh          # BRT install
+│   │       ├── chromium.sh     # Chromium profile
+│   │       └── cleanup.sh      # Shrink image
+│   └── ova-export.sh           # Export to OVA for distribution
+│
+├── chromium-profile/           # Agent-safe browser policies
+│   ├── policies/
+│   │   └── managed/
+│   │       └── brt-agent.json  # Chrome enterprise policy
+│   ├── Default/
+│   │   └── Preferences         # Locked-down defaults
+│   └── extensions/
+│       └── glyph-orchestrator/ # Pre-installed extension
+│
+├── systemd/                    # Auto-start services
+│   ├── brt-api.service         # Express API (:3001)
+│   ├── brt-orchestrator.service # Glyph orchestrator (:9876)
+│   ├── brt-frontend.service    # React dev server / nginx
+│   └── brt-ollama.service      # Ollama bridge (optional)
+│
+├── truth-library/              # Read-only mounted
+│   ├── SOURCE_OF_TRUTH.md      # Canonical reference
+│   ├── constants/              # Anchored constants JSON
+│   ├── solace-chains/          # SHA256 verification chains
+│   └── merkle-root.json        # Root-of-roots hash
+│
+└── scripts/
+    ├── build-image.sh          # One-command VM build
+    ├── build-iso.sh            # One-command ISO build
+    ├── verify-image.sh         # Post-build verification
+    └── update-truth.sh         # Controlled truth library update
+"""
+
+# ============================================================
+# 1. PACKER TEMPLATE — VM Build
+# ============================================================
+
+PACKER_TEMPLATE = """
+# brt-os.pkr.hcl — Packer HCL2 template
+
+VARIABLE "ubuntu_version" {
+    default = "24.04"
+}
+
+VARIABLE "brt_version" {
+    default = "1.0.0"
+}
+
+SOURCE "virtualbox-iso" "brt-os" {
+    iso_url          = "https://releases.ubuntu.com/{ubuntu_version}/ubuntu-server.iso"
+    iso_checksum     = "sha256:..."
+    vm_name          = "brt-os-{brt_version}"
+    cpus             = 4
+    memory           = 8192
+    disk_size        = 40000  # 40 GB
+    guest_os_type    = "Ubuntu_64"
+    http_directory   = "http"
+    boot_command     = [
+        "<esc><wait>",
+        "autoinstall ds=nocloud-net;s=http://{{.HTTPIP}}:{{.HTTPPort}}/",
+        "<enter>"
+    ]
+    ssh_username     = "brt"
+    ssh_password     = "brt-verify"
+    ssh_timeout      = "30m"
+    shutdown_command  = "sudo shutdown -P now"
+}
+
+BUILD {
+    sources = ["source.virtualbox-iso.brt-os"]
+
+    # Base OS setup
+    PROVISIONER "shell" {
+        script = "scripts/base.sh"
+    }
+
+    # Python environment
+    PROVISIONER "shell" {
+        script = "scripts/python.sh"
+        # Python 3.12+, pip, venv
+        # numpy, scipy, sympy, matplotlib, astropy
+        # ruff (linter)
+    }
+
+    # Node.js environment
+    PROVISIONER "shell" {
+        script = "scripts/node.sh"
+        # Node 20 LTS, npm
+        # React 19 deps
+    }
+
+    # BRT codebase
+    PROVISIONER "shell" {
+        script = "scripts/brt.sh"
+        # Clone repo, install deps
+        # Run verify_symbolic_integrity.py
+        # Build React frontend
+        # Mount truth-library read-only
+    }
+
+    # Chromium agent profile
+    PROVISIONER "shell" {
+        script = "scripts/chromium.sh"
+        # Install Chromium
+        # Copy managed policies
+        # Install glyph-orchestrator extension
+        # Set localhost-only profile
+    }
+
+    # Systemd services
+    PROVISIONER "file" {
+        source      = "../systemd/"
+        destination = "/etc/systemd/system/"
+    }
+    PROVISIONER "shell" {
+        inline = [
+            "sudo systemctl enable brt-api",
+            "sudo systemctl enable brt-orchestrator",
+            "sudo systemctl enable brt-frontend",
+        ]
+    }
+
+    # Cleanup
+    PROVISIONER "shell" {
+        script = "scripts/cleanup.sh"
+        # apt clean, zero free space, compact disk
+    }
+
+    # Export
+    POST-PROCESSOR "vagrant" {
+        output = "brt-os-{brt_version}.box"
+    }
+}
+"""
+
+# ============================================================
+# 2. CHROMIUM ENTERPRISE POLICY — Agent Sandbox
+# ============================================================
+
+CHROMIUM_POLICY = """
+# brt-agent.json — Chrome managed policy
+# Enforces: localhost-only browsing, no extensions (except ours),
+# no incognito, no devtools for agents
+
+{
+    # URL Whitelist (block everything else)
+    "URLAllowlist": [
+        "http://localhost:*",
+        "https://arxiv.org/*",
+        "https://github.com/WPOpenClaw/*",
+        "https://physics.nist.gov/*",
+        "https://inspirehep.net/*"
+    ],
+    "URLBlocklist": ["*"],  # block all by default
+
+    # Extension whitelist (only glyph orchestrator)
+    "ExtensionInstallForcelist": [
+        "GLYPH_ORCHESTRATOR_EXTENSION_ID"
+    ],
+    "ExtensionInstallBlocklist": ["*"],
+
+    # Security lockdown
+    "IncognitoModeAvailability": 1,     # disabled
+    "DeveloperToolsAvailability": 2,    # disabled for agents
+    "BrowserSignin": 0,                 # no Google signin
+    "PasswordManagerEnabled": false,
+    "AutofillAddressEnabled": false,
+    "AutofillCreditCardEnabled": false,
+
+    # Performance
+    "DefaultNotificationsSetting": 2,   # block notifications
+    "DefaultPopupsSetting": 2,          # block popups
+    "DefaultGeolocationSetting": 2,     # block geolocation
+
+    # Kiosk-like behavior for agent tabs
+    "FullscreenAllowed": false,
+    "BookmarkBarEnabled": false,
+}
+"""
+
+# ============================================================
+# 3. SYSTEMD SERVICE — Orchestrator Auto-Start
+# ============================================================
+
+SYSTEMD_ORCHESTRATOR = """
+# brt-orchestrator.service
+
+[Unit]
+Description=BRT Glyph Orchestrator
+After=network.target brt-api.service
+Requires=brt-api.service
+
+[Service]
+Type=simple
+User=brt
+WorkingDirectory=/home/brt/BRT
+ExecStart=/usr/bin/node orchestrator/index.js
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=ORCHESTRATOR_PORT=9876
+Environment=BRT_API_URL=http://localhost:3001
+Environment=TRUTH_LIBRARY=/home/brt/BRT/truth-library
+Environment=WHITELIST_CONFIG=/home/brt/BRT/orchestrator/config/whitelist.yaml
+StandardOutput=journal
+StandardError=journal
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/brt/BRT/logs /home/brt/BRT/public/results
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+"""
+
+# ============================================================
+# 4. BUILD SCRIPTS — One-Command Workflows
+# ============================================================
+
+BUILD_VM_SCRIPT = """
+#!/bin/bash
+# build-image.sh — Build BRT-OS VM image
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+DIST_DIR="$SCRIPT_DIR/.."
+VERSION="${1:-1.0.0}"
+
+echo "=== Building BRT-OS VM v$VERSION ==="
+
+# 1. Validate truth library integrity
+echo "[1/5] Verifying truth library..."
+python3 "$DIST_DIR/../scripts/verify_symbolic_integrity.py"
+python3 "$DIST_DIR/../scripts/solace.py" verify docs/SOURCE_OF_TRUTH.md
+
+# 2. Compute Merkle root
+echo "[2/5] Computing Merkle root..."
+python3 -c "
+import hashlib, json, glob, os
+hashes = []
+for f in sorted(glob.glob('$DIST_DIR/truth-library/**/*', recursive=True)):
+    if os.path.isfile(f):
+        h = hashlib.sha256(open(f,'rb').read()).hexdigest()
+        hashes.append({'file': f, 'hash': h})
+# Merkle tree
+leaves = [h['hash'] for h in hashes]
+while len(leaves) > 1:
+    next_level = []
+    for i in range(0, len(leaves), 2):
+        l = leaves[i]
+        r = leaves[i+1] if i+1 < len(leaves) else l
+        next_level.append(hashlib.sha256((l+r).encode()).hexdigest())
+    leaves = next_level
+root = leaves[0]
+json.dump({'version': '$VERSION', 'root': root, 'files': hashes},
+          open('$DIST_DIR/truth-library/merkle-root.json','w'), indent=2)
+print(f'Merkle root: {root}')
+"
+
+# 3. Build VM with Packer
+echo "[3/5] Building VM image..."
+cd "$DIST_DIR/vm/packer"
+packer init .
+packer build -var "brt_version=$VERSION" brt-os.pkr.hcl
+
+# 4. Post-build verification
+echo "[4/5] Verifying VM image..."
+vagrant up --provider virtualbox
+vagrant ssh -c "cd /home/brt/BRT && python3 scripts/verify_symbolic_integrity.py"
+vagrant ssh -c "cd /home/brt/BRT && python3 scripts/run_pipeline.py --tier light"
+RESULT=$?
+vagrant halt
+
+# 5. Export
+echo "[5/5] Exporting..."
+if [ $RESULT -eq 0 ]; then
+    echo "✓ All verification passed. VM ready: brt-os-$VERSION.box"
+else
+    echo "✗ Verification failed. Image NOT released."
+    exit 1
+fi
+"""
+
+# ============================================================
+# 5. VERIFY IMAGE — Post-Build Integrity Check
+# ============================================================
+
+VERIFY_IMAGE = """
+FUNCTION verify_image(vm_or_iso_path):
+    '''
+    Run after building VM/ISO to ensure:
+    1. All 88 gap scripts are present
+    2. Truth library is intact (Merkle root matches)
+    3. Symbolic integrity passes
+    4. Services start correctly
+    5. Chromium policy is enforced
+    6. Whitelist blocks non-approved domains
+    '''
+
+    boot_vm(vm_or_iso_path)
+
+    # 1. Script census
+    scripts = ssh_exec("ls /home/brt/BRT/gap*.py | wc -l")
+    ASSERT scripts >= 88, f"Expected 88+ scripts, found {scripts}"
+
+    # 2. Merkle root
+    local_root  = read_json("truth-library/merkle-root.json")["root"]
+    vm_root     = ssh_exec("python3 -c 'import json; print(json.load(open(\"truth-library/merkle-root.json\"))[\"root\"])'")
+    ASSERT local_root == vm_root, "Merkle root mismatch"
+
+    # 3. Symbolic integrity
+    result = ssh_exec("python3 scripts/verify_symbolic_integrity.py")
+    ASSERT "PASS" IN result
+
+    # 4. Services
+    FOR service IN ["brt-api", "brt-orchestrator", "brt-frontend"]:
+        status = ssh_exec(f"systemctl is-active {service}")
+        ASSERT status.strip() == "active", f"{service} not running"
+
+    # 5. Chromium policy
+    policy = ssh_exec("chromium --dump-dom chrome://policy")
+    ASSERT "URLBlocklist" IN policy
+    ASSERT "URLAllowlist" IN policy
+
+    # 6. Whitelist enforcement
+    blocked = ssh_exec("curl -s -o /dev/null -w '%{http_code}' https://example.com")
+    ASSERT blocked != "200", "Non-whitelisted domain should be blocked"
+
+    allowed = ssh_exec("curl -s -o /dev/null -w '%{http_code}' http://localhost:3001/api/health")
+    ASSERT allowed == "200", "Localhost should be allowed"
+
+    PRINT("✓ All verification passed")
+    shutdown_vm()
+"""

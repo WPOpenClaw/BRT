@@ -1,0 +1,205 @@
+# ============================================================
+# WHITELIST MANAGER — Application/Domain Access Control
+# ============================================================
+# Agents can only interact with whitelisted applications.
+# Uses Chromium's DeclarativeNetRequest for network-level
+# enforcement + application-level checks in the orchestrator.
+# ============================================================
+
+# ---- Whitelist Schema ----
+
+STRUCT WhitelistEntry:
+    domain:       STRING         # "arxiv.org", "github.com", etc.
+    path_pattern: STRING         # "/abs/*", "/api/v3/*"
+    permissions:  SET<Permission>
+    max_agents:   INT            # concurrent agent limit per domain
+    rate_limit:   RateLimit      # requests per interval
+    requires_auth: BOOL
+    auth_method:  STRING | NULL  # "oauth", "api_key", "cookie"
+
+ENUM Permission:
+    READ_DOM,        # read page content
+    CLICK,           # click elements
+    FILL_FORM,       # fill input fields
+    NAVIGATE,        # follow links within domain
+    DOWNLOAD,        # download files
+    SCREENSHOT,      # capture screenshots
+    EXECUTE_JS,      # run JavaScript (DANGEROUS — restricted)
+    API_CALL,        # make API requests
+
+STRUCT RateLimit:
+    max_requests: INT
+    interval_sec: INT
+    burst_allowed: INT
+
+# ---- Default Whitelist ----
+
+DEFAULT_WHITELIST = {
+    # Research
+    "arxiv.org": WhitelistEntry(
+        domain="arxiv.org",
+        path_pattern="/abs/*|/pdf/*|/search/*",
+        permissions={READ_DOM, NAVIGATE, DOWNLOAD},
+        max_agents=2,
+        rate_limit=RateLimit(30, 60, 5),
+    ),
+    "scholar.google.com": WhitelistEntry(
+        domain="scholar.google.com",
+        path_pattern="/scholar*",
+        permissions={READ_DOM, NAVIGATE},
+        max_agents=1,
+        rate_limit=RateLimit(10, 60, 2),
+    ),
+    "inspirehep.net": WhitelistEntry(
+        domain="inspirehep.net",
+        path_pattern="/api/*|/literature/*",
+        permissions={READ_DOM, API_CALL},
+        max_agents=2,
+        rate_limit=RateLimit(60, 60, 10),
+    ),
+
+    # Development
+    "github.com": WhitelistEntry(
+        domain="github.com",
+        path_pattern="/WPOpenClaw/*|/api/v3/*",
+        permissions={READ_DOM, NAVIGATE, API_CALL, CLICK},
+        max_agents=3,
+        rate_limit=RateLimit(60, 60, 15),
+        requires_auth=TRUE,
+        auth_method="oauth",
+    ),
+
+    # Data Sources
+    "physics.nist.gov": WhitelistEntry(
+        domain="physics.nist.gov",
+        path_pattern="/cgi-bin/cuu/*|/cuu/Constants/*",
+        permissions={READ_DOM, NAVIGATE},
+        max_agents=1,
+        rate_limit=RateLimit(20, 60, 3),
+    ),
+
+    # BRT Internal
+    "localhost:3001": WhitelistEntry(
+        domain="localhost:3001",
+        path_pattern="/*",
+        permissions={READ_DOM, API_CALL, NAVIGATE},
+        max_agents=4,
+        rate_limit=RateLimit(300, 60, 50),
+    ),
+}
+
+# ---- Whitelist Manager ----
+
+CLASS WhitelistManager:
+
+    FIELD entries: MAP<STRING, WhitelistEntry>
+    FIELD active_agents: MAP<STRING, INT>  # domain → current agent count
+    FIELD request_log: MAP<STRING, LIST<TIMESTAMP>>  # domain → timestamps
+
+    FUNCTION load(config_path: STRING):
+        """Load whitelist from YAML config, merge with defaults."""
+        user_config = yaml_parse(read_file(config_path))
+        self.entries = DEFAULT_WHITELIST.copy()
+        FOR domain, overrides IN user_config:
+            IF domain IN self.entries:
+                self.entries[domain].merge(overrides)
+            ELSE:
+                self.entries[domain] = WhitelistEntry.from_dict(overrides)
+
+    FUNCTION check(token: GlyphToken) -> BOOL:
+        """Check if a glyph token's target is whitelisted."""
+        url = extract_url(token)
+        IF NOT url:
+            RETURN TRUE  # non-URL glyphs are always allowed
+
+        domain = parse_domain(url)
+        path   = parse_path(url)
+
+        # 1. Domain must be in whitelist
+        IF domain NOT IN self.entries:
+            RETURN FALSE
+
+        entry = self.entries[domain]
+
+        # 2. Path must match pattern
+        IF NOT glob_match(path, entry.path_pattern):
+            RETURN FALSE
+
+        # 3. Required permissions must be satisfied
+        required = infer_permissions(token)
+        IF NOT required.IS_SUBSET_OF(entry.permissions):
+            RETURN FALSE
+
+        # 4. Agent concurrency limit
+        IF self.active_agents.get(domain, 0) >= entry.max_agents:
+            RETURN FALSE
+
+        # 5. Rate limit
+        IF NOT self.check_rate_limit(domain, entry.rate_limit):
+            RETURN FALSE
+
+        RETURN TRUE
+
+    FUNCTION check_rate_limit(domain, limit) -> BOOL:
+        now = NOW()
+        window_start = now - limit.interval_sec
+        recent = [t FOR t IN self.request_log.get(domain, []) IF t > window_start]
+        RETURN len(recent) < limit.max_requests
+
+    FUNCTION register_request(domain: STRING):
+        self.request_log.setdefault(domain, []).APPEND(NOW())
+        self.active_agents[domain] = self.active_agents.get(domain, 0) + 1
+
+    FUNCTION release_agent(domain: STRING):
+        self.active_agents[domain] = max(0, self.active_agents.get(domain, 0) - 1)
+
+    FUNCTION resolve_url(task_name: STRING) -> STRING:
+        """Map task name to whitelisted URL."""
+        URL_MAP = {
+            "arxiv_search":  "https://arxiv.org/search/",
+            "github_issues": "https://github.com/WPOpenClaw/BRT/issues",
+            "nist_constants":"https://physics.nist.gov/cuu/Constants/",
+            "brt_api":       "http://localhost:3001/api/",
+        }
+        RETURN URL_MAP.get(task_name, NULL)
+
+    FUNCTION count() -> INT:
+        RETURN len(self.entries)
+
+    # ---- Chromium DeclarativeNetRequest Integration ----
+
+    FUNCTION export_chromium_rules() -> LIST<ChromiumRule>:
+        """
+        Generate Manifest V3 declarativeNetRequest rules
+        from the whitelist. Block everything not whitelisted.
+        """
+        rules = []
+        rule_id = 1
+
+        # Block-all-by-default rule (lowest priority)
+        rules.APPEND(ChromiumRule(
+            id=rule_id,
+            priority=1,
+            action={"type": "block"},
+            condition={
+                "urlFilter": "*",
+                "initiatorDomains": ["orchestrator-sandbox"],
+            }
+        ))
+        rule_id += 1
+
+        # Allow rules for each whitelisted domain (higher priority)
+        FOR domain, entry IN self.entries:
+            FOR pattern IN entry.path_pattern.split("|"):
+                rules.APPEND(ChromiumRule(
+                    id=rule_id,
+                    priority=10,
+                    action={"type": "allow"},
+                    condition={
+                        "urlFilter": f"*://{domain}{pattern}",
+                        "initiatorDomains": ["orchestrator-sandbox"],
+                    }
+                ))
+                rule_id += 1
+
+        RETURN rules

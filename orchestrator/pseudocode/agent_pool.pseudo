@@ -1,0 +1,174 @@
+# ============================================================
+# AGENT POOL — Lifecycle, Routing, Discipline Agents
+# ============================================================
+# Agents are OpenClaw-based discipline specialists.
+# Each agent type has domain expertise and tool access.
+# The pool manages concurrency, routing, and collection.
+# ============================================================
+
+# ---- Agent Types (OpenClaw Discipline Agents) ----
+
+ENUM AgentType:
+    # Physics discipline agents
+    COSMOLOGY,      # gap1-7, 19, 29 — SNe, ΛCDM comparison
+    COMPACT,        # gap8-10, 12-13 — TOV, SPARC, QCD
+    EPRL,           # gap14-18, 21-24 — spin foam, M*
+    FE_METHOD,      # gap20, 25-31f — ratio scanner, glyphs
+    ALGEBRAIC,      # gap35-39 — uniqueness proofs
+    PARTICLE,       # gap44-45, 49-56 — periodic table, couplings
+    GENETIC,        # gap54 — codon mapping
+
+    # Infrastructure agents
+    BROWSER,        # Chromium-based web interaction
+    VERIFIER,       # symbolic integrity, solace chain
+    SEARCHER,       # arXiv, INSPIRE, scholar lookup
+    BUILDER,        # CI/CD, VM builds, pipeline
+
+STRUCT AgentSpec:
+    type:           AgentType
+    max_instances:  INT
+    gap_scripts:    LIST<STRING>   # which scripts this agent can run
+    glyphs:         LIST<STRING>   # which glyphs this agent understands
+    tools:          LIST<STRING>   # OpenClaw tool names
+    trust_level:    INT            # 1=sandbox, 2=read, 3=read-write
+
+AGENT_SPECS = {
+    COSMOLOGY: AgentSpec(
+        type=COSMOLOGY,
+        max_instances=2,
+        gap_scripts=["gap1","gap2","gap3","gap4","gap5","gap6","gap7","gap19","gap29"],
+        glyphs=["π", "1/α", "tanh"],
+        tools=["brt_run_pipeline", "brt_results"],
+        trust_level=2,
+    ),
+    FE_METHOD: AgentSpec(
+        type=FE_METHOD,
+        max_instances=3,
+        gap_scripts=["gap20","gap25","gap26","gap27","gap28","gap29","gap30","gap31f"],
+        glyphs=["7/8", "5/6", "9/8", "9/4", "π", "√(2/π)"],
+        tools=["brt_run_pipeline", "brt_results", "brt_search_arxiv"],
+        trust_level=2,
+    ),
+    VERIFIER: AgentSpec(
+        type=VERIFIER,
+        max_instances=1,
+        gap_scripts=[],
+        glyphs=["⊢"],
+        tools=["brt_verify", "brt_solace_verify"],
+        trust_level=3,  # can write to solace chains
+    ),
+    BROWSER: AgentSpec(
+        type=BROWSER,
+        max_instances=2,
+        gap_scripts=[],
+        glyphs=["◈", "⊕", "⊗"],
+        tools=[],  # uses Chromium extension
+        trust_level=1,  # sandboxed
+    ),
+}
+
+# ---- Agent Pool ----
+
+CLASS AgentPool:
+    FIELD agents: MAP<UUID, Agent>
+    FIELD by_type: MAP<AgentType, LIST<Agent>>
+    FIELD max_total: INT
+    FIELD event_bus: EventBus
+
+    FUNCTION init(max: INT):
+        self.agents = {}
+        self.by_type = defaultdict(list)
+        self.max_total = max
+        self.event_bus = EventBus()
+
+    FUNCTION register(agent: Agent):
+        IF len(self.agents) >= self.max_total:
+            RAISE CapacityError("Agent pool full")
+
+        spec = AGENT_SPECS.get(agent.type)
+        IF spec AND len(self.by_type[agent.type]) >= spec.max_instances:
+            RAISE CapacityError(f"Max {spec.max_instances} {agent.type} agents")
+
+        self.agents[agent.id] = agent
+        self.by_type[agent.type].APPEND(agent)
+        self.event_bus.emit("agent_registered", agent)
+
+    FUNCTION unregister(agent_id: UUID):
+        agent = self.agents.pop(agent_id, NULL)
+        IF agent:
+            self.by_type[agent.type].remove(agent)
+            self.event_bus.emit("agent_unregistered", agent)
+
+    FUNCTION get(agent_id: UUID) -> Agent:
+        RETURN self.agents.get(agent_id)
+
+    FUNCTION find_by_glyph(glyph: STRING) -> AgentType:
+        """Route a glyph to the appropriate agent type."""
+        FOR type, spec IN AGENT_SPECS:
+            IF glyph IN spec.glyphs:
+                RETURN type
+        RETURN NULL
+
+    FUNCTION route_and_spawn(glyph: Glyph, task: STRING) -> Agent:
+        """Auto-route: find best agent type for glyph, spawn it."""
+        agent_type = self.find_by_glyph(glyph.symbol)
+        IF NOT agent_type:
+            RAISE RoutingError(f"No agent type handles glyph {glyph.symbol}")
+
+        agent = Agent(
+            id=new_uuid(),
+            type=agent_type,
+            glyph=glyph,
+            task=task,
+            status="RUNNING",
+            started_at=NOW(),
+        )
+        self.register(agent)
+        RETURN agent
+
+    FUNCTION active_count() -> INT:
+        RETURN len([a FOR a IN self.agents.values() IF a.status == "RUNNING"])
+
+    FUNCTION summary() -> MAP:
+        RETURN {
+            "total": len(self.agents),
+            "running": self.active_count(),
+            "by_type": {t.name: len(agents) FOR t, agents IN self.by_type},
+        }
+
+# ---- State Machine per Agent ----
+
+"""
+Agent Lifecycle State Machine:
+
+    INIT → RUNNING → DONE
+                ↘ FAILED
+                ↘ TERMINATED (manual ⊗)
+
+    RUNNING → WAITING (blocked on dependency)
+    WAITING → RUNNING (dependency resolved)
+
+    FAILED → RUNNING (via ⟳ retry glyph)
+
+Transitions are logged to audit chain.
+"""
+
+FUNCTION agent_state_transition(agent: Agent, new_status: STRING):
+    VALID_TRANSITIONS = {
+        "INIT":       {"RUNNING"},
+        "RUNNING":    {"DONE", "FAILED", "TERMINATED", "WAITING"},
+        "WAITING":    {"RUNNING", "TERMINATED"},
+        "FAILED":     {"RUNNING"},  # retry
+        "DONE":       {},            # terminal
+        "TERMINATED": {},            # terminal
+    }
+
+    IF new_status NOT IN VALID_TRANSITIONS.get(agent.status, {}):
+        RAISE InvalidTransition(f"{agent.status} → {new_status}")
+
+    old_status = agent.status
+    agent.status = new_status
+    audit_log.record("STATE_CHANGE", agent, extra={
+        "from": old_status,
+        "to": new_status,
+    })
