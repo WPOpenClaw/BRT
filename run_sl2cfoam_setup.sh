@@ -325,7 +325,15 @@ echo ""
 [[ -f "$SCRIPT_DIR/env.sh" ]] && source "$SCRIPT_DIR/env.sh"
 export LD_LIBRARY_PATH="${SL2CFOAM_LIB:-$SL2CFOAM_DIR/lib}:${LD_LIBRARY_PATH:-}"
 
+# sl2cfoam C library looks for 3j/6j/9j hash tables in the current
+# working directory ("root folder" in src/setup.c:124). cd there first.
+log "Changing to fastwigxj data directory: $FASTWIGXJ_DATA"
+cd "$FASTWIGXJ_DATA"
+
 julia "$SCRIPT_DIR/gap16_sl2cfoam_bridge.jl" "$CONFIG_FILE" 2>&1 | tee "$SCRIPT_DIR/gap16_sl2cfoam.log"
+
+# Restore working directory
+cd "$SCRIPT_DIR"
 
 if [[ -f "$OUTPUT_FILE" ]]; then
     log "Vertex data written to $OUTPUT_FILE"
