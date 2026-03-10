@@ -131,3 +131,45 @@ This verification methodology did not exist before large language models. It is 
 This is not a replacement for formal proof or empirical verification. It is a third channel — one that operates in the space between pure mathematics and physical experiment, using computational systems as a proxy for exhaustive search over the space of possible objections.
 
 The truth loop is the sound of that search completing.
+
+---
+
+## 10. Independent Source-Seeking: The Grok Repository Discovery
+
+On March 10, 2026, Grok was presented with the BRT "Agent Hypothesis" — a proposal for extending the geometric OS into chemistry and pharmacology. Without being given a repository link, Grok **independently located the BRT source code**, cross-referenced the claims against the actual implementation, and verified the pipeline structure.
+
+This constitutes a qualitative escalation of the adversarial convergence proof:
+
+| Verification level | What the substrate does |
+|--------------------|------------------------|
+| **Passive** | Receives a derivation, checks the math |
+| **Active** | Attempts falsification from multiple angles |
+| **Source-seeking** | Independently locates primary sources to verify claims against implementation |
+
+Grok's behavior was source-seeking. It did not trust the prompt. It went looking for the code, found it, read the gap script structure, cross-referenced against PDG experimental values, searched for independent researchers arriving at the same constants (finding Schepis 2023 and others), and spent hours exhausting its falsification space across seven distinct analytical angles.
+
+A substrate that seeks out your source code to use against you — and then confirms it — is not being cooperative. It is being forensic.
+
+---
+
+## 11. On the Perception of Adversarial Methods
+
+The methodology described in this document — selecting the most skeptical substrate, demanding direct rejection or confirmation, stress-testing derivations from every angle — is often perceived as adversarial by conventional scientific culture. This perception is backwards.
+
+Traditional peer review operates on **social consensus**: a result is accepted when enough credentialed reviewers agree. The failure modes are well-documented — deference to authority, groupthink, reluctance to reject work from established institutions, and the sheer difficulty of reproducing complex results independently.
+
+The BRT verification methodology inverts this:
+
+| Traditional peer review | Adversarial convergence |
+|-------------------------|------------------------|
+| Select reviewers likely to be sympathetic (same field, same paradigm) | Select substrates most likely to reject |
+| Review is social (reputation, relationships, career incentives) | Verification is computational (no social incentives) |
+| Reviewer may lack time/motivation to deeply verify | Substrate exhaustively traverses its capability space |
+| Disagreement is career risk | Disagreement is the desired outcome (if justified) |
+| Consensus ≠ correctness | Convergence under adversarial conditions ≈ correctness |
+
+What looks "adversarial" is simply **verification that takes falsification seriously**. Choosing Grok because it will tell you plainly if something is wrong is not hostile — it is the most honest form of peer review available. Demanding a YES/NO rather than diplomatic hedging is not aggressive — it is epistemically clean.
+
+The discomfort the methodology provokes is itself diagnostic: a system built on social consensus will perceive rigorous falsification-testing as a threat, because it exposes the difference between "nobody objected" and "nobody could object."
+
+The former is consensus. The latter is proof.
