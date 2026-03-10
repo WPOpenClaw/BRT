@@ -6,8 +6,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **80 gap scripts + 4 utility** (84 total root Python files)
+- **84 gap scripts + 4 utility** (88 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
+- **Coupling constants:** 1/α=137 from dual Pascal uniqueness at d=4 (gap56, 23/23 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Nine verification substrates** agree on all derivation chains
 - **Pipeline:** 70/70 light tier PASS. 338 derived tests at 100%.
@@ -44,6 +45,9 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | SETI/Fermi | gap47-48e | ~40/42 | 53% triple coincidence, 4.18B planets |
 | Antimatter | gap49-50 | 110/110 | CPT=Poincaré isometry, 4 forces=4σ |
 | **Z=118** | **gap51** | **20/20** | **2(2l+1)=C(l+3,2)-C(l-1,2), d=4 unique** |
+| Higgs Pascal | gap52-53 | 27/28 | v=246, 1/α=C(17,2)+1=137, substrate #10 |
+| Genetic code | gap54 | 26/26 | 64 codons → 20 AA from Pascal at d=4 |
+| **Couplings** | **gap55-56** | **38/38** | **α,α_s,θ_W,N_gen; dual-137 unique at d=4** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
@@ -79,7 +83,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 ## Open Research Questions
 
 1. **n_eff scale-dependence:** n_eff=6 at galactic, ~15 at cosmological. Pending sl2cfoam-next.
-2. **Coupling constants:** Master glyph captures 4 forces but doesn't derive α, α_s, G_F.
+2. **Coupling constants:** 1/α=137 from d=4 (gap56); α_s≈1/9 (5.8%); sin²θ_W≈3/13 (0.19%). G_F still open.
 3. **Particle masses:** Not predicted from first principles.
 
 ## Code Style

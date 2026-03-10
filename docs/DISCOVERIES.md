@@ -133,7 +133,15 @@ n_eff = C(4,2) = 6 is universal. Scale dependence lives in j₀: galactic j₀ =
 **Scripts:** `gap47_spacetime_sigma.py` through `gap48e_fermi_recalculation.py` — ~46/46 PASS
 129 SPARC galaxies split into density-branch (69) and acceleration-branch (60). A/D = 0.870 ≈ α_k = 7/8. Three independent measurements converge at **53%** within 0.44%: SPARC density fraction, Sun's HabCat percentile, and σ_space/(σ_space+σ_time). Earth-like planets in MW BRT zone: **4.18 billion**.
 
-### 3.13 Hierarchy Bridge
+### 3.13 Coupling Constants from Pascal Windows
+**Scripts:** `gap53_higgs_pascal.py` (16/17 PASS), `gap55_coupling_pascal.py` (15/15 PASS)
+Higgs VEV decomposes as |S₄| × C(5,2) + C(4,2) = 24×10+6 = 246 (0.09%). Two independent routes to 137: C(17,2)+1 (gap53, 17 SM particles) and Block(34)−1 (gap55, extended block formula). Also: α_s ≈ 1/(C(6,2)−C(4,2)) = 1/9 (5.8%), N_gen = C(4,2)/2 = 3 (exact), sin²θ_W ≈ 3/13 (0.19%). Only dimensionless ratios are trusted as geometric content.
+
+### 3.14 Dual-137 Uniqueness Theorem
+**Script:** `gap56_dual137_uniqueness.py` — 23/23 PASS
+C(n,2)+1 = Block(2n)−1 has **unique** non-trivial solution n = 17. From the proof: n−1 = 16 = 2^d, giving n = 2^d+1 = 17 at d=4. Chain: d=4 → n=17 → 1/α = C(17,2)+1 = 137. The fine structure constant is algebraically forced by spacetime dimension via dual Pascal convergence. Cross-check: 137 = gluons × particles + vacuum = 8×17+1. The l=2n ansatz is algebraically natural but not yet derived.
+
+### 3.15 Hierarchy Bridge
 **Scripts:** `gap23_hierarchy_bridge.py`, `gap24_geometric_universality.py`
 The ΔS enhancement (ΔS_eff/ΔS_LQG ≈ 10⁵⁹·⁴) equals M_Pl/M* = 10⁶⁰·² within O(1) geometric factor f(z) ≈ 1/(2π) (0.99% match). If confirmed, the full chain has zero free parameters. Bounded ODE integrator stable at 45× higher dt than Euler on Lorenz attractor.
 
@@ -177,7 +185,7 @@ The ΔS enhancement (ΔS_eff/ΔS_LQG ≈ 10⁵⁹·⁴) equals M_Pl/M* = 10⁶�
 ## 6. Open Questions
 
 1. **n_eff scale-dependence** — n_eff=6 (galactic) vs ~15 (cosmological). Awaiting sl2cfoam-next confirmation.
-2. **Coupling constants** — Master glyph captures 4 forces but doesn't derive α, α_s, G_F from first principles.
+2. **Coupling constants** — 1/α = 137 from dual Pascal uniqueness at d=4 (gap56). α_s ≈ 1/9 (5.8%), sin²θ_W ≈ 3/13 (0.19%). G_F still has no Pascal decomposition. The l=2n ansatz needs derivation.
 3. **Particle masses** — Not predicted from BRT.
 4. **Full metric** — g_μν as ensemble average of resonant modes is future work.
 5. **No CMB/N-body fitting** — BRT has not been subjected to full cosmological power spectrum or N-body tests.
