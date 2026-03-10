@@ -239,6 +239,19 @@ run_script "gap57_fermi_geometric.py"           "Fermi constant from geometric s
 run_script "gap58_weinberg_d4.py"              "Weinberg angle from d=4 geometry (27/27)"
 run_script "gap59_mass_geometry_explore.py"    "Mass ratios from d=4 projective geometry (28/28)"
 
+# ── Phase 5f: Chemistry & molecular geometry (~5 min) ─────────
+log ""
+log "Phase 5f: Chemistry, molecular geometry, receptor evolution"
+log "────────────────────────────────────────"
+run_script "gap60_chemistry_d4.py"                "Chemistry from d=4 geometry"
+run_script "gap61_paracetamol_d4.py"              "Paracetamol d=4 molecular geometry"
+run_script "gap62_molecular_census_d4.py"         "Molecular census d=4"
+run_script "gap63_psychoactives_d4.py"            "Psychoactives PG(2,F₃) geometry"
+run_script "gap64_pressure_test_d4.py"            "Pressure test sticky vs non-sticky (12/12)"
+run_script "gap65_extended_pressure_d4.py"        "Extended pressure test n=30+30 Monte Carlo"
+run_script "gap66_receptor_evolution_d4.py"       "Receptor evolution d=4 consciousness lattice"
+run_script "gap67_nachr_geometric_triangle_d4.py" "nAChR geometric triangle ACh-Nic-Var"
+
 # ── Phase 6: Moderate tier (skip if --light) ──────────────────
 if [[ "$LIGHT_ONLY" -eq 0 ]]; then
   log ""
