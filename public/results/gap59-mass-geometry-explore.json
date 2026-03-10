@@ -1,0 +1,99 @@
+{
+  "script": "gap59_mass_geometry_explore.py",
+  "title": "Particle Mass Ratios from d=4 Projective Geometry",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "exploratory",
+  "passed": 28,
+  "failed": 0,
+  "total": 28,
+  "results": {
+    "anchor": {
+      "v_ew": 246220,
+      "m_t_pred": 174103.8,
+      "formula": "m_t = v/sqrt(2), y_t = 1"
+    },
+    "mass_ratios": {
+      "m_t/m_c": {
+        "measured": 135.98,
+        "predicted": 137,
+        "formula": "1/alpha",
+        "error_pct": 0.75
+      },
+      "m_c/m_u": {
+        "measured": 587.96,
+        "predicted": 588,
+        "formula": "d*(1/alpha)+|PG(3,3)|",
+        "error_pct": 0.01
+      },
+      "m_s/m_d": {
+        "measured": 20.0,
+        "predicted": 20,
+        "formula": "C(6,3)",
+        "error_pct": 0.0
+      },
+      "m_b/m_s": {
+        "measured": 44.7537,
+        "predicted": 45,
+        "formula": "C(C(5,2),2)",
+        "error_pct": 0.55
+      },
+      "m_mu/m_e": {
+        "measured": 206.77,
+        "predicted": 205.5,
+        "formula": "N_gen*(1/alpha)/2",
+        "error_pct": 0.62
+      },
+      "m_tau/m_mu": {
+        "measured": 16.817,
+        "predicted": 16,
+        "formula": "2^d",
+        "error_pct": 5.11
+      },
+      "m_t/m_b": {
+        "measured": 41.31,
+        "predicted": 40,
+        "formula": "|PG(3,F_3)|",
+        "error_pct": 3.28
+      },
+      "m_c/m_s": {
+        "measured": 13.6,
+        "predicted": 13,
+        "formula": "|PG(2,F_3)|",
+        "error_pct": 4.6
+      }
+    },
+    "koide": {
+      "Q_measured": 0.666661,
+      "Q_predicted": "2/3",
+      "formula": "(N_gen-1)/N_gen",
+      "error_pct": 0.0009
+    },
+    "koide_angle": {
+      "delta_rad": 2.3166,
+      "acos_neg_cos2w": 2.4484,
+      "error_pct": 5.69
+    },
+    "projective_ladder": {
+      "PG(1,3)": {
+        "points": 4,
+        "role": "d = spacetime dimension"
+      },
+      "PG(2,3)": {
+        "points": 13,
+        "role": "Weinberg denominator, m_c/m_s"
+      },
+      "PG(3,3)": {
+        "points": 40,
+        "role": "m_t/m_b, part of m_c/m_u"
+      }
+    },
+    "open_questions": [
+      "Geometric mechanism: why |PG(n,3)| = mass ratios",
+      "Lepton-quark bridge: m_e/m_d = 1/N_gen^2 is weakest (6.28%)",
+      "m_c/m_u = 588 = d*137+40 needs single-quantity derivation",
+      "Radiative corrections: 3-5% errors in Level 2 matches",
+      "Neutrino masses from PG structure?"
+    ]
+  }
+}

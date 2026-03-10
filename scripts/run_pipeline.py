@@ -114,6 +114,7 @@ TIERS = {
         ("gap56_dual137_uniqueness.py",  "Gap 56: Dual-137 uniqueness — 1/α from d=4 (23/23)", 0.5),
         ("gap57_fermi_geometric.py",   "Gap 57: Fermi constant from geometric space (26/26)", 0.5),
         ("gap58_weinberg_d4.py",       "Gap 58: Weinberg angle from d=4 geometry (27/27)", 0.5),
+        ("gap59_mass_geometry_explore.py", "Gap 59: Mass ratios from d=4 projective geometry (28/28)", 0.5),
         ("constraint_analysis.py",     "Constraint analysis: Joint cosmic constraints",  0.3),
     ],
     "moderate": [
