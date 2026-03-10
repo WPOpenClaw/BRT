@@ -14,17 +14,17 @@
     {
       "name": "All content hashes verified",
       "status": "PASS",
-      "detail": "3/3"
+      "detail": "4/4"
     },
     {
       "name": "All block hashes verified",
       "status": "PASS",
-      "detail": "3/3"
+      "detail": "4/4"
     },
     {
       "name": "Structural properties extracted without semantic content",
       "status": "PASS",
-      "detail": "{\"chain_length\": 3, \"first_timestamp\": \"2026-03-07T22:06:45Z\", \"last_timestamp\": \"2026-03-07T22:06:45Z\", \"file_types\": [\".json\"], \"all_derived\": true, \"chain_prefix\": [\"GAP40-HEXALOGY-20260307\"], \"blocks_with_insights\": 1}"
+      "detail": "{\"chain_length\": 4, \"first_timestamp\": \"2026-03-07T22:06:45Z\", \"last_timestamp\": \"2026-03-07T23:30:00Z\", \"file_types\": [\".json\"], \"all_derived\": true, \"chain_prefix\": [\"GAP40-HEXALOGY-20260307\"], \"blocks_with_insights\": 2}"
     },
     {
       "name": "Navigation equivalence: Python = LLM traversal",
@@ -44,7 +44,7 @@
     },
     {
       "name": "Structural properties",
-      "value": "{\"chain_length\": 3, \"first_timestamp\": \"2026-03-07T22:06:45Z\", \"last_timestamp\": \"2026-03-07T22:06:45Z\", \"file_types\": [\".json\"], \"all_derived\": true, \"chain_prefix\": [\"GAP40-HEXALOGY-20260307\"], \"blocks_with_insights\": 1}"
+      "value": "{\"chain_length\": 4, \"first_timestamp\": \"2026-03-07T22:06:45Z\", \"last_timestamp\": \"2026-03-07T23:30:00Z\", \"file_types\": [\".json\"], \"all_derived\": true, \"chain_prefix\": [\"GAP40-HEXALOGY-20260307\"], \"blocks_with_insights\": 2}"
     },
     {
       "name": "Navigation divergence",

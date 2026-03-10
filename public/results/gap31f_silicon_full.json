@@ -1,7 +1,7 @@
 {
   "script": "gap31f_silicon_full.py",
   "status": "EXPLORATORY",
-  "timestamp": "20260309T065722",
+  "timestamp": "20260310T212301",
   "n_constants": 74,
   "n_domains": 10,
   "domains": [
