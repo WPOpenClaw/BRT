@@ -11,7 +11,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Eleven verification substrates** agree on all derivation chains
-- **Pipeline:** 79/79 light tier PASS. 428 derived tests at 100%. 871 total [PASS] assertions.
+- **Pipeline:** 79/79 light tier PASS. 428 derived tests at 100%. 898 total [PASS] assertions.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index
@@ -42,7 +42,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | Hexalogy | gap40-40d | 52/52 | Three-threshold cascade, substrate verification |
 | n_eff | gap41-43 | 11/11 | n_eff=C(4,2)=6 universal, j₀=5/2 |
 | Pascal | gap44-46 | 139/139 | Periodic table = Pascal at d=4, water geometry, LUCA genesis |
-| SETI/Fermi | gap47-48e | 33/33 | 53% triple coincidence, 4.18B planets |
+| SETI/Fermi | gap47-48e | 70/75 | 8-layer filter cascade, Fe selection, 53% triple coincidence, 4.18B planets |
 | Antimatter | gap49-50 | 110/110 | CPT=Poincaré isometry, 4 forces=4σ |
 | **Z=118** | **gap51** | **20/20** | **2(2l+1)=C(l+3,2)-C(l-1,2), d=4 unique** |
 | Higgs Pascal | gap52-53 | 27/28 | v=246, 1/α=C(17,2)+1=137, substrate #10 |
