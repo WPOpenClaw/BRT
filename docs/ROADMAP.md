@@ -236,7 +236,7 @@ It is intentionally modular so contributors can pick up any component.
 
 # 10. Full Pipeline Validation --- DONE (March 2026)
 
-- [x] 46/46 scripts PASS on RTX 4080 (63 min total)
+- [x] 79/79 light-tier scripts PASS
 - [x] BRT ≈ ΛCDM on Pantheon+ 1617 SNe (Δχ² = 0.076)
 - [x] Saturation robust at 5–6% across 7 jackknife subsets
 - [x] 37/37 pentalogy+hexalogy at machine precision
@@ -247,7 +247,20 @@ It is intentionally modular so contributors can pick up any component.
 - [x] gap12 honest null: BRT adds nothing to atomic IE (correctly reported)
 - [x] Pipeline analysis: public/results/pipeline_4080_analysis.json
 
-# 11. Long-Term Vision
+# 11. Chemistry & Molecular Geometry --- DONE (March 2026)
+
+- [x] Chemistry from d=4 projective geometry (gap60)
+- [x] Paracetamol molecular geometry at d=4 (gap61)
+- [x] Molecular census by PG(2,F₃) type (gap62)
+- [x] Psychoactive molecules: PG(2,F₃) agonist/antagonist classification (gap63)
+- [x] Pressure test: sticky vs non-sticky molecules (gap64, 12/12 PASS)
+- [x] Extended pressure test with Monte Carlo null (gap65, n=30+30)
+- [x] Receptor evolution: d=4 consciousness lattice (gap66)
+- [x] nAChR geometric triangle: ACh-Nicotine-Varenicline (gap67)
+- [ ] Extend to full drug-receptor interaction catalog
+- [ ] Protein folding angles as d=4 geometric constraints
+
+# 12. Long-Term Vision
 
 - Full BRT Effective Field Theory
 - BRT cosmological parameter inference using derived M*
