@@ -36,6 +36,18 @@ julia gap16_gpu_validation.jl gap16_config.json
 
 TEST: julia -e 'using Pkg; Pkg.add("CUDA"); Pkg.add("SL2CfoamGPU")' to enable CUDA
 
+# Install with forced CUDA
+./installer.sh --gpu
+
+# Run heavy tier on GPU
+python scripts/run_pipeline.py --tier heavy --cuda
+
+# Run heavy tier CPU-only (no JAX)
+python scripts/run_pipeline.py --tier heavy --cpu
+
+# Auto-detect (default, same as before)
+python scripts/run_pipeline.py --tier heavy
+
 ======================================================================
 gap16_sl2cfoam_bridge.jl — Full EPRL Vertex via sl2cfoam-next
 ======================================================================
