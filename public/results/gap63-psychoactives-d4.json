@@ -2,9 +2,9 @@
   "script": "gap63_psychoactives_d4",
   "title": "Psychoactive Molecules through the d=4 Lattice",
   "status": "EXPLORATORY",
-  "passed": 48,
+  "passed": 62,
   "failed": 0,
-  "total": 48,
+  "total": 62,
   "molecules": {
     "caffeine": {
       "formula": "C8H10N4O2",
@@ -40,15 +40,39 @@
       "rings": 5,
       "rings_identity": "d+1 = 5",
       "mechanism": "mu-opioid receptor agonist"
+    },
+    "varenicline": {
+      "formula": "C13H13N3",
+      "total": 29,
+      "total_identity": "2\u00b7|PG(2,F\u2083)| + (d-1) = 29",
+      "ch_shell": 26,
+      "ch_shell_identity": "2\u00b7|PG(2,F\u2083)| = 26 = nicotine = ACh",
+      "heavy": 16,
+      "heavy_identity": "2^d = 16",
+      "all_subscripts_d4": true,
+      "sp2": 10,
+      "sp2_identity": "C(5,2) = 10",
+      "sp3": 6,
+      "sp3_identity": "C(4,2) = 6",
+      "rings": 4,
+      "rings_identity": "d = 4",
+      "mechanism": "alpha4beta2 nAChR partial agonist",
+      "nicotine_duality": {
+        "shared_shell": "C+H = 26 = 2\u00b7|PG(2,F\u2083)|",
+        "nic_N": 2,
+        "var_N": 3,
+        "interpretation": "extra N modulates partial vs full agonism"
+      }
     }
   },
   "cross_molecule": {
-    "subscript_hit_rate": 0.818,
+    "subscript_hit_rate": 0.857,
     "all_totals_d4": true,
     "all_heavy_d4": true,
-    "shared_number": "C(4,2) = 6 appears in all three",
-    "lipinski": "all three pass (oral/CNS bioavailable)",
-    "bbb_crossing": "all three penetrate BBB (PSA < 90)"
+    "shared_number": "C(4,2) = 6 appears in all four",
+    "lipinski": "all four pass (oral/CNS bioavailable)",
+    "bbb_crossing": "all four penetrate BBB (PSA < 90)",
+    "nachr_duality": "nicotine (agonist) and varenicline (partial agonist) share 26-atom shell"
   },
   "pharmacology": {
     "dose_response": "R(dose) ~ tanh(k\u00b7dose/ED50)",
@@ -64,7 +88,8 @@
     "Morphine C=17, H=19 are not d=4 structural numbers",
     "Caffeine sp2=11 is not a d=4 number",
     "Morphine total=40=2x20 is a scaled identity",
+    "Varenicline total=29 is not a standard binomial; decomposition is 26+3",
     "Dose-response tanh is standard pharmacology (BRT adds geometric frame)",
-    "Nicotine-ACh atom match may be coincidental"
+    "Nicotine-ACh-varenicline 26-atom match may be coincidental"
   ]
 }

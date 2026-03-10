@@ -1,0 +1,88 @@
+{
+  "script": "gap65_extended_pressure_d4",
+  "title": "Extended Pressure Test: n>=30, Monte Carlo Null, Ring Data",
+  "status": "EXPLORATORY",
+  "passed": 24,
+  "failed": 0,
+  "total": 24,
+  "sample_sizes": {
+    "psychoactive": 30,
+    "control": 30
+  },
+  "d4_vocabulary": {
+    "size": 23,
+    "coverage_1_30": 22
+  },
+  "path1_expanded": {
+    "triple_hit": {
+      "psychoactive": 4,
+      "control": 3,
+      "fisher_p": 0.5,
+      "odds_ratio": 1.38
+    },
+    "sensitivity": 0.133,
+    "specificity": 0.9
+  },
+  "path2_monte_carlo": {
+    "n_trials": 10000,
+    "observed_separation": 0.0333,
+    "mean_null_separation": 0.0147,
+    "percentile_triple": 60.7,
+    "percentile_quad": 7.4,
+    "significant_at_95": false
+  },
+  "path3_ring_data": {
+    "quad_hit": {
+      "psychoactive": 3,
+      "control": 3,
+      "fisher_p": 0.6646,
+      "odds_ratio": 1.0
+    }
+  },
+  "endocannabinoid": {
+    "anandamide_heavy": 25,
+    "anandamide_heavy_d4": "25 = (d+1)^2",
+    "thc_cbd_isomers": "Same formula C21H30O2, different geometry"
+  },
+  "interstellar": {
+    "ethanol_total": 9,
+    "ethanol_identity": "9 = (d-1)^2",
+    "ethanol_is_amino_acid": false,
+    "glycine_total": 10,
+    "glycine_identity": "10 = C(5,2)",
+    "glycine_is_amino_acid": true
+  },
+  "false_negatives": [
+    "Paracetamol",
+    "Morphine",
+    "Amphetamine",
+    "MDMA",
+    "Diazepam",
+    "THC",
+    "Cocaine",
+    "Psilocybin",
+    "LSD",
+    "DMT",
+    "Mescaline",
+    "Ketamine",
+    "Codeine",
+    "Methamphetamine",
+    "Fentanyl",
+    "Oxycodone",
+    "Alprazolam",
+    "Zolpidem",
+    "Propofol",
+    "GHB",
+    "Phenobarbital",
+    "Tramadol",
+    "Modafinil",
+    "Psilocin",
+    "Scopolamine",
+    "PCP"
+  ],
+  "false_positives": [
+    "Aspirin",
+    "Captopril",
+    "Allopurinol"
+  ]
+}
