@@ -1,0 +1,195 @@
+{
+  "script": "gap64_pressure_test_d4",
+  "title": "Pressure Test: Sticky vs Non-Sticky Molecules in d=4",
+  "status": "EXPLORATORY",
+  "passed": 12,
+  "failed": 0,
+  "total": 12,
+  "d4_vocabulary": {
+    "size": 23,
+    "coverage_1_30": 22,
+    "coverage_fraction": 0.733
+  },
+  "sample_sizes": {
+    "psychoactive": 10,
+    "control": 10
+  },
+  "subscript_rates": {
+    "psychoactive_mean": 0.892,
+    "control_mean": 0.857,
+    "discriminates": false
+  },
+  "total_atom_test": {
+    "psychoactive_hits": 7,
+    "control_hits": 3,
+    "fisher_p": 0.0894,
+    "odds_ratio": 5.44
+  },
+  "triple_hit_test": {
+    "psychoactive_hits": 4,
+    "control_hits": 2,
+    "fisher_p": 0.3142,
+    "odds_ratio": 2.67,
+    "sensitivity": 0.4,
+    "specificity": 0.8
+  },
+  "false_negatives": [
+    "Paracetamol",
+    "Morphine",
+    "Amphetamine",
+    "MDMA",
+    "Diazepam",
+    "THC"
+  ],
+  "false_positives": [
+    "Aspirin",
+    "Captopril"
+  ],
+  "molecules": {
+    "psychoactive": [
+      {
+        "name": "Ethanol",
+        "total": 9,
+        "heavy": 3,
+        "sub_rate": 1.0,
+        "triple": true
+      },
+      {
+        "name": "Nicotine",
+        "total": 26,
+        "heavy": 12,
+        "sub_rate": 1.0,
+        "triple": true
+      },
+      {
+        "name": "Caffeine",
+        "total": 24,
+        "heavy": 14,
+        "sub_rate": 1.0,
+        "triple": true
+      },
+      {
+        "name": "Varenicline",
+        "total": 29,
+        "heavy": 16,
+        "sub_rate": 1.0,
+        "triple": true
+      },
+      {
+        "name": "Paracetamol",
+        "total": 20,
+        "heavy": 11,
+        "sub_rate": 1.0,
+        "triple": false
+      },
+      {
+        "name": "Morphine",
+        "total": 40,
+        "heavy": 21,
+        "sub_rate": 0.5,
+        "triple": false
+      },
+      {
+        "name": "Amphetamine",
+        "total": 23,
+        "heavy": 10,
+        "sub_rate": 1.0,
+        "triple": false
+      },
+      {
+        "name": "MDMA",
+        "total": 29,
+        "heavy": 14,
+        "sub_rate": 0.75,
+        "triple": false
+      },
+      {
+        "name": "Diazepam",
+        "total": 33,
+        "heavy": 20,
+        "sub_rate": 1.0,
+        "triple": false
+      },
+      {
+        "name": "THC",
+        "total": 53,
+        "heavy": 23,
+        "sub_rate": 0.667,
+        "triple": false
+      }
+    ],
+    "control": [
+      {
+        "name": "Aspirin",
+        "total": 21,
+        "heavy": 13,
+        "sub_rate": 1.0,
+        "triple": true
+      },
+      {
+        "name": "Ibuprofen",
+        "total": 33,
+        "heavy": 15,
+        "sub_rate": 1.0,
+        "triple": false
+      },
+      {
+        "name": "Naproxen",
+        "total": 31,
+        "heavy": 17,
+        "sub_rate": 1.0,
+        "triple": false
+      },
+      {
+        "name": "Captopril",
+        "total": 29,
+        "heavy": 14,
+        "sub_rate": 1.0,
+        "triple": true
+      },
+      {
+        "name": "Metformin",
+        "total": 20,
+        "heavy": 9,
+        "sub_rate": 0.667,
+        "triple": false
+      },
+      {
+        "name": "Omeprazole",
+        "total": 43,
+        "heavy": 24,
+        "sub_rate": 0.6,
+        "triple": false
+      },
+      {
+        "name": "Amoxicillin",
+        "total": 44,
+        "heavy": 25,
+        "sub_rate": 0.8,
+        "triple": false
+      },
+      {
+        "name": "Metoprolol",
+        "total": 44,
+        "heavy": 19,
+        "sub_rate": 1.0,
+        "triple": false
+      },
+      {
+        "name": "Atenolol",
+        "total": 41,
+        "heavy": 19,
+        "sub_rate": 0.75,
+        "triple": false
+      },
+      {
+        "name": "Lisinopril",
+        "total": 60,
+        "heavy": 29,
+        "sub_rate": 0.75,
+        "triple": false
+      }
+    ]
+  },
+  "verdict": "EXPLORATORY \u2014 suggestive signal in total-atom discriminator, but d=4 vocabulary density is high and sample size is small"
+}
