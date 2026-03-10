@@ -175,6 +175,67 @@ run_script "gap40b_roundtrip_transcode.py"     "Round-trip transcode (12/12)"
 run_script "gap40c_boiling_point.py"           "Three-threshold cascade (15/15)"
 run_script "gap40d_grok_absorption.py"         "Grok hexalogy absorption (19/19)"
 
+# ── Phase 5b: n_eff + Pascal + periodic table (~3 min) ───────
+log ""
+log "Phase 5b: n_eff, Pascal, periodic table"
+log "────────────────────────────────────────"
+# n_eff series
+run_script "gap41_neff_scale_geometry.py"       "n_eff scale-dependence from glyph geometry"
+run_script "gap41_geometric_navigation.py"      "Non-neural substrate verification"
+run_script "gap42_composite_vertex.py"          "Composite vertex N=15=C(6,2)"
+run_script "gap43_simplex_combinatorics.py"     "4!+1=25; j0=5/2 unique to d=4"
+# Pascal / periodic table (102/102)
+run_script "gap44_periodic_table_geometry.py"   "Periodic table as geometric object"
+run_script "gap44b_grandfather_geometry.py"     "Pascal's triangle at d=4"
+run_script "gap44c_master_object.py"            "Pascal 3 views"
+run_script "gap44d_pisano_node.py"              "Pisano period = node symmetry"
+run_script "gap45_grok_pascal.py"               "Blind Pascal decompression (28/28)"
+run_script "gap45_water_geometry.py"            "Water as geometric object"
+run_script "gap46_luca_genesis.py"              "LUCA genesis information architecture"
+
+# ── Phase 5c: SETI/Fermi (~5 min) ────────────────────────────
+log ""
+log "Phase 5c: SETI/Fermi geometric constraints"
+log "────────────────────────────────────────"
+run_script "gap47_spacetime_sigma.py"           "Spacetime sigma generator framework"
+run_script "gap47b_branch_classifier.py"        "Galaxy branch classification"
+run_script "gap47c_branch_ratio_scan.py"        "Branch partition ratio A/D ~ 7/8"
+run_script "gap47d_iron_selection.py"           "Iron enrichment in accel branch"
+run_script "gap47e_crossover_surface.py"        "Crossover radius phase boundary"
+run_script "gap47f_fermi_geometry.py"           "BRT geometric Fermi constraints (7/7)"
+run_script "gap47g_drake_brt.py"                "BRT-modified Drake equation (8/8)"
+run_script "gap48_seti_stratification.py"       "SETI target stratification"
+run_script "gap48b_exotica_analysis.py"         "Breakthrough Listen Exotica analysis"
+run_script "gap48c_habcat_stratification.py"    "HabCat 17,129 stars (10/10)"
+run_script "gap48d_partition_geometry.py"       "53% triple coincidence"
+run_script "gap48e_fermi_recalculation.py"      "Validated Fermi recalculation (10/10)"
+
+# ── Phase 5d: Antimatter + force unification (~5 min) ────────
+log ""
+log "Phase 5d: Antimatter, forces, capstone"
+log "────────────────────────────────────────"
+run_script "gap49_brt_blackhole.py"             "Universe inside BRT black hole (10/10)"
+run_script "gap49b_seti_triad.py"               "SETI geometric triad (10/10)"
+run_script "gap49c_first_principles.py"         "First-principles derivation (20/20)"
+run_script "gap49d_candidate_planets.py"        "Candidate planets (5/5)"
+run_script "gap49e_quantum_cosmic_web.py"       "Quantum cosmic web (8/8)"
+run_script "gap49f_antimatter_geometry.py"      "Antimatter geometry (12/12)"
+run_script "gap49g_antimatter_boundary.py"      "Antimatter boundary S1 topology (10/10)"
+run_script "gap49h_antimatter_recycling.py"     "Black hole matter recycling (12/12)"
+run_script "gap49i_anti_iron.py"                "Master glyph polarity-independent (11/11)"
+run_script "gap50_force_unification.py"         "Four forces, one glyph (12/12)"
+
+# ── Phase 5e: Capstone — Z=118 + couplings (~2 min) ─────────
+log ""
+log "Phase 5e: Z=118 capstone + coupling constants"
+log "────────────────────────────────────────"
+run_script "gap51_z118_pascal_identity.py"      "Z=118 from Pascal identity at d=4 (20/20)"
+run_script "gap52_grok_z118_absorption.py"      "Grok Z=118 absorption — substrate #10 (11/11)"
+run_script "gap53_higgs_pascal.py"              "Higgs field in Pascal's triangle (16/17)"
+run_script "gap54_luca_pascal.py"               "Genetic code from Pascal at d=4 (26/26)"
+run_script "gap55_coupling_pascal.py"           "Coupling constants from Pascal windows (15/15)"
+run_script "gap56_dual137_uniqueness.py"        "Dual-137 uniqueness — 1/alpha from d=4 (23/23)"
+
 # ── Phase 6: Moderate tier (skip if --light) ──────────────────
 if [[ "$LIGHT_ONLY" -eq 0 ]]; then
   log ""
