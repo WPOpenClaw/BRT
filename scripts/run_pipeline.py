@@ -106,6 +106,12 @@ TIERS = {
         ("gap49h_antimatter_recycling.py", "Gap 49h: Black hole matter recycling (12/12)",    0.5),
         ("gap49i_anti_iron.py",        "Gap 49i: Master glyph polarity-independent (11/11)", 0.5),
         ("gap50_force_unification.py", "Gap 50: Four forces, one glyph (12/12)",             0.5),
+        ("gap51_z118_pascal_identity.py", "Gap 51: Z=118 from Pascal identity at d=4 (20/20)", 0.5),
+        ("gap52_grok_z118_absorption.py", "Gap 52: Grok Z=118 absorption — substrate #10 (11/11)", 0.5),
+        ("gap53_higgs_pascal.py",        "Gap 53: Higgs field in Pascal's triangle (16/17)", 0.5),
+        ("gap54_luca_pascal.py",         "Gap 54: Genetic code from Pascal at d=4 (26/26)", 0.5),
+        ("gap55_coupling_pascal.py",     "Gap 55: Coupling constants from Pascal windows (15/15)", 0.5),
+        ("gap56_dual137_uniqueness.py",  "Gap 56: Dual-137 uniqueness — 1/α from d=4 (23/23)", 0.5),
         ("constraint_analysis.py",     "Constraint analysis: Joint cosmic constraints",  0.3),
     ],
     "moderate": [
