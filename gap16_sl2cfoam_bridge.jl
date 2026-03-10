@@ -125,6 +125,17 @@ println()
 # Initialize sl2cfoam-next
 # ──────────────────────────────────────────────────────────────────────
 
+# sl2cfoam C library looks for 3j/6j/9j hash tables in the current
+# working directory ("root folder" in src/setup.c). We must cd there
+# before calling cinit, then restore the original directory afterward.
+original_dir = pwd()
+if isdir(fastwigxj_path)
+    println("Changing to fastwigxj data directory: $fastwigxj_path")
+    cd(fastwigxj_path)
+else
+    @warn "fastwigxj_path does not exist: $fastwigxj_path"
+end
+
 using SL2Cfoam
 
 # Map accuracy string to SL2Cfoam constant
@@ -142,6 +153,9 @@ max_spin = Int(ceil(maximum(j_values))) + Dl_max
 max_spin = max(max_spin, 100)  # minimum 100 for wigxjpf factorial table headroom
 sl2c_config = SL2Cfoam.Config(VerbosityOff, accuracy, max_spin, 0)
 SL2Cfoam.cinit(fastwigxj_path, gamma, sl2c_config)
+
+# Restore original working directory
+cd(original_dir)
 
 println("sl2cfoam-next initialized successfully.")
 println()
