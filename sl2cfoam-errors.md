@@ -19,6 +19,23 @@ GPU acceleration not available (CUDA.jl or SL2CfoamGPU not installed)
   To enable: julia -e 'using Pkg; Pkg.add("CUDA"); Pkg.add("SL2CfoamGPU")'
   Continuing with CPU (OpenMP threads: 16)
 
+SOLLUTION:
+
+# 1. Install CUDA.jl (big download, one-time)
+julia -e 'using Pkg; Pkg.add("CUDA")'
+julia -e 'using CUDA; println(CUDA.functional()); println(CUDA.name(CUDA.device()))'
+
+# 2. Rebuild sl2cfoam-next with GPU support
+cd /home/dev/sl2cfoam-next
+mkdir -p build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=ON
+make -j$(nproc)
+
+# 3. Verify
+julia gap16_gpu_validation.jl gap16_config.json
+
+TEST: julia -e 'using Pkg; Pkg.add("CUDA"); Pkg.add("SL2CfoamGPU")' to enable CUDA
+
 ======================================================================
 gap16_sl2cfoam_bridge.jl — Full EPRL Vertex via sl2cfoam-next
 ======================================================================
