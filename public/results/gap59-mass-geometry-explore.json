@@ -4,9 +4,9 @@
   "domain": "multi-domain",
   "tier": "light",
   "status": "exploratory",
-  "passed": 28,
+  "passed": 37,
   "failed": 0,
-  "total": 28,
+  "total": 37,
   "results": {
     "anchor": {
       "v_ew": 246220,
