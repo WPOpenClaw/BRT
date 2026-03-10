@@ -30,8 +30,10 @@ try:
 except ImportError:
     HAS_EMCEE = False
 
-# ── JAX GPU acceleration (optional, disable with --no-jax) ───────────
-if '--no-jax' in sys.argv:
+# ── JAX GPU acceleration (optional) ──────────────────────────────────
+# Control via:  --no-jax flag  |  BRT_CUDA=0 (force CPU)  |  BRT_CUDA=1 (force GPU)
+_brt_cuda_env = os.environ.get("BRT_CUDA")
+if '--no-jax' in sys.argv or _brt_cuda_env == "0":
     HAS_JAX = False
     _JAX_BACKEND = None
 else:

@@ -1,0 +1,237 @@
+{
+  "chain_id": "GEO-VERIFY-20260309",
+  "chain_prefix": "GEO-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "geo.Average_Earth_density_[kg_m\u00b3].solace",
+      "chain_id": "GEO-VERIFY-20260309-001",
+      "hash": "851da3153358be651c4a0db45fccd9ae4e746554686d627ada8919ab1daae31a",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Average Earth density [kg/m\u00b3]",
+        "STATUS": "PASS",
+        "DETAIL": "5513 vs 5514 (\u0394=0.02%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "geo.Vp_Vs_ratio_(crust).solace",
+      "chain_id": "GEO-VERIFY-20260309-002",
+      "hash": "0d13d5e8bc4b566797fd7f796b1c256489a757a8b67c31331e2273c9660f5f43",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Vp/Vs ratio (crust)",
+        "STATUS": "PASS",
+        "DETAIL": "1.76 vs 1.76 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "851da3153358be651c4a0db45fccd9ae4e746554686d627ada8919ab1daae31a",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "geo.Poisson's_ratio_(crust).solace",
+      "chain_id": "GEO-VERIFY-20260309-003",
+      "hash": "1cd911dc59b9fff265a20cd729d6b9421f509edc5870e6e9ede379d8056a664a",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Poisson's ratio (crust)",
+        "STATUS": "PASS",
+        "DETAIL": "0.26 vs 0.26 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0d13d5e8bc4b566797fd7f796b1c256489a757a8b67c31331e2273c9660f5f43",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "geo.Age_of_Atlantic_[Myr].solace",
+      "chain_id": "GEO-VERIFY-20260309-004",
+      "hash": "1f3bc20e6b505b38787b64c03523701f017aa18765b121dd67ac8e276c9c65fb",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Age of Atlantic [Myr]",
+        "STATUS": "PASS",
+        "DETAIL": "100 vs 100 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "1cd911dc59b9fff265a20cd729d6b9421f509edc5870e6e9ede379d8056a664a",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "geo.\u00b9\u2074C_decay_constant_[yr\u207b\u00b9].solace",
+      "chain_id": "GEO-VERIFY-20260309-005",
+      "hash": "f2faed6907bee2df57d326d8a153b00d010f5670294a2bfacce8080018e326bb",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "\u00b9\u2074C decay constant [yr\u207b\u00b9]",
+        "STATUS": "PASS",
+        "DETAIL": "0.000120968 vs 0.000120968 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "1f3bc20e6b505b38787b64c03523701f017aa18765b121dd67ac8e276c9c65fb",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "geo.\u00b9\u2074C_after_2_half-lives.solace",
+      "chain_id": "GEO-VERIFY-20260309-006",
+      "hash": "b13b2d3c5b30dca98815a9b9c1f5d52f2672f186b54438543b7d5db3fe19de9a",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "\u00b9\u2074C after 2 half-lives",
+        "STATUS": "PASS",
+        "DETAIL": "0.25 vs 0.25 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f2faed6907bee2df57d326d8a153b00d010f5670294a2bfacce8080018e326bb",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "geo.Isostatic_root_[km].solace",
+      "chain_id": "GEO-VERIFY-20260309-007",
+      "hash": "16bd6146aad4c3c15eb11971412770e3c0103d68946c1cb57626e4fff1ea403d",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Isostatic root [km]",
+        "STATUS": "PASS",
+        "DETAIL": "22.5 vs 22.5 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "b13b2d3c5b30dca98815a9b9c1f5d52f2672f186b54438543b7d5db3fe19de9a",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "geo.Pressure_at_Moho_[GPa].solace",
+      "chain_id": "GEO-VERIFY-20260309-008",
+      "hash": "430e45f7d19d372bf9755d11c356711ae0421520945066c163e4ad4db22ac449",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Pressure at Moho [GPa]",
+        "STATUS": "PASS",
+        "DETAIL": "0.93 vs 0.93 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "16bd6146aad4c3c15eb11971412770e3c0103d68946c1cb57626e4fff1ea403d",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "geo.Temperature_at_Moho_[\u00b0C].solace",
+      "chain_id": "GEO-VERIFY-20260309-009",
+      "hash": "f1e43ea6055319992cdcfbe8672740811836107a4aec2b8d2d1a4adb195b8234",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Temperature at Moho [\u00b0C]",
+        "STATUS": "PASS",
+        "DETAIL": "890 vs 890 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "430e45f7d19d372bf9755d11c356711ae0421520945066c163e4ad4db22ac449",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "geo.Surface_gravity_[m_s\u00b2].solace",
+      "chain_id": "GEO-VERIFY-20260309-010",
+      "hash": "77f14490137034b6465596d3151bcfc8a26470812e55c563a5de60d5aad68dce",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Surface gravity [m/s\u00b2]",
+        "STATUS": "PASS",
+        "DETAIL": "9.82 vs 9.82 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f1e43ea6055319992cdcfbe8672740811836107a4aec2b8d2d1a4adb195b8234",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "geo.Mohs_diamond_quartz_ratio.solace",
+      "chain_id": "GEO-VERIFY-20260309-011",
+      "hash": "b984fa75940aaab68cb5298bd9a1342a8f756b8dc98c5ee7918f631a8f8716e9",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Mohs diamond/quartz ratio",
+        "STATUS": "PASS",
+        "DETAIL": "7.9 vs 7.9 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "77f14490137034b6465596d3151bcfc8a26470812e55c563a5de60d5aad68dce",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "geo.Bulk_modulus_crust_[GPa].solace",
+      "chain_id": "GEO-VERIFY-20260309-012",
+      "hash": "a9da088a24a135a147a8776e769f8b10fc5ba9cb9a9f9f68a2dd93ffacc0e7ee",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Bulk modulus crust [GPa]",
+        "STATUS": "PASS",
+        "DETAIL": "64.8 vs 64.8 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "b984fa75940aaab68cb5298bd9a1342a8f756b8dc98c5ee7918f631a8f8716e9",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "GEO-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:57.683919+00:00"
+}

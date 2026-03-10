@@ -1,0 +1,237 @@
+{
+  "chain_id": "EM-VERIFY-20260309",
+  "chain_prefix": "EM-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "em.c_from_\u03b5\u2080,\u03bc\u2080_[m_s].solace",
+      "chain_id": "EM-VERIFY-20260309-001",
+      "hash": "8b9bc794a94dfffb26204796951286bf296f32d8b0805d2e3f7054bff56af1bd",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "c from \u03b5\u2080,\u03bc\u2080 [m/s]",
+        "STATUS": "PASS",
+        "DETAIL": "2.99792e+08 vs 2.99792e+08 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "em.Impedance_Z\u2080_[\u03a9].solace",
+      "chain_id": "EM-VERIFY-20260309-002",
+      "hash": "fb8c53c72727bef92fa0e09edccc9c243df1becf486bd0abc34d4e5ec7777aec",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Impedance Z\u2080 [\u03a9]",
+        "STATUS": "PASS",
+        "DETAIL": "376.73 vs 376.73 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "8b9bc794a94dfffb26204796951286bf296f32d8b0805d2e3f7054bff56af1bd",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "em.Bohr_magneton_\u03bc_B_[J_T].solace",
+      "chain_id": "EM-VERIFY-20260309-003",
+      "hash": "34fbd099346a7a0100d2a330c1dda1d108eca119ff004f5b114c35a784ef7555",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Bohr magneton \u03bc_B [J/T]",
+        "STATUS": "PASS",
+        "DETAIL": "9.27401e-24 vs 9.27401e-24 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "fb8c53c72727bef92fa0e09edccc9c243df1becf486bd0abc34d4e5ec7777aec",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "em.Nuclear_magneton_\u03bc_N_[J_T].solace",
+      "chain_id": "EM-VERIFY-20260309-004",
+      "hash": "595d517b1c911bfd4523dffbdf4ea68d889cd2d1c9351faab5f92eab173e3b12",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Nuclear magneton \u03bc_N [J/T]",
+        "STATUS": "PASS",
+        "DETAIL": "5.05078e-27 vs 5.05078e-27 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "34fbd099346a7a0100d2a330c1dda1d108eca119ff004f5b114c35a784ef7555",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "em.Classical_electron_radius_[m].solace",
+      "chain_id": "EM-VERIFY-20260309-005",
+      "hash": "53f0f9c7945bffb37355bc9ebe7d4516ab23e30442d1780541fa07c704b20c85",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Classical electron radius [m]",
+        "STATUS": "PASS",
+        "DETAIL": "2.81794e-15 vs 2.81794e-15 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "595d517b1c911bfd4523dffbdf4ea68d889cd2d1c9351faab5f92eab173e3b12",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "em.Thomson_cross-section_[m\u00b2].solace",
+      "chain_id": "EM-VERIFY-20260309-006",
+      "hash": "d55f29417d239ee149ff798d80df32fef5df31a0802f4b0194c29de01ca50478",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Thomson cross-section [m\u00b2]",
+        "STATUS": "PASS",
+        "DETAIL": "6.65246e-29 vs 6.65246e-29 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "53f0f9c7945bffb37355bc9ebe7d4516ab23e30442d1780541fa07c704b20c85",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "em.Magnetic_flux_quantum_[Wb].solace",
+      "chain_id": "EM-VERIFY-20260309-007",
+      "hash": "329b15d2ca2b768fef7fb7365a59cefc7fbaf93c244eb11c6b49565b28fcaac7",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Magnetic flux quantum [Wb]",
+        "STATUS": "PASS",
+        "DETAIL": "2.06783e-15 vs 2.06783e-15 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d55f29417d239ee149ff798d80df32fef5df31a0802f4b0194c29de01ca50478",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "em.Conductance_quantum_[S].solace",
+      "chain_id": "EM-VERIFY-20260309-008",
+      "hash": "a577122526f21a83f81775d0509007697a0b98c50cb54562b1a8c3508677adb7",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Conductance quantum [S]",
+        "STATUS": "PASS",
+        "DETAIL": "7.74809e-05 vs 7.74809e-05 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "329b15d2ca2b768fef7fb7365a59cefc7fbaf93c244eb11c6b49565b28fcaac7",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "em.Skin_depth_Cu_1MHz_[\u03bcm].solace",
+      "chain_id": "EM-VERIFY-20260309-009",
+      "hash": "3df29682a34a20409f2ee56c4ddded91818287390265236a3a82dadec5230d96",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Skin depth Cu 1MHz [\u03bcm]",
+        "STATUS": "PASS",
+        "DETAIL": "65.2 vs 65.2 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a577122526f21a83f81775d0509007697a0b98c50cb54562b1a8c3508677adb7",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "em.Cyclotron_freq_e\u207b_[MHz].solace",
+      "chain_id": "EM-VERIFY-20260309-010",
+      "hash": "26973862501276bab78f3a06ba4b07d7022c513aa4771c5c573143ef6d0505da",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Cyclotron freq e\u207b [MHz]",
+        "STATUS": "PASS",
+        "DETAIL": "1.4 vs 1.4 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "3df29682a34a20409f2ee56c4ddded91818287390265236a3a82dadec5230d96",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "em.Larmor_power_[W].solace",
+      "chain_id": "EM-VERIFY-20260309-011",
+      "hash": "91e8045547d78aa65c5c3c80ce1d0bc84096d5a65fc55da4f9b39a167654c0f3",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Larmor power [W]",
+        "STATUS": "PASS",
+        "DETAIL": "5.70833e-24 vs 5.70833e-24 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "26973862501276bab78f3a06ba4b07d7022c513aa4771c5c573143ef6d0505da",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "em.EM_energy_density_[J_m\u00b3].solace",
+      "chain_id": "EM-VERIFY-20260309-012",
+      "hash": "5669689dcd504700c8dcf517e23cda67575b7fdc17e9d90bd7b4955faaf52cfd",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EM energy density [J/m\u00b3]",
+        "STATUS": "PASS",
+        "DETAIL": "4.42709e-12 vs 4.427e-12 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "91e8045547d78aa65c5c3c80ce1d0bc84096d5a65fc55da4f9b39a167654c0f3",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EM-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:57.260714+00:00"
+}

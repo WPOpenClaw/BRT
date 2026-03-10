@@ -1,0 +1,100 @@
+# Script: gap31c_convergence_bootstrap.py
+# Started: 2026-03-09T18:34:18.868118+00:00
+# Elapsed: 53.3s
+# Return code: 0
+# ============================================================
+
+========================================================================
+gap31c_convergence_bootstrap.py
+Convergence Index Bootstrap — Is +2.75 Stable?
+========================================================================
+
+========================================================================
+  Carbon (74 constants)
+========================================================================
+
+  Point estimate: CI = +3.0171
+    Layer sizes: [24, 49, 74]
+    Match counts: [171, 845, 2118]
+
+  BOOTSTRAP (1000 resamples):
+    Mean CI:       +2.2096
+    Std:           0.3059
+    95% CI:        [+1.6876, +2.8698]
+    Median:        +2.1968
+    Fraction > 0:  100.0%
+
+    Verdict: ROBUST — 95% CI entirely above zero
+
+  LEAVE-ONE-DOMAIN-OUT:
+    [+] Drop    Astrophysics ( 5 lost, 69 left): CI = +2.8606
+    [+] Drop          Atomic ( 6 lost, 68 left): CI = +3.5319
+    [+] Drop    Biochemistry ( 5 lost, 69 left): CI = +3.0523
+    [+] Drop         Bonding ( 9 lost, 65 left): CI = +3.5012
+    [+] Drop       Fullerene (11 lost, 63 left): CI = +3.2167
+    [+] Drop        Geometry ( 7 lost, 67 left): CI = +3.2436
+    [+] Drop        Graphene ( 4 lost, 70 left): CI = +2.9321
+    [+] Drop         Lattice ( 8 lost, 66 left): CI = +3.2824
+    [+] Drop         Nuclear ( 7 lost, 67 left): CI = +3.2811
+    [+] Drop         Organic ( 6 lost, 68 left): CI = +3.3392
+    [+] Drop    Spectroscopy ( 6 lost, 68 left): CI = +3.3862
+
+    Domains with CI > 0: 11/11
+    -> CI is positive regardless of which domain is removed
+
+========================================================================
+  Iron (25 constants)
+========================================================================
+
+  Point estimate: CI = +11.4800
+    Layer sizes: [8, 16, 25]
+    Match counts: [6, 86, 234]
+
+  BOOTSTRAP (1000 resamples):
+    Mean CI:       +2.7283
+    Std:           1.5903
+    95% CI:        [+1.3108, +5.5423]
+    Median:        +2.4438
+    Fraction > 0:  100.0%
+
+    Verdict: ROBUST — 95% CI entirely above zero
+
+  LEAVE-ONE-DOMAIN-OUT:
+    [+] Drop    Astrophysics ( 2 lost, 23 left): CI = +28.2174
+    [+] Drop    Biochemistry ( 2 lost, 23 left): CI = +28.8261
+    [+] Drop  Ferromagnetism ( 3 lost, 22 left): CI = +24.7727
+    [+] Drop      Ionization ( 2 lost, 23 left): CI = +29.1304
+    [+] Drop       Materials ( 2 lost, 23 left): CI = +28.5217
+    [+] Drop       Mossbauer ( 1 lost, 24 left): CI = +11.2222
+    [+] Drop         Nuclear ( 6 lost, 19 left): CI = +4.8026
+    [+] Drop          Phases ( 2 lost, 23 left): CI = +27.0000
+    [+] Drop     Solid_State ( 4 lost, 21 left): CI = +12.2500
+    [+] Drop         Stellar ( 1 lost, 24 left): CI = +11.2222
+
+    Domains with CI > 0: 10/10
+    -> CI is positive regardless of which domain is removed
+
+========================================================================
+COMPARISON: IRON vs CARBON
+========================================================================
+
+    Carbon: CI = +3.0171, boot 95% CI = [+1.6876, +2.8698], P(>0) = 100.0%
+      Iron: CI = +11.4800, boot 95% CI = [+1.3108, +5.5423], P(>0) = 100.0%
+
+========================================================================
+FINDING
+========================================================================
+
+  Convergence index stability under bootstrap resampling:
+  Carbon: CI = +3.0171, boot 95% CI = [+1.6876, +2.8698], P(>0) = 100.0%
+  Iron:   CI = +11.4800, boot 95% CI = [+1.3108, +5.5423], P(>0) = 100.0%
+
+Leave-one-domain-out: Carbon 11/11 positive, Iron 10/10 positive.
+
+  Results -> /home/user/BRT/public/results/gap31c_convergence_bootstrap.json
+  Wall clock: 53.0s
+
+========================================================================
+  Carbon: ROBUST — 95% CI entirely above zero
+  Iron:   ROBUST — 95% CI entirely above zero
+========================================================================

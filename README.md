@@ -270,7 +270,7 @@ Adaptive precision rather than blanket high-precision arithmetic:
 
 ### Pipeline timing
 
-Run `python scripts/run_pipeline.py --tier light` to generate per-script timing data. Results are saved to `results/run_<timestamp>/summary.json` with actual wall-clock seconds per script. The `Timer` context manager in `scripts/constants.py` provides sub-section timing within scripts.
+Run `python scripts/run_pipeline.py --tier light` to generate per-script timing data. Run logs are saved to `logs/run_<timestamp>/summary.json` with actual wall-clock seconds per script. Push logs with `bash push_results.sh`. The `Timer` context manager in `scripts/constants.py` provides sub-section timing within scripts.
 
 ### Structural advantages (not yet benchmarked against external codes)
 

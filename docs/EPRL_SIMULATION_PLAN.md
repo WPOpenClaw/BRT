@@ -39,7 +39,7 @@ If all five hold, the result is novel and scientifically significant; if any fai
 ---
 
 ### Practical next steps I recommend you run this week
-- Add a single reproducible notebook that performs **Experiment 1** (precision convergence) for one representative booster including provenance (commit hash, Python/mpmath precision, runtime). Commit under `results/notebooks/`.  
+- Add a single reproducible notebook that performs **Experiment 1** (precision convergence) for one representative booster including provenance (commit hash, Python/mpmath precision, runtime). Commit under `logs/notebooks/`.  
 - Run a short **normalization audit**: compute a known identity or small‑j analytic limit and include the notebook cell output.  
 - Open an issue titled **"Repro check: j=1/2 suppression — precision & cross‑validation"** listing the five criteria above and assign the precision notebook as the first task.
 
@@ -66,7 +66,7 @@ Run the booster script in a controlled environment (use a conda/venv with mpmath
 
 Create minimal reproducible notebooks
 
-Extract the core numerical pipeline from gap14_eprl_booster.py into a short Jupyter notebook that reproduces one table/figure from the paper. Commit under results/notebooks/.
+Extract the core numerical pipeline from gap14_eprl_booster.py into a short Jupyter notebook that reproduces one table/figure from the paper. Commit under logs/notebooks/.
 
 Automated validation
 
@@ -90,10 +90,10 @@ Refactor heavy scripts into a small library (e.g., src/eprl/boosters.py) with cl
 
 Data provenance
 
-Ensure every dataset and numeric table has a source, date, and exact commit hash used to generate it. Add a results/metadata.json for traceability. 
+Ensure every dataset and numeric table has a source, date, and exact commit hash used to generate it. Add a logs/metadata.json for traceability. 
 
 Midterm roadmap (1–3 months) with milestones
-Milestone A (2 weeks): Reproducible notebook + CI smoke tests. Deliverable: results/notebooks/eprl_booster_repro.ipynb, CI passing on PRs.
+Milestone A (2 weeks): Reproducible notebook + CI smoke tests. Deliverable: logs/notebooks/eprl_booster_repro.ipynb, CI passing on PRs.
 
 Milestone B (6 weeks): Full numeric validation and sensitivity study. Deliverable: reproducible table of 
 𝑉
@@ -150,7 +150,7 @@ Run the booster script in a controlled environment (use a conda/venv with mpmath
 
 Create minimal reproducible notebooks
 
-Extract the core numerical pipeline from gap14_eprl_booster.py into a short Jupyter notebook that reproduces one table/figure from the paper. Commit under results/notebooks/.
+Extract the core numerical pipeline from gap14_eprl_booster.py into a short Jupyter notebook that reproduces one table/figure from the paper. Commit under logs/notebooks/.
 
 Automated validation
 
@@ -174,10 +174,10 @@ Refactor heavy scripts into a small library (e.g., src/eprl/boosters.py) with cl
 
 Data provenance
 
-Ensure every dataset and numeric table has a source, date, and exact commit hash used to generate it. Add a results/metadata.json for traceability. 
+Ensure every dataset and numeric table has a source, date, and exact commit hash used to generate it. Add a logs/metadata.json for traceability. 
 
 Midterm roadmap (1–3 months) with milestones
-Milestone A (2 weeks): Reproducible notebook + CI smoke tests. Deliverable: results/notebooks/eprl_booster_repro.ipynb, CI passing on PRs.
+Milestone A (2 weeks): Reproducible notebook + CI smoke tests. Deliverable: logs/notebooks/eprl_booster_repro.ipynb, CI passing on PRs.
 
 Milestone B (6 weeks): Full numeric validation and sensitivity study. Deliverable: reproducible table of 
 𝑉
@@ -353,7 +353,7 @@ Create a reproducible environment: environment.yml or requirements.txt plus a Do
 
 CI strategy: PRs run fast smoke tests (unit tests + a single low‑precision run). Nightly or scheduled workflows run the full high‑precision scans.
 
-Metadata: add results/metadata.json with commit hash, command line used, precision, and runtime.
+Metadata: add logs/metadata.json with commit hash, command line used, precision, and runtime.
 
 How to interpret a robust confirmation or refutation of the 
 𝑗
@@ -366,7 +366,7 @@ Robust confirmation requires: (a) the suppression persists across precision leve
 Refutation would be: suppression disappears or reverses when precision is increased or when normalization conventions are aligned with references. In that case, the original observation is likely a numerical artefact.
 
 Short prioritized plan for the next two weeks (actionable)
-Day 1–2: Add a small reproducible notebook that runs one booster evaluation at three precision levels and commits it under results/notebooks/. (2–4 hours)
+Day 1–2: Add a small reproducible notebook that runs one booster evaluation at three precision levels and commits it under logs/notebooks/. (2–4 hours)
 
 Day 3–7: Implement modular refactor and one unit test for normalization; add a fast-checks.yml GitHub Action that runs unit tests. (1–2 days)
 

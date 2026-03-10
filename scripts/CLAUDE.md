@@ -19,11 +19,13 @@
     python scripts/run_pipeline.py --tier all         # light+moderate+heavy (88 scripts, excludes sl2cfoam)
     python scripts/run_pipeline.py --tier light --verify  # run tier then test_mstar_propagator + verify_all_claims
     python scripts/run_pipeline.py --gap gap1 gap7    # specific scripts
+    python scripts/run_pipeline.py --tier heavy --cuda # force GPU mode for GPU-capable scripts (gap5,7,19)
+    python scripts/run_pipeline.py --tier heavy --cpu  # force CPU-only mode (disable JAX GPU)
 
 ## Data Flow
 
     gap scripts -> public/results/           (full JSON/PNG output)
-    run_pipeline.py -> results/              (timestamped run logs, gitignored)
+    run_pipeline.py -> logs/                 (timestamped run logs, pushed via push_results.sh)
     export_results.py -> src/data/python-results/ + public/results/  (9 curated app JSONs)
 
 ## Data Files (`data/external/`)

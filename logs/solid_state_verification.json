@@ -1,0 +1,237 @@
+{
+  "chain_id": "SOLIDSTATE-VERIFY-20260309",
+  "chain_prefix": "SOLIDSTATE-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "solidstate.Dulong-Petit_3R_[J_mol\u00b7K].solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-001",
+      "hash": "d192faa21ad23c80b6dfaf4f1988ae1c19c755d1e626b239281877d21f90a975",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Dulong-Petit 3R [J/mol\u00b7K]",
+        "STATUS": "PASS",
+        "DETAIL": "24.94 vs 24.94 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "solidstate.Debye_C_V_Cu(300K)_[J_mol\u00b7K].solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-002",
+      "hash": "dbfb5a6720f4c848550de46b0fd4a2461ac8b62ec86455c32300a0a5780b8ec6",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Debye C_V Cu(300K) [J/mol\u00b7K]",
+        "STATUS": "PASS",
+        "DETAIL": "23.72 vs 24.44 (\u0394=2.95%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d192faa21ad23c80b6dfaf4f1988ae1c19c755d1e626b239281877d21f90a975",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "solidstate.Debye_C_V_Si(300K)_[J_mol\u00b7K].solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-003",
+      "hash": "326332565b31740a28d5c009dd088584f67265374f5dca8ffd2b1ca4a84b5422",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Debye C_V Si(300K) [J/mol\u00b7K]",
+        "STATUS": "PASS",
+        "DETAIL": "20.27 vs 19.99 (\u0394=1.40%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "dbfb5a6720f4c848550de46b0fd4a2461ac8b62ec86455c32300a0a5780b8ec6",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "solidstate.Drude_relaxation_\u03c4_Cu_[s].solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-004",
+      "hash": "4ba2187f43b9646051579b5ee4e44bc595ed555abfad28cc697aecb048638f67",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Drude relaxation \u03c4_Cu [s]",
+        "STATUS": "PASS",
+        "DETAIL": "2.488e-14 vs 2.5e-14 (\u0394=0.48%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "326332565b31740a28d5c009dd088584f67265374f5dca8ffd2b1ca4a84b5422",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "solidstate.Mean_free_path_Cu_[nm].solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-005",
+      "hash": "62a2e111d16d07bc17e7e5a8c559119e61f0866299b2a7588c579a240416d915",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Mean free path Cu [nm]",
+        "STATUS": "PASS",
+        "DETAIL": "39.2 vs 39 (\u0394=0.51%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "4ba2187f43b9646051579b5ee4e44bc595ed555abfad28cc697aecb048638f67",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "solidstate.Thermal_voltage_300K_[mV].solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-006",
+      "hash": "c83e579a9f08415c0481ff16ecca080e2b28dd19648edc87a4555bc2b33c0dde",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Thermal voltage 300K [mV]",
+        "STATUS": "PASS",
+        "DETAIL": "25.85 vs 25.85 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "62a2e111d16d07bc17e7e5a8c559119e61f0866299b2a7588c579a240416d915",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "solidstate.Lorenz_number_[W\u00b7\u03a9_K\u00b2].solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-007",
+      "hash": "30cb262ffb793e4bdf425165f2c5cfc8c4b51bd1cdeb29c4322377391175c971",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Lorenz number [W\u00b7\u03a9/K\u00b2]",
+        "STATUS": "PASS",
+        "DETAIL": "2.443e-08 vs 2.44e-08 (\u0394=0.12%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c83e579a9f08415c0481ff16ecca080e2b28dd19648edc87a4555bc2b33c0dde",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "solidstate.FCC_packing_fraction.solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-008",
+      "hash": "241d74c6f49ce38e232ff2f2d2fe45e774cbfd05c9c5ab837983cd78a2af1ccf",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "FCC packing fraction",
+        "STATUS": "PASS",
+        "DETAIL": "0.7405 vs 0.7405 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "30cb262ffb793e4bdf425165f2c5cfc8c4b51bd1cdeb29c4322377391175c971",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "solidstate.BCC_packing_fraction.solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-009",
+      "hash": "182a95d913e43ce22dcbbb14e06cceda6267b3c4c26997ffc3ffc831796e720c",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "BCC packing fraction",
+        "STATUS": "PASS",
+        "DETAIL": "0.6802 vs 0.6802 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "241d74c6f49ce38e232ff2f2d2fe45e774cbfd05c9c5ab837983cd78a2af1ccf",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "solidstate.Cu_number_density_[m\u207b\u00b3].solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-010",
+      "hash": "a77e13a9b8198436a36da9062a866364b479f32f29d04fb187f69cc71db4d0fd",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Cu number density [m\u207b\u00b3]",
+        "STATUS": "PASS",
+        "DETAIL": "8.46711e+28 vs 8.49e+28 (\u0394=0.27%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "182a95d913e43ce22dcbbb14e06cceda6267b3c4c26997ffc3ffc831796e720c",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "solidstate.Debye_frequency_Cu_[THz].solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-011",
+      "hash": "a2f17da99f0e08ad9f6e7c41e1d513f797a907593e4963039af0235461e1625e",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Debye frequency Cu [THz]",
+        "STATUS": "PASS",
+        "DETAIL": "7.15 vs 7.15 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a77e13a9b8198436a36da9062a866364b479f32f29d04fb187f69cc71db4d0fd",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "solidstate.Intrinsic_n_i_Si_[cm\u207b\u00b3].solace",
+      "chain_id": "SOLIDSTATE-VERIFY-20260309-012",
+      "hash": "0c76002e4096221aafd203aa5a23f940ec67db63e9c18ce4f76537a654bfd414",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Intrinsic n_i Si [cm\u207b\u00b3]",
+        "STATUS": "PASS",
+        "DETAIL": "6.68e+09 vs 1e+10 (\u0394=33.20%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a2f17da99f0e08ad9f6e7c41e1d513f797a907593e4963039af0235461e1625e",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "SOLIDSTATE-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:59.298162+00:00"
+}

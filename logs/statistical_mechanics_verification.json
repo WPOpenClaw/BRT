@@ -1,0 +1,237 @@
+{
+  "chain_id": "STATMECH-VERIFY-20260309",
+  "chain_prefix": "STATMECH-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "statmech.Stefan-Boltzmann_\u03c3_[W_m\u00b2K\u2074].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-001",
+      "hash": "852ae5198f3e9f59ffdff5d4c963802acfc703258a63d4213546a7500278bc6c",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Stefan-Boltzmann \u03c3 [W/m\u00b2K\u2074]",
+        "STATUS": "PASS",
+        "DETAIL": "5.67037e-08 vs 5.67037e-08 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "statmech.Wien_constant_b_[m\u00b7K].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-002",
+      "hash": "08474c7fce48fdcf958a16eed1fd20575ed9d0d647d3392e50610d6e4bcfc466",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Wien constant b [m\u00b7K]",
+        "STATUS": "PASS",
+        "DETAIL": "0.00289777 vs 0.00289777 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "852ae5198f3e9f59ffdff5d4c963802acfc703258a63d4213546a7500278bc6c",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "statmech.Second_radiation_c\u2082_[m\u00b7K].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-003",
+      "hash": "7b270aef1f7a7333174392b6f96400c98403b27006c7452d5ac8da5a997e5b4a",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Second radiation c\u2082 [m\u00b7K]",
+        "STATUS": "PASS",
+        "DETAIL": "0.0143878 vs 0.0143878 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "08474c7fce48fdcf958a16eed1fd20575ed9d0d647d3392e50610d6e4bcfc466",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "statmech.k_B_=_R_N_A_[J_K].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-004",
+      "hash": "45f3d5f3b8b0111beb2d65bb1690b145b4b925304d157ff526a50e13cd6cecbf",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "k_B = R/N_A [J/K]",
+        "STATUS": "PASS",
+        "DETAIL": "1.38065e-23 vs 1.38065e-23 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "7b270aef1f7a7333174392b6f96400c98403b27006c7452d5ac8da5a997e5b4a",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "statmech.Molar_volume_STP_[L].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-005",
+      "hash": "4f638e2d7934f76c09544eb4f7f505d07d5d5ee16c3349a1dc798641c40ac914",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Molar volume STP [L]",
+        "STATUS": "PASS",
+        "DETAIL": "22.414 vs 22.414 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "45f3d5f3b8b0111beb2d65bb1690b145b4b925304d157ff526a50e13cd6cecbf",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "statmech.Radiation_constant_a_[J_m\u00b3K\u2074].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-006",
+      "hash": "670142222168596173262656b4b364d6ea9d3c0f81c003766154e1b5666e6ba8",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Radiation constant a [J/m\u00b3K\u2074]",
+        "STATUS": "PASS",
+        "DETAIL": "7.56573e-16 vs 7.5657e-16 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "4f638e2d7934f76c09544eb4f7f505d07d5d5ee16c3349a1dc798641c40ac914",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "statmech.Fermi_energy_Cu_[eV].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-007",
+      "hash": "55079f9b98307d61011cf0faa2c4d09fec49a52193a73f33e90cce7484f0cd78",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Fermi energy Cu [eV]",
+        "STATUS": "PASS",
+        "DETAIL": "7.04 vs 7.04 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "670142222168596173262656b4b364d6ea9d3c0f81c003766154e1b5666e6ba8",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "statmech.Thermal_\u03bb_N\u2082_300K_[pm].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-008",
+      "hash": "61c6ea925e2d77d75284d386fdc8bce032ed3a165ca5784e6b9dfde1d73936a8",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Thermal \u03bb N\u2082 300K [pm]",
+        "STATUS": "PASS",
+        "DETAIL": "19.04 vs 19.2 (\u0394=0.83%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "55079f9b98307d61011cf0faa2c4d09fec49a52193a73f33e90cce7484f0cd78",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "statmech.BEC_T_c_\u2078\u2077Rb_[nK].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-009",
+      "hash": "fa96c907a55051c47564d173c38550719a9334c83b12f71ff6e3fad44e73b029",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "BEC T_c \u2078\u2077Rb [nK]",
+        "STATUS": "PASS",
+        "DETAIL": "158 vs 170 (\u0394=7.06%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "61c6ea925e2d77d75284d386fdc8bce032ed3a165ca5784e6b9dfde1d73936a8",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "statmech.MB_v_mp_N\u2082_300K_[m_s].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-010",
+      "hash": "16103a88c18da4d9f5174e190ec10a779ea084f0f2a553fcd9c9db10d81a59ee",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "MB v_mp N\u2082 300K [m/s]",
+        "STATUS": "PASS",
+        "DETAIL": "422 vs 422 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "fa96c907a55051c47564d173c38550719a9334c83b12f71ff6e3fad44e73b029",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "statmech.First_radiation_c\u2081_[W\u00b7m\u00b2].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-011",
+      "hash": "b0e1f71b3abd3ea890cbf192c0bca4ccd142f009802188839668e2ac98a3338e",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "First radiation c\u2081 [W\u00b7m\u00b2]",
+        "STATUS": "PASS",
+        "DETAIL": "3.74177e-16 vs 3.74177e-16 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "16103a88c18da4d9f5174e190ec10a779ea084f0f2a553fcd9c9db10d81a59ee",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "statmech.Solar_luminosity_L\u2609_[W].solace",
+      "chain_id": "STATMECH-VERIFY-20260309-012",
+      "hash": "c018acfdfdcaa4d6cce455ae41689aab846c873f5a8acf9a1547f3a0dfd03cca",
+      "timestamp": "2026-03-09T18:32:59Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Solar luminosity L\u2609 [W]",
+        "STATUS": "PASS",
+        "DETAIL": "3.85101e+26 vs 3.828e+26 (\u0394=0.60%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "b0e1f71b3abd3ea890cbf192c0bca4ccd142f009802188839668e2ac98a3338e",
+        "TIMESTAMP": "2026-03-09T18:32:59Z",
+        "CHAIN ID": "STATMECH-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:59.439622+00:00"
+}

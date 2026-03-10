@@ -1,0 +1,247 @@
+# Script: gap44d_pisano_node.py
+# Started: 2026-03-09T18:36:20.040222+00:00
+# Elapsed: 0.1s
+# Return code: 0
+# ============================================================
+
+========================================================================
+gap44d_pisano_node.py
+Fibonacci Period = Node Symmetry: Why π(9) = 24 = 4!
+========================================================================
+
+────────────────────────────────────────────────────────────────────────
+PART 1: Pisano Periods π(m) for m = 2..30
+────────────────────────────────────────────────────────────────────────
+
+     m    π(m)         Factorization  BRT connection
+     2       3                     3  
+     3       8                 2×2×2  2×4 = n_eff(Δl=0)
+     4       6                   2×3  C(4,2) = n_eff
+     5      20                 2×2×5  4×5 = d×(d+1)
+     6      24               2×2×2×3  4! = |S₄| = node symmetry
+     7      16               2×2×2×2  
+     8      12                 2×2×3  fermion types
+     9      24               2×2×2×3  4! = |S₄| = node symmetry
+    10      60               2×2×3×5  5!/2 = |A₅|
+    11      10                   2×5  C(5,2) = simplex edges
+    12      24               2×2×2×3  4! = |S₄| = node symmetry
+    13      28                 2×2×7  
+    14      48             2×2×2×2×3  2×24 = 2×|S₄|
+    15      40               2×2×2×5  
+    16      24               2×2×2×3  4! = |S₄| = node symmetry
+    17      36               2×2×3×3  
+    18      24               2×2×2×3  4! = |S₄| = node symmetry
+    19      18                 2×3×3  
+    20      60               2×2×3×5  5!/2 = |A₅|
+    21      16               2×2×2×2  
+    22      30                 2×3×5  5! / 4 = |S₅|/4
+    23      48             2×2×2×2×3  2×24 = 2×|S₄|
+    24      24               2×2×2×3  4! = |S₄| = node symmetry
+    25     100               2×2×5×5  
+    26      84               2×2×3×7  
+    27      72             2×2×2×3×3  
+    28      48             2×2×2×2×3  2×24 = 2×|S₄|
+    29      14                   2×7  
+    30     120             2×2×2×3×5  5! = |S₅|
+
+  [PASS] π(9) = 24 = 4!
+         Pisano period mod 9 = node symmetry group order
+────────────────────────────────────────────────────────────────────────
+PART 2: Why π(9) = 24 — The Proof
+────────────────────────────────────────────────────────────────────────
+
+  π(3) = 8
+  π(9) = π(3²) = 3 × π(3) = 3 × 8 = 24
+  Verify: π(9) = 24 ✓
+
+  So: 24 = 3 × 8
+  Where:
+    3 = prime base (# of generations, # of colors, SU(2) dim)
+    8 = π(3) = Pisano period mod 3 = n_eff(Δl=0) = 2 × valence
+
+  [PASS] π(9) = 3 × π(3) = 3 × 8
+         Wall's theorem: π(p²) = p × π(p)
+  F_n mod 3 (first 24 terms):
+    [0, 1, 1, 2, 0, 2, 2, 1, 0, 1, 1, 2, 0, 2, 2, 1, 0, 1, 1, 2, 0, 2, 2, 1]
+  Period: [0, 1, 1, 2, 0, 2, 2, 1] (length 8)
+
+  π(3) = 8 = 2 × 4 = 2 × (node valence)
+  In EPRL: 4-valent node, each edge has 2 orientations → 8 modes
+  This is n_eff(Δl=0) = 8 (independent boosts before pairwise activation)
+
+  [PASS] π(3) = 8 = 2 × valence = n_eff(Δl=0)
+         Fibonacci mod 3 period = independent boost count
+────────────────────────────────────────────────────────────────────────
+PART 3: Pisano Spectrum — BRT Numbers Everywhere
+────────────────────────────────────────────────────────────────────────
+
+     m    π(m)  Identity
+     2       3  3 = generations  ✓
+     3       8  8 = 2×valence = n_eff(Δl=0)  ✓
+     4       6  6 = C(4,2) = n_eff  ✓
+     5      20  20 = C(6,3) = 4-simplex triangles in 5D  ✓
+     6      24  24 = 4! = |S₄|  ✓
+     7      16  16 = 2^4  ✓
+     8      12  12 = fermion types = gauge bosons  ✓
+     9      24  24 = 4! = |S₄|  ✓
+    10      60  60 = 5!/2 = |A₅| = alternating group  ✓
+    11      10  10 = C(5,2)  ✓
+    12      24  24 = 4! = |S₄|  ✓
+    14      48  48 = 2×24 = 2×|S₄|  ✓
+    16      24  24 = 4! = |S₄|  ✓
+    18      24  24 = 4! = |S₄|  ✓
+    20      60  60 = 5!/2 = |A₅|  ✓
+
+  Pisano period values (m=2..30): [3, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 30, 36, 40, 48, 60, 72, 84, 100, 120]
+  BRT structural numbers: [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 24, 32, 48, 60, 120]
+  Intersection: [3, 6, 8, 10, 12, 16, 20, 24, 48, 60, 120]
+  11/20 Pisano values are BRT numbers
+
+  [PASS] Most Pisano periods are BRT structural numbers
+         11/20
+────────────────────────────────────────────────────────────────────────
+PART 4: The Number 24 — Universality
+────────────────────────────────────────────────────────────────────────
+
+  Moduli with π(m) = 24: [6, 9, 12, 16, 18, 24]
+  Count: 6
+
+  Most common Pisano periods (m=2..30):
+    π =   24  appears 6× for m = [6, 9, 12, 16, 18, 24]
+    π =   48  appears 3× for m = [14, 23, 28]
+    π =   16  appears 2× for m = [7, 21]
+    π =   60  appears 2× for m = [10, 20]
+    π =    3  appears 1× for m = [2]
+    π =    8  appears 1× for m = [3]
+    π =    6  appears 1× for m = [4]
+    π =   20  appears 1× for m = [5]
+
+  [PASS] 24 is the most common Pisano period
+         π=24 appears 6× (most frequent)
+  WHY 24 IS UNIVERSAL:
+
+  The Fibonacci recurrence is a 2×2 matrix iteration:
+    [F_{n+1}]   [1 1] [F_n  ]
+    [F_n    ] = [1 0] [F_{n-1}]
+
+  Pisano period π(m) = order of [[1,1],[1,0]] in GL(2, Z/mZ)
+
+  For m = 9:
+    The Fibonacci matrix has order 24 in GL(2, Z/9Z)
+    24 = 4! = |S₄|
+
+  The connection to EPRL:
+    The EPRL node is a 4-valent vertex (tetrahedron)
+    Its symmetry group is S₄ with |S₄| = 24
+    The Fibonacci recurrence mod 9 completes one full cycle
+    in EXACTLY |S₄| steps
+
+  This means: the Fibonacci sequence's modular arithmetic
+  'knows' about the symmetry of the 4-simplex node.
+  The recurrence (addition) and the geometry (simplex)
+  share the same algebraic period.
+
+────────────────────────────────────────────────────────────────────────
+PART 5: Pisano Periods Match the 4-Simplex f-vector
+────────────────────────────────────────────────────────────────────────
+
+  4-simplex f-vector elements as Pisano periods:
+    f =   5 (    vertices):  not a Pisano period
+    f =  10 (       edges):  π(m) = 10 for m = [11]
+    f =  10 (   triangles):  π(m) = 10 for m = [11]
+    f =   5 (  tetrahedra):  not a Pisano period
+    f =   1 (        cell):  not a Pisano period
+
+  [PASS] C(5,2) = 10 is a Pisano period
+         π(11) = 10 = simplex edges = simplex triangles
+────────────────────────────────────────────────────────────────────────
+PART 6: Pisano Glyph — Ratio Scan of the Period Spectrum
+────────────────────────────────────────────────────────────────────────
+
+  Pisano periods computed: 49 (m=2..50)
+  Pairs: 1176, Matches: 577
+
+  PISANO GLYPH (top 10):
+             1/2  0.1231  (71 matches)
+       C(5,2)=10  0.1213  (70 matches)
+             1/5  0.1023  (59 matches)
+             1/3  0.0867  (50 matches)
+             1/4  0.0815  (47 matches)
+             3/2  0.0659  (38 matches)
+        C(4,2)=6  0.0641  (37 matches)
+             4/3  0.0624  (36 matches)
+             2/3  0.0624  (36 matches)
+             1/6  0.0555  (32 matches)
+
+  Pisano glyph dominant: 1/2
+
+  [PASS] Pisano glyph has structure
+         dominant: 1/2, 577 matches
+────────────────────────────────────────────────────────────────────────
+PART 7: The Complete Geometric Hierarchy
+────────────────────────────────────────────────────────────────────────
+
+  HIERARCHY OF GEOMETRIC OBJECTS:
+
+  ┌──────────────────────────────────────────────────────────┐
+  │ MASTER:  Pascal's triangle (3 views)                     │
+  │   Direct: C(n,k)  → structural numbers (44/44)          │
+  │   Fibonacci: antidiagonals → φ → continuous geometry     │
+  │   Tesla: mod 3/9 → Sierpinski → symmetry selection      │
+  │                                                          │
+  │ FIBONACCI BRIDGE:                                        │
+  │   Pisano periods encode BRT structure:                   │
+  │     π(3)  = 8  = n_eff(Δl=0) = independent boosts      │
+  │     π(4)  = 6  = C(4,2) = coupling channels             │
+  │     π(9)  = 24 = 4! = |S₄| = node symmetry             │
+  │     π(10) = 60 = |A₅| = alternating group               │
+  │     π(11) = 10 = C(5,2) = simplex edges                 │
+  │   The Fibonacci recurrence mod m 'knows' the simplex.    │
+  │                                                          │
+  │ GRANDFATHER: Pascal at d=4                               │
+  │   Row 4: {1,4,6,4,1} = EPRL node                       │
+  │   Row 5: {1,5,10,10,5,1} = 4-simplex (sum = 32)        │
+  │                                                          │
+  │ PARENT: Periodic table                                   │
+  │   Block capacities {2,6,10,14} from C(n,2)              │
+  │   Total = 32 = 2^5. Z = 118.                            │
+  │                                                          │
+  │ CHILDREN: Element glyphs (Fe, C, Si, ...)               │
+  │   Fe dominant: 7/8 = α_k                                │
+  │   Cross-element cos > 0.6 (universal fingerprint)       │
+  │                                                          │
+  │ METRIC: ΔS = tanh(σ) < 1                                │
+  │   Unique bounded composition (gap37, 16/16)              │
+  │   Emergence at ⟨|ΔS|⟩ = 0.800 (gap40c)                 │
+  └──────────────────────────────────────────────────────────┘
+
+  THE LOOP CLOSES:
+
+  View 1 (Direct) → C(n,k) → structural numbers
+  View 2 (Fibonacci) → Pisano periods
+  View 3 (Tesla/mod) → digital root periods
+
+  Pisano periods ARE structural numbers:
+    π(4) = 6 = C(4,2)  [View 1]
+    π(9) = 24 = 4!     [View 3: digital root period]
+    π(11) = 10 = C(5,2) [View 1]
+
+  The three views are not independent. They are connected
+  by the Fibonacci recurrence, which is a 2×2 matrix in GL(2,Z/mZ).
+  The ORDER of this matrix mod m gives the Pisano period.
+  These orders ARE the simplex combinatorics.
+
+  Pascal's triangle generates:
+    • the numbers (binomial coefficients)
+    • the growth law (Fibonacci antidiagonals)
+    • the symmetry periods (Pisano periods)
+  All from a single rule: C(n,k) = C(n-1,k-1) + C(n-1,k).
+
+  [PASS] Three views form a closed loop
+         Pisano periods bridge Fibonacci (View 2) to simplex (View 1)
+
+════════════════════════════════════════════════════════════════════════
+  RESULTS: 8/8 PASS
+════════════════════════════════════════════════════════════════════════
+
+  Exported: /home/user/BRT/public/results/gap44d_pisano_node.json

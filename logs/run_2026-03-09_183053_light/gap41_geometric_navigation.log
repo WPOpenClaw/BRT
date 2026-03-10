@@ -1,0 +1,24 @@
+# Script: gap41_geometric_navigation.py
+# Started: 2026-03-09T18:36:19.063911+00:00
+# Elapsed: 0.1s
+# Return code: 1
+# ============================================================
+
+======================================================================
+gap41: Non-Neural Substrate Verification
+Deterministic graph traversal of .solace chain structure
+======================================================================
+
+Loaded 3 blocks from public/results/gap40_hexalogy.json
+
+Traceback (most recent call last):
+  File "/home/user/BRT/gap41_geometric_navigation.py", line 421, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/BRT/gap41_geometric_navigation.py", line 291, in main
+    scrambled = [blocks[i] for i in scrambled_order]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/BRT/gap41_geometric_navigation.py", line 291, in <listcomp>
+    scrambled = [blocks[i] for i in scrambled_order]
+                 ~~~~~~^^^
+IndexError: list index out of range

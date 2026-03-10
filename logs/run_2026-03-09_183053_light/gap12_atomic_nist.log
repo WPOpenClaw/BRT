@@ -1,0 +1,121 @@
+# Script: gap12_atomic_nist.py
+# Started: 2026-03-09T18:31:14.081131+00:00
+# Elapsed: 6.2s
+# Return code: 0
+# ============================================================
+
+======================================================================
+gap12_atomic_nist.py — BRT Atomic Sector Validation
+======================================================================
+Data: NIST first ionization energies, Z = 1–118
+N = 118 elements
+IE range: 3.89 – 24.59 eV
+IE mean:  7.97 ± 3.15 eV
+
+Fitting models (σ = 0.5 eV conservative)...
+----------------------------------------------------------------------
+  BRT-A: IE₀(1 - c₁·tanh(α'Z+σ₀))           k=4  RMSE= 2.675 eV  χ²/dof= 29.623  AIC=  3385.0  BIC=  3396.1
+  BRT-B: k/(1+mZ+nZ²) [supp claim]          k=3  RMSE= 2.668 eV  χ²/dof= 29.215  AIC=  3365.7  BIC=  3374.0
+  BRT-C: a + b·tanh(α'Z+σ₀)                 k=4  RMSE= 2.675 eV  χ²/dof= 29.623  AIC=  3385.0  BIC=  3396.1
+  Null-1: Poly(2) a+bZ+cZ²                  k=3  RMSE= 2.713 eV  χ²/dof= 30.210  AIC=  3480.1  BIC=  3488.4
+  Null-2: Poly(3) a+bZ+cZ²+dZ³              k=4  RMSE= 2.687 eV  χ²/dof= 29.902  AIC=  3416.8  BIC=  3427.9
+  Null-3: Padé a/(1+bZ+cZ²)                 k=3  RMSE= 2.668 eV  χ²/dof= 29.215  AIC=  3365.7  BIC=  3374.0
+  Null-4: Power a·Z^b + c                   k=3  RMSE= 2.711 eV  χ²/dof= 30.170  AIC=  3475.5  BIC=  3483.8
+  Periodic: trend + sin(2πZ/P)              k=6  RMSE= 2.609 eV  χ²/dof= 28.686  AIC=  3224.8  BIC=  3241.4
+  Periodic-2: trend + P8 + P18              k=8  RMSE= 2.679 eV  χ²/dof= 30.798  AIC=  3403.8  BIC=  3425.9
+
+  Baseline: mean IE                         k=0  RMSE= 3.148 eV  χ²/dof= 39.641
+
+======================================================================
+RANKING BY AIC (lower = better)
+======================================================================
+  1. Periodic: trend + sin(2πZ/P)              k=6  AIC=  3224.8  ΔAIC=   +0.0 ← BEST
+  2. BRT-B: k/(1+mZ+nZ²) [supp claim]          k=3  AIC=  3365.7  ΔAIC= +140.9 [BRT]
+  3. Null-3: Padé a/(1+bZ+cZ²)                 k=3  AIC=  3365.7  ΔAIC= +140.9
+  4. BRT-A: IE₀(1 - c₁·tanh(α'Z+σ₀))           k=4  AIC=  3385.0  ΔAIC= +160.2 [BRT]
+  5. BRT-C: a + b·tanh(α'Z+σ₀)                 k=4  AIC=  3385.0  ΔAIC= +160.2 [BRT]
+  6. Periodic-2: trend + P8 + P18              k=8  AIC=  3403.8  ΔAIC= +179.0
+  7. Null-2: Poly(3) a+bZ+cZ²+dZ³              k=4  AIC=  3416.8  ΔAIC= +192.0
+  8. Null-4: Power a·Z^b + c                   k=3  AIC=  3475.5  ΔAIC= +250.7
+  9. Null-1: Poly(2) a+bZ+cZ²                  k=3  AIC=  3480.1  ΔAIC= +255.3
+
+======================================================================
+RANKING BY BIC (lower = better, penalizes complexity more)
+======================================================================
+  1. Periodic: trend + sin(2πZ/P)              k=6  BIC=  3241.4  ΔBIC=   +0.0 ← BEST
+  2. BRT-B: k/(1+mZ+nZ²) [supp claim]          k=3  BIC=  3374.0  ΔBIC= +132.6 [BRT]
+  3. Null-3: Padé a/(1+bZ+cZ²)                 k=3  BIC=  3374.0  ΔBIC= +132.6
+  4. BRT-A: IE₀(1 - c₁·tanh(α'Z+σ₀))           k=4  BIC=  3396.1  ΔBIC= +154.7 [BRT]
+  5. BRT-C: a + b·tanh(α'Z+σ₀)                 k=4  BIC=  3396.1  ΔBIC= +154.7 [BRT]
+  6. Periodic-2: trend + P8 + P18              k=8  BIC=  3425.9  ΔBIC= +184.5
+  7. Null-2: Poly(3) a+bZ+cZ²+dZ³              k=4  BIC=  3427.9  ΔBIC= +186.5
+  8. Null-4: Power a·Z^b + c                   k=3  BIC=  3483.8  ΔBIC= +242.4
+  9. Null-1: Poly(2) a+bZ+cZ²                  k=3  BIC=  3488.4  ΔBIC= +247.0
+
+======================================================================
+HEAD-TO-HEAD COMPARISONS (same parameter count)
+======================================================================
+
+  3-parameter models:
+    BRT-B:   RMSE = 2.668 eV  χ²/dof = 29.215
+    Null-3: Padé a/(1+bZ+cZ²)       RMSE = 2.668 eV  χ²/dof = 29.215  (Δ = +0.000, BRT better)
+    Null-4: Power a·Z^b + c         RMSE = 2.711 eV  χ²/dof = 30.170  (Δ = -0.043, BRT better)
+    Null-1: Poly(2) a+bZ+cZ²        RMSE = 2.713 eV  χ²/dof = 30.210  (Δ = -0.045, BRT better)
+
+  4-parameter models:
+    BRT-A: IE₀(1 - c₁·tanh(α'Z+σ₀))           RMSE = 2.675 eV
+    BRT-C: a + b·tanh(α'Z+σ₀)                 RMSE = 2.675 eV
+    Null-2: Poly(3) a+bZ+cZ²+dZ³              RMSE = 2.687 eV
+
+======================================================================
+PERIODIC STRUCTURE ANALYSIS
+======================================================================
+  Noble gas IE:  ['24.6', '21.6', '15.8', '14.0', '12.1', '10.7']
+  Alkali IE:     ['5.4', '5.1', '4.3', '4.2', '3.9', '4.1']
+  Peak-to-trough ratio: 6.3×
+  This periodic structure spans 20.7 eV
+  → ANY smooth monotonic model CANNOT capture this by construction
+
+  FFT dominant period in detrended IE: 118.0 elements
+  (Expected: ~8 for rows 2-3, ~18 for rows 4-5)
+
+  Total IE variance:              9.91 eV²
+  Best smooth model residual var: 7.12 eV²  (71.8% unexplained)
+  Best periodic model resid var:  6.81 eV²  (68.7% unexplained)
+  → Periodic structure accounts for 3.1% of total variance
+
+======================================================================
+VERDICT
+======================================================================
+
+  Best BRT model: BRT-B: k/(1+mZ+nZ²) [supp claim]
+    RMSE = 2.668 eV, χ²/dof = 29.215, AIC = 3365.7
+
+  Best null (≤3 params): Null-3: Padé a/(1+bZ+cZ²)
+    RMSE = 2.668 eV, χ²/dof = 29.215, AIC = 3365.7
+
+  Best null (any): Periodic: trend + sin(2πZ/P)
+    RMSE = 2.609 eV, χ²/dof = 28.686, AIC = 3224.8
+
+  ΔAIC(BRT − null, same k) = +0.0
+  ΔBIC(BRT − null, same k) = +0.0
+  AIC interpretation: No significant difference
+
+  NOTE: BRT-B k/(1+mZ+nZ²) IS the Padé null model — same formula.
+  The 'BRT' label adds no physics; it's just a rational function.
+
+  ------------------------------------------------------------
+
+  OVERALL VERDICT: FAIL
+  Reason: BRT model is statistically indistinguishable from a generic null model of equal complexity. ΔS = tanh(σ) adds no explanatory power beyond generic curve fitting.
+
+  Recommendation: The atomic sector should be labeled as
+  'illustrative analogy' not 'empirical test'. The BRT tanh
+  bound has no special role here — any smooth function of Z
+  fits equally well (or better). The periodic table's structure
+  comes from quantum shell filling, not from any drift variable.
+
+======================================================================
+Done.
+
+  Results -> /home/user/BRT/public/results/gap12_atomic_nist.json

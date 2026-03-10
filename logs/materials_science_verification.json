@@ -1,0 +1,237 @@
+{
+  "chain_id": "MATSCI-VERIFY-20260309",
+  "chain_prefix": "MATSCI-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "matsci.Shear_modulus_steel_[GPa].solace",
+      "chain_id": "MATSCI-VERIFY-20260309-001",
+      "hash": "f922112c10b8f2d2daf6623ded94607046b84fd0ae45fdf2ce7148a1f71a69e7",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Shear modulus steel [GPa]",
+        "STATUS": "PASS",
+        "DETAIL": "76.9 vs 76.9 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "matsci.Bulk_modulus_steel_[GPa].solace",
+      "chain_id": "MATSCI-VERIFY-20260309-002",
+      "hash": "8dd267e2105c4bba1125a26139ca9441498cf44e94ebed2b0ae5a5cf65f3baef",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Bulk modulus steel [GPa]",
+        "STATUS": "PASS",
+        "DETAIL": "166.7 vs 166.7 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f922112c10b8f2d2daf6623ded94607046b84fd0ae45fdf2ce7148a1f71a69e7",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "matsci.Thermal_strain_steel_[%].solace",
+      "chain_id": "MATSCI-VERIFY-20260309-003",
+      "hash": "f4c0708667b6d0a5a5cf3cc21743abad78c8322f687f0e934b3c55fb02291739",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Thermal strain steel [%]",
+        "STATUS": "PASS",
+        "DETAIL": "0.12 vs 0.12 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "8dd267e2105c4bba1125a26139ca9441498cf44e94ebed2b0ae5a5cf65f3baef",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "matsci.Thermal_stress_steel_[MPa].solace",
+      "chain_id": "MATSCI-VERIFY-20260309-004",
+      "hash": "7bf5344a415ebbfc78215b8d3699e8045ccc99137c06a96495da72c9c99e2d0e",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Thermal stress steel [MPa]",
+        "STATUS": "PASS",
+        "DETAIL": "240 vs 240 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f4c0708667b6d0a5a5cf3cc21743abad78c8322f687f0e934b3c55fb02291739",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "matsci.Diffusion_D(C_Fe,500\u00b0C).solace",
+      "chain_id": "MATSCI-VERIFY-20260309-005",
+      "hash": "403e5f80d2c54d81850f0d446cea9ed16f051e1adc7de7cd6df15b0612f9f441",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Diffusion D(C/Fe,500\u00b0C)",
+        "STATUS": "PASS",
+        "DETAIL": "2.44136e-12 vs 2.44136e-12 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "7bf5344a415ebbfc78215b8d3699e8045ccc99137c06a96495da72c9c99e2d0e",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "matsci.Diffusion_distance_1hr_[\u03bcm].solace",
+      "chain_id": "MATSCI-VERIFY-20260309-006",
+      "hash": "e58bb7037f1da7388cc7441d5e1f00905395d57192102f5fdd12cad810184932",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Diffusion distance 1hr [\u03bcm]",
+        "STATUS": "PASS",
+        "DETAIL": "93.7 vs 93.7 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "403e5f80d2c54d81850f0d446cea9ed16f051e1adc7de7cd6df15b0612f9f441",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "matsci.Specific_stiffness_Al_steel.solace",
+      "chain_id": "MATSCI-VERIFY-20260309-007",
+      "hash": "5ef1d3e4e1075621327067081dcc4214214252c07e2f42b2b5593408bd243595",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Specific stiffness Al/steel",
+        "STATUS": "PASS",
+        "DETAIL": "1 vs 1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e58bb7037f1da7388cc7441d5e1f00905395d57192102f5fdd12cad810184932",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "matsci.Critical_crack_length_[mm].solace",
+      "chain_id": "MATSCI-VERIFY-20260309-008",
+      "hash": "cabb41d933561cad4ef56db158021c6432838b2e4cba62c5cb46ab25849d5909",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Critical crack length [mm]",
+        "STATUS": "PASS",
+        "DETAIL": "6.5 vs 6.5 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "5ef1d3e4e1075621327067081dcc4214214252c07e2f42b2b5593408bd243595",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "matsci.UTS_from_Brinell_HB_[MPa].solace",
+      "chain_id": "MATSCI-VERIFY-20260309-009",
+      "hash": "68019462fce2543cb3c50e71a3b966e4a044f4c017f52be5da73506f21b838e7",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "UTS from Brinell HB [MPa]",
+        "STATUS": "PASS",
+        "DETAIL": "417 vs 417 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "cabb41d933561cad4ef56db158021c6432838b2e4cba62c5cb46ab25849d5909",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "matsci.Bulk_modulus_rubber_[GPa].solace",
+      "chain_id": "MATSCI-VERIFY-20260309-010",
+      "hash": "3f4ef12c66e0c21ed31d1cd6d204f9e673a8eda708df3e969a1dd6cc301aa535",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Bulk modulus rubber [GPa]",
+        "STATUS": "PASS",
+        "DETAIL": "1.67 vs 1.67 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "68019462fce2543cb3c50e71a3b966e4a044f4c017f52be5da73506f21b838e7",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "matsci.Composite_E_(rule_of_mix)_[GPa.solace",
+      "chain_id": "MATSCI-VERIFY-20260309-011",
+      "hash": "06c3875e25a48cd828ea385dfe21aa10bc0ea76e6ad8c22a102482f86fcdd89c",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Composite E (rule of mix) [GPa]",
+        "STATUS": "PASS",
+        "DETAIL": "139.4 vs 139.4 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "3f4ef12c66e0c21ed31d1cd6d204f9e673a8eda708df3e969a1dd6cc301aa535",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "matsci.Thermal_cond._Cu_steel_ratio.solace",
+      "chain_id": "MATSCI-VERIFY-20260309-012",
+      "hash": "d59ed4acda5f6091c8810b0977c9bea103db96f08f017e098207ad8e2f1b5107",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Thermal cond. Cu/steel ratio",
+        "STATUS": "PASS",
+        "DETAIL": "8 vs 8 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "06c3875e25a48cd828ea385dfe21aa10bc0ea76e6ad8c22a102482f86fcdd89c",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "MATSCI-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:57.806482+00:00"
+}

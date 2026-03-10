@@ -1,0 +1,237 @@
+{
+  "chain_id": "NUCLEAR-VERIFY-20260309",
+  "chain_prefix": "NUCLEAR-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "nuclear.SEMF_B_A_Fe-56_[MeV].solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-001",
+      "hash": "38c5e19d08adbb4ac8ca31e7c30013d6f23ba493570654498caf8dcc65922368",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "SEMF B/A Fe-56 [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "8.8426 vs 8.7903 (\u0394=0.59%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "nuclear.SEMF_B_A_Pb-208_[MeV].solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-002",
+      "hash": "05f3c1d708cb25d9a099a8b609c5615aa348c8bad1c808a53b7b46ae38f61d82",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "SEMF B/A Pb-208 [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "7.8414 vs 7.8675 (\u0394=0.33%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "38c5e19d08adbb4ac8ca31e7c30013d6f23ba493570654498caf8dcc65922368",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "nuclear.SEMF_B_A_U-238_[MeV].solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-003",
+      "hash": "3d289cd51ce94c3e155e4db1529514941a49c4efa4dde6f32eb87beaea20b412",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "SEMF B/A U-238 [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "7.6109 vs 7.5701 (\u0394=0.54%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "05f3c1d708cb25d9a099a8b609c5615aa348c8bad1c808a53b7b46ae38f61d82",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "nuclear.Nuclear_radius_Pb-208_[fm].solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-004",
+      "hash": "9d6f4d2b8f4f7d1cd1149a55a924297416f2fc0967deb309368ad4ed102efab9",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Nuclear radius Pb-208 [fm]",
+        "STATUS": "PASS",
+        "DETAIL": "7.11 vs 7.11 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "3d289cd51ce94c3e155e4db1529514941a49c4efa4dde6f32eb87beaea20b412",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "nuclear.Neutron_\u03b2-decay_Q_[MeV].solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-005",
+      "hash": "7c3bb6660c033793529401e72b53cfb16450f09c3a1562e7807ee7410bf6088a",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Neutron \u03b2-decay Q [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "0.782 vs 0.782 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "9d6f4d2b8f4f7d1cd1149a55a924297416f2fc0967deb309368ad4ed102efab9",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "nuclear.SEMF_peak_B_A_location.solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-006",
+      "hash": "e239246f753e3070a3c7045668107062fbdb84719d5e29eef554aaa452f7032c",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "SEMF peak B/A location",
+        "STATUS": "PASS",
+        "DETAIL": "58 in [56, 62]",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "7c3bb6660c033793529401e72b53cfb16450f09c3a1562e7807ee7410bf6088a",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "nuclear.Nuclear_density_[kg_m\u00b3].solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-007",
+      "hash": "040e8ef02e9826b360adaa23252194c31db7f420d44fc7cb269219a98740bc45",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Nuclear density [kg/m\u00b3]",
+        "STATUS": "PASS",
+        "DETAIL": "2.29412e+17 vs 2.3e+17 (\u0394=0.26%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e239246f753e3070a3c7045668107062fbdb84719d5e29eef554aaa452f7032c",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "nuclear.Coulomb_barrier_p+p_[MeV].solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-008",
+      "hash": "ff47b3a5b0fa84da18298329352d468e0570797aa55d80e30d13df43e9c54885",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Coulomb barrier p+p [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "0.6 vs 0.6 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "040e8ef02e9826b360adaa23252194c31db7f420d44fc7cb269219a98740bc45",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "nuclear.Geometric_\u03c3_Fe-56_[barn].solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-009",
+      "hash": "828daef4ff21ccaa72365f6532029544bb8509db6b415385f71af6f30010b138",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Geometric \u03c3 Fe-56 [barn]",
+        "STATUS": "PASS",
+        "DETAIL": "0.662 in [0.3, 1.5]",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "ff47b3a5b0fa84da18298329352d468e0570797aa55d80e30d13df43e9c54885",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "nuclear.Valley_of_stability_Z(A=208).solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-010",
+      "hash": "23b4e6d782d58f3d54e80517bb40e0ed4fe99f1726c93163b9b637397356cb79",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Valley of stability Z(A=208)",
+        "STATUS": "PASS",
+        "DETAIL": "82.3 vs 82 (\u0394=0.37%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "828daef4ff21ccaa72365f6532029544bb8509db6b415385f71af6f30010b138",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "nuclear.Pairing_gap_Pb-208_[MeV].solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-011",
+      "hash": "fce70f9f2ec9f96587508fd85cbe37914e5422847861538ec9ec76a263220f1a",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Pairing gap Pb-208 [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "0.832 vs 0.832 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "23b4e6d782d58f3d54e80517bb40e0ed4fe99f1726c93163b9b637397356cb79",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "nuclear.Total_B(Fe-56)_[MeV].solace",
+      "chain_id": "NUCLEAR-VERIFY-20260309-012",
+      "hash": "18eb19bd20c1779915f8be3fed158a9606eec6a0804ac2395bd92c6661287959",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Total B(Fe-56) [MeV]",
+        "STATUS": "PASS",
+        "DETAIL": "495.2 vs 492.3 (\u0394=0.59%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "fce70f9f2ec9f96587508fd85cbe37914e5422847861538ec9ec76a263220f1a",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "NUCLEAR-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:58.097765+00:00"
+}

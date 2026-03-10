@@ -36,6 +36,13 @@ import sys
 import time
 from pathlib import Path
 
+# ── GPU awareness (BRT_CUDA env var from pipeline --cuda) ────────────
+# gap5 uses scipy ODE solvers + ProcessPoolExecutor (CPU-bound).
+# JAX GPU path would require rewriting solve_ivp → diffrax.
+# For now: respect BRT_CUDA for future extensibility and logging.
+_BRT_CUDA = os.environ.get("BRT_CUDA")
+_GPU_MODE = _BRT_CUDA == "1"
+
 # ── Shared constants (Truth Library) ──────────────────────────────────
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
@@ -1627,6 +1634,9 @@ def run_analysis(pot=None):
 
     print("=" * 70)
     print("BRT-Modified Mukhanov-Sasaki: LQC Bounce ({})".format(pot['name']))
+    print("  Compute: {} (scipy ODE + ProcessPoolExecutor)".format(
+        "GPU requested but using CPU (ODE solver is CPU-bound)" if _GPU_MODE
+        else "CPU"))
     print("=" * 70)
     _t_analysis_start = time.time()
 

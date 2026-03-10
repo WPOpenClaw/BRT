@@ -1,0 +1,237 @@
+{
+  "chain_id": "OCEAN-VERIFY-20260309",
+  "chain_prefix": "OCEAN-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "ocean.Ocean_volume_[km\u00b3].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-001",
+      "hash": "21753ffd26c100c277773d4e4b5ed7917197c7aa22445d352ca2266bf5c668b7",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Ocean volume [km\u00b3]",
+        "STATUS": "PASS",
+        "DETAIL": "1.331e+09 vs 1.335e+09 (\u0394=0.30%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "ocean.Ocean_mass_[kg].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-002",
+      "hash": "80a03eb922828ca88b630d0abaad4b1db244283acffae14476dcd9f8c3bcbcf5",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Ocean mass [kg]",
+        "STATUS": "PASS",
+        "DETAIL": "1.36837e+21 vs 1.37e+21 (\u0394=0.12%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "21753ffd26c100c277773d4e4b5ed7917197c7aa22445d352ca2266bf5c668b7",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "ocean.Wave_speed_10s_[m_s].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-003",
+      "hash": "dd75f466aca92c58386533502babb583c9c27c4bb2848f2f2f72f1e8dbed62e1",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Wave speed 10s [m/s]",
+        "STATUS": "PASS",
+        "DETAIL": "15.61 vs 15.61 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "80a03eb922828ca88b630d0abaad4b1db244283acffae14476dcd9f8c3bcbcf5",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "ocean.Wavelength_10s_[m].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-004",
+      "hash": "48e36b6f629d96346e8db588ec5ba8a310579a0bd9b2984e9442ef2327d05e7d",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Wavelength 10s [m]",
+        "STATUS": "PASS",
+        "DETAIL": "156.1 vs 156.1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "dd75f466aca92c58386533502babb583c9c27c4bb2848f2f2f72f1e8dbed62e1",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "ocean.Tsunami_speed_[km_h].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-005",
+      "hash": "9bbad681df0121f99bf9ca0eb0e19a7e59f8817f920e9a8437496abd073538f1",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Tsunami speed [km/h]",
+        "STATUS": "PASS",
+        "DETAIL": "685 vs 684 (\u0394=0.15%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "48e36b6f629d96346e8db588ec5ba8a310579a0bd9b2984e9442ef2327d05e7d",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "ocean.Coriolis_f(45\u00b0N)_[rad_s].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-006",
+      "hash": "180aaec0febc27c5f9ef1d8a881fe52c87451d9cbcf7a4a281296e04fbdd78c9",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Coriolis f(45\u00b0N) [rad/s]",
+        "STATUS": "PASS",
+        "DETAIL": "0.000103126 vs 0.000103126 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "9bbad681df0121f99bf9ca0eb0e19a7e59f8817f920e9a8437496abd073538f1",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "ocean.Inertial_period_45\u00b0N_[hr].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-007",
+      "hash": "297ba2c07a41247dda2f6837bca9a44c4be5ec002c6dd2fde8f6ead4f0e37e39",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Inertial period 45\u00b0N [hr]",
+        "STATUS": "PASS",
+        "DETAIL": "16.92 vs 17 (\u0394=0.47%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "180aaec0febc27c5f9ef1d8a881fe52c87451d9cbcf7a4a281296e04fbdd78c9",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "ocean.Brunt-V\u00e4is\u00e4l\u00e4_period_[min].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-008",
+      "hash": "22fada87ba92a84c62746de68556a7ed9952927ee99f2f65345f119fc8ac572c",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Brunt-V\u00e4is\u00e4l\u00e4 period [min]",
+        "STATUS": "PASS",
+        "DETAIL": "7.5 vs 7.5 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "297ba2c07a41247dda2f6837bca9a44c4be5ec002c6dd2fde8f6ead4f0e37e39",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "ocean.Salt_mass_[kg].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-009",
+      "hash": "6d26ce8095130b00b07cad4f77ff50a4076a177ef34322d4af6abdef525dfc5f",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Salt mass [kg]",
+        "STATUS": "PASS",
+        "DETAIL": "4.78931e+19 vs 4.795e+19 (\u0394=0.12%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "22fada87ba92a84c62746de68556a7ed9952927ee99f2f65345f119fc8ac572c",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "ocean.Ocean_heat_capacity_[J_K].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-010",
+      "hash": "de4394863428c8ec65c621ed137f289f7136837efb6b5181cc6100048c08fa28",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Ocean heat capacity [J/K]",
+        "STATUS": "PASS",
+        "DETAIL": "5.45297e+24 vs 5.4594e+24 (\u0394=0.12%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "6d26ce8095130b00b07cad4f77ff50a4076a177ef34322d4af6abdef525dfc5f",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "ocean.Rossby_radius_[km].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-011",
+      "hash": "a772bc48e7548528fd577fc6161b5a3ef223283ac6eb2da41b35db75dc0fd46d",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Rossby radius [km]",
+        "STATUS": "PASS",
+        "DETAIL": "39 vs 39 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "de4394863428c8ec65c621ed137f289f7136837efb6b5181cc6100048c08fa28",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "ocean.M2_tidal_period_[hr].solace",
+      "chain_id": "OCEAN-VERIFY-20260309-012",
+      "hash": "bd4ee8b3a8c5fe7d82408c350e4a80c5b1a859edaa0fd7cdad589a5d8cd36d0b",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "M2 tidal period [hr]",
+        "STATUS": "PASS",
+        "DETAIL": "12.42 vs 12.42 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a772bc48e7548528fd577fc6161b5a3ef223283ac6eb2da41b35db75dc0fd46d",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "OCEAN-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:58.219222+00:00"
+}

@@ -1,0 +1,237 @@
+{
+  "chain_id": "PDG-VERIFY-20260309",
+  "chain_prefix": "PDG-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "pdg.sin\u00b2\u03b8_W_(from_masses).solace",
+      "chain_id": "PDG-VERIFY-20260309-001",
+      "hash": "675851b481227b91b74efa6fd540dc7e33621972994602871a31f04541346128",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "sin\u00b2\u03b8_W (from masses)",
+        "STATUS": "PASS",
+        "DETAIL": "0.2232 vs 0.22306 (\u0394=0.06%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "pdg.Higgs_VEV_[GeV].solace",
+      "chain_id": "PDG-VERIFY-20260309-002",
+      "hash": "277a27d13784e2b41635e28121062c4ca1142e1595ab3213cf1ad3198f239f42",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Higgs VEV [GeV]",
+        "STATUS": "PASS",
+        "DETAIL": "246.22 vs 246.22 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "675851b481227b91b74efa6fd540dc7e33621972994602871a31f04541346128",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "pdg.Muon_lifetime_(tree)_[s].solace",
+      "chain_id": "PDG-VERIFY-20260309-003",
+      "hash": "d5c38493d942edf50d6e55b6b5648a46769f878da90d923403a91f1ba25a5673",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Muon lifetime (tree) [s]",
+        "STATUS": "PASS",
+        "DETAIL": "2.18735e-06 vs 2.19698e-06 (\u0394=0.44%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "277a27d13784e2b41635e28121062c4ca1142e1595ab3213cf1ad3198f239f42",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "pdg.CKM_row-1_unitarity.solace",
+      "chain_id": "PDG-VERIFY-20260309-004",
+      "hash": "85c08987384ab7f1e098f760935f68cf8286922ee4d623cab00ea9db6ab6fc64",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "CKM row-1 unitarity",
+        "STATUS": "PASS",
+        "DETAIL": "0.998475 vs 1 (\u0394=0.15%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d5c38493d942edf50d6e55b6b5648a46769f878da90d923403a91f1ba25a5673",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "pdg.m_top___m_electron.solace",
+      "chain_id": "PDG-VERIFY-20260309-005",
+      "hash": "f2d1f760083f659fe25d1588351c34b4976393a8fe79b909fe55ca7ff5cd32fc",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "m_top / m_electron",
+        "STATUS": "PASS",
+        "DETAIL": "337946 vs 337946 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "85c08987384ab7f1e098f760935f68cf8286922ee4d623cab00ea9db6ab6fc64",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "pdg.W_mass_(EW_derived)_[GeV].solace",
+      "chain_id": "PDG-VERIFY-20260309-006",
+      "hash": "a6a49d72c9c8e8e659e862615bde2ddf1bf28626708036e2297defe4de346f22",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "W mass (EW derived) [GeV]",
+        "STATUS": "PASS",
+        "DETAIL": "78.91 vs 80.3692 (\u0394=1.82%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f2d1f760083f659fe25d1588351c34b4976393a8fe79b909fe55ca7ff5cd32fc",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "pdg.\u03c1_parameter.solace",
+      "chain_id": "PDG-VERIFY-20260309-007",
+      "hash": "d9fe021810390e11fd2aceb9db1fb2cb80cea9fbe234b325ad1c443b6811d37b",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "\u03c1 parameter",
+        "STATUS": "PASS",
+        "DETAIL": "1 vs 1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a6a49d72c9c8e8e659e862615bde2ddf1bf28626708036e2297defe4de346f22",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "pdg.Yukawa_coupling_(top).solace",
+      "chain_id": "PDG-VERIFY-20260309-008",
+      "hash": "03201082c2bc63e27135c16c8e2b32d77db0b2c932612a405e59e0432c771ee9",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Yukawa coupling (top)",
+        "STATUS": "PASS",
+        "DETAIL": "0.9919 vs 0.9935 (\u0394=0.16%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d9fe021810390e11fd2aceb9db1fb2cb80cea9fbe234b325ad1c443b6811d37b",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "pdg.\u0393(Z\u2192l\u207al\u207b)_[GeV].solace",
+      "chain_id": "PDG-VERIFY-20260309-009",
+      "hash": "be8aa2799f925304553360b4873cf9913ef591128fc8b709dd84a66eb0f7df7e",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "\u0393(Z\u2192l\u207al\u207b) [GeV]",
+        "STATUS": "PASS",
+        "DETAIL": "0.08341 vs 0.08399 (\u0394=0.69%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "03201082c2bc63e27135c16c8e2b32d77db0b2c932612a405e59e0432c771ee9",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "pdg.N_\u03bd_(neutrino_families).solace",
+      "chain_id": "PDG-VERIFY-20260309-010",
+      "hash": "c15dda229e1e0eb066afe96823ef7a7302eddb12ae68063ef4370ca10d32f130",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "N_\u03bd (neutrino families)",
+        "STATUS": "PASS",
+        "DETAIL": "3.009 vs 2.984 (\u0394=0.84%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "be8aa2799f925304553360b4873cf9913ef591128fc8b709dd84a66eb0f7df7e",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "pdg.Cabibbo_angle_[deg].solace",
+      "chain_id": "PDG-VERIFY-20260309-011",
+      "hash": "ce3e6d0a575c1d0eda3990921881f20838a03c1fa8257b08bab9a4fcac158519",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Cabibbo angle [deg]",
+        "STATUS": "PASS",
+        "DETAIL": "12.962 vs 12.96 (\u0394=0.02%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c15dda229e1e0eb066afe96823ef7a7302eddb12ae68063ef4370ca10d32f130",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "pdg.m_s___m_d_ratio.solace",
+      "chain_id": "PDG-VERIFY-20260309-012",
+      "hash": "e4c43f5fadf7ed16bcace0b6fbd0ff9015c19d585e7a3146b0fad8b9eb87143d",
+      "timestamp": "2026-03-09T18:32:58Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "m_s / m_d ratio",
+        "STATUS": "PASS",
+        "DETAIL": "20 vs 20 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "ce3e6d0a575c1d0eda3990921881f20838a03c1fa8257b08bab9a4fcac158519",
+        "TIMESTAMP": "2026-03-09T18:32:58Z",
+        "CHAIN ID": "PDG-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:58.650247+00:00"
+}

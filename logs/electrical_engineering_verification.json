@@ -1,0 +1,237 @@
+{
+  "chain_id": "EE-VERIFY-20260309",
+  "chain_prefix": "EE-VERIFY",
+  "date": "20260309",
+  "block_count": 12,
+  "blocks": [
+    {
+      "filename": "ee.RC_time_constant_[ms].solace",
+      "chain_id": "EE-VERIFY-20260309-001",
+      "hash": "b3ea0c124b1dec2f6d9403217646ce62c6a646016fcd7fad1824d1ff9d5c73ee",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "RC time constant [ms]",
+        "STATUS": "PASS",
+        "DETAIL": "1 vs 1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-001"
+      }
+    },
+    {
+      "filename": "ee.RC_cutoff_freq_[Hz].solace",
+      "chain_id": "EE-VERIFY-20260309-002",
+      "hash": "c10939cf164c66b70485ccfc7caa428ed71451316a4f2d9cb74e6e36de4b3046",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "RC cutoff freq [Hz]",
+        "STATUS": "PASS",
+        "DETAIL": "159.2 vs 159.2 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "b3ea0c124b1dec2f6d9403217646ce62c6a646016fcd7fad1824d1ff9d5c73ee",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-002"
+      }
+    },
+    {
+      "filename": "ee.LC_resonance_[Hz].solace",
+      "chain_id": "EE-VERIFY-20260309-003",
+      "hash": "1868e93a0c82d65232476d1a53f92bb2535ff9d9e65cf35c048a238d24a7342d",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "LC resonance [Hz]",
+        "STATUS": "PASS",
+        "DETAIL": "1592 vs 1592 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c10939cf164c66b70485ccfc7caa428ed71451316a4f2d9cb74e6e36de4b3046",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-003"
+      }
+    },
+    {
+      "filename": "ee.Capacitor_Z_at_1kHz_[\u03a9].solace",
+      "chain_id": "EE-VERIFY-20260309-004",
+      "hash": "58b3ff2ba8db2440f265f34e36867eda43cb29aad385b0f9f7c2f37d66246d98",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Capacitor Z at 1kHz [\u03a9]",
+        "STATUS": "PASS",
+        "DETAIL": "159.2 vs 159.2 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "1868e93a0c82d65232476d1a53f92bb2535ff9d9e65cf35c048a238d24a7342d",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-004"
+      }
+    },
+    {
+      "filename": "ee.Peak_voltage_US_[V].solace",
+      "chain_id": "EE-VERIFY-20260309-005",
+      "hash": "3ae768d0da8006ca5dcc7cdb54a15ba51bd9b839beb403d03583b2d0929fb06e",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Peak voltage US [V]",
+        "STATUS": "PASS",
+        "DETAIL": "169.7 vs 169.7 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "58b3ff2ba8db2440f265f34e36867eda43cb29aad385b0f9f7c2f37d66246d98",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-005"
+      }
+    },
+    {
+      "filename": "ee.Shannon_capacity_[Mbps].solace",
+      "chain_id": "EE-VERIFY-20260309-006",
+      "hash": "46b80b308a6dadf3a3f2c2923fe1b7e5bd8dc60fb957e5ca86d1533dec94fdbc",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Shannon capacity [Mbps]",
+        "STATUS": "PASS",
+        "DETAIL": "9.97 vs 9.97 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "3ae768d0da8006ca5dcc7cdb54a15ba51bd9b839beb403d03583b2d0929fb06e",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-006"
+      }
+    },
+    {
+      "filename": "ee.Nyquist_minimum_[Hz].solace",
+      "chain_id": "EE-VERIFY-20260309-007",
+      "hash": "be49c90f3611f69ebe9378f48186227a20a570378ba85e3d2b8c0ac9134d5dad",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Nyquist minimum [Hz]",
+        "STATUS": "PASS",
+        "DETAIL": "40000 vs 40000 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "46b80b308a6dadf3a3f2c2923fe1b7e5bd8dc60fb957e5ca86d1533dec94fdbc",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-007"
+      }
+    },
+    {
+      "filename": "ee.CD_oversample_ratio.solace",
+      "chain_id": "EE-VERIFY-20260309-008",
+      "hash": "64d48749b17a66c6e3cf961694677e8b47ee8be8bee2031eb03ddcbffd982d9e",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "CD oversample ratio",
+        "STATUS": "PASS",
+        "DETAIL": "1.103 vs 1.103 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "be49c90f3611f69ebe9378f48186227a20a570378ba85e3d2b8c0ac9134d5dad",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-008"
+      }
+    },
+    {
+      "filename": "ee.-3dB_voltage_ratio.solace",
+      "chain_id": "EE-VERIFY-20260309-009",
+      "hash": "e4bae82d7292e92fae832421394e5eb31a086f0f45133d63172f7f14d13929dc",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "-3dB voltage ratio",
+        "STATUS": "PASS",
+        "DETAIL": "0.7079 vs 0.7071 (\u0394=0.11%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "64d48749b17a66c6e3cf961694677e8b47ee8be8bee2031eb03ddcbffd982d9e",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-009"
+      }
+    },
+    {
+      "filename": "ee.Power_in_1k\u03a9_at_120V_[W].solace",
+      "chain_id": "EE-VERIFY-20260309-010",
+      "hash": "7149cce45e9a245a407354e24b1113b36b6c6a31ef5f5e5b4151120d3ed64dbc",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Power in 1k\u03a9 at 120V [W]",
+        "STATUS": "PASS",
+        "DETAIL": "14.4 vs 14.4 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e4bae82d7292e92fae832421394e5eb31a086f0f45133d63172f7f14d13929dc",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-010"
+      }
+    },
+    {
+      "filename": "ee.Transformer_ratio_230\u219212.solace",
+      "chain_id": "EE-VERIFY-20260309-011",
+      "hash": "4de4ff15090e57dae722e1be77f9d72b00d019a426909dda2ca5264e9b5a5907",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Transformer ratio 230\u219212",
+        "STATUS": "PASS",
+        "DETAIL": "0.0522 vs 0.0522 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "7149cce45e9a245a407354e24b1113b36b6c6a31ef5f5e5b4151120d3ed64dbc",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-011"
+      }
+    },
+    {
+      "filename": "ee.741_BW_at_gain=100_[kHz].solace",
+      "chain_id": "EE-VERIFY-20260309-012",
+      "hash": "97ae91037f8b44cf9019f627f4443c5659c7297f13e8e727f26bf81d922785e9",
+      "timestamp": "2026-03-09T18:32:57Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "741 BW at gain=100 [kHz]",
+        "STATUS": "PASS",
+        "DETAIL": "10 vs 10 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "4de4ff15090e57dae722e1be77f9d72b00d019a426909dda2ca5264e9b5a5907",
+        "TIMESTAMP": "2026-03-09T18:32:57Z",
+        "CHAIN ID": "EE-VERIFY-20260309-012"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T18:32:57.120724+00:00"
+}

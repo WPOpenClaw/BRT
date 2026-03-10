@@ -154,7 +154,7 @@ python scripts/run_pipeline.py --tier heavy --skip-verify
 Results are saved to a timestamped directory:
 
 ```
-results/run_YYYY-MM-DD_HHMMSS_{tier}/
+logs/run_YYYY-MM-DD_HHMMSS_{tier}/
   gap1_integral.log
   gap6_emcee.log
   ...
@@ -207,8 +207,13 @@ make build
 Results from the run can be committed to the repository:
 
 ```bash
-git add results/run_<timestamp>_all/summary.json
-git add results/run_<timestamp>_all/*.log
+# Easiest way — pushes both results and logs:
+bash push_results.sh --force-main
+
+# Or manually:
+git add -f logs/run_<timestamp>_all/summary.json
+git add -f logs/run_<timestamp>_all/*.log
+git add public/results/
 git commit -m "Add pipeline results from local hardware run"
 ```
 

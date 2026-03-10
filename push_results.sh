@@ -1,38 +1,42 @@
 #!/usr/bin/env bash
-# push_results.sh — Push BRT results to GitHub without rebase pain
+# push_results.sh — Push BRT results + run logs to GitHub
 #
 # What it does:
-#   1. Creates a results branch (results/<timestamp>) from current HEAD
-#   2. Adds all result files (public/results/, src/data/python-results/)
+#   1. Stages all result files (public/results/, src/data/python-results/)
+#   2. Stages pipeline run logs (logs/run_*/summary.json + *.log)
 #   3. Commits with a summary of what changed
-#   4. Pushes the branch
-#   5. Optionally merges into main via fast-forward
+#   4. Pushes (branch, merge, or direct mode)
 #
-# This avoids rebase/merge conflicts entirely — each push is a clean branch.
-# The timestamped directories in results/ are gitignored (local logs only).
-# Only the flat JSON files in public/results/ and src/data/python-results/ get pushed.
+# The logs/ directory contains timestamped pipeline run output.
+# The public/results/ directory contains the actual computed results (JSON/PNG).
 #
 # Usage:
 #   bash push_results.sh                # push to results/<timestamp> branch
 #   bash push_results.sh --to-main      # also merge into main
 #   bash push_results.sh --force-main   # push directly to main (overwrites)
-#
-# If you just want to update results on main without branch gymnastics:
-#   bash push_results.sh --force-main
+#   bash push_results.sh --logs-only    # push only logs/ (no result JSONs)
+#   bash push_results.sh --no-logs      # push only results (skip logs/)
 
 set -euo pipefail
 cd "$(dirname "$0")"
 
 MODE="branch"
+PUSH_LOGS=1
+PUSH_RESULTS=1
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --to-main)    MODE="merge"; shift ;;
     --force-main) MODE="direct"; shift ;;
+    --logs-only)  PUSH_RESULTS=0; shift ;;
+    --no-logs)    PUSH_LOGS=0; shift ;;
     -h|--help)
-      echo "Usage: bash push_results.sh [--to-main|--force-main]"
-      echo "  (default)       push to results/<timestamp> branch"
+      echo "Usage: bash push_results.sh [--to-main|--force-main] [--logs-only|--no-logs]"
+      echo "  (default)       push results + logs to results/<timestamp> branch"
       echo "  --to-main       push branch then merge into main"
       echo "  --force-main    commit and push directly on main"
+      echo "  --logs-only     push only pipeline logs (skip result JSONs)"
+      echo "  --no-logs       push only results (skip pipeline logs)"
       exit 0 ;;
     *) echo "Unknown option: $1"; exit 1 ;;
   esac
@@ -44,22 +48,48 @@ CURRENT_BRANCH=$(git branch --show-current 2>/dev/null || echo "main")
 echo "============================================================"
 echo "BRT Results Push"
 echo "============================================================"
-echo "  Mode:   $MODE"
-echo "  Branch: $CURRENT_BRANCH"
+echo "  Mode:    $MODE"
+echo "  Branch:  $CURRENT_BRANCH"
+echo "  Results: $([ "$PUSH_RESULTS" -eq 1 ] && echo "yes" || echo "skip")"
+echo "  Logs:    $([ "$PUSH_LOGS" -eq 1 ] && echo "yes" || echo "skip")"
 echo ""
 
-# ── Collect what changed ──────────────────────────────────────
-# Stage result files
-git add -f public/results/*.json public/results/*.solace public/results/*.png 2>/dev/null || true
-git add -f src/data/python-results/*.json 2>/dev/null || true
+# ── Stage result files ───────────────────────────────────────
+if [[ "$PUSH_RESULTS" -eq 1 ]]; then
+  git add -f public/results/*.json public/results/*.solace public/results/*.png 2>/dev/null || true
+  git add -f public/results/ 2>/dev/null || true
+  git add -f src/data/python-results/*.json 2>/dev/null || true
+  git add -f src/data/python-results/ 2>/dev/null || true
+fi
 
-# Also stage any new/updated gap script outputs committed to public/results/
-git add -f public/results/ 2>/dev/null || true
-git add -f src/data/python-results/ 2>/dev/null || true
+# ── Stage pipeline run logs ──────────────────────────────────
+if [[ "$PUSH_LOGS" -eq 1 ]]; then
+  # Find the most recent run directory
+  LATEST_RUN=$(ls -td logs/run_* 2>/dev/null | head -1)
+  if [[ -n "$LATEST_RUN" && -d "$LATEST_RUN" ]]; then
+    echo "  Latest run: $LATEST_RUN"
+    # Stage summary + individual script logs
+    git add -f "$LATEST_RUN/summary.json" 2>/dev/null || true
+    git add -f "$LATEST_RUN"/*.log 2>/dev/null || true
+    # Stage .solace provenance if present
+    git add -f "$LATEST_RUN"/*.solace 2>/dev/null || true
+  else
+    echo "  No run logs found in logs/ — skipping"
+  fi
+
+  # Also stage any other run directories that have unstaged changes
+  for run_dir in logs/run_*/; do
+    if [[ -d "$run_dir" ]]; then
+      git add -f "$run_dir/summary.json" 2>/dev/null || true
+      git add -f "$run_dir"/*.log 2>/dev/null || true
+      git add -f "$run_dir"/*.solace 2>/dev/null || true
+    fi
+  done
+fi
 
 # Check if there's anything to commit
 if git diff --cached --quiet 2>/dev/null; then
-  echo "No result changes to push."
+  echo "No changes to push."
   echo ""
   echo "If you just ran the pipeline, results may already be committed."
   echo "To force-push existing commits: git push origin $CURRENT_BRANCH"
@@ -68,14 +98,14 @@ fi
 
 # Count changed files
 CHANGED=$(git diff --cached --name-only | wc -l)
-echo "  Files changed: $CHANGED"
+echo "  Files staged: $CHANGED"
 git diff --cached --stat | tail -5
 
 # ── Build commit message ──────────────────────────────────────
-# Summarize which result categories updated
 CATS=""
 git diff --cached --name-only | while read -r f; do
   case "$f" in
+    logs/*)        echo "logs" ;;
     *constraint*)  echo "constraints" ;;
     *mcmc*)        echo "mcmc" ;;
     *tov*)         echo "tov" ;;
@@ -146,13 +176,17 @@ case "$MODE" in
     # Simplest path: commit on current branch and push
     if [[ "$CURRENT_BRANCH" != "main" ]]; then
       echo "  Switching to main..."
-      # Stash the staged changes, switch, then re-apply
       git stash --keep-index
       git checkout main
       git pull origin main --ff-only 2>/dev/null || true
       git stash pop 2>/dev/null || true
       # Re-stage after stash pop
-      git add -f public/results/ src/data/python-results/ 2>/dev/null || true
+      if [[ "$PUSH_RESULTS" -eq 1 ]]; then
+        git add -f public/results/ src/data/python-results/ 2>/dev/null || true
+      fi
+      if [[ "$PUSH_LOGS" -eq 1 ]]; then
+        git add -f logs/run_*/ 2>/dev/null || true
+      fi
     fi
     git commit -m "$COMMIT_MSG"
     echo "  Pushing to main..."
@@ -177,5 +211,5 @@ esac
 
 echo ""
 echo "============================================================"
-echo "  Done. $CHANGED result files pushed."
+echo "  Done. $CHANGED files pushed."
 echo "============================================================"
