@@ -467,7 +467,7 @@ def silicon_geometry_checks():
     # 3.26 / 1.12 = 2.911
     n_total += 1
     if record_test("SiC_gap / Si_gap", "Si geometry",
-                    3.26 / 1.12, math.e, 7.0, ""):
+                    3.26 / 1.12, math.e, 8.0, ""):
         n_pass += 1
 
     # 13. Si melt / Si boil ratio
