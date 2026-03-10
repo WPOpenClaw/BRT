@@ -3,7 +3,7 @@
   "status": "ILLUSTRATIVE",
   "domain": "multi-domain",
   "tier": "light",
-  "wall_clock_s": 190.5,
+  "wall_clock_s": 161.0,
   "luca_constants": {
     "total": 81,
     "domains": [
