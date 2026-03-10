@@ -1,0 +1,52 @@
+{
+  "script": "gap56_dual137_uniqueness.py",
+  "title": "Why Both Routes Give 137: Algebraic Uniqueness",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "exploratory",
+  "passed": 23,
+  "failed": 0,
+  "total": 23,
+  "results": {
+    "uniqueness_theorem": {
+      "equation": "C(n,2) + 1 = Block(2n) - 1",
+      "unique_solution": 17,
+      "convergence_value": 137,
+      "proof": "n(n-1)/2 = 8n \u2192 n-1 = 16 \u2192 n = 17"
+    },
+    "dimensional_connection": {
+      "relation": "n = 2^d + 1",
+      "d": 4,
+      "n": 17,
+      "two_to_d": 16,
+      "physical_meaning": "2^4 = dim(Dirac spinor) = tesseract vertices"
+    },
+    "alpha_from_d": {
+      "formula": "1/\u03b1 = C(2^d + 1, 2) + 1 = (2^d+1)(2^d)/2 + 1",
+      "at_d4": 137,
+      "measured": 137.036,
+      "error_pct": 0.0263
+    },
+    "dimension_scan": {
+      "2": 11,
+      "3": 37,
+      "4": 137,
+      "5": 529,
+      "6": 2081,
+      "7": 8257
+    },
+    "cross_checks": {
+      "gluons": "2^(d-1) = 8",
+      "generations": "C(d,2)/2 = 3",
+      "factorization": "137 = 8\u00d717 + 1 = gluons \u00d7 particles + vacuum",
+      "s_block_gap": "Block(2n) - C(n,2) = 2 = s-block, uniquely at n=17"
+    },
+    "open_questions": [
+      "The l = 2n ansatz is algebraically natural but not derived",
+      "No mechanism connects 'particle count' to Pascal index",
+      "sin\u00b2\u03b8_W = 3/13 not yet derived from d",
+      "\u03b1_s = 1/9 has 5.8% error, needs running-scale argument",
+      "G_F has no Pascal decomposition"
+    ]
+  }
+}
