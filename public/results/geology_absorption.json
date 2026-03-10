@@ -1,7 +1,7 @@
 {
   "domain": "geology",
   "status": "absorbed",
-  "timestamp": "2026-03-09T18:32:57.682142+00:00",
+  "timestamp": "2026-03-04T15:53:24.656283+00:00",
   "sources": [
     "USGS",
     "IERS",
@@ -153,7 +153,7 @@
     ]
   },
   "chain": {
-    "chain_id": "GEO-VERIFY-20260309",
+    "chain_id": "GEO-VERIFY-20260304",
     "blocks": 12,
     "valid": true
   }

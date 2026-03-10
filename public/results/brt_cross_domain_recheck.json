@@ -1,6 +1,6 @@
 {
   "test": "brt_cross_domain_recheck",
-  "timestamp": "2026-03-07T14:27:28.291011+00:00",
+  "timestamp": "2026-03-05T21:05:37.506159+00:00",
   "brt_parameters": {
     "equation": "\u0394S = tanh(\u03c3)",
     "bound": 1.0,
@@ -243,7 +243,7 @@
     "domains_loaded": 25
   },
   "chain": {
-    "chain_id": "BRT-XDOMAIN-20260307",
+    "chain_id": "BRT-XDOMAIN-20260305",
     "blocks": 27,
     "valid": true
   },
