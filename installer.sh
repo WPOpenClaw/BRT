@@ -7,12 +7,14 @@
 #   ./installer.sh --fast       # same as above
 #   ./installer.sh --full       # wipe builds and rebuild everything (preserves cached artifacts)
 #   ./installer.sh --auto       # non-interactive mode (skip all prompts)
+#   ./installer.sh --gpu        # force CUDA/GPU setup (JAX+CUDA, CUDA.jl) even without auto-detection
 #   ./installer.sh --uninstall  # remove all installed components
 
 set -euo pipefail
 
 MODE="fast"
 INTERACTIVE=1
+FORCE_GPU=0
 LOG="$HOME/BRT_install.log"
 
 while [[ $# -gt 0 ]]; do
@@ -21,12 +23,14 @@ while [[ $# -gt 0 ]]; do
     --fast) MODE="fast"; shift ;;
     --uninstall) MODE="uninstall"; shift ;;
     --auto) INTERACTIVE=0; shift ;;
+    --gpu) FORCE_GPU=1; shift ;;
     -h|--help)
-      echo "Usage: ./installer.sh [--fast|--full|--uninstall] [--auto]"
+      echo "Usage: ./installer.sh [--fast|--full|--uninstall] [--auto] [--gpu]"
       echo "  --fast       Only build components that are missing (default)"
       echo "  --full       Wipe builds and rebuild everything (preserves cached artifacts)"
       echo "  --uninstall  Remove all installed components (Julia, sl2cfoam, venv, CUDA artifacts)"
       echo "  --auto       Non-interactive mode (skip all prompts)"
+      echo "  --gpu        Force CUDA/GPU setup even without auto-detection (install JAX+CUDA, CUDA.jl)"
       exit 0 ;;
     *) echo "Unknown option: $1"; exit 1 ;;
   esac
@@ -521,20 +525,31 @@ else
   log "  Warning: requirements.txt not found, skipping Python deps."
 fi
 
-# GPU acceleration (optional — auto-detect NVIDIA GPU)
+# GPU acceleration (auto-detect NVIDIA GPU or --gpu flag)
+INSTALL_CUDA=0
 if command -v nvidia-smi >/dev/null 2>&1; then
-  log "  NVIDIA GPU detected: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)"
+  GPU_DETECTED=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
+  log "  NVIDIA GPU detected: $GPU_DETECTED"
+  INSTALL_CUDA=1
+elif [[ "$FORCE_GPU" -eq 1 ]]; then
+  log "  --gpu flag: forcing CUDA installation (no GPU auto-detected)"
+  INSTALL_CUDA=1
+else
+  log "  No NVIDIA GPU detected — skipping JAX+CUDA (CPU-only mode, all scripts work fine)"
+  log "  Use --gpu to force CUDA installation anyway"
+fi
+
+if [[ "$INSTALL_CUDA" -eq 1 ]]; then
   log "  Installing JAX with CUDA support for GPU-accelerated computation..."
   log "  (jaxlib is ~100 MB — this may take a few minutes on slow connections)"
   if "$VENV_DIR/bin/pip" install "jax[cuda12]" --retries 3 --timeout 120 2>&1 \
       | tee -a "$LOG" | grep -E '(Downloading|━|Successfully installed|already satisfied)'; then
     log "  JAX+CUDA installed — gap5/gap7 will use GPU acceleration (~3-5x speedup)"
+    log "  Run pipeline with --cuda to force GPU mode: python scripts/run_pipeline.py --tier heavy --cuda"
   else
     log "  Warning: JAX+CUDA install failed (GPU acceleration unavailable, CPU fallback OK)"
     log "  To install manually later: pip install 'jax[cuda12]'"
   fi
-else
-  log "  No NVIDIA GPU detected — skipping JAX+CUDA (CPU-only mode, all scripts work fine)"
 fi
 
 if [[ -f "package.json" ]]; then
@@ -635,10 +650,14 @@ if [[ -x "$JULIA_DIR/bin/julia" && -d "$SL2C_PREFIX/julia" ]]; then
     || log "  Warning: Julia package setup had errors — check $LOG"
   log "  Julia packages configured."
 
-  # GPU acceleration: install CUDA.jl if an NVIDIA GPU is detected
-  if command -v nvidia-smi &>/dev/null; then
+  # GPU acceleration: install CUDA.jl if an NVIDIA GPU is detected or --gpu flag
+  if command -v nvidia-smi &>/dev/null || [[ "$FORCE_GPU" -eq 1 ]]; then
     GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
-    log "  NVIDIA GPU detected: $GPU_NAME"
+    if [[ -n "$GPU_NAME" ]]; then
+      log "  NVIDIA GPU detected: $GPU_NAME"
+    else
+      log "  --gpu flag: installing CUDA.jl (no GPU auto-detected, will verify later)"
+    fi
 
     # Check if CUDA.jl is already installed and functional (skip expensive download)
     CUDA_ALREADY_OK=0
@@ -795,9 +814,13 @@ fi
 
 if command -v nvidia-smi &>/dev/null; then
   GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)
-  log "  [OK] NVIDIA GPU: $GPU_NAME (gap16 will use GPU acceleration)"
+  log "  [OK] NVIDIA GPU: $GPU_NAME"
+  log "       Pipeline GPU mode: python scripts/run_pipeline.py --tier heavy --cuda"
+elif [[ "$FORCE_GPU" -eq 1 ]]; then
+  log "  [INFO] --gpu flag used but no nvidia-smi — CUDA packages installed, GPU verification pending"
 else
   log "  [INFO] No NVIDIA GPU — gap16 will use CPU (OpenMP, $(nproc) threads)"
+  log "         Use --gpu to force CUDA install, --cuda in pipeline to enable GPU mode"
 fi
 
 if [[ "$ERRORS" -gt 0 ]]; then

@@ -16,8 +16,11 @@ ipykernel>=6.25
 ruff>=0.4
 pytest>=7.0
 
-# Optional: GPU acceleration for gap5 Mukhanov-Sasaki solver
-# pip install "jax[cuda12_pip]" -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
+# Optional: GPU acceleration (auto-installed by installer.sh --gpu or when NVIDIA GPU detected)
+# pip install "jax[cuda12]"
+# Enables GPU for: gap7 (Pantheon+ MCMC, 3-5x speedup), gap5 (future JAX ODE path)
+# Pipeline usage: python scripts/run_pipeline.py --tier heavy --cuda
+# Force CPU-only: python scripts/run_pipeline.py --tier heavy --cpu
 
 # Optional: gap16 requires Julia + sl2cfoam-next (C library, not a Python package)
 # See README.md "sl2cfoam-next Setup" section for installation instructions

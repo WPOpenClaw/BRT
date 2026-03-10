@@ -11,6 +11,7 @@ Usage:
     python scripts/run_pipeline.py --tier light --verify  # run tier then verify
     python scripts/run_pipeline.py --gap gap1 gap7       # specific scripts
     python scripts/run_pipeline.py --tier all --skip-verify
+    python scripts/run_pipeline.py --tier heavy --cuda    # force GPU/CUDA for all scripts
 """
 
 import argparse
@@ -31,6 +32,13 @@ except ImportError:
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS_DIR = os.path.join(REPO_ROOT, "results")
+
+# Scripts that support GPU acceleration via JAX or CUDA
+GPU_CAPABLE_SCRIPTS = {
+    "gap5_ms_bounce.py",       # Mukhanov-Sasaki ODE (JAX optional)
+    "gap7_pantheon_full.py",   # Pantheon+ MCMC (JAX GPU, 3-5x speedup)
+    "gap19_subset_validation.py",  # MCMC jackknife (inherits gap7 backend)
+}
 
 # (filename, display_name, estimated_minutes)
 TIERS = {
@@ -244,11 +252,23 @@ def verify_pantheon_data():
     return verify_all(quiet=False)
 
 
-def run_script(script_path, log_path, timeout=7200):
+def run_script(script_path, log_path, timeout=7200, cuda_mode=None):
+    """Run a script and capture output.
+
+    cuda_mode: True = force GPU, False = force CPU, None = auto-detect.
+    """
     start = time.time()
     env = os.environ.copy()
     env["MPLBACKEND"] = "Agg"
-    interpreter = get_interpreter(os.path.basename(script_path))
+    script_name = os.path.basename(script_path)
+    interpreter = get_interpreter(script_name)
+
+    # Propagate CUDA preference via environment variable
+    if cuda_mode is not None:
+        env["BRT_CUDA"] = "1" if cuda_mode else "0"
+        # For Julia scripts, also set CUDA preference
+        if script_name.endswith(".jl"):
+            env["JULIA_CUDA_MEMORY_POOL"] = "none" if not cuda_mode else "cuda"
 
     try:
         result = subprocess.run(
@@ -307,7 +327,19 @@ def main():
         "--solace", action="store_true",
         help="Emit .solace tamper-evident provenance chain for pipeline results",
     )
+    parser.add_argument(
+        "--cuda", action="store_true",
+        help="Force GPU/CUDA mode for all GPU-capable scripts (sets BRT_CUDA=1)",
+    )
+    parser.add_argument(
+        "--cpu", action="store_true",
+        help="Force CPU-only mode for all scripts (sets BRT_CUDA=0, disables JAX GPU)",
+    )
     args = parser.parse_args()
+
+    if args.cuda and args.cpu:
+        print("ERROR: --cuda and --cpu are mutually exclusive.")
+        sys.exit(1)
 
     if not args.tier and not args.gap:
         parser.print_help()
@@ -366,12 +398,34 @@ def main():
     print(f"  Estimated: {total_est:.0f} min")
     print(f"  Output:    {run_dir}")
 
-    # Show GPU info for sl2cfoam tier
-    gpu_name = detect_gpu() if is_sl2cfoam else None
-    if gpu_name:
-        print(f"  GPU:       {gpu_name}")
+    # Determine CUDA mode: True=force GPU, False=force CPU, None=auto
+    if args.cuda:
+        cuda_mode = True
+    elif args.cpu:
+        cuda_mode = False
+    else:
+        cuda_mode = None
+
+    # Show GPU info
+    gpu_name = detect_gpu()
+    if args.cuda:
+        if gpu_name:
+            print(f"  GPU:       {gpu_name} (--cuda: forced ON)")
+        else:
+            print("  GPU:       none detected (--cuda: will attempt JAX CPU fallback)")
+    elif args.cpu:
+        print("  GPU:       disabled (--cpu: forced CPU-only)")
+    elif gpu_name:
+        print(f"  GPU:       {gpu_name} (auto-detect)")
     elif is_sl2cfoam:
         print("  GPU:       none (CPU mode)")
+
+    # Show which scripts will use GPU
+    if cuda_mode is not None:
+        gpu_scripts = [s[0] for s in scripts if s[0] in GPU_CAPABLE_SCRIPTS]
+        if gpu_scripts:
+            mode_label = "GPU" if cuda_mode else "CPU-only"
+            print(f"  {mode_label}:    {', '.join(gpu_scripts)}")
 
     print("=" * 60)
 
@@ -413,9 +467,16 @@ def main():
             })
             continue
 
-        result = run_script(script_path, log_path, timeout=script_timeout)
+        # Only pass cuda_mode to GPU-capable scripts
+        script_cuda = cuda_mode if filename in GPU_CAPABLE_SCRIPTS else None
+        result = run_script(script_path, log_path, timeout=script_timeout,
+                            cuda_mode=script_cuda)
         results.append(result)
-        print(f"  {result['status']} ({result['elapsed_seconds']:.1f}s)")
+        if script_cuda is not None:
+            mode_tag = " [GPU]" if script_cuda else " [CPU]"
+        else:
+            mode_tag = ""
+        print(f"  {result['status']} ({result['elapsed_seconds']:.1f}s){mode_tag}")
 
         # Add to .solace chain
         if solace_chain is not None:
@@ -486,8 +547,10 @@ def main():
         "skipped": sum(1 for r in results if r["status"] == "SKIP"),
         "verified": args.verify,
     }
-    if is_sl2cfoam:
+    if gpu_name or args.cuda or is_sl2cfoam:
         summary["gpu"] = gpu_name or "none"
+    if cuda_mode is not None:
+        summary["cuda_mode"] = "gpu" if cuda_mode else "cpu"
     summary_path = os.path.join(run_dir, "summary.json")
     with open(summary_path, "w") as f:
         json.dump(summary, f, indent=2)
