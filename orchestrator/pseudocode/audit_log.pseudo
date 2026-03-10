@@ -1,0 +1,115 @@
+# ============================================================
+# AUDIT LOG — Tamper-Evident Glyph Dispatch Chain
+# ============================================================
+# Extends BRT's existing .solace chain to cover orchestrator
+# events. Every glyph dispatch, agent lifecycle event, and
+# whitelist decision is logged with SHA256 chain linkage.
+# ============================================================
+
+IMPORT hashlib
+IMPORT json
+
+STRUCT AuditEntry:
+    index:      INT
+    timestamp:  ISO8601_STRING
+    event_type: STRING          # "DISPATCHED", "BLOCKED", "ERROR", "TIMEOUT",
+                                # "AGENT_SPAWN", "AGENT_DONE", "WHITELIST_UPDATE"
+    glyph:      STRING          # glyph symbol
+    details:    MAP<STRING,ANY> # event-specific data
+    prev_hash:  STRING          # SHA256 of previous entry (chain linkage)
+    hash:       STRING          # SHA256 of this entry (excluding this field)
+
+CLASS AuditLog:
+    FIELD chain: LIST<AuditEntry>
+    FIELD chain_file: STRING
+    FIELD merkle_root: STRING
+
+    FUNCTION init(chain_file: STRING):
+        self.chain_file = chain_file
+        IF file_exists(chain_file):
+            self.chain = load_json(chain_file)
+            self.verify_chain_integrity()
+        ELSE:
+            # Genesis entry
+            genesis = AuditEntry(
+                index=0,
+                timestamp=NOW_ISO(),
+                event_type="GENESIS",
+                glyph="⊕",
+                details={"message": "Glyph Orchestrator chain initialized"},
+                prev_hash="0" * 64,
+            )
+            genesis.hash = self.compute_hash(genesis)
+            self.chain = [genesis]
+            self.save()
+
+    FUNCTION record(event_type, token, result=NULL, extra=NULL):
+        prev = self.chain[-1]
+        entry = AuditEntry(
+            index=prev.index + 1,
+            timestamp=NOW_ISO(),
+            event_type=event_type,
+            glyph=token.glyph.symbol IF hasattr(token, 'glyph') ELSE str(token),
+            details={
+                "args": token.args IF hasattr(token, 'args') ELSE [],
+                "source": token.source IF hasattr(token, 'source') ELSE "unknown",
+                "result_status": result.status IF result ELSE NULL,
+                "result_summary": truncate(str(result.output), 200) IF result ELSE NULL,
+                **(extra OR {}),
+            },
+            prev_hash=prev.hash,
+        )
+        entry.hash = self.compute_hash(entry)
+        self.chain.APPEND(entry)
+        self.save()
+        self.update_merkle_root()
+
+    FUNCTION compute_hash(entry: AuditEntry) -> STRING:
+        canonical = json.dumps({
+            "index": entry.index,
+            "timestamp": entry.timestamp,
+            "event_type": entry.event_type,
+            "glyph": entry.glyph,
+            "details": entry.details,
+            "prev_hash": entry.prev_hash,
+        }, sort_keys=TRUE)
+        RETURN hashlib.sha256(canonical.encode()).hexdigest()
+
+    FUNCTION verify_chain_integrity() -> BOOL:
+        FOR i IN range(1, len(self.chain)):
+            entry = self.chain[i]
+            prev  = self.chain[i-1]
+            # Verify chain linkage
+            IF entry.prev_hash != prev.hash:
+                RAISE IntegrityError(f"Chain broken at index {i}")
+            # Verify self-hash
+            expected = self.compute_hash(entry)
+            IF entry.hash != expected:
+                RAISE IntegrityError(f"Hash mismatch at index {i}")
+        RETURN TRUE
+
+    FUNCTION update_merkle_root():
+        """Compute Merkle root of all entry hashes."""
+        hashes = [e.hash FOR e IN self.chain]
+        WHILE len(hashes) > 1:
+            next_level = []
+            FOR i IN range(0, len(hashes), 2):
+                left = hashes[i]
+                right = hashes[i+1] IF i+1 < len(hashes) ELSE left
+                combined = hashlib.sha256((left + right).encode()).hexdigest()
+                next_level.APPEND(combined)
+            hashes = next_level
+        self.merkle_root = hashes[0]
+
+    FUNCTION save():
+        write_json(self.chain_file, self.chain)
+
+    FUNCTION query(event_type=NULL, glyph=NULL, since=NULL) -> LIST<AuditEntry>:
+        results = self.chain
+        IF event_type:
+            results = [e FOR e IN results IF e.event_type == event_type]
+        IF glyph:
+            results = [e FOR e IN results IF e.glyph == glyph]
+        IF since:
+            results = [e FOR e IN results IF e.timestamp > since]
+        RETURN results

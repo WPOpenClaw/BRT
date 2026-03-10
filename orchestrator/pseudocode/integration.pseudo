@@ -1,0 +1,162 @@
+# ============================================================
+# INTEGRATION — How All Subsystems Connect
+# ============================================================
+#
+#  User/Agent                    Chromium Extension
+#      │                              │
+#      │  glyph sequence              │ DOM events
+#      ▼                              ▼
+#  ┌─────────────────────────────────────────┐
+#  │         GLYPH ORCHESTRATOR              │
+#  │                                         │
+#  │  parse_glyph_stream()                   │
+#  │       │                                 │
+#  │       ▼                                 │
+#  │  ┌─────────────┐  ┌─────────────────┐  │
+#  │  │ Whitelist   │  │ Glyph Table     │  │
+#  │  │ Manager     │  │ (resolve/compose)│  │
+#  │  └──────┬──────┘  └───────┬─────────┘  │
+#  │         │                 │             │
+#  │         ▼                 ▼             │
+#  │  ┌──────────────────────────────────┐   │
+#  │  │       DISPATCHER                 │   │
+#  │  │  route → agent_pool.spawn()      │   │
+#  │  └──────────────┬───────────────────┘   │
+#  │                 │                       │
+#  │    ┌────────────┼────────────┐          │
+#  │    ▼            ▼            ▼          │
+#  │  ┌──────┐  ┌──────────┐  ┌────────┐   │
+#  │  │Compute│  │ Browser  │  │Verifier│   │
+#  │  │Agent  │  │ Agent    │  │ Agent  │   │
+#  │  └──┬───┘  └────┬─────┘  └───┬────┘   │
+#  │     │           │             │         │
+#  │     ▼           ▼             ▼         │
+#  │  gap scripts  Chromium     solace       │
+#  │  ratio scan   DOM scrape   SHA verify   │
+#  │     │           │             │         │
+#  │     └────────────┼────────────┘         │
+#  │                  ▼                      │
+#  │  ┌──────────────────────────────────┐   │
+#  │  │    RESULT AGGREGATION            │   │
+#  │  │  cluster_by_glyph()             │   │
+#  │  │  detect convergence             │   │
+#  │  └──────────────┬───────────────────┘   │
+#  │                 │                       │
+#  │                 ▼                       │
+#  │  ┌──────────────────────────────────┐   │
+#  │  │    TRUTH LIBRARY                 │   │
+#  │  │  query() / propose_update()      │   │
+#  │  │  Merkle root verification        │   │
+#  │  └──────────────┬───────────────────┘   │
+#  │                 │                       │
+#  │                 ▼                       │
+#  │  ┌──────────────────────────────────┐   │
+#  │  │    AUDIT LOG (.solace chain)     │   │
+#  │  │  record() / verify_integrity()   │   │
+#  │  │  Merkle root-of-roots            │   │
+#  │  └──────────────────────────────────┘   │
+#  │                                         │
+#  └─────────────────────────────────────────┘
+#                    │
+#           ┌────────┼────────┐
+#           ▼        ▼        ▼
+#       BRT API   OpenClaw   VM/ISO
+#       :3001     :18789     distro
+#
+# ============================================================
+
+# ---- End-to-End Example Flow ----
+
+EXAMPLE "User types: ⊕ 7/8 gap28"
+
+    STEP 1: parse_glyph_stream("⊕ 7/8 gap28")
+        → [GlyphToken(⊕, args=["7/8", "gap28"])]
+
+    STEP 2: dispatch([token])
+        → token.glyph = ⊕ (spawn)
+        → whitelist_manager.check(token) → TRUE (local compute)
+
+    STEP 3: handle_agent_spawn(args=["7/8", "gap28"])
+        → agent_pool.find_by_glyph("7/8") → FE_METHOD
+        → spawn_compute_agent(7/8_glyph, "gap28")
+        → subprocess: python gap28_ratio_clusters.py
+
+    STEP 4: gap28 runs, produces JSON with clusters
+        → agent.result = {clusters: [{glyph: "7/8", count: 13, domains: 6}]}
+        → agent.status = DONE
+
+    STEP 5: collect_results([agent.id])
+        → cluster_by_glyph(results) → stable glyphs: [7/8, 2.22]
+        → convergence_index = 0.85
+
+    STEP 6: truth_library.query(glyph="7/8")
+        → returns all entries matching 7/8 across domains
+        → discovery_detector.scan() → ConvergenceSignal(7/8, 6 domains)
+
+    STEP 7: audit_log.record("DISPATCHED", token, result)
+        → SHA256 chained to previous entry
+        → Merkle root updated
+
+    STEP 8: Result returned to user/Chromium side panel
+        → agent card shows DONE
+        → audit trail updated
+
+
+EXAMPLE "Browser agent: ⊕ ◈ arxiv_search 'BRT bounded resonance'"
+
+    STEP 1: parse → [GlyphToken(⊕), GlyphToken(◈, args=["arxiv_search", "BRT..."])]
+
+    STEP 2: dispatch
+        → ◈ first (whitelist check): arxiv.org in whitelist? YES
+        → ⊕ second (spawn): BROWSER agent type
+
+    STEP 3: spawn_browser_agent
+        → chromium_bridge.open_tab("https://arxiv.org/search/", sandbox profile)
+        → content script: fill search box, click search
+        → content script: extract results (title, authors, abstract, arxiv_id)
+
+    STEP 4: Results scraped and returned
+        → agent.result = [{title: "...", arxiv_id: "2401.12345"}, ...]
+        → rate_limit: 1 request logged for arxiv.org
+
+    STEP 5: Optional follow-up: "7/8 · ⊢ arxiv_result"
+        → compose 7/8 with assert
+        → check if any arxiv result references ratio 0.875
+        → truth_library.propose_update() if novel
+
+# ---- Startup Sequence (VM boot) ----
+
+FUNCTION vm_boot_sequence():
+    """What happens when BRT-OS VM starts."""
+
+    # 1. systemd starts services in order:
+    #    brt-api → brt-orchestrator → brt-frontend
+
+    # 2. Orchestrator init:
+    glyph_table.load()                          # 15+ glyphs
+    whitelist_manager.load("config/whitelist.yaml")  # 6+ domains
+    truth_library.init(
+        sot_path="truth-library/SOURCE_OF_TRUTH.md",
+        results_dir="public/results/"
+    )
+    audit_log.init("logs/orchestrator.solace")
+    agent_pool.init(max=8)
+
+    # 3. Verify truth library integrity
+    stored_root = read_json("truth-library/merkle-root.json")["root"]
+    computed_root = truth_library.get_merkle_root()
+    ASSERT stored_root == computed_root, "DRIFT DETECTED"
+
+    # 4. Run quick symbolic integrity check
+    verify_result = execute("python3 scripts/verify_symbolic_integrity.py")
+    ASSERT verify_result.exit_code == 0
+
+    # 5. Start WebSocket + HTTP servers
+    # Ready for glyph commands from CLI, API, or Chromium extension
+
+    # 6. Chromium (if desktop session):
+    #    - Launches with managed policy
+    #    - Side panel opens with glyph toolbar
+    #    - Extension connects to ws://localhost:9876
+
+    PRINT("BRT-OS ready. Truth library verified. Glyph orchestrator online.")
