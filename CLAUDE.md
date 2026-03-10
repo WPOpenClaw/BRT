@@ -89,3 +89,10 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 ## Code Style
 
 - Python: No empty f-strings (Ruff F541). Self-contained scripts, no cross-imports.
+- **NEVER introduce unused variables.** No walrus operators (`:=`) unless the variable is read later. No `_` or temp vars that aren't consumed. Ruff F841 must pass. Before writing any assignment, confirm the variable is referenced downstream.
+- **Run `python -m ruff check <file>` after every Python file edit.** Fix violations before committing.
+
+## Environment Constraints
+
+- **`gh` (GitHub CLI) is NOT available.** Do not attempt `gh` commands. Use `git` for all version control. If a GitHub API interaction is needed, ask the user to do it manually.
+- **No internet-dependent CLI tools** beyond `git push/pull/fetch`. Do not assume `curl`, `wget`, or `gh` will work against external services.
