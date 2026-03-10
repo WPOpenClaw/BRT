@@ -481,9 +481,52 @@ test("QCD running: all overshoots positive (BRT > MS-bar)",
      f"c: {overshoot_c * 100:+.1f}%")
 
 # ============================================================
-# Section 15: Neutrino mass scale estimate
+# Section 15: CKM mixing from Pascal geometry
 # ============================================================
-print("\n§15 Neutrino mass scale (speculative)")
+print("\n§15 CKM Wolfenstein parameters from d=4 geometry")
+print("-" * 40)
+
+# Wolfenstein lambda = 1/sqrt(C(6,3)) = 1/sqrt(20) = sin(theta_Cabibbo)
+# This is the Fritzsch relation: sin(theta_C) ~ sqrt(m_d/m_s)
+# In BRT: m_s/m_d = C(6,3) = 20, so lambda = 1/sqrt(C(6,3))
+LAMBDA_BRT = 1 / sqrt(C63)  # 0.22361
+LAMBDA_PDG = 0.22650  # PDG 2024 Wolfenstein lambda
+
+test("Cabibbo lambda = 1/sqrt(C(6,3))",
+     abs(LAMBDA_BRT - LAMBDA_PDG) / LAMBDA_PDG < 0.02,
+     f"BRT = {LAMBDA_BRT:.4f}, PDG = {LAMBDA_PDG}, "
+     f"err = {abs(LAMBDA_BRT - LAMBDA_PDG) / LAMBDA_PDG * 100:.1f}%")
+
+# Wolfenstein A = |PG(2,3)| / 2^d = 13/16
+A_BRT = PG2 / DIRAC_DIM  # 13/16 = 0.8125
+A_PDG = 0.814  # PDG 2024
+
+test("Wolfenstein A = |PG(2,3)|/2^d = 13/16",
+     abs(A_BRT - A_PDG) / A_PDG < 0.01,
+     f"BRT = {A_BRT:.4f}, PDG = {A_PDG}, "
+     f"err = {abs(A_BRT - A_PDG) / A_PDG * 100:.2f}%")
+
+# CKM element predictions
+V_us_pred = LAMBDA_BRT
+V_cb_pred = A_BRT * LAMBDA_BRT**2
+V_ud_pred = 1 - LAMBDA_BRT**2 / 2
+
+test("|V_us| = 1/sqrt(20)",
+     abs(V_us_pred - 0.2243) / 0.2243 < 0.01,
+     f"pred = {V_us_pred:.4f}, PDG = 0.2243, err = {abs(V_us_pred - 0.2243) / 0.2243 * 100:.1f}%")
+
+test("|V_cb| = 13/320",
+     abs(V_cb_pred - 0.0408) / 0.0408 < 0.01,
+     f"pred = {V_cb_pred:.5f}, PDG = 0.0408, err = {abs(V_cb_pred - 0.0408) / 0.0408 * 100:.1f}%")
+
+test("|V_ud| = 1 - 1/40",
+     abs(V_ud_pred - 0.97373) / 0.97373 < 0.002,
+     f"pred = {V_ud_pred:.5f}, PDG = 0.97373, err = {abs(V_ud_pred - 0.97373) / 0.97373 * 100:.2f}%")
+
+# ============================================================
+# Section 16: Neutrino mass scale estimate
+# ============================================================
+print("\n§16 Neutrino mass scale (speculative)")
 print("-" * 40)
 
 # If neutrino masses ~ m_charged / |PG(3,3)| or / |PG(2,3)|^2
