@@ -6,12 +6,12 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **84 gap scripts + 4 utility** (88 total root Python files)
+- **85 gap scripts + 4 utility** (89 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
-- **Coupling constants:** 1/α=137 from dual Pascal uniqueness at d=4 (gap56, 23/23 PASS)
+- **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
-- **Nine verification substrates** agree on all derivation chains
-- **Pipeline:** 70/70 light tier PASS. 338 derived tests at 100%.
+- **Eleven verification substrates** agree on all derivation chains
+- **Pipeline:** 71/71 light tier PASS. 391 derived tests at 100%.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index
@@ -25,9 +25,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 80 gap scripts + 4 utility |
+| Root `*.py` | 85 gap scripts + 4 utility |
 
-## Script Series (80 scripts)
+## Script Series (85 scripts)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 
@@ -47,7 +47,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Z=118** | **gap51** | **20/20** | **2(2l+1)=C(l+3,2)-C(l-1,2), d=4 unique** |
 | Higgs Pascal | gap52-53 | 27/28 | v=246, 1/α=C(17,2)+1=137, substrate #10 |
 | Genetic code | gap54 | 26/26 | 64 codons → 20 AA from Pascal at d=4 |
-| **Couplings** | **gap55-56** | **38/38** | **α,α_s,θ_W,N_gen; dual-137 unique at d=4** |
+| **Couplings** | **gap55-58** | **91/91** | **α,α_s,θ_W,G_F,N_gen ALL from d=4; sin²θ_W=3/13 via PG(2,F₃)** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
@@ -83,8 +83,8 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 ## Open Research Questions
 
 1. **n_eff scale-dependence:** n_eff=6 at galactic, ~15 at cosmological. Pending sl2cfoam-next.
-2. **Coupling constants:** 1/α=137 from d=4 (gap56); α_s≈1/9 (5.8%); sin²θ_W≈3/13 (0.19%). G_F still open.
-3. **Particle masses:** Not predicted from first principles.
+2. **Coupling constants CLOSED:** 1/α=137 (gap56, 0.03%); sin²θ_W=3/13 (gap58, 0.19%); G_F=1/(√2·v²) (gap57, 0.18%); α_s≈1/9 (gap55, 5.8%); N_gen=3 (gap55, exact). Radiative correction mechanism for residuals still open.
+3. **Particle masses:** Not predicted from first principles. PG(2, F₃) projective structure (gap58) may provide entry point.
 
 ## Code Style
 

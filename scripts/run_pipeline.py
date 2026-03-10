@@ -112,7 +112,8 @@ TIERS = {
         ("gap54_luca_pascal.py",         "Gap 54: Genetic code from Pascal at d=4 (26/26)", 0.5),
         ("gap55_coupling_pascal.py",     "Gap 55: Coupling constants from Pascal windows (15/15)", 0.5),
         ("gap56_dual137_uniqueness.py",  "Gap 56: Dual-137 uniqueness — 1/α from d=4 (23/23)", 0.5),
-        ("gap57_fermi_geometric.py",   "Gap 57: Fermi constant from geometric space (21/21)", 0.5),
+        ("gap57_fermi_geometric.py",   "Gap 57: Fermi constant from geometric space (26/26)", 0.5),
+        ("gap58_weinberg_d4.py",       "Gap 58: Weinberg angle from d=4 geometry (27/27)", 0.5),
         ("constraint_analysis.py",     "Constraint analysis: Joint cosmic constraints",  0.3),
     ],
     "moderate": [
