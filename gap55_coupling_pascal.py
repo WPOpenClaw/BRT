@@ -99,14 +99,14 @@ def extended_comb(n, k):
     return comb(n, k)
 
 
-def block_capacity(l):
+def block_capacity(ell):
     """Periodic table block capacity: 2(2l+1)."""
-    return 2 * (2 * l + 1)
+    return 2 * (2 * ell + 1)
 
 
-def pascal_window(l):
+def pascal_window(ell):
     """Pascal window difference: C(l+3,2) - C(l-1,2) = 2(2l+1)."""
-    return extended_comb(l + 3, 2) - extended_comb(l - 1, 2)
+    return extended_comb(ell + 3, 2) - extended_comb(ell - 1, 2)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -379,8 +379,8 @@ for name, val in targets.items():
     target_int = round(val)
 
     # Check Block(l) for l = 0..200
-    for l in range(201):
-        bl = block_capacity(l)
+    for ell in range(201):
+        bl = block_capacity(ell)
         for glue in [0, -1, +1, -2, +2]:
             candidate = bl + glue
             if candidate <= 0:
@@ -389,7 +389,7 @@ for name, val in targets.items():
             if err < best_err:
                 best_err = err
                 glue_str = f" {glue:+d}" if glue != 0 else ""
-                best_expr = f"Block({l}){glue_str} = {candidate}"
+                best_expr = f"Block({ell}){glue_str} = {candidate}"
 
     # Also check C(n,2) for small n
     for n in range(2, 40):

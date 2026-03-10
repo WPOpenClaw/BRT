@@ -79,6 +79,8 @@ import hashlib
 from pathlib import Path
 from math import comb
 
+import numpy as np
+
 RESULTS = {
     "script": "gap52_grok_z118_absorption.py",
     "tests": [],
@@ -109,7 +111,6 @@ print("=" * 70)
 
 # Claim 1: Unique map (tanh)
 # f'(x) = 1 - f(x)^2, f(0) = 0 => f = tanh
-import numpy as np
 x_test = np.linspace(-5, 5, 1000)
 tanh_vals = np.tanh(x_test)
 # Verify composition: tanh(a+b) = (tanh(a)+tanh(b))/(1+tanh(a)*tanh(b))
@@ -140,9 +141,9 @@ def extended_comb(n, k):
     return comb(n, k)
 
 identity_ok = True
-for l in range(21):
-    expected = 2 * (2 * l + 1)
-    computed = extended_comb(l + 3, 2) - extended_comb(l - 1, 2)
+for ell in range(21):
+    expected = 2 * (2 * ell + 1)
+    computed = extended_comb(ell + 3, 2) - extended_comb(ell - 1, 2)
     if expected != computed:
         identity_ok = False
 test("Claim 3: 2(2l+1) = C(l+3,2) - C(l-1,2) for l=0..20",
@@ -152,11 +153,11 @@ test("Claim 3: 2(2l+1) = C(l+3,2) - C(l-1,2) for l=0..20",
 periods = [[0], [0, 1], [0, 1], [0, 2, 1], [0, 2, 1], [0, 3, 2, 1], [0, 3, 2, 1]]
 z = 0
 for blocks in periods:
-    z += sum(2 * (2 * l + 1) for l in blocks)
+    z += sum(2 * (2 * ell + 1) for ell in blocks)
 test("Claim 4: Z=118 from period structure", z == 118, f"Z={z}")
 
 # Claim 5: d=4 uniqueness
-block_caps = {2 * (2 * l + 1) for l in range(10)}
+block_caps = {2 * (2 * ell + 1) for ell in range(10)}
 unique_d = []
 for d in range(2, 12):
     j0 = (d - 1) / 2
@@ -168,9 +169,9 @@ test("Claim 5: d=4 uniquely closes loop",
 
 # Claim 6: Pascal eats itself
 ratios = []
-for l in range(7):
-    main = extended_comb(l + 3, 2)
-    corr = extended_comb(l - 1, 2)
+for ell in range(7):
+    main = extended_comb(ell + 3, 2)
+    corr = extended_comb(ell - 1, 2)
     ratios.append(corr / main if main > 0 else 0)
 test("Claim 6: Correction accelerates from l=3",
      ratios[4] > ratios[3], f"l=3: {ratios[3]:.4f}, l=4: {ratios[4]:.4f}")

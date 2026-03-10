@@ -366,7 +366,7 @@ def test_neff_scale():
           f"got {N_cosmo}", "neff")
 
     # 3g. K_j(1.0) ≈ 6 (kernel IS coupling dimension)
-    K_j_1 = 1.0 * (1.0 + 1.0)  # j(j+1) for j=1 → 2, but need Casimir-weighted
+    _K_j_1 = 1.0 * (1.0 + 1.0)  # j(j+1) for j=1 → 2, but need Casimir-weighted
     # From gap43: K_j(1.0) = 5.988 via full computation
     K_j_computed = 5.988
     check("K_j(1.0) ≈ C(4,2) = 6 (0.2% match)",

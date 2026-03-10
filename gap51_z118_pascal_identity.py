@@ -146,15 +146,15 @@ print(f"  {'l':>3} | {'2(2l+1)':>8} | {'C(l+3,2)':>8} | {'C(l-1,2)':>8} | {'diff
 print(f"  {'-'*3}-+-{'-'*8}-+-{'-'*8}-+-{'-'*8}-+-{'-'*8}")
 
 identity_holds = True
-for l in range(6):
-    expected = 2 * (2 * l + 1)
-    main = extended_comb(l + 3, 2)
-    correction = extended_comb(l - 1, 2)
+for ell in range(6):
+    expected = 2 * (2 * ell + 1)
+    main = extended_comb(ell + 3, 2)
+    correction = extended_comb(ell - 1, 2)
     diff = main - correction
     match = (diff == expected)
     identity_holds = identity_holds and match
     marker = "✓" if match else "✗"
-    print(f"  {l:>3} | {expected:>8} | {main:>8} | {correction:>8} | {diff:>8}  {marker}")
+    print(f"  {ell:>3} | {expected:>8} | {main:>8} | {correction:>8} | {diff:>8}  {marker}")
 
 test("Pascal identity: 2(2l+1) = C(l+3,2) - C(l-1,2) for l=0..5",
      identity_holds,
@@ -162,8 +162,8 @@ test("Pascal identity: 2(2l+1) = C(l+3,2) - C(l-1,2) for l=0..5",
 
 # Extended verification to l=20
 all_match = all(
-    extended_comb(l + 3, 2) - extended_comb(l - 1, 2) == 2 * (2 * l + 1)
-    for l in range(21)
+    extended_comb(ell + 3, 2) - extended_comb(ell - 1, 2) == 2 * (2 * ell + 1)
+    for ell in range(21)
 )
 test("Pascal identity holds for l=0..20", all_match)
 
@@ -183,13 +183,13 @@ print("\n── Section 2: Periodic Table Block Capacities ──")
 BLOCK_NAMES = {0: "s", 1: "p", 2: "d", 3: "f"}
 KNOWN_CAPACITIES = {0: 2, 1: 6, 2: 10, 3: 14}
 
-for l in range(4):
-    cap = 2 * (2 * l + 1)
-    pascal_cap = extended_comb(l + 3, 2) - extended_comb(l - 1, 2)
-    name = BLOCK_NAMES[l]
-    test(f"{name}-block capacity = {cap} (l={l})",
-         cap == KNOWN_CAPACITIES[l] and pascal_cap == KNOWN_CAPACITIES[l],
-         f"C({l+3},2) - C({l-1},2) = {extended_comb(l+3,2)} - {extended_comb(l-1,2)} = {pascal_cap}")
+for ell in range(4):
+    cap = 2 * (2 * ell + 1)
+    pascal_cap = extended_comb(ell + 3, 2) - extended_comb(ell - 1, 2)
+    name = BLOCK_NAMES[ell]
+    test(f"{name}-block capacity = {cap} (l={ell})",
+         cap == KNOWN_CAPACITIES[ell] and pascal_cap == KNOWN_CAPACITIES[ell],
+         f"C({ell+3},2) - C({ell-1},2) = {extended_comb(ell+3,2)} - {extended_comb(ell-1,2)} = {pascal_cap}")
 
 # p-block = C(4,2) connection
 test("p-block = C(4,2) = C(d,2) where d=4",
@@ -219,10 +219,10 @@ PERIOD_STRUCTURE = [
 z_cumulative = 0
 period_z = []
 for i, blocks in enumerate(PERIOD_STRUCTURE):
-    period_count = sum(2 * (2 * l + 1) for l in blocks)
+    period_count = sum(2 * (2 * ell + 1) for ell in blocks)
     z_cumulative += period_count
     period_z.append(z_cumulative)
-    block_str = "+".join(f"{BLOCK_NAMES.get(l, f'l={l}')}({2*(2*l+1)})" for l in blocks)
+    block_str = "+".join(f"{BLOCK_NAMES.get(ell, f'l={ell}')}({2*(2*ell+1)})" for ell in blocks)
     print(f"  Period {i+1}: {block_str} = {period_count} → Z={z_cumulative}")
 
 test("Z at end of period 7 = 118",
@@ -248,13 +248,13 @@ print(f"  {'l':>3} | {'block':>5} | {'main':>6} | {'corr':>6} | {'ratio':>8}")
 print(f"  {'-'*3}-+-{'-'*5}-+-{'-'*6}-+-{'-'*6}-+-{'-'*8}")
 
 ratios = []
-for l in range(7):
-    main = extended_comb(l + 3, 2)
-    corr = extended_comb(l - 1, 2)
+for ell in range(7):
+    main = extended_comb(ell + 3, 2)
+    corr = extended_comb(ell - 1, 2)
     ratio = corr / main if main > 0 else 0
     ratios.append(ratio)
-    block = BLOCK_NAMES.get(l, f"l={l}")
-    print(f"  {l:>3} | {block:>5} | {main:>6} | {corr:>6} | {ratio:>8.4f}")
+    block = BLOCK_NAMES.get(ell, f"l={ell}")
+    print(f"  {ell:>3} | {block:>5} | {main:>6} | {corr:>6} | {ratio:>8.4f}")
 
 # At l=0: correction/main = 1/3 = 33%
 # At l=3: correction/main = 1/21 = 4.8%
@@ -295,7 +295,7 @@ print("\n── Section 5: d=4 Uniqueness ──")
 
 # Check all dimensions d=2 to d=11
 print("\n  Dimension scan: which d has C(d,2) matching a block capacity?")
-block_caps = set(2 * (2 * l + 1) for l in range(10))  # All possible caps
+block_caps = set(2 * (2 * ell + 1) for ell in range(10))  # All possible caps
 
 for d in range(2, 12):
     cd2 = comb(d, 2)
@@ -304,9 +304,9 @@ for d in range(2, 12):
     j0_half_odd = (j0 * 2) % 2 == 1  # 2*j₀ is odd
     matches_block = cd2 in block_caps
     match_l = None
-    for l in range(10):
-        if 2 * (2 * l + 1) == cd2:
-            match_l = l
+    for ell in range(10):
+        if 2 * (2 * ell + 1) == cd2:
+            match_l = ell
             break
     block_name = BLOCK_NAMES.get(match_l, f"l={match_l}") if match_l is not None else "none"
     closes = j0_half_odd and matches_block
