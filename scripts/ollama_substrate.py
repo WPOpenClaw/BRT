@@ -254,7 +254,7 @@ def main():
     pass_count = 0
 
     # Structured verification
-    parsed = parse_verification(response)
+    _parsed = parse_verification(response)
 
     # Fallback: check raw response for key indicators
     checks = [
