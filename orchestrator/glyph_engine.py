@@ -53,6 +53,21 @@ class Epistemic(Enum):
     EXPLORATORY = "EXPLORATORY"
 
 
+# Epistemic lattice: DERIVED is strongest, EXPLORATORY is weakest.
+# Composition propagates the WEAKEST status (bottom-up).
+_EPISTEMIC_RANK = {
+    Epistemic.DERIVED: 0,
+    Epistemic.ANCHORED: 1,
+    Epistemic.PHENOMENOLOGICAL: 2,
+    Epistemic.EXPLORATORY: 3,
+}
+
+
+def weaker_epistemic(a: Epistemic, b: Epistemic) -> Epistemic:
+    """Return the weaker (more uncertain) of two epistemic statuses."""
+    return a if _EPISTEMIC_RANK[a] >= _EPISTEMIC_RANK[b] else b
+
+
 # ═══════════════════════════════════════════════════════════════════════
 # 2. GLYPH TABLE
 # ═══════════════════════════════════════════════════════════════════════
@@ -63,22 +78,23 @@ class Glyph:
     value: float | None
     domain: str
     priority: int = 5  # 0=context, 5=action, 10=post-action
+    epistemic: Epistemic = Epistemic.DERIVED
 
     def __repr__(self):
-        return f"Glyph({self.symbol})"
+        return f"Glyph({self.symbol}, {self.epistemic.value})"
 
 
 # Core registry — physics glyphs + control glyphs
 GLYPH_TABLE: dict[str, Glyph] = {
     # Physics glyphs (from ratio scanner, gap20-31f)
-    "7/8":    Glyph("7/8",    0.875,         "EPRL",           5),
-    "5/6":    Glyph("5/6",    5/6,           "ALGEBRAIC",      5),
-    "9/8":    Glyph("9/8",    1.125,         "GEOMETRIC",      5),
-    "9/4":    Glyph("9/4",    2.25,          "NUCLEAR",        5),
-    "π":      Glyph("π",      pi,            "GEOMETRIC",      5),
-    "1/α":    Glyph("1/α",    137.036,       "ELECTROMAGNETIC", 0),
-    "√(2/π)": Glyph("√(2/π)", sqrt(2/pi),   "ALGEBRAIC",      5),
-    "tanh":   Glyph("tanh",   None,          "ALGEBRAIC",      0),
+    "7/8":    Glyph("7/8",    0.875,       "EPRL",            5, Epistemic.DERIVED),
+    "5/6":    Glyph("5/6",    5/6,         "ALGEBRAIC",       5, Epistemic.DERIVED),
+    "9/8":    Glyph("9/8",    1.125,       "GEOMETRIC",       5, Epistemic.DERIVED),
+    "9/4":    Glyph("9/4",    2.25,        "NUCLEAR",         5, Epistemic.PHENOMENOLOGICAL),
+    "π":      Glyph("π",      pi,          "GEOMETRIC",       5, Epistemic.DERIVED),
+    "1/α":    Glyph("1/α",    137.036,     "ELECTROMAGNETIC", 0, Epistemic.ANCHORED),
+    "√(2/π)": Glyph("√(2/π)", sqrt(2/pi), "ALGEBRAIC",       5, Epistemic.DERIVED),
+    "tanh":   Glyph("tanh",   None,        "ALGEBRAIC",       0, Epistemic.DERIVED),
 
     # Control glyphs (orchestrator operations)
     "⊕":     Glyph("⊕",     None, "CONTROL",   5),   # spawn agent
@@ -119,19 +135,44 @@ def resolve_glyph(token: str) -> Glyph | None:
 
 
 def compose_glyphs(g1: Glyph, g2: Glyph) -> Glyph | None:
-    """Algebraic composition: product of glyph values."""
+    """
+    BRT composition: (a + b) / (1 + a·b) — the tanh addition law.
+
+    Epistemic propagation: result carries the WEAKER status.
+    A DERIVED glyph composed with an EXPLORATORY one yields EXPLORATORY.
+    This is the bottom-up topology: certainty can only flow upward
+    through the composition tree, never be injected from above.
+    """
     if g1.value is None or g2.value is None:
         return None
-    product = g1.value * g2.value
-    # Check if product matches a known glyph
+
+    a, b = g1.value, g2.value
+    denom = 1.0 + a * b
+    composed = (a + b) / denom if abs(denom) > 1e-15 else None
+    if composed is None:
+        return None
+
+    # Epistemic status: weakest link propagates
+    status = weaker_epistemic(g1.epistemic, g2.epistemic)
+
+    # Check if composition matches a known glyph
     for g in GLYPH_TABLE.values():
-        if g.value is not None and abs(product - g.value) / max(abs(g.value), 1e-15) < 0.005:
-            return g
-    # Novel composition
+        if g.value is not None and abs(composed - g.value) / max(abs(g.value), 1e-15) < 0.005:
+            # Match found, but propagate the weaker epistemic status
+            return Glyph(
+                symbol=g.symbol,
+                value=g.value,
+                domain=g.domain,
+                priority=g.priority,
+                epistemic=weaker_epistemic(status, g.epistemic),
+            )
+
+    # Novel composition — inherits composed epistemic status
     return Glyph(
-        symbol=f"({g1.symbol}·{g2.symbol})",
-        value=product,
+        symbol=f"({g1.symbol}⊕{g2.symbol})",
+        value=composed,
         domain=f"{g1.domain}+{g2.domain}",
+        epistemic=status,
     )
 
 
