@@ -1050,6 +1050,26 @@ For the truth loop to close, two conditions must hold simultaneously:
 
 Exhaustive scan d=2..11: **only d=4 satisfies both** (j₀=3/2, C(4,2)=6=p-block). d=5 has C(5,2)=10=d-block but j₀=2 (integer, fails condition 1). d=6 has j₀=5/2 but C(6,2)=15 matches no block.
 
+**d-uniqueness for the genetic code:** The genetic code requires bases = d, pairs = C(d,2), codons = C(C(d,2),3), and amino acids = codons - stops. Only d=4 produces a viable code:
+
+| d | bases | pairs | codons | amino acids | viable? |
+|---|-------|-------|--------|-------------|---------|
+| 2 | 2     | 1     | 8      | 0           | no      |
+| 3 | 3     | 3     | 27     | 1           | no      |
+| 4 | 4     | 6     | 64     | 20          | YES — LIFE |
+| 5 | 5     | 10    | 125    | 120         | no (ratio 1.04) |
+| 6 | 6     | 15    | 216    | 455         | impossible |
+
+d=4 is the only dimension where C(C(d,2),3) produces a viable amino acid count with sufficient codon redundancy for error correction. d=3 gives 1 amino acid (can't build proteins). d=5 gives 120 amino acids but only 125 codons (ratio 1.04 — zero tolerance for error). d=6 and above: amino acids exceed codons, which is mathematically impossible for a code.
+
+**Degeneracy class decomposition:** The degeneracy classes of the actual genetic code decompose into d=4 structural numbers:
+
+- 9 two-fold amino acids = (d-1)^2 = 3^2
+- 5 four-fold amino acids = d+1 (simplex vertex count)
+- 3 six-fold amino acids = d-1 (spatial dimensions)
+
+The integer scaffolds (137, 246, 91, 125, 20) come from discrete Pascal. The fractional parts (0.036, 0.22, 0.1876, 0.25) must come from continuous geometry — tanh composition, Poincare metric. The discrete and continuous sectors meet at the simplex, which is both a combinatorial object (Pascal) and a geometric one (metric). That junction is where the exact coupling constants live.
+
 **d=6 composite vertex:** C(6,2) = 15 = C(4,2) + C(5,2) - 1 = 6+10-1. Two 4-simplices sharing a face. The boiling point (0.800) is the phase boundary between d=4 and d=6 regimes.
 
 ### Truth Loop (22 links, 0 breaks)

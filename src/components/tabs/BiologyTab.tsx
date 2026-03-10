@@ -13,6 +13,7 @@ import { useParameters } from '../../contexts/ParameterContext';
 import { GuidedDemo } from '../ui/guided-demo';
 import { ParamSlider } from '../ui/param-slider';
 import { TruthLibraryAnchors } from '../ui/truth-library-anchors';
+import DUniquenessVisual from './DUniquenessVisual';
 
 export default function BiologyTab() {
   const { params, setParam, loadExample: loadCtxExample } = useParameters();
@@ -116,6 +117,9 @@ export default function BiologyTab() {
           </Table>
         </CardContent>
       </Card>
+
+      {/* d=4 Uniqueness Visual — why this dimension gives life */}
+      <DUniquenessVisual />
 
       <TruthLibraryAnchors
         domainIds={['molecular_biology', 'enzyme_kinetics', 'ecology']}
