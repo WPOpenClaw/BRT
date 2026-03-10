@@ -28,3 +28,6 @@ sl2cfoam: ERROR at file src/setup.c, line 124. Terminating...
 sl2cfoam: no 3j table found in root folder
 dev@dev:~/BRT$ 
 
+TRY: ADDED BY STU:
+export SL2CFOAM_ROOT=/home/dev/sl2cfoam-next
+./run_sl2cfoam_setup.sh
