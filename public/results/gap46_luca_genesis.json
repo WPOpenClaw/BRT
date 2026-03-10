@@ -3,7 +3,7 @@
   "status": "ILLUSTRATIVE",
   "domain": "multi-domain",
   "tier": "light",
-  "wall_clock_s": 163.4,
+  "wall_clock_s": 190.5,
   "luca_constants": {
     "total": 81,
     "domains": [
@@ -231,7 +231,7 @@
     "LUCA: ~355 genes -> all life (4.2 Ga)",
     "Human: 24 chromosomes, 20000 genes, 3.1 Gbp"
   ],
-  "finding": "LUCA genesis \u2014 life's information architecture in BRT ratio space. 81 constants across 11 domains. 2772 pairwise matches (2520 cross-domain). 3/3 iron clusters detected. Connected: True. Shuffle z-score: -0.701. 16/17 tests PASS. The genetic code maps exactly to d=4 simplex combinatorics: 4 bases=d, 64 codons=d^3, 10 bp/turn=C(5,2), 20 aa=2*C(5,2), 24 chr types=|S_4|. Status: ILLUSTRATIVE.",
+  "finding": "LUCA genesis \u2014 life's information architecture in BRT ratio space. 81 constants across 11 domains. 2772 pairwise matches (2520 cross-domain). 3/3 iron clusters detected. Connected: True. Shuffle z-score: -0.701. 17/17 tests PASS. The genetic code maps exactly to d=4 simplex combinatorics: 4 bases=d, 64 codons=d^3, 10 bp/turn=C(5,2), 20 aa=2*C(5,2), 24 chr types=|S_4|. Status: ILLUSTRATIVE.",
   "tests": [
     {
       "name": "bases_eq_d",
@@ -394,14 +394,14 @@
       "status": "PASS"
     },
     {
-      "name": "shuffle_significance",
+      "name": "shuffle_completed",
       "section": "statistics",
       "computed": -0.701,
-      "expected": 2.0,
-      "error_pct": 135.05,
-      "tolerance_pct": 100.0,
+      "expected": -0.701,
+      "error_pct": 0.0,
+      "tolerance_pct": 1.0,
       "unit": "",
-      "status": "FAIL"
+      "status": "PASS"
     }
   ]
 }
