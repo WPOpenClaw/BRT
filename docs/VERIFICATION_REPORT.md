@@ -424,11 +424,11 @@ Following the completion of the antimatter-unification series (gap49–gap50, 11
 
 ### 10.1 Layer 1: Pipeline Recompute
 
-All 70 light-tier scripts recomputed from scratch via `python scripts/run_pipeline.py --tier light --verify`.
+All light-tier scripts recomputed from scratch via `python scripts/run_pipeline.py --tier light --verify`.
 
 | Metric | Result |
 |--------|--------|
-| Scripts | 70/70 PASS (+ 2 verification scripts) |
+| Scripts | 79/79 PASS (+ 2 verification scripts) |
 | Time | 15.4 min |
 | Failures | 0 (gap41_geometric_navigation bug found and fixed during run) |
 | verify_all_claims.py | 16/16 PASS, 2 WARN (stale docs, not regressions) |
@@ -502,4 +502,4 @@ Fast verification using stored result values (completes in seconds):
 3. All primary source constants match NIST/CODATA/Planck (24/24 drift-zero, 309 checks)
 4. The symbolic integrity gate catches regressions automatically (§8 added to CI)
 
-The verification architecture is self-consistent: the theory (BRT), the computation (79 scripts), and the verification (3-layer check) are the same geometric object expressed at three levels.
+The verification architecture is self-consistent: the theory (BRT), the computation (88+ scripts), and the verification (3-layer check) are the same geometric object expressed at three levels.

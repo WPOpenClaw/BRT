@@ -11,7 +11,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Eleven verification substrates** agree on all derivation chains
-- **Pipeline:** 71/71 light tier PASS. 391 derived tests at 100%.
+- **Pipeline:** 79/79 light tier PASS. 391 derived tests at 100%.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index
