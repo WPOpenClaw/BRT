@@ -6,12 +6,12 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **85 gap scripts + 4 utility** (89 total root Python files)
+- **96 gap scripts + 6 utility** (102 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Eleven verification substrates** agree on all derivation chains
-- **Pipeline:** 79/79 light tier PASS. 391 derived tests at 100%.
+- **Pipeline:** 79/79 light tier PASS. 428 derived tests at 100%. 871 total [PASS] assertions.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index
@@ -25,9 +25,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 85 gap scripts + 4 utility |
+| Root `*.py` | 96 gap scripts + 6 utility |
 
-## Script Series (85 scripts)
+## Script Series (96 scripts)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 
@@ -38,16 +38,18 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | EPRL & M* | gap14-18, 21-24, derive_mstar | — | M*=8.03e-33 eV (3.16% from observed) |
 | Fe-method | gap20, 25-31f | — | Ratio scanner: 7/8, 5/6, 9/8 glyphs |
 | 1/24 trilogy | gap32-34 | — | α_k^gal = 5/6 via C(4,2) |
-| Pentalogy | gap35-39 | 60/60 | tanh UNIQUE, Poincaré UNIQUE, emergence 0.800 |
+| Pentalogy | gap35-39 | 37/37 | tanh UNIQUE, Poincaré UNIQUE, emergence 0.800 |
 | Hexalogy | gap40-40d | 52/52 | Three-threshold cascade, substrate verification |
-| n_eff | gap41-43 | — | n_eff=C(4,2)=6 universal, j₀=5/2 |
-| Pascal | gap44-45 | 102/102 | Periodic table = Pascal at d=4 |
-| SETI/Fermi | gap47-48e | ~40/42 | 53% triple coincidence, 4.18B planets |
+| n_eff | gap41-43 | 11/11 | n_eff=C(4,2)=6 universal, j₀=5/2 |
+| Pascal | gap44-46 | 139/139 | Periodic table = Pascal at d=4, water geometry, LUCA genesis |
+| SETI/Fermi | gap47-48e | 33/33 | 53% triple coincidence, 4.18B planets |
 | Antimatter | gap49-50 | 110/110 | CPT=Poincaré isometry, 4 forces=4σ |
 | **Z=118** | **gap51** | **20/20** | **2(2l+1)=C(l+3,2)-C(l-1,2), d=4 unique** |
 | Higgs Pascal | gap52-53 | 27/28 | v=246, 1/α=C(17,2)+1=137, substrate #10 |
 | Genetic code | gap54 | 26/26 | 64 codons → 20 AA from Pascal at d=4 |
 | **Couplings** | **gap55-58** | **91/91** | **α,α_s,θ_W,G_F,N_gen ALL from d=4; sin²θ_W=3/13 via PG(2,F₃)** |
+| Mass geometry | gap59 | 42/42 | Mass ratios from d=4 projective geometry |
+| **Chemistry** | **gap60-67** | **295/295** | **Molecular geometry, psychoactives, receptor evolution from d=4** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
