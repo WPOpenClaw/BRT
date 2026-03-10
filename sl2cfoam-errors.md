@@ -101,7 +101,7 @@ dev@dev:~/BRT$ python scripts/run_pipeline.py --tier heavy --cuda
 ============================================================
 Verifying Pantheon+ data integrity...
 
-ERROR03:
+ERROR02:
 sl2cfoam] Step 5/8: Generating config...
 [sl2cfoam] Config written to /home/dev/BRT/gap16_config.json
 [sl2cfoam]   Dl_max = 8 (good first pass; increase to 15 for publication)
@@ -152,7 +152,7 @@ python scripts/run_pipeline.py --tier heavy --cpu
 python scripts/run_pipeline.py --tier heavy
 
 --------------------------------------------
-
+ERROR03:
 sl2cfoam: ERROR at file src/setup.c, line 124. Terminating...
 sl2cfoam: no 3j table found in root folder
 dev@dev:~/BRT$ 
