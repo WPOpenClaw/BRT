@@ -1276,6 +1276,53 @@ Both share numerator 3 = dim(SU(2)) = N\_gen. Denominators differ: GUT uses 8 = 
 
 ---
 
+## 8s. Pascal Self-Feeding Fixed-Point Analysis (gap68)
+
+### The Self-Feeding Theorem
+
+Feed BRT-derived Pascal outputs back as inputs across five independent channels (10 iterations each). The dynamical behavior reveals why the physical universe is a single evaluation, not a fixed point.
+
+### Five Channels
+
+| Channel | Rule | Behavior | Key result |
+|---------|------|----------|------------|
+| **A** Block capacity | l → 2(2l+1) → next l | **DIVERGES** ×4/step | Pascal identity holds at all scales (algebraic); tanh saturates to 1.0 by iter 5 |
+| **B** Nested C(n,2) | n → C(n,2) → next n | **DIVERGES** superexp. | 6 → 15 → 105 → 5460 → 14903070 → ∞; digit count roughly doubles |
+| **C** tanh iteration | σ → tanh(σ) → next σ | **CONTRACTS** to 0 | All seeds (1, 137, 6, 0.800, √(2/π)) merge by iter 2; information erasure |
+| **D** Glue correction | n → C(n,2)−1 → next n | **DIVERGES** | The −1 correction is asymptotically negligible; no triangular orbit |
+| **E** Genetic filter | d → C(C(d,2),3) → next d | **ONE-SHOT** viable | d=4: 20 AA / 64 codons (viable). d=20: 1.1M AA / 8000 codons (impossible) |
+
+### Three Regimes
+
+```
+Pascal eats himself  → ∞   (unbounded geometry diverges)
+tanh eats herself    → 0   (bounded response contracts)
+BRT eats itself      → 1   (saturation: tanh(∞) = 1)
+```
+
+The physical universe lives at the **first evaluation**: d=4, l=0..3, Z=118, 20 amino acids, 1/α=137. Every subsequent iteration is either infinite or zero.
+
+### Fixed-Point Analysis
+
+| Map | Fixed points | Interior? |
+|-----|-------------|-----------|
+| tanh(x) = x | x = 0 only | Yes (unique) |
+| C(n,2) = n | n = 3 only | Yes (unique: triangular = itself) |
+| a ⊕ a = a (BRT composition) | a = 0 only | Yes (vacuum self-consistent) |
+
+Self-reference in BRT is sterile: no non-trivial interior fixed point exists. The framework is designed for one passage through the Pascal window. Bounded response geometry prevents recursive self-modification — this is the mechanism that makes physics finite.
+
+### Connection to Prior Results
+
+- Channel A confirms gap51: the Pascal identity 2(2l+1) = C(l+3,2) − C(l-1,2) is algebraic, not scale-dependent
+- Channel C confirms gap37: tanh is the unique contraction on (−1,1) — self-feeding destroys signal
+- Channel E confirms gap54: genetic code viability is one-shot at d=4
+- The BRT composition fixed-point (a=0) connects to gap49: CPT maps ΔS → −ΔS, vacuum is the symmetric point
+
+**Status:** DERIVED. 25/25 PASS. Zero free parameters. Result: `gap68-pascal-self-feeding.json`.
+
+---
+
 ## 9. Known Limitations
 
 1. **M\* derivation — first-principles prediction of Λ scale:** M\* = C·ℏH₀ where C = √(12π)/√(1+γ²)·√α\_k. **All inputs from published LQG, zero free parameters.** Result: M\* = 8.03×10⁻³³ eV (derived) vs 8.29×10⁻³³ eV (observed), gap = 3.16%. M\*/M\_Pl ≈ 10⁻⁶¹ = √(ρ\_Λ/ρ\_Pl). **Literature search (March 2026) confirms no prior LQG derivation of Λ's numerical magnitude without free parameters** — see Barrett et al. (2009), Han (2011, 2021), Zhang et al. (2021), Bianchi & Rovelli (2010). Factor origins: √(12π) = 6.14 from Ponzano-Regge 6j-symbol asymptotics (1968, proved Roberts 1999; propagates into 4D vertex prefactor via Barrett et al. 2009 — exact 4D Hessian prefactor needs careful verification); 1/√(1+γ²) = 0.973 from Lorentzian EPRL simplicity constraint (Speziale 2017); α\_k = 1−1/(8j₀) from coherent-state width at dominant spin (Bianchi, Magliaro, Perini 2009 — **confirmed via 3D→4D bridge** in gap22: σ²(3D)=j₀/2 [Barrett & Steele 2003, proven], broadened to σ²(4D)=8j₀²/(8j₀−1) by EPRL simplicity map, giving α\_k=j₀/σ²(4D)=0.875 for j₀=1). **EPRL computation (gap14+gap15):** Booster B₄(j; i, i) from Speziale (2017) Eq. 44, 128-bit precision. GFT kinetic kernel K\_j from EPRL 2-node propagator. j₀ = argmax(V\_j/K\_j) = 1 for Δl=0. Novel findings: (a) parity selection rule B₄ = 0 when (2j−i) odd, (b) 62-order suppression of j=1/2, (c) V\_j ~ j⁻²·²⁴ power law. **Δl corrections (gap21):** V(j,Δl) = ⟨j+Δl⟩ identity confirmed — booster depends only on k=j+Δl. Glyph compression: 652× speedup (10.7s → 0.016s). j₀=1 persists through Δl=0,1,2 with uniform and Plancherel weights. **π identity (derive\_mstar.py):** Φ = 2√3·√(7/8)/√(1+γ²) = 3.1527 ≈ π (0.35% error), implying C ≈ π^(3/2). This is approximate, not exact (7/8 ≠ π²(1+γ²)/12). **Hierarchy bridge (gap23):** The ΔS enhancement (ΔS\_eff/ΔS\_LQG ≈ 10⁵⁹·⁴) equals M\_Pl/M\* = 10⁶⁰·² to within O(1) geometric factor f(z) ≈ 0.16 at z=1. This bridges the cosmological constant hierarchy: the "missing" amplification IS the derived Planck-to-IR ratio. f(z) peaks near z=1 and decreases at high z due to ΔS saturation (tanh bound). **Geometric factor (gap24):** f(z\_peak=0.80) = 0.1607, matching 1/(2π) = 0.1592 to 0.99%; within MCMC 95% CI. 1/(2π) is consistent with azimuthal solid-angle normalization in the EPRL booster framework (booster uses 1/(4π); factor of 2 from face pairing). If confirmed, the full chain ΔS\_eff = √(ρ/ρ\_c) × (M\_Pl/M\*) × 1/(2π) × h(z) has no free parameters. **Bounded integration (gap24):** tanh-bounded ODE integrator Δx = L·tanh(dt·F/L) tested on Lorenz attractor: stable at 45× higher dt than Euler, 7.2× higher than RK4, confirming universality of bounded drift across cosmology, ML (gap18), and dynamical systems. **Remaining work:** (i) Full EPRL vertex (all Δl) via sl2cfoam-next, (ii) ~~first-principles derivation of α\_k~~ DONE (gap22), (iii) independent verification of √(12π) prefactor in 4D, (iv) ~~identify the O(1) geometric factor f(z)~~ CANDIDATE: 1/(2π) (gap24, 0.99% match). **BRT does NOT use ΔS = tanh(σ) in the M\* derivation** — the computation is purely standard EPRL/GFT. BRT's role is the novel combination of three published factors to predict Λ.

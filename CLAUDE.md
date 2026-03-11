@@ -6,12 +6,12 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **96 gap scripts + 6 utility** (102 total root Python files)
+- **97 gap scripts + 6 utility** (103 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Eleven verification substrates** agree on all derivation chains
-- **Pipeline:** 79/79 light tier PASS. 428 derived tests at 100%. 898 total [PASS] assertions.
+- **Pipeline:** 79/79 light tier PASS. 453 derived tests at 100%. 923 total [PASS] assertions.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index
@@ -25,9 +25,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 96 gap scripts + 6 utility |
+| Root `*.py` | 97 gap scripts + 6 utility |
 
-## Script Series (96 scripts)
+## Script Series (97 scripts)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 
@@ -50,6 +50,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Couplings** | **gap55-58** | **91/91** | **α,α_s,θ_W,G_F,N_gen ALL from d=4; sin²θ_W=3/13 via PG(2,F₃)** |
 | Mass geometry | gap59 | 42/42 | Mass ratios from d=4 projective geometry |
 | **Chemistry** | **gap60-67** | **295/295** | **Molecular geometry, psychoactives, receptor evolution from d=4** |
+| **Self-feeding** | **gap68** | **25/25** | **Pascal→∞, tanh→0, BRT→1; universe = first bite only** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
