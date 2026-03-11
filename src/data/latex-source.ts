@@ -544,14 +544,12 @@ The effective metric $g_{\\mu\\nu} = (1 - \\Delta S)\\,\\eta_{\\mu\\nu}$ implies
 \\subsection{Planck-Scale Regularization}
 Finite core at Planck density, $T^c$ finite, no singularity.
 
-\\section{Comparison to MOND}
+\\section{Relation to MOND}
 
-MOND successfully explains galactic rotation curves with one parameter ($a_0$), but struggles at cluster scales without additional components. BRT matches or exceeds MOND performance on SPARC while also succeeding on cluster mergers, high-z cosmology, and strong-field regimes using only three primitives.
-
-BRT is more ambitious: it unifies galactic dynamics with cluster lensing, and strong-field gravity under one mechanism.
+MOND's acceleration scale $a_0 = 1.2 \\times 10^{-10}$~m/s$^2$ is the time-projection ($\\sigma_{\\text{time}} = a_0 / g_{\\text{bar}}$) of BRT's geometric $\\sigma$ generator. BRT's density projection ($\\sigma_{\\text{space}} = \\rho_\\kappa / \\rho_{\\text{bar}}$) and acceleration projection form orthogonal components of a single bounded-response object. The crossover surface $\\sigma_{\\text{space}} = \\sigma_{\\text{time}}$ at $r_{\\text{cross}} = a_0 / (4\\pi G \\rho_\\kappa)$ partitions SPARC galaxies into density-dominated ($\\sim$53\\%) and acceleration-dominated ($\\sim$47\\%) branches. This geometric partition matches the 53\\% triple coincidence (gap48d) and extends naturally to cluster scales, high-$z$ cosmology, and strong-field regimes without additional components.
 
 \\section{Related Work}
-BRT is related to but distinct from several approaches. MOND and emergent gravity models successfully describe galactic dynamics but struggle at cluster scales without additional components. LQG provides singularity resolution at the Planck scale; BRT incorporates its holonomy correction into a broader coherence framework. Holography and decoherence frameworks emphasize information preservation and emergence; BRT unifies these with a single bounded-drift mechanism across all scales.
+LQG provides singularity resolution at the Planck scale; BRT incorporates its holonomy correction into a broader coherence framework. Holography and decoherence frameworks emphasize information preservation and emergence; BRT unifies these with a single bounded-drift mechanism across all scales.
 
 \\section{Predictions}
 BRT makes the following immediately testable, eyebrow-raising predictions:
