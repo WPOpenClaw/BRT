@@ -1,0 +1,63 @@
+{
+  "script": "gap69_brt_age.py",
+  "status": "DERIVED",
+  "domain": "cosmology",
+  "tier": "light",
+  "parameters": {
+    "H0_km_s_Mpc": 67.36,
+    "Omega_m": 0.3153,
+    "Omega_Lambda": 0.6847,
+    "alpha": 0.009548718602499923,
+    "beta": 0.0801634400744945,
+    "deltaS_saturation": 0.11911562918989584
+  },
+  "age_lcdm_Gyr": 13.8008,
+  "age_brt_Gyr": 13.8036,
+  "delta_age_Myr": 2.8,
+  "delta_age_pct": 0.0201,
+  "integral_lcdm": 0.95073882,
+  "integral_brt": 0.95093014,
+  "tests": [
+    {
+      "name": "\u039bCDM age matches Planck 2018",
+      "section": "\u039bCDM baseline",
+      "computed": 13.80084651184713,
+      "expected": 13.797,
+      "error_pct": 0.0279,
+      "tolerance_pct": 0.5,
+      "unit": "Gyr",
+      "status": "PASS"
+    },
+    {
+      "name": "BRT age > \u039bCDM age",
+      "section": "Age Difference",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
+      "status": "PASS"
+    },
+    {
+      "name": "BRT age difference < 1%",
+      "section": "Age Difference",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
+      "status": "PASS"
+    },
+    {
+      "name": "Geometric age diverges at bounce",
+      "section": "Poincar\u00e9 age",
+      "computed": 0.11968383281028887,
+      "expected": 0.11968383296101844,
+      "error_pct": 0.0,
+      "tolerance_pct": 1.0,
+      "unit": "arctanh units",
+      "status": "PASS"
+    }
+  ],
+  "finding": "BRT predicts the universe is +2.8 Myr older than \u039bCDM (13.8036 vs 13.8008 Gyr, \u0394 = +0.0201%). The extra age comes from the \u221a(1\u2212\u0394S\u00b2) correction to H(z), which reduces the Hubble rate at all z > 0. Using Pantheon+ best-fit \u03b1 = 0.009549, \u03b2 = 0.0802, \u0394S saturates at \u03b1/\u03b2 = 0.119116. The age difference is dominated by z > 2 where \u0394S is largest. This is a structural, testable prediction: BRT always gives an older universe. The correction is within current Planck uncertainty (\u00b123 Myr) but is strictly positive."
+}
