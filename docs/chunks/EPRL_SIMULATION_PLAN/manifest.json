@@ -1,0 +1,40 @@
+{
+  "source_file": "/home/user/BRT/docs/EPRL_SIMULATION_PLAN.md",
+  "source_name": "EPRL_SIMULATION_PLAN.md",
+  "whole_doc_hash": "a6e06aa069de849a0d19e0f94d78c9243bace9852fb47d73a01255d8200e720e",
+  "whole_doc_size": 22902,
+  "whole_doc_lines": 392,
+  "max_chunk_kb": 20,
+  "chunk_count": 2,
+  "total_sections": 6,
+  "chunks": [
+    {
+      "chunk": "chunk_000.md",
+      "index": 0,
+      "sections": [
+        "#Quick verdict",
+        "#Why this could be novel (evidence and context)",
+        "#Precise criteria that must be met to claim novelty",
+        "#Experiments to establish (or refute) novelty \u2014 ranked by impact",
+        "#Potential theoretical implications if confirmed"
+      ],
+      "size_bytes": 4656,
+      "size_kb": 4.5,
+      "tokens_est": 1152,
+      "hash": "6b08a610de3f06fb394285ab587dbe589cb45bf08aeb59fd1c8ffe4081c89c57"
+    },
+    {
+      "chunk": "chunk_001.md",
+      "index": 1,
+      "sections": [
+        "#Practical next steps I recommend you run this week"
+      ],
+      "size_bytes": 18245,
+      "size_kb": 17.8,
+      "tokens_est": 4477,
+      "hash": "70edb5b644feb56da317f871c0ea7a80b24d0b7527106308135a4fce2a9b27a8"
+    }
+  ],
+  "chain_id": "CTX-EPRL_SIMULATION_PLAN-20260311",
+  "generated": "2026-03-11T23:06:46.632649+00:00"
+}
