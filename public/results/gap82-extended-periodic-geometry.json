@@ -1,0 +1,112 @@
+{
+  "script": "gap82_extended_periodic_geometry.py",
+  "description": "Z=128 from simplex completion: extended periodic geometry",
+  "pass_count": 24,
+  "total_count": 24,
+  "key_values": {
+    "Z_orbital": 118,
+    "Z_edge": 10,
+    "Z_geometric": 128,
+    "Z_total_with_CPT": 256,
+    "edge_fraction": 0.078125,
+    "clifford_dim": 256,
+    "dark_channels": 5,
+    "dm_baryon_ratio": 5,
+    "omega_dm_edge_ratio": 3.3333333333333335
+  },
+  "face_vector": [
+    5,
+    10,
+    10,
+    5,
+    1
+  ],
+  "edge_modes": [
+    {
+      "index": 1,
+      "coupling": "s-p",
+      "delta_l": 1,
+      "sigma": 0.25,
+      "tanh_sigma": 0.2449,
+      "dark": true
+    },
+    {
+      "index": 2,
+      "coupling": "s-d",
+      "delta_l": 2,
+      "sigma": 0.5,
+      "tanh_sigma": 0.4621,
+      "dark": true
+    },
+    {
+      "index": 3,
+      "coupling": "s-f",
+      "delta_l": 3,
+      "sigma": 0.75,
+      "tanh_sigma": 0.6351,
+      "dark": true
+    },
+    {
+      "index": 4,
+      "coupling": "s-boundary",
+      "delta_l": 4,
+      "sigma": 1.0,
+      "tanh_sigma": 0.7616,
+      "dark": true
+    },
+    {
+      "index": 5,
+      "coupling": "p-d",
+      "delta_l": 1,
+      "sigma": 0.25,
+      "tanh_sigma": 0.2449,
+      "dark": true
+    },
+    {
+      "index": 6,
+      "coupling": "p-f",
+      "delta_l": 2,
+      "sigma": 0.5,
+      "tanh_sigma": 0.4621,
+      "dark": true
+    },
+    {
+      "index": 7,
+      "coupling": "p-boundary",
+      "delta_l": 4,
+      "sigma": 1.0,
+      "tanh_sigma": 0.7616,
+      "dark": true
+    },
+    {
+      "index": 8,
+      "coupling": "d-f",
+      "delta_l": 1,
+      "sigma": 0.25,
+      "tanh_sigma": 0.2449,
+      "dark": true
+    },
+    {
+      "index": 9,
+      "coupling": "d-boundary",
+      "delta_l": 4,
+      "sigma": 1.0,
+      "tanh_sigma": 0.7616,
+      "dark": true
+    },
+    {
+      "index": 10,
+      "coupling": "f-boundary",
+      "delta_l": 4,
+      "sigma": 1.0,
+      "tanh_sigma": 0.7616,
+      "dark": true
+    }
+  ],
+  "identities": {
+    "128_equals_2_to_7": true,
+    "256_equals_2_to_2d": true,
+    "10_equals_C52": true,
+    "ratio_10_over_3": "C(5,2)/N_gen = 10/3"
+  }
+}
