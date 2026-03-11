@@ -42,7 +42,10 @@ sudo apt install nvidia-driver-550 -y
 ### 1.3 CUDA 12.6 (optional, for JAX GPU — Ada Lovelace architecture)
 
 ```bash
+# Ubuntu 25.04 (Plucky Puffin) — the BRT server
 wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2504/x86_64/cuda-keyring_1.1-1_all.deb
+# Ubuntu 24.04 LTS (Noble Numbat) — for VMs/thin clients with GPU
+# wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
 sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt update
 sudo apt install cuda-toolkit-12-6 -y
