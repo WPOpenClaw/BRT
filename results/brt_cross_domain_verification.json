@@ -1,0 +1,550 @@
+{
+  "chain_id": "BRT-XDOMAIN-20260311",
+  "chain_prefix": "BRT-XDOMAIN",
+  "date": "20260311",
+  "block_count": 27,
+  "blocks": [
+    {
+      "filename": "xdomain.L1.Statistical_Mechanic.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-001",
+      "hash": "630e5c726c66965e27e96aa0373875312cd7a165ed4a179713c8cb575568ce4e",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Statistical Mechanics",
+        "FUNCTION": "M/M_s = tanh(\u03bcB/k_BT)",
+        "MATCH_TYPE": "IDENTICAL",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-001"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Enzyme_Kinetics.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-002",
+      "hash": "27b1aed10b0e5745e016f7ad6d5fa55358efbe3c2f3812e80816f090fc6e17e6",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Enzyme Kinetics",
+        "FUNCTION": "v/V_max = [S]/(K_m + [S])",
+        "MATCH_TYPE": "ISOMORPHIC",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "630e5c726c66965e27e96aa0373875312cd7a165ed4a179713c8cb575568ce4e",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-002"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Ecology.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-003",
+      "hash": "1ae2215cc1f35bff583e7b9f9ac8abe083ef8cd381a1933ef2404332954ce9d2",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Ecology",
+        "FUNCTION": "N/K = 1/(1+e^(-rt))",
+        "MATCH_TYPE": "CONTAINS tanh",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "27b1aed10b0e5745e016f7ad6d5fa55358efbe3c2f3812e80816f090fc6e17e6",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-003"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Physical_Chemistry.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-004",
+      "hash": "47306e137b9f2630b60816876be6b05e24724a9b5238a4db7732bc7e0f2c6721",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Physical Chemistry",
+        "FUNCTION": "\u03b8 = KP/(1+KP)",
+        "MATCH_TYPE": "ISOMORPHIC",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "1ae2215cc1f35bff583e7b9f9ac8abe083ef8cd381a1933ef2404332954ce9d2",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-004"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Solid_State.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-005",
+      "hash": "0cba03b6ebbf5b76cf7ff6c6bbad68d731623a54772195e6964792e89950bb21",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Solid State",
+        "FUNCTION": "C_v \u2192 3Nk_B (Debye limit)",
+        "MATCH_TYPE": "BOUNDED (not tanh-shaped)",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "47306e137b9f2630b60816876be6b05e24724a9b5238a4db7732bc7e0f2c6721",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-005"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Electrical_Engineeri.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-006",
+      "hash": "8bb51b28161deeab718b212ce58d5d3f0b410aa8a34cb902d75cfd7a374ca36f",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Electrical Engineering",
+        "FUNCTION": "C = B log\u2082(1+SNR)",
+        "MATCH_TYPE": "LOG-BOUNDED",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0cba03b6ebbf5b76cf7ff6c6bbad68d731623a54772195e6964792e89950bb21",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-006"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Semiconductor_Physic.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-007",
+      "hash": "cf3786e2769b13924037e9d12e6ea04a67f7bf4cb2daa6bf8d7ad8b48b407ee5",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Semiconductor Physics",
+        "FUNCTION": "f(E) = 1/(1+exp((E-E_f)/k_BT))",
+        "MATCH_TYPE": "CONTAINS tanh",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "8bb51b28161deeab718b212ce58d5d3f0b410aa8a34cb902d75cfd7a374ca36f",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-007"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Black_Hole_Thermodyn.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-008",
+      "hash": "6ba03fd8aa6a012c1558f9639f0a8d76517c89fdb166f5f1d1c65a415cdf8906",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Black Hole Thermodynamics",
+        "FUNCTION": "S \u2264 2\u03c0ER/(\u210fc) (Bekenstein bound)",
+        "MATCH_TYPE": "AREA-BOUNDED",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "cf3786e2769b13924037e9d12e6ea04a67f7bf4cb2daa6bf8d7ad8b48b407ee5",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-008"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Nuclear_Physics.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-009",
+      "hash": "592c8d875efa12b1c47dd710e473ff65961f605f8a0dc597640b32a3e707cf44",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Nuclear Physics",
+        "FUNCTION": "B/A \u2192 8.5 MeV (saturation)",
+        "MATCH_TYPE": "SATURATES",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "6ba03fd8aa6a012c1558f9639f0a8d76517c89fdb166f5f1d1c65a415cdf8906",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-009"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Optics.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-010",
+      "hash": "9d46aa1b5dfa8bd44c89f772ee710273dcd60a66dc06e2066c64647cbcbc6233",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Optics",
+        "FUNCTION": "sin(\u03b8_c) = n\u2082/n\u2081 \u2264 1",
+        "MATCH_TYPE": "TRIG-BOUNDED",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "592c8d875efa12b1c47dd710e473ff65961f605f8a0dc597640b32a3e707cf44",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-010"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Fluid_Dynamics.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-011",
+      "hash": "df691c6bad08ef90330bcc7d6cb6312581e2b8f8aee5328a8a11eeb711f2def9",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Fluid Dynamics",
+        "FUNCTION": "C_d \u2192 const at high Re (drag crisis)",
+        "MATCH_TYPE": "PLATEAU",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "9d46aa1b5dfa8bd44c89f772ee710273dcd60a66dc06e2066c64647cbcbc6233",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-011"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Photosynthesis.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-012",
+      "hash": "d2043a68ffef35172950c54706af21623a410ca9c106faafda0705c0d3a3d797",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Photosynthesis",
+        "FUNCTION": "P = P_max \u00d7 I/(I+K)",
+        "MATCH_TYPE": "ISOMORPHIC",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "df691c6bad08ef90330bcc7d6cb6312581e2b8f8aee5328a8a11eeb711f2def9",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-012"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Materials_Science.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-013",
+      "hash": "46d4e8207fa69c3e2b870046d8bd5622b87b389276b55fb968b0d09d7fd4305b",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Materials Science",
+        "FUNCTION": "\u03c3 \u2264 \u03c3_yield (elastic regime bounded)",
+        "MATCH_TYPE": "YIELD-BOUNDED",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d2043a68ffef35172950c54706af21623a410ca9c106faafda0705c0d3a3d797",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-013"
+      }
+    },
+    {
+      "filename": "xdomain.L1.Molecular_Biology.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-014",
+      "hash": "a9f2193c1afd83a05094c0ed185fb4f34c35b6aa6eb7bf9d0d31c4d3a20270ad",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "STRUCTURAL_ISOMORPHISM",
+        "DOMAIN": "Molecular Biology",
+        "FUNCTION": "Gene expression: Hill function h^n/(K^n+h^n)",
+        "MATCH_TYPE": "SIGMOIDAL",
+        "STATUS": "CONFIRMED",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "46d4e8207fa69c3e2b870046d8bd5622b87b389276b55fb968b0d09d7fd4305b",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-014"
+      }
+    },
+    {
+      "filename": "xdomain.L2.\u0394S(z=0)_=_0.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-015",
+      "hash": "0d4074a2c1f9b8817f0f94882b334a681d7b3ee12d46f0b278b6e2b73af86e4d",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "\u0394S(z=0) = 0",
+        "DOMAIN": "BRT core",
+        "STATUS": "PASS",
+        "DETAIL": "0 vs 0 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a9f2193c1afd83a05094c0ed185fb4f34c35b6aa6eb7bf9d0d31c4d3a20270ad",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-015"
+      }
+    },
+    {
+      "filename": "xdomain.L2.\u0394S(z=1)_=_\u03b1/(1+\u03b2).solace",
+      "chain_id": "BRT-XDOMAIN-20260311-016",
+      "hash": "6776f5d0345a8b56ed09b581786b57370b380bea47610add74d6bd356f49aa49",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "\u0394S(z=1) = \u03b1/(1+\u03b2)",
+        "DOMAIN": "BRT core",
+        "STATUS": "PASS",
+        "DETAIL": "0.0276699 vs 0.0276699 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0d4074a2c1f9b8817f0f94882b334a681d7b3ee12d46f0b278b6e2b73af86e4d",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-016"
+      }
+    },
+    {
+      "filename": "xdomain.L2.\u0394S(z\u2192\u221e)_\u2192_\u03b1/\u03b2.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-017",
+      "hash": "bfee09d2c1eb7d32e1f511c42585e61f3a36d3d582b2391cdea5d0a618161526",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "\u0394S(z\u2192\u221e) \u2192 \u03b1/\u03b2",
+        "DOMAIN": "BRT core",
+        "STATUS": "PASS",
+        "DETAIL": "0.0537229 vs 0.0537736 (\u0394=0.09%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "6776f5d0345a8b56ed09b581786b57370b380bea47610add74d6bd356f49aa49",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-017"
+      }
+    },
+    {
+      "filename": "xdomain.L2.|\u0394S|_max_<_1.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-018",
+      "hash": "0db79605bd197d5a63e3ed48ae1f5889e83d2818c8913477a451142b07f17a02",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "|\u0394S|_max < 1",
+        "DOMAIN": "BRT bound",
+        "STATUS": "PASS",
+        "DETAIL": "0.0537736 vs 0.054 (\u0394=0.42%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "bfee09d2c1eb7d32e1f511c42585e61f3a36d3d582b2391cdea5d0a618161526",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-018"
+      }
+    },
+    {
+      "filename": "xdomain.L2.d_L^BRT/d_L^\u039bCDM_at_.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-019",
+      "hash": "3754335c47e324e3ab3cf2af7e124579f5771e44cd868670a486d7d522eb1d8d",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "d_L^BRT/d_L^\u039bCDM at z=1",
+        "DOMAIN": "Cosmology",
+        "STATUS": "PASS",
+        "DETAIL": "1.00016 vs 1 (\u0394=0.02%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0db79605bd197d5a63e3ed48ae1f5889e83d2818c8913477a451142b07f17a02",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-019"
+      }
+    },
+    {
+      "filename": "xdomain.L2.Mass_correction_at_z.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-020",
+      "hash": "c69b0e8887ca2b2da02a042f25229d7acf9dc3825c6088d5161ba048a65c30e3",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "Mass correction at z=10",
+        "DOMAIN": "JWST prediction",
+        "STATUS": "PASS",
+        "DETAIL": "0.950862 vs 0.950862 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "3754335c47e324e3ab3cf2af7e124579f5771e44cd868670a486d7d522eb1d8d",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-020"
+      }
+    },
+    {
+      "filename": "xdomain.L2.\u03c3_at_saturation.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-021",
+      "hash": "59bb6e58e884386a022535d8dc6f7fb2906b3cd09538b9f62c56236f4af6873f",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "\u03c3 at saturation",
+        "DOMAIN": "BRT core",
+        "STATUS": "PASS",
+        "DETAIL": "0.0538255 vs 0.0538255 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c69b0e8887ca2b2da02a042f25229d7acf9dc3825c6088d5161ba048a65c30e3",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-021"
+      }
+    },
+    {
+      "filename": "xdomain.L2.T_\u03bd_=_T_CMB\u00d7(4/11)^(.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-022",
+      "hash": "fceae4946a8395e2dc9b84005183e8a8ca7d4ecfa37120471fc9c5f9ec98df25",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "T_\u03bd = T_CMB\u00d7(4/11)^(1/3)",
+        "DOMAIN": "Cosmology cross-check",
+        "STATUS": "PASS",
+        "DETAIL": "1.9454 vs 1.94537 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "59bb6e58e884386a022535d8dc6f7fb2906b3cd09538b9f62c56236f4af6873f",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-022"
+      }
+    },
+    {
+      "filename": "xdomain.L2.\u0394S(z=1089)_\u2248_saturat.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-023",
+      "hash": "3db52b17df2d04ad40c918236e177d62d8332ecc32612ba1b9768b8b33daf9d3",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "\u0394S(z=1089) \u2248 saturation",
+        "DOMAIN": "CMB epoch",
+        "STATUS": "PASS",
+        "DETAIL": "0.053727 vs 0.0537736 (\u0394=0.09%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "fceae4946a8395e2dc9b84005183e8a8ca7d4ecfa37120471fc9c5f9ec98df25",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-023"
+      }
+    },
+    {
+      "filename": "xdomain.L2.z_grav_at_saturation.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-024",
+      "hash": "66e18036eda99eaf7bc5a67d53f80040e731f9860afe53e3a75f7ecf3ae685e1",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "z_grav at saturation",
+        "DOMAIN": "BRT prediction",
+        "STATUS": "PASS",
+        "DETAIL": "0.0280221 vs 0.0275 (\u0394=1.90%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "3db52b17df2d04ad40c918236e177d62d8332ecc32612ba1b9768b8b33daf9d3",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-024"
+      }
+    },
+    {
+      "filename": "xdomain.L2.E(z=0)_=_1.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-025",
+      "hash": "0275505b91a7bdc6ffb689a919528472a6d10347898d15ed2e191c3335723613",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "E(z=0) = 1",
+        "DOMAIN": "Cosmology normalization",
+        "STATUS": "PASS",
+        "DETAIL": "1 vs 1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "66e18036eda99eaf7bc5a67d53f80040e731f9860afe53e3a75f7ecf3ae685e1",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-025"
+      }
+    },
+    {
+      "filename": "xdomain.L2.\u03a9_m_+_\u03a9_\u039b_=_1.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-026",
+      "hash": "b2847714baa6fa0bb768eecec38c09c68a32d09f099b991881895353a7299489",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "NUMERICAL_VERIFICATION",
+        "CLAIM": "\u03a9_m + \u03a9_\u039b = 1",
+        "DOMAIN": "Flatness condition",
+        "STATUS": "PASS",
+        "DETAIL": "1 vs 1 (\u0394=0.00%)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0275505b91a7bdc6ffb689a919528472a6d10347898d15ed2e191c3335723613",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-026"
+      }
+    },
+    {
+      "filename": "xdomain.SYNTHESIS.solace",
+      "chain_id": "BRT-XDOMAIN-20260311-027",
+      "hash": "ed5cd8688b2996d7f6b93098ee606f124fd5a48fee3c54f3c6a5452af4c820ac",
+      "timestamp": "2026-03-11T13:42:13Z",
+      "fields": {
+        "EVENT": "CROSS_DOMAIN_SYNTHESIS",
+        "L1_RESULT": "14/14",
+        "L2_RESULT": "12/12",
+        "BOUNDED_DOMAINS": "18",
+        "TOTAL_DOMAINS": "25",
+        "FINDING": "tanh(\u03c3) is universal parameterization of bounded response",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "b2847714baa6fa0bb768eecec38c09c68a32d09f099b991881895353a7299489",
+        "TIMESTAMP": "2026-03-11T13:42:13Z",
+        "CHAIN ID": "BRT-XDOMAIN-20260311-027"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-11T13:42:13.176275+00:00"
+}

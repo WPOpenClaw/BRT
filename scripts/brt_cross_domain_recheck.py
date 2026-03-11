@@ -476,12 +476,14 @@ def level3_universality():
     print("  Loading all 26 domain absorption results...")
     print()
 
-    # Load all absorption JSONs
+    # Load all absorption JSONs (skip non-domain files like substrate verifications)
     domains = {}
     absorption_files = sorted(RESULTS.glob("*_absorption.json"))
     for f in absorption_files:
         with open(f) as fh:
             data = json.load(fh)
+            if "domain" not in data:
+                continue
             domains[data["domain"]] = data
 
     print("  Loaded {} domains".format(len(domains)))
