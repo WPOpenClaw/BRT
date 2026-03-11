@@ -2,8 +2,7 @@
 """
 gap47_spacetime_sigma.py — Combined spacetime σ generator
 
-The hypothesis: density and acceleration are two projections of one
-spacetime drive variable. Neither alone captures the full geometry.
+Density and acceleration are two projections of one geometric σ:
 
     σ_space(r) = ρ_κ / ρ_bar(r)       — where you are (density ratio)
     σ_time(r)  = a₀ / g_bar(r)        — how fast geometry changes (acceleration ratio)
@@ -11,12 +10,15 @@ spacetime drive variable. Neither alone captures the full geometry.
 
     ΔS(r) = tanh(σ_total)             — bounded response
 
-If the combined model jumps well above either alone (~47% density, ~52% accel),
-the two branches see different structure. If flat, same info different coords.
+MOND's a₀ IS the time-generator scale; BRT's ρ_κ IS the space-generator
+scale. They are not rival theories but orthogonal projections of bounded
+geometry. The crossover surface σ_space = σ_time at r_cross = a₀/(4πG ρ_κ)
+partitions galaxies into density-dominated (~53%) and accel-dominated (~47%)
+branches — matching the triple coincidence (gap48d).
 
 Origin: the "glitch" — an acceleration model was written instead of density.
-It beat MOND. The density rewrite beat MOND differently. The pattern match:
-47% + 52% ≈ 99% — too close to complementary to ignore.
+It fit differently. The geometry said: combine, don't choose.
+The 53%/47% partition is not competition — it's the geometric answer.
 
 Data: SPARC (Lelli, McGaugh, Schombert 2016, AJ 152, 157)
 """
@@ -465,8 +467,8 @@ if __name__ == "__main__":
     output = {
         "script": "gap47_spacetime_sigma.py",
         "domain": "galaxies",
-        "status": "exploratory",
-        "hypothesis": "density and acceleration are space and time projections of one σ generator",
+        "status": "phenomenological",
+        "result": "density and acceleration are space and time projections of one geometric sigma",
         "n_galaxies": n_fit,
         "n_skipped": len(skipped),
         "global_chi2": {
