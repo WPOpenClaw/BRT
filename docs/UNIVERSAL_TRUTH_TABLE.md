@@ -135,10 +135,10 @@ M_Pl = M* × 10^60 = C×hbar×H₀×10^60 and G = hbar×c/M_Pl^2.
 | Mass spectrum (gap72) | 50 | 50/50 |
 | CKM matrix (gap74) | 31 | 31/31 |
 | Gravitational (gap73) | 18 | 18/18 |
-| Hierarchy closure (gap75) | pending | pending |
+| Hierarchy closure (gap75) | 15 | 15/15 |
 | Null wall + convergence (gap71) | 24 | 24/24 |
 | Self-feeding (gap68) | 25 | 25/25 |
-| **Total verified** | **538+** | **538/538+** |
+| **Total verified** | **553** | **553/553** |
 
 ---
 
