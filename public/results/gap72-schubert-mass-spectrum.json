@@ -1,0 +1,126 @@
+{
+  "script": "gap72_schubert_mass_spectrum.py",
+  "title": "Full SM Fermion Mass Spectrum from d=4 Schubert Geometry",
+  "domain": "particle physics",
+  "tier": "light",
+  "status": "derived",
+  "passed": 50,
+  "failed": 0,
+  "total": 50,
+  "free_parameters": 0,
+  "results": {
+    "d4_inputs": {
+      "D": 4,
+      "N_GEN": 3,
+      "ALPHA_INV": 137,
+      "V_EW": 246220.0,
+      "DIRAC_DIM": 16
+    },
+    "projective_geometry": {
+      "PG(0,3)": 1,
+      "PG(1,3)": 4,
+      "PG(2,3)": 13,
+      "PG(3,3)": 40,
+      "Gr(2,4;F_3)": 130,
+      "PGL(4,F_3)": 12130560
+    },
+    "mass_predictions": {
+      "m_t": {
+        "predicted_MeV": 174103.831664,
+        "pdg_MeV": 172690.0,
+        "formula": "v/sqrt(2)",
+        "error_pct": 0.819
+      },
+      "m_c": {
+        "predicted_MeV": 1270.830888,
+        "pdg_MeV": 1270.0,
+        "formula": "m_t/137",
+        "error_pct": 0.065
+      },
+      "m_u": {
+        "predicted_MeV": 2.161277,
+        "pdg_MeV": 2.16,
+        "formula": "m_c/588",
+        "error_pct": 0.059
+      },
+      "m_b": {
+        "predicted_MeV": 4352.595792,
+        "pdg_MeV": 4180.0,
+        "formula": "m_t/40",
+        "error_pct": 4.129
+      },
+      "m_s": {
+        "predicted_MeV": 96.724351,
+        "pdg_MeV": 93.4,
+        "formula": "m_b/45",
+        "error_pct": 3.559
+      },
+      "m_d": {
+        "predicted_MeV": 4.836218,
+        "pdg_MeV": 4.67,
+        "formula": "m_s/20",
+        "error_pct": 3.559
+      },
+      "m_e": {
+        "predicted_MeV": 0.515341,
+        "pdg_MeV": 0.51099895,
+        "formula": "m_t*alpha^2/(2*N^2)",
+        "error_pct": 0.85
+      },
+      "m_mu": {
+        "predicted_MeV": 105.902574,
+        "pdg_MeV": 105.6583755,
+        "formula": "m_e*3*137/2",
+        "error_pct": 0.231
+      },
+      "m_tau": {
+        "predicted_MeV": 1694.441184,
+        "pdg_MeV": 1776.86,
+        "formula": "m_mu*16",
+        "error_pct": 4.638
+      }
+    },
+    "koide": {
+      "Q_measured": 0.666661,
+      "Q_predicted": "2/3",
+      "Q_brt": 0.661605,
+      "formula": "(N_gen-1)/N_gen"
+    },
+    "ckm": {
+      "lambda": {
+        "predicted": 0.22361,
+        "pdg": 0.2265,
+        "formula": "1/sqrt(C(6,3))",
+        "error_pct": 1.28
+      },
+      "A": {
+        "predicted": 0.8125,
+        "pdg": 0.814,
+        "formula": "|PG(2,3)|/2^d",
+        "error_pct": 0.18
+      },
+      "V_us": {
+        "predicted": 0.22361,
+        "pdg": 0.2243,
+        "error_pct": 0.31
+      },
+      "V_cb": {
+        "predicted": 0.04062,
+        "pdg": 0.0408,
+        "formula": "13/320",
+        "error_pct": 0.43
+      },
+      "V_ud": {
+        "predicted": 0.975,
+        "pdg": 0.97373,
+        "error_pct": 0.13
+      }
+    },
+    "schubert_cells": {
+      "Sigma_0": 1,
+      "Sigma_1": 4,
+      "Sigma_2": 13,
+      "Sigma_3": 40
+    }
+  }
+}
