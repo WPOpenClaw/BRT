@@ -1,7 +1,13 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Made with TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10+-yellow)
+![React 19](https://img.shields.io/badge/React-19-61dafb)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
+![Tests: 923 PASS](https://img.shields.io/badge/tests-923%20PASS-brightgreen)
+![Scripts: 103](https://img.shields.io/badge/scripts-103-blue)
 ![Reproducible Research](https://img.shields.io/badge/reproducible-yes-brightgreen)
+![Ubuntu 25.04](https://img.shields.io/badge/Ubuntu-25.04%20Plucky-E95420)
+![CUDA 12.6](https://img.shields.io/badge/CUDA-12.6-76B900)
 
 # Bounded Resonance Theory (BRT)
 
