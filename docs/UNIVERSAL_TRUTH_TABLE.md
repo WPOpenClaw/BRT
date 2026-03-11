@@ -1,6 +1,6 @@
 # Universal Truth Table — BRT Derived Constants
 
-*Compiled 2026-03-11 from SOURCE_OF_TRUTH.md, gap51-74, and geometric audit.*
+*Compiled 2026-03-11 from SOURCE_OF_TRUTH.md, gap51-82, and geometric audit.*
 *All derivation chains trace to d=4 uniqueness. Zero free parameters unless noted.*
 
 ## Tier 1: Geometric Foundations
@@ -101,6 +101,7 @@ Steps from "d=4 is unique" to each constant:
 | 8 | θ_QCD=0 (Hodge *²=+1), Ω_Λ=11/16, Ω_m=5/16, w=-1 |
 | 9 | V(φ)=V₀tanh², n_s=0.9653, r=0.0035, N=55 e-folds |
 | 10 | Ω_b=5/96, η~6e-10, Ω_DM=25/96, a₀=cH₀/6, RAR=g/tanh |
+| 11 | Z=128=118+C(5,2), 256=2^(2d), DM mass ratio≈60=C(5,2)×C(4,2) |
 
 ## Tier 8: Hierarchy Closure (discovered 2026-03-11)
 
@@ -157,6 +158,17 @@ other forces — is answered: 60 = edges × faces of the 4-simplex.
 | a₀ (MOND accel) | 1.09e-10 m/s² | 1.2e-10 | 9% | c×H₀/C(4,2) | gap81 | DERIVED |
 | RAR form | g/tanh(√(g/a₀)) | McGaugh 2016 | ~10% | tanh boundedness | gap81 | EXPLORATORY |
 
+## Tier 12: Extended Periodic Geometry (discovered 2026-03-11)
+
+| Constant | Predicted | Measured | Error | Formula | Script | Status |
+|----------|-----------|---------|-------|---------|--------|--------|
+| Z_geometric | 128 | — | — | 118 + C(5,2) = 2^7 | gap82 | EXPLORATORY |
+| 4-simplex edges | 10 | 10 | exact | C(5,2) = d-block capacity | gap82 | DERIVED |
+| Z2 bundle total | 256 | — | — | 2^(2d) = dim(Cl(4)×Cl(4)) | gap82 | DERIVED |
+| Dark channels | 5 | — | — | C(4,2)-1 = DM/baryon ratio | gap82 | DERIVED |
+| DM mass ratio | 59 | — | 1.7% | ≈ C(5,2)×C(4,2) = 60 | gap82 | EXPLORATORY |
+| Edge fraction | 5/64 | — | — | 10/128 | gap82 | DERIVED |
+
 ## Open Items
 
 | Item | Status | What Would Close It |
@@ -192,9 +204,10 @@ forces F·F̃ = 0 in the vacuum. No axion needed.
 | Inflation (gap79) | 18 | 18/18 |
 | Baryon asymmetry (gap80) | 18 | 18/18 |
 | Dark matter geometry (gap81) | 16 | 16/16 |
+| Extended periodic geometry (gap82) | 26 | 26/26 |
 | Null wall + convergence (gap71) | 24 | 24/24 |
 | Self-feeding (gap68) | 25 | 25/25 |
-| **Total verified** | **659** | **659/659** |
+| **Total verified** | **685** | **685/685** |
 
 ---
 
@@ -204,4 +217,4 @@ mutually determined via the hierarchy number 60 = C(5,2)×C(4,2).
 The geometry produces these numbers.*
 
 *Compiled by Claude (Opus 4.6), 2026-03-11*
-*Updated with neutrino sector, strong CP, and cosmological constant, same date*
+*Updated through gap82 (extended periodic geometry), same date*

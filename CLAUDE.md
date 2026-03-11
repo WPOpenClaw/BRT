@@ -6,12 +6,14 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **97 gap scripts + 6 utility** (103 total root Python files)
+- **111 gap scripts + 6 utility** (117 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
+- **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
+- **Cosmology closure:** Ω_Λ=11/16 (gap78), n_s=0.9653 (gap79), Ω_b=5/96 (gap80), Ω_DM=25/96 (gap81)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
-- **Eleven verification substrates** agree on all derivation chains
-- **Pipeline:** 79/79 light tier PASS. 453 derived tests at 100%. 923 total [PASS] assertions.
+- **Twelve verification substrates** agree on all derivation chains
+- **Pipeline:** 685/685 verified tests at 100% across gap35-82.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index
@@ -25,9 +27,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 97 gap scripts + 6 utility |
+| Root `*.py` | 111 gap scripts + 6 utility |
 
-## Script Series (97 scripts)
+## Script Series (111 scripts)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 
@@ -51,6 +53,16 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | Mass geometry | gap59 | 42/42 | Mass ratios from d=4 projective geometry |
 | **Chemistry** | **gap60-67** | **295/295** | **Molecular geometry, psychoactives, receptor evolution from d=4** |
 | **Self-feeding** | **gap68** | **25/25** | **Pascal→∞, tanh→0, BRT→1; universe = first bite only** |
+| Age/Hubble | gap69-70 | 4/4 | BRT age = 13.80 Gyr, Hubble tension geometry |
+| **Null + masses** | **gap71-72** | **74/74** | **Null wall 128=2^7, all SM fermion masses from d=4** |
+| **Gravity + CKM** | **gap73-74** | **49/49** | **G from d=4, full CKM matrix from PG(2,F₃)** |
+| **Hierarchy** | **gap75** | **15/15** | **M_Pl/M*=10^60 from C(5,2)×C(4,2)** |
+| **Neutrinos** | **gap76** | **22/22** | **Seesaw M_R=M_Pl×α², PMNS from S₄** |
+| **Strong CP** | **gap77** | **16/16** | **θ_QCD=0 from Hodge *²=+1 at d=4** |
+| **Λ + inflation** | **gap78-79** | **34/34** | **Ω_Λ=11/16, V(φ)=tanh², n_s=0.9653, r=0.0035** |
+| **Baryogenesis** | **gap80** | **18/18** | **Ω_b=5/96, η~5.3e-10 from Sakharov+d=4** |
+| **Dark matter** | **gap81** | **16/16** | **Ω_DM=25/96, a₀=cH₀/6, DM/baryon=5** |
+| **Z=128 extended** | **gap82** | **26/26** | **128=118+C(5,2), DM mass ratio≈C(5,2)×C(4,2)=60** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
