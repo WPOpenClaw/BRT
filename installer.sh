@@ -713,8 +713,8 @@ if [[ -x "$JULIA_DIR/bin/julia" && -d "$SL2C_PREFIX/julia" ]]; then
       fi
     fi
 
-    # Note: SL2CfoamGPU is part of sl2cfoam-next's Julia module, not a separate package.
-    # The bridge script (gap16_sl2cfoam_bridge.jl) loads it automatically when CUDA is available.
+    # Note: there is no separate SL2CfoamGPU package — GPU acceleration comes from CUDA.jl
+    # alongside the standard SL2Cfoam module. The bridge script auto-detects CUDA at runtime.
     log "  GPU packages configured. gap16 bridge will auto-detect and use GPU."
   else
     log "  No NVIDIA GPU detected — gap16 will use CPU (OpenMP, $(nproc) threads)."

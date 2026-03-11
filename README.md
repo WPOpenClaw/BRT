@@ -225,6 +225,101 @@ julia gap16_sl2cfoam_bridge.jl gap16_config.json
 python gap16_full_vertex.py
 ```
 
+### Running the sl2cfoam Experiment on Physical Hardware
+
+The sl2cfoam-next experiment (gap16) computes real EPRL vertex amplitudes V_j(Dl) needed to close two open results:
+
+1. **Particle masses from spin** — gap16 extension, requires real vertex data across Dl shells
+2. **α_s from O(1)** — strong coupling precision via radiative corrections from vertex amplitudes
+
+Both are blocked on the same dependency: a working sl2cfoam-next build with precomputed Wigner tables.
+
+**Target hardware** (see `docs/HARDWARE.md`): RTX 4080 Super, Ryzen 7 7700X, 32 GB DDR5, Ubuntu 24.04 LTS.
+
+**Full automated setup (one-time, ~1 hour):**
+
+```bash
+cd ~/BRT
+./installer.sh --auto --gpu    # --gpu forces CUDA.jl for RTX 4080
+source ~/BRT/env.sh
+```
+
+This installs Julia 1.11.5, gfortran, GSL, BLAS, builds wigxjpf + fastwigxj, precomputes Wigner hash tables, compiles libsl2cfoam.so, and installs SL2Cfoam.jl + CUDA.jl.
+
+**Run the experiment:**
+
+```bash
+source ~/BRT/env.sh
+bash run_sl2cfoam_setup.sh     # ~15-30 min on RTX 4080 (45 min CPU-only)
+python gap16_full_vertex.py    # ~5 min analysis
+```
+
+**What `run_sl2cfoam_setup.sh` does:**
+
+| Step | Action | Time (GPU) |
+|------|--------|------------|
+| 1 | Check system dependencies | instant |
+| 2 | Verify Julia + sl2cfoam installation | instant |
+| 3 | Generate `gap16_config.json` | instant |
+| 4 | Run `gap16_sl2cfoam_bridge.jl` (vertex computation) | 15-30 min |
+| 5 | Run `gap16_gpu_validation.jl` (optional) | ~5 min |
+| 6 | Run `gap16_full_vertex.py` (Python analysis) | ~5 min |
+
+**Data flow:**
+
+```
+gap16_sl2cfoam_bridge.jl (Julia + SL2Cfoam.jl + CUDA.jl)
+  → computes EPRL vertex amplitudes V_j(Dl)
+  → writes gap16_vertex_data.json
+
+gap16_full_vertex.py (Python analysis)
+  → reads gap16_vertex_data.json
+  → convergence table, cross-validation, enhancement ratios
+  → writes public/results/gap16_full_vertex.json
+```
+
+**Manual step-by-step (for debugging):**
+
+```bash
+source ~/BRT/env.sh
+
+# 1. Generate config
+julia gap16_sl2cfoam_bridge.jl --generate-config
+# Edit gap16_config.json: set fastwigxj_path = ~/sl2cfoam-next/data_sl2cfoam
+
+# 2. Run Julia bridge (must cd to hash table directory)
+cd ~/sl2cfoam-next/data_sl2cfoam
+julia ~/BRT/gap16_sl2cfoam_bridge.jl ~/BRT/gap16_config.json
+
+# 3. Run Python analysis
+cd ~/BRT
+python gap16_full_vertex.py --data gap16_vertex_data.json
+
+# 4. Optional: GPU validation suite
+julia gap16_gpu_validation.jl gap16_config.json
+```
+
+**Common blockers:**
+
+| Error | Cause | Fix |
+|-------|-------|-----|
+| `julia: command not found` | Julia not installed | `./installer.sh --fast` |
+| `libsl2cfoam.so not found` | `env.sh` not sourced | `source ~/BRT/env.sh` |
+| `CUDA.jl not functional` | No GPU or driver mismatch | OK on CPU; use `--gpu` only with NVIDIA |
+| `SL2Cfoam not found` | Julia package not registered | `julia -e 'using Pkg; Pkg.develop(path="~/sl2cfoam-next/julia/")'` |
+| Undefined linker symbols | Makefile needs patching | Rerun `./installer.sh --fast` (auto-patches) |
+| fastwigxj hash table error | Wrong working directory | Must `cd` to `data_sl2cfoam/` before running bridge |
+
+**Estimated run times:**
+
+| Hardware | Installer | Vertex computation | Total |
+|----------|-----------|-------------------|-------|
+| RTX 4080 + Ryzen 7 | ~45 min | ~15-30 min | ~1-1.5 hr |
+| CPU-only (8 cores) | ~45 min | ~30-45 min | ~1.5-2 hr |
+| VM (4 cores, no GPU) | ~45 min | ~45-60 min | ~2 hr |
+
+Full log is written to `~/BRT_install.log`. If the installer fails, check that log first.
+
 ---
 
 ## Computational Architecture

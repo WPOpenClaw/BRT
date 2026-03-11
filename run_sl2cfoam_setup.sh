@@ -173,10 +173,10 @@ else
 fi
 
 # Generate fastwigxj tables if not present
-# Check both installer layout (ext/fastwigxj/) and default (data_sl2cfoam/)
-if [[ -d "$SL2CFOAM_DIR/ext/fastwigxj" ]]; then
-    FASTWIGXJ_DATA="$SL2CFOAM_DIR/ext/fastwigxj"
-    log "fastwigxj data found (installer layout)."
+# Tables (table_50.3j, table_40.6j) live in data_sl2cfoam/, NOT ext/fastwigxj/
+# The ext/fastwigxj/ directory contains the source/binaries, not the hash tables.
+if [[ -f "$FASTWIGXJ_DATA/table_50.3j" && -f "$FASTWIGXJ_DATA/table_40.6j" ]]; then
+    log "fastwigxj hash tables found in $FASTWIGXJ_DATA."
 elif [[ -d "$FASTWIGXJ_DATA" ]]; then
     log "fastwigxj data already present."
 else

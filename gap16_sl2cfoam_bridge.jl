@@ -53,24 +53,25 @@ using JSON
 using Dates
 
 # ──────────────────────────────────────────────────────────────────────
-# GPU detection: load SL2CfoamGPU + CUDA if available
+# GPU detection: load CUDA.jl if available
+# Note: there is no separate "SL2CfoamGPU" package — GPU acceleration
+# comes from CUDA.jl alongside the standard SL2Cfoam module.
 # ──────────────────────────────────────────────────────────────────────
 
 USE_GPU = false
 try
     @eval using CUDA
     if CUDA.functional()
-        @eval using SL2CfoamGPU
         global USE_GPU = true
         println("GPU detected: $(CUDA.name(CUDA.device()))")
         println("  CUDA version: $(CUDA.runtime_version())")
-        println("  Using SL2CfoamGPU for vertex contractions")
+        println("  Using CUDA.jl for GPU-accelerated vertex contractions")
     else
         println("CUDA.jl loaded but no functional GPU — using CPU")
     end
 catch e
-    println("GPU acceleration not available (CUDA.jl or SL2CfoamGPU not installed)")
-    println("  To enable: julia -e 'using Pkg; Pkg.add(\"CUDA\"); Pkg.add(\"SL2CfoamGPU\")'")
+    println("GPU acceleration not available (CUDA.jl not installed)")
+    println("  To enable: julia -e 'using Pkg; Pkg.add(\"CUDA\")'")
     println("  Continuing with CPU (OpenMP threads: $(Threads.nthreads()))")
 end
 println()
