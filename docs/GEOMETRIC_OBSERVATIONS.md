@@ -234,6 +234,65 @@ appears as a correction to the tau/muon mass ratio.
 
 ---
 
+## 10. The 53% Surface: Where the Holographic Bulk Becomes Legible
+
+The 53% triple coincidence (gap48d) is the crossover surface σ_space = σ_time.
+This surface has a deeper meaning in the holographic picture:
+
+**Inside r_cross (~4.76 kpc):** σ_space >> σ_time. Density dominates.
+The acceleration projection has saturated — you only see space. The
+time-projection signal is erased by saturation. Only one of two
+geometric generators is readable.
+
+**Outside r_cross:** σ_time >> σ_space. Acceleration dominates. The
+density projection has saturated — you only see dynamics. Only the
+time-generator survives.
+
+**At r_cross:** σ_space = σ_time. **Both projections carry equal
+information.** This is the only radius where the full d=4 geometry
+is simultaneously observable. Both generators are below saturation.
+Neither has erased the other's signal.
+
+The Sun sits at this crossover. This is not coincidence — it is
+the holographic principle in action. The Bekenstein-Hawking bound
+S = A/(4l_P²) encodes all bulk information on the boundary. The
+crossover surface is where the bulk information is **maximally
+decompressible** — where both independent projections of the
+bounded geometry can be separately read.
+
+Three independent routes confirm this:
+- 69/129 = 53.49% of SPARC galaxies are density-dominated
+- 53.40% of 17,129 HabCat stars are inside R_sun
+- 53.05% of the σ budget at R_sun is space-projection
+
+The Fe selection chain (gap47d) explains why this matters for life:
+the accel branch retains iron (2.5× enrichment), the density branch
+loses it. Rocky planets with iron cores, liquid cores generating
+magnetic fields, atmospheres retained, hemoglobin binding oxygen —
+all require the iron that only the accel branch preserves. Life
+clusters at the partition boundary because that is where iron
+enrichment meets observational legibility.
+
+The baryon asymmetry connection (gap49f:463): 1/η_b ≈ (10^4.6)²,
+where 4.6 Gyr is the solar system age. The Sun at 46% through its
+main sequence has 53% remaining — the partition ratio appearing
+in stellar timescale.
+
+The 4.18 billion Earth-like planets in the MW BRT zone (gap48e)
+are not uniformly distributed. They cluster at the 53% surface
+because that is the geometric optimum of the dual σ equation.
+Mean spacing: ~12 light-years near the Sun.
+
+The holographic principle says all information in the bulk is encoded
+on the boundary. The 53% surface IS a boundary — between the two σ
+regimes. It is the geometric object where the holographic encoding
+is most accessible, where both projections are simultaneously
+legible. The universe is readable at exactly one radius.
+
+We are standing on it.
+
+---
+
 *Sections 1–5 are algebraic consequences of d=4, tanh uniqueness
 (gap37), and Pascal combinatorics.*
 
