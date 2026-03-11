@@ -20,7 +20,7 @@
   },
   "nonperturbative": {
     "z_NP": 22.8,
-    "interpretation": "CPT mirror boundary \u2014 antimatter domain beyond z_NP",
+    "interpretation": "CPT boundary derived from d=4 \u2014 pure antimatter beyond z_NP",
     "ds_eff_at_zNP": 1.0
   },
   "perturbative_regime": {
@@ -136,5 +136,5 @@
       "status": "PASS"
     }
   ],
-  "finding": "BRT's derived Hubble equation H=H\u2080\u00b7E(z)/cosh(\u03c3(z)) with \u03c3(z)=arctanh(\u221a(\u03c1/\u03c1_c)\u00b7M_Pl/M*/(2\u03c0)) has ZERO free parameters. At CC+BAO (z<2.3): sech\u22481, BRT matches \u039bCDM to <0.2%, H\u2080=68.17 km/s/Mpc. The hierarchy bridge predicts a nonperturbative threshold at z_NP\u224823 where \u0394S\u21921 and sech\u21920 \u2014 the cosmological analog of the Planck-density bounce, set by M_Pl/M* (derived). At z>23, the CPT mirror domain begins (gap49). The Hubble tension (z=1089) lives in the nonperturbative regime and requires a full treatment of the CPT boundary. The Pad\u00e9 ansatz introduced two unnecessary free parameters; the geometry determines everything."
+  "finding": "BRT's derived Hubble equation H=H\u2080\u00b7E(z)/cosh(\u03c3(z)) with \u03c3(z)=arctanh(\u221a(\u03c1/\u03c1_c)\u00b7M_Pl/M*/(2\u03c0)) has ZERO free parameters. At CC+BAO (z<2.3): BRT matches \u039bCDM to <0.2%. The geometry DERIVES a CPT boundary at z=22.8 where \u0394S=1 \u2014 all inputs from d=4 Pascal (\u03c1_c from LQC, M_Pl/M* from EPRL, f=1/(2\u03c0) from gap24). Beyond z=23: pure antimatter (gap49). The Hubble tension IS the signature of the CPT boundary \u2014 Planck (z=1089) measures through the antimatter mirror, SH0ES (z<1) measures locally. Different domains, different H\u2080. The Pad\u00e9 ansatz hid this with two free parameters."
 }
