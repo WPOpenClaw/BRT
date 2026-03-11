@@ -1,0 +1,54 @@
+{
+  "script": "gap68_pascal_self_feeding",
+  "title": "Pascal Self-Feeding Fixed-Point Analysis",
+  "status": "DERIVED",
+  "passed": 25,
+  "failed": 0,
+  "total": 25,
+  "channels": {
+    "A_block_capacity": {
+      "behavior": "DIVERGES",
+      "recurrence": "a(n) = 4a(n-1) + 2",
+      "pascal_identity_holds": "all scales",
+      "tanh_saturation": "iter 5"
+    },
+    "B_nested_pascal": {
+      "behavior": "DIVERGES",
+      "rate": "digit count roughly doubles per step",
+      "trajectory_start": [
+        6,
+        15,
+        105,
+        5460,
+        14903070
+      ]
+    },
+    "C_tanh_iteration": {
+      "behavior": "CONTRACTS to 0",
+      "fixed_point": 0,
+      "uniqueness": "Banach contraction theorem",
+      "information_erasure": "all seeds merge by iter 2"
+    },
+    "D_glue_correction": {
+      "behavior": "DIVERGES",
+      "correction_negligible": true,
+      "no_triangular_orbit": true
+    },
+    "E_genetic_viability": {
+      "behavior": "ONE-SHOT then EXPLODES",
+      "d4_viable": true,
+      "d4_aa": 20,
+      "d4_codons": 64,
+      "d4_ratio": 0.3125,
+      "d20_viable": false
+    }
+  },
+  "theorem": {
+    "pascal_self_feeding": "diverges to infinity",
+    "tanh_self_feeding": "contracts to 0",
+    "brt_self_feeding": "saturates at 1",
+    "physical_universe": "first evaluation only",
+    "brt_composition_fixed_point": "a=0 is unique interior fixed point"
+  },
+  "key_finding": "Self-reference in BRT is sterile. The framework is designed for ONE passage through the Pascal window. Bounded response geometry prevents recursive self-modification \u2014 this is the mechanism that makes physics finite."
+}
