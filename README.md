@@ -9,7 +9,7 @@
 
 ### What this project does
 
-BRT is an interactive website with 25 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source.
+BRT is an interactive website with 30 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source.
 
 ### Why it matters
 
@@ -455,6 +455,7 @@ BRT/
 │   │   │   ├── DerivationsTab.tsx      # All KaTeX equations
 │   │   │   ├── StatsExportsTab.tsx     # Regression, CSV/JSON export
 │   │   │   ├── PaperTab.tsx            # Full paper with LaTeX viewer
+│   │   │   ├── ToeAssessmentTab.tsx   # TOE candidate assessment dashboard
 │   │   │   └── ReferencesTab.tsx       # Data sources and references
 │   │   │
 │   │   └── ui/                         # Reusable UI components (shadcn/ui)
@@ -497,6 +498,7 @@ BRT/
 │
 ├── docs/
 │   ├── SOURCE_OF_TRUTH.md             # Canonical equation reference
+│   ├── TOE_ASSESSMENT.md             # Theory of Everything candidate assessment
 │   ├── ROADMAP.md                     # Development roadmap
 │   ├── DATA_SOURCES.md                # Dataset provenance
 │   ├── API_ARCHITECTURE.md            # Server architecture docs
@@ -536,9 +538,9 @@ BRT/
 
 ---
 
-## Interactive Tabs (25)
+## Interactive Tabs (30)
 
-The app is organized into **6 groups** with **25 tabs**:
+The app is organized into **6 groups** with **30 tabs**:
 
 | Group | Tabs |
 |-------|------|
@@ -547,7 +549,7 @@ The app is organized into **6 groups** with **25 tabs**:
 | **Gravity** | Galaxies, Clusters, Compact Objects |
 | **Quantum & Emergence** | Quantum & NIST, Biology, QGP, Baryogenesis, Replicator Chain |
 | **Simulations** | Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim, Cambrian Sim, Genesis Geometry |
-| **Analysis** | Truth Library, Cross-Domain, Iron (Fe), Constraints, Derivations & Math, Stats & Exports, Paper, References |
+| **Analysis** | TOE Assessment, Falsification, Truth Library, Cross-Domain, Iron (Fe), Constraints, Derivations & Math, Stats & Exports, Paper, References |
 
 Every tab includes interactive sliders, Load Example buttons, and real-time calculation updates tied to the BRT parameter context.
 
