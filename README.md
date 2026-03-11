@@ -234,7 +234,7 @@ The sl2cfoam-next experiment (gap16) computes real EPRL vertex amplitudes V_j(Dl
 
 Both are blocked on the same dependency: a working sl2cfoam-next build with precomputed Wigner tables.
 
-**Target hardware** (see `docs/HARDWARE.md`): RTX 4080 Super, Ryzen 7 7700X, 32 GB DDR5, Ubuntu 24.04 LTS.
+**Target hardware** (see `docs/HARDWARE.md`): RTX 4080 Super, Ryzen 7 7700X, 32 GB DDR5, Ubuntu 25.04 (Plucky Puffin).
 
 **Full automated setup (one-time, ~1 hour):**
 

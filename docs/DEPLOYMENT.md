@@ -13,7 +13,7 @@ Run the full BRT analysis pipeline on your own hardware.
 | GPU | NVIDIA RTX 4080 Super (16 GB GDDR6X VRAM) |
 | CPU | AMD Ryzen 7 7700X (8 cores / 16 threads) |
 | RAM | 32 GB DDR5 |
-| OS | Ubuntu 24.04 LTS |
+| OS | Ubuntu 25.04 (Plucky Puffin) — server; Ubuntu 24.04 LTS — VMs |
 
 ### Minimum Requirements
 
@@ -42,7 +42,7 @@ sudo apt install nvidia-driver-550 -y
 ### 1.3 CUDA 12.6 (optional, for JAX GPU — Ada Lovelace architecture)
 
 ```bash
-wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2504/x86_64/cuda-keyring_1.1-1_all.deb
 sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt update
 sudo apt install cuda-toolkit-12-6 -y

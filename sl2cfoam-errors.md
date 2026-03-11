@@ -1,7 +1,7 @@
 # sl2cfoam-next Error Log & Diagnoses
 
 Errors encountered during sl2cfoam-next setup on the physical hardware
-(RTX 4080 Super, Ryzen 7 7700X, Ubuntu 24.04). All three trace back to
+(RTX 4080 Super, Ryzen 7 7700X, Ubuntu 25.04). All three trace back to
 one root cause: running the Julia/sl2cfoam steps manually instead of
 letting `installer.sh --auto --gpu` handle the full 9-step sequence.
 
