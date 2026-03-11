@@ -473,7 +473,7 @@ JULIA_MAJOR_MINOR="1.11"
 JULIA_DIR="$HOME/julia"
 JULIA_OK=0
 
-# Helper: check if a Julia binary meets the minimum version (1.11.4+)
+# Helper: check if a Julia binary meets the minimum version (set by OS detection)
 julia_version_ok() {
   local jbin="$1"
   local ver minor patch
