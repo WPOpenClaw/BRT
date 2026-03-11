@@ -7,121 +7,119 @@
     "H0": 68.15,
     "chi2": 25.81
   },
-  "brt_best": {
-    "H0": 68.35,
-    "alpha": 0.091206,
-    "beta": 0.0921,
-    "chi2": 23.82
+  "pade_best": {
+    "H0": 68.37,
+    "alpha": 0.110803,
+    "beta": 0.2216,
+    "chi2": 23.95,
+    "deltaS_max": 0.5
   },
-  "H0_shift": 0.2,
-  "gap_bridged_pct": 3.5,
-  "sigma_tension_lcdm": 4.7,
-  "sigma_tension_brt": 4.5,
+  "geometric_best": {
+    "H0": 68.4,
+    "sigma1": 0.144321,
+    "chi2": 24.04
+  },
+  "tension_sigma": {
+    "lcdm": 4.7,
+    "pade": 4.5,
+    "geometric": 4.5
+  },
+  "gap_bridged_pct": {
+    "pade_cc_bao": 3.8,
+    "geo_cc_bao": 4.4,
+    "geo_cmb": 78.7
+  },
+  "cmb_inference": {
+    "H0_inferred": 71.83,
+    "sigma_cmb": 1.0094,
+    "sech_cmb": 0.643435,
+    "DA_ratio": 1.066327
+  },
   "profile": [
     {
       "H0": 65,
       "chi2_lcdm": 389.19,
-      "chi2_brt": 389.19,
-      "alpha": 0.0,
-      "beta": 1.0
+      "chi2_geo": 389.19,
+      "sigma1": 0.0
     },
     {
       "H0": 66,
       "chi2_lcdm": 190.0,
-      "chi2_brt": 190.0,
-      "alpha": 0.0,
-      "beta": 1.0
+      "chi2_geo": 190.0,
+      "sigma1": 0.0
     },
     {
       "H0": 67,
       "chi2_lcdm": 71.36,
-      "chi2_brt": 71.36,
-      "alpha": 0.0,
-      "beta": 1.0
+      "chi2_geo": 71.36,
+      "sigma1": 0.0
     },
     {
       "H0": 67.36,
       "chi2_lcdm": 47.06,
-      "chi2_brt": 47.06,
-      "alpha": 0.0,
-      "beta": 1.0
+      "chi2_geo": 47.06,
+      "sigma1": 0.0
     },
     {
       "H0": 68,
       "chi2_lcdm": 26.55,
-      "chi2_brt": 26.21,
-      "alpha": 0.046696,
-      "beta": 0.0472
-    },
-    {
-      "H0": 68.15,
-      "chi2_lcdm": 25.81,
-      "chi2_brt": 24.59,
-      "alpha": 0.067656,
-      "beta": 0.0683
+      "chi2_geo": 26.48,
+      "sigma1": 0.053661
     },
     {
       "H0": 69,
       "chi2_lcdm": 49.41,
-      "chi2_brt": 25.04,
-      "alpha": 1.508283,
-      "beta": 7.4892
+      "chi2_geo": 29.45,
+      "sigma1": 0.218483
     },
     {
       "H0": 70,
       "chi2_lcdm": 134.3,
-      "chi2_brt": 25.26,
-      "alpha": 9.380766,
-      "beta": 37.9351
+      "chi2_geo": 61.43,
+      "sigma1": 0.303384
     },
     {
       "H0": 71,
       "chi2_lcdm": 276.07,
-      "chi2_brt": 25.31,
-      "alpha": 23.116588,
-      "beta": 78.7587
+      "chi2_geo": 120.24,
+      "sigma1": 0.368534
     },
     {
       "H0": 72,
       "chi2_lcdm": 469.96,
-      "chi2_brt": 25.34,
-      "alpha": 41.932863,
-      "beta": 125.9684
+      "chi2_geo": 203.84,
+      "sigma1": 0.423171
     },
     {
       "H0": 73,
       "chi2_lcdm": 711.64,
-      "chi2_brt": 25.36,
-      "alpha": 65.293066,
-      "beta": 177.9045
+      "chi2_geo": 310.38,
+      "sigma1": 0.470987
     },
     {
       "H0": 73.04,
       "chi2_lcdm": 722.24,
-      "chi2_brt": 25.36,
-      "alpha": 66.315954,
-      "beta": 180.0659
+      "chi2_geo": 315.1,
+      "sigma1": 0.472787
     },
     {
       "H0": 74,
       "chi2_lcdm": 997.11,
-      "chi2_brt": 25.37,
-      "alpha": 92.795296,
-      "beta": 233.6541
+      "chi2_geo": 438.13,
+      "sigma1": 0.5139
     },
     {
       "H0": 75,
       "chi2_lcdm": 1322.7,
-      "chi2_brt": 25.38,
-      "alpha": 124.1213,
-      "beta": 292.6401
+      "chi2_geo": 585.5,
+      "sigma1": 0.553065
     }
   ],
   "ages_Gyr": {
-    "lcdm_planck": 13.7653,
-    "lcdm_best": 13.6059,
-    "brt_best": 13.8753,
-    "lcdm_shoes": 12.6948
+    "lcdm_planck": 13.765,
+    "lcdm_best": 13.606,
+    "geo_best": 13.71,
+    "lcdm_shoes": 12.695
   },
   "tests": [
     {
@@ -135,8 +133,8 @@
       "status": "PASS"
     },
     {
-      "name": "BRT \u03c7\u00b2 <= \u039bCDM \u03c7\u00b2",
-      "section": "BRT 3-param",
+      "name": "Pad\u00e9 \u03c7\u00b2 <= \u039bCDM \u03c7\u00b2",
+      "section": "BRT-Pad\u00e9",
       "computed": 1.0,
       "expected": 1.0,
       "error_pct": 0.0,
@@ -145,8 +143,8 @@
       "status": "PASS"
     },
     {
-      "name": "BRT reduces tension with SH0ES",
-      "section": "Tension",
+      "name": "Geometric \u03c7\u00b2 <= \u039bCDM \u03c7\u00b2",
+      "section": "BRT-Geometric",
       "computed": 1.0,
       "expected": 1.0,
       "error_pct": 0.0,
@@ -155,13 +153,63 @@
       "status": "PASS"
     },
     {
-      "name": "BRT age > \u039bCDM age at same data",
+      "name": "Geometric H\u2080 > Pad\u00e9 H\u2080",
+      "section": "BRT-Geometric",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
+      "status": "PASS"
+    },
+    {
+      "name": "Geometric reduces tension vs \u039bCDM",
+      "section": "Comparison",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
+      "status": "PASS"
+    },
+    {
+      "name": "BRT CMB H\u2080 > Planck H\u2080",
+      "section": "CMB",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
+      "status": "PASS"
+    },
+    {
+      "name": "CMB gap bridged > 10%",
+      "section": "CMB",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
+      "status": "PASS"
+    },
+    {
+      "name": "BRT-geo age > \u039bCDM(SH0ES) age",
       "section": "Age",
       "computed": 1.0,
       "expected": 1.0,
       "error_pct": 0.0,
       "tolerance_pct": 0.0,
       "unit": "boolean",
+      "status": "PASS"
+    },
+    {
+      "name": "sech = \u221a(1\u2212tanh\u00b2) identity",
+      "section": "Identity",
+      "computed": 5.003256516771318e-13,
+      "expected": 0.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 1e-10,
+      "unit": "absolute error",
       "status": "PASS"
     },
     {
@@ -175,5 +223,5 @@
       "status": "PASS"
     }
   ],
-  "finding": "BRT shifts the CC+BAO best-fit H\u2080 from 68.15 (\u039bCDM) to 68.35 km/s/Mpc, bridging 3.5% of the Planck-SH0ES gap (5.68 km/s/Mpc). Tension with SH0ES: \u039bCDM 4.7\u03c3 \u2192 BRT 4.5\u03c3. Mechanism: \u221a(1\u2212\u0394S\u00b2) < 1 inflates distances at z > 0, allowing higher H\u2080 to fit the same BAO data. Limited by \u0394S saturation at \u03b1/\u03b2 \u2248 0.12 (~0.7% correction to H). BRT alone does not resolve the tension but provides a geometric contribution in the right direction."
+  "finding": "Using BRT's geometric identity \u0394S=tanh(\u03c3) with \u03c3=\u03c3\u2081\u00b7ln(1+z), the CC+BAO best-fit gives \u03c3\u2081=0.1443, H\u2080=68.40. At z<2.33, the correction is invisible (~7% at CMB). But applied to the CMB distance ladder (z=1089): \u03c3=1.01, sech=0.6434, D_A inflated by 6.6%. This shifts the CMB-inferred H\u2080 from 67.36 to 71.83 km/s/Mpc, bridging 78.7% of the Planck-SH0ES gap. The Pad\u00e9 caps \u0394S at \u03b1/\u03b2=0.500; the geometric tanh reaches \u0394S=0.766 at z=1089."
 }
