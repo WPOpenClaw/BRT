@@ -1,0 +1,104 @@
+# SOLACE CHAIN: CTX-SOURCE_OF_TRUTH-20260311
+# Blocks: 5
+# Generated: 2026-03-11T23:06:00.229503+00:00
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: chunk_000.md
+Hash (SHA256): a01188a5a2bff74a4a311e380a9d53c32996a917b3a8ab5cfcc2b46c2da61ffe
+Chain ID: CTX-SOURCE_OF_TRUTH-20260311-001
+
+[EVENT] :: CONTEXT_CHUNK
+[TIMESTAMP] :: 2026-03-11T23:06:00Z
+[STATUS] :: SPLIT
+[CHAIN ID] :: CTX-SOURCE_OF_TRUTH-20260311-001
+[SOURCE_FILE] :: SOURCE_OF_TRUTH.md
+[CHUNK_INDEX] :: 0
+[CHUNK_TOTAL] :: 5
+[SECTIONS] :: (preamble); 1. Core Definitions; 2. Canonical Equations; 3. Canonical Parameter Values; 4. Domain Status Table; 5. Naming Conventions; 6. Data Sources; 7. Derivation Chain; 8. Numerical Precision Requirements; 8b. Iron (Fe) Cross-Domain Validation (gap25, gap26)
+[CHUNK_HASH] :: b03f483c2ae1e360fc58689e58ca2aae85cdde5705b46244eff0a0d8b874dbc5
+[CHUNK_SIZE] :: 20384
+[WHOLE_DOC_HASH] :: a70a83f1de17c3d7e17d9cb83698ebd82e7dda7190f6e926099d52cb7fbb3179
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: chunk_001.md
+Hash (SHA256): 75e6bdb942a4163f46c625239a266f3d51d535202f38c28b30549fddef2c56c2
+Chain ID: CTX-SOURCE_OF_TRUTH-20260311-002
+
+[EVENT] :: CONTEXT_CHUNK
+[TIMESTAMP] :: 2026-03-11T23:06:00Z
+[STATUS] :: SPLIT
+[CHAIN ID] :: CTX-SOURCE_OF_TRUTH-20260311-002
+[SOURCE_FILE] :: SOURCE_OF_TRUTH.md
+[CHUNK_INDEX] :: 1
+[CHUNK_TOTAL] :: 5
+[SECTIONS] :: 8c. Bounded-Response Friedmann Equation (gap29); 8d. Carbon Universality Test (gap30); 8e. Ceiling and Gateway: The Two Boundary Conditions of Bounded Response; 8g. Genesis Geometry: 3D Bounded-Response Manifold; 8h. AI Genesis and Anchor Verification
+[CHUNK_HASH] :: 3d2b78a720ef4a16c82216eb6fecdb7df9d59247739267c4e9599b4a5c665700
+[CHUNK_SIZE] :: 16302
+[WHOLE_DOC_HASH] :: a70a83f1de17c3d7e17d9cb83698ebd82e7dda7190f6e926099d52cb7fbb3179
+[PREV_HASH] :: a01188a5a2bff74a4a311e380a9d53c32996a917b3a8ab5cfcc2b46c2da61ffe
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: chunk_002.md
+Hash (SHA256): dad6018905db734c9c3eb3d8c658c21ffa4f226097014c13c6cd97f410e7c0fd
+Chain ID: CTX-SOURCE_OF_TRUTH-20260311-003
+
+[EVENT] :: CONTEXT_CHUNK
+[TIMESTAMP] :: 2026-03-11T23:06:00Z
+[STATUS] :: SPLIT
+[CHAIN ID] :: CTX-SOURCE_OF_TRUTH-20260311-003
+[SOURCE_FILE] :: SOURCE_OF_TRUTH.md
+[CHUNK_INDEX] :: 2
+[CHUNK_TOTAL] :: 5
+[SECTIONS] :: 8i. Hexalogy: Algebraic Uniqueness & Information Compression; 8j. n\_eff Scale-Dependence Trilogy (gap41→42→43); 8k. Periodic Table Geometry & Master Object (gap44→44b→44c); 8m. Spacetime σ Generators and Galactic Habitability (gap47–48e)
+[CHUNK_HASH] :: a5c5c756c8f80623e2778944d010ec08da7ec4a156129d3de368052265f79cd0
+[CHUNK_SIZE] :: 17404
+[WHOLE_DOC_HASH] :: a70a83f1de17c3d7e17d9cb83698ebd82e7dda7190f6e926099d52cb7fbb3179
+[PREV_HASH] :: 75e6bdb942a4163f46c625239a266f3d51d535202f38c28b30549fddef2c56c2
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: chunk_003.md
+Hash (SHA256): ec67885e03f24578c20c5562c9c2675172d929cdabd8cdb2a9b907994796f3be
+Chain ID: CTX-SOURCE_OF_TRUTH-20260311-004
+
+[EVENT] :: CONTEXT_CHUNK
+[TIMESTAMP] :: 2026-03-11T23:06:00Z
+[STATUS] :: SPLIT
+[CHAIN ID] :: CTX-SOURCE_OF_TRUTH-20260311-004
+[SOURCE_FILE] :: SOURCE_OF_TRUTH.md
+[CHUNK_INDEX] :: 3
+[CHUNK_TOTAL] :: 5
+[SECTIONS] :: 8c. BRT Black Hole, Antimatter Geometry, and Truth Loop (gap49 series); 8n. Z=118 from Pascal's Triangle and d=4 Uniqueness (gap51); 8o. Coupling Constants from Pascal Windows (gap53 → gap55); 8p. Dual-137 Uniqueness Theorem (gap56); 8q. Fermi Constant from Geometric Space (gap57); 8r. Weinberg Angle from d=4 Geometry (gap58); 8s. Pascal Self-Feeding Fixed-Point Analysis (gap68)
+[CHUNK_HASH] :: fd438a088e41acabdc9c7a280f6c5baa5a9ebe7d454a4ff2263c55fc7cf31670
+[CHUNK_SIZE] :: 20320
+[WHOLE_DOC_HASH] :: a70a83f1de17c3d7e17d9cb83698ebd82e7dda7190f6e926099d52cb7fbb3179
+[PREV_HASH] :: dad6018905db734c9c3eb3d8c658c21ffa4f226097014c13c6cd97f410e7c0fd
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: chunk_004.md
+Hash (SHA256): 304fbb2c9d6cf941d11ef23caa88f5022c4400386c74e1cb338c7c70a937e65f
+Chain ID: CTX-SOURCE_OF_TRUTH-20260311-005
+
+[EVENT] :: CONTEXT_CHUNK
+[TIMESTAMP] :: 2026-03-11T23:06:00Z
+[STATUS] :: SPLIT
+[CHAIN ID] :: CTX-SOURCE_OF_TRUTH-20260311-005
+[SOURCE_FILE] :: SOURCE_OF_TRUTH.md
+[CHUNK_INDEX] :: 4
+[CHUNK_TOTAL] :: 5
+[SECTIONS] :: 8u. Unified 53% Methodology: Holographic Principle, Fe Selection, and SETI Deep Listen; 8v. Where Is All the Antimatter? The Complete Resolution (gap49f–h, gap68, gap75, gap80); 9. Known Limitations; 9b. Falsifiable Predictions: n\_eff Scale-Dependence (sl2cfoam-next); 10. Repository Metadata
+[CHUNK_HASH] :: 0eb790e31e017338789f0f10dfa6cdd08514bd0aebf2f90763465c0c5004be92
+[CHUNK_SIZE] :: 19073
+[WHOLE_DOC_HASH] :: a70a83f1de17c3d7e17d9cb83698ebd82e7dda7190f6e926099d52cb7fbb3179
+[PREV_HASH] :: ec67885e03f24578c20c5562c9c2675172d929cdabd8cdb2a9b907994796f3be
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+# Chain integrity: VALID

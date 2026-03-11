@@ -1,0 +1,49 @@
+{
+  "chain_id": "CTX-SOLACE_INJECTION_DEF-20260311",
+  "chain_prefix": "CTX-SOLACE_INJECTION_DEF",
+  "date": "20260311",
+  "block_count": 2,
+  "blocks": [
+    {
+      "filename": "chunk_000.md",
+      "chain_id": "CTX-SOLACE_INJECTION_DEF-20260311-001",
+      "hash": "998f68054a8f728407954540fd7e249689b3e84e673ac119f8c169201ab883ff",
+      "timestamp": "2026-03-11T23:06:16Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "SOLACE_INJECTION_DEFENCE.md",
+        "CHUNK_INDEX": "0",
+        "CHUNK_TOTAL": "2",
+        "SECTIONS": "(preamble); 1. The Problem; 2. The Insight; 3. The Three Defence Layers; 4. Application to WpOpenClaw; 5. Why This Works (The BRT Foundation); 6. Zero-Port Architecture (Logical Air Gap); 7. Attack Surface Analysis (Detailed)",
+        "CHUNK_HASH": "84f10ea316198772e835c0a47f2bf7171c8c97c4bc535a2fc4046cc0119dda8b",
+        "CHUNK_SIZE": "20082",
+        "WHOLE_DOC_HASH": "5d0a68267de897b5feeb639ba01735a9858896903442450b6311a4acb4491c5f",
+        "STATUS": "SPLIT",
+        "TIMESTAMP": "2026-03-11T23:06:16Z",
+        "CHAIN ID": "CTX-SOLACE_INJECTION_DEF-20260311-001"
+      }
+    },
+    {
+      "filename": "chunk_001.md",
+      "chain_id": "CTX-SOLACE_INJECTION_DEF-20260311-002",
+      "hash": "c8ff880ea71a5f544fc6bb044416ee0a6f2ecb55bcc70fe67b370c991c401529",
+      "timestamp": "2026-03-11T23:06:16Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "SOLACE_INJECTION_DEFENCE.md",
+        "CHUNK_INDEX": "1",
+        "CHUNK_TOTAL": "2",
+        "SECTIONS": "8. Implementation Sketch for WpOpenClaw; 9. Relationship to Existing Security Standards; 10. Open Questions; 11. Conclusion; Related Documents",
+        "CHUNK_HASH": "26b877279a3e70ae9f7d38a3181af771665feac9e9dc734243b9aa56f80ab85b",
+        "CHUNK_SIZE": "8571",
+        "WHOLE_DOC_HASH": "5d0a68267de897b5feeb639ba01735a9858896903442450b6311a4acb4491c5f",
+        "STATUS": "SPLIT",
+        "PREV_HASH": "998f68054a8f728407954540fd7e249689b3e84e673ac119f8c169201ab883ff",
+        "TIMESTAMP": "2026-03-11T23:06:16Z",
+        "CHAIN ID": "CTX-SOLACE_INJECTION_DEF-20260311-002"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-11T23:06:16.635747+00:00"
+}

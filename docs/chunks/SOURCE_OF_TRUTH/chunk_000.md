@@ -1,0 +1,446 @@
+<!-- SOLACE-CHAINED CHUNK -->
+<!-- Source: SOURCE_OF_TRUTH.md -->
+<!-- Chunk: 1/5 -->
+<!-- Whole-doc hash: a70a83f1de17c3d7e17d9cb83698ebd8... -->
+<!-- Sections: (preamble); 1. Core Definitions; 2. Canonical Equations; 3. Canonical Parameter Values; 4. Domain Status Table; 5. Naming Conventions; 6. Data Sources; 7. Derivation Chain; 8. Numerical Precision Requirements; 8b. Iron (Fe) Cross-Domain Validation (gap25, gap26) -->
+---
+
+# BRT Canonical Source of Truth
+
+> This file is the single authoritative reference for all equations, definitions,
+> naming conventions, parameter values, derivation statuses, and data sources in
+> the BRT repository. If any file contradicts this document, this document is correct.
+
+---
+
+## 1. Core Definitions
+
+| Symbol | Definition | Notes |
+|--------|-----------|-------|
+| ΔS | tanh(σ), \|ΔS\| < 1 | Bounded drift variable — universal across all domains |
+| σ | Rapidity-like drift generator | Domain-specific realizations (see §3) |
+| ΔS\_eff(z) | αz / (1 + βz) | Effective phenomenological drift (Padé ansatz) — **NOT** "LQG ΔS" |
+| ΔS\_LQG | √(ρ/ρ\_c) | Microscopic LQG identity — negligible (~10⁻⁶¹) at cosmological densities |
+| R | Resonance | Amplitude, stability, and mode structure |
+| C | Cadence | Frequency and phase regularity |
+| C\_e | Integrated coherence | C\_e = ∫ R·C·exp(−2ΔS) dT (coherence-capacity measure, dimensionless, unbounded above) |
+| ResTh | 0.8 | Resilience threshold for emergence: C\_eff = C\_e / (1 + ΔS) ≥ 0.8 |
+| Trust | exp(−ΔS) | Trust metric |
+
+---
+
+## 2. Canonical Equations
+
+### 2.1 LQG-Inspired Luminosity Distance
+
+From the LQG effective Friedmann equation:
+
+```
+H² = (8πG/3) ρ (1 − ρ/ρ_c)
+sech²σ = 1 − ρ/ρ_c = 1 − ΔS²
+H_BRT(z) = H₀ · E(z) · √(1 − ΔS(z)²)
+```
+
+**Canonical integral form:**
+
+```
+d_L^BRT(z) = (1+z) · (c/H₀) · ∫₀ᶻ dz' / [E(z') · √(1 − ΔS(z')²)]
+```
+
+where E(z) = √(Ω\_m(1+z)³ + Ω\_Λ).
+
+**IMPORTANT:** The algebraic approximation `d_L^BRT ≈ d_L^ΛCDM / (1 − ΔS)` is deprecated. Always use the integral form.
+
+**Amplitude disclaimer:** The integral *structure* is inherited from the LQG Friedmann equation. The *amplitude* of ΔS\_eff(z) is phenomenological. At cosmological densities (ρ ~ 10⁻²⁶ kg/m³), actual LQG gives ΔS\_LQG = √(ρ/ρ\_c) ~ 10⁻⁶¹ — unmeasurably small. The Padé fiducial values (α\_fid=0.03, β\_fid=0.5) give ΔS ~ 0.01–0.06; the MCMC posterior (α\_post=0.057, β\_post=1.06) gives ΔS ~ 0.03–0.054. Both are ~10⁵⁹·⁴ orders of magnitude larger at z=1 (10⁵⁹·⁹ at saturation). This enhancement ratio equals M\_Pl/M\* = 10⁶⁰·² to within an O(1) geometric factor f(z) ≈ 0.16 (gap23\_hierarchy\_bridge.py). The hierarchy is **bridged** via the derived Planck-to-IR ratio, not explained from first principles — the O(1) geometric factor and z-dependent saturation mechanism remain open.
+
+### 2.2 Cosmological Drift (Padé Ansatz)
+
+```
+ΔS_eff(z) = α z / (1 + β z)
+```
+
+Saturation: ΔS → α/β as z → ∞.
+
+### 2.3 Coherence-Sector Mass
+
+```
+m_κ²(ΔS) = 1 + 1.25 · ΔS / (1 − ΔS)
+```
+
+From the coherence-sector Lagrangian (Section 2.4 of paper).
+
+### 2.4 Time Compression
+
+```
+T^c = 1 / (1 − ΔS)
+```
+
+Finite for all ΔS < 1. Prevents singularities.
+
+### 2.4b Maximum Gravitational Redshift
+
+```
+z_grav = 1 / √(1 − ΔS) − 1
+```
+
+From the effective metric g\_00 = −(1 − ΔS). Finite for all ΔS < 1. Testable prediction: no astrophysical system produces infinite gravitational redshift. See gap13\_zgrav\_predictions.py.
+
+### 2.5 Trust Metric
+
+```
+Trust = exp(−ΔS)
+```
+
+### 2.6 Hybrid Emergence
+
+```
+Φ_hybrid = Φ · C_e / (1 + ΔS)
+```
+
+### 2.7 Coherence Accumulation
+
+```
+C_e = Σ exp(−2·ΔS)   (discrete)
+C_e = ∫ R·C·exp(−2ΔS) dT   (continuous)
+```
+
+### 2.8 Effective Metric
+
+```
+g_μν = (1 − ΔS) η_μν + h_μν(R, C)
+```
+
+### 2.9 LQG Area Operator
+
+```
+A = 8π γ ℓ_P² √(j(j+1))
+```
+
+γ ≈ 0.2375 (Immirzi parameter).
+
+### 2.10 Collective Resonance
+
+```
+R ∝ √(Σ j_i(j_i+1))
+```
+
+### 2.11 Wilson-Loop Cadence
+
+```
+C = |⟨∏ h_e⟩|
+```
+
+### 2.12 LQG Curvature Replacement
+
+```
+F → sin(μK) / μ
+```
+
+### 2.13 Galaxy Rotation (Phenomenological)
+
+```
+V_BRT = V_bar × (1 + k × (1 − exp(−ΔS)))
+```
+
+Correct limiting behavior: ΔS → 0 gives V_BRT → V_bar (GR recovery); ΔS → ∞ gives V_BRT → V_bar×(1+k) (maximum boost).
+
+**k ≈ 2.94 is a FREE coupling parameter — NOT derived from LQG. Fitted to SPARC data (RMS ≈ 9 km/s).**
+
+### 2.13b Galaxy Rotation — Geometric (Phenomenological)
+
+```
+V²_BRT(r) = V²_bar(r) × [1 + k × tanh(ρ_κ / ρ_bar(r))]
+```
+
+where ρ_bar(r) is the baryonic density from Poisson inversion of V_bar(r):
+
+```
+ρ_bar(r) = (1/4πG) × (1/r²) × d(r² g_bar)/dr,   g_bar = V²_bar/r
+```
+
+σ(r) = ρ_κ / ρ_bar(r) is a density ratio — geometric, not force-based.
+Cosmology departs from GR at HIGH density (ρ → ρ_c, bounce).
+Galaxies depart from GR at LOW density (ρ → 0, outer halo).
+Same bounded-response geometry, opposite regime.
+
+**ρ_κ is a FREE density scale — NOT derived from LQG.**
+**k is a FREE coupling — NOT derived from LQG.**
+
+### 2.14 Neutron Star Radius (Phenomenological)
+
+```
+R_BRT = R_std × (1 + P / (1 + ΔS × 1000))
+```
+
+**P is a FREE pressure factor — NOT derived from LQG.**
+
+### 2.15 Mass Correction (JWST)
+
+```
+M_true = M_inferred × (1 − ΔS)
+```
+
+From effective metric g\_μν = (1 − ΔS) η\_μν.
+
+### 2.16 Atomic Drift Generator
+
+```
+σ(Z) = α'Z + σ₀
+ΔS(Z) = tanh(σ(Z))
+```
+
+Padé approximation: ΔS(Z) ≈ αZ / (1 + βZ) for moderate Z.
+
+### 2.17 Nuclear Drift Generator
+
+```
+σ(A,Z,N) = α'A + β'(Z−N)²/A + γ'/√A + σ₀
+ΔS(A,Z,N) = tanh(σ(A,Z,N))
+```
+
+### 2.18 Log-Delta Reparametrization (Bounce Pump Term)
+
+The delta-expansion pump term (§2 of paper) contains δ⁻¹ and δ⁻² divisions
+that are numerically dangerous as δ = 1 − ΔS → 0. The log-delta substitution
+`u = ln(δ)` eliminates all such singularities:
+
+```
+z_eff''/z_eff = z₀''/z₀ + (1/2)u'' + (1/4)(u')² + u'·(z₀'/z₀)
+```
+
+where `u' = δ'/δ`, `u'' = δ''/δ − (δ')²/δ²`.
+
+**Properties:**
+- No divisions by δ anywhere. When δ = 10⁻³⁰, u = −69 (normal float64).
+- All derivatives obtained analytically from CubicSpline (no np.gradient noise).
+- Verified against old delta-expansion: median relative error ~ 3×10⁻⁶.
+
+### 2.19 Primordial Power Spectrum P(k)
+
+Mode-by-mode integration of the Mukhanov-Sasaki equation through the LQC bounce:
+
+```
+v_k'' + (k² − z_eff''/z_eff) v_k = 0     (conformal time)
+```
+
+Transformed to e-fold time N = ln(a) for numerical stability:
+
+```
+d²v/dN² + (1−ε) dv/dN + [(k/aH)² − pump/(aH)²] v = 0
+```
+
+where ε = −Ḣ/H² and pump/(aH)² = z_eff_NN/z_eff + (1−ε)·z_eff_N/z_eff.
+
+**Rescaling:** Evolve u_k = √(2k)·v_k so all modes have O(1) initial amplitude
+(prevents solver atol from swamping the signal at large k).
+
+**Bunch-Davies initial conditions** (in e-fold time):
+
+```
+u_k(N₀) = 1,  du_k/dN(N₀) = −ik/(aH)
+```
+
+**Power spectrum:**
+
+```
+P_R(k) = (k³/2π²)|v_k/z_eff|² = (k²/4π²)|u_k/z_eff|²
+```
+
+evaluated 3 e-folds after horizon exit (k = aH).
+
+**Spectral index:** n_s − 1 = d ln P_R / d ln k, fitted from linear regression
+in (ln k, ln P_R) near the pivot scale.
+
+**Wronskian conservation:** The conformal-time Wronskian W = 2ki (for u_k)
+must be preserved. Max drift < 10⁻⁷ verified for all integrated modes.
+
+---
+
+## 3. Canonical Parameter Values
+
+### 3.1 Global (Cosmological)
+
+| Parameter | Symbol | Default | Range | Source |
+|-----------|--------|---------|-------|--------|
+| Hubble constant | H₀ | 67.36 km/s/Mpc | 50–100 | Planck 2018 (Aghanim et al. 2020) |
+| Matter density | Ω\_m | 0.3153 | 0–1 | Planck 2018 |
+| Dark energy density | Ω\_Λ | 0.6847 | 0–1 | Planck 2018 |
+| Drift scale (fiducial) | α\_fid | 0.03 | 0.001–0.5 | Padé ansatz starting point |
+| Drift scale (MCMC posterior) | α\_post | 0.057 | [0.029, 0.085] (68% CI) | gap6\_emcee.py, 57 pts (30 CC + 7 DESI + 20 Pantheon+) |
+| Drift saturation (fiducial) | β\_fid | 0.5 | 0.01–5 | Padé ansatz starting point |
+| Drift saturation (MCMC posterior) | β\_post | 1.06 | [0.49, 1.63] (68% CI) | gap6\_emcee.py, 57 pts |
+| Hybrid potential | Φ | 0.1 | 0.01–1 | — |
+| LQG critical density | ρ\_c | 2.11×10⁹⁶ kg/m³ | — | 0.41 × ρ\_Planck |
+
+### 3.2 Domain-Specific (All Phenomenological)
+
+| Parameter | Domain | Default | Description |
+|-----------|--------|---------|-------------|
+| galDeltaS | Galaxies | 0.15 | Phenomenological galactic drift (NOT from cosmological formula) |
+| couplingK (k) | Galaxies | 2.94 | Free coupling parameter (NOT derived from LQG) |
+| gasDisruption | Clusters | 0.65 | Phenomenological gas disruption level |
+| galaxyRetention | Clusters | 0.10 | Phenomenological galaxy retention level |
+| deltaSCore | Compact | 0.001 | ΔS → 0 in neutron star core |
+| pressureFactor (P) | Compact | 1.0 | Free pressure factor (NOT derived from LQG) |
+| quantumDeltaS | Quantum | 10⁻⁶ (log₁₀ = −6) | Quantum-scale drift (logarithmic) |
+| driftScale | QGP | 1.0 | Phenomenological QGP drift scale |
+| viscosityFactor | QGP | 1.0 | Phenomenological viscosity scaling |
+| coherenceScale | Baryogenesis | 1.0 | Coherence amplification factor |
+| cpViolation | Baryogenesis | 0.1 | CP violation strength |
+
+---
+
+## 4. Domain Status Table
+
+| Domain | Formula | σ Generator | Status | Free Parameters |
+|--------|---------|-------------|--------|-----------------|
+| Cosmology d\_L | Padé + LQG integral | σ(z) from LQC integration | **Derived** (LQG-inspired) | α, β (constrained by data) |
+| Singularity prevention | ΔS = tanh(σ) < 1 | — | **Derived** (LQG) | None |
+| Atomic (QM recovery) | ΔS → 0 recovers QM | σ(Z) = α'Z + σ₀ | **Derived** (trivially — ΔS=0 recovers QM) | α', σ₀ (fitted) |
+| Nuclear | ΔS(A,Z,N) = tanh(σ) | σ(A,Z,N) = α'A + β'(Z−N)²/A + γ'/√A + σ₀ | **Partially derived** | α', β', γ', σ₀ (fitted to AME 2020) |
+| Galaxy rotation | V\_BRT = V\_bar(1+k·e^{−ΔS}) | None (ΔS is free) | **Phenomenological** | k (free), galDeltaS (free) |
+| Neutron stars | R\_BRT = R\_std(1+P/(1+ΔS·10³)) | None (ΔS is free) | **Phenomenological** | P (free), deltaSCore (free) |
+| Cluster dynamics | Gas/galaxy disruption model | None | **Phenomenological** | gasDisruption, galaxyRetention |
+| QGP elliptic flow | No first-principles formula | None | **Illustrative** | driftScale, viscosityFactor |
+| Baryogenesis | Phenomenological ODE: ΔS = 0.95·exp(−3.5t) | None | **Illustrative** | coherenceScale, cpViolation |
+| Biology / emergence | R, C, ΔS undefined for biology | None | **Illustrative** (metaphorical) | energyGradient, mutationRate |
+| Replicator chain | Conceptual pipeline | None | **Illustrative** | None (values are narrative) |
+
+---
+
+## 5. Naming Conventions
+
+| Term | Meaning | Usage Rule |
+|------|---------|-----------|
+| ΔS\_eff | Effective phenomenological drift | Use for the Padé ansatz ΔS(z) = αz/(1+βz) |
+| ΔS\_LQG | Microscopic LQG drift | Use for √(ρ/ρ\_c) — negligible at cosmological densities |
+| "LQG-inspired" | The integral structure comes from LQG | Use this language for the d\_L integral |
+| "LQG-derived" | ❌ DO NOT USE for cosmological ΔS amplitude | The amplitude is phenomenological, not derived |
+| "Phenomenological" | Formula contains free parameters not from LQG | Use for galaxies, clusters, neutron stars |
+| "Illustrative" | No BRT formula exists; qualitative analogy only | Use for QGP, baryogenesis, biology |
+| "Derived" | Computed from BRT/LQG equations with no extra free params | Use for cosmological d\_L, singularity prevention |
+
+---
+
+## 6. Data Sources
+
+| Dataset | Source | Citation | Type |
+|---------|--------|----------|------|
+| SPARC rotation curves | astroweb.cwru.edu/SPARC | Lelli, McGaugh, Schombert (2016) AJ 152, 157 | Observational |
+| Planck 2018 CMB | ESA Planck Legacy Archive | Planck Collaboration (2020) A&A 641, A6 | Observational |
+| NICER neutron stars | HEASARC | Riley et al. (2019) ApJL 887, L21; Miller et al. (2019) ApJL 887, L24 | Observational |
+| JWST JADES | STScI MAST Archive | Eisenstein et al. (2023) arXiv:2306.02465 | Observational |
+| NIST Atomic Spectra | physics.nist.gov/asd | Kramida et al. (2024) NIST ASD v5.12 | Observational |
+| ALICE v₂ (QGP) | HEPData ins877822 | ALICE Collaboration (2010) PRL 105, 252302 | Observational |
+| Bullet Cluster | ADS | Clowe et al. (2006) ApJL 648, L109 | Observational |
+| Planck BBN η | ESA Planck Legacy Archive | Planck Collaboration (2020) η = (6.104 ± 0.058) × 10⁻¹⁰ | Observational |
+| AME 2020 nuclear masses | IAEA Nuclear Data Services | Wang et al. (2021) Chinese Physics C 45, 030003 | Observational |
+| LQG holonomy corrections | — | Ashtekar, Pawlowski, Singh (2006) PRD 73, 124038 | Theoretical |
+| BRT paper | github.com/WPOpenClaw/BRT | Art, Stu (2026) | Theoretical |
+
+---
+
+## 7. Derivation Chain
+
+### 7.1 LQG → ΔS Identity
+```
+H² = (8πG/3)ρ(1 − ρ/ρ_c)
+1 − ρ/ρ_c = sech²σ
+ΔS = tanh σ
+```
+This is the fundamental identity. Valid at Planck densities.
+
+### 7.2 Padé Ansatz Justification
+In the matter-dominated era, integrating the LQC correction yields σ(z) ≈ α'z. The Padé[1,1] form ΔS\_eff(z) = αz/(1+βz) approximates tanh(σ(z)) and saturates at α/β. Parameters α, β are constrained by:
+- Match ΛCDM at z < 2 (SNe Ia, cosmic chronometers)
+- Measurable mass correction at z > 10 (JWST)
+
+**This is the ONLY derived cosmological chain. All other domains use independent σ generators.**
+
+### 7.3 Atomic σ(Z)
+σ(Z) = α'Z + σ₀, where α' = drift per proton. ΔS = tanh(σ(Z)). Fitted to NIST ionization energies (118 elements, RMSE ≈ 2.61 eV).
+
+### 7.4 Nuclear σ(A,Z,N)
+σ(A,Z,N) = α'A + β'(Z−N)²/A + γ'/√A + σ₀. Mirrors semi-empirical mass formula structure. Fitted to AME 2020 (3000+ nuclei, χ² ≈ 0.17–0.91).
+
+### 7.5 Cosmological ΔS\_eff(z)
+**Fiducial:** ΔS\_eff(z) = 0.03z / (1 + 0.5z). Saturation: 0.06. At z=1: 0.02. At z=12: 0.051.
+**MCMC posterior (gap6\_emcee.py):** ΔS\_eff(z) = 0.057z / (1 + 1.06z). Saturation: 0.054. At z=1: 0.028. At z=12: 0.052. Δχ² = +0.404 vs ΛCDM.
+
+**Prior sensitivity (gap19\_subset\_validation.py):** With JWST prior, 18% saturation is EXCLUDED (P < 1% for all subsets). Without JWST prior, 18% saturation is NOT EXCLUDED (P up to 10.8%). The JWST high-z constraint does real work bounding the upper tail. All 7 component subsets yield α, β within 0.5σ of full-data posterior — no single dataset dominates.
+
+---
+
+## 8. Numerical Precision Requirements
+
+**All numerical verification of BRT equations must use 128-bit (quad) precision or higher.**
+
+| Context | Minimum Precision | Rationale |
+|---------|------------------|-----------|
+| Symbolic algebra verification | 128-bit | Avoid false "verified" claims from float64 cancellation |
+| Finite-difference derivatives | 128-bit | Second derivatives of Ω require h² ≪ 1 with stable subtraction |
+| Near-bounce regime (ΔS → 1⁻) | 128-bit | Ω⁴ = (1−ΔS)² → 0 causes catastrophic cancellation in float64 |
+| Slow-roll regime (ΔS ~ 10⁻⁵) | 64-bit acceptable | Corrections are O(ΔS²) ~ 10⁻¹⁰, well above float64 floor |
+| Power spectrum P(k) integration | 128-bit | Mode function oscillations require stable accumulation |
+
+**Implementation:** Use Python `mpmath` (mp.prec=256 for EPRL vertex workflows; mp.prec=128 minimum for bounce regime). C/Fortran `__float128` / `REAL(16)`, or Mathematica arbitrary precision are acceptable alternatives. Standard float64 (`double`) is **not sufficient** for verifying the Mukhanov–Sasaki expansion coefficients. The 128→256 upgrade was prompted by external cross-validation (Grok/xAI) identifying rounding at display boundaries in intermediate M* chain values.
+
+---
+
+## 8b. Iron (Fe) Cross-Domain Validation (gap25, gap26)
+
+**Iron spans 8 independent physics domains, sitting at a natural saturation point in each — the strongest single-element validation of ΔS = tanh(σ) universality.**
+
+| Domain | Fe Property | BRT Match Type | Key Result |
+|--------|------------|----------------|------------|
+| Nuclear | Fe-56 BE/A = 8.7903 MeV | SATURATES | 99.95% of binding saturation peak |
+| Ferromagnetism | M/M\_s = tanh(μB/k\_BT) | **IDENTICAL** | Exact tanh, zero free parameters |
+| Solid State | Debye Θ\_D = 470 K | BOUNDED | C\_V saturates at Dulong-Petit |
+| Stellar | Iron peak = fusion ceiling | SATURATES | Endothermic beyond Fe → supernovae |
+| Biochemistry | Hemoglobin Hill equation | ISOMORPHIC | Hill ≡ tanh under substitution |
+| Astrophysics | Fe Kα 6.4 keV line | DERIVED | gap13 z\_grav predictions |
+| Materials | C diffusion in α-Fe | BOUNDED | Arrhenius saturation |
+| Electromagnetism | μ\_B = eℏ/(2m\_e) | IDENTICAL | M(H) = tanh structure |
+
+**gap25 results:** 10/10 tests PASS across all 8 domains.
+
+**gap26 iron geometry results (symbolic pattern space, extended with gap27 constants):**
+- 57 iron constants, 51 symbolic targets, 1069 ratio matches (1009 cross-domain)
+- Domain connectivity graph: **FULLY CONNECTED** (all 13 domains reachable through ratio chains)
+- Original 8 domains + 5 new: Isotopes, Phases, Mossbauer, Ionization, Electron Config
+- Top glyph targets: **7/8 = α\_k**, integer 56, EPRL V\_j exponent 2.24
+- T\_Curie/Θ\_Debye = 1043/470 = 2.219 ≈ EPRL V\_j exponent 2.24 (0.9% match)
+- Fe magnetic moment 2.22 μ\_B ≈ EPRL V\_j exponent 2.24 (0.9% match)
+- Fe Kα × 1/(2π) = 1.019 keV (gap24 geometric factor yields ≈ 1)
+- Hill coefficient n = 2.8 ≈ e = 2.718 (3.0% match)
+- Total BE(Fe-56)/π² = 49.88 (0.25% from integer 50)
+- 8/10 BRT structural checks < 5% error
+
+**gap27 iron deep structure results (5 new layers):**
+- **Isotopes:** 4 stable (Fe-54/56/57/58), Fe-56 at 91.75% (Shannon entropy 0.50 bits of 2.00 max, 75% compression). Fe-54 has N=28 (magic number). Fe-57 is the only stable isotope with nuclear spin (I=1/2) — enables Mossbauer.
+- **Phases:** 5 transitions: Curie (1043K) → α→γ (1185K) → γ→δ (1667K) → melt (1811K) → boil (3134K). Re-entrant BCC: iron prefers BCC, FCC is a 482K window. T\_melt/T\_Curie = 1.736 ≈ √3 (0.25% match).
+- **Mossbauer:** Fe-57 at 14.4 keV. E\_Moss/E\_Kα = 9/4 **EXACT**. Resolution ΔE/E = 3.2×10⁻¹³ (highest in all spectroscopy). Recoil-free fraction f ∈ [0,1] — bounded (BRT structure). B\_hf = 33 T (660,000× Earth's field, yet finite).
+- **Ionization:** 26 stages forming shell-by-shell staircase. IE3/IE2 = 1.89 (4s→3d shell crossing). IE9/IE8 = 1.55 (3d→3p). Each shell is a bounded plateau — ΔS = tanh(σ) at atomic scale.
+- **Electron:** Ground state ⁵D₄ (S=2, L=2, J=4). g\_J = 3/2 **EXACT** (angular momentum coupling). Spin crossover (high→low spin) is a binary bounded transition at 10Dq = P.
+- **Key finding:** IE1(Fe)/BE\_A(Fe-56) = 7.9024/8.7903 = 0.899 ≈ 7/8 = α\_k (2.7% match). Atomic ionization and nuclear binding scales bridged through the same EPRL coherent-state width correction that dominates gap26 glyph.
+- **14/14 tests PASS.**
+
+**gap28 ratio cluster analysis (convergent geometry under refinement):**
+
+Three ratio clusters emerge from the iron manifold:
+
+| Cluster | Value | Domains Bridged | Error |
+|---------|-------|-----------------|-------|
+| **A: α\_k = 7/8** | 0.875 | Nuclear binding ↔ Atomic ionization ↔ EPRL vertex | IE₁/BE\_A = 0.899 (2.7%) |
+| **B: 2.22–2.24** | 2.226 center | Magnetic moment (2.22 μ\_B) ↔ T\_Curie/Θ\_Debye (2.219) ↔ EPRL V\_j (2.24) | 0.43% internal spread |
+| **C: π-scaled** | π, √3, 9/4 | BE/π² ≈ 50 (0.25%), Mössbauer/Kα = 9/4 **EXACT**, T\_melt/T\_Curie ≈ √3 (0.25%) | 0.00–1.86% |
+
+- 9/9 cluster verifications PASS (<5% error)
+- **Convergence index = +0.596:** Adding 5 new physics domains (1.61× constants) yielded 2.56× matches — superlinear growth. The manifold tightens under refinement.
+- **Cluster-level stability:** 3/3 clusters survive refinement (individual target rankings shuffle as new integer scales enter, but the cluster structure persists)
+- **Connectivity preserved:** 8 → 13 domains, fully connected in both layers
+- The superlinear growth + connectivity preservation + cluster stability is the signature of a real geometric object in ratio space. Random additions fragment graphs; structured additions refine them.
+
+**Status:** gap25 = derived (quantitative validation); gap26 = EXPLORATORY (geometric census); gap27 = derived (nuclear/atomic data) + exploratory (ratio analysis); gap28 = EXPLORATORY (cluster census + convergence metric). The cross-domain ratio coincidences are reported, not claimed as physics.
+
+---
