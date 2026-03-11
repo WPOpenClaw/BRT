@@ -63,25 +63,25 @@
     {
       "name": "\u0394\u03c7\u00b2 < 6.17 (95% CL, 2 dof)",
       "status": "PASS",
-      "detail": "\u0394\u03c7\u00b2 = 0.076",
+      "detail": "\u0394\u03c7\u00b2 = 0.078",
       "category": "pantheon"
     },
     {
       "name": "\u0394\u03c7\u00b2 < 2.30 (68% CL, 2 dof) \u2014 competitive",
       "status": "PASS",
-      "detail": "\u0394\u03c7\u00b2 = 0.076",
+      "detail": "\u0394\u03c7\u00b2 = 0.078",
       "category": "pantheon"
     },
     {
       "name": "MCMC alpha > 0 (physical)",
       "status": "PASS",
-      "detail": "alpha = 0.009224",
+      "detail": "alpha = 0.009549",
       "category": "pantheon"
     },
     {
       "name": "MCMC beta > 0 (physical)",
       "status": "PASS",
-      "detail": "beta = 0.058622",
+      "detail": "beta = 0.080163",
       "category": "pantheon"
     },
     {
@@ -151,7 +151,7 @@
       "category": "neff"
     }
   ],
-  "timestamp": "2026-03-09T19:14:31",
+  "timestamp": "2026-03-11T01:01:58",
   "summary": {
     "pass": 25,
     "fail": 0,
