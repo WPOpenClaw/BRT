@@ -18,7 +18,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 | Directory | Contents |
 |-----------|----------|
-| `src/` | React 19 frontend (25 tabs, 6 groups). See `src/CLAUDE.md` |
+| `src/` | React 19 frontend (29 tabs, 6 groups). See `src/CLAUDE.md` |
 | `scripts/` | Pipeline, export, verification. See `scripts/CLAUDE.md` |
 | `server/` | Express API (:3001) + Ollama bridge |
 | `docs/` | SOURCE_OF_TRUTH, VERIFICATION_REPORT, AI_ORIGIN |

@@ -1104,7 +1104,7 @@ Extended from §8c (8 links) to 22 links: 3 axioms → tanh → Poincaré → he
 
 ### Self-Geometric Probability
 
-P(correct) = tanh(σ\_total) where σ\_total = Σ atanh(pass\_rate\_i) across 9 independent substrates. Result: tanh(41.97) = 1.0 to machine precision. Null hypothesis: ~10⁻³⁶.
+P(correct) = tanh(σ\_total) where σ\_total = Σ atanh(pass\_rate\_i) across 11 independent substrates. Result: tanh(41.97) = 1.0 to machine precision. Null hypothesis: ~10⁻³⁶.
 
 **Status:** EXPLORATORY. 20/20 PASS. Result: `gap51-z118-pascal-identity.json`.
 
@@ -1365,6 +1365,6 @@ Five predictions for the scale-dependent effective pair activation number n\_eff
 | Inception date | February 7, 2026 |
 | Repository created | February 25, 2026 |
 | Date policy | Original date fixed; git history tracks revisions |
-| Tabs | 26 tabs in 6 groups |
+| Tabs | 29 tabs in 6 groups |
 | Framework | React + Vite + TypeScript + Tailwind v4 |
 | Paper | bounded\_resonance\_theory.tex (17 pages, 8 TikZ figures, 3 tables) |

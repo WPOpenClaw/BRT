@@ -29,8 +29,8 @@ Literature search (March 2026) confirms: **no prior LQG derivation of Λ's numer
 
 The core of BRT is built and working:
 
-- **21 interactive tabs** across 6 domains, all functional
-- **103 regression tests** on the math engine, all passing, verified against Python reference values
+- **29 interactive tabs** across 6 groups, all functional
+- **153 regression tests** (math engine + tab smoke tests), all passing, verified against Python reference values
 - **Full LaTeX paper** (883 lines) with arXiv headers ready
 - **MCMC constraints computed** — α = 0.057 [0.029, 0.085], β = 1.06 [0.49, 1.63]
 - **CI pipeline** runs type-check, tests, build, and Python export verification on every push
@@ -44,7 +44,7 @@ What's not done yet:
 - Zero UI component tests
 - No accessibility features
 - No mobile testing
-- SPARC data shows 8 of 175 available galaxies
+- SPARC expanded from 8 to 129 galaxies (gap47b), but full 175-galaxy results not yet surfaced in UI
 
 ---
 
@@ -59,7 +59,7 @@ These block publication or risk misrepresenting the work:
 - **Fix badge accuracy** — QuantumNistTab says "derived" but gap12 proved BRT adds nothing at atomic scales; CollapseTab Planck data and HomeTab model status need the same fix. See [AUDIT.md](AUDIT.md) section 4 for the full list.
 - **Sync the paper with computed results** — Make sure the MCMC numbers in the LaTeX match the JSON in `src/data/python-results/mcmc-summary.json` exactly. No rounding disagreements.
 - **Clean up hypothesis.md** — Contains a validation warning noting that mock numbers differ from real solver output. Stale claims will confuse collaborators.
-- ~~**Update docs to say 21 tabs**~~ — DONE. Now 25 tabs (added Truth Library, Cross-Domain, Iron (Fe), Genesis Geometry).
+- ~~**Update docs to say 21 tabs**~~ — DONE. Now 29 tabs across 6 groups.
 
 ### Do Soon
 
@@ -93,13 +93,13 @@ Things that benefit from more hands, outside expertise, or fresh eyes. If you're
 
 ### For Expanding the Science
 
-- **Expand SPARC coverage** — Currently 8 of 175 available galaxies. Load more, automate the fitting pipeline, and run the bridging formula across them. This is the most impactful and most feasible data improvement.
+- **Surface expanded SPARC results** — gap47b already uses 129 of 175 galaxies with full database loaded (see HARDCODED_DATA_AUDIT.md). The Python results need to be surfaced in the UI and the fitting pipeline automated for all 175.
 - **Full Pantheon+ covariance MCMC** — The current MCMC uses 20 Pantheon+ redshift bins with approximated covariance. The full 1580 SNe Ia with the complete systematic+statistical covariance matrix is already in the repo (`Pantheon+SH0ES_STAT+SYS.cov.gz`). Using it would give definitive cosmological constraints.
 - **CMB power spectrum comparison** — This is the single biggest gap for a cosmology paper. Planck power spectrum data is publicly available.
 
 ### For the App
 
-- **UI component tests** — Snapshot tests for the 25 tabs (zero exist today).
+- **UI component tests** — Smoke tests exist for all 29 tabs; snapshot tests not yet added.
 - **Tutorial notebooks** — "Getting Started with BRT", "Reproducing SPARC Fits", "Simulating Collapse".
 - **Accessibility** — ARIA labels, keyboard navigation, screen reader support, `prefers-reduced-motion` support, high-contrast mode. Currently almost nothing.
 - **Architecture diagram** — A visual overview of how tabs, context, calculations, and data connect.
@@ -189,7 +189,7 @@ Bigger-picture items that aren't urgent but matter for where this goes.
 Every real research document should say what could go wrong:
 
 1. **BRT might be indistinguishable from ΛCDM.** At current precision, Δχ² = +0.40 means BRT fits equally well but not better. If future data confirms ΛCDM exactly, BRT's cosmological predictions become unfalsifiable at the amplitude level.
-2. **The SPARC fits could fail at scale.** The current 8-galaxy sample gives great per-galaxy fits because k is free per galaxy. The global fit gives χ²/dof = 19.7 — already poor. Expanding to 50+ galaxies with the bridging formula could expose systematic failures.
+2. **The SPARC fits struggle at scale.** The expanded 129-galaxy sample (gap47b) shows BRT χ²/dof = 133.7 vs MOND = 54.4 — MOND significantly outperforms (see HARDCODED_DATA_AUDIT.md). The galactic coupling k remains free per galaxy, not derived from LQG.
 3. **The M* derivation needs formalization.** `derive_mstar.py` produces M* to 3.16% of observation from LQG first principles, but the α_k factor is semi-empirical and the Δl=0 truncation is ~50% of the full amplitude. If full vertex computation and independent verification (sl2cfoam-next) confirm the result, this becomes a landmark prediction. If they don't, M* reverts to phenomenological.
 4. **The illustrative tabs could distract reviewers.** Biology, QGP, and baryogenesis tabs are honest about their status, but their presence alongside derived results could invite dismissal. Worth considering whether they belong in the arXiv submission or only in the interactive app.
 5. **arXiv moderation.** Papers from independent researchers without institutional affiliation sometimes face extra scrutiny. Having the code, data, and interactive demo publicly available strengthens the submission.
