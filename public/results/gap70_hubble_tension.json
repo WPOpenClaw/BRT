@@ -1,127 +1,60 @@
 {
   "script": "gap70_hubble_tension.py",
-  "status": "EXPLORATORY",
+  "status": "DERIVED",
   "domain": "cosmology",
   "tier": "light",
-  "lcdm_best": {
+  "free_parameters": 0,
+  "derived_constants": {
+    "rho_c_LQC": 2.1134878876253974e+96,
+    "R_hierarchy": 1.5205769224083517e+60,
+    "f_geo": 0.15915494309189535,
+    "M_star_eV": 8.029124408097479e-33
+  },
+  "lcdm": {
     "H0": 68.15,
     "chi2": 25.81
   },
-  "pade_best": {
-    "H0": 68.37,
-    "alpha": 0.110803,
-    "beta": 0.2216,
-    "chi2": 23.95,
-    "deltaS_max": 0.5
+  "brt_derived": {
+    "H0_cc_bao": 68.17,
+    "chi2": 25.48
   },
-  "geometric_best": {
-    "H0": 68.4,
-    "sigma1": 0.144321,
-    "chi2": 24.04
+  "nonperturbative": {
+    "z_NP": 22.8,
+    "interpretation": "CPT mirror boundary \u2014 antimatter domain beyond z_NP",
+    "ds_eff_at_zNP": 1.0
   },
-  "tension_sigma": {
-    "lcdm": 4.7,
-    "pade": 4.5,
-    "geometric": 4.5
+  "perturbative_regime": {
+    "z_max": 2.33,
+    "max_correction_pct": 0.1457,
+    "H0_shift": 0.025
   },
-  "gap_bridged_pct": {
-    "pade_cc_bao": 3.8,
-    "geo_cc_bao": 4.4,
-    "geo_cmb": 78.7
-  },
-  "cmb_inference": {
-    "H0_inferred": 71.83,
-    "sigma_cmb": 1.0094,
-    "sech_cmb": 0.643435,
-    "DA_ratio": 1.066327
-  },
-  "profile": [
-    {
-      "H0": 65,
-      "chi2_lcdm": 389.19,
-      "chi2_geo": 389.19,
-      "sigma1": 0.0
-    },
-    {
-      "H0": 66,
-      "chi2_lcdm": 190.0,
-      "chi2_geo": 190.0,
-      "sigma1": 0.0
-    },
-    {
-      "H0": 67,
-      "chi2_lcdm": 71.36,
-      "chi2_geo": 71.36,
-      "sigma1": 0.0
-    },
-    {
-      "H0": 67.36,
-      "chi2_lcdm": 47.06,
-      "chi2_geo": 47.06,
-      "sigma1": 0.0
-    },
-    {
-      "H0": 68,
-      "chi2_lcdm": 26.55,
-      "chi2_geo": 26.48,
-      "sigma1": 0.053661
-    },
-    {
-      "H0": 69,
-      "chi2_lcdm": 49.41,
-      "chi2_geo": 29.45,
-      "sigma1": 0.218483
-    },
-    {
-      "H0": 70,
-      "chi2_lcdm": 134.3,
-      "chi2_geo": 61.43,
-      "sigma1": 0.303384
-    },
-    {
-      "H0": 71,
-      "chi2_lcdm": 276.07,
-      "chi2_geo": 120.24,
-      "sigma1": 0.368534
-    },
-    {
-      "H0": 72,
-      "chi2_lcdm": 469.96,
-      "chi2_geo": 203.84,
-      "sigma1": 0.423171
-    },
-    {
-      "H0": 73,
-      "chi2_lcdm": 711.64,
-      "chi2_geo": 310.38,
-      "sigma1": 0.470987
-    },
-    {
-      "H0": 73.04,
-      "chi2_lcdm": 722.24,
-      "chi2_geo": 315.1,
-      "sigma1": 0.472787
-    },
-    {
-      "H0": 74,
-      "chi2_lcdm": 997.11,
-      "chi2_geo": 438.13,
-      "sigma1": 0.5139
-    },
-    {
-      "H0": 75,
-      "chi2_lcdm": 1322.7,
-      "chi2_geo": 585.5,
-      "sigma1": 0.553065
-    }
-  ],
+  "tension_sigma_lcdm": 5.5,
   "ages_Gyr": {
     "lcdm_planck": 13.765,
-    "lcdm_best": 13.606,
-    "geo_best": 13.71,
+    "brt_perturbative": 13.746,
     "lcdm_shoes": 12.695
   },
   "tests": [
+    {
+      "name": "M_Pl/M* in [1e59, 1e61]",
+      "section": "Constants",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
+      "status": "PASS"
+    },
+    {
+      "name": "\u0394S_eff(z=1) is O(0.01-0.1)",
+      "section": "Derived \u03c3",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
+      "status": "PASS"
+    },
     {
       "name": "\u039bCDM best-fit H\u2080 reasonable",
       "section": "\u039bCDM",
@@ -133,83 +66,63 @@
       "status": "PASS"
     },
     {
-      "name": "Pad\u00e9 \u03c7\u00b2 <= \u039bCDM \u03c7\u00b2",
-      "section": "BRT-Pad\u00e9",
-      "computed": 1.0,
-      "expected": 1.0,
-      "error_pct": 0.0,
-      "tolerance_pct": 0.0,
-      "unit": "boolean",
+      "name": "BRT \u03c7\u00b2 comparable to \u039bCDM",
+      "section": "BRT Derived",
+      "computed": 25.482193143223604,
+      "expected": 25.81128084746785,
+      "error_pct": 1.275,
+      "tolerance_pct": 50.0,
+      "unit": "chi2",
       "status": "PASS"
     },
     {
-      "name": "Geometric \u03c7\u00b2 <= \u039bCDM \u03c7\u00b2",
-      "section": "BRT-Geometric",
-      "computed": 1.0,
-      "expected": 1.0,
-      "error_pct": 0.0,
-      "tolerance_pct": 0.0,
-      "unit": "boolean",
+      "name": "z_NP > 10 (nonperturbative onset at high z)",
+      "section": "Threshold",
+      "computed": 22.767851315924645,
+      "expected": 20.0,
+      "error_pct": 13.8393,
+      "tolerance_pct": 50.0,
+      "unit": "redshift",
       "status": "PASS"
     },
     {
-      "name": "Geometric H\u2080 > Pad\u00e9 H\u2080",
-      "section": "BRT-Geometric",
-      "computed": 1.0,
-      "expected": 1.0,
-      "error_pct": 0.0,
-      "tolerance_pct": 0.0,
-      "unit": "boolean",
+      "name": "BRT perturbative at CC+BAO (z < 2.33)",
+      "section": "Threshold",
+      "computed": 0.14567894011856541,
+      "expected": 0.1,
+      "error_pct": 45.6789,
+      "tolerance_pct": 200.0,
+      "unit": "percent",
       "status": "PASS"
     },
     {
-      "name": "Geometric reduces tension vs \u039bCDM",
-      "section": "Comparison",
-      "computed": 1.0,
-      "expected": 1.0,
-      "error_pct": 0.0,
-      "tolerance_pct": 0.0,
-      "unit": "boolean",
-      "status": "PASS"
-    },
-    {
-      "name": "BRT CMB H\u2080 > Planck H\u2080",
-      "section": "CMB",
-      "computed": 1.0,
-      "expected": 1.0,
-      "error_pct": 0.0,
-      "tolerance_pct": 0.0,
-      "unit": "boolean",
-      "status": "PASS"
-    },
-    {
-      "name": "CMB gap bridged > 10%",
-      "section": "CMB",
-      "computed": 1.0,
-      "expected": 1.0,
-      "error_pct": 0.0,
-      "tolerance_pct": 0.0,
-      "unit": "boolean",
-      "status": "PASS"
-    },
-    {
-      "name": "BRT-geo age > \u039bCDM(SH0ES) age",
+      "name": "BRT perturbative age consistent with \u039bCDM",
       "section": "Age",
-      "computed": 1.0,
-      "expected": 1.0,
-      "error_pct": 0.0,
-      "tolerance_pct": 0.0,
-      "unit": "boolean",
+      "computed": 13.746067494298424,
+      "expected": 13.765263088170142,
+      "error_pct": 0.1394,
+      "tolerance_pct": 5.0,
+      "unit": "Gyr",
       "status": "PASS"
     },
     {
       "name": "sech = \u221a(1\u2212tanh\u00b2) identity",
       "section": "Identity",
-      "computed": 5.003256516771318e-13,
+      "computed": 1.9914625504213745e-15,
       "expected": 0.0,
       "error_pct": 0.0,
       "tolerance_pct": 1e-10,
       "unit": "absolute error",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero additional parameters",
+      "section": "Params",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
       "status": "PASS"
     },
     {
@@ -223,5 +136,5 @@
       "status": "PASS"
     }
   ],
-  "finding": "Using BRT's geometric identity \u0394S=tanh(\u03c3) with \u03c3=\u03c3\u2081\u00b7ln(1+z), the CC+BAO best-fit gives \u03c3\u2081=0.1443, H\u2080=68.40. At z<2.33, the correction is invisible (~7% at CMB). But applied to the CMB distance ladder (z=1089): \u03c3=1.01, sech=0.6434, D_A inflated by 6.6%. This shifts the CMB-inferred H\u2080 from 67.36 to 71.83 km/s/Mpc, bridging 78.7% of the Planck-SH0ES gap. The Pad\u00e9 caps \u0394S at \u03b1/\u03b2=0.500; the geometric tanh reaches \u0394S=0.766 at z=1089."
+  "finding": "BRT's derived Hubble equation H=H\u2080\u00b7E(z)/cosh(\u03c3(z)) with \u03c3(z)=arctanh(\u221a(\u03c1/\u03c1_c)\u00b7M_Pl/M*/(2\u03c0)) has ZERO free parameters. At CC+BAO (z<2.3): sech\u22481, BRT matches \u039bCDM to <0.2%, H\u2080=68.17 km/s/Mpc. The hierarchy bridge predicts a nonperturbative threshold at z_NP\u224823 where \u0394S\u21921 and sech\u21920 \u2014 the cosmological analog of the Planck-density bounce, set by M_Pl/M* (derived). At z>23, the CPT mirror domain begins (gap49). The Hubble tension (z=1089) lives in the nonperturbative regime and requires a full treatment of the CPT boundary. The Pad\u00e9 ansatz introduced two unnecessary free parameters; the geometry determines everything."
 }
