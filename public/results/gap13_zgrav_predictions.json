@@ -4,29 +4,31 @@
   "status": "derived",
   "formula": "z_grav = 1/sqrt(1-DeltaS) - 1",
   "parameters": {
-    "alpha": 0.03,
-    "beta": 0.5
+    "method": "hierarchy_bridge",
+    "free_params": 0,
+    "R_hierarchy": 1.5205769224083517e+60,
+    "f_geo": 0.15915494309189535
   },
   "domain_predictions": [
     {
       "domain": "Cosmological (z=1)",
-      "deltaS": 0.02,
-      "z_grav": 0.01015254,
-      "T_c": 1.020408,
+      "deltaS": 0.027522,
+      "z_grav": 0.01405153,
+      "T_c": 1.028301,
       "testable_with": "SNe Ia distance residuals"
     },
     {
       "domain": "Cosmological (z=5)",
-      "deltaS": 0.042857,
-      "z_grav": 0.02214291,
-      "T_c": 1.044776,
+      "deltaS": 0.127462,
+      "z_grav": 0.07055185,
+      "T_c": 1.146081,
       "testable_with": "High-z BAO"
     },
     {
       "domain": "Cosmological (z=12)",
-      "deltaS": 0.051429,
-      "z_grav": 0.02675064,
-      "T_c": 1.054217,
+      "deltaS": 0.404678,
+      "z_grav": 0.29605676,
+      "T_c": 1.679763,
       "testable_with": "JWST galaxy masses"
     },
     {
@@ -88,63 +90,63 @@
   "cosmological_zgrav": [
     {
       "z": 0.1,
-      "deltaS": 0.002857,
-      "z_grav": 0.00143164,
-      "correction_pct": 0.2865
+      "deltaS": 0.01615,
+      "z_grav": 0.00817418,
+      "correction_pct": 1.6415
     },
     {
       "z": 0.5,
-      "deltaS": 0.012,
-      "z_grav": 0.00605455,
-      "correction_pct": 1.2146
+      "deltaS": 0.020323,
+      "z_grav": 0.01031917,
+      "correction_pct": 2.0745
     },
     {
       "z": 1.0,
-      "deltaS": 0.02,
-      "z_grav": 0.01015254,
-      "correction_pct": 2.0408
+      "deltaS": 0.027522,
+      "z_grav": 0.01405153,
+      "correction_pct": 2.8301
     },
     {
       "z": 2.0,
-      "deltaS": 0.03,
-      "z_grav": 0.01534617,
-      "correction_pct": 3.0928
+      "deltaS": 0.046608,
+      "z_grav": 0.02415157,
+      "correction_pct": 4.8886
     },
     {
       "z": 5.0,
-      "deltaS": 0.042857,
-      "z_grav": 0.02214291,
-      "correction_pct": 4.4776
+      "deltaS": 0.127462,
+      "z_grav": 0.07055185,
+      "correction_pct": 14.6081
     },
     {
       "z": 8.0,
-      "deltaS": 0.048,
-      "z_grav": 0.02490008,
-      "correction_pct": 5.042
+      "deltaS": 0.23334,
+      "z_grav": 0.14208563,
+      "correction_pct": 30.436
     },
     {
       "z": 10.0,
-      "deltaS": 0.05,
-      "z_grav": 0.02597835,
-      "correction_pct": 5.2632
+      "deltaS": 0.315082,
+      "z_grav": 0.20831615,
+      "correction_pct": 46.0028
     },
     {
       "z": 12.0,
-      "deltaS": 0.051429,
-      "z_grav": 0.02675064,
-      "correction_pct": 5.4217
+      "deltaS": 0.404678,
+      "z_grav": 0.29605676,
+      "correction_pct": 67.9763
     },
     {
       "z": 14.0,
-      "deltaS": 0.0525,
-      "z_grav": 0.02733099,
-      "correction_pct": 5.5409
+      "deltaS": 0.501483,
+      "z_grav": 0.41631609,
+      "correction_pct": 100.5951
     },
     {
       "z": 20.0,
-      "deltaS": 0.054545,
-      "z_grav": 0.02844169,
-      "correction_pct": 5.7692
+      "deltaS": 0.830539,
+      "z_grav": 1.42920789,
+      "correction_pct": 490.1051
     }
   ]
 }
