@@ -27,6 +27,7 @@ import {
   Globe,
   Hexagon,
   Radio,
+  ShieldCheck,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -59,6 +60,7 @@ const GenesisGeometryTab = lazy(() => import('./components/tabs/GenesisGeometryT
 const HexalogyTab = lazy(() => import('./components/tabs/HexalogyTab'));
 const SetiTab = lazy(() => import('./components/tabs/SetiTab'));
 const FalsificationTab = lazy(() => import('./components/tabs/FalsificationTab'));
+const ToeAssessmentTab = lazy(() => import('./components/tabs/ToeAssessmentTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -108,6 +110,7 @@ const tabGroups = [
   {
     label: 'Analysis',
     tabs: [
+      { value: 'toe', label: 'TOE Assessment', icon: ShieldCheck },
       { value: 'falsification', label: 'Falsification', icon: Target },
       { value: 'hexalogy', label: 'Hexalogy', icon: Hexagon },
       { value: 'truthlibrary', label: 'Truth Library', icon: Library },
@@ -269,6 +272,7 @@ export default function App() {
                   <TabsContent value="biosandbox"><BioEmergenceSandboxTab /></TabsContent>
                   <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
                   <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
+                  <TabsContent value="toe"><ToeAssessmentTab /></TabsContent>
                   <TabsContent value="falsification"><FalsificationTab /></TabsContent>
                   <TabsContent value="hexalogy"><HexalogyTab /></TabsContent>
                   <TabsContent value="truthlibrary"><TruthLibraryTab /></TabsContent>
