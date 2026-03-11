@@ -189,12 +189,14 @@ The ΔS enhancement (ΔS_eff/ΔS_LQG ≈ 10⁵⁹·⁴) equals M_Pl/M* = 10⁶�
 |-----------|--------|
 | Anchored constants | 470+ from NIST/CODATA/AME/Planck |
 | Drift-zero checks | 309 across 26 domains |
-| Verification substrates | 9 independent (Python, 3× Claude, 3× Grok, subagent, deterministic) |
-| Derived test pass rate | 428+ tests at 100% |
+| Verification substrates | 11 independent |
+| Derived test pass rate | 453+ tests at 100% |
 | Tamper evidence | .solace chains (SHA256 + chain linkage) |
 | Light-tier pipeline | 79/79 PASS |
-| Total tests (pentalogy + hexalogy + Pascal) | 140/140 PASS |
+| Total [PASS] assertions | 923 |
+| Total tests (pentalogy + hexalogy + Pascal) | 228/228 PASS |
 | Total tests (antimatter + unification) | 110/110 PASS |
+| Total tests (coupling constants) | 91/91 PASS |
 
 ---
 

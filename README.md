@@ -776,7 +776,7 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`. This starts the **frontend only** — all 25 tabs work with bundled fallback data.
+The app runs at `http://localhost:3000`. This starts the **frontend only** — all 29 tabs work with bundled fallback data.
 
 ### Run with the API server (recommended)
 

@@ -51,7 +51,7 @@ It is intentionally modular so contributors can pick up any component.
 ## 2.3 Compact Objects --- DONE
 - [x] NICER mass-radius chart with BRT corrections
 - [x] Interactive pressure factor and ΔS core sliders
-- [ ] BRT-modified TOV solver
+- [x] BRT-modified TOV solver (gap8_tov.py — SLy/APR/DD2 EoS × 3 α values)
 - [ ] NICER posterior comparison
 - [ ] Black hole echo predictions (LIGO/LISA)
 
@@ -102,7 +102,7 @@ It is intentionally modular so contributors can pick up any component.
 
 ## 4.1 UI --- Complete
 - [x] Dark scientific theme (slate/indigo Tailwind v4)
-- [x] 26 tabs across 6 groups
+- [x] 29 tabs across 6 groups
 - [x] Interactive sliders with Load Example buttons
 - [x] Inline KaTeX rendering for all formulas
 - [x] Responsive layout with overflow scroll tab navigation
@@ -110,13 +110,14 @@ It is intentionally modular so contributors can pick up any component.
 - [ ] Mobile layout improvements
 - [ ] Interactive equation tooltips
 
-## 4.2 All 20 Tabs --- Complete
+## 4.2 All 29 Tabs --- Complete
 - [x] Home (overview, primitives, predictions, model status)
 - [x] Cosmology (ΔS(z), dL, Φ_hybrid)
 - [x] JWST (high-z mass corrections)
 - [x] Galaxies (SPARC, RAR, MOND comparison)
 - [x] Clusters (Bullet, El Gordo offsets)
 - [x] Compact Objects (NICER M-R)
+- [x] SETI & Fermi (habitability, Drake, filter cascade)
 - [x] Quantum & NIST (atomic drift)
 - [x] Biology (DNA, LUCA emergence)
 - [x] QGP (quark-gluon plasma, ALICE/CMS)
@@ -127,6 +128,14 @@ It is intentionally modular so contributors can pick up any component.
 - [x] Biological Emergence Sandbox
 - [x] Interactive Quantum Simulator
 - [x] Cambrian Simulation (lattice model)
+- [x] Genesis Geometry (3D bounded-response manifold)
+- [x] TOE Assessment (theory-of-everything scorecard)
+- [x] Falsification (testable predictions tracker)
+- [x] Hexalogy (three-threshold cascade verification)
+- [x] Truth Library (anchored constants browser)
+- [x] Cross-Domain (multi-scale verification)
+- [x] Iron (Fe) (cross-domain element analysis)
+- [x] Constraints (MCMC posteriors, χ² contours)
 - [x] Derivations & Math (all KaTeX equations)
 - [x] Stats & Exports (regression, CSV/JSON)
 - [x] Paper (full abstract, equations, LaTeX viewer, PDF download)
@@ -174,7 +183,7 @@ It is intentionally modular so contributors can pick up any component.
 # 6. Infrastructure
 
 ## 6.1 Testing
-- [x] 103 Vitest regression tests (math engine)
+- [x] 153 Vitest regression tests (math engine + tab smoke tests)
 - [x] Python pipeline runner (scripts/run_pipeline.py)
 - [x] Anti-hallucination verification (verify_all_claims.py)
 - [ ] Add snapshot tests for UI components
@@ -260,7 +269,21 @@ It is intentionally modular so contributors can pick up any component.
 - [ ] Extend to full drug-receptor interaction catalog
 - [ ] Protein folding angles as d=4 geometric constraints
 
-# 12. Long-Term Vision
+# 12. Coupling Constants Closure --- DONE (March 2026)
+
+- [x] α_s ≈ 1/9 from Pascal window, N_gen = 3 exact (gap55, 15/15 PASS)
+- [x] Dual-137 uniqueness: C(17,2)+1 = Block(34)−1, unique at d=4 (gap56, 23/23 PASS)
+- [x] Fermi constant G_F = 1/(√2·v²) from geometric Higgs space (gap57, 26/26 PASS)
+- [x] Weinberg angle sin²θ_W = 3/13 via PG(2,F₃) (gap58, 27/27 PASS)
+- [x] Mass ratios from d=4 projective geometry (gap59, 42/42 PASS — exploratory)
+- [ ] Radiative correction mechanism for residuals
+- [ ] Derive l=2n ansatz from first principles
+
+# 13. Self-Feeding Universe --- DONE (March 2026)
+
+- [x] Pascal→∞, tanh→0, BRT→1: universe as first bite only (gap68, 25/25 PASS)
+
+# 14. Long-Term Vision
 
 - Full BRT Effective Field Theory
 - BRT cosmological parameter inference using derived M*

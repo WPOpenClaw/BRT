@@ -195,7 +195,7 @@ The pipeline has produced validated numerical results at Δl = 0:
 | Parity selection rules | Verified | Symbolic CG verification in both gap14 and gap15 |
 | Power law fits | Validated | V_j and K_j scaling laws confirmed |
 | Quadrature convergence | Proven | `r_max=20` identical to `r_max=50` |
-| Test suite | Passing | 103 regression tests against Python reference values |
+| Test suite | Passing | 153 regression tests against Python reference values |
 | Normalization audit pipeline (`gap17`) | Hypothesis | Structural pipeline ready; placeholder data only — no physical results until sl2cfoam-next runs |
 
 ### 2.5 What Is Not Complete

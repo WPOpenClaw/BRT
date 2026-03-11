@@ -64,7 +64,7 @@ Default parameters: α = 0.03, β = 0.5, H₀ = 67.36 km/s/Mpc, Ωm = 0.3153, Ω
 
 All interactive parameters are managed through `src/contexts/ParameterContext.tsx`:
 
-- Global state shared across all 20 tabs
+- Global state shared across all 29 tabs
 - Each tab reads from the context and can set parameters via sliders
 - `loadExample(domain)` presets load tuned parameter sets per domain
 - Parameter ranges are validated at the slider level (min/max/step)

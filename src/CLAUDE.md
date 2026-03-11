@@ -2,7 +2,7 @@
 # src/ -- React Frontend
 
 React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4.
-26 interactive tabs in 6 groups, lazy-loaded.
+29 interactive tabs in 6 groups, lazy-loaded.
 
 ## Tab Groups
 
