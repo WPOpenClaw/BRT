@@ -11,7 +11,7 @@ Usage:
     julia gap16_gpu_validation.jl config.json
     julia gap16_gpu_validation.jl config.json --cpu-only   # skip GPU, just run CPU baseline
 
-Requires: SL2Cfoam.jl, JSON, and optionally CUDA.jl + SL2CfoamGPU
+Requires: SL2Cfoam.jl, JSON, and optionally CUDA.jl for GPU acceleration
 
 Output: gap16_gpu_validation.json (results + PASS/FAIL verdicts)
 """
@@ -39,7 +39,6 @@ HAS_GPU = false
 try
     @eval using CUDA
     if CUDA.functional()
-        @eval using SL2CfoamGPU
         global HAS_GPU = true
         println("GPU: $(CUDA.name(CUDA.device()))")
         println("CUDA: $(CUDA.runtime_version())")
