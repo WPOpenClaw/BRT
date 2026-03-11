@@ -1088,6 +1088,17 @@
       ]
     },
     {
+      "id": "gap40d_grok",
+      "name": "gap40d_grok",
+      "phase": 0,
+      "anchorCount": 0,
+      "checks": 0,
+      "passed": 0,
+      "driftZero": true,
+      "sources": [],
+      "anchors": []
+    },
+    {
       "id": "geology",
       "name": "Geology",
       "phase": 4,
@@ -2621,7 +2632,7 @@
         {
           "name": "d_L^BRT/d_L^\u039bCDM at z=1",
           "domain": "Cosmology",
-          "computed": 1.0001559067629218,
+          "computed": 1.0001558954818097,
           "expected": 1.0,
           "passed": true,
           "detail": "1.00016 vs 1 (\u0394=0.02%)"
@@ -2708,7 +2719,7 @@
     }
   },
   "summary": {
-    "totalDomains": 25,
+    "totalDomains": 26,
     "totalAnchors": 455,
     "totalChecks": 295,
     "totalPassed": 295,
