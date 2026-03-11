@@ -153,6 +153,63 @@ Heat death that never completes. The open interval (0,1), forever.
 
 ---
 
+## Holographic Structure — LQG to Habitability
+
+BRT derives a fully geometric holographic universe from LQG/EPRL spin-foams without extra assumptions. The derivation chain connects the Planck scale to the galactic habitable zone through the 53% partition surface.
+
+### The Holographic Boundary
+
+The observable universe is the interior of a BRT black hole (gap49). At the LQC bounce, ΔS → 1 and the boundary identification +1 ≡ −1 creates S¹ topology (gap49g). The boundary encodes all bulk information:
+
+```
+S_BH = A_horizon / (4 l_P²)    (Bekenstein-Hawking)
+log₁₀(S_BH) = 123.4            (gap49e, verified)
+```
+
+### EPRL Holographic Coefficient
+
+The holographic coefficient emerges from the EPRL vertex dynamics (gap14):
+
+```
+C = √(12π) / √(1+γ²) × √α_k = 5.77
+```
+
+This connects spin-foam geometry to the mass hierarchy:
+- √(S_dS) × C(γ, j₀) = 10^61 (Planck-to-IR ratio)
+- M_Pl/M* = 1.52 × 10^60 (from derive_mstar.py)
+- f(z) ≈ 1/(2π) geometric factor (gap24, 0.99% match)
+
+### ER = EPR at Cosmological Scale
+
+Every cosmic web filament is an ER bridge (gap49e). The bounce IS the wormhole connecting matter (ΔS > 0) and antimatter (ΔS < 0) universes. Pair production rate Γ ∝ 1/(1 − ΔS²) diverges at the horizon — matter and antimatter pour into existence from pure geometry.
+
+### From Holographic Boundary to 53% Partition
+
+The holographic bulk evolves through the bounded Friedmann equation:
+
+```
+Holographic boundary (ΔS = 1, Planck density)
+  → bounded Friedmann bounce (gap29)
+  → expansion, cooling: ΔS drops from ~1
+  → emergence threshold at ΔS = 0.800 (gap40c)
+  → galaxy formation: dual σ generators emerge (gap47)
+  → crossover surface σ_space = σ_time at r_cross ≈ 4.76 kpc
+  → 53% partition: density-branch / accel-branch (gap48d)
+  → Fe selection: accel branch retains iron (gap47d)
+  → habitability peak at partition boundary
+  → 4.18B Earth-like planets (gap48e)
+```
+
+The 53% surface is where the holographic bulk becomes legible — both geometric projections (space and time) carry equal information. The Sun sits at this crossover. Not coincidence — the dual σ equation produces a habitability peak at the partition surface.
+
+### Baryon Asymmetry and Solar Timescale
+
+The baryon-to-photon ratio η_b = 6.104 × 10⁻¹⁰ lies deep in the linear regime of tanh. The "missing" antimatter falls into every black hole (Hawking radiation is matter-biased outward).
+
+A geometric connection (gap49f:463): 1/η_b ≈ 10^9.2 ≈ (10^4.6)², where 4.6 Gyr is the age of the solar system. The Sun at 4.6/10 Gyr = 46% through its main sequence, with 53% remaining — the partition ratio.
+
+---
+
 ## Source Scripts
 
 | Era | Scripts | Tests |

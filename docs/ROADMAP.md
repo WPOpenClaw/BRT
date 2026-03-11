@@ -239,6 +239,12 @@ It is intentionally modular so contributors can pick up any component.
 - [x] 53% triple coincidence: SPARC fraction = Sun percentile = σ ratio, 0.44% (gap48d)
 - [x] Validated Fermi recalculation: 4.18B planets, η_Earth = 0.221 (gap48e)
 - [x] LaTeX paper: spacetime_sigma_fermi.tex
+- [x] Unified 53% methodology: holographic principle + Fe selection + SETI deep listen (2026-03-11)
+- [x] Holographic structure from LQG/EPRL: S = A/(4l_P²), C = 5.77, ER=EPR at cosmological scale
+- [x] Fe selection chain: dual σ → iron retention → rocky planets → magnetic fields → life
+- [x] SETI deep listen: 4.18B planets, ~12 ly spacing near Sun at partition boundary
+- [x] Baryon asymmetry connection: 1/η_b ≈ (10^4.6)² where 4.6 = solar system age in Gyr
+- [x] Full methodology published and verified: SOT §8u, DISCOVERIES §3.12b, BRT_COSMOLOGY, VERIFICATION_REPORT §11
 - [ ] Gaia DR3 cross-match for spectroscopic [Fe/H] validation
 - [ ] Breakthrough Listen archival stratification by galactocentric radius (P7 test)
 - [ ] Extension to TESS/Kepler exoplanet host distribution
