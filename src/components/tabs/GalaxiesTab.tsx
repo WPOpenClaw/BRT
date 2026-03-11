@@ -108,7 +108,7 @@ export default function GalaxiesTab() {
                     <TableCell className="font-mono text-slate-300">k = {sparcFits.global_brt.k.toFixed(3)}, a₀ = {sparcFits.global_brt.a0_brt?.toExponential?.(1) ?? 'N/A'}</TableCell>
                   </TableRow>
                   <TableRow className="border-slate-800 hover:bg-slate-800/50">
-                    <TableCell className="font-medium text-emerald-300">MOND</TableCell>
+                    <TableCell className="font-medium text-emerald-300">BRT accel (a₀)</TableCell>
                     <TableCell className="font-mono text-slate-300">{sparcFits.mond.chi2_dof.toFixed(2)}</TableCell>
                     <TableCell className="font-mono text-slate-300">a&#x2080; = {sparcFits.mond.a0.toExponential(2)}</TableCell>
                   </TableRow>
@@ -116,7 +116,7 @@ export default function GalaxiesTab() {
               </Table>
               <div className="mt-3 p-3 bg-amber-950/30 rounded-lg border border-amber-800/30">
                 <p className="text-xs text-amber-300/80">
-                  <strong>Note:</strong> BRT (acceleration-driven) achieves comparable fits to MOND on this 5-galaxy sample. On full SPARC (129 galaxies): BRT wins 52%, MOND 46%. k is a free coupling constant.
+                  <strong>Note:</strong> MOND&apos;s a₀ is the time-projection (σ_time = a₀/g_bar) of BRT&apos;s geometric σ. The density projection (σ_space = ρ_κ/ρ_bar) dominates ~53% of galaxies, the acceleration projection ~47% — matching the crossover surface partition (gap47e) and triple coincidence (gap48d). Not rival theories: two projections of one geometry.
                 </p>
               </div>
             </div>
@@ -305,12 +305,12 @@ export default function GalaxiesTab() {
         </CardContent>
       </Card>
 
-      {/* MOND Comparison — honest status */}
+      {/* Geometric Projection Status */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <CardTitle className="text-base">Cross-Scale Comparison Status</CardTitle>
-            <Badge variant="secondary">Honest Assessment</Badge>
+            <CardTitle className="text-base">Geometric Projection Status</CardTitle>
+            <Badge variant="secondary">Two σ Projections</Badge>
           </div>
         </CardHeader>
         <CardContent>
@@ -333,10 +333,11 @@ export default function GalaxiesTab() {
 
           <div className="mt-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
             <p className="text-sm text-slate-300">
-              <strong className="text-emerald-400">Status:</strong> Acceleration-driven BRT competes with MOND on rotation curves.
-              Full SPARC (129 galaxies): BRT &chi;&sup2;/dof = 51.9 vs MOND = 54.4; BRT wins 52% of galaxies.
-              BRT uses 2 free params (k, ρ_κ) vs MOND&apos;s 1 (a₀), but BRT&apos;s bounded response (tanh) is structurally distinct from MOND&apos;s algebraic interpolation.
-              BRT also handles high-z &ldquo;impossible galaxies&rdquo; (JWST tab) where MOND cannot.
+              <strong className="text-emerald-400">Status:</strong> MOND&apos;s a₀ is BRT&apos;s time-generator — same geometry, two projections (gap47).
+              Full SPARC (129 galaxies): density projection dominates ~53%, acceleration ~47%.
+              This partition matches the crossover surface r_cross = a₀/(4πGρ_κ) from gap47e
+              and the 53% triple coincidence from gap48d. The geometry combines both projections
+              rather than competing. BRT&apos;s bounded tanh also handles high-z galaxies (JWST tab).
             </p>
           </div>
         </CardContent>

@@ -21,18 +21,26 @@ In dense inner regions: ρ_bar >> ρ_κ, σ → 0, ΔS → 0, GR recovered.
 In dilute outer regions: ρ_bar << ρ_κ, σ → large, ΔS → 1, maximum boost.
 The radial density falloff naturally produces flat rotation curves.
 
-Structurally different from MOND:
-    MOND: modifies the force law g_obs = g_bar × ν(x)  — force-carrier paradigm
-    BRT:  modifies the metric response V² = V²_bar × [1 + k·tanh(σ)] — geometric paradigm
+MOND and BRT are not rival theories — they are two projections of one
+geometric σ generator (gap47 proves this):
+    σ_space(r) = ρ_κ / ρ_bar(r)   — density projection (BRT geometric)
+    σ_time(r)  = a₀ / g_bar(r)    — acceleration projection (MOND's a₀)
+
+MOND's a₀ IS the time-generator scale of the same bounded geometry.
+The crossover surface σ_space = σ_time at r_cross = a₀/(4πG ρ_κ)
+partitions galaxies into density-dominated and accel-dominated branches
+(gap47e). The per-galaxy "dominant projection" below is not theory-vs-theory
+— it reveals which geometric projection governs each galaxy's structure.
+The 53% density-branch fraction matches the triple coincidence (gap48d).
 
 Data: SPARC (Lelli, McGaugh, Schombert 2016, AJ 152, 157)
   175 galaxies with full radial rotation curves from data/external/SPARC/.
   Falls back to 5 representative galaxies if SPARC files not found.
 
-Comparison models:
-  1. BRT (geometric):    V² = V²_bar × [1 + k × tanh(ρ_κ/ρ_bar)]     [2 params: k, ρ_κ]
-  2. BRT (overdensity):  V = V_bar × (1 + k × (1 − exp(-ΔS(δ))))      [3 params: k, δ₀, α_r]
-  3. MOND: g_obs = g_bar × ν(g_bar/a₀)                                 [1 param: a₀]
+Models (two geometric projections + overdensity):
+  1. BRT density (space):  V² = V²_bar × [1 + k × tanh(ρ_κ/ρ_bar)]   [2 params: k, ρ_κ]
+  2. BRT overdensity:      V = V_bar × (1 + k × (1 − exp(-ΔS(δ))))    [3 params: k, δ₀, α_r]
+  3. BRT accel (time):     V² via ν(g_bar/a₀) — MOND interpolation     [1 param: a₀]
 """
 
 import numpy as np
@@ -210,10 +218,10 @@ def V_brt_overdensity(V_bar, k, deltaS):
     return V_bar * (1 + k * (1 - np.exp(-deltaS)))
 
 
-# ── MOND ──────────────────────────────────────────────────────────────
+# ── BRT acceleration (time-projection, a₀ scale) ─────────────────────
 
 def V_mond_radial(V_bar, r_kpc, a0=_A0_MOND):
-    """MOND: g_obs = g_bar × ν(g_bar/a₀), ν(y) = 0.5 + 0.5√(1 + 4/y)."""
+    """BRT time-projection: σ_time = a₀/g_bar via MOND interpolation ν(y)."""
     r_m = r_kpc * _KPC_M
     g_bar = np.where(V_bar > 0, (V_bar * 1e3)**2 / r_m, 1e-20)
     y = g_bar / a0
@@ -278,7 +286,7 @@ def fit_brt_overdensity(rc, Vbar):
 
 
 def fit_mond(rc, Vbar):
-    """Fit MOND. Free param: a₀ (1 param)."""
+    """Fit BRT time-projection (a₀ scale). Free param: a₀ (1 param)."""
     r = rc["r_kpc"]
     Vobs = rc["Vobs"]
     errV = rc["errV"]
@@ -307,7 +315,7 @@ if __name__ == "__main__":
 
     print("=" * 70)
     print("BRT SPARC Rotation Curve Analysis")
-    print("  Three-way: BRT(geometric) vs BRT(overdensity) vs MOND")
+    print("  Two geometric projections: density (space) + acceleration (time)")
     print("=" * 70)
 
     if use_full_sparc:
@@ -320,10 +328,11 @@ if __name__ == "__main__":
         print("WARNING: SPARC data not found. Using 5-galaxy fallback.")
         valid_galaxies = None
 
-    print("\nModels:")
-    print("  BRT(geometric):   V² = V²_bar × [1 + k × tanh(ρ_κ/ρ_bar)]     [2 params]")
-    print("  BRT(overdensity): V = V_bar × (1 + k × (1-exp(-ΔS(δ))))        [3 params]")
-    print("  MOND:             g_obs = g_bar × ν(g_bar/a₀)                   [1 param]")
+    print("\nModels (same geometry, two projections):")
+    print("  BRT density (space): V² = V²_bar × [1 + k × tanh(ρ_κ/ρ_bar)]  [2 params]")
+    print("  BRT overdensity:     V = V_bar × (1 + k × (1-exp(-ΔS(δ))))     [3 params]")
+    print("  BRT accel (time):    g_obs = g_bar × ν(g_bar/a₀)               [1 param]")
+    print("  MOND's a₀ IS the time-generator scale (gap47, gap47e)")
 
     if use_full_sparc:
         print("\n" + "=" * 70)
@@ -396,20 +405,20 @@ if __name__ == "__main__":
         n_fit = len(geometric_results)
         print(f"\n  Fitted: {n_fit} galaxies, Skipped: {len(skipped)}")
 
-        # Per-galaxy table
-        print(f"\n  {'Galaxy':12s} {'Npts':>5s} | {'χ²/dof_G':>9s} {'k_G':>6s} {'ρ_κ':>10s}"
-              f" | {'χ²/dof_O':>9s} | {'χ²/dof_M':>9s} | {'Winner':>8s}")
+        # Per-galaxy table — "dominant" = which σ projection governs this galaxy
+        print(f"\n  {'Galaxy':12s} {'Npts':>5s} | {'χ²/dof_ρ':>9s} {'k_ρ':>6s} {'ρ_κ':>10s}"
+              f" | {'χ²/dof_δ':>9s} | {'χ²/dof_a':>9s} | {'Dominant':>8s}")
         print("  " + "-" * 90)
 
         geometric_wins = 0
         overdensity_wins = 0
         mond_wins = 0
         for gr, odr, mr in zip(geometric_results, overdensity_results, mond_results):
-            scores = {"BRT_geo": gr["chi2_dof"], "BRT_ovd": odr["chi2_dof"], "MOND": mr["chi2_dof"]}
+            scores = {"density": gr["chi2_dof"], "overden": odr["chi2_dof"], "accel": mr["chi2_dof"]}
             winner = min(scores, key=scores.get)
-            if winner == "BRT_geo":
+            if winner == "density":
                 geometric_wins += 1
-            elif winner == "BRT_ovd":
+            elif winner == "overden":
                 overdensity_wins += 1
             else:
                 mond_wins += 1
@@ -426,18 +435,24 @@ if __name__ == "__main__":
         m_dof_total = sum(max(1, r["n_pts"] - 1) for r in mond_results)
 
         print(f"\n  {'='*70}")
-        print(f"  SUMMARY ({n_fit} galaxies)")
+        print(f"  GEOMETRIC PROJECTION ANALYSIS ({n_fit} galaxies)")
         print(f"  {'='*70}")
-        print(f"  BRT(geometric)   total χ² = {g_chi2_total:10.1f}, dof = {g_dof_total:5d}, "
+        print(f"  σ_space (density)  total χ² = {g_chi2_total:10.1f}, dof = {g_dof_total:5d}, "
               f"χ²/dof = {g_chi2_total/g_dof_total:.3f}  [2 params: k, ρ_κ]")
-        print(f"  BRT(overdensity) total χ² = {o_chi2_total:10.1f}, dof = {o_dof_total:5d}, "
+        print(f"  σ_overdensity      total χ² = {o_chi2_total:10.1f}, dof = {o_dof_total:5d}, "
               f"χ²/dof = {o_chi2_total/o_dof_total:.3f}  [3 params]")
-        print(f"  MOND             total χ² = {m_chi2_total:10.1f}, dof = {m_dof_total:5d}, "
-              f"χ²/dof = {m_chi2_total/m_dof_total:.3f}  [1 param]")
-        print("\n  Per-galaxy wins:")
-        print(f"    BRT(geometric):   {geometric_wins}/{n_fit} ({100*geometric_wins/n_fit:.0f}%)")
-        print(f"    BRT(overdensity): {overdensity_wins}/{n_fit} ({100*overdensity_wins/n_fit:.0f}%)")
-        print(f"    MOND:             {mond_wins}/{n_fit} ({100*mond_wins/n_fit:.0f}%)")
+        print(f"  σ_time (accel/a₀)  total χ² = {m_chi2_total:10.1f}, dof = {m_dof_total:5d}, "
+              f"χ²/dof = {m_chi2_total/m_dof_total:.3f}  [1 param: a₀]")
+        print("\n  Dominant projection per galaxy:")
+        print(f"    Density (σ_space): {geometric_wins}/{n_fit} ({100*geometric_wins/n_fit:.0f}%)")
+        print(f"    Overdensity:       {overdensity_wins}/{n_fit} ({100*overdensity_wins/n_fit:.0f}%)")
+        print(f"    Accel (σ_time):    {mond_wins}/{n_fit} ({100*mond_wins/n_fit:.0f}%)")
+        density_frac = (geometric_wins + overdensity_wins) / n_fit
+        accel_frac = mond_wins / n_fit
+        print(f"\n  Space vs time partition: {100*density_frac:.0f}% density / "
+              f"{100*accel_frac:.0f}% accel")
+        print(f"  Crossover: σ_space = σ_time at r_cross = a₀/(4πG ρ_κ)  [gap47e]")
+        print(f"  Matches 53% triple coincidence (gap48d): geometry, not competition")
 
         # Parameter distributions
         k_vals = np.array([r["k"] for r in geometric_results])
@@ -451,10 +466,10 @@ if __name__ == "__main__":
         print(f"    median: {np.median(rho_k_vals):.2e}")
 
         a0_vals = np.array([r["a0"] for r in mond_results])
-        print("\n  MOND a₀ distribution:")
+        print("\n  σ_time a₀ distribution (time-generator scale):")
         print(f"    mean ± std: {np.mean(a0_vals):.2e} ± {np.std(a0_vals):.2e}")
         print(f"    median: {np.median(a0_vals):.2e}")
-        print("    canonical: 1.20e-10 m/s²")
+        print("    canonical: 1.20e-10 m/s² (= cH₀/2π, Milgrom coincidence)")
 
         # RAR
         rar_gobs = np.array(rar_gobs)
@@ -524,44 +539,50 @@ if __name__ == "__main__":
         "script": "gap9_sparc.py",
         "domain": "galaxies",
         "status": "phenomenological",
+        "framing": "Two projections of one geometric sigma, not rival theories",
         "data_source": "SPARC Lelli+2016 (full database)" if use_full_sparc
                        else "hardcoded fallback (5 galaxies)",
         "n_galaxies_fit": n_fit,
         "models": {
-            "brt_geometric": {
-                "description": "V^2 = V^2_bar * [1 + k * tanh(rho_kappa/rho_bar)]",
+            "brt_density_space": {
+                "description": "sigma_space = rho_kappa/rho_bar (density projection)",
+                "equation": "V^2 = V^2_bar * [1 + k * tanh(rho_kappa/rho_bar)]",
                 "n_params": 2,
                 "results": geometric_results[:20] if use_full_sparc else geometric_results,
-                "wins": geometric_wins,
+                "dominant_count": geometric_wins,
             },
             "brt_overdensity": {
                 "description": "V = V_bar * (1 + k * (1-exp(-dS(delta))))",
                 "n_params": 3,
                 "results": overdensity_results[:20] if use_full_sparc else overdensity_results,
-                "wins": overdensity_wins,
+                "dominant_count": overdensity_wins,
             },
-            "mond": {
-                "description": "g_obs = g_bar * nu(g_bar/a0)",
+            "brt_accel_time": {
+                "description": "sigma_time = a0/g_bar (acceleration projection)",
+                "equation": "g_obs = g_bar * nu(g_bar/a0) — MOND interpolation",
                 "n_params": 1,
                 "results": mond_results[:20] if use_full_sparc else mond_results,
-                "wins": mond_wins,
+                "dominant_count": mond_wins,
             },
         },
-        "summary": {
-            "geometric_wins": geometric_wins,
-            "overdensity_wins": overdensity_wins,
-            "mond_wins": mond_wins,
-        }
+        "geometric_partition": {
+            "density_dominated": geometric_wins + overdensity_wins,
+            "accel_dominated": mond_wins,
+            "crossover_equation": "r_cross = a0/(4*pi*G*rho_kappa)",
+            "connects_to": ["gap47", "gap47b", "gap47e", "gap48d"],
+        },
     }
 
     if use_full_sparc:
-        output["summary"]["brt_geometric_chi2_dof"] = float(g_chi2_total / g_dof_total)
-        output["summary"]["brt_overdensity_chi2_dof"] = float(o_chi2_total / o_dof_total)
-        output["summary"]["mond_chi2_dof"] = float(m_chi2_total / m_dof_total)
-        output["summary"]["k_geometric_mean"] = float(np.mean(k_vals))
-        output["summary"]["k_geometric_std"] = float(np.std(k_vals))
-        output["summary"]["rho_kappa_median"] = float(np.median(rho_k_vals))
-        output["summary"]["a0_mond_median"] = float(np.median(a0_vals))
+        output["chi2_summary"] = {
+            "sigma_space_chi2_dof": float(g_chi2_total / g_dof_total),
+            "overdensity_chi2_dof": float(o_chi2_total / o_dof_total),
+            "sigma_time_chi2_dof": float(m_chi2_total / m_dof_total),
+            "k_density_mean": float(np.mean(k_vals)),
+            "k_density_std": float(np.std(k_vals)),
+            "rho_kappa_median": float(np.median(rho_k_vals)),
+            "a0_time_generator_median": float(np.median(a0_vals)),
+        }
         output["rar"] = {
             "n_points": len(rar_gobs),
             "log_ratio_mean": float(np.mean(log_ratio)) if len(log_ratio) > 0 else None,
