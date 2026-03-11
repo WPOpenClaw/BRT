@@ -1,8 +1,8 @@
 {
   "script": "gap82_extended_periodic_geometry.py",
   "description": "Z=128 from simplex completion: extended periodic geometry",
-  "pass_count": 24,
-  "total_count": 24,
+  "pass_count": 26,
+  "total_count": 26,
   "key_values": {
     "Z_orbital": 118,
     "Z_edge": 10,

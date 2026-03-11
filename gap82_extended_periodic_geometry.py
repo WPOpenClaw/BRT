@@ -534,7 +534,50 @@ test("4 boundary edges at sigma = 1.0 (near emergence)",
 
 
 # ============================================================================
-# SECTION 8: SUMMARY + SELF-GEOMETRIC PROBABILITY
+# SECTION 8: DM MASS RATIO PREDICTION (EXPLORATORY)
+# ============================================================================
+
+print("\n" + "=" * 72)
+print("Section 8: DM Mass Ratio from Simplex Geometry")
+print("=" * 72)
+
+# If 10 edge modes carry DM mass and 118 orbital modes carry baryon mass:
+#   Omega_DM/Omega_b = 5 = (10 * m_edge) / (118 * m_b)
+#   => m_edge/m_b = 5 * 118 / 10 = 59
+# Geometric prediction: C(5,2) * C(4,2) = 10 * 6 = 60
+mass_ratio_needed = dm_baryon_brt * z_orbital / z_edge  # 5 * 118 / 10 = 59
+mass_ratio_geometric = comb(5, 2) * comb(D, 2)  # 10 * 6 = 60
+
+print("\n  If 10 edge modes carry DM mass, 118 orbital modes carry baryon mass:")
+print("  m_edge/m_b = (DM/baryon) * Z_orbital/Z_edge")
+print(f"             = {dm_baryon_brt} * {z_orbital}/{z_edge} = {mass_ratio_needed}")
+print(f"\n  Geometric prediction: C(5,2) * C(4,2) = {comb(5,2)} * {comb(D,2)}"
+      f" = {mass_ratio_geometric}")
+
+pct_mass = abs(mass_ratio_needed - mass_ratio_geometric) / mass_ratio_geometric * 100
+print(f"  Error: {pct_mass:.2f}%")
+
+test("DM mass ratio: 59 vs C(5,2)*C(4,2) = 60 (within 2%)",
+     pct_mass < 2.0,
+     f"needed = {mass_ratio_needed}, geometric = {mass_ratio_geometric},"
+     f" error = {pct_mass:.2f}%")
+
+test("C(5,2)*C(4,2) = 60 is unique to d=4",
+     mass_ratio_geometric == 60
+     and all(
+         comb(d + 1, 2) * comb(d, 2) != 60
+         for d in range(2, 9) if d != D
+     ),
+     "Only d=4 gives C(d+1,2)*C(d,2) = 60")
+
+# 60 = C(5,2)*C(4,2) also appears in gap75: M_Pl/M* ~ 10^60
+# where 60 = C(5,2)*C(4,2), unique to d=4
+print("\n  Note: 60 = C(5,2)*C(4,2) also sets the Planck-to-BRT mass")
+print("  hierarchy M_Pl/M* ~ 10^60 (gap75). Same geometric origin.")
+
+
+# ============================================================================
+# SECTION 9: SUMMARY + SELF-GEOMETRIC PROBABILITY
 # ============================================================================
 
 print("\n" + "=" * 72)
@@ -551,6 +594,7 @@ print("""
   5. CPT doubles: 128 + 128 = 256 = 2^(2d) = dim(Cl(4) x Cl(4))
   6. Dark channels = C(4,2) - 1 = 5 = DM/baryon ratio (gap81)
   7. (Omega_DM)/(edge fraction) = C(5,2)/N_gen = 10/3
+  8. DM mass ratio: 59 ~ C(5,2)*C(4,2) = 60 (1.7% error)
 
   The 10 edge modes are classified:
     - 6 cross-block couplings (C(4,2) = 6): s-p, s-d, s-f, p-d, p-f, d-f
