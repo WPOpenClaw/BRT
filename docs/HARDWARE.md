@@ -7,7 +7,7 @@
 | GPU | NVIDIA RTX 4080 Super (16 GB GDDR6X VRAM) |
 | CPU | AMD Ryzen 7 7700X (8 cores / 16 threads) |
 | RAM | 32 GB DDR5 |
-| OS | Ubuntu 24.04 LTS |
+| OS | Ubuntu 25.04 (Plucky Puffin) — server; Ubuntu 24.04 LTS — VMs |
 
 ## Minimum Requirements
 
@@ -17,7 +17,7 @@
 | RAM | 16 GB | 32 GB |
 | Disk | 500 MB | 2 GB (results accumulate) |
 | GPU | None (CPU fallback) | NVIDIA with 8+ GB VRAM |
-| OS | Ubuntu 20.04+ | Ubuntu 24.04 LTS |
+| OS | Ubuntu 20.04+ | Ubuntu 25.04 (server) / 24.04 LTS (VMs) |
 
 ## Estimated Pipeline Run Times
 
@@ -62,8 +62,8 @@ nvidia-smi
 ### 2. Install CUDA toolkit (if not present)
 
 ```bash
-# Ubuntu 24.04
-wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+# Ubuntu 25.04 (Plucky Puffin) — the BRT server
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2504/x86_64/cuda-keyring_1.1-1_all.deb
 sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt update
 sudo apt install cuda-toolkit-12-6 -y
