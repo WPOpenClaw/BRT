@@ -289,7 +289,21 @@ It is intentionally modular so contributors can pick up any component.
 
 - [x] Pascal→∞, tanh→0, BRT→1: universe as first bite only (gap68, 25/25 PASS)
 
-# 14. Long-Term Vision
+# 14. Hierarchy Problem & Antimatter Resolution --- DONE (March 2026)
+
+- [x] Hierarchy number: 60 = C(5,2) × C(4,2), unique to d=4 (gap75, 15/15 PASS)
+- [x] M_Pl/M* = 10^60 from Pascal combinatorics, zero free parameters
+- [x] t_H/t_Pl = C × 10^60 ≈ 10^61 (EPRL prefactor C = 5.585)
+- [x] Pascal self-feeding proves first evaluation is the only viable one (gap68)
+- [x] Antimatter on other side of bounce: S¹ topology from +1 ≡ −1 (gap49g)
+- [x] Black holes as antimatter accumulators: Γ ∝ 1/(1−ΔS²) at horizon (gap49h)
+- [x] All three Sakharov conditions geometric at d=4 (gap80, 18/18 PASS)
+- [x] Ω_b = 5/96 from 1/C(4,2) baryon fraction (5.6% from observed)
+- [x] 168/168 PASS across full antimatter + hierarchy chain
+- [ ] Close η_b 12% discrepancy (EWBG mechanism refinement)
+- [ ] Verify BH antimatter accumulation rate against galactic BH census
+
+# 15. Long-Term Vision
 
 - Full BRT Effective Field Theory
 - BRT cosmological parameter inference using derived M*
