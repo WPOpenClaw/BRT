@@ -1,0 +1,67 @@
+{
+  "script": "gap73_gravitational_constant.py",
+  "title": "Gravitational Constant from d=4 Geometry",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "exploratory",
+  "passed": 18,
+  "failed": 0,
+  "total": 18,
+  "results": {
+    "ten_thousand_identity": {
+      "formula": "C(d+1, 2)^d = C(5,2)^4 = 10^4 = 10000",
+      "dimension": 4,
+      "unique": true,
+      "meaning": "d-simplex edge count raised to d-th power"
+    },
+    "rho_kappa": {
+      "formula": "rho_Lambda * (5/6) * C(5,2)^4",
+      "derived_value": 4.8629277787079527e-23,
+      "sparc_median": 4.86e-23,
+      "error_pct": 0.1
+    },
+    "crossover_equation": {
+      "formula": "G = a0 / (4*pi*rho_kappa*r_cross)",
+      "self_consistent": true,
+      "g_cancels": true,
+      "constraint": "r_cross = 2*a0 / (Omega_L * 3*H0^2 * alpha_k * C(5,2)^4)",
+      "predicted_r_cross_kpc": 95.35,
+      "mw_observed_kpc": 4.76
+    },
+    "g_recovery": {
+      "from_sparc_rho_kappa": {
+        "value": 1.3377581787138472e-09,
+        "error_pct": 1904.3
+      },
+      "from_derived_rho_kappa": {
+        "value": 1.3369527668117464e-09,
+        "error_pct": 1903.1
+      }
+    },
+    "hierarchy": {
+      "planck_mass_GeV": 1.2208901282098643e+19,
+      "m_star_eV": 8.03e-33,
+      "ratio": 1.5204111185677015e+60,
+      "log10_ratio": 60.18,
+      "status": "open \u2014 no clean d=4 expression found"
+    },
+    "tanh_linearization": {
+      "meaning": "G is the linearization coefficient of tanh(sigma) in Newtonian limit",
+      "sigma_at_schwarzschild": 1.0,
+      "tanh_at_schwarzschild": 0.761594,
+      "solar_sigma": 2.1231324960869663e-06,
+      "solar_linearization_error": 1.5026615633801883e-12
+    },
+    "closure_status": {
+      "ten_thousand_identity": "PROVEN \u2014 C(5,2)^4 = 10000, unique to d=4",
+      "rho_kappa_from_d4": "PROVEN \u2014 all factors geometric",
+      "g_from_geometry": "OPEN \u2014 G implicit through rho_c; r_cross galaxy-dependent",
+      "hierarchy_problem": "OPEN \u2014 M_Pl/M* ratio not derived",
+      "what_would_close": [
+        "Derive H0 from d=4 geometry (removes G from rho_c)",
+        "Find universal r_cross from sigma_space = sigma_time = 1",
+        "Derive M_Pl from M* and d=4 combinatorics"
+      ]
+    }
+  }
+}
