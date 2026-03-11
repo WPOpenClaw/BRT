@@ -9,20 +9,52 @@ consequence of the effective metric g_μν = (1 - ΔS) η_μν.
 Gravitational redshift: z_grav = 1/√(1 - ΔS) - 1
 Time compression:       T^c    = 1/(1 - ΔS)
 
+DERIVED (March 2026): Cosmological ΔS now from hierarchy bridge (gap23),
+zero free parameters. Non-cosmological domains keep SOURCE_OF_TRUTH values.
+
 Testable with: EHT spectra, X-ray iron Kα lines, NS surface redshifts.
 """
 
 import json
+import math
 import numpy as np
 from pathlib import Path
 
-# ─── BRT parameters from SOURCE_OF_TRUTH.md ───
-alpha = 0.03
-beta = 0.50
+# ─── Hierarchy bridge constants (derived, zero free parameters) ───
+G_SI = 6.6743e-11
+hbar_SI = 1.054571817e-34
+c_ms = 299792458.0
+eV_J = 1.602176634e-19
+Mpc_m = 3.0856775814913673e22
+
+# Planck 2018 cosmological parameters
+Omega_m = 0.3153
+Omega_L = 0.6847
+H0_SI = 67.36e3 / Mpc_m
+
+# Derived from d=4 Pascal geometry (gap23, gap24, gap29)
+rho_Planck = c_ms**5 / (hbar_SI * G_SI**2)
+rho_c_LQC = 0.41 * rho_Planck
+gamma_immirzi = 0.2375329572
+j0 = 1.0
+alpha_k = 1 - 1 / (8 * j0)   # 7/8
+hbar_H0_eV = hbar_SI * H0_SI / eV_J
+C_derived = (math.sqrt(12 * math.pi)
+             / math.sqrt(1 + gamma_immirzi**2)
+             * math.sqrt(alpha_k))
+M_star_eV = C_derived * hbar_H0_eV
+m_Pl_eV = math.sqrt(hbar_SI * c_ms / G_SI) * c_ms**2 / eV_J
+R_hierarchy = m_Pl_eV / M_star_eV
+f_geo = 1.0 / (2 * math.pi)
+rho_crit_0 = 3 * H0_SI**2 / (8 * math.pi * G_SI)
+
 
 def delta_s_cosmo(z):
-    """Cosmological ΔS from Padé ansatz."""
-    return alpha * z / (1 + beta * z)
+    """Cosmological ΔS from hierarchy bridge — zero free parameters."""
+    rho_z = rho_crit_0 * (Omega_m * (1 + z)**3 + Omega_L)
+    ds_lqg = math.sqrt(rho_z / rho_c_LQC)
+    ds_eff = ds_lqg * R_hierarchy * f_geo
+    return min(ds_eff, 1.0 - 1e-15)
 
 # ─── Section 1: Gravitational Redshift Formula ───
 print("=" * 70)
@@ -46,9 +78,9 @@ print("=" * 70)
 # Domain ΔS values from SOURCE_OF_TRUTH.md Section 3.2
 domains = [
     # (name, ΔS value, source, testable with)
-    ("Cosmological (z=1)",     delta_s_cosmo(1.0),  "Padé: αz/(1+βz)",       "SNe Ia distance residuals"),
-    ("Cosmological (z=5)",     delta_s_cosmo(5.0),  "Padé: αz/(1+βz)",       "High-z BAO"),
-    ("Cosmological (z=12)",    delta_s_cosmo(12.0), "Padé: αz/(1+βz)",       "JWST galaxy masses"),
+    ("Cosmological (z=1)",     delta_s_cosmo(1.0),  "Hierarchy bridge",      "SNe Ia distance residuals"),
+    ("Cosmological (z=5)",     delta_s_cosmo(5.0),  "Hierarchy bridge",      "High-z BAO"),
+    ("Cosmological (z=12)",    delta_s_cosmo(12.0), "Hierarchy bridge",      "JWST galaxy masses"),
     ("Neutron star core",      0.001,               "SOURCE_OF_TRUTH §3.2",  "X-ray surface redshift"),
     ("Galaxy (MW-class)",      0.15,                "galDeltaS = 0.15",      "Stellar orbit spectroscopy"),
     ("Cluster (galaxy ret.)",  0.10,                "galaxyRetention = 0.10","Cluster member redshifts"),
@@ -146,11 +178,14 @@ for z in z_cosmo:
     correction = ds / (1 - ds) * 100  # fractional correction to distances
     print(f"{z:6.1f}  {ds:10.6f}  {z_g:12.8f}  {correction:14.4f}")
 
+ds_z12 = delta_s_cosmo(12.0)
+ds_z14 = delta_s_cosmo(14.0)
 print()
-print("At z=12 (JWST regime): ΔS ≈ 0.051, z_grav correction ≈ 2.6%")
-print("At z=14: ΔS ≈ 0.053, z_grav correction ≈ 2.8%")
-print("These corrections are within the systematic uncertainty of JWST")
-print("mass estimates and could explain the 'too massive' galaxy tension.")
+print(f"At z=12 (JWST regime): ΔS ≈ {ds_z12:.4f} (hierarchy bridge, derived)")
+print(f"At z=14: ΔS ≈ {ds_z14:.4f}")
+print("These are derived from d=4 Pascal geometry — zero free parameters.")
+print("The hierarchy bridge predicts significant corrections at high z,")
+print("which could explain the 'too massive' galaxy tension (JWST).")
 
 # ─── JSON Export ───
 ROOT = Path(__file__).resolve().parent
@@ -175,7 +210,8 @@ for z in z_cosmo:
 output = {
     "script": "gap13_zgrav_predictions.py", "domain": "multi-domain", "status": "derived",
     "formula": "z_grav = 1/sqrt(1-DeltaS) - 1",
-    "parameters": {"alpha": alpha, "beta": beta},
+    "parameters": {"method": "hierarchy_bridge", "free_params": 0,
+                    "R_hierarchy": R_hierarchy, "f_geo": f_geo},
     "domain_predictions": domain_results,
     "ns_comparison": {"compactness": round(compactness, 6), "z_gr": round(z_gr, 4),
         "z_brt": round(z_brt, 6), "brt_correction_pct": round(ds_ns / compactness * 100, 2)},

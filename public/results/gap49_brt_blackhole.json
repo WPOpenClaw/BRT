@@ -4,10 +4,10 @@
   "pass_count": 10,
   "total_count": 10,
   "key_values": {
-    "pade_saturation": 0.05377358490566038,
-    "delta_s_lqg_z1100": 1.3036041338647975e-57,
-    "delta_s_lqg_z1e10": 3.568327855731106e-47,
-    "z_at_delta_s_0p999999999": 9.226213486705318e+40,
+    "z_NP_cpt_boundary": 22.76785131592449,
+    "delta_s_lqg_z1100": 1.3026641206851337e-57,
+    "delta_s_lqg_z1e10": 3.565754777657316e-47,
+    "z_at_delta_s_0p999999999": 9.230651427597086e+40,
     "sigma_emergence": 1.0986122886681098,
     "truth_loop_links": 8,
     "truth_loop_derived_links": 5,
@@ -15,9 +15,9 @@
   },
   "tests": [
     {
-      "name": "Pad\u00e9 saturates at DeltaS << 1",
+      "name": "Hierarchy bridge reaches DeltaS = 1 at z_NP (CPT boundary)",
       "status": "PASS",
-      "detail": "alpha/beta = 0.0538 << 1"
+      "detail": "z_NP = 22.8 (derived)"
     },
     {
       "name": "DeltaS_LQG \u2192 1 as z \u2192 bounce (256-bit precision)",
