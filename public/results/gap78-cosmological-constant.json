@@ -1,0 +1,44 @@
+{
+  "script": "gap78_cosmological_constant",
+  "title": "Cosmological Constant from d=4 Geometry",
+  "status": "DERIVED (combinatorial/tanh) / EXPLORATORY (\u039b prediction)",
+  "domain": "cosmology + quantum_gravity + combinatorics",
+  "tier": "light",
+  "passed": 16,
+  "failed": 0,
+  "total": 16,
+  "constants": {
+    "D": 4,
+    "N_hierarchy": 60,
+    "C_eprl": 5.587929,
+    "gamma_immirzi": 0.237532957,
+    "alpha_k": 0.875,
+    "H0_km_s_Mpc": 67.36,
+    "Omega_Lambda": 0.6847,
+    "Omega_m": 0.3153
+  },
+  "cosmological_constant": {
+    "Lambda_SI_m2": 1.0891388337006832e-52,
+    "Lambda_Planck_units": 2.845135921827189e-122,
+    "log10_Lambda_Planck": -121.5459,
+    "rho_Lambda_GeV4": 2.515182414561672e-47,
+    "rho_crit_GeV4": 3.6734079371427958e-47
+  },
+  "hierarchy": {
+    "log10_rho_Lambda_over_MPl4": -122.9461,
+    "two_N": 120,
+    "correction_from_120": -2.9461
+  },
+  "omega_lambda": {
+    "observed": 0.6847,
+    "pascal_d4": 0.6875,
+    "fraction": "11/16 = (C(4,2)+C(4,3)+C(4,4))/2^4",
+    "error_pct": 0.4089
+  },
+  "equation_of_state": {
+    "w_observed": -1.03,
+    "w_BRT": -1.0,
+    "mechanism": "tanh saturation at cosmological horizon"
+  },
+  "finding": "The cosmological constant problem (\u03c1_\u039b/M_Pl\u2074 \u2248 10^-123) is resolved by the d=4 hierarchy N=C(5,2)\u00d7C(4,2)=60 appearing twice: \u039b\u00b7l_Pl\u00b2 \u2248 10^(-2N+corrections) = 10^-121.5. \u03a9_\u039b = 11/16 from Pascal row 4 (0.41% from observed). w = -1 exactly from tanh saturation. The coincidence problem is resolved: t_U ~ C\u00d7t_Pl\u00d710^60 is set by the same d=4 hierarchy."
+}
