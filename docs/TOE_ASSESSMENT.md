@@ -79,6 +79,8 @@ arguments on the same geometry (PG(2,F_3)).
 | Gravity from Poincare curvature | gap96 | 31/31 PASS | **DERIVED** |
 | Hierarchy exponent N_e = 60 = C(5,2)×C(4,2) | gap97 | 26/26 PASS | **DERIVED** |
 | M_Pl/M* = (137/90) × 10^60 | gap98 | 16/20 PASS | **EXPLORATORY** |
+| Complete periodic table 256=2^(2d) | gap99 | 42/42 PASS | **DERIVED** (structure) |
+| Nuclear magic numbers from d=4 | gap99 | 42/42 PASS | **EXPLORATORY** |
 
 **Single axiom:** |DeltaS| < 1 (all physical responses bounded below unity).
 **Single master object:** PG(2, F_3) at d = 4.
@@ -97,7 +99,7 @@ and gravity emerge from a single bounded composition law on
 fields with three generations, and Einstein gravity arise as
 geometric consequences of the projective plane PG(2,F_3);
 singularities are forbidden by construction. All derivations
-are supported by 98 scripts and 1007+ automated tests with
+are supported by 99 scripts and 1049+ automated tests with
 zero free parameters.
 
 **Keywords:** bounded composition, projective geometry, gauge
@@ -183,8 +185,8 @@ framework that catches the failure and reports truth = 0.
 
 | Metric | Value |
 |--------|-------|
-| Total gap scripts | 98 |
-| Total PASS assertions | 1007+ |
+| Total gap scripts | 99 |
+| Total PASS assertions | 1049+ |
 | Derived tests (zero free params) | 500+ at 100% |
 | Anchored constants | 470+ |
 | Drift-zero checks | 309 across 26 domains |

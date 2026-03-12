@@ -6,9 +6,10 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **127 gap scripts + 6 utility** (133 total root Python files)
+- **130 gap scripts + 6 utility** (136 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
+- **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
 - **Cosmology closure:** Ω_Λ=11/16 (gap78), n_s=0.9653 (gap79), Ω_b=5/96 (gap80), Ω_DM=25/96 (gap81)
 - **Lagrangian:** L=(1/2)(∂σ)²−V₀tanh²(σ), zero free parameters (gap85, 19/19 PASS)
@@ -89,6 +90,9 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Gauge dynamics** | **gap94** | **32/32** | **F_μν from PG(2,F₃) holonomy; Yang-Mills = tanh²(H); same function** |
 | **Fermion emergence** | **gap95** | **40/40** | **Spinors + chirality + Yukawa at 0.800; 16/gen = 2^d; 3 gens from χ=6** |
 | **Gravity from geometry** | **gap96** | **31/31** | **Einstein from Poincaré curvature; no singularity; AdS/CFT built in** |
+| **Scale setting** | **gap97** | **26/26** | **Hierarchy exponent 60=C(5,2)×C(4,2) DERIVED** |
+| Hierarchy residual | gap98 | 16/20 | M_Pl/M*=(137/90)×10^60 (0.26% match, EXPLORATORY) |
+| **Complete periodic table** | **gap99** | **42/42** | **118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
