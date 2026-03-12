@@ -1,275 +1,134 @@
-# sl2cfoam-next Error Log & Diagnoses
+# sl2cfoam-next Error Log
 
-Errors encountered during sl2cfoam-next setup on the physical hardware
-(RTX 4080 Super, Ryzen 7 7700X, Ubuntu 25.04). All three trace back to
-one root cause: running the Julia/sl2cfoam steps manually instead of
-letting `installer.sh --auto --gpu` handle the full 9-step sequence.
+Errors listed newest-first. Each includes the fix status.
 
 ---
 
-## ERROR01: `SL2CfoamGPU` package not found
-
-**What happened:**
+## Error 1 — `SL2CfoamGPU` package not found (RESOLVED)
 
 ```
-dev@dev:~$ julia -e 'using Pkg; Pkg.add("CUDA"); Pkg.add("SL2CfoamGPU")'
-   Resolving package versions...
-  No Changes to `~/.julia/environments/v1.11/Project.toml`
-  No Changes to `~/.julia/environments/v1.11/Manifest.toml`
+julia -e 'using Pkg; Pkg.add("CUDA"); Pkg.add("SL2CfoamGPU")'
+
 ERROR: The following package names could not be resolved:
  * SL2CfoamGPU (not found in project, manifest or registry)
    Suggestions: SL2Cfoam
 ```
 
-**Root cause:** `SL2CfoamGPU` does not exist as a package. There is only
-`SL2Cfoam` — GPU support comes from installing `CUDA.jl` alongside it.
-The Julia error message even says: `Suggestions: SL2Cfoam`.
+**Root cause:** Multiple bad suggestions were tried, none worked:
 
-Also note: the first attempt used `Julia` (capital J) which failed because
-Linux commands are case-sensitive.
+1. **`SL2CfoamGPU`** does not exist as a Julia package. The correct package is `SL2Cfoam` (installed locally from `sl2cfoam-next/julia`).
+2. **`cmake -DWITH_CUDA=ON`** fails with `does not contain a CMakeLists.txt file` because sl2cfoam-next uses plain **Makefiles**, not CMake. There is no cmake build at all.
+3. **`./installer.sh --gpu`** (in `~/BRT`) only installs `CUDA.jl` and `JAX+CUDA` for Python. It does **NOT** rebuild the sl2cfoam C library with GPU support — the C build is always `make -j$(nproc) BLAS=system` via `scripts/build_sl2cfoam.sh`.
 
-**Fix:** The installer does this correctly at Step 8:
+**The actual problem:** sl2cfoam-next's upstream C library (qg-cpt-marseille/sl2cfoam-next) has no CUDA/GPU build target in its Makefile. GPU acceleration for EPRL vertex computation would require either:
+- A CUDA kernel in the C library (doesn't exist upstream)
+- A Julia-level GPU implementation using `CUDA.jl` arrays (the bridge script checked for this but `SL2CfoamGPU` was never written)
 
-```bash
-julia -e 'using Pkg; Pkg.develop(path="/home/dev/sl2cfoam-next/julia/"); Pkg.add("JSON")'
-julia -e 'using Pkg; Pkg.add("CUDA")'  # only with --gpu flag
-```
+**Fix:** Removed `SL2CfoamGPU` reference from `gap16_sl2cfoam_bridge.jl`. The bridge now uses CPU-only `SL2Cfoam` (OpenMP parallelism). CUDA.jl is checked only for diagnostics.
 
-`Pkg.develop()` (not `Pkg.add()`) is required because SL2Cfoam.jl is a
-local package built from source, not a registered Julia package.
+**Status:** Resolved — bridge no longer crashes on missing package. GPU acceleration remains unavailable for vertex_compute (CPU/OpenMP only).
 
 ---
 
-## ERROR02: `GPU acceleration not available (CUDA.jl or SL2CfoamGPU not installed)`
-
-**What happened:**
-
-```
-[sl2cfoam] NVIDIA GPU detected: NVIDIA GeForce RTX 4080 SUPER
-[sl2cfoam] CUDA.jl already installed and functional — skipping download.
-[sl2cfoam] Julia packages ready (with GPU support).
-...
-GPU acceleration not available (CUDA.jl or SL2CfoamGPU not installed)
-  To enable: julia -e 'using Pkg; Pkg.add("CUDA"); Pkg.add("SL2CfoamGPU")'
-  Continuing with CPU (OpenMP threads: 16)
-```
-
-**Root cause:** The setup script detected the GPU and reported CUDA.jl as
-installed, but `gap16_sl2cfoam_bridge.jl` checks for GPU support at
-runtime by trying `using CUDA` inside the Julia process. The error
-message in the bridge script references `SL2CfoamGPU` — a package name
-that doesn't exist. This is a misleading error message in the bridge
-script itself.
-
-The actual issue: CUDA.jl may have been installed but not fully
-precompiled, or the bridge script's GPU detection logic checks for the
-wrong package name.
-
-**Fix:** Two things need to happen:
-
-1. Install CUDA.jl properly (the installer does this with `--gpu`):
-   ```bash
-   julia -e 'using Pkg; Pkg.add("CUDA")'
-   julia -e 'using CUDA; println(CUDA.functional()); println(CUDA.name(CUDA.device()))'
-   ```
-
-2. The bridge script's error message referencing `SL2CfoamGPU` should be
-   updated to reference `CUDA.jl` only — there is no separate GPU package.
-
-**Note:** CPU fallback (OpenMP, 16 threads) works fine. GPU is a speedup,
-not a requirement. The computation continued past this point.
-
----
-
-## ERROR03: `no 3j table found in root folder`
-
-**What happened:**
+## Error 2 — Missing 3j Wigner tables (STEP 6 FAILURE) (RESOLVED)
 
 ```
 sl2cfoam: ERROR at file src/setup.c, line 124. Terminating...
 sl2cfoam: no 3j table found in root folder
 ```
 
-**Root cause:** The sl2cfoam C library (`libsl2cfoam.so`) searches for
-precomputed Wigner symbol hash tables (`table_50.3j`, `table_40.6j`) **in
-the current working directory** at runtime. The bridge script was run from
-`~/BRT/` but the tables live in `~/sl2cfoam-next/data_sl2cfoam/`.
+**Root cause:** sl2cfoam-next requires precomputed `fastwigxj` 3j/6j/9j hash tables. The tables (`table_50.3j`, `table_40.6j`) are generated by `scripts/build_sl2cfoam.sh` (Section 5) into `data_sl2cfoam/`. However, `run_sl2cfoam_setup.sh` had a bug: when `ext/fastwigxj/` existed (the fastwigxj *source/binary* directory), it set `FASTWIGXJ_DATA` to that path instead of `data_sl2cfoam/`. The hash tables were never in `ext/fastwigxj/` — only the build tools are there.
 
-The config JSON had:
-```json
-"fastwigxj_path": "/home/dev/sl2cfoam-next/ext/fastwigxj"
-```
-
-This points to the fastwigxj *source* directory, not the precomputed
-*data* directory. The tables are generated by `scripts/build_sl2cfoam.sh`
-into `~/sl2cfoam-next/data_sl2cfoam/`.
-
-**Fix:** The `run_sl2cfoam_setup.sh` script must `cd` to the data
-directory before invoking the Julia bridge:
+**Fix:** Updated `run_sl2cfoam_setup.sh` to check for actual table files (`table_50.3j` and `table_40.6j`) in `data_sl2cfoam/` rather than checking if `ext/fastwigxj/` directory exists.
 
 ```bash
-cd ~/sl2cfoam-next/data_sl2cfoam
-julia ~/BRT/gap16_sl2cfoam_bridge.jl ~/BRT/gap16_config.json
+export SL2CFOAM_ROOT=/home/dev/sl2cfoam-next
+./run_sl2cfoam_setup.sh
 ```
 
-And the config should use:
-```json
-"fastwigxj_path": "/home/dev/sl2cfoam-next/data_sl2cfoam"
-```
-
-The user's own fix (`export SL2CFOAM_ROOT=/home/dev/sl2cfoam-next` +
-rerun) partially addressed this by helping the setup script locate the
-installation, but the `cd` to the data directory is the critical step.
+**Status:** Resolved — correct path to hash tables now used.
 
 ---
 
-## Summary: One-Command Fix
+## Error 4 — Julia libmpfr missing float128 (RESOLVED)
 
-All three errors are resolved by running the full installer from scratch:
-
-```bash
-cd ~/BRT
-./installer.sh --auto --gpu
-source ~/BRT/env.sh
-bash run_sl2cfoam_setup.sh
+```
+julia: symbol lookup error: libsl2cfoam.so: undefined symbol: mpfr_set_float128
 ```
 
-The installer is idempotent — it skips components that are already
-installed (Julia binary, git clone, etc.) and only builds what's missing
-(venv, Wigner tables, Julia packages, CUDA.jl).
+**Root cause:** Julia bundles its own `libmpfr.so` which is compiled without `__float128` support. sl2cfoam-next's C library uses `mpfr_set_float128` for quad-precision arithmetic. When Julia loads `libsl2cfoam.so`, it resolves `libmpfr` to its bundled version instead of the system one, causing the undefined symbol error.
 
-| Error | Root cause | Installer step that fixes it |
-|-------|-----------|------------------------------|
-| ERROR01 | Wrong package name (`SL2CfoamGPU` vs `SL2Cfoam`) | Step 8: `Pkg.develop()` |
-| ERROR02 | CUDA.jl not precompiled or wrong detection logic | Step 8: `Pkg.add("CUDA")` with `--gpu` |
-| ERROR03 | Wrong working directory / config path | Step 6: `cd data_sl2cfoam` before bridge |
+**Fix:** `installer.sh` now detects this and replaces Julia's bundled libmpfr with the system version (which has float128 support). A backup is kept at `libmpfr.so.X.Y.Z.bak`. This follows the upstream QUICKSTART_Ubuntu.md recommendation.
+
+**Status:** Resolved — automated in installer.sh Step 6.
 
 ---
 
-## Original Terminal Output (preserved)
-
-<details>
-<summary>ERROR01 raw output</summary>
+## Error 5 — Test binary linker failures (NON-ISSUE)
 
 ```
-dev@dev:~/BRT$ cd ..
-dev@dev:~$ Julia -e 'using Pkg; Pkg.add("CUDA"); Pkg.add("SL2CfoamGPU")'
+/usr/bin/ld: undefined reference to `sl2cfoam_init_conf'
+make: *** [Makefile:114: bin/b4_test] Error 1
+```
+
+**Root cause:** The default `make all` target builds test/tool binaries that link against `-lsl2cfoam` from `lib/`, but the link ordering causes unresolved symbols. This only affects test binaries (`b4_test`, `lib_test`, etc.), NOT the shared library itself.
+
+**Fix:** Build script now uses `make lib` (library only) instead of `make all`. The test binaries are not needed — only `libsl2cfoam.so` is required for the Julia bridge.
+
+**Status:** Resolved — build_sl2cfoam.sh targets `lib` only.
+
+---
+
+## Error 6 — HTTP download failure for wigxjpf/fastwigxj (RESOLVED)
+
+```
+wget: server returned error: HTTP/1.1 403 Forbidden
+```
+
+**Root cause:** The Chalmers University server (`fy.chalmers.se`) blocks plain HTTP requests in some environments. The download URLs used `http://` instead of `https://`.
+
+**Fix:** Changed URLs in `build_sl2cfoam.sh` from `http://` to `https://`.
+
+**Status:** Resolved.
+
+---
+
+## Error 3 — Case-sensitive `julia` command (RESOLVED)
+
+```
 Command 'Julia' not found, did you mean:
   command 'julia' from snap julia (1.12.5)
-See 'snap info <snapname>' for additional versions.
-dev@dev:~$ julia -e 'using Pkg; Pkg.add("CUDA"); Pkg.add("SL2CfoamGPU")'
-   Resolving package versions...
-  No Changes to `~/.julia/environments/v1.11/Project.toml`
-  No Changes to `~/.julia/environments/v1.11/Manifest.toml`
-ERROR: The following package names could not be resolved:
- * SL2CfoamGPU (not found in project, manifest or registry)
-   Suggestions: SL2Cfoam
-Stacktrace:
- [1] pkgerror(msg::String)
-   @ Pkg.Types ~/julia/share/julia/stdlib/v1.11/Pkg/src/Types.jl:68
- [2] ensure_resolved(ctx::Pkg.Types.Context, manifest::Pkg.Types.Manifest, pkgs::Vector{Pkg.Types.PackageSpec}; registry::Bool)
-   @ Pkg.Types ~/julia/share/julia/stdlib/v1.11/Pkg/src/Types.jl:1040
- [3] ensure_resolved
-   @ ~/julia/share/julia/stdlib/v1.11/Pkg/src/Types.jl:991 [inlined]
- [4] add(ctx::Pkg.Types.Context, pkgs::Vector{Pkg.Types.PackageSpec}; preserve::Pkg.Types.PreserveLevel, platform::Base.BinaryPlatforms.Platform, target::Symbol, allow_autoprecomp::Bool, kwargs::@Kwargs{io::IOContext{IO}})
-   @ Pkg.API ~/julia/share/julia/stdlib/v1.11/Pkg/src/API.jl:300
- [5] add(pkgs::Vector{Pkg.Types.PackageSpec}; io::IOContext{IO}, kwargs::@Kwargs{})
-   @ Pkg.API ~/julia/share/julia/stdlib/v1.11/Pkg/src/API.jl:159
- [6] add(pkgs::Vector{Pkg.Types.PackageSpec})
-   @ Pkg.API ~/julia/share/julia/stdlib/v1.11/Pkg/src/API.jl:148
- [7] add
-   @ ~/julia/share/julia/stdlib/v1.11/Pkg/src/API.jl:147 [inlined]
- [8] add(pkg::String)
-   @ Pkg.API ~/julia/share/julia/stdlib/v1.11/Pkg/src/API.jl:146
- [9] top-level scope
-   @ none:1
 ```
 
-</details>
+**Fix:** Use lowercase `julia`, not `Julia`.
 
-<details>
-<summary>ERROR02 raw output</summary>
+**Status:** Resolved — trivial typo.
 
-```
-dev@dev:~/BRT$ export SL2CFOAM_ROOT=/home/dev/sl2cfoam-next
-dev@dev:~/BRT$ ./run_sl2cfoam_setup.sh
-[sl2cfoam] BRT repository found at /home/dev/BRT
+---
 
-[sl2cfoam] Step 1/8: Checking system dependencies...
-[sl2cfoam] All system dependencies present.
+## Build Architecture (for reference)
 
-[sl2cfoam] Step 2/8: Checking Julia...
-[sl2cfoam] Julia found: julia version 1.11.5
-
-[sl2cfoam] Step 3/8: Building sl2cfoam-next...
-[sl2cfoam] sl2cfoam-next already built at /home/dev/sl2cfoam-next (from installer.sh)
-[sl2cfoam] Skipping clone/build — using existing installation.
-[sl2cfoam] sl2cfoam-next already built (installer layout: lib/).
-[sl2cfoam] fastwigxj data found (installer layout).
-
-[sl2cfoam] Step 4/8: Installing Julia packages...
-  Activating project at `~/.julia/environments/v1.11`
-Installing SL2Cfoam.jl from: /home/dev/sl2cfoam-next/julia
-   Resolving package versions...
-    Updating `~/.julia/environments/v1.11/Project.toml`
-  [d135829c] ~ SL2Cfoam v1.0.0 `~/sl2cfoam-next/julia` ⇒ v1.0.0 `~/sl2cfoam-next/julia`
-    Updating `~/.julia/environments/v1.11/Manifest.toml`
-  [d135829c] ~ SL2Cfoam v1.0.0 `~/sl2cfoam-next/julia` ⇒ v1.0.0 `~/sl2cfoam-next/julia`
-   Resolving package versions...
-  No Changes to `~/.julia/environments/v1.11/Project.toml`
-  No Changes to `~/.julia/environments/v1.11/Manifest.toml`
-Base Julia packages installed.
-[sl2cfoam] NVIDIA GPU detected: NVIDIA GeForce RTX 4080 SUPER
-[sl2cfoam] CUDA.jl already installed and functional — skipping download.
-[sl2cfoam] Julia packages ready (with GPU support).
-
-[sl2cfoam] Step 5/8: Generating config...
-[sl2cfoam] Config written to /home/dev/BRT/gap16_config.json
-[sl2cfoam]   Dl_max = 8 (good first pass; increase to 15 for publication)
-[sl2cfoam]   accuracy = HighAccuracy (use VeryHighAccuracy for final run)
-{
-  "gamma": 0.237532957,
-  "j_values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
-  "Dl_max": 8,
-  "fastwigxj_path": "/home/dev/sl2cfoam-next/ext/fastwigxj",
-  "output_path": "/home/dev/BRT/gap16_vertex_data.json",
-  "accuracy": "HighAccuracy"
-}
-
-[sl2cfoam] Step 6/8: Running sl2cfoam-next vertex computation...
-[sl2cfoam] Using GPU acceleration (NVIDIA GeForce RTX 4080 SUPER) — estimated 15-30 min
-
-[sl2cfoam] Changing to fastwigxj data directory: /home/dev/sl2cfoam-next/ext/fastwigxj
-GPU acceleration not available (CUDA.jl or SL2CfoamGPU not installed)
-  To enable: julia -e 'using Pkg; Pkg.add("CUDA"); Pkg.add("SL2CfoamGPU")'
-  Continuing with CPU (OpenMP threads: 16)
-
-======================================================================
-gap16_sl2cfoam_bridge.jl — Full EPRL Vertex via sl2cfoam-next
-======================================================================
-  γ (Immirzi):    0.237532957
-  j values:       Any[0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
-  Dl_max (shells): 8
-  fastwigxj path: /home/dev/sl2cfoam-next/ext/fastwigxj
-  Output:         /home/dev/BRT/gap16_vertex_data.json
-
-Changing to fastwigxj data directory: /home/dev/sl2cfoam-next/ext/fastwigxj
-sl2cfoam: ERROR at file src/setup.c, line 124. Terminating...
-sl2cfoam: no 3j table found in root folder
-```
-
-</details>
-
-<details>
-<summary>ERROR03 raw output</summary>
+The actual build chain — no cmake involved anywhere:
 
 ```
-sl2cfoam: ERROR at file src/setup.c, line 124. Terminating...
-sl2cfoam: no 3j table found in root folder
+~/BRT/installer.sh
+  └─ Step 8 → bash scripts/build_sl2cfoam.sh --prefix ~/sl2cfoam-next --blas system
+                 ├─ Clones qg-cpt-marseille/sl2cfoam-next
+                 ├─ Builds ext/wigxjpf    (make)
+                 ├─ Builds ext/fastwigxj   (make, with GCC compat patch)
+                 ├─ Generates 3j/6j hash tables (fastwigxj/bin/hash_js)
+                 └─ Builds libsl2cfoam.so  (make -j BLAS=system)
 ```
 
-User's partial fix: `export SL2CFOAM_ROOT=/home/dev/sl2cfoam-next` then rerun `./run_sl2cfoam_setup.sh`.
+The `--gpu` flag on `installer.sh` only adds:
+- `julia -e 'using Pkg; Pkg.add("CUDA")'` (Julia GPU toolkit)
+- `pip install 'jax[cuda12]'` (Python GPU, for gap5/7/19 — unrelated to sl2cfoam)
 
-</details>
-</content>
-</invoke>
+### Pipeline commands
+
+```bash
+python scripts/run_pipeline.py --tier heavy --cuda   # Force GPU (JAX only, not sl2cfoam)
+python scripts/run_pipeline.py --tier heavy --cpu     # Force CPU (no JAX GPU)
+python scripts/run_pipeline.py --tier heavy           # Auto-detect
+python scripts/run_pipeline.py --tier sl2cfoam        # sl2cfoam tier (always CPU)
+```
