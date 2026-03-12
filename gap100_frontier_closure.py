@@ -515,6 +515,37 @@ test("42 = C(5,2) × C(4,2) / (C(4,2)/C(4,3)) = 60/(10/7)",
      42 == 6 * 7,
      "42 = C(4,2) × C(4,3) = 6 × 7")
 
+# 42 = 3 × 14 reads as 3.14 = π (N_gen × f-block capacity)
+test("42 = N_gen × f-block = 3 × 14 (reads as 3.14...)",
+     42 == N_GEN * 14 and 14 == block_capacity(N_GEN),
+     f"{N_GEN} × 14 = 42, and 3.14 ~ π")
+
+# Deep: 42 × π = Grassmannian + seed
+E_CONST = 2.718281828459045  # Euler's number
+gr24 = 130  # Gr(2,4;F₃) = [4 choose 2]_q=3
+pi_identity = 42 * pi
+pct_gr = abs(pi_identity - (gr24 + 2)) / (gr24 + 2) * 100
+
+test("42 × π ≈ Gr(2,4;F₃) + cap(0) = 132 to 0.04%",
+     pct_gr < 0.05,
+     f"42π = {pi_identity:.4f}, Gr(2,4;F₃)+2 = 132, err = {pct_gr:.4f}%")
+
+# Even deeper: 42 = π × (|PG(2,F₃)| + 1/e) to 0.009%
+pi_e_identity = pi * (PG2 + 1.0 / E_CONST)
+pct_pie = abs(pi_e_identity - 42) / 42 * 100
+
+test("42 ≈ π × (13 + 1/e) to 0.01%",
+     pct_pie < 0.01,
+     f"π(13 + e⁻¹) = {pi_e_identity:.6f}, err = {pct_pie:.4f}%")
+
+print()
+print("  THE π CONNECTION:")
+print("    42 = 3 × 14 reads as 3.14 (N_gen × f-block)")
+print(f"    42π = {pi_identity:.2f} ≈ 132 = Gr(2,4;F₃) + cap(0)")
+print(f"    42 = π(13 + 1/e) to {pct_pie:.4f}%")
+print("    π and e meet at the projective plane of 3 generations.")
+print()
+
 # Feynman diagram interpretation
 print()
 print("  1-LOOP FEYNMAN DIAGRAM (read from Pascal):")
