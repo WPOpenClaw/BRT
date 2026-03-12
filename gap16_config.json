@@ -1,0 +1,15 @@
+{
+  "Dl_max": 15,
+  "gamma": 0.237532957,
+  "j_values": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "fastwigxj_path": "/root/sl2cfoam-next/data_sl2cfoam",
+  "output_path": "gap16_vertex_data.json",
+  "accuracy": "VeryHighAccuracy"
+}

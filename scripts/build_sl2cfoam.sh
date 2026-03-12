@@ -20,8 +20,8 @@ set -euo pipefail
 
 # ── Configuration ────────────────────────────────────────────────────
 
-WIGXJPF_URL="http://fy.chalmers.se/subatom/wigxjpf/wigxjpf-1.13.tar.gz"
-FASTWIGXJ_URL="http://fy.chalmers.se/subatom/fastwigxj/fastwigxj-1.4.1.tar.gz"
+WIGXJPF_URL="https://fy.chalmers.se/subatom/wigxjpf/wigxjpf-1.13.tar.gz"
+FASTWIGXJ_URL="https://fy.chalmers.se/subatom/fastwigxj/fastwigxj-1.4.1.tar.gz"
 FASTWIGXJ_DIR_NAME="fastwigxj-1.4.1"
 SL2CFOAM_REPO="https://github.com/qg-cpt-marseille/sl2cfoam-next.git"
 
@@ -335,7 +335,10 @@ else
 
     echo "  Compiling with BLAS=$BLAS..."
     cd "$SL2C_DIR"
-    make -j"$(nproc)" BLAS="$BLAS" || {
+    # Build only the shared library (the 'lib' target). The default 'all' target
+    # also builds test/tool binaries which have linker ordering issues and aren't
+    # needed — only libsl2cfoam.so is required for the Julia bridge.
+    make -j"$(nproc)" lib BLAS="$BLAS" || {
         echo ""
         echo "  Build failed. Common fixes:"
         echo "    - Missing MKL: re-run with --blas system"

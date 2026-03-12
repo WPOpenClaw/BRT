@@ -49,32 +49,6 @@ die() {
 }
 
 # -------------------------------------------------------------------
-# OS Detection — adapt behavior for LTS vs non-LTS
-# -------------------------------------------------------------------
-UBUNTU_VERSION=$(grep '^VERSION_ID=' /etc/os-release 2>/dev/null | cut -d'"' -f2 || echo "unknown")
-UBUNTU_CODENAME=$(grep '^VERSION_CODENAME=' /etc/os-release 2>/dev/null | cut -d'=' -f2 || echo "unknown")
-GLIBC_VERSION=$(ldd --version 2>&1 | head -1 | grep -oP '[0-9]+\.[0-9]+$' || echo "unknown")
-IS_LTS=0
-if echo "$UBUNTU_VERSION" | grep -qE '^(20\.04|22\.04|24\.04|26\.04)$'; then
-  IS_LTS=1
-fi
-
-# Julia version requirements depend on glibc version:
-#   glibc 2.41+ (Ubuntu 25.04 Plucky Puffin) needs Julia >= 1.11.4 for libopenlibm fix
-#   glibc < 2.41 (Ubuntu 24.04 LTS Noble Numbat) works fine with Julia >= 1.10.0
-GLIBC_MAJOR=$(echo "$GLIBC_VERSION" | cut -d. -f1)
-GLIBC_MINOR=$(echo "$GLIBC_VERSION" | cut -d. -f2)
-if [[ "${GLIBC_MAJOR:-0}" -ge 2 && "${GLIBC_MINOR:-0}" -ge 41 ]]; then
-  MIN_JULIA_MINOR=11
-  MIN_JULIA_PATCH=4
-  JULIA_REASON="glibc $GLIBC_VERSION requires Julia >= 1.11.4 (libopenlibm fix)"
-else
-  MIN_JULIA_MINOR=10
-  MIN_JULIA_PATCH=0
-  JULIA_REASON="glibc $GLIBC_VERSION — Julia >= 1.10.0 sufficient"
-fi
-
-# -------------------------------------------------------------------
 # Uninstall mode: remove all installed components
 # -------------------------------------------------------------------
 if [[ "$MODE" == "uninstall" ]]; then
@@ -158,7 +132,6 @@ fi
 echo "=== BRT Scientific Environment Installer (mode: $MODE) ==="
 echo "Log: $LOG"
 echo "Started: $(date)" | tee "$LOG"
-log "OS: Ubuntu $UBUNTU_VERSION ($UBUNTU_CODENAME), glibc $GLIBC_VERSION, LTS=$IS_LTS"
 
 # Install pip packages one-by-one with visible progress.
 # Usage: pip_install_with_progress <pip_path> <requirements_file>
@@ -463,17 +436,19 @@ fi
 log "  Node $(node --version) + npm $(npm --version) ready."
 
 # -------------------------------------------------------------------
-# 6. Julia (detect system or ~/julia, install tarball only if missing)
-#    MIN_JULIA_MINOR / MIN_JULIA_PATCH set above by OS detection
+# 6. Julia >= 1.11.4 (detect system or ~/julia, install tarball only if missing)
+#    Julia 1.11.4+ required for glibc 2.41+ compatibility (libopenlibm fix)
 # -------------------------------------------------------------------
-log "Step 6/9: Setting up Julia (>= 1.${MIN_JULIA_MINOR}.${MIN_JULIA_PATCH} required — $JULIA_REASON)..."
+log "Step 6/9: Setting up Julia (>= 1.11.4 required)..."
 
 JULIA_VERSION="1.11.5"
 JULIA_MAJOR_MINOR="1.11"
 JULIA_DIR="$HOME/julia"
 JULIA_OK=0
+MIN_JULIA_MINOR=11
+MIN_JULIA_PATCH=4
 
-# Helper: check if a Julia binary meets the minimum version (set by OS detection)
+# Helper: check if a Julia binary meets the minimum version (1.11.4+)
 julia_version_ok() {
   local jbin="$1"
   local ver minor patch
@@ -494,7 +469,7 @@ if command -v julia >/dev/null 2>&1; then
   if [[ "$JULIA_OK" -eq 1 ]]; then
     log "  System Julia $JULIA_VER found — no install needed."
   else
-    log "  System Julia $JULIA_VER is too old (need >= 1.$MIN_JULIA_MINOR.$MIN_JULIA_PATCH — $JULIA_REASON)."
+    log "  System Julia $JULIA_VER is too old (need >= $JULIA_MAJOR_MINOR.$MIN_JULIA_PATCH for glibc 2.41+ compatibility)."
   fi
 fi
 
@@ -536,6 +511,29 @@ export JULIA_CPU_TARGET="native"
 
 julia --version >>"$LOG" 2>&1 || die "Julia not working after install"
 log "  $(julia --version) ready."
+
+# Fix Julia's bundled libmpfr: it lacks float128 support (mpfr_set_float128)
+# which sl2cfoam-next requires. Replace with system libmpfr if it has the symbol.
+JULIA_LIBDIR="$JULIA_HOME/lib/julia"
+SYS_MPFR="/usr/lib/x86_64-linux-gnu/libmpfr.so.6"
+
+if [[ -f "$JULIA_LIBDIR/libmpfr.so" && -f "$SYS_MPFR" ]]; then
+    # Check if system libmpfr has float128 and Julia's doesn't
+    if nm -D "$SYS_MPFR" 2>/dev/null | grep -q mpfr_set_float128; then
+        JULIA_MPFR=$(readlink -f "$JULIA_LIBDIR/libmpfr.so")
+        if ! nm -D "$JULIA_MPFR" 2>/dev/null | grep -q mpfr_set_float128; then
+            log "  Replacing Julia's libmpfr with system version (adds float128 for sl2cfoam)..."
+            cp "$JULIA_MPFR" "${JULIA_MPFR}.bak" >>"$LOG" 2>&1
+            SYS_MPFR_REAL=$(readlink -f "$SYS_MPFR")
+            cp "$SYS_MPFR_REAL" "$JULIA_MPFR" >>"$LOG" 2>&1
+            log "  libmpfr replaced (backup at ${JULIA_MPFR}.bak)."
+        else
+            log "  Julia's libmpfr already has float128 support."
+        fi
+    else
+        log "  System libmpfr lacks float128 — skipping replacement."
+    fi
+fi
 
 # -------------------------------------------------------------------
 # 7. Python & JS dependencies
@@ -738,8 +736,8 @@ if [[ -x "$JULIA_DIR/bin/julia" && -d "$SL2C_PREFIX/julia" ]]; then
       fi
     fi
 
-    # Note: there is no separate SL2CfoamGPU package — GPU acceleration comes from CUDA.jl
-    # alongside the standard SL2Cfoam module. The bridge script auto-detects CUDA at runtime.
+    # Note: SL2CfoamGPU is part of sl2cfoam-next's Julia module, not a separate package.
+    # The bridge script (gap16_sl2cfoam_bridge.jl) loads it automatically when CUDA is available.
     log "  GPU packages configured. gap16 bridge will auto-detect and use GPU."
   else
     log "  No NVIDIA GPU detected — gap16 will use CPU (OpenMP, $(nproc) threads)."
@@ -822,7 +820,6 @@ log "Running smoke tests..."
 
 ERRORS=0
 
-log "  [INFO] OS: Ubuntu $UBUNTU_VERSION ($UBUNTU_CODENAME), glibc $GLIBC_VERSION, LTS=$IS_LTS"
 command -v git >/dev/null 2>&1 && log "  [OK] git" || { log "  [FAIL] git"; ERRORS=$((ERRORS+1)); }
 command -v python3 >/dev/null 2>&1 && log "  [OK] python3 ($(python3 --version 2>&1))" || { log "  [FAIL] python3"; ERRORS=$((ERRORS+1)); }
 command -v node >/dev/null 2>&1 && log "  [OK] node $(node --version)" || { log "  [FAIL] node"; ERRORS=$((ERRORS+1)); }
