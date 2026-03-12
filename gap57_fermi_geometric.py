@@ -473,7 +473,7 @@ test("All five coupling quantities derived from d=4 Pascal",
 # The open question list just got shorter
 print("\n  REMAINING OPEN QUESTIONS:")
 print("    1. Particle masses from first principles")
-print("    2. Why 3/13 for Weinberg angle (not yet derived from d)")
+print("    2. Why 3/13 for Weinberg angle (DERIVED in gap58/gap90 via PG(2,F₃))")
 print("    3. α_s running scale selection")
 print("    4. The l=2n ansatz mechanism (gap56)")
 print()

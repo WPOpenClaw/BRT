@@ -64,7 +64,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | Age/Hubble | gap69-70 | 4/4 | BRT age = 13.80 Gyr, Hubble tension geometry |
 | **Null + masses** | **gap71-72** | **74/74** | **Null wall 128=2^7, all SM fermion masses from d=4** |
 | **Gravity + CKM** | **gap73-74** | **49/49** | **G from d=4, full CKM matrix from PG(2,F₃)** |
-| **Hierarchy** | **gap75** | **15/15** | **M_Pl/M*=10^60 from C(5,2)×C(4,2)** |
+| Hierarchy | gap75 | 15/15 | C(5,2)×C(4,2)=60 DERIVED; M_Pl/M*≈10^60.18 EXPLORATORY |
 | **Neutrinos** | **gap76** | **22/22** | **Seesaw M_R=M_Pl×α², PMNS from S₄** |
 | **Strong CP** | **gap77** | **16/16** | **θ_QCD=0 from Hodge *²=+1 at d=4** |
 | **Λ + inflation** | **gap78-79** | **34/34** | **Ω_Λ=11/16, V(φ)=tanh², n_s=0.9653, r=0.0035** |
@@ -117,7 +117,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 
 1. **n_eff scale-dependence:** n_eff=6 at galactic, ~15 at cosmological. Pending sl2cfoam-next.
 2. **Coupling constants CLOSED:** 1/α=137 (gap56, 0.03%); sin²θ_W=3/13 (gap58, 0.19%); G_F=1/(√2·v²) (gap57, 0.18%); α_s≈1/9 (gap55, 5.8%); N_gen=3 (gap55, exact). Radiative correction mechanism for residuals still open.
-3. **Particle masses:** Not predicted from first principles. PG(2, F₃) projective structure (gap58) may provide entry point.
+3. **Particle masses PARTIALLY CLOSED:** gap72 derives all 9 SM fermion masses from Schubert filtration at d=4 (zero free parameters claimed). Caveat: the mass ladder is pattern-promoted-to-derivation — the Schubert cell assignments reproduce observed ratios but the mechanism selecting specific filtration weights is not proven unique. Full first-principles proof of uniqueness remains open.
 
 ## Code Style
 

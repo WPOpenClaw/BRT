@@ -7,9 +7,15 @@ CONTEXT:
   ΛCDM cosmology adds ~6 more.
   A Theory of Everything must derive ALL of them from geometry.
 
-  THIS SCRIPT: Verifies that BRT derives every fundamental parameter
+  THIS SCRIPT: Verifies that BRT derives 21 fundamental SM+cosmo parameters
   from a SINGLE geometric structure: the bounded Poincaré disk at d=4
   with PG(2,F₃) fiber. No free parameters remain.
+
+  SCOPE NOTE: "Everything" refers to the 21 fundamental parameters listed
+  below (gauge couplings, mixing angles, mass scales, cosmological densities).
+  Galaxy rotation curves, neutron star structure, QGP, baryogenesis ODE
+  dynamics, and biology remain phenomenological or illustrative per
+  SOURCE_OF_TRUTH.md and are NOT claimed as derived here.
 
 THE CLOSURE THEOREM:
   Three axioms (boundedness, composition, smoothness) at d=4 produce:

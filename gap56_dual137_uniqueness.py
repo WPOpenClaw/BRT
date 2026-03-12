@@ -429,8 +429,8 @@ print("  │      Dual-137 uniqueness forces n=17 at d=4                 │")
 print("  │    • N_gen = C(d,2)/2 = 3  (gap55)                         │")
 print("  │                                                              │")
 print("  │  CONVERGES (two+ independent routes, < 1% error):          │")
-print("  │    • sin²θ_W ≈ 3/13 = 0.2308  (0.19% from PDG)            │")
-print("  │      (Pascal ratio, not yet derived from d)                 │")
+print("  │    • sin²θ_W = 3/13 = 0.2308  (0.19% from PDG)             │")
+print("  │      (DERIVED from d=4 in gap58/gap90 via PG(2,F₃))       │")
 print("  │                                                              │")
 print("  │  PHENOMENOLOGICAL (single route, > 1% error):              │")
 print("  │    • α_s ≈ 1/(C(6,2)-C(4,2)) = 1/9  (5.8% from PDG)      │")
@@ -521,9 +521,11 @@ result = {
         "open_questions": [
             "The l = 2n ansatz is algebraically natural but not derived",
             "No mechanism connects 'particle count' to Pascal index",
-            "sin²θ_W = 3/13 not yet derived from d",
             "α_s = 1/9 has 5.8% error, needs running-scale argument",
             "G_F has no Pascal decomposition",
+        ],
+        "resolved_since_gap56": [
+            "sin²θ_W = 3/13 DERIVED from d=4 in gap58/gap90 via PG(2,F₃)",
         ],
     },
 }
