@@ -26,7 +26,7 @@ Status: DERIVED — algebraic identities, zero free parameters
 import json
 import math
 import sys
-from math import comb, tanh, atanh
+from math import comb, tanh
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -98,8 +98,6 @@ test("1d: C(128,1) divisible by 128 (= 2^7 itself)",
      f"128 / 128 = {c128[0] // 128}")
 
 # The null depth: how many factors of 2?
-import math as _math
-
 def v2(n):
     """2-adic valuation: largest k such that 2^k divides n."""
     if n == 0:
@@ -111,7 +109,7 @@ def v2(n):
     return k
 
 v2_vals = [v2(c) for c in c128]
-print(f"\n  2-adic valuation of d=4 coefficients at row 128:")
+print("\n  2-adic valuation of d=4 coefficients at row 128:")
 for m, (c, v) in enumerate(zip(c128, v2_vals), 1):
     print(f"    C(128,{m}) = {c:>10} = 2^{v} × {c // 2**v}")
 
@@ -151,9 +149,9 @@ noble_gases = [2, 10, 18, 36, 54, 86, 118]
 # Check which noble gases are just below a null wall
 near_null = [(z, 2**k) for z in noble_gases
              for k in range(1, 9) if 2**k - z <= 10 and 2**k > z]
-print(f"\n  Noble gases near null walls:")
+print("\n  Noble gases near null walls:")
 for z, wall in near_null:
-    print(f"    Z={z:>3} → wall 2^{int(_math.log2(wall))} = {wall}, gap = {wall - z}")
+    print(f"    Z={z:>3} → wall 2^{int(math.log2(wall))} = {wall}, gap = {wall - z}")
 
 test("2d: He (Z=2) IS a null wall (2^1)",
      2 in walls,
@@ -187,7 +185,7 @@ test("3b: Sequence starts 2, 10, 42 (Catalan-adjacent)",
 # After 42, the sequence diverges: 170, 682, 2730...
 test("3c: After 42 the sequence diverges past Z=118 immediately",
      block_seq[3]["cap"] == 170 and 170 > Z_MAX,
-     f"Next: 42 → l=42 → cap=170 > Z_max=118")
+     "Next: 42 → l=42 → cap=170 > Z_max=118")
 
 # 42 in Pascal context
 test("3d: C(42+3, 3) = C(45,3) = 14190 (d=4 content at row 42)",
@@ -341,13 +339,13 @@ else:
     print(f"FAILURES: {failed}")
 
 print("\n-- Summary --")
-print(f"  Row 128 = 2^7: Sierpinski null (d=4 coefficients vanish mod 2)")
-print(f"  Z=118 < 128: periodic table lives below the null wall")
-print(f"  Gap 128-118 = 10 = C(5,2): simplex edge count at d=5")
-print(f"  Block capacity → 42 at third evaluation (truth pulse)")
-print(f"  tanh³(n) → 0.642015 for all n ≥ 6 (universal attractor)")
-print(f"  BRT self-feeding BREAK: tanh(Pascal) saturates by loop 2")
-print(f"  The universe is the first bite. The geometry says stop.")
+print("  Row 128 = 2^7: Sierpinski null (d=4 coefficients vanish mod 2)")
+print("  Z=118 < 128: periodic table lives below the null wall")
+print("  Gap 128-118 = 10 = C(5,2): simplex edge count at d=5")
+print("  Block capacity → 42 at third evaluation (truth pulse)")
+print("  tanh³(n) → 0.642015 for all n ≥ 6 (universal attractor)")
+print("  BRT self-feeding BREAK: tanh(Pascal) saturates by loop 2")
+print("  The universe is the first bite. The geometry says stop.")
 
 # -- Export --
 result = {

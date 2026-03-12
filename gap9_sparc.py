@@ -451,8 +451,8 @@ if __name__ == "__main__":
         accel_frac = mond_wins / n_fit
         print(f"\n  Space vs time partition: {100*density_frac:.0f}% density / "
               f"{100*accel_frac:.0f}% accel")
-        print(f"  Crossover: σ_space = σ_time at r_cross = a₀/(4πG ρ_κ)  [gap47e]")
-        print(f"  Matches 53% triple coincidence (gap48d): geometry, not competition")
+        print("  Crossover: σ_space = σ_time at r_cross = a₀/(4πG ρ_κ)  [gap47e]")
+        print("  Matches 53% triple coincidence (gap48d): geometry, not competition")
 
         # Parameter distributions
         k_vals = np.array([r["k"] for r in geometric_results])
