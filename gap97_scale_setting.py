@@ -686,7 +686,7 @@ pct_h0_proposed = abs(h0_from_proposed_kms - H0_KMS_MPC) / H0_KMS_MPC * 100
 print("  With 10^(60+1/6) ansatz:")
 print(f"    G (predicted) = {g_proposed:.4e} (target: {G_NIST:.4e}, err {abs(g_proposed - G_NIST)/G_NIST*100:.1f}%)")
 print(f"    H0 (given G_NIST) = {h0_from_proposed_kms:.2f} km/s/Mpc (target: {H0_KMS_MPC})")
-print(f"    Note: G and H0 cannot both be predicted -- one constraint, two unknowns")
+print("    Note: G and H0 cannot both be predicted -- one constraint, two unknowns")
 print()
 
 pct_g_proposed = abs(g_proposed - G_NIST) / G_NIST * 100
