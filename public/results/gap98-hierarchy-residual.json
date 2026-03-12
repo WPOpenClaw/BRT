@@ -1,0 +1,63 @@
+{
+  "script": "gap98_hierarchy_residual.py",
+  "title": "The Hierarchy Residual: What IS 0.18?",
+  "domain": "quantum gravity / hierarchy problem / projective geometry",
+  "tier": "light",
+  "status": "EXPLORATORY",
+  "passed": 16,
+  "failed": 4,
+  "total": 20,
+  "exact_values": {
+    "log10_mpl_over_mstar": 60.182008,
+    "tree_level_exponent": 60,
+    "residual": 0.182008,
+    "correction_factor": 1.520577
+  },
+  "best_candidate": {
+    "expression": "log10(3/2) = log10(C(d,2)/C(d,3))",
+    "value": 0.176091,
+    "pct_off": 3.25,
+    "derivation": "Bianchi face correction: C(d,2)/C(d,3) = 3/(d-2) = 3/2 at d=4",
+    "d4_unique": true
+  },
+  "complete_formula": {
+    "expression": "M_Pl/M* = (3/2) * 10^[C(5,2)*C(4,2)]",
+    "predicted_log10": 60.176091,
+    "actual_log10": 60.182008,
+    "final_residual": 0.005917,
+    "within_uncertainty": true
+  },
+  "gap97_comparison": {
+    "gap97_candidate": "1/C(4,2) = 1/6",
+    "gap97_pct_off": 8.43,
+    "gap98_candidate": "log10(3/2)",
+    "gap98_pct_off": 3.25,
+    "improvement_factor": 2.6
+  },
+  "consistency_checks": {
+    "g_from_corrected_hierarchy": 0.0,
+    "g_nist": 6.6743e-11,
+    "g_pct_error": 2.76,
+    "h0_from_corrected_kms": 68.28,
+    "h0_observed_kms": 67.36,
+    "h0_pct_error": 1.4
+  },
+  "failed_hypotheses": {
+    "radiative_log10(1+9/137)": {
+      "value": 0.027632,
+      "pct_off": 84.8,
+      "reason": "Too small by factor ~6.5"
+    },
+    "self_feeding_correction": {
+      "value": "~10^-52",
+      "reason": "Exponentially small -- negligible"
+    }
+  },
+  "search_statistics": {
+    "total_candidates": 82,
+    "within_5pct": 8,
+    "within_3pct": 3,
+    "within_1pct": 2,
+    "expected_within_5pct_by_chance": 1.1
+  }
+}
