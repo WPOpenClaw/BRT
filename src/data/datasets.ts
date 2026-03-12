@@ -165,6 +165,7 @@ export const predictionsData = [
   { prediction: 'GW echoes from BH cores', magnitude: '10⁻³ amplitude', strategy: 'LISA / Einstein Telescope', falsification: 'No echoes detected' },
   { prediction: 'Emergence threshold', magnitude: 'C_e ≥ 0.8', strategy: 'QPTs / cold-atom systems', falsification: 'Emergence below threshold' },
   { prediction: 'Non-thermal Hawking radiation', magnitude: 'ΔT ~ 10⁻⁴ T_H', strategy: 'PBH evaporation signatures', falsification: 'Pure thermal spectrum confirmed' },
+  { prediction: 'r = 0.0035 ± 0.0002', magnitude: 'Convergence band', strategy: 'LiteBIRD / CMB-S4 (2028-29)', falsification: 'r > 0.005 or r < 0.002 at 3σ' },
 ];
 
 // MOND comparison — honest status only.

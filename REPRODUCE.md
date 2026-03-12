@@ -32,6 +32,7 @@ python gap96_gravity_from_geometry.py    # gravity from curvature (31/31)
 python gap101_perturbative_amplitudes.py # Feynman rules from PG(2,F₃) (39/39)
 python gap102_g_h0_single_anchor.py      # H₀ = 67.29 from G (10/10)
 python gap103_omega_b_correction.py      # Ω_b tension = r (20/20)
+python gap104_convergence_band.py        # r robustness across band (19/19)
 ```
 
 Each script:
@@ -97,7 +98,8 @@ RUN python gap37_lie_algebra.py \
  && python gap98_hierarchy_residual.py \
  && python gap101_perturbative_amplitudes.py \
  && python gap102_g_h0_single_anchor.py \
- && python gap103_omega_b_correction.py
+ && python gap103_omega_b_correction.py \
+ && python gap104_convergence_band.py
 
 # Full light pipeline
 CMD ["python", "scripts/run_pipeline.py", "--tier", "light"]
@@ -127,7 +129,7 @@ docker run brt-verify
 
 ```
 BRT/
-├── gap*.py              # 134 self-contained gap scripts (the science)
+├── gap*.py              # 135 self-contained gap scripts (the science)
 ├── scripts/
 │   ├── run_pipeline.py          # Pipeline runner
 │   ├── verify_symbolic_integrity.py  # Integrity checker

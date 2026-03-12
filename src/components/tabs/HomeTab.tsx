@@ -15,6 +15,7 @@ const modelStatus = [
   { domain: 'Periodic table', formula: 'Z=118 from Pascal at d=4; 256=2^(2d) complete', status: 'derived' as const },
   { domain: 'Feynman rules', formula: 'Incidence spectral decomposition; UV finite', status: 'derived' as const },
   { domain: 'Lagrangian', formula: 'L=½(∂σ)²−V₀tanh²(σ), zero free parameters', status: 'derived' as const },
+  { domain: 'Inflation & r', formula: 'r=0.0035±0.0002; convergence band [0.781,0.800]', status: 'derived' as const },
   { domain: 'Galaxy rotation', formula: 'V_BRT = V_bar(1+k·e^{-ΔS})', status: 'phenomenological' as const },
   { domain: 'Neutron stars', formula: 'TOV with BRT corrections', status: 'phenomenological' as const },
 ];
@@ -37,7 +38,7 @@ export default function HomeTab() {
             The unique composition law is tanh, the unique metric is Poincar&eacute;,
             and d=4 is forced by d&sup2;=2&sup1;. The projective plane PG(2,F&sub3;)
             provides the internal geometry: Schubert cells [1,3,9] yield SU(3)&times;SU(2)&times;U(1).
-            Zero free parameters for derived chains. 134 scripts, 1118+ verified tests.
+            Zero free parameters for derived chains. 135 scripts, 1137+ verified tests.
           </CardDescription>
         </CardHeader>
         <CardContent>

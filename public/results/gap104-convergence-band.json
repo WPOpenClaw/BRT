@@ -1,0 +1,54 @@
+{
+  "script": "gap104_convergence_band.py",
+  "title": "The Emergence Convergence Band and r Prediction",
+  "status": "DERIVED (robustness analysis)",
+  "pass_count": 19,
+  "total_count": 19,
+  "key_results": {
+    "threshold_compress": 0.7818063576087741,
+    "threshold_info": 0.7978845608028654,
+    "threshold_d4": 0.8,
+    "band_width": 0.018193642391225895,
+    "r_prediction": 0.0035310941227886684,
+    "r_uncertainty": 1.872078971081265e-05,
+    "r_range": [
+      0.0035170560937881627,
+      0.003554497673209788
+    ],
+    "ns_prediction": 0.9652479784570446,
+    "ns_range": [
+      0.9651314235129328,
+      0.9653179190751445
+    ],
+    "litebird_snr": 3.531094122788668
+  },
+  "convergence_band": {
+    "lower": 0.7818063576087741,
+    "center": 0.7932303061372131,
+    "upper": 0.8,
+    "width": 0.018193642391225895,
+    "sources": [
+      "analytic: tanh(1.050) = departure from linearity",
+      "information: \u221a(2/\u03c0) = half-normal mean of bounded field",
+      "combinatorial: 1 - 1/C(5,1) = complexity window at d=4"
+    ]
+  },
+  "sensitivity_scan": {
+    "0.5": 0.003793266951161687,
+    "0.6": 0.003747318279612522,
+    "0.7": 0.0036694238486098146,
+    "0.75": 0.0036076607571792767,
+    "0.781": 0.003556023468204333,
+    "0.798": 0.003521475945520748,
+    "0.8": 0.0035170560937881627,
+    "0.85": 0.003372487070644551,
+    "0.9": 0.0031076764702189976,
+    "0.95": 0.0024750345534594667
+  },
+  "falsification": {
+    "upper_3sigma": 0.006554497673209788,
+    "lower_3sigma": 0.0005170560937881627,
+    "experiment": "LiteBIRD / CMB-S4",
+    "timeline": "2028-2029"
+  }
+}

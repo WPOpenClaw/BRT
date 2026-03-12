@@ -32,6 +32,7 @@ const derivedResults = [
   { result: 'PMNS \u03B8\u2081\u2082 = 33.39\u00B0', scripts: 'gap87', accuracy: '0.1% from NuFIT', status: 'DERIVED' },
   { result: 'L = \u00BD(\u2202\u03C3)\u00B2 \u2212 V\u2080tanh\u00B2(\u03C3)', scripts: 'gap85, gap88', accuracy: '19/19 + 24/24', status: 'DERIVED' },
   { result: 'Emergence threshold = 0.800', scripts: 'gap39', accuracy: 'Proven', status: 'DERIVED' },
+  { result: 'r = 0.0035 \u00B1 0.0002 (convergence band)', scripts: 'gap104', accuracy: '19/19 PASS', status: 'DERIVED' },
 ];
 
 const openProblems = [
@@ -59,6 +60,12 @@ const openProblems = [
     severity: 'closed',
     color: '#22c55e',
   },
+  {
+    title: 'CLOSED: r Robustness (gap104)',
+    description: 'Three thresholds converge in [0.781, 0.800]: analytic, information-theoretic, combinatorial. r = 0.0035 \u00B1 0.0002 (1.06% spread). Theory provides its own geometric error bar.',
+    severity: 'closed',
+    color: '#22c55e',
+  },
 ];
 
 const comparison = [
@@ -69,9 +76,9 @@ const comparison = [
 ];
 
 const verificationMetrics = [
-  { metric: 'Total gap scripts', value: '134' },
-  { metric: 'Total PASS assertions', value: '1118+' },
-  { metric: 'Derived tests (zero free params)', value: '511 at 100%' },
+  { metric: 'Total gap scripts', value: '135' },
+  { metric: 'Total PASS assertions', value: '1137+' },
+  { metric: 'Derived tests (zero free params)', value: '530+ at 100%' },
   { metric: 'Anchored constants', value: '470+' },
   { metric: 'Drift-zero checks', value: '309 across 26 domains' },
   { metric: 'Verification substrates', value: '12' },
