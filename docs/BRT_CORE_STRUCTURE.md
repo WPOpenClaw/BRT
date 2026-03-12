@@ -208,7 +208,7 @@ The Poincaré metric amplification factor at σ* = atanh(0.800):
 The metric amplifies fluctuations by a factor of ~8. This is
 the threshold where the geometry supports structural complexity.
 
-**Fermion emergence (gap95, 40/40 PASS):**
+**Fermion emergence (gap95, 41/41 PASS):**
 
 At the 0.800 plateau, simultaneously:
 
@@ -480,13 +480,13 @@ python gap38_information_geometry.py # Poincaré uniqueness
 python gap51_pascal_Z118.py          # d=4 uniqueness, Z=118 (20/20)
 
 # Gauge group and couplings
-python gap90_gauge_group_geometry.py # SU(3)×SU(2)×U(1) (28/28)
+python gap90_gauge_geometry.py       # SU(3)×SU(2)×U(1) (28/28)
 python gap56_dual137_uniqueness.py   # 1/α = 137
 python gap58_weinberg_projective.py  # sin²θ_W = 3/13
 
 # Dynamics
 python gap94_gauge_dynamics.py           # F_μν from holonomy (32/32)
-python gap95_fermion_emergence.py        # Fermions at 0.800 (40/40)
+python gap95_fermion_emergence.py        # Fermions at 0.800 (41/41)
 python gap96_gravity_from_geometry.py    # Gravity from curvature (31/31)
 
 # Scale setting
@@ -494,8 +494,8 @@ python gap97_scale_setting.py            # Hierarchy exponent (26/26)
 python gap98_hierarchy_residual.py       # M_Pl/M* prefactor (16/20)
 
 # Cosmology
-python gap78_dark_energy_geometry.py     # Ω_Λ = 11/16 (18/18)
-python gap79_inflation_geometry.py       # n_s, r (16/16)
+python gap78_cosmological_constant.py    # Ω_Λ = 11/16 (16/16)
+python gap79_inflation_tanh.py           # n_s, r (18/18)
 
 # Three closures (March 2026)
 python gap101_perturbative_amplitudes.py # Feynman rules (39/39)
@@ -512,7 +512,7 @@ results to JSON.
 
 ---
 
-*Document version: 2026-03-12 (updated). Generated from 134 gap scripts,
-1118+ verified tests, zero free parameters for derived chains.
-3/5 open problems closed (amplitudes, H₀, Ω_b). Remaining: fermion mass uniqueness.
-Canonical reference: docs/SOURCE_OF_TRUTH.md.*
+*Document version: 2026-03-12 (computation-verified). Pipeline: 116/117 PASS.
+Generated from 134 gap scripts, 1118+ verified tests, zero free parameters
+for derived chains. 3/5 open problems closed (amplitudes, H₀, Ω_b).
+Remaining: fermion mass uniqueness. Canonical reference: docs/SOURCE_OF_TRUTH.md.*

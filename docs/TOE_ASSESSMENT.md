@@ -32,7 +32,7 @@ have been closed by geometric derivation:
    Yang-Mills action = Sum tanh^2(holonomy) over PG(2,F_3) triangles.
    Same function as BRT scalar potential.
 
-2. **Fermion emergence** (gap95, 40/40 PASS):
+2. **Fermion emergence** (gap95, 41/41 PASS):
    Spinors + chirality + 3 generations + Yukawa couplings emerge
    at the 0.800 plateau from d=4 + PGL(3,F_3) double cover.
 
@@ -94,7 +94,7 @@ arguments on the same geometry (PG(2,F_3)).
 | Emergence threshold = 0.800 | gap39 | Proven | **DERIVED** |
 | Bounded Friedmann (bounce) | gap29 | 10/10 PASS | **DERIVED** |
 | F_uv from PG(2,F_3) holonomy | gap94 | 32/32 PASS | **DERIVED** |
-| Fermions at 0.800 plateau | gap95 | 40/40 PASS | **DERIVED** |
+| Fermions at 0.800 plateau | gap95 | 41/41 PASS | **DERIVED** |
 | Gravity from Poincare curvature | gap96 | 31/31 PASS | **DERIVED** |
 | Hierarchy exponent N_e = 60 = C(5,2)×C(4,2) | gap97 | 26/26 PASS | **DERIVED** |
 | M_Pl/M* = (137/90) × 10^60 | gap98 | 16/20 PASS | **EXPLORATORY** |
@@ -207,9 +207,10 @@ framework that catches the failure and reports truth = 0.
 
 | Metric | Value |
 |--------|-------|
-| Total gap scripts | 103 |
+| Total gap scripts | 134 |
+| Pipeline (light tier) | 116/117 PASS (computation-verified 2026-03-12) |
 | Total PASS assertions | 1118+ |
-| Derived tests (zero free params) | 569+ at 100% |
+| Derived tests (zero free params) | 511+ at 100% |
 | Anchored constants | 470+ |
 | Drift-zero checks | 309 across 26 domains |
 | Verification substrates | 12 |
