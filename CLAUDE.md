@@ -6,14 +6,16 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **111 gap scripts + 6 utility** (117 total root Python files)
+- **115 gap scripts + 6 utility** (121 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
 - **Cosmology closure:** Ω_Λ=11/16 (gap78), n_s=0.9653 (gap79), Ω_b=5/96 (gap80), Ω_DM=25/96 (gap81)
+- **Lagrangian:** L=(1/2)(∂σ)²−V₀tanh²(σ), zero free parameters (gap85, 19/19 PASS)
+- **Falsifiable predictions:** r=0.0035 (LiteBIRD/CMB-S4 by 2029), 7 novel tests (gap86, 13/13 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
-- **Pipeline:** 685/685 verified tests at 100% across gap35-82.
+- **Pipeline:** 717/717 verified tests at 100% across gap35-86.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index
@@ -63,6 +65,10 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Baryogenesis** | **gap80** | **18/18** | **Ω_b=5/96, η~5.3e-10 from Sakharov+d=4** |
 | **Dark matter** | **gap81** | **16/16** | **Ω_DM=25/96, a₀=cH₀/6, DM/baryon=5** |
 | **Z=128 extended** | **gap82** | **26/26** | **128=118+C(5,2), DM mass ratio≈C(5,2)×C(4,2)=60** |
+| Pascal single loop | gap83 | 16/16 | 1-loop self-consumption in 42 seconds |
+| Ancient geometry | gap84 | 37/37 | 7 civilizations, same structural numbers as BRT |
+| **Lagrangian** | **gap85** | **19/19** | **L=(1/2)(∂σ)²-V₀tanh²(σ), zero free parameters** |
+| **Falsifiable** | **gap86** | **13/13** | **r=0.0035, θ_QCD=0, no WIMP, Σm_ν=0.023 eV** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
