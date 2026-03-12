@@ -66,7 +66,7 @@ arguments on the same geometry (PG(2,F_3)).
 | Omega_DM = 25/96 | gap81 | 0.11% from Planck | **DERIVED** |
 | Omega_b = 5/96 | gap80 | 7.2% from Planck | **DERIVED** |
 | n_s = 1 - 2/60 | gap79 | 0.19% from Planck | **DERIVED** |
-| r = 0.0033 | gap79 | Prediction | **DERIVED** |
+| r = 0.0035 | gap79 | Prediction | **DERIVED** |
 | theta_QCD = 0 | gap77 | Prediction | **DERIVED** |
 | PMNS theta_12 = 33.39 deg | gap87 | 0.1% from NuFIT | **DERIVED** |
 | PMNS theta_23 = arcsin(sqrt(15/26)) | gap92 | 0.5% from NuFIT | **DERIVED** |

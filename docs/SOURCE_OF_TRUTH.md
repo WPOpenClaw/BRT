@@ -1514,7 +1514,7 @@ All three Sakharov conditions are geometric consequences of d=4:
 
 Baryon fraction: Ω\_b/Ω\_m = 1/C(4,2) = 1/6. Baryons occupy 1 edge of the simplex; dark matter the other 5.
 
-Ω\_b = 5/96 = 0.05208 (observed: 0.0493, 5.6% error). η = 6.85×10⁻¹⁰ from Ω\_b (observed: 6.12×10⁻¹⁰, 12% error).
+Ω\_b = 5/96 = 0.05208 (observed: 0.0493, 5.6% error). η = 6.473×10⁻¹⁰ from Ω\_b (observed: 6.12×10⁻¹⁰, 5.8% error).
 
 **Status:** DERIVED for Sakharov conditions + SM dof + baryon fraction. EXPLORATORY for η prediction. 18/18 PASS.
 

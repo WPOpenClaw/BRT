@@ -55,7 +55,7 @@ No horizon, no singularity, no divergence. The path integral measure in
 | sin²θ_W | 3/13 | 0.23122 | 0.19% match |
 | Ω_Λ | 11/16 | 0.6889 | 0.20% match |
 | Ω_DM | 25/96 | 0.2607 | 0.11% match |
-| r (tensor/scalar) | 0.0033 | < 0.036 | Testable by LiteBIRD |
+| r (tensor/scalar) | 0.0035 | < 0.036 | Testable by LiteBIRD |
 | θ_QCD | 0 | < 10⁻¹⁰ | Testable by nEDM |
 
 **21 parameters from d = 4. Zero free. 98 scripts. 1007+ tests.**
