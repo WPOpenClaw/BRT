@@ -58,12 +58,20 @@ No horizon, no singularity, no divergence. The path integral measure in
 | r (tensor/scalar) | 0.0033 | < 0.036 | Testable by LiteBIRD |
 | θ_QCD | 0 | < 10⁻¹⁰ | Testable by nEDM |
 
-**21 parameters from d = 4. Zero free. 96 scripts. 965+ tests.**
+**21 parameters from d = 4. Zero free. 98 scripts. 1007+ tests.**
+
+## Scale Setting
+
+The hierarchy exponent N_e = 60 = C(5,2)×C(4,2) is DERIVED (gap97, 26/26 PASS).
+The prefactor log₁₀(137/90) = 0.1825 matches the observed residual 0.1820
+to 0.26%, giving M_Pl/M* = (137/90) × 10^60 where 90 = |Cell₂| × C(5,2)
+(gap98, EXPLORATORY). Full proof of the prefactor remains open.
 
 ## What Remains Open
 
-G and H₀ numerical values. Fermion mass uniqueness proof. Feynman rules.
-Full perturbation theory. These define the second-paper roadmap.
+G and H₀ numerical values (hierarchy nearly closed). Fermion mass
+uniqueness proof. Feynman rules. Full perturbation theory.
+These define the second-paper roadmap.
 
 ## Verification
 
