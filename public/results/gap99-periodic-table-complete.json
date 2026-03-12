@@ -1,0 +1,105 @@
+{
+  "script": "gap99_periodic_table_complete.py",
+  "domain": "combinatorics + atomic + nuclear + cosmology",
+  "status": "DERIVED for periodic structure; EXPLORATORY for magic numbers",
+  "tests": {
+    "passed": 42,
+    "failed": 0,
+    "total": 42
+  },
+  "periodic_table": {
+    "Z_max": 118,
+    "periods": 7,
+    "period_lengths": [
+      2,
+      8,
+      8,
+      18,
+      18,
+      32,
+      32
+    ],
+    "noble_gases": [
+      2,
+      10,
+      18,
+      36,
+      54,
+      86,
+      118
+    ],
+    "block_capacities": {
+      "s": 2,
+      "p": 6,
+      "d": 10,
+      "f": 14
+    },
+    "mechanism": "Pascal width-4 window: 2(2l+1) = C(l+3,2) - C(l-1,2)"
+  },
+  "anti_periodic_table": {
+    "anti_elements": 118,
+    "mechanism": "CPT = Poincar\u00e9 isometry (\u03c3 \u2192 -\u03c3)",
+    "annihilation": "tanh(\u03c3) \u2295 tanh(-\u03c3) = tanh(0) = 0 = vacuum"
+  },
+  "dark_modes": {
+    "count": 10,
+    "mechanism": "C(5,2) = 4-simplex edges, non-orbital",
+    "total_with_dark": 128
+  },
+  "total_census": {
+    "matter": 128,
+    "antimatter": 128,
+    "total": 256,
+    "clifford_dimension": "2^(2d) = 2^8 = 256"
+  },
+  "nuclear_magic_numbers": {
+    "observed": [
+      2,
+      8,
+      20,
+      28,
+      50,
+      82,
+      126
+    ],
+    "d4_expressions": [
+      "2 = C(2,2)",
+      "8 = 2+6 = sum of first 2 HO shells",
+      "20 = C(C(4,2),3) = C(6,3)",
+      "28 = C(2d,2) = C(8,2)",
+      "50 = C(5,2)\u00b2/2",
+      "82 = C(5,2)\u00b2/2 + 2^(d+1)",
+      "126 = 3\u00d742 = N_gen \u00d7 Pascal truth pulse = C(2d+1,d)"
+    ],
+    "magic_gaps": [
+      6,
+      12,
+      8,
+      22,
+      32,
+      44
+    ],
+    "gap_meanings": [
+      "6 = C(4,2) = tetrahedron faces",
+      "12 = gauge boson count",
+      "8 = 2^(d-1)",
+      "22 = 2\u00d711",
+      "32 = 2^(d+1)",
+      "44 = 4\u00d711"
+    ]
+  },
+  "stability": {
+    "last_stable_Z": 82,
+    "stable_fraction": 0.6949,
+    "omega_lambda": 0.6875,
+    "agreement": "0.0074"
+  },
+  "predictions": [
+    "No element beyond Z=118 with measurable lifetime",
+    "Elements 119-128 are dark geometric modes",
+    "Anti-hydrogen matches hydrogen to CPT precision",
+    "Stable/total ratio \u2248 \u03a9_\u039b",
+    "Island of stability bounded at Z=126 (magic)"
+  ],
+  "finding": "Complete periodic table from d=4: 118 elements (Pascal), 118 anti-elements (CPT), 10+10 dark modes (C(5,2) simplex edges), total 256 = 2^(2d) = Cl(4). Nuclear magic numbers 2,8,20,28,50,82,126 all expressible in d=4 combinatorics. Magic 126 = 3\u00d742 = N_gen \u00d7 Pascal truth pulse = C(9,4). Stability boundary Z=82 = magic number, 82/118 \u2248 \u03a9_\u039b = 11/16 to 1%. Vacuum (\u03c3=0) IS flat spacetime."
+}
