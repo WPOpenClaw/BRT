@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **121 gap scripts + 6 utility** (127 total root Python files)
+- **127 gap scripts + 6 utility** (133 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
@@ -19,9 +19,13 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Gauge group:** SU(3)×SU(2)×U(1) from PG(2,F₃) Schubert [1,3,9]; 12=13-1 gauge bosons; anomaly cancellation requires N_c=3 (gap90, 28/28 PASS)
 - **Geometric closure:** 21 SM+cosmo parameters from d=4 alone, zero free; d=4 NECESSARY and SUFFICIENT (gap91, 33/33 PASS)
 - **Quantum geometry:** θ₂₃=15/26 (0.5% NuFIT); Δ(1/α)=9=|Cell₂|; path integral flat in ΔS (gap92, 26/26 PASS)
+- **Gauge dynamics:** F_μν from PG(2,F₃) holonomy; Yang-Mills = tanh²(H) (gap94, 32/32 PASS)
+- **Fermion emergence:** Spinors + chirality + 3 gens + Yukawa at ΔS=0.800 plateau (gap95, 40/40 PASS)
+- **Gravity:** Einstein equations from Poincaré curvature; singularities impossible (gap96, 31/31 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
-- **Pipeline:** 862/862 verified tests at 100% across gap35-92.
+- **Pipeline:** 965+/965+ verified tests across gap35-96.
+- **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index
@@ -31,11 +35,11 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `src/` | React 19 frontend (29 tabs, 6 groups). See `src/CLAUDE.md` |
 | `scripts/` | Pipeline, export, verification. See `scripts/CLAUDE.md` |
 | `server/` | Express API (:3001) + Ollama bridge |
-| `docs/` | SOURCE_OF_TRUTH, VERIFICATION_REPORT, AI_ORIGIN |
+| `docs/` | SOURCE_OF_TRUTH, BRT_CORE_STRUCTURE, TECHNICAL_SUMMARY, TOE_ASSESSMENT, figures/ |
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 111 gap scripts + 6 utility |
+| Root `*.py` | 127 gap scripts + 6 utility |
 
 ## Script Series (111 scripts)
 
@@ -81,6 +85,10 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Gauge geometry** | **gap90** | **28/28** | **SU(3)×SU(2)×U(1) from PG(2,F₃) Schubert [1,3,9]; 12=13-1 bosons** |
 | **Geometric closure** | **gap91** | **33/33** | **21 SM+cosmo params from d=4; NECESSARY + SUFFICIENT; 0 free** |
 | **Quantum geometry** | **gap92** | **26/26** | **θ₂₃=15/26 (0.5%); Δ(1/α)=9=|Cell₂|; flat measure in ΔS** |
+| Forward-looking edges | gap93 | 25/25 | Random vs sequential eating, hypercube loops, AI reasoning bounds |
+| **Gauge dynamics** | **gap94** | **32/32** | **F_μν from PG(2,F₃) holonomy; Yang-Mills = tanh²(H); same function** |
+| **Fermion emergence** | **gap95** | **40/40** | **Spinors + chirality + Yukawa at 0.800; 16/gen = 2^d; 3 gens from χ=6** |
+| **Gravity from geometry** | **gap96** | **31/31** | **Einstein from Poincaré curvature; no singularity; AdS/CFT built in** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
@@ -115,9 +123,13 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 
 ## Open Research Questions
 
-1. **n_eff scale-dependence:** n_eff=6 at galactic, ~15 at cosmological. Pending sl2cfoam-next.
-2. **Coupling constants CLOSED:** 1/α=137 (gap56, 0.03%); sin²θ_W=3/13 (gap58, 0.19%); G_F=1/(√2·v²) (gap57, 0.18%); α_s≈1/9 (gap55, 5.8%); N_gen=3 (gap55, exact). Radiative correction mechanism for residuals still open.
-3. **Particle masses PARTIALLY CLOSED:** gap72 derives all 9 SM fermion masses from Schubert filtration at d=4 (zero free parameters claimed). Caveat: the mass ladder is pattern-promoted-to-derivation — the Schubert cell assignments reproduce observed ratios but the mechanism selecting specific filtration weights is not proven unique. Full first-principles proof of uniqueness remains open.
+1. **G and H₀ from first principles:** Hierarchy exponent 60=C(5,2)×C(4,2) is derived (gap75); numerical value of G still requires M* precision. H₀ follows from Friedmann + Ω values but t₀ is input. Gap97 attempts scale-setting.
+2. **Fermion mass uniqueness:** gap72 derives all 9 masses from Schubert filtration (zero free parameters claimed). Caveat: pattern-promoted-to-derivation — uniqueness of filtration weights not proven.
+3. **Perturbative amplitudes:** No Feynman rules or S-matrix yet. Develop perturbation theory in atanh coordinate from gap94 holonomy.
+4. **n_eff scale-dependence:** n_eff=6 at galactic, ~15 at cosmological. Pending sl2cfoam-next.
+5. **Ω_b tension:** 5/96=0.0521 vs Planck 0.0486 (7.2%). Largest discrepancy. If excluded at 3σ, baryon counting fails.
+6. **Coupling constants CLOSED:** 1/α=137 (0.03%); sin²θ_W=3/13 (0.19%); G_F (0.18%); α_s≈1/9 (5.8%). Radiative correction mechanism for 0.036 residual in 1/α still open.
+7. **Dynamics CLOSED:** Gauge (gap94), fermions (gap95), gravity (gap96) all derived from tanh on PG(2,F₃).
 
 ## Code Style
 
