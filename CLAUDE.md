@@ -6,10 +6,11 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **130 gap scripts + 6 utility** (136 total root Python files)
+- **131 gap scripts + 6 utility** (137 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
+- **Frontier closure:** 6 geometric insights; residual=log₁₀(137/90), Ω_b tension=r, incidence=propagator (gap100, 24/24 PASS)
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
 - **Cosmology closure:** Ω_Λ=11/16 (gap78), n_s=0.9653 (gap79), Ω_b=5/96 (gap80), Ω_DM=25/96 (gap81)
 - **Lagrangian:** L=(1/2)(∂σ)²−V₀tanh²(σ), zero free parameters (gap85, 19/19 PASS)
@@ -25,7 +26,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Gravity:** Einstein equations from Poincaré curvature; singularities impossible (gap96, 31/31 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
-- **Pipeline:** 965+/965+ verified tests across gap35-96.
+- **Pipeline:** 989+/989+ verified tests across gap35-100.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -93,6 +94,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Scale setting** | **gap97** | **26/26** | **Hierarchy exponent 60=C(5,2)×C(4,2) DERIVED** |
 | Hierarchy residual | gap98 | 16/20 | M_Pl/M*=(137/90)×10^60 (0.26% match, EXPLORATORY) |
 | **Complete periodic table** | **gap99** | **42/42** | **118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4** |
+| **Frontier closure** | **gap100** | **24/24** | **6 insights: residual=log₁₀(137/90), G·H₀² conjugacy, incidence=propagator, Bruhat forces masses, Ω_b=r** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
