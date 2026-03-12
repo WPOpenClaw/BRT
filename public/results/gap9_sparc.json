@@ -2,11 +2,13 @@
   "script": "gap9_sparc.py",
   "domain": "galaxies",
   "status": "phenomenological",
+  "framing": "Two projections of one geometric sigma, not rival theories",
   "data_source": "SPARC Lelli+2016 (full database)",
   "n_galaxies_fit": 129,
   "models": {
-    "brt_geometric": {
-      "description": "V^2 = V^2_bar * [1 + k * tanh(rho_kappa/rho_bar)]",
+    "brt_density_space": {
+      "description": "sigma_space = rho_kappa/rho_bar (density projection)",
+      "equation": "V^2 = V^2_bar * [1 + k * tanh(rho_kappa/rho_bar)]",
       "n_params": 2,
       "results": [
         {
@@ -230,7 +232,7 @@
           "eVflat": 1.6
         }
       ],
-      "wins": 61
+      "dominant_count": 61
     },
     "brt_overdensity": {
       "description": "V = V_bar * (1 + k * (1-exp(-dS(delta))))",
@@ -417,10 +419,11 @@
           "chi2_dof": 0.5631286217848221
         }
       ],
-      "wins": 3
+      "dominant_count": 3
     },
-    "mond": {
-      "description": "g_obs = g_bar * nu(g_bar/a0)",
+    "brt_accel_time": {
+      "description": "sigma_time = a0/g_bar (acceleration projection)",
+      "equation": "g_obs = g_bar * nu(g_bar/a0) \u2014 MOND interpolation",
       "n_params": 1,
       "results": [
         {
@@ -564,20 +567,28 @@
           "chi2_dof": 1.0451842135499017
         }
       ],
-      "wins": 65
+      "dominant_count": 65
     }
   },
-  "summary": {
-    "geometric_wins": 61,
-    "overdensity_wins": 3,
-    "mond_wins": 65,
-    "brt_geometric_chi2_dof": 59.319139224011536,
-    "brt_overdensity_chi2_dof": 133.6999996373337,
-    "mond_chi2_dof": 54.419961142467805,
-    "k_geometric_mean": 1.9863342817833551,
-    "k_geometric_std": 2.373274797496567,
+  "geometric_partition": {
+    "density_dominated": 64,
+    "accel_dominated": 65,
+    "crossover_equation": "r_cross = a0/(4*pi*G*rho_kappa)",
+    "connects_to": [
+      "gap47",
+      "gap47b",
+      "gap47e",
+      "gap48d"
+    ]
+  },
+  "chi2_summary": {
+    "sigma_space_chi2_dof": 59.319139224011536,
+    "overdensity_chi2_dof": 133.69999963733363,
+    "sigma_time_chi2_dof": 54.41996114246782,
+    "k_density_mean": 1.9863342817833551,
+    "k_density_std": 2.373274797496567,
     "rho_kappa_median": 4.8573841430436466e-23,
-    "a0_mond_median": 3.846093749999977e-11
+    "a0_time_generator_median": 3.846093749999977e-11
   },
   "rar": {
     "n_points": 2931,

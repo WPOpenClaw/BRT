@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "total_wall_clock_s": 0.002,
+  "total_wall_clock_s": 0.001,
   "hypothesis": "deltaS_eff = deltaS_LQG * (M_Pl/M_star) * f(z)",
   "inputs": {
     "M_Pl_eV": 1.2208901282098642e+28,
