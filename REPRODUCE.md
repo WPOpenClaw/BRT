@@ -25,9 +25,9 @@ Every gap script is self-contained. No cross-imports. No database.
 ```bash
 python gap37_lie_algebra.py              # tanh uniqueness (16/16)
 python gap51_pascal_Z118.py              # d=4, Z=118 (20/20)
-python gap90_gauge_group_geometry.py     # gauge group (28/28)
+python gap90_gauge_geometry.py           # gauge group (28/28)
 python gap94_gauge_dynamics.py           # Yang-Mills from holonomy (32/32)
-python gap95_fermion_emergence.py        # fermions at 0.800 (40/40)
+python gap95_fermion_emergence.py        # fermions at 0.800 (41/41)
 python gap96_gravity_from_geometry.py    # gravity from curvature (31/31)
 python gap101_perturbative_amplitudes.py # Feynman rules from PG(2,F₃) (39/39)
 python gap102_g_h0_single_anchor.py      # H₀ = 67.29 from G (10/10)
@@ -44,7 +44,7 @@ Each script:
 ## Run the Full Pipeline
 
 ```bash
-# Light tier: 70+ scripts, ~15 min
+# Light tier: 117 scripts, ~12 min
 python scripts/run_pipeline.py --tier light
 
 # Export all results to JSON
@@ -118,7 +118,7 @@ docker run brt-verify
 |------|---------|------|----------------|
 | `integrity` | 1 | < 1s | SHA256 chain, symbolic anchors |
 | `core` | 11 | < 30s | Uniqueness theorems + key derivations + closures |
-| `light` | 70+ | ~15 min | All derived + phenomenological scripts |
+| `light` | 117 | ~12 min | All derived + phenomenological scripts |
 | `full` | 134 | ~30 min | Everything including exploratory |
 
 ---

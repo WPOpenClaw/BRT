@@ -10,7 +10,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
-- **Frontier closure:** 6 geometric insights; residual=log₁₀(137/90), Ω_b tension=r, incidence=propagator (gap100, 24/24 PASS)
+- **Frontier closure:** 6 geometric insights; residual=log₁₀(137/90), Ω_b tension=r, incidence=propagator (gap100, 27/27 PASS)
 - **Perturbative amplitudes:** Feynman rules from PG(2,F₃) incidence spectral decomposition; UV finite (gap101, 39/39 PASS)
 - **H₀ prediction:** H₀=67.29 km/s/Mpc from G_NIST via 137/90 conjugacy, 0.1σ from Planck (gap102, 10/10 PASS)
 - **Ω_b correction:** tension = r = 0.0035; corrected Ω_b=0.04858, 0.03% from Planck (gap103, 20/20 PASS)
@@ -25,7 +25,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Geometric closure:** 21 SM+cosmo parameters from d=4 alone, zero free; d=4 NECESSARY and SUFFICIENT (gap91, 33/33 PASS)
 - **Quantum geometry:** θ₂₃=15/26 (0.5% NuFIT); Δ(1/α)=9=|Cell₂|; path integral flat in ΔS (gap92, 26/26 PASS)
 - **Gauge dynamics:** F_μν from PG(2,F₃) holonomy; Yang-Mills = tanh²(H) (gap94, 32/32 PASS)
-- **Fermion emergence:** Spinors + chirality + 3 gens + Yukawa at ΔS=0.800 plateau (gap95, 40/40 PASS)
+- **Fermion emergence:** Spinors + chirality + 3 gens + Yukawa at ΔS=0.800 plateau (gap95, 41/41 PASS)
 - **Gravity:** Einstein equations from Poincaré curvature; singularities impossible (gap96, 31/31 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
@@ -92,12 +92,12 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Quantum geometry** | **gap92** | **26/26** | **θ₂₃=15/26 (0.5%); Δ(1/α)=9=|Cell₂|; flat measure in ΔS** |
 | Forward-looking edges | gap93 | 25/25 | Random vs sequential eating, hypercube loops, AI reasoning bounds |
 | **Gauge dynamics** | **gap94** | **32/32** | **F_μν from PG(2,F₃) holonomy; Yang-Mills = tanh²(H); same function** |
-| **Fermion emergence** | **gap95** | **40/40** | **Spinors + chirality + Yukawa at 0.800; 16/gen = 2^d; 3 gens from χ=6** |
+| **Fermion emergence** | **gap95** | **41/41** | **Spinors + chirality + Yukawa at 0.800; 16/gen = 2^d; 3 gens from χ=6** |
 | **Gravity from geometry** | **gap96** | **31/31** | **Einstein from Poincaré curvature; no singularity; AdS/CFT built in** |
 | **Scale setting** | **gap97** | **26/26** | **Hierarchy exponent 60=C(5,2)×C(4,2) DERIVED** |
 | Hierarchy residual | gap98 | 16/20 | M_Pl/M*=(137/90)×10^60 (0.26% match, EXPLORATORY) |
 | **Complete periodic table** | **gap99** | **42/42** | **118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4** |
-| **Frontier closure** | **gap100** | **24/24** | **6 insights: residual=log₁₀(137/90), G·H₀² conjugacy, incidence=propagator, Bruhat forces masses, Ω_b=r** |
+| **Frontier closure** | **gap100** | **27/27** | **6 insights: residual=log₁₀(137/90), G·H₀² conjugacy, incidence=propagator, Bruhat forces masses, Ω_b=r** |
 | **Perturbative amplitudes** | **gap101** | **39/39** | **Feynman rules from incidence spectral decomposition; UV finite; eigenvalues {4,±√3}** |
 | **H₀ prediction** | **gap102** | **10/10** | **H₀=67.29 km/s/Mpc from G_NIST via 137/90 conjugacy (0.1σ Planck)** |
 | **Ω_b correction** | **gap103** | **20/20** | **Ω_b tension = r = 0.0035 (99.5%); corrected Ω_b = 0.04858 (0.03% Planck)** |

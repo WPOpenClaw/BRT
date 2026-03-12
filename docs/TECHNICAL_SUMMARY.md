@@ -95,7 +95,7 @@ no-go theorem for alternatives is needed.
 git clone https://github.com/WPOpenClaw/BRT.git && cd BRT
 pip install numpy && python scripts/verify_symbolic_integrity.py
 python gap94_gauge_dynamics.py           # 32/32 PASS
-python gap95_fermion_emergence.py        # 40/40 PASS
+python gap95_fermion_emergence.py        # 41/41 PASS
 python gap96_gravity_from_geometry.py    # 31/31 PASS
 python gap101_perturbative_amplitudes.py # 39/39 PASS
 python gap102_g_h0_single_anchor.py      # 10/10 PASS
