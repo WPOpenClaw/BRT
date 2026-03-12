@@ -1,0 +1,37 @@
+{
+  "script": "gap95_fermion_emergence.py",
+  "title": "Fermion Fields from the Emergence Plateau",
+  "status": "DERIVED for group theory; EXPLORATORY for physical interpretation",
+  "pass_count": 41,
+  "total_count": 41,
+  "key_results": {
+    "emergence_threshold": 0.8,
+    "sigma_star": 1.0986122886681098,
+    "spinor_dim_d4": 4,
+    "chiral_dim": 2,
+    "PGL3F3_order": 5616,
+    "double_cover_order": 11232,
+    "euler_characteristic": 6,
+    "N_gen_from_euler": 3,
+    "yukawa_triple": 1,
+    "fermions_per_gen": 16,
+    "total_fermions": 48,
+    "complexity_window": 0.19999999999999996,
+    "pascal_loop_caps": [
+      2,
+      10,
+      42,
+      170
+    ],
+    "d4_derived_params": {
+      "N_gen": 3,
+      "Weyl_dim": 4,
+      "fermions_per_gen": 16,
+      "Lorentz_dim": 6,
+      "PG_points": 13,
+      "gauge_bosons": 12,
+      "Euler_char": 6,
+      "alpha_inv": 137
+    }
+  }
+}
