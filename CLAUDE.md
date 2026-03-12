@@ -6,16 +6,19 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **115 gap scripts + 6 utility** (121 total root Python files)
+- **118 gap scripts + 6 utility** (124 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
 - **Cosmology closure:** Ω_Λ=11/16 (gap78), n_s=0.9653 (gap79), Ω_b=5/96 (gap80), Ω_DM=25/96 (gap81)
 - **Lagrangian:** L=(1/2)(∂σ)²−V₀tanh²(σ), zero free parameters (gap85, 19/19 PASS)
 - **Falsifiable predictions:** r=0.0035 (LiteBIRD/CMB-S4 by 2029), 7 novel tests (gap86, 13/13 PASS)
+- **PMNS from geometry:** θ₁₂=33.39° (0.1%), θ₁₃=9.10° (6.5%), δ_CP=207.7° from dual PG(2,F₃) Schubert cells (gap87, 20/20 PASS)
+- **Axiom→Lagrangian:** 3 axioms → 7 theorems → L=(1/2)(∂σ)²−V₀tanh²(σ), explicit chain (gap88, 24/24 PASS)
+- **Coupling unification:** ALL couplings at Q*=1/α≈137 GeV; α_s residual explained by QCD running (gap89, 14/14 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
-- **Pipeline:** 717/717 verified tests at 100% across gap35-86.
+- **Pipeline:** 775/775 verified tests at 100% across gap35-89.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index
@@ -69,6 +72,9 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | Ancient geometry | gap84 | 37/37 | 7 civilizations, same structural numbers as BRT |
 | **Lagrangian** | **gap85** | **19/19** | **L=(1/2)(∂σ)²-V₀tanh²(σ), zero free parameters** |
 | **Falsifiable** | **gap86** | **13/13** | **r=0.0035, θ_QCD=0, no WIMP, Σm_ν=0.023 eV** |
+| **PMNS Schubert** | **gap87** | **20/20** | **θ₁₂=33.39° (0.1%), θ₁₃=9.10°, δ_CP=π+2π/13 from dual PG(2,F₃)** |
+| **Axiom→Lagrangian** | **gap88** | **24/24** | **3 axioms → 7 theorems → L, explicit derivation chain** |
+| **Coupling unification** | **gap89** | **14/14** | **All couplings at Q*=1/α≈137 GeV, α_s running explains 5.8%** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
