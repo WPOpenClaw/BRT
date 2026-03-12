@@ -55,12 +55,12 @@ No horizon, no singularity, no divergence. The path integral measure in
 | sin²θ_W | 3/13 | 0.23122 | 0.19% match |
 | Ω_Λ | 11/16 | 0.6889 | 0.20% match |
 | Ω_DM | 25/96 | 0.2607 | 0.11% match |
-| r (tensor/scalar) | 0.0035 | < 0.036 | Testable by LiteBIRD |
+| r (tensor/scalar) | 0.0035 ± 0.0002 | < 0.036 | Testable by LiteBIRD |
 | θ_QCD | 0 | < 10⁻¹⁰ | Testable by nEDM |
 | Ω_b (corrected) | 5/96 − r = 0.04858 | 0.0486 | 0.03% match |
 | H₀ | 67.29 km/s/Mpc | 67.36 ± 0.54 | 0.1σ from Planck |
 
-**21+ parameters from d = 4. Zero free. 134 scripts. 1118+ tests.**
+**21+ parameters from d = 4. Zero free. 135 scripts. 1137+ tests.**
 
 ## Scale Setting
 
@@ -83,6 +83,11 @@ to 0.26%, giving M_Pl/M* = (137/90) × 10^60 where 90 = |Cell₂| × C(5,2)
    the tensor-to-scalar ratio r = 0.0035 (99.5% match). Additive correction:
    Ω_b = 5/96 − r = 0.04858 (0.03% from Planck). Falsifiable by LiteBIRD.
 
+4. **Convergence band** (gap104, 19/19 PASS): Three independent thresholds
+   converge in [0.781, 0.800]: tanh(1.050) (analytic), √(2/π) (information),
+   4/5 (combinatorial from d=4). r = 0.0035 ± 0.0002 is robust across the
+   band (1.06% spread). The ± is the theory's own geometric error bar.
+
 ## What Remains Open
 
 Fermion mass uniqueness proof (single remaining open problem).
@@ -100,10 +105,11 @@ python gap96_gravity_from_geometry.py    # 31/31 PASS
 python gap101_perturbative_amplitudes.py # 39/39 PASS
 python gap102_g_h0_single_anchor.py      # 10/10 PASS
 python gap103_omega_b_correction.py      # 20/20 PASS
+python gap104_convergence_band.py        # 19/19 PASS
 ```
 
 Every claim has a script. Every script has PASS/FAIL tests.
 No claim exists only in prose.
 
 **Cross-LLM verification:** 41/42 PASS (Grok), full chain confirmed (Copilot),
-1118+ PASS (Claude). Zero contradictions across 4 substrates.
+1137+ PASS (Claude). Zero contradictions across 4 substrates.

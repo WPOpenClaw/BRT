@@ -163,6 +163,7 @@ TIERS = {
         ("gap101_perturbative_amplitudes.py", "Gap 101: Feynman rules from incidence (39/39)", 0.5),
         ("gap102_g_h0_single_anchor.py", "Gap 102: H₀=67.29 from G (10/10)", 0.3),
         ("gap103_omega_b_correction.py", "Gap 103: Ω_b tension = r (20/20)", 0.3),
+        ("gap104_convergence_band.py", "Gap 104: r robustness across band (19/19)", 0.3),
     ],
     "moderate": [
         ("gap6_emcee.py",          "Gap 6: MCMC constraints (57 data points)",  5.0),
