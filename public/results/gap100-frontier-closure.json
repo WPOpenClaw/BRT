@@ -4,9 +4,9 @@
   "domain": "meta-analysis + frontier mapping + geometric insight",
   "tier": "light",
   "status": "DERIVED (frontier map) / EXPLORATORY (insights)",
-  "passed": 24,
+  "passed": 27,
   "failed": 0,
-  "total": 24,
+  "total": 27,
   "insights": {
     "1_residual_is_coupling": {
       "claim": "log\u2081\u2080(M_Pl/M*) - 60 = log\u2081\u2080(137/90)",
