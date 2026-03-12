@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **118 gap scripts + 6 utility** (124 total root Python files)
+- **120 gap scripts + 6 utility** (126 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Coupling closure:** ALL couplings from d=4 — 1/α=137 (gap56), sin²θ_W=3/13 (gap58), G_F=1/(√2·v²) (gap57)
@@ -16,9 +16,11 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **PMNS from geometry:** θ₁₂=33.39° (0.1%), θ₁₃=9.10° (6.5%), δ_CP=207.7° from dual PG(2,F₃) Schubert cells (gap87, 20/20 PASS)
 - **Axiom→Lagrangian:** 3 axioms → 7 theorems → L=(1/2)(∂σ)²−V₀tanh²(σ), explicit chain (gap88, 24/24 PASS)
 - **Coupling unification:** ALL couplings at Q*=1/α≈137 GeV; α_s residual explained by QCD running (gap89, 14/14 PASS)
+- **Gauge group:** SU(3)×SU(2)×U(1) from PG(2,F₃) Schubert [1,3,9]; 12=13-1 gauge bosons; anomaly cancellation requires N_c=3 (gap90, 28/28 PASS)
+- **Geometric closure:** 21 SM+cosmo parameters from d=4 alone, zero free; d=4 NECESSARY and SUFFICIENT (gap91, 33/33 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
-- **Pipeline:** 775/775 verified tests at 100% across gap35-89.
+- **Pipeline:** 836/836 verified tests at 100% across gap35-91.
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
 ## Directory Index
@@ -75,6 +77,8 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **PMNS Schubert** | **gap87** | **20/20** | **θ₁₂=33.39° (0.1%), θ₁₃=9.10°, δ_CP=π+2π/13 from dual PG(2,F₃)** |
 | **Axiom→Lagrangian** | **gap88** | **24/24** | **3 axioms → 7 theorems → L, explicit derivation chain** |
 | **Coupling unification** | **gap89** | **14/14** | **All couplings at Q*=1/α≈137 GeV, α_s running explains 5.8%** |
+| **Gauge geometry** | **gap90** | **28/28** | **SU(3)×SU(2)×U(1) from PG(2,F₃) Schubert [1,3,9]; 12=13-1 bosons** |
+| **Geometric closure** | **gap91** | **33/33** | **21 SM+cosmo params from d=4; NECESSARY + SUFFICIENT; 0 free** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
