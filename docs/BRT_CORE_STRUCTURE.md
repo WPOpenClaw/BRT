@@ -448,8 +448,9 @@ potential falsification risks.
 
 ## What Is Explicitly Open
 
-1. **G and H₀ from first principles** — gap73/96 derive the structure
-   but not the numerical value of Newton's constant
+1. **G and H₀ from first principles** — the hierarchy exponent 60 = C(5,2)×C(4,2)
+   is DERIVED (gap97); the prefactor M_Pl/M* = (137/90)×10^60 matches to 0.26%
+   (gap98, EXPLORATORY); full proof of the 137/90 prefactor remains open
 2. **Fermion mass uniqueness** — gap72 derives masses from Schubert
    filtration but the uniqueness of the weight assignment is unproven
 3. **Full scattering amplitudes** — no Feynman rules or S-matrix yet
@@ -483,6 +484,10 @@ python gap94_gauge_dynamics.py       # F_μν from holonomy (32/32)
 python gap95_fermion_emergence.py    # Fermions at 0.800 (40/40)
 python gap96_gravity_from_geometry.py # Gravity from curvature (31/31)
 
+# Scale setting
+python gap97_scale_setting.py        # Hierarchy exponent (26/26)
+python gap98_hierarchy_residual.py   # M_Pl/M* prefactor (16/20)
+
 # Cosmology
 python gap78_dark_energy_geometry.py # Ω_Λ = 11/16 (18/18)
 python gap79_inflation_geometry.py   # n_s, r (16/16)
@@ -497,6 +502,6 @@ results to JSON.
 
 ---
 
-*Document version: 2026-03-12. Generated from 96 gap scripts,
-965+ verified tests, zero free parameters for derived chains.
+*Document version: 2026-03-12. Generated from 98 gap scripts,
+1007+ verified tests, zero free parameters for derived chains.
 Canonical reference: docs/SOURCE_OF_TRUTH.md.*

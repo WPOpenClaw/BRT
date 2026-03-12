@@ -89,7 +89,9 @@ RUN python gap37_lie_algebra.py \
  && python gap90_gauge_group_geometry.py \
  && python gap94_gauge_dynamics.py \
  && python gap95_fermion_emergence.py \
- && python gap96_gravity_from_geometry.py
+ && python gap96_gravity_from_geometry.py \
+ && python gap97_scale_setting.py \
+ && python gap98_hierarchy_residual.py
 
 # Full light pipeline
 CMD ["python", "scripts/run_pipeline.py", "--tier", "light"]
@@ -111,7 +113,7 @@ docker run brt-verify
 | `integrity` | 1 | < 1s | SHA256 chain, symbolic anchors |
 | `core` | 8 | < 30s | Uniqueness theorems + key derivations |
 | `light` | 70+ | ~15 min | All derived + phenomenological scripts |
-| `full` | 96 | ~30 min | Everything including exploratory |
+| `full` | 98 | ~30 min | Everything including exploratory |
 
 ---
 
@@ -119,7 +121,7 @@ docker run brt-verify
 
 ```
 BRT/
-├── gap*.py              # 96 self-contained gap scripts (the science)
+├── gap*.py              # 98 self-contained gap scripts (the science)
 ├── scripts/
 │   ├── run_pipeline.py          # Pipeline runner
 │   ├── verify_symbolic_integrity.py  # Integrity checker
