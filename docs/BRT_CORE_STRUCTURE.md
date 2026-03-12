@@ -403,7 +403,7 @@ experiments:
 
 | Prediction | Value | Experiment | Timeline |
 |---|---|---|---|
-| Tensor-to-scalar ratio | r = 0.0033 | LiteBIRD, CMB-S4 | 2028-2032 |
+| Tensor-to-scalar ratio | r = 0.0035 | LiteBIRD, CMB-S4 | 2028-2032 |
 | Strong CP phase | θ_QCD = 0 exactly | Neutron EDM | Ongoing |
 | No WIMP signal | Ω_DM geometric, no particle | Direct detection | Ongoing |
 | Neutrino mass sum | Σm_ν = 0.023 eV | DESI, Euclid | 2025-2030 |
@@ -432,8 +432,8 @@ prediction), or if θ_QCD ≠ 0, or if Ω_b is measured at
 | Ω_Λ | 11/16 = 0.6875 | 0.6889 | 0.20% | gap78 |
 | Ω_DM | 25/96 = 0.2604 | 0.2607 | 0.11% | gap81 |
 | Ω_b | 5/96 = 0.0521 | 0.0486 | 7.2%* | gap80 |
-| n_s | 1 − 2/60 = 0.9667 | 0.9649 | 0.19% | gap79 |
-| r | 12/60² = 0.0033 | < 0.036 | prediction | gap79 |
+| n_s | 0.9653 (slow-roll, tanh² potential) | 0.9649 | 0.04% | gap79 |
+| r | 0.0035 (slow-roll, tanh² potential) | < 0.036 | prediction | gap79 |
 | θ_QCD | 0 | < 10⁻¹⁰ | prediction | gap77 |
 | Z_max | 118 | 118 | exact | gap51 |
 | N_e (e-folds) | C(5,2)×C(4,2) = 60 | 50-70 | within range | gap79 |
