@@ -22,7 +22,7 @@
       "pascal_value": 0.111111,
       "measured": 0.1179,
       "error_pct": 5.8,
-      "running_scale": "\u03b1_s = 1/9 at Q \u2248 60 GeV"
+      "running_scale": "\u03b1_s = 1/9 at Q \u2248 139 GeV"
     },
     "generations": {
       "formula": "N_gen = C(4,2)/2 = 3",

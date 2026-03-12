@@ -1134,7 +1134,7 @@ Where |S₄| = 4! = symmetry group of the 4-simplex, C(5,2) = edges = d-block, C
 | N\_gen | C(4,2)/2 | 3 | 3 | exact |
 | sin²θ\_W | 3/13 | 0.2308 | 0.2312 | 0.19% |
 
-α\_s = 1/9 at Q ≈ 60 GeV (1-loop running), between M\_W and M\_Z. The Q-scale sits in the electroweak region, not at the Higgs–top scale.
+α\_s = 1/9 at Q ≈ 139 GeV (1-loop running), near 1/α\_EM = 137 GeV. BRT predicts all couplings at the electromagnetic self-energy scale Q ≈ 1/α GeV.
 
 ### Caveats
 
