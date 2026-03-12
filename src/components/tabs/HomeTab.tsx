@@ -38,7 +38,7 @@ export default function HomeTab() {
             The unique composition law is tanh, the unique metric is Poincar&eacute;,
             and d=4 is forced by d&sup2;=2&sup1;. The projective plane PG(2,F&sub3;)
             provides the internal geometry: Schubert cells [1,3,9] yield SU(3)&times;SU(2)&times;U(1).
-            Zero free parameters for derived chains. 135 scripts, 1137+ verified tests.
+            Zero free parameters for derived chains. 136 scripts, 1156+ verified tests.
           </CardDescription>
         </CardHeader>
         <CardContent>

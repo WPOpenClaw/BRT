@@ -33,6 +33,11 @@ const derivedResults = [
   { result: 'L = \u00BD(\u2202\u03C3)\u00B2 \u2212 V\u2080tanh\u00B2(\u03C3)', scripts: 'gap85, gap88', accuracy: '19/19 + 24/24', status: 'DERIVED' },
   { result: 'Emergence threshold = 0.800', scripts: 'gap39', accuracy: 'Proven', status: 'DERIVED' },
   { result: 'r = 0.0035 \u00B1 0.0002 (convergence band)', scripts: 'gap104', accuracy: '19/19 PASS', status: 'DERIVED' },
+  { result: 'M_W (tree) = M_Z\u221A(10/13) = 79.98 GeV', scripts: 'gap105', accuracy: 'CDF anomaly predicted wrong', status: 'DERIVED' },
+  { result: 'H\u2080 = 67.29 (Hubble tension \u2192 Planck)', scripts: 'gap102, gap105', accuracy: '0.1\u03C3 from Planck', status: 'DERIVED' },
+  { result: '\u03B4_CP = \u03C0 + 2\u03C0/13 = 207.7\u00B0', scripts: 'gap87, gap105', accuracy: '0.4\u03C3 from T2K+NOvA', status: 'DERIVED' },
+  { result: '\u03B8\u2082\u2083 upper octant: sin\u00B2\u03B8\u2082\u2083 = 15/26', scripts: 'gap92, gap105', accuracy: '0.2\u03C3 from NuFIT', status: 'DERIVED' },
+  { result: '\u03A3m\u03BD = 0.023 eV (normal ordering)', scripts: 'gap76, gap105', accuracy: 'Below DESI bound', status: 'DERIVED' },
 ];
 
 const openProblems = [
@@ -76,9 +81,9 @@ const comparison = [
 ];
 
 const verificationMetrics = [
-  { metric: 'Total gap scripts', value: '135' },
-  { metric: 'Total PASS assertions', value: '1137+' },
-  { metric: 'Derived tests (zero free params)', value: '530+ at 100%' },
+  { metric: 'Total gap scripts', value: '136' },
+  { metric: 'Total PASS assertions', value: '1156+' },
+  { metric: 'Derived tests (zero free params)', value: '549+ at 100%' },
   { metric: 'Anchored constants', value: '470+' },
   { metric: 'Drift-zero checks', value: '309 across 26 domains' },
   { metric: 'Verification substrates', value: '12' },
