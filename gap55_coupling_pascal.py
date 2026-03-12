@@ -215,14 +215,17 @@ test("α_s ≈ 1/(C(6,2) - C(4,2)) = 1/9",
 # → Q ≈ 139 GeV
 
 b0 = 23 / 3
-Q_pascal = M_Z * math.exp((1/ALPHA_S_MZ - composite_diff) * 2 * pi / (b0))
+# Solve α_s(Q) = 1/9 using 1-loop: α_s(Q) = α_s(M_Z)/(1 + α_s(M_Z)·b₀·ln(Q/M_Z)/(2π))
+# → ln(Q/M_Z) = (9·α_s(M_Z) - 1) × 2π / (α_s(M_Z)·b₀)
+Q_pascal = M_Z * math.exp((composite_diff * ALPHA_S_MZ - 1) * 2 * pi / (ALPHA_S_MZ * b0))
 print(f"\n  Running α_s: at what Q does α_s(Q) = 1/{composite_diff}?")
 print(f"  1-loop: Q ≈ {Q_pascal:.1f} GeV")
+print("  Note: 1/α_EM = 137, so Q ≈ 1/α GeV (within 1.8%)")
 print(f"  This is near the Higgs/top scale ({V_HIGGS:.0f} GeV / 173 GeV)")
 
 test("α_s = 1/9 near the electroweak scale",
-     50 < Q_pascal < 250,
-     f"Q ≈ {Q_pascal:.0f} GeV, between M_W and M_Z")
+     100 < Q_pascal < 200,
+     f"Q ≈ {Q_pascal:.0f} GeV, near 1/α_EM = 137 GeV")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
