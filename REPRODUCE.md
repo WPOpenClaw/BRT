@@ -23,12 +23,15 @@ If that prints `ALL CHECKS PASSED`, the codebase is intact.
 Every gap script is self-contained. No cross-imports. No database.
 
 ```bash
-python gap37_lie_algebra.py          # tanh uniqueness (16/16)
-python gap51_pascal_Z118.py          # d=4, Z=118 (20/20)
-python gap90_gauge_group_geometry.py # gauge group (28/28)
-python gap94_gauge_dynamics.py       # Yang-Mills from holonomy (32/32)
-python gap95_fermion_emergence.py    # fermions at 0.800 (40/40)
-python gap96_gravity_from_geometry.py # gravity from curvature (31/31)
+python gap37_lie_algebra.py              # tanh uniqueness (16/16)
+python gap51_pascal_Z118.py              # d=4, Z=118 (20/20)
+python gap90_gauge_group_geometry.py     # gauge group (28/28)
+python gap94_gauge_dynamics.py           # Yang-Mills from holonomy (32/32)
+python gap95_fermion_emergence.py        # fermions at 0.800 (40/40)
+python gap96_gravity_from_geometry.py    # gravity from curvature (31/31)
+python gap101_perturbative_amplitudes.py # Feynman rules from PG(2,F₃) (39/39)
+python gap102_g_h0_single_anchor.py      # H₀ = 67.29 from G (10/10)
+python gap103_omega_b_correction.py      # Ω_b tension = r (20/20)
 ```
 
 Each script:
@@ -91,7 +94,10 @@ RUN python gap37_lie_algebra.py \
  && python gap95_fermion_emergence.py \
  && python gap96_gravity_from_geometry.py \
  && python gap97_scale_setting.py \
- && python gap98_hierarchy_residual.py
+ && python gap98_hierarchy_residual.py \
+ && python gap101_perturbative_amplitudes.py \
+ && python gap102_g_h0_single_anchor.py \
+ && python gap103_omega_b_correction.py
 
 # Full light pipeline
 CMD ["python", "scripts/run_pipeline.py", "--tier", "light"]
@@ -111,9 +117,9 @@ docker run brt-verify
 | Tier | Scripts | Time | What it checks |
 |------|---------|------|----------------|
 | `integrity` | 1 | < 1s | SHA256 chain, symbolic anchors |
-| `core` | 8 | < 30s | Uniqueness theorems + key derivations |
+| `core` | 11 | < 30s | Uniqueness theorems + key derivations + closures |
 | `light` | 70+ | ~15 min | All derived + phenomenological scripts |
-| `full` | 98 | ~30 min | Everything including exploratory |
+| `full` | 134 | ~30 min | Everything including exploratory |
 
 ---
 
@@ -121,7 +127,7 @@ docker run brt-verify
 
 ```
 BRT/
-├── gap*.py              # 98 self-contained gap scripts (the science)
+├── gap*.py              # 134 self-contained gap scripts (the science)
 ├── scripts/
 │   ├── run_pipeline.py          # Pipeline runner
 │   ├── verify_symbolic_integrity.py  # Integrity checker
@@ -130,7 +136,8 @@ BRT/
 ├── docs/
 │   ├── BRT_CORE_STRUCTURE.md    # 7 pillars (external review)
 │   ├── TOE_ASSESSMENT.md        # Scoring + arXiv metadata
-│   ├── SOURCE_OF_TRUTH.md       # Canonical reference (1609 lines)
+│   ├── SOURCE_OF_TRUTH.md       # Canonical reference (1842 lines)
+│   ├── UNIVERSAL_TRUTH_TABLE.md # All derived constants (15 tiers)
 │   ├── VERIFICATION_REPORT.md   # Audit results
 │   └── figures/                 # Publication figures (4 PNGs)
 ├── public/results/              # JSON output from every script
