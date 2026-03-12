@@ -44,9 +44,11 @@
     "open_questions": [
       "The l = 2n ansatz is algebraically natural but not derived",
       "No mechanism connects 'particle count' to Pascal index",
-      "sin\u00b2\u03b8_W = 3/13 not yet derived from d",
       "\u03b1_s = 1/9 has 5.8% error, needs running-scale argument",
       "G_F has no Pascal decomposition"
+    ],
+    "resolved_since_gap56": [
+      "sin\u00b2\u03b8_W = 3/13 DERIVED from d=4 in gap58/gap90 via PG(2,F\u2083)"
     ]
   }
 }
