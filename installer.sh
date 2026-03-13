@@ -215,7 +215,8 @@ log "  System packages installed."
 log "Step 2/9: Ensuring DNS resolution works..."
 
 # Test DNS first; only fix if broken
-if ! ping -c 1 -W 3 github.com >>"$LOG" 2>&1; then
+# Use getent (DNS lookup) instead of ping (ICMP often blocked on VMs)
+if ! getent hosts github.com >>"$LOG" 2>&1; then
   log "  DNS resolution failed — configuring fallback resolvers..."
 
   # Try systemd-resolved if available
@@ -241,7 +242,7 @@ DNSEOF
   fi
 
   # Verify fix
-  if ping -c 2 -W 5 github.com >>"$LOG" 2>&1; then
+  if getent hosts github.com >>"$LOG" 2>&1; then
     log "  DNS resolution restored."
   else
     log "  WARNING: DNS still failing. Network downloads may not work."
@@ -383,6 +384,7 @@ log "  Python ($($PYTHON_BIN --version 2>&1)) + venv ready."
 log "Step 5/9: Setting up Node.js (>= 20 required)..."
 
 NODE_OK=0
+NODE_BIN_DIR=""
 MIN_NODE_MAJOR=20
 
 # Check if node is already available (system, nodesource, or nvm)
@@ -390,21 +392,29 @@ if command -v node >/dev/null 2>&1; then
   NODE_MAJOR=$(node -e 'console.log(process.version.split(".")[0].slice(1))' 2>/dev/null || echo 0)
   if [[ "$NODE_MAJOR" -ge "$MIN_NODE_MAJOR" ]]; then
     NODE_OK=1
-    log "  System Node v$NODE_MAJOR found — no install needed."
+    NODE_BIN_DIR="$(dirname "$(command -v node)")"
+    log "  System Node v$NODE_MAJOR found at $NODE_BIN_DIR — no install needed."
   else
     log "  System Node v$NODE_MAJOR is too old (need >= $MIN_NODE_MAJOR)."
   fi
 fi
 
 # Try sourcing nvm if node wasn't found but nvm exists
+# IMPORTANT: nvm.sh is incompatible with set -u (uses unbound variables internally).
+# We must disable strict mode around all nvm operations.
 if [[ "$NODE_OK" -eq 0 ]]; then
   export NVM_DIR="$HOME/.nvm"
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  if [ -s "$NVM_DIR/nvm.sh" ]; then
+    set +eu
+    \. "$NVM_DIR/nvm.sh"
+    set -eu
+  fi
 
   if command -v node >/dev/null 2>&1; then
     NODE_MAJOR=$(node -e 'console.log(process.version.split(".")[0].slice(1))' 2>/dev/null || echo 0)
     if [[ "$NODE_MAJOR" -ge "$MIN_NODE_MAJOR" ]]; then
       NODE_OK=1
+      NODE_BIN_DIR="$(dirname "$(command -v node)")"
       log "  Node v$NODE_MAJOR found via nvm."
     fi
   fi
@@ -416,21 +426,40 @@ if [[ "$NODE_OK" -eq 0 ]]; then
   export NVM_DIR="$HOME/.nvm"
 
   if [[ ! -d "$NVM_DIR" ]]; then
-    curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash >>"$LOG" 2>&1 \
-      || die "nvm installation failed"
+    set +eu
+    curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash >>"$LOG" 2>&1
+    NVM_INSTALL_EXIT=$?
+    set -eu
+    if [[ "$NVM_INSTALL_EXIT" -ne 0 ]]; then
+      die "nvm installation failed"
+    fi
   fi
 
+  set +eu
   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  set -eu
 
   if ! command -v nvm >/dev/null 2>&1; then
     die "nvm not available after install — check $LOG"
   fi
 
+  set +eu
   if ! nvm ls 20 >/dev/null 2>&1; then
-    nvm install 20 >>"$LOG" 2>&1 || die "Node 20 installation failed"
+    nvm install 20 >>"$LOG" 2>&1
+    NVM_NODE_EXIT=$?
+    if [[ "$NVM_NODE_EXIT" -ne 0 ]]; then
+      set -eu
+      die "Node 20 installation via nvm failed"
+    fi
   fi
   nvm use 20 >>"$LOG" 2>&1
   nvm alias default 20 >>"$LOG" 2>&1
+  set -eu
+
+  # Capture the nvm-installed node path for env.sh
+  if command -v node >/dev/null 2>&1; then
+    NODE_BIN_DIR="$(dirname "$(command -v node)")"
+  fi
 fi
 
 log "  Node $(node --version) + npm $(npm --version) ready."
@@ -783,15 +812,38 @@ export JULIA_LOAD_PATH="@:@v#.#:@stdlib:$SL2CFOAM_ROOT/julia:${JULIA_LOAD_PATH:-
 # Project
 export PYTHONPATH="$HOME/BRT:${PYTHONPATH:-}"
 
-# nvm / Node.js
+# nvm / Node.js (nvm.sh is incompatible with set -u, so guard it)
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  _brt_old_opts="$-"
+  set +eu 2>/dev/null
+  \. "$NVM_DIR/nvm.sh"
+  case "$_brt_old_opts" in *u*) set -u ;; esac
+  case "$_brt_old_opts" in *e*) set -e ;; esac
+fi
+ENVEOF
+
+# Append system Node path if detected (not nvm-managed)
+# This uses an UNQUOTED heredoc so $NODE_BIN_DIR is expanded at install time
+if [[ -n "$NODE_BIN_DIR" && "$NODE_BIN_DIR" != *".nvm"* ]]; then
+  cat >> "$ENV_FILE" << NODEEOF
+
+# Node.js (system — detected at install time)
+case ":\$PATH:" in
+  *":${NODE_BIN_DIR}:"*) ;;
+  *) export PATH="${NODE_BIN_DIR}:\$PATH" ;;
+esac
+NODEEOF
+fi
+
+# Append venv activation (quoted heredoc — expand at source time)
+cat >> "$ENV_FILE" << 'ENVEOF2'
 
 # Python venv — activate last so it prepends to PATH correctly
 if [ -f "$HOME/BRT/.venv/bin/activate" ]; then
   . "$HOME/BRT/.venv/bin/activate"
 fi
-ENVEOF
+ENVEOF2
 
 # Add to .bashrc if not already there (non-login interactive shells)
 if ! grep -q 'BRT/env.sh' "$HOME/.bashrc" 2>/dev/null; then

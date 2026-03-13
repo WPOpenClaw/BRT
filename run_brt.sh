@@ -36,6 +36,24 @@ if [[ -z "${VIRTUAL_ENV:-}" && -f ".venv/bin/activate" ]]; then
 fi
 
 PYTHON="${PYTHON:-python3}"
+
+# Fail fast: check that Python has required packages
+if ! "$PYTHON" -c "import numpy, scipy, mpmath" 2>/dev/null; then
+  echo ""
+  echo "ERROR: Python packages missing (numpy, scipy, or mpmath not found)."
+  echo ""
+  echo "If you ran installer.sh, activate the environment first:"
+  echo "  source ~/BRT/env.sh"
+  echo ""
+  echo "If you haven't run the installer yet:"
+  echo "  ./installer.sh"
+  echo ""
+  echo "Or install packages manually:"
+  echo "  pip install -r requirements.txt"
+  echo ""
+  exit 1
+fi
+
 RUN_HEAVY=0
 RUN_VERIFY=0
 LIGHT_ONLY=0
@@ -251,6 +269,63 @@ run_script "gap64_pressure_test_d4.py"            "Pressure test sticky vs non-s
 run_script "gap65_extended_pressure_d4.py"        "Extended pressure test n=30+30 Monte Carlo"
 run_script "gap66_receptor_evolution_d4.py"       "Receptor evolution d=4 consciousness lattice"
 run_script "gap67_nachr_geometric_triangle_d4.py" "nAChR geometric triangle ACh-Nic-Var"
+
+# ── Phase 5g: Pascal self-feeding + null/masses (~3 min) ──────
+log ""
+log "Phase 5g: Pascal self-feeding, null convergence, fermion masses"
+log "────────────────────────────────────────"
+run_script "gap68_pascal_self_feeding.py"         "Pascal self-feeding (25/25)"
+run_script "gap71_pascal_null_convergence.py"     "Null wall 128=2^7 (24/24)"
+run_script "gap72_schubert_mass_spectrum.py"      "All SM fermion masses from d=4 (50/50)"
+
+# ── Phase 5h: Gravity, CKM, hierarchy, neutrinos (~3 min) ────
+log ""
+log "Phase 5h: Gravity, CKM, hierarchy, neutrinos, strong CP"
+log "────────────────────────────────────────"
+run_script "gap73_gravitational_constant.py"      "G from d=4 geometry (18/18)"
+run_script "gap74_ckm_geometric.py"               "Full CKM matrix from PG(2,F₃) (31/31)"
+run_script "gap75_hierarchy_closure.py"           "C(5,2)×C(4,2)=60 hierarchy (15/15)"
+run_script "gap76_neutrino_seesaw.py"             "Seesaw + PMNS from S₄ (22/22)"
+run_script "gap77_strong_cp_topology.py"          "θ_QCD=0 from Hodge *²=+1 (16/16)"
+
+# ── Phase 5i: Cosmology closure (~3 min) ──────────────────────
+log ""
+log "Phase 5i: Cosmological constant, inflation, baryogenesis, dark matter"
+log "────────────────────────────────────────"
+run_script "gap78_cosmological_constant.py"       "Ω_Λ=11/16 (16/16)"
+run_script "gap79_inflation_tanh.py"              "n_s, r from tanh² (18/18)"
+run_script "gap80_baryon_asymmetry.py"            "Ω_b=5/96, Sakharov (18/18)"
+run_script "gap81_dark_matter_geometry.py"        "Ω_DM=25/96 (16/16)"
+run_script "gap82_extended_periodic_geometry.py"  "Z=128=118+C(5,2) (26/26)"
+
+# ── Phase 5j: Foundations + dynamics (~5 min) ─────────────────
+log ""
+log "Phase 5j: Lagrangian, predictions, gauge dynamics, fermions, gravity"
+log "────────────────────────────────────────"
+run_script "gap85_brt_lagrangian.py"              "L=(1/2)(∂σ)²-V₀tanh²(σ) (19/19)"
+run_script "gap86_falsifiable_predictions.py"     "7 falsifiable predictions (13/13)"
+run_script "gap87_pmns_schubert.py"               "PMNS from dual PG(2,F₃) (20/20)"
+run_script "gap88_axiom_to_lagrangian.py"         "3 axioms → 7 theorems → L (24/24)"
+run_script "gap89_coupling_unification.py"        "All couplings at Q*≈137 GeV (14/14)"
+run_script "gap90_gauge_geometry.py"              "SU(3)×SU(2)×U(1) from PG(2,F₃) (28/28)"
+run_script "gap91_geometric_closure.py"           "21 params from d=4 alone (33/33)"
+run_script "gap92_quantum_geometry.py"            "θ₂₃=15/26, Δ(1/α)=9 (26/26)"
+run_script "gap94_gauge_dynamics.py"              "F_μν from PG(2,F₃) holonomy (32/32)"
+run_script "gap95_fermion_emergence.py"           "Spinors + chirality at 0.800 (40/40)"
+run_script "gap96_gravity_from_geometry.py"       "Einstein from Poincaré (31/31)"
+
+# ── Phase 5k: Scale setting + frontier (~5 min) ──────────────
+log ""
+log "Phase 5k: Scale setting, periodic table, frontier, amplitudes, predictions"
+log "────────────────────────────────────────"
+run_script "gap97_scale_setting.py"               "Hierarchy exponent 60 (26/26)"
+run_script "gap99_periodic_table_complete.py"     "256=2^(2d) periodic table (42/42)"
+run_script "gap100_frontier_closure.py"           "6 geometric insights (24/24)"
+run_script "gap101_perturbative_amplitudes.py"    "Feynman rules from incidence (39/39)"
+run_script "gap102_g_h0_single_anchor.py"         "H₀=67.29 from G (10/10)"
+run_script "gap103_omega_b_correction.py"         "Ω_b tension = r (20/20)"
+run_script "gap104_convergence_band.py"           "r robustness across band (19/19)"
+run_script "gap105_advance_predictions.py"        "12 advance predictions (19/19)"
 
 # ── Phase 6: Moderate tier (skip if --light) ──────────────────
 if [[ "$LIGHT_ONLY" -eq 0 ]]; then

@@ -225,7 +225,7 @@ bash scripts/build_sl2cfoam.sh --prefix /opt/sl2cfoam-next --blas system
 The script checks for system dependencies, clones sl2cfoam-next, downloads and builds wigxjpf and fastwigxj into `ext/`, precomputes Wigner symbol hash tables, and compiles the library. It is idempotent (safe to re-run).
 
 <details>
-<summary>Manual build steps (Ubuntu 20.04+)</summary>
+<summary>Manual build steps (Ubuntu 22.04+)</summary>
 
 ```bash
 # 1. System dependencies
@@ -563,7 +563,7 @@ BRT/
 ├── vite.config.ts                      # Vite build configuration
 ├── tsconfig.json                       # TypeScript configuration
 │
-├── gap*_*.py                           # 34 gap analysis scripts (see table above)
+├── gap*_*.py                           # 136 gap analysis scripts (see table above)
 ├── gap16_sl2cfoam_bridge.jl            # Julia bridge for sl2cfoam-next
 ├── verify_all_claims.py                # Anti-hallucination verification
 ├── constraint_analysis.py              # Joint constraint analysis
@@ -990,13 +990,7 @@ On Ubuntu 22.04+, `python3-venv` may not be installed by default:
 sudo apt install -y python3-venv python3-dev
 ```
 
-On Ubuntu 20.04, the system Python is 3.8 (too old). The installer uses the deadsnakes PPA to install Python 3.10 automatically. If deadsnakes fails:
-
-```bash
-sudo add-apt-repository ppa:deadsnakes/ppa
-sudo apt update
-sudo apt install -y python3.10 python3.10-venv python3.10-dev
-```
+On older Ubuntu (20.04/22.04), the system Python may be too old. The installer uses the deadsnakes PPA to install Python 3.10+ automatically. On Ubuntu 24.04, the system Python 3.12 works out of the box.
 
 ### sl2cfoam-next build fails (missing linker symbols)
 
