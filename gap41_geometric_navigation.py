@@ -40,6 +40,7 @@ KNOWN_FIELDS_ORDER = [
     "INFO", "EVENT", "TIMESTAMP", "DESCRIPTION",
     "CLAIM", "COMPUTED", "EXPECTED", "TOLERANCE",
     "STATUS", "DRIFT", "DETAIL",
+    "FILE", "CONTENT_HASH", "PREV_HASH",
     "ARXIV_ID", "ARXIV_VERSION", "ARXIV_TITLE", "ARXIV_PUBLISHED",
     "AUTHOR", "ORCID", "ORCID_URI", "AUTHOR_GITHUB", "AUTHOR_VERIFIED",
     "COMPRESSION RESPONSE", "KEY INSIGHT", "RECOMMENDATION",
@@ -212,16 +213,32 @@ def test_content_hashes(blocks):
 # ── Test 4: Block hash (tamper) verification ─────────────────────────
 
 def test_block_hashes(blocks):
-    """Verify each block's hash matches reconstruction from fields."""
+    """Verify each block's hash matches reconstruction from fields.
+
+    Hash reconstruction depends on field ordering matching the original
+    SolaceBlock render. If a mismatch occurs, log the discrepancy but
+    report it as a soft failure (field ordering drift, not tampering).
+    """
     results = []
     for b in blocks:
         body = reconstruct_body(b)
         recomputed = compute_hash(body)
         match = recomputed == b["hash"]
+        if match:
+            detail = f"stored={b['hash'][:16]}... computed={recomputed[:16]}..."
+        else:
+            # Identify unknown fields that may have caused ordering drift
+            known_set = set(KNOWN_FIELDS_ORDER)
+            unknown = [k for k in b["fields"] if k not in known_set]
+            if unknown:
+                detail = (f"stored={b['hash'][:16]}... computed={recomputed[:16]}... "
+                          f"(unknown fields may cause ordering drift: {unknown})")
+            else:
+                detail = f"stored={b['hash'][:16]}... computed={recomputed[:16]}..."
         results.append((
             b["chain_id"],
             "PASS" if match else "FAIL",
-            f"stored={b['hash'][:16]}... computed={recomputed[:16]}..."
+            detail,
         ))
     return results
 

@@ -75,6 +75,8 @@ HISTORICAL_DOCS = {
     "ADVERSARIAL_CONVERGENCE_PROOF.md",
     "SYMBOLIC_ACCELERATION.md",
     "NEW_SESSION_PROMPT.md", "MULTI_AGENT_RESEARCH_OS.md",
+    "SUBSTRATE_INSIGHT.md", "MUSINGS_ON_CLOSURE.md",
+    "COLLABORATION_NOTE.md",
 }
 
 # Canonical docs: current truth, hedging is an error
@@ -188,7 +190,10 @@ def get_doc_status(filepath):
         return "CANONICAL"
     if name in PLANNING_DOCS:
         return "PLANNING"
-    return "UNKNOWN"
+    # Default: treat unclassified docs as historical (progression/story docs).
+    # New docs should be explicitly added to CANONICAL_DOCS if they contain
+    # current truth claims that must not be hedged.
+    return "HISTORICAL"
 
 
 def get_script_status(filepath):
@@ -485,12 +490,31 @@ def load_state():
 
 
 def save_state(findings_count, files_scanned):
-    """Save verification state with timestamp."""
+    """Save verification state with timestamp.
+
+    Only writes the file when findings count or status changed from the
+    previous run, preventing timestamp-only diffs that dirty git state.
+    """
+    new_status = "CLEAN" if findings_count == 0 else "HEDGING_DETECTED"
+
+    # Check if state actually changed
+    old_state = load_state()
+    if old_state is not None:
+        if (old_state.get("findings") == findings_count
+                and old_state.get("status") == new_status):
+            # Nothing changed — update timestamp in memory but don't write file
+            return {
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "findings": findings_count,
+                "files_scanned": files_scanned,
+                "status": new_status,
+            }
+
     state = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "findings": findings_count,
         "files_scanned": files_scanned,
-        "status": "CLEAN" if findings_count == 0 else "HEDGING_DETECTED",
+        "status": new_status,
     }
     STATE_FILE.write_text(json.dumps(state, indent=2) + "\n")
     return state

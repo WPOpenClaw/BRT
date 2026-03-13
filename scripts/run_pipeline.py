@@ -15,6 +15,7 @@ Usage:
 """
 
 import argparse
+import glob as globmod
 import json
 import os
 import shutil
@@ -194,6 +195,41 @@ VERIFY_SCRIPTS = [
 ]
 
 
+def validate_pipeline_coverage():
+    """Check that all gap*.py files on disk are registered in TIERS.
+
+    Returns (ok, missing_from_registry, missing_from_disk) where:
+      missing_from_registry = files on disk but not in any tier
+      missing_from_disk = files in tiers but not on disk
+    """
+    # Collect all filenames registered across tiers (+ verify scripts)
+    registered = set()
+    for tier_scripts in TIERS.values():
+        for filename, _display, _est in tier_scripts:
+            registered.add(filename)
+    for filename, _display, _est in VERIFY_SCRIPTS:
+        registered.add(filename)
+
+    # Collect all gap*.py files on disk (root only, not scripts/ or subdirs)
+    on_disk = set()
+    for path in globmod.glob(os.path.join(REPO_ROOT, "gap*.py")):
+        on_disk.add(os.path.basename(path))
+    # Also include derive_mstar.py and constraint_analysis.py (non-gap utilities in tiers)
+    for name in ("derive_mstar.py", "constraint_analysis.py",
+                 "test_mstar_propagator.py", "verify_all_claims.py"):
+        if os.path.isfile(os.path.join(REPO_ROOT, name)):
+            on_disk.add(name)
+
+    # Only compare .py files from the registry (skip .jl Julia files)
+    registered_py = {f for f in registered if f.endswith(".py")}
+
+    missing_from_registry = on_disk - registered_py
+    missing_from_disk = registered_py - on_disk
+
+    ok = len(missing_from_registry) == 0 and len(missing_from_disk) == 0
+    return ok, sorted(missing_from_registry), sorted(missing_from_disk)
+
+
 def get_scripts_for_tier(tier_name):
     if tier_name == "all":
         scripts = []
@@ -368,7 +404,30 @@ def main():
         "--cpu", action="store_true",
         help="Force CPU-only mode for all scripts (sets BRT_CUDA=0, disables JAX GPU)",
     )
+    parser.add_argument(
+        "--check", action="store_true",
+        help="Validate pipeline coverage (all gap*.py registered) without running scripts",
+    )
     args = parser.parse_args()
+
+    if args.check:
+        print("=" * 60)
+        print("PIPELINE COVERAGE CHECK")
+        print("=" * 60)
+        ok, missing_reg, missing_disk = validate_pipeline_coverage()
+        if missing_reg:
+            print(f"\n  Files on disk but NOT in pipeline registry ({len(missing_reg)}):")
+            for f in missing_reg:
+                print(f"    - {f}")
+        if missing_disk:
+            print(f"\n  Files in registry but NOT on disk ({len(missing_disk)}):")
+            for f in missing_disk:
+                print(f"    - {f}")
+        if ok:
+            print("\n  All gap scripts accounted for. Coverage: OK")
+        else:
+            print(f"\n  MISMATCH: {len(missing_reg)} unregistered, {len(missing_disk)} missing")
+        sys.exit(0 if ok else 1)
 
     if args.cuda and args.cpu:
         print("ERROR: --cuda and --cpu are mutually exclusive.")

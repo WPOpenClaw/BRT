@@ -23,6 +23,22 @@ from pathlib import Path
 
 import numpy as np
 
+# ── Reference values and their sources ──
+# Last reviewed: 2026-03-13
+#
+# Immirzi parameter γ = 0.237532957       Source: Meissner (2004), LQG area spectrum
+# C_holo = √(12π) ≈ 6.14                 Source: holographic bound derivation
+# α_k = 7/8                               Source: BRT gap22 (derived)
+# C(j₀=1) ≈ 5.59                          Source: BRT derive_mstar (derived)
+# ℏ = 6.582120e-16 eV·s                   Source: NIST CODATA 2018
+# H₀ = 67.36 km/s/Mpc                     Source: Planck 2018 (VI), Table 2
+# M* bracket [7.9e-33, 8.4e-33] eV        Source: BRT gap14-17 EPRL chain
+# Padé α = 0.057, β = 1.06                Source: BRT gap1 fit to Pantheon+
+# Result file threshold ≥ 50              Source: current repo count (153 scripts)
+# Absorption file threshold ≥ 20          Source: current repo count (~26 absorptions)
+# Test pass rate threshold ≥ 95%          Source: BRT policy (derived scripts = 100%)
+# Tested file threshold ≥ 25             Source: current repo count
+
 REPO = Path(__file__).resolve().parent.parent
 FAIL = False
 
