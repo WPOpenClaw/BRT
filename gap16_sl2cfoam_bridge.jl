@@ -148,17 +148,21 @@ println()
 
 results = Dict{String, Any}()
 
-# Filter j_values: skip j<1.0 — physically degenerate AND crashes C library.
+# TOOL WORKAROUND — NOT A PHYSICS CONSTRAINT.
 #
-# j=0:   Scalar rep. Analytical form d(r)=r/sinh(r) (gap14 validates this).
-#         No intertwiner structure — trivial vertex.
-# j=0.5: two_j=1, i_max=1, but B₄(j;0,0)=0 for half-integer j by
-#         antisymmetry (gap14 line 181). Only i=1 contributes, making the
-#         5D vertex tensor effectively 1D. sl2cfoam-next's Wigner symbol
-#         code hits a degenerate path here → segfault.
+# BRT REQUIRES j=1/2: it is the fundamental spinor representation
+# (gap95: Spin(3,1) ≅ SL(2,C), Weyl chirality = 2^(d/2-1)).
+# gap14 validates j=0.5 EPRL booster to 1e-10 via Speziale formula.
+# gap43 derives j₀=5/2 from d=4 topology (j₀ = n²/C(n,2) = 25/10).
 #
-# j≥1.0 gives non-trivial intertwiner spaces (i_max≥2) and is sufficient
-# for EPRL Dl-convergence analysis.
+# The skip is purely a sl2cfoam-next C library crash:
+#   j=0.5 → two_j=1, i_max=1, B₄(j;0,0)=0 by antisymmetry (gap14:181)
+#   → 5D vertex tensor effectively 1D → degenerate Wigner symbol path
+#   → segfault in fastwigxj hash lookup
+#
+# j=0.5 EPRL data comes from gap14 (analytic), not from sl2cfoam.
+# j≥1.0 gives non-trivial intertwiner spaces (i_max≥2) where sl2cfoam
+# is both safe and necessary (no analytic form exists).
 safe_j_values = filter(j -> j >= 1.0, j_values)
 if length(safe_j_values) < length(j_values)
     skipped = filter(j -> j < 1.0, j_values)
