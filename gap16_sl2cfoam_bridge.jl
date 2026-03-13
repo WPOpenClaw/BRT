@@ -148,9 +148,17 @@ println()
 
 results = Dict{String, Any}()
 
-# Filter j_values: skip j=0.5 (two_j=1) — degenerate intertwiner space
-# causes segfaults in some sl2cfoam-next builds. j>=1.0 is sufficient
-# for EPRL convergence analysis.
+# Filter j_values: skip j<1.0 — physically degenerate AND crashes C library.
+#
+# j=0:   Scalar rep. Analytical form d(r)=r/sinh(r) (gap14 validates this).
+#         No intertwiner structure — trivial vertex.
+# j=0.5: two_j=1, i_max=1, but B₄(j;0,0)=0 for half-integer j by
+#         antisymmetry (gap14 line 181). Only i=1 contributes, making the
+#         5D vertex tensor effectively 1D. sl2cfoam-next's Wigner symbol
+#         code hits a degenerate path here → segfault.
+#
+# j≥1.0 gives non-trivial intertwiner spaces (i_max≥2) and is sufficient
+# for EPRL Dl-convergence analysis.
 safe_j_values = filter(j -> j >= 1.0, j_values)
 if length(safe_j_values) < length(j_values)
     skipped = filter(j -> j < 1.0, j_values)
