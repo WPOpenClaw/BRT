@@ -385,16 +385,20 @@ test("M_W ≈ C(13,2) + C(3,2) = 81",
      w_error < 1.0,
      f"78 + 3 = {w_pascal}, M_W = {M_W}, error {w_error:.2f}%")
 
-# Weinberg angle: sin²θ_W = 1 - (M_W/M_Z)²
-sin2_w = 1 - (M_W / M_Z)**2
-sin2_w_pascal = 1 - (w_pascal / z_pascal)**2
-print(f"\n  sin²θ_W (PDG)    = {sin2_w:.6f}")
-print(f"  sin²θ_W (Pascal) = {sin2_w_pascal:.6f}")
-print("  PDG value         = 0.23122")
+# Weinberg angle: sin²θ_W = N_gen / (2^d - N_gen) = 3/13 (gap58)
+# The exact derivation uses d=4 identities (d²=2^d, N_gen+1=d),
+# NOT approximate Pascal boson masses.
+N_GEN = comb(4, 2) // 2  # 3
+sin2_w_d4 = N_GEN / (2**4 - N_GEN)  # 3/13
+sin2_w_pdg = 0.23122
+sin2_w_error = abs(sin2_w_d4 - sin2_w_pdg) / sin2_w_pdg * 100
+print(f"\n  sin²θ_W (d=4)  = N_gen/(2^d - N_gen) = {N_GEN}/({2**4}-{N_GEN}) = {N_GEN}/{2**4 - N_GEN} = {sin2_w_d4:.7f}")
+print(f"  sin²θ_W (PDG)  = {sin2_w_pdg}")
+print(f"  Error: {sin2_w_error:.3f}%")
 
-test("Weinberg angle from Pascal masses",
-     abs(sin2_w_pascal - 0.23122) / 0.23122 < 0.05,
-     f"Pascal: {sin2_w_pascal:.4f} vs PDG: 0.23122")
+test("Weinberg angle from d=4 geometry (gap58)",
+     sin2_w_error < 0.5,
+     f"3/13 = {sin2_w_d4:.4f} vs PDG: {sin2_w_pdg}, error {sin2_w_error:.3f}%")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -464,8 +468,11 @@ result = {
             "note": "Cross-unit numerical coincidence (GeV vs MeV)",
         },
         "weinberg_angle": {
-            "pascal_sin2_w": round(sin2_w_pascal, 6),
+            "formula": "N_gen/(2^d - N_gen) = 3/13",
+            "d4_sin2_w": round(sin2_w_d4, 7),
             "pdg_sin2_w": 0.23122,
+            "error_pct": round(sin2_w_error, 3),
+            "source": "gap58",
         },
     },
 }
