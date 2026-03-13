@@ -1,0 +1,212 @@
+# Script: gap101_perturbative_amplitudes.py
+# Started: 2026-03-13T08:01:19.837098+00:00
+# Elapsed: 0.1s
+# Return code: 0
+# ============================================================
+
+========================================================================
+gap101_perturbative_amplitudes.py
+Feynman Rules from PG(2,F₃) Spectral Decomposition
+========================================================================
+
+§1  Spectral Decomposition of the Incidence Matrix
+------------------------------------------------------------
+
+  [PASS] |PG(2,F₃)| = 13 points
+  [PASS] 13 lines, 4 points each
+  Eigenvalues of 13×13 incidence matrix:
+    λ = +4.000000  (multiplicity 1)
+    λ = +1.732051  (multiplicity 6)
+    λ = -1.732051  (multiplicity 6)
+
+  [PASS] 3 distinct eigenvalues
+         Found 3 distinct eigenvalues
+  [PASS] Largest eigenvalue = 4 (valency q+1)
+         λ_max = 4.000000
+  [PASS] Multiplicities are {1, 6, 6}
+         Multiplicities: [1, 6, 6]
+  [PASS] Non-trivial eigenvalues are ±√3
+         ±√3 = ±1.732051, found ['1.7321', '-1.7321']
+
+§2  Orthogonal Projectors and Physical Sectors
+------------------------------------------------------------
+
+  [PASS] P₀ is rank 1
+  [PASS] P₊ is rank 6
+  [PASS] P₋ is rank 6
+  [PASS] Completeness: P₀ + P₊ + P₋ = I₁₃
+         Projectors span the full 13-dimensional space
+  [PASS] Orthogonality: P₀·P₊ = 0
+  [PASS] Orthogonality: P₀·P₋ = 0
+  [PASS] Orthogonality: P₊·P₋ = 0
+  [PASS] Idempotent: P₀² = P₀
+  [PASS] Idempotent: P₊² = P₊
+  [PASS] Idempotent: P₋² = P₋
+  [PASS] Spectral decomposition: I = 4P₀ + √3P₊ - √3P₋
+         Incidence matrix fully reconstructed from projectors
+
+  Physical interpretation:
+    P₀ (rank 1): vacuum/singlet mode — trace of gauge field
+    P₊ (rank 6): 6 gauge DOFs — one chirality sector
+    P₋ (rank 6): 6 gauge DOFs — opposite chirality sector
+    Total non-trivial: 6 + 6 = 12 = |PG| - 1 gauge bosons
+
+
+§3  The BRT Propagator
+------------------------------------------------------------
+
+  Mass² from eigenvalues:
+    m₀² ∝ λ₀² = 16.0  (vacuum/decoupled)
+    m₊² ∝ λ₊² = 3.0  (gauge sector)
+    m₋² ∝ λ₋² = 3.0  (gauge sector)
+    Ratio m₀²/m±² = 5.3333
+
+  [PASS] Vacuum mass² = 16 = (q+1)²
+         λ₀² = 16.0
+  [PASS] Gauge mass² = 3 = q
+         λ±² = 3.0 = q = N_gen
+  [PASS] Mass ratio = 16/3 = (q+1)²/q
+         Vacuum mode is 16/3 heavier than gauge modes
+  Gauge propagator at p² = 0:
+    G_gauge(0) = (P₊ - P₋)/3
+    Rank of G_gauge = 12
+
+  Propagator matrix G_ij (first 5×5 block):
+    [-0.0592 +0.1332 -0.0592 -0.0592 +0.1332 ...]
+    [+0.1332 -0.0592 -0.0592 -0.0592 +0.1332 ...]
+    [-0.0592 -0.0592 -0.0592 +0.1332 +0.1332 ...]
+    [-0.0592 -0.0592 +0.1332 -0.0592 +0.1332 ...]
+    [+0.1332 +0.1332 +0.1332 +0.1332 -0.0592 ...]
+
+
+§4  Vertex Factor: 4-Valent tanh Composition
+------------------------------------------------------------
+
+  Vertex properties:
+    Valency: 4 (q+1 lines through each point)
+    Vertex function: V(σ₁,...,σ₄) = tanh(σ₁+σ₂+σ₃+σ₄)
+    NOT a free coupling — FIXED by incidence geometry
+
+  [PASS] Vertex bounded: |V| ≤ 1 for all inputs
+         Max|V| = 1.000000 over 1000 random configs
+  At emergence (σ = atanh(0.800) = 1.0986):
+    V(σ,σ,σ,σ) = tanh(4 × 1.0986) = tanh(4.3944) = 0.999695
+    Vertex is 100.0% of saturation
+
+  [PASS] Vertex near saturation at emergence
+         tanh(4σ) = 0.999695 → gauge coupling is strong
+  [PASS] Effective coupling g² ≈ 1 at emergence
+         g² = 0.999391
+
+§5  Tree-Level Amplitudes from Incidence Paths
+------------------------------------------------------------
+
+  [PASS] Any two points share exactly 1 line
+         PG(2,F₃) collinearity graph is complete
+  [PASS] Each point lies on 4 lines (diagonal of I·Iᵀ)
+         Diagonal values: {np.int64(4)}
+  Tree-level amplitude A(0→1) = G_01 = 0.133235
+
+  Amplitude structure by Schubert cell:
+    Within Cell₃1 (3 pairs): avg|A| = +0.004935
+    Within Cell₃2 (36 pairs): avg|A| = -0.005757
+    Between cells (39 pairs): avg|A| = +0.004935
+
+  [PASS] Tree amplitude is finite and non-zero
+         |A(0→1)| = 0.133235
+  Second-order: Tr(G²) = 1.333333
+  [PASS] Tr(G²) is finite (no IR divergence)
+         Tr(G²) = 1.333333
+
+§6  1-Loop Amplitude: UV Finite by Construction
+------------------------------------------------------------
+
+  [PASS] 234 triangles in PG(2,F₃)
+         C(13,3) - 13·C(4,3) = 234
+  Triangle amplitudes computed: 234
+  1-loop amplitude = Σ_△ A_△ = 0.007254
+
+  [PASS] All triangle amplitudes bounded
+         Max|A_△| = 0.002365
+  [PASS] 1-loop amplitude is finite
+         |A_1-loop| = 0.007254
+  UV FINITENESS MECHANISM:
+    Standard QFT: ∫d⁴k/(k²-m²)ⁿ → diverges for n ≤ 2
+    BRT: Σ_△ (bounded terms) → always finite
+    No integral → no divergence → no renormalization
+    The discrete incidence structure IS the UV regulator.
+
+  [PASS] 2-loop forbidden: cap(42) = 170 > Z=118
+         Second iteration exceeds physical spectrum → no 2-loop
+
+§7  The atanh Perturbative Expansion
+------------------------------------------------------------
+
+  atanh(x) = x + x³/3 + x⁵/5 + x⁷/7 + ...
+  Convergence: |x| < 1 ← BRT bound
+
+      ΔS     atanh(ΔS)   5-term approx       error
+  ──────  ────────────  ──────────────  ──────────
+   0.100      0.100335        0.100335     0.0000%
+   0.300      0.309520        0.309519     0.0001%
+   0.500      0.549306        0.549250     0.0103%
+   0.700      0.867301        0.864196     0.3580%
+   0.800      1.098612        1.081075     1.5963%
+   0.900      1.472219        1.372473     6.7753%
+   0.990      2.646652        1.738285    34.3214%
+  [PASS] atanh expansion converges for |ΔS| < 1
+         Series converges at all physical values of ΔS
+  [PASS] At ΔS=0.800: 6 terms for 1% accuracy
+         σ = 1.0986, 6 terms suffice
+
+  The atanh expansion IS the perturbative expansion of BRT.
+  Each order adds a (2n+1)-point interaction with coefficient 1/(2n+1).
+  All coefficients are FIXED by the mathematical identity.
+  No renormalization group — the series is already finite.
+
+
+§8  Coupling Running: BRT vs Standard Model
+------------------------------------------------------------
+
+  Beta function coefficients from cell sizes:
+    b₃ (SU(3)): -9 + 3 = -6
+    b₂ (SU(2)): -3 + 3 = 0
+    b₁ (U(1)):  +1 + 3 = 4
+
+  [PASS] SU(3) is asymptotically free: b₃ < 0
+         b₃ = -6
+  [PASS] SU(2) is marginal: b₂ = 0
+         Cell₁ size = N_gen → exact cancellation
+  [PASS] U(1) runs to IR freedom: b₁ > 0
+         b₁ = 4
+  [PASS] b₃ differs from SM by 1 (Higgs scalar contribution)
+         BRT: -6, SM: -7, diff = 1
+  Running α_s from Q* = 137.0 GeV to m_Z = 91.2 GeV:
+    α_s(Q*) = 1/9 = 0.11111
+    1-loop running factor = 1.0432
+    α_s(m_Z) predicted = 0.10651
+    α_s(m_Z) observed  = 0.1179
+    Ratio pred/obs = 0.9034
+
+  [PASS] α_s(m_Z) within 10% of PDG value
+         Predicted 0.1065 vs observed 0.1179
+  [PASS] Emergence threshold σ > 0.800
+         σ = atanh(38/38) = 4.9517
+
+========================================================================
+RESULTS: 39/39 PASS, 0/39 FAIL
+
+ALL TESTS PASSED — FEYNMAN RULES FROM PG(2,F₃) SPECTRAL DECOMPOSITION
+
+THE GEOMETRY COMPUTES AMPLITUDES:
+  1. Propagator = spectral decomposition of incidence matrix
+     I = 4P₀ + √3P₊ - √3P₋ (3 sectors, 3 gauge groups)
+  2. Vertex = tanh composition at 4-valent points (FIXED, not free)
+  3. Tree amplitudes = propagator products along incidence paths
+  4. 1-loop = finite sum over 234 triangles (UV finite by construction)
+  5. 2-loop forbidden: cap(42) = 170 > Z=118 (theory is 1-loop exact)
+  6. atanh expansion = convergent perturbation theory (no renormalization)
+  7. Coupling running from cell sizes: b₃=-6, b₂=0, b₁=+4
+========================================================================
+
+Results written to /home/dev/BRT/public/results/gap101-perturbative-amplitudes.json

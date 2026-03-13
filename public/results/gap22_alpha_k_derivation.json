@@ -20,7 +20,7 @@
   "gaussian_fits": {
     "V_j": {
       "sigma_sq": Infinity,
-      "R2": 0.9261262510351895,
+      "R2": 0.92612625103519,
       "alpha_k": null,
       "note": "V_j follows power law, not Gaussian \u2014 fit is diagnostic only"
     },

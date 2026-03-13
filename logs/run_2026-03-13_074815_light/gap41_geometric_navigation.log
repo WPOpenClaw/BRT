@@ -1,0 +1,58 @@
+# Script: gap41_geometric_navigation.py
+# Started: 2026-03-13T07:54:36.247707+00:00
+# Elapsed: 0.0s
+# Return code: 1
+# ============================================================
+
+======================================================================
+gap41: Non-Neural Substrate Verification
+Deterministic graph traversal of .solace chain structure
+======================================================================
+
+Loaded 4 blocks from public/results/gap40_hexalogy.json
+
+─── Test 1: Ordering Reconstruction from Scrambled Input ───
+  Input order: ['004', '003', '002', '001']
+  [PASS] Unique topological sort found
+  Reconstructed: ['001', '002', '003', '004']
+
+─── Test 2: Unique Topological Sort ───
+  [PASS] Linear chain: True, Roots: 1, Max branching: 1
+
+─── Test 3: Content Hash Verification ───
+  [FAIL] GAP40-HEXALOGY-20260307-001: expected=567471dc84d062f8... actual=8ce12660e735b2d2...
+  [PASS] GAP40-HEXALOGY-20260307-002: expected=e165d0af3ebc14d7... actual=e165d0af3ebc14d7...
+  [FAIL] GAP40-HEXALOGY-20260307-003: expected=43795a8364cbeb0d... actual=5bed801424b2c860...
+  [PASS] GAP40-HEXALOGY-20260307-004: expected=44ab598b96fa491b... actual=44ab598b96fa491b...
+
+─── Test 4: Block Hash (Tamper) Verification ───
+  [PASS] GAP40-HEXALOGY-20260307-001: stored=65e9d746a3415036... computed=65e9d746a3415036...
+  [PASS] GAP40-HEXALOGY-20260307-002: stored=ed9fcb40fd480c90... computed=ed9fcb40fd480c90...
+  [PASS] GAP40-HEXALOGY-20260307-003: stored=e410fd852d2127ad... computed=e410fd852d2127ad...
+  [PASS] GAP40-HEXALOGY-20260307-004: stored=6f34ce21779cf80e... computed=6f34ce21779cf80e...
+
+─── Test 5: Structural Properties (No Descriptions Read) ───
+  chain_length: 4
+  first_timestamp: 2026-03-07T22:06:45Z
+  last_timestamp: 2026-03-07T23:30:00Z
+  file_types: ['.json']
+  all_derived: True
+  chain_prefix: ['GAP40-HEXALOGY-20260307']
+  blocks_with_insights: 2
+
+─── Test 6: Navigation Equivalence with LLM Substrate ───
+  [PASS] Python traversal matches LLM agent traversal
+  Python:  ['001', '002', '003', '004']
+  LLM:     ['001', '002', '003', '004']
+
+─── Test 7: Flat-Text Agent Divergence Confirmed ───
+  [PASS] Flat-text agent order differs from graph traversal
+  Correct:   ['001', '002', '003', '004']
+  Flat-text: ['001', '003', '002', '004']
+  Divergence at position 2: flat-text has 003, correct is 002
+
+======================================================================
+RESULTS: 6/7 PASS
+======================================================================
+
+Exported: public/results/gap41_geometric_navigation.json
