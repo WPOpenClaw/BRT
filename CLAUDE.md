@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **148 gap scripts + 8 utility** (156 total root Python files)
+- **149 gap scripts + 8 utility** (157 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -124,6 +124,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Geometric foam** | **gap117** | **40/40** | **EPRL on PG(2,F₃): 450× compression, 14.7 KB vs 4 GB, 0 free params** |
 | **Cross-verification** | **gap118** | **42/42** | **3-stage protocol: Geometry→BRT→SL2Cfoam; orchestrator 42s truth cycle** |
 | **Full-chain orchestrator** | **gap119** | **86/86** | **4+1 Pascal loop (2→10→42→170); 3 agents; stabilizes@128=118+10; 42s truth cycle** |
+| **CMB power spectrum** | **gap120** | **23/23** | **r_s=143.7 Mpc (0.5%), 7 peaks (0.3-2.5%), theta_s (0.9%), sigma_8 (0.4%); BB from r=0.0035** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
