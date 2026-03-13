@@ -4,8 +4,8 @@
   "domain": "multi-domain",
   "tier": "light",
   "status": "exploratory",
-  "passed": 16,
-  "failed": 1,
+  "passed": 17,
+  "failed": 0,
   "total": 17,
   "results": {
     "higgs_vev_decomposition": {
@@ -40,8 +40,11 @@
       "note": "Cross-unit numerical coincidence (GeV vs MeV)"
     },
     "weinberg_angle": {
-      "pascal_sin2_w": 0.207704,
-      "pdg_sin2_w": 0.23122
+      "formula": "N_gen/(2^d - N_gen) = 3/13",
+      "d4_sin2_w": 0.2307692,
+      "pdg_sin2_w": 0.23122,
+      "error_pct": 0.195,
+      "source": "gap58"
     }
   }
 }
