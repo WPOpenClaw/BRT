@@ -64,14 +64,26 @@
 |---|-----------|-----|------------|-----|---|------|
 | 26 | α_s (strong coupling) | 1/9=0.1111 | 0.1180(9) PDG@M_Z | 5.8% | ⚠️ | BRT at Q*≈137 GeV; QCD running explains gap |
 | 27 | Ω_b uncorrected | 5/96=0.0521 | 0.0493(7) Planck | 5.7% | ⚠️ | Tension=r per gap103; corrected value ✅ |
-| 28 | DM/baryon ratio | 5 | 5.29 Planck | 5.5% | ⚠️ | Follows from Ω ratio |
-| 29 | θ₁₃ (PMNS reactor) | 9.10° | 8.54(17)° NuFIT | 6.6% | ⚠️ | ~3.3σ; largest mixing angle tension |
+| 28 | DM/baryon ratio | 5 | 5.36(5) Planck | 6.7% | ⚠️ | ~7σ; persists after Ω_b correction |
+| 29 | θ₁₃ (PMNS reactor) | 9.10° | 8.51° NuFIT 6.0 | 6.9% | ❌ | ~5σ; sin²θ₁₃=0.0250 exceeds 3σ bound 0.02435 |
 | 30 | δ_CP (PMNS CP phase) | 207.7° | 197(25)° T2K+NOvA | 5.4% | ⚠️ | Within 0.4σ (large exp. uncertainty) |
 | 31 | M_W tree level | 79.38 GeV | 80.369(13) PDG | 1.23% | ⚠️ | Tree-level; +radiative corrections → ✅ |
-| 32 | r_s (sound horizon) | 143.7 Mpc | 147.09(26) Planck | 2.3% | ⚠️ | Moderate tension |
+| 32 | r_s (sound horizon) | 143.7 Mpc | 144.4(3) r_* / 147.09(26) r_drag | 0.5%/2.3% | ⚠️ | Matches r_* well; r_drag is 2.3% tension |
 | 33 | a₀ (MOND acceleration) | 1.09×10⁻¹⁰ | 1.2×10⁻¹⁰ McGaugh | 9.2% | ⚠️ | Exploratory |
 
-**Subtotal B: 8 claims in tension ⚠️ — none falsified**
+**Subtotal B: 7 tension ⚠️ + 1 falsified ❌ (θ₁₃)**
+
+### B2. Critical Issues Identified by Web-Verified Agent Review
+
+1. **θ₁₃ = 9.10° EXCEEDS 3σ bound** (NuFIT 6.0): sin²θ₁₃=0.0250 vs upper 3σ=0.02435.
+   Daya Bay/RENO/Double Chooz measure this with sub-percent precision. ~5σ discrepancy.
+2. **Σm_ν = 0.023 eV BELOW oscillation floor**: Δm²₂₁=7.42×10⁻⁵, |Δm²₃₁|=2.51×10⁻³ eV²
+   require Σm_ν ≥ √Δm²₂₁ + √|Δm²₃₁| ≈ 0.058 eV (NO). BRT's 0.023 eV is impossible
+   in standard 3ν mixing. Either BRT redefines mass sum or this is a genuine conflict.
+3. **r = 0.0035 is NOT unique to BRT**: Same prediction as Starobinsky R² inflation (1980)
+   and the α-attractor class (Kallosh & Linde). Novel aspect: BRT derives tanh² potential
+   from axioms rather than postulating it.
+4. **A (Wolfenstein) = 13/16 = 0.8125**: 2.4σ below PDG 0.839±0.011 (NuFIT 6.0 era).
 
 ---
 
@@ -81,7 +93,7 @@
 |---|------------|-----------|---------------|------------|------|
 | 34 | r (tensor/scalar) | 0.0035±0.0002 | <0.036 B/K | LiteBIRD, CMB-S4 | 2028–2032 |
 | 35 | θ_QCD (strong CP) | 0 exactly | <10⁻¹⁰ nEDM | nEDM@PSI Phase II | 2027 |
-| 36 | Σm_ν (ν mass sum) | 0.023 eV | <0.12 Planck | KATRIN, DESI, Euclid | 2025–2030 |
+| 36 | Σm_ν (ν mass sum) | 0.023 eV | ≥0.058 eV oscillation floor | KATRIN, DESI, Euclid | 2025–2030 |
 | 37 | δ_CP precise | 207.7° | 197±25° | DUNE, Hyper-K | 2027–2033 |
 | 38 | θ₂₃ octant | upper (15/26) | consistent | DUNE, Hyper-K | 2027–2033 |
 | 39 | No WIMP | null | null so far | DARWIN, ARGO | ongoing |
@@ -151,7 +163,7 @@
 |----------|-------|--------|
 | Verified ✅ (<2% error) | 25 | ✅ |
 | Tension ⚠️ (2–10%) | 8 | ⚠️ |
-| Falsified ❌ | 0 | ❌ |
+| Falsified/conflict ❌ | 2 | ❌ (θ₁₃ ~5σ, Σm_ν below oscillation floor) |
 | Forward predictions | 12 | 🔮 |
 | Novel derivations | 10 | 🆕 |
 | Open problems solved | 10 | 🔓 |
