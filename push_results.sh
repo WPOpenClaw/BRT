@@ -127,6 +127,9 @@ echo ""
 # ── Commit and push ───────────────────────────────────────────
 case "$MODE" in
   branch)
+    # Sync with remote before branching to avoid conflicts
+    echo "  Syncing with remote main..."
+    git pull origin main --rebase 2>/dev/null || true
     BRANCH="results/$TIMESTAMP"
     git checkout -b "$BRANCH"
     git commit -m "$COMMIT_MSG"
@@ -152,6 +155,9 @@ case "$MODE" in
     ;;
 
   merge)
+    # Sync with remote before branching to avoid conflicts
+    echo "  Syncing with remote main..."
+    git pull origin main --rebase 2>/dev/null || true
     BRANCH="results/$TIMESTAMP"
     git checkout -b "$BRANCH"
     git commit -m "$COMMIT_MSG"
@@ -159,7 +165,7 @@ case "$MODE" in
     git push -u origin "$BRANCH"
     echo "  Merging into main..."
     git checkout main
-    git pull origin main --ff-only 2>/dev/null || true
+    git pull origin main --rebase 2>/dev/null || true
     git merge "$BRANCH" --no-edit
     git push origin main
     echo ""
@@ -170,32 +176,39 @@ case "$MODE" in
     # Simplest path: commit on current branch and push
     if [[ "$CURRENT_BRANCH" != "main" ]]; then
       echo "  Switching to main..."
-      git stash --keep-index
+      git stash --keep-index 2>/dev/null || true
       git checkout main
-      git pull origin main --ff-only 2>/dev/null || true
       git stash pop 2>/dev/null || true
-      # Re-stage after stash pop
-      if [[ "$PUSH_RESULTS" -eq 1 ]]; then
-        git add -f public/results/ src/data/python-results/ 2>/dev/null || true
-      fi
-      if [[ "$PUSH_LOGS" -eq 1 ]]; then
-        git add -f logs/run_*/ 2>/dev/null || true
-      fi
+    fi
+    # Always sync with remote before committing
+    echo "  Syncing with remote main..."
+    git pull origin main --rebase 2>/dev/null || git pull origin main --ff-only 2>/dev/null || true
+    # Re-stage after pull (rebase can unstage files)
+    if [[ "$PUSH_RESULTS" -eq 1 ]]; then
+      git add -f public/results/ src/data/python-results/ 2>/dev/null || true
+    fi
+    if [[ "$PUSH_LOGS" -eq 1 ]]; then
+      for rd in logs/run_*/; do
+        [[ -d "$rd" ]] && git add -f "$rd" 2>/dev/null || true
+      done
+      git add -f logs/*.json logs/*.txt 2>/dev/null || true
+      for vl in logs/*_verification; do
+        [[ -f "$vl" ]] && git add -f "$vl" 2>/dev/null || true
+      done
+    fi
+    # Check if there's still something to commit after re-staging
+    if git diff --cached --quiet 2>/dev/null; then
+      echo "  Nothing to commit after sync — results may already be on main."
+      exit 0
     fi
     git commit -m "$COMMIT_MSG"
     echo "  Pushing to main..."
     git push origin main || {
-      echo "  Push rejected — pulling and retrying..."
+      echo "  Push rejected — rebasing and retrying..."
       git pull origin main --rebase
       git push origin main || {
-        echo "  Still failing. Trying force-with-lease..."
-        read -rp "  Force push to main? [y/N] " confirm
-        if [[ "$confirm" =~ ^[Yy] ]]; then
-          git push origin main --force-with-lease
-        else
-          echo "  Aborted. Your commit is local. Push manually."
-          exit 1
-        fi
+        echo "  Push failed. Check network or permissions."
+        exit 1
       }
     }
     echo ""
