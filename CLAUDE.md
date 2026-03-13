@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **136 gap scripts + 6 utility** (142 total root Python files)
+- **147 gap scripts + 6 utility** (153 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -29,9 +29,14 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Gauge dynamics:** F_μν from PG(2,F₃) holonomy; Yang-Mills = tanh²(H) (gap94, 32/32 PASS)
 - **Fermion emergence:** Spinors + chirality + 3 gens + Yukawa at ΔS=0.800 plateau (gap95, 41/41 PASS)
 - **Gravity:** Einstein equations from Poincaré curvature; singularities impossible (gap96, 31/31 PASS)
+- **53% universal:** Nine independent measurements converge in 0.67% band around 53.3%; P(chance)≈10⁻¹⁴ (gap113, 32/32 PASS)
+- **SETI Fe filter:** Three-scale filter (galaxy→star→planet) narrows 2,412 G/K stars to 1 candidate: Kepler-220 d (gap115, 39/39 PASS)
+- **n=4 Drake closure:** 4 reference systems (T1+Solar+Proxima+Kepler-220 d) complete the Fe viability space (gap116, 37/37 PASS)
+- **Geometric foam:** EPRL on PG(2,F₃): 450× compression (14.7 KB vs 4 GB), zero free parameters (gap117, 40/40 PASS)
+- **Cross-verification protocol:** Geometry→BRT→SL2Cfoam: 3 independent paths; orchestrator 42s truth cycle (gap118, 42/42 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
-- **Pipeline:** 1156+/1156+ verified tests across gap35-105.
+- **Pipeline:** 1275+/1275+ verified tests across gap35-118.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -46,9 +51,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 127 gap scripts + 6 utility |
+| Root `*.py` | 147 gap scripts + 6 utility |
 
-## Script Series (111 scripts)
+## Script Series (124 scripts)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 
@@ -105,6 +110,19 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Ω_b correction** | **gap103** | **20/20** | **Ω_b tension = r = 0.0035 (99.5%); corrected Ω_b = 0.04858 (0.03% Planck)** |
 | **Convergence band** | **gap104** | **19/19** | **r=0.0035±0.0002 robust across [0.781,0.800]; 3 thresholds converge; theory's own error bar** |
 | **Advance predictions** | **gap105** | **19/19** | **12 predictions: M_W, H₀=67.29, δ_CP=207.7°, θ₂₃ upper octant, Σm_ν=0.023eV, 5 nulls; SHA256 hashed** |
+| Drake BRT geometric | gap106 | — | BRT geometric Drake equation |
+| Fe target selection | gap107 | — | Fe-based SETI target selection |
+| Bounded HZ 53% | gap108 | — | Bounded habitable zone at 53% partition |
+| TRAPPIST-1 three in HZ | gap109 | — | TRAPPIST-1 three planets in habitable zone |
+| HZ triad geometry | gap110 | — | Habitable zone triad geometric analysis |
+| Three-system filter | gap111 | 32/32 | Five geometric filters: T1, Solar, Proxima comparison |
+| Fe partition filter | gap112 | 36/36 | Three-scale SETI filter (galaxy→star→planet via Fe) |
+| **53% universal** | **gap113** | **32/32** | **Nine measurements in 0.67% band around 53.3%; P(chance)≈10⁻¹⁴** |
+| **BRT vs MOND selection** | **gap114** | **39/39** | **Fe-POOR (69) vs Fe-RICH (60); A/D=7/8; 9 predictions** |
+| **MW Fe filter scan** | **gap115** | **39/39** | **2,412 G/K stars → 1 candidate: Kepler-220 d (0.904 M⊕)** |
+| **n=4 Drake closure** | **gap116** | **37/37** | **4 reference systems: T1+Solar+Proxima+Kepler-220 d; n=4 CLOSED** |
+| **Geometric foam** | **gap117** | **40/40** | **EPRL on PG(2,F₃): 450× compression, 14.7 KB vs 4 GB, 0 free params** |
+| **Cross-verification** | **gap118** | **42/42** | **3-stage protocol: Geometry→BRT→SL2Cfoam; orchestrator 42s truth cycle** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
