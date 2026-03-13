@@ -1,0 +1,174 @@
+# Script: gap48b_exotica_analysis.py
+# Started: 2026-03-12T20:31:26.384870+00:00
+# Elapsed: 0.1s
+# Return code: 0
+# ============================================================
+
+==============================================================================
+gap48b: BRT ANALYSIS OF REAL BL EXOTICA CATALOG
+  697 sidereal targets from Lacki+2021
+==============================================================================
+
+  Loaded 698 targets from BL Exotica Catalog
+  Galactic (d < 100 kpc): 420
+  Extragalactic/distant:  278
+
+==============================================================================
+TEST 1: Distance distribution of Exotica targets
+==============================================================================
+
+   Distance range  N targets   Fraction
+  ----------------------------------------
+            <10pc         37       7.0%
+         10-100pc         93      17.6%
+         0.1-1kpc        140      26.5%
+          1-10kpc        121      22.9%
+       10kpc-1Mpc         40       7.6%
+        1-1000Mpc         97      18.3%
+            >1Gpc          1       0.2%
+
+  Nearby (<100 pc): 130 targets, 130 in BRT zone (100%)
+  PASS: >95% of nearby targets in BRT zone
+
+==============================================================================
+TEST 2: Galactocentric radius distribution (Galactic targets)
+==============================================================================
+
+  Galactic targets with R_gal: 420
+  R_gal range: [0.02, 46.15] kpc
+  R_gal mean:  8.81 kpc
+  R_gal median: 8.20 kpc
+
+     R_gal bin (kpc)     N       %   BRT zone
+  ---------------------------------------------
+     0.0 -   2.0       17    4.0%         no
+     2.0 -   4.0        3    0.7%         no
+     4.0 -   4.8        9    2.1%         no
+     4.8 -   6.0       16    3.8%        YES
+     6.0 -   8.0       48   11.4%        YES
+     8.0 -  10.0      296   70.5%        YES
+    10.0 -  11.0        8    1.9%        YES
+    11.0 -  15.0        8    1.9%         no
+    15.0 -  20.0        1    0.2%         no
+    20.0 -  50.0       14    3.3%         no
+
+  In BRT zone (4.76-11.0 kpc): 368/420 = 87.6%
+  Inside r_cross (< 4.76 kpc): 29/420 = 6.9%
+  PASS: 368 targets in BRT zone for stratification analysis
+
+==============================================================================
+TEST 3: Directional stratification — GC vs anticenter
+==============================================================================
+
+  Toward GC (|l| < 45°):        106 targets
+    R_gal: mean=5.97, median=7.11 kpc
+    Inside r_cross: 29/106 = 27%
+
+  Toward anticenter (|l-180| < 45°): 106 targets
+    R_gal: mean=9.24, median=8.33 kpc
+    Inside r_cross: 0/106 = 0%
+
+  PASS: GC direction has more targets inside r_cross (27% vs 0%)
+
+==============================================================================
+TEST 4: Predicted metallicity from R_gal (Genovali+2014 gradient)
+==============================================================================
+
+                     Region     N   <[Fe/H]>      min      max
+  -------------------------------------------------------
+        Inner (R < r_cross)    29      0.370    0.207    0.491
+                   BRT zone   368      0.005   -0.161    0.204
+            Outer (R > GHZ)    23     -1.216   -2.277   -0.190
+
+  PASS: All BRT zone targets have predicted [Fe/H] > -0.2
+        (min = -0.161)
+
+==============================================================================
+TEST 5: Notable Exotica targets — BRT zone classification
+==============================================================================
+
+  Name                                d(pc)       l       b   R_gal  Zone
+  ----------------------------------------------------------------------
+  Proxima Cen                           1.3   313.9    -1.9    8.20   YES
+  tau Cet                               3.6   173.1   -73.4    8.20   YES
+  Altair                                5.1    47.7    -8.9    8.20   YES
+  Crab pulsar                        2000.0   184.6    -5.8   10.18   YES
+  Crab nebula                        2000.0   184.6    -5.8   10.18   YES
+  Cyg X-1                            2370.8    71.3     3.1    7.77   YES
+  Cyg X-1 shell                      2370.8    71.3     3.1    7.77   YES
+  Cas A                              3400.0   111.7    -2.1    9.97   YES
+  Sgr A*                             8178.0   359.9    -0.0    0.02    NO
+  M31-EC4                          785000.0   124.4   -24.8       —     —
+
+  PASS: 10 notable targets classified
+
+==============================================================================
+TEST 6: Sky coverage — Exotica catalog vs BRT optimal direction
+==============================================================================
+
+  Sky region analysis:
+    BRT OPTIMAL (l=120-240°, |b|<30°):
+      Targets: 109/698 = 15.6%
+      Sky area: 11.1%
+      Density ratio: 1.41
+
+    BRT AVOID (l=330-30°, |b|<10°):
+      Targets: 46/698 = 6.6%
+      Sky area: 1.9%
+      Density ratio: 3.56
+
+  PASS: Sky coverage analysis complete
+
+==============================================================================
+TEST 7: BRT search efficiency — how many Exotica targets
+         would BRT prioritize vs deprioritize?
+==============================================================================
+
+  Galactic Exotica targets: 420
+    In BRT zone:       368 (88%) ← PRIORITIZE
+    Outside BRT zone:  52 (12%) ← DEPRIORITIZE
+
+  Extragalactic targets: 278
+    These require host galaxy classification (accel vs density branch)
+    before BRT filtering applies.
+
+  BRT efficiency for this catalog:
+    If we only observe BRT zone targets: 368/698 = 52.7%
+    search reduction vs full catalog: 1.9× (if we skip non-zone + extragalactic)
+
+  PASS: Search efficiency computed
+
+==============================================================================
+TEST 8: Cross-check with gap47 predictions
+==============================================================================
+  • gap47f BRT zone: [4.76, 11.0] kpc — matches gap48b constants: [4.76, 11.0]
+
+  PASS: Cross-checks complete
+
+==============================================================================
+SUMMARY: 8/8 PASS
+==============================================================================
+
+  KEY RESULTS FROM REAL BL EXOTICA DATA:
+
+  1. 698 real SETI targets loaded from BL Exotica Catalog
+  2. 420 Galactic targets computed with R_gal coordinates
+  3. 368/420 Galactic targets in BRT zone (88% if n_gal > 0)
+  4. Directional stratification confirmed: GC direction samples inner Galaxy
+  5. Metallicity gradient predicts [Fe/H] > -0.2 throughout BRT zone
+  6. 278 extragalactic targets need host galaxy classification
+
+  DATA PIPELINE STATUS:
+  ✓ Exotica catalog downloaded (697 targets)
+  ✗ Primary target list (Isaacson+2017) — not on VizieR, need manual download
+  ○ BL archive API — available for detailed observation metadata
+  ○ Gaia DR3 cross-match — script generated at data/seti/run_gaia_crossmatch.py
+  ○ APOGEE [Fe/H] cross-match — included in cross-match script
+
+  NEXT STEPS:
+  1. Download Isaacson+2017 target list from paper appendix
+  2. Run Gaia cross-match for precise parallaxes
+  3. Run APOGEE cross-match for spectroscopic [Fe/H]
+  4. Stratify turboSETI hit statistics by R_gal bin
+
+  Results exported to /home/user/BRT/public/results/gap48b_exotica_analysis.json

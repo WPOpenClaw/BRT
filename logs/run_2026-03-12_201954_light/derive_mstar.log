@@ -1,0 +1,269 @@
+# Script: derive_mstar.py
+# Started: 2026-03-12T20:20:12.847530+00:00
+# Elapsed: 0.0s
+# Return code: 0
+# ============================================================
+
+======================================================================
+derive_mstar.py
+First-Principles Derivation of M* = C·ℏH₀
+======================================================================
+
+======================================================================
+PROVENANCE
+======================================================================
+  γ (Immirzi):    Meissner 2004 (isolated horizon entropy)
+  V_j:            gap14_eprl_booster.py (Speziale 2017, 128-bit)
+  K_j:            gap15_gft_kernel.py (EPRL 2-node, 128-bit)
+  Patterns:       gap20_symbolic_patterns.py (FDR q=0.01)
+  H₀:             Planck 2018 (67.36 ± 0.54 km/s/Mpc)
+
+======================================================================
+SECTION 1: Holographic Coefficient C — Analytical Formula
+======================================================================
+
+  C = √(12π) × 1/√(1+γ²) × √α_k
+
+  Factor 1: √(12π) = 6.139960
+    Source: 6j-symbol asymptotics (Ponzano-Regge 1968, proved Roberts 1999)
+    Propagates to 4D: Barrett et al. (2009), Kamiński et al. (2019)
+    Status: DERIVED (pure geometry, no free parameters)
+
+  Factor 2: 1/√(1+γ²) = 0.972929
+    γ = 0.237532957 (Meissner 2004)
+    1+γ² = 1.056421906
+    Source: Lorentzian EPRL simplicity constraint
+    Status: DERIVED (from LQG Immirzi parameter)
+
+  Factor 3: √α_k where α_k = 1 - 1/(8j₀)
+
+    j₀ = 1:   α_k = 7/8  = 0.875000   √α_k = 0.935414
+    j₀ = 3/2: α_k = 11/12 = 0.916667  √α_k = 0.957427
+    j₀ = 2:   α_k = 15/16 = 0.937500   √α_k = 0.968246
+
+  RESULTS:
+    C(j₀=1)   = 6.1400 × 0.972929 × 0.935414 = 5.5879
+    C(j₀=3/2) = 6.1400 × 0.972929 × 0.957427 = 5.7194
+    C(j₀=2)   = 6.1400 × 0.972929 × 0.968246 = 5.7841
+    C_obs      = 5.77
+
+    Error vs C_obs:  j₀=1: -3.16%,  j₀=3/2: -0.88%,  j₀=2: +0.24%
+
+======================================================================
+SECTION 2: Dominant Spin j₀ from EPRL Vertex/Kernel Ratio
+======================================================================
+
+      j           V_j           K_j         V_j/K_j  j₀ candidate
+  ------------------------------------------------------------
+    0.5     5.950e-67     1.335e+00    4.456929e-67 ←
+    1.0     2.870e-05     5.988e+00    4.792919e-06 ←
+    1.5     5.140e-06     1.694e+01    3.034238e-07
+    2.0     4.160e-06     3.770e+01    1.103448e-07
+    2.5     3.100e-06     7.226e+01    4.290064e-08
+    3.0     2.000e-06     1.251e+02    1.598721e-08
+
+  → j₀ = 1.0 (Δl=0, gap14+gap15)
+    Status: DERIVED (no free parameters)
+
+  Enhancement needed for j₀ → 2:
+    V(2)/K(2) must exceed V(1)/K(1)
+    Current ratio: V(1)/K(1) / [V(2)/K(2)] = 43.4×
+    i.e., higher-Δl must enhance j=2 by 43.4× relative to j=1
+
+======================================================================
+SECTION 3: Analytical Decomposition — The π Identity
+======================================================================
+
+  C = √(12π)/√(1+γ²) × √α_k
+    = 2√(3π)/√(1+γ²) × √α_k
+    = 2√3 · √π / √(1+γ²) × √α_k
+
+  Separating √π:
+    C = [2√3/√(1+γ²) × √α_k] × √π
+
+  Define the dimensionless bracket:
+    Φ ≡ 2√3/√(1+γ²) × √α_k
+
+  Φ(j₀=1) = 2 × 1.732051 × 0.972929 × 0.935414
+          = 3.152651
+          vs π = 3.141593
+          Φ/π = 1.003520  (error: +0.3520%)
+
+  Φ(j₀=2) = 2 × 1.732051 × 0.972929 × 0.968246
+          = 3.263304
+          vs π = 3.141593
+          Φ/π = 1.038742  (error: +3.8742%)
+
+  ┌─────────────────────────────────────────────────────────┐
+  │  KEY RESULT: Φ(j₀=1) = 2√3·√(7/8)/√(1+γ²) ≈ π       │
+  │              3.152651 vs 3.141593                      │
+  │              Error: +0.3520%                           │
+  │                                                         │
+  │  => C(j₀=1) = Φ × √π ≈ π × √π = π^(3/2)             │
+  │     C_computed = 5.5879                               │
+  │     π^(3/2)    = 5.5683                               │
+  │     Error:     +0.3520%                           │
+  └─────────────────────────────────────────────────────────┘
+
+  INVERSION: If Φ = π exactly, what γ is required?
+    2√3 × √(7/8) / √(1+γ²) = π
+    √(1+γ²) = 2√3 × √(7/8) / π
+    √(1+γ²) = 1.03144192
+    γ_exact  = 0.252729951
+    γ_Meissner = 0.237532957
+    Difference: +6.3978%
+
+  CONNECTION TO gap20:
+    gap20 found: ρ_c/ρ_Pl ÷ γ = √3 (0.34% error)
+    This derivation: √(12π) = 2√3 × √π
+    The SAME √3 from SU(2) at j=1 appears in BOTH:
+      - The 4-simplex Hessian (12 = 4 × 3 edges)
+      - The LQC bounce density (area gap ~√3)
+
+======================================================================
+SECTION 4: M* = C × ℏ × H₀
+======================================================================
+
+  Natural IR scale:
+    ℏ = 6.582120e-16 eV·s
+    H₀ = 2.182989e-18 s⁻¹  (67.36 km/s/Mpc)
+    ℏH₀ = 1.436869e-33 eV
+
+  M* derivation:
+    M*(j₀=1)     = 5.5879 × 1.4369e-33 = 8.0291e-33 eV
+    M*(j₀=2)     = 5.7841 × 1.4369e-33 = 8.3109e-33 eV
+    M*(π^(3/2))  = 5.5683 × 1.4369e-33 = 8.0010e-33 eV
+    M*_obs       = 8.2907e-33 eV
+
+======================================================================
+SECTION 5: Error Budget
+======================================================================
+
+  Source                   Affects   Magnitude
+  ─────────────────────────────────────────────
+  H₀ (Planck 2018)         M*        ±0.8%
+  γ (Meissner vs DL)       C         ±0.9%
+  Δl truncation (j₀ shift) C         +3.5% (if j₀→2)
+  128-bit precision        V_j, K_j  <0.01% (verified)
+  Quadrature convergence   V_j       <0.01% (verified r_max)
+
+  Combined (j₀=1, excl. Δl): ±1.2%
+  Dominant systematic: Δl truncation (3.5%)
+
+  M* bracket (all systematics):
+    [7.93e-33, 8.41e-33] eV
+    M*_obs = 8.3e-33 eV — WITHIN bracket
+
+======================================================================
+SECTION 6: Cross-Checks
+======================================================================
+
+  CHECK 1: M*/M_Pl hierarchy
+    ρ_Λ = Ω_Λ × ρ_crit = 5.8355e-27 kg/m³
+    ρ_Pl = 5.1548e+96 kg/m³
+    √(ρ_Λ/ρ_Pl) = 3.3646e-62
+    M_Pl = 1.2209e+28 eV
+    √(ρ_Λ/ρ_Pl) × M_Pl = 4.1078e-34 eV
+    M*(j₀=1) = 8.0291e-33 eV
+    Ratio: 19.5461
+
+  CHECK 2: ℏH₀ as natural IR scale
+    ℏH₀ = 1.436869e-33 eV
+    Hubble time = 1/H₀ = 4.5809e+17 s = 14514813908.22 Gyr
+    M* = C × ℏH₀ means M* is O(1) × the minimum
+    energy resolvable in a Hubble time.
+
+  CHECK 3: Decomposition consistency
+    Direct:       C = 5.58792910
+    Recomputed:   C = 5.58792910
+    Match: YES
+
+  CHECK 4: π identity at extended precision
+    Φ = 2√3·√(7/8)/√(1+γ²) = 3.1526513898
+    π                        = 3.1415926536
+    Φ - π                    = +0.0110587362
+    (Φ-π)/π                  = +0.00352011 (+0.352011%)
+
+======================================================================
+SECTION 7: M* Predictions
+======================================================================
+
+  M* = C × ℏH₀
+
+  Scenario                j₀       α_k         C         M* (eV)    vs obs  Status      
+  ─────────────────────────────────────────────────────────────────────────────────────
+  Δl=0 computed          1.0    0.8750    5.5879      8.0291e-33    -3.16%  DERIVED     
+  π^(3/2) exact          1.0         —    5.5683      8.0010e-33    -3.50%  EXPLORATORY 
+  Δl>0 projected         2.0    0.9375    5.7841      8.3109e-33    +0.24%  HYPOTHESIS  
+  Observed                 —         —    5.7700      8.2907e-33    +0.00%  REFERENCE   
+
+======================================================================
+SECTION 8: Full Derivation Chain (Status of Each Link)
+======================================================================
+
+  LQG foundations
+  │
+  ├─ γ = 0.2375 (Meissner 2004, isolated horizon)      [DERIVED]
+  │
+  ├─ EPRL vertex amplitude (Speziale 2017)
+  │  └─ V_j for j ∈ {0.5, 1, 1.5, 2, 2.5, 3}          [DERIVED, 128-bit]
+  │     └─ Parity: B₄=0 when (2j−i) odd               [DERIVED, novel]
+  │     └─ Power law: V_j ~ j^{-2.24}                  [DERIVED]
+  │     └─ j=0.5 suppressed by 62 orders               [DERIVED, novel]
+  │
+  ├─ GFT kinetic kernel (EPRL 2-node)
+  │  └─ K_j for j ∈ {0.5, 1, 1.5, 2, 2.5, 3}          [DERIVED, 128-bit]
+  │     └─ Power law: K_j ~ j^{2.77}                   [DERIVED]
+  │
+  ├─ j₀ = argmax(V_j/K_j)
+  │  └─ j₀ = 1.0 (Δl=0)                              [DERIVED]
+  │  └─ j₀ = 2 (Δl>0, hypothesis)                      [HYPOTHESIS]
+  │
+  ├─ α_k = 1 - 1/(8j₀)
+  │  └─ α_k(1.0) = 0.875                              [DERIVED]
+  │
+  ├─ C = √(12π)/√(1+γ²) × √α_k
+  │  └─ C(j₀=1) = 5.5879                              [DERIVED]
+  │  └─ C(j₀=2) = 5.7841                              [HYPOTHESIS]
+  │
+  ├─ NEW: π identity Φ = 2√3·√α_k/√(1+γ²) ≈ π
+  │  └─ Φ/π = 1.003520 (error: +0.3520%)   [EXPLORATORY]
+  │  └─ => C ≈ π^(3/2) = 5.5683                     [EXPLORATORY]
+  │
+  └─ M* = C × ℏH₀
+     └─ M*(j₀=1) = 8.0291e-33 eV                [DERIVED]
+     └─ M*(j₀=2) = 8.3109e-33 eV                [HYPOTHESIS]
+     └─ M*_obs    = 8.3e-33 eV                    [REFERENCE]
+
+======================================================================
+VERIFICATION
+======================================================================
+
+  [PASS] V1: C(j₀=1) = 5.5879 matches gap14 (5.585 ± 0.01)
+  [PASS] V2: C(j₀=2) = 5.7841 matches gap14 (5.783 ± 0.01)
+  [PASS] V3: M*_obs within derived bracket [7.93e-33, 8.41e-33]
+  [PASS] V4: π identity Φ/π = 1.003520 (< 0.5% error)
+  [PASS] V5: Decomposition self-consistent
+
+======================================================================
+SUMMARY
+======================================================================
+
+  Overall: PASS
+
+  M* = C × ℏH₀
+     = 5.5879 × 1.4369e-33 eV
+     = 8.0291e-33 eV  (Δl=0, DERIVED)
+
+  Bracket: [7.93e-33, 8.41e-33] eV
+  Observed: 8.3e-33 eV
+
+  New identity: 2√3·√(7/8)/√(1+γ²) = 3.152651 ≈ π (+0.3520%)
+  => C_Δl=0 ≈ π^(3/2) = 5.5683
+
+  Wall clock: 0.00s
+
+  Results saved to derive_mstar_results.json
+  Also saved to /home/user/BRT/public/results/derive_mstar.json
+
+======================================================================
