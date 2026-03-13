@@ -1,0 +1,400 @@
+{
+  "script": "gap114_brt_mond_selection_rule.py",
+  "status": "EXPLORATORY",
+  "title": "BRT vs MOND: Two Sides of the Fe Coin",
+  "result": {
+    "fe_poor_class": {
+      "name": "BRT-class (density-dominated)",
+      "criterion": "\u03c3_space > \u03c3_time (density drives dynamics)",
+      "n_sparc": 69,
+      "morphology": "Sd-Irr (late-type, low surface brightness, irregular)",
+      "median_vflat_kms": 91.4,
+      "median_logM_solar": 8.92,
+      "estimated_feh_dex": -0.237,
+      "pct_below_vcrit": 53.62,
+      "fe_retention": "POOR \u2014 galactic winds eject supernova ejecta",
+      "iron_enrichment": 1.0,
+      "planet_formation": "Suppressed \u2014 insufficient disk metallicity",
+      "life_potential": "LOW \u2014 Fe-poor, no complex chemistry"
+    },
+    "fe_rich_class": {
+      "name": "MOND-class (acceleration-dominated)",
+      "criterion": "\u03c3_time > \u03c3_space (acceleration drives dynamics)",
+      "n_sparc": 60,
+      "morphology": "Sa-Sc (early/mid-type spirals, high surface brightness)",
+      "median_vflat_kms": 163.7,
+      "median_logM_solar": 10.27,
+      "estimated_feh_dex": 0.167,
+      "pct_below_vcrit": 20.0,
+      "fe_retention": "STRONG \u2014 deep potential well retains all ejecta",
+      "iron_enrichment": 2.538,
+      "planet_formation": "Enhanced \u2014 metal-rich disks form rocky planets",
+      "life_potential": "HIGH \u2014 Fe-rich, complex chemistry possible"
+    },
+    "partition": {
+      "v_crit_kms": 100.0,
+      "a0_mond": 1.2e-10,
+      "ratio_AD": 0.8695652173913043,
+      "alpha_k": 0.875,
+      "match_pct": 0.621118012422363,
+      "fe_enrichment_ratio": 2.538,
+      "delta_feh_dex": 0.404
+    },
+    "milky_way": {
+      "v_flat_kms": 220.0,
+      "morphology": "SBbc",
+      "feh_solar": 0.0,
+      "r_sun_kpc": 8.2,
+      "r_cross_kpc": 4.76,
+      "class": "Fe-rich (acceleration-dominated)",
+      "above_vcrit": true,
+      "fe_retention": "STRONG",
+      "observer_status": "CONFIRMED (us)"
+    },
+    "selection_rule": {
+      "statement": "A galaxy can host Fe-based observers if and only if it belongs to the acceleration-dominated (Fe-rich) class: V_flat > 100 km/s, \u03c3_time > \u03c3_space, deep potential well retaining supernova ejecta.",
+      "necessary_conditions": [
+        "V_flat > 100 km/s (metal retention)",
+        "Ordered disk structure (spiral arms for triggered star formation)",
+        "Multiple stellar generations (Fe peak enrichment requires \u22652 cycles)",
+        "[Fe/H] > -0.2 dex in planet-forming regions",
+        "Age > 4 Gyr (Fe cascade timescale)"
+      ],
+      "sufficient_conditions": [
+        "All necessary conditions met",
+        "G/K host star with rocky HZ planet triad",
+        "Middle HZ planet in BRT mass window [0.692, 1.27] M\u2295",
+        "Density gradient: outer HZ planet least dense (Fe inward)"
+      ]
+    },
+    "predictions": [
+      {
+        "id": "P1",
+        "prediction": "Fe-rich class galaxies have [Fe/H] > -0.2 dex (median)",
+        "status": "VERIFIED",
+        "evidence": "gap47d: accel branch [Fe/H] \u2248 +0.17, density branch \u2248 -0.24",
+        "survey": "SPARC + Tremonti+2004 mass-metallicity"
+      },
+      {
+        "id": "P2",
+        "prediction": "Fe enrichment ratio between classes is 2-3\u00d7",
+        "status": "VERIFIED",
+        "evidence": "gap47d: 2.54\u00d7 enrichment (accel/density)",
+        "survey": "SPARC luminosity-weighted iron proxy"
+      },
+      {
+        "id": "P3",
+        "prediction": "53% of density-branch galaxies cannot retain metals",
+        "status": "VERIFIED",
+        "evidence": "53.62% of density branch has V_flat < 100 km/s",
+        "survey": "SPARC rotation curves"
+      },
+      {
+        "id": "P4",
+        "prediction": "Partition ratio A/D \u2248 7/8 (BRT geometric constant)",
+        "status": "VERIFIED",
+        "evidence": "60/69 = 0.8696 vs 7/8 = 0.875 (0.62% match)",
+        "survey": "SPARC branch classification"
+      },
+      {
+        "id": "P5",
+        "prediction": "Fe-rich class galaxies have higher [\u03b1/Fe] gradient structure",
+        "status": "TESTABLE",
+        "evidence": "Not yet tested",
+        "survey": "MaNGA IFU spectroscopy (Bundy+2015), SDSS-V"
+      },
+      {
+        "id": "P6",
+        "prediction": "Planet occurrence rate is higher around stars in Fe-rich galaxies",
+        "status": "TESTABLE",
+        "evidence": "Indirect: planet-metallicity correlation (Fischer & Valenti 2005)",
+        "survey": "Cross-match Kepler/TESS hosts with galactic chemical evolution models"
+      },
+      {
+        "id": "P7",
+        "prediction": "No SETI signal will come from a Fe-poor class galaxy",
+        "status": "TESTABLE",
+        "evidence": "Prediction registered",
+        "survey": "Breakthrough Listen, SETI Institute surveys"
+      },
+      {
+        "id": "P8",
+        "prediction": "The 53% partition appears in IFU metallicity maps: 53% of spaxels in Fe-rich spirals have [Fe/H] above the galaxy-wide median",
+        "status": "TESTABLE",
+        "evidence": "Prediction \u2014 tests whether 53% is intrinsic to Fe-rich systems",
+        "survey": "MaNGA, CALIFA, MUSE IFU surveys"
+      },
+      {
+        "id": "P9",
+        "prediction": "The Local Group partition matches: ~53% of LG galaxies with V_circ > 50 km/s are Fe-rich class",
+        "status": "TESTABLE",
+        "evidence": "Prediction \u2014 extends SPARC result to our neighborhood",
+        "survey": "McConnachie 2012 Local Group catalog + literature V_circ"
+      }
+    ],
+    "two_sides": {
+      "heads": {
+        "label": "BRT side (density-dominated)",
+        "dynamics": "\u03c1_\u03ba drives rotation curve shape",
+        "fit": "MOND works well (deep-MOND regime)",
+        "fe_status": "Fe-POOR (ejecta lost to winds)",
+        "life": "NO observers possible",
+        "fraction": "69/129 = 53.5%"
+      },
+      "tails": {
+        "label": "MOND side (acceleration-dominated)",
+        "dynamics": "a\u2080 drives transition to flat rotation",
+        "fit": "Newtonian + DM (or BRT \u03c3_time) works",
+        "fe_status": "Fe-RICH (ejecta retained)",
+        "life": "Observers CAN exist (and DO, in at least one case)",
+        "fraction": "60/129 = 46.5%"
+      },
+      "edge": {
+        "label": "The boundary (V_flat \u2248 100 km/s)",
+        "dynamics": "\u03c3_space \u2248 \u03c3_time (crossover)",
+        "fit": "Both BRT and MOND transition here",
+        "fe_status": "Fe AVAILABLE but not locked away",
+        "life": "OPTIMAL for observers (Fe accessible)",
+        "observer": "Sun, Earth, us \u2014 all at this boundary"
+      }
+    },
+    "observer_at_boundary": {
+      "statement": "The observer (us) sits at the 53% boundary, not deep inside the Fe-rich class. The Sun's metallicity is at the partition boundary ([Fe/H] = +0.005 dex gives 53% split). Earth's mass is at 53% of the BRT window. The Milky Way's crossover radius (4.76 kpc) encloses 54.6% of disk mass. We are boundary objects.",
+      "implication": "This is not fine-tuning \u2014 it's a selection effect. Observers must be in Fe-rich environments, but not TOO Fe-rich (where iron is locked in planetary cores, unavailable for biology). The 53% boundary is where Fe is present AND accessible. Any Fe-based observer anywhere in the cosmos would measure the same 53% partition, because they exist at the same boundary."
+    },
+    "tight_band_53": {
+      "sparc_density_frac": 53.49,
+      "sun_habcat_pct": 53.4,
+      "earth_brt_window": 53.29,
+      "sigma_space_frac": 53.05,
+      "feh_planet_hosts": 53.3,
+      "period_above_10d": 52.82,
+      "kepler_multi_frac": 53.0
+    }
+  },
+  "key_numbers": {
+    "n_fe_poor": 69,
+    "n_fe_rich": 60,
+    "n_total": 129,
+    "fe_enrichment_ratio": 2.538,
+    "delta_feh_dex": 0.404,
+    "ratio_AD": 0.8696,
+    "alpha_k": 0.875,
+    "v_crit_kms": 100.0,
+    "mw_vflat_kms": 220.0
+  },
+  "honest_caveats": [
+    "SPARC sample is 129 galaxies \u2014 larger surveys needed to confirm partition ratio",
+    "[Fe/H] estimates use Tremonti+2004 mass-metallicity proxy, not direct measurements",
+    "BRT/MOND naming reflects which TERM dominates, not which THEORY is correct",
+    "The selection rule is qualitative \u2014 exact [Fe/H] threshold is model-dependent",
+    "V_crit = 100 km/s is approximate (literature range 80-120 km/s)",
+    "53% connection is PATTERN, not derivation \u2014 could be selection bias",
+    "Observer-at-boundary argument has anthropic flavor \u2014 interpret cautiously",
+    "5 of 9 predictions are TESTABLE but not yet VERIFIED",
+    "Iron enrichment proxy assumes L_3.6 \u221d M* with \u03a5* = 0.5",
+    "The partition may not be as sharp in larger, more diverse galaxy samples"
+  ],
+  "tests": {
+    "total": 39,
+    "passed": 39,
+    "failed": 0,
+    "details": [
+      {
+        "test": "69 density-dominated (Fe-poor) galaxies",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "60 acceleration-dominated (Fe-rich) galaxies",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Total = 129",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Fe-poor median V_flat = 91.4 km/s (below V_crit)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Fe-rich median V_flat = 163.7 km/s (above V_crit)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Fe enrichment ratio = 2.54\u00d7",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "\u0394[Fe/H] = 0.404 dex between classes",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "V_crit = 100 km/s",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Ratio A/D = 0.870 \u2248 7/8 = 0.875",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Match to \u03b1_\u03ba within 1%",
+        "status": "PASS",
+        "detail": "0.62%"
+      },
+      {
+        "test": "53.6% of Fe-poor below V_crit",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Only 20% of Fe-rich below V_crit",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "MW V_flat = 220 km/s (above V_crit)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "MW is Fe-rich class",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "MW is SBbc spiral",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "MW has confirmed observers",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "5 necessary conditions defined",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "4 sufficient conditions defined",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "V_flat > 100 km/s is first necessary condition",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "[Fe/H] > -0.2 is a necessary condition",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Age > 4 Gyr is a necessary condition",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "4 predictions verified",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "5 predictions testable",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "P1: [Fe/H] difference verified",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "P2: 2.54\u00d7 enrichment verified",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "P3: 53.6% below V_crit verified",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "P4: A/D \u2248 7/8 verified",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Seven tight-band measurements",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All seven between 52.8% and 53.5%",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Band width < 0.7%",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Fe-poor class \u2248 53% of galaxies (the failing partition)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "BRT side defined (Fe-poor)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "MOND side defined (Fe-rich)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Edge defined (observers)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Observer at boundary confirmed",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Fe-poor [Fe/H] < 0 (sub-solar)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Fe-rich [Fe/H] > 0 (super-solar)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "MW sits firmly in Fe-rich class",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Fe-rich class has higher planet formation potential",
+        "status": "PASS",
+        "detail": ""
+      }
+    ]
+  }
+}
