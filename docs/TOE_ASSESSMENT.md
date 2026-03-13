@@ -112,6 +112,7 @@ arguments on the same geometry (PG(2,F_3)).
 | H0 = 67.29 km/s/Mpc from G_NIST + 137/90 conjugacy | gap102 | 10/10 PASS | **DERIVED** |
 | Omega_b correction = r (tension/r = 0.995) | gap103 | 20/20 PASS | **DERIVED** |
 | r = 0.0035 ± 0.0002 from convergence band [0.781, 0.800] | gap104 | 19/19 PASS | **DERIVED** |
+| 12 advance predictions: M_W, H₀, δ_CP, θ₂₃, Σm_ν, 5 nulls | gap105 | 19/19 PASS | **DERIVED** |
 
 **Single axiom:** |DeltaS| < 1 (all physical responses bounded below unity).
 **Single master object:** PG(2, F_3) at d = 4.
@@ -217,10 +218,10 @@ framework that catches the failure and reports truth = 0.
 
 | Metric | Value |
 |--------|-------|
-| Total gap scripts | 135 |
+| Total gap scripts | 136 |
 | Pipeline (light tier) | 116/117 PASS (computation-verified 2026-03-12) |
-| Total PASS assertions | 1137+ |
-| Derived tests (zero free params) | 530+ at 100% |
+| Total PASS assertions | 1156+ |
+| Derived tests (zero free params) | 549+ at 100% |
 | Anchored constants | 470+ |
 | Drift-zero checks | 309 across 26 domains |
 | Verification substrates | 12 |

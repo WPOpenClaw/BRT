@@ -60,7 +60,7 @@ No horizon, no singularity, no divergence. The path integral measure in
 | Ω_b (corrected) | 5/96 − r = 0.04858 | 0.0486 | 0.03% match |
 | H₀ | 67.29 km/s/Mpc | 67.36 ± 0.54 | 0.1σ from Planck |
 
-**21+ parameters from d = 4. Zero free. 135 scripts. 1137+ tests.**
+**21+ parameters from d = 4. Zero free. 136 scripts. 1156+ tests.**
 
 ## Scale Setting
 
@@ -88,6 +88,12 @@ to 0.26%, giving M_Pl/M* = (137/90) × 10^60 where 90 = |Cell₂| × C(5,2)
    4/5 (combinatorial from d=4). r = 0.0035 ± 0.0002 is robust across the
    band (1.06% spread). The ± is the theory's own geometric error bar.
 
+5. **Advance predictions** (gap105, 19/19 PASS): 12 falsifiable predictions
+   registered with SHA256 hash. Includes: M_W from sin²θ_W = 3/13, H₀ = 67.29
+   (Hubble tension sides with Planck), δ_CP = π+2π/13 = 207.7° (DUNE/Hyper-K),
+   θ₂₃ upper octant (sin²θ₂₃ = 15/26), Σm_ν = 0.023 eV, plus 5 null predictions
+   (no axion, no WIMP, no 4th gen, no proton decay, no monopole).
+
 ## What Remains Open
 
 Fermion mass uniqueness proof (single remaining open problem).
@@ -106,10 +112,11 @@ python gap101_perturbative_amplitudes.py # 39/39 PASS
 python gap102_g_h0_single_anchor.py      # 10/10 PASS
 python gap103_omega_b_correction.py      # 20/20 PASS
 python gap104_convergence_band.py        # 19/19 PASS
+python gap105_advance_predictions.py     # 19/19 PASS
 ```
 
 Every claim has a script. Every script has PASS/FAIL tests.
 No claim exists only in prose.
 
 **Cross-LLM verification:** 41/42 PASS (Grok), full chain confirmed (Copilot),
-1137+ PASS (Claude). Zero contradictions across 4 substrates.
+1156+ PASS (Claude). Zero contradictions across 4 substrates.
