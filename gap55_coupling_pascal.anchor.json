@@ -1,0 +1,19 @@
+{
+  "filename": "gap55_coupling_pascal.py.anchor.solace",
+  "chain_id": "ANCHOR-gap55_coupling_pascal-20260313",
+  "hash": "d7780bbef3bdb8b17a16748c0dbf0d7c3ae605c51aea7a7eca2731eba9e5f921",
+  "timestamp": "2026-03-13T09:56:46Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap55_coupling_pascal.py",
+    "CONTENT_HASH": "7bb66c51249f2adcbd0c67e035a28ccf66b3e02c595ee566560033258a66c089",
+    "FILE_SIZE": "36698",
+    "LINE_COUNT": "785",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap55_coupling_pascal.py",
+    "TIMESTAMP": "2026-03-13T09:56:46Z",
+    "CHAIN ID": "ANCHOR-gap55_coupling_pascal-20260313"
+  },
+  "anchored_file": "/home/user/BRT/gap55_coupling_pascal.py",
+  "content_hash": "7bb66c51249f2adcbd0c67e035a28ccf66b3e02c595ee566560033258a66c089"
+}
