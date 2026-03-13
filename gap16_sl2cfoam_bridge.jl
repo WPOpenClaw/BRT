@@ -71,7 +71,7 @@ end
 if ARGS[1] == "--generate-config"
     default_config = Dict(
         "gamma" => 0.237532957,
-        "j_values" => [0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
+        "j_values" => [1.0, 1.5, 2.0, 2.5, 3.0],
         "Dl_max" => 15,
         "fastwigxj_path" => "/path/to/sl2cfoam-next/data_sl2cfoam",
         "output_path" => "gap16_vertex_data.json",
@@ -107,14 +107,15 @@ println()
 # ──────────────────────────────────────────────────────────────────────
 
 # sl2cfoam C library looks for 3j/6j/9j hash tables in the current
-# working directory ("root folder" in src/setup.c). We must cd there
-# before calling cinit, then restore the original directory afterward.
+# working directory ("root folder" in src/setup.c). The C library also
+# reads hash tables LAZILY during vertex_compute, so we must stay in
+# the data directory for the entire computation — not just during cinit.
 original_dir = pwd()
 if isdir(fastwigxj_path)
     println("Changing to fastwigxj data directory: $fastwigxj_path")
     cd(fastwigxj_path)
 else
-    @warn "fastwigxj_path does not exist: $fastwigxj_path"
+    error("fastwigxj_path does not exist: $fastwigxj_path — run run_sl2cfoam_setup.sh")
 end
 
 using SL2Cfoam
@@ -135,8 +136,8 @@ max_spin = max(max_spin, 100)  # minimum 100 for wigxjpf factorial table headroo
 sl2c_config = SL2Cfoam.Config(VerbosityOff, accuracy, max_spin, 0)
 SL2Cfoam.cinit(fastwigxj_path, gamma, sl2c_config)
 
-# Restore original working directory
-cd(original_dir)
+# NOTE: Do NOT cd back yet — sl2cfoam reads hash tables lazily during
+# vertex_compute. We restore the working directory after all computation.
 
 println("sl2cfoam-next initialized successfully.")
 println()
@@ -147,7 +148,18 @@ println()
 
 results = Dict{String, Any}()
 
-for j in j_values
+# Filter j_values: skip j=0.5 (two_j=1) — degenerate intertwiner space
+# causes segfaults in some sl2cfoam-next builds. j>=1.0 is sufficient
+# for EPRL convergence analysis.
+safe_j_values = filter(j -> j >= 1.0, j_values)
+if length(safe_j_values) < length(j_values)
+    skipped = filter(j -> j < 1.0, j_values)
+    println("  Skipping degenerate j values (known C library edge case): $skipped")
+    println("  Computing j values: $safe_j_values")
+    println()
+end
+
+for j in safe_j_values
     j_str = string(j)
     results[j_str] = Dict{String, Any}()
 
@@ -166,10 +178,22 @@ for j in j_values
         print("    Dl=$Dl: computing... ")
         t0 = time()
 
-        # Compute vertex tensor
+        # Compute vertex tensor with error handling
         # vertex_compute returns a Vertex object with .a (5D array)
         # Always CPU — sl2cfoam-next has no GPU compute path
-        v = vertex_compute(spins, Dl)
+        local v
+        try
+            v = vertex_compute(spins, Dl)
+        catch e
+            dt = time() - t0
+            println("ERROR ($(round(dt, digits=2))s): $e")
+            results[j_str][string(Dl)] = Dict(
+                "V_j" => 0.0,
+                "status" => "ERROR",
+                "error" => string(e)
+            )
+            continue
+        end
 
         dt = time() - t0
 
@@ -228,6 +252,9 @@ for j in j_values
     end
     println()
 end
+
+# Restore original working directory now that all computation is done
+cd(original_dir)
 
 # ──────────────────────────────────────────────────────────────────────
 # Write output
