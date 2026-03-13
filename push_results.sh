@@ -56,35 +56,31 @@ echo ""
 
 # ── Stage result files ───────────────────────────────────────
 if [[ "$PUSH_RESULTS" -eq 1 ]]; then
-  git add -f public/results/*.json public/results/*.solace public/results/*.png 2>/dev/null || true
+  # Stage everything in public/results/ (json, png, solace, csv, txt, etc.)
   git add -f public/results/ 2>/dev/null || true
-  git add -f src/data/python-results/*.json 2>/dev/null || true
   git add -f src/data/python-results/ 2>/dev/null || true
 fi
 
 # ── Stage pipeline run logs ──────────────────────────────────
 if [[ "$PUSH_LOGS" -eq 1 ]]; then
-  # Find the most recent run directory
-  LATEST_RUN=$(ls -td logs/run_* 2>/dev/null | head -1)
-  if [[ -n "$LATEST_RUN" && -d "$LATEST_RUN" ]]; then
-    echo "  Latest run: $LATEST_RUN"
-    # Stage summary + individual script logs
-    git add -f "$LATEST_RUN/summary.json" 2>/dev/null || true
-    git add -f "$LATEST_RUN"/*.log 2>/dev/null || true
-    # Stage .solace provenance if present
-    git add -f "$LATEST_RUN"/*.solace 2>/dev/null || true
-  else
-    echo "  No run logs found in logs/ — skipping"
-  fi
-
-  # Also stage any other run directories that have unstaged changes
+  # Stage ALL run directories (not just latest)
   for run_dir in logs/run_*/; do
     if [[ -d "$run_dir" ]]; then
-      git add -f "$run_dir/summary.json" 2>/dev/null || true
-      git add -f "$run_dir"/*.log 2>/dev/null || true
-      git add -f "$run_dir"/*.solace 2>/dev/null || true
+      git add -f "$run_dir" 2>/dev/null || true
     fi
   done
+
+  # Stage verification logs (extensionless files in logs/)
+  for vlog in logs/*_verification; do
+    if [[ -f "$vlog" ]]; then
+      git add -f "$vlog" 2>/dev/null || true
+    fi
+  done
+  # Stage any other loose log files (json, txt)
+  git add -f logs/*.json logs/*.txt 2>/dev/null || true
+
+  RUN_COUNT=$(ls -d logs/run_*/ 2>/dev/null | wc -l)
+  echo "  Run directories: $RUN_COUNT"
 fi
 
 # Check if there's anything to commit
@@ -102,8 +98,7 @@ echo "  Files staged: $CHANGED"
 git diff --cached --stat | tail -5
 
 # ── Build commit message ──────────────────────────────────────
-CATS=""
-git diff --cached --name-only | while read -r f; do
+CATS=$(git diff --cached --name-only | while read -r f; do
   case "$f" in
     logs/*)        echo "logs" ;;
     *constraint*)  echo "constraints" ;;
@@ -120,9 +115,8 @@ git diff --cached --name-only | while read -r f; do
     *solace*)      echo "solace" ;;
     *)             echo "other" ;;
   esac
-done | sort -u | tr '\n' ',' | sed 's/,$//' > /tmp/brt_cats_$$ 2>/dev/null || true
-CATS=$(cat /tmp/brt_cats_$$ 2>/dev/null || echo "results")
-rm -f /tmp/brt_cats_$$
+done | sort -u | tr '\n' ',' | sed 's/,$//')
+CATS="${CATS:-results}"
 
 COMMIT_MSG="results: update $CHANGED files ($CATS) — $(date +%Y-%m-%d)"
 
