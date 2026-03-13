@@ -1,0 +1,412 @@
+{
+  "script": "gap107_fe_target_selection.py",
+  "status": "EXPLORATORY",
+  "title": "BRT Fe-Geometric Target Selection: Where Are the 4?",
+  "result": {
+    "N_civilizations": 4.3,
+    "nearest_neighbor_ly": 13823,
+    "spacing_ly": 27647,
+    "survey_gap_factor": 4.6
+  },
+  "zone_geometry": {
+    "area_kpc2": 309.0,
+    "volume_kpc3": 370.7,
+    "R_inner_kpc": 4.76,
+    "R_outer_kpc": 11.0,
+    "R_sun_kpc": 8.2
+  },
+  "detection_probability": {
+    "0.05_kpc": 0.0001,
+    "0.5_kpc": 0.0109,
+    "1.0_kpc": 0.043,
+    "3.0_kpc": 0.3381,
+    "5.0_kpc": 0.7167,
+    "8.0_kpc": 0.9892
+  },
+  "brt_filters": {
+    "spectral_type": {
+      "pass": [
+        "G0-G9",
+        "K0-K7"
+      ],
+      "marginal": [
+        "F5-F9"
+      ],
+      "fail": [
+        "O",
+        "B",
+        "A0-A9",
+        "F0-F4",
+        "K8-K9",
+        "M0-M9"
+      ],
+      "reason": "G/K stars: stable 5-20 Gyr main sequence, low flare, no tidal lock in HZ"
+    },
+    "metallicity": {
+      "threshold": -0.2,
+      "reason": "Fe-rich for core dynamo + planet formation + biochemistry (gap25)"
+    },
+    "age_gyr": {
+      "minimum": 4.0,
+      "reason": "O\u2082 buildup requires ~2 Gyr; complexity cascade needs ~4 Gyr total"
+    },
+    "galactic_zone": {
+      "R_inner_kpc": 4.76,
+      "R_outer_kpc": 11.0,
+      "reason": "BRT zone: \u03c3_time > \u03c3_space (accel regime, gap47)"
+    },
+    "planet_requirements": {
+      "type": "rocky (< 1.6 R_Earth)",
+      "location": "habitable zone (liquid water)",
+      "fe_core": "active dynamo (magnetic field \u2192 atmosphere retention)",
+      "reason": "Fe cascade steps 2-5 (gap106)"
+    }
+  },
+  "candidates": [
+    {
+      "name": "Kepler-452b",
+      "star_type": "G2V",
+      "distance_ly": 1402,
+      "age_gyr": 6.0,
+      "feh": -0.02,
+      "planet_radius_earth": 1.63,
+      "hz": true,
+      "brt_pass": true,
+      "brt_score": 5,
+      "notes": "Earth's older cousin. G2V like Sun. 6 Gyr: 2 Gyr older, more time for complexity."
+    },
+    {
+      "name": "Alpha Centauri A (no confirmed HZ planet)",
+      "star_type": "G2V",
+      "distance_ly": 4.37,
+      "age_gyr": 5.3,
+      "feh": 0.2,
+      "planet_radius_earth": null,
+      "hz": false,
+      "brt_pass": true,
+      "brt_score": 5,
+      "notes": "BEST nearby star for Fe-life. G2V, Fe-rich, old enough. No confirmed HZ planet yet."
+    },
+    {
+      "name": "61 Virginis (3 planets, none confirmed HZ rocky)",
+      "star_type": "G7V",
+      "distance_ly": 27.8,
+      "age_gyr": 6.3,
+      "feh": -0.02,
+      "planet_radius_earth": null,
+      "hz": false,
+      "brt_pass": true,
+      "brt_score": 4,
+      "notes": "G-type, solar metallicity, old. 3 confirmed planets but none confirmed rocky HZ."
+    },
+    {
+      "name": "Kepler-62f",
+      "star_type": "K2V",
+      "distance_ly": 1200,
+      "age_gyr": 7.0,
+      "feh": -0.37,
+      "planet_radius_earth": 1.41,
+      "hz": true,
+      "brt_pass": false,
+      "brt_score": 3,
+      "notes": "K-type, very old. BUT [Fe/H] = -0.37 FAILS metallicity cut."
+    },
+    {
+      "name": "Kepler-442b",
+      "star_type": "K1V",
+      "distance_ly": 1206,
+      "age_gyr": 2.9,
+      "feh": -0.37,
+      "planet_radius_earth": 1.34,
+      "hz": true,
+      "brt_pass": false,
+      "brt_score": 2,
+      "notes": "[Fe/H] = -0.37 FAILS metallicity; age 2.9 Gyr FAILS age cut."
+    },
+    {
+      "name": "Tau Ceti e",
+      "star_type": "G8.5V",
+      "distance_ly": 11.9,
+      "age_gyr": 5.8,
+      "feh": -0.52,
+      "planet_radius_earth": 3.93,
+      "hz": true,
+      "brt_pass": false,
+      "brt_score": 2,
+      "notes": "G-type, old enough. BUT [Fe/H] = -0.52 BADLY FAILS metallicity. Fe-poor = weak dynamo."
+    },
+    {
+      "name": "HD 40307g",
+      "star_type": "K2.5V",
+      "distance_ly": 41.8,
+      "age_gyr": 6.4,
+      "feh": -0.31,
+      "planet_radius_earth": 2.39,
+      "hz": true,
+      "brt_pass": false,
+      "brt_score": 2,
+      "notes": "K-type, old enough. BUT [Fe/H] = -0.31 FAILS metallicity cut."
+    },
+    {
+      "name": "Epsilon Eridani b",
+      "star_type": "K2V",
+      "distance_ly": 10.5,
+      "age_gyr": 0.8,
+      "feh": -0.13,
+      "planet_radius_earth": null,
+      "hz": false,
+      "brt_pass": false,
+      "brt_score": 2,
+      "notes": "K-type, good metallicity. BUT age 0.8 Gyr \u2014 far too young for complexity."
+    },
+    {
+      "name": "Kepler-1649c",
+      "star_type": "M5V",
+      "distance_ly": 301,
+      "age_gyr": null,
+      "feh": null,
+      "planet_radius_earth": 1.06,
+      "hz": true,
+      "brt_pass": false,
+      "brt_score": 1,
+      "notes": "M-dwarf: tidal locking, flares. BRT EXCLUDES."
+    },
+    {
+      "name": "Proxima Centauri b",
+      "star_type": "M5.5V",
+      "distance_ly": 4.24,
+      "age_gyr": 4.85,
+      "feh": 0.21,
+      "planet_radius_earth": 1.08,
+      "hz": true,
+      "brt_pass": false,
+      "brt_score": 1,
+      "notes": "Nearest exoplanet. M-dwarf: extreme flares, tidal locking. BRT EXCLUDES."
+    },
+    {
+      "name": "TRAPPIST-1e",
+      "star_type": "M8V",
+      "distance_ly": 40.7,
+      "age_gyr": 7.6,
+      "feh": 0.04,
+      "planet_radius_earth": 0.92,
+      "hz": true,
+      "brt_pass": false,
+      "brt_score": 1,
+      "notes": "Ultracool M-dwarf: extreme tidal locking, XUV stripping. BRT EXCLUDES."
+    },
+    {
+      "name": "TRAPPIST-1f",
+      "star_type": "M8V",
+      "distance_ly": 40.7,
+      "age_gyr": 7.6,
+      "feh": 0.04,
+      "planet_radius_earth": 1.04,
+      "hz": true,
+      "brt_pass": false,
+      "brt_score": 1,
+      "notes": "Same system as 1e. M-dwarf exclusion."
+    },
+    {
+      "name": "TOI-700d",
+      "star_type": "M2V",
+      "distance_ly": 101.4,
+      "age_gyr": 1.5,
+      "feh": -0.07,
+      "planet_radius_earth": 1.19,
+      "hz": true,
+      "brt_pass": false,
+      "brt_score": 1,
+      "notes": "M-dwarf + age 1.5 Gyr too young. BRT EXCLUDES on 2 criteria."
+    },
+    {
+      "name": "Ross 128b",
+      "star_type": "M4V",
+      "distance_ly": 11.0,
+      "age_gyr": 9.45,
+      "feh": 0.03,
+      "planet_radius_earth": 1.1,
+      "hz": true,
+      "brt_pass": false,
+      "brt_score": 1,
+      "notes": "Quiet M-dwarf, old. Still tidally locked. BRT EXCLUDES (M-type)."
+    }
+  ],
+  "search_directives": [
+    {
+      "priority": 1,
+      "directive": "Target G-type stars at 5,000-15,000 ly with [Fe/H] > -0.2",
+      "instrument": "Roman Space Telescope + ELT spectroscopy",
+      "why": "BRT nearest-neighbor distance \u2248 9,000 ly. Current surveys stop at ~3,000 ly."
+    },
+    {
+      "priority": 2,
+      "directive": "Favor anticenter direction (l = 120-240\u00b0, |b| = 10-30\u00b0)",
+      "instrument": "SETI targeted surveys (ATA, MeerKAT, ngVLA)",
+      "why": "Gap48c: anticenter has higher [Fe/H] gradient, more metal-rich targets."
+    },
+    {
+      "priority": 3,
+      "directive": "Search for O\u2082 + Fe K\u03b1 co-occurrence in HZ planet atmospheres",
+      "instrument": "JWST transmission spectroscopy, Habitable Worlds Observatory",
+      "why": "Fe cascade: O\u2082 + Fe\u00b2\u207a = hemoglobin. Joint detection = Fe-life biosignature."
+    },
+    {
+      "priority": 4,
+      "directive": "Deprioritize ALL M-dwarf planets for complex Fe-life",
+      "instrument": "Reallocate TESS/JWST time from M-dwarfs to G/K targets",
+      "why": "Tidal locking + stellar flares prevent magnetic field stability for Fe cascade."
+    },
+    {
+      "priority": 5,
+      "directive": "Age-filter: only stars > 4 Gyr (spectroscopic age dating)",
+      "instrument": "Gaia DR4 + asteroseismology (PLATO mission)",
+      "why": "O\u2082 buildup + complexity cascade requires 4+ Gyr."
+    }
+  ],
+  "target_profile": {
+    "spectral": "G0-K5 (G preferred: longest stable + strongest Fe dynamo)",
+    "metallicity": "[Fe/H] > -0.2 (solar or above preferred)",
+    "age": "4-8 Gyr (old enough for cascade, young enough for active dynamo)",
+    "luminosity": "main sequence (not giants or subgiants)",
+    "multiplicity": "single or wide binary (close binaries disrupt HZ)"
+  },
+  "habcat_spectrum": {
+    "F": {
+      "count": 7445,
+      "frac": 0.4345,
+      "brt_rank": 3
+    },
+    "G": {
+      "count": 6753,
+      "frac": 0.3943,
+      "brt_rank": 1
+    },
+    "K": {
+      "count": 1719,
+      "frac": 0.1004,
+      "brt_rank": 2
+    },
+    "M": {
+      "count": 1194,
+      "frac": 0.0697,
+      "brt_rank": 4
+    },
+    "A": {
+      "count": 18,
+      "frac": 0.0011,
+      "brt_rank": 5
+    }
+  },
+  "survey_coverage": {
+    "TESS_rocky_ly": 200,
+    "Kepler_max_ly": 3000,
+    "Gaia_spectro_ly": 500,
+    "JWST_transit_ly": 1000,
+    "BRT_nearest_ly": 13823
+  },
+  "honest_caveats": [
+    "N=4.3 is statistical expectation, not exact count",
+    "Nearest-neighbor distance is probabilistic, not deterministic",
+    "Candidate exoplanet data from NASA Exoplanet Archive (may update)",
+    "Some candidate parameters (age, [Fe/H]) have measurement uncertainty",
+    "BRT geometry constrains TYPE and DISTANCE, not individual identities"
+  ],
+  "tests": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "details": [
+      {
+        "test": "Zone area \u2248 309 kpc\u00b2",
+        "status": "PASS",
+        "detail": "area = 309.0"
+      },
+      {
+        "test": "Spacing between 4 civs \u2248 28,000 ly",
+        "status": "PASS",
+        "detail": "spacing = 27,647 ly"
+      },
+      {
+        "test": "Nearest neighbor \u2248 9,000-15,000 ly from Sun",
+        "status": "PASS",
+        "detail": "d_nearest = 13,823 ly"
+      },
+      {
+        "test": "Sun inside BRT zone",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All M-dwarf candidates excluded",
+        "status": "PASS",
+        "detail": "6 M-dwarf candidates, all excluded"
+      },
+      {
+        "test": "All low-metallicity candidates excluded",
+        "status": "PASS",
+        "detail": "4 low-[Fe/H] candidates, all excluded"
+      },
+      {
+        "test": "Top-scored candidates are G-type",
+        "status": "PASS",
+        "detail": "top: ['Kepler-452b', 'Alpha Centauri A']"
+      },
+      {
+        "test": "Kepler-452b is BRT best known exoplanet",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "P(nearest within 50 pc) < 0.1%",
+        "status": "PASS",
+        "detail": "P = 0.000109 (0.0109%)"
+      },
+      {
+        "test": "P(nearest within 1 kpc) < 10%",
+        "status": "PASS",
+        "detail": "P = 0.0430 (4.3%)"
+      },
+      {
+        "test": "P(nearest within 3 kpc) \u2248 30-50%",
+        "status": "PASS",
+        "detail": "P = 0.338 (33.8%)"
+      },
+      {
+        "test": "P(nearest within 5 kpc) > 50%",
+        "status": "PASS",
+        "detail": "P = 0.717 (71.7%)"
+      },
+      {
+        "test": "BRT targets are beyond current surveys",
+        "status": "PASS",
+        "detail": "BRT nearest / Kepler max = 4.6\u00d7"
+      },
+      {
+        "test": "5 search directives defined",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "6 SETI predictions from gap106",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "G-type stars rank #1 in BRT profile",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "M-type stars rank last (excluded)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "HabCat G+K = 49.5% (target population)",
+        "status": "PASS",
+        "detail": "G+K = 0.4947"
+      }
+    ]
+  }
+}
