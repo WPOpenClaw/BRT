@@ -9,6 +9,8 @@
 | `export_results.py` | Converts Python analysis results to JSON for frontend |
 | `verify_data.py` | Validates Pantheon+ data files (checksums, row counts) |
 | `generate_context_cache.py` | Generates per-directory CLAUDE.md context files |
+| `rg_running.py` | Explicit RG flow from Q*=137 GeV to PDG scales (19/19 PASS) |
+| `reproducibility_manifest.py` | Generates JSON manifest of all 43 BRT observables |
 
 ## Pipeline Tiers
 
