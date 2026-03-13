@@ -206,7 +206,7 @@ make verify-claims                                # Quick claim verification
 
 ### sl2cfoam-next Setup (gap16)
 
-`gap16_full_vertex.py` computes full EPRL vertex amplitudes with arbitrary Dl truncation via [sl2cfoam-next](https://github.com/qg-cpt-marseille/sl2cfoam-next) (Gozzini 2021, arXiv:2107.13952). This requires Julia and a compiled C library with several external dependencies. Without sl2cfoam-next, the mock pipeline can be tested: `python gap16_full_vertex.py --mock`
+`gap16_full_vertex.py` computes full EPRL vertex amplitudes with arbitrary Dl truncation via [sl2cfoam-next](https://github.com/qg-cpt-marseille/sl2cfoam-next) (Gozzini 2021, arXiv:2107.13952). This requires Julia and a compiled C library with several external dependencies. j=0.5 EPRL comes from gap14 (Speziale analytic, validated to 1e-10); sl2cfoam computes j≥1.0 where non-trivial intertwiner spaces exist. Without sl2cfoam-next, the mock pipeline can be tested: `python gap16_full_vertex.py --mock`
 
 **Automated build (recommended):**
 
@@ -293,7 +293,7 @@ cd ~/BRT
 source ~/BRT/env.sh
 ```
 
-This installs Julia 1.11.5, gfortran, GSL, BLAS, builds wigxjpf + fastwigxj, precomputes Wigner hash tables, compiles libsl2cfoam.so, and installs SL2Cfoam.jl + CUDA.jl.
+This installs Julia 1.11.5, gfortran, GSL, BLAS, builds wigxjpf + fastwigxj, precomputes Wigner hash tables, compiles libsl2cfoam.so, and installs SL2Cfoam.jl + CUDA.jl. Run this **after** completing `--tier light` and `--tier all` — sl2cfoam is a separate Julia/C stack that does not affect Python pipeline results.
 
 **Run the experiment:**
 
@@ -448,7 +448,7 @@ make all                            # Full pipeline: export → lint → test �
 
 ```bash
 pip install -r requirements.txt     # Core: numpy, scipy, mpmath, emcee, numba + JupyterLab
-# Optional: pip install jax[cuda12_pip]   (GPU acceleration for gap5)
+# Optional: pip install "jax[cuda12]"   (GPU acceleration for gap7 MCMC, 3-5x on NVIDIA)
 ```
 
 ### JupyterLab (Interactive Analysis)
@@ -775,12 +775,36 @@ The installer will:
 | `--fast` | Only build components that are missing (default) |
 | `--full` | Wipe builds and rebuild everything from scratch |
 | `--auto` | Non-interactive mode — skip all confirmation prompts (for CI) |
+| `--gpu` | Force CUDA.jl installation for NVIDIA GPU (e.g. RTX 4080) |
 | `--uninstall` | Remove all installed components (Julia, sl2cfoam, venv, CUDA artifacts) |
 
-After installation, open a new terminal (or `source ~/BRT/env.sh`) and run:
+After installation, open a new terminal (or `source ~/BRT/env.sh`) and run the tiers in order:
 
 ```bash
 cd ~/BRT
+source .venv/bin/activate
+
+# Step 1: Verify integrity (<1s sanity check)
+python scripts/verify_symbolic_integrity.py
+
+# Step 2: Light tier — validates the full derivation chain (1156+ tests)
+python scripts/run_pipeline.py --tier light       # 119 scripts, ~40 min, no GPU
+
+# Step 3: All tier — adds GPU-accelerated MCMC (gap7 gets 3-5x on NVIDIA)
+pip install "jax[cuda12]"                          # unlocks GPU for gap7
+python scripts/run_pipeline.py --tier all --cuda   # 128 scripts, ~90 min with GPU
+
+# Step 4: sl2cfoam — Julia + C library vertex amplitudes (separate stack)
+bash run_sl2cfoam_setup.sh                         # ~30 min install + 15-45 min compute
+
+# Step 5: Export results and launch
+python scripts/export_results.py
+npm run dev                                        # Web app at localhost:3000
+```
+
+Or use the convenience script:
+
+```bash
 bash run_brt.sh             # Run the full science pipeline in priority order
 bash push_results.sh --force-main   # Push results to GitHub
 npm run dev                 # Start the web app
