@@ -1,0 +1,85 @@
+{
+  "script": "scripts/rg_running.py",
+  "status": "DERIVED",
+  "description": "RG running pipeline: BRT Q*=137 GeV to PDG comparison scales",
+  "passed": 19,
+  "failed": 0,
+  "total": 19,
+  "scale": {
+    "Q_star_GeV": 137.0,
+    "scheme": "MS-bar (quarks), pole (leptons, top)",
+    "loop_order": "1-loop analytic, 2-loop correction for alpha_s"
+  },
+  "couplings_at_Qstar": {
+    "alpha_s": {
+      "value": 0.1111111111111111,
+      "formula": "1/|Cell_2| = 1/9"
+    },
+    "sin2_theta_W": {
+      "value": 0.23076923076923078,
+      "formula": "N_gen/(2^d - N_gen) = 3/13"
+    },
+    "alpha_EM_inv": {
+      "value": 137,
+      "formula": "C(2^d+1, 2) + 1 = 137"
+    },
+    "G_F": {
+      "value": 1.1663753915279728e-05,
+      "formula": "1/(sqrt(2)*v^2)"
+    }
+  },
+  "rg_outputs_at_MZ": {
+    "alpha_s_1loop": 0.11760129295615288,
+    "alpha_s_2loop": 0.1175025582076505,
+    "sin2_theta_W": 0.23033313779096884,
+    "alpha_s_PDG": 0.1179,
+    "sin2_theta_W_PDG": 0.23122
+  },
+  "fermion_masses_GeV": {
+    "m_t": {
+      "BRT": 174.10383166375172,
+      "PDG": 172.69,
+      "error_pct": 0.82
+    },
+    "m_b": {
+      "BRT": 4.3526,
+      "PDG": 4.18,
+      "error_pct": 4.13
+    },
+    "m_c": {
+      "BRT": 1.2708,
+      "PDG": 1.27,
+      "error_pct": 0.07
+    },
+    "m_s": {
+      "BRT": 0.09672,
+      "PDG": 0.0934,
+      "error_pct": 3.56
+    },
+    "m_d": {
+      "BRT": 0.004836,
+      "PDG": 0.00467,
+      "error_pct": 3.56
+    },
+    "m_u": {
+      "BRT": 0.002161,
+      "PDG": 0.00216,
+      "error_pct": 0.06
+    },
+    "m_e": {
+      "BRT": 0.000515,
+      "PDG": 0.000511,
+      "error_pct": 0.85
+    },
+    "m_mu": {
+      "BRT": 0.1059,
+      "PDG": 0.10566,
+      "error_pct": 0.23
+    },
+    "m_tau": {
+      "BRT": 1.6944,
+      "PDG": 1.77686,
+      "error_pct": 4.64
+    }
+  }
+}
