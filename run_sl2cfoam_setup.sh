@@ -310,7 +310,7 @@ JSONEOF
 
 log "Config written to $CONFIG_FILE"
 log "  Dl_max = 8 (first pass; increase to 15 for publication)"
-log "  j_values start at 1.0 (j=0.5 skipped — degenerate intertwiner, segfaults in some builds)"
+log "  j_values start at 1.0 (j=0.5 EPRL from gap14 analytic; sl2cfoam segfaults on 1D intertwiner)"
 log "  accuracy = HighAccuracy (use VeryHighAccuracy for final run)"
 cat "$CONFIG_FILE"
 echo ""
