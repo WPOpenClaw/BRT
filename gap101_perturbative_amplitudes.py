@@ -768,8 +768,8 @@ result = {
     "key_results": {
         "eigenvalues": [round(d, 4) for d in distinct_evals],
         "multiplicities": multiplicities,
-        "mass_sq_vacuum": mass_sq_0,
-        "mass_sq_gauge": mass_sq_pm,
+        "mass_sq_vacuum": round(mass_sq_0, 4),
+        "mass_sq_gauge": round(mass_sq_pm, 4),
         "n_triangles": n_triangles,
         "graph_diameter": 1,  # PG(2,F₃) collinearity graph is complete
         "one_loop_amplitude": round(one_loop_amp, 6),
