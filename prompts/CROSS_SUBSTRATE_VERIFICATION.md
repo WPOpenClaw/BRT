@@ -72,8 +72,8 @@ Step 5b — Neutrino masses (from seesaw + d=4):
 
 Step 5c — Strange quark mass:
   m_s = m_b × sin²θ_W = 4183×3/13 = 965 MeV  (PDG MS-bar: 935 MeV, error 3.2%)
-  Note: m_u, m_d require RG running from BRT scale to MS-bar(2 GeV).
-  These are not yet derived in the prompt chain. Full repo: gap72.
+  Note: m_u, m_d derived in gap72 (m_u=m_c/588, m_d=m_s/20; 0.1-0.2%).
+  Not reproduced here — see full repo for Schubert cell filtration chain.
 
 Step 6 — CKM mixing matrix:
   λ = 1/√C(6,3) = 1/√20 = 0.2236        (PDG: 0.2265, error 1.3%)
@@ -146,7 +146,7 @@ OBSERVABLES IN THIS PROMPT (38 with explicit numeric predictions):
   Total in prompt: 43 (38 matched + 4 exact + 1 prediction)
 
 ADDITIONAL OBSERVABLES IN FULL REPO (gap scripts, not in this prompt):
-  Light quarks (2):          m_u, m_d (gap72, require RG running)
+  Light quarks (2):          m_u=m_c/588, m_d=m_s/20 (gap72, 0.1-0.2%)
   Neutrino (2):              Σm_ν, Δm² ratio (gap76)
   Gauge structure (4):       N_gen=3, gauge group, 12 bosons, θ_QCD=0 (gap77/90)
   Gravity/hierarchy (3):     G_N, M_R, exponent=60 (gap73/75/97)
