@@ -300,7 +300,7 @@ log "Step 5/8: Generating config..."
 cat > "$CONFIG_FILE" <<JSONEOF
 {
   "gamma": 0.237532957,
-  "j_values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
+  "j_values": [1.0, 1.5, 2.0, 2.5, 3.0],
   "Dl_max": 8,
   "fastwigxj_path": "$FASTWIGXJ_DATA",
   "output_path": "$OUTPUT_FILE",
@@ -309,7 +309,8 @@ cat > "$CONFIG_FILE" <<JSONEOF
 JSONEOF
 
 log "Config written to $CONFIG_FILE"
-log "  Dl_max = 8 (good first pass; increase to 15 for publication)"
+log "  Dl_max = 8 (first pass; increase to 15 for publication)"
+log "  j_values start at 1.0 (j=0.5 EPRL from gap14 analytic; sl2cfoam segfaults on 1D intertwiner)"
 log "  accuracy = HighAccuracy (use VeryHighAccuracy for final run)"
 cat "$CONFIG_FILE"
 echo ""

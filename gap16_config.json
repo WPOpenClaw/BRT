@@ -1,15 +1,11 @@
 {
-  "Dl_max": 15,
   "gamma": 0.237532957,
-  "j_values": [
-    0.5,
-    1.0,
-    1.5,
-    2.0,
-    2.5,
-    3.0
-  ],
-  "fastwigxj_path": "/root/sl2cfoam-next/data_sl2cfoam",
+  "j_values": [1.0, 1.5, 2.0, 2.5, 3.0],
+  "Dl_max": 8,
+  "fastwigxj_path": "__EDIT_THIS__/sl2cfoam-next/data_sl2cfoam",
   "output_path": "gap16_vertex_data.json",
-  "accuracy": "VeryHighAccuracy"
+  "accuracy": "HighAccuracy",
+  "_note_Dl": "Start with 8; increase to 15 for publication-quality convergence",
+  "_note_j": "j=0.5 EPRL from gap14 (Speziale analytic); sl2cfoam segfaults on 1D intertwiner (B4=0 by antisymmetry)",
+  "_note_path": "run_sl2cfoam_setup.sh overwrites fastwigxj_path with your actual path"
 }
