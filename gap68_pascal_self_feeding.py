@@ -142,7 +142,7 @@ test("B: C(n,2) diverges super-exponentially",
      channel_b[-1]["digits"] > 20,
      f"Digit count at halt: {channel_b[-1]['digits']}")
 
-test("B: Digit count roughly doubles each step",
+test("B: Digit count approximately doubles each step",
      channel_b[3]["digits"] >= 2 * channel_b[1]["digits"] - 2,
      f"Digits: {[e['digits'] for e in channel_b[:6]]}")
 
@@ -378,7 +378,7 @@ result = {
         },
         "B_nested_pascal": {
             "behavior": "DIVERGES",
-            "rate": "digit count roughly doubles per step",
+            "rate": "digit count approximately doubles per step",
             "trajectory_start": [6, 15, 105, 5460, 14903070],
         },
         "C_tanh_iteration": {

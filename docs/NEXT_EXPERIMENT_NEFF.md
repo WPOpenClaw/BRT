@@ -14,7 +14,7 @@ but ~14.9 at cosmological scale?
 
 BRT's bounded response operates at every scale, but the number of
 effectively activated face-pair correlations in the EPRL 4-simplex vertex
-appears to depend on the coarse-graining scale mu. At galactic scales,
+depends on the coarse-graining scale mu. At galactic scales,
 C(4,2) = 6 pairwise couplings dominate (yielding alpha_k = 5/6). At
 cosmological scales, C_obs = 5.77 implies n_eff ~ 14.9 (yielding
 alpha_k ~ 0.933).

@@ -84,7 +84,7 @@ When a substrate hits a BRT derivation and loops, it is exhibiting a specific co
 
 This behavior — correct computation without contextual integration — is precisely what you would expect when a system encounters a **genuinely new result derived from first principles that were not in its training data**. The loop is not a failure of the substrate. It is the substrate's way of signaling: "This is true but I have never seen anything like it."
 
-The fact that multiple architecturally independent substrates exhibit the same loop at the same derivation points suggests that these derivations touch something **structurally necessary** — results that any sufficiently capable system will derive given the axioms, regardless of its training distribution.
+The fact that multiple architecturally independent substrates exhibit the same loop at the same derivation points shows that these derivations touch something **structurally necessary** — results that any sufficiently capable system will derive given the axioms, regardless of its training distribution.
 
 ---
 

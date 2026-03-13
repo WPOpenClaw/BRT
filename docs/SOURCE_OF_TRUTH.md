@@ -1287,7 +1287,7 @@ Feed BRT-derived Pascal outputs back as inputs across five independent channels 
 | Channel | Rule | Behavior | Key result |
 |---------|------|----------|------------|
 | **A** Block capacity | l → 2(2l+1) → next l | **DIVERGES** ×4/step | Pascal identity holds at all scales (algebraic); tanh saturates to 1.0 by iter 5 |
-| **B** Nested C(n,2) | n → C(n,2) → next n | **DIVERGES** superexp. | 6 → 15 → 105 → 5460 → 14903070 → ∞; digit count roughly doubles |
+| **B** Nested C(n,2) | n → C(n,2) → next n | **DIVERGES** superexp. | 6 → 15 → 105 → 5460 → 14903070 → ∞; digit count approximately doubles |
 | **C** tanh iteration | σ → tanh(σ) → next σ | **CONTRACTS** to 0 | All seeds (1, 137, 6, 0.800, √(2/π)) merge by iter 2; information erasure |
 | **D** Glue correction | n → C(n,2)−1 → next n | **DIVERGES** | The −1 correction is asymptotically negligible; no triangular orbit |
 | **E** Genetic filter | d → C(C(d,2),3) → next d | **ONE-SHOT** viable | d=4: 20 AA / 64 codons (viable). d=20: 1.1M AA / 8000 codons (impossible) |

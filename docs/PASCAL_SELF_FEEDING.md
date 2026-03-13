@@ -28,7 +28,7 @@ Apply C(n,2) = n(n-1)/2 to its own output:
 6 → C(6,2)=15 → C(15,2)=105 → C(105,2)=5460 → C(5460,2)=14,903,070 → ...
 ```
 
-Digit count: 2 → 3 → 4 → 8 → 15 → 28. Roughly doubles each step. Super-exponential divergence.
+Digit count: 2 → 3 → 4 → 8 → 15 → 28. Approximately doubles each step. Super-exponential divergence.
 
 **Channel C — tanh Iteration**
 
