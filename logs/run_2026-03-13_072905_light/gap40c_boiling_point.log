@@ -1,0 +1,190 @@
+# Script: gap40c_boiling_point.py
+# Started: 2026-03-13T07:35:21.682730+00:00
+# Elapsed: 1.2s
+# Return code: 0
+# ============================================================
+
+
+======================================================================
+§1: THE THREE THRESHOLDS — FULL PRECISION
+======================================================================
+
+--- Threshold 1: Compression Peak ---
+  >> t_peak (compression): 2.878036818450606
+  >> ⟨|ΔS|⟩ at compression peak: 0.780990836140772
+  >> dG/d(log t) at peak: 1.493420394611977
+
+--- Threshold 2: Linear Death ---
+  >> √(2/π) exact: 0.797884560802865
+  >> t at linear death: 3.431297136969325
+  >> ⟨|ΔS|⟩ at linear death: 0.797884560802866
+  >> erf⁻¹ argument at √(2/π): 1.000000000000000 (must be 1.0)
+
+--- Threshold 3: Emergence ---
+  >> t at emergence: 3.510666771205066
+  >> ⟨|ΔS|⟩ at emergence: 0.800000000000000
+
+--- The Cascade ---
+  >> Δ(compression→linear death): 0.016893724662093 (2.1631%)
+  >> Δ(linear death→emergence): 0.002115439197135 (0.2651%)
+  >> Δ(compression→emergence): 0.019009163859228 (2.4340%)
+  >> Δt(compression→linear death): 0.553260318518719
+  >> Δt(linear death→emergence): 0.079369634235741
+  [PASS] Three thresholds in correct order  (0.780991 < 0.797885 < 0.800000)
+  [PASS] Linear death within 0.3% of emergence  (gap = 0.2644%)
+
+======================================================================
+§2: CROSS-VERIFICATION AGAINST GEOMETRIC CONSTANTS
+======================================================================
+  >> Max nonlinearity ΔS* = 1/√3: 0.577350269189626
+  >> σ* = arctanh(1/√3): 0.658478948462409
+  >> Fisher at Max nonlinearity (ΔS=0.577350): I = 2.250000000000001, CR = 0.444444444444444, sech² = 0.666666666666667
+  >> Fisher at Compression peak (ΔS=0.780991): I = 6.572824796980923, CR = 0.152141587656395, sech² = 0.390053313864137
+  >> Fisher at Linear death (ΔS=0.797885): I = 7.573164923733450, CR = 0.132045189834188, sech² = 0.363380227632418
+  >> Fisher at Emergence (ΔS=0.800000): I = 7.716049382716054, CR = 0.129600000000000, sech² = 0.360000000000000
+
+  Landmark                       ΔS                   σ=arctanh            Fisher I             Source    
+  ----------------------------------------------------------------------------------------------------
+  1/√3 (max nonlinearity)        0.577350269189626    0.658478948462409    2.250000             gap37     
+  Compression peak               0.780990836140772    1.047905782442212    6.572825             gap40     
+  √(2/π) (linear death)          0.797884560802865    1.092763496701551    7.573165             gap40c    
+  0.8 (emergence)                0.800000000000000    1.098612288668110    7.716049             gap39     
+  5/6 (α_k^gal)                  0.833333333333333    1.198947636399185    10.710744            gap33     
+  7/8 (α_k)                      0.875000000000000    1.354025100551105    18.204444            gap22     
+  [MATCH] √(2/π) × √(π/2) = 1: computed=1.0, ref=1.0, |err|=0.00e+00  (erf⁻¹ argument identity)
+  [MATCH] (1/√3)² + (√(2/3))² = 1: computed=1.0, ref=1.0, |err|=0.00e+00  (tanh²+sech²=1 at max nonlinearity)
+  [MATCH] Fisher at 1/√3 = 9/4: computed=2.2499999999999996, ref=2.25, |err|=4.44e-16  (gap37 exact)
+  [MATCH] sech²(σ*) = 2/3 at max nonlinearity: computed=0.6666666666666665, ref=0.6666666666666666, |err|=1.11e-16  (master identity)
+  >> √(2/π) / (1/√3) = √(6/π): 1.381976597885342 = √(6/π) = 1.381976597885342
+  [MATCH] ratio = √(6/π): computed=1.3819765978853418, ref=1.381976597885342, |err|=2.22e-16  (exact algebraic relation between two thresholds)
+
+======================================================================
+§3: THE BOILING POINT CASCADE
+======================================================================
+
+  Phase assignment by three-threshold cascade:
+  Domain                 ΔS       Phase                     Fisher I    
+  -------------------------------------------------------------------
+  Cosmological_eff       0.0540   LINEAR (pre-nonlinear)    1.0059      
+  Galaxy_rotation        0.1480   LINEAR (pre-nonlinear)    1.0453      
+  Earth_transition       0.2330   LINEAR (pre-nonlinear)    1.1181      
+  Neutron_star           0.4620   LINEAR (pre-nonlinear)    1.6164      
+  Cluster_gas            0.5720   LINEAR (pre-nonlinear)    2.2091      
+  Nuclear_binding        0.6500   NONLINEAR (pre-compression) 2.9984      
+  QGP                    0.7620   NONLINEAR (pre-compression) 5.6864      
+  Baryogenesis           0.8000   EMERGED (post-threshold)  7.7160      
+  Bounce_regime          0.9640   EMERGED (post-threshold)  200.0378    
+  Fe56_ceiling           0.9700   EMERGED (post-threshold)  286.3024    
+  Planck_saturation      0.9993   EMERGED (post-threshold)  510561.4121 
+  [MATCH] Baryogenesis = emergence threshold: computed=0.8, ref=0.8, |err|=0.00e+00  (The emergence of matter IS the 0.8 threshold)
+  [PASS] QGP is the last pre-boiling domain  (1/√3 (0.5774) < QGP (0.7620) < compression (0.7810))
+  [MATCH] Cluster_gas ≈ 1/√3: computed=0.572, ref=0.5773502691896258, |err|=5.35e-03  (nearest domain to max nonlinearity)
+
+======================================================================
+§4: LUCA CONNECTION — BIOLOGY AS PHASE TRANSITION
+======================================================================
+
+  The biology model (BiologyTab, illustrative) uses ΔS = 0.8 as
+  the emergence threshold for stable replication (LUCA).
+
+  The three-threshold cascade gives this number GEOMETRIC CONTENT:
+
+  Below 0.78:  Linear tools work. Perturbation theory suffices.
+               Mutations are stochastic. No stable replication.
+
+  0.78 → 0.80: THE BOILING ZONE
+    0.7817: Compression peaks — curvature dominates dynamics
+    0.7979: Linear death — perturbative biology breaks down
+    0.8000: Emergence — stable replication (LUCA)
+
+  Above 0.80:  Global geometry dominates. Stable structures persist.
+               DNA fidelity, matter formation, cosmic structure.
+
+  The "boiling point" metaphor is precise:
+  - Water at 99.7°C: nucleation (linear death at 0.7979)
+  - Water at 100°C: boiling (emergence at 0.8)
+  - Gap: 0.3°C out of 100°C = 0.3% — same as 0.26% in ΔS
+
+  The phase transition has internal structure. The geometry FORCES it.
+
+  >> t at 1/√3 (nonlinearity onset): 0.576690218013012
+  >> t at compression peak: 2.878036818450606
+  >> t at √(2/π) (linear death): 3.431297136969325
+  >> t at 0.8 (emergence): 3.510666771205066
+  >> Boiling zone width (Δt): 0.632629952754460
+  >> Total transition width (Δt): 2.933976553192054
+  >> Boiling zone / total: 0.215622020587105
+
+======================================================================
+§5: ALGEBRAIC STRUCTURE
+======================================================================
+
+  The three thresholds are determined by three different mathematical
+  objects meeting at nearly the same point:
+
+  1/√3 = tanh nonlinearity maximum   (from d³tanh/dσ³ = 0)
+  √(2/π) = half-normal distribution  (from erf(x)=1 at x=1)
+  0.8 = emergence threshold           (from gap39 diffusion + baryogenesis)
+
+  Relationships:
+  √(2/π) / (1/√3) = √(6/π) ≈ 1.382
+  0.8 / √(2/π) = 0.8 × √(π/2) = 0.8 × 1.2533... ≈ 1.003
+  0.8 / (1/√3) = 0.8 × √3 ≈ 1.386
+
+  The near-coincidence of √(2/π) and 0.8 is NOT accidental:
+  √(2/π) × √(π/2) = 1 exactly
+  0.8 × √(π/2) = 1.0027 (only 0.27% above 1)
+
+  This means: 0.8 is the value where the erf⁻¹ formula ALMOST diverges.
+  The "almost" is the gap: 0.0021. The boiling zone.
+
+  [MATCH] √(2/π) × √(π/2) = 1: computed=1.0, ref=1.0, |err|=0.00e+00
+  [MATCH] 0.8 × √(π/2) = 1.0027: computed=1.0026513098524001, ref=1.002651, |err|=3.10e-07  (the 0.27% overshoot)
+  [MATCH] (1/√3)² = 1/3: computed=0.3333333333333334, ref=0.3333333333333333, |err|=1.11e-16
+  [MATCH] tanh²+sech²=1 at all thresholds: computed=0.9999999999999998, ref=1.0, |err|=2.22e-16
+  >> 0.8 × √(π/2): 1.002651309852400
+  >> overshoot above 1: 0.002651309852400 (0.2651%)
+
+======================================================================
+§6: ASYMPTOTE CLARIFICATION
+======================================================================
+
+  CORRECTION TO PRIOR DOCUMENTATION:
+  Several documents state "emergence plateau ⟨|ΔS|⟩ = 0.83"
+
+  The CORRECT picture:
+  - Mathematical asymptote: ⟨|ΔS|⟩ → 1.0 as t → ∞ (non-compact group)
+  - Knee of growth curve: ⟨|ΔS|⟩ ≈ 0.83 (where growth rate transitions)
+  - Emergence threshold: ⟨|ΔS|⟩ = 0.80 (baryogenesis)
+
+  The "0.83" is NOT the asymptote. It is the VALUE AT THE KNEE —
+  approximately where the growth rate halves relative to its peak.
+  The actual asymptote is 1.0 (boundary piling on non-compact group).
+
+  >> Knee (half-peak compression): t = 8.306799, ⟨|ΔS|⟩ = 0.866850
+  >> ⟨|ΔS|⟩(t=100): 0.960956682745549
+  >> ⟨|ΔS|⟩(t=1000): 0.987635403758764
+  >> ⟨|ΔS|⟩(t=10000): 0.996089399386180
+  [PASS] Asymptote → 1.0 (not 0.83)  (⟨|ΔS|⟩(10000) = 0.99608940)
+
+======================================================================
+BOILING POINT RESULTS: 4/4 tests PASS, 11/11 cross-checks MATCH
+======================================================================
+
+  THE THREE-THRESHOLD CASCADE:
+  ─────────────────────────────────────────────────────────
+  Step 1: Compression Peak    ⟨|ΔS|⟩ = 0.780990836140772
+          t = 2.878036818450606
+  ─────────────────────────────────────────────────────────
+  Step 2: Linear Death        ⟨|ΔS|⟩ = 0.797884560802865  = √(2/π)
+          t = 3.431297136969325
+  ─────────────────────────────────────────────────────────
+  Step 3: Emergence           ⟨|ΔS|⟩ = 0.800000000000000
+          t = 3.510666771205066
+  ─────────────────────────────────────────────────────────
+  Boiling zone width: 0.002115439197135 (0.26%)
+  The geometry forces the transition. The manifold does not negotiate.
+
+
+Results exported to public/results/gap40c_boiling_point.json
+Content hash: 5bed801424b2c8601578492e492b769f8ffc8ae7ef185b21680b2d537028df45

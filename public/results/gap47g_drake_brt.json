@@ -4,22 +4,22 @@
   "status": "exploratory",
   "measured_terms": {
     "R_star": 3.3,
-    "R_star_zone": 1.2463537614646196,
+    "R_star_zone": 1.24635376146462,
     "f_planets": 0.5,
     "eta_earth": 0.2,
-    "f_zone": 0.37768295801958174,
+    "f_zone": 0.37768295801958185,
     "f_iron_in_zone": 1.0,
     "f_metal_retention": 0.8,
     "f_time_for_life": 0.6
   },
-  "geometric_upper_bound_fl": 0.18128781984939923,
+  "geometric_upper_bound_fl": 0.1812878198493993,
   "brt_zone": {
     "r_inner_kpc": 4.76,
     "r_outer_kpc": 11.0,
-    "fraction_of_disk": 0.37768295801958174
+    "fraction_of_disk": 0.37768295801958185
   },
   "milky_way": {
-    "habitable_planets_in_zone": 3776829580.195818,
+    "habitable_planets_in_zone": 3776829580.1958184,
     "old_enough_for_life": 2266097748.117491
   },
   "universe": {
@@ -33,7 +33,7 @@
       "f_i": 0.01,
       "f_c": 0.01,
       "L": 100,
-      "N_brt": 1.24635376146462e-05,
+      "N_brt": 1.2463537614646205e-05,
       "N_standard": 3.3e-05
     },
     {
@@ -42,7 +42,7 @@
       "f_i": 0.01,
       "f_c": 0.1,
       "L": 1000,
-      "N_brt": 0.0124635376146462,
+      "N_brt": 0.012463537614646202,
       "N_standard": 0.033
     },
     {
@@ -51,7 +51,7 @@
       "f_i": 0.1,
       "f_c": 0.1,
       "L": 10000,
-      "N_brt": 6.231768807323101,
+      "N_brt": 6.2317688073231015,
       "N_standard": 16.500000000000004
     },
     {
@@ -60,7 +60,7 @@
       "f_i": 0.5,
       "f_c": 0.2,
       "L": 100000,
-      "N_brt": 1246.3537614646198,
+      "N_brt": 1246.3537614646202,
       "N_standard": 3300.0
     }
   ],

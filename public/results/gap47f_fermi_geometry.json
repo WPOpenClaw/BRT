@@ -14,26 +14,26 @@
       "r_inner_kpc": 4.76,
       "r_outer_kpc": 11.0,
       "r_cross_kpc": 4.76,
-      "fraction_of_disk_stars": 0.37768295801958174
+      "fraction_of_disk_stars": 0.37768295801958185
     },
     "level_3_iron": {
       "description": "[Fe/H] > -0.5 for rocky planets",
       "R_limit_kpc": 16.53333333333333,
       "FeH_threshold": -0.5,
-      "fraction_of_disk_stars": 0.37768295801958174
+      "fraction_of_disk_stars": 0.37768295801958185
     },
     "level_4_planets": {
       "eta_earth": 0.2,
-      "n_earths_in_zone": 7553659160.391636
+      "n_earths_in_zone": 7553659160.391637
     }
   },
-  "search_volume_reduction": 5.572294286679533,
-  "total_filter_fraction": 0.17945929424267518,
+  "search_volume_reduction": 5.572294286679531,
+  "total_filter_fraction": 0.17945929424267523,
   "milky_way": {
     "seti_zone_inner_kpc": 4.76,
     "seti_zone_outer_kpc": 11.0,
-    "n_stars_in_zone": 37768295801.958176,
-    "n_earths_in_zone": 7553659160.391636,
+    "n_stars_in_zone": 37768295801.95818,
+    "n_earths_in_zone": 7553659160.391637,
     "sun_in_zone": true
   },
   "predictions": [

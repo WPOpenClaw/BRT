@@ -1,0 +1,161 @@
+# Script: gap38_information_geometry.py
+# Started: 2026-03-13T07:35:18.106056+00:00
+# Elapsed: 0.5s
+# Return code: 0
+# ============================================================
+
+
+=== 1. The Logistic Family ===
+  PDF: p(x|μ,s) = sech²((x-μ)/(2s)) / (4s)
+  CDF: P(x|μ,s) = (1 + tanh((x-μ)/(2s))) / 2
+  For s=1: p(x|μ) = sech²((x-μ)/2) / 4
+  The CDF IS the tanh function (shifted and scaled).
+
+  [PASS] Logistic PDF integrates to 1  (∫p(x)dx = 1.000000000000000)
+  [PASS] Logistic CDF = (1+tanh(x/2))/2  (max |CDF_tanh - CDF_exp| = 2.22e-16)
+
+=== 2. Fisher Information Metric ===
+  For location family p(x|μ) = f(x-μ), Fisher information is:
+  I(μ) = ∫ [f'(t)]²/f(t) dt  (independent of μ!)
+  For logistic with s=1:
+    f(t) = sech²(t/2)/4
+    f'(t) = -sech²(t/2)·tanh(t/2)/4
+    [f']²/f = sech²(t/2)·tanh²(t/2)/4
+
+  [PASS] Fisher information I(μ) = 1/3 (standard logistic)  (I_numerical = 0.3333333333, I_analytic = 0.3333333333)
+  >> Fisher information (s=1): I = 0.3333333333 = 1/3
+  [PASS] Fisher metric is flat on ℝ (Lie algebra)  (I(μ) = 1/(3s²) = const for fixed s → flat metric ds² = I·dμ²)
+
+=== 3. Pullback: Fisher Metric → Poincaré ===
+  In Lie algebra coordinates σ (= μ): ds² = (1/3)dσ²  [flat]
+  Change variables: ΔS = tanh(σ), so dσ = dΔS/(1-ΔS²)
+  Pullback: ds² = (1/3) · dΔS²/(1-ΔS²)²
+  This is (1/3) × the Poincaré metric.
+  The factor 1/3 is just the Fisher normalization.
+
+  [PASS] Poincaré distance = √3 × Fisher distance (proportional)  (max deviation from √3 ratio = 2.22e-16)
+  >> BRIDGE: Poincaré metric = 3 × Fisher information metric of logistic family
+
+=== 4. KL Divergence Between Domain Distributions ===
+  For two logistic distributions at μ₁ and μ₂ (same scale s):
+  KL(p₁||p₂) is computable in closed form.
+  For location families: KL ≈ (I/2)(μ₁-μ₂)² + O((μ₁-μ₂)⁴)
+  where I = 1/3 is the Fisher information.
+
+  Domain pair                                   Δσ         KL div       Fisher approx Ratio     
+  ------------------------------------------------------------------------------------------
+  Cosmological_eff → Galaxy_rotation            0.0950     0.001505     0.001506     0.9998    
+  Galaxy_rotation → Earth_transition            0.0883     0.001298     0.001298     0.9999    
+  Earth_transition → Neutron_star               0.2625     0.011470     0.011484     0.9989    
+  Neutron_star → Cluster_gas                    0.1506     0.003781     0.003782     0.9996    
+  Cluster_gas → Nuclear_binding                 0.1248     0.002596     0.002596     0.9997    
+  Nuclear_binding → QGP                         0.2257     0.008481     0.008488     0.9992    
+  QGP → Baryogenesis                            0.0976     0.001589     0.001589     0.9998    
+  Baryogenesis → Bounce_regime                  0.9010     0.133503     0.135299     0.9867    
+  Bounce_regime → Fe56_ceiling                  0.0927     0.001432     0.001432     0.9999    
+  Fe56_ceiling → Planck_saturation              1.8863     0.560600     0.593033     0.9453    
+  [PASS] KL ≈ Fisher approx for nearby domains  (max relative error = 0.0011 for Δσ < 0.3)
+
+=== 5. Jeffreys Prior = Haar Measure ===
+  The Jeffreys prior is π(θ) ∝ √det(I(θ)).
+  For location family: I(μ) = const → Jeffreys prior = const on ℝ.
+  In ΔS coordinates: π(ΔS) ∝ √I · |dσ/dΔS| = c/(1-ΔS²)
+  This IS the Haar measure from gap37!
+
+  [PASS] Jeffreys prior = Haar measure  (max |π_J - μ_H| = 0.00e+00)
+  >> UNIFICATION: Jeffreys prior of logistic family = Haar measure of BRT group
+
+=== 6. Cramér-Rao Bound in BRT Space ===
+  For n observations from logistic(μ,1):
+  Var(μ̂) ≥ 1/(n·I) = 3/n
+  In ΔS coordinates: Var(ΔŜ) ≥ 3(1-ΔS²)²/n
+  Near ΔS=0: Var ≥ 3/n  (easy to estimate)
+  Near ΔS=1: Var ≥ 3(1-ΔS²)²/n → 0  (precision increases!)
+
+  Domain                    ΔS         CR bound (n=1)  Precision gain 
+  -----------------------------------------------------------------
+  Cosmological_eff          0.0540     2.982530        1.01           ×
+  Galaxy_rotation           0.1480     2.870015        1.05           ×
+  Earth_transition          0.2330     2.683108        1.12           ×
+  Neutron_star              0.4620     1.856011        1.62           ×
+  Cluster_gas               0.5720     1.358044        2.21           ×
+  Nuclear_binding           0.6500     1.000519        3.00           ×
+  QGP                       0.7620     0.527578        5.69           ×
+  Baryogenesis              0.8000     0.388800        7.72           ×
+  Bounce_regime             0.9640     0.014997        200.04         ×
+  Fe56_ceiling              0.9700     0.010478        286.30         ×
+  Planck_saturation         0.9993     0.000006        510561.41      ×
+  >> CR bound at Planck saturation: 5.88e-06 — 510561× more precise than cosmological
+
+=== 7. Score Function and the sech² Identity ===
+  Score function: s(x|μ) = d/dμ log p(x|μ)
+  Derivation: log p = -log 4 - 2 log cosh((x-μ)/2)
+    d/dμ = -2 · tanh((x-μ)/2) · (-1/2) = tanh((x-μ)/2)
+  So: score = tanh(Z) where Z = (x-μ)/2
+  Fisher info: I = E[score²] = E[tanh²(Z)]
+  BRT identity in expectation: E[tanh²(Z)] + E[sech²(Z)] = 1
+
+  [PASS] E[score²] = E[tanh²(Z)] = 1/3 = Fisher information  (E[tanh²(Z)] = 0.3333333333, target 1/3 = 0.3333333333)
+  [PASS] E[sech²(Z)] = 2/3  (E[sech²] = 0.6666666667, target 2/3 = 0.6666666667)
+  [PASS] E[tanh²] + E[sech²] = 1 (BRT identity in expectation)  (E[tanh²]=0.333333 + E[sech²]=0.666667 = 1.0000000000)
+  >> DEEP CONNECTION: Fisher info I=1/3 follows from BRT identity: E[tanh²]=1/3, E[sech²]=2/3, sum=1
+
+=== 8. Information Distance Between Domains ===
+  The Fisher-Rao distance (geodesic in info geometry):
+  d_FR(ΔS₁,ΔS₂) = |arctanh(ΔS₁)-arctanh(ΔS₂)|/√3
+  This is the information-theoretic distinguishability.
+
+  Domain pair                                   d_FR       Distinguishability  
+  ---------------------------------------------------------------------------
+  Cosmological_eff → Galaxy_rotation            0.0549     1328.5     obs for 2σ
+  Galaxy_rotation → Earth_transition            0.0510     1540.3     obs for 2σ
+  Earth_transition → Neutron_star               0.1515     174.2      obs for 2σ
+  Neutron_star → Cluster_gas                    0.0870     528.8      obs for 2σ
+  Cluster_gas → Nuclear_binding                 0.0721     770.4      obs for 2σ
+  Nuclear_binding → QGP                         0.1303     235.6      obs for 2σ
+  QGP → Baryogenesis                            0.0564     1258.6     obs for 2σ
+  Baryogenesis → Bounce_regime                  0.5202     14.8       obs for 2σ
+  Bounce_regime → Fe56_ceiling                  0.0535     1396.9     obs for 2σ
+  Fe56_ceiling → Planck_saturation              1.0891     3.4        obs for 2σ
+  >> Total Fisher-Rao distance (Cosmo→Planck): 2.2658
+  >> In bits (natural→Shannon): 3.2689
+
+======================================================================
+SYNTHESIS: BRT Geometry IS Information Geometry
+======================================================================
+
+  gap35: ((-1,1), ⊕) is a Lie group         → ALGEBRAIC structure
+  gap36: Poincaré metric organises domains   → GEOMETRIC structure
+  gap37: tanh is exp map, unifies 35+36      → LIE-ALGEBRAIC structure
+  gap38: Poincaré metric = Fisher metric     → INFORMATION structure
+
+  The chain of identifications:
+
+  BRT concept          ←→  Information geometry concept
+  ─────────────────────────────────────────────────────
+  ΔS = tanh(σ)         ←→  Group element = exp(parameter)
+  σ (rapidity)         ←→  Location parameter of logistic
+  Poincaré metric      ←→  Fisher information metric (×3)
+  Haar measure          ←→  Jeffreys prior
+  sech²(σ)             ←→  Logistic PDF (unnormalised)
+  tanh²+sech²=1        ←→  E[score²]+E[1-score²]=1
+  Poincaré distance    ←→  Statistical distinguishability
+  CR bound at ΔS       ←→  (1-ΔS²)² → 0 near saturation
+
+  KEY INSIGHT: Near-saturated domains (Planck, bounce) are
+  EASIER to estimate than cosmological domains. The information
+  geometry predicts that the most extreme BRT effects are the
+  most precisely measurable — the opposite of what naive
+  intuition suggests.
+
+  The entire BRT framework — group, metric, identity, measure,
+  boundedness — is a single information-geometric object:
+  the statistical manifold of the logistic location family.
+
+
+============================================================
+RESULTS: 10/10 tests PASS
+============================================================
+
+Results exported to public/results/gap38_information_geometry.json
+Content hash: b965a2a71a4c5997432a002c3587befa007ea3f5287b7f3cdafd293f19d5bea2

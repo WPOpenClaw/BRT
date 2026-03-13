@@ -24,26 +24,26 @@
   },
   "measured_terms": {
     "R_star": 3.3,
-    "R_star_zone": 1.2463537614646196,
+    "R_star_zone": 1.24635376146462,
     "f_planets": 0.5,
     "eta_earth_weighted": 0.221215482515033,
     "eta_earth_old": 0.2,
-    "f_zone": 0.37768295801958174,
+    "f_zone": 0.37768295801958185,
     "f_metal_retention": 0.8,
     "f_time_for_life": 0.6
   },
   "brt_zone": {
     "r_inner_kpc": 4.76,
     "r_outer_kpc": 11.0,
-    "fraction_of_disk": 0.37768295801958174,
+    "fraction_of_disk": 0.37768295801958185,
     "validated": true
   },
   "milky_way": {
-    "stars_in_zone": 37768295801.958176,
-    "habitable_planets_validated": 4177465889.800337,
-    "habitable_planets_old": 3776829580.195818,
+    "stars_in_zone": 37768295801.95818,
+    "habitable_planets_validated": 4177465889.8003373,
+    "habitable_planets_old": 3776829580.1958184,
     "change_pct": 10.60774125751649,
-    "old_enough_for_life": 2506479533.880202
+    "old_enough_for_life": 2506479533.8802023
   },
   "spacing": {
     "zone_average_ly": 14.548281930503837,
@@ -51,13 +51,13 @@
   },
   "universe": {
     "accel_branch_galaxies": 930232558139.5349,
-    "habitable_planets_estimate": 2.331608868725769e+21
+    "habitable_planets_estimate": 2.3316088687257696e+21
   },
   "search_volume_reduction": {
     "galaxy_filter": 2.15,
-    "radial_filter": 2.591764784502108,
-    "combined": 5.572294286679533,
-    "C42_match_pct": 7.128428555341119
+    "radial_filter": 2.5917647845021072,
+    "combined": 5.572294286679531,
+    "C42_match_pct": 7.128428555341149
   },
   "scenarios": [
     {
@@ -66,9 +66,9 @@
       "f_i": 0.01,
       "f_c": 0.01,
       "L": 100,
-      "N_brt": 1.3785637436341108e-05,
+      "N_brt": 1.3785637436341115e-05,
       "N_standard": 3.3e-05,
-      "ratio": 0.41774658898003353
+      "ratio": 0.41774658898003375
     },
     {
       "name": "Moderate",
@@ -76,9 +76,9 @@
       "f_i": 0.01,
       "f_c": 0.1,
       "L": 1000,
-      "N_brt": 0.01378563743634111,
+      "N_brt": 0.013785637436341116,
       "N_standard": 0.033,
-      "ratio": 0.41774658898003364
+      "ratio": 0.4177465889800338
     },
     {
       "name": "Optimistic",
@@ -86,9 +86,9 @@
       "f_i": 0.1,
       "f_c": 0.1,
       "L": 10000,
-      "N_brt": 6.892818718170555,
+      "N_brt": 6.892818718170558,
       "N_standard": 16.500000000000004,
-      "ratio": 0.41774658898003353
+      "ratio": 0.4177465889800337
     },
     {
       "name": "Very optimistic",
@@ -96,9 +96,9 @@
       "f_i": 0.5,
       "f_c": 0.2,
       "L": 100000,
-      "N_brt": 1378.563743634111,
+      "N_brt": 1378.5637436341115,
       "N_standard": 3300.0,
-      "ratio": 0.41774658898003364
+      "ratio": 0.41774658898003375
     }
   ],
   "seti_priorities": {

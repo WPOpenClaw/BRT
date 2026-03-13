@@ -1,0 +1,201 @@
+# Script: gap47f_fermi_geometry.py
+# Started: 2026-03-13T07:41:59.741871+00:00
+# Elapsed: 0.1s
+# Return code: 0
+# ============================================================
+
+==============================================================================
+gap47f: BRT GEOMETRIC CONSTRAINTS ON THE FERMI PARADOX
+==============================================================================
+
+==============================================================================
+LEVEL 1: GALAXY SELECTION — Which galaxies can host life?
+==============================================================================
+
+  Observable galaxies:         ~2e+12
+  Accel branch fraction:       46.5% (from SPARC, gap47b)
+  A/D ratio:                   0.870 (0.6% from 7/8)
+
+  BRT filter: Only massive spirals (T ≤ 5, V_flat > 100 km/s)
+  → Life-possible galaxies:    ~9.3e+11
+
+  Why: These galaxies have:
+    - Deep potential wells → retain supernova ejecta (iron stays)
+    - Ordered disk structure → regulated star formation
+    - 2.5× more iron per unit mass (gap47d)
+    - Time-dominated σ regime → stable over Gyr timescales
+
+  Standard assumption: ALL galaxies equally likely → overcount by 2.1×
+
+==============================================================================
+LEVEL 2: RADIAL ZONE — Where in a galaxy?
+==============================================================================
+
+  Milky Way parameters:
+    V_flat = 220 km/s, R_sun = 8.2 kpc
+    Disk scale length = 2.6 kpc
+    Hubble type = Sbc (T = 4) → ACCEL BRANCH
+
+  BRT crossover radius: r_cross = 4.76 kpc (gap47e median)
+    → Inside r_cross: density-dominated (disordered, space regime)
+    → Outside r_cross: accel-dominated (ordered, time regime)
+
+  Galactic Habitable Zone (Lineweaver+2004):
+    4.0 - 11.0 kpc
+
+  BRT-constrained habitable zone:
+    4.76 - 11.0 kpc (must be beyond r_cross AND in GHZ)
+
+  Sun at 8.2 kpc: INSIDE BRT habitable zone
+
+  Stellar fractions (exponential disk):
+    Full GHZ (4.0-11.0 kpc):      46.9% of disk stars
+    BRT zone (4.8-11.0 kpc):       37.8% of disk stars
+    BRT narrows the zone by:        1.24× (if inner GHZ < r_cross)
+
+  Metallicity profile [Fe/H] across BRT zone:
+   R (kpc)    [Fe/H]    Rocky?        Regime
+  --------------------------------------------
+       2.0      0.37       Yes       density
+       3.0      0.31       Yes       density
+       4.0      0.25       Yes       density
+       5.0      0.19       Yes         accel ← r_cross
+       6.0      0.13       Yes         accel
+       7.0      0.07       Yes         accel
+       8.0      0.01       Yes         accel ← Sun
+       9.0     -0.05       Yes         accel
+      10.0     -0.11       Yes         accel
+      11.0     -0.17       Yes         accel
+      12.0     -0.23       Yes         accel
+      13.0     -0.29       Yes         accel
+
+==============================================================================
+LEVEL 3: IRON FILTER — Which stars have enough iron?
+==============================================================================
+
+  Rocky planet threshold: [Fe/H] > -0.5
+    → Limit radius: R < 16.5 kpc (Genovali+2014 gradient)
+
+  Earth-like threshold: [Fe/H] > -0.2
+    → Limit radius: R < 11.5 kpc
+
+  BRT + iron zone (rocky planets):
+    4.8 - 11.0 kpc
+    Fraction of disk stars: 37.8%
+
+  BRT + iron zone (Earth-like):
+    4.8 - 11.0 kpc
+    Fraction of disk stars: 37.8%
+
+==============================================================================
+LEVEL 4: KEPLER OCCURRENCE RATES — Earth-like planets in the zone
+==============================================================================
+
+  Kepler η_Earth (conservative): 20% of stars have Earth-like planet
+    (Petigura+2013: 22% FGK, Dressing+2015: 24% M)
+
+  Stars in BRT habitable zone: 3.78e+10
+  Earth-like planets in zone:  7.55e+09
+
+==============================================================================
+THE FERMI NUMBERS: BRT-constrained vs unconstrained
+==============================================================================
+
+  UNCONSTRAINED (standard assumption):
+    Galaxies:              2e+12
+    Stars per galaxy:      1e+11
+    Earth-like per galaxy: 2e+10
+    Total search volume:   100%
+
+  BRT-CONSTRAINED:
+    Galaxies:              9.3e+11 (46.5% of all)
+    Stars per galaxy:      3.8e+10 (37.8% of disk)
+    Earth-like per galaxy: 7.6e+09
+    Total search volume:   17.95%
+
+  SEARCH VOLUME REDUCTION: 6×
+    Galaxy filter:         2.1× (accel branch only)
+    Radial filter:         2.6× (beyond r_cross, in GHZ, sufficient Fe)
+    Combined:              6×
+
+==============================================================================
+THE GEOMETRIC ANSWER TO FERMI
+==============================================================================
+
+  "Where is everybody?"
+
+  BRT says: they're in the 47% of galaxies that are massive spirals,
+  between 5 and 11 kpc from center, where:
+    - The acceleration threshold σ = a₀/g_bar dominates (ordered phase)
+    - Metallicity [Fe/H] > -0.5 (enough iron for rocky planets)
+    - Disk structure is stable over Gyr (time-dominated regime)
+
+  The search volume is 17.95% of the naive estimate.
+  That's a 6× reduction.
+
+  The Fermi Paradox is partly a GEOMETRY problem:
+    - 53% of galaxies can't retain iron (density branch, V_flat < 100 km/s)
+    - Inside r_cross ≈ 5 kpc: disordered regime, no stable disks
+    - Beyond R ≈ 17 kpc: too metal-poor for rocky planets
+
+  You're not looking for a needle in a haystack.
+  You're looking for a needle in a specific drawer.
+  BRT tells you which drawer.
+
+  The partition ratio is 7/8. The same geometry that organizes
+  iron's nuclear structure organizes which galaxies make iron,
+  which regions retain it, and where life can use it.
+
+==============================================================================
+FALSIFIABLE PREDICTIONS
+==============================================================================
+
+  P1: Biosignatures (if detected) will be found in galaxies with V_flat > 100 km/s
+  P2: Biosignatures will cluster at R > r_cross from galactic center
+  P3: Host stars will have [Fe/H] > -0.5 (rocky planet threshold)
+  P4: No biosignatures in irregular/dwarf galaxies (density branch)
+  P5: The radial distribution of biosignatures will peak at 7-9 kpc
+      (the BRT zone overlapping the GHZ, where the Sun sits)
+  P6: SETI signal density should correlate with galactic morphology,
+      not just stellar density — spirals >> ellipticals >> irregulars
+  P7: Within the Milky Way, the density of habitable systems should
+      DROP inside r_cross ≈ 5 kpc despite HIGHER stellar density
+      (the crossover from ordered to disordered regime)
+
+==============================================================================
+MILKY WAY: Where to point the telescopes
+==============================================================================
+
+  BRT optimal SETI zone: 4.8 - 11.0 kpc
+  Stars in zone:         3.8e+10 (37.8% of all MW stars)
+  Earth-like planets:    7.6e+09
+
+  Sun's position: 8.2 kpc — INSIDE the optimal zone
+
+  Priority directions (from Sun at 8.2 kpc):
+    - Galactic plane, ℓ = 0° to 360° (full disk in the annulus)
+    - Favor ℓ ≈ 90° and 270° (tangent to the annulus — maximum
+      line-of-sight through the SETI zone)
+    - AVOID galactic center (ℓ ≈ 0°) — inside r_cross, disordered regime
+    - AVOID anti-center beyond 12 kpc — too metal-poor
+
+  Key: The BRT zone is a RING, not a sphere.
+  The disk geometry means most targets are in the galactic plane,
+  within ±1 kpc of the midplane. This is already where SETI looks —
+  but BRT says WHY it's the right place, and narrows the radial range.
+
+==============================================================================
+SUMMARY CHECKS
+==============================================================================
+  [PASS] Sun is in BRT habitable zone
+  [PASS] Sun is in accel branch galaxy (MW is Sbc)
+  [PASS] Sun is beyond r_cross
+  [PASS] Solar [Fe/H] above rocky threshold
+  [PASS] MW V_flat above metal retention threshold
+  [PASS] BRT zone overlaps GHZ
+  [FAIL] Search volume reduction > 10×
+
+  6/7 checks passed
+==============================================================================
+
+  Results -> /home/dev/BRT/public/results/gap47f_fermi_geometry.json
