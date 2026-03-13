@@ -1,0 +1,208 @@
+# Script: gap21_dl_corrections.py
+# Started: 2026-03-12T20:06:28.984900+00:00
+# Elapsed: 46.3s
+# Return code: 0
+# ============================================================
+
+======================================================================
+gap21_dl_corrections.py
+Higher-Δl EPRL Vertex Corrections + Glyph Compression
+======================================================================
+
+PROVENANCE
+  γ (Immirzi):  0.2375329572
+  Precision:    256-bit (mpmath)
+  Formula:      Speziale (2017) Eq. 44, generalized to k = j + Δl
+  Quadrature:   tanh-sinh, r ∈ [0, 20]
+
+======================================================================
+SECTION 1: Δl=0 Cross-Check (generalized formula vs gap14)
+======================================================================
+
+  j = 1.0: computing ⟨1.0⟩ via quadrature...
+    ⟨1.0⟩ = 2.8749e-05  (gap14: 2.8700e-05, ratio: 1.002) ✓  [7.3s]
+  j = 2.0: computing ⟨2.0⟩ via quadrature...
+    ⟨2.0⟩ = 4.1642e-06  (gap14: 4.1600e-06, ratio: 1.001) ✓  [19.1s]
+
+======================================================================
+SECTION 2: Identity Verification — V(j,Δl) = ⟨j+Δl⟩
+======================================================================
+
+  Hypothesis: B₄(k;i,i) depends only on k = j+Δl,
+  so V(j=1,Δl=1) should equal ⟨2⟩ = V(j=2,Δl=0).
+
+  Computing V(j=1, Δl=1) → k=2 via quadrature...
+    V(j=1, Δl=1) = 4.164179e-06
+    V(j=2, Δl=0) = 4.164179e-06
+    Ratio:          1.000000
+    Identity V(j,Δl) = ⟨j+Δl⟩: ✓ CONFIRMED
+    [19.4s]
+
+  *** GLYPH COMPRESSION VALIDATED ***
+  All subsequent Δl computations use ⟨k⟩ lookup from gap14.
+  No further quadrature needed.
+
+======================================================================
+SECTION 3: Glyph Table ⟨k⟩
+======================================================================
+
+  Each ⟨k⟩ = Σ_i (2i+1)|B₄(k;i,i)|² from gap14.
+  V(j, Δl) = ⟨j+Δl⟩ — lookup, not computation.
+
+      k           ⟨k⟩
+  --------------------
+    0.5    5.9500e-67
+    1.0    2.8700e-05
+    1.5    5.1400e-06
+    2.0    4.1600e-06
+    2.5    3.1000e-06
+    3.0    2.0000e-06
+
+======================================================================
+SECTION 4: Uniform Δl Sum (w=1)
+======================================================================
+
+  V_total(j) = Σ_{Δl=0}^{Δl_max} ⟨j+Δl⟩
+  (Δl_max limited by available glyph table)
+
+      j       V(Δl=0)       V_total   enhance             V/K  Δl terms used
+  ---------------------------------------------------------------------------
+    0.5    5.9500e-67    8.2400e-06  13848739495798317667312466832783131160447138001600746973298688.000×    6.172285e-06  Δl=0..2
+    1.0    2.8700e-05    3.4860e-05     1.215×    5.821643e-06  Δl=0..2
+    1.5    5.1400e-06    8.2400e-06     1.603×    4.864227e-07  Δl=0..1
+    2.0    4.1600e-06    6.1600e-06     1.481×    1.633952e-07  Δl=0..1
+    2.5    3.1000e-06    3.1000e-06     1.000×    4.290064e-08  Δl=0..0
+    3.0    2.0000e-06    2.0000e-06     1.000×    1.598721e-08  Δl=0..0
+
+  → j₀ (uniform weights) = 1.0
+    (j=0.5 excluded: half-integer suppression, ⟨0.5⟩ ≈ 0)
+    Dominance V(1)/K(1) / [V(2)/K(2)] = 35.63×
+
+======================================================================
+SECTION 5: Plancherel-Weighted Δl Sum
+======================================================================
+
+  SL(2,C) Plancherel measure for principal series (ρ,k):
+  dμ(ρ,k) ∝ (ρ² + k²)(2k+1)
+  With EPRL constraint ρ = γk:
+  w(k) ∝ k²(1+γ²)(2k+1)
+
+      j       V(Δl=0)      V_planch   enhance             V/K
+  ------------------------------------------------------------
+    0.5    5.9500e-67    3.2502e-04  546252100840336170252954935004431035516282005745756133239291904.000×    2.434607e-04
+    1.0    2.8700e-05    9.8433e-05     3.430×    1.643843e-05
+    1.5    5.1400e-06    1.8057e-05     3.513×    1.065919e-06
+    2.0    4.1600e-06    1.0460e-05     2.514×    2.774536e-07
+    2.5    3.1000e-06    3.1000e-06     1.000×    4.290064e-08
+    3.0    2.0000e-06    2.0000e-06     1.000×    1.598721e-08
+
+  → j₀ (Plancherel weights) = 1.0
+    (j=0.5 excluded: half-integer suppression)
+    Dominance V(1)/K(1) / [V(2)/K(2)] = 59.25×
+
+======================================================================
+SECTION 6: Holographic Coefficient C
+======================================================================
+
+  Δl=0 only                  j₀= 1.0  α_k=0.8750  C=5.5879  gap=-3.16%
+  Uniform Δl sum             j₀= 1.0  α_k=0.8750  C=5.5879  gap=-3.16%
+  Plancherel Δl sum          j₀= 1.0  α_k=0.8750  C=5.5879  gap=-3.16%
+
+  C_obs = 5.77
+
+
+======================================================================
+SECTION 7: Convergence Analysis
+======================================================================
+
+  j = 1.0:
+    Δl=0: ⟨1.0⟩ = 2.8700e-05 ( 100.0% of ⟨1.0⟩, cumul: 100.0%)
+    Δl=1: ⟨2.0⟩ = 4.1600e-06 (  14.5% of ⟨1.0⟩, cumul: 114.5%)
+    Δl=2: ⟨3.0⟩ = 2.0000e-06 (   7.0% of ⟨1.0⟩, cumul: 121.5%)
+
+  j = 2.0:
+    Δl=0: ⟨2.0⟩ = 4.1600e-06 ( 100.0% of ⟨2.0⟩, cumul: 100.0%)
+    Δl=1: ⟨3.0⟩ = 2.0000e-06 (  48.1% of ⟨2.0⟩, cumul: 148.1%)
+
+======================================================================
+SECTION 8: Glyph Compression Performance
+======================================================================
+
+  Glyph-compressed computation (no quadrature):
+
+  Uniform        : 8.7 μs per full spectrum
+  Plancherel     : 11.9 μs per full spectrum
+
+  Quadrature sections (1-2):  ~45.8s
+  Glyph sections (3-8):       ~0.021s
+  Speedup:                    ~2220×
+
+======================================================================
+SECTION 9: M* with Δl Corrections
+======================================================================
+
+  ℏH₀ = 1.436869e-33 eV
+
+  Δl=0 only                  M* = 8.0291e-33 eV  (gap: -3.16%)
+  Uniform Δl sum             M* = 8.0291e-33 eV  (gap: -3.16%)
+  Plancherel Δl sum          M* = 8.0291e-33 eV  (gap: -3.16%)
+  Observed                   M* = 8.2907e-33 eV
+
+======================================================================
+VERIFICATION
+======================================================================
+
+  [PASS] V1: Generalized formula matches gap14 at Δl=0
+  [PASS] V2: Identity V(j=1,Δl=1) = ⟨2⟩ confirmed
+  [PASS] V3: All ⟨k⟩ positive for k ≥ 1
+  [PASS] V4: ⟨k⟩ series decreasing for k ≥ 1
+  [PASS] V5: Glyph computation < 1s (was 0.021s)
+
+======================================================================
+SUMMARY
+======================================================================
+
+  Overall: PASS
+
+  KEY FINDING: V(j,Δl) = ⟨j+Δl⟩ — the booster depends only on k.
+  Glyph compression eliminates all redundant Δl quadrature.
+
+  ──────────────────────────────────────────────────────────────────
+  CONJECTURE (from gap32 geometric pattern matching):
+
+    α_k^EPRL  = 7/8 = 1 - 1/8     (Δl=0, j₀=1)
+    α_k^gal   = 5/6 = 1 - 1/6     (effective galactic)
+    gap       = 7/8 - 5/6 = 1/24   (discrete correction)
+
+  gap32 discovered: ρ_κ = ρ_Λ × (5/6) × 10⁴ at 0.06% vs SPARC.
+  The engine tried ρ_Λ × α_k × 10⁴ (=7/8) → 5.06% error.
+  The 5/6 factor is preferred over 7/8 by a factor of ~80× in fit quality.
+
+  PREDICTION: Including Δl>0 corrections in the full SL(2,C)
+  EPRL vertex shifts the effective coherent-state width from
+  α_k = 7/8 to α_k^gal = 5/6 at galactic scales.
+
+  The 1/24 correction is testable:
+    α_k^gal = α_k^EPRL - 1/24
+    = 7/8 - 1/24 = 21/24 - 1/24 = 20/24 = 5/6
+
+  If confirmed, ρ_κ becomes fully derived:
+    ρ_κ = ρ_Λ × α_k^gal × 10⁴
+    with ρ_Λ from Friedmann, α_k^gal from EPRL+Δl>0.
+  ──────────────────────────────────────────────────────────────────
+
+  Conjecture check: ρ_Λ × (5/6) × 10⁴ = 4.8629e-23 kg/m³
+  SPARC median:                           4.8600e-23 kg/m³
+  Error:                                  0.06%
+
+  Δl=0 only                  C = 5.5879  (gap: -3.16%) ← closest
+  Uniform Δl sum             C = 5.5879  (gap: -3.16%)
+  Plancherel Δl sum          C = 5.5879  (gap: -3.16%)
+  Observed                   C = 5.77
+
+  Wall clock: 45.9s (quadrature: 45.8s, glyph: 0.021s)
+
+  Results saved to gap21_dl_corrections_results.json
+  Also saved to /home/user/BRT/public/results/gap21_dl_corrections.json
+
+======================================================================

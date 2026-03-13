@@ -1,0 +1,145 @@
+# Script: gap32_rho_kappa_geometry.py
+# Started: 2026-03-12T20:10:00.601430+00:00
+# Elapsed: 3.4s
+# Return code: 0
+# ============================================================
+
+========================================================================
+Gap 32: Geometric Pattern Matching for rho_kappa Derivation
+========================================================================
+
+Constants assembled: 49 across 7 domains
+Domains: ['Composite', 'Cosmological', 'Fundamental', 'Galactic', 'LQG_BRT', 'Nuclear', 'Target']
+Target: rho_kappa_median = 4.860e-23 kg/m^3
+
+Phase 2: Pairwise ratio scan...
+  Total matches: 1059
+  Cross-domain:  887
+
+  Connectivity: FULLY CONNECTED
+  Domains in graph: 7
+  Edges: 21
+    Cosmological <-> LQG_BRT: 109 matches
+    Fundamental <-> LQG_BRT: 87 matches
+    Composite <-> Cosmological: 84 matches
+    Cosmological <-> Fundamental: 80 matches
+    Galactic <-> LQG_BRT: 72 matches
+    Composite <-> LQG_BRT: 67 matches
+    Cosmological <-> Galactic: 66 matches
+    Composite <-> Fundamental: 61 matches
+    Fundamental <-> Galactic: 56 matches
+    Composite <-> Galactic: 43 matches
+
+  Top targets by cross-domain hits:
+    ln10                :  30 total,  28 cross  (7 domains)
+    12                  :  28 total,  27 cross  (7 domains)
+    1/alpha             :  28 total,  24 cross  (7 domains)
+    2/5                 :  29 total,  23 cross  (6 domains)
+    1/3                 :  22 total,  22 cross  (7 domains)
+    3                   :  22 total,  22 cross  (7 domains)
+    1/e                 :  27 total,  21 cross  (7 domains)
+    9/8                 :  25 total,  21 cross  (7 domains)
+    7/8                 :  22 total,  20 cross  (5 domains)
+    alpha_em            :  24 total,  20 cross  (7 domains)
+    4piG                :  22 total,  20 cross  (7 domains)
+    26                  :  23 total,  19 cross  (6 domains)
+    1/phi               :  22 total,  19 cross  (7 domains)
+    phi                 :  22 total,  19 cross  (7 domains)
+    3/5                 :  22 total,  19 cross  (6 domains)
+
+Phase 3: Matches involving rho_kappa...
+  Found 103 ratio matches involving rho_kappa
+
+  Top rho_kappa ratio matches (by rel_error):
+    kpc_m/rho_kappa_mean                               ~ ln10            (err=0.01%, pow10=39) [DEFINED]
+    rho_kappa_mean/Omega_b                             ~ e               (err=0.01%, pow10=0) [MEASURED]
+    Omega_b/rho_kappa_mean                             ~ 1/e             (err=0.01%, pow10=19) [MEASURED]
+    gamma_I/rho_kappa_mean                             ~ sqrt(pi)        (err=0.01%, pow10=19) [DERIVED]
+    rho_kappa_mean/rho_Planck_kgm3                     ~ 26              (err=0.02%, pow10=0) [DERIVED]
+    rho_kappa_mean/m_p_MeV                             ~ 1/7             (err=0.03%, pow10=0) [MEASURED]
+    m_p_MeV/rho_kappa_mean                             ~ 7               (err=0.03%, pow10=22) [MEASURED]
+    rho_kappa_median/rho_L_kgm3                        ~ 5/6             (err=0.06%, pow10=4) [MEASURED]
+    rho_L_kgm3/rho_kappa_median                        ~ 12              (err=0.06%, pow10=-5) [MEASURED]
+    rho_kappa_mean/rho_c_x_f_geo                       ~ pi^2            (err=0.09%, pow10=6) [DERIVED+DERIVED]
+    rho_kappa_median/alpha_em                          ~ 2/3             (err=0.10%, pow10=0) [MEASURED]
+    alpha_em/rho_kappa_median                          ~ 3/2             (err=0.10%, pow10=20) [MEASURED]
+    rho_kappa_median/Omega_b                           ~ pi^2            (err=0.12%, pow10=0) [MEASURED]
+    c_ms/rho_kappa_mean                                ~ EPRL_Vj_exp     (err=0.12%, pow10=28) [MEASURED]
+    M_star_eV/rho_kappa_mean                           ~ 3/5             (err=0.12%, pow10=0) [DERIVED]
+    rho_kappa_mean/M_star_eV                           ~ 1/6             (err=0.12%, pow10=13) [DERIVED]
+    rho_kappa_median/rho_bounce_kgm3                   ~ ln10            (err=0.13%, pow10=0) [DERIVED]
+    m_p_kg/rho_kappa_mean                              ~ 1/8             (err=0.14%, pow10=-8) [MEASURED]
+    rho_kappa_mean/m_p_kg                              ~ 8               (err=0.14%, pow10=6) [MEASURED]
+    T_CMB_K/rho_kappa_median                           ~ 56              (err=0.14%, pow10=21) [MEASURED]
+
+Phase 4: Dimensional sweep (rho_c * f(dimensionless))...
+  Tested 361 combinations
+
+  Candidates with <20% error: 5
+
+  Top candidates:
+    rho_L * (5/6) * 1e4                                = 4.8629e-23  (err=0.06%)
+    rho_L * alpha_k * 1e4                              = 5.1061e-23  (err=5.06%)
+    rho_L * alpha_k * 1e4                              = 5.1061e-23  (err=5.06%)
+    rho_L * (7/8) * 1e4                                = 5.1061e-23  (err=5.06%)
+    rho_c * Omega_L * alpha_k * 1e4                    = 5.1061e-23  (err=5.06%)
+
+Phase 5: Shuffle validation (1000 permutations)...
+  Real rho_kappa cross-domain matches: 102
+  Shuffled mean: 84.44 +/- 7.94
+  Z-score: 2.21
+  p-value: 0.015
+  Verdict: MARGINAL
+
+Phase 6: Derivation chain analysis...
+
+  Formula: rho_kappa = rho_L * (5/6) * 1e4
+    Predicted: 4.8629e-23 kg/m^3
+    SPARC median: 4.8600e-23 kg/m^3
+    Relative error: 0.06%
+    Derivation depth: 0/1 inputs derived/mathematical
+    Missing links: ['rho_L * (5/6) * 1e4']
+
+  Formula: rho_kappa = rho_L * alpha_k * 1e4
+    Predicted: 5.1061e-23 kg/m^3
+    SPARC median: 4.8600e-23 kg/m^3
+    Relative error: 5.06%
+    Derivation depth: 1/3 inputs derived/mathematical
+    Missing links: ['rho_L', '1e4']
+
+  Formula: rho_kappa = rho_L * alpha_k * 1e4
+    Predicted: 5.1061e-23 kg/m^3
+    SPARC median: 4.8600e-23 kg/m^3
+    Relative error: 5.06%
+    Derivation depth: 0/1 inputs derived/mathematical
+    Missing links: ['rho_L * alpha_k * 1e4']
+
+  Formula: rho_kappa = rho_L * (7/8) * 1e4
+    Predicted: 5.1061e-23 kg/m^3
+    SPARC median: 4.8600e-23 kg/m^3
+    Relative error: 5.06%
+    Derivation depth: 0/1 inputs derived/mathematical
+    Missing links: ['rho_L * (7/8) * 1e4']
+
+  Formula: rho_kappa = rho_c * Omega_L * alpha_k * 1e4
+    Predicted: 5.1061e-23 kg/m^3
+    SPARC median: 4.8600e-23 kg/m^3
+    Relative error: 5.06%
+    Derivation depth: 0/1 inputs derived/mathematical
+    Missing links: ['rho_c * Omega_L * alpha_k * 1e4']
+
+========================================================================
+SUMMARY
+========================================================================
+  Constants: 49 across 7 domains
+  Ratio matches: 1059 (887 cross-domain)
+  Connectivity: FULLY CONNECTED
+  rho_kappa matches: 103
+  Dimensional sweep candidates (<20%): 5
+  BEST CANDIDATE: rho_kappa = rho_L * (5/6) * 1e4
+    Predicted: 4.8629e-23 vs SPARC: 4.8600e-23
+    Error: 0.06%
+  Shuffle verdict: MARGINAL (z=2.21, p=0.015)
+  Runtime: 3.2s
+
+Results written to /home/user/BRT/public/results/gap32_rho_kappa_geometry.json

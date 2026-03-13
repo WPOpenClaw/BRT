@@ -1,0 +1,191 @@
+# Script: gap40_information_compression.py
+# Started: 2026-03-12T20:11:05.703831+00:00
+# Elapsed: 0.7s
+# Return code: 0
+# ============================================================
+
+
+=== 1. Entropy Gap: Algebra vs Group ===
+  H_σ(t) = (1/2)log(4πet)  — grows forever (non-compact)
+  H_ΔS(t) = entropy of pushed-forward distribution
+  G(t) = H_σ - H_ΔS = information compressed by tanh
+
+  t          H_σ          H_ΔS         G = H_σ-H_ΔS    norm    
+  ---------------------------------------------------------
+  0.010      -0.5371      -0.5569      0.0198          1.0000  
+  3.288      2.3607       -0.4709      2.8315          0.9827  
+  3.919      2.4485       -0.6374      3.0859          0.9707  
+  [PASS] G(t) starts near zero (small t, tanh ≈ id)  (G(0.01) = 0.0198)
+  [PASS] G(t) grows with t (compression increases)  (G: 0.020 → 4.772)
+
+=== 2. Information Compression Rate dG/d(log t) ===
+  The phase transition is where dG/d(log t) peaks.
+
+  >> Peak compression rate: dG/d(log t) = 1.4833 at t = 2.76
+  >> ⟨|ΔS|⟩ at peak compression: 0.7767
+
+  t          ⟨|ΔS|⟩       dG/d(log t)    
+  -------------------------------------
+  0.010      0.1114       0.0214         
+  0.024      0.1698       0.0462         
+  0.058      0.2536       0.1052         
+  0.139      0.3648       0.2271         
+  0.335      0.4951       0.4550         
+  0.807      0.6262       0.8380         
+  1.941      0.7391       1.3726         
+  4.672      0.8249       1.2880         
+  11.242     0.8850       0.4814         
+  27.052     0.9253       0.0975         
+  65.097     0.9517       0.1274         
+  156.645    0.9688       0.2583         
+
+=== 3. Fisher Information at ⟨|ΔS|⟩ ===
+  I(ΔS) = 1/(1-ΔS²)² (Poincaré metric, gap38)
+  As ⟨|ΔS|⟩ → 1, I → ∞ (precision diverges)
+
+  t          ⟨|ΔS|⟩       I(⟨|ΔS|⟩)       CR bound       
+  ----------------------------------------------------
+  0.010      0.1114       1.0253          0.975343       
+  0.013      0.1249       1.0320          0.969034       
+  0.016      0.1400       1.0404          0.961192       
+  0.020      0.1567       1.0510          0.951487       
+  0.026      0.1752       1.0643          0.939545       
+  0.033      0.1956       1.0811          0.924947       
+  0.041      0.2180       1.1022          0.907244       
+  0.702      0.6062       2.4993          0.400111       
+  0.889      0.6398       2.8660          0.348914       
+  1.125      0.6719       3.3228          0.300955       
+  3.665      0.8039       7.9939          0.125095       
+  49.239     0.9445       85.7160         0.011666       
+  62.355     0.9506       107.7173        0.009284       
+  78.965     0.9561       135.5008        0.007380       
+  100.000    0.9610       170.5967        0.005862       
+  >> Fisher at ⟨|ΔS|⟩=0.8: I = 7.7160 (= 1/(1-0.64)² = 1/0.1296)
+  >> CR bound at 0.8: 0.1296 — uncertainty drops to 13% of baseline
+
+=== 4. Expected Fisher Information ⟨I(ΔS)⟩ ===
+  E[1/(1-ΔS²)²] = ∫ 1/(1-v²)² · p(v,t) dv
+  In σ-space: E[1/sech⁴(σ)] = E[cosh⁴(σ)]
+
+  t          ⟨|ΔS|⟩       ⟨I(ΔS)⟩         I(⟨|ΔS|⟩)       Jensen gap  
+  ----------------------------------------------------------------
+  0.01       0.1114       1.0421          1.0253          0.0168      
+  0.10       0.3198       1.7400          1.2409          0.4992      
+  0.50       0.5560       376.6893        2.0950          374.5943    
+  1.00       0.6560       1110791.4891    3.0819          1110788.4073
+  2.00       0.7424       9870370024325.9453 4.9651          9870370024320.9805
+  3.50       0.7997       261457437001624714215424.0000 7.6969          261457437001624714215424.0000
+  5.00       0.8304       6920357166247330586302929686233088.0000 10.3752         6920357166247330586302929686233088.0000
+  10.00      0.8783       3780413291748143265202874961551657480328342080333901987840.0000 19.1283         3780413291748143265202874961551657480328342080333901987840.0000
+  20.00      0.9133       55363967160366232286397777702460374596913342516327871009833574188711936.0000 36.3024         55363967160366232286397777702460374596913342516327871009833574188711936.0000
+  [PASS] Jensen inequality holds: ⟨I⟩ ≥ I(⟨ΔS⟩)  (E[I(ΔS)] ≥ I(⟨|ΔS|⟩) for all tested t)
+
+=== 5. ΔS-Space Entropy Saturation ===
+  H_σ grows as (1/2)log(t) + const (unbounded)
+  H_ΔS must saturate: (-1,1) has finite Lebesgue measure
+  Maximum entropy on [-1,1] = log(2) ≈ 0.693 (uniform)
+
+  >> Max entropy on [-1,1] (uniform): log(2) = 0.693147
+  t          H_ΔS         H_max-H_ΔS      % of max    
+  -------------------------------------------------
+  0.010      -0.5569      1.2500          -80.3       %
+  0.012      -0.4728      1.1660          -68.2       %
+  0.014      -0.3895      1.0826          -56.2       %
+  0.017      -0.3070      1.0001          -44.3       %
+  0.020      -0.2254      0.9186          -32.5       %
+  0.024      -0.1451      0.8382          -20.9       %
+  0.029      -0.0660      0.7592          -9.5        %
+  0.034      0.0114       0.6818          1.6         %
+  0.041      0.0869       0.6062          12.5        %
+  0.049      0.1603       0.5329          23.1        %
+  0.807      0.5663       0.1269          81.7        %
+  0.962      0.4985       0.1946          71.9        %
+  1.146      0.4125       0.2807          59.5        %
+  4.672      -0.7876      1.4808          -113.6      %
+  5.569      -0.9142      1.6073          -131.9      %
+  45.816     -0.6736      1.3668          -97.2       %
+  54.612     -0.6027      1.2959          -87.0       %
+  65.097     -0.5352      1.2284          -77.2       %
+  77.594     -0.4719      1.1650          -68.1       %
+  92.491     -0.4130      1.1062          -59.6       %
+  110.249    -0.3589      1.0520          -51.8       %
+  131.415    -0.3095      1.0027          -44.7       %
+  156.645    -0.2649      0.9580          -38.2       %
+  186.718    -0.2247      0.9178          -32.4       %
+  222.565    -0.1887      0.8818          -27.2       %
+  265.295    -0.1567      0.8498          -22.6       %
+  316.228    -0.1284      0.8215          -18.5       %
+  [PASS] H_ΔS remains below log(2)  (Entropy bounded by manifold topology)
+
+=== 6. Why CV > 1 Always (Non-Compact Geometry) ===
+  The transcode revealed CV never drops below 1.
+  Geometric reason: on a non-compact group, the Haar measure
+  is not normalizable. Diffusion spreads in σ-space forever.
+  Std and Mean both → 1, but Std/Mean → 1 from above.
+
+  t          CV           CV - 1      
+  ----------------------------------
+  0.1        1.199536     0.199536    
+  0.5        1.129410     0.129410    
+  1.0        1.099186     0.099186    
+  2.0        1.073532     0.073532    
+  3.5        1.056814     0.056814    
+  5.0        1.047958     0.047958    
+  10.0       1.034256     0.034256    
+  50.0       1.015423     0.015423    
+  100.0      1.010910     0.010910    
+  [PASS] CV > 1 for all t (non-compact group)  (Std/⟨|ΔS|⟩ ≥ 1 always — confirmed by quadrature)
+  [PASS] CV asymptotes to 1 from above  (CV: 1.1995 → 1.0109)
+
+=== 7. The Correct Phase Indicator ===
+  Not CV<1 (never happens)
+  Not ⟨|ΔS|⟩ = 0.8 alone (just a number)
+  The GEOMETRIC indicator: d²G/d(log t)² sign change
+  = inflection of information compression
+
+  G(t) inflection points:
+    t = 2.859, ⟨|ΔS|⟩ = 0.7803
+    t = 36.421, ⟨|ΔS|⟩ = 0.9355
+  >> Inflection point(s) of G(t): [(np.float64(2.8592275535656193), 0.7803391919105783), (np.float64(36.421244952129136), 0.9354863837502632)]
+  >> Peak of dG/d(log t): t = 2.76, ⟨|ΔS|⟩ = 0.7767
+
+======================================================================
+SYNTHESIS: Information Compression Phase Transition
+======================================================================
+
+  gap35: COMPOSITION    a ⊕ b = (a+b)/(1+ab)
+  gap36: METRIC         Poincaré ds² = dΔS²/(1-ΔS²)²
+  gap37: ALGEBRA        tanh is unique exp map ℝ → (-1,1)
+  gap38: INFORMATION    Fisher metric of logistic = Poincaré
+  gap39: DIFFUSION      Heat kernel, saturation, domain hierarchy
+  gap40: COMPRESSION    Entropy gap G(t) = H_σ - H_ΔS
+
+  The complete picture:
+  ─────────────────────────────────────────────────────────────
+  σ-space (Lie algebra):     flat, unbounded, Gaussian diffusion
+  ΔS-space (Lie group):      curved, bounded, tanh-compressed
+
+  Information flows from algebra to group through the exp map.
+  At small t: linear regime, no compression, G ≈ 0
+  At the KNEE: tanh curvature activates, G inflects
+  At large t: all new information compressed to boundary
+
+  The 0.8 threshold is WHERE the compression rate peaks:
+  - Fisher information at the mean begins diverging
+  - Cramér-Rao bound collapses (precision spikes)
+  - Entropy gap accelerates (manifold dominates dynamics)
+
+  CV > 1 always because the group is NON-COMPACT.
+  The phase transition is not CV crossing 1 —
+  it is the information compression rate maximizing.
+
+  This completes the chain:
+  ALGEBRA → METRIC → UNIQUENESS → INFORMATION → DIFFUSION → COMPRESSION
+
+
+============================================================
+RESULTS: 6/6 tests PASS
+============================================================
+
+Results exported to public/results/gap40_information_compression.json
+Content hash: 567471dc84d062f86f409f4ec94ccdcdc2841183b8645d9d9f0b90792827591c
