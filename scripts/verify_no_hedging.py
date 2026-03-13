@@ -28,6 +28,7 @@ Rules:
     is allowed; hedging in test names or assertion messages is an ERROR
   - docs/SOURCE_OF_TRUTH.md: hedging is always an ERROR
   - README.md: hedging in derived-claim sections is an ERROR
+  - Historical/musing docs: SKIPPED (progression/story docs preserve hedging)
 
 Exit codes:
   0 = clean (no hedging found)
@@ -59,6 +60,37 @@ GEOMETRIC_ANCHORS = [
     r"\bBruhat\b", r"\bFano\b", r"\bsimplex\b",
 ]
 GEOMETRIC_RADIUS = 5  # lines above/below an anchor to prioritise
+
+# ── Doc classification ──
+# Historical/musing docs show the progression and story behind BRT.
+# Hedging is acceptable here — these are working notes, hypotheses,
+# and discovery narratives that predate derivations.
+HISTORICAL_DOCS = {
+    "musings.md", "musings_verification.md",
+    "HYPOTHESIS_BOUNCE_UNIVERSE.md", "AI_ORIGIN.md",
+    "DISCOVERIES.md", "BEYOND_SCIENCE_EXPANSION.md",
+    "COSMIC_WEB_EMERGENCE.md", "GENESIS_GEOMETRY.md",
+    "SL2CFOAM_DISCOVERY_REPORT.md", "PASCAL_SELF_FEEDING.md",
+    "HEXALOGY.md", "ANCIENT_GEOMETRY_VERIFICATION.md",
+    "ADVERSARIAL_CONVERGENCE_PROOF.md",
+    "SYMBOLIC_ACCELERATION.md",
+    "NEW_SESSION_PROMPT.md", "MULTI_AGENT_RESEARCH_OS.md",
+}
+
+# Canonical docs: current truth, hedging is an error
+CANONICAL_DOCS = {
+    "SOURCE_OF_TRUTH.md", "BRT_CORE_STRUCTURE.md",
+    "TECHNICAL_SUMMARY.md", "RELEASE_INTEGRITY.md",
+    "UNIVERSAL_TRUTH_TABLE.md", "GEOMETRIC_AUDIT_2026_03_11.md",
+    "VERIFICATION_REPORT.md", "TOE_ASSESSMENT.md",
+}
+
+# Planning/future docs: forward-looking, hedging is acceptable
+PLANNING_DOCS = {
+    "WHATISNEXT.md", "NEXT_EXPERIMENT_NEFF.md",
+    "EPRL_SIMULATION_PLAN.md", "ROADMAP.md",
+    "UNIVERSAL_TRUTH_LIBRARY_PLAN.md",
+}
 
 # ── Hedging patterns ──
 # Words/phrases that weaken derived claims.  Grouped by severity.
@@ -114,14 +146,9 @@ ALLOWLIST = [
     ("verify_no_hedging.py", ""),
     # Test files that test for hedging
     ("test_mstar_propagator.py", ""),
-    # Docs that discuss hedging as a concept (meta, not hedging)
-    ("docs/AI_ORIGIN.md", ""),
-    ("docs/NEW_SESSION_PROMPT.md", ""),
-    ("docs/MULTI_AGENT_RESEARCH_OS.md", ""),
-    # musings are exploratory working notes, not claims
-    ("docs/musings.md", ""),
-    ("docs/musings_verification.md", "Claim"),
-    ("docs/musings_verification.md", "seems to need"),
+    # Note: AI_ORIGIN, NEW_SESSION_PROMPT, MULTI_AGENT_RESEARCH_OS,
+    # musings.md, musings_verification.md are now classified as HISTORICAL
+    # docs and automatically skipped — no allowlist entries needed.
     # External experimental results described as-is (DESI, JWST etc)
     ("README.md", "DESI DR"),
     ("README.md", "JWST"),
@@ -139,13 +166,29 @@ ALLOWLIST = [
     ("docs/SOLACE_INJECTION_DEFENCE.md", "not theoretical"),
     # CLAUDE.md: quoting the rule itself
     ("CLAUDE.md", "DO NOT"),
-    # WHATISNEXT: legitimate open questions about the theory
-    ("docs/WHATISNEXT.md", ""),
+    # Note: WHATISNEXT is now classified as PLANNING and auto-skipped.
     # gap29: "NOT speculation" section header (negated)
     ("gap29_bounded_friedmann.py", "NOT SPECULATION"),
-    # HYPOTHESIS docs: negated hedging ("this is not speculative")
-    ("docs/HYPOTHESIS_BOUNCE_UNIVERSE.md", ""),
+    # Note: HYPOTHESIS_BOUNCE_UNIVERSE is now classified as HISTORICAL and auto-skipped.
 ]
+
+
+def get_doc_status(filepath):
+    """Classify a doc as HISTORICAL, CANONICAL, PLANNING, or UNKNOWN.
+
+    Historical docs (musings, discovery reports, hypotheses) show the
+    progression of BRT — hedging is acceptable and preserved.
+    Canonical docs (SOURCE_OF_TRUTH, TECHNICAL_SUMMARY) represent
+    current truth — hedging is an error.
+    """
+    name = filepath.name
+    if name in HISTORICAL_DOCS:
+        return "HISTORICAL"
+    if name in CANONICAL_DOCS:
+        return "CANONICAL"
+    if name in PLANNING_DOCS:
+        return "PLANNING"
+    return "UNKNOWN"
 
 
 def get_script_status(filepath):
@@ -317,6 +360,16 @@ def scan_file(filepath, status=None, geometric_only=False):
     if status is None:
         if filename.startswith("gap") and filename.endswith(".py"):
             status = get_script_status(filepath)
+        elif filename.endswith(".md") and filepath.parent.name == "docs":
+            doc_status = get_doc_status(filepath)
+            if doc_status == "HISTORICAL":
+                return findings, stats  # Preserve history — skip scan
+            if doc_status == "PLANNING":
+                return findings, stats  # Forward-looking — skip scan
+            if doc_status == "CANONICAL":
+                status = "DERIVED"  # Treat canonical docs like derived scripts
+            else:
+                status = "UNKNOWN"
         elif filename == "SOURCE_OF_TRUTH.md":
             status = "DERIVED"
         elif filename == "README.md":
