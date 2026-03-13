@@ -18,8 +18,8 @@
       6,
       6
     ],
-    "mass_sq_vacuum": 16.000000000000014,
-    "mass_sq_gauge": 2.9999999999999996,
+    "mass_sq_vacuum": 16.0,
+    "mass_sq_gauge": 3.0,
     "n_triangles": 234,
     "graph_diameter": 1,
     "one_loop_amplitude": 0.007254,
