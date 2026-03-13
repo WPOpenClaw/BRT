@@ -363,8 +363,9 @@ if [[ -z "$PYTHON_BIN" ]]; then
 fi
 
 # Ensure python3-venv is installed for the system Python
+# python-is-python3 creates the /usr/bin/python symlink (Ubuntu 24.04+ lacks it)
 if [[ "$PYTHON_BIN" != *"python3.10"* ]]; then
-  sudo apt-get install -y python3-venv python3-dev >>"$LOG" 2>&1 || true
+  sudo apt-get install -y python3-venv python3-dev python-is-python3 >>"$LOG" 2>&1 || true
 fi
 
 VENV_DIR="$HOME/BRT/.venv"
