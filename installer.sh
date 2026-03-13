@@ -215,7 +215,8 @@ log "  System packages installed."
 log "Step 2/9: Ensuring DNS resolution works..."
 
 # Test DNS first; only fix if broken
-if ! ping -c 1 -W 3 github.com >>"$LOG" 2>&1; then
+# Use getent (DNS lookup) instead of ping (ICMP often blocked on VMs)
+if ! getent hosts github.com >>"$LOG" 2>&1; then
   log "  DNS resolution failed — configuring fallback resolvers..."
 
   # Try systemd-resolved if available
@@ -241,7 +242,7 @@ DNSEOF
   fi
 
   # Verify fix
-  if ping -c 2 -W 5 github.com >>"$LOG" 2>&1; then
+  if getent hosts github.com >>"$LOG" 2>&1; then
     log "  DNS resolution restored."
   else
     log "  WARNING: DNS still failing. Network downloads may not work."
@@ -383,6 +384,7 @@ log "  Python ($($PYTHON_BIN --version 2>&1)) + venv ready."
 log "Step 5/9: Setting up Node.js (>= 20 required)..."
 
 NODE_OK=0
+NODE_BIN_DIR=""
 MIN_NODE_MAJOR=20
 
 # Check if node is already available (system, nodesource, or nvm)
@@ -390,7 +392,8 @@ if command -v node >/dev/null 2>&1; then
   NODE_MAJOR=$(node -e 'console.log(process.version.split(".")[0].slice(1))' 2>/dev/null || echo 0)
   if [[ "$NODE_MAJOR" -ge "$MIN_NODE_MAJOR" ]]; then
     NODE_OK=1
-    log "  System Node v$NODE_MAJOR found — no install needed."
+    NODE_BIN_DIR="$(dirname "$(command -v node)")"
+    log "  System Node v$NODE_MAJOR found at $NODE_BIN_DIR — no install needed."
   else
     log "  System Node v$NODE_MAJOR is too old (need >= $MIN_NODE_MAJOR)."
   fi
@@ -786,12 +789,29 @@ export PYTHONPATH="$HOME/BRT:${PYTHONPATH:-}"
 # nvm / Node.js
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+ENVEOF
+
+# Append system Node path if detected (not nvm-managed)
+# This uses an UNQUOTED heredoc so $NODE_BIN_DIR is expanded at install time
+if [[ -n "$NODE_BIN_DIR" && "$NODE_BIN_DIR" != *".nvm"* ]]; then
+  cat >> "$ENV_FILE" << NODEEOF
+
+# Node.js (system — detected at install time)
+case ":\$PATH:" in
+  *":${NODE_BIN_DIR}:"*) ;;
+  *) export PATH="${NODE_BIN_DIR}:\$PATH" ;;
+esac
+NODEEOF
+fi
+
+# Append venv activation (quoted heredoc — expand at source time)
+cat >> "$ENV_FILE" << 'ENVEOF2'
 
 # Python venv — activate last so it prepends to PATH correctly
 if [ -f "$HOME/BRT/.venv/bin/activate" ]; then
   . "$HOME/BRT/.venv/bin/activate"
 fi
-ENVEOF
+ENVEOF2
 
 # Add to .bashrc if not already there (non-login interactive shells)
 if ! grep -q 'BRT/env.sh' "$HOME/.bashrc" 2>/dev/null; then
