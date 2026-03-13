@@ -1,0 +1,96 @@
+# Script: gap13_zgrav_predictions.py
+# Started: 2026-03-13T07:29:19.312153+00:00
+# Elapsed: 0.1s
+# Return code: 0
+# ============================================================
+
+======================================================================
+SECTION 1: BRT Gravitational Redshift Predictions
+======================================================================
+
+From the effective metric g_00 = -(1 - ΔS):
+  Gravitational redshift: z_grav = 1/√(1 - ΔS) - 1
+  Time compression:       T^c    = 1/(1 - ΔS)
+
+Note: z_grav uses √g_00 (standard GR definition),
+  NOT T^c = 1/(1-ΔS) which is the time-dilation factor.
+
+======================================================================
+SECTION 2: Predictions by Astrophysical Domain
+======================================================================
+
+                      Domain        ΔS      z_grav       T^c  Testable with
+----------------------------------------------------------------------------------------------------
+          Cosmological (z=1)    0.0275    0.014052    1.0283  SNe Ia distance residuals
+          Cosmological (z=5)    0.1275    0.070552    1.1461  High-z BAO
+         Cosmological (z=12)    0.4047    0.296057    1.6798  JWST galaxy masses
+           Neutron star core    0.0010    0.000500    1.0010  X-ray surface redshift
+           Galaxy (MW-class)    0.1500    0.084652    1.1765  Stellar orbit spectroscopy
+       Cluster (galaxy ret.)    0.1000    0.054093    1.1111  Cluster member redshifts
+       Cluster (gas shocked)    0.6500    0.690309    2.8571  X-ray iron Kα line
+          QGP (illustrative)    0.8500    1.581989    6.6667  Heavy-ion collision data
+                Baryogenesis    0.9200    2.535534   12.5000  Not directly testable
+         Black hole approach    0.9990   30.622777  1000.0000  EHT horizon spectra
+
+======================================================================
+SECTION 3: BRT vs GR at Compact Object Surfaces
+======================================================================
+
+In GR: z_grav = 1/√(1 - 2GM/rc²) - 1 → ∞ at Schwarzschild radius.
+In BRT: z_grav = 1/√(1 - ΔS) - 1, finite because ΔS < 1.
+
+For neutron stars (canonical 1.4 M☉, R=12 km):
+  GR compactness 2GM/Rc² = 0.3446
+  GR z_grav = 0.2353
+  BRT z_grav (ΔS_core = 0.001) = 0.000500
+  BRT correction: ΔS/compactness = 0.0029 (0.29%)
+
+  → BRT correction to NS surface redshift is negligible (~0.3%).
+     This is consistent with ΔS → 0 at neutron star cores
+     (SOURCE_OF_TRUTH.md: deltaSCore = 0.001).
+
+======================================================================
+SECTION 4: Black Hole Maximum Redshift (ΔS → 1⁻)
+======================================================================
+
+As ΔS → 1⁻, z_grav remains finite but grows rapidly:
+
+        ΔS          1-ΔS        z_grav           T^c
+0.90000000      1.00e-01          2.16      1.00e+01
+0.99000000      1.00e-02          9.00      1.00e+02
+0.99900000      1.00e-03         30.62      1.00e+03
+0.99990000      1.00e-04         99.00      1.00e+04
+0.99999000      1.00e-05        315.23      1.00e+05
+1.00000000      1.00e-10      99999.00      1.00e+10
+
+KEY PREDICTION: Unlike GR, BRT never reaches infinite redshift.
+  The singularity is replaced by a maximum-compression state
+  where ΔS → 1⁻ but never equals 1.
+  At ΔS = 1 - 10⁻¹⁰: z_grav ≈ 10⁵, T^c ≈ 10¹⁰.
+  This is large but FINITE — measurable in principle with
+  next-generation EHT observations at horizon scales.
+
+======================================================================
+SECTION 5: Cosmological z_grav as Function of Redshift
+======================================================================
+
+The cosmological gravitational redshift from ΔS_eff(z):
+     z       ΔS(z)        z_grav    Correction %
+   0.1    0.016150    0.00817418          1.6415
+   0.5    0.020323    0.01031917          2.0745
+   1.0    0.027522    0.01405153          2.8301
+   2.0    0.046608    0.02415157          4.8886
+   5.0    0.127462    0.07055185         14.6081
+   8.0    0.233340    0.14208563         30.4360
+  10.0    0.315082    0.20831615         46.0028
+  12.0    0.404678    0.29605676         67.9763
+  14.0    0.501483    0.41631609        100.5951
+  20.0    0.830539    1.42920789        490.1051
+
+At z=12 (JWST regime): ΔS ≈ 0.4047 (hierarchy bridge, derived)
+At z=14: ΔS ≈ 0.5015
+These are derived from d=4 Pascal geometry — zero free parameters.
+The hierarchy bridge predicts significant corrections at high z,
+which could explain the 'too massive' galaxy tension (JWST).
+
+  Results -> /home/dev/BRT/public/results/gap13_zgrav_predictions.json
