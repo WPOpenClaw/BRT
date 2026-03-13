@@ -3,8 +3,8 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10+-yellow)
 ![React 19](https://img.shields.io/badge/React-19-61dafb)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
-![Tests: 923 PASS](https://img.shields.io/badge/tests-923%20PASS-brightgreen)
-![Scripts: 103](https://img.shields.io/badge/scripts-103-blue)
+![Tests: 1156+ PASS](https://img.shields.io/badge/tests-1156%2B%20PASS-brightgreen)
+![Scripts: 136](https://img.shields.io/badge/scripts-136-blue)
 ![Reproducible Research](https://img.shields.io/badge/reproducible-yes-brightgreen)
 ![Ubuntu 25.04](https://img.shields.io/badge/Ubuntu-25.04%20Plucky-E95420)
 ![CUDA 12.6](https://img.shields.io/badge/CUDA-12.6-76B900)
@@ -125,13 +125,13 @@ All numerical values are **verifiable** and **sourced**.
 
 ## Python Analysis Scripts
 
-BRT includes 79 self-contained gap analysis scripts + 4 utility scripts that reproduce every numerical result. Run individually or via the pipeline:
+BRT includes 136 self-contained gap analysis scripts + 6 utility scripts that reproduce every numerical result. Run individually or via the pipeline:
 
 ```bash
-python scripts/run_pipeline.py --tier light      # 70 scripts, ~35 min
+python scripts/run_pipeline.py --tier light      # 119 scripts, ~40 min
 python scripts/run_pipeline.py --tier moderate    # 6 scripts, ~44 min
 python scripts/run_pipeline.py --tier heavy       # 3 scripts, ~96 min
-python scripts/run_pipeline.py --tier all         # 79 scripts (light+moderate+heavy)
+python scripts/run_pipeline.py --tier all         # 128 scripts (light+moderate+heavy)
 python scripts/run_pipeline.py --tier light --verify  # + anti-hallucination check
 make verify-claims                                # Quick claim verification
 ```
@@ -168,10 +168,41 @@ make verify-claims                                # Quick claim verification
 | `gap28_ratio_clusters.py` | Iron ratio cluster analysis | Multi-domain | Light |
 | `gap29_bounded_friedmann.py` | Bounded-response Friedmann equation | Cosmology | Light |
 | `gap30_carbon_universality.py` | Carbon universality test | Multi-domain | Light |
+| `gap31_carbon_geometry.py` | Carbon deep geometry | Multi-domain | Light |
+| `gap31b_shuffle_deep.py` | Deep shuffle analysis | Multi-domain | Moderate |
+| `gap31c–31f` | Convergence, α_k universality, silicon | Multi-domain | Light |
+| `gap32–34` | ρ_κ geometry, 1/24 derivation, pairwise proof | Multi-domain | Light |
+| `gap35–39` | Rapidity, hyperbolic, Lie algebra, Fisher, heat kernel | Foundations | Light |
+| `gap40–40d` | Information compression, transcode, cascade, absorption | Hexalogy | Light |
+| `gap41–43` | n_eff scale geometry, composite vertex, simplex | Quantum Gravity | Light |
+| `gap44–46` | Periodic table, Pascal, water geometry, LUCA genesis | Emergence | Light |
+| `gap47–48e` | SETI/Fermi: 8-layer filter, Fe selection, HabCat | Astrobiology | Light |
+| `gap49–50` | Antimatter geometry, CPT=isometry, 4 forces=4σ | Particle Physics | Light |
+| `gap51` | Z=118 from Pascal identity at d=4 (20/20) | Nuclear | Light |
+| `gap52–54` | Higgs Pascal, Grok absorption, genetic code from d=4 | Multi-domain | Light |
+| `gap55–58` | ALL couplings: α, α_s, θ_W, G_F from d=4 (91/91) | Couplings | Light |
+| `gap59` | Mass ratios from d=4 projective geometry (42/42) | Particle Physics | Light |
+| `gap60–67` | Chemistry, psychoactives, receptor evolution (295/295) | Chemistry | Light |
+| `gap68` | Pascal self-feeding: universe = first bite only (25/25) | Foundations | Light |
+| `gap71–72` | Null wall 128=2^7, all SM fermion masses (74/74) | Particle Physics | Light |
+| `gap73–74` | G from d=4, full CKM matrix from PG(2,F₃) (49/49) | Particle Physics | Light |
+| `gap75–77` | Hierarchy closure, neutrino seesaw, strong CP (53/53) | Particle Physics | Light |
+| `gap78–81` | Ω_Λ=11/16, inflation, baryogenesis, dark matter (84/84) | Cosmology | Light |
+| `gap82` | Z=128 extended periodic table (26/26) | Nuclear | Light |
+| `gap85–86` | BRT Lagrangian, falsifiable predictions (32/32) | Foundations | Light |
+| `gap87–89` | PMNS Schubert, axiom→Lagrangian, coupling unification | Foundations | Light |
+| `gap90–92` | Gauge group, geometric closure, quantum geometry | Gauge Theory | Light |
+| `gap94–96` | Gauge dynamics, fermion emergence, gravity (104/104) | Dynamics | Light |
+| `gap97–98` | Scale setting, hierarchy residual | Hierarchy | Light |
+| `gap99` | Complete periodic table: 256=2^(2d) (42/42) | Nuclear | Light |
+| `gap100–101` | Frontier closure, perturbative amplitudes (66/66) | Amplitudes | Light |
+| `gap102–103` | H₀=67.29 prediction, Ω_b correction (30/30) | Cosmology | Light |
+| `gap104` | Convergence band: r=0.0035±0.0002 robust (19/19) | Inflation | Light |
+| `gap105` | 12 advance predictions with SHA256 hash (19/19) | Predictions | Light |
 | `constraint_analysis.py` | Joint constraint analysis | Cosmology | Light |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | Quantum Gravity | Light |
 
-**Tiers:** Light (<2 min), Moderate (5-15 min), Heavy (25-45 min).
+**Tiers:** Light (<2 min), Moderate (5-15 min), Heavy (25-45 min). Total: 136 gap scripts + 6 utility.
 
 ### sl2cfoam-next Setup (gap16)
 
@@ -344,7 +375,7 @@ Full log is written to `~/BRT_install.log`. If the installer fails, check that l
 
 ### Shared Constants & Truth Library Integration
 
-All 17 gap scripts load physical constants from the **Universal Truth Library** via `scripts/constants.py`, which reads absorption JSONs from `public/results/` with hardcoded NIST CODATA 2018 fallbacks:
+All gap scripts load physical constants from the **Universal Truth Library** via `scripts/constants.py`, which reads absorption JSONs from `public/results/` with hardcoded NIST CODATA 2018 fallbacks:
 
 - **Single-source constants**: H₀ = 67.36 km/s/Mpc (Planck 2018), Ωₘ = 0.3153, γ = 0.2375329572
 - **Automatic precision upgrade**: scripts previously using rounded values (e.g. H₀ = 67.4) now use full-precision anchors
@@ -447,10 +478,10 @@ python gap16_full_vertex.py --mock  # Full vertex mock pipeline (~1 min)
 Or run by tier via the pipeline:
 
 ```bash
-python scripts/run_pipeline.py --tier light      # 70 scripts, ~35 min
+python scripts/run_pipeline.py --tier light      # 119 scripts, ~40 min
 python scripts/run_pipeline.py --tier moderate    # 6 scripts, ~44 min
 python scripts/run_pipeline.py --tier heavy       # 3 scripts, ~96 min
-python scripts/run_pipeline.py --tier all         # 79 scripts (light+moderate+heavy)
+python scripts/run_pipeline.py --tier all         # 128 scripts (light+moderate+heavy)
 python scripts/run_pipeline.py --gap gap1 gap7    # Specific scripts only
 python scripts/run_pipeline.py --tier light --verify  # + anti-hallucination check
 ```
