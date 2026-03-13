@@ -176,7 +176,7 @@ case "$MODE" in
     # Simplest path: commit on current branch and push
     if [[ "$CURRENT_BRANCH" != "main" ]]; then
       echo "  Switching to main..."
-      git stash --keep-index 2>/dev/null || true
+      git stash 2>/dev/null || true
       git checkout main
       git stash pop 2>/dev/null || true
     fi
