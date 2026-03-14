@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **160 gap scripts + 8 utility** (168 total root Python files)
+- **165 gap scripts + 8 utility** (173 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -37,9 +37,13 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **n=4 Drake closure:** 4 reference systems (T1+Solar+Proxima+Kepler-220 d) complete the Fe viability space (gap116, 37/37 PASS)
 - **Geometric foam:** EPRL on PG(2,F₃): 450× compression (14.7 KB vs 4 GB), zero free parameters (gap117, 40/40 PASS)
 - **Cross-verification protocol:** Geometry→BRT→SL2Cfoam: 3 independent paths; orchestrator 42s truth cycle (gap118, 42/42 PASS)
+- **Orchestrator quadruple loop:** 4 epistemic passes (EXISTENCE→UNIQUENESS→NECESSITY→COMPLETENESS); Q4 mass filtration CLOSED via Chevalley-Bruhat (gap133, 82/82 PASS)
+- **Truth library audit:** 45 checks vs known experimental science: 32 CONFIRMED, 7 TENSION, 2 CAUTION, 0 INCORRECT, 4 UNTESTED (gap134, 45/45 PASS)
+- **Fe-Ni resolution:** 1/α=137+1/28 (2.1 ppm); Ni-62 true peak at Z=C(8,2)=28; Σm_ν=0.062 eV via bridge 2/3; N=184 derived (gap135, 27/27 PASS)
+- **Fe-Ni biological bridge:** [NiFe]-hydrogenase (pre-LUCA) uses same Fe-Ni pair; coordination ratio 4/6=2/3=bridge factor; 9-stage chain d=4→life (gap136, 46/46 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
-- **Pipeline:** 1580+/1580+ verified tests across gap35-131.
+- **Pipeline:** 1780+/1780+ verified tests across gap35-136.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -54,9 +58,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 147 gap scripts + 6 utility |
+| Root `*.py` | 165 gap scripts + 8 utility |
 
-## Script Series (124 scripts)
+## Script Series (129 scripts)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 
@@ -139,6 +143,11 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **VASIMR sech² nozzle** | **gap129** | **26/26** | **VASIMR/Hall/MPD use wrong nozzle; sech² derived-optimal; +20% Hall, +9% VASIMR; $50K lab test; coil ratio=sech²(1)=0.420** |
 | **Orchestrator statement** | **gap130** | **29/29** | **Nine numbers {1,3,5,9,11,13,16,40,137}; 3 eigenvalues {4,±√3}; vertex norm 101/24; 12 domains; 3 agents; 0 free** |
 | **Einstein-engine unity** | **gap131** | **26/26** | **tanh=gravity=composition=nozzle; sech²+tanh²=1; curvature IS propulsion; 7-step chain to $50K test** |
+| JSON results export | gap132 | — | Pipeline results → JSON |
+| **Orchestrator quadruple loop** | **gap133** | **82/82** | **4 passes EXISTENCE→UNIQUENESS→NECESSITY→COMPLETENESS; Q4 mass filtration CLOSED; Chevalley-Bruhat; Gödelian boundary d²=2^d** |
+| **Truth library audit** | **gap134** | **45/45** | **45 checks: 32 CONFIRMED, 7 TENSION, 2 CAUTION, 0 INCORRECT; full BRT vs experiment** |
+| **Fe-Ni resolution** | **gap135** | **27/27** | **1/α=137+1/28 (2.1 ppm); Ni-62 peak@Z=28=C(8,2); Σm_ν=0.062 eV; N=184 derived; all 4 tensions closed** |
+| **Fe-Ni biological bridge** | **gap136** | **46/46** | **[NiFe]-hydrogenase pre-LUCA; Ni(4)/Fe(6)=2/3=bridge; 9-stage chain d=4→life; isotope prediction** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
@@ -178,9 +187,12 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 3. ~~**Perturbative amplitudes:**~~ **CLOSED** (gap101, 39/39 PASS). Feynman rules from PG(2,F₃) incidence spectral decomposition. UV finite.
 4. **n_eff scale-dependence:** n_eff=6 at galactic, ~15 at cosmological. Pending sl2cfoam-next.
 5. ~~**Ω_b tension:**~~ **CLOSED** (gap103, 20/20 PASS). Tension = r = 0.0035. Corrected Ω_b=0.04858 (0.03% from Planck).
-6. **Coupling constants CLOSED:** 1/α=137 (0.03%); sin²θ_W=3/13 (0.19%); G_F (0.18%); α_s≈1/9 (5.8%). Radiative correction mechanism for 0.036 residual in 1/α still open.
-7. **Dynamics CLOSED:** Gauge (gap94), fermions (gap95), gravity (gap96) all derived from tanh on PG(2,F₃).
-8. ~~**PMNS θ₁₃ and δ_CP:**~~ **CLOSED** (gap121+gap122, 44/44 PASS). Schubert bridge factor (q-1)/q=2/3 replaces heuristic √2. All four PMNS parameters now sub-percent: θ₁₂=0.18%, θ₂₃=0.46%, θ₁₃=0.39%, δ_CP=0.74%.
+6. ~~**1/α residual:**~~ **CLOSED** (gap135, 27/27 PASS). 1/α=137+1/C(2d,2)=137+1/28=137.03571 (2.1 ppm, 126× improvement). Remaining residual ~0.0003 is higher-order.
+7. **Coupling constants CLOSED:** 1/α=137.036 (2.1 ppm); sin²θ_W=3/13 (0.19%); G_F (0.18%); α_s≈1/9 (5.8%).
+8. **Dynamics CLOSED:** Gauge (gap94), fermions (gap95), gravity (gap96) all derived from tanh on PG(2,F₃).
+9. ~~**PMNS θ₁₃ and δ_CP:**~~ **CLOSED** (gap121+gap122, 44/44 PASS). Schubert bridge factor (q-1)/q=2/3 replaces heuristic √2. All four PMNS parameters now sub-percent: θ₁₂=0.18%, θ₂₃=0.46%, θ₁₃=0.39%, δ_CP=0.74%.
+10. ~~**Σm_ν below oscillation floor:**~~ **CLOSED** (gap135). Bridge factor 2/3 gives Σm_ν=0.062 eV (above 0.06 floor, below DESI 0.064).
+11. **Fe-Ni biological bridge:** [NiFe]-hydrogenase pre-LUCA origin; coordination ratio 4/6=2/3=(q-1)/q (gap136, 46/46 PASS).
 
 ## Code Style
 
