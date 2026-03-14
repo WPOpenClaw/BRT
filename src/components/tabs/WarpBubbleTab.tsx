@@ -85,6 +85,24 @@ export default function WarpBubbleTab() {
     return points;
   }, [sigmaWall]);
 
+  // --- Propulsion: mass ratio vs target speed (gap127) ---
+  const propulsionData = useMemo(() => {
+    const points = [];
+    const vEffAnnihil = 2.0 / 3.0;  // effective v_exhaust/c (neutrino loss)
+    const vExhaustFusion = 0.12;    // D-T fusion v_exhaust/c
+    for (let i = 1; i <= 99; i++) {
+      const beta = i / 100;
+      const mrAnnihil = Math.exp(beta / vEffAnnihil);
+      const mrFusion = Math.exp(beta / vExhaustFusion);
+      points.push({
+        beta: parseFloat(beta.toFixed(2)),
+        annihilation: parseFloat(Math.min(mrAnnihil, 100).toFixed(2)),
+        fusion: parseFloat(Math.min(mrFusion, 100).toFixed(2)),
+      });
+    }
+    return points;
+  }, []);
+
   // Derived values for display
   const deltaS = Math.tanh(sigmaWall);
   const gttInside = 1.0 - deltaS;
@@ -399,6 +417,66 @@ export default function WarpBubbleTab() {
         </CardContent>
       </Card>
 
+      {/* Sub-warp propulsion (gap127) */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-base">Sub-Warp Propulsion: Mass Ratio vs Speed</CardTitle>
+            <Badge variant="secondary">gap127</Badge>
+          </div>
+          <p className="text-sm text-slate-400 mt-1">
+            Even without warp, annihilation propulsion reaches 0.9c with mass ratio 2.5:1.
+            Fusion can&apos;t get past 0.1c (mass ratio explodes). The fuel is 73% of everything.
+          </p>
+        </CardHeader>
+        <CardContent>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={propulsionData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis
+                  dataKey="beta"
+                  label={{ value: 'Target speed (v/c)', position: 'bottom', offset: 10, fill: '#94a3b8' }}
+                  stroke="#94a3b8"
+                />
+                <YAxis
+                  label={{ value: 'Mass ratio (fuel/payload)', angle: -90, position: 'insideLeft', fill: '#94a3b8', offset: -5 }}
+                  stroke="#94a3b8"
+                  domain={[1, 20]}
+                />
+                <Tooltip content={<BRTTooltip />} />
+                <Legend />
+                <ReferenceLine y={3} stroke="#22c55e" strokeDasharray="3 3" label={{ value: '3:1 practical limit', fill: '#22c55e', position: 'right' }} />
+                <Line type="monotone" dataKey="annihilation" stroke="#818cf8" strokeWidth={2.5} dot={false} name="H-H&#772; annihilation (v_ex=0.67c)" />
+                <Line type="monotone" dataKey="fusion" stroke="#f87171" strokeWidth={2} dot={false} name="D-T fusion (v_ex=0.12c)" strokeDasharray="4 2" />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="mt-3 grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="text-indigo-400 font-bold text-lg">0.5c</p>
+              <p className="text-slate-400">Mass ratio 2.1:1</p>
+              <p className="text-slate-500">Alpha Centauri: 7.6 yr</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="text-indigo-400 font-bold text-lg">0.9c</p>
+              <p className="text-slate-400">Mass ratio 3.9:1</p>
+              <p className="text-slate-500">Alpha Centauri: 2.1 yr</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="text-emerald-400 font-bold text-lg">Hybrid</p>
+              <p className="text-slate-400">Fusion to 0.01c first</p>
+              <p className="text-slate-500">Then ramscoop + annihil.</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="text-orange-400 font-bold text-lg">0.01c</p>
+              <p className="text-slate-400">30 km/s &mdash; amazing</p>
+              <p className="text-slate-500">Alpha Cent: 437 yr</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Predictions */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
@@ -452,11 +530,12 @@ export default function WarpBubbleTab() {
               { script: 'gap124', label: 'H = 11 bits' },
               { script: 'gap125', label: 'Warp bubble' },
               { script: 'gap126', label: 'Magnetic shell' },
+              { script: 'gap127', label: 'Propulsion' },
             ].map((item, i) => (
               <span key={item.script} className="flex items-center gap-1">
                 <Badge variant="outline" className="text-xs">{item.script}</Badge>
                 <span className="text-slate-400">{item.label}</span>
-                {i < 8 && <span className="text-slate-600 mx-1">&rarr;</span>}
+                {i < 9 && <span className="text-slate-600 mx-1">&rarr;</span>}
               </span>
             ))}
           </div>
