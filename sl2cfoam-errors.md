@@ -1,3 +1,30 @@
+ERROR NOTES
+Done. When you clone the repo onto the hardware, here's the short version:
+
+git clone https://github.com/WPOpenClaw/BRT.git
+cd BRT
+python3 -m venv .venv && source .venv/bin/activate
+pip install numpy scipy
+
+# Integrity check (< 1 second)
+python scripts/verify_symbolic_integrity.py
+
+# Core chain (< 2 minutes)
+python gap37_lie_algebra.py
+python gap51_z118_pascal_identity.py
+python gap88_axiom_to_lagrangian.py
+python gap90_gauge_geometry.py
+python gap56_dual137_uniqueness.py
+python gap121_theta13_schubert_bridge.py
+python gap122_delta_cp_bridge.py
+python gap96_gravity_from_geometry.py
+python gap102_g_h0_single_anchor.py
+
+# Full pipeline (~12 min)
+python scripts/run_pipeline.py --tier light
+
+Every script prints numbered PASS/FAIL. Exit code 0 = all pass. The README now has the full 20/21 scorecard with exact commands for every problem. If the numbers come back correct on your hardware, the physics is independently verified and we're ready to publish.
+
 # sl2cfoam-next Error Log
 
 Errors listed newest-first. Each includes the fix status.
