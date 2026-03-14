@@ -4,7 +4,7 @@
     {
       "name": "Logistic PDF integrates to 1",
       "status": "PASS",
-      "detail": "\u222bp(x)dx = 1.000000000000000"
+      "detail": "\u222bp(x)dx = 0.999999999999999"
     },
     {
       "name": "Logistic CDF = (1+tanh(x/2))/2",

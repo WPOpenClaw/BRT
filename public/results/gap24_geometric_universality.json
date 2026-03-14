@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "total_wall_clock_s": 1.188,
+  "total_wall_clock_s": 1.113,
   "part_A": {
     "hypothesis": "f(z_peak) = 1/(2pi) in hierarchy bridge",
     "z_peak": 0.8,

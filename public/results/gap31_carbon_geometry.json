@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "wall_clock_s": 105.7,
+  "wall_clock_s": 79.2,
   "expanded_constants": {
     "total": 74,
     "domains": [
@@ -159,11 +159,11 @@
     }
   },
   "allotrope_cosines": {
-    "Diamond-Graphene": 0.7920612069660022,
+    "Diamond-Graphene": 0.7920612069660024,
     "Diamond-C60": 0.550975789319663,
-    "Graphene-C60": 0.7050786075896246,
-    "Diamond-Iron": 0.7581490064402818,
-    "Graphene-Iron": 0.79585271508427,
+    "Graphene-C60": 0.7050786075896245,
+    "Diamond-Iron": 0.7581490064402817,
+    "Graphene-Iron": 0.7958527150842701,
     "C60-Iron": 0.7205556888354332
   },
   "allotrope_intra_similarity": 0.6827,

@@ -97,7 +97,7 @@
     },
     {
       "name": "Fisher at Linear death (\u0394S=0.797885)",
-      "value": "I = 7.573164923733450, CR = 0.132045189834188, sech\u00b2 = 0.363380227632418"
+      "value": "I = 7.573164923733450, CR = 0.132045189834188, sech\u00b2 = 0.363380227632419"
     },
     {
       "name": "Fisher at Emergence (\u0394S=0.800000)",
@@ -263,7 +263,7 @@
     },
     {
       "name": "tanh\u00b2+sech\u00b2=1 at all thresholds",
-      "computed": 0.9999999999999998,
+      "computed": 1.0,
       "reference": 1.0,
       "tolerance": 1e-14,
       "match": "True",
