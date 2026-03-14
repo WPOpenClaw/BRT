@@ -65,6 +65,11 @@ export default function BioEmergenceSandboxTab() {
             or the Cambrian explosion. Adjust energy gradient and mutation drift rate to see how
             they affect the time required for integrated coherence (C_e) to cross the resilience threshold (0.8).
           </p>
+          <div className="mt-3 p-3 bg-emerald-950/30 rounded-lg border border-emerald-800/30">
+            <p className="text-xs text-emerald-300/80">
+              <strong>The 0.8 threshold is derived</strong> from tanh saturation (gap37, 16/16 PASS; gap95, 41/41 PASS): cascade 0.781 &rarr; &radic;(2/&pi;) &rarr; 0.800. The ODE dynamics below are phenomenological &mdash; the rate parameters are free &mdash; but the target threshold they cross is a geometric necessity of d=4.
+            </p>
+          </div>
         </CardContent>
       </Card>
 

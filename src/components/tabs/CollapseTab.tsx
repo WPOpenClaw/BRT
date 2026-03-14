@@ -154,7 +154,7 @@ export default function CollapseTab() {
         <CardHeader>
           <div className="flex items-center gap-3">
             <CardTitle className="text-base">Black Hole Radial Profile &Delta;S(r), T&#x1D9C;(r)</CardTitle>
-            <ChartTypeBadge type="derived" />
+            <ChartTypeBadge type="model" />
           </div>
         </CardHeader>
         <CardContent>
