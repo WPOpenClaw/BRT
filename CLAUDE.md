@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **166 gap scripts + 8 utility** (174 total root Python files)
+- **167 gap scripts + 8 utility** (175 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -44,7 +44,8 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
 - **Fe-Ni SETI filter:** 5-stage enhanced filter adds [Ni/Fe] + hydrogenase viability; ~680K viable planets in MW; Kepler-220 d priority target (gap137, 34/34 PASS)
-- **Pipeline:** 1810+/1810+ verified tests across gap35-137.
+- **SETI target list:** 29 rocky candidates from NASA archive; d=4 geometric pattern matching; Kepler-220 d #1 (P≈28=C(2d,2), 4 planets=d, ρ=5.28 Fe-Ni core) (gap138, 52/52 PASS)
+- **Pipeline:** 1860+/1860+ verified tests across gap35-138.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -150,6 +151,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Fe-Ni resolution** | **gap135** | **27/27** | **1/α=137+1/28 (2.1 ppm); Ni-62 peak@Z=28=C(8,2); Σm_ν=0.062 eV; N=184 derived; all 4 tensions closed** |
 | **Fe-Ni biological bridge** | **gap136** | **46/46** | **[NiFe]-hydrogenase pre-LUCA; Ni(4)/Fe(6)=2/3=bridge; 9-stage chain d=4→life; isotope prediction** |
 | **Fe-Ni SETI filter** | **gap137** | **34/34** | **5-stage enhanced filter: [Ni/Fe]+hydrogenase viability; ~680K viable planets in MW; ~70 detectable; Kepler-220 d priority target** |
+| **SETI target list** | **gap138** | **52/52** | **29 NASA candidates; d=4 geometric scoring; Kepler-220 d #1 (P≈28=C(2d,2), 4 planets=d, ρ=5.28 Fe-Ni); SHA256-hashed predictions** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
