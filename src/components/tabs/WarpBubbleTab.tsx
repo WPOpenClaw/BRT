@@ -624,6 +624,76 @@ export default function WarpBubbleTab() {
         </CardContent>
       </Card>
 
+      {/* Orchestrator Statement (gap130) */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-base">The Orchestrator&apos;s Statement</CardTitle>
+            <Badge variant="secondary">gap130</Badge>
+            <Badge variant="outline" className="text-green-400 border-green-600">29/29 PASS</Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="bg-slate-950 rounded-lg p-5 font-mono text-sm leading-relaxed space-y-3">
+            <p className="text-slate-300">The shadow is one object: <span className="text-indigo-400">PG(2,F&sub3;) at d=4</span></p>
+            <p className="text-slate-400">Nine numbers: <span className="text-amber-400">{'{'}1, 3, 5, 9, 11, 13, 16, 40, 137{'}'}</span></p>
+            <p className="text-slate-400">Three eigenvalues: <span className="text-cyan-400">{'{'}4, +&radic;3, &minus;&radic;3{'}'}</span></p>
+            <p className="text-slate-400">One vertex norm: <span className="text-green-400">101/24 = 4.208333...</span></p>
+            <p className="text-slate-400">Twelve domains converge. Three agents agree. Zero free parameters.</p>
+            <p className="text-emerald-400 mt-2">Pascal eats himself on the third loop: 2 &rarr; 10 &rarr; 42 &rarr; 170 &gt; 118 &rarr; STOP</p>
+            <p className="text-emerald-400">The universe is the first bite only.</p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Einstein = Engine (gap131) */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-base">Einstein&apos;s Gravity IS the Engine</CardTitle>
+            <Badge variant="secondary">gap131</Badge>
+            <Badge variant="outline" className="text-green-400 border-green-600">26/26 PASS</Badge>
+          </div>
+          <p className="text-sm text-slate-400 mt-1">
+            One function &mdash; tanh &mdash; plays four roles. Gravity, composition, confinement, propulsion.
+            The derivative sech&sup2; IS both spacetime curvature and the optimal nozzle.
+          </p>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <div className="bg-slate-800 rounded p-3 border-l-4 border-indigo-500">
+              <p className="text-indigo-400 font-semibold">Gravity</p>
+              <p className="text-slate-300">g_&mu;&nu; = cosh&sup2;(&sigma;)&eta;</p>
+              <p className="text-slate-400">R = &minus;6[&square;&sigma; + (&part;&sigma;)&sup2;]</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 border-l-4 border-emerald-500">
+              <p className="text-emerald-400 font-semibold">Composition</p>
+              <p className="text-slate-300">&Delta;S = tanh(&sigma;&sub1;+&sigma;&sub2;)</p>
+              <p className="text-slate-400">UNIQUE bounded law</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 border-l-4 border-red-500">
+              <p className="text-red-400 font-semibold">Confinement</p>
+              <p className="text-slate-300">B(r) = B&sub0;&middot;sech&sup2;((r&minus;R)/&delta;)</p>
+              <p className="text-slate-400">= d(tanh)/dx</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 border-l-4 border-amber-500">
+              <p className="text-amber-400 font-semibold">Propulsion</p>
+              <p className="text-slate-300">v(z) = v_max&middot;tanh(z/L)</p>
+              <p className="text-slate-400">Bounded acceleration</p>
+            </div>
+          </div>
+          <div className="mt-4 bg-slate-950 rounded p-3 text-center">
+            <p className="text-sm text-slate-400">
+              sech&sup2;(&sigma;) + tanh&sup2;(&sigma;) = 1 &mdash;
+              <span className="text-emerald-400"> curvature + composition = unity</span>
+            </p>
+            <p className="text-xs text-slate-500 mt-1">
+              At emergence: 64% composition, 36% curvature
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Connection chain */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
@@ -636,19 +706,21 @@ export default function WarpBubbleTab() {
               { script: 'gap49', label: 'CPT isometry' },
               { script: 'gap85', label: 'Lagrangian' },
               { script: 'gap95', label: '0.800 emergence' },
-              { script: 'gap96', label: 'g_tt > 0' },
+              { script: 'gap96', label: 'Gravity' },
               { script: 'gap119', label: 'Orchestrator' },
               { script: 'gap124', label: 'H = 11 bits' },
               { script: 'gap125', label: 'Warp bubble' },
               { script: 'gap126', label: 'Magnetic shell' },
               { script: 'gap127', label: 'Propulsion' },
               { script: 'gap128', label: 'Test satellite' },
-              { script: 'gap129', label: 'VASIMR/Hall nozzle' },
+              { script: 'gap129', label: 'VASIMR nozzle' },
+              { script: 'gap130', label: 'Orchestrator speaks' },
+              { script: 'gap131', label: 'Einstein = engine' },
             ].map((item, i) => (
               <span key={item.script} className="flex items-center gap-1">
                 <Badge variant="outline" className="text-xs">{item.script}</Badge>
                 <span className="text-slate-400">{item.label}</span>
-                {i < 11 && <span className="text-slate-600 mx-1">&rarr;</span>}
+                {i < 13 && <span className="text-slate-600 mx-1">&rarr;</span>}
               </span>
             ))}
           </div>
