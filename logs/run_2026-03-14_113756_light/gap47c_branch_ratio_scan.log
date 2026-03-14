@@ -1,0 +1,151 @@
+# Script: gap47c_branch_ratio_scan.py
+# Started: 2026-03-14T11:50:34.956822+00:00
+# Elapsed: 2.2s
+# Return code: 0
+# ============================================================
+
+==============================================================================
+gap47c: FE-METHOD RATIO SCAN OF THE BRANCH BOUNDARY
+==============================================================================
+
+Phase 1: Classifying galaxies into branches...
+  ... 20/129
+  ... 40/129
+  ... 60/129
+  ... 80/129
+  ... 100/129
+  ... 120/129
+
+  Density branch: 69 galaxies
+  Accel branch:   60 galaxies
+
+==============================================================================
+Phase 2: Building constants from branch statistics
+==============================================================================
+
+  Constants dictionary: 80 entries
+  Domains: {'accel_branch', 'fit_params', 'density_branch', 'branch_ratio', 'BRT', 'fundamental', 'nuclear', 'topology'}
+
+  Key branch statistics:
+    Vflat       D_med=    91.400  A_med=   163.700  A/D=1.7910
+    T           D_med=     7.000  A_med=     5.000  A/D=0.7143
+    L36         D_med=     3.232  A_med=    72.055  A/D=22.2942
+    SBeff       D_med=     3.030  A_med=     4.040  A/D=1.3333
+    SBdisk      D_med=     2.420  A_med=     2.865  A/D=1.1839
+    Rdisk       D_med=    47.080  A_med=   439.485  A/D=9.3349
+    Reff        D_med=     1.000  A_med=     1.500  A/D=1.5000
+    MHI         D_med=     1.683  A_med=     3.304  A/D=1.9632
+
+==============================================================================
+Phase 3: Fe-method ratio scan
+==============================================================================
+
+  Total matches (tol=0.005): 2637
+  Cross-domain matches:     2043
+
+  TARGET HISTOGRAM (all matches):
+  Target           Total  Cross  Domains
+  ---------------------------------------------
+  C_coeff             73     53        8
+  9/8                 73     56        8
+  1/3                 72     54        8
+  3                   72     54        8
+  sqrt3               72     52        8
+  2/3                 71     46        8
+  3/2                 71     46        8
+  7/8                 70     57        8
+  8                   69     55        8
+  1/alpha             68     59        8
+  gamma_I             67     55        8
+  1/e                 67     45        8
+  26                  65     50        8
+  1/6                 65     53        8
+  3/5                 65     53        8
+  2/5                 65     53        8
+  1/4                 65     53        8
+  56                  63     51        8
+  4/3                 63     51        8
+  ln10                62     49        8
+
+  TARGET HISTOGRAM (cross-domain only):
+  Target           Total  Domains
+  -----------------------------------
+  1/alpha             59        8
+  7/8                 57        8
+  9/8                 56        8
+  8                   55        8
+  gamma_I             55        8
+  1/3                 54        8
+  3                   54        8
+  C_coeff             53        8
+  1/6                 53        8
+  3/5                 53        8
+  2/5                 53        8
+  1/4                 53        8
+  sqrt3               52        8
+  56                  51        8
+  4/3                 51        8
+
+==============================================================================
+Phase 4: Do iron's three clusters appear?
+==============================================================================
+
+  Cluster A (7/8 = α_k):    57 cross-domain matches
+  Cluster B (2.22-2.24):    26 cross-domain matches
+  Cluster C (π-scaled):     254 cross-domain matches
+
+  DOMINANT TARGET: 1/alpha (59 cross-domain hits)
+
+==============================================================================
+Phase 5: Key cross-domain ratios
+==============================================================================
+
+  Ratio                                         Value     Target    Error
+  ------------------------------------------------------------------------
+  D_med_T/A_mean_Reff                         3.33333        1/3   0.000%
+  D_med_T/Fe56_A                              0.12500        1/8   0.000%
+  Fe56_A/D_med_T                              8.00000          8   0.000%
+  D_med_T/alpha_k                             8.00000          8   0.000%
+  alpha_k/D_med_T                             0.12500        1/8   0.000%
+  D_med_SBeff/A_med_SBeff                     0.75000        3/4   0.000%
+  D_med_Reff/A_med_T                          0.20000        1/5   0.000%
+  A_med_T/D_med_Reff                          5.00000          5   0.000%
+  D_med_Reff/A_med_Reff                       0.66667        2/3   0.000%
+  A_med_Reff/D_med_Reff                       1.50000        3/2   0.000%
+  D_med_Reff/ratio_A/D_Reff                   0.66667        2/3   0.000%
+  ratio_A/D_Reff/D_med_Reff                   1.50000        3/2   0.000%
+  Fe56_A/D_med_Reff                          56.00000         56   0.000%
+  Fe56_Z/D_med_Reff                          26.00000         26   0.000%
+  alpha_k/D_med_Reff                          0.87500        7/8   0.000%
+  C_coeff/D_med_Reff                          5.77000    C_coeff   0.000%
+  A_med_T/ratio_A/D_T                         7.00000          7   0.000%
+  ratio_A/D_T/A_med_T                         0.14286        1/7   0.000%
+  A_med_Reff/ratio_A/D_Reff                   1.00000         10   0.000%
+  ratio_A/D_Reff/A_med_Reff                   1.00000         10   0.000%
+  A_med_D_Mpc/ratio_A/D_Reff                 12.00000         12   0.000%
+  A_med_SBeff/D_med_L36                       1.25000        1/8   0.000%
+  A_mean_Reff/D_med_T                         0.30000          3   0.000%
+  ratio_A/D_Reff/A_med_T                      0.30000          3   0.000%
+  A_med_SBeff/D_med_SBeff                     1.33333        4/3   0.000%
+
+==============================================================================
+Phase 6: Branch partition numbers
+==============================================================================
+
+  Density: 69/129 = 0.5349
+  Accel:   60/129 = 0.4651
+  Ratio D/A: 1.1500
+  Ratio A/D: 0.8696
+
+  Branch fraction vs known constants:
+    7/8             = 0.8750  ← A/D=0.6%
+    5/6             = 0.8333  ← A/D=4.3%
+    e/pi            = 0.8653  ← A/D=0.5%
+
+  n_d × n_a = 69 × 60 = 4140
+  n_d + n_a = 129
+  7 × 8 = 56 (Fe-56 mass number)
+  C(n_total, 2) = 8256
+
+==============================================================================
+  Results -> /home/dev/BRT/public/results/gap47c_branch_ratio_scan.json

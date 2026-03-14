@@ -1,0 +1,173 @@
+# Script: gap59_mass_geometry_explore.py
+# Started: 2026-03-14T11:29:28.494795+00:00
+# Elapsed: 0.0s
+# Return code: 0
+# ============================================================
+
+============================================================
+gap59 — Particle Mass Ratios from d=4 Geometry
+         STATUS: EXPLORATORY
+============================================================
+
+§1  Projective spaces PG(n, F_3)
+----------------------------------------
+  [PASS] PG(1,3) = d
+         |PG(1, F_3)| = 4 = d = 4
+  [PASS] PG(2,3) = Weinberg denominator
+         |PG(2, F_3)| = 13 = N_gen^2 + N_gen + 1
+  [PASS] PG(3,3) = d * C(5,2)
+         |PG(3, F_3)| = 40 = 4 x 10
+  [PASS] Gr(2,4;F_3) = C(5,2) * PG(2,3)
+         [4 choose 2]_3 = 130 = 10 x 13
+  [PASS] PG(3,3) self-dual
+         points = 40 = planes = 40
+  [PASS] |PGL(4,3)| contains factor 13
+         |PGL(4,3)| = 12,130,560 = 2^8 x 3^6 x 5 x 13
+
+§2  Koide formula: Q = (N_gen - 1) / N_gen
+----------------------------------------
+  [PASS] Koide Q = 2/3
+         Q = 0.666661, 2/3 = 0.666667, err = 0.0009%
+  [PASS] 2/3 = (N_gen - 1)/N_gen
+         Generational identity
+
+§3  Top Yukawa coupling
+----------------------------------------
+  [PASS] y_t ~ 1 (unity Yukawa)
+         y_t = m_t*sqrt(2)/v = 0.991879, err = 0.81%
+  [PASS] m_t = v/sqrt(2)
+         pred = 174103.8 MeV, actual = 172690.0 MeV
+
+§4  Up-quark mass ladder
+----------------------------------------
+  [PASS] m_t/m_c ~ 1/alpha = 137
+         m_t/m_c = 135.98, 1/alpha = 137, err = 0.75%
+  [PASS] m_c/m_u ~ d*(1/alpha) + |PG(3,3)| = 588
+         m_c/m_u = 587.96, pred = 588, err = 0.01%
+  [PASS] m_c predicted from m_t/137
+         pred = 1270.8 MeV, actual = 1270.0
+  [PASS] m_u predicted from m_c/588
+         pred = 2.161 MeV, actual = 2.16
+
+§5  Down-quark mass ladder
+----------------------------------------
+  [PASS] m_s/m_d ~ C(6,3) = 20
+         m_s/m_d = 20.0000, C(6,3) = 20, err = 0.00%
+  [PASS] m_b/m_s ~ C(10,2) = C(C(5,2), 2) = 45
+         m_b/m_s = 44.7537, C(10,2) = 45, err = 0.55%
+  [PASS] C(6,3) where 6 = C(d,2)
+         C(4,2) = 6 = 6, then C(6,3) = 20
+  [PASS] C(10,2) where 10 = C(d+1,2)
+         C(5,2) = 10 = 10, then C(10,2) = 45
+
+§6  Cross-sector ratios
+----------------------------------------
+  [PASS] m_t/m_b ~ |PG(3,F_3)| = 40
+         m_t/m_b = 41.31, |PG(3,3)| = 40, err = 3.28%
+  [PASS] m_c/m_s ~ |PG(2,F_3)| = 13
+         m_c/m_s = 13.60, |PG(2,3)| = 13, err = 4.60%
+
+§7  Charged lepton ladder
+----------------------------------------
+  [PASS] m_mu/m_e ~ N_gen*(1/alpha)/2 = 205.5
+         m_mu/m_e = 206.77, pred = 205.5, err = 0.62%
+  [PASS] m_tau/m_mu ~ 2^d = 16
+         m_tau/m_mu = 16.8170, 2^d = 16, err = 5.11%
+
+§8  Koide angle ~ acos(-cos^2 theta_W)
+----------------------------------------
+  [PASS] Koide angle ~ acos(-10/13)
+         delta = 2.3166, acos(-10/13) = 2.4484, err = 5.69%
+
+§9  Logarithmic mass ladder
+----------------------------------------
+  Fermion masses in base-3 logarithm (relative to m_e):
+    log_3(m_u/m_e) = 1.3121
+    log_3(m_d/m_e) = 2.0139
+    log_3(m_e/m_e) = 0.0000
+    log_3(m_s/m_e) = 4.7408
+    log_3(m_mu/m_e) = 4.8530
+    log_3(m_c/m_e) = 7.1164
+    log_3(m_tau/m_e) = 7.4221
+    log_3(m_b/m_e) = 8.2008
+    log_3(m_t/m_e) = 11.5879
+
+§10 Hydrogen anchor: y_e = alpha^2 / (2*N_gen^2)
+----------------------------------------
+  [PASS] y_e = alpha^2 / (2*N_gen^2)
+         y_e_meas = 2.935024e-06, y_e_pred = 2.959964e-06, err = 0.843%
+  [PASS] m_e from m_t via alpha^2/(2*N^2)
+         pred = 0.511156 MeV, actual = 0.510999, err = 0.03%
+  [PASS] a_0 * m_e = 1/alpha (Pascal number)
+         Bohr radius = 137 Compton wavelengths = C(17,2)+1
+  [PASS] E_ion(H) = v*alpha^4/(4*sqrt(2)*N^2)
+         pred = 13.7285 eV, actual = 13.5984 eV, err = 0.96%
+
+§11 Full prediction chain: v -> all masses
+----------------------------------------
+  m_t    =   174103.832 MeV  (actual 172690.000)  [ < 1%]  v/sqrt(2)
+  m_c    =     1270.831 MeV  (actual   1270.000)  [ < 1%]  m_t/137
+  m_u    =        2.161 MeV  (actual      2.160)  [ < 1%]  m_c/588
+  m_b    =     4352.596 MeV  (actual   4180.000)  [ < 5%]  m_t/40
+  m_s    =       96.724 MeV  (actual     93.400)  [ < 5%]  m_b/45
+  m_d    =        4.836 MeV  (actual      4.670)  [ < 5%]  m_s/20
+  m_e    =        0.515 MeV  (actual      0.511)  [ < 1%]  m_t*alpha^2/(2*N^2)
+  m_mu   =      105.903 MeV  (actual    105.658)  [ < 1%]  m_e*3*137/2
+  m_tau  =     1694.441 MeV  (actual   1776.860)  [ < 5%]  m_mu*16
+  [PASS] All 9 masses within 5%
+         9/9 masses predicted within 5% from v alone
+
+§12 Schubert filtration: why PG(n,3) controls masses
+----------------------------------------
+  [PASS] Sigma_0 = |PG(0, F_3)| = 1
+         Cell size N^0 = 1, cumulative = 1
+  [PASS] Sigma_1 = |PG(1, F_3)| = 4
+         Cell size N^1 = 3, cumulative = 4
+  [PASS] Sigma_2 = |PG(2, F_3)| = 13
+         Cell size N^2 = 9, cumulative = 13
+  [PASS] Sigma_3 = |PG(3, F_3)| = 40
+         Cell size N^3 = 27, cumulative = 40
+  [PASS] |Borel| = N_gen^(C(d,2)) * 2^(d-1)
+         |B| = 5832 = 3^6 * 2^3
+  [PASS] Weyl group W = S_d, |W| = d!
+         |W| = 4! = 24 = |PGL(2, F_3)|
+  [PASS] Full flags = |PG(3,3)| * |PG(2,3)| * |PG(1,3)|
+         |flags| = 2080 = 2^d * C(5,2) * |PG(2,3)|
+
+§13 Stress test: muonic hydrogen
+----------------------------------------
+  [PASS] Muonic H energy ratio within 1%
+         BRT = 205.48, actual = 206.75, err = 0.61%
+
+§14 Stress test: QCD running direction
+----------------------------------------
+  [PASS] QCD running: all overshoots positive (BRT > MS-bar)
+         b: +4.1%, s: +3.6%, c: +0.1%
+
+§15 CKM Wolfenstein parameters from d=4 geometry
+----------------------------------------
+  [PASS] Cabibbo lambda = 1/sqrt(C(6,3))
+         BRT = 0.2236, PDG = 0.2265, err = 1.3%
+  [PASS] Wolfenstein A = |PG(2,3)|/2^d = 13/16
+         BRT = 0.8125, PDG = 0.814, err = 0.18%
+  [PASS] |V_us| = 1/sqrt(20)
+         pred = 0.2236, PDG = 0.2243, err = 0.3%
+  [PASS] |V_cb| = 13/320
+         pred = 0.04062, PDG = 0.0408, err = 0.4%
+  [PASS] |V_ud| = 1 - 1/40
+         pred = 0.97500, PDG = 0.97373, err = 0.13%
+
+§16 Neutrino mass scale (speculative)
+----------------------------------------
+  If m_nu_e ~ m_e / |PG(2,3)|^2 = 3023.7 meV
+  If m_nu_e ~ m_e / |PG(3,3)| = 12.8 meV
+  Cosmological bound: sum(m_nu) < 120 meV
+  Oscillation: Delta m^2_atm ~ 2.5e-3 eV^2 -> m_nu3 ~ 50 meV
+
+============================================================
+RESULTS: 42 passed, 0 failed, 42 total
+STATUS: EXPLORATORY
+All pattern checks confirmed.
+============================================================
+
+JSON exported to public/results/gap59-mass-geometry-explore.json

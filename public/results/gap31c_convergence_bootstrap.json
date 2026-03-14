@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "wall_clock_s": 63.3,
+  "wall_clock_s": 64.3,
   "elements": {
     "Carbon": {
       "n_constants": 74,
