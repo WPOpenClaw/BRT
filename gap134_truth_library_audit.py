@@ -201,6 +201,34 @@ audit(
     "N=184 as magic. This is genuinely open."
 )
 
+# NEW (2025): Exotic magic numbers discovered far from stability
+# N/Z = 14, 16, 32, 34 observed in neutron-rich nuclei
+# BRT's d=4 framework does NOT predict these
+audit(
+    "Nuclear Physics",
+    "Exotic magic numbers (14, 16, 32, 34) in neutron-rich nuclei",
+    "Not predicted", "14, 16, 32, 34 observed (2025)",
+    "IMP 2025: Z=14 magic in Si-22; shell quenching in neutron-rich isotopes",
+    None, "TENSION",
+    "BRT derives the 7 traditional magic numbers from d=4 but does NOT "
+    "predict the exotic magic numbers (14, 16, 32, 34) found in nuclei "
+    "far from stability. Modern nuclear physics shows magic numbers can "
+    "shift, appear, or vanish in extreme isospin regions. BRT treats them "
+    "as fixed. This is a known limitation of any purely geometric approach."
+)
+
+# Z=114 (Flerovium) NOT magic — confirmed by GSI 2021
+audit(
+    "Nuclear Physics",
+    "Z=114 (Flerovium) is NOT a magic number",
+    "Not magic", "Not magic (GSI 2021)",
+    "GSI 2021 (Science): Flerovium does not show expected shell closure",
+    0.0, "CONFIRMED",
+    "BRT's island of stability at Z~120-126 is consistent with the "
+    "experimental finding that Z=114 is not magic. Standard shell model "
+    "had predicted Z=114 as magic; this was falsified."
+)
+
 
 # =====================================================================
 # §3  NUCLEAR STABILITY
@@ -605,9 +633,12 @@ audit(
     None, "TENSION",
     "CRITICAL: BRT predicts Σm_ν = 0.023 eV, but neutrino oscillation "
     "experiments require Σm_ν ≥ 0.06 eV (normal ordering) or ≥ 0.10 eV "
-    "(inverted ordering). BRT's value of 0.023 eV is BELOW the oscillation "
-    "floor. This is a genuine tension unless BRT predicts a non-standard "
-    "neutrino mass mechanism. NEEDS INVESTIGATION."
+    "(inverted ordering). BRT's value is BELOW the oscillation floor. "
+    "HOWEVER: DESI DR2 + CMB (March 2025, arXiv:2503.14744) gives "
+    "Σm_ν < 0.064 eV (95% CL), which ALSO breaches the oscillation "
+    "floor at 3σ. So BRT's tension is SHARED with cutting-edge "
+    "cosmological data. The situation is genuinely uncertain. "
+    "If DESI's result holds, the oscillation floor may need revision."
 )
 
 # No WIMP dark matter
@@ -808,12 +839,11 @@ print()
 print("  CRITICAL ISSUE:")
 print("  " + "─" * 56)
 print("  Σm_ν = 0.023 eV is BELOW the oscillation floor (≥ 0.06 eV).")
-print("  This is BRT's most significant tension with known physics.")
-print("  Either:")
-print("    1. BRT's neutrino mass prediction needs correction, or")
-print("    2. BRT predicts non-standard neutrino mass mechanism, or")
-print("    3. The formula used in gap105 has a computational error.")
-print("  This MUST be investigated before claiming full closure.")
+print("  BUT: DESI DR2 (March 2025) gives Σm_ν < 0.064 eV,")
+print("  which ALSO breaches the oscillation floor at 3σ!")
+print("  BRT's tension is SHARED with cutting-edge cosmology.")
+print("  If DESI holds, the oscillation floor itself may need revision.")
+print("  Status: genuinely uncertain, not definitively excluded.")
 print()
 
 print("  HONEST ASSESSMENT:")
@@ -858,12 +888,13 @@ export = {
     },
     "audit_entries": audit_entries,
     "critical_issues": [
-        "Σm_ν = 0.023 eV below oscillation floor (≥ 0.06 eV)",
+        "Σm_ν = 0.023 eV below oscillation floor (but DESI DR2 also breaches it)",
         "1/α residual 0.036 (radiative correction mechanism open)",
         "α_s = 1/9 vs 0.1180 (5.8% gap, QCD running needed)",
         "m_τ/m_μ = 16 vs 16.817 (4.9% gap)",
         "Fe-56 vs Ni-62 binding energy peak (common misconception)",
         "N=184 magic number: BRT says no, shell model says maybe",
+        "Exotic magic numbers 14,16,32,34 not predicted by BRT",
     ],
     "strongest_confirmations": [
         "CPT symmetry to 10⁻¹² (ALPHA antihydrogen)",

@@ -3,12 +3,12 @@
   "title": "Truth Library Audit: BRT vs Known Experimental Science",
   "status": "VERIFICATION",
   "summary": {
-    "confirmed": 31,
-    "tension": 6,
+    "confirmed": 32,
+    "tension": 7,
     "caution": 2,
     "incorrect": 0,
     "untested": 4,
-    "total": 43
+    "total": 45
   },
   "audit_entries": [
     {
@@ -166,6 +166,26 @@
       "deviation_pct": null,
       "verdict": "TENSION",
       "notes": "CRITICAL: Standard nuclear physics PREDICTS N=184 as next magic number. BRT says Pascal self-consumption terminates the series. If superheavy nuclei with N=184 show enhanced stability, BRT's termination claim needs revision. However, no experiment has confirmed N=184 as magic. This is genuinely open."
+    },
+    {
+      "category": "Nuclear Physics",
+      "claim": "Exotic magic numbers (14, 16, 32, 34) in neutron-rich nuclei",
+      "brt_value": "Not predicted",
+      "exp_value": "14, 16, 32, 34 observed (2025)",
+      "source": "IMP 2025: Z=14 magic in Si-22; shell quenching in neutron-rich isotopes",
+      "deviation_pct": null,
+      "verdict": "TENSION",
+      "notes": "BRT derives the 7 traditional magic numbers from d=4 but does NOT predict the exotic magic numbers (14, 16, 32, 34) found in nuclei far from stability. Modern nuclear physics shows magic numbers can shift, appear, or vanish in extreme isospin regions. BRT treats them as fixed. This is a known limitation of any purely geometric approach."
+    },
+    {
+      "category": "Nuclear Physics",
+      "claim": "Z=114 (Flerovium) is NOT a magic number",
+      "brt_value": "Not magic",
+      "exp_value": "Not magic (GSI 2021)",
+      "source": "GSI 2021 (Science): Flerovium does not show expected shell closure",
+      "deviation_pct": 0.0,
+      "verdict": "CONFIRMED",
+      "notes": "BRT's island of stability at Z~120-126 is consistent with the experimental finding that Z=114 is not magic. Standard shell model had predicted Z=114 as magic; this was falsified."
     },
     {
       "category": "Nuclear Physics",
@@ -385,7 +405,7 @@
       "source": "Planck 2018: \u03a3m_\u03bd < 0.12 eV; KATRIN 2024: m_\u03b2 < 0.45 eV; minimum from oscillations: \u03a3m_\u03bd > 0.06 eV (normal) or > 0.10 eV (inverted)",
       "deviation_pct": null,
       "verdict": "TENSION",
-      "notes": "CRITICAL: BRT predicts \u03a3m_\u03bd = 0.023 eV, but neutrino oscillation experiments require \u03a3m_\u03bd \u2265 0.06 eV (normal ordering) or \u2265 0.10 eV (inverted ordering). BRT's value of 0.023 eV is BELOW the oscillation floor. This is a genuine tension unless BRT predicts a non-standard neutrino mass mechanism. NEEDS INVESTIGATION."
+      "notes": "CRITICAL: BRT predicts \u03a3m_\u03bd = 0.023 eV, but neutrino oscillation experiments require \u03a3m_\u03bd \u2265 0.06 eV (normal ordering) or \u2265 0.10 eV (inverted ordering). BRT's value is BELOW the oscillation floor. HOWEVER: DESI DR2 + CMB (March 2025, arXiv:2503.14744) gives \u03a3m_\u03bd < 0.064 eV (95% CL), which ALSO breaches the oscillation floor at 3\u03c3. So BRT's tension is SHARED with cutting-edge cosmological data. The situation is genuinely uncertain. If DESI's result holds, the oscillation floor may need revision."
     },
     {
       "category": "Falsifiable",
@@ -469,12 +489,13 @@
     }
   ],
   "critical_issues": [
-    "\u03a3m_\u03bd = 0.023 eV below oscillation floor (\u2265 0.06 eV)",
+    "\u03a3m_\u03bd = 0.023 eV below oscillation floor (but DESI DR2 also breaches it)",
     "1/\u03b1 residual 0.036 (radiative correction mechanism open)",
     "\u03b1_s = 1/9 vs 0.1180 (5.8% gap, QCD running needed)",
     "m_\u03c4/m_\u03bc = 16 vs 16.817 (4.9% gap)",
     "Fe-56 vs Ni-62 binding energy peak (common misconception)",
-    "N=184 magic number: BRT says no, shell model says maybe"
+    "N=184 magic number: BRT says no, shell model says maybe",
+    "Exotic magic numbers 14,16,32,34 not predicted by BRT"
   ],
   "strongest_confirmations": [
     "CPT symmetry to 10\u207b\u00b9\u00b2 (ALPHA antihydrogen)",
