@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **152 gap scripts + 8 utility** (160 total root Python files)
+- **153 gap scripts + 8 utility** (161 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -39,7 +39,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Cross-verification protocol:** Geometry→BRT→SL2Cfoam: 3 independent paths; orchestrator 42s truth cycle (gap118, 42/42 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
-- **Pipeline:** 1361+/1361+ verified tests across gap35-123.
+- **Pipeline:** 1392+/1392+ verified tests across gap35-124.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -131,6 +131,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **θ₁₃ Schubert bridge** | **gap121** | **23/23** | **sin²θ₁₃=1/45=1/C(C(d+1,2),2); bridge (q-1)/q=2/3 replaces √2; 0.39% (was 6.5%)** |
 | **δ_CP Schubert bridge** | **gap122** | **21/21** | **δ_CP=π+4π/39; same bridge; ALL FOUR PMNS sub-percent; avg 0.44%** |
 | **Matter replicator energy** | **gap123** | **42/42** | **9-stage energy budget Planck→LUCA; 450× compression; warp gap=10^60; LUCA=5.25 MeV** |
+| **Hydrogen replication experiment** | **gap124** | **31/31** | **H=11 bits PG(2,F_3)+0 eV net; 4 experiments at existing labs; Lamb shift 56 kHz testable NOW** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
