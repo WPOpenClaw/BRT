@@ -24,7 +24,7 @@ Every gap script is self-contained. No cross-imports. No database.
 
 ```bash
 python gap37_lie_algebra.py              # tanh uniqueness (16/16)
-python gap51_pascal_Z118.py              # d=4, Z=118 (20/20)
+python gap51_z118_pascal_identity.py              # d=4, Z=118 (20/20)
 python gap90_gauge_geometry.py           # gauge group (28/28)
 python gap94_gauge_dynamics.py           # Yang-Mills from holonomy (32/32)
 python gap95_fermion_emergence.py        # fermions at 0.800 (41/41)
@@ -90,10 +90,10 @@ RUN python scripts/verify_symbolic_integrity.py
 
 # Run core derived scripts
 RUN python gap37_lie_algebra.py \
- && python gap51_pascal_Z118.py \
+ && python gap51_z118_pascal_identity.py \
  && python gap56_dual137_uniqueness.py \
  && python gap58_weinberg_projective.py \
- && python gap90_gauge_group_geometry.py \
+ && python gap90_gauge_geometry.py \
  && python gap94_gauge_dynamics.py \
  && python gap95_fermion_emergence.py \
  && python gap96_gravity_from_geometry.py \
