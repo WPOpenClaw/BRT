@@ -1,0 +1,49 @@
+{
+  "script": "gap122_delta_cp_bridge",
+  "title": "\u03b4_CP from Schubert Bridge: 2\u03c0/13 \u2192 4\u03c0/39",
+  "status": "DERIVED",
+  "domain": "multi-domain",
+  "tier": "light",
+  "passed": 21,
+  "failed": 0,
+  "total": 21,
+  "key_result": {
+    "delta_cp_old_deg": 207.6923,
+    "delta_cp_new_deg": 198.4615,
+    "delta_cp_obs_deg": 197.0,
+    "bridge_factor": "(q-1)/q = 2/3",
+    "phase_denominator": "q \u00d7 |PG(2,F\u2083)| = 3 \u00d7 13 = 39",
+    "improvement_factor": 7.3
+  },
+  "pmns_complete": {
+    "theta_12_deg": 33.35,
+    "theta_23_deg": 49.42,
+    "theta_13_deg": 8.573,
+    "delta_cp_deg": 198.46,
+    "sin2_12": 0.302244,
+    "sin2_23": 0.576923,
+    "sin2_13": 0.022222,
+    "errors_pct": {
+      "theta_12": 0.18,
+      "theta_23": 0.46,
+      "theta_13": 0.39,
+      "delta_cp": 0.74,
+      "avg_all": 0.44,
+      "avg_angles": 0.34
+    }
+  },
+  "geometry": {
+    "d": 4,
+    "q": 3,
+    "PG2_F3_points": 13,
+    "schubert_cells": [
+      1,
+      3,
+      9
+    ],
+    "bridge_factor": "(q-1)/q = 2/3",
+    "intra_factor": "(q-1)/(q\u00b2+q+1) = 2/13",
+    "phase_denom": 39
+  },
+  "finding": "\u03b4_CP Schubert bridge correction: \u03b4_CP = \u03c0 + 4\u03c0/39 (was \u03c0 + 2\u03c0/13). Same (q-1)/q = 2/3 bridge as gap121. \u03b4_CP=198.46\u00b0 (0.74%, was 5.4%). ALL FOUR PMNS parameters now sub-percent: \u03b8\u2081\u2082=33.35\u00b0 (0.18%), \u03b8\u2082\u2083=49.42\u00b0 (0.46%), \u03b8\u2081\u2083=8.573\u00b0 (0.39%), \u03b4_CP=198.46\u00b0 (0.74%). Average error: 0.44%. 39 = q \u00d7 |PG(2,F\u2083)| = 3 \u00d7 13: field order \u00d7 plane size."
+}
