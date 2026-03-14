@@ -30,6 +30,12 @@ export default function WarpBubbleTab() {
       const omega = Math.cosh(sigma);
       const grr = omega * omega;
       const fBRT = 0.5 * (1.0 + Math.tanh(x));
+      // Magnetic field: B ~ sech^2((r-R)/delta) = 1/cosh^2(x_wall)
+      const xWall = (rR - 1.0) / deltaWall;
+      const bField = 1.0 / (Math.cosh(xWall) * Math.cosh(xWall));
+      // Energy density: T^00 ~ (rho/r)^2 * (df/dr)^2 — toroidal
+      const dfdr = -0.5 / deltaWall / (Math.cosh(xWall) * Math.cosh(xWall));
+      const energyDensity = dfdr * dfdr;
       points.push({
         rR: parseFloat(rR.toFixed(3)),
         sigma: parseFloat(sigma.toFixed(5)),
@@ -37,6 +43,8 @@ export default function WarpBubbleTab() {
         omega: parseFloat(omega.toFixed(5)),
         grr: parseFloat(grr.toFixed(4)),
         fBRT: parseFloat(fBRT.toFixed(5)),
+        bField: parseFloat(bField.toFixed(6)),
+        energyDensity: parseFloat(energyDensity.toFixed(6)),
       });
     }
     return points;
@@ -197,6 +205,96 @@ export default function WarpBubbleTab() {
         </CardContent>
       </Card>
 
+      {/* Magnetic field profile (gap126) */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-base">Magnetic Confinement: B(r) = B&#8320; sech&sup2;((r&minus;R)/&delta;)</CardTitle>
+            <Badge variant="secondary">gap126</Badge>
+          </div>
+          <p className="text-sm text-slate-400 mt-1">
+            The derivative of tanh is sech&sup2; &mdash; this IS the magnetic field shape.
+            A sech&sup2; profile is what a thin current sheet produces.
+            The warp bubble is a <strong>spherical tokamak</strong>.
+          </p>
+        </CardHeader>
+        <CardContent>
+          <div className="h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={bubbleData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis
+                  dataKey="rR"
+                  label={{ value: 'r / R', position: 'bottom', offset: 10, fill: '#94a3b8' }}
+                  stroke="#94a3b8"
+                />
+                <YAxis stroke="#94a3b8" />
+                <Tooltip content={<BRTTooltip />} />
+                <Legend />
+                <ReferenceLine x={1.0} stroke="#fbbf24" strokeDasharray="5 5" label={{ value: 'Wall', fill: '#fbbf24', position: 'top' }} />
+                <Line type="monotone" dataKey="bField" stroke="#ef4444" strokeWidth={2.5} dot={false} name="B/B&#8320; (magnetic shell)" />
+                <Line type="monotone" dataKey="energyDensity" stroke="#f97316" strokeWidth={1.5} dot={false} name="Energy density (df/dr)&sup2;" strokeDasharray="4 2" />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+            <div className="bg-slate-800 rounded p-3">
+              <p className="text-red-400 font-semibold">Magnetic Shell</p>
+              <p className="text-slate-400">sech&sup2; profile peaked at wall</p>
+              <p className="text-slate-500">FWHM = 1.76 &times; &delta;</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3">
+              <p className="text-orange-400 font-semibold">Coil Geometry</p>
+              <p className="text-slate-400">60 coils: truncated icosahedron</p>
+              <p className="text-slate-500">C60 Buckyball pattern (&lt;1%)</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3">
+              <p className="text-yellow-400 font-semibold">Tokamak Analogy</p>
+              <p className="text-slate-400">Same physics, spherical geometry</p>
+              <p className="text-slate-500">Energy distribution is toroidal</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Engine design concept */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-base">Engine Architecture: Magnetic Warp Bubble</CardTitle>
+            <Badge variant="outline" className="text-amber-400 border-amber-600">concept</Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
+              <h4 className="text-indigo-400 font-semibold mb-2">1. Magnetic Shell</h4>
+              <p className="text-sm text-slate-300">60 superconducting coils on truncated icosahedron (C60). Current J(r) ~ sech&sup2;. Produces B(r) = B&#8320; sech&sup2;((r&minus;R)/&delta;).</p>
+            </div>
+            <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
+              <h4 className="text-emerald-400 font-semibold mb-2">2. H Plasma Core</h4>
+              <p className="text-sm text-slate-300">Magnetically confined hydrogen inside bubble. &sigma; = +&sigma;* (matter domain). Passenger volume at center.</p>
+            </div>
+            <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
+              <h4 className="text-cyan-400 font-semibold mb-2">3. Ramscoop Funnel</h4>
+              <p className="text-sm text-slate-300">Extended B field collects interstellar H (73% of ISM). Same field, dual purpose: confine + collect.</p>
+            </div>
+            <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
+              <h4 className="text-pink-400 font-semibold mb-2">4. Annihilation Layer</h4>
+              <p className="text-sm text-slate-300">H + H&#772; &rarr; energy at CPT boundary. 1.877 GeV per pair (total mass conversion). Toroidal distribution.</p>
+            </div>
+            <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
+              <h4 className="text-amber-400 font-semibold mb-2">5. Thrust Asymmetry</h4>
+              <p className="text-sm text-slate-300">Asymmetric sech&sup2; (thinner in front). Net York expansion differential. Forward contraction + aft expansion = motion.</p>
+            </div>
+            <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
+              <h4 className="text-violet-400 font-semibold mb-2">6. White&apos;s Principle</h4>
+              <p className="text-sm text-slate-300">Thicker walls = less energy. E/A ~ &sigma;&sup3;/&delta;. Optimize &delta; between Debye length and R. NASA Eagleworks confirmed.</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Metric components table */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
@@ -353,11 +451,12 @@ export default function WarpBubbleTab() {
               { script: 'gap119', label: 'Orchestrator' },
               { script: 'gap124', label: 'H = 11 bits' },
               { script: 'gap125', label: 'Warp bubble' },
+              { script: 'gap126', label: 'Magnetic shell' },
             ].map((item, i) => (
               <span key={item.script} className="flex items-center gap-1">
                 <Badge variant="outline" className="text-xs">{item.script}</Badge>
                 <span className="text-slate-400">{item.label}</span>
-                {i < 7 && <span className="text-slate-600 mx-1">&rarr;</span>}
+                {i < 8 && <span className="text-slate-600 mx-1">&rarr;</span>}
               </span>
             ))}
           </div>
