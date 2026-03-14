@@ -71,6 +71,10 @@ export const tabParamDefs: Record<string, ParamDef[]> = {
     { key: 'driftScale', label: 'Drift Scale', min: 0.5, max: 2.0, step: 0.1, default: 1.0, description: 'Phenomenological QGP drift scale', format: (v) => v.toFixed(1) },
     { key: 'viscosityFactor', label: 'Viscosity Factor', min: 0.5, max: 2.0, step: 0.1, default: 1.0, description: 'Phenomenological viscosity scaling', format: (v) => v.toFixed(1) },
   ],
+  warpbubble: [
+    { key: 'sigmaWall', label: '\u03C3 wall', min: 0.3, max: 2.5, step: 0.05, default: 1.0986, description: 'Bubble wall field strength (default: atanh(0.800))', format: (v) => v.toFixed(2) },
+    { key: 'deltaWall', label: '\u03B4/R (wall width)', min: 0.02, max: 0.5, step: 0.01, default: 0.10, description: 'Wall thickness as fraction of bubble radius', format: (v) => v.toFixed(2) },
+  ],
 };
 
 // Build defaults map

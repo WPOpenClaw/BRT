@@ -28,6 +28,7 @@ import {
   Hexagon,
   Radio,
   ShieldCheck,
+  Zap,
 } from 'lucide-react';
 import { ParameterProvider } from './contexts/ParameterContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -61,6 +62,7 @@ const HexalogyTab = lazy(() => import('./components/tabs/HexalogyTab'));
 const SetiTab = lazy(() => import('./components/tabs/SetiTab'));
 const FalsificationTab = lazy(() => import('./components/tabs/FalsificationTab'));
 const ToeAssessmentTab = lazy(() => import('./components/tabs/ToeAssessmentTab'));
+const WarpBubbleTab = lazy(() => import('./components/tabs/WarpBubbleTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -105,6 +107,7 @@ const tabGroups = [
       { value: 'quantumsim', label: 'Quantum Sim', icon: Waves },
       { value: 'cambrian', label: 'Cambrian Sim', icon: Layers },
       { value: 'genesis', label: 'Genesis Geometry', icon: Globe },
+      { value: 'warpbubble', label: 'Warp Bubble', icon: Zap },
     ],
   },
   {
@@ -286,6 +289,7 @@ export default function App() {
                   <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
                   <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
                   <TabsContent value="genesis"><GenesisGeometryTab /></TabsContent>
+                  <TabsContent value="warpbubble"><WarpBubbleTab /></TabsContent>
                   <TabsContent value="paper"><PaperTab /></TabsContent>
                   <TabsContent value="references"><ReferencesTab /></TabsContent>
                 </Suspense>
