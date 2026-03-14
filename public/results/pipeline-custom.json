@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-03-14T13:13:00.830330+00:00",
+  "tier": "custom",
+  "total_elapsed_seconds": 0.0,
+  "scripts": [
+    {
+      "script": "gap87_pmns_schubert.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap87_pmns_schubert.log",
+      "status": "PASS"
+    }
+  ],
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "verified": false
+}
