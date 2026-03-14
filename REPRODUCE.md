@@ -34,6 +34,8 @@ python gap102_g_h0_single_anchor.py      # H₀ = 67.29 from G (10/10)
 python gap103_omega_b_correction.py      # Ω_b tension = r (20/20)
 python gap104_convergence_band.py        # r robustness across band (19/19)
 python gap105_advance_predictions.py     # 12 advance predictions (19/19)
+python gap121_theta13_schubert_bridge.py # θ₁₃ Schubert bridge (23/23)
+python gap122_delta_cp_bridge.py         # δ_CP Schubert bridge (21/21)
 ```
 
 Each script:
@@ -101,7 +103,9 @@ RUN python gap37_lie_algebra.py \
  && python gap102_g_h0_single_anchor.py \
  && python gap103_omega_b_correction.py \
  && python gap104_convergence_band.py \
- && python gap105_advance_predictions.py
+ && python gap105_advance_predictions.py \
+ && python gap121_theta13_schubert_bridge.py \
+ && python gap122_delta_cp_bridge.py
 
 # Full light pipeline
 CMD ["python", "scripts/run_pipeline.py", "--tier", "light"]
@@ -131,7 +135,7 @@ docker run brt-verify
 
 ```
 BRT/
-├── gap*.py              # 136 self-contained gap scripts (the science)
+├── gap*.py              # 151 self-contained gap scripts (the science)
 ├── scripts/
 │   ├── run_pipeline.py          # Pipeline runner
 │   ├── verify_symbolic_integrity.py  # Integrity checker
