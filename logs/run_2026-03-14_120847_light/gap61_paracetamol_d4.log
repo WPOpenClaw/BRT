@@ -1,0 +1,144 @@
+# Script: gap61_paracetamol_d4.py
+# Started: 2026-03-14T12:21:29.946180+00:00
+# Elapsed: 0.0s
+# Return code: 0
+# ============================================================
+
+========================================================================
+gap61_paracetamol_d4.py
+Paracetamol through the d=4 Lattice
+========================================================================
+
+── Section 1: Atom Count Decomposition ──
+  [PASS] Total atoms = C(C(4,2), 3) = 20
+         20 atoms = C(6,3) = 20 (same as amino acid count, gap54)
+  [PASS] Heavy atoms = C(4,2) + (d+1) = 11
+         11 heavy atoms = 6 + 5
+  [PASS] Hydrogen count = (d-1)² = 9
+         9 hydrogens = 3² = 9
+  [PASS] Carbon count = 2^(d-1) = 8 (octet number)
+         8 carbons = 2^3 = 8
+  [PASS] Heteroatom count = d-1 = 3
+         3 heteroatoms (1N + 2O) = d-1 = 3
+
+── Section 2: Hybridisation Census ──
+  [PASS] sp² centres = C(5,2) = 10
+         10 sp² centres = C(5,2) = 10 (d-block capacity)
+  [PASS] sp³ centres = 1 (methyl only)
+         Only C8 (methyl) is tetrahedral; rest is planar/conjugated
+  [PASS] sp² + sp³ = heavy atoms
+         10 + 1 = 11
+  [PASS] Molecule is >90% planar (sp²)
+         90.9% of heavy atoms are sp² (planar/conjugated)
+  [PASS] sp² verification: σ + π = 3 + 1 = d
+         Each sp² centre: 3σ + 1π = 4 = d
+  [PASS] sp³ verification: σ + π = 4 + 0 = d
+         Each sp³ centre: 4σ + 0π = 4 = d
+
+── Section 3: Aromatic Core ──
+  [PASS] Ring π-electrons = C(4,2) = 6
+         Benzene core: 6 π-electrons = C(4,2) = 6
+  [PASS] Hückel: 4n+2 with n=1 (block capacity l=1)
+         4(1)+2 = 6 = 2(2·1+1) = p-block capacity
+  [PASS] Ring aromaticity preserved (Hückel count unchanged)
+         O lone pair is +M donor but does not change formal π count
+  [PASS] Ring size = π-electrons = C(4,2)
+         Both ring size and π count = 6 = C(4,2)
+  [PASS] Para-substitution symmetry C₂ᵥ: order = d = 4
+         D₆h (order 24) → C₂ᵥ (order 4) by para-substitution
+
+── Section 4: Hydrogen Bonding & PG(2,F₃) ──
+  [PASS] Total H-bond sites = d+1 = 5
+         2 donors + 3 acceptors = 5 = d+1
+  [PASS] Donor/acceptor ratio = 2/3
+         2/3 mirrors the 2/3 s-block/generation structure
+  [PASS] Paracetamol uses 4 of 13 interaction types
+         4/13: H-bond, London, π-stack, dipole-dipole
+  [PASS] Pharmacophore H-bond donors = 2 (OH + NH)
+         Both donors engage COX active site; OH is primary pharmacophore
+
+── Section 5: Lipinski Profile ──
+  [PASS] MW well inside Lipinski (< 50% of threshold)
+         MW = 151.16 Da = 30.2% of 500
+  [PASS] HBD well inside Lipinski
+         HBD = 2 = 40.0% of 5 = d+1
+  [PASS] HBA well inside Lipinski
+         HBA = 3 = 30.0% of 10 = C(5,2)
+  [PASS] logP well inside Lipinski
+         logP = 0.46 = 9.2% of 5 = d+1
+  [PASS] HBA/threshold = 3/10 = PG(2,F₃) partition ratio
+         3/10 partition: same ratio as ion-based/total in PG(2,F₃)
+  [PASS] Average depth in Lipinski simplex < 0.5
+         Average = 0.274 — paracetamol is deep inside the oral bioavailability simplex
+
+── Section 6: Functional Group Simplices ──
+  [PASS] Hydroxyl = 1-simplex (edge)
+         OH: 2 atoms, 1 bond → 1-simplex in the molecular graph
+  [PASS] Amide core (NCO) = 2-simplex (triangle)
+         N-C(=O): 3 atoms, planar (amide resonance) → 2-simplex
+  [PASS] Full acetamide = (d-1)-simplex = 3-simplex
+         4 heavy atoms → 3-simplex = (d-1)-simplex
+  [PASS] Ring vertices = edges of (d-1)-simplex
+         6 ring carbons = C(4,2) = 6 edges of tetrahedron
+  [PASS] Functional groups form simplex filtration 1 ⊂ 2 ⊂ 3
+         OH(1) → NCO(2) → NHCOCH₃(3): complete simplex filtration in R^(d-1)
+  [PASS] Functional group count = d-1 = N_gen = 3
+         3 functional groups = d-1 = 3
+
+── Section 7: NAPQI Transition (Metabolic Fate) ──
+  [PASS] NAPQI transition is bounded: |ΔS| < 1
+         ΔS = 0.190 = tanh(0.193)
+  [PASS] Hydrogens lost = 2 (O-H and N-H)
+         Oxidative: phenol→quinone-imine via CYP450 2-electron oxidation
+  [PASS] NAPQI is more conjugated (increased sp² fraction)
+         Quinone-imine: fully conjugated → electrophilic → hepatotoxic
+  [PASS] NAPQI atoms = 18 = 2 × (d-1)² = 2 × 9
+         18 = 2 × 3² = 2 × 9
+  [PASS] Toxicity = saturation of bounded (tanh) detox capacity
+         Glutathione buffer ≈ tanh(dose): bounded capacity, catastrophic when saturated
+
+── Section 8: Bond Energy Audit ──
+  Total bond energy (approximate): 8871 kJ/mol
+  E/C(4,2) = 1478.5 kJ/mol
+  E/C(5,2) = 887.1 kJ/mol
+  E/13     = 682.4 kJ/mol
+  E/d!     = 369.6 kJ/mol
+  E/20     = 443.6 kJ/mol
+  [PASS] Total bond energy computable from anchored BDE values
+         E_total = 8871 kJ/mol (NIST-anchored, approximate)
+  [PASS] Energy per heavy atom ≈ 806 kJ/mol
+         E/N_heavy = 806.5 kJ/mol ≈ C=O bond energy (799.0)
+  NOTE: Bond energies are phenomenological — no clean Pascal ratios found.
+  Structural (counting) decompositions are where d=4 speaks.
+
+── Section 9: Cross-Domain Convergence ──
+  [PASS] Structural number matches: 10/10
+         10 of 10 molecular properties = d=4 Pascal numbers
+  [PASS] Every atom count maps to a d=4 structural number
+         C₈H₉NO₂: 8=2³, 9=3², 3=d-1, 20=C(6,3)
+
+── Section 10: Emergence Threshold ──
+  [PASS] Emergence: structural tests dominate
+         sigma = 10/10 = 1.000
+
+========================================================================
+Results: 42/42 PASS, 0/42 FAIL
+========================================================================
+ALL TESTS PASSED
+
+── Strongest Structural Results ──
+  1. Total atoms = C(C(4,2),3) = 20 — same nested Pascal as amino acids
+  2. C₈H₉NO₂ decomposes fully: 8=2³, 9=3², 3=d-1, 20=C(6,3)
+  3. sp² centres = C(5,2) = 10 (d-block capacity)
+  4. Ring π-electrons = C(4,2) = 6 (Hückel = block capacity)
+  5. Para-substitution: D₆h → C₂ᵥ, order d!→d (24→4)
+  6. HBA/Lipinski_max = 3/10 = PG(2,F₃) partition ratio
+  7. Functional groups form complete simplex filtration 1⊂2⊂3 in R^(d-1)
+  8. NAPQI transition is bounded: |ΔS| = 0.190 < 1
+
+── Honest Negatives ──
+  1. Bond energies: no clean Pascal ratios (BDE is phenomenological)
+  2. COX mechanism: H-bond mapping is descriptive, not predictive
+  3. Metabolic ΔS value (0.190) is not a recognisable structural number
+
+Results written to /home/dev/BRT/public/results/gap61-paracetamol-d4.json

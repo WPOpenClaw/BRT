@@ -1,0 +1,284 @@
+# Script: gap35_rapidity_composition.py
+# Started: 2026-03-14T12:14:59.334573+00:00
+# Elapsed: 0.1s
+# Return code: 0
+# ============================================================
+
+======================================================================
+GAP 35: RAPIDITY COMPOSITION LAW EXPERIMENT
+  Author: Claude (Opus 4.6)
+  Question: Does ΔS compose like relativistic velocity?
+======================================================================
+
+======================================================================
+PART 1: Domain Rapidity Table
+======================================================================
+
+  Domain                          ΔS   σ=arctanh(ΔS) Scale               
+  --------------------------------------------------------------------
+  neutron_star_core           0.0010        0.001000 compact core        
+  cosmological_z1             0.0200        0.020003 Hubble              
+  neutron_star_surf           0.0300        0.030009 compact surface     
+  cosmological_z2             0.0400        0.040021 Hubble              
+  jwst_z12                    0.0500        0.050042 reionization        
+  cosmological_sat            0.0600        0.060072 Hubble              
+  galaxy_sparc                0.1000        0.100335 galactic disk       
+  galaxy_outer                0.1500        0.151140 galactic outer      
+  qcd_Tc                      0.5000        0.549306 QGP transition      
+  cluster_gas                 0.6500        0.775299 cluster             
+  qcd_2Tc                     0.8500        1.256153 QGP deconfined      
+  baryogenesis_peak           0.9200        1.589027 electroweak         
+
+  σ range: [0.001000, 1.589027]
+  σ ratio (max/min): 1589.0
+
+======================================================================
+PART 2: Composition Law Tests
+======================================================================
+
+  Neutron star in galaxy
+  A neutron star at the edge of a galactic disk
+    Inner: neutron_star_surf (ΔS=0.03, σ=0.030009)
+    Outer: galaxy_sparc (ΔS=0.1, σ=0.100335)
+    ─────────────────────────────────────────────
+    Naive addition:       ΔS = 0.130000
+    Max rule:             ΔS = 0.100000
+    Composition law:      ΔS = 0.129611
+    tanh(σ₁ + σ₂):       ΔS = 0.129611
+    Composition error:    2.78e-17
+    σ_total:              0.130344
+    Bound preserved:      YES
+
+  Galaxy in cosmological background
+  A galaxy at z=1 in the Hubble flow
+    Inner: galaxy_outer (ΔS=0.15, σ=0.151140)
+    Outer: cosmological_z1 (ΔS=0.02, σ=0.020003)
+    ─────────────────────────────────────────────
+    Naive addition:       ΔS = 0.170000
+    Max rule:             ΔS = 0.150000
+    Composition law:      ΔS = 0.169492
+    tanh(σ₁ + σ₂):       ΔS = 0.169492
+    Composition error:    2.78e-17
+    σ_total:              0.171143
+    Bound preserved:      YES
+
+  Neutron star in cosmological background
+  Compact object embedded in expanding universe
+    Inner: neutron_star_surf (ΔS=0.03, σ=0.030009)
+    Outer: cosmological_z1 (ΔS=0.02, σ=0.020003)
+    ─────────────────────────────────────────────
+    Naive addition:       ΔS = 0.050000
+    Max rule:             ΔS = 0.030000
+    Composition law:      ΔS = 0.049970
+    tanh(σ₁ + σ₂):       ΔS = 0.049970
+    Composition error:    6.94e-18
+    σ_total:              0.050012
+    Bound preserved:      YES
+
+  Full nesting: NS → galaxy → cosmos
+  Three-scale composition test
+    Layers: neutron_star_surf → galaxy_sparc → cosmological_z1
+    Individual ΔS: [0.03, 0.1, 0.02]
+    Individual σ:  [0.030009, 0.100335, 0.020003]
+    ─────────────────────────────────────────────
+    Naive addition:       ΔS = 0.150000
+    Max rule:             ΔS = 0.100000
+    Composition law:      ΔS = 0.149224
+    tanh(σ₁ + σ₂):       ΔS = 0.149224
+    Composition error:    2.78e-17
+    σ_total:              0.150347
+    Bound preserved:      YES
+
+  QGP in early universe
+  QCD transition at cosmological z~2 (illustrative)
+    Inner: qcd_Tc (ΔS=0.5, σ=0.549306)
+    Outer: cosmological_z2 (ΔS=0.04, σ=0.040021)
+    ─────────────────────────────────────────────
+    Naive addition:       ΔS = 0.540000
+    Max rule:             ΔS = 0.500000
+    Composition law:      ΔS = 0.529412
+    tanh(σ₁ + σ₂):       ΔS = 0.529412
+    Composition error:    0.00e+00
+    σ_total:              0.589327
+    Bound preserved:      YES
+
+  Cluster in cosmological background
+  Bullet-cluster-type system at z~0.3
+    Inner: cluster_gas (ΔS=0.65, σ=0.775299)
+    Outer: cosmological_z1 (ΔS=0.02, σ=0.020003)
+    ─────────────────────────────────────────────
+    Naive addition:       ΔS = 0.670000
+    Max rule:             ΔS = 0.650000
+    Composition law:      ΔS = 0.661402
+    tanh(σ₁ + σ₂):       ΔS = 0.661402
+    Composition error:    1.11e-16
+    σ_total:              0.795301
+    Bound preserved:      YES
+
+  Baryogenesis + QGP
+  Electroweak baryogenesis inside deconfined QGP
+    Inner: baryogenesis_peak (ΔS=0.92, σ=1.589027)
+    Outer: qcd_2Tc (ΔS=0.85, σ=1.256153)
+    ─────────────────────────────────────────────
+    Naive addition:       ΔS = 1.770000 *** VIOLATES BOUND ***
+    Max rule:             ΔS = 0.920000
+    Composition law:      ΔS = 0.993266
+    tanh(σ₁ + σ₂):       ΔS = 0.993266
+    Composition error:    0.00e+00
+    σ_total:              2.845180
+    Bound preserved:      YES
+
+======================================================================
+PART 3: Total Rapidity Budget
+======================================================================
+
+  Scale hierarchy (inside → outside):
+    + Planck/EW scale           σ=1.589027  →  σ_cum=1.589027  ΔS_cum=0.920000
+    + QGP scale                 σ=1.256153  →  σ_cum=2.845180  ΔS_cum=0.993266
+    + Compact objects           σ=0.030009  →  σ_cum=2.875189  ΔS_cum=0.993657
+    + Galactic dynamics         σ=0.100335  →  σ_cum=2.975524  ΔS_cum=0.994807
+    + Hubble flow               σ=0.020003  →  σ_cum=2.995527  ΔS_cum=0.995010
+
+  Total rapidity budget: σ_total = 2.995527
+  Total composed ΔS:    0.995010
+  tanh(σ_total):        0.995010
+
+======================================================================
+PART 4: n_eff Composition Hypothesis
+======================================================================
+
+  Galactic:     α_k = 0.8333,  n_eff = 6.0
+  Cosmological: α_k = 0.9330,  n_eff = 14.9
+
+  Test 1: Self-composition of α_k^gal
+    compose(5/6, 5/6) = 0.983607
+    n_eff(composed) = 61.0
+
+  Test 2: What boost takes galactic → cosmological?
+    σ_galactic = arctanh(5/6) = 1.198948
+    σ_cosmo    = arctanh(0.933) = 1.681068
+    σ_extra    = 0.482120
+    α_k_extra  = tanh(σ_extra) = 0.447940
+    n_eff_extra = 1/(1-α_k_extra) = 1.81
+
+  Test 3: Does σ_extra = 0.482120 match any domain?
+    qcd_Tc                    σ=0.549306  ratio=1.139
+    cluster_gas               σ=0.775299  ratio=1.608
+    galaxy_outer              σ=0.151140  ratio=0.313
+    galaxy_sparc              σ=0.100335  ratio=0.208
+    cosmological_sat          σ=0.060072  ratio=0.125
+    jwst_z12                  σ=0.050042  ratio=0.104
+    qcd_2Tc                   σ=1.256153  ratio=2.605
+    baryogenesis_peak         σ=1.589027  ratio=3.296
+
+======================================================================
+PART 5: Algebraic Structure
+======================================================================
+
+  Associativity: compose(compose(0.15,0.65),0.92) vs compose(0.15,compose(0.65,0.92))
+    LHS = 0.9870193619
+    RHS = 0.9870193619
+    Error = 2.22e-16
+    PASS: Associativity
+
+  Identity: compose(0.65, 0) = 0.6500000000
+    Error = 0.00e+00
+    PASS: Identity element is 0
+
+  Inverse: compose(0.65, -0.65) = 0.00e+00
+    PASS: Inverse is -ΔS
+
+  Commutativity: compose(0.15,0.65) vs compose(0.65,0.15)
+    0.7289293850 vs 0.7289293850
+    Error = 0.00e+00
+    PASS: Abelian group
+
+======================================================================
+PART 6: Pairwise Composition Matrix
+======================================================================
+
+  Pairwise composed ΔS values (66 pairs):
+    min = 0.021000
+    max = 0.993266
+    mean = 0.499738
+    std = 0.356173
+
+  Naive addition violations: 9/66 pairs exceed |ΔS| < 1
+  Composition law violations: 0/66 (algebraically guaranteed)
+
+======================================================================
+PART 7: Rapidity Log-Ratio Geometry (Fe-method on σ)
+======================================================================
+
+  66 pairwise log₁₀ ratios of σ values
+
+  Fractional-part histogram (the 'glyph' of rapidity space):
+    [0.00-0.02] # (1)
+    [0.02-0.04] ## (2)
+    [0.04-0.06] # (1)
+    [0.06-0.08] # (1)
+    [0.08-0.10] ##### (5)
+    [0.10-0.12] #### (4)
+    [0.12-0.14] ### (3)
+    [0.14-0.16] # (1)
+    [0.16-0.18] #### (4)
+    [0.18-0.20] ## (2)
+    [0.20-0.22] ### (3)
+    [0.22-0.24] ### (3)
+    [0.24-0.26]  (0)
+    [0.26-0.28] #### (4)
+    [0.28-0.30] #### (4)
+    [0.30-0.32] ###### (6)
+    [0.32-0.34] # (1)
+    [0.34-0.36] # (1)
+    [0.36-0.38] # (1)
+    [0.38-0.40] #### (4)
+    [0.40-0.42] #### (4)
+    [0.42-0.44] #### (4)
+    [0.44-0.46]  (0)
+    [0.46-0.48] #### (4)
+    [0.48-0.50] ### (3)
+
+  Proximity to glyph targets:
+    1/12 (0.0833): 7/66 within 0.02
+    1/8 (0.1250): 6/66 within 0.02
+    1/7 (0.1429): 3/66 within 0.02
+    1/6 (0.1667): 5/66 within 0.02
+    1/4 (0.2500): 3/66 within 0.02
+    1/3 (0.3333): 1/66 within 0.02
+
+======================================================================
+VERDICT
+======================================================================
+
+  C1: Bound preservation under composition — ALGEBRAIC CERTAINTY
+      (ΔS₁ + ΔS₂)/(1 + ΔS₁·ΔS₂) < 1 whenever |ΔS₁|, |ΔS₂| < 1
+
+  C2: Rapidity additivity — EXACT (by construction of arctanh)
+      This is a tautology: tanh(a+b) = (tanh a + tanh b)/(1 + tanh a · tanh b)
+
+  C3: Composed values are physically intermediate — CHECK RESULTS ABOVE
+
+  C4: Total rapidity budget — COMPUTED
+      σ_total across the full hierarchy gives the system's total "boost"
+
+  C5: n_eff composition — THIS IS THE REAL TEST
+      Does the galactic-to-cosmological σ gap match a physical scale?
+
+  The composition law ALWAYS works algebraically (it's a group operation).
+  The question is whether PHYSICS respects the composition.
+
+  If BRT domains compose via rapidity addition, then:
+    - ΔS is not just bounded, it lives on a Lie group
+    - "How much drift?" is answerable across nested scales
+    - The n_eff scale-dependence might be a BOOST EFFECT
+    - The hierarchy problem has a group-theoretic shadow
+
+  NEXT STEP: Test whether sl2cfoam-next vertex amplitudes at different
+  coarse-graining scales compose their effective ΔS values via
+  the relativistic addition formula. This would be prediction C6:
+  "The effective bounded response of composed spin-foam vertices
+  respects rapidity additivity."
+
+
+Results written to /home/dev/BRT/public/results/gap35_rapidity_composition.json

@@ -1,0 +1,357 @@
+# Script: gap44_periodic_table_geometry.py
+# Started: 2026-03-14T11:22:59.835030+00:00
+# Elapsed: 0.4s
+# Return code: 0
+# ============================================================
+
+========================================================================
+gap44_periodic_table_geometry.py
+The Periodic Table as a Geometric Object
+========================================================================
+
+────────────────────────────────────────────────────────────────────────
+PART 1: Parent Glyph — All 118 Ionization Energies
+────────────────────────────────────────────────────────────────────────
+
+  Elements:     118
+  Pairs:        C(118,2) = 6903
+  Matches:      2410 at 0.5% tolerance
+  Match rate:   34.9%
+
+  Parent glyph (top 10 targets):
+             9/8  0.0727  (175 matches)
+             5/6  0.0714  (172 matches)
+             7/8  0.0683  (165 matches)
+            pi^2  0.0680  (164 matches)
+             1/8  0.0580  (140 matches)
+              10  0.0465  (112 matches)
+               8  0.0460  (111 matches)
+             4/3  0.0452  (109 matches)
+             ln2  0.0410  (99 matches)
+           sqrt2  0.0383  (92 matches)
+
+  [PASS] Parent glyph has matches
+         2410 matches in 6903 pairs
+  Dominant target: 9/8
+
+────────────────────────────────────────────────────────────────────────
+PART 2: Block Glyphs — s, p, d, f Electronic Blocks
+────────────────────────────────────────────────────────────────────────
+
+  s-block:  14 elements, C(14,2) =    91 pairs,   34 matches (37.4%)
+           Top 3: sqrt(pi)(0.104), 1/8(0.104), 8(0.083)
+
+  p-block:  36 elements, C(36,2) =   630 pairs,  234 matches (37.1%)
+           Top 3: 3/4(0.067), 7/8(0.058), 5/6(0.058)
+
+  d-block:  38 elements, C(38,2) =   703 pairs,  240 matches (34.1%)
+           Top 3: 7/8(0.141), pi^2(0.136), 9/8(0.115)
+
+  f-block:  30 elements, C(30,2) =   435 pairs,  125 matches (28.7%)
+           Top 3: pi^2(0.316), 9/8(0.186), 10(0.163)
+
+  [PASS] s-block glyph exists
+         34 matches
+  [PASS] p-block glyph exists
+         234 matches
+  [PASS] d-block glyph exists
+         240 matches
+  [PASS] f-block glyph exists
+         125 matches
+
+────────────────────────────────────────────────────────────────────────
+PART 3: Block → Parent Similarity
+────────────────────────────────────────────────────────────────────────
+
+  Cosine similarity: block glyph vs parent glyph
+
+    s-block → parent:  cos = 0.7374
+    p-block → parent:  cos = 0.9488
+    d-block → parent:  cos = 0.9014
+    f-block → parent:  cos = 0.6999
+
+  Inter-block similarities:
+    s-p:  cos = 0.7598
+    s-d:  cos = 0.5765
+    s-f:  cos = 0.3575
+    p-d:  cos = 0.7791
+    p-f:  cos = 0.5106
+    d-f:  cos = 0.8858
+
+  [PASS] Blocks resemble parent (avg cos > 0.5)
+         avg cosine = 0.8218
+
+────────────────────────────────────────────────────────────────────────
+PART 4: Period Glyphs — Rows 1-7
+────────────────────────────────────────────────────────────────────────
+
+  Period 1:   2 elements,    0 matches
+  Period 2:   8 elements,   12 matches  dominant: 5/6(0.200)
+  Period 3:   8 elements,   10 matches  dominant: 2/3(0.125)
+  Period 4:  18 elements,   58 matches  dominant: 8(0.093)
+  Period 5:  18 elements,   56 matches  dominant: pi^2(0.103)
+  Period 6:  32 elements,  189 matches  dominant: pi^2(0.109)
+  Period 7:  32 elements,  159 matches  dominant: 5/6(0.101)
+
+  Period → parent similarity:
+    Period 2 → parent:  cos = 0.5169
+    Period 3 → parent:  cos = 0.4539
+    Period 4 → parent:  cos = 0.8731
+    Period 5 → parent:  cos = 0.8989
+    Period 6 → parent:  cos = 0.9276
+    Period 7 → parent:  cos = 0.9603
+
+────────────────────────────────────────────────────────────────────────
+PART 5: Noble Gas Skeleton
+────────────────────────────────────────────────────────────────────────
+
+  Noble gases: [2, 10, 18, 36, 54, 86, 118]
+  IE values: [24.5874, 21.5645, 15.7596, 13.9996, 12.1298, 10.7485, 8.914]
+  Pairs: 21, Matches: 7
+  Glyph: {'sqrt(pi)': 0.3, '7/8': 0.2, '9/8': 0.2, '1/24': 0.1, '1/5': 0.1}
+
+  Noble gas IE ratios (raw):
+    Z=  2/Z= 10 =  24.5874/ 21.5645 = 1.140179  → 9/8 (d=0.0058)
+    Z=  2/Z= 18 =  24.5874/ 15.7596 = 1.560154  → 1/(2pi) (d=0.0087)
+    Z=  2/Z= 36 =  24.5874/ 13.9996 = 1.756293  → sqrt(pi) (d=0.0040) *
+    Z=  2/Z= 54 =  24.5874/ 12.1298 = 2.027024  → 1/5 (d=0.0058)
+    Z=  2/Z= 86 =  24.5874/ 10.7485 = 2.287519  → gamma_I (d=0.0164)
+    Z=  2/Z=118 =  24.5874/  8.9140 = 2.758290  → e (d=0.0063)
+    Z= 10/Z= 18 =  21.5645/ 15.7596 = 1.368341  → 4/3 (d=0.0113)
+    Z= 10/Z= 36 =  21.5645/ 13.9996 = 1.540365  → C(6,2)=15 (d=0.0115)
+    Z= 10/Z= 54 =  21.5645/ 12.1298 = 1.777812  → sqrt(pi) (d=0.0013) *
+    Z= 10/Z= 86 =  21.5645/ 10.7485 = 2.006280  → 1/5 (d=0.0014) *
+    Z= 10/Z=118 =  21.5645/  8.9140 = 2.419172  → gamma_I (d=0.0079)
+    Z= 18/Z= 36 =  15.7596/ 13.9996 = 1.125718  → 9/8 (d=0.0003) *
+    Z= 18/Z= 54 =  15.7596/ 12.1298 = 1.299246  → 4/3 (d=0.0112)
+    Z= 18/Z= 86 =  15.7596/ 10.7485 = 1.466214  → 3/2 (d=0.0099)
+    Z= 18/Z=118 =  15.7596/  8.9140 = 1.767961  → sqrt(pi) (d=0.0011) *
+    Z= 36/Z= 54 =  13.9996/ 12.1298 = 1.154149  → 9/8 (d=0.0111)
+    Z= 36/Z= 86 =  13.9996/ 10.7485 = 1.302470  → 4/3 (d=0.0102)
+    Z= 36/Z=118 =  13.9996/  8.9140 = 1.570518  → 1/(2pi) (d=0.0058)
+    Z= 54/Z= 86 =  12.1298/ 10.7485 = 1.128511  → 9/8 (d=0.0014) *
+    Z= 54/Z=118 =  12.1298/  8.9140 = 1.360758  → 4/3 (d=0.0088)
+    Z= 86/Z=118 =  10.7485/  8.9140 = 1.205800  → 1/8 (d=0.0156)
+
+  [PASS] Noble gas glyph exists
+         cos(noble, parent) = 0.4962
+
+────────────────────────────────────────────────────────────────────────
+PART 6: Z=118 — The Atomic Boundary
+────────────────────────────────────────────────────────────────────────
+
+  IE(Z=118) / IE(Z=2) = 8.9140 / 24.5874 = 0.362543
+  Nearest target: 1/e (distance = 0.006345)
+
+  Noble gas ceiling (IE at shell closure):
+    Z=  2  IE= 24.5874 eV  ΔS=1.0000  σ=4.9517
+    Z= 10  IE= 21.5645 eV  ΔS=0.8771  σ=1.3629
+    Z= 18  IE= 15.7596 eV  ΔS=0.6410  σ=0.7598
+    Z= 36  IE= 13.9996 eV  ΔS=0.5694  σ=0.6466
+    Z= 54  IE= 12.1298 eV  ΔS=0.4933  σ=0.5405
+    Z= 86  IE= 10.7485 eV  ΔS=0.4372  σ=0.4687
+    Z=118  IE=  8.9140 eV  ΔS=0.3625  σ=0.3798
+
+  Z=118 / He ceiling = 0.362543
+  Nearest target: 1/e (distance = 0.006345)
+
+  [PASS] Z=118 fraction has symbolic target
+         IE(118)/IE(2) = 0.3625 ≈ 1/e
+  Period oscillation amplitudes:
+    Period 1: amp = 0.4469  (2 elements)
+    Period 2: amp = 0.6578  (8 elements)
+    Period 3: amp = 0.4319  (8 elements)
+    Period 4: amp = 0.3928  (18 elements)
+    Period 5: amp = 0.3234  (18 elements)
+    Period 6: amp = 0.2788  (32 elements)
+    Period 7: amp = 0.2980  (32 elements)
+
+────────────────────────────────────────────────────────────────────────
+PART 7: Substructure Hierarchy — The Geometric Parent
+────────────────────────────────────────────────────────────────────────
+
+  Substructure constants: 11
+  Pairs: 55, Matches: 35 at 1% tolerance
+  Glyph (top 5): {'7/8': 0.11627906976744186, '1/2': 0.09302325581395349, '10': 0.09302325581395349, '4/3': 0.06976744186046512, 'pi^2': 0.06976744186046512}
+
+  m_p/m_e = 1836.15
+  Looking for m_p/m_e structure in IE ratios...
+  IE pairs with m_p/m_e bridge: 6903
+
+  Substructure ↔ parent glyph similarity: cos = 0.7455
+  [PASS] Substructure glyph correlates with parent
+         cos = 0.7455
+
+────────────────────────────────────────────────────────────────────────
+PART 8: Cosmic Web Bridge — BRT Scale Connection
+────────────────────────────────────────────────────────────────────────
+
+  Cosmic bridge constants: 9
+  Pairs: 36, Matches: 25 at 1% tolerance
+  Glyph: {'3': 0.09090909090909091, '1/3': 0.09090909090909091, '1/phi': 0.06060606060606061, '9/8': 0.06060606060606061, 'gamma_I': 0.06060606060606061}
+
+  BRT emergence threshold: ⟨|ΔS|⟩ = 0.8
+
+  Table compression (match rate): 0.3491
+  σ_table = atanh(0.3491) = 0.3644
+  ΔS_table = tanh(σ_table) = 0.349124
+
+  Shell capacities: 2n² for n = 1,2,3,4
+  Values: [2, 8, 18, 32]
+  Sum: 60 (= elements through Period 5 row capacity)
+  Shell capacity ratios:
+    2×1² / 2×2² = 2/8 = 0.2500 → 1/4 (d=0.0000)
+    2×1² / 2×3² = 2/18 = 0.1111 → 9/8 (d=0.0054)
+    2×1² / 2×4² = 2/32 = 0.0625 → 2pi (d=0.0023)
+    2×2² / 2×3² = 8/18 = 0.4444 → 1/24 (d=0.0280)
+    2×2² / 2×4² = 8/32 = 0.2500 → 1/4 (d=0.0000)
+    2×3² / 2×4² = 18/32 = 0.5625 → C_coeff (d=0.0111)
+
+  Shell ratios relative to n=1:
+    n=1: 2×1² =   2,  ratio = 1 = 1²
+    n=2: 2×2² =   8,  ratio = 4 = 2²
+    n=3: 2×3² =  18,  ratio = 9 = 3²
+    n=4: 2×4² =  32,  ratio = 16 = 4²
+
+  [PASS] Shell capacities are perfect squares × 2
+         2n² = {2, 8, 18, 32}
+  Angular momentum block capacities: 2(2l+1)
+    s_block: l=0, capacity = 2
+    p_block: l=1, capacity = 6
+    d_block: l=2, capacity = 10
+    f_block: l=3, capacity = 14
+
+  [PASS] p-block capacity = C(4,2) = 6
+         2(2×1+1) = 6 = C(4,2)
+  [PASS] d-block capacity = C(5,2) = 10
+         2(2×2+1) = 10 = C(5,2)
+  Total block capacity: 32 = 2^5
+  [PASS] Total block capacity = 2^5 = 32
+         s+p+d+f = 2+6+10+14 = 32
+
+  INSIGHT: 32 = 2^5 = total capacity of one full shell
+  The periodic table is a 5-bit binary code.
+  Quantum numbers: (n, l, ml, ms) + parity = 5 degrees of freedom.
+
+  EPRL ↔ Atomic parallel:
+    EPRL: 4 edges → C(4,2) = 6 face channels
+    Atom: 4 l-values → s,p,d,f → {2,6,10,14}
+    EPRL coupling dimension:  C(4,2) = 6
+    Atomic p-block capacity:  2(2×1+1) = 6  ← SAME
+
+  Periodic table → Cosmic web bridge:
+    1. Shell structure:  l = 0,1,2,3 (4 channels)
+    2. EPRL structure:   4 edges, C(4,2) = 6 faces
+    3. p-block = C(4,2): angular momentum IS coupling dimension
+    4. d-block = C(5,2): next simplex's edge count
+    5. Capacity sum 32 = 2^5: periodic table IS a 5-bit code
+    6. BRT bounds both: IE ∈ [3.89, 24.59] eV, ΔS ∈ (-1,1)
+
+────────────────────────────────────────────────────────────────────────
+PART 9: Z=118 as BRT Boundary
+────────────────────────────────────────────────────────────────────────
+
+  Cumulative elements by period: [2, 10, 18, 36, 54, 86, 118]
+  Period lengths: [2, 8, 8, 18, 18, 32, 32]
+
+  Saturation analysis:
+    Period 1: ⟨IE⟩ = 19.09 ± 5.49 eV, ΔS/He = 0.7765
+    Period 2: ⟨IE⟩ = 12.68 ± 4.89 eV, ΔS/He = 0.5156
+    Period 3: ⟨IE⟩ = 9.56 ± 3.34 eV, ΔS/He = 0.3889
+    Period 4: ⟨IE⟩ = 8.03 ± 2.20 eV, ΔS/He = 0.3267
+    Period 5: ⟨IE⟩ = 7.61 ± 1.78 eV, ΔS/He = 0.3094
+    Period 6: ⟨IE⟩ = 6.92 ± 1.64 eV, ΔS/He = 0.2815
+    Period 7: ⟨IE⟩ = 6.93 ± 1.59 eV, ΔS/He = 0.2820
+
+  Period length ratios:
+    P1→P2: 8/2 = 4.0000
+    P2→P3: 8/8 = 1.0000
+    P3→P4: 18/8 = 2.2500
+    P4→P5: 18/18 = 1.0000
+    P5→P6: 32/18 = 1.7778
+    P6→P7: 32/32 = 1.0000
+
+  BRT Z=118 prediction:
+    Period lengths: 2, 8, 8, 18, 18, 32, 32
+    Pattern: 2n², each appearing twice (n=1,2,3,4)
+    If n=5 existed: 2×5² = 50, periods 8-9 would add 100
+    Z up to 218 — but relativistic ΔS saturation prevents this
+    Z=118 ≈ 2 × (1² + 2×2² + 2×3² + 2×4²) = 2 × 59 = 118
+    Verify: 2 + 2×8 + 2×18 + 2×32 = 118
+
+  [PASS] Z=118 = sum of doubled shell capacities
+         2 + 2×8 + 2×18 + 2×32 = 118
+
+────────────────────────────────────────────────────────────────────────
+PART 10: C(n,2) Identity in Atomic Structure
+────────────────────────────────────────────────────────────────────────
+
+  Block capacities: 2, 6, 10, 14
+  First differences: 4, 4, 4  ← constant spacing = 4 = dim(spacetime)
+
+  C(n,2) matches:
+    p-block capacity 6  = C(4,2) = EPRL face count
+    d-block capacity 10 = C(5,2) = 4-simplex edge count
+    Together: 6 + 10 = 16 = 2^4
+    All blocks: 2 + 6 + 10 + 14 = 32 = 2^5
+
+  d-block / p-block = 10 / 6 = 1.666667
+  = C(5,2) / C(4,2) = 10/6 = 5/3
+
+  f-block / d-block = 14 / 10 = 1.400000
+  = 14/10 = 7/5
+
+  Ratio sequence:
+    p/s = 3/1 = 3.0000  = (2×1+1)/(2×0+1) = 3
+    d/p = 1.6667  = (2×2+1)/(2×1+1) = 5/3
+    f/d = 1.4000  = (2×3+1)/(2×2+1) = 7/5
+
+  These are ratios of consecutive odd numbers: 1, 3, 5, 7
+  The periodic table's block structure IS the odd-number sequence.
+
+  [PASS] Block ratios are consecutive odd number ratios
+         p/s=3, d/p=5/3, f/d=7/5 = (2l+1)/(2l-1)
+
+────────────────────────────────────────────────────────────────────────
+PART 11: The Geometric Parent — Summary
+────────────────────────────────────────────────────────────────────────
+
+  THE PERIODIC TABLE'S GEOMETRIC PARENT:
+
+  1. The periodic table is a BOUNDED OSCILLATOR
+     IE range: [3.89, 24.59] eV
+     118 elements, 7 periods, 4 blocks (s,p,d,f)
+
+  2. Block capacities encode SIMPLEX COMBINATORICS
+     s=2, p=6=C(4,2), d=10=C(5,2), f=14
+     Spacing: constant 4 = dim(spacetime)
+     Total: 32 = 2^5
+
+  3. The same C(n,2) structure governs EPRL vertices
+     EPRL 4-valent: C(4,2) = 6 faces = p-block capacity
+     4-simplex:     C(5,2) = 10 edges = d-block capacity
+     Composite:     C(6,2) = 15 channels (gap42)
+
+  4. Z=118 is the natural boundary
+     2 + 2×8 + 2×18 + 2×32 = 118
+     = 2(1 + 2×4 + 2×9 + 2×16) = 2(1 + 2(4+9+16))
+     = 2(1 + 2×29) = 2×59
+
+  5. The parent glyph dominant target: 9/8
+     Match rate: 34.9% of C(118,2) = 6903 pairs
+
+  6. COSMIC WEB BRIDGE:
+     Atom: l=0,1,2,3 → capacities 2,6,10,14
+     EPRL: 4-valent vertex → C(4,2)=6 face couplings
+     n_eff trilogy: C(4,2)→C(6,2)=15 (composite vertex)
+     All share the SAME combinatorial backbone: C(n,2)
+
+  The periodic table IS a geometric object:
+  a 5-bit (2^5 = 32) binary code organized by C(n,2) couplings,
+  the same couplings that govern spacetime foam at Planck scale.
+
+════════════════════════════════════════════════════════════════════════
+  RESULTS: 15/15 PASS
+════════════════════════════════════════════════════════════════════════
+
+  Exported: /home/dev/BRT/public/results/gap44_periodic_table_geometry.json

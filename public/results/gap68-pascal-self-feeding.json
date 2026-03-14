@@ -14,7 +14,7 @@
     },
     "B_nested_pascal": {
       "behavior": "DIVERGES",
-      "rate": "digit count roughly doubles per step",
+      "rate": "digit count approximately doubles per step",
       "trajectory_start": [
         6,
         15,

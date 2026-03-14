@@ -1,0 +1,68 @@
+# Script: gap47_spacetime_sigma.py
+# Started: 2026-03-14T11:29:09.716637+00:00
+# Elapsed: 5.4s
+# Return code: 0
+# ============================================================
+
+==============================================================================
+gap47: SPACETIME σ GENERATOR — Combined density + acceleration
+==============================================================================
+  SPARC: 129 galaxies (Vflat > 0, Q <= 2)
+
+  Models:
+    1. Density only:  σ = ρ_κ/ρ_bar                    [2 params: k, ρ_κ]
+    2. Accel only:    σ = a₀/g_bar                     [2 params: k, a₀]
+    3. Combined:      σ = w·(ρ_κ/ρ) + (1-w)·(a₀/g)    [4 params: k, ρ_κ, a₀, w]
+    4. MOND:          ν(g_bar/a₀)                      [1 param: a₀]
+
+  Question: does combined > max(density, accel)?
+  If yes → two branches see different structure
+  If no  → same information, different coordinates
+
+  ... fitted 20/129 galaxies
+  ... fitted 40/129 galaxies
+  ... fitted 60/129 galaxies
+  ... fitted 80/129 galaxies
+  ... fitted 100/129 galaxies
+  ... fitted 120/129 galaxies
+
+  Fitted: 129 galaxies, Skipped: 0
+
+==============================================================================
+  RESULTS (129 galaxies)
+==============================================================================
+
+  Model               total χ²      dof    χ²/dof   params   wins
+  ------------------------------------------------------------------------
+  Density (space)      158560.1    2673    59.319      2      50 (39%)
+  Accel (time)         138697.9    2673    51.888      2      40 (31%)
+  Combined (s+t)       150361.3    2415    62.261      4      25 (19%)
+  MOND                 152484.7    2802    54.420      1      14 (11%)
+
+  Combined beats BOTH density and accel: 28/129 (22%)
+
+  Weight w distribution (w=1 → pure density, w=0 → pure accel):
+    mean ± std: 0.512 ± 0.098
+    median:     0.500
+    range:      [0.008, 1.000]
+
+    Density-dominated (w > 0.7): 4/129
+    Accel-dominated   (w < 0.3): 1/129
+    Mixed             (0.3-0.7): 124/129
+
+  ========================================================================
+  COMPLEMENTARITY CHECK
+  ========================================================================
+  Galaxies where density wins (excl MOND): 59
+  Galaxies where accel wins   (excl MOND): 50
+  Overlap (both win):                      0
+  Unique to density:                       59
+  Unique to accel:                         50
+  Combined coverage:                       109/129 (84%)
+
+  ========================================================================
+  Combined χ² improvement over best individual: -8.4%
+  VERDICT: SAME INFORMATION — density and accel are equivalent coordinates
+  ========================================================================
+
+  Results -> /home/dev/BRT/public/results/gap47_spacetime_sigma.json

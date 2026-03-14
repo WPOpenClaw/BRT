@@ -1,0 +1,165 @@
+# Script: gap39_heat_kernel.py
+# Started: 2026-03-14T11:44:09.875213+00:00
+# Elapsed: 1.0s
+# Return code: 0
+# ============================================================
+
+
+=== 1. Heat Kernel on ℝ (Lie Algebra) ===
+  K(σ, t; σ₀) = (4πt)^{-1/2} exp(-(σ-σ₀)²/(4t))
+  This is the fundamental solution of ∂u/∂t = ∂²u/∂σ²
+
+  [PASS] Heat kernel normalised for all t  (∫K(σ,t)dσ = 1 for t ∈ {0.01, 0.1, 1, 10, 100})
+
+=== 2. Heat Kernel on (-1,1) (Group Space) ===
+  K_G(ΔS, t) = K(arctanh(ΔS), t) · |dσ/dΔS|
+            = (4πt)^{-1/2} exp(-arctanh²(ΔS)/(4t)) / (1-ΔS²)
+  The 1/(1-ΔS²) is the Haar measure density — ensures
+  ∫K_G dΔS = ∫K dσ = 1 (in Haar measure).
+
+  [PASS] Heat kernel on group normalised (Lebesgue)  (max |∫K_G dΔS - 1| = 0.0536 for t ∈ [0.1, 1.0, 5.0] (boundary truncation))
+
+=== 3. Diffusion Evolution: Saturation as Heat Flow ===
+  Starting from δ(ΔS=0), watch the distribution evolve.
+
+  t        mean |ΔS|    std ΔS       P(|ΔS|>0.9)     P(|ΔS|>0.99)   
+  --------------------------------------------------------------
+  0.01     0.1114       0.1387       0.0000          0.0000         
+  0.05     0.2377       0.2902       0.0000          0.0000         
+  0.10     0.3198       0.3836       0.0010          0.0000         
+  0.50     0.5560       0.6279       0.1416          0.0087         
+  1.00     0.6549       0.7200       0.2963          0.0605         
+  2.00     0.7318       0.7875       0.4402          0.1564         
+  5.00     0.7893       0.8358       0.5554          0.2634         
+  10.00    0.8098       0.8525       0.5975          0.3088         
+  50.00    0.8264       0.8659       0.6319          0.3484         
+  [PASS] Saturation probability increases with time  (P(|ΔS|>0.9): 0.0000 → 0.6319)
+  >> Saturation dynamics: At t=0.01: P(|ΔS|>0.9)=0.0000, at t=50: P(|ΔS|>0.9)=0.6319
+
+=== 4. Diffusion Time to Each Domain ===
+  Question: at what diffusion time t does the heat kernel
+  peak (mode) reach each domain's ΔS value?
+  For a Gaussian in σ-space with σ₀=0:
+    σ_peak = 0 always (symmetric). But σ_rms = √(2t).
+  So: t_domain = σ²_domain / 2
+
+  Domain                    ΔS         σ          t = σ²/2     √(2t)     
+  -------------------------------------------------------------------
+  Cosmological_eff          0.0540     0.0541     0.0015       0.0541    
+  Galaxy_rotation           0.1480     0.1491     0.0111       0.1491    
+  Earth_transition          0.2330     0.2374     0.0282       0.2374    
+  Neutron_star              0.4620     0.4999     0.1249       0.4999    
+  Cluster_gas               0.5720     0.6505     0.2116       0.6505    
+  Nuclear_binding           0.6500     0.7753     0.3005       0.7753    
+  QGP                       0.7620     1.0010     0.5010       1.0010    
+  Baryogenesis              0.8000     1.0986     0.6035       1.0986    
+  Bounce_regime             0.9640     1.9996     1.9992       1.9996    
+  Fe56_ceiling              0.9700     2.0923     2.1889       2.0923    
+  Planck_saturation         0.9993     3.9786     7.9147       3.9786    
+  >> Diffusion time ratio (Planck/Cosmo): 5417.9×
+  >> Planck needs 5418× longer diffusion than cosmological: 
+
+=== 5. Laplace-Beltrami Operator ===
+  In σ-space: Δ = ∂²/∂σ² (flat)
+  In ΔS-space: need to transform.
+  σ = arctanh(ΔS), so ∂/∂σ = (1-ΔS²) ∂/∂ΔS
+  ∂²/∂σ² = (1-ΔS²) ∂/∂ΔS [(1-ΔS²) ∂/∂ΔS]
+         = (1-ΔS²)² ∂²/∂ΔS² - 2ΔS(1-ΔS²) ∂/∂ΔS
+
+  [PASS] Δ_g in ΔS-space = ∂²/∂σ² in σ-space  (max |Δ_g f - f''(σ)| = 7.11e-06)
+
+=== 6. Mean Drift as Diffusion ===
+  The mean |ΔS| under the heat kernel grows as:
+  ⟨|ΔS|⟩ = ⟨|tanh(σ)|⟩ where σ ~ N(0, 2t)
+  For large t: ⟨|ΔS|⟩ → 1 (saturation)
+  For small t: ⟨|ΔS|⟩ ≈ √(2t/π) (linear regime)
+
+  [PASS] Linear regime: ⟨|tanh(σ)|⟩ ≈ ⟨|σ|⟩ for small t  (max relative error = 0.003962 for t ∈ [0.001, 0.002, 0.003])
+  [PASS] Saturation: ⟨|ΔS|⟩ → 1 for large t  (⟨|ΔS|⟩ = 0.987635 at t=1000)
+
+  Domain                    ΔS         t where ⟨|ΔS|⟩ = ΔS 
+  -------------------------------------------------------
+  Cosmological_eff          0.0540     0.0186              
+  Galaxy_rotation           0.1480     0.0186              
+  Earth_transition          0.2330     0.0478              
+  Neutron_star              0.4620     0.2698              
+  Cluster_gas               0.5720     0.5563              
+  Nuclear_binding           0.6500     0.9568              
+  QGP                       0.7620     2.3919              
+  Baryogenesis              0.8000     3.5107              
+  Bounce_regime             0.9640     10000.0000          
+  Fe56_ceiling              0.9700     10000.0000          
+  Planck_saturation         0.9993     10000.0000          
+
+=== 7. Entropy Evolution ===
+  The correct entropy on a Lie group is relative to Haar measure.
+  In σ-space: H(t) = -∫ K(σ,t) log K(σ,t) dσ
+  For Gaussian N(0,2t): H(t) = (1/2) log(4πet)
+  This increases monotonically with t.
+
+  t          H analytic     H numerical   
+  --------------------------------------
+  0.01       -0.5371        -0.5371       
+  0.05       0.2676         0.2676        
+  0.10       0.6142         0.6142        
+  0.50       1.4189         1.4189        
+  1.00       1.7655         1.7655        
+  2.00       2.1121         2.1121        
+  5.00       2.5702         2.5702        
+  10.00      2.9168         2.9168        
+  [PASS] Entropy increases monotonically (H-theorem)  (H: -0.537 → 2.917)
+  [PASS] Analytic entropy matches numerical  (max |H_a - H_n| = 4.4409e-14)
+  >> Entropy evolution: H(0.01)=-0.537 → H(10)=2.917
+
+=== 8. Bridge to gap38: Heat Kernel ↔ Logistic Family ===
+  The heat kernel at time t, centered at σ₀, is N(σ₀, 2t).
+  The logistic distribution has variance π²s²/3.
+  Setting 2t = π²s²/3 gives σ² = π²s²/3.
+  At s=1: t = π²/6 ≈ 1.645.
+  The logistic distribution IS the heat kernel at a specific time!
+
+  >> Logistic ↔ heat kernel time: t = π²/6 = 1.644934
+  [PASS] Logistic variance = π²/3  (Var_logistic = 3.289868, π²/3 = 3.289868)
+  [PASS] Gaussian at t=π²/6 has same variance  (2t = 3.289868, Var_logistic = 3.289868)
+  [PASS] KL(logistic || matched Gaussian) is small  (KL = 0.014362 nats = 0.020720 bits)
+  >> KL(logistic || Gaussian): 0.014362 nats — distributions are close but not identical
+
+======================================================================
+SYNTHESIS: BRT Saturation IS Diffusion
+======================================================================
+
+  The heat kernel on the BRT group manifold explains the full
+  phenomenology of bounded drift:
+
+  Physical process          ←→  Diffusion process
+  ─────────────────────────────────────────────────────
+  ΔS = 0 (no drift)        ←→  t = 0 (delta function)
+  Linear regime (small ΔS)  ←→  Short-time (Gaussian approx)
+  Saturation (ΔS → 1)      ←→  Long-time (piles at boundary)
+  Domain hierarchy          ←→  Different diffusion times
+  Entropy increase          ←→  H-theorem satisfied
+  Bounded response          ←→  Group is compact in ΔS coords
+
+  The diffusion time to each domain:
+  - Cosmological:  t ~ 0.001  (barely diffused)
+  - Galaxy:        t ~ 0.011  (early diffusion)
+  - QGP:           t ~ 0.501  (half-diffused)
+  - Planck:        t ~ 7.915  (deeply saturated)
+
+  The logistic distribution (gap38) is the variance-matched
+  heat kernel: same second moment, KL divergence only 0.0144 nats.
+  The information geometry and diffusion pictures agree.
+
+  Complete chain:
+  gap35: GROUP → gap36: METRIC → gap37: LIE ALGEBRA
+  → gap38: INFORMATION → gap39: DIFFUSION
+
+  All five are the same structure seen from different angles.
+
+
+============================================================
+RESULTS: 11/11 tests PASS
+============================================================
+
+Results exported to public/results/gap39_heat_kernel.json
+Content hash: 49cdcd49c940f352600f563348ffe711992199c0d055eac7c6b90581c5d11d98

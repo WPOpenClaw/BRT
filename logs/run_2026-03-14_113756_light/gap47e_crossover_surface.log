@@ -1,0 +1,138 @@
+# Script: gap47e_crossover_surface.py
+# Started: 2026-03-14T11:50:39.284068+00:00
+# Elapsed: 2.2s
+# Return code: 0
+# ============================================================
+
+==============================================================================
+gap47e: THE CROSSOVER SURFACE σ_space = σ_time
+==============================================================================
+
+  DERIVATION: The crossover condition
+
+  σ_space = σ_time  means  ρ_κ/ρ_bar = a₀/g_bar
+
+  Rearranging: ρ_bar/g_bar = ρ_κ/a₀ = const ≡ τ_cross
+
+  For a flat rotation curve (V = const):
+    g_bar = V²/r
+    ρ_bar = V²/(4πGr²)    [spherical Poisson]
+
+  So: ρ_bar/g_bar = 1/(4πGr) ≡ τ(r)
+
+  This ratio τ(r) = ρ/g has dimensions [kg/m³]/[m/s²] = [s²/m⁴] × [kg]
+  = [time²/(length × mass)] — a dynamical timescale per unit potential.
+
+  The crossover radius:
+    τ(r_cross) = τ_cross = ρ_κ/a₀
+    1/(4πG r_cross) = ρ_κ/a₀
+    r_cross = a₀/(4πG ρ_κ)
+
+  INSIDE r_cross:  τ(r) > τ_cross → ρ dominates → DENSITY branch
+  OUTSIDE r_cross: τ(r) < τ_cross → g dominates → ACCEL branch
+
+  A galaxy's branch depends on whether its observed radii
+  are mostly inside or outside ITS crossover radius.
+
+Computing crossover analysis for each galaxy...
+  ... 20/129
+  ... 40/129
+  ... 60/129
+  ... 80/129
+  ... 100/129
+  ... 120/129
+
+==============================================================================
+CROSSOVER RADIUS ANALYSIS (129 galaxies)
+==============================================================================
+
+  r_cross (kpc) — theoretical crossover radius:
+    Density: median = 7.16, range [0.13, 40421285.53]
+    Accel:   median = 3.94, range [0.00, 40421322.34]
+
+  r_last (kpc) — outermost data point:
+    Density: median = 10.69
+    Accel:   median = 21.25
+
+  r_last / r_cross — how far beyond crossover:
+    Density: median = 1.403
+    Accel:   median = 4.140
+
+  Fraction of data inside crossover:
+    Density: median = 0.548
+    Accel:   median = 0.225
+
+==============================================================================
+PREDICTIVE POWER: Does r_cross/r_last predict the branch?
+==============================================================================
+
+  Best threshold for r_last/r_cross: 0.66
+  Classification accuracy: 62.0%
+
+  Best threshold for frac_inside: 0.65
+  Classification accuracy: 63.6%
+
+==============================================================================
+σ PROFILES AT BOUNDARIES
+==============================================================================
+
+  DENSITY branch galaxies (median σ values):
+    Inner:  σ_space = 0.047  σ_time = 0.232  → time dominates
+    Outer:  σ_space = 1680.279  σ_time = 1.363  → space dominates
+
+  ACCEL branch galaxies (median σ values):
+    Inner:  σ_space = 0.001  σ_time = 0.011  → time dominates
+    Outer:  σ_space = 2588840.556  σ_time = 0.600  → space dominates
+
+==============================================================================
+ACTUAL CROSSOVER RADII (interpolated from σ profiles)
+==============================================================================
+
+  Galaxies with σ_space = σ_time crossing in data range:
+    Density: 52/69 (75%)
+    Accel:   54/60 (90%)
+    Density r_cross_actual: median = 4.05 kpc
+    Accel r_cross_actual:   median = 4.76 kpc
+
+==============================================================================
+THE STABILITY INTERPRETATION
+==============================================================================
+
+  The crossover surface σ_space = σ_time defines a PHASE BOUNDARY
+  in the (ρ, g) plane of a galaxy:
+
+    ρ_κ/ρ = a₀/g  →  ρ/g = ρ_κ/a₀ = const
+
+  This is a line through the origin in (g, ρ) space with slope ρ_κ/a₀.
+
+  BELOW the line (ρ/g < ρ_κ/a₀):
+    → acceleration dominates → geometry responds to rate of change
+    → ordered, time-stable → disk structure persists
+    → iron retention → life possible
+
+  ABOVE the line (ρ/g > ρ_κ/a₀):
+    → density dominates → geometry responds to local concentration
+    → chaotic, spatially-driven → no persistent disk
+    → iron lost to outflows → life unlikely
+
+  The accel branch galaxies live BELOW this line.
+  They are the ordered phase. The density branch is the disordered phase.
+  The crossover surface IS the order-disorder transition.
+
+  BRT doesn't just fit rotation curves.
+  It partitions the universe into ordered and disordered phases.
+  Iron-based life exists in the ordered phase.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  [PASS] Crossover radius separates branches
+  [PASS] frac_inside separates branches
+  [FAIL] Density branch: space dominates inner
+  [FAIL] Accel branch: time dominates outer
+  [PASS] Accel branch extends further (r_last)
+
+  3/5 checks passed
+==============================================================================
+
+  Results -> /home/dev/BRT/public/results/gap47e_crossover_surface.json
