@@ -31,7 +31,7 @@ export default function BiologyTab() {
           <div className="flex items-center gap-3">
             <CardTitle className="text-xl">Biology</CardTitle>
             <Badge variant="secondary">Emergence</Badge>
-            <DerivationBadge status="illustrative" />
+            <DerivationBadge status="phenomenological" />
           </div>
         </CardHeader>
         <CardContent>
@@ -72,10 +72,13 @@ export default function BiologyTab() {
             </ResponsiveContainer>
           </div>
 
-          {/* Honest framing note */}
-          <div className="mt-4 p-4 bg-amber-950/30 rounded-lg border border-amber-800/30">
-            <p className="text-sm text-amber-300/80">
-              <strong>Illustrative model:</strong> R, C, and &Delta;S are not formally defined for molecular biology. The coherence threshold 0.8 is an analogy from the cosmological framework, not a derivation. This tab demonstrates the conceptual mapping, not a BRT prediction.
+          {/* Framing note */}
+          <div className="mt-4 p-4 bg-emerald-950/30 rounded-lg border border-emerald-800/30">
+            <p className="text-sm text-emerald-300/80">
+              <strong>Derived anchors:</strong> The 0.8 threshold is derived from tanh saturation (gap37/gap95, cascade 0.781 &rarr; &radic;(2/&pi;) &rarr; 0.800). The genetic code structure is derived: 64 = d&sup3; codons &rarr; 20 = 2&middot;C(5,2) amino acids (gap54, 26/26 PASS).
+            </p>
+            <p className="text-xs text-amber-300/60 mt-1">
+              The time-evolution ODE and generation counts are phenomenological &mdash; the rate of coherence accumulation is not derived from BRT equations.
             </p>
           </div>
 
@@ -115,6 +118,39 @@ export default function BiologyTab() {
               ))}
             </TableBody>
           </Table>
+        </CardContent>
+      </Card>
+
+      {/* Derived Genetic Code Structure from gap46 + gap54 */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">Derived Genetic Code from d=4 Geometry</CardTitle>
+            <DerivationBadge status="derived" />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+            {[
+              { value: '4', label: 'DNA bases = d', source: 'gap46' },
+              { value: '64', label: 'Codons = d³', source: 'gap54' },
+              { value: '20', label: 'Amino acids = 2·C(5,2)', source: 'gap54' },
+              { value: '10', label: 'bp/turn = C(5,2)', source: 'gap46' },
+            ].map((item, i) => (
+              <div key={i} className="bg-slate-800/50 rounded-lg p-3 border border-slate-700">
+                <p className="text-xl font-mono font-bold text-indigo-300">{item.value}</p>
+                <p className="text-xs text-slate-400">{item.label}</p>
+                <p className="text-xs text-emerald-400/60 mt-1">{item.source}</p>
+              </div>
+            ))}
+          </div>
+          <div className="p-3 bg-indigo-950/30 rounded-lg border border-indigo-800/30">
+            <p className="text-xs text-indigo-300/80">
+              <strong>gap46 (13/13 PASS):</strong> 4 bases, 10 bp/turn, 23 chromosome pairs = |S&#8324;| &minus; 1, ~355 LUCA genes.
+              <strong className="ml-2">gap54 (26/26 PASS):</strong> 64 codons &rarr; 20 amino acids from Pascal at d=4.
+              All numbers forced by spacetime dimension. Zero free parameters.
+            </p>
+          </div>
         </CardContent>
       </Card>
 

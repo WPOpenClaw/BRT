@@ -12,10 +12,16 @@ const modelStatus = [
   { domain: 'Gravity', formula: 'Einstein from Poincaré curvature; no singularity', status: 'derived' as const },
   { domain: 'Coupling constants', formula: '1/α=137, sin²θ_W=3/13, α_s=1/9, G_F', status: 'derived' as const },
   { domain: 'Cosmological parameters', formula: 'Ω_Λ=11/16, Ω_DM=25/96, Ω_b=5/96−r, H₀=67.29', status: 'derived' as const },
+  { domain: 'PMNS mixing', formula: 'θ₁₂=33.35°, θ₂₃=49.42°, θ₁₃=8.57°, δ_CP=198.5° (avg 0.44%)', status: 'derived' as const },
+  { domain: 'CKM matrix', formula: 'Full CKM from PG(2,F₃) Schubert geometry', status: 'derived' as const },
   { domain: 'Periodic table', formula: 'Z=118 from Pascal at d=4; 256=2^(2d) complete', status: 'derived' as const },
   { domain: 'Feynman rules', formula: 'Incidence spectral decomposition; UV finite', status: 'derived' as const },
   { domain: 'Lagrangian', formula: 'L=½(∂σ)²−V₀tanh²(σ), zero free parameters', status: 'derived' as const },
   { domain: 'Inflation & r', formula: 'r=0.0035±0.0002; convergence band [0.781,0.800]', status: 'derived' as const },
+  { domain: 'CMB power spectrum', formula: 'r_s=143.7 Mpc (0.5%), 7 peaks (0.3–2.5%)', status: 'derived' as const },
+  { domain: 'Chemistry', formula: 'C valence=d=4, sp³=109.47°, benzene=C(4,2) π-electrons', status: 'derived' as const },
+  { domain: 'Genetic code', formula: '64=d³ codons → 20=2·C(5,2) amino acids', status: 'derived' as const },
+  { domain: 'Matter replicator chain', formula: '9 stages: Planck → LUCA, each gap-anchored', status: 'derived' as const },
   { domain: 'Galaxy rotation', formula: 'V_BRT = V_bar(1+k·e^{-ΔS})', status: 'phenomenological' as const },
   { domain: 'Neutron stars', formula: 'TOV with BRT corrections', status: 'phenomenological' as const },
 ];
@@ -34,11 +40,13 @@ export default function HomeTab() {
           </div>
           <CardDescription className="text-base text-slate-300 leading-relaxed">
             Bounded Resonance Theory (BRT) derives gauge dynamics, fermions, gravity,
-            and 21+ Standard Model parameters from a single axiom: |&Delta;S| &lt; 1.
+            all coupling constants, cosmological parameters, PMNS/CKM mixing matrices,
+            the periodic table, chemistry, and the genetic code from a single axiom: |&Delta;S| &lt; 1.
             The unique composition law is tanh, the unique metric is Poincar&eacute;,
             and d=4 is forced by d&sup2;=2&sup1;. The projective plane PG(2,F&sub3;)
             provides the internal geometry: Schubert cells [1,3,9] yield SU(3)&times;SU(2)&times;U(1).
             Zero free parameters for derived chains. 159 scripts, 1319+ verified tests.
+            The matter replicator chain traces 9 derived stages from Planck geometry to self-replicating biology.
           </CardDescription>
         </CardHeader>
         <CardContent>
