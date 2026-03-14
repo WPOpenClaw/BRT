@@ -477,12 +477,117 @@ export default function WarpBubbleTab() {
         </CardContent>
       </Card>
 
+      {/* Test Satellite Phases (gap128) */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-base">Engine Test Roadmap: Lab to Stars</CardTitle>
+            <Badge variant="secondary">gap128</Badge>
+            <Badge variant="outline" className="text-green-400 border-green-600">24/24 PASS</Badge>
+          </div>
+          <p className="text-sm text-slate-400 mt-1">
+            Four phases using EXISTING technology. Phase 1 can start tomorrow for $100K.
+            The sech&sup2; nozzle is derived, not guessed &mdash; and it&apos;s testable on a bench.
+          </p>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-slate-800 rounded-lg p-4 border border-green-800">
+              <h4 className="text-green-400 font-semibold mb-2">Phase 1: Ground Test (NOW)</h4>
+              <p className="text-sm text-slate-300 mb-1">3 sech&sup2; coils, 5cm radius, 10A, helicon plasma</p>
+              <p className="text-sm text-slate-400">A/B test vs Gaussian &amp; flat-top nozzle profiles</p>
+              <p className="text-xs text-slate-500 mt-2">Cost: $100&ndash;250K &bull; TRL 8&ndash;9 components</p>
+            </div>
+            <div className="bg-slate-800 rounded-lg p-4 border border-blue-800">
+              <h4 className="text-blue-400 font-semibold mb-2">Phase 2: CubeSat (6U, LEO)</h4>
+              <p className="text-sm text-slate-300 mb-1">sech&sup2; thruster, Xe propellant, 3500s Isp predicted</p>
+              <p className="text-sm text-slate-400">GPS-measured &Delta;v, compare to Hall thruster baseline</p>
+              <p className="text-xs text-slate-500 mt-2">Cost: $1&ndash;2.3M &bull; 12 kg, 2988 m/s &Delta;v</p>
+            </div>
+            <div className="bg-slate-800 rounded-lg p-4 border border-purple-800">
+              <h4 className="text-purple-400 font-semibold mb-2">Phase 3: Deep Space Probe</h4>
+              <p className="text-sm text-slate-300 mb-1">0.001c = 300 km/s = 17.6&times; Voyager</p>
+              <p className="text-sm text-slate-400">Heliopause in 1.6 years (vs Voyager: 35 years)</p>
+              <p className="text-xs text-slate-500 mt-2">Cost: $50&ndash;200M &bull; H plasma thruster</p>
+            </div>
+            <div className="bg-slate-800 rounded-lg p-4 border border-amber-800">
+              <h4 className="text-amber-400 font-semibold mb-2">Phase 4: Interstellar Precursor</h4>
+              <p className="text-sm text-slate-300 mb-1">0.01c = 3,000 km/s = 176&times; Voyager</p>
+              <p className="text-sm text-slate-400">Alpha Centauri in 437 years (a civilization project)</p>
+              <p className="text-xs text-slate-500 mt-2">Cost: $1&ndash;10B &bull; Ramscoop required</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* VASIMR/Hall Nozzle Optimization (gap129) */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-base">Nozzle Optimization: sech&sup2; vs Current Thrusters</CardTitle>
+            <Badge variant="secondary">gap129</Badge>
+            <Badge variant="outline" className="text-green-400 border-green-600">26/26 PASS</Badge>
+          </div>
+          <p className="text-sm text-slate-400 mt-1">
+            Existing VASIMR and Hall thrusters use Gaussian or flat-top magnetic nozzles.
+            BRT <strong>derives</strong> that sech&sup2; is optimal. Just change the coil current ratios.
+          </p>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Thruster</TableHead>
+                <TableHead className="text-right">Current Nozzle</TableHead>
+                <TableHead className="text-right">Plume Angle</TableHead>
+                <TableHead className="text-right">sech&sup2; Gain</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {[
+                { name: 'SPT-140 (Hall)', nozzle: 'Helmholtz', angle: '45\u00B0', gain: '+20.3%' },
+                { name: 'VX-200 (VASIMR)', nozzle: 'Gaussian', angle: '30\u00B0', gain: '+9.2%' },
+                { name: 'X3 (nested Hall)', nozzle: 'Helmholtz', angle: '40\u00B0', gain: '+16.2%' },
+                { name: 'AF-MPD', nozzle: 'Solenoid', angle: '60\u00B0', gain: '+33.3%' },
+              ].map((row) => (
+                <TableRow key={row.name}>
+                  <TableCell className="font-medium">{row.name}</TableCell>
+                  <TableCell className="text-right text-slate-400">{row.nozzle}</TableCell>
+                  <TableCell className="text-right text-slate-400">{row.angle}</TableCell>
+                  <TableCell className="text-right text-green-400 font-semibold">{row.gain}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="text-cyan-400 font-bold text-lg">Coil Ratio</p>
+              <p className="text-slate-300">Center: I&#8320;</p>
+              <p className="text-slate-400">Side: 0.420 &times; I&#8320;</p>
+              <p className="text-slate-500 text-xs">= sech&sup2;(1)</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="text-green-400 font-bold text-lg">$50K Test</p>
+              <p className="text-slate-300">Same thruster, same gas</p>
+              <p className="text-slate-400">Just change currents</p>
+              <p className="text-slate-500 text-xs">6&ndash;12 months</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="text-amber-400 font-bold text-lg">$1B+/yr</p>
+              <p className="text-slate-300">Market value created</p>
+              <p className="text-slate-400">Every satellite thruster</p>
+              <p className="text-slate-500 text-xs">Software update</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Predictions */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
           <div className="flex items-center gap-2">
             <CardTitle className="text-base">Falsifiable Predictions</CardTitle>
-            <Badge variant="outline" className="text-amber-400 border-amber-600">5 predictions</Badge>
+            <Badge variant="outline" className="text-amber-400 border-amber-600">11 predictions</Badge>
           </div>
         </CardHeader>
         <CardContent>
@@ -501,6 +606,12 @@ export default function WarpBubbleTab() {
                 { pred: 'Shape function = tanh (bounded by 1)', test: 'Compare to Alcubierre top-hat' },
                 { pred: 'Energy ~ \u03C3\u00B3/\u03B4 (kink scaling)', test: 'Numerical \u03C3 field simulation' },
                 { pred: 'Hydrogen abundance sufficient for raw material', test: '73% of baryonic mass is hydrogen' },
+                { pred: 'sech\u00B2 nozzle > Gaussian thrust/watt', test: 'Lab bench A/B test, $50K (gap128)' },
+                { pred: 'Plume divergence smaller with sech\u00B2', test: 'Langmuir probe sweep (gap129)' },
+                { pred: 'Ion energy has sharper cutoff (tanh\u00B2)', test: 'Retarding potential analyzer (gap129)' },
+                { pred: 'Thrust variance lower (bounded)', test: 'High-bandwidth thrust stand (gap129)' },
+                { pred: 'sech\u00B2 advantage increases with plume angle', test: 'Compare MPD > Hall > VASIMR (gap129)' },
+                { pred: '0.001c achievable with sech\u00B2 fusion nozzle', test: 'MR = 2.77 at 30,000s Isp (gap128)' },
               ].map((row, i) => (
                 <TableRow key={i}>
                   <TableCell className="font-mono text-slate-500">{i + 1}</TableCell>
@@ -531,11 +642,13 @@ export default function WarpBubbleTab() {
               { script: 'gap125', label: 'Warp bubble' },
               { script: 'gap126', label: 'Magnetic shell' },
               { script: 'gap127', label: 'Propulsion' },
+              { script: 'gap128', label: 'Test satellite' },
+              { script: 'gap129', label: 'VASIMR/Hall nozzle' },
             ].map((item, i) => (
               <span key={item.script} className="flex items-center gap-1">
                 <Badge variant="outline" className="text-xs">{item.script}</Badge>
                 <span className="text-slate-400">{item.label}</span>
-                {i < 9 && <span className="text-slate-600 mx-1">&rarr;</span>}
+                {i < 11 && <span className="text-slate-600 mx-1">&rarr;</span>}
               </span>
             ))}
           </div>

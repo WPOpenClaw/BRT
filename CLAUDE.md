@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **156 gap scripts + 8 utility** (164 total root Python files)
+- **158 gap scripts + 8 utility** (166 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -39,7 +39,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Cross-verification protocol:** Geometry→BRT→SL2Cfoam: 3 independent paths; orchestrator 42s truth cycle (gap118, 42/42 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
-- **Pipeline:** 1475+/1475+ verified tests across gap35-127.
+- **Pipeline:** 1525+/1525+ verified tests across gap35-129.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -135,6 +135,8 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Warp bubble hydrogen geometry** | **gap125** | **28/28** | **f_BRT=tanh(sigma/sigma*); g_tt>0 ALWAYS; no exotic matter; wall=CPT H-Hbar boundary; 73% of universe** |
 | **Warp magnetic confinement** | **gap126** | **32/32** | **B(r)=B_0*sech^2((r-R)/delta); spherical tokamak; 60-coil C60 Buckyball; ramscoop dual-purpose; White's principle** |
 | **Sub-warp propulsion** | **gap127** | **23/23** | **0.5c@MR=2.1; 0.9c@MR=3.9; hybrid fusion+ramscoop+annihilation; ISM H fuel; Alpha Centauri 2.1yr@0.9c** |
+| **Engine test satellite** | **gap128** | **24/24** | **4-phase roadmap: lab $100K→CubeSat $2M→deep space 0.001c→interstellar 0.01c; sech² nozzle A/B test; TRL 8-9** |
+| **VASIMR sech² nozzle** | **gap129** | **26/26** | **VASIMR/Hall/MPD use wrong nozzle; sech² derived-optimal; +20% Hall, +9% VASIMR; $50K lab test; coil ratio=sech²(1)=0.420** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
