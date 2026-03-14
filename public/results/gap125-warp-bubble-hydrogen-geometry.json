@@ -1,0 +1,59 @@
+{
+  "script": "gap125_warp_bubble_hydrogen_geometry.py",
+  "status": "EXPLORATORY",
+  "description": "Warp bubble geometry from hydrogen via orchestrator sequence",
+  "passed": 28,
+  "failed": 0,
+  "total": 28,
+  "bubble_geometry": {
+    "shape_function": "sigma(r) = sigma_wall * tanh((R-r)/delta)",
+    "sigma_wall": 1.098612,
+    "delta_s_wall": 0.8,
+    "metric_g_tt": "1 - tanh(|sigma|) > 0 always",
+    "metric_g_rr": "cosh^2(sigma)",
+    "wall_type": "CPT domain wall (matter-antimatter boundary)"
+  },
+  "energy_budget_1m": {
+    "nuclear_wall_J": 1.3444016930740904e+60,
+    "atomic_wall_J": 2.5405520139274585e+55,
+    "h_hbar_pairs_nuclear": 4.4696270415882945e+69,
+    "solar_years_nuclear": 1.112807712858633e+26
+  },
+  "hydrogen_connection": {
+    "abundance": 0.73,
+    "specification_bits": 11,
+    "annihilation_gev": 1.8776,
+    "assembly_ev": 13.598
+  },
+  "key_constants": {
+    "sigma_star": 1.098612,
+    "cosh_star": 1.6667,
+    "vertex_norm": 4.208333333333333,
+    "ricci_coeff": 6,
+    "compression": 450,
+    "eigenvalues": [
+      4.0,
+      1.7320508075688772,
+      -1.7320508075688772
+    ]
+  },
+  "predictions": [
+    "BRT warp bubble has POSITIVE energy (no exotic matter)",
+    "Bubble wall is matter-antimatter boundary (CPT domain wall)",
+    "Bubble shape function is tanh (bounded by 1)",
+    "Wall energy ~ sigma_wall^3 / delta (kink scaling)",
+    "Hydrogen abundance sufficient for bubble raw material"
+  ],
+  "connections": {
+    "gap37": "tanh = UNIQUE bounded composition",
+    "gap49": "CPT = Poincare isometry, sigma -> -sigma",
+    "gap85": "Lagrangian L = (1/2)(d sigma)^2 - V_0 tanh^2(sigma)",
+    "gap95": "Emergence at 0.800",
+    "gap96": "g_tt = 1 - tanh(sigma), no singularity",
+    "gap101": "PG(2,F_3) eigenvalues {4, +/-sqrt(3)}",
+    "gap117": "450x compression, vertex norm 101/24",
+    "gap119": "4+1 Pascal loop orchestrator",
+    "gap123": "Matter replicator energy budget",
+    "gap124": "Hydrogen = 11 bits, 0 eV net"
+  }
+}
