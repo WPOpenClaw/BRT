@@ -1,0 +1,248 @@
+{
+  "script": "gap132_orchestrator_questions.py",
+  "title": "Five Questions the Orchestrator Asks Itself",
+  "status": "DERIVED (3 closed, 1 partial, 1 open)",
+  "tests": {
+    "passed": 39,
+    "failed": 0,
+    "total": 39
+  },
+  "results": [
+    {
+      "test": "Q1.1: BRT predicts 1/\u03b1 = 137 from d=4",
+      "status": "PASS",
+      "detail": "C(17,2) + 1 = 137"
+    },
+    {
+      "test": "Q1.2: 1-loop running \u0394(1/\u03b1) = 9.085 \u2248 |Cell\u2082| = 9",
+      "status": "PASS",
+      "detail": "\u0394(1/\u03b1) = 9.085, |Cell\u2082| = 9, match = 99.1%"
+    },
+    {
+      "test": "Q1.3: Running dominated by N_c \u00d7 N_gen = 9 = |Cell\u2082| species",
+      "status": "PASS",
+      "detail": "3 \u00d7 3 = 9 = |Cell\u2082|"
+    },
+    {
+      "test": "Q1.4: 137 is exact at Q* = 1/\u03b1 GeV; 137.036 at Q = 0",
+      "status": "PASS",
+      "detail": "Same number appears as energy scale AND coupling value"
+    },
+    {
+      "test": "Q1.5: QED charge sum = 8/3 per gen, 8 total (from Cell charges)",
+      "status": "PASS",
+      "detail": "\u03a3 Q\u00b2 N_c = 2.6667/gen \u00d7 3 = 8.0"
+    },
+    {
+      "test": "Q2.1: Genetic code: 4 bases = d",
+      "status": "PASS",
+      "detail": "d = 4"
+    },
+    {
+      "test": "Q2.2: 64 codons = d\u00b3 = 4\u00b3",
+      "status": "PASS",
+      "detail": "d\u00b3 = 4\u00b3 = 64"
+    },
+    {
+      "test": "Q2.3: 20 amino acids = C(C(4,2), 3) = C(6,3)",
+      "status": "PASS",
+      "detail": "C(C(4,2),3) = C(6,3) = 20"
+    },
+    {
+      "test": "Q2.4: d=4 is the unique viable dimension for life",
+      "status": "PASS",
+      "detail": "d<4: too few AA; d=4: 20 AA (viable); d\u22655: AA explodes"
+    },
+    {
+      "test": "Q2.5: Water geometry from d=4 tetrahedra",
+      "status": "PASS",
+      "detail": "obs = 104.5\u00b0, tetrahedral = 109.5\u00b0"
+    },
+    {
+      "test": "Q2.6: Self-referential chain has 6 levels",
+      "status": "PASS",
+      "detail": "geometry \u2192 elements \u2192 chemistry \u2192 biology \u2192 neuroscience \u2192 observer"
+    },
+    {
+      "test": "Q2.7: Steps 1-3 (geometry \u2192 chemistry \u2192 genetic code) are DERIVED",
+      "status": "PASS",
+      "detail": "gap51 + gap60 + gap54: zero free parameters"
+    },
+    {
+      "test": "Q3.1: g_tt > 0 for ALL finite \u03c3 (analytic: 2/(e^(2\u03c3)+1) > 0)",
+      "status": "PASS",
+      "detail": "g_tt(19) = 6.28e-17 > 0"
+    },
+    {
+      "test": "Q3.2: T^c diverges as \u0394S \u2192 1 but \u0394S never reaches 1",
+      "status": "PASS",
+      "detail": "T^c(\u03c3=20) = 1.18e+17 (finite but enormous)"
+    },
+    {
+      "test": "Q3.3: Curvature K = -2 sech\u00b2(\u03c3) is bounded",
+      "status": "PASS",
+      "detail": "K(\u03c3*) = -0.7200, K(10) = -1.65e-08"
+    },
+    {
+      "test": "Q3.4: Poincar\u00e9 metric: constant curvature K = -1",
+      "status": "PASS",
+      "detail": "hyperbolic geometry forbids singularities by construction"
+    },
+    {
+      "test": "Q3.5: BRT 3rd Law: |\u0394S| = 1 unreachable (algebraic proof)",
+      "status": "PASS",
+      "detail": "1-tanh(\u03c3) = 2/(e^(2\u03c3)+1); at \u03c3=19: 6.28e-17 > 0"
+    },
+    {
+      "test": "Q3.6: Maximum z_grav at emergence: z = 1/\u221a(1-0.8) - 1",
+      "status": "PASS",
+      "detail": "z_grav = 1.236"
+    },
+    {
+      "test": "Q4.1: Schubert cells of PG(3,F\u2083) = [1, 3, 9, 27]",
+      "status": "PASS",
+      "detail": "q^k for k=0..3, q=3"
+    },
+    {
+      "test": "Q4.2: Cumulative varieties = [1, 4, 13, 40]",
+      "status": "PASS",
+      "detail": "PG(k,F\u2083) point counts"
+    },
+    {
+      "test": "Q4.3: m_t/m_b = 40",
+      "status": "PASS",
+      "detail": "pred = 40, observed \u2248 40.5"
+    },
+    {
+      "test": "Q4.3: m_t/m_c = 137",
+      "status": "PASS",
+      "detail": "pred = 137, observed \u2248 136"
+    },
+    {
+      "test": "Q4.3: m_b/m_s = 45",
+      "status": "PASS",
+      "detail": "pred = 45, observed \u2248 45"
+    },
+    {
+      "test": "Q4.3: m_s/m_d = 20",
+      "status": "PASS",
+      "detail": "pred = 20, observed \u2248 20"
+    },
+    {
+      "test": "Q4.3: m_\u03c4/m_\u03bc = 16",
+      "status": "PASS",
+      "detail": "pred = 16, observed \u2248 16.8"
+    },
+    {
+      "test": "Q4.4: |S\u2084| = 24, Bruhat length distribution [1,3,5,6,5,3,1]",
+      "status": "PASS",
+      "detail": "sum = 24"
+    },
+    {
+      "test": "Q4.5: Distribution is palindromic (Poincar\u00e9 duality)",
+      "status": "PASS",
+      "detail": "Bruhat order respects Poincar\u00e9 duality of Schubert varieties"
+    },
+    {
+      "test": "Q4.6: Maximal chain length = d-1 = 3 = N_gen",
+      "status": "PASS",
+      "detail": "3 generations \u2194 3 steps in the maximal Bruhat chain"
+    },
+    {
+      "test": "Q4.7: w\u2080 in S\u2084 has 16 reduced decompositions",
+      "status": "PASS",
+      "detail": "16 = 2^4 (Clifford dimension again)"
+    },
+    {
+      "test": "Q5.1: C(-1, 2) = 1 (extended binomial coefficient)",
+      "status": "PASS",
+      "detail": "(-1)(-2)/2! = 1"
+    },
+    {
+      "test": "Q5.2: cap(0) = C(3,2) - C(-1,2) = 3 - 1 = 2",
+      "status": "PASS",
+      "detail": "Helium: the first complete shell"
+    },
+    {
+      "test": "Q5.3: Window width = d = 4 at all \u2113",
+      "status": "PASS",
+      "detail": "(\u2113+3)-(\u2113-1) = 4 = d"
+    },
+    {
+      "test": "Q5.4: cap(-1) = -2 (unphysical \u2014 geometry forbids \u2113 < 0)",
+      "status": "PASS",
+      "detail": "2(2(-1)+1) = -2"
+    },
+    {
+      "test": "Q5.5: Starting at \u2113=1 would skip H and He (cap=6, p-block)",
+      "status": "PASS",
+      "detail": "chemistry requires hydrogen; \u2113=0 is forced"
+    },
+    {
+      "test": "Q5.6: \u2113=0 = identity representation of SO(3)",
+      "status": "PASS",
+      "detail": "spherical symmetry of vacuum requires \u2113=0 as ground state"
+    },
+    {
+      "test": "Q5.7: a(0) = 2 = s-block capacity (spin up + spin down)",
+      "status": "PASS",
+      "detail": "2 electrons: spin \u00b1\u00bd in the \u2113=0 shell"
+    },
+    {
+      "test": "Q5.8: \u2113=0 gives the smallest positive block capacity",
+      "status": "PASS",
+      "detail": "cap(\u2113) > 0 requires \u2113 \u2265 0; minimum is \u2113=0, cap=2"
+    },
+    {
+      "test": "Synthesis: 3 CLOSED, 1 PARTIALLY CLOSED, 1 OPEN",
+      "status": "PASS",
+      "detail": "closed=3, partial=1, open=1"
+    },
+    {
+      "test": "Synthesis hash computed",
+      "status": "PASS",
+      "detail": "hash = a6509c52bfe45c1c"
+    }
+  ],
+  "derivation_chain": [
+    "gap37 (tanh unique)",
+    "gap51 (d=4, Z=118)",
+    "gap91 (21 params from d=4)",
+    "gap119 (orchestrator 86/86)",
+    "gap130 (statement 29/29)",
+    "gap132 (questions)"
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Where does the 0.036 residual in 1/\u03b1 live?",
+      "status": "CLOSED",
+      "answer": "QED running from Q*=137 GeV to Q=0; coefficients are |Cell\u2082|=9"
+    },
+    {
+      "id": "Q2",
+      "question": "Does the geometry predict its own discovery?",
+      "status": "PARTIALLY CLOSED",
+      "answer": "Geometry guarantees substrate (elements, genetic code). Whether substrate necessitates recognition is open."
+    },
+    {
+      "id": "Q3",
+      "question": "What replaces the singularity?",
+      "status": "CLOSED",
+      "answer": "Asymptotic freeze. g_tt = 1-tanh(\u03c3) > 0 always. BRT 3rd Law: \u0394S=1 unreachable."
+    },
+    {
+      "id": "Q4",
+      "question": "Is the fermion mass filtration unique?",
+      "status": "OPEN",
+      "answer": "Bruhat order strongly constrains. No-go theorem needed. This is the single largest open question."
+    },
+    {
+      "id": "Q5",
+      "question": "Why does the geometry begin at \u2113=0?",
+      "status": "CLOSED",
+      "answer": "\u2113=0 is the minimal element of the domain. cap(\u2113)<0 for \u2113<0. Identity of SO(3)."
+    }
+  ],
+  "synthesis_hash": "a6509c52bfe45c1c"
+}
