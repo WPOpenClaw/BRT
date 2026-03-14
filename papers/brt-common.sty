@@ -1,0 +1,51 @@
+% brt-common.sty — Shared macros for BRT paper suite
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{brt-common}[2026/03/14 BRT Common Macros]
+
+% ── Packages ──
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{mathtools}
+\RequirePackage{booktabs}
+\RequirePackage{hyperref}
+\RequirePackage{cleveref}
+
+% ── Theorem environments ──
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+% ── BRT-specific notation ──
+\newcommand{\DS}{\Delta S}                    % Bounded observable
+\newcommand{\PG}{\mathrm{PG}(2,\mathbb{F}_3)} % Projective plane
+\newcommand{\PGL}{\mathrm{PGL}(3,\mathbb{F}_3)} % Projective linear group
+\newcommand{\Fthree}{\mathbb{F}_3}            % Field of order 3
+\newcommand{\Scell}[1]{\Sigma_{#1}}           % Schubert cell
+\newcommand{\sech}{\operatorname{sech}}        % Hyperbolic secant
+
+% ── Coupling constants ──
+\newcommand{\swsq}{\sin^2\!\theta_W}          % Weinberg angle
+\newcommand{\alphainv}{1/\alpha}               % Fine structure inverse
+
+% ── PMNS notation ──
+\newcommand{\thij}[2]{\theta_{#1#2}}          % Mixing angle
+\newcommand{\dCP}{\delta_\mathrm{CP}}          % CP phase
+\newcommand{\sinsq}[1]{\sin^2\!#1}            % sin squared
+\newcommand{\PMNS}{U_\mathrm{PMNS}}           % PMNS matrix
+\newcommand{\CKM}{V_\mathrm{CKM}}             % CKM matrix
+\newcommand{\NuFIT}{\textsc{NuFIT}}            % NuFIT reference
+
+% ── Cosmology ──
+\newcommand{\OmL}{\Omega_\Lambda}              % Dark energy density
+\newcommand{\OmDM}{\Omega_\mathrm{DM}}         % Dark matter density
+\newcommand{\Omb}{\Omega_b}                    % Baryon density
+\newcommand{\Hubble}{H_0}                     % Hubble constant
+\newcommand{\Mpl}{M_\mathrm{Pl}}              % Planck mass
+\newcommand{\Mstar}{M_*}                      % BRT scale
+
+% ── Combinatorics ──
+\newcommand{\Comb}[2]{\binom{#1}{#2}}         % Binomial coefficient
+
+% ── Script references ──
+\newcommand{\gapref}[1]{\texttt{gap#1}}        % Reference to gap script
