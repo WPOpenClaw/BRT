@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
-import { Sparkles, Radio, Waves, Rocket, AudioWaveform, BarChart3, Brain, Link } from 'lucide-react';
+import { Sparkles, Radio, Waves, Rocket, AudioWaveform, FlaskConical, Telescope, CheckCircle } from 'lucide-react';
 import { predictionsData } from '../../data/datasets';
 import { DerivationBadge } from '../ui/derivation-badge';
 
@@ -38,7 +38,7 @@ export default function HomeTab() {
             The unique composition law is tanh, the unique metric is Poincar&eacute;,
             and d=4 is forced by d&sup2;=2&sup1;. The projective plane PG(2,F&sub3;)
             provides the internal geometry: Schubert cells [1,3,9] yield SU(3)&times;SU(2)&times;U(1).
-            Zero free parameters for derived chains. 136 scripts, 1156+ verified tests.
+            Zero free parameters for derived chains. 159 scripts, 1319+ verified tests.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -169,44 +169,26 @@ export default function HomeTab() {
         </CardContent>
       </Card>
 
-      {/* Coming Soon Cards */}
+      {/* What's Next */}
       <div>
-        <h2 className="text-lg font-semibold text-slate-200 mb-4">Future Expansions</h2>
+        <h2 className="text-lg font-semibold text-slate-200 mb-4">What&rsquo;s Next</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/5 to-purple-600/5 group-hover:from-indigo-600/10 group-hover:to-purple-600/10 transition-colors" />
+            <div className="absolute inset-0 bg-gradient-to-r from-rose-600/5 to-pink-600/5 group-hover:from-rose-600/10 group-hover:to-pink-600/10 transition-colors" />
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Link size={18} className="text-indigo-400" />
-                  <CardTitle className="text-sm">Replicator Chain Simulator</CardTitle>
+                  <Telescope size={18} className="text-rose-400" />
+                  <CardTitle className="text-sm">Experimental Verification</CardTitle>
                 </div>
-                <Badge variant="outline" className="text-indigo-400 border-indigo-600">Coming Soon</Badge>
+                <Badge variant="outline" className="text-rose-400 border-rose-600">2028&ndash;29</Badge>
               </div>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                Trace the full energy&rarr;matter pipeline from Planck-scale fluctuations
-                to biological self-replicators. Each stage governed by R, C, and &Delta;S.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 to-teal-600/5 group-hover:from-emerald-600/10 group-hover:to-teal-600/10 transition-colors" />
-            <CardHeader className="relative">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <BarChart3 size={18} className="text-emerald-400" />
-                  <CardTitle className="text-sm">Multi-Domain MCMC Fitting</CardTitle>
-                </div>
-                <Badge variant="outline" className="text-emerald-400 border-emerald-600">Coming Soon</Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="relative">
-              <p className="text-xs text-slate-400">
-                Fit BRT parameters (&alpha;, &beta;, &Phi;) simultaneously across cosmology,
-                galaxy rotation, and neutron star data using Markov Chain Monte Carlo.
+                r = 0.0035 &plusmn; 0.0002 awaits LiteBIRD / CMB-S4 B-mode polarisation data.
+                12 falsifiable predictions registered with SHA256 hash (gap105).
+                One clean measurement kills or confirms the theory.
               </p>
             </CardContent>
           </Card>
@@ -216,35 +198,57 @@ export default function HomeTab() {
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Brain size={18} className="text-amber-400" />
-                  <CardTitle className="text-sm">Proto-Conscious AGI Alignment Layer</CardTitle>
+                  <FlaskConical size={18} className="text-amber-400" />
+                  <CardTitle className="text-sm">Fermion Mass Uniqueness</CardTitle>
                 </div>
-                <Badge variant="outline" className="text-amber-400 border-amber-600">Coming Soon</Badge>
+                <Badge variant="outline" className="text-amber-400 border-amber-600">Open</Badge>
               </div>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                Explore how BRT&rsquo;s coherence threshold maps to artificial general intelligence
-                alignment. When C_e crosses 0.8 in a neural network, emergence becomes inevitable.
+                gap72 derives all 9 SM fermion masses from Schubert filtration at zero free
+                parameters. Bruhat order on S&#8324; forces the assignment (gap100). Formal
+                no-go theorem proving uniqueness of filtration weights still needed.
               </p>
             </CardContent>
           </Card>
 
           <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-r from-rose-600/5 to-pink-600/5 group-hover:from-rose-600/10 group-hover:to-pink-600/10 transition-colors" />
+            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/5 to-purple-600/5 group-hover:from-indigo-600/10 group-hover:to-purple-600/10 transition-colors" />
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <AudioWaveform size={18} className="text-rose-400" />
-                  <CardTitle className="text-sm">Gravitational Wave Echo Predictor</CardTitle>
+                  <AudioWaveform size={18} className="text-indigo-400" />
+                  <CardTitle className="text-sm">n_eff Scale Dependence</CardTitle>
                 </div>
-                <Badge variant="outline" className="text-rose-400 border-rose-600">Coming Soon</Badge>
+                <Badge variant="outline" className="text-indigo-400 border-indigo-600">Open</Badge>
               </div>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                BRT predicts detectable echoes from coherent black hole cores. Configure mass,
-                spin, and &Delta;S saturation to generate echo templates for LIGO/LISA comparison.
+                n_eff = C(4,2) = 6 at galactic scale, ~15 at cosmological. The transition
+                between regimes requires sl2cfoam-next numerical verification on dedicated
+                hardware. EPRL geometric foam (gap117) provides the framework.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 to-teal-600/5 group-hover:from-emerald-600/10 group-hover:to-teal-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <CheckCircle size={18} className="text-emerald-400" />
+                  <CardTitle className="text-sm">Independent Reproduction</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-emerald-400 border-emerald-600">Ready</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                159 self-contained scripts, 1319+ tests, 119/119 pipeline PASS. Clone the repo,
+                run the pipeline, check the numbers against public data (NIST/CODATA/Planck/NuFIT).
+                If the numbers match on your hardware, the physics is independently verified.
               </p>
             </CardContent>
           </Card>
