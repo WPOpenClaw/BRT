@@ -1,27 +1,13 @@
 {
-  "timestamp": "2026-03-14T17:44:36.726814+00:00",
+  "timestamp": "2026-03-14T20:40:08.591182+00:00",
   "tier": "custom",
-  "total_elapsed_seconds": 0.3,
+  "total_elapsed_seconds": 0.2,
   "scripts": [
     {
-      "script": "gap104_convergence_band.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.1,
-      "log_file": "gap104_convergence_band.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap92_quantum_geometry.py",
+      "script": "gap87_pmns_schubert.py",
       "returncode": 0,
       "elapsed_seconds": 0.0,
-      "log_file": "gap92_quantum_geometry.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap94_gauge_dynamics.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.1,
-      "log_file": "gap94_gauge_dynamics.log",
+      "log_file": "gap87_pmns_schubert.log",
       "status": "PASS"
     },
     {
@@ -32,21 +18,21 @@
       "status": "PASS"
     },
     {
-      "script": "gap89_coupling_unification.py",
+      "script": "gap94_gauge_dynamics.py",
       "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap89_coupling_unification.log",
+      "elapsed_seconds": 0.1,
+      "log_file": "gap94_gauge_dynamics.log",
       "status": "PASS"
     },
     {
-      "script": "gap99_periodic_table_complete.py",
+      "script": "gap92_quantum_geometry.py",
       "returncode": 0,
       "elapsed_seconds": 0.0,
-      "log_file": "gap99_periodic_table_complete.log",
+      "log_file": "gap92_quantum_geometry.log",
       "status": "PASS"
     }
   ],
-  "passed": 6,
+  "passed": 4,
   "failed": 0,
   "skipped": 0,
   "verified": false

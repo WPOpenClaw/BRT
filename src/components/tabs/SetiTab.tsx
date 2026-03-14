@@ -5,8 +5,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, ReferenceLine, PieChart, Pie, Cell,
+  ScatterChart, Scatter, ZAxis,
 } from 'recharts';
 import { DerivationBadge } from '../ui/derivation-badge';
+import { usePipelineResult } from '../../hooks/usePipelineResult';
+import setiTargetFallback from '../../data/python-results/seti-target-list.json';
 
 // Galaxy partition data from SPARC
 const partitionData = [
@@ -56,7 +59,48 @@ const setiTiers = [
 
 const COLORS = ['#ef4444', '#22c55e'];
 
+interface TargetCandidate {
+  rank: number;
+  name: string;
+  system: string;
+  score: number;
+  filter_stages: number;
+  mass: number;
+  density: number;
+  period: number;
+  dist_pc: number;
+  n_planets: number;
+  teff: number;
+  feh: number;
+  in_hz: boolean;
+  feni_core: boolean;
+  d4_system: boolean;
+  period_near_28: boolean;
+}
+
+interface FilterStage {
+  stage: number;
+  name: string;
+  description: string;
+}
+
 export default function SetiTab() {
+  const { data: targetData } = usePipelineResult('seti-target-list', setiTargetFallback);
+  // Scatter data for score vs period chart
+  const scatterFull = useMemo(() => {
+    if (!targetData.top_candidates) return [];
+    return targetData.top_candidates
+      .filter((c: TargetCandidate) => c.filter_stages === 5)
+      .map((c: TargetCandidate) => ({ period: c.period, score: c.score, mass: c.mass, name: c.name }));
+  }, [targetData]);
+
+  const scatterPartial = useMemo(() => {
+    if (!targetData.top_candidates) return [];
+    return targetData.top_candidates
+      .filter((c: TargetCandidate) => c.filter_stages < 5)
+      .map((c: TargetCandidate) => ({ period: c.period, score: c.score, mass: c.mass, name: c.name }));
+  }, [targetData]);
+
   // BRT zone radial profile
   const zoneProfile = useMemo(() => {
     const pts = [];
@@ -389,6 +433,249 @@ export default function SetiTab() {
         </CardContent>
       </Card>
 
+      {/* ═══════════════════════════════════════════════════ */}
+      {/* Fe-Ni SETI TARGET LIST (gap138) */}
+      {/* ═══════════════════════════════════════════════════ */}
+
+      <Card className="bg-slate-900 border-slate-700 border-l-4 border-l-indigo-500">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-xl text-indigo-400">
+              Fe-Ni Geometric Target List — 29 Rocky Candidates
+            </CardTitle>
+            <div className="flex gap-2">
+              <DerivationBadge status="derived" />
+              <Badge variant="outline" className="text-emerald-400 border-emerald-500/30">
+                gap138 · 52/52 PASS
+              </Badge>
+            </div>
+          </div>
+          <p className="text-sm text-slate-400 mt-2">
+            NASA Exoplanet Archive (pscomppars, 2026-03-14). 5-stage Fe-Ni filter +
+            d=4 geometric pattern matching. Kepler-220 d emerges as #1 candidate
+            with P ≈ 28 = C(2d,2) days and d=4 system architecture.
+          </p>
+        </CardHeader>
+      </Card>
+
+      {/* Target list summary cards */}
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            {[
+              { label: 'Candidates Scanned', value: targetData.summary.total_scanned, sub: 'from NASA archive' },
+              { label: 'Full Filter Pass', value: targetData.summary.full_pass, sub: '5/5 stages' },
+              { label: 'Fe-Ni Density', value: targetData.summary.feni_density, sub: '4.8–5.8 g/cm³' },
+              { label: 'd=4 Systems', value: targetData.summary.d4_systems, sub: '4-planet architecture' },
+              { label: 'Top Score', value: targetData.top_candidates[0]?.score.toFixed(3) || '—', sub: 'Kepler-220 d' },
+            ].map(({ label, value, sub }) => (
+              <Card key={label} className="bg-slate-900 border-slate-700">
+                <CardContent className="pt-4 pb-3 text-center">
+                  <p className="text-2xl font-bold text-indigo-400">{value}</p>
+                  <p className="text-sm font-medium text-slate-300">{label}</p>
+                  <p className="text-xs text-slate-500">{sub}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Kepler-220 d Deep Analysis */}
+          <Card className="bg-slate-900 border-slate-700 border-l-4 border-l-emerald-500">
+            <CardHeader>
+              <CardTitle className="text-base text-emerald-400">
+                Kepler-220 d — Top Candidate Deep Analysis
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="bg-slate-800 rounded-lg p-3">
+                  <p className="text-xs text-slate-500">Period</p>
+                  <p className="text-lg font-bold text-emerald-400">28.122 d</p>
+                  <p className="text-xs text-slate-400">≈ C(2d,2) = 28 (0.4% dev)</p>
+                  <p className="text-xs text-slate-500">= Z(Ni) = C(8,2)</p>
+                </div>
+                <div className="bg-slate-800 rounded-lg p-3">
+                  <p className="text-xs text-slate-500">System</p>
+                  <p className="text-lg font-bold text-emerald-400">4 planets</p>
+                  <p className="text-xs text-slate-400">= d = 4 (exact)</p>
+                  <p className="text-xs text-slate-500">BRT generating dimension</p>
+                </div>
+                <div className="bg-slate-800 rounded-lg p-3">
+                  <p className="text-xs text-slate-500">Density</p>
+                  <p className="text-lg font-bold text-emerald-400">5.28 g/cm³</p>
+                  <p className="text-xs text-slate-400">Fe-Ni core differentiated</p>
+                  <p className="text-xs text-slate-500">Earth = 5.51 g/cm³</p>
+                </div>
+                <div className="bg-slate-800 rounded-lg p-3">
+                  <p className="text-xs text-slate-500">Host Star</p>
+                  <p className="text-lg font-bold text-emerald-400">K-type (4632 K)</p>
+                  <p className="text-xs text-slate-400">[Fe/H] = −0.174</p>
+                  <p className="text-xs text-slate-500">558 ly, 6 Gyr age</p>
+                </div>
+              </div>
+              {targetData.kepler220d && (
+                <div className="bg-slate-800/50 rounded-lg p-4">
+                  <p className="text-sm font-medium text-slate-300 mb-2">Geometric Coincidences</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
+                    {targetData.kepler220d.geometric_coincidences.map((c: string, i: number) => (
+                      <div key={i} className="flex items-start gap-2 text-xs">
+                        <span className="text-emerald-400 mt-0.5">●</span>
+                        <span className="text-slate-300">{c}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Score vs Period scatter */}
+          <Card className="bg-slate-900 border-slate-700">
+            <CardHeader>
+              <CardTitle className="text-base">Geometric Score vs Orbital Period</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={280}>
+                <ScatterChart>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                  <XAxis dataKey="period" name="Period (d)" stroke="#94a3b8" tick={{ fontSize: 11 }}
+                    label={{ value: 'Period (days)', position: 'insideBottom', offset: -2, fill: '#94a3b8', fontSize: 11 }}
+                    scale="log" domain={[0.1, 100]} />
+                  <YAxis dataKey="score" name="Score" stroke="#94a3b8" tick={{ fontSize: 11 }}
+                    label={{ value: 'Geometric Score', angle: -90, position: 'insideLeft', fill: '#94a3b8', fontSize: 11 }} />
+                  <ZAxis dataKey="mass" range={[40, 200]} name="Mass (M⊕)" />
+                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569' }}
+                    formatter={(value: number, name: string) => [
+                      typeof value === 'number' ? value.toFixed(3) : value,
+                      name
+                    ]}
+                    labelFormatter={(label) => `Period: ${label}d`} />
+                  <ReferenceLine x={28} stroke="#22c55e" strokeDasharray="5 5"
+                    label={{ value: 'C(2d,2)=28', fill: '#22c55e', fontSize: 10, position: 'top' }} />
+                  <Scatter name="5/5 filter" data={scatterFull} fill="#22c55e" />
+                  <Scatter name="<5 filter" data={scatterPartial} fill="#6366f1" />
+                </ScatterChart>
+              </ResponsiveContainer>
+              <p className="text-xs text-slate-500 mt-1">
+                Green: full 5-stage filter pass. Purple: partial filter. Vertical line: P = 28 = C(2d,2).
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Ranked Target Table */}
+          <Card className="bg-slate-900 border-slate-700">
+            <CardHeader>
+              <CardTitle className="text-base">Ranked SETI Target List (Top 15)</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="w-12">#</TableHead>
+                      <TableHead>Name</TableHead>
+                      <TableHead className="text-right">Score</TableHead>
+                      <TableHead className="text-right">Filter</TableHead>
+                      <TableHead className="text-right">M/M⊕</TableHead>
+                      <TableHead className="text-right">ρ (g/cm³)</TableHead>
+                      <TableHead className="text-right">P (d)</TableHead>
+                      <TableHead className="text-right">d (pc)</TableHead>
+                      <TableHead className="text-center">Flags</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {targetData.top_candidates.map((c: TargetCandidate) => (
+                      <TableRow key={c.name} className={c.rank === 1 ? 'bg-emerald-900/20' : ''}>
+                        <TableCell className="font-bold">
+                          {c.rank === 1 ? (
+                            <span className="text-emerald-400">{c.rank}</span>
+                          ) : c.rank}
+                        </TableCell>
+                        <TableCell className={`font-medium ${c.rank === 1 ? 'text-emerald-400' : ''}`}>
+                          {c.name}
+                        </TableCell>
+                        <TableCell className="text-right font-mono text-sm">
+                          {c.score.toFixed(3)}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <Badge variant="outline" className={
+                            c.filter_stages === 5 ? 'text-emerald-400 border-emerald-500/30' :
+                            c.filter_stages >= 4 ? 'text-blue-400 border-blue-500/30' :
+                            'text-slate-400 border-slate-500/30'
+                          }>{c.filter_stages}/5</Badge>
+                        </TableCell>
+                        <TableCell className="text-right font-mono text-sm">{c.mass.toFixed(3)}</TableCell>
+                        <TableCell className="text-right font-mono text-sm">{c.density.toFixed(2)}</TableCell>
+                        <TableCell className="text-right font-mono text-sm">{c.period.toFixed(1)}</TableCell>
+                        <TableCell className="text-right font-mono text-sm">{c.dist_pc.toFixed(1)}</TableCell>
+                        <TableCell className="text-center">
+                          <div className="flex gap-1 justify-center flex-wrap">
+                            {c.d4_system && <Badge variant="outline" className="text-emerald-400 border-emerald-500/30 text-[10px] px-1">d=4</Badge>}
+                            {c.period_near_28 && <Badge variant="outline" className="text-amber-400 border-amber-500/30 text-[10px] px-1">P≈28</Badge>}
+                            {c.feni_core && <Badge variant="outline" className="text-indigo-400 border-indigo-500/30 text-[10px] px-1">FeNi</Badge>}
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* 5-Stage Filter */}
+          <Card className="bg-slate-900 border-slate-700">
+            <CardHeader>
+              <CardTitle className="text-base">5-Stage Fe-Ni Filter</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-wrap gap-3">
+                {targetData.filter_stages.map((s: FilterStage) => (
+                  <div key={s.stage} className="bg-slate-800 rounded-lg p-3 flex-1 min-w-[180px]">
+                    <div className="flex items-center gap-2 mb-1">
+                      <Badge variant="outline" className="text-indigo-400 border-indigo-500/30">
+                        S{s.stage}
+                      </Badge>
+                      <span className="text-sm font-medium text-slate-300">{s.name}</span>
+                    </div>
+                    <p className="text-xs text-slate-500">{s.description}</p>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Kepler-220 d Predictions */}
+          {targetData.kepler220d && (
+            <Card className="bg-slate-900 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-base">Kepler-220 d — Falsifiable Predictions</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  {targetData.kepler220d.predictions.map((pred: string, i: number) => (
+                    <div key={i} className="flex items-start gap-2">
+                      <Badge variant="outline" className={
+                        i === 0 ? 'text-amber-400 border-amber-500/30 mt-0.5' :
+                        'text-slate-400 border-slate-500/30 mt-0.5'
+                      }>
+                        {pred.slice(0, 2)}
+                      </Badge>
+                      <span className={i === 0 ? 'text-amber-300' : ''}>
+                        {pred.slice(4)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-slate-500 mt-3">
+                  P1 is testable NOW — high-resolution spectroscopy of Kepler-220
+                  can measure [Ni/Fe] ratio.
+                </p>
+                <p className="text-xs text-slate-500 mt-1 font-mono">
+                  SHA256: {targetData.prediction_hash}
+                </p>
+              </CardContent>
+            </Card>
+          )}
+
       {/* Data sources */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
@@ -400,7 +687,8 @@ export default function SetiTab() {
           <p><strong>Kepler:</strong> Petigura+ 2013, PNAS 110, 19273; Dressing & Charbonneau 2015, ApJ 807, 45</p>
           <p><strong>Milky Way:</strong> Bland-Hawthorn & Gerhard 2016, ARA&A 54, 529</p>
           <p><strong>Metallicity:</strong> Genovali+ 2014, A&A 566, A37 (Cepheid gradient)</p>
-          <p><strong>Scripts:</strong> gap47a–g, gap48–48e | <strong>Paper:</strong> spacetime_sigma_fermi.tex</p>
+          <p><strong>NASA Exoplanet Archive:</strong> pscomppars table (2026-03-14), 29 rocky candidates</p>
+          <p><strong>Scripts:</strong> gap47a–g, gap48–48e, gap115–116, gap137–138</p>
         </CardContent>
       </Card>
     </div>
