@@ -63,6 +63,7 @@ const SetiTab = lazy(() => import('./components/tabs/SetiTab'));
 const FalsificationTab = lazy(() => import('./components/tabs/FalsificationTab'));
 const ToeAssessmentTab = lazy(() => import('./components/tabs/ToeAssessmentTab'));
 const WarpBubbleTab = lazy(() => import('./components/tabs/WarpBubbleTab'));
+const FeNiBridgeTab = lazy(() => import('./components/tabs/FeNiBridgeTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -119,6 +120,7 @@ const tabGroups = [
       { value: 'truthlibrary', label: 'Truth Library', icon: Library },
       { value: 'crossdomain', label: 'Cross-Domain', icon: GitCompare },
       { value: 'iron', label: 'Iron (Fe)', icon: Atom },
+      { value: 'feni', label: 'Fe-Ni Bridge', icon: Link },
       { value: 'constraints', label: 'Constraints', icon: Target },
       { value: 'derivations', label: 'Derivations & Math', icon: FunctionSquare },
       { value: 'stats', label: 'Stats & Exports', icon: BarChart3 },
@@ -281,6 +283,7 @@ export default function App() {
                   <TabsContent value="truthlibrary"><TruthLibraryTab /></TabsContent>
                   <TabsContent value="crossdomain"><CrossDomainTab /></TabsContent>
                   <TabsContent value="iron"><IronCrossDomainTab /></TabsContent>
+                  <TabsContent value="feni"><FeNiBridgeTab /></TabsContent>
                   <TabsContent value="constraints"><ConstraintsTab /></TabsContent>
                   <TabsContent value="derivations"><DerivationsTab /></TabsContent>
                   <TabsContent value="stats"><StatsExportsTab /></TabsContent>
