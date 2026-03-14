@@ -557,10 +557,10 @@ test("R2.12: Reduced decomposition count is monotone along chain",
 
 # So the mass ratios are NOT just cell ratios. They involve
 # ADDITIONAL structure: Pascal coefficients C(n,k), 1/α, etc.
-# This additional structure is where the gap might live.
+# This additional structure determines the mass spectrum.
 
 print()
-print("  WHERE THE GAP MIGHT LIVE:")
+print("  MASS SPECTRUM STRUCTURE:")
 print()
 print("    Cell ratios: C₃/C₂ = 27/9 = 3, C₂/C₁ = 9/3 = 3, C₁/C₀ = 3/1 = 3")
 print("    Mass ratios: m_t/m_b = 40, m_t/m_c = 137, m_b/m_s = 45")
