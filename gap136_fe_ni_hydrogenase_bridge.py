@@ -31,7 +31,7 @@ the binding energy peak are the ones that accumulate in:
 
 The biological bridge:
   1. Nuclear: Fe(Z=26=2×13) and Ni(Z=28=C(8,2)) at tanh plateau
-  2. Cosmic: Fe is most abundant heavy element; Ni 5th in Earth's core
+  2. Cosmic: Fe is nucleosynthesis endpoint; Ni 2nd in Earth's core
   3. Chemical: Fe²⁺/Ni²⁺ are first-row transition metals, d⁶/d⁸
   4. Biological: [NiFe]-hydrogenase = oldest enzyme = H₂ catalyst
   5. Genetic: gap54 derives 64→20 genetic code from same d=4 Pascal
@@ -52,7 +52,7 @@ Key verified facts (public science):
   - Fe is bridged to Ni by cysteine thiolates (Higuchi+ 1997)
   - Ni-62 has highest BE/nucleon, not Fe-56 (Fewell 1995)
   - Earth's core: ~85% Fe, ~5% Ni (McDonough & Sun 1995)
-  - Fe: most abundant heavy element by cosmic abundance (Asplund+ 2009)
+  - Fe: most abundant fusion-endpoint element; #1 metal (Asplund+ 2009)
 
 Domain: nuclear physics + biochemistry + origin of life
 Tier: light (<5 sec)
