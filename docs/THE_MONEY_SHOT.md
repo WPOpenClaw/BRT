@@ -576,7 +576,7 @@ The task now moves to the hands of others. The scripts are public. The predictio
 python gap119_orchestrator_full_chain.py    # 86/86 PASS — full chain
 python gap120_cmb_power_spectrum.py         # 23/23 PASS — CMB
 python gap91_geometric_closure.py           # 33/33 PASS — 21 params from d=4
-python gap51_z118_capstone.py               # 20/20 PASS — periodic table
+python gap51_z118_pascal_identity.py               # 20/20 PASS — periodic table
 python gap88_axiom_to_lagrangian.py         # 24/24 PASS — axioms → L
 python gap105_advance_predictions.py        # 19/19 PASS — SHA256 predictions
 python gap121_theta13_schubert_bridge.py    # 23/23 PASS — θ₁₃ bridge
