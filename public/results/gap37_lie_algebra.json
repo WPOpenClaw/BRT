@@ -24,7 +24,7 @@
     {
       "name": "Poincar\u00e9 distance = Lie algebra flat distance",
       "status": "PASS",
-      "detail": "max discrepancy = 5.51e-14 over 55 pairs"
+      "detail": "max discrepancy = 5.55e-14 over 55 pairs"
     },
     {
       "name": "Metric tensor g = 1/(1-\u0394S\u00b2)\u00b2 = (d\u03c3/d\u0394S)\u00b2",
@@ -39,7 +39,7 @@
     {
       "name": "arctanh is group homomorphism to (\u211d,+)",
       "status": "PASS",
-      "detail": "max |arctanh(a\u2295b) - arctanh(a) - arctanh(b)| = 1.78e-14"
+      "detail": "max |arctanh(a\u2295b) - arctanh(a) - arctanh(b)| = 1.82e-14"
     },
     {
       "name": "Group is simply connected",

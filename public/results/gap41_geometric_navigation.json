@@ -13,8 +13,8 @@
     },
     {
       "name": "All content hashes verified",
-      "status": "PASS",
-      "detail": "4/4"
+      "status": "FAIL",
+      "detail": "2/4"
     },
     {
       "name": "All block hashes verified",
