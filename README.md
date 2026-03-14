@@ -152,6 +152,28 @@ If every script prints PASS for every test, you have independently verified:
 
 The numbers either come out right or they don't. There is nothing to adjust.
 
+### Glyph compression: predict without GPU
+
+BRT includes a **glyph compression** system that replaces expensive EPRL vertex amplitude computations with ratio-space dictionary lookups — no GPU required.
+
+**How it works:**
+
+1. **Ratio scanner** (gap20–31): Take any set of constants (e.g., 118 ionization energies → C(118,2) = 6,903 pairwise ratios), scan each ratio against symbolic targets (7/8, 5/6, 9/8, π, 1/α, tanh parameters)
+2. **Glyph** = the normalized histogram of target hits — a compressed geometric fingerprint of the constant system
+3. **Key identity** (gap21): EPRL booster functions satisfy `V_j(Δl=n, j) = ⟨j+n⟩` — the amplitude depends only on total spin, so the entire Δl correction table collapses to a single lookup table
+
+**Result:** 652x speedup over full SL(2,C) quadrature. The same targets (7/8, 5/6, 9/8) appear independently across quantum (EPRL vertices), atomic (iron ratios), and galactic (rotation curves) scales.
+
+```bash
+# Verify glyph compression
+python gap21_dl_corrections.py             # EPRL glyph compression (652× speedup)
+python gap26_iron_geometry.py              # Fe-method: 1069 ratio matches, 13 domains
+python gap44_periodic_table_geometry.py    # 118 elements → parent glyph (9/8 dominant)
+python gap28_ratio_clusters.py             # Cluster stability: 7/8, 2.22, π-scaled
+```
+
+The glyph system is what allowed all derived results to be verified on CPU-only hardware. The GPU (sl2cfoam-next) provides **cross-validation**, not prediction — the glyphs already contain the answer.
+
 ### Minimal dependencies
 
 | What | Package | Required for |
