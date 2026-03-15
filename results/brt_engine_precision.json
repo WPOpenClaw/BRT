@@ -1,7 +1,7 @@
 {
   "script": "BRT-engine/run_precision.py",
-  "passed": 51,
-  "total": 51,
+  "passed": 61,
+  "total": 61,
   "failed": 0,
   "tests": [
     {
@@ -258,6 +258,56 @@
       "test": "P8.10: Pascal self-consumption stabilises at 128",
       "status": "PASS",
       "detail": "Z_max + C(5,2) = 118 + 10 = 128 = precision requirement for 1/\u03b1"
+    },
+    {
+      "test": "P9.01: 10 edge modes = C(5,2) = C(d+1,2)",
+      "status": "PASS",
+      "detail": "Edges of the 4-simplex with vertices {s,p,d,f,boundary}"
+    },
+    {
+      "test": "P9.02: 6 cross-block = C(4,2) = EM multipole transitions",
+      "status": "PASS",
+      "detail": "E1, E2, E3, M1, M2, M3"
+    },
+    {
+      "test": "P9.03: 4 boundary = d = nuclear giant resonances",
+      "status": "PASS",
+      "detail": "GMR, GDR, GQR, GOR"
+    },
+    {
+      "test": "P9.04: 6 + 4 = 10 (cross-block + boundary = total)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P9.05: Simplex has d+1 = 5 vertices",
+      "status": "PASS",
+      "detail": "vertices: ('s', 'p', 'd', 'f', 'boundary')"
+    },
+    {
+      "test": "P9.06: Cross-block labels = {E1,E2,E3,M1,M2,M3}",
+      "status": "PASS",
+      "detail": "Electric + magnetic multipole transitions up to \u2113=3"
+    },
+    {
+      "test": "P9.07: Boundary multipoles = [0,1,2,3] = orbital \u2113 values",
+      "status": "PASS",
+      "detail": "GMR(0), GDR(1), GQR(2), GOR(3)"
+    },
+    {
+      "test": "P9.08: Boundary labels = {GMR,GDR,GQR,GOR}",
+      "status": "PASS",
+      "detail": "Giant Monopole/Dipole/Quadrupole/Octupole Resonances"
+    },
+    {
+      "test": "P9.09: 3 electric + 3 magnetic = 6 transitions",
+      "status": "PASS",
+      "detail": "E-type: parity-changing for odd \u0394\u2113; M-type: same parity for odd \u0394\u2113"
+    },
+    {
+      "test": "P9.10: 118 + 10 = 128 = required_precision(137)",
+      "status": "PASS",
+      "detail": "Periodic table + dark edge modes = precision for 1/\u03b1"
     }
   ]
 }
