@@ -1,0 +1,213 @@
+{
+  "script": "BRT-engine/run_precision.py",
+  "passed": 41,
+  "total": 41,
+  "failed": 0,
+  "tests": [
+    {
+      "test": "P1.01: float64 tanh(20) rounds to 1.0 (precision lost)",
+      "status": "PASS",
+      "detail": "THIS is why we need arbitrary precision \u2014 IEEE 754 has ~15 digits"
+    },
+    {
+      "test": "P1.02: 128-digit: |tanh(19)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 6.28e-17"
+    },
+    {
+      "test": "P1.03: 128-digit: |tanh(50)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 7.44e-44"
+    },
+    {
+      "test": "P1.04: 128-digit: |tanh(100)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 2.77e-87"
+    },
+    {
+      "test": "P1.05: 256-digit: |tanh(150)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 1.03e-130"
+    },
+    {
+      "test": "P1.06: 256-digit: |tanh(200)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 3.83e-174"
+    },
+    {
+      "test": "P1.07: 1000-digit: |tanh(500)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 0.00e+00"
+    },
+    {
+      "test": "P1.08: 1000-digit: |tanh(1000)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 0.00e+00"
+    },
+    {
+      "test": "P1.09: 128-digit: |tanh(-100)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 2.77e-87"
+    },
+    {
+      "test": "P1.10: 1000-digit: |tanh(-1000)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 0.00e+00"
+    },
+    {
+      "test": "P1.11: Auto-precision: |tanh(5000)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 0.00e+00, used \u22654352 digits"
+    },
+    {
+      "test": "P1.12: Auto-precision: |tanh(10000)| < 1 PROVEN",
+      "status": "PASS",
+      "detail": "gap = 0.00e+00, used \u22658695 digits"
+    },
+    {
+      "test": "P2.01: |0.5 \u2295 0.5| < 1 at 128 digits",
+      "status": "PASS",
+      "detail": "result = 0.800000000000000"
+    },
+    {
+      "test": "P2.02: |0.999 \u2295 0.999| < 1 at 128 digits",
+      "status": "PASS",
+      "detail": "result = 0.999999499499750"
+    },
+    {
+      "test": "P2.03: |0.9999999999 \u2295 0.9999999999| < 1 at 256 digits",
+      "status": "PASS",
+      "detail": "result = 1.000000000000000"
+    },
+    {
+      "test": "P2.04: 13-element M\u00f6bius chain bounded (length = |PG|)",
+      "status": "PASS",
+      "detail": "final = 0.999999999999535, smallest gap = 4.65e-13"
+    },
+    {
+      "test": "P2.05: 13\u00d70.99 M\u00f6bius chain bounded at 256 digits",
+      "status": "PASS",
+      "detail": "final = 1.000000000000000"
+    },
+    {
+      "test": "P2.06: 0.99 \u2295 (-0.99) \u2248 0 (M\u00f6bius inverse)",
+      "status": "PASS",
+      "detail": "result = 0.00e+00"
+    },
+    {
+      "test": "P3.01: sigmoid(1) = (1+tanh(0.5))/2 at 128 digits",
+      "status": "PASS",
+      "detail": "difference = 7.21e-130"
+    },
+    {
+      "test": "P3.02: sigmoid(100) = (1+tanh(50))/2 at 256 digits",
+      "status": "PASS",
+      "detail": "difference = 0.00e+00"
+    },
+    {
+      "test": "P3.03: sigmoid(-100) = (1+tanh(-50))/2 at 256 digits",
+      "status": "PASS",
+      "detail": "difference = 1.90e-258"
+    },
+    {
+      "test": "P3.04: sigmoid(-200) at 256 digits (underflows in float64)",
+      "status": "PASS",
+      "detail": "difference = 1.99e-258"
+    },
+    {
+      "test": "P4.01: Fresnel(air\u2192glass) = tanh\u00b2 at 128 digits",
+      "status": "PASS",
+      "detail": "difference = 0.00e+00"
+    },
+    {
+      "test": "P4.02: Fresnel(air\u2192diamond) = tanh\u00b2 at 128 digits",
+      "status": "PASS",
+      "detail": "difference = 0.00e+00"
+    },
+    {
+      "test": "P4.03: Fresnel(n=100) = tanh\u00b2 at 256 digits",
+      "status": "PASS",
+      "detail": "difference = 0.00e+00"
+    },
+    {
+      "test": "P4.04: Fresnel(glass\u2192air) = tanh\u00b2 at 128 digits",
+      "status": "PASS",
+      "detail": "difference = 9.02e-131"
+    },
+    {
+      "test": "P5.01: FD(0.1 eV, \u03bc=0.5, T=300) = tanh form at 128 digits",
+      "status": "PASS",
+      "detail": "difference = 7.21e-130"
+    },
+    {
+      "test": "P5.02: FD(2.0 eV, \u03bc=0.5, T=300) = tanh form at 128 digits",
+      "status": "PASS",
+      "detail": "difference = 7.83e-131"
+    },
+    {
+      "test": "P5.03: FD at T=10K (extreme) = tanh form at 256 digits",
+      "status": "PASS",
+      "detail": "difference = 0.00e+00"
+    },
+    {
+      "test": "P6.01: Boundary layer v(100\u03b4) < U_\u221e PROVEN",
+      "status": "PASS",
+      "detail": "gap from 1: 2.77e-87"
+    },
+    {
+      "test": "P6.02: Terminal velocity v(1000g\u00b7t/v_t) < v_t PROVEN",
+      "status": "PASS",
+      "detail": "gap from 1: 0.00e+00"
+    },
+    {
+      "test": "P6.03: Neural firing rate f(100) < 1 PROVEN",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P6.04: Beer-Lambert A(\u03b1L=1000) < 1 at 1000 digits",
+      "status": "PASS",
+      "detail": "gap = 1-A = exp(-1000) \u2248 10^(-434)"
+    },
+    {
+      "test": "P6.05: Shock front tanh(500) < 1 PROVEN",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P6.06: Seismic discontinuity tanh(1000) < 1 PROVEN",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P6.07: HH gate m\u221e(V=1000) = tanh form at 1000 digits",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P7.0010: tanh(10) bounded at 18 digits",
+      "status": "PASS",
+      "detail": "precision formula: dps = \u23082\u00d710/ln(10)\u2309 + 10 = 18"
+    },
+    {
+      "test": "P7.0050: tanh(50) bounded at 53 digits",
+      "status": "PASS",
+      "detail": "precision formula: dps = \u23082\u00d750/ln(10)\u2309 + 10 = 53"
+    },
+    {
+      "test": "P7.0100: tanh(100) bounded at 96 digits",
+      "status": "PASS",
+      "detail": "precision formula: dps = \u23082\u00d7100/ln(10)\u2309 + 10 = 96"
+    },
+    {
+      "test": "P7.0500: tanh(500) bounded at 444 digits",
+      "status": "PASS",
+      "detail": "precision formula: dps = \u23082\u00d7500/ln(10)\u2309 + 10 = 444"
+    },
+    {
+      "test": "P7.1000: tanh(1000) bounded at 878 digits",
+      "status": "PASS",
+      "detail": "precision formula: dps = \u23082\u00d71000/ln(10)\u2309 + 10 = 878"
+    }
+  ]
+}

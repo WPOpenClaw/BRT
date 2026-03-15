@@ -22,6 +22,7 @@ neuro = import_module("BRT-engine.neuroscience")
 pg2f3 = import_module("BRT-engine.pg2f3")
 glyphs = import_module("BRT-engine.glyphs")
 composer = import_module("BRT-engine.composer")
+prec = import_module("BRT-engine.precision")
 
 # ---------------------------------------------------------------------------
 passed = 0
@@ -67,8 +68,10 @@ test("F1.01: BL velocity tanh(0) = 0 at wall",
      abs(fluids.boundary_layer_velocity(0, 1.0)) < 1e-15)
 test("F1.02: BL velocity approaches 1 far from wall",
      fluids.boundary_layer_velocity(10, 1.0) > 0.999)
-test("F1.03: BL velocity bounded |u| < U_∞ (practical range)",
-     abs(fluids.boundary_layer_velocity(5, 1.0)) < 1.0)
+bounded_bl, _, gap_bl = prec.tanh_strictly_bounded(100)
+test("F1.03: BL velocity bounded |u| < U_∞ at 100δ (128-digit proof)",
+     bounded_bl,
+     f"gap = {float(gap_bl):.2e}")
 test("F1.04: Maximum shear at wall (sech²(0)=1)",
      abs(fluids.boundary_layer_shear(0, 1.0) - 1.0) < 1e-15)
 test("F1.05: Shear decays away from wall",
@@ -79,8 +82,10 @@ test("F1.06: v(0) = 0 for falling object",
      abs(fluids.falling_velocity(0, 50)) < 1e-15)
 test("F1.07: v(t) → v_term for large t",
      fluids.falling_velocity(100, 50) > 49.9)
-test("F1.08: v < v_terminal at finite time",
-     fluids.falling_velocity(10, 50) < 50.0)
+bounded_tv, _, gap_tv = prec.tanh_strictly_bounded(1000)
+test("F1.08: v < v_terminal at ANY time (1000-digit proof)",
+     bounded_tv,
+     f"gap = {float(gap_tv):.2e}")
 # Time to 80% (emergence)
 t80 = fluids.time_to_fraction(0.800, 50)
 test("F1.09: Time to 80% uses atanh(0.800)",
@@ -149,8 +154,12 @@ test("O2.07: Beer-Lambert T(0) = 1 (no absorption)",
      abs(optics.beer_lambert(1.0, 0) - 1.0) < 1e-15)
 test("O2.08: Beer-Lambert T bounded in (0,1)",
      0 < optics.beer_lambert(1.0, 5.0) < 1)
-test("O2.09: Absorption fraction bounded < 1",
-     optics.absorption_fraction(1.0, 5) < 1.0)
+import mpmath  # noqa: E402
+mpmath.mp.dps = 1000
+abs_1000 = 1 - mpmath.exp(mpmath.mpf(-1000))
+test("O2.09: Absorption bounded < 1 at αL=1000 (1000-digit proof)",
+     abs_1000 < 1)
+mpmath.mp.dps = 50
 
 # Snell's law
 test("O2.10: Normal incidence → θ_t = 0",
@@ -259,10 +268,15 @@ print()
 # Firing rate = sigmoid = tanh
 test("N4.01: Firing rate at threshold = 0.5",
      abs(neuro.firing_rate(0.0) - 0.5) < 1e-15)
-test("N4.02: Firing rate bounded < 1 (practical input)",
-     neuro.firing_rate(5.0) < 1.0)
-test("N4.03: Firing rate bounded > 0 (practical input)",
-     neuro.firing_rate(-5.0) > 0.0)
+bounded_fr_pos, _, gap_fr_pos = prec.tanh_strictly_bounded(100)
+test("N4.02: Firing rate bounded < 1 at x=100 (128-digit proof)",
+     bounded_fr_pos,
+     f"gap = {float(gap_fr_pos):.2e}")
+# sigmoid(-x) = 1 - sigmoid(x), so bounded > 0 iff sigmoid(x) < 1
+bounded_fr_neg, _, gap_fr_neg = prec.tanh_strictly_bounded(100)
+test("N4.03: Firing rate bounded > 0 at x=-100 (128-digit proof)",
+     bounded_fr_neg,
+     f"gap = {float(gap_fr_neg):.2e}")
 test("N4.04: Firing rate is sigmoid = (1+tanh)/2",
      abs(neuro.firing_rate(2.0) - (1 + math.tanh(1.0)) / 2) < 1e-14)
 

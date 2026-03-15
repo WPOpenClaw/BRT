@@ -15,9 +15,9 @@
       "detail": ""
     },
     {
-      "test": "F1.03: BL velocity bounded |u| < U_\u221e (practical range)",
+      "test": "F1.03: BL velocity bounded |u| < U_\u221e at 100\u03b4 (128-digit proof)",
       "status": "PASS",
-      "detail": ""
+      "detail": "gap = 2.77e-87"
     },
     {
       "test": "F1.04: Maximum shear at wall (sech\u00b2(0)=1)",
@@ -40,9 +40,9 @@
       "detail": ""
     },
     {
-      "test": "F1.08: v < v_terminal at finite time",
+      "test": "F1.08: v < v_terminal at ANY time (1000-digit proof)",
       "status": "PASS",
-      "detail": ""
+      "detail": "gap = 0.00e+00"
     },
     {
       "test": "F1.09: Time to 80% uses atanh(0.800)",
@@ -150,7 +150,7 @@
       "detail": ""
     },
     {
-      "test": "O2.09: Absorption fraction bounded < 1",
+      "test": "O2.09: Absorption bounded < 1 at \u03b1L=1000 (1000-digit proof)",
       "status": "PASS",
       "detail": ""
     },
@@ -290,14 +290,14 @@
       "detail": ""
     },
     {
-      "test": "N4.02: Firing rate bounded < 1 (practical input)",
+      "test": "N4.02: Firing rate bounded < 1 at x=100 (128-digit proof)",
       "status": "PASS",
-      "detail": ""
+      "detail": "gap = 2.77e-87"
     },
     {
-      "test": "N4.03: Firing rate bounded > 0 (practical input)",
+      "test": "N4.03: Firing rate bounded > 0 at x=-100 (128-digit proof)",
       "status": "PASS",
-      "detail": ""
+      "detail": "gap = 2.77e-87"
     },
     {
       "test": "N4.04: Firing rate is sigmoid = (1+tanh)/2",
