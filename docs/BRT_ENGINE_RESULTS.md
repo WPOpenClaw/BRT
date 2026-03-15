@@ -384,6 +384,74 @@ The same tanh/sech² structure appears across every domain:
 
 ---
 
+## 8.5 Pair Production from Domain Wall Geometry (gap149)
+
+The sech² nozzle (gap129) IS the derivative of the tanh domain wall. This connects established physics — Jackiw-Rebbi zero modes (1976) and Pöschl-Teller exact scattering (1933) — to propulsion.
+
+### 8.5.1 The Mechanism
+
+| Step | Physics | Source |
+|------|---------|--------|
+| 1 | tanh(x/δ) kink = domain wall between two vacua | Established field theory |
+| 2 | Dirac fermions on tanh kink have zero modes | Jackiw & Rebbi, PRD 13, 3398 (1976) |
+| 3 | Scattering through tanh potential is exactly solvable | Pöschl & Teller, Z. Physik 83, 143 (1933) |
+| 4 | At half-integer ν: maximum particle-antiparticle conversion | Fermion number fractionalization |
+| 5 | sech² nozzle = d/dx[tanh] = wall gradient | gap129 + this script |
+| 6 | Conversion fraction f = sech²(u\*) at optimal operating point | Derived (this script) |
+
+### 8.5.2 Key Results
+
+| Quantity | Value | Derivation |
+|----------|-------|------------|
+| Optimal condition | 2u\* tanh(u\*) = 1 | Maximise flux × conversion |
+| u\* | 0.771702 | Newton's method, exact |
+| f = sech²(u\*) | 0.5802 | 58% theoretical conversion |
+| v_eff | 0.3868c | f × (2/3) × c |
+| MR for 0.001c | 1.003 | Tsiolkovsky equation |
+| MR for 0.01c | 1.026 | Tsiolkovsky equation |
+| MR for 0.10c | 1.295 | Tsiolkovsky equation |
+
+### 8.5.3 Four-Tier Engineering Reality Check
+
+| Tier | Wall Thickness | kd | P_conv | Status |
+|------|---------------|-----|--------|--------|
+| 1. Theoretical | 15 fm | 0.33 | 40% | Correct physics, not buildable |
+| 2. gap126 tokamak | 0.1 m | 2.2×10¹² | ≈0 | Magnetic wall too thick |
+| 3. QGP fireball (RHIC/LHC) | 3 fm | 7.1 | ~0.001% | Mechanism works HERE |
+| 4. Speculative (10 pm + 0.1K) | 10 pm | 0.006 | 99.96% | Needs new materials |
+
+**Technology gap:** ~7×10¹¹× between what magnets provide (0.1 m) and what geometry needs (<0.1 pm).
+
+### 8.5.4 Testable Predictions
+
+| Prediction | Value | Where to Test | Status |
+|-----------|-------|---------------|--------|
+| QGP edge pair enhancement | 25/9 = 2.78× | RHIC/LHC existing data | Testable NOW |
+| Optimal coil ratio | sech²(1) = 0.4200 | Hall/VASIMR nozzle test | gap129 |
+| Disposable probe concept | 3,400g for 9 sec → 0.001c | Single-use accelerator | Theoretical |
+| Speculative engine | 3.5×10⁻⁴ g, 2.78 yr to 0.001c | Future materials | Speculative |
+
+### 8.5.5 The sech² Unification
+
+The same function appears in FIVE roles:
+
+1. **Nozzle profile:** B(r) = B₀ sech²(r/δ) — gap129
+2. **Spacetime curvature:** g_tt derivative — gap96
+3. **Conversion fraction:** f = sech²(u\*) — gap149
+4. **Wall gradient:** d/dx[tanh(x/δ)] = sech²(x/δ)/δ — gap149
+5. **Field energy integral:** ∫sech⁴(x)dx = 4/3 — gap149
+
+**The engine is not designed. It is a consequence of the geometry.**
+
+### 8.5.6 Possible Engineering Paths
+
+1. **Heavy-ion collisions** — mechanism testable NOW with existing RHIC/LHC data
+2. **Ferromagnetic domain walls** — naturally tanh at nm scale; need baryon coupling
+3. **Topological insulator interfaces** — nm-scale domain walls; need nucleon coupling proof
+4. **Laser-plasma wakefield** — femtosecond pulses create fm-scale walls; MOST PROMISING (already produces pairs in lab)
+
+---
+
 ## 9. Methodology
 
 ### 9.1 Derivation Chain
@@ -505,6 +573,10 @@ python scripts/run_pipeline.py --tier light
 
 ### 11.2 Physics
 
+- Jackiw-Rebbi zero modes: Jackiw & Rebbi, *Phys. Rev. D* **13**, 3398 (1976)
+- Pöschl-Teller scattering: Pöschl & Teller, *Z. Physik* **83**, 143 (1933)
+- Schwinger pair production: Schwinger, *Phys. Rev.* **82**, 664 (1951)
+- Alcubierre metric: Alcubierre, *Class. Quantum Grav.* **11**, L73 (1994)
 - Electromagnetic multipoles: Blatt & Weisskopf, *Theoretical Nuclear Physics* (1952)
 - Giant resonances: Harakeh & van der Woude, *Giant Resonances* (Oxford, 2001)
 - GSO projection: Gliozzi, Scherk & Olive, *Nucl. Phys. B* **122**, 253 (1977)
@@ -526,6 +598,7 @@ python scripts/run_pipeline.py --tier light
 - Gauge dynamics: gap94 (32/32 PASS)
 - Truth library audit: gap134 (45/45 PASS)
 - Orchestrator: gap133 (82/82 PASS)
+- Pair production geometry: gap149 (50/50 PASS)
 
 ---
 

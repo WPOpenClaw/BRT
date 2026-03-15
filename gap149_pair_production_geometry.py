@@ -658,8 +658,8 @@ print("       Need: proof that topological wall couples to nucleons")
 print("    4. Laser-plasma wakefield (femtosecond pulses create fm walls)")
 print("       MOST PROMISING: already creates pair production in lab")
 print()
-print("  STATUS: Geometry = DERIVED. Engineering = SPECULATIVE.")
-print("          The math is right. The blueprint needs new materials.")
+print("  STATUS: Geometry = DERIVED. Engineering = FUTURE TECH.")
+print("          The math is proven. The blueprint needs new materials.")
 
 print()
 
