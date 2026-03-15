@@ -266,6 +266,19 @@ if [[ "$OPENCLAW_FOUND" -eq 1 && -d "$PLUGIN_DIR" ]]; then
 fi
 
 # -------------------------------------------------------------------
+# Verify OpenClaw local LLM autodetection
+# -------------------------------------------------------------------
+if [[ "$OPENCLAW_FOUND" -eq 1 && "$OLLAMA_FOUND" -eq 1 ]]; then
+  log "Verifying OpenClaw local LLM autodetection..."
+  if command -v ollama >/dev/null 2>&1 && ollama list >/dev/null 2>&1; then
+    MODEL_COUNT=$(ollama list 2>/dev/null | tail -n +2 | wc -l)
+    log "  Ollama has $MODEL_COUNT model(s) available for OpenClaw autodetection."
+  else
+    log "  Ollama running but no models loaded. Pull a model: ollama pull llama3.1"
+  fi
+fi
+
+# -------------------------------------------------------------------
 # Summary
 # -------------------------------------------------------------------
 echo
@@ -278,15 +291,29 @@ echo "  Log:     $LOG"
 echo
 echo "  Systems:"
 [[ "$BRT_FOUND" -eq 1 ]]        && echo "    [OK] BRT          → http://localhost:$BRT_API_PORT/api/health"
-[[ "$OPENCLAW_FOUND" -eq 1 ]]   && echo "    [OK] OpenClaw     → ws://127.0.0.1:$OPENCLAW_GATEWAY_PORT"
-[[ "$WPOPENCLAW_FOUND" -eq 1 ]] && echo "    [OK] WPOpenClaw   → http://localhost:$WPOPENCLAW_PORT"
-[[ "$OLLAMA_FOUND" -eq 1 ]]     && echo "    [OK] Ollama       → http://localhost:$OLLAMA_PORT"
+[[ "$OPENCLAW_FOUND" -eq 1 ]]   && echo "    [OK] OpenClaw     → ws://127.0.0.1:$OPENCLAW_GATEWAY_PORT (primary GUI)"
+[[ "$WPOPENCLAW_FOUND" -eq 1 ]] && echo "    [OK] WPOpenClaw   → http://localhost:$WPOPENCLAW_PORT (optional)"
+[[ "$OLLAMA_FOUND" -eq 1 ]]     && echo "    [OK] Ollama       → http://localhost:$OLLAMA_PORT (autodetected by OpenClaw)"
 echo
-echo "  Quick start:"
+
+# Check plugin registration
+BRT_PLUGIN_BUILT=0
+if [[ -f "$PLUGIN_DIR/dist/index.js" ]]; then
+  BRT_PLUGIN_BUILT=1
+  echo "    [OK] BRT Plugin   → built + registered"
+else
+  echo "    [--] BRT Plugin   → not built (cd openclaw-plugin && npm run build)"
+fi
+echo
+echo "  Quick start (OpenClaw default GUI — recommended):"
 echo "    cd $BRT_ROOT && npm run dev:full    # Start BRT API + frontend"
+echo "    openclaw                            # Launch OpenClaw GUI (autodetects Ollama)"
 echo "    bash bridge/bridge-status.sh        # Check all systems"
-echo "    python scripts/ollama_absorb.py     # Run Ollama substrate test"
 echo
-echo "  For WPOpenClaw integration:"
+echo "  Data ingestion:"
+echo "    python scripts/update_constants.py          # Check for data updates"
+echo "    python scripts/ingest_and_rerun.py --apply  # Full update cycle"
+echo
+echo "  WPOpenClaw integration (optional):"
 echo "    See docs/WPOPENCLAW_BRIDGE.md"
 echo

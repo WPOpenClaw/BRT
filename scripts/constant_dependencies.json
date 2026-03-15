@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "description": "Maps constants.py keys to gap scripts that use them. Used by update_constants.py to identify affected scripts after data updates.",
+    "generated": "2026-03-15",
+    "maintenance": "Regenerate by scanning gap scripts for constant patterns."
+  },
+  "H0_Planck_km_s_Mpc": [
+    "gap4_desi_mcmc", "gap6_emcee", "gap7_pantheon_full",
+    "gap19_subset_validation", "gap31f_silicon_full",
+    "gap47d_iron_selection", "gap96_gravity_from_geometry",
+    "gap97_scale_setting", "gap98_hierarchy_residual",
+    "gap120_cmb_power_spectrum", "gap146_inflation_cmb_test",
+    "gap147_full_cosmology", "gap148_reionization_halofit"
+  ],
+  "Omega_m": [
+    "gap1_integral", "gap13_zgrav_predictions", "gap23_hierarchy_bridge",
+    "gap24_geometric_universality", "gap32_rho_kappa_geometry",
+    "gap49_brt_blackhole", "gap80_baryon_asymmetry",
+    "gap96_gravity_from_geometry", "gap97_scale_setting",
+    "gap120_cmb_power_spectrum", "gap147_full_cosmology",
+    "gap148_reionization_halofit"
+  ],
+  "Omega_Lambda": [
+    "gap1_integral", "gap4_desi_mcmc", "gap6_emcee", "gap7_pantheon_full",
+    "gap13_zgrav_predictions", "gap19_subset_validation",
+    "gap23_hierarchy_bridge", "gap24_geometric_universality",
+    "gap32_rho_kappa_geometry", "gap49_brt_blackhole",
+    "gap73_gravitational_constant", "gap78_cosmological_constant",
+    "gap80_baryon_asymmetry", "gap96_gravity_from_geometry",
+    "gap97_scale_setting", "gap120_cmb_power_spectrum",
+    "gap147_full_cosmology", "gap148_reionization_halofit"
+  ],
+  "Omega_b_h2": [
+    "gap32_rho_kappa_geometry", "gap80_baryon_asymmetry",
+    "gap81_dark_matter_geometry", "gap82_extended_periodic_geometry",
+    "gap119_orchestrator_full_chain", "gap120_cmb_power_spectrum",
+    "gap123_matter_replicator_energy", "gap146_inflation_cmb_test",
+    "gap147_full_cosmology", "gap148_reionization_halofit"
+  ],
+  "sigma8": [
+    "gap20_symbolic_patterns", "gap120_cmb_power_spectrum",
+    "gap146_inflation_cmb_test", "gap147_full_cosmology",
+    "gap148_reionization_halofit"
+  ],
+  "ns": [
+    "gap79_inflation_tanh", "gap103_omega_b_correction",
+    "gap104_convergence_band", "gap105_advance_predictions",
+    "gap120_cmb_power_spectrum", "gap146_inflation_cmb_test",
+    "gap147_full_cosmology", "gap148_reionization_halofit"
+  ],
+  "T_CMB_K": [
+    "gap32_rho_kappa_geometry", "gap44_periodic_table_geometry",
+    "gap49h_antimatter_recycling", "gap120_cmb_power_spectrum",
+    "gap147_full_cosmology", "gap148_reionization_halofit"
+  ],
+  "N_eff": [
+    "gap41_neff_scale_geometry", "gap42_composite_vertex",
+    "gap120_cmb_power_spectrum", "gap147_full_cosmology"
+  ],
+  "G_m3kgs2": [
+    "gap8_tov", "gap9_sparc", "gap13_zgrav_predictions",
+    "gap32_rho_kappa_geometry", "gap47_spacetime_sigma",
+    "gap49g_antimatter_boundary", "gap50_force_unification",
+    "gap73_gravitational_constant", "gap97_scale_setting"
+  ],
+  "alpha_em": [
+    "gap20_symbolic_patterns", "gap26_iron_geometry", "gap32_rho_kappa_geometry",
+    "gap50_force_unification", "gap53_higgs_pascal",
+    "gap55_coupling_pascal", "gap56_dual137_uniqueness",
+    "gap57_fermi_geometric", "gap58_weinberg_d4",
+    "gap76_neutrino_seesaw", "gap80_baryon_asymmetry",
+    "gap86_falsifiable_predictions", "gap89_coupling_unification",
+    "gap91_geometric_closure", "gap92_quantum_geometry",
+    "gap105_advance_predictions", "gap135_fe_ni_resolution"
+  ],
+  "m_e_kg": [
+    "gap32_rho_kappa_geometry", "gap50_force_unification",
+    "gap72_schubert_mass_spectrum", "gap76_neutrino_seesaw"
+  ],
+  "m_p_kg": [
+    "gap8_tov", "gap32_rho_kappa_geometry",
+    "gap50_force_unification", "gap72_schubert_mass_spectrum"
+  ],
+  "age_Gyr": [
+    "gap69_brt_age", "gap70_hubble_tension"
+  ]
+}

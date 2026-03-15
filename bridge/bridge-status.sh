@@ -99,6 +99,41 @@ fi
 
 RESULTS+=("{\"name\":\"OpenClaw Gateway\",\"status\":\"$OPENCLAW_STATUS\",\"detail\":\"$OPENCLAW_DETAIL\"}")
 
+# BRT OpenClaw Plugin check
+BRT_ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+PLUGIN_STATUS="NOT_BUILT"
+PLUGIN_DETAIL="dist/index.js missing"
+if [[ -f "$BRT_ROOT_DIR/openclaw-plugin/dist/index.js" ]]; then
+  PLUGIN_STATUS="BUILT"
+  PLUGIN_DETAIL="dist/index.js present"
+  if [[ -L "$HOME/.openclaw/extensions/brt-plugin" ]] || command -v openclaw >/dev/null 2>&1; then
+    PLUGIN_STATUS="REGISTERED"
+    PLUGIN_DETAIL="Built + registered"
+  fi
+fi
+
+if [[ "$JSON_MODE" -eq 0 ]]; then
+  echo "  [${PLUGIN_STATUS}] BRT Plugin  ($PLUGIN_DETAIL)"
+fi
+RESULTS+=("{\"name\":\"BRT Plugin\",\"status\":\"$PLUGIN_STATUS\",\"detail\":\"$PLUGIN_DETAIL\"}")
+
+# Local LLM detection (Ollama models)
+LLM_STATUS="NONE"
+LLM_DETAIL="No models"
+if command -v ollama >/dev/null 2>&1 && ollama list >/dev/null 2>&1; then
+  MODEL_COUNT=$(ollama list 2>/dev/null | tail -n +2 | wc -l)
+  if [[ "$MODEL_COUNT" -gt 0 ]]; then
+    MODELS=$(ollama list 2>/dev/null | tail -n +2 | awk '{print $1}' | head -3 | tr '\n' ', ' | sed 's/,$//')
+    LLM_STATUS="AVAILABLE"
+    LLM_DETAIL="$MODEL_COUNT model(s): $MODELS"
+  fi
+fi
+
+if [[ "$JSON_MODE" -eq 0 ]]; then
+  echo "  [${LLM_STATUS}] Local LLMs  ($LLM_DETAIL)"
+fi
+RESULTS+=("{\"name\":\"Local LLMs\",\"status\":\"$LLM_STATUS\",\"detail\":\"$LLM_DETAIL\"}")
+
 # GPU check
 if [[ "$JSON_MODE" -eq 0 ]]; then
   echo

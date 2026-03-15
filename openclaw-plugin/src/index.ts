@@ -265,6 +265,104 @@ const tools: ToolDefinition[] = [
   },
 
   {
+    name: "brt_update_data",
+    description:
+      "Check trusted sources (NIST, Planck, PDG) for updated constants. Dry-run by default — shows what changed without modifying anything. Human must review before applying. With apply=true, updates constants and reruns affected gap scripts.",
+    parameters: {
+      type: "object",
+      properties: {
+        apply: {
+          type: "boolean",
+          description: "If true, apply updates + rerun affected scripts (default: false, dry-run only)",
+          default: false,
+        },
+        tier: {
+          type: "string",
+          enum: ["light", "moderate", "heavy"],
+          description: "Pipeline tier for rerun (only used with apply=true). Default: targeted scripts only.",
+        },
+      },
+    },
+    async execute(params) {
+      const apply = params.apply as boolean;
+      if (apply) {
+        const tierArg = params.tier ? ` --tier ${params.tier}` : "";
+        try {
+          const output = brtExec(
+            `python scripts/ingest_and_rerun.py --apply --json${tierArg}`,
+            3600_000, // 1 hour for full pipeline
+          );
+          try {
+            return JSON.parse(output);
+          } catch {
+            return { status: "complete", output: output.slice(-3000) };
+          }
+        } catch (e: any) {
+          return { status: "error", message: e.message };
+        }
+      }
+      // Dry-run: check only
+      try {
+        const output = brtExec(
+          "python scripts/update_constants.py --json",
+          30_000,
+        );
+        try {
+          return JSON.parse(output);
+        } catch {
+          return { status: "complete", output: output.slice(-3000) };
+        }
+      } catch (e: any) {
+        return { status: "error", message: e.message };
+      }
+    },
+  },
+
+  {
+    name: "brt_compare",
+    description:
+      "Compare current BRT pipeline results against the saved baseline. Shows what changed after a data update or pipeline rerun. Run brt_update_data first to create a baseline.",
+    parameters: {
+      type: "object",
+      properties: {
+        save_baseline: {
+          type: "boolean",
+          description: "Save current results as new baseline (default: false)",
+          default: false,
+        },
+        threshold: {
+          type: "number",
+          description: "Flag changes above this percentage (default: 1.0)",
+          default: 1.0,
+        },
+      },
+    },
+    async execute(params) {
+      const args: string[] = ["--json"];
+      if (params.save_baseline) {
+        args.length = 0;
+        args.push("--save-baseline");
+      }
+      if (params.threshold) {
+        args.push("--threshold", String(params.threshold));
+      }
+      try {
+        const output = brtExec(
+          `python scripts/compare_results.py ${args.join(" ")}`,
+          60_000,
+        );
+        try {
+          return JSON.parse(output);
+        } catch {
+          return { status: "complete", output: output.slice(-3000) };
+        }
+      } catch (e: any) {
+        return { status: "error", message: e.message };
+      }
+    },
+  },
+
+  {
     name: "brt_health",
     description: "Check BRT system health — API status, pipeline readiness, and bridge connectivity.",
     parameters: { type: "object", properties: {} },
