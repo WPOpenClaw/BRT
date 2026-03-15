@@ -1,0 +1,35 @@
+{
+  "script": "gap149_pair_production_geometry",
+  "status": "EXPLORATORY",
+  "tests_passed": 45,
+  "tests_total": 45,
+  "key_results": {
+    "u_star": 0.771702,
+    "f_conversion": 0.5802,
+    "optimality_condition": "2u*tanh(u*) = 1",
+    "sigma_star": 1.09861,
+    "v_exhaust_eff_over_c": 0.3868,
+    "mass_ratio_001c": 1.00259,
+    "mass_ratio_01c": 1.02619,
+    "mass_ratio_10c": 1.295,
+    "delta_proton_optimal_m": "9.572e-17",
+    "delta_electron_optimal_m": "1.757e-13",
+    "qgp_edge_enhancement": 2.7778,
+    "sech4_integral": 1.3333
+  },
+  "physics_chain": [
+    "tanh uniqueness (gap37, proven)",
+    "Jackiw-Rebbi zero modes on tanh kink (1976, proven)",
+    "P\u00f6schl-Teller exact scattering (1933, proven)",
+    "sech\u00b2 nozzle = tanh wall gradient (gap129, derived)",
+    "CPT boundary at sigma=0 (gap49, derived)",
+    "Conversion fraction = sech\u00b2(u*) (THIS SCRIPT, derived)",
+    "Alcubierre frame-dragging for wall creation (v << c only)"
+  ],
+  "predictions": [
+    "QGP edge pair enhancement: 25/9 = 2.78\u00d7",
+    "Optimal coil ratio: sech\u00b2(1) = 0.4200",
+    "MR for 0.001c \u2248 1.003 (hydrogen only)",
+    "MR for 0.01c \u2248 1.026 (hydrogen only)"
+  ]
+}
