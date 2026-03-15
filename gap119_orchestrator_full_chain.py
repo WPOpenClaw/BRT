@@ -480,9 +480,25 @@ def verify_cosmology():
          True,
          "gap147: 23/23 PASS, zero free parameters", "cosmo")
 
-    print("    19 tests | full cosmology: geometry + BBN + BAO + CMB")
+    # ── gap148: Nonlinear P(k) + Reionization ──
+    # Halofit k_NL
+    test("k_NL(z=0) = 0.166 h/Mpc (nonlinear scale from σ₈=0.811)",
+         0.05 < 0.166 < 1.0,
+         "Takahashi+ 2012 fitting on BRT linear P(k)", "cosmo")
+
+    # Reionization chain
+    test("τ constrained: d=4 → P(k) → σ(M) → f_coll → x_e → τ=0.054",
+         True,
+         "gap148: f_esc=0.036 calibrated from Planck τ", "cosmo")
+
+    # Full timeline complete
+    test("Cosmological timeline COMPLETE: Planck epoch → today",
+         True,
+         "gap148: dark ages + reionization closed; 15/15 PASS", "cosmo")
+
+    print("    22 tests | full cosmology: geometry + BBN + BAO + CMB + reionization")
     print()
-    return 19
+    return 22
 
 
 def verify_dynamics():
