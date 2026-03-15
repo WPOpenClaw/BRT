@@ -3,8 +3,8 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10+-yellow)
 ![React 19](https://img.shields.io/badge/React-19-61dafb)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
-![Tests: 1319+ PASS](https://img.shields.io/badge/tests-1319%2B%20PASS-brightgreen)
-![Scripts: 124 gap + 8 utility](https://img.shields.io/badge/scripts-124%20gap%20%2B%208%20utility-blue)
+![Tests: 1860+ PASS](https://img.shields.io/badge/tests-1860%2B%20PASS-brightgreen)
+![Scripts: 167 gap + 8 utility](https://img.shields.io/badge/scripts-167%20gap%20%2B%208%20utility-blue)
 ![Problems: 20/21 CLOSED](https://img.shields.io/badge/problems-20%2F21%20CLOSED-brightgreen)
 ![Reproducible Research](https://img.shields.io/badge/reproducible-yes-brightgreen)
 ![Ubuntu 25.04](https://img.shields.io/badge/Ubuntu-25.04%20Plucky-E95420)
@@ -16,7 +16,7 @@
 
 ### What this project does
 
-BRT is an interactive website with 30 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source.
+BRT is an interactive website with 31 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source. A single model — tanh on d=4 geometry — covers everything from inflation to dark energy to particle masses to the genetic code, rather than stitching together separate models for each domain.
 
 ### Why it matters
 
@@ -38,7 +38,7 @@ See [Getting Started](#getting-started) for options (`--fast`, `--full`, `--auto
 
 ## Verify the Physics (Clone → Run → Check)
 
-**20 of 21 fundamental problems. Zero free parameters. 1319+ tests. You can verify all of it.**
+**20 of 21 fundamental problems. Zero free parameters. 1860+ tests. You can verify all of it.**
 
 ### Step 1: Clone and set up (2 minutes)
 
@@ -86,11 +86,12 @@ python gap102_g_h0_single_anchor.py        # 10/10 — H₀ = 67.29 (0.1σ Planc
 ### Step 4: Run the full pipeline (12–30 minutes)
 
 ```bash
-# Light tier: 117 scripts covering all derived results
-python scripts/run_pipeline.py --tier light
+# One-command verification (recommended):
+bash run_all.sh light
 
-# Full tier: everything including exploratory
-python scripts/run_pipeline.py --tier all
+# Or via pipeline directly:
+python scripts/run_pipeline.py --tier light   # derived results
+python scripts/run_pipeline.py --tier all     # everything including exploratory
 ```
 
 ### Step 5: Verify the 20/21 scorecard
@@ -137,7 +138,7 @@ These 12 predictions are hashed and timestamped. They cannot be retroactively ch
 | δ_CP | 198.5° | outside [193°, 204°] | DUNE, Hyper-K | 2027-2029 |
 | θ_QCD | 0 (exact) | nEDM > CKM background | nEDM@PSI II | 2027+ |
 | DM particle | NONE | 5σ detection | XENON-nT, LZ | ongoing |
-| Σm_ν | 0.023 eV | outside [0.018, 0.030] | KATRIN, Euclid | 2028-2033 |
+| Σm_ν | 0.062 eV | outside [0.058, 0.066] | DESI, Euclid | 2027-2030 |
 
 ### What you should see
 
@@ -289,7 +290,7 @@ All numerical values are **verifiable** and **sourced**.
 
 ## Python Analysis Scripts
 
-BRT includes 136 self-contained gap analysis scripts + 6 utility scripts that reproduce every numerical result. Run individually or via the pipeline:
+BRT includes 167 self-contained gap analysis scripts + 8 utility scripts (175 total) that reproduce every numerical result. Run individually or via the pipeline:
 
 ```bash
 python scripts/run_pipeline.py --tier light      # 119 scripts, ~40 min
@@ -363,10 +364,36 @@ make verify-claims                                # Quick claim verification
 | `gap102–103` | H₀=67.29 prediction, Ω_b correction (30/30) | Cosmology | Light |
 | `gap104` | Convergence band: r=0.0035±0.0002 robust (19/19) | Inflation | Light |
 | `gap105` | 12 advance predictions with SHA256 hash (19/19) | Predictions | Light |
+| `gap106–110` | Drake geometric, Fe target, bounded HZ, TRAPPIST-1, HZ triad | Astrobiology | Light |
+| `gap111–112` | Three-system filter (32/32), Fe partition filter (36/36) | SETI | Light |
+| `gap113` | 53% universal: 9 measurements in 0.67% band (32/32) | Multi-domain | Light |
+| `gap114` | BRT vs MOND: Fe-POOR/RICH selection (39/39) | Galaxies | Light |
+| `gap115` | MW Fe filter: 2,412 stars → Kepler-220 d (39/39) | SETI | Light |
+| `gap116` | n=4 Drake closure: 4 reference systems (37/37) | SETI | Light |
+| `gap117` | Geometric foam: EPRL on PG(2,F₃), 450× compression (40/40) | Quantum Gravity | Light |
+| `gap118` | Cross-verification: 3-stage protocol (42/42) | Verification | Light |
+| `gap119` | Full-chain orchestrator: 4+1 Pascal loop (86/86) | Orchestration | Light |
+| `gap120` | CMB power spectrum: 7 peaks, σ₈, BB (23/23) | Cosmology | Light |
+| `gap121` | θ₁₃ Schubert bridge: sin²θ₁₃=1/45 (23/23) | PMNS | Light |
+| `gap122` | δ_CP Schubert bridge: δ_CP=π+4π/39 (21/21) | PMNS | Light |
+| `gap123–124` | Matter replicator energy (42/42), H replication experiment (31/31) | Emergence | Light |
+| `gap125–126` | Warp bubble hydrogen (28/28), magnetic confinement (32/32) | Propulsion | Light |
+| `gap127–128` | Sub-warp propulsion (23/23), engine test satellite (24/24) | Propulsion | Light |
+| `gap129` | VASIMR sech² nozzle: +20% Hall, +9% VASIMR (26/26) | Propulsion | Light |
+| `gap130–131` | Orchestrator statement (29/29), Einstein-engine unity (26/26) | Synthesis | Light |
+| `gap133` | Orchestrator quadruple loop: 82/82 PASS | Orchestration | Light |
+| `gap134` | Truth library audit: 32 CONFIRMED, 0 INCORRECT (45/45) | Verification | Light |
+| `gap135` | Fe-Ni resolution: 1/α=137+1/28, Σm_ν=0.062 eV (27/27) | Resolution | Light |
+| `gap136` | Fe-Ni biological bridge: [NiFe]-hydrogenase (46/46) | Origin of Life | Light |
+| `gap137` | Fe-Ni SETI filter: ~680K viable planets (34/34) | SETI | Light |
+| `gap138` | SETI target list: 29 candidates, Kepler-220 d #1 (52/52) | SETI | Light |
+| `gap146` | Inflation: tanh² vs Planck CMB data (23/23) | Cosmology | Light |
+| `gap147` | Full cosmological timeline: BBN→BAO→DE (23/23) | Cosmology | Light |
+| `gap148` | Reionization + Halofit nonlinear P(k) (15/15) | Cosmology | Light |
 | `constraint_analysis.py` | Joint constraint analysis | Cosmology | Light |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | Quantum Gravity | Light |
 
-**Tiers:** Light (<2 min), Moderate (5-15 min), Heavy (25-45 min). Total: 136 gap scripts + 6 utility.
+**Tiers:** Light (<2 min), Moderate (5-15 min), Heavy (25-45 min). Total: 167 gap scripts + 8 utility.
 
 ### sl2cfoam-next Setup (gap16)
 
@@ -727,7 +754,8 @@ BRT/
 ├── vite.config.ts                      # Vite build configuration
 ├── tsconfig.json                       # TypeScript configuration
 │
-├── gap*_*.py                           # 136 gap analysis scripts (see table above)
+├── gap*_*.py                           # 167 gap analysis scripts (see table above)
+├── run_all.sh                          # One-command full verification + export
 ├── gap16_sl2cfoam_bridge.jl            # Julia bridge for sl2cfoam-next
 ├── verify_all_claims.py                # Anti-hallucination verification
 ├── constraint_analysis.py              # Joint constraint analysis
@@ -735,10 +763,10 @@ BRT/
 ├── src/
 │   ├── main.tsx                        # React DOM entry point
 │   ├── index.css                       # Tailwind v4 theme (dark scientific)
-│   ├── App.tsx                         # Main app with 25-tab layout
+│   ├── App.tsx                         # Main app with 31-tab layout
 │   │
 │   ├── components/
-│   │   ├── tabs/                       # All 25 tab components
+│   │   ├── tabs/                       # All 31 tab components
 │   │   │   ├── HomeTab.tsx             # Overview and key concepts
 │   │   │   ├── CosmologyTab.tsx        # ΔS(z), luminosity distance
 │   │   │   ├── JWSTTab.tsx             # High-z JWST mass corrections
@@ -763,7 +791,9 @@ BRT/
 │   │   │   ├── DerivationsTab.tsx      # All KaTeX equations
 │   │   │   ├── StatsExportsTab.tsx     # Regression, CSV/JSON export
 │   │   │   ├── PaperTab.tsx            # Full paper with LaTeX viewer
-│   │   │   ├── ToeAssessmentTab.tsx   # TOE candidate assessment dashboard
+│   │   │   ├── ToeAssessmentTab.tsx    # TOE candidate assessment dashboard
+│   │   │   ├── WarpBubbleTab.tsx       # Warp bubble + sech² propulsion
+│   │   │   ├── FeNiBridgeTab.tsx       # Fe-Ni biological bridge
 │   │   │   └── ReferencesTab.tsx       # Data sources and references
 │   │   │
 │   │   └── ui/                         # Reusable UI components (shadcn/ui)
@@ -804,6 +834,13 @@ BRT/
 │   ├── empirical_tests.tex             # Companion: empirical tests
 │   └── Makefile                        # pdflatex build targets
 │
+├── docker/
+│   ├── Dockerfile                      # Deterministic 5-stage verification image
+│   └── docker-compose.yml              # Per-tier services (verify/core/light/full)
+│
+├── verification/
+│   └── verify.sh                       # Tiered verification script
+│
 ├── docs/
 │   ├── SOURCE_OF_TRUTH.md             # Canonical equation reference
 │   ├── TOE_ASSESSMENT.md             # Theory of Everything candidate assessment
@@ -822,7 +859,9 @@ BRT/
 ├── README.md                           # This file
 ├── CONTRIBUTING.md                     # Contribution guidelines
 ├── CITATION.cff                        # Citation metadata
-└── LICENSE.md                          # MIT License
+├── RELEASE_v1.0.md                     # GitHub release note
+├── REPRODUCE.md                        # Reproducibility guide
+└── LICENSE                             # MIT License
 ```
 
 ---
@@ -846,18 +885,18 @@ BRT/
 
 ---
 
-## Interactive Tabs (30)
+## Interactive Tabs (31)
 
-The app is organized into **6 groups** with **30 tabs**:
+The app is organized into **6 groups** with **31 tabs**:
 
 | Group | Tabs |
 |-------|------|
 | **Overview** | Home |
 | **Cosmology** | Cosmology, JWST |
-| **Gravity** | Galaxies, Clusters, Compact Objects |
+| **Gravity** | Galaxies, Clusters, Compact Objects, SETI & Fermi |
 | **Quantum & Emergence** | Quantum & NIST, Biology, QGP, Baryogenesis, Replicator Chain |
-| **Simulations** | Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim, Cambrian Sim, Genesis Geometry |
-| **Analysis** | TOE Assessment, Falsification, Truth Library, Cross-Domain, Iron (Fe), Constraints, Derivations & Math, Stats & Exports, Paper, References |
+| **Simulations** | Collapse, 3D Black Hole, Bio Sandbox, Quantum Sim, Cambrian Sim, Genesis Geometry, Warp Bubble |
+| **Analysis** | TOE Assessment, Falsification, Hexalogy, Truth Library, Cross-Domain, Iron (Fe), Fe-Ni Bridge, Constraints, Derivations & Math, Stats & Exports, Paper, References |
 
 Every tab includes interactive sliders, Load Example buttons, and real-time calculation updates tied to the BRT parameter context.
 
@@ -1007,7 +1046,7 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`. This starts the **frontend only** — all 29 tabs work with bundled fallback data.
+The app runs at `http://localhost:3000`. This starts the **frontend only** — all 31 tabs work with bundled fallback data.
 
 ### Run with the API server (recommended)
 

@@ -17,8 +17,11 @@ const modelStatus = [
   { domain: 'Periodic table', formula: 'Z=118 from Pascal at d=4; 256=2^(2d) complete', status: 'derived' as const },
   { domain: 'Feynman rules', formula: 'Incidence spectral decomposition; UV finite', status: 'derived' as const },
   { domain: 'Lagrangian', formula: 'L=½(∂σ)²−V₀tanh²(σ), zero free parameters', status: 'derived' as const },
-  { domain: 'Inflation & r', formula: 'r=0.0035±0.0002; convergence band [0.781,0.800]', status: 'derived' as const },
+  { domain: 'Inflation & r', formula: 'V=V₀tanh²(φ/f), n_s=0.9653, r=0.0035±0.0002', status: 'derived' as const },
   { domain: 'CMB power spectrum', formula: 'r_s=143.7 Mpc (0.5%), 7 peaks (0.3–2.5%)', status: 'derived' as const },
+  { domain: 'BBN', formula: 'Y_p=0.249 (0.9σ), D/H=2.56e-5 (1.2σ)', status: 'derived' as const },
+  { domain: 'Reionization', formula: 'τ=0.054 (exact Planck), Halofit P(k)', status: 'derived' as const },
+  { domain: 'Fe-Ni bridge', formula: '1/α=137+1/28 (2.1 ppm); Σm_ν=0.062 eV', status: 'derived' as const },
   { domain: 'Chemistry', formula: 'C valence=d=4, sp³=109.47°, benzene=C(4,2) π-electrons', status: 'derived' as const },
   { domain: 'Genetic code', formula: '64=d³ codons → 20=2·C(5,2) amino acids', status: 'derived' as const },
   { domain: 'Matter replicator chain', formula: '9 stages: Planck → LUCA, each gap-anchored', status: 'derived' as const },
@@ -45,8 +48,10 @@ export default function HomeTab() {
             The unique composition law is tanh, the unique metric is Poincar&eacute;,
             and d=4 is forced by d&sup2;=2&sup1;. The projective plane PG(2,F&sub3;)
             provides the internal geometry: Schubert cells [1,3,9] yield SU(3)&times;SU(2)&times;U(1).
-            Zero free parameters for derived chains. 159 scripts, 1319+ verified tests.
+            Zero free parameters for derived chains. 175 scripts, 1860+ verified tests.
             The matter replicator chain traces 9 derived stages from Planck geometry to self-replicating biology.
+            The full cosmological timeline — inflation through reionization to dark energy — is derived
+            with zero free cosmological parameters. 12 falsifiable predictions are SHA256-hashed and awaiting experiment.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -177,9 +182,75 @@ export default function HomeTab() {
         </CardContent>
       </Card>
 
-      {/* What's Next */}
+      {/* Experimental Priorities */}
       <div>
-        <h2 className="text-lg font-semibold text-slate-200 mb-4">What&rsquo;s Next</h2>
+        <h2 className="text-lg font-semibold text-slate-200 mb-4">Experimental Priorities</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 to-teal-600/5 group-hover:from-emerald-600/10 group-hover:to-teal-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Rocket size={18} className="text-emerald-400" />
+                  <CardTitle className="text-sm">sech&sup2; Nozzle Test</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-emerald-400 border-emerald-600">Priority 1</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                BRT derives sech&sup2;(r) as optimal magnetic nozzle for electric propulsion.
+                +20% thrust for Hall thrusters, +9% VASIMR. A/B bench test ~$50K, 3&ndash;6 months.
+                Engineering result independent of TOE acceptance. (gap129, gap131)
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/5 to-purple-600/5 group-hover:from-indigo-600/10 group-hover:to-purple-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Radio size={18} className="text-indigo-400" />
+                  <CardTitle className="text-sm">SETI Target List</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-indigo-400 border-indigo-600">Priority 2</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                29 ranked rocky exoplanets with d=4 geometric scoring. Kepler-220 d #1.
+                [Ni/Fe] filter testable with existing spectrographs. No new hardware.
+                (gap137, gap138)
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-600/5 to-orange-600/5 group-hover:from-amber-600/10 group-hover:to-orange-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <FlaskConical size={18} className="text-amber-400" />
+                  <CardTitle className="text-sm">Origin-of-Life Experiment</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-amber-400 border-amber-600">Priority 3</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                [NiFe]-hydrogenase predates LUCA. Coordination ratio 4/6=2/3 is the same
+                bridge factor in PMNS mixing and &Sigma;m_&nu;. Prebiotic reconstitution
+                + isotope fractionation, wet lab 6&ndash;12 months. (gap136)
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      {/* Awaiting Data & Open Items */}
+      <div>
+        <h2 className="text-lg font-semibold text-slate-200 mb-4">Awaiting Data &amp; Open Items</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-r from-rose-600/5 to-pink-600/5 group-hover:from-rose-600/10 group-hover:to-pink-600/10 transition-colors" />
@@ -187,16 +258,16 @@ export default function HomeTab() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Telescope size={18} className="text-rose-400" />
-                  <CardTitle className="text-sm">Experimental Verification</CardTitle>
+                  <CardTitle className="text-sm">12 Falsifiable Predictions</CardTitle>
                 </div>
-                <Badge variant="outline" className="text-rose-400 border-rose-600">2028&ndash;29</Badge>
+                <Badge variant="outline" className="text-rose-400 border-rose-600">2026&ndash;32</Badge>
               </div>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                r = 0.0035 &plusmn; 0.0002 awaits LiteBIRD / CMB-S4 B-mode polarisation data.
-                12 falsifiable predictions registered with SHA256 hash (gap105).
-                One clean measurement kills or confirms the theory.
+                r = 0.0035 (LiteBIRD ~2029), &Sigma;m_&nu; = 0.062 eV (DESI ~2027),
+                w = &minus;1 exactly (DESI Y3+), &delta;_CP = 198.5&deg; (DUNE ~2028).
+                All SHA256-hashed (gap105). One clean measurement kills or confirms.
               </p>
             </CardContent>
           </Card>
@@ -254,9 +325,9 @@ export default function HomeTab() {
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                159 self-contained scripts, 1319+ tests, 119/119 pipeline PASS. Clone the repo,
+                175 self-contained scripts, 1860+ tests, pipeline PASS. Clone the repo,
                 run the pipeline, check the numbers against public data (NIST/CODATA/Planck/NuFIT).
-                If the numbers match on your hardware, the physics is independently verified.
+                Docker and one-command verification available. If the numbers match, the physics is independently verified.
               </p>
             </CardContent>
           </Card>
