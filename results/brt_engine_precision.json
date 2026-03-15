@@ -1,7 +1,7 @@
 {
   "script": "BRT-engine/run_precision.py",
-  "passed": 61,
-  "total": 61,
+  "passed": 74,
+  "total": 74,
   "failed": 0,
   "tests": [
     {
@@ -308,6 +308,71 @@
       "test": "P9.10: 118 + 10 = 128 = required_precision(137)",
       "status": "PASS",
       "detail": "Periodic table + dark edge modes = precision for 1/\u03b1"
+    },
+    {
+      "test": "P10.01: 6 cross-block = C(4,2) = F_\u03bc\u03bd independent components",
+      "status": "PASS",
+      "detail": "Antisymmetric 4\u00d74 tensor has C(4,2) = 6 entries"
+    },
+    {
+      "test": "P10.02: 6 = 3 electric + 3 magnetic (two spatial triads)",
+      "status": "PASS",
+      "detail": "E_x,E_y,E_z + B_x,B_y,B_z \u2014 superposition until motion"
+    },
+    {
+      "test": "P10.03: Electric triad = {E_x, E_y, E_z}",
+      "status": "PASS",
+      "detail": "First xyz: what you see at rest"
+    },
+    {
+      "test": "P10.04: Magnetic triad = {B_x, B_y, B_z}",
+      "status": "PASS",
+      "detail": "Second xyz: what you see when moving (Lorentz boost)"
+    },
+    {
+      "test": "P10.05: 4 boundary = 4 spacetime dimensions",
+      "status": "PASS",
+      "detail": "GMR\u2192time, GDR\u2192x, GQR\u2192y, GOR\u2192z"
+    },
+    {
+      "test": "P10.06: GMR (breathing) = time dimension",
+      "status": "PASS",
+      "detail": "Breathing = expansion/contraction = cosmic time"
+    },
+    {
+      "test": "P10.07: 10D superstring = 4 spacetime + 6 compactified",
+      "status": "PASS",
+      "detail": "10 = 4 + 6"
+    },
+    {
+      "test": "P10.08: 10 edge modes = 10D superstring",
+      "status": "PASS",
+      "detail": "BRT dark modes = string extra dimensions"
+    },
+    {
+      "test": "P10.09: 12D F-theory = |PG| - 1 = 12 gauge bosons",
+      "status": "PASS",
+      "detail": "SU(3)\u00d7SU(2)\u00d7U(1): 8+3+1 = 12 = 13-1"
+    },
+    {
+      "test": "P10.10: F-theory \u2212 superstring = 2 = signature",
+      "status": "PASS",
+      "detail": "The 2 that distinguish (1,1) signature from Euclidean"
+    },
+    {
+      "test": "P10.11: 6 real = 3 complex = Calabi-Yau 3-fold",
+      "status": "PASS",
+      "detail": "3E + 3M = 3 complex dims; CY\u2083 is the field tensor space"
+    },
+    {
+      "test": "P10.12: Duality: E\u2194B under Lorentz = spatial superposition",
+      "status": "PASS",
+      "detail": "Which xyz you see depends on your velocity \u2014 superposition until motion"
+    },
+    {
+      "test": "P10.13: 4+6 = 10 = C(5,2) = 128-118 (complete)",
+      "status": "PASS",
+      "detail": "Spacetime + field = dark modes = precision gap"
     }
   ]
 }

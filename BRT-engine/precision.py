@@ -243,6 +243,54 @@ N_CROSS_BLOCK = len(CROSS_BLOCK_MODES)   # 6 = C(4,2)
 N_BOUNDARY = len(BOUNDARY_MODES)          # 4 = d
 N_EDGE_MODES = len(EDGE_MODES)            # 10 = C(5,2)
 
+# ═══════════════════════════════════════════════════════════════
+# DIMENSIONAL INTERPRETATION — 10 = 6 + 4 = F_μν + SPACETIME
+# ═══════════════════════════════════════════════════════════════
+# The 6 cross-block modes ARE the electromagnetic field tensor F_μν.
+# F_μν is antisymmetric 4×4 → C(4,2) = 6 independent components:
+#   3 Electric (E1,E2,E3) = E_x, E_y, E_z = one spatial triad
+#   3 Magnetic (M1,M2,M3) = B_x, B_y, B_z = dual spatial triad
+#
+# Which triad you observe depends on your motion (Lorentz boost):
+#   At rest:   pure E field
+#   Moving:    E rotates into B
+#   → superposition of spatial orientation until measurement (motion)
+#
+# The 4 boundary modes ARE spacetime dimensions:
+#   GMR (breathing)   = time (expansion/contraction)
+#   GDR (dipole)      = x (back-forth oscillation)
+#   GQR (quadrupole)  = y (surface deformation)
+#   GOR (octupole)    = z (pear-shape asymmetry)
+#
+# String theory: 10D = 4 spacetime + 6 compactified (Calabi-Yau)
+#              = 4 boundary  + 6 cross-block       (BRT)
+# The "compactified dimensions" are the field tensor components.
+
+# Dimensional mapping: cross-block → field tensor components
+FIELD_TENSOR_MAP = {
+    "E1": {"component": "F_01", "field": "E_x", "triad": "electric"},
+    "E2": {"component": "F_02", "field": "E_y", "triad": "electric"},
+    "E3": {"component": "F_03", "field": "E_z", "triad": "electric"},
+    "M1": {"component": "F_23", "field": "B_x", "triad": "magnetic"},
+    "M2": {"component": "F_31", "field": "B_y", "triad": "magnetic"},
+    "M3": {"component": "F_12", "field": "B_z", "triad": "magnetic"},
+}
+
+# Dimensional mapping: boundary → spacetime coordinates
+SPACETIME_MAP = {
+    "GMR": {"coordinate": "x^0", "dimension": "time", "character": "breathing"},
+    "GDR": {"coordinate": "x^1", "dimension": "x", "character": "dipole"},
+    "GQR": {"coordinate": "x^2", "dimension": "y", "character": "quadrupole"},
+    "GOR": {"coordinate": "x^3", "dimension": "z", "character": "octupole"},
+}
+
+# String theory dimension counts
+DIMS_SUPERSTRING = 10   # = N_EDGE_MODES
+DIMS_SPACETIME = 4      # = N_BOUNDARY
+DIMS_COMPACTIFIED = 6   # = N_CROSS_BLOCK = C(4,2)
+DIMS_FTHEORY = 12       # = |PG(2,F₃)| - 1 = gauge bosons
+DIMS_BOSONIC = 26       # = |PG(2,F₃)| × 2 = 26
+
 
 def fermi_dirac_is_tanh(energy_ev, mu_ev, temp_k, dps=DEFAULT_DPS):
     """Prove Fermi-Dirac = (1+tanh)/2 at arbitrary precision.

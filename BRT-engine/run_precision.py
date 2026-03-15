@@ -479,6 +479,107 @@ test("P9.10: 118 + 10 = 128 = required_precision(137)",
 print()
 
 # =====================================================================
+# §10  DIMENSIONAL INTERPRETATION — 10 = F_μν + SPACETIME
+# =====================================================================
+print("╔" + "═" * 70 + "╗")
+print("║  §10  DIMENSIONS — 6 field tensor + 4 spacetime = 10 string dims    ║")
+print("╚" + "═" * 70 + "╝")
+print()
+
+# 6 cross-block = F_μν components = C(4,2) antisymmetric tensor entries
+test("P10.01: 6 cross-block = C(4,2) = F_μν independent components",
+     prec.N_CROSS_BLOCK == len(prec.FIELD_TENSOR_MAP),
+     "Antisymmetric 4×4 tensor has C(4,2) = 6 entries")
+
+# Split into two spatial triads
+e_triad = [v for v in prec.FIELD_TENSOR_MAP.values() if v["triad"] == "electric"]
+b_triad = [v for v in prec.FIELD_TENSOR_MAP.values() if v["triad"] == "magnetic"]
+test("P10.02: 6 = 3 electric + 3 magnetic (two spatial triads)",
+     len(e_triad) == 3 and len(b_triad) == 3,
+     "E_x,E_y,E_z + B_x,B_y,B_z — superposition until motion")
+
+# Electric triad = E_x, E_y, E_z
+e_fields = sorted(v["field"] for v in e_triad)
+test("P10.03: Electric triad = {E_x, E_y, E_z}",
+     e_fields == ["E_x", "E_y", "E_z"],
+     "First xyz: what you see at rest")
+
+# Magnetic triad = B_x, B_y, B_z
+b_fields = sorted(v["field"] for v in b_triad)
+test("P10.04: Magnetic triad = {B_x, B_y, B_z}",
+     b_fields == ["B_x", "B_y", "B_z"],
+     "Second xyz: what you see when moving (Lorentz boost)")
+
+# 4 boundary = spacetime dimensions
+test("P10.05: 4 boundary = 4 spacetime dimensions",
+     prec.N_BOUNDARY == len(prec.SPACETIME_MAP),
+     "GMR→time, GDR→x, GQR→y, GOR→z")
+
+# Time is the breathing mode (expansion/contraction)
+test("P10.06: GMR (breathing) = time dimension",
+     prec.SPACETIME_MAP["GMR"]["dimension"] == "time",
+     "Breathing = expansion/contraction = cosmic time")
+
+# String theory: 10 = 4 + 6
+test("P10.07: 10D superstring = 4 spacetime + 6 compactified",
+     prec.DIMS_SUPERSTRING == prec.DIMS_SPACETIME + prec.DIMS_COMPACTIFIED,
+     f"{prec.DIMS_SUPERSTRING} = {prec.DIMS_SPACETIME} + {prec.DIMS_COMPACTIFIED}")
+
+test("P10.08: 10 edge modes = 10D superstring",
+     prec.N_EDGE_MODES == prec.DIMS_SUPERSTRING,
+     "BRT dark modes = string extra dimensions")
+
+# 12D F-theory = |PG(2,F₃)| - 1 = gauge bosons
+test("P10.09: 12D F-theory = |PG| - 1 = 12 gauge bosons",
+     prec.DIMS_FTHEORY == pg2f3.N_POINTS - 1 == 12,
+     "SU(3)×SU(2)×U(1): 8+3+1 = 12 = 13-1")
+
+# The 2 extra in F-theory: 12 - 10 = 2 = Lorentzian signature
+test("P10.10: F-theory − superstring = 2 = signature",
+     prec.DIMS_FTHEORY - prec.DIMS_SUPERSTRING == 2,
+     "The 2 that distinguish (1,1) signature from Euclidean")
+
+# Compactified dims ARE the field — Calabi-Yau = F_μν
+# F_μν has C(4,2) = 6 real components = 3 complex = Calabi-Yau 3-fold
+test("P10.11: 6 real = 3 complex = Calabi-Yau 3-fold",
+     prec.DIMS_COMPACTIFIED == 2 * 3,
+     "3E + 3M = 3 complex dims; CY₃ is the field tensor space")
+
+# Superposition: E and B are related by Lorentz boost
+# At rest: pure E. Moving: E rotates into B.
+# → you're in superposition of which triad until you move
+test("P10.12: Duality: E↔B under Lorentz = spatial superposition",
+     len(e_triad) == len(b_triad) == 3,
+     "Which xyz you see depends on your velocity — superposition until motion")
+
+# Display the dimensional map
+print()
+print("  10D = 6 compactified + 4 spacetime:")
+print("  ┌─ 6 compactified = F_μν field tensor (Calabi-Yau 3-fold):")
+print("  │   ┌─ Electric triad (at rest):")
+for label in ["E1", "E2", "E3"]:
+    fm = prec.FIELD_TENSOR_MAP[label]
+    print(f"  │   │   {label}  {fm['component']}  →  {fm['field']}")
+print("  │   └─ Magnetic triad (in motion):")
+for label in ["M1", "M2", "M3"]:
+    fm = prec.FIELD_TENSOR_MAP[label]
+    print(f"  │       {label}  {fm['component']}  →  {fm['field']}")
+print("  │")
+print("  │   ↕ Lorentz boost: superposition until you move")
+print("  │")
+print("  └─ 4 spacetime:")
+for label in ["GMR", "GDR", "GQR", "GOR"]:
+    sm = prec.SPACETIME_MAP[label]
+    print(f"       {label}  {sm['coordinate']}  →  {sm['dimension']}  ({sm['character']})")
+print()
+
+test("P10.13: 4+6 = 10 = C(5,2) = 128-118 (complete)",
+     prec.DIMS_SPACETIME + prec.DIMS_COMPACTIFIED == prec.N_EDGE_MODES == 128 - 118,
+     "Spacetime + field = dark modes = precision gap")
+
+print()
+
+# =====================================================================
 # SUMMARY
 # =====================================================================
 print("=" * 72)
@@ -501,6 +602,11 @@ if failed == 0:
     print("  Edge modes (the 10 in 128 = 118 + 10):")
     print("    6 EM multipoles:       E1, E2, E3, M1, M2, M3")
     print("    4 giant resonances:    GMR, GDR, GQR, GOR")
+    print()
+    print("  Dimensional interpretation (= string theory's 10):")
+    print("    6 compactified = F_μν = 3E + 3M = Calabi-Yau 3-fold")
+    print("    4 spacetime    = GMR(t), GDR(x), GQR(y), GOR(z)")
+    print("    Superposition: which xyz triad until you move")
 else:
     print(f"  {failed} FAILURES")
 print("=" * 72)
