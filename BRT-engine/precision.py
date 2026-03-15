@@ -139,6 +139,111 @@ def composition_bounded(values, dps=DEFAULT_DPS):
         mpmath.mp.dps = old_dps
 
 
+# ═══════════════════════════════════════════════════════════════
+# EDGE MODES OF THE 4-SIMPLEX
+# ═══════════════════════════════════════════════════════════════
+# 128 = 118 + 10, where 10 = C(5,2) = edges of the (d+1)-simplex.
+# The 5 vertices are the 4 orbital blocks (s,p,d,f) + boundary.
+# The 10 edges split into:
+#   6 cross-block = C(4,2) = electromagnetic multipole transitions
+#   4 boundary    = d      = nuclear giant resonances
+#
+# These are DARK modes: no direct EM coupling (they connect
+# different angular momentum sectors). They carry the additional
+# precision digits needed to prove |tanh(1/α)| < 1.
+
+# The 5 simplex vertices: 4 orbital blocks + continuum boundary
+SIMPLEX_VERTICES = ("s", "p", "d", "f", "boundary")
+
+# 6 cross-block couplings = electromagnetic multipole transitions
+# Each edge connects two orbital blocks (Δℓ = |ℓ₁ - ℓ₂|)
+CROSS_BLOCK_MODES = {
+    ("s", "p"): {
+        "label": "E1",
+        "name": "Electric dipole",
+        "delta_l": 1,
+        "parity_change": True,
+        "physics": "Dominant EM transition; selection rule Δℓ=±1",
+    },
+    ("s", "d"): {
+        "label": "E2",
+        "name": "Electric quadrupole",
+        "delta_l": 2,
+        "parity_change": False,
+        "physics": "Forbidden in dipole approximation; nuclear E2 transitions",
+    },
+    ("s", "f"): {
+        "label": "E3",
+        "name": "Electric octupole",
+        "delta_l": 3,
+        "parity_change": True,
+        "physics": "Rare EM transitions; actinide octupole deformation",
+    },
+    ("p", "d"): {
+        "label": "M1",
+        "name": "Magnetic dipole",
+        "delta_l": 1,
+        "parity_change": False,
+        "physics": "Spin-orbit coupling; fine structure; same parity",
+    },
+    ("p", "f"): {
+        "label": "M2",
+        "name": "Magnetic quadrupole",
+        "delta_l": 2,
+        "parity_change": True,
+        "physics": "Lanthanide f-electron spectroscopy",
+    },
+    ("d", "f"): {
+        "label": "M3",
+        "name": "Magnetic octupole",
+        "delta_l": 1,
+        "parity_change": False,
+        "physics": "Actinide d-f mixing; nuclear shape transitions",
+    },
+}
+
+# 4 boundary couplings = nuclear giant resonances
+# Each edge connects an orbital block to the continuum (vertex 4)
+BOUNDARY_MODES = {
+    ("s", "boundary"): {
+        "label": "GMR",
+        "name": "Giant Monopole Resonance",
+        "multipole": 0,
+        "alias": "breathing mode",
+        "physics": "Isoscalar compression; measures nuclear incompressibility K∞",
+    },
+    ("p", "boundary"): {
+        "label": "GDR",
+        "name": "Giant Dipole Resonance",
+        "multipole": 1,
+        "alias": "Goldhaber-Teller mode",
+        "physics": "Protons vs neutrons oscillation; dominant photonuclear cross-section",
+    },
+    ("d", "boundary"): {
+        "label": "GQR",
+        "name": "Giant Quadrupole Resonance",
+        "multipole": 2,
+        "alias": "surface oscillation",
+        "physics": "Nuclear surface deformation; isoscalar E2 strength",
+    },
+    ("f", "boundary"): {
+        "label": "GOR",
+        "name": "Giant Octupole Resonance",
+        "multipole": 3,
+        "alias": "pear-shape mode",
+        "physics": "Octupole collectivity; observed in heavy nuclei (Ra, Ba)",
+    },
+}
+
+# Combined: all 10 edge modes
+EDGE_MODES = {**CROSS_BLOCK_MODES, **BOUNDARY_MODES}
+
+# Verification constants
+N_CROSS_BLOCK = len(CROSS_BLOCK_MODES)   # 6 = C(4,2)
+N_BOUNDARY = len(BOUNDARY_MODES)          # 4 = d
+N_EDGE_MODES = len(EDGE_MODES)            # 10 = C(5,2)
+
+
 def fermi_dirac_is_tanh(energy_ev, mu_ev, temp_k, dps=DEFAULT_DPS):
     """Prove Fermi-Dirac = (1+tanh)/2 at arbitrary precision.
 
