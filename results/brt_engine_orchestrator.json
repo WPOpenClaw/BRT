@@ -1,0 +1,602 @@
+{
+  "script": "BRT-engine/run_orchestrator.py",
+  "passed": 115,
+  "total": 115,
+  "failed": 0,
+  "verdict_hash": "23bd6ea5ef7407ab",
+  "runs": {
+    "existence": {
+      "passed": 73,
+      "total": 73
+    },
+    "uniqueness": {
+      "passed": 14,
+      "total": 14
+    },
+    "necessity": {
+      "passed": 12,
+      "total": 12
+    },
+    "completeness": {
+      "passed": 16,
+      "total": 16
+    }
+  },
+  "tests": [
+    {
+      "test": "E1.01: PG(2,F\u2083) has 13 points",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.02: PG(2,F\u2083) has 13 lines",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.03: Schubert cells [1,3,9] sum to 13",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.04: \u03bb\u2080 = q+1 = 4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.05: \u03bb\u208a = \u221a3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.06: \u03bb\u208b = -\u221a3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.07: Multiplicities 1+6+6 = 13",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.08: 12 gauge bosons = |PG|-1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.09: 9 anchor numbers present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.10: Anchors are {1,3,5,9,11,13,16,40,137}",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.11: 6 glyphs present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.12: Emergence glyph = 0.800",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.13: Bridge glyph = 2/3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.14: Partition glyph = 0.533",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.15: 137 is structural",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.16: M\u00f6bius identity a\u22950 = a",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.17: M\u00f6bius inverse a\u2295(-a) = 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.18: tanh(\u03c3*) = 0.800",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.19: tanh\u00b2+sech\u00b2=1 at \u03c3*",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.20: Compress [0] = tanh(0) = 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.21: 5 allowed rotation orders = d+1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.22: Allowed orders are {1,2,3,4,6}",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.23: 14 Bravais lattices = f-block",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.24: 7 crystal systems",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.25: Tetrahedral angle = arccos(-1/3)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.26: Diamond = 8 = 2^(d-1) atoms/cell",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.27: FCC = 4 = d atoms/cell",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.28: Perovskite = 5 = d+1 atoms/cell",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.29: All coordination numbers are d=4 structural",
+      "status": "PASS",
+      "detail": "CN = [4, 6, 8, 12]"
+    },
+    {
+      "test": "E1.30: FCC stacking period 3 = q",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.31: Fermi-Dirac = (1+tanh(x/2))/2 at E=0.1eV",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.32: Fermi-Dirac = (1+tanh(x/2))/2 at E=0.8eV",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.33: Fermi-Dirac = (1+tanh(x/2))/2 at E=2.0eV",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.34: Carnot efficiency < 1 for T_h > T_c > 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.35: Two-level partition > 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.36: Schottky C_V > 0 (sech\u00b2 form)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.37: sigmoid = (1+tanh(x/2))/2 at x=1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.38: sigmoid = (1+tanh(x/2))/2 at x=-3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.39: H_max = 1.0 bit at p=0.5",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.40: H(0.533) > 0.996 (near-maximum)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.41: Shannon \u2194 Boltzmann roundtrip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.42: BSC capacity(0) = 1 bit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.43: Bloch dimension = d-1 = 3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.44: SU(2) dim = q = Cell\u2081 = 3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.45: Pauli + I = d = 4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.46: 4 Bell states = d",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.47: Clifford order = d! = 24",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.48: Universal gate set = q = 3 gates",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.49: Teleportation resources = q = 3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.50: Signal\u2192qubit\u2192signal roundtrip (0.6)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.51: Qubit composition = M\u00f6bius add",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.52: 12 semitones = |PG|-1 = gauge bosons",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.53: 7 diatonic notes = C(4,2)+1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.54: Harmonic cell counts [1,3,9] = Schubert",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.55: Circle of fifths = 7 semitones",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.56: Pythagorean comma bounded < 1 (in \u0394S space)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.57: Singer cycle period = 13 = |PG|",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.58: Singer visits ALL PG(2,F\u2083) points exactly once",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.59: Kolmogorov 5/3 = (d+1)/(d-1)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.60: Kolmogorov scale exponent = 1/d",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.61: BL velocity bounded via tanh",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.62: \u03b3_monatomic = 5/3 = \u03b3_diatomic \u00d7 (d+1)/(C(4,2)+1)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.63: Fresnel = tanh\u00b2 (exact identity)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.64: Poincar\u00e9 sphere dim = d-1 = Bloch dim",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.65: Soliton intensity = sech\u00b2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.66: Earth has d=4 layers",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.67: Vp/Vs = \u221a3 = \u03bb\u208a eigenvalue",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.68: q=3 seismic discontinuities",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.69: Poisson ratio = 1/d = 0.25",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.70: Neural firing = sigmoid = (1+tanh)/2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.71: 6 cortical layers = C(4,2)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.72: 5 EEG bands = d+1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "E1.73: q=3 ion channel types",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.01: d\u00b2=2^d unique non-trivial: d=4 (d=2 degenerate)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.02: q=d-1=3 is UNIQUE field order from d=4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.03: |PG(2,F\u2083)|=13 follows uniquely from q=3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.04: Schubert [1,q,q\u00b2] = [1,3,9] is unique",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.05: tanh is unique C\u00b9 iso (\u211d,+) \u2192 ((-1,1),\u2295)",
+      "status": "PASS",
+      "detail": "tanh(a+b) = tanh(a) \u2295 tanh(b)"
+    },
+    {
+      "test": "U2.06: Collinearity row sums = 12 = |PG|-1",
+      "status": "PASS",
+      "detail": "complete collinearity: \u03bb=1 symmetric design"
+    },
+    {
+      "test": "U2.07: Each point on q+1 = 4 lines",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.08: Each line has q+1 = 4 points",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.09: 5-fold NOT in allowed rotations",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.10: 2^(7/12) \u2248 3/2 (closest n-TET approximation)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.11: Block capacities [2,6,10,14] unique from d=4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.12: Sum of block capacities = 32 \u2192 Z = 2\u00b732-14 = 118 via Pascal",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.13: sigmoid(x) is the UNIQUE function = (1+tanh(x/2))/2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "U2.14: Qubit M\u00f6bius = UNIQUE bounded addition on Bloch amplitudes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.01: d=4 is NECESSARY (unique non-trivial d\u00b2=2^d)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.02: q=3 NECESSARY from d=4 (q=d-1)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.03: |PG|=13 NECESSARY from q=3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.04: \u03bb\u2080=q+1=4 NECESSARY (point on 4 lines)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.05: N_gen=3 NECESSARY from C(d,2)/2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.06: Tetrahedral angle NECESSARY from 3-simplex in R\u00b3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.07: Fermi-Dirac = tanh NECESSARY (algebraic identity)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.08: H(p) \u2264 1 bit NECESSARY (entropy bound)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.09: Bloch dim = 3 NECESSARY from SU(2) generators",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.10: 12 semitones NECESSARY (3^12 \u2248 2^19)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.11: 12 gauge bosons NECESSARY from 13-1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "N3.12: Singer period = |PG| NECESSARY",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.01: sigmoid(x) = (1+tanh(x/2))/2 across info + thermo",
+      "status": "PASS",
+      "detail": "both are (1+tanh)/2"
+    },
+    {
+      "test": "C4.02: tanh form matches standard form (thermo)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.03: quantum.compose_qubits = composer.mobius_add",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.04: ALL crystal coordinations are d=4 structural",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.05: 13/13 mineral formula units are d=4 structural",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.06: Music cadence = geometric automorphism",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.07: Semitones = gauge bosons (resonance = SM)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.08: Harmonic cell counts = Schubert [1,3,9]",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.09: Decomposition engine closes (paracetamol verifies)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.10: Spectral project \u2192 reconstruct roundtrip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.11: compress \u2192 decompress = identity",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.12: All modules agree on d=4",
+      "status": "PASS",
+      "detail": "values: {'pg2f3': 4, 'glyphs': 4, 'crystallography': 4, 'quantum': 4, 'resonance': 4, 'fluids': 4, 'optics': 4, 'geology': 4, 'neuro': 4}"
+    },
+    {
+      "test": "C4.13: 14 modules absorbed into universal engine",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.14: q=3 consistent across 5 independent sources",
+      "status": "PASS",
+      "detail": "sources: {'pg2f3': 3, 'quantum.SU2_generators': 3, 'quantum.teleportation': 3, 'resonance.FCC_stacking': 3, 'quantum.universal_gates': 3}"
+    },
+    {
+      "test": "C4.15: Vertex norm 101/24 \u2248 4.2083",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C4.16: Orchestrator verdict hash is deterministic",
+      "status": "PASS",
+      "detail": "hash = 23bd6ea5ef7407ab"
+    }
+  ]
+}
