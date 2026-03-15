@@ -1,0 +1,610 @@
+{
+  "script": "gap140_applied_compression_prompts.py",
+  "domain": "applied compression + materials + drugs + catalysis + semiconductors + polymers + energetics + ceramics",
+  "status": "derived",
+  "domains": {
+    "metallurgy": {
+      "n_prompts": 3,
+      "known_targets": [
+        "Ti-6Al-4V",
+        "NiTi (Nitinol)",
+        "Fe\u2086\u2084Ni\u2083\u2086 (Invar)"
+      ],
+      "key_mapping": "crystal structure = electron config on periodic table",
+      "shared_step": "phase boundaries = tanh saturation"
+    },
+    "pharmacology": {
+      "n_prompts": 4,
+      "known_targets": [
+        "Paracetamol",
+        "Aspirin",
+        "Ibuprofen",
+        "Metformin"
+      ],
+      "key_mapping": "molecular geometry from d=4 (gap60-67)",
+      "shared_step": "dose-response = tanh(\u03c3) bounded curve"
+    },
+    "catalysis": {
+      "n_prompts": 2,
+      "known_targets": [
+        "Fe Haber-Bosch",
+        "Pt/Pd/Rh three-way"
+      ],
+      "key_mapping": "d-electron count in Schubert cells",
+      "shared_step": "activation energy = tanh barrier"
+    },
+    "semiconductors": {
+      "n_prompts": 2,
+      "known_targets": [
+        "Silicon",
+        "GaN"
+      ],
+      "key_mapping": "band structure = spectral decomposition \u00b1\u221a3",
+      "shared_step": "PN junction I-V = tanh(V/V_T)"
+    },
+    "polymers": {
+      "n_prompts": 2,
+      "known_targets": [
+        "Polyethylene (HDPE)",
+        "Kevlar (PPTA)"
+      ],
+      "key_mapping": "repeat unit atoms from Pascal combinatorics",
+      "shared_step": "glass transition = emergence threshold"
+    },
+    "energetics": {
+      "n_prompts": 1,
+      "known_targets": [
+        "TNT"
+      ],
+      "key_mapping": "detonation = rapid tanh saturation",
+      "shared_step": "detonation = tanh saturation (\u03c3\u2192large, \u0394S\u2192\u00b11)"
+    },
+    "ceramics": {
+      "n_prompts": 1,
+      "known_targets": [
+        "YBCO-123"
+      ],
+      "key_mapping": "formula unit atoms = |PG(2,F\u2083)|",
+      "shared_step": "Cooper pairing = M\u00f6bius composition"
+    }
+  },
+  "n_prompts": 15,
+  "prompts": [
+    {
+      "id": "MAT-01",
+      "name": "Ti-6Al-4V phase decomposition",
+      "domain": "metallurgy",
+      "target": "Ti-6Al-4V",
+      "formula": "Ti\u2089\u2080Al\u2086V\u2084 (wt%)",
+      "d4_summary": [
+        "Ti_Z",
+        "Ti_electron_config",
+        "Ti_d_electrons",
+        "Al_Z",
+        "Al_note",
+        "V_Z",
+        "composition_ratio",
+        "phase_alpha_beta"
+      ],
+      "validation": "yield_strength within 10% of 880 MPa"
+    },
+    {
+      "id": "MAT-02",
+      "name": "Nitinol shape memory",
+      "domain": "metallurgy",
+      "target": "NiTi (Nitinol)",
+      "formula": "Ni\u2085\u2080Ti\u2085\u2080 (at%)",
+      "d4_summary": [
+        "Ni_Z",
+        "Ti_Z",
+        "sum_Z",
+        "ratio_Z",
+        "note",
+        "shape_memory"
+      ],
+      "validation": "recovery strain within 15% of 8%"
+    },
+    {
+      "id": "MAT-03",
+      "name": "Fe-Ni Invar alloy",
+      "domain": "metallurgy",
+      "target": "Fe\u2086\u2084Ni\u2083\u2086 (Invar)",
+      "formula": "Fe\u2086\u2084Ni\u2083\u2086",
+      "d4_summary": [
+        "Fe_Z",
+        "Ni_Z",
+        "composition",
+        "CTE_anomaly",
+        "Fe_Ni_bridge"
+      ],
+      "validation": "CTE minimum at Fe\u2086\u2084Ni\u2083\u2086 \u00b12%"
+    },
+    {
+      "id": "DRUG-01",
+      "name": "Paracetamol decomposition (validation)",
+      "domain": "pharmacology",
+      "target": "Paracetamol",
+      "formula": "C\u2088H\u2089NO\u2082",
+      "d4_summary": [
+        "C",
+        "H",
+        "N",
+        "O",
+        "total",
+        "heavy",
+        "sp2",
+        "HBA_Lipinski",
+        "metabolism"
+      ],
+      "validation": "ALL 42 tests in gap61 pass (pre-validated)"
+    },
+    {
+      "id": "DRUG-02",
+      "name": "Aspirin COX binding geometry",
+      "domain": "pharmacology",
+      "target": "Aspirin",
+      "formula": "C\u2089H\u2088O\u2084",
+      "d4_summary": [
+        "C",
+        "H",
+        "O",
+        "total",
+        "heavy",
+        "sp2",
+        "sp3",
+        "HBA"
+      ],
+      "validation": "atom counts match d=4 identities; COX mechanism confirmed"
+    },
+    {
+      "id": "DRUG-03",
+      "name": "Ibuprofen enantiomer selection",
+      "domain": "pharmacology",
+      "target": "Ibuprofen",
+      "formula": "C\u2081\u2083H\u2081\u2088O\u2082",
+      "d4_summary": [
+        "C",
+        "H",
+        "O",
+        "heavy",
+        "chirality",
+        "S_enantiomer"
+      ],
+      "validation": "S-(+) is active enantiomer (confirmed); C=13 geometric"
+    },
+    {
+      "id": "DRUG-04",
+      "name": "Metformin minimal complexity",
+      "domain": "pharmacology",
+      "target": "Metformin",
+      "formula": "C\u2084H\u2081\u2081N\u2085",
+      "d4_summary": [
+        "C",
+        "H",
+        "N",
+        "total",
+        "heavy",
+        "HBD",
+        "HBA",
+        "note"
+      ],
+      "validation": "total=20=C(6,3) confirmed; heavy=9=q\u00b2 confirmed"
+    },
+    {
+      "id": "CAT-01",
+      "name": "Haber-Bosch Fe catalyst",
+      "domain": "catalysis",
+      "target": "Fe-based N\u2082 reduction",
+      "formula": "N\u2082 + 3H\u2082 \u2192 2NH\u2083 (Fe catalyst)",
+      "d4_summary": [
+        "Fe_Z",
+        "Fe_d_electrons",
+        "NH3",
+        "N2_triple",
+        "H2_single",
+        "stoichiometry",
+        "activation"
+      ],
+      "validation": "Fe(111) is optimal facet (known); NH\u2083 geometry = sp\u00b3"
+    },
+    {
+      "id": "CAT-02",
+      "name": "Pt/Pd catalytic converter",
+      "domain": "catalysis",
+      "target": "Three-way catalyst",
+      "formula": "CO + NO \u2192 CO\u2082 + \u00bdN\u2082 (Pt/Pd/Rh)",
+      "d4_summary": [
+        "three_reactions",
+        "Pt_d_electrons",
+        "Pd_full_d",
+        "Rh_d_electrons",
+        "three_metals"
+      ],
+      "validation": "three reactions confirmed; d-shell counts verified"
+    },
+    {
+      "id": "SEMI-01",
+      "name": "Silicon band structure",
+      "domain": "semiconductors",
+      "target": "Silicon",
+      "formula": "Si (diamond cubic)",
+      "d4_summary": [
+        "Z",
+        "coordination",
+        "valence_electrons",
+        "band_gap",
+        "diamond_cubic",
+        "note"
+      ],
+      "validation": "Si band gap = 1.12 eV (experimental); I-V = tanh"
+    },
+    {
+      "id": "SEMI-02",
+      "name": "GaN wide bandgap",
+      "domain": "semiconductors",
+      "target": "Gallium Nitride",
+      "formula": "GaN (wurtzite)",
+      "d4_summary": [
+        "Ga_Z",
+        "N_Z",
+        "sum_Z",
+        "coordination",
+        "wider_gap"
+      ],
+      "validation": "GaN gap = 3.4 eV; ratio GaN/Si \u2248 3.04 \u2248 q"
+    },
+    {
+      "id": "POLY-01",
+      "name": "Polyethylene chain structure",
+      "domain": "polymers",
+      "target": "Polyethylene (HDPE)",
+      "formula": "(-CH\u2082-CH\u2082-)\u2099",
+      "d4_summary": [
+        "repeat_unit_atoms",
+        "CH2_unit",
+        "backbone",
+        "Tg",
+        "crystallinity"
+      ],
+      "validation": "repeat unit = 6 = C(4,2) confirmed; slope = d-1 = 3"
+    },
+    {
+      "id": "POLY-02",
+      "name": "Kevlar aromatic polyamide",
+      "domain": "polymers",
+      "target": "Kevlar (PPTA)",
+      "formula": "(-C\u2086H\u2084-CO-NH-C\u2086H\u2084-NH-CO-)\u2099",
+      "d4_summary": [
+        "repeat_heavy",
+        "aromatic_carbons",
+        "amide_bonds",
+        "H_bond_sheets",
+        "strength"
+      ],
+      "validation": "repeat heavy = 20 = C(6,3) confirmed"
+    },
+    {
+      "id": "ENER-01",
+      "name": "TNT decomposition geometry",
+      "domain": "energetics",
+      "target": "TNT",
+      "formula": "C\u2087H\u2085N\u2083O\u2086",
+      "d4_summary": [
+        "C",
+        "H",
+        "N",
+        "O",
+        "total",
+        "heavy",
+        "nitro_groups"
+      ],
+      "validation": "total=21=C(7,2); heavy=16=2^d; N=3=d-1"
+    },
+    {
+      "id": "CER-01",
+      "name": "YBCO superconductor",
+      "domain": "ceramics",
+      "target": "YBa\u2082Cu\u2083O\u2087 (YBCO-123)",
+      "formula": "YBa\u2082Cu\u2083O\u2087",
+      "d4_summary": [
+        "formula_atoms",
+        "Y",
+        "Ba",
+        "Cu",
+        "O",
+        "subscripts",
+        "Cu_planes",
+        "Tc"
+      ],
+      "validation": "formula atoms = 13 = |PG(2,F\u2083)|; Tc = 92 K experimental"
+    }
+  ],
+  "cross_patterns": [
+    {
+      "number": 13,
+      "identity": "|PG(2,F\u2083)|",
+      "appearances": [
+        "Aspirin heavy atoms = 13",
+        "Ibuprofen carbons = 13",
+        "YBCO formula atoms = 13",
+        "Al atomic number = 13 (Ti-6Al-4V)",
+        "Non-covalent interaction types = 13"
+      ]
+    },
+    {
+      "number": 20,
+      "identity": "C(6,3) = C(C(4,2),3)",
+      "appearances": [
+        "Paracetamol total atoms = 20",
+        "Metformin total atoms = 20",
+        "Kevlar repeat heavy atoms = 20",
+        "Amino acid count = 20"
+      ]
+    },
+    {
+      "number": 21,
+      "identity": "C(7,2)",
+      "appearances": [
+        "Aspirin total atoms = 21",
+        "TNT total atoms = 21",
+        "Morphine heavy atoms = 21",
+        "SM+cosmo parameters = 21 (gap91)"
+      ]
+    },
+    {
+      "number": 16,
+      "identity": "2^d",
+      "appearances": [
+        "TNT heavy atoms = 16",
+        "Varenicline heavy atoms = 16",
+        "Fermion states per generation = 16",
+        "Invar Fe:Ni = 16:9 numerator"
+      ]
+    },
+    {
+      "number": 6,
+      "identity": "C(4,2)",
+      "appearances": [
+        "Polyethylene repeat = 6 atoms",
+        "Fe d-electrons (Haber catalyst) = 6",
+        "Benzene carbons = 6",
+        "TNT oxygens = 6",
+        "Si coordination \u2192 band structure"
+      ]
+    }
+  ],
+  "library_hash": "1ec09eb23b01670e5828f3c2a8ae021a4d1d795cb65388ddde2b3fdafeb79a99",
+  "connections": {
+    "gap51": "periodic table from d=4 (electron configurations)",
+    "gap60-67": "molecular geometry + pharmacology (295/295 PASS)",
+    "gap61": "paracetamol decomposition (42/42 PASS, pre-validated)",
+    "gap99": "complete periodic table + nuclear magic numbers",
+    "gap117": "284,812\u00d7 compression on EPRL spin foam",
+    "gap129": "sech\u00b2 nozzle (propulsion geometry)",
+    "gap135": "Fe-Ni resolution (1/\u03b1=137+1/28)",
+    "gap136": "Fe-Ni biological bridge",
+    "gap139": "geometric compression protocol (5-step framework)"
+  },
+  "tests": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0,
+    "results": [
+      {
+        "test": "7 domains defined",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Total prompts >= 15",
+        "status": "PASS",
+        "detail": "got 15"
+      },
+      {
+        "test": "All prompts have id",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All prompts have known_properties",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All prompts have d4_mapping",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All prompts have prompt text",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All prompts have validation",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "3 alloy prompts",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Ti-6Al-4V included",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Nitinol included",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Invar Fe-Ni included",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Invar composition 64:36 = 16:9",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Ni Z=28=C(8,2)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "4 drug prompts",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Paracetamol total = 20 = C(6,3)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Aspirin total = 21 = C(7,2)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Aspirin heavy = 13 = |PG(2,F\u2083)|",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Ibuprofen C = 13 = |PG(2,F\u2083)|",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Metformin total = 20 = C(6,3)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Metformin heavy = 9 = q\u00b2",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "2 catalysis prompts",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "NH\u2083 = 4 atoms = d",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Fe d-electrons = C(4,2)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "2 semiconductor prompts",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Si Z = 14 = f-block capacity",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Si coordination = 4 = d",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "GaN/Si gap ratio \u2248 3 = q",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "2 polymer prompts",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "PE repeat unit = 6 = C(4,2) atoms",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Kevlar repeat heavy = 20 = C(6,3)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "1 energetics prompt",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TNT total = 21 = C(7,2)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TNT heavy = 16 = 2^d",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "1 ceramics prompt",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "YBCO formula atoms = 13 = |PG(2,F\u2083)|",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "5 cross-domain patterns",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "13 appears in >= 4 domains",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "20 appears in >= 3 domains",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All domains map to tanh",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All domains have known targets",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Protocol template has 5 steps",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Glyph library has 6 entries",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Nine anchors complete",
+        "status": "PASS",
+        "detail": ""
+      }
+    ]
+  }
+}
