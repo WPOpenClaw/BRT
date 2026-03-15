@@ -1,8 +1,8 @@
 {
   "script": "gap149_pair_production_geometry",
   "status": "EXPLORATORY",
-  "tests_passed": 45,
-  "tests_total": 45,
+  "tests_passed": 50,
+  "tests_total": 50,
   "key_results": {
     "u_star": 0.771702,
     "f_conversion": 0.5802,
