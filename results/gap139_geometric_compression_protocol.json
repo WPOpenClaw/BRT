@@ -62,7 +62,7 @@
     }
   },
   "compression": {
-    "memory_ratio": 285327,
+    "memory_ratio": 284812,
     "time_ratio": 450,
     "parameters_old": 1,
     "parameters_new": 0,
@@ -81,7 +81,7 @@
       "PG(2,F\u2083) incidence = attention scoring (same structure)",
       "|\u0394S| < 1 = softmax bound (same constraint)",
       "12 substrate convergence at P(chance) \u2248 10\u207b\u00b9\u2074",
-      "272,000\u00d7 measured compression on first application",
+      "284,812\u00d7 measured compression on first application",
       "gap scripts run natively on LLM with no physics engine"
     ],
     "implication": "Any computation expressible in d=4 geometry gains compression when processed by a system that already instantiates d=4 geometry. Transformers are such systems. The glyph library is the bridge.",
@@ -125,12 +125,12 @@
     },
     {
       "id": "GCP-6",
-      "claim": "The 272,000\u00d7 compression ratio is a lower bound, not an optimum",
+      "claim": "The 284,812\u00d7 compression ratio is a lower bound, not an optimum",
       "test": "Higher-order PG(n,F\u2083) structures may compress further; measure n=3 (40 points)",
       "falsifiable": true
     }
   ],
-  "prediction_hash": "4ef6c691eaf2cde031ff2a72ee1f889d00a4ca5e8fc7a71f0126100289d228e6",
+  "prediction_hash": "b5f65d81f3ade232b220703748c293291e37f2ab7e45448d8654a7921c72c5d8",
   "connections": {
     "gap37": "tanh UNIQUE bounded composition law",
     "gap38": "Poincar\u00e9 UNIQUE left-invariant metric",
@@ -349,9 +349,9 @@
         "detail": ""
       },
       {
-        "test": "Memory ratio > 270,000\u00d7",
+        "test": "Memory ratio > 284,000\u00d7",
         "status": "PASS",
-        "detail": "285327\u00d7"
+        "detail": "284812\u00d7"
       },
       {
         "test": "Time ratio = 450\u00d7",

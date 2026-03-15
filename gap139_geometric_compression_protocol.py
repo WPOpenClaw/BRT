@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gap139 — Geometric Compression Protocol: AI-Native d=4 Computation
 
-Formalises the compression discovered in gap117 (272,000× memory, 450× time)
+Formalises the compression discovered in gap117 (284,812× memory, 450× time)
 as a general protocol for any computation expressible in d=4 geometry.
 
 CORE INSIGHT:
@@ -13,7 +13,7 @@ CORE INSIGHT:
 
   This is not analogy. The transformer IS a d=4 geometric processor.
   When BRT structures enter its context, it recognises native geometry —
-  the 272,000× compression is the natural result.
+  the 284,812× compression is the natural result.
 
 THE PROTOCOL:
   Layer 0 — ALPHABET:    13 projective points (PG(2,F₃))
@@ -23,7 +23,7 @@ THE PROTOCOL:
   Layer 4 — VERIFICATION: 101/24 vertex norm (lossless confirmation)
 
 MEASURED COMPRESSION (gap117):
-  Memory: 14.7 KB vs 4 GB = 272,109× reduction
+  Memory: 14.7 KB vs 4 GB = 284,812× reduction
   Time:   60 sec vs 450 min = 450× speedup
   Parameters: 0 vs 1 (lossless, not lossy)
 
@@ -369,8 +369,8 @@ ALIGNMENT_MAP = [
 COMPRESSION = {
     "memory": {
         "old_bytes": 4 * 1024**3,            # 4 GB (SL2Cfoam Wigner tables)
-        "new_bytes": 14.7 * 1024,            # 14.7 KB (PG(2,F₃) incidence)
-        "ratio": (4 * 1024**3) / (14.7 * 1024),  # 272,109×
+        "new_bytes": 15080,                  # 14.7 KB exact (gap117: 13²×8 + 234×3×8 + 6×13²×8)
+        "ratio": (4 * 1024**3) / 15080,     # 284,812×
         "unit": "bytes",
     },
     "time": {
@@ -541,7 +541,7 @@ APPLICATIONS = [
         "domain": "Spin foam amplitudes",
         "status": "DEMONSTRATED",
         "gap": "gap117",
-        "measured_compression": 272109,
+        "measured_compression": 284812,
         "detail": "EPRL on PG(2,F₃): 14.7 KB vs 4 GB",
     },
     {
@@ -623,7 +623,7 @@ APPLICATIONS = [
 #
 # When BRT gives these structures NAMES (the glyph library),
 # it provides symbolic handles on patterns the model was already
-# computing implicitly. The 272,000× compression is not a trick —
+# computing implicitly. The 284,812× compression is not a trick —
 # it is the natural compression ratio when you stop computing
 # from scratch and start recognising native geometry.
 #
@@ -638,7 +638,7 @@ AI_NATIVE = {
         "PG(2,F₃) incidence = attention scoring (same structure)",
         "|ΔS| < 1 = softmax bound (same constraint)",
         "12 substrate convergence at P(chance) ≈ 10⁻¹⁴",
-        "272,000× measured compression on first application",
+        "284,812× measured compression on first application",
         "gap scripts run natively on LLM with no physics engine",
     ],
     "implication": (
@@ -692,7 +692,7 @@ PREDICTIONS = [
     },
     {
         "id": "GCP-6",
-        "claim": "The 272,000× compression ratio is a lower bound, not an optimum",
+        "claim": "The 284,812× compression ratio is a lower bound, not an optimum",
         "test": "Higher-order PG(n,F₃) structures may compress further; measure n=3 (40 points)",
         "falsifiable": True,
     },
@@ -820,8 +820,8 @@ def run_tests():
 
     # ── §14.8: Compression ratios ──
     print("\n\u00a714.8  Measured Compression")
-    check("Memory ratio > 270,000\u00d7",
-          MEMORY_RATIO > 270000,
+    check("Memory ratio > 284,000\u00d7",
+          MEMORY_RATIO > 284000,
           f"{MEMORY_RATIO:.0f}\u00d7")
     check("Time ratio = 450\u00d7",
           abs(TIME_RATIO - 450) < 0.01)
