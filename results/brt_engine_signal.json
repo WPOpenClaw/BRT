@@ -1,0 +1,39 @@
+{
+  "engine": "BRT-engine signal layer",
+  "domains": [
+    "quantum_computing",
+    "resonance_acoustics"
+  ],
+  "quantum": {
+    "bloch_dim": 3,
+    "su2_dim": 3,
+    "pauli_count": 3,
+    "bell_states": 4,
+    "clifford_order": 24,
+    "gate_set_size": 3,
+    "teleportation_resources": 3,
+    "unification_entries": 10
+  },
+  "resonance": {
+    "semitones": 12,
+    "diatonic_notes": 7,
+    "singer_period": 13,
+    "harmonic_cells": [
+      1,
+      3,
+      9
+    ],
+    "comma_bounded": true,
+    "formant_counts": {
+      "vowel": 2,
+      "speaker": 3,
+      "max": 4
+    },
+    "unification_entries": 8
+  },
+  "tests": {
+    "total": 119,
+    "passed": 119,
+    "failed": 0
+  }
+}
