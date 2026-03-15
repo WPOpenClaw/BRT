@@ -1,0 +1,89 @@
+{
+  "script": "gap143_enso_prediction_bounds.py",
+  "domain": "geophysics + prediction + cross_substrate",
+  "status": "EXPLORATORY",
+  "tests": {
+    "passed": 17,
+    "failed": 0,
+    "total": 17
+  },
+  "key_findings": {
+    "bound_of_bounds_convergence": {
+      "ratio_7_8": 0.8974,
+      "majority_8_15": 0.527,
+      "theoretical_ratio": 0.875,
+      "theoretical_majority": 0.5333,
+      "enso_delta_ratio_pct": 2.56,
+      "enso_delta_majority": 0.0063
+    },
+    "orchestrator_4pass": {
+      "existence": true,
+      "uniqueness": true,
+      "necessity": true,
+      "completeness": true
+    },
+    "predictions": {
+      "next_regular_en": {
+        "window": [
+          2026,
+          2030
+        ],
+        "best": 2028
+      },
+      "next_super_en": {
+        "window": [
+          2031,
+          2041
+        ],
+        "best": 2036
+      },
+      "hard_ceiling_C": 2.9
+    },
+    "backtest_mean_error_yr": 3.8,
+    "p_chance_two_systems": 0.0036
+  },
+  "predictions": [
+    {
+      "id": "ENSO-T1",
+      "claim": "Next El Ni\u00f1o peak in 2026-2030 window",
+      "value": "Best estimate ~2028, ONI >= +1.0",
+      "bound_source": "C(4,1) = 4 dominant mode + tanh amplitude",
+      "falsified_if": "No ONI >= +1.0 event by end of 2030"
+    },
+    {
+      "id": "ENSO-T2",
+      "claim": "Next super El Ni\u00f1o in 2031-2041 window",
+      "value": "Best estimate ~2036, ONI >= +2.0",
+      "bound_source": "|PG(2,F\u2083)| = 13 year super-event spacing",
+      "falsified_if": "No ONI >= +2.0 event by end of 2041"
+    },
+    {
+      "id": "ENSO-T3",
+      "claim": "EN/LN ratio stays near 7/8 over next 30 years",
+      "value": "Running EN/LN \u2208 [0.80, 0.95]",
+      "bound_source": "\u03b1_\u03ba = 7/8 partition from d=4",
+      "falsified_if": "30-year running EN/LN leaves [0.80, 0.95]"
+    },
+    {
+      "id": "ENSO-T4",
+      "claim": "ONI hard ceiling at \u00b13.5\u00b0C",
+      "value": "No event exceeds \u00b13.5\u00b0C ever",
+      "bound_source": "tanh saturation envelope",
+      "falsified_if": "Any ONI reading |ONI| > 3.5"
+    },
+    {
+      "id": "ENSO-T5",
+      "claim": "2025-2026 active Atlantic hurricane seasons",
+      "value": "ACE > 120 in both years",
+      "bound_source": "La Ni\u00f1a phase + ONI-ACE correlation r=\u22120.65",
+      "falsified_if": "Both 2025 and 2026 have ACE < 100"
+    },
+    {
+      "id": "ENSO-T6",
+      "claim": "La Ni\u00f1a years outnumber El Ni\u00f1o in any 30-year window",
+      "value": "LN/EN > 1 in every 30-year running count",
+      "bound_source": "7/8 partition \u2192 cold majority",
+      "falsified_if": "Any 30-year window with EN > LN"
+    }
+  ]
+}
