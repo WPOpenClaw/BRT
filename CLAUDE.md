@@ -153,6 +153,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Fe-Ni SETI filter** | **gap137** | **34/34** | **5-stage enhanced filter: [Ni/Fe]+hydrogenase viability; ~680K viable planets in MW; ~70 detectable; Kepler-220 d priority target** |
 | **SETI target list** | **gap138** | **52/52** | **29 NASA candidates; d=4 geometric scoring; Kepler-220 d #1 (P≈28=C(2d,2), 4 planets=d, ρ=5.28 Fe-Ni); SHA256-hashed predictions** |
 | **Pair production geometry** | **gap149** | **50/50** | **Jackiw-Rebbi (1976) + Pöschl-Teller (1933) on tanh kink; f=sech²(u*) at 2u*tanh(u*)=1; 4-tier reality check; QGP edge 25/9× testable NOW** |
+| **Bounded equilibrium** | **gap150** | **52/52** | **Velocity gap 251→30,000 km/s: NOTHING conventional works; 6 experiments $0→$20M; Phoenix test (19g tungsten); LWFA pair production EXISTS (Cole 2018)** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
