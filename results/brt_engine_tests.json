@@ -1,0 +1,48 @@
+{
+  "engine": "BRT-engine",
+  "description": "Unified PG(2,F\u2083) decomposition engine",
+  "components": [
+    "pg2f3.py \u2014 13-point projective plane",
+    "glyphs.py \u2014 glyph library + structural numbers",
+    "composer.py \u2014 tanh composition engine",
+    "formula.py \u2014 universal formula parser",
+    "decompose.py \u2014 unified decomposition"
+  ],
+  "domains_covered": [
+    "molecular chemistry",
+    "pharmacology",
+    "materials science / metallurgy",
+    "semiconductors",
+    "polymers",
+    "catalysis",
+    "energetics",
+    "ceramics / superconductors",
+    "particle physics",
+    "cosmology",
+    "nuclear physics",
+    "biology"
+  ],
+  "sample_results": {
+    "aspirin": {
+      "formula": "C9H8O4",
+      "total": 21,
+      "heavy": 13,
+      "total_identity": "C(7,2)",
+      "heavy_identity": "|PG(2,F\u2083)|"
+    },
+    "YBCO": {
+      "formula": "YBa2Cu3O7",
+      "total": 13,
+      "total_identity": "|PG(2,F\u2083)|"
+    },
+    "paracetamol_metformin": {
+      "both_total": 20,
+      "identity": "C(6,3) = C(C(4,2),3)"
+    }
+  },
+  "tests": {
+    "total": 100,
+    "passed": 100,
+    "failed": 0
+  }
+}

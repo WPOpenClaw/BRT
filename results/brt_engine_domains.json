@@ -1,0 +1,45 @@
+{
+  "engine": "BRT-engine domains",
+  "domains": [
+    "crystallography",
+    "thermodynamics",
+    "information_theory"
+  ],
+  "crystallography": {
+    "crystal_systems": 7,
+    "bravais_lattices": 14,
+    "coordination_numbers": [
+      4,
+      6,
+      8,
+      12
+    ],
+    "structures_catalogued": 12,
+    "formula_units_tested": 13,
+    "formula_hit_rate": "13/13"
+  },
+  "thermodynamics": {
+    "identities_proven": [
+      "Fermi-Dirac = (1+tanh)/2",
+      "Mean-field M = tanh(M/t)",
+      "Schottky C_V = sech\u00b2",
+      "tanh\u00b2 + sech\u00b2 = 1 (first law)"
+    ],
+    "unification_entries": 7
+  },
+  "information_theory": {
+    "identities_proven": [
+      "sigmoid = (1+tanh)/2",
+      "H(0.5) = 1 bit (maximum)",
+      "Landauer = kT\u00b7ln2",
+      "Shannon = Boltzmann (same function)"
+    ],
+    "partition_efficiency": 0.996856,
+    "unification_entries": 7
+  },
+  "tests": {
+    "total": 115,
+    "passed": 115,
+    "failed": 0
+  }
+}
