@@ -75,46 +75,36 @@ python scripts/export_results.py
 
 ---
 
-## Docker
-
-```dockerfile
-FROM python:3.12-slim
-
-WORKDIR /brt
-COPY . .
-
-RUN pip install --no-cache-dir numpy scipy matplotlib
-
-# Verify integrity
-RUN python scripts/verify_symbolic_integrity.py
-
-# Run core derived scripts
-RUN python gap37_lie_algebra.py \
- && python gap51_z118_pascal_identity.py \
- && python gap56_dual137_uniqueness.py \
- && python gap58_weinberg_projective.py \
- && python gap90_gauge_geometry.py \
- && python gap94_gauge_dynamics.py \
- && python gap95_fermion_emergence.py \
- && python gap96_gravity_from_geometry.py \
- && python gap97_scale_setting.py \
- && python gap98_hierarchy_residual.py \
- && python gap101_perturbative_amplitudes.py \
- && python gap102_g_h0_single_anchor.py \
- && python gap103_omega_b_correction.py \
- && python gap104_convergence_band.py \
- && python gap105_advance_predictions.py \
- && python gap121_theta13_schubert_bridge.py \
- && python gap122_delta_cp_bridge.py
-
-# Full light pipeline
-CMD ["python", "scripts/run_pipeline.py", "--tier", "light"]
-```
-
-Build and run:
+## One-Line Reproduce Commands
 
 ```bash
-docker build -t brt-verify .
+# Integrity only (< 1 s):
+python scripts/verify_symbolic_integrity.py
+
+# Core verification (~2 min):
+bash verification/verify.sh core
+
+# Full pipeline (~15 min):
+bash run_all.sh light
+
+# Docker single command:
+docker build -f docker/Dockerfile -t brt-verify . && docker run brt-verify
+
+# Docker Compose (choose a tier):
+docker compose -f docker/docker-compose.yml run verify   # integrity
+docker compose -f docker/docker-compose.yml run core     # core
+docker compose -f docker/docker-compose.yml run light    # light pipeline
+docker compose -f docker/docker-compose.yml run full     # everything
+```
+
+## Docker
+
+The Dockerfile and docker-compose.yml live in `docker/`.
+The image runs all derived scripts during build (stages 1-5) and defaults
+to the light pipeline on `docker run`.
+
+```bash
+docker build -f docker/Dockerfile -t brt-verify .
 docker run brt-verify
 ```
 
@@ -135,22 +125,32 @@ docker run brt-verify
 
 ```
 BRT/
-├── gap*.py              # 151 self-contained gap scripts (the science)
+├── gap*.py                      # 175 self-contained gap scripts (the science)
+├── run_all.sh                   # One-command full verification + export
 ├── scripts/
 │   ├── run_pipeline.py          # Pipeline runner
 │   ├── verify_symbolic_integrity.py  # Integrity checker
 │   ├── export_results.py        # JSON export
 │   └── generate_figures.py      # Publication figures
+├── verification/
+│   └── verify.sh                # Tiered verification (integrity/core/light/full)
+├── docker/
+│   ├── Dockerfile               # Deterministic verification image
+│   └── docker-compose.yml       # Compose services per tier
+├── paper/                       # LaTeX sources and compiled PDFs
 ├── docs/
 │   ├── BRT_CORE_STRUCTURE.md    # 7 pillars (external review)
 │   ├── TOE_ASSESSMENT.md        # Scoring + arXiv metadata
-│   ├── SOURCE_OF_TRUTH.md       # Canonical reference (1842 lines)
+│   ├── SOURCE_OF_TRUTH.md       # Canonical reference
 │   ├── UNIVERSAL_TRUTH_TABLE.md # All derived constants (15 tiers)
 │   ├── VERIFICATION_REPORT.md   # Audit results
-│   └── figures/                 # Publication figures (4 PNGs)
+│   └── figures/                 # Publication figures
 ├── public/results/              # JSON output from every script
-├── CLAUDE.md                    # Project instructions
-└── REPRODUCE.md                 # This file
+├── LICENSE                      # MIT
+├── CONTRIBUTING.md              # How to contribute
+├── RELEASE_v1.0.md              # GitHub release note
+├── REPRODUCE.md                 # This file
+└── CLAUDE.md                    # Project instructions
 ```
 
 ---
