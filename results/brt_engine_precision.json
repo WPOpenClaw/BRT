@@ -1,7 +1,7 @@
 {
   "script": "BRT-engine/run_precision.py",
-  "passed": 41,
-  "total": 41,
+  "passed": 51,
+  "total": 51,
   "failed": 0,
   "tests": [
     {
@@ -208,6 +208,56 @@
       "test": "P7.1000: tanh(1000) bounded at 878 digits",
       "status": "PASS",
       "detail": "precision formula: dps = \u23082\u00d71000/ln(10)\u2309 + 10 = 878"
+    },
+    {
+      "test": "P8.01: required_precision(137) = 128 = 2^(2d)",
+      "status": "PASS",
+      "detail": "\u23082\u00d7137/ln(10)\u2309 + 10 = 128"
+    },
+    {
+      "test": "P8.02: 128 = 118 + C(5,2) = periodic table + simplex",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P8.03: 128 = 2^(2d-1) = 2^7 = half of 256",
+      "status": "PASS",
+      "detail": "256/2: matter sector only (128), full spectrum doubled (256)"
+    },
+    {
+      "test": "P8.04: Raw digits for 1/\u03b1 = 119 = Z_max + 1",
+      "status": "PASS",
+      "detail": "\u23082\u00d7137/ln(10)\u2309 = 119 = 118 + 1"
+    },
+    {
+      "test": "P8.05: |tanh(137)| < 1 PROVEN at 128 = 2^(2d) digits",
+      "status": "PASS",
+      "detail": "gap = 2.02e-119"
+    },
+    {
+      "test": "P8.06: 128 digits covers x up to 147 \u2014 past 1/\u03b1 = 137",
+      "status": "PASS",
+      "detail": "x_max = 147.4 > 137"
+    },
+    {
+      "test": "P8.07: 256 = 2 \u00d7 128 = matter + antimatter",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P8.08: 256 = 118 + 118 + 20 = complete spectrum (gap99)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P8.09: 0.5 \u2295 0.5 = 0.800 at 128 digits (emergence)",
+      "status": "PASS",
+      "detail": "M\u00f6bius composition \u2192 emergence threshold at precision = 2^(2d)"
+    },
+    {
+      "test": "P8.10: Pascal self-consumption stabilises at 128",
+      "status": "PASS",
+      "detail": "Z_max + C(5,2) = 118 + 10 = 128 = precision requirement for 1/\u03b1"
     }
   ]
 }
