@@ -4,17 +4,17 @@
   "status": "EXPLORATORY",
   "registration_date": "2026-03-15",
   "tests": {
-    "passed": 9,
+    "passed": 10,
     "failed": 0,
-    "total": 9
+    "total": 10
   },
   "statistics": {
-    "total": 27,
-    "confirmed": 15,
-    "open": 12,
+    "total": 34,
+    "confirmed": 16,
+    "open": 18,
     "falsified": 0,
     "tension": 0,
-    "confirmed_rate": 0.556
+    "confirmed_rate": 0.471
   },
   "domains": {
     "particle_physics": {
@@ -23,14 +23,14 @@
       "open": 1
     },
     "neutrino": {
-      "total": 6,
+      "total": 7,
       "confirmed": 4,
-      "open": 2
+      "open": 3
     },
     "cosmology": {
-      "total": 6,
-      "confirmed": 5,
-      "open": 1
+      "total": 8,
+      "confirmed": 6,
+      "open": 2
     },
     "geophysics": {
       "total": 6,
@@ -38,12 +38,17 @@
       "open": 6
     },
     "astrobiology": {
-      "total": 2,
+      "total": 3,
       "confirmed": 0,
-      "open": 2
+      "open": 3
+    },
+    "engineering": {
+      "total": 3,
+      "confirmed": 0,
+      "open": 3
     }
   },
-  "sha256": "02fe27f800277e5aae4a2c98d8edf6e6f6c3f86bd3b5c5022159b81145ec7508",
+  "sha256": "af7ab048259ecaa30d1c400d46202f58661ede8d961250e815e5e3a6bd1751e5",
   "predictions": [
     {
       "id": "PP-01",
@@ -54,6 +59,7 @@
       "observed": 137.036,
       "delta_pct": 0.00021,
       "source": "gap135",
+      "original_date": "2026-03-14",
       "status": "CONFIRMED",
       "note": "2.1 ppm from CODATA 2018"
     },
@@ -66,6 +72,7 @@
       "observed": 0.23122,
       "delta_pct": 0.19,
       "source": "gap58",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "0.19% from PDG 2024"
     },
@@ -78,6 +85,7 @@
       "observed": 80.3692,
       "delta_pct": 0.015,
       "source": "gap105",
+      "original_date": "2026-03-12",
       "status": "OPEN",
       "falsified_if": "M_W measurement deviates > 50 MeV from 80.357 GeV",
       "note": "CDF-II tension; awaiting ATLAS/CMS precision"
@@ -91,6 +99,7 @@
       "observed": "< 1e-10",
       "delta_pct": 0.0,
       "source": "gap77",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "No strong CP violation observed"
     },
@@ -103,6 +112,7 @@
       "observed": "null",
       "delta_pct": 0.0,
       "source": "gap81",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "All direct detection experiments null as of 2025"
     },
@@ -115,6 +125,7 @@
       "observed": "null (\u03c4 > 10^34 yr)",
       "delta_pct": 0.0,
       "source": "gap105",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "Super-K/Hyper-K null"
     },
@@ -127,6 +138,7 @@
       "observed": "null",
       "delta_pct": 0.0,
       "source": "gap105",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "MoEDAL null"
     },
@@ -139,6 +151,7 @@
       "observed": 33.41,
       "delta_pct": 0.18,
       "source": "gap87+gap121",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "0.18% from NuFIT 6.0"
     },
@@ -151,6 +164,7 @@
       "observed": 49.2,
       "delta_pct": 0.46,
       "source": "gap92",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "0.46% from NuFIT 6.0; upper octant confirmed"
     },
@@ -163,6 +177,7 @@
       "observed": 8.54,
       "delta_pct": 0.39,
       "source": "gap121",
+      "original_date": "2026-03-14",
       "status": "CONFIRMED",
       "note": "0.39% from NuFIT 6.0"
     },
@@ -175,6 +190,7 @@
       "observed": 197.0,
       "delta_pct": 0.74,
       "source": "gap122",
+      "original_date": "2026-03-14",
       "status": "OPEN",
       "falsified_if": "\u03b4_CP measured outside [190\u00b0, 210\u00b0] at 3\u03c3",
       "note": "0.74% from NuFIT 6.0 best fit; awaiting DUNE/T2HK"
@@ -188,6 +204,7 @@
       "observed": "< 0.12 (Planck), < 0.064 (DESI hint)",
       "delta_pct": "n/a",
       "source": "gap135",
+      "original_date": "2026-03-14",
       "status": "OPEN",
       "falsified_if": "\u03a3m_\u03bd measured outside [0.058, 0.066] eV",
       "note": "Above oscillation floor 0.06, below DESI 0.064"
@@ -201,8 +218,23 @@
       "observed": "null",
       "delta_pct": 0.0,
       "source": "gap105",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "GERDA/LEGEND null; normal ordering favored"
+    },
+    {
+      "id": "NU-07",
+      "domain": "neutrino",
+      "claim": "m\u2081 = 0.00333 eV (normal ordering, geometry predicts m\u2081 > 0)",
+      "value": 0.00333,
+      "unit": "eV",
+      "observed": "pending",
+      "delta_pct": "n/a",
+      "source": "gap141",
+      "original_date": "2026-03-15",
+      "status": "OPEN",
+      "falsified_if": "m\u2081 measured = 0 (inverted ordering confirmed)",
+      "note": "Normal ordering with nonzero lightest mass"
     },
     {
       "id": "CO-01",
@@ -213,6 +245,7 @@
       "observed": 67.4,
       "delta_pct": 0.16,
       "source": "gap102",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "0.1\u03c3 from Planck 2018"
     },
@@ -225,6 +258,7 @@
       "observed": 0.6847,
       "delta_pct": 0.41,
       "source": "gap78",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "0.41% from Planck 2018"
     },
@@ -237,6 +271,7 @@
       "observed": 0.9649,
       "delta_pct": 0.04,
       "source": "gap79",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "0.04% from Planck 2018"
     },
@@ -249,6 +284,7 @@
       "observed": "< 0.036 (BICEP/Keck)",
       "delta_pct": "n/a",
       "source": "gap79+gap104",
+      "original_date": "2026-03-12",
       "status": "OPEN",
       "falsified_if": "r measured outside [0.0033, 0.0037]",
       "note": "KEY PREDICTION: testable by LiteBIRD (2028) and CMB-S4 (2029)"
@@ -262,6 +298,7 @@
       "observed": 0.0486,
       "delta_pct": 0.03,
       "source": "gap103",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "0.03% from Planck; tension with \u03a9_b = 5/96 resolved"
     },
@@ -274,8 +311,36 @@
       "observed": "f_NL = -0.9 \u00b1 5.1",
       "delta_pct": 0.0,
       "source": "gap105",
+      "original_date": "2026-03-12",
       "status": "CONFIRMED",
       "note": "Planck constraint consistent with zero"
+    },
+    {
+      "id": "CO-07",
+      "domain": "cosmology",
+      "claim": "CMB acoustic peaks from tanh\u00b2 potential (7 peaks, 0.3-2.5%)",
+      "value": "7 peaks",
+      "unit": "peak positions",
+      "observed": "Planck 2018 TT/TE/EE",
+      "delta_pct": "0.3-2.5",
+      "source": "gap120",
+      "original_date": "2026-03-13",
+      "status": "CONFIRMED",
+      "note": "Sound horizon r_s=143.7 Mpc (0.5% from Planck)"
+    },
+    {
+      "id": "CO-08",
+      "domain": "cosmology",
+      "claim": "r = 0.0035 \u00b1 0.0002 robust across [0.781, 0.800] thresholds",
+      "value": 0.0035,
+      "unit": "dimensionless",
+      "observed": "pending",
+      "delta_pct": "n/a",
+      "source": "gap104",
+      "original_date": "2026-03-12",
+      "status": "OPEN",
+      "falsified_if": "r robustness test fails (value shifts >10% under threshold change)",
+      "note": "3 independent thresholds converge; theory's own error bar"
     },
     {
       "id": "ENSO-01",
@@ -286,6 +351,7 @@
       "observed": "pending",
       "delta_pct": "n/a",
       "source": "gap143",
+      "original_date": "2026-03-15",
       "status": "OPEN",
       "falsified_if": "No ONI >= +1.0 in Nov 2027-Jan 2028 AND no ONI >= +1.0 by Jan 2029",
       "hierarchy": {
@@ -306,6 +372,7 @@
       "observed": "pending",
       "delta_pct": "n/a",
       "source": "gap143",
+      "original_date": "2026-03-15",
       "status": "OPEN",
       "falsified_if": "No ONI >= +2.0 event in 2033-2041",
       "note": "|PG(2,F\u2083)| = 13yr super-event spacing from 2023"
@@ -319,6 +386,7 @@
       "observed": 0.897,
       "delta_pct": 2.6,
       "source": "gap142+gap143",
+      "original_date": "2026-03-15",
       "status": "OPEN",
       "falsified_if": "30-year running EN/LN leaves [0.80, 0.95]",
       "note": "Same \u03b1_\u03ba = 7/8 as SPARC galaxies"
@@ -332,6 +400,7 @@
       "observed": "max so far: +2.6 / -2.0",
       "delta_pct": "n/a",
       "source": "gap142",
+      "original_date": "2026-03-15",
       "status": "OPEN",
       "falsified_if": "Any ONI reading |ONI| > 3.5",
       "note": "tanh bounding gives hard ceiling unlike Gaussian"
@@ -345,6 +414,7 @@
       "observed": "pending (2025 season starts June)",
       "delta_pct": "n/a",
       "source": "gap143",
+      "original_date": "2026-03-15",
       "status": "OPEN",
       "falsified_if": "Both 2025 and 2026 have ACE < 100",
       "note": "La Ni\u00f1a phase + ONI-ACE correlation r = -0.65"
@@ -358,6 +428,7 @@
       "observed": "True for 1950-2024 (39 > 35)",
       "delta_pct": 0.0,
       "source": "gap143",
+      "original_date": "2026-03-15",
       "status": "OPEN",
       "falsified_if": "Any 30-year window with EN > LN",
       "note": "7/8 partition \u2192 cold majority structural"
@@ -371,6 +442,7 @@
       "observed": "pending",
       "delta_pct": "n/a",
       "source": "gap138",
+      "original_date": "2026-03-14",
       "status": "OPEN",
       "falsified_if": "Kepler-220 d shown to be uninhabitable (no atmosphere, wrong mass)",
       "note": "P \u2248 28 = C(2d,2) days, 4 planets = d, \u03c1 = 5.28 g/cm\u00b3 Fe-Ni core"
@@ -384,9 +456,66 @@
       "observed": "pending",
       "delta_pct": "n/a",
       "source": "gap137",
+      "original_date": "2026-03-14",
       "status": "OPEN",
       "falsified_if": "Rocky HZ planet census < 100,000 or > 5,000,000",
       "note": "5-stage Fe-Ni filter; ~70 detectable with current tech"
+    },
+    {
+      "id": "SETI-03",
+      "domain": "astrobiology",
+      "claim": "Kepler-220 d has CH\u2084 > 10 ppm (biosignature)",
+      "value": "> 10 ppm",
+      "unit": "ppm",
+      "observed": "pending",
+      "delta_pct": "n/a",
+      "source": "gap137",
+      "original_date": "2026-03-14",
+      "status": "OPEN",
+      "falsified_if": "JWST/ELT shows CH\u2084 < 1 ppm in Kepler-220 d atmosphere",
+      "note": "Testable by 2028-2032 with JWST + ELT"
+    },
+    {
+      "id": "ENG-01",
+      "domain": "engineering",
+      "claim": "sech\u00b2 nozzle profile gives +9% VASIMR, +20% Hall thruster",
+      "value": "+9/+20",
+      "unit": "percent improvement",
+      "observed": "pending",
+      "delta_pct": "n/a",
+      "source": "gap129",
+      "original_date": "2026-03-14",
+      "status": "OPEN",
+      "falsified_if": "A/B test shows sech\u00b2 worse than Gaussian or flat-top nozzle",
+      "note": "$50K lab test protocol specified; same tanh uniqueness (gap37)"
+    },
+    {
+      "id": "ENG-02",
+      "domain": "engineering",
+      "claim": "sech\u00b2 tile attachment reduces heat shield edge stress by >50%",
+      "value": "> 50%",
+      "unit": "percent reduction",
+      "observed": "pending",
+      "delta_pct": "n/a",
+      "source": "gap145",
+      "original_date": "2026-03-15",
+      "status": "OPEN",
+      "falsified_if": "Thermal shock test shows sech\u00b2 profile same or worse than uniform",
+      "note": "Same principle as VASIMR nozzle (gap129); testable NOW"
+    },
+    {
+      "id": "ENG-03",
+      "domain": "engineering",
+      "claim": "Tile crack initiation at ~1/4 point from edge (tanh profile)",
+      "value": "1/4 point",
+      "unit": "position",
+      "observed": "pending",
+      "delta_pct": "n/a",
+      "source": "gap145",
+      "original_date": "2026-03-15",
+      "status": "OPEN",
+      "falsified_if": "Crack initiation predominantly at center or edge, not 1/4 point",
+      "note": "Testable NOW with arc jet facility + thermal camera"
     }
   ],
   "enso_hierarchy": {
