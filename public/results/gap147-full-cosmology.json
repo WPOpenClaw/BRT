@@ -1,0 +1,50 @@
+{
+  "script": "gap147_full_cosmology",
+  "title": "Complete BRT Cosmological Timeline",
+  "status": "DERIVED",
+  "domain": "cosmology (full timeline)",
+  "tier": "light",
+  "passed": 23,
+  "failed": 0,
+  "total": 23,
+  "bbn": {
+    "eta": 6.024910492713421e-10,
+    "Y_p": 0.2485066427980569,
+    "DH": 2.56196023021165e-05,
+    "He3H": 1.0374178826310796e-05,
+    "Li7H_bbn": 5.646596113699064e-10,
+    "Li7H_obs": 1.58e-10
+  },
+  "bao": {
+    "r_d_Mpc": 151.09187932824457,
+    "z_drag": 1019.7562431501914,
+    "chi2_boss": 59.3363280199371,
+    "chi2_desi": 56.27200746893568
+  },
+  "growth": {
+    "sigma_8": 0.811,
+    "chi2_rsd": 3.3507124863476125
+  },
+  "sne": {
+    "max_delta_mu": 0.006346245023181041
+  },
+  "ages": {
+    "t0_Gyr": 13.842972378506849,
+    "z_eq": 3386.575271960487,
+    "z_lambda_eq": 0.30059144685138706
+  },
+  "dark_energy": {
+    "w": -1.0,
+    "Omega_Lambda": 0.6875
+  },
+  "neutrinos": {
+    "N_eff": 3.046,
+    "sum_mnu_eV": 0.062,
+    "T_nu_K": 1.9453688391750839
+  },
+  "grand_chi2": {
+    "chi2": 12.702940168357655,
+    "dof": 12,
+    "chi2_per_dof": 1.0585783473631378
+  }
+}
