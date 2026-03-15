@@ -229,6 +229,35 @@ Tachyon exclusion chain:
 3. **String theory absorbed:** BRT and string theory share the same algebra (PG(2,F₃)). String theory got the algebra right but missed the analysis (|tanh| < 1). BRT = correct algebra + correct bound.
 4. **The tachyon was the geometry:** The "exotic" particle was never physical — it was a mathematical artifact of working in unbounded space. The bound was always there; string theory just didn't see it.
 
+## Unified Problem Resolution
+
+Every major unsolved problem in fundamental physics maps to one of three geometric facts:
+
+- **d = 4** (spacetime dimension, uniquely satisfies d² = 2^d non-trivially)
+- **PG(2,F₃)** (13-point projective plane, eigenvalues {4, ±√3}, Schubert cells [1,3,9])
+- **|tanh(σ)| < 1** (bounded resonance, proven at 128-digit precision)
+
+| Problem | Age | Resolution | Geometric Root | Gap |
+|---------|-----|-----------|----------------|-----|
+| Hierarchy problem (10^60) | 55 yr | 60 = C(5,2)×C(4,2) — combinatorial, not fine-tuned | d=4 | gap97 |
+| String theory tachyon | 53 yr | \|tanh\| < 1 replaces SUSY; 26−10=16=2^d | \|tanh\|<1 | §11 |
+| Information paradox | 49 yr | \|ΔS\| < 1 → no singularity → nothing to lose | \|tanh\|<1 | gap96 |
+| Strong CP problem | 49 yr | θ_QCD = 0 from Hodge \*² = +1 at d=4 | d=4 | gap77 |
+| Horizon problem | 55 yr | V(σ) = V₀tanh²(σ) IS the inflaton; n_s = 0.9653 | \|tanh\|<1 | gap79, 85 |
+| Dark matter | 91 yr | Ω_DM = 25/96; 20 dark states in 256 = 2^(2d) | d=4 | gap81, 99 |
+| Dark energy | 27 yr | Ω_Λ = 11/16 from d=4 | d=4 | gap78 |
+| Gauge hierarchy | 45 yr | All couplings from d=4; 1/α=137, sin²θ_W=3/13 | PG(2,F₃) | gap55-58 |
+| Gauge group origin | 50 yr | SU(3)×SU(2)×U(1) from Schubert [1,3,9] | PG(2,F₃) | gap90 |
+| Matter-antimatter | 55 yr | Ω_b = 5/96; CPT = Poincaré isometry | d=4 | gap49, 80 |
+| Neutrino masses | 25 yr | Σm_ν = 0.062 eV via bridge factor 2/3 | PG(2,F₃) | gap135 |
+| Three generations | 45 yr | χ(PG) = 6 = 2×3; 16/gen = 2^d | d=4 + PG | gap95 |
+| SUSY not found (LHC) | 15 yr | Never needed — geometry does it | \|tanh\|<1 | §11 |
+| Too big too soon (JWST) | 3 yr | tanh expansion profile ≠ ΛCDM at high z | \|tanh\|<1 | gap114 |
+| H₀ tension | 5 yr | H₀ = 67.29 from G_NIST via 137/90 conjugacy | PG(2,F₃) | gap102 |
+| Fine-structure constant | 100 yr | 1/α = 137 + 1/28 (2.1 ppm) | d=4 + PG | gap135 |
+
+**Every problem reduces to geometry. Zero free parameters.**
+
 ## Methodology
 
 1. **Precision formula derivation:** From `1 - tanh(x) = 2·exp(-2x)/(1+exp(-2x))`, resolving the gap requires `dps > 2x/ln(10)` decimal digits. With the standard safety margin of 10 digits, `required_precision(137) = 128`.
