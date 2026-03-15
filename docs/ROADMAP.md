@@ -30,11 +30,15 @@ It is intentionally modular so contributors can pick up any component.
 
 # 2. Empirical Validation
 
-## 2.1 Cosmology --- DONE
+## 2.1 Cosmology --- CLOSED (March 2026)
 - [x] Full luminosity-distance pipeline for BRT vs ΛCDM
 - [x] High-z galaxy mass predictions (JWST, hardcoded dataset)
 - [x] ΔS(z) drift function visualisation with α, β sliders
-- [ ] Reionization modelling with ΔS(z)
+- [x] Reionization modelling: τ=0.054 from d=4 + Press-Schechter + Halofit (gap148, 15/15 PASS)
+- [x] Inflation: V=V₀tanh²(φ/f), n_s=0.9653, r=0.0035 (gap146, 23/23 PASS)
+- [x] Full cosmological timeline: BBN → CMB → BAO → dark energy (gap147, 23/23 PASS)
+- [x] CMB power spectrum: 7 peaks, σ₈=0.811, BB from r=0.0035 (gap120, 23/23 PASS)
+- [x] H₀=67.29 from G_NIST via 137/90 conjugacy (gap102, 10/10 PASS)
 - [ ] Full Planck likelihood comparison
 - [ ] Euclid DR1 weak-lensing constraints on Ωₘ and σ₈
 - [ ] DESI DR3 BAO + full-shape analysis update
@@ -303,13 +307,194 @@ It is intentionally modular so contributors can pick up any component.
 - [ ] Close η_b 12% discrepancy (EWBG mechanism refinement)
 - [ ] Verify BH antimatter accumulation rate against galactic BH census
 
-# 15. Long-Term Vision
+# 15. Publication & Release --- DONE (March 2026)
 
-- Full BRT Effective Field Theory
-- BRT cosmological parameter inference using derived M*
-- BRT-based N-body simulations
-- Experimental proposals for coherence thresholds
-- Cross-domain unification paper (physics to biology to AI)
+- [x] LICENSE (MIT)
+- [x] RELEASE_v1.0.md with key numbers and caveats
+- [x] docker/Dockerfile: 5-stage deterministic verification image
+- [x] docker/docker-compose.yml: per-tier services
+- [x] verification/verify.sh: tiered verification script
+- [x] run_all.sh: one-command full verification + export
+- [x] REPRODUCE.md updated with one-line reproduce commands
+- [x] Beta release tagged (github.com/WPOpenClaw/BRT/releases/tag/beta)
+- [ ] Submit to arXiv (hep-th or gr-qc)
+- [ ] Tag v1.0 release
+
+---
+
+# 16. Experimental Priorities (2026-2029)
+
+**Status: ACTIVE — BRT is functionally complete. Experiment decides.**
+
+The framework has made its predictions (SHA256-hashed, gap105). The remaining
+work is getting predictions tested against real hardware and real data.
+
+## 16.1 sech² Nozzle Test --- PRIORITY 1
+
+**Source:** gap129 (26/26 PASS), gap131 (26/26 PASS)
+
+BRT derives sech²(r) as the optimal magnetic nozzle profile for electric
+propulsion. Every existing thruster (VASIMR, Hall, MPD) uses suboptimal
+profiles. The prediction: **+20% thrust efficiency for Hall thrusters,
++9% for VASIMR**.
+
+| Phase | What | Cost | Timeline |
+|-------|------|------|----------|
+| Lab bench | Swap coil geometry on existing Hall thruster, A/B test | ~$50K | 3-6 months |
+| CubeSat | sech² vs standard nozzle in orbit | ~$2M | 12-18 months |
+| Deep space | 0.001c demonstrator | TBD | 3-5 years |
+
+**Why priority 1:** Cheapest test. Highest probability of success. Engineering
+result independent of TOE acceptance. A positive result gets aerospace
+engineers interested regardless of theoretical framework. The coil ratio
+sech²(1) = 0.420 is a single measurable number.
+
+- [ ] Write up sech² nozzle prediction as standalone engineering paper
+- [ ] Identify partner lab with Hall thruster test stand
+- [ ] Design A/B coil geometry (sech² vs baseline)
+- [ ] Run bench test and publish results
+- [ ] If positive: CubeSat proposal (NASA SBIR / ESA)
+
+## 16.2 SETI Target Prioritization --- PRIORITY 2
+
+**Source:** gap137 (34/34 PASS), gap138 (52/52 PASS)
+
+BRT's Fe-Ni filter produces a ranked list of 29 rocky exoplanet candidates
+from the NASA Exoplanet Archive. Kepler-220 d is #1 (P ≈ 28 = C(2d,2),
+4 planets = d, ρ = 5.28 suggesting Fe-Ni core). The 5-stage filter
+(stellar type → HZ → rocky → [Ni/Fe] → hydrogenase viability) narrows
+~680K viable planets in the Milky Way to ~70 detectable.
+
+| Action | What | Who | Timeline |
+|--------|------|-----|----------|
+| Target note | Submit ranked list as JWST target-of-opportunity | Exoplanet community | Now |
+| Spectroscopy | [Ni/Fe] abundance ratios for top 10 candidates | Ground-based (Keck/VLT) | 1-2 years |
+| Atmosphere | Transmission spectroscopy of top candidates | JWST / Ariel | 2-5 years |
+| Biosignature | O₂/CH₄ disequilibrium search | HabEx / LUVOIR era | 5-15 years |
+
+**Why priority 2:** No hardware needed — the ranked list already exists.
+The [Ni/Fe] filter (gap137) gives observers a concrete, testable criterion
+they can check with existing spectrographs. A confirmation of the Fe-Ni
+pattern in exoplanet host stars would be significant.
+
+- [ ] Write up SETI target list as short observational note
+- [ ] Cross-match top 29 with Gaia DR3 spectroscopic [Fe/H] and [Ni/Fe]
+- [ ] Submit to Breakthrough Listen as prioritized target catalog
+- [ ] Propose JWST transmission spectroscopy for Kepler-220 d (if transiting)
+
+## 16.3 Origin-of-Life Experiment Design --- PRIORITY 3
+
+**Source:** gap136 (46/46 PASS), gap124 (31/31 PASS)
+
+BRT predicts that [NiFe]-hydrogenase geometry follows from d=4 structure.
+The coordination ratio Ni(4)/Fe(6) = 2/3 = (q-1)/q is the same bridge
+factor that appears in PMNS mixing, neutrino masses, and fine structure.
+The 9-stage chain runs d=4 → PG(2,F₃) → nuclear → atomic → molecular →
+prebiotic → enzymatic → replication → LUCA.
+
+| Experiment | What | Where | Timeline |
+|------------|------|-------|----------|
+| Hydrogenase assembly | Reconstitute [NiFe]-hydrogenase from Ni²⁺ + Fe²⁺ under prebiotic conditions | Wet lab | 6-12 months |
+| Isotope fractionation | Measure ⁶⁰Ni/⁵⁸Ni and ⁵⁶Fe/⁵⁴Fe in reconstituted enzyme vs abiotic control | Mass spec | 6-12 months |
+| Lamb shift | 56 kHz frequency shift in hydrogen from BRT geometric encoding | Atomic physics lab | 3-6 months |
+| Prebiotic selection | Test whether Fe-Ni minerals preferentially catalyze RNA/peptide ligation | Origin-of-life lab | 12-24 months |
+
+**Why priority 3:** The Fe-Ni biological bridge makes the most specific
+predictions about chemistry. The coordination ratio 4/6 = 2/3 and the
+isotope fractionation pattern are falsifiable in existing wet labs. A
+positive result connects particle physics to origin of life via a single
+geometric constant.
+
+- [ ] Write up Fe-Ni biological bridge as origin-of-life hypothesis paper
+- [ ] Identify partner lab with [NiFe]-hydrogenase reconstitution capability
+- [ ] Design isotope fractionation experiment (⁶⁰Ni/⁵⁸Ni prediction)
+- [ ] Propose Lamb shift measurement to atomic physics group
+- [ ] If isotope prediction confirmed: extend to full prebiotic mineral catalog
+
+## 16.4 Awaiting External Data (Passive)
+
+These predictions are registered and SHA256-hashed (gap105). BRT waits.
+
+| Prediction | Value | Experiment | Expected |
+|------------|-------|------------|----------|
+| r (tensor-to-scalar) | 0.0035 ± 0.0002 | LiteBIRD / CMB-S4 | ~2029 |
+| θ_QCD | exactly 0 | nEDM (PSI, LANL) | ongoing |
+| No WIMP | null | LZ / XENONnT | running now |
+| Σm_ν | 0.062 eV | DESI / Euclid | ~2027 |
+| w | exactly −1 | DESI Y3+ / Rubin LSST | ~2028 |
+| M_W | 80.357 GeV | CDF/LHCb resolution | ~2027 |
+| H₀ | 67.29 km/s/Mpc | SH0ES convergence | ongoing |
+| δ_CP | 198.5° | T2K / Hyper-K / DUNE | ~2028 |
+| θ₂₃ | 49.42° (upper octant) | NOvA / JUNO / DUNE | ~2028 |
+| No proton decay | null | Hyper-K | ~2030 |
+| No magnetic monopoles | null | MoEDAL / IceCube | ongoing |
+| No extra dimensions | null | LHC Run 3+ | ongoing |
+
+**Kill shots:** If DESI confirms w ≠ −1 at 5σ, BRT is falsified. If
+LiteBIRD measures r far from 0.0035, BRT is falsified. Clean.
+
+---
+
+# 17. Remaining Mathematical Polish
+
+Three items. All refinements, not missing physics.
+
+1. **Fermion mass uniqueness proof** — gap72 derives all 9 masses from
+   Schubert filtration. Bruhat order forces the assignment (gap100).
+   Formal no-go theorem proving uniqueness of filtration weights not yet
+   written. This is a pure mathematics task.
+
+2. **n_eff scale dependence** — n_eff = 6 at galactic, ~15 at cosmological.
+   Needs sl2cfoam-next numerics. Computational, not conceptual.
+
+3. **Higher-order 1/α correction** — 137 + 1/28 = 137.03571 (2.1 ppm).
+   Remaining ~0.0003 attributed to higher-order corrections. Not derived.
+
+---
+
+# 18. Long-Term Vision
+
+Both experimental validation and long-term theoretical development matter.
+The experiments decide whether BRT is correct. The vision decides what
+correct means for civilization.
+
+## 18.1 Engineering from First Principles
+- sech² nozzle → Hall/VASIMR upgrade → CubeSat → deep space probe
+- Interstellar propulsion roadmap (gap127-128): 0.5c hybrid fusion + ramscoop + sech² nozzle
+- Alpha Centauri in 2.1 years at 0.9c (gap127); engine test satellite at $2M (gap128)
+- Every propulsion improvement traces back to tanh²+sech²=1 — curvature IS propulsion (gap131)
+
+## 18.2 Structure Formation from First Principles
+- BRT-derived N-body simulations: P(k) → halos → galaxies with zero tuned parameters
+- Halofit already works (gap148); next step is full N-body with BRT initial conditions
+- Prediction: same cosmic web as ΛCDM but with testable differences in void statistics
+
+## 18.3 Origin of Life as Geometry
+- The Fe-Ni biological bridge (gap136) connects d=4 → nuclear → atomic → molecular → life
+- [NiFe]-hydrogenase predates LUCA — the enzyme that started it all uses the same geometry
+- Coordination ratio 2/3 appears in PMNS mixing, neutrino masses, AND enzyme active sites
+- Long-term: derive the genetic code (gap54: 64 codons → 20 AA from Pascal at d=4)
+
+## 18.4 SETI as Applied Geometry
+- The Fe-Ni filter gives a principled basis for where to look
+- ~680K viable planets in MW; ~70 detectable with current technology
+- The 53% universal partition (gap113) predicts where life-bearing zones exist in any galaxy
+- Long-term: Drake equation with zero free parameters
+
+## 18.5 Education and Outreach
+- "Derive the universe from three axioms" — interactive course using the React frontend
+- Every tab in the app (29 tabs, 6 groups) is already a teaching unit
+- The verification suite IS the textbook: run the script, see the proof
+- Target: undergraduate physics students who want to see what a TOE candidate looks like
+
+## 18.6 The Philosophical Endpoint
+- d=4 is not chosen. It is the UNIQUE solution to d²=2^d.
+- tanh is not chosen. It is the UNIQUE bounded composition law.
+- The Lagrangian is not chosen. It follows from the axioms.
+- If BRT is correct, the universe had no choice. There is exactly one
+  consistent way to be. The question "why is there something rather than
+  nothing" becomes "because nothing is not self-consistent under bounded
+  composition." The universe exists because it must.
 
 ---
 
