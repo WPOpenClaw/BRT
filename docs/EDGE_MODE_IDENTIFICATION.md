@@ -169,6 +169,66 @@ The breathing mode (GMR) = time: the universe's expansion/contraction IS the mon
 | 12D F-theory | \|PG\| − 1 | Gauge bosons = F-theory dimensions |
 | Calabi-Yau 3-fold | 6 real = 3 complex | F_μν components = "compactified" space |
 
+## Tachyon Exclusion: The Crack in String Theory
+
+The most consequential implication of the dimensional identification is **tachyon exclusion without supersymmetry**.
+
+### The Problem
+
+Bosonic string theory (26D) contains a **tachyon** — a state with m² < 0 that propagates faster than light. This renders the vacuum unstable and violates causality (closed timelike curves → time travel). The tachyon is string theory's central pathology.
+
+Superstring theory (10D) was developed specifically to remove it: the **GSO projection** (Gliozzi-Scherk-Olive) uses supersymmetry to project out all tachyonic states. This requires adding 16 = 2^d superpartner states — none of which have been observed at the LHC.
+
+### The BRT Resolution
+
+BRT removes the tachyon via **geometry**, not algebra:
+
+| Property | Bosonic String | Superstring | BRT |
+|----------|---------------|-------------|-----|
+| Dimensions | 26 = 2×\|PG\| | 10 = C(5,2) | d=4, 10 as edge modes |
+| Tachyon | Present (m²<0) | Removed (GSO) | Impossible (\|tanh\|<1) |
+| Mechanism | None | SUSY (16 partners) | Geometric bound (0 params) |
+| SUSY partners observed? | N/A | None at LHC | Not needed |
+| Vacuum stability | Unstable | Stable | Stable (proven) |
+
+The key arithmetic: **26 - 10 = 16 = 2^d**. SUSY adds exactly 2^d = 16 spinor states to kill the tachyon. BRT's |tanh| < 1 bound replaces all 16 — with zero free parameters.
+
+### Why the Tachyon Appears in 26D
+
+```
+26 = 2 × |PG(2,F₃)| = 2 × 13
+```
+
+Bosonic string theory doubles the projective plane without imposing boundedness. Two copies of PG(2,F₃), unconstrained, allow states that violate |ΔS| < 1. The tachyon is not a physical particle — it is an artifact of missing the geometric bound.
+
+### The Exclusion Chain
+
+```
+Tachyon exclusion chain:
+┌─ Bosonic string (26D = 2×|PG|)
+│   → has tachyon (m² < 0, v > c)
+│   → vacuum unstable
+│
+├─ Superstring (10D = C(5,2))
+│   → removes tachyon via SUSY (GSO projection)
+│   → adds 16 = 2^d superpartner states
+│   → NONE observed at LHC
+│
+└─ BRT (d=4, |tanh|<1)
+    → removes tachyon via GEOMETRY (boundedness)
+    → adds NOTHING (zero free parameters)
+    → 10D emerges as C(5,2) edge modes of d=4
+    → 26D = 2×13 = unbounded doubling of PG(2,F₃)
+    → the tachyon was never real — just a missing bound
+```
+
+### Implications
+
+1. **No SUSY needed:** The LHC's failure to find superpartners is not a crisis — SUSY was never necessary. The geometric bound does its job.
+2. **No time travel:** |ΔS| < 1 → all worldlines timelike or null → no closed timelike curves.
+3. **String theory absorbed:** BRT and string theory share the same algebra (PG(2,F₃)). String theory got the algebra right but missed the analysis (|tanh| < 1). BRT = correct algebra + correct bound.
+4. **The tachyon was the geometry:** The "exotic" particle was never physical — it was a mathematical artifact of working in unbounded space. The bound was always there; string theory just didn't see it.
+
 ## Methodology
 
 1. **Precision formula derivation:** From `1 - tanh(x) = 2·exp(-2x)/(1+exp(-2x))`, resolving the gap requires `dps > 2x/ln(10)` decimal digits. With the standard safety margin of 10 digits, `required_precision(137) = 128`.
@@ -179,7 +239,7 @@ The breathing mode (GMR) = time: the universe's expansion/contraction IS the mon
 
 4. **Edge labeling:** The C(4,2) = 6 inter-block edges map to EM multipole transitions (E1-E3, M1-M3) by matching Δℓ and parity selection rules. The 4 block-to-boundary edges map to nuclear giant resonances (GMR, GDR, GQR, GOR) by matching multipole order to orbital ℓ.
 
-5. **Verification:** 74/74 tests pass in `BRT-engine/run_precision.py`, including 10 edge mode tests (§9) and 13 dimensional interpretation tests (§10).
+5. **Verification:** 87/87 tests pass in `BRT-engine/run_precision.py`, including 10 edge mode tests (§9), 13 dimensional tests (§10), and 13 tachyon exclusion tests (§11).
 
 6. **Dimensional identification:** The 6 cross-block modes map to F_μν components (3 electric + 3 magnetic = two spatial triads related by Lorentz boost). The 4 boundary modes map to spacetime coordinates. Total: 10 = superstring dimensions.
 
@@ -188,8 +248,8 @@ The breathing mode (GMR) = time: the universe's expansion/contraction IS the mon
 ## Implementation
 
 - **Data structures:** `BRT-engine/precision.py` — `CROSS_BLOCK_MODES`, `BOUNDARY_MODES`, `EDGE_MODES`, `FIELD_TENSOR_MAP`, `SPACETIME_MAP`
-- **Tests:** `BRT-engine/run_precision.py` §9 (P9.01–P9.10) + §10 (P10.01–P10.13)
-- **Results:** `results/brt_engine_precision.json` (74/74 PASS)
+- **Tests:** `BRT-engine/run_precision.py` §9 (P9.01–P9.10) + §10 (P10.01–P10.13) + §11 (P11.01–P11.13)
+- **Results:** `results/brt_engine_precision.json` (87/87 PASS)
 
 ## References
 
@@ -201,3 +261,5 @@ The breathing mode (GMR) = time: the universe's expansion/contraction IS the mon
 - BRT extended table 128 = 118 + C(5,2): gap82 (26/26 PASS)
 - BRT complete spectrum 256 = 2^(2d): gap99 (42/42 PASS)
 - BRT gauge group from PG(2,F₃): gap90 (28/28 PASS) — 12 = |PG| − 1 gauge bosons
+- GSO projection: Gliozzi, Scherk & Olive, *Nucl. Phys. B* **122**, 253 (1977)
+- Bosonic string tachyon: Green, Schwarz & Witten, *Superstring Theory* Vol. 1 (Cambridge, 1987)

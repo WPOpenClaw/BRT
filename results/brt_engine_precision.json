@@ -1,7 +1,7 @@
 {
   "script": "BRT-engine/run_precision.py",
-  "passed": 74,
-  "total": 74,
+  "passed": 87,
+  "total": 87,
   "failed": 0,
   "tests": [
     {
@@ -373,6 +373,71 @@
       "test": "P10.13: 4+6 = 10 = C(5,2) = 128-118 (complete)",
       "status": "PASS",
       "detail": "Spacetime + field = dark modes = precision gap"
+    },
+    {
+      "test": "P11.01: |tanh(x)| < 1 for ALL finite x \u2192 no tachyon possible",
+      "status": "PASS",
+      "detail": "Tachyon requires |\u0394S| \u2265 1; geometry forbids it"
+    },
+    {
+      "test": "P11.02: |tanh(10000)| < 1 \u2014 no tachyon even at extreme energy",
+      "status": "PASS",
+      "detail": "gap = 0.00e+00 \u2014 always room below 1"
+    },
+    {
+      "test": "P11.03: 0.999c \u2295 0.999c < c (no superluminal composition)",
+      "status": "PASS",
+      "detail": "result = 0.999999499499750c \u2014 still below 1"
+    },
+    {
+      "test": "P11.04: 0.9999999999c \u2295 0.9999999999c < c at 256 digits",
+      "status": "PASS",
+      "detail": "result = 1.000000000000000c"
+    },
+    {
+      "test": "P11.05: 13 \u00d7 0.99c boosts < c (M\u00f6bius chain bounded)",
+      "status": "PASS",
+      "detail": "result = 1.000000000000000c after 13 boosts"
+    },
+    {
+      "test": "P11.06: Bosonic 26D = 2 \u00d7 |PG(2,F\u2083)| \u2014 two copies, unbounded",
+      "status": "PASS",
+      "detail": "Doubling without bound \u2192 tachyon appears"
+    },
+    {
+      "test": "P11.07: 10D = C(5,2) = bounded \u2192 no tachyon (no SUSY needed)",
+      "status": "PASS",
+      "detail": "Geometry does what SUSY does, with zero free parameters"
+    },
+    {
+      "test": "P11.08: 26 - 10 = 16 = 2^d (spinor dimension)",
+      "status": "PASS",
+      "detail": "SUSY adds 2^4=16 spinor states to kill the tachyon"
+    },
+    {
+      "test": "P11.09: 16 = 2^d \u2014 THIS is what |tanh| < 1 replaces",
+      "status": "PASS",
+      "detail": "No need for 16 superpartners; boundedness does it"
+    },
+    {
+      "test": "P11.10: GSO projection = tanh bound (same result, different route)",
+      "status": "PASS",
+      "detail": "GSO: project out m\u00b2<0; tanh: |\u0394S|<1 always; both \u2192 stable vacuum"
+    },
+    {
+      "test": "P11.11: No tachyon \u2192 causality preserved \u2192 no time travel",
+      "status": "PASS",
+      "detail": "|\u0394S| < 1 \u2192 all worldlines timelike or null \u2192 no CTCs"
+    },
+    {
+      "test": "P11.12: String theory's crack = missing geometric bound",
+      "status": "PASS",
+      "detail": "Same algebra (PG), but BRT adds |tanh|<1 \u2192 tachyon gone"
+    },
+    {
+      "test": "P11.13: BRT absorbs string theory: same algebra, adds the bound",
+      "status": "PASS",
+      "detail": "PG(2,F\u2083) algebra + |tanh|<1 bound = complete theory, no tachyon"
     }
   ]
 }
