@@ -1,26 +1,26 @@
 {
   "script": "gap141_nufit6_geometric_mass_spectrum.py",
   "status": "DERIVED",
-  "tests_passed": 29,
-  "tests_total": 29,
+  "tests_passed": 34,
+  "tests_total": 34,
   "geometric_inputs": {
     "sigma_mnu_eV": 0.06217,
-    "emergence_threshold": 0.8,
+    "emergence_threshold": 0.7978845608028654,
     "dm2_21_eV2": 7.41e-05,
     "bridge_factor": 0.666667
   },
   "predicted_masses_eV": {
-    "m1": 0.00324,
-    "m2": 0.0092,
-    "m3": 0.04973,
+    "m1": 0.00333,
+    "m2": 0.00923,
+    "m3": 0.0496,
     "sum": 0.06217
   },
-  "predicted_dm2_31_eV2": 0.0024628,
-  "dm2_31_deviation_pct": 1.92,
+  "predicted_dm2_31_eV2": 0.0024491,
+  "dm2_31_deviation_pct": 2.46,
   "m3_over_sigma": {
     "nufit_52": 0.7984,
     "nufit_60": 0.8074,
-    "brt_geometric": 0.8,
+    "brt_geometric": 0.7978845608028654,
     "average": 0.8029
   },
   "pmns_brt_vs_nufit60": {
@@ -48,6 +48,6 @@
   "nufit_version_comparison": {
     "closer_to_brt": 0,
     "total_params": 4,
-    "straddle_emergence": true
+    "straddle_emergence": false
   }
 }
