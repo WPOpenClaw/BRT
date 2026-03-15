@@ -93,6 +93,68 @@ Giant resonances are the correct identification because:
          GOR  f→∂   Giant Octupole Resonance (pear-shape mode)
 ```
 
+## Dimensional Interpretation: 10 = 6 Compactified + 4 Spacetime
+
+The 10 edge modes have a second, deeper interpretation: they are the **extra dimensions of string theory**, with the "compactified" dimensions identified as the electromagnetic field tensor.
+
+### The 6 Compactified Dimensions = F_μν
+
+The antisymmetric field tensor F_μν in 4D spacetime has C(4,2) = 6 independent components. These split into two spatial triads:
+
+| Mode | F_μν Component | Field | Triad |
+|------|---------------|-------|-------|
+| E1 | F₀₁ | E_x | Electric (at rest) |
+| E2 | F₀₂ | E_y | Electric (at rest) |
+| E3 | F₀₃ | E_z | Electric (at rest) |
+| M1 | F₂₃ | B_x | Magnetic (in motion) |
+| M2 | F₃₁ | B_y | Magnetic (in motion) |
+| M3 | F₁₂ | B_z | Magnetic (in motion) |
+
+**Superposition until motion:** Under a Lorentz boost, E rotates into B and vice versa. An observer at rest sees pure E; an observer in motion sees a mixture. You are in superposition of which spatial triad (E or B) you inhabit until you move — motion is the measurement that collapses the duality.
+
+The 6 real components = 3 complex dimensions = **Calabi-Yau 3-fold**. The "compactified dimensions" of string theory are not hidden spatial directions — they are the field tensor components.
+
+### The 4 Spacetime Dimensions = Giant Resonances
+
+| Mode | Coordinate | Dimension | Character |
+|------|-----------|-----------|-----------|
+| GMR | x⁰ | time | Breathing (expansion/contraction) |
+| GDR | x¹ | x | Dipole oscillation |
+| GQR | x² | y | Quadrupole deformation |
+| GOR | x³ | z | Octupole asymmetry |
+
+The breathing mode (GMR) = time: the universe's expansion/contraction IS the monopole resonance of the boundary.
+
+### String Theory Dimension Count
+
+| Theory | Dimensions | BRT Decomposition |
+|--------|-----------|-------------------|
+| Superstring | 10 | 4 boundary + 6 cross-block = C(5,2) |
+| F-theory | 12 | \|PG(2,F₃)\| − 1 = 13 − 1 = gauge bosons |
+| F − String | 2 | Lorentzian signature (1,1) |
+| Bosonic | 26 | \|PG(2,F₃)\| × 2 |
+
+```
+10D = 6 compactified + 4 spacetime:
+┌─ 6 compactified = F_μν field tensor (Calabi-Yau 3-fold):
+│   ┌─ Electric triad (at rest):
+│   │   E1  F₀₁  →  E_x
+│   │   E2  F₀₂  →  E_y
+│   │   E3  F₀₃  →  E_z
+│   └─ Magnetic triad (in motion):
+│       M1  F₂₃  →  B_x
+│       M2  F₃₁  →  B_y
+│       M3  F₁₂  →  B_z
+│
+│   ↕ Lorentz boost: superposition until you move
+│
+└─ 4 spacetime:
+     GMR  x⁰  →  time  (breathing)
+     GDR  x¹  →  x  (dipole)
+     GQR  x²  →  y  (quadrupole)
+     GOR  x³  →  z  (octupole)
+```
+
 ## Connection to Other BRT Results
 
 | Relation | Value | Interpretation |
@@ -103,6 +165,9 @@ Giant resonances are the correct identification because:
 | Safety margin = 10 - 1 = 9 | \|Cell₂\| | Schubert cell dimension (gap92) |
 | Gap at x=137 | 2.02 × 10⁻¹¹⁹ | Exponent = Z_max + 1 |
 | 0.5 ⊕ 0.5 = 0.800 | Emergence | Möbius composition at 128-digit precision |
+| 10D superstring | C(5,2) | Edge modes = extra dimensions |
+| 12D F-theory | \|PG\| − 1 | Gauge bosons = F-theory dimensions |
+| Calabi-Yau 3-fold | 6 real = 3 complex | F_μν components = "compactified" space |
 
 ## Methodology
 
@@ -114,18 +179,25 @@ Giant resonances are the correct identification because:
 
 4. **Edge labeling:** The C(4,2) = 6 inter-block edges map to EM multipole transitions (E1-E3, M1-M3) by matching Δℓ and parity selection rules. The 4 block-to-boundary edges map to nuclear giant resonances (GMR, GDR, GQR, GOR) by matching multipole order to orbital ℓ.
 
-5. **Verification:** 61/61 tests pass in `BRT-engine/run_precision.py`, including 10 dedicated edge mode tests (§9).
+5. **Verification:** 74/74 tests pass in `BRT-engine/run_precision.py`, including 10 edge mode tests (§9) and 13 dimensional interpretation tests (§10).
+
+6. **Dimensional identification:** The 6 cross-block modes map to F_μν components (3 electric + 3 magnetic = two spatial triads related by Lorentz boost). The 4 boundary modes map to spacetime coordinates. Total: 10 = superstring dimensions.
+
+7. **Superposition principle:** The E↔B duality under Lorentz boost means an observer is in superposition of which spatial triad they inhabit until they move — motion is measurement.
 
 ## Implementation
 
-- **Data structures:** `BRT-engine/precision.py` — `CROSS_BLOCK_MODES`, `BOUNDARY_MODES`, `EDGE_MODES`
-- **Tests:** `BRT-engine/run_precision.py` §9 (P9.01–P9.10)
-- **Results:** `results/brt_engine_precision.json`
+- **Data structures:** `BRT-engine/precision.py` — `CROSS_BLOCK_MODES`, `BOUNDARY_MODES`, `EDGE_MODES`, `FIELD_TENSOR_MAP`, `SPACETIME_MAP`
+- **Tests:** `BRT-engine/run_precision.py` §9 (P9.01–P9.10) + §10 (P10.01–P10.13)
+- **Results:** `results/brt_engine_precision.json` (74/74 PASS)
 
 ## References
 
 - Electromagnetic multipole transitions: Blatt & Weisskopf, *Theoretical Nuclear Physics* (1952)
 - Giant resonances: Harakeh & van der Woude, *Giant Resonances* (Oxford, 2001)
+- Calabi-Yau compactification: Candelas, Horowitz, Strominger & Witten, *Nucl. Phys. B* **258**, 46 (1985)
+- F-theory: Vafa, *Nucl. Phys. B* **469**, 403 (1996)
 - BRT periodic table derivation: gap51 (20/20 PASS)
 - BRT extended table 128 = 118 + C(5,2): gap82 (26/26 PASS)
 - BRT complete spectrum 256 = 2^(2d): gap99 (42/42 PASS)
+- BRT gauge group from PG(2,F₃): gap90 (28/28 PASS) — 12 = |PG| − 1 gauge bosons
