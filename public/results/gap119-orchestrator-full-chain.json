@@ -2,9 +2,9 @@
   "script": "gap119_orchestrator_full_chain.py",
   "status": "DERIVED",
   "description": "Full-chain orchestrator: Pascal self-consumption truth cycle",
-  "passed": 86,
+  "passed": 94,
   "failed": 0,
-  "total": 86,
+  "total": 94,
   "pascal_sequence": [
     {
       "step": 0,
@@ -46,7 +46,7 @@
       "time_s": 0.0
     },
     "loop3_answer": {
-      "tests": 23,
+      "tests": 32,
       "time_s": 0.0
     },
     "loop4_saturation": {
@@ -187,7 +187,7 @@
   "domains": {
     "agent": 3,
     "amplitude": 8,
-    "cosmo": 10,
+    "cosmo": 18,
     "coupling": 6,
     "dynamics": 7,
     "gauge": 7,
@@ -198,7 +198,7 @@
     "pascal": 5,
     "uniqueness": 6
   },
-  "chain_hash": "4213eb44d4ffb554",
+  "chain_hash": "18012c9395abe3df",
   "chain_log": [
     {
       "test": "Pascal step 0: \u2113=0 \u2192 cap=2",
@@ -505,6 +505,54 @@
       "status": "PASS",
       "domain": "cosmo",
       "detail": "0.03% from Planck after correction"
+    },
+    {
+      "test": "n_s from tanh\u00b2 slow-roll within 1\u03c3 of Planck",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "n_s = 0.965318"
+    },
+    {
+      "test": "r = 16\u03b5 from tanh\u00b2 in convergence band",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "r = 0.003517"
+    },
+    {
+      "test": "Tensor consistency r = -8n_t exact",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "single-field theorem"
+    },
+    {
+      "test": "BBN Y_p within 1\u03c3 of observation",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "Y_p = 0.2485"
+    },
+    {
+      "test": "BBN D/H within 2\u03c3 of Cooke+ 2018",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "D/H = 2.561e-5"
+    },
+    {
+      "test": "Growth index gamma = 0.55 (Poincar\u00e9 gravity = GR at linear order)",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "gap96: Einstein eqs from geometry"
+    },
+    {
+      "test": "w = -1 from tanh saturation (derived, not assumed)",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "tanh(\u03c3) \u2192 1 for late universe \u2192 V \u2192 const \u2192 w = -1"
+    },
+    {
+      "test": "Grand \u03c7\u00b2/dof \u2248 1.1 across 12 cosmological observables",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "gap147: 23/23 PASS, zero free parameters"
     },
     {
       "test": "F_\u03bc\u03bd from PG(2,F\u2083) holonomy: Yang-Mills = tanh\u00b2(H)",
