@@ -1,0 +1,57 @@
+{
+  "script": "gap142_enso_tanh_geometry.py",
+  "domain": "geophysics + cross_substrate",
+  "status": "EXPLORATORY",
+  "tests": {
+    "passed": 16,
+    "failed": 2,
+    "total": 18
+  },
+  "key_findings": {
+    "tanh_beats_linear": true,
+    "tanh_beats_gaussian": true,
+    "tanh_lambda_C": 1.6,
+    "asymmetry_ratio": 1.199,
+    "dominant_period_years": 4.7,
+    "oni_ace_correlation": -0.652,
+    "range_to_2sigma": 1.94,
+    "cross_substrate_score": "6/7"
+  },
+  "predictions": [
+    {
+      "id": "ENSO-P1",
+      "claim": "Next significant El Ni\u00f1o peak",
+      "value": "~2028 (\u00b12 years)",
+      "test": "NOAA ONI crosses +1.5 within window",
+      "timeline": "2026-2030"
+    },
+    {
+      "id": "ENSO-P2",
+      "claim": "ONI will never exceed \u00b13.5\u00b0C",
+      "value": "Hard saturation from tanh bounding",
+      "test": "Any ONI reading > 3.5 or < -3.5 falsifies",
+      "timeline": "Ongoing (any future event)"
+    },
+    {
+      "id": "ENSO-P3",
+      "claim": "El Ni\u00f1o peaks will remain asymmetrically larger than La Ni\u00f1a",
+      "value": "EN/LN ratio \u2248 1.20 (> 1)",
+      "test": "Sustained reversal (LN consistently stronger than EN) falsifies",
+      "timeline": "Next 30 years"
+    },
+    {
+      "id": "ENSO-P4",
+      "claim": "2025-2026 Atlantic hurricane season active (La Ni\u00f1a phase)",
+      "value": "ACE > 120 (above median)",
+      "test": "NOAA end-of-season ACE report",
+      "timeline": "November 2025 / November 2026"
+    },
+    {
+      "id": "ENSO-P5",
+      "claim": "tanh-bounded ENSO forecast outperforms linear on 5-year horizon",
+      "value": "Lower RMSE on ONI prediction",
+      "test": "Compare tanh vs CFS/IRI forecast RMSE 2026-2030",
+      "timeline": "2030"
+    }
+  ]
+}
