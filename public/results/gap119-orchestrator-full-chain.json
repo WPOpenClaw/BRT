@@ -2,9 +2,9 @@
   "script": "gap119_orchestrator_full_chain.py",
   "status": "DERIVED",
   "description": "Full-chain orchestrator: Pascal self-consumption truth cycle",
-  "passed": 94,
+  "passed": 97,
   "failed": 0,
-  "total": 94,
+  "total": 97,
   "pascal_sequence": [
     {
       "step": 0,
@@ -46,7 +46,7 @@
       "time_s": 0.0
     },
     "loop3_answer": {
-      "tests": 32,
+      "tests": 35,
       "time_s": 0.0
     },
     "loop4_saturation": {
@@ -187,7 +187,7 @@
   "domains": {
     "agent": 3,
     "amplitude": 8,
-    "cosmo": 18,
+    "cosmo": 21,
     "coupling": 6,
     "dynamics": 7,
     "gauge": 7,
@@ -198,7 +198,7 @@
     "pascal": 5,
     "uniqueness": 6
   },
-  "chain_hash": "18012c9395abe3df",
+  "chain_hash": "588e88fa5807e218",
   "chain_log": [
     {
       "test": "Pascal step 0: \u2113=0 \u2192 cap=2",
@@ -553,6 +553,24 @@
       "status": "PASS",
       "domain": "cosmo",
       "detail": "gap147: 23/23 PASS, zero free parameters"
+    },
+    {
+      "test": "k_NL(z=0) = 0.166 h/Mpc (nonlinear scale from \u03c3\u2088=0.811)",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "Takahashi+ 2012 fitting on BRT linear P(k)"
+    },
+    {
+      "test": "\u03c4 constrained: d=4 \u2192 P(k) \u2192 \u03c3(M) \u2192 f_coll \u2192 x_e \u2192 \u03c4=0.054",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "gap148: f_esc=0.036 calibrated from Planck \u03c4"
+    },
+    {
+      "test": "Cosmological timeline COMPLETE: Planck epoch \u2192 today",
+      "status": "PASS",
+      "domain": "cosmo",
+      "detail": "gap148: dark ages + reionization closed; 15/15 PASS"
     },
     {
       "test": "F_\u03bc\u03bd from PG(2,F\u2083) holonomy: Yang-Mills = tanh\u00b2(H)",
