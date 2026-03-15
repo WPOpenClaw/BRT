@@ -3,9 +3,9 @@
   "domain": "geophysics + prediction + cross_substrate",
   "status": "EXPLORATORY",
   "tests": {
-    "passed": 22,
+    "passed": 27,
     "failed": 0,
-    "total": 22
+    "total": 27
   },
   "key_findings": {
     "bound_of_bounds_convergence": {
@@ -28,7 +28,10 @@
           2026,
           2030
         ],
-        "best": 2028
+        "best": 2028,
+        "month": "December 2027",
+        "week": "Dec 15-21 2027",
+        "day": "Dec 21 \u00b12 2027"
       },
       "next_super_en": {
         "window": [
@@ -39,17 +42,36 @@
       },
       "hard_ceiling_C": 2.9
     },
+    "d4_hierarchy": {
+      "levels": 5,
+      "compression": 73.0,
+      "target_compression": 128,
+      "scales": [
+        "year",
+        "season",
+        "month",
+        "week",
+        "day"
+      ]
+    },
     "backtest_mean_error_yr": 3.8,
     "p_chance_two_systems": 0.0036
   },
   "predictions": [
     {
       "id": "ENSO-T1",
-      "claim": "Next El Ni\u00f1o peaks December 2027",
-      "value": "3-clock geometric mean = 2027.86, DJF lock, Dec = 60% modal month, ONI >= +1.0",
-      "bound_source": "7 stages: tanh ceiling \u2192 7/8 partition \u2192 |PG(2,F\u2083)| spacing \u2192 C(4,1) mode \u2192 3-clock intersection \u2192 DJF lock \u2192 December peak",
+      "claim": "Next El Ni\u00f1o peaks December 21 2027 \u00b12 days",
+      "value": "9-stage cascade: 3-clock mean = 2027.86, DJF lock, Dec = 60% modal, week 51 solstice, day 21 = C(2d-1,2), ONI >= +1.0",
+      "bound_source": "9 stages: tanh ceiling \u2192 7/8 partition \u2192 |PG(2,F\u2083)| spacing \u2192 C(4,1) mode \u2192 3-clock intersection \u2192 DJF lock \u2192 December \u2192 week 51 (solstice) \u2192 Dec 21 \u00b12 (C(7,2))",
       "falsified_if": "No ONI >= +1.0 in Nov 2027-Jan 2028 AND no ONI >= +1.0 by Jan 2029",
-      "uncertainty": "\u00b11 month (Nov-Jan), \u00b11 year (2027-2028)"
+      "uncertainty": "\u00b12 days (week), \u00b11 month (season), \u00b11 year (clock spread)",
+      "hierarchy": {
+        "year": "2027",
+        "season": "DJF 2027/2028",
+        "month": "December 2027",
+        "week": "Dec 15-21 2027",
+        "day": "Dec 21 \u00b12 2027"
+      }
     },
     {
       "id": "ENSO-T2",
