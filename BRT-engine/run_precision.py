@@ -405,6 +405,80 @@ test("P8.10: Pascal self-consumption stabilises at 128",
 print()
 
 # =====================================================================
+# §9  EDGE MODE IDENTIFICATION — 10 = C(5,2) LABELED
+# =====================================================================
+print("╔" + "═" * 70 + "╗")
+print("║  §9  EDGE MODES — 10 = 6 EM multipoles + 4 giant resonances          ║")
+print("╚" + "═" * 70 + "╝")
+print()
+
+# Structure: 10 = C(5,2) = C(4,2) + 4 = 6 cross-block + 4 boundary
+test("P9.01: 10 edge modes = C(5,2) = C(d+1,2)",
+     prec.N_EDGE_MODES == math.comb(5, 2),
+     "Edges of the 4-simplex with vertices {s,p,d,f,boundary}")
+
+test("P9.02: 6 cross-block = C(4,2) = EM multipole transitions",
+     prec.N_CROSS_BLOCK == math.comb(4, 2),
+     "E1, E2, E3, M1, M2, M3")
+
+test("P9.03: 4 boundary = d = nuclear giant resonances",
+     prec.N_BOUNDARY == pg2f3.D,
+     "GMR, GDR, GQR, GOR")
+
+test("P9.04: 6 + 4 = 10 (cross-block + boundary = total)",
+     prec.N_CROSS_BLOCK + prec.N_BOUNDARY == prec.N_EDGE_MODES)
+
+# Verify simplex vertices = d+1 = 5
+test("P9.05: Simplex has d+1 = 5 vertices",
+     len(prec.SIMPLEX_VERTICES) == pg2f3.D + 1,
+     f"vertices: {prec.SIMPLEX_VERTICES}")
+
+# Cross-block modes: all Δℓ values are positive integers
+cross_labels = [m["label"] for m in prec.CROSS_BLOCK_MODES.values()]
+test("P9.06: Cross-block labels = {E1,E2,E3,M1,M2,M3}",
+     sorted(cross_labels) == ["E1", "E2", "E3", "M1", "M2", "M3"],
+     "Electric + magnetic multipole transitions up to ℓ=3")
+
+# Boundary modes: multipole orders 0,1,2,3
+boundary_multipoles = sorted(m["multipole"] for m in prec.BOUNDARY_MODES.values())
+test("P9.07: Boundary multipoles = [0,1,2,3] = orbital ℓ values",
+     boundary_multipoles == [0, 1, 2, 3],
+     "GMR(0), GDR(1), GQR(2), GOR(3)")
+
+boundary_labels = [m["label"] for m in prec.BOUNDARY_MODES.values()]
+test("P9.08: Boundary labels = {GMR,GDR,GQR,GOR}",
+     sorted(boundary_labels) == ["GDR", "GMR", "GOR", "GQR"],
+     "Giant Monopole/Dipole/Quadrupole/Octupole Resonances")
+
+# Parity pattern: E transitions alternate parity, M transitions alternate
+e_modes = [m for m in prec.CROSS_BLOCK_MODES.values() if m["label"].startswith("E")]
+m_modes = [m for m in prec.CROSS_BLOCK_MODES.values() if m["label"].startswith("M")]
+test("P9.09: 3 electric + 3 magnetic = 6 transitions",
+     len(e_modes) == 3 and len(m_modes) == 3,
+     "E-type: parity-changing for odd Δℓ; M-type: same parity for odd Δℓ")
+
+# The 128 = 118 + 10 decomposition with labels
+print()
+print("  128 = 118 + 10 decomposition:")
+print("  ┌─ 118 = Z_max (observable elements)")
+print("  │")
+print("  └─  10 = C(5,2) dark edge modes:")
+print("       ├─ 6 cross-block (EM multipole transitions):")
+for edge, mode in prec.CROSS_BLOCK_MODES.items():
+    print(f"       │   {mode['label']:3s}  {edge[0]}↔{edge[1]}  {mode['name']}")
+print("       │")
+print("       └─ 4 boundary (nuclear giant resonances):")
+for edge, mode in prec.BOUNDARY_MODES.items():
+    print(f"           {mode['label']:3s}  {edge[0]}→∂   {mode['name']} ({mode['alias']})")
+print()
+
+test("P9.10: 118 + 10 = 128 = required_precision(137)",
+     118 + prec.N_EDGE_MODES == prec.required_precision(137),
+     "Periodic table + dark edge modes = precision for 1/α")
+
+print()
+
+# =====================================================================
 # SUMMARY
 # =====================================================================
 print("=" * 72)
@@ -423,6 +497,10 @@ if failed == 0:
     print("  Key result: |ΔS| < 1 is a THEOREM, not a float64 artefact.")
     print("  The gap 1-|tanh(x)| = 2·exp(-2x) > 0 for all finite x.")
     print("  The geometry sets its own precision: 128 = 118 + 10.")
+    print()
+    print("  Edge modes (the 10 in 128 = 118 + 10):")
+    print("    6 EM multipoles:       E1, E2, E3, M1, M2, M3")
+    print("    4 giant resonances:    GMR, GDR, GQR, GOR")
 else:
     print(f"  {failed} FAILURES")
 print("=" * 72)
