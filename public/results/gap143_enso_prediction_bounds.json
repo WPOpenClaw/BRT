@@ -3,9 +3,9 @@
   "domain": "geophysics + prediction + cross_substrate",
   "status": "EXPLORATORY",
   "tests": {
-    "passed": 17,
+    "passed": 19,
     "failed": 0,
-    "total": 17
+    "total": 19
   },
   "key_findings": {
     "bound_of_bounds_convergence": {
@@ -45,17 +45,19 @@
   "predictions": [
     {
       "id": "ENSO-T1",
-      "claim": "Next El Ni\u00f1o peak in 2026-2030 window",
-      "value": "Best estimate ~2028, ONI >= +1.0",
-      "bound_source": "C(4,1) = 4 dominant mode + tanh amplitude",
-      "falsified_if": "No ONI >= +1.0 event by end of 2030"
+      "claim": "Next El Ni\u00f1o peaks DJF 2027/2028",
+      "value": "3-clock geometric mean = 2027.86, phase-locked to DJF 2027/2028, ONI >= +1.0",
+      "bound_source": "Spectral mode + post-super recovery + bridge factor, DJF phase lock",
+      "falsified_if": "No ONI >= +1.0 in Nov 2027-Feb 2028 AND no ONI >= +1.0 by DJF 2028/2029",
+      "uncertainty": "\u00b120% (\u00b10.8 yr)"
     },
     {
       "id": "ENSO-T2",
-      "claim": "Next super El Ni\u00f1o in 2031-2041 window",
-      "value": "Best estimate ~2036, ONI >= +2.0",
-      "bound_source": "|PG(2,F\u2083)| = 13 year super-event spacing",
-      "falsified_if": "No ONI >= +2.0 event by end of 2041"
+      "claim": "Next super El Ni\u00f1o peaks DJF 2036/2037",
+      "value": "|PG(2,F\u2083)| = 13yr clock from 2023, phase-locked to DJF 2036/2037, ONI >= +2.0",
+      "bound_source": "|PG(2,F\u2083)| = 13 year super-event spacing + DJF lock",
+      "falsified_if": "No ONI >= +2.0 event in DJF 2033/2034 through DJF 2040/2041",
+      "uncertainty": "\u00b130% (\u00b13.8 yr back-test)"
     },
     {
       "id": "ENSO-T3",
