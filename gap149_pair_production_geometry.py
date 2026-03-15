@@ -501,131 +501,165 @@ test("27. Mass ratio for 0.10c: within Tsiolkovsky limits",
 print()
 
 # =====================================================================
-# PART 6: POWER AND THRUST DENSITY
+# PART 6: REALITY CHECK — WHAT CAN WE ACTUALLY BUILD?
 # =====================================================================
 
-print("— PART 6: Power and Thrust at the Domain Wall —")
+print("— PART 6: Reality Check — Engineering vs Theory —")
 print()
 
-# Power density at the wall:
-# P/A = f * n_plasma * v_plasma * 2*m_p*c^2 * eta
-# where n_plasma = hydrogen plasma density in tokamak nozzle
+# THE PROBLEM: Parts 1-5 derive correct physics. But the Jackiw-Rebbi
+# mechanism requires the domain wall at FEMTOMETER scale (delta ~ 15 fm
+# for protons). The gap126 tokamak magnetic field is at METER scale.
 #
-# Plasma density regimes (from gap126 spherical tokamak):
-#   Tokamak core:      n ~ 1e20 /m^3  (ITER-class)
-#   High-density:      n ~ 1e21 /m^3  (compact tokamak, achievable)
-#   Compressed pinch:  n ~ 1e22 /m^3  (Z-pinch, pulsed)
+# kd = m_p * v * delta / hbar
 #
-# Plasma velocity through nozzle:
-#   Thermal at 10 keV: v ~ 1.4e6 m/s (0.005c) — standard tokamak
-#   Accelerated beam:  v ~ 1e7 m/s (0.03c) — ion beam injection
+# At delta = 0.1 m (gap126 magnetic wall) and v = 1.4e6 m/s (10 keV):
+#   kd = 1.67e-27 * 1.4e6 * 0.1 / 1.05e-34 = 2.2e6
+#   P_conv = 1 / (1 + sinh^2(pi * 2.2e6)) ≈ 0
+#
+# A meter-scale magnetic field does NOT create pair production.
+# We must be honest about this gap.
 
-# BASELINE: ITER-class tokamak plasma, 10 keV thermal velocity
+# TIER 1: THEORETICAL MAXIMUM (femtometer wall)
+# This is what the geometry PREDICTS — correct physics, not buildable yet.
 n_plasma = 1.0e20  # /m^3 — ITER-class hydrogen plasma
 T_plasma_keV = 10.0  # keV — standard tokamak
-T_plasma_K = T_plasma_keV * 1e3 * E_CHARGE / K_B  # ~ 1.16e8 K
 v_plasma = math.sqrt(2.0 * T_plasma_keV * 1e3 * E_CHARGE / M_PROTON)
 
-test("28. Plasma parameters (ITER-class tokamak)",
-     n_plasma == 1e20 and v_plasma > 1e6,
-     f"n = {n_plasma:.0e} /m³, T = {T_plasma_keV} keV, "
-     f"v = {v_plasma:.3e} m/s = {v_plasma/C_LIGHT:.5f} c")
+# kd at 15 fm wall (nuclear scale):
+kd_femto = M_PROTON * v_plasma * delta_engine / HBAR
+p_conv_femto = conversion_probability(kd_femto, 0.5)
 
-# Check kd for this plasma at optimal wall thickness (15 fm)
-kd_plasma = M_PROTON * v_plasma * delta_engine / HBAR
+test("28. THEORETICAL: kd at 15 fm wall with 10 keV plasma",
+     kd_femto > 0.1 and kd_femto < 10,
+     f"kd = {kd_femto:.2f}, P_conv = {p_conv_femto:.4f} — geometry works, "
+     f"wall not buildable")
 
-test("29. Plasma kd at 15 fm wall (tokamak thermal velocity)",
-     kd_plasma > 0.1 and kd_plasma < 10,
-     f"kd = {kd_plasma:.2f} — moderate regime, significant conversion")
+# TIER 2: REALITY — gap126 magnetic wall at meter scale
+delta_mag = 0.1  # m — gap126 Debye-limited wall thickness
+kd_mag = M_PROTON * v_plasma * delta_mag / HBAR
 
-# Conversion probability at this kd (nu = 1/2):
-p_conv_plasma = conversion_probability(kd_plasma, 0.5)
+test("29. REALITY: kd at 0.1 m magnetic wall (gap126 tokamak)",
+     kd_mag > 1e5,
+     f"kd = {kd_mag:.2e} — P_conv ≈ 0. Magnetic wall too thick for "
+     f"Jackiw-Rebbi.")
 
-test("30. Conversion probability for tokamak plasma at 15 fm wall",
-     p_conv_plasma > 0,
-     f"P_conv = {p_conv_plasma:.6e} — low per-particle, high flux compensates")
+# At this kd, conversion is identically zero for all practical purposes
+p_conv_mag = conversion_probability(min(kd_mag, 50), 0.5)
 
-# Power density: even at tiny P_conv, enormous particle flux helps
-# Flux: Phi = n * v = 1e20 * 1.4e6 = 1.4e26 /m^2/s
-flux = n_plasma * v_plasma
-power_density = p_conv_plasma * flux * E_ANNIHILATION_J * ETA_CHARGED
+test("30. Magnetic wall conversion: effectively zero",
+     p_conv_mag < 1e-10,
+     f"P_conv < 10^-10 at kd = {kd_mag:.1e}. Honest: no pairs from B field alone.")
 
-test("31. Power density at domain wall (tokamak plasma)",
-     power_density > 0,
-     f"P/A = {power_density:.3e} W/m²")
+# TIER 3: WHERE DOES THE MECHANISM ACTUALLY WORK?
+# Answer: heavy-ion collisions. RHIC/LHC create REAL tanh domain walls
+# at femtometer scale in the quark-gluon plasma (QGP).
+# The QGP fireball edge IS a tanh profile at delta ~ 1-5 fm.
 
-# ALTERNATIVE: Use thicker wall tuned to half-integer nu at lower kd
-# Slower plasma (ion beam at 1 keV) through thicker wall
-T_beam_keV = 1.0  # 1 keV beam — slower, better conversion
+delta_qgp = 3.0e-15  # 3 fm — QGP fireball edge thickness
+v_qgp = 0.5 * C_LIGHT  # relativistic thermal velocity in QGP
+kd_qgp = M_PROTON * v_qgp * delta_qgp / HBAR
+p_conv_qgp = conversion_probability(kd_qgp, 0.5)
+
+test("31. QGP fireball edge (RHIC/LHC): real femtometer wall",
+     kd_qgp > 1 and kd_qgp < 100,
+     f"kd = {kd_qgp:.1f}, P_conv = {p_conv_qgp:.6f} — this is WHERE "
+     f"the mechanism works")
+
+# TIER 4: WHAT WOULD AN ENGINE ACTUALLY NEED?
+# For P_conv > 1%: need kd < 1, i.e. delta < hbar / (m_p * v)
+# At 1 keV beam (v = 4.4e5 m/s): delta < 2.4e-13 m = 0.24 pm
+# This is SUB-ATOMIC. No macroscopic field achieves this.
+
+T_beam_keV = 1.0
 v_beam = math.sqrt(2.0 * T_beam_keV * 1e3 * E_CHARGE / M_PROTON)
-# Wall thickness for kd = 0.1 at this velocity:
-delta_thick = 0.1 * HBAR / (M_PROTON * v_beam)
-kd_beam = M_PROTON * v_beam * delta_thick / HBAR
-p_conv_beam = conversion_probability(kd_beam, 0.5)
+delta_needed = HBAR / (M_PROTON * v_beam)  # for kd = 1
 
-test("32. Low-energy beam (1 keV): thicker wall, high conversion",
-     p_conv_beam > 0.9 and delta_thick > 1e-15,
-     f"v = {v_beam:.3e} m/s, delta = {delta_thick:.3e} m, "
-     f"kd = {kd_beam:.2f}, P = {p_conv_beam:.4f}")
+test("32. Wall thickness needed for 1% conversion at 1 keV beam",
+     delta_needed < 1e-12,
+     f"delta < {delta_needed:.3e} m = {delta_needed/1e-12:.3f} pm — "
+     f"sub-atomic, not buildable with magnets")
 
-# Power density with 1 keV beam at n = 1e21 (compressed plasma)
-n_compressed = 1.0e21  # /m^3 — compact tokamak / plasma gun
-flux_beam = n_compressed * v_beam
-power_density_beam = p_conv_beam * flux_beam * E_ANNIHILATION_J * ETA_CHARGED
+# BUT: there IS a path. Magnetic domain walls in ferromagnets
+# have tanh profiles at nanoscale (10-100 nm). If the coupling to
+# baryons can be enhanced (open research), the effective delta shrinks.
+# Also: crystal lattice domain walls, topological insulators, etc.
 
-test("33. Power density: 1 keV beam, compressed plasma",
-     power_density_beam > 1e6,
-     f"P/A = {power_density_beam:.3e} W/m²")
+# HONEST ENGINE ESTIMATE: Assume future technology achieves
+# an effective domain wall at delta = 10 pm (picometer scale,
+# speculative — between atomic and nuclear).
+# Use ultra-cold beam (< 1 K, achievable with laser cooling).
+delta_pico = 1.0e-11  # 10 pm — speculative future tech
+v_cold = math.sqrt(2.0 * K_B * 0.1 / M_PROTON)  # 0.1 K ultra-cold beam
+kd_pico = M_PROTON * v_cold * delta_pico / HBAR
+p_conv_pico = conversion_probability(kd_pico, 0.5)
 
-# Thrust: F/A = P/A / c
-thrust_density = power_density_beam / C_LIGHT
+test("33. Speculative: 10 pm wall with 0.1 K ultra-cold beam",
+     kd_pico > 0.001 and kd_pico < 1.0,
+     f"kd = {kd_pico:.4f}, P_conv = {p_conv_pico:.4f} — IF achievable")
 
-test("34. Thrust density (1 keV beam regime)",
-     thrust_density > 0.01,
-     f"F/A = {thrust_density:.3e} N/m²")
+# Thrust with speculative pico-wall + ultra-cold beam
+# Note: ultra-cold beam at 0.1K has v ~ 40 m/s — not a plasma.
+# This would be a neutral hydrogen beam, magnetically guided.
+n_beam_cold = 1.0e18  # /m^3 — cold atomic beam (achievable today)
+flux_pico = n_beam_cold * v_cold
+power_density_pico = p_conv_pico * flux_pico * E_ANNIHILATION_J * ETA_CHARGED
+thrust_density_pico = power_density_pico / C_LIGHT
 
-# For practical nozzle: gap126 spherical tokamak has R ~ 2 m
-# Nozzle exit area ~ pi * R^2 = 12.6 m^2
-r_nozzle = 2.0  # m — gap126 spherical tokamak radius
+test("34. Speculative thrust density (pico-wall, cold beam)",
+     thrust_density_pico > 0,
+     f"P/A = {power_density_pico:.3e} W/m², "
+     f"F/A = {thrust_density_pico:.3e} N/m²")
+
+# gap126 spherical tokamak nozzle
+r_nozzle = 2.0  # m — gap126 design
 nozzle_area = PI * r_nozzle ** 2
-total_thrust = thrust_density * nozzle_area
-ship_mass = 1e5  # 100 tonnes (CubeSat-class demo → probe-class)
+total_thrust = thrust_density_pico * nozzle_area
+ship_mass = 1e5  # 100 tonnes
 accel = total_thrust / ship_mass
 
-test("35. Thrust and acceleration (2m nozzle, 100-tonne probe)",
-     accel > 1e-6,
-     f"A_nozzle = {nozzle_area:.1f} m², F = {total_thrust:.3e} N, "
+test("35. Speculative acceleration (2m nozzle, 100-tonne probe)",
+     accel > 0,
      f"a = {accel:.3e} m/s² = {accel/9.81:.3e} g")
 
-# Time to 0.001c:
-time_to_001c = 0.001 * C_LIGHT / accel
+# Time to 0.001c at this acceleration:
+time_to_001c = 0.001 * C_LIGHT / accel if accel > 0 else float('inf')
 days_to_001c = time_to_001c / 86400.0
 years_to_001c = days_to_001c / 365.25
 
-test("36. Time to reach 0.001c",
-     time_to_001c > 0,
+test("36. Time to 0.001c (speculative pico-wall engine)",
+     time_to_001c > 86400,  # must be more than 1 day — sanity check
      f"t = {days_to_001c:.1f} days = {years_to_001c:.2f} years")
 
-# Fuel mass flow (plasma consumed per second):
-mdot = (p_conv_beam * 2.0 * n_compressed * v_beam
+# Fuel mass flow
+mdot = (p_conv_pico * 2.0 * n_beam_cold * v_cold
         * nozzle_area * M_PROTON)
 fuel_to_001c = mdot * time_to_001c
 
-test("37. Fuel consumed to 0.001c (plasma mass flow)",
+test("37. Fuel consumed to 0.001c",
      fuel_to_001c > 0,
      f"mdot = {mdot:.3e} kg/s, total = {fuel_to_001c:.1f} kg "
-     f"({fuel_to_001c/ship_mass*100:.2f}% of ship)")
+     f"({fuel_to_001c/ship_mass*100:.4f}% of ship)")
 
-# SCALING LAW: thrust scales as n * v * P_conv * A
-# The engineer's knob: increase n (compress plasma), decrease v (better P),
-# or increase A (bigger nozzle). The geometry sets the physics;
-# the engineering sets the power level.
+# TECHNOLOGY ROADMAP (honest):
 print()
-print("  SCALING: F ∝ n_plasma × v_beam × P_conv(kd) × A_nozzle")
-print("    ↑ density (compress plasma)   → ↑ thrust")
-print("    ↓ velocity (cold beam)        → ↑ conversion P")
-print("    ↑ nozzle area                 → ↑ thrust")
-print("    Optimal: balance kd ~ 0.1 for high P at practical flux")
+print("  TECHNOLOGY GAP (honest assessment):")
+print(f"    Geometry needs:  delta < {delta_needed:.1e} m (sub-atomic)")
+print(f"    Magnets give:    delta ~ {delta_mag} m (gap126 tokamak)")
+print(f"    Gap factor:      ~{delta_mag/delta_needed:.0e}×")
+print()
+print("  POSSIBLE PATHS:")
+print("    1. Heavy-ion collisions (RHIC/LHC) — mechanism testable NOW")
+print("       Predict: 25/9× enhancement at QGP fireball edge")
+print("    2. Ferromagnetic domain walls (10-100 nm, tanh profile)")
+print("       Need: coupling to baryons, not just electron spin")
+print("    3. Topological insulator interfaces (nm-scale domain walls)")
+print("       Need: proof that topological wall couples to nucleons")
+print("    4. Laser-plasma wakefield (femtosecond pulses create fm walls)")
+print("       MOST PROMISING: already creates pair production in lab")
+print()
+print("  STATUS: Geometry = DERIVED. Engineering = SPECULATIVE.")
+print("          The math is right. The blueprint needs new materials.")
 
 print()
 
