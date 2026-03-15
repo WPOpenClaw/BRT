@@ -1,0 +1,60 @@
+{
+  "script": "gap153_hurricane_tanh_boundary",
+  "status": "EXPLORATORY",
+  "tests_passed": 22,
+  "tests_total": 22,
+  "data_source": "NOAA HURDAT2 (1851-2023)",
+  "n_storms": 1973,
+  "cdf_rmse": {
+    "tanh": 0.12733544977654043,
+    "gaussian": 0.043362876572850755,
+    "linear": 0.23160807022291088
+  },
+  "lifecycle_tanh_win_rate": 0.16816816816816818,
+  "florida_return_period_yr": 1.0116959064327486,
+  "saturation_ratio": 0.9515151515151515,
+  "exceedance": [
+    {
+      "threshold_kt": 64,
+      "p_empirical": 0.5627507163323783,
+      "p_tanh": 0.6756900008622393,
+      "p_gaussian": 0.5801773594852413
+    },
+    {
+      "threshold_kt": 83,
+      "p_empirical": 0.33696275071633236,
+      "p_tanh": 0.16932647606439288,
+      "p_gaussian": 0.33054129015405187
+    },
+    {
+      "threshold_kt": 96,
+      "p_empirical": 0.19083094555873925,
+      "p_tanh": 0.03989405326005335,
+      "p_gaussian": 0.1902873213677707
+    },
+    {
+      "threshold_kt": 113,
+      "p_empirical": 0.09742120343839542,
+      "p_tanh": 0.005165466969122234,
+      "p_gaussian": 0.07350763177774655
+    },
+    {
+      "threshold_kt": 137,
+      "p_empirical": 0.022922636103151862,
+      "p_tanh": 0.0002754802499318476,
+      "p_gaussian": 0.01192478189868007
+    },
+    {
+      "threshold_kt": 150,
+      "p_empirical": 0.010315186246418338,
+      "p_tanh": 5.616687126130948e-05,
+      "p_gaussian": 0.0034882593168945597
+    },
+    {
+      "threshold_kt": 165,
+      "p_empirical": 0.0005730659025787965,
+      "p_tanh": 8.964639922393047e-06,
+      "p_gaussian": 0.0006780600212259458
+    }
+  ]
+}
