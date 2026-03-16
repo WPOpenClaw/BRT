@@ -1,31 +1,58 @@
 {
   "script": "gap161_optics_from_tanh",
   "domain": "classical optics + quantum optics + gravitational lensing",
-  "status": "DERIVED",
+  "status": "MIXED",
+  "status_detail": "9 CONFIRMED, 4 VALID MAPPING, 5 EXPLORATORY, 5 CORRECTED",
   "tier": "light",
   "tests": {
-    "passed": 45,
+    "passed": 49,
     "failed": 0,
-    "total": 45
+    "total": 49
+  },
+  "fact_check": {
+    "confirmed": [
+      "Snell's law",
+      "Fresnel R (normal incidence)",
+      "Brewster's angle (p-pol)",
+      "\u03b8_B + \u03b8_refracted = 90\u00b0",
+      "Solar deflection 1.75\"",
+      "SHG \u03b7 = tanh\u00b2(\u03baL)",
+      "Thomson \u03c3_T = 0.6652 barn",
+      "Compton \u03bb_C = 2.426 pm",
+      "Rayleigh \u221d 1/\u03bb\u2074"
+    ],
+    "valid_mapping": [
+      "Rapidity \u03c1 = arctanh(1/n)",
+      "R + T = 1 \u2194 tanh\u00b2 + sech\u00b2 = 1",
+      "Double interface tanh composition",
+      "Squeezing = rapidity"
+    ],
+    "exploratory": [
+      "TIR \u2194 |\u0394S| < 1 boundedness",
+      "Lensing tanh(\u03c3/\u03c3*) envelope",
+      "GRIN sech profile",
+      "Kerr n\u2082 \u221d sech\u00b2",
+      "Thin film as kink-antikink"
+    ],
+    "corrected": [
+      "Evanescent = sech\u00b2",
+      "\u03c7 tensor 4+6+4",
+      "g\u207d\u00b2\u207e = 1 + tanh\u00b2(\u03c3)",
+      "Beamsplitter tanh(\u03c0/4)",
+      "Einstein ring = tanh fixed point"
+    ]
   },
   "key_results": {
-    "snell_law": "tanh rapidity composition",
-    "fresnel_R": "tanh\u00b2(\u0394\u03c1/2)",
-    "fresnel_T": "sech\u00b2(\u0394\u03c1/2)",
-    "energy_conservation": "tanh\u00b2 + sech\u00b2 = 1",
-    "total_internal_reflection": "|\u0394S| < 1",
-    "evanescent_wave": "sech\u00b2 tail",
-    "gravitational_lensing": "tanh(\u03c3/\u03c3*) bounded",
-    "nonlinear_channels": {
-      "chi1": 4,
-      "chi2": 6,
-      "chi3": 4,
-      "total": 14
-    },
-    "grin_lens": "sech(r/a)",
+    "snell_law": "exact via rapidity \u03c1 = arctanh(1/n)",
+    "fresnel_R": "[sinh(\u0394\u03c1)/sinh(\u03a3\u03c1)]\u00b2 at normal incidence only",
+    "brewster": "tan(\u03b8_B) = tanh(\u03c1\u2081)/tanh(\u03c1\u2082), p-polarization only",
+    "shg_efficiency": "tanh\u00b2(\u03baL) in depleted-pump phase-matched regime",
+    "thomson_cross_section": "0.6652 barn (NIST CODATA)",
+    "compton_wavelength": "2.426 pm (NIST CODATA)",
     "alpha_inverse": 137.035999084,
-    "optical_identifications": 24,
-    "free_parameters": 0
+    "evanescent_CORRECTED": "exp(-2\u03baz), NOT sech\u00b2 \u2014 3\u00d7 difference at z=\u03b4",
+    "g2_thermal_CORRECTED": "g\u00b2(0)=2 (HBT 1956), NOT 1 + tanh\u00b2(\u03c3)",
+    "chi_tensors_CORRECTED": "\u03c7\u207d\u00b2\u207e has 18-27 components, NOT 6"
   },
   "dependencies": [
     "gap37",
