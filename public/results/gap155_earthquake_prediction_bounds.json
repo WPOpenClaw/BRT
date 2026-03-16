@@ -1,0 +1,62 @@
+{
+  "script": "gap155_earthquake_prediction_bounds",
+  "status": "EXPLORATORY",
+  "tests_passed": 16,
+  "tests_total": 16,
+  "data_source": "USGS FDSNWS (1900-2025, M7.0+) + paleoseismic",
+  "n_events": 1562,
+  "fault_zones": {
+    "Cascadia": {
+      "tau_mean": 278.8888888888889,
+      "tau_sigma": 36.649827783268094,
+      "elapsed": 325.43000000000006,
+      "t_frac": 1.1668804780876496,
+      "p_30yr": 0.7419406156755988,
+      "stress_now": 0.9813838611062882,
+      "m_max": 9.2,
+      "time_remaining_tanh": 0
+    },
+    "San Andreas (Southern)": {
+      "tau_mean": 125.3,
+      "tau_sigma": 45.57203089615384,
+      "elapsed": 168.46000000000004,
+      "t_frac": 1.3444533120510778,
+      "p_30yr": 0.5523253853152537,
+      "stress_now": 0.9908066358840936,
+      "m_max": 8.1,
+      "time_remaining_tanh": 0
+    },
+    "Nankai Trough": {
+      "tau_mean": 133.5,
+      "tau_sigma": 43.89817763871297,
+      "elapsed": 78.51999999999998,
+      "t_frac": 0.5881647940074906,
+      "p_30yr": 0.2638192737206338,
+      "stress_now": 0.8262907221291744,
+      "m_max": 8.6,
+      "time_remaining_tanh": 54.98000000000005
+    },
+    "Istanbul (N. Anatolian)": {
+      "tau_mean": 283.3333333333333,
+      "tau_sigma": 48.53406592853679,
+      "elapsed": 259.5,
+      "t_frac": 0.9158823529411765,
+      "p_30yr": 0.3760247086940293,
+      "stress_now": 0.9499984285506483,
+      "m_max": 7.6,
+      "time_remaining_tanh": 23.83333333333337
+    },
+    "Chile (Valparaiso)": {
+      "tau_mean": 80.25,
+      "tau_sigma": 3.5619517121937516,
+      "elapsed": 40.299999999999955,
+      "t_frac": 0.5021806853582549,
+      "p_30yr": 0.0015299007695149247,
+      "stress_now": 0.763419744311654,
+      "m_max": 8.5,
+      "time_remaining_tanh": 39.95000000000006
+    }
+  },
+  "global_dispersion": 1.6044550129057171,
+  "annual_rate_m7plus": 12.411455982248228
+}

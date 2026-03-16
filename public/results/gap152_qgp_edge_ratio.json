@@ -1,0 +1,51 @@
+{
+  "script": "gap152_qgp_edge_ratio",
+  "status": "EXPLORATORY",
+  "tests_passed": 23,
+  "tests_total": 23,
+  "data_sources": {
+    "peripheral": "HEPData ins2071861 (JHEP 06 (2023) 024)",
+    "central": "HEPData ins2693299 (arXiv:2308.16704)"
+  },
+  "brt_prediction": 2.7777777777777777,
+  "ratios": [
+    {
+      "label": "low mass (0.4-0.7 GeV)",
+      "r_70_90_raw": 0.0033234884906905996,
+      "r_50_70_raw": 0.0075636912170845205,
+      "r_70_90_scaled": 0.6410729004332109,
+      "r_50_70_scaled": 0.2632493399685286,
+      "r_70_90_err": 0.17441364703611714
+    },
+    {
+      "label": "\u03c1/\u03c9 region (0.7-0.8 GeV)",
+      "r_70_90_raw": 0.001318493588531185,
+      "r_50_70_raw": 0.0021903958671760137,
+      "r_70_90_scaled": 0.2543262934022202,
+      "r_50_70_scaled": 0.07623529963801735,
+      "r_70_90_err": 0.10034419005059923
+    },
+    {
+      "label": "\u03c6 region (0.8-1.1 GeV)",
+      "r_70_90_raw": 0.000894579516772985,
+      "r_50_70_raw": 0.0,
+      "r_70_90_scaled": 0.17255684413898179,
+      "r_50_70_scaled": 0.0,
+      "r_70_90_err": 0.08752051473658375
+    },
+    {
+      "label": "intermediate mass (1.1-2.7 GeV)",
+      "r_70_90_raw": 0.0010399483094212145,
+      "r_50_70_raw": 0.0018534698039594762,
+      "r_70_90_scaled": 0.2005972582389596,
+      "r_50_70_scaled": 0.06450880774215481,
+      "r_70_90_err": 0.05133601332781982
+    }
+  ],
+  "caveats": [
+    "Phase space mismatch: peripheral pT<0.1, central pT<8 GeV/c",
+    "Only 2 peripheral centrality bins available",
+    "Large statistical uncertainties",
+    "ALICE attributes excess to QED \u03b3\u03b3 \u2192 e+e-"
+  ]
+}

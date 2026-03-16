@@ -1,0 +1,35 @@
+{
+  "name": "brt-openclaw-bridge",
+  "version": "0.2.0",
+  "description": "BRT (Bounded Resonance Theory) integration for OpenClaw default GUI",
+
+  "plugins": [
+    {
+      "name": "@brt/openclaw-plugin",
+      "path": "./",
+      "enabled": true
+    }
+  ],
+
+  "providers": {
+    "ollama": {
+      "endpoint": "http://localhost:11434",
+      "autodetect": true,
+      "notes": "OpenClaw autodetects local LLMs via Ollama. No manual model config needed."
+    }
+  },
+
+  "services": {
+    "brt_api": {
+      "url": "http://localhost:3001",
+      "description": "BRT Express API — pipeline results, external data, solace verification",
+      "health_check": "/api/health"
+    }
+  },
+
+  "settings": {
+    "default_pipeline_tier": "light",
+    "data_update_mode": "check",
+    "auto_verify_after_pipeline": true
+  }
+}

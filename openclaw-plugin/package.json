@@ -1,6 +1,6 @@
 {
   "name": "@brt/openclaw-plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "BRT (Bounded Resonance Theory) plugin for OpenClaw — exposes pipeline, verification, and results tools",
   "type": "module",
   "main": "dist/index.js",

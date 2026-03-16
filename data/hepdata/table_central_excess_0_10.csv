@@ -1,0 +1,32 @@
+#: table_doi: 10.17182/hepdata.166083.v1/t2
+#: name: Table 2
+#: description: Dielectron invariant mass spectrum of excess in Pb--Pb collisions at $\sqrt{s_{NN}}$ = 5.02 TeV for the 0--10\% centrality class. Electrons are measured within $|\eta_{\rm e}| < 0.8$ and $0.2 < p_{\rm T,e} < 10$ GeV/$c$. Dielectrons are measured in $0 < p_{\rm T,ee} < 8$ GeV/$c$. Upper limits at 90\% C.L. are also set. The Ncoll-scaled HF cocktail is subtracted from the inclusive dielectron yield.
+#: data_file: Table_Fig_10_ncoll_hf_20251023.yaml
+#: keyword reactions: PB PB --> E+ E- X
+#: keyword observables: DNEXCESS/DMEE
+#: keyword cmenergies: 5020.0
+#: keyword phrases: Dielectron invariant mass spectrum of excess
+#: CENTRALITY [\%],,,0.0-10.0
+#: RE,,,PB PB --> E+ E- X
+#: SQRT(S)/NUCLEON [GEV],,,5020.0
+#: ETARAP,,,-0.8 TO 0.8
+#: PTMIN [GEV/C],,,0.2
+#: PTMAX [GEV/C],,,10.0
+MEE [GEV/C**2],MEE [GEV/C**2] LOW,MEE [GEV/C**2] HIGH,DNEXCESS/DMEE [1/(GEV/C**2)],stat +,stat -,syst +,syst -
+0.21,0.18,0.24,0.05422783,0.02711737,-0.02711737,0.04434853,-0.04463818
+0.26,0.24,0.28,0.03404344,0.03005639,-0.03005639,0.03152023,-0.03163112
+0.31,0.28,0.34,0.03699778,0.02716287,-0.02716287,0.0264957,-0.02662304
+0.37,0.34,0.4,0.03877552,0.02764891,-0.02764891,0.02275966,-0.0227433
+0.45,0.4,0.5,0.05163715,0.02508057,-0.02508057,0.02214054,-0.02215921
+0.825,0.8,0.85,0.04357577,0.02339063,-0.02339063,0.02997892,-0.02997709
+1.025,1.0,1.05,0.03120815,0.0174491,-0.0174491,0.02499005,-0.02499473
+0.16,0.14,0.18,<0.15591503,0,0,0,0
+0.55,0.5,0.6,<0.02882290,0,0,0,0
+0.65,0.6,0.7,<0.03563551,0,0,0,0
+0.725,0.7,0.75,<0.04697414,0,0,0,0
+0.775,0.75,0.8,<0.08596019,0,0,0,0
+0.875,0.85,0.9,<0.04657047,0,0,0,0
+0.925,0.9,0.95,<0.03675032,0,0,0,0
+0.975,0.95,1.0,<0.06340506,0,0,0,0
+1.075,1.05,1.1,<0.02269517,0,0,0,0
+

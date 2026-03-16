@@ -391,6 +391,7 @@ make verify-claims                                # Quick claim verification
 | `gap147` | Full cosmological timeline: BBN→BAO→DE (23/23) | Cosmology | Light |
 | `gap148` | Reionization + Halofit nonlinear P(k) (15/15) | Cosmology | Light |
 | `gap149` | Pair production from sech² domain wall: Jackiw-Rebbi + Pöschl-Teller, 4-tier reality check (50/50) | Propulsion | Light |
+| `gap150` | Bounded equilibrium crossover: velocity gap 251→30K km/s, 6 experiments, Phoenix test (52/52) | Propulsion | Light |
 | `constraint_analysis.py` | Joint constraint analysis | Cosmology | Light |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | Quantum Gravity | Light |
 
