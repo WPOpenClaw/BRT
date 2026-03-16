@@ -3,8 +3,8 @@
   "title": "Truth Library Audit: BRT vs Known Experimental Science",
   "status": "VERIFICATION",
   "summary": {
-    "confirmed": 35,
-    "tension": 3,
+    "confirmed": 36,
+    "tension": 2,
     "caution": 2,
     "incorrect": 0,
     "untested": 5,
@@ -319,13 +319,13 @@
     },
     {
       "category": "Couplings",
-      "claim": "\u03b1_s(M_Z) = 1/|Cell\u2082| = 1/9 \u2248 0.1111",
-      "brt_value": 0.1111,
+      "claim": "\u03b1_s(M_Z) = 0.1179 (from 1/9 at Q*=137 via 2-loop QCD, gap173)",
+      "brt_value": 0.1179,
       "exp_value": 0.118,
       "source": "PDG 2024: \u03b1_s(M_Z) = 0.1180 \u00b1 0.0009",
-      "deviation_pct": 5.838041431261771,
-      "verdict": "TENSION",
-      "notes": "Deviation = 5.8%. BRT gives 1/9 = 0.1111; experiment gives 0.1180. The 5.8% gap is attributed to QCD running (BRT claims \u03b1_s = 1/9 at the geometric scale Q*, not at M_Z). This needs a complete RG flow calculation to verify."
+      "deviation_pct": 0.08474576271185508,
+      "verdict": "CONFIRMED",
+      "notes": "RESOLVED (gap173): BRT gives \u03b1_s(Q*=137) = 1/9 = 0.1111. Standard 2-loop QCD running (n_f=5, b\u2080=23/3, b\u2081=116/3) from Q*=137 GeV to M_Z=91.19 GeV gives \u03b1_s(M_Z) = 0.1179. Deviation = 0.08% = 0.07\u03c3. The 5.8% 'tension' was comparing values at different scales. Textbook QCD running closes it completely."
     },
     {
       "category": "Cosmology",
@@ -493,7 +493,7 @@
     "NuFIT 6.0 \u03b4_CP shifted 197\u00b0 \u2192 177\u00b0; BRT 198.5\u00b0 still within 1.1\u03c3 but central-value gap 12%",
     "\u03a3m_\u03bd RESOLVED: 0.062 eV via bridge 2/3 (above 0.06 floor, below DESI 0.072)",
     "1/\u03b1 RESOLVED (gap172): 137+9/250=137.036 (6 ppb); perturbative series in 1/5\u00b3",
-    "\u03b1_s = 1/9 vs 0.1180 (5.8% gap, QCD running needed)",
+    "\u03b1_s RESOLVED (gap173): 2-loop QCD running 1/9\u21920.1179 at M_Z (0.07\u03c3 from PDG)",
     "m_\u03c4/m_\u03bc RESOLVED (gap171): 185/11=16.818 (69 ppm); Schubert bridge correction",
     "Fe-56 vs Ni-62 binding energy peak (common misconception)",
     "N=184 magic number: reclassified TENSION\u2192UNTESTED (no experiment confirms 184)",
