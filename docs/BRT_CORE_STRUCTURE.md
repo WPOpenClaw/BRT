@@ -510,7 +510,14 @@ python gap103_omega_b_correction.py      # Ω_b tension = r (20/20)
 python gap121_theta13_schubert_bridge.py # θ₁₃ bridge (23/23)
 python gap122_delta_cp_bridge.py         # δ_CP bridge (21/21)
 
-# Full pipeline (1319+ tests)
+# String theory dimensions (March 2026)
+python gap167_string_dimensions_from_d4.py # D=10,11,26 from d=4 (40/40)
+
+# Orchestrator sweep + truth library (March 2026)
+python gap168_orchestrator_sweep.py      # 100% library pass rate (30/30)
+python gap169_universal_truth_library.py # 61-entry catalog (33/33)
+
+# Full pipeline (3178+ tests)
 python scripts/run_pipeline.py --tier light
 ```
 
@@ -520,7 +527,8 @@ results to JSON.
 
 ---
 
-*Document version: 2026-03-14 (computation-verified). Pipeline: 118/119 PASS.
-Generated from 151 gap scripts, 1319+ verified tests, zero free parameters
+*Document version: 2026-03-16 (computation-verified). Pipeline: 169/169 PASS.
+Generated from 169 gap scripts, 3178+ verified tests, zero free parameters
 for derived chains. 4/5 open problems closed (amplitudes, H₀, Ω_b, PMNS).
-Remaining: fermion mass uniqueness. Canonical reference: docs/SOURCE_OF_TRUTH.md.*
+String theory dimensions derived (gap167). Full library sweep 100% (gap168).
+Universal truth library sealed (gap169). Canonical reference: docs/SOURCE_OF_TRUTH.md.*

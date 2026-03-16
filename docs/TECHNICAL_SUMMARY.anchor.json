@@ -1,0 +1,19 @@
+{
+  "filename": "TECHNICAL_SUMMARY.md.anchor.solace",
+  "chain_id": "ANCHOR-TECHNICAL_SUMMARY-20260316",
+  "hash": "4366a634f7e315ee6aad416620604b33f4dd0f5688cd7d0113a883922b4b2604",
+  "timestamp": "2026-03-16T13:55:03Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "TECHNICAL_SUMMARY.md",
+    "CONTENT_HASH": "a348eec31bf45cf03361c2c86cce7fafa48fa74d2612feeaa27fae355b128f42",
+    "FILE_SIZE": "6320",
+    "LINE_COUNT": "139",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for TECHNICAL_SUMMARY.md",
+    "TIMESTAMP": "2026-03-16T13:55:03Z",
+    "CHAIN ID": "ANCHOR-TECHNICAL_SUMMARY-20260316"
+  },
+  "anchored_file": "/home/user/BRT/docs/TECHNICAL_SUMMARY.md",
+  "content_hash": "a348eec31bf45cf03361c2c86cce7fafa48fa74d2612feeaa27fae355b128f42"
+}
