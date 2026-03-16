@@ -263,8 +263,9 @@ export default function WarpBubbleTab() {
             </div>
             <div className="bg-slate-800 rounded p-3">
               <p className="text-orange-400 font-semibold">Coil Geometry</p>
-              <p className="text-slate-400">60 coils: truncated icosahedron</p>
-              <p className="text-slate-500">C60 Buckyball pattern (&lt;1%)</p>
+              <p className="text-slate-400">60 = C(5,2)&times;C(4,2) coils</p>
+              <p className="text-slate-500">Truncated icosahedron (C60)</p>
+              <p className="text-slate-500 text-xs">= hierarchy exponent (gap97)</p>
             </div>
             <div className="bg-slate-800 rounded p-3">
               <p className="text-yellow-400 font-semibold">Tokamak Analogy</p>
@@ -287,7 +288,7 @@ export default function WarpBubbleTab() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
               <h4 className="text-indigo-400 font-semibold mb-2">1. Magnetic Shell</h4>
-              <p className="text-sm text-slate-300">60 superconducting coils on truncated icosahedron (C60). Current J(r) ~ sech&sup2;. Produces B(r) = B&#8320; sech&sup2;((r&minus;R)/&delta;).</p>
+              <p className="text-sm text-slate-300">60 = C(5,2)&times;C(4,2) superconducting coils on truncated icosahedron (C60). Current J(r) ~ sech&sup2;. The coil count IS the hierarchy exponent.</p>
             </div>
             <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
               <h4 className="text-emerald-400 font-semibold mb-2">2. H Plasma Core</h4>
@@ -413,6 +414,121 @@ export default function WarpBubbleTab() {
               <p className="text-emerald-400">&Omega; = cosh(&sigma;) minimized at wall &rarr; flattest point</p>
               <p className="text-orange-400 mt-2">CPT isometry: &sigma; &rarr; &minus;&sigma; (gap49, Poincar&eacute;)</p>
             </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Dual Simplex Geometry: d=4 Blueprint */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-base">d=4 Simplex Geometry: The Spacecraft Blueprint</CardTitle>
+            <DerivationBadge status="derived" />
+            <Badge variant="secondary">gap97+gap126</Badge>
+          </div>
+          <p className="text-sm text-slate-400 mt-1">
+            The CPT isometry &sigma; &rarr; &minus;&sigma; creates <strong>dual interpenetrating simplices</strong> &mdash;
+            a stella octangula. Matter (+&sigma;) and antimatter (&minus;&sigma;) occupy mirror tetrahedra.
+            The 60-coil arrangement = C(5,2) &times; C(4,2) = the hierarchy exponent. The spacecraft IS the geometry.
+          </p>
+        </CardHeader>
+        <CardContent>
+          {/* Stella Octangula SVG */}
+          <div className="flex justify-center mb-6">
+            <svg viewBox="0 0 400 380" width="400" height="380" className="max-w-full">
+              {/* Background */}
+              <rect width="400" height="380" fill="transparent" />
+
+              {/* Outer circle representing the bubble wall */}
+              <circle cx="200" cy="185" r="165" fill="none" stroke="#475569" strokeWidth="1" strokeDasharray="4 4" />
+              <text x="370" y="185" fill="#475569" fontSize="10" textAnchor="end">R (wall)</text>
+
+              {/* Matter tetrahedron (upward, +σ) */}
+              <polygon
+                points="200,30 60,310 340,310"
+                fill="rgba(99,102,241,0.08)"
+                stroke="#818cf8"
+                strokeWidth="2"
+              />
+              {/* Antimatter tetrahedron (downward, -σ) */}
+              <polygon
+                points="200,345 60,65 340,65"
+                fill="rgba(244,114,182,0.08)"
+                stroke="#f472b6"
+                strokeWidth="2"
+              />
+
+              {/* Intersection region — the 6 edges of the stella octangula = C(4,2) */}
+              {/* Inner hexagon at intersection */}
+              <polygon
+                points="130,125 270,125 325,220 270,310 130,310 75,220"
+                fill="rgba(52,211,153,0.06)"
+                stroke="#34d399"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+
+              {/* Labels */}
+              <text x="200" y="20" fill="#818cf8" fontSize="12" fontWeight="bold" textAnchor="middle">+&sigma; (matter)</text>
+              <text x="200" y="370" fill="#f472b6" fontSize="12" fontWeight="bold" textAnchor="middle">&minus;&sigma; (antimatter)</text>
+              <text x="200" y="195" fill="#34d399" fontSize="11" textAnchor="middle">CPT wall</text>
+              <text x="200" y="210" fill="#34d399" fontSize="10" textAnchor="middle">&sigma; = 0</text>
+
+              {/* Vertex markers for matter tetrahedron */}
+              <circle cx="200" cy="30" r="5" fill="#818cf8" />
+              <circle cx="60" cy="310" r="5" fill="#818cf8" />
+              <circle cx="340" cy="310" r="5" fill="#818cf8" />
+
+              {/* Vertex markers for antimatter tetrahedron */}
+              <circle cx="200" cy="345" r="5" fill="#f472b6" />
+              <circle cx="60" cy="65" r="5" fill="#f472b6" />
+              <circle cx="340" cy="65" r="5" fill="#f472b6" />
+
+              {/* Center point */}
+              <circle cx="200" cy="188" r="4" fill="#fbbf24" />
+              <text x="215" y="182" fill="#fbbf24" fontSize="9">passenger</text>
+
+              {/* Annotation: vertex count */}
+              <text x="20" y="355" fill="#94a3b8" fontSize="9">6 vertices = C(4,2) faces</text>
+              <text x="20" y="368" fill="#94a3b8" fontSize="9">8 total = 2&sup3; = cube dual</text>
+            </svg>
+          </div>
+
+          {/* Geometric identity cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+            <div className="bg-indigo-950/30 rounded-lg p-4 border border-indigo-800/30">
+              <p className="text-indigo-400 font-semibold mb-1">Dual Tetrahedra</p>
+              <p className="text-slate-300">CPT: &sigma; &rarr; &minus;&sigma;</p>
+              <p className="text-slate-400 text-xs mt-1">
+                Matter tetrahedron + antimatter tetrahedron = stella octangula.
+                The wall is the intersection: a hexagonal cross-section where &sigma; = 0.
+              </p>
+            </div>
+            <div className="bg-emerald-950/30 rounded-lg p-4 border border-emerald-800/30">
+              <p className="text-emerald-400 font-semibold mb-1">60 Coils = Hierarchy</p>
+              <p className="text-slate-300">C(5,2) &times; C(4,2) = 10 &times; 6 = 60</p>
+              <p className="text-slate-400 text-xs mt-1">
+                Edges of the 4-simplex &times; faces of the tetrahedron.
+                Same product as M_Pl/M* exponent (gap97). The coil count IS the hierarchy.
+              </p>
+            </div>
+            <div className="bg-amber-950/30 rounded-lg p-4 border border-amber-800/30">
+              <p className="text-amber-400 font-semibold mb-1">d=4 Uniqueness</p>
+              <p className="text-slate-300">2(d&minus;1) = (d&minus;1)(d&minus;2) = 6</p>
+              <p className="text-slate-400 text-xs mt-1">
+                Both Ricci prefactors = C(4,2) = 6. This happens ONLY at d=4.
+                Einstein&apos;s gravity and the nozzle shape share the same dimension lock.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
+            <p className="text-xs text-slate-400">
+              <strong className="text-emerald-400">Design principle:</strong> The spacecraft is a physical instantiation of d=4 simplex geometry.
+              The CPT domain wall creates the fuel source (H&ndash;H&#772; annihilation). The 60-coil truncated icosahedron creates
+              the sech&sup2; magnetic shell. The hierarchy product 10&times;6 = 60 sets both the coil count and the mass scale.
+              <strong className="text-amber-400 ml-1">The geometry IS the engine.</strong>
+            </p>
           </div>
         </CardContent>
       </Card>
