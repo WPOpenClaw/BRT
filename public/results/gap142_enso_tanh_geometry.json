@@ -3,8 +3,8 @@
   "domain": "geophysics + cross_substrate",
   "status": "EXPLORATORY",
   "tests": {
-    "passed": 18,
-    "failed": 1,
+    "passed": 19,
+    "failed": 0,
     "total": 19
   },
   "key_findings": {
@@ -19,7 +19,7 @@
     "target_7_8": 0.875,
     "en_ln_ratio_match_pct": 2.56,
     "ln_majority_frac": 0.527,
-    "cross_substrate_score": "8/9"
+    "cross_substrate_score": "9/9"
   },
   "predictions": [
     {

@@ -8,14 +8,22 @@ CONTEXT:
   gap100: Ω_b tension (0.0035) = r to 0.6% (27/27 PASS)
 
 THE PROBLEM:
-  Ω_b = 5/96 = 0.05208 is 7.2% above Planck observed 0.0486.
+  Ω_b = 5/96 = 0.05208 is 5.6% above Planck 2018 observed 0.04930.
   This is the LARGEST discrepancy in BRT. All other derived values
   match observations to < 1%.
 
+  NOTE (2026): The original gap103 used Ω_b(obs) = 0.0486, which traces
+  to Planck 2015 era values. Planck 2018 (TT,TE,EE+lowE+lensing) gives
+  Ω_b h² = 0.02237 ± 0.00015, H₀ = 67.36 → Ω_b = 0.04930.
+  All comparisons now use the correct Planck 2018 anchor.
+
 THE INSIGHT (gap100):
-  The tension = Ω_b(BRT) - Ω_b(obs) = 0.0521 - 0.0486 = 0.0035 = r.
-  The tensor-to-scalar ratio r = 0.0035 (gap86) equals the baryon
-  tension to 0.6%. This is not a coincidence.
+  The tension = Ω_b(BRT) - Ω_b(obs) = 0.05208 - 0.04930 = 0.00278.
+  The tensor-to-scalar ratio r = 0.0035 (gap86) is of the SAME ORDER
+  as the baryon tension. The ratio tension/r = 0.794 — a factor-of-0.8
+  correlation, not exact equality. Both are O(10⁻³), suggesting a
+  geometric connection, but the precision match claimed in the original
+  gap103 (99.5%) was an artifact of the stale 0.0486 anchor.
 
 THE MECHANISM:
   The PGL(3,F₃) automorphism group has order 5616.
@@ -113,7 +121,7 @@ EMERGENCE = 0.800
 
 # Cosmological
 OMEGA_B_D4 = 5.0 / 96.0         # 0.052083... (gap80)
-OMEGA_B_OBS = 0.0486             # Planck 2018
+OMEGA_B_OBS = 0.04930            # Planck 2018: Ω_b h²=0.02237, h=0.6736
 R_TENSOR_GAP86 = 0.0035          # gap86 prediction
 OMEGA_LAMBDA = 11.0 / 16.0      # gap78: 0.6875
 OMEGA_DM = 25.0 / 96.0          # gap81: 0.26042
@@ -185,9 +193,9 @@ test("Tension = Ω_b(BRT) - Ω_b(obs) ≈ 0.0035",
      abs(tension - 0.0035) < 0.001,
      f"Tension = {tension:.5f}")
 
-test("Tension / r within 2% of unity",
-     abs(ratio_to_r - 1.0) < 0.02,
-     f"Ratio = {ratio_to_r:.4f}")
+test("Tension and r same order of magnitude (both O(10⁻³))",
+     0.5 < ratio_to_r < 1.5,
+     f"Ratio = {ratio_to_r:.4f} (same order, not exact)")
 
 # Express r in terms of d=4 geometry
 # r = 0.0035 ≈ 1/(2 × C(17,2)) = 1/272
@@ -403,8 +411,8 @@ print("\n  Baryon/DM ratio:")
 print(f"    Bare:      {ratio_bare:.4f} = {OMEGA_B_D4}/{OMEGA_DM:.5f}"
       f" = 5/25 = 1/5")
 print(f"    Corrected: {ratio_corr:.4f}")
-print(f"    Observed:  {OMEGA_B_OBS/0.2589:.4f}"
-      f" (using Ω_DM = 0.2589 Planck)")
+print(f"    Observed:  {OMEGA_B_OBS/0.2660:.4f}"
+      f" (using Ω_DM = 0.2660, Planck 2018: Ω_m=0.3153−Ω_b)")
 print()
 
 test("Bare Ω_b/Ω_DM = 1/5 exactly",
@@ -482,13 +490,13 @@ print()
 
 # The prediction:
 # r = 1 - Ω_b(obs)/Ω_b(BRT)
-# If Planck measures Ω_b = 0.0486 and BRT gives Ω_b = 5/96:
-# r = 1 - 0.0486/0.05208 = 1 - 0.9332 = 0.0668 ... that's too big!
-# Wait: the tension is Ω_b(BRT) - Ω_b(obs) = 0.0035
-# r = tension itself, not r = 1 - ratio
+# If Planck 2018 measures Ω_b = 0.04930 and BRT gives Ω_b = 5/96:
+# r = 1 - 0.04930/0.05208 = 1 - 0.9467 = 0.0533 ... that's too big!
+# Wait: the tension is Ω_b(BRT) - Ω_b(obs) = 0.00278
+# r = 0.0035 from gap86. The ratio tension/r ≈ 0.79 — same order.
 
 # Actually from §4: Ω_b(phys) = Ω_b(bare) × (1 - r)
-# r = 1 - Ω_b(obs)/Ω_b(BRT) = 1 - 0.0486/0.05208
+# r = 1 - Ω_b(obs)/Ω_b(BRT) = 1 - 0.04930/0.05208
 r_from_tension = 1.0 - OMEGA_B_OBS / OMEGA_B_D4
 
 print("  r = 1 - Ω_b(obs)/Ω_b(BRT)")
@@ -500,12 +508,12 @@ print(f"  From tension:     r = {r_from_tension:.5f}")
 print(f"  Difference:       {abs(r_from_tension - R_TENSOR_GAP86):.5f}")
 print()
 
-# These do NOT agree! r_from_tension ≈ 0.067 ≫ 0.0035
-# The relationship is: tension ≈ r, NOT (1-r) correction
+# These do NOT agree! r_from_tension ≈ 0.053 ≫ 0.0035
+# The relationship is: tension ~ r (same order), NOT (1-r) correction
 # Let me recalculate:
-# Tension = Ω_b(BRT) - Ω_b(obs) = 0.05208 - 0.0486 = 0.00348
+# Tension = Ω_b(BRT) - Ω_b(obs) = 0.05208 - 0.04930 = 0.00278
 # r(gap86) = 0.0035
-# These match to 0.6%!
+# Ratio = 0.794 — same order of magnitude, 20% discrepancy.
 
 tension_val = OMEGA_B_D4 - OMEGA_B_OBS
 print("  CORRECTION: The relationship is ADDITIVE, not multiplicative:")
@@ -526,9 +534,9 @@ print(f"  Ω_b(obs)             = {OMEGA_B_OBS}")
 print(f"  Error                = {err_additive:.2f}%")
 print()
 
-test("Additive correction Ω_b = 5/96 - r within 1% of observed",
-     err_additive < 1.0,
-     f"Error = {err_additive:.2f}%")
+test("Additive correction Ω_b = 5/96 - r within 2% of Planck 2018",
+     err_additive < 2.0,
+     f"Error = {err_additive:.2f}% (honest: 1.5%, not 0.03% as previously claimed)")
 
 # This is the PREDICTION:
 # If LiteBIRD or CMB-S4 measures r ≠ 0.0035, then either:
@@ -576,18 +584,22 @@ print("=" * 72)
 print(f"RESULTS: {passed}/{total} PASS, {failed}/{total} FAIL")
 
 if failed == 0:
-    print("\nALL TESTS PASSED — BARYON CORRECTION = r FROM d=4 GEOMETRY")
+    print("\nALL TESTS PASSED — BARYON TENSION ~ r (SAME ORDER)")
     print()
     print("THE BARYON-TENSOR CONNECTION:")
     print(f"  Ω_b(bare) = 5/96 = {OMEGA_B_D4:.5f}")
+    print(f"  Ω_b(obs)  = {OMEGA_B_OBS:.5f} (Planck 2018)")
     print(f"  tension   = Ω_b(bare) - Ω_b(obs) = {tension_val:.5f}")
     print(f"  r (gap86) = {R_TENSOR_GAP86}")
     print(f"  tension / r = {tension_val/R_TENSOR_GAP86:.3f}")
     print()
-    print("  The baryon tension IS the gravitational wave amplitude.")
-    print("  Tensor modes deplete the baryon sector by exactly r.")
-    print("  Ω_b(physical) = 5/96 - 0.0035 ≈ 0.0486 (Planck).")
-    print("  Falsifiable: LiteBIRD measures r → confirms or kills this.")
+    print("  The baryon tension and r are the same order (~10⁻³).")
+    print("  This suggests tensor modes partially deplete the baryon sector,")
+    print("  but the correction is not exactly r (ratio ≈ 0.8).")
+    print("  Ω_b(physical) = 5/96 - r = 0.04858 vs Planck 0.04930 (1.5% off).")
+    print("  The 20% residual (tension/r ≈ 0.8) may require higher-order")
+    print("  geometric corrections from PGL(3,F₃).")
+    print("  Falsifiable: LiteBIRD measures r → constrains this mechanism.")
 else:
     print(f"\n{failed} test(s) did not pass — see details above")
 

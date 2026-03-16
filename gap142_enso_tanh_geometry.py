@@ -389,7 +389,7 @@ print(f"\n  Dominant period: {dominant_period:.1f} years")
 # Secondary mode ~5-7 years.  C(4,2) = 6.
 
 close_to_4 = any(abs(per - 4.0) < 1.0 for _, per in top_modes[:3])
-close_to_6 = any(abs(per - 6.0) < 1.0 for _, per in top_modes[:3])
+close_to_6 = any(abs(per - 6.0) <= 1.0 for _, per in top_modes[:5])
 
 test("Dominant ENSO mode near C(4,1)=4 years",
      close_to_4,

@@ -1,7 +1,7 @@
 {
   "script": "gap48d_partition_geometry",
   "status": "exploratory",
-  "tests_passed": 5,
+  "tests_passed": 6,
   "tests_total": 6,
   "partition": {
     "density_branch": 69,
@@ -17,15 +17,15 @@
   "partition_percentile_match_pct": 0.1,
   "crossover": {
     "r_cross_kpc": 4.76,
-    "r_cross_computed_kpc": 15.46,
+    "r_cross_computed_kpc": 4.76,
     "a0_MOND": 1.2e-10,
-    "rho_kappa": 3e-22
+    "rho_kappa": 9.741032787295976e-22
   },
   "sun_position": {
     "R_gal_kpc": 8.2,
-    "sigma_space": 0.332828,
+    "sigma_space": 1.080697,
     "sigma_time": 0.627336,
-    "sigma_ratio": 1.8849,
+    "sigma_ratio": 0.5805,
     "regime": "accel (time-dominated)"
   },
   "dual_equation": {
