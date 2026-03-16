@@ -64,6 +64,7 @@ const FalsificationTab = lazy(() => import('./components/tabs/FalsificationTab')
 const ToeAssessmentTab = lazy(() => import('./components/tabs/ToeAssessmentTab'));
 const WarpBubbleTab = lazy(() => import('./components/tabs/WarpBubbleTab'));
 const FeNiBridgeTab = lazy(() => import('./components/tabs/FeNiBridgeTab'));
+const PropulsionTab = lazy(() => import('./components/tabs/PropulsionTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -109,6 +110,7 @@ const tabGroups = [
       { value: 'cambrian', label: 'Cambrian Sim', icon: Layers },
       { value: 'genesis', label: 'Genesis Geometry', icon: Globe },
       { value: 'warpbubble', label: 'Warp Bubble', icon: Zap },
+      { value: 'propulsion', label: 'Propulsion', icon: Flame },
     ],
   },
   {
@@ -293,6 +295,7 @@ export default function App() {
                   <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
                   <TabsContent value="genesis"><GenesisGeometryTab /></TabsContent>
                   <TabsContent value="warpbubble"><WarpBubbleTab /></TabsContent>
+                  <TabsContent value="propulsion"><PropulsionTab /></TabsContent>
                   <TabsContent value="paper"><PaperTab /></TabsContent>
                   <TabsContent value="references"><ReferencesTab /></TabsContent>
                 </Suspense>
