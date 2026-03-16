@@ -1,0 +1,23 @@
+{
+  "name": "@brt/nullapi-plugin",
+  "version": "0.2.0",
+  "description": "BRT (Bounded Resonance Theory) plugin for NullAPI — truth library, pipeline tools, verification gate",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.1.30"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.2"
+  },
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WPOpenClaw/BRT.git",
+    "directory": "bridge/nullapi-plugin"
+  }
+}
