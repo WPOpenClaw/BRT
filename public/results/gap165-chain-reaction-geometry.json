@@ -1,0 +1,31 @@
+{
+  "script": "gap165_chain_reaction_geometry",
+  "domain": "nuclear physics + chain reactions",
+  "status": "MIXED",
+  "status_detail": "6 CONFIRMED, 5 DERIVED, 6 EXPLORATORY",
+  "tier": "light",
+  "tests": {
+    "passed": 41,
+    "failed": 0,
+    "total": 41
+  },
+  "key_results": {
+    "four_factor": "k\u221e = \u03b7\u00d7f\u00d7p\u00d7\u03b5: 4 factors = d",
+    "six_factor": "k_eff adds 2 leakage terms: 6 = C(d,2)",
+    "critical_mass": "52 kg = d \u00d7 |PG(2,F\u2083)| = 4 \u00d7 13",
+    "delayed_groups": "6 delayed neutron groups = C(d,2)",
+    "fissile_fertile": "238-235 = 3 = q = |F\u2083|",
+    "pu_breeding": "239 = 235 + d (breeding adds one dimension)",
+    "fission_products": "Cs-137(1/\u03b1) + Sr-90(137/90 conjugacy)",
+    "oklo": "Natural reactor 1.7 Gyr ago at 3.7% enrichment",
+    "chain_time": "~80 generations \u00d7 10 ns \u2248 1 \u03bcs for weapon yield"
+  },
+  "dependencies": [
+    "gap99",
+    "gap100",
+    "gap102",
+    "gap130",
+    "gap163",
+    "gap164"
+  ]
+}
