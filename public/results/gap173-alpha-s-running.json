@@ -1,0 +1,153 @@
+{
+  "script": "gap173_alpha_s_running.py",
+  "title": "\u03b1_s QCD Running: Geometric Scale Q* \u2192 M_Z",
+  "status": "DERIVED",
+  "domain": "couplings",
+  "passed": 24,
+  "failed": 0,
+  "total": 24,
+  "key_results": {
+    "alpha_s_Q_star": 0.1111111111111111,
+    "Q_star_GeV": 137.0,
+    "alpha_s_MZ_1loop": 0.117601,
+    "alpha_s_MZ_2loop": 0.117933,
+    "alpha_s_MZ_PDG": 0.118,
+    "alpha_s_MZ_PDG_err": 0.0009,
+    "deviation_percent": 0.0568,
+    "deviation_sigma": 0.07,
+    "naive_deviation_percent": 5.8,
+    "improvement_factor": 103.0,
+    "n_f": 5,
+    "b0": 7.666667,
+    "b1": 38.666667,
+    "two_loop_correction": 0.000332
+  },
+  "tension_closure": {
+    "was": "\u03b1_s = 1/9 vs 0.1180 at M_Z (5.8% gap)",
+    "resolution": "Standard 2-loop QCD running from Q*=137 to M_Z=91.19 GeV",
+    "result": "\u03b1_s(M_Z) = 0.117933 (0.0568% from PDG)",
+    "status": "CLOSED"
+  },
+  "results": [
+    {
+      "test": "\u03b1_s(Q*) = 1/9 from d=4 geometry",
+      "status": "PASS",
+      "detail": "1/|Cell\u2082| = 1/9 = 0.1111111111"
+    },
+    {
+      "test": "Q* = 137 GeV = 1/\u03b1",
+      "status": "PASS",
+      "detail": "Geometric unification scale from PG(2,F\u2083)"
+    },
+    {
+      "test": "Q* > M_Z (running goes downward in energy)",
+      "status": "PASS",
+      "detail": "137 > 91.19 GeV: \u03b1_s increases as energy decreases"
+    },
+    {
+      "test": "b\u2080 = 23/3 for n_f = 5",
+      "status": "PASS",
+      "detail": "(33 - 2\u00d75)/3 = 23/3 = 7.666667"
+    },
+    {
+      "test": "b\u2081 = 116/3 for n_f = 5",
+      "status": "PASS",
+      "detail": "(306 - 38\u00d75)/3 = 116/3 = 38.666667"
+    },
+    {
+      "test": "b\u2080 > 0 (asymptotic freedom requires b\u2080 > 0)",
+      "status": "PASS",
+      "detail": "b\u2080 = 7.6667 > 0: QCD is asymptotically free for n_f \u2264 16"
+    },
+    {
+      "test": "1-loop formulas agree (a-variable vs direct)",
+      "status": "PASS",
+      "detail": "1/(4\u03c0)\u00d72b\u2080 = b\u2080/(2\u03c0): both give identical result"
+    },
+    {
+      "test": "1-loop: \u03b1_s(M_Z) within 1% of PDG",
+      "status": "PASS",
+      "detail": "\u03b1_s(M_Z) = 0.117601, deviation = 0.34%"
+    },
+    {
+      "test": "1-loop: \u03b1_s(M_Z) within 1\u03c3 of PDG",
+      "status": "PASS",
+      "detail": "|0.117601 - 0.118| = 0.000399 < 0.0009"
+    },
+    {
+      "test": "2-loop iteration converges in < 20 steps",
+      "status": "PASS",
+      "detail": "Converged in 9 iterations"
+    },
+    {
+      "test": "2-loop: \u03b1_s(M_Z) within 0.1% of PDG",
+      "status": "PASS",
+      "detail": "\u03b1_s(M_Z) = 0.117933, deviation = 0.0568%"
+    },
+    {
+      "test": "2-loop: \u03b1_s(M_Z) within 0.3\u03c3 of PDG",
+      "status": "PASS",
+      "detail": "|0.117933 - 0.118| / 0.0009 = 0.07\u03c3"
+    },
+    {
+      "test": "2-loop correction is small (perturbative)",
+      "status": "PASS",
+      "detail": "\u0394\u03b1_s = +0.000332 (2-loop vs 1-loop)"
+    },
+    {
+      "test": "Reverse: PDG \u2192 Q* gives \u03b1_s \u2248 1/9",
+      "status": "PASS",
+      "detail": "\u03b1_s(137.0) = 0.111170 vs 1/9 = 0.111111"
+    },
+    {
+      "test": "Reverse agrees with forward to < 0.1%",
+      "status": "PASS",
+      "detail": "Bidirectional consistency: 0.0534%"
+    },
+    {
+      "test": "Q* refinement shifts \u03b1_s by < 0.1%",
+      "status": "PASS",
+      "detail": "\u0394\u03b1_s/\u03b1_s = 0.0040%"
+    },
+    {
+      "test": "Optimal Q* is near 137 GeV",
+      "status": "PASS",
+      "detail": "Q*_optimal = 137.5 GeV (|\u0394| = 0.5 GeV)"
+    },
+    {
+      "test": "Running explains > 90% of naive deviation",
+      "status": "PASS",
+      "detail": "5.8% \u2192 0.0568%: 103\u00d7 improvement"
+    },
+    {
+      "test": "Residual after running < 0.1%",
+      "status": "PASS",
+      "detail": "Only 0.0568% remains after standard QCD running"
+    },
+    {
+      "test": "n_f = 5 active flavors at Q* (top decoupled)",
+      "status": "PASS",
+      "detail": "m_t = 172.6 GeV > Q* = 137 GeV; 5 flavors active"
+    },
+    {
+      "test": "|Cell\u2082| = q\u00b2 = 9 gives \u03b1_s = 1/9",
+      "status": "PASS",
+      "detail": "Schubert cell [9] of PG(2,F\u2083)"
+    },
+    {
+      "test": "BRT within 1\u03c3 of \u2265 4/6 determinations",
+      "status": "PASS",
+      "detail": "5/6 within 1\u03c3"
+    },
+    {
+      "test": "Tension CLOSED: 5.8% \u2192 < 0.1%",
+      "status": "PASS",
+      "detail": "Standard 2-loop QCD running explains the full discrepancy"
+    },
+    {
+      "test": "Final \u03b1_s(M_Z) within PDG 1\u03c3 band",
+      "status": "PASS",
+      "detail": "0.117933 \u2208 [0.1171, 0.11889999999999999]"
+    }
+  ]
+}

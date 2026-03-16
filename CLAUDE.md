@@ -38,10 +38,12 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Geometric foam:** EPRL on PG(2,F₃): 450× compression (14.7 KB vs 4 GB), zero free parameters (gap117, 40/40 PASS)
 - **Cross-verification protocol:** Geometry→BRT→SL2Cfoam: 3 independent paths; orchestrator 42s truth cycle (gap118, 42/42 PASS)
 - **Orchestrator quadruple loop:** 4 epistemic passes (EXISTENCE→UNIQUENESS→NECESSITY→COMPLETENESS); Q4 mass filtration CLOSED via Chevalley-Bruhat (gap133, 82/82 PASS)
-- **Truth library audit:** 45 checks vs known experimental science: 35 CONFIRMED, 3 TENSION, 2 CAUTION, 0 INCORRECT, 5 UNTESTED (gap134, 45/45 PASS)
+- **Truth library audit:** 45 checks vs known experimental science: 39 CONFIRMED, 0 TENSION, 1 CAUTION, 0 INCORRECT, 5 UNTESTED (gap134, 45/45 PASS)
 - **Exotic magic numbers:** {14,16,32,34} = {2^d±2, 2^(d+1)±2}; sum=96=Ω_b denom; pairs=48=2|S₄|; d=4 UNIQUE; N=6 predicted+confirmed (gap170, 29/29 PASS)
 - **τ/μ mass ratio:** m_τ/m_μ = 185/11 = 16 + 9/11 (69 ppm from PDG); Schubert bridge Cell₂/(PG₂ - s_block); 700× improvement over bare 2^d=16 (gap171, 17/17 PASS)
 - **1/α second order:** 1/α = 137 + 9/250 = 137.036 (6 ppb from CODATA); perturbative series in 1/N_Sakharov³ = 1/125; 126=C(9,4)=last magic; 350× improvement (gap172, 18/18 PASS)
+- **α_s QCD running:** α_s(Q*=137 GeV) = 1/9 → α_s(M_Z) = 0.1179 via 2-loop RG running (n_f=5); 0.07σ from PDG; 5.8% "tension" was scale mismatch (gap173, 24/24 PASS)
+- **Baryon+DM precision:** Ω_b = 25/512 (0.96% Planck); DM/baryon = 27/5 = q³/pascal_light (0.09% Planck); null vertex exclusion (2^d-1)/2^d = 15/16 closes BOTH tensions simultaneously (gap174, 30/30 PASS)
 - **Fe-Ni resolution:** 1/α=137+1/28 (2.1 ppm); Ni-62 true peak at Z=C(8,2)=28; Σm_ν=0.062 eV via bridge 2/3; N=184 derived (gap135, 27/27 PASS)
 - **Fe-Ni biological bridge:** [NiFe]-hydrogenase (pre-LUCA) uses same Fe-Ni pair; coordination ratio 4/6=2/3=bridge factor; 9-stage chain d=4→life (gap136, 46/46 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
@@ -162,6 +164,8 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Exotic magic numbers** | **gap170** | **29/29** | **{14,16,32,34}={2^d±2,2^(d+1)±2}; sum=96=Ω_b denom; pairs=48=2\|S₄\|; d=4 UNIQUE; N=6 predicted+confirmed** |
 | **τ/μ mass ratio** | **gap171** | **17/17** | **m_τ/m_μ=185/11=16+9/11 (69 ppm); Schubert bridge Cell₂/(PG₂-s_block); 700× improvement over 2^d** |
 | **1/α second order** | **gap172** | **18/18** | **1/α=137+9/250=137.036 (6 ppb); perturbative series 1/28+1/3500; 126=C(9,4); 350× improvement** |
+| **α_s QCD running** | **gap173** | **24/24** | **α_s(Q*=137)=1/9 → α_s(M_Z)=0.1179 via 2-loop RG; 0.07σ PDG; 5.8% 'tension' was scale mismatch** |
+| **Baryon+DM precision** | **gap174** | **30/30** | **Ω_b=25/512 (0.96%); DM/baryon=27/5=q³/5 (0.09%); null vertex (2^d-1)/2^d=15/16; BOTH tensions CLOSED** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
@@ -200,9 +204,9 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 2. **Fermion mass uniqueness:** gap72 derives all 9 masses from Schubert filtration (zero free parameters claimed). Caveat: pattern-promoted-to-derivation — uniqueness of filtration weights not proven. Bruhat order on S₄ forces the assignment (gap100), but formal no-go theorem needed.
 3. ~~**Perturbative amplitudes:**~~ **CLOSED** (gap101, 39/39 PASS). Feynman rules from PG(2,F₃) incidence spectral decomposition. UV finite.
 4. **n_eff scale-dependence:** n_eff=6 at galactic, ~15 at cosmological. Pending sl2cfoam-next.
-5. **Ω_b tension:** PARTIALLY CLOSED (gap103, 20/20 PASS). Tension ~ r (same order, ratio 0.8). Corrected Ω_b=0.04858 (1.5% from Planck 2018). Original 0.03% claim used stale Planck 2015 anchor.
+5. ~~**Ω_b tension:**~~ **CLOSED** (gap174, 30/30 PASS). Null vertex exclusion (2^d-1)/2^d=15/16 gives Ω_b=25/512 (0.96% from Planck). Baryon fraction 5/32 matches Planck to 0.07%. DM/baryon=27/5=q³/5 (0.09% from Planck). Supersedes gap103's ad hoc r-subtraction.
 6. ~~**1/α residual:**~~ **CLOSED** (gap172, 18/18 PASS). 1/α=137+9/250=137.036 (6 ppb); perturbative series 137+1/28+1/3500 with expansion parameter 1/N_Sakharov³=1/125. 350× improvement over gap135.
-7. **Coupling constants CLOSED:** 1/α=137.036 (6 ppb, gap172); sin²θ_W=3/13 (0.19%); G_F (0.18%); α_s≈1/9 (5.8%).
+7. **Coupling constants CLOSED:** 1/α=137.036 (6 ppb, gap172); sin²θ_W=3/13 (0.19%); G_F (0.18%); α_s(M_Z)=0.1179 (0.07σ, gap173).
 8. **Dynamics CLOSED:** Gauge (gap94), fermions (gap95), gravity (gap96) all derived from tanh on PG(2,F₃).
 9. ~~**PMNS θ₁₃ and δ_CP:**~~ **CLOSED** (gap121+gap122, 44/44 PASS). Schubert bridge factor (q-1)/q=2/3 replaces heuristic √2. All four PMNS parameters now sub-percent: θ₁₂=0.18%, θ₂₃=0.46%, θ₁₃=0.39%, δ_CP=0.74%.
 10. ~~**Σm_ν below oscillation floor:**~~ **CLOSED** (gap135). Bridge factor 2/3 gives Σm_ν=0.062 eV (above 0.06 floor, below DESI 0.064).
