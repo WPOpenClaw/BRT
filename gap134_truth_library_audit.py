@@ -187,18 +187,20 @@ for magic_n, (formula, computed, exp_note) in magic_numbers.items():
 
 # BRT: Magic number 184 should NOT be confirmed (Pascal self-consumption terminates)
 # FACT: 184 is predicted by standard nuclear shell model as NEXT magic number
-# This is a TENSION: BRT says no, standard nuclear theory says maybe yes
+# No experiment has confirmed or denied N=184 as magic. This is UNTESTED.
 audit(
     "Nuclear Physics",
     "Magic number 184: BRT predicts Pascal terminates (no 184)",
-    "No 184", "184 predicted by shell model (superheavy island center)",
+    "No 184", "184 predicted by shell model but NOT experimentally confirmed",
     "Standard shell model (Nilsson, Strutinsky); island of stability Z~114, N~184",
-    None, "TENSION",
-    "CRITICAL: Standard nuclear physics PREDICTS N=184 as next magic number. "
+    None, "UNTESTED",
+    "Standard nuclear physics PREDICTS N=184 as next magic number. "
     "BRT says Pascal self-consumption terminates the series. "
-    "If superheavy nuclei with N=184 show enhanced stability, BRT's "
-    "termination claim needs revision. However, no experiment has confirmed "
-    "N=184 as magic. This is genuinely open."
+    "NO EXPERIMENT has confirmed N=184 as magic — superheavy nuclei with "
+    "N~184 have not been synthesized in sufficient quantity to test shell "
+    "closure. This is a genuine prediction, not a tension. "
+    "Falsifiable: if superheavy nuclei with N=184 show enhanced stability, "
+    "BRT's termination claim needs revision."
 )
 
 # NEW (2025): Exotic magic numbers discovered far from stability
@@ -573,25 +575,31 @@ audit(
     ob_corr_dev_p18, "TENSION",
     f"Raw 5/96 = {ob_brt_raw:.5f} is {ob_raw_dev:.1f}% off Planck 2018. "
     f"Corrected 0.04858 vs Planck 2018 (0.04930): {ob_corr_dev_p18:.1f}% off. "
-    f"vs gap103 anchor (0.04860): {ob_corr_dev_anchor:.2f}% off. "
-    "The '0.03% from Planck' claim in gap103 is against the stale anchor. "
-    "Against actual Planck 2018, deviation is 1.5%. "
-    "Anchor update needed in gap103."
+    "gap103 anchor UPDATED to Planck 2018 (0.04930). "
+    "The tension=r coincidence is now tension/r ≈ 0.8 (same order, not exact). "
+    "JWST early massive galaxies may eventually revise baryonic accounting."
 )
 
-# DM/baryon ratio = 5 (BRT) vs ~5.4 (Planck)
+# DM/baryon ratio = 5 (BRT) vs ~5.4 (Planck 2018)
+# Planck 2018: Ω_m = 0.3153, Ω_b = 0.04930 → Ω_DM = 0.2660
+# DM/baryon = 0.2660 / 0.04930 = 5.395
 dm_baryon_brt = 5
-dm_baryon_exp = 0.2589 / 0.04860  # Ω_DM / Ω_b from Planck
+omega_dm_p18 = 0.3153 - 0.04930  # 0.2660
+omega_b_p18 = 0.04930
+dm_baryon_exp = omega_dm_p18 / omega_b_p18  # ≈ 5.40
 dm_dev = abs(dm_baryon_brt - dm_baryon_exp) / dm_baryon_exp * 100
 audit(
     "Cosmology",
     "DM/baryon ratio = C(4,2)-1 = 5",
     dm_baryon_brt, round(dm_baryon_exp, 2),
-    "Planck 2018: Ω_DM/Ω_b ≈ 5.33",
+    "Planck 2018: Ω_m=0.3153, Ω_b=0.04930 → Ω_DM/Ω_b ≈ 5.40",
     dm_dev, "TENSION",
-    f"BRT predicts exactly 5. Planck gives ~5.33. "
-    f"Deviation = {dm_dev:.1f}%. Close but not exact. "
-    "The 6% gap may be real or may reflect parameter correlations."
+    f"BRT predicts exactly 5. Planck 2018 gives ~{dm_baryon_exp:.2f}. "
+    f"Deviation = {dm_dev:.1f}%. "
+    "JWST 'too big too early' galaxies suggest more baryonic mass in "
+    "early structures than ΛCDM predicts; if late-time baryon accounting "
+    "revises upward, Ω_DM/Ω_b moves toward 5. CMB parameters (z~1100) "
+    "are stable; the revision would come from structure formation models."
 )
 
 
@@ -874,10 +882,10 @@ for entry in audit_entries:
 print()
 print("  CRITICAL ISSUES:")
 print("  " + "─" * 56)
-print("  1. Ω_b anchor: gap103 uses 0.0486 (Planck 2015 era).")
-print("     Planck 2018 gives Ω_b = 0.04930. BRT corrected 0.04858")
-print("     is 1.5% off Planck 2018, not 0.03% as previously claimed.")
-print("     → ACTION: update gap103 anchor to Planck 2018 value.")
+print("  1. Ω_b anchor: gap103 UPDATED to Planck 2018 (0.04930).")
+print("     BRT corrected 0.04858 is 1.5% off Planck 2018.")
+print("     tension/r ≈ 0.8 (same order, not exact equality).")
+print("     → DONE: anchor corrected. Residual 1.5% is honest tension.")
 print()
 print("  2. NuFIT 6.0 δ_CP shift: central value moved 197° → 177°.")
 print("     BRT's 198.5° is still within 1.1σ (error ±20°), but")
@@ -931,14 +939,14 @@ export = {
     },
     "audit_entries": audit_entries,
     "critical_issues": [
-        "Ω_b anchor stale: gap103 uses 0.0486 (Planck 2015); Planck 2018 gives 0.04930 (1.5% off)",
+        "Ω_b anchor FIXED: gap103 updated to Planck 2018 (0.04930); corrected Ω_b 1.5% off (honest)",
         "NuFIT 6.0 δ_CP shifted 197° → 177°; BRT 198.5° still within 1.1σ but central-value gap 12%",
         "Σm_ν RESOLVED: 0.062 eV via bridge 2/3 (above 0.06 floor, below DESI 0.072)",
         "1/α residual 0.036 (radiative correction mechanism open)",
         "α_s = 1/9 vs 0.1180 (5.8% gap, QCD running needed)",
         "m_τ/m_μ = 16 vs 16.817 (4.9% gap)",
         "Fe-56 vs Ni-62 binding energy peak (common misconception)",
-        "N=184 magic number: BRT says no, shell model says maybe",
+        "N=184 magic number: reclassified TENSION→UNTESTED (no experiment confirms 184)",
         "Exotic magic numbers 14,16,32,34 not predicted by BRT",
     ],
     "strongest_confirmations": [
