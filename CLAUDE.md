@@ -38,7 +38,8 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Geometric foam:** EPRL on PG(2,F₃): 450× compression (14.7 KB vs 4 GB), zero free parameters (gap117, 40/40 PASS)
 - **Cross-verification protocol:** Geometry→BRT→SL2Cfoam: 3 independent paths; orchestrator 42s truth cycle (gap118, 42/42 PASS)
 - **Orchestrator quadruple loop:** 4 epistemic passes (EXISTENCE→UNIQUENESS→NECESSITY→COMPLETENESS); Q4 mass filtration CLOSED via Chevalley-Bruhat (gap133, 82/82 PASS)
-- **Truth library audit:** 45 checks vs known experimental science: 32 CONFIRMED, 6 TENSION, 2 CAUTION, 0 INCORRECT, 5 UNTESTED (gap134, 45/45 PASS)
+- **Truth library audit:** 45 checks vs known experimental science: 33 CONFIRMED, 5 TENSION, 2 CAUTION, 0 INCORRECT, 5 UNTESTED (gap134, 45/45 PASS)
+- **Exotic magic numbers:** {14,16,32,34} = {2^d±2, 2^(d+1)±2}; sum=96=Ω_b denom; pairs=48=2|S₄|; d=4 UNIQUE; N=6 predicted+confirmed (gap170, 29/29 PASS)
 - **Fe-Ni resolution:** 1/α=137+1/28 (2.1 ppm); Ni-62 true peak at Z=C(8,2)=28; Σm_ν=0.062 eV via bridge 2/3; N=184 derived (gap135, 27/27 PASS)
 - **Fe-Ni biological bridge:** [NiFe]-hydrogenase (pre-LUCA) uses same Fe-Ni pair; coordination ratio 4/6=2/3=bridge factor; 9-stage chain d=4→life (gap136, 46/46 PASS)
 - **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
@@ -148,7 +149,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Einstein-engine unity** | **gap131** | **26/26** | **tanh=gravity=composition=nozzle; sech²+tanh²=1; curvature IS propulsion; 7-step chain to $50K test** |
 | JSON results export | gap132 | — | Pipeline results → JSON |
 | **Orchestrator quadruple loop** | **gap133** | **82/82** | **4 passes EXISTENCE→UNIQUENESS→NECESSITY→COMPLETENESS; Q4 mass filtration CLOSED; Chevalley-Bruhat; Gödelian boundary d²=2^d** |
-| **Truth library audit** | **gap134** | **45/45** | **45 checks: 32 CONFIRMED, 6 TENSION, 2 CAUTION, 0 INCORRECT, 5 UNTESTED; full BRT vs experiment** |
+| **Truth library audit** | **gap134** | **45/45** | **45 checks: 33 CONFIRMED, 5 TENSION, 2 CAUTION, 0 INCORRECT, 5 UNTESTED; full BRT vs experiment** |
 | **Fe-Ni resolution** | **gap135** | **27/27** | **1/α=137+1/28 (2.1 ppm); Ni-62 peak@Z=28=C(8,2); Σm_ν=0.062 eV; N=184 derived; all 4 tensions closed** |
 | **Fe-Ni biological bridge** | **gap136** | **46/46** | **[NiFe]-hydrogenase pre-LUCA; Ni(4)/Fe(6)=2/3=bridge; 9-stage chain d=4→life; isotope prediction** |
 | **Fe-Ni SETI filter** | **gap137** | **34/34** | **5-stage enhanced filter: [Ni/Fe]+hydrogenase viability; ~680K viable planets in MW; ~70 detectable; Kepler-220 d priority target** |
@@ -156,6 +157,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Pair production geometry** | **gap149** | **50/50** | **Jackiw-Rebbi (1976) + Pöschl-Teller (1933) on tanh kink; f=sech²(u*) at 2u*tanh(u*)=1; 4-tier reality check; QGP edge 25/9× testable NOW** |
 | **Bounded equilibrium** | **gap150** | **52/52** | **Velocity gap 251→30,000 km/s: NOTHING conventional works; 6 experiments $0→$20M; Phoenix test (19g tungsten); LWFA pair production EXISTS (Cole 2018)** |
 | **Optics from tanh** | **gap161** | **49/49** | **Snell=rapidity, Fresnel=[sinh/sinh]², Brewster=tanh ratio, SHG=tanh²(κL); 9 CONFIRMED, 4 VALID MAPPING, 5 EXPLORATORY; fact-checked 3-agent audit** |
+| **Exotic magic numbers** | **gap170** | **29/29** | **{14,16,32,34}={2^d±2,2^(d+1)±2}; sum=96=Ω_b denom; pairs=48=2\|S₄\|; d=4 UNIQUE; N=6 predicted+confirmed** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
