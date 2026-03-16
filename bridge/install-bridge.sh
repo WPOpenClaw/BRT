@@ -9,6 +9,10 @@
 # Each system has its own installer that handles dependencies.
 # This script ONLY creates bridge config — it does NOT reinstall anything.
 #
+# PINNED: OpenClaw v2026.1.30 — last release before OpenAI acquisition (Feb 15 2026).
+# This version has clean Ollama autodetection, no API-key gatekeeping.
+# Do NOT upgrade past v2026.2.17 without auditing for OpenAI dependencies.
+#
 # Usage:
 #   chmod +x bridge/install-bridge.sh
 #   ./bridge/install-bridge.sh              # interactive setup
@@ -21,6 +25,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BRT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 BRIDGE_ENV="$SCRIPT_DIR/.env.bridge"
 LOG="$HOME/BRT_bridge.log"
+
+# Pinned OpenClaw version — pre-OpenAI acquisition (Feb 15 2026)
+OPENCLAW_PINNED_VERSION="v2026.1.30"
+OPENCLAW_PINNED_TAG="v2026.1.30"
+OPENCLAW_REPO="https://github.com/openclaw/openclaw.git"
 
 MODE="install"
 INTERACTIVE=1
@@ -70,15 +79,31 @@ OPENCLAW_GATEWAY_PORT=18789
 if command -v openclaw >/dev/null 2>&1; then
   OPENCLAW_FOUND=1
   OPENCLAW_ROOT="$(dirname "$(dirname "$(command -v openclaw)")")"
-  log "[OK] OpenClaw found: $(openclaw --version 2>/dev/null || echo 'installed')"
+  OPENCLAW_VER="$(openclaw --version 2>/dev/null || echo 'unknown')"
+  log "[OK] OpenClaw found: $OPENCLAW_VER"
   log "     Gateway: ws://127.0.0.1:$OPENCLAW_GATEWAY_PORT"
+  # Warn if running post-acquisition version
+  if [[ "$OPENCLAW_VER" > "2026.2.17" ]] 2>/dev/null; then
+    log "[!!] WARNING: OpenClaw $OPENCLAW_VER is post-OpenAI acquisition."
+    log "     BRT orchestrator is pinned to $OPENCLAW_PINNED_VERSION (pre-acquisition)."
+    log "     To downgrade: git -C $OPENCLAW_ROOT checkout $OPENCLAW_PINNED_TAG"
+  fi
 elif [[ -d "$HOME/.openclaw" ]]; then
   OPENCLAW_FOUND=1
   OPENCLAW_ROOT="$HOME/.openclaw"
   log "[OK] OpenClaw found at $OPENCLAW_ROOT"
+  # Check git tag if available
+  if git -C "$OPENCLAW_ROOT" describe --tags --exact-match >/dev/null 2>&1; then
+    OC_TAG="$(git -C "$OPENCLAW_ROOT" describe --tags --exact-match 2>/dev/null)"
+    log "     Tag: $OC_TAG"
+    if [[ "$OC_TAG" != "$OPENCLAW_PINNED_TAG" ]]; then
+      log "[!!] WARNING: Expected $OPENCLAW_PINNED_TAG, found $OC_TAG"
+      log "     To switch: git -C $OPENCLAW_ROOT checkout $OPENCLAW_PINNED_TAG"
+    fi
+  fi
 else
   log "[--] OpenClaw not found"
-  log "     Install: curl -fsSL https://openclaw.ai/install.sh | bash"
+  log "     Bridge will install pinned $OPENCLAW_PINNED_VERSION (pre-OpenAI acquisition)"
 fi
 
 # 3. WPOpenClaw
@@ -192,7 +217,12 @@ if [[ "$BRT_FOUND" -eq 0 ]]; then
 fi
 
 if [[ "$OPENCLAW_FOUND" -eq 0 ]]; then
-  install_missing "OpenClaw" "curl -fsSL https://openclaw.ai/install.sh | bash" && OPENCLAW_FOUND=1
+  # Install from pinned pre-acquisition release (v2026.1.30)
+  # Clones at exact tag — no post-OpenAI code pulled.
+  OPENCLAW_INSTALL_DIR="$HOME/.openclaw"
+  install_missing "OpenClaw $OPENCLAW_PINNED_VERSION" \
+    "git clone --branch $OPENCLAW_PINNED_TAG --depth 1 $OPENCLAW_REPO $OPENCLAW_INSTALL_DIR && cd $OPENCLAW_INSTALL_DIR && npm install && npm link" \
+    && { OPENCLAW_FOUND=1; OPENCLAW_ROOT="$OPENCLAW_INSTALL_DIR"; }
 fi
 
 if [[ "$OLLAMA_FOUND" -eq 0 ]]; then
@@ -291,7 +321,7 @@ echo "  Log:     $LOG"
 echo
 echo "  Systems:"
 [[ "$BRT_FOUND" -eq 1 ]]        && echo "    [OK] BRT          → http://localhost:$BRT_API_PORT/api/health"
-[[ "$OPENCLAW_FOUND" -eq 1 ]]   && echo "    [OK] OpenClaw     → ws://127.0.0.1:$OPENCLAW_GATEWAY_PORT (primary GUI)"
+[[ "$OPENCLAW_FOUND" -eq 1 ]]   && echo "    [OK] OpenClaw     → ws://127.0.0.1:$OPENCLAW_GATEWAY_PORT (pinned $OPENCLAW_PINNED_VERSION)"
 [[ "$WPOPENCLAW_FOUND" -eq 1 ]] && echo "    [OK] WPOpenClaw   → http://localhost:$WPOPENCLAW_PORT (optional)"
 [[ "$OLLAMA_FOUND" -eq 1 ]]     && echo "    [OK] Ollama       → http://localhost:$OLLAMA_PORT (autodetected by OpenClaw)"
 echo
