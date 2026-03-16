@@ -13,7 +13,7 @@ From the LQG effective Friedmann equation, `1 − ρ/ρ_c = sech²(σ)`, giving 
 
 ### 1.2 Uniqueness Theorem
 **Script:** `gap37_lie_algebra.py` — 16/16 PASS
-tanh is the **unique** C¹ bijection ℝ→(−1,1) satisfying the composition law `f(x+y) = f(x)⊕f(y)`. Only three axioms required: bounded, composable, smooth. ΔS = tanh(σ) is not a modeling choice — it is algebraically forced.
+The composition law f(x+y) = f(x)⊕f(y) with f: ℝ→(−1,1) and f ∈ C¹ forces `f(x) = tanh(c·x)` for some constant c ∈ ℝ. The scale c is fixed by identifying σ with rapidity (f'(0) = 1), giving the **unique** solution `ΔS = tanh(σ)`. Only three axioms + rapidity normalization required: bounded, composable, smooth, physically scaled. ΔS = tanh(σ) is not a modeling choice — it is algebraically forced once the scale is set.
 
 ### 1.3 Composition Law
 **Script:** `gap35_rapidity_composition.py` — 13/13 PASS

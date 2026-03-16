@@ -3,8 +3,9 @@
 Layer 3 (COMPOSITION) of the compression protocol.
 
 MATHEMATICAL FACT (proven in gap37):
-  tanh is the UNIQUE C¹ isomorphism from (ℝ, +) to ((-1,1), ⊕)
+  tanh(c·x) is the UNIQUE C¹ isomorphism family from (ℝ, +) to ((-1,1), ⊕)
   where a ⊕ b = (a+b)/(1+ab) is Möbius addition.
+  Scale c = 1 fixed by rapidity normalization f'(0) = 1.
 
   This is not a choice. No other function satisfies:
     1. Bounded: |f(x)| < 1 for all x

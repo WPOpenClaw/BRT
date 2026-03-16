@@ -22,7 +22,7 @@ These are not separate observations. They are the same observation: the cosmic w
 
 The derivation chain is short and has no free parameters:
 
-1. **Uniqueness (gap37):** tanh is the UNIQUE smooth composable map R → (-1,1). 16/16 PASS. There is no other option.
+1. **Uniqueness (gap37):** tanh(c·x) is the UNIQUE smooth composable map family R → (-1,1); scale c=1 fixed by rapidity (f'(0)=1). 16/16 PASS.
 
 2. **Heat kernel (gap39):** Diffusion on this group drives ⟨|ΔS|⟩ → 1 asymptotically. 11/11 PASS. The bounded variable saturates.
 

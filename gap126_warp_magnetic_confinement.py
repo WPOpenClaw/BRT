@@ -129,7 +129,7 @@ print()
 # For large sigma: f → step function (1 inside, 0 outside).
 # For small sigma: f → smooth transition.
 #
-# BRT simplification: since tanh is the UNIQUE bounded composition law (gap37),
+# BRT simplification: since tanh is the UNIQUE bounded composition law (gap37, c=1 by rapidity),
 # the BRT shape function is the fundamental form:
 #   f_BRT(r) = (1/2)(1 - tanh((r - R) / delta))
 #

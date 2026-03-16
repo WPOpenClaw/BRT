@@ -631,7 +631,7 @@ print("     → Riemann (1854) invented the tools; BRT applies them")
 print()
 
 # Test: tanh uniqueness
-# gap37: tanh is the UNIQUE C¹ bijection ℝ→(-1,1) with f(x+y) = f(x)⊕f(y)
+# gap37: tanh(c·x) UNIQUE C¹ bijection family ℝ→(-1,1) with f(x+y)=f(x)⊕f(y); c=1 by rapidity
 # where ⊕ is the Möbius addition (relativistic velocity addition)
 sigma_test = 1.5
 delta_s = math.tanh(sigma_test)

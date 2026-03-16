@@ -3,7 +3,7 @@
 gap50_force_unification.py — Four Forces, One Glyph
 
 CONTEXT:
-  gap37: tanh is the UNIQUE bounded composition law on (-1,1) (16/16)
+  gap37: tanh(c·x) is the UNIQUE bounded composition family on (-1,1); c=1 by rapidity (16/16)
   gap38: Fisher metric = Poincaré metric (10/10)
   gap39: Heat kernel → emergence at 0.800 (11/11)
   gap49i: The master glyph is polarity-independent (11/11)

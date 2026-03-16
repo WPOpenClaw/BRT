@@ -325,7 +325,7 @@ test("U2.03: |PG(2,F₃)|=13 follows uniquely from q=3",
 test("U2.04: Schubert [1,q,q²] = [1,3,9] is unique",
      pg2f3.SCHUBERT_CELLS == [1, Q, Q ** 2])
 
-# tanh is the UNIQUE bounded composition law (gap37)
+# tanh(c·x) is the UNIQUE bounded composition family; c=1 by rapidity (gap37)
 test("U2.05: tanh is unique C¹ iso (ℝ,+) → ((-1,1),⊕)",
      abs(math.tanh(1.0) - composer.mobius_add(
          math.tanh(0.5), math.tanh(0.5))) < 1e-14,

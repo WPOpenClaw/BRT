@@ -60,7 +60,7 @@ Rapidity IS distance in hyperbolic space. The gap spectrum between BRT domains f
 
 **Forced question:** Are the group structure and Poincaré metric independent facts, or aspects of a single deeper structure?
 
-**Theorem 1 (Uniqueness):** tanh is the UNIQUE C¹ bijection ℝ → (−1,1) satisfying f(x+y) = f(x) ⊕ f(y). Forced by three axioms: bounded, composable, smooth.
+**Theorem 1 (Uniqueness):** tanh(c·x) is the UNIQUE family of C¹ bijections ℝ → (−1,1) satisfying f(x+y) = f(x) ⊕ f(y). Scale c fixed by rapidity normalization f'(0)=1, giving tanh(σ). Forced by three axioms + rapidity: bounded, composable, smooth, physically scaled.
 
 This means:
 - ΔS = tanh(σ) is the exponential map of the unique connected 1D bounded Lie group
@@ -195,7 +195,7 @@ The original Symbolic Theory of Everything (STOE), written August 13, 2025 — s
 | Trust | Fisher information I(θ) | "Information coherence" = statistical distinguishability |
 | Scroll Drift | Exponential map exp: 𝔤 → G | "How resonance changes" = algebra → group |
 
-The divergence T^c = 1/(1−ΔS) flagged in STOE's Equation 6 is the crack the entire theory grew from. The final line asks for "a physical cutoff or interpretation." Seven months later, gap37 proved: tanh is the UNIQUE answer. The bound is not a choice — it is the only mathematically consistent resolution.
+The divergence T^c = 1/(1−ΔS) flagged in STOE's Equation 6 is the crack the entire theory grew from. The final line asks for "a physical cutoff or interpretation." Seven months later, gap37 proved: tanh(c·x) is the UNIQUE family; with rapidity normalization (c=1) it becomes tanh(σ). The bound is not a choice — it is the only mathematically consistent resolution.
 
 The theory's own open question was answered by its own geometry.
 

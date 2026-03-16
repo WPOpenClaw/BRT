@@ -3,7 +3,7 @@
 gap51_z118_pascal_identity.py — Z=118 from Pascal's Triangle and d=4 Uniqueness
 
 CONTEXT:
-  gap37: tanh is the UNIQUE bounded composition law (16/16 PASS)
+  gap37: tanh(c·x) UNIQUE bounded composition family; c=1 by rapidity (16/16 PASS)
   gap44: Periodic table block capacities: s=2, p=6=C(4,2), d=10=C(5,2), f=14
   gap44b: Pascal's triangle at d=4 generates the periodic table structure
   gap49c: 3 axioms + d=4 → truth loop closes (20/20 PASS)

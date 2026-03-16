@@ -783,7 +783,7 @@ print("""
   A constant potential energy density has w = p/ρ = -1.
 
   This is NOT assumed — it is DERIVED from the uniqueness of tanh:
-    • tanh is the UNIQUE function satisfying: bounded + composition law (gap37)
+    • tanh(c·x) is the UNIQUE family satisfying: bounded + composition law; c=1 by rapidity (gap37)
     • Late-time saturation: tanh(σ) → 1 for large σ
     • ρ_Λ = V₀ tanh²(∞) = V₀ = const → w = -1
 

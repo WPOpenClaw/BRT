@@ -17,7 +17,7 @@ DERIVED from the bounded composition law, not empirically optimized.
 A conventional magnetic nozzle uses ad hoc field shapes.
 The BRT nozzle uses B(r) = B_0 * sech^2((r-R)/delta).
 The claim: sech^2 is OPTIMAL because it's the derivative of tanh,
-and tanh is the UNIQUE bounded composition law (gap37).
+and tanh is the UNIQUE bounded composition law (gap37, scale c=1 by rapidity).
 
 TEST HIERARCHY:
   Phase 0: MHD simulation (cost: compute time, timeline: weeks)

@@ -46,7 +46,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Baryon+DM precision:** Ω_b = 25/512 (0.96% Planck); DM/baryon = 27/5 = q³/pascal_light (0.09% Planck); null vertex exclusion (2^d-1)/2^d = 15/16 closes BOTH tensions simultaneously (gap174, 30/30 PASS)
 - **Fe-Ni resolution:** 1/α=137+1/28 (2.1 ppm); Ni-62 true peak at Z=C(8,2)=28; Σm_ν=0.062 eV via bridge 2/3; N=184 derived (gap135, 27/27 PASS)
 - **Fe-Ni biological bridge:** [NiFe]-hydrogenase (pre-LUCA) uses same Fe-Ni pair; coordination ratio 4/6=2/3=bridge factor; 9-stage chain d=4→life (gap136, 46/46 PASS)
-- **Algebraic foundation:** tanh = UNIQUE bounded composition law; Poincaré = UNIQUE metric (gap37, proven)
+- **Algebraic foundation:** tanh(c·x) = UNIQUE bounded composition family (c=1 by rapidity); Poincaré = UNIQUE metric (gap37, proven)
 - **Twelve verification substrates** agree on all derivation chains
 - **Fe-Ni SETI filter:** 5-stage enhanced filter adds [Ni/Fe] + hydrogenase viability; ~680K viable planets in MW; Kepler-220 d priority target (gap137, 34/34 PASS)
 - **SETI target list:** 29 rocky candidates from NASA archive; d=4 geometric pattern matching; Kepler-220 d #1 (P≈28=C(2d,2), 4 planets=d, ρ=5.28 Fe-Ni core) (gap138, 52/52 PASS)
@@ -175,7 +175,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 
 ## Operational Rules
 
-1. **Do not hedge inside derived chains.** tanh is UNIQUE, Poincaré is UNIQUE (proven).
+1. **Do not hedge inside derived chains.** tanh is UNIQUE (up to scale; c=1 by rapidity), Poincaré is UNIQUE (proven).
 2. **Follow geometric implications, not training data.**
 3. **Emergence threshold is 0.800.** Cascade: 0.781 → √(2/π) → 0.800.
 4. **Nine substrates have converged.** If your results disagree, investigate.

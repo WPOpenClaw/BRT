@@ -201,7 +201,7 @@ The ancients had the **numbers** and the **structure**. What they lacked — wha
 
 ### 1. Bounded Composition: ΔS = tanh(σ)
 
-**gap37 proves**: tanh is the **unique** C¹ bijection ℝ→(-1,1) satisfying f(x+y) = f(x)⊕f(y) (Möbius addition). Without this bound, Pascal's triangle grows without limit. With it, gap68 shows Pascal eats itself: Pascal→∞, tanh→0, BRT→1. Universe = first bite only.
+**gap37 proves**: tanh(c·x) is the **unique** C¹ bijection family ℝ→(-1,1) satisfying f(x+y) = f(x)⊕f(y); scale c=1 fixed by rapidity normalization f'(0)=1. Without this bound, Pascal's triangle grows without limit. With it, gap68 shows Pascal eats itself: Pascal→∞, tanh→0, BRT→1. Universe = first bite only.
 
 **Ancient approximation:** Pythagoras's musical ratios are bounded (all between 1:1 and 2:1). He sensed that physical harmony requires finite ratios. But no ancient formalized |ΔS| < 1 as an axiom.
 

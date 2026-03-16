@@ -375,7 +375,7 @@ def run_orchestrator():
     # Is the gap UNIQUE to geometry?
 
     # SPECTRAL: Is the tanh domain wall the ONLY mechanism?
-    # YES: tanh is the UNIQUE bounded composition law (gap37, proven).
+    # YES: tanh(c·x) is the UNIQUE bounded composition family (gap37; c=1 by rapidity).
     # Any bounded composition law that is:
     #   (a) associative, (b) continuous, (c) bounded by ±1
     # MUST be tanh. No alternative exists.

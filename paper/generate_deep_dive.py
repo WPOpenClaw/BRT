@@ -515,7 +515,7 @@ def build():
         "be bounded and composable?"
     )
     pdf.bold_body(
-        "Theorem (gap37): tanh is the UNIQUE smooth function f: R -> (-1,1) satisfying:"
+        "Theorem (gap37): tanh(c*x) is the UNIQUE smooth family f: R -> (-1,1) satisfying (c=1 by rapidity):"
     )
     pdf.bullet("Bounded: |f(x)| < 1 for all finite x")
     pdf.bullet("Composable: f(x + y) = f(x) [+] f(y) where [+] is the Mobius addition (a + b)/(1 + ab)")

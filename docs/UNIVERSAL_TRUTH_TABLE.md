@@ -9,7 +9,7 @@
 | Constant | Value | Formula | Error | Script | Status |
 |----------|-------|---------|-------|--------|--------|
 | Spacetime dimension | d=4 | d²=2^d AND C(d,2)/2+1=d, unique intersection | exact | gap51,58 | DERIVED |
-| tanh uniqueness | only C¹ bijection R→(-1,1) | f(x+y)=f(x)+f(y), proven | exact | gap37 | DERIVED |
+| tanh uniqueness | only C¹ bijection family R→(-1,1); scale c=1 by rapidity | f(x+y)=f(x)+f(y), proven | exact | gap37 | DERIVED |
 | Poincare metric | unique natural metric on (-1,1) | Fisher = Poincare | exact | gap38 | DERIVED |
 | Emergence threshold | 0.800 | Heat kernel H-theorem limit | exact | gap39 | DERIVED |
 
