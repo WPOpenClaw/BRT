@@ -1,0 +1,39 @@
+{
+  "script": "gap161_optics_from_tanh",
+  "domain": "classical optics + quantum optics + gravitational lensing",
+  "status": "DERIVED",
+  "tier": "light",
+  "tests": {
+    "passed": 45,
+    "failed": 0,
+    "total": 45
+  },
+  "key_results": {
+    "snell_law": "tanh rapidity composition",
+    "fresnel_R": "tanh\u00b2(\u0394\u03c1/2)",
+    "fresnel_T": "sech\u00b2(\u0394\u03c1/2)",
+    "energy_conservation": "tanh\u00b2 + sech\u00b2 = 1",
+    "total_internal_reflection": "|\u0394S| < 1",
+    "evanescent_wave": "sech\u00b2 tail",
+    "gravitational_lensing": "tanh(\u03c3/\u03c3*) bounded",
+    "nonlinear_channels": {
+      "chi1": 4,
+      "chi2": 6,
+      "chi3": 4,
+      "total": 14
+    },
+    "grin_lens": "sech(r/a)",
+    "alpha_inverse": 137.035999084,
+    "optical_identifications": 24,
+    "free_parameters": 0
+  },
+  "dependencies": [
+    "gap37",
+    "gap56",
+    "gap94",
+    "gap96",
+    "gap100",
+    "gap101",
+    "gap131"
+  ]
+}
