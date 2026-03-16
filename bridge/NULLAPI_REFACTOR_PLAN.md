@@ -30,19 +30,25 @@ These are Steinberger's rules. We keep them — they work.
 
 | Rule | Detail |
 |------|--------|
-| Runtime | Node ≥22.12.0, ESM (`"type": "module"`) |
+| Runtime | Node ≥22.12.0, ESM (`"type": "module"`). Bun preferred for dev/scripts/tests. |
 | Package manager | pnpm 10.x with workspaces |
-| Language | TypeScript (strict), `.ts` / `.mts` |
+| Language | TypeScript (strict), `.ts` / `.mts`. No `any`, no `@ts-nocheck`. |
 | Linter | oxlint (Rust-based, not eslint) |
 | Formatter | oxfmt (Rust-based, not prettier) |
 | Bundler | rolldown (Rust-based, not webpack) |
-| Test framework | vitest, 70% coverage threshold |
-| Max file length | 500 lines (enforced by `check:loc`) |
-| Commits | Conventional commits via `scripts/committer` |
-| Gate check | `pnpm lint && pnpm build && pnpm test` before every commit |
-| CLI spinners | Use `src/cli/progress.ts`, no hand-rolled |
+| Test framework | vitest, 70% coverage threshold (lines/branches/functions/statements) |
+| Max file length | 500 LOC hard (`check:loc`), ~700 LOC soft guidance |
+| Commits | Conventional commits via `scripts/committer` — never manual `git add`/`git commit` |
+| Gate check | `pnpm check` (combined lint+format), then `pnpm build && pnpm test` |
+| CLI spinners | Use `src/cli/progress.ts` (`osc-progress` + `@clack/prompts`), no hand-rolled |
+| CLI tables | Use `src/terminal/table.ts` for ANSI-safe wrapping |
+| CLI palette | Use `src/terminal/palette.ts` — no hardcoded colors |
 | Branching | Integration branch from main, prefer rebase |
-| Multi-agent | Don't stash, don't switch branches, scope commits |
+| Multi-agent | 7 rules: no stash, no branch switch, no worktree modify, scope commits, keep going on unknown files |
+| Inheritance | No prototype mutation. Use explicit `extends` or composition. |
+| Plugin deps | Plugins use `peerDependencies` not `workspace:*` (breaks npm install). Runtime resolves via jiti alias. |
+| Comments | Brief comments for tricky logic only. American English spelling. |
+| Dynamic imports | Never mix `await import("x")` and static `import` for same module. Use `*.runtime.ts` boundary for lazy loading. |
 
 ---
 
@@ -93,7 +99,24 @@ openclaw.mjs                    ← CLI entry point
 
 - **Brain:** Expensive orchestrator model (Claude Opus) — decisions + personality
 - **Muscles:** Cheap/local models for tasks — Ollama for free, Codex for code, etc.
+- **Pi agent:** `@mariozechner/pi-agent-core` (Mario Zechner, libGDX creator) — RPC-based agent runtime
 - **NullAPI mapping:** Truth library = Brain logic, Ollama = Muscle execution
+
+### Legacy name artifacts (still in v2026.1.30 codebase)
+
+These env vars and script names survive from previous renames. NullAPI refactor
+replaces them all with `NULLAPI_*` equivalents:
+
+```
+CLAWDBOT_SKIP_CHANNELS=1    → NULLAPI_SKIP_CHANNELS=1
+CLAWDBOT_PROFILE=dev        → NULLAPI_PROFILE=dev
+CLAWDBOT_LIVE_TEST=1        → (remove — no live tests needed)
+moltbot:rpc                 → nullapi:rpc
+openclaw:rpc                → nullapi:rpc
+```
+
+The rename pattern is visible in git history across all seven name changes.
+Search: `grep -ri "warelay\|clawd\|moltbot\|openclaw" src/ --include="*.ts" -l`
 
 ---
 
