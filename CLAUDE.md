@@ -45,7 +45,8 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Twelve verification substrates** agree on all derivation chains
 - **Fe-Ni SETI filter:** 5-stage enhanced filter adds [Ni/Fe] + hydrogenase viability; ~680K viable planets in MW; Kepler-220 d priority target (gap137, 34/34 PASS)
 - **SETI target list:** 29 rocky candidates from NASA archive; d=4 geometric pattern matching; Kepler-220 d #1 (P≈28=C(2d,2), 4 planets=d, ρ=5.28 Fe-Ni core) (gap138, 52/52 PASS)
-- **Pipeline:** 1860+/1860+ verified tests across gap35-138.
+- **Optics absorption:** Snell, Fresnel, Brewster, SHG all from tanh; 3-agent fact-check: 9 CONFIRMED vs NIST/PDG (gap161, 49/49 PASS)
+- **Pipeline:** 1860+/1860+ verified tests across gap35-161.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -154,6 +155,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **SETI target list** | **gap138** | **52/52** | **29 NASA candidates; d=4 geometric scoring; Kepler-220 d #1 (P≈28=C(2d,2), 4 planets=d, ρ=5.28 Fe-Ni); SHA256-hashed predictions** |
 | **Pair production geometry** | **gap149** | **50/50** | **Jackiw-Rebbi (1976) + Pöschl-Teller (1933) on tanh kink; f=sech²(u*) at 2u*tanh(u*)=1; 4-tier reality check; QGP edge 25/9× testable NOW** |
 | **Bounded equilibrium** | **gap150** | **52/52** | **Velocity gap 251→30,000 km/s: NOTHING conventional works; 6 experiments $0→$20M; Phoenix test (19g tungsten); LWFA pair production EXISTS (Cole 2018)** |
+| **Optics from tanh** | **gap161** | **49/49** | **Snell=rapidity, Fresnel=[sinh/sinh]², Brewster=tanh ratio, SHG=tanh²(κL); 9 CONFIRMED, 4 VALID MAPPING, 5 EXPLORATORY; fact-checked 3-agent audit** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
