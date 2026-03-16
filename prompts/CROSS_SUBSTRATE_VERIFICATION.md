@@ -19,7 +19,7 @@ enters after Step 0.
 
 AXIOMS (Step 0):
   A1. Spacetime dimension d=4 (unique solution to d²=2^d AND C(d,2)/2+1=d)
-  A2. Composition law: ΔS = tanh(σ), the unique C¹ bijection R→(-1,1)
+  A2. Composition law: ΔS = tanh(σ), the unique C¹ bijection R→(-1,1) (up to scale; c=1 by rapidity f'(0)=1)
   A3. Metric: Poincaré metric ds²=dσ²/(1-σ²)², unique natural metric on (-1,1)
 
 VERIFY EACH STEP (confirm the algebra, flag any errors):

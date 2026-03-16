@@ -3,7 +3,7 @@
 gap79_inflation_tanh.py — Cosmic Inflation IS tanh Composition
 
 CONTEXT:
-  gap37: tanh = UNIQUE bounded composition law (C¹ bijection R→(-1,1))
+  gap37: tanh(c·x) = UNIQUE bounded composition family; c=1 by rapidity (C¹ bijection R→(-1,1))
   gap78: Ω_Λ = 11/16 = (C(4,2)+C(4,3)+C(4,4))/2^d, w = -1 from tanh saturation
   gap75: 10^60 hierarchy, 60 = C(5,2)×C(4,2)
   gap73: G from d=4 EPRL spin-foam, gamma = 0.2375, alpha_k = 7/8

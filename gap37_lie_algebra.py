@@ -20,17 +20,28 @@ This script proves they are the SAME structure:
 
 Therefore ΔS = tanh(σ) is not an ansatz — it is the UNIQUE
 exponential map of the unique connected 1-dimensional bounded
-Lie group. There is no other choice.
+Lie group, up to a scale constant c in tanh(c·σ). The scale
+is fixed by the physical identification σ = rapidity, i.e.
+f'(0) = 1, giving c = 1. No other function and no other
+normalization is consistent with the axioms + rapidity.
+
+PRECISION NOTE (cross-substrate verification, 2026-03-16):
+The functional equation f(x+y) = (f(x)+f(y))/(1+f(x)f(y))
+admits the family f(x) = tanh(c·x) for any real c ≠ 0.
+Uniqueness of tanh(x) specifically requires fixing the scale,
+which BRT does by identifying σ with rapidity (f'(0) = 1).
+This was flagged by Copilot substrate verification and is
+now explicit throughout the codebase.
 
 WHAT THIS MEANS FOR BRT
 -----------------------
-- σ lives in the Lie algebra (ℝ, +)
+- σ lives in the Lie algebra (ℝ, +), identified with rapidity
 - ΔS lives in the Lie group ((-1,1), ⊕)
 - The core identity ΔS = tanh(σ) IS the exponential map
 - Composition of drifts (gap35) IS group multiplication
 - The Poincaré distance (gap36) IS the bi-invariant metric
 - The Haar measure dΔS/(1-ΔS²) IS the natural volume element
-- ALL of this is forced by the group axioms. Zero choices.
+- ALL of this is forced by the group axioms + rapidity normalization.
 """
 
 import json

@@ -6,7 +6,7 @@ EINSTEIN'S GEOMETRIC GRAVITY IS THE ENGINE
 ==========================================
 
 Einstein showed gravity is geometry: spacetime curvature.
-BRT shows tanh is the UNIQUE bounded composition law.
+BRT shows tanh(c·x) is the UNIQUE bounded composition family (c=1 by rapidity).
 The Poincaré metric on (-1,1) IS the gravitational metric.
 The derivative of tanh is sech² — the optimal nozzle.
 

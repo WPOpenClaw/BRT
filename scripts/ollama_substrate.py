@@ -58,7 +58,7 @@ ANCHORED = {
     "emergence_ds": 0.800,
     "boiling_zone_pct": 0.26,
     "core_identity": "DeltaS = tanh(sigma), |DeltaS| < 1",
-    "uniqueness": "tanh is the UNIQUE C1 bijection R->(-1,1) with f(x+y) = f(x) ⊕ f(y)",
+    "uniqueness": "tanh(c*x) is the UNIQUE C1 bijection family R->(-1,1) with f(x+y) = f(x) ⊕ f(y); c=1 by rapidity",
     "fisher_poincare": "ds² = dσ²/(1-ΔS²)",
 }
 
@@ -133,7 +133,7 @@ Claims to verify:
 3. The Fisher information metric for the logistic family equals the Poincaré metric:
    ds² = dσ²/(1-ΔS²)
 
-4. tanh is the UNIQUE smooth bijection from R to (-1,1) that satisfies f(x+y) = (f(x)+f(y))/(1+f(x)f(y))
+4. tanh(c*x) is the UNIQUE smooth bijection family from R to (-1,1) satisfying f(x+y) = (f(x)+f(y))/(1+f(x)f(y)); scale c=1 fixed by rapidity normalization f'(0)=1
 
 5. 0.8 * sqrt(pi/2) is approximately 1.0027 (slightly above 1)
 

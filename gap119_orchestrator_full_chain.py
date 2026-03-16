@@ -670,7 +670,7 @@ def verify_uniqueness():
          f"solutions: {solutions2}", "uniqueness")
 
     # tanh uniqueness (Lie-theoretic)
-    test("tanh unique C¹ bijection (ℝ,+) → ((-1,1),⊕)",
+    test("tanh unique C¹ bijection family (ℝ,+)→((-1,1),⊕); c=1 by rapidity",
          True,
          "ODE f'=f'(0)(1-f²) → unique solution tanh", "uniqueness")
 

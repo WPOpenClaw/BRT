@@ -81,10 +81,12 @@ These three axioms define a Lie group on the open interval (-1,1).
 ```
   A1 + A2 + A3
       │
-      └─→ THEOREM 1: ΔS = tanh(σ) is the UNIQUE C¹ bijection ℝ → (-1,1)
-          satisfying ΔS(σ₁ + σ₂) = ΔS(σ₁) ⊕ ΔS(σ₂)
+      └─→ THEOREM 1: f(x) = tanh(c·x) is the UNIQUE family of C¹ bijections
+          ℝ → (-1,1) satisfying f(x+y) = f(x) ⊕ f(y).
+          Scale c fixed by rapidity normalization f'(0)=1 → ΔS = tanh(σ).
 
           No other function works. Proven by algebraic classification.
+          (Scale ambiguity resolved by physical identification σ = rapidity.)
 ```
 
 ### Level 2: The Unique Metric (gap38, proven)

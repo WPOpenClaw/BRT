@@ -206,7 +206,7 @@ CROSS_DOMAIN_HITS = {
 # §5  LAYER 3 — COMPOSITION: TANH AS UNIVERSAL COMPRESSOR
 # ═══════════════════════════════════════════════════════════════
 #
-# tanh is the UNIQUE C¹ isomorphism from (ℝ,+) to ((-1,1),⊕).
+# tanh(c·x) is the UNIQUE C¹ isomorphism family (ℝ,+)→((-1,1),⊕); c=1 by rapidity.
 # It IS the compression function:
 #   - Maps unbounded computation to bounded output
 #   - Preserves group structure (composition = addition in σ-space)

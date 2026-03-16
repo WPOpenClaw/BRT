@@ -659,7 +659,7 @@ The hexalogy (gap35→36→37→38→39 pentalogy + gap40→40b→40c→40d info
 |--------|--------|-------|--------|
 | gap35 | Composition law: a⊕b = (a+b)/(1+ab) matches tanh addition theorem exactly (max error <10⁻¹⁴) | 13/13 | exploratory |
 | gap36 | Poincaré metric is the natural distance on (-1,1); gap spectrum in simple fractions {1/2, 1/3, 1/4, 1/5, 1/6, 1/8}; boost invariance error <10⁻¹⁴ | 10/10 | exploratory |
-| gap37 | **Uniqueness theorem:** tanh is the UNIQUE C¹ bijection ℝ→(−1,1) satisfying f(x+y) = f(x)⊕f(y). Forced by 3 axioms: bounded, composable, smooth. Haar measure = Jeffreys prior: dμ = dΔS/(1−ΔS²). Max nonlinearity at ΔS = 1/√3 | 16/16 | **DERIVED** |
+| gap37 | **Uniqueness theorem:** tanh(c·x) is the UNIQUE family of C¹ bijections ℝ→(−1,1) satisfying f(x+y) = f(x)⊕f(y); scale c fixed by rapidity normalization f'(0)=1, giving tanh(σ). Forced by 3 axioms: bounded, composable, smooth. Haar measure = Jeffreys prior: dμ = dΔS/(1−ΔS²). Max nonlinearity at ΔS = 1/√3 | 16/16 | **DERIVED** |
 | gap38 | Fisher information metric of logistic family IS the Poincaré metric (proportionality factor √3). Cramér-Rao bound → 0 at saturation. E[tanh²(Z)] = 1/3 (Fisher), E[sech²(Z)] = 2/3, sum = 1 exactly | 10/10 | **DERIVED** |
 | gap39 | Heat kernel on bounded Lie group: ⟨\|ΔS\|⟩ → 1 as t→∞ (non-compact, boundary piling). Entropy increases monotonically (H-theorem). **Baryogenesis threshold: ⟨\|ΔS\|⟩ = 0.800 at t ≈ 3.5** | 11/11 | **DERIVED** |
 
@@ -1336,7 +1336,7 @@ Self-reference in BRT is sterile: no non-trivial interior fixed point exists. Th
 ### Connection to Prior Results
 
 - Channel A confirms gap51: the Pascal identity 2(2l+1) = C(l+3,2) − C(l-1,2) is algebraic, not scale-dependent
-- Channel C confirms gap37: tanh is the unique contraction on (−1,1) — self-feeding destroys signal
+- Channel C confirms gap37: tanh (unique up to scale; c=1 by rapidity) is the contraction on (−1,1) — self-feeding destroys signal
 - Channel E confirms gap54: genetic code viability is one-shot at d=4
 - The BRT composition fixed-point (a=0) connects to gap49: CPT maps ΔS → −ΔS, vacuum is the symmetric point
 

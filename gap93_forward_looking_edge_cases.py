@@ -40,7 +40,7 @@ This script explores the EDGE CASES and EXTENSIONS of BRT's core structure:
 CORE INSIGHT
 ------------
 Edge cases don't break BRT — they CONFIRM it. Random traversal can't
-escape the bound because tanh is the UNIQUE bounded composition law
+escape the bound because tanh is the UNIQUE bounded composition law (up to scale; c=1 by rapidity)
 (gap37). Hypercube generalizations stay bounded because the Poincaré
 metric is the UNIQUE metric compatible with tanh (gap38). And AI
 reasoning loops are bounded for exactly the same geometric reason

@@ -358,7 +358,7 @@ add("d_uniqueness_2", "C(d,2)/2 + 1 = d has unique solution d=4",
     "exact", "any",
     "gap58_weinberg_d4.py", "DERIVED")
 
-add("tanh_uniqueness", "Unique C1 bijection (R,+) -> ((-1,1), Mobius)",
+add("tanh_uniqueness", "Unique C1 bijection family (R,+)->(-1,1); c=1 by rapidity",
     1, 1, "Lie-theoretic proof",
     "exact", "any",
     "gap37_tanh_unique.py", "DERIVED",

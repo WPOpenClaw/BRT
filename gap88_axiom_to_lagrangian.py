@@ -128,7 +128,7 @@ test("A2: Inverse of x is -x",
 # ══════════════════════════════════════════════════════════════════════════════
 
 print("\n" + "=" * 72)
-print("THEOREM 1: tanh is the UNIQUE C^1 isomorphism (R,+) -> ((-1,1), (+))")
+print("THEOREM 1: tanh(c*x) is the UNIQUE C^1 iso (R,+)->(-1,1); c=1 by rapidity")
 print("=" * 72)
 
 print("""

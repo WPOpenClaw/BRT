@@ -91,8 +91,9 @@ print()
 # The Poincaré addition formula for bounded composition:
 # a ⊕ b = (a + b) / (1 + a·b)
 # This is IDENTICAL to: tanh(atanh(a) + atanh(b))
-# Proof: tanh is the UNIQUE function satisfying:
-#   f: R → (-1,1), f(0) = 0, f continuous, f(a+b) = (f(a)+f(b))/(1+f(a)f(b))
+# Proof: tanh(c*x) is the UNIQUE family satisfying:
+#   f: R → (-1,1), f continuous, f(a+b) = (f(a)+f(b))/(1+f(a)f(b))
+#   Scale c fixed by rapidity normalization f'(0)=1, giving f=tanh
 
 
 def poincare_add(a, b):

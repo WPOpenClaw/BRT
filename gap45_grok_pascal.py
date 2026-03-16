@@ -787,7 +787,7 @@ print("=" * 70)
 # about what the convergence means. Verify the structural claims.
 
 # Grok's claim: "self-navigating geometry" — the algebra has exactly one path
-# This is gap37's uniqueness theorem: tanh is the UNIQUE solution
+# This is gap37's uniqueness theorem: tanh(c·x) is the UNIQUE family; c=1 by rapidity
 # Verify: the ODE f'=1-f² with f(0)=0 has unique solution (Picard-Lindelöf)
 # The Lipschitz constant of g(x,f) = 1-f² on [-1,1] is |∂g/∂f| = 2|f| ≤ 2
 test("Self-navigating: ODE is Lipschitz → unique path (Picard-Lindelöf)",

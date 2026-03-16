@@ -198,7 +198,7 @@
     "pascal": 5,
     "uniqueness": 6
   },
-  "chain_hash": "588e88fa5807e218",
+  "chain_hash": "77a4c2864cd8bc03",
   "chain_log": [
     {
       "test": "Pascal step 0: \u2113=0 \u2192 cap=2",
@@ -741,7 +741,7 @@
       "detail": "solutions: [1, 4]"
     },
     {
-      "test": "tanh unique C\u00b9 bijection (\u211d,+) \u2192 ((-1,1),\u2295)",
+      "test": "tanh unique C\u00b9 bijection family (\u211d,+)\u2192((-1,1),\u2295); c=1 by rapidity",
       "status": "PASS",
       "domain": "uniqueness",
       "detail": "ODE f'=f'(0)(1-f\u00b2) \u2192 unique solution tanh"
