@@ -1,0 +1,44 @@
+{
+  "script": "gap175_acceleration_time_reality.py",
+  "status": "EXPLORATORY",
+  "description": "Time to speed analysis: continuous thrust vs gravity assists",
+  "passed": 26,
+  "failed": 0,
+  "total": 26,
+  "precision_constants": {
+    "alpha_inv": 137.036,
+    "omega_b": "0.048828125",
+    "omega_b_fraction": "25/512",
+    "dm_baryon": "5.4",
+    "dm_baryon_fraction": "27/5",
+    "null_vertex": "0.9375",
+    "null_vertex_fraction": "15/16"
+  },
+  "time_to_speed": {
+    "voyager_17kms_years": 2.0,
+    "sech2_17kms_days_001g": 2.0,
+    "speedup_ratio": 364,
+    "sech2_0001c_days_001g": 3.5,
+    "sech2_001c_days_001g": 35.4
+  },
+  "mass_ratios_corrected": {
+    "vasimr_sech2_0001c": 1.819,
+    "fusion_sech2_001c": 2.964,
+    "null_vertex_correction": "15/16 = 0.9375"
+  },
+  "mission_profiles": {
+    "0001c_heliopause_years": 19.1,
+    "001c_heliopause_years": 1.9,
+    "voyager_heliopause_years": 34
+  },
+  "key_insight": "Speed was never the problem. Time to speed was. Continuous thrust beats gravity assists by 360x.",
+  "connections": [
+    "gap127 (sub-warp propulsion)",
+    "gap128 (engine test satellite)",
+    "gap129 (sech^2 nozzle)",
+    "gap150 (bounded equilibrium)",
+    "gap170 (exotic magic numbers)",
+    "gap172 (1/alpha precision)",
+    "gap174 (baryon+DM precision, null vertex)"
+  ]
+}

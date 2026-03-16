@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **167 gap scripts + 8 utility** (175 total root Python files)
+- **168 gap scripts + 8 utility** (176 total root Python files)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -51,7 +51,8 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Fe-Ni SETI filter:** 5-stage enhanced filter adds [Ni/Fe] + hydrogenase viability; ~680K viable planets in MW; Kepler-220 d priority target (gap137, 34/34 PASS)
 - **SETI target list:** 29 rocky candidates from NASA archive; d=4 geometric pattern matching; Kepler-220 d #1 (P≈28=C(2d,2), 4 planets=d, ρ=5.28 Fe-Ni core) (gap138, 52/52 PASS)
 - **Optics absorption:** Snell, Fresnel, Brewster, SHG all from tanh; 3-agent fact-check: 9 CONFIRMED vs NIST/PDG (gap161, 49/49 PASS)
-- **Pipeline:** 1860+/1860+ verified tests across gap35-161.
+- **Acceleration time reality:** sech² at 0.01g reaches Voyager speed in 2 DAYS (vs 2 years gravity assists); 0.0001c in 3.5 days; 0.001c in 35 days; 15/16 null vertex correction; MR<3 (gap175, 26/26 PASS)
+- **Pipeline:** 1886+/1886+ verified tests across gap35-175.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -166,6 +167,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **1/α second order** | **gap172** | **18/18** | **1/α=137+9/250=137.036 (6 ppb); perturbative series 1/28+1/3500; 126=C(9,4); 350× improvement** |
 | **α_s QCD running** | **gap173** | **24/24** | **α_s(Q*=137)=1/9 → α_s(M_Z)=0.1179 via 2-loop RG; 0.07σ PDG; 5.8% 'tension' was scale mismatch** |
 | **Baryon+DM precision** | **gap174** | **30/30** | **Ω_b=25/512 (0.96%); DM/baryon=27/5=q³/5 (0.09%); null vertex (2^d-1)/2^d=15/16; BOTH tensions CLOSED** |
+| **Acceleration time reality** | **gap175** | **26/26** | **Time to speed: sech² at 0.01g reaches Voyager speed in 2 days (vs 2 years gravity assists); 0.0001c in 3.5 days; 0.001c in 35 days; 15/16 null vertex makes predictions honest; MR<3 for both targets** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
