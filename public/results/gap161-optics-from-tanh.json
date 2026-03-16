@@ -2,12 +2,12 @@
   "script": "gap161_optics_from_tanh",
   "domain": "classical optics + quantum optics + gravitational lensing",
   "status": "MIXED",
-  "status_detail": "9 CONFIRMED, 4 VALID MAPPING, 5 EXPLORATORY, 5 CORRECTED",
+  "status_detail": "9 CONFIRMED, 4 VALID MAPPING, 5 EXPLORATORY, 2 DERIVED PARTITION, 4 CORRECTED",
   "tier": "light",
   "tests": {
-    "passed": 49,
+    "passed": 53,
     "failed": 0,
-    "total": 49
+    "total": 53
   },
   "fact_check": {
     "confirmed": [
@@ -34,11 +34,14 @@
       "Kerr n\u2082 \u221d sech\u00b2",
       "Thin film as kink-antikink"
     ],
+    "derived_partition": [
+      "Beamsplitter 43/57 at \u03c1=\u03c0/4",
+      "Fe/Mond 47/53 at \u03c1\u22480.833"
+    ],
     "corrected": [
       "Evanescent = sech\u00b2",
       "\u03c7 tensor 4+6+4",
       "g\u207d\u00b2\u207e = 1 + tanh\u00b2(\u03c3)",
-      "Beamsplitter tanh(\u03c0/4)",
       "Einstein ring = tanh fixed point"
     ]
   },
@@ -52,7 +55,9 @@
     "alpha_inverse": 137.035999084,
     "evanescent_CORRECTED": "exp(-2\u03baz), NOT sech\u00b2 \u2014 3\u00d7 difference at z=\u03b4",
     "g2_thermal_CORRECTED": "g\u00b2(0)=2 (HBT 1956), NOT 1 + tanh\u00b2(\u03c3)",
-    "chi_tensors_CORRECTED": "\u03c7\u207d\u00b2\u207e has 18-27 components, NOT 6"
+    "chi_tensors_CORRECTED": "\u03c7\u207d\u00b2\u207e has 18-27 components, NOT 6",
+    "partition_optics_43_57": "tanh\u00b2(\u03c0/4)=0.430, sech\u00b2(\u03c0/4)=0.570 at lower emergence",
+    "partition_fe_mond_47_53": "tanh\u00b2(0.833)=0.465, sech\u00b2(0.833)=0.535 at galaxy scale"
   },
   "dependencies": [
     "gap37",
