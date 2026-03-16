@@ -2,7 +2,7 @@
 # src/ -- React Frontend
 
 React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4.
-31 interactive tabs in 6 groups, lazy-loaded.
+32 interactive tabs in 6 groups, lazy-loaded.
 
 ## Tab Groups
 
@@ -10,7 +10,7 @@ React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4.
 - **Cosmology:** Cosmology (`cosmology`), JWST (`jwst`)
 - **Gravity:** Galaxies (`galaxies`), Clusters (`clusters`), Compact Objects (`compact`), SETI & Fermi (`seti`)
 - **Quantum & Emergence:** Quantum & NIST (`quantum`), Biology (`biology`), QGP (`qgp`), Baryogenesis (`baryogenesis`), Replicator Chain (`replicator`)
-- **Simulations:** Collapse (`collapse`), 3D Black Hole (`blackhole`), Bio Sandbox (`biosandbox`), Quantum Sim (`quantumsim`), Cambrian Sim (`cambrian`), Genesis Geometry (`genesis`), Warp Bubble (`warpbubble`)
+- **Simulations:** Collapse (`collapse`), 3D Black Hole (`blackhole`), Bio Sandbox (`biosandbox`), Quantum Sim (`quantumsim`), Cambrian Sim (`cambrian`), Genesis Geometry (`genesis`), Warp Bubble (`warpbubble`), Propulsion (`propulsion`)
 - **Analysis:** TOE Assessment (`toe`), Falsification (`falsification`), Hexalogy (`hexalogy`), Truth Library (`truthlibrary`), Cross-Domain (`crossdomain`), Iron (Fe) (`iron`), Fe-Ni Bridge (`feni`), Constraints (`constraints`), Derivations & Math (`derivations`), Stats & Exports (`stats`), Paper (`paper`), References (`references`)
 
 ## Key Directories
