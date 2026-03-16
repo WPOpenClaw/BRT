@@ -1972,12 +1972,108 @@ Complete catalog of every BRT constant, derivation, and formula:
 
 ### Sample derivation chains (all start from d=4)
 
-    1/α: d=4 → 2^d+1=17 → C(17,2)=136 → +1=137 → +1/28=137.03571
+    1/α: d=4 → 2^d+1=17 → C(17,2)=136 → +1=137 → +9/250=137.036 (6 ppb)
     sin²θ_W: d=4 → q=3 → |PG|=13 → 3/13=0.23077
+    α_s: d=4 → |Cell₂|=9 → 1/9 at Q*=137 GeV → 2-loop RG → 0.1179 at M_Z (0.07σ)
+    m_τ/m_μ: d=4 → 2^d=16 → +Cell₂/(|PG|-s_block)=9/11 → 185/11 (69 ppm)
     Ω_Λ: d=4 → Pascal [1,4,6,4,1] → 6+4+1=11 → 11/16=0.6875
+    Ω_b: d=4 → null vertex (2^d-1)/2^d=15/16 → 25/512 (0.96%)
+    DM/baryon: d=4 → q³/5=27/5=5.400 (0.09%)
+    Hierarchy: d=4 → C(5,2)×C(4,2)=60 → ×(137/90) → 10^60.18 (0.26%)
     D(super): d=4 → C(4,2)=6 → 4+6=10
 
 **Status:** VERIFICATION. 33/33 PASS. Result: `gap169-universal-truth-library.json`.
+
+---
+
+## 9i. Precision couplings (gap170-174)
+
+Five scripts closing all remaining coupling and cosmological tensions:
+
+### 1/α second order (gap172, 18/18 PASS)
+```
+1/α = 137 + 9/250 = 137.036    (6 ppb from CODATA 2018)
+
+Perturbative series: 1/α = 137 + 1/28 + 1/3500
+  where 137 = C(17,2)+1 (tree level)
+        1/28 = 1/C(8,2) (Ni-62 binding peak, first correction)
+        1/3500 = 1/(28×125) (second correction)
+  expansion parameter: 1/N_Sakharov³ = 1/5³ = 1/125
+  126 = C(9,4) = last nuclear magic number
+```
+350× improvement over bare 137.
+
+### α_s QCD running (gap173, 24/24 PASS)
+```
+α_s(Q* = 137 GeV) = 1/9 = 1/|Cell₂|
+
+2-loop RG running (n_f=5):  α_s(M_Z) = 0.1179
+PDG 2024:                    α_s(M_Z) = 0.1180 ± 0.0009
+Agreement: 0.07σ
+```
+The previous 5.8% "tension" at tree level was a scale mismatch: evaluating at Q* instead of M_Z.
+
+### τ/μ mass ratio (gap171, 17/17 PASS)
+```
+m_τ/m_μ = 185/11 = 16 + 9/11    (69 ppm from PDG 16.8168)
+
+Leading:    2^d = 16
+Correction: Cell₂/(|PG| − s_block) = 9/(13−2) = 9/11
+```
+700× improvement over bare 2^d = 16.
+
+### Baryon + DM precision (gap174, 30/30 PASS)
+```
+Null vertex exclusion: (2^d−1)/2^d = 15/16
+
+Ω_b = 25/512 = 0.04883       (0.96% from Planck 0.04930)
+DM/baryon = 27/5 = q³/5 = 5.400  (0.09% from Planck 5.395)
+Baryon fraction f_b = 5/32    (0.07% from Planck)
+Ω_DM = 135/512 = 0.2637      (0.88% from Planck 0.2660)
+```
+Supersedes gap103 ad hoc r-subtraction and gap80 bare 5/96. Both tensions CLOSED.
+
+### Exotic magic numbers (gap170, 29/29 PASS)
+```
+Exotic magic numbers = {2^d ± 2, 2^(d+1) ± 2}
+At d=4: {14, 16, 32, 34}
+
+Sum = 96 = Ω_b denominator (in 5/96 first-order)
+Pairs = 48 = 2|S₄|
+d=4 UNIQUE among d=2..11
+N=6 predicted, all experimentally confirmed
+```
+
+---
+
+## 9j. Hierarchy problem resolution
+
+### The exponent (gap97, 26/26 PASS — DERIVED)
+```
+M_Pl / M* = 10^(C(5,2) × C(4,2)) = 10^60
+
+where C(5,2) = 10 (edges of 4-simplex)
+      C(4,2) = 6  (faces of tetrahedron)
+```
+Dimensional scan d=2..11 proves d=4 is UNIQUE in producing exponent 60.
+
+### The residual (gap98, EXPLORATORY)
+```
+log₁₀(M_Pl/M*) = 60.1825 (observed)
+                = 60 + log₁₀(137/90)
+
+where 137 = 1/α (derived, gap56+172)
+      90  = |Cell₂| × C(5,2) = 9 × 10
+```
+Match: 0.26%. The coupling constant appears as the radiative correction to its own hierarchy.
+
+### G-H₀ conjugacy (gap102, 10/10 PASS — DERIVED)
+```
+Given G_NIST → H₀ = 67.29 km/s/Mpc
+Planck 2018:      67.36 ± 0.54 km/s/Mpc
+Agreement: 0.1σ (sides with Planck, 5.5σ from SH0ES)
+```
+G and H₀ are conjugate variables linked through the 10^60 identity.
 
 ---
 
@@ -1993,6 +2089,8 @@ Complete catalog of every BRT constant, derivation, and formula:
 | Inception date | February 7, 2026 |
 | Repository created | February 25, 2026 |
 | Date policy | Original date fixed; git history tracks revisions |
-| Tabs | 29 tabs in 6 groups |
-| Framework | React + Vite + TypeScript + Tailwind v4 |
-| Paper | bounded\_resonance\_theory.tex (17 pages, 8 TikZ figures, 3 tables) |
+| Tabs | 31 tabs in 6 groups |
+| Scripts | 175 (167 gap + 8 utility) |
+| Tests | 1860+ verified |
+| Framework | React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4 |
+| Papers | 4 modular LaTeX papers (papers/) + 12 standalone (paper/) |

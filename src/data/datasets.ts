@@ -148,17 +148,17 @@ export const baryogenesisData = [
 // Fermion emergence (gap95): threshold ΔS=0.800, 3 generations from Pascal loop.
 // LUCA genesis (gap46): 4 bases=d, 64 codons=d³, 20 AA=2·C(5,2).
 // Genetic code (gap54): 64→20 mapping from Pascal at d=4.
-// Baryogenesis (gap80): Ω_b=5/96, η~5.3e-10. Dark matter (gap81): Ω_DM=25/96.
+// Baryogenesis (gap80→gap174): Ω_b=25/512, η~5.3e-10. Dark matter (gap174): DM/baryon=27/5.
 // Cosmological constant (gap78): Ω_Λ=11/16. Inflation (gap79): r=0.0035.
 // Each stage references the gap script and derived quantity that anchors it.
 export const replicatorChainData = [
   { stage: 'Quantum foam', energy_scale: 'Planck (10¹⁹ GeV)', gap: 'gap96', derived: 'K=−1 (Poincaré)', output: 'Spacetime geometry' },
   { stage: 'Inflation exit', energy_scale: '10¹⁶ GeV', gap: 'gap79', derived: 'r=0.0035, n_s=0.9653', output: 'Flat radiation field' },
-  { stage: 'Baryogenesis', energy_scale: '100 GeV', gap: 'gap80', derived: 'Ω_b=5/96, η~5.3×10⁻¹⁰', output: 'Matter excess (1 in 10⁹)' },
+  { stage: 'Baryogenesis', energy_scale: '100 GeV', gap: 'gap174', derived: 'Ω_b=25/512, η~5.3×10⁻¹⁰', output: 'Matter excess (1 in 10⁹)' },
   { stage: 'QGP → hadrons', energy_scale: '0.2 GeV', gap: 'gap95', derived: '16/gen=2^d, 3 gens from χ=6', output: '48 fermions = 2×|S₄|' },
   { stage: 'Nucleosynthesis', energy_scale: '1 MeV', gap: 'gap51', derived: 'Z=118 from Pascal at d=4', output: 'Light nuclei (H, He, Li)' },
   { stage: 'Recombination', energy_scale: '0.3 eV', gap: 'gap78', derived: 'Ω_Λ=11/16, H₀=67.29', output: 'Neutral atoms, CMB' },
-  { stage: 'Structure formation', energy_scale: 'meV', gap: 'gap81', derived: 'Ω_DM=25/96, DM/b=5', output: 'Galaxies, stars, planets' },
+  { stage: 'Structure formation', energy_scale: 'meV', gap: 'gap174', derived: 'DM/baryon=27/5, Ω_DM=135/512', output: 'Galaxies, stars, planets' },
   { stage: 'Chemistry', energy_scale: 'eV', gap: 'gap60', derived: 'C valence=d=4, sp³=109.47°', output: 'Molecules, water, organics' },
   { stage: 'Biological emergence', energy_scale: 'eV (chemical)', gap: 'gap46+54', derived: '64=d³ codons → 20=2C(5,2) AA', output: 'Self-replicators (LUCA)' },
 ];

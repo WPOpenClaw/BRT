@@ -36,6 +36,11 @@ python gap104_convergence_band.py        # r robustness across band (19/19)
 python gap105_advance_predictions.py     # 12 advance predictions (19/19)
 python gap121_theta13_schubert_bridge.py # θ₁₃ Schubert bridge (23/23)
 python gap122_delta_cp_bridge.py         # δ_CP Schubert bridge (21/21)
+python gap170_exotic_magic.py            # exotic magic numbers (29/29)
+python gap171_tau_mu_ratio.py            # τ/μ = 185/11 (17/17)
+python gap172_alpha_second_order.py      # 1/α = 137.036 (18/18)
+python gap173_alpha_s_running.py         # α_s(M_Z) = 0.1179 (24/24)
+python gap174_baryon_dm_precision.py     # Ω_b + DM/baryon (30/30)
 ```
 
 Each script:
