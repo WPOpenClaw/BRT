@@ -1,7 +1,7 @@
 {
   "script": "gap48_seti_stratification",
   "status": "exploratory",
-  "tests_passed": 9,
+  "tests_passed": 10,
   "tests_total": 10,
   "brt_zone": {
     "inner_kpc": 4.76,

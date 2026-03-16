@@ -9,10 +9,10 @@
     "total": 30
   },
   "discovery": {
-    "total_scripts_on_disk": 197,
+    "total_scripts_on_disk": 198,
     "registered_in_pipeline": 128,
-    "unregistered_count": 69,
-    "with_json_results": 180,
+    "unregistered_count": 70,
+    "with_json_results": 181,
     "without_json_results": 17,
     "missing_json_scripts": [
       "gap106_drake_brt_geometric.py",
@@ -35,9 +35,9 @@
     ]
   },
   "harvest": {
-    "total_tests_passed": 3175,
-    "total_tests_total": 3181,
-    "pass_rate_pct": 99.81,
+    "total_tests_passed": 3214,
+    "total_tests_total": 3214,
+    "pass_rate_pct": 100.0,
     "unique_constants": 363
   },
   "consistency": {
@@ -354,7 +354,7 @@
     ]
   },
   "coverage": {
-    "domains_found": 77,
+    "domains_found": 78,
     "expected_covered": 12,
     "expected_uncovered": [],
     "sm_cosmo_params_covered": 19,
@@ -587,30 +587,6 @@
       "detail": "No JSON result file found"
     },
     {
-      "type": "failed_tests",
-      "script": "gap142_enso_tanh_geometry.py",
-      "severity": "HIGH",
-      "detail": "18/19 tests passed (1 failures)"
-    },
-    {
-      "type": "failed_tests",
-      "script": "gap168_orchestrator_sweep.py",
-      "severity": "HIGH",
-      "detail": "27/30 tests passed (3 failures)"
-    },
-    {
-      "type": "failed_tests",
-      "script": "gap48_seti_stratification.py",
-      "severity": "HIGH",
-      "detail": "9/10 tests passed (1 failures)"
-    },
-    {
-      "type": "failed_tests",
-      "script": "gap48d_partition_geometry.py",
-      "severity": "HIGH",
-      "detail": "5/6 tests passed (1 failures)"
-    },
-    {
       "type": "conflict",
       "constant": "log10_ratio",
       "severity": "HIGH",
@@ -654,8 +630,8 @@
     }
   ],
   "holes_summary": {
-    "total": 48,
-    "HIGH": 11,
+    "total": 44,
+    "HIGH": 7,
     "MEDIUM": 17,
     "LOW": 20
   },
@@ -663,8 +639,8 @@
     "existence": {
       "manifest_scripts_found": 41,
       "manifest_total": 43,
-      "total_tests": 3181,
-      "pass_rate": 99.81
+      "total_tests": 3214,
+      "pass_rate": 100.0
     },
     "uniqueness": {
       "canonical_scripts": 43,
@@ -681,26 +657,5 @@
       "string_dimensions": true
     }
   },
-  "scripts_with_failures": [
-    {
-      "script": "gap142_enso_tanh_geometry.py",
-      "passed": 18,
-      "total": 19
-    },
-    {
-      "script": "gap168_orchestrator_sweep.py",
-      "passed": 27,
-      "total": 30
-    },
-    {
-      "script": "gap48_seti_stratification.py",
-      "passed": 9,
-      "total": 10
-    },
-    {
-      "script": "gap48d_partition_geometry.py",
-      "passed": 5,
-      "total": 6
-    }
-  ]
+  "scripts_with_failures": []
 }
