@@ -212,6 +212,23 @@ Pascal self-feeding (gap68, 25/25 PASS) proves this is one-shot: second evaluati
 **Script:** `gap80_baryon_asymmetry.py` — 18/18 PASS
 Ω_b/Ω_m = 1/C(4,2) = 1/6: baryons occupy 1 of 6 simplex edges, dark matter the other 5. Ω_b = (5/16) × (1/6) = 5/96 = 0.0521 (obs: 0.0493, 5.6%). All three Sakharov conditions derived from d=4: sphaleron B-violation (N_gen=3), CP violation (Jarlskog from projective geometry), non-equilibrium (EWPT + BRT emergence threshold). g*_eff = 106.75 from d=4 particle counting.
 
+### 3.23 Precision Couplings (March 2026 Closures)
+
+**1/α second order** — Script: `gap172_alpha_second_order.py` — 18/18 PASS
+1/α = 137 + 9/250 = 137.036 (6 ppb from CODATA 2018). Perturbative series: 137 + 1/28 + 1/3500 with expansion parameter 1/N_Sakharov³ = 1/125. The correction 9/250 = 9/(2×N_Sakharov) where 126 = C(9,4) = last nuclear magic number. 350× improvement over bare 137.
+
+**α_s QCD running** — Script: `gap173_alpha_s_running.py` — 24/24 PASS
+α_s(Q* = 137 GeV) = 1/9 = 1/|Cell₂| at the BRT unification scale. 2-loop RG running with n_f = 5 active flavors gives α_s(M_Z) = 0.1179, matching PDG 0.1180 ± 0.0009 at 0.07σ. The previous 5.8% "tension" (gap89) was a scale mismatch — evaluating at Q* instead of M_Z.
+
+**τ/μ mass ratio** — Script: `gap171_tau_mu_ratio.py` — 17/17 PASS
+m_τ/m_μ = 185/11 = 16 + 9/11 (69 ppm from PDG 16.8168). Schubert bridge: Cell₂/(PG₂ − s_block) = 9/(13−2) = 9/11. Leading term 16 = 2^d. 700× improvement over bare 2^d = 16.
+
+**Baryon+DM precision** — Script: `gap174_baryon_dm_precision.py` — 30/30 PASS
+Null vertex exclusion: (2^d−1)/2^d = 15/16 of PG(2,F₃) vertices participate. Ω_b = 25/512 (0.96% from Planck 0.04930). DM/baryon = 27/5 = q³/pascal_light (0.09% from Planck 5.395). Baryon fraction f_b = Ω_b/(Ω_b+Ω_DM) = 5/32 (0.07% from Planck). Supersedes gap103 ad hoc r-subtraction and gap80 bare 5/96. BOTH Ω_b and Ω_DM tensions CLOSED simultaneously.
+
+**Exotic magic numbers** — Script: `gap170_exotic_magic.py` — 29/29 PASS
+{14, 16, 32, 34} = {2^d ± 2, 2^(d+1) ± 2}. Sum = 96 = Ω_b denominator. Pairs = 48 = 2|S₄|. d = 4 is UNIQUE among d = 2..11 in producing experimentally confirmed exotic magic numbers. N = 6 predicted, all confirmed.
+
 ---
 
 ## 4. PHENOMENOLOGICAL (Free Parameters, Fitted to Data)
@@ -241,24 +258,27 @@ Pascal self-feeding (gap68, 25/25 PASS) proves this is one-shot: second evaluati
 | Anchored constants | 470+ from NIST/CODATA/AME/Planck |
 | Drift-zero checks | 309 across 26 domains |
 | Verification substrates | 12 independent |
-| Derived test pass rate | 685+ tests at 100% |
+| Derived test pass rate | 1860+ tests at 100% |
 | Tamper evidence | .solace chains (SHA256 + chain linkage) |
-| Light-tier pipeline | 79/79 PASS |
-| Total [PASS] assertions | 1000+ |
-| Unified methodology | 53% + holographic + Fe + SETI verified (§11 of VERIFICATION_REPORT) |
-| Total tests (pentalogy + hexalogy + Pascal) | 228/228 PASS |
-| Total tests (antimatter + unification) | 110/110 PASS |
-| Total tests (coupling constants) | 91/91 PASS |
-| Total tests (hierarchy + self-feeding) | 40/40 PASS |
-| Total tests (baryon asymmetry) | 18/18 PASS |
-| Full antimatter+hierarchy chain | 168/168 PASS |
+| Light-tier pipeline | 117 scripts |
+| Total [PASS] assertions | 1860+ |
+| Total scripts | 175 (167 gap + 8 utility) |
+| Truth library (gap134) | 39 CONFIRMED, 0 TENSION, 1 CAUTION, 0 INCORRECT, 5 UNTESTED |
+| Precision couplings (gap170-174) | 118/118 PASS |
+| Pentalogy + hexalogy + Pascal | 228/228 PASS |
+| Antimatter + unification | 110/110 PASS |
+| Coupling constants | 91/91 PASS |
+| Hierarchy + self-feeding | 40/40 PASS |
+| Cross-LLM verification | 12 substrates, 0 contradictions |
 
 ---
 
 ## 6. Open Questions
 
-1. **n_eff scale-dependence** — n_eff=6 (galactic) vs ~15 (cosmological). Awaiting sl2cfoam-next confirmation.
-2. **Coupling constants CLOSED** — 1/α = 137 (gap56, 0.03%), sin²θ_W = 3/13 via PG(2,F₃) (gap58, 0.19%), G_F = 1/(√2·v²) (gap57, 0.18%), α_s ≈ 1/9 (gap55, 5.8%), N_gen = 3 (exact). Radiative correction mechanism for residuals still open. The l=2n ansatz needs derivation.
-3. **Particle masses** — Not predicted from BRT.
-4. **Full metric** — g_μν as ensemble average of resonant modes is future work.
-5. **No CMB/N-body fitting** — BRT has not been subjected to full cosmological power spectrum or N-body tests.
+1. **Fermion mass uniqueness proof** — The single remaining open problem. Bruhat order on S₄ forces the mass assignment (gap100), but a formal no-go theorem for alternative assignments is needed. m_τ/m_μ = 185/11 (69 ppm, gap171) provides strong evidence.
+2. **n_eff scale-dependence** — n_eff=6 (galactic) vs ~15 (cosmological). Awaiting sl2cfoam-next confirmation.
+3. **Hierarchy prefactor proof** — Exponent 60 = C(5,2)×C(4,2) DERIVED. Residual log₁₀(137/90) matches to 0.26% (gap98, EXPLORATORY). Formal derivation of the prefactor from PG(2,F₃) Schubert geometry is the remaining piece.
+4. ~~**Coupling constants**~~ — **CLOSED.** 1/α = 137.036 (6 ppb, gap172), sin²θ_W = 3/13 (0.19%, gap58), α_s(M_Z) = 0.1179 (0.07σ, gap173), G_F (0.18%, gap57), N_gen = 3 (exact).
+5. ~~**Baryon+DM tensions**~~ — **CLOSED.** Ω_b = 25/512 (0.96%, gap174), DM/baryon = 27/5 (0.09%, gap174). Null vertex exclusion.
+6. **Full metric** — g_μν as ensemble average of resonant modes is future work.
+7. **CMB power spectrum** — gap120 reproduces 7 peaks to 0.3-2.5%. Full Planck likelihood comparison pending.

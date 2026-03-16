@@ -180,8 +180,8 @@ export default function ReplicatorChainTab() {
               { value: '48', label: 'Total fermions (2×|S₄|)', source: 'gap95' },
               { value: '118', label: 'Stable elements', source: 'gap51' },
               { value: '256', label: 'Complete table (2^2d)', source: 'gap99' },
-              { value: '5/96', label: 'Ω_b (baryon fraction)', source: 'gap80' },
-              { value: '25/96', label: 'Ω_DM (dark matter)', source: 'gap81' },
+              { value: '25/512', label: 'Ω_b (baryon fraction)', source: 'gap174' },
+              { value: '27/5', label: 'DM/baryon ratio', source: 'gap174' },
               { value: '64→20', label: 'Codons → amino acids', source: 'gap54' },
             ].map((item, i) => (
               <div key={i} className="bg-slate-800/50 rounded-lg p-3 border border-slate-700">
