@@ -1,0 +1,63 @@
+{
+  "script": "gap178_eprl_vertex_53_percent.py",
+  "title": "EPRL Vertex Amplitude: 53% from Null Vertex Exclusion",
+  "status": "DERIVED",
+  "key_results": {
+    "bare_fraction": "1/2 = 50%",
+    "corrected_fraction": "8/15 = 53.33%",
+    "correction_factor": "16/15 (inverse of gap174's 15/16)",
+    "corrected_vertex_norm": "101/45",
+    "corrected_j0": "8/3",
+    "origin": "d=4 hypercube vacuum vertex exclusion",
+    "matches_gap113": "53.33% vs 53.3% universal (\u0394 = 0.0333%)"
+  },
+  "gpu_spec": {
+    "total_flops": 18207,
+    "total_memory_kb": 14.8,
+    "target_gpu": "RTX 4080 Super",
+    "estimated_time": "< 1 second (kernel launch dominated)"
+  },
+  "predictions": [
+    {
+      "id": "EV53-1",
+      "claim": "EPRL vertex amplitude at 53.33% (not 50%)",
+      "test": "Run SL2Cfoam with explicit null-vertex exclusion; measure amplitude fraction \u2192 should be 8/15",
+      "falsifiable": true
+    },
+    {
+      "id": "EV53-2",
+      "claim": "Corrected vertex norm = 101/45 (not 101/48)",
+      "test": "GPU spectral computation with 16/15 prefactor; compare to SL2Cfoam RUN-4 value 4.2083",
+      "falsifiable": true
+    },
+    {
+      "id": "EV53-3",
+      "claim": "Spin floor j\u2080 = 8/3 \u2248 2.667 (not 5/2 = 2.500)",
+      "test": "Extract j\u2080 from corrected amplitude suppression curve; compare to standard EPRL value",
+      "falsifiable": true
+    },
+    {
+      "id": "EV53-4",
+      "claim": "Same 15/16 correction closes EPRL, \u03a9_b, and DM/baryon simultaneously",
+      "test": "Verify all three corrections derive from d=4 hypercube vacuum exclusion with no additional assumptions",
+      "falsifiable": true
+    },
+    {
+      "id": "EV53-5",
+      "claim": "53.33% = 8/15 is the geometric origin of the 53% universal pattern",
+      "test": "All nine gap113 measurements should be consistent with 8/15 rather than ad hoc 53.3%",
+      "falsifiable": true
+    }
+  ],
+  "tests": {
+    "passed": 31,
+    "failed": 0,
+    "total": 31
+  },
+  "cross_references": [
+    "gap113",
+    "gap117",
+    "gap121",
+    "gap174"
+  ]
+}
