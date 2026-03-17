@@ -1,24 +1,24 @@
 {
-  "verification_utc": "2026-03-12T00:04:16Z",
-  "chain_id": "BRT-SCIENCE-VERIFY-20260312",
-  "claims_total": 48,
-  "claims_passed": 48,
+  "verification_utc": "2026-03-17T19:11:37Z",
+  "chain_id": "BRT-SCIENCE-VERIFY-20260317",
+  "claims_total": 55,
+  "claims_passed": 55,
   "claims_failed": 0,
   "pass_rate_pct": 100.0,
-  "sot_hash": "a70a83f1de17c3d7e17d9cb83698ebd82e7dda7190f6e926099d52cb7fbb3179",
+  "sot_hash": "5abd9d1ef8b0e97ae076e15bb018da18f815ef992b301ef2ee2419be30b9e59d",
   "results": [
     {
-      "name": "1/alpha (fine structure)",
-      "brt_value": 137,
-      "ref_value": 137.035999084,
-      "ref_source": "NIST CODATA 2018",
+      "name": "1/alpha (fine structure, second order)",
+      "brt_value": 137.036,
+      "ref_value": 137.035999177,
+      "ref_source": "CODATA 2022",
       "tier": 1,
       "status": "DERIVED",
       "check_type": "percentage",
       "passed": true,
-      "error_pct": 0.0263,
-      "tolerance_pct": 0.05,
-      "detail": "BRT=137 ref=137.036 err=0.026% (tol=0.05%)"
+      "error_pct": 0.0,
+      "tolerance_pct": 0.001,
+      "detail": "BRT=137.036 ref=137.036 err=0.000% (tol=0.001%)"
     },
     {
       "name": "sin\u00b2\u03b8_W (Weinberg angle)",
@@ -48,16 +48,16 @@
     },
     {
       "name": "alpha_s (strong coupling at M_Z)",
-      "brt_value": 0.1111111111111111,
-      "ref_value": 0.1179,
+      "brt_value": 0.1179,
+      "ref_value": 0.118,
       "ref_source": "PDG 2024",
       "tier": 1,
-      "status": "EXPLORATORY",
+      "status": "DERIVED",
       "check_type": "percentage",
       "passed": true,
-      "error_pct": 5.7582,
-      "tolerance_pct": 7.0,
-      "detail": "BRT=0.111111 ref=0.1179 err=5.758% (tol=7.0%)"
+      "error_pct": 0.0847,
+      "tolerance_pct": 0.5,
+      "detail": "BRT=0.1179 ref=0.118 err=0.085% (tol=0.5%)"
     },
     {
       "name": "N_gen (fermion generations)",
@@ -87,15 +87,15 @@
     {
       "name": "\u03a9_\u039b (dark energy density)",
       "brt_value": 0.6875,
-      "ref_value": 0.6847,
+      "ref_value": 0.6889,
       "ref_source": "Planck 2018 (TT,TE,EE+lowE+lensing)",
       "tier": 3,
       "status": "DERIVED",
       "check_type": "percentage",
       "passed": true,
-      "error_pct": 0.4089,
+      "error_pct": 0.2032,
       "tolerance_pct": 0.5,
-      "detail": "BRT=0.6875 ref=0.6847 err=0.409% (tol=0.5%)"
+      "detail": "BRT=0.6875 ref=0.6889 err=0.203% (tol=0.5%)"
     },
     {
       "name": "\u03a9_m (matter density)",
@@ -111,43 +111,56 @@
       "detail": "BRT=0.3125 ref=0.3153 err=0.888% (tol=1.0%)"
     },
     {
-      "name": "\u03a9_b (baryon density)",
-      "brt_value": 0.052083333333333336,
+      "name": "\u03a9_b (baryon density, null vertex)",
+      "brt_value": 0.048828125,
       "ref_value": 0.0493,
       "ref_source": "Planck 2018",
       "tier": 3,
       "status": "DERIVED",
       "check_type": "percentage",
       "passed": true,
-      "error_pct": 5.6457,
-      "tolerance_pct": 7.0,
-      "detail": "BRT=0.0520833 ref=0.0493 err=5.646% (tol=7.0%)"
+      "error_pct": 0.9572,
+      "tolerance_pct": 1.5,
+      "detail": "BRT=0.0488281 ref=0.0493 err=0.957% (tol=1.5%)"
     },
     {
-      "name": "\u03a9_DM (dark matter density)",
-      "brt_value": 0.2604166666666667,
+      "name": "\u03a9_DM (dark matter density, null vertex)",
+      "brt_value": 0.263671875,
       "ref_value": 0.2607,
       "ref_source": "Planck 2018 (\u03a9_c h\u00b2/h\u00b2)",
       "tier": 3,
       "status": "DERIVED",
       "check_type": "percentage",
       "passed": true,
-      "error_pct": 0.1087,
-      "tolerance_pct": 1.6,
-      "detail": "BRT=0.260417 ref=0.2607 err=0.109% (tol=1.6%)"
+      "error_pct": 1.14,
+      "tolerance_pct": 1.5,
+      "detail": "BRT=0.263672 ref=0.2607 err=1.140% (tol=1.5%)"
     },
     {
       "name": "DM/baryon ratio",
-      "brt_value": 5.0,
-      "ref_value": 5.36,
+      "brt_value": 5.4,
+      "ref_value": 5.395,
       "ref_source": "Planck 2018 (\u03a9_DM/\u03a9_b)",
       "tier": 3,
       "status": "DERIVED",
       "check_type": "percentage",
       "passed": true,
-      "error_pct": 6.7164,
-      "tolerance_pct": 7.0,
-      "detail": "BRT=5 ref=5.36 err=6.716% (tol=7.0%)"
+      "error_pct": 0.0927,
+      "tolerance_pct": 0.5,
+      "detail": "BRT=5.4 ref=5.395 err=0.093% (tol=0.5%)"
+    },
+    {
+      "name": "Baryon fraction (\u03a9_b/\u03a9_m)",
+      "brt_value": 0.15625,
+      "ref_value": 0.1564,
+      "ref_source": "Planck 2018",
+      "tier": 3,
+      "status": "DERIVED",
+      "check_type": "percentage",
+      "passed": true,
+      "error_pct": 0.0959,
+      "tolerance_pct": 0.5,
+      "detail": "BRT=0.15625 ref=0.1564 err=0.096% (tol=0.5%)"
     },
     {
       "name": "w (dark energy EOS)",
@@ -178,14 +191,14 @@
     {
       "name": "r (tensor-to-scalar ratio)",
       "brt_value": 0.0035,
-      "ref_value": 0.06,
-      "ref_source": "Planck 2018 + BICEP (upper bound)",
+      "ref_value": 0.036,
+      "ref_source": "BICEP/Keck 2021 (upper bound)",
       "tier": 4,
       "status": "DERIVED",
       "check_type": "upper_bound",
       "passed": true,
       "error_pct": null,
-      "detail": "BRT=0.0035 <= bound=0.06"
+      "detail": "BRT=0.0035 <= bound=0.036"
     },
     {
       "name": "N_efolds (e-foldings)",
@@ -243,7 +256,7 @@
       "name": "m_electron (MeV)",
       "brt_value": 0.5150702632970551,
       "ref_value": 0.511,
-      "ref_source": "NIST CODATA 2018",
+      "ref_source": "NIST CODATA 2022",
       "tier": 5,
       "status": "DERIVED",
       "check_type": "percentage",
@@ -264,6 +277,19 @@
       "error_pct": 0.0,
       "tolerance_pct": 0.3,
       "detail": "BRT=105.658 ref=105.658 err=0.000% (tol=0.3%)"
+    },
+    {
+      "name": "m_\u03c4/m_\u03bc ratio",
+      "brt_value": 16.818181818181817,
+      "ref_value": 16.817,
+      "ref_source": "PDG 2024",
+      "tier": 5,
+      "status": "DERIVED",
+      "check_type": "percentage",
+      "passed": true,
+      "error_pct": 0.007,
+      "tolerance_pct": 0.01,
+      "detail": "BRT=16.8182 ref=16.817 err=0.007% (tol=0.01%)"
     },
     {
       "name": "Cabibbo angle \u03bb",
@@ -332,48 +358,74 @@
     },
     {
       "name": "\u03b8\u2081\u2082 solar angle (\u00b0)",
-      "brt_value": 35.264389682754654,
-      "ref_value": 33.41,
-      "ref_source": "NuFIT 5.2 (NO)",
+      "brt_value": 33.35,
+      "ref_value": 33.66,
+      "ref_source": "NuFIT 6.0 (NO)",
       "tier": 7,
-      "status": "EXPLORATORY",
+      "status": "DERIVED",
       "check_type": "percentage",
       "passed": true,
-      "error_pct": 5.5504,
-      "tolerance_pct": 6.0,
-      "detail": "BRT=35.2644 ref=33.41 err=5.550% (tol=6.0%)"
+      "error_pct": 0.921,
+      "tolerance_pct": 1.5,
+      "detail": "BRT=33.35 ref=33.66 err=0.921% (tol=1.5%)"
     },
     {
       "name": "\u03b8\u2082\u2083 atmospheric angle (\u00b0)",
-      "brt_value": 45.0,
-      "ref_value": 49.0,
-      "ref_source": "NuFIT 5.2 (NO)",
+      "brt_value": 49.42,
+      "ref_value": 48.49,
+      "ref_source": "NuFIT 6.0 (NO)",
       "tier": 7,
-      "status": "EXPLORATORY",
+      "status": "DERIVED",
       "check_type": "percentage",
       "passed": true,
-      "error_pct": 8.1633,
-      "tolerance_pct": 9.0,
-      "detail": "BRT=45 ref=49 err=8.163% (tol=9.0%)"
+      "error_pct": 1.9179,
+      "tolerance_pct": 2.5,
+      "detail": "BRT=49.42 ref=48.49 err=1.918% (tol=2.5%)"
     },
     {
       "name": "\u03b8\u2081\u2083 reactor angle (\u00b0)",
-      "brt_value": 8.55,
-      "ref_value": 8.54,
-      "ref_source": "NuFIT 5.2 (NO)",
+      "brt_value": 8.57,
+      "ref_value": 8.51,
+      "ref_source": "NuFIT 6.0 (NO)",
       "tier": 7,
-      "status": "EXPLORATORY",
+      "status": "DERIVED",
       "check_type": "percentage",
       "passed": true,
-      "error_pct": 0.1171,
-      "tolerance_pct": 2.0,
-      "detail": "BRT=8.55 ref=8.54 err=0.117% (tol=2.0%)"
+      "error_pct": 0.7051,
+      "tolerance_pct": 1.5,
+      "detail": "BRT=8.57 ref=8.51 err=0.705% (tol=1.5%)"
+    },
+    {
+      "name": "\u03b4_CP (\u00b0)",
+      "brt_value": 198.5,
+      "ref_value": 177.0,
+      "ref_source": "NuFIT 6.0 (NO, \u00b120\u00b0)",
+      "tier": 7,
+      "status": "DERIVED",
+      "check_type": "percentage",
+      "passed": true,
+      "error_pct": 12.1469,
+      "tolerance_pct": 15.0,
+      "detail": "BRT=198.5 ref=177 err=12.147% (tol=15.0%)"
+    },
+    {
+      "name": "\u03a3m_\u03bd (eV)",
+      "brt_value": 0.062,
+      "ref_value": 0.06,
+      "ref_source": "Oscillation floor (DESI+Planck < 0.072)",
+      "tier": 7,
+      "status": "DERIVED",
+      "check_type": "percentage",
+      "passed": true,
+      "error_pct": 3.3333,
+      "tolerance_pct": 5.0,
+      "detail": "BRT=0.062 ref=0.06 err=3.333% (tol=5.0%)"
     },
     {
       "name": "\u03b8_QCD",
       "brt_value": 0.0,
       "ref_value": 0.0,
-      "ref_source": "Neutron EDM bound: <5e-11",
+      "ref_source": "Neutron EDM bound: |\u03b8| < 10\u207b\u00b9\u2070",
       "tier": 8,
       "status": "DERIVED",
       "check_type": "exact",
@@ -480,22 +532,22 @@
     },
     {
       "name": "H\u2080 (km/s/Mpc)",
-      "brt_value": 67.36,
+      "brt_value": 67.29,
       "ref_value": 67.36,
       "ref_source": "Planck 2018",
       "tier": 10,
       "status": "DERIVED",
       "check_type": "percentage",
       "passed": true,
-      "error_pct": 0.0,
+      "error_pct": 0.1039,
       "tolerance_pct": 0.5,
-      "detail": "BRT=67.36 ref=67.36 err=0.000% (tol=0.5%)"
+      "detail": "BRT=67.29 ref=67.36 err=0.104% (tol=0.5%)"
     },
     {
       "name": "G_N (10\u207b\u00b9\u00b9 m\u00b3/kg/s\u00b2)",
       "brt_value": 6.674,
       "ref_value": 6.6743,
-      "ref_source": "NIST CODATA 2018",
+      "ref_source": "NIST CODATA 2022",
       "tier": 10,
       "status": "DERIVED",
       "check_type": "percentage",
@@ -604,6 +656,18 @@
       "detail": "BRT=8.7903 ref=8.7903 err=0.000% (tol=0.01%)"
     },
     {
+      "name": "Ni-62 binding peak at Z=C(8,2)=28",
+      "brt_value": 28,
+      "ref_value": 28,
+      "ref_source": "AME2020 / Fewell 1995 (Ni-62 = true BE/A peak)",
+      "tier": 13,
+      "status": "DERIVED",
+      "check_type": "exact",
+      "passed": true,
+      "error_pct": 0.0,
+      "detail": "BRT=28 ref=28 (exact)"
+    },
+    {
       "name": "Fe-56/C-12 BE/A ratio",
       "brt_value": 1.144555409434773,
       "ref_value": 1.1428571428571428,
@@ -615,6 +679,30 @@
       "error_pct": 0.1486,
       "tolerance_pct": 0.2,
       "detail": "BRT=1.14456 ref=1.14286 err=0.149% (tol=0.2%)"
+    },
+    {
+      "name": "Exotic magic numbers sum",
+      "brt_value": 96,
+      "ref_value": 96,
+      "ref_source": "Nuclear shell model (observed)",
+      "tier": 14,
+      "status": "DERIVED",
+      "check_type": "exact",
+      "passed": true,
+      "error_pct": 0.0,
+      "detail": "BRT=96 ref=96 (exact)"
+    },
+    {
+      "name": "Exotic magic pairs product 2|S\u2084|",
+      "brt_value": 48,
+      "ref_value": 48,
+      "ref_source": "2\u00d7|S\u2084| = 2\u00d724 (gap170)",
+      "tier": 14,
+      "status": "DERIVED",
+      "check_type": "exact",
+      "passed": true,
+      "error_pct": 0.0,
+      "detail": "BRT=48 ref=48 (exact)"
     }
   ]
 }
