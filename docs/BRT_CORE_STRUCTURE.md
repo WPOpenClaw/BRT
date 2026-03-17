@@ -445,7 +445,7 @@ by > 3%, BRT is falsified.
 | Gauge group | SU(3)×SU(2)×U(1) | SU(3)×SU(2)×U(1) | exact | gap90 |
 
 All derived parameters now match experiment to sub-percent or better.
-Truth library (gap134): 39 CONFIRMED, 0 TENSION, 1 CAUTION, 0 INCORRECT, 5 UNTESTED.
+Truth library (gap177/178): 56 CONFIRMED, 0 TENSION, 0 CAUTION, 0 INCORRECT, 8 UNTESTED.
 
 ---
 
@@ -523,7 +523,24 @@ python gap167_string_dimensions_from_d4.py # D=10,11,26 from d=4 (40/40)
 python gap168_orchestrator_sweep.py      # 100% library pass rate (30/30)
 python gap169_universal_truth_library.py # 61-entry catalog (33/33)
 
-# Full pipeline (3178+ tests)
+# Precision closures (March 2026)
+python gap170_exotic_magic_numbers.py    # Exotic magic {14,16,32,34} (29/29)
+python gap171_tau_mu_mass_ratio.py       # m_τ/m_μ = 185/11 (17/17)
+python gap172_alpha_second_order.py      # 1/α = 137.036 (18/18)
+python gap173_alpha_s_qcd_running.py     # α_s(M_Z) = 0.1179 (24/24)
+python gap174_baryon_dm_precision.py     # Ω_b = 25/512 (30/30)
+python gap175_acceleration_time_reality.py # sech² propulsion (26/26)
+python gap176_geometric_engine_blueprint.py # Engine blueprint (32/32)
+
+# Truth library + completeness audit (March 2026)
+python gap177_reanchor_truth_library.py  # 64 constants re-verified (46/46)
+python gap178_complete_glyph_audit.py    # 100% coverage audit (69/69)
+python gap179_toe_fact_check.py          # 3-agent fact check (39/39)
+python gap180_born_rule_compressed_eprl.py # Born rule from 15/16 (38/38)
+python gap181_sl2cfoam_geometric_closure.py # SL2Cfoam closure (48/48)
+python gap182_hydrogen_helium_geometric_compression.py # H/He spectra (31/31)
+
+# Full pipeline (2200+ tests)
 python scripts/run_pipeline.py --tier light
 ```
 
@@ -533,8 +550,8 @@ results to JSON.
 
 ---
 
-*Document version: 2026-03-16 (computation-verified). Pipeline: 169/169 PASS.
-Generated from 169 gap scripts, 3178+ verified tests, zero free parameters
+*Document version: 2026-03-17 (computation-verified). Pipeline: 511/511 PASS (100%).
+Generated from 181 gap scripts (224 total Python files), 2200+ verified tests, zero free parameters
 for derived chains. 4/5 open problems closed (amplitudes, H₀, Ω_b, PMNS).
-String theory dimensions derived (gap167). Full library sweep 100% (gap168).
-Universal truth library sealed (gap169). Canonical reference: docs/SOURCE_OF_TRUTH.md.*
+Truth library: 56 CONFIRMED, 0 TENSION, 8 UNTESTED.
+Canonical reference: docs/SOURCE_OF_TRUTH.md.*

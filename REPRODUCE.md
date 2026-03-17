@@ -130,7 +130,7 @@ docker run brt-verify
 
 ```
 BRT/
-├── gap*.py                      # 175 self-contained gap scripts (the science)
+├── gap*.py                      # 214 gap scripts (181 unique, the science)
 ├── run_all.sh                   # One-command full verification + export
 ├── scripts/
 │   ├── run_pipeline.py          # Pipeline runner

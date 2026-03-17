@@ -12,7 +12,7 @@ Every claim in this document is verified by running:
 
 ```bash
 python gap130_orchestrator_statement.py   # 29/29 PASS
-python gap119_orchestrator_full_chain.py  # 86/86 PASS
+python gap119_orchestrator_full_chain.py  # 97/97 PASS
 python gap68_pascal_self_feeding.py       # 25/25 PASS
 ```
 
@@ -349,7 +349,7 @@ using the single geometry PG(2, F₃) at d = 4:
 | Uniqueness | 6 | d = 4 necessary + sufficient; tanh unique; Poincaré unique |
 | Agent | 3 | SPECTRAL + COUPLING + NORMALIZATION converge |
 
-**Total: 86/86 PASS. Zero free parameters.**
+**Total: 97/97 PASS. Zero free parameters.**
 
 ### 10.1 Three verification agents
 
@@ -508,7 +508,7 @@ gap90: SU(3)×SU(2)×U(1) from PG(2,F₃) Schubert cells
   ↓
 gap91: 21 SM+cosmo params from d = 4 (geometric closure)
   ↓
-gap119: 4+1 Pascal loop, 86/86 PASS (orchestrator)
+gap119: 4+1 Pascal loop, 97/97 PASS (orchestrator)
   ↓
 gap130: Orchestrator statement (this document's computational basis)
 ```

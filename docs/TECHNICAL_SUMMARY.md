@@ -67,7 +67,7 @@ No horizon, no singularity, no divergence. The path integral measure in
 | θ₁₃ (PMNS) | 8.57° (1/√45) | 8.54° | 0.39% match |
 | δ_CP | 198.5° (π+4π/39) | ~197° | 0.74% match |
 
-**21+ parameters from d = 4. Zero free. 175 scripts. 1860+ tests. Truth library: 39/0/1/0/5.**
+**21+ parameters from d = 4. Zero free. 224 scripts. 2200+ tests. Truth library: 56/0/0/0/8.**
 
 ## Scale Setting
 
@@ -149,7 +149,7 @@ No claim exists only in prose.
 - gap172: 1/α = 137+9/250 = 137.036 (6 ppb from CODATA, 350× improvement) (18/18 PASS)
 - gap173: α_s(M_Z) = 0.1179 via 2-loop RG (0.07σ from PDG) (24/24 PASS)
 - gap174: Ω_b=25/512 (0.96%), DM/baryon=27/5 (0.09%); null vertex closes BOTH tensions (30/30 PASS)
-- gap134: Truth library updated: 39 CONFIRMED, 0 TENSION (45/45 PASS)
+- gap134/177/178: Truth library updated: 56 CONFIRMED, 0 TENSION, 8 UNTESTED (gap178 69/69 completeness audit)
 
 **Cross-LLM verification:** 41/42 PASS (Grok), full chain confirmed (Copilot),
 3178+ PASS (Claude). Zero contradictions across 12 substrates.
