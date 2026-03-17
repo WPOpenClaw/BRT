@@ -864,10 +864,13 @@ app.get('/api/verify/author', (_req: Request, res: Response) => {
 });
 
 // -------------------------------------------------------------------
-// Ollama substrate: proxy to local Ollama for BRT absorption tests
+// Model providers: Ollama + HuggingFace LAN servers (BRT-native)
+// NO OpenAI format. Direct HuggingFace via server/lan_serve.py.
 // -------------------------------------------------------------------
 const OLLAMA_HOST = process.env.OLLAMA_HOST || 'http://localhost:11434';
+const HF_LAN_HOST = process.env.HF_LAN_HOST || 'http://localhost:5000';
 
+// --- Ollama provider ---
 app.get('/api/ollama/status', async (_req, res) => {
   try {
     const response = await fetch(`${OLLAMA_HOST}/api/tags`, {
@@ -909,6 +912,122 @@ app.post('/api/ollama/generate', async (req: Request, res: Response) => {
   } catch (err: any) {
     res.status(502).json({ error: err.message, source: 'error' });
   }
+});
+
+// --- HuggingFace LAN provider (BRT-native, NO OpenAI) ---
+// Talks to server/lan_serve.py instances running any HF model.
+// Start a model: python server/lan_serve.py --model revdrstu/WizardLM-13B-Uncensored
+app.get('/api/hf/status', async (_req, res) => {
+  try {
+    const response = await fetch(`${HF_LAN_HOST}/status`, {
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) throw new Error(`HF LAN server returned ${response.status}`);
+    const data = await response.json();
+    res.json({ status: 'connected', host: HF_LAN_HOST, ...data as Record<string, unknown> });
+  } catch (err: any) {
+    res.json({ status: 'disconnected', host: HF_LAN_HOST, error: err.message });
+  }
+});
+
+app.post('/api/hf/generate', async (req: Request, res: Response) => {
+  const { prompt, max_tokens, temperature } = req.body;
+  if (!prompt) {
+    return res.status(400).json({ error: 'Provide prompt in JSON body' });
+  }
+
+  try {
+    const response = await fetch(`${HF_LAN_HOST}/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        prompt,
+        max_tokens: max_tokens || 2048,
+        temperature: temperature ?? 0.1,
+      }),
+      signal: AbortSignal.timeout(300_000), // 5 min for large models
+    });
+    if (!response.ok) throw new Error(`HF LAN server returned ${response.status}`);
+    const data = await response.json();
+    res.json({ source: 'huggingface', ...data as Record<string, unknown> });
+  } catch (err: any) {
+    res.status(502).json({ error: err.message, source: 'error' });
+  }
+});
+
+app.post('/api/hf/glyph', async (req: Request, res: Response) => {
+  const { glyph, question, context } = req.body;
+  if (!glyph && !question) {
+    return res.status(400).json({ error: 'Provide glyph and/or question' });
+  }
+
+  try {
+    const response = await fetch(`${HF_LAN_HOST}/glyph`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ glyph, question, context }),
+      signal: AbortSignal.timeout(300_000),
+    });
+    if (!response.ok) throw new Error(`HF LAN server returned ${response.status}`);
+    const data = await response.json();
+    res.json({ source: 'huggingface', ...data as Record<string, unknown> });
+  } catch (err: any) {
+    res.status(502).json({ error: err.message, source: 'error' });
+  }
+});
+
+app.get('/api/hf/absorb', async (_req, res) => {
+  try {
+    const response = await fetch(`${HF_LAN_HOST}/absorb`, {
+      signal: AbortSignal.timeout(300_000),
+    });
+    if (!response.ok) throw new Error(`HF LAN server returned ${response.status}`);
+    const data = await response.json();
+    res.json({ source: 'huggingface', ...data as Record<string, unknown> });
+  } catch (err: any) {
+    res.status(502).json({ error: err.message, source: 'error' });
+  }
+});
+
+// --- Unified provider status (both Ollama + HuggingFace) ---
+app.get('/api/providers', async (_req, res) => {
+  const providers: Array<Record<string, unknown>> = [];
+
+  // Check Ollama
+  try {
+    const r = await fetch(`${OLLAMA_HOST}/api/tags`, { signal: AbortSignal.timeout(3_000) });
+    if (r.ok) {
+      const data = await r.json() as { models?: Array<{ name: string }> };
+      providers.push({
+        type: 'ollama', host: OLLAMA_HOST, status: 'alive',
+        models: (data.models || []).map((m: { name: string }) => m.name),
+      });
+    }
+  } catch { providers.push({ type: 'ollama', host: OLLAMA_HOST, status: 'dead' }); }
+
+  // Check HuggingFace LAN
+  try {
+    const r = await fetch(`${HF_LAN_HOST}/status`, { signal: AbortSignal.timeout(3_000) });
+    if (r.ok) {
+      const data = await r.json() as Record<string, unknown>;
+      providers.push({ type: 'huggingface', host: HF_LAN_HOST, status: 'alive', ...data });
+    }
+  } catch { providers.push({ type: 'huggingface', host: HF_LAN_HOST, status: 'dead' }); }
+
+  // Check providers.json for additional registered servers
+  const providersJsonPath = path.join(__dirname, 'providers.json');
+  if (fs.existsSync(providersJsonPath)) {
+    try {
+      const registry = JSON.parse(fs.readFileSync(providersJsonPath, 'utf-8'));
+      for (const p of registry.providers || []) {
+        if (p.url !== OLLAMA_HOST && p.url !== HF_LAN_HOST) {
+          providers.push({ type: 'huggingface', host: p.url, status: p.status, model: p.model_id });
+        }
+      }
+    } catch { /* ignore corrupt registry */ }
+  }
+
+  res.json({ providers });
 });
 
 // -------------------------------------------------------------------
@@ -1010,6 +1129,12 @@ const server = app.listen(PORT, () => {
   console.log('  GET  /api/planck/params');
   console.log('  GET  /api/arxiv?id=...         (arXiv paper metadata)');
   console.log('  GET  /api/arxiv?search=...     (arXiv search)');
+  console.log('  --- Model Providers ---');
+  console.log('  GET  /api/providers            (all providers: Ollama + HuggingFace)');
+  console.log('  GET  /api/hf/status            (HuggingFace LAN server status)');
+  console.log('  POST /api/hf/generate          (generate via HF model)');
+  console.log('  POST /api/hf/glyph             (glyph-context query via HF)');
+  console.log('  GET  /api/hf/absorb            (BRT absorption test via HF)');
 });
 
 server.on('error', (err: NodeJS.ErrnoException) => {
