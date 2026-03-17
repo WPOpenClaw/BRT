@@ -20,7 +20,6 @@ Status: VERIFICATION (meta-audit of the audit infrastructure)
 """
 
 import json
-import math
 import os
 import sys
 from pathlib import Path
@@ -265,13 +264,13 @@ for name, pred in FUTURE_PREDICTIONS.items():
     )
     check(f"Prediction '{name}' complete",
           has_all,
-          f"Missing fields" if not has_all else "")
+          "Missing fields" if not has_all else "")
 
 # Cross-check: are these in gap177?
 if gap177_json.exists():
     prediction_names_177 = [r["name"] for r in results_177
                             if r["category"] == "prediction"]
-    check(f"gap177 has >= 8 UNTESTED predictions",
+    check("gap177 has >= 8 UNTESTED predictions",
           len(prediction_names_177) >= 8,
           f"Found: {len(prediction_names_177)}")
 

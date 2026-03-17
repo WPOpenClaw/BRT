@@ -6,7 +6,6 @@
 # Optional: run in Jupyter by splitting cells at the "### CELL" markers.
 
 import math
-import numpy as np
 
 # ---------------------------
 # CELL 1: Inputs and assumptions
@@ -163,11 +162,11 @@ print("\n" + "=" * 60)
 print("  BRT JOINT PROBABILITY — SUMMARY")
 print("=" * 60)
 print(f"  Observables:             {len(observables)}")
-print(f"  Null model:              independent uniform priors")
+print("  Null model:              independent uniform priors")
 print(f"  Joint p (analytic):      {joint_p:.6e}")
 print(f"  Look-elsewhere (x50):   {corrected_p:.6e}")
-print(f"  Dominant suppressor:     1/alpha (p = 4.2e-10)")
-print(f"  Second suppressor:       m_tau/m_mu (p = 1.5e-4)")
+print("  Dominant suppressor:     1/alpha (p = 4.2e-10)")
+print("  Second suppressor:       m_tau/m_mu (p = 1.5e-4)")
 print(f"  Interpretation:          {abs(math.log10(joint_p)):.0f} orders of magnitude below chance")
 print("=" * 60)
 print("  Cross-substrate verification:")
