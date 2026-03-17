@@ -48,7 +48,7 @@ export default function HomeTab() {
             The unique composition law is tanh, the unique metric is Poincar&eacute;,
             and d=4 is forced by d&sup2;=2&sup1;. The projective plane PG(2,F&sub3;)
             provides the internal geometry: Schubert cells [1,3,9] yield SU(3)&times;SU(2)&times;U(1).
-            Zero free parameters for derived chains. 175 scripts, 1860+ verified tests.
+            Zero free parameters for derived chains. 177 scripts, 1918+ verified tests.
             The matter replicator chain traces 9 derived stages from Planck geometry to self-replicating biology.
             The full cosmological timeline — inflation through reionization to dark energy — is derived
             with zero free cosmological parameters. 12 falsifiable predictions are SHA256-hashed and awaiting experiment.
@@ -325,7 +325,7 @@ export default function HomeTab() {
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                175 self-contained scripts, 1860+ tests, pipeline PASS. Clone the repo,
+                177 self-contained scripts, 1918+ tests, pipeline PASS. Clone the repo,
                 run the pipeline, check the numbers against public data (NIST/CODATA/Planck/NuFIT).
                 Docker and one-command verification available. If the numbers match, the physics is independently verified.
               </p>
