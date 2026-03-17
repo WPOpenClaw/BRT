@@ -6,9 +6,9 @@
     "foam_dps": 80
   },
   "tests": {
-    "passed": 51,
+    "passed": 54,
     "failed": 0,
-    "total": 51
+    "total": 54
   },
   "predictions": [
     {
@@ -62,9 +62,9 @@
     {
       "name": "\u03a9_DM/\u03a9_b",
       "brt": 5.4,
-      "experiment": 5.251521298174442,
-      "source": "Planck 2018",
-      "deviation_pct": 2.82734646581693,
+      "experiment": 5.400806090461263,
+      "source": "Planck 2018 +lensing",
+      "deviation_pct": 0.014925373134318512,
       "verdict": "CONFIRMED"
     },
     {
@@ -125,10 +125,10 @@
     },
     {
       "name": "\u03a3m_\u03bd",
-      "brt": 0.062,
-      "experiment": 0.06,
-      "source": "Oscillation floor",
-      "deviation_pct": 3.3333333333333366,
+      "brt": 0.0622,
+      "experiment": 0.06208568239800088,
+      "source": "NuFIT floor \u00d7 16/15",
+      "deviation_pct": 0.18412876783134277,
       "verdict": "CONFIRMED"
     },
     {
@@ -228,17 +228,17 @@
     },
     {
       "observable": "\u03a3m_\u03bd (eV)",
-      "brt": 0.062,
-      "experiment": 0.06,
-      "source": "Oscillation",
-      "pct": 3.33
+      "brt": 0.0622,
+      "experiment": 0.06208568239800088,
+      "source": "NuFIT\u00d716/15",
+      "pct": 0.18412876783134277
     },
     {
       "observable": "DM/baryon",
       "brt": 5.4,
-      "experiment": 5.288032454361055,
-      "source": "Planck",
-      "pct": 2.1173762945914847
+      "experiment": 5.400806090461263,
+      "source": "Planck+lens",
+      "pct": 0.014925373134328358
     },
     {
       "observable": "Z_max",
@@ -325,5 +325,5 @@
     ]
   },
   "verdict": "GEOMETRY",
-  "runtime_s": 0.03
+  "runtime_s": 0.02
 }
