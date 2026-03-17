@@ -92,7 +92,7 @@ def test_glyphs():
           len(gly.NINE_ANCHORS) == 9)
     check("Anchors = {1,3,5,9,11,13,16,40,137}",
           set(gly.NINE_ANCHORS.keys()) == {1, 3, 5, 9, 11, 13, 16, 40, 137})
-    check("6 glyphs", len(gly.GLYPHS) == 6)
+    check("7 glyphs", len(gly.GLYPHS) == 7)
     check("Glyph A = 7/8",
           abs(gly.GLYPHS["A"]["value"] - 7 / 8) < 1e-14)
     check("Bridge = 2/3",

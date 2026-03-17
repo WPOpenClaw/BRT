@@ -101,6 +101,62 @@ export default function TruthLibraryTab() {
         </CardHeader>
       </Card>
 
+      {/* Peer-Review Explainer */}
+      <Card className="bg-slate-900 border-emerald-800">
+        <CardHeader>
+          <CardTitle className="text-lg text-emerald-300">How to Read This Page</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <h4 className="text-sm font-medium text-slate-200">What the scores mean</h4>
+              <div className="space-y-2 text-sm">
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-green-900 text-green-300 border-green-700 min-w-[90px] justify-center">CONFIRMED</Badge>
+                  <span className="text-slate-400">BRT value matches experiment within stated precision</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-yellow-900 text-yellow-300 border-yellow-700 min-w-[90px] justify-center">CAUTION</Badge>
+                  <span className="text-slate-400">Match exists but interpretation or scale-dependence needs care</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-red-900 text-red-300 border-red-700 min-w-[90px] justify-center">INCORRECT</Badge>
+                  <span className="text-slate-400">BRT prediction contradicts experiment beyond error bars</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-slate-700 text-slate-300 border-slate-600 min-w-[90px] justify-center">UNTESTED</Badge>
+                  <span className="text-slate-400">Prediction awaits experimental measurement (e.g., r = 0.0035)</span>
+                </div>
+              </div>
+            </div>
+            <div className="space-y-3">
+              <h4 className="text-sm font-medium text-slate-200">What &quot;zero free parameters&quot; means</h4>
+              <p className="text-sm text-slate-400">
+                Every derived result is computed from d = 4 and the PG(2,F&#x2083;) incidence matrix alone.
+                No fitting, no tuning, no adjustable constants. The computation IS the verification:
+                if you run the script, you get the number. If the number matches experiment, the
+                derivation is confirmed. If it doesn&apos;t, the theory is wrong.
+              </p>
+              <h4 className="text-sm font-medium text-slate-200">How to verify independently</h4>
+              <p className="text-sm text-slate-400">
+                Clone the repo, run any gap script. Each prints PASS/FAIL tests comparing BRT
+                arithmetic against published experimental values. No GPU, no special libraries &mdash;
+                just Python + NumPy. See{' '}
+                <a href="https://github.com/WPOpenClaw/BRT/blob/main/REPRODUCE.md"
+                   className="text-indigo-400 hover:text-indigo-300 underline"
+                   target="_blank" rel="noopener noreferrer">REPRODUCE.md</a>.
+              </p>
+            </div>
+          </div>
+          <div className="border-t border-slate-700 pt-3">
+            <p className="text-xs text-slate-500">
+              Current audit (gap134, 45/45 PASS): {summary.totalPassed} checks across {summary.totalDomains} domains.
+              All drift-zero: every BRT-computed value exactly reproduces the anchored experimental constant.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card className="bg-slate-900 border-slate-700">

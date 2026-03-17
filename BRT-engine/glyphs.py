@@ -21,7 +21,7 @@ Q = 3
 NINE_ANCHORS = {
     1:   "identity, tanh(0)=0, tanh'(0)=1",
     3:   "F₃ field order = N_gen = C(4,2)/2",
-    5:   "DM/baryon = C(4,2)-1; Ω_b = 5/96",
+    5:   "DM/baryon ratio numerator q³/5 = 27/5; Ω_b = 25/512 (gap174)",
     9:   "|Cell₂| = q² = 3²; α_s = 1/9",
     11:  "|PG|-2 = 13-2; Ω_Λ = 11/16",
     13:  "|PG(2,F₃)| = (q³-1)/(q-1)",
@@ -66,6 +66,11 @@ GLYPHS = {
         "name": "53% universal partition",
         "derivation": "9 independent measurements converge (gap113)",
     },
+    "null_vertex": {
+        "value": 15 / 16,
+        "name": "null vertex exclusion",
+        "derivation": "(2^d-1)/2^d = 15/16 at d=4 (gap174)",
+    },
 }
 
 # ═══════════════════════════════════════════════════════════════
@@ -102,9 +107,20 @@ STRUCTURAL_NUMBERS = {
     42:  {"derivation": "Pascal pulse",           "formula": "2(q³-1)/(q-1)"},
     45:  {"derivation": "C(10,2) = C(C(5,2),2)",  "formula": "C(C(5,2),2)"},
     60:  {"derivation": "hierarchy exponent",     "formula": "C(5,2)×C(4,2)"},
-    118: {"derivation": "periodic table elements", "formula": "Σ 2(2l+1) for l=0..3"},
-    137: {"derivation": "fine structure inverse",  "formula": "C(2^d+1,2)+1"},
-    256: {"derivation": "complete matter spectrum", "formula": "2^(2d) = 118+118+20"},
+    25:  {"derivation": "Ω_b numerator",            "formula": "5² = (d+1)²; 25/512"},
+    32:  {"derivation": "exotic magic / 2^(d+1)",   "formula": "2^(d+1)"},
+    34:  {"derivation": "exotic magic 2^(d+1)+2",   "formula": "2^(d+1)+2"},
+    48:  {"derivation": "exotic magic pair sum",     "formula": "2|S₄| = 2·d!"},
+    96:  {"derivation": "exotic magic total / Ω_b denom (bare)", "formula": "C(4,2)·2^d"},
+    125: {"derivation": "Sakharov cube",             "formula": "(d+1)³ = 5³; expansion param 1/125"},
+    128: {"derivation": "extended periodic table",   "formula": "2^(2d-1) = 118+C(5,2)"},
+    118: {"derivation": "periodic table elements",   "formula": "Σ 2(2l+1) for l=0..3"},
+    137: {"derivation": "fine structure inverse",    "formula": "C(2^d+1,2)+1"},
+    184: {"derivation": "predicted next magic (BRT: terminates)", "formula": "C(9,4)+58 or 2³×23"},
+    185: {"derivation": "τ/μ mass numerator",        "formula": "185/11 = 2^d + q²/(|PG|-2)"},
+    250: {"derivation": "1/α correction denominator", "formula": "2×5³ = 2·(d+1)³; 9/250"},
+    256: {"derivation": "complete matter spectrum",   "formula": "2^(2d) = 118+118+20"},
+    512: {"derivation": "Ω_b denominator (null vertex)", "formula": "2^(2d+1) = 2·2^(2d)"},
 }
 
 
@@ -156,9 +172,12 @@ def find_ratio_match(a, b, tolerance=0.02):
     known_ratios = {
         (3, 13): "sin²θ_W = q/|PG|",
         (1, 9): "α_s = 1/q²",
-        (5, 96): "Ω_b = 5/(C(4,2)·2^d)",
+        (25, 512): "Ω_b = 25/512 (null vertex, gap174)",
+        (135, 512): "Ω_DM = 135/512 (null vertex, gap174)",
+        (27, 5): "DM/baryon = q³/pascal_light (gap174)",
+        (5, 32): "baryon fraction = 5/32 (gap174)",
         (11, 16): "Ω_Λ = (|PG|-2)/2^d",
-        (25, 96): "Ω_DM = 25/(C(4,2)·2^d)",
+        (15, 16): "null vertex = (2^d-1)/2^d (gap174)",
         (2, 3): "bridge factor = (q-1)/q",
         (1, 3): "1/q = 1/N_gen",
         (16, 9): "2^d/q² (Invar composition)",
@@ -166,6 +185,8 @@ def find_ratio_match(a, b, tolerance=0.02):
         (5, 6): "glyph B = (C(4,2)-1)/C(4,2)",
         (9, 8): "glyph C = envelope",
         (14, 11): "f-block/(|PG|-2)",
+        (185, 11): "m_τ/m_μ = 2^d + q²/(|PG|-2) (gap171)",
+        (9, 250): "1/α correction = 9/250 (gap172)",
     }
     for (num, den), meaning in known_ratios.items():
         if abs(ratio - num / den) < tolerance:
