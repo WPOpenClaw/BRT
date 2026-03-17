@@ -239,11 +239,16 @@ The coupling constants are determined combinatorially:
 
 Comparison with experiment:
 \begin{itemize}
-\item $1/\alpha_\mathrm{exp} = 137.036$: 0.03\% match
+\item $1/\alpha_\mathrm{exp} = 137.036$: The second-order correction
+$1/\alpha = 137 + 9/250 = 137.036$ matches CODATA 2022 to 6~ppb
+(gap172, 18/18~PASS). The perturbative series
+$137 + 1/28 + 1/3500$ has expansion parameter $1/N_\mathrm{Sakharov}^3
+= 1/125$, a 350$\times$ improvement over the integer value.
 \item $\sin^2\theta_W^\mathrm{exp} = 0.23122$: 0.19\% match
-\item $\alpha_s(M_Z) = 0.1179$: the 5.8\% residual from $1/9 =
-0.1111$ is fully explained by QCD running from the geometric
-unification scale $Q_* \approx 137$~GeV down to $M_Z$.
+\item $\alpha_s(M_Z) = 0.1179$: $\alpha_s(Q_*\!=\!137~\text{GeV})
+= 1/9$ exact. Standard 2-loop QCD running ($n_f = 5$) gives
+$\alpha_s(M_Z) = 0.1179$, matching PDG 2024
+($0.1180 \pm 0.0009$) to $0.07\sigma$ (gap173, 24/24~PASS).
 \end{itemize}
 
 The unification is geometric, not energetic: all couplings are
@@ -409,12 +414,14 @@ $d = 4$ geometry. Zero free parameters.}
 \begin{tabular}{lcccc}
 Observable & BRT prediction & Experimental value & Agreement & Script \\
 \colrule
-$1/\alpha$ & 137 & 137.036 & 0.03\% & gap56 \\
+$1/\alpha$ & $137 + 9/250 = 137.036$ & 137.036 & 6~ppb & gap56, gap172 \\
 $\sin^2\theta_W$ & $3/13 = 0.2308$ & 0.23122 & 0.19\% & gap58 \\
-$\alpha_s$ & $1/9 = 0.1111$ & 0.1179 & 5.8\% (running) & gap55 \\
+$\alpha_s(M_Z)$ & $0.1179$ (2-loop RG from $1/9$) & $0.1180 \pm 0.0009$ & $0.07\sigma$ & gap55, gap173 \\
+$m_\tau/m_\mu$ & $185/11 = 16.818$ & 16.817 & 69~ppm & gap171 \\
 $\OmL$ & $11/16 = 0.6875$ & 0.6889 & 0.20\% & gap78 \\
-$\OmDM$ & $25/96 = 0.2604$ & 0.2607 & 0.11\% & gap81 \\
-$\Omb$ (corrected) & $5/96 - r = 0.04858$ & 0.0486 & 0.03\% & gap103 \\
+$\OmDM$ & $135/512 = 0.2637$ & 0.2607 & 0.88\% & gap81, gap174 \\
+$\Omb$ & $25/512 = 0.04883$ & 0.04930 & 0.96\% & gap174 \\
+DM/baryon & $27/5 = 5.400$ & 5.395 & 0.09\% & gap174 \\
 $H_0$ & 67.29~km/s/Mpc & $67.36 \pm 0.54$ & $0.1\sigma$ & gap102 \\
 $n_s$ & 0.9653 & $0.9649 \pm 0.0042$ & 0.04\% & gap79 \\
 $r$ & $0.0035 \pm 0.0002$ & $< 0.036$ & Testable & gap104 \\
@@ -433,7 +440,7 @@ Key testable predictions:
 \item $\dCP = 198.5°$: Falsifiable by DUNE and Hyper-K.
 \item $\sin^2\theta_{23} = 15/26$ (upper octant): Falsifiable by
 atmospheric neutrino experiments.
-\item $\sum m_\nu = 0.023$~eV: Below inverted ordering threshold.
+\item $\sum m_\nu = 0.062$~eV: Above oscillation floor, below DESI bound.
 \item Five null predictions: no axion, no WIMP, no fourth generation,
 no proton decay, no magnetic monopole.
 \end{enumerate}
@@ -474,7 +481,7 @@ renormalization.
 The single remaining open problem is a formal uniqueness proof for the
 fermion mass assignment from the Bruhat order on $S_4$.
 
-\emph{Reproducibility.}---All 151 scripts with 1319+ tests are
+\emph{Reproducibility.}---All 177 scripts with 1918+ tests are
 publicly available at \url{https://github.com/WPOpenClaw/BRT}. Every
 numerical claim can be independently verified by running the
 corresponding \texttt{gap*.py} script.

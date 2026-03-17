@@ -216,49 +216,6 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 10. ~~**Σm_ν below oscillation floor:**~~ **CLOSED** (gap135). Bridge factor 2/3 gives Σm_ν=0.062 eV (above 0.06 floor, below DESI 0.064).
 11. **Fe-Ni biological bridge:** [NiFe]-hydrogenase pre-LUCA origin; coordination ratio 4/6=2/3=(q-1)/q (gap136, 46/46 PASS).
 
-## Session Continuation: Remaining Work (March 17, 2026)
-
-Previous session completed Phase 1-2 of a comprehensive update. The TOE Assessment tab
-now has a "Verify This Math" section with calculator-verifiable derivation steps and a
-16-row precision comparison table with citations. Truth library JSON re-exported.
-
-**COMPLETED:**
-- `ToeAssessmentTab.tsx`: precision closures (gap170-174), "Verify This Math" section,
-  precision table with 16 parameters + citations (CODATA/PDG/Planck/NuFIT), updated
-  closures (1 open / 6 closed), verification metrics (177 scripts, 1918+ tests)
-- `HomeTab.tsx`: script/test counts updated to 177/1918+
-- `truth-library.json`: re-exported (26 domains, 455 anchors, 295/295)
-- All pipeline JSONs re-exported via `scripts/export_results.py`
-- Build passes, symbolic integrity passes
-
-**REMAINING (carry these forward):**
-
-1. **TruthLibraryTab.tsx** — Add a peer-review explainer card at the top:
-   - What 39/0/1/0/5 means (39 confirmed, 0 incorrect, 1 caution, 0 tension, 5 untested)
-   - What "zero free parameters" means operationally
-   - Link to REPRODUCE.md
-
-2. **DerivationsTab.tsx** — Add the 5 precision closures (gap170-174) with formulas:
-   - 1/α = 137+9/250 (6 ppb), α_s 2-loop RG (0.07σ), m_τ/m_μ = 185/11 (69 ppm)
-   - Ω_b = 25/512 via null vertex (0.96%), DM/baryon = 27/5 (0.09%)
-   - Include derivation chain: d=4 → PG(2,F₃) → Schubert [1,3,9] → couplings
-
-3. **LaTeX papers** — Update stale numbers in:
-   - `papers/paper1-foundation/main.tex`: abstract + results table
-   - `papers/paper3-solved-problems/main.tex`: add gap170-174 sections
-   - `paper/brt_toe_proofs.tex`: update numerical values
-   - `paper/bounded_resonance_theory_FULL.tex`: Ω_b from 5/96 → 25/512, α_s from 5.8% → 0.07σ
-
-4. **Bibliography** — `papers/brt-references.bib`: ensure entries for
-   Planck 2018, PDG 2024, NuFIT 6.0, CODATA 2022, DESI 2024, BICEP/Keck 2021,
-   Morel et al. Nature 588 (2020)
-
-5. **TECHNICAL_SUMMARY.md** — Already mostly current; verify truth library line matches 39/0/1/0/5
-
-**DESIGN PHILOSOPHY (from user):** The TOE tab should present the math so a peer
-reviewer can verify with a calculator. "Run this math — the code is there if you want
-but just run the math." Every derived result needs: BRT formula, numerical value,
-experimental value with error bar, percentage deviation, published reference.
 
 ## Code Style
 
