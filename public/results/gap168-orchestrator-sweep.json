@@ -9,11 +9,11 @@
     "total": 30
   },
   "discovery": {
-    "total_scripts_on_disk": 198,
-    "registered_in_pipeline": 128,
-    "unregistered_count": 70,
-    "with_json_results": 181,
-    "without_json_results": 17,
+    "total_scripts_on_disk": 213,
+    "registered_in_pipeline": 212,
+    "unregistered_count": 1,
+    "with_json_results": 193,
+    "without_json_results": 20,
     "missing_json_scripts": [
       "gap106_drake_brt_geometric.py",
       "gap107_fe_target_selection.py",
@@ -30,21 +30,38 @@
       "gap118_cross_verification_protocol.py",
       "gap139_geometric_compression_protocol.py",
       "gap140_applied_compression_prompts.py",
+      "gap181_sl2cfoam_geometric_closure.py",
+      "gap182_hydrogen_helium_geometric_compression.py",
+      "gap183_precision_geometric_orchestrator.py",
       "gap25_iron_unified.py",
       "gap4_desi_mcmc.py"
     ]
   },
   "harvest": {
-    "total_tests_passed": 3214,
-    "total_tests_total": 3214,
+    "total_tests_passed": 3515,
+    "total_tests_total": 3515,
     "pass_rate_pct": 100.0,
-    "unique_constants": 363
+    "unique_constants": 413
   },
   "consistency": {
-    "constants_checked_multi_source": 25,
+    "constants_checked_multi_source": 28,
     "consistent": 18,
-    "conflicts": 7,
+    "conflicts": 10,
     "conflict_details": [
+      {
+        "constant": "b1",
+        "sources": [
+          [
+            "gap101_perturbative_amplitudes.py",
+            4
+          ],
+          [
+            "gap173_alpha_s_running.py",
+            38.666667
+          ]
+        ],
+        "max_deviation_pct": 81.25000014648437
+      },
       {
         "constant": "log10_ratio",
         "sources": [
@@ -58,6 +75,24 @@
           ]
         ],
         "max_deviation_pct": 99.99687941060542
+      },
+      {
+        "constant": "improvement_factor",
+        "sources": [
+          [
+            "gap135_fe_ni_resolution.py",
+            126
+          ],
+          [
+            "gap171_tau_muon_mass_ratio.py",
+            709.0
+          ],
+          [
+            "gap173_alpha_s_running.py",
+            103.0
+          ]
+        ],
+        "max_deviation_pct": 126.75906183368868
       },
       {
         "constant": "value",
@@ -84,6 +119,52 @@
           ]
         ],
         "max_deviation_pct": 371.7948717884004
+      },
+      {
+        "constant": "deviation_sigma",
+        "sources": [
+          [
+            "gap173_alpha_s_running.py",
+            0.07
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            3.04
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.87
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            1.66
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.62
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.19
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.13
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            1.67
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            1.75
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.51
+          ]
+        ],
+        "max_deviation_pct": 189.24833491912466
       },
       {
         "constant": "measured",
@@ -354,7 +435,7 @@
     ]
   },
   "coverage": {
-    "domains_found": 78,
+    "domains_found": 86,
     "expected_covered": 12,
     "expected_uncovered": [],
     "sm_cosmo_params_covered": 19,
@@ -366,121 +447,7 @@
   "holes": [
     {
       "type": "unregistered",
-      "script": "gap106_drake_brt_geometric.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap107_fe_target_selection.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap108_bounded_hz_53pct.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap109_trappist1_three_in_hz.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap110_hz_triad_geometry.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap111_three_system_filter.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap112_fe_partition_filter.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap113_53_percent_universal.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap114_brt_mond_selection_rule.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap115_mw_fe_filter_scan.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap116_n4_drake_closure.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap117_geometric_foam.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap118_cross_verification_protocol.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap119_orchestrator_full_chain.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap120_cmb_power_spectrum.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap121_theta13_schubert_bridge.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap122_delta_cp_bridge.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap123_matter_replicator_energy.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap124_hydrogen_replication_experiment.py",
-      "severity": "LOW",
-      "detail": "On disk but not in pipeline TIERS"
-    },
-    {
-      "type": "unregistered",
-      "script": "gap125_warp_bubble_hydrogen_geometry.py",
+      "script": "gap177_reanchor_truth_library.py",
       "severity": "LOW",
       "detail": "On disk but not in pipeline TIERS"
     },
@@ -576,6 +543,24 @@
     },
     {
       "type": "missing_json",
+      "script": "gap181_sl2cfoam_geometric_closure.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap182_hydrogen_helium_geometric_compression.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap183_precision_geometric_orchestrator.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
       "script": "gap25_iron_unified.py",
       "severity": "MEDIUM",
       "detail": "No JSON result file found"
@@ -588,15 +573,33 @@
     },
     {
       "type": "conflict",
+      "constant": "b1",
+      "severity": "HIGH",
+      "detail": "81.3% deviation across 2 scripts"
+    },
+    {
+      "type": "conflict",
       "constant": "log10_ratio",
       "severity": "HIGH",
       "detail": "100.0% deviation across 2 scripts"
     },
     {
       "type": "conflict",
+      "constant": "improvement_factor",
+      "severity": "HIGH",
+      "detail": "126.8% deviation across 3 scripts"
+    },
+    {
+      "type": "conflict",
       "constant": "value",
       "severity": "HIGH",
       "detail": "371.8% deviation across 5 scripts"
+    },
+    {
+      "type": "conflict",
+      "constant": "deviation_sigma",
+      "severity": "HIGH",
+      "detail": "189.2% deviation across 10 scripts"
     },
     {
       "type": "conflict",
@@ -630,16 +633,16 @@
     }
   ],
   "holes_summary": {
-    "total": 44,
-    "HIGH": 7,
-    "MEDIUM": 17,
-    "LOW": 20
+    "total": 31,
+    "HIGH": 10,
+    "MEDIUM": 20,
+    "LOW": 1
   },
   "epistemic_quad": {
     "existence": {
       "manifest_scripts_found": 41,
       "manifest_total": 43,
-      "total_tests": 3214,
+      "total_tests": 3515,
       "pass_rate": 100.0
     },
     "uniqueness": {
@@ -653,7 +656,7 @@
     "completeness": {
       "sm_cosmo_covered": 19,
       "nine_anchors_found": 9,
-      "dynamics_scripts": 16,
+      "dynamics_scripts": 17,
       "string_dimensions": true
     }
   },

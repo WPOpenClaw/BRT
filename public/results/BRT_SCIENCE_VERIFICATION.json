@@ -7,26 +7,26 @@
     {
       "filename": "summary.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-001",
-      "hash": "a32c68a84c8239dd63da5e5ea791e21f1a98a7c86942c4d027271d520df6a64c",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "67ac264acb9fa2ce22b151e9f058796599573912ef0e531ebb5cdf94faf00de3",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "SCIENCE_VERIFICATION",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "DESCRIPTION": "BRT claims verified against NIST/CODATA/PDG/Planck/NuFIT",
         "CLAIMS_TOTAL": "55",
         "CLAIMS_PASSED": "55",
         "CLAIMS_FAILED": "0",
         "PASS_RATE": "100.0%",
         "STATUS": "VERIFIED",
-        "NOTE": "Verified at 2026-03-17T19:11:37Z against public reference data",
+        "NOTE": "Verified at 2026-03-17T19:21:50Z against public reference data",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-001"
       }
     },
     {
       "filename": "claim_1/alpha (fine structure, second order).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-002",
-      "hash": "6d74dd614a937f7fd9c93db61e90d4682555797533af6db04ab1e0c45848177c",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "51e4e0e581d0e25a15b81b8fcc3966cf0f567da03878fc5e65b2fa5a92a9b747",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "1/alpha (fine structure, second order)",
@@ -38,16 +38,16 @@
         "ERROR_PCT": "0.0000",
         "TOLERANCE_PCT": "0.001",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "a32c68a84c8239dd63da5e5ea791e21f1a98a7c86942c4d027271d520df6a64c",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "67ac264acb9fa2ce22b151e9f058796599573912ef0e531ebb5cdf94faf00de3",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-002"
       }
     },
     {
       "filename": "claim_sin\u00b2\u03b8_W (Weinberg angle).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-003",
-      "hash": "d8858ca50b4eea94a1c8825f340d6ab18c4da767f52b5baa1ba79efe3c4a1d5e",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "5268153d261cc5e8a76bd74fa5d95c342de9ff3e86bfd46c3a64b85ad2c61a95",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "sin\u00b2\u03b8_W (Weinberg angle)",
@@ -59,16 +59,16 @@
         "ERROR_PCT": "0.1950",
         "TOLERANCE_PCT": "0.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "6d74dd614a937f7fd9c93db61e90d4682555797533af6db04ab1e0c45848177c",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "51e4e0e581d0e25a15b81b8fcc3966cf0f567da03878fc5e65b2fa5a92a9b747",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-003"
       }
     },
     {
       "filename": "claim_G_F (Fermi constant, GeV\u207b\u00b2).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-004",
-      "hash": "698f5ea0db0db6d580843b277c7c4cd274874e722fe3f66f35dc54f9addb07f1",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "a00095d9934d8da3c04a39576a2796ec5fbcd98c04d3c02a7fc61c42df3a52ae",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "G_F (Fermi constant, GeV\u207b\u00b2)",
@@ -80,16 +80,16 @@
         "ERROR_PCT": "0.0003",
         "TOLERANCE_PCT": "0.3",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "d8858ca50b4eea94a1c8825f340d6ab18c4da767f52b5baa1ba79efe3c4a1d5e",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "5268153d261cc5e8a76bd74fa5d95c342de9ff3e86bfd46c3a64b85ad2c61a95",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-004"
       }
     },
     {
       "filename": "claim_alpha_s (strong coupling at M_Z).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-005",
-      "hash": "7d9d5d668e8d584cb185e8395340053a7bfbd2f31dc03350ada39757cf615f51",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "1b207f5a733107352e362fa6a21c67f2a7191b29fc5726ec0ee936ce1b2a04c0",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "alpha_s (strong coupling at M_Z)",
@@ -101,16 +101,16 @@
         "ERROR_PCT": "0.0847",
         "TOLERANCE_PCT": "0.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "698f5ea0db0db6d580843b277c7c4cd274874e722fe3f66f35dc54f9addb07f1",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "a00095d9934d8da3c04a39576a2796ec5fbcd98c04d3c02a7fc61c42df3a52ae",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-005"
       }
     },
     {
       "filename": "claim_N_gen (fermion generations).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-006",
-      "hash": "bf2767ad1e44aa0db363fe4ed5eab5ecb8e0fe243ba30470f28c406eb9882734",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "86c5f4f1013e485318f2f1b8893ddaf042c8fdfd9d96a298b5ed8ebd0c5a86f4",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "N_gen (fermion generations)",
@@ -121,16 +121,16 @@
         "DETAIL": "BRT=3.0 ref=3 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "7d9d5d668e8d584cb185e8395340053a7bfbd2f31dc03350ada39757cf615f51",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "1b207f5a733107352e362fa6a21c67f2a7191b29fc5726ec0ee936ce1b2a04c0",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-006"
       }
     },
     {
       "filename": "claim_Higgs VEV v (GeV).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-007",
-      "hash": "459e5aa127c8d920705ec82c6332090f595e26a5aba03f56e4738929e09a38ee",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "51c402bd8fbe736936a78c2181df1356a156b547cc32a05f7b24dc8fdb614f85",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Higgs VEV v (GeV)",
@@ -142,16 +142,16 @@
         "ERROR_PCT": "0.0894",
         "TOLERANCE_PCT": "0.15",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "bf2767ad1e44aa0db363fe4ed5eab5ecb8e0fe243ba30470f28c406eb9882734",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "86c5f4f1013e485318f2f1b8893ddaf042c8fdfd9d96a298b5ed8ebd0c5a86f4",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-007"
       }
     },
     {
       "filename": "claim_\u03a9_\u039b (dark energy density).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-008",
-      "hash": "b945d49b8f45bebd9ea3da241e42eac5b59c9b1f655817cf2fc9a17d1d920c7b",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "9b259272521ee20b2ec7f7aa3eade288bdd14b1e89552c90a91fea29ddfe6658",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03a9_\u039b (dark energy density)",
@@ -163,16 +163,16 @@
         "ERROR_PCT": "0.2032",
         "TOLERANCE_PCT": "0.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "459e5aa127c8d920705ec82c6332090f595e26a5aba03f56e4738929e09a38ee",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "51c402bd8fbe736936a78c2181df1356a156b547cc32a05f7b24dc8fdb614f85",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-008"
       }
     },
     {
       "filename": "claim_\u03a9_m (matter density).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-009",
-      "hash": "6b49e0c211d0419252e6ad9f34cd913d378e92fbbd3daf8424c9129a2849bc7d",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "3ff31b3078dc6b6be72fc3da345f8ff4e2a5d61269f03eb90992023d3ebefd10",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03a9_m (matter density)",
@@ -184,16 +184,16 @@
         "ERROR_PCT": "0.8880",
         "TOLERANCE_PCT": "1.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "b945d49b8f45bebd9ea3da241e42eac5b59c9b1f655817cf2fc9a17d1d920c7b",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "9b259272521ee20b2ec7f7aa3eade288bdd14b1e89552c90a91fea29ddfe6658",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-009"
       }
     },
     {
       "filename": "claim_\u03a9_b (baryon density, null vertex).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-010",
-      "hash": "d0dd4cad718e7a791a4072df22fd8e13062e6ee145e50c59e4b5d5721ea55c71",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "66aed3baa6c1c5232b72ab9efdd1f68c72392219a01f56c6106adc950245fe97",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03a9_b (baryon density, null vertex)",
@@ -205,16 +205,16 @@
         "ERROR_PCT": "0.9572",
         "TOLERANCE_PCT": "1.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "6b49e0c211d0419252e6ad9f34cd913d378e92fbbd3daf8424c9129a2849bc7d",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "3ff31b3078dc6b6be72fc3da345f8ff4e2a5d61269f03eb90992023d3ebefd10",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-010"
       }
     },
     {
       "filename": "claim_\u03a9_DM (dark matter density, null vertex).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-011",
-      "hash": "7fe56f9156629a8430c6cbbaeb16c3d31d94ac7fb499c034c043057fe64e245f",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "9a18aa97c65a7d1365cf6c51fc2e5afe3198e66eb2b90bced43064e6b761ab75",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03a9_DM (dark matter density, null vertex)",
@@ -226,16 +226,16 @@
         "ERROR_PCT": "1.1400",
         "TOLERANCE_PCT": "1.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "d0dd4cad718e7a791a4072df22fd8e13062e6ee145e50c59e4b5d5721ea55c71",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "66aed3baa6c1c5232b72ab9efdd1f68c72392219a01f56c6106adc950245fe97",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-011"
       }
     },
     {
       "filename": "claim_DM/baryon ratio.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-012",
-      "hash": "22f5a1ee5595f126d3157934d2455815aabe00accf0c9f63d57e39d17d5aa619",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "fd25e918e18fe9851e18ef729dbbdbddad034fcc97fe97c23a5d0431cca4795b",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "DM/baryon ratio",
@@ -247,16 +247,16 @@
         "ERROR_PCT": "0.0927",
         "TOLERANCE_PCT": "0.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "7fe56f9156629a8430c6cbbaeb16c3d31d94ac7fb499c034c043057fe64e245f",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "9a18aa97c65a7d1365cf6c51fc2e5afe3198e66eb2b90bced43064e6b761ab75",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-012"
       }
     },
     {
       "filename": "claim_Baryon fraction (\u03a9_b/\u03a9_m).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-013",
-      "hash": "7fa8b5894b5dd29625e624e67ac8f69f3f80e95b102641a10d03718ed390ae45",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "1a1ab0ae51619fdf8a5dfd964ba9e6d2e5496d30ab82357f64f3edf15d7c2686",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Baryon fraction (\u03a9_b/\u03a9_m)",
@@ -268,16 +268,16 @@
         "ERROR_PCT": "0.0959",
         "TOLERANCE_PCT": "0.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "22f5a1ee5595f126d3157934d2455815aabe00accf0c9f63d57e39d17d5aa619",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "fd25e918e18fe9851e18ef729dbbdbddad034fcc97fe97c23a5d0431cca4795b",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-013"
       }
     },
     {
       "filename": "claim_w (dark energy EOS).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-014",
-      "hash": "6bd423097656a24bc61ba2e238a358bd046fa1c993060bc594158e5849965a28",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "743a1802223380d1404ad32548579901c628d0acf8c42f4fddf7ace36899e5d6",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "w (dark energy EOS)",
@@ -289,16 +289,16 @@
         "ERROR_PCT": "2.9126",
         "TOLERANCE_PCT": "3.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "7fa8b5894b5dd29625e624e67ac8f69f3f80e95b102641a10d03718ed390ae45",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "1a1ab0ae51619fdf8a5dfd964ba9e6d2e5496d30ab82357f64f3edf15d7c2686",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-014"
       }
     },
     {
       "filename": "claim_n_s (spectral index).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-015",
-      "hash": "4b1042d17e3d62025b56bef5f291e54484f9e0ab6c85770892a85bd20f35c447",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "79d6bf1f8927bf9fe69d7b2846a8e48fd1a03bda10cc737acb619aca017e0324",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "n_s (spectral index)",
@@ -310,16 +310,16 @@
         "ERROR_PCT": "0.0415",
         "TOLERANCE_PCT": "0.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "6bd423097656a24bc61ba2e238a358bd046fa1c993060bc594158e5849965a28",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "743a1802223380d1404ad32548579901c628d0acf8c42f4fddf7ace36899e5d6",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-015"
       }
     },
     {
       "filename": "claim_r (tensor-to-scalar ratio).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-016",
-      "hash": "52ebd855c1607057438a318a8f19c995e86d25b1231d3cbb214e3ba60ebdf7e3",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "0a11ebbb200d2b9902df8aacdba26acd343acda2ca1abc3a9dae9a0c7c0fd5e6",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "r (tensor-to-scalar ratio)",
@@ -329,16 +329,16 @@
         "STATUS": "PASS",
         "DETAIL": "BRT=0.0035 <= bound=0.036",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "4b1042d17e3d62025b56bef5f291e54484f9e0ab6c85770892a85bd20f35c447",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "79d6bf1f8927bf9fe69d7b2846a8e48fd1a03bda10cc737acb619aca017e0324",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-016"
       }
     },
     {
       "filename": "claim_N_efolds (e-foldings).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-017",
-      "hash": "784939919e2b81ba98f4ac61f8232e24ae69ea0d4719b8426c759d484bebd5df",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "03ecb286fc66671076911ed63da35dbdf70b88349909c241b8a4685d46f990a7",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "N_efolds (e-foldings)",
@@ -350,16 +350,16 @@
         "ERROR_PCT": "0.0000",
         "TOLERANCE_PCT": "10.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "52ebd855c1607057438a318a8f19c995e86d25b1231d3cbb214e3ba60ebdf7e3",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "0a11ebbb200d2b9902df8aacdba26acd343acda2ca1abc3a9dae9a0c7c0fd5e6",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-017"
       }
     },
     {
       "filename": "claim_m_top (GeV).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-018",
-      "hash": "1af4e6f052e56e6438c805a05edb1e479294845604555c53aa55c5bb35bc5f58",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "fbc5d36cd03436fd907ef9a8313a8f2e38253d72f83462522ff2f96b48413331",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "m_top (GeV)",
@@ -371,16 +371,16 @@
         "ERROR_PCT": "0.8187",
         "TOLERANCE_PCT": "1.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "784939919e2b81ba98f4ac61f8232e24ae69ea0d4719b8426c759d484bebd5df",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "03ecb286fc66671076911ed63da35dbdf70b88349909c241b8a4685d46f990a7",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-018"
       }
     },
     {
       "filename": "claim_m_charm (GeV).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-019",
-      "hash": "48e9e63f8d9b10d90e4360e773510eb266a6a673cf1f2d0cebffa2f72bc82c70",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "3fc82e093a614972be135b851bf1ac3d9cf19a5ce4dad00144ee133cb63916d7",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "m_charm (GeV)",
@@ -392,16 +392,16 @@
         "ERROR_PCT": "0.0654",
         "TOLERANCE_PCT": "1.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "1af4e6f052e56e6438c805a05edb1e479294845604555c53aa55c5bb35bc5f58",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "fbc5d36cd03436fd907ef9a8313a8f2e38253d72f83462522ff2f96b48413331",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-019"
       }
     },
     {
       "filename": "claim_m_up (MeV).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-020",
-      "hash": "aa03b4f9a893356257e1b673a1c499b112a894af005b31af41f36afa5e3e4e58",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "fae451067d9c38dc1cd3e48f2e6dc8a421e2c37db4eb6c1b55e902940e7a6b51",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "m_up (MeV)",
@@ -413,16 +413,16 @@
         "ERROR_PCT": "0.0591",
         "TOLERANCE_PCT": "5.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "48e9e63f8d9b10d90e4360e773510eb266a6a673cf1f2d0cebffa2f72bc82c70",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "3fc82e093a614972be135b851bf1ac3d9cf19a5ce4dad00144ee133cb63916d7",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-020"
       }
     },
     {
       "filename": "claim_m_electron (MeV).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-021",
-      "hash": "cc0e90e1bd47c73ebf81eb818a3b6176207fb580e2ca2fb35f009847111772fe",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "9dcb9381423d19e74a96c693353a667cd743c894266976ed8e52dccc44e6e2fa",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "m_electron (MeV)",
@@ -434,16 +434,16 @@
         "ERROR_PCT": "0.7965",
         "TOLERANCE_PCT": "2.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "aa03b4f9a893356257e1b673a1c499b112a894af005b31af41f36afa5e3e4e58",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "fae451067d9c38dc1cd3e48f2e6dc8a421e2c37db4eb6c1b55e902940e7a6b51",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-021"
       }
     },
     {
       "filename": "claim_m_muon (MeV).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-022",
-      "hash": "3a72bf0d3df69324e60e35e267071ff26b5940ea6ca5043da8562c70b93faa54",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "aabf7ede0c81dcf21d191f0cba732e9d57e04f47a56f07a9f40a1caeab6d91b3",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "m_muon (MeV)",
@@ -455,16 +455,16 @@
         "ERROR_PCT": "0.0000",
         "TOLERANCE_PCT": "0.3",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "cc0e90e1bd47c73ebf81eb818a3b6176207fb580e2ca2fb35f009847111772fe",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "9dcb9381423d19e74a96c693353a667cd743c894266976ed8e52dccc44e6e2fa",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-022"
       }
     },
     {
       "filename": "claim_m_\u03c4/m_\u03bc ratio.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-023",
-      "hash": "ea7cfba3f6dea7d23349f624d8f566f44bd22828493d326c3467f311651d99b6",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "d8d4e5f69d46e16b10077cd780e17832fce87eccf6c6e048ec0441ec491c283a",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "m_\u03c4/m_\u03bc ratio",
@@ -476,16 +476,16 @@
         "ERROR_PCT": "0.0070",
         "TOLERANCE_PCT": "0.01",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "3a72bf0d3df69324e60e35e267071ff26b5940ea6ca5043da8562c70b93faa54",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "aabf7ede0c81dcf21d191f0cba732e9d57e04f47a56f07a9f40a1caeab6d91b3",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-023"
       }
     },
     {
       "filename": "claim_Cabibbo angle \u03bb.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-024",
-      "hash": "38f0d6820e7b3a82c65032b645e9d170298f3e163a4332bfa6d43ed4f286deed",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "74aa30eebb3906bb92279d70e1195b3ef18ddc030a27aa179cf77b28cf21a80a",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Cabibbo angle \u03bb",
@@ -497,16 +497,16 @@
         "ERROR_PCT": "1.2774",
         "TOLERANCE_PCT": "1.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "ea7cfba3f6dea7d23349f624d8f566f44bd22828493d326c3467f311651d99b6",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "d8d4e5f69d46e16b10077cd780e17832fce87eccf6c6e048ec0441ec491c283a",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-024"
       }
     },
     {
       "filename": "claim_Wolfenstein A.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-025",
-      "hash": "a05db5d60bc57b18bb60ad6eac1753833313cd6834c7d3387f57ec255597083d",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "75727e69e5e871502d39821a53214a20a6e8c090bfe52045138125a41d0b713e",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Wolfenstein A",
@@ -518,16 +518,16 @@
         "ERROR_PCT": "0.1843",
         "TOLERANCE_PCT": "0.3",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "38f0d6820e7b3a82c65032b645e9d170298f3e163a4332bfa6d43ed4f286deed",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "74aa30eebb3906bb92279d70e1195b3ef18ddc030a27aa179cf77b28cf21a80a",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-025"
       }
     },
     {
       "filename": "claim_|V_ud|.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-026",
-      "hash": "dee4163a2ca463caf6c62261daabf15e79feaf3633c0ec4140693568f5473c64",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "21f97b904679b28d205b68497fb47e54a1b1053d950270c195911bf8bd512f61",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "|V_ud|",
@@ -539,16 +539,16 @@
         "ERROR_PCT": "0.1304",
         "TOLERANCE_PCT": "0.2",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "a05db5d60bc57b18bb60ad6eac1753833313cd6834c7d3387f57ec255597083d",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "75727e69e5e871502d39821a53214a20a6e8c090bfe52045138125a41d0b713e",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-026"
       }
     },
     {
       "filename": "claim_|V_us|.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-027",
-      "hash": "7284932cda165021aaf2bb74393777c8482568db74e268854dae757f8fccd1c1",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "1869e3195effe2828271b800c7e1d138e1279df66d3fd81e998515709af27ee9",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "|V_us|",
@@ -560,16 +560,16 @@
         "ERROR_PCT": "0.3091",
         "TOLERANCE_PCT": "0.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "dee4163a2ca463caf6c62261daabf15e79feaf3633c0ec4140693568f5473c64",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "21f97b904679b28d205b68497fb47e54a1b1053d950270c195911bf8bd512f61",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-027"
       }
     },
     {
       "filename": "claim_|V_cb|.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-028",
-      "hash": "fb6b06b5f00e79082957b2cb9024fb1e5c0f22aac30137722d6fff6f83bb96db",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "ae7b29bc5e63634c798097961ac54f31b3855aad6776d00a241dc46c1a7e5e18",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "|V_cb|",
@@ -581,16 +581,16 @@
         "ERROR_PCT": "0.4289",
         "TOLERANCE_PCT": "1.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "7284932cda165021aaf2bb74393777c8482568db74e268854dae757f8fccd1c1",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "1869e3195effe2828271b800c7e1d138e1279df66d3fd81e998515709af27ee9",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-028"
       }
     },
     {
       "filename": "claim_\u03b8\u2081\u2082 solar angle (\u00b0).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-029",
-      "hash": "28deaa97f73eea8a6c8f9e1bcf8d55a7c54177a69ae7e6679fb4a4e6d6cef322",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "e805984b69d745526ef879dbc897b1799a99467b7474681c6ffcfda401d28792",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03b8\u2081\u2082 solar angle (\u00b0)",
@@ -602,16 +602,16 @@
         "ERROR_PCT": "0.9210",
         "TOLERANCE_PCT": "1.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "fb6b06b5f00e79082957b2cb9024fb1e5c0f22aac30137722d6fff6f83bb96db",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "ae7b29bc5e63634c798097961ac54f31b3855aad6776d00a241dc46c1a7e5e18",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-029"
       }
     },
     {
       "filename": "claim_\u03b8\u2082\u2083 atmospheric angle (\u00b0).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-030",
-      "hash": "d3e8d581013ba6673e0f1b41a4c08e0b2e46def6920c6817ac65b724e57e1abd",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "0fc59f0d060d4bf2b4b03b31a9fc148df38b49979325512d97a4acf0267d62af",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03b8\u2082\u2083 atmospheric angle (\u00b0)",
@@ -623,16 +623,16 @@
         "ERROR_PCT": "1.9179",
         "TOLERANCE_PCT": "2.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "28deaa97f73eea8a6c8f9e1bcf8d55a7c54177a69ae7e6679fb4a4e6d6cef322",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "e805984b69d745526ef879dbc897b1799a99467b7474681c6ffcfda401d28792",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-030"
       }
     },
     {
       "filename": "claim_\u03b8\u2081\u2083 reactor angle (\u00b0).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-031",
-      "hash": "32d5c7b59e3d20a6ef931a91e7abf81c04f5a5651864235f24ca44f11d4eb9e2",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "3c2a84f8c572f6a5beb95393272abebf5288efd17ed7983e5410bc8ec067e17f",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03b8\u2081\u2083 reactor angle (\u00b0)",
@@ -644,16 +644,16 @@
         "ERROR_PCT": "0.7051",
         "TOLERANCE_PCT": "1.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "d3e8d581013ba6673e0f1b41a4c08e0b2e46def6920c6817ac65b724e57e1abd",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "0fc59f0d060d4bf2b4b03b31a9fc148df38b49979325512d97a4acf0267d62af",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-031"
       }
     },
     {
       "filename": "claim_\u03b4_CP (\u00b0).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-032",
-      "hash": "fa750a057c6ce2eedf2b55ae9cdf0832e4f61869524cc85e08577393467a447d",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "82de8ce0aa26db707aba10012ca5b4f85226244d654bfd6b566205ddf6d29db3",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03b4_CP (\u00b0)",
@@ -665,16 +665,16 @@
         "ERROR_PCT": "12.1469",
         "TOLERANCE_PCT": "15.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "32d5c7b59e3d20a6ef931a91e7abf81c04f5a5651864235f24ca44f11d4eb9e2",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "3c2a84f8c572f6a5beb95393272abebf5288efd17ed7983e5410bc8ec067e17f",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-032"
       }
     },
     {
       "filename": "claim_\u03a3m_\u03bd (eV).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-033",
-      "hash": "5efbea85c1fa003c2e5369dc9507a9e121ba4ee9774adc4ee428d38ac4a9888e",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "40e475b500934ed39994cd5a7e34dfd7db143f7c247f7ce04ba3e3eb3dfab4dc",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03a3m_\u03bd (eV)",
@@ -686,16 +686,16 @@
         "ERROR_PCT": "3.3333",
         "TOLERANCE_PCT": "5.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "fa750a057c6ce2eedf2b55ae9cdf0832e4f61869524cc85e08577393467a447d",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "82de8ce0aa26db707aba10012ca5b4f85226244d654bfd6b566205ddf6d29db3",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-033"
       }
     },
     {
       "filename": "claim_\u03b8_QCD.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-034",
-      "hash": "01b13531d43f7a086d36d002e10fa1d31c1a53295bfe7871d9ef3e99b32f8819",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "469d2bf7c6c3b7dec5bf7b75a64ae8a2b2adae61522f759dc828ee1aaa20490c",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03b8_QCD",
@@ -706,16 +706,16 @@
         "DETAIL": "BRT=0.0 ref=0.0 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "5efbea85c1fa003c2e5369dc9507a9e121ba4ee9774adc4ee428d38ac4a9888e",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "40e475b500934ed39994cd5a7e34dfd7db143f7c247f7ce04ba3e3eb3dfab4dc",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-034"
       }
     },
     {
       "filename": "claim_Z_max (maximum element).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-035",
-      "hash": "c73ac82471c37ad6cdedfa048e6ebbe3fc454e720460750fecf4de2f6a35a37d",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "6f8c6e2c91278dae026849af9b701dbc7e0df6e81c5c67bf9173d1a28f3d6058",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Z_max (maximum element)",
@@ -726,16 +726,16 @@
         "DETAIL": "BRT=118 ref=118 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "01b13531d43f7a086d36d002e10fa1d31c1a53295bfe7871d9ef3e99b32f8819",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "469d2bf7c6c3b7dec5bf7b75a64ae8a2b2adae61522f759dc828ee1aaa20490c",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-035"
       }
     },
     {
       "filename": "claim_s-block capacity.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-036",
-      "hash": "d7a53f65ad4f5506d0a5c3b9ea400e763d5b8c8bd75ca232517e48ef1a615d92",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "84bc3b16fb43014dbc731472f24cf937f686918806922350348bd48ae422fa3c",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "s-block capacity",
@@ -746,16 +746,16 @@
         "DETAIL": "BRT=2 ref=2 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "c73ac82471c37ad6cdedfa048e6ebbe3fc454e720460750fecf4de2f6a35a37d",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "6f8c6e2c91278dae026849af9b701dbc7e0df6e81c5c67bf9173d1a28f3d6058",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-036"
       }
     },
     {
       "filename": "claim_p-block capacity.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-037",
-      "hash": "44ea93ed33102b1f6a4663c47942d64b11f5814a31e9657c3df1f7e823e1835e",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "1a83b9de2dcf7fa1894dacc829626f1dc3833a5a3c8f0f64a8bb8515880d39da",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "p-block capacity",
@@ -766,16 +766,16 @@
         "DETAIL": "BRT=6 ref=6 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "d7a53f65ad4f5506d0a5c3b9ea400e763d5b8c8bd75ca232517e48ef1a615d92",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "84bc3b16fb43014dbc731472f24cf937f686918806922350348bd48ae422fa3c",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-037"
       }
     },
     {
       "filename": "claim_d-block capacity.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-038",
-      "hash": "c14556497fc364e0e9198d415d790c7e7991052b92b987a6631245f4cae46466",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "8ea965e1833d97bffd5e3459acb4dea66f2ccb21fb01a4e7cbff0229ffcf1531",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "d-block capacity",
@@ -786,16 +786,16 @@
         "DETAIL": "BRT=10 ref=10 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "44ea93ed33102b1f6a4663c47942d64b11f5814a31e9657c3df1f7e823e1835e",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "1a83b9de2dcf7fa1894dacc829626f1dc3833a5a3c8f0f64a8bb8515880d39da",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-038"
       }
     },
     {
       "filename": "claim_f-block capacity.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-039",
-      "hash": "d00fe9f1b90031c47c36231c85c8c9fd1e837db708ee932a506d004b0c4b1d52",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "5117e64b05c538c59d6d5ae18a108e1766afe3383493f205e710c499162752ff",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "f-block capacity",
@@ -806,16 +806,16 @@
         "DETAIL": "BRT=14 ref=14 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "c14556497fc364e0e9198d415d790c7e7991052b92b987a6631245f4cae46466",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "8ea965e1833d97bffd5e3459acb4dea66f2ccb21fb01a4e7cbff0229ffcf1531",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-039"
       }
     },
     {
       "filename": "claim_Genetic code: codons.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-040",
-      "hash": "6c73051b1bd52ad44bcbadb93cbe7d2a85edadec2442958d1d0fa73bef44fbae",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "a14f246ed1aab229f5c8d31d10c61be55e1021a6b300c3dcae7b0ab27adc6b83",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Genetic code: codons",
@@ -826,16 +826,16 @@
         "DETAIL": "BRT=64 ref=64 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "d00fe9f1b90031c47c36231c85c8c9fd1e837db708ee932a506d004b0c4b1d52",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "5117e64b05c538c59d6d5ae18a108e1766afe3383493f205e710c499162752ff",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-040"
       }
     },
     {
       "filename": "claim_Genetic code: amino acids.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-041",
-      "hash": "b8b4de41c1f37941b27bcb1565a561826de71430a0dc2ed47c41109ca3c30388",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "2feb958c49954f4fdfa2423a015d77cb46d16e60c0de86b26173a8aa052fe896",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Genetic code: amino acids",
@@ -846,16 +846,16 @@
         "DETAIL": "BRT=20 ref=20 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "6c73051b1bd52ad44bcbadb93cbe7d2a85edadec2442958d1d0fa73bef44fbae",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "a14f246ed1aab229f5c8d31d10c61be55e1021a6b300c3dcae7b0ab27adc6b83",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-041"
       }
     },
     {
       "filename": "claim_Hierarchy exponent log10(M_Pl/M*).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-042",
-      "hash": "d1c1d8335f5e8900ff50f9fb7ef86a24a3ad07c7a334b78b80ab7b5acac09373",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "f2d6b63f7c5576e6f4dffde94aa969f6060dd8435d30501a76b7a29fc8566de2",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Hierarchy exponent log10(M_Pl/M*)",
@@ -867,16 +867,16 @@
         "ERROR_PCT": "0.2991",
         "TOLERANCE_PCT": "1.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "b8b4de41c1f37941b27bcb1565a561826de71430a0dc2ed47c41109ca3c30388",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "2feb958c49954f4fdfa2423a015d77cb46d16e60c0de86b26173a8aa052fe896",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-042"
       }
     },
     {
       "filename": "claim_H\u2080 (km/s/Mpc).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-043",
-      "hash": "b85592f1c5ce7a741323fc85f471bf2136fd6062ee664ec7c34a31926135d48f",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "a524aa1b75c97b478cb740fab85d9ac3a0a5b3374544a6c652a8c17158689763",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "H\u2080 (km/s/Mpc)",
@@ -888,16 +888,16 @@
         "ERROR_PCT": "0.1039",
         "TOLERANCE_PCT": "0.5",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "d1c1d8335f5e8900ff50f9fb7ef86a24a3ad07c7a334b78b80ab7b5acac09373",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "f2d6b63f7c5576e6f4dffde94aa969f6060dd8435d30501a76b7a29fc8566de2",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-043"
       }
     },
     {
       "filename": "claim_G_N (10\u207b\u00b9\u00b9 m\u00b3/kg/s\u00b2).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-044",
-      "hash": "e97828c78cd12dc39e43f03536786724476b73ee1e740e3914bd537ae90ab25b",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "3cd802557a866e90cbc677c46b888dd3fc3c077b88905557a251b1cb2116d4e4",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "G_N (10\u207b\u00b9\u00b9 m\u00b3/kg/s\u00b2)",
@@ -909,16 +909,16 @@
         "ERROR_PCT": "0.0045",
         "TOLERANCE_PCT": "0.1",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "b85592f1c5ce7a741323fc85f471bf2136fd6062ee664ec7c34a31926135d48f",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "a524aa1b75c97b478cb740fab85d9ac3a0a5b3374544a6c652a8c17158689763",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-044"
       }
     },
     {
       "filename": "claim_MOND a\u2080 (10\u207b\u00b9\u2070 m/s\u00b2).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-045",
-      "hash": "629a27633f1d43a320a15299ba46688482fa89ba70a577217ca229ad843ec9b3",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "e5b620712d944b6df5149d007692098edcf221b9d3b2dd071fdc98a95d5d6dbc",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "MOND a\u2080 (10\u207b\u00b9\u2070 m/s\u00b2)",
@@ -930,16 +930,16 @@
         "ERROR_PCT": "9.1667",
         "TOLERANCE_PCT": "10.0",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "e97828c78cd12dc39e43f03536786724476b73ee1e740e3914bd537ae90ab25b",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "3cd802557a866e90cbc677c46b888dd3fc3c077b88905557a251b1cb2116d4e4",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-045"
       }
     },
     {
       "filename": "claim_g* (effective SM degrees of freedom).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-046",
-      "hash": "268180104ce06dbbff9348b2fd87e39c296d713a8cdb9fee7a36f10efacc3c8f",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "80ac615eef3ea2bb756e31c493c3ed4aba7b037a7c4739b323553b711ff3c7a1",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "g* (effective SM degrees of freedom)",
@@ -950,16 +950,16 @@
         "DETAIL": "BRT=106.75 ref=106.75 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "629a27633f1d43a320a15299ba46688482fa89ba70a577217ca229ad843ec9b3",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "e5b620712d944b6df5149d007692098edcf221b9d3b2dd071fdc98a95d5d6dbc",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-046"
       }
     },
     {
       "filename": "claim_\u03b7_b (baryon-to-photon, 10\u207b\u00b9\u2070).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-047",
-      "hash": "339f2479044ab460340b4061db0ddab4840be77876bd26ad90bfac021601e6b3",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "0f3989e92ed64c762d9e22c8ea90516fc6e93ee8fa103ca7656a236311c0f893",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "\u03b7_b (baryon-to-photon, 10\u207b\u00b9\u2070)",
@@ -971,16 +971,16 @@
         "ERROR_PCT": "13.1717",
         "TOLERANCE_PCT": "14.0",
         "DERIVATION_STATUS": "EXPLORATORY",
-        "PREV_HASH": "268180104ce06dbbff9348b2fd87e39c296d713a8cdb9fee7a36f10efacc3c8f",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "80ac615eef3ea2bb756e31c493c3ed4aba7b037a7c4739b323553b711ff3c7a1",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-047"
       }
     },
     {
       "filename": "claim_d\u00b2=2^d unique at d\u22653.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-048",
-      "hash": "eb12bfdf0291835118821507521e00add625489fff03a0a77e1d2d1e664fc321",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "0ef3007e89534fa375854bc96df8454cbfae17a48524b06e7a0f6694d03344c2",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "d\u00b2=2^d unique at d\u22653",
@@ -991,16 +991,16 @@
         "DETAIL": "BRT=16 ref=16 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "339f2479044ab460340b4061db0ddab4840be77876bd26ad90bfac021601e6b3",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "0f3989e92ed64c762d9e22c8ea90516fc6e93ee8fa103ca7656a236311c0f893",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-048"
       }
     },
     {
       "filename": "claim_C(5,2)\u00d7C(4,2) = 60.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-049",
-      "hash": "297513d208df616c3e0db0d656feffb23ca15849f84ce2f895ee05162ebdaec9",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "16b4b187e073df056f51c4e89c32f54580db7baf363bce45aef7c9fcd27da877",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "C(5,2)\u00d7C(4,2) = 60",
@@ -1011,16 +1011,16 @@
         "DETAIL": "BRT=60 ref=60 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "eb12bfdf0291835118821507521e00add625489fff03a0a77e1d2d1e664fc321",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "0ef3007e89534fa375854bc96df8454cbfae17a48524b06e7a0f6694d03344c2",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-049"
       }
     },
     {
       "filename": "claim_Pascal: 2(2l+1) = C(l+3,2)-C(l-1,2) at l.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-050",
-      "hash": "f8b2dc7af82904ee6fb3679820e9fce952ff8a4fd280b8c9af8fce094b8713ca",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "e840a938fdf0121aab8ee038e3e54aba9dc3a9f527a6ce418d3393e1ddcca9c9",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Pascal: 2(2l+1) = C(l+3,2)-C(l-1,2) at l=0",
@@ -1031,16 +1031,16 @@
         "DETAIL": "BRT=2 ref=2 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "297513d208df616c3e0db0d656feffb23ca15849f84ce2f895ee05162ebdaec9",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "16b4b187e073df056f51c4e89c32f54580db7baf363bce45aef7c9fcd27da877",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-050"
       }
     },
     {
       "filename": "claim_Block capacity sequence 2\u219210\u219242\u2192170.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-051",
-      "hash": "040ab85fd62d4e872b5be0af278b9920851c858c7e37222e6f90fc36b87720a5",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "617f48af580fa970379fb4d1daae3d21bba1101e9a79a4c4f8786e2e95367737",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Block capacity sequence 2\u219210\u219242\u2192170",
@@ -1051,16 +1051,16 @@
         "DETAIL": "BRT=42 ref=42 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "f8b2dc7af82904ee6fb3679820e9fce952ff8a4fd280b8c9af8fce094b8713ca",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "e840a938fdf0121aab8ee038e3e54aba9dc3a9f527a6ce418d3393e1ddcca9c9",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-051"
       }
     },
     {
       "filename": "claim_Fe-56 binding energy per nucleon (MeV).solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-052",
-      "hash": "5a15e8d07bd6909d0788cd6148e73c2ea7b700546d025a68f87e183e9a0db0cf",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "b09994a6416adc2ab54207cc55e5ee9d6ace744a0b43e8623c4b650fdcd0f4c9",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Fe-56 binding energy per nucleon (MeV)",
@@ -1072,16 +1072,16 @@
         "ERROR_PCT": "0.0000",
         "TOLERANCE_PCT": "0.01",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "040ab85fd62d4e872b5be0af278b9920851c858c7e37222e6f90fc36b87720a5",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "617f48af580fa970379fb4d1daae3d21bba1101e9a79a4c4f8786e2e95367737",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-052"
       }
     },
     {
       "filename": "claim_Ni-62 binding peak at Z=C(8,2)=28.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-053",
-      "hash": "50a3983364936ddff08b90c19b6521ccb3cec188e14221b2e7b77dfbd1d9d0a8",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "599ab030c553363cc8a30a9abc7ef099a54d0c896b191f9bcbd65bd233554985",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Ni-62 binding peak at Z=C(8,2)=28",
@@ -1092,16 +1092,16 @@
         "DETAIL": "BRT=28 ref=28 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "5a15e8d07bd6909d0788cd6148e73c2ea7b700546d025a68f87e183e9a0db0cf",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "b09994a6416adc2ab54207cc55e5ee9d6ace744a0b43e8623c4b650fdcd0f4c9",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-053"
       }
     },
     {
       "filename": "claim_Fe-56/C-12 BE/A ratio.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-054",
-      "hash": "0e99f35ea3439e0e5eff51baeb8e399b114d5830180377c4c6c8a32529cc6a46",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "9f7a3381b4e6a63b4cdf1f84426b406e6d6d6505875b512ddec1e77793a718bc",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Fe-56/C-12 BE/A ratio",
@@ -1113,16 +1113,16 @@
         "ERROR_PCT": "0.1486",
         "TOLERANCE_PCT": "0.2",
         "DERIVATION_STATUS": "EXPLORATORY",
-        "PREV_HASH": "50a3983364936ddff08b90c19b6521ccb3cec188e14221b2e7b77dfbd1d9d0a8",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "599ab030c553363cc8a30a9abc7ef099a54d0c896b191f9bcbd65bd233554985",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-054"
       }
     },
     {
       "filename": "claim_Exotic magic numbers sum.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-055",
-      "hash": "305a6bc96d7d630b2d013b9a8fece9257a0b87da2865646d97a7800f23edda85",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "da9b7592e6a96b5ddd200313eeee6f4287543c209a6739ed4aa5107ecddeaf38",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Exotic magic numbers sum",
@@ -1133,16 +1133,16 @@
         "DETAIL": "BRT=96 ref=96 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "0e99f35ea3439e0e5eff51baeb8e399b114d5830180377c4c6c8a32529cc6a46",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "9f7a3381b4e6a63b4cdf1f84426b406e6d6d6505875b512ddec1e77793a718bc",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-055"
       }
     },
     {
       "filename": "claim_Exotic magic pairs product 2|S\u2084|.solace",
       "chain_id": "BRT-SCIENCE-VERIFY-20260317-056",
-      "hash": "8b1e8641ae7eb855bf74a59b27f905cbf58bd0d24821977808cb13ef9c6f1e2e",
-      "timestamp": "2026-03-17T19:11:37Z",
+      "hash": "21a06d264e3be1c5664dfeb16a07e30e0752634eb34b3786ed04a2e4bd066138",
+      "timestamp": "2026-03-17T19:21:50Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Exotic magic pairs product 2|S\u2084|",
@@ -1153,12 +1153,12 @@
         "DETAIL": "BRT=48 ref=48 (exact)",
         "ERROR_PCT": "0.0000",
         "DERIVATION_STATUS": "DERIVED",
-        "PREV_HASH": "305a6bc96d7d630b2d013b9a8fece9257a0b87da2865646d97a7800f23edda85",
-        "TIMESTAMP": "2026-03-17T19:11:37Z",
+        "PREV_HASH": "da9b7592e6a96b5ddd200313eeee6f4287543c209a6739ed4aa5107ecddeaf38",
+        "TIMESTAMP": "2026-03-17T19:21:50Z",
         "CHAIN ID": "BRT-SCIENCE-VERIFY-20260317-056"
       }
     }
   ],
   "chain_valid": true,
-  "generated": "2026-03-17T19:11:37.775696+00:00"
+  "generated": "2026-03-17T19:21:50.612271+00:00"
 }
