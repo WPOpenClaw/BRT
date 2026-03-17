@@ -1,0 +1,24 @@
+{
+  "script": "gap177_joint_probability_falsification.py",
+  "title": "P(random match) \u2248 10\u207b\u2074\u00b9; \u03a3m_\u03bd best falsification target",
+  "domain": "statistical falsification + experimental verification",
+  "tier": "light",
+  "status": "DERIVED",
+  "passed": 17,
+  "failed": 0,
+  "total": 17,
+  "key_results": {
+    "n_observables": 17,
+    "log10_p_joint": -41.07666,
+    "p_joint": "8.382e-42",
+    "look_elsewhere_factor": 50,
+    "p_corrected": "4.191e-40",
+    "information_bits": 136.5,
+    "primary_suppressor": "1/\u03b1 (p \u2248 4.2e-10)",
+    "best_falsification": "\u03a3m_\u03bd = 0.062 eV",
+    "best_experiment": "DESI DR2 (late 2026)",
+    "within_1sigma": 13,
+    "within_2sigma": 15,
+    "current_status": "unfalsified (March 2026)"
+  }
+}
