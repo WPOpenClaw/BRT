@@ -596,9 +596,11 @@ python scripts/run_pipeline.py --tier light
 - Gravity: gap96 (31/31 PASS)
 - Fermion emergence: gap95 (41/41 PASS)
 - Gauge dynamics: gap94 (32/32 PASS)
-- Truth library audit: gap134 (45/45 PASS)
-- Orchestrator: gap133 (82/82 PASS)
+- Truth library audit: gap134 (45/45 PASS), gap177 (46/46 PASS), gap178 (69/69 PASS)
+- Orchestrator: gap133 (82/82 PASS), gap119 (97/97 PASS)
 - Pair production geometry: gap149 (50/50 PASS)
+- Precision closures: gap170-174 (118/118 PASS)
+- TOE fact check: gap179 (39/39 PASS)
 
 ---
 

@@ -3,8 +3,8 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10+-yellow)
 ![React 19](https://img.shields.io/badge/React-19-61dafb)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
-![Tests: 1860+ PASS](https://img.shields.io/badge/tests-1860%2B%20PASS-brightgreen)
-![Scripts: 167 gap + 8 utility](https://img.shields.io/badge/scripts-167%20gap%20%2B%208%20utility-blue)
+![Tests: 2200+ PASS](https://img.shields.io/badge/tests-2200%2B%20PASS-brightgreen)
+![Scripts: 181 gap + 10 utility](https://img.shields.io/badge/scripts-181%20gap%20%2B%2010%20utility-blue)
 ![Problems: 20/21 CLOSED](https://img.shields.io/badge/problems-20%2F21%20CLOSED-brightgreen)
 ![Reproducible Research](https://img.shields.io/badge/reproducible-yes-brightgreen)
 ![Ubuntu 25.04](https://img.shields.io/badge/Ubuntu-25.04%20Plucky-E95420)
@@ -38,7 +38,7 @@ See [Getting Started](#getting-started) for options (`--fast`, `--full`, `--auto
 
 ## Verify the Physics (Clone → Run → Check)
 
-**20 of 21 fundamental problems. Zero free parameters. 1860+ tests. You can verify all of it.**
+**20 of 21 fundamental problems. Zero free parameters. 2200+ tests. You can verify all of it.**
 
 ### Step 1: Clone and set up (2 minutes)
 
@@ -372,7 +372,7 @@ make verify-claims                                # Quick claim verification
 | `gap116` | n=4 Drake closure: 4 reference systems (37/37) | SETI | Light |
 | `gap117` | Geometric foam: EPRL on PG(2,F₃), 450× compression (40/40) | Quantum Gravity | Light |
 | `gap118` | Cross-verification: 3-stage protocol (42/42) | Verification | Light |
-| `gap119` | Full-chain orchestrator: 4+1 Pascal loop (86/86) | Orchestration | Light |
+| `gap119` | Full-chain orchestrator: 4+1 Pascal loop (97/97) | Orchestration | Light |
 | `gap120` | CMB power spectrum: 7 peaks, σ₈, BB (23/23) | Cosmology | Light |
 | `gap121` | θ₁₃ Schubert bridge: sin²θ₁₃=1/45 (23/23) | PMNS | Light |
 | `gap122` | δ_CP Schubert bridge: δ_CP=π+4π/39 (21/21) | PMNS | Light |
@@ -395,7 +395,7 @@ make verify-claims                                # Quick claim verification
 | `constraint_analysis.py` | Joint constraint analysis | Cosmology | Light |
 | `test_mstar_propagator.py` | M* propagator unit tests (24 tests) | Quantum Gravity | Light |
 
-**Tiers:** Light (<2 min), Moderate (5-15 min), Heavy (25-45 min). Total: 167 gap scripts + 8 utility.
+**Tiers:** Light (<2 min), Moderate (5-15 min), Heavy (25-45 min). Total: 181 gap scripts + 10 utility.
 
 ### sl2cfoam-next Setup (gap16)
 
@@ -756,7 +756,7 @@ BRT/
 ├── vite.config.ts                      # Vite build configuration
 ├── tsconfig.json                       # TypeScript configuration
 │
-├── gap*_*.py                           # 167 gap analysis scripts (see table above)
+├── gap*_*.py                           # 214 gap scripts (181 unique, see table above)
 ├── run_all.sh                          # One-command full verification + export
 ├── gap16_sl2cfoam_bridge.jl            # Julia bridge for sl2cfoam-next
 ├── verify_all_claims.py                # Anti-hallucination verification

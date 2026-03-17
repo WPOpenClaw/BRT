@@ -2090,7 +2090,7 @@ G and H₀ are conjugate variables linked through the 10^60 identity.
 | Repository created | February 25, 2026 |
 | Date policy | Original date fixed; git history tracks revisions |
 | Tabs | 31 tabs in 6 groups |
-| Scripts | 175 (167 gap + 8 utility) |
-| Tests | 1860+ verified |
+| Scripts | 224 (181 gap + 10 utility) |
+| Tests | 2200+ verified |
 | Framework | React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4 |
 | Papers | 4 modular LaTeX papers (papers/) + 12 standalone (paper/) |

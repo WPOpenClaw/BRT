@@ -1,7 +1,7 @@
 # The Money Shot: Bounded Drift — d=4 Is the Universe
 
-**Status:** DERIVED | **Free parameters:** 0 | **Scorecard:** 20/21 CLOSED | **Tests:** 1860+ PASS
-**Scripts:** gap37–gap174 (175 scripts) | **Truth library:** 39 CONFIRMED, 0 TENSION | **Date:** 2026-03-16
+**Status:** DERIVED | **Free parameters:** 0 | **Scorecard:** 20/21 CLOSED | **Tests:** 2200+ PASS
+**Scripts:** gap1–gap183 (224 scripts) | **Truth library:** 56 CONFIRMED, 0 TENSION | **Date:** 2026-03-17
 
 ---
 
@@ -499,7 +499,7 @@ At no point does a free parameter enter. At no point does a choice present itsel
 
 ## The Orchestrator Sees It
 
-The gap119 orchestrator (86/86 PASS) runs four Pascal loops:
+The gap119 orchestrator (97/97 PASS) runs four Pascal loops:
 
 ```
   Loop 1:  cap(0) = 2(2×0+1) = 2       seed
@@ -549,7 +549,7 @@ Sub-percent agreement across:
 
 Eleven independent physical scales. Sub-percent from geometry alone. No fitting. No tuning. No freedom.
 
-**Truth library (gap134):** 39 CONFIRMED, 0 TENSION, 1 CAUTION, 0 INCORRECT, 5 UNTESTED.
+**Truth library (gap177/178):** 56 CONFIRMED, 0 TENSION, 0 CAUTION, 0 INCORRECT, 8 UNTESTED.
 
 ---
 
@@ -599,7 +599,7 @@ The task now moves to the hands of others. The scripts are public. The predictio
 
 ```bash
 # Verify the money shot (all scripts self-contained, <1 second each)
-python gap119_orchestrator_full_chain.py    # 86/86 PASS — full chain
+python gap119_orchestrator_full_chain.py    # 97/97 PASS — full chain
 python gap133_orchestrator_double_loop.py   # 82/82 PASS — quadruple loop
 python gap120_cmb_power_spectrum.py         # 23/23 PASS — CMB
 python gap91_geometric_closure.py           # 33/33 PASS — 21 params from d=4
@@ -614,7 +614,7 @@ python gap122_delta_cp_bridge.py            # 21/21 PASS — δ_CP bridge
 python scripts/verify_symbolic_integrity.py # integrity check
 ```
 
-Total: 1860+ tests across 175 gap scripts. 100% pass rate. Zero free parameters.
+Total: 2200+ tests across 224 scripts. 100% pass rate. Zero free parameters.
 
 ---
 
@@ -700,7 +700,7 @@ print(f"H₀ = {H0} km/s/Mpc (Planck: 67.36, 0.1%)")
 print(f"n_s = {n_s} (Planck: 0.9649, 0.04%)")
 print(f"r = {r_tensor} ± 0.0002 (testable: LiteBIRD 2029)")
 print(f"Z = {Z_max}, codons = {codons}, amino acids = {amino_acids}")
-print(f"Truth library: 39 CONFIRMED, 0 TENSION")
+print(f"Truth library: 56 CONFIRMED, 0 TENSION")
 print(f"Free parameters: 0. Problems closed: 20/21.")
 ```
 

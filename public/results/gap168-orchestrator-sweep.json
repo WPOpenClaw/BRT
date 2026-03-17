@@ -9,10 +9,10 @@
     "total": 30
   },
   "discovery": {
-    "total_scripts_on_disk": 213,
+    "total_scripts_on_disk": 214,
     "registered_in_pipeline": 212,
-    "unregistered_count": 1,
-    "with_json_results": 193,
+    "unregistered_count": 2,
+    "with_json_results": 194,
     "without_json_results": 20,
     "missing_json_scripts": [
       "gap106_drake_brt_geometric.py",
@@ -452,6 +452,12 @@
       "detail": "On disk but not in pipeline TIERS"
     },
     {
+      "type": "unregistered",
+      "script": "gap178_complete_glyph_audit.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
       "type": "missing_json",
       "script": "gap106_drake_brt_geometric.py",
       "severity": "MEDIUM",
@@ -633,10 +639,10 @@
     }
   ],
   "holes_summary": {
-    "total": 31,
+    "total": 32,
     "HIGH": 10,
     "MEDIUM": 20,
-    "LOW": 1
+    "LOW": 2
   },
   "epistemic_quad": {
     "existence": {

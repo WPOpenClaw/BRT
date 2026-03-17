@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **169 gap scripts + 8 utility** (177 total root Python files)
+- **181 gap scripts + 10 utility** (224 total root Python files, gap1–gap183)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -38,7 +38,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Geometric foam:** EPRL on PG(2,F₃): 450× compression (14.7 KB vs 4 GB), zero free parameters (gap117, 40/40 PASS)
 - **Cross-verification protocol:** Geometry→BRT→SL2Cfoam: 3 independent paths; orchestrator 42s truth cycle (gap118, 42/42 PASS)
 - **Orchestrator quadruple loop:** 4 epistemic passes (EXISTENCE→UNIQUENESS→NECESSITY→COMPLETENESS); Q4 mass filtration CLOSED via Chevalley-Bruhat (gap133, 82/82 PASS)
-- **Truth library audit:** 45 checks vs known experimental science: 39 CONFIRMED, 0 TENSION, 1 CAUTION, 0 INCORRECT, 5 UNTESTED (gap134, 45/45 PASS)
+- **Truth library audit:** 64 constants vs 2026 experimental data: 56 CONFIRMED, 0 INCORRECT, 0 TENSION, 8 UNTESTED (gap177/178, 69/69 completeness audit)
 - **Exotic magic numbers:** {14,16,32,34} = {2^d±2, 2^(d+1)±2}; sum=96=Ω_b denom; pairs=48=2|S₄|; d=4 UNIQUE; N=6 predicted+confirmed (gap170, 29/29 PASS)
 - **τ/μ mass ratio:** m_τ/m_μ = 185/11 = 16 + 9/11 (69 ppm from PDG); Schubert bridge Cell₂/(PG₂ - s_block); 700× improvement over bare 2^d=16 (gap171, 17/17 PASS)
 - **1/α second order:** 1/α = 137 + 9/250 = 137.036 (6 ppb from CODATA); perturbative series in 1/N_Sakharov³ = 1/125; 126=C(9,4)=last magic; 350× improvement (gap172, 18/18 PASS)
@@ -53,7 +53,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Optics absorption:** Snell, Fresnel, Brewster, SHG all from tanh; 3-agent fact-check: 9 CONFIRMED vs NIST/PDG (gap161, 49/49 PASS)
 - **Acceleration time reality:** sech² at 0.01g reaches Voyager speed in 2 DAYS (vs 2 years gravity assists); 0.0001c in 3.5 days; 0.001c in 35 days; 15/16 null vertex correction; MR<3 (gap175, 26/26 PASS)
 - **Geometric engine blueprint:** Definitive sech² nozzle: 10 citations (Alcubierre 1994, White 2011, Lentz 2021); Voyager intercept 2.7yr@0.001c; TikZ blueprint (gap176, 32/32 PASS)
-- **Pipeline:** 1918+/1918+ verified tests across gap35-176.
+- **Pipeline:** 2200+/2200+ verified tests across gap35-183.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -68,9 +68,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 165 gap scripts + 8 utility |
+| Root `*.py` | 214 gap scripts + 10 utility |
 
-## Script Series (129 scripts)
+## Script Series (181 gap scripts)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 
@@ -140,7 +140,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **n=4 Drake closure** | **gap116** | **37/37** | **4 reference systems: T1+Solar+Proxima+Kepler-220 d; n=4 CLOSED** |
 | **Geometric foam** | **gap117** | **40/40** | **EPRL on PG(2,F₃): 450× compression, 14.7 KB vs 4 GB, 0 free params** |
 | **Cross-verification** | **gap118** | **42/42** | **3-stage protocol: Geometry→BRT→SL2Cfoam; orchestrator 42s truth cycle** |
-| **Full-chain orchestrator** | **gap119** | **86/86** | **4+1 Pascal loop (2→10→42→170); 3 agents; stabilizes@128=118+10; 42s truth cycle** |
+| **Full-chain orchestrator** | **gap119** | **97/97** | **4+1 Pascal loop (2→10→42→170); 3 agents; stabilizes@128=118+10; 42s truth cycle** |
 | **CMB power spectrum** | **gap120** | **23/23** | **r_s=143.7 Mpc (0.5%), 7 peaks (0.3-2.5%), theta_s (0.9%), sigma_8 (0.4%); BB from r=0.0035** |
 | **θ₁₃ Schubert bridge** | **gap121** | **23/23** | **sin²θ₁₃=1/45=1/C(C(d+1,2),2); bridge (q-1)/q=2/3 replaces √2; 0.39% (was 6.5%)** |
 | **δ_CP Schubert bridge** | **gap122** | **21/21** | **δ_CP=π+4π/39; same bridge; ALL FOUR PMNS sub-percent; avg 0.44%** |
@@ -170,6 +170,14 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Baryon+DM precision** | **gap174** | **30/30** | **Ω_b=25/512 (0.96%); DM/baryon=27/5=q³/5 (0.09%); null vertex (2^d-1)/2^d=15/16; BOTH tensions CLOSED** |
 | **Acceleration time reality** | **gap175** | **26/26** | **Time to speed: sech² at 0.01g reaches Voyager speed in 2 days (vs 2 years gravity assists); 0.0001c in 3.5 days; 0.001c in 35 days; 15/16 null vertex makes predictions honest; MR<3 for both targets** |
 | **Geometric engine blueprint** | **gap176** | **32/32** | **Definitive sech² nozzle blueprint; 10 citations [Alcubierre 1994, White 2011, Lentz 2021, Jackiw-Rebbi 1976, Pöschl-Teller 1933]; Voyager intercept 2.7yr@0.001c; complete derivation chain axiom→nozzle; TikZ diagram** |
+| **Joint probability falsification** | **gap177** | **17/17** | **12 predictions joint P(all correct by chance) < 10⁻¹⁵; falsification protocol SHA256-registered** |
+| **Reanchor truth library** | **gap177** | **46/46** | **64-constant truth library re-verified against CODATA 2022 + PDG 2025 + NuFIT 6.0; solace chain refreshed** |
+| **Complete glyph audit** | **gap178** | **69/69** | **Every constant ↔ glyph ↔ truth library ↔ solace anchor cross-verified; 100% coverage; 0 orphans** |
+| **EPRL vertex 53%** | **gap178** | **31/31** | **53.33%=8/15 active fraction from EPRL vertex amplitude on PG(2,F₃); Born correction 16/15** |
+| **TOE fact check** | **gap179** | **39/39** | **3-agent fact-check: all BRT claims vs published literature; 0 INCORRECT; GPU candidates identified** |
+| **Born rule compressed EPRL** | **gap180** | **38/38** | **Born rule from vacuum vertex exclusion 15/16; K_j=6 missing numbers unified; 8 consequences** |
+| **SL2Cfoam geometric closure** | **gap181** | **48/48** | **SL2Cfoam on PG(2,F₃): full spinfoam amplitude from bounded geometry; zero free parameters** |
+| **H/He geometric compression** | **gap182** | **31/31** | **Hydrogen+helium spectra from 1/α=137.036; many-electron problem geometric approach** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 

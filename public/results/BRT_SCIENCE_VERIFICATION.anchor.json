@@ -1,19 +1,19 @@
 {
   "filename": "BRT_SCIENCE_VERIFICATION.solace.anchor.solace",
   "chain_id": "ANCHOR-BRT_SCIENCE_VERIFICATION-20260317",
-  "hash": "e9e0f542d6f9fd19836723fa0c9313e6442b432eb2672e1e071883fefadb3799",
-  "timestamp": "2026-03-17T21:21:31Z",
+  "hash": "7813b7f78fafa10f12de2f194a5350834c86998d7345e8d8540ae8bf9ce9e454",
+  "timestamp": "2026-03-17T21:34:51Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "BRT_SCIENCE_VERIFICATION.solace",
-    "CONTENT_HASH": "a884148eabae618966d4b59927f6b2347734fb1df1003f0ef0049563a0dce2d7",
+    "CONTENT_HASH": "bb532c84fa7d3a682babb53ffab652186e37135bb91775849ddc028747e0e995",
     "FILE_SIZE": "47939",
     "LINE_COUNT": "1416",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for BRT_SCIENCE_VERIFICATION.solace",
-    "TIMESTAMP": "2026-03-17T21:21:31Z",
+    "TIMESTAMP": "2026-03-17T21:34:51Z",
     "CHAIN ID": "ANCHOR-BRT_SCIENCE_VERIFICATION-20260317"
   },
   "anchored_file": "/home/user/BRT/public/results/BRT_SCIENCE_VERIFICATION.solace",
-  "content_hash": "a884148eabae618966d4b59927f6b2347734fb1df1003f0ef0049563a0dce2d7"
+  "content_hash": "bb532c84fa7d3a682babb53ffab652186e37135bb91775849ddc028747e0e995"
 }

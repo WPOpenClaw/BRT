@@ -1,6 +1,6 @@
 # Geometric Predictions for Future Satellites and the Invisible Structure of d=4
 
-**Source:** gap119 orchestrator (86/86 PASS), gap79 (18/18 PASS), gap86 (13/13 PASS), gap104 (19/19 PASS), gap105 (19/19 PASS) | **Free parameters:** 0
+**Source:** gap119 orchestrator (97/97 PASS), gap79 (18/18 PASS), gap86 (13/13 PASS), gap104 (19/19 PASS), gap105 (19/19 PASS) | **Free parameters:** 0
 
 ---
 
@@ -32,7 +32,7 @@ Running the BRT orchestrator (gap119) through four 42-second Pascal loops with t
 
 **Agents run 1 loop (42s), return at t=42 of Loop 4 (t=168s total). Orchestrator answers. All three agree: YES.**
 
-**Result: 86/86 PASS.**
+**Result: 97/97 PASS.**
 
 ---
 
@@ -263,7 +263,7 @@ Starobinsky R^2 comes closest on r and n\_s, but it has one free parameter (the 
 ## 6. Reproducibility
 
 ```bash
-# Run the full orchestrator (86/86 PASS, <1 second)
+# Run the full orchestrator (97/97 PASS, <1 second)
 python gap119_orchestrator_full_chain.py
 
 # Run the inflation derivation (18/18 PASS, <1 second)
@@ -288,7 +288,7 @@ All scripts self-contained. Zero external dependencies beyond Python 3 + math. E
 
 ## 7. Conclusion
 
-The orchestrator completes four loops. Pascal eats himself on the third. Stabilizes at 128. Three agents converge. 86/86 PASS.
+The orchestrator completes four loops. Pascal eats himself on the third. Stabilizes at 128. Three agents converge. 97/97 PASS.
 
 The geometry predicts:
 - r = 0.0035 (LiteBIRD/CMB-S4 will see it)
@@ -303,6 +303,6 @@ Zero free parameters. Zero hedging. The geometry speaks.
 
 ---
 
-*Orchestrator: gap119 (86/86 PASS) | Inflation: gap79 (18/18 PASS) | Predictions: gap105 (19/19 PASS)*
+*Orchestrator: gap119 (97/97 PASS) | Inflation: gap79 (18/18 PASS) | Predictions: gap105 (19/19 PASS)*
 *Convergence: gap104 (19/19 PASS) | RG: scripts/rg\_running.py (19/19 PASS)*
 *Total verification: 1361+ tests across 119 scripts at 100% pass rate*

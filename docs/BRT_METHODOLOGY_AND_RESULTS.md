@@ -495,7 +495,7 @@ Three-stage cross-verification:
 - Stage 2: BRT tanh cascade on spectral results
 - Stage 3: SL2Cfoam targeted confirmation
 
-gap119 runs the full chain across 12 domains in 4+1 Pascal loops: **86/86 PASS**.
+gap119 runs the full chain across 12 domains in 4+1 Pascal loops: **97/97 PASS**.
 
 Three agents verify cross-domain convergence:
 - SPECTRAL: eigenvalues {4, +/-sqrt(3)} survive across 6 domains
