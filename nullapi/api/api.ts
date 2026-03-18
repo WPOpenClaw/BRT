@@ -1135,7 +1135,7 @@ app.get('/api/providers', async (_req, res) => {
 });
 
 // -------------------------------------------------------------------
-// Pipeline results: serve JSON from src/data/python-results/ live
+// Pipeline results: serve JSON from web/data/python-results/ live
 // -------------------------------------------------------------------
 const RESULTS_DIR = path.join(__dirname, '..', 'src', 'data', 'python-results');
 const sseClients = new Set<Response>();

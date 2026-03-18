@@ -120,7 +120,7 @@ python scripts/verify_data.py
 This checks:
 - `Pantheon+SH0ES.dat` — 1701 SNe Ia, column structure, MD5 checksum
 - `Pantheon+SH0ES_STAT+SYS.cov.gz` — gzip integrity (10 MB compressed, 32 MB uncompressed)
-- JSON export files in `src/data/python-results/`
+- JSON export files in `web/data/python-results/`
 
 ---
 

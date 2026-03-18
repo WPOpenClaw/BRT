@@ -1,5 +1,5 @@
 [project]
-name = "brt-explorer"
+name = "nullapi"
 version = "0.1.0"
 description = "Bounded Resonance Theory — analysis scripts and data export pipeline"
 requires-python = ">=3.10"

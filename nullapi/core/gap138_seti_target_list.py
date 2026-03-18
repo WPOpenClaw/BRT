@@ -931,7 +931,7 @@ if __name__ == "__main__":
 
     # Export frontend JSON
     export_data = export_frontend_json(ranked, k220d, pred_hash)
-    json_path = "src/data/python-results/seti-target-list.json"
+    json_path = "web/data/python-results/seti-target-list.json"
     with open(json_path, "w") as f:
         json.dump(export_data, f, indent=2)
     print(f"\n  Frontend JSON exported to: {json_path}")

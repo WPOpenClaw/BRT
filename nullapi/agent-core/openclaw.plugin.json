@@ -2,7 +2,7 @@
   "id": "brt-physics",
   "name": "BRT Physics",
   "description": "Bounded Resonance Theory — 470+ anchored constants, pipeline orchestration, truth library verification",
-  "version": "0.2.0",
+  "version": "0.1.0",
   "skills": ["brt"],
   "configSchema": {
     "type": "object",

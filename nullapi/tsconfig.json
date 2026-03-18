@@ -23,5 +23,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src", "server", "video", "vite.config.ts", "vitest.config.ts"]
+  "include": ["web", "api", "agent-core", "orchestrator", "vite.config.ts"]
 }

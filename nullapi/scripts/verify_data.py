@@ -6,7 +6,7 @@ Checks:
   1. Pantheon+SH0ES.dat: row count, column structure, calibrator distribution
   2. Pantheon+SH0ES_STAT+SYS.cov.gz: file exists, gzip integrity
   3. MD5 checksum of .dat file
-  4. JSON export files in src/data/python-results/
+  4. JSON export files in web/data/python-results/
 
 Usage:
     python scripts/verify_data.py
@@ -144,7 +144,7 @@ def verify_all(quiet=False):
     # ── 3. JSON export files ─────────────────────────────────────────
 
     if not quiet:
-        print("\nJSON exports (src/data/python-results/)")
+        print("\nJSON exports (web/data/python-results/)")
 
     for fname in EXPECTED_JSON_FILES:
         fpath = os.path.join(json_dir, fname)

@@ -7,7 +7,7 @@ Usage:
     python scripts/export_truth_library.py
 
 Output:
-    src/data/python-results/truth-library.json
+    web/data/python-results/truth-library.json
 """
 
 import json
