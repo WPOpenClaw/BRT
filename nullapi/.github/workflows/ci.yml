@@ -91,7 +91,7 @@ jobs:
         run: pip install numpy scipy sympy mpmath
 
       - name: Run M* propagator tests
-        run: python test_mstar_propagator.py
+        run: python core/test_mstar_propagator.py
 
   symbolic-verify:
     runs-on: ubuntu-latest

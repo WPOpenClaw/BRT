@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_RESULTS = ROOT / "public" / "results"
-OUTPUT = ROOT / "src" / "data" / "python-results" / "truth-library.json"
+OUTPUT = ROOT / "web" / "data" / "python-results" / "truth-library.json"
 
 # Phase assignments for display grouping
 PHASE_MAP = {
