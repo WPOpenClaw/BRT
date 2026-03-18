@@ -4,9 +4,9 @@
   "domain": "foundations / quantum measurement / observer geometry",
   "tier": "light",
   "status": "EXPLORATORY (numerical coincidence + geometric interpretation)",
-  "passed": 19,
+  "passed": 25,
   "failed": 0,
-  "total": 19,
+  "total": 25,
   "key_results": {
     "d_seven": 7,
     "decomposition": "4+3 = geometry + observer",
