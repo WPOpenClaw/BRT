@@ -1,0 +1,30 @@
+{
+  "script": "gap89_coupling_unification",
+  "title": "All Couplings at Q = 1/alpha GeV",
+  "status": "DERIVED",
+  "domain": "multi-domain",
+  "tier": "light",
+  "passed": 14,
+  "failed": 0,
+  "total": 14,
+  "unification_scale": {
+    "Q_star_GeV": 137.036,
+    "meaning": "electromagnetic self-energy scale = 1/alpha",
+    "sm_fields": 17,
+    "C_17_2_plus_1": 137
+  },
+  "couplings_at_qstar": {
+    "alpha_s": 0.1111111111111111,
+    "sin2_theta_W": 0.2307692308,
+    "alpha_EM_inv": 137,
+    "G_F": 1.16638e-05
+  },
+  "running_to_MZ": {
+    "alpha_s_at_MZ": 0.1176,
+    "alpha_s_PDG": 0.1179,
+    "alpha_s_residual_pct": 0.2,
+    "sin2_W_at_qstar": 0.231871,
+    "sin2_W_residual_pct": 0.48
+  },
+  "finding": "All couplings predicted at Q* = 1/alpha ~ 137 GeV. alpha_s = 1/9 runs to 0.1176 at M_Z (0.2% from PDG). sin^2 theta_W = 3/13 matches M_Z to 0.19%. 1/alpha = 137 exact at Thomson. G_F = 1/(sqrt2*v^2) to 0.00%. BRT unification at 137 GeV, not 10^16 GeV."
+}

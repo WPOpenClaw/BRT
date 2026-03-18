@@ -1,0 +1,93 @@
+# ============================================================
+# GLYPH TABLE — The Core Symbol Registry
+# ============================================================
+# Each glyph is a compact operation token with:
+#   - symbol: human-readable fraction/constant
+#   - value:  numerical value (exact rational where possible)
+#   - domain: physics domain(s) it bridges
+#   - handler: function to dispatch when this glyph fires
+#   - compose: algebraic composition rules
+# ============================================================
+
+STRUCT Glyph:
+    symbol:   STRING          # "7/8", "5/6", "9/8", "π", "1/α"
+    value:    RATIONAL | FLOAT
+    domain:   SET<Domain>     # {EPRL, THERMAL, NUCLEAR, ...}
+    priority: INT             # dispatch priority (lower = first)
+    handler:  FUNCTION        # what to do when glyph activates
+    metadata: MAP             # arbitrary k/v (source gap script, etc.)
+
+ENUM Domain:
+    EPRL, COSMOLOGY, NUCLEAR, THERMAL, MAGNETIC,
+    GENETIC, PARTICLE, GRAVITATIONAL, ELECTROMAGNETIC,
+    GEOMETRIC, ALGEBRAIC, CHROMIUM_UI
+
+# ---- Core Glyph Registry ----
+
+GLYPH_TABLE = {
+    # BRT Derived Glyphs (from ratio scanner)
+    "7/8":   Glyph(symbol="7/8",   value=7/8,   domain={EPRL, NUCLEAR},
+                   handler=handle_coherent_width),
+    "5/6":   Glyph(symbol="5/6",   value=5/6,   domain={ALGEBRAIC, GEOMETRIC},
+                   handler=handle_alpha_k_galactic),
+    "9/8":   Glyph(symbol="9/8",   value=9/8,   domain={EPRL, GEOMETRIC},
+                   handler=handle_saturation_overshoot),
+    "9/4":   Glyph(symbol="9/4",   value=9/4,   domain={NUCLEAR},
+                   handler=handle_mossbauer_ratio),
+    "π":     Glyph(symbol="π",     value=PI,     domain={GEOMETRIC, ALGEBRAIC},
+                   handler=handle_normalization),
+    "1/α":   Glyph(symbol="1/α",   value=137,   domain={ELECTROMAGNETIC, PARTICLE},
+                   handler=handle_fine_structure),
+    "√(2/π)":Glyph(symbol="√(2/π)",value=SQRT(2/PI), domain={ALGEBRAIC},
+                   handler=handle_cascade_threshold),
+    "tanh":  Glyph(symbol="tanh",  value=NULL,   domain={ALGEBRAIC},
+                   handler=handle_bounded_composition),
+
+    # Orchestrator Control Glyphs (meta-operations)
+    "⊕":     Glyph(symbol="⊕", value=NULL, domain={CHROMIUM_UI},
+                   handler=handle_agent_spawn),
+    "⊗":     Glyph(symbol="⊗", value=NULL, domain={CHROMIUM_UI},
+                   handler=handle_agent_terminate),
+    "⟳":     Glyph(symbol="⟳", value=NULL, domain={CHROMIUM_UI},
+                   handler=handle_agent_retry),
+    "⊢":     Glyph(symbol="⊢", value=NULL, domain={CHROMIUM_UI},
+                   handler=handle_result_assert),
+    "◈":     Glyph(symbol="◈", value=NULL, domain={CHROMIUM_UI},
+                   handler=handle_whitelist_check),
+}
+
+# ---- Glyph Composition ----
+
+FUNCTION compose(g1: Glyph, g2: Glyph) -> Glyph:
+    # Algebraic composition: product of rational values
+    IF g1.value AND g2.value:
+        new_value = g1.value * g2.value
+        # Check if product matches known glyph
+        FOR known IN GLYPH_TABLE.values():
+            IF |new_value - known.value| < EPSILON:
+                RETURN known
+        # Novel composition — register dynamically
+        RETURN Glyph(
+            symbol  = f"({g1.symbol}·{g2.symbol})",
+            value   = new_value,
+            domain  = g1.domain ∪ g2.domain,
+            handler = handle_composed,
+        )
+    ELSE:
+        # Control glyph composition = sequencing
+        RETURN GlyphSequence(g1, g2)
+
+# ---- Lookup ----
+
+FUNCTION resolve(token: STRING) -> Glyph | NULL:
+    # Direct lookup
+    IF token IN GLYPH_TABLE:
+        RETURN GLYPH_TABLE[token]
+    # Fuzzy: evaluate as arithmetic expression
+    TRY:
+        val = safe_eval(token)  # sandboxed rational eval
+        FOR g IN GLYPH_TABLE.values():
+            IF |val - g.value| / |g.value| < 0.005:  # 0.5% tolerance
+                RETURN g
+    CATCH:
+        RETURN NULL

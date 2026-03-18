@@ -1,0 +1,53 @@
+{
+  "script": "gap141_nufit6_geometric_mass_spectrum.py",
+  "status": "DERIVED",
+  "tests_passed": 34,
+  "tests_total": 34,
+  "geometric_inputs": {
+    "sigma_mnu_eV": 0.06217,
+    "emergence_threshold": 0.7978845608028654,
+    "dm2_21_eV2": 7.41e-05,
+    "bridge_factor": 0.666667
+  },
+  "predicted_masses_eV": {
+    "m1": 0.00333,
+    "m2": 0.00923,
+    "m3": 0.0496,
+    "sum": 0.06217
+  },
+  "predicted_dm2_31_eV2": 0.0024491,
+  "dm2_31_deviation_pct": 2.46,
+  "m3_over_sigma": {
+    "nufit_52": 0.7984,
+    "nufit_60": 0.8074,
+    "brt_geometric": 0.7978845608028654,
+    "average": 0.8029
+  },
+  "pmns_brt_vs_nufit60": {
+    "theta12_deg": {
+      "brt": 33.35,
+      "nf6": 33.65,
+      "dev_pct": 0.88
+    },
+    "theta23_deg": {
+      "brt": 49.42,
+      "nf6": 48.5,
+      "dev_pct": 1.9
+    },
+    "theta13_deg": {
+      "brt": 8.57,
+      "nf6": 8.52,
+      "dev_pct": 0.62
+    },
+    "delta_cp_deg": {
+      "brt": 198.46,
+      "nf6": 177.0,
+      "sigma": 1.07
+    }
+  },
+  "nufit_version_comparison": {
+    "closer_to_brt": 0,
+    "total_params": 4,
+    "straddle_emergence": false
+  }
+}

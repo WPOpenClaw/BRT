@@ -1,0 +1,68 @@
+{
+  "script": "gap49_brt_blackhole.py",
+  "description": "Universe as BRT Black Hole + Truth Loop",
+  "pass_count": 10,
+  "total_count": 10,
+  "key_values": {
+    "z_NP_cpt_boundary": 22.76785131592449,
+    "delta_s_lqg_z1100": 1.3026641206851337e-57,
+    "delta_s_lqg_z1e10": 3.565754777657316e-47,
+    "z_at_delta_s_0p999999999": 9.230651427597086e+40,
+    "sigma_emergence": 1.0986122886681098,
+    "truth_loop_links": 8,
+    "truth_loop_derived_links": 5,
+    "alpha_k": 0.875
+  },
+  "tests": [
+    {
+      "name": "Hierarchy bridge reaches DeltaS = 1 at z_NP (CPT boundary)",
+      "status": "PASS",
+      "detail": "z_NP = 22.8 (derived)"
+    },
+    {
+      "name": "DeltaS_LQG \u2192 1 as z \u2192 bounce (256-bit precision)",
+      "status": "PASS",
+      "detail": "DeltaS(0.999\u00d7z_bounce) = 0.9985003751"
+    },
+    {
+      "name": "Universe interior has DeltaS < 1 everywhere",
+      "status": "PASS",
+      "detail": "DeltaS < 1 at all observed redshifts"
+    },
+    {
+      "name": "Boundary (bounce) has DeltaS = 1 (BRT horizon)",
+      "status": "PASS",
+      "detail": "DeltaS(z=1e41) = 1.0000000000, T^c \u2192 \u221e"
+    },
+    {
+      "name": "Bounce is at infinite Poincar\u00e9 distance",
+      "status": "PASS",
+      "detail": "d_P(0.999\u00d7z_bounce) = 3.5975, \u2192 \u221e at bounce"
+    },
+    {
+      "name": "Truth loop closes: PT blocks \u2282 Pascal C(n,k)",
+      "status": "PASS",
+      "detail": "p=C(4,2)=6, d=C(5,2)=10, sum(row5)=32=2^5"
+    },
+    {
+      "name": "alpha_k = 7/8 derivable from combinatorics",
+      "status": "PASS",
+      "detail": "alpha_k = (2j+1)/(2j+2) at j=3 = 0.875"
+    },
+    {
+      "name": "Loop has >= 5 derived (non-free) links",
+      "status": "PASS",
+      "detail": "5/8 links are derived or definitional"
+    },
+    {
+      "name": "tanh \u2248 sigma for small sigma (linearity of local physics)",
+      "status": "PASS",
+      "detail": "tanh(0.05) = 0.04995837, error = 8.33e-04"
+    },
+    {
+      "name": "Emergence at sigma = arctanh(0.8) is finite",
+      "status": "PASS",
+      "detail": "sigma_emergence = 1.0986 (reachable, not asymptotic)"
+    }
+  ]
+}

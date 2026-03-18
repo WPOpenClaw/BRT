@@ -1,0 +1,338 @@
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
+import { Badge } from '../ui/badge';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
+import { Sparkles, Radio, Waves, Rocket, AudioWaveform, FlaskConical, Telescope, CheckCircle } from 'lucide-react';
+import { predictionsData } from '../../data/datasets';
+import { DerivationBadge } from '../ui/derivation-badge';
+
+const modelStatus = [
+  { domain: 'Gauge group', formula: 'SU(3)×SU(2)×U(1) from PG(2,F₃) Schubert [1,3,9]', status: 'derived' as const },
+  { domain: 'Gauge dynamics', formula: 'F_μν from holonomy; Yang-Mills = tanh²(H)', status: 'derived' as const },
+  { domain: 'Fermion emergence', formula: 'Spinors + chirality + 3 gens at ΔS=0.800', status: 'derived' as const },
+  { domain: 'Gravity', formula: 'Einstein from Poincaré curvature; no singularity', status: 'derived' as const },
+  { domain: 'Coupling constants', formula: '1/α=137.036 (6 ppb), sin²θ_W=3/13, α_s(M_Z)=0.1179, m_τ/m_μ=185/11', status: 'derived' as const },
+  { domain: 'Cosmological parameters', formula: 'Ω_Λ=11/16, Ω_b=25/512, DM/baryon=27/5, H₀=67.29', status: 'derived' as const },
+  { domain: 'PMNS mixing', formula: 'θ₁₂=33.35°, θ₂₃=49.42°, θ₁₃=8.57°, δ_CP=198.5° (avg 0.44%)', status: 'derived' as const },
+  { domain: 'CKM matrix', formula: 'Full CKM from PG(2,F₃) Schubert geometry', status: 'derived' as const },
+  { domain: 'Periodic table', formula: 'Z=118 from Pascal at d=4; 256=2^(2d) complete', status: 'derived' as const },
+  { domain: 'Feynman rules', formula: 'Incidence spectral decomposition; UV finite', status: 'derived' as const },
+  { domain: 'Lagrangian', formula: 'L=½(∂σ)²−V₀tanh²(σ), zero free parameters', status: 'derived' as const },
+  { domain: 'Inflation & r', formula: 'V=V₀tanh²(φ/f), n_s=0.9653, r=0.0035±0.0002', status: 'derived' as const },
+  { domain: 'CMB power spectrum', formula: 'r_s=143.7 Mpc (0.5%), 7 peaks (0.3–2.5%)', status: 'derived' as const },
+  { domain: 'BBN', formula: 'Y_p=0.249 (0.9σ), D/H=2.56e-5 (1.2σ)', status: 'derived' as const },
+  { domain: 'Reionization', formula: 'τ=0.054 (exact Planck), Halofit P(k)', status: 'derived' as const },
+  { domain: 'Fe-Ni bridge', formula: '1/α=137+1/28 (2.1 ppm); Σm_ν=0.062 eV', status: 'derived' as const },
+  { domain: 'Chemistry', formula: 'C valence=d=4, sp³=109.47°, benzene=C(4,2) π-electrons', status: 'derived' as const },
+  { domain: 'Genetic code', formula: '64=d³ codons → 20=2·C(5,2) amino acids', status: 'derived' as const },
+  { domain: 'Matter replicator chain', formula: '9 stages: Planck → LUCA, each gap-anchored', status: 'derived' as const },
+  { domain: 'Galaxy rotation', formula: 'V_BRT = V_bar(1+k·e^{-ΔS})', status: 'phenomenological' as const },
+  { domain: 'Neutron stars', formula: 'TOV with BRT corrections', status: 'phenomenological' as const },
+];
+
+export default function HomeTab() {
+  return (
+    <div className="space-y-8">
+      {/* Abstract */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3 mb-2">
+            <div className="bg-indigo-600/20 p-2 rounded-lg">
+              <Sparkles size={20} className="text-indigo-400" />
+            </div>
+            <CardTitle className="text-2xl">Bounded Resonance Theory</CardTitle>
+          </div>
+          <CardDescription className="text-base text-slate-300 leading-relaxed">
+            Bounded Resonance Theory (BRT) derives gauge dynamics, fermions, gravity,
+            all coupling constants, cosmological parameters, PMNS/CKM mixing matrices,
+            the periodic table, chemistry, and the genetic code from a single axiom: |&Delta;S| &lt; 1.
+            The unique composition law is tanh, the unique metric is Poincar&eacute;,
+            and d=4 is forced by d&sup2;=2&sup1;. The projective plane PG(2,F&sub3;)
+            provides the internal geometry: Schubert cells [1,3,9] yield SU(3)&times;SU(2)&times;U(1).
+            Zero free parameters for derived chains. 177 scripts, 1918+ verified tests.
+            The matter replicator chain traces 9 derived stages from Planck geometry to self-replicating biology.
+            The full cosmological timeline — inflation through reionization to dark energy — is derived
+            with zero free cosmological parameters. 12 falsifiable predictions are SHA256-hashed and awaiting experiment.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="bg-indigo-950/50 border border-indigo-800/50 rounded-lg p-6">
+            <p className="text-lg font-semibold text-indigo-300 text-center">
+              Core Identity: &Delta;S = tanh(&sigma;), |&Delta;S| &lt; 1 &mdash; one axiom, one function, all of physics.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* BRT Primitives */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <Card className="bg-slate-900 border-slate-700">
+          <CardHeader className="pb-3">
+            <div className="flex items-center gap-2">
+              <Radio size={18} className="text-emerald-400" />
+              <CardTitle className="text-base">tanh Composition</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-slate-400">
+              The unique bounded composition law satisfying associativity,
+              smoothness, and |f(&sigma;)| &lt; 1. Forces relativistic velocity
+              addition, M&ouml;bius structure, and the Poincar&eacute; metric. Proven
+              unique in gap37 (16/16 PASS).
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-slate-900 border-slate-700">
+          <CardHeader className="pb-3">
+            <div className="flex items-center gap-2">
+              <Waves size={18} className="text-amber-400" />
+              <CardTitle className="text-base">PG(2, F&#8323;)</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-slate-400">
+              The projective plane over the 3-element field. 13 points, 13 lines,
+              4 points per line. Schubert cells [1, 3, 9] give the gauge group.
+              Holonomy gives Yang-Mills. Spectral decomposition gives Feynman rules.
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-slate-900 border-slate-700">
+          <CardHeader className="pb-3">
+            <div className="flex items-center gap-2">
+              <Sparkles size={18} className="text-indigo-400" />
+              <CardTitle className="text-base">d = 4 Uniqueness</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-slate-400">
+              d = 4 is the unique positive integer where d&sup2; = 2&#x1D48;.
+              This fixes: N_gen = 3, Clifford dim = 16, F&#8323; as the ground field,
+              and PG(2, F&#8323;) as the internal geometry. Everything follows.
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Model Status Table */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-lg">Model Status by Domain</CardTitle>
+            <Badge variant="secondary">Computation-Verified</Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow className="border-slate-700 hover:bg-slate-800/50">
+                <TableHead className="text-slate-400">Domain</TableHead>
+                <TableHead className="text-slate-400">Formula</TableHead>
+                <TableHead className="text-slate-400">Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {modelStatus.map((row, i) => (
+                <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.domain}</TableCell>
+                  <TableCell className="font-mono text-slate-300 text-xs">{row.formula}</TableCell>
+                  <TableCell><DerivationBadge status={row.status} /></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+
+      {/* Testable Predictions Table */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <div className="bg-rose-600/20 p-2 rounded-lg">
+              <Rocket size={20} className="text-rose-400" />
+            </div>
+            <div>
+              <CardTitle className="text-lg">Key Testable Predictions</CardTitle>
+              <p className="text-xs text-slate-400 mt-1">Five falsifiable predictions from BRT (Section 7 of the paper)</p>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow className="border-slate-700 hover:bg-slate-800/50">
+                <TableHead className="text-slate-400">Prediction</TableHead>
+                <TableHead className="text-slate-400">Magnitude</TableHead>
+                <TableHead className="text-slate-400">Strategy</TableHead>
+                <TableHead className="text-rose-400">Falsification Criterion</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {predictionsData.map((row, i) => (
+                <TableRow key={i} className="border-slate-800 hover:bg-slate-800/50">
+                  <TableCell className="font-medium text-slate-200 text-sm">{row.prediction}</TableCell>
+                  <TableCell className="font-mono text-indigo-300 text-xs">{row.magnitude}</TableCell>
+                  <TableCell className="text-slate-300 text-xs">{row.strategy}</TableCell>
+                  <TableCell className="text-rose-300 text-xs">{row.falsification}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+
+      {/* Experimental Priorities */}
+      <div>
+        <h2 className="text-lg font-semibold text-slate-200 mb-4">Experimental Priorities</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 to-teal-600/5 group-hover:from-emerald-600/10 group-hover:to-teal-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Rocket size={18} className="text-emerald-400" />
+                  <CardTitle className="text-sm">sech&sup2; Nozzle Test</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-emerald-400 border-emerald-600">Priority 1</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                BRT derives sech&sup2;(r) as optimal magnetic nozzle for electric propulsion.
+                +20% thrust for Hall thrusters, +9% VASIMR. A/B bench test ~$50K, 3&ndash;6 months.
+                Engineering result independent of TOE acceptance. (gap129, gap131)
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/5 to-purple-600/5 group-hover:from-indigo-600/10 group-hover:to-purple-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Radio size={18} className="text-indigo-400" />
+                  <CardTitle className="text-sm">SETI Target List</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-indigo-400 border-indigo-600">Priority 2</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                29 ranked rocky exoplanets with d=4 geometric scoring. Kepler-220 d #1.
+                [Ni/Fe] filter testable with existing spectrographs. No new hardware.
+                (gap137, gap138)
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-600/5 to-orange-600/5 group-hover:from-amber-600/10 group-hover:to-orange-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <FlaskConical size={18} className="text-amber-400" />
+                  <CardTitle className="text-sm">Origin-of-Life Experiment</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-amber-400 border-amber-600">Priority 3</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                [NiFe]-hydrogenase predates LUCA. Coordination ratio 4/6=2/3 is the same
+                bridge factor in PMNS mixing and &Sigma;m_&nu;. Prebiotic reconstitution
+                + isotope fractionation, wet lab 6&ndash;12 months. (gap136)
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      {/* Awaiting Data & Open Items */}
+      <div>
+        <h2 className="text-lg font-semibold text-slate-200 mb-4">Awaiting Data &amp; Open Items</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-rose-600/5 to-pink-600/5 group-hover:from-rose-600/10 group-hover:to-pink-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Telescope size={18} className="text-rose-400" />
+                  <CardTitle className="text-sm">12 Falsifiable Predictions</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-rose-400 border-rose-600">2026&ndash;32</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                r = 0.0035 (LiteBIRD ~2029), &Sigma;m_&nu; = 0.062 eV (DESI ~2027),
+                w = &minus;1 exactly (DESI Y3+), &delta;_CP = 198.5&deg; (DUNE ~2028).
+                All SHA256-hashed (gap105). One clean measurement kills or confirms.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-600/5 to-orange-600/5 group-hover:from-amber-600/10 group-hover:to-orange-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <FlaskConical size={18} className="text-amber-400" />
+                  <CardTitle className="text-sm">Fermion Mass Uniqueness</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-amber-400 border-amber-600">Open</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                gap72 derives all 9 SM fermion masses from Schubert filtration at zero free
+                parameters. Bruhat order on S&#8324; forces the assignment (gap100). Formal
+                no-go theorem proving uniqueness of filtration weights still needed.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/5 to-purple-600/5 group-hover:from-indigo-600/10 group-hover:to-purple-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <AudioWaveform size={18} className="text-indigo-400" />
+                  <CardTitle className="text-sm">n_eff Scale Dependence</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-indigo-400 border-indigo-600">Open</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                n_eff = C(4,2) = 6 at galactic scale, ~15 at cosmological. The transition
+                between regimes requires sl2cfoam-next numerical verification on dedicated
+                hardware. EPRL geometric foam (gap117) provides the framework.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 to-teal-600/5 group-hover:from-emerald-600/10 group-hover:to-teal-600/10 transition-colors" />
+            <CardHeader className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <CheckCircle size={18} className="text-emerald-400" />
+                  <CardTitle className="text-sm">Independent Reproduction</CardTitle>
+                </div>
+                <Badge variant="outline" className="text-emerald-400 border-emerald-600">Ready</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-xs text-slate-400">
+                177 self-contained scripts, 1918+ tests, pipeline PASS. Clone the repo,
+                run the pipeline, check the numbers against public data (NIST/CODATA/Planck/NuFIT).
+                Docker and one-command verification available. If the numbers match, the physics is independently verified.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

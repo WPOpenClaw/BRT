@@ -1,0 +1,260 @@
+# ============================================================
+# GLYPH ORCHESTRATOR — Core Engine
+# ============================================================
+# Receives glyph sequences, dispatches to agents, manages
+# lifecycle, enforces whitelist, logs to .solace chain.
+# ============================================================
+
+IMPORT glyph_table
+IMPORT whitelist_manager
+IMPORT agent_pool
+IMPORT audit_log
+IMPORT chromium_bridge
+
+# ---- Configuration ----
+
+CONFIG = {
+    max_concurrent_agents: 8,
+    glyph_dispatch_timeout_ms: 5000,
+    audit_chain: "orchestrator.solace",
+    websocket_port: 9876,
+    allowed_origins: ["chrome-extension://*"],
+}
+
+# ============================================================
+# 1. GLYPH PARSER — Token Stream from Input
+# ============================================================
+
+STRUCT GlyphToken:
+    glyph:    Glyph
+    args:     LIST<ANY>       # positional arguments
+    kwargs:   MAP<STRING,ANY> # named arguments
+    source:   STRING          # "chromium" | "api" | "cli" | "agent"
+    trace_id: UUID
+
+FUNCTION parse_glyph_stream(input: STRING) -> LIST<GlyphToken>:
+    """
+    Parse input into glyph tokens.
+    Input formats:
+        "7/8"                    → single glyph
+        "⊕ 7/8 gap28"          → spawn agent for 7/8 on gap28
+        "7/8 · 9/8 → ⊢"       → compose, then assert
+        "◈ arxiv.org → ⊕ search" → whitelist check, then spawn
+    """
+    tokens = []
+    parts = tokenize(input, delimiters=["·", "→", " "])
+
+    FOR part IN parts:
+        glyph = glyph_table.resolve(part)
+        IF glyph:
+            tokens.APPEND(GlyphToken(glyph=glyph, source=detect_source()))
+        ELSE IF is_argument(part):
+            # Attach as argument to previous glyph token
+            tokens.LAST.args.APPEND(part)
+
+    RETURN tokens
+
+# ============================================================
+# 2. DISPATCHER — Route Glyphs to Handlers
+# ============================================================
+
+STRUCT DispatchResult:
+    glyph:   Glyph
+    output:  ANY
+    status:  "OK" | "ERROR" | "BLOCKED" | "PENDING"
+    agent_id: UUID | NULL
+    duration_ms: INT
+
+FUNCTION dispatch(tokens: LIST<GlyphToken>) -> LIST<DispatchResult>:
+    results = []
+
+    # Sort by priority (control glyphs first)
+    tokens.SORT_BY(t => t.glyph.priority)
+
+    FOR token IN tokens:
+        # Pre-flight: whitelist check for external-facing glyphs
+        IF token.glyph.domain INTERSECTS {CHROMIUM_UI}:
+            IF NOT whitelist_manager.check(token):
+                results.APPEND(DispatchResult(
+                    glyph=token.glyph, status="BLOCKED",
+                    output="Blocked by whitelist policy"
+                ))
+                audit_log.record("BLOCKED", token)
+                CONTINUE
+
+        # Dispatch to handler
+        TRY:
+            start = NOW()
+            output = token.glyph.handler(token.args, token.kwargs)
+            elapsed = NOW() - start
+
+            result = DispatchResult(
+                glyph=token.glyph, output=output,
+                status="OK", duration_ms=elapsed
+            )
+            results.APPEND(result)
+            audit_log.record("DISPATCHED", token, result)
+
+        CATCH TimeoutError:
+            results.APPEND(DispatchResult(
+                glyph=token.glyph, status="ERROR",
+                output="Handler timeout"
+            ))
+            audit_log.record("TIMEOUT", token)
+
+        CATCH error:
+            results.APPEND(DispatchResult(
+                glyph=token.glyph, status="ERROR",
+                output=str(error)
+            ))
+            audit_log.record("ERROR", token, error)
+
+    RETURN results
+
+# ============================================================
+# 3. AGENT LIFECYCLE — Spawn, Monitor, Collect
+# ============================================================
+
+STRUCT Agent:
+    id:         UUID
+    glyph:      Glyph           # which glyph spawned it
+    task:       STRING           # e.g., "gap28 ratio scan"
+    status:     "RUNNING" | "DONE" | "FAILED" | "TERMINATED"
+    started_at: TIMESTAMP
+    result:     ANY
+    chromium_tab_id: INT | NULL  # if browser-bound
+
+FUNCTION handle_agent_spawn(args, kwargs) -> Agent:
+    """Handler for ⊕ glyph — spawn a new agent."""
+    task_glyph = args[0] IF args ELSE NULL
+    task_name  = args[1] IF len(args) > 1 ELSE "default"
+
+    # Resolve what kind of agent to spawn
+    IF task_glyph AND task_glyph.domain INTERSECTS {CHROMIUM_UI}:
+        # Browser agent — needs a Chromium tab
+        agent = spawn_browser_agent(task_glyph, task_name)
+    ELSE:
+        # Compute agent — runs gap scripts / ratio scans
+        agent = spawn_compute_agent(task_glyph, task_name)
+
+    agent_pool.register(agent)
+    RETURN agent
+
+FUNCTION spawn_browser_agent(glyph, task_name) -> Agent:
+    agent = Agent(
+        id=new_uuid(),
+        glyph=glyph,
+        task=task_name,
+        status="RUNNING",
+    )
+    # Request Chromium extension to open a sandboxed tab
+    tab_id = chromium_bridge.open_tab(
+        url=whitelist_manager.resolve_url(task_name),
+        profile="orchestrator-sandbox",
+        permissions=["read-dom", "click", "fill-form"],
+    )
+    agent.chromium_tab_id = tab_id
+    RETURN agent
+
+FUNCTION spawn_compute_agent(glyph, task_name) -> Agent:
+    agent = Agent(
+        id=new_uuid(),
+        glyph=glyph,
+        task=task_name,
+        status="RUNNING",
+    )
+    # Run in subprocess
+    ASYNC:
+        result = execute_gap_script(task_name, glyph)
+        agent.result = result
+        agent.status = "DONE"
+    RETURN agent
+
+FUNCTION handle_agent_terminate(args, kwargs):
+    """Handler for ⊗ glyph — terminate an agent."""
+    agent_id = args[0]
+    agent = agent_pool.get(agent_id)
+    IF agent.chromium_tab_id:
+        chromium_bridge.close_tab(agent.chromium_tab_id)
+    agent.status = "TERMINATED"
+    agent_pool.unregister(agent_id)
+
+# ============================================================
+# 4. RESULT AGGREGATION — Collect & Compose
+# ============================================================
+
+FUNCTION collect_results(agent_ids: LIST<UUID>) -> AggregatedResult:
+    """Gather results from multiple agents, detect glyph convergence."""
+    results = []
+    FOR id IN agent_ids:
+        agent = agent_pool.get(id)
+        AWAIT agent.status IN {"DONE", "FAILED"}
+        results.APPEND(agent.result)
+
+    # Check for glyph convergence across results
+    # (same pattern as gap28 cluster stability)
+    clusters = cluster_by_glyph(results)
+    stable = [c FOR c IN clusters IF c.survival_rate > 0.8]
+
+    RETURN AggregatedResult(
+        raw=results,
+        clusters=clusters,
+        stable_glyphs=stable,
+        convergence_index=len(stable) / len(clusters) IF clusters ELSE 0,
+    )
+
+FUNCTION cluster_by_glyph(results) -> LIST<Cluster>:
+    """
+    Apply ratio-scanner logic to agent outputs.
+    Same algorithm as gap20/gap28 but on orchestrator results.
+    """
+    all_ratios = compute_pairwise_ratios(results)
+    matches = []
+
+    FOR ratio IN all_ratios:
+        nearest = glyph_table.resolve(str(ratio))
+        IF nearest AND relative_error(ratio, nearest.value) < 0.005:
+            matches.APPEND(Match(ratio=ratio, glyph=nearest))
+
+    RETURN form_clusters(matches)
+
+# ============================================================
+# 5. MAIN EVENT LOOP
+# ============================================================
+
+FUNCTION main():
+    # Initialize subsystems
+    glyph_table.load()
+    whitelist_manager.load("config/whitelist.yaml")
+    audit_log.init(CONFIG.audit_chain)
+    agent_pool.init(max=CONFIG.max_concurrent_agents)
+
+    # Start WebSocket server for Chromium extension
+    ws_server = WebSocketServer(port=CONFIG.websocket_port)
+    ws_server.on_message = handle_ws_message
+
+    # Start API server for CLI/programmatic access
+    api_server = HTTPServer(port=3002)
+    api_server.route("POST /glyph", handle_api_glyph)
+    api_server.route("GET  /agents", handle_api_agents)
+    api_server.route("GET  /audit",  handle_api_audit)
+
+    PRINT("Glyph Orchestrator running")
+    PRINT(f"  WebSocket: ws://localhost:{CONFIG.websocket_port}")
+    PRINT(f"  API:       http://localhost:3002")
+    PRINT(f"  Glyphs:    {len(GLYPH_TABLE)} registered")
+    PRINT(f"  Whitelist: {whitelist_manager.count()} domains")
+
+    AWAIT_FOREVER()
+
+FUNCTION handle_ws_message(ws, message):
+    """Chromium extension sends glyph commands via WebSocket."""
+    tokens = parse_glyph_stream(message.data)
+    results = dispatch(tokens)
+    ws.send(serialize(results))
+
+FUNCTION handle_api_glyph(request):
+    """CLI/API sends glyph commands via HTTP."""
+    tokens = parse_glyph_stream(request.body.glyph)
+    results = dispatch(tokens)
+    RETURN json(results)

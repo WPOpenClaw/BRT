@@ -1,0 +1,49 @@
+{
+  "chain_id": "CTX-BOUNDED_DRIFT_FRAMEW-20260311",
+  "chain_prefix": "CTX-BOUNDED_DRIFT_FRAMEW",
+  "date": "20260311",
+  "block_count": 2,
+  "blocks": [
+    {
+      "filename": "chunk_000.md",
+      "chain_id": "CTX-BOUNDED_DRIFT_FRAMEW-20260311-001",
+      "hash": "e8cd4ae6b9798f741123a640643d70fb04964adc44a9e11e5d6eda5e909a7141",
+      "timestamp": "2026-03-11T23:06:16Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "BOUNDED_DRIFT_FRAMEWORK.md",
+        "CHUNK_INDEX": "0",
+        "CHUNK_TOTAL": "2",
+        "SECTIONS": "(preamble); Overview; 1. Bounded Drift as a Standalone Numerical Method; 2. M* Derivation Pipeline: Readiness Assessment; 3. Why BRT Can Fail and the Framework Still Succeeds; 4. Execution Plan: Normalization Audit \u2192 M*; 5. Current Position (updated 2026-03-03)",
+        "CHUNK_HASH": "f4ddbb71368b454eb02373085ff58cd34b06287fe8f4f9a5153c81f50a0951cf",
+        "CHUNK_SIZE": "19921",
+        "WHOLE_DOC_HASH": "5d6ee5dea31c4261a6a829c7c75897a4f6e51517406ad8f2bc842050f94e1400",
+        "STATUS": "SPLIT",
+        "TIMESTAMP": "2026-03-11T23:06:16Z",
+        "CHAIN ID": "CTX-BOUNDED_DRIFT_FRAMEW-20260311-001"
+      }
+    },
+    {
+      "filename": "chunk_001.md",
+      "chain_id": "CTX-BOUNDED_DRIFT_FRAMEW-20260311-002",
+      "hash": "0a202dd902b06253e311ce572fee8bb73cabb03e95b5572ae9b9dcda369ba0f2",
+      "timestamp": "2026-03-11T23:06:16Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "BOUNDED_DRIFT_FRAMEWORK.md",
+        "CHUNK_INDEX": "1",
+        "CHUNK_TOTAL": "2",
+        "SECTIONS": "6. Key Properties (Machine-Readable Summary); Related Documents",
+        "CHUNK_HASH": "4a51e6533dc2e40ccf043b06a77576f9e607be01c66182acf7b812b9558c7258",
+        "CHUNK_SIZE": "5006",
+        "WHOLE_DOC_HASH": "5d6ee5dea31c4261a6a829c7c75897a4f6e51517406ad8f2bc842050f94e1400",
+        "STATUS": "SPLIT",
+        "PREV_HASH": "e8cd4ae6b9798f741123a640643d70fb04964adc44a9e11e5d6eda5e909a7141",
+        "TIMESTAMP": "2026-03-11T23:06:16Z",
+        "CHAIN ID": "CTX-BOUNDED_DRIFT_FRAMEW-20260311-002"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-11T23:06:16.678121+00:00"
+}

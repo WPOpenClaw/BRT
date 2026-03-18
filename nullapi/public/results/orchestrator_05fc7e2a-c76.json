@@ -1,0 +1,29 @@
+{
+  "trace_id": "05fc7e2a-c76",
+  "glyph_sequence": "tanh \u00b7 \u2295 COSMOLOGY gap29 \u00b7 \u22a2",
+  "timestamp": "2026-03-10T12:14:52Z",
+  "tokens_parsed": 3,
+  "context": {
+    "context_glyph": "tanh",
+    "mode": "bounded_response",
+    "identity": "tanh\u00b2(\u03c3) + sech\u00b2(\u03c3) = 1"
+  },
+  "agents": {
+    "42e74ecd": {
+      "type": "COSMOLOGY",
+      "script": "gap29",
+      "status": "DONE",
+      "duration_ms": 1464,
+      "epistemic_warning": null
+    }
+  },
+  "convergent_glyphs": {},
+  "assertions": {
+    "run": true
+  },
+  "audit": {
+    "entries": 6,
+    "chain_valid": true,
+    "merkle_root": "62f98c561a771c4858b54615d911e11c4efbc1c85893fefd5bc50093cc3134b5"
+  }
+}

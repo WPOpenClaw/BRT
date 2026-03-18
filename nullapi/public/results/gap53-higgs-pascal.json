@@ -1,0 +1,50 @@
+{
+  "script": "gap53_higgs_pascal.py",
+  "title": "The Higgs Field in Pascal's Triangle",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "exploratory",
+  "passed": 17,
+  "failed": 0,
+  "total": 17,
+  "results": {
+    "higgs_vev_decomposition": {
+      "formula": "|S\u2084| \u00d7 C(5,2) + C(4,2) = 24\u00d710 + 6 = 246",
+      "measured": 246.22,
+      "pascal": 246,
+      "error_pct": 0.089
+    },
+    "higgs_mass_decomposition": {
+      "formula": "C(10,3) + C(4,2) - 1 = 120 + 6 - 1 = 125",
+      "measured": 125.25,
+      "pascal": 125,
+      "error_pct": 0.2
+    },
+    "fine_structure": {
+      "formula": "1/\u03b1 \u2248 C(17,2) + 1 = 136 + 1 = 137",
+      "measured": 137.035999,
+      "pascal": 137,
+      "note": "17 = SM particle count (12 fermions + 4 gauge + 1 Higgs)"
+    },
+    "z_boson_mass": {
+      "formula": "M_Z \u2248 C(14,2) = 91",
+      "measured": 91.1876,
+      "pascal": 91,
+      "error_pct": 0.206
+    },
+    "iron_bridge": {
+      "formula": "v / (2^5 \u00d7 \u03b1_k) \u2248 BE/A(Fe-56)",
+      "computed": 8.7936,
+      "measured": 8.7903,
+      "error_pct": 0.037,
+      "note": "Cross-unit numerical coincidence (GeV vs MeV)"
+    },
+    "weinberg_angle": {
+      "formula": "N_gen/(2^d - N_gen) = 3/13",
+      "d4_sin2_w": 0.2307692,
+      "pdg_sin2_w": 0.23122,
+      "error_pct": 0.195,
+      "source": "gap58"
+    }
+  }
+}

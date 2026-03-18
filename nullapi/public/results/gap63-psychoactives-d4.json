@@ -1,0 +1,95 @@
+{
+  "script": "gap63_psychoactives_d4",
+  "title": "Psychoactive Molecules through the d=4 Lattice",
+  "status": "EXPLORATORY",
+  "passed": 62,
+  "failed": 0,
+  "total": 62,
+  "molecules": {
+    "caffeine": {
+      "formula": "C8H10N4O2",
+      "total": 24,
+      "total_identity": "d! = |S4| = 24",
+      "heavy": 14,
+      "heavy_identity": "f-block = 14",
+      "all_subscripts_d4": true,
+      "mechanism": "adenosine A2A receptor antagonist"
+    },
+    "nicotine": {
+      "formula": "C10H14N2",
+      "total": 26,
+      "total_identity": "2\u00b7|PG(2,F\u2083)| = 26",
+      "heavy": 12,
+      "heavy_identity": "2\u00b7C(4,2) = 12",
+      "all_subscripts_d4": true,
+      "sp2_sp3_split": "C(4,2)/C(4,2) = 6/6",
+      "mechanism": "nicotinic ACh receptor agonist",
+      "ach_total_match": true
+    },
+    "morphine": {
+      "formula": "C17H19NO3",
+      "total": 40,
+      "total_identity": "2\u00b7C(6,3) = 40",
+      "heavy": 21,
+      "heavy_identity": "C(7,2) = 21",
+      "all_subscripts_d4": false,
+      "sp2": 9,
+      "sp2_identity": "(d-1)^2 = 9",
+      "sp3": 12,
+      "sp3_identity": "2\u00b7C(4,2) = 12",
+      "rings": 5,
+      "rings_identity": "d+1 = 5",
+      "mechanism": "mu-opioid receptor agonist"
+    },
+    "varenicline": {
+      "formula": "C13H13N3",
+      "total": 29,
+      "total_identity": "2\u00b7|PG(2,F\u2083)| + (d-1) = 29",
+      "ch_shell": 26,
+      "ch_shell_identity": "2\u00b7|PG(2,F\u2083)| = 26 = nicotine = ACh",
+      "heavy": 16,
+      "heavy_identity": "2^d = 16",
+      "all_subscripts_d4": true,
+      "sp2": 10,
+      "sp2_identity": "C(5,2) = 10",
+      "sp3": 6,
+      "sp3_identity": "C(4,2) = 6",
+      "rings": 4,
+      "rings_identity": "d = 4",
+      "mechanism": "alpha4beta2 nAChR partial agonist",
+      "nicotine_duality": {
+        "shared_shell": "C+H = 26 = 2\u00b7|PG(2,F\u2083)|",
+        "nic_N": 2,
+        "var_N": 3,
+        "interpretation": "extra N modulates partial vs full agonism"
+      }
+    }
+  },
+  "cross_molecule": {
+    "subscript_hit_rate": 0.857,
+    "all_totals_d4": true,
+    "all_heavy_d4": true,
+    "shared_number": "C(4,2) = 6 appears in all four",
+    "lipinski": "all four pass (oral/CNS bioavailable)",
+    "bbb_crossing": "all four penetrate BBB (PSA < 90)",
+    "nachr_duality": "nicotine (agonist) and varenicline (partial agonist) share 26-atom shell"
+  },
+  "pharmacology": {
+    "dose_response": "R(dose) ~ tanh(k\u00b7dose/ED50)",
+    "tolerance": "tanh saturation (diminishing returns)",
+    "withdrawal": "negative DeltaS (bounded rebound)",
+    "therapeutic_index": "proportional to sech^2(sigma) width"
+  },
+  "cross_substrate": {
+    "grok_convergence": "6/8 sections with gap61",
+    "divergences_resolved": "sp2 phenol O, simplex filtration"
+  },
+  "honest_negatives": [
+    "Morphine C=17, H=19 are not d=4 structural numbers",
+    "Caffeine sp2=11 is not a d=4 number",
+    "Morphine total=40=2x20 is a scaled identity",
+    "Varenicline total=29 is not a standard binomial; decomposition is 26+3",
+    "Dose-response tanh is standard pharmacology (BRT adds geometric frame)",
+    "Nicotine-ACh-varenicline 26-atom match may be coincidental"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "source_file": "/home/user/BRT/docs/SOURCE_OF_TRUTH.md",
+  "source_name": "SOURCE_OF_TRUTH.md",
+  "whole_doc_hash": "a70a83f1de17c3d7e17d9cb83698ebd82e7dda7190f6e926099d52cb7fbb3179",
+  "whole_doc_size": 93487,
+  "whole_doc_lines": 1610,
+  "max_chunk_kb": 20,
+  "chunk_count": 5,
+  "total_sections": 31,
+  "chunks": [
+    {
+      "chunk": "chunk_000.md",
+      "index": 0,
+      "sections": [
+        "(preamble)",
+        "1. Core Definitions",
+        "2. Canonical Equations",
+        "3. Canonical Parameter Values",
+        "4. Domain Status Table",
+        "5. Naming Conventions",
+        "6. Data Sources",
+        "7. Derivation Chain",
+        "8. Numerical Precision Requirements",
+        "8b. Iron (Fe) Cross-Domain Validation (gap25, gap26)"
+      ],
+      "size_bytes": 20384,
+      "size_kb": 19.9,
+      "tokens_est": 4893,
+      "hash": "b03f483c2ae1e360fc58689e58ca2aae85cdde5705b46244eff0a0d8b874dbc5"
+    },
+    {
+      "chunk": "chunk_001.md",
+      "index": 1,
+      "sections": [
+        "8c. Bounded-Response Friedmann Equation (gap29)",
+        "8d. Carbon Universality Test (gap30)",
+        "8e. Ceiling and Gateway: The Two Boundary Conditions of Bounded Response",
+        "8g. Genesis Geometry: 3D Bounded-Response Manifold",
+        "8h. AI Genesis and Anchor Verification"
+      ],
+      "size_bytes": 16302,
+      "size_kb": 15.9,
+      "tokens_est": 3985,
+      "hash": "3d2b78a720ef4a16c82216eb6fecdb7df9d59247739267c4e9599b4a5c665700"
+    },
+    {
+      "chunk": "chunk_002.md",
+      "index": 2,
+      "sections": [
+        "8i. Hexalogy: Algebraic Uniqueness & Information Compression",
+        "8j. n\\_eff Scale-Dependence Trilogy (gap41\u219242\u219243)",
+        "8k. Periodic Table Geometry & Master Object (gap44\u219244b\u219244c)",
+        "8m. Spacetime \u03c3 Generators and Galactic Habitability (gap47\u201348e)"
+      ],
+      "size_bytes": 17404,
+      "size_kb": 17.0,
+      "tokens_est": 4228,
+      "hash": "a5c5c756c8f80623e2778944d010ec08da7ec4a156129d3de368052265f79cd0"
+    },
+    {
+      "chunk": "chunk_003.md",
+      "index": 3,
+      "sections": [
+        "8c. BRT Black Hole, Antimatter Geometry, and Truth Loop (gap49 series)",
+        "8n. Z=118 from Pascal's Triangle and d=4 Uniqueness (gap51)",
+        "8o. Coupling Constants from Pascal Windows (gap53 \u2192 gap55)",
+        "8p. Dual-137 Uniqueness Theorem (gap56)",
+        "8q. Fermi Constant from Geometric Space (gap57)",
+        "8r. Weinberg Angle from d=4 Geometry (gap58)",
+        "8s. Pascal Self-Feeding Fixed-Point Analysis (gap68)"
+      ],
+      "size_bytes": 20320,
+      "size_kb": 19.8,
+      "tokens_est": 4938,
+      "hash": "fd438a088e41acabdc9c7a280f6c5baa5a9ebe7d454a4ff2263c55fc7cf31670"
+    },
+    {
+      "chunk": "chunk_004.md",
+      "index": 4,
+      "sections": [
+        "8u. Unified 53% Methodology: Holographic Principle, Fe Selection, and SETI Deep Listen",
+        "8v. Where Is All the Antimatter? The Complete Resolution (gap49f\u2013h, gap68, gap75, gap80)",
+        "9. Known Limitations",
+        "9b. Falsifiable Predictions: n\\_eff Scale-Dependence (sl2cfoam-next)",
+        "10. Repository Metadata"
+      ],
+      "size_bytes": 19073,
+      "size_kb": 18.6,
+      "tokens_est": 4608,
+      "hash": "0eb790e31e017338789f0f10dfa6cdd08514bd0aebf2f90763465c0c5004be92"
+    }
+  ],
+  "chain_id": "CTX-SOURCE_OF_TRUTH-20260311",
+  "generated": "2026-03-11T23:06:00.230641+00:00"
+}

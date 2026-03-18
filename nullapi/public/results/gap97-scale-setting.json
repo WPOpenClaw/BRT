@@ -1,0 +1,56 @@
+{
+  "script": "gap97_scale_setting.py",
+  "title": "Scale Setting: G and H0 from BRT Geometry",
+  "domain": "quantum gravity / cosmology / scale setting",
+  "tier": "light",
+  "status": "EXPLORATORY",
+  "passed": 26,
+  "failed": 0,
+  "total": 26,
+  "approaches": {
+    "approach_1_triangle_counting": {
+      "description": "G from 234 triangles of PG(2,F3)",
+      "status": "FAILED",
+      "reason": "Triangle count (234) wrong scale for 10^60 hierarchy",
+      "N_triangles": 234,
+      "factorization": "234 = 2 * q^2 * |PG| at q=3"
+    },
+    "approach_2_friedmann_hierarchy": {
+      "description": "H0 from Friedmann + BRT Omegas + 10^60 hierarchy",
+      "status": "EXPLORATORY",
+      "hierarchy_exponent": 60,
+      "hierarchy_residual": 0.182008,
+      "best_residual_candidate": "1/C(4,2) = 1/6",
+      "best_candidate_value": 0.166667,
+      "best_candidate_pct_off": 8.4,
+      "h0_from_10_60_kms": 102.43,
+      "h0_from_10_60_pct_err": 52.1,
+      "h0_from_10_60_plus_1_6_kms": 69.78,
+      "h0_from_10_60_plus_1_6_pct_err": 3.6,
+      "g_from_10_60_plus_1_6": 7.162904818281441e-11,
+      "g_from_10_60_plus_1_6_pct_err": 7.3
+    },
+    "approach_3_poincare_volume": {
+      "description": "M_Pl from Poincare metric volume to atanh(12/13)",
+      "status": "FAILED",
+      "sigma_max": 1.609438,
+      "ds_max": "12/13",
+      "volume_magnification": 20.012,
+      "reason": "Volume magnification O(1), not O(10^60)"
+    }
+  },
+  "constraint": {
+    "formula": "G * H0^2 = c^5 / (C_EPRL^2 * hbar * 10^120)",
+    "gh2_observed": 3.1805980635420393e-46,
+    "gh2_predicted_10_60": 7.354033097190922e-46,
+    "ratio": 0.432497,
+    "log10_ratio": -0.364017
+  },
+  "derived_quantities": {
+    "hierarchy_exponent": 60,
+    "c_eprl": 5.587929,
+    "omega_lambda": "11/16",
+    "omega_m": "5/16"
+  },
+  "open_question": "The residual log10(M_Pl/M*) - 60 = 0.1820 is close to 1/C(4,2) = 1/6 = 0.1667 but not exact. Closing this 0.18 dex gap would complete the derivation of G and H0."
+}

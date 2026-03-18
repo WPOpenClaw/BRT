@@ -1,0 +1,20 @@
+#: table_doi: 10.17182/hepdata.134246.v1/t4
+#: name: Table 4
+#: description: Differential excess $e^+e^-$ yield in 70--90\% Pb--Pb collisions at $\sqrt{s_{\rm NN}}$ = 5.02 TeV as a function of $m_{\rm ee}$ for $p_{\rm T,ee} < 0.1$ GeV/$c$. Electrons are measured within $|\eta_{\rm e}| < 0.8$ and $p_{\rm T,e} > 0.2$ GeV/$c$.
+#: data_file: Fig3cen7090.yaml
+#: keyword reactions: PB PB --> E+ E- X
+#: keyword observables: 1/Nevt* dN/dM
+#: keyword cmenergies: 5020.0
+#: keyword phrases: Dielectron excess yield
+#: CENTRALITY,,,70.0-90.0
+#: RE,,,PB PB --> E+ E- X
+#: SQRT(S)/NUCLEON [GeV],,,5020.0
+#: ETARAP,,,-0.8 TO 0.8
+#: PTMIN [GEV/c],,,0.2
+#: PTEEMAX [GEV/c],,,0.1
+M [GEV/c**2],M [GEV/c**2] LOW,M [GEV/c**2] HIGH,1/Nevt* dN/dM [(GEV/c**2)*-1],stat +,stat -,sys +,sys -
+0.55,0.4,0.7,0.000225026,4.79815e-05,-4.79815e-05,2.41099e-05,-2.41252e-05
+0.75,0.7,0.8,0.000104621,4.2639e-05,-4.2639e-05,1.2838e-05,-1.33006e-05
+0.9500000000000001,0.8,1.1,5.15976e-05,2.78309e-05,-2.78309e-05,6.26603e-06,-6.26551e-06
+1.9000000000000001,1.1,2.7,9.55891e-06,2.18097e-06,-2.18097e-06,1.10499e-06,-1.10501e-06
+

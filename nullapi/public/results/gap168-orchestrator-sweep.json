@@ -1,0 +1,670 @@
+{
+  "script": "gap168_orchestrator_sweep",
+  "domain": "meta-verification",
+  "status": "VERIFICATION",
+  "tier": "light",
+  "tests": {
+    "passed": 30,
+    "failed": 0,
+    "total": 30
+  },
+  "discovery": {
+    "total_scripts_on_disk": 214,
+    "registered_in_pipeline": 212,
+    "unregistered_count": 2,
+    "with_json_results": 194,
+    "without_json_results": 20,
+    "missing_json_scripts": [
+      "gap106_drake_brt_geometric.py",
+      "gap107_fe_target_selection.py",
+      "gap108_bounded_hz_53pct.py",
+      "gap109_trappist1_three_in_hz.py",
+      "gap110_hz_triad_geometry.py",
+      "gap111_three_system_filter.py",
+      "gap112_fe_partition_filter.py",
+      "gap113_53_percent_universal.py",
+      "gap114_brt_mond_selection_rule.py",
+      "gap115_mw_fe_filter_scan.py",
+      "gap116_n4_drake_closure.py",
+      "gap117_geometric_foam.py",
+      "gap118_cross_verification_protocol.py",
+      "gap139_geometric_compression_protocol.py",
+      "gap140_applied_compression_prompts.py",
+      "gap181_sl2cfoam_geometric_closure.py",
+      "gap182_hydrogen_helium_geometric_compression.py",
+      "gap183_precision_geometric_orchestrator.py",
+      "gap25_iron_unified.py",
+      "gap4_desi_mcmc.py"
+    ]
+  },
+  "harvest": {
+    "total_tests_passed": 3515,
+    "total_tests_total": 3515,
+    "pass_rate_pct": 100.0,
+    "unique_constants": 413
+  },
+  "consistency": {
+    "constants_checked_multi_source": 28,
+    "consistent": 18,
+    "conflicts": 10,
+    "conflict_details": [
+      {
+        "constant": "b1",
+        "sources": [
+          [
+            "gap101_perturbative_amplitudes.py",
+            4
+          ],
+          [
+            "gap173_alpha_s_running.py",
+            38.666667
+          ]
+        ],
+        "max_deviation_pct": 81.25000014648437
+      },
+      {
+        "constant": "log10_ratio",
+        "sources": [
+          [
+            "gap102_g_h0_single_anchor.py",
+            0.000939
+          ],
+          [
+            "gap73_gravitational_constant.py",
+            60.18
+          ]
+        ],
+        "max_deviation_pct": 99.99687941060542
+      },
+      {
+        "constant": "improvement_factor",
+        "sources": [
+          [
+            "gap135_fe_ni_resolution.py",
+            126
+          ],
+          [
+            "gap171_tau_muon_mass_ratio.py",
+            709.0
+          ],
+          [
+            "gap173_alpha_s_running.py",
+            103.0
+          ]
+        ],
+        "max_deviation_pct": 126.75906183368868
+      },
+      {
+        "constant": "value",
+        "sources": [
+          [
+            "gap135_fe_ni_resolution.py",
+            184
+          ],
+          [
+            "gap60_chemistry_d4.py",
+            8
+          ],
+          [
+            "gap60_chemistry_d4.py",
+            3
+          ],
+          [
+            "gap73_gravitational_constant.py",
+            1.3377581787138472e-09
+          ],
+          [
+            "gap73_gravitational_constant.py",
+            1.3369527668117464e-09
+          ]
+        ],
+        "max_deviation_pct": 371.7948717884004
+      },
+      {
+        "constant": "deviation_sigma",
+        "sources": [
+          [
+            "gap173_alpha_s_running.py",
+            0.07
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            3.04
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.87
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            1.66
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.62
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.19
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.13
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            1.67
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            1.75
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.51
+          ]
+        ],
+        "max_deviation_pct": 189.24833491912466
+      },
+      {
+        "constant": "measured",
+        "sources": [
+          [
+            "gap53_higgs_pascal.py",
+            246.22
+          ],
+          [
+            "gap53_higgs_pascal.py",
+            125.25
+          ],
+          [
+            "gap53_higgs_pascal.py",
+            137.035999
+          ],
+          [
+            "gap53_higgs_pascal.py",
+            91.1876
+          ],
+          [
+            "gap53_higgs_pascal.py",
+            8.7903
+          ],
+          [
+            "gap55_coupling_pascal.py",
+            137.035999
+          ],
+          [
+            "gap55_coupling_pascal.py",
+            0.1179
+          ],
+          [
+            "gap55_coupling_pascal.py",
+            3
+          ],
+          [
+            "gap55_coupling_pascal.py",
+            0.23122
+          ],
+          [
+            "gap56_dual137_uniqueness.py",
+            137.036
+          ],
+          [
+            "gap58_weinberg_d4.py",
+            0.23122
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            135.98
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            587.96
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            20.0
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            44.7537
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            206.77
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            16.817
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            41.31
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            13.6
+          ]
+        ],
+        "max_deviation_pct": 471.9083571047337
+      },
+      {
+        "constant": "pascal_value",
+        "sources": [
+          [
+            "gap55_coupling_pascal.py",
+            137
+          ],
+          [
+            "gap55_coupling_pascal.py",
+            0.111111
+          ],
+          [
+            "gap55_coupling_pascal.py",
+            3
+          ],
+          [
+            "gap55_coupling_pascal.py",
+            0.2307692
+          ],
+          [
+            "gap58_weinberg_d4.py",
+            0.2307692308
+          ]
+        ],
+        "max_deviation_pct": 387.29251584406285
+      },
+      {
+        "constant": "predicted",
+        "sources": [
+          [
+            "gap59_mass_geometry_explore.py",
+            137
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            588
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            20
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            45
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            205.5
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            16
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            40
+          ],
+          [
+            "gap59_mass_geometry_explore.py",
+            13
+          ],
+          [
+            "gap72_schubert_mass_spectrum.py",
+            0.22361
+          ],
+          [
+            "gap72_schubert_mass_spectrum.py",
+            0.8125
+          ],
+          [
+            "gap72_schubert_mass_spectrum.py",
+            0.22361
+          ],
+          [
+            "gap72_schubert_mass_spectrum.py",
+            0.04062
+          ],
+          [
+            "gap72_schubert_mass_spectrum.py",
+            0.975
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.974674
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.223605
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.003488
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.22348
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.973862
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.040625
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.008267
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.039927
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.999168
+          ]
+        ],
+        "max_deviation_pct": 1108.675514049341
+      },
+      {
+        "constant": "sigma",
+        "sources": [
+          [
+            "gap60_chemistry_d4.py",
+            4
+          ],
+          [
+            "gap60_chemistry_d4.py",
+            3
+          ],
+          [
+            "gap60_chemistry_d4.py",
+            2
+          ],
+          [
+            "gap61_paracetamol_d4.py",
+            0.193
+          ]
+        ],
+        "max_deviation_pct": 91.60230610246927
+      },
+      {
+        "constant": "pdg",
+        "sources": [
+          [
+            "gap72_schubert_mass_spectrum.py",
+            0.2265
+          ],
+          [
+            "gap72_schubert_mass_spectrum.py",
+            0.814
+          ],
+          [
+            "gap72_schubert_mass_spectrum.py",
+            0.2243
+          ],
+          [
+            "gap72_schubert_mass_spectrum.py",
+            0.0408
+          ],
+          [
+            "gap72_schubert_mass_spectrum.py",
+            0.97373
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.2265
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.814
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.16
+          ],
+          [
+            "gap74_ckm_geometric.py",
+            0.349
+          ]
+        ],
+        "max_deviation_pct": 128.8837582237916
+      }
+    ]
+  },
+  "coverage": {
+    "domains_found": 86,
+    "expected_covered": 12,
+    "expected_uncovered": [],
+    "sm_cosmo_params_covered": 19,
+    "sm_cosmo_params_missing": [
+      "N_c",
+      "V_ub"
+    ]
+  },
+  "holes": [
+    {
+      "type": "unregistered",
+      "script": "gap177_reanchor_truth_library.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap178_complete_glyph_audit.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap106_drake_brt_geometric.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap107_fe_target_selection.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap108_bounded_hz_53pct.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap109_trappist1_three_in_hz.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap110_hz_triad_geometry.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap111_three_system_filter.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap112_fe_partition_filter.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap113_53_percent_universal.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap114_brt_mond_selection_rule.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap115_mw_fe_filter_scan.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap116_n4_drake_closure.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap117_geometric_foam.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap118_cross_verification_protocol.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap139_geometric_compression_protocol.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap140_applied_compression_prompts.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap181_sl2cfoam_geometric_closure.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap182_hydrogen_helium_geometric_compression.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap183_precision_geometric_orchestrator.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap25_iron_unified.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "missing_json",
+      "script": "gap4_desi_mcmc.py",
+      "severity": "MEDIUM",
+      "detail": "No JSON result file found"
+    },
+    {
+      "type": "conflict",
+      "constant": "b1",
+      "severity": "HIGH",
+      "detail": "81.3% deviation across 2 scripts"
+    },
+    {
+      "type": "conflict",
+      "constant": "log10_ratio",
+      "severity": "HIGH",
+      "detail": "100.0% deviation across 2 scripts"
+    },
+    {
+      "type": "conflict",
+      "constant": "improvement_factor",
+      "severity": "HIGH",
+      "detail": "126.8% deviation across 3 scripts"
+    },
+    {
+      "type": "conflict",
+      "constant": "value",
+      "severity": "HIGH",
+      "detail": "371.8% deviation across 5 scripts"
+    },
+    {
+      "type": "conflict",
+      "constant": "deviation_sigma",
+      "severity": "HIGH",
+      "detail": "189.2% deviation across 10 scripts"
+    },
+    {
+      "type": "conflict",
+      "constant": "measured",
+      "severity": "HIGH",
+      "detail": "471.9% deviation across 19 scripts"
+    },
+    {
+      "type": "conflict",
+      "constant": "pascal_value",
+      "severity": "HIGH",
+      "detail": "387.3% deviation across 5 scripts"
+    },
+    {
+      "type": "conflict",
+      "constant": "predicted",
+      "severity": "HIGH",
+      "detail": "1108.7% deviation across 22 scripts"
+    },
+    {
+      "type": "conflict",
+      "constant": "sigma",
+      "severity": "HIGH",
+      "detail": "91.6% deviation across 4 scripts"
+    },
+    {
+      "type": "conflict",
+      "constant": "pdg",
+      "severity": "HIGH",
+      "detail": "128.9% deviation across 9 scripts"
+    }
+  ],
+  "holes_summary": {
+    "total": 32,
+    "HIGH": 10,
+    "MEDIUM": 20,
+    "LOW": 2
+  },
+  "epistemic_quad": {
+    "existence": {
+      "manifest_scripts_found": 41,
+      "manifest_total": 43,
+      "total_tests": 3515,
+      "pass_rate": 100.0
+    },
+    "uniqueness": {
+      "canonical_scripts": 43,
+      "unique_quantities": 43
+    },
+    "necessity": {
+      "contributing_scripts": 19,
+      "d4_unique": true
+    },
+    "completeness": {
+      "sm_cosmo_covered": 19,
+      "nine_anchors_found": 9,
+      "dynamics_scripts": 17,
+      "string_dimensions": true
+    }
+  },
+  "scripts_with_failures": []
+}

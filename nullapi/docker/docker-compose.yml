@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  verify:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: ["python", "scripts/verify_symbolic_integrity.py"]
+
+  core:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: ["python", "scripts/run_pipeline.py", "--tier", "core"]
+
+  light:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: ["python", "scripts/run_pipeline.py", "--tier", "light"]
+
+  full:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: ["python", "scripts/run_pipeline.py", "--tier", "full"]
+
+  export:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: ["python", "scripts/export_results.py"]
+    volumes:
+      - ../public/results:/brt/public/results

@@ -1,0 +1,16 @@
+{
+  "gamma": 0.237532957,
+  "j_values": [
+    1.0
+  ],
+  "Dl_max": 4,
+  "output_path": "/home/user/BRT/public/results/sl2cfoam_geometric/RUN-2-PAIRWISE-ACTIVATION/vertex_data.json",
+  "accuracy": "HighAccuracy",
+  "Dl_values_targeted": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

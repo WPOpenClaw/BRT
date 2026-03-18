@@ -1,0 +1,49 @@
+{
+  "chain_id": "CTX-EPRL_SIMULATION_PLAN-20260311",
+  "chain_prefix": "CTX-EPRL_SIMULATION_PLAN",
+  "date": "20260311",
+  "block_count": 2,
+  "blocks": [
+    {
+      "filename": "chunk_000.md",
+      "chain_id": "CTX-EPRL_SIMULATION_PLAN-20260311-001",
+      "hash": "d469406b8dd37b3112ae7d467a220ce72fa5ef8038b9e9c4d2b3e8580da53b63",
+      "timestamp": "2026-03-11T23:06:46Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "EPRL_SIMULATION_PLAN.md",
+        "CHUNK_INDEX": "0",
+        "CHUNK_TOTAL": "2",
+        "SECTIONS": "#Quick verdict; #Why this could be novel (evidence and context); #Precise criteria that must be met to claim novelty; #Experiments to establish (or refute) novelty \u2014 ranked by impact; #Potential theoretical implications if confirmed",
+        "CHUNK_HASH": "6b08a610de3f06fb394285ab587dbe589cb45bf08aeb59fd1c8ffe4081c89c57",
+        "CHUNK_SIZE": "4656",
+        "WHOLE_DOC_HASH": "a6e06aa069de849a0d19e0f94d78c9243bace9852fb47d73a01255d8200e720e",
+        "STATUS": "SPLIT",
+        "TIMESTAMP": "2026-03-11T23:06:46Z",
+        "CHAIN ID": "CTX-EPRL_SIMULATION_PLAN-20260311-001"
+      }
+    },
+    {
+      "filename": "chunk_001.md",
+      "chain_id": "CTX-EPRL_SIMULATION_PLAN-20260311-002",
+      "hash": "62a68f747a9a0963b9535725db414635b61c136005e0e477e3e6fecadf2ba63d",
+      "timestamp": "2026-03-11T23:06:46Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "EPRL_SIMULATION_PLAN.md",
+        "CHUNK_INDEX": "1",
+        "CHUNK_TOTAL": "2",
+        "SECTIONS": "#Practical next steps I recommend you run this week",
+        "CHUNK_HASH": "70edb5b644feb56da317f871c0ea7a80b24d0b7527106308135a4fce2a9b27a8",
+        "CHUNK_SIZE": "18245",
+        "WHOLE_DOC_HASH": "a6e06aa069de849a0d19e0f94d78c9243bace9852fb47d73a01255d8200e720e",
+        "STATUS": "SPLIT",
+        "PREV_HASH": "d469406b8dd37b3112ae7d467a220ce72fa5ef8038b9e9c4d2b3e8580da53b63",
+        "TIMESTAMP": "2026-03-11T23:06:46Z",
+        "CHAIN ID": "CTX-EPRL_SIMULATION_PLAN-20260311-002"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-11T23:06:46.632397+00:00"
+}

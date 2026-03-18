@@ -1,0 +1,49 @@
+{
+  "chain_id": "CTX-SL2CFOAM_DISCOVERY_R-20260311",
+  "chain_prefix": "CTX-SL2CFOAM_DISCOVERY_R",
+  "date": "20260311",
+  "block_count": 2,
+  "blocks": [
+    {
+      "filename": "chunk_000.md",
+      "chain_id": "CTX-SL2CFOAM_DISCOVERY_R-20260311-001",
+      "hash": "198d9d98043a78c4d8509b1f51b8e5668c593d178abbe47e641b4d26a9ac2f36",
+      "timestamp": "2026-03-11T23:06:16Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "SL2CFOAM_DISCOVERY_REPORT.md",
+        "CHUNK_INDEX": "0",
+        "CHUNK_TOTAL": "2",
+        "SECTIONS": "(preamble); For the Impatient; What We Actually Computed; What We Found: The Scorecard; The Discovery: V(sat)/V(0) = 101/24; The 0.8 That Won't Go Away; The Amplitude Hierarchy; What This Means for Physics; Technical Details; Summary Table; The Punchline; Novel Computational Methodology: Geometry as Accelerator",
+        "CHUNK_HASH": "b3143206ea96c1d1694b3faeea3ed0bccfbdcf587ec72ea8535ebd9409aa1f18",
+        "CHUNK_SIZE": "17937",
+        "WHOLE_DOC_HASH": "5a2c57329bb0e80ab6e9bffee1dd14b6813362f0c3ea5c4a16082ba75a9db289",
+        "STATUS": "SPLIT",
+        "TIMESTAMP": "2026-03-11T23:06:16Z",
+        "CHAIN ID": "CTX-SL2CFOAM_DISCOVERY_R-20260311-001"
+      }
+    },
+    {
+      "filename": "chunk_001.md",
+      "chain_id": "CTX-SL2CFOAM_DISCOVERY_R-20260311-002",
+      "hash": "ede3328eacb2dc9220c49b6c0afb5abd1a133d2fac79acdf41f32d50f98d8b08",
+      "timestamp": "2026-03-11T23:06:16Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "SL2CFOAM_DISCOVERY_REPORT.md",
+        "CHUNK_INDEX": "1",
+        "CHUNK_TOTAL": "2",
+        "SECTIONS": "First-Principles Derivation Chain; Falsifiable Predictions Remaining",
+        "CHUNK_HASH": "7ff1fdb6cf0a135cb75fe998a4edb892d25d122ae12fa37d64a9467db52c623b",
+        "CHUNK_SIZE": "5435",
+        "WHOLE_DOC_HASH": "5a2c57329bb0e80ab6e9bffee1dd14b6813362f0c3ea5c4a16082ba75a9db289",
+        "STATUS": "SPLIT",
+        "PREV_HASH": "198d9d98043a78c4d8509b1f51b8e5668c593d178abbe47e641b4d26a9ac2f36",
+        "TIMESTAMP": "2026-03-11T23:06:16Z",
+        "CHAIN ID": "CTX-SL2CFOAM_DISCOVERY_R-20260311-002"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-11T23:06:16.724639+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "script": "gap164_binding_energy_valley",
+  "domain": "nuclear physics + binding energy + fission/fusion",
+  "status": "MIXED",
+  "status_detail": "8 CONFIRMED, 6 DERIVED, 4 EXPLORATORY",
+  "tier": "light",
+  "tests": {
+    "passed": 43,
+    "failed": 0,
+    "total": 43
+  },
+  "key_results": {
+    "ba_curve": "Intermediates trace B/A curve, peak at Ni-58",
+    "mass_gap": "Be-9 at A=9=q\u00b2: BBN bottleneck is geometric",
+    "fission_E": "235\u00d7\u0394B/A \u2248 213 MeV \u2248 200 MeV observed",
+    "fusion_E": "He-4 B.E. = 28.3 \u2248 C(2d,2) = 28 MeV",
+    "ratio": "Fusion/fission per nucleon \u2248 2^(d-1) = 8\u00d7",
+    "watershed": "Ni-58 at Z=28=C(8,2): fusion/fission divide",
+    "truth_boundary": "42 = stellar vs explosive nucleosynthesis",
+    "span_234": "235 - 1 = 234 = PG(2,F\u2083) face count"
+  },
+  "binding_data": {
+    "1": 0.0,
+    "4": 7.074,
+    "9": 6.463,
+    "18": 7.767,
+    "29": 8.449,
+    "42": 8.617,
+    "58": 8.732,
+    "98": 8.643,
+    "235": 7.591
+  },
+  "dependencies": [
+    "gap99",
+    "gap117",
+    "gap130",
+    "gap135",
+    "gap163"
+  ]
+}

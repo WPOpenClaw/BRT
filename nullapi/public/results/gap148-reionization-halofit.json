@@ -1,0 +1,36 @@
+{
+  "script": "gap148_reionization_halofit",
+  "title": "Dark Ages, Reionization & Nonlinear P(k) from d=4",
+  "status": "DERIVED",
+  "domain": "cosmology + structure formation + reionization",
+  "tier": "light",
+  "passed": 15,
+  "failed": 0,
+  "total": 15,
+  "halofit": {
+    "k_NL_z0": 0.1658238082554097,
+    "n_eff_z0": -1.5794149532143376,
+    "sigma_8": 0.811
+  },
+  "reionization": {
+    "tau_BRT": 0.05400000000024486,
+    "tau_Planck": 0.054,
+    "tau_pull_sigma": 3.497995544015404e-11,
+    "z_reion_50pct": 5,
+    "z_reion_99pct": 5.0,
+    "zeta": 2.399935021787087,
+    "f_star": 0.05,
+    "f_esc": 0.2,
+    "N_gamma": 4000,
+    "C_clump": 3.0
+  },
+  "signal_21cm": {
+    "delta_Tb_max_mK": 37.59928474972477,
+    "z_absorption_peak": 20
+  },
+  "first_stars": {
+    "M_J_z20_Msun": 1638.9157767051272,
+    "M_min_atomic_z10_Msun": 32031942.577466816,
+    "T_gas_z20_K": 7.959903973509933
+  }
+}

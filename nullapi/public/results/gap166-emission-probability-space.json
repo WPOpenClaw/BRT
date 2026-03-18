@@ -1,0 +1,29 @@
+{
+  "script": "gap166_emission_probability_space",
+  "domain": "nuclear physics + algebraic geometry + probability",
+  "status": "MIXED",
+  "status_detail": "5 CONFIRMED, 6 DERIVED, 7 EXPLORATORY",
+  "tier": "light",
+  "tests": {
+    "passed": 40,
+    "failed": 0,
+    "total": 40
+  },
+  "key_results": {
+    "eight_plus_one": "9 = 8(structure, 234 faces) + 1(emission)",
+    "three_times_three": "9 = 3\u00d73 = q\u00b2 = modes \u00d7 generations",
+    "su3_dim": "8 structural = dim SU(3) = q\u00b2-1",
+    "u1_identity": "1 = U(1) factor = photon = emission quantum",
+    "weinberg": "sin\u00b2\u03b8_W = 3/13 = Cell\u2081/PG",
+    "alpha_chain": "7\u03b1 shed 28=C(8,2); 11 decays; 207=235-28",
+    "alpha_identity": "He-4: J=0, T=0 = angular momentum identity"
+  },
+  "dependencies": [
+    "gap58",
+    "gap82",
+    "gap90",
+    "gap130",
+    "gap162",
+    "gap163"
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "domain": "electrical_engineering",
+  "status": "absorbed",
+  "timestamp": "2026-03-04T15:53:52.074124+00:00",
+  "sources": [
+    "Horowitz & Hill",
+    "Haykin Communication Systems",
+    "Shannon 1948"
+  ],
+  "anchors": {
+    "V_mains_US_Vrms": 120.0,
+    "V_mains_EU_Vrms": 230.0,
+    "f_mains_US_Hz": 60.0,
+    "f_mains_EU_Hz": 50.0,
+    "R_example_ohm": 1000.0,
+    "C_example_F": 1e-06,
+    "L_example_H": 0.01,
+    "opamp_gain_ideal": Infinity,
+    "opamp_741_GBW_MHz": 1.0,
+    "Shannon_B_Hz": 1000000.0,
+    "Shannon_SNR_dB": 30.0,
+    "CD_sample_rate_Hz": 44100,
+    "CD_max_freq_Hz": 20000,
+    "transformer_efficiency_pct": 98.0,
+    "V_f_Si_V": 0.7,
+    "V_f_LED_V": 2.0,
+    "skin_depth_Cu_60Hz_mm": 8.5,
+    "dB_3dB_power_ratio": 0.5,
+    "dB_3dB_voltage_ratio": 0.707
+  },
+  "derived": {
+    "tau_RC_ms": 1.0,
+    "tau_RC_expected_ms": 1.0,
+    "f_c_RC_Hz": 159.2,
+    "f_c_expected_Hz": 159.2,
+    "f_0_LC_Hz": 1592.0,
+    "f_0_expected_Hz": 1592.0,
+    "Z_C_1kHz_ohm": 159.2,
+    "Z_C_expected_ohm": 159.2,
+    "V_peak_US_V": 169.7,
+    "V_peak_expected_V": 169.7,
+    "Shannon_capacity_Mbps": 9.97,
+    "Shannon_expected_Mbps": 9.97,
+    "Nyquist_min_Hz": 40000,
+    "Nyquist_expected_Hz": 40000,
+    "CD_oversample_ratio": 1.103,
+    "CD_oversample_expected": 1.103,
+    "dB_3dB_voltage": 0.7079,
+    "dB_3dB_expected": 0.7071,
+    "P_resistor_W": 14.4,
+    "P_expected_W": 14.4,
+    "transformer_ratio": 0.0522,
+    "transformer_expected": 0.0522,
+    "opamp_BW_gain100_kHz": 10.0,
+    "opamp_BW_expected_kHz": 10.0
+  },
+  "verification": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "RC time constant [ms]",
+        "computed": 1.0,
+        "expected": 1.0,
+        "passed": true,
+        "detail": "1 vs 1 (\u0394=0.00%)"
+      },
+      {
+        "name": "RC cutoff freq [Hz]",
+        "computed": 159.2,
+        "expected": 159.2,
+        "passed": true,
+        "detail": "159.2 vs 159.2 (\u0394=0.00%)"
+      },
+      {
+        "name": "LC resonance [Hz]",
+        "computed": 1592.0,
+        "expected": 1592.0,
+        "passed": true,
+        "detail": "1592 vs 1592 (\u0394=0.00%)"
+      },
+      {
+        "name": "Capacitor Z at 1kHz [\u03a9]",
+        "computed": 159.2,
+        "expected": 159.2,
+        "passed": true,
+        "detail": "159.2 vs 159.2 (\u0394=0.00%)"
+      },
+      {
+        "name": "Peak voltage US [V]",
+        "computed": 169.7,
+        "expected": 169.7,
+        "passed": true,
+        "detail": "169.7 vs 169.7 (\u0394=0.00%)"
+      },
+      {
+        "name": "Shannon capacity [Mbps]",
+        "computed": 9.97,
+        "expected": 9.97,
+        "passed": true,
+        "detail": "9.97 vs 9.97 (\u0394=0.00%)"
+      },
+      {
+        "name": "Nyquist minimum [Hz]",
+        "computed": 40000,
+        "expected": 40000,
+        "passed": true,
+        "detail": "40000 vs 40000 (\u0394=0.00%)"
+      },
+      {
+        "name": "CD oversample ratio",
+        "computed": 1.103,
+        "expected": 1.103,
+        "passed": true,
+        "detail": "1.103 vs 1.103 (\u0394=0.00%)"
+      },
+      {
+        "name": "-3dB voltage ratio",
+        "computed": 0.7079,
+        "expected": 0.7071,
+        "passed": true,
+        "detail": "0.7079 vs 0.7071 (\u0394=0.11%)"
+      },
+      {
+        "name": "Power in 1k\u03a9 at 120V [W]",
+        "computed": 14.4,
+        "expected": 14.4,
+        "passed": true,
+        "detail": "14.4 vs 14.4 (\u0394=0.00%)"
+      },
+      {
+        "name": "Transformer ratio 230\u219212",
+        "computed": 0.0522,
+        "expected": 0.0522,
+        "passed": true,
+        "detail": "0.0522 vs 0.0522 (\u0394=0.00%)"
+      },
+      {
+        "name": "741 BW at gain=100 [kHz]",
+        "computed": 10.0,
+        "expected": 10.0,
+        "passed": true,
+        "detail": "10 vs 10 (\u0394=0.00%)"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "EE-VERIFY-20260304",
+    "blocks": 12,
+    "valid": true
+  }
+}

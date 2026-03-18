@@ -1,0 +1,58 @@
+{
+  "script": "gap88_axiom_to_lagrangian",
+  "title": "Explicit Axiom-to-Lagrangian Derivation Chain",
+  "status": "DERIVED",
+  "domain": "mathematical physics / foundations",
+  "tier": "light",
+  "passed": 24,
+  "failed": 0,
+  "total": 24,
+  "chain": [
+    {
+      "step": "A1-A3",
+      "result": "Three axioms",
+      "source": "Boundedness + composition + smoothness"
+    },
+    {
+      "step": "T1",
+      "result": "tanh is unique",
+      "source": "gap37: f(a+b) = f(a)(+)f(b) + C^1 => tanh"
+    },
+    {
+      "step": "T2",
+      "result": "Kinetic = (1/2)(dsigma)^2",
+      "source": "Jacobian sech^2 cancels Poincare"
+    },
+    {
+      "step": "T3",
+      "result": "Metric = dsigma^2",
+      "source": "gap38: unique left-invariant metric"
+    },
+    {
+      "step": "T4",
+      "result": "d = 4 unique",
+      "source": "gap51+58: d^2=2^d AND C(d,2)/2+1=d"
+    },
+    {
+      "step": "T5",
+      "result": "V = V0 tanh^2",
+      "source": "Unique bounded even potential from A1"
+    },
+    {
+      "step": "T6",
+      "result": "L = T - V assembled",
+      "source": "Zero free parameters"
+    },
+    {
+      "step": "T7",
+      "result": "n_s, r, masses, ...",
+      "source": "gap79+85: all predictions follow"
+    }
+  ],
+  "predictions": {
+    "n_s": 0.965318,
+    "r": 0.003517,
+    "f_over_mpl": 2.44949
+  },
+  "finding": "Complete axiom-to-Lagrangian derivation chain: 3 axioms -> tanh unique -> kinetic+metric -> d=4 -> bounded potential -> L=(1/2)(dsigma)^2-V0 tanh^2(sigma). Zero free parameters. Predicts n_s=0.9653, r=0.0035."
+}

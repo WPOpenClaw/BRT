@@ -1,0 +1,104 @@
+{
+  "script": "gap156_multichannel_composition",
+  "status": "EXPLORATORY",
+  "tests_passed": 16,
+  "tests_total": 16,
+  "d_critical": 10,
+  "n_critical": 4.214047705885272,
+  "coupling_crossover_N": 4,
+  "classification_accuracy": 0.8,
+  "lorenz_limit_days": 12.792139405522478,
+  "enso_horizon_years": 5.756462732485115,
+  "systems": [
+    {
+      "system": "Particle physics (1/\u03b1)",
+      "n_channels": 1,
+      "d_eff": 1,
+      "tanh_ratio": 0.09966799462495582,
+      "predicted_works": true,
+      "actual_works": true,
+      "match": true
+    },
+    {
+      "system": "Dark matter (\u03a9_DM)",
+      "n_channels": 1,
+      "d_eff": 1,
+      "tanh_ratio": 0.09966799462495582,
+      "predicted_works": true,
+      "actual_works": true,
+      "match": true
+    },
+    {
+      "system": "Dark energy (\u03a9_\u039b)",
+      "n_channels": 1,
+      "d_eff": 1,
+      "tanh_ratio": 0.09966799462495582,
+      "predicted_works": true,
+      "actual_works": true,
+      "match": true
+    },
+    {
+      "system": "ENSO (El Ni\u00f1o)",
+      "n_channels": 2,
+      "d_eff": 3,
+      "tanh_ratio": 0.2913126124515909,
+      "predicted_works": true,
+      "actual_works": true,
+      "match": true
+    },
+    {
+      "system": "Binary star system",
+      "n_channels": 2,
+      "d_eff": 3,
+      "tanh_ratio": 0.2913126124515909,
+      "predicted_works": true,
+      "actual_works": true,
+      "match": true
+    },
+    {
+      "system": "Three-body problem",
+      "n_channels": 3,
+      "d_eff": 6,
+      "tanh_ratio": 0.5370495669980353,
+      "predicted_works": true,
+      "actual_works": false,
+      "match": false
+    },
+    {
+      "system": "Earthquake (single fault)",
+      "n_channels": 3,
+      "d_eff": 6,
+      "tanh_ratio": 0.5370495669980353,
+      "predicted_works": true,
+      "actual_works": false,
+      "match": false
+    },
+    {
+      "system": "Hurricane intensity",
+      "n_channels": 6,
+      "d_eff": 21,
+      "tanh_ratio": 0.9704519366134539,
+      "predicted_works": false,
+      "actual_works": false,
+      "match": true
+    },
+    {
+      "system": "Full weather (NWP)",
+      "n_channels": 7,
+      "d_eff": 28,
+      "tanh_ratio": 0.992631520201128,
+      "predicted_works": false,
+      "actual_works": false,
+      "match": true
+    },
+    {
+      "system": "Climate system",
+      "n_channels": 9,
+      "d_eff": 45,
+      "tanh_ratio": 0.9997532108480275,
+      "predicted_works": false,
+      "actual_works": false,
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "brt-physics",
+  "name": "BRT Physics",
+  "description": "Bounded Resonance Theory — 470+ anchored constants, pipeline orchestration, truth library verification",
+  "version": "0.2.0",
+  "skills": ["brt"],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "brt_root": {
+        "type": "string",
+        "description": "Absolute path to BRT repository root"
+      },
+      "brt_api_url": {
+        "type": "string",
+        "default": "http://localhost:3001",
+        "description": "BRT Express API endpoint"
+      },
+      "default_tier": {
+        "type": "string",
+        "enum": ["light", "moderate", "heavy"],
+        "default": "light",
+        "description": "Default pipeline tier"
+      },
+      "auto_verify": {
+        "type": "boolean",
+        "default": true,
+        "description": "Run symbolic integrity check after pipeline"
+      }
+    },
+    "required": ["brt_root"]
+  },
+  "uiHints": {
+    "brt_root": {
+      "label": "BRT Root Path",
+      "help": "Path to BRT repository (contains gap scripts and server/)"
+    },
+    "brt_api_url": {
+      "label": "BRT API URL",
+      "help": "Express API endpoint (default: http://localhost:3001)"
+    },
+    "default_tier": {
+      "label": "Pipeline Tier",
+      "help": "light (~15 min), moderate (~44 min), heavy (~96 min)"
+    }
+  }
+}

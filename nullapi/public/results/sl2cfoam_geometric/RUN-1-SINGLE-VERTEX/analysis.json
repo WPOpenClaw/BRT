@@ -1,0 +1,64 @@
+{
+  "run_id": "RUN-1-SINGLE-VERTEX",
+  "prediction": "P1: n_eff = 6 = C(4,2) at single EPRL vertex, j0 = 1.0",
+  "status": "NOT_CONFIRMED",
+  "timestamp": "2026-03-08T18:11:37.902451",
+  "gamma": 0.237532957,
+  "method": "sl2cfoam-next EPRL vertex, NormalAccuracy, wigxjpf direct",
+  "finding": "j0 = 0.5 at all tested Dl (0-4). V_j/K_j always maximized at smallest spin.",
+  "detail": "The strong amplitude suppression with increasing j dominates over any coupling-structure effects. V_j drops ~3 orders of magnitude per unit increase in j.",
+  "physics_interpretation": "At gamma=0.237, the EPRL vertex amplitude is dominated by the lowest spin. The n_eff=6 prediction from gap34/41 coupling analysis may apply to a different observable (not V_j/K_j ratio).",
+  "convergence": "V_j converges with Dl: V(Dl)/V(Dl-1) \u2192 1.0. At Dl=4, growth rate is ~8-10% per step.",
+  "V_j_table": {
+    "0.5": {
+      "4": 1.7294839657174992e-13,
+      "1": 9.441587410522277e-14,
+      "0": 4.2020195401551446e-14,
+      "2": 1.3285791542277674e-13,
+      "3": 1.572565888992417e-13
+    },
+    "1.0": {
+      "4": 1.4116532467790224e-16,
+      "1": 8.29880765557635e-17,
+      "0": 3.864740828417184e-17,
+      "2": 1.1303886335724816e-16,
+      "3": 1.3061534128198426e-16
+    },
+    "1.5": {
+      "1": 2.18019636022333e-19,
+      "0": 1.0163642153397969e-19,
+      "2": 3.001376396852579e-19
+    },
+    "2.0": {
+      "1": 7.746183094317795e-21,
+      "0": 3.6880245749897684e-21,
+      "2": 1.0558451647636479e-20
+    }
+  },
+  "V_j_over_K_j_table": {
+    "0.5": {
+      "4": 1.295714897913276e-13,
+      "1": 7.073558188606201e-14,
+      "0": 3.148117835971345e-14,
+      "2": 9.953603718296214e-14,
+      "3": 1.178153189452893e-13
+    },
+    "1.0": {
+      "4": 2.3574290143192584e-17,
+      "1": 1.3858821205667487e-17,
+      "0": 6.4540298281629726e-18,
+      "2": 1.8877234677289086e-17,
+      "3": 2.1812466762353744e-17
+    },
+    "1.5": {
+      "1": 1.485925774621263e-20,
+      "0": 6.927090658115845e-21,
+      "2": 2.0456059044912347e-20
+    },
+    "2.0": {
+      "1": 2.828184752230363e-22,
+      "0": 1.3465231510585063e-22,
+      "2": 3.854963353359377e-22
+    }
+  }
+}

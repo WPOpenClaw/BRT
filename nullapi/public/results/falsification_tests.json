@@ -1,0 +1,162 @@
+{
+  "tests": [
+    {
+      "name": "j0 = argmax(V_j/K_j) = 1.0",
+      "status": "PASS",
+      "detail": "got j0 = 1.0",
+      "category": "eprl"
+    },
+    {
+      "name": "V_j power-law exponent ~ -2.2",
+      "status": "PASS",
+      "detail": "got slope = -2.24",
+      "category": "eprl"
+    },
+    {
+      "name": "G(0) converged (j>3 adds <1%)",
+      "status": "PASS",
+      "detail": "ratio = 0.0000",
+      "category": "eprl"
+    },
+    {
+      "name": "M*(j0=1) in [7.93e-33, 8.41e-33] eV",
+      "status": "PASS",
+      "detail": "M* = 8.029e-33 eV",
+      "category": "eprl"
+    },
+    {
+      "name": "C_holo = sqrt(12pi) = 6.14",
+      "status": "PASS",
+      "detail": "got 6.1400",
+      "category": "eprl"
+    },
+    {
+      "name": "Immirzi correction: C_gamma = 5.97",
+      "status": "PASS",
+      "detail": "got 5.9737",
+      "category": "eprl"
+    },
+    {
+      "name": "alpha_k(j0=1) = 7/8 = 0.875",
+      "status": "PASS",
+      "detail": "got 0.875",
+      "category": "eprl"
+    },
+    {
+      "name": "BRT-LCDM distance deviation < 0.1% at all z",
+      "status": "PASS",
+      "detail": "max deviation = 0.0289%",
+      "category": "pantheon"
+    },
+    {
+      "name": "|\u0394S| < 1 at all z (bounded)",
+      "status": "PASS",
+      "detail": "\u0394S(z=1089) = 0.053727, saturation = 0.053774",
+      "category": "pantheon"
+    },
+    {
+      "name": "H_BRT(z=0) = H0 exactly",
+      "status": "PASS",
+      "detail": "H_BRT(0) = 67.36",
+      "category": "pantheon"
+    },
+    {
+      "name": "\u0394\u03c7\u00b2 < 6.17 (95% CL, 2 dof)",
+      "status": "PASS",
+      "detail": "\u0394\u03c7\u00b2 = 0.078",
+      "category": "pantheon"
+    },
+    {
+      "name": "\u0394\u03c7\u00b2 < 2.30 (68% CL, 2 dof) \u2014 competitive",
+      "status": "PASS",
+      "detail": "\u0394\u03c7\u00b2 = 0.078",
+      "category": "pantheon"
+    },
+    {
+      "name": "MCMC alpha > 0 (physical)",
+      "status": "PASS",
+      "detail": "alpha = 0.009549",
+      "category": "pantheon"
+    },
+    {
+      "name": "MCMC beta > 0 (physical)",
+      "status": "PASS",
+      "detail": "beta = 0.080163",
+      "category": "pantheon"
+    },
+    {
+      "name": "All DESI BAO redshifts: deviation < 0.05%",
+      "status": "PASS",
+      "detail": "max = 0.0289%",
+      "category": "pantheon"
+    },
+    {
+      "name": "n_eff = C(4,2) = 6",
+      "status": "PASS",
+      "detail": "got 6",
+      "category": "neff"
+    },
+    {
+      "name": "alpha_k(j0=1) = 5/6 = 0.8333 (galactic)",
+      "status": "PASS",
+      "detail": "got 0.833333",
+      "category": "neff"
+    },
+    {
+      "name": "alpha_k(j0=5/2) = 14/15 = 0.9333 (cosmological)",
+      "status": "PASS",
+      "detail": "got 0.933333",
+      "category": "neff"
+    },
+    {
+      "name": "C(j0=5/2) matches C_obs = 5.77 (< 0.1%)",
+      "status": "PASS",
+      "detail": "C = 5.7712, match = 0.021%",
+      "category": "neff"
+    },
+    {
+      "name": "Composite vertex: v_eff(2 nodes) = 6",
+      "status": "PASS",
+      "detail": "got 6",
+      "category": "neff"
+    },
+    {
+      "name": "C(6,2) = 15 = n_eff \u00d7 j0 at cosmological scale",
+      "status": "PASS",
+      "detail": "got 15",
+      "category": "neff"
+    },
+    {
+      "name": "K_j(1.0) \u2248 C(4,2) = 6 (0.2% match)",
+      "status": "PASS",
+      "detail": "K_j = 5.988, deviation = 0.20%",
+      "category": "neff"
+    },
+    {
+      "name": "Scale ladder: N(1)=6, N(2)=15, N(3)=28, N(4)=45, N(5)=66",
+      "status": "PASS",
+      "detail": "got {1: 6, 2: 15, 3: 28, 4: 45, 5: 66}",
+      "category": "neff"
+    },
+    {
+      "name": "4!+1 = 25 = 5\u00b2 (unique to d=4)",
+      "status": "PASS",
+      "detail": "4!+1 = 25",
+      "category": "neff"
+    },
+    {
+      "name": "j0 = 5/2 at cosmological scale (composite vertex)",
+      "status": "PASS",
+      "detail": "j0 = 2.5",
+      "category": "neff"
+    }
+  ],
+  "timestamp": "2026-03-11T01:01:58",
+  "summary": {
+    "pass": 25,
+    "fail": 0,
+    "total": 25,
+    "elapsed_s": 0.0,
+    "verdict": "SURVIVES"
+  }
+}

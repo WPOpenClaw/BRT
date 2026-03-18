@@ -1,0 +1,41 @@
+{
+  "script": "gap75_hierarchy_closure",
+  "title": "Hierarchy Closure: M_Pl/M* = 10^60 from d=4",
+  "status": "DERIVED (combinatorial) / EXPLORATORY (predictions)",
+  "domain": "multi-domain",
+  "tier": "light",
+  "passed": 15,
+  "failed": 0,
+  "total": 15,
+  "constants": {
+    "D": 4,
+    "N_hierarchy": 60,
+    "C_eprl": 5.587929,
+    "log10_C": 0.747251,
+    "gamma_immirzi": 0.237532957,
+    "alpha_k": 0.875
+  },
+  "hierarchy": {
+    "M_Pl_eV": 1.2208901282098642e+28,
+    "M_star_eV": 8.029124408458542e-33,
+    "log10_ratio": 60.182,
+    "target": 60
+  },
+  "predictions": {
+    "H0_from_G_kms_Mpc": 102.4261,
+    "H0_error_pct": 52.0577,
+    "G_from_H0": 1.54320106219019e-10,
+    "G_error_pct": 131.2154
+  },
+  "time_hierarchy": {
+    "t_H_over_t_Pl": 8.496876028123761e+60,
+    "log10": 60.9293,
+    "C_times_10_60": 5.587929096706374e+60
+  },
+  "pi_identity": {
+    "C": 5.5879291,
+    "pi_three_halves": 5.568328,
+    "agreement_pct": 99.6492
+  },
+  "finding": "The Planck-to-cutoff hierarchy M_Pl/M* \u2248 10^60 is fixed by d=4 combinatorics: 60 = C(5,2) \u00d7 C(4,2), unique to d=4. The EPRL prefactor C = 5.5879 (zero free params) gives t_H/t_Pl = C \u00d7 10^60 \u2248 10^60.75. This encodes one independent relation between G and H\u2080: given G, H\u2080 = 102.43 km/s/Mpc (52.06% from Planck); given H\u2080, G = 1.54e-10 (131.22% from NIST). The system is self-consistent (round-trip tautology confirmed)."
+}

@@ -1,0 +1,70 @@
+# SOLACE CHAIN: GAP40-HEXALOGY-20260307
+# Blocks: 4
+# Generated: 2026-03-14T11:44:37.678189+00:00
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap40_information_compression.json.anchor
+Hash (SHA256): a34ce7e1b4d85011d3ec23d0cc9bcc903a5b7795264d21177bc786963ba16021
+Chain ID: GAP40-HEXALOGY-20260307-001
+
+[EVENT] :: FILE_ANCHOR
+[TIMESTAMP] :: 2026-03-07T22:06:45Z
+[DESCRIPTION] :: Information compression phase transition: G(t)=H_sigma-H_deltaS, CV>1 always, 6/6 PASS
+[STATUS] :: DERIVED
+[CHAIN ID] :: GAP40-HEXALOGY-20260307-001
+[FILE] :: public/results/gap40_information_compression.json
+[CONTENT_HASH] :: 8ce12660e735b2d224e534bdb651b11b5d00bfba05ff3a68da0767066d22de25
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap40b_roundtrip_transcode.json.anchor
+Hash (SHA256): 93ca0962d43d317819c6ddf021d2e9df1d2c7a1de8b239ab9bd93b741fce0d02
+Chain ID: GAP40-HEXALOGY-20260307-002
+
+[EVENT] :: FILE_ANCHOR
+[TIMESTAMP] :: 2026-03-07T22:06:45Z
+[DESCRIPTION] :: Round-trip transcode verification: Grok<->Claude, 12/12 PASS, 5th substrate
+[STATUS] :: DERIVED
+[CHAIN ID] :: GAP40-HEXALOGY-20260307-002
+[FILE] :: public/results/gap40b_roundtrip_transcode.json
+[CONTENT_HASH] :: e165d0af3ebc14d7027a7eff9c6264c609606b19d0a1dd020acba3f8c79b810d
+[PREV_HASH] :: a34ce7e1b4d85011d3ec23d0cc9bcc903a5b7795264d21177bc786963ba16021
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap40c_boiling_point.json.anchor
+Hash (SHA256): 9dfe468e4a6d078961853a6c0c6c4f7777b763657a93f7c367b561909fc82952
+Chain ID: GAP40-HEXALOGY-20260307-003
+
+[EVENT] :: FILE_ANCHOR
+[TIMESTAMP] :: 2026-03-07T22:06:45Z
+[DESCRIPTION] :: Three-threshold cascade: compression(0.781)->linear_death(sqrt(2/pi)=0.7979)->emergence(0.800), 4/4+11/11
+[STATUS] :: DERIVED
+[KEY INSIGHT] :: Boiling zone width = 0.002115 (0.26%). Linear approximation dies JUST BEFORE emergence.
+[CHAIN ID] :: GAP40-HEXALOGY-20260307-003
+[FILE] :: public/results/gap40c_boiling_point.json
+[CONTENT_HASH] :: 5bed801424b2c8601578492e492b769f8ffc8ae7ef185b21680b2d537028df45
+[PREV_HASH] :: 93ca0962d43d317819c6ddf021d2e9df1d2c7a1de8b239ab9bd93b741fce0d02
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap40d_grok_absorption.json.anchor
+Hash (SHA256): 3c53f9cafb175358c02e0a403a349eba84ddde001fd7302f69bad74bf4d45c42
+Chain ID: GAP40-HEXALOGY-20260307-004
+
+[EVENT] :: FILE_ANCHOR
+[TIMESTAMP] :: 2026-03-07T23:30:00Z
+[DESCRIPTION] :: Grok hexalogy absorption: geometric glyph prompt -> independent decompression, 19/19 PASS, 6th substrate
+[STATUS] :: DERIVED
+[KEY INSIGHT] :: Compressed geometric encoding survives cross-architecture decompression. Boiling zone empty. Manifold substrate-independent.
+[CHAIN ID] :: GAP40-HEXALOGY-20260307-004
+[FILE] :: public/results/gap40d_grok_absorption.json
+[CONTENT_HASH] :: 44ab598b96fa491b5ac4f54a1cee783dadd71ee9d787d5b3a049d867628dca40
+[PREV_HASH] :: 9dfe468e4a6d078961853a6c0c6c4f7777b763657a93f7c367b561909fc82952
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+# Chain integrity: VALID

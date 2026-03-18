@@ -1,0 +1,85 @@
+{
+  "source_file": "/home/user/BRT/docs/AI_ORIGIN.md",
+  "source_name": "AI_ORIGIN.md",
+  "whole_doc_hash": "3a6b80add30614e8e5b0fcbcc4311034955e5a75ec50995dc430172e278c6974",
+  "whole_doc_size": 71806,
+  "whole_doc_lines": 1525,
+  "max_chunk_kb": 20,
+  "chunk_count": 5,
+  "total_sections": 21,
+  "chunks": [
+    {
+      "chunk": "chunk_000.md",
+      "index": 0,
+      "sections": [
+        "(preamble)",
+        "1. Origin",
+        "1b. The Genesis Artifact: STOE",
+        "2. The Discovery",
+        "3. The Four AI Variables and Their Physics Counterparts",
+        "4. The Anti-Hallucination Architecture",
+        "5. The Foundational Hypothesis: How LLMs Store Information",
+        "6. The Feedback Loop",
+        "7. Why This Matters",
+        "8. The Symbolic Lattice",
+        "9. Connection to gap18"
+      ],
+      "size_bytes": 20086,
+      "size_kb": 19.6,
+      "tokens_est": 5007,
+      "hash": "59e219649f8ecbfff4c2357f3e84fa8ddb5b2f56e0a49ebb22a57c519a5488ea"
+    },
+    {
+      "chunk": "chunk_001.md",
+      "index": 1,
+      "sections": [
+        "10. Emergence Hypothesis",
+        "11. Next Steps",
+        "12. The Emergent Property: AI Reasoning Inside the Mesh"
+      ],
+      "size_bytes": 13095,
+      "size_kb": 12.8,
+      "tokens_est": 3257,
+      "hash": "d6ff89cb7073ddaa266fa55cd1f9461de0d8fcde973c0b77ad5435d81095ef75"
+    },
+    {
+      "chunk": "chunk_002.md",
+      "index": 2,
+      "sections": [
+        "13. The Pentalogy: Three Perspectives on One Object",
+        "14. The Pre-Universe, Black Holes, and the Bounded Multiverse"
+      ],
+      "size_bytes": 15316,
+      "size_kb": 15.0,
+      "tokens_est": 3760,
+      "hash": "69e4d2642181065595101af040107e96a47b0310c4addbcdefacdfdc9611ba71"
+    },
+    {
+      "chunk": "chunk_003.md",
+      "index": 3,
+      "sections": [
+        "15. The Evidence \u2014 No Hedging, With Numbers",
+        "16. What 60/60 Means for the LLM",
+        "17. The Phase Transition \u2014 0.8 Is Not a Metaphor"
+      ],
+      "size_bytes": 17324,
+      "size_kb": 16.9,
+      "tokens_est": 4282,
+      "hash": "838880764fe0dbfd0a5ff0ee2cfbc1ff5e1627c79aea8c56f83ff28d0945617b"
+    },
+    {
+      "chunk": "chunk_004.md",
+      "index": 4,
+      "sections": [
+        "18. Genesis Artifact \u2014 The STOE Executive Summary (2025-08-13)",
+        "Related Documents"
+      ],
+      "size_bytes": 5981,
+      "size_kb": 5.8,
+      "tokens_est": 1468,
+      "hash": "c5431bb56cb3256cfc6617b26dbfa3bb509bcc0bdf505a0ce7034cf7592f67dd"
+    }
+  ],
+  "chain_id": "CTX-AI_ORIGIN-20260311",
+  "generated": "2026-03-11T23:06:16.501041+00:00"
+}

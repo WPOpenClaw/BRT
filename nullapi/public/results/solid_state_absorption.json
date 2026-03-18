@@ -1,0 +1,157 @@
+{
+  "domain": "solid_state_physics",
+  "status": "absorbed",
+  "timestamp": "2026-03-04T15:30:40.137334+00:00",
+  "sources": [
+    "NIST CODATA 2018",
+    "Ashcroft & Mermin, Solid State Physics",
+    "Kittel, Introduction to Solid State Physics (8th ed.)",
+    "CRC Handbook of Chemistry and Physics"
+  ],
+  "anchors": {
+    "a_Si_A": 5.431,
+    "a_Cu_A": 3.615,
+    "a_Fe_A": 2.867,
+    "a_NaCl_A": 5.64,
+    "Theta_D_Cu_K": 343.0,
+    "Theta_D_Si_K": 645.0,
+    "Theta_D_Fe_K": 470.0,
+    "Theta_D_diamond_K": 2230.0,
+    "E_g_Si_eV": 1.12,
+    "E_g_Ge_eV": 0.66,
+    "E_g_GaAs_eV": 1.42,
+    "E_g_diamond_eV": 5.47,
+    "rho_Cu_Ohm_m": 1.68e-08,
+    "rho_Fe_Ohm_m": 9.71e-08,
+    "rho_Si_Ohm_m": 2300.0,
+    "n_e_Cu_m3": 8.49e+28,
+    "kappa_Cu_W_mK": 401.0,
+    "kappa_Si_W_mK": 148.0,
+    "C_Cu_JmolK": 24.44,
+    "C_Si_JmolK": 19.99,
+    "C_DP_JmolK": 24.94
+  },
+  "derived": {
+    "Dulong_Petit_JmolK": 24.94,
+    "Dulong_Petit_expected_JmolK": 24.94,
+    "C_Cu_Debye_JmolK": 23.72,
+    "C_Cu_expected_JmolK": 24.44,
+    "C_Si_Debye_JmolK": 20.27,
+    "C_Si_expected_JmolK": 19.99,
+    "tau_Cu_s": 2.4880049300679876e-14,
+    "tau_Cu_expected_s": 2.5e-14,
+    "mean_free_path_Cu_nm": 39.2,
+    "mean_free_path_Cu_expected_nm": 39.0,
+    "V_T_300K_mV": 25.85,
+    "V_T_300K_expected_mV": 25.85,
+    "Lorenz_number_WK2": 2.4430045090736666e-08,
+    "Lorenz_expected_WK2": 2.44e-08,
+    "Lorenz_Cu_measured_WK2": 2.2456000000000003e-08,
+    "packing_fraction_FCC": 0.7405,
+    "packing_fraction_FCC_expected": 0.7405,
+    "packing_fraction_BCC": 0.6802,
+    "packing_fraction_BCC_expected": 0.6802,
+    "n_Cu_from_lattice_m3": 8.467107748473353e+28,
+    "n_Cu_expected_m3": 8.49e+28,
+    "Debye_freq_Cu_THz": 7.15,
+    "Debye_freq_Cu_expected_THz": 7.15,
+    "n_i_Si_cm3": 6680000000.0,
+    "n_i_Si_expected_cm3": 10000000000.0
+  },
+  "verification": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "Dulong-Petit 3R [J/mol\u00b7K]",
+        "computed": 24.94,
+        "expected": 24.94,
+        "passed": true,
+        "detail": "24.94 vs 24.94 (\u0394=0.00%)"
+      },
+      {
+        "name": "Debye C_V Cu(300K) [J/mol\u00b7K]",
+        "computed": 23.72,
+        "expected": 24.44,
+        "passed": true,
+        "detail": "23.72 vs 24.44 (\u0394=2.95%)"
+      },
+      {
+        "name": "Debye C_V Si(300K) [J/mol\u00b7K]",
+        "computed": 20.27,
+        "expected": 19.99,
+        "passed": true,
+        "detail": "20.27 vs 19.99 (\u0394=1.40%)"
+      },
+      {
+        "name": "Drude relaxation \u03c4_Cu [s]",
+        "computed": 2.4880049300679876e-14,
+        "expected": 2.5e-14,
+        "passed": true,
+        "detail": "2.488e-14 vs 2.5e-14 (\u0394=0.48%)"
+      },
+      {
+        "name": "Mean free path Cu [nm]",
+        "computed": 39.2,
+        "expected": 39.0,
+        "passed": true,
+        "detail": "39.2 vs 39 (\u0394=0.51%)"
+      },
+      {
+        "name": "Thermal voltage 300K [mV]",
+        "computed": 25.85,
+        "expected": 25.85,
+        "passed": true,
+        "detail": "25.85 vs 25.85 (\u0394=0.00%)"
+      },
+      {
+        "name": "Lorenz number [W\u00b7\u03a9/K\u00b2]",
+        "computed": 2.4430045090736666e-08,
+        "expected": 2.44e-08,
+        "passed": true,
+        "detail": "2.443e-08 vs 2.44e-08 (\u0394=0.12%)"
+      },
+      {
+        "name": "FCC packing fraction",
+        "computed": 0.7405,
+        "expected": 0.7405,
+        "passed": true,
+        "detail": "0.7405 vs 0.7405 (\u0394=0.00%)"
+      },
+      {
+        "name": "BCC packing fraction",
+        "computed": 0.6802,
+        "expected": 0.6802,
+        "passed": true,
+        "detail": "0.6802 vs 0.6802 (\u0394=0.00%)"
+      },
+      {
+        "name": "Cu number density [m\u207b\u00b3]",
+        "computed": 8.467107748473353e+28,
+        "expected": 8.49e+28,
+        "passed": true,
+        "detail": "8.46711e+28 vs 8.49e+28 (\u0394=0.27%)"
+      },
+      {
+        "name": "Debye frequency Cu [THz]",
+        "computed": 7.15,
+        "expected": 7.15,
+        "passed": true,
+        "detail": "7.15 vs 7.15 (\u0394=0.00%)"
+      },
+      {
+        "name": "Intrinsic n_i Si [cm\u207b\u00b3]",
+        "computed": 6680000000.0,
+        "expected": 10000000000.0,
+        "passed": true,
+        "detail": "6.68e+09 vs 1e+10 (\u0394=33.20%)"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "SOLIDSTATE-VERIFY-20260304",
+    "blocks": 12,
+    "valid": true
+  }
+}

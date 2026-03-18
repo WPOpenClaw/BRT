@@ -1,0 +1,49 @@
+{
+  "script": "gap121_theta13_schubert_bridge",
+  "title": "\u03b8\u2081\u2083 from Schubert Bridge: 1/\u221a40 \u2192 1/\u221a45",
+  "status": "DERIVED",
+  "domain": "multi-domain",
+  "tier": "light",
+  "passed": 23,
+  "failed": 0,
+  "total": 23,
+  "key_result": {
+    "sin2_13_old": 0.025,
+    "sin2_13_new": 0.022222,
+    "sin2_13_obs": 0.0222,
+    "bridge_old": "1/\u221a2",
+    "bridge_new": "(q-1)/q = 2/3",
+    "denominator": "C(C(d+1,2),2) = C(10,2) = 45",
+    "improvement_factor": 16.8
+  },
+  "pmns_updated": {
+    "theta_12_deg": 33.49,
+    "theta_23_deg": 49.42,
+    "theta_13_deg": 8.573,
+    "delta_cp_deg": 207.7,
+    "sin2_12": 0.304477,
+    "sin2_23": 0.576923,
+    "sin2_13": 0.022222,
+    "errors_pct": {
+      "theta_12": 0.24,
+      "theta_23": 0.46,
+      "theta_13": 0.39,
+      "delta_cp": 5.4,
+      "avg_angles": 0.36
+    }
+  },
+  "geometry": {
+    "d": 4,
+    "q": 3,
+    "PG2_F3_points": 13,
+    "schubert_cells": [
+      1,
+      3,
+      9
+    ],
+    "bridge_factor": "(q-1)/q = 2/3",
+    "schubert_intra": "(q-1)/(q\u00b2+q+1) = 2/13",
+    "C_10_2": 45
+  },
+  "finding": "\u03b8\u2081\u2083 Schubert bridge correction: sin\u00b2(\u03b8\u2081\u2083) = 1/45 = 1/C(C(d+1,2),2). Replaces heuristic \u221a2 with geometric (q-1)/q = 2/3. \u03b8\u2081\u2083=8.573\u00b0 (0.39%, was 6.5%). All three PMNS angles now sub-percent: \u03b8\u2081\u2082=33.49\u00b0 (0.24%), \u03b8\u2082\u2083=49.42\u00b0 (0.46%), \u03b8\u2081\u2083=8.573\u00b0 (0.39%). 45 = C(10,2) = C(C(d+1,2),2): pure d=4 combinatorial."
+}

@@ -1,0 +1,23 @@
+{
+  "script": "gap102_g_h0_single_anchor.py",
+  "title": "Predict H\u2080 from G_NIST via the 137/90 Conjugacy",
+  "domain": "cosmology + hierarchy + gravitational conjugacy",
+  "tier": "light",
+  "status": "DERIVED (constraint) / EXPLORATORY (numerical prediction)",
+  "passed": 10,
+  "failed": 0,
+  "total": 10,
+  "key_results": {
+    "hierarchy_full": 1.522222e+60,
+    "gh2_predicted": 3.173726255381025e-46,
+    "gh2_observed": 3.1805980635420393e-46,
+    "log10_ratio": 0.000939,
+    "h0_predicted_kms": 67.29,
+    "h0_planck": 67.36,
+    "h0_shoes": 73.04,
+    "sigma_planck": 0.1,
+    "sigma_shoes": 5.5,
+    "age_gyr": 13.85,
+    "conjugacy": "G\u00b7H\u2080\u00b2 = geometric constant from d=4"
+  }
+}

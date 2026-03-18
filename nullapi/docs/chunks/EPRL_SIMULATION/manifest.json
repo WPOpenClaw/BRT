@@ -1,0 +1,36 @@
+{
+  "source_file": "/home/user/BRT/docs/EPRL_SIMULATION.md",
+  "source_name": "EPRL_SIMULATION.md",
+  "whole_doc_hash": "7491fe83c61712e692cdee867038d4653ed4c93286bc6581fa264737cb9e296c",
+  "whole_doc_size": 46620,
+  "whole_doc_lines": 391,
+  "max_chunk_kb": 20,
+  "chunk_count": 2,
+  "total_sections": 2,
+  "chunks": [
+    {
+      "chunk": "chunk_000.md",
+      "index": 0,
+      "sections": [
+        "(preamble)"
+      ],
+      "size_bytes": 8897,
+      "size_kb": 8.7,
+      "tokens_est": 2194,
+      "hash": "651ab5eb1af46bf64d71d3d14913b5a4b58f4b6cdf0a105d0c481015895535b9"
+    },
+    {
+      "chunk": "chunk_001.md",
+      "index": 1,
+      "sections": [
+        "#BRT's Implications for a Fully Geometric Holographic Universe"
+      ],
+      "size_bytes": 37722,
+      "size_kb": 36.8,
+      "tokens_est": 9279,
+      "hash": "fe2fcfbff808e56386f66e5c2085c5bf84461355b2c21ae1e8908118f6d808ab"
+    }
+  ],
+  "chain_id": "CTX-EPRL_SIMULATION-20260311",
+  "generated": "2026-03-11T23:06:46.553702+00:00"
+}

@@ -1,0 +1,150 @@
+{
+  "domain": "fluid_dynamics",
+  "status": "absorbed",
+  "timestamp": "2026-03-04T15:40:35.802278+00:00",
+  "sources": [
+    "Kundu & Cohen, Fluid Mechanics (6th ed.)",
+    "White, Fluid Mechanics (8th ed.)",
+    "CRC Handbook of Chemistry and Physics"
+  ],
+  "anchors": {
+    "rho_water_kgm3": 998.2,
+    "mu_water_Pas": 0.001002,
+    "nu_water_m2s": 1.004e-06,
+    "gamma_water_Nm": 0.0728,
+    "c_sound_water_ms": 1482.0,
+    "rho_air_kgm3": 1.204,
+    "mu_air_Pas": 1.825e-05,
+    "nu_air_m2s": 1.516e-05,
+    "c_sound_air_ms": 343.2,
+    "gamma_air": 1.4,
+    "Re_crit_pipe": 2300.0,
+    "Re_crit_sphere": 200000.0,
+    "C_D_Stokes_Re1": 24.0,
+    "P_atm_Pa": 101325.0,
+    "rho_Hg_kgm3": 13534.0,
+    "g_ms2": 9.80665
+  },
+  "derived": {
+    "Re_water_pipe": 24905.0,
+    "Re_expected": 24905.0,
+    "c_sound_air_ms": 343.2,
+    "c_sound_expected_ms": 343.2,
+    "Bernoulli_dP_kPa": -29.9,
+    "Bernoulli_expected_kPa": -29.9,
+    "F_Stokes_uN": 0.1889,
+    "F_Stokes_expected_uN": 0.1889,
+    "v_terminal_raindrop_ms": 29.76,
+    "v_terminal_expected_ms": 29.76,
+    "capillary_rise_mm": 29.7,
+    "capillary_expected_mm": 29.7,
+    "Q_Poiseuille_Ls": 24.82,
+    "Q_Poiseuille_expected_Ls": 24.82,
+    "Mach_jet": 0.728,
+    "Mach_expected": 0.728,
+    "P_10m_water_kPa": 199.2,
+    "P_10m_expected_kPa": 199.2,
+    "nu_water_m2s": 1.0038068523342016e-06,
+    "nu_water_expected_m2s": 1.004e-06,
+    "Weber_water_jet": 2742.0,
+    "Weber_expected": 2742.0,
+    "Froude_ship": 0.319,
+    "Froude_expected": 0.319
+  },
+  "verification": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "Reynolds number (pipe)",
+        "computed": 24905.0,
+        "expected": 24905.0,
+        "passed": true,
+        "detail": "24905 vs 24905 (\u0394=0.00%)"
+      },
+      {
+        "name": "Speed of sound air [m/s]",
+        "computed": 343.2,
+        "expected": 343.2,
+        "passed": true,
+        "detail": "343.2 vs 343.2 (\u0394=0.00%)"
+      },
+      {
+        "name": "Bernoulli \u0394P [kPa]",
+        "computed": -29.9,
+        "expected": -29.9,
+        "passed": true,
+        "detail": "-29.9 vs -29.9 (\u0394=0.00%)"
+      },
+      {
+        "name": "Stokes drag [\u03bcN]",
+        "computed": 0.1889,
+        "expected": 0.1889,
+        "passed": true,
+        "detail": "0.1889 vs 0.1889 (\u0394=0.00%)"
+      },
+      {
+        "name": "Terminal velocity (Stokes) [m/s]",
+        "computed": 29.76,
+        "expected": 29.76,
+        "passed": true,
+        "detail": "29.76 vs 29.76 (\u0394=0.00%)"
+      },
+      {
+        "name": "Capillary rise [mm]",
+        "computed": 29.7,
+        "expected": 29.7,
+        "passed": true,
+        "detail": "29.7 vs 29.7 (\u0394=0.00%)"
+      },
+      {
+        "name": "Poiseuille flow Q [L/s]",
+        "computed": 24.82,
+        "expected": 24.82,
+        "passed": true,
+        "detail": "24.82 vs 24.82 (\u0394=0.00%)"
+      },
+      {
+        "name": "Mach number (jet)",
+        "computed": 0.728,
+        "expected": 0.728,
+        "passed": true,
+        "detail": "0.728 vs 0.728 (\u0394=0.00%)"
+      },
+      {
+        "name": "Hydrostatic P 10m [kPa]",
+        "computed": 199.2,
+        "expected": 199.2,
+        "passed": true,
+        "detail": "199.2 vs 199.2 (\u0394=0.00%)"
+      },
+      {
+        "name": "Kinematic viscosity \u03bd [m\u00b2/s]",
+        "computed": 1.0038068523342016e-06,
+        "expected": 1.004e-06,
+        "passed": true,
+        "detail": "1.00381e-06 vs 1.004e-06 (\u0394=0.02%)"
+      },
+      {
+        "name": "Weber number (jet)",
+        "computed": 2742.0,
+        "expected": 2742.0,
+        "passed": true,
+        "detail": "2742 vs 2742 (\u0394=0.00%)"
+      },
+      {
+        "name": "Froude number (ship)",
+        "computed": 0.319,
+        "expected": 0.319,
+        "passed": true,
+        "detail": "0.319 vs 0.319 (\u0394=0.00%)"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "FLUIDS-VERIFY-20260304",
+    "blocks": 12,
+    "valid": true
+  }
+}

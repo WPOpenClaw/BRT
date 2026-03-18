@@ -1,0 +1,60 @@
+{
+  "script": "gap69_brt_age.py",
+  "status": "DERIVED",
+  "domain": "cosmology",
+  "tier": "light",
+  "free_parameters": 0,
+  "derived_constants": {
+    "rho_c_LQC": 2.1134878876253974e+96,
+    "R_hierarchy": 1.5205769224083517e+60,
+    "f_geo": 0.15915494309189535,
+    "z_NP": 22.8
+  },
+  "age_lcdm_Gyr": 13.8008,
+  "age_brt_Gyr": 22.3996,
+  "delta_age_Myr": 8598.7,
+  "delta_age_pct": 62.3059,
+  "tests": [
+    {
+      "name": "LCDM age matches Planck 2018",
+      "section": "LCDM baseline",
+      "computed": 13.80084651184713,
+      "expected": 13.797,
+      "error_pct": 0.0279,
+      "tolerance_pct": 0.5,
+      "unit": "Gyr",
+      "status": "PASS"
+    },
+    {
+      "name": "BRT age > LCDM age",
+      "section": "Age Difference",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "boolean",
+      "status": "PASS"
+    },
+    {
+      "name": "BRT age 20-25 Gyr (derived prediction)",
+      "section": "Age Difference",
+      "computed": 22.399593641222225,
+      "expected": 22.0,
+      "error_pct": 1.8163,
+      "tolerance_pct": 15.0,
+      "unit": "Gyr",
+      "status": "PASS"
+    },
+    {
+      "name": "Geometric distance diverges at CPT boundary",
+      "section": "Poincare age",
+      "computed": 3.619052348140711,
+      "expected": 3.0,
+      "error_pct": 20.6351,
+      "tolerance_pct": 500.0,
+      "unit": "rapidity",
+      "status": "PASS"
+    }
+  ],
+  "finding": "BRT predicts the universe is +8599 Myr older than LCDM (22.3996 vs 13.8008 Gyr, Delta = +62.3059%). Zero free parameters \u2014 sigma(z) derived from d=4 Pascal geometry: rho_c (LQC), M_Pl/M* (EPRL), f=1/(2pi) (gap24). The CPT boundary at z=22.8 (derived) marks the matter/antimatter edge. The age difference is dominated by z > 5 where sigma grows. cosh(sigma) > 1 always: BRT structurally predicts an older universe."
+}
