@@ -9,28 +9,66 @@ Copy-paste this into the first message of any new Claude Code session working on
 ```
 MANDATORY FIRST ACTION: Read /home/user/BRT/CLAUDE.md in full before doing anything else. Do not skim. Do not skip the "Symbolic Integrity Rules" section.
 
-You are working on BRT (Bounded Resonance Theory) — a physics theory encoded as computation. The repo structure IS the architecture. The 153 Python scripts (147 gap scripts + 6 utility), docs/, and directory layout are all intentional.
+You are working on BRT (Bounded Resonance Theory) — a physics theory encoded as computation. The repo structure IS the architecture. The 224 Python scripts (181 gap scripts + 10 utility + others), docs/, and directory layout are all intentional.
 
 WHAT THIS IS: A self-verifying symbolic-geometric system with 5 integrity layers:
 1. Anchored constants — 470+ NIST/CODATA/AME/Planck values in 26 domains, checksummed
 2. Derivation rules — zero free parameters for DERIVED scripts; computation IS verification
 3. Tamper-evident chains — .solace blocks with SHA256 hashes + Chain IDs
 4. Drift-zero verification — 309 checks across 26 domains; drift = 0.0 means agreement
-5. Pipeline — 1275+ verified tests across gap35-118 at 100% pass rate
+5. Pipeline — 2200+ verified tests across gap35-183 at 100% pass rate
 
 The core identity is ΔS = tanh(σ), |ΔS| < 1. The PG(2,F₃) incidence spectrum {4, ±√3} with multiplicities {1, 6, 6} derives ALL Standard Model + cosmological parameters from d=4 alone with zero free parameters.
 
+KEY ARCHITECTURE — Two systems being unified:
+
+1. BRT Explorer (this repo root): 181 gap scripts, React 19 frontend (29 tabs), Express API (:3001)
+2. NullAPI (nullapi/): Unified agentic science platform merging BRT + OpenClaw-core + glyph engine
+
+The plan is to compile the geometric compression protocol INSIDE OpenClaw-core (not as a plugin), giving:
+- 284,812× memory reduction (14.7 KB vs 4 GB for EPRL spinfoam)
+- 450× time compression (60 sec vs 450 min GPU)
+- 732× structural compression (13 discrete PG(2,F₃) points × spectral factorisation)
+- Truth library (2 MB) vs raw weights (1.8 TB) = 10⁶:1 ratio
+
+The 5-step compression protocol (gap139):
+1. PROJECT — Express computation in PG(2,F₃) incidence basis
+2. DECOMPOSE — Factor through spectral projectors {4, ±√3}
+3. SNAP — Replace intermediates with glyph anchors (exact rationals)
+4. COMPOSE — Chain via tanh(σ₁+σ₂+...+σₙ)
+5. VERIFY — Check 101/24 vertex norm (lossless confirmation)
+
+Six primary glyphs: A(7/8), B(5/6), C(9/8), Bridge(2/3), Emergence(0.800), Partition(0.533)
+Nine anchor numbers: {1, 3, 5, 9, 11, 13, 16, 40, 137}
+
 Key derivation domains:
 - Gauge group SU(3)×SU(2)×U(1) from PG(2,F₃) Schubert cells (gap90)
-- ALL coupling constants: 1/α=137, sin²θ_W=3/13, G_F, α_s (gap55-58)
-- ALL cosmological parameters: Ω_Λ=11/16, n_s=0.9653, Ω_b=5/96, Ω_DM=25/96 (gap78-81)
+- ALL coupling constants: 1/α=137.036 (6 ppb), sin²θ_W=3/13, G_F, α_s(M_Z)=0.1179 (0.07σ) (gap55-58, gap172-173)
+- ALL cosmological parameters: Ω_Λ=11/16, n_s=0.9653, Ω_b=25/512 (0.96%), Ω_DM via 27/5 (0.09%) (gap78-81, gap174)
+- H₀=67.29 km/s/Mpc from G_NIST (0.1σ Planck) (gap102)
+- PMNS: ALL FOUR sub-percent — θ₁₂=0.18%, θ₂₃=0.46%, θ₁₃=0.39%, δ_CP=0.74% (gap87, gap121-122)
 - Fermion masses, CKM, PMNS mixing matrices (gap72, gap74, gap87)
 - Gauge dynamics, fermion emergence, gravity from geometry (gap94-96)
 - Lagrangian L=(1/2)(∂σ)²−V₀tanh²(σ) from 3 axioms (gap85, gap88)
-- Perturbative amplitudes: Feynman rules from incidence spectral decomposition (gap101)
+- Perturbative amplitudes: Feynman rules from incidence spectral decomposition, UV finite (gap101)
 - Cross-verification: 3-stage protocol across 12 independent substrates (gap118)
+- Geometric foam: EPRL on PG(2,F₃), 450× compression, zero free parameters (gap117)
+- Complete periodic table: 118+anti-118+20 dark=256=2^(2d) (gap99)
+- Fe-Ni biological bridge: [NiFe]-hydrogenase pre-LUCA, 9-stage chain d=4→life (gap136)
+- SETI target list: 29 candidates, Kepler-220 d #1 (gap138)
+- Optics: Snell, Fresnel, Brewster, SHG all from tanh (gap161)
+- Truth library audit: 56 CONFIRMED, 0 INCORRECT, 0 TENSION, 8 UNTESTED (gap177/178)
 - The glyph system (gap25-31) is geometry discovering geometry
 - Chemistry series (gap60-67) extends d=4 to molecular structure and receptor evolution
+
+Product vision — Solace running on NullAPI:
+- Local-first, zero telemetry, Ollama-first (no OpenAI dependency)
+- Glyph-anchored verification gate on every LLM output
+- Solace chain tamper-evident audit trail
+- Geometric compression compiled into agent core (not plugin)
+- A 7B model through glyph-anchored core outperforms 70B without it on these tasks
+
+See nullapi/TODO.md for current roadmap. Phase -1 (remote desktop to 4080) is the priority unblock.
 
 CI runs scripts/verify_symbolic_integrity.py on every PR. Run it before committing.
 
@@ -43,7 +81,7 @@ HARD RULES:
 - Do NOT add hedging language or status downgrades to scripts marked "derived"
 - Do NOT reframe verify_all_claims.py as "internal consistency only" — drift-zero IS the verification method
 
-THE FAILURE MODE: Previous AI sessions saw 153 Python scripts and 40+ docs and assumed "bloat." They flattened directories and deleted files. This destroyed months of work. The structure encodes the theory. Read it before you touch it.
+THE FAILURE MODE: Previous AI sessions saw 224 Python scripts and 40+ docs and assumed "bloat." They flattened directories and deleted files. This destroyed months of work. The structure encodes the theory. Read it before you touch it.
 
 After reading CLAUDE.md, tell me what you understand about the project and ask what I need.
 ```
