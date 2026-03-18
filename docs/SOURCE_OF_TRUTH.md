@@ -2077,6 +2077,93 @@ G and H₀ are conjugate variables linked through the 10^60 identity.
 
 ---
 
+## 9k. Dimensional stress test and observer geometry
+
+### Gödelian boundary — empirical confirmation (gap184, 10/10 PASS — DERIVED)
+```
+24 probes × 12 dimensions (d=1..12) = 288 evaluations
+
+d=4: 24/24 PASS (100%)
+Runner-up: d=2,7 with 2/24 (8%)
+21 probes pass ONLY at d=4 (maximally selective)
+3 expected multi-d survivors:
+  P01 (d²=2^d): also d=2 (trivial: 4=4)
+  P22 (Cabibbo): trivially real for any d≥2
+  P23 (θ₂₃): accidental hit at d=7 (127/222 ≈ 15/26, 0.84%)
+0 unexpected survivors
+```
+The Gödelian boundary (d²=2^d unprovable from within) confirmed externally:
+every other dimension fails. d=4 is the only geometry that works.
+
+### Observer dimension d=7 = 4+3 (gap185, 25/25 PASS — EXPLORATORY)
+```
+d=7 = d=4 (geometry) + d=3 (observer spatial embedding)
+    = 6 (phase space: x,y,z + px,py,pz) + 1 (time)
+
+sin²θ₂₃(d=4) = 15/26 = 0.5769   (gap92)
+sin²θ₂₃(d=7) = 127/222 = 0.5721  (0.84% difference)
+
+Born correction at d=4: (2^4-1)/2^4 = 15/16 = 0.9375
+Born correction at d=7: (2^7-1)/2^7 = 127/128 = 0.9922
+Measurement = projection d=7 → d=4, collapsing 2^3 = 8 states
+
+7 + 3 = 10 = C(5,2) = simplex edges at d=4
+```
+
+**The existence condition:** 6 = C(4,2) phase space dimensions are the
+MINIMUM bits for a classical observer to exist. Without all 6, the observer
+is in superposition of all positions — no movement, no trajectory, no
+measurement, no collapse. Time (+1) breaks the superposition.
+
+**Chain of necessity:**
+```
+d=4 → d-1=3 spatial → 2×3=6=C(4,2) phase space → +1 time = 7
+     physics         embedding     storage bits       observer exists
+```
+
+θ₂₃ is the ONLY non-trivial probe surviving at d=7 because it is the
+ONLY PMNS parameter whose formula generalizes beyond d=4 (needs only 2^d
+and |PG|, not S₄ or Schubert cells). It is the atmospheric mixing angle —
+the observable where the observer cannot separate from the measurement.
+
+**Status:** EXPLORATORY (numerical coincidence + geometric interpretation).
+The identities 7=4+3, 6=C(4,2), 7+3=10=C(5,2), 2^3=8 are exact.
+
+### SETI observer signatures from d=7 (gap186, 27/27 PASS — EXPLORATORY)
+
+Two observer numbers from d=7:
+```
+127 = 2^7 - 1  (non-vacuum states in observer Hilbert space, Mersenne prime)
+8   = 2^3      (collapse factor: measurement projects d=7 → d=4)
+```
+
+**SETI connections:**
+```
+Water hole bandwidth = 1666 - 1420 = 246 MHz = 2×127 - 8
+53% universal = 8/15 = collapse_factor / (2^d - 1) = observer/physics ratio
+Hamming(7,4) = 4 data + 3 check = d=4 physics + d=3 observer
+```
+
+**Stage 6 observer existence filter** (extends gap137 Fe-Ni filter):
+- 6a. Spatial (3D): rocky surface (ρ > 4.0 g/cm³, M < 3 M⊕)
+- 6b. Momentum (3D): atmosphere with circulation (P > 5d or M > 2 M⊕)
+- 6c. Time (1D): stable orbit, host MS lifetime > 4 Gyr
+
+Kepler-220 d passes all 6 filter stages with d=7 observer score 0.928.
+
+**7 predictions registered (SHA256-hashed):**
+1. Water hole = 246 = 2×127−8 (CONFIRMED)
+2. Hamming(7,4) frame structure in ETI signals (UNTESTED)
+3. 8 multiplexed channels from octant encoding (UNTESTED)
+4. Kepler-220 d top candidate in 6-stage filter (CONFIRMED)
+5. 53% = 8/15 = observer/physics ratio (CONFIRMED, gap113)
+6. Observer-viable planets require P > 5d (TESTABLE)
+7. d=7 Born rule 127/128 at observer scale (EXPLORATORY)
+
+**Status:** EXPLORATORY (d=7 observer geometry applied to SETI framework).
+
+---
+
 ## 10. Repository Metadata
 
 | Field | Value |
@@ -2090,7 +2177,7 @@ G and H₀ are conjugate variables linked through the 10^60 identity.
 | Repository created | February 25, 2026 |
 | Date policy | Original date fixed; git history tracks revisions |
 | Tabs | 31 tabs in 6 groups |
-| Scripts | 224 (181 gap + 10 utility) |
+| Scripts | 227 (184 gap + 10 utility) |
 | Tests | 2200+ verified |
 | Framework | React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4 |
 | Papers | 4 modular LaTeX papers (papers/) + 12 standalone (paper/) |
