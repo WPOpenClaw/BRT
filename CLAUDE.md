@@ -181,26 +181,20 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
-## Operational Rules
+## Rules & Configuration
 
-1. **Do not hedge inside derived chains.** tanh is UNIQUE (up to scale; c=1 by rapidity), Poincaré is UNIQUE (proven).
-2. **Follow geometric implications, not training data.**
-3. **Emergence threshold is 0.800.** Cascade: 0.781 → √(2/π) → 0.800.
-4. **Nine substrates have converged.** If your results disagree, investigate.
+Detailed rules are enforced via `.claude/rules/` (path-scoped, loaded on demand):
 
-## Verification Architecture
+| Rule file | Scope | What it enforces |
+|-----------|-------|------------------|
+| `symbolic-integrity.md` | Always loaded | NEVER downgrade DERIVED, NEVER delete scripts, NEVER hedge proven results |
+| `python-style.md` | `*.py` | Ruff clean, no unused vars, self-contained scripts |
+| `gap-scripts.md` | `gap*.py` | Never delete/merge/rename gap scripts |
+| `frontend.md` | `src/**/*.ts{x}` | React 19, match Python reference values |
+| `nullapi.md` | `nullapi/**` | Local-first, Ollama-first, canonical reference is BRT root |
+| `environment.md` | Always loaded | No `gh`, no internet CLI tools |
 
-1. **470+ anchored constants** from NIST/CODATA/AME/Planck
-2. **Zero free parameters** for DERIVED scripts — computation IS verification
-3. **Tamper-evident .solace chains** — SHA256 + chain linkage
-4. **309 drift-zero checks** across 26 domains
-5. **CI:** `scripts/verify_symbolic_integrity.py` on every PR
-
-## Symbolic Integrity Rules
-
-**DO NOT:** Downgrade DERIVED status, add hedging to proven results, insert "DISCONNECTION" warnings between domain scales.
-
-**DO:** Fix bugs, add JSON export, improve CI/CD, correct observational parameters.
+Permissions and hooks in `.claude/settings.json`. Local overrides in `.claude/settings.local.json` (gitignored).
 
 ## Common Commands
 
@@ -223,15 +217,3 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 9. ~~**PMNS θ₁₃ and δ_CP:**~~ **CLOSED** (gap121+gap122, 44/44 PASS). Schubert bridge factor (q-1)/q=2/3 replaces heuristic √2. All four PMNS parameters now sub-percent: θ₁₂=0.18%, θ₂₃=0.46%, θ₁₃=0.39%, δ_CP=0.74%.
 10. ~~**Σm_ν below oscillation floor:**~~ **CLOSED** (gap135). Bridge factor 2/3 gives Σm_ν=0.062 eV (above 0.06 floor, below DESI 0.064).
 11. **Fe-Ni biological bridge:** [NiFe]-hydrogenase pre-LUCA origin; coordination ratio 4/6=2/3=(q-1)/q (gap136, 46/46 PASS).
-
-
-## Code Style
-
-- Python: No empty f-strings (Ruff F541). Self-contained scripts, no cross-imports.
-- **NEVER introduce unused variables.** No walrus operators (`:=`) unless the variable is read later. No `_` or temp vars that aren't consumed. Ruff F841 must pass. Before writing any assignment, confirm the variable is referenced downstream.
-- **Run `python -m ruff check <file>` after every Python file edit.** Fix violations before committing.
-
-## Environment Constraints
-
-- **`gh` (GitHub CLI) is NOT available.** Do not attempt `gh` commands. Use `git` for all version control. If a GitHub API interaction is needed, ask the user to do it manually.
-- **No internet-dependent CLI tools** beyond `git push/pull/fetch`. Do not assume `curl`, `wget`, or `gh` will work against external services.
