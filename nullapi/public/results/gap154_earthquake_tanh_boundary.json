@@ -1,0 +1,23 @@
+{
+  "script": "gap154_earthquake_tanh_boundary",
+  "status": "EXPLORATORY",
+  "tests_passed": 20,
+  "tests_total": 20,
+  "data_source": "USGS FDSNWS (2023-2025, M5.0+)",
+  "n_events": 5413,
+  "b_value": 1.0316469582333796,
+  "cdf_rmse": {
+    "exponential": 0.12421469972427424,
+    "tanh": 0.09516983204123164,
+    "gaussian": 0.10632982502525871
+  },
+  "saturation_ratio": 0.8840909090909089,
+  "plate_boundary_fraction": 0.743580269721042,
+  "magnitude_counts": {
+    "M5": 5023,
+    "M6": 345,
+    "M7": 44,
+    "M8+": 1
+  },
+  "annual_moment_Nm": 9.840960602555757e+21
+}

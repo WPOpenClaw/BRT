@@ -1,0 +1,105 @@
+{
+  "script": "gap49b_seti_triad.py",
+  "description": "SETI Geometric Triad Analysis",
+  "pass_count": 10,
+  "total_count": 10,
+  "candidates": {
+    "Earth": {
+      "score": 1.0,
+      "brt_class": "d=5 complex",
+      "status": "COMPLEX LIFE (confirmed)"
+    },
+    "Proxima_b": {
+      "score": 0.6,
+      "brt_class": "d=4 simple",
+      "status": "CANDIDATE (simple life possible)"
+    },
+    "TRAPPIST-1e": {
+      "score": 0.8,
+      "brt_class": "pre-emergence",
+      "status": "TOO YOUNG for intelligent life"
+    },
+    "Mars": {
+      "score": 0.6,
+      "brt_class": "post-emergence (failed)",
+      "status": "DEAD (previous candidate, lost magnetic field ~4 Gya)"
+    }
+  },
+  "key_values": {
+    "n_candidates": 4,
+    "n_intelligent": 2,
+    "n_viable_complex": 1429560000.0,
+    "n_intelligent_planets": 14295600.0,
+    "avg_spacing_ly": 15.13498822325274,
+    "proxima_phi3_offset_pct": 0.18724965091073922,
+    "mars_fe_fraction": 0.265,
+    "earth_fe_fraction": 0.32
+  },
+  "bounds": {
+    "time_Gyr": [
+      4.0,
+      10.0
+    ],
+    "mass_ME": [
+      0.3,
+      5.0
+    ],
+    "fe_min": 0.2,
+    "zone_kpc": [
+      4.8,
+      11.0
+    ]
+  },
+  "tests": [
+    {
+      "name": "TRAPPIST-1e effective age allows complex life",
+      "status": "PASS",
+      "detail": "Effective age 6.6 Gyr >= 4.0 Gyr"
+    },
+    {
+      "name": "TRAPPIST-1e: M-dwarf pre-MS sterilization reduces window",
+      "status": "PASS",
+      "detail": "Pre-MS sterilization period: 1.0 Gyr for M-dwarfs"
+    },
+    {
+      "name": "Mars lost magnetic field (dead candidate)",
+      "status": "PASS",
+      "detail": "Magnetic field lost ~4 Gya (Acu\u00f1a+1999)"
+    },
+    {
+      "name": "Cross-system ratios hit BRT geometric targets",
+      "status": "PASS",
+      "detail": "20 hits at 5% tolerance"
+    },
+    {
+      "name": "Binary pattern: n=4 \u2192 2 intelligent candidates",
+      "status": "PASS",
+      "detail": "Earth + Proxima b (2 candidates with score >= 0.7)"
+    },
+    {
+      "name": "Mars had sufficient Fe for life (>= 0.25)",
+      "status": "PASS",
+      "detail": "Fe mass fraction = 0.265 (above threshold)"
+    },
+    {
+      "name": "Mars failure was structural (lost magnetic field)",
+      "status": "PASS",
+      "detail": "Dynamo failure at ~4 Gya due to core solidification"
+    },
+    {
+      "name": "Viable complex-life planets in billions",
+      "status": "PASS",
+      "detail": "1.43e+09 planets (hard-bounded by triad)"
+    },
+    {
+      "name": "Proxima b distance (4.2 ly) << average spacing",
+      "status": "PASS",
+      "detail": "4.2 ly << 15 ly average (Proxima is anomalously close)"
+    },
+    {
+      "name": "Proxima distance matches phi^3 to < 1%",
+      "status": "PASS",
+      "detail": "4.244 vs phi^3=4.2361, offset 0.19%"
+    }
+  ]
+}

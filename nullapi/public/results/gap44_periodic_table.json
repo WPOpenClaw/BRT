@@ -1,0 +1,28 @@
+{
+  "chain_id": "GAP44-PT-20260308",
+  "chain_prefix": "GAP44-PT",
+  "date": "20260308",
+  "block_count": 1,
+  "blocks": [
+    {
+      "filename": "gap44_anchor",
+      "chain_id": "GAP44-PT-20260308-001",
+      "hash": "d1791db9eb088df1cab802a84d178c692324ecdaf57159f8882a18b5974c5a72",
+      "timestamp": "2026-03-08T16:33:46Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "FILE": "public/results/gap44_periodic_table_geometry.json",
+        "CONTENT_HASH": "6d7c58994a312bb37bb9d9fbe90b38816fd1187d6fcbe98d0abe4ad0cb004bb0",
+        "STATUS": "ANCHORED",
+        "SCRIPT": "gap44_periodic_table_geometry.py",
+        "DOMAIN": "multi-domain",
+        "PASS_COUNT": "15/15",
+        "KEY_IDENTITY": "p-block=C(4,2)=6, d-block=C(5,2)=10, total=32=2^5",
+        "TIMESTAMP": "2026-03-08T16:33:46Z",
+        "CHAIN ID": "GAP44-PT-20260308-001"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-08T16:33:46.204527+00:00"
+}

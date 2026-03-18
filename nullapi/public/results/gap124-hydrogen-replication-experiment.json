@@ -1,0 +1,66 @@
+{
+  "script": "gap124_hydrogen_replication_experiment.py",
+  "status": "EXPLORATORY",
+  "description": "Single hydrogen atom replication experiment from d=4 geometry",
+  "passed": 31,
+  "failed": 0,
+  "total": 31,
+  "hydrogen_specification": {
+    "bits_electron": 6.29,
+    "bits_proton": 3.7,
+    "bits_incidence": 1.0,
+    "bits_total": 10.99,
+    "bytes_total": 2
+  },
+  "energy_budget": {
+    "assembly_ev": 13.598434599702,
+    "creation_mev": 1877.566,
+    "creation_assembly_ratio": 138072229
+  },
+  "brt_constants": {
+    "alpha_inv_brt": 137,
+    "alpha_inv_measured": 137.035999177,
+    "alpha_residual": 0.035999177,
+    "m_e_brt_mev": 0.515341,
+    "e_ion_brt_ev": 13.728515,
+    "e_ion_nist_ev": 13.598434599702
+  },
+  "experimental_predictions": {
+    "2s1s_correction_hz": 2874889325,
+    "2s1s_precision_hz": 10.0,
+    "lamb_correction_khz": 56.3,
+    "lamb_precision_khz": 3.0,
+    "bohr_radius_shift_fm": 13.9
+  },
+  "experiments": [
+    {
+      "name": "2S-1S two-photon spectroscopy",
+      "lab": "MPQ Garching (Hansch group) / NIST",
+      "testable": "YES \u2014 current precision sufficient"
+    },
+    {
+      "name": "Lamb shift (2S-2P)",
+      "lab": "York University / MIT / LKB Paris",
+      "testable": "YES \u2014 correction > precision"
+    },
+    {
+      "name": "1S-3S two-photon spectroscopy",
+      "lab": "LKB Paris (Biraben group)",
+      "testable": "YES \u2014 different systematic errors"
+    },
+    {
+      "name": "Proton charge radius (muonic hydrogen)",
+      "lab": "PSI (CREMA collaboration)",
+      "testable": "YES \u2014 proton radius puzzle is active"
+    }
+  ],
+  "connections": {
+    "gap56": "1/alpha = 137 (exact)",
+    "gap59": "E_ion from BRT geometry",
+    "gap72": "m_e from Schubert filtration",
+    "gap85": "Lagrangian (zero free params)",
+    "gap95": "Fermion emergence at 0.800",
+    "gap101": "PG(2,F_3) propagator eigenvalues",
+    "gap123": "Matter replicator energy budget"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "script": "gap91_geometric_closure.py",
+  "title": "BRT Geometric Closure: Everything from d=4",
+  "status": "DERIVED",
+  "pass_count": 33,
+  "total_count": 33,
+  "key_results": {
+    "input_dimension": 4,
+    "sm_params_derived": 15,
+    "cosmo_params_derived": 6,
+    "total_params_derived": 21,
+    "free_parameters": 0,
+    "gauge_group": "SU(3)\u00d7SU(2)\u00d7U(1)",
+    "gauge_dimension": 12,
+    "ancient_numbers_matched": 9
+  }
+}

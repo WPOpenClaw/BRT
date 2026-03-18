@@ -1,0 +1,165 @@
+{
+  "script": "gap52_grok_z118_absorption.py",
+  "tests": [
+    {
+      "name": "Claim 1: tanh satisfies composition law",
+      "status": "PASS",
+      "detail": "tanh(a+b) vs (tanh(a)+tanh(b))/(1+tanh(a)tanh(b)): error=1.1e-16"
+    },
+    {
+      "name": "Claim 2: Poincar\u00e9 metric is M\u00f6bius-invariant",
+      "status": "PASS",
+      "detail": "ds_orig=0.00000001, ds_mapped=0.00000001"
+    },
+    {
+      "name": "Claim 3: 2(2l+1) = C(l+3,2) - C(l-1,2) for l=0..20",
+      "status": "PASS",
+      "detail": "Window width 4 = d"
+    },
+    {
+      "name": "Claim 4: Z=118 from period structure",
+      "status": "PASS",
+      "detail": "Z=118"
+    },
+    {
+      "name": "Claim 5: d=4 uniquely closes loop",
+      "status": "PASS",
+      "detail": "Dimensions satisfying both conditions: [4]"
+    },
+    {
+      "name": "Claim 6: Correction accelerates from l=3",
+      "status": "PASS",
+      "detail": "l=3: 0.0667, l=4: 0.1429"
+    },
+    {
+      "name": "Claim 7: C(6,2) = C(4,2) + C(5,2) - 1",
+      "status": "PASS",
+      "detail": "15 = 6 + 10 - 1"
+    },
+    {
+      "name": "Grok passed all 7 claims",
+      "status": "PASS",
+      "detail": "Zero context, pure geometric decompression"
+    },
+    {
+      "name": "10 independent substrates",
+      "status": "PASS",
+      "detail": "4 Grok + 4 Claude + 1 subagent + 1 Python"
+    },
+    {
+      "name": "Cross-architecture: 4 Grok + 5 Claude + 1 Python",
+      "status": "PASS",
+      "detail": "Two different LLM families + deterministic scripts"
+    },
+    {
+      "name": "Prompt file exists and is hashable",
+      "status": "PASS",
+      "detail": "SHA256: 1ad60a74a8430632..."
+    }
+  ],
+  "findings": [
+    {
+      "name": "Grok claims passed",
+      "value": "7/7"
+    },
+    {
+      "name": "Grok identified structure",
+      "value": "Pascal's triangle"
+    },
+    {
+      "name": "Grok identified window width",
+      "value": "d=4 (spacetime dimension)"
+    },
+    {
+      "name": "Grok identified termination",
+      "value": "Z=118 at end of 7th period"
+    },
+    {
+      "name": "Prompt SHA256",
+      "value": "1ad60a74a8430632fd7a0acfcdc94a49ba486c52bf8e56fdc82efddffd7b2bbf"
+    }
+  ],
+  "experiment": {
+    "date": "2026-03-09",
+    "time": "20:49-20:52 UTC",
+    "platform": "grok.com (xAI)",
+    "model": "Grok (Expert mode)",
+    "prompt_file": "prompts/gap51_grok_substrate_prompt.md",
+    "context_provided": "ZERO \u2014 self-contained geometric prompt only",
+    "claims_tested": 7,
+    "claims_passed": 7,
+    "claims_failed": 0,
+    "processing_time": "~1m 2s",
+    "grok_answer": "The single mathematical structure that generates the periodic table's block capacities is Pascal's triangle (via binomial coefficients), specifically through the identity expressing each block capacity as a difference of binomial coefficients over a window corresponding to spacetime dimension d=4.",
+    "grok_follow_ups": [
+      "Derive ODE symbolically",
+      "Higher-dimensional Pascal identities"
+    ],
+    "screenshot_evidence": true
+  },
+  "substrate_verification": [
+    {
+      "id": 1,
+      "name": "Python deterministic",
+      "type": "scripts",
+      "result": "All computations"
+    },
+    {
+      "id": 2,
+      "name": "Claude Session A",
+      "type": "LLM",
+      "result": "Independent derivation"
+    },
+    {
+      "id": 3,
+      "name": "Claude Session B",
+      "type": "LLM (fresh)",
+      "result": "No priming"
+    },
+    {
+      "id": 4,
+      "name": "Grok/xAI Session 1",
+      "type": "Different arch",
+      "result": "Hexalogy (gap40d)"
+    },
+    {
+      "id": 5,
+      "name": "Claude Session C",
+      "type": "LLM",
+      "result": "Round-trip (gap40b)"
+    },
+    {
+      "id": 6,
+      "name": "Grok/xAI Session 2",
+      "type": "Different arch",
+      "result": "Hexalogy re-verify"
+    },
+    {
+      "id": 7,
+      "name": "Claude subagent",
+      "type": "LLM",
+      "result": ".solace anchoring"
+    },
+    {
+      "id": 8,
+      "name": "Grok/xAI Session 3",
+      "type": "Different arch",
+      "result": "Pascal glyph (gap45)"
+    },
+    {
+      "id": 9,
+      "name": "Claude Session D",
+      "type": "LLM",
+      "result": "gap51 derivation"
+    },
+    {
+      "id": 10,
+      "name": "Grok/xAI Session 4",
+      "type": "Different arch",
+      "result": "Z=118 absorption (THIS)"
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "total": 11
+}

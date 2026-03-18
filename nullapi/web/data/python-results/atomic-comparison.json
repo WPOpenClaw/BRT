@@ -1,0 +1,221 @@
+{
+  "models": [
+    {
+      "name": "BRT-A: IE0(1-c1*tanh)",
+      "n_params": 4,
+      "rmse": 2.6748,
+      "chi2": 3377.04,
+      "dof": 114,
+      "chi2_dof": 29.6232,
+      "aic": 3385.04,
+      "bic": 3396.13,
+      "params": [
+        14.925167,
+        0.520694,
+        0.053235,
+        0.003763
+      ]
+    },
+    {
+      "name": "BRT-B: k/(1+mZ+nZ2)",
+      "n_params": 3,
+      "rmse": 2.668,
+      "chi2": 3359.72,
+      "dof": 115,
+      "chi2_dof": 29.2149,
+      "aic": 3365.72,
+      "bic": 3374.03,
+      "params": [
+        14.566212,
+        0.032981,
+        -0.000227
+      ]
+    },
+    {
+      "name": "BRT-C: a+b*tanh",
+      "n_params": 4,
+      "rmse": 2.6748,
+      "chi2": 3377.04,
+      "dof": 114,
+      "chi2_dof": 29.6232,
+      "aic": 3385.04,
+      "bic": 3396.13,
+      "params": [
+        14.925108,
+        -7.771392,
+        0.053235,
+        0.003756
+      ]
+    },
+    {
+      "name": "Poly(2)",
+      "n_params": 3,
+      "rmse": 2.713,
+      "chi2": 3474.1,
+      "dof": 115,
+      "chi2_dof": 30.2096,
+      "aic": 3480.1,
+      "bic": 3488.42,
+      "params": [
+        12.55101,
+        -0.165131,
+        0.001117
+      ]
+    },
+    {
+      "name": "Poly(3)",
+      "n_params": 4,
+      "rmse": 2.6874,
+      "chi2": 3408.85,
+      "dof": 114,
+      "chi2_dof": 29.9022,
+      "aic": 3416.85,
+      "bic": 3427.93,
+      "params": [
+        13.586097,
+        -0.267359,
+        0.003255,
+        -1.2e-05
+      ]
+    },
+    {
+      "name": "Pade a/(1+bZ+cZ2)",
+      "n_params": 3,
+      "rmse": 2.668,
+      "chi2": 3359.72,
+      "dof": 115,
+      "chi2_dof": 29.2149,
+      "aic": 3365.72,
+      "bic": 3374.03,
+      "params": [
+        14.566212,
+        0.032981,
+        -0.000227
+      ]
+    },
+    {
+      "name": "Power a*Z^b+c",
+      "n_params": 3,
+      "rmse": 2.7112,
+      "chi2": 3469.53,
+      "dof": 115,
+      "chi2_dof": 30.1699,
+      "aic": 3475.53,
+      "bic": 3483.85,
+      "params": [
+        13.145644,
+        -0.318402,
+        3.844371
+      ]
+    },
+    {
+      "name": "Periodic: trend+sin",
+      "n_params": 6,
+      "rmse": 2.609,
+      "chi2": 3212.82,
+      "dof": 112,
+      "chi2_dof": 28.6859,
+      "aic": 3224.82,
+      "bic": 3241.44,
+      "params": [
+        7.013889,
+        23.156851,
+        1.151387,
+        -0.668969,
+        33.998605,
+        0.127761
+      ]
+    },
+    {
+      "name": "Periodic-2: P8+P18",
+      "n_params": 8,
+      "rmse": 2.6791,
+      "chi2": 3387.78,
+      "dof": 110,
+      "chi2_dof": 30.798,
+      "aic": 3403.78,
+      "bic": 3425.95,
+      "params": [
+        5.059433,
+        -4.111589,
+        -0.418017,
+        -0.26799,
+        0.10392,
+        18.738395,
+        -2.380575,
+        0.265852
+      ]
+    }
+  ],
+  "ranking_aic": [
+    "Periodic: trend+sin",
+    "BRT-B: k/(1+mZ+nZ2)",
+    "Pade a/(1+bZ+cZ2)",
+    "BRT-A: IE0(1-c1*tanh)",
+    "BRT-C: a+b*tanh",
+    "Periodic-2: P8+P18",
+    "Poly(3)",
+    "Power a*Z^b+c",
+    "Poly(2)"
+  ],
+  "ranking_bic": [
+    "Periodic: trend+sin",
+    "BRT-B: k/(1+mZ+nZ2)",
+    "Pade a/(1+bZ+cZ2)",
+    "BRT-A: IE0(1-c1*tanh)",
+    "BRT-C: a+b*tanh",
+    "Periodic-2: P8+P18",
+    "Poly(3)",
+    "Power a*Z^b+c",
+    "Poly(2)"
+  ],
+  "periodic_analysis": {
+    "noble_gas_Z": [
+      2,
+      10,
+      18,
+      36,
+      54,
+      86
+    ],
+    "noble_gas_IE": [
+      24.5874,
+      21.5645,
+      15.7596,
+      13.9996,
+      12.1298,
+      10.7485
+    ],
+    "alkali_Z": [
+      3,
+      11,
+      19,
+      37,
+      55,
+      87
+    ],
+    "alkali_IE": [
+      5.3917,
+      5.1391,
+      4.3407,
+      4.1771,
+      3.8939,
+      4.0727
+    ],
+    "peak_to_trough_ratio": 6.31,
+    "total_variance": 9.91,
+    "best_smooth_residual_var": 7.12,
+    "best_periodic_residual_var": 6.81,
+    "periodic_accounts_for_pct": 3.1
+  },
+  "verdict": {
+    "overall": "FAIL",
+    "best_brt": "BRT-B: k/(1+mZ+nZ2)",
+    "best_null_same_k": "Pade a/(1+bZ+cZ2)",
+    "delta_aic": 0.0,
+    "delta_bic": 0.0,
+    "reason": "All smooth models (including BRT tanh) miss periodic shell structure. BRT adds no explanatory power beyond generic curve fitting at atomic scales."
+  },
+  "n_elements": 118,
+  "sigma_eV": 0.5
+}

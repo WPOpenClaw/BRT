@@ -1,0 +1,64 @@
+{
+  "chain_id": "GAP41-43-NEFF-SIMPLEX-20260308",
+  "chain_prefix": "GAP41-43-NEFF-SIMPLEX",
+  "date": "20260308",
+  "block_count": 3,
+  "blocks": [
+    {
+      "filename": "gap41_neff_scale_geometry.anchor",
+      "chain_id": "GAP41-43-NEFF-SIMPLEX-20260308-001",
+      "hash": "2466caa5d255ff8a194b96923faddec58cedc94dd4187b52bf04c06019cb376c",
+      "timestamp": "2026-03-08T16:21:20Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "DESCRIPTION": "n_eff scale-dependence from glyph geometry: j0=5/2, alpha_k=14/15, C=5.771 (0.02% match to C_obs)",
+        "FILE": "public/results/gap41_neff_scale_geometry.json",
+        "CONTENT_HASH": "c8f24a4333d9b3c2baea115cf05300342f69af7fcc2cc6f7f58d0a9ef78c23a4",
+        "STATUS": "ANCHORED",
+        "KEY_RESULT": "n_eff=C(4,2)=6 universal; scale dependence in j0; alpha_k=1-1/(6*j0)",
+        "FREE_PARAMETERS": "0 (pending sl2cfoam)",
+        "TIMESTAMP": "2026-03-08T16:21:20Z",
+        "CHAIN ID": "GAP41-43-NEFF-SIMPLEX-20260308-001"
+      }
+    },
+    {
+      "filename": "gap42_composite_vertex.anchor",
+      "chain_id": "GAP41-43-NEFF-SIMPLEX-20260308-002",
+      "hash": "01e049a2276297bbe38c485366dcba5fabe17f8ef68f237fa0f22a997910aa9a",
+      "timestamp": "2026-03-08T16:21:20Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "DESCRIPTION": "Composite vertex hypothesis: N=15=C(6,2) from 2-node composition; j0=N2/N1=15/6=5/2",
+        "FILE": "public/results/gap42_composite_vertex.json",
+        "CONTENT_HASH": "5ae117c960d37a4a340d04789d740c0835bf0af6cd4742b1153cbb1cdb30b104",
+        "STATUS": "ANCHORED",
+        "KEY_RESULT": "N(n)=C(2n+2,2)=(n+1)(2n+1); discrete scale ladder; galactic n=1, cosmological n=2",
+        "FREE_PARAMETERS": "0",
+        "PREV_HASH": "2466caa5d255ff8a194b96923faddec58cedc94dd4187b52bf04c06019cb376c",
+        "TIMESTAMP": "2026-03-08T16:21:20Z",
+        "CHAIN ID": "GAP41-43-NEFF-SIMPLEX-20260308-002"
+      }
+    },
+    {
+      "filename": "gap43_simplex_combinatorics.anchor",
+      "chain_id": "GAP41-43-NEFF-SIMPLEX-20260308-003",
+      "hash": "448ccd29bab709f95bf070277500b55466d9da51a7ba5aae57d7993a212b6ed7",
+      "timestamp": "2026-03-08T16:21:20Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "DESCRIPTION": "Two gaps one simplex: 4!+1=5^2 unique to n=5; j0=2n/(n-1)=5/2 is number-theoretic invariant",
+        "FILE": "public/results/gap43_simplex_combinatorics.json",
+        "CONTENT_HASH": "7c025a4b2412ce57e092967b626e5e23082fddc647392230674652972ecc4e7b",
+        "STATUS": "ANCHORED",
+        "KEY_RESULT": "j0=5/2 because 4!+1=5^2; unique half-integer in j0(n)=2n/(n-1) series; C_pred=5.771 (0.02%)",
+        "DERIVATION_CHAIN": "4 -> C(4,2)=6 -> C(6,2)=15 -> 14/15 -> C=5.771",
+        "FREE_PARAMETERS": "0",
+        "PREV_HASH": "01e049a2276297bbe38c485366dcba5fabe17f8ef68f237fa0f22a997910aa9a",
+        "TIMESTAMP": "2026-03-08T16:21:20Z",
+        "CHAIN ID": "GAP41-43-NEFF-SIMPLEX-20260308-003"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-08T16:21:20.282317+00:00"
+}

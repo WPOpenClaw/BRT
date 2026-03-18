@@ -1,0 +1,633 @@
+{
+  "script": "gap27_iron_deep.py",
+  "sections": [
+    {
+      "name": "Isotopes",
+      "data": {
+        "isotopes": {
+          "Fe-54": {
+            "A": 54,
+            "Z": 26,
+            "N": 28,
+            "abundance_pct": 5.845,
+            "mass_amu": 53.939609,
+            "spin": 0,
+            "mu_N": null,
+            "note": "N=28 is MAGIC (closed neutron shell)"
+          },
+          "Fe-56": {
+            "A": 56,
+            "Z": 26,
+            "N": 30,
+            "abundance_pct": 91.754,
+            "mass_amu": 55.9349363,
+            "spin": 0,
+            "mu_N": null,
+            "note": "Most abundant; highest BE/A in astrophysics"
+          },
+          "Fe-57": {
+            "A": 57,
+            "Z": 26,
+            "N": 31,
+            "abundance_pct": 2.119,
+            "mass_amu": 56.9353928,
+            "spin": 0.5,
+            "mu_N": 0.09062293,
+            "note": "THE Mossbauer isotope; only stable Fe with I!=0"
+          },
+          "Fe-58": {
+            "A": 58,
+            "Z": 26,
+            "N": 32,
+            "abundance_pct": 0.282,
+            "mass_amu": 57.9332744,
+            "spin": 0,
+            "mu_N": null,
+            "note": "Rarest stable iron isotope"
+          }
+        },
+        "shannon_entropy_bits": 0.4951,
+        "max_entropy_bits": 2.0,
+        "compression": 0.7525,
+        "fe56_dominance_pct": 91.754,
+        "magic_number_N28": true
+      }
+    },
+    {
+      "name": "Phases",
+      "data": {
+        "transitions": [
+          {
+            "transition": "Curie point (ferro -> para)",
+            "T_K": 1043.0,
+            "latent_heat_kJ_mol": 0.0,
+            "type": "magnetic",
+            "note": "Second-order; no latent heat"
+          },
+          {
+            "transition": "alpha(BCC) -> gamma(FCC)",
+            "T_K": 1185,
+            "latent_heat_kJ_mol": 0.9,
+            "type": "structural",
+            "note": "A3 transformation; loses ferromagnetism above T_C=1043K first"
+          },
+          {
+            "transition": "gamma(FCC) -> delta(BCC)",
+            "T_K": 1667,
+            "latent_heat_kJ_mol": 0.84,
+            "type": "structural",
+            "note": "A4 transformation; re-entrant BCC"
+          },
+          {
+            "transition": "delta(BCC) -> liquid",
+            "T_K": 1811,
+            "latent_heat_kJ_mol": 13.81,
+            "type": "melting",
+            "note": "Melting point; latent heat 15x larger than solid-solid"
+          },
+          {
+            "transition": "liquid -> gas",
+            "T_K": 3134,
+            "latent_heat_kJ_mol": 340.0,
+            "type": "boiling",
+            "note": "Boiling point; latent heat 25x melting"
+          }
+        ],
+        "T_Curie_K": 1043.0,
+        "T_melt_K": 1811,
+        "T_boil_K": 3134,
+        "T_ratios": {
+          "T(structural)/T(magnetic)": 1.598274209012464,
+          "T(melting)/T(magnetic)": 1.7363374880153404,
+          "T(boiling)/T(magnetic)": 3.0047938638542666,
+          "T(structural)/T(structural)": 1.4067510548523208,
+          "T(melting)/T(structural)": 1.086382723455309,
+          "T(boiling)/T(structural)": 1.8800239952009599,
+          "T(boiling)/T(melting)": 1.7305356156819436
+        },
+        "reentrant_BCC": true,
+        "FCC_window_K": 482
+      }
+    },
+    {
+      "name": "Mossbauer",
+      "data": {
+        "parameters": {
+          "gamma_energy_keV": 14.4,
+          "excited_spin": 1.5,
+          "ground_spin": 0.5,
+          "halflife_ns": 97.81,
+          "natural_linewidth_mm_s": 0.194,
+          "natural_linewidth_eV": 4.66e-09,
+          "B_hf_4K_T": 33.3,
+          "B_hf_300K_T": 33.0,
+          "f_300K": 0.769,
+          "f_4K": 0.925
+        },
+        "E_recoil_eV": 0.001954936,
+        "energy_resolution": 3.24e-13,
+        "gamma_ka_ratio": 2.25,
+        "f_debye_model_300K": 0.6958
+      }
+    },
+    {
+      "name": "Ionization",
+      "data": {
+        "IE_eV": [
+          7.9024,
+          16.1878,
+          30.652,
+          54.8,
+          75.0,
+          99.1,
+          124.98,
+          151.06,
+          233.6,
+          262.1,
+          290.2,
+          330.8,
+          361.0,
+          392.2,
+          457.0,
+          489.3,
+          1262.0,
+          1358.0,
+          7881.0,
+          9277.7
+        ],
+        "shell_labels": [
+          "4s",
+          "4s",
+          "3d",
+          "3d",
+          "3d",
+          "3d",
+          "3d",
+          "3d",
+          "3p",
+          "3p",
+          "3p",
+          "3p",
+          "3p",
+          "3p",
+          "2p",
+          "2p",
+          "2s",
+          "2s",
+          "1s",
+          "1s"
+        ],
+        "n_stages_reported": 20,
+        "total_Z": 26,
+        "shell_crossing_ratios": {
+          "IE3_IE2": 1.8935,
+          "IE9_IE8": 1.5464
+        }
+      }
+    },
+    {
+      "name": "Electron Config",
+      "data": {
+        "term_symbol": "5D4",
+        "S": 2,
+        "L": 2,
+        "J": 4,
+        "g_J": 1.5,
+        "mu_eff_free_muB": 6.7082,
+        "mu_eff_exp_muB": 5.4,
+        "mu_ordered_muB": 2.22,
+        "zeta_3d_cm-1": 400,
+        "crystal_field": {
+          "Fe2+_high_spin": {
+            "10Dq_cm-1": 10400,
+            "complex": "[Fe(H2O)6]2+"
+          },
+          "Fe3+_high_spin": {
+            "10Dq_cm-1": 13700,
+            "complex": "[Fe(H2O)6]3+"
+          },
+          "Fe2+_low_spin": {
+            "10Dq_cm-1": 33000,
+            "complex": "[Fe(CN)6]4-"
+          },
+          "Fe3+_low_spin": {
+            "10Dq_cm-1": 35000,
+            "complex": "[Fe(CN)6]3-"
+          }
+        },
+        "pairing_energy_cm-1": 17600
+      }
+    },
+    {
+      "name": "Cross-Layer",
+      "data": {
+        "n_new_constants": 31,
+        "n_existing_constants": 10,
+        "n_tight_matches": 33,
+        "matches": [
+          {
+            "new": "Fe54_abundance_pct",
+            "existing": "Fe56_BE_A_MeV",
+            "ratio": 0.664937,
+            "target": "2/3",
+            "rel_error": 0.002594,
+            "pow10": 0
+          },
+          {
+            "new": "Fe54_abundance_pct",
+            "existing": "Hb_P50_mmHg",
+            "ratio": 0.224808,
+            "target": "EPRL_Vj",
+            "rel_error": 0.003606,
+            "pow10": -1
+          },
+          {
+            "new": "Fe54_abundance_pct",
+            "existing": "Fe56_Z",
+            "ratio": 0.224808,
+            "target": "EPRL_Vj",
+            "rel_error": 0.003606,
+            "pow10": -1
+          },
+          {
+            "new": "Fe56_abundance_pct",
+            "existing": "T_Curie_K",
+            "ratio": 0.087971,
+            "target": "7/8",
+            "rel_error": 0.005386,
+            "pow10": -1
+          },
+          {
+            "new": "Fe57_abundance_pct",
+            "existing": "Fe_Ka_keV",
+            "ratio": 0.331094,
+            "target": "1/3",
+            "rel_error": 0.006719,
+            "pow10": 0
+          },
+          {
+            "new": "Fe58_abundance_pct",
+            "existing": "T_Curie_K",
+            "ratio": 0.00027,
+            "target": "e",
+            "rel_error": 0.00535,
+            "pow10": -4
+          },
+          {
+            "new": "Fe57_nuclear_moment_muN",
+            "existing": "Fe_Ka_keV",
+            "ratio": 0.01416,
+            "target": "sqrt2",
+            "rel_error": 0.001251,
+            "pow10": -2
+          },
+          {
+            "new": "Fe57_nuclear_moment_muN",
+            "existing": "Fe56_A",
+            "ratio": 0.001618,
+            "target": "phi",
+            "rel_error": 0.000144,
+            "pow10": -3
+          },
+          {
+            "new": "Fe57_spin",
+            "existing": "Fe_mu_atom_muB",
+            "ratio": 0.225225,
+            "target": "EPRL_Vj",
+            "rel_error": 0.00547,
+            "pow10": -1
+          },
+          {
+            "new": "T_gamma_delta_K",
+            "existing": "T_Curie_K",
+            "ratio": 1.598274,
+            "target": "1/(2pi)",
+            "rel_error": 0.004225,
+            "pow10": 1
+          },
+          {
+            "new": "T_gamma_delta_K",
+            "existing": "Fe_mu_atom_muB",
+            "ratio": 750.900901,
+            "target": "3/4",
+            "rel_error": 0.001201,
+            "pow10": 3
+          },
+          {
+            "new": "T_melt_K",
+            "existing": "T_Curie_K",
+            "ratio": 1.736337,
+            "target": "sqrt3",
+            "rel_error": 0.002475,
+            "pow10": 0
+          },
+          {
+            "new": "T_melt_K",
+            "existing": "Hb_P50_mmHg",
+            "ratio": 69.653846,
+            "target": "ln2",
+            "rel_error": 0.004893,
+            "pow10": 2
+          },
+          {
+            "new": "T_melt_K",
+            "existing": "Fe56_Z",
+            "ratio": 69.653846,
+            "target": "ln2",
+            "rel_error": 0.004893,
+            "pow10": 2
+          },
+          {
+            "new": "T_boil_K",
+            "existing": "Theta_Debye_K",
+            "ratio": 6.668085,
+            "target": "2/3",
+            "rel_error": 0.000213,
+            "pow10": 1
+          },
+          {
+            "new": "T_boil_K",
+            "existing": "Fe_mu_atom_muB",
+            "ratio": 1411.711712,
+            "target": "sqrt2",
+            "rel_error": 0.001769,
+            "pow10": 3
+          },
+          {
+            "new": "FCC_window_K",
+            "existing": "Fe_Ka_keV",
+            "ratio": 75.3125,
+            "target": "3/4",
+            "rel_error": 0.004167,
+            "pow10": 2
+          },
+          {
+            "new": "FCC_window_K",
+            "existing": "Hill_n",
+            "ratio": 172.142857,
+            "target": "sqrt3",
+            "rel_error": 0.006133,
+            "pow10": 2
+          },
+          {
+            "new": "L_boil_kJ_mol",
+            "existing": "Fe56_total_BE_MeV",
+            "ratio": 0.6907,
+            "target": "ln2",
+            "rel_error": 0.00353,
+            "pow10": 0
+          },
+          {
+            "new": "E_Mossbauer_keV",
+            "existing": "Fe_Ka_keV",
+            "ratio": 2.25,
+            "target": "EPRL_Vj",
+            "rel_error": 0.004464,
+            "pow10": 0
+          },
+          {
+            "new": "B_hf_T",
+            "existing": "Fe56_total_BE_MeV",
+            "ratio": 0.067039,
+            "target": "2/3",
+            "rel_error": 0.005578,
+            "pow10": -1
+          },
+          {
+            "new": "f_recoil_300K",
+            "existing": "Fe56_BE_A_MeV",
+            "ratio": 0.087483,
+            "target": "7/8",
+            "rel_error": 0.000197,
+            "pow10": -1
+          },
+          {
+            "new": "E_recoil_eV",
+            "existing": "Fe_mu_atom_muB",
+            "ratio": 0.000881,
+            "target": "7/8",
+            "rel_error": 0.006402,
+            "pow10": -3
+          },
+          {
+            "new": "E_recoil_eV",
+            "existing": "Hb_P50_mmHg",
+            "ratio": 7.5e-05,
+            "target": "3/4",
+            "rel_error": 0.002531,
+            "pow10": -4
+          },
+          {
+            "new": "E_recoil_eV",
+            "existing": "Fe56_Z",
+            "ratio": 7.5e-05,
+            "target": "3/4",
+            "rel_error": 0.002531,
+            "pow10": -4
+          },
+          {
+            "new": "IE1_eV",
+            "existing": "Fe56_A",
+            "ratio": 0.141114,
+            "target": "sqrt2",
+            "rel_error": 0.002171,
+            "pow10": -1
+          },
+          {
+            "new": "IE8_eV",
+            "existing": "Fe_Ka_keV",
+            "ratio": 23.603125,
+            "target": "gamma_I",
+            "rel_error": 0.006322,
+            "pow10": 2
+          },
+          {
+            "new": "IE_ratio_9_8",
+            "existing": "Fe_mu_atom_muB",
+            "ratio": 0.696579,
+            "target": "ln2",
+            "rel_error": 0.004951,
+            "pow10": 0
+          },
+          {
+            "new": "IE_ratio_9_8",
+            "existing": "Fe56_total_BE_MeV",
+            "ratio": 0.003141,
+            "target": "pi",
+            "rel_error": 3.6e-05,
+            "pow10": -3
+          },
+          {
+            "new": "zeta_3d_cm-1",
+            "existing": "Fe_Ka_keV",
+            "ratio": 62.5,
+            "target": "2pi",
+            "rel_error": 0.005282,
+            "pow10": 1
+          }
+        ],
+        "key_ratios": {
+          "E_Moss_E_Ka": 2.25,
+          "T_melt_T_Curie": 1.7363,
+          "IE1_BEA": 0.899,
+          "Fe56_Fe54_abundance": 15.698,
+          "FCC_window_Debye": 1.0255,
+          "g_J": 1.5
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "Isotope abundances sum to 100%",
+      "section": "Isotopes",
+      "computed": 100.0,
+      "expected": 100.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.01,
+      "unit": "%",
+      "status": "PASS"
+    },
+    {
+      "name": "Fe-54 N=28 is magic number",
+      "section": "Isotopes",
+      "computed": 28.0,
+      "expected": 28.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "Fe-57 - Fe-56 mass ~ 1 neutron",
+      "section": "Isotopes",
+      "computed": 1.0004565000000056,
+      "expected": 1.008665,
+      "error_pct": 0.8138,
+      "tolerance_pct": 1.0,
+      "unit": "amu",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase transitions correctly ordered",
+      "section": "Phases",
+      "computed": 5.0,
+      "expected": 5.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "transitions",
+      "status": "PASS"
+    },
+    {
+      "name": "T_Curie < T_melt (magnetism lost before melting)",
+      "section": "Phases",
+      "computed": 1043.0,
+      "expected": 1811.0,
+      "error_pct": 42.4075,
+      "tolerance_pct": 100.0,
+      "unit": "K",
+      "status": "PASS"
+    },
+    {
+      "name": "Mossbauer f(300K) Debye model",
+      "section": "Mossbauer",
+      "computed": 0.6958176767358953,
+      "expected": 0.769,
+      "error_pct": 9.5166,
+      "tolerance_pct": 15.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "E_Mossbauer/E_Kalpha ~ 9/4",
+      "section": "Mossbauer",
+      "computed": 2.25,
+      "expected": 2.25,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.1,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "Fe IE1 = 7.9024 eV (NIST)",
+      "section": "Ionization",
+      "computed": 7.9024,
+      "expected": 7.9024,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.01,
+      "unit": "eV",
+      "status": "PASS"
+    },
+    {
+      "name": "IE3/IE2 > 1.5 (4s->3d shell crossing)",
+      "section": "Ionization",
+      "computed": 1.893524753209207,
+      "expected": 1.893,
+      "error_pct": 0.0277,
+      "tolerance_pct": 1.0,
+      "unit": "ratio",
+      "status": "PASS"
+    },
+    {
+      "name": "IE9/IE8 shell crossing (3d->3p)",
+      "section": "Ionization",
+      "computed": 1.5464054018270885,
+      "expected": 1.547,
+      "error_pct": 0.0384,
+      "tolerance_pct": 1.0,
+      "unit": "ratio",
+      "status": "PASS"
+    },
+    {
+      "name": "Lande g-factor g_J = 1.5 for ^5D_4",
+      "section": "Electron Config",
+      "computed": 1.5,
+      "expected": 1.5,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.01,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "Spin-orbit << IE1 (perturbative)",
+      "section": "Electron Config",
+      "computed": 0.0495936,
+      "expected": 0.04959,
+      "error_pct": 0.0073,
+      "tolerance_pct": 1.0,
+      "unit": "eV",
+      "status": "PASS"
+    },
+    {
+      "name": "IE1/BE_A ~ alpha_k = 7/8",
+      "section": "Cross-Layer",
+      "computed": 0.8989909331877183,
+      "expected": 0.875,
+      "error_pct": 2.7418,
+      "tolerance_pct": 5.0,
+      "unit": "ratio",
+      "status": "PASS"
+    },
+    {
+      "name": "E_Moss/E_Ka ~ 9/4",
+      "section": "Cross-Layer",
+      "computed": 2.25,
+      "expected": 2.25,
+      "error_pct": 0.0,
+      "tolerance_pct": 1.0,
+      "unit": "ratio",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "total_tests": 14,
+    "passed": 14,
+    "failed": 0,
+    "all_pass": true,
+    "new_layers": 5,
+    "new_constants": 31,
+    "cross_layer_matches": 33,
+    "key_finding": "IE1/BE_A = 0.8990 ~ alpha_k = 7/8 (bridges atomic-nuclear scales)",
+    "finding": "Iron's deep structure confirms bounded saturation at every physical scale. Isotope abundances are maximally compressed (91.75% Fe-56). Phase transitions form a staircase of regime crossings. Mossbauer spectroscopy reveals E_Moss/E_Ka = 9/4 (simple fraction). Ionization energies form shell-by-shell bounded plateaus. The ratio IE1/BE_A = 0.899 matches alpha_k = 7/8 at 2.7%, bridging atomic and nuclear scales through the same EPRL constant that dominates iron's cross-domain glyph (gap26)."
+  }
+}

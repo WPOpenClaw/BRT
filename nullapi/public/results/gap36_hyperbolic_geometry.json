@@ -1,0 +1,383 @@
+{
+  "script": "gap36_hyperbolic_geometry.py",
+  "author": "Claude (Opus 4.6)",
+  "domain": "multi-domain",
+  "status": "exploratory",
+  "question": "What is the natural geometry of the bounded-drift manifold?",
+  "domains": {
+    "ns_core": {
+      "dS": 0.001,
+      "sigma": 0.001,
+      "metric_factor": 1.0
+    },
+    "cosmo_z1": {
+      "dS": 0.02,
+      "sigma": 0.02000267,
+      "metric_factor": 1.0004
+    },
+    "ns_surf": {
+      "dS": 0.03,
+      "sigma": 0.030009,
+      "metric_factor": 1.0009
+    },
+    "cosmo_z2": {
+      "dS": 0.04,
+      "sigma": 0.04002135,
+      "metric_factor": 1.0016
+    },
+    "jwst_z12": {
+      "dS": 0.05,
+      "sigma": 0.05004173,
+      "metric_factor": 1.0025
+    },
+    "cosmo_sat": {
+      "dS": 0.06,
+      "sigma": 0.06007216,
+      "metric_factor": 1.0036
+    },
+    "gal_sparc": {
+      "dS": 0.1,
+      "sigma": 0.10033535,
+      "metric_factor": 1.0101
+    },
+    "gal_outer": {
+      "dS": 0.15,
+      "sigma": 0.15114044,
+      "metric_factor": 1.023
+    },
+    "qcd_Tc": {
+      "dS": 0.5,
+      "sigma": 0.54930614,
+      "metric_factor": 1.3333
+    },
+    "cluster": {
+      "dS": 0.65,
+      "sigma": 0.77529871,
+      "metric_factor": 1.7316
+    },
+    "qcd_2Tc": {
+      "dS": 0.85,
+      "sigma": 1.25615281,
+      "metric_factor": 3.6036
+    },
+    "baryogenesis": {
+      "dS": 0.92,
+      "sigma": 1.58902692,
+      "metric_factor": 6.5104
+    }
+  },
+  "distance_matrix": [
+    [
+      0.0,
+      0.019003,
+      0.029009,
+      0.039021,
+      0.049042,
+      0.059072,
+      0.099335,
+      0.15014,
+      0.548306,
+      0.774299,
+      1.255153,
+      1.588027
+    ],
+    [
+      0.019003,
+      0.0,
+      0.010006,
+      0.020019,
+      0.030039,
+      0.040069,
+      0.080333,
+      0.131138,
+      0.529303,
+      0.755296,
+      1.23615,
+      1.569024
+    ],
+    [
+      0.029009,
+      0.010006,
+      0.0,
+      0.010012,
+      0.020033,
+      0.030063,
+      0.070326,
+      0.121131,
+      0.519297,
+      0.74529,
+      1.226144,
+      1.559018
+    ],
+    [
+      0.039021,
+      0.020019,
+      0.010012,
+      0.0,
+      0.01002,
+      0.020051,
+      0.060314,
+      0.111119,
+      0.509285,
+      0.735277,
+      1.216131,
+      1.549006
+    ],
+    [
+      0.049042,
+      0.030039,
+      0.020033,
+      0.01002,
+      0.0,
+      0.01003,
+      0.050294,
+      0.101099,
+      0.499264,
+      0.725257,
+      1.206111,
+      1.538985
+    ],
+    [
+      0.059072,
+      0.040069,
+      0.030063,
+      0.020051,
+      0.01003,
+      0.0,
+      0.040263,
+      0.091068,
+      0.489234,
+      0.715227,
+      1.196081,
+      1.528955
+    ],
+    [
+      0.099335,
+      0.080333,
+      0.070326,
+      0.060314,
+      0.050294,
+      0.040263,
+      0.0,
+      0.050805,
+      0.448971,
+      0.674963,
+      1.155817,
+      1.488692
+    ],
+    [
+      0.15014,
+      0.131138,
+      0.121131,
+      0.111119,
+      0.101099,
+      0.091068,
+      0.050805,
+      0.0,
+      0.398166,
+      0.624158,
+      1.105012,
+      1.437886
+    ],
+    [
+      0.548306,
+      0.529303,
+      0.519297,
+      0.509285,
+      0.499264,
+      0.489234,
+      0.448971,
+      0.398166,
+      0.0,
+      0.225993,
+      0.706847,
+      1.039721
+    ],
+    [
+      0.774299,
+      0.755296,
+      0.74529,
+      0.735277,
+      0.725257,
+      0.715227,
+      0.674963,
+      0.624158,
+      0.225993,
+      0.0,
+      0.480854,
+      0.813728
+    ],
+    [
+      1.255153,
+      1.23615,
+      1.226144,
+      1.216131,
+      1.206111,
+      1.196081,
+      1.155817,
+      1.105012,
+      0.706847,
+      0.480854,
+      0.0,
+      0.332874
+    ],
+    [
+      1.588027,
+      1.569024,
+      1.559018,
+      1.549006,
+      1.538985,
+      1.528955,
+      1.488692,
+      1.437886,
+      1.039721,
+      0.813728,
+      0.332874,
+      0.0
+    ]
+  ],
+  "eigenvalues": [
+    3.26712447,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0
+  ],
+  "dim_95pct": 1,
+  "dim_99pct": 1,
+  "distance_matches": [
+    {
+      "target": "1/8 (face count)",
+      "value": 0.125,
+      "nearest_pair": "ns_surf\u2194gal_outer",
+      "distance": 0.121131,
+      "error_pct": 3.09
+    },
+    {
+      "target": "1/6 (pair count)",
+      "value": 0.166667,
+      "nearest_pair": "ns_core\u2194gal_outer",
+      "distance": 0.15014,
+      "error_pct": 9.92
+    },
+    {
+      "target": "1/24 (S4 correction)",
+      "value": 0.041667,
+      "nearest_pair": "cosmo_sat\u2194gal_sparc",
+      "distance": 0.040263,
+      "error_pct": 3.37
+    },
+    {
+      "target": "\u03b1_k = 7/8",
+      "value": 0.875,
+      "nearest_pair": "cluster\u2194baryogenesis",
+      "distance": 0.813728,
+      "error_pct": 7.0
+    },
+    {
+      "target": "5/6 (\u03b1_k^gal)",
+      "value": 0.833333,
+      "nearest_pair": "cluster\u2194baryogenesis",
+      "distance": 0.813728,
+      "error_pct": 2.35
+    },
+    {
+      "target": "\u03c3_extra (gap35)",
+      "value": 0.4821,
+      "nearest_pair": "cluster\u2194qcd_2Tc",
+      "distance": 0.480854,
+      "error_pct": 0.26
+    },
+    {
+      "target": "1/(2\u03c0)",
+      "value": 0.159155,
+      "nearest_pair": "ns_core\u2194gal_outer",
+      "distance": 0.15014,
+      "error_pct": 5.66
+    },
+    {
+      "target": "ln(2)",
+      "value": 0.693147,
+      "nearest_pair": "qcd_Tc\u2194qcd_2Tc",
+      "distance": 0.706847,
+      "error_pct": 1.98
+    },
+    {
+      "target": "\u03b3_I (Immirzi)",
+      "value": 0.2375,
+      "nearest_pair": "qcd_Tc\u2194cluster",
+      "distance": 0.225993,
+      "error_pct": 4.85
+    }
+  ],
+  "gap_spectrum": [
+    {
+      "label": "ns_core\u2192cosmo_z1",
+      "delta_sigma": 0.019003,
+      "fraction": 0.012
+    },
+    {
+      "label": "cosmo_z1\u2192ns_surf",
+      "delta_sigma": 0.010006,
+      "fraction": 0.0063
+    },
+    {
+      "label": "ns_surf\u2192cosmo_z2",
+      "delta_sigma": 0.010012,
+      "fraction": 0.0063
+    },
+    {
+      "label": "cosmo_z2\u2192jwst_z12",
+      "delta_sigma": 0.01002,
+      "fraction": 0.0063
+    },
+    {
+      "label": "jwst_z12\u2192cosmo_sat",
+      "delta_sigma": 0.01003,
+      "fraction": 0.0063
+    },
+    {
+      "label": "cosmo_sat\u2192gal_sparc",
+      "delta_sigma": 0.040263,
+      "fraction": 0.0254
+    },
+    {
+      "label": "gal_sparc\u2192gal_outer",
+      "delta_sigma": 0.050805,
+      "fraction": 0.032
+    },
+    {
+      "label": "gal_outer\u2192qcd_Tc",
+      "delta_sigma": 0.398166,
+      "fraction": 0.2507
+    },
+    {
+      "label": "qcd_Tc\u2192cluster",
+      "delta_sigma": 0.225993,
+      "fraction": 0.1423
+    },
+    {
+      "label": "cluster\u2192qcd_2Tc",
+      "delta_sigma": 0.480854,
+      "fraction": 0.3028
+    },
+    {
+      "label": "qcd_2Tc\u2192baryogenesis",
+      "delta_sigma": 0.332874,
+      "fraction": 0.2096
+    }
+  ],
+  "curvature": {
+    "dS_median": 0.999,
+    "sigma_median": 3.8002
+  },
+  "boost_invariance_error": 2.22e-16,
+  "equivariance_error": 0.0675
+}

@@ -1,0 +1,18 @@
+{
+  "script": "gap157_kepler220d_locked_weather",
+  "status": "EXPLORATORY",
+  "tests_passed": 18,
+  "tests_total": 18,
+  "kepler220d_period_days": 28.244,
+  "weather_d_eff": 28,
+  "c_2d_2": 28,
+  "resonance_ratio_earth": 13.044642857142858,
+  "resonance_ratio_k220d": 1.0087142857142857,
+  "tanh_product_earth": 0.9926315201918514,
+  "tanh_product_k220d": 0.7595911323867265,
+  "emergence_threshold": 0.8,
+  "r_critical": 1.1153304000085926,
+  "lorenz_limit_days": 28,
+  "gamma_earth": 0.10830244625648629,
+  "gamma_k220d": 5.787704918032822
+}

@@ -24,6 +24,7 @@ Reuses:
 import argparse
 import hashlib
 import json
+import logging
 import os
 import subprocess
 import sys
@@ -40,6 +41,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = ROOT / "public" / "results"
 LOG_DIR = ROOT / "orchestrator" / "logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+logger = logging.getLogger(__name__)
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -370,8 +373,40 @@ def find_script(task_name: str) -> Path | None:
     return None
 
 
-def run_agent(agent: Agent, timeout: int = 300) -> Agent:
-    """Execute a gap script in subprocess, capture results."""
+def _get_model_router():
+    """Lazy-load the ModelRouter (avoids import errors if not installed)."""
+    try:
+        sys.path.insert(0, str(ROOT))
+        from server.model_router import ModelRouter
+        return ModelRouter()
+    except Exception:
+        return None
+
+
+def run_agent(agent: Agent, timeout: int = 300, model_router=None) -> Agent:
+    """Execute a gap script in subprocess, capture results.
+
+    Optionally queries a model tier (READ for lookups, WRITE for
+    verification) via the ModelRouter.  If no model is available,
+    the agent still runs the script — the model is advisory, not
+    required.
+
+    The entire function is wrapped in try/except so a model or
+    subprocess failure never crashes the orchestrator.
+    """
+    try:
+        return _run_agent_inner(agent, timeout, model_router)
+    except Exception as exc:
+        # Catch-all: orchestrator must never crash from a single agent
+        agent.status = "FAILED"
+        agent.duration_ms = int((time.time() - agent.started_at) * 1000) if agent.started_at else 0
+        agent.result = {"error": f"Unhandled exception: {exc}"}
+        logger.exception("Agent %s crashed: %s", agent.id, exc)
+        return agent
+
+
+def _run_agent_inner(agent: Agent, timeout: int, model_router) -> Agent:
+    """Inner implementation of run_agent (no catch-all)."""
     script_path = find_script(agent.script)
     if not script_path:
         agent.status = "FAILED"
@@ -381,6 +416,24 @@ def run_agent(agent: Agent, timeout: int = 300) -> Agent:
     agent.status = "RUNNING"
     agent.started_at = time.time()
 
+    # --- Model routing (advisory, non-blocking) ---
+    if model_router is None:
+        model_router = _get_model_router()
+
+    if model_router is not None:
+        try:
+            route = model_router.route_glyph(agent.glyph)
+            if route.available:
+                agent.result["model_tier"] = route.tier
+                agent.result["model_reason"] = route.reason
+                logger.info(
+                    "Agent %s routed to %s (%s)",
+                    agent.id, route.tier, route.reason,
+                )
+        except Exception as exc:
+            logger.warning("Model routing failed for agent %s: %s", agent.id, exc)
+
+    # --- Script execution ---
     env = os.environ.copy()
     env["MPLBACKEND"] = "Agg"
     env["PYTHONPATH"] = str(ROOT)
@@ -417,6 +470,20 @@ def run_agent(agent: Agent, timeout: int = 300) -> Agent:
             agent.epistemic_warning = (
                 f"Script {agent.script} uses PHENOMENOLOGICAL parameters"
             )
+
+        # --- Post-execution model query (WRITE tier for verification) ---
+        if model_router is not None and agent.status == "DONE":
+            try:
+                write_route = model_router.route(operation="WRITE")
+                if write_route.available:
+                    # Store route info for downstream consumers
+                    agent.result["write_model_available"] = True
+                    agent.result["write_model_tier"] = write_route.tier
+            except Exception as exc:
+                logger.warning(
+                    "Post-execution model check failed for %s: %s",
+                    agent.id, exc,
+                )
 
     except subprocess.TimeoutExpired:
         agent.status = "FAILED"

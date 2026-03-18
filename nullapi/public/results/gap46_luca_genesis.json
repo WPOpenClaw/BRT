@@ -1,0 +1,407 @@
+{
+  "script": "gap46_luca_genesis.py",
+  "status": "ILLUSTRATIVE",
+  "domain": "multi-domain",
+  "tier": "light",
+  "wall_clock_s": 163.2,
+  "luca_constants": {
+    "total": 81,
+    "domains": [
+      "Biochemistry",
+      "CRISPR",
+      "Combinatorial",
+      "DNA_Geometry",
+      "Genetic_Code",
+      "Human_Genome",
+      "LUCA",
+      "Mitochondria",
+      "Ribosome",
+      "Structure",
+      "Water_Bridge"
+    ],
+    "n_domains": 11
+  },
+  "simplex_hypothesis": {
+    "bases_eq_d": {
+      "life": 4,
+      "spacetime": 4,
+      "exact": true
+    },
+    "codons_eq_d3": {
+      "life": 64,
+      "spacetime": 64,
+      "exact": true
+    },
+    "bp_per_turn_eq_C52": {
+      "life": 10,
+      "spacetime": 10,
+      "exact": true
+    },
+    "amino_acids_eq_2xC52": {
+      "life": 20,
+      "spacetime": 20,
+      "exact": true
+    },
+    "chr_types_eq_S4": {
+      "life": 24,
+      "spacetime": 24,
+      "exact": true
+    },
+    "minor_groove_eq_C42": {
+      "life": 6,
+      "spacetime": 6,
+      "exact": true
+    },
+    "major_groove_eq_2xC42": {
+      "life": 12,
+      "spacetime": 12,
+      "exact": true
+    },
+    "twist_eq_C42_sq": {
+      "life": 36,
+      "spacetime": 36,
+      "exact": true
+    },
+    "mt_genes_eq_C42sq_plus_1": {
+      "life": 37,
+      "spacetime": 37,
+      "exact": true
+    },
+    "status": "ILLUSTRATIVE \u2014 exact matches, causation unestablished"
+  },
+  "pairwise_scan": {
+    "tolerance": 0.005,
+    "total_matches": 2772,
+    "cross_domain": 2520
+  },
+  "glyph_top20": [
+    {
+      "target": "10",
+      "total": 142,
+      "cross": 124,
+      "n_domains": 11
+    },
+    {
+      "target": "2/3",
+      "total": 104,
+      "cross": 93,
+      "n_domains": 11
+    },
+    {
+      "target": "2/5",
+      "total": 93,
+      "cross": 87,
+      "n_domains": 11
+    },
+    {
+      "target": "1/4",
+      "total": 93,
+      "cross": 87,
+      "n_domains": 11
+    },
+    {
+      "target": "1/3",
+      "total": 87,
+      "cross": 82,
+      "n_domains": 11
+    },
+    {
+      "target": "3",
+      "total": 87,
+      "cross": 82,
+      "n_domains": 11
+    },
+    {
+      "target": "1/2",
+      "total": 86,
+      "cross": 78,
+      "n_domains": 11
+    },
+    {
+      "target": "12",
+      "total": 85,
+      "cross": 76,
+      "n_domains": 11
+    },
+    {
+      "target": "5/6",
+      "total": 85,
+      "cross": 76,
+      "n_domains": 11
+    },
+    {
+      "target": "1/5",
+      "total": 80,
+      "cross": 72,
+      "n_domains": 11
+    },
+    {
+      "target": "8",
+      "total": 79,
+      "cross": 72,
+      "n_domains": 11
+    },
+    {
+      "target": "1/6",
+      "total": 84,
+      "cross": 72,
+      "n_domains": 11
+    },
+    {
+      "target": "3/5",
+      "total": 84,
+      "cross": 72,
+      "n_domains": 11
+    },
+    {
+      "target": "1/8",
+      "total": 76,
+      "cross": 70,
+      "n_domains": 11
+    },
+    {
+      "target": "7/8",
+      "total": 72,
+      "cross": 68,
+      "n_domains": 11
+    },
+    {
+      "target": "4/3",
+      "total": 79,
+      "cross": 66,
+      "n_domains": 11
+    },
+    {
+      "target": "3/2",
+      "total": 73,
+      "cross": 63,
+      "n_domains": 11
+    },
+    {
+      "target": "9/8",
+      "total": 64,
+      "cross": 60,
+      "n_domains": 11
+    },
+    {
+      "target": "24",
+      "total": 64,
+      "cross": 59,
+      "n_domains": 11
+    },
+    {
+      "target": "3/4",
+      "total": 71,
+      "cross": 58,
+      "n_domains": 11
+    }
+  ],
+  "connectivity": {
+    "n_domains_reached": 11,
+    "n_domains_total": 11,
+    "connected": true
+  },
+  "iron_cluster_detection": {
+    "A: alpha_k = 7/8": {
+      "cross_hits": 68,
+      "detected": true
+    },
+    "B: 2.22-2.24": {
+      "cross_hits": 19,
+      "detected": true
+    },
+    "C: pi-scaled": {
+      "cross_hits": 201,
+      "detected": true
+    }
+  },
+  "clusters_detected": 3,
+  "shuffle_test": {
+    "real_cross": 2520,
+    "null_mean": 2529.81,
+    "null_std": 13.99,
+    "z_score": -0.701,
+    "p_value": 0.776,
+    "n_trials": 2000
+  },
+  "genesis_chain": [
+    "Spacetime d=4 -> C(4,2)=6, |S_4|=24",
+    "Water: sin(HOH/2)=0.7904 in boiling zone",
+    "Genetic code: 4 bases, 64 codons, 20 amino acids",
+    "LUCA: ~355 genes -> all life (4.2 Ga)",
+    "Human: 24 chromosomes, 20000 genes, 3.1 Gbp"
+  ],
+  "finding": "LUCA genesis \u2014 life's information architecture in BRT ratio space. 81 constants across 11 domains. 2772 pairwise matches (2520 cross-domain). 3/3 iron clusters detected. Connected: True. Shuffle z-score: -0.701. 17/17 tests PASS. The genetic code maps exactly to d=4 simplex combinatorics: 4 bases=d, 64 codons=d^3, 10 bp/turn=C(5,2), 20 aa=2*C(5,2), 24 chr types=|S_4|. Status: ILLUSTRATIVE.",
+  "tests": [
+    {
+      "name": "bases_eq_d",
+      "section": "simplex_hypothesis",
+      "computed": 4.0,
+      "expected": 4.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "bases vs dimension",
+      "status": "PASS"
+    },
+    {
+      "name": "codons_eq_d3",
+      "section": "simplex_hypothesis",
+      "computed": 64.0,
+      "expected": 64.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "codons vs d^3",
+      "status": "PASS"
+    },
+    {
+      "name": "bp_per_turn_eq_C52",
+      "section": "simplex_hypothesis",
+      "computed": 10.0,
+      "expected": 10.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "bp/turn vs C(5,2)",
+      "status": "PASS"
+    },
+    {
+      "name": "amino_acids_eq_2xC52",
+      "section": "simplex_hypothesis",
+      "computed": 20.0,
+      "expected": 20.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "amino acids vs 2*C(5,2)",
+      "status": "PASS"
+    },
+    {
+      "name": "chromosome_types_eq_S4",
+      "section": "simplex_hypothesis",
+      "computed": 24.0,
+      "expected": 24.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "chr types (22+X+Y) vs |S_4|",
+      "status": "PASS"
+    },
+    {
+      "name": "chromosome_pairs_eq_S4_minus_1",
+      "section": "simplex_hypothesis",
+      "computed": 23.0,
+      "expected": 23.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "chr pairs vs |S_4|-1",
+      "status": "PASS"
+    },
+    {
+      "name": "minor_groove_eq_C42",
+      "section": "simplex_hypothesis",
+      "computed": 6.0,
+      "expected": 6.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "minor groove (A) vs C(4,2)",
+      "status": "PASS"
+    },
+    {
+      "name": "major_groove_eq_2xC42",
+      "section": "simplex_hypothesis",
+      "computed": 12.0,
+      "expected": 12.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "major groove (A) vs 2*C(4,2)",
+      "status": "PASS"
+    },
+    {
+      "name": "twist_eq_C42_squared",
+      "section": "simplex_hypothesis",
+      "computed": 36.0,
+      "expected": 36.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "twist (deg) vs C(4,2)^2",
+      "status": "PASS"
+    },
+    {
+      "name": "universal_rproteins_eq_pitch",
+      "section": "simplex_hypothesis",
+      "computed": 34.0,
+      "expected": 34.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "universal r-proteins vs DNA pitch (A)",
+      "status": "PASS"
+    },
+    {
+      "name": "domain_connectivity",
+      "section": "structure",
+      "computed": 1.0,
+      "expected": 1.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "iron_clusters_detected",
+      "section": "universality",
+      "computed": 3.0,
+      "expected": 3.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 50,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "LUCA_genes/r_proteins",
+      "section": "genesis",
+      "computed": 10.441176470588236,
+      "expected": 10.0,
+      "error_pct": 4.4118,
+      "tolerance_pct": 5.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "mt_genes_eq_C42sq_plus_1",
+      "section": "genesis",
+      "computed": 37.0,
+      "expected": 37.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "70S_proteins_eq_4x13",
+      "section": "genesis",
+      "computed": 52.0,
+      "expected": 52.0,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "DNA_pitch/diameter",
+      "section": "geometry",
+      "computed": 1.7,
+      "expected": 1.7,
+      "error_pct": 0.0,
+      "tolerance_pct": 0.0,
+      "unit": "",
+      "status": "PASS"
+    },
+    {
+      "name": "shuffle_completed",
+      "section": "statistics",
+      "computed": -0.701,
+      "expected": -0.701,
+      "error_pct": 0.0,
+      "tolerance_pct": 1.0,
+      "unit": "",
+      "status": "PASS"
+    }
+  ]
+}

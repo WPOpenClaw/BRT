@@ -1,0 +1,26 @@
+{
+  "script": "constraint_analysis.py",
+  "domain": "cosmology",
+  "status": "derived",
+  "chi2_LCDM": 16.86033593649118,
+  "chi2_ref": 16.818459404797302,
+  "delta_chi2_ref": -0.041403031414898095,
+  "N_data": 34,
+  "DOF": 34,
+  "reference_point": {
+    "alpha": 0.03,
+    "beta": 0.5,
+    "deltaS_z1": 0.02,
+    "deltaS_z12": 0.05142857142857143
+  },
+  "allowed_ranges_2sigma": {
+    "alpha_at_beta05": [
+      0.017914572864321607,
+      0.05821105527638191
+    ],
+    "beta_at_alpha003": [
+      0.21658291457286433,
+      0.9025125628140704
+    ]
+  }
+}

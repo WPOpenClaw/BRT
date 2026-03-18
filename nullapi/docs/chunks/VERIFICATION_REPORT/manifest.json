@@ -1,0 +1,47 @@
+{
+  "source_file": "/home/user/BRT/docs/VERIFICATION_REPORT.md",
+  "source_name": "VERIFICATION_REPORT.md",
+  "whole_doc_hash": "87d9a6b8d96b49201e3e2707846810ecaf921839febd1416caa4691c6e7037c8",
+  "whole_doc_size": 34554,
+  "whole_doc_lines": 663,
+  "max_chunk_kb": 20,
+  "chunk_count": 2,
+  "total_sections": 13,
+  "chunks": [
+    {
+      "chunk": "chunk_000.md",
+      "index": 0,
+      "sections": [
+        "(preamble)",
+        "1. Executive Summary",
+        "2. Verification Infrastructure Results",
+        "3. MCMC Observational Fit Results",
+        "4. Symbolic Derivation Audit",
+        "5. Coverage Map",
+        "6. Known Limitations",
+        "7. Methodology Notes",
+        "8. Numerical Spot-Check (2026-03-05)"
+      ],
+      "size_bytes": 18333,
+      "size_kb": 17.9,
+      "tokens_est": 4558,
+      "hash": "1c058865c1eaa83de8af9195c342f7977f15ee9ffa39d1b6d92085e29b894a52"
+    },
+    {
+      "chunk": "chunk_001.md",
+      "index": 1,
+      "sections": [
+        "9. External Cross-Validation (2026-03-05)",
+        "10. Three-Layer Full Verification (2026-03-09)",
+        "11. Unified 53% Methodology Verification (2026-03-11)",
+        "12. Antimatter Resolution and Hierarchy Problem Verification (2026-03-11)"
+      ],
+      "size_bytes": 16220,
+      "size_kb": 15.8,
+      "tokens_est": 3979,
+      "hash": "b1f9a7de77628b4b1bc6b5533fa21ab4a1ffcf12b9759e62ecce08e3368535b8"
+    }
+  ],
+  "chain_id": "CTX-VERIFICATION_REPORT-20260311",
+  "generated": "2026-03-11T23:06:16.591858+00:00"
+}

@@ -1,0 +1,74 @@
+{
+  "script": "gap47g_drake_brt.py",
+  "domain": "astrobiology + galaxies + multi-domain",
+  "status": "exploratory",
+  "measured_terms": {
+    "R_star": 3.3,
+    "R_star_zone": 1.2463537614646196,
+    "f_planets": 0.5,
+    "eta_earth": 0.2,
+    "f_zone": 0.37768295801958174,
+    "f_iron_in_zone": 1.0,
+    "f_metal_retention": 0.8,
+    "f_time_for_life": 0.6
+  },
+  "geometric_upper_bound_fl": 0.18128781984939923,
+  "brt_zone": {
+    "r_inner_kpc": 4.76,
+    "r_outer_kpc": 11.0,
+    "fraction_of_disk": 0.37768295801958174
+  },
+  "milky_way": {
+    "habitable_planets_in_zone": 3776829580.195818,
+    "old_enough_for_life": 2266097748.117491
+  },
+  "universe": {
+    "accel_branch_galaxies": 930232558139.5349,
+    "habitable_planets_estimate": 2.107997905225573e+21
+  },
+  "scenarios": [
+    {
+      "name": "Rare Earth",
+      "f_bio": 0.01,
+      "f_i": 0.01,
+      "f_c": 0.01,
+      "L": 100,
+      "N_brt": 1.24635376146462e-05,
+      "N_standard": 3.3e-05
+    },
+    {
+      "name": "Moderate",
+      "f_bio": 0.1,
+      "f_i": 0.01,
+      "f_c": 0.1,
+      "L": 1000,
+      "N_brt": 0.0124635376146462,
+      "N_standard": 0.033
+    },
+    {
+      "name": "Optimistic",
+      "f_bio": 0.5,
+      "f_i": 0.1,
+      "f_c": 0.1,
+      "L": 10000,
+      "N_brt": 6.231768807323101,
+      "N_standard": 16.500000000000004
+    },
+    {
+      "name": "Very optimistic",
+      "f_bio": 1.0,
+      "f_i": 0.5,
+      "f_c": 0.2,
+      "L": 100000,
+      "N_brt": 1246.3537614646198,
+      "N_standard": 3300.0
+    }
+  ],
+  "cross_scale_7_8": {
+    "nuclear_alpha_k": 0.875,
+    "galactic_AD": 0.8695652173913043,
+    "solar_position_ratio": 0.7454545454545454
+  },
+  "tests_passed": 8,
+  "total_tests": 8
+}

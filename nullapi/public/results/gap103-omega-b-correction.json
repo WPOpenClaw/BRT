@@ -1,0 +1,23 @@
+{
+  "script": "gap103_omega_b_correction.py",
+  "title": "The Baryon Correction = r from PGL(3,F\u2083) Geometry",
+  "domain": "baryogenesis + tensor perturbations + projective geometry",
+  "tier": "light",
+  "status": "DERIVED (numerical coincidence) / EXPLORATORY (mechanism)",
+  "passed": 20,
+  "failed": 0,
+  "total": 20,
+  "key_results": {
+    "omega_b_bare": 0.052083333333333336,
+    "omega_b_obs": 0.0493,
+    "tension": 0.00278,
+    "r_gap86": 0.0035,
+    "tension_over_r": 0.7952,
+    "omega_b_corrected_additive": 0.048583,
+    "error_pct": 1.45,
+    "pgl3_order": 5616,
+    "flag_count": 52,
+    "falsifiable": "LiteBIRD r measurement by 2029",
+    "n_e_from_r": 82.8
+  }
+}

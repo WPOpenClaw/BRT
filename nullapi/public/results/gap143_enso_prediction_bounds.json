@@ -1,0 +1,113 @@
+{
+  "script": "gap143_enso_prediction_bounds.py",
+  "domain": "geophysics + prediction + cross_substrate",
+  "status": "EXPLORATORY",
+  "tests": {
+    "passed": 27,
+    "failed": 0,
+    "total": 27
+  },
+  "key_findings": {
+    "bound_of_bounds_convergence": {
+      "ratio_7_8": 0.8974,
+      "majority_8_15": 0.527,
+      "theoretical_ratio": 0.875,
+      "theoretical_majority": 0.5333,
+      "enso_delta_ratio_pct": 2.56,
+      "enso_delta_majority": 0.0063
+    },
+    "orchestrator_4pass": {
+      "existence": true,
+      "uniqueness": true,
+      "necessity": true,
+      "completeness": true
+    },
+    "predictions": {
+      "next_regular_en": {
+        "window": [
+          2026,
+          2030
+        ],
+        "best": 2028,
+        "month": "December 2027",
+        "week": "Dec 15-21 2027",
+        "day": "Dec 21 \u00b12 2027"
+      },
+      "next_super_en": {
+        "window": [
+          2031,
+          2041
+        ],
+        "best": 2036
+      },
+      "hard_ceiling_C": 2.9
+    },
+    "d4_hierarchy": {
+      "levels": 5,
+      "compression": 73.0,
+      "target_compression": 128,
+      "scales": [
+        "year",
+        "season",
+        "month",
+        "week",
+        "day"
+      ]
+    },
+    "backtest_mean_error_yr": 3.8,
+    "p_chance_two_systems": 0.0036
+  },
+  "predictions": [
+    {
+      "id": "ENSO-T1",
+      "claim": "Next El Ni\u00f1o peaks December 21 2027 \u00b12 days",
+      "value": "9-stage cascade: 3-clock mean = 2027.86, DJF lock, Dec = 60% modal, week 51 solstice, day 21 = C(2d-1,2), ONI >= +1.0",
+      "bound_source": "9 stages: tanh ceiling \u2192 7/8 partition \u2192 |PG(2,F\u2083)| spacing \u2192 C(4,1) mode \u2192 3-clock intersection \u2192 DJF lock \u2192 December \u2192 week 51 (solstice) \u2192 Dec 21 \u00b12 (C(7,2))",
+      "falsified_if": "No ONI >= +1.0 in Nov 2027-Jan 2028 AND no ONI >= +1.0 by Jan 2029",
+      "uncertainty": "\u00b12 days (week), \u00b11 month (season), \u00b11 year (clock spread)",
+      "hierarchy": {
+        "year": "2027",
+        "season": "DJF 2027/2028",
+        "month": "December 2027",
+        "week": "Dec 15-21 2027",
+        "day": "Dec 21 \u00b12 2027"
+      }
+    },
+    {
+      "id": "ENSO-T2",
+      "claim": "Next super El Ni\u00f1o peaks December 2036",
+      "value": "|PG(2,F\u2083)| = 13yr from 2023, Dec = 4/5 super peak month, ONI >= +2.0",
+      "bound_source": "|PG(2,F\u2083)| = 13 year super-event spacing + DJF lock + December dominance",
+      "falsified_if": "No ONI >= +2.0 event in 2033-2041",
+      "uncertainty": "\u00b130% (\u00b13.8 yr back-test)"
+    },
+    {
+      "id": "ENSO-T3",
+      "claim": "EN/LN ratio stays near 7/8 over next 30 years",
+      "value": "Running EN/LN \u2208 [0.80, 0.95]",
+      "bound_source": "\u03b1_\u03ba = 7/8 partition from d=4",
+      "falsified_if": "30-year running EN/LN leaves [0.80, 0.95]"
+    },
+    {
+      "id": "ENSO-T4",
+      "claim": "ONI hard ceiling at \u00b13.5\u00b0C",
+      "value": "No event exceeds \u00b13.5\u00b0C ever",
+      "bound_source": "tanh saturation envelope",
+      "falsified_if": "Any ONI reading |ONI| > 3.5"
+    },
+    {
+      "id": "ENSO-T5",
+      "claim": "2025-2026 active Atlantic hurricane seasons",
+      "value": "ACE > 120 in both years",
+      "bound_source": "La Ni\u00f1a phase + ONI-ACE correlation r=\u22120.65",
+      "falsified_if": "Both 2025 and 2026 have ACE < 100"
+    },
+    {
+      "id": "ENSO-T6",
+      "claim": "La Ni\u00f1a years outnumber El Ni\u00f1o in any 30-year window",
+      "value": "LN/EN > 1 in every 30-year running count",
+      "bound_source": "7/8 partition \u2192 cold majority",
+      "falsified_if": "Any 30-year window with EN > LN"
+    }
+  ]
+}

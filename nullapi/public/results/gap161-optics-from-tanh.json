@@ -1,0 +1,71 @@
+{
+  "script": "gap161_optics_from_tanh",
+  "domain": "classical optics + quantum optics + gravitational lensing",
+  "status": "MIXED",
+  "status_detail": "9 CONFIRMED, 4 VALID MAPPING, 5 EXPLORATORY, 2 DERIVED PARTITION, 4 CORRECTED",
+  "tier": "light",
+  "tests": {
+    "passed": 53,
+    "failed": 0,
+    "total": 53
+  },
+  "fact_check": {
+    "confirmed": [
+      "Snell's law",
+      "Fresnel R (normal incidence)",
+      "Brewster's angle (p-pol)",
+      "\u03b8_B + \u03b8_refracted = 90\u00b0",
+      "Solar deflection 1.75\"",
+      "SHG \u03b7 = tanh\u00b2(\u03baL)",
+      "Thomson \u03c3_T = 0.6652 barn",
+      "Compton \u03bb_C = 2.426 pm",
+      "Rayleigh \u221d 1/\u03bb\u2074"
+    ],
+    "valid_mapping": [
+      "Rapidity \u03c1 = arctanh(1/n)",
+      "R + T = 1 \u2194 tanh\u00b2 + sech\u00b2 = 1",
+      "Double interface tanh composition",
+      "Squeezing = rapidity"
+    ],
+    "exploratory": [
+      "TIR \u2194 |\u0394S| < 1 boundedness",
+      "Lensing tanh(\u03c3/\u03c3*) envelope",
+      "GRIN sech profile",
+      "Kerr n\u2082 \u221d sech\u00b2",
+      "Thin film as kink-antikink"
+    ],
+    "derived_partition": [
+      "Beamsplitter 43/57 at \u03c1=\u03c0/4",
+      "Fe/Mond 47/53 at \u03c1\u22480.833"
+    ],
+    "corrected": [
+      "Evanescent = sech\u00b2",
+      "\u03c7 tensor 4+6+4",
+      "g\u207d\u00b2\u207e = 1 + tanh\u00b2(\u03c3)",
+      "Einstein ring = tanh fixed point"
+    ]
+  },
+  "key_results": {
+    "snell_law": "exact via rapidity \u03c1 = arctanh(1/n)",
+    "fresnel_R": "[sinh(\u0394\u03c1)/sinh(\u03a3\u03c1)]\u00b2 at normal incidence only",
+    "brewster": "tan(\u03b8_B) = tanh(\u03c1\u2081)/tanh(\u03c1\u2082), p-polarization only",
+    "shg_efficiency": "tanh\u00b2(\u03baL) in depleted-pump phase-matched regime",
+    "thomson_cross_section": "0.6652 barn (NIST CODATA)",
+    "compton_wavelength": "2.426 pm (NIST CODATA)",
+    "alpha_inverse": 137.035999084,
+    "evanescent_CORRECTED": "exp(-2\u03baz), NOT sech\u00b2 \u2014 3\u00d7 difference at z=\u03b4",
+    "g2_thermal_CORRECTED": "g\u00b2(0)=2 (HBT 1956), NOT 1 + tanh\u00b2(\u03c3)",
+    "chi_tensors_CORRECTED": "\u03c7\u207d\u00b2\u207e has 18-27 components, NOT 6",
+    "partition_optics_43_57": "tanh\u00b2(\u03c0/4)=0.430, sech\u00b2(\u03c0/4)=0.570 at lower emergence",
+    "partition_fe_mond_47_53": "tanh\u00b2(0.833)=0.465, sech\u00b2(0.833)=0.535 at galaxy scale"
+  },
+  "dependencies": [
+    "gap37",
+    "gap56",
+    "gap94",
+    "gap96",
+    "gap100",
+    "gap101",
+    "gap131"
+  ]
+}

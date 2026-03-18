@@ -1,0 +1,104 @@
+{
+  "script": "gap68_forward_looking_edge_cases.py",
+  "title": "Forward-Looking Angle: Edge Cases, Implications, Extensions",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "derived",
+  "passed": 29,
+  "failed": 0,
+  "total": 29,
+  "results": {
+    "random_vs_sequential": {
+      "max_deviation": 2.220446049250313e-16,
+      "order_independent": true,
+      "mechanism": "rapidity addition is commutative and associative"
+    },
+    "hypercube_loops": {
+      "dimensions_tested": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "all_bounded": true,
+      "mechanism": "tanh saturation independent of dimension"
+    },
+    "ai_reasoning": {
+      "steps_tested": 1000,
+      "bounded_chain_max": 1.0,
+      "adversarial_survived": true,
+      "steps_to_emergence": 11,
+      "mechanism": "|\u0394S| < 1 is geometric, not a hyperparameter"
+    },
+    "ten_loop_cascade": {
+      "landmarks": [
+        {
+          "name": "1/sqrt(12)",
+          "ds": 0.2886751345948129,
+          "t": 0.07815462723845282,
+          "description": "Gaussian kurtosis = 3 threshold"
+        },
+        {
+          "name": "1/sqrt(6)",
+          "ds": 0.4082482904638631,
+          "t": 0.18849399139264467,
+          "description": "Fisher curvature onset"
+        },
+        {
+          "name": "1/sqrt(3)",
+          "ds": 0.5773502691896258,
+          "t": 0.5766902184631946,
+          "description": "Nonlinear activation (sech^2 = 2/3)"
+        },
+        {
+          "name": "2/3",
+          "ds": 0.6666666666666666,
+          "t": 1.0821670677385875,
+          "description": "Majority threshold"
+        },
+        {
+          "name": "compression",
+          "ds": 0.7809907973216466,
+          "t": 2.878035692534726,
+          "description": "dG/d(log t) maximum at t=2.878"
+        },
+        {
+          "name": "sqrt(2/pi)",
+          "ds": 0.7978845608028654,
+          "t": 3.431297210200148,
+          "description": "Linear death \u2014 erf^-1 diverges"
+        },
+        {
+          "name": "4/5",
+          "ds": 0.8,
+          "t": 3.5106669493523253,
+          "description": "Emergence threshold"
+        },
+        {
+          "name": "5/6",
+          "ds": 0.8333333333333334,
+          "t": 5.1893223816546366,
+          "description": "Galactic alpha: C(4,2)-1/C(4,2) = 5/6"
+        },
+        {
+          "name": "7/8",
+          "ds": 0.875,
+          "t": 9.46768384139927,
+          "description": "Nuclear binding saturation"
+        },
+        {
+          "name": "tanh(2)",
+          "ds": 0.9640275800758169,
+          "t": 117.86010881958833,
+          "description": "Two-rapidity mark: tanh(2) = 0.9640"
+        }
+      ],
+      "boiling_zone_width": 0.019009202678353487,
+      "monotonic_ds": true,
+      "monotonic_t": true
+    }
+  }
+}

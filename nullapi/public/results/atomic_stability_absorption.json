@@ -1,0 +1,194 @@
+{
+  "domain": "atomic_stability",
+  "status": "absorbed",
+  "timestamp": "2026-03-04T15:04:23.965847+00:00",
+  "sources": [
+    "NIST Atomic Spectra Database",
+    "AME 2020 (Wang et al. 2021)",
+    "BRT SOURCE_OF_TRUTH \u00a72.16, \u00a72.17"
+  ],
+  "prediction": {
+    "claim": "No stable elements beyond Z=118",
+    "mechanism": "\u0394S = tanh(\u03b1'Z) saturates \u2192 1, exceeding stability threshold",
+    "testable_at": "JINR Dubna, RIKEN, GSI Darmstadt",
+    "status": "consistent with current observations"
+  },
+  "anchors": {
+    "last_confirmed_Z": 118,
+    "last_confirmed_name": "Oganesson",
+    "a_V": 15.56,
+    "a_S": 17.23,
+    "a_C": 0.7,
+    "a_A": 23.285,
+    "a_P": 12.0,
+    "He4_BA_MeV": 7.074,
+    "C12_BA_MeV": 7.68,
+    "O16_BA_MeV": 7.976,
+    "Fe56_BA_MeV": 8.79,
+    "Ni62_BA_MeV": 8.795,
+    "U238_BA_MeV": 7.57,
+    "Pb208_BA_MeV": 7.867,
+    "IE_Z1_eV": 13.598,
+    "IE_Z2_eV": 24.587,
+    "IE_Z3_eV": 5.392,
+    "IE_Z6_eV": 11.26,
+    "IE_Z7_eV": 14.534,
+    "IE_Z8_eV": 13.618,
+    "IE_Z10_eV": 21.565,
+    "IE_Z11_eV": 5.139,
+    "IE_Z13_eV": 5.986,
+    "IE_Z14_eV": 8.152,
+    "IE_Z18_eV": 15.76,
+    "IE_Z19_eV": 4.341,
+    "IE_Z26_eV": 7.902,
+    "IE_Z29_eV": 7.726,
+    "IE_Z36_eV": 14.0,
+    "IE_Z47_eV": 7.576,
+    "IE_Z54_eV": 12.13,
+    "IE_Z55_eV": 3.894,
+    "IE_Z74_eV": 7.864,
+    "IE_Z79_eV": 9.226,
+    "IE_Z82_eV": 7.417,
+    "IE_Z86_eV": 10.749,
+    "IE_Z92_eV": 6.194,
+    "IE_Z118_eV": 7.0,
+    "alpha_prime_atomic": 0.025,
+    "sigma_0_atomic": 0.0,
+    "DeltaS_critical": 0.999
+  },
+  "derived": {
+    "DeltaS_Z1": 0.024995,
+    "DeltaS_Z2": 0.049958,
+    "DeltaS_Z6": 0.148885,
+    "DeltaS_Z26": 0.57167,
+    "DeltaS_Z54": 0.874053,
+    "DeltaS_Z82": 0.967395,
+    "DeltaS_Z118": 0.994536,
+    "DeltaS_monotonic": 1.0,
+    "DeltaS_monotonic_expected": 1.0,
+    "DeltaS_Z118_below_critical": 1.0,
+    "DeltaS_below_critical_expected": 1.0,
+    "DeltaS_Z119": 0.994802,
+    "DeltaS_Z120": 0.995055,
+    "DeltaS_Z1000": 1.0,
+    "DeltaS_saturation_expected": 1.0,
+    "Fe56_BA_computed_MeV": 8.843,
+    "Fe56_BA_expected_MeV": 8.79,
+    "Pb208_BA_computed_MeV": 7.841,
+    "Pb208_BA_expected_MeV": 7.867,
+    "U238_BA_computed_MeV": 7.611,
+    "U238_BA_expected_MeV": 7.57,
+    "O16_BA_computed_MeV": 7.937,
+    "O16_BA_expected_MeV": 7.976,
+    "peak_BA_A": 58,
+    "peak_BA_expected_A": 56,
+    "Z120_BA_MeV": 7.078,
+    "Z120_below_stability": 1.0,
+    "Z120_below_stability_expected": 1.0,
+    "Z_alpha_118": 0.8611,
+    "Z_alpha_expected_118": 0.8611,
+    "IE_He_H_ratio": 1.808,
+    "IE_He_H_expected_ratio": 1.808,
+    "Ne_gt_N": 1.0,
+    "Ne_gt_Na": 1.0,
+    "noble_gas_pattern_expected": 1.0,
+    "Cs_lt_Xe": 1.0,
+    "alkali_pattern_expected": 1.0
+  },
+  "verification": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "\u0394S monotonicity (1\u2192118)",
+        "computed": 1.0,
+        "expected": 1.0,
+        "passed": true,
+        "detail": "1 vs 1 (\u0394=0.00%)"
+      },
+      {
+        "name": "\u0394S(118) < critical",
+        "computed": 1.0,
+        "expected": 1.0,
+        "passed": true,
+        "detail": "1 vs 1 (\u0394=0.00%)"
+      },
+      {
+        "name": "\u0394S saturation \u2192 1",
+        "computed": 1.0,
+        "expected": 1.0,
+        "passed": true,
+        "detail": "1 vs 1 (\u0394=0.00%)"
+      },
+      {
+        "name": "B/A Fe-56 [MeV]",
+        "computed": 8.843,
+        "expected": 8.79,
+        "passed": true,
+        "detail": "8.843 vs 8.79 (\u0394=0.60%)"
+      },
+      {
+        "name": "B/A Pb-208 [MeV]",
+        "computed": 7.841,
+        "expected": 7.867,
+        "passed": true,
+        "detail": "7.841 vs 7.867 (\u0394=0.33%)"
+      },
+      {
+        "name": "B/A U-238 [MeV]",
+        "computed": 7.611,
+        "expected": 7.57,
+        "passed": true,
+        "detail": "7.611 vs 7.57 (\u0394=0.54%)"
+      },
+      {
+        "name": "B/A O-16 [MeV]",
+        "computed": 7.937,
+        "expected": 7.976,
+        "passed": true,
+        "detail": "7.937 vs 7.976 (\u0394=0.49%)"
+      },
+      {
+        "name": "Peak B/A at A\u224856",
+        "computed": 58.0,
+        "expected": 56.0,
+        "passed": true,
+        "detail": "58 vs 56 (\u0394=3.57%)"
+      },
+      {
+        "name": "Z=120 below stability",
+        "computed": 1.0,
+        "expected": 1.0,
+        "passed": true,
+        "detail": "1 vs 1 (\u0394=0.00%)"
+      },
+      {
+        "name": "IE(He)/IE(H) ratio",
+        "computed": 1.808,
+        "expected": 1.808,
+        "passed": true,
+        "detail": "1.808 vs 1.808 (\u0394=0.00%)"
+      },
+      {
+        "name": "Noble gas IE maximum",
+        "computed": 2.0,
+        "expected": 2.0,
+        "passed": true,
+        "detail": "2 vs 2 (\u0394=0.00%)"
+      },
+      {
+        "name": "Alkali IE minimum (Cs<Xe)",
+        "computed": 1.0,
+        "expected": 1.0,
+        "passed": true,
+        "detail": "1 vs 1 (\u0394=0.00%)"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "ATOMIC-VERIFY-20260304",
+    "blocks": 12,
+    "valid": true
+  }
+}

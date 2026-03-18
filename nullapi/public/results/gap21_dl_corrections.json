@@ -1,0 +1,60 @@
+{
+  "script": "gap21_dl_corrections.py",
+  "status": "PASS",
+  "domain": "quantum_gravity",
+  "tier": "moderate",
+  "total_wall_clock_s": 37.4,
+  "glyph_table": {
+    "0.5": 5.95e-67,
+    "1.0": 2.87e-05,
+    "1.5": 5.14e-06,
+    "2.0": 4.16e-06,
+    "2.5": 3.1e-06,
+    "3.0": 2e-06
+  },
+  "identity_confirmed": true,
+  "identity_ratio": 1.0,
+  "results_by_weighting": {
+    "\u0394l=0 only": {
+      "j0": 1.0,
+      "C": 5.58792909645509,
+      "gap_pct": -3.1554749314542385,
+      "M_star_eV": 8.029124408097479e-33
+    },
+    "Uniform \u0394l sum": {
+      "j0": 1.0,
+      "C": 5.58792909645509,
+      "gap_pct": -3.1554749314542385,
+      "M_star_eV": 8.029124408097479e-33
+    },
+    "Plancherel \u0394l sum": {
+      "j0": 1.0,
+      "C": 5.58792909645509,
+      "gap_pct": -3.1554749314542385,
+      "M_star_eV": 8.029124408097479e-33
+    }
+  },
+  "C_obs": 5.77,
+  "M_star_obs_eV": 8.290736520639169e-33,
+  "conjecture_1_24": {
+    "alpha_k_EPRL": 0.875,
+    "alpha_k_gal": 0.8333333333333334,
+    "gap": 0.041666666666666664,
+    "rho_kappa_predicted": 4.8629277787079527e-23,
+    "rho_kappa_sparc_median": 4.86e-23,
+    "error_pct": 0.0602,
+    "formula": "rho_Lambda * (5/6) * 1e4",
+    "status": "CONJECTURE \u2014 testable via full SL(2,C) vertex with Dl>0",
+    "source": "gap32_rho_kappa_geometry.py"
+  },
+  "glyph_computation_time_s": 0.0174,
+  "quadrature_time_s": 37.4,
+  "speedup_factor": 2156,
+  "verification": {
+    "V1_Dl0_crosscheck": true,
+    "V2_identity_confirmed": true,
+    "V3_positive_glyphs": true,
+    "V4_convergence": true,
+    "V5_glyph_speedup": true
+  }
+}

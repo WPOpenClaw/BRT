@@ -1,0 +1,39 @@
+{
+  "run_id": "RUN-2-PAIRWISE-ACTIVATION",
+  "prediction": "P4: 8 independent boosts reorganize into 6 pairwise couplings when Dl > 0",
+  "status": "FAIL",
+  "verdicts": [
+    {
+      "test": "channels_at_Dl=0",
+      "expected": 8,
+      "measured": 2,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "channels_at_Dl=1",
+      "expected": 6,
+      "measured": 2,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "channels_at_Dl=2",
+      "expected": 6,
+      "measured": 2,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "channels_at_Dl=3",
+      "expected": 6,
+      "measured": 2,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "channels_at_Dl=4",
+      "expected": 6,
+      "measured": 2,
+      "verdict": "FAIL"
+    }
+  ],
+  "geometry_speedup": "Only j=1.0 needed (dominant spin from RUN-1). Only Dl=0..4 (gap34 showed Dl>0 is the transition)",
+  "timestamp": "2026-03-08T17:40:53.813485"
+}

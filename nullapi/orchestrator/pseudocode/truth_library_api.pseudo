@@ -1,0 +1,251 @@
+# ============================================================
+# TRUTH LIBRARY API — Immutable, Verified Knowledge Store
+# ============================================================
+# The Truth Library is the single source of verified facts.
+# Agents CANNOT access files directly — they query this API,
+# which enforces SOLACE verification, epistemic tagging,
+# and Merkle-root integrity before returning any data.
+# ============================================================
+
+IMPORT solace_verifier
+IMPORT merkle
+
+# ---- Epistemic Tags ----
+
+ENUM EpistemicStatus:
+    DERIVED,          # Zero free parameters — computation IS verification
+    PHENOMENOLOGICAL, # Free parameters fitted to data
+    EXPLORATORY,      # Census/survey — no prediction claims
+    ANCHORED,         # NIST/CODATA/AME/Planck sourced
+    CONJECTURED,      # Proposed but unverified
+
+# ---- Truth Entry ----
+
+STRUCT TruthEntry:
+    id:             STRING          # "C_gap51_1", "NIST_alpha", etc.
+    value:          ANY             # number, formula, or structured data
+    epistemic:      EpistemicStatus
+    source_script:  STRING          # "gap51.py", "gap56.py"
+    domain:         STRING          # "nuclear", "cosmology", etc.
+    dependencies:   LIST<STRING>    # IDs of entries this depends on
+    solace_hash:    STRING          # SHA256 from .solace chain
+    timestamp:      ISO8601_STRING
+    human_summary:  STRING          # one-line description
+    metadata:       MAP<STRING,ANY>
+
+# ---- Dependency Graph ----
+
+CLASS DependencyGraph:
+    """
+    DAG of truth entries. When a leaf changes, all dependents
+    must be re-verified. Propagation is automatic.
+    """
+    FIELD nodes: MAP<STRING, TruthEntry>
+    FIELD edges: MAP<STRING, SET<STRING>>  # id → set of dependent ids
+
+    FUNCTION add(entry: TruthEntry):
+        self.nodes[entry.id] = entry
+        FOR dep_id IN entry.dependencies:
+            self.edges.setdefault(dep_id, SET()).add(entry.id)
+
+    FUNCTION dependents_of(entry_id: STRING) -> SET<STRING>:
+        """All transitively dependent entries (BFS)."""
+        visited = SET()
+        queue = [entry_id]
+        WHILE queue:
+            current = queue.pop(0)
+            FOR dep IN self.edges.get(current, SET()):
+                IF dep NOT IN visited:
+                    visited.add(dep)
+                    queue.APPEND(dep)
+        RETURN visited
+
+    FUNCTION reverify_cascade(changed_id: STRING) -> VerificationReport:
+        """Re-run verification for all dependents of a changed entry."""
+        affected = self.dependents_of(changed_id)
+        results = {}
+        # Topological sort to verify in dependency order
+        ordered = topological_sort(affected, self.edges)
+        FOR entry_id IN ordered:
+            entry = self.nodes[entry_id]
+            result = verify_single(entry)
+            results[entry_id] = result
+            IF result.status == "FAIL":
+                # Mark all downstream as TAINTED
+                downstream = self.dependents_of(entry_id)
+                FOR d IN downstream:
+                    results[d] = VerificationResult(status="TAINTED")
+                BREAK
+        RETURN VerificationReport(changed=changed_id, results=results)
+
+# ---- Truth Library ----
+
+CLASS TruthLibrary:
+    FIELD entries: MAP<STRING, TruthEntry>
+    FIELD graph: DependencyGraph
+    FIELD merkle_tree: MerkleTree
+    FIELD read_only: BOOL  # TRUE in VM/distro mode
+
+    FUNCTION init(sot_path: STRING, results_dir: STRING):
+        """Load from SOURCE_OF_TRUTH.md + gap script results."""
+        self.entries = {}
+        self.graph = DependencyGraph()
+
+        # Load anchored constants from SOT
+        sot_entries = parse_source_of_truth(sot_path)
+        FOR entry IN sot_entries:
+            entry.epistemic = ANCHORED
+            self.register(entry)
+
+        # Load derived results from gap scripts
+        FOR result_file IN glob(results_dir + "/gap*.json"):
+            gap_entries = parse_gap_results(result_file)
+            FOR entry IN gap_entries:
+                self.register(entry)
+
+        # Build Merkle tree
+        self.rebuild_merkle()
+
+    FUNCTION register(entry: TruthEntry):
+        # Verify SOLACE hash
+        IF entry.solace_hash:
+            IF NOT solace_verifier.verify(entry):
+                RAISE IntegrityError(f"SOLACE verification failed for {entry.id}")
+        self.entries[entry.id] = entry
+        self.graph.add(entry)
+
+    # ---- Query API (what agents call) ----
+
+    FUNCTION query(
+        id: STRING = NULL,
+        domain: STRING = NULL,
+        epistemic: EpistemicStatus = NULL,
+        glyph: STRING = NULL,
+        limit: INT = 100,
+    ) -> LIST<TruthEntry>:
+        """
+        Agents query truth entries through this API.
+        No direct file access. Filters are AND-combined.
+        """
+        results = list(self.entries.values())
+
+        IF id:
+            results = [e FOR e IN results IF e.id == id]
+        IF domain:
+            results = [e FOR e IN results IF e.domain == domain]
+        IF epistemic:
+            results = [e FOR e IN results IF e.epistemic == epistemic]
+        IF glyph:
+            # Match entries whose value matches a glyph target
+            glyph_val = glyph_table.resolve(glyph)
+            IF glyph_val:
+                results = [e FOR e IN results
+                           IF is_numeric(e.value)
+                           AND relative_match(e.value, glyph_val.value, 0.005)]
+
+        RETURN results[:limit]
+
+    FUNCTION get_merkle_root() -> STRING:
+        """Root-of-roots: single hash covering all truth entries."""
+        RETURN self.merkle_tree.root
+
+    FUNCTION verify_all() -> VerificationReport:
+        """Full re-verification of every entry."""
+        report = VerificationReport()
+        FOR id, entry IN self.entries:
+            result = verify_single(entry)
+            report.add(id, result)
+        RETURN report
+
+    FUNCTION rebuild_merkle():
+        """Recompute Merkle tree from all entry hashes."""
+        hashes = sorted([(e.id, e.solace_hash) FOR e IN self.entries.values()])
+        self.merkle_tree = MerkleTree.from_leaves(hashes)
+
+    # ---- Tiered Autonomy for Updates ----
+
+    FUNCTION propose_update(entry_id, new_value, justification) -> UpdateProposal:
+        """
+        Agents cannot directly modify the truth library.
+        They propose updates, which go through tiered review.
+        """
+        IF self.read_only:
+            RAISE ReadOnlyError("Truth library is read-only in this environment")
+
+        entry = self.entries.get(entry_id)
+        IF NOT entry:
+            RAISE NotFoundError(f"Entry {entry_id} not found")
+
+        # Determine autonomy tier
+        tier = self.classify_update_tier(entry, new_value)
+
+        proposal = UpdateProposal(
+            entry_id=entry_id,
+            old_value=entry.value,
+            new_value=new_value,
+            justification=justification,
+            tier=tier,
+            affected=self.graph.dependents_of(entry_id),
+        )
+
+        MATCH tier:
+            CASE "AUTO":
+                # Tier 1: Auto-approve (typo fixes, precision improvements)
+                self.apply_update(proposal)
+            CASE "REVIEW":
+                # Tier 2: Queue for human review
+                self.queue_for_review(proposal)
+            CASE "LOCKED":
+                # Tier 3: Cannot be changed (DERIVED + proven)
+                RAISE LockedError(f"Entry {entry_id} is DERIVED and locked")
+
+        RETURN proposal
+
+    FUNCTION classify_update_tier(entry, new_value) -> STRING:
+        IF entry.epistemic == DERIVED:
+            RETURN "LOCKED"
+        IF entry.epistemic == ANCHORED:
+            # Anchored constants can be updated if NIST publishes new values
+            RETURN "REVIEW"
+        IF entry.epistemic IN {PHENOMENOLOGICAL, EXPLORATORY}:
+            # Check if change is small (precision improvement)
+            IF is_numeric(entry.value) AND is_numeric(new_value):
+                rel_change = abs(new_value - entry.value) / abs(entry.value)
+                IF rel_change < 0.001:  # < 0.1% change
+                    RETURN "AUTO"
+            RETURN "REVIEW"
+        RETURN "REVIEW"
+
+# ---- Discovery Detector ----
+
+CLASS DiscoveryDetector:
+    """
+    Monitors cross-domain convergence in the truth library.
+    When multiple independent domains produce the same glyph,
+    flag it as a potential structural discovery.
+    """
+    FIELD library: TruthLibrary
+
+    FUNCTION scan() -> LIST<ConvergenceSignal>:
+        signals = []
+        # Group all numeric entries by their nearest glyph
+        glyph_groups = defaultdict(list)
+        FOR entry IN self.library.entries.values():
+            IF is_numeric(entry.value):
+                nearest = glyph_table.resolve(str(entry.value))
+                IF nearest:
+                    glyph_groups[nearest.symbol].APPEND(entry)
+
+        # Check for cross-domain convergence
+        FOR symbol, entries IN glyph_groups:
+            domains = SET(e.domain FOR e IN entries)
+            IF len(domains) >= 3:  # 3+ independent domains
+                signals.APPEND(ConvergenceSignal(
+                    glyph=symbol,
+                    domains=domains,
+                    entries=entries,
+                    strength=len(domains) / len(Domain),  # fraction of all domains
+                    is_novel=symbol NOT IN KNOWN_CONVERGENCES,
+                ))
+
+        RETURN sorted(signals, key=lambda s: -s.strength)

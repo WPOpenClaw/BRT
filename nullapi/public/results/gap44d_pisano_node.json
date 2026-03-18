@@ -1,0 +1,105 @@
+{
+  "script": "gap44d_pisano_node.py",
+  "status": "EXPLORATORY",
+  "domain": "number_theory + quantum_gravity",
+  "summary": "Pisano period \u03c0(9)=24=4!=|S\u2084|; Fibonacci recurrence encodes simplex symmetry",
+  "pass_count": 8,
+  "total_count": 8,
+  "tests": [
+    {
+      "name": "\u03c0(9) = 24 = 4!",
+      "status": "PASS",
+      "detail": "Pisano period mod 9 = node symmetry group order"
+    },
+    {
+      "name": "\u03c0(9) = 3 \u00d7 \u03c0(3) = 3 \u00d7 8",
+      "status": "PASS",
+      "detail": "Wall's theorem: \u03c0(p\u00b2) = p \u00d7 \u03c0(p)"
+    },
+    {
+      "name": "\u03c0(3) = 8 = 2 \u00d7 valence = n_eff(\u0394l=0)",
+      "status": "PASS",
+      "detail": "Fibonacci mod 3 period = independent boost count"
+    },
+    {
+      "name": "Most Pisano periods are BRT structural numbers",
+      "status": "PASS",
+      "detail": "11/20"
+    },
+    {
+      "name": "24 is the most common Pisano period",
+      "status": "PASS",
+      "detail": "\u03c0=24 appears 6\u00d7 (most frequent)"
+    },
+    {
+      "name": "C(5,2) = 10 is a Pisano period",
+      "status": "PASS",
+      "detail": "\u03c0(11) = 10 = simplex edges = simplex triangles"
+    },
+    {
+      "name": "Pisano glyph has structure",
+      "status": "PASS",
+      "detail": "dominant: 1/2, 577 matches"
+    },
+    {
+      "name": "Three views form a closed loop",
+      "status": "PASS",
+      "detail": "Pisano periods bridge Fibonacci (View 2) to simplex (View 1)"
+    }
+  ],
+  "pisano_periods": {
+    "2": 3,
+    "3": 8,
+    "4": 6,
+    "5": 20,
+    "6": 24,
+    "7": 16,
+    "8": 12,
+    "9": 24,
+    "10": 60,
+    "11": 10,
+    "12": 24,
+    "13": 28,
+    "14": 48,
+    "15": 40,
+    "16": 24,
+    "17": 36,
+    "18": 24,
+    "19": 18,
+    "20": 60,
+    "21": 16,
+    "22": 30,
+    "23": 48,
+    "24": 24,
+    "25": 100,
+    "26": 84,
+    "27": 72,
+    "28": 48,
+    "29": 14,
+    "30": 120
+  },
+  "key_identities": {
+    "pi_3": "\u03c0(3) = 8 = 2\u00d7valence = n_eff(\u0394l=0)",
+    "pi_4": "\u03c0(4) = 6 = C(4,2) = coupling channels",
+    "pi_9": "\u03c0(9) = 24 = 4! = |S\u2084| = node symmetry",
+    "pi_10": "\u03c0(10) = 60 = |A\u2085|",
+    "pi_11": "\u03c0(11) = 10 = C(5,2)",
+    "wall_theorem": "\u03c0(p\u00b2) = p\u00d7\u03c0(p): \u03c0(9) = 3\u00d7\u03c0(3) = 3\u00d78 = 24"
+  },
+  "pisano_glyph_top5": {
+    "1/2": 0.12305025996533796,
+    "C(5,2)=10": 0.12131715771230503,
+    "1/5": 0.1022530329289428,
+    "1/3": 0.08665511265164645,
+    "1/4": 0.08145580589254767
+  },
+  "mod_24_moduli": [
+    6,
+    9,
+    12,
+    16,
+    18,
+    24
+  ],
+  "hierarchy": "Master(Pascal) \u2192 Fibonacci(Pisano) \u2192 Grandfather(simplex) \u2192 Parent(periodic table) \u2192 Children(elements)"
+}

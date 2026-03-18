@@ -1,0 +1,94 @@
+{
+  "script": "gap38_information_geometry.py",
+  "tests": [
+    {
+      "name": "Logistic PDF integrates to 1",
+      "status": "PASS",
+      "detail": "\u222bp(x)dx = 0.999999999999999"
+    },
+    {
+      "name": "Logistic CDF = (1+tanh(x/2))/2",
+      "status": "PASS",
+      "detail": "max |CDF_tanh - CDF_exp| = 2.22e-16"
+    },
+    {
+      "name": "Fisher information I(\u03bc) = 1/3 (standard logistic)",
+      "status": "PASS",
+      "detail": "I_numerical = 0.3333333333, I_analytic = 0.3333333333"
+    },
+    {
+      "name": "Fisher metric is flat on \u211d (Lie algebra)",
+      "status": "PASS",
+      "detail": "I(\u03bc) = 1/(3s\u00b2) = const for fixed s \u2192 flat metric ds\u00b2 = I\u00b7d\u03bc\u00b2"
+    },
+    {
+      "name": "Poincar\u00e9 distance = \u221a3 \u00d7 Fisher distance (proportional)",
+      "status": "PASS",
+      "detail": "max deviation from \u221a3 ratio = 2.22e-16"
+    },
+    {
+      "name": "KL \u2248 Fisher approx for nearby domains",
+      "status": "PASS",
+      "detail": "max relative error = 0.0011 for \u0394\u03c3 < 0.3"
+    },
+    {
+      "name": "Jeffreys prior = Haar measure",
+      "status": "PASS",
+      "detail": "max |\u03c0_J - \u03bc_H| = 0.00e+00"
+    },
+    {
+      "name": "E[score\u00b2] = E[tanh\u00b2(Z)] = 1/3 = Fisher information",
+      "status": "PASS",
+      "detail": "E[tanh\u00b2(Z)] = 0.3333333333, target 1/3 = 0.3333333333"
+    },
+    {
+      "name": "E[sech\u00b2(Z)] = 2/3",
+      "status": "PASS",
+      "detail": "E[sech\u00b2] = 0.6666666667, target 2/3 = 0.6666666667"
+    },
+    {
+      "name": "E[tanh\u00b2] + E[sech\u00b2] = 1 (BRT identity in expectation)",
+      "status": "PASS",
+      "detail": "E[tanh\u00b2]=0.333333 + E[sech\u00b2]=0.666667 = 1.0000000000"
+    }
+  ],
+  "findings": [
+    {
+      "name": "Fisher information (s=1)",
+      "value": "I = 0.3333333333 = 1/3"
+    },
+    {
+      "name": "BRIDGE",
+      "value": "Poincar\u00e9 metric = 3 \u00d7 Fisher information metric of logistic family"
+    },
+    {
+      "name": "UNIFICATION",
+      "value": "Jeffreys prior of logistic family = Haar measure of BRT group"
+    },
+    {
+      "name": "CR bound at Planck saturation",
+      "value": "5.88e-06 \u2014 510561\u00d7 more precise than cosmological"
+    },
+    {
+      "name": "DEEP CONNECTION",
+      "value": "Fisher info I=1/3 follows from BRT identity: E[tanh\u00b2]=1/3, E[sech\u00b2]=2/3, sum=1"
+    },
+    {
+      "name": "Total Fisher-Rao distance (Cosmo\u2192Planck)",
+      "value": "2.2658"
+    },
+    {
+      "name": "In bits (natural\u2192Shannon)",
+      "value": "3.2689"
+    }
+  ],
+  "summary": {
+    "tests_passed": 10,
+    "tests_total": 10,
+    "all_pass": true,
+    "key_result": "Poincare metric = 3x Fisher information metric of logistic family",
+    "chain": "gap35 (group) \u2192 gap36 (metric) \u2192 gap37 (Lie algebra) \u2192 gap38 (info geometry)",
+    "implication": "BRT distance = statistical distinguishability; Haar = Jeffreys prior",
+    "surprise": "CR bound decreases near saturation: extreme BRT effects are MORE measurable"
+  }
+}

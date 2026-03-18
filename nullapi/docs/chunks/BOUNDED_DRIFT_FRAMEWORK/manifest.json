@@ -1,0 +1,43 @@
+{
+  "source_file": "/home/user/BRT/docs/BOUNDED_DRIFT_FRAMEWORK.md",
+  "source_name": "BOUNDED_DRIFT_FRAMEWORK.md",
+  "whole_doc_hash": "5d6ee5dea31c4261a6a829c7c75897a4f6e51517406ad8f2bc842050f94e1400",
+  "whole_doc_size": 24928,
+  "whole_doc_lines": 525,
+  "max_chunk_kb": 20,
+  "chunk_count": 2,
+  "total_sections": 9,
+  "chunks": [
+    {
+      "chunk": "chunk_000.md",
+      "index": 0,
+      "sections": [
+        "(preamble)",
+        "Overview",
+        "1. Bounded Drift as a Standalone Numerical Method",
+        "2. M* Derivation Pipeline: Readiness Assessment",
+        "3. Why BRT Can Fail and the Framework Still Succeeds",
+        "4. Execution Plan: Normalization Audit \u2192 M*",
+        "5. Current Position (updated 2026-03-03)"
+      ],
+      "size_bytes": 19921,
+      "size_kb": 19.5,
+      "tokens_est": 4555,
+      "hash": "f4ddbb71368b454eb02373085ff58cd34b06287fe8f4f9a5153c81f50a0951cf"
+    },
+    {
+      "chunk": "chunk_001.md",
+      "index": 1,
+      "sections": [
+        "6. Key Properties (Machine-Readable Summary)",
+        "Related Documents"
+      ],
+      "size_bytes": 5006,
+      "size_kb": 4.9,
+      "tokens_est": 1246,
+      "hash": "4a51e6533dc2e40ccf043b06a77576f9e607be01c66182acf7b812b9558c7258"
+    }
+  ],
+  "chain_id": "CTX-BOUNDED_DRIFT_FRAMEW-20260311",
+  "generated": "2026-03-11T23:06:16.678999+00:00"
+}

@@ -1,0 +1,11 @@
+metric,value
+n_constants,74
+cos_Si_C,0.9749
+cos_Si_Fe,0.921
+cos_C_Fe,0.9142
+ci_Si_mean,2.2097
+ci_Si_2.5,1.6548
+ci_Si_97.5,2.9588
+anchors_pass,12
+anchors_total,12
+wall_clock_s,138.7

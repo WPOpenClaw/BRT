@@ -1,0 +1,46 @@
+{
+  "script": "gap79_inflation_tanh",
+  "title": "Cosmic Inflation IS tanh Composition",
+  "status": "DERIVED (tanh uniqueness + d=4 parameters) / EXPLORATORY (V\u2080)",
+  "domain": "cosmology + inflation + combinatorics",
+  "tier": "light",
+  "passed": 18,
+  "failed": 0,
+  "total": 18,
+  "constants": {
+    "D": 4,
+    "C_4_2": 6,
+    "f_over_M_Pl": 2.44949,
+    "emergence_threshold": 0.8,
+    "x_end": 1.098612,
+    "gamma_immirzi": 0.237532957,
+    "alpha_k": 0.875
+  },
+  "slow_roll": {
+    "epsilon_star": 0.00021981600586176004,
+    "eta_star": -0.01668159244484246,
+    "epsilon_end": 0.06749999999999998,
+    "eta_end": -0.1725
+  },
+  "cmb_predictions": {
+    "n_s": 0.965318,
+    "n_s_observed": 0.9649,
+    "n_s_sigma": 0.1,
+    "r": 0.003517,
+    "r_bound": 0.06
+  },
+  "efolds": {
+    "N_analytic": 55.0,
+    "N_numerical": 55.0,
+    "x_star": 2.524195,
+    "phi_star_over_M_Pl": 6.183
+  },
+  "energy_scale": {
+    "V0_GeV4": 3.842010651251824e+63,
+    "V0_quarter_GeV": 7872988936149601.0,
+    "H_inf_GeV": 14696695270108.084,
+    "m_inflaton_GeV": 14696695270108.084,
+    "T_rh_GeV": 598217794642663.4
+  },
+  "finding": "Cosmic inflation IS tanh composition: V(\u03c6) = V\u2080 tanh\u00b2(\u03c6/f) is the UNIQUE inflaton potential from BRT's bounded composition law (gap37). d=4 fixes f/M_Pl = \u221aC(4,2) = \u221a6, giving n_s = 0.9653 (0.1\u03c3 from Planck) and r = 0.0035 (below BICEP/Keck bound). Inflation exits at the emergence threshold tanh(\u03c6_end/f) = 0.800. N = 55.0 e-folds from d=4 geometry."
+}

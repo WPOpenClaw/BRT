@@ -1,0 +1,42 @@
+{
+  "script": "gap127_subwarp_propulsion.py",
+  "status": "EXPLORATORY",
+  "description": "Sub-warp relativistic propulsion from magnetic bubble geometry",
+  "passed": 23,
+  "failed": 0,
+  "total": 23,
+  "mass_ratios": {
+    "annihilation_05c": 1.649,
+    "annihilation_09c": 2.46,
+    "annihilation_05c_real": 2.117,
+    "fusion_05c": 64.5
+  },
+  "ramscoop": {
+    "radius_m": 1000.0,
+    "power_at_half_c_W": 70790353048.09622,
+    "power_vs_ITER": 141.58070609619244
+  },
+  "hybrid_approach": {
+    "phase1": "D-T fusion to 0.01c (8.7% ship mass)",
+    "phase2": "Ramscoop engages",
+    "phase3": "Annihilation acceleration",
+    "phase4": "Coast at 0.5-0.9c"
+  },
+  "mission_times_proper_years": {
+    "alpha_centauri_05c": 7.6,
+    "alpha_centauri_09c": 2.1,
+    "kepler220d_09c": 411.0
+  },
+  "buildable_steps": [
+    "Verify sech^2 plasma confinement",
+    "Build small polywell with sech^2 profile",
+    "Demonstrate magnetic nozzle asymmetry",
+    "Scale to tokamak-class confinement",
+    "Integrate ramscoop simulation"
+  ],
+  "effective_exhaust": {
+    "ideal_c": 1.0,
+    "with_neutrino_loss": 0.667,
+    "isp_seconds": 20373256.0
+  }
+}

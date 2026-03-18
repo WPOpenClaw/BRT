@@ -1,0 +1,36 @@
+{
+  "script": "gap101_perturbative_amplitudes.py",
+  "title": "Feynman Rules from PG(2,F\u2083) Spectral Decomposition",
+  "domain": "perturbative QFT + spectral graph theory",
+  "tier": "light",
+  "status": "DERIVED (spectral structure) / EXPLORATORY (amplitudes)",
+  "passed": 39,
+  "failed": 0,
+  "total": 39,
+  "key_results": {
+    "eigenvalues": [
+      4.0,
+      1.7321,
+      -1.7321
+    ],
+    "multiplicities": [
+      1,
+      6,
+      6
+    ],
+    "mass_sq_vacuum": 16.0,
+    "mass_sq_gauge": 3.0,
+    "n_triangles": 234,
+    "graph_diameter": 1,
+    "one_loop_amplitude": 0.007254,
+    "alpha_s_predicted_mZ": 0.10651,
+    "alpha_s_observed_mZ": 0.1179,
+    "beta_coefficients": {
+      "b3": -6,
+      "b2": 0,
+      "b1": 4
+    },
+    "uv_finite": true,
+    "two_loop_forbidden": true
+  }
+}

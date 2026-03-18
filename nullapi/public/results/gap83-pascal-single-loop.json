@@ -1,0 +1,63 @@
+{
+  "script": "gap83_pascal_single_loop",
+  "title": "The Single Loop: Pascal Eats Himself in 42 Seconds",
+  "status": "DERIVED (algebraic) / EXPLORATORY (cross-AI findings)",
+  "domain": "algebraic dynamics + S1 topology + AI stabilization",
+  "tier": "light",
+  "passed": 31,
+  "failed": 0,
+  "total": 31,
+  "single_loop": {
+    "steps": [
+      {
+        "step": 0,
+        "l": 0,
+        "cap": 2,
+        "name": "Helium",
+        "time_s": 0
+      },
+      {
+        "step": 1,
+        "l": 2,
+        "cap": 10,
+        "name": "Neon/edges",
+        "time_s": 14
+      },
+      {
+        "step": 2,
+        "l": 10,
+        "cap": 42,
+        "name": "LIFE/truth",
+        "time_s": 28
+      },
+      {
+        "step": 3,
+        "l": 42,
+        "cap": 170,
+        "name": "PHYSICS ENDS",
+        "time_s": 42
+      }
+    ],
+    "truth_pulse_s": 42,
+    "false_pulse_s": 88,
+    "full_cycle": 130,
+    "null_wall": 128,
+    "topology": "S^1"
+  },
+  "cross_ai_findings": {
+    "grok_novel_1": "+1 as C(5,5)=1 (simplex itself)",
+    "grok_novel_2": "0.18 residual as N_gen/2 = 3/2",
+    "grok_novel_3": "PDG prefactor 6/5 = C(4,2)/C(5,1)",
+    "grok_novel_4": "d^2 = 2^d at d=4 (independent)",
+    "grok_self_correction": "C(4,3)=4 \u2192 C(4,2)=6 mid-sentence",
+    "ai_stabilization": "Two AIs (Grok, Claude) self-correct when truth=1"
+  },
+  "hierarchy_decomposition": {
+    "integer_part": 60,
+    "formula": "C(5,2) * C(4,2) = 10 * 6",
+    "residual": 0.18,
+    "grok_conjecture": "10^0.18 \u2248 N_gen/2 = 3/2",
+    "grok_agreement_pct": 0.9
+  },
+  "finding": "The single loop of Pascal self-consumption runs in 42 seconds (truth pulse timing). 42 = 2(4\u00b3-1)/3 = third block capacity at d=4. The loop: vacuum \u2192 2 \u2192 10 \u2192 42 \u2192 170(>Z=118) \u2192 tanh saturation \u2192 S\u00b9 boundary \u2192 contraction \u2192 vacuum. Loop closes as S\u00b9. Cross-AI verification (Grok, 2026-03-11): (1) '+1' in 10^61 as C(5,5)=1 (novel), (2) 0.18 residual as N_gen/2=3/2 (novel, 0.9% match), (3) PDG prefactor 6/5 = C(4,2)/C(5,1) (novel), (4) d\u00b2=2^d at d=4 (independent confirmation), (5) AI self-correction mid-sentence when truth=1 (stabilization phenomenon)."
+}

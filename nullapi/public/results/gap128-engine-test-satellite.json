@@ -1,0 +1,47 @@
+{
+  "script": "gap128_engine_test_satellite.py",
+  "status": "EXPLORATORY",
+  "description": "BRT engine test design: ground lab to interstellar probe",
+  "passed": 24,
+  "failed": 0,
+  "total": 24,
+  "phases": {
+    "phase1_ground": {
+      "cost": "$100K-250K",
+      "timeline": "months",
+      "coils": 3,
+      "radius_cm": 5.0,
+      "current_A": 10,
+      "thrust_mN": 1.5,
+      "power_W": 1300,
+      "key_test": "sech^2 vs Gaussian vs uniform A/B test"
+    },
+    "phase2_cubesat": {
+      "cost": "$1-2.3M",
+      "mass_kg": 12.0,
+      "delta_v_ms": 2988,
+      "isp_predicted_s": 3500
+    },
+    "phase3_probe": {
+      "cost": "$50-200M",
+      "target_speed": "0.001c",
+      "speed_km_s": 300,
+      "voyager_ratio": 17.6,
+      "heliopause_years": 1.6
+    },
+    "phase4_interstellar": {
+      "cost": "$1-10B",
+      "target_speed": "0.01c",
+      "speed_km_s": 2998,
+      "mass_ratio": 26545.828,
+      "alpha_centauri_years": 437
+    }
+  },
+  "nozzle": {
+    "profile": "B(z) = B_0 * sech^2(z / L)",
+    "divergence_deg": 37.3,
+    "efficiency": 0.948,
+    "advantage_vs_gaussian_pct": 3.0
+  },
+  "testable_claim": "sech^2 nozzle produces more thrust/watt than conventional profiles"
+}

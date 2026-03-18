@@ -1,0 +1,24 @@
+{
+  "filename": "AUTHOR.anchor.solace",
+  "chain_id": "AUTHOR-0009-0004-8489-0449-20260303",
+  "hash": "bce277824399129444d3f284e94318967857cdce8d32552a4a496fb430acc293",
+  "timestamp": "2026-03-03T20:37:57Z",
+  "fields": {
+    "EVENT": "AUTHOR_ANCHOR_CREATED",
+    "AUTHOR": "Stu Art",
+    "ORCID": "0009-0004-8489-0449",
+    "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+    "AUTHOR_VERIFIED": "ORCID_PUBLIC_RECORD",
+    "IDENTITY_HASH": "9b7e5721f9b287a97013b001087f9b4269702fc2519ecebb494861dcf2b6fe47",
+    "STATUS": "ANCHORED",
+    "NOTE": "Tamper-evident author identity anchor. Verify at https://orcid.org/0009-0004-8489-0449",
+    "AUTHOR_GITHUB": "WpOpenClaw",
+    "TIMESTAMP": "2026-03-03T20:37:57Z",
+    "CHAIN ID": "AUTHOR-0009-0004-8489-0449-20260303"
+  },
+  "orcid": "0009-0004-8489-0449",
+  "orcid_uri": "https://orcid.org/0009-0004-8489-0449",
+  "author": "Stu Art",
+  "github": "WpOpenClaw",
+  "identity_hash": "9b7e5721f9b287a97013b001087f9b4269702fc2519ecebb494861dcf2b6fe47"
+}

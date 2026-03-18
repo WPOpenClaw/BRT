@@ -1,0 +1,39 @@
+{
+  "script": "gap120_cmb_power_spectrum.py",
+  "status": "DERIVED",
+  "description": "CMB angular power spectrum from d=4 geometry",
+  "passed": 23,
+  "failed": 0,
+  "total": 23,
+  "cosmological_parameters": {
+    "Omega_b_h2": 0.023583042187500007,
+    "Omega_m_h2": 0.14149825312500003,
+    "H0": 67.29,
+    "n_s": 0.9653,
+    "r": 0.0035,
+    "Omega_Lambda": 0.6875,
+    "tau": 0.054
+  },
+  "cmb_derived": {
+    "z_star": 1090.1,
+    "r_s_Mpc": 143.66,
+    "theta_s_rad": 0.01031307,
+    "theta_s_100": 1.03131,
+    "ell_1": 304.6,
+    "ell_D": 1179.0,
+    "z_eq": 3387.0,
+    "R_b_star": 0.6566,
+    "sigma_8": 0.8079,
+    "BB_tensor_uK2": 8.400000000000001e-05,
+    "A_L": 1.0
+  },
+  "peak_positions": {
+    "1": 221.6,
+    "2": 526.2,
+    "3": 830.8,
+    "4": 1135.4,
+    "5": 1440.1,
+    "6": 1744.7,
+    "7": 2049.3
+  }
+}

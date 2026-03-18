@@ -1,0 +1,74 @@
+{
+  "script": "gap66_receptor_evolution_d4",
+  "title": "Receptor Evolution and the d=4 Consciousness Lattice",
+  "status": "EXPLORATORY",
+  "passed": 27,
+  "failed": 0,
+  "total": 27,
+  "receptor_census": {
+    "total_receptors": 12,
+    "d4_hits": 12,
+    "families": {
+      "pLGIC": {
+        "subunits": 5,
+        "identity": "d+1",
+        "count": 4
+      },
+      "GPCR": {
+        "TM_helices": 7,
+        "identity": "C(4,2)+1",
+        "count": 6
+      },
+      "iGluR": {
+        "subunits": 4,
+        "identity": "d",
+        "count": 2
+      }
+    },
+    "n_families": 3,
+    "n_families_identity": "d-1 = N_gen"
+  },
+  "evolutionary_conservation": {
+    "oldest_receptor_MYA": 700,
+    "youngest_receptor_MYA": 500,
+    "species_confirmed": 10
+  },
+  "endogenous_ligands": {
+    "total_d4_hits": 4,
+    "heavy_d4_hits": 7,
+    "count": 9,
+    "notable": {
+      "acetylcholine_total": "26 = 2*|PG(2,F3)| = nicotine",
+      "GABA_total": "16 = 2^d",
+      "serotonin_total": "25 = (d+1)^2",
+      "anandamide_heavy": "25 = (d+1)^2"
+    }
+  },
+  "mimic_pairs": {
+    "total_pairs": 13,
+    "endo_d4_hits": 7,
+    "exo_d4_hits": 6,
+    "ach_nicotine_identity": "Both = 26 = 2*|PG(2,F3)|"
+  },
+  "endocannabinoid": {
+    "anandamide_heavy": 25,
+    "thc_cbd_same_formula": true,
+    "system_age_MY": 600,
+    "geometry_determines_binding": true
+  },
+  "consciousness_stack": {
+    "d4_features": 15,
+    "total_features": 15
+  },
+  "mckenna_formalisation": {
+    "claim": "Psychoactives shift tanh(sigma) operating point",
+    "status": "structural observation, not causal proof",
+    "architecture_predates_use_by_MY": 700
+  },
+  "honest_caveats": [
+    "4, 5, 7 are small integers -- packing constraints may explain",
+    "McKenna hypothesis is structural, not proven causal",
+    "Endogenous d=4 embedding is partial (4/9 totals)",
+    "THC/CBD isomerism is one example, not a statistical sample"
+  ]
+}
