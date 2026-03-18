@@ -271,7 +271,7 @@ def generate_scripts_claude_md():
 
 
 def generate_src_claude_md():
-    tab_groups = extract_tab_groups(os.path.join(REPO_ROOT, "src", "App.tsx"))
+    tab_groups = extract_tab_groups(os.path.join(REPO_ROOT, "web", "App.tsx"))
 
     lines = [
         MARKER,
@@ -313,10 +313,10 @@ def generate_src_claude_md():
 
 def generate_src_utils_claude_md():
     calc_funcs = extract_ts_exports(
-        os.path.join(REPO_ROOT, "src", "utils", "calculations.ts")
+        os.path.join(REPO_ROOT, "web", "utils", "calculations.ts")
     )
     adv_funcs = extract_ts_exports(
-        os.path.join(REPO_ROOT, "src", "utils", "advancedCalculations.ts")
+        os.path.join(REPO_ROOT, "web", "utils", "advancedCalculations.ts")
     )
 
     lines = [
@@ -341,7 +341,7 @@ def generate_src_utils_claude_md():
 
 
 def generate_src_contexts_claude_md():
-    ctx_path = os.path.join(REPO_ROOT, "src", "contexts", "ParameterContext.tsx")
+    ctx_path = os.path.join(REPO_ROOT, "web", "contexts", "ParameterContext.tsx")
     global_params, tab_params = extract_param_context(ctx_path)
 
     lines = [

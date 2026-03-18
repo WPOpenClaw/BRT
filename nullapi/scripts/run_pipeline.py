@@ -32,6 +32,7 @@ except ImportError:
     HAS_SOLACE = False
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CORE_DIR = os.path.join(REPO_ROOT, "core")
 LOGS_DIR = os.path.join(REPO_ROOT, "logs")
 
 # Scripts that support GPU acceleration via JAX or CUDA
@@ -311,12 +312,12 @@ def validate_pipeline_coverage():
 
     # Collect all gap*.py files on disk (root only, not scripts/ or subdirs)
     on_disk = set()
-    for path in globmod.glob(os.path.join(REPO_ROOT, "gap*.py")):
+    for path in globmod.glob(os.path.join(CORE_DIR, "gap*.py")):
         on_disk.add(os.path.basename(path))
     # Also include derive_mstar.py and constraint_analysis.py (non-gap utilities in tiers)
     for name in ("derive_mstar.py", "constraint_analysis.py",
                  "test_mstar_propagator.py", "verify_all_claims.py"):
-        if os.path.isfile(os.path.join(REPO_ROOT, name)):
+        if os.path.isfile(os.path.join(CORE_DIR, name)):
             on_disk.add(name)
 
     # Only compare .py files from the registry (skip .jl Julia files)
@@ -640,7 +641,7 @@ def main():
     script_timeout = 3600 if is_sl2cfoam else 7200
 
     for i, (filename, display, est_min) in enumerate(scripts, 1):
-        script_path = os.path.join(REPO_ROOT, filename)
+        script_path = os.path.join(CORE_DIR, filename)
         # Handle both .py and .jl extensions
         base = filename.rsplit(".", 1)[0]
         log_name = base + ".log"
@@ -692,7 +693,7 @@ def main():
         print("VERIFICATION PHASE")
         print("=" * 60)
         for j, (vfile, vdisplay, vest) in enumerate(VERIFY_SCRIPTS, 1):
-            vpath = os.path.join(REPO_ROOT, vfile)
+            vpath = os.path.join(CORE_DIR, vfile)
             vbase = vfile.rsplit(".", 1)[0]
             vlog = os.path.join(run_dir, vbase + ".log")
 

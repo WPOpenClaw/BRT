@@ -39,7 +39,7 @@ def verify_all(quiet=False):
     """Run all verification checks. Returns True if all pass."""
     dat_path = os.path.join(REPO_ROOT, "data", "external", "Pantheon+SH0ES.dat")
     cov_path = os.path.join(REPO_ROOT, "data", "external", "Pantheon+SH0ES_STAT+SYS.cov.gz")
-    json_dir = os.path.join(REPO_ROOT, "src", "data", "python-results")
+    json_dir = os.path.join(REPO_ROOT, "web", "data", "python-results")
 
     passed = 0
     failed = 0

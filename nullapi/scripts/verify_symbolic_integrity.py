@@ -116,7 +116,7 @@ derived_scripts = [
     "gap13_zgrav_predictions.py", "gap3_sensitivity.py",
 ]
 for script in derived_scripts:
-    spath = REPO / script
+    spath = REPO / "core" / script
     if spath.exists():
         content = spath.read_text()
         has_status = "derived" in content.lower() or "DERIVED" in content
@@ -126,7 +126,7 @@ for script in derived_scripts:
 # Check phenomenological scripts ARE marked as such
 phenom_scripts = ["gap9_sparc.py", "gap8_tov.py", "gap10_qcd_phase.py"]
 for script in phenom_scripts:
-    spath = REPO / script
+    spath = REPO / "core" / script
     if spath.exists():
         content = spath.read_text()
         has_status = "phenomenological" in content.lower()
