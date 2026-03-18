@@ -1,0 +1,65 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash:python scripts/verify_symbolic_integrity.py",
+      "Bash:python -m ruff check *",
+      "Bash:python scripts/run_pipeline.py *",
+      "Bash:python scripts/export_results.py",
+      "Bash:python scripts/solace.py *",
+      "Bash:python gap*.py",
+      "Bash:python core/gap*.py",
+      "Bash:npm run build",
+      "Bash:npm run dev*",
+      "Bash:npm run test",
+      "Bash:npx vitest *",
+      "Bash:npx tsc --noEmit",
+      "Bash:git status*",
+      "Bash:git diff*",
+      "Bash:git log*",
+      "Bash:git add *",
+      "Bash:git commit *",
+      "Bash:git push *",
+      "Bash:git fetch *",
+      "Bash:git pull *",
+      "Bash:git branch*",
+      "Bash:git checkout *",
+      "Bash:ls *",
+      "Bash:mkdir *",
+      "Skill"
+    ],
+    "deny": [
+      "Bash:rm -rf *",
+      "Bash:git push --force*",
+      "Bash:git reset --hard*",
+      "Bash:git clean -f*",
+      "Bash:sudo *"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/stop-hook-git-check.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Remember: run ruff check on any edited .py file'"
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

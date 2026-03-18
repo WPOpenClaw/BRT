@@ -57,5 +57,5 @@ gap17_sl2cfoam_data.json
 # Hedge verification state (generated on every run, machine-specific)
 .hedge_verified
 
-# Claude Code context cache (generated, machine-specific)
-.claude/
+# Claude Code — track settings and rules, ignore local overrides
+.claude/settings.local.json
