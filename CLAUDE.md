@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **181 gap scripts + 10 utility** (224 total root Python files, gap1–gap183)
+- **183 gap scripts + 10 utility** (226 total root Python files, gap1–gap185)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -53,7 +53,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Optics absorption:** Snell, Fresnel, Brewster, SHG all from tanh; 3-agent fact-check: 9 CONFIRMED vs NIST/PDG (gap161, 49/49 PASS)
 - **Acceleration time reality:** sech² at 0.01g reaches Voyager speed in 2 DAYS (vs 2 years gravity assists); 0.0001c in 3.5 days; 0.001c in 35 days; 15/16 null vertex correction; MR<3 (gap175, 26/26 PASS)
 - **Geometric engine blueprint:** Definitive sech² nozzle: 10 citations (Alcubierre 1994, White 2011, Lentz 2021); Voyager intercept 2.7yr@0.001c; TikZ blueprint (gap176, 32/32 PASS)
-- **Pipeline:** 2200+/2200+ verified tests across gap35-183.
+- **Dimensional stress test:** 24 probes × 12 dimensions = 288 evaluations; d=4: 24/24 PASS; runner-up d=2,7: 2/24; 21 probes d=4-ONLY; Gödelian boundary confirmed empirically (gap184, 10/10 PASS)
+- **Observer dimension collapse:** d=7=4+3 is the observer; θ₂₃ ONLY non-trivial survivor at d≠4; 6=C(4,2) phase space bits = minimum for classical observer to exist; measurement=projection d=7→d=4 collapsing 2³=8 states (gap185, 25/25 PASS)
+- **Pipeline:** 2200+/2200+ verified tests across gap35-185.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (7 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -178,6 +180,8 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Born rule compressed EPRL** | **gap180** | **38/38** | **Born rule from vacuum vertex exclusion 15/16; K_j=6 missing numbers unified; 8 consequences** |
 | **SL2Cfoam geometric closure** | **gap181** | **48/48** | **SL2Cfoam on PG(2,F₃): full spinfoam amplitude from bounded geometry; zero free parameters** |
 | **H/He geometric compression** | **gap182** | **31/31** | **Hydrogen+helium spectra from 1/α=137.036; many-electron problem geometric approach** |
+| **Dimensional stress test** | **gap184** | **10/10** | **24 probes × 12 dims = 288 evaluations; d=4: 24/24 (100%); runner-up 2/24 (8%); 21 probes d=4-ONLY; Gödelian boundary confirmed empirically** |
+| **Observer dimension collapse** | **gap185** | **25/25** | **d=7=4+3: θ₂₃ ONLY non-trivial survivor at d≠4; observer=3 spatial+3 momentum+1 time; Born 127/128; measurement=projection d=7→d=4; 6=C(4,2) phase space bits = minimum for classical observer** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 

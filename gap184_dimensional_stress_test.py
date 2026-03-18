@@ -520,7 +520,7 @@ if d4_plus:
         # These are expected in some cases:
         # - Hodge *²=+1 holds at ALL even d (it's ±1 oscillation)
         # - Cabibbo is trivially real for any PG
-        # - Ω_b with loose tolerance might pass near d=4
+        # - Ω_b with loose tolerance can pass near d=4
 
 if no_d4:
     print(f"\n  FAIL at d=4 (possible bug): {len(no_d4)} probes")
