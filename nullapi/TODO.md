@@ -1,5 +1,11 @@
 # NullAPI — Next Steps
 
+## Phase -1: Remote Access (PRIORITY — unblocks everything)
+- [ ] Set up remote desktop from laptop VM to 4080 machine (RDP/VNC/Parsec)
+- [ ] Verify GPU passthrough works over remote session
+- [ ] Test running a gap script remotely to confirm full pipeline access
+- [ ] This removes the TV/7.1 bottleneck — work anytime, not just when screen is free
+
 ## Phase 0: Verify on 4080
 - [ ] Clone repo to 4080 machine
 - [ ] `npm install` in nullapi/
