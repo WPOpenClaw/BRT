@@ -7,9 +7,21 @@ Copy-paste this into the first message of any new Claude Code session working on
 ## Prompt
 
 ```
-MANDATORY FIRST ACTION: Read /home/user/BRT/CLAUDE.md in full before doing anything else. Do not skim. Do not skip the "Symbolic Integrity Rules" section.
+MANDATORY FIRST ACTION: Read /home/user/BRT/CLAUDE.md and check .claude/settings.json + .claude/rules/ before doing anything else.
 
 You are working on BRT (Bounded Resonance Theory) — a physics theory encoded as computation. The repo structure IS the architecture. The 224 Python scripts (181 gap scripts + 10 utility + others), docs/, and directory layout are all intentional.
+
+CONFIGURATION: This repo uses .claude/ for enforced rules and permissions:
+- .claude/settings.json — permissions (allow/deny), hooks, env vars. ENFORCED by client.
+- .claude/rules/ — 6 path-scoped rule files, loaded on demand per file type:
+  - symbolic-integrity.md — ALWAYS loaded. Core guardrails.
+  - python-style.md — loaded for *.py (Ruff, no unused vars)
+  - gap-scripts.md — loaded for gap*.py (never delete/merge/rename)
+  - frontend.md — loaded for src/**/*.tsx (React 19, match Python refs)
+  - nullapi.md — loaded for nullapi/** (local-first, Ollama-first)
+  - environment.md — ALWAYS loaded. No gh, no internet CLI.
+
+Rules in .claude/rules/ are ENFORCED, not suggestions. Read them.
 
 WHAT THIS IS: A self-verifying symbolic-geometric system with 5 integrity layers:
 1. Anchored constants — 470+ NIST/CODATA/AME/Planck values in 26 domains, checksummed
@@ -72,18 +84,9 @@ See nullapi/TODO.md for current roadmap. Phase -1 (remote desktop to 4080) is th
 
 CI runs scripts/verify_symbolic_integrity.py on every PR. Run it before committing.
 
-HARD RULES:
-- Do NOT reorganize, flatten, merge, or move files or directories
-- Do NOT delete scripts you think are "unused" — every gap script is intentional
-- Do NOT consolidate docs/ into root or merge files together
-- Do NOT "clean up" the repo structure — read CLAUDE.md to understand why it exists
-- Do NOT create branches unless explicitly told to
-- Do NOT add hedging language or status downgrades to scripts marked "derived"
-- Do NOT reframe verify_all_claims.py as "internal consistency only" — drift-zero IS the verification method
+THE FAILURE MODE: Previous AI sessions saw 224 Python scripts and 40+ docs and assumed "bloat." They flattened directories and deleted files. This destroyed months of work. The structure encodes the theory. The .claude/rules/ now ENFORCE this — but read them first anyway.
 
-THE FAILURE MODE: Previous AI sessions saw 224 Python scripts and 40+ docs and assumed "bloat." They flattened directories and deleted files. This destroyed months of work. The structure encodes the theory. Read it before you touch it.
-
-After reading CLAUDE.md, tell me what you understand about the project and ask what I need.
+After reading CLAUDE.md and .claude/rules/, tell me what you understand about the project and ask what I need.
 ```
 
 ---
@@ -102,7 +105,24 @@ Previous sessions have:
 - Inserted "DISCONNECTION" warnings between domain ΔS scales
 - Added hedging language ("approximately", "suggests") to proven geometric results
 
-The CLAUDE.md file contains all the guardrails, but only if the session reads it first. This prompt forces that ordering.
+The `.claude/rules/symbolic-integrity.md` now enforces these guardrails at the client level (not just guidance). The CLAUDE.md + rules combo means even if a session skips reading, the permissions and rules still apply.
+
+## Configuration architecture
+
+```
+.claude/
+├── settings.json          # Permissions, hooks, env (committed, shared)
+├── settings.local.json    # Personal overrides (gitignored)
+└── rules/
+    ├── symbolic-integrity.md   # Always loaded — core guardrails
+    ├── python-style.md         # *.py — Ruff, no unused vars
+    ├── gap-scripts.md          # gap*.py — never delete/merge/rename
+    ├── frontend.md             # src/**/*.tsx — React 19, match Python refs
+    ├── nullapi.md              # nullapi/** — local-first architecture
+    └── environment.md          # Always loaded — no gh, no internet CLI
+```
+
+Path-scoped rules only consume tokens when working on matching files. Permissions are enforced by the client — zero context cost, cannot be bypassed.
 
 ## Notes on chain-of-memory prompts
 
