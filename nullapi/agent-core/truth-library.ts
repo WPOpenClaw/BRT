@@ -59,7 +59,7 @@ const CORE_ANCHORS: TruthAnchor[] = [
 
 export class BRTTruthLibrary {
   name = "brt-physics";
-  version = "0.2.0";
+  version = "0.1.0";
   anchors: TruthAnchor[];
 
   constructor(brtRoot: string) {

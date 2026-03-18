@@ -4,7 +4,7 @@ export_results.py — Generate JSON data files from BRT Python analysis scripts.
 
 Runs computations from gap6/gap8/gap9/gap10/gap12 and constraint_analysis,
 exports results as JSON to:
-  - src/data/python-results/  (frontend imports, git-tracked)
+  - web/data/python-results/  (frontend imports, git-tracked)
   - public/results/           (flat archive, git-uploadable via browser)
 
 Usage:
@@ -24,13 +24,13 @@ warnings.filterwarnings("ignore")
 # Output directories
 SCRIPT_ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.join(SCRIPT_ROOT, '..')
-OUT_DIR = os.path.join(REPO_ROOT, 'src', 'data', 'python-results')
+OUT_DIR = os.path.join(REPO_ROOT, 'web', 'data', 'python-results')
 PUBLIC_DIR = os.path.join(REPO_ROOT, 'public', 'results')
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 
 def save_json(filename, data):
-    """Write JSON to both src/data/python-results/ and public/results/."""
+    """Write JSON to both web/data/python-results/ and public/results/."""
     for d in [OUT_DIR, PUBLIC_DIR]:
         path = os.path.join(d, filename)
         with open(path, 'w') as f:
@@ -991,6 +991,6 @@ if __name__ == "__main__":
 
     print("\n" + "=" * 60)
     print("All JSON files written to:")
-    print("  Frontend:  src/data/python-results/")
+    print("  Frontend:  web/data/python-results/")
     print("  Uploadable: public/results/")
     print("=" * 60)

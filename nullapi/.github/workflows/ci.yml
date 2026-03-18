@@ -55,7 +55,7 @@ jobs:
       - name: Verify JSON outputs
         run: |
           for f in constraint-contours mcmc-summary tov-curves sparc-fits lattice-qcd atomic-comparison eprl-booster iron-cross-domain truth-library; do
-            test -f "src/data/python-results/${f}.json" || { echo "MISSING: ${f}.json"; exit 1; }
+            test -f "web/data/python-results/${f}.json" || { echo "MISSING: ${f}.json"; exit 1; }
           done
           echo "All 9 JSON files present"
 
@@ -65,7 +65,7 @@ jobs:
           import json, sys
           files = ['constraint-contours','mcmc-summary','tov-curves','sparc-fits','lattice-qcd','atomic-comparison','eprl-booster','iron-cross-domain','truth-library']
           for name in files:
-              path = f'src/data/python-results/{name}.json'
+              path = f'web/data/python-results/{name}.json'
               with open(path) as f:
                   data = json.load(f)
               if not data:

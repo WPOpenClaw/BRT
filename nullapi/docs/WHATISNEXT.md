@@ -57,7 +57,7 @@ Things I can handle on my own, roughly in order of importance.
 These block publication or risk misrepresenting the work:
 
 - **Fix badge accuracy** — QuantumNistTab says "derived" but gap12 proved BRT adds nothing at atomic scales; CollapseTab Planck data and HomeTab model status need the same fix. See [AUDIT.md](AUDIT.md) section 4 for the full list.
-- **Sync the paper with computed results** — Make sure the MCMC numbers in the LaTeX match the JSON in `src/data/python-results/mcmc-summary.json` exactly. No rounding disagreements.
+- **Sync the paper with computed results** — Make sure the MCMC numbers in the LaTeX match the JSON in `web/data/python-results/mcmc-summary.json` exactly. No rounding disagreements.
 - **Clean up hypothesis.md** — Contains a validation warning noting that mock numbers differ from real solver output. Stale claims will confuse collaborators.
 - ~~**Update docs to say 21 tabs**~~ — DONE. Now 29 tabs across 6 groups.
 
@@ -152,7 +152,7 @@ A concrete checklist for arXiv submission.
 
 - [ ] Fix the badge accuracy issues (see "Do Now" above)
 - [ ] Verify LaTeX compiles cleanly — test with `arxiv-latex-cleaner` or manual upload
-- [ ] Cross-reference all numbers in the paper against `src/data/python-results/mcmc-summary.json`
+- [ ] Cross-reference all numbers in the paper against `web/data/python-results/mcmc-summary.json`
 - [ ] Decide which tex file to submit — `bounded_resonance_theory.tex` (focused) or `bounded_resonance_theory_FULL.tex` (expanded)
 - [ ] Add a summary table of test results: pass / marginal / fail per domain
 - [ ] Make the amplitude gap prominent — the paper acknowledges ΔS values are phenomenological (~10⁵⁸ enhancement over true LQC). Make this obvious so reviewers see honesty, not oversight.

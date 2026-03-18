@@ -259,7 +259,7 @@ def generate_scripts_claude_md():
         "",
         "## Data Flow",
         "",
-        "    gap scripts -> results/ -> export_results.py -> src/data/python-results/*.json -> frontend",
+        "    gap scripts -> results/ -> export_results.py -> web/data/python-results/*.json -> frontend",
         "",
         "## Data Files (`data/external/`)",
         "",
