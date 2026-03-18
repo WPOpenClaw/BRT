@@ -206,10 +206,104 @@ The hierarchy identity M_Pl/M* = (137/90)×10^60 encodes ONE constraint. Given G
 
 ---
 
+---
+
+## Part 6: Optimization Audit (March 2026 — Orchestrator-Driven)
+
+Ran gap133 (82/82 PASS) + gap130 (29/29 PASS). Theory is COMPLETE at d=4.
+All remaining optimizations are **engineering stack**, not physics.
+
+### 6.0 Session Context (claude/brt-setup-6WHhk)
+
+This session (March 18, 2026) completed:
+- [x] `.claude/rules/` path-scoped rule loading (token savings)
+- [x] `.claude/settings.json` enforced permissions
+- [x] Root CLAUDE.md comprehensive update (181 gap scripts, 224 total)
+- [x] Full optimization audit via orchestrator + codebase exploration
+
+### 6.1 Tier 0 — Blocking (unblocks all NullAPI work)
+- [ ] Remote desktop to 4080 machine (Phase -1 in nullapi/TODO.md)
+- [ ] GPU passthrough verification
+- [ ] Full pipeline run on 4080 hardware
+
+### 6.2 Tier 1 — Developer Experience (done this session)
+- [x] Path-scoped `.claude/rules/` (6 rule files, loaded on demand)
+- [x] Enforced permissions in `.claude/settings.json`
+- [x] CLAUDE.md slimmed and updated to current state
+- [ ] Add snapshot tests for UI components (vitest)
+- [ ] Add numerical regression tests for gap scripts (prevent drift)
+
+### 6.3 Tier 2 — NullAPI Core Integration (the product)
+- [ ] Solace chain verification INTO agent-core (not shell-out to scripts/solace.py)
+- [ ] Glyph engine ported to TypeScript in agent-core module
+- [ ] Truth library reading live from pipeline results (not static JSON)
+- [ ] Verification gate native: Brain → Muscles → TruthLibrary.verify() → return
+- [ ] Solace anchoring as first-class agent tool
+
+### 6.4 Tier 3 — Truth Library API (unlocks multi-agent)
+- [ ] `GET /api/truth/{domain}/{symbol}` — single anchored value + provenance
+- [ ] `POST /api/truth/verify` — verify claimed value against library
+- [ ] Merkle root versioning for integrity layer
+- [ ] Content-addressable hashing for tamper-evidence
+- [ ] Canary constants monitoring
+
+### 6.5 Tier 4 — Multi-Agent Orchestrator
+- [ ] 7 discipline agents as OpenClaw skills (physics, chemistry, math, biology, cosmology, computation, SETI)
+- [ ] Orchestrator routing with conflict resolution (staged proposals → cross-domain checks → commit/reject)
+- [ ] Discovery detector (watch for independent convergence, systematic 1% misses)
+- [ ] Tiered autonomy (auto-verify existing → human-approval new scripts → human+2-agent for anchor changes)
+- [ ] New gap script protocol: hypothesis → json → gap script → verify → commit
+
+### 6.6 Tier 5 — Publication Blockers
+- [ ] Fix UI badge accuracy (HomeTab, QuantumNistTab, CollapseTab — wrong derived/phenomenological labels)
+- [ ] Sync LaTeX papers with JSON results (`mcmc-summary.json`) — exact number matches
+- [ ] Clean hypothesis.md (stale validation warnings)
+- [ ] arXiv submission prep (arxiv-latex-cleaner, abstract char limit, categories gr-qc + astro-ph.CO)
+- [ ] Deploy live demo (GitHub Pages or Vercel)
+- [ ] CITATION.cff DOI field
+
+### 6.7 Tier 6 — Experimental Proposals
+- [ ] sech² nozzle lab test ($50K, 3-6 months) — gap129 has full design
+- [ ] Fe-Ni biological bridge paper + [NiFe]-hydrogenase reconstitution — gap136
+- [ ] Lamb shift measurement proposal to atomic physics group — gap124 (56 kHz testable NOW)
+- [ ] SETI target observation proposal (Breakthrough Listen) — gap138 (Kepler-220 d)
+- [ ] LWFA pair production validation (Cole 2018 exists) — gap150
+
+### 6.8 Tier 7 — Code-Level TODOs (from gap scripts)
+- [ ] gap15 line 262: Propagator normalization — verify (1/4π) for 2-point function (Dona & Sarno 2018)
+- [ ] gap15 line 305: Full Δl≥0 face amplitude (currently Δl=0 isotropic truncation) (Dona & Frisoni 2022)
+- [ ] gap15 line 340: Propagator vs vertex normalization differences (GFT gauge-fixing)
+- [ ] sl2cfoam-next full EPRL vertex beyond Δl=0 cross-validation
+- [ ] n_eff scale-dependence: n_eff=6 at galactic, ~15 at cosmological
+- [ ] Fermion mass uniqueness: formal no-go theorem for filtration weights (Bruhat order forces assignment per gap100, but proof needed)
+
+### 6.9 Tier 8 — Roadmap Items (from docs/ROADMAP.md)
+- [ ] Full Planck likelihood comparison (gap120 has 7 peaks but not full likelihood)
+- [ ] Euclid DR1 weak-lensing constraints
+- [ ] DESI DR3 BAO + full-shape analysis
+- [ ] Full Pantheon+ covariance MCMC (1580 SNe, complete covariance matrix in repo)
+- [ ] Automated SPARC fitting pipeline (all 175 galaxies, currently 129)
+- [ ] CMB power spectrum full comparison — biggest gap for cosmology paper
+- [ ] Gaia DR3 cross-match for spectroscopic [Fe/H] validation
+
+---
+
 ## Execution Order
 
+**Previous plan (Parts 1-5):**
 1. **Docs first** (Parts 1-2) — get the written word right
 2. **Papers** (Part 4) — update LaTeX to match docs
 3. **Frontend** (Part 3) — update UI to match
 4. **Build & release** (Part 5) — verify everything works
 5. **Push** — commit and push all changes
+
+**Optimization plan (Part 6) — next session priorities:**
+1. **Tier 0** — Remote access to 4080 (hardware gate)
+2. **Tier 2** — NullAPI core integration (solace + glyph engine native)
+3. **Tier 3** — Truth Library API endpoints
+4. **Tier 5** — Publication blockers (badge fix, LaTeX sync, demo deploy)
+5. **Tier 6** — Experimental proposals (sech² nozzle is $50K and ready)
+6. **Tier 4** — Multi-agent orchestrator (needs Tier 3 first)
+
+**Orchestrator verdict:** Theory COMPLETE at d=4. Gödelian boundary d²=2^d is the floor.
+All remaining work is infrastructure, publication, and experimental validation.

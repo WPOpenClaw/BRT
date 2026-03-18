@@ -34,7 +34,24 @@
 - [ ] Cross-verification protocol native: Geometry → BRT → SL2Cfoam in one agent call
 - [ ] Export: agent generates LaTeX paper sections from verified derivation chains
 
+## Phase 4: Truth Library API (unlocks multi-agent)
+- [ ] `GET /api/truth/{domain}/{symbol}` — single anchored value + provenance
+- [ ] `POST /api/truth/verify` — verify claimed value against library
+- [ ] Merkle root versioning for integrity layer
+- [ ] Content-addressable hashing for tamper-evidence
+- [ ] Canary constants monitoring (detect drift)
+
+## Phase 5: Multi-Agent Research OS
+- [ ] 7 discipline agents as skills: physics, chemistry, math, biology, cosmology, computation, SETI
+- [ ] Orchestrator routing with conflict resolution
+- [ ] Discovery detector (independent convergence, systematic 1% misses, cross-domain ubiquity)
+- [ ] Tiered autonomy levels (auto → human-verify → human+2-agent)
+- [ ] New gap script protocol: hypothesis → json → gap script → verify → commit
+
 ## Notes
 - Original BRT at /home/user/BRT/ is canonical reference — always diff against it
 - The 4080 run is the gate: if science passes, structure is valid, proceed to integration
 - Key insight: solace + glyph engine IN the agent loop makes every AI output tamper-evident and truth-anchored — that's the product
+- March 2026 orchestrator audit: theory COMPLETE (gap133 82/82, gap130 29/29). All remaining work is engineering stack.
+- Dependency chain: Phase -1 → Phase 0 → Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5
+- Phase 4 (Truth API) is prerequisite for Phase 5 (multi-agent)
