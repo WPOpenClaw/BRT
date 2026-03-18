@@ -365,14 +365,77 @@ def create_app():
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Model presets — recommended models for 16GB VRAM (RTX 4080 Super)
+# ---------------------------------------------------------------------------
+MODEL_PRESETS = {
+    # WRITE tier: reasoning model for verification chains
+    "reason": {
+        "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+        "port": 5000,
+        "description": "14B reasoning model — verification, derivation chains, anchors",
+        "vram_gb": 9,
+    },
+    "reason-phi4": {
+        "model_id": "microsoft/Phi-4-reasoning-plus",
+        "port": 5000,
+        "description": "14B reasoning — strong out-of-domain generalization",
+        "vram_gb": 10,
+    },
+    "reason-qwen3": {
+        "model_id": "Qwen/Qwen3-14B",
+        "port": 5000,
+        "description": "14B dual-mode thinking/non-thinking",
+        "vram_gb": 9,
+    },
+    # READ tier: fast model for lookups and glyph queries
+    "fast": {
+        "model_id": "cognitivecomputations/Dolphin3.0-Llama3.1-8B",
+        "port": 5001,
+        "description": "8B uncensored — fast glyph lookups, constant retrieval",
+        "vram_gb": 5,
+    },
+    "fast-math": {
+        "model_id": "Qwen/Qwen2.5-Math-7B-Instruct",
+        "port": 5001,
+        "description": "7B math specialist — numerical verification",
+        "vram_gb": 5,
+    },
+}
+
+
 def main():
     parser = argparse.ArgumentParser(
-        description="BRT-Native LAN Model Server (HuggingFace Direct)"
+        description="BRT-Native LAN Model Server (HuggingFace Direct)",
+        epilog="""
+Model presets (use --preset instead of --model):
+  reason      DeepSeek-R1-Distill-Qwen-14B  (port 5000, 9GB VRAM)
+  reason-phi4 Phi-4-reasoning-plus           (port 5000, 10GB VRAM)
+  reason-qwen3 Qwen3-14B                     (port 5000, 9GB VRAM)
+  fast        Dolphin3.0-Llama3.1-8B         (port 5001, 5GB VRAM)
+  fast-math   Qwen2.5-Math-7B-Instruct       (port 5001, 5GB VRAM)
+
+Examples:
+  python server/lan_serve.py --preset reason    # start WRITE tier
+  python server/lan_serve.py --preset fast      # start READ tier
+  python server/lan_serve.py --list-presets     # show all presets
+        """,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    model_group = parser.add_mutually_exclusive_group(required=False)
+    model_group.add_argument(
+        "--model",
+        help="HuggingFace model ID or local path (e.g. deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)",
+    )
+    model_group.add_argument(
+        "--preset",
+        choices=list(MODEL_PRESETS.keys()),
+        help="Use a recommended model preset (sets model + port automatically)",
     )
     parser.add_argument(
-        "--model",
-        required=True,
-        help="HuggingFace model ID or local path (e.g. revdrstu/WizardLM-13B-Uncensored)",
+        "--list-presets",
+        action="store_true",
+        help="List available model presets and exit",
     )
     parser.add_argument(
         "--host",
@@ -382,8 +445,8 @@ def main():
     parser.add_argument(
         "--port",
         type=int,
-        default=5000,
-        help="Port (default: 5000)",
+        default=None,
+        help="Port (default: 5000, or from preset)",
     )
     parser.add_argument(
         "--no-quantize",
@@ -403,12 +466,38 @@ def main():
     )
     args = parser.parse_args()
 
+    # Handle --list-presets
+    if args.list_presets:
+        print(f"\n{'Preset':<14} {'Model':<48} {'Port':<6} {'VRAM':<6}")
+        print("-" * 76)
+        for name, info in MODEL_PRESETS.items():
+            print(
+                f"{name:<14} {info['model_id']:<48} "
+                f"{info['port']:<6} {info['vram_gb']}GB"
+            )
+        print(f"\n  {'Description':}")
+        for name, info in MODEL_PRESETS.items():
+            print(f"  {name:<14} {info['description']}")
+        sys.exit(0)
+
+    # Resolve model from preset or --model
+    model_id = args.model
+    port = args.port or 5000
+
+    if args.preset:
+        preset = MODEL_PRESETS[args.preset]
+        model_id = preset["model_id"]
+        port = args.port or preset["port"]
+        print(f"Using preset '{args.preset}': {model_id} on port {port}")
+    elif not model_id:
+        parser.error("either --model or --preset is required")
+
     max_memory = None
     if args.max_vram:
         max_memory = {0: f"{args.max_vram}GiB", "cpu": "32GiB"}
 
     # Load model
-    load_model(args.model, quantize=not args.no_quantize, max_memory=max_memory)
+    load_model(model_id, quantize=not args.no_quantize, max_memory=max_memory)
 
     # Optional absorption test on load
     if args.absorb_on_load:
@@ -424,7 +513,7 @@ def main():
 
     # Start server
     app = create_app()
-    print(f"BRT LAN Server starting on http://{args.host}:{args.port}")
+    print(f"BRT LAN Server starting on http://{args.host}:{port}")
     print("Endpoints:")
     print("  GET  /health          — alive check")
     print("  GET  /status          — model info + VRAM")
@@ -441,12 +530,12 @@ def main():
         s.connect(("8.8.8.8", 80))
         lan_ip = s.getsockname()[0]
         s.close()
-        print(f"LAN access: http://{lan_ip}:{args.port}")
+        print(f"LAN access: http://{lan_ip}:{port}")
     except Exception:
         pass
 
     print()
-    app.run(host=args.host, port=args.port, threaded=True)
+    app.run(host=args.host, port=port, threaded=True)
 
 
 if __name__ == "__main__":

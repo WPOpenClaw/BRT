@@ -989,6 +989,110 @@ app.get('/api/hf/absorb', async (_req, res) => {
   }
 });
 
+// --- Model Router: tiered READ/WRITE routing ---
+// Routes queries to fast (8B, port 5001) or reason (14B, port 5000)
+// based on operation type, glyph symbol, or epistemic status.
+const FAST_HOST = process.env.BRT_FAST_HOST || 'http://localhost:5001';
+const REASON_HOST = process.env.BRT_REASON_HOST || 'http://localhost:5000';
+
+const WRITE_GLYPHS = new Set(['⊢', '⊗']);
+const READ_GLYPHS = new Set(['◈', '⊕', '⟳']);
+
+app.post('/api/route', async (req: Request, res: Response) => {
+  const { operation, glyph, epistemic, prompt } = req.body;
+
+  // Classify: explicit operation or infer from glyph
+  let op: 'READ' | 'WRITE' = 'READ';
+  if (operation === 'WRITE' || operation === 'READ') {
+    op = operation;
+  } else if (glyph && WRITE_GLYPHS.has(glyph)) {
+    op = 'WRITE';
+  } else if (epistemic && ['DERIVED', 'ANCHORED'].includes(epistemic)) {
+    op = 'WRITE';
+  }
+
+  const primaryHost = op === 'WRITE' ? REASON_HOST : FAST_HOST;
+  const fallbackHost = op === 'WRITE' ? FAST_HOST : REASON_HOST;
+  const primaryTier = op === 'WRITE' ? 'reason' : 'fast';
+  const fallbackTier = op === 'WRITE' ? 'fast' : 'reason';
+
+  // Try primary tier
+  for (const [host, tier] of [[primaryHost, primaryTier], [fallbackHost, fallbackTier]] as const) {
+    try {
+      const healthResp = await fetch(`${host}/health`, { signal: AbortSignal.timeout(2_000) });
+      if (!healthResp.ok) continue;
+
+      // If no prompt, just return routing info
+      if (!prompt) {
+        return res.json({
+          operation: op,
+          tier,
+          host,
+          available: true,
+          reason: tier === primaryTier
+            ? `${op} → ${tier} (primary)`
+            : `${op} → ${tier} (fallback, ${primaryTier} unavailable)`,
+        });
+      }
+
+      // Forward the prompt to the model
+      const genResp = await fetch(`${host}/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt,
+          max_tokens: op === 'WRITE' ? 2048 : 1024,
+          temperature: op === 'WRITE' ? 0.1 : 0.05,
+        }),
+        signal: AbortSignal.timeout(300_000),
+      });
+
+      if (!genResp.ok) continue;
+      const data = await genResp.json();
+      return res.json({
+        operation: op,
+        tier,
+        host,
+        available: true,
+        ...data as Record<string, unknown>,
+      });
+    } catch {
+      continue;
+    }
+  }
+
+  // Both tiers unavailable
+  res.json({
+    operation: op,
+    tier: primaryTier,
+    host: primaryHost,
+    available: false,
+    reason: `No model available for ${op} (both tiers offline)`,
+  });
+});
+
+// GET /api/route/status — check which tiers are alive
+app.get('/api/route/status', async (_req, res) => {
+  const tiers: Record<string, unknown>[] = [];
+
+  for (const [name, host] of [['fast', FAST_HOST], ['reason', REASON_HOST]] as const) {
+    try {
+      const r = await fetch(`${host}/health`, { signal: AbortSignal.timeout(2_000) });
+      if (r.ok) {
+        const statusResp = await fetch(`${host}/status`, { signal: AbortSignal.timeout(5_000) });
+        const info = statusResp.ok ? await statusResp.json() as Record<string, unknown> : {};
+        tiers.push({ tier: name, host, status: 'alive', ...info });
+      } else {
+        tiers.push({ tier: name, host, status: 'dead' });
+      }
+    } catch {
+      tiers.push({ tier: name, host, status: 'dead' });
+    }
+  }
+
+  res.json({ tiers });
+});
+
 // --- Unified provider status (both Ollama + HuggingFace) ---
 app.get('/api/providers', async (_req, res) => {
   const providers: Array<Record<string, unknown>> = [];
@@ -1131,6 +1235,8 @@ const server = app.listen(PORT, () => {
   console.log('  GET  /api/arxiv?search=...     (arXiv search)');
   console.log('  --- Model Providers ---');
   console.log('  GET  /api/providers            (all providers: Ollama + HuggingFace)');
+  console.log('  POST /api/route                (tiered READ/WRITE model routing)');
+  console.log('  GET  /api/route/status          (model tier health check)');
   console.log('  GET  /api/hf/status            (HuggingFace LAN server status)');
   console.log('  POST /api/hf/generate          (generate via HF model)');
   console.log('  POST /api/hf/glyph             (glyph-context query via HF)');
