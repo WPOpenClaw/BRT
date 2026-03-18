@@ -2129,6 +2129,39 @@ the observable where the observer cannot separate from the measurement.
 **Status:** EXPLORATORY (numerical coincidence + geometric interpretation).
 The identities 7=4+3, 6=C(4,2), 7+3=10=C(5,2), 2^3=8 are exact.
 
+### SETI observer signatures from d=7 (gap186, 27/27 PASS — EXPLORATORY)
+
+Two observer numbers from d=7:
+```
+127 = 2^7 - 1  (non-vacuum states in observer Hilbert space, Mersenne prime)
+8   = 2^3      (collapse factor: measurement projects d=7 → d=4)
+```
+
+**SETI connections:**
+```
+Water hole bandwidth = 1666 - 1420 = 246 MHz = 2×127 - 8
+53% universal = 8/15 = collapse_factor / (2^d - 1) = observer/physics ratio
+Hamming(7,4) = 4 data + 3 check = d=4 physics + d=3 observer
+```
+
+**Stage 6 observer existence filter** (extends gap137 Fe-Ni filter):
+- 6a. Spatial (3D): rocky surface (ρ > 4.0 g/cm³, M < 3 M⊕)
+- 6b. Momentum (3D): atmosphere with circulation (P > 5d or M > 2 M⊕)
+- 6c. Time (1D): stable orbit, host MS lifetime > 4 Gyr
+
+Kepler-220 d passes all 6 filter stages with d=7 observer score 0.928.
+
+**7 predictions registered (SHA256-hashed):**
+1. Water hole = 246 = 2×127−8 (CONFIRMED)
+2. Hamming(7,4) frame structure in ETI signals (UNTESTED)
+3. 8 multiplexed channels from octant encoding (UNTESTED)
+4. Kepler-220 d top candidate in 6-stage filter (CONFIRMED)
+5. 53% = 8/15 = observer/physics ratio (CONFIRMED, gap113)
+6. Observer-viable planets require P > 5d (TESTABLE)
+7. d=7 Born rule 127/128 at observer scale (EXPLORATORY)
+
+**Status:** EXPLORATORY (d=7 observer geometry applied to SETI framework).
+
 ---
 
 ## 10. Repository Metadata
@@ -2144,7 +2177,7 @@ The identities 7=4+3, 6=C(4,2), 7+3=10=C(5,2), 2^3=8 are exact.
 | Repository created | February 25, 2026 |
 | Date policy | Original date fixed; git history tracks revisions |
 | Tabs | 31 tabs in 6 groups |
-| Scripts | 226 (183 gap + 10 utility) |
+| Scripts | 227 (184 gap + 10 utility) |
 | Tests | 2200+ verified |
 | Framework | React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4 |
 | Papers | 4 modular LaTeX papers (papers/) + 12 standalone (paper/) |

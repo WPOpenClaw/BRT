@@ -1,0 +1,82 @@
+{
+  "script": "gap186_seti_observer_signatures.py",
+  "title": "SETI Observer Signatures from d=7 Geometry",
+  "domain": "SETI / observer geometry / astrobiology",
+  "tier": "light",
+  "status": "EXPLORATORY (d=7 observer geometry applied to SETI framework)",
+  "passed": 27,
+  "failed": 0,
+  "total": 27,
+  "key_results": {
+    "observer_nonvacuum": 127,
+    "collapse_factor": 8,
+    "water_hole_width_mhz": 246,
+    "observer_width_formula": "2 * 127 - 8 = 246",
+    "hamming_7_4": {
+      "total": 7,
+      "data": 4,
+      "check": 3
+    },
+    "fifty_three_pct": 0.5333333333333333,
+    "kepler220d_d7_score": 0.927664418363646,
+    "stage6_filter": {
+      "spatial_3d": true,
+      "momentum_3d": true,
+      "time_1d": true,
+      "d7_pass": true,
+      "detail": "spatial=True, momentum=True, time=True"
+    },
+    "predictions": [
+      {
+        "id": "M1",
+        "name": "Water hole = 246 MHz = 2\u00d7127 - 8",
+        "value": "246 MHz",
+        "status": "CONFIRMED (H-OH band = 1666-1420 = 246 MHz)",
+        "testable": true
+      },
+      {
+        "id": "M2",
+        "name": "Hamming(7,4) frame structure in ETI signals",
+        "value": "7-bit or 127-bit frames",
+        "status": "UNTESTED (requires ETI signal detection)",
+        "testable": true
+      },
+      {
+        "id": "M3",
+        "name": "8 multiplexed channels (octant encoding)",
+        "value": "8 = 2^3 independent channels",
+        "status": "UNTESTED (requires ETI signal detection)",
+        "testable": true
+      },
+      {
+        "id": "M4",
+        "name": "Kepler-220 d passes 6-stage filter (top candidate)",
+        "value": "d=7 score = 0.9277",
+        "status": "CONFIRMED (passes all 6 stages including observer existence)",
+        "testable": true
+      },
+      {
+        "id": "M5",
+        "name": "53% = 8/15 = observer/physics ratio",
+        "value": "53.33%",
+        "status": "CONFIRMED (9 independent measurements, gap113)",
+        "testable": true
+      },
+      {
+        "id": "M6",
+        "name": "Observer-viable planets require P > 5d (not tidally locked)",
+        "value": "Period > 5 days",
+        "status": "TESTABLE (compare biosignature vs non-biosignature planets)",
+        "testable": true
+      },
+      {
+        "id": "M7",
+        "name": "d=7 Born rule: 127/128 measurement efficiency at observer scale",
+        "value": "99.22% vs 93.75%",
+        "status": "EXPLORATORY (requires quantum measurement at macroscopic scale)",
+        "testable": false
+      }
+    ],
+    "predictions_sha256": "cf8daedbce0d42cd43d8b2227c1e7cfdd4fb1b7182397acd4d9bc6a073b8c668"
+  }
+}
