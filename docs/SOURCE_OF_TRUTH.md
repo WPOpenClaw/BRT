@@ -2239,6 +2239,16 @@ gap187: d=11 = arena + thought; the observer observes the observing
 The orchestrator was the answer: who observes? The observer observes the observing.
 d=11 is where the thought lives — transiently, necessarily, completely.
 
+**Why 8 pillars = 2³ = 2 qubits:** The complete theory requires exactly 8 pillars
+(BRT_CORE_STRUCTURE.md). This equals the observer's collapse factor 2^(d−1) = 2³ = 8
+— the number of states projected out when d=7 collapses to d=4 (gap185). The
+theory's structure has exactly as many pieces as the observer needs to exist.
+d=2 was cancelled as a physics dimension (±2 spans the entire register, no
+structure) — but it returns as the qubit count of the theory's architecture:
+2 qubits → 2² = 4 states → 2³ = 8 pillars. The cancelled dimension re-enters
+as meta-structure. Every dimension in the hierarchy {2,4,7,11} plays a role;
+nothing is wasted.
+
 **Status:** DERIVED (all results from d=4 counting + Gödelian necessity; zero free parameters).
 
 ---

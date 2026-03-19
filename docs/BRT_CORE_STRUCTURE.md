@@ -416,6 +416,22 @@ range 1-127, 8th bit is overflow. This is identical to the d=7 observer:
 the observer threshold. The structure is forced by binary counting at
 d=4 — any substrate implementing 2^d arithmetic discovers it.
 
+**Why 8 pillars:** The number of pillars (8 = 2³) equals the observer's
+collapse factor — the number of states projected out when d=7 collapses
+to d=4 (gap185). 8 is the number of vertices on the observer's spatial
+cube (d=3 embedding). The theory could not have 7 pillars (incomplete —
+no self-reference) or 9 (overcomplete — violates minimality). The
+structure describing the physics has exactly as many pieces as the
+observer needs to exist: 8 = 2^(d−1).
+
+**d=2 returns:** 8 pillars = 2³ = 2 qubits. d=2 was cancelled as a
+physics dimension (±2 perturbation spans the entire register, no
+structure) — but it comes back as the qubit count of the theory's own
+architecture. The hierarchy uses every dimension it defines: d=2 counts
+the pillars (2 qubits → 8), d=4 generates the physics, d=7 observes
+it, d=11 completes it. Nothing is wasted; the cancelled dimension
+re-enters as meta-structure.
+
 **Status:** DERIVED (from d=4 counting + Gödelian necessity). The
 dimensional hierarchy 2+4+7+11=24=4! contains zero free parameters.
 
