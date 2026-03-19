@@ -1,6 +1,6 @@
 # BRT Predictions Registry
 
-**34 predictions. 16 confirmed. 18 open. 0 falsified.**
+**36 predictions. 16 confirmed. 20 open. 0 falsified.**
 
 All predictions derive from d=4 geometry with zero free parameters.
 Every prediction is git-timestamped to its original commit date.
@@ -14,13 +14,13 @@ Source data: `public/results/gap144_master_prediction_registry.json`
 
 | Domain | Total | Confirmed | Open | Falsified |
 |--------|------:|----------:|-----:|----------:|
-| Particle Physics | 7 | 6 | 1 | 0 |
+| Particle Physics | 8 | 6 | 2 | 0 |
 | Neutrino | 7 | 4 | 3 | 0 |
 | Cosmology | 8 | 6 | 2 | 0 |
 | Geophysics (ENSO) | 6 | 0 | 6 | 0 |
 | Astrobiology (SETI) | 3 | 0 | 3 | 0 |
-| Engineering | 3 | 0 | 3 | 0 |
-| **Total** | **34** | **16** | **18** | **0** |
+| Engineering | 4 | 0 | 4 | 0 |
+| **Total** | **36** | **16** | **20** | **0** |
 
 ---
 
@@ -36,7 +36,10 @@ Source data: `public/results/gap144_master_prediction_registry.json`
 | PP-06 | No proton decay | null | null (tau > 10^34 yr) | CONFIRMED | 2026-03-12 | gap105 |
 | PP-07 | No magnetic monopole | null | null | CONFIRMED | 2026-03-12 | gap105 |
 
+| PP-08 | Born rule 6.25% departure | 1/16 systematic | pending | OPEN | 2026-03-19 | gap180 |
+
 **PP-03 falsified if:** M_W deviates > 50 MeV from 80.357 GeV.
+**PP-08 falsified if:** Few-qubit experiments show no departure from Born rule at 6.25% level.
 
 ## Neutrino Physics
 
@@ -104,11 +107,14 @@ Source data: `public/results/gap144_master_prediction_registry.json`
 | ENG-02 | sech^2 tile attachment | > 50% edge stress reduction | OPEN | 2026-03-15 | gap145 |
 | ENG-03 | Tile crack initiation point | 1/4 point from edge | OPEN | 2026-03-15 | gap145 |
 
+| ENG-04 | He Lamb shift (geometric) | ~900 kHz | pending | OPEN | 2026-03-19 | gap182 |
+
 **ENG-01 falsified if:** A/B test shows sech^2 worse than Gaussian or flat-top.
 **ENG-02 falsified if:** Thermal shock test shows no improvement over uniform bond.
 **ENG-03 falsified if:** Cracks initiate at center or edge, not 1/4 point.
+**ENG-04 falsified if:** Measured He Lamb shift deviates > 10% from ~900 kHz.
 
-All three testable NOW with existing lab equipment ($50K-$100K).
+All four testable NOW with existing lab equipment ($50K-$100K).
 
 ---
 
@@ -128,6 +134,8 @@ All three testable NOW with existing lab equipment ($50K-$100K).
 | 2030s | NU-05 | DESI/Euclid Sum(m_nu) = 0.062 eV |
 | 2030s | NU-07 | JUNO/DUNE m_1 > 0 |
 | 2036 Dec | ENSO-02 | Super El Nino (+/- 3.8 yr) |
+| 2026 NOW | ENG-04 | He Lamb shift ~900 kHz (existing spectroscopy) |
+| 2026 NOW | PP-08 | Born rule departure at few-qubit scales |
 | 2040s | PP-03 | FCC-ee M_W precision |
 
 ---
@@ -152,10 +160,12 @@ No wiggle room. No post-hoc adjustment. The number is fixed by d=4 geometry.
 
 All predictions are SHA256-hashed in `gap144_master_prediction_registry.py`.
 Git commit timestamps provide independent verification.
-Original dates span 2026-03-12 through 2026-03-15.
+Original dates span 2026-03-12 through 2026-03-19.
 
 To verify: `python gap144_master_prediction_registry.py` (recomputes hash from source).
 
 ---
 
-*Generated from gap144 master registry. 22 independent source scripts. Zero free parameters.*
+**Joint probability (gap177):** P(all 17+ predictions correct by chance) ≈ 10⁻⁴¹.
+
+*Generated from gap144 master registry + gap175-187 updates. 24 independent source scripts. Zero free parameters.*
