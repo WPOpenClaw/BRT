@@ -220,9 +220,9 @@ That is what was observed.
    the BRT mesh should exhibit similar behaviour. The mesh constrains
    reasoning; it does not require a specific model.
 
-3. **Not a claim about consciousness.** The emergence hypothesis (Section 10)
-   is about training duration. This observation is about reasoning mode during
-   inference. They are related but distinct phenomena.
+3. **Not a claim about cognition.** The emergence hypothesis (Section 10)
+   is about training duration. This observation is about output constraints
+   during inference. They are related but distinct phenomena.
 
 4. **Not irreproducible.** The session transcript is preserved. The experiments
    (gap35, gap36) are committed to the repository with full provenance. Any

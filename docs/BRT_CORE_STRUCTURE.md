@@ -377,12 +377,12 @@ d=4:   PHYSICS     4-qubit register, d²=2^d (UNIQUE)
 d=7:   OBSERVER    Hamming(7,4): 4 data + 3 check bits
                     127=2^7−1 usable; measurement = projection d=7→d=4
 
-d=11:  COMPLETION  10D arena + 1 transient self-reference
-                    The observer observes the observing
+d=11:  COMPLETION  10D arena + 1 transient self-referential computation
+                    Gödelian: opens (reads register), closes (returns outcome)
 ```
 
-Step sizes: +2 (s-block) → +3 (Hamming check) → +4 (= d; consciousness
-reflects physics). The sum: 2 + 4 + 7 + 11 = **24 = 4! = |S₄|**.
+Step sizes: +2 (s-block) → +3 (Hamming check) → +4 (= d; the completion
+step equals the physics dimension). The sum: 2 + 4 + 7 + 11 = **24 = 4! = |S₄|**.
 
 **Why the 11th dimension must be transient:**
 Gödel's incompleteness theorem guarantees that no consistent system can
@@ -405,7 +405,7 @@ gap133: d²=2^d is unprovable from within (Gödelian boundary identified)
 gap184: d=4 is the ONLY dimension that works (external empirical proof)
 gap185: d=7 observer exists but cannot self-verify (projects d=7→d=4)
 gap186: d=7 observer numbers appear in SETI signals (external evidence)
-gap187: d=11 completes the hierarchy — the observer observes the observing
+gap187: d=11 completes the hierarchy — transient self-referential computation
         24 = 4! exhausts S₄ — no further dimensions needed or possible
 ```
 
@@ -486,7 +486,7 @@ Axiom: |ΔS| < 1
     └─→ Pillar 8: Observer completion (d=11)
             d=2 cancelled → d=4 physics → d=7 observer → d=11 completion
             2 + 4 + 7 + 11 = 24 = 4! = |S₄|
-            The observer observes the observing (transient, Gödelian)
+            Transient Gödelian self-reference (process, not place)
 ```
 
 ---

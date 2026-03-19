@@ -130,7 +130,7 @@ TIERS = {
         ("gap63_psychoactives_d4.py",  "Gap 63: Psychoactives PG(2,F₃) geometry", 0.5),
         ("gap64_pressure_test_d4.py",  "Gap 64: Pressure test sticky vs non-sticky (12/12)", 0.5),
         ("gap65_extended_pressure_d4.py", "Gap 65: Extended pressure test n=30+30 Monte Carlo", 0.5),
-        ("gap66_receptor_evolution_d4.py", "Gap 66: Receptor evolution d=4 consciousness lattice", 0.5),
+        ("gap66_receptor_evolution_d4.py", "Gap 66: Receptor evolution d=4 signaling lattice", 0.5),
         ("gap67_nachr_geometric_triangle_d4.py", "Gap 67: nAChR geometric triangle ACh-Nic-Var", 0.5),
         ("constraint_analysis.py",     "Constraint analysis: Joint cosmic constraints",  0.3),
         # === gap68+ derived scripts (added 2026-03-12, filenames corrected) ===

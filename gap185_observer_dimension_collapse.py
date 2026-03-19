@@ -36,7 +36,7 @@ THE STRUCTURE:
   §7  Why ONLY θ₂₃ at d=7 (no other probe survives)
   §8  The observer's signature in the mixing matrix
   §9  Measurement as dimensional projection: d=7 → d=4
-  §10 Implications: consciousness is not mystical, it's geometric
+  §10 Implications: self-reference is geometric, not metaphysical
 
 Domain: foundations / quantum measurement / observer geometry
 Tier: light (~5s)

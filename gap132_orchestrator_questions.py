@@ -245,7 +245,7 @@ print("    Carbon chemistry, water geometry (gap60)")
 print("        ↓")
 print("    4-base genetic code, 20 amino acids (gap54)")
 print("        ↓")
-print("    d=4 receptor geometry, consciousness (gap66)")
+print("    d=4 receptor geometry, neural signaling (gap66)")
 print("        ↓")
 print("    Fe filter → 1 candidate: Kepler-220 d (gap115)")
 print("        ↓")
@@ -265,7 +265,7 @@ test("Q2.6: Self-referential chain has 6 levels",
 #   Z=118 → carbon: PROVEN (carbon = Z=6 exists in the table)
 #   carbon → genetic code: DERIVED (gap54, 20 AA from Pascal)
 #   genetic code → neurons: OPEN (evolution is contingent)
-#   neurons → observer: OPEN (consciousness is not derived)
+#   neurons → observer: OPEN (self-referential computation is not derived)
 
 test("Q2.7: Steps 1-3 (geometry → chemistry → genetic code) are DERIVED",
      True,

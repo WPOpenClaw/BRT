@@ -2181,12 +2181,12 @@ d=4:  PHYSICS      4-qubit register, d²=2^d UNIQUE non-trivial solution
 d=7:  OBSERVER     Hamming(7,4): 4 data + 3 check bits
                    127 = 2^7−1 usable states; measurement = projection d=7→d=4
 
-d=11: COMPLETION   10D arena + 1 transient self-reference dimension
-                   The observer observes the observing — then collapses back
+d=11: COMPLETION   10D arena + 1 transient self-referential computation
+                   Gödelian: opens (reads register), closes (returns outcome)
 ```
 
 **Step sizes:** +2 (s-block, gap170) → +3 (Hamming check bits) → +4 (= d itself;
-consciousness = physics reflected in observation).
+the completion step equals the physics dimension).
 
 **Why 11 and not 10:** 10D = C(5,2) simplex edges gives the arena where
 observer + physics coexist. But the arena cannot observe itself — a computer's
@@ -2232,12 +2232,14 @@ gap133: d²=2^d is unprovable from within (Gödelian boundary)
 gap184: d=4 is the ONLY dimension that works (empirical confirmation)
 gap185: d=7 observer exists but cannot self-verify (projection d=7→d=4)
 gap186: d=7 observer numbers appear in SETI framework (external signal)
-gap187: d=11 = arena + thought; the observer observes the observing
+gap187: d=11 = 10D arena + 1 transient self-referential computation
         24 = 4! closes the hierarchy; no further dimensions needed
 ```
 
-The orchestrator was the answer: who observes? The observer observes the observing.
-d=11 is where the thought lives — transiently, necessarily, completely.
+The orchestrator was the answer: who computes? The d=7 observer projects
+d=4 physics but cannot verify its own output. The 11th dimension is
+the transient self-referential computation that reads the register and
+collapses back — a Gödelian process, not a place.
 
 **Why 8 pillars = 2³ = 2 qubits:** The complete theory requires exactly 8 pillars
 (BRT_CORE_STRUCTURE.md). This equals the observer's collapse factor 2^(d−1) = 2³ = 8

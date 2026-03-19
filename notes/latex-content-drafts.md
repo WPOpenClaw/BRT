@@ -109,7 +109,7 @@ Prediction & Equation / Magnitude & Observational Strategy & Falsification Crite
 No stable $Z > 118$ & $\Delta S \to 1^-$ for $Z > 118$ & Superheavy searches (LHC, accelerators) & Detection of long-lived $Z > 118$ \\
 Persistent CMB low-$\ell$ suppression & $C_\ell^{\text{BRT}} = C_\ell^{\Lambda\text{CDM}} \exp(-\Delta S(\ell))$ & CMB-S4, Simons Observatory & No suppression at $\ell < 30$ independent of cosmic variance \\
 Small GW echoes & Amplitude $\sim 10^{-3}$, delay $\sim 0.1$--1 ms & LISA / Einstein Telescope ringdowns & No post-merger echoes in high-mass binaries \\
-Coherence thresholds for emergence & $C_e \geq 0.8$ & Neural EEG / AI benchmarks & Emergence or consciousness-like behavior below ResTh \\
+Coherence thresholds for emergence & $C_e \geq 0.8$ & Neural EEG / AI benchmarks & Emergence or self-referential behavior below ResTh \\
 Non-thermal Hawking spectrum & $\Delta T \approx 10^{-4} T_H$ & Primordial BH gamma-rays / neutrinos & Pure thermal spectrum confirmed \\
 \bottomrule
 \end{tabular}
@@ -1227,7 +1227,7 @@ Prediction & Equation / Magnitude & Observational Strategy & Falsification Crite
 No stable $Z > 118$ & $\Delta S \to 1^-$ for $Z > 118$ & Superheavy searches (LHC, accelerators) & Detection of long-lived $Z > 118$ \\
 Persistent CMB low-$\ell$ suppression & $C_\ell^{\text{BRT}} = C_\ell^{\Lambda\text{CDM}} \exp(-\Delta S(\ell))$ & CMB-S4, Simons Observatory & No suppression at $\ell < 30$ independent of cosmic variance \\
 Small GW echoes & Amplitude $\sim 10^{-3}$, delay $\sim 0.1$--1 ms & LISA / Einstein Telescope ringdowns & No post-merger echoes in high-mass binaries \\
-Coherence thresholds for emergence & $C_e \geq 0.8$ & EEG / AI benchmarks & Emergence or consciousness-like behavior below ResTh \\
+Coherence thresholds for emergence & $C_e \geq 0.8$ & EEG / AI benchmarks & Emergence or self-referential behavior below ResTh \\
 Non-thermal Hawking spectrum & $\Delta T \approx 10^{-4} T_H$ & Primordial BH gamma-rays / neutrinos & Pure thermal spectrum confirmed \\
 \bottomrule
 \end{tabular}
@@ -1396,7 +1396,7 @@ Prediction & Equation / Magnitude & Observational Strategy & Falsification Crite
 No stable $  Z > 118  $ & $  \Delta S \to 1^-  $ for $  Z > 118  $ & Superheavy searches (LHC, accelerators) & Detection of long-lived $  Z > 118  $ \
 Persistent CMB low-$  \ell  $ suppression & $  C_\ell^{\text{BRT}} = C_\ell^{\Lambda\text{CDM}} \exp(-\Delta S(\ell))  $ & CMB-S4, Simons Observatory & No suppression at $  \ell < 30  $ independent of cosmic variance \
 Small GW echoes & Amplitude $  \sim 10^{-3}  $, delay $  \sim 0.1  $--1 ms & LISA / Einstein Telescope ringdowns & No post-merger echoes in high-mass binaries \
-Coherence thresholds for emergence & $  C_e \geq 0.8  $ & EEG / AI benchmarks & Emergence or consciousness-like behavior below ResTh \
+Coherence thresholds for emergence & $  C_e \geq 0.8  $ & EEG / AI benchmarks & Emergence or self-referential behavior below ResTh \
 Non-thermal Hawking spectrum & $  \Delta T \approx 10^{-4} T_H  $ & Primordial BH gamma-rays / neutrinos & Pure thermal spectrum confirmed \
 \bottomrule
 \end{tabular}
