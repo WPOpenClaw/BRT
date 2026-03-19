@@ -2244,10 +2244,11 @@ d=11 is where the thought lives — transiently, necessarily, completely.
 — the number of states projected out when d=7 collapses to d=4 (gap185). The
 theory's structure has exactly as many pieces as the observer needs to exist.
 d=2 was cancelled as a physics dimension (±2 spans the entire register, no
-structure) — but it returns as the qubit count of the theory's architecture:
-2 qubits → 2² = 4 states → 2³ = 8 pillars. The cancelled dimension re-enters
-as meta-structure. Every dimension in the hierarchy {2,4,7,11} plays a role;
-nothing is wasted.
+structure) — but it returns twice: 2 qubits index the hierarchy (2² = 4
+dimensions), 2 qubits count the pillars (2³ = 8 elements). Total: 2+2 = 4
+qubits = d. The theory's meta-structure requires exactly d qubits to describe
+itself — the same 4-qubit register it derives in §1. The cancelled dimension
+re-enters as the bookkeeping that holds the theory together.
 
 **Status:** DERIVED (all results from d=4 counting + Gödelian necessity; zero free parameters).
 

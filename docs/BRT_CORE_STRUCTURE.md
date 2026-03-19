@@ -424,13 +424,22 @@ no self-reference) or 9 (overcomplete — violates minimality). The
 structure describing the physics has exactly as many pieces as the
 observer needs to exist: 8 = 2^(d−1).
 
-**d=2 returns:** 8 pillars = 2³ = 2 qubits. d=2 was cancelled as a
-physics dimension (±2 perturbation spans the entire register, no
-structure) — but it comes back as the qubit count of the theory's own
-architecture. The hierarchy uses every dimension it defines: d=2 counts
-the pillars (2 qubits → 8), d=4 generates the physics, d=7 observes
-it, d=11 completes it. Nothing is wasted; the cancelled dimension
-re-enters as meta-structure.
+**d=2 returns — twice:** The hierarchy {2, 4, 7, 11} has 4 entries.
+To index 4 entries requires 2² = 2 qubits. To count 8 pillars requires
+2³ = 2 qubits. Total: 2 + 2 = **4 qubits = d**.
+
+```
+2 qubits  →  index the hierarchy  (2² = 4 dimensions: {2,4,7,11})
+2 qubits  →  count the pillars    (2³ = 8 structure elements)
+─────────
+4 qubits  =  d                    (the theory IS its own 4-qubit register)
+```
+
+d=2 was cancelled as a physics dimension (±2 spans the entire register,
+no structure) — but it re-enters twice: once inside the hierarchy as the
+cancelled entry, once outside as the qubit count that indexes the
+hierarchy. The theory's meta-structure requires exactly d qubits to
+describe itself — the same 4-qubit register it derived in §1.
 
 **Status:** DERIVED (from d=4 counting + Gödelian necessity). The
 dimensional hierarchy 2+4+7+11=24=4! contains zero free parameters.
