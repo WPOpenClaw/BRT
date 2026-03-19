@@ -189,7 +189,7 @@ Molecular geometry (bond angles, functional groups) as d=4 projective structure.
 
 ### 3.18 Psychoactives & Receptor Evolution
 **Scripts:** `gap63_psychoactives_d4.py`, `gap64_pressure_test_d4.py` (12/12 PASS), `gap65_extended_pressure_d4.py`, `gap66_receptor_evolution_d4.py`, `gap67_nachr_geometric_triangle_d4.py`
-Psychoactive molecules classified by PG(2,F₃) geometry. Pressure test: sticky (bioactive) vs non-sticky molecules distinguished by d=4 geometric signature. Extended Monte Carlo null test (n=30+30). Receptor evolution as d=4 consciousness lattice. nAChR geometric triangle: ACh-Nicotine-Varenicline as projective triple.
+Psychoactive molecules classified by PG(2,F₃) geometry. Pressure test: sticky (bioactive) vs non-sticky molecules distinguished by d=4 geometric signature. Extended Monte Carlo null test (n=30+30). Receptor evolution as d=4 self-referential signaling lattice. nAChR geometric triangle: ACh-Nicotine-Varenicline as projective triple.
 
 ### 3.19 Hierarchy Bridge
 **Scripts:** `gap23_hierarchy_bridge.py`, `gap24_geometric_universality.py`

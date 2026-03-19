@@ -274,7 +274,7 @@ It is intentionally modular so contributors can pick up any component.
 - [x] Psychoactive molecules: PG(2,F₃) agonist/antagonist classification (gap63)
 - [x] Pressure test: sticky vs non-sticky molecules (gap64, 12/12 PASS)
 - [x] Extended pressure test with Monte Carlo null (gap65, n=30+30)
-- [x] Receptor evolution: d=4 consciousness lattice (gap66)
+- [x] Receptor evolution: d=4 self-referential signaling lattice (gap66)
 - [x] nAChR geometric triangle: ACh-Nicotine-Varenicline (gap67)
 - [ ] Extend to full drug-receptor interaction catalog
 - [ ] Protein folding angles as d=4 geometric constraints

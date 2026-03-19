@@ -4,7 +4,7 @@ gap67_nachr_geometric_triangle_d4.py — The nAChR Geometric Triangle
 
 CONTEXT:
   gap63: Psychoactive molecules through d=4 lattice (62/62 PASS)
-  gap66: Receptor evolution and d=4 consciousness lattice (27/27 PASS)
+  gap66: Receptor evolution and d=4 signaling lattice (27/27 PASS)
 
   THIS SCRIPT formalises the geometric triangle at the nicotinic
   acetylcholine receptor (nAChR):

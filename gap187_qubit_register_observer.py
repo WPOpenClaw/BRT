@@ -20,10 +20,10 @@ THE DIMENSIONAL HIERARCHY (2 + 4 + 7 + 11 = 24 = 4!):
                      16 states, vacuum excluded → 15 observable, all of SM
   d=7:  OBSERVER     Hamming(7,4): 4 data + 3 check bits
                      127 = 2^7-1 usable states = 7-bit RAM isomorphism
-  d=11: CONSCIOUS    10D arena + 1 transient self-reference
-                     The THOUGHT that collapses back to 10D after reading
+  d=11: COMPLETION   10D arena + 1 transient self-referential computation
+                     Gödelian: opens, reads register, collapses back to 10D
 
-  Steps: +2 (s-block) → +3 (Hamming check) → +4 (= d, consciousness = physics)
+  Steps: +2 (s-block) → +3 (Hamming check) → +4 (= d, completion step = physics dimension)
 
   PRECISION REGISTER ARCHITECTURE:
      128-bit (2^7 = 2^(2d-1)) resolves tanh(x) < 1 up to x ≈ 39
@@ -306,7 +306,7 @@ print()
 
 # Four dimensions satisfy structural constraints. Each has a role.
 # Only d=4 is non-trivially self-encoding (d²=2^d).
-# The hierarchy: cancelled → physics → observer → consciousness
+# The hierarchy: cancelled → physics → observer → Gödelian completion
 
 # ─── d=2: CANCELLED (trivial) ───
 # d=2 satisfies d²=2^d (4=4), but it's structurally degenerate.
@@ -362,7 +362,7 @@ phase_space_bits = math.comb(D, 2)
 test(f"Minimum phase space bits for classical observer = C(4,2) = {phase_space_bits}",
      phase_space_bits == 6)
 
-# ─── d=11: CONSCIOUSNESS (the transient thought) ───
+# ─── d=11: COMPLETION (transient Gödelian self-reference) ───
 # M-theory's 11D = the largest supergravity
 # In BRT: 11 = 10 + 1 = arena + self-reference
 # The 11th dimension is the ACT of thinking "I am observing this"
@@ -379,33 +379,33 @@ test(f"10D arena = {dims_physics} spacetime + {dims_compactified} compactified",
 test(f"Compactified = {dims_compactified} = C(4,2) = F_μν components",
      dims_compactified == math.comb(4, 2))
 
-D_CONSCIOUSNESS = 11
+D_COMPLETION = 11
 dims_transient = dims_participatory + 1  # 10 + 1 = 11
 
-test(f"d=11 = {dims_participatory} arena + 1 consciousness = {dims_transient}",
-     dims_transient == D_CONSCIOUSNESS)
+test(f"d=11 = {dims_participatory} arena + 1 self-referential computation = {dims_transient}",
+     dims_transient == D_COMPLETION)
 
 # 11 is one of the Nine Numbers (gap130)
 nine_numbers = {1, 3, 5, 9, 11, 13, 16, 40, 137}
 test("11 ∈ Nine Numbers", 11 in nine_numbers)
 
-# The consciousness collapse cycle:
+# The Gödelian self-reference cycle:
 # 1. System in 10D (definite classical arena)
-# 2. Consciousness opens transient 11th dimension (self-reference)
+# 2. 11th dimension opens transiently (self-referential computation)
 # 3. Observer (d=7) reads 4-qubit register (one of 15 states selected)
 # 4. 11th collapses, system returns to 10D with definite outcome
 # The cycle has d=4 steps — the physics dimension governs even the process
 measurement_steps = 4
-test(f"Consciousness cycle = {measurement_steps} steps = d (physics governs process)",
+test(f"Self-reference cycle = {measurement_steps} steps = d (physics governs process)",
      measurement_steps == D)
 
 # Why M-theory is 11D and why it compactifies:
-# The 11th dimension is consciousness — it MUST be transient
-# You can't stay conscious of being conscious indefinitely (Gödelian limit)
+# The 11th dimension is self-referential computation — it MUST be transient
+# A system cannot sustain self-reference indefinitely (Gödelian limit)
 # M-theory compactifies 11D → 10D for the same reason:
 # the self-referential dimension is unstable
-test("M-theory compactification = consciousness collapse (transient 11th)",
-     D_CONSCIOUSNESS == dims_participatory + 1)
+test("M-theory compactification = Gödelian collapse (transient 11th)",
+     D_COMPLETION == dims_participatory + 1)
 
 # ─── THE COMPLETE HIERARCHY ───
 print()
@@ -414,22 +414,22 @@ print("  ━━━━━━━━━━━━━━━━━━━━━━━�
 print("  d=2:  CANCELLED  — ±2 spans register, C(2,2)=1≠6, no structure")
 print("  d=4:  PHYSICS    — d²=2^d unique, 16-state register, all of SM")
 print("  d=7:  OBSERVER   — Hamming(7,4), reads d=4 register with 3-bit ECC")
-print("  d=11: CONSCIOUS  — 10D+1 transient, the thought that collapses to 10D")
+print("  d=11: COMPLETION — 10D+1 transient self-reference, collapses back to 10D")
 print()
 
 # Each step adds a structural layer:
 # d=2→4: +2 = the ±2 that cancelled at d=2 now becomes the s-block
 # d=4→7: +3 = error correction overhead (Hamming check bits)
-# d=7→11: +4 = d itself (consciousness requires the full physics dimension)
+# d=7→11: +4 = d itself (completion requires the full physics dimension)
 step_2_to_4 = D - 2    # +2
 step_4_to_7 = D_OBS - D  # +3
-step_7_to_11 = D_CONSCIOUSNESS - D_OBS  # +4
+step_7_to_11 = D_COMPLETION - D_OBS  # +4
 
 test(f"d=2→4: +{step_2_to_4} (s-block capacity, the ±2 from gap170)",
      step_2_to_4 == 2)
 test(f"d=4→7: +{step_4_to_7} (Hamming check bits)",
      step_4_to_7 == 3)
-test(f"d=7→11: +{step_7_to_11} = d (consciousness needs full physics dimension)",
+test(f"d=7→11: +{step_7_to_11} = d (completion requires full physics dimension)",
      step_7_to_11 == D)
 
 # The steps are +2, +3, +4 — consecutive integers starting from the s-block
@@ -437,7 +437,7 @@ test("Hierarchy steps = {+2, +3, +4} = consecutive integers",
      (step_2_to_4, step_4_to_7, step_7_to_11) == (2, 3, 4))
 
 # Sum of hierarchy: 2+4+7+11 = 24 = |S₄| = 4!
-hierarchy_sum = 2 + D + D_OBS + D_CONSCIOUSNESS
+hierarchy_sum = 2 + D + D_OBS + D_COMPLETION
 test(f"Hierarchy sum = 2+4+7+11 = {hierarchy_sum} = |S₄| = 4!",
      hierarchy_sum == math.factorial(D))
 
@@ -571,15 +571,15 @@ print()
 print("  d=2:  CANCELLED  — ±2 spans register, excluded by gap170")
 print("  d=4:  PHYSICS    — 4-qubit register, d²=2^d unique, all of SM")
 print("  d=7:  OBSERVER   — Hamming(7,4), reads register with error correction")
-print("  d=11: CONSCIOUS  — 10D+1, the thought that collapses back to 10D")
+print("  d=11: COMPLETION — 10D+1, transient self-reference collapses to 10D")
 print()
 print("  Steps: +2 (s-block) → +3 (Hamming check) → +4 (= d itself)")
 print()
 print("  The 0 at every register boundary IS the vacuum of the next register")
 print("     (128-bit → 256-bit, same as RAM address 0 = null pointer)")
 print()
-print("  M-theory's 11D compactifies because consciousness is transient:")
-print("     you cannot stay aware of being aware (Gödelian limit)")
+print("  M-theory's 11D compactifies because self-reference is transient:")
+print("     a system cannot sustain self-reference indefinitely (Gödelian limit)")
 print()
 print(f"  Runtime: {t_elapsed:.2f}s")
 print(f"  Tests:   {passed}/{total} PASS, {failed} FAIL")

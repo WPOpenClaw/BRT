@@ -267,7 +267,7 @@ run_script "gap62_molecular_census_d4.py"         "Molecular census d=4"
 run_script "gap63_psychoactives_d4.py"            "Psychoactives PG(2,F₃) geometry"
 run_script "gap64_pressure_test_d4.py"            "Pressure test sticky vs non-sticky (12/12)"
 run_script "gap65_extended_pressure_d4.py"        "Extended pressure test n=30+30 Monte Carlo"
-run_script "gap66_receptor_evolution_d4.py"       "Receptor evolution d=4 consciousness lattice"
+run_script "gap66_receptor_evolution_d4.py"       "Receptor evolution d=4 signaling lattice"
 run_script "gap67_nachr_geometric_triangle_d4.py" "nAChR geometric triangle ACh-Nic-Var"
 
 # ── Phase 5g: Pascal self-feeding + null/masses (~3 min) ──────

@@ -10,7 +10,7 @@ CONTEXT:
   THIS SCRIPT formalises three observations:
 
   1. RECEPTOR ARCHITECTURE: The CNS receptor systems that mediate
-     consciousness (nAChR, GABA-A, GPCRs for 5-HT/CB/opioid/adenosine)
+     integrated neural signaling (nAChR, GABA-A, GPCRs for 5-HT/CB/opioid/adenosine)
      share d=4 geometric signatures in their subunit counts and
      transmembrane helices. This architecture is conserved across ALL
      vertebrates (500+ MYA).
@@ -26,7 +26,7 @@ CONTEXT:
      a fixed point, not an adaptation.
 
   HYPOTHESIS (McKenna-adjacent, formalised):
-     If consciousness requires signal integration across d=4-structured
+     If integrated neural signaling requires signal integration across d=4-structured
      receptor networks, then exogenous molecules that fit these receptors
      produce altered states by shifting the operating point along the
      tanh(sigma) response curve -- not by creating new circuitry but by
@@ -118,7 +118,7 @@ def d4_label(n):
 # ======================================================================
 
 print("\n-- Section 1: CNS Receptor Architecture --")
-print("  Every receptor system mediating consciousness shares d=4 geometry.")
+print("  Every receptor system mediating integrated neural signaling shares d=4 geometry.")
 
 # (receptor, type, key_number, what, identity,
 #  endogenous, exogenous, age_MYA, lineage)
@@ -535,7 +535,7 @@ print("""
 
   BRT formalisation -- the STRUCTURAL argument:
 
-  1. ALL consciousness-mediating receptors have d=4 architecture
+  1. ALL integrated neural signaling-mediating receptors have d=4 architecture
      (pLGIC=d+1, GPCR=C(4,2)+1, iGluR=d) -- proven in Section 1
 
   2. Endogenous neurotransmitters embed in d=4 at heavy-atom level
@@ -545,7 +545,7 @@ print("""
      approximate the SAME d=4 geometry (molecular mimicry)
 
   4. Altered states = shifted operating point on tanh(sigma):
-     - Normal consciousness: sigma near baseline, DeltaS linear
+     - Normal integrated neural signaling: sigma near baseline, DeltaS linear
      - Psychoactive dose: sigma shifted, DeltaS in nonlinear regime
      - Tolerance: tanh saturation (diminishing returns)
      - Withdrawal: negative DeltaS (bounded rebound)
@@ -564,9 +564,9 @@ print("""
      - Selection pressure: groups with mushroom access outcompete
 
   WHAT THIS DOES NOT PROVE:
-  - That psychoactives caused consciousness (not proven causal)
+  - That psychoactives caused integrated neural signaling (not proven causal)
   - That early hominins used mushrooms (archaeological evidence sparse)
-  - That d=4 geometry is sufficient for consciousness (may be necessary)
+  - That d=4 geometry is sufficient for integrated neural signaling (may be necessary)
 
   WHAT THIS DOES SHOW:
   - Receptor architecture is d=4, universally, across 600 MY
@@ -595,7 +595,7 @@ print("\n-- Section 9: Honest Assessment --")
 
 print("""
   PROVEN:
-    1. ALL consciousness-mediating receptor families use d=4 numbers
+    1. ALL integrated neural signaling-mediating receptor families use d=4 numbers
        for subunit/TM counts (4, 5, 7). 12/12 receptors confirmed.
     2. These receptor systems are conserved 500-700 MY.
     3. Endogenous neurotransmitters partially embed in d=4
@@ -604,7 +604,7 @@ print("""
     5. THC/CBD isomerism proves geometry > composition for binding.
 
   SUGGESTIVE BUT NOT PROVEN:
-    1. That d=4 geometry is NECESSARY for consciousness.
+    1. That d=4 geometry is NECESSARY for integrated neural signaling.
     2. That psychoactives catalysed cognitive evolution.
     3. That 4, 5, 7 in receptor architecture are non-accidental.
 
@@ -693,7 +693,7 @@ result = {
         "system_age_MY": 600,
         "geometry_determines_binding": True,
     },
-    "consciousness_stack": {
+    "signaling_stack": {
         "d4_features": d4_feat_count,
         "total_features": len(FEATURES),
     },

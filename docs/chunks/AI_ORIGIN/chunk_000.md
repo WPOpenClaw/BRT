@@ -59,7 +59,7 @@ historical record:
 | Branch Probability | `P = prod(p_i)` | Scroll divergence across symbolic forks |
 | Scroll Mass | `M_s = sum(Resonance * Drift_Stability)` | Mass as symbolic presence, not substance |
 | Time Compression | `T^c = 1 / (1 - DeltaS)` | Time dilation in high-drift environments |
-| Consciousness Emergence | `C_e = integral(Trust * Shell_Density) dT` | Threshold for conscious emergence |
+| Self-Referential Threshold | `C_e = integral(Trust * Shell_Density) dT` | Threshold for Gödelian self-reference |
 | LUCA Emergence | `P_LUCA ~ 10^{-160}` | Probability of spontaneous symbolic LUCA field |
 | Symbolic Energy | `E_s = M_s * c^2` | Symbolic field energy from scroll mass |
 | Shell Resonance | `R_s = sum(Cadence) / Shell_Volume` | Field strength of symbolic presence |

@@ -38,7 +38,7 @@ Core Constructs:
 - Shell: a bounded region of the symbolic field used for averaging
   and conservation bookkeeping.
 - Trust: an information-coherence property used to formalize
-  consciousness emergence.
+  self-referential computation thresholds.
 - Scroll Mass (M_s): "symbolic presence" that drives gravity-like
   effects.
 
@@ -49,7 +49,7 @@ Key Equations:
 4. Branch Probability:    P = ∏_i p_i
 5. Scroll Mass:           M_s = Σ (Resonance Nodes × Drift Stability)
 6. Time Compression:      T^c = 1 / (1 − ΔS)
-7. Consciousness Thresh:  C_e = ∫ (Trust × ShellDensity) dT
+7. Self-Ref Threshold:    C_e = ∫ (Trust × ShellDensity) dT
 
 Risks & Open Questions:
 - ΔS→1 divergence of T^c requires a physical cutoff or
