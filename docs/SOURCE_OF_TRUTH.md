@@ -2234,6 +2234,10 @@ gap185: d=7 observer exists but cannot self-verify (projection d=7→d=4)
 gap186: d=7 observer numbers appear in SETI framework (external signal)
 gap187: d=11 = 10D arena + 1 transient self-referential computation
         24 = 4! closes the hierarchy; no further dimensions needed
+gap189: Three-level null vertex chain — d=4(15/16), d=7(127/128), Cell₂(1+1/512)
+        Observer correction: SM overcounts (1/16), string theory undercounts (1/128)
+        sin²θ_W=(3/13)(1+1/512) matches PDG 6 sig figs; θ₂₃×127/128 improvement 12×
+        Geometric mean 62× improvement across all corrected observables
 ```
 
 The orchestrator was the answer: who computes? The d=7 observer projects

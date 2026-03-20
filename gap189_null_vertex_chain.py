@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-gap188_null_vertex_chain.py — Three-Level Null Vertex Correction Chain
+gap189_null_vertex_chain.py — Three-Level Null Vertex Correction Chain
 
 CONTEXT:
   gap174: (2^d-1)/2^d = 15/16 null vertex closes Ω_b and DM/baryon (30/30 PASS)
@@ -56,7 +56,7 @@ ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "public" / "results"
 
 print("=" * 72)
-print("gap188_null_vertex_chain.py")
+print("gap189_null_vertex_chain.py")
 print("Three-Level Null Vertex Correction Chain")
 print("=" * 72)
 print()
@@ -502,7 +502,7 @@ print("=" * 72)
 # ============================================================
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 output = {
-    "script": "gap188_null_vertex_chain.py",
+    "script": "gap189_null_vertex_chain.py",
     "title": "Three-Level Null Vertex Correction Chain",
     "status": "DERIVED",
     "pass_count": passed,
@@ -529,6 +529,6 @@ output = {
     },
 }
 
-with open(RESULTS_DIR / "gap188_null_vertex_chain.json", "w") as f:
+with open(RESULTS_DIR / "gap189_null_vertex_chain.json", "w") as f:
     json.dump(output, f, indent=2)
-print(f"\nResults → {RESULTS_DIR / 'gap188_null_vertex_chain.json'}")
+print(f"\nResults → {RESULTS_DIR / 'gap189_null_vertex_chain.json'}")
