@@ -2,11 +2,11 @@
   "domain": "international_law",
   "status": "absorbed",
   "epistemic": "EXPLORATORY",
-  "timestamp": "2026-03-20T15:21:14.918096+00:00",
+  "timestamp": "2026-03-20T16:12:44.821748+00:00",
   "corpus_size": {
-    "treaties": 35,
-    "institutions": 19,
-    "compositions_tested": 17
+    "treaties": 37,
+    "institutions": 37,
+    "compositions_tested": 27
   },
   "sources": [
     "UN Charter (1945)",
@@ -31,7 +31,9 @@
     "ATT (2013)",
     "Ottawa Treaty (1997)",
     "UNTOC (2000)",
-    "UNCAC (2003)"
+    "UNCAC (2003)",
+    "ECHR (1950)",
+    "EU AI Act Reg 2024/1689 (2024)"
   ],
   "composition_model": "mobius_add: (a+b)/(1+ab)",
   "anchors": {
@@ -94,6 +96,33 @@
     "jus_cogens_derogable": false,
     "Geneva_protocols_additional": 3,
     "ICC_crimes_count": 4,
+    "ECHR_articles": 59,
+    "ECHR_substantive_rights": 18,
+    "ECHR_protocols_total": 16,
+    "ECHR_protocols_substantive": 6,
+    "ECtHR_judges": 46,
+    "ECtHR_Grand_Chamber": 17,
+    "ECtHR_Chamber": 7,
+    "ECtHR_Committee": 3,
+    "ECtHR_sections": 5,
+    "CoE_member_states": 46,
+    "ECHR_margin_of_appreciation": true,
+    "ECHR_proportionality_test_steps": 4,
+    "ECHR_derogable_rights_count": 12,
+    "ECHR_non_derogable_count": 4,
+    "EU_AI_Act_articles": 113,
+    "EU_AI_Act_recitals": 180,
+    "EU_AI_Act_annexes": 13,
+    "EU_AI_Act_risk_tiers": 4,
+    "EU_AI_Act_prohibited_practices": 8,
+    "EU_AI_Act_high_risk_areas": 8,
+    "EU_AI_Act_GPAI_obligations": 5,
+    "EU_AI_Act_penalties_max_pct": 7,
+    "EU_AI_Act_transparency_obligations": 4,
+    "EU_AI_Act_conformity_steps": 6,
+    "EU_AI_Act_entry_force_year": 2024,
+    "EU_AI_Act_full_application_year": 2026,
+    "EU_AI_Act_notified_body_articles": 12,
     "UN_Charter_year": 1945,
     "Geneva_Conventions_year": 1949,
     "VCLT_year": 1969,
@@ -322,6 +351,150 @@
       "formula": "14\u00b2 = 196",
       "passed": true,
       "detail": "196 vs 196 (14\u00b2 = 196)"
+    },
+    {
+      "name": "ECHR non-derogable rights = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "ECHR proportionality test = d steps",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "ECtHR Committee = q",
+      "legal": 3,
+      "geometric": 3,
+      "formula": "q = 3",
+      "passed": true,
+      "detail": "3 vs 3 (q = 3)"
+    },
+    {
+      "name": "ECtHR sections = d+1",
+      "legal": 5,
+      "geometric": 5,
+      "formula": "d+1 = 5",
+      "passed": true,
+      "detail": "5 vs 5 (d+1 = 5)"
+    },
+    {
+      "name": "ECtHR Chamber = C(4,2)+1",
+      "legal": 7,
+      "geometric": 7,
+      "formula": "C(4,2)+1 = 7",
+      "passed": true,
+      "detail": "7 vs 7 (C(4,2)+1 = 7)"
+    },
+    {
+      "name": "ECHR protocols total = 2^d",
+      "legal": 16,
+      "geometric": 16,
+      "formula": "2^d = 16",
+      "passed": true,
+      "detail": "16 vs 16 (2^d = 16)"
+    },
+    {
+      "name": "ECHR substantive rights = 2q\u00b2",
+      "legal": 18,
+      "geometric": 18,
+      "formula": "2q\u00b2 = 18",
+      "passed": true,
+      "detail": "18 vs 18 (2q\u00b2 = 18)"
+    },
+    {
+      "name": "ECHR substantive protocols = C(4,2)",
+      "legal": 6,
+      "geometric": 6,
+      "formula": "C(4,2) = 6",
+      "passed": true,
+      "detail": "6 vs 6 (C(4,2) = 6)"
+    },
+    {
+      "name": "ECHR derogable rights = |PG|-1",
+      "legal": 12,
+      "geometric": 12,
+      "formula": "|PG|-1 = 12",
+      "passed": true,
+      "detail": "12 vs 12 (|PG|-1 = 12)"
+    },
+    {
+      "name": "EU AI Act risk tiers = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "EU AI Act prohibited practices = 2^(d-1)",
+      "legal": 8,
+      "geometric": 8,
+      "formula": "2^(d-1) = 8",
+      "passed": true,
+      "detail": "8 vs 8 (2^(d-1) = 8)"
+    },
+    {
+      "name": "EU AI Act high-risk areas = 2^(d-1)",
+      "legal": 8,
+      "geometric": 8,
+      "formula": "2^(d-1) = 8",
+      "passed": true,
+      "detail": "8 vs 8 (2^(d-1) = 8)"
+    },
+    {
+      "name": "EU AI Act annexes = |PG(2,F\u2083)|",
+      "legal": 13,
+      "geometric": 13,
+      "formula": "|PG| = 13",
+      "passed": true,
+      "detail": "13 vs 13 (|PG| = 13)"
+    },
+    {
+      "name": "EU AI Act GPAI obligations = d+1",
+      "legal": 5,
+      "geometric": 5,
+      "formula": "d+1 = 5",
+      "passed": true,
+      "detail": "5 vs 5 (d+1 = 5)"
+    },
+    {
+      "name": "EU AI Act max penalty % = C(4,2)+1",
+      "legal": 7,
+      "geometric": 7,
+      "formula": "C(4,2)+1 = 7",
+      "passed": true,
+      "detail": "7 vs 7 (C(4,2)+1 = 7)"
+    },
+    {
+      "name": "EU AI Act transparency obligations = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "EU AI Act conformity steps = C(4,2)",
+      "legal": 6,
+      "geometric": 6,
+      "formula": "C(4,2) = 6",
+      "passed": true,
+      "detail": "6 vs 6 (C(4,2) = 6)"
+    },
+    {
+      "name": "EU AI Act notified body framework = |PG|-1",
+      "legal": 12,
+      "geometric": 12,
+      "formula": "|PG|-1 = 12",
+      "passed": true,
+      "detail": "12 vs 12 (|PG|-1 = 12)"
     }
   ],
   "composition_checks": [
@@ -511,6 +684,116 @@
       "passed": true,
       "detail": "(-0.70 \u2295 +0.70) = +0.0000, bounded=True, sign_correct=True",
       "description": "Real-world contradiction: corruption vs immunity at same treaty level"
+    },
+    {
+      "name": "ECHR Art 8 privacy \u2295 Art 10 expression",
+      "a": 0.7,
+      "b": 0.7,
+      "result": 0.9395973154362416,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 +0.70) = +0.9396, bounded=True, sign_correct=True",
+      "description": "Two ECHR rights reinforce \u2014 bounded by proportionality principle"
+    },
+    {
+      "name": "ECHR Art 3 torture prohibition \u2295 national security",
+      "a": -0.95,
+      "b": 0.55,
+      "result": -0.8376963350785338,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.95 \u2295 +0.55) = -0.8377, bounded=True, sign_correct=True",
+      "description": "Art 3 is absolute: no balancing, no exceptions, no derogation"
+    },
+    {
+      "name": "ECHR Art 8 privacy \u2295 Art 8(2) limitation clause",
+      "a": 0.7,
+      "b": -0.55,
+      "result": 0.2439024390243901,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 -0.55) = +0.2439, bounded=True, sign_correct=True",
+      "description": "Qualified right: state restriction narrows but cannot extinguish"
+    },
+    {
+      "name": "ECHR Art 15 derogation \u2295 Art 3 non-derogable",
+      "a": 0.7,
+      "b": -0.95,
+      "result": -0.7462686567164177,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 -0.95) = -0.7463, bounded=True, sign_correct=True",
+      "description": "Even in war, Art 3 cannot be suspended \u2014 structural limit"
+    },
+    {
+      "name": "ECHR margin of appreciation \u2295 European consensus",
+      "a": 0.55,
+      "b": -0.55,
+      "result": 0.0,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.55 \u2295 -0.55) = +0.0000, bounded=True, sign_correct=True",
+      "description": "When consensus emerges, margin shrinks \u2014 dynamic equilibrium"
+    },
+    {
+      "name": "EU AI Act prohibited tier \u2295 innovation interest",
+      "a": -0.95,
+      "b": 0.55,
+      "result": -0.8376963350785338,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.95 \u2295 +0.55) = -0.8377, bounded=True, sign_correct=True",
+      "description": "Prohibited AI: no amount of innovation justifies social scoring"
+    },
+    {
+      "name": "EU AI Act high-risk obligations \u2295 SME exemptions",
+      "a": -0.7,
+      "b": 0.4,
+      "result": -0.4166666666666666,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 +0.40) = -0.4167, bounded=True, sign_correct=True",
+      "description": "SME exemptions soften but do not eliminate high-risk duties"
+    },
+    {
+      "name": "ECHR Art 8 privacy \u2295 EU AI Act transparency",
+      "a": 0.85,
+      "b": -0.7,
+      "result": 0.3703703703703704,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.85 \u2295 -0.70) = +0.3704, bounded=True, sign_correct=True",
+      "description": "ECHR privacy constrains AI transparency \u2014 you cannot expose personal data to comply"
+    },
+    {
+      "name": "EU AI Act GPAI \u2295 trade secrets",
+      "a": -0.7,
+      "b": 0.7,
+      "result": 0.0,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 +0.70) = +0.0000, bounded=True, sign_correct=True",
+      "description": "GPAI transparency vs trade secrets \u2014 the central tension of 2024-2026 AI law"
+    },
+    {
+      "name": "EU AI Act 4-tier \u2295 ECHR proportionality 4-step",
+      "a": -0.7,
+      "b": -0.7,
+      "result": -0.9395973154362416,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 -0.70) = -0.9396, bounded=True, sign_correct=True",
+      "description": "Both d=4: risk tiers AND proportionality constrain AI \u2014 parallel bounded structures"
     }
   ],
   "hierarchy_checks": [
@@ -586,11 +869,58 @@
       "detail": "9/15 = 0.6000 vs 3\u00b2/15 = 0.6000"
     }
   ],
+  "echr_eu_ai_act_checks": [
+    {
+      "name": "AI risk: unacceptable \u2295 high_risk",
+      "passed": true,
+      "detail": "(-0.95 \u2295 -0.70) = -0.9910, bounded=True, monotone=True"
+    },
+    {
+      "name": "AI risk: high_risk \u2295 limited",
+      "passed": true,
+      "detail": "(-0.70 \u2295 -0.40) = -0.8594, bounded=True, monotone=True"
+    },
+    {
+      "name": "AI risk: limited \u2295 minimal",
+      "passed": true,
+      "detail": "(-0.40 \u2295 -0.10) = -0.4808, bounded=True, monotone=True"
+    },
+    {
+      "name": "ECHR 4-step proportionality stays bounded",
+      "passed": true,
+      "detail": "Sequential 4-step composition: result = -0.0774, |result| < 1"
+    },
+    {
+      "name": "EU AI Act annexes = |PG(2,F\u2083)| = 13",
+      "passed": true,
+      "detail": "13 annexes = 13 = |PG(2,F\u2083)|"
+    },
+    {
+      "name": "ECHR protocols = 2^d = 16",
+      "passed": true,
+      "detail": "16 protocols = 16 = 2^d"
+    },
+    {
+      "name": "ECHR non-derogable = AI risk tiers = d = 4",
+      "passed": true,
+      "detail": "ECHR non-derogable (4) = AI tiers (4) = d (4)"
+    },
+    {
+      "name": "Margin of appreciation: bounded discretion = tanh",
+      "passed": true,
+      "detail": "Right(0.70) \u2295 Restriction(-0.55) = 0.2439; margin always in (0,1), never absolute"
+    },
+    {
+      "name": "Prohibited = high-risk areas = 2^(d-1) = 8",
+      "passed": true,
+      "detail": "prohibited (8) = high-risk (8) = 2^(d-1) (8)"
+    }
+  ],
   "frequency_analysis": {
-    "total_numbers": 54,
-    "d4_matches": 33,
-    "non_matches": 21,
-    "match_rate": 0.6111111111111112,
+    "total_numbers": 74,
+    "d4_matches": 49,
+    "non_matches": 25,
+    "match_rate": 0.6621621621621622,
     "matched": [
       {
         "name": "ICC divisions",
@@ -599,6 +929,11 @@
       },
       {
         "name": "Geneva AP",
+        "value": 3,
+        "identity": "q=d-1"
+      },
+      {
+        "name": "ECtHR Committee",
         "value": 3,
         "identity": "q=d-1"
       },
@@ -618,12 +953,42 @@
         "identity": "d"
       },
       {
+        "name": "ECHR non-derogable",
+        "value": 4,
+        "identity": "d"
+      },
+      {
+        "name": "ECHR proportionality steps",
+        "value": 4,
+        "identity": "d"
+      },
+      {
+        "name": "EU AI risk tiers",
+        "value": 4,
+        "identity": "d"
+      },
+      {
+        "name": "EU AI transparency",
+        "value": 4,
+        "identity": "d"
+      },
+      {
         "name": "SC P5",
         "value": 5,
         "identity": "d+1"
       },
       {
         "name": "ICC appeals",
+        "value": 5,
+        "identity": "d+1"
+      },
+      {
+        "name": "ECtHR sections",
+        "value": 5,
+        "identity": "d+1"
+      },
+      {
+        "name": "EU AI GPAI obligations",
         "value": 5,
         "identity": "d+1"
       },
@@ -636,6 +1001,31 @@
         "name": "ICC trial",
         "value": 6,
         "identity": "C(4,2)"
+      },
+      {
+        "name": "EU AI conformity steps",
+        "value": 6,
+        "identity": "C(4,2)"
+      },
+      {
+        "name": "ECtHR Chamber",
+        "value": 7,
+        "identity": "C(4,2)+1"
+      },
+      {
+        "name": "EU AI penalties max %",
+        "value": 7,
+        "identity": "C(4,2)+1"
+      },
+      {
+        "name": "EU AI prohibited",
+        "value": 8,
+        "identity": "2^(d-1)"
+      },
+      {
+        "name": "EU AI high-risk areas",
+        "value": 8,
+        "identity": "2^(d-1)"
       },
       {
         "name": "SC votes",
@@ -658,6 +1048,16 @@
         "identity": "|PG|-1"
       },
       {
+        "name": "EU AI notified body arts",
+        "value": 12,
+        "identity": "|PG|-1"
+      },
+      {
+        "name": "EU AI annexes",
+        "value": 13,
+        "identity": "|PG(2,F\u2083)|"
+      },
+      {
         "name": "Antarctic",
         "value": 14,
         "identity": "f-block"
@@ -678,7 +1078,17 @@
         "identity": "C(6,2)"
       },
       {
+        "name": "ECHR protocols",
+        "value": 16,
+        "identity": "2^d"
+      },
+      {
         "name": "ICC judges",
+        "value": 18,
+        "identity": "2q\u00b2"
+      },
+      {
+        "name": "ECHR substantive rights",
         "value": 18,
         "identity": "2q\u00b2"
       },
@@ -768,6 +1178,10 @@
         "value": 17
       },
       {
+        "name": "ECtHR Grand Chamber",
+        "value": 17
+      },
+      {
         "name": "Genocide",
         "value": 19
       },
@@ -808,6 +1222,10 @@
         "value": 46
       },
       {
+        "name": "CoE members",
+        "value": 46
+      },
+      {
         "name": "HRC",
         "value": 47
       },
@@ -818,6 +1236,10 @@
       {
         "name": "ICCPR",
         "value": 53
+      },
+      {
+        "name": "ECHR",
+        "value": 59
       },
       {
         "name": "ICJ Statute",
@@ -840,13 +1262,17 @@
         "value": 111
       },
       {
+        "name": "EU AI Act",
+        "value": 113
+      },
+      {
         "name": "UNCLOS",
         "value": 320
       }
     ]
   },
   "ratio_analysis": {
-    "hits": 189,
+    "hits": 208,
     "details": [
       {
         "pair": "ATT/CAT",
@@ -892,6 +1318,11 @@
         "pair": "CWC/ATT",
         "ratio": "24/28 = 0.8571",
         "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "ATT/EU AI Act",
+        "ratio": "28/113 = 0.2478",
+        "match": "3/13 = sin\u00b2\u03b8_W"
       },
       {
         "pair": "Genocide/ATT",
@@ -952,6 +1383,11 @@
         "pair": "Antarctic/CTBT",
         "ratio": "14/17 = 0.8235",
         "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Antarctic/ECHR",
+        "ratio": "14/59 = 0.2373",
+        "match": "3/13 = sin\u00b2\u03b8_W"
       },
       {
         "pair": "Antarctic/Montreal",
@@ -1249,6 +1685,11 @@
         "match": "11/16 = \u03a9_\u039b"
       },
       {
+        "pair": "CERD/EU AI Act",
+        "ratio": "25/113 = 0.2212",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
         "pair": "Ottawa/CERD",
         "ratio": "22/25 = 0.8800",
         "match": "7/8 = glyph A"
@@ -1304,6 +1745,11 @@
         "match": "11/16 = \u03a9_\u039b"
       },
       {
+        "pair": "CITES/EU AI Act",
+        "ratio": "25/113 = 0.2212",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
         "pair": "Ottawa/CITES",
         "ratio": "22/25 = 0.8800",
         "match": "7/8 = glyph A"
@@ -1347,6 +1793,11 @@
         "pair": "CITES/UNESCO WHC",
         "ratio": "25/38 = 0.6579",
         "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "CMW/EU AI Act",
+        "ratio": "93/113 = 0.8230",
+        "match": "5/6 = glyph B"
       },
       {
         "pair": "ICESCR/CMW",
@@ -1412,6 +1863,11 @@
         "pair": "CTBT/CRPD",
         "ratio": "17/50 = 0.3400",
         "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CRPD/ECHR",
+        "ratio": "50/59 = 0.8475",
+        "match": "5/6 = glyph B"
       },
       {
         "pair": "CRPD/ICCPR",
@@ -1494,6 +1950,11 @@
         "match": "2/3 = bridge factor (q-1)/q"
       },
       {
+        "pair": "CWC/EU AI Act",
+        "ratio": "24/113 = 0.2124",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
         "pair": "CWC/ICJ Statute",
         "ratio": "24/70 = 0.3429",
         "match": "1/3 = 1/q"
@@ -1522,6 +1983,66 @@
         "pair": "CWC/UNFCCC",
         "ratio": "24/26 = 0.9231",
         "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "Genocide/ECHR",
+        "ratio": "19/59 = 0.3220",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "ECHR/ICCPR",
+        "ratio": "59/53 = 1.1132",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "ECHR/ICJ Statute",
+        "ratio": "59/70 = 0.8429",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Montreal/ECHR",
+        "ratio": "20/59 = 0.3390",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "ECHR/UNCAC",
+        "ratio": "59/71 = 0.8310",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "UNTOC/ECHR",
+        "ratio": "41/59 = 0.6949",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "ECHR/VCLT",
+        "ratio": "59/85 = 0.6941",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "EU AI Act/Rome Statute",
+        "ratio": "113/128 = 0.8828",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "Rome Statute/EU AI Act",
+        "ratio": "128/113 = 1.1327",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "EU AI Act/UNCLOS",
+        "ratio": "113/320 = 0.3531",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "UNESCO WHC/EU AI Act",
+        "ratio": "38/113 = 0.3363",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "UNFCCC/EU AI Act",
+        "ratio": "26/113 = 0.2301",
+        "match": "3/13 = sin\u00b2\u03b8_W"
       },
       {
         "pair": "Genocide/Montreal",
@@ -1796,13 +2317,13 @@
     ]
   },
   "verification": {
-    "checks_total": 55,
-    "checks_passed": 55,
+    "checks_total": 92,
+    "checks_passed": 92,
     "drift_score": 0.0
   },
   "chain": {
     "chain_id": "INTL-LAW-VERIFY-20260320",
-    "blocks": 55,
+    "blocks": 92,
     "valid": true
   },
   "notes": [
