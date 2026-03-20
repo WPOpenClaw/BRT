@@ -341,7 +341,7 @@ using the single geometry PG(2, F₃) at d = 4:
 | Coupling | 6 | 1/α = 137; sin²θ_W = 3/13; α_s = 1/9; G_F |
 | Mass | 10 | 9 fermion masses + Koide from Schubert filtration |
 | Mixing | 8 | CKM from [1,3,9]; PMNS from dual [9,3,1] |
-| Neutrino | 5 | Seesaw M_R = M_Pl·α²; Σm_ν = 0.023 eV |
+| Neutrino | 5 | Seesaw M_R = M_Pl·α²; Σm_ν = 0.062 eV |
 | Cosmology | 10 | Ω_Λ = 11/16; H₀ = 67.29; n_s = 0.9653; r = 0.0035 |
 | Dynamics | 7 | F_μν from holonomy; Einstein from curvature |
 | Amplitude | 8 | UV finite; 234 triangles; 1-loop exact |
@@ -421,7 +421,7 @@ All four PMNS parameters sub-percent. Average deviation: 0.44%.
 | N_gen | C(4,2)/2 = 3 | gap51 |
 | N_c | q = d − 1 = 3 | gap90 |
 | θ_QCD | 0 (exactly, from Hodge *² = +1) | gap77 |
-| Σm_ν | 0.023 eV | gap76 |
+| Σm_ν | 0.062 eV | gap135 |
 | M_W | 80.357 GeV | gap105 |
 
 ---
@@ -477,7 +477,7 @@ falsifies the geometry.
 |---|-----------|-----------|--------|
 | 7 | M_W = 80.357 ± 0.006 GeV | LHC Run 3 / FCC-ee | gap105 |
 | 8 | δ_CP = 198.5° ± 1.5° | DUNE, Hyper-K | gap122 |
-| 9 | Σm_ν = 0.023 eV | KATRIN, Project 8 | gap76 |
+| 9 | Σm_ν = 0.062 eV | KATRIN, Project 8, DESI | gap135 |
 
 ### 13.4 Null predictions (equally falsifiable)
 

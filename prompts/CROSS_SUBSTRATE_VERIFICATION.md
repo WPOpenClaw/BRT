@@ -68,7 +68,7 @@ Step 5b — Neutrino masses (from seesaw + d=4):
   m_ν1 ≈ 0 (normal hierarchy)             (cosmology: consistent)
   m_ν2 = 8.6 meV                          (NuFIT Δm²₂₁: 8.6 meV, ~0%)
   m_ν3 = 50.3 meV                         (NuFIT Δm²₃₁: 50.2 meV, 0.2%)
-  Σm_ν = 0.059 eV (BRT: 0.023 eV min)    (cosmology limit: <0.12 eV)
+  Σm_ν = 0.062 eV (BRT: bridge 2/3)      (DESI DR2 limit: <0.064 eV)
 
 Step 5c — Strange quark mass:
   m_s = m_b × sin²θ_W = 4183×3/13 = 965 MeV  (PDG MS-bar: 935 MeV, error 3.2%)

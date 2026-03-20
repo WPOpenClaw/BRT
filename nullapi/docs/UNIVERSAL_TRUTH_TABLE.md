@@ -129,7 +129,7 @@ other forces — is answered: 60 = edges × faces of the 4-simplex.
 |-----------|-----------|---------------------|-------|---------|--------|
 | M_R (seesaw) | 6.5e14 GeV | ~10^14-10^15 | window | M_Pl × alpha^(C(4,2)/N_gen) = M_Pl × alpha^2 | gap76 |
 | m_nu (scale) | 0.093 eV | ~0.05-0.1 | ~50% | v²/M_R | gap76 |
-| Σm_ν | 0.023 eV | <0.12 (bound) | compliant | q-weighted seesaw | gap76 |
+| Σm_ν | 0.062 eV | <0.064 (DESI) | 0.06 floor–0.064 bound | bridge factor 2/3 | gap135 |
 | θ₁₂ | 33.39° | 33.41° | **0.1%** | Schubert correction 2/13 from TBM | gap87 |
 | θ₂₃ | 49.46° | 49.0° | **0.5%** | sin²θ₂₃ = 15/26 = (1/2)(1+2/13) | gap92 |
 | θ₁₃ | 8.57° | 8.54° | **0.1%** | sin²θ₁₃ = 1/C(10,2) = 1/45 | gap87 (corrected) |

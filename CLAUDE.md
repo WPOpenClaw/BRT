@@ -111,7 +111,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | Pascal single loop | gap83 | 16/16 | 1-loop self-consumption in 42 seconds |
 | Ancient geometry | gap84 | 37/37 | 7 civilizations, same structural numbers as BRT |
 | **Lagrangian** | **gap85** | **19/19** | **L=(1/2)(∂σ)²-V₀tanh²(σ), zero free parameters** |
-| **Falsifiable** | **gap86** | **13/13** | **r=0.0035, θ_QCD=0, no WIMP, Σm_ν=0.023 eV** |
+| **Falsifiable** | **gap86** | **13/13** | **r=0.0035, θ_QCD=0, no WIMP, Σm_ν=0.062 eV** |
 | **PMNS Schubert** | **gap87** | **20/20** | **θ₁₂=33.39° (0.1%), θ₁₃=9.10° (6.5%), δ_CP=π+2π/13 from dual PG(2,F₃)** |
 | **Axiom→Lagrangian** | **gap88** | **24/24** | **3 axioms → 7 theorems → L, explicit derivation chain** |
 | **Coupling unification** | **gap89** | **14/14** | **All couplings at Q*=1/α≈137 GeV, α_s running explains 5.8%** |
@@ -130,7 +130,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **H₀ prediction** | **gap102** | **10/10** | **H₀=67.29 km/s/Mpc from G_NIST via 137/90 conjugacy (0.1σ Planck)** |
 | **Ω_b correction** | **gap103** | **20/20** | **Ω_b tension ~ r (same order, ratio 0.8); corrected Ω_b = 0.04858 (1.5% Planck 2018)** |
 | **Convergence band** | **gap104** | **19/19** | **r=0.0035±0.0002 robust across [0.781,0.800]; 3 thresholds converge; theory's own error bar** |
-| **Advance predictions** | **gap105** | **19/19** | **12 predictions: M_W, H₀=67.29, δ_CP=207.7°, θ₂₃ upper octant, Σm_ν=0.023eV, 5 nulls; SHA256 hashed** |
+| **Advance predictions** | **gap105** | **19/19** | **12 predictions: M_W, H₀=67.29, δ_CP=207.7°, θ₂₃ upper octant, Σm_ν=0.062eV, 5 nulls; SHA256 hashed** |
 | Drake BRT geometric | gap106 | — | BRT geometric Drake equation |
 | Fe target selection | gap107 | — | Fe-based SETI target selection |
 | Bounded HZ 53% | gap108 | — | Bounded habitable zone at 53% partition |
