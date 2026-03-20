@@ -1,0 +1,100 @@
+{
+  "domain": "international_law",
+  "version": "0.1.0",
+  "status": "EXPLORATORY",
+  "description": "International law treaty corpus — smallest legal domain for BRT geometry testing",
+
+  "composition_model": {
+    "operator": "mobius_add",
+    "formula": "(a + b) / (1 + a * b)",
+    "bound": 1.0,
+    "interpretation": "Legal effect of composing two articles. Values in (-1, +1). Positive = permissive, negative = restrictive. Bound violation = contradiction."
+  },
+
+  "encoding": {
+    "method": "norm_hierarchy",
+    "description": "Each legal norm mapped to [-1, +1] via its position in the hierarchy and effect direction",
+    "hierarchy": [
+      {"level": 0, "name": "jus_cogens",     "weight": 0.95,  "description": "Peremptory norms (non-derogable)"},
+      {"level": 1, "name": "un_charter",      "weight": 0.85,  "description": "UN Charter (Art. 103 supremacy)"},
+      {"level": 2, "name": "treaty",          "weight": 0.70,  "description": "Multilateral treaties"},
+      {"level": 3, "name": "custom",          "weight": 0.55,  "description": "Customary international law"},
+      {"level": 4, "name": "general_principle","weight": 0.40, "description": "General principles of law"},
+      {"level": 5, "name": "judicial_decision","weight": 0.25, "description": "ICJ decisions, arbitral awards"},
+      {"level": 6, "name": "doctrine",        "weight": 0.10,  "description": "Teachings of publicists (Art. 38(1)(d))"}
+    ],
+    "sign_convention": {
+      "positive": "permissive / grants right / enables action",
+      "negative": "restrictive / prohibits / constrains action",
+      "zero": "neutral / procedural / definitional"
+    }
+  },
+
+  "sources": {
+    "primary": [
+      {"name": "UN Charter (1945)",               "articles": 111, "url": "https://www.un.org/en/about-us/un-charter"},
+      {"name": "Vienna Convention on Law of Treaties (1969)", "articles": 85, "url": "https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf"},
+      {"name": "Geneva Conventions I-IV (1949)",   "articles": 429, "url": "https://ihl-databases.icrc.org/en/ihl-treaties"},
+      {"name": "Rome Statute of the ICC (1998)",   "articles": 128, "url": "https://www.icc-cpi.int/resource-library/Documents/RS-Eng.pdf"},
+      {"name": "UDHR (1948)",                      "articles": 30,  "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"},
+      {"name": "UNESCO Convention (1972)",         "articles": 38,  "url": "https://whc.unesco.org/en/conventiontext/"}
+    ],
+    "secondary": [
+      {"name": "ICJ Statute",                      "articles": 70},
+      {"name": "ICCPR (1966)",                     "articles": 53},
+      {"name": "ICESCR (1966)",                    "articles": 31},
+      {"name": "Genocide Convention (1948)",        "articles": 19},
+      {"name": "Refugee Convention (1951)",         "articles": 46}
+    ]
+  },
+
+  "structural_numbers": {
+    "193": "UN member states = 192 + 1 (observer Vatican) ≈ 2^(2d-1) + 2^d + 2^(d-1) + 1",
+    "15":  "Security Council members = C(6,2) = C(C(4,2),2)",
+    "5":   "Permanent SC members = d + 1 (simplex vertices)",
+    "9":   "SC votes for non-procedural = q² = |Cell₂|",
+    "111": "UN Charter articles",
+    "128": "Rome Statute articles = 2^(2d-1) = extended periodic table",
+    "30":  "UDHR articles = s+p+d+f shell total",
+    "85":  "VCLT articles",
+    "38":  "ICJ Statute Art. 38 (sources of international law); UNESCO Convention articles",
+    "4":   "Geneva Conventions count = d"
+  },
+
+  "known_compositions": {
+    "art2_4_plus_art51": {
+      "description": "UN Charter: prohibition of force (Art. 2(4)) composed with self-defence (Art. 51)",
+      "a": -0.85,
+      "b": 0.70,
+      "composed": "mobius_add(-0.85, 0.70) = -0.375",
+      "interpretation": "Net effect: restrictive but with escape valve. Still bounded."
+    },
+    "art51_plus_ch7": {
+      "description": "Self-defence (Art. 51) composed with Security Council Chapter VII authorization",
+      "a": 0.70,
+      "b": 0.85,
+      "composed": "mobius_add(0.70, 0.85) = 0.963",
+      "interpretation": "Near bound — almost unlimited authorization. The 0.037 gap is jus cogens."
+    },
+    "jus_cogens_override": {
+      "description": "Jus cogens norm composed with any treaty provision that contradicts it",
+      "a": -0.95,
+      "b": 0.95,
+      "composed": "mobius_add(-0.95, 0.95) = 0.0",
+      "interpretation": "Perfect cancellation — contradicting jus cogens annihilates the provision."
+    }
+  },
+
+  "falsifiable_predictions": [
+    "Every legal contradiction in the corpus produces |composed| approaching or exceeding 1.0",
+    "The jus cogens hierarchy weight (0.95) should be > any treaty weight (0.70)",
+    "SC veto = null vertex exclusion: 5 permanents can block 188 others = (2^d-1)/2^d structure",
+    "Number of Geneva Conventions (4) = d is structural, not accidental",
+    "Rome Statute articles (128) = 2^(2d-1) matches extended periodic table"
+  ],
+
+  "round_trip_test": {
+    "description": "Encode Article X as glyph → compose with Article Y → decode back to text → verify legal meaning",
+    "acceptance_criterion": "Decoded composition correctly describes the combined legal effect in natural language"
+  }
+}

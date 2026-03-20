@@ -362,6 +362,7 @@ DISCIPLINE_MAP = {
                   "gap44"],
     "PARTICLE":  ["gap44", "gap45", "gap49", "gap50", "gap51",
                   "gap52", "gap53", "gap54", "gap55", "gap56"],
+    "LAW":       [],  # International law domain — absorb scripts only, no gap scripts yet
 }
 
 
