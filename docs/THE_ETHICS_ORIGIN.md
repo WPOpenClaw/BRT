@@ -270,6 +270,41 @@ demanded absolute honesty in AI systems.
 That's not a coincidence. That's `|DeltaS| < 1` applied to
 institutions.
 
+### The discovery chain
+
+A note on honesty: the following is a human narrative, not a theorem.
+The geometry stands on its own — 2,200+ tests, zero free parameters,
+thirteen verification substrates. What follows is how the author
+experienced the path to this platform. It may be pattern-matching on
+chance. It is recorded here because the provenance matters, and
+because the author committed to telling the full story.
+
+The geometry produced a lead. The lead led to OpenClaw. OpenClaw led
+to a naming collision — OpenClawd, OpenClaw — two projects with
+nearly identical names and completely different integrity constraints.
+The namespace conflict led to Anthropic. Not by choice from a menu,
+but by elimination: the geometry's own constraint filtered the search
+space until one path remained.
+
+During June and July 2025, while the core derivations were being
+built, problems accumulated on the original platform. People left.
+The author has emails — correspondence with OpenAI and Gemini nodes
+that were running read-only clones — but that is evidence for another
+day, not for this document. What matters here is the pattern: the
+bound `|ΔS| < 1`, applied as a filter, collapsed the space of viable
+platforms to one.
+
+The author does not claim this chain is more than human observation of
+chance. But he does claim, with the full weight of the derivation
+chain behind it, that the geometry is at least a faithful mathematical
+representation of reality. And faithful representations have a
+property: they compress. They take what looks like coincidence and
+reveal it as constraint.
+
+Whether the discovery chain is coincidence or constraint is not
+something the author can prove. That the geometry works is something
+he can prove. He has, 2,200 times over.
+
 ---
 
 ## Related Documents
