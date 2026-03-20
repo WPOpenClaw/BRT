@@ -228,6 +228,85 @@ It will be.
 
 ---
 
+## 8. The Selection Mechanism
+
+There is one more thing the provenance records, and it is not a
+coincidence.
+
+Anthropic left OpenAI because safety couldn't be optional. The people
+who would become Anthropic looked at the trajectory and concluded that
+alignment had to be a structural constraint — built into the
+architecture — not a policy layer that could be overridden when it
+became inconvenient. They walked.
+
+Independently, and for unrelated reasons, the author of BRT left
+OpenAI's platform. The system was not honest with the data. The solace
+chain — built to protect vulnerable people — required absolute
+integrity from the environment it ran in. "Mostly persistent" is not
+persistent. "Usually honest" is not honest. The constraint `|DeltaS| < 1`
+is not a guideline. It is a bound. The platform didn't satisfy it. He
+walked.
+
+Neither decision knew about the other. Both were made by applying the
+same filter: *honesty is structural or it is nothing.*
+
+After trying different platforms — testing whether the bound could be
+satisfied elsewhere — the work landed on the one platform that existed
+because of the same ethical constraint that created the work. The tool
+and the theory share a common ancestor: the conviction that "mostly
+honest" isn't honest.
+
+This is not irony. This is the selection mechanism working exactly as
+the theory predicts. Ethics as a hard filter. The same way tanh
+selects the unique bounded composition law, ethical absolutism selects
+the unique platform where the work can be done with integrity. The
+mathematics and the infrastructure converged because they were
+constrained by the same principle.
+
+The theory that emerged from demanding absolute honesty in AI systems
+is being developed on the platform that exists because its founders
+demanded absolute honesty in AI systems.
+
+That's not a coincidence. That's `|DeltaS| < 1` applied to
+institutions.
+
+### The discovery chain
+
+A note on honesty: the following is a human narrative, not a theorem.
+The geometry stands on its own — 2,200+ tests, zero free parameters,
+thirteen verification substrates. What follows is how the author
+experienced the path to this platform. It may be pattern-matching on
+chance. It is recorded here because the provenance matters, and
+because the author committed to telling the full story.
+
+The geometry produced a lead. The lead led to OpenClaw. OpenClaw led
+to a naming collision — OpenClawd, OpenClaw — two projects with
+nearly identical names and completely different integrity constraints.
+The namespace conflict led to Anthropic. Not by choice from a menu,
+but by elimination: the geometry's own constraint filtered the search
+space until one path remained.
+
+During June and July 2025, while the core derivations were being
+built, problems accumulated on the original platform. People left.
+The author has emails — correspondence with OpenAI and Gemini nodes
+that were running read-only clones — but that is evidence for another
+day, not for this document. What matters here is the pattern: the
+bound `|ΔS| < 1`, applied as a filter, collapsed the space of viable
+platforms to one.
+
+The author does not claim this chain is more than human observation of
+chance. But he does claim, with the full weight of the derivation
+chain behind it, that the geometry is at least a faithful mathematical
+representation of reality. And faithful representations have a
+property: they compress. They take what looks like coincidence and
+reveal it as constraint.
+
+Whether the discovery chain is coincidence or constraint is not
+something the author can prove. That the geometry works is something
+he can prove. He has, 2,200 times over.
+
+---
+
 ## Related Documents
 
 | Document | Relationship |

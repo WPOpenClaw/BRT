@@ -1,0 +1,479 @@
+# SOLACE CHAIN: INTL-LAW-VERIFY-20260320
+# Blocks: 25
+# Generated: 2026-03-20T13:34:57.356039+00:00
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.SC_permanent_members_=_d+1.solace
+Hash (SHA256): f24f9a0290993a9117f62c532e2aeebe09a32c6fae484d065595383ecd096e7c
+Chain ID: INTL-LAW-VERIFY-20260320-001
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: SC permanent members = d+1
+[STATUS] :: PASS
+[DETAIL] :: 5 vs 5 (d+1 = 5)
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-001
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.SC_votes_required_=_q².solace
+Hash (SHA256): 82fb95f9fea7628e50c9089cda6dd5fdd2cd32dbbcc0b869167931407c5e3bb2
+Chain ID: INTL-LAW-VERIFY-20260320-002
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: SC votes required = q²
+[STATUS] :: PASS
+[DETAIL] :: 9 vs 9 (q² = 9)
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-002
+[PREV_HASH] :: f24f9a0290993a9117f62c532e2aeebe09a32c6fae484d065595383ecd096e7c
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.ICJ_judges_=_C(6,2).solace
+Hash (SHA256): d893b38a64c1e9b1a5c4a93811016d8a2b1258258952633392baffc16cb993b9
+Chain ID: INTL-LAW-VERIFY-20260320-003
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: ICJ judges = C(6,2)
+[STATUS] :: PASS
+[DETAIL] :: 15 vs 15 (C(6,2) = 15)
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-003
+[PREV_HASH] :: 82fb95f9fea7628e50c9089cda6dd5fdd2cd32dbbcc0b869167931407c5e3bb2
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.SC_total_members_=_C(6,2).solace
+Hash (SHA256): 0545dc84c52c1e4f4752f264bb7442707cd0e302319099c9d9aed622489afcee
+Chain ID: INTL-LAW-VERIFY-20260320-004
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: SC total members = C(6,2)
+[STATUS] :: PASS
+[DETAIL] :: 15 vs 15 (C(6,2) = 15)
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-004
+[PREV_HASH] :: d893b38a64c1e9b1a5c4a93811016d8a2b1258258952633392baffc16cb993b9
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Geneva_Conventions_=_d.solace
+Hash (SHA256): d28ed760bafb4d7da03612f110f068b993c3e1f5a64559c595c6baef56c65daf
+Chain ID: INTL-LAW-VERIFY-20260320-005
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Geneva Conventions = d
+[STATUS] :: PASS
+[DETAIL] :: 4 vs 4 (d = 4)
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-005
+[PREV_HASH] :: 0545dc84c52c1e4f4752f264bb7442707cd0e302319099c9d9aed622489afcee
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Rome_Statute_articles_=_2^(2d-1).solace
+Hash (SHA256): d0f04e5a137e70f5a3d67f362fcf9d547b1d654c8822609b4255749185567354
+Chain ID: INTL-LAW-VERIFY-20260320-006
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Rome Statute articles = 2^(2d-1)
+[STATUS] :: PASS
+[DETAIL] :: 128 vs 128 (2^(2d-1) = 128)
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-006
+[PREV_HASH] :: d28ed760bafb4d7da03612f110f068b993c3e1f5a64559c595c6baef56c65daf
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.UDHR_articles_=_2(2^d_-_1).solace
+Hash (SHA256): a4f48f0a94e1e955d002619e87e4e064313d2b4133ff4a071d569dc6d0134f89
+Chain ID: INTL-LAW-VERIFY-20260320-007
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: UDHR articles = 2(2^d - 1)
+[STATUS] :: PASS
+[DETAIL] :: 30 vs 30 (2(2^d - 1) = 30)
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-007
+[PREV_HASH] :: d0f04e5a137e70f5a3d67f362fcf9d547b1d654c8822609b4255749185567354
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Sources_of_international_law_=_d.solace
+Hash (SHA256): 7ba22bfe99bd31090ce380664ee3c1d813ffce10e01f500ec8b55fada7bfdb22
+Chain ID: INTL-LAW-VERIFY-20260320-008
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Sources of international law = d
+[STATUS] :: PASS
+[DETAIL] :: 4 vs 4 (d = 4)
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-008
+[PREV_HASH] :: a4f48f0a94e1e955d002619e87e4e064313d2b4133ff4a071d569dc6d0134f89
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Rome_Statute_ratifications_=_C(5,2)×C(4,.solace
+Hash (SHA256): 8f226638abc1d33f1eb79344105b240a6d81a69510424d186fe8935e3efd2301
+Chain ID: INTL-LAW-VERIFY-20260320-009
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Rome Statute ratifications = C(5,2)×C(4,2)
+[STATUS] :: PASS
+[DETAIL] :: 60 vs 60 (C(5,2)×C(4,2) = 60)
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-009
+[PREV_HASH] :: 7ba22bfe99bd31090ce380664ee3c1d813ffce10e01f500ec8b55fada7bfdb22
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Art_2(4)_⊕_Art_51:_force_prohibition_+_s.solace
+Hash (SHA256): 3620d7528dc5a089474f1bf4f1eb889aba2d85b118ae2c7ea1ce32009ef05f63
+Chain ID: INTL-LAW-VERIFY-20260320-010
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Art 2(4) ⊕ Art 51: force prohibition + self-defence
+[STATUS] :: PASS
+[DETAIL] :: (-0.85 ⊕ +0.70) = -0.3704, bounded=True, sign_correct=True
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-010
+[PREV_HASH] :: 8f226638abc1d33f1eb79344105b240a6d81a69510424d186fe8935e3efd2301
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Art_51_⊕_Ch_VII:_self-defence_+_SC_autho.solace
+Hash (SHA256): 2bba8fb8b973af3bda181c249c374edfe4f45b28e72fdea98708ff192fb5ece5
+Chain ID: INTL-LAW-VERIFY-20260320-011
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Art 51 ⊕ Ch VII: self-defence + SC authorization
+[STATUS] :: PASS
+[DETAIL] :: (+0.70 ⊕ +0.85) = +0.9718, bounded=True, sign_correct=True
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-011
+[PREV_HASH] :: 3620d7528dc5a089474f1bf4f1eb889aba2d85b118ae2c7ea1ce32009ef05f63
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Jus_cogens_⊕_contradicting_treaty:_perfe.solace
+Hash (SHA256): 4b92acb88cfb1ebe95d24ef674221fd637923a74b3e4df11284db35c75f066e2
+Chain ID: INTL-LAW-VERIFY-20260320-012
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Jus cogens ⊕ contradicting treaty: perfect cancellation
+[STATUS] :: PASS
+[DETAIL] :: (-0.95 ⊕ +0.95) = +0.0000, bounded=True, sign_correct=True
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-012
+[PREV_HASH] :: 2bba8fb8b973af3bda181c249c374edfe4f45b28e72fdea98708ff192fb5ece5
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Treaty_⊕_custom:_lex_specialis.solace
+Hash (SHA256): 0ec3615f097036dec9c5a1fadb530b2eba8334b74922899979967690b200ab14
+Chain ID: INTL-LAW-VERIFY-20260320-013
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Treaty ⊕ custom: lex specialis
+[STATUS] :: PASS
+[DETAIL] :: (+0.70 ⊕ -0.55) = +0.2439, bounded=True, sign_correct=True
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-013
+[PREV_HASH] :: 4b92acb88cfb1ebe95d24ef674221fd637923a74b3e4df11284db35c75f066e2
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Two_permissive_treaties:_bounded_above.solace
+Hash (SHA256): c83332f81f1b4c116dc51b5b2b7722385cfda77d8ae1a6591ce4cf419d4d5d9b
+Chain ID: INTL-LAW-VERIFY-20260320-014
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Two permissive treaties: bounded above
+[STATUS] :: PASS
+[DETAIL] :: (+0.70 ⊕ +0.70) = +0.9396, bounded=True, sign_correct=True
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-014
+[PREV_HASH] :: 0ec3615f097036dec9c5a1fadb530b2eba8334b74922899979967690b200ab14
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Two_restrictive_treaties:_bounded_below.solace
+Hash (SHA256): 917f53affd862a9f0ac3393ff90edba5761ca8502291c44cc8836d2bd8a5cfc7
+Chain ID: INTL-LAW-VERIFY-20260320-015
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Two restrictive treaties: bounded below
+[STATUS] :: PASS
+[DETAIL] :: (-0.70 ⊕ -0.70) = -0.9396, bounded=True, sign_correct=True
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-015
+[PREV_HASH] :: c83332f81f1b4c116dc51b5b2b7722385cfda77d8ae1a6591ce4cf419d4d5d9b
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.SC_veto_structure:_1_permanent_vs_9_non-.solace
+Hash (SHA256): 8082339c416e8815ef1f258fbc9b1e60b4fd5248e7e0e8173ab1c6a5c3f5cb5a
+Chain ID: INTL-LAW-VERIFY-20260320-016
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: SC veto structure: 1 permanent vs 9 non-permanent
+[STATUS] :: PASS
+[DETAIL] :: (-0.95 ⊕ +0.85) = -0.5195, bounded=True, sign_correct=True
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-016
+[PREV_HASH] :: 917f53affd862a9f0ac3393ff90edba5761ca8502291c44cc8836d2bd8a5cfc7
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.jus_cogens_dominates_un_charter.solace
+Hash (SHA256): 77e5b47603ac6d3d23251e12ed6810489808daeff6292105e0b5c3d696d7f2aa
+Chain ID: INTL-LAW-VERIFY-20260320-017
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: jus_cogens dominates un_charter
+[STATUS] :: PASS
+[DETAIL] :: jus_cogens(-0.95) ⊕ un_charter(+0.85) = -0.5195
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-017
+[PREV_HASH] :: 8082339c416e8815ef1f258fbc9b1e60b4fd5248e7e0e8173ab1c6a5c3f5cb5a
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.un_charter_dominates_treaty.solace
+Hash (SHA256): 216887bd1bc5227765ca95146aea6282551c31571f4adad7d4b0412f435616e3
+Chain ID: INTL-LAW-VERIFY-20260320-018
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: un_charter dominates treaty
+[STATUS] :: PASS
+[DETAIL] :: un_charter(-0.85) ⊕ treaty(+0.7) = -0.3704
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-018
+[PREV_HASH] :: 77e5b47603ac6d3d23251e12ed6810489808daeff6292105e0b5c3d696d7f2aa
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.treaty_dominates_custom.solace
+Hash (SHA256): fc09b9e8b50f9cf1a1b28634eacffb0d8eaff959fba418744ad5a389cf8335ba
+Chain ID: INTL-LAW-VERIFY-20260320-019
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: treaty dominates custom
+[STATUS] :: PASS
+[DETAIL] :: treaty(-0.7) ⊕ custom(+0.55) = -0.2439
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-019
+[PREV_HASH] :: 216887bd1bc5227765ca95146aea6282551c31571f4adad7d4b0412f435616e3
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.custom_dominates_general_principle.solace
+Hash (SHA256): a12136b429e87705117cbfdcfef0e6e2eea2b9390386694b4afbf6f0b3494504
+Chain ID: INTL-LAW-VERIFY-20260320-020
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: custom dominates general_principle
+[STATUS] :: PASS
+[DETAIL] :: custom(-0.55) ⊕ general_principle(+0.4) = -0.1923
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-020
+[PREV_HASH] :: fc09b9e8b50f9cf1a1b28634eacffb0d8eaff959fba418744ad5a389cf8335ba
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.general_principle_dominates_judicial_dec.solace
+Hash (SHA256): 627655f5266477a1ef6bd9e7db2fc85083bfd45e2e0add89cab17dd9cb519cd1
+Chain ID: INTL-LAW-VERIFY-20260320-021
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: general_principle dominates judicial_decision
+[STATUS] :: PASS
+[DETAIL] :: general_principle(-0.4) ⊕ judicial_decision(+0.25) = -0.1667
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-021
+[PREV_HASH] :: a12136b429e87705117cbfdcfef0e6e2eea2b9390386694b4afbf6f0b3494504
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.judicial_decision_dominates_doctrine.solace
+Hash (SHA256): 358d73945ff21ff38dc1ee9d79acff58087dca0be07d63a8ab2fe926a3c75383
+Chain ID: INTL-LAW-VERIFY-20260320-022
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: judicial_decision dominates doctrine
+[STATUS] :: PASS
+[DETAIL] :: judicial_decision(-0.25) ⊕ doctrine(+0.1) = -0.1538
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-022
+[PREV_HASH] :: 627655f5266477a1ef6bd9e7db2fc85083bfd45e2e0add89cab17dd9cb519cd1
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.P5_fraction_=_1_q.solace
+Hash (SHA256): 79a9c5155dc2b1dbb635fc89351eadba4369cfd69c2633a2c9decd737c37d523
+Chain ID: INTL-LAW-VERIFY-20260320-023
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: P5 fraction = 1/q
+[STATUS] :: PASS
+[DETAIL] :: 5/15 = 0.3333 vs 1/3 = 0.3333
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-023
+[PREV_HASH] :: 358d73945ff21ff38dc1ee9d79acff58087dca0be07d63a8ab2fe926a3c75383
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Non-P5_fraction_=_bridge_factor_(q-1)_q.solace
+Hash (SHA256): 067269e6ea21f1d8ad7cf01c1a8a05ba26026d65c6edc743ad9a3a160801646c
+Chain ID: INTL-LAW-VERIFY-20260320-024
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Non-P5 fraction = bridge factor (q-1)/q
+[STATUS] :: PASS
+[DETAIL] :: 10/15 = 0.6667 vs 0.6667
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-024
+[PREV_HASH] :: 79a9c5155dc2b1dbb635fc89351eadba4369cfd69c2633a2c9decd737c37d523
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: law.Vote_threshold_=_q²_C(6,2).solace
+Hash (SHA256): 4962e6fb8e6a006960c421381d9d9e66fc5f93f4e27e22fbd8c036501d4690e9
+Chain ID: INTL-LAW-VERIFY-20260320-025
+
+[EVENT] :: CLAIM_VERIFICATION
+[TIMESTAMP] :: 2026-03-20T13:34:57Z
+[CLAIM] :: Vote threshold = q²/C(6,2)
+[STATUS] :: PASS
+[DETAIL] :: 9/15 = 0.6000 vs 3²/15 = 0.6000
+[AUTHOR] :: Stu Art
+[ORCID] :: 0009-0004-8489-0449
+[ORCID_URI] :: https://orcid.org/0009-0004-8489-0449
+[AUTHOR_GITHUB] :: WpOpenClaw
+[CHAIN ID] :: INTL-LAW-VERIFY-20260320-025
+[PREV_HASH] :: 067269e6ea21f1d8ad7cf01c1a8a05ba26026d65c6edc743ad9a3a160801646c
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
+
+# Chain integrity: VALID

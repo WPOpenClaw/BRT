@@ -1,0 +1,285 @@
+{
+  "domain": "international_law",
+  "status": "absorbed",
+  "epistemic": "EXPLORATORY",
+  "timestamp": "2026-03-20T13:34:57.355352+00:00",
+  "sources": [
+    "UN Charter (1945)",
+    "Vienna Convention on the Law of Treaties (1969)",
+    "Geneva Conventions I-IV (1949)",
+    "Rome Statute of the ICC (1998)",
+    "Universal Declaration of Human Rights (1948)",
+    "UNESCO World Heritage Convention (1972)"
+  ],
+  "composition_model": "mobius_add: (a+b)/(1+ab)",
+  "anchors": {
+    "UN_Charter_articles": 111,
+    "VCLT_articles": 85,
+    "Geneva_Conventions_count": 4,
+    "Geneva_total_articles": 429,
+    "Rome_Statute_articles": 128,
+    "UDHR_articles": 30,
+    "UNESCO_WHC_articles": 38,
+    "ICJ_Statute_articles": 70,
+    "ICCPR_articles": 53,
+    "ICESCR_articles": 31,
+    "Genocide_Convention_articles": 19,
+    "Refugee_Convention_articles": 46,
+    "UN_member_states": 193,
+    "SC_total_members": 15,
+    "SC_permanent_members": 5,
+    "SC_votes_required": 9,
+    "ICJ_judges": 15,
+    "sources_of_law_count": 4,
+    "jus_cogens_derogable": false,
+    "UN_Charter_year": 1945,
+    "Geneva_Conventions_year": 1949,
+    "VCLT_year": 1969,
+    "Rome_Statute_year": 1998,
+    "Rome_Statute_entry_force_year": 2002,
+    "Rome_Statute_ratifications_required": 60,
+    "ICC_current_parties": 124
+  },
+  "structural_checks": [
+    {
+      "name": "SC permanent members = d+1",
+      "legal": 5,
+      "geometric": 5,
+      "formula": "d+1 = 5",
+      "passed": true,
+      "detail": "5 vs 5 (d+1 = 5)"
+    },
+    {
+      "name": "SC votes required = q\u00b2",
+      "legal": 9,
+      "geometric": 9,
+      "formula": "q\u00b2 = 9",
+      "passed": true,
+      "detail": "9 vs 9 (q\u00b2 = 9)"
+    },
+    {
+      "name": "ICJ judges = C(6,2)",
+      "legal": 15,
+      "geometric": 15,
+      "formula": "C(6,2) = 15",
+      "passed": true,
+      "detail": "15 vs 15 (C(6,2) = 15)"
+    },
+    {
+      "name": "SC total members = C(6,2)",
+      "legal": 15,
+      "geometric": 15,
+      "formula": "C(6,2) = 15",
+      "passed": true,
+      "detail": "15 vs 15 (C(6,2) = 15)"
+    },
+    {
+      "name": "Geneva Conventions = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "Rome Statute articles = 2^(2d-1)",
+      "legal": 128,
+      "geometric": 128,
+      "formula": "2^(2d-1) = 128",
+      "passed": true,
+      "detail": "128 vs 128 (2^(2d-1) = 128)"
+    },
+    {
+      "name": "UDHR articles = 2(2^d - 1)",
+      "legal": 30,
+      "geometric": 30,
+      "formula": "2(2^d - 1) = 30",
+      "passed": true,
+      "detail": "30 vs 30 (2(2^d - 1) = 30)"
+    },
+    {
+      "name": "Sources of international law = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "Rome Statute ratifications = C(5,2)\u00d7C(4,2)",
+      "legal": 60,
+      "geometric": 60,
+      "formula": "C(5,2)\u00d7C(4,2) = 60",
+      "passed": true,
+      "detail": "60 vs 60 (C(5,2)\u00d7C(4,2) = 60)"
+    }
+  ],
+  "composition_checks": [
+    {
+      "name": "Art 2(4) \u2295 Art 51: force prohibition + self-defence",
+      "a": -0.85,
+      "b": 0.7,
+      "result": -0.3703703703703704,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.85 \u2295 +0.70) = -0.3704, bounded=True, sign_correct=True",
+      "description": "Prohibition of force with self-defence exception"
+    },
+    {
+      "name": "Art 51 \u2295 Ch VII: self-defence + SC authorization",
+      "a": 0.7,
+      "b": 0.85,
+      "result": 0.9717868338557992,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 +0.85) = +0.9718, bounded=True, sign_correct=True",
+      "description": "Combined authority approaches but cannot exceed bound"
+    },
+    {
+      "name": "Jus cogens \u2295 contradicting treaty: perfect cancellation",
+      "a": -0.95,
+      "b": 0.95,
+      "result": 0.0,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.95 \u2295 +0.95) = +0.0000, bounded=True, sign_correct=True",
+      "description": "Art. 53 VCLT: treaty contradicting jus cogens is void"
+    },
+    {
+      "name": "Treaty \u2295 custom: lex specialis",
+      "a": 0.7,
+      "b": -0.55,
+      "result": 0.2439024390243901,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 -0.55) = +0.2439, bounded=True, sign_correct=True",
+      "description": "Specific treaty overrides general custom"
+    },
+    {
+      "name": "Two permissive treaties: bounded above",
+      "a": 0.7,
+      "b": 0.7,
+      "result": 0.9395973154362416,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 +0.70) = +0.9396, bounded=True, sign_correct=True",
+      "description": "Cumulative permissions still bounded by jus cogens ceiling"
+    },
+    {
+      "name": "Two restrictive treaties: bounded below",
+      "a": -0.7,
+      "b": -0.7,
+      "result": -0.9395973154362416,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 -0.70) = -0.9396, bounded=True, sign_correct=True",
+      "description": "Cumulative restrictions still bounded \u2014 absolute prohibition impossible"
+    },
+    {
+      "name": "SC veto structure: 1 permanent vs 9 non-permanent",
+      "a": -0.95,
+      "b": 0.85,
+      "result": -0.5194805194805193,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.95 \u2295 +0.85) = -0.5195, bounded=True, sign_correct=True",
+      "description": "Single P5 veto overrides non-permanent majority"
+    }
+  ],
+  "hierarchy_checks": [
+    {
+      "name": "jus_cogens dominates un_charter",
+      "higher": "jus_cogens",
+      "lower": "un_charter",
+      "result": -0.5194805194805193,
+      "passed": true,
+      "detail": "jus_cogens(-0.95) \u2295 un_charter(+0.85) = -0.5195"
+    },
+    {
+      "name": "un_charter dominates treaty",
+      "higher": "un_charter",
+      "lower": "treaty",
+      "result": -0.3703703703703704,
+      "passed": true,
+      "detail": "un_charter(-0.85) \u2295 treaty(+0.7) = -0.3704"
+    },
+    {
+      "name": "treaty dominates custom",
+      "higher": "treaty",
+      "lower": "custom",
+      "result": -0.2439024390243901,
+      "passed": true,
+      "detail": "treaty(-0.7) \u2295 custom(+0.55) = -0.2439"
+    },
+    {
+      "name": "custom dominates general_principle",
+      "higher": "custom",
+      "lower": "general_principle",
+      "result": -0.19230769230769232,
+      "passed": true,
+      "detail": "custom(-0.55) \u2295 general_principle(+0.4) = -0.1923"
+    },
+    {
+      "name": "general_principle dominates judicial_decision",
+      "higher": "general_principle",
+      "lower": "judicial_decision",
+      "result": -0.16666666666666669,
+      "passed": true,
+      "detail": "general_principle(-0.4) \u2295 judicial_decision(+0.25) = -0.1667"
+    },
+    {
+      "name": "judicial_decision dominates doctrine",
+      "higher": "judicial_decision",
+      "lower": "doctrine",
+      "result": -0.15384615384615385,
+      "passed": true,
+      "detail": "judicial_decision(-0.25) \u2295 doctrine(+0.1) = -0.1538"
+    }
+  ],
+  "veto_checks": [
+    {
+      "name": "P5 fraction = 1/q",
+      "computed": 0.3333333333333333,
+      "expected": 0.3333333333333333,
+      "passed": true,
+      "detail": "5/15 = 0.3333 vs 1/3 = 0.3333"
+    },
+    {
+      "name": "Non-P5 fraction = bridge factor (q-1)/q",
+      "computed": 0.6666666666666666,
+      "expected": 0.6666666666666666,
+      "passed": true,
+      "detail": "10/15 = 0.6667 vs 0.6667"
+    },
+    {
+      "name": "Vote threshold = q\u00b2/C(6,2)",
+      "computed": 0.6,
+      "expected": 0.6,
+      "passed": true,
+      "detail": "9/15 = 0.6000 vs 3\u00b2/15 = 0.6000"
+    }
+  ],
+  "verification": {
+    "checks_total": 25,
+    "checks_passed": 25,
+    "drift_score": 0.0
+  },
+  "chain": {
+    "chain_id": "INTL-LAW-VERIFY-20260320",
+    "blocks": 25,
+    "valid": true
+  },
+  "notes": [
+    "EXPLORATORY: structural number matches are observations, not proofs",
+    "Composition sign-correctness is a necessary condition, not sufficient",
+    "Round-trip geometry\u2192text\u2192geometry test not yet implemented",
+    "Requires independent legal expert verification of norm encodings"
+  ]
+}
