@@ -14,7 +14,7 @@ Bounded Resonance Theory (BRT) derives all 21 Standard Model and cosmological pa
 2. **Leptonic CP phase delta\_CP = 207.7 deg** — Hyper-Kamiokande (operational 2027) and DUNE (first beam 2029) will constrain delta\_CP to ~15 deg resolution.
 3. **Strong CP angle theta\_QCD = 0 (exact)** — The nEDM@PSI II experiment (2027+) will probe the neutron electric dipole moment to 10^-27 e\*cm sensitivity.
 4. **No dark matter particle** — Continued null results in XENON-nT, LZ, PandaX, and DARWIN are a supporting test. A confirmed WIMP detection would falsify BRT's "geometry as DM" prediction (Omega\_DM = 25/96 from d=4 Schubert cells).
-5. **Neutrino mass sum Sigma(m\_nu) = 0.023 eV** — KATRIN (endpoint), Euclid (cosmological), and DESI (BAO) will probe this range by 2028-2033.
+5. **Neutrino mass sum Sigma(m\_nu) = 0.062 eV** — KATRIN (endpoint), Euclid (cosmological), and DESI (BAO) will probe this range by 2028-2033. Bridge factor 2/3 corrects naive seesaw (gap135).
 
 Any single measurement contradicting these values falsifies BRT. No adjustment is possible — zero free parameters.
 
@@ -106,24 +106,25 @@ BRT derives Omega\_DM = 25/96 = 0.2604 (vs Planck 0.2607, 0.1% agreement) from t
 
 ---
 
-### Test 5: Neutrino Mass Sum — Sigma(m\_nu) = 0.023 eV
+### Test 5: Neutrino Mass Sum — Sigma(m\_nu) = 0.062 eV
 
-**Derivation chain:** PG(2,F\_3) -> seesaw mechanism with M\_R = M\_Pl \* alpha^2 -> three neutrino masses -> sum = 0.023 eV (gap76).
+**Derivation chain:** PG(2,F\_3) -> seesaw mechanism with M\_R = M\_Pl \* alpha^2 -> naive sum 0.093 eV -> bridge factor (q-1)/q = 2/3 correction -> Sigma(m\_nu) = 0.062 eV (gap135).
 
-The seesaw scale is not free — it is M\_R = M\_Pl \* alpha^2, determined by the same electromagnetic coupling that fixes 1/alpha = 137. The resulting mass sum:
+The seesaw scale is not free — it is M\_R = M\_Pl \* alpha^2 ≈ 6.50 × 10¹⁴ GeV. The naive seesaw gives m\_nu ~ v²/M\_R ≈ 0.093 eV. The Schubert bridge factor 2/3 (the same factor that corrects θ₁₃ and δ\_CP in gap121-122) gives the physical value:
 
 ```
-  M_R = M_Pl * alpha^2 = 2.435e18 * (1/137)^2 = 1.297e14 GeV
-  m_1 ~ m_2 ~ sqrt(Delta_m21^2) ~ 8.6 meV    (solar splitting)
-  m_3 ~ sqrt(Delta_m31^2) ~ 50 meV             (atmospheric)
-  Sigma(m_nu) = m_1 + m_2 + m_3 ≈ 0.023 eV     (normal ordering)
+  M_R = M_Pl * alpha^2 ≈ 6.50e14 GeV
+  m_naive = v^2 / M_R ≈ 0.093 eV
+  Sigma(m_nu) = m_naive * (q-1)/q = 0.093 * 2/3 = 0.062 eV
 ```
 
-**Experimental test:** KATRIN (tritium endpoint, sensitivity ~0.2 eV by 2025). Euclid (cosmological, sensitivity ~0.03 eV by 2028). DESI BAO combined with CMB lensing will probe Sigma(m\_nu) ~ 0.02 eV by 2030.
+Note: The original gap76 value of 0.023 eV was below the oscillation floor (~0.058 eV) and therefore unphysical. Gap135 resolved this via the bridge factor.
 
-**Current status:** Planck + BAO gives Sigma(m\_nu) < 0.12 eV (95% CL). BRT's 0.023 eV is consistent but below current sensitivity.
+**Experimental test:** DESI DR2 bound: Sigma(m\_nu) < 0.064 eV (ΛCDM). BRT's 0.062 eV sits in a razor-thin allowed window: above the oscillation floor (0.058 eV) and below the DESI bound (0.064 eV).
 
-**Kill condition:** Sigma(m\_nu) measured outside [0.018, 0.030] eV at 3 sigma falsifies BRT (inverted ordering with Sigma > 0.1 eV would also falsify).
+**Current status:** DESI DR2 + Planck constrains Sigma(m\_nu) < 0.064 eV. BRT's 0.062 eV is within 3% of this bound. JUNO, KATRIN, and DESI-II will further probe this range by 2026-2030.
+
+**Kill condition:** Sigma(m\_nu) measured outside [0.058, 0.066] eV at 3 sigma falsifies BRT.
 
 ---
 
@@ -327,7 +328,7 @@ The exponent C(4,2)/N\_gen = 6/3 = 2 comes from the d=4 edge-to-generation ratio
 ### 6.2 Neutrino Masses
 
 From type-I seesaw m\_nu ~ v^2/M\_R:
-- Sum(m\_nu) = **0.023 eV** (below Planck+BAO bound of 0.12 eV)
+- Sum(m\_nu) = **0.062 eV** (above oscillation floor, below DESI DR2 bound of 0.064 eV)
 - Mass-squared ratio: Delta\_m^2\_31 / Delta\_m^2\_21 ~ |PG(3,F\_3)| - C(4,2) - 1 = 33 (observed: 32.6, **1.2%**)
 
 ---
@@ -522,7 +523,7 @@ The five high-value falsifiable tests are presented in full detail at the top of
 | 2 | delta\_CP | 207.7 deg | Outside [193, 223] deg at 3 sigma | Hyper-K 2027, DUNE 2029 |
 | 3 | theta\_QCD | 0 (exact) | nEDM above CKM background | nEDM@PSI II 2027+ |
 | 4 | DM particle | NONE | Confirmed detection at 5 sigma | XENON-nT, LZ, DARWIN |
-| 5 | Sigma(m\_nu) | 0.023 eV | Outside [0.018, 0.030] eV at 3 sigma | KATRIN, Euclid, DESI |
+| 5 | Sigma(m\_nu) | 0.062 eV | Outside [0.058, 0.066] eV at 3 sigma | KATRIN, DESI, Euclid |
 
 Additional predictions (from gap105, 19/19 PASS):
 

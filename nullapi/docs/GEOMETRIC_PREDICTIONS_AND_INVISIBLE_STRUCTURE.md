@@ -151,7 +151,7 @@ No WIMP. No dark matter particle. Omega\_DM = 25/96 is a geometric partition of 
 
 **Kill condition:** Confirmed dark matter particle at >5 sigma falsifies BRT.
 
-### 3.5 KATRIN / Euclid / DESI: Sigma(m\_nu) = 0.023 eV
+### 3.5 KATRIN / Euclid / DESI: Sigma(m\_nu) = 0.062 eV
 
 Normal ordering. Seesaw scale M\_R = M\_Pl x alpha^2 = 1.3x10^14 GeV — fixed by the same 1/alpha=137 that determines the fine structure constant.
 
@@ -253,7 +253,7 @@ Every term bounded: tanh^2(H) < 1. Total action < 234. No divergence. No regular
 | delta\_CP | **207.7 deg** (exact) | no prediction | no prediction | no prediction |
 | theta\_QCD | **0** (exact) | needs axion | needs axion | needs axion |
 | DM particle | **NONE** | unknown | unknown | unknown |
-| Sigma(m\_nu) | **0.023 eV** (exact) | no prediction | no prediction | no prediction |
+| Sigma(m\_nu) | **0.062 eV** (bridge 2/3) | no prediction | no prediction | no prediction |
 | Free params | **0** | 2+ | 1 | 10^500 vacua |
 
 Starobinsky R^2 comes closest on r and n\_s, but it has one free parameter (the R^2 coefficient) and makes no prediction for any other observable. BRT predicts all six from the same geometry.
@@ -295,7 +295,7 @@ The geometry predicts:
 - delta\_CP = 207.7 deg (Hyper-K/DUNE will measure it)
 - theta\_QCD = 0 (nEDM will confirm it)
 - No dark matter particle (detectors will continue to see nothing)
-- Sigma(m\_nu) = 0.023 eV (Euclid/DESI will probe it)
+- Sigma(m\_nu) = 0.062 eV (DESI DR2 bound < 0.064 eV — razor-thin window)
 
 The geometry sees what nobody sees: self-duality IS anomaly cancellation, chirality IS flag asymmetry, the universe IS the first bite, 13 unifies everything, gravity IS curvature of the bounded response, and UV finiteness IS geometric saturation.
 

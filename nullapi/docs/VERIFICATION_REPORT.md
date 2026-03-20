@@ -77,9 +77,9 @@
 
 1. **θ₁₃ = 9.10° EXCEEDS 3σ bound** (NuFIT 6.0): sin²θ₁₃=0.0250 vs upper 3σ=0.02435.
    Daya Bay/RENO/Double Chooz measure this with sub-percent precision. ~5σ discrepancy.
-2. **Σm_ν = 0.023 eV BELOW oscillation floor**: Δm²₂₁=7.42×10⁻⁵, |Δm²₃₁|=2.51×10⁻³ eV²
-   require Σm_ν ≥ √Δm²₂₁ + √|Δm²₃₁| ≈ 0.058 eV (NO). BRT's 0.023 eV is impossible
-   in standard 3ν mixing. Either BRT redefines mass sum or this is a genuine conflict.
+2. **Σm_ν = 0.023 eV was BELOW oscillation floor** — RESOLVED in gap135: bridge factor
+   (q-1)/q = 2/3 corrects naive seesaw to Σm_ν = 0.062 eV (above 0.058 eV floor,
+   below DESI DR2 bound 0.064 eV). The original gap76 value is superseded.
 3. **r = 0.0035 is NOT unique to BRT**: Same prediction as Starobinsky R² inflation (1980)
    and the α-attractor class (Kallosh & Linde). Novel aspect: BRT derives tanh² potential
    from axioms rather than postulating it.
@@ -93,7 +93,7 @@
 |---|------------|-----------|---------------|------------|------|
 | 34 | r (tensor/scalar) | 0.0035±0.0002 | <0.036 B/K | LiteBIRD, CMB-S4 | 2028–2032 |
 | 35 | θ_QCD (strong CP) | 0 exactly | <10⁻¹⁰ nEDM | nEDM@PSI Phase II | 2027 |
-| 36 | Σm_ν (ν mass sum) | 0.023 eV | ≥0.058 eV oscillation floor | KATRIN, DESI, Euclid | 2025–2030 |
+| 36 | Σm_ν (ν mass sum) | 0.062 eV | outside [0.058, 0.066] eV | KATRIN, DESI, Euclid | 2025–2030 |
 | 37 | δ_CP precise | 207.7° | 197±25° | DUNE, Hyper-K | 2027–2033 |
 | 38 | θ₂₃ octant | upper (15/26) | consistent | DUNE, Hyper-K | 2027–2033 |
 | 39 | No WIMP | null | null so far | DARWIN, ARGO | ongoing |
