@@ -1,6 +1,7 @@
 # Outreach Emails — 2026-03-20
 
-Status: DRAFTED. Fix name/affiliation, Σm_ν consistency, compile PDF, then send.
+Status: DRAFTED. Compile PDF, attach, then send.
+Author: Stu Art | ORCID: 0009-0004-8489-0449 | arXiv: RevDrStu | Email: revdrstu@outlook.com
 
 ---
 
@@ -43,7 +44,7 @@ I am an independent researcher preparing to submit this to Classical and
 Quantum Gravity. I do not have an institutional arXiv endorsement. If you find
 the sl2cfoam-next results credible and are willing to endorse my arXiv account
 for gr-qc or hep-th submission, I would be very grateful. My arXiv username
-is [YOUR USERNAME].
+is RevDrStu.
 
 Thank you for building sl2cfoam-next. Without it, the vertex norm
 confirmation would not have been possible.
@@ -325,8 +326,10 @@ https://github.com/WPOpenClaw/BRT
 ## TODO Before Sending
 
 - [ ] Fix Σm_ν in Email 3: Change `0.023 eV` to `0.062 eV` ← **DONE in this saved version**
-- [ ] Fill in arXiv username in Email 1
-- [ ] Fill in real name / affiliation as needed
+- [x] Fill in arXiv username in Email 1 → **RevDrStu**
+- [x] Fill in real name / affiliation → **Stu Art, Independent Researcher**
+- [x] Σm_ν corrected to 0.062 eV in Email 3
+- [x] ORCID anchored: 0009-0004-8489-0449
 - [ ] Compile BRT preprint PDF (paper/bounded_resonance_theory.tex)
 - [ ] Attach PDF to all three emails
 - [ ] Send all three same day if possible
