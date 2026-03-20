@@ -265,6 +265,13 @@ TIERS = {
         ("gap181_sl2cfoam_geometric_closure.py", "Gap 181: SL2C foam geometric closure (50/50)", 0.5),
         ("gap182_hydrogen_helium_geometric_compression.py", "Gap 182: H/He geometric compression", 0.3),
         ("gap183_precision_geometric_orchestrator.py", "Gap 183: 128-bit geometric orchestrator (51/51)", 0.5),
+        ("gap184_dimensional_stress_test.py", "Gap 184: Dimensional stress test (24/24)", 0.3),
+        ("gap185_observer_dimension_collapse.py", "Gap 185: Observer dimension collapse (25/25)", 0.3),
+        ("gap186_seti_observer_signatures.py", "Gap 186: SETI observer signatures (27/27)", 0.3),
+        ("gap187_qubit_register_observer.py", "Gap 187: Observer completion d=11 (74/74)", 0.5),
+        ("gap188_bounded_softmax_orchestrator.py", "Gap 188: Bounded softmax orchestrator (61/61)", 0.5),
+        ("gap177_reanchor_truth_library.py", "Gap 177r: Reanchor truth library (46/46)", 0.3),
+        ("gap178_complete_glyph_audit.py", "Gap 178a: Complete glyph audit (69/69)", 0.5),
     ],
     "moderate": [
         ("gap6_emcee.py",          "Gap 6: MCMC constraints (57 data points)",  5.0),
