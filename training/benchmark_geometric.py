@@ -19,11 +19,6 @@ USAGE:
 
 import argparse
 import json
-import math
-import os
-import re
-import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -309,7 +304,6 @@ def evaluate_model(checkpoint_path, quick=False):
         }
         results_by_tier[item["tier"]].append(result)
 
-        tier_label = ["", "RECALL", "INTERPOLATION", "EXTRAPOLATION"][item["tier"]]
         status = "PASS" if is_correct else "FAIL"
         print(f"  [{status}] T{item['tier']} {item['id']}: {generated[:80]}...")
 
@@ -402,11 +396,11 @@ def compare_all():
         print(f" {gap:<15.0%}", end="")
     print()
 
-    print(f"\n  INTERPRETATION:")
-    print(f"  - If all modes get ~100% on T1: memorization works (expected)")
-    print(f"  - If bounded/hybrid beat standard on T2+T3: geometry helps")
-    print(f"  - If bounded gets ~100% on T3: model reads geometry, not facts")
-    print(f"  - Smallest T1-T3 gap = best geometric generalization")
+    print("\n  INTERPRETATION:")
+    print("  - If all modes get ~100% on T1: memorization works (expected)")
+    print("  - If bounded/hybrid beat standard on T2+T3: geometry helps")
+    print("  - If bounded gets ~100% on T3: model reads geometry, not facts")
+    print("  - Smallest T1-T3 gap = best geometric generalization")
 
     # Save
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)

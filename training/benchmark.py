@@ -22,10 +22,6 @@ USAGE:
 
 import argparse
 import json
-import math
-import os
-import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -556,7 +552,7 @@ def compare_all():
     print(f"\n  Saved: {comparison_path}")
 
     # Verdict
-    print(f"\n  VERDICT:")
+    print("\n  VERDICT:")
     if "bounded" in all_results and "standard" in all_results:
         b = all_results["bounded"]["summary"]
         s = all_results["standard"]["summary"]
@@ -570,7 +566,7 @@ def compare_all():
         if b["global_max_token_prob"] < s["global_max_token_prob"]:
             print(f"    Max confidence reduced: {s['global_max_token_prob']:.4f} → {b['global_max_token_prob']:.4f}")
         else:
-            print(f"    Max confidence NOT reduced (bounded may need more training)")
+            print("    Max confidence NOT reduced (bounded may need more training)")
 
         if b["constant_accuracy"] >= s["constant_accuracy"] - 0.05:
             print(f"    Accuracy preserved: {b['constant_accuracy']:.1%} vs {s['constant_accuracy']:.1%}")

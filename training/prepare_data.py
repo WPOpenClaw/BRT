@@ -21,7 +21,6 @@ import json
 import math
 import os
 import random
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -360,7 +359,7 @@ def main():
         for p in all_pairs
     )
     print(f"  Estimated tokens: ~{total_tokens_est:,} words")
-    print(f"  (Multiply by ~1.3 for subword tokens)")
+    print("  (Multiply by ~1.3 for subword tokens)")
     print()
     print("  Done.")
 
