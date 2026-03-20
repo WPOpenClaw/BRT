@@ -34,8 +34,8 @@ CORE_SCRIPTS=(
     gap37_lie_algebra.py
     gap51_z118_pascal_identity.py
     gap56_dual137_uniqueness.py
-    gap58_weinberg_projective.py
-    gap85_lagrangian_zero_param.py
+    gap58_weinberg_d4.py
+    gap85_brt_lagrangian.py
     gap90_gauge_geometry.py
     gap94_gauge_dynamics.py
     gap95_fermion_emergence.py
