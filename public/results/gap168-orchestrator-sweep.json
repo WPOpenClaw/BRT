@@ -9,11 +9,11 @@
     "total": 30
   },
   "discovery": {
-    "total_scripts_on_disk": 214,
+    "total_scripts_on_disk": 219,
     "registered_in_pipeline": 212,
-    "unregistered_count": 2,
-    "with_json_results": 194,
-    "without_json_results": 20,
+    "unregistered_count": 7,
+    "with_json_results": 197,
+    "without_json_results": 22,
     "missing_json_scripts": [
       "gap106_drake_brt_geometric.py",
       "gap107_fe_target_selection.py",
@@ -33,19 +33,21 @@
       "gap181_sl2cfoam_geometric_closure.py",
       "gap182_hydrogen_helium_geometric_compression.py",
       "gap183_precision_geometric_orchestrator.py",
+      "gap187_qubit_register_observer.py",
+      "gap188_bounded_softmax_orchestrator.py",
       "gap25_iron_unified.py",
       "gap4_desi_mcmc.py"
     ]
   },
   "harvest": {
-    "total_tests_passed": 3515,
-    "total_tests_total": 3515,
+    "total_tests_passed": 3577,
+    "total_tests_total": 3577,
     "pass_rate_pct": 100.0,
-    "unique_constants": 413
+    "unique_constants": 438
   },
   "consistency": {
-    "constants_checked_multi_source": 28,
-    "consistent": 18,
+    "constants_checked_multi_source": 29,
+    "consistent": 19,
     "conflicts": 10,
     "conflict_details": [
       {
@@ -435,7 +437,7 @@
     ]
   },
   "coverage": {
-    "domains_found": 86,
+    "domains_found": 91,
     "expected_covered": 12,
     "expected_uncovered": [],
     "sm_cosmo_params_covered": 19,
@@ -454,6 +456,36 @@
     {
       "type": "unregistered",
       "script": "gap178_complete_glyph_audit.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap184_dimensional_stress_test.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap185_observer_dimension_collapse.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap186_seti_observer_signatures.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap187_qubit_register_observer.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap188_bounded_softmax_orchestrator.py",
       "severity": "LOW",
       "detail": "On disk but not in pipeline TIERS"
     },
@@ -567,13 +599,13 @@
     },
     {
       "type": "missing_json",
-      "script": "gap25_iron_unified.py",
+      "script": "gap187_qubit_register_observer.py",
       "severity": "MEDIUM",
       "detail": "No JSON result file found"
     },
     {
       "type": "missing_json",
-      "script": "gap4_desi_mcmc.py",
+      "script": "gap188_bounded_softmax_orchestrator.py",
       "severity": "MEDIUM",
       "detail": "No JSON result file found"
     },
@@ -639,16 +671,16 @@
     }
   ],
   "holes_summary": {
-    "total": 32,
+    "total": 37,
     "HIGH": 10,
     "MEDIUM": 20,
-    "LOW": 2
+    "LOW": 7
   },
   "epistemic_quad": {
     "existence": {
       "manifest_scripts_found": 41,
       "manifest_total": 43,
-      "total_tests": 3515,
+      "total_tests": 3577,
       "pass_rate": 100.0
     },
     "uniqueness": {

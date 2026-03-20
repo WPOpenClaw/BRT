@@ -6,7 +6,7 @@
   "seed": 42,
   "identity": "DeltaW = tanh(eta * grad_L)",
   "sigma_threshold": 2.65,
-  "total_wall_clock_s": 5.6,
+  "total_wall_clock_s": 3.5,
   "rosenbrock_safe": {
     "lr": 0.001,
     "results": {
@@ -94,7 +94,7 @@
         "max_update": 0.042300227010437105,
         "instability_events": 0,
         "precision_switches": 0,
-        "wall_clock_s": 0.634,
+        "wall_clock_s": 0.44,
         "loss_curve": [
           0.6782065261567316,
           0.36775767971556755,
@@ -412,7 +412,7 @@
         "max_update": 0.042300227010437105,
         "instability_events": 0,
         "precision_switches": 0,
-        "wall_clock_s": 0.682,
+        "wall_clock_s": 0.468,
         "loss_curve": [
           0.6782065261567316,
           0.36775767971556755,
@@ -730,7 +730,7 @@
         "max_update": 0.04227501565945464,
         "instability_events": 0,
         "precision_switches": 0,
-        "wall_clock_s": 0.593,
+        "wall_clock_s": 0.382,
         "loss_curve": [
           0.6782065261567316,
           0.36776001092250904,
@@ -1053,7 +1053,7 @@
         "max_update": 3.4993954298072527,
         "instability_events": 0,
         "precision_switches": 3,
-        "wall_clock_s": 0.576,
+        "wall_clock_s": 0.42,
         "loss_curve": [
           0.6782065261567316,
           0.31323012759920266,
@@ -1371,7 +1371,7 @@
         "max_update": 2.0,
         "instability_events": 0,
         "precision_switches": 3,
-        "wall_clock_s": 0.664,
+        "wall_clock_s": 0.42,
         "loss_curve": [
           0.6782065261567316,
           0.3077059124597654,
@@ -1689,7 +1689,7 @@
         "max_update": 0.9973449697121443,
         "instability_events": 0,
         "precision_switches": 2,
-        "wall_clock_s": 0.631,
+        "wall_clock_s": 0.422,
         "loss_curve": [
           0.6782065261567316,
           0.3130157915132547,
