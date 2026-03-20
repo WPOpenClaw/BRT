@@ -271,6 +271,7 @@ TIERS = {
         ("gap187_qubit_register_observer.py", "Gap 187: Observer completion d=11 (74/74)", 0.5),
         ("gap188_bounded_softmax_orchestrator.py", "Gap 188: Bounded softmax orchestrator (61/61)", 0.5),
         ("gap189_null_vertex_chain.py", "Gap 189: Null vertex chain (33/33)", 0.5),
+        ("gap190_python_absorption.py", "Gap 190: Python absorption (28/28)", 0.3),
         ("gap177_reanchor_truth_library.py", "Gap 177r: Reanchor truth library (46/46)", 0.3),
         ("gap178_complete_glyph_audit.py", "Gap 178a: Complete glyph audit (69/69)", 0.5),
     ],
