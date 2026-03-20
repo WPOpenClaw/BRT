@@ -258,11 +258,11 @@ Null vertex exclusion: (2^d−1)/2^d = 15/16 of PG(2,F₃) vertices participate.
 | Anchored constants | 470+ from NIST/CODATA/AME/Planck |
 | Drift-zero checks | 309 across 26 domains |
 | Verification substrates | 12 independent |
-| Derived test pass rate | 2200+ tests at 100% |
+| Derived test pass rate | 2290+ tests at 100% |
 | Tamper evidence | .solace chains (SHA256 + chain linkage) |
-| Light-tier pipeline | 181 gap scripts |
-| Total [PASS] assertions | 2200+ |
-| Total scripts | 224 (181 gap + 10 utility) |
+| Light-tier pipeline | 187 gap scripts |
+| Total [PASS] assertions | 2290+ |
+| Total scripts | 230 (187 gap + 10 utility) |
 | Truth library (gap177/178) | 56 CONFIRMED, 0 TENSION, 0 CAUTION, 0 INCORRECT, 8 UNTESTED |
 | Precision couplings (gap170-174) | 118/118 PASS |
 | Pentalogy + hexalogy + Pascal | 228/228 PASS |

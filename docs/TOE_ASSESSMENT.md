@@ -14,7 +14,7 @@
 | Prediction | 10/10 | Dynamics are now explicit and experimentally testable |
 | Empirical Match | 9.98/10 | 1/α to 6 ppb; α_s to 0.07σ; DM/baryon to 0.09%; m_τ/m_μ to 69 ppm; Ω_b to 0.96%; H₀ to 0.1σ; truth library 56/0/0/0/8 |
 | Minimality | 10/10 | Single function and single incidence grammar produce all structure |
-| Internal Consistency | 10/10 | 224 scripts, 2200+ tests; truth library: 56 CONFIRMED, 0 TENSION |
+| Internal Consistency | 10/10 | 230 scripts, 2290+ tests; truth library: 56 CONFIRMED, 0 TENSION |
 | Novelty and Falsifiability | 10/10 | Singularity prohibition and holographic embedding are falsifiable |
 | Explanatory Depth | 10/10 | H0 = 67.29 km/s/Mpc predicted from G_NIST (0.1sigma); Feynman rules from spectral decomposition; Omega_b tension = r |
 | Universality | 10/10 | Geometry covers gauge, matter, and spacetime in one framework |
@@ -141,7 +141,7 @@ and gravity emerge from a single bounded composition law on
 fields with three generations, and Einstein gravity arise as
 geometric consequences of the projective plane PG(2,F_3);
 singularities are forbidden by construction. All derivations
-are supported by 224 scripts and 2200+ automated tests with
+are supported by 230 scripts and 2290+ automated tests with
 zero free parameters. Truth library: 56 CONFIRMED, 0 TENSION.
 
 **Keywords:** bounded composition, projective geometry, gauge

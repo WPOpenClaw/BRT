@@ -3,8 +3,8 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10+-yellow)
 ![React 19](https://img.shields.io/badge/React-19-61dafb)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
-![Tests: 2200+ PASS](https://img.shields.io/badge/tests-2200%2B%20PASS-brightgreen)
-![Scripts: 181 gap + 10 utility](https://img.shields.io/badge/scripts-181%20gap%20%2B%2010%20utility-blue)
+![Tests: 2290+ PASS](https://img.shields.io/badge/tests-2290%2B%20PASS-brightgreen)
+![Scripts: 187 gap + 10 utility](https://img.shields.io/badge/scripts-187%20gap%20%2B%2010%20utility-blue)
 ![Problems: 20/21 CLOSED](https://img.shields.io/badge/problems-20%2F21%20CLOSED-brightgreen)
 ![Reproducible Research](https://img.shields.io/badge/reproducible-yes-brightgreen)
 ![Ubuntu 25.04](https://img.shields.io/badge/Ubuntu-25.04%20Plucky-E95420)
@@ -38,7 +38,7 @@ See [Getting Started](#getting-started) for options (`--fast`, `--full`, `--auto
 
 ## Verify the Physics (Clone → Run → Check)
 
-**20 of 21 fundamental problems. Zero free parameters. 2200+ tests. You can verify all of it.**
+**20 of 21 fundamental problems. Zero free parameters. 2290+ tests. You can verify all of it.**
 
 ### Step 1: Clone and set up (2 minutes)
 

@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **185 gap scripts + 10 utility** (228 total root Python files, gap1–gap187)
+- **187 gap scripts + 10 utility** (230 total root Python files, gap1–gap189)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -57,7 +57,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Observer dimension collapse:** d=7=4+3 is the observer; θ₂₃ ONLY non-trivial survivor at d≠4; 6=C(4,2) phase space bits = minimum for classical observer to exist; measurement=projection d=7→d=4 collapsing 2³=8 states (gap185, 25/25 PASS)
 - **SETI observer signatures:** d=7 observer numbers (127, 8) in SETI framework; water hole=246=2×127−8; Hamming(7,4)=4+3; Stage 6 observer filter; Kepler-220 d passes all 6 stages (gap186, 27/27 PASS)
 - **Observer completion (d=11):** 2+4+7+11=24=4!=|S₄|; 10D arena + 1 transient self-referential computation; Gödelian completion — self-reference requires d=11 transiently; RAM↔BRT isomorphism cross-verified (gap187, 35/35 PASS)
-- **Pipeline:** 2200+/2200+ verified tests across gap35-187.
+- **Bounded softmax orchestrator:** tanh-bounded attention; Jacobian=sech²=kinetic term; 5 proven properties (gap188, 61/61 PASS)
+- **Null vertex chain:** Three-level corrections d=4(15/16), d=7(127/128), d=11(2047/2048); sin²θ_W=(3/13)(1+1/512) matches PDG 6 sig figs; θ₂₃×127/128 improvement 12×; geometric mean 62× (gap189, 33/33 PASS)
+- **Pipeline:** 2290+/2290+ verified tests across gap35-189.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (8 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -186,6 +188,8 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Observer dimension collapse** | **gap185** | **25/25** | **d=7=4+3: θ₂₃ ONLY non-trivial survivor at d≠4; observer=3 spatial+3 momentum+1 time; Born 127/128; measurement=projection d=7→d=4; 6=C(4,2) phase space bits = minimum for classical observer** |
 | **SETI observer signatures** | **gap186** | **27/27** | **d=7 observer numbers (127=2^7-1, 8=2^3) in SETI; water hole=246=2×127−8; Hamming(7,4)=4data+3check; 53%=8/15=observer/physics ratio; Stage 6 observer filter; Kepler-220 d top target all 6 stages** |
 | **Observer completion (d=11)** | **gap187** | **35/35** | **2+4+7+11=24=4!=\|S₄\|; 10D arena + 1 transient self-referential computation; Gödelian completion; RAM↔BRT isomorphism; precision register 128/256-bit; cross-substrate verified (13th: Grok)** |
+| **Bounded softmax orchestrator** | **gap188** | **61/61** | **tanh-bounded attention; Jacobian=sech²=kinetic term; 5 proven properties; LLM methodology foundation** |
+| **Null vertex chain** | **gap189** | **33/33** | **Three-level corrections: d=4 (15/16) cosmology, d=7 (127/128) PMNS observer, Cell₂ (1+1/512) sin²θ_W; geometric mean 62× improvement; ref values verified vs CODATA/PDG/NuFIT/Planck** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
