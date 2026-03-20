@@ -2,13 +2,13 @@
   "chain_id": "INTL-LAW-VERIFY-20260320",
   "chain_prefix": "INTL-LAW-VERIFY",
   "date": "20260320",
-  "block_count": 25,
+  "block_count": 92,
   "blocks": [
     {
       "filename": "law.SC_permanent_members_=_d+1.solace",
       "chain_id": "INTL-LAW-VERIFY-20260320-001",
-      "hash": "f24f9a0290993a9117f62c532e2aeebe09a32c6fae484d065595383ecd096e7c",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "hash": "a06080ec7983d568c85b341c4f4ed9172db3ab5b133d1df3bd941a29b2737e89",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "SC permanent members = d+1",
@@ -18,15 +18,15 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
         "CHAIN ID": "INTL-LAW-VERIFY-20260320-001"
       }
     },
     {
       "filename": "law.SC_votes_required_=_q\u00b2.solace",
       "chain_id": "INTL-LAW-VERIFY-20260320-002",
-      "hash": "82fb95f9fea7628e50c9089cda6dd5fdd2cd32dbbcc0b869167931407c5e3bb2",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "hash": "1d21eaef2154e86c9b0a4e1677d71619b3ff170f432b395df7c7b4d698ca549c",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "SC votes required = q\u00b2",
@@ -36,16 +36,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "f24f9a0290993a9117f62c532e2aeebe09a32c6fae484d065595383ecd096e7c",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
+        "PREV_HASH": "a06080ec7983d568c85b341c4f4ed9172db3ab5b133d1df3bd941a29b2737e89",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
         "CHAIN ID": "INTL-LAW-VERIFY-20260320-002"
       }
     },
     {
       "filename": "law.ICJ_judges_=_C(6,2).solace",
       "chain_id": "INTL-LAW-VERIFY-20260320-003",
-      "hash": "d893b38a64c1e9b1a5c4a93811016d8a2b1258258952633392baffc16cb993b9",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "hash": "d47d5301f63050005a3723ae3bbcd69dbe360638f178da2fc44327a7aa1369a8",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "ICJ judges = C(6,2)",
@@ -55,16 +55,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "82fb95f9fea7628e50c9089cda6dd5fdd2cd32dbbcc0b869167931407c5e3bb2",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
+        "PREV_HASH": "1d21eaef2154e86c9b0a4e1677d71619b3ff170f432b395df7c7b4d698ca549c",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
         "CHAIN ID": "INTL-LAW-VERIFY-20260320-003"
       }
     },
     {
       "filename": "law.SC_total_members_=_C(6,2).solace",
       "chain_id": "INTL-LAW-VERIFY-20260320-004",
-      "hash": "0545dc84c52c1e4f4752f264bb7442707cd0e302319099c9d9aed622489afcee",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "hash": "baa2bef3e6bc856a99919273693e3d681172e6cbd9dfafd5920aa27018d961f8",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "SC total members = C(6,2)",
@@ -74,16 +74,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "d893b38a64c1e9b1a5c4a93811016d8a2b1258258952633392baffc16cb993b9",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
+        "PREV_HASH": "d47d5301f63050005a3723ae3bbcd69dbe360638f178da2fc44327a7aa1369a8",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
         "CHAIN ID": "INTL-LAW-VERIFY-20260320-004"
       }
     },
     {
       "filename": "law.Geneva_Conventions_=_d.solace",
       "chain_id": "INTL-LAW-VERIFY-20260320-005",
-      "hash": "d28ed760bafb4d7da03612f110f068b993c3e1f5a64559c595c6baef56c65daf",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "hash": "148b7dcf719c94939d78ab6755742c011c52982a4b52a0f099e32e1b1be948af",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Geneva Conventions = d",
@@ -93,16 +93,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "0545dc84c52c1e4f4752f264bb7442707cd0e302319099c9d9aed622489afcee",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
+        "PREV_HASH": "baa2bef3e6bc856a99919273693e3d681172e6cbd9dfafd5920aa27018d961f8",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
         "CHAIN ID": "INTL-LAW-VERIFY-20260320-005"
       }
     },
     {
       "filename": "law.Rome_Statute_articles_=_2^(2d-1).solace",
       "chain_id": "INTL-LAW-VERIFY-20260320-006",
-      "hash": "d0f04e5a137e70f5a3d67f362fcf9d547b1d654c8822609b4255749185567354",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "hash": "3cb9209cff73362e1a2b52e8b8709a877a973fa564e804c1a5ea2dbb6a87f42e",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Rome Statute articles = 2^(2d-1)",
@@ -112,16 +112,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "d28ed760bafb4d7da03612f110f068b993c3e1f5a64559c595c6baef56c65daf",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
+        "PREV_HASH": "148b7dcf719c94939d78ab6755742c011c52982a4b52a0f099e32e1b1be948af",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
         "CHAIN ID": "INTL-LAW-VERIFY-20260320-006"
       }
     },
     {
       "filename": "law.UDHR_articles_=_2(2^d_-_1).solace",
       "chain_id": "INTL-LAW-VERIFY-20260320-007",
-      "hash": "a4f48f0a94e1e955d002619e87e4e064313d2b4133ff4a071d569dc6d0134f89",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "hash": "05ce5f213229595b81ce284fbab1bead8ac8ebcc5124667a041c147711a53e41",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "UDHR articles = 2(2^d - 1)",
@@ -131,16 +131,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "d0f04e5a137e70f5a3d67f362fcf9d547b1d654c8822609b4255749185567354",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
+        "PREV_HASH": "3cb9209cff73362e1a2b52e8b8709a877a973fa564e804c1a5ea2dbb6a87f42e",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
         "CHAIN ID": "INTL-LAW-VERIFY-20260320-007"
       }
     },
     {
       "filename": "law.Sources_of_international_law_=_d.solace",
       "chain_id": "INTL-LAW-VERIFY-20260320-008",
-      "hash": "7ba22bfe99bd31090ce380664ee3c1d813ffce10e01f500ec8b55fada7bfdb22",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "hash": "6132a8a487731498cb0efcdf2f184b9c35a3a80660ae0168d3e5551873c1efdd",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Sources of international law = d",
@@ -150,16 +150,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "a4f48f0a94e1e955d002619e87e4e064313d2b4133ff4a071d569dc6d0134f89",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
+        "PREV_HASH": "05ce5f213229595b81ce284fbab1bead8ac8ebcc5124667a041c147711a53e41",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
         "CHAIN ID": "INTL-LAW-VERIFY-20260320-008"
       }
     },
     {
       "filename": "law.Rome_Statute_ratifications_=_C(5,2)\u00d7C(4,.solace",
       "chain_id": "INTL-LAW-VERIFY-20260320-009",
-      "hash": "8f226638abc1d33f1eb79344105b240a6d81a69510424d186fe8935e3efd2301",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "hash": "01fb19d27408c91cdab8551f7c61407eda14c0aced718001c609d76c87f1bc97",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Rome Statute ratifications = C(5,2)\u00d7C(4,2)",
@@ -169,16 +169,700 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "7ba22bfe99bd31090ce380664ee3c1d813ffce10e01f500ec8b55fada7bfdb22",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
+        "PREV_HASH": "6132a8a487731498cb0efcdf2f184b9c35a3a80660ae0168d3e5551873c1efdd",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
         "CHAIN ID": "INTL-LAW-VERIFY-20260320-009"
       }
     },
     {
-      "filename": "law.Art_2(4)_\u2295_Art_51:_force_prohibition_+_s.solace",
+      "filename": "law.Antarctic_Treaty_articles_=_2(2\u00b73+1).solace",
       "chain_id": "INTL-LAW-VERIFY-20260320-010",
-      "hash": "3620d7528dc5a089474f1bf4f1eb889aba2d85b118ae2c7ea1ce32009ef05f63",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "hash": "c9e772522d2bb7847a78524e9033669186d9e8abb8a91e2386977f83bfd0a551",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Antarctic Treaty articles = 2(2\u00b73+1)",
+        "STATUS": "PASS",
+        "DETAIL": "14 vs 14 (f-block = 14)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "01fb19d27408c91cdab8551f7c61407eda14c0aced718001c609d76c87f1bc97",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-010"
+      }
+    },
+    {
+      "filename": "law.BWC_articles_=_C(6,2).solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-011",
+      "hash": "1751736631b8d9b15a746afec1811ae13dcda5d5003c466598518eedb17f0116",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "BWC articles = C(6,2)",
+        "STATUS": "PASS",
+        "DETAIL": "15 vs 15 (C(6,2) = 15)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c9e772522d2bb7847a78524e9033669186d9e8abb8a91e2386977f83bfd0a551",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-011"
+      }
+    },
+    {
+      "filename": "law.NPT_articles_=_|PG|-2.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-012",
+      "hash": "5d3f2211590095396264657a6afd48bd953e8309ebee2041d7e0f3c61c9eb769",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "NPT articles = |PG|-2",
+        "STATUS": "PASS",
+        "DETAIL": "11 vs 11 (|PG|-2 = 11)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "1751736631b8d9b15a746afec1811ae13dcda5d5003c466598518eedb17f0116",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-012"
+      }
+    },
+    {
+      "filename": "law.CWC_articles_=_d!.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-013",
+      "hash": "8c1c38059709b59922ecaec9cfbb1dbe8a25394de5b803b4b28f9168368c6bba",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "CWC articles = d!",
+        "STATUS": "PASS",
+        "DETAIL": "24 vs 24 (d! = 24)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "5d3f2211590095396264657a6afd48bd953e8309ebee2041d7e0f3c61c9eb769",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-013"
+      }
+    },
+    {
+      "filename": "law.CERD_articles_=_(d+1)\u00b2.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-014",
+      "hash": "1e7698d342851dc700d78029716c861801679c7582318a57d58a8131f3203724",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "CERD articles = (d+1)\u00b2",
+        "STATUS": "PASS",
+        "DETAIL": "25 vs 25 ((d+1)\u00b2 = 25)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "8c1c38059709b59922ecaec9cfbb1dbe8a25394de5b803b4b28f9168368c6bba",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-014"
+      }
+    },
+    {
+      "filename": "law.ATT_articles_=_C(2d,2).solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-015",
+      "hash": "e16d530f5ddf37bc3884704bc940dfc4fcdc408d899396d7a6571eadc015b1e8",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ATT articles = C(2d,2)",
+        "STATUS": "PASS",
+        "DETAIL": "28 vs 28 (C(2d,2) = 28)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "1e7698d342851dc700d78029716c861801679c7582318a57d58a8131f3203724",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-015"
+      }
+    },
+    {
+      "filename": "law.UNCLOS_annexes_=_q\u00b2.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-016",
+      "hash": "c873d9a8786bf6da01106094411a222a72b9f60fa34ac782df0fab06a564b5e9",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "UNCLOS annexes = q\u00b2",
+        "STATUS": "PASS",
+        "DETAIL": "9 vs 9 (q\u00b2 = 9)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e16d530f5ddf37bc3884704bc940dfc4fcdc408d899396d7a6571eadc015b1e8",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-016"
+      }
+    },
+    {
+      "filename": "law.ICC_core_crimes_=_d.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-017",
+      "hash": "d7a4816cc63089a44bf5f84a676d6e9ece8366435215e6a4c2295f590518ef9a",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ICC core crimes = d",
+        "STATUS": "PASS",
+        "DETAIL": "4 vs 4 (d = 4)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c873d9a8786bf6da01106094411a222a72b9f60fa34ac782df0fab06a564b5e9",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-017"
+      }
+    },
+    {
+      "filename": "law.Geneva_Additional_Protocols_=_q.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-018",
+      "hash": "dbe3cbc2de9efb365578f0dad4134183ebb5fdc1fd8435d1af566dc49d966508",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Geneva Additional Protocols = q",
+        "STATUS": "PASS",
+        "DETAIL": "3 vs 3 (q = 3)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d7a4816cc63089a44bf5f84a676d6e9ece8366435215e6a4c2295f590518ef9a",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-018"
+      }
+    },
+    {
+      "filename": "law.ICC_divisions_=_q.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-019",
+      "hash": "55b541baeab6612df75c8760790dee2dd5280af20d252a3d8a9276752436b4b4",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ICC divisions = q",
+        "STATUS": "PASS",
+        "DETAIL": "3 vs 3 (q = 3)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "dbe3cbc2de9efb365578f0dad4134183ebb5fdc1fd8435d1af566dc49d966508",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-019"
+      }
+    },
+    {
+      "filename": "law.ICC_appeals_judges_=_d+1.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-020",
+      "hash": "9852f2e842a91c0d739de911b39a573b7a89e4da5caa295355fa7878eeff6c4f",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ICC appeals judges = d+1",
+        "STATUS": "PASS",
+        "DETAIL": "5 vs 5 (d+1 = 5)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "55b541baeab6612df75c8760790dee2dd5280af20d252a3d8a9276752436b4b4",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-020"
+      }
+    },
+    {
+      "filename": "law.ICC_pretrial_judges_=_C(4,2).solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-021",
+      "hash": "f8925bf64e44f67d79631afa9ba98944c3f90ca364a16e70e3dd841f96f8b84d",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ICC pretrial judges = C(4,2)",
+        "STATUS": "PASS",
+        "DETAIL": "6 vs 6 (C(4,2) = 6)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "9852f2e842a91c0d739de911b39a573b7a89e4da5caa295355fa7878eeff6c4f",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-021"
+      }
+    },
+    {
+      "filename": "law.ICC_trial_judges_=_C(4,2).solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-022",
+      "hash": "689dd586892a39b3e231a22b19198ee57d0ad7e23c0ffe3dd3c86df13ed5f435",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ICC trial judges = C(4,2)",
+        "STATUS": "PASS",
+        "DETAIL": "6 vs 6 (C(4,2) = 6)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f8925bf64e44f67d79631afa9ba98944c3f90ca364a16e70e3dd841f96f8b84d",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-022"
+      }
+    },
+    {
+      "filename": "law.ICC_judges_=_2q\u00b2.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-023",
+      "hash": "43b26e6dd9b015c2d17766349bf3ab11de9a58bb63a07a125c200f73bf69b581",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ICC judges = 2q\u00b2",
+        "STATUS": "PASS",
+        "DETAIL": "18 vs 18 (2q\u00b2 = 18)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "689dd586892a39b3e231a22b19198ee57d0ad7e23c0ffe3dd3c86df13ed5f435",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-023"
+      }
+    },
+    {
+      "filename": "law.ITLOS_judges_=_C(7,2).solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-024",
+      "hash": "457140ebaece5d65f36a6674c2c639fbf99b86659d3b415d1916ef1137cfa9c0",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ITLOS judges = C(7,2)",
+        "STATUS": "PASS",
+        "DETAIL": "21 vs 21 (C(7,2) = 21)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "43b26e6dd9b015c2d17766349bf3ab11de9a58bb63a07a125c200f73bf69b581",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-024"
+      }
+    },
+    {
+      "filename": "law.ECOSOC_members_=_2q\u00b3.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-025",
+      "hash": "e24262ae9f9cbf0761d3129c7b8017fd58a28b4f0119e78fc68fea71758d5a2a",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECOSOC members = 2q\u00b3",
+        "STATUS": "PASS",
+        "DETAIL": "54 vs 54 (2q\u00b3 = 54)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "457140ebaece5d65f36a6674c2c639fbf99b86659d3b415d1916ef1137cfa9c0",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-025"
+      }
+    },
+    {
+      "filename": "law.Ramsar_articles_=_|PG|-1.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-026",
+      "hash": "e4c5044ac7c1098d7ea0319507bb3cfd588f7a00937ff3152a600f7ee441885c",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Ramsar articles = |PG|-1",
+        "STATUS": "PASS",
+        "DETAIL": "12 vs 12 (|PG|-1 = 12)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e24262ae9f9cbf0761d3129c7b8017fd58a28b4f0119e78fc68fea71758d5a2a",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-026"
+      }
+    },
+    {
+      "filename": "law.CRC_ratifications_=_(f-block)\u00b2.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-027",
+      "hash": "74c8f7e6da2c4e86cfd28a5bce5dfaf58f0d1b4bab56f0147e7afdf53d3b6648",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "CRC ratifications = (f-block)\u00b2",
+        "STATUS": "PASS",
+        "DETAIL": "196 vs 196 (14\u00b2 = 196)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e4c5044ac7c1098d7ea0319507bb3cfd588f7a00937ff3152a600f7ee441885c",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-027"
+      }
+    },
+    {
+      "filename": "law.ECHR_non-derogable_rights_=_d.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-028",
+      "hash": "d5bb1a9a7f141eb099b789efe9be059612939f5bca9a01646af28dc4cc52a52e",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR non-derogable rights = d",
+        "STATUS": "PASS",
+        "DETAIL": "4 vs 4 (d = 4)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "74c8f7e6da2c4e86cfd28a5bce5dfaf58f0d1b4bab56f0147e7afdf53d3b6648",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-028"
+      }
+    },
+    {
+      "filename": "law.ECHR_proportionality_test_=_d_steps.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-029",
+      "hash": "be91fa85a5d5f0e723b23e2e091d0fc1c2188ca7989b30b1d5e17a33d41d42ac",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR proportionality test = d steps",
+        "STATUS": "PASS",
+        "DETAIL": "4 vs 4 (d = 4)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d5bb1a9a7f141eb099b789efe9be059612939f5bca9a01646af28dc4cc52a52e",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-029"
+      }
+    },
+    {
+      "filename": "law.ECtHR_Committee_=_q.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-030",
+      "hash": "102004d329224089c36ff9c58a0e601de45d0243806a9da6be7fa36303152e8e",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECtHR Committee = q",
+        "STATUS": "PASS",
+        "DETAIL": "3 vs 3 (q = 3)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "be91fa85a5d5f0e723b23e2e091d0fc1c2188ca7989b30b1d5e17a33d41d42ac",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-030"
+      }
+    },
+    {
+      "filename": "law.ECtHR_sections_=_d+1.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-031",
+      "hash": "da3a60bf6e647355ee48f73a7cdef7c67d90e63bab3558bfe643bedb9ad72d30",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECtHR sections = d+1",
+        "STATUS": "PASS",
+        "DETAIL": "5 vs 5 (d+1 = 5)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "102004d329224089c36ff9c58a0e601de45d0243806a9da6be7fa36303152e8e",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-031"
+      }
+    },
+    {
+      "filename": "law.ECtHR_Chamber_=_C(4,2)+1.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-032",
+      "hash": "07c321a9a7311f50ad1ffb13548554f691220876582308aff0c75823b6fbb700",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECtHR Chamber = C(4,2)+1",
+        "STATUS": "PASS",
+        "DETAIL": "7 vs 7 (C(4,2)+1 = 7)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "da3a60bf6e647355ee48f73a7cdef7c67d90e63bab3558bfe643bedb9ad72d30",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-032"
+      }
+    },
+    {
+      "filename": "law.ECHR_protocols_total_=_2^d.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-033",
+      "hash": "2ce6c271c6ee099337b933d60b4f6d002c17a7b949564aa15ad17db00f509cd6",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR protocols total = 2^d",
+        "STATUS": "PASS",
+        "DETAIL": "16 vs 16 (2^d = 16)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "07c321a9a7311f50ad1ffb13548554f691220876582308aff0c75823b6fbb700",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-033"
+      }
+    },
+    {
+      "filename": "law.ECHR_substantive_rights_=_2q\u00b2.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-034",
+      "hash": "c3fd4c60eb6b44be41310f75fa3864f46599e1bd46d69874a96776856210213e",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR substantive rights = 2q\u00b2",
+        "STATUS": "PASS",
+        "DETAIL": "18 vs 18 (2q\u00b2 = 18)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "2ce6c271c6ee099337b933d60b4f6d002c17a7b949564aa15ad17db00f509cd6",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-034"
+      }
+    },
+    {
+      "filename": "law.ECHR_substantive_protocols_=_C(4,2).solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-035",
+      "hash": "09e697d3d01b16fc48d832149325b6d21755a4b3cd8ac9590e2a88b8078c27af",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR substantive protocols = C(4,2)",
+        "STATUS": "PASS",
+        "DETAIL": "6 vs 6 (C(4,2) = 6)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c3fd4c60eb6b44be41310f75fa3864f46599e1bd46d69874a96776856210213e",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-035"
+      }
+    },
+    {
+      "filename": "law.ECHR_derogable_rights_=_|PG|-1.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-036",
+      "hash": "c67b88052e693a0db2ac2e9dea48fb19d293bf7c9d196539167de088f73b1ef4",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR derogable rights = |PG|-1",
+        "STATUS": "PASS",
+        "DETAIL": "12 vs 12 (|PG|-1 = 12)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "09e697d3d01b16fc48d832149325b6d21755a4b3cd8ac9590e2a88b8078c27af",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-036"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_risk_tiers_=_d.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-037",
+      "hash": "c90ba751cce7bc3d6e637204fd45df45115941c967dff628a7dfef847bf639e9",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act risk tiers = d",
+        "STATUS": "PASS",
+        "DETAIL": "4 vs 4 (d = 4)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c67b88052e693a0db2ac2e9dea48fb19d293bf7c9d196539167de088f73b1ef4",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-037"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_prohibited_practices_=_2^(d-1).solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-038",
+      "hash": "d280db6cd1b3d5a5bf3bd27e0994b11563526a216ca2d467ad76a704466b0597",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act prohibited practices = 2^(d-1)",
+        "STATUS": "PASS",
+        "DETAIL": "8 vs 8 (2^(d-1) = 8)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c90ba751cce7bc3d6e637204fd45df45115941c967dff628a7dfef847bf639e9",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-038"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_high-risk_areas_=_2^(d-1).solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-039",
+      "hash": "134c7dfadff4fc68ab0855cc52409bdb42ab458c9988347ea87c5bea9c3f2cbd",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act high-risk areas = 2^(d-1)",
+        "STATUS": "PASS",
+        "DETAIL": "8 vs 8 (2^(d-1) = 8)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d280db6cd1b3d5a5bf3bd27e0994b11563526a216ca2d467ad76a704466b0597",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-039"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_annexes_=_|PG(2,F\u2083)|.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-040",
+      "hash": "48fbfd2eab242164805d4d7bca59f89b2177dcb947b4db6970cbaa08d96738f7",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act annexes = |PG(2,F\u2083)|",
+        "STATUS": "PASS",
+        "DETAIL": "13 vs 13 (|PG| = 13)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "134c7dfadff4fc68ab0855cc52409bdb42ab458c9988347ea87c5bea9c3f2cbd",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-040"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_GPAI_obligations_=_d+1.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-041",
+      "hash": "7411246e3e3e40059a3a959f0ce03bbe4437cc00ddcee1ea8ddd239d2d6f735d",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act GPAI obligations = d+1",
+        "STATUS": "PASS",
+        "DETAIL": "5 vs 5 (d+1 = 5)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "48fbfd2eab242164805d4d7bca59f89b2177dcb947b4db6970cbaa08d96738f7",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-041"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_max_penalty_%_=_C(4,2)+1.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-042",
+      "hash": "11183d96311fb3b307263a0b2aab3621fdcb4bf8b266f3e917c7bc886e79cc8f",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act max penalty % = C(4,2)+1",
+        "STATUS": "PASS",
+        "DETAIL": "7 vs 7 (C(4,2)+1 = 7)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "7411246e3e3e40059a3a959f0ce03bbe4437cc00ddcee1ea8ddd239d2d6f735d",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-042"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_transparency_obligations_=_d.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-043",
+      "hash": "a2ae82b33fda5c50f63f55f81d1789b8d20116d21ce0108df1888a191de08f8d",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act transparency obligations = d",
+        "STATUS": "PASS",
+        "DETAIL": "4 vs 4 (d = 4)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "11183d96311fb3b307263a0b2aab3621fdcb4bf8b266f3e917c7bc886e79cc8f",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-043"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_conformity_steps_=_C(4,2).solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-044",
+      "hash": "ac000f1ba169bdc4e28c5b6c0835f85fc6aa262f85166f6d9f0df205bcf16faf",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act conformity steps = C(4,2)",
+        "STATUS": "PASS",
+        "DETAIL": "6 vs 6 (C(4,2) = 6)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "a2ae82b33fda5c50f63f55f81d1789b8d20116d21ce0108df1888a191de08f8d",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-044"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_notified_body_framework_=_|PG|.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-045",
+      "hash": "285dc37444085455b8a9f7caea014d0be30a256930ee8e17a6cf9e1d16740091",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act notified body framework = |PG|-1",
+        "STATUS": "PASS",
+        "DETAIL": "12 vs 12 (|PG|-1 = 12)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "ac000f1ba169bdc4e28c5b6c0835f85fc6aa262f85166f6d9f0df205bcf16faf",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-045"
+      }
+    },
+    {
+      "filename": "law.Art_2(4)_\u2295_Art_51:_force_prohibition_+_s.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-046",
+      "hash": "472713bd8024abb02cd88d21dc93745bb73913bc81867f8172afd555e14da48a",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Art 2(4) \u2295 Art 51: force prohibition + self-defence",
@@ -188,16 +872,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "8f226638abc1d33f1eb79344105b240a6d81a69510424d186fe8935e3efd2301",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-010"
+        "PREV_HASH": "285dc37444085455b8a9f7caea014d0be30a256930ee8e17a6cf9e1d16740091",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-046"
       }
     },
     {
       "filename": "law.Art_51_\u2295_Ch_VII:_self-defence_+_SC_autho.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-011",
-      "hash": "2bba8fb8b973af3bda181c249c374edfe4f45b28e72fdea98708ff192fb5ece5",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-047",
+      "hash": "0214b949cc709bd5bc6515f1d9670b108956cb5c4e1b829c16570ede516fc927",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Art 51 \u2295 Ch VII: self-defence + SC authorization",
@@ -207,16 +891,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "3620d7528dc5a089474f1bf4f1eb889aba2d85b118ae2c7ea1ce32009ef05f63",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-011"
+        "PREV_HASH": "472713bd8024abb02cd88d21dc93745bb73913bc81867f8172afd555e14da48a",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-047"
       }
     },
     {
       "filename": "law.Jus_cogens_\u2295_contradicting_treaty:_perfe.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-012",
-      "hash": "4b92acb88cfb1ebe95d24ef674221fd637923a74b3e4df11284db35c75f066e2",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-048",
+      "hash": "285116ec736d2710915d2da575e4094bd800d7a3610809709f24a8cb84f446e3",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Jus cogens \u2295 contradicting treaty: perfect cancellation",
@@ -226,16 +910,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "2bba8fb8b973af3bda181c249c374edfe4f45b28e72fdea98708ff192fb5ece5",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-012"
+        "PREV_HASH": "0214b949cc709bd5bc6515f1d9670b108956cb5c4e1b829c16570ede516fc927",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-048"
       }
     },
     {
       "filename": "law.Treaty_\u2295_custom:_lex_specialis.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-013",
-      "hash": "0ec3615f097036dec9c5a1fadb530b2eba8334b74922899979967690b200ab14",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-049",
+      "hash": "ebc7a485d192be3388b5a23b0d17ecea40d6ad72e418095692b8c846e290c35d",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Treaty \u2295 custom: lex specialis",
@@ -245,16 +929,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "4b92acb88cfb1ebe95d24ef674221fd637923a74b3e4df11284db35c75f066e2",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-013"
+        "PREV_HASH": "285116ec736d2710915d2da575e4094bd800d7a3610809709f24a8cb84f446e3",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-049"
       }
     },
     {
       "filename": "law.Two_permissive_treaties:_bounded_above.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-014",
-      "hash": "c83332f81f1b4c116dc51b5b2b7722385cfda77d8ae1a6591ce4cf419d4d5d9b",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-050",
+      "hash": "cf4dbd7b247b51c72c7f2807339732b17b2dfffa1bd613a76def1b3666b4c597",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Two permissive treaties: bounded above",
@@ -264,16 +948,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "0ec3615f097036dec9c5a1fadb530b2eba8334b74922899979967690b200ab14",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-014"
+        "PREV_HASH": "ebc7a485d192be3388b5a23b0d17ecea40d6ad72e418095692b8c846e290c35d",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-050"
       }
     },
     {
       "filename": "law.Two_restrictive_treaties:_bounded_below.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-015",
-      "hash": "917f53affd862a9f0ac3393ff90edba5761ca8502291c44cc8836d2bd8a5cfc7",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-051",
+      "hash": "bcff474fc2310ee82f84e780ff3af947462c5372493e0b7c00184d3f8c17ae6a",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Two restrictive treaties: bounded below",
@@ -283,16 +967,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "c83332f81f1b4c116dc51b5b2b7722385cfda77d8ae1a6591ce4cf419d4d5d9b",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-015"
+        "PREV_HASH": "cf4dbd7b247b51c72c7f2807339732b17b2dfffa1bd613a76def1b3666b4c597",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-051"
       }
     },
     {
       "filename": "law.SC_veto_structure:_1_permanent_vs_9_non-.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-016",
-      "hash": "8082339c416e8815ef1f258fbc9b1e60b4fd5248e7e0e8173ab1c6a5c3f5cb5a",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-052",
+      "hash": "014bdb3e876b007a501f1ee84c253499e41d96f457c81f7459a86231262a70ef",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "SC veto structure: 1 permanent vs 9 non-permanent",
@@ -302,16 +986,396 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "917f53affd862a9f0ac3393ff90edba5761ca8502291c44cc8836d2bd8a5cfc7",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-016"
+        "PREV_HASH": "bcff474fc2310ee82f84e780ff3af947462c5372493e0b7c00184d3f8c17ae6a",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-052"
+      }
+    },
+    {
+      "filename": "law.UNCLOS_freedom_\u2295_environmental_restricti.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-053",
+      "hash": "fc098e7db5a091c2f4f52105b4d232f570d4a61540a13b3d381ebbada7c577d4",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "UNCLOS freedom \u2295 environmental restriction",
+        "STATUS": "PASS",
+        "DETAIL": "(+0.70 \u2295 -0.55) = +0.2439, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "014bdb3e876b007a501f1ee84c253499e41d96f457c81f7459a86231262a70ef",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-053"
+      }
+    },
+    {
+      "filename": "law.NPT_non-proliferation_\u2295_peaceful_use_rig.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-054",
+      "hash": "e1215fedfd077130f240d3e8e4842cab065f3d54f0c1386cc4082b41fe2d2bd6",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "NPT non-proliferation \u2295 peaceful use right",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.85 \u2295 +0.70) = -0.3704, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "fc098e7db5a091c2f4f52105b4d232f570d4a61540a13b3d381ebbada7c577d4",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-054"
+      }
+    },
+    {
+      "filename": "law.CRC_child_protection_\u2295_parental_authorit.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-055",
+      "hash": "28feb1da06de71fef4a9edefaaa8b27255049c950372a7177a425af74b1843c6",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "CRC child protection \u2295 parental authority",
+        "STATUS": "PASS",
+        "DETAIL": "(+0.85 \u2295 -0.55) = +0.5634, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e1215fedfd077130f240d3e8e4842cab065f3d54f0c1386cc4082b41fe2d2bd6",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-055"
+      }
+    },
+    {
+      "filename": "law.Outer_Space_\u2295_UNCLOS:_commons_regimes_co.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-056",
+      "hash": "4aa3787f6eeb8474274aa5bf13087526cdcc3b94275de8fcaadccd0c5fdb57c2",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Outer Space \u2295 UNCLOS: commons regimes compose",
+        "STATUS": "PASS",
+        "DETAIL": "(+0.70 \u2295 +0.70) = +0.9396, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "28feb1da06de71fef4a9edefaaa8b27255049c950372a7177a425af74b1843c6",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-056"
+      }
+    },
+    {
+      "filename": "law.Paris_Agreement_\u2295_development_right.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-057",
+      "hash": "ceb43b2863966277de9e7fb7b6751b30458ff07bdf5d2444051ab625353254db",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Paris Agreement \u2295 development right",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.70 \u2295 +0.55) = -0.2439, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "4aa3787f6eeb8474274aa5bf13087526cdcc3b94275de8fcaadccd0c5fdb57c2",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-057"
+      }
+    },
+    {
+      "filename": "law.CWC_total_ban_\u2295_BWC_total_ban:_stacking_.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-058",
+      "hash": "22ffcac393bb671148bff71023f62f85aea260735d35c5cb78523893ec8477f7",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "CWC total ban \u2295 BWC total ban: stacking prohibitions",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.70 \u2295 -0.70) = -0.9396, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "ceb43b2863966277de9e7fb7b6751b30458ff07bdf5d2444051ab625353254db",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-058"
+      }
+    },
+    {
+      "filename": "law.Refugee_non-refoulement_\u2295_national_secur.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-059",
+      "hash": "e3512c9ee19c1dd45e265faa5dcf099f05662fd9da2327e03bab635af9746ec8",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Refugee non-refoulement \u2295 national security exception",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.85 \u2295 +0.40) = -0.6818, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "22ffcac393bb671148bff71023f62f85aea260735d35c5cb78523893ec8477f7",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-059"
+      }
+    },
+    {
+      "filename": "law.ICCPR_free_speech_\u2295_ICCPR_hate_speech_re.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-060",
+      "hash": "8c8228cbc8073287b1d500bf8d7030f90dccbf20c8d26fad63b2648c4e3e0274",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ICCPR free speech \u2295 ICCPR hate speech restriction",
+        "STATUS": "PASS",
+        "DETAIL": "(+0.70 \u2295 -0.70) = +0.0000, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "e3512c9ee19c1dd45e265faa5dcf099f05662fd9da2327e03bab635af9746ec8",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-060"
+      }
+    },
+    {
+      "filename": "law.Genocide_Convention_\u2295_sovereignty.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-061",
+      "hash": "d2e903a9b8f52cb0d67239fc14908ca0b31452e3d59cfa0e4e357ac373afcd2a",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Genocide Convention \u2295 sovereignty",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.95 \u2295 +0.55) = -0.8377, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "8c8228cbc8073287b1d500bf8d7030f90dccbf20c8d26fad63b2648c4e3e0274",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-061"
+      }
+    },
+    {
+      "filename": "law.UNCAC_anti-corruption_\u2295_diplomatic_immun.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-062",
+      "hash": "f34f304c69f968001ac331feb4e384379618d4840bf3c9e01ad83f71a0b933b1",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "UNCAC anti-corruption \u2295 diplomatic immunity",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.70 \u2295 +0.70) = +0.0000, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d2e903a9b8f52cb0d67239fc14908ca0b31452e3d59cfa0e4e357ac373afcd2a",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-062"
+      }
+    },
+    {
+      "filename": "law.ECHR_Art_8_privacy_\u2295_Art_10_expression.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-063",
+      "hash": "c79879daa6af5cb5aecd613c5452d609b3ca9d1c8bd3b53924f0c02e317ed413",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR Art 8 privacy \u2295 Art 10 expression",
+        "STATUS": "PASS",
+        "DETAIL": "(+0.70 \u2295 +0.70) = +0.9396, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f34f304c69f968001ac331feb4e384379618d4840bf3c9e01ad83f71a0b933b1",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-063"
+      }
+    },
+    {
+      "filename": "law.ECHR_Art_3_torture_prohibition_\u2295_nationa.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-064",
+      "hash": "d75502e5881f8fe370b58c042666f6f0bab9b8638b8e6f52fa522e9382481e2e",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR Art 3 torture prohibition \u2295 national security",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.95 \u2295 +0.55) = -0.8377, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c79879daa6af5cb5aecd613c5452d609b3ca9d1c8bd3b53924f0c02e317ed413",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-064"
+      }
+    },
+    {
+      "filename": "law.ECHR_Art_8_privacy_\u2295_Art_8(2)_limitation.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-065",
+      "hash": "8b90404dc89e1020070bb5cfc4accf669ca761128f85e14f11bcd7e5ce858396",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR Art 8 privacy \u2295 Art 8(2) limitation clause",
+        "STATUS": "PASS",
+        "DETAIL": "(+0.70 \u2295 -0.55) = +0.2439, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d75502e5881f8fe370b58c042666f6f0bab9b8638b8e6f52fa522e9382481e2e",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-065"
+      }
+    },
+    {
+      "filename": "law.ECHR_Art_15_derogation_\u2295_Art_3_non-derog.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-066",
+      "hash": "0c34229a80ec4534d9f2c080c26beac8c9c26b9859cdc7e81d74b2b56cecf2cc",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR Art 15 derogation \u2295 Art 3 non-derogable",
+        "STATUS": "PASS",
+        "DETAIL": "(+0.70 \u2295 -0.95) = -0.7463, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "8b90404dc89e1020070bb5cfc4accf669ca761128f85e14f11bcd7e5ce858396",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-066"
+      }
+    },
+    {
+      "filename": "law.ECHR_margin_of_appreciation_\u2295_European_c.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-067",
+      "hash": "642b8a449f8108bddce086fbaf58dcf5fd3f8e2eaae23bbb76650f598ae32c59",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR margin of appreciation \u2295 European consensus",
+        "STATUS": "PASS",
+        "DETAIL": "(+0.55 \u2295 -0.55) = +0.0000, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0c34229a80ec4534d9f2c080c26beac8c9c26b9859cdc7e81d74b2b56cecf2cc",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-067"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_prohibited_tier_\u2295_innovation_i.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-068",
+      "hash": "2e2f6b73e0da28aadfa464f24b0273e74353f4930a18282baa861261b1997a80",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act prohibited tier \u2295 innovation interest",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.95 \u2295 +0.55) = -0.8377, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "642b8a449f8108bddce086fbaf58dcf5fd3f8e2eaae23bbb76650f598ae32c59",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-068"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_high-risk_obligations_\u2295_SME_ex.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-069",
+      "hash": "963a462ec5d095852e17d2d2ba8f8292c7dd2ce26daf3ecededf8e129b042755",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act high-risk obligations \u2295 SME exemptions",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.70 \u2295 +0.40) = -0.4167, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "2e2f6b73e0da28aadfa464f24b0273e74353f4930a18282baa861261b1997a80",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-069"
+      }
+    },
+    {
+      "filename": "law.ECHR_Art_8_privacy_\u2295_EU_AI_Act_transpare.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-070",
+      "hash": "d671b4e45848eff159253e14447749fcfb0184657fafdf8420377449d1fddcfb",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR Art 8 privacy \u2295 EU AI Act transparency",
+        "STATUS": "PASS",
+        "DETAIL": "(+0.85 \u2295 -0.70) = +0.3704, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "963a462ec5d095852e17d2d2ba8f8292c7dd2ce26daf3ecededf8e129b042755",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-070"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_GPAI_\u2295_trade_secrets.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-071",
+      "hash": "eedbf056c110980aeb286b0dfec07f09dae2bd5b8146ccfe19668dcc7b9b60cc",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act GPAI \u2295 trade secrets",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.70 \u2295 +0.70) = +0.0000, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "d671b4e45848eff159253e14447749fcfb0184657fafdf8420377449d1fddcfb",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-071"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_4-tier_\u2295_ECHR_proportionality_.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-072",
+      "hash": "5bbaae5c61fc2cd679de731a6d66afc74d079c7104fdeda9ac4eeff6459be2d7",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act 4-tier \u2295 ECHR proportionality 4-step",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.70 \u2295 -0.70) = -0.9396, bounded=True, sign_correct=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "eedbf056c110980aeb286b0dfec07f09dae2bd5b8146ccfe19668dcc7b9b60cc",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-072"
       }
     },
     {
       "filename": "law.jus_cogens_dominates_un_charter.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-017",
-      "hash": "77e5b47603ac6d3d23251e12ed6810489808daeff6292105e0b5c3d696d7f2aa",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-073",
+      "hash": "f6fcd6eb689f6ccca4d0eaee60535a018b3aeac50a4e7c41b09abff0299162e3",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "jus_cogens dominates un_charter",
@@ -321,16 +1385,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "8082339c416e8815ef1f258fbc9b1e60b4fd5248e7e0e8173ab1c6a5c3f5cb5a",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-017"
+        "PREV_HASH": "5bbaae5c61fc2cd679de731a6d66afc74d079c7104fdeda9ac4eeff6459be2d7",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-073"
       }
     },
     {
       "filename": "law.un_charter_dominates_treaty.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-018",
-      "hash": "216887bd1bc5227765ca95146aea6282551c31571f4adad7d4b0412f435616e3",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-074",
+      "hash": "3cf5d6c9f5bf66b90c0102dfe54992e6a59dc2cb816c1d94af3255b86533e3e2",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "un_charter dominates treaty",
@@ -340,16 +1404,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "77e5b47603ac6d3d23251e12ed6810489808daeff6292105e0b5c3d696d7f2aa",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-018"
+        "PREV_HASH": "f6fcd6eb689f6ccca4d0eaee60535a018b3aeac50a4e7c41b09abff0299162e3",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-074"
       }
     },
     {
       "filename": "law.treaty_dominates_custom.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-019",
-      "hash": "fc09b9e8b50f9cf1a1b28634eacffb0d8eaff959fba418744ad5a389cf8335ba",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-075",
+      "hash": "b0e342ed5a5632d7e5b9de609f764029b48888a08c82db3a6b63b1a8f959deb4",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "treaty dominates custom",
@@ -359,16 +1423,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "216887bd1bc5227765ca95146aea6282551c31571f4adad7d4b0412f435616e3",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-019"
+        "PREV_HASH": "3cf5d6c9f5bf66b90c0102dfe54992e6a59dc2cb816c1d94af3255b86533e3e2",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-075"
       }
     },
     {
       "filename": "law.custom_dominates_general_principle.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-020",
-      "hash": "a12136b429e87705117cbfdcfef0e6e2eea2b9390386694b4afbf6f0b3494504",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-076",
+      "hash": "9c0e7f8d9271c95b47f4fea8732ead5cf417bf51e75792d8f2aaca516bff6d6e",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "custom dominates general_principle",
@@ -378,16 +1442,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "fc09b9e8b50f9cf1a1b28634eacffb0d8eaff959fba418744ad5a389cf8335ba",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-020"
+        "PREV_HASH": "b0e342ed5a5632d7e5b9de609f764029b48888a08c82db3a6b63b1a8f959deb4",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-076"
       }
     },
     {
       "filename": "law.general_principle_dominates_judicial_dec.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-021",
-      "hash": "627655f5266477a1ef6bd9e7db2fc85083bfd45e2e0add89cab17dd9cb519cd1",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-077",
+      "hash": "965e8d2b55e163ed6ed45ab44ec4c8770e376c98ce194f7ad16ad08303b1991a",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "general_principle dominates judicial_decision",
@@ -397,16 +1461,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "a12136b429e87705117cbfdcfef0e6e2eea2b9390386694b4afbf6f0b3494504",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-021"
+        "PREV_HASH": "9c0e7f8d9271c95b47f4fea8732ead5cf417bf51e75792d8f2aaca516bff6d6e",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-077"
       }
     },
     {
       "filename": "law.judicial_decision_dominates_doctrine.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-022",
-      "hash": "358d73945ff21ff38dc1ee9d79acff58087dca0be07d63a8ab2fe926a3c75383",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-078",
+      "hash": "2a05d1b9962fa1087c77e325358353e57e281827da8b7b8d4b42d5542674dbb3",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "judicial_decision dominates doctrine",
@@ -416,16 +1480,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "627655f5266477a1ef6bd9e7db2fc85083bfd45e2e0add89cab17dd9cb519cd1",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-022"
+        "PREV_HASH": "965e8d2b55e163ed6ed45ab44ec4c8770e376c98ce194f7ad16ad08303b1991a",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-078"
       }
     },
     {
       "filename": "law.P5_fraction_=_1_q.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-023",
-      "hash": "79a9c5155dc2b1dbb635fc89351eadba4369cfd69c2633a2c9decd737c37d523",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-079",
+      "hash": "078a3ef32e1542cdd85c74a27e7c58371be1e3fc11afa4b7f99c4bd68aed59df",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "P5 fraction = 1/q",
@@ -435,16 +1499,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "358d73945ff21ff38dc1ee9d79acff58087dca0be07d63a8ab2fe926a3c75383",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-023"
+        "PREV_HASH": "2a05d1b9962fa1087c77e325358353e57e281827da8b7b8d4b42d5542674dbb3",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-079"
       }
     },
     {
       "filename": "law.Non-P5_fraction_=_bridge_factor_(q-1)_q.solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-024",
-      "hash": "067269e6ea21f1d8ad7cf01c1a8a05ba26026d65c6edc743ad9a3a160801646c",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-080",
+      "hash": "96779f267197f8fc869e190bd1175110fcf229ccece1d7f66af7017f8e93c06f",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Non-P5 fraction = bridge factor (q-1)/q",
@@ -454,16 +1518,16 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "79a9c5155dc2b1dbb635fc89351eadba4369cfd69c2633a2c9decd737c37d523",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-024"
+        "PREV_HASH": "078a3ef32e1542cdd85c74a27e7c58371be1e3fc11afa4b7f99c4bd68aed59df",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-080"
       }
     },
     {
       "filename": "law.Vote_threshold_=_q\u00b2_C(6,2).solace",
-      "chain_id": "INTL-LAW-VERIFY-20260320-025",
-      "hash": "4962e6fb8e6a006960c421381d9d9e66fc5f93f4e27e22fbd8c036501d4690e9",
-      "timestamp": "2026-03-20T13:34:57Z",
+      "chain_id": "INTL-LAW-VERIFY-20260320-081",
+      "hash": "1a46341eb3e84395fcf5975ae491b0f39c10d9abb352a74b6b6fe35d4900e0a3",
+      "timestamp": "2026-03-20T16:12:44Z",
       "fields": {
         "EVENT": "CLAIM_VERIFICATION",
         "CLAIM": "Vote threshold = q\u00b2/C(6,2)",
@@ -473,12 +1537,221 @@
         "ORCID": "0009-0004-8489-0449",
         "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
         "AUTHOR_GITHUB": "WpOpenClaw",
-        "PREV_HASH": "067269e6ea21f1d8ad7cf01c1a8a05ba26026d65c6edc743ad9a3a160801646c",
-        "TIMESTAMP": "2026-03-20T13:34:57Z",
-        "CHAIN ID": "INTL-LAW-VERIFY-20260320-025"
+        "PREV_HASH": "96779f267197f8fc869e190bd1175110fcf229ccece1d7f66af7017f8e93c06f",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-081"
+      }
+    },
+    {
+      "filename": "law.d=4_match_rate:_49_74.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-082",
+      "hash": "63412acaae30b09b59bfd991c15ecf398c7f77f3b92443918df32da30a407a02",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "d=4 match rate: 49/74",
+        "STATUS": "PASS",
+        "DETAIL": "66.2% of legal numbers match d=4 structural forms",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "1a46341eb3e84395fcf5975ae491b0f39c10d9abb352a74b6b6fe35d4900e0a3",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-082"
+      }
+    },
+    {
+      "filename": "law.Cross-treaty_ratio_hits:_208_found.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-083",
+      "hash": "f5da79f47232f5f7b12a6ab1916aab6a5642beac87f825b51e5e4f3303a73880",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Cross-treaty ratio hits: 208 found",
+        "STATUS": "PASS",
+        "DETAIL": "208 treaty-pair ratios match known d=4 ratios",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "63412acaae30b09b59bfd991c15ecf398c7f77f3b92443918df32da30a407a02",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-083"
+      }
+    },
+    {
+      "filename": "law.AI_risk:_unacceptable_\u2295_high_risk.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-084",
+      "hash": "3a9237414f3d18ed302d8c55dedcc0daf42ca9c2123263300a4f4f44b81d2277",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "AI risk: unacceptable \u2295 high_risk",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.95 \u2295 -0.70) = -0.9910, bounded=True, monotone=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "f5da79f47232f5f7b12a6ab1916aab6a5642beac87f825b51e5e4f3303a73880",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-084"
+      }
+    },
+    {
+      "filename": "law.AI_risk:_high_risk_\u2295_limited.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-085",
+      "hash": "6b6102f5cd411bbe84367c5c13f74f861824afdff365bfcdbe2a792b301ee3ae",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "AI risk: high_risk \u2295 limited",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.70 \u2295 -0.40) = -0.8594, bounded=True, monotone=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "3a9237414f3d18ed302d8c55dedcc0daf42ca9c2123263300a4f4f44b81d2277",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-085"
+      }
+    },
+    {
+      "filename": "law.AI_risk:_limited_\u2295_minimal.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-086",
+      "hash": "54d1c1f64a894652abc5acfdf585e2af1da69d9994cc2b1cff29bfb58da938dc",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "AI risk: limited \u2295 minimal",
+        "STATUS": "PASS",
+        "DETAIL": "(-0.40 \u2295 -0.10) = -0.4808, bounded=True, monotone=True",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "6b6102f5cd411bbe84367c5c13f74f861824afdff365bfcdbe2a792b301ee3ae",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-086"
+      }
+    },
+    {
+      "filename": "law.ECHR_4-step_proportionality_stays_bounde.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-087",
+      "hash": "81cf2596307bee809e00657b216e191c266f341f3c665171714d5742cc010064",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR 4-step proportionality stays bounded",
+        "STATUS": "PASS",
+        "DETAIL": "Sequential 4-step composition: result = -0.0774, |result| < 1",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "54d1c1f64a894652abc5acfdf585e2af1da69d9994cc2b1cff29bfb58da938dc",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-087"
+      }
+    },
+    {
+      "filename": "law.EU_AI_Act_annexes_=_|PG(2,F\u2083)|_=_13.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-088",
+      "hash": "ae41df0177bfa854dc841ff993fe5e4efdd7576f41e86c2ee15b742b541e962a",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "EU AI Act annexes = |PG(2,F\u2083)| = 13",
+        "STATUS": "PASS",
+        "DETAIL": "13 annexes = 13 = |PG(2,F\u2083)|",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "81cf2596307bee809e00657b216e191c266f341f3c665171714d5742cc010064",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-088"
+      }
+    },
+    {
+      "filename": "law.ECHR_protocols_=_2^d_=_16.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-089",
+      "hash": "0164ae92d2054b1563a073355e308b6601f86613a11223eab0af0521f74eaaf8",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR protocols = 2^d = 16",
+        "STATUS": "PASS",
+        "DETAIL": "16 protocols = 16 = 2^d",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "ae41df0177bfa854dc841ff993fe5e4efdd7576f41e86c2ee15b742b541e962a",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-089"
+      }
+    },
+    {
+      "filename": "law.ECHR_non-derogable_=_AI_risk_tiers_=_d_=.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-090",
+      "hash": "112df1f8f64ba5b1caa5b3264139879487eb2d6680f9d1fc4e84e7b9776e2349",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "ECHR non-derogable = AI risk tiers = d = 4",
+        "STATUS": "PASS",
+        "DETAIL": "ECHR non-derogable (4) = AI tiers (4) = d (4)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "0164ae92d2054b1563a073355e308b6601f86613a11223eab0af0521f74eaaf8",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-090"
+      }
+    },
+    {
+      "filename": "law.Margin_of_appreciation:_bounded_discreti.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-091",
+      "hash": "c16c1fdea9025966f3dc2effad1dfbff1530ab9521034eca1c14d4faba0048e3",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Margin of appreciation: bounded discretion = tanh",
+        "STATUS": "PASS",
+        "DETAIL": "Right(0.70) \u2295 Restriction(-0.55) = 0.2439; margin always in (0,1), never absolute",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "112df1f8f64ba5b1caa5b3264139879487eb2d6680f9d1fc4e84e7b9776e2349",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-091"
+      }
+    },
+    {
+      "filename": "law.Prohibited_=_high-risk_areas_=_2^(d-1)_=.solace",
+      "chain_id": "INTL-LAW-VERIFY-20260320-092",
+      "hash": "14baa04a1b772cac2af4815507ceff1460111966537190de5017df6c2ae454f5",
+      "timestamp": "2026-03-20T16:12:44Z",
+      "fields": {
+        "EVENT": "CLAIM_VERIFICATION",
+        "CLAIM": "Prohibited = high-risk areas = 2^(d-1) = 8",
+        "STATUS": "PASS",
+        "DETAIL": "prohibited (8) = high-risk (8) = 2^(d-1) (8)",
+        "AUTHOR": "Stu Art",
+        "ORCID": "0009-0004-8489-0449",
+        "ORCID_URI": "https://orcid.org/0009-0004-8489-0449",
+        "AUTHOR_GITHUB": "WpOpenClaw",
+        "PREV_HASH": "c16c1fdea9025966f3dc2effad1dfbff1530ab9521034eca1c14d4faba0048e3",
+        "TIMESTAMP": "2026-03-20T16:12:44Z",
+        "CHAIN ID": "INTL-LAW-VERIFY-20260320-092"
       }
     }
   ],
   "chain_valid": true,
-  "generated": "2026-03-20T13:34:57.356357+00:00"
+  "generated": "2026-03-20T16:12:44.826714+00:00"
 }
