@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **188 gap scripts + 10 utility** (231 total root Python files, gap1–gap190)
+- **189 gap scripts + 10 utility** (232 total root Python files, gap1–gap191)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -60,7 +60,8 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Bounded softmax orchestrator:** tanh-bounded attention; Jacobian=sech²=kinetic term; 5 proven properties (gap188, 61/61 PASS)
 - **Null vertex chain:** Three-level corrections d=4(15/16), d=7(127/128), d=11(2047/2048); sin²θ_W=(3/13)(1+1/512) matches PDG 6 sig figs; θ₂₃×127/128 improvement 12×; geometric mean 62× (gap189, 33/33 PASS)
 - **Python absorption:** 128 ASCII=2^(d+3); 4 primitives=d; 8 arithmetic=2^(d-1); 6 comparison=C(4,2); 52 mantissa bits=d×|PG(2,F₃)|; 12/12 structural matches; glyph compression table (gap190, 28/28 PASS)
-- **Pipeline:** 2318+/2318+ verified tests across gap35-190.
+- **Glyph-guided derivation:** Experimental test of glyph table utility; 35-entry expanded table; algebra closure under ⟨⊕⟩ (196 pairs bounded); 1.44× coverage improvement; 2.43× line compression; 4/4 anti-patterns caught (gap191, 27/27 PASS)
+- **Pipeline:** 2345+/2345+ verified tests across gap35-191.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (8 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -192,6 +193,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Bounded softmax orchestrator** | **gap188** | **61/61** | **tanh-bounded attention; Jacobian=sech²=kinetic term; 5 proven properties; LLM methodology foundation** |
 | **Null vertex chain** | **gap189** | **33/33** | **Three-level corrections: d=4 (15/16) cosmology, d=7 (127/128) PMNS observer, Cell₂ (1+1/512) sin²θ_W; geometric mean 62× improvement; ref values verified vs CODATA/PDG/NuFIT/Planck** |
 | **Python absorption** | **gap190** | **28/28** | **128 ASCII=2^(d+3); 4 primitives=d; 8 arithmetic=2^(d-1); 6 comparison=C(4,2); 52 mantissa=d×\|PG(2,F₃)\|; 12/12 structural matches; glyph compression table** |
+| **Glyph-guided derivation** | **gap191** | **27/27** | **Experimental test: 35-entry expanded table; algebra closure ⟨⊕⟩ (196 pairs bounded); 1.44× coverage; 2.43× line compression; 4/4 anti-patterns caught; glyph validator** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
