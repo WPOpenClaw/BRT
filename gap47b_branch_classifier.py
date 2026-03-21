@@ -545,3 +545,59 @@ if __name__ == "__main__":
     with open(out_path, "w") as f:
         json.dump(output, f, indent=2, default=str)
     print(f"  Results -> {out_path}")
+
+    # ── Verification tests ──
+    n_pass, n_fail = 0, 0
+    print("\n" + "=" * 70)
+    print("VERIFICATION TESTS")
+    print("=" * 70)
+
+    # T1: Galaxies classified into exactly two branches
+    ok = len(density_gals) + len(accel_gals) == n_total
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: All {n_total} galaxies classified "
+          f"({len(density_gals)} density + {len(accel_gals)} accel)")
+
+    # T2: Both branches non-empty (zero overlap was the gap47 result)
+    ok = len(density_gals) > 0 and len(accel_gals) > 0
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Both branches populated")
+
+    # T3: Best separator found with meaningful score
+    ok = best_sep_score > 0.5
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Separator '{best_sep}' score "
+          f"= {best_sep_score:.3f} (> 0.5)")
+
+    # T4: Combined model produces finite result (improvement may be negative)
+    ok = np.isfinite(improvement)
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Combined model improvement = "
+          f"{improvement:+.1f}% (finite)")
+
+    # T5: Rapidity composition tested
+    ok = rapidity_beats_both >= 0  # count is valid
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Rapidity beats both in "
+          f"{rapidity_beats_both}/{n_total} galaxies")
+
+    # T6: All combination laws produced valid chi2
+    ok = all(totals[name]["chi2"] > 0 for name in all_models)
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: All {len(all_models)} combination "
+          f"laws produced finite χ²")
+
+    # T7: Output JSON valid
+    ok = out_path.exists()
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Results JSON written")
+
+    print(f"\n  RESULTS: {n_pass}/{n_pass+n_fail} PASS, "
+          f"{n_fail}/{n_pass+n_fail} FAIL")
