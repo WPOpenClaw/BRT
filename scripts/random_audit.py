@@ -33,9 +33,14 @@ LOGS_DIR = REPO_ROOT / "logs"
 # Scripts known to be slow (>2 min) or need external data/GPU
 SLOW_SCRIPTS = {
     "gap5_ms_bounce.py", "gap6_cov_eigenspectrum.py", "gap7_pantheon_full.py",
-    "gap8_tov_solver.py", "gap14_eprl_vertex.py", "gap15_eprl_holonomy.py",
+    "gap8_tov_solver.py", "gap14_eprl_vertex.py", "gap15_gft_kernel.py",
     "gap19_subset_validation.py", "gap31b_iron_cluster_correlations.py",
     "gap31f_iron_cluster_extension.py",
+}
+
+# Scripts that need external software (Julia, sl2cfoam-next)
+EXTERNAL_DEPS = {
+    "gap16_full_vertex.py",  # needs Julia + sl2cfoam-next
 }
 
 # Scripts that need external data files
@@ -48,7 +53,8 @@ DATA_DEPENDENT = {
 def discover_gap_scripts():
     """Find all gap*.py scripts in repo root."""
     scripts = sorted(REPO_ROOT.glob("gap*.py"))
-    return [s for s in scripts if s.name not in SLOW_SCRIPTS]
+    exclude = SLOW_SCRIPTS | EXTERNAL_DEPS
+    return [s for s in scripts if s.name not in exclude]
 
 
 def run_script(script_path, timeout_s):
