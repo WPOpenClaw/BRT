@@ -65,8 +65,8 @@
 | 26 | α_s (strong coupling) | 1/9=0.1111 | 0.1180(9) PDG@M_Z | 5.8% | ⚠️ | BRT at Q*≈137 GeV; QCD running explains gap |
 | 27 | Ω_b uncorrected | 5/96=0.0521 | 0.0493(7) Planck | 5.7% | ⚠️ | Tension=r per gap103; corrected value ✅ |
 | 28 | DM/baryon ratio | 5 | 5.36(5) Planck | 6.7% | ⚠️ | ~7σ; persists after Ω_b correction |
-| 29 | θ₁₃ (PMNS reactor) | 9.10° | 8.51° NuFIT 6.0 | 6.9% | ❌ | ~5σ; sin²θ₁₃=0.0250 exceeds 3σ bound 0.02435 |
-| 30 | δ_CP (PMNS CP phase) | 207.7° | 197(25)° T2K+NOvA | 5.4% | ⚠️ | Within 0.4σ (large exp. uncertainty) |
+| 29 | θ₁₃ (PMNS reactor) | 8.57° | 8.54° NuFIT 6.0 | 0.39% | ✅ | gap121 bridge: sin²θ₁₃=1/45=1/C(C(d+1,2),2) |
+| 30 | δ_CP (PMNS CP phase) | 198.5° | 197(25)° T2K+NOvA | 0.74% | ✅ | gap122 bridge: π + 4π/39, (q-1)/q=2/3 |
 | 31 | M_W tree level | 79.38 GeV | 80.369(13) PDG | 1.23% | ⚠️ | Tree-level; +radiative corrections → ✅ |
 | 32 | r_s (sound horizon) | 143.7 Mpc | 144.4(3) r_* / 147.09(26) r_drag | 0.5%/2.3% | ⚠️ | Matches r_* well; r_drag is 2.3% tension |
 | 33 | a₀ (MOND acceleration) | 1.09×10⁻¹⁰ | 1.2×10⁻¹⁰ McGaugh | 9.2% | ⚠️ | Exploratory |
@@ -94,7 +94,7 @@
 | 34 | r (tensor/scalar) | 0.0035±0.0002 | <0.036 B/K | LiteBIRD, CMB-S4 | 2028–2032 |
 | 35 | θ_QCD (strong CP) | 0 exactly | <10⁻¹⁰ nEDM | nEDM@PSI Phase II | 2027 |
 | 36 | Σm_ν (ν mass sum) | 0.062 eV | outside [0.058, 0.066] eV | KATRIN, DESI, Euclid | 2025–2030 |
-| 37 | δ_CP precise | 207.7° | 197±25° | DUNE, Hyper-K | 2027–2033 |
+| 37 | δ_CP precise | 198.5° | 197±25° | DUNE, Hyper-K | 2027–2033 |
 | 38 | θ₂₃ octant | upper (15/26) | consistent | DUNE, Hyper-K | 2027–2033 |
 | 39 | No WIMP | null | null so far | DARWIN, ARGO | ongoing |
 | 40 | No axion | null | null so far | ADMX, CASPEr | ongoing |

@@ -266,12 +266,12 @@ audit(
     "Nuclear Physics",
     "Stability fraction 82/118 ≈ Ω_Λ = 11/16 = 0.6875",
     round(stability_frac, 4), round(omega_lambda, 4),
-    "Planck 2018: Ω_Λ = 0.6889 ± 0.0056",
+    "Planck 2018: Ω_Λ = 0.6847 ± 0.0073",
     dev, "CAUTION",
     f"82/118 = {stability_frac:.4f} vs 11/16 = {omega_lambda:.4f} "
     f"({dev:.1f}% deviation). Suggestive numerical coincidence but "
     "no causal mechanism linking nuclear stability to dark energy. "
-    "The Planck value 0.6889 is between both BRT numbers."
+    "The Planck value 0.6847 is between both BRT numbers."
 )
 
 
@@ -506,17 +506,17 @@ print("║  §8  COSMOLOGICAL PARAMETERS                                    ║"
 print("╚" + "═" * 70 + "╝")
 print()
 
-# Ω_Λ = 11/16 = 0.6875 (BRT) vs 0.6889 ± 0.0056 (Planck 2018)
+# Ω_Λ = 11/16 = 0.6875 (BRT) vs 0.6847 ± 0.0073 (Planck 2018)
 ol_brt = 11 / 16
-ol_exp = 0.6889
-ol_err = 0.0056
+ol_exp = 0.6847
+ol_err = 0.0073
 ol_dev = abs(ol_brt - ol_exp) / ol_exp * 100
 ol_sigma = abs(ol_brt - ol_exp) / ol_err
 audit(
     "Cosmology",
     "Ω_Λ = 11/16 = 0.6875",
     round(ol_brt, 4), f"{ol_exp} ± {ol_err}",
-    "Planck 2018 (TT,TE,EE+lowE+lensing): Ω_Λ = 0.6889 ± 0.0056",
+    "Planck 2018 (TT,TE,EE+lowE+lensing): Ω_Λ = 0.6847 ± 0.0073",
     ol_dev, "CONFIRMED",
     f"Deviation = {ol_dev:.2f}% = {ol_sigma:.1f}σ from Planck central value. "
     "Well within 1σ."

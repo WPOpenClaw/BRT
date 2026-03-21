@@ -440,7 +440,7 @@ Every number below is computed, not fitted. Every number traces to d = 4 through
 
 | Formula | Value | Physical Meaning | Observed | Error |
 |---------|-------|-----------------|----------|-------|
-| (C(4,2)+C(4,3)+C(4,4))/2^d | **11/16 = 0.6875** | Ω\_Λ | 0.6889 | 0.20% |
+| (C(4,2)+C(4,3)+C(4,4))/2^d | **11/16 = 0.6875** | Ω\_Λ | 0.6847 | 0.41% |
 | (C(4,0)+C(4,1))/2^d | **5/16 = 0.3125** | Ω\_m | 0.3153 | 0.89% |
 | (5/16)(5/32) | **25/512 = 0.04883** | Ω\_b (null vertex) | 0.04930 | 0.96% |
 | 5/16 − 25/512 | **135/512 = 0.2637** | Ω\_DM | 0.2660 | 0.88% |
@@ -693,7 +693,7 @@ print(f"α_s(M_Z) = 0.1179 via 2-loop RG (PDG: 0.1180, 0.07σ)")
 print(f"m_τ/m_μ = 185/11 = {tau_mu:.3f} (PDG: 16.817, 69 ppm)")
 print(f"PMNS: θ₁₂={theta12:.2f}° θ₂₃={theta23:.2f}° "
       f"θ₁₃={theta13:.2f}° δ_CP={delta_CP:.1f}° (avg 0.44%)")
-print(f"Ω_Λ = 11/16 = {Omega_Lambda} (Planck: 0.6889, 0.20%)")
+print(f"Ω_Λ = 11/16 = {Omega_Lambda} (Planck: 0.6847, 0.41%)")
 print(f"Ω_b = 25/512 = {Omega_b:.5f} (Planck: 0.04930, 0.96%)")
 print(f"DM/baryon = 27/5 = {DM_baryon} (Planck: 5.395, 0.09%)")
 print(f"H₀ = {H0} km/s/Mpc (Planck: 67.36, 0.1%)")

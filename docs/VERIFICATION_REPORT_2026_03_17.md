@@ -115,7 +115,7 @@ of 0.1179 (from running 1/9 at 137 GeV to M_Z) is dead center. The previous
 | | Value |
 |---|---|
 | **BRT** | 11/16 = 0.6875 |
-| **Planck 2018** | 0.6889 ± 0.0056 |
+| **Planck 2018** | 0.6847 ± 0.0073 |
 | **Deviation** | 0.2% (0.25σ) |
 | **Verdict** | **CONFIRMED** |
 

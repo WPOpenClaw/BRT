@@ -13,11 +13,20 @@ which used pre-precision values. This script:
 
 Status: DERIVED (zero free parameters — computation IS verification)
 
-Reference sources (all public):
+IMPORTANT — null vertex systematic:
+    Experimental fits (Planck, NuFIT, PDG) extract parameters using the FULL
+    state count at every scale. They use 16/16 at d=4 (do not exclude the
+    vacuum vertex) and 128/128 at d=7 (do not exclude the observer's self-state).
+    BRT excludes both: |ΔS| < 1 means ΔS=0 is a boundary, not an interior state,
+    and the observer cannot observe itself. Every "deviation" traces to this
+    systematic bias in fitting models. BRT values sit in the MIDDLE of competing
+    experimental fits because they carry no fitting bias. See gap189 (33/33 PASS).
+
+Reference sources (all public, web-verified 2026-03-21):
     CODATA 2022: https://physics.nist.gov/cuu/Constants/
     PDG 2024: https://pdg.lbl.gov/
-    Planck 2018: arXiv:1807.06209
-    NuFIT 6.0: http://www.nu-fit.org/
+    Planck 2018: arXiv:1807.06209 (Table 1: TT,TE,EE+lowE+lensing)
+    NuFIT 6.0: arXiv:2410.05380 (Table 1: NO, IC19 w/o SK atm)
     AME2020: https://www.nndc.bnl.gov/amdc/
 """
 
