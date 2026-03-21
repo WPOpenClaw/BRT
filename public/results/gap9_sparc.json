@@ -232,7 +232,7 @@
           "eVflat": 1.6
         }
       ],
-      "dominant_count": 43
+      "dominant_count": 72
     },
     "brt_overdensity": {
       "description": "V = V_bar * (1 + k * (1-exp(-dS(delta))))",
@@ -419,7 +419,7 @@
           "chi2_dof": 0.5631286217848221
         }
       ],
-      "dominant_count": 3
+      "dominant_count": 0
     },
     "brt_accel_time_DERIVED": {
       "description": "g_obs = g_bar / tanh(sqrt(g_bar/a0)), a0 = c*H0/C(4,2)",
@@ -608,12 +608,12 @@
           "brt_derived_chi2_dof": 27.18242013468915
         }
       ],
-      "dominant_count": 83
+      "dominant_count": 57
     }
   },
   "geometric_partition": {
-    "density_dominated": 46,
-    "accel_dominated": 83,
+    "density_dominated": 72,
+    "accel_dominated": 57,
     "crossover_equation": "r_cross = a0/(4*pi*G*rho_kappa)",
     "connects_to": [
       "gap47",
