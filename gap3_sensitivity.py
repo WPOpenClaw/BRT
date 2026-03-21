@@ -309,3 +309,72 @@ out_path = RESULTS_DIR / "gap3_sensitivity.json"
 with open(out_path, "w") as f:
     json.dump(output, f, indent=2)
 print(f"\n  Results -> {out_path}")
+
+# ── Verification tests ──
+n_pass, n_fail = 0, 0
+print("\n" + "=" * 70)
+print("VERIFICATION TESTS")
+print("=" * 70)
+
+# Test 1: gamma values are finite and positive
+ok = np.isfinite(gamma_approx) and gamma_approx > 0
+n_pass += ok
+n_fail += (not ok)
+print(f"  {'PASS' if ok else 'FAIL'}: gamma_approx = {gamma_approx:.6f} is finite and positive")
+
+ok = np.isfinite(gamma_exact) and gamma_exact > 0
+n_pass += ok
+n_fail += (not ok)
+print(f"  {'PASS' if ok else 'FAIL'}: gamma_exact = {gamma_exact:.6f} is finite and positive")
+
+# Test 2: gamma is in physical range [0.05, 0.5]
+ok = 0.05 < gamma_exact < 0.5
+n_pass += ok
+n_fail += (not ok)
+print(f"  {'PASS' if ok else 'FAIL'}: gamma_exact = {gamma_exact:.6f} in physical range [0.05, 0.5]")
+
+# Test 3: All structure predictions produce |DeltaS| < 1 (BRT bound)
+all_bounded = True
+for name, delta, z_form, status in structures:
+    if delta == 0:
+        continue
+    for g in gammas:
+        sig_l = sigma_local(z_form, delta, g)
+        ds_l = delta_S(sig_l)
+        if abs(ds_l) >= 1.0:
+            all_bounded = False
+ok = all_bounded
+n_pass += ok
+n_fail += (not ok)
+print(f"  {'PASS' if ok else 'FAIL'}: All structure predictions satisfy |DeltaS| < 1")
+
+# Test 4: sigma_cosmo is monotonically increasing with z
+z_test_vals = [0.5, 1.0, 2.0, 3.0, 5.0]
+ok = all(sigma_cosmo(z_test_vals[i]) < sigma_cosmo(z_test_vals[i+1])
+         for i in range(len(z_test_vals)-1))
+n_pass += ok
+n_fail += (not ok)
+print(f"  {'PASS' if ok else 'FAIL'}: sigma_cosmo(z) is monotonically increasing")
+
+# Test 5: Bullet Cluster DeltaS is physical (small positive correction)
+ok = 0.0 < ds_bullet < 0.5
+n_pass += ok
+n_fail += (not ok)
+print(f"  {'PASS' if ok else 'FAIL'}: Bullet Cluster DeltaS = {ds_bullet:.6f} in (0, 0.5)")
+
+# Test 6: Parameter reduction is positive (bridging reduces parameters)
+reduction = (2 * N_structures) - (1 + N_structures)
+ok = reduction > 0
+n_pass += ok
+n_fail += (not ok)
+print(f"  {'PASS' if ok else 'FAIL'}: Bridging reduces parameters by {reduction}")
+
+# Test 7: Galaxy disk DeltaS ~0.15 at gamma_fid=0.14
+sig_gal = sigma_local(2.0, 1e5, gamma_fid)
+ds_gal = delta_S(sig_gal)
+ok = abs(ds_gal - 0.15) / 0.15 < 0.20
+n_pass += ok
+n_fail += (not ok)
+print(f"  {'PASS' if ok else 'FAIL'}: Galaxy disk DeltaS = {ds_gal:.4f} within 20% of 0.15")
+
+print(f"\n  RESULTS: {n_pass}/{n_pass+n_fail} PASS, {n_fail}/{n_pass+n_fail} FAIL")

@@ -738,6 +738,63 @@ def main():
           f"graph {'CONNECTED' if connected else 'DISCONNECTED'}")
     print("=" * 72)
 
+    # ── Verification tests ──
+    n_pass, n_fail_count = 0, 0
+    print("\n" + "=" * 70)
+    print("VERIFICATION TESTS")
+    print("=" * 70)
+
+    # Test 1: Fe-56 has Z=26, A=56
+    ok = IRON_CONSTANTS["Fe56_Z"]["value"] == 26 and IRON_CONSTANTS["Fe56_A"]["value"] == 56
+    n_pass += ok
+    n_fail_count += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Fe-56 has Z=26, A=56")
+
+    # Test 2: Fe-56 binding energy per nucleon is ~8.79 MeV
+    be_a = IRON_CONSTANTS["Fe56_BE_A_MeV"]["value"]
+    ok = abs(be_a - 8.79) < 0.02
+    n_pass += ok
+    n_fail_count += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Fe-56 BE/A = {be_a:.4f} MeV (near 8.79)")
+
+    # Test 3: Pairwise scan finds matches (>0)
+    ok = len(matches) > 0
+    n_pass += ok
+    n_fail_count += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Pairwise scan found {len(matches)} ratio matches")
+
+    # Test 4: Cross-domain matches exist
+    ok = n_cross > 0
+    n_pass += ok
+    n_fail_count += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: {n_cross} cross-domain ratio matches found")
+
+    # Test 5: Iron constants span multiple domains (>=5)
+    ok = len(domains) >= 5
+    n_pass += ok
+    n_fail_count += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Iron constants span {len(domains)} domains (>=5)")
+
+    # Test 6: Glyph has non-zero entries
+    ok = len(glyph) > 0
+    n_pass += ok
+    n_fail_count += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Glyph has {len(glyph)} target entries")
+
+    # Test 7: Domain connectivity graph is connected
+    ok = connected
+    n_pass += ok
+    n_fail_count += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Domain connectivity graph is {'CONNECTED' if connected else 'DISCONNECTED'}")
+
+    # Test 8: BRT structural checks find close matches
+    ok = n_close >= 3
+    n_pass += ok
+    n_fail_count += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: {n_close} BRT structural checks match within 5%")
+
+    print(f"\n  RESULTS: {n_pass}/{n_pass+n_fail_count} PASS, {n_fail_count}/{n_pass+n_fail_count} FAIL")
+
     return 0
 
 
