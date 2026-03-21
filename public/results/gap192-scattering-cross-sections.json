@@ -1,0 +1,26 @@
+{
+  "script": "gap192_scattering_cross_sections.py",
+  "domain": "scattering theory + spectral graph theory",
+  "tier": "light",
+  "status": "DERIVED/EXPLORATORY",
+  "passed": 28,
+  "failed": 0,
+  "total": 28,
+  "key_results": {
+    "eigenvalues": [
+      4.0,
+      1.732051,
+      -1.732051
+    ],
+    "multiplicities": [
+      1,
+      6,
+      6
+    ],
+    "vertex": 0.664037,
+    "sigma_total": 1.1300099527,
+    "A_FB": 0.295077,
+    "R_ratio_uds": 2.0,
+    "triangles": 234
+  }
+}
