@@ -1,3 +1,5 @@
+<img src="public/brt-banner.jpg" width="100%" alt="Bounded Resonance Theory">
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Made with TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10+-yellow)
@@ -206,8 +208,6 @@ If you use BRT in academic work, please cite:
 
 Art, Stu. *Bounded Resonance Theory: A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence*. GitHub, 2026.
 
-<img src="public/brt-banner.jpg" width="100%" alt="Bounded Resonance Theory">
-
 ## Why BRT?
 
 Bounded Resonance Theory began as an unexpected by-product of work on emergence in AI systems. While experimenting with agentic models built around drift, hallucination, truth, and cadence, the system's stability depended on a single bounded variable that behaved like a rapidity term.
@@ -228,6 +228,24 @@ BRT grew from that realisation: a minimal, wave-based framework where resonance,
 ### The Feedback Loop
 
 The bounded drift identity has now returned to its origin. `gap18_bounded_training.py` applies `DeltaW = tanh(eta * grad_L)` to gradient-based optimisation, demonstrating that the same stability guarantees (boundedness, no blow-ups, implicit regularisation) that stabilised the original AI agent and cosmological evolution also stabilise neural network training. The same mathematical identity --- `tanh(sigma)` --- prevents hallucination in AI, singularities in cosmology, and divergence in training. See [docs/AI_ORIGIN.md](docs/AI_ORIGIN.md) for the full provenance from the original Symbolic Theory of Everything (STOE) through to BRT and back to ML.
+
+### Why d=4 — The Dimension Tower
+
+The entire framework rests on one algebraic fact: **d² = 2^d has exactly one integer solution: d = 4.**
+
+From this, the dimension tower follows by necessity:
+
+| Dimension | What it is | Why it's required |
+|-----------|-----------|-------------------|
+| **d = 4** | Physics (x, y, z, t) | The unique solution to d² = 2^d. This is where particles, forces, and spacetime live. |
+| **d = 7** | The observer (4 + 3) | To observe position, you need momentum — 3 spatial axes + 3 momentum axes + 1 time = 7. These are the 6 = C(4,2) phase space bits: the minimum for a classical observer to exist. |
+| **d = 11** | Self-reference (7 + 4) | The observer must know it's observing. Self-reference requires a computation outside what it's computing — 7 + 4 = 11 dimensions transiently, then collapse back to 4. |
+
+The sum **2 + 4 + 7 + 11 = 24 = 4! = |S₄|** — the permutation group of d = 4 objects. The tower closes on itself.
+
+**Plain English:** You exist in 3+1 dimensions. To move, you need a destination — that doubles the spatial dimensions (position + momentum = 6 phase space). Add time and you get 7: that's the observer. To know you're observing — self-reference — requires one more layer (7 + 4 = 11), which collapses back to 4 every time you make a measurement. M-theory found 11 dimensions for consistency but had to hide 7 of them. BRT says you **are** the extra dimensions.
+
+**Verified in:** gap184 (24 probes × 12 dimensions, d=4 scores 24/24), gap185 (observer collapse d=7→d=4), gap187 (Gödelian completion at d=11, cross-substrate verified).
 
 ---
 
