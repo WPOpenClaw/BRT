@@ -1,38 +1,24 @@
 {
-  "timestamp": "2026-03-14T20:40:08.591182+00:00",
+  "timestamp": "2026-03-21T12:25:23.065702+00:00",
   "tier": "custom",
-  "total_elapsed_seconds": 0.2,
-  "scripts": [
+  "total_elapsed_seconds": 0.1,
+  "results": [
     {
-      "script": "gap87_pmns_schubert.py",
+      "script": "gap190_python_absorption.py",
       "returncode": 0,
       "elapsed_seconds": 0.0,
-      "log_file": "gap87_pmns_schubert.log",
+      "log_file": "gap190_python_absorption.log",
       "status": "PASS"
     },
     {
-      "script": "gap88_axiom_to_lagrangian.py",
+      "script": "gap191_glyph_guided_derivation.py",
       "returncode": 0,
       "elapsed_seconds": 0.0,
-      "log_file": "gap88_axiom_to_lagrangian.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap94_gauge_dynamics.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.1,
-      "log_file": "gap94_gauge_dynamics.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap92_quantum_geometry.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap92_quantum_geometry.log",
+      "log_file": "gap191_glyph_guided_derivation.log",
       "status": "PASS"
     }
   ],
-  "passed": 4,
+  "passed": 2,
   "failed": 0,
   "skipped": 0,
   "verified": false
