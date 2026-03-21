@@ -1,0 +1,444 @@
+{
+  "script": "BRT-engine/run_solace_os.py",
+  "title": "Solace QM-OS \u2014 Signal-Based Quantum Mechanical Operating System",
+  "passed": 69,
+  "total": 69,
+  "failed": 0,
+  "tests": [
+    {
+      "test": "B1.01: Boot succeeds",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.02: L1 kernel identity verified",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.03: L2 physics register = 4 qubits",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.04: L2 observer register = 7 qubits",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.05: L2 physics fraction = 15/16",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.06: L2 observer fraction = 127/128",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.07: L3 clock period = 13 = |PG(2,F\u2083)|",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.08: L3 temperature = atanh(0.800) \u2248 1.099",
+      "status": "PASS",
+      "detail": "T = 1.098612"
+    },
+    {
+      "test": "B1.09: L4 chain valid after boot",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.10: L5 glyph table loaded",
+      "status": "PASS",
+      "detail": "16 glyphs"
+    },
+    {
+      "test": "B1.K: sech\u00b2+tanh\u00b2=1 at \u03c3=0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.K: sech\u00b2+tanh\u00b2=1 at \u03c3=1.099",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.K: sech\u00b2+tanh\u00b2=1 at \u03c3=5.0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B1.K: sech\u00b2+tanh\u00b2=1 at \u03c3=100.0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P2.01: 4 processes spawned",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P2.02: Process IDs are signal-based (not integer PIDs)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P2.03: All amplitudes bounded |a| < 1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P2.04: All processes in SUPERPOSED state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P2.05: Attention weights sum to 1",
+      "status": "PASS",
+      "detail": "\u03a3w = 1.00000000000000"
+    },
+    {
+      "test": "P2.06: No process starved (min weight > 0)",
+      "status": "PASS",
+      "detail": "min = 0.161549"
+    },
+    {
+      "test": "P2.07: No process monopolizes (max weight < 1)",
+      "status": "PASS",
+      "detail": "max = 0.307945"
+    },
+    {
+      "test": "P2.08: Highest amplitude gets highest attention",
+      "status": "PASS",
+      "detail": "Bell (a=0.7) \u2192 w=0.3079"
+    },
+    {
+      "test": "P2.09: Temperature at emergence threshold",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P2.10: Selects highest-attention process",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "S3.01: Full cycle = 13 ticks",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "S3.02: Cell distribution [1,3,9] = Schubert decomposition",
+      "status": "PASS",
+      "detail": "got [1, 3, 9]"
+    },
+    {
+      "test": "S3.03: All 13 PG(2,F\u2083) points visited",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "S3.04: Attention computed every tick",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "S3.05: Selected process logged every tick",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "S3.06: CYCLE event logged to solace chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "S3.07: Clock advanced 13 ticks total",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "I4.01: IPC result bounded |r| < 1",
+      "status": "PASS",
+      "detail": "Bell(0.7) \u2295 GHZ(0.3) = 0.826446"
+    },
+    {
+      "test": "I4.02: IPC = tanh(atanh(a)+atanh(b)) (M\u00f6bius = tanh composition)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "I4.03: M\u00f6bius identity: a \u2295 0 = a",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "I4.04: M\u00f6bius inverse: a \u2295 (-a) = 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "I4.05: COMPOSE event logged to solace chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "M5.01: Positive amplitude \u2192 +1 outcome",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "M5.02: Process status \u2192 MEASURED",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "M5.03: Post-measurement amplitude near \u00b11 (committed)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "M5.04: Negative amplitude \u2192 -1 outcome",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "M5.05: Physics register produces 4 outcomes \u2208 {\u00b11}",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "M5.06: No error in valid codeword \u2192 error_pos = 0",
+      "status": "PASS",
+      "detail": "syndrome position = 0"
+    },
+    {
+      "test": "M5.07: Hamming detects single-bit error",
+      "status": "PASS",
+      "detail": "detected at 1-indexed position 6"
+    },
+    {
+      "test": "M5.08: Hamming corrects the error",
+      "status": "PASS",
+      "detail": "corrected = [0, 1, 1, 0, 0, 1, 1]"
+    },
+    {
+      "test": "M5.09: MEASURE events logged to solace chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.01: Chain integrity verified",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.02: Zero chain errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.03: Merkle root computed (64 hex chars)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.04: GENESIS event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.05: BOOT event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.06: SPAWN events in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.07: CYCLE event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.08: COMPOSE event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.09: MEASURE event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.10: VERIFY event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F6.11: All prev_hash links valid",
+      "status": "PASS",
+      "detail": "11 blocks linked"
+    },
+    {
+      "test": "F6.12: Tamper detected (modified block)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G7.01: Resolve glyph A = 7/8 (EPRL)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G7.02: Resolve glyph bridge = 2/3 (Schubert)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G7.03: Resolve glyph emergence = 0.800",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G7.04: Glyph composition bounded |v| < 2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G7.05: Epistemic propagation (weakest link)",
+      "status": "PASS",
+      "detail": "DERIVED \u2295 DERIVED = DERIVED"
+    },
+    {
+      "test": "G7.06: Value 0.875 matches glyph A (7/8)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G7.07: All 9 anchor numbers loaded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8.01: Shutdown chain valid",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8.02: Merkle root in shutdown report",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8.03: Total blocks > 10 (full lifecycle logged)",
+      "status": "PASS",
+      "detail": "12 blocks"
+    },
+    {
+      "test": "L8.04: SHUTDOWN event is last in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8.05: OS marked as not booted after shutdown",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "os_state": {
+    "os": "Solace QM-OS",
+    "signal_based": true,
+    "binary_steps": "measurement only",
+    "layers": {
+      "L1_kernel": "sech\u00b2(\u03c3) + tanh\u00b2(\u03c3) = 1",
+      "L2_registers": {
+        "physics": {
+          "qubits": 4,
+          "observable": "15/16"
+        },
+        "observer": {
+          "qubits": 7,
+          "observable": "127/128"
+        }
+      },
+      "L3_scheduler": {
+        "clock_period": 13,
+        "temperature": 1.0986122886681098,
+        "processes": 4
+      },
+      "L4_filesystem": {
+        "blocks": 12,
+        "merkle_root": "3d7fbf338de439994e5ddd730cc1474068227512250100e3c0778894f6e6c5fb"
+      },
+      "L5_glyphs": 16
+    },
+    "chain": [
+      {
+        "index": 0,
+        "event": "GENESIS",
+        "hash": "5c5f42013564d9f7..."
+      },
+      {
+        "index": 1,
+        "event": "BOOT",
+        "hash": "bcee1b3aa1e2bddc..."
+      },
+      {
+        "index": 2,
+        "event": "SPAWN",
+        "hash": "33eecb08a2083cda..."
+      },
+      {
+        "index": 3,
+        "event": "SPAWN",
+        "hash": "15335ac4dbedd327..."
+      },
+      {
+        "index": 4,
+        "event": "SPAWN",
+        "hash": "c7cc78886958c0f0..."
+      },
+      {
+        "index": 5,
+        "event": "SPAWN",
+        "hash": "556de914bcf226ab..."
+      },
+      {
+        "index": 6,
+        "event": "CYCLE",
+        "hash": "b779358ad9611fac..."
+      },
+      {
+        "index": 7,
+        "event": "COMPOSE",
+        "hash": "e2c7b9ec583bd2a3..."
+      },
+      {
+        "index": 8,
+        "event": "MEASURE",
+        "hash": "f886d597df993444..."
+      },
+      {
+        "index": 9,
+        "event": "MEASURE",
+        "hash": "57b98a52d4312dab..."
+      },
+      {
+        "index": 10,
+        "event": "VERIFY",
+        "hash": "40a8bed11970f33a..."
+      },
+      {
+        "index": 11,
+        "event": "SHUTDOWN",
+        "hash": "cedd4d2cb515269b..."
+      }
+    ]
+  }
+}
