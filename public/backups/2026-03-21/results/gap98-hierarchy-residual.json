@@ -1,0 +1,56 @@
+{
+  "script": "gap98_hierarchy_residual.py",
+  "title": "The Hierarchy Residual: What IS 0.18?",
+  "domain": "quantum gravity / hierarchy problem / projective geometry",
+  "tier": "light",
+  "status": "EXPLORATORY",
+  "passed": 21,
+  "failed": 0,
+  "total": 21,
+  "exact_values": {
+    "log10_mpl_over_mstar": 60.182008,
+    "tree_level_exponent": 60,
+    "residual": 0.182008,
+    "correction_factor": 1.520577
+  },
+  "primary_candidate": {
+    "expression": "log10(137/90)",
+    "value": 0.182478,
+    "pct_off": 0.26,
+    "components": {
+      "137": "1/alpha = C(17,2)+1 (gap56, DERIVED)",
+      "90": "|Cell_2| * C(5,2) = 9 * 10"
+    },
+    "remaining_residual": 0.00047,
+    "within_uncertainty": true,
+    "g_pct_error": 0.22,
+    "h0_pct_error": 0.1
+  },
+  "runner_up": {
+    "expression": "log10(3/2) = log10(C(d,2)/C(d,3))",
+    "value": 0.176091,
+    "pct_off": 3.25,
+    "derivation": "Bianchi face correction: C(d,2)/C(d,3) = 3/(d-2) = 3/2",
+    "d4_unique": true,
+    "remaining_residual": 0.005917,
+    "g_pct_error": 2.76
+  },
+  "complete_formula": {
+    "primary": "M_Pl/M* = (137/90) * 10^60",
+    "runner_up": "M_Pl/M* = (3/2) * 10^60",
+    "actual_log10": 60.182008,
+    "propagated_uncertainty": 0.010001
+  },
+  "gap97_comparison": {
+    "gap97_candidate": "1/C(4,2) = 1/6",
+    "gap97_pct_off": 8.43,
+    "improvement_137_90": 33.0,
+    "improvement_3_2": 2.6
+  },
+  "search_statistics": {
+    "total_candidates": 73,
+    "within_1pct": 2,
+    "within_5pct": 8,
+    "expected_within_5pct_by_chance": 0.9
+  }
+}

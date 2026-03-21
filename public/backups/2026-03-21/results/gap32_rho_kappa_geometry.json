@@ -1,0 +1,606 @@
+{
+  "script": "gap32_rho_kappa_geometry.py",
+  "status": "EXPLORATORY",
+  "description": "Geometric pattern matching for rho_kappa derivation",
+  "n_constants": 49,
+  "n_domains": 7,
+  "domains": [
+    "Composite",
+    "Cosmological",
+    "Fundamental",
+    "Galactic",
+    "LQG_BRT",
+    "Nuclear",
+    "Target"
+  ],
+  "n_ratio_matches": 1059,
+  "n_cross_domain": 887,
+  "connectivity": {
+    "connected": true,
+    "n_domains_in_graph": 7,
+    "n_edges": 21
+  },
+  "glyph": [
+    {
+      "target": "ln10",
+      "total": 30,
+      "cross": 28,
+      "n_domains": 7
+    },
+    {
+      "target": "12",
+      "total": 28,
+      "cross": 27,
+      "n_domains": 7
+    },
+    {
+      "target": "1/alpha",
+      "total": 28,
+      "cross": 24,
+      "n_domains": 7
+    },
+    {
+      "target": "2/5",
+      "total": 29,
+      "cross": 23,
+      "n_domains": 6
+    },
+    {
+      "target": "1/3",
+      "total": 22,
+      "cross": 22,
+      "n_domains": 7
+    },
+    {
+      "target": "3",
+      "total": 22,
+      "cross": 22,
+      "n_domains": 7
+    },
+    {
+      "target": "1/e",
+      "total": 27,
+      "cross": 21,
+      "n_domains": 7
+    },
+    {
+      "target": "9/8",
+      "total": 25,
+      "cross": 21,
+      "n_domains": 7
+    },
+    {
+      "target": "7/8",
+      "total": 22,
+      "cross": 20,
+      "n_domains": 5
+    },
+    {
+      "target": "alpha_em",
+      "total": 24,
+      "cross": 20,
+      "n_domains": 7
+    },
+    {
+      "target": "4piG",
+      "total": 22,
+      "cross": 20,
+      "n_domains": 7
+    },
+    {
+      "target": "26",
+      "total": 23,
+      "cross": 19,
+      "n_domains": 6
+    },
+    {
+      "target": "1/phi",
+      "total": 22,
+      "cross": 19,
+      "n_domains": 7
+    },
+    {
+      "target": "phi",
+      "total": 22,
+      "cross": 19,
+      "n_domains": 7
+    },
+    {
+      "target": "3/5",
+      "total": 22,
+      "cross": 19,
+      "n_domains": 6
+    },
+    {
+      "target": "1/6",
+      "total": 22,
+      "cross": 19,
+      "n_domains": 6
+    },
+    {
+      "target": "gamma_I",
+      "total": 21,
+      "cross": 18,
+      "n_domains": 7
+    },
+    {
+      "target": "6pi",
+      "total": 22,
+      "cross": 18,
+      "n_domains": 7
+    },
+    {
+      "target": "e",
+      "total": 24,
+      "cross": 18,
+      "n_domains": 7
+    },
+    {
+      "target": "EPRL_Vj_exp",
+      "total": 19,
+      "cross": 18,
+      "n_domains": 7
+    }
+  ],
+  "rho_kappa_matches": [
+    {
+      "ratio_expr": "kpc_m/rho_kappa_mean",
+      "partner": "kpc_m",
+      "partner_status": "DEFINED",
+      "partner_domain": "Galactic",
+      "ratio_value": 2.302744463799528e+39,
+      "target": "ln10",
+      "rel_error": 6.921386139735102e-05,
+      "log_dist": 3.0058157869772284e-05,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_mean/Omega_b",
+      "partner": "Omega_b",
+      "partner_status": "MEASURED",
+      "partner_domain": "Target",
+      "ratio_value": 0.0,
+      "target": "e",
+      "rel_error": 8.427754618098238e-05,
+      "log_dist": 3.660281567341439e-05,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "Omega_b/rho_kappa_mean",
+      "partner": "Omega_b",
+      "partner_status": "MEASURED",
+      "partner_domain": "Cosmological",
+      "ratio_value": 3.6791044776119404e+18,
+      "target": "1/e",
+      "rel_error": 8.428464948454578e-05,
+      "log_dist": 3.660281567341439e-05,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "gamma_I/rho_kappa_mean",
+      "partner": "gamma_I",
+      "partner_status": "DERIVED",
+      "partner_domain": "LQG_BRT",
+      "ratio_value": 1.7726340074626865e+19,
+      "target": "sqrt(pi)",
+      "rel_error": 0.00010164245296352801,
+      "log_dist": 4.4140513212748145e-05,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_mean/rho_Planck_kgm3",
+      "partner": "rho_Planck_kgm3",
+      "partner_status": "DERIVED",
+      "partner_domain": "Target",
+      "ratio_value": 0.0,
+      "target": "26",
+      "rel_error": 0.0001944484995067527,
+      "log_dist": 8.445612180074669e-05,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_mean/m_p_MeV",
+      "partner": "m_p_MeV",
+      "partner_status": "MEASURED",
+      "partner_domain": "Target",
+      "ratio_value": 0.0,
+      "target": "1/7",
+      "rel_error": 0.00028989461478125754,
+      "log_dist": 0.0001259178838743935,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "m_p_MeV/rho_kappa_mean",
+      "partner": "m_p_MeV",
+      "partner_status": "MEASURED",
+      "partner_domain": "Nuclear",
+      "ratio_value": 7.002029850746269e+22,
+      "target": "7",
+      "rel_error": 0.0002899786780383679,
+      "log_dist": 0.00012591788387450453,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_median/rho_L_kgm3",
+      "partner": "rho_L_kgm3",
+      "partner_status": "MEASURED",
+      "partner_domain": "Target",
+      "ratio_value": 8328.31615911,
+      "target": "5/6",
+      "rel_error": 0.0006020609067590704,
+      "log_dist": 0.0002615504721353856,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_L_kgm3/rho_kappa_median",
+      "partner": "rho_L_kgm3",
+      "partner_status": "MEASURED",
+      "partner_domain": "Cosmological",
+      "ratio_value": 0.00012007,
+      "target": "12",
+      "rel_error": 0.0006024236024592041,
+      "log_dist": 0.0002615504721352746,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_mean/rho_c_x_f_geo",
+      "partner": "rho_c_x_f_geo",
+      "partner_status": "DERIVED+DERIVED",
+      "partner_domain": "Composite",
+      "ratio_value": 9878839.48261159,
+      "target": "pi^2",
+      "rel_error": 0.0009357093908660209,
+      "log_dist": 0.0004061834199206027,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_median/alpha_em",
+      "partner": "alpha_em",
+      "partner_status": "MEASURED",
+      "partner_domain": "Target",
+      "ratio_value": 0.0,
+      "target": "2/3",
+      "rel_error": 0.0010075666798575402,
+      "log_dist": 0.00043780124324055425,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "alpha_em/rho_kappa_median",
+      "partner": "alpha_em",
+      "partner_status": "MEASURED",
+      "partner_domain": "Fundamental",
+      "ratio_value": 1.5015128743415638e+20,
+      "target": "3/2",
+      "rel_error": 0.0010085828943758404,
+      "log_dist": 0.00043780124324055425,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_median/Omega_b",
+      "partner": "Omega_b",
+      "partner_status": "MEASURED",
+      "partner_domain": "Target",
+      "ratio_value": 0.0,
+      "target": "pi^2",
+      "rel_error": 0.0011745385359803833,
+      "log_dist": 0.0005103954032031899,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "c_ms/rho_kappa_mean",
+      "partner": "c_ms",
+      "partner_status": "MEASURED",
+      "partner_domain": "Fundamental",
+      "ratio_value": 2.2372571492537314e+28,
+      "target": "EPRL_Vj_exp",
+      "rel_error": 0.0012244869402984753,
+      "log_dist": 0.0005321137710435631,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "M_star_eV/rho_kappa_mean",
+      "partner": "M_star_eV",
+      "partner_status": "DERIVED",
+      "partner_domain": "LQG_BRT",
+      "ratio_value": 0.0,
+      "target": "3/5",
+      "rel_error": 0.0012437810945272348,
+      "log_dist": 0.0005405034697696376,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_mean/M_star_eV",
+      "partner": "M_star_eV",
+      "partner_status": "DERIVED",
+      "partner_domain": "Target",
+      "ratio_value": 1668742216687.422,
+      "target": "1/6",
+      "rel_error": 0.0012453300124533693,
+      "log_dist": 0.0005405034697696376,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_median/rho_bounce_kgm3",
+      "partner": "rho_bounce_kgm3",
+      "partner_status": "DERIVED",
+      "partner_domain": "Target",
+      "ratio_value": 0.0,
+      "target": "ln10",
+      "rel_error": 0.0013327285157799008,
+      "log_dist": 0.0005791826726935789,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "m_p_kg/rho_kappa_mean",
+      "partner": "m_p_kg",
+      "partner_status": "MEASURED",
+      "partner_domain": "Fundamental",
+      "ratio_value": 1.2e-07,
+      "target": "1/8",
+      "rel_error": 0.0014197470507462246,
+      "log_dist": 0.0006170264242781887,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_mean/m_p_kg",
+      "partner": "m_p_kg",
+      "partner_status": "MEASURED",
+      "partner_domain": "Target",
+      "ratio_value": 8011374.12478609,
+      "target": "8",
+      "rel_error": 0.0014217655982611468,
+      "log_dist": 0.0006170264242781887,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "T_CMB_K/rho_kappa_median",
+      "partner": "T_CMB_K",
+      "partner_status": "MEASURED",
+      "partner_domain": "Cosmological",
+      "ratio_value": 5.608024691358024e+22,
+      "target": "56",
+      "rel_error": 0.0014329805996470904,
+      "log_dist": 0.0006218900952215112,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "a0_over_cH0/rho_kappa_mean",
+      "partner": "a0_over_cH0",
+      "partner_status": "PHENOMENOLOGICAL+MEASURED",
+      "partner_domain": "Target",
+      "ratio_value": 1.3683721025056592e+19,
+      "target": "1/alpha",
+      "rel_error": 0.0014506388790834618,
+      "log_dist": 0.0006304618573014231,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_mean/a0_over_cH0",
+      "partner": "a0_over_cH0",
+      "partner_status": "PHENOMENOLOGICAL+MEASURED",
+      "partner_domain": "Composite",
+      "ratio_value": 0.0,
+      "target": "alpha_em",
+      "rel_error": 0.0014527395930233134,
+      "log_dist": 0.0006304589533501215,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "MW_virial_mass_kg/rho_kappa_median",
+      "partner": "MW_virial_mass_kg",
+      "partner_status": "ESTIMATED",
+      "partner_domain": "Galactic",
+      "ratio_value": 4.0924279835390943e+64,
+      "target": "rho_c/rho_Pl",
+      "rel_error": 0.001846833283147673,
+      "log_dist": 0.0008028110613533812,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "M_sun_kg/rho_kappa_median",
+      "partner": "M_sun_kg",
+      "partner_status": "MEASURED",
+      "partner_domain": "Galactic",
+      "ratio_value": 4.092427983539094e+52,
+      "target": "rho_c/rho_Pl",
+      "rel_error": 0.0018468332831477533,
+      "log_dist": 0.0008028110613533812,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "c_ms/rho_kappa_median",
+      "partner": "c_ms",
+      "partner_status": "MEASURED",
+      "partner_domain": "Fundamental",
+      "ratio_value": 6.168569094650206e+30,
+      "target": "1/phi",
+      "rel_error": 0.0019045542903798386,
+      "log_dist": 0.0008279260843880865,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_b_kgm3/rho_kappa_mean",
+      "partner": "rho_b_kgm3",
+      "partner_status": "MEASURED",
+      "partner_domain": "Cosmological",
+      "ratio_value": 3e-08,
+      "target": "pi",
+      "rel_error": 0.0019070542288646664,
+      "log_dist": 0.0008290138669769798,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_c_x_Omega_b/rho_kappa_mean",
+      "partner": "rho_c_x_Omega_b",
+      "partner_status": "DERIVED+MEASURED",
+      "partner_domain": "Target",
+      "ratio_value": 3e-08,
+      "target": "pi",
+      "rel_error": 0.0019070542288646664,
+      "log_dist": 0.0008290138669769798,
+      "direction": "rho_kappa = partner / (target * 10^n)",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_median/c_ms",
+      "partner": "c_ms",
+      "partner_status": "MEASURED",
+      "partner_domain": "Target",
+      "ratio_value": 0.0,
+      "target": "phi",
+      "rel_error": 0.0019081885390488094,
+      "log_dist": 0.0008279260843880865,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_mean/rho_b_kgm3",
+      "partner": "rho_b_kgm3",
+      "partner_status": "MEASURED",
+      "partner_domain": "Target",
+      "ratio_value": 31891808.0257407,
+      "target": "1/pi",
+      "rel_error": 0.001910698033629829,
+      "log_dist": 0.0008290138669769798,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    },
+    {
+      "ratio_expr": "rho_kappa_mean/rho_c_x_Omega_b",
+      "partner": "rho_c_x_Omega_b",
+      "partner_status": "DERIVED+MEASURED",
+      "partner_domain": "Composite",
+      "ratio_value": 31891808.0257407,
+      "target": "1/pi",
+      "rel_error": 0.001910698033629829,
+      "log_dist": 0.0008290138669769798,
+      "direction": "rho_kappa = partner * target * 10^n",
+      "cross_domain": true
+    }
+  ],
+  "dimensional_sweep": {
+    "n_tested": 361,
+    "n_under_20pct": 5,
+    "top_candidates": [
+      {
+        "formula": "rho_L * (5/6) * 1e4",
+        "predicted_rho_kappa": 4.8629277787079527e-23,
+        "sparc_median": 4.86e-23,
+        "rel_error_pct": 0.06,
+        "n_factors": 3
+      },
+      {
+        "formula": "rho_L * alpha_k * 1e4",
+        "predicted_rho_kappa": 5.1060741676433504e-23,
+        "sparc_median": 4.86e-23,
+        "rel_error_pct": 5.063,
+        "n_factors": 2
+      },
+      {
+        "formula": "rho_L * alpha_k * 1e4",
+        "predicted_rho_kappa": 5.1060741676433504e-23,
+        "sparc_median": 4.86e-23,
+        "rel_error_pct": 5.063,
+        "n_factors": 3
+      },
+      {
+        "formula": "rho_L * (7/8) * 1e4",
+        "predicted_rho_kappa": 5.1060741676433504e-23,
+        "sparc_median": 4.86e-23,
+        "rel_error_pct": 5.063,
+        "n_factors": 3
+      },
+      {
+        "formula": "rho_c * Omega_L * alpha_k * 1e4",
+        "predicted_rho_kappa": 5.1060741676433504e-23,
+        "sparc_median": 4.86e-23,
+        "rel_error_pct": 5.063,
+        "n_factors": 4
+      }
+    ]
+  },
+  "shuffle_test": {
+    "real_count": 102,
+    "shuffle_mean": 84.44,
+    "shuffle_std": 7.94,
+    "z_score": 2.21,
+    "p_value": 0.015,
+    "n_trials": 1000,
+    "verdict": "MARGINAL"
+  },
+  "derivation_chain": [
+    {
+      "formula": "rho_L * (5/6) * 1e4",
+      "predicted_rho_kappa": 4.8629277787079527e-23,
+      "rel_error_pct": 0.06,
+      "derivation_depth": "0/1 inputs derived/mathematical",
+      "missing_links": [
+        "rho_L * (5/6) * 1e4"
+      ]
+    },
+    {
+      "formula": "rho_L * alpha_k * 1e4",
+      "predicted_rho_kappa": 5.1060741676433504e-23,
+      "rel_error_pct": 5.063,
+      "derivation_depth": "1/3 inputs derived/mathematical",
+      "missing_links": [
+        "rho_L",
+        "1e4"
+      ]
+    },
+    {
+      "formula": "rho_L * alpha_k * 1e4",
+      "predicted_rho_kappa": 5.1060741676433504e-23,
+      "rel_error_pct": 5.063,
+      "derivation_depth": "0/1 inputs derived/mathematical",
+      "missing_links": [
+        "rho_L * alpha_k * 1e4"
+      ]
+    },
+    {
+      "formula": "rho_L * (7/8) * 1e4",
+      "predicted_rho_kappa": 5.1060741676433504e-23,
+      "rel_error_pct": 5.063,
+      "derivation_depth": "0/1 inputs derived/mathematical",
+      "missing_links": [
+        "rho_L * (7/8) * 1e4"
+      ]
+    },
+    {
+      "formula": "rho_c * Omega_L * alpha_k * 1e4",
+      "predicted_rho_kappa": 5.1060741676433504e-23,
+      "rel_error_pct": 5.063,
+      "derivation_depth": "0/1 inputs derived/mathematical",
+      "missing_links": [
+        "rho_c * Omega_L * alpha_k * 1e4"
+      ]
+    }
+  ],
+  "runtime_s": 3.2
+}

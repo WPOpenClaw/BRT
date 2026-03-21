@@ -1,0 +1,171 @@
+{
+  "run_id": "RUN-5-PARITY-SELECTION",
+  "prediction": "P10: B4(j; i, i) = 0 when (2j - i) is odd",
+  "status": "PARTIAL",
+  "verdicts": [
+    {
+      "test": "nonzero_at_j=2.0_i=4",
+      "expected": ">0",
+      "measured": 1.5390426093021276e-11,
+      "verdict": "PASS"
+    },
+    {
+      "test": "zero_at_j=2.0_i=1",
+      "expected": 0.0,
+      "measured": 1.9023641966885335e-11,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "nonzero_at_j=2.0_i=0",
+      "expected": ">0",
+      "measured": 2.381400129643756e-12,
+      "verdict": "PASS"
+    },
+    {
+      "test": "nonzero_at_j=2.0_i=2",
+      "expected": ">0",
+      "measured": 4.575952012857286e-12,
+      "verdict": "PASS"
+    },
+    {
+      "test": "zero_at_j=2.0_i=3",
+      "expected": 0.0,
+      "measured": 7.173094822389758e-12,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "nonzero_at_j=0.5_i=1",
+      "expected": ">0",
+      "measured": 1.1610141426584883e-07,
+      "verdict": "PASS"
+    },
+    {
+      "test": "zero_at_j=0.5_i=0",
+      "expected": 0.0,
+      "measured": 3.976908620977738e-08,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "zero_at_j=2.5_i=4",
+      "expected": 0.0,
+      "measured": 5.153846995162078e-14,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "nonzero_at_j=2.5_i=1",
+      "expected": ">0",
+      "measured": 3.958778715178613e-12,
+      "verdict": "PASS"
+    },
+    {
+      "test": "nonzero_at_j=2.5_i=5",
+      "expected": ">0",
+      "measured": 1.876407739277618e-12,
+      "verdict": "PASS"
+    },
+    {
+      "test": "zero_at_j=2.5_i=0",
+      "expected": 0.0,
+      "measured": 4.3476417041602687e-13,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "zero_at_j=2.5_i=2",
+      "expected": 0.0,
+      "measured": 2.3294325874898702e-12,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "nonzero_at_j=2.5_i=3",
+      "expected": ">0",
+      "measured": 6.305496135869238e-13,
+      "verdict": "PASS"
+    },
+    {
+      "test": "nonzero_at_j=3.0_i=4",
+      "expected": ">0",
+      "measured": 3.044578881689254e-13,
+      "verdict": "PASS"
+    },
+    {
+      "test": "zero_at_j=3.0_i=1",
+      "expected": 0.0,
+      "measured": 1.061520190598109e-12,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "zero_at_j=3.0_i=5",
+      "expected": 0.0,
+      "measured": 2.4003827123334237e-13,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "nonzero_at_j=3.0_i=0",
+      "expected": ">0",
+      "measured": 1.0684291585751791e-13,
+      "verdict": "PASS"
+    },
+    {
+      "test": "nonzero_at_j=3.0_i=2",
+      "expected": ">0",
+      "measured": 9.65444961034813e-13,
+      "verdict": "PASS"
+    },
+    {
+      "test": "nonzero_at_j=3.0_i=6",
+      "expected": ">0",
+      "measured": 6.715556366941641e-13,
+      "verdict": "PASS"
+    },
+    {
+      "test": "zero_at_j=3.0_i=3",
+      "expected": 0.0,
+      "measured": 9.248089963896004e-14,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "nonzero_at_j=1.5_i=1",
+      "expected": ">0",
+      "measured": 1.3166475186413865e-10,
+      "verdict": "PASS"
+    },
+    {
+      "test": "zero_at_j=1.5_i=0",
+      "expected": 0.0,
+      "measured": 2.0580376807282617e-11,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "zero_at_j=1.5_i=2",
+      "expected": 0.0,
+      "measured": 1.715401994135355e-12,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "nonzero_at_j=1.5_i=3",
+      "expected": ">0",
+      "measured": 8.382919364833208e-11,
+      "verdict": "PASS"
+    },
+    {
+      "test": "zero_at_j=1.0_i=1",
+      "expected": 0.0,
+      "measured": 1.5225090249258594e-09,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "nonzero_at_j=1.0_i=0",
+      "expected": ">0",
+      "measured": 3.9083971173087106e-10,
+      "verdict": "PASS"
+    },
+    {
+      "test": "nonzero_at_j=1.0_i=2",
+      "expected": ">0",
+      "measured": 2.511595166859655e-09,
+      "verdict": "PASS"
+    }
+  ],
+  "geometry_speedup": "This is a YES/NO test. Only 6 spin values needed. Either the zeros are there or they're not.",
+  "timestamp": "2026-03-08T17:55:59.351218"
+}

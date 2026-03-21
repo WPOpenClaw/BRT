@@ -1,0 +1,296 @@
+{
+  "script": "gap40c_boiling_point.py",
+  "tests": [
+    {
+      "name": "Three thresholds in correct order",
+      "status": "PASS",
+      "detail": "0.780991 < 0.797885 < 0.800000"
+    },
+    {
+      "name": "Linear death within 0.3% of emergence",
+      "status": "PASS",
+      "detail": "gap = 0.2644%"
+    },
+    {
+      "name": "QGP is the last pre-boiling domain",
+      "status": "PASS",
+      "detail": "1/\u221a3 (0.5774) < QGP (0.7620) < compression (0.7810)"
+    },
+    {
+      "name": "Asymptote \u2192 1.0 (not 0.83)",
+      "status": "PASS",
+      "detail": "\u27e8|\u0394S|\u27e9(10000) = 0.99608940"
+    }
+  ],
+  "findings": [
+    {
+      "name": "t_peak (compression)",
+      "value": "2.878036818450606"
+    },
+    {
+      "name": "\u27e8|\u0394S|\u27e9 at compression peak",
+      "value": "0.780990836140772"
+    },
+    {
+      "name": "dG/d(log t) at peak",
+      "value": "1.493420394611977"
+    },
+    {
+      "name": "\u221a(2/\u03c0) exact",
+      "value": "0.797884560802865"
+    },
+    {
+      "name": "t at linear death",
+      "value": "3.431297136969325"
+    },
+    {
+      "name": "\u27e8|\u0394S|\u27e9 at linear death",
+      "value": "0.797884560802866"
+    },
+    {
+      "name": "erf\u207b\u00b9 argument at \u221a(2/\u03c0)",
+      "value": "1.000000000000000 (must be 1.0)"
+    },
+    {
+      "name": "t at emergence",
+      "value": "3.510666771205066"
+    },
+    {
+      "name": "\u27e8|\u0394S|\u27e9 at emergence",
+      "value": "0.800000000000000"
+    },
+    {
+      "name": "\u0394(compression\u2192linear death)",
+      "value": "0.016893724662093 (2.1631%)"
+    },
+    {
+      "name": "\u0394(linear death\u2192emergence)",
+      "value": "0.002115439197135 (0.2651%)"
+    },
+    {
+      "name": "\u0394(compression\u2192emergence)",
+      "value": "0.019009163859228 (2.4340%)"
+    },
+    {
+      "name": "\u0394t(compression\u2192linear death)",
+      "value": "0.553260318518719"
+    },
+    {
+      "name": "\u0394t(linear death\u2192emergence)",
+      "value": "0.079369634235741"
+    },
+    {
+      "name": "Max nonlinearity \u0394S* = 1/\u221a3",
+      "value": "0.577350269189626"
+    },
+    {
+      "name": "\u03c3* = arctanh(1/\u221a3)",
+      "value": "0.658478948462409"
+    },
+    {
+      "name": "Fisher at Max nonlinearity (\u0394S=0.577350)",
+      "value": "I = 2.250000000000001, CR = 0.444444444444444, sech\u00b2 = 0.666666666666667"
+    },
+    {
+      "name": "Fisher at Compression peak (\u0394S=0.780991)",
+      "value": "I = 6.572824796980923, CR = 0.152141587656395, sech\u00b2 = 0.390053313864137"
+    },
+    {
+      "name": "Fisher at Linear death (\u0394S=0.797885)",
+      "value": "I = 7.573164923733450, CR = 0.132045189834188, sech\u00b2 = 0.363380227632419"
+    },
+    {
+      "name": "Fisher at Emergence (\u0394S=0.800000)",
+      "value": "I = 7.716049382716054, CR = 0.129600000000000, sech\u00b2 = 0.360000000000000"
+    },
+    {
+      "name": "\u221a(2/\u03c0) / (1/\u221a3) = \u221a(6/\u03c0)",
+      "value": "1.381976597885342 = \u221a(6/\u03c0) = 1.381976597885342"
+    },
+    {
+      "name": "t at 1/\u221a3 (nonlinearity onset)",
+      "value": "0.576690218013012"
+    },
+    {
+      "name": "t at compression peak",
+      "value": "2.878036818450606"
+    },
+    {
+      "name": "t at \u221a(2/\u03c0) (linear death)",
+      "value": "3.431297136969325"
+    },
+    {
+      "name": "t at 0.8 (emergence)",
+      "value": "3.510666771205066"
+    },
+    {
+      "name": "Boiling zone width (\u0394t)",
+      "value": "0.632629952754460"
+    },
+    {
+      "name": "Total transition width (\u0394t)",
+      "value": "2.933976553192054"
+    },
+    {
+      "name": "Boiling zone / total",
+      "value": "0.215622020587105"
+    },
+    {
+      "name": "0.8 \u00d7 \u221a(\u03c0/2)",
+      "value": "1.002651309852400"
+    },
+    {
+      "name": "overshoot above 1",
+      "value": "0.002651309852400 (0.2651%)"
+    },
+    {
+      "name": "Knee (half-peak compression)",
+      "value": "t = 8.306799, \u27e8|\u0394S|\u27e9 = 0.866850"
+    },
+    {
+      "name": "\u27e8|\u0394S|\u27e9(t=100)",
+      "value": "0.960956682745549"
+    },
+    {
+      "name": "\u27e8|\u0394S|\u27e9(t=1000)",
+      "value": "0.987635403758764"
+    },
+    {
+      "name": "\u27e8|\u0394S|\u27e9(t=10000)",
+      "value": "0.996089399386180"
+    }
+  ],
+  "thresholds": {
+    "compression_peak": {
+      "t": 2.8780368184506058,
+      "mean_abs_ds": 0.7809908361407725,
+      "dG_dlogt": 1.4934203946119773,
+      "description": "Peak of information compression rate"
+    },
+    "linear_death": {
+      "t": 3.4312971369693246,
+      "mean_abs_ds": 0.7978845608028654,
+      "exact_form": "sqrt(2/pi)",
+      "erf_arg": 1.0,
+      "description": "erf\u207b\u00b9 divergence \u2014 flat approximation fails"
+    },
+    "emergence": {
+      "t": 3.5106667712050657,
+      "mean_abs_ds": 0.8,
+      "description": "Global geometry dominates \u2014 phase transition"
+    }
+  },
+  "cross_checks": [
+    {
+      "name": "\u221a(2/\u03c0) \u00d7 \u221a(\u03c0/2) = 1",
+      "computed": 1.0,
+      "reference": 1.0,
+      "tolerance": 1e-14,
+      "match": "True",
+      "detail": "erf\u207b\u00b9 argument identity"
+    },
+    {
+      "name": "(1/\u221a3)\u00b2 + (\u221a(2/3))\u00b2 = 1",
+      "computed": 1.0,
+      "reference": 1.0,
+      "tolerance": 1e-14,
+      "match": "True",
+      "detail": "tanh\u00b2+sech\u00b2=1 at max nonlinearity"
+    },
+    {
+      "name": "Fisher at 1/\u221a3 = 9/4",
+      "computed": 2.2499999999999996,
+      "reference": 2.25,
+      "tolerance": 1e-14,
+      "match": true,
+      "detail": "gap37 exact"
+    },
+    {
+      "name": "sech\u00b2(\u03c3*) = 2/3 at max nonlinearity",
+      "computed": 0.6666666666666665,
+      "reference": 0.6666666666666666,
+      "tolerance": 1e-14,
+      "match": "True",
+      "detail": "master identity"
+    },
+    {
+      "name": "ratio = \u221a(6/\u03c0)",
+      "computed": 1.3819765978853418,
+      "reference": 1.381976597885342,
+      "tolerance": 1e-14,
+      "match": "True",
+      "detail": "exact algebraic relation between two thresholds"
+    },
+    {
+      "name": "Baryogenesis = emergence threshold",
+      "computed": 0.8,
+      "reference": 0.8,
+      "tolerance": 1e-10,
+      "match": true,
+      "detail": "The emergence of matter IS the 0.8 threshold"
+    },
+    {
+      "name": "Cluster_gas \u2248 1/\u221a3",
+      "computed": 0.572,
+      "reference": 0.5773502691896258,
+      "tolerance": 0.01,
+      "match": "True",
+      "detail": "nearest domain to max nonlinearity"
+    },
+    {
+      "name": "\u221a(2/\u03c0) \u00d7 \u221a(\u03c0/2) = 1",
+      "computed": 1.0,
+      "reference": 1.0,
+      "tolerance": 1e-15,
+      "match": "True",
+      "detail": ""
+    },
+    {
+      "name": "0.8 \u00d7 \u221a(\u03c0/2) = 1.0027",
+      "computed": 1.0026513098524001,
+      "reference": 1.002651,
+      "tolerance": 0.001,
+      "match": "True",
+      "detail": "the 0.27% overshoot"
+    },
+    {
+      "name": "(1/\u221a3)\u00b2 = 1/3",
+      "computed": 0.3333333333333334,
+      "reference": 0.3333333333333333,
+      "tolerance": 1e-15,
+      "match": "True",
+      "detail": ""
+    },
+    {
+      "name": "tanh\u00b2+sech\u00b2=1 at all thresholds",
+      "computed": 1.0,
+      "reference": 1.0,
+      "tolerance": 1e-14,
+      "match": "True",
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "tests_passed": 4,
+    "tests_total": 4,
+    "cross_checks_matched": 11,
+    "cross_checks_total": 11,
+    "all_pass": true,
+    "three_thresholds": {
+      "compression_peak": 0.7809908361407725,
+      "linear_death": 0.7978845608028654,
+      "emergence": 0.8,
+      "boiling_zone_width": 0.0021154391971346387,
+      "boiling_zone_pct": 0.26442989964182984
+    },
+    "t_values": {
+      "compression_peak": 2.8780368184506058,
+      "linear_death": 3.4312971369693246,
+      "emergence": 3.5106667712050657
+    },
+    "key_result": "Phase transition is a three-step cascade: compression\u2192linear_death\u2192emergence",
+    "boiling_point": "\u221a(2/\u03c0) = 0.7979... where erf\u207b\u00b9 diverges, 0.26% before emergence",
+    "asymptote": "1.0 (not 0.83 \u2014 corrected from prior documentation)",
+    "chain": "gap35\u2192...\u219240c: pentalogy + compression + round-trip + boiling point"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "script": "gap191_glyph_guided_derivation.py",
+  "title": "Glyph-Guided Derivation Experiment",
+  "domain": "computation + verification",
+  "tier": "light",
+  "status": "DERIVED/PHENOMENOLOGICAL",
+  "passed": 27,
+  "failed": 0,
+  "total": 27,
+  "key_results": {
+    "algebra_closure_pairs": 196,
+    "algebra_max_result": 0.99999988,
+    "coverage_original_hits": 115,
+    "coverage_expanded_hits": 166,
+    "coverage_improvement": 1.44,
+    "compression_chars": 0.94,
+    "compression_lines": 2.43,
+    "error_detection_score": "4/4",
+    "structural_matches": 12,
+    "table_size_original": 23,
+    "table_size_expanded": 35
+  },
+  "glyph_table_sha256": "35e9b7d8348b3f371b34fd83750bc8918b25e2aeae696f318ff5689ede7b43f8"
+}

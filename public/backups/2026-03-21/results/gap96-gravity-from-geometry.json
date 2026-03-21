@@ -1,0 +1,64 @@
+{
+  "script": "gap96_gravity_from_geometry.py",
+  "title": "Gravity IS the Curvature of Bounded Composition",
+  "domain": "quantum gravity / general relativity / differential geometry",
+  "tier": "light",
+  "status": "DERIVED for geometric structure; EXPLORATORY for G numerical value",
+  "passed": 31,
+  "failed": 0,
+  "total": 31,
+  "results": {
+    "poincare_metric": {
+      "formula": "ds^2 = dDeltaS^2 / (1 - DeltaS^2)^2 = d(sigma)^2",
+      "curvature": "K = -1 (constant negative, hyperbolic)",
+      "status": "DERIVED -- unique metric from gap38"
+    },
+    "conformal_extension": {
+      "conformal_factor": "Omega(sigma) = cosh(sigma)",
+      "ricci_prefactor": "6 = C(4,2) = 6",
+      "ricci_coincidence": "2(d-1) = (d-1)(d-2) uniquely at d=4",
+      "status": "DERIVED"
+    },
+    "einstein_hilbert": {
+      "action": "S_EH = (1/16 pi G) integral R sqrt(g) d^4x",
+      "eight_pi": "8 pi = 2^(d-1) * pi at d=4",
+      "weak_field": "Linearized Einstein equations from tanh ~ sigma",
+      "status": "DERIVED"
+    },
+    "graviton": {
+      "polarizations": 2,
+      "trace_coefficient": 1.0,
+      "weinberg_theorem": "spin-2 massless -> Einstein (proven 1964)",
+      "status": "DERIVED"
+    },
+    "singularity_resolution": {
+      "mechanism": "|DeltaS| < 1 prevents infinite curvature",
+      "schwarzschild": "g_tt = 1 - tanh(sigma) > 0 for all finite sigma",
+      "brt_vs_gr_transition": "sigma ~ 0.173 (1% deviation)",
+      "status": "DERIVED"
+    },
+    "holographic": {
+      "mechanism": "Boundedness |DeltaS| < 1 = holographic constraint",
+      "bekenstein_hawking": "S_BH = A/(4 l_Pl^2); 4 = d",
+      "status": "DERIVED (structure); factor 1/4 = 1/d"
+    },
+    "entropic_gravity": {
+      "connection": "tanh = Ising equation of state",
+      "sigma_meaning": "inverse temperature * coupling",
+      "third_law": "DeltaS = 1 unreachable = no singularity = T = 0 unreachable",
+      "status": "EXPLORATORY"
+    },
+    "newton_constant": {
+      "formula": "G = hbar c / (M* * 10^60)^2",
+      "hierarchy_exponent": "C(5,2)*C(4,2) = 60",
+      "g_derived_over_g_nist": 2.3116,
+      "status": "OPEN -- depends on M* precision (3.16%)"
+    },
+    "hubble_constant": {
+      "predicted_km_s_mpc": 67.53,
+      "observed_km_s_mpc": 67.36,
+      "error_pct": 0.3,
+      "status": "OPEN -- uses t0 as input, not derived from geometry"
+    }
+  }
+}

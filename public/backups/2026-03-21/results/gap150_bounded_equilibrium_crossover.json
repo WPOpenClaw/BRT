@@ -1,0 +1,63 @@
+{
+  "script": "gap150_bounded_equilibrium_crossover",
+  "status": "EXPLORATORY",
+  "tests_passed": 52,
+  "tests_total": 52,
+  "key_results": {
+    "v_eff_over_c": 0.3868,
+    "conventional_ceiling_kms": 251.0,
+    "conventional_ceiling_beta": "0.000837",
+    "parker_record_kms": 190.0,
+    "bounded_equilibrium_kms": "251 to 30000",
+    "brt_mr_at_01c": 1.295,
+    "proton_electron_advantage": 1836.2,
+    "qgp_edge_enhancement": "25/9 = 2.78x",
+    "sech2_nozzle_hall_improvement": "+20%",
+    "sech2_nozzle_vasimr_improvement": "+9%"
+  },
+  "experimental_roadmap": [
+    {
+      "exp": 1,
+      "name": "Sech^2 nozzle A/B",
+      "cost": "$50K",
+      "timeline": "6-12 months",
+      "trl": "2\u21923"
+    },
+    {
+      "exp": 2,
+      "name": "QGP edge pair analysis",
+      "cost": "$0",
+      "timeline": "3-6 months",
+      "trl": "1\u21922"
+    },
+    {
+      "exp": 3,
+      "name": "LWFA sech^2 profile",
+      "cost": "$100K-1M",
+      "timeline": "1-3 years",
+      "trl": "3\u21924"
+    },
+    {
+      "exp": 4,
+      "name": "Directed pair thrust",
+      "cost": "$5-20M",
+      "timeline": "3-5 years",
+      "trl": "1\u21923"
+    },
+    {
+      "exp": 5,
+      "name": "1-gram projectile test",
+      "cost": "$5-20M",
+      "timeline": "3-5 years",
+      "trl": "1\u21923"
+    }
+  ],
+  "technology_barrier": "Sub-atomic domain wall for baryon conversion",
+  "phoenix_test": {
+    "probe_material": "tungsten",
+    "probe_mass_g": 19.3,
+    "g_tolerance": "3e+05",
+    "signal": "1W UHF at 1 GHz",
+    "detection": "Doppler shift, DSN-class receiver"
+  }
+}

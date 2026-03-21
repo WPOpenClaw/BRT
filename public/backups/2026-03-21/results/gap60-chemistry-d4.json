@@ -1,0 +1,96 @@
+{
+  "script": "gap60_chemistry_d4.py",
+  "title": "Molecular Chemistry from d=4 Geometry",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "exploratory",
+  "passed": 42,
+  "failed": 0,
+  "total": 42,
+  "results": {
+    "carbon_valence": {
+      "valence": 4,
+      "equals": "d (spacetime dimension)",
+      "z_carbon": 6,
+      "z_equals": "C(4,2) (p-block capacity at d=4)"
+    },
+    "tetrahedral_angle": {
+      "formula": "arccos(-1/(d-1))",
+      "computed_deg": 109.4712,
+      "observed_deg": 109.4712,
+      "meaning": "regular 3-simplex angle"
+    },
+    "hybridisation": {
+      "sp3": {
+        "sigma": 4,
+        "pi": 0,
+        "angle_deg": 109.47
+      },
+      "sp2": {
+        "sigma": 3,
+        "pi": 1,
+        "angle_deg": 120.0
+      },
+      "sp": {
+        "sigma": 2,
+        "pi": 2,
+        "angle_deg": 180.0
+      },
+      "rule": "sigma + pi = d = 4 (always)"
+    },
+    "octet_rule": {
+      "value": 8,
+      "equals": "2^(d-1) = s-block + p-block = 2 + 6"
+    },
+    "huckel_block_identity": {
+      "formula": "4n+2 = 2(2l+1) with l=n",
+      "n0": {
+        "huckel": 2,
+        "block": "s-block"
+      },
+      "n1": {
+        "huckel": 6,
+        "block": "p-block",
+        "molecule": "benzene"
+      },
+      "n2": {
+        "huckel": 10,
+        "block": "d-block",
+        "molecule": "naphthalene"
+      },
+      "n3": {
+        "huckel": 14,
+        "block": "f-block",
+        "molecule": "[14]annulene"
+      }
+    },
+    "max_bond_order": {
+      "value": 3,
+      "equals": "d-1 (spatial dimensions)"
+    },
+    "benzene": {
+      "ring_size": 6,
+      "pi_electrons": 6,
+      "both_equal": "C(4,2)",
+      "bond_order": 1.5,
+      "bond_order_equals": "(d-1)/2",
+      "symmetry_order": 24,
+      "symmetry_equals": "d! = |S_4|"
+    },
+    "vsepr": {
+      "tetrahedral": "3-simplex in R^(d-1)",
+      "trigonal_planar": "2-simplex in R^(d-1)",
+      "linear": "1-simplex in R^(d-1)"
+    },
+    "pharmacology_entry": {
+      "lipinski_5": "d+1 (simplex vertices)",
+      "lipinski_10": "C(5,2) (simplex edges)",
+      "chirality": "Z\u2082 orientation of (d-1)-simplex"
+    },
+    "pg2f3_interactions": {
+      "count": 13,
+      "equals": "|PG(2,F\u2083)| = N_gen\u00b2 + N_gen + 1",
+      "partition": "3 ion-based + 10 extended (mirrors 3/10 weak/EM)"
+    }
+  }
+}

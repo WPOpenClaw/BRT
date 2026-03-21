@@ -1,0 +1,63 @@
+{
+  "script": "gap62_molecular_census_d4",
+  "title": "Molecular Census: d=4 Structural Numbers in Chemistry",
+  "status": "EXPLORATORY",
+  "passed": 43,
+  "failed": 0,
+  "total": 43,
+  "results": {
+    "census": {
+      "molecules_surveyed": 14,
+      "total_atom_hits": 13,
+      "total_atom_misses": 1,
+      "hit_rate": 0.929,
+      "subscript_hit_rate": 0.978
+    },
+    "deep_decompositions": {
+      "caffeine": {
+        "formula": "C8H10N4O2",
+        "total": 24,
+        "identity": "d! = |S4|",
+        "subscripts": "8=2^3, 10=C(5,2), 4=d, 2=s-block",
+        "all_d4": true,
+        "heavy": 14,
+        "heavy_identity": "f-block capacity"
+      },
+      "adenine": {
+        "formula": "C5H5N5",
+        "total": 15,
+        "identity": "C(6,2)",
+        "subscripts": "all = d+1 = 5",
+        "heavy": 10,
+        "heavy_identity": "C(5,2) = d-block capacity"
+      },
+      "glucose": {
+        "formula": "C6H12O6",
+        "total": 24,
+        "identity": "d! = |S4|",
+        "subscripts": "6=C(4,2), 12=2\u00b7C(4,2), 6=C(4,2)",
+        "heavy": 12,
+        "geometry": "100% sp3 (pyranose)"
+      },
+      "glycine": {
+        "formula": "C2H5NO2",
+        "total": 10,
+        "identity": "C(5,2) = d-block capacity",
+        "heavy": 5,
+        "heavy_identity": "d+1 (simplex vertices)"
+      }
+    },
+    "homologous_series": {
+      "alcohol_formula": "total = (d-1)(n+1) = 3(n+1)",
+      "ch2_unit": "d-1 = 3 atoms",
+      "slope": "d-1 = 3 (universal, functional-group independent)",
+      "structural_origin": "valence d \u2192 2H per chain C \u2192 1+2 = d-1"
+    },
+    "honest_negatives": [
+      "Dopamine (22 atoms) has no clean d=4 identity",
+      "Small integer bias: element subscripts cluster in 1-12 range",
+      "Total atom count identities may be partially coincidental",
+      "Caffeine sp2=11 is not a standard d=4 number"
+    ]
+  }
+}

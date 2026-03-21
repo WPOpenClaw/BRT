@@ -1,0 +1,65 @@
+{
+  "script": "gap58_weinberg_d4.py",
+  "title": "Why 3/13? Weinberg Angle from d=4 Geometry",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "derived",
+  "passed": 27,
+  "failed": 0,
+  "total": 27,
+  "results": {
+    "identity_A": {
+      "equation": "d^2 = 2^d",
+      "solutions": [
+        2,
+        4
+      ],
+      "at_d4": "16 = 16",
+      "meaning": "spacetime dimension^2 = Dirac spinor dimension"
+    },
+    "identity_B": {
+      "equation": "C(d,2)/2 + 1 = d",
+      "solutions": [
+        1,
+        4
+      ],
+      "at_d4": "3 + 1 = 4",
+      "meaning": "generations + 1 = spacetime dimension"
+    },
+    "intersection": {
+      "unique_d": 4,
+      "proof": "Identity A excludes d=1; Identity B excludes d=2"
+    },
+    "weinberg_angle": {
+      "formula": "sin^2 theta_W = N_gen / (2^d - N_gen) = (d-1)/(d^2-d+1)",
+      "at_d4": "3/(16-3) = 3/13",
+      "pascal_value": 0.2307692308,
+      "measured": 0.23122,
+      "error_pct": 0.195
+    },
+    "denominator_13": {
+      "decomposition": "N_gen^2 + N_gen + 1 = 9 + 3 + 1 = 13",
+      "projective_plane": "|PG(2, F_3)| = 13",
+      "equivalence": "d^2 - d + 1 = 2^d - N_gen = N_gen^2 + N_gen + 1 = 13"
+    },
+    "cross_checks": {
+      "cos2_theta_W": "10/13 where 10 = C(5,2) = 4-simplex edges",
+      "mw_mz_ratio": "sqrt(10/13) = 0.877058 vs 0.881447",
+      "gut_comparison": "BRT 3/13 = 0.2308 vs GUT 3/8 = 0.375 (before running)",
+      "alpha_consistency": "Same 2^d=16 -> 1/alpha=137 (gap56)"
+    },
+    "coupling_closure": {
+      "alpha": "1/137 from C(2^d+1, 2)+1 (gap56)",
+      "alpha_s": "1/9 from C(6,2)-C(4,2) (gap55)",
+      "sin2_theta_W": "3/13 from N_gen/(2^d-N_gen) (THIS SCRIPT)",
+      "G_F": "1/(sqrt2*v^2) from SM identity (gap57)",
+      "N_gen": "C(d,2)/2 = 3 (gap55)",
+      "status": "ALL CLOSED from d=4"
+    },
+    "open_questions": [
+      "Physical mechanism behind N_gen/(2^d - N_gen) as mixing angle",
+      "Radiative corrections: 3/13 -> 0.23122 (0.19% residual)",
+      "Particle masses still open"
+    ]
+  }
+}

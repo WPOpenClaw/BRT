@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-03-06T23:45:35.834250+00:00",
+  "tier": "heavy",
+  "total_elapsed_seconds": 2760.6,
+  "scripts": [
+    {
+      "script": "gap5_ms_bounce.py",
+      "returncode": 0,
+      "elapsed_seconds": 1769.0,
+      "log_file": "gap5_ms_bounce.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap7_pantheon_full.py",
+      "returncode": 0,
+      "elapsed_seconds": 5.1,
+      "log_file": "gap7_pantheon_full.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap19_subset_validation.py",
+      "returncode": 0,
+      "elapsed_seconds": 986.5,
+      "log_file": "gap19_subset_validation.log",
+      "status": "PASS"
+    }
+  ],
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0
+}

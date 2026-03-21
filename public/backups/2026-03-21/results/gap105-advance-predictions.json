@@ -1,0 +1,182 @@
+{
+  "script": "gap105_advance_predictions.py",
+  "title": "Advance Geometric Predictions Registry",
+  "status": "DERIVED (all from existing chains)",
+  "timestamp": "2026-03-12T00:00:00Z",
+  "prediction_hash": "ea1f4512dc8ecffb395c5bc5da0e0904e5bc8f33e6c795bbf6eff3d66634d01c",
+  "pass_count": 19,
+  "total_count": 19,
+  "predictions": [
+    {
+      "name": "M_W (tree level)",
+      "value": "79.9768",
+      "unit": "GeV",
+      "formula": "M_Z \u00d7 \u221a(10/13)",
+      "experiment": "LHC Run 3 / FCC-ee",
+      "timeline": "2025-2035",
+      "falsification": "M_W deviates from M_Z\u221a(10/13) by >1% after corrections",
+      "source_scripts": [
+        "gap58",
+        "gap90"
+      ],
+      "category": "electroweak"
+    },
+    {
+      "name": "H\u2080",
+      "value": "67.29",
+      "unit": "km/s/Mpc",
+      "formula": "G\u00b7H\u2080\u00b2 = c\u2075/(C\u00b2\u210fM\u00b2), M = 10\u2076\u2070 \u00d7 137/90",
+      "experiment": "CMB-S4 / DESI / Euclid",
+      "timeline": "2025-2030",
+      "falsification": "H\u2080 measured >70 km/s/Mpc by CMB at >3\u03c3",
+      "source_scripts": [
+        "gap102"
+      ],
+      "category": "cosmology"
+    },
+    {
+      "name": "\u03b4_CP",
+      "value": "207.69",
+      "unit": "degrees",
+      "formula": "\u03c0 + 2\u03c0/13 from dual PG(2,F\u2083) Schubert cells",
+      "experiment": "DUNE / Hyper-K",
+      "timeline": "2027-2033",
+      "falsification": "\u03b4_CP measured outside [200\u00b0, 215\u00b0] at 3\u03c3",
+      "source_scripts": [
+        "gap87"
+      ],
+      "category": "neutrino"
+    },
+    {
+      "name": "\u03a3m_\u03bd",
+      "value": "0.023",
+      "unit": "eV",
+      "formula": "d=4 seesaw: M_R = M_Pl \u00d7 \u03b1\u00b2, S\u2084 splitting",
+      "experiment": "KATRIN / JUNO / Euclid",
+      "timeline": "2025-2033",
+      "falsification": "\u03a3m_\u03bd > 0.06 eV (inverted ordering) or \u03a3m_\u03bd < 0.01 eV",
+      "source_scripts": [
+        "gap76"
+      ],
+      "category": "neutrino"
+    },
+    {
+      "name": "No axion",
+      "value": "null",
+      "unit": "detection",
+      "formula": "\u03b8_QCD = 0 topologically from Hodge *\u00b2 = +1 at d=4 (gap77)",
+      "experiment": "ADMX / ABRACADABRA / CASPEr",
+      "timeline": "2025-2035",
+      "falsification": "Detection of signal in ADMX / ABRACADABRA / CASPEr",
+      "source_scripts": [
+        "gap77",
+        "gap81",
+        "gap95"
+      ],
+      "category": "null"
+    },
+    {
+      "name": "No WIMP dark matter particle",
+      "value": "null",
+      "unit": "detection",
+      "formula": "\u03a9_DM = 25/96 from d=4 geometry (gap81); DM is geometric, not particulate",
+      "experiment": "XENONnT / LZ / PandaX-4T / DARWIN",
+      "timeline": "2025-2035",
+      "falsification": "Detection of signal in XENONnT / LZ / PandaX-4T / DARWIN",
+      "source_scripts": [
+        "gap77",
+        "gap81",
+        "gap95"
+      ],
+      "category": "null"
+    },
+    {
+      "name": "No 4th generation fermion",
+      "value": "null",
+      "unit": "detection",
+      "formula": "N_gen = 3 exactly from \u03c7(PG(2,F\u2083)) = 6, index theorem (gap95)",
+      "experiment": "LHC Run 3 / FCC",
+      "timeline": "2025-2035",
+      "falsification": "Detection of signal in LHC Run 3 / FCC",
+      "source_scripts": [
+        "gap77",
+        "gap81",
+        "gap95"
+      ],
+      "category": "null"
+    },
+    {
+      "name": "No proton decay at current limits",
+      "value": "null",
+      "unit": "detection",
+      "formula": "BRT unification is geometric (PG(2,F\u2083)), not GUT gauge (SU(5)/SO(10))",
+      "experiment": "Hyper-K / JUNO / DUNE",
+      "timeline": "2025-2035",
+      "falsification": "Detection of signal in Hyper-K / JUNO / DUNE",
+      "source_scripts": [
+        "gap77",
+        "gap81",
+        "gap95"
+      ],
+      "category": "null"
+    },
+    {
+      "name": "No magnetic monopole",
+      "value": "null",
+      "unit": "detection",
+      "formula": "BRT gauge group from Schubert cells, not from broken larger group",
+      "experiment": "MoEDAL / IceCube",
+      "timeline": "2025-2035",
+      "falsification": "Detection of signal in MoEDAL / IceCube",
+      "source_scripts": [
+        "gap77",
+        "gap81",
+        "gap95"
+      ],
+      "category": "null"
+    },
+    {
+      "name": "sin\u00b2\u03b8_W (tree)",
+      "value": "0.23077",
+      "unit": "dimensionless",
+      "formula": "3/13 = N_gen/|PG(2,F\u2083)|",
+      "experiment": "MOLLER at JLab / P2 at MESA",
+      "timeline": "2026-2030",
+      "falsification": "Tree-level sin\u00b2\u03b8_W deviates from 3/13 by >0.5%",
+      "source_scripts": [
+        "gap58",
+        "gap90"
+      ],
+      "category": "electroweak"
+    },
+    {
+      "name": "\u03b8\u2081\u2082",
+      "value": "33.39",
+      "unit": "degrees",
+      "formula": "TBM + PG(2,F\u2083) Schubert correction",
+      "experiment": "JUNO",
+      "timeline": "2025-2030",
+      "falsification": "\u03b8\u2081\u2082 outside [32.9\u00b0, 33.9\u00b0] at 3\u03c3",
+      "source_scripts": [
+        "gap87"
+      ],
+      "category": "neutrino"
+    },
+    {
+      "name": "\u03b8\u2082\u2083 (upper octant)",
+      "value": "49.42",
+      "unit": "degrees",
+      "formula": "sin\u00b2\u03b8\u2082\u2083 = 15/26 from Schubert [3]\u2260[9]",
+      "experiment": "DUNE / Hyper-K / NOvA",
+      "timeline": "2026-2032",
+      "falsification": "sin\u00b2\u03b8\u2082\u2083 < 0.5 (lower octant) at 3\u03c3",
+      "source_scripts": [
+        "gap92"
+      ],
+      "category": "neutrino"
+    }
+  ],
+  "methodology": "Derive from |\u0394S|<1 + d=4 + PG(2,F\u2083) \u2192 predict \u2192 publish \u2192 wait",
+  "falsification_rule": "2+ predictions fail at 3\u03c3 \u2192 geometry is wrong",
+  "confirmation_rule": "6+ predictions confirmed \u2192 geometry is real"
+}

@@ -1,0 +1,80 @@
+{
+  "script": "gap4_desi_mcmc.py",
+  "domain": "cosmology",
+  "status": "derived",
+  "n_data": 37,
+  "breakdown": {
+    "cc": 30,
+    "desi": 7
+  },
+  "parameters": {
+    "H0": 67.36,
+    "Omega_m": 0.3153,
+    "Omega_Lambda": 0.6847,
+    "alpha": 0.03,
+    "beta": 0.5
+  },
+  "chi2_lcdm": {
+    "total": 47.06,
+    "cc": 14.81,
+    "desi": 32.25
+  },
+  "chi2_brt": {
+    "total": 47.46,
+    "cc": 14.82,
+    "desi": 32.64
+  },
+  "delta_chi2": 0.399,
+  "deviations": [
+    {
+      "z": 0.295,
+      "deltaS": 0.00771,
+      "delta": 0.00013,
+      "sigma": 0.098,
+      "type": "iso"
+    },
+    {
+      "z": 0.51,
+      "deltaS": 0.01219,
+      "delta": 0.00035,
+      "sigma": 0.167,
+      "type": "aniso"
+    },
+    {
+      "z": 0.706,
+      "deltaS": 0.01565,
+      "delta": 0.00076,
+      "sigma": 0.156,
+      "type": "aniso"
+    },
+    {
+      "z": 0.934,
+      "deltaS": 0.0191,
+      "delta": 0.00141,
+      "sigma": 0.152,
+      "type": "aniso"
+    },
+    {
+      "z": 1.317,
+      "deltaS": 0.02382,
+      "delta": 0.00281,
+      "sigma": 0.264,
+      "type": "aniso"
+    },
+    {
+      "z": 1.491,
+      "deltaS": 0.02563,
+      "delta": 0.00352,
+      "sigma": 0.63,
+      "type": "aniso"
+    },
+    {
+      "z": 2.33,
+      "deltaS": 0.03229,
+      "delta": 0.00724,
+      "sigma": 0.53,
+      "type": "aniso"
+    }
+  ],
+  "finding": "BRT deviations are 0.001-0.01sigma at all DESI bins; JWST prior dominates"
+}

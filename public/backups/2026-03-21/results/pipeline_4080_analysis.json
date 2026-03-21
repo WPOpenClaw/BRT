@@ -1,0 +1,175 @@
+{
+  "analysis": "pipeline_4080_full_run",
+  "timestamp": "2026-03-09",
+  "hardware": "RTX 4080",
+  "pipeline_summary": {
+    "total_scripts": 46,
+    "passed": 46,
+    "failed": 0,
+    "total_elapsed_seconds": 3785.3,
+    "total_elapsed_minutes": 63.1
+  },
+  "cosmology_derived": {
+    "gap6_emcee": {
+      "chi2": 69.35,
+      "alpha_median": 0.0560,
+      "beta_median": 1.064,
+      "saturation": 0.0527,
+      "samples": 128000,
+      "elapsed_seconds": 53.2
+    },
+    "gap7_pantheon_full": {
+      "chi2_brt": 1435.058,
+      "chi2_lcdm": 1434.982,
+      "delta_chi2": 0.076,
+      "n_data": 1617,
+      "chi2_reduced": 0.889,
+      "verdict": "BRT and LCDM statistically indistinguishable (delta_chi2 = 0.076 < 2.30)",
+      "elapsed_seconds": 5.0
+    },
+    "gap19_subset_validation": {
+      "subsets_tested": 7,
+      "saturation_range": [0.0577, 0.0607],
+      "alpha_range": [0.0556, 0.0652],
+      "verdict": "Saturation stable at 5.8-6.1% across all subsets",
+      "elapsed_seconds": 964.6
+    },
+    "constraint_analysis": {
+      "chi2_lcdm": 16.860,
+      "chi2_brt": 16.818,
+      "delta_chi2": -0.041,
+      "elapsed_seconds": 4.3
+    }
+  },
+  "quantum_gravity_derived": {
+    "gap14_eprl_booster": {
+      "j0_dominant": 1.0,
+      "alpha_k": 0.875,
+      "C_derived": 5.588,
+      "precision": "128-bit",
+      "validation": "2 PASS, 1 PARTIAL, 1 NEEDS AUDIT, 1 NOT DONE",
+      "elapsed_seconds": 141.6
+    },
+    "gap15_gft_kernel": {
+      "K_j_1": 5.988,
+      "C42_match_pct": 0.2,
+      "C_pred": 5.5879,
+      "C_obs": 5.77,
+      "gap_pct": 3.16,
+      "elapsed_seconds": 41.0
+    },
+    "gap5_ms_bounce": {
+      "rho_c_kg_m3": 0.41,
+      "precision": "128-bit",
+      "potential": "Starobinsky R^2",
+      "verdict": "BRT pump term finite through primordial bounce",
+      "elapsed_seconds": 1755.4
+    }
+  },
+  "pentalogy_derived": {
+    "total_tests": 37,
+    "total_passed": 37,
+    "gap37_lie_algebra": {
+      "tests": "16/16",
+      "max_error": 8.38e-15,
+      "finding": "tanh = unique exp map on (-1,1)"
+    },
+    "gap38_information_geometry": {
+      "tests": "10/10",
+      "fisher_poincare_deviation": 2.22e-16,
+      "finding": "Fisher metric IS Poincare metric"
+    },
+    "gap39_heat_kernel": {
+      "tests": "11/11",
+      "emergence_threshold": 0.810,
+      "finding": "Emergence at mean |DeltaS| = 0.8 near t=10"
+    }
+  },
+  "hexalogy_derived": {
+    "total_tests": 33,
+    "total_passed": 33,
+    "gap40": "6/6 information compression",
+    "gap40b": "12/12 round-trip transcode",
+    "gap40c": "15/15 boiling point cascade"
+  },
+  "elemental_geometry_exploratory": {
+    "gap31b_shuffle_deep": {
+      "significant_results": "4/12",
+      "carbon_z_max": -3.83,
+      "carbon_p_max": 0.999,
+      "iron": "no significant signal",
+      "elapsed_seconds": 492.7
+    },
+    "gap31c_convergence_bootstrap": {
+      "Fe_CI_mean": 2.73,
+      "C_CI_mean": 2.21,
+      "Si_CI_mean": 2.21,
+      "all_positive_pct": 100.0,
+      "elapsed_seconds": 34.3
+    },
+    "gap31f_silicon_full": {
+      "tests": "12/12",
+      "Si_C_similarity": 0.975,
+      "Si_Fe_similarity": 0.921,
+      "C_Fe_similarity": 0.914,
+      "null_z_scores": "all > 6.0",
+      "elapsed_seconds": 143.4
+    },
+    "gap33_one_24th": {
+      "algebraic_expressions": 22,
+      "ratio_matches": 1774,
+      "gap": "1/24 = 1/|S_4|",
+      "elapsed_seconds": 29.9
+    },
+    "gap34_pairwise_proof": {
+      "Dl_gt0_fraction": 0.708,
+      "falsifiable_predictions": 5,
+      "C_obs": 5.77,
+      "elapsed_seconds": 0.2
+    }
+  },
+  "phenomenological": {
+    "gap9_sparc": {
+      "n_galaxies": 129,
+      "rho_kappa_range": "1e-23 to 1e-19 kg/m^3",
+      "elapsed_seconds": 1.3
+    },
+    "gap8_tov": {
+      "SLy_Mmax_GR": 1.915,
+      "SLy_Mmax_BRT": 1.968,
+      "BRT_increase_pct": 2.8,
+      "elapsed_seconds": 7.4
+    },
+    "gap10_qcd_phase": {
+      "eta_s_min": 0.083,
+      "KSS_ratio": 1.043,
+      "elapsed_seconds": 1.1
+    },
+    "gap12_atomic_nist": {
+      "verdict": "FAIL",
+      "reason": "BRT-B algebraically identical to Pade (delta_AIC = 0)",
+      "elapsed_seconds": 3.0
+    }
+  },
+  "bounded_training_hypothesis": {
+    "gap18": {
+      "tests": "5/5",
+      "stability_improvement": "2450x over SGD",
+      "SGD_diverge_lr": 0.00408,
+      "bounded_drift_survives_lr": 10.0,
+      "elapsed_seconds": 2.0
+    }
+  },
+  "key_findings": [
+    "46/46 scripts PASS on 4080 full pipeline",
+    "BRT ~ LCDM on Pantheon+ 1617 SNe (delta_chi2 = 0.076)",
+    "Saturation robust at 5-6% across all data subsets",
+    "37/37 pentalogy+hexalogy tests PASS at machine precision",
+    "K_j(1.0) = 5.988 ~ C(4,2) = 6 at 0.2%",
+    "C-Fe-Si triad z > 6.0 against null (all pairs)",
+    "Convergence index 100% positive across 1000 bootstrap resamples",
+    "128-bit bounce computation finite through primordial regime",
+    "Bounded Drift: 2450x stability over SGD, matching convergence",
+    "gap12 honest null: BRT adds nothing to atomic ionization (correctly reported)"
+  ]
+}

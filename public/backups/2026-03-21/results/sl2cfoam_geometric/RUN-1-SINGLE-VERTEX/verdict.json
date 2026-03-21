@@ -1,0 +1,22 @@
+{
+  "run_id": "RUN-1-SINGLE-VERTEX",
+  "prediction": "P1: n_eff = 6 = C(4,2) at single EPRL vertex",
+  "status": "FAIL",
+  "verdicts": [
+    {
+      "test": "j0_is_1.0",
+      "expected": 1.0,
+      "measured": 0.5,
+      "verdict": "FAIL"
+    },
+    {
+      "test": "alpha_k_is_5/6",
+      "expected": 0.8333333333333334,
+      "measured": 0.6666666666666667,
+      "tolerance": 0.01,
+      "verdict": "FAIL"
+    }
+  ],
+  "geometry_speedup": "Only 6 j-values needed (not a sweep) because C(4,2)=6 tells us the coupling dimension",
+  "timestamp": "2026-03-08T17:40:53.810895"
+}

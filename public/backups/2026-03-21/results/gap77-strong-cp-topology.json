@@ -1,0 +1,51 @@
+{
+  "script": "gap77_strong_cp_topology.py",
+  "title": "Why theta_QCD = 0: Strong CP from d=4 Topology",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "derived",
+  "passed": 16,
+  "failed": 0,
+  "total": 16,
+  "results": {
+    "instanton_topology": {
+      "homotopy": "pi_3(SU(3)) = Z from boundary S^3 of R^4",
+      "color_match": "C(4,2)/2 = 3 = N_color"
+    },
+    "hodge_involution": {
+      "condition": "*^2 = (-1)^{p(d-p)} = +1 on 2-forms at d=4",
+      "smallest_d": 4,
+      "pattern": "requires d divisible by 4"
+    },
+    "self_dual_decomposition": {
+      "total_dim": "C(4,2) = 6",
+      "sd_dim": 3,
+      "asd_dim": 3,
+      "so4_split": "SO(4) ~ SU(2)_+ x SU(2)_-"
+    },
+    "theta_zero": {
+      "mechanism": "SD/ASD symmetry + BRT boundedness",
+      "hodge_argument": "<F*F~> = <|F_+|^2> - <|F_-|^2> = 0 by symmetry",
+      "brt_argument": "tanh(theta_eff) = 0 => theta_eff = 0",
+      "prediction": "theta_QCD = 0 exactly"
+    },
+    "neutron_edm": {
+      "prediction": "d_n = 0 exactly",
+      "current_bound": "< 1.8e-26 e*cm",
+      "theta_bound": "< 5.00e-11",
+      "status": "consistent"
+    },
+    "dimension_uniqueness": {
+      "conditions": [
+        "Hodge involution: d % 4 == 0",
+        "SD dim = 3: C(d,2)/2 = 3",
+        "Combined: only d=4"
+      ]
+    },
+    "cross_checks": {
+      "gap49": "CPT isometry + theta=0 => full CP conservation in QCD",
+      "gap55": "Same C(4,2)/2=3 gives color charges AND SD/ASD split",
+      "gap58": "Same 3 appears in sin^2 theta_W = 3/13"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "script": "gap49g_antimatter_boundary.py",
+  "description": "The boundary IS the antimatter \u2014 two-sided bounce",
+  "pass_count": 10,
+  "total_count": 10,
+  "key_values": {
+    "R_bounce_m": 2.5263720019577546e-35,
+    "S_bounce": 7.678241351056104,
+    "poincare_dist_to_plus1": 8.351568810997595,
+    "poincare_dist_to_minus1": 8.459673971047025,
+    "dist_ratio": 1.0129442937603619,
+    "eta_b": 6.104e-10,
+    "total_angle_rad": 6.283185307179586,
+    "topology": "S^1"
+  },
+  "predictions": [
+    "CPT symmetry is exact (required by boundary identification)",
+    "Baryon asymmetry is projection effect (no new physics needed)",
+    "CMB should show CPT-related polarization correlations",
+    "Primordial GW spectrum is CPT-symmetric",
+    "Missing antimatter is at the boundary (infinite Poincar\u00e9 distance)"
+  ],
+  "tests": [
+    {
+      "name": "Matter \u2295 antimatter \u2192 0 as DeltaS \u2192 1 (bounce = cancellation)",
+      "status": "PASS",
+      "detail": "compose(0.99999, -0.99999) = 0.00e+00"
+    },
+    {
+      "name": "Cross-boundary composition \u2192 0 (vacuum at bounce)",
+      "status": "PASS",
+      "detail": "Matter + antimatter at boundary = vacuum"
+    },
+    {
+      "name": "Same-side composition \u2192 1 (approaches boundary)",
+      "status": "PASS",
+      "detail": "compose(0.999, 0.999) = 0.99999950"
+    },
+    {
+      "name": "Antimatter boundary farther than matter boundary",
+      "status": "PASS",
+      "detail": "d(-1) = 8.4597 > d(+1) = 8.3516"
+    },
+    {
+      "name": "Both boundaries at infinite Poincar\u00e9 distance",
+      "status": "PASS",
+      "detail": "Neither boundary is reachable"
+    },
+    {
+      "name": "Full manifold has zero net baryon number (CPT symmetry)",
+      "status": "PASS",
+      "detail": "eta_b(matter) + eta_b(antimatter) = 0 by CPT"
+    },
+    {
+      "name": "Bounce scale ~ Planck length",
+      "status": "PASS",
+      "detail": "R_bounce = 2.526e-35 m, l_P = 1.616e-35 m"
+    },
+    {
+      "name": "Extended manifold has S\u00b9 topology (2\u03c0 total angle)",
+      "status": "PASS",
+      "detail": "\u03c0 + \u03c0 = 6.2831853072 = 2\u03c0"
+    },
+    {
+      "name": "Truth loop circumference = 2\u03c0 (= S\u00b9 fundamental domain)",
+      "status": "PASS",
+      "detail": "The derivation chain IS the loop around S\u00b9"
+    },
+    {
+      "name": "CPT must be exact (boundary identification requires it)",
+      "status": "PASS",
+      "detail": "Any CPT violation \u2192 boundary breaks \u2192 topology changes"
+    }
+  ]
+}

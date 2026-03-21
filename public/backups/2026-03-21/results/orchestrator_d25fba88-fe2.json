@@ -1,0 +1,43 @@
+{
+  "trace_id": "d25fba88-fe2",
+  "glyph_sequence": "\u2295 PARTICLE gap51 \u00b7 \u2295 PARTICLE gap56 \u00b7 \u2295 ALGEBRAIC gap44 \u00b7 1/alpha \u00b7 \u22a2",
+  "timestamp": "2026-03-10T12:15:01Z",
+  "tokens_parsed": 5,
+  "context": {
+    "context_glyph": "1/\u03b1",
+    "mode": "fine_structure",
+    "target": 137
+  },
+  "agents": {
+    "aac8aad7": {
+      "type": "PARTICLE",
+      "script": "gap51",
+      "status": "DONE",
+      "duration_ms": 82,
+      "epistemic_warning": null
+    },
+    "62a6b4ee": {
+      "type": "PARTICLE",
+      "script": "gap56",
+      "status": "DONE",
+      "duration_ms": 82,
+      "epistemic_warning": null
+    },
+    "01ec220d": {
+      "type": "ALGEBRAIC",
+      "script": "gap44",
+      "status": "DONE",
+      "duration_ms": 559,
+      "epistemic_warning": null
+    }
+  },
+  "convergent_glyphs": {},
+  "assertions": {
+    "run": true
+  },
+  "audit": {
+    "entries": 18,
+    "chain_valid": true,
+    "merkle_root": "5eab01b30d2cbfdc0d89dd5b3d629ece1fb2d91cc8ee082354b7ad1838897394"
+  }
+}

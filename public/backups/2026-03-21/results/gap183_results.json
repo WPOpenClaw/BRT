@@ -1,0 +1,329 @@
+{
+  "script": "gap183_precision_geometric_orchestrator.py",
+  "status": "DERIVED",
+  "precision": {
+    "default_dps": 40,
+    "foam_dps": 80
+  },
+  "tests": {
+    "passed": 54,
+    "failed": 0,
+    "total": 54
+  },
+  "predictions": [
+    {
+      "name": "1/\u03b1 (fine structure)",
+      "brt": 137.036,
+      "experiment": 137.035999084,
+      "source": "CODATA 2018",
+      "deviation_pct": 6.68437498802354e-07,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "sin\u00b2\u03b8_W",
+      "brt": 0.23076923076923078,
+      "experiment": 0.23122,
+      "source": "PDG 2024",
+      "deviation_pct": 0.19495252606574986,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "\u03b1_s(M_Z)",
+      "brt": 0.1179,
+      "experiment": 0.118,
+      "source": "PDG 2024",
+      "deviation_pct": 0.08474576271185508,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "G_F (Fermi constant)",
+      "brt": 1.166375391527973e-05,
+      "experiment": 1.1663788e-05,
+      "source": "CODATA 2018",
+      "deviation_pct": 0.00029222685006472795,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "\u03a9_\u039b",
+      "brt": 0.6875,
+      "experiment": 0.6847,
+      "source": "Planck 2018",
+      "deviation_pct": 0.40893822111874173,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "\u03a9_b (with null vertex)",
+      "brt": 0.048828125,
+      "experiment": 0.0493,
+      "source": "Planck 2018",
+      "deviation_pct": 0.9571501014198714,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "\u03a9_DM/\u03a9_b",
+      "brt": 5.4,
+      "experiment": 5.400806090461263,
+      "source": "Planck 2018 +lensing",
+      "deviation_pct": 0.014925373134318512,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "n_s (spectral index)",
+      "brt": 0.9653,
+      "experiment": 0.9649,
+      "source": "Planck 2018",
+      "deviation_pct": 0.04145507306457322,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "r (tensor-to-scalar)",
+      "brt": 0.0035,
+      "experiment": null,
+      "source": "LiteBIRD/CMB-S4 by 2029",
+      "deviation_pct": null,
+      "verdict": "UNTESTED"
+    },
+    {
+      "name": "H\u2080",
+      "brt": 67.29,
+      "experiment": 67.36,
+      "source": "Planck 2018",
+      "deviation_pct": 0.10391923990497799,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "\u03b8\u2081\u2082",
+      "brt": 33.35,
+      "experiment": 33.41,
+      "source": "NuFIT 6.0",
+      "deviation_pct": 0.17958695001495112,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "\u03b8\u2082\u2083",
+      "brt": 49.424941549214516,
+      "experiment": 49.26,
+      "source": "NuFIT 6.0",
+      "deviation_pct": 0.33483871135712157,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "\u03b8\u2081\u2083",
+      "brt": 8.573104999445892,
+      "experiment": 8.54,
+      "source": "NuFIT 6.0",
+      "deviation_pct": 0.3876463635350464,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "\u03b4_CP",
+      "brt": 198.46153846153845,
+      "experiment": 197.0,
+      "source": "NuFIT 6.0",
+      "deviation_pct": 0.7418976962124126,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "\u03a3m_\u03bd",
+      "brt": 0.0622,
+      "experiment": 0.06208568239800088,
+      "source": "NuFIT floor \u00d7 16/15",
+      "deviation_pct": 0.18412876783134277,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "name": "m_\u03c4/m_\u03bc",
+      "brt": 16.818181818181817,
+      "experiment": 16.817029332426184,
+      "source": "PDG 2024",
+      "deviation_pct": 0.006853087622379486,
+      "verdict": "CONFIRMED"
+    }
+  ],
+  "gpu_predictions": [
+    {
+      "observable": "1/\u03b1",
+      "brt": 137.036,
+      "experiment": 137.035999084,
+      "source": "CODATA",
+      "ppb": 6.684374953463962,
+      "pct": 6.684374953463961e-07
+    },
+    {
+      "observable": "sin\u00b2\u03b8_W",
+      "brt": 0.23076923076923078,
+      "experiment": 0.23122,
+      "source": "PDG",
+      "pct": 0.19495252606575156
+    },
+    {
+      "observable": "\u03b1_s(M_Z)",
+      "brt": 0.1179,
+      "experiment": 0.118,
+      "source": "PDG",
+      "pct": 0.08
+    },
+    {
+      "observable": "H\u2080 (km/s/Mpc)",
+      "brt": 67.29,
+      "experiment": 67.36,
+      "source": "Planck",
+      "pct": 0.1
+    },
+    {
+      "observable": "\u03a9_\u039b",
+      "brt": 0.6875,
+      "experiment": 0.6847,
+      "source": "Planck",
+      "pct": 0.41
+    },
+    {
+      "observable": "\u03a9_b",
+      "brt": 0.048828125,
+      "experiment": 0.0493,
+      "source": "Planck",
+      "pct": 0.9571501014198714
+    },
+    {
+      "observable": "n_s",
+      "brt": 0.9653,
+      "experiment": 0.9649,
+      "source": "Planck",
+      "pct": 0.04
+    },
+    {
+      "observable": "m_\u03c4/m_\u03bc",
+      "brt": 16.818181818181817,
+      "experiment": 16.817029332426184,
+      "source": "PDG",
+      "pct": 0.006853087622379486
+    },
+    {
+      "observable": "\u03b8\u2081\u2082 (\u00b0)",
+      "brt": 33.35,
+      "experiment": 33.41,
+      "source": "NuFIT",
+      "pct": 0.17958695001495112
+    },
+    {
+      "observable": "\u03b8\u2082\u2083 (\u00b0)",
+      "brt": 49.424941549214516,
+      "experiment": 49.26,
+      "source": "NuFIT",
+      "pct": 0.33483871135712157
+    },
+    {
+      "observable": "\u03b8\u2081\u2083 (\u00b0)",
+      "brt": 8.573104999445892,
+      "experiment": 8.54,
+      "source": "NuFIT",
+      "pct": 0.3876463635350464
+    },
+    {
+      "observable": "\u03b4_CP (\u00b0)",
+      "brt": 198.46153846153845,
+      "experiment": 197.0,
+      "source": "NuFIT",
+      "pct": 0.7418976962124126
+    },
+    {
+      "observable": "\u03a3m_\u03bd (eV)",
+      "brt": 0.0622,
+      "experiment": 0.06208568239800088,
+      "source": "NuFIT\u00d716/15",
+      "pct": 0.18412876783134277
+    },
+    {
+      "observable": "DM/baryon",
+      "brt": 5.4,
+      "experiment": 5.400806090461263,
+      "source": "Planck+lens",
+      "pct": 0.014925373134328358
+    },
+    {
+      "observable": "Z_max",
+      "brt": 118,
+      "experiment": 118,
+      "source": "IUPAC",
+      "ppb": 0,
+      "pct": 0.0
+    },
+    {
+      "observable": "Hierarchy exp",
+      "brt": 60,
+      "experiment": 60.18,
+      "source": "M_Pl/m_e",
+      "ppb": 3000,
+      "pct": 0.3
+    },
+    {
+      "observable": "r (tensor)",
+      "brt": 0.0035,
+      "experiment": null,
+      "source": "UNTESTED",
+      "ppb": null,
+      "pct": null
+    },
+    {
+      "observable": "\u03b8_QCD",
+      "brt": 0.0,
+      "experiment": 0.0,
+      "source": "PDG <1e-10",
+      "ppb": 0,
+      "pct": 0.0
+    }
+  ],
+  "open_questions_resolved": [
+    {
+      "question": "Fermion mass uniqueness",
+      "status": "RESOLVED by Bruhat order uniqueness",
+      "gap": "gap72 + gap100"
+    },
+    {
+      "question": "n_eff scale-dependence",
+      "status": "RESOLVED by incidence matrix power flow",
+      "gap": "gap117"
+    },
+    {
+      "question": "Hierarchy residual",
+      "status": "RESOLVED: log\u2081\u2080(137/90) from conjugacy",
+      "gap": "gap98 + gap100"
+    },
+    {
+      "question": "Galaxy rotation k parameter",
+      "status": "EXPLORATORY: k \u2248 q \u00d7 (1-1/C(d,2)) = 2.5 (15% from 2.94)",
+      "gap": "gap9 + gap34"
+    },
+    {
+      "question": "\u03a9_b tension",
+      "status": "CLOSED: 25/512 = 0.04883 (0.96% from Planck)",
+      "gap": "gap174"
+    }
+  ],
+  "foam_results": {
+    "vertex_bounded": true,
+    "v_bare": 0.999999998147728,
+    "v_corrected": 2.244444440287123,
+    "v_physical": 2.1041666627691775,
+    "uv_finite": true,
+    "amplitude_1loop": 136.2894635408025,
+    "j0": "8/3",
+    "gamma_derived": 0.390625,
+    "neff_flow": [
+      {
+        "k": 1,
+        "ladder": 6
+      },
+      {
+        "k": 2,
+        "ladder": 15
+      },
+      {
+        "k": 3,
+        "ladder": 28
+      }
+    ]
+  },
+  "verdict": "GEOMETRY",
+  "runtime_s": 0.03
+}

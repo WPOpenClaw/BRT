@@ -1,0 +1,113 @@
+{
+  "script": "gap50_force_unification.py",
+  "description": "Four forces as projections of the master glyph",
+  "pass_count": 12,
+  "total_count": 12,
+  "key_values": {
+    "alpha_grav": 5.906149417423905e-39,
+    "alpha_em": 0.0072973525693,
+    "alpha_s_MZ": 0.1179,
+    "G_F_v2": 0.7071087869241708,
+    "sigma_emergence": 1.0986122886681098,
+    "ds_emergence": 0.8,
+    "M_Pl_over_m_p": 1.3012109725302008e+19,
+    "EM_over_grav": 1.2355516350080588e+36,
+    "coupling_ratio_matches": 5,
+    "n_force_domains": 7,
+    "cross_domain_pairs": 21
+  },
+  "force_sigma_generators": {
+    "gravity": "GM/(rc\u00b2)",
+    "EM": "\u03b1 \u00d7 Z/137",
+    "strong": "\u03b1_s (running coupling)",
+    "weak": "G_F \u00d7 E\u00b2"
+  },
+  "coupling_ratios": {
+    "\u03b1_G (gravity) / G_F v\u00b2 (weak)": {
+      "log10_ratio": -38.078181804241844,
+      "nearest_target": "5/6"
+    },
+    "\u03b1_G (gravity) / \u03b1_s (strong)": {
+      "log10_ratio": -37.30020937527642,
+      "nearest_target": "1/phi"
+    },
+    "\u03b1_G (gravity) / \u03b1 (EM)": {
+      "log10_ratio": -36.09186089974254,
+      "nearest_target": "5/6"
+    },
+    "G_F v\u00b2 (weak) / \u03b1_s (strong)": {
+      "log10_ratio": 0.7779724289654288,
+      "nearest_target": "1/phi"
+    },
+    "G_F v\u00b2 (weak) / \u03b1 (EM)": {
+      "log10_ratio": 1.9863209044993027,
+      "nearest_target": "1"
+    },
+    "\u03b1_s (strong) / \u03b1 (EM)": {
+      "log10_ratio": 1.2083484755338738,
+      "nearest_target": "phi"
+    }
+  },
+  "tests": [
+    {
+      "name": "Gravity: BH horizon is \u0394S = 1 (tanh saturation)",
+      "status": "PASS",
+      "detail": "tanh(100) = 1.0"
+    },
+    {
+      "name": "EM: \u03b1 = 1/137 places atoms deep in linear regime",
+      "status": "PASS",
+      "detail": "\u0394S(hydrogen) = 2.66e-05 \u226a 1"
+    },
+    {
+      "name": "Strong: Fe-56 at nuclear binding saturation (tanh plateau)",
+      "status": "PASS",
+      "detail": "BE/A(Fe) / BE/A(max) = 0.999522"
+    },
+    {
+      "name": "Strong: confinement = tanh saturation (\u0394S \u2192 1)",
+      "status": "PASS",
+      "detail": "tanh(\u03b1_s\u2192\u221e) = 0.9999999959"
+    },
+    {
+      "name": "Weak: baryogenesis at \u0394S = 0.800 (emergence threshold)",
+      "status": "PASS",
+      "detail": "\u03c3_baryogenesis = arctanh(0.800) = 1.0986"
+    },
+    {
+      "name": "Glyph captures cross-force correlations",
+      "status": "PASS",
+      "detail": "7 domains \u2192 21 cross-domain pairs"
+    },
+    {
+      "name": "Gravity: hierarchy M_Pl/m_p is scale separation, not fine-tuning",
+      "status": "PASS",
+      "detail": "M_Pl/m_p = 1.30e+19 = different \u03c3 scales"
+    },
+    {
+      "name": "Emergence threshold \u03c3 = 1.0986 is universal",
+      "status": "PASS",
+      "detail": "Same \u03c3 value for all forces \u2014 property of tanh"
+    },
+    {
+      "name": "Coupling constant ratios engage BRT targets",
+      "status": "PASS",
+      "detail": "5/6 pairs match BRT targets within 5%"
+    },
+    {
+      "name": "Four forces share the same tanh composition law",
+      "status": "PASS",
+      "detail": "\u0394S = tanh(\u03c3) for gravity, EM, strong, weak \u2014 same geometry"
+    },
+    {
+      "name": "Four forces share the same emergence threshold",
+      "status": "PASS",
+      "detail": "\u0394S = 0.800 for all \u2014 property of tanh, not force-specific"
+    },
+    {
+      "name": "Gravity is \u03c3_grav projection, not fundamentally different",
+      "status": "PASS",
+      "detail": "Same geometry, different \u03c3 generator (GM/rc\u00b2)"
+    }
+  ]
+}

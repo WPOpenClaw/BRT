@@ -1,0 +1,25 @@
+{
+  "script": "gap171_tau_muon_mass_ratio.py",
+  "title": "m_\u03c4/m_\u03bc = 185/11 from Schubert Bridge",
+  "domain": "fermion masses + projective geometry + Schubert bridge",
+  "tier": "light",
+  "status": "DERIVED",
+  "passed": 17,
+  "failed": 0,
+  "total": 17,
+  "key_results": {
+    "ratio_bare": 16,
+    "ratio_bridge": 16.818181818181817,
+    "ratio_exact_fraction": "185/11",
+    "ratio_observed": 16.817029,
+    "error_pct": 0.0069,
+    "error_ppm": 68.5,
+    "improvement_factor": 709.0,
+    "cell2": 9,
+    "pg2": 13,
+    "s_block": 2,
+    "denominator_11": 11,
+    "within_1sigma": false,
+    "delta_over_sigma": 1.01
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "domain": "optics",
+  "status": "absorbed",
+  "timestamp": "2026-03-04T15:40:00.981760+00:00",
+  "sources": [
+    "NIST CODATA 2018",
+    "Hecht, Optics (5th ed.)",
+    "Born & Wolf, Principles of Optics",
+    "CRC Handbook of Chemistry and Physics"
+  ],
+  "anchors": {
+    "n_water": 1.333,
+    "n_glass_BK7": 1.5168,
+    "n_diamond": 2.417,
+    "n_air": 1.000293,
+    "lambda_red_nm": 700.0,
+    "lambda_green_nm": 550.0,
+    "lambda_blue_nm": 450.0,
+    "lambda_violet_nm": 380.0,
+    "Brewster_glass_deg": 56.6,
+    "critical_angle_water_deg": 48.61,
+    "Rayleigh_550nm_10cm_arcsec": 1.38,
+    "E_photon_550nm_eV": 2.254,
+    "solar_constant_Wm2": 1361.0,
+    "c_water_ms": 224870000.0,
+    "NA_fiber": 0.22
+  },
+  "derived": {
+    "c_water_ms": 224900569.0,
+    "c_water_expected_ms": 224870000.0,
+    "Brewster_glass_deg": 56.6,
+    "Brewster_expected_deg": 56.6,
+    "critical_angle_water_deg": 48.61,
+    "critical_expected_deg": 48.61,
+    "Snell_30deg_glass_deg": 19.25,
+    "Snell_expected_deg": 19.25,
+    "E_photon_550nm_eV": 2.254,
+    "E_photon_expected_eV": 2.254,
+    "Rayleigh_arcsec": 1.38,
+    "Rayleigh_expected_arcsec": 1.38,
+    "R_fresnel_glass_pct": 4.22,
+    "R_fresnel_expected_pct": 4.22,
+    "f_biconvex_cm": 19.35,
+    "f_biconvex_expected_cm": 19.35,
+    "Rayleigh_blue_red_ratio": 5.86,
+    "Rayleigh_BR_expected": 5.86,
+    "grating_600_550nm_deg": 19.27,
+    "grating_expected_deg": 19.27,
+    "Malus_60deg_ratio": 0.25,
+    "Malus_expected_ratio": 0.25,
+    "critical_angle_diamond_deg": 24.44,
+    "critical_diamond_expected_deg": 24.44
+  },
+  "verification": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "Speed of light in water [m/s]",
+        "computed": 224900569.0,
+        "expected": 224870000.0,
+        "passed": true,
+        "detail": "2.24901e+08 vs 2.2487e+08 (\u0394=0.01%)"
+      },
+      {
+        "name": "Brewster angle glass [\u00b0]",
+        "computed": 56.6,
+        "expected": 56.6,
+        "passed": true,
+        "detail": "56.6 vs 56.6 (\u0394=0.00%)"
+      },
+      {
+        "name": "Critical angle water [\u00b0]",
+        "computed": 48.61,
+        "expected": 48.61,
+        "passed": true,
+        "detail": "48.61 vs 48.61 (\u0394=0.00%)"
+      },
+      {
+        "name": "Snell's law 30\u00b0\u2192glass [\u00b0]",
+        "computed": 19.25,
+        "expected": 19.25,
+        "passed": true,
+        "detail": "19.25 vs 19.25 (\u0394=0.00%)"
+      },
+      {
+        "name": "Photon energy 550nm [eV]",
+        "computed": 2.254,
+        "expected": 2.254,
+        "passed": true,
+        "detail": "2.254 vs 2.254 (\u0394=0.00%)"
+      },
+      {
+        "name": "Rayleigh resolution [arcsec]",
+        "computed": 1.38,
+        "expected": 1.38,
+        "passed": true,
+        "detail": "1.38 vs 1.38 (\u0394=0.00%)"
+      },
+      {
+        "name": "Fresnel R normal (glass) [%]",
+        "computed": 4.22,
+        "expected": 4.22,
+        "passed": true,
+        "detail": "4.22 vs 4.22 (\u0394=0.00%)"
+      },
+      {
+        "name": "Biconvex lens f [cm]",
+        "computed": 19.35,
+        "expected": 19.35,
+        "passed": true,
+        "detail": "19.35 vs 19.35 (\u0394=0.00%)"
+      },
+      {
+        "name": "Rayleigh blue/red ratio",
+        "computed": 5.86,
+        "expected": 5.86,
+        "passed": true,
+        "detail": "5.86 vs 5.86 (\u0394=0.00%)"
+      },
+      {
+        "name": "Grating 600/mm 550nm [\u00b0]",
+        "computed": 19.27,
+        "expected": 19.27,
+        "passed": true,
+        "detail": "19.27 vs 19.27 (\u0394=0.00%)"
+      },
+      {
+        "name": "Malus cos\u00b2(60\u00b0)",
+        "computed": 0.25,
+        "expected": 0.25,
+        "passed": true,
+        "detail": "0.25 vs 0.25 (\u0394=0.00%)"
+      },
+      {
+        "name": "Critical angle diamond [\u00b0]",
+        "computed": 24.44,
+        "expected": 24.44,
+        "passed": true,
+        "detail": "24.44 vs 24.44 (\u0394=0.00%)"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "OPTICS-VERIFY-20260304",
+    "blocks": 12,
+    "valid": true
+  }
+}

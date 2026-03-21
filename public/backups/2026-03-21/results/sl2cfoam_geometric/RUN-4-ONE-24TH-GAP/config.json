@@ -1,0 +1,9 @@
+{
+  "gamma": 0.237532957,
+  "j_values": [
+    1.0
+  ],
+  "Dl_max": 15,
+  "accuracy": "NormalAccuracy",
+  "fastwigxj_path": "/sl2cfoam-next/data_sl2cfoam"
+}

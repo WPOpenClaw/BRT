@@ -1,0 +1,83 @@
+{
+  "script": "derive_mstar.py",
+  "status": "DERIVED",
+  "domain": "quantum_gravity",
+  "tier": "light",
+  "total_wall_clock_s": 0.0,
+  "inputs": {
+    "gamma_immirzi": 0.2375329572,
+    "H0_km_s_Mpc": 67.36,
+    "H0_err": 0.54,
+    "hbar_eV_s": 6.582119565476075e-16,
+    "hbar_H0_eV": 1.4368694143222131e-33
+  },
+  "C_factors": {
+    "sqrt_12pi": 6.139960247678931,
+    "lorentz_factor": 0.9729293414247872,
+    "alpha_k_j1": 0.875,
+    "alpha_k_j2": 0.9375
+  },
+  "C_values": {
+    "C_j0_1": 5.58792909645509,
+    "C_j0_1p5": 5.71942777238542,
+    "C_j0_2": 5.784056126266046,
+    "C_obs": 5.77,
+    "C_pi_3_2": 5.568327996831708
+  },
+  "pi_identity": {
+    "Phi_j1": 3.152651389823387,
+    "pi": 3.141592653589793,
+    "Phi_over_pi": 1.0035201050718519,
+    "error_pct": 0.35201050718518534,
+    "gamma_exact_for_Phi_eq_pi": 0.2527299512217471
+  },
+  "M_star": {
+    "M_star_j1_eV": 8.029124408097479e-33,
+    "M_star_j2_eV": 8.310933338554703e-33,
+    "M_star_pi_eV": 8.000960187561559e-33,
+    "M_star_obs_eV": 8.290736520639169e-33,
+    "bracket_lower_eV": 7.933757534573454e-33,
+    "bracket_upper_eV": 8.409647430936334e-33
+  },
+  "error_budget": {
+    "H0_pct": 0.8016627078384799,
+    "gamma_pct": 0.8764217157969888,
+    "Dl_truncation_pct": 3.5098339013531246,
+    "combined_excl_Dl_pct": 1.1877618115849076
+  },
+  "j0_determination": {
+    "j0_Dl0": 1.0,
+    "V_j": {
+      "0.5": 5.95e-67,
+      "1.0": 2.87e-05,
+      "1.5": 5.14e-06,
+      "2.0": 4.16e-06,
+      "2.5": 3.1e-06,
+      "3.0": 2e-06
+    },
+    "K_j": {
+      "0.5": 1.335,
+      "1.0": 5.988,
+      "1.5": 16.94,
+      "2.0": 37.7,
+      "2.5": 72.26,
+      "3.0": 125.1
+    },
+    "ratios": {
+      "0.5": 4.456928838951311e-67,
+      "1.0": 4.792919171676687e-06,
+      "1.5": 3.034238488783943e-07,
+      "2.0": 1.103448275862069e-07,
+      "2.5": 4.290063659009133e-08,
+      "3.0": 1.5987210231814548e-08
+    }
+  },
+  "verification": {
+    "V1_C_j1_matches_gap14": true,
+    "V2_C_j2_matches_gap14": true,
+    "V3_M_star_within_bracket": true,
+    "V4_pi_identity_holds": true,
+    "V5_decomposition_consistent": true
+  },
+  "overall": "PASS"
+}

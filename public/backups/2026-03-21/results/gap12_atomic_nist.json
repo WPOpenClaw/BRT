@@ -1,0 +1,96 @@
+{
+  "script": "gap12_atomic_nist.py",
+  "domain": "atomic",
+  "status": "exploratory",
+  "model_comparison": [
+    {
+      "name": "BRT-A: IE\u2080(1 - c\u2081\u00b7tanh(\u03b1'Z+\u03c3\u2080))",
+      "n_params": 4,
+      "rmse": 2.6748366574425986,
+      "chi2_dof": 29.623180175152484,
+      "aic": 3385.042539967383,
+      "bic": 3396.1252784652456
+    },
+    {
+      "name": "BRT-B: k/(1+mZ+nZ\u00b2) [supp claim]",
+      "n_params": 3,
+      "rmse": 2.667966356367885,
+      "chi2_dof": 29.214930382187454,
+      "aic": 3365.716993951557,
+      "bic": 3374.029047824954
+    },
+    {
+      "name": "BRT-C: a + b\u00b7tanh(\u03b1'Z+\u03c3\u2080)",
+      "n_params": 4,
+      "rmse": 2.6748366574426083,
+      "chi2_dof": 29.6231801751527,
+      "aic": 3385.0425399674077,
+      "bic": 3396.12527846527
+    },
+    {
+      "name": "Null-1: Poly(2) a+bZ+cZ\u00b2",
+      "n_params": 3,
+      "rmse": 2.7130037225584203,
+      "chi2_dof": 30.20959740649287,
+      "aic": 3480.1037017466797,
+      "bic": 3488.4157556200767
+    },
+    {
+      "name": "Null-2: Poly(3) a+bZ+cZ\u00b2+dZ\u00b3",
+      "n_params": 4,
+      "rmse": 2.6874027115896846,
+      "chi2_dof": 29.90216608570637,
+      "aic": 3416.846933770526,
+      "bic": 3427.9296722683885
+    },
+    {
+      "name": "Null-3: Pad\u00e9 a/(1+bZ+cZ\u00b2)",
+      "n_params": 3,
+      "rmse": 2.667966356367885,
+      "chi2_dof": 29.214930382187454,
+      "aic": 3365.716993951557,
+      "bic": 3374.029047824954
+    },
+    {
+      "name": "Null-4: Power a\u00b7Z^b + c",
+      "n_params": 3,
+      "rmse": 2.711218715263732,
+      "chi2_dof": 30.169857975497948,
+      "aic": 3475.533667182264,
+      "bic": 3483.8457210556608
+    },
+    {
+      "name": "Periodic: trend + sin(2\u03c0Z/P)",
+      "n_params": 6,
+      "rmse": 2.6089869447878082,
+      "chi2_dof": 28.68585427188001,
+      "aic": 3224.8156784505613,
+      "bic": 3241.4397861973553
+    },
+    {
+      "name": "Periodic-2: trend + P8 + P18",
+      "n_params": 8,
+      "rmse": 2.6790873371330552,
+      "chi2_dof": 30.79803844648832,
+      "aic": 3403.7842291137154,
+      "bic": 3425.9497061094407
+    }
+  ],
+  "best_brt": {
+    "name": "BRT-B: k/(1+mZ+nZ\u00b2) [supp claim]",
+    "rmse": 2.667966356367885,
+    "aic": 3365.716993951557
+  },
+  "best_null": {
+    "name": "Null-3: Pad\u00e9 a/(1+bZ+cZ\u00b2)",
+    "rmse": 2.667966356367885,
+    "aic": 3365.716993951557
+  },
+  "delta_aic": 0.0,
+  "verdict": "FAIL",
+  "periodic_analysis": {
+    "dominant_period": 118.0,
+    "total_variance": 9.910271487961072,
+    "periodic_variance_fraction": 0.03140495202535946
+  }
+}
