@@ -3,7 +3,7 @@
   "status": "DERIVED",
   "domain": "quantum_gravity",
   "tier": "light",
-  "total_wall_clock_s": 0.06,
+  "total_wall_clock_s": 0.04,
   "strategy": "3D_to_4D_bridge",
   "inputs": {
     "j0": 1.0,

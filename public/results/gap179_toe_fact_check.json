@@ -4,7 +4,7 @@
   "status": "DERIVED",
   "eprl_computation": {
     "ran_on": "VM CPU",
-    "time_ms": 1.0,
+    "time_ms": 1.2,
     "pg2f3_points": 13,
     "triangles": 234,
     "eigenvalues": [
@@ -18,7 +18,7 @@
     "corrected_vertex_norm": "101/45",
     "corrected_j0": "8/3",
     "uv_finite": true,
-    "compression_ratio": "27569306\u00d7"
+    "compression_ratio": "22005930\u00d7"
   },
   "fact_checks": [
     {
