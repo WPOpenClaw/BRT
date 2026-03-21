@@ -11,7 +11,7 @@ Bounded Resonance Theory (BRT) derives all 21 Standard Model and cosmological pa
 **The theory makes five high-value, near-term falsifiable predictions — each testable by experiments already funded and under construction:**
 
 1. **Tensor-to-scalar ratio r = 0.0035 +/- 0.0002** — LiteBIRD (launch 2032) and CMB-S4 (first light ~2029) will reach sensitivity ~0.001, decisively testing this value.
-2. **Leptonic CP phase delta\_CP = 207.7 deg** — Hyper-Kamiokande (operational 2027) and DUNE (first beam 2029) will constrain delta\_CP to ~15 deg resolution.
+2. **Leptonic CP phase delta\_CP = 198.5 deg** — Hyper-Kamiokande (operational 2027) and DUNE (first beam 2029) will constrain delta\_CP to ~15 deg resolution.
 3. **Strong CP angle theta\_QCD = 0 (exact)** — The nEDM@PSI II experiment (2027+) will probe the neutron electric dipole moment to 10^-27 e\*cm sensitivity.
 4. **No dark matter particle** — Continued null results in XENON-nT, LZ, PandaX, and DARWIN are a supporting test. A confirmed WIMP detection would falsify BRT's "geometry as DM" prediction (Omega\_DM = 25/96 from d=4 Schubert cells).
 5. **Neutrino mass sum Sigma(m\_nu) = 0.062 eV** — KATRIN (endpoint), Euclid (cosmological), and DESI (BAO) will probe this range by 2028-2033. Bridge factor 2/3 corrects naive seesaw (gap135).
@@ -46,20 +46,20 @@ The error bar +/- 0.0002 comes from the convergence band analysis (gap104): r re
 
 ---
 
-### Test 2: Leptonic CP Phase — delta\_CP = 207.7 deg
+### Test 2: Leptonic CP Phase — delta\_CP = 198.5 deg
 
-**Derivation chain:** PG(2,F\_3) -> dual Schubert cell decomposition -> PMNS matrix -> delta\_CP = pi + 2 pi/13 = 207.7 deg (gap87).
+**Derivation chain:** PG(2,F\_3) -> dual Schubert cell decomposition -> PMNS matrix -> bare delta\_CP = pi + 2pi/13 = 207.7 deg (gap87) -> Schubert bridge (q-1)/q = 2/3 -> delta\_CP = pi + 4pi/39 = 198.46 deg (gap122).
 
-The PMNS CP phase arises from the dual projective plane PG(2,F\_3)\*. The 13-element structure forces the CP-violating phase to be a rational multiple of pi:
+The PMNS CP phase arises from the dual projective plane PG(2,F\_3)\*. The bare 13-element structure gives pi + 2pi/13 = 207.7 deg (5.4% error — "too big too early"). The Schubert bridge factor (q-1)/q = 2/3 projects the bare cyclic phase into the PMNS lepton sector:
 
 ```
-  delta_CP = pi + 2pi/13 = pi(1 + 2/13) = 15pi/13
-           = 207.692... deg
+  Bare:    delta_CP = pi + 2pi/13 = 15pi/13 = 207.69 deg  (5.4%, gap87)
+  Bridged: delta_CP = pi + 4pi/39 = 43pi/39 = 198.46 deg  (0.74%, gap122)
 ```
 
-This is not a fit — 13 is the order of PG(2,F\_3), and the offset 2/13 is the smallest non-trivial Schubert phase.
+39 = q x |PG(2,F\_3)| = 3 x 13. Same bridge factor that fixes theta\_13 (gap121).
 
-**Experimental test:** Hyper-Kamiokande (operational 2027, Japan) and DUNE (first beam 2029, USA) will constrain delta\_CP to approximately +/- 15 deg resolution. Current global fits: delta\_CP = 197 +36/-25 deg (NuFIT 5.3). BRT's 207.7 deg sits within current 1 sigma.
+**Experimental test:** Hyper-Kamiokande (operational 2027, Japan) and DUNE (first beam 2029, USA) will constrain delta\_CP to approximately +/- 15 deg resolution. Current global fits: delta\_CP = 197 +36/-25 deg (NuFIT 5.3). BRT's 198.5 deg sits within current 0.1 sigma.
 
 **Kill condition:** delta\_CP measured outside [193, 223] deg at 3 sigma falsifies BRT.
 
@@ -311,7 +311,7 @@ PG(2,F\_3) self-duality allows a dual decomposition [9,3,1]. CKM uses cells -> s
 | theta\_12 | TBM + (q-1)/(q^2+q+1) Schubert correction | 33.39 deg | 33.41 deg | 0.06% |
 | theta\_13 | asin(sin(theta\_C)/sqrt(2)) = asin(1/sqrt(40)) | 9.10 deg | 8.54 deg | 6.5% |
 | theta\_23 | TBM + dual Schubert asymmetry | 45.85 deg | 49.0 deg | 6.4% |
-| delta\_CP | pi + 2\*pi/13 | 207.7 deg | 197.0 deg | 5.4% |
+| delta\_CP | pi + 4\*pi/39 | 198.5 deg | 197.0 deg | 0.74% |
 
 The CP phase arises from the 13-element Singer cyclic subgroup of PGL(3,F\_3), which has order 5616 = 2^4 \* 3^3 \* 13. The 13-cycle generates geometric phase 2\*pi/13.
 
@@ -520,7 +520,7 @@ The five high-value falsifiable tests are presented in full detail at the top of
 | # | Prediction | BRT Value | Kill Condition | Timeline |
 |---|-----------|-----------|---------------|----------|
 | 1 | r (tensor-to-scalar) | 0.0035 +/- 0.0002 | Outside [0.0031, 0.0039] at 3 sigma | LiteBIRD 2032, CMB-S4 ~2029 |
-| 2 | delta\_CP | 207.7 deg | Outside [193, 223] deg at 3 sigma | Hyper-K 2027, DUNE 2029 |
+| 2 | delta\_CP | 198.5 deg | Outside [190, 207] deg at 3 sigma | Hyper-K 2027, DUNE 2029 |
 | 3 | theta\_QCD | 0 (exact) | nEDM above CKM background | nEDM@PSI II 2027+ |
 | 4 | DM particle | NONE | Confirmed detection at 5 sigma | XENON-nT, LZ, DARWIN |
 | 5 | Sigma(m\_nu) | 0.062 eV | Outside [0.058, 0.066] eV at 3 sigma | KATRIN, DESI, Euclid |

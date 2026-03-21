@@ -133,7 +133,7 @@ other forces — is answered: 60 = edges × faces of the 4-simplex.
 | θ₁₂ | 33.39° | 33.41° | **0.1%** | Schubert correction 2/13 from TBM | gap87 |
 | θ₂₃ | 49.46° | 49.0° | **0.5%** | sin²θ₂₃ = 15/26 = (1/2)(1+2/13) | gap92 |
 | θ₁₃ | 8.57° | 8.54° | **0.1%** | sin²θ₁₃ = 1/C(10,2) = 1/45 | gap87 (corrected) |
-| δ_CP | 207.7° | 197° | 5.4% | π + 2π/13 from dual PG(2,F₃) | gap87 |
+| δ_CP | 198.5° | 197° | 0.74% | π + 4π/39 via Schubert bridge (q-1)/q=2/3 | gap122 |
 | Δm²₃₁/Δm²₂₁ | 33 | 32.6 | 1.2% | |PG(3,F₃)| - C(4,2) - 1 | gap76 |
 
 ## Tier 10: Strong CP and Cosmological Constant (discovered 2026-03-11)

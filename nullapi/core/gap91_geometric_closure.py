@@ -234,10 +234,13 @@ test("PMNS θ₁₃ = arcsin(sin θ_C/√2) from QLC (gap87)",
      abs(sin_theta13 - 1/sqrt(26)) < 1e-10,
      f"sin(θ₁₃) = 1/√26 = {sin_theta13:.5f}")
 
-# CP phase from Singer cycle
-delta_cp = 180 + 360.0 / PG2_POINTS
-test("δ_CP = π + 2π/13 = 207.7° (gap87)",
-     abs(delta_cp - (180 + 360/13)) < 0.01,
+# CP phase from Singer cycle + bridge (q-1)/q = 2/3 (gap122)
+# Bare: π + 2π/13 = 207.7° (gap87, pre-bridge)
+# Bridged: π + 4π/39 = 198.46° (gap122, 0.74% from NuFIT)
+q_field = 3
+delta_cp = 180 + 360.0 * (q_field - 1) / (q_field * PG2_POINTS)
+test("δ_CP = π + 4π/39 = 198.5° (gap122 bridge)",
+     abs(delta_cp - (180 + 4 * 180 / 39)) < 0.01,
      f"δ_CP = {delta_cp:.1f}°")
 
 
@@ -271,11 +274,11 @@ print("-" * 60)
 # Ω_Λ = 11/16 (gap78)
 # 11 = PG2_POINTS - 2 = 13 - 2, 16 = 2^d
 OMEGA_LAMBDA = (PG2_POINTS - 2) / DIRAC_DIM
-OMEGA_LAMBDA_PDG = 0.6889
+OMEGA_LAMBDA_PDG = 0.6847  # Planck 2018: 1-Ω_m, Ω_m=0.3153±0.0073
 ol_err = abs(OMEGA_LAMBDA - OMEGA_LAMBDA_PDG) / OMEGA_LAMBDA_PDG * 100
 
-test("Ω_Λ = 11/16 = 0.6875 (0.20% from Planck)",
-     abs(OMEGA_LAMBDA - 11/16) < 1e-10 and ol_err < 0.25,
+test("Ω_Λ = 11/16 = 0.6875 (0.41% from Planck)",
+     abs(OMEGA_LAMBDA - 11/16) < 1e-10 and ol_err < 0.5,
      f"(|PG|-2)/2^d = {OMEGA_LAMBDA:.4f}, Planck: {OMEGA_LAMBDA_PDG}")
 
 # Ω_b = 5/96 (gap80)
@@ -432,7 +435,7 @@ sm_params = {
 
 cosmo_params = {
     "Dark energy": {
-        "Ω_Λ": ("11/16", "gap78", 0.20),
+        "Ω_Λ": ("11/16", "gap78", 0.41),
     },
     "Baryons": {
         "Ω_b": ("5/96", "gap80", 7.2),

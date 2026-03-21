@@ -127,12 +127,13 @@ The spectral index n\_s = 0.9653 is already confirmed at 0.1 sigma from Planck. 
 
 **Kill condition:** r measured outside [0.0031, 0.0039] at 3 sigma falsifies BRT.
 
-### 3.2 Hyper-Kamiokande and DUNE: delta\_CP = 207.7 deg
+### 3.2 Hyper-Kamiokande and DUNE: delta\_CP = 198.5 deg
 
-The leptonic CP phase from the dual Schubert decomposition of PG(2,F\_3):
+The leptonic CP phase from the dual Schubert decomposition of PG(2,F\_3), bridge-corrected by (q-1)/q = 2/3:
 
 ```
-  delta_CP = pi + 2pi/13 = 15pi/13 = 207.7 deg
+  Bare:    delta_CP = pi + 2pi/13  = 15pi/13 = 207.7 deg  (5.4%, gap87)
+  Bridged: delta_CP = pi + 4pi/39  = 43pi/39 = 198.5 deg  (0.74%, gap122)
 ```
 
 13 is the order of PG(2,F\_3). The offset 2/13 is the smallest non-trivial phase from the Singer cycle of order 13. Current NuFIT: 197 +36/-25 deg — BRT's value sits inside 1 sigma. Hyper-K and DUNE will constrain to +/-15 deg, resolving whether it's 197 deg (current central value) or 208 deg (geometry).
@@ -250,7 +251,7 @@ Every term bounded: tanh^2(H) < 1. Total action < 234. No divergence. No regular
 |-----------|-----------|-------------------|-----------------|------------------|
 | r | **0.0035** (exact) | ~0.13 (ruled out) | ~0.004 (1 free param) | 10^-100 to 1 (anything) |
 | n\_s | **0.9653** (exact) | ~0.967 | ~0.965 (1 free param) | anything |
-| delta\_CP | **207.7 deg** (exact) | no prediction | no prediction | no prediction |
+| delta\_CP | **198.5 deg** (exact) | no prediction | no prediction | no prediction |
 | theta\_QCD | **0** (exact) | needs axion | needs axion | needs axion |
 | DM particle | **NONE** | unknown | unknown | unknown |
 | Sigma(m\_nu) | **0.062 eV** (bridge 2/3) | no prediction | no prediction | no prediction |
@@ -292,7 +293,7 @@ The orchestrator completes four loops. Pascal eats himself on the third. Stabili
 
 The geometry predicts:
 - r = 0.0035 (LiteBIRD/CMB-S4 will see it)
-- delta\_CP = 207.7 deg (Hyper-K/DUNE will measure it)
+- delta\_CP = 198.5 deg (Hyper-K/DUNE will measure it)
 - theta\_QCD = 0 (nEDM will confirm it)
 - No dark matter particle (detectors will continue to see nothing)
 - Sigma(m\_nu) = 0.062 eV (DESI DR2 bound < 0.064 eV — razor-thin window)

@@ -20,7 +20,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Cosmology closure:** Ω_Λ=11/16 (gap78), n_s=0.9653 (gap79), Ω_b=5/96 (gap80), Ω_DM=25/96 (gap81)
 - **Lagrangian:** L=(1/2)(∂σ)²−V₀tanh²(σ), zero free parameters (gap85, 19/19 PASS)
 - **Falsifiable predictions:** r=0.0035 (LiteBIRD/CMB-S4 by 2029), 7 novel tests (gap86, 13/13 PASS)
-- **PMNS from geometry:** θ₁₂=33.39° (0.1%), θ₁₃=9.10° (6.5%), δ_CP=207.7° from dual PG(2,F₃) Schubert cells (gap87, 20/20 PASS)
+- **PMNS from geometry:** θ₁₂=33.39° (0.1%), θ₁₃=9.10° (6.5%), δ_CP=207.7° from dual PG(2,F₃) Schubert cells (gap87, 20/20 PASS) — bare values, superseded by gap121+gap122 bridge
 - **θ₁₃ Schubert bridge:** sin²θ₁₃=1/45=1/C(C(d+1,2),2); bridge factor (q-1)/q=2/3 replaces √2; θ₁₃=8.57° (0.4%, was 6.5%) (gap121, 23/23 PASS)
 - **δ_CP Schubert bridge:** δ_CP=π+4π/39; same (q-1)/q=2/3 bridge; ALL FOUR PMNS sub-percent; avg 0.44% (gap122, 21/21 PASS)
 - **PMNS CLOSED:** θ₁₂=33.35° (0.18%), θ₂₃=49.42° (0.46%), θ₁₃=8.57° (0.39%), δ_CP=198.5° (0.74%); zero free parameters
@@ -135,7 +135,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **H₀ prediction** | **gap102** | **10/10** | **H₀=67.29 km/s/Mpc from G_NIST via 137/90 conjugacy (0.1σ Planck)** |
 | **Ω_b correction** | **gap103** | **20/20** | **Ω_b tension ~ r (same order, ratio 0.8); corrected Ω_b = 0.04858 (1.5% Planck 2018)** |
 | **Convergence band** | **gap104** | **19/19** | **r=0.0035±0.0002 robust across [0.781,0.800]; 3 thresholds converge; theory's own error bar** |
-| **Advance predictions** | **gap105** | **19/19** | **12 predictions: M_W, H₀=67.29, δ_CP=207.7°, θ₂₃ upper octant, Σm_ν=0.062eV, 5 nulls; SHA256 hashed** |
+| **Advance predictions** | **gap105** | **19/19** | **12 predictions: M_W, H₀=67.29, δ_CP=198.5° (bridge), θ₂₃ upper octant, Σm_ν=0.062eV, 5 nulls; SHA256 hashed** |
 | Drake BRT geometric | gap106 | — | BRT geometric Drake equation |
 | Fe target selection | gap107 | — | Fe-based SETI target selection |
 | Bounded HZ 53% | gap108 | — | Bounded habitable zone at 53% partition |

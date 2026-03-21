@@ -94,7 +94,7 @@ Step 7 — PMNS neutrino mixing:
   θ₁₂: Schubert correction 2/13 from TBM → 33.39°  (NuFIT: 33.41°, 0.1%)
   θ₂₃: sin²θ₂₃ = 15/26 = (1/2)(1+2/13) → 49.46°  (NuFIT: 49.0°, 0.5%)
   θ₁₃: sin²θ₁₃ = 1/C(10,2) = 1/45 → 8.57°        (NuFIT: 8.54°, 0.1%)
-  δ_CP = π + 2π/13 = 207.7°                         (NuFIT: ~197°, 5.4%)
+  δ_CP = π + 4π/39 = 198.5°                          (NuFIT: ~197°, 0.74%)
 
 Step 8 — Cosmological parameters:
   Ω_Λ = (C(4,2)+C(4,3)+C(4,4))/2^d = 11/16 = 0.6875  (Planck: 0.685, 0.4%)
