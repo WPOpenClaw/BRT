@@ -87,11 +87,13 @@ Both corrections are perturbative expansions in 1/(d=4 geometric number).
 
 | Event | Commit | Date (UTC) | What |
 |-------|--------|-----------|------|
-| Base value 33 derived | 30edec4c | 2026-03-15 18:49:03 | gap76 initial commit |
-| Σm_ν = 0.062 via bridge 2/3 | e331588 | 2026-03-15 | gap135 Fe-Ni resolution |
-| 1/α = 137 + 9/250 derived | c26e8ae | 2026-03-16 15:10:57 | gap172 initial commit |
-| Hierarchy correction discovered | e74c381 | 2026-03-21 19:44:43 | Orchestrator search |
-| This document created | (this commit) | 2026-03-21 19:47:48 | Timestamped record |
+| STOE genesis | (pre-git) | 2025-08-13 | Symbolic Theory of Everything created |
+| Base value 33 derived | (pre-git) | pre-2026-03-15 | gap76 derived in working sessions |
+| Bulk import to git | 30edec4c | 2026-03-15 18:49:03 | 2,083 files published (not derived) |
+| Σm_ν = 0.062 via bridge 2/3 | e331588 | 2026-03-15 | gap135 Fe-Ni resolution published |
+| 1/α = 137 + 9/250 derived | c26e8ae | 2026-03-16 15:10:57 | gap172 derived + published in-repo |
+| Hierarchy correction discovered | e74c381 | 2026-03-21 19:44:43 | Orchestrator search (new) |
+| This document created | f9ecb94 | 2026-03-21 19:48:54 | SHA256-anchored record |
 
 ---
 

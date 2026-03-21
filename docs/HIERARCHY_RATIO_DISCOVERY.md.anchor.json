@@ -1,16 +1,5 @@
 {
   "file": "docs/HIERARCHY_RATIO_DISCOVERY.md",
-  "sha256": "8182c3bf75d68b6b12a9fae4310145e8aa0ad702449f3d384e52424b1a34d67f",
-  "timestamp": "2026-03-21T19:48:41Z",
-  "discovery": "Hierarchy ratio perturbative correction: 33 x 38/37 = 1254/37 = 33.892",
-  "nufit60_value": 33.89,
-  "error_percent": 0.006,
-  "geometric_object": "37 = |PG(2,F3)| x q - 2 = 13 x 3 - 2",
-  "parallel": "1/alpha = 137 + 9/250 (same bare + correction structure)",
-  "status": "CANDIDATE pending uniqueness proof",
-  "provenance": {
-    "base_33_commit": "30edec4c (2026-03-15)",
-    "correction_discovered": "e74c381 (2026-03-21)",
-    "method": "BRT-engine orchestrator loop"
-  }
+  "sha256": "073ba3c2edd6f434404b48ce565423e82baf3afccd209e63f5b6593b95c85f3e",
+  "timestamp": "2026-03-21T19:57:43Z"
 }
