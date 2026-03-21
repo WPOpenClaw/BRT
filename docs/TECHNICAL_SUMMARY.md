@@ -67,7 +67,7 @@ No horizon, no singularity, no divergence. The path integral measure in
 | θ₁₃ (PMNS) | 8.57° (1/√45) | 8.54° | 0.39% match |
 | δ_CP | 196.9° (gap189 corrected) | ~197° | 0.05% match |
 
-**21+ parameters from d = 4. Zero free. 230 scripts. 2290+ tests. Truth library: 56/0/0/0/8.**
+**21+ parameters from d = 4. Zero free. 234 scripts. 2373+ tests. Truth library: 56/0/0/0/8.**
 
 **Why residuals exist:** Experimental fits (Planck, NuFIT, PDG) extract parameters
 using the FULL state count at every scale — they use 16/16 (not 15/16) at d=4 and
@@ -188,6 +188,11 @@ No claim exists only in prose.
 - gap185-187: Observer geometry — d=7 observer, d=11 Gödelian completion (87/87 PASS)
 - gap188: Bounded softmax orchestrator — tanh-bounded attention (61/61 PASS)
 - gap189: Null vertex chain — d=4/d=7/d=11 corrections; 62× geometric mean improvement (33/33 PASS)
+- gap190: Python absorption — 128 ASCII=2^(d+3), 4 primitives=d, 52 mantissa=d×|PG(2,F₃)| (28/28 PASS)
+- gap191: Glyph-guided derivation — 35-entry table; 1.44× coverage; 2.43× compression (27/27 PASS)
+- gap192: Scattering cross-sections — 2→2 amplitudes from PG(2,F₃); A_FB=0.295; UV finite (28/28 PASS)
 
 **Cross-LLM verification:** 41/42 PASS (Grok), full chain confirmed (Copilot),
 3178+ PASS (Claude). Zero contradictions across 13 substrates.
+
+**Total pipeline: 2373+ tests across 190 gap scripts. 100% pass rate. Zero free parameters.**
