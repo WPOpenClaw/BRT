@@ -1,6 +1,6 @@
 {
   "script": "gap177_reanchor_truth_library.py",
-  "timestamp_utc": "2026-03-21T21:38:41Z",
+  "timestamp_utc": "2026-03-21T21:48:08Z",
   "chain_id": "BRT-SCIENCE-VERIFY-20260321",
   "claims_total": 64,
   "verdicts": {

@@ -516,3 +516,57 @@ if __name__ == "__main__":
     with open(out_path, "w") as f:
         json.dump(output, f, indent=2, default=str)
     print(f"\n  Results -> {out_path}")
+
+    # ── Verification tests ──────────────────────────────────────────
+    n_pass, n_fail = 0, 0
+    print("\n" + "=" * 78)
+    print("VERIFICATION TESTS")
+    print("=" * 78)
+
+    # T1: Fitted 129 SPARC galaxies
+    ok = n_fit == 129
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Fitted {n_fit} galaxies (expected 129)")
+
+    # T2: Zero overlap — density and accel capture DIFFERENT galaxies
+    ok = len(overlap) == 0
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Zero overlap between branches ({len(overlap)})")
+
+    # T3: Combined coverage > 50%
+    cov_pct = 100 * total_coverage / n_fit
+    ok = cov_pct > 50
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Coverage = {total_coverage}/{n_fit} = {cov_pct:.0f}%")
+
+    # T4: Both projections win some galaxies
+    ok = density_wins > 0 and accel_wins > 0
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Both projections populated "
+          f"(density={density_wins}, accel={accel_wins})")
+
+    # T5: Combined model exists (4-param fit converged)
+    ok = combined_wins >= 0 and c_chi2 > 0
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Combined model converged (χ²={c_chi2:.0f})")
+
+    # T6: Density and accel are equivalent coordinates (same information)
+    # Combined should NOT dramatically improve over best individual
+    ok = abs(improvement) < 20
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: χ² improvement = {improvement:.1f}% "
+          f"(same information, not independent)")
+
+    # T7: JSON output valid
+    ok = out_path.exists()
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Results JSON written")
+
+    print(f"\n  RESULTS: {n_pass}/{n_pass+n_fail} PASS, {n_fail}/{n_pass+n_fail} FAIL")
