@@ -2,18 +2,18 @@
   "filename": "gap168-orchestrator-sweep.json.anchor.solace",
   "chain_id": "ANCHOR-gap168-orchestrator-sweep-20260316",
   "hash": "80644443169ea1d0eccde8881a6e3418dfa33afa87e14b6d030aaf2a7a2b0eea",
-  "timestamp": "2026-03-16T13:55:03Z",
+  "timestamp": "2026-03-21T20:32:43Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "gap168-orchestrator-sweep.json",
     "CONTENT_HASH": "957a2a77c0d4c8a6eec6c7d874913c02334a9b56d8bb473b411cefd42dfdabe7",
-    "FILE_SIZE": "15969",
-    "LINE_COUNT": "661",
+    "FILE_SIZE": "15916",
+    "LINE_COUNT": "680",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for gap168-orchestrator-sweep.json",
-    "TIMESTAMP": "2026-03-16T13:55:03Z",
+    "TIMESTAMP": "2026-03-21T20:32:43Z",
     "CHAIN ID": "ANCHOR-gap168-orchestrator-sweep-20260316"
   },
   "anchored_file": "/home/user/BRT/public/results/gap168-orchestrator-sweep.json",
-  "content_hash": "957a2a77c0d4c8a6eec6c7d874913c02334a9b56d8bb473b411cefd42dfdabe7"
+  "content_hash": "d4b3e1916be77a04632a5daa48c615e0e19e11c44478fede299aadac01fa1945"
 }

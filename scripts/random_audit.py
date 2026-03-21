@@ -64,23 +64,25 @@ def run_script(script_path, timeout_s):
         output = result.stdout + result.stderr
 
         # Parse summary line like "RESULTS: 23/23 PASS, 0/23 FAIL"
-        summary = re.search(r"(\d+)/\d+\s+PASS.*?(\d+)/\d+\s+FAIL", output)
+        # or "Tests: 61/61 PASS"
+        summary = re.search(r"(\d+)/(\d+)\s+PASS(?:.*?(\d+)/\d+\s+FAIL)?", output)
         if summary:
             passes = int(summary.group(1))
-            fails = int(summary.group(2))
+            total = int(summary.group(2))
+            fails = int(summary.group(3)) if summary.group(3) else total - passes
         else:
-            # Fall back: count individual "PASS"/"FAIL" verdict lines
-            # Match lines like "  PASS: description" but not "0/23 FAIL"
-            passes = len(re.findall(r"^\s+PASS\b", output, re.MULTILINE))
-            fails = len(re.findall(r"^\s+FAIL\b", output, re.MULTILINE))
+            # Fall back: count individual verdict lines
+            # Handles "  PASS: ...", "  [PASS] ...", "    PASS ..."
+            passes = len(re.findall(r"^\s+\[?PASS\]?\b", output, re.MULTILINE))
+            fails = len(re.findall(r"^\s+\[?FAIL\]?\b", output, re.MULTILINE))
 
         if result.returncode != 0:
             return passes, fails, duration, f"exit code {result.returncode}"
         if fails > 0:
             return passes, fails, duration, f"{fails} test(s) FAILED"
-        # Scripts that exit 0 with no PASS/FAIL lines are OK (older format)
+        # Scripts with no test verdicts and exit 0 = no tests (flag it)
         if passes == 0 and fails == 0:
-            passes = 1  # count as 1 implicit pass (clean exit)
+            return 0, 0, duration, "NO_TESTS"
         return passes, fails, duration, None
 
     except subprocess.TimeoutExpired:
@@ -129,8 +131,28 @@ def check_anchors():
         source = af.parent / fname
         if not source.exists():
             source = REPO_ROOT / fname
+
         if not source.exists():
-            # Solace chain anchors reference other .solace files — skip gracefully
+            # If the anchor JSON has content_hash + anchored_file, verify
+            # the source file directly (solace intermediate was never created)
+            content_hash = anchor.get("content_hash")
+            anchored_file = anchor.get("anchored_file", "")
+            if content_hash and anchored_file:
+                src = Path(anchored_file)
+                if not src.exists():
+                    src = af.parent / anchor.get("fields", {}).get("FILE", "")
+                if src.exists():
+                    with open(src, "rb") as f:
+                        actual = hashlib.sha256(f.read()).hexdigest()
+                    label = src.name
+                    if actual == content_hash:
+                        results.append((label, "MATCH"))
+                    else:
+                        results.append((label, "DRIFT"))
+                    continue
+            results.append((
+                f"{fname} (from {af.relative_to(REPO_ROOT)})", "MISSING"
+            ))
             continue
 
         with open(source, "rb") as f:
@@ -292,7 +314,12 @@ def main():
         passes, fails, duration, error = run_script(script, args.timeout)
         total_pass += passes
         total_fail += fails
-        status = "PASS" if error is None and passes > 0 else "FAIL"
+        if error == "NO_TESTS":
+            status = "WARN"
+        elif error is None:
+            status = "PASS"
+        else:
+            status = "FAIL"
         tag = f"{passes}p" if error is None else error[:30]
         print(f"  {status}: {script.name:<45s} [{tag}, {duration:.1f}s]")
         script_results.append({
@@ -302,7 +329,14 @@ def main():
             "duration_s": round(duration, 2),
             "error": error,
         })
+    no_tests = [r["script"] for r in script_results if r["error"] == "NO_TESTS"]
+    real_errors = [r for r in script_results
+                   if r["error"] and r["error"] != "NO_TESTS"]
     print(f"\n  Total: {total_pass} PASS, {total_fail} FAIL across {sample_size} scripts")
+    if no_tests:
+        print(f"  WARNING: {len(no_tests)} script(s) have NO structured tests:")
+        for name in no_tests:
+            print(f"    - {name}")
     print()
 
     # ── 4. Optional full checks ──
@@ -330,27 +364,36 @@ def main():
         print()
 
     # ── Summary ──
+    has_real_errors = any(
+        r["error"] and r["error"] != "NO_TESTS" for r in script_results
+    )
     all_ok = (
         si_passed
         and total_fail == 0
-        and all(r["error"] is None for r in script_results)
+        and not has_real_errors
         and all(s == "MATCH" for _, s in anchor_results)
         and len(ruff_violations) == 0
         and len(drift_issues) == 0
     )
+    has_warnings = bool(no_tests)
 
     print("=" * 50)
-    if all_ok:
+    if all_ok and not has_warnings:
         print(f"AUDIT PASSED  ({sample_size} scripts, seed={seed})")
+    elif all_ok and has_warnings:
+        print(f"AUDIT PASSED WITH WARNINGS  ({sample_size} scripts, seed={seed})")
+        for name in no_tests:
+            print(f"  - NO_TESTS: {name}")
     else:
         print(f"AUDIT ISSUES  ({sample_size} scripts, seed={seed})")
         if not si_passed:
             print("  - Symbolic integrity check failed")
         if total_fail > 0:
             print(f"  - {total_fail} test failures")
-        for r in script_results:
-            if r["error"]:
-                print(f"  - {r['script']}: {r['error']}")
+        for r in real_errors:
+            print(f"  - {r['script']}: {r['error']}")
+        for name in no_tests:
+            print(f"  - NO_TESTS: {name}")
         for fname, status in anchor_results:
             if status != "MATCH":
                 print(f"  - Anchor {status}: {fname}")
