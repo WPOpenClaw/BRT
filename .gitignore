@@ -26,8 +26,17 @@ data/external/Pantheon+SH0ES_STAT+SYS.cov
 data/external/Pantheon+SH0ES_STAT.cov
 sparc_data.mrt
 
-# Paper PDFs (build from .tex; keep public/ copy for web app)
+# Paper build artifacts (compile from .tex source)
 paper/*.pdf
+papers/*/main.pdf
+papers/*/*.bbl
+papers/*/*.blg
+papers/*/*.aux
+papers/*/*.log
+papers/*/*.out
+papers/*/*.fls
+papers/*/*.fdb_latexmk
+papers/*/mainNotes.bib
 !public/bounded_resonance_theory.pdf
 
 # Pipeline run logs (pushed via push_results.sh)
