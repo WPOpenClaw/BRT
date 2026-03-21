@@ -1,12 +1,12 @@
 {
   "script": "BRT-engine/run_orchestrator.py",
-  "passed": 115,
+  "passed": 114,
   "total": 115,
-  "failed": 0,
+  "failed": 1,
   "verdict_hash": "23bd6ea5ef7407ab",
   "runs": {
     "existence": {
-      "passed": 73,
+      "passed": 72,
       "total": 73
     },
     "uniqueness": {
@@ -75,7 +75,7 @@
     },
     {
       "test": "E1.11: 6 glyphs present",
-      "status": "PASS",
+      "status": "FAIL",
       "detail": ""
     },
     {
