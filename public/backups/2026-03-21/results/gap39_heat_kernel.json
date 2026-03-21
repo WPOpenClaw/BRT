@@ -1,0 +1,202 @@
+{
+  "script": "gap39_heat_kernel.py",
+  "tests": [
+    {
+      "name": "Heat kernel normalised for all t",
+      "status": "PASS",
+      "detail": "\u222bK(\u03c3,t)d\u03c3 = 1 for t \u2208 {0.01, 0.1, 1, 10, 100}"
+    },
+    {
+      "name": "Heat kernel on group normalised (Lebesgue)",
+      "status": "PASS",
+      "detail": "max |\u222bK_G d\u0394S - 1| = 0.0536 for t \u2208 [0.1, 1.0, 5.0] (boundary truncation)"
+    },
+    {
+      "name": "Saturation probability increases with time",
+      "status": "PASS",
+      "detail": "P(|\u0394S|>0.9): 0.0000 \u2192 0.6319"
+    },
+    {
+      "name": "\u0394_g in \u0394S-space = \u2202\u00b2/\u2202\u03c3\u00b2 in \u03c3-space",
+      "status": "PASS",
+      "detail": "max |\u0394_g f - f''(\u03c3)| = 7.11e-06"
+    },
+    {
+      "name": "Linear regime: \u27e8|tanh(\u03c3)|\u27e9 \u2248 \u27e8|\u03c3|\u27e9 for small t",
+      "status": "PASS",
+      "detail": "max relative error = 0.003962 for t \u2208 [0.001, 0.002, 0.003]"
+    },
+    {
+      "name": "Saturation: \u27e8|\u0394S|\u27e9 \u2192 1 for large t",
+      "status": "PASS",
+      "detail": "\u27e8|\u0394S|\u27e9 = 0.987635 at t=1000"
+    },
+    {
+      "name": "Entropy increases monotonically (H-theorem)",
+      "status": "PASS",
+      "detail": "H: -0.537 \u2192 2.917"
+    },
+    {
+      "name": "Analytic entropy matches numerical",
+      "status": "PASS",
+      "detail": "max |H_a - H_n| = 4.4409e-14"
+    },
+    {
+      "name": "Logistic variance = \u03c0\u00b2/3",
+      "status": "PASS",
+      "detail": "Var_logistic = 3.289868, \u03c0\u00b2/3 = 3.289868"
+    },
+    {
+      "name": "Gaussian at t=\u03c0\u00b2/6 has same variance",
+      "status": "PASS",
+      "detail": "2t = 3.289868, Var_logistic = 3.289868"
+    },
+    {
+      "name": "KL(logistic || matched Gaussian) is small",
+      "status": "PASS",
+      "detail": "KL = 0.014362 nats = 0.020720 bits"
+    }
+  ],
+  "findings": [
+    {
+      "name": "Saturation dynamics",
+      "value": "At t=0.01: P(|\u0394S|>0.9)=0.0000, at t=50: P(|\u0394S|>0.9)=0.6319"
+    },
+    {
+      "name": "Diffusion time ratio (Planck/Cosmo)",
+      "value": "5417.9\u00d7"
+    },
+    {
+      "name": "Planck needs 5418\u00d7 longer diffusion than cosmological",
+      "value": ""
+    },
+    {
+      "name": "Entropy evolution",
+      "value": "H(0.01)=-0.537 \u2192 H(10)=2.917"
+    },
+    {
+      "name": "Logistic \u2194 heat kernel time",
+      "value": "t = \u03c0\u00b2/6 = 1.644934"
+    },
+    {
+      "name": "KL(logistic || Gaussian)",
+      "value": "0.014362 nats \u2014 distributions are close but not identical"
+    }
+  ],
+  "evolution": [
+    {
+      "t": 0.01,
+      "mean_abs_ds": 0.11137959214627031,
+      "std": 0.13871659508416467,
+      "p_gt_09": 2.6397827138496924e-25,
+      "p_gt_099": 2.4357814655002764e-77
+    },
+    {
+      "t": 0.05,
+      "mean_abs_ds": 0.23768334078543069,
+      "std": 0.2901963618329962,
+      "p_gt_09": 3.3494801997808692e-06,
+      "p_gt_099": 1.0414487369788642e-16
+    },
+    {
+      "t": 0.1,
+      "mean_abs_ds": 0.3198261471422263,
+      "std": 0.38364282543789374,
+      "p_gt_09": 0.0010136526669416073,
+      "p_gt_099": 4.460080700932178e-09
+    },
+    {
+      "t": 0.5,
+      "mean_abs_ds": 0.5559702238409695,
+      "std": 0.6279188175957534,
+      "p_gt_09": 0.14158351422196103,
+      "p_gt_099": 0.008710391929920345
+    },
+    {
+      "t": 1.0,
+      "mean_abs_ds": 0.6548661159681214,
+      "std": 0.7199715856898822,
+      "p_gt_09": 0.29628121180254224,
+      "p_gt_099": 0.060548799318914
+    },
+    {
+      "t": 2.0,
+      "mean_abs_ds": 0.7318127859134337,
+      "std": 0.7875380259909789,
+      "p_gt_09": 0.4401880314523585,
+      "p_gt_099": 0.15636904536220814
+    },
+    {
+      "t": 5.0,
+      "mean_abs_ds": 0.7893388388707178,
+      "std": 0.83578533737935,
+      "p_gt_09": 0.5553909041499582,
+      "p_gt_099": 0.2633785459726966
+    },
+    {
+      "t": 10.0,
+      "mean_abs_ds": 0.8098306787280236,
+      "std": 0.8525288646280852,
+      "p_gt_09": 0.5975025117215981,
+      "p_gt_099": 0.30881440564793744
+    },
+    {
+      "t": 50.0,
+      "mean_abs_ds": 0.826395455777281,
+      "std": 0.8659023874882895,
+      "p_gt_09": 0.6318780276113817,
+      "p_gt_099": 0.3483915988693295
+    }
+  ],
+  "entropy": [
+    {
+      "t": 0.01,
+      "H_analytic": -0.5370729695094003,
+      "H_numerical": -0.5370729695094002
+    },
+    {
+      "t": 0.05,
+      "H_analytic": 0.26764598670764983,
+      "H_numerical": 0.2676459867076499
+    },
+    {
+      "t": 0.1,
+      "H_analytic": 0.6142195769876225,
+      "H_numerical": 0.6142195769876226
+    },
+    {
+      "t": 0.5,
+      "H_analytic": 1.4189385332046727,
+      "H_numerical": 1.418938533204673
+    },
+    {
+      "t": 1.0,
+      "H_analytic": 1.7655121234846454,
+      "H_numerical": 1.7655121234846454
+    },
+    {
+      "t": 2.0,
+      "H_analytic": 2.112085713764618,
+      "H_numerical": 2.112085713764618
+    },
+    {
+      "t": 5.0,
+      "H_analytic": 2.5702310797016956,
+      "H_numerical": 2.570231079701652
+    },
+    {
+      "t": 10.0,
+      "H_analytic": 2.9168046699816683,
+      "H_numerical": 2.916804669981624
+    }
+  ],
+  "summary": {
+    "tests_passed": 11,
+    "tests_total": 11,
+    "all_pass": true,
+    "key_result": "BRT saturation = heat kernel evolution on the Lie group",
+    "chain": "gap35\u219236\u219237\u219238\u219239: group\u2192metric\u2192algebra\u2192information\u2192diffusion",
+    "logistic_heat_bridge": "KL(logistic||Gaussian) = 0.014362 nats at matched variance",
+    "diffusion_time_ratio": "Planck/Cosmo = 5417.9\u00d7"
+  }
+}

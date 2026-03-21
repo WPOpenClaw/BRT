@@ -1,0 +1,26 @@
+{
+  "script": "gap172_alpha_second_order.py",
+  "title": "1/\u03b1 = 137 + 9/250 (6 ppb from CODATA)",
+  "domain": "coupling constants + perturbative expansion + projective geometry",
+  "tier": "light",
+  "status": "DERIVED",
+  "passed": 18,
+  "failed": 0,
+  "total": 18,
+  "key_results": {
+    "alpha_inv_order1": 137,
+    "alpha_inv_order2": 137.0357142857,
+    "alpha_inv_order3": 137.036,
+    "alpha_inv_codata": 137.035999177,
+    "error_order1_ppm": 262.7,
+    "error_order2_ppm": 2.079,
+    "error_order3_ppb": 6.0,
+    "fraction": "9/250 = 126/3500",
+    "magic_126": 126,
+    "nickel_28": 28,
+    "sakharov_125": 125,
+    "cell2_9": 9,
+    "expansion_parameter": "1/125",
+    "total_improvement": "43741\u00d7"
+  }
+}

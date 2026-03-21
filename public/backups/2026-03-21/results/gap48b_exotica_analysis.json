@@ -1,0 +1,89 @@
+{
+  "script": "gap48b_exotica_analysis",
+  "status": "exploratory",
+  "tests_passed": 8,
+  "tests_total": 8,
+  "catalog": {
+    "name": "BL Exotica Catalog v20E",
+    "reference": "Lacki+2021, ApJS 257, 42",
+    "n_targets": 698,
+    "n_galactic": 420,
+    "n_extragalactic": 278
+  },
+  "brt_zone": {
+    "inner_kpc": 4.76,
+    "outer_kpc": 11.0
+  },
+  "galactic_analysis": {
+    "n_in_brt_zone": 368,
+    "frac_in_brt_zone": 0.8762
+  },
+  "sky_coverage": {
+    "n_brt_optimal_direction": 109,
+    "n_brt_avoid_direction": 46,
+    "density_ratio_optimal": 1.405,
+    "density_ratio_avoid": 3.559
+  },
+  "notable_targets": [
+    {
+      "name": "tau Cet",
+      "d_pc": 3.6033,
+      "R_gal_kpc": 8.201,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Altair",
+      "d_pc": 5.1295,
+      "R_gal_kpc": 8.197,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Proxima Cen",
+      "d_pc": 1.3012,
+      "R_gal_kpc": 8.199,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Crab pulsar",
+      "d_pc": 2000.0,
+      "R_gal_kpc": 10.185,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Cyg X-1",
+      "d_pc": 2370.8,
+      "R_gal_kpc": 7.773,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "M31-EC4",
+      "d_pc": 785000.0,
+      "R_gal_kpc": null,
+      "in_brt_zone": null
+    },
+    {
+      "name": "Cas A",
+      "d_pc": 3400.0,
+      "R_gal_kpc": 9.971,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Crab nebula",
+      "d_pc": 2000.0,
+      "R_gal_kpc": 10.185,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Cyg X-1 shell",
+      "d_pc": 2370.8,
+      "R_gal_kpc": 7.773,
+      "in_brt_zone": "True"
+    },
+    {
+      "name": "Sgr A*",
+      "d_pc": 8178.0,
+      "R_gal_kpc": 0.023,
+      "in_brt_zone": "False"
+    }
+  ]
+}

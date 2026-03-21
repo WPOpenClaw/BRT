@@ -1,0 +1,52 @@
+{
+  "script": "gap126_warp_magnetic_confinement.py",
+  "status": "EXPLORATORY",
+  "description": "Magnetic confinement geometry for BRT warp bubble",
+  "passed": 32,
+  "failed": 0,
+  "total": 32,
+  "magnetic_field": {
+    "profile": "B(r) = B_0 * sech^2((r - R) / delta)",
+    "source": "derivative of tanh shape function",
+    "FWHM_factor": 1.7627,
+    "energy_integral": "sech^4 integral = 4/3"
+  },
+  "coil_geometry": {
+    "type": "truncated icosahedron",
+    "coils_5pct": 20,
+    "coils_1pct": 60,
+    "pattern": "C60 Buckminster fullerene"
+  },
+  "energy_scaling": {
+    "principle": "E/A ~ sigma^3 / delta (thicker = less energy)",
+    "White_confirmation": "thicker walls reduce energy requirement",
+    "debye_length_m": 7.434351812542851e-05
+  },
+  "ramscoop": {
+    "ism_density_atoms_m3": 1000000.0,
+    "cloud_density_atoms_m3": 1000000000.0,
+    "collection_rate_ism_kg_s": 1.575297805740394e-08,
+    "annihilation_power_cloud_W": 1415807060961.9246
+  },
+  "tokamak_analogy": {
+    "both_use": "magnetic confinement of hydrogen plasma",
+    "geometry_difference": "toroidal vs spherical",
+    "energy_topology": "both toroidal"
+  },
+  "predictions": [
+    "sech^2 B field profile sustains warp sigma configuration",
+    "Toroidal energy distribution matches Alcubierre requirement",
+    "Thicker walls reduce energy requirement (White's principle)",
+    "60-coil truncated icosahedron gives <1% field uniformity",
+    "ISM ramscoop + annihilation self-sustains at 0.01c",
+    "Polywell (WB-8 type) approximates spherical sech^2"
+  ],
+  "connections": {
+    "gap37": "tanh = UNIQUE, derivative = sech^2",
+    "gap96": "g_tt > 0 always, no exotic matter",
+    "gap125": "warp bubble = tanh profile",
+    "Alcubierre_1994": "original shape function already tanh",
+    "White_2011": "thicker walls reduce energy",
+    "Van_Den_Broeck_1999": "contract exterior, expand interior"
+  }
+}

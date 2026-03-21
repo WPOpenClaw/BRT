@@ -1,0 +1,41 @@
+{
+  "script": "gap162_orchestrator_open_questions",
+  "domain": "orchestrator meta-analysis + RGE + Schubert geometry",
+  "status": "MIXED",
+  "status_detail": "5 DERIVED, 4 CONFIRMED, 3 EXPLORATORY",
+  "tier": "light",
+  "tests": {
+    "passed": 68,
+    "failed": 0,
+    "total": 68
+  },
+  "open_questions": {
+    "Q1_masses": "CLOSED \u2014 Bruhat-Poincar\u00e9 [1,3,5,6,5,3,1] unique for S\u2084",
+    "Q2_neff": "MECHANISM \u2014 Cell\u2082 activation: \u0394n_eff = |Cell\u2082| = 9",
+    "Q3_block_index": "CLOSED \u2014 l = 2^d forced by d\u00b2 = 2^d at d=4",
+    "Q4_hierarchy": "CANDIDATE \u2014 f(z) = (2/(d+1))\u00b2 = 0.16",
+    "Q5_sin2thetaW": "CLOSED \u2014 SM 1-loop RGE: Q*/M_Z = 3/2 = inv. bridge"
+  },
+  "key_insights": {
+    "nine_number_decomposition": "Bruhat [1,3,5] | Projective [9,11,13] | Cumulative [16,40,137]",
+    "regime_boundary": "cumsum = 42 (truth cycle) separates local from cumulative",
+    "partition_running": "tanh\u00b2/sech\u00b2 shift along emergence cascade IS RG running",
+    "cell_activation": "n_eff scale dependence = Cell\u2082 activation (+9 modes)",
+    "bruhat_palindrome": "[1,3,5,6,5,3,1] \u2014 first half in nine numbers, peak = C(d,2)"
+  },
+  "dependencies": [
+    "gap37",
+    "gap56",
+    "gap58",
+    "gap89",
+    "gap90",
+    "gap91",
+    "gap95",
+    "gap100",
+    "gap113",
+    "gap119",
+    "gap130",
+    "gap133",
+    "gap161"
+  ]
+}

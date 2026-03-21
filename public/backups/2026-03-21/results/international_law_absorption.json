@@ -1,0 +1,2336 @@
+{
+  "domain": "international_law",
+  "status": "absorbed",
+  "epistemic": "EXPLORATORY",
+  "timestamp": "2026-03-20T16:12:44.821748+00:00",
+  "corpus_size": {
+    "treaties": 37,
+    "institutions": 37,
+    "compositions_tested": 27
+  },
+  "sources": [
+    "UN Charter (1945)",
+    "VCLT (1969)",
+    "Geneva Conventions I-IV (1949)",
+    "Rome Statute (1998)",
+    "UDHR (1948)",
+    "UNESCO WHC (1972)",
+    "UNCLOS (1982)",
+    "NPT (1968)",
+    "CWC (1993)",
+    "BWC (1972)",
+    "CRC (1989)",
+    "CEDAW (1979)",
+    "CAT (1984)",
+    "CERD (1965)",
+    "Paris Agreement (2015)",
+    "UNFCCC (1992)",
+    "CBD (1992)",
+    "Outer Space Treaty (1967)",
+    "Antarctic Treaty (1959)",
+    "ATT (2013)",
+    "Ottawa Treaty (1997)",
+    "UNTOC (2000)",
+    "UNCAC (2003)",
+    "ECHR (1950)",
+    "EU AI Act Reg 2024/1689 (2024)"
+  ],
+  "composition_model": "mobius_add: (a+b)/(1+ab)",
+  "anchors": {
+    "UN_Charter_articles": 111,
+    "VCLT_articles": 85,
+    "Geneva_Conventions_count": 4,
+    "Geneva_total_articles": 429,
+    "Rome_Statute_articles": 128,
+    "UDHR_articles": 30,
+    "UNESCO_WHC_articles": 38,
+    "ICJ_Statute_articles": 70,
+    "ICCPR_articles": 53,
+    "ICESCR_articles": 31,
+    "Genocide_Convention_articles": 19,
+    "Refugee_Convention_articles": 46,
+    "CRC_articles": 54,
+    "CEDAW_articles": 30,
+    "CAT_articles": 33,
+    "CERD_articles": 25,
+    "CRPD_articles": 50,
+    "CMW_articles": 93,
+    "NPT_articles": 11,
+    "CTBT_articles": 17,
+    "CWC_articles": 24,
+    "BWC_articles": 15,
+    "Ottawa_Treaty_articles": 22,
+    "ATT_articles": 28,
+    "CCM_articles": 23,
+    "UNCLOS_articles": 320,
+    "UNCLOS_annexes": 9,
+    "Paris_Agreement_articles": 29,
+    "UNFCCC_articles": 26,
+    "CBD_articles": 42,
+    "Outer_Space_Treaty_articles": 17,
+    "Antarctic_Treaty_articles": 14,
+    "Montreal_Protocol_articles": 20,
+    "Basel_Convention_articles": 29,
+    "CITES_articles": 25,
+    "Ramsar_Convention_articles": 12,
+    "UNTOC_articles": 41,
+    "UNCAC_articles": 71,
+    "UN_member_states": 193,
+    "SC_total_members": 15,
+    "SC_permanent_members": 5,
+    "SC_votes_required": 9,
+    "ICJ_judges": 15,
+    "ICC_judges": 18,
+    "ITLOS_judges": 21,
+    "ICC_divisions": 3,
+    "ICC_appeals_judges": 5,
+    "ICC_pretrial_judges": 6,
+    "ICC_trial_judges": 6,
+    "WTO_members": 164,
+    "ILO_members": 187,
+    "IAEA_members": 178,
+    "WHO_members": 194,
+    "ECOSOC_members": 54,
+    "HRC_members": 47,
+    "sources_of_law_count": 4,
+    "jus_cogens_derogable": false,
+    "Geneva_protocols_additional": 3,
+    "ICC_crimes_count": 4,
+    "ECHR_articles": 59,
+    "ECHR_substantive_rights": 18,
+    "ECHR_protocols_total": 16,
+    "ECHR_protocols_substantive": 6,
+    "ECtHR_judges": 46,
+    "ECtHR_Grand_Chamber": 17,
+    "ECtHR_Chamber": 7,
+    "ECtHR_Committee": 3,
+    "ECtHR_sections": 5,
+    "CoE_member_states": 46,
+    "ECHR_margin_of_appreciation": true,
+    "ECHR_proportionality_test_steps": 4,
+    "ECHR_derogable_rights_count": 12,
+    "ECHR_non_derogable_count": 4,
+    "EU_AI_Act_articles": 113,
+    "EU_AI_Act_recitals": 180,
+    "EU_AI_Act_annexes": 13,
+    "EU_AI_Act_risk_tiers": 4,
+    "EU_AI_Act_prohibited_practices": 8,
+    "EU_AI_Act_high_risk_areas": 8,
+    "EU_AI_Act_GPAI_obligations": 5,
+    "EU_AI_Act_penalties_max_pct": 7,
+    "EU_AI_Act_transparency_obligations": 4,
+    "EU_AI_Act_conformity_steps": 6,
+    "EU_AI_Act_entry_force_year": 2024,
+    "EU_AI_Act_full_application_year": 2026,
+    "EU_AI_Act_notified_body_articles": 12,
+    "UN_Charter_year": 1945,
+    "Geneva_Conventions_year": 1949,
+    "VCLT_year": 1969,
+    "Rome_Statute_year": 1998,
+    "Rome_Statute_entry_force_year": 2002,
+    "Rome_Statute_ratifications_required": 60,
+    "ICC_current_parties": 124,
+    "UNCLOS_year": 1982,
+    "UNCLOS_entry_force_year": 1994,
+    "Paris_Agreement_year": 2015,
+    "CRC_ratifications": 196
+  },
+  "structural_checks": [
+    {
+      "name": "SC permanent members = d+1",
+      "legal": 5,
+      "geometric": 5,
+      "formula": "d+1 = 5",
+      "passed": true,
+      "detail": "5 vs 5 (d+1 = 5)"
+    },
+    {
+      "name": "SC votes required = q\u00b2",
+      "legal": 9,
+      "geometric": 9,
+      "formula": "q\u00b2 = 9",
+      "passed": true,
+      "detail": "9 vs 9 (q\u00b2 = 9)"
+    },
+    {
+      "name": "ICJ judges = C(6,2)",
+      "legal": 15,
+      "geometric": 15,
+      "formula": "C(6,2) = 15",
+      "passed": true,
+      "detail": "15 vs 15 (C(6,2) = 15)"
+    },
+    {
+      "name": "SC total members = C(6,2)",
+      "legal": 15,
+      "geometric": 15,
+      "formula": "C(6,2) = 15",
+      "passed": true,
+      "detail": "15 vs 15 (C(6,2) = 15)"
+    },
+    {
+      "name": "Geneva Conventions = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "Rome Statute articles = 2^(2d-1)",
+      "legal": 128,
+      "geometric": 128,
+      "formula": "2^(2d-1) = 128",
+      "passed": true,
+      "detail": "128 vs 128 (2^(2d-1) = 128)"
+    },
+    {
+      "name": "UDHR articles = 2(2^d - 1)",
+      "legal": 30,
+      "geometric": 30,
+      "formula": "2(2^d - 1) = 30",
+      "passed": true,
+      "detail": "30 vs 30 (2(2^d - 1) = 30)"
+    },
+    {
+      "name": "Sources of international law = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "Rome Statute ratifications = C(5,2)\u00d7C(4,2)",
+      "legal": 60,
+      "geometric": 60,
+      "formula": "C(5,2)\u00d7C(4,2) = 60",
+      "passed": true,
+      "detail": "60 vs 60 (C(5,2)\u00d7C(4,2) = 60)"
+    },
+    {
+      "name": "Antarctic Treaty articles = 2(2\u00b73+1)",
+      "legal": 14,
+      "geometric": 14,
+      "formula": "f-block = 14",
+      "passed": true,
+      "detail": "14 vs 14 (f-block = 14)"
+    },
+    {
+      "name": "BWC articles = C(6,2)",
+      "legal": 15,
+      "geometric": 15,
+      "formula": "C(6,2) = 15",
+      "passed": true,
+      "detail": "15 vs 15 (C(6,2) = 15)"
+    },
+    {
+      "name": "NPT articles = |PG|-2",
+      "legal": 11,
+      "geometric": 11,
+      "formula": "|PG|-2 = 11",
+      "passed": true,
+      "detail": "11 vs 11 (|PG|-2 = 11)"
+    },
+    {
+      "name": "CWC articles = d!",
+      "legal": 24,
+      "geometric": 24,
+      "formula": "d! = 24",
+      "passed": true,
+      "detail": "24 vs 24 (d! = 24)"
+    },
+    {
+      "name": "CERD articles = (d+1)\u00b2",
+      "legal": 25,
+      "geometric": 25,
+      "formula": "(d+1)\u00b2 = 25",
+      "passed": true,
+      "detail": "25 vs 25 ((d+1)\u00b2 = 25)"
+    },
+    {
+      "name": "ATT articles = C(2d,2)",
+      "legal": 28,
+      "geometric": 28,
+      "formula": "C(2d,2) = 28",
+      "passed": true,
+      "detail": "28 vs 28 (C(2d,2) = 28)"
+    },
+    {
+      "name": "UNCLOS annexes = q\u00b2",
+      "legal": 9,
+      "geometric": 9,
+      "formula": "q\u00b2 = 9",
+      "passed": true,
+      "detail": "9 vs 9 (q\u00b2 = 9)"
+    },
+    {
+      "name": "ICC core crimes = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "Geneva Additional Protocols = q",
+      "legal": 3,
+      "geometric": 3,
+      "formula": "q = 3",
+      "passed": true,
+      "detail": "3 vs 3 (q = 3)"
+    },
+    {
+      "name": "ICC divisions = q",
+      "legal": 3,
+      "geometric": 3,
+      "formula": "q = 3",
+      "passed": true,
+      "detail": "3 vs 3 (q = 3)"
+    },
+    {
+      "name": "ICC appeals judges = d+1",
+      "legal": 5,
+      "geometric": 5,
+      "formula": "d+1 = 5",
+      "passed": true,
+      "detail": "5 vs 5 (d+1 = 5)"
+    },
+    {
+      "name": "ICC pretrial judges = C(4,2)",
+      "legal": 6,
+      "geometric": 6,
+      "formula": "C(4,2) = 6",
+      "passed": true,
+      "detail": "6 vs 6 (C(4,2) = 6)"
+    },
+    {
+      "name": "ICC trial judges = C(4,2)",
+      "legal": 6,
+      "geometric": 6,
+      "formula": "C(4,2) = 6",
+      "passed": true,
+      "detail": "6 vs 6 (C(4,2) = 6)"
+    },
+    {
+      "name": "ICC judges = 2q\u00b2",
+      "legal": 18,
+      "geometric": 18,
+      "formula": "2q\u00b2 = 18",
+      "passed": true,
+      "detail": "18 vs 18 (2q\u00b2 = 18)"
+    },
+    {
+      "name": "ITLOS judges = C(7,2)",
+      "legal": 21,
+      "geometric": 21,
+      "formula": "C(7,2) = 21",
+      "passed": true,
+      "detail": "21 vs 21 (C(7,2) = 21)"
+    },
+    {
+      "name": "ECOSOC members = 2q\u00b3",
+      "legal": 54,
+      "geometric": 54,
+      "formula": "2q\u00b3 = 54",
+      "passed": true,
+      "detail": "54 vs 54 (2q\u00b3 = 54)"
+    },
+    {
+      "name": "Ramsar articles = |PG|-1",
+      "legal": 12,
+      "geometric": 12,
+      "formula": "|PG|-1 = 12",
+      "passed": true,
+      "detail": "12 vs 12 (|PG|-1 = 12)"
+    },
+    {
+      "name": "CRC ratifications = (f-block)\u00b2",
+      "legal": 196,
+      "geometric": 196,
+      "formula": "14\u00b2 = 196",
+      "passed": true,
+      "detail": "196 vs 196 (14\u00b2 = 196)"
+    },
+    {
+      "name": "ECHR non-derogable rights = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "ECHR proportionality test = d steps",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "ECtHR Committee = q",
+      "legal": 3,
+      "geometric": 3,
+      "formula": "q = 3",
+      "passed": true,
+      "detail": "3 vs 3 (q = 3)"
+    },
+    {
+      "name": "ECtHR sections = d+1",
+      "legal": 5,
+      "geometric": 5,
+      "formula": "d+1 = 5",
+      "passed": true,
+      "detail": "5 vs 5 (d+1 = 5)"
+    },
+    {
+      "name": "ECtHR Chamber = C(4,2)+1",
+      "legal": 7,
+      "geometric": 7,
+      "formula": "C(4,2)+1 = 7",
+      "passed": true,
+      "detail": "7 vs 7 (C(4,2)+1 = 7)"
+    },
+    {
+      "name": "ECHR protocols total = 2^d",
+      "legal": 16,
+      "geometric": 16,
+      "formula": "2^d = 16",
+      "passed": true,
+      "detail": "16 vs 16 (2^d = 16)"
+    },
+    {
+      "name": "ECHR substantive rights = 2q\u00b2",
+      "legal": 18,
+      "geometric": 18,
+      "formula": "2q\u00b2 = 18",
+      "passed": true,
+      "detail": "18 vs 18 (2q\u00b2 = 18)"
+    },
+    {
+      "name": "ECHR substantive protocols = C(4,2)",
+      "legal": 6,
+      "geometric": 6,
+      "formula": "C(4,2) = 6",
+      "passed": true,
+      "detail": "6 vs 6 (C(4,2) = 6)"
+    },
+    {
+      "name": "ECHR derogable rights = |PG|-1",
+      "legal": 12,
+      "geometric": 12,
+      "formula": "|PG|-1 = 12",
+      "passed": true,
+      "detail": "12 vs 12 (|PG|-1 = 12)"
+    },
+    {
+      "name": "EU AI Act risk tiers = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "EU AI Act prohibited practices = 2^(d-1)",
+      "legal": 8,
+      "geometric": 8,
+      "formula": "2^(d-1) = 8",
+      "passed": true,
+      "detail": "8 vs 8 (2^(d-1) = 8)"
+    },
+    {
+      "name": "EU AI Act high-risk areas = 2^(d-1)",
+      "legal": 8,
+      "geometric": 8,
+      "formula": "2^(d-1) = 8",
+      "passed": true,
+      "detail": "8 vs 8 (2^(d-1) = 8)"
+    },
+    {
+      "name": "EU AI Act annexes = |PG(2,F\u2083)|",
+      "legal": 13,
+      "geometric": 13,
+      "formula": "|PG| = 13",
+      "passed": true,
+      "detail": "13 vs 13 (|PG| = 13)"
+    },
+    {
+      "name": "EU AI Act GPAI obligations = d+1",
+      "legal": 5,
+      "geometric": 5,
+      "formula": "d+1 = 5",
+      "passed": true,
+      "detail": "5 vs 5 (d+1 = 5)"
+    },
+    {
+      "name": "EU AI Act max penalty % = C(4,2)+1",
+      "legal": 7,
+      "geometric": 7,
+      "formula": "C(4,2)+1 = 7",
+      "passed": true,
+      "detail": "7 vs 7 (C(4,2)+1 = 7)"
+    },
+    {
+      "name": "EU AI Act transparency obligations = d",
+      "legal": 4,
+      "geometric": 4,
+      "formula": "d = 4",
+      "passed": true,
+      "detail": "4 vs 4 (d = 4)"
+    },
+    {
+      "name": "EU AI Act conformity steps = C(4,2)",
+      "legal": 6,
+      "geometric": 6,
+      "formula": "C(4,2) = 6",
+      "passed": true,
+      "detail": "6 vs 6 (C(4,2) = 6)"
+    },
+    {
+      "name": "EU AI Act notified body framework = |PG|-1",
+      "legal": 12,
+      "geometric": 12,
+      "formula": "|PG|-1 = 12",
+      "passed": true,
+      "detail": "12 vs 12 (|PG|-1 = 12)"
+    }
+  ],
+  "composition_checks": [
+    {
+      "name": "Art 2(4) \u2295 Art 51: force prohibition + self-defence",
+      "a": -0.85,
+      "b": 0.7,
+      "result": -0.3703703703703704,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.85 \u2295 +0.70) = -0.3704, bounded=True, sign_correct=True",
+      "description": "Prohibition of force with self-defence exception"
+    },
+    {
+      "name": "Art 51 \u2295 Ch VII: self-defence + SC authorization",
+      "a": 0.7,
+      "b": 0.85,
+      "result": 0.9717868338557992,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 +0.85) = +0.9718, bounded=True, sign_correct=True",
+      "description": "Combined authority approaches but cannot exceed bound"
+    },
+    {
+      "name": "Jus cogens \u2295 contradicting treaty: perfect cancellation",
+      "a": -0.95,
+      "b": 0.95,
+      "result": 0.0,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.95 \u2295 +0.95) = +0.0000, bounded=True, sign_correct=True",
+      "description": "Art. 53 VCLT: treaty contradicting jus cogens is void"
+    },
+    {
+      "name": "Treaty \u2295 custom: lex specialis",
+      "a": 0.7,
+      "b": -0.55,
+      "result": 0.2439024390243901,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 -0.55) = +0.2439, bounded=True, sign_correct=True",
+      "description": "Specific treaty overrides general custom"
+    },
+    {
+      "name": "Two permissive treaties: bounded above",
+      "a": 0.7,
+      "b": 0.7,
+      "result": 0.9395973154362416,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 +0.70) = +0.9396, bounded=True, sign_correct=True",
+      "description": "Cumulative permissions still bounded by jus cogens ceiling"
+    },
+    {
+      "name": "Two restrictive treaties: bounded below",
+      "a": -0.7,
+      "b": -0.7,
+      "result": -0.9395973154362416,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 -0.70) = -0.9396, bounded=True, sign_correct=True",
+      "description": "Cumulative restrictions still bounded \u2014 absolute prohibition impossible"
+    },
+    {
+      "name": "SC veto structure: 1 permanent vs 9 non-permanent",
+      "a": -0.95,
+      "b": 0.85,
+      "result": -0.5194805194805193,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.95 \u2295 +0.85) = -0.5195, bounded=True, sign_correct=True",
+      "description": "Single P5 veto overrides non-permanent majority"
+    },
+    {
+      "name": "UNCLOS freedom \u2295 environmental restriction",
+      "a": 0.7,
+      "b": -0.55,
+      "result": 0.2439024390243901,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 -0.55) = +0.2439, bounded=True, sign_correct=True",
+      "description": "Freedom of the seas bounded by environmental obligation"
+    },
+    {
+      "name": "NPT non-proliferation \u2295 peaceful use right",
+      "a": -0.85,
+      "b": 0.7,
+      "result": -0.3703703703703704,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.85 \u2295 +0.70) = -0.3704, bounded=True, sign_correct=True",
+      "description": "Non-proliferation obligation stronger than peaceful use right"
+    },
+    {
+      "name": "CRC child protection \u2295 parental authority",
+      "a": 0.85,
+      "b": -0.55,
+      "result": 0.5633802816901408,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.85 \u2295 -0.55) = +0.5634, bounded=True, sign_correct=True",
+      "description": "Best interests principle overrides parental discretion"
+    },
+    {
+      "name": "Outer Space \u2295 UNCLOS: commons regimes compose",
+      "a": 0.7,
+      "b": 0.7,
+      "result": 0.9395973154362416,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 +0.70) = +0.9396, bounded=True, sign_correct=True",
+      "description": "Two commons regimes reinforce but cannot create absolute right"
+    },
+    {
+      "name": "Paris Agreement \u2295 development right",
+      "a": -0.7,
+      "b": 0.55,
+      "result": -0.2439024390243901,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 +0.55) = -0.2439, bounded=True, sign_correct=True",
+      "description": "Climate treaty obligation constrains development right"
+    },
+    {
+      "name": "CWC total ban \u2295 BWC total ban: stacking prohibitions",
+      "a": -0.7,
+      "b": -0.7,
+      "result": -0.9395973154362416,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 -0.70) = -0.9396, bounded=True, sign_correct=True",
+      "description": "Two WMD bans compose: stronger restriction but |result| < 1"
+    },
+    {
+      "name": "Refugee non-refoulement \u2295 national security exception",
+      "a": -0.85,
+      "b": 0.4,
+      "result": -0.6818181818181819,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.85 \u2295 +0.40) = -0.6818, bounded=True, sign_correct=True",
+      "description": "Non-refoulement survives security exception \u2014 hierarchy wins"
+    },
+    {
+      "name": "ICCPR free speech \u2295 ICCPR hate speech restriction",
+      "a": 0.7,
+      "b": -0.7,
+      "result": 0.0,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 -0.70) = +0.0000, bounded=True, sign_correct=True",
+      "description": "Same-treaty tension: equal-weight norms approach cancellation"
+    },
+    {
+      "name": "Genocide Convention \u2295 sovereignty",
+      "a": -0.95,
+      "b": 0.55,
+      "result": -0.8376963350785338,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.95 \u2295 +0.55) = -0.8377, bounded=True, sign_correct=True",
+      "description": "Genocide prohibition overrides sovereignty \u2014 no state can authorise it"
+    },
+    {
+      "name": "UNCAC anti-corruption \u2295 diplomatic immunity",
+      "a": -0.7,
+      "b": 0.7,
+      "result": 0.0,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 +0.70) = +0.0000, bounded=True, sign_correct=True",
+      "description": "Real-world contradiction: corruption vs immunity at same treaty level"
+    },
+    {
+      "name": "ECHR Art 8 privacy \u2295 Art 10 expression",
+      "a": 0.7,
+      "b": 0.7,
+      "result": 0.9395973154362416,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 +0.70) = +0.9396, bounded=True, sign_correct=True",
+      "description": "Two ECHR rights reinforce \u2014 bounded by proportionality principle"
+    },
+    {
+      "name": "ECHR Art 3 torture prohibition \u2295 national security",
+      "a": -0.95,
+      "b": 0.55,
+      "result": -0.8376963350785338,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.95 \u2295 +0.55) = -0.8377, bounded=True, sign_correct=True",
+      "description": "Art 3 is absolute: no balancing, no exceptions, no derogation"
+    },
+    {
+      "name": "ECHR Art 8 privacy \u2295 Art 8(2) limitation clause",
+      "a": 0.7,
+      "b": -0.55,
+      "result": 0.2439024390243901,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 -0.55) = +0.2439, bounded=True, sign_correct=True",
+      "description": "Qualified right: state restriction narrows but cannot extinguish"
+    },
+    {
+      "name": "ECHR Art 15 derogation \u2295 Art 3 non-derogable",
+      "a": 0.7,
+      "b": -0.95,
+      "result": -0.7462686567164177,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.70 \u2295 -0.95) = -0.7463, bounded=True, sign_correct=True",
+      "description": "Even in war, Art 3 cannot be suspended \u2014 structural limit"
+    },
+    {
+      "name": "ECHR margin of appreciation \u2295 European consensus",
+      "a": 0.55,
+      "b": -0.55,
+      "result": 0.0,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.55 \u2295 -0.55) = +0.0000, bounded=True, sign_correct=True",
+      "description": "When consensus emerges, margin shrinks \u2014 dynamic equilibrium"
+    },
+    {
+      "name": "EU AI Act prohibited tier \u2295 innovation interest",
+      "a": -0.95,
+      "b": 0.55,
+      "result": -0.8376963350785338,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.95 \u2295 +0.55) = -0.8377, bounded=True, sign_correct=True",
+      "description": "Prohibited AI: no amount of innovation justifies social scoring"
+    },
+    {
+      "name": "EU AI Act high-risk obligations \u2295 SME exemptions",
+      "a": -0.7,
+      "b": 0.4,
+      "result": -0.4166666666666666,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 +0.40) = -0.4167, bounded=True, sign_correct=True",
+      "description": "SME exemptions soften but do not eliminate high-risk duties"
+    },
+    {
+      "name": "ECHR Art 8 privacy \u2295 EU AI Act transparency",
+      "a": 0.85,
+      "b": -0.7,
+      "result": 0.3703703703703704,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(+0.85 \u2295 -0.70) = +0.3704, bounded=True, sign_correct=True",
+      "description": "ECHR privacy constrains AI transparency \u2014 you cannot expose personal data to comply"
+    },
+    {
+      "name": "EU AI Act GPAI \u2295 trade secrets",
+      "a": -0.7,
+      "b": 0.7,
+      "result": 0.0,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 +0.70) = +0.0000, bounded=True, sign_correct=True",
+      "description": "GPAI transparency vs trade secrets \u2014 the central tension of 2024-2026 AI law"
+    },
+    {
+      "name": "EU AI Act 4-tier \u2295 ECHR proportionality 4-step",
+      "a": -0.7,
+      "b": -0.7,
+      "result": -0.9395973154362416,
+      "bounded": true,
+      "sign_correct": true,
+      "passed": true,
+      "detail": "(-0.70 \u2295 -0.70) = -0.9396, bounded=True, sign_correct=True",
+      "description": "Both d=4: risk tiers AND proportionality constrain AI \u2014 parallel bounded structures"
+    }
+  ],
+  "hierarchy_checks": [
+    {
+      "name": "jus_cogens dominates un_charter",
+      "higher": "jus_cogens",
+      "lower": "un_charter",
+      "result": -0.5194805194805193,
+      "passed": true,
+      "detail": "jus_cogens(-0.95) \u2295 un_charter(+0.85) = -0.5195"
+    },
+    {
+      "name": "un_charter dominates treaty",
+      "higher": "un_charter",
+      "lower": "treaty",
+      "result": -0.3703703703703704,
+      "passed": true,
+      "detail": "un_charter(-0.85) \u2295 treaty(+0.7) = -0.3704"
+    },
+    {
+      "name": "treaty dominates custom",
+      "higher": "treaty",
+      "lower": "custom",
+      "result": -0.2439024390243901,
+      "passed": true,
+      "detail": "treaty(-0.7) \u2295 custom(+0.55) = -0.2439"
+    },
+    {
+      "name": "custom dominates general_principle",
+      "higher": "custom",
+      "lower": "general_principle",
+      "result": -0.19230769230769232,
+      "passed": true,
+      "detail": "custom(-0.55) \u2295 general_principle(+0.4) = -0.1923"
+    },
+    {
+      "name": "general_principle dominates judicial_decision",
+      "higher": "general_principle",
+      "lower": "judicial_decision",
+      "result": -0.16666666666666669,
+      "passed": true,
+      "detail": "general_principle(-0.4) \u2295 judicial_decision(+0.25) = -0.1667"
+    },
+    {
+      "name": "judicial_decision dominates doctrine",
+      "higher": "judicial_decision",
+      "lower": "doctrine",
+      "result": -0.15384615384615385,
+      "passed": true,
+      "detail": "judicial_decision(-0.25) \u2295 doctrine(+0.1) = -0.1538"
+    }
+  ],
+  "veto_checks": [
+    {
+      "name": "P5 fraction = 1/q",
+      "computed": 0.3333333333333333,
+      "expected": 0.3333333333333333,
+      "passed": true,
+      "detail": "5/15 = 0.3333 vs 1/3 = 0.3333"
+    },
+    {
+      "name": "Non-P5 fraction = bridge factor (q-1)/q",
+      "computed": 0.6666666666666666,
+      "expected": 0.6666666666666666,
+      "passed": true,
+      "detail": "10/15 = 0.6667 vs 0.6667"
+    },
+    {
+      "name": "Vote threshold = q\u00b2/C(6,2)",
+      "computed": 0.6,
+      "expected": 0.6,
+      "passed": true,
+      "detail": "9/15 = 0.6000 vs 3\u00b2/15 = 0.6000"
+    }
+  ],
+  "echr_eu_ai_act_checks": [
+    {
+      "name": "AI risk: unacceptable \u2295 high_risk",
+      "passed": true,
+      "detail": "(-0.95 \u2295 -0.70) = -0.9910, bounded=True, monotone=True"
+    },
+    {
+      "name": "AI risk: high_risk \u2295 limited",
+      "passed": true,
+      "detail": "(-0.70 \u2295 -0.40) = -0.8594, bounded=True, monotone=True"
+    },
+    {
+      "name": "AI risk: limited \u2295 minimal",
+      "passed": true,
+      "detail": "(-0.40 \u2295 -0.10) = -0.4808, bounded=True, monotone=True"
+    },
+    {
+      "name": "ECHR 4-step proportionality stays bounded",
+      "passed": true,
+      "detail": "Sequential 4-step composition: result = -0.0774, |result| < 1"
+    },
+    {
+      "name": "EU AI Act annexes = |PG(2,F\u2083)| = 13",
+      "passed": true,
+      "detail": "13 annexes = 13 = |PG(2,F\u2083)|"
+    },
+    {
+      "name": "ECHR protocols = 2^d = 16",
+      "passed": true,
+      "detail": "16 protocols = 16 = 2^d"
+    },
+    {
+      "name": "ECHR non-derogable = AI risk tiers = d = 4",
+      "passed": true,
+      "detail": "ECHR non-derogable (4) = AI tiers (4) = d (4)"
+    },
+    {
+      "name": "Margin of appreciation: bounded discretion = tanh",
+      "passed": true,
+      "detail": "Right(0.70) \u2295 Restriction(-0.55) = 0.2439; margin always in (0,1), never absolute"
+    },
+    {
+      "name": "Prohibited = high-risk areas = 2^(d-1) = 8",
+      "passed": true,
+      "detail": "prohibited (8) = high-risk (8) = 2^(d-1) (8)"
+    }
+  ],
+  "frequency_analysis": {
+    "total_numbers": 74,
+    "d4_matches": 49,
+    "non_matches": 25,
+    "match_rate": 0.6621621621621622,
+    "matched": [
+      {
+        "name": "ICC divisions",
+        "value": 3,
+        "identity": "q=d-1"
+      },
+      {
+        "name": "Geneva AP",
+        "value": 3,
+        "identity": "q=d-1"
+      },
+      {
+        "name": "ECtHR Committee",
+        "value": 3,
+        "identity": "q=d-1"
+      },
+      {
+        "name": "ICC crimes",
+        "value": 4,
+        "identity": "d"
+      },
+      {
+        "name": "Geneva count",
+        "value": 4,
+        "identity": "d"
+      },
+      {
+        "name": "Sources of law",
+        "value": 4,
+        "identity": "d"
+      },
+      {
+        "name": "ECHR non-derogable",
+        "value": 4,
+        "identity": "d"
+      },
+      {
+        "name": "ECHR proportionality steps",
+        "value": 4,
+        "identity": "d"
+      },
+      {
+        "name": "EU AI risk tiers",
+        "value": 4,
+        "identity": "d"
+      },
+      {
+        "name": "EU AI transparency",
+        "value": 4,
+        "identity": "d"
+      },
+      {
+        "name": "SC P5",
+        "value": 5,
+        "identity": "d+1"
+      },
+      {
+        "name": "ICC appeals",
+        "value": 5,
+        "identity": "d+1"
+      },
+      {
+        "name": "ECtHR sections",
+        "value": 5,
+        "identity": "d+1"
+      },
+      {
+        "name": "EU AI GPAI obligations",
+        "value": 5,
+        "identity": "d+1"
+      },
+      {
+        "name": "ICC pretrial",
+        "value": 6,
+        "identity": "C(4,2)"
+      },
+      {
+        "name": "ICC trial",
+        "value": 6,
+        "identity": "C(4,2)"
+      },
+      {
+        "name": "EU AI conformity steps",
+        "value": 6,
+        "identity": "C(4,2)"
+      },
+      {
+        "name": "ECtHR Chamber",
+        "value": 7,
+        "identity": "C(4,2)+1"
+      },
+      {
+        "name": "EU AI penalties max %",
+        "value": 7,
+        "identity": "C(4,2)+1"
+      },
+      {
+        "name": "EU AI prohibited",
+        "value": 8,
+        "identity": "2^(d-1)"
+      },
+      {
+        "name": "EU AI high-risk areas",
+        "value": 8,
+        "identity": "2^(d-1)"
+      },
+      {
+        "name": "SC votes",
+        "value": 9,
+        "identity": "q\u00b2=|Cell\u2082|"
+      },
+      {
+        "name": "UNCLOS annexes",
+        "value": 9,
+        "identity": "q\u00b2=|Cell\u2082|"
+      },
+      {
+        "name": "NPT",
+        "value": 11,
+        "identity": "|PG|-2"
+      },
+      {
+        "name": "Ramsar",
+        "value": 12,
+        "identity": "|PG|-1"
+      },
+      {
+        "name": "EU AI notified body arts",
+        "value": 12,
+        "identity": "|PG|-1"
+      },
+      {
+        "name": "EU AI annexes",
+        "value": 13,
+        "identity": "|PG(2,F\u2083)|"
+      },
+      {
+        "name": "Antarctic",
+        "value": 14,
+        "identity": "f-block"
+      },
+      {
+        "name": "BWC",
+        "value": 15,
+        "identity": "C(6,2)"
+      },
+      {
+        "name": "SC total",
+        "value": 15,
+        "identity": "C(6,2)"
+      },
+      {
+        "name": "ICJ judges",
+        "value": 15,
+        "identity": "C(6,2)"
+      },
+      {
+        "name": "ECHR protocols",
+        "value": 16,
+        "identity": "2^d"
+      },
+      {
+        "name": "ICC judges",
+        "value": 18,
+        "identity": "2q\u00b2"
+      },
+      {
+        "name": "ECHR substantive rights",
+        "value": 18,
+        "identity": "2q\u00b2"
+      },
+      {
+        "name": "Montreal",
+        "value": 20,
+        "identity": "C(6,3)"
+      },
+      {
+        "name": "ITLOS judges",
+        "value": 21,
+        "identity": "C(7,2)"
+      },
+      {
+        "name": "CWC",
+        "value": 24,
+        "identity": "d!=|S\u2084|"
+      },
+      {
+        "name": "CERD",
+        "value": 25,
+        "identity": "(d+1)\u00b2"
+      },
+      {
+        "name": "CITES",
+        "value": 25,
+        "identity": "(d+1)\u00b2"
+      },
+      {
+        "name": "UNFCCC",
+        "value": 26,
+        "identity": "2|PG|"
+      },
+      {
+        "name": "ATT",
+        "value": 28,
+        "identity": "C(2d,2)"
+      },
+      {
+        "name": "UDHR",
+        "value": 30,
+        "identity": "2(2^d-1)"
+      },
+      {
+        "name": "CEDAW",
+        "value": 30,
+        "identity": "2(2^d-1)"
+      },
+      {
+        "name": "CBD",
+        "value": 42,
+        "identity": "2|PG(2,F\u2083)|+16"
+      },
+      {
+        "name": "CRC",
+        "value": 54,
+        "identity": "2q\u00b3"
+      },
+      {
+        "name": "ECOSOC",
+        "value": 54,
+        "identity": "2q\u00b3"
+      },
+      {
+        "name": "Rome ratifications",
+        "value": 60,
+        "identity": "C(5,2)\u00d7C(4,2)"
+      },
+      {
+        "name": "Rome Statute",
+        "value": 128,
+        "identity": "2^(2d-1)"
+      },
+      {
+        "name": "CRC ratifications",
+        "value": 196,
+        "identity": "14\u00b2"
+      }
+    ],
+    "unmatched": [
+      {
+        "name": "CTBT",
+        "value": 17
+      },
+      {
+        "name": "Outer Space",
+        "value": 17
+      },
+      {
+        "name": "ECtHR Grand Chamber",
+        "value": 17
+      },
+      {
+        "name": "Genocide",
+        "value": 19
+      },
+      {
+        "name": "Ottawa",
+        "value": 22
+      },
+      {
+        "name": "CCM",
+        "value": 23
+      },
+      {
+        "name": "Paris",
+        "value": 29
+      },
+      {
+        "name": "Basel",
+        "value": 29
+      },
+      {
+        "name": "ICESCR",
+        "value": 31
+      },
+      {
+        "name": "CAT",
+        "value": 33
+      },
+      {
+        "name": "UNESCO WHC",
+        "value": 38
+      },
+      {
+        "name": "UNTOC",
+        "value": 41
+      },
+      {
+        "name": "Refugee",
+        "value": 46
+      },
+      {
+        "name": "CoE members",
+        "value": 46
+      },
+      {
+        "name": "HRC",
+        "value": 47
+      },
+      {
+        "name": "CRPD",
+        "value": 50
+      },
+      {
+        "name": "ICCPR",
+        "value": 53
+      },
+      {
+        "name": "ECHR",
+        "value": 59
+      },
+      {
+        "name": "ICJ Statute",
+        "value": 70
+      },
+      {
+        "name": "UNCAC",
+        "value": 71
+      },
+      {
+        "name": "VCLT",
+        "value": 85
+      },
+      {
+        "name": "CMW",
+        "value": 93
+      },
+      {
+        "name": "UN Charter",
+        "value": 111
+      },
+      {
+        "name": "EU AI Act",
+        "value": 113
+      },
+      {
+        "name": "UNCLOS",
+        "value": 320
+      }
+    ]
+  },
+  "ratio_analysis": {
+    "hits": 208,
+    "details": [
+      {
+        "pair": "ATT/CAT",
+        "ratio": "28/33 = 0.8485",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "ATT/CBD",
+        "ratio": "28/42 = 0.6667",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "CCM/ATT",
+        "ratio": "23/28 = 0.8214",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "ATT/CEDAW",
+        "ratio": "28/30 = 0.9333",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "CERD/ATT",
+        "ratio": "25/28 = 0.8929",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "ATT/CERD",
+        "ratio": "28/25 = 1.1200",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "CITES/ATT",
+        "ratio": "25/28 = 0.8929",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "ATT/CITES",
+        "ratio": "28/25 = 1.1200",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "CWC/ATT",
+        "ratio": "24/28 = 0.8571",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "ATT/EU AI Act",
+        "ratio": "28/113 = 0.2478",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Genocide/ATT",
+        "ratio": "19/28 = 0.6786",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "Genocide/ATT",
+        "ratio": "19/28 = 0.6786",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "ICESCR/ATT",
+        "ratio": "31/28 = 1.1071",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "ATT/Rome Statute",
+        "ratio": "28/128 = 0.2188",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "ATT/UDHR",
+        "ratio": "28/30 = 0.9333",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "UNFCCC/ATT",
+        "ratio": "26/28 = 0.9286",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "ATT/UNTOC",
+        "ratio": "28/41 = 0.6829",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "ATT/UNTOC",
+        "ratio": "28/41 = 0.6829",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "ATT/VCLT",
+        "ratio": "28/85 = 0.3294",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Antarctic/BWC",
+        "ratio": "14/15 = 0.9333",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "Antarctic/CBD",
+        "ratio": "14/42 = 0.3333",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Antarctic/CTBT",
+        "ratio": "14/17 = 0.8235",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Antarctic/ECHR",
+        "ratio": "14/59 = 0.2373",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Antarctic/Montreal",
+        "ratio": "14/20 = 0.7000",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "Antarctic/Outer Space",
+        "ratio": "14/17 = 0.8235",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Ramsar/Antarctic",
+        "ratio": "12/14 = 0.8571",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "Antarctic/UNTOC",
+        "ratio": "14/41 = 0.3415",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "BWC/CCM",
+        "ratio": "15/23 = 0.6522",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "BWC/CTBT",
+        "ratio": "15/17 = 0.8824",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CTBT/BWC",
+        "ratio": "17/15 = 1.1333",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "BWC/ICJ Statute",
+        "ratio": "15/70 = 0.2143",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "BWC/Ottawa",
+        "ratio": "15/22 = 0.6818",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "BWC/Ottawa",
+        "ratio": "15/22 = 0.6818",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "BWC/Outer Space",
+        "ratio": "15/17 = 0.8824",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "Outer Space/BWC",
+        "ratio": "17/15 = 1.1333",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "BWC/Refugee",
+        "ratio": "15/46 = 0.3261",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "BWC/UNCAC",
+        "ratio": "15/71 = 0.2113",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Basel/CAT",
+        "ratio": "29/33 = 0.8788",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CAT/Basel",
+        "ratio": "33/29 = 1.1379",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "Basel/CBD",
+        "ratio": "29/42 = 0.6905",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "CERD/Basel",
+        "ratio": "25/29 = 0.8621",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CITES/Basel",
+        "ratio": "25/29 = 0.8621",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CWC/Basel",
+        "ratio": "24/29 = 0.8276",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Genocide/Basel",
+        "ratio": "19/29 = 0.6552",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "Basel/ICESCR",
+        "ratio": "29/31 = 0.9355",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "Montreal/Basel",
+        "ratio": "20/29 = 0.6897",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "Basel/Rome Statute",
+        "ratio": "29/128 = 0.2266",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Basel/UNFCCC",
+        "ratio": "29/26 = 1.1154",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "Basel/UNTOC",
+        "ratio": "29/41 = 0.7073",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "Basel/VCLT",
+        "ratio": "29/85 = 0.3412",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CCM/CAT",
+        "ratio": "23/33 = 0.6970",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "CAT/CRPD",
+        "ratio": "33/50 = 0.6600",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "ICESCR/CAT",
+        "ratio": "31/33 = 0.9394",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "NPT/CAT",
+        "ratio": "11/33 = 0.3333",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Ottawa/CAT",
+        "ratio": "22/33 = 0.6667",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "Paris/CAT",
+        "ratio": "29/33 = 0.8788",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CAT/Paris",
+        "ratio": "33/29 = 1.1379",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "CAT/UNESCO WHC",
+        "ratio": "33/38 = 0.8684",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CBD/CRPD",
+        "ratio": "42/50 = 0.8400",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Paris/CBD",
+        "ratio": "29/42 = 0.6905",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "CBD/Rome Statute",
+        "ratio": "42/128 = 0.3281",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CBD/UNESCO WHC",
+        "ratio": "42/38 = 1.1053",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "CCM/CERD",
+        "ratio": "23/25 = 0.9200",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "CCM/CITES",
+        "ratio": "23/25 = 0.9200",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "CCM/CMW",
+        "ratio": "23/93 = 0.2473",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Genocide/CCM",
+        "ratio": "19/23 = 0.8261",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "CCM/ICJ Statute",
+        "ratio": "23/70 = 0.3286",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Montreal/CCM",
+        "ratio": "20/23 = 0.8696",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "Ottawa/CCM",
+        "ratio": "22/23 = 0.9565",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "CCM/UNCAC",
+        "ratio": "23/71 = 0.3239",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CCM/UNFCCC",
+        "ratio": "23/26 = 0.8846",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "UNFCCC/CCM",
+        "ratio": "26/23 = 1.1304",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "CERD/CEDAW",
+        "ratio": "25/30 = 0.8333",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "CITES/CEDAW",
+        "ratio": "25/30 = 0.8333",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "CEDAW/CMW",
+        "ratio": "30/93 = 0.3226",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Montreal/CEDAW",
+        "ratio": "20/30 = 0.6667",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "CEDAW/Refugee",
+        "ratio": "30/46 = 0.6522",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "CEDAW/Rome Statute",
+        "ratio": "30/128 = 0.2344",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "UNFCCC/CEDAW",
+        "ratio": "26/30 = 0.8667",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CEDAW/VCLT",
+        "ratio": "30/85 = 0.3529",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CTBT/CERD",
+        "ratio": "17/25 = 0.6800",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "CTBT/CERD",
+        "ratio": "17/25 = 0.6800",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "CERD/EU AI Act",
+        "ratio": "25/113 = 0.2212",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Ottawa/CERD",
+        "ratio": "22/25 = 0.8800",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CERD/Ottawa",
+        "ratio": "25/22 = 1.1364",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "Outer Space/CERD",
+        "ratio": "17/25 = 0.6800",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "Outer Space/CERD",
+        "ratio": "17/25 = 0.6800",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "CERD/Paris",
+        "ratio": "25/29 = 0.8621",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CERD/UDHR",
+        "ratio": "25/30 = 0.8333",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "CERD/UN Charter",
+        "ratio": "25/111 = 0.2252",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "CERD/UNCAC",
+        "ratio": "25/71 = 0.3521",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CERD/UNESCO WHC",
+        "ratio": "25/38 = 0.6579",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "CTBT/CITES",
+        "ratio": "17/25 = 0.6800",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "CTBT/CITES",
+        "ratio": "17/25 = 0.6800",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "CITES/EU AI Act",
+        "ratio": "25/113 = 0.2212",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Ottawa/CITES",
+        "ratio": "22/25 = 0.8800",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CITES/Ottawa",
+        "ratio": "25/22 = 1.1364",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "Outer Space/CITES",
+        "ratio": "17/25 = 0.6800",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "Outer Space/CITES",
+        "ratio": "17/25 = 0.6800",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "CITES/Paris",
+        "ratio": "25/29 = 0.8621",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "CITES/UDHR",
+        "ratio": "25/30 = 0.8333",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "CITES/UN Charter",
+        "ratio": "25/111 = 0.2252",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "CITES/UNCAC",
+        "ratio": "25/71 = 0.3521",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CITES/UNESCO WHC",
+        "ratio": "25/38 = 0.6579",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "CMW/EU AI Act",
+        "ratio": "93/113 = 0.8230",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "ICESCR/CMW",
+        "ratio": "31/93 = 0.3333",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Montreal/CMW",
+        "ratio": "20/93 = 0.2151",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Ottawa/CMW",
+        "ratio": "22/93 = 0.2366",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "UDHR/CMW",
+        "ratio": "30/93 = 0.3226",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CMW/UN Charter",
+        "ratio": "93/111 = 0.8378",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "CRPD/CRC",
+        "ratio": "50/54 = 0.9259",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "CTBT/CRC",
+        "ratio": "17/54 = 0.3148",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Genocide/CRC",
+        "ratio": "19/54 = 0.3519",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Outer Space/CRC",
+        "ratio": "17/54 = 0.3148",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Ramsar/CRC",
+        "ratio": "12/54 = 0.2222",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Refugee/CRC",
+        "ratio": "46/54 = 0.8519",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "UNESCO WHC/CRC",
+        "ratio": "38/54 = 0.7037",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "CTBT/CRPD",
+        "ratio": "17/50 = 0.3400",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CRPD/ECHR",
+        "ratio": "50/59 = 0.8475",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "CRPD/ICCPR",
+        "ratio": "50/53 = 0.9434",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "NPT/CRPD",
+        "ratio": "11/50 = 0.2200",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Outer Space/CRPD",
+        "ratio": "17/50 = 0.3400",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Ramsar/CRPD",
+        "ratio": "12/50 = 0.2400",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Refugee/CRPD",
+        "ratio": "46/50 = 0.9200",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "CRPD/UNCAC",
+        "ratio": "50/71 = 0.7042",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "UNTOC/CRPD",
+        "ratio": "41/50 = 0.8200",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "CTBT/Genocide",
+        "ratio": "17/19 = 0.8947",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "Genocide/CTBT",
+        "ratio": "19/17 = 1.1176",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "CTBT/ICCPR",
+        "ratio": "17/53 = 0.3208",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CTBT/ICJ Statute",
+        "ratio": "17/70 = 0.2429",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "CTBT/Montreal",
+        "ratio": "17/20 = 0.8500",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "NPT/CTBT",
+        "ratio": "11/17 = 0.6471",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "Ramsar/CTBT",
+        "ratio": "12/17 = 0.7059",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "CTBT/UNCAC",
+        "ratio": "17/71 = 0.2394",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "CTBT/UNFCCC",
+        "ratio": "17/26 = 0.6538",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "CWC/EU AI Act",
+        "ratio": "24/113 = 0.2124",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "CWC/ICJ Statute",
+        "ratio": "24/70 = 0.3429",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Montreal/CWC",
+        "ratio": "20/24 = 0.8333",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "CWC/Paris",
+        "ratio": "24/29 = 0.8276",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "CWC/UN Charter",
+        "ratio": "24/111 = 0.2162",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "CWC/UNCAC",
+        "ratio": "24/71 = 0.3380",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "CWC/UNFCCC",
+        "ratio": "24/26 = 0.9231",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "Genocide/ECHR",
+        "ratio": "19/59 = 0.3220",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "ECHR/ICCPR",
+        "ratio": "59/53 = 1.1132",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "ECHR/ICJ Statute",
+        "ratio": "59/70 = 0.8429",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Montreal/ECHR",
+        "ratio": "20/59 = 0.3390",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "ECHR/UNCAC",
+        "ratio": "59/71 = 0.8310",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "UNTOC/ECHR",
+        "ratio": "41/59 = 0.6949",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "ECHR/VCLT",
+        "ratio": "59/85 = 0.6941",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "EU AI Act/Rome Statute",
+        "ratio": "113/128 = 0.8828",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "Rome Statute/EU AI Act",
+        "ratio": "128/113 = 1.1327",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "EU AI Act/UNCLOS",
+        "ratio": "113/320 = 0.3531",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "UNESCO WHC/EU AI Act",
+        "ratio": "38/113 = 0.3363",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "UNFCCC/EU AI Act",
+        "ratio": "26/113 = 0.2301",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Genocide/Montreal",
+        "ratio": "19/20 = 0.9500",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "Genocide/Ottawa",
+        "ratio": "19/22 = 0.8636",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "Outer Space/Genocide",
+        "ratio": "17/19 = 0.8947",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "Genocide/Outer Space",
+        "ratio": "19/17 = 1.1176",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "Genocide/Paris",
+        "ratio": "19/29 = 0.6552",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "Genocide/VCLT",
+        "ratio": "19/85 = 0.2235",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Outer Space/ICCPR",
+        "ratio": "17/53 = 0.3208",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Ramsar/ICCPR",
+        "ratio": "12/53 = 0.2264",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Refugee/ICCPR",
+        "ratio": "46/53 = 0.8679",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "Paris/ICESCR",
+        "ratio": "29/31 = 0.9355",
+        "match": "15/16 = null vertex"
+      },
+      {
+        "pair": "ICESCR/Refugee",
+        "ratio": "31/46 = 0.6739",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "ICESCR/Refugee",
+        "ratio": "31/46 = 0.6739",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "ICESCR/Rome Statute",
+        "ratio": "31/128 = 0.2422",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "ICESCR/UNESCO WHC",
+        "ratio": "31/38 = 0.8158",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "UNFCCC/ICESCR",
+        "ratio": "26/31 = 0.8387",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Ottawa/ICJ Statute",
+        "ratio": "22/70 = 0.3143",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Outer Space/ICJ Statute",
+        "ratio": "17/70 = 0.2429",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Refugee/ICJ Statute",
+        "ratio": "46/70 = 0.6571",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "ICJ Statute/UNCLOS",
+        "ratio": "70/320 = 0.2188",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "ICJ Statute/VCLT",
+        "ratio": "70/85 = 0.8235",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Outer Space/Montreal",
+        "ratio": "17/20 = 0.8500",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Montreal/Paris",
+        "ratio": "20/29 = 0.6897",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "Montreal/UDHR",
+        "ratio": "20/30 = 0.6667",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "Montreal/VCLT",
+        "ratio": "20/85 = 0.2353",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "NPT/Outer Space",
+        "ratio": "11/17 = 0.6471",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "NPT/Refugee",
+        "ratio": "11/46 = 0.2391",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Ottawa/UNFCCC",
+        "ratio": "22/26 = 0.8462",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "Ramsar/Outer Space",
+        "ratio": "12/17 = 0.7059",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "Outer Space/UNCAC",
+        "ratio": "17/71 = 0.2394",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Outer Space/UNFCCC",
+        "ratio": "17/26 = 0.6538",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "Paris/Rome Statute",
+        "ratio": "29/128 = 0.2266",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "Paris/UNFCCC",
+        "ratio": "29/26 = 1.1154",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "Paris/UNTOC",
+        "ratio": "29/41 = 0.7073",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "Paris/VCLT",
+        "ratio": "29/85 = 0.3412",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "Ramsar/UNESCO WHC",
+        "ratio": "12/38 = 0.3158",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "UDHR/Refugee",
+        "ratio": "30/46 = 0.6522",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "Refugee/UNCAC",
+        "ratio": "46/71 = 0.6479",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "UNESCO WHC/Refugee",
+        "ratio": "38/46 = 0.8261",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "UNTOC/Refugee",
+        "ratio": "41/46 = 0.8913",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "Refugee/UNTOC",
+        "ratio": "46/41 = 1.1220",
+        "match": "9/8 = glyph C"
+      },
+      {
+        "pair": "UDHR/Rome Statute",
+        "ratio": "30/128 = 0.2344",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "UN Charter/Rome Statute",
+        "ratio": "111/128 = 0.8672",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "UNTOC/Rome Statute",
+        "ratio": "41/128 = 0.3203",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "VCLT/Rome Statute",
+        "ratio": "85/128 = 0.6641",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "UNFCCC/UDHR",
+        "ratio": "26/30 = 0.8667",
+        "match": "7/8 = glyph A"
+      },
+      {
+        "pair": "UDHR/VCLT",
+        "ratio": "30/85 = 0.3529",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "UN Charter/UNCLOS",
+        "ratio": "111/320 = 0.3469",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "UNESCO WHC/UN Charter",
+        "ratio": "38/111 = 0.3423",
+        "match": "1/3 = 1/q"
+      },
+      {
+        "pair": "UNFCCC/UN Charter",
+        "ratio": "26/111 = 0.2342",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "UNCAC/UNCLOS",
+        "ratio": "71/320 = 0.2219",
+        "match": "3/13 = sin\u00b2\u03b8_W"
+      },
+      {
+        "pair": "UNCAC/VCLT",
+        "ratio": "71/85 = 0.8353",
+        "match": "5/6 = glyph B"
+      },
+      {
+        "pair": "UNFCCC/UNESCO WHC",
+        "ratio": "26/38 = 0.6842",
+        "match": "2/3 = bridge factor (q-1)/q"
+      },
+      {
+        "pair": "UNFCCC/UNESCO WHC",
+        "ratio": "26/38 = 0.6842",
+        "match": "11/16 = \u03a9_\u039b"
+      },
+      {
+        "pair": "UNESCO WHC/UNTOC",
+        "ratio": "38/41 = 0.9268",
+        "match": "15/16 = null vertex"
+      }
+    ]
+  },
+  "verification": {
+    "checks_total": 92,
+    "checks_passed": 92,
+    "drift_score": 0.0
+  },
+  "chain": {
+    "chain_id": "INTL-LAW-VERIFY-20260320",
+    "blocks": 92,
+    "valid": true
+  },
+  "notes": [
+    "EXPLORATORY: structural number matches are observations, not proofs",
+    "Composition sign-correctness is a necessary condition, not sufficient",
+    "Frequency analysis: d=4 match rate is the key comparative metric",
+    "Ratio scan: cross-treaty ratios matching known BRT ratios",
+    "Requires independent legal expert verification of norm encodings"
+  ]
+}

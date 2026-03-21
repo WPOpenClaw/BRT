@@ -1,0 +1,152 @@
+{
+  "script": "gap13_zgrav_predictions.py",
+  "domain": "multi-domain",
+  "status": "derived",
+  "formula": "z_grav = 1/sqrt(1-DeltaS) - 1",
+  "parameters": {
+    "method": "hierarchy_bridge",
+    "free_params": 0,
+    "R_hierarchy": 1.5205769224083517e+60,
+    "f_geo": 0.15915494309189535
+  },
+  "domain_predictions": [
+    {
+      "domain": "Cosmological (z=1)",
+      "deltaS": 0.027522,
+      "z_grav": 0.01405153,
+      "T_c": 1.028301,
+      "testable_with": "SNe Ia distance residuals"
+    },
+    {
+      "domain": "Cosmological (z=5)",
+      "deltaS": 0.127462,
+      "z_grav": 0.07055185,
+      "T_c": 1.146081,
+      "testable_with": "High-z BAO"
+    },
+    {
+      "domain": "Cosmological (z=12)",
+      "deltaS": 0.404678,
+      "z_grav": 0.29605676,
+      "T_c": 1.679763,
+      "testable_with": "JWST galaxy masses"
+    },
+    {
+      "domain": "Neutron star core",
+      "deltaS": 0.001,
+      "z_grav": 0.00050038,
+      "T_c": 1.001001,
+      "testable_with": "X-ray surface redshift"
+    },
+    {
+      "domain": "Galaxy (MW-class)",
+      "deltaS": 0.15,
+      "z_grav": 0.08465229,
+      "T_c": 1.176471,
+      "testable_with": "Stellar orbit spectroscopy"
+    },
+    {
+      "domain": "Cluster (galaxy ret.)",
+      "deltaS": 0.1,
+      "z_grav": 0.05409255,
+      "T_c": 1.111111,
+      "testable_with": "Cluster member redshifts"
+    },
+    {
+      "domain": "Cluster (gas shocked)",
+      "deltaS": 0.65,
+      "z_grav": 0.69030851,
+      "T_c": 2.857143,
+      "testable_with": "X-ray iron K\u03b1 line"
+    },
+    {
+      "domain": "QGP (illustrative)",
+      "deltaS": 0.85,
+      "z_grav": 1.5819889,
+      "T_c": 6.666667,
+      "testable_with": "Heavy-ion collision data"
+    },
+    {
+      "domain": "Baryogenesis",
+      "deltaS": 0.92,
+      "z_grav": 2.53553391,
+      "T_c": 12.5,
+      "testable_with": "Not directly testable"
+    },
+    {
+      "domain": "Black hole approach",
+      "deltaS": 0.999,
+      "z_grav": 30.6227766,
+      "T_c": 1000.0,
+      "testable_with": "EHT horizon spectra"
+    }
+  ],
+  "ns_comparison": {
+    "compactness": 0.344634,
+    "z_gr": 0.2353,
+    "z_brt": 0.0005,
+    "brt_correction_pct": 0.29
+  },
+  "cosmological_zgrav": [
+    {
+      "z": 0.1,
+      "deltaS": 0.01615,
+      "z_grav": 0.00817418,
+      "correction_pct": 1.6415
+    },
+    {
+      "z": 0.5,
+      "deltaS": 0.020323,
+      "z_grav": 0.01031917,
+      "correction_pct": 2.0745
+    },
+    {
+      "z": 1.0,
+      "deltaS": 0.027522,
+      "z_grav": 0.01405153,
+      "correction_pct": 2.8301
+    },
+    {
+      "z": 2.0,
+      "deltaS": 0.046608,
+      "z_grav": 0.02415157,
+      "correction_pct": 4.8886
+    },
+    {
+      "z": 5.0,
+      "deltaS": 0.127462,
+      "z_grav": 0.07055185,
+      "correction_pct": 14.6081
+    },
+    {
+      "z": 8.0,
+      "deltaS": 0.23334,
+      "z_grav": 0.14208563,
+      "correction_pct": 30.436
+    },
+    {
+      "z": 10.0,
+      "deltaS": 0.315082,
+      "z_grav": 0.20831615,
+      "correction_pct": 46.0028
+    },
+    {
+      "z": 12.0,
+      "deltaS": 0.404678,
+      "z_grav": 0.29605676,
+      "correction_pct": 67.9763
+    },
+    {
+      "z": 14.0,
+      "deltaS": 0.501483,
+      "z_grav": 0.41631609,
+      "correction_pct": 100.5951
+    },
+    {
+      "z": 20.0,
+      "deltaS": 0.830539,
+      "z_grav": 1.42920789,
+      "correction_pct": 490.1051
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "script": "gap189_null_vertex_chain.py",
+  "title": "Three-Level Null Vertex Correction Chain",
+  "status": "DERIVED",
+  "pass_count": 33,
+  "total_count": 33,
+  "dimension_chain": [
+    2,
+    4,
+    7,
+    11
+  ],
+  "corrections": {
+    "d4_vacuum": {
+      "factor": "15/16",
+      "decimal": 0.9375,
+      "fixes": [
+        "Omega_b",
+        "DM_baryon"
+      ]
+    },
+    "d7_observer": {
+      "factor": "127/128",
+      "decimal": 0.9921875,
+      "fixes": [
+        "sin2_theta23",
+        "delta_CP"
+      ]
+    },
+    "cell2_loop": {
+      "factor": "1+1/512",
+      "decimal": 1.001953125,
+      "fixes": [
+        "sin2_theta_W"
+      ]
+    }
+  },
+  "predictions": {
+    "sin2_theta23": 0.5724158653846153,
+    "theta23_deg": 49.16376760728611,
+    "delta_CP_deg": 196.91105769230768,
+    "sin2_theta_W": 0.23121995192307693
+  },
+  "key_results": {
+    "chain_sum": 24,
+    "S4_order": 24,
+    "avg_improvement": 62.49865871896964
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "script": "gap158_n4_evolutionary_sequence",
+  "status": "EXPLORATORY",
+  "tests_passed": 26,
+  "tests_total": 26,
+  "constants": {
+    "d": 4,
+    "emergence": 0.8,
+    "sqrt_2_pi": 0.7978845608028654,
+    "d_critical": 10,
+    "d_eff_weather": 28,
+    "t_chaos_days": 28.0,
+    "tanh_deff": 0.992631520201128,
+    "tau_earth": 0.928970365325842
+  },
+  "systems": {
+    "TRAPPIST-1 f": {
+      "P_orbit": 9.207,
+      "age_gyr": 7.6,
+      "star_type": "M8V",
+      "tanh_product": 0.315122,
+      "R_ratio": 0.3288,
+      "earth_equiv_gya": 4.295,
+      "evo_work": 2.174,
+      "passes_fe_filter": false,
+      "above_emergence": false
+    },
+    "Earth": {
+      "P_orbit": 365.25,
+      "age_gyr": 4.6,
+      "star_type": "G2V",
+      "tanh_product": 0.992632,
+      "R_ratio": 13.0446,
+      "earth_equiv_gya": 0.0,
+      "evo_work": 3.871,
+      "passes_fe_filter": true,
+      "above_emergence": true
+    },
+    "Proxima b": {
+      "P_orbit": 11.185,
+      "age_gyr": 4.85,
+      "star_type": "M5.5V",
+      "tanh_product": 0.376694,
+      "R_ratio": 0.3995,
+      "earth_equiv_gya": 4.229,
+      "evo_work": 0.565,
+      "passes_fe_filter": false,
+      "above_emergence": false
+    },
+    "Kepler-220 d": {
+      "P_orbit": 28.244,
+      "age_gyr": 6.0,
+      "star_type": "G/K",
+      "tanh_product": 0.759591,
+      "R_ratio": 1.0087,
+      "earth_equiv_gya": 3.663,
+      "evo_work": 4.026,
+      "passes_fe_filter": true,
+      "above_emergence": false
+    }
+  },
+  "evolutionary_sequence": [
+    {
+      "stage": 1,
+      "system": "Proxima b",
+      "status": "DEAD",
+      "tanh_product": 0.3767,
+      "evo_work": 0.57
+    },
+    {
+      "stage": 2,
+      "system": "TRAPPIST-1 f",
+      "status": "Pre-LUCA microbes",
+      "tanh_product": 0.3151,
+      "evo_work": 2.17
+    },
+    {
+      "stage": 3,
+      "system": "Kepler-220 d",
+      "status": "Approaching emergence",
+      "tanh_product": 0.7596,
+      "evo_work": 4.03
+    },
+    {
+      "stage": 4,
+      "system": "Earth",
+      "status": "Complex life",
+      "tanh_product": 0.9926,
+      "evo_work": 3.87
+    }
+  ],
+  "predictions": [
+    {
+      "id": "EVO-1",
+      "claim": "TRAPPIST-1 e/f/g will show biosignature gases (CH\u2084, O\u2083) but NO complex atmospheric chemistry",
+      "test": "JWST transmission spectroscopy",
+      "timeline": "2027-2032"
+    },
+    {
+      "id": "EVO-2",
+      "claim": "Kepler-220 d atmospheric variability will be LOW (consistent with locked weather)",
+      "test": "Phase curve amplitude from JWST/Ariel",
+      "timeline": "2028-2035"
+    },
+    {
+      "id": "EVO-3",
+      "claim": "Proxima b will show NO biosignatures (atmosphere stripped, biologically dead)",
+      "test": "JWST/ELT direct imaging or transit",
+      "timeline": "2026-2030"
+    },
+    {
+      "id": "EVO-4",
+      "claim": "Among rocky exoplanets with P \u2248 28 days around G/K stars, biosignature detection rate will be HIGHER than for P > 100 day orbits",
+      "test": "Statistical survey of biosignatures vs orbital period",
+      "timeline": "2030-2040"
+    },
+    {
+      "id": "EVO-5",
+      "claim": "K-220d and Earth will have the two highest biosignature scores among known rocky exoplanets",
+      "test": "Comprehensive biosignature survey of the n=4 systems",
+      "timeline": "2030-2040"
+    }
+  ],
+  "connections": {
+    "gap116": "n=4 Drake closure \u2014 4 reference systems",
+    "gap156": "Multi-channel composition \u2014 d_eff = 28",
+    "gap157": "Kepler-220 d locked weather \u2014 R \u2248 1",
+    "gap136": "Fe-Ni biological bridge \u2014 LUCA + [NiFe]-hydrogenase",
+    "gap138": "SETI target list \u2014 Kepler-220 d #1"
+  }
+}

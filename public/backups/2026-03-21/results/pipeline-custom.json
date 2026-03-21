@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-03-21T12:58:09.472071+00:00",
+  "tier": "custom",
+  "total_elapsed_seconds": 0.3,
+  "results": [
+    {
+      "script": "gap121_theta13_schubert_bridge.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap121_theta13_schubert_bridge.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap122_delta_cp_bridge.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap122_delta_cp_bridge.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap102_g_h0_single_anchor.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap102_g_h0_single_anchor.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap120_cmb_power_spectrum.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap120_cmb_power_spectrum.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap174_baryon_dm_precision.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap174_baryon_dm_precision.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap172_alpha_second_order.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap172_alpha_second_order.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap173_alpha_s_running.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap173_alpha_s_running.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap192_scattering_cross_sections.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap192_scattering_cross_sections.log",
+      "status": "PASS"
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "verified": false
+}

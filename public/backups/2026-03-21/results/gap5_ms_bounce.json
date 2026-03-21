@@ -1,0 +1,9 @@
+{
+  "script": "gap5_ms_bounce.py",
+  "domain": "primordial",
+  "status": "derived",
+  "potential": "Starobinsky R^2",
+  "rho_c_kgm3": 0.41,
+  "precision_bits": 128,
+  "finding": "BRT pump term finite through bounce; primordial spectrum computed with bounded delta"
+}

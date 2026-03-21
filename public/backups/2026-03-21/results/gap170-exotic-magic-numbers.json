@@ -1,0 +1,52 @@
+{
+  "script": "gap170_exotic_magic_numbers.py",
+  "title": "Exotic Magic Numbers from Dual Bruhat Boundary",
+  "domain": "nuclear physics + projective geometry + hypercube boundary",
+  "tier": "light",
+  "status": "DERIVED (identities) / EXPLORATORY (shell evolution mechanism)",
+  "passed": 29,
+  "failed": 0,
+  "total": 29,
+  "key_results": {
+    "exotic_magic_derived": [
+      14,
+      16,
+      32,
+      34
+    ],
+    "exotic_magic_observed": [
+      14,
+      16,
+      32,
+      34
+    ],
+    "sum_96_baryon_denominator": 96,
+    "pair_sum_48_twice_S4": 48,
+    "s_block_perturbation": 2,
+    "n6_prediction": 6,
+    "full_exotic_series": [
+      6,
+      14,
+      16,
+      32,
+      34
+    ],
+    "d4_unique_sum_identity": true,
+    "d4_unique_pair_identity": true,
+    "d4_unique_both": true,
+    "standard_magic": [
+      2,
+      8,
+      20,
+      28,
+      50,
+      82,
+      126
+    ],
+    "weakening_magic": [
+      8,
+      20,
+      28
+    ]
+  }
+}

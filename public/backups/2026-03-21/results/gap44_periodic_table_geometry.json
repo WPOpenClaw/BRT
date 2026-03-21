@@ -1,0 +1,126 @@
+{
+  "script": "gap44_periodic_table_geometry.py",
+  "status": "EXPLORATORY",
+  "domain": "multi-domain",
+  "summary": "Periodic table as geometric object: C(n,2) structure in block capacities",
+  "pass_count": 15,
+  "total_count": 15,
+  "tests": [
+    {
+      "name": "Parent glyph has matches",
+      "status": "PASS",
+      "detail": "2410 matches in 6903 pairs"
+    },
+    {
+      "name": "s-block glyph exists",
+      "status": "PASS",
+      "detail": "34 matches"
+    },
+    {
+      "name": "p-block glyph exists",
+      "status": "PASS",
+      "detail": "234 matches"
+    },
+    {
+      "name": "d-block glyph exists",
+      "status": "PASS",
+      "detail": "240 matches"
+    },
+    {
+      "name": "f-block glyph exists",
+      "status": "PASS",
+      "detail": "125 matches"
+    },
+    {
+      "name": "Blocks resemble parent (avg cos > 0.5)",
+      "status": "PASS",
+      "detail": "avg cosine = 0.8218"
+    },
+    {
+      "name": "Noble gas glyph exists",
+      "status": "PASS",
+      "detail": "cos(noble, parent) = 0.4962"
+    },
+    {
+      "name": "Z=118 fraction has symbolic target",
+      "status": "PASS",
+      "detail": "IE(118)/IE(2) = 0.3625 \u2248 1/e"
+    },
+    {
+      "name": "Substructure glyph correlates with parent",
+      "status": "PASS",
+      "detail": "cos = 0.7455"
+    },
+    {
+      "name": "Shell capacities are perfect squares \u00d7 2",
+      "status": "PASS",
+      "detail": "2n\u00b2 = {2, 8, 18, 32}"
+    },
+    {
+      "name": "p-block capacity = C(4,2) = 6",
+      "status": "PASS",
+      "detail": "2(2\u00d71+1) = 6 = C(4,2)"
+    },
+    {
+      "name": "d-block capacity = C(5,2) = 10",
+      "status": "PASS",
+      "detail": "2(2\u00d72+1) = 10 = C(5,2)"
+    },
+    {
+      "name": "Total block capacity = 2^5 = 32",
+      "status": "PASS",
+      "detail": "s+p+d+f = 2+6+10+14 = 32"
+    },
+    {
+      "name": "Z=118 = sum of doubled shell capacities",
+      "status": "PASS",
+      "detail": "2 + 2\u00d78 + 2\u00d718 + 2\u00d732 = 118"
+    },
+    {
+      "name": "Block ratios are consecutive odd number ratios",
+      "status": "PASS",
+      "detail": "p/s=3, d/p=5/3, f/d=7/5 = (2l+1)/(2l-1)"
+    }
+  ],
+  "parent_glyph_top10": {
+    "9/8": 0.07274159663865547,
+    "5/6": 0.07142857142857142,
+    "7/8": 0.06827731092436974,
+    "pi^2": 0.06801470588235294,
+    "1/8": 0.05803571428571429,
+    "10": 0.04648109243697479,
+    "8": 0.04595588235294118,
+    "4/3": 0.045168067226890755,
+    "ln2": 0.04096638655462185,
+    "sqrt2": 0.038340336134453784
+  },
+  "parent_matches": 2410,
+  "parent_pairs": 6903,
+  "block_capacities": {
+    "s_block": 2,
+    "p_block": 6,
+    "d_block": 10,
+    "f_block": 14
+  },
+  "block_sims_to_parent": {
+    "s": 0.7373517203068175,
+    "p": 0.9487572590899493,
+    "d": 0.9013695328986429,
+    "f": 0.6998887729223014
+  },
+  "z118_fraction_of_He": 0.36254341654668654,
+  "noble_parent_sim": 0.4962007853940146,
+  "substructure_parent_sim": 0.7454939170418906,
+  "key_identities": {
+    "p_block_equals_C42": true,
+    "d_block_equals_C52": true,
+    "total_capacity_32": true,
+    "Z118_sum": true,
+    "block_spacing_4": "constant spacing = 4 = dim(spacetime)"
+  },
+  "cosmic_bridge": {
+    "EPRL_faces": "C(4,2) = 6 = p-block capacity",
+    "simplex_edges": "C(5,2) = 10 = d-block capacity",
+    "composite_vertex": "C(6,2) = 15 = gap42 cosmological coupling"
+  }
+}

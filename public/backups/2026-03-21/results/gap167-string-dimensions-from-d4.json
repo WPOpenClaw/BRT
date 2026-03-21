@@ -1,0 +1,32 @@
+{
+  "script": "gap167_string_dimensions_from_d4",
+  "domain": "string theory + Lorentz geometry + d=4",
+  "status": "MIXED",
+  "status_detail": "4 CONFIRMED, 8 DERIVED, 6 EXPLORATORY",
+  "tier": "light",
+  "tests": {
+    "passed": 40,
+    "failed": 0,
+    "total": 40
+  },
+  "key_results": {
+    "D_super": "10 = d + C(d,2) = 4 + 6",
+    "D_M": "11 = d + C(d,2) + 1 = 4 + 6 + 1",
+    "D_bosonic": "26 = 2 \u00d7 |PG(2,F\u2083)| = 2 \u00d7 13",
+    "heterotic_rank": "16 = 2^d",
+    "six_dims": "C(4,2) = 6 = Lorentz generators, not spatial",
+    "no_landscape": "No Calabi-Yau, no compactification",
+    "SO8_triality": "8 = 2^(d-1) transverse; dim SO(8) = 28 = C(2d,2)",
+    "E8_dim": "248 = 2^(2d) - 2^(d-1) = 256 - 8",
+    "tower": "d=4 \u2192 6, 8, 10, 11, 16, 26, 28 all derived"
+  },
+  "dependencies": [
+    "gap90",
+    "gap91",
+    "gap95",
+    "gap96",
+    "gap99",
+    "gap130",
+    "gap166"
+  ]
+}

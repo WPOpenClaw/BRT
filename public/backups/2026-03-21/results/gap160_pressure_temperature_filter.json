@@ -1,0 +1,117 @@
+{
+  "script": "gap160_pressure_temperature_filter",
+  "status": "EXPLORATORY",
+  "tests_passed": 21,
+  "tests_total": 21,
+  "phase_boundaries": {
+    "T_triple": 273.16,
+    "P_triple": 0.00612,
+    "T_critical": 647.096,
+    "P_critical": 220.64
+  },
+  "k220d_critical_albedos": {
+    "extremophile_min": 0.717,
+    "complex_life_min": 0.824,
+    "freezing_max": 0.935,
+    "habitable_window": [
+      0.824,
+      0.935
+    ]
+  },
+  "k220d_T_eq_vs_albedo": {
+    "0.0": 541.3,
+    "0.1": 527.2,
+    "0.2": 511.9,
+    "0.3": 495.1,
+    "0.4": 476.4,
+    "0.5": 455.2,
+    "0.6": 430.5,
+    "0.7": 400.6,
+    "0.77": 374.8,
+    "0.8": 362.0,
+    "0.9": 304.4
+  },
+  "pt_filter_results": {
+    "Venus": {
+      "T_eq": 227.5,
+      "T_surf": 737,
+      "P_surf": 92.0,
+      "passes_PT": false,
+      "passes_full": false
+    },
+    "Earth": {
+      "T_eq": 255.0,
+      "T_surf": 288,
+      "P_surf": 1.013,
+      "passes_PT": true,
+      "passes_full": true
+    },
+    "Mars": {
+      "T_eq": 210.6,
+      "T_surf": 210,
+      "P_surf": 0.006,
+      "passes_PT": false,
+      "passes_full": false
+    },
+    "Kepler-220 d": {
+      "T_eq": 494.0,
+      "T_surf": 558.3,
+      "P_surf": 1.0,
+      "passes_PT": false,
+      "passes_full": false
+    },
+    "TRAPPIST-1 e": {
+      "T_eq": 228.6,
+      "T_surf": 258.3,
+      "P_surf": 1.0,
+      "passes_PT": true,
+      "passes_full": true
+    },
+    "TRAPPIST-1 f": {
+      "T_eq": 199.3,
+      "T_surf": 225.2,
+      "P_surf": 1.0,
+      "passes_PT": false,
+      "passes_full": false
+    },
+    "Proxima b": {
+      "T_eq": 229.6,
+      "T_surf": 259.5,
+      "P_surf": 1.0,
+      "passes_PT": true,
+      "passes_full": true
+    }
+  },
+  "predictions": [
+    {
+      "id": "PT-1",
+      "claim": "Kepler-220 d albedo > 0.4 (cloud-dominated, moderate)",
+      "test": "JWST/Ariel phase curve or secondary eclipse depth",
+      "timeline": "2028-2035"
+    },
+    {
+      "id": "PT-2",
+      "claim": "Kepler-220 d phase curve variability < 5% (locked clouds = constant albedo)",
+      "test": "Repeated JWST secondary eclipse measurements",
+      "timeline": "2029-2035"
+    },
+    {
+      "id": "PT-3",
+      "claim": "Venus-class exoplanets (high flux, high albedo) can be habitable IF they have locked weather + Fe-Ni core",
+      "test": "Survey of short-period rocky planets around K-dwarfs",
+      "timeline": "2030-2040"
+    },
+    {
+      "id": "PT-4",
+      "claim": "Mars-class planets (low mass, thin atmosphere) always fail P-T filter within 2 Gyr of formation",
+      "test": "Atmospheric characterization of small rocky exoplanets",
+      "timeline": "2030-2040"
+    }
+  ],
+  "connections": {
+    "gap157": "Locked weather \u2192 stable clouds \u2192 stable albedo",
+    "gap158": "n=4 evolutionary sequence",
+    "gap159": "Solar system candidates (Venus/Mars fail P-T)",
+    "gap136": "Fe-Ni core \u2192 magnetic field \u2192 atmosphere retained"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "script": "gap51_z118_pascal_identity.py",
+  "title": "Z=118 from Pascal's Triangle and d=4 Uniqueness",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "exploratory",
+  "passed": 20,
+  "failed": 0,
+  "total": 20,
+  "results": {
+    "pascal_identity": {
+      "formula": "2(2l+1) = C(l+3,2) - C(l-1,2)",
+      "window_width": 4,
+      "verified_range": "l=0..20",
+      "significance": "periodic table = width-4 window on Pascal's triangle"
+    },
+    "z118_prediction": {
+      "Z_max": 118,
+      "periods": 7,
+      "noble_gases": [
+        2,
+        10,
+        18,
+        36,
+        54,
+        86,
+        118
+      ],
+      "termination_reason": "Pascal correction C(l-1,2) grows quadratically; g-block (l=4) destabilized by relativistic contraction (= tanh saturation approaching 1)"
+    },
+    "d4_uniqueness": {
+      "conditions": [
+        "half-integer j\u2080",
+        "C(d,2) matches periodic table block"
+      ],
+      "unique_dimension": 4,
+      "d6_role": "composite vertex (two 4-simplices), boiling point phase boundary"
+    },
+    "self_geometric_probability": {
+      "sigma_total": 41.97,
+      "P_correct": 1.0,
+      "log10_null_hypothesis": -36.0,
+      "substrates": 9
+    },
+    "truth_loop": {
+      "links": 22,
+      "breaks": 0
+    }
+  }
+}

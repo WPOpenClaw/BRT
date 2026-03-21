@@ -1,0 +1,343 @@
+{
+  "script": "gap137_fe_ni_seti_filter.py",
+  "title": "Fe-Ni Enhanced SETI Filter: Nuclear Geometry to Biosignatures",
+  "status": "DERIVED (filter geometry) + EXPLORATORY (candidate assessment)",
+  "tests": {
+    "passed": 34,
+    "failed": 0,
+    "total": 34
+  },
+  "results": [
+    {
+      "test": "1.1: Four reference systems defined",
+      "status": "PASS",
+      "detail": "TRAPPIST-1, Solar, Proxima, Kepler-220"
+    },
+    {
+      "test": "1.2: Two systems are G/K type (Solar, Kepler-220)",
+      "status": "PASS",
+      "detail": "TRAPPIST-1 and Proxima are M-dwarfs"
+    },
+    {
+      "test": "1.3: All four best planets in BRT mass window [0.692, 1.27] M\u2295",
+      "status": "PASS",
+      "detail": "masses: [1.039, 1.0, 1.055, 0.904]"
+    },
+    {
+      "test": "2.1: Solar Ni/Fe ratio = 10^(-1.28) \u2248 5.25%",
+      "status": "PASS",
+      "detail": "N(Ni)/N(Fe) = 0.0525"
+    },
+    {
+      "test": "2.2: MW disk [Ni/Fe] \u2248 0.0 \u00b1 0.05 dex (Bensby+ 2014)",
+      "status": "PASS",
+      "detail": "Ni and Fe co-produced in CCSNe \u2192 tight ratio in thin disk"
+    },
+    {
+      "test": "2.3: ~95% of Fe-filtered stars also pass [Ni/Fe] (MW disk uniformity)",
+      "status": "PASS",
+      "detail": "1139 of 1,199 survive [Ni/Fe] \u00b1 0.15 dex filter"
+    },
+    {
+      "test": "2.4: All 4 reference systems pass [Ni/Fe] filter",
+      "status": "PASS",
+      "detail": "MW thin disk: [Ni/Fe] \u2248 solar for [Fe/H] > -0.5"
+    },
+    {
+      "test": "3.1: Six hydrogenase viability criteria defined",
+      "status": "PASS",
+      "detail": "water + anoxic + Fe\u00b2\u207a + Ni\u00b2\u207a + H\u2082 + CO/HCN"
+    },
+    {
+      "test": "3.2: Anoxic conditions are DEFAULT for young rocky planets",
+      "status": "PASS",
+      "detail": "O\u2082 requires photosynthesis; hydrogenase is PRE-photosynthesis"
+    },
+    {
+      "test": "3.3: All reference planets have \u03c1 > 4.5 g/cm\u00b3 (iron-rich)",
+      "status": "PASS",
+      "detail": "densities: [5.07, 5.51, 5.58, 5.28]"
+    },
+    {
+      "test": "3.4: BRT mass window [0.692, 1.27] M\u2295 matches komatiite range",
+      "status": "PASS",
+      "detail": "below 0.5: no radiogenic Ni weathering; above 2.0: stagnant lid"
+    },
+    {
+      "test": "3.5: Serpentinization provides H\u2082 AND releases Ni",
+      "status": "PASS",
+      "detail": "olivine(Fe,Ni)\u2082SiO\u2084 + H\u2082O \u2192 H\u2082 + dissolved Ni\u00b2\u207a + magnetite"
+    },
+    {
+      "test": "3.6: CO and HCN form abiotically under reducing conditions",
+      "status": "PASS",
+      "detail": "volcanic + impact + photochemical sources (Zahnle+ 2010)"
+    },
+    {
+      "test": "3.7: Solar System scores 6/6 (confirmed life)",
+      "status": "PASS",
+      "detail": "[NiFe]-hydrogenase exists \u2192 all criteria satisfied"
+    },
+    {
+      "test": "3.8: Kepler-220 scores 6/6 (prediction)",
+      "status": "PASS",
+      "detail": "G/K host, \u03c1=5.28, [Fe/H]=-0.17 \u2192 komatiite-viable"
+    },
+    {
+      "test": "3.9: Proxima scores 4/6 (atmosphere uncertainty)",
+      "status": "PASS",
+      "detail": "M-dwarf flares threaten atmosphere and ocean retention"
+    },
+    {
+      "test": "4.1: Four biosignature markers defined",
+      "status": "PASS",
+      "detail": "H\u2082 depletion, CH\u2084 excess, CO\u2082-CH\u2084 disequilibrium, anoxic atmosphere"
+    },
+    {
+      "test": "4.2: Hydrogenase signature \u2260 photosynthesis signature",
+      "status": "PASS",
+      "detail": "Pre-GOE: N\u2082+CO\u2082+CH\u2084+H\u2082(trace). Post-GOE: N\u2082+O\u2082+CO\u2082"
+    },
+    {
+      "test": "4.3: Kepler-220 d observable via transit stacking",
+      "status": "PASS",
+      "detail": "transit depth ~9604 ppm; 28d period \u2192 13 transits/yr"
+    },
+    {
+      "test": "4.4: Kepler-220 d is the priority atmospheric target",
+      "status": "PASS",
+      "detail": "Only system passing all 3 Fe-filter scales (gap115) + viability 6/6"
+    },
+    {
+      "test": "5.1: Enhanced filter has 5 stages (3 original + 2 new)",
+      "status": "PASS",
+      "detail": "galaxy + star[Fe/H] + star[Ni/Fe] + planet + hydrogenase"
+    },
+    {
+      "test": "5.2: Overall selectivity = 1/2412 = 0.041%",
+      "status": "PASS",
+      "detail": "1/2412 G/K hosts \u2192 Kepler-220 d"
+    },
+    {
+      "test": "5.3: Kepler-220 d survives all 5 filter stages",
+      "status": "PASS",
+      "detail": "original 3 + [Ni/Fe] + hydrogenase viability = full chain"
+    },
+    {
+      "test": "6.1: ~680,000 hydrogenase-viable rocky planets in MW",
+      "status": "PASS",
+      "detail": "~704701 planets could support [NiFe]-hydrogenase life"
+    },
+    {
+      "test": "6.2: Drake-BRT: N ~ 12.4 million (1 per 2,412 G/K stars)",
+      "status": "PASS",
+      "detail": "N = 1.24e+07 G/K stars \u00d7 (1/2412)"
+    },
+    {
+      "test": "6.3: Hydrogenase filter narrows Drake-BRT by ~18\u00d7",
+      "status": "PASS",
+      "detail": "680K / 12.4M = 0.057 = 1/18"
+    },
+    {
+      "test": "6.4: ~70 potentially detectable targets in MW",
+      "status": "PASS",
+      "detail": "~70 with transit geometry + within ~1000 pc"
+    },
+    {
+      "test": "7.1: Complete chain has 10 steps (d=4 \u2192 detection)",
+      "status": "PASS",
+      "detail": "geometry \u2192 nuclear \u2192 stellar \u2192 planetary \u2192 biological \u2192 observational"
+    },
+    {
+      "test": "7.2: Filter criteria derive from d=4 geometry",
+      "status": "PASS",
+      "detail": "Z(Fe)=2\u00d713, Z(Ni)=C(8,2), plateau=C(4,2), mass window from gap115"
+    },
+    {
+      "test": "7.3: Kepler-220 d is the primary observational target",
+      "status": "PASS",
+      "detail": "only G/K system passing all 5 filter stages, viability 6/6"
+    },
+    {
+      "test": "7.4: Falsifiable by 2028-2032 (JWST + ELT)",
+      "status": "PASS",
+      "detail": "CH\u2084 at 3.3 \u03bcm (JWST/MIRI); H\u2082 at 2.12 \u03bcm (ELT/METIS)"
+    },
+    {
+      "test": "8.1: Six falsifiable predictions registered",
+      "status": "PASS",
+      "detail": "P1-P6: atmospheric + stellar + statistical"
+    },
+    {
+      "test": "8.2: P5 is testable NOW (stellar [Ni/Fe] measurement)",
+      "status": "PASS",
+      "detail": "single high-resolution spectrum of Kepler-220 suffices"
+    },
+    {
+      "test": "8.3: Prediction hash registered",
+      "status": "PASS",
+      "detail": "SHA256: 6eecf7ed465d2e96"
+    }
+  ],
+  "filter_cascade": [
+    {
+      "scale": "1: Galaxy",
+      "criterion": "V_flat > 100 km/s (Fe retention)",
+      "input": 2412,
+      "survivors": 2412,
+      "pass_rate": 100.0,
+      "source": "gap112"
+    },
+    {
+      "scale": "2a: Star [Fe/H]",
+      "criterion": "[Fe/H] > -0.2, age 4-10 Gyr, Teff 4200-6000K",
+      "input": 2412,
+      "survivors": 1199,
+      "pass_rate": 49.7,
+      "source": "gap115"
+    },
+    {
+      "scale": "2b: Star [Ni/Fe]",
+      "criterion": "[Ni/Fe] within \u00b10.15 dex of solar",
+      "input": 1199,
+      "survivors": 1139,
+      "pass_rate": 95.0,
+      "source": "gap137 (NEW)"
+    },
+    {
+      "scale": "3a: Planet (Fe)",
+      "criterion": "BRT mass [0.692, 1.27] M\u2295, P>10d, rocky, multi",
+      "input": 1139,
+      "survivors": 1,
+      "pass_rate": 0.08779631255487269,
+      "source": "gap115"
+    },
+    {
+      "scale": "3b: Hydrogenase",
+      "criterion": "6/6 viability (water+anoxic+Fe\u00b2\u207a+Ni\u00b2\u207a+H\u2082+CO)",
+      "input": 1,
+      "survivors": 1,
+      "pass_rate": 100.0,
+      "source": "gap137 (NEW)"
+    }
+  ],
+  "reference_systems": [
+    {
+      "name": "TRAPPIST-1",
+      "star_type": "M8V",
+      "feh": -0.01,
+      "mass": 1.039,
+      "density": 5.07,
+      "role": "Lower bound (optimistic)",
+      "passes_gk": false,
+      "hydrog_score": 6
+    },
+    {
+      "name": "Solar System",
+      "star_type": "G2V",
+      "feh": 0.0,
+      "mass": 1.0,
+      "density": 5.51,
+      "role": "Confirmed (life exists)",
+      "passes_gk": true,
+      "hydrog_score": 6
+    },
+    {
+      "name": "Proxima Centauri",
+      "star_type": "M5.5V",
+      "feh": 0.21,
+      "mass": 1.055,
+      "density": 5.58,
+      "role": "Upper bound (rare Earth)",
+      "passes_gk": false,
+      "hydrog_score": 4
+    },
+    {
+      "name": "Kepler-220",
+      "star_type": "G/K",
+      "feh": -0.17,
+      "mass": 0.904,
+      "density": 5.28,
+      "role": "BRT prediction (gap115)",
+      "passes_gk": true,
+      "hydrog_score": 6
+    }
+  ],
+  "mw_census": {
+    "total_rocky": 4500000000.0,
+    "after_feh": 2236500000.0,
+    "after_ni_fe": 2124675000.0,
+    "after_planet": 880876.8656716418,
+    "hydrogenase_viable": 704701.4925373135,
+    "detectable": 70.47014925373135
+  },
+  "biosignatures": [
+    {
+      "marker": "H\u2082 depletion",
+      "wavelength": "2.12 \u03bcm (H\u2082 vibration-rotation)",
+      "timeline": "2028-2032"
+    },
+    {
+      "marker": "CH\u2084 excess",
+      "wavelength": "3.3 \u03bcm (CH\u2084 \u03bd\u2083 band)",
+      "timeline": "2026-2030"
+    },
+    {
+      "marker": "CO\u2082-CH\u2084 disequilibrium",
+      "wavelength": "4.3 \u03bcm (CO\u2082) + 3.3 \u03bcm (CH\u2084)",
+      "timeline": "2028-2032"
+    },
+    {
+      "marker": "Anoxic atmosphere",
+      "wavelength": "0.26 \u03bcm (O\u2083 Hartley band)",
+      "timeline": "2030+ (requires UV capability)"
+    }
+  ],
+  "predictions": [
+    {
+      "id": "P1",
+      "prediction": "Kepler-220 d has CH\u2084 > 10 ppm in atmosphere",
+      "test": "JWST/MIRI transmission spectroscopy",
+      "timeline": "2028-2032",
+      "falsifiable": true
+    },
+    {
+      "id": "P2",
+      "prediction": "Kepler-220 d has H\u2082 < 0.001% (biotic depletion)",
+      "test": "ELT/METIS near-IR spectroscopy",
+      "timeline": "2030-2035",
+      "falsifiable": true
+    },
+    {
+      "id": "P3",
+      "prediction": "Kepler-220 d has CO\u2082 + CH\u2084 disequilibrium",
+      "test": "JWST multi-band transmission",
+      "timeline": "2028-2032",
+      "falsifiable": true
+    },
+    {
+      "id": "P4",
+      "prediction": "No O\u2082/O\u2083 in Kepler-220 d atmosphere (pre-GOE state)",
+      "test": "UV transit photometry",
+      "timeline": "2030+",
+      "falsifiable": true
+    },
+    {
+      "id": "P5",
+      "prediction": "Kepler-220 [Ni/Fe] is within \u00b10.15 dex of solar",
+      "test": "High-resolution stellar spectroscopy",
+      "timeline": "NOW (archival or single observation)",
+      "falsifiable": true
+    },
+    {
+      "id": "P6",
+      "prediction": "~680,000 hydrogenase-viable planets in MW",
+      "test": "Statistical: Kepler/TESS occurrence rates \u00d7 filter",
+      "timeline": "2025-2030 (improving statistics)",
+      "falsifiable": true
+    }
+  ],
+  "prediction_hash": "6eecf7ed465d2e96",
+  "champion": "Kepler-220 d",
+  "chain_hash": "f674e7b3b388bd51"
+}

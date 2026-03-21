@@ -1,0 +1,153 @@
+{
+  "chain_id": "GAP49-ANTIMATTER-SERIES-20260309",
+  "chain_prefix": "GAP49-ANTIMATTER-SERIES",
+  "date": "20260309",
+  "block_count": 8,
+  "blocks": [
+    {
+      "filename": "gap49_brt_blackhole.json.anchor",
+      "chain_id": "GAP49-ANTIMATTER-SERIES-20260309-001",
+      "hash": "391f9f2b630ccea2789ce1f258d58ddf7fdbdab4565c9213e3153609be7f075d",
+      "timestamp": "2026-03-09T17:35:11Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "TIMESTAMP": "2026-03-09T00:00:00Z",
+        "STATUS": "EXPLORATORY",
+        "FILE": "public/results/gap49_brt_blackhole.json",
+        "CONTENT_HASH": "a0ebd2337801813e00302ab7419f03937f74d9b7dc4966492a35fa446352ee5d",
+        "FILE_SIZE": "2119",
+        "DESCRIPTION": "BRT black hole \u2014 10/10 PASS",
+        "CATEGORY": "RESULT",
+        "CHAIN ID": "GAP49-ANTIMATTER-SERIES-20260309-001"
+      }
+    },
+    {
+      "filename": "gap49b_seti_triad.json.anchor",
+      "chain_id": "GAP49-ANTIMATTER-SERIES-20260309-002",
+      "hash": "42861d1b792853e02620ae36249528617f7785782bdf8691ef2e857bfe81806d",
+      "timestamp": "2026-03-09T17:35:11Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "TIMESTAMP": "2026-03-09T00:00:00Z",
+        "STATUS": "EXPLORATORY",
+        "FILE": "public/results/gap49b_seti_triad.json",
+        "CONTENT_HASH": "f444ef9192314080d3b607ec6f76957cc2a34fd51375ac9f54d88ac61678a409",
+        "FILE_SIZE": "2799",
+        "DESCRIPTION": "SETI geometric triad \u2014 10/10 PASS",
+        "CATEGORY": "RESULT",
+        "PREV_HASH": "391f9f2b630ccea2789ce1f258d58ddf7fdbdab4565c9213e3153609be7f075d",
+        "CHAIN ID": "GAP49-ANTIMATTER-SERIES-20260309-002"
+      }
+    },
+    {
+      "filename": "gap49c_first_principles.json.anchor",
+      "chain_id": "GAP49-ANTIMATTER-SERIES-20260309-003",
+      "hash": "43288e8744c0f379842dd2f3289d56a16914d7d81de50a1e31e92fa78f853b91",
+      "timestamp": "2026-03-09T17:35:11Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "TIMESTAMP": "2026-03-09T00:00:00Z",
+        "STATUS": "EXPLORATORY",
+        "FILE": "public/results/gap49c_first_principles.json",
+        "CONTENT_HASH": "6ac5c847cecd15a66d3c00ea86cd2e78c51ae2c1da20ccae6c1dee37293c2227",
+        "FILE_SIZE": "3855",
+        "DESCRIPTION": "First principles derivation \u2014 20/20 PASS",
+        "CATEGORY": "RESULT",
+        "PREV_HASH": "42861d1b792853e02620ae36249528617f7785782bdf8691ef2e857bfe81806d",
+        "CHAIN ID": "GAP49-ANTIMATTER-SERIES-20260309-003"
+      }
+    },
+    {
+      "filename": "gap49d_candidate_planets.json.anchor",
+      "chain_id": "GAP49-ANTIMATTER-SERIES-20260309-004",
+      "hash": "356a69ede927a8199d83d926ed6304bdc403092287f28fffd9f2e29b30ddb3e2",
+      "timestamp": "2026-03-09T17:35:11Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "TIMESTAMP": "2026-03-09T00:00:00Z",
+        "STATUS": "EXPLORATORY",
+        "FILE": "public/results/gap49d_candidate_planets.json",
+        "CONTENT_HASH": "67a28cf2eb5b7007a7bbac7a22d6c4ed923926ca79d9415d05eba2167168bcf0",
+        "FILE_SIZE": "3829",
+        "DESCRIPTION": "Candidate planets \u2014 5/5 PASS",
+        "CATEGORY": "RESULT",
+        "PREV_HASH": "43288e8744c0f379842dd2f3289d56a16914d7d81de50a1e31e92fa78f853b91",
+        "CHAIN ID": "GAP49-ANTIMATTER-SERIES-20260309-004"
+      }
+    },
+    {
+      "filename": "gap49e_quantum_cosmic_web.json.anchor",
+      "chain_id": "GAP49-ANTIMATTER-SERIES-20260309-005",
+      "hash": "626e0b5fdb18664d46ddce980c26fc2cba28bef2a04363b050f88e285a0d1c48",
+      "timestamp": "2026-03-09T17:35:11Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "TIMESTAMP": "2026-03-09T00:00:00Z",
+        "STATUS": "EXPLORATORY",
+        "FILE": "public/results/gap49e_quantum_cosmic_web.json",
+        "CONTENT_HASH": "0853309ca09755467477d9fe65cf8c2d1e8590ed425dc7d45c4c41eb19dc5717",
+        "FILE_SIZE": "1984",
+        "DESCRIPTION": "Quantum cosmic web \u2014 8/8 PASS",
+        "CATEGORY": "RESULT",
+        "PREV_HASH": "356a69ede927a8199d83d926ed6304bdc403092287f28fffd9f2e29b30ddb3e2",
+        "CHAIN ID": "GAP49-ANTIMATTER-SERIES-20260309-005"
+      }
+    },
+    {
+      "filename": "gap49f_antimatter_geometry.json.anchor",
+      "chain_id": "GAP49-ANTIMATTER-SERIES-20260309-006",
+      "hash": "a141cfb39a7278e37c9061e4799471af7dbdee2c2d91f5f5ee55e7e2a92ee7c7",
+      "timestamp": "2026-03-09T17:35:11Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "TIMESTAMP": "2026-03-09T00:00:00Z",
+        "STATUS": "EXPLORATORY",
+        "FILE": "public/results/gap49f_antimatter_geometry.json",
+        "CONTENT_HASH": "2522ec8636d2141529fab416bfdd6bf0a6c8e47aa43a24200ac6e92d7d612706",
+        "FILE_SIZE": "2938",
+        "DESCRIPTION": "Antimatter geometry \u2014 12/12 PASS",
+        "CATEGORY": "RESULT",
+        "PREV_HASH": "626e0b5fdb18664d46ddce980c26fc2cba28bef2a04363b050f88e285a0d1c48",
+        "CHAIN ID": "GAP49-ANTIMATTER-SERIES-20260309-006"
+      }
+    },
+    {
+      "filename": "gap49g_antimatter_boundary.json.anchor",
+      "chain_id": "GAP49-ANTIMATTER-SERIES-20260309-007",
+      "hash": "e2b30532e32be4d79ae8bcd44276a6ad79b15c3ad5a5489175d5e136cb4a9158",
+      "timestamp": "2026-03-09T17:35:11Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "TIMESTAMP": "2026-03-09T00:00:00Z",
+        "STATUS": "EXPLORATORY",
+        "FILE": "public/results/gap49g_antimatter_boundary.json",
+        "CONTENT_HASH": "9f8bf1212d461c86d38448d4487b67361daa805407316b9668c818a083515e34",
+        "FILE_SIZE": "2541",
+        "DESCRIPTION": "Antimatter boundary \u2014 10/10 PASS",
+        "CATEGORY": "RESULT",
+        "PREV_HASH": "a141cfb39a7278e37c9061e4799471af7dbdee2c2d91f5f5ee55e7e2a92ee7c7",
+        "CHAIN ID": "GAP49-ANTIMATTER-SERIES-20260309-007"
+      }
+    },
+    {
+      "filename": "gap49h_antimatter_recycling.json.anchor",
+      "chain_id": "GAP49-ANTIMATTER-SERIES-20260309-008",
+      "hash": "f2a16276a120eb002a17e78e678b5590196a95d124d8ff7ede64c13905969f32",
+      "timestamp": "2026-03-09T17:35:11Z",
+      "fields": {
+        "EVENT": "FILE_ANCHOR",
+        "TIMESTAMP": "2026-03-09T00:00:00Z",
+        "STATUS": "EXPLORATORY",
+        "FILE": "public/results/gap49h_antimatter_recycling.json",
+        "CONTENT_HASH": "13e6699a1faa09d24ed5b151a84d4fae87e2e86922bd91ae16811dd6166072d8",
+        "FILE_SIZE": "4601",
+        "DESCRIPTION": "Antimatter recycling \u2014 12/12 PASS",
+        "CATEGORY": "RESULT",
+        "PREV_HASH": "e2b30532e32be4d79ae8bcd44276a6ad79b15c3ad5a5489175d5e136cb4a9158",
+        "CHAIN ID": "GAP49-ANTIMATTER-SERIES-20260309-008"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-09T17:35:11.209235+00:00"
+}

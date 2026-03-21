@@ -1,0 +1,74 @@
+{
+  "script": "gap71_pascal_null_convergence",
+  "title": "Pascal Null Wall + tanh\u00b3 Universal Convergence",
+  "status": "DERIVED",
+  "passed": 24,
+  "failed": 0,
+  "total": 24,
+  "sierpinski_null": {
+    "row": 128,
+    "power_of_2": 7,
+    "d4_coefficients": [
+      128,
+      8128,
+      341376
+    ],
+    "d4_mod2": [
+      0,
+      0,
+      0
+    ],
+    "v2_depth": [
+      7,
+      6,
+      7
+    ],
+    "Z_max_below": 118,
+    "gap": 10,
+    "gap_is_C52": true
+  },
+  "block_capacity_42": {
+    "sequence": [
+      2,
+      10,
+      42,
+      170,
+      682,
+      2730
+    ],
+    "truth_pulse_iter": 2,
+    "truth_pulse_value": 42,
+    "diverges_past_Z_at_iter": 3
+  },
+  "tanh3_convergence": {
+    "attractor": 0.6420149920119997,
+    "seeds_tested": [
+      1,
+      6,
+      10,
+      42,
+      118,
+      128,
+      137,
+      1000,
+      1000000.0
+    ],
+    "max_spread_above_6": 3.033638050875531e-06,
+    "merge_by_iter_3": true
+  },
+  "ten_loop_break": {
+    "break_at_loop": 1,
+    "first_eval_finite": false,
+    "trajectory_start": [
+      6.0,
+      1.0
+    ]
+  },
+  "fixed_point_triangle": {
+    "tanh_fixed_point": 0,
+    "pascal_C_n_2_fixed_point": 3,
+    "sierpinski_null_wall": 128,
+    "interpretation": "All three say: bounded geometry is self-terminating"
+  },
+  "key_finding": "Pascal row 128 = 2^7 is a Sierpinski null: all d=4 binomial coefficients vanish mod 2. The periodic table (Z=118) lives below this wall. tanh converges universally in 3 iterations. The block capacity self-feeding reaches 42 at the third evaluation. BRT self-feeding saturates by loop 2. The universe is the first bite."
+}

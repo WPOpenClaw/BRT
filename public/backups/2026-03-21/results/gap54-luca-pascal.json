@@ -1,0 +1,65 @@
+{
+  "script": "gap54_luca_pascal.py",
+  "title": "The Genetic Code in Pascal's Triangle",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "exploratory",
+  "passed": 26,
+  "failed": 0,
+  "total": 26,
+  "results": {
+    "base_decomposition": {
+      "bases": 4,
+      "equals": "d (spacetime dimension)"
+    },
+    "codon_decomposition": {
+      "codons": 64,
+      "equals_1": "d\u00b3 = 4\u00b3 (triplet code)",
+      "equals_2": "2^C(4,2) = 2^6 (2 raised to simplex face count)"
+    },
+    "amino_acid_decomposition": {
+      "amino_acids": 20,
+      "equals": "C(C(4,2), 3) = C(6,3) (nested Pascal)"
+    },
+    "d_uniqueness": {
+      "d2": {
+        "amino": 0,
+        "codons": 8,
+        "viable": false
+      },
+      "d3": {
+        "amino": 1,
+        "codons": 27,
+        "viable": false
+      },
+      "d4": {
+        "amino": 20,
+        "codons": 64,
+        "viable": true,
+        "note": "LIFE"
+      },
+      "d5": {
+        "amino": 120,
+        "codons": 125,
+        "viable": false,
+        "note": "no redundancy"
+      },
+      "d6": {
+        "amino": 455,
+        "codons": 216,
+        "viable": false,
+        "note": "impossible"
+      }
+    },
+    "degeneracy": {
+      "dominant_class": "2-fold: 9 = (d-1)\u00b2 amino acids",
+      "4fold_class": "5 = d+1 (simplex vertices)",
+      "6fold_class": "3 = d-1 (spatial dimensions)",
+      "average": 3.05
+    },
+    "information": {
+      "bits_per_codon": 6,
+      "equals": "C(4,2) = faces of 4-simplex"
+    }
+  }
+}

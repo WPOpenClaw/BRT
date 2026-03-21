@@ -1,0 +1,90 @@
+{
+  "script": "gap100_frontier_closure.py",
+  "title": "The Frontier Map: What Separates Indicated from Proven",
+  "domain": "meta-analysis + frontier mapping + geometric insight",
+  "tier": "light",
+  "status": "DERIVED (frontier map) / EXPLORATORY (insights)",
+  "passed": 27,
+  "failed": 0,
+  "total": 27,
+  "insights": {
+    "1_residual_is_coupling": {
+      "claim": "log\u2081\u2080(M_Pl/M*) - 60 = log\u2081\u2080(137/90)",
+      "residual": 0.182008,
+      "log10_137_90": 0.182478,
+      "match_pct": 99.74,
+      "interpretation": "Hierarchy correction = fine structure constant / (Cell\u2082 \u00d7 simplex edges)"
+    },
+    "2_gh2_conjugacy": {
+      "claim": "G and H\u2080 are conjugate variables",
+      "constraint": "G\u00b7H\u2080\u00b2 = c\u2075/(C\u00b2\u00b7\u210f\u00b710\u00b9\u00b2\u2070)",
+      "log10_ratio": -0.364017,
+      "with_137_90_correction": 0.000939
+    },
+    "3_incidence_propagator": {
+      "claim": "13\u00d713 incidence matrix eigenvalues = propagator spectrum",
+      "distinct_eigenvalues": 3,
+      "eigenvalues": [
+        4.0,
+        1.7321,
+        -1.7321
+      ],
+      "interpretation": "3 eigenvalues \u2192 3 gauge sectors"
+    },
+    "4_bruhat_order": {
+      "claim": "Fermion mass assignment forced by Bruhat order on S\u2084",
+      "chain_length": 3,
+      "equals_n_gen": true,
+      "schubert_sizes": [
+        1,
+        4,
+        13,
+        40
+      ]
+    },
+    "5_omega_b_equals_r": {
+      "claim": "\u03a9_b tension = r (tensor-to-scalar ratio)",
+      "tension": 0.00348,
+      "r_prediction": 0.0035,
+      "corrected_omega_b": 0.0519,
+      "corrected_error_pct": 6.8
+    },
+    "6_pascal_feynman": {
+      "claim": "Pascal loop at 42 IS the 1-loop Feynman diagram",
+      "viable_caps": [
+        2,
+        10,
+        42
+      ],
+      "uv_finite": true,
+      "tanh_regulator": "tanh(\u221e) = 1, no renormalization needed"
+    }
+  },
+  "frontier": {
+    "G (Newton)": {
+      "gap": "1 constraint, 2 unknowns",
+      "closure": "Prove residual = log\u2081\u2080(137/90) exactly",
+      "evidence": "0.26% match (gap98)"
+    },
+    "H\u2080 (Hubble)": {
+      "gap": "G-H\u2080 conjugacy",
+      "closure": "Second constraint or derive t\u2080",
+      "evidence": "Conjugate pair \u2014 feature, not bug"
+    },
+    "Fermion masses": {
+      "gap": "Pattern \u2192 derivation",
+      "closure": "Prove Bruhat order forces assignment",
+      "evidence": "All 9 within 5%, 5 within 1%"
+    },
+    "Feynman rules": {
+      "gap": "Kinematics only",
+      "closure": "Diagonalize incidence matrix",
+      "evidence": "3 eigenvalues = 3 gauge sectors"
+    },
+    "\u03a9_b tension": {
+      "gap": "7.2% discrepancy",
+      "closure": "Show tension = r correction",
+      "evidence": "Tension \u2248 r = 0.0035"
+    }
+  }
+}

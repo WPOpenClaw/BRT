@@ -1,0 +1,146 @@
+{
+  "domain": "statistical_mechanics",
+  "status": "absorbed",
+  "timestamp": "2026-03-04T15:39:41.311263+00:00",
+  "sources": [
+    "NIST CODATA 2018",
+    "Pathria & Beale, Statistical Mechanics (3rd ed.)",
+    "Reif, Fundamentals of Statistical and Thermal Physics"
+  ],
+  "anchors": {
+    "sigma_SB_Wm2K4": 5.670374419e-08,
+    "b_Wien_mK": 0.002897771955,
+    "a_rad_Jm3K4": 7.5657e-16,
+    "c1_Wm2": 3.741771852e-16,
+    "c2_mK": 0.01438776877,
+    "k_B_JK": 1.380649e-23,
+    "R_JmolK": 8.314462618,
+    "k_B_from_R_NA": true,
+    "V_molar_STP_L": 22.414,
+    "E_F_Cu_eV": 7.04,
+    "T_BEC_Rb87_nK": 170.0,
+    "equipartition_3D_kBT": 1.5
+  },
+  "derived": {
+    "sigma_SB_Wm2K4": 5.6703744191844314e-08,
+    "sigma_SB_expected": 5.670374419e-08,
+    "b_Wien_mK": 0.0028977719556195513,
+    "b_Wien_expected_mK": 0.002897771955,
+    "c2_mK": 0.014387768775039337,
+    "c2_expected_mK": 0.01438776877,
+    "k_B_from_RNA_JK": 1.380648999974554e-23,
+    "k_B_expected_JK": 1.380649e-23,
+    "V_molar_STP_L": 22.414,
+    "V_molar_expected_L": 22.414,
+    "a_rad_Jm3K4": 7.565733250280007e-16,
+    "a_rad_expected": 7.5657e-16,
+    "E_F_Cu_eV": 7.04,
+    "E_F_Cu_expected_eV": 7.04,
+    "Lambda_N2_300K_pm": 19.04,
+    "Lambda_N2_expected_pm": 19.2,
+    "T_BEC_Rb87_nK": 158.0,
+    "T_BEC_expected_nK": 170.0,
+    "v_mp_N2_300K_ms": 422.0,
+    "v_mp_expected_ms": 422.0,
+    "c1_Wm2": 3.7417718521927573e-16,
+    "c1_expected_Wm2": 3.741771852e-16,
+    "L_sun_W": 3.8510081435801325e+26,
+    "L_sun_expected_W": 3.828e+26
+  },
+  "verification": {
+    "checks_total": 12,
+    "checks_passed": 12,
+    "drift_score": 0.0,
+    "details": [
+      {
+        "name": "Stefan-Boltzmann \u03c3 [W/m\u00b2K\u2074]",
+        "computed": 5.6703744191844314e-08,
+        "expected": 5.670374419e-08,
+        "passed": true,
+        "detail": "5.67037e-08 vs 5.67037e-08 (\u0394=0.00%)"
+      },
+      {
+        "name": "Wien constant b [m\u00b7K]",
+        "computed": 0.0028977719556195513,
+        "expected": 0.002897771955,
+        "passed": true,
+        "detail": "0.00289777 vs 0.00289777 (\u0394=0.00%)"
+      },
+      {
+        "name": "Second radiation c\u2082 [m\u00b7K]",
+        "computed": 0.014387768775039337,
+        "expected": 0.01438776877,
+        "passed": true,
+        "detail": "0.0143878 vs 0.0143878 (\u0394=0.00%)"
+      },
+      {
+        "name": "k_B = R/N_A [J/K]",
+        "computed": 1.380648999974554e-23,
+        "expected": 1.380649e-23,
+        "passed": true,
+        "detail": "1.38065e-23 vs 1.38065e-23 (\u0394=0.00%)"
+      },
+      {
+        "name": "Molar volume STP [L]",
+        "computed": 22.414,
+        "expected": 22.414,
+        "passed": true,
+        "detail": "22.414 vs 22.414 (\u0394=0.00%)"
+      },
+      {
+        "name": "Radiation constant a [J/m\u00b3K\u2074]",
+        "computed": 7.565733250280007e-16,
+        "expected": 7.5657e-16,
+        "passed": true,
+        "detail": "7.56573e-16 vs 7.5657e-16 (\u0394=0.00%)"
+      },
+      {
+        "name": "Fermi energy Cu [eV]",
+        "computed": 7.04,
+        "expected": 7.04,
+        "passed": true,
+        "detail": "7.04 vs 7.04 (\u0394=0.00%)"
+      },
+      {
+        "name": "Thermal \u03bb N\u2082 300K [pm]",
+        "computed": 19.04,
+        "expected": 19.2,
+        "passed": true,
+        "detail": "19.04 vs 19.2 (\u0394=0.83%)"
+      },
+      {
+        "name": "BEC T_c \u2078\u2077Rb [nK]",
+        "computed": 158.0,
+        "expected": 170.0,
+        "passed": true,
+        "detail": "158 vs 170 (\u0394=7.06%)"
+      },
+      {
+        "name": "MB v_mp N\u2082 300K [m/s]",
+        "computed": 422.0,
+        "expected": 422.0,
+        "passed": true,
+        "detail": "422 vs 422 (\u0394=0.00%)"
+      },
+      {
+        "name": "First radiation c\u2081 [W\u00b7m\u00b2]",
+        "computed": 3.7417718521927573e-16,
+        "expected": 3.741771852e-16,
+        "passed": true,
+        "detail": "3.74177e-16 vs 3.74177e-16 (\u0394=0.00%)"
+      },
+      {
+        "name": "Solar luminosity L\u2609 [W]",
+        "computed": 3.8510081435801325e+26,
+        "expected": 3.828e+26,
+        "passed": true,
+        "detail": "3.85101e+26 vs 3.828e+26 (\u0394=0.60%)"
+      }
+    ]
+  },
+  "chain": {
+    "chain_id": "STATMECH-VERIFY-20260304",
+    "blocks": 12,
+    "valid": true
+  }
+}

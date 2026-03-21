@@ -1,6 +1,6 @@
 {
   "script": "gap177_reanchor_truth_library.py",
-  "timestamp_utc": "2026-03-21T12:18:15Z",
+  "timestamp_utc": "2026-03-21T13:14:22Z",
   "chain_id": "BRT-SCIENCE-VERIFY-20260321",
   "claims_total": 64,
   "verdicts": {
@@ -94,14 +94,14 @@
       "name": "\u03a9_\u039b (dark energy density)",
       "brt_value": 0.6875,
       "brt_formula": "11/16 = 0.6875",
-      "ref_value": 0.6889,
-      "ref_source": "Planck 2018",
+      "ref_value": 0.6847,
+      "ref_source": "Planck 2018 (1-\u03a9_m, \u03a9_m=0.3153\u00b10.0073)",
       "category": "cosmology",
       "status": "DERIVED",
       "gap": "gap78",
       "verdict": "CONFIRMED",
-      "error_pct": 0.2032,
-      "detail": "BRT=0.6875 ref=0.6889 err=0.203% (tol=0.5%)"
+      "error_pct": 0.4089,
+      "detail": "BRT=0.6875 ref=0.6847 err=0.409% (tol=0.5%)"
     },
     {
       "name": "\u03a9_m (matter density)",
@@ -237,14 +237,14 @@
       "name": "\u03b8\u2082\u2083 atmospheric angle (\u00b0)",
       "brt_value": 49.42,
       "brt_formula": "arcsin(\u221a(15/26))",
-      "ref_value": 48.49,
-      "ref_source": "NuFIT 6.0 (NO)",
+      "ref_value": 48.5,
+      "ref_source": "NuFIT 6.0 (NO, sin\u00b2\u03b8\u2082\u2083=0.561)",
       "category": "pmns",
       "status": "DERIVED",
       "gap": "gap92",
       "verdict": "CONFIRMED",
-      "error_pct": 1.9179,
-      "detail": "BRT=49.42 ref=48.49 err=1.918% (tol=2.5%)"
+      "error_pct": 1.8969,
+      "detail": "BRT=49.42 ref=48.5 err=1.897% (tol=2.5%)"
     },
     {
       "name": "\u03b8\u2081\u2083 reactor angle (\u00b0)",
@@ -261,7 +261,7 @@
     },
     {
       "name": "\u03b4_CP (\u00b0)",
-      "brt_value": 198.5,
+      "brt_value": 198.46,
       "brt_formula": "\u03c0 + 4\u03c0/39 = 198.46\u00b0",
       "ref_value": 177.0,
       "ref_source": "NuFIT 6.0 (NO, \u00b120\u00b0)",
@@ -269,8 +269,8 @@
       "status": "DERIVED",
       "gap": "gap122",
       "verdict": "CONFIRMED",
-      "error_pct": 12.1469,
-      "detail": "BRT=198.5 ref=177 err=12.147% (tol=15.0%)"
+      "error_pct": 12.1243,
+      "detail": "BRT=198.46 ref=177 err=12.124% (tol=15.0%)"
     },
     {
       "name": "\u03a3m_\u03bd (eV)",
@@ -354,14 +354,14 @@
       "name": "m_top (GeV)",
       "brt_value": 174.10383166375172,
       "brt_formula": "v/\u221a2",
-      "ref_value": 172.69,
-      "ref_source": "PDG 2024",
+      "ref_value": 172.57,
+      "ref_source": "PDG 2024 (world average)",
       "category": "mass",
       "status": "DERIVED",
       "gap": "gap72",
       "verdict": "CONFIRMED",
-      "error_pct": 0.8187,
-      "detail": "BRT=174.104 ref=172.69 err=0.819% (tol=1.0%)"
+      "error_pct": 0.8888,
+      "detail": "BRT=174.104 ref=172.57 err=0.889% (tol=1.0%)"
     },
     {
       "name": "m_charm (GeV)",

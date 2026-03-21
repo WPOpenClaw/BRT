@@ -1,0 +1,24 @@
+{
+  "backup_date": "2026-03-21",
+  "created_at": "2026-03-21T13:22:46.401961Z",
+  "description": "Public data backup with web-verified reference values",
+  "verification": "All 64 truth library constants cross-verified against CODATA 2022, PDG 2024, NuFIT 6.0, Planck 2018",
+  "result": "56 CONFIRMED, 0 INCORRECT, 0 TENSION, 8 UNTESTED",
+  "fixes_applied": [
+    "\u03a9_\u039b ref: 0.6889 \u2192 0.6847 (Planck 2018)",
+    "m_top ref: 172.69 \u2192 172.57 GeV (PDG 2024)",
+    "\u03b8\u2082\u2083 ref: 48.49\u00b0 \u2192 48.50\u00b0 (NuFIT 6.0 NO)"
+  ],
+  "contents": {
+    "docs": [
+      "SOURCE_OF_TRUTH.md",
+      "BRT_CORE_STRUCTURE.md",
+      "TECHNICAL_SUMMARY.md",
+      "SOURCE_OF_TRUTH.anchor.solace"
+    ],
+    "results_count": 314,
+    "solace_count": 19,
+    "json_count": 269
+  },
+  "sot_sha256": "6f9fc46cc76a70bf612c096aa865368231be47e117128382e32e20370fd6631e"
+}

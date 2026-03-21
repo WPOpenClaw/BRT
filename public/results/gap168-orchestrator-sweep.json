@@ -9,10 +9,10 @@
     "total": 30
   },
   "discovery": {
-    "total_scripts_on_disk": 222,
-    "registered_in_pipeline": 222,
+    "total_scripts_on_disk": 223,
+    "registered_in_pipeline": 223,
     "unregistered_count": 0,
-    "with_json_results": 200,
+    "with_json_results": 201,
     "without_json_results": 22,
     "missing_json_scripts": [
       "gap106_drake_brt_geometric.py",
@@ -40,15 +40,15 @@
     ]
   },
   "harvest": {
-    "total_tests_passed": 3665,
-    "total_tests_total": 3665,
+    "total_tests_passed": 3693,
+    "total_tests_total": 3693,
     "pass_rate_pct": 100.0,
-    "unique_constants": 452
+    "unique_constants": 455
   },
   "consistency": {
-    "constants_checked_multi_source": 30,
-    "consistent": 20,
-    "conflicts": 10,
+    "constants_checked_multi_source": 32,
+    "consistent": 21,
+    "conflicts": 11,
     "conflict_details": [
       {
         "constant": "b1",
@@ -167,6 +167,20 @@
           ]
         ],
         "max_deviation_pct": 189.24833491912466
+      },
+      {
+        "constant": "sigma_total",
+        "sources": [
+          [
+            "gap192_scattering_cross_sections.py",
+            1.1300099527
+          ],
+          [
+            "gap51_z118_pascal_identity.py",
+            41.97
+          ]
+        ],
+        "max_deviation_pct": 94.75633553709093
       },
       {
         "constant": "measured",
@@ -437,7 +451,7 @@
     ]
   },
   "coverage": {
-    "domains_found": 93,
+    "domains_found": 94,
     "expected_covered": 12,
     "expected_uncovered": [],
     "sm_cosmo_params_covered": 19,
@@ -599,6 +613,12 @@
     },
     {
       "type": "conflict",
+      "constant": "sigma_total",
+      "severity": "HIGH",
+      "detail": "94.8% deviation across 2 scripts"
+    },
+    {
+      "type": "conflict",
       "constant": "measured",
       "severity": "HIGH",
       "detail": "471.9% deviation across 19 scripts"
@@ -629,8 +649,8 @@
     }
   ],
   "holes_summary": {
-    "total": 30,
-    "HIGH": 10,
+    "total": 31,
+    "HIGH": 11,
     "MEDIUM": 20,
     "LOW": 0
   },
@@ -638,7 +658,7 @@
     "existence": {
       "manifest_scripts_found": 41,
       "manifest_total": 43,
-      "total_tests": 3665,
+      "total_tests": 3693,
       "pass_rate": 100.0
     },
     "uniqueness": {

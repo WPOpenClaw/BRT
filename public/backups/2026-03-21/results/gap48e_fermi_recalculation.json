@@ -1,0 +1,118 @@
+{
+  "script": "gap48e_fermi_recalculation.py",
+  "domain": "astrobiology + galaxies + multi-domain",
+  "status": "exploratory",
+  "validated_by": "HabCat (17,129 stars) + SPARC (129 galaxies) + dual \u03c3 equation",
+  "habcat_validation": {
+    "n_targets": 17129,
+    "frac_in_brt_zone": 1.0,
+    "fgk_fraction": 0.9292,
+    "spectral_distribution": {
+      "F": 7445,
+      "G": 6753,
+      "K": 1719,
+      "M": 1194,
+      "A": 18,
+      "OB": 0
+    }
+  },
+  "triple_coincidence_53pct": {
+    "sparc_density_fraction": 0.5349,
+    "sun_habcat_percentile": 0.534,
+    "sigma_space_fraction": 0.5305,
+    "max_deviation_pct": 0.44
+  },
+  "measured_terms": {
+    "R_star": 3.3,
+    "R_star_zone": 1.2463537614646196,
+    "f_planets": 0.5,
+    "eta_earth_weighted": 0.221215482515033,
+    "eta_earth_old": 0.2,
+    "f_zone": 0.37768295801958174,
+    "f_metal_retention": 0.8,
+    "f_time_for_life": 0.6
+  },
+  "brt_zone": {
+    "r_inner_kpc": 4.76,
+    "r_outer_kpc": 11.0,
+    "fraction_of_disk": 0.37768295801958174,
+    "validated": true
+  },
+  "milky_way": {
+    "stars_in_zone": 37768295801.958176,
+    "habitable_planets_validated": 4177465889.800337,
+    "habitable_planets_old": 3776829580.195818,
+    "change_pct": 10.60774125751649,
+    "old_enough_for_life": 2506479533.880202
+  },
+  "spacing": {
+    "zone_average_ly": 14.548281930503837,
+    "local_near_sun_ly": 33.72399884964351
+  },
+  "universe": {
+    "accel_branch_galaxies": 930232558139.5349,
+    "habitable_planets_estimate": 2.331608868725769e+21
+  },
+  "search_volume_reduction": {
+    "galaxy_filter": 2.15,
+    "radial_filter": 2.591764784502108,
+    "combined": 5.572294286679533,
+    "C42_match_pct": 7.128428555341119
+  },
+  "scenarios": [
+    {
+      "name": "Rare Earth",
+      "f_bio": 0.01,
+      "f_i": 0.01,
+      "f_c": 0.01,
+      "L": 100,
+      "N_brt": 1.3785637436341108e-05,
+      "N_standard": 3.3e-05,
+      "ratio": 0.41774658898003353
+    },
+    {
+      "name": "Moderate",
+      "f_bio": 0.1,
+      "f_i": 0.01,
+      "f_c": 0.1,
+      "L": 1000,
+      "N_brt": 0.01378563743634111,
+      "N_standard": 0.033,
+      "ratio": 0.41774658898003364
+    },
+    {
+      "name": "Optimistic",
+      "f_bio": 0.5,
+      "f_i": 0.1,
+      "f_c": 0.1,
+      "L": 10000,
+      "N_brt": 6.892818718170555,
+      "N_standard": 16.500000000000004,
+      "ratio": 0.41774658898003353
+    },
+    {
+      "name": "Very optimistic",
+      "f_bio": 1.0,
+      "f_i": 0.5,
+      "f_c": 0.2,
+      "L": 100000,
+      "N_brt": 1378.563743634111,
+      "N_standard": 3300.0,
+      "ratio": 0.41774658898003364
+    }
+  ],
+  "seti_priorities": {
+    "tier_1": "G-type within 50 pc at R~8 kpc",
+    "tier_2": "FGK within 100 pc in BRT zone",
+    "tier_3": "HabCat anticenter hemisphere",
+    "tier_4": "Full HabCat catalog"
+  },
+  "dual_sigma_at_sun": {
+    "sigma_space_sun": 0.332828,
+    "sigma_time_sun": 0.627336,
+    "regime_sun": "accel (time-dominated)",
+    "sigma_ratio": 1.8849
+  },
+  "tests_passed": 10,
+  "total_tests": 10
+}

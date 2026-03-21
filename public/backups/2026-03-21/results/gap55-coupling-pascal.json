@@ -1,0 +1,64 @@
+{
+  "script": "gap55_coupling_pascal.py",
+  "title": "Coupling Constants from Pascal Windows",
+  "subtitle": "Claude geometry + Grok insight",
+  "domain": "multi-domain",
+  "tier": "light",
+  "status": "exploratory",
+  "passed": 23,
+  "failed": 0,
+  "total": 23,
+  "results": {
+    "fine_structure": {
+      "formula": "1/\u03b1 = Block(34) - 1 = 2(2\u00d734+1) - 1 = 137",
+      "pascal_value": 137,
+      "measured": 137.035999,
+      "error_pct": 0.0263,
+      "route_convergence": "Also C(17,2)+1 = 137 (gap53)",
+      "glue_correction": "Same -1 as d=6 composite vertex"
+    },
+    "strong_coupling": {
+      "formula": "\u03b1_s = 1/(C(6,2) - C(4,2)) = 1/9",
+      "pascal_value": 0.111111,
+      "measured": 0.1179,
+      "raw_error_pct": 5.8,
+      "after_running_pct": 0.2,
+      "running_scale": "\u03b1_s = 1/9 at Q \u2248 139 GeV",
+      "geometric_beta": "b\u2080 = C(4,2)+C(5,2)//2 - 2n_f/3 = 23/3",
+      "residual_closed": "5.8% raw \u2192 0.2% after 1-loop"
+    },
+    "generations": {
+      "formula": "N_gen = C(4,2)/2 = 3",
+      "pascal_value": 3,
+      "measured": 3,
+      "lep_constraint": "N_\u03bd = 2.984 \u00b1 0.008"
+    },
+    "weinberg_angle": {
+      "formula": "sin\u00b2\u03b8_W = N_gen/(2^d - N_gen) = 3/13",
+      "pascal_value": 0.2307692,
+      "measured": 0.23122,
+      "error_pct": 0.195,
+      "source": "gap58 d=4 derivation"
+    },
+    "convergence": {
+      "alpha_two_routes": "C(17,2)+1 = Block(34)-1 = 137",
+      "principle": "Multiple independent Pascal decompositions converge"
+    },
+    "d4_uniqueness_identities": {
+      "identity_A": "d\u00b2 = 2^d (solutions: d=2,4)",
+      "identity_B": "C(d,2)/2 + 1 = d (solutions: d=1,4)",
+      "intersection": "d=4 unique",
+      "underpins": [
+        "gap55 (\u03b1_s)",
+        "gap56 (1/\u03b1)",
+        "gap57 (G_F)",
+        "gap58 (sin\u00b2\u03b8_W)"
+      ]
+    },
+    "open_questions": [
+      "No mechanism selects l=34 specifically",
+      "Glue correction at l=34 not justified from simplicial geometry",
+      "GeV coincidences are unit-dependent"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "script": "gap1_integral.py",
+  "domain": "cosmology",
+  "status": "derived",
+  "parameters": {
+    "Omega_m": 0.315,
+    "Omega_L": 0.685,
+    "alpha": 0.03,
+    "beta_optimal": 0.9829
+  },
+  "C_derivation": {
+    "C_obs": 5.7735,
+    "C_holo": 6.14,
+    "C_gamma": 5.9737,
+    "gamma_immirzi": 0.2375329572
+  },
+  "j0_analysis": {
+    "j0_dl0": 1,
+    "alpha_k_dl0": 0.875,
+    "C_dl0": 5.5879,
+    "error_pct_dl0": -3.2,
+    "j0_required_for_exact_C": 1.9
+  },
+  "finding": "Pade[1,1] matches sigma(z) to <0.1%. C_gamma=5.77 from holographic+Immirzi. j0=1 in Dl=0 gives C=5.59 (3.2% low)."
+}

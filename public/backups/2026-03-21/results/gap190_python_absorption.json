@@ -1,0 +1,28 @@
+{
+  "script": "gap190_python_absorption.py",
+  "title": "Python Language Structural Absorption",
+  "domain": "computation + language_structure",
+  "tier": "light",
+  "status": "DERIVED/PHENOMENOLOGICAL",
+  "passed": 28,
+  "failed": 0,
+  "total": 28,
+  "key_results": {
+    "ascii_128_equals_2_to_d_obs": true,
+    "null_bit_127_128": true,
+    "primitive_types_equals_d": true,
+    "numeric_types_equals_N_gen": true,
+    "arithmetic_ops_equals_2_to_d_minus_1": true,
+    "comparison_ops_equals_C42": true,
+    "bitwise_ops_equals_C42": true,
+    "total_core_ops_equals_C_C42_3": true,
+    "float_mantissa_52_equals_d_times_PG": true,
+    "pep8_indent_equals_d": true,
+    "exception_depth_equals_d": true,
+    "structural_matches": 12,
+    "structural_total": 12
+  },
+  "glyph_table_size": 23,
+  "measured_compression": 1.5,
+  "sha256": "34696ebe6d30c432affe835cd27bd89847a9bc7980d8d52fa16db9d8ee6b2e96"
+}

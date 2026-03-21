@@ -1,0 +1,435 @@
+{
+  "script": "gap31f_silicon_full.py",
+  "status": "EXPLORATORY",
+  "timestamp": "20260310T212301",
+  "n_constants": 74,
+  "n_domains": 10,
+  "domains": [
+    "Astrophysics",
+    "Atomic",
+    "Bonding",
+    "Compound",
+    "Crystal",
+    "Geology",
+    "Material",
+    "Nuclear",
+    "Semiconductor",
+    "Spectroscopy"
+  ],
+  "glyph_similarity": {
+    "Si-C": 0.9748772636570735,
+    "Si-Fe": 0.9209585832037681,
+    "C-Fe": 0.9142304839745454
+  },
+  "rotation_null": {
+    "Si-C": {
+      "observed": 0.974877,
+      "null_mean": 0.000337,
+      "null_std": 0.151132,
+      "z_score": 6.448,
+      "p_value": 0.0
+    },
+    "Si-Fe": {
+      "observed": 0.920959,
+      "null_mean": 0.000337,
+      "null_std": 0.151132,
+      "z_score": 6.092,
+      "p_value": 0.0
+    },
+    "C-Fe": {
+      "observed": 0.91423,
+      "null_mean": 0.000337,
+      "null_std": 0.151132,
+      "z_score": 6.047,
+      "p_value": 0.0
+    }
+  },
+  "anchors": {
+    "passed": 12,
+    "total": 12
+  },
+  "multi_tolerance_shuffle": {
+    "Si_0.005": {
+      "real_count": 1896,
+      "shuffled_mean": 1896.77,
+      "shuffled_std": 14.1,
+      "z_score": -0.054,
+      "p_value": 0.544,
+      "n_trials": 500
+    },
+    "C_0.005": {
+      "real_count": 1966,
+      "shuffled_mean": 1968.3,
+      "shuffled_std": 12.1,
+      "z_score": -0.19,
+      "p_value": 0.588,
+      "n_trials": 500
+    },
+    "Fe_0.005": {
+      "real_count": 221,
+      "shuffled_mean": 214.96,
+      "shuffled_std": 4.41,
+      "z_score": 1.369,
+      "p_value": 0.1015,
+      "n_trials": 2000
+    },
+    "Si_0.0025": {
+      "real_count": 1035,
+      "shuffled_mean": 1052.87,
+      "shuffled_std": 11.46,
+      "z_score": -1.56,
+      "p_value": 0.944,
+      "n_trials": 500
+    },
+    "C_0.0025": {
+      "real_count": 1134,
+      "shuffled_mean": 1162.56,
+      "shuffled_std": 11.51,
+      "z_score": -2.482,
+      "p_value": 0.986,
+      "n_trials": 500
+    },
+    "Fe_0.0025": {
+      "real_count": 118,
+      "shuffled_mean": 114.67,
+      "shuffled_std": 3.65,
+      "z_score": 0.911,
+      "p_value": 0.217,
+      "n_trials": 2000
+    },
+    "Si_0.001": {
+      "real_count": 495,
+      "shuffled_mean": 506.92,
+      "shuffled_std": 9.46,
+      "z_score": -1.259,
+      "p_value": 0.898,
+      "n_trials": 500
+    },
+    "C_0.001": {
+      "real_count": 627,
+      "shuffled_mean": 659.75,
+      "shuffled_std": 8.96,
+      "z_score": -3.654,
+      "p_value": 1.0,
+      "n_trials": 500
+    },
+    "Fe_0.001": {
+      "real_count": 58,
+      "shuffled_mean": 55.07,
+      "shuffled_std": 2.66,
+      "z_score": 1.102,
+      "p_value": 0.184,
+      "n_trials": 2000
+    }
+  },
+  "convergence_bootstrap": {
+    "Si": {
+      "mean": 2.2097,
+      "std": 0.3332,
+      "ci_2.5": 1.6548,
+      "ci_97.5": 2.9588,
+      "median": 2.1707,
+      "frac_positive": 1.0,
+      "n_boots": 1000,
+      "layer_sizes": [
+        24,
+        49,
+        74
+      ]
+    },
+    "C": {
+      "mean": 2.2125,
+      "std": 0.3289,
+      "ci_2.5": 1.6422,
+      "ci_97.5": 2.9378,
+      "median": 2.1817,
+      "frac_positive": 1.0,
+      "n_boots": 1000,
+      "layer_sizes": [
+        24,
+        49,
+        74
+      ]
+    },
+    "Fe": {
+      "mean": 2.7657,
+      "std": 1.8633,
+      "ci_2.5": 1.2775,
+      "ci_97.5": 5.5084,
+      "median": 2.4311,
+      "frac_positive": 1.0,
+      "n_boots": 1000,
+      "layer_sizes": [
+        8,
+        16,
+        25
+      ]
+    }
+  },
+  "lodo": {
+    "Si": [
+      {
+        "dropped": "Astrophysics",
+        "n_dropped": 5,
+        "n_remaining": 69,
+        "ci": 2.7724
+      },
+      {
+        "dropped": "Atomic",
+        "n_dropped": 8,
+        "n_remaining": 66,
+        "ci": 3.0556
+      },
+      {
+        "dropped": "Bonding",
+        "n_dropped": 9,
+        "n_remaining": 65,
+        "ci": 2.7206
+      },
+      {
+        "dropped": "Compound",
+        "n_dropped": 5,
+        "n_remaining": 69,
+        "ci": 2.8621
+      },
+      {
+        "dropped": "Crystal",
+        "n_dropped": 8,
+        "n_remaining": 66,
+        "ci": 2.7333
+      },
+      {
+        "dropped": "Geology",
+        "n_dropped": 7,
+        "n_remaining": 67,
+        "ci": 2.9201
+      },
+      {
+        "dropped": "Material",
+        "n_dropped": 6,
+        "n_remaining": 68,
+        "ci": 2.8898
+      },
+      {
+        "dropped": "Nuclear",
+        "n_dropped": 10,
+        "n_remaining": 64,
+        "ci": 3.2811
+      },
+      {
+        "dropped": "Semiconductor",
+        "n_dropped": 10,
+        "n_remaining": 64,
+        "ci": 2.7242
+      },
+      {
+        "dropped": "Spectroscopy",
+        "n_dropped": 6,
+        "n_remaining": 68,
+        "ci": 3.0889
+      }
+    ],
+    "C": [
+      {
+        "dropped": "Astrophysics",
+        "n_dropped": 5,
+        "n_remaining": 69,
+        "ci": 2.8652
+      },
+      {
+        "dropped": "Atomic",
+        "n_dropped": 6,
+        "n_remaining": 68,
+        "ci": 3.6968
+      },
+      {
+        "dropped": "Biochemistry",
+        "n_dropped": 5,
+        "n_remaining": 69,
+        "ci": 3.0993
+      },
+      {
+        "dropped": "Bonding",
+        "n_dropped": 9,
+        "n_remaining": 65,
+        "ci": 3.6257
+      },
+      {
+        "dropped": "Fullerene",
+        "n_dropped": 11,
+        "n_remaining": 63,
+        "ci": 3.2936
+      },
+      {
+        "dropped": "Geometry",
+        "n_dropped": 7,
+        "n_remaining": 67,
+        "ci": 3.3042
+      },
+      {
+        "dropped": "Graphene",
+        "n_dropped": 4,
+        "n_remaining": 70,
+        "ci": 2.9568
+      },
+      {
+        "dropped": "Lattice",
+        "n_dropped": 8,
+        "n_remaining": 66,
+        "ci": 3.325
+      },
+      {
+        "dropped": "Nuclear",
+        "n_dropped": 7,
+        "n_remaining": 67,
+        "ci": 3.3144
+      },
+      {
+        "dropped": "Organic",
+        "n_dropped": 6,
+        "n_remaining": 68,
+        "ci": 3.3865
+      },
+      {
+        "dropped": "Spectroscopy",
+        "n_dropped": 6,
+        "n_remaining": 68,
+        "ci": 3.4404
+      }
+    ],
+    "Fe": [
+      {
+        "dropped": "Astrophysics",
+        "n_dropped": 2,
+        "n_remaining": 23,
+        "ci": 54.6957
+      },
+      {
+        "dropped": "Biochemistry",
+        "n_dropped": 2,
+        "n_remaining": 23,
+        "ci": 55.3043
+      },
+      {
+        "dropped": "Ferromagnetism",
+        "n_dropped": 3,
+        "n_remaining": 22,
+        "ci": 47.6818
+      },
+      {
+        "dropped": "Ionization",
+        "n_dropped": 2,
+        "n_remaining": 23,
+        "ci": 55.913
+      },
+      {
+        "dropped": "Materials",
+        "n_dropped": 2,
+        "n_remaining": 23,
+        "ci": 54.6957
+      },
+      {
+        "dropped": "Mossbauer",
+        "n_dropped": 1,
+        "n_remaining": 24,
+        "ci": 12.8667
+      },
+      {
+        "dropped": "Nuclear",
+        "n_dropped": 6,
+        "n_remaining": 19,
+        "ci": 5.2256
+      },
+      {
+        "dropped": "Phases",
+        "n_dropped": 2,
+        "n_remaining": 23,
+        "ci": 51.9565
+      },
+      {
+        "dropped": "Solid_State",
+        "n_dropped": 4,
+        "n_remaining": 21,
+        "ci": 11.4167
+      },
+      {
+        "dropped": "Stellar",
+        "n_dropped": 1,
+        "n_remaining": 24,
+        "ci": 12.8667
+      }
+    ]
+  },
+  "mass_controlled_binding": {
+    "C/Fe": {
+      "observed_ratio": 0.873702,
+      "target": 0.875,
+      "observed_error_pct": 0.1484,
+      "p_better_or_equal": 0.34,
+      "null_median_error_pct": 2.8072
+    },
+    "Si/Fe": {
+      "observed_ratio": 0.961025,
+      "target": 0.9375,
+      "observed_error_pct": 2.5094,
+      "p_better_or_equal": 0.6667,
+      "null_median_error_pct": 2.5094
+    },
+    "Si/C": {
+      "observed_ratio": 1.099947,
+      "target": 1.125,
+      "observed_error_pct": 2.227,
+      "p_better_or_equal": 0.3359,
+      "null_median_error_pct": 4.4893
+    }
+  },
+  "alpha_k_enrichment": {
+    "observed_pairs": 10,
+    "n_nuclei": 11,
+    "uniform_null": {
+      "null_mean": 10.0,
+      "null_std": 0.0,
+      "z": 0.0,
+      "p": 1.0
+    },
+    "process_stratified_null": {
+      "null_mean": 10.0,
+      "null_std": 0.0,
+      "z": 0.0,
+      "p": 1.0
+    }
+  },
+  "persistence": {
+    "Si": {
+      "n_points": 44,
+      "H0_features": 44,
+      "H0_max_persistence": 1.006374,
+      "H1_features": 0,
+      "H1_max_persistence": 0,
+      "note": "gtda not installed \u2014 H0 only (MST fallback)"
+    },
+    "C": {
+      "n_points": 44,
+      "H0_features": 44,
+      "H0_max_persistence": 1.009063,
+      "H1_features": 0,
+      "H1_max_persistence": 0,
+      "note": "gtda not installed \u2014 H0 only (MST fallback)"
+    },
+    "Fe": {
+      "n_points": 44,
+      "H0_features": 44,
+      "H0_max_persistence": 1.023141,
+      "H1_features": 0,
+      "H1_max_persistence": 0,
+      "note": "gtda not installed \u2014 H0 only (MST fallback)"
+    }
+  },
+  "bottleneck_distances": {
+    "Si-C": 0.002689,
+    "Si-Fe": 0.016767,
+    "C-Fe": 0.014078
+  },
+  "finding": "Silicon full pipeline (74 constants, 10 domains):\n  Triad cosines: Si-C=0.975, Si-Fe=0.921, C-Fe=0.914 (mean=0.937)\n  Rotation null: all cosines z > 6 (p < 0.0000)\n  Bootstrap CI: Si [+1.65, +2.96], P(>0) = 100%\n  Mass-controlled binding: C/Fe p=0.3400, Si/Fe p=0.6667\n  Alpha_k enrichment: 10 pairs, uniform z=+0.0, stratified z=+0.0\n  Persistence: Si H1=0, C H1=0, Fe H1=0\n  Anchors: 12/12 pass",
+  "wall_clock_s": 138.7
+}

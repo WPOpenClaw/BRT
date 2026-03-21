@@ -1,0 +1,118 @@
+{
+  "script": "gap123_matter_replicator_energy.py",
+  "status": "EXPLORATORY",
+  "description": "Matter replicator energy budget from d=4 geometry",
+  "passed": 42,
+  "failed": 0,
+  "total": 42,
+  "energy_budget": {
+    "Vacuum geometry": {
+      "gap": "gap96",
+      "energy_gev": 1.22e+19,
+      "compressed_gev": 2.711111111111111e+16,
+      "pascal_loop": 1
+    },
+    "Inflation exit": {
+      "gap": "gap79",
+      "energy_gev": 3.1328283935737996e+16,
+      "compressed_gev": 69618408746084.44,
+      "pascal_loop": 2
+    },
+    "Baryogenesis": {
+      "gap": "gap80",
+      "energy_gev": 246.22,
+      "compressed_gev": 0.5471555555555555,
+      "pascal_loop": 2
+    },
+    "Nucleosynthesis (Fe-56)": {
+      "gap": "gap51",
+      "energy_gev": 0.4922568,
+      "compressed_gev": 0.001093904,
+      "pascal_loop": 3
+    },
+    "LUCA assembly (aggregate)": {
+      "gap": "gap46",
+      "energy_gev": 0.005254,
+      "compressed_gev": 1.1675555555555555e-05,
+      "pascal_loop": 4
+    }
+  },
+  "key_numbers": {
+    "emergence_threshold": 0.8,
+    "sigma_star": 1.098612,
+    "cosh4_star": 7.716,
+    "complexity_window": 0.19999999999999996,
+    "compression_factor": 450,
+    "memory_ratio": 272109,
+    "genetic_code_bytes": 48.0,
+    "luca_assembly_ev": 5254000.0,
+    "casimir_sigma": 1.9061722627737227e-60,
+    "warp_gap_orders": 60,
+    "hierarchy_exponent": 60
+  },
+  "geometric_constants": {
+    "d": 4,
+    "pg2_points": 13,
+    "pg2_triangles": 234,
+    "eigenvalues": [
+      4.0,
+      1.7320508075688772,
+      -1.7320508075688772
+    ],
+    "schubert_cells": [
+      1,
+      3,
+      9
+    ],
+    "vertex_norm": 4.208333333333333,
+    "pascal_caps": [
+      2,
+      10,
+      42,
+      170
+    ]
+  },
+  "predictions": [
+    {
+      "prediction": "Matter assembly energy is chemical-scale (eV-MeV), not nuclear",
+      "test": "Molecular assembly experiments (protein synthesis calorimetry)",
+      "status": "testable now"
+    },
+    {
+      "prediction": "Geometric specification of any molecule < 16 KB",
+      "test": "Encode molecular structure in PG(2,F_3) spectral basis",
+      "status": "testable now (computational)"
+    },
+    {
+      "prediction": "450x compression applies to molecular simulation",
+      "test": "Compare BRT spectral vs brute-force molecular dynamics",
+      "status": "testable now (computational)"
+    },
+    {
+      "prediction": "Casimir geometry produces sigma gradients",
+      "test": "Precision Casimir experiments with BRT-predicted corrections",
+      "status": "near-term (improved interferometry)"
+    },
+    {
+      "prediction": "Warp-scale metric shaping requires sigma ~ O(1)",
+      "test": "Energy requirement: ~10^60 x current Casimir capability",
+      "status": "far future (hierarchy gap)"
+    }
+  ],
+  "connections": {
+    "gap37": "tanh = UNIQUE bounded composition",
+    "gap51": "Z=118 from Pascal at d=4",
+    "gap54": "64 codons -> 20 AA from d=4",
+    "gap60": "Carbon valence = d = 4",
+    "gap68": "Pascal self-feeding: first bite only",
+    "gap79": "V(phi) = V_0 tanh^2, inflation energy",
+    "gap80": "Omega_b = 5/96, baryogenesis at EW",
+    "gap85": "Lagrangian, zero free parameters",
+    "gap95": "Fermion emergence at 0.800",
+    "gap96": "Einstein from Poincare, no singularity",
+    "gap97": "Hierarchy 60 = C(5,2)*C(4,2)",
+    "gap101": "Feynman rules, UV finite",
+    "gap117": "450x geometric compression",
+    "gap119": "Full-chain orchestrator, 4+1 loop"
+  }
+}

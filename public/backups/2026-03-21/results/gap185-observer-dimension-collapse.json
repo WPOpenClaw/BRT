@@ -1,0 +1,26 @@
+{
+  "script": "gap185_observer_dimension_collapse.py",
+  "title": "d=7 Observer Collapse: Why \u03b8\u2082\u2083 Survives",
+  "domain": "foundations / quantum measurement / observer geometry",
+  "tier": "light",
+  "status": "EXPLORATORY (numerical coincidence + geometric interpretation)",
+  "passed": 25,
+  "failed": 0,
+  "total": 25,
+  "key_results": {
+    "d_seven": 7,
+    "decomposition": "4+3 = geometry + observer",
+    "sin2_theta23_d4": 0.5769230769230769,
+    "sin2_theta23_d7": 0.5720720720720721,
+    "coincidence_pct": 0.8408408408408249,
+    "theta23_d4": 49.424941549214516,
+    "theta23_d7": 49.14386081028769,
+    "born_d4": 0.9375,
+    "born_d7": 0.9921875,
+    "born_ratio": 1.0583333333333333,
+    "collapse_factor": 8,
+    "phase_space_dim": 6,
+    "simplex_edges": 10,
+    "observer_cube_vertices": 8
+  }
+}
