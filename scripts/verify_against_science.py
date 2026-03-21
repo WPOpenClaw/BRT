@@ -91,7 +91,7 @@ CLAIMS = [
     # ─── TIER 3: COSMOLOGICAL PARAMETERS ───
     ("Ω_Λ (dark energy density)",
      11 / 16,  # = 0.6875, gap78
-     0.6889, "Planck 2018 (TT,TE,EE+lowE+lensing)", 0.5, 3, "DERIVED"),
+     0.6847, "Planck 2018 (TT,TE,EE+lowE+lensing)", 0.5, 3, "DERIVED"),
 
     ("Ω_m (matter density)",
      5 / 16,  # = 0.3125

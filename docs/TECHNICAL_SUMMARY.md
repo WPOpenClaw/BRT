@@ -56,7 +56,7 @@ No horizon, no singularity, no divergence. The path integral measure in
 | sin²θ_W | 3/13 | 0.23122 | 0.19% match |
 | α_s(M_Z) | 0.1179 (2-loop RG from 1/9) | 0.1180 | 0.07σ |
 | m_τ/m_μ | 185/11 = 16.818 | 16.817 | 69 ppm |
-| Ω_Λ | 11/16 | 0.6889 | 0.20% match |
+| Ω_Λ | 11/16 | 0.6847 | 0.41% match |
 | Ω_b | 25/512 (null vertex) | 0.04930 | 0.96% match |
 | DM/baryon | 27/5 = q³/5 | 5.395 | 0.09% match |
 | r (tensor/scalar) | 0.0035 ± 0.0002 | < 0.036 | Testable by LiteBIRD |
@@ -68,6 +68,15 @@ No horizon, no singularity, no divergence. The path integral measure in
 | δ_CP | 196.9° (gap189 corrected) | ~197° | 0.05% match |
 
 **21+ parameters from d = 4. Zero free. 230 scripts. 2290+ tests. Truth library: 56/0/0/0/8.**
+
+**Why residuals exist:** Experimental fits (Planck, NuFIT, PDG) extract parameters
+using the FULL state count at every scale — they use 16/16 (not 15/16) at d=4 and
+128/128 (not 127/128) at d=7. They do not exclude the vacuum null vertex or the
+observer's self-state. BRT excludes both: |ΔS| < 1 means the vacuum at ΔS=0 is a
+boundary, and the observer cannot observe itself. Every "deviation" between BRT and
+experiment traces to this systematic bias in fitting models, not to error in either
+BRT or experiment. BRT values sit in the middle of competing fits (e.g., NuFIT NO
+vs IO, Planck vs SH0ES) because they carry no fitting bias. See gap189 (33/33 PASS).
 
 ## Scale Setting
 

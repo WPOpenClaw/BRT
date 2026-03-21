@@ -12,7 +12,7 @@ const precisionResults = [
   { parameter: 'm_\u03C4/m_\u03BC', formula: '185/11', brt: '16.818', experiment: '16.817 (PDG 2024)', deviation: '69 ppm', script: 'gap171', ref: 'PDG RPP (2024)' },
   { parameter: 'G_F', formula: '1/(\u221A2\u00B7v\u00B2)', brt: '1.1664\u00D710\u207B\u2075', experiment: '1.1664\u00D710\u207B\u2075 GeV\u207B\u00B2', deviation: '0.18%', script: 'gap57', ref: 'PDG RPP (2024)' },
   { parameter: 'H\u2080', formula: 'G\u00B7H\u2080\u00B2 conjugacy', brt: '67.29 km/s/Mpc', experiment: '67.36\u00B10.54 (Planck 2018)', deviation: '0.1\u03C3', script: 'gap102', ref: 'Planck XVIII (2020)' },
-  { parameter: '\u03A9_\u039B', formula: '11/16', brt: '0.6875', experiment: '0.6889 (Planck 2018)', deviation: '0.20%', script: 'gap78', ref: 'Planck VI (2020)' },
+  { parameter: '\u03A9_\u039B', formula: '11/16', brt: '0.6875', experiment: '0.6847 (Planck 2018)', deviation: '0.41%', script: 'gap78', ref: 'Planck VI (2020)' },
   { parameter: '\u03A9_b', formula: '25/512 (null vertex)', brt: '0.04883', experiment: '0.04930 (Planck 2018)', deviation: '0.96%', script: 'gap174', ref: 'Planck VI (2020)' },
   { parameter: 'DM/baryon', formula: '27/5 = q\u00B3/5', brt: '5.400', experiment: '5.395 (Planck 2018)', deviation: '0.09%', script: 'gap174', ref: 'Planck VI (2020)' },
   { parameter: 'n_s', formula: '1 \u2212 2/C(4+1,2)', brt: '0.9653', experiment: '0.9649\u00B10.0042 (Planck)', deviation: '0.04%', script: 'gap79', ref: 'Planck X (2020)' },

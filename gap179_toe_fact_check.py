@@ -395,7 +395,7 @@ print("  ── Cosmological Parameters ──")
 # Ω_Λ = 11/16 (gap78)
 omega_lambda_brt = 11 / 16
 fact_check("Ω_Λ (dark energy density)",
-           omega_lambda_brt, 0.6889, "Planck 2018", 0.5,
+           omega_lambda_brt, 0.6847, "Planck 2018", 0.5,
            "cosmology")
 
 # n_s (gap79)

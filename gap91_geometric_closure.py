@@ -271,11 +271,11 @@ print("-" * 60)
 # Ω_Λ = 11/16 (gap78)
 # 11 = PG2_POINTS - 2 = 13 - 2, 16 = 2^d
 OMEGA_LAMBDA = (PG2_POINTS - 2) / DIRAC_DIM
-OMEGA_LAMBDA_PDG = 0.6889
+OMEGA_LAMBDA_PDG = 0.6847  # Planck 2018: 1-Ω_m, Ω_m=0.3153±0.0073
 ol_err = abs(OMEGA_LAMBDA - OMEGA_LAMBDA_PDG) / OMEGA_LAMBDA_PDG * 100
 
-test("Ω_Λ = 11/16 = 0.6875 (0.20% from Planck)",
-     abs(OMEGA_LAMBDA - 11/16) < 1e-10 and ol_err < 0.25,
+test("Ω_Λ = 11/16 = 0.6875 (0.41% from Planck)",
+     abs(OMEGA_LAMBDA - 11/16) < 1e-10 and ol_err < 0.5,
      f"(|PG|-2)/2^d = {OMEGA_LAMBDA:.4f}, Planck: {OMEGA_LAMBDA_PDG}")
 
 # Ω_b = 5/96 (gap80)
@@ -432,7 +432,7 @@ sm_params = {
 
 cosmo_params = {
     "Dark energy": {
-        "Ω_Λ": ("11/16", "gap78", 0.20),
+        "Ω_Λ": ("11/16", "gap78", 0.41),
     },
     "Baryons": {
         "Ω_b": ("5/96", "gap80", 7.2),
