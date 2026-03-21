@@ -279,6 +279,7 @@ TIERS = {
         ("gap189_null_vertex_chain.py", "Gap 189: Null vertex chain (33/33)", 0.5),
         ("gap190_python_absorption.py", "Gap 190: Python absorption (28/28)", 0.3),
         ("gap191_glyph_guided_derivation.py", "Gap 191: Glyph-guided derivation (27/27)", 0.3),
+        ("gap192_scattering_cross_sections.py", "Gap 192: Scattering cross-sections (28/28)", 0.3),
         ("gap177_reanchor_truth_library.py", "Gap 177r: Reanchor truth library (46/46)", 0.3),
         ("gap178_complete_glyph_audit.py", "Gap 178a: Complete glyph audit (69/69)", 0.5),
     ],
