@@ -215,7 +215,9 @@ Permissions and hooks in `.claude/settings.json`. Local overrides in `.claude/se
 ## Common Commands
 
     python scripts/verify_symbolic_integrity.py    # <1s — RUN BEFORE COMMITTING
-    python scripts/run_pipeline.py --tier light   # 70 scripts, ~15 min
+    python scripts/run_pipeline.py --tier quick   # ~6s — fast verification (117 scripts, ≤0.3 min each)
+    python scripts/run_pipeline.py --tier light   # ~40 min (119 scripts) — use --chunk 20 for timeout environments
+    python scripts/run_pipeline.py --tier light --chunk 20 --resume  # chunked + auto-resume
     python scripts/export_results.py              # Python → JSON
     npm run build && npx vitest run               # Frontend
     python scripts/solace.py anchor docs/SOURCE_OF_TRUTH.md

@@ -8,10 +8,16 @@ Usage:
     python scripts/run_pipeline.py --tier heavy
     python scripts/run_pipeline.py --tier sl2cfoam       # Julia + GPU (needs sl2cfoam-next)
     python scripts/run_pipeline.py --tier all
+    python scripts/run_pipeline.py --tier quick           # fast scripts only (≤0.3 min, fits in 600s)
     python scripts/run_pipeline.py --tier light --verify  # run tier then verify
     python scripts/run_pipeline.py --gap gap1 gap7       # specific scripts
     python scripts/run_pipeline.py --tier all --skip-verify
     python scripts/run_pipeline.py --tier heavy --cuda    # force GPU/CUDA for all scripts
+
+Chunked execution (for timeout-limited environments):
+    python scripts/run_pipeline.py --tier light --chunk 20              # run first 20 scripts
+    python scripts/run_pipeline.py --tier light --chunk 20 --offset 20  # run scripts 21-40
+    python scripts/run_pipeline.py --tier light --chunk 20 --resume     # auto-skip passed scripts
 """
 
 import argparse
@@ -345,6 +351,8 @@ def get_scripts_for_tier(tier_name):
         for t in ("light", "moderate", "heavy"):
             scripts.extend(TIERS[t])
         return scripts
+    if tier_name == "quick":
+        return [s for s in TIERS["light"] if s[2] <= 0.3]
     return list(TIERS.get(tier_name, []))
 
 
@@ -430,6 +438,33 @@ def verify_pantheon_data():
     return verify_all(quiet=False)
 
 
+def find_passed_scripts(tier_label):
+    """Scan logs/ for most recent summary.json matching tier, return set of passed script names."""
+    passed = set()
+    if not os.path.isdir(LOGS_DIR):
+        return passed
+    # Find all run dirs matching the tier, sorted by name (newest last)
+    candidates = sorted(
+        d for d in os.listdir(LOGS_DIR)
+        if d.startswith("run_") and d.endswith(f"_{tier_label}")
+        and os.path.isdir(os.path.join(LOGS_DIR, d))
+    )
+    if not candidates:
+        return passed
+    latest = os.path.join(LOGS_DIR, candidates[-1], "summary.json")
+    if not os.path.isfile(latest):
+        return passed
+    try:
+        with open(latest) as f:
+            summary = json.load(f)
+        for r in summary.get("results", []):
+            if r.get("status") == "PASS":
+                passed.add(r["script"])
+    except (json.JSONDecodeError, KeyError):
+        pass
+    return passed
+
+
 def run_script(script_path, log_path, timeout=7200, cuda_mode=None):
     """Run a script and capture output.
 
@@ -486,8 +521,8 @@ def run_script(script_path, log_path, timeout=7200, cuda_mode=None):
 def main():
     parser = argparse.ArgumentParser(description="Run BRT analysis pipeline")
     parser.add_argument(
-        "--tier", choices=["light", "moderate", "heavy", "sl2cfoam", "all"],
-        help="Run all scripts in the specified tier",
+        "--tier", choices=["light", "moderate", "heavy", "sl2cfoam", "all", "quick"],
+        help="Run all scripts in the specified tier (quick = light scripts ≤0.3 min)",
     )
     parser.add_argument(
         "--gap", nargs="+",
@@ -516,6 +551,18 @@ def main():
     parser.add_argument(
         "--check", action="store_true",
         help="Validate pipeline coverage (all gap*.py registered) without running scripts",
+    )
+    parser.add_argument(
+        "--chunk", type=int, default=0,
+        help="Run only N scripts per invocation, then exit (0=all)",
+    )
+    parser.add_argument(
+        "--offset", type=int, default=0,
+        help="Skip first M scripts (for manual chunked resume)",
+    )
+    parser.add_argument(
+        "--resume", action="store_true",
+        help="Resume from last run: skip scripts that already passed",
     )
     args = parser.parse_args()
 
@@ -557,6 +604,28 @@ def main():
         print("ERROR: No scripts selected.")
         sys.exit(1)
 
+    # --resume: filter out already-passed scripts from last run
+    total_before_filter = len(scripts)
+    if args.resume and tier_label != "custom":
+        already_passed = find_passed_scripts(tier_label)
+        if already_passed:
+            scripts = [s for s in scripts if s[0] not in already_passed]
+            skipped = total_before_filter - len(scripts)
+            print(f"  Resume: skipping {skipped} already-passed scripts "
+                  f"({len(scripts)} remaining)")
+            if not scripts:
+                print("All scripts already passed. Nothing to run.")
+                sys.exit(0)
+
+    # --offset: skip first M scripts
+    if args.offset > 0:
+        scripts = scripts[args.offset:]
+
+    # --chunk: run only N scripts
+    total_in_tier = len(scripts)
+    if args.chunk > 0:
+        scripts = scripts[:args.chunk]
+
     # sl2cfoam pre-flight checks
     is_sl2cfoam = (tier_label == "sl2cfoam")
     if is_sl2cfoam:
@@ -593,7 +662,10 @@ def main():
     print("=" * 60)
     print("BRT Pipeline Runner")
     print(f"  Tier:      {tier_label}")
-    print(f"  Scripts:   {len(scripts)}")
+    scripts_label = str(len(scripts))
+    if args.chunk > 0:
+        scripts_label += f" (chunk of {args.chunk}, offset {args.offset})"
+    print(f"  Scripts:   {scripts_label}")
     if args.verify:
         print(f"  Verify:    {len(VERIFY_SCRIPTS)} scripts after tier")
     print(f"  Estimated: {total_est:.0f} min")
@@ -742,7 +814,7 @@ def main():
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "tier": tier_label,
         "total_elapsed_seconds": round(overall_elapsed, 1),
-        "scripts": results,
+        "results": results,
         "passed": sum(1 for r in results if r["status"] == "PASS"),
         "failed": sum(1 for r in results if r["status"] == "FAIL"),
         "skipped": sum(1 for r in results if r["status"] == "SKIP"),
@@ -777,6 +849,20 @@ def main():
     if summary["skipped"]:
         print(f"  Skipped:    {summary['skipped']}")
     print(f"  Results:    {run_dir}")
+
+    # Show chunk progress if applicable
+    if args.chunk > 0:
+        remaining = total_in_tier - len(scripts)
+        next_offset = args.offset + len(scripts)
+        if remaining > 0:
+            print(f"\n  CHUNK: ran {len(scripts)}/{total_in_tier} scripts")
+            print(f"  REMAINING: {remaining} scripts")
+            print(f"  NEXT: --tier {tier_label} --chunk {args.chunk} "
+                  f"--offset {next_offset}")
+            print(f"  OR:   --tier {tier_label} --chunk {args.chunk} --resume")
+        else:
+            print(f"\n  CHUNK: all {len(scripts)} scripts completed")
+
     print("=" * 60)
 
     # Save .solace provenance chain

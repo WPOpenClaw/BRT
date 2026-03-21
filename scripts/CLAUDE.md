@@ -14,7 +14,8 @@
 
 ## Pipeline Tiers
 
-    python scripts/run_pipeline.py --tier light      # 119 scripts (~40 min): gap1-105 + derive_mstar + constraint_analysis
+    python scripts/run_pipeline.py --tier quick       # fast scripts only (≤0.3 min each, ~6s total)
+    python scripts/run_pipeline.py --tier light       # 119 scripts (~40 min): gap1-105 + derive_mstar + constraint_analysis
     python scripts/run_pipeline.py --tier moderate    # 6 scripts (~44 min): gap6,8,14,15,31b,31f
     python scripts/run_pipeline.py --tier heavy       # 3 scripts (~96 min): gap5,7,19
     python scripts/run_pipeline.py --tier sl2cfoam    # 4 scripts (~45 min): gap16 Julia bridge + GPU validation + analysis + gap17 (needs Julia + sl2cfoam-next)
@@ -23,6 +24,12 @@
     python scripts/run_pipeline.py --gap gap1 gap7    # specific scripts
     python scripts/run_pipeline.py --tier heavy --cuda # force GPU mode for GPU-capable scripts (gap5,7,19)
     python scripts/run_pipeline.py --tier heavy --cpu  # force CPU-only mode (disable JAX GPU)
+
+## Chunked Execution (for timeout-limited environments)
+
+    python scripts/run_pipeline.py --tier light --chunk 20              # run first 20 scripts
+    python scripts/run_pipeline.py --tier light --chunk 20 --offset 20  # run scripts 21-40
+    python scripts/run_pipeline.py --tier light --chunk 20 --resume     # auto-skip passed scripts
 
 ## Data Flow
 
