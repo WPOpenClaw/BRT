@@ -297,7 +297,7 @@ CLAIMS = [
     },
     {
         "name": "δ_CP (°)",
-        "brt_value": 198.5,
+        "brt_value": 198.46,
         "brt_formula": "π + 4π/39 = 198.46°",
         "ref_value": 177.0,
         "ref_source": "NuFIT 6.0 (NO, ±20°)",

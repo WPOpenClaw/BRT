@@ -1,6 +1,6 @@
 {
   "script": "gap177_reanchor_truth_library.py",
-  "timestamp_utc": "2026-03-21T12:57:48Z",
+  "timestamp_utc": "2026-03-21T13:00:54Z",
   "chain_id": "BRT-SCIENCE-VERIFY-20260321",
   "claims_total": 64,
   "verdicts": {
@@ -261,7 +261,7 @@
     },
     {
       "name": "\u03b4_CP (\u00b0)",
-      "brt_value": 198.5,
+      "brt_value": 198.46,
       "brt_formula": "\u03c0 + 4\u03c0/39 = 198.46\u00b0",
       "ref_value": 177.0,
       "ref_source": "NuFIT 6.0 (NO, \u00b120\u00b0)",
@@ -269,8 +269,8 @@
       "status": "DERIVED",
       "gap": "gap122",
       "verdict": "CONFIRMED",
-      "error_pct": 12.1469,
-      "detail": "BRT=198.5 ref=177 err=12.147% (tol=15.0%)"
+      "error_pct": 12.1243,
+      "detail": "BRT=198.46 ref=177 err=12.124% (tol=15.0%)"
     },
     {
       "name": "\u03a3m_\u03bd (eV)",
