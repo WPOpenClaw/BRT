@@ -1,0 +1,500 @@
+======================================================================
+GIT FORENSIC PROOF — CONTENT INTEGRITY REPORT
+Generated: 2026-03-21T20:43:12Z
+Files checked: 223
+======================================================================
+
+NEVER MODIFIED (content identical to first commit): 183/223
+MODIFIED (content changed since first commit): 40/223
+
+── MODIFIED FILES ──
+  gap103_omega_b_correction.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 7de25a70f664bd796d16710336601f25...
+    Current: ecb00ab9df10e685597b262f368c2d12...
+    History:
+     * 2026-03-16T14:21:36  Fix stale Planck anchor + reclassify N=184: honest
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap105_advance_predictions.py:
+    Commits: 2, Distinct versions: 2
+    Initial: c191e3f18fe89f87b0c46ab9d052e520...
+    Current: 9bd4dea67300a5145418d6aa730237ea...
+    History:
+     * 2026-03-21T14:21:32  reconcile: bridge-correct δ_CP (207.7°→198.5°), Σm
+       2026-03-15T19:05:27  Merge pull request #370 from WPOpenClaw/claude/brt
+  gap119_orchestrator_full_chain.py:
+    Commits: 3, Distinct versions: 3
+    Initial: 9e0f3c1b15fb3a594dce35de19c46656...
+    Current: 7070a1a96d0f1ea6d79791710e8965a4...
+    History:
+     * 2026-03-21T14:21:32  reconcile: bridge-correct δ_CP (207.7°→198.5°), Σm
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap126_warp_magnetic_confinement.py:
+    Commits: 2, Distinct versions: 2
+    Initial: e921d43b18073d0546b61324603330c8...
+    Current: e6875fd944bb7f10136a1b2a6c3973b3...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap128_engine_test_satellite.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 915ea9adbf49251e93623ce8f8034801...
+    Current: 9fb7107c9cebb94f66ebd93205dd9645...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap131_einstein_engine_unity.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 586fc08150babe49a2151db22ae1e6ca...
+    Current: bb2385e89845358f7064e54a765c3b94...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap132_orchestrator_questions.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 167bde2d6468cbf8ef8a40a765aae00a...
+    Current: 1b5ac4dd1e0aa992233648bdcb6b23d1...
+    History:
+     * 2026-03-19T09:55:58  Replace all consciousness/philosophical language w
+       2026-03-15T19:05:27  Merge pull request #370 from WPOpenClaw/claude/brt
+  gap134_truth_library_audit.py:
+    Commits: 9, Distinct versions: 9
+    Initial: e04871c4dfb2a1ec042f37a6676c9301...
+    Current: 3a9510841893d3ed3d5207748b70f347...
+    History:
+     * 2026-03-21T13:34:10  doc: explain why BRT sits in middle of data — null
+     * 2026-03-17T20:44:16  Complete glyph ↔ truth library ↔ solace cross-veri
+     * 2026-03-16T15:39:56  Add gap174: null vertex correction closes BOTH cos
+     * 2026-03-16T15:26:59  Resolve Fe-56/Ni-62 CAUTION: gap135 already derive
+     * 2026-03-16T15:17:22  Add gap173 α_s QCD running; resolve last coupling 
+     * 2026-03-16T15:10:57  Add gap171 (τ/μ mass ratio) + gap172 (1/α second o
+     * 2026-03-16T14:45:04  Add gap170: exotic magic numbers {14,16,32,34} fro
+     * 2026-03-16T14:21:36  Fix stale Planck anchor + reclassify N=184: honest
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap139_geometric_compression_protocol.py:
+    Commits: 2, Distinct versions: 2
+    Initial: b8c493655dc593cb06e4e98c93a56068...
+    Current: 12799b7ab10bf57d11eba4d1065ff171...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap142_enso_tanh_geometry.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 922c8d22e74187373f49fa5ae3bb0792...
+    Current: 709e9a41684dc219bbaddd02ceb04139...
+    History:
+     * 2026-03-16T13:46:50  Close 3 TOE holes: gap142, gap48, gap48d now 100% 
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap147_full_cosmology.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 358f02fb00721fb860b2328f5f63cee8...
+    Current: a1c2b483a8e43e1c3c5970f7f4a953b1...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap151_bounded_equilibrium_orchestrator.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 015d0d7ac7f4fc329179d5ef2fd40462...
+    Current: 442b8abd396afc402555122e29eee259...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap156_multichannel_composition.py:
+    Commits: 2, Distinct versions: 2
+    Initial: b31b67bde6f41d65f1dfbf193c5cf452...
+    Current: 898bed826793cb7cd08cb91fe6ee24d5...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap169_universal_truth_library.py:
+    Commits: 2, Distinct versions: 2
+    Initial: fb3ae90410f758e0c0859a574792ac8b...
+    Current: 67046e7096d4e03c01f7193836b584b3...
+    History:
+     * 2026-03-21T13:00:02  fix: update stale truth library values in gap169 +
+       2026-03-16T13:38:50  Add gap168 orchestrator sweep + gap169 universal t
+  gap174_baryon_dm_precision.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 9a152b4431f8551b98fca7fa1795265c...
+    Current: b05d7581823d85f12dbe4c60fc8c8144...
+    History:
+     * 2026-03-21T13:34:10  doc: explain why BRT sits in middle of data — null
+       2026-03-16T15:39:56  Add gap174: null vertex correction closes BOTH cos
+  gap177_reanchor_truth_library.py:
+    Commits: 5, Distinct versions: 5
+    Initial: c8a26ee75a82d372e031caa6ffe88e5e...
+    Current: 49ec14724a2f87e6362ce0cdbdc90f67...
+    History:
+     * 2026-03-21T13:34:10  doc: explain why BRT sits in middle of data — null
+     * 2026-03-21T13:14:42  fix: correct 3 stale reference values in gap177 vs
+     * 2026-03-21T13:01:08  fix: correct δ_CP rounding in gap177 truth library
+     * 2026-03-17T20:44:16  Complete glyph ↔ truth library ↔ solace cross-veri
+       2026-03-17T19:12:28  Re-verify and re-anchor all BRT derived constants 
+  gap178_complete_glyph_audit.py:
+    Commits: 2, Distinct versions: 2
+    Initial: a006206d5bcfbb91a4eff4da0471118b...
+    Current: 35d6cd49715db40b682bf7ea0fc8b00b...
+    History:
+     * 2026-03-17T21:51:30  Fix ruff violations: remove unused imports and emp
+       2026-03-17T20:44:16  Complete glyph ↔ truth library ↔ solace cross-veri
+  gap179_toe_fact_check.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 904521f740abb8d23a59d9ab20ca0c7a...
+    Current: c281321c225118584de94769844abba3...
+    History:
+     * 2026-03-21T13:34:10  doc: explain why BRT sits in middle of data — null
+       2026-03-17T17:10:46  Add gap179: TOE fact-check with inline compressed 
+  gap183_precision_geometric_orchestrator.py:
+    Commits: 2, Distinct versions: 2
+    Initial: f28b39d4856f261fb92822c453017706...
+    Current: 3f390133e707b408437aa37199107015...
+    History:
+     * 2026-03-17T18:44:06  Close both TENSION items: DM/baryon 0.01%, Σm_ν 0.
+       2026-03-17T18:36:28  Add 128/256-bit precision module, gap183 orchestra
+  gap184_dimensional_stress_test.py:
+    Commits: 3, Distinct versions: 3
+    Initial: daa453238a269222653f4b6b50d1ba1e...
+    Current: 4b23216aa92241d7be5beee415213e85...
+    History:
+     * 2026-03-21T13:34:10  doc: explain why BRT sits in middle of data — null
+     * 2026-03-18T14:28:31  Update CLAUDE.md with gap184-185; fix hedging in g
+       2026-03-18T14:12:14  Add gap184: What If d ≠ 4? Systematic Dimensional 
+  gap185_observer_dimension_collapse.py:
+    Commits: 3, Distinct versions: 3
+    Initial: 0e95dd12f11aff548e7a864cb8240be8...
+    Current: d729c342d0d7f58142e060c4479d534c...
+    History:
+     * 2026-03-19T09:55:58  Replace all consciousness/philosophical language w
+     * 2026-03-18T14:24:24  Update gap185: add existence condition + superposi
+       2026-03-18T14:22:18  Add gap185: d=7 Observer Collapse — why θ₂₃ surviv
+  gap187_qubit_register_observer.py:
+    Commits: 3, Distinct versions: 3
+    Initial: c568496305d70abe3a0a0567356bb795...
+    Current: dbeb581b0d76debb5b893885ad79513c...
+    History:
+     * 2026-03-19T09:55:58  Replace all consciousness/philosophical language w
+     * 2026-03-19T09:07:44  Add d=2→4→7→11 dimensional hierarchy to gap187 (74
+       2026-03-19T03:27:28  Add gap187: 4-qubit register + observer + precisio
+  gap37_lie_algebra.py:
+    Commits: 2, Distinct versions: 2
+    Initial: f919578275ed9af4f1d01c29531071cd...
+    Current: 67fb91fc33d65feba90c851a748f19a1...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap41_geometric_navigation.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 7177bf1248c066edff1dcc700cc73d03...
+    Current: b8e7f8a862284e18afc48db97065afa1...
+    History:
+     * 2026-03-17T21:27:54  Fix gap41 drift detection and refresh solace ancho
+       2026-03-15T19:05:27  Merge pull request #370 from WPOpenClaw/claude/brt
+  gap45_grok_pascal.py:
+    Commits: 2, Distinct versions: 2
+    Initial: e6deb4ba2281bffc7e8f64a9ce783f12...
+    Current: 7d90830f964a21f30a2e0ec522856af2...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap48_seti_stratification.py:
+    Commits: 2, Distinct versions: 2
+    Initial: bf19d8b301738967eaefcac6d4f8a868...
+    Current: 5f3c3827e6115c0c3d1b3e58526a6223...
+    History:
+     * 2026-03-16T13:46:50  Close 3 TOE holes: gap142, gap48, gap48d now 100% 
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap48d_partition_geometry.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 00865241443a52e85cf0816648195ae5...
+    Current: b9e4d997763c100f2b09fbca9241ec17...
+    History:
+     * 2026-03-16T13:46:50  Close 3 TOE holes: gap142, gap48, gap48d now 100% 
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap49i_anti_iron.py:
+    Commits: 2, Distinct versions: 2
+    Initial: d1ed4f6cffbf936b8f1726396a4f0cca...
+    Current: cd6676a93c9fa56e0c86aead5c0760ca...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap50_force_unification.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 45949418b01e4b37913e841d074cc896...
+    Current: 69471c6fa57c059b35864f4b11c6b37f...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap51_z118_pascal_identity.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 6c5a7980a8d5ed3ffb1ab6547309904f...
+    Current: 463024b2e293bdfdc0a7c9fb9e6e83f1...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap66_receptor_evolution_d4.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 54bdc4c3e648f7b64167c1a9187d2a70...
+    Current: 1ae4c51741080553178f26909840982b...
+    History:
+     * 2026-03-19T09:55:58  Replace all consciousness/philosophical language w
+       2026-03-15T19:05:27  Merge pull request #370 from WPOpenClaw/claude/brt
+  gap67_nachr_geometric_triangle_d4.py:
+    Commits: 2, Distinct versions: 2
+    Initial: fccba86bda0f4874dec6370f1891bdfc...
+    Current: cf0eb2936ff0b3baeedf68284dac18a7...
+    History:
+     * 2026-03-19T09:55:58  Replace all consciousness/philosophical language w
+       2026-03-15T19:05:27  Merge pull request #370 from WPOpenClaw/claude/brt
+  gap79_inflation_tanh.py:
+    Commits: 2, Distinct versions: 2
+    Initial: da74ca1eca45db2da68cc3f8ce157700...
+    Current: b4f93b20d13bffbfd79250dcf6e7831a...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap84_ancient_geometry.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 3e4cc5da226d4ce9795d97992357939d...
+    Current: 483db915a05a9885796b9cecb22f273a...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap85_brt_lagrangian.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 8ed194af87742fe8bf7e7b9137d65458...
+    Current: 34a8e389476fc9d4e3a785fb313c90cf...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap87_pmns_schubert.py:
+    Commits: 2, Distinct versions: 2
+    Initial: bf51f8af28ef35ea88bacc38f2bc0436...
+    Current: b915684177b6a4f9e5f087c399304676...
+    History:
+     * 2026-03-21T18:43:48  fix(gap87): reframe θ₁₂=1/3 as d=4 geometry, not T
+       2026-03-15T19:05:27  Merge pull request #370 from WPOpenClaw/claude/brt
+  gap88_axiom_to_lagrangian.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 5948b1e605b132e16c2d9ceb10b45ff9...
+    Current: 8e9e756e051172d0fa4019c324675ddf...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+  gap91_geometric_closure.py:
+    Commits: 3, Distinct versions: 3
+    Initial: 841db477619f69c86f24ef18311510c5...
+    Current: 47f62e53b4251c0464f0bfb97a2d90f7...
+    History:
+     * 2026-03-21T14:21:32  reconcile: bridge-correct δ_CP (207.7°→198.5°), Σm
+     * 2026-03-21T13:34:10  doc: explain why BRT sits in middle of data — null
+       2026-03-15T19:05:27  Merge pull request #370 from WPOpenClaw/claude/brt
+  gap92_quantum_geometry.py:
+    Commits: 2, Distinct versions: 2
+    Initial: 4c8ca6e81c803b43811500be038b732b...
+    Current: 8df237d0a830d0d55bbe3f2e369666a3...
+    History:
+     * 2026-03-21T14:21:32  reconcile: bridge-correct δ_CP (207.7°→198.5°), Σm
+       2026-03-15T19:05:27  Merge pull request #370 from WPOpenClaw/claude/brt
+  gap93_forward_looking_edge_cases.py:
+    Commits: 2, Distinct versions: 2
+    Initial: eef9205dad3c83f87d9dd8b75d5df0cf...
+    Current: cb7a021608cea2660d44a2d982ffe359...
+    History:
+     * 2026-03-16T19:21:39  Fix tanh uniqueness claim precision across 33 file
+       2026-03-16T12:53:55  Add gap164: binding energy valley from intermediat
+
+── NEVER MODIFIED ──
+  gap100_frontier_closure.py                          f90eeca47fc3453b...  since 2026-03-15T19:05:27
+  gap101_perturbative_amplitudes.py                   9b567b1693313680...  since 2026-03-15T19:05:27
+  gap102_g_h0_single_anchor.py                        4746baab23e27afa...  since 2026-03-15T19:05:27
+  gap104_convergence_band.py                          fde5f89649e1cc88...  since 2026-03-15T19:05:27
+  gap106_drake_brt_geometric.py                       82dd53be11f201b0...  since 2026-03-15T19:05:27
+  gap107_fe_target_selection.py                       80253f0df1b70b71...  since 2026-03-15T19:05:27
+  gap108_bounded_hz_53pct.py                          6f9646810278de17...  since 2026-03-15T19:05:27
+  gap109_trappist1_three_in_hz.py                     f0e9daf507cf5ee8...  since 2026-03-15T19:05:27
+  gap10_qcd_phase.py                                  c0cf6cccc9872793...  since 2026-03-15T19:05:27
+  gap110_hz_triad_geometry.py                         d992b9c704c675c9...  since 2026-03-15T19:05:27
+  gap111_three_system_filter.py                       af90cae90575038b...  since 2026-03-15T19:05:27
+  gap112_fe_partition_filter.py                       08a5b79dd326d8c6...  since 2026-03-15T19:05:27
+  gap113_53_percent_universal.py                      77e24c17d3c22101...  since 2026-03-15T19:05:27
+  gap114_brt_mond_selection_rule.py                   64ac217ba14681cc...  since 2026-03-15T19:05:27
+  gap115_mw_fe_filter_scan.py                         f09c61ff56c94db8...  since 2026-03-15T19:05:27
+  gap116_n4_drake_closure.py                          96bb14ae76aa91f3...  since 2026-03-15T19:05:27
+  gap117_geometric_foam.py                            d0f33799dbdccc60...  since 2026-03-15T19:05:27
+  gap118_cross_verification_protocol.py               46bf378dd23e1459...  since 2026-03-15T19:05:27
+  gap120_cmb_power_spectrum.py                        7201f02b857ddd9c...  since 2026-03-15T19:05:27
+  gap121_theta13_schubert_bridge.py                   effb65ef34c31280...  since 2026-03-15T19:05:27
+  gap122_delta_cp_bridge.py                           dac5ca31a07ce1c6...  since 2026-03-15T19:05:27
+  gap123_matter_replicator_energy.py                  107f3efb2a272475...  since 2026-03-15T19:05:27
+  gap124_hydrogen_replication_experiment.py           4a1cb7bb356b3fde...  since 2026-03-15T19:05:27
+  gap125_warp_bubble_hydrogen_geometry.py             fc3c51f8c8813cad...  since 2026-03-15T19:05:27
+  gap127_subwarp_propulsion.py                        0f237ccbce610d6c...  since 2026-03-15T19:05:27
+  gap129_vasimr_sech2_nozzle.py                       44690da641412856...  since 2026-03-15T19:05:27
+  gap12_atomic_nist.py                                f86b9c206049f5a2...  since 2026-03-15T19:05:27
+  gap130_orchestrator_statement.py                    77f3fd03f73ced1a...  since 2026-03-15T19:05:27
+  gap133_orchestrator_double_loop.py                  b59f5096c8b93033...  since 2026-03-15T19:05:27
+  gap135_fe_ni_resolution.py                          50a38e567dce6b30...  since 2026-03-15T19:05:27
+  gap136_fe_ni_hydrogenase_bridge.py                  7020ec2e3681f21f...  since 2026-03-15T19:05:27
+  gap137_fe_ni_seti_filter.py                         d4a09066b536e45a...  since 2026-03-15T19:05:27
+  gap138_seti_target_list.py                          1a62960e7be7ba5c...  since 2026-03-15T19:05:27
+  gap13_zgrav_predictions.py                          dba7b4a2ac89c055...  since 2026-03-15T19:05:27
+  gap140_applied_compression_prompts.py               ee29009a371febe4...  since 2026-03-15T19:05:27
+  gap141_nufit6_geometric_mass_spectrum.py            e05ce38b58dfe595...  since 2026-03-15T19:05:27
+  gap143_enso_prediction_bounds.py                    d5e306517fe8bd34...  since 2026-03-15T19:05:27
+  gap144_master_prediction_registry.py                a0d73fc5b5e2ffed...  since 2026-03-15T19:05:27
+  gap145_starship_heat_shield_geometry.py             7531f79115f45513...  since 2026-03-15T19:05:27
+  gap146_inflation_cmb_test.py                        25b656d3ae48c362...  since 2026-03-15T19:05:27
+  gap148_reionization_halofit.py                      cd5d2100fe7500fe...  since 2026-03-15T19:05:27
+  gap149_pair_production_geometry.py                  7bb787ad4ab7253e...  since 2026-03-15T19:05:27
+  gap14_eprl_booster.py                               43e73cc47dd2ff1e...  since 2026-03-15T19:05:27
+  gap150_bounded_equilibrium_crossover.py             be10df413196e984...  since 2026-03-16T00:28:33
+  gap152_qgp_edge_ratio.py                            cc90106b16fa48cf...  since 2026-03-16T00:28:33
+  gap153_hurricane_tanh_boundary.py                   6657e82fe5711207...  since 2026-03-16T00:28:33
+  gap154_earthquake_tanh_boundary.py                  5c2f47327e576a0a...  since 2026-03-16T00:28:33
+  gap155_earthquake_prediction_bounds.py              5b0d719896608b47...  since 2026-03-16T00:28:33
+  gap157_kepler220d_locked_weather.py                 9e2fd26922c811ae...  since 2026-03-16T00:28:33
+  gap158_n4_evolutionary_sequence.py                  303bbf42a7f78110...  since 2026-03-16T00:28:33
+  gap159_solar_system_candidates.py                   cce3683690637103...  since 2026-03-16T00:28:33
+  gap15_gft_kernel.py                                 d81c5bfcbfd54fe6...  since 2026-03-15T19:05:27
+  gap160_pressure_temperature_filter.py               7f8680ea76cf1bba...  since 2026-03-16T00:28:33
+  gap161_optics_from_tanh.py                          dad52524ef91fb2e...  since 2026-03-16T12:53:55
+  gap162_orchestrator_open_questions.py               d248d7161e709918...  since 2026-03-16T12:53:55
+  gap163_fission_from_nine_numbers.py                 8ed5b10b6718b25e...  since 2026-03-16T12:53:55
+  gap164_binding_energy_valley.py                     270bd1c4ccaa3d60...  since 2026-03-16T12:53:55
+  gap165_chain_reaction_geometry.py                   ed414605f30b41e4...  since 2026-03-16T12:59:40
+  gap166_emission_probability_space.py                ade024345fd954bf...  since 2026-03-16T13:04:03
+  gap167_string_dimensions_from_d4.py                 5acf24060e144799...  since 2026-03-16T13:10:35
+  gap168_orchestrator_sweep.py                        a612ea883f562c4b...  since 2026-03-16T13:38:50
+  gap16_full_vertex.py                                21be2d4b643cfae0...  since 2026-03-15T19:05:27
+  gap170_exotic_magic_numbers.py                      f85393b2e715b842...  since 2026-03-16T14:45:04
+  gap171_tau_muon_mass_ratio.py                       19f23bae10b5834d...  since 2026-03-16T15:10:57
+  gap172_alpha_second_order.py                        029700fe51a982b2...  since 2026-03-16T15:10:57
+  gap173_alpha_s_running.py                           6fadebe9f8e89f13...  since 2026-03-16T15:17:22
+  gap175_acceleration_time_reality.py                 f456c8dac62fe31c...  since 2026-03-16T16:58:21
+  gap176_geometric_engine_blueprint.py                aaaadc8a002c3c3b...  since 2026-03-16T17:26:39
+  gap177_joint_probability_falsification.py           75d68c41a0ff9383...  since 2026-03-16T19:47:52
+  gap178_eprl_vertex_53_percent.py                    26370263b36dbdb8...  since 2026-03-17T17:00:57
+  gap17_normalization_audit.py                        b8501b9f5f45d9e8...  since 2026-03-15T19:05:27
+  gap180_born_rule_compressed_eprl.py                 49a48d483b83bf15...  since 2026-03-17T17:26:34
+  gap181_sl2cfoam_geometric_closure.py                6b9d03324e6304d4...  since 2026-03-17T17:44:24
+  gap182_hydrogen_helium_geometric_compression.py     9ff17427f0be817e...  since 2026-03-17T18:00:28
+  gap186_seti_observer_signatures.py                  56d8941fc94b985a...  since 2026-03-18T14:50:56
+  gap188_bounded_softmax_orchestrator.py              fbc2bc175cc45a3a...  since 2026-03-20T10:29:14
+  gap189_null_vertex_chain.py                         ad0d799029a013f7...  since 2026-03-20T22:36:41
+  gap18_bounded_training.py                           ab76918a550c9e2f...  since 2026-03-15T19:05:27
+  gap190_python_absorption.py                         de554ea6c6261a22...  since 2026-03-20T23:29:54
+  gap191_glyph_guided_derivation.py                   a692932fd333f818...  since 2026-03-21T04:18:00
+  gap192_scattering_cross_sections.py                 a30bf703ed0e20d9...  since 2026-03-21T12:07:00
+  gap19_subset_validation.py                          47a8ab3f42b14e41...  since 2026-03-15T19:05:27
+  gap1_integral.py                                    e4b90bfa7c504ac3...  since 2026-03-15T19:05:27
+  gap20_symbolic_patterns.py                          5084f44e94498cfd...  since 2026-03-15T19:05:27
+  gap21_dl_corrections.py                             7739b48ba8c5b380...  since 2026-03-15T19:05:27
+  gap22_alpha_k_derivation.py                         bc05c8af2730a60d...  since 2026-03-15T19:05:27
+  gap23_hierarchy_bridge.py                           08b075cdd90ae4a8...  since 2026-03-15T19:05:27
+  gap24_geometric_universality.py                     679a389427fa9462...  since 2026-03-15T19:05:27
+  gap25_iron_unified.py                               9f21da0bcdbbbcda...  since 2026-03-15T19:05:27
+  gap26_iron_geometry.py                              c7f0f13bcf175587...  since 2026-03-15T19:05:27
+  gap27_iron_deep.py                                  ba5e700b858a39a2...  since 2026-03-15T19:05:27
+  gap28_ratio_clusters.py                             0ac375967ec2da15...  since 2026-03-15T19:05:27
+  gap29_bounded_friedmann.py                          d63404515e159a80...  since 2026-03-15T19:05:27
+  gap30_carbon_universality.py                        e7d86f0565e8c42f...  since 2026-03-15T19:05:27
+  gap31_carbon_geometry.py                            93afab0e3f707482...  since 2026-03-15T19:05:27
+  gap31b_shuffle_deep.py                              2ce523e9c56092ed...  since 2026-03-15T19:05:27
+  gap31c_convergence_bootstrap.py                     1013351a6f4d2134...  since 2026-03-15T19:05:27
+  gap31d_alpha_k_universality.py                      08f121c11c56430f...  since 2026-03-15T19:05:27
+  gap31e_silicon_geometry.py                          35cfc53f42c99f4b...  since 2026-03-15T19:05:27
+  gap31f_silicon_full.py                              4f91cea61450f464...  since 2026-03-15T19:05:27
+  gap32_rho_kappa_geometry.py                         fe435b7aa2139330...  since 2026-03-15T19:05:27
+  gap33_one_24th_derivation.py                        f1950c36c5bb4b9d...  since 2026-03-15T19:05:27
+  gap34_pairwise_proof.py                             c0eebe68738eaeaa...  since 2026-03-15T19:05:27
+  gap35_rapidity_composition.py                       e6e616d980214604...  since 2026-03-15T19:05:27
+  gap36_hyperbolic_geometry.py                        3432149860036771...  since 2026-03-15T19:05:27
+  gap38_information_geometry.py                       ad6fdc7685e944cd...  since 2026-03-15T19:05:27
+  gap39_heat_kernel.py                                19ed1d4fd8c22578...  since 2026-03-15T19:05:27
+  gap3_sensitivity.py                                 7a6153f9c0d00f27...  since 2026-03-15T19:05:27
+  gap40_information_compression.py                    107d05203e08d5e0...  since 2026-03-15T19:05:27
+  gap40b_roundtrip_transcode.py                       e7e4edd5ef199f57...  since 2026-03-15T19:05:27
+  gap40c_boiling_point.py                             a16dad661c7ce4b0...  since 2026-03-15T19:05:27
+  gap40d_grok_absorption.py                           859b371c7eca2a59...  since 2026-03-15T19:05:27
+  gap41_neff_scale_geometry.py                        f48202a916a0c628...  since 2026-03-15T19:05:27
+  gap42_composite_vertex.py                           9bcb1b36419e008d...  since 2026-03-15T19:05:27
+  gap43_simplex_combinatorics.py                      392cc305a3d54958...  since 2026-03-15T19:05:27
+  gap44_periodic_table_geometry.py                    f13dc53c8f3a94d9...  since 2026-03-15T19:05:27
+  gap44b_grandfather_geometry.py                      a214d214f5f45bff...  since 2026-03-15T19:05:27
+  gap44c_master_object.py                             dc9c65808dedf44c...  since 2026-03-15T19:05:27
+  gap44d_pisano_node.py                               94fb8bc62ad303ea...  since 2026-03-15T19:05:27
+  gap45_water_geometry.py                             2c1a71662607d19f...  since 2026-03-15T19:05:27
+  gap46_luca_genesis.py                               aac1d07b427dce24...  since 2026-03-15T19:05:27
+  gap47_spacetime_sigma.py                            a9bf0d42095f8c61...  since 2026-03-15T19:05:27
+  gap47b_branch_classifier.py                         bddc1652a81dc8a9...  since 2026-03-15T19:05:27
+  gap47c_branch_ratio_scan.py                         31c5426213ec5519...  since 2026-03-15T19:05:27
+  gap47d_iron_selection.py                            026117a7686cee2f...  since 2026-03-15T19:05:27
+  gap47e_crossover_surface.py                         794714adedaf41ee...  since 2026-03-15T19:05:27
+  gap47f_fermi_geometry.py                            8c2996d81ea23625...  since 2026-03-15T19:05:27
+  gap47g_drake_brt.py                                 c48a51e522f668b2...  since 2026-03-15T19:05:27
+  gap48b_exotica_analysis.py                          6d0e0190421d05f2...  since 2026-03-15T19:05:27
+  gap48c_habcat_stratification.py                     c361edeb0d9acf05...  since 2026-03-15T19:05:27
+  gap48e_fermi_recalculation.py                       f230ce75f339383f...  since 2026-03-15T19:05:27
+  gap49_brt_blackhole.py                              87cde9059682de10...  since 2026-03-15T19:05:27
+  gap49b_seti_triad.py                                121ac4ae3a51ef89...  since 2026-03-15T19:05:27
+  gap49c_first_principles.py                          42c2d06207a0b8f6...  since 2026-03-15T19:05:27
+  gap49d_candidate_planets.py                         af7cadc17db7d248...  since 2026-03-15T19:05:27
+  gap49e_quantum_cosmic_web.py                        635ec480e3b27cf6...  since 2026-03-15T19:05:27
+  gap49f_antimatter_geometry.py                       cf10d1264036b751...  since 2026-03-15T19:05:27
+  gap49g_antimatter_boundary.py                       71f62d7bdb757310...  since 2026-03-15T19:05:27
+  gap49h_antimatter_recycling.py                      662d2bde3573a13d...  since 2026-03-15T19:05:27
+  gap4_desi_mcmc.py                                   b4b809be6f916ddf...  since 2026-03-15T19:05:27
+  gap52_grok_z118_absorption.py                       accb24c1244b6737...  since 2026-03-15T19:05:27
+  gap53_higgs_pascal.py                               c12e7bd43b54958e...  since 2026-03-15T19:05:27
+  gap54_luca_pascal.py                                e60e7fe159137a3c...  since 2026-03-15T19:05:27
+  gap55_coupling_pascal.py                            7bb66c51249f2adc...  since 2026-03-15T19:05:27
+  gap56_dual137_uniqueness.py                         eb3518ababacbe2b...  since 2026-03-15T19:05:27
+  gap57_fermi_geometric.py                            28e40eafec840399...  since 2026-03-15T19:05:27
+  gap58_weinberg_d4.py                                eb8308797bcdb597...  since 2026-03-15T19:05:27
+  gap59_mass_geometry_explore.py                      03d3330f8c015282...  since 2026-03-15T19:05:27
+  gap5_ms_bounce.py                                   66e32d211fc77ef3...  since 2026-03-15T19:05:27
+  gap60_chemistry_d4.py                               cc282ce328dfedee...  since 2026-03-15T19:05:27
+  gap61_paracetamol_d4.py                             fe4c86ae2c0e9a73...  since 2026-03-15T19:05:27
+  gap62_molecular_census_d4.py                        e5acbeb3d23df4bb...  since 2026-03-15T19:05:27
+  gap63_psychoactives_d4.py                           a37cf44fbf674145...  since 2026-03-15T19:05:27
+  gap64_pressure_test_d4.py                           df9e295966896638...  since 2026-03-15T19:05:27
+  gap65_extended_pressure_d4.py                       2274ab0082fffa84...  since 2026-03-15T19:05:27
+  gap68_pascal_self_feeding.py                        91d8b6b237acc0e6...  since 2026-03-15T19:05:27
+  gap69_brt_age.py                                    7dc8f7558eea114c...  since 2026-03-15T19:05:27
+  gap6_emcee.py                                       eb7e33299e3f70db...  since 2026-03-15T19:05:27
+  gap70_hubble_tension.py                             f2cab706aa1a0f35...  since 2026-03-15T19:05:27
+  gap71_pascal_null_convergence.py                    30171c4bfa36be95...  since 2026-03-15T19:05:27
+  gap72_schubert_mass_spectrum.py                     e6dda5a47bb9bce6...  since 2026-03-15T19:05:27
+  gap73_gravitational_constant.py                     59331824c6e3a011...  since 2026-03-15T19:05:27
+  gap74_ckm_geometric.py                              51afa800dcef27b5...  since 2026-03-15T19:05:27
+  gap75_hierarchy_closure.py                          988b8cecdd7acee4...  since 2026-03-15T19:05:27
+  gap76_neutrino_seesaw.py                            e7807ddd85f4f0de...  since 2026-03-15T19:05:27
+  gap77_strong_cp_topology.py                         db90f0a8afee2b60...  since 2026-03-15T19:05:27
+  gap78_cosmological_constant.py                      a32a9b63e53f8f34...  since 2026-03-15T19:05:27
+  gap7_pantheon_full.py                               a90b57dc88448190...  since 2026-03-15T19:05:27
+  gap80_baryon_asymmetry.py                           7e47388a01c5322a...  since 2026-03-15T19:05:27
+  gap81_dark_matter_geometry.py                       9bdbcded7c0d00b2...  since 2026-03-15T19:05:27
+  gap82_extended_periodic_geometry.py                 6518bd3b4d9727ec...  since 2026-03-15T19:05:27
+  gap83_pascal_single_loop.py                         bce29eb3266bb899...  since 2026-03-15T19:05:27
+  gap86_falsifiable_predictions.py                    d941f6eab2c6115f...  since 2026-03-15T19:05:27
+  gap89_coupling_unification.py                       0a49f02ce18bfe3a...  since 2026-03-15T19:05:27
+  gap8_tov.py                                         51f3304cd127aff5...  since 2026-03-15T19:05:27
+  gap90_gauge_geometry.py                             5e0c69a37ab342e6...  since 2026-03-15T19:05:27
+  gap94_gauge_dynamics.py                             4bc8bb5f90e2666f...  since 2026-03-15T19:05:27
+  gap95_fermion_emergence.py                          f38b3b596ee29d25...  since 2026-03-15T19:05:27
+  gap96_gravity_from_geometry.py                      67aa057ced996d64...  since 2026-03-15T19:05:27
+  gap97_scale_setting.py                              8e12b8420336ae38...  since 2026-03-15T19:05:27
+  gap98_hierarchy_residual.py                         5879a7e5cb2d52d3...  since 2026-03-15T19:05:27
+  gap99_periodic_table_complete.py                    0e92e653350af34a...  since 2026-03-15T19:05:27
+  gap9_sparc.py                                       24d785a2ad969349...  since 2026-03-15T19:05:27
+
+── VERIFICATION ──
+To independently verify any file:
+  git log --all --format='%H %ai' -- <filename>
+  git show <commit>:<filename> | sha256sum
+  sha256sum <filename>
+
+Git timestamps are server-verified by GitHub.
+Force-push detection: git reflog show origin/main
+======================================================================
