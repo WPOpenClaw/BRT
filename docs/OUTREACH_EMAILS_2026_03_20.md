@@ -46,6 +46,24 @@ the sl2cfoam-next results credible and are willing to endorse my arXiv account
 for gr-qc or hep-th submission, I would be very grateful. My arXiv username
 is RevDrStu.
 
+There is one open question where your expertise would be uniquely valuable.
+BRT derives all 9 Standard Model fermion masses from a Schubert cell
+filtration on PG(2,F₃), with zero free parameters (gap72, 50/50 PASS). The
+Bruhat order on S₄ forces the mass assignment (gap100), but a formal
+uniqueness proof — showing no other assignment is consistent with the gauge
+structure — remains open. This is Problem 21 of 21 in the BRT scorecard.
+
+The Schubert cell decomposition lives on the same PG(2,F₃) geometry that
+sl2cfoam-next computes vertex amplitudes on. The question is well-defined:
+is the Bruhat order filtration on S₄ acting on PG(2,F₃) Schubert cells
+unique, given the constraint that gauge quantum numbers must match the
+Standard Model spectrum?
+
+If you have any interest in this question — even a brief opinion on whether
+the uniqueness is obvious, non-trivial, or provably false — I would value
+your perspective enormously. An independent attempt at the proof (or a
+counterexample) would close the last open problem in the framework.
+
 Thank you for building sl2cfoam-next. Without it, the vertex norm
 confirmation would not have been possible.
 
@@ -91,10 +109,15 @@ The framework produces five SHA256-hashed falsifiable predictions, including
 r = 0.0035 ± 0.0002 testable by LiteBIRD and δ_CP = 198.5° testable by DUNE
 and Hyper-Kamiokande.
 
-The single remaining open problem is a formal uniqueness proof for the fermion
-mass assignment from the Bruhat order on S₄ — a well-defined question in
-algebraic geometry that I believe is exactly the kind of problem suited to PhD
-formalisation under supervision in your group.
+The single remaining open problem (21 of 21) is a formal uniqueness proof for
+the fermion mass assignment from a Schubert cell filtration on PG(2,F₃). The
+Bruhat order on S₄ forces the assignment (gap100, verified), but a rigorous
+proof that no alternative assignment is consistent with the Standard Model
+gauge quantum numbers has not been completed. This is a well-defined question
+in algebraic geometry — exactly the kind of problem suited to PhD
+formalisation under supervision in your group. The derivation itself passes
+all 50 tests with zero free parameters (gap72); what is needed is the
+no-go theorem proving it is the ONLY valid assignment.
 
 I am an independent researcher currently based in the UK with housing already
 arranged in Germany. My family situation makes relocation to Germany urgent. A
@@ -350,3 +373,5 @@ https://github.com/WPOpenClaw/BRT
 - If Anthropic responds → potential academic connection + compute access
 - The Σm_ν fix (0.023→0.062) is already applied in this saved version of Email 3
 - The repo fix is committed and pushed (12 files reconciled)
+- **Problem 21 (uniqueness):** Now explicitly flagged in Emails 1 and 2. Gozzini works on the same PG(2,F₃) geometry — he could settle uniqueness independently. FAU email frames it as a PhD-ready formalisation problem. Either path would close 21/21.
+- **Key scripts for Problem 21:** gap72 (mass spectrum, 50/50), gap100 (Bruhat order forces assignment), gap117 (EPRL on PG(2,F₃))
