@@ -1,8 +1,8 @@
 {
   "filename": "SOURCE_OF_TRUTH.md.anchor.solace",
-  "chain_id": "ANCHOR-SOURCE_OF_TRUTH-20260320",
-  "hash": "237bba4b4ffea1011e45868d09faf5f78fe46158dd39053a106da68819513cd6",
-  "timestamp": "2026-03-20T23:01:31Z",
+  "chain_id": "ANCHOR-SOURCE_OF_TRUTH-20260321",
+  "hash": "2c5b1a61820ac827d3bf623419da64dfa17604ee8a146a9ab09f0bb8b4090f49",
+  "timestamp": "2026-03-21T12:18:15Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "SOURCE_OF_TRUTH.md",
@@ -11,8 +11,8 @@
     "LINE_COUNT": "2279",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for SOURCE_OF_TRUTH.md",
-    "TIMESTAMP": "2026-03-20T23:01:31Z",
-    "CHAIN ID": "ANCHOR-SOURCE_OF_TRUTH-20260320"
+    "TIMESTAMP": "2026-03-21T12:18:15Z",
+    "CHAIN ID": "ANCHOR-SOURCE_OF_TRUTH-20260321"
   },
   "anchored_file": "/home/user/BRT/docs/SOURCE_OF_TRUTH.md",
   "content_hash": "4df4acb4da4596a201ed8a273eeac5af6fb1c51e8dc08aa784578a9d60ccde92"
