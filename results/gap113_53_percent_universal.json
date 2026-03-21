@@ -303,7 +303,7 @@
       {
         "test": "Measurements span 5+ scales",
         "status": "PASS",
-        "detail": "scales: {'fundamental', 'planet', 'galaxy', 'orbital', 'star', 'system'}"
+        "detail": "scales: {'galaxy', 'orbital', 'fundamental', 'system', 'planet', 'star'}"
       },
       {
         "test": "Galaxy measurements span < 2%",
