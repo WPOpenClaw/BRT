@@ -94,71 +94,97 @@ def run_script(script_path, timeout_s):
 
 
 def check_anchors():
-    """Verify SHA256 anchors in solace format: {filename, hash, timestamp}.
+    """Verify full solace anchor chain: .anchor.json → .anchor.solace → source.
 
-    Solace anchors reference files relative to their parent directory.
-    Both .anchor.json and .anchor.solace files are checked.
+    The solace format requires THREE files:
+      1. Source file (the document being anchored)
+      2. .anchor.solace (human-readable tamper-evident log block, contains CONTENT_HASH)
+      3. .anchor.json (machine-readable metadata, hash field hashes the .solace file)
+
+    Verification checks:
+      Level 1: .anchor.json hash matches SHA256 of .anchor.solace file
+      Level 2: .anchor.solace CONTENT_HASH matches SHA256 of source file
+
+    Both levels must pass. Skipping either breaks the chain of trust.
     """
-    patterns = ["*.anchor.json", "*.anchor.solace"]
-    anchor_files = []
-    for pat in patterns:
-        anchor_files.extend(REPO_ROOT.rglob(pat))
-    # Exclude node_modules
-    anchor_files = [a for a in anchor_files if "node_modules" not in str(a)]
+    anchor_jsons = list(REPO_ROOT.rglob("*.anchor.json"))
+    anchor_jsons = [a for a in anchor_jsons if "node_modules" not in str(a)]
     results = []
     seen = set()
-    for af in anchor_files:
+
+    for aj in anchor_jsons:
         try:
-            with open(af) as f:
+            with open(aj) as f:
                 anchor = json.load(f)
         except (json.JSONDecodeError, UnicodeDecodeError):
             continue
 
-        # Solace format uses "filename" + "hash"
-        # Our format uses "file" + "sha256"
-        fname = anchor.get("file") or anchor.get("filename", "")
-        expected = anchor.get("sha256") or anchor.get("hash", "")
-        if not fname or not expected:
+        # Get the .anchor.solace filename this JSON references
+        solace_fname = anchor.get("filename", "")
+        solace_hash = anchor.get("hash", "")
+
+        # For non-solace anchors (our {file, sha256} format)
+        if not solace_fname and anchor.get("file"):
+            fname = anchor["file"]
+            expected = anchor.get("sha256", "")
+            key = (str(aj), fname)
+            if key in seen:
+                continue
+            seen.add(key)
+            source = REPO_ROOT / fname
+            if not source.exists():
+                results.append((fname, "MISSING"))
+                continue
+            with open(source, "rb") as f:
+                actual = hashlib.sha256(f.read()).hexdigest()
+            results.append((fname, "MATCH" if actual == expected else "DRIFT"))
             continue
 
-        # Deduplicate (nullapi copies)
-        key = (fname, expected)
+        if not solace_fname:
+            continue
+
+        # Deduplicate by anchor JSON path
+        key = str(aj.relative_to(REPO_ROOT))
         if key in seen:
             continue
         seen.add(key)
 
-        # Resolve: relative to anchor's parent dir first, then repo root
-        source = af.parent / fname
-        if not source.exists():
-            source = REPO_ROOT / fname
+        label = anchor.get("fields", {}).get("FILE", solace_fname)
 
-        if not source.exists():
-            # If the anchor JSON has content_hash + anchored_file, verify
-            # the source file directly (solace intermediate was never created)
-            content_hash = anchor.get("content_hash")
-            anchored_file = anchor.get("anchored_file", "")
-            if content_hash and anchored_file:
-                src = Path(anchored_file)
-                if not src.exists():
-                    src = af.parent / anchor.get("fields", {}).get("FILE", "")
-                if src.exists():
-                    with open(src, "rb") as f:
-                        actual = hashlib.sha256(f.read()).hexdigest()
-                    label = src.name
-                    if actual == content_hash:
-                        results.append((label, "MATCH"))
-                    else:
-                        results.append((label, "DRIFT"))
-                    continue
-            results.append((
-                f"{fname} (from {af.relative_to(REPO_ROOT)})", "MISSING"
-            ))
+        # Level 1: Does the .anchor.solace file exist?
+        solace_path = aj.parent / solace_fname
+        if not solace_path.exists():
+            results.append((f"{label} (solace MISSING)", "MISSING"))
             continue
 
-        with open(source, "rb") as f:
-            actual = hashlib.sha256(f.read()).hexdigest()
-        match = actual == expected
-        results.append((fname, "MATCH" if match else "DRIFT"))
+        # Level 1: Does .anchor.json hash match SHA256 of .anchor.solace?
+        if solace_hash:
+            with open(solace_path, "rb") as f:
+                actual_solace_hash = hashlib.sha256(f.read()).hexdigest()
+            if actual_solace_hash != solace_hash:
+                results.append((f"{label} (solace tampered)", "DRIFT"))
+                continue
+
+        # Level 2: Does CONTENT_HASH in anchor match the source file?
+        content_hash = anchor.get("content_hash")
+        if content_hash:
+            anchored_file = anchor.get("anchored_file", "")
+            source = Path(anchored_file) if anchored_file else None
+            if not source or not source.exists():
+                file_field = anchor.get("fields", {}).get("FILE", "")
+                if file_field:
+                    source = aj.parent / file_field
+            if not source or not source.exists():
+                results.append((f"{label} (source MISSING)", "MISSING"))
+                continue
+            with open(source, "rb") as f:
+                actual_content = hashlib.sha256(f.read()).hexdigest()
+            if actual_content != content_hash:
+                results.append((f"{label} (source changed)", "DRIFT"))
+                continue
+
+        results.append((label, "MATCH"))
+
     return results
 
 
