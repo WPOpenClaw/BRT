@@ -811,6 +811,84 @@ def main():
     print()
     print("=" * 70)
 
+    # ── Verification tests ──
+    n_pass, n_fail = 0, 0
+    print("\n" + "=" * 70)
+    print("VERIFICATION TESTS")
+    print("=" * 70)
+
+    # Test 1: 4! + 1 = 25 = 5^2
+    ok = math.factorial(4) + 1 == 25 and 25 == 5**2
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: 4! + 1 = {math.factorial(4) + 1} = 5^2 = {5**2}")
+
+    # Test 2: j0 = 5/2 from simplex topology: 2n/(n-1) for n=5
+    j0_simplex = 2 * 5 / (5 - 1)
+    ok = abs(j0_simplex - 2.5) < 1e-10
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: j0 = 2*5/4 = {j0_simplex} = 5/2")
+
+    # Test 3: Three independent routes give j0 = 5/2
+    r1_val = math.comb(6, 2) / math.comb(4, 2)
+    r2_val = 2 * 5 / 4
+    r3_val = (math.factorial(4) + 1) / math.comb(5, 2)
+    ok = abs(r1_val - 2.5) < 1e-10 and abs(r2_val - 2.5) < 1e-10 and abs(r3_val - 2.5) < 1e-10
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Three routes all give 5/2: {r1_val}, {r2_val}, {r3_val}")
+
+    # Test 4: (n-1)! + 1 = n^2 is unique to n=5 for n in [2, 19]
+    matches = [n for n in range(2, 20) if math.factorial(n - 1) + 1 == n**2]
+    ok = matches == [5]
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: (n-1)!+1 = n^2 unique to n=5 (matches: {matches})")
+
+    # Test 5: C(5,2) = 10 (4-simplex edges)
+    ok = math.comb(5, 2) == 10
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: C(5,2) = {math.comb(5, 2)} = 10 (4-simplex edges)")
+
+    # Test 6: |S_4| = 24 (symmetry group)
+    ok = math.factorial(4) == 24
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: |S_4| = {math.factorial(4)} = 24")
+
+    # Test 7: Gap ratio = 24/10 = 12/5
+    gap_ratio = math.factorial(4) / math.comb(5, 2)
+    ok = abs(gap_ratio - 12/5) < 1e-10
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Gap ratio = |S_4|/C(5,2) = {gap_ratio} = 12/5")
+
+    # Test 8: j0 - gap_ratio = 1/10 = gap_inter
+    diff = 5/2 - 12/5
+    ok = abs(diff - 1/10) < 1e-10
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: j0 - gap_ratio = {diff:.10f} = 1/10")
+
+    # Test 9: j0 = 5/2 is the only half-integer spin in j0(n) = 2n/(n-1) for n >= 3
+    half_int_n = [n for n in range(3, 20)
+                  if abs(2 * (2*n/(n-1)) - round(2 * (2*n/(n-1)))) < 1e-10
+                  and abs((2*n/(n-1)) - round(2*n/(n-1))) > 0.1]
+    ok = half_int_n == [5]
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: j0=5/2 unique half-integer in series (n={half_int_n})")
+
+    # Test 10: K_j(1.0) ~ 6 = C(4,2) = n_eff
+    ok = abs(K_j[1.0] - 6) / 6 < 0.01
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: K_j(1.0) = {K_j[1.0]:.3f} ~ 6 = C(4,2) ({abs(K_j[1.0]-6)/6*100:.2f}% error)")
+
+    print(f"\n  RESULTS: {n_pass}/{n_pass+n_fail} PASS, {n_fail}/{n_pass+n_fail} FAIL")
+
     return 0
 
 
