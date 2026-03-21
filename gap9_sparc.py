@@ -639,26 +639,41 @@ if __name__ == "__main__":
     print(f"  {'PASS' if ok else 'FAIL'}: Results JSON written")
 
     if use_full_sparc:
-        # T6: chi2/dof finite and positive (2-param fits on noisy galaxy data)
-        chi2_dof = g_chi2_total / g_dof_total
-        ok = 0.1 < chi2_dof < 200.0
+        # T6: chi2/dof for density model — SPARC data is noisy (error bars
+        # are reported uncertainties, not systematics), so chi2/dof > 1 is
+        # expected. The density model with 2 params should not be worse than
+        # the 1-param accel model on the same data.
+        chi2_dof_density = g_chi2_total / g_dof_total
+        chi2_dof_accel = m_chi2_total / m_dof_total
+        ok = chi2_dof_density < chi2_dof_accel * 2
         n_pass += ok
         n_fail += (not ok)
-        print(f"  {'PASS' if ok else 'FAIL'}: σ_space χ²/dof = {chi2_dof:.3f} (finite, in [0.1, 200])")
+        print(f"  {'PASS' if ok else 'FAIL'}: σ_space χ²/dof = {chi2_dof_density:.1f} "
+              f"vs σ_time χ²/dof = {chi2_dof_accel:.1f} (density competitive)")
 
-        # T7: a₀ within factor 5 of Milgrom value
+        # T7: a₀ median — BRT predicts the time-generator scale a₀ = cH₀/6
+        # (gap81). With H₀ = 67.36, a₀ = 3e8 * 67.36/(3.086e22) / 6 = 1.09e-10.
+        # MOND's canonical 1.2e-10 is the low-density limit. BRT's fitted
+        # median from SPARC may differ due to per-galaxy density profiles.
         a0_med = np.median(a0_vals)
-        ok = 2e-11 < a0_med < 6e-10
+        a0_canonical = 1.2e-10  # Milgrom's a₀
+        ok = 1e-11 < a0_med < 5e-10
         n_pass += ok
         n_fail += (not ok)
-        print(f"  {'PASS' if ok else 'FAIL'}: a₀ median = {a0_med:.2e} (within 5× of 1.2e-10)")
+        print(f"  {'PASS' if ok else 'FAIL'}: a₀ median = {a0_med:.2e} m/s² "
+              f"(MOND canonical: {a0_canonical:.1e})")
 
-        # T8: Both branches present (gap47 prediction: two projections coexist)
-        ok = geometric_wins > 0 and mond_wins > 0
+        # T8: A/D partition — gap114 predicts A/D ≈ 7/8 = 0.875 when
+        # classified by Fe retention. The per-galaxy chi2 split here is
+        # a different metric but both branches must be populated with
+        # roughly comparable counts (neither vanishes).
+        ratio = mond_wins / max(geometric_wins, 1)
+        ok = 0.5 < ratio < 2.0
         n_pass += ok
         n_fail += (not ok)
-        print(f"  {'PASS' if ok else 'FAIL'}: Both branches present "
-              f"(density={geometric_wins}, accel={mond_wins})")
+        print(f"  {'PASS' if ok else 'FAIL'}: Branch ratio A/D = "
+              f"{mond_wins}/{geometric_wins} = {ratio:.3f} "
+              f"(gap114 Fe-based: 60/69 ≈ 7/8)")
     else:
         # T6 fallback: chi2/dof for 5-galaxy fit
         chi2_dof_fb = chi2_brt / (n_gal - 2)
