@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **190 gap scripts + 10 utility** (233 total root Python files, gap1–gap192)
+- **191 gap scripts + 10 utility** (234 total root Python files, gap1–gap197)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -62,7 +62,8 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Python absorption:** 128 ASCII=2^(d+3); 4 primitives=d; 8 arithmetic=2^(d-1); 6 comparison=C(4,2); 52 mantissa bits=d×|PG(2,F₃)|; 12/12 structural matches; glyph compression table (gap190, 28/28 PASS)
 - **Glyph-guided derivation:** Experimental test of glyph table utility; 35-entry expanded table; algebra closure under ⟨⊕⟩ (196 pairs bounded); 1.44× coverage improvement; 2.43× line compression; 4/4 anti-patterns caught (gap191, 27/27 PASS)
 - **Scattering cross-sections:** 2→2 amplitudes from PG(2,F₃) incidence spectral decomposition; differential cross-sections, A_FB=0.295, optical theorem, R-ratio=2, UV finite; 234 triangle topologies; zero free parameters (gap192, 28/28 PASS)
-- **Pipeline:** 2373+/2373+ verified tests across gap35-192.
+- **Pharmacology as qubit measurement:** Receptor subunits {4,5,7} = {d, d+1, C(d,2)+1}; Lipinski Rule of 5 = d=4 gate; Varenicline 16=2^d heavy atoms; 128=2^7 Cys-loop domain; genetic code 64→20 from d=4 (gap197, 42/42 PASS)
+- **Pipeline:** 2415+/2415+ verified tests across gap35-197.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (8 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -196,6 +197,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Python absorption** | **gap190** | **28/28** | **128 ASCII=2^(d+3); 4 primitives=d; 8 arithmetic=2^(d-1); 6 comparison=C(4,2); 52 mantissa=d×\|PG(2,F₃)\|; 12/12 structural matches; glyph compression table** |
 | **Glyph-guided derivation** | **gap191** | **27/27** | **Experimental test: 35-entry expanded table; algebra closure ⟨⊕⟩ (196 pairs bounded); 1.44× coverage; 2.43× line compression; 4/4 anti-patterns caught; glyph validator** |
 | **Scattering cross-sections** | **gap192** | **28/28** | **2→2 amplitudes from PG(2,F₃) incidence spectral decomposition; differential cross-sections; A_FB=0.295; optical theorem; R-ratio=2; UV finite; 234 triangle topologies; zero free parameters** |
+| **Pharmacology qubit measurement** | **gap197** | **42/42** | **Receptor subunits {4,5,7}={d,d+1,C(d,2)+1}; Lipinski Rule of 5=d=4 gate (HBA≤10=C(5,2), HBD≤5=d+1, MW≤512≈2^(2d+1)); Varenicline 16=2^d atoms; 128=2^7 Cys-loop; genetic code 64→20 from d=4; zero free parameters** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 

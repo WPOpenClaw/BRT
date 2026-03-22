@@ -41,6 +41,11 @@ python gap171_tau_mu_ratio.py            # τ/μ = 185/11 (17/17)
 python gap172_alpha_second_order.py      # 1/α = 137.036 (18/18)
 python gap173_alpha_s_running.py         # α_s(M_Z) = 0.1179 (24/24)
 python gap174_baryon_dm_precision.py     # Ω_b + DM/baryon (30/30)
+
+# Chemistry and biology bridge
+python gap60_chemistry_d4.py            # molecular geometry from d=4 (42/42)
+python gap136_fe_ni_biological_bridge.py # Fe-Ni → life chain (46/46)
+python gap197_pharmacology_qubit_measurement.py # receptor = d=4 register (42/42)
 ```
 
 Each script:
