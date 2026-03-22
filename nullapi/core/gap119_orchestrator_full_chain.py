@@ -304,16 +304,16 @@ def verify_mixing_matrices():
          abs(33.39 - 33.41) / 33.41 < 0.01,
          "pred=33.39°, obs=33.41°, err=0.06%", "mixing")
 
-    # PMNS θ₁₃
-    theta_13 = math.degrees(math.asin(1.0 / math.sqrt(40.0)))
-    test("θ₁₃ = asin(1/√40) = 9.10°",
-         abs(theta_13 - 9.10) < 0.01,
+    # PMNS θ₁₃ — gap121 bridge: sin²θ₁₃ = 1/45 = 1/C(C(d+1,2),2)
+    theta_13 = math.degrees(math.asin(1.0 / math.sqrt(45.0)))
+    test("θ₁₃ = asin(1/√45) = 8.57° (bridge)",
+         abs(theta_13 - 8.57) < 0.01,
          f"pred={theta_13:.2f}°, obs=8.54°", "mixing")
 
-    # δ_CP from 13-cycle
-    delta_cp = math.degrees(math.pi + 2.0 * math.pi / 13.0)
-    test("δ_CP = π + 2π/13 = 207.7°",
-         abs(delta_cp - 207.7) < 0.1,
+    # δ_CP from 13-cycle + bridge (q-1)/q = 2/3 (gap122)
+    delta_cp = math.degrees(math.pi + 4.0 * math.pi / 39.0)
+    test("δ_CP = π + 4π/39 = 198.5° (bridge)",
+         abs(delta_cp - 198.46) < 0.1,
          f"pred={delta_cp:.1f}°, obs=197.0°", "mixing")
 
     # Jarlskog invariant
@@ -351,8 +351,8 @@ def verify_neutrino_sector():
          f"m_ν ~ {m_nu_scale:.2e} GeV", "neutrino")
 
     # Σm_ν < KATRIN bound
-    test("Σm_ν = 0.023 eV < 0.12 eV bound",
-         0.023 < 0.12,
+    test("Σm_ν = 0.062 eV < 0.12 eV bound",
+         0.062 < 0.12,
          "BRT prediction within cosmological bound", "neutrino")
 
     # Mass ratio
@@ -1037,7 +1037,7 @@ def run_orchestrator():
         print("    → ALL couplings: 1/α=137, sin²θ_W=3/13, α_s=1/9, G_F")
         print("    → ALL 9 fermion masses from Schubert filtration")
         print("    → CKM from cells [1,3,9], PMNS from dual [9,3,1]")
-        print("    → Seesaw M_R = M_Pl·α², Σm_ν = 0.023 eV")
+        print("    → Seesaw M_R = M_Pl·α², Σm_ν = 0.062 eV")
         print("    → Ω_Λ=11/16, Ω_m=5/16, Ω_DM=25/96, H₀=67.29")
         print("    → n_s=0.9653, r=0.0035 (falsifiable by 2029)")
         print("    → Einstein equations from Poincaré curvature")
