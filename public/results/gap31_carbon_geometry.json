@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "wall_clock_s": 81.5,
+  "wall_clock_s": 133.7,
   "expanded_constants": {
     "total": 74,
     "domains": [
