@@ -46,7 +46,7 @@ THE CLOSURE THEOREM:
   MIXING (from PG(2,F₃) duality):
     CKM: Schubert cells → small angles
     PMNS: dual cells → large angles
-    δ_CP = π + 2π/13                    CP phase
+    δ_CP = π + 4π/39                    CP phase (bridge)
 
   COSMOLOGY (from d=4 geometry):
     Ω_Λ = 11/16                         dark energy
@@ -234,10 +234,13 @@ test("PMNS θ₁₃ = arcsin(sin θ_C/√2) from QLC (gap87)",
      abs(sin_theta13 - 1/sqrt(26)) < 1e-10,
      f"sin(θ₁₃) = 1/√26 = {sin_theta13:.5f}")
 
-# CP phase from Singer cycle
-delta_cp = 180 + 360.0 / PG2_POINTS
-test("δ_CP = π + 2π/13 = 207.7° (gap87)",
-     abs(delta_cp - (180 + 360/13)) < 0.01,
+# CP phase from Singer cycle + bridge (q-1)/q = 2/3 (gap122)
+# Bare: π + 2π/13 = 207.7° (gap87, pre-bridge)
+# Bridged: π + 4π/39 = 198.46° (gap122, 0.74% from NuFIT)
+q_field = 3
+delta_cp = 180 + 360.0 * (q_field - 1) / (q_field * PG2_POINTS)
+test("δ_CP = π + 4π/39 = 198.5° (gap122 bridge)",
+     abs(delta_cp - (180 + 4 * 180 / 39)) < 0.01,
      f"δ_CP = {delta_cp:.1f}°")
 
 
@@ -412,8 +415,8 @@ sm_params = {
     },
     "Mixing (PMNS)": {
         "θ₁₂": ("TBM + Schubert", "gap87", 0.1),
-        "θ₁₃": ("sin θ_C/√2", "gap87", 6.5),
-        "δ_CP": ("π + 2π/13", "gap87", 5.4),
+        "θ₁₃": ("1/√45", "gap121", 0.39),
+        "δ_CP": ("π + 4π/39", "gap122", 0.74),
     },
     "Fermion masses": {
         "9 masses": ("Schubert filtration", "gap72", None),
