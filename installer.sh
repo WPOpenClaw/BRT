@@ -6,9 +6,15 @@
 #   ./installer.sh              # fast mode (only build if missing)
 #   ./installer.sh --fast       # same as above
 #   ./installer.sh --full       # wipe builds and rebuild everything (preserves cached artifacts)
-#   ./installer.sh --auto       # non-interactive mode (skip all prompts)
+#   ./installer.sh --auto       # non-interactive mode (skip all prompts, code-only update)
 #   ./installer.sh --gpu        # force CUDA/GPU setup (JAX+CUDA, CUDA.jl) even without auto-detection
 #   ./installer.sh --uninstall  # remove all installed components
+#
+# On existing installs, Step 3 offers three update options:
+#   1) Update CODE only — pulls latest code, keeps all local results untouched
+#   2) Full pull — pulls code + results, backs up old results to public/backups/<date>/
+#   3) Skip — no git operations, keep everything as-is
+# --auto defaults to option 1 (code-only, safest).
 
 set -euo pipefail
 
@@ -29,7 +35,7 @@ while [[ $# -gt 0 ]]; do
       echo "  --fast       Only build components that are missing (default)"
       echo "  --full       Wipe builds and rebuild everything (preserves cached artifacts)"
       echo "  --uninstall  Remove all installed components (Julia, sl2cfoam, venv, CUDA artifacts)"
-      echo "  --auto       Non-interactive mode (skip all prompts)"
+      echo "  --auto       Non-interactive mode (skip all prompts, code-only update)"
       echo "  --gpu        Force CUDA/GPU setup even without auto-detection (install JAX+CUDA, CUDA.jl)"
       exit 0 ;;
     *) echo "Unknown option: $1"; exit 1 ;;
@@ -270,70 +276,110 @@ if [[ ! -d "$HOME/BRT/.git" ]]; then
 else
   cd "$HOME/BRT"
 
-  if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
-    log "  Local changes detected in BRT repo."
-    if [[ "$INTERACTIVE" -eq 1 ]]; then
-      echo
-      echo "The BRT folder contains local modifications."
-      echo "Choose an option:"
-      echo "  1) Keep current local version (default)"
-      echo "  2) Discard local changes and pull latest from GitHub"
-      echo -n "Enter choice [1/2]: "
-      read -r choice
-      if [[ "$choice" == "2" ]]; then
-        log "  Resetting repo and pulling latest..."
-        # Back up ONLY locally-generated (untracked) files before resetting.
-        # Tracked files will come fresh from git pull — do NOT overwrite them.
-        _backup_dir=$(mktemp -d "/tmp/brt_results_backup.XXXXXX")
-
-        # Identify untracked files in results dirs (locally generated, not in repo)
-        for _rdir in public/results src/data/python-results; do
-          if [[ -d "$_rdir" ]]; then
-            git ls-files --others --exclude-standard "$_rdir" 2>/dev/null | while IFS= read -r _f; do
-              mkdir -p "$_backup_dir/$(dirname "$_f")"
-              cp -a "$_f" "$_backup_dir/$_f" 2>/dev/null
-            done
-          fi
-        done
-
-        # logs/ is fully gitignored — always back up everything
-        if [[ -d "logs" ]]; then
-          cp -a logs "$_backup_dir/logs" 2>/dev/null
-        fi
-
-        git reset --hard HEAD >>"$LOG" 2>&1
-        # Clean untracked files in output dirs that block pull (new tracked files upstream)
-        git clean -fd -- public/results/ src/data/python-results/ >>"$LOG" 2>&1
-        git pull --rebase >>"$LOG" 2>&1 || log "  Warning: git pull failed, continuing with existing checkout."
-
-        # Restore ONLY locally-generated files (--no-clobber: never overwrite pulled files)
-        if [[ -d "$_backup_dir/public" ]]; then
-          cp -a --no-clobber "$_backup_dir/public/results"/. public/results/ 2>/dev/null
-          log "  Restored local-only files in public/results/"
-        fi
-        if [[ -d "$_backup_dir/src" ]]; then
-          cp -a --no-clobber "$_backup_dir/src/data/python-results"/. src/data/python-results/ 2>/dev/null
-          log "  Restored local-only files in src/data/python-results/"
-        fi
-        if [[ -d "$_backup_dir/logs" ]]; then
-          cp -a "$_backup_dir/logs"/. logs/ 2>/dev/null
-          log "  Restored local run logs"
-        fi
-        rm -rf "$_backup_dir"
-      else
-        log "  Keeping current local version."
-      fi
-    else
-      log "  Non-interactive mode: keeping current local version."
+  # Helper: back up all results to a dated folder (never overwrites old backups)
+  _backup_results() {
+    local _bdir="public/backups/$(date +%Y-%m-%d_%H%M%S)"
+    mkdir -p "$_bdir"
+    if [[ -d "public/results" ]]; then
+      cp -a public/results/. "$_bdir/results/" 2>/dev/null
     fi
+    if [[ -d "src/data/python-results" ]]; then
+      cp -a src/data/python-results/. "$_bdir/python-results/" 2>/dev/null
+    fi
+    if [[ -d "logs" ]]; then
+      cp -a logs/. "$_bdir/logs/" 2>/dev/null
+    fi
+    echo "$_bdir"
+  }
+
+  _update_choice=""
+  if [[ "$INTERACTIVE" -eq 1 ]]; then
+    echo
+    echo "=== BRT Repository Update ==="
+    echo
+    if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
+      echo "  (Local code changes detected)"
+      echo
+    fi
+    echo "Choose how to update:"
+    echo
+    echo "  1) Update CODE only — keep all local results (default)"
+    echo "     Pulls latest scripts, frontend, docs from GitHub."
+    echo "     Your results in public/results/, src/data/python-results/, logs/"
+    echo "     are untouched. Local code changes are stashed."
+    echo
+    echo "  2) Full pull — latest code + repo results"
+    echo "     Pulls everything from GitHub (code AND results)."
+    echo "     Your LOCAL results are backed up to public/backups/<date>/ first."
+    echo "     Repo results overwrite local copies; old results stay in the backup."
+    echo
+    echo "  3) Skip — keep everything as-is"
+    echo
+    echo -n "Enter choice [1/2/3]: "
+    read -r _update_choice
   else
-    log "  No local changes — pulling latest..."
-    git pull --rebase >>"$LOG" 2>&1 || {
-      log "  Pull failed — likely untracked files conflict. Cleaning output dirs and retrying..."
-      git clean -fd -- public/results/ src/data/python-results/ >>"$LOG" 2>&1
-      git pull --rebase >>"$LOG" 2>&1 || log "  Warning: git pull retry failed, continuing with existing checkout."
-    }
+    _update_choice="1"
+    log "  Non-interactive mode: defaulting to code-only update (option 1)."
   fi
+
+  case "${_update_choice:-1}" in
+    2)
+      # --- Option 2: Full pull (backup existing results, then reset + pull) ---
+      log "  Full pull selected — backing up results first..."
+      _bdir=$(_backup_results)
+      log "  Results backed up to $_bdir"
+
+      git reset --hard HEAD >>"$LOG" 2>&1
+      git clean -fd -- public/results/ src/data/python-results/ >>"$LOG" 2>&1
+      git pull --rebase >>"$LOG" 2>&1 || log "  Warning: git pull failed, continuing with existing checkout."
+
+      # logs/ is gitignored — always restore (git pull doesn't bring logs)
+      if [[ -d "$_bdir/logs" ]]; then
+        mkdir -p logs
+        cp -a "$_bdir/logs"/. logs/ 2>/dev/null
+        log "  Restored run logs from backup"
+      fi
+      log "  Done. Old results preserved in $_bdir"
+      ;;
+    3)
+      # --- Option 3: Skip ---
+      log "  Skipping repo update — keeping everything as-is."
+      ;;
+    *)
+      # --- Option 1 (default): Code-only update, preserve all results ---
+      log "  Code-only update selected — preserving all local results..."
+
+      # Back up results to dated folder (safety net)
+      _bdir=$(_backup_results)
+      log "  Safety backup created: $_bdir"
+
+      # Stash any local changes (code + results)
+      git stash push -m "installer-$(date +%s)" >>"$LOG" 2>&1 || true
+
+      # Pull latest code
+      git pull --rebase >>"$LOG" 2>&1 || {
+        log "  Rebase pull failed — trying merge pull..."
+        git pull >>"$LOG" 2>&1 || log "  Warning: git pull failed, continuing with existing checkout."
+      }
+
+      # Pop stash to restore local changes
+      git stash pop >>"$LOG" 2>&1 || true
+
+      # Ensure results dirs are fully restored from backup (covers edge cases
+      # where git pull overwrote tracked result files or stash pop had conflicts)
+      if [[ -d "$_bdir/results" ]]; then
+        cp -a "$_bdir/results"/. public/results/ 2>/dev/null
+      fi
+      if [[ -d "$_bdir/python-results" ]]; then
+        cp -a "$_bdir/python-results"/. src/data/python-results/ 2>/dev/null
+      fi
+      if [[ -d "$_bdir/logs" ]]; then
+        mkdir -p logs
+        cp -a "$_bdir/logs"/. logs/ 2>/dev/null
+      fi
+      log "  Code updated. All local results preserved."
+      ;;
+  esac
 fi
 
 cd "$HOME/BRT"
