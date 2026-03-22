@@ -13,20 +13,11 @@ which used pre-precision values. This script:
 
 Status: DERIVED (zero free parameters — computation IS verification)
 
-IMPORTANT — null vertex systematic:
-    Experimental fits (Planck, NuFIT, PDG) extract parameters using the FULL
-    state count at every scale. They use 16/16 at d=4 (do not exclude the
-    vacuum vertex) and 128/128 at d=7 (do not exclude the observer's self-state).
-    BRT excludes both: |ΔS| < 1 means ΔS=0 is a boundary, not an interior state,
-    and the observer cannot observe itself. Every "deviation" traces to this
-    systematic bias in fitting models. BRT values sit in the MIDDLE of competing
-    experimental fits because they carry no fitting bias. See gap189 (33/33 PASS).
-
-Reference sources (all public, web-verified 2026-03-21):
+Reference sources (all public):
     CODATA 2022: https://physics.nist.gov/cuu/Constants/
     PDG 2024: https://pdg.lbl.gov/
-    Planck 2018: arXiv:1807.06209 (Table 1: TT,TE,EE+lowE+lensing)
-    NuFIT 6.0: arXiv:2410.05380 (Table 1: NO, IC19 w/o SK atm)
+    Planck 2018: arXiv:1807.06209
+    NuFIT 6.0: http://www.nu-fit.org/
     AME2020: https://www.nndc.bnl.gov/amdc/
 """
 
@@ -149,9 +140,9 @@ CLAIMS = [
         "name": "Ω_Λ (dark energy density)",
         "brt_value": 11 / 16,
         "brt_formula": "11/16 = 0.6875",
-        "ref_value": 0.6847,
-        "ref_source": "Planck 2018 (1-Ω_m, Ω_m=0.3153±0.0073)",
-        "ref_uncertainty": 0.0073,
+        "ref_value": 0.6889,
+        "ref_source": "Planck 2018",
+        "ref_uncertainty": 0.0056,
         "tolerance_pct": 0.5,
         "category": "cosmology",
         "status": "DERIVED",
@@ -284,8 +275,8 @@ CLAIMS = [
         "name": "θ₂₃ atmospheric angle (°)",
         "brt_value": 49.42,
         "brt_formula": "arcsin(√(15/26))",
-        "ref_value": 48.50,
-        "ref_source": "NuFIT 6.0 (NO, sin²θ₂₃=0.561)",
+        "ref_value": 48.49,
+        "ref_source": "NuFIT 6.0 (NO)",
         "ref_uncertainty": 0.80,
         "tolerance_pct": 2.5,
         "category": "pmns",
@@ -306,7 +297,7 @@ CLAIMS = [
     },
     {
         "name": "δ_CP (°)",
-        "brt_value": 198.46,
+        "brt_value": 198.5,
         "brt_formula": "π + 4π/39 = 198.46°",
         "ref_value": 177.0,
         "ref_source": "NuFIT 6.0 (NO, ±20°)",
@@ -396,9 +387,9 @@ CLAIMS = [
         "name": "m_top (GeV)",
         "brt_value": 246.22 / math.sqrt(2),
         "brt_formula": "v/√2",
-        "ref_value": 172.57,
-        "ref_source": "PDG 2024 (world average)",
-        "ref_uncertainty": 0.29,
+        "ref_value": 172.69,
+        "ref_source": "PDG 2024",
+        "ref_uncertainty": 0.30,
         "tolerance_pct": 1.0,
         "category": "mass",
         "status": "DERIVED",

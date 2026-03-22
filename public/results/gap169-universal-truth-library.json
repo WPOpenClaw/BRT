@@ -69,8 +69,8 @@
           "value": 137
         },
         {
-          "step": "Refined: 137 + 9/250 = 137.036 (gap172, supersedes gap135)",
-          "value": 137.036
+          "step": "Refined: 137 + 1/C(2d,2) = 137 + 1/28 = 137.03571 (gap135)",
+          "value": 137.03571
         }
       ],
       "source_scripts": [
@@ -779,8 +779,8 @@
           "value": 0.052083333333333336
         },
         {
-          "step": "Null vertex: \u03a9_b = 25/512 = 0.04883 (gap174, supersedes gap103)",
-          "value": 0.048828125
+          "step": "Corrected via r=0.0035: \u03a9_b = 0.04858 (gap103)",
+          "value": 0.04858
         }
       ],
       "source_scripts": [
@@ -808,8 +808,8 @@
           "value": 0.2604166666666667
         },
         {
-          "step": "DM/baryon = q\u00b3/5 = 27/5 = 5.400 (gap174)",
-          "value": 5.4
+          "step": "DM/baryon = C(4,2)-1 = 5",
+          "value": 5
         }
       ],
       "source_scripts": [
@@ -1450,8 +1450,8 @@
         "value": 137
       },
       {
-        "step": "Refined: 137 + 9/250 = 137.036 (gap172, supersedes gap135)",
-        "value": 137.036
+        "step": "Refined: 137 + 1/C(2d,2) = 137 + 1/28 = 137.03571 (gap135)",
+        "value": 137.03571
       }
     ],
     "sin2_theta_W": [
@@ -1580,8 +1580,8 @@
         "value": 0.052083333333333336
       },
       {
-        "step": "Null vertex: \u03a9_b = 25/512 = 0.04883 (gap174, supersedes gap103)",
-        "value": 0.048828125
+        "step": "Corrected via r=0.0035: \u03a9_b = 0.04858 (gap103)",
+        "value": 0.04858
       }
     ],
     "Omega_DM": [
@@ -1594,8 +1594,8 @@
         "value": 0.2604166666666667
       },
       {
-        "step": "DM/baryon = q\u00b3/5 = 27/5 = 5.400 (gap174)",
-        "value": 5.4
+        "step": "DM/baryon = C(4,2)-1 = 5",
+        "value": 5
       }
     ],
     "H0": [

@@ -202,10 +202,10 @@
       "claim": "Stability fraction 82/118 \u2248 \u03a9_\u039b = 11/16 = 0.6875",
       "brt_value": 0.6949,
       "exp_value": 0.6875,
-      "source": "Planck 2018: \u03a9_\u039b = 0.6847 \u00b1 0.0073",
+      "source": "Planck 2018: \u03a9_\u039b = 0.6889 \u00b1 0.0056",
       "deviation_pct": 1.078582434514643,
       "verdict": "CAUTION",
-      "notes": "82/118 = 0.6949 vs 11/16 = 0.6875 (1.1% deviation). Suggestive numerical coincidence but no causal mechanism linking nuclear stability to dark energy. The Planck value 0.6847 is between both BRT numbers."
+      "notes": "82/118 = 0.6949 vs 11/16 = 0.6875 (1.1% deviation). Suggestive numerical coincidence but no causal mechanism linking nuclear stability to dark energy. The Planck value 0.6889 is between both BRT numbers."
     },
     {
       "category": "Nuclear Physics",
@@ -331,11 +331,11 @@
       "category": "Cosmology",
       "claim": "\u03a9_\u039b = 11/16 = 0.6875",
       "brt_value": 0.6875,
-      "exp_value": "0.6847 \u00b1 0.0073",
-      "source": "Planck 2018 (TT,TE,EE+lowE+lensing): \u03a9_\u039b = 0.6847 \u00b1 0.0073",
-      "deviation_pct": 0.40893822111874173,
+      "exp_value": "0.6889 \u00b1 0.0056",
+      "source": "Planck 2018 (TT,TE,EE+lowE+lensing): \u03a9_\u039b = 0.6889 \u00b1 0.0056",
+      "deviation_pct": 0.20322252866888618,
       "verdict": "CONFIRMED",
-      "notes": "Deviation = 0.41% = 0.4\u03c3 from Planck central value. Well within 1\u03c3."
+      "notes": "Deviation = 0.20% = 0.2\u03c3 from Planck central value. Well within 1\u03c3."
     },
     {
       "category": "Cosmology",

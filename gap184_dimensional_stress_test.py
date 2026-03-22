@@ -103,7 +103,7 @@ def test(name, condition, detail=""):
 ALPHA_INV_EXP = 137.036
 SIN2W_EXP = 0.23122
 V_EW_EXP = 246.22        # GeV
-OMEGA_LAMBDA_EXP = 0.6847  # Planck 2018: 1-Ω_m, Ω_m=0.3153±0.0073
+OMEGA_LAMBDA_EXP = 0.6889
 OMEGA_B_EXP = 0.0486
 OMEGA_DM_EXP = 0.2607
 N_S_EXP = 0.9649

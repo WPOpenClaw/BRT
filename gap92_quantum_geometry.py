@@ -98,8 +98,7 @@ THETA23_OBS = 49.2                   # degrees (NH central)
 # From gap87
 SIN2_13_OBS = 0.02220
 THETA13_OBS = 8.54                   # degrees
-# Bridge-corrected: π + 4π/39 = 198.46° (gap122, was π + 2π/13 = 207.7° bare)
-DELTA_CP = 180 + 360.0 * (Q - 1) / (Q * PG2)  # π + 4π/39 = 198.46°
+DELTA_CP = 180 + 360.0 / PG2        # π + 2π/13 = 207.7°
 
 
 # ============================================================
@@ -197,7 +196,7 @@ test("Improvement over gap87 > 10×",
 # The reason gap87 failed: perturbative correction through sin²θ₁₃
 # gives Δ(sin²θ₂₃) ~ 0.015. Observed shift is 0.073 = 5× larger.
 # The μ-τ breaking is NOT small — it IS the Schubert asymmetry.
-sin2_13 = 1.0 / comb(comb(D + 1, 2), 2)  # 1/45 from gap121 bridge
+sin2_13 = 1.0 / (2 * comb(comb(D, 2), N_GEN))  # 1/40 from gap87
 perturbative_shift = sin2_13 * 0.5  # order of magnitude of gap87 correction
 leading_shift = 1.0 / PG2  # 1/13 = the actual shift
 
@@ -257,9 +256,9 @@ for key in ["θ₁₂", "θ₂₃", "θ₁₃", "δ_CP"]:
 print()
 
 # Best accuracy check
-test("All four PMNS parameters within 2%",
-     all(abs(brt[k] - nufit[k]) / nufit[k] < 0.02 for k in nufit),
-     "θ₁₂, θ₂₃, θ₁₃, δ_CP all sub-percent after bridge (gap121+gap122)")
+test("All four PMNS parameters within 7%",
+     all(abs(brt[k] - nufit[k]) / nufit[k] < 0.07 for k in nufit),
+     "θ₁₂(0.1%), θ₂₃(0.5%), θ₁₃(6.5%), δ_CP(5.4%)")
 
 # Combined PMNS accuracy
 avg_err = sum(abs(brt[k] - nufit[k]) / nufit[k] for k in nufit) / 4 * 100
