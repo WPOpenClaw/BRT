@@ -1,7 +1,7 @@
 {
   "script": "gap31f_silicon_full.py",
   "status": "EXPLORATORY",
-  "timestamp": "20260321T220657",
+  "timestamp": "20260322T031900",
   "n_constants": 74,
   "n_domains": 10,
   "domains": [
@@ -17,9 +17,9 @@
     "Spectroscopy"
   ],
   "glyph_similarity": {
-    "Si-C": 0.9748772636570738,
-    "Si-Fe": 0.9209585832037679,
-    "C-Fe": 0.9142304839745449
+    "Si-C": 0.9748772636570737,
+    "Si-Fe": 0.9209585832037681,
+    "C-Fe": 0.914230483974545
   },
   "rotation_null": {
     "Si-C": {
@@ -431,5 +431,5 @@
     "C-Fe": 0.014078
   },
   "finding": "Silicon full pipeline (74 constants, 10 domains):\n  Triad cosines: Si-C=0.975, Si-Fe=0.921, C-Fe=0.914 (mean=0.937)\n  Rotation null: all cosines z > 6 (p < 0.0000)\n  Bootstrap CI: Si [+1.65, +2.96], P(>0) = 100%\n  Mass-controlled binding: C/Fe p=0.3400, Si/Fe p=0.6667\n  Alpha_k enrichment: 10 pairs, uniform z=+0.0, stratified z=+0.0\n  Persistence: Si H1=0, C H1=0, Fe H1=0\n  Anchors: 12/12 pass",
-  "wall_clock_s": 200.7
+  "wall_clock_s": 207.1
 }
