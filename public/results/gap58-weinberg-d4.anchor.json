@@ -1,8 +1,8 @@
 {
   "filename": "gap58-weinberg-d4.json.anchor.solace",
-  "chain_id": "ANCHOR-gap58-weinberg-d4-20260321",
-  "hash": "7fc71c7dfcce1d41e6129835b39967feb2e01abea7ffbb1f25f3da32b598070e",
-  "timestamp": "2026-03-21T20:37:48Z",
+  "chain_id": "ANCHOR-gap58-weinberg-d4-20260322",
+  "hash": "03890e175fca137c347ba9801c26b71fa3e25f85d62b5b290b8a5ed18eaa98fe",
+  "timestamp": "2026-03-22T02:40:07Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "gap58-weinberg-d4.json",
@@ -11,8 +11,8 @@
     "LINE_COUNT": "65",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for gap58-weinberg-d4.json",
-    "TIMESTAMP": "2026-03-21T20:36:25Z",
-    "CHAIN ID": "ANCHOR-gap58-weinberg-d4-20260321"
+    "TIMESTAMP": "2026-03-22T02:40:07Z",
+    "CHAIN ID": "ANCHOR-gap58-weinberg-d4-20260322"
   },
   "anchored_file": "/home/user/BRT/public/results/gap58-weinberg-d4.json",
   "content_hash": "ce7ae2ecd56af47c85630abdd1dfe5e86eedcf29423ceba62f3412853e19410d"

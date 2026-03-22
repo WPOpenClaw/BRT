@@ -1,0 +1,19 @@
+{
+  "filename": "APPENDIX_C_DERIVATION_PURITY.md.anchor.solace",
+  "chain_id": "ANCHOR-APPENDIX_C_DERIVATION_PURITY-20260322",
+  "hash": "94e72b798a34135c2b3169d624ea0c5bfb17998e33990a49485b689de91cac75",
+  "timestamp": "2026-03-22T02:39:41Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "APPENDIX_C_DERIVATION_PURITY.md",
+    "CONTENT_HASH": "882b43dfaece93f617a88bc31163415f38cbeaf332bc545d0e80300870e04d7b",
+    "FILE_SIZE": "6284",
+    "LINE_COUNT": "117",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for APPENDIX_C_DERIVATION_PURITY.md",
+    "TIMESTAMP": "2026-03-22T02:39:41Z",
+    "CHAIN ID": "ANCHOR-APPENDIX_C_DERIVATION_PURITY-20260322"
+  },
+  "anchored_file": "/home/user/BRT/docs/APPENDIX_C_DERIVATION_PURITY.md",
+  "content_hash": "882b43dfaece93f617a88bc31163415f38cbeaf332bc545d0e80300870e04d7b"
+}
