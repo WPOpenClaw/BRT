@@ -280,18 +280,85 @@ npm run build                            # React frontend
 
 ---
 
+## Part J: Standalone Orchestrator Evaluation Script
+
+### Problem
+The orchestrator (`orchestrator/glyph_engine.py`) works — it dispatches gap scripts, verifies assertions, chains audit hashes, and detects convergent glyphs. But running an epistemic evaluation (like the quadruple-loop tetrad applied to this plan) currently requires manual inline construction of glyph sequences and manual interpretation of results.
+
+### Proposed Script
+```
+orchestrator/
+  evaluate_plan.py          <- Standalone: runs any plan/document through the epistemic tetrad
+```
+
+**What it does:**
+1. Takes a plan document (markdown or JSON) as input
+2. Extracts referenced scripts (gap numbers, domains) from the document
+3. Constructs glyph sequences automatically for each domain mentioned
+4. Runs 4 orchestrator passes: EXISTENCE -> UNIQUENESS -> NECESSITY -> COMPLETENESS
+5. Aggregates results into a structured evaluation report
+6. Writes output to `orchestrator/logs/` with SHA256 chain
+
+**Usage (standalone):**
+```bash
+python orchestrator/evaluate_plan.py docs/DEPLOYMENT_RESTRUCTURING_PLAN.md
+python orchestrator/evaluate_plan.py --domains cosmology,electroweak,gauge
+python orchestrator/evaluate_plan.py --scripts gap51,gap56,gap102 --tetrad
+```
+
+**Usage (inline — faster for interactive AI sessions):**
+```bash
+# Quick single-domain check
+python orchestrator/evaluate_plan.py --inline "COSMOLOGY gap78 gap79 gap102"
+
+# Tetrad on specific scripts
+python orchestrator/evaluate_plan.py --inline --tetrad "gap134 gap177 gap178"
+
+# Pipe a plan fragment directly
+echo "Check truth library and core couplings" | python orchestrator/evaluate_plan.py --stdin
+```
+
+The inline mode is the primary workflow for AI-assisted sessions — it skips file parsing and takes glyph sequences or script lists directly from stdin/arguments. Standalone file mode is for CI/CD and batch evaluation.
+
+### Supporting Scripts
+```
+orchestrator/
+  glyph_engine.py           <- Already exists: core dispatch + audit
+  evaluate_plan.py           <- NEW: plan evaluation wrapper
+  tetrad.py                  <- NEW: EXISTENCE/UNIQUENESS/NECESSITY/COMPLETENESS logic
+  DESIGN.md                  <- Already exists: architecture
+  GOLDEN_PATHS.md            <- Already exists: acceptance criteria
+  logs/                      <- Already exists: audit chain storage
+  pseudocode/                <- Already exists: reference implementations
+```
+
+### Key Design Points
+- `tetrad.py` encodes the four epistemic passes as a reusable module, not hardcoded in gap133
+- `evaluate_plan.py` is self-contained — imports only from `orchestrator/` and `scripts/`
+- No modifications to existing gap scripts or glyph_engine.py
+- Output is both human-readable (stdout) and machine-readable (JSON in `orchestrator/logs/`)
+- Audit chain links to existing solace infrastructure via `scripts/solace.py`
+
+### Why This Matters
+Any future plan or document can be evaluated by the orchestrator without manual glyph construction. The epistemic tetrad becomes a repeatable verification gate, not a one-off conversation artifact.
+
+---
+
 ## Implementation Order
 
 This work happens AFTER science is complete and emails are sent.
 
-1. **Phase 1: Dedup** — gitignore backups, remove nullapi copies, add symlinks
-2. **Phase 2: Split SOT** — create docs/sot/ domain files, build script
-3. **Phase 3: Split truth library** — create src/data/truth-library/ domain JSONs
-4. **Phase 4: Compress CLAUDE.md** — move script table to SCRIPT_INDEX.md
-5. **Phase 5: Navigation aids** — section indexes in 1000+ line scripts, INDEX.md files
-6. **Phase 6: Build pipeline** — build_sot.py, build_truth_library.py, verify round-trip
-7. **Phase 7: NullAPI symlinks** — replace copies with symlinks; split server/api.ts into route modules
-8. **Phase 8: Timeout hardening** — checkpoint wrapper for heavy scripts
+1. **Phase 1: Orchestrator standalone** — `evaluate_plan.py` + `tetrad.py` in `orchestrator/` (zero-risk, new files only)
+2. **Phase 2: Dedup** — gitignore backups, remove nullapi copies, add symlinks
+3. **Phase 3: Split SOT** — create docs/sot/ domain files, build script
+4. **Phase 4: Split truth library** — create src/data/truth-library/ domain JSONs
+5. **Phase 5: Compress CLAUDE.md** — move script table to SCRIPT_INDEX.md
+6. **Phase 6: Navigation aids** — section indexes in 1000+ line scripts, INDEX.md files
+7. **Phase 7: Build pipeline** — build_sot.py, build_truth_library.py, verify round-trip
+8. **Phase 8: NullAPI symlinks** — replace copies with symlinks; split server/api.ts into route modules
+9. **Phase 9: Timeout hardening** — checkpoint wrapper for heavy scripts
+
+Phase 1 goes first because it gives us the evaluation tool to verify every subsequent phase through the orchestrator.
 
 ### Verification
 After each phase:
