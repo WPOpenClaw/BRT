@@ -1,0 +1,34 @@
+{
+  "script": "gap195_sl2cfoam_geometric_comparison.py",
+  "status": "DERIVED",
+  "domain": "spin foam + spectral geometry + numerical validation",
+  "dedication": "For Francesco Gozzini, creator of sl2cfoam-next",
+  "passed": 25,
+  "failed": 0,
+  "total": 25,
+  "data_source": "gap14/gap15 reference",
+  "key_comparisons": {
+    "K_j_1.0": {
+      "sl2cfoam": 5.988105,
+      "geometric": 6.0,
+      "error_pct": 0.199
+    },
+    "vertex_norm": {
+      "sl2cfoam": 4.2083012683,
+      "geometric": 4.208333333333333,
+      "error_ppm": 7.6
+    },
+    "n_eff": {
+      "sl2cfoam": 6,
+      "geometric": 6,
+      "match": true
+    }
+  },
+  "compression": {
+    "memory_ratio": 3176751,
+    "time_ratio": 69005704,
+    "sl2cfoam_memory_GB": 4.0,
+    "geometric_memory_KB": 1.32,
+    "geometric_time_ms": 0.39
+  }
+}
