@@ -282,6 +282,11 @@ TIERS = {
         ("gap192_scattering_cross_sections.py", "Gap 192: Scattering cross-sections (28/28)", 0.3),
         ("gap177_reanchor_truth_library.py", "Gap 177r: Reanchor truth library (46/46)", 0.3),
         ("gap178_complete_glyph_audit.py", "Gap 178a: Complete glyph audit (69/69)", 0.5),
+        ("gap193_fermion_uniqueness.py", "Gap 193a: Fermion mass uniqueness", 0.3),
+        ("gap193_null_vertex_nufit6_comparison.py", "Gap 193b: Null vertex vs NuFIT 6.0 (15/15)", 0.3),
+        ("gap194_neff_scale_resolution.py", "Gap 194a: n_eff scale resolution", 0.3),
+        ("gap194_nufit7_prediction.py", "Gap 194b: NuFIT 7.x predictions (5/5)", 0.3),
+        ("gap195_sl2cfoam_geometric_comparison.py", "Gap 195: SL2Cfoam geometric comparison", 0.3),
     ],
     "moderate": [
         ("gap6_emcee.py",          "Gap 6: MCMC constraints (57 data points)",  5.0),
