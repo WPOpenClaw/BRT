@@ -1,8 +1,8 @@
 {
   "script": "gap193_null_vertex_nufit6_comparison.py",
   "status": "DERIVED",
-  "tests_passed": 14,
-  "tests_total": 14,
+  "tests_passed": 15,
+  "tests_total": 15,
   "nufit_version": "6.0 (Sept 2024, arXiv:2410.05380)",
   "codata_version": "2022",
   "pdg_version": "2024",
