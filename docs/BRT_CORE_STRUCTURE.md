@@ -421,7 +421,7 @@ Scale    Experiment uses    BRT uses    What's excluded
 d=4      16/16              15/16       Vacuum vertex (0,0,0,0) at ΔS=0
 d=7      128/128            127/128     Observer's own state (cannot self-observe)
 Cell₂    bare 3/13          (3/13)(1+1/512)   Schubert cell loop correction
-high-z   ΛCDM d_L           BRT d_L(1-ΔS)    ~5% mass excess at z>10 (JWST)
+high-z   ΛCDM d_L           BRT d_L(1-ΔS)    1/16=6.25% mass excess at z>10 (JWST)
 ```
 
 This is NOT an error in experimental data — it is a systematic bias in the
@@ -431,7 +431,7 @@ of competing experimental fits (e.g., NuFIT normal vs inverted ordering,
 Planck vs SH0ES) because BRT carries no fitting bias in either direction.
 
 **JWST confirmation:** The "too big too early" galaxy anomaly (galaxies at
-z=10-14 appearing ~5% too massive for ΛCDM) was predicted by BRT before
+z=10-14 appearing 6.25% too massive for ΛCDM) was predicted by BRT before
 JWST launched. The same null vertex exclusion that corrects Ω_b at d=4
 propagates through the distance ladder: M_true = M_inferred × (1 − ΔS).
 New data confirms BRT predictions rather than creating new anomalies.

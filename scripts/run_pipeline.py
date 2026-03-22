@@ -61,7 +61,7 @@ TIERS = {
         # gap19 moved to heavy tier (actual runtime ~26 min)
         ("gap20_symbolic_patterns.py", "Gap 20: Cross-domain symbolic pattern matching", 0.5),
         ("derive_mstar.py",           "Derive M*: First-principles M* = C·ℏH₀",       0.1),
-        ("gap21_dl_corrections.py",    "Gap 21: Higher-Δl vertex + glyph compression",   0.3),
+        ("gap21_dl_corrections.py",    "Gap 21: Higher-Δl vertex + glyph compression",   1.0),
         ("gap22_alpha_k_derivation.py","Gap 22: α_k derivation via 3D→4D bridge",       0.1),
         ("gap23_hierarchy_bridge.py",  "Gap 23: Planck-to-IR hierarchy bridge test",     0.1),
         ("gap24_geometric_universality.py", "Gap 24: f(z)=1/(2π) + bounded Lorenz",     1.0),

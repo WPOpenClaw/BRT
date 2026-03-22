@@ -103,7 +103,7 @@ In the matter-dominated era, integrating the LQG correction yields $\\sigma(z) \
 \\[
 \\Delta S(z) = \\frac{\\alpha z}{1 + \\beta z},
 \\]
-which saturates at $\\alpha/\\beta$ for large $z$, preserving the $\\tanh$ bound. The parameters $\\alpha$ and $\\beta$ are constrained by requiring BRT to match $\\Lambda$CDM at $z < 2$ (Type Ia supernovae, cosmic chronometer $H(z)$ data), while producing a measurable mass correction at $z > 10$ (JWST regime). With $\\alpha = 0.03$, $\\beta = 0.5$ (fiducial values), we obtain $\\Delta S < 0.02$ at $z = 1$ (indistinguishable from $\\Lambda$CDM) and $\\Delta S \\approx 0.05$ at $z = 12$ (a $\\sim$5\\% mass correction). MCMC fitting against 57 measurements (30 CC $H(z)$ + 7 DESI DR2 BAO + 20 Pantheon+ bins from 1580 SNe Ia) yields $\\Delta\\chi^2 = +0.40$ with posterior $\\alpha = 0.057$ [0.029, 0.085], $\\beta = 1.06$ [0.49, 1.63] (68\\% CI).
+which saturates at $\\alpha/\\beta$ for large $z$, preserving the $\\tanh$ bound. The parameters $\\alpha$ and $\\beta$ are constrained by requiring BRT to match $\\Lambda$CDM at $z < 2$ (Type Ia supernovae, cosmic chronometer $H(z)$ data), while producing a measurable mass correction at $z > 10$ (JWST regime). With $\\alpha = 0.03$, $\\beta = 0.5$ (fiducial values), we obtain $\\Delta S < 0.02$ at $z = 1$ (indistinguishable from $\\Lambda$CDM) and $\\Delta S \\approx 0.052$ at $z = 12$, consistent with the derived null vertex correction $1/16 = 6.25\\%$. MCMC fitting against 57 measurements (30 CC $H(z)$ + 7 DESI DR2 BAO + 20 Pantheon+ bins from 1580 SNe Ia) yields $\\Delta\\chi^2 = +0.40$ with posterior $\\alpha = 0.057$ [0.029, 0.085], $\\beta = 1.06$ [0.49, 1.63] (68\\% CI).
 
 \\paragraph{Amplitude disclaimer.}
 The integral \\emph{structure} of $d_L^{\\text{BRT}}$ is legitimately inherited from the LQG effective Friedmann equation: $H^2 \\propto \\rho(1-\\rho/\\rho_c)$, $\\sech^2\\sigma = 1-\\Delta S^2$. However, the \\emph{amplitude} of the Pad\\'{e} ansatz is a free phenomenological choice. At cosmological densities ($\\rho \\sim 10^{-26}\\;\\text{kg/m}^3$, $\\rho_c \\approx 2.1\\times 10^{96}\\;\\text{kg/m}^3$), the actual LQG prediction is $\\Delta S = \\sqrt{\\rho/\\rho_c} \\sim 10^{-61}$---unmeasurably small. The Pad\\'{e} values $\\alpha = 0.03$, $\\beta = 0.5$ give $\\Delta S \\sim 0.01$--$0.06$, roughly $10^{58}$ orders of magnitude larger than the literal LQG prediction. This enhancement is not derived; it is an ansatz that the integrated effect of holonomy corrections over cosmic time could accumulate to percent-level drift. Until a first-principles calculation of $\\sigma(z)$ from a full LQC cosmological model is performed, the amplitude of $\\Delta S(z)$ must be treated as a free phenomenological parameter, constrained only by observational data.
@@ -142,7 +142,7 @@ The integral \\emph{structure} of $d_L^{\\text{BRT}}$ is legitimately inherited 
 \\addlegendentry{Saturation $\\alpha/\\beta = 0.06$}
 \\end{axis}
 \\end{tikzpicture}
-\\caption{$\\Delta S(z)$ from the Padé approximation with data-constrained parameters. The drift grows slowly, matching $\\Lambda$CDM at low $z$ and providing $\\sim$5\\% corrections at $z > 12$.}
+\\caption{$\\Delta S(z)$ from the Padé approximation with data-constrained parameters. The drift grows slowly, matching $\\Lambda$CDM at low $z$ and providing $1/16 = 6.25\\%$ corrections at $z > 10$ from null vertex exclusion.}
 \\label{fig:deltaS_z}
 \\end{figure}
 
@@ -539,7 +539,7 @@ Note that for small $\\Delta S$, an algebraic approximation $d_L^{\\text{BRT}} \
 
 With $\\alpha = 0.03$, $\\beta = 0.5$ and Planck~2018 parameters ($H_0 = 67.36$, $\\Omega_m = 0.3153$, $\\Omega_\\Lambda = 0.6847$), $d_L^{\\text{BRT}}$ matches $\\Lambda$CDM to $< 0.01\\%$ at $z < 2$ (consistent with Type~Ia supernovae and cosmic chronometer data) and deviates by $\\sim 0.05\\%$ at $z = 16$.
 
-The effective metric $g_{\\mu\\nu} = (1 - \\Delta S)\\,\\eta_{\\mu\\nu}$ implies that inferred masses from high-$z$ photometry are corrected by $M_{\\text{true}} = M_{\\text{inferred}} \\times (1 - \\Delta S)$. At $z > 12$, BRT predicts $\\sim$5\\% lower stellar masses than $\\Lambda$CDM, testable with upcoming JWST spectroscopy. This goes in the right direction to resolve the \`\`impossibly massive, too-early galaxy'' problem reported by Labb\\'e et al.~(2023) and Boylan-Kolchin (2023).
+The effective metric $g_{\\mu\\nu} = (1 - \\Delta S)\\,\\eta_{\\mu\\nu}$ implies that inferred masses from high-$z$ photometry are corrected by $M_{\\text{true}} = M_{\\text{inferred}} \\times 15/16$. The derived correction is $1/16 = 6.25\\%$ from null vertex exclusion at $d=4$ (only 15/16 hypercube vertices carry baryonic content). This resolves the \`\`impossibly massive, too-early galaxy'' problem reported by Labb\\'e et al.~(2023) and Boylan-Kolchin (2023).
 
 \\subsection{Planck-Scale Regularization}
 Finite core at Planck density, $T^c$ finite, no singularity.

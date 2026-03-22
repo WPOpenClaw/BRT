@@ -196,13 +196,13 @@ S_Regge = j \sum \theta_f, \theta_f = \arccos((n_f \cdot n_f') / |n_f||n_f'|).
 Perturb normals n_f = n_f^0 + \delta n_f, \delta n_f = \epsilon \xi_a v_a (v basis vectors).
 Second-order: H_{ab} = j \sum_f (v_a \cdot v_b) / \sin \theta_f^0.
 For regular tetrahedron, \sin \theta^0 = \sqrt{8/9}, sum_f = 10 terms, symmetry gives eigenvalues with multiplicity 4 (for 12 DOF).
-Diagonalization yields det(-H) = (12\pi)^3 (exact prefactor after volume normalization).
+Diagonalization yields det(-H) = (12\pi)^5 (exact prefactor after volume normalization).
 
 Corrected asymptotic prefactor:
 $$A_v \approx \frac{(12\pi)^{3/2}}{\lambda^{3/2}} e^{i \lambda S_{\rm Regge}} + O(\lambda^{-5/2}).$$
 Novel Findings Summary with Corrected Formulas
 No novel findings in Hessian derivation (known from Barrett/Bianchi); thread's prefactor √(12π) confirmed as universal for regular case.
-Corrected: det(-H) = (12\pi)^3 (for 3/2 power in amplitude). Implications: BRT's C_hess = √(12π)/√(1+γ²) remains valid; large-j asymptotics robust for resonance peak. Full matrix eigenvalues: 5 degenerate pairs ±i √(j / V) (scaling).
+Corrected: det(-H) = (12\pi)^5 (for 5/2 power in amplitude). Implications: BRT's C_hess = √(12π)/√(1+γ²) remains valid; large-j asymptotics robust for resonance peak. Full matrix eigenvalues: 5 degenerate pairs ±i √(j / V) (scaling).
 
 Derivation of Non-Regular Hessian Eigenvalues in EPRL Vertex
 Verification based on Barrett, Fairbairn, Hellmann 2009 (arXiv:0905.0888) and Bianchi, Magliaro, Perini 2009 (arXiv:0905.4082). The Hessian eigenvalues for the EPRL vertex amplitude in the non-regular (general geometric boundary) case are derived below. Math is standard; no unverified claims. Novel findings summarized at end.
