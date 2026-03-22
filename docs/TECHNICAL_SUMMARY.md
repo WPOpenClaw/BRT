@@ -67,7 +67,7 @@ No horizon, no singularity, no divergence. The path integral measure in
 | θ₁₃ (PMNS) | 8.57° (1/√45) | 8.54° | 0.39% match |
 | δ_CP | 196.9° (gap189 corrected) | ~197° | 0.05% match |
 
-**21+ parameters from d = 4. Zero free. 234 scripts. 2373+ tests. Truth library: 56/0/0/0/8.**
+**21+ parameters from d = 4. Zero free. 234 scripts. 2415+ tests. Truth library: 56/0/0/0/8.**
 
 **Why residuals exist:** Experimental fits (Planck, NuFIT, PDG) extract parameters
 using the FULL state count at every scale — they use 16/16 (not 15/16) at d=4 and
@@ -82,6 +82,18 @@ vs IO, Planck vs SH0ES) because they carry no fitting bias. See gap189 (33/33 PA
 propagates through ΛCDM distance estimates at high-z. BRT predicted 6.25% mass
 excess at z > 10 before JWST launched (§2.15 SOT). M_true = M_inferred × 15/16.
 New data confirms BRT.
+
+## Chemistry, Biology, and Pharmacology
+
+The same d=4 geometry determines molecular chemistry (gap60-67, 295/295 PASS):
+carbon valence = d = 4, tetrahedral angle = arccos(−1/3), octet rule = 2^(d−1) = 8,
+maximum bond order = d−1 = 3, benzene = C(4,2) = 6. The Fe-Ni biological bridge
+(gap136, 46/46 PASS): [NiFe]-hydrogenase (pre-LUCA) uses coordination ratio
+Ni(4)/Fe(6) = 2/3 = (q−1)/q, the same Schubert bridge factor from PMNS mixing.
+Pharmacology as d=4 qubit measurement (gap197, 42/42 PASS): receptor subunit
+counts {4, 5, 7} = {d, d+1, C(d,2)+1}; Lipinski Rule of 5 = d=4 gate
+(HBA ≤ C(5,2) = 10, HBD ≤ d+1 = 5, MW ≤ 2^(2d+1) ≈ 512); genetic code
+4 bases = d, 64 codons = d³, 20 amino acids = C(6,3).
 
 ## Scale Setting
 
@@ -196,4 +208,6 @@ No claim exists only in prose.
 **Cross-LLM verification:** 41/42 PASS (Grok), full chain confirmed (Copilot),
 3178+ PASS (Claude). Zero contradictions across 13 substrates.
 
-**Total pipeline: 2373+ tests across 190 gap scripts. 100% pass rate. Zero free parameters.**
+- gap197: Pharmacology as d=4 qubit measurement — receptor {4,5,7}, Lipinski=d=4 gate, Varenicline=2^d (42/42 PASS)
+
+**Total pipeline: 2415+ tests across 191 gap scripts. 100% pass rate. Zero free parameters.**
