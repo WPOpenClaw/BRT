@@ -21,9 +21,15 @@ All data hardcoded — no external dependencies.
 Status: DERIVED (geometric predictions) + CONFIRMED (vs known pharmacology)
 """
 
+import json
 import math
 import sys
 from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RESULTS_DIR = ROOT / "public" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # ── d = 4 constants ──────────────────────────────────────────────────────────
 D = 4
@@ -155,6 +161,7 @@ COMMON_DOMAIN_SIZE = 128     # 2^7 null wall (e.g., Cys-loop domain ~128 residue
 passed = 0
 failed = 0
 total  = 0
+chain_log = []
 
 
 def check(label, condition, detail=""):
@@ -166,6 +173,7 @@ def check(label, condition, detail=""):
     else:
         failed += 1
         tag = "FAIL"
+    chain_log.append({"test": label, "status": tag, "detail": detail})
     info = f"  ({detail})" if detail else ""
     print(f"  [{tag}] {label}{info}")
     return condition
@@ -477,5 +485,16 @@ KEY INSIGHT: Receptor architecture is quantum measurement hardware.
   • 128=2^7 domain size (Cys-loop)     → null wall (gap71)
   • Lipinski Rule of 5 = d=4 gate      → bioavailability IS d=4 constraint
 """)
+
+output = {
+    "script": "gap197_pharmacology_qubit_measurement",
+    "domain": "pharmacology",
+    "status": "DERIVED",
+    "tests": {"passed": passed, "failed": failed, "total": total},
+    "results": chain_log,
+}
+out_path = RESULTS_DIR / "gap197_pharmacology_qubit_measurement.json"
+out_path.write_text(json.dumps(output, indent=2) + "\n")
+print(f"  Results -> {out_path}")
 
 sys.exit(0 if failed == 0 else 1)

@@ -107,6 +107,14 @@ def find_json_for_script(basename):
     for c in candidates:
         if os.path.exists(c):
             return c
+    # Fallback: glob for gap{N}_*.json or gap{N}-*.json
+    m = re.match(r"(gap\d+)", stem)
+    if m:
+        prefix = m.group(1)
+        for pattern in [f"{prefix}_*.json", f"{prefix}-*.json"]:
+            matches = glob.glob(os.path.join(RESULTS_DIR, pattern))
+            if matches:
+                return matches[0]
     return None
 
 

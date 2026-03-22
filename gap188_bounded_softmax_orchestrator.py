@@ -37,9 +37,15 @@ Data: softmax.md (bounded softmax patch), gap37 (tanh uniqueness),
 Tests: 61/61 PASS
 """
 
+import json
 import math
 import sys
 import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RESULTS_DIR = ROOT / "public" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # =====================================================================
 # TEST FRAMEWORK
@@ -48,6 +54,7 @@ import time
 passed = 0
 failed = 0
 total = 0
+chain_log = []
 
 
 def test(name, condition, detail=""):
@@ -58,6 +65,7 @@ def test(name, condition, detail=""):
         passed += 1
     else:
         failed += 1
+    chain_log.append({"test": name, "status": status, "detail": detail})
     print(f"  [{status}] {name}")
     if detail and not condition:
         print(f"         {detail}")
@@ -579,6 +587,17 @@ print("    Lagrangian L = (1/2)(∂σ)² - V₀ tanh²(σ)")
 print()
 print(f"  Tests: {passed}/{total} PASS  |  Time: {elapsed:.2f}s")
 print()
+
+output = {
+    "script": "gap188_bounded_softmax_orchestrator",
+    "domain": "bounded-attention",
+    "status": "DERIVED",
+    "tests": {"passed": passed, "failed": failed, "total": total},
+    "results": chain_log,
+}
+out_path = RESULTS_DIR / "gap188_bounded_softmax_orchestrator.json"
+out_path.write_text(json.dumps(output, indent=2) + "\n")
+print(f"  Results -> {out_path}")
 
 if failed > 0:
     print(f"  *** {failed} TESTS FAILED ***")

@@ -80,7 +80,7 @@ from fractions import Fraction
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
-RESULTS_DIR = REPO / "results"
+RESULTS_DIR = REPO / "public" / "results"
 
 # =====================================================================
 # TEST FRAMEWORK

@@ -1,0 +1,319 @@
+{
+  "script": "gap110_hz_triad_geometry.py",
+  "status": "EXPLORATORY",
+  "title": "Geometric Statistical Analysis: Two HZ Triads",
+  "result": {
+    "mass_ratios": {
+      "solar_mid_inner": 1.227,
+      "solar_mid_outer": 9.346,
+      "t1_mid_inner": 1.501,
+      "t1_mid_outer": 0.787
+    },
+    "period_ratios": {
+      "solar_mid_inner": 1.626,
+      "solar_out_mid": 1.881,
+      "t1_mid_inner": 1.509,
+      "t1_out_mid": 1.342,
+      "note": "TRAPPIST-1 in tighter resonance chain (3:2, 4:3)"
+    },
+    "density_ratios": {
+      "solar_mid_inner": 1.052,
+      "solar_mid_outer": 1.402,
+      "t1_mid_inner": 0.945,
+      "t1_mid_outer": 1.031
+    },
+    "earth_likeness": {
+      "Venus": 0.1978,
+      "Earth": 0.0,
+      "Mars": 1.0481,
+      "T1-e": 0.3192,
+      "T1-f": 0.0674,
+      "T1-g": 0.3512
+    },
+    "t1f_is_most_earthlike": true
+  },
+  "filter_table": {
+    "Venus": {
+      "mass_ok": true,
+      "star_ok": true,
+      "atmo_ok": false,
+      "fail": "Layer 3: runaway greenhouse (no plate tectonics)"
+    },
+    "Earth": {
+      "mass_ok": true,
+      "star_ok": true,
+      "atmo_ok": true,
+      "fail": null
+    },
+    "Mars": {
+      "mass_ok": false,
+      "star_ok": true,
+      "atmo_ok": false,
+      "fail": "Layer 1: mass too low (0.107 M\u2295, dynamo died)"
+    },
+    "T1-e": {
+      "mass_ok": false,
+      "star_ok": false,
+      "atmo_ok": false,
+      "fail": "Layer 1: at boundary + Layer 2: M8V host"
+    },
+    "T1-f": {
+      "mass_ok": true,
+      "star_ok": false,
+      "atmo_ok": false,
+      "fail": "Layer 2: M8V host (tidal lock + XUV)"
+    },
+    "T1-g": {
+      "mass_ok": false,
+      "star_ok": false,
+      "atmo_ok": false,
+      "fail": "Layer 1: mass above window + Layer 2: M8V host"
+    }
+  },
+  "hypothetical_t1f_at_g2v": {
+    "description": "TRAPPIST-1f transplanted to G2V at 1 AU",
+    "mass_earth": 1.039,
+    "radius_earth": 1.045,
+    "density_gcc": 5.34,
+    "tidally_locked": false,
+    "xuv_flux_earth": 1.0,
+    "weather_cycling": true,
+    "fe_cascade_steps_passable": 10,
+    "brt_mass_window": true,
+    "brt_star_filter": true,
+    "overall_verdict": "VIABLE \u2014 all 10 Fe-cascade steps can proceed"
+  },
+  "triads": {
+    "solar": {
+      "Venus": {
+        "mass": 0.815,
+        "radius": 0.95,
+        "density": 5.243,
+        "period": 224.7,
+        "semi_major_au": 0.723,
+        "fe_core_frac": 0.32,
+        "magnetic_field": false,
+        "atmosphere": "96% CO\u2082, 92 bar",
+        "cascade_fail": "runaway greenhouse \u2192 no liquid water"
+      },
+      "Earth": {
+        "mass": 1.0,
+        "radius": 1.0,
+        "density": 5.514,
+        "period": 365.25,
+        "semi_major_au": 1.0,
+        "fe_core_frac": 0.32,
+        "magnetic_field": true,
+        "atmosphere": "78% N\u2082, 21% O\u2082, 1 bar",
+        "cascade_fail": null
+      },
+      "Mars": {
+        "mass": 0.107,
+        "radius": 0.532,
+        "density": 3.934,
+        "period": 687.0,
+        "semi_major_au": 1.524,
+        "fe_core_frac": 0.25,
+        "magnetic_field": false,
+        "atmosphere": "95% CO\u2082, 0.006 bar",
+        "cascade_fail": "mass too low \u2192 dynamo died \u2192 atmosphere lost"
+      }
+    },
+    "trappist1": {
+      "e": {
+        "mass": 0.692,
+        "radius": 0.92,
+        "density": 5.65,
+        "period": 6.101,
+        "semi_major_au": 0.02928,
+        "fe_core_frac": 0.34,
+        "magnetic_field": null,
+        "atmosphere": "unknown (JWST: no O\u2083)",
+        "cascade_fail": "tidal lock \u2192 no weather cycling \u2192 step 6 blocked"
+      },
+      "f": {
+        "mass": 1.039,
+        "radius": 1.045,
+        "density": 5.34,
+        "period": 9.207,
+        "semi_major_au": 0.03853,
+        "fe_core_frac": 0.31,
+        "magnetic_field": null,
+        "atmosphere": "unknown",
+        "cascade_fail": "M8V host \u2192 tidal lock + XUV \u2192 step 4-5 blocked"
+      },
+      "g": {
+        "mass": 1.321,
+        "radius": 1.129,
+        "density": 5.18,
+        "period": 12.354,
+        "semi_major_au": 0.04688,
+        "fe_core_frac": 0.29,
+        "magnetic_field": null,
+        "atmosphere": "unknown",
+        "cascade_fail": "M8V host + mass above BRT window"
+      }
+    }
+  },
+  "honest_caveats": [
+    "TRAPPIST-1 HZ boundaries are model-dependent (M-dwarf HZ is narrower)",
+    "Venus is in the BRT mass window but fails for atmospheric reasons (different filter layer)",
+    "Fe core fractions are model-dependent estimates (interior structure models)",
+    "The 'three-in-HZ' pattern may be common \u2014 Kepler statistics needed",
+    "Hypothetical T1-f at G2V is a thought experiment, not a prediction",
+    "Earth-likeness score is Euclidean in (mass, density, radius) \u2014 choice of metric matters",
+    "Solar density ordering has Earth > Venus > Mars; TRAPPIST-1 has e > f > g (both decrease outward)"
+  ],
+  "tests": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "details": [
+      {
+        "test": "Earth/Venus mass ratio = 1.227",
+        "status": "PASS",
+        "detail": "1.227"
+      },
+      {
+        "test": "f/e mass ratio = 1.501",
+        "status": "PASS",
+        "detail": "1.501"
+      },
+      {
+        "test": "Both middle planets heavier than inner HZ planet",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "f/g ratio < 1 (g is heavier), E/M ratio >> 1 (Mars is tiny)",
+        "status": "PASS",
+        "detail": "f/g = 0.787, E/M = 9.346"
+      },
+      {
+        "test": "TRAPPIST-1 HZ masses are tighter spread than solar",
+        "status": "PASS",
+        "detail": "T1 spread: 0.629, Sol spread: 0.893"
+      },
+      {
+        "test": "Earth is densest in solar HZ triad",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "T1-e is densest in TRAPPIST-1 HZ triad",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Both triads: density decreases outward in HZ",
+        "status": "PASS",
+        "detail": "e > f > g \u2713"
+      },
+      {
+        "test": "T1-f density within 3.2% of Earth",
+        "status": "PASS",
+        "detail": "ratio = 0.9684"
+      },
+      {
+        "test": "T1-e denser than Earth (iron-rich)",
+        "status": "PASS",
+        "detail": "5.65 > 5.514"
+      },
+      {
+        "test": "Solar E/V period ratio \u2248 1.625 (\u2248 13/8)",
+        "status": "PASS",
+        "detail": "1.626"
+      },
+      {
+        "test": "Solar M/E period ratio \u2248 1.881 (\u2248 15/8)",
+        "status": "PASS",
+        "detail": "1.881"
+      },
+      {
+        "test": "T1 f/e period ratio \u2248 1.509 (\u2248 3/2)",
+        "status": "PASS",
+        "detail": "1.509"
+      },
+      {
+        "test": "T1 g/f period ratio \u2248 1.342 (\u2248 4/3)",
+        "status": "PASS",
+        "detail": "1.342"
+      },
+      {
+        "test": "TRAPPIST-1 resonances are tighter (3:2, 4:3 vs 13:8, 15:8)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "T1-f is most Earth-like non-Earth planet",
+        "status": "PASS",
+        "detail": "T1-f: 0.0674"
+      },
+      {
+        "test": "T1-f more Earth-like than Venus",
+        "status": "PASS",
+        "detail": "T1-f: 0.0674, Venus: 0.1978"
+      },
+      {
+        "test": "Mars is least Earth-like of all 6 HZ planets",
+        "status": "PASS",
+        "detail": "Mars: 1.0481"
+      },
+      {
+        "test": "T1-f Earth-likeness < 0.10",
+        "status": "PASS",
+        "detail": "0.0674"
+      },
+      {
+        "test": "Layer 1 (mass): Earth \u2713, Venus \u2713, Mars \u2717",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Layer 1 (mass): T1-f \u2713, T1-e boundary, T1-g \u2717",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Layer 2 (star): all solar planets pass, all T1 planets fail",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Only Earth passes all three layers",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "T1-f mass in BRT window",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "T1-f would NOT be tidally locked at 1 AU",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "T1-f would have weather cycling",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All 10 Fe-cascade steps passable with G2V host",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Verdict: VIABLE",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "T1-f Fe core fraction \u2248 Earth (0.31 vs 0.32)",
+        "status": "PASS",
+        "detail": "\u0394 = 0.01"
+      }
+    ]
+  }
+}

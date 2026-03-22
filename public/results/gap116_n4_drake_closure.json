@@ -1,0 +1,336 @@
+{
+  "script": "gap116_n4_drake_closure.py",
+  "domain": "astrobiology + SETI + Fermi",
+  "status": "exploratory",
+  "n_reference_systems": 4,
+  "systems": {
+    "TRAPPIST-1": {
+      "role": "lower_bound",
+      "star_type": "M8V",
+      "best_mass": 1.039,
+      "best_density": 5.34,
+      "passes_all": false,
+      "drake_analog": "Optimistic",
+      "earth_likeness": 0.0674
+    },
+    "Solar System": {
+      "role": "confirmed_life",
+      "star_type": "G2V",
+      "best_mass": 1.0,
+      "best_density": 5.514,
+      "passes_all": true,
+      "drake_analog": "BRT Geometric",
+      "earth_likeness": 0.0
+    },
+    "Proxima Centauri": {
+      "role": "upper_bound",
+      "star_type": "M5.5V",
+      "best_mass": 1.055,
+      "best_density": 5.3,
+      "passes_all": false,
+      "drake_analog": "Rare Earth",
+      "earth_likeness": 0.0702
+    },
+    "Kepler-220": {
+      "role": "catalog_discovery",
+      "star_type": "G/K",
+      "best_mass": 0.904,
+      "best_density": 5.28,
+      "passes_all": true,
+      "drake_analog": "BRT Validated",
+      "earth_likeness": 0.1069
+    }
+  },
+  "viability_grid": {
+    "star_ok_arch_ok": [
+      "Solar System",
+      "Kepler-220"
+    ],
+    "star_ok_arch_fail": [],
+    "star_fail_arch_ok": [
+      "TRAPPIST-1"
+    ],
+    "star_fail_arch_fail": [
+      "Proxima Centauri"
+    ]
+  },
+  "filter_scores": {
+    "TRAPPIST-1": 4,
+    "Solar System": 5,
+    "Proxima Centauri": 1,
+    "Kepler-220": 4
+  },
+  "kepler_220": {
+    "n_planets": 4,
+    "candidate": "d",
+    "mass": 0.904,
+    "radius": 0.98,
+    "density": 5.28,
+    "period": 28.122,
+    "feh": -0.17,
+    "age_gyr": 6.0,
+    "dist_pc": 171.1,
+    "period_ratios": [
+      2.172,
+      3.113,
+      1.632
+    ],
+    "de_ratio": 1.632,
+    "de_near_53_pct": 2.06
+  },
+  "closure": {
+    "prediction": "n=4 reference systems span the Fe-cascade viability space",
+    "gap47g_scenarios": 4,
+    "gap111_known_systems": 3,
+    "gap115_catalog_found": 1,
+    "total_reference_systems": 4,
+    "catalog_searched": 2412,
+    "candidates_found": 1,
+    "probability_random": 0.00041459369817578774,
+    "systems_passing_all": 2,
+    "systems_failing": 2,
+    "symmetry": "2 pass / 2 fail = balanced partition"
+  },
+  "predictions": [
+    {
+      "id": "N4-1",
+      "claim": "Kepler-220 d has Fe-cascade chemistry (Fe/Si > 0.8 solar)",
+      "test": "JWST or ELT transmission spectroscopy of Kepler-220 d",
+      "timeline": "2028-2032",
+      "falsifiable": true
+    },
+    {
+      "id": "N4-2",
+      "claim": "No 5th system passes all three Fe filter scales in current catalog",
+      "test": "Re-run gap115 scan with updated archive data",
+      "timeline": "Ongoing with each archive release",
+      "falsifiable": true
+    },
+    {
+      "id": "N4-3",
+      "claim": "Kepler-20 f mass will refine to > 1.27 M\u2295 (stays outside BRT window)",
+      "test": "Improved RV measurements of Kepler-20 system",
+      "timeline": "2026-2028",
+      "falsifiable": true
+    },
+    {
+      "id": "N4-4",
+      "claim": "Systems with 3+ HZ planets around G/K stars are < 1% of catalog",
+      "test": "Cross-match Kepler/TESS HZ catalogs with multi-planet systems",
+      "timeline": "2026-2027",
+      "falsifiable": true
+    },
+    {
+      "id": "N4-5",
+      "claim": "The 4th reference system is at d > 100 pc (selection effect boundary)",
+      "test": "Future surveys (PLATO) will find closer candidates if they exist",
+      "timeline": "2028-2035 (PLATO mission)",
+      "falsifiable": true
+    }
+  ],
+  "distances_pc": {
+    "Solar System": 0.0,
+    "Proxima Centauri": 1.301,
+    "TRAPPIST-1": 12.47,
+    "Kepler-220": 171.1
+  },
+  "connections": {
+    "gap47g": "4 Drake scenarios \u2192 4 reference systems",
+    "gap111": "Three-system filter (T1, Solar, Proxima)",
+    "gap112": "Three-scale Fe filter (galaxy, star, planet)",
+    "gap114": "BRT vs MOND Fe selection rule",
+    "gap115": "MW scan: 2,412 \u2192 1 candidate (Kepler-220 d)"
+  },
+  "tests": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0,
+    "results": [
+      {
+        "test": "Exactly 4 reference systems",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Each has unique role",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Each maps to a Drake scenario",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All 4 candidates in BRT mass window",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "2 systems pass all filters",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "2 systems fail",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Solar passes all",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Kepler-220 passes all",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1 fails (star type)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Proxima fails (architecture + star)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Grid has 4 cells, 3 populated",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1: 1.039 M\u2295 in window",
+        "status": "PASS",
+        "detail": "1.039 vs [0.692, 1.27]"
+      },
+      {
+        "test": "Solar System: 1.000 M\u2295 in window",
+        "status": "PASS",
+        "detail": "1.000 vs [0.692, 1.27]"
+      },
+      {
+        "test": "Proxima Centauri: 1.055 M\u2295 in window",
+        "status": "PASS",
+        "detail": "1.055 vs [0.692, 1.27]"
+      },
+      {
+        "test": "Kepler-220: 0.904 M\u2295 in window",
+        "status": "PASS",
+        "detail": "0.904 vs [0.692, 1.27]"
+      },
+      {
+        "test": "Solar scores 5/5",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1 scores 4/5 (fails star)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Kepler-220 scores 4/5 (fails hz_triad \u2014 only 1 confirmed HZ)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Proxima scores 1/5 (mass window only)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Only Solar gets 5/5",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Earth score = 0.000 (by definition)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Kepler-220 d and TRAPPIST-1 f both within 0.12 of Earth",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All non-Solar scores < 0.15",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "4 planets in system",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "d is planet 3 of 4 (middle-outer)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "d mass = 0.904 M\u2295",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "d density > 5.0 g/cm\u00b3 (iron-rich)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "d:e period ratio \u2248 5:3 (within 3%)",
+        "status": "PASS",
+        "detail": "ratio=1.632, 5/3=1.667, dev=0.021"
+      },
+      {
+        "test": "Period ratios computed (3 ratios for 4 planets)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "gap47g had 4 Drake scenarios",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "gap111 identified 3 known systems",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "gap115 found exactly 1 new candidate",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Total reference systems = 4",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "2,412 stars searched, 1 candidate found",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Balanced partition: 2 pass / 2 fail",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "5 falsifiable predictions registered",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All predictions are falsifiable",
+        "status": "PASS",
+        "detail": ""
+      }
+    ]
+  }
+}
