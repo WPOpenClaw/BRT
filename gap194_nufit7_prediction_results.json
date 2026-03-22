@@ -1,0 +1,77 @@
+{
+  "script": "gap194_nufit7_prediction.py",
+  "status": "DERIVED",
+  "tests_passed": 5,
+  "tests_total": 5,
+  "prediction_date": "2026-03-22",
+  "sha256": "bbd2c900e4e73814238d22dbee73f0e2f970a5c63b68b7da1a8f3f2e33f7a7ff",
+  "predictions": {
+    "framework": "BRT (Bounded Resonance Theory)",
+    "prediction_date": "2026-03-22",
+    "target": "NuFIT 7.x (expected 2026-2027)",
+    "basis": "127/128 observer null vertex correction (gap189, gap193)",
+    "method": "Systematic drift extrapolation from NuFIT 5.2\u21926.0",
+    "extrapolation_rate": "50% of 5.2\u21926.0 drift (conservative)",
+    "predictions": {
+      "sin2_23": {
+        "central": 0.5555,
+        "range_lo": 0.55275,
+        "range_hi": 0.55825,
+        "drift_direction": "down",
+        "drift_magnitude_52_60": -0.011
+      },
+      "sin2_13": {
+        "central": 0.02183,
+        "range_lo": 0.02177,
+        "range_hi": 0.02189,
+        "drift_direction": "down",
+        "drift_magnitude_52_60": -0.00024
+      },
+      "delta_cp": {
+        "central": 167.0,
+        "range_lo": 162.0,
+        "range_hi": 172.0,
+        "drift_direction": "down",
+        "drift_magnitude_52_60": -20.0
+      },
+      "theta_12": {
+        "central": 33.74,
+        "range_lo": 33.685,
+        "range_hi": 33.795,
+        "drift_direction": "up",
+        "drift_magnitude_52_60": 0.22
+      }
+    },
+    "direction_predictions": {
+      "sin2_23": "continues DOWN (systematic pushes away from BRT 0.5724)",
+      "sin2_13": "continues DOWN (systematic pushes away from BRT 0.0222)",
+      "delta_cp": "continues DOWN toward CP conservation (away from BRT 196.9\u00b0)",
+      "theta_12": "continues UP (systematic pushes away from BRT 33.35\u00b0)"
+    },
+    "falsification": {
+      "strong": "Any 2+ parameters REVERSE direction from 6.0\u21927.x",
+      "weak": "All 4 central values outside predicted ranges",
+      "confirmation": "3+ parameters within predicted ranges AND same direction"
+    },
+    "brt_corrected_values": {
+      "sin2_23": 0.572416,
+      "sin2_13": 0.022222,
+      "delta_cp": 196.91,
+      "theta_12": 33.35
+    },
+    "nufit_history": {
+      "5.2 (2022)": {
+        "sin2_23": 0.572,
+        "sin2_13": 0.02219,
+        "delta_cp": 197.0,
+        "theta_12": 33.41
+      },
+      "6.0 (2024)": {
+        "sin2_23": 0.561,
+        "sin2_13": 0.02195,
+        "delta_cp": 177.0,
+        "theta_12": 33.63
+      }
+    }
+  }
+}

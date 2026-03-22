@@ -1,0 +1,51 @@
+{
+  "script": "gap193_null_vertex_nufit6_comparison.py",
+  "status": "DERIVED",
+  "tests_passed": 15,
+  "tests_total": 15,
+  "nufit_version": "6.0 (Sept 2024, arXiv:2410.05380)",
+  "codata_version": "2022",
+  "pdg_version": "2024",
+  "planck_version": "2018 (TT,TE,EE+lowE+lensing)",
+  "null_vertex_d4": "15/16 = 0.9375",
+  "null_vertex_d7": "127/128 = 0.9921875",
+  "shifts_toward_brt": 0,
+  "shifts_away": 4,
+  "key_predictions": {
+    "inv_alpha": {
+      "brt": 137.036,
+      "codata": 137.035999177,
+      "residual_ppb": 6
+    },
+    "sin2_theta_w": {
+      "brt": 0.23122,
+      "pdg": 0.23122,
+      "residual_pct": 0.0
+    },
+    "alpha_s_mz": {
+      "brt": 0.1179,
+      "pdg": 0.118,
+      "residual_pct": 0.08
+    },
+    "h0": {
+      "brt": 67.29,
+      "planck": 67.4,
+      "pull_sigma": 0.22
+    },
+    "sin2_theta23": {
+      "brt_corrected": 0.572416,
+      "nufit60": 0.561,
+      "pull_sigma": 0.82
+    },
+    "delta_cp": {
+      "brt_corrected": 196.91,
+      "nufit60": 177.0,
+      "pull_sigma": 1.02
+    },
+    "tau_mu_ratio": {
+      "brt": 16.8182,
+      "pdg": 16.817,
+      "residual_ppm": 70
+    }
+  }
+}
