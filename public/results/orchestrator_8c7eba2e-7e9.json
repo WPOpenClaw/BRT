@@ -1,0 +1,76 @@
+{
+  "trace_id": "8c7eba2e-7e9",
+  "glyph_sequence": "1/\u03b1 \u00b7 \u2295 PARTICLE gap51 \u00b7 \u2295 PARTICLE gap56 \u00b7 \u2295 ELECTROWEAK gap58 \u00b7 \u2295 COSMOLOGY gap102 \u00b7 \u2295 NEUTRINO gap121 \u00b7 \u2295 NEUTRINO gap122 \u00b7 \u2295 PRECISION gap172 \u00b7 \u22a2",
+  "timestamp": "2026-03-22T11:13:35Z",
+  "tokens_parsed": 9,
+  "context": {
+    "context_glyph": "1/\u03b1",
+    "mode": "fine_structure",
+    "target": 137
+  },
+  "agents": {
+    "cdcc73d8": {
+      "type": "PARTICLE",
+      "script": "gap51",
+      "status": "DONE",
+      "duration_ms": 54,
+      "epistemic_warning": null
+    },
+    "e140a229": {
+      "type": "PARTICLE",
+      "script": "gap56",
+      "status": "DONE",
+      "duration_ms": 29,
+      "epistemic_warning": null
+    },
+    "2632109c": {
+      "type": "ELECTROWEAK",
+      "script": "gap58",
+      "status": "DONE",
+      "duration_ms": 28,
+      "epistemic_warning": null
+    },
+    "22e82bb2": {
+      "type": "COSMOLOGY",
+      "script": "gap102",
+      "status": "DONE",
+      "duration_ms": 28,
+      "epistemic_warning": null
+    },
+    "614290c9": {
+      "type": "NEUTRINO",
+      "script": "gap121",
+      "status": "DONE",
+      "duration_ms": 28,
+      "epistemic_warning": null
+    },
+    "41e2a456": {
+      "type": "NEUTRINO",
+      "script": "gap122",
+      "status": "DONE",
+      "duration_ms": 25,
+      "epistemic_warning": null
+    },
+    "cd97760a": {
+      "type": "PRECISION",
+      "script": "gap172",
+      "status": "DONE",
+      "duration_ms": 25,
+      "epistemic_warning": null
+    }
+  },
+  "convergent_glyphs": {
+    "1/\u03b1": [
+      "PARTICLE:gap56",
+      "PRECISION:gap172"
+    ]
+  },
+  "assertions": {
+    "run": true
+  },
+  "audit": {
+    "entries": 58,
+    "chain_valid": true,
+    "merkle_root": "330ec2b3533fdae6368588a990b8cbf4d9d2d634277c73da39a87b5f64343298"
+  }
+}
