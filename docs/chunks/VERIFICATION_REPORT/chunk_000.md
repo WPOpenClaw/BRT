@@ -50,7 +50,7 @@ BRT (Bounded Resonance Theory) is audited across four axes: existing verificatio
 - C5i: V(j=1.0) independently computed = 2.875e-05 vs claimed 2.870e-05 (diff 0.2%) — PASS
 - Method: mpmath 128-bit + sympy Clebsch-Gordan, no gap14 import
 
-**Tier 4 — Frontend:** 129 vitest tests — PASS
+**Tier 4 — Frontend:** 153 vitest tests — PASS
 
 **Tier 5 — Consistency Cross-Checks:**
 - C10: MCMC session confirms alpha=0.0569, beta=1.056, Dchi2=0.404 — PASS
