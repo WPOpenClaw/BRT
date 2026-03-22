@@ -1,0 +1,48 @@
+{
+  "trace_id": "6fe422ea-c47",
+  "glyph_sequence": "tanh \u00b7 \u2295 TRUTH gap134 \u00b7 \u2295 TRUTH gap177 \u00b7 \u2295 TRUTH gap178 \u00b7 \u22a2",
+  "timestamp": "2026-03-22T11:13:29Z",
+  "tokens_parsed": 5,
+  "context": {
+    "context_glyph": "tanh",
+    "mode": "bounded_response",
+    "identity": "tanh\u00b2(\u03c3) + sech\u00b2(\u03c3) = 1"
+  },
+  "agents": {
+    "300826e8": {
+      "type": "TRUTH",
+      "script": "gap134",
+      "status": "DONE",
+      "duration_ms": 66,
+      "epistemic_warning": null
+    },
+    "e5942909": {
+      "type": "TRUTH",
+      "script": "gap177",
+      "status": "DONE",
+      "duration_ms": 28,
+      "epistemic_warning": null
+    },
+    "0068e415": {
+      "type": "TRUTH",
+      "script": "gap178",
+      "status": "DONE",
+      "duration_ms": 32,
+      "epistemic_warning": null
+    }
+  },
+  "convergent_glyphs": {
+    "1/\u03b1": [
+      "TRUTH:gap134",
+      "TRUTH:gap177"
+    ]
+  },
+  "assertions": {
+    "run": true
+  },
+  "audit": {
+    "entries": 34,
+    "chain_valid": true,
+    "merkle_root": "380dbcca44e75a7260053f8eabebfc622bf6b7bcf2f3226cc5aa05a710331256"
+  }
+}

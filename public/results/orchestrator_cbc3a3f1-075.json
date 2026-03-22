@@ -1,0 +1,100 @@
+{
+  "trace_id": "cbc3a3f1-075",
+  "glyph_sequence": "tanh \u00b7 \u2295 COSMOLOGY gap78 \u00b7 \u2295 COSMOLOGY gap79 \u00b7 \u2295 BARYON gap80 \u00b7 \u2295 DARKMATTER gap81 \u00b7 \u2295 BARYON gap174 \u00b7 \u2295 GAUGE gap90 \u00b7 \u2295 GAUGE gap94 \u00b7 \u2295 FERMION gap95 \u00b7 \u2295 GRAVITY gap96 \u00b7 \u22a2",
+  "timestamp": "2026-03-22T11:13:45Z",
+  "tokens_parsed": 11,
+  "context": {
+    "context_glyph": "tanh",
+    "mode": "bounded_response",
+    "identity": "tanh\u00b2(\u03c3) + sech\u00b2(\u03c3) = 1"
+  },
+  "agents": {
+    "138c0552": {
+      "type": "COSMOLOGY",
+      "script": "gap78",
+      "status": "DONE",
+      "duration_ms": 49,
+      "epistemic_warning": null
+    },
+    "5e13ed13": {
+      "type": "COSMOLOGY",
+      "script": "gap79",
+      "status": "DONE",
+      "duration_ms": 30,
+      "epistemic_warning": null
+    },
+    "a5e1d4b1": {
+      "type": "BARYON",
+      "script": "gap80",
+      "status": "DONE",
+      "duration_ms": 28,
+      "epistemic_warning": null
+    },
+    "1877b440": {
+      "type": "DARKMATTER",
+      "script": "gap81",
+      "status": "DONE",
+      "duration_ms": 29,
+      "epistemic_warning": null
+    },
+    "7abd502a": {
+      "type": "BARYON",
+      "script": "gap174",
+      "status": "DONE",
+      "duration_ms": 31,
+      "epistemic_warning": null
+    },
+    "6c151c77": {
+      "type": "GAUGE",
+      "script": "gap90",
+      "status": "DONE",
+      "duration_ms": 29,
+      "epistemic_warning": null
+    },
+    "63ff3ad4": {
+      "type": "GAUGE",
+      "script": "gap94",
+      "status": "DONE",
+      "duration_ms": 2685,
+      "epistemic_warning": null
+    },
+    "dc00a33c": {
+      "type": "FERMION",
+      "script": "gap95",
+      "status": "DONE",
+      "duration_ms": 31,
+      "epistemic_warning": null
+    },
+    "5832e206": {
+      "type": "GRAVITY",
+      "script": "gap96",
+      "status": "DONE",
+      "duration_ms": 32,
+      "epistemic_warning": null
+    }
+  },
+  "convergent_glyphs": {
+    "7/8": [
+      "COSMOLOGY:gap78",
+      "COSMOLOGY:gap79",
+      "DARKMATTER:gap81"
+    ],
+    "\u221a(2/\u03c0)": [
+      "COSMOLOGY:gap79",
+      "GAUGE:gap94",
+      "FERMION:gap95"
+    ],
+    "1/\u03b1": [
+      "GAUGE:gap90",
+      "FERMION:gap95"
+    ]
+  },
+  "assertions": {
+    "run": true
+  },
+  "audit": {
+    "entries": 87,
+    "chain_valid": true,
+    "merkle_root": "b6ca562aa46f8c2bbb2e59c7425ebdc78c42d25085959313bd27ad7ccd3c98a8"
+  }
+}

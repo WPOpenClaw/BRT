@@ -1,0 +1,29 @@
+{
+  "trace_id": "39488b36-f9f",
+  "glyph_sequence": "tanh \u00b7 \u2295 INTEGRITY verify_symbolic_integrity \u00b7 \u22a2",
+  "timestamp": "2026-03-22T11:13:07Z",
+  "tokens_parsed": 3,
+  "context": {
+    "context_glyph": "tanh",
+    "mode": "bounded_response",
+    "identity": "tanh\u00b2(\u03c3) + sech\u00b2(\u03c3) = 1"
+  },
+  "agents": {
+    "65858643": {
+      "type": "INTEGRITY",
+      "script": "verify_symbolic_integrity",
+      "status": "FAILED",
+      "duration_ms": 0,
+      "epistemic_warning": null
+    }
+  },
+  "convergent_glyphs": {},
+  "assertions": {
+    "run": true
+  },
+  "audit": {
+    "entries": 23,
+    "chain_valid": true,
+    "merkle_root": "48aa0fe8e88c51a35b659e9fe902746d15e8a7d666f5d8fc64645ee4a69fe91f"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "tiers": {
+    "fast": {
+      "name": "fast",
+      "description": "Fast lookups, glyph queries, constant retrieval",
+      "port": 5001,
+      "url": "http://localhost:5001",
+      "models": [
+        "cognitivecomputations/Dolphin3.0-Llama3.1-8B",
+        "Qwen/Qwen2.5-Math-7B-Instruct"
+      ],
+      "max_tokens": 1024,
+      "temperature": 0.05
+    },
+    "reason": {
+      "name": "reason",
+      "description": "Verification, derivation chains, anchor updates",
+      "port": 5000,
+      "url": "http://localhost:5000",
+      "models": [
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+        "microsoft/Phi-4-reasoning-plus",
+        "Qwen/Qwen3-14B"
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.1
+    }
+  },
+  "routing_rules": {
+    "glyph_write_symbols": [
+      "\u22a2",
+      "\u2297"
+    ],
+    "glyph_read_symbols": [
+      "\u25c8",
+      "\u2295",
+      "\u27f3"
+    ],
+    "epistemic_write": [
+      "DERIVED",
+      "ANCHORED"
+    ],
+    "epistemic_read": [
+      "PHENOMENOLOGICAL",
+      "EXPLORATORY"
+    ],
+    "priority_threshold": 8
+  }
+}
