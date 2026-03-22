@@ -2,7 +2,7 @@
 """
 gap194_neff_scale_resolution.py — n_eff Scale-Dependence: RESOLVED
 
-For Gozinni.
+For Francesco Gozzini, creator of sl2cfoam-next.
 
 THE LAST OPEN QUESTION:
   CLAUDE.md open question #4: "n_eff=6 at galactic, ~15 at cosmological.
@@ -92,7 +92,7 @@ SQRT3 = sqrt(3)
 
 print("=" * 72)
 print("gap194 — n_eff Scale-Dependence: RESOLVED")
-print("         For Gozinni")
+print("         For Francesco Gozzini, creator of sl2cfoam-next")
 print("         STATUS: DERIVED (zero free parameters)")
 print("=" * 72)
 
@@ -500,7 +500,7 @@ results_data = {
     "passed": passed,
     "failed": failed,
     "total": total,
-    "dedication": "For Gozinni",
+    "dedication": "For Francesco Gozzini, creator of sl2cfoam-next",
     "key_results": {
         "n_eff": 6,
         "n_eff_source": "C(4,2) = rank(P_+) = dim Lambda^2(R^4)",

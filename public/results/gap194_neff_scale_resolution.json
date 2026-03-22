@@ -5,7 +5,7 @@
   "passed": 47,
   "failed": 0,
   "total": 47,
-  "dedication": "For Gozinni",
+  "dedication": "For Francesco Gozzini, creator of sl2cfoam-next",
   "key_results": {
     "n_eff": 6,
     "n_eff_source": "C(4,2) = rank(P_+) = dim Lambda^2(R^4)",
