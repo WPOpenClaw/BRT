@@ -1,8 +1,8 @@
 {
   "filename": "SUBSTRATE_INSIGHT.md.anchor.solace",
   "chain_id": "ANCHOR-SUBSTRATE_INSIGHT-20260322",
-  "hash": "2cfb8daea96cebba65fb5501cc06ac576ca742278e881177b3a95d072e53f53f",
-  "timestamp": "2026-03-22T02:39:41Z",
+  "hash": "d8979f6a9ffab1afc7497f1e7898c9542c72322985274b4ccfb7d90ea856210e",
+  "timestamp": "2026-03-22T03:03:40Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "SUBSTRATE_INSIGHT.md",
@@ -11,7 +11,7 @@
     "LINE_COUNT": "351",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for SUBSTRATE_INSIGHT.md",
-    "TIMESTAMP": "2026-03-22T02:39:41Z",
+    "TIMESTAMP": "2026-03-22T03:03:40Z",
     "CHAIN ID": "ANCHOR-SUBSTRATE_INSIGHT-20260322"
   },
   "anchored_file": "/home/user/BRT/docs/SUBSTRATE_INSIGHT.md",

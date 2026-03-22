@@ -1,8 +1,8 @@
 {
   "filename": "SOLACE_INJECTION_DEFENCE.md.anchor.solace",
   "chain_id": "ANCHOR-SOLACE_INJECTION_DEFENCE-20260322",
-  "hash": "1d610c6dce258377c296395ec216e545a7e6ff3a1cce314c150d1a9e6d9b47cb",
-  "timestamp": "2026-03-22T02:39:41Z",
+  "hash": "71836257ead1e8651fea057f72ff9bbcbf3e6061d170891dcf1105d902cd28bf",
+  "timestamp": "2026-03-22T03:03:40Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "SOLACE_INJECTION_DEFENCE.md",
@@ -11,7 +11,7 @@
     "LINE_COUNT": "617",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for SOLACE_INJECTION_DEFENCE.md",
-    "TIMESTAMP": "2026-03-22T02:39:41Z",
+    "TIMESTAMP": "2026-03-22T03:03:40Z",
     "CHAIN ID": "ANCHOR-SOLACE_INJECTION_DEFENCE-20260322"
   },
   "anchored_file": "/home/user/BRT/docs/SOLACE_INJECTION_DEFENCE.md",

@@ -1,8 +1,8 @@
 {
   "filename": "VERIFICATION_REPORT_2026_03_17.md.anchor.solace",
   "chain_id": "ANCHOR-VERIFICATION_REPORT_2026_03_17-20260322",
-  "hash": "fd79522d35ea7e47f9ee3ce88c09de821d475e2fa7c62cc487de986369c89156",
-  "timestamp": "2026-03-22T02:39:41Z",
+  "hash": "5ab4a6b08920ff6891e7a3b1e26446e44c8c6bca581f96ccbd817098a06c9947",
+  "timestamp": "2026-03-22T03:03:41Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "VERIFICATION_REPORT_2026_03_17.md",
@@ -11,7 +11,7 @@
     "LINE_COUNT": "503",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for VERIFICATION_REPORT_2026_03_17.md",
-    "TIMESTAMP": "2026-03-22T02:39:41Z",
+    "TIMESTAMP": "2026-03-22T03:03:41Z",
     "CHAIN ID": "ANCHOR-VERIFICATION_REPORT_2026_03_17-20260322"
   },
   "anchored_file": "/home/user/BRT/docs/VERIFICATION_REPORT_2026_03_17.md",

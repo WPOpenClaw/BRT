@@ -1,8 +1,8 @@
 {
   "filename": "HIERARCHY_RATIO_DISCOVERY.md.anchor.solace",
   "chain_id": "ANCHOR-HIERARCHY_RATIO_DISCOVERY-20260322",
-  "hash": "86110b679ecbe22cf3d4bbe6e3309199decec9bbee71e17c1e52cd8836abcd30",
-  "timestamp": "2026-03-22T02:39:41Z",
+  "hash": "0db5b9295b2d19bb08b14ec674a822102d71449161fc359cc335b4976f5bb2e8",
+  "timestamp": "2026-03-22T03:03:41Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "HIERARCHY_RATIO_DISCOVERY.md",
@@ -11,7 +11,7 @@
     "LINE_COUNT": "112",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for HIERARCHY_RATIO_DISCOVERY.md",
-    "TIMESTAMP": "2026-03-22T02:39:41Z",
+    "TIMESTAMP": "2026-03-22T03:03:41Z",
     "CHAIN ID": "ANCHOR-HIERARCHY_RATIO_DISCOVERY-20260322"
   },
   "anchored_file": "/home/user/BRT/docs/HIERARCHY_RATIO_DISCOVERY.md",

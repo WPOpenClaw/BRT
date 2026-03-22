@@ -1,8 +1,8 @@
 {
   "filename": "gap57-fermi-geometric.json.anchor.solace",
   "chain_id": "ANCHOR-gap57-fermi-geometric-20260322",
-  "hash": "5e8a13e2057dc06c76d88579377a601f0c0dae4c79a49286322351e36a82be6f",
-  "timestamp": "2026-03-22T02:40:07Z",
+  "hash": "20d325cdb3ce27a87d55533234e2797ffd7d0382443201c725faae39ce617a5f",
+  "timestamp": "2026-03-22T03:03:41Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "gap57-fermi-geometric.json",
@@ -11,7 +11,7 @@
     "LINE_COUNT": "71",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for gap57-fermi-geometric.json",
-    "TIMESTAMP": "2026-03-22T02:40:07Z",
+    "TIMESTAMP": "2026-03-22T03:03:41Z",
     "CHAIN ID": "ANCHOR-gap57-fermi-geometric-20260322"
   },
   "anchored_file": "/home/user/BRT/public/results/gap57-fermi-geometric.json",
