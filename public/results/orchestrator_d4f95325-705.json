@@ -1,0 +1,29 @@
+{
+  "trace_id": "d4f95325-705",
+  "glyph_sequence": "tanh \u00b7 \u2295 CHEMISTRY gap61 gap63 gap66 \u00b7 \u22a2",
+  "timestamp": "2026-03-22T11:45:03Z",
+  "tokens_parsed": 3,
+  "context": {
+    "context_glyph": "tanh",
+    "mode": "bounded_response",
+    "identity": "tanh\u00b2(\u03c3) + sech\u00b2(\u03c3) = 1"
+  },
+  "agents": {
+    "86ac317d": {
+      "type": "CHEMISTRY",
+      "script": "gap61",
+      "status": "DONE",
+      "duration_ms": 88,
+      "epistemic_warning": null
+    }
+  },
+  "convergent_glyphs": {},
+  "assertions": {
+    "run": true
+  },
+  "audit": {
+    "entries": 92,
+    "chain_valid": true,
+    "merkle_root": "8d57432bc84e474d2a1bc1b7120b6db94913fd59cdab4550a4659816a6aa81db"
+  }
+}
