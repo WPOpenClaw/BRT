@@ -165,7 +165,7 @@ export default function JWSTTab() {
               ))}
             </TableBody>
           </Table>
-          <p className="text-xs text-slate-400 italic mt-3">At z &gt; 12, BRT predicts ~5% lower stellar masses than &Lambda;CDM, testable with upcoming JWST spectroscopy.</p>
+          <p className="text-xs text-slate-400 italic mt-3">At z &gt; 10, BRT predicts 1/16 = 6.25% lower stellar masses than &Lambda;CDM (null vertex exclusion at d=4), testable with JWST spectroscopy.</p>
         </CardContent>
       </Card>
 

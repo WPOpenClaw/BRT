@@ -348,10 +348,10 @@ models that do NOT exclude the null vertex at any scale. Specifically:
 4. **High-z galaxies (JWST):** ΛCDM luminosity distances at z > 10 do not
    include the bounded correction from |ΔS| < 1. Standard mass inference
    M_inferred uses ΛCDM distances → systematically overestimates stellar
-   masses by ~5% at z ≈ 12. BRT corrects: M_true = M_inferred × (1 − ΔS).
+   masses by 1/16 = 6.25% at z > 10. BRT corrects: M_true = M_inferred × (1 − ΔS).
    JWST's "too big too early" galaxy anomaly is not new physics — it is
    the expected signature of ΛCDM's 16/16 overcounting propagated through
-   the distance ladder. BRT predicted this ~5% mass excess before JWST
+   the distance ladder. BRT predicted this 6.25% mass excess before JWST
    launched (§2.15). The observations confirm the prediction.
 
 **The pattern:** Every "deviation" between BRT and experiment traces to

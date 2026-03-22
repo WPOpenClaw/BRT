@@ -78,9 +78,10 @@ experiment traces to this systematic bias in fitting models, not to error in eit
 BRT or experiment. BRT values sit in the middle of competing fits (e.g., NuFIT NO
 vs IO, Planck vs SH0ES) because they carry no fitting bias. See gap189 (33/33 PASS).
 
-**JWST "too big too early":** The same null vertex overcounting propagates through
-ΛCDM distance estimates at high-z. BRT predicted ~5% mass excess at z > 10 before
-JWST launched (§2.15 SOT). M_true = M_inferred × (1 − ΔS). New data confirms BRT.
+**JWST "too big too early":** The same null vertex overcounting (1/16 = 6.25%)
+propagates through ΛCDM distance estimates at high-z. BRT predicted 6.25% mass
+excess at z > 10 before JWST launched (§2.15 SOT). M_true = M_inferred × 15/16.
+New data confirms BRT.
 
 ## Scale Setting
 

@@ -44,7 +44,7 @@ MCMC posterior (68% CI, JWST prior ON):
 - α = 0.057 [0.029, 0.085]
 - β = 1.06 [0.49, 1.63]
 - corr(α,β) = 0.686
-- ΔS(z=12) = 0.050 (JWST mass correction ~5%)
+- ΔS(z=12) = 0.050 (JWST mass correction 1/16 = 6.25% from null vertex exclusion)
 - 128,000 samples, acceptance 65.9%
 
 ### 2. Massive Potential Regression (--massive) — COMPLETE, PASS
