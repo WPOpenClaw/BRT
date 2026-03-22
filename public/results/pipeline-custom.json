@@ -1,62 +1,62 @@
 {
-  "timestamp": "2026-03-21T12:58:09.472071+00:00",
+  "timestamp": "2026-03-22T15:09:28.603063+00:00",
   "tier": "custom",
-  "total_elapsed_seconds": 0.3,
+  "total_elapsed_seconds": 2.9,
   "results": [
     {
-      "script": "gap121_theta13_schubert_bridge.py",
+      "script": "gap190_python_absorption.py",
       "returncode": 0,
       "elapsed_seconds": 0.0,
-      "log_file": "gap121_theta13_schubert_bridge.log",
+      "log_file": "gap190_python_absorption.log",
       "status": "PASS"
     },
     {
-      "script": "gap122_delta_cp_bridge.py",
+      "script": "gap191_glyph_guided_derivation.py",
       "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap122_delta_cp_bridge.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap102_g_h0_single_anchor.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap102_g_h0_single_anchor.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap120_cmb_power_spectrum.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.1,
-      "log_file": "gap120_cmb_power_spectrum.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap174_baryon_dm_precision.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap174_baryon_dm_precision.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap172_alpha_second_order.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap172_alpha_second_order.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap173_alpha_s_running.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap173_alpha_s_running.log",
+      "elapsed_seconds": 0.2,
+      "log_file": "gap191_glyph_guided_derivation.log",
       "status": "PASS"
     },
     {
       "script": "gap192_scattering_cross_sections.py",
       "returncode": 0,
-      "elapsed_seconds": 0.1,
+      "elapsed_seconds": 2.4,
       "log_file": "gap192_scattering_cross_sections.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap193_null_vertex_nufit6_comparison.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap193_null_vertex_nufit6_comparison.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap194_nufit7_prediction.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap194_nufit7_prediction.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap195_sl2cfoam_geometric_comparison.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap195_sl2cfoam_geometric_comparison.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap196_hawking_self_feeding.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap196_hawking_self_feeding.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap197_pharmacology_qubit_measurement.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap197_pharmacology_qubit_measurement.log",
       "status": "PASS"
     }
   ],

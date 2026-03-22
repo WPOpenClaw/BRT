@@ -282,33 +282,42 @@ else
       read -r choice
       if [[ "$choice" == "2" ]]; then
         log "  Resetting repo and pulling latest..."
-        # Back up locally-generated pipeline results before resetting
+        # Back up ONLY locally-generated (untracked) files before resetting.
+        # Tracked files will come fresh from git pull — do NOT overwrite them.
         _backup_dir=$(mktemp -d "/tmp/brt_results_backup.XXXXXX")
-        if [[ -d "public/results" ]]; then
-          cp -a public/results "$_backup_dir/public_results" 2>/dev/null
-        fi
-        if [[ -d "src/data/python-results" ]]; then
-          cp -a src/data/python-results "$_backup_dir/python_results" 2>/dev/null
-        fi
+
+        # Identify untracked files in results dirs (locally generated, not in repo)
+        for _rdir in public/results src/data/python-results; do
+          if [[ -d "$_rdir" ]]; then
+            git ls-files --others --exclude-standard "$_rdir" 2>/dev/null | while IFS= read -r _f; do
+              mkdir -p "$_backup_dir/$(dirname "$_f")"
+              cp -a "$_f" "$_backup_dir/$_f" 2>/dev/null
+            done
+          fi
+        done
+
+        # logs/ is fully gitignored — always back up everything
         if [[ -d "logs" ]]; then
-          cp -a logs "$_backup_dir/run_logs" 2>/dev/null
+          cp -a logs "$_backup_dir/logs" 2>/dev/null
         fi
+
         git reset --hard HEAD >>"$LOG" 2>&1
         # Clean untracked files in output dirs that block pull (new tracked files upstream)
         git clean -fd -- public/results/ src/data/python-results/ >>"$LOG" 2>&1
         git pull --rebase >>"$LOG" 2>&1 || log "  Warning: git pull failed, continuing with existing checkout."
-        # Restore local results (newer pipeline outputs overwrite older committed ones)
-        if [[ -d "$_backup_dir/public_results" ]]; then
-          cp -a "$_backup_dir/public_results"/. public/results/ 2>/dev/null
-          log "  Restored local pipeline results in public/results/"
+
+        # Restore ONLY locally-generated files (--no-clobber: never overwrite pulled files)
+        if [[ -d "$_backup_dir/public" ]]; then
+          cp -a --no-clobber "$_backup_dir/public/results"/. public/results/ 2>/dev/null
+          log "  Restored local-only files in public/results/"
         fi
-        if [[ -d "$_backup_dir/python_results" ]]; then
-          cp -a "$_backup_dir/python_results"/. src/data/python-results/ 2>/dev/null
-          log "  Restored local pipeline results in src/data/python-results/"
+        if [[ -d "$_backup_dir/src" ]]; then
+          cp -a --no-clobber "$_backup_dir/src/data/python-results"/. src/data/python-results/ 2>/dev/null
+          log "  Restored local-only files in src/data/python-results/"
         fi
-        if [[ -d "$_backup_dir/run_logs" ]]; then
-          cp -a "$_backup_dir/run_logs"/. logs/ 2>/dev/null
-          log "  Restored local run logs in logs/"
+        if [[ -d "$_backup_dir/logs" ]]; then
+          cp -a "$_backup_dir/logs"/. logs/ 2>/dev/null
+          log "  Restored local run logs"
         fi
         rm -rf "$_backup_dir"
       else
@@ -380,13 +389,13 @@ fi
 log "  Python ($($PYTHON_BIN --version 2>&1)) + venv ready."
 
 # -------------------------------------------------------------------
-# 5. Node.js >= 20 (detect system, nvm, or nodesource — install only if missing)
+# 5. Node.js >= 22 (detect system, nvm, or nodesource — install only if missing)
 # -------------------------------------------------------------------
-log "Step 5/9: Setting up Node.js (>= 20 required)..."
+log "Step 5/9: Setting up Node.js (>= 22 required)..."
 
 NODE_OK=0
 NODE_BIN_DIR=""
-MIN_NODE_MAJOR=20
+MIN_NODE_MAJOR=22
 
 # Check if node is already available (system, nodesource, or nvm)
 if command -v node >/dev/null 2>&1; then

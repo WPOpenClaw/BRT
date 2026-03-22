@@ -23,6 +23,7 @@ cd "$(dirname "$0")"
 MODE="branch"
 PUSH_LOGS=1
 PUSH_RESULTS=1
+MINIMAL=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -30,13 +31,15 @@ while [[ $# -gt 0 ]]; do
     --force-main) MODE="direct"; shift ;;
     --logs-only)  PUSH_RESULTS=0; shift ;;
     --no-logs)    PUSH_LOGS=0; shift ;;
+    --minimal)    MINIMAL=1; shift ;;
     -h|--help)
-      echo "Usage: bash push_results.sh [--to-main|--force-main] [--logs-only|--no-logs]"
+      echo "Usage: bash push_results.sh [--to-main|--force-main] [--logs-only|--no-logs] [--minimal]"
       echo "  (default)       push results + logs to results/<timestamp> branch"
       echo "  --to-main       push branch then merge into main"
       echo "  --force-main    commit and push directly on main"
       echo "  --logs-only     push only pipeline logs (skip result JSONs)"
       echo "  --no-logs       push only results (skip pipeline logs)"
+      echo "  --minimal       stage only verification-essential files (smaller push)"
       exit 0 ;;
     *) echo "Unknown option: $1"; exit 1 ;;
   esac
@@ -52,23 +55,45 @@ echo "  Mode:    $MODE"
 echo "  Branch:  $CURRENT_BRANCH"
 echo "  Results: $([ "$PUSH_RESULTS" -eq 1 ] && echo "yes" || echo "skip")"
 echo "  Logs:    $([ "$PUSH_LOGS" -eq 1 ] && echo "yes" || echo "skip")"
+echo "  Minimal: $([ "$MINIMAL" -eq 1 ] && echo "yes" || echo "no")"
 echo ""
 
 # ── Stage result files ───────────────────────────────────────
 if [[ "$PUSH_RESULTS" -eq 1 ]]; then
-  # Stage everything in public/results/ (json, png, solace, csv, txt, etc.)
-  git add -f public/results/ 2>/dev/null || true
-  git add -f src/data/python-results/ 2>/dev/null || true
+  if [[ "$MINIMAL" -eq 1 ]]; then
+    # Stage only verification-essential files
+    git add -f public/results/pipeline-*.json 2>/dev/null || true
+    git add -f public/results/BRT_SCIENCE_VERIFICATION*.json 2>/dev/null || true
+    git add -f public/results/BRT_FULL_CHAIN*.json 2>/dev/null || true
+    git add -f public/results/BRT_RESULTS_MASTER.* 2>/dev/null || true
+    git add -f public/results/*.solace 2>/dev/null || true
+    git add -f public/results/*_absorption.json 2>/dev/null || true
+    git add -f public/results/gap*-*.json 2>/dev/null || true
+    git add -f src/data/python-results/*.json 2>/dev/null || true
+  else
+    # Stage everything in public/results/ (json, png, solace, csv, txt, etc.)
+    git add -f public/results/ 2>/dev/null || true
+    git add -f src/data/python-results/ 2>/dev/null || true
+  fi
 fi
 
 # ── Stage pipeline run logs ──────────────────────────────────
 if [[ "$PUSH_LOGS" -eq 1 ]]; then
-  # Stage ALL run directories (not just latest)
-  for run_dir in logs/run_*/; do
-    if [[ -d "$run_dir" ]]; then
-      git add -f "$run_dir" 2>/dev/null || true
-    fi
-  done
+  if [[ "$MINIMAL" -eq 1 ]]; then
+    # Stage only summary.json from each run (skip per-script .log files)
+    for run_dir in logs/run_*/; do
+      if [[ -f "${run_dir}summary.json" ]]; then
+        git add -f "${run_dir}summary.json" 2>/dev/null || true
+      fi
+    done
+  else
+    # Stage ALL run directories (not just latest)
+    for run_dir in logs/run_*/; do
+      if [[ -d "$run_dir" ]]; then
+        git add -f "$run_dir" 2>/dev/null || true
+      fi
+    done
+  fi
 
   # Stage verification logs (extensionless files in logs/)
   for vlog in logs/*_verification; do
