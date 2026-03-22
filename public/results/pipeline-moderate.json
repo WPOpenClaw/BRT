@@ -1,45 +1,53 @@
 {
-  "timestamp": "2026-03-06T22:58:42.532624+00:00",
+  "timestamp": "2026-03-22T03:22:27.465029+00:00",
   "tier": "moderate",
-  "total_elapsed_seconds": 758.4,
+  "total_elapsed_seconds": 1316.0,
   "scripts": [
     {
       "script": "gap6_emcee.py",
       "returncode": 0,
-      "elapsed_seconds": 53.7,
+      "elapsed_seconds": 16.2,
       "log_file": "gap6_emcee.log",
       "status": "PASS"
     },
     {
       "script": "gap8_tov.py",
       "returncode": 0,
-      "elapsed_seconds": 7.4,
+      "elapsed_seconds": 13.8,
       "log_file": "gap8_tov.log",
       "status": "PASS"
     },
     {
       "script": "gap14_eprl_booster.py",
       "returncode": 0,
-      "elapsed_seconds": 142.8,
+      "elapsed_seconds": 264.8,
       "log_file": "gap14_eprl_booster.log",
       "status": "PASS"
     },
     {
       "script": "gap15_gft_kernel.py",
       "returncode": 0,
-      "elapsed_seconds": 40.9,
+      "elapsed_seconds": 76.1,
       "log_file": "gap15_gft_kernel.log",
       "status": "PASS"
     },
     {
       "script": "gap31b_shuffle_deep.py",
       "returncode": 0,
-      "elapsed_seconds": 513.6,
+      "elapsed_seconds": 737.8,
       "log_file": "gap31b_shuffle_deep.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap31f_silicon_full.py",
+      "returncode": 0,
+      "elapsed_seconds": 207.3,
+      "log_file": "gap31f_silicon_full.log",
       "status": "PASS"
     }
   ],
-  "passed": 5,
+  "passed": 6,
   "failed": 0,
-  "skipped": 0
+  "skipped": 0,
+  "verified": false
 }
