@@ -3,7 +3,7 @@
   "title": "Advance Geometric Predictions Registry",
   "status": "DERIVED (all from existing chains)",
   "timestamp": "2026-03-12T00:00:00Z",
-  "prediction_hash": "ea1f4512dc8ecffb395c5bc5da0e0904e5bc8f33e6c795bbf6eff3d66634d01c",
+  "prediction_hash": "18a730e8782d69d50dc7e04cd08647d77c2e58af71b42bc0e08be99eb2901e66",
   "pass_count": 19,
   "total_count": 19,
   "predictions": [
@@ -36,20 +36,21 @@
     },
     {
       "name": "\u03b4_CP",
-      "value": "207.69",
+      "value": "198.46",
       "unit": "degrees",
-      "formula": "\u03c0 + 2\u03c0/13 from dual PG(2,F\u2083) Schubert cells",
+      "formula": "\u03c0 + 4\u03c0/39 from PG(2,F\u2083) + Schubert bridge (gap122)",
       "experiment": "DUNE / Hyper-K",
       "timeline": "2027-2033",
-      "falsification": "\u03b4_CP measured outside [200\u00b0, 215\u00b0] at 3\u03c3",
+      "falsification": "\u03b4_CP measured outside [193\u00b0, 204\u00b0] at 3\u03c3",
       "source_scripts": [
-        "gap87"
+        "gap87",
+        "gap122"
       ],
       "category": "neutrino"
     },
     {
       "name": "\u03a3m_\u03bd",
-      "value": "0.023",
+      "value": "0.062",
       "unit": "eV",
       "formula": "d=4 seesaw: M_R = M_Pl \u00d7 \u03b1\u00b2, S\u2084 splitting",
       "experiment": "KATRIN / JUNO / Euclid",

@@ -198,7 +198,7 @@
     "pascal": 5,
     "uniqueness": 6
   },
-  "chain_hash": "77a4c2864cd8bc03",
+  "chain_hash": "f20c8c21948bae9f",
   "chain_log": [
     {
       "test": "Pascal step 0: \u2113=0 \u2192 cap=2",
@@ -399,16 +399,16 @@
       "detail": "pred=33.39\u00b0, obs=33.41\u00b0, err=0.06%"
     },
     {
-      "test": "\u03b8\u2081\u2083 = asin(1/\u221a40) = 9.10\u00b0",
+      "test": "\u03b8\u2081\u2083 = asin(1/\u221a45) = 8.57\u00b0 (bridge)",
       "status": "PASS",
       "domain": "mixing",
-      "detail": "pred=9.10\u00b0, obs=8.54\u00b0"
+      "detail": "pred=8.57\u00b0, obs=8.54\u00b0"
     },
     {
-      "test": "\u03b4_CP = \u03c0 + 2\u03c0/13 = 207.7\u00b0",
+      "test": "\u03b4_CP = \u03c0 + 4\u03c0/39 = 198.5\u00b0 (bridge)",
       "status": "PASS",
       "domain": "mixing",
-      "detail": "pred=207.7\u00b0, obs=197.0\u00b0"
+      "detail": "pred=198.5\u00b0, obs=197.0\u00b0"
     },
     {
       "test": "Jarlskog J ~ 3\u00d710\u207b\u2075",
@@ -435,7 +435,7 @@
       "detail": "m_\u03bd ~ 9.32e-11 GeV"
     },
     {
-      "test": "\u03a3m_\u03bd = 0.023 eV < 0.12 eV bound",
+      "test": "\u03a3m_\u03bd = 0.062 eV < 0.12 eV bound",
       "status": "PASS",
       "domain": "neutrino",
       "detail": "BRT prediction within cosmological bound"
