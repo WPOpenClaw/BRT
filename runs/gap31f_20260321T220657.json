@@ -1,0 +1,11 @@
+{
+  "script": "gap31f_silicon_full.py",
+  "timestamp": "20260321T220657",
+  "wall_clock_s": 200.7,
+  "n_constants": 74,
+  "mean_cosine": 0.9367,
+  "si_ci_95": [
+    1.6548,
+    2.9588
+  ]
+}
