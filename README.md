@@ -1,5 +1,3 @@
-<img src="public/brt-banner.jpg" width="100%" alt="Bounded Resonance Theory">
-
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Made with TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10+-yellow)
@@ -15,6 +13,15 @@
 # Bounded Resonance Theory (BRT)
 
 **A unified physics framework exploring how one simple math ingredient — bounded drift — connects atoms, galaxies, black holes, and the emergence of life.**
+
+<img src="public/brt-banner.jpg" width="100%" alt="Bounded Resonance Theory">
+---
+
+## How to Cite
+
+If you use BRT in academic work, please cite:
+
+Art, Stu. *Bounded Resonance Theory: A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence*. GitHub, 2026.
 
 ### What this project does
 
@@ -161,14 +168,6 @@ The numbers either come out right or they don't. There is nothing to adjust.
 | Optional | Node.js 18+ | React frontend only |
 
 **~80% of all scripts run with just Python + NumPy.** No GPU required. No internet required. No database. No API keys.
-
----
-
-## How to Cite
-
-If you use BRT in academic work, please cite:
-
-Art, Stu. *Bounded Resonance Theory: A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence*. GitHub, 2026.
 
 ## Why BRT?
 
