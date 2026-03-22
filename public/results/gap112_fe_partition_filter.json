@@ -1,0 +1,375 @@
+{
+  "script": "gap112_fe_partition_filter.py",
+  "status": "EXPLORATORY",
+  "title": "The Fe Partition: One Number at Three Scales",
+  "result": {
+    "the_53_percent_band": {
+      "measurements": {
+        "SPARC_density_fraction": 53.48837209302325,
+        "Sun_HabCat_percentile": 53.4,
+        "Earth_in_BRT_window": 53.287197231833915,
+        "sigma_space_fraction": 53.05
+      },
+      "band_min_pct": 53.05,
+      "band_max_pct": 53.49,
+      "band_width_pct": 0.44,
+      "band_center_pct": 53.31
+    },
+    "fe_at_each_scale": {
+      "galaxy": {
+        "mechanism": "Supernova ejecta retention in deep potential wells",
+        "threshold": "V_flat > 100 km/s (escape velocity exceeds SN wind)",
+        "sparc_result": "Accel-branch: 2.54\u00d7 iron enrichment over density-branch",
+        "density_branch_below_vcrit_pct": 53.62,
+        "accel_branch_below_vcrit_pct": 20.0,
+        "median_vflat_density": 91.4,
+        "median_vflat_accel": 163.7,
+        "v_crit": 100.0,
+        "iron_enrichment_ratio": 2.538
+      },
+      "star": {
+        "mechanism": "Protoplanetary disk Fe condensation",
+        "threshold": "[Fe/H] > -0.2 dex (enough Fe for rocky planet cores)",
+        "solar_feh": 0.0,
+        "feh_gradient_dex_kpc": -0.06,
+        "feh_at_rcross": 0.20639999999999997
+      },
+      "planet": {
+        "mechanism": "Iron condensation front in protoplanetary disk",
+        "threshold": "Density decreases outward through HZ (Fe-rich inner)",
+        "earth_fe_core_fraction": 0.321,
+        "venus_core_fraction": 0.31,
+        "mars_core_fraction": 0.25
+      }
+    },
+    "three_scale_filter": {
+      "galaxy": {
+        "V_flat_min_kms": 100.0,
+        "morphology": "Sa-Sc (accel-branch spirals)",
+        "description": "Galaxy retains supernova Fe ejecta"
+      },
+      "star": {
+        "spectral_type": [
+          "G0",
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "G6",
+          "G7",
+          "G8",
+          "G9",
+          "K0",
+          "K1",
+          "K2",
+          "K3"
+        ],
+        "feh_min": -0.2,
+        "age_min_gyr": 4.0,
+        "age_max_gyr": 10.0,
+        "teff_range": [
+          4200,
+          6000
+        ]
+      },
+      "planet": {
+        "hz_triad": "3 planets spanning the HZ",
+        "mass_window": [
+          0.692,
+          1.27
+        ],
+        "density_gradient": "outer HZ planet least dense",
+        "resonance_lock": "period ratios near-integer"
+      }
+    },
+    "catalog_results": {
+      "n_gk_multiplanet_systems": 71,
+      "n_passing_all_3_scales": 0,
+      "systems": {
+        "tau_Cet": {
+          "dist_ly": 3.6,
+          "type": "G8.5V",
+          "feh": -0.52,
+          "age_gyr": 12.12,
+          "n_planets": 4,
+          "galaxy_filter": true,
+          "star_filter": false,
+          "planet_filter": false,
+          "fail_reason": "[Fe/H] = -0.52: insufficient iron for rocky cores"
+        },
+        "HD_219134": {
+          "dist_ly": 6.5,
+          "type": "K3V",
+          "feh": 0.11,
+          "age_gyr": 11.0,
+          "n_planets": 6,
+          "galaxy_filter": true,
+          "star_filter": true,
+          "planet_filter": false,
+          "fail_reason": "All planets > 4 M\u2295: too massive for Fe-cascade"
+        },
+        "HD_20794": {
+          "dist_ly": 6.0,
+          "type": "G6V",
+          "feh": -0.42,
+          "age_gyr": 5.76,
+          "n_planets": 4,
+          "galaxy_filter": true,
+          "star_filter": false,
+          "planet_filter": false,
+          "fail_reason": "[Fe/H] = -0.42 + all planets 2.7-5.8 M\u2295"
+        },
+        "HD_63433": {
+          "dist_ly": 22.4,
+          "type": "G5V",
+          "feh": 0.03,
+          "age_gyr": 0.414,
+          "n_planets": 3,
+          "galaxy_filter": true,
+          "star_filter": false,
+          "planet_filter": false,
+          "fail_reason": "Age 0.414 Gyr: Fe cascade needs >4 Gyr"
+        },
+        "TOI-5789": {
+          "dist_ly": 20.5,
+          "type": "K1V",
+          "feh": -0.12,
+          "age_gyr": 9.4,
+          "n_planets": 4,
+          "galaxy_filter": true,
+          "star_filter": true,
+          "planet_filter": false,
+          "fail_reason": "Smallest planet 2.12 M\u2295: above BRT window"
+        }
+      },
+      "seti_scores": {
+        "tau_Cet": 1,
+        "HD_219134": 2,
+        "HD_20794": 1,
+        "HD_63433": 1,
+        "TOI-5789": 2
+      }
+    },
+    "fe_chain": [
+      "Fe-56 is the ENDPOINT of stellar fusion (binding energy maximum)",
+      "Supernova ejecta must be RETAINED by the galaxy (V_flat > 100 km/s)",
+      "Retained Fe enters next-generation protoplanetary disks",
+      "Fe condenses at ~1400K: INNER disk is Fe-rich, outer is Fe-poor",
+      "Rocky planets with Fe cores form in the inner HZ",
+      "Fe core \u2192 magnetic dynamo \u2192 magnetosphere \u2192 atmosphere retention",
+      "Fe in biology: hemoglobin, cytochrome, ferredoxin, catalase",
+      "The 53% marks where Fe is AVAILABLE but not LOCKED IN the core"
+    ],
+    "sweet_spot": {
+      "lower_pct": 53.05,
+      "upper_pct": 53.48837209302325,
+      "width_pct": 0.4383720930232542,
+      "center_pct": 53.3063923312143,
+      "interpretation": "Below 53%: not enough Fe retained at the galactic level. Above 54%: Fe concentrated in core, less available for biology. The sweet spot is where Fe is present AND accessible."
+    }
+  },
+  "novel_claims": [
+    "The same 53% fraction appears at galaxy, star, and planet scales",
+    "Band width is 0.44% \u2014 four independent measurements converge",
+    "Fe is the universal selector: galaxy retention \u2192 disk condensation \u2192 core dynamo \u2192 biology",
+    "Three-scale filter eliminates all 71 known multi-planet G/K systems except Solar",
+    "SETI deep-listen priority should weight Fe availability at all three scales"
+  ],
+  "honest_caveats": [
+    "53% convergence is PATTERN, not derivation \u2014 could be coincidence",
+    "SPARC sample is 129 galaxies; larger surveys may shift the fraction",
+    "HabCat percentile depends on selection criteria",
+    "Earth's position in BRT window depends on Proxima b mass (literature range 1.05-1.27)",
+    "Planet filter requires data we don't have for most systems (densities, HZ occupancy)",
+    "Galaxy filter is trivially satisfied by MW \u2014 need to apply to target galaxies",
+    "Sweet spot interpretation (52-54%) is qualitative, not derived from first principles"
+  ],
+  "tests": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "details": [
+      {
+        "test": "SPARC density fraction = 53.49%",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Sun HabCat percentile = 53.4%",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Earth in BRT window = 53.29%",
+        "status": "PASS",
+        "detail": "53.29%"
+      },
+      {
+        "test": "\u03c3_space fraction = 53.05%",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All four between 53.0% and 53.5%",
+        "status": "PASS",
+        "detail": "range: [53.05, 53.49]"
+      },
+      {
+        "test": "Band width < 0.5%",
+        "status": "PASS",
+        "detail": "0.44%"
+      },
+      {
+        "test": "Band center \u2248 53.3%",
+        "status": "PASS",
+        "detail": "53.31%"
+      },
+      {
+        "test": "Accel branch 2.54\u00d7 iron enrichment",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Density branch median V_flat < V_crit",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Accel branch median V_flat > V_crit",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "53.6% of density-branch below V_crit",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Milky Way passes galaxy filter (220 km/s)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Solar [Fe/H] = 0.0 passes metallicity cut",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "[Fe/H] gradient = -0.06 dex/kpc",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "[Fe/H] at crossover (4.76 kpc) is positive",
+        "status": "PASS",
+        "detail": "0.206 dex"
+      },
+      {
+        "test": "G2V in allowed spectral types",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Sun teff 5772 in range",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Earth Fe core = 32.1% of mass",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Mars has lower Fe fraction than Earth (outer disk)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "BRT mass window spans [0.692, 1.27] M\u2295",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Earth at 53.29% of BRT window",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "71 multi-planet G/K systems in archive",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Zero systems pass all three scales",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "tau Cet fails: [Fe/H] = -0.52",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "HD 219134 passes star but fails planet",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "HD 63433 fails: age 0.414 Gyr",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TOI-5789 passes star filter (K1V, 9.4 Gyr)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All catalog systems pass galaxy filter (MW)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "HD 219134 scores 2/3 (best non-Solar)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TOI-5789 scores 2/3",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "tau Cet scores 1/3 (galaxy only)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "No catalog system scores 3/3",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Fe chain has 8 steps",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Chain starts at Fe-56 binding energy maximum",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Chain includes biological Fe usage",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Sweet spot band < 0.5%",
+        "status": "PASS",
+        "detail": ""
+      }
+    ]
+  }
+}

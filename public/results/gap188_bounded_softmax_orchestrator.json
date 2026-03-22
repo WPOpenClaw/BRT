@@ -1,0 +1,317 @@
+{
+  "script": "gap188_bounded_softmax_orchestrator",
+  "domain": "bounded-attention",
+  "status": "DERIVED",
+  "tests": {
+    "passed": 61,
+    "failed": 0,
+    "total": 61
+  },
+  "results": [
+    {
+      "test": "sech\u00b2(x_0) + tanh\u00b2(x_0) = 1 (got 1.000000000000000)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "sech\u00b2(x_1) + tanh\u00b2(x_1) = 1 (got 1.000000000000000)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "sech\u00b2(x_2) + tanh\u00b2(x_2) = 1 (got 1.000000000000000)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "sech\u00b2(x_3) + tanh\u00b2(x_3) = 1 (got 1.000000000000000)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u03a3 b_i = 1 (got 1.000000000000000)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian column 0 sums to 0 (got -1.39e-17)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian column 1 sums to 0 (got -1.39e-17)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian column 2 sums to 0 (got -2.78e-17)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian column 3 sums to 0 (got 0.00e+00)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[0,0] analytic=0.25243420 \u2248 numerical=0.25243420",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[0,1] analytic=-0.02165815 \u2248 numerical=-0.02165815",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[0,2] analytic=-0.06497992 \u2248 numerical=-0.06497992",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[0,3] analytic=-0.00501661 \u2248 numerical=-0.00501661",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[1,0] analytic=-0.10073885 \u2248 numerical=-0.10073885",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[1,1] analytic=0.08049247 \u2248 numerical=0.08049247",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[1,2] analytic=-0.11722310 \u2248 numerical=-0.11722310",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[1,3] analytic=-0.00904991 \u2248 numerical=-0.00904991",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[2,0] analytic=-0.03520223 \u2248 numerical=-0.03520223",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[2,1] analytic=-0.01365301 \u2248 numerical=-0.01365301",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[2,2] analytic=0.31775833 \u2248 numerical=0.31775833",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[2,3] analytic=-0.00316241 \u2248 numerical=-0.00316240",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[3,0] analytic=-0.11649312 \u2248 numerical=-0.11649312",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[3,1] analytic=-0.04518130 \u2248 numerical=-0.04518130",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[3,2] analytic=-0.13555531 \u2248 numerical=-0.13555531",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian[3,3] analytic=0.01722893 \u2248 numerical=0.01722893",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "max(sech\u00b2) = 0.915137 \u2264 1 (gradient damping)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "sech\u00b2(10) = 8.24e-09 \u2192 0 (extreme logit suppression)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "KL upper bound = log(4) = 1.386294",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "min(b_i) = 0.114190 > 0 (no zero probabilities)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "max(b_i) = 0.377885 < 1 (no certainty)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Extreme logit [100]: max(b) = 0.769821 < 1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Extreme logit [100]: min(b) = 0.076726 > 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Lipschitz constant \u2264 1/min(b) = 13.03 (finite)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u03c3* = atanh(0.800) = 1.098612 \u2248 1.099",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u03c4_eff at emergence = 1/sech\u00b2(\u03c3*) = 2.7778",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tanh(0.01) = 0.010000 \u2248 0.01 (linear regime, high T)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tanh(5.0) = 0.9999092043 \u2248 1 (saturated regime, low T)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u03c4_eff monotonically increasing with ||x||",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Symmetric eigenvalue = 0.103395 < 1 (stable)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Zero eigenvalue exists (probability conservation)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Gershgorin spectral bound = 0.369776 (bounded)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Lyapunov V = -1.290496 \u2208 [-1.3863, 0]",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Gradient bound at logit=10: sech\u00b2(10) = 8.24e-09 \u2192 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BM(logits) = 2.551112 \u2208 (-4, 4)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BM/n = 0.637778 \u2208 (-1, 1)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Sub-additive: BM(x+y)=3.7705 \u2264 BM(x)+BM(y)=5.2719",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Saturation: BM([100]*4) = 4.0000000000 \u2192 4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Bounded: BM([3]*4) = 3.980219 < 4 (power mean would grow)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Jacobian sech\u00b2 forced by d/dx tanh (calculus)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "KL bound log(n) forced by |tanh| < 1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Self-regulating \u03c4 forced by saturation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Lyapunov stability forced by bounded Jacobian",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "New aggregation class forced (power means unbounded)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Rolle: bounded + smooth \u2192 derivative vanishes at extremes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Finite KL requires bounded activation (necessary)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Input-dependent T necessary for non-trivial output",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Stability is theorem, not design choice",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "sech\u00b2 + tanh\u00b2 = 1 at all test points",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Null vertex = 15/16 = 0.9375",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Null token weight: 1+tanh(-100) = 0.00e+00 \u2192 0 (geometric exclusion)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=4: 15/16 = 0.9375 = null vertex",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

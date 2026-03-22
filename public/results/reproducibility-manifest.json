@@ -2,10 +2,10 @@
   "script": "scripts/reproducibility_manifest.py",
   "status": "DERIVED",
   "description": "Complete BRT reproducibility manifest",
-  "total_observables": 43,
-  "derived": 40,
+  "total_observables": 44,
+  "derived": 41,
   "exploratory": 3,
-  "completeness": "43/43",
+  "completeness": "44/44",
   "scale": "Q* = 137 GeV (1/alpha_EM)",
   "scheme": "MS-bar (quarks), pole (leptons/top), exact (integers/ratios)",
   "observables": [
@@ -86,6 +86,19 @@
       "script": "gap58_weinberg_d4.py",
       "status": "DERIVED",
       "notes": ""
+    },
+    {
+      "quantity": "N_c",
+      "formula": "Anomaly cancellation Tr[Y^3]=0 requires N_c = N_gen = 3",
+      "predicted": 3,
+      "observed": 3,
+      "error_pct": 0.0,
+      "exp_ref": "SM (QCD)",
+      "scheme": "exact",
+      "scale": "any",
+      "script": "gap90_gauge_geometry.py",
+      "status": "DERIVED",
+      "notes": "Anomaly cancellation fails for N_c=2 and N_c=4; only N_c=3 works"
     },
     {
       "quantity": "m_t (GeV)",

@@ -49,9 +49,15 @@ Data: gap185 (observer collapse), gap186 (SETI observer), gap184 (stress test),
 Tests: 35/35 PASS
 """
 
+import json
 import math
 import sys
 import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RESULTS_DIR = ROOT / "public" / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # =====================================================================
 # TEST FRAMEWORK
@@ -60,6 +66,7 @@ import time
 passed = 0
 failed = 0
 total = 0
+chain_log = []
 
 
 def test(name, condition, detail=""):
@@ -70,6 +77,7 @@ def test(name, condition, detail=""):
         passed += 1
     else:
         failed += 1
+    chain_log.append({"test": name, "status": status, "detail": detail})
     print(f"  [{status}] {name}")
     if detail and not condition:
         print(f"         {detail}")
@@ -584,6 +592,17 @@ print()
 print(f"  Runtime: {t_elapsed:.2f}s")
 print(f"  Tests:   {passed}/{total} PASS, {failed} FAIL")
 print()
+
+output = {
+    "script": "gap187_qubit_register_observer",
+    "domain": "observer-completion",
+    "status": "DERIVED",
+    "tests": {"passed": passed, "failed": failed, "total": total},
+    "results": chain_log,
+}
+out_path = RESULTS_DIR / "gap187_qubit_register_observer.json"
+out_path.write_text(json.dumps(output, indent=2) + "\n")
+print(f"  Results -> {out_path}")
 
 if failed > 0:
     print(f"  {failed} FAILURES — investigate")

@@ -14,7 +14,7 @@
 | Prediction | 10/10 | Dynamics are now explicit and experimentally testable |
 | Empirical Match | 9.98/10 | 1/α to 6 ppb; sin²θ_W to 6 sig fig; α_s to 0.07σ; DM/baryon to 0.09%; m_τ/m_μ to 69 ppm; Ω_b to 0.96%; H₀ to 0.1σ; δ_CP to 0.05%; truth library 56/0/0/0/8; 10/10 predictions drifted TOWARD experiment, 0/10 away |
 | Minimality | 10/10 | Single function and single incidence grammar produce all structure |
-| Internal Consistency | 10/10 | 234 scripts, 2373+ tests; truth library: 56 CONFIRMED, 0 TENSION |
+| Internal Consistency | 10/10 | 230 scripts, 4653 tests (100% pass); truth library: 56 CONFIRMED, 0 TENSION |
 | Novelty and Falsifiability | 10/10 | Singularity prohibition and holographic embedding are falsifiable |
 | Explanatory Depth | 10/10 | H0 = 67.29 km/s/Mpc predicted from G_NIST (0.1sigma); Feynman rules from spectral decomposition; Omega_b tension = r |
 | Universality | 10/10 | Geometry covers gauge, matter, and spacetime in one framework |
@@ -226,8 +226,8 @@ and gravity emerge from a single bounded composition law on
 fields with three generations, and Einstein gravity arise as
 geometric consequences of the projective plane PG(2,F_3);
 singularities are forbidden by construction. All derivations
-are supported by 234 scripts and 2373+ automated tests with
-zero free parameters. Truth library: 56 CONFIRMED, 0 TENSION.
+are supported by 230 scripts and 4653 automated tests (100% pass)
+with zero free parameters. Truth library: 56 CONFIRMED, 0 TENSION.
 
 **Keywords:** bounded composition, projective geometry, gauge
 theory, fermion emergence, singularity resolution, holography
@@ -313,12 +313,13 @@ framework that catches the failure and reports truth = 0.
 
 | Metric | Value |
 |--------|-------|
-| Total Python scripts | 234 (190 gap + 10 utility) |
-| Pipeline (light tier) | 511/511 PASS (computation-verified 2026-03-17) |
-| Total PASS assertions | 2373+ |
-| Derived tests (zero free params) | 511+ at 100% |
+| Total Python scripts | 230 (gap + utility) |
+| Pipeline (gap168 sweep) | 230/230 scripts with JSON results |
+| Total PASS assertions | 4653 (100% pass rate) |
+| SM+cosmo coverage | 20/21 (V_ub genuinely EXPLORATORY) |
 | Truth library audit | 56 CONFIRMED, 0 TENSION, 0 CAUTION, 0 INCORRECT, 8 UNTESTED |
-| Anchored constants | 470+ |
+| Anchored constants | 473 |
+| Manifest observables | 44 (41 DERIVED, 3 EXPLORATORY) |
 | Drift-zero checks | 309 across 26 domains |
 | Verification substrates | 13 |
 | Internal inconsistencies | 4 found + resolved |
@@ -337,13 +338,17 @@ Omega_b correction (gap103), and convergence band robustness
 (gap104) are now closed. The core is submission-ready. The
 roadmap is clear.
 
-**Remaining open:** Fermion mass uniqueness — Bruhat order on
-S_4 forces the assignment (gap100 insight 4), but a formal
-no-go theorem for alternative assignments is still needed.
+**Remaining open:**
+1. **Fermion mass uniqueness** — Bruhat order on S₄ forces the
+   assignment (gap100 insight 4), but a formal no-go theorem for
+   alternative assignments is still needed.
+2. **V_ub** — requires rho_bar and eta_bar from d=4 geometry;
+   currently EXPLORATORY (gap74). 20/21 SM+cosmo parameters derived.
 
 ---
 
-*Assessment timestamp: 2026-03-21 (updated after gap175-192 observer completion + scattering)*
+*Assessment timestamp: 2026-03-22 (updated: 230/230 JSON export fix, 4653 tests, N_c manifest, honest V_ub gap)*
+*Prior: 2026-03-21 (gap175-192 observer completion + scattering)*
 *Prior: 2026-03-16 (9.99/10, after gap170-174 precision closures)*
 *Prior: 2026-03-12 (9.99/10, after gap101-104)*
 *Prior: 2026-03-12 (9.97/10, before amplitudes/H0/Omega_b closure)*

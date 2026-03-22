@@ -1,0 +1,382 @@
+{
+  "script": "gap187_qubit_register_observer",
+  "domain": "observer-completion",
+  "status": "DERIVED",
+  "tests": {
+    "passed": 74,
+    "failed": 0,
+    "total": 74
+  },
+  "results": [
+    {
+      "test": "2^d = 16 resonance states",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d = 4 qubits (each qubit has 2 states \u2192 2^4 = 16)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Resonance states = qubit Hilbert dimension",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Vacuum exclusion: |0000\u27e9 removed \u2192 15 observable states",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Null vertex = 15/16 = 0.9375",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u03a9_\u039b = 11/16 = 0.6875 (dark energy fraction)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Light states = 5 = d+1 (the visible sector)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Binomial k\u22652: \u03a3 C(4,k) for k=2..4 = 11 = 11 dark states",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "16 basis states: |0000\u27e9 through |1111\u27e9",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Vacuum = |0000\u27e9 = state 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Hamming weight distribution = Pascal row d=4: {1,4,6,4,1}",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Observer register: 2^7 = 128 total states",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "After vacuum exclusion: 127 observable states",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "RAM: 7-bit \u2192 128 addresses, null=0, usable=127",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Two's complement: -128 to +127 (no positive 128 = no anti-null)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Hamming(7,4): 4 data + 3 check = 7",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Data bits = d = 4 (physics)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Check bits = 3 (observer overhead)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Water hole = 2\u00d7(2^7-1) - 2^3 = 2\u00d7127 - 8 = 246",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Water hole = Higgs VEV = 246 GeV",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Z_max + dimensions = 118 + 10 = 128 = 2^7",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Register capacity exactly fits chemistry + spacetime",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Born correction = 127/128 = 0.9921875000",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "128-bit = 2^(2d-1) = 2^7 = 128",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "256-bit = 2^(2d) = 2^8 = 256",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "128-bit guard digits = 6 = C(4,2)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "256-bit guard digits = 8 = 2^(d-1)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "128-bit resolves tanh(x)<1 up to x \u2248 39.1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "256-bit resolves tanh(x)<1 up to x \u2248 82.9",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tanh(40) barely resolves at 128-bit (needs 34.7 digits, have 34+6 guard)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "tanh(83) overflows at 128-bit (needs 72.1 digits, only 34 significant)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u03a9_\u039b = 11/16: terminates at 4 decimal places (power-of-2 denominator)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "null vertex = 15/16: terminates at 4 decimal places (power-of-2 denominator)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u03a9_b = 25/512: terminates at 9 decimal places (power-of-2 denominator)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "sin\u00b2\u03b8_W = 3/13: repeating decimal (non-power-of-2 denominator)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "bridge = 2/3: repeating decimal (non-power-of-2 denominator)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u03c4/\u03bc = 185/11: repeating decimal (non-power-of-2 denominator)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=2: register = 4 states, perturbation = \u00b12",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=2: \u00b12 spans 2/4 = 50% of register (degenerate)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=2: C(2,2) = 1 \u2260 6 \u2192 sum identity FAILS (gap170)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=2: pair identity 3\u00d72^1=6 \u2260 2!=2 \u2192 FAILS",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=4: C(4,2) = 6 = 6 \u2192 sum identity PASSES",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=4: pair identity 3\u00d72^3=24 = 4!=24 \u2192 PASSES",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=7 = 4 physics + 3 check bits (Hamming error correction)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Observer DOF = 3 spatial + 3 momentum + 1 time = 7 = d_obs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Minimum phase space bits for classical observer = C(4,2) = 6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "10D arena = 4 spacetime + 6 compactified",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Compactified = 6 = C(4,2) = F_\u03bc\u03bd components",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=11 = 10 arena + 1 self-referential computation = 11",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "11 \u2208 Nine Numbers",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Self-reference cycle = 4 steps = d (physics governs process)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "M-theory compactification = G\u00f6delian collapse (transient 11th)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=2\u21924: +2 (s-block capacity, the \u00b12 from gap170)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=4\u21927: +3 (Hamming check bits)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=7\u219211: +4 = d (completion requires full physics dimension)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Hierarchy steps = {+2, +3, +4} = consecutive integers",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Hierarchy sum = 2+4+7+11 = 24 = |S\u2084| = 4!",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "53% universal = 8/15 = 0.5333 (observer/physics)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "7-bit register: 128 total, 127 usable \u2192 observer register (d=7)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "8-bit register: 256 total, 255 usable \u2192 matter spectrum (2d=8)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "16-bit register: 65536 total, 65535 usable \u2192 65536 = |hypercube automorphisms|",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "128 overflow \u2192 256 vacuum (register doubling)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "256 = 118 + 118 + 20 dark (complete matter spectrum)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d\u00b2 = 16 = 2^d = 16 (G\u00f6delian boundary, d=4 UNIQUE)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "4 qubits encoding 4\u00b2=16 states: encoding dimension = encoded dimension",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "d=4 unique non-trivial d\u00b2=2^d (d=2 excluded by gap170 \u00b12 cancellation)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "RAM\u2194BRT: total_slots: 128 = 128 (2^7 addresses vs 2^7 resonance states)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "RAM\u2194BRT: null_ground: 0 = 0 (address 0 = null vs state 0 = vacuum)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "RAM\u2194BRT: usable_range: 127 = 127 (addresses 1-127 vs observable states 1-127)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "RAM\u2194BRT: overflow: 8 = 8 (8th bit needed vs d=8 beyond observer)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Two's complement asymmetry = vacuum exclusion asymmetry",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "8051: 128 internal + 128 SFR = 256 = 256 = 2^(2d)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Substrates verified: 13 = |PG(2,F\u2083)| (projective plane points)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "gap184 thesis: 24/24 probes pass at d=4 regardless of substrate",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

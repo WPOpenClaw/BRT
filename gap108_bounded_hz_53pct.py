@@ -482,7 +482,7 @@ def export_results(test_results, pass_count, fail_count):
         },
     }
 
-    out_path = REPO / "results" / "gap108_bounded_hz_53pct.json"
+    out_path = REPO / "public" / "results" / "gap108_bounded_hz_53pct.json"
     out_path.parent.mkdir(exist_ok=True)
     out_path.write_text(json.dumps(output, indent=2) + "\n")
     print(f"\n  JSON → {out_path.relative_to(REPO)}")

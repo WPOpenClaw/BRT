@@ -1,0 +1,242 @@
+{
+  "script": "gap109_trappist1_three_in_hz.py",
+  "status": "EXPLORATORY",
+  "title": "Three-in-HZ Pattern: TRAPPIST-1 Mirrors the Solar System",
+  "result": {
+    "pattern": "Both systems have 3 HZ planets; middle planet is BRT candidate",
+    "trappist1_hz": {
+      "e": {
+        "mass_earth": 0.692,
+        "brt_status": "lower bound"
+      },
+      "f": {
+        "mass_earth": 1.039,
+        "brt_status": "IN window (BRT candidate)"
+      },
+      "g": {
+        "mass_earth": 1.321,
+        "brt_status": "above upper bound"
+      }
+    },
+    "solar_hz": {
+      "Venus": {
+        "mass_earth": 0.815,
+        "brt_status": "in window (greenhouse kills)"
+      },
+      "Earth": {
+        "mass_earth": 1.0,
+        "brt_status": "in window (cascade complete)"
+      },
+      "Mars": {
+        "mass_earth": 0.107,
+        "brt_status": "below window (dynamo died)"
+      }
+    },
+    "brt_mass_window": {
+      "lower": 0.692,
+      "upper": 1.27
+    },
+    "t1f_earth_likeness": {
+      "mass_ratio": 1.039,
+      "density_ratio": 0.968,
+      "position_in_triad": 0.552
+    },
+    "why_t1f_fails": "M8V host: tidal locking + XUV flux \u2192 cascade stalls step 4-5"
+  },
+  "trappist1_system": {
+    "b": {
+      "mass_earth": 1.374,
+      "radius_earth": 1.116,
+      "period_days": 1.511,
+      "in_hz": false,
+      "density_gcc": 5.6
+    },
+    "c": {
+      "mass_earth": 1.308,
+      "radius_earth": 1.097,
+      "period_days": 2.422,
+      "in_hz": false,
+      "density_gcc": 5.52
+    },
+    "d": {
+      "mass_earth": 0.388,
+      "radius_earth": 0.788,
+      "period_days": 4.05,
+      "in_hz": false,
+      "density_gcc": 4.48
+    },
+    "e": {
+      "mass_earth": 0.692,
+      "radius_earth": 0.92,
+      "period_days": 6.101,
+      "in_hz": true,
+      "density_gcc": 5.65
+    },
+    "f": {
+      "mass_earth": 1.039,
+      "radius_earth": 1.045,
+      "period_days": 9.207,
+      "in_hz": true,
+      "density_gcc": 5.34
+    },
+    "g": {
+      "mass_earth": 1.321,
+      "radius_earth": 1.129,
+      "period_days": 12.354,
+      "in_hz": true,
+      "density_gcc": 5.18
+    },
+    "h": {
+      "mass_earth": 0.326,
+      "radius_earth": 0.755,
+      "period_days": 18.772,
+      "in_hz": false,
+      "density_gcc": 4.3
+    }
+  },
+  "trappist1_star": {
+    "type": "M8V",
+    "mass_solar": 0.0898,
+    "temp_K": 2566,
+    "luminosity_solar": 0.000553,
+    "age_gyr": 7.6,
+    "distance_ly": 40.66,
+    "ref": "Agol+2021, Burgasser & Mamajek 2017"
+  },
+  "honest_caveats": [
+    "3 planets in HZ may be common (Kepler statistics suggest ~30% of systems)",
+    "TRAPPIST-1f mass = 1.039 \u00b1 0.031 M\u2295 (Agol+2021) \u2014 error bar is small",
+    "BRT window upper bound uses Proxima b discovery mass (M sin i = 1.27)",
+    "The 'middle planet' pattern is observed in 2 systems \u2014 small sample",
+    "TRAPPIST-1f cannot complete Fe cascade regardless of mass (M8V host)",
+    "Venus is in the BRT mass window but fails for atmospheric reasons",
+    "Pattern is EXPLORATORY \u2014 structural parallel, not derivation"
+  ],
+  "tests": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "details": [
+      {
+        "test": "7 planets in TRAPPIST-1 system",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "3 planets in TRAPPIST-1 HZ (e, f, g)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1e mass = 0.692 M\u2295",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1f mass = 1.039 M\u2295",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1g mass = 1.321 M\u2295",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "3 planets in solar HZ (Venus, Earth, Mars)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Venus mass = 0.815 M\u2295",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Mars mass = 0.107 M\u2295",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1e at lower bound (0.692)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1f IN the BRT window",
+        "status": "PASS",
+        "detail": "mass = 1.039 M\u2295"
+      },
+      {
+        "test": "TRAPPIST-1g ABOVE upper bound",
+        "status": "PASS",
+        "detail": "1.321 > 1.27"
+      },
+      {
+        "test": "TRAPPIST-1f is only HZ planet strictly inside BRT window",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Venus and Earth in BRT window, Mars below",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Middle TRAPPIST-1 HZ planet is f (by orbit)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Middle solar HZ planet is Earth (by orbit)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Both middle planets are closest to 1.0 M\u2295 in their HZ triad",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1f is 3.9% heavier than Earth",
+        "status": "PASS",
+        "detail": "ratio = 1.039"
+      },
+      {
+        "test": "TRAPPIST-1e is densest HZ planet (iron-rich)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1f density \u2248 Earth (within 4%)",
+        "status": "PASS",
+        "detail": "ratio = 0.968"
+      },
+      {
+        "test": "T1f at 55.1% between e and g (by mass)",
+        "status": "PASS",
+        "detail": "fraction = 0.552"
+      },
+      {
+        "test": "Earth at 126.1% between Mars and Venus (by mass)",
+        "status": "PASS",
+        "detail": "fraction = 1.261 (Earth heavier than Venus)"
+      },
+      {
+        "test": "TRAPPIST-1 is M8V (ultracool dwarf)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "TRAPPIST-1f is tidally locked (period 9.2 days)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "M8V host: XUV flux strips atmosphere despite right mass",
+        "status": "PASS",
+        "detail": ""
+      }
+    ]
+  }
+}

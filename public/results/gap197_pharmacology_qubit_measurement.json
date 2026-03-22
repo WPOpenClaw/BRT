@@ -1,0 +1,222 @@
+{
+  "script": "gap197_pharmacology_qubit_measurement",
+  "domain": "pharmacology",
+  "status": "DERIVED",
+  "tests": {
+    "passed": 42,
+    "failed": 0,
+    "total": 42
+  },
+  "results": [
+    {
+      "test": "Mean HBA/heavy-atom ratio near 2/9 = 2/|Cell\u2082|",
+      "status": "PASS",
+      "detail": "mean = 0.2242, target = 2/9 = 0.2222"
+    },
+    {
+      "test": "Majority of drugs in 3/10 \u00b1 0.15 band",
+      "status": "PASS",
+      "detail": "49/61 = 80.3%"
+    },
+    {
+      "test": "Drugs with 16 = 2^d heavy atoms exist",
+      "status": "PASS",
+      "detail": "found 4: Varenicline, Fluconazole, Levothyroxine, Ranitidine"
+    },
+    {
+      "test": "Drugs with 24 = d! heavy atoms exist",
+      "status": "PASS",
+      "detail": "found 6: Celecoxib, Lisinopril, Quetiapine, Risperidone, Ciprofloxacin, Prednisone"
+    },
+    {
+      "test": "Drugs with 13 = |PG(2,F\u2083)| heavy atoms exist",
+      "status": "PASS",
+      "detail": "found 1: Aspirin"
+    },
+    {
+      "test": "Varenicline has exactly 2^d = 16 heavy atoms",
+      "status": "PASS",
+      "detail": "ha = 16"
+    },
+    {
+      "test": "16 is a power-of-2 heavy-atom count in the dataset",
+      "status": "PASS",
+      "detail": "power-of-2 heavy atoms found: [8, 16, 32]"
+    },
+    {
+      "test": "Receptor subunit counts = {4, 5, 7}",
+      "status": "PASS",
+      "detail": "predicted {4, 5, 7}, got {4, 5, 7}"
+    },
+    {
+      "test": "Tetrameric receptors (d=4 subunits) present",
+      "status": "PASS",
+      "detail": "found 5"
+    },
+    {
+      "test": "Pentameric receptors (d+1=5 subunits) present",
+      "status": "PASS",
+      "detail": "found 4"
+    },
+    {
+      "test": "Heptahelical GPCRs (C(4,2)+1=7 helices) present",
+      "status": "PASS",
+      "detail": "found 8"
+    },
+    {
+      "test": "pLGIC subunits = d + 1",
+      "status": "PASS",
+      "detail": "5 = 4 + 1"
+    },
+    {
+      "test": "pLGIC total states = 2^(d+1) = 32",
+      "status": "PASS",
+      "detail": "2^5 = 32"
+    },
+    {
+      "test": "Observable (measured) states = 2^d = 16",
+      "status": "PASS",
+      "detail": "2^4 = 16"
+    },
+    {
+      "test": "Ancilla halving: 32 \u2192 16 (factor 1/2)",
+      "status": "PASS",
+      "detail": "ratio = 0.5"
+    },
+    {
+      "test": "DNA bases = d = 4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Dinucleotides = d\u00b2 = 2^d = 16",
+      "status": "PASS",
+      "detail": "4\u00b2 = 16 = 2^4"
+    },
+    {
+      "test": "Codons = d\u00b3 = 64 = 2^C(d,2)",
+      "status": "PASS",
+      "detail": "4\u00b3 = 64, 2^6 = 64"
+    },
+    {
+      "test": "Amino acids = C(C(d,2), 3) = C(6,3) = 20",
+      "status": "PASS",
+      "detail": "C(6, 3) = 20"
+    },
+    {
+      "test": "Full state space / AA \u2248 |PG(2,F\u2083)| = 13",
+      "status": "PASS",
+      "detail": "2^(2d)/20 = 256/20 = 12.8, |PG(2,F\u2083)| = 13"
+    },
+    {
+      "test": "2^(2d) = 256 = matter+antimatter+dark (gap99)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Null wall = 2^7 = 128 (gap71)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C(4,2) + 1 = 7 (GPCR helices = null wall exponent)",
+      "status": "PASS",
+      "detail": "C(4,2) + 1 = 7"
+    },
+    {
+      "test": "Cys-loop domain \u2248 128 residues (null wall)",
+      "status": "PASS",
+      "detail": "domain = 128"
+    },
+    {
+      "test": "Codons \u00d7 2 (codon + anticodon) = 128",
+      "status": "PASS",
+      "detail": "64 \u00d7 2 = 128"
+    },
+    {
+      "test": "Mean binding pocket key residues \u2248 13",
+      "status": "PASS",
+      "detail": "mean = 12.6"
+    },
+    {
+      "test": "nAChR binding pocket = 13 = |PG(2,F\u2083)|",
+      "status": "PASS",
+      "detail": "residues = 13"
+    },
+    {
+      "test": "GABA total atoms = 16 = 2^d",
+      "status": "PASS",
+      "detail": "atoms = 16"
+    },
+    {
+      "test": "16 heavy atoms = 1 per qubit state (2^d)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "24 = d! = |S\u2084| permutations",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Caffeine total atoms = 24 = d!",
+      "status": "PASS",
+      "detail": "C\u2088H\u2081\u2080N\u2084O\u2082 = 24"
+    },
+    {
+      "test": "Qubit hierarchy: 13 < 16 < 24",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Lipinski HBA max = C(d+1, 2) = C(5, 2) = 10",
+      "status": "PASS",
+      "detail": "C(5, 2) = 10"
+    },
+    {
+      "test": "Lipinski HBD max = d + 1 = 5",
+      "status": "PASS",
+      "detail": "4 + 1 = 5"
+    },
+    {
+      "test": "Lipinski MW max \u2248 2^(2d+1) = 512",
+      "status": "PASS",
+      "detail": "500 vs 2^9 = 512, diff = 2.4%"
+    },
+    {
+      "test": "Majority of FDA oral drugs pass Lipinski (d=4 gate)",
+      "status": "PASS",
+      "detail": "55/61 = 90.2%"
+    },
+    {
+      "test": "Cytisine heavy atoms = 14 (f-block number, gap99)",
+      "status": "PASS",
+      "detail": "C\u2081\u2081H\u2081\u2084N\u2082O: 11C + 2N + 1O = 14"
+    },
+    {
+      "test": "Varenicline heavy atoms = 16 = 2^d",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Cytisine\u2192Varenicline: \u0394(heavy atoms) = +2",
+      "status": "PASS",
+      "detail": "16 - 14 = 2 (added ring closure)"
+    },
+    {
+      "test": "Drugs at d=4 numbers (13,16,24): 11/61",
+      "status": "PASS",
+      "detail": "18.0% of dataset"
+    },
+    {
+      "test": "Median heavy atoms near 20 = C(C(d,2), 3)",
+      "status": "PASS",
+      "detail": "median = 21.0"
+    },
+    {
+      "test": "Most drugs have 8\u201333 heavy atoms (2^(d-1) to 2d!+d+1)",
+      "status": "PASS",
+      "detail": "60/61 in range"
+    }
+  ]
+}

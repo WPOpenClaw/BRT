@@ -1065,7 +1065,7 @@ if __name__ == "__main__":
     test_results, passed, failed = run_tests()
 
     # ── JSON export ──
-    results_dir = REPO / "results"
+    results_dir = REPO / "public" / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
 
     output = {

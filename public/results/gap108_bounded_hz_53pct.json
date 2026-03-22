@@ -1,0 +1,288 @@
+{
+  "script": "gap108_bounded_hz_53pct.py",
+  "status": "EXPLORATORY",
+  "title": "Bounded Habitable Zone: 53% Triple Coincidence",
+  "result": {
+    "triple_53pct": {
+      "SPARC_partition": 0.5349,
+      "HabCat_percentile": 0.534,
+      "mass_fraction": 0.5329,
+      "mean": 0.5339,
+      "max_deviation": 0.001
+    },
+    "bounded_hz": {
+      "lower_bound": {
+        "planet": "TRAPPIST-1e",
+        "mass_earth": 0.692,
+        "failure": "bacterial ceiling (Fe cascade step 6)"
+      },
+      "earth_position": {
+        "mass_earth": 1.0,
+        "fraction": 0.5329
+      },
+      "upper_bound": {
+        "planet": "Proxima b",
+        "mass_earth": 1.27,
+        "failure": "irradiation death (Fe cascade step 4)"
+      }
+    }
+  },
+  "planetary_triad": {
+    "TRAPPIST-1e": {
+      "role": "pre-complexity bound (bacterial ceiling)",
+      "mass_earth": 0.692,
+      "radius_earth": 0.92,
+      "density_gcc": 5.65,
+      "star_type": "M8V",
+      "star_temp_K": 2566,
+      "star_mass_solar": 0.0898,
+      "age_gyr": 7.6,
+      "feh": 0.04,
+      "distance_ly": 40.66,
+      "tidally_locked": true,
+      "jwst_o3": false,
+      "fe_cascade_stalls_at": 6,
+      "failure_mode": "Tidal locking \u2192 no weather cycling \u2192 O\u2082 cannot build up",
+      "refs": "Agol+2021, Lustig-Yaeger+2023 (JWST)"
+    },
+    "Earth": {
+      "role": "Fe-cascade complete (intelligence achieved)",
+      "mass_earth": 1.0,
+      "radius_earth": 1.0,
+      "density_gcc": 5.514,
+      "star_type": "G2V",
+      "star_temp_K": 5772,
+      "star_mass_solar": 1.0,
+      "age_gyr": 4.6,
+      "feh": 0.0,
+      "distance_ly": 0.0,
+      "tidally_locked": false,
+      "jwst_o3": true,
+      "fe_cascade_stalls_at": null,
+      "failure_mode": null,
+      "refs": "NASA Earth Fact Sheet"
+    },
+    "Proxima b": {
+      "role": "post-viability bound (irradiation death)",
+      "mass_earth": 1.27,
+      "radius_earth": 1.1,
+      "density_gcc": 5.6,
+      "star_type": "M5.5V",
+      "star_temp_K": 3042,
+      "star_mass_solar": 0.122,
+      "age_gyr": 4.85,
+      "feh": 0.21,
+      "distance_ly": 4.244,
+      "tidally_locked": true,
+      "jwst_o3": null,
+      "fe_cascade_stalls_at": 4,
+      "failure_mode": "Superflares strip atmosphere faster than dynamo shields",
+      "refs": "Anglada-Escud\u00e9+2016, Bazot+2016"
+    }
+  },
+  "top_4_targets": [
+    {
+      "rank": 1,
+      "star": "Kepler-452",
+      "planet": "Kepler-452b",
+      "star_type": "G2V",
+      "distance_ly": 1402,
+      "age_gyr": 6.0,
+      "feh": -0.02,
+      "planet_radius_earth": 1.63,
+      "planet_period_days": 384.8,
+      "hz_status": "confirmed HZ",
+      "brt_score": "5/5",
+      "why": "G2V like the Sun but 1.4 Gyr older \u2014 more time for the 0.800 cascade. Solar metallicity: full Fe availability for dynamo + biochemistry. Orbital period 385 days (Earth-like year). 1.63 R\u2295: rocky or rocky-volatile boundary. BEST KNOWN MATCH to BRT Fe-life profile."
+    },
+    {
+      "rank": 2,
+      "star": "HD 164922",
+      "planet": "HD 164922b (+ unconfirmed inner)",
+      "star_type": "G9V",
+      "distance_ly": 72,
+      "age_gyr": 6.2,
+      "feh": 0.16,
+      "planet_radius_earth": null,
+      "planet_period_days": 1155,
+      "hz_status": "outer system confirmed; inner HZ: unconfirmed signal",
+      "brt_score": "4/5",
+      "why": "G9V, 72 ly (nearby!), [Fe/H] = +0.16 (Fe-RICH). Age 6.2 Gyr: well past the 4 Gyr threshold. Confirmed giant at 3.2 AU; RV signals suggest inner rocky candidates. Highest metallicity G-type star with known planets within 100 ly. BRT Fe-cascade is optimized here: maximum Fe availability."
+    },
+    {
+      "rank": 3,
+      "star": "Kepler-62",
+      "planet": "Kepler-62f",
+      "star_type": "K2V",
+      "distance_ly": 1200,
+      "age_gyr": 7.0,
+      "feh": -0.37,
+      "planet_radius_earth": 1.41,
+      "planet_period_days": 267.3,
+      "hz_status": "confirmed HZ",
+      "brt_score": "3/5",
+      "why": "K2V: longer main-sequence lifetime than G-type (20+ Gyr). 7 Gyr old: 2.4 Gyr more than Earth for complexity. 1.41 R\u2295: firmly rocky. 267-day period. CAVEAT: [Fe/H] = -0.37 FAILS the -0.2 metallicity cut. Included because age + confirmed rocky HZ planet are exceptional. Fe-poor star means weaker dynamo \u2014 borderline for Fe-cascade step 3."
+    },
+    {
+      "rank": 4,
+      "star": "HD 20794 (82 Eridani)",
+      "planet": "HD 20794e (candidate HZ super-Earth)",
+      "star_type": "G8V",
+      "distance_ly": 19.7,
+      "age_gyr": 7.5,
+      "feh": -0.38,
+      "planet_radius_earth": 1.7,
+      "planet_period_days": 147.0,
+      "hz_status": "candidate HZ (RV detection, unconfirmed)",
+      "brt_score": "3/5",
+      "why": "G8V at only 20 ly \u2014 NEAREST G-type with candidate HZ planet. 7.5 Gyr: extensive time for cascade. Visible to southern telescopes. CAVEAT: [Fe/H] = -0.38 FAILS metallicity cut (same issue as Kepler-62). Planet unconfirmed (Pepe+2011 RV signal). Included for proximity: if confirmed, best target for direct imaging."
+    }
+  ],
+  "fe_cascade_steps": [
+    "1. Stellar nucleosynthesis \u2192 Fe-56",
+    "2. Fe condensation in disk \u2192 planet formation",
+    "3. Core differentiation \u2192 Fe metallic core",
+    "4. Active dynamo \u2192 magnetic field",
+    "5. Magnetosphere \u2192 atmosphere retention",
+    "6. Photosynthesis \u2192 O\u2082 atmosphere",
+    "7. Fe\u00b2\u207a + O\u2082 \u2192 hemoglobin (tanh)",
+    "8. Complexity cascade \u2192 0.800 threshold",
+    "9. Intelligence \u2192 technology",
+    "10. Fe accumulates in black holes \u2192 bounce"
+  ],
+  "mass_sensitivity": {
+    "Anglada-Escud\u00e9+2016": {
+      "mass_earth": 1.27,
+      "fraction": 0.5329
+    },
+    "Su\u00e1rez Mascare\u00f1o+2020": {
+      "mass_earth": 1.173,
+      "fraction": 0.6403
+    },
+    "Faria+2022": {
+      "mass_earth": 1.07,
+      "fraction": 0.8148
+    }
+  },
+  "honest_caveats": [
+    "Proxima b mass is M sin i = 1.27 M\u2295 (2016); updated to 1.07-1.17 M\u2295 (2020-2022)",
+    "53% match holds with discovery mass; shifts to 64-81% with updated values",
+    "TRAPPIST-1e mass well-constrained: 0.692 \u00b1 0.022 M\u2295 (transit timing)",
+    "Kepler-62 and HD 20794 fail [Fe/H] > -0.2 cut (included for age + planet)",
+    "HD 164922 has no confirmed rocky HZ planet (RV signals only)",
+    "HD 20794e is unconfirmed (Pepe+2011 RV detection)",
+    "Triple coincidence is EXPLORATORY \u2014 3 measurements, same number"
+  ],
+  "tests": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "details": [
+      {
+        "test": "SPARC partition = 53.49%",
+        "status": "PASS",
+        "detail": "0.5349"
+      },
+      {
+        "test": "HabCat percentile = 53.4%",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Mass fraction = 53.29%",
+        "status": "PASS",
+        "detail": "0.5329"
+      },
+      {
+        "test": "All three within 0.25% of mean",
+        "status": "PASS",
+        "detail": "max dev = 0.0010 (0.10%)"
+      },
+      {
+        "test": "Mean of three \u2248 53.4%",
+        "status": "PASS",
+        "detail": "mean = 0.5339"
+      },
+      {
+        "test": "TRAPPIST-1e mass < Earth < Proxima b mass",
+        "status": "PASS",
+        "detail": "0.692 < 1.0 < 1.27"
+      },
+      {
+        "test": "TRAPPIST-1e is iron-rich (\u03c1 > Earth)",
+        "status": "PASS",
+        "detail": "5.65 > 5.514"
+      },
+      {
+        "test": "TRAPPIST-1e Fe cascade stalls at step 6 (O\u2082)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Proxima b Fe cascade stalls at step 4 (shield)",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Earth completes all 10 steps",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Both bounds are tidally locked",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Earth is NOT tidally locked",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Rank 1 is G-type",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "Rank 1 (Kepler-452) has solar metallicity",
+        "status": "PASS",
+        "detail": "[Fe/H] = -0.02"
+      },
+      {
+        "test": "Top 2 targets are G-type, bottom 2 are G/K with caveats",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "All 4 targets age > 4 Gyr",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "At least one target within 100 ly",
+        "status": "PASS",
+        "detail": "nearest: 19.7 ly"
+      },
+      {
+        "test": "53% holds with discovery mass (1.27 M\u2295)",
+        "status": "PASS",
+        "detail": "fraction = 0.5329"
+      },
+      {
+        "test": "Fraction shifts with updated masses",
+        "status": "PASS",
+        "detail": "2020: 0.64, 2022: 0.81"
+      },
+      {
+        "test": "Sensitivity flagged in caveats",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "test": "3 independent measurements (not derived from each other)",
+        "status": "PASS",
+        "detail": ""
+      }
+    ]
+  }
+}

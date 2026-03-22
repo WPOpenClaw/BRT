@@ -12,37 +12,13 @@
     "total_scripts_on_disk": 230,
     "registered_in_pipeline": 230,
     "unregistered_count": 0,
-    "with_json_results": 207,
-    "without_json_results": 23,
-    "missing_json_scripts": [
-      "gap106_drake_brt_geometric.py",
-      "gap107_fe_target_selection.py",
-      "gap108_bounded_hz_53pct.py",
-      "gap109_trappist1_three_in_hz.py",
-      "gap110_hz_triad_geometry.py",
-      "gap111_three_system_filter.py",
-      "gap112_fe_partition_filter.py",
-      "gap113_53_percent_universal.py",
-      "gap114_brt_mond_selection_rule.py",
-      "gap115_mw_fe_filter_scan.py",
-      "gap116_n4_drake_closure.py",
-      "gap117_geometric_foam.py",
-      "gap118_cross_verification_protocol.py",
-      "gap139_geometric_compression_protocol.py",
-      "gap140_applied_compression_prompts.py",
-      "gap181_sl2cfoam_geometric_closure.py",
-      "gap182_hydrogen_helium_geometric_compression.py",
-      "gap183_precision_geometric_orchestrator.py",
-      "gap187_qubit_register_observer.py",
-      "gap188_bounded_softmax_orchestrator.py",
-      "gap197_pharmacology_qubit_measurement.py",
-      "gap25_iron_unified.py",
-      "gap4_desi_mcmc.py"
-    ]
+    "with_json_results": 230,
+    "without_json_results": 0,
+    "missing_json_scripts": []
   },
   "harvest": {
-    "total_tests_passed": 3833,
-    "total_tests_total": 3833,
+    "total_tests_passed": 4653,
+    "total_tests_total": 4653,
     "pass_rate_pct": 100.0,
     "unique_constants": 473
   },
@@ -452,136 +428,15 @@
     ]
   },
   "coverage": {
-    "domains_found": 98,
+    "domains_found": 120,
     "expected_covered": 12,
     "expected_uncovered": [],
-    "sm_cosmo_params_covered": 19,
+    "sm_cosmo_params_covered": 20,
     "sm_cosmo_params_missing": [
-      "N_c",
       "V_ub"
     ]
   },
   "holes": [
-    {
-      "type": "missing_json",
-      "script": "gap106_drake_brt_geometric.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap107_fe_target_selection.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap108_bounded_hz_53pct.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap109_trappist1_three_in_hz.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap110_hz_triad_geometry.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap111_three_system_filter.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap112_fe_partition_filter.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap113_53_percent_universal.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap114_brt_mond_selection_rule.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap115_mw_fe_filter_scan.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap116_n4_drake_closure.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap117_geometric_foam.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap118_cross_verification_protocol.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap139_geometric_compression_protocol.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap140_applied_compression_prompts.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap181_sl2cfoam_geometric_closure.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap182_hydrogen_helium_geometric_compression.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap183_precision_geometric_orchestrator.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap187_qubit_register_observer.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
-    {
-      "type": "missing_json",
-      "script": "gap188_bounded_softmax_orchestrator.py",
-      "severity": "MEDIUM",
-      "detail": "No JSON result file found"
-    },
     {
       "type": "conflict",
       "constant": "b1",
@@ -650,30 +505,30 @@
     }
   ],
   "holes_summary": {
-    "total": 31,
+    "total": 11,
     "HIGH": 11,
-    "MEDIUM": 20,
+    "MEDIUM": 0,
     "LOW": 0
   },
   "epistemic_quad": {
     "existence": {
-      "manifest_scripts_found": 41,
-      "manifest_total": 43,
-      "total_tests": 3833,
+      "manifest_scripts_found": 42,
+      "manifest_total": 44,
+      "total_tests": 4653,
       "pass_rate": 100.0
     },
     "uniqueness": {
-      "canonical_scripts": 43,
-      "unique_quantities": 43
+      "canonical_scripts": 44,
+      "unique_quantities": 44
     },
     "necessity": {
       "contributing_scripts": 19,
       "d4_unique": true
     },
     "completeness": {
-      "sm_cosmo_covered": 19,
+      "sm_cosmo_covered": 20,
       "nine_anchors_found": 9,
-      "dynamics_scripts": 18,
+      "dynamics_scripts": 21,
       "string_dimensions": true
     }
   },
