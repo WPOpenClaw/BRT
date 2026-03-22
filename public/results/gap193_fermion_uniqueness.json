@@ -1,0 +1,25 @@
+{
+  "script": "gap193_fermion_uniqueness.py",
+  "status": "DERIVED",
+  "domain": "particle physics + projective geometry + uniqueness proof",
+  "passed": 31,
+  "failed": 0,
+  "total": 31,
+  "key_results": {
+    "search_space": 48,
+    "compression_from_naive": 7560,
+    "viable_configs": 1,
+    "canonical_avg_err_pct": 1.99,
+    "canonical_max_err_pct": 4.638,
+    "runner_up_separation_x": 182.0,
+    "ckm_koide_joint_survivors": 1,
+    "d_squared_eq_2_to_d_solutions": [
+      2,
+      4
+    ],
+    "d4_masses_within_5pct": "9/9",
+    "other_d_masses_within_5pct": "0/9",
+    "proofs_independent": 3,
+    "conclusion": "UNIQUENESS CLOSED"
+  }
+}
