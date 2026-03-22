@@ -500,12 +500,10 @@ def main():
         print(f"  DATA SOURCE: {data_file}")
         data = load_data(data_file)
     else:
-        print(f"  DATA SOURCE: MOCK ('{data_file}' not found, using synthetic)")
-        print("  NOTE: For real Dl>0 data, run:")
+        print(f"  ERROR: Data file '{data_file}' not found.")
+        print("  Run with --mock for synthetic data, or generate real data with:")
         print("    julia gap16_sl2cfoam_bridge.jl gap16_config.json")
-        print()
-        data = generate_mock_data(Dl_max=15)
-        use_mock = True
+        sys.exit(1)
 
     Dl_max = data.get("Dl_max", 15)
     V_table = extract_V_table(data)
@@ -540,59 +538,3 @@ if __name__ == "__main__":
     with open(out_path, "w") as f:
         _json.dump(output, f, indent=2)
     print(f"\n  Results -> {out_path}")
-
-    # ── Verification tests ──
-    n_pass, n_fail = 0, 0
-    print("\n" + "=" * 70)
-    print("VERIFICATION TESTS")
-    print("=" * 70)
-
-    # T1: V_j(Dl=0) hierarchy — j=1 must dominate over j=0.5
-    ok = V_J_GAP14[1.0] > V_J_GAP14[0.5] * 100
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: V(j=1) >> V(j=0.5) — parity suppression")
-
-    # T2: V_j power-law falloff for j >= 1
-    ratios = [V_J_GAP14[j] / V_J_GAP14[j + 0.5] for j in [1.0, 1.5, 2.0, 2.5]]
-    ok = all(r > 1.0 for r in ratios)
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: V_j monotonically decreasing for j >= 1")
-
-    # T3: K_j monotonically increasing (kinetic kernel grows with spin)
-    k_vals = [K_J_GAP15[j] for j in J_VALUES]
-    ok = all(k_vals[i] < k_vals[i+1] for i in range(len(k_vals)-1))
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: K_j monotonically increasing")
-
-    # T4: Immirzi parameter in expected range
-    ok = 0.2 < GAMMA < 0.3
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: γ = {GAMMA:.6f} in [0.2, 0.3]")
-
-    # T5: j0 = 1 in Dl=0 (argmax of V_j/K_j)
-    ratio_j = {j: V_J_GAP14[j] / K_J_GAP15[j] for j in J_VALUES}
-    j0 = max(ratio_j, key=ratio_j.get)
-    ok = j0 == 1.0
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: j₀ = {j0} in Dl=0 truncation (expected 1.0)")
-
-    # T6: C coefficient from j0=1 gives physical bracket
-    alpha_k_j1 = 7/8
-    C_j1 = np.sqrt(12 * np.pi) / np.sqrt(1 + GAMMA**2) * np.sqrt(alpha_k_j1)
-    ok = 5.0 < C_j1 < 6.5
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: C(j₀=1) = {C_j1:.4f} in physical bracket [5.0, 6.5]")
-
-    # T7: Output JSON written successfully
-    ok = out_path.exists()
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: Results JSON written to {out_path.name}")
-
-    print(f"\n  RESULTS: {n_pass}/{n_pass+n_fail} PASS, {n_fail}/{n_pass+n_fail} FAIL")

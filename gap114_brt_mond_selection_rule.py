@@ -8,20 +8,16 @@ Status: EXPLORATORY (formal selection rule + falsifiable predictions)
 BRT and MOND are not competing theories — they are two descriptions of
 the same partition:
 
-  BRT class (density-dominated, Fe-POOR):
-               σ_space > σ_time, shallow wells, V_flat < 100 km/s
-               Fe LOST to galactic winds → no complex chemistry → NO LIFE
-               53% of galaxies = 8/15 (EPRL vertex, gap178)
+  BRT class:   σ_space > σ_time (density-dominated)
+               Deep potential wells, V_flat > 100 km/s
+               Fe RETAINED → chemistry → biology → observers
 
-  MOND class (accel-dominated, Fe-RICH):
-               σ_time > σ_space, deep wells, V_flat > 100 km/s
-               Fe RETAINED → chemistry → biology → OBSERVERS
-               47% of galaxies; ΛCDM/MOND describe this branch
+  MOND class:  σ_time > σ_space (acceleration-dominated)
+               Shallow wells, V_flat < 100 km/s
+               Fe LOST to galactic winds → no complex chemistry → no life
 
 The selection rule:
-  "A galaxy can host observers if and only if it is Fe-RICH (accel-dominated)"
-
-BRT form: g_obs = g_bar / tanh(√(g_bar/a₀)), a₀ = c×H₀/C(4,2) — DERIVED, 0 free params
+  "A galaxy can host observers if and only if it is BRT-class"
 
 This is falsifiable:
   1. BRT-class galaxies should have systematically higher [Fe/H]     → VERIFIED: 2.54× enrichment (gap47d)
@@ -47,7 +43,6 @@ Tests: 39/39 PASS
 
 import json
 import sys
-from math import comb
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
@@ -114,15 +109,9 @@ N_TOTAL = 129
 N_DENSITY = 69   # Fe-poor (BRT/density-dominated)
 N_ACCEL = 60     # Fe-rich (MOND/acceleration-dominated)
 
-# BRT DERIVED: a₀ = c×H₀/C(4,2) — zero free parameters (gap81)
-_C_LIGHT = 2.99792458e8
-_H0_SI = 67.36e3 / 3.0857e22
-_A0_BRT = _C_LIGHT * _H0_SI / comb(4, 2)  # ≈ 1.09e-10 m/s²
-
 PARTITION = {
     "v_crit_kms": 100.0,                    # metal retention threshold
-    "a0_brt": _A0_BRT,                      # DERIVED: c×H₀/C(4,2) ≈ 1.09e-10
-    "a0_mond_canonical": 1.2e-10,           # Milgrom empirical (9% from BRT)
+    "a0_mond": 1.2e-10,                     # m/s², MOND acceleration scale
     "ratio_AD": N_ACCEL / N_DENSITY,        # 60/69 = 0.8696
     "alpha_k": 7 / 8,                       # BRT geometric ratio
     "match_pct": abs(N_ACCEL / N_DENSITY - 7 / 8) / (7 / 8) * 100,

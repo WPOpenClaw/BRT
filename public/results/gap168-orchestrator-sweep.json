@@ -10,8 +10,8 @@
   },
   "discovery": {
     "total_scripts_on_disk": 223,
-    "registered_in_pipeline": 223,
-    "unregistered_count": 0,
+    "registered_in_pipeline": 220,
+    "unregistered_count": 3,
     "with_json_results": 201,
     "without_json_results": 22,
     "missing_json_scripts": [
@@ -462,6 +462,24 @@
   },
   "holes": [
     {
+      "type": "unregistered",
+      "script": "gap190_python_absorption.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap191_glyph_guided_derivation.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
+      "type": "unregistered",
+      "script": "gap192_scattering_cross_sections.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
       "type": "missing_json",
       "script": "gap106_drake_brt_geometric.py",
       "severity": "MEDIUM",
@@ -649,10 +667,10 @@
     }
   ],
   "holes_summary": {
-    "total": 31,
+    "total": 34,
     "HIGH": 11,
     "MEDIUM": 20,
-    "LOW": 0
+    "LOW": 3
   },
   "epistemic_quad": {
     "existence": {

@@ -327,7 +327,7 @@
     {
       "test": "Science chain ID contains 2026",
       "status": "PASS",
-      "detail": "chain_id=BRT-SCIENCE-VERIFY-20260321"
+      "detail": "chain_id=BRT-SCIENCE-VERIFY-20260322"
     },
     {
       "test": "'1/\u03b1 = 137' in glyph system",

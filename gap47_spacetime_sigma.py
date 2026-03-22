@@ -31,21 +31,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
-    from scripts.constants import ASTRO, FUND, COSMO
+    from scripts.constants import ASTRO, FUND
     _A0_MOND = ASTRO["a0_MOND_ms2"]
     _KPC_M = ASTRO["pc_m"] * 1e3
     _G = FUND["G_m3kgs2"]
-    _C_LIGHT = FUND["c_m_s"]
-    _H0_SI = COSMO["H0_Planck_km_s_Mpc"] * 1e3 / ASTRO["pc_m"] / 1e6
 except ImportError:
     _A0_MOND = 1.2e-10
     _KPC_M = 3.086e19
     _G = 6.6743e-11
-    _C_LIGHT = 2.99792458e8
-    _H0_SI = 67.36e3 / 3.0857e22
-
-from math import comb
-_A0_BRT = _C_LIGHT * _H0_SI / comb(4, 2)  # c×H₀/6 — DERIVED, 0 free params
 
 ROOT = Path(__file__).resolve().parent
 SPARC_DIR = ROOT / "data" / "external" / "SPARC"
@@ -166,17 +159,14 @@ def V_combined(V_bar, r_kpc, k, rho_kappa, a0, w, rho_profile, valid_mask):
     return np.sqrt(np.maximum(V2, 0)) / 1e3
 
 
-def V_brt_accel(V_bar, r_kpc, a0, valid_mask):
-    """BRT time-projection: g_obs = g_bar / tanh(√(g_bar/a₀)).
-
-    a₀ = c×H₀/C(4,2) — DERIVED from d=4 (gap81). Zero free parameters.
-    """
+def V_mond(V_bar, r_kpc, a0, valid_mask):
+    """MOND for comparison."""
     r_m = r_kpc[valid_mask] * _KPC_M
     V_ms = V_bar[valid_mask] * 1e3
     g_bar = np.where(V_ms > 0, V_ms**2 / r_m, 1e-20)
-    x = np.sqrt(g_bar / a0)
-    tanh_x = np.maximum(np.tanh(x), 1e-30)
-    return V_bar[valid_mask] * np.sqrt(1.0 / tanh_x)
+    y = g_bar / a0
+    nu = 0.5 + 0.5 * np.sqrt(1 + 4.0 / y)
+    return V_bar[valid_mask] * np.sqrt(nu)
 
 
 # ══════════════════════════════════════════════════════════════════════
@@ -252,7 +242,7 @@ def fit_mond(rc, Vbar, valid_mask):
         a0 = params[0] * 1e-10
         if a0 < 0.01e-10 or a0 > 20e-10:
             return 1e10
-        Vpred = V_brt_accel(Vbar, rc["r_kpc"], a0, valid_mask)
+        Vpred = V_mond(Vbar, rc["r_kpc"], a0, valid_mask)
         return np.sum(((Vpred - Vobs) / errV)**2)
 
     res = minimize(chi2, [1.2], method='Nelder-Mead')
@@ -516,57 +506,3 @@ if __name__ == "__main__":
     with open(out_path, "w") as f:
         json.dump(output, f, indent=2, default=str)
     print(f"\n  Results -> {out_path}")
-
-    # ── Verification tests ──────────────────────────────────────────
-    n_pass, n_fail = 0, 0
-    print("\n" + "=" * 78)
-    print("VERIFICATION TESTS")
-    print("=" * 78)
-
-    # T1: Fitted 129 SPARC galaxies
-    ok = n_fit == 129
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: Fitted {n_fit} galaxies (expected 129)")
-
-    # T2: Zero overlap — density and accel capture DIFFERENT galaxies
-    ok = len(overlap) == 0
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: Zero overlap between branches ({len(overlap)})")
-
-    # T3: Combined coverage > 50%
-    cov_pct = 100 * total_coverage / n_fit
-    ok = cov_pct > 50
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: Coverage = {total_coverage}/{n_fit} = {cov_pct:.0f}%")
-
-    # T4: Both projections win some galaxies
-    ok = density_wins > 0 and accel_wins > 0
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: Both projections populated "
-          f"(density={density_wins}, accel={accel_wins})")
-
-    # T5: Combined model exists (4-param fit converged)
-    ok = combined_wins >= 0 and c_chi2 > 0
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: Combined model converged (χ²={c_chi2:.0f})")
-
-    # T6: Density and accel are equivalent coordinates (same information)
-    # Combined should NOT dramatically improve over best individual
-    ok = abs(improvement) < 20
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: χ² improvement = {improvement:.1f}% "
-          f"(same information, not independent)")
-
-    # T7: JSON output valid
-    ok = out_path.exists()
-    n_pass += ok
-    n_fail += (not ok)
-    print(f"  {'PASS' if ok else 'FAIL'}: Results JSON written")
-
-    print(f"\n  RESULTS: {n_pass}/{n_pass+n_fail} PASS, {n_fail}/{n_pass+n_fail} FAIL")

@@ -25,17 +25,17 @@
       "n_params": 4
     },
     "mond": {
-      "chi2": 127396.4174633298,
+      "chi2": 152484.73112119484,
       "dof": 2802,
-      "chi2_dof": 45.46624463359379,
+      "chi2_dof": 54.41996114246782,
       "n_params": 1
     }
   },
   "wins": {
-    "density": 43,
-    "accel": 16,
-    "combined": 20,
-    "mond": 50
+    "density": 50,
+    "accel": 40,
+    "combined": 25,
+    "mond": 14
   },
   "combined_beats_both": 28,
   "weight_distribution": {
@@ -47,10 +47,10 @@
     "mixed": 124
   },
   "complementarity": {
-    "density_unique_wins": 49,
-    "accel_unique_wins": 23,
+    "density_unique_wins": 59,
+    "accel_unique_wins": 50,
     "overlap": 0,
-    "coverage": 72
+    "coverage": 109
   },
   "chi2_improvement_pct": -8.409186875346004,
   "per_galaxy_combined": [

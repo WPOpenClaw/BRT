@@ -493,7 +493,7 @@ omega_m_frac = Fraction(5, 16)
 print("  BRT COSMOLOGICAL PARAMETERS (corrected):")
 print()
 print(f"    Ω_Λ  = 11/16    = {float(omega_lambda):.6f}  "
-      f"(Planck: 0.6847, dev: {abs(float(omega_lambda)-0.6847)/0.6847*100:.2f}%)")
+      f"(Planck: 0.6889, dev: {abs(float(omega_lambda)-0.6889)/0.6889*100:.2f}%)")
 print(f"    Ω_m  = 5/16     = {float(omega_m_frac):.6f}  "
       f"(Planck: 0.3153, dev: {abs(float(omega_m_frac)-0.3153)/0.3153*100:.2f}%)")
 print(f"    Ω_b  = 25/512   = {float(omega_b_exact):.6f}  "

@@ -305,16 +305,15 @@ def verify_mixing_matrices():
          "pred=33.39°, obs=33.41°, err=0.06%", "mixing")
 
     # PMNS θ₁₃
-    # gap121 bridge: sin²θ₁₃ = 1/45 = 1/C(C(d+1,2),2)
-    theta_13 = math.degrees(math.asin(1.0 / math.sqrt(45.0)))
-    test("θ₁₃ = asin(1/√45) = 8.57° (bridge)",
-         abs(theta_13 - 8.57) < 0.01,
+    theta_13 = math.degrees(math.asin(1.0 / math.sqrt(40.0)))
+    test("θ₁₃ = asin(1/√40) = 9.10°",
+         abs(theta_13 - 9.10) < 0.01,
          f"pred={theta_13:.2f}°, obs=8.54°", "mixing")
 
-    # δ_CP from 13-cycle + bridge (q-1)/q = 2/3 (gap122)
-    delta_cp = math.degrees(math.pi + 4.0 * math.pi / 39.0)
-    test("δ_CP = π + 4π/39 = 198.5° (bridge)",
-         abs(delta_cp - 198.46) < 0.1,
+    # δ_CP from 13-cycle
+    delta_cp = math.degrees(math.pi + 2.0 * math.pi / 13.0)
+    test("δ_CP = π + 2π/13 = 207.7°",
+         abs(delta_cp - 207.7) < 0.1,
          f"pred={delta_cp:.1f}°, obs=197.0°", "mixing")
 
     # Jarlskog invariant
