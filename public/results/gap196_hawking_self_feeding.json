@@ -1,0 +1,22 @@
+{
+  "script": "gap196_hawking_self_feeding.py",
+  "domain": "cosmology + quantum gravity + structure formation",
+  "status": "exploratory",
+  "tier": "quick",
+  "tests_passed": 17,
+  "tests_total": 17,
+  "sigma_now": 0.631402,
+  "omega_lambda_brt": 0.6875,
+  "omega_m_brt": 0.3125,
+  "T_dS_kelvin": 2.653923545856221e-30,
+  "S_BH": 2.26899563745137e+122,
+  "finding": "Cosmological Hawking radiation flows inward as self-feeding loop; Omega_Lambda = sech^2(sigma_now) = remaining capacity; JWST tension: sech^2 larger at earlier epochs; loop never terminates (tanh < 1 for finite sigma)",
+  "derivation_chain": [
+    "gap78 (Omega_Lambda=11/16)",
+    "gap68 (Pascal self-feeding)",
+    "gap49 (CPT boundary)",
+    "gap85 (kinetic = sech^2)",
+    "gap96 (Bekenstein-Hawking = 1/d)",
+    "gap5 (bounce = acceleration peak)"
+  ]
+}
