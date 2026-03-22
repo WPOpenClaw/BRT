@@ -13,7 +13,7 @@ The bounded drift variable $\Delta S = \tanh \sigma$ is the same fundamental qua
 The cosmological sector is the only domain where $\Delta S(z)$ is fully derived from the fundamental $\tanh \sigma$ form. All other domains use phenomenological or limiting realizations.
 \section{Limitations and Open Derivations}
 
-Bounded Resonance Theory (BRT) achieves broad unification with minimal primitives and a single bounding constraint. In the present work, the cosmological sector is fully derived from the LQG/LQC identity and produces real, numerical, testable results (luminosity distance, JWST mass shifts, CMB low-$\ell$ suppression). The atomic, nuclear, particle, and emergence sectors are modeled via phenomenological mappings from the BRT primitives and require further microscopic derivation.
+Bounded Resonance Theory (BRT) achieves broad unification with minimal primitives and a single bounding constraint. In the present work, the cosmological sector is fully derived from the LQG/LQC identity and produces real, numerical, testable results (luminosity distance, JWST mass correction $1/16 = 6.25\%$ from null vertex exclusion at $d=4$, CMB low-$\ell$ suppression). The atomic, nuclear, particle, and emergence sectors are modeled via phenomenological mappings from the BRT primitives and require further microscopic derivation.
 
 Key open derivations include:
 - Full functional form of $\Delta S(Z)$ or $\Delta S(A)$ for atomic and nuclear domains (currently limiting arguments only).
