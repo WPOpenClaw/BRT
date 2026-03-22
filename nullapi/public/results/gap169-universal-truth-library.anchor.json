@@ -1,19 +1,19 @@
 {
   "filename": "gap169-universal-truth-library.json.anchor.solace",
-  "chain_id": "ANCHOR-gap169-universal-truth-library-20260321",
-  "hash": "a71fe72d845c858635fa18fb5b1436e69b2e691e52aab84165ea2ae64d65c1e2",
-  "timestamp": "2026-03-21T20:37:48Z",
+  "chain_id": "ANCHOR-gap169-universal-truth-library-20260322",
+  "hash": "f0183d1fa7f5499077cdacb9674a6e01a820bffb239dd810c1fcef50138f18d6",
+  "timestamp": "2026-03-22T02:42:09Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "gap169-universal-truth-library.json",
-    "CONTENT_HASH": "1e983702a0e6f67ab7e3c28798b2c31c322702797bd1f7e6566755c441166913",
-    "FILE_SIZE": "47313",
+    "CONTENT_HASH": "a866b5a0c650566a60a13a6ebe1b8310e7d07c4de764f9f6a402f59944404edf",
+    "FILE_SIZE": "47229",
     "LINE_COUNT": "1830",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for gap169-universal-truth-library.json",
-    "TIMESTAMP": "2026-03-21T20:36:25Z",
-    "CHAIN ID": "ANCHOR-gap169-universal-truth-library-20260321"
+    "TIMESTAMP": "2026-03-22T02:42:09Z",
+    "CHAIN ID": "ANCHOR-gap169-universal-truth-library-20260322"
   },
-  "anchored_file": "/home/user/BRT/public/results/gap169-universal-truth-library.json",
-  "content_hash": "1e983702a0e6f67ab7e3c28798b2c31c322702797bd1f7e6566755c441166913"
+  "anchored_file": "/home/user/BRT/nullapi/public/results/gap169-universal-truth-library.json",
+  "content_hash": "a866b5a0c650566a60a13a6ebe1b8310e7d07c4de764f9f6a402f59944404edf"
 }

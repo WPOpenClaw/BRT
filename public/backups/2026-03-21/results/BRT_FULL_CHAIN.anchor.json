@@ -1,19 +1,19 @@
 {
-  "filename": "BRT_FULL_CHAIN.solace.anchor.solace",
-  "chain_id": "ANCHOR-BRT_FULL_CHAIN-20260321",
-  "hash": "cc989ce652b98849f1a04a49bc54aeadd2ed8857ae67086abf9bfe17e073c4b6",
-  "timestamp": "2026-03-21T20:37:48Z",
+  "filename": "BRT_FULL_CHAIN.json.anchor.solace",
+  "chain_id": "ANCHOR-BRT_FULL_CHAIN-20260322",
+  "hash": "e1e53f26070aeeb5383df9155f8fbcb247914248d0406847b87aa1c33679b84a",
+  "timestamp": "2026-03-22T02:42:09Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
-    "FILE": "BRT_FULL_CHAIN.solace",
-    "CONTENT_HASH": "96b3119ceff649933f3371009b4d108747cd697070bfecbacafec3550097651b",
-    "FILE_SIZE": "167042",
-    "LINE_COUNT": "4447",
+    "FILE": "BRT_FULL_CHAIN.json",
+    "CONTENT_HASH": "0e6c06e3e2adc08cebf87a18e2ea167020cd21304197f8c0d183b8ff1f5bc6d1",
+    "FILE_SIZE": "197911",
+    "LINE_COUNT": "4452",
     "STATUS": "ANCHORED",
-    "NOTE": "Cryptographic anchor for BRT_FULL_CHAIN.solace",
-    "TIMESTAMP": "2026-03-21T20:36:25Z",
-    "CHAIN ID": "ANCHOR-BRT_FULL_CHAIN-20260321"
+    "NOTE": "Cryptographic anchor for BRT_FULL_CHAIN.json",
+    "TIMESTAMP": "2026-03-22T02:42:09Z",
+    "CHAIN ID": "ANCHOR-BRT_FULL_CHAIN-20260322"
   },
-  "anchored_file": "/home/user/BRT/public/results/BRT_FULL_CHAIN.solace",
-  "content_hash": "96b3119ceff649933f3371009b4d108747cd697070bfecbacafec3550097651b"
+  "anchored_file": "/home/user/BRT/public/backups/2026-03-21/results/BRT_FULL_CHAIN.json",
+  "content_hash": "0e6c06e3e2adc08cebf87a18e2ea167020cd21304197f8c0d183b8ff1f5bc6d1"
 }
