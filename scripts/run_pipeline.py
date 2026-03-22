@@ -287,6 +287,7 @@ TIERS = {
         ("gap194_neff_scale_resolution.py", "Gap 194a: n_eff scale resolution", 0.3),
         ("gap194_nufit7_prediction.py", "Gap 194b: NuFIT 7.x predictions (5/5)", 0.3),
         ("gap195_sl2cfoam_geometric_comparison.py", "Gap 195: SL2Cfoam geometric comparison", 0.3),
+        ("gap197_pharmacology_qubit_measurement.py", "Gap 197: Pharmacology qubit measurement (42/42)", 0.3),
     ],
     "moderate": [
         ("gap6_emcee.py",          "Gap 6: MCMC constraints (57 data points)",  5.0),
