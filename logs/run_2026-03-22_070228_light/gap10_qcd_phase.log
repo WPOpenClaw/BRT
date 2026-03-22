@@ -1,0 +1,153 @@
+# Script: gap10_qcd_phase.py
+# Started: 2026-03-22T07:02:34.614841+00:00
+# Elapsed: 2.5s
+# Return code: 0
+# ============================================================
+
+/home/dev/BRT/gap10_qcd_phase.py:113: RuntimeWarning: invalid value encountered in power
+  return np.where(T <= T_onset, 0.0, ((T - T_onset) / w) ** gamma)
+======================================================================
+BRT Applied to QCD Quark-Hadron Phase Transition
+======================================================================
+Lattice QCD data: HotQCD 2014 (Bazavov et al., PRD 90, 094503)
+Crossover temperature: T_c = 155.0 MeV
+
+[1] Fitting BRT model to lattice QCD data...
+    σ(T) = [max(0, (T - T_onset) / w)]^γ
+    p/T⁴ = p_had + P_coeff × SB × ΔS^n
+    (ε-3p)/T⁴ = T × d(p/T⁴)/dT  (exact thermodynamic identity)
+    Running differential evolution (global optimizer)...
+
+  Best fit parameters:
+    p_had    = 0.3728  (hadronic baseline)
+    T_onset  = 96.4 MeV  (deconfinement onset)
+    w        = 34.2 MeV  (temperature scale)
+    γ        = 0.424  (growth exponent)
+    P_coeff  = 0.8006  (SB normalization)
+    n        = 15.00  (threshold power)
+
+  χ² = 7.29 (32 points, 6 params, 26 dof)
+  χ²/dof = 0.280
+
+  Derived at T_c = 155.0 MeV:
+    σ(T_c)    = 1.2565
+    ΔS(T_c)   = 0.8501
+    p/T⁴(T_c) = 0.738  (lattice: 0.731)
+    QGP frac  = 49.5%  (ΔS^n contribution)
+
+[2] BRT vs Lattice QCD comparison:
+  T(MeV)     p/T⁴    p_BRT    trace   tr_BRT     ΔS
+     130    0.441    0.439    1.021    0.901  0.758
+     140    0.533    0.529    1.487    1.564  0.803
+     145    0.590    0.590    1.782    1.898  0.821
+     150    0.656    0.660    2.108    2.219  0.837
+     155    0.731    0.738    2.448    2.517  0.850
+     160    0.814    0.822    2.783    2.789  0.862
+     165    0.904    0.911    3.094    3.032  0.872
+     170    1.001    1.005    3.368    3.244  0.882
+     180    1.206    1.201    3.771    3.579  0.898
+     190    1.416    1.401    3.983    3.806  0.911
+     200    1.622    1.600    4.048    3.939  0.922
+     220    2.005    1.980    3.935    3.994  0.938
+     250    2.486    2.478    3.575    3.759  0.955
+     300    3.082    3.105    2.953    3.078  0.972
+     350    3.496    3.528    2.420    2.410  0.982
+     400    3.790    3.813    1.999    1.868  0.987
+
+  χ²(pressure)       = 0.51  (16 points)
+  χ²(trace anomaly)  = 6.78  (16 points)
+
+[3] ΔS(T) profile across the QCD crossover:
+  T(MeV)       ΔS        σ      C_eff
+     100   0.3673   0.3853     0.5066
+     125   0.7291   0.9268     0.2789
+     150   0.8366   1.2098     0.2359
+     175   0.8903   1.4231     0.2172
+     200   0.9217   1.6000     0.2070
+     225   0.9418   1.7537     0.2008
+     250   0.9555   1.8910     0.1967
+     275   0.9651   2.0160     0.1938
+     300   0.9722   2.1312     0.1918
+     325   0.9775   2.2386     0.1903
+     350   0.9816   2.3393     0.1891
+     375   0.9848   2.4346     0.1882
+     400   0.9873   2.5250     0.1875
+     425   0.9893   2.6112     0.1869
+
+[4] Coherence threshold analysis:
+  C_threshold = 0.80
+  Deconfinement (C_eff < threshold): T = 96.7 MeV
+  BRT onset: T_onset = 96.4 MeV (ΔS = 0 below)
+  Lattice T_c = 155.0 MeV
+  Deviation from T_c: -58.3 MeV (-37.6%)
+
+[5] Shear viscosity η/s prediction:
+  T(MeV)  η/s_BRT       ΔS
+     100   0.1752   0.3673
+     125   0.0971   0.7291
+     150   0.0859   0.8366
+     175   0.0830   0.8903
+     200   0.0839   0.9217
+     225   0.0876   0.9418
+     250   0.0937   0.9555
+     275   0.1021   0.9651
+     300   0.1127   0.9722
+     325   0.1254   0.9775
+     350   0.1403   0.9816
+     375   0.1574   0.9848
+     400   0.1765   0.9873
+     425   0.1978   0.9893
+
+  KSS bound: η/s ≥ 0.0796
+  BRT minimum: η/s = 0.0830 at T = 175 MeV
+  Ratio to KSS: 1.04×
+  Lattice/experiment: η/s ≈ 0.08-0.16 near T_c
+
+======================================================================
+BRT PREDICTIONS FOR QCD PHASE TRANSITION
+======================================================================
+
+  1. CROSSOVER (not first-order):
+     ΔS = tanh(σ) is smooth → crossover automatic
+     BRT naturally produces a crossover, consistent with lattice QCD
+
+  2. CROSSOVER TEMPERATURE:
+     Lattice T_c = 155.0 MeV
+     BRT onset: T_onset = 96.4 MeV (deconfinement begins)
+     ΔS(T_c) = 0.8501 (partially deconfined at crossover)
+
+  3. TRACE ANOMALY PEAK:
+     BRT peak: T = 214.6 MeV, (ε-3p)/T⁴ = 4.00
+     Lattice peak: T ≈ 200 MeV, (ε-3p)/T⁴ ≈ 4.05
+     Peak temperature offset: 14.6 MeV
+
+  4. STEFAN-BOLTZMANN APPROACH:
+     At T = 400 MeV: p/T⁴ = 3.81  (lattice: 3.79, SB: 5.21)
+     ΔS(400) = 0.9873 (approach to full deconfinement)
+
+  5. η/s MINIMUM:
+     BRT predicts η/s minimum at T ≈ 175 MeV
+     Minimum value: 0.0830 (1.04 × KSS bound)
+     ALICE measurement: η/s ≈ 0.08-0.16 at RHIC/LHC
+
+======================================================================
+FALSIFICATION CRITERIA
+======================================================================
+  1. If lattice QCD finds first-order transition at μ_B = 0
+     (currently excluded — crossover established since 2006)
+  2. If trace anomaly peak shifts from ~200 MeV by >20 MeV
+  3. If η/s drops below KSS bound (BRT requires η/s ≥ 1/(4π))
+  4. If high-T p/T⁴ exceeds SB limit (ΔS < 1 prevents this)
+
+======================================================================
+RESULT: PASS — χ²/dof = 0.280
+  BRT + HRG baseline vs lattice QCD (HotQCD 2014)
+  Model: p/T⁴ = 0.373 + 0.801 × SB × [tanh(σ)]^15.0
+  σ(T) = [max(0, (T - 96)/34)]^0.42
+  Pressure fit:      χ²/N = 0.032  (N = 16)
+  Trace anomaly fit: χ²/N = 0.424  (N = 16)
+  Note: n → ∞ (threshold power unconstrained from above;
+        n=15→30 gives Δχ²/dof < 0.03 — sharp onset robust)
+======================================================================
+
+  Results -> /home/dev/BRT/public/results/gap10_qcd_phase.json
