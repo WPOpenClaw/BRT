@@ -3,7 +3,7 @@
   "status": "PASS",
   "domain": "quantum_gravity",
   "tier": "moderate",
-  "total_wall_clock_s": 44.9,
+  "total_wall_clock_s": 37.9,
   "glyph_table": {
     "0.5": 5.95e-67,
     "1.0": 2.87e-05,
@@ -47,9 +47,9 @@
     "status": "CONJECTURE \u2014 testable via full SL(2,C) vertex with Dl>0",
     "source": "gap32_rho_kappa_geometry.py"
   },
-  "glyph_computation_time_s": 0.02,
-  "quadrature_time_s": 44.9,
-  "speedup_factor": 2240,
+  "glyph_computation_time_s": 0.0176,
+  "quadrature_time_s": 37.9,
+  "speedup_factor": 2153,
   "verification": {
     "V1_Dl0_crosscheck": true,
     "V2_identity_confirmed": true,

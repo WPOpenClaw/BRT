@@ -325,5 +325,5 @@
     ]
   },
   "verdict": "GEOMETRY",
-  "runtime_s": 0.03
+  "runtime_s": 0.02
 }

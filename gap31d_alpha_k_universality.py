@@ -480,6 +480,80 @@ def main():
     print(f"  Verdict: {finding_verdict}")
     print("=" * 72)
 
+    # ── Verification tests ──
+    n_pass, n_fail = 0, 0
+    print("\n" + "=" * 70)
+    print("VERIFICATION TESTS")
+    print("=" * 70)
+
+    # Test 1: Fe-56 BE/A is 8.7903 MeV (AME2020)
+    ok = abs(FE56_BE_A - 8.7903) < 0.001
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Fe-56 BE/A = {FE56_BE_A:.4f} MeV (AME2020: 8.7903)")
+
+    # Test 2: alpha_k = 7/8 = 0.875 exactly
+    ok = abs(ALPHA_K_FLOAT - 0.875) < 1e-10
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: alpha_k = {ALPHA_K_FLOAT} = 7/8")
+
+    # Test 3: All binding ratios to Fe-56 are in (0, 1] (Fe-56 is max stability)
+    all_in_range = all(0 < r["ratio_to_Fe56"] <= 1.001 for r in results)
+    ok = all_in_range
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: All BE/A ratios to Fe-56 are in (0, 1]")
+
+    # Test 4: C-12/Fe-56 ratio matches alpha_k = 7/8 within 2%
+    c12_ratio = NUCLEI["C-12"]["BE_A"] / FE56_BE_A
+    c12_err = abs(c12_ratio - ALPHA_K_FLOAT) / ALPHA_K_FLOAT * 100
+    ok = c12_err < 2.0
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: C-12/Fe-56 = {c12_ratio:.6f}, error to 7/8 = {c12_err:.4f}% (<2%)")
+
+    # Test 5: Ni-62 has highest BE/A (true max, >= Fe-56)
+    ok = NUCLEI["Ni-62"]["BE_A"] >= FE56_BE_A
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Ni-62 BE/A = {NUCLEI['Ni-62']['BE_A']:.4f} >= Fe-56 BE/A = {FE56_BE_A:.4f}")
+
+    # Test 6: Analysis produced results for all nuclei except Fe-56
+    expected_count = len(NUCLEI) - 1
+    ok = len(results) == expected_count
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Analyzed {len(results)} nuclei (expected {expected_count})")
+
+    # Test 7: He-4 (alpha particle) has high BE/A relative to neighbors
+    he4_bea = NUCLEI["He-4"]["BE_A"]
+    he3_bea = NUCLEI["He-3"]["BE_A"]
+    ok = he4_bea > 2 * he3_bea
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: He-4 BE/A = {he4_bea:.4f} > 2 * He-3 BE/A = {2*he3_bea:.4f} (alpha stability)")
+
+    # Test 8: Binding curve analysis found a closest nucleus to 7/8 mark
+    ok = curve["closest_to_7_8"]["nucleus"] is not None
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Closest to 7/8 of binding range: {curve['closest_to_7_8']['nucleus']}")
+
+    # Test 9: Pb-208 (doubly magic) has lower BE/A than Fe-56 (past peak)
+    ok = NUCLEI["Pb-208"]["BE_A"] < FE56_BE_A
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Pb-208 BE/A = {NUCLEI['Pb-208']['BE_A']:.4f} < Fe-56 (past peak)")
+
+    # Test 10: Wall clock is reasonable
+    ok = t_total < 60
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Wall clock {t_total:.2f}s < 60s")
+
+    print(f"\n  RESULTS: {n_pass}/{n_pass+n_fail} PASS, {n_fail}/{n_pass+n_fail} FAIL")
+
     return 0
 
 

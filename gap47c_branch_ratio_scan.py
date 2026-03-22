@@ -562,3 +562,59 @@ if __name__ == "__main__":
     with open(out_path, "w") as f:
         json.dump(output, f, indent=2, default=str)
     print(f"  Results -> {out_path}")
+
+    # ── Verification tests ──────────────────────────────────────────
+    n_pass, n_fail = 0, 0
+    print("\n" + "=" * 78)
+    print("VERIFICATION TESTS")
+    print("=" * 78)
+
+    # T1: Both branches populated
+    ok = n_d > 0 and n_a > 0
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Both branches populated "
+          f"({n_d} density + {n_a} accel = {n_total})")
+
+    # T2: Total = 129 SPARC galaxies
+    ok = n_total == 129
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: n_total = {n_total} (expected 129)")
+
+    # T3: A/D ≈ 7/8 = 0.875 — gap114 prediction, 0.62% match
+    ad_ratio = n_a / n_d
+    ad_err = abs(ad_ratio - 7/8) / (7/8) * 100
+    ok = ad_err < 5.0
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: A/D = {n_a}/{n_d} = {ad_ratio:.4f} "
+          f"(7/8 = 0.875, {ad_err:.2f}% off)")
+
+    # T4: Density fraction ≈ 8/15 = 53.3% (EPRL vertex, gap178)
+    density_err = abs(frac_d - 8/15) / (8/15) * 100
+    ok = density_err < 10.0
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Density fraction = {frac_d:.4f} "
+          f"(8/15 = {8/15:.4f}, {density_err:.1f}% off)")
+
+    # T5: Cross-domain matches found
+    ok = len(cross_matches) > 0
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: {len(cross_matches)} cross-domain matches")
+
+    # T6: 7/8 cluster present
+    ok = cluster_a > 0
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Cluster A (7/8 = α_κ) = {cluster_a} hits")
+
+    # T7: JSON output valid
+    ok = out_path.exists()
+    n_pass += ok
+    n_fail += (not ok)
+    print(f"  {'PASS' if ok else 'FAIL'}: Results JSON written")
+
+    print(f"\n  RESULTS: {n_pass}/{n_pass+n_fail} PASS, {n_fail}/{n_pass+n_fail} FAIL")

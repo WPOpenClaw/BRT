@@ -33,9 +33,17 @@ LOGS_DIR = REPO_ROOT / "logs"
 # Scripts known to be slow (>2 min) or need external data/GPU
 SLOW_SCRIPTS = {
     "gap5_ms_bounce.py", "gap6_cov_eigenspectrum.py", "gap7_pantheon_full.py",
-    "gap8_tov_solver.py", "gap14_eprl_vertex.py", "gap15_eprl_holonomy.py",
+    "gap8_tov_solver.py", "gap14_eprl_vertex.py",
     "gap19_subset_validation.py", "gap31b_iron_cluster_correlations.py",
     "gap31f_iron_cluster_extension.py",
+}
+
+# Scripts that need longer timeouts (heavy computation but pure Python)
+HEAVY_TIMEOUT = {
+    "gap15_gft_kernel.py": 600,   # EPRL 128-bit mpmath quadrature (~8 min)
+    "gap9_sparc.py": 120,         # 175 SPARC galaxy fits
+    "gap47b_branch_classifier.py": 120,  # galaxy branch classification
+    "gap12_atomic_nist.py": 120,  # atomic ionisation comparison
 }
 
 # Scripts that need external data files
@@ -337,7 +345,8 @@ def main():
     total_fail = 0
     script_results = []
     for script in sampled:
-        passes, fails, duration, error = run_script(script, args.timeout)
+        script_timeout = HEAVY_TIMEOUT.get(script.name, args.timeout)
+        passes, fails, duration, error = run_script(script, script_timeout)
         total_pass += passes
         total_fail += fails
         if error == "NO_TESTS":
