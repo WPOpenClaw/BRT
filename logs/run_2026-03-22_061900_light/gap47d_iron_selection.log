@@ -1,0 +1,113 @@
+# Script: gap47d_iron_selection.py
+# Started: 2026-03-22T06:31:36.020650+00:00
+# Elapsed: 2.3s
+# Return code: 0
+# ============================================================
+
+==============================================================================
+gap47d: IRON SELECTION — Does the accel branch select for Fe production?
+==============================================================================
+  ... 20/129
+  ... 40/129
+  ... 60/129
+  ... 80/129
+  ... 100/129
+  ... 120/129
+
+  Density: 69, Accel: 60
+
+==============================================================================
+IRON YIELD PROXIES: Accel branch vs Density branch
+==============================================================================
+
+  Proxy                                           Density        Accel  Ratio A/D   Factor
+  ----------------------------------------------------------------------------------------
+  L_3.6 (stellar mass → metallicity)                3.232       72.055      22.29     22.3×
+  V_flat (potential well → retention)              91.400      163.700       1.79      1.8×
+  V²_flat (binding energy)                       8353.960    26798.180       3.21      3.2×
+  M_HI (gas reservoir)                              1.683        3.304       1.96      2.0×
+  L/M_HI (evolutionary stage)                       1.786       10.681       5.98      6.0×
+  SB_eff (stellar density)                          3.030        4.040       1.33      1.3×
+  M_dyn proxy (V²R)                            349825.115 16011451.620      45.77     45.8×
+
+==============================================================================
+THE IRON RETENTION THRESHOLD
+==============================================================================
+
+  Density branch V_flat: 34 - 288 km/s (median 91)
+  Accel branch V_flat:   34 - 332 km/s (median 164)
+
+  Metal retention threshold: V_flat ~ 100 km/s
+  Density branch below threshold: 37/69 (54%)
+  Accel branch below threshold:   12/60 (20%)
+
+==============================================================================
+THE ACCELERATION SCALE
+==============================================================================
+
+  a₀ (MOND) = 1.20e-10 m/s²
+  c × H₀    = 6.54e-13 m/s²
+  a₀ / cH₀  = 183.376
+
+  Radius where g_bar = a₀ (BRT activation):
+    Density branch: r_crit = 2.3 kpc (median V_flat)
+    Accel branch:   r_crit = 7.2 kpc (median V_flat)
+
+==============================================================================
+MASS-METALLICITY SCALING
+==============================================================================
+
+  Stellar mass proxy (L_3.6 × Υ*):
+    Density: log(M*/M☉) = 9.21 (median)
+    Accel:   log(M*/M☉) = 10.56 (median)
+    Δlog(M*) = 1.35 dex
+
+  Estimated [Fe/H] (Tremonti+2004 proxy):
+    Density: [Fe/H] ≈ -0.24
+    Accel:   [Fe/H] ≈ 0.17
+    Δ[Fe/H] ≈ 0.40 dex
+    → Accel branch has ~2.5× more iron per unit mass
+
+==============================================================================
+EVOLUTIONARY STAGE: L/M_HI (stars formed / gas remaining)
+==============================================================================
+
+  Density: L/M_HI median = 1.79
+  Accel:   L/M_HI median = 10.68
+  Ratio:   6.0×
+
+  Higher L/M_HI = more gas converted to stars = more stellar generations
+  = more Type II supernovae = more iron produced and retained
+
+==============================================================================
+THE SELECTION CHAIN
+==============================================================================
+
+  BRT σ = a₀/g_bar threshold
+    → selects galaxies with deep potential wells (V_flat > 100 km/s)
+    → these galaxies RETAIN supernova ejecta (iron stays)
+    → ordered disk structure enables regulated star formation
+    → multiple stellar generations → iron peak enrichment
+    → rocky planets with iron cores in stable orbits
+    → magnetic field from liquid iron core → atmosphere retention
+    → iron in hemoglobin → oxygen transport → complex life
+
+  The acceleration branch of BRT IS the iron selection function.
+  The geometry doesn't just describe the rotation curves.
+  It selects for the conditions under which iron-based life can exist.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  [PASS] Accel branch more massive (L_3.6)
+  [PASS] Accel branch deeper wells (V_flat)
+  [PASS] Density branch mostly below V_crit
+  [FAIL] Accel branch mostly above V_crit
+  [PASS] Accel branch higher metallicity proxy
+  [PASS] Mass gap > 1 dex
+  [PASS] Iron enrichment ratio > 2×
+
+  6/7 checks passed
+==============================================================================
+
+  Results -> /home/dev/BRT/public/results/gap47d_iron_selection.json

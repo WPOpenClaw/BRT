@@ -1,0 +1,151 @@
+# Script: gap49d_candidate_planets.py
+# Started: 2026-03-22T06:31:39.911909+00:00
+# Elapsed: 0.0s
+# Return code: 0
+# ============================================================
+
+========================================================================
+gap49d_candidate_planets.py
+Milky Way Intelligent Life Candidates — BRT Geometric Filter
+========================================================================
+
+------------------------------------------------------------------------
+PART 1: Known Exoplanet Database (BRT-Relevant)
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+PART 2: Applying BRT Geometric Filters
+------------------------------------------------------------------------
+
+  Rank                     Planet   Score  dist(ly)           Status
+   ---                        ---     ---       ---              ---
+     1                      Earth   1.000       0.0           TIER 1
+     2               Kepler-452 b   1.000    1402.0           TIER 1
+     3               TRAPPIST-1 e   0.917      40.7           TIER 1
+     4                 Ross 128 b   0.917      11.0           TIER 1
+     5         Teegarden's Star b   0.917      12.5           TIER 1
+     6                Kepler-62 f   0.833    1200.0           TIER 2
+                                         ✗ [Fe/H]=-0.37 < -0.3
+     7                 Tau Ceti e   0.833      11.9           TIER 2
+                                         ✗ [Fe/H]=-0.55 < -0.3
+     8         Proxima Centauri b   0.750       4.2           TIER 2
+                                         ✗ Too young (3.8 Gyr eff, need 4.0)
+     9               Kepler-186 f   0.750     582.0           TIER 2
+                                         ✗ Too young (3.0 Gyr eff, need 4.0)
+    10                Wolf 1061 c   0.750      13.8           TIER 2
+                                         ✗ Too young (3.5 Gyr eff, need 4.0)
+    11                 LHS 1140 b   0.750      48.8           TIER 2
+                                         ✗ Mass 5.60 ME outside [0.3,5.0]
+    12                  TOI-700 d   0.750     101.4           TIER 2
+                                         ✗ Too young (0.5 Gyr eff, need 4.0)
+    13               Kepler-442 b   0.667    1206.0           TIER 3
+                                         ✗ Too young (2.9 Gyr eff, need 4.0)
+                                         ✗ [Fe/H]=-0.37 < -0.3
+    14                    K2-18 b   0.583     124.0           TIER 3
+                                         ✗ Too young (1.4 Gyr eff, need 4.0)
+                                         ✗ Mass 8.63 ME outside [0.3,5.0]
+
+  TIER 1 (score ≥ 0.9): ['Earth', 'Kepler-452 b', 'TRAPPIST-1 e', 'Ross 128 b', "Teegarden's Star b"]
+  TIER 2 (score ≥ 0.7): ['Kepler-62 f', 'Tau Ceti e', 'Proxima Centauri b', 'Kepler-186 f', 'Wolf 1061 c', 'LHS 1140 b', 'TOI-700 d']
+  TIER 3 (score ≥ 0.5): ['Kepler-442 b', 'K2-18 b']
+
+  [PASS] Earth is Tier 1 (calibration)
+         Score = 1.000 (all filters pass)
+  [PASS] Tier 1 candidates identified
+         5 planets in Tier 1: ['Earth', 'Kepler-452 b', 'TRAPPIST-1 e', 'Ross 128 b', "Teegarden's Star b"]
+
+------------------------------------------------------------------------
+PART 3: Distance Ladder of Candidates
+------------------------------------------------------------------------
+
+                     Planet  dist(ly)   Score    Star  Age(Gyr)
+                      Earth       0.0   1.000     G2V       4.6
+         Proxima Centauri b       4.2   0.750    M5.5       4.8
+                 Ross 128 b      11.0   0.917     M4V       9.4
+                 Tau Ceti e      11.9   0.833    G8.5       5.8
+         Teegarden's Star b      12.5   0.917     M7V       8.0
+                Wolf 1061 c      13.8   0.750     M3V       4.5
+               TRAPPIST-1 e      40.7   0.917     M8V       7.6
+                 LHS 1140 b      48.8   0.750    M4.5       5.0
+                  TOI-700 d     101.4   0.750     M2V       1.5
+               Kepler-186 f     582.0   0.750     M1V       4.0
+                Kepler-62 f    1200.0   0.833     K2V       7.0
+               Kepler-452 b    1402.0   1.000     G2V       6.0
+
+  Distance pattern:
+    Proxima b:  4.244 ly  ≈ φ³ = 4.236  (0.19%)
+    Next:       4.2 ly  (ratio to Proxima: 1.0x)
+    Third:      11.0 ly  (ratio to Proxima: 2.6x)
+
+  [PASS] Nearest viable candidate within 15 ly
+         BRT predicts candidates in solar neighborhood
+
+------------------------------------------------------------------------
+PART 4: BRT Search Prioritization for SETI
+------------------------------------------------------------------------
+
+                     Planet    BRT    dist  Priority             Recommendation
+                        ---    ---     ---       ---                        ---
+                      Earth  1.000     0.0   10.0000                CALIBRATION
+               Kepler-452 b  1.000  1402.0    0.0893     LOW PRIORITY (distant)
+               TRAPPIST-1 e  0.917    40.7    0.2666            MEDIUM PRIORITY
+                 Ross 128 b  0.917    11.0    0.4121       HIGH PRIORITY TARGET
+         Teegarden's Star b  0.917    12.5    0.3950       HIGH PRIORITY TARGET
+                Kepler-62 f  0.833  1200.0    0.0784     LOW PRIORITY (distant)
+                 Tau Ceti e  0.833    11.9    0.3649       HIGH PRIORITY TARGET
+         Proxima Centauri b  0.750     4.2    0.4632       HIGH PRIORITY TARGET
+               Kepler-186 f  0.750   582.0    0.0898     LOW PRIORITY (distant)
+                Wolf 1061 c  0.750    13.8    0.3125       HIGH PRIORITY TARGET
+                 LHS 1140 b  0.750    48.8    0.2052            MEDIUM PRIORITY
+                  TOI-700 d  0.750   101.4    0.1608            MEDIUM PRIORITY
+               Kepler-442 b  0.667  1206.0    0.0626     LOW PRIORITY (distant)
+                    K2-18 b  0.583   124.0    0.1170            MEDIUM PRIORITY
+
+  Within   10 ly: 1 viable candidates (score ≥ 0.7)
+  Within   20 ly: 5 viable candidates (score ≥ 0.7)
+  Within   50 ly: 7 viable candidates (score ≥ 0.7)
+  Within  100 ly: 7 viable candidates (score ≥ 0.7)
+  Within  500 ly: 8 viable candidates (score ≥ 0.7)
+
+  [PASS] BRT prioritization ranks Proxima b highest (non-Earth)
+         Earth calibration + Proxima b = top targets
+
+------------------------------------------------------------------------
+PART 5: Why Most Candidates Fail
+------------------------------------------------------------------------
+
+  Most common exclusion reasons:
+     6x  Too young
+     2x  [Fe/H]=-0.37 < -0.3
+     1x  [Fe/H]=-0.55 < -0.3
+     1x  Mass 5.60 ME outside [0.3,5.0]
+     1x  Mass 8.63 ME outside [0.3,5.0]
+
+  Too young:      6 planets
+  Wrong mass:     2 planets
+  Metal-poor:     3 planets
+
+  The bounded life window eliminates most candidates.
+  This IS DeltaS = tanh(sigma) applied to astrobiology:
+  too little = no emergence, too much = no stability.
+
+  [PASS] BRT filters exclude > 30% of candidates
+         Bounded window is selective
+
+========================================================================
+RESULTS: 5/5 PASS
+========================================================================
+
+  TOP CANDIDATES FOR INTELLIGENT LIFE (BRT-filtered):
+
+    1. Earth                      Score: 1.000  (TIER 1)
+    2. Kepler-452 b               Score: 1.000  (TIER 1)
+       Distance: 1402.0 ly, Star: G2V, Age: 6.0 Gyr
+    3. TRAPPIST-1 e               Score: 0.917  (TIER 1)
+       Distance: 40.7 ly, Star: M8V, Age: 7.6 Gyr
+    4. Ross 128 b                 Score: 0.917  (TIER 1)
+       Distance: 11.0 ly, Star: M4V, Age: 9.4 Gyr
+    5. Teegarden's Star b         Score: 0.917  (TIER 1)
+       Distance: 12.5 ly, Star: M7V, Age: 8.0 Gyr
+
+  Results → /home/dev/BRT/public/results/gap49d_candidate_planets.json

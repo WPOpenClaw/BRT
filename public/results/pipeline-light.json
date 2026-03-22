@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-03-13T07:42:12.698239+00:00",
+  "timestamp": "2026-03-22T06:31:51.210184+00:00",
   "tier": "light",
-  "total_elapsed_seconds": 787.5,
+  "total_elapsed_seconds": 771.0,
   "scripts": [
     {
       "script": "gap1_integral.py",
       "returncode": 0,
-      "elapsed_seconds": 0.8,
+      "elapsed_seconds": 0.7,
       "log_file": "gap1_integral.log",
       "status": "PASS"
     },
@@ -55,7 +55,7 @@
     {
       "script": "gap18_bounded_training.py",
       "returncode": 0,
-      "elapsed_seconds": 4.0,
+      "elapsed_seconds": 4.2,
       "log_file": "gap18_bounded_training.log",
       "status": "PASS"
     },
@@ -76,7 +76,7 @@
     {
       "script": "gap21_dl_corrections.py",
       "returncode": 0,
-      "elapsed_seconds": 43.4,
+      "elapsed_seconds": 44.1,
       "log_file": "gap21_dl_corrections.log",
       "status": "PASS"
     },
@@ -97,7 +97,7 @@
     {
       "script": "gap24_geometric_universality.py",
       "returncode": 0,
-      "elapsed_seconds": 1.3,
+      "elapsed_seconds": 1.2,
       "log_file": "gap24_geometric_universality.log",
       "status": "PASS"
     },
@@ -132,7 +132,7 @@
     {
       "script": "gap29_bounded_friedmann.py",
       "returncode": 0,
-      "elapsed_seconds": 0.1,
+      "elapsed_seconds": 0.2,
       "log_file": "gap29_bounded_friedmann.log",
       "status": "PASS"
     },
@@ -146,14 +146,14 @@
     {
       "script": "gap31_carbon_geometry.py",
       "returncode": 0,
-      "elapsed_seconds": 106.5,
+      "elapsed_seconds": 105.4,
       "log_file": "gap31_carbon_geometry.log",
       "status": "PASS"
     },
     {
       "script": "gap31c_convergence_bootstrap.py",
       "returncode": 0,
-      "elapsed_seconds": 63.4,
+      "elapsed_seconds": 63.6,
       "log_file": "gap31c_convergence_bootstrap.log",
       "status": "PASS"
     },
@@ -167,21 +167,21 @@
     {
       "script": "gap31e_silicon_geometry.py",
       "returncode": 0,
-      "elapsed_seconds": 59.4,
+      "elapsed_seconds": 58.3,
       "log_file": "gap31e_silicon_geometry.log",
       "status": "PASS"
     },
     {
       "script": "gap32_rho_kappa_geometry.py",
       "returncode": 0,
-      "elapsed_seconds": 4.0,
+      "elapsed_seconds": 3.9,
       "log_file": "gap32_rho_kappa_geometry.log",
       "status": "PASS"
     },
     {
       "script": "gap33_one_24th_derivation.py",
       "returncode": 0,
-      "elapsed_seconds": 72.6,
+      "elapsed_seconds": 71.0,
       "log_file": "gap33_one_24th_derivation.log",
       "status": "PASS"
     },
@@ -216,7 +216,7 @@
     {
       "script": "gap38_information_geometry.py",
       "returncode": 0,
-      "elapsed_seconds": 0.5,
+      "elapsed_seconds": 0.4,
       "log_file": "gap38_information_geometry.log",
       "status": "PASS"
     },
@@ -264,10 +264,10 @@
     },
     {
       "script": "gap41_geometric_navigation.py",
-      "returncode": 1,
+      "returncode": 0,
       "elapsed_seconds": 0.0,
       "log_file": "gap41_geometric_navigation.log",
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "script": "gap42_composite_vertex.py",
@@ -321,49 +321,49 @@
     {
       "script": "gap45_water_geometry.py",
       "returncode": 0,
-      "elapsed_seconds": 144.3,
+      "elapsed_seconds": 140.4,
       "log_file": "gap45_water_geometry.log",
       "status": "PASS"
     },
     {
       "script": "gap46_luca_genesis.py",
       "returncode": 0,
-      "elapsed_seconds": 230.4,
+      "elapsed_seconds": 220.7,
       "log_file": "gap46_luca_genesis.log",
       "status": "PASS"
     },
     {
       "script": "gap47_spacetime_sigma.py",
       "returncode": 0,
-      "elapsed_seconds": 5.5,
+      "elapsed_seconds": 5.4,
       "log_file": "gap47_spacetime_sigma.log",
       "status": "PASS"
     },
     {
       "script": "gap47b_branch_classifier.py",
       "returncode": 0,
-      "elapsed_seconds": 8.9,
+      "elapsed_seconds": 9.3,
       "log_file": "gap47b_branch_classifier.log",
       "status": "PASS"
     },
     {
       "script": "gap47c_branch_ratio_scan.py",
       "returncode": 0,
-      "elapsed_seconds": 2.5,
+      "elapsed_seconds": 2.4,
       "log_file": "gap47c_branch_ratio_scan.log",
       "status": "PASS"
     },
     {
       "script": "gap47d_iron_selection.py",
       "returncode": 0,
-      "elapsed_seconds": 2.2,
+      "elapsed_seconds": 2.3,
       "log_file": "gap47d_iron_selection.log",
       "status": "PASS"
     },
     {
       "script": "gap47e_crossover_surface.py",
       "returncode": 0,
-      "elapsed_seconds": 2.2,
+      "elapsed_seconds": 2.3,
       "log_file": "gap47e_crossover_surface.log",
       "status": "PASS"
     },
@@ -502,10 +502,10 @@
     },
     {
       "script": "gap53_higgs_pascal.py",
-      "returncode": 1,
+      "returncode": 0,
       "elapsed_seconds": 0.0,
       "log_file": "gap53_higgs_pascal.log",
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "script": "gap54_luca_pascal.py",
@@ -608,7 +608,7 @@
     {
       "script": "constraint_analysis.py",
       "returncode": 0,
-      "elapsed_seconds": 7.6,
+      "elapsed_seconds": 7.5,
       "log_file": "constraint_analysis.log",
       "status": "PASS"
     },
@@ -837,8 +837,8 @@
       "status": "PASS"
     }
   ],
-  "passed": 117,
-  "failed": 2,
+  "passed": 119,
+  "failed": 0,
   "skipped": 0,
   "verified": false
 }

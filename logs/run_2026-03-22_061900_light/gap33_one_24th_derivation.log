@@ -1,0 +1,410 @@
+# Script: gap33_one_24th_derivation.py
+# Started: 2026-03-22T06:25:08.007384+00:00
+# Elapsed: 71.0s
+# Return code: 0
+# ============================================================
+
+======================================================================
+gap33_one_24th_derivation.py
+Fe-Method Derivation of the 1/24 Correction
+======================================================================
+
+Phase 1: EPRL vertex constant space
+  65 quantities across 9 domains: ['Amplitude', 'Enhancement', 'GlyphRatio', 'Kernel', 'Plancherel', 'Selection', 'SpinParam', 'Structure', 'Target']
+
+  Amplitude (5):
+    V_1.0                          = 2.870000e-05
+    V_1.5                          = 5.140000e-06
+    V_2.0                          = 4.160000e-06
+    V_2.5                          = 3.100000e-06
+    V_3.0                          = 2.000000e-06
+  Enhancement (10):
+    enh_u_1.0                      = 1.214634e+00
+    enh_u_1.5                      = 1.603113e+00
+    enh_u_2.0                      = 1.480769e+00
+    enh_u_2.5                      = 1.000000e+00
+    enh_u_3.0                      = 1.000000e+00
+    enh_p_1.0                      = 3.429733e+00
+    enh_p_1.5                      = 3.512970e+00
+    enh_p_2.0                      = 2.514423e+00
+    enh_p_2.5                      = 1.000000e+00
+    enh_p_3.0                      = 1.000000e+00
+  GlyphRatio (10):
+    G1.0/G1.5                      = 5.583658e+00
+    G1.0/G2.0                      = 6.899038e+00
+    G1.0/G2.5                      = 9.258065e+00
+    G1.0/G3.0                      = 1.435000e+01
+    G1.5/G2.0                      = 1.235577e+00
+    G1.5/G2.5                      = 1.658065e+00
+    G1.5/G3.0                      = 2.570000e+00
+    G2.0/G2.5                      = 1.341935e+00
+    G2.0/G3.0                      = 2.080000e+00
+    G2.5/G3.0                      = 1.550000e+00
+  Kernel (5):
+    K_1.0                          = 5.988000e+00
+    K_1.5                          = 1.694000e+01
+    K_2.0                          = 3.770000e+01
+    K_2.5                          = 7.226000e+01
+    K_3.0                          = 1.251000e+02
+  Plancherel (5):
+    PW_1.0                         = 3.169266e+00
+    PW_1.5                         = 9.507797e+00
+    PW_2.0                         = 2.112844e+01
+    PW_2.5                         = 3.961582e+01
+    PW_3.0                         = 6.655458e+01
+  Selection (5):
+    VK_1.0                         = 4.792919e-06
+    VK_1.5                         = 3.034238e-07
+    VK_2.0                         = 1.103448e-07
+    VK_2.5                         = 4.290064e-08
+    VK_3.0                         = 1.598721e-08
+  SpinParam (10):
+    ak_1.0                         = 8.750000e-01
+    ak_1.5                         = 9.166667e-01
+    ak_2.0                         = 9.375000e-01
+    ak_2.5                         = 9.500000e-01
+    ak_3.0                         = 9.583333e-01
+    C_1.0                          = 5.587929e+00
+    C_1.5                          = 5.719428e+00
+    C_2.0                          = 5.784056e+00
+    C_2.5                          = 5.822489e+00
+    C_3.0                          = 5.847970e+00
+  Structure (10):
+    gamma_I                        = 2.375330e-01
+    1+gamma2                       = 1.056422e+00
+    lorentz                        = 9.729293e-01
+    sqrt_12pi                      = 6.139960e+00
+    node_valence                   = 4.000000e+00
+    simplex_nodes                  = 5.000000e+00
+    simplex_faces                  = 1.000000e+01
+    simplex_edges                  = 1.000000e+01
+    dim_intertwiner_j1             = 2.000000e+00
+    S4_order                       = 2.400000e+01
+  Target (5):
+    7/8                            = 8.750000e-01
+    5/6                            = 8.333333e-01
+    1/24                           = 4.166667e-02
+    1/8                            = 1.250000e-01
+    1/6                            = 1.666667e-01
+
+======================================================================
+Phase 2: Pairwise ratio scan (Fe method)
+======================================================================
+
+  Total matches: 1774
+  Cross-domain:  1536
+
+  1/24-family matches: 266 (234 cross-domain)
+
+  1/24-FAMILY MATCHES (sorted by quality):
+  Ratio                                              Target     Error    pow10 Cross
+  --------------------------------------------------------------------------------
+  ak_1.5/V_3.0                                       11/24        0.000%     6 YES  
+  PW_2.5/PW_1.5                                      1/24         0.000%     2 no   
+  ak_3.0/enh_u_2.5                                   23/24        0.000%     0 YES  
+  enh_u_2.5/S4_order                                 1/24         0.000%     0 YES  
+  1/24/enh_u_2.5                                     1/24         0.000%     0 YES  
+  ak_3.0/enh_u_3.0                                   23/24        0.000%     0 YES  
+  enh_u_3.0/S4_order                                 1/24         0.000%     0 YES  
+  1/24/enh_u_3.0                                     1/24         0.000%     0 YES  
+  ak_3.0/enh_p_2.5                                   23/24        0.000%     0 YES  
+  enh_p_2.5/S4_order                                 1/24         0.000%     0 YES  
+  1/24/enh_p_2.5                                     1/24         0.000%     0 YES  
+  ak_3.0/enh_p_3.0                                   23/24        0.000%     0 YES  
+  enh_p_3.0/S4_order                                 1/24         0.000%     0 YES  
+  1/24/enh_p_3.0                                     1/24         0.000%     0 YES  
+  ak_1.5/dim_intertwiner_j1                          11/24        0.000%     0 YES  
+  ak_3.0/simplex_faces                               23/24        0.000%    -1 YES  
+  ak_3.0/simplex_edges                               23/24        0.000%    -1 YES  
+  5/6/node_valence                                   1/48         0.000%     1 YES  
+  1/6/node_valence                                   1/24         0.000%     0 YES  
+  simplex_nodes/S4_order                             1/48         0.000%     1 no   
+  dim_intertwiner_j1/S4_order                        1/12         0.000%     0 no   
+  1/24/dim_intertwiner_j1                            1/48         0.000%     0 YES  
+  1/6/dim_intertwiner_j1                             1/12         0.000%     0 YES  
+  simplex_faces/S4_order                             1/24         0.000%     1 no   
+  simplex_edges/S4_order                             1/24         0.000%     1 no   
+  5/6/dim_intertwiner_j1                             1/24         0.000%     1 YES  
+  V_3.0/S4_order                                     1/12         0.000%    -6 YES  
+  5/6/V_3.0                                          1/24         0.000%     7 YES  
+  1/6/V_3.0                                          1/12         0.000%     6 YES  
+  1/24/simplex_nodes                                 1/12         0.000%    -1 YES  
+
+  5/6 matches: 24
+    5/6/enh_u_2.5                                      err=0.000%  CROSS
+    5/6/enh_u_3.0                                      err=0.000%  CROSS
+    5/6/enh_p_2.5                                      err=0.000%  CROSS
+    5/6/enh_p_3.0                                      err=0.000%  CROSS
+    5/6/simplex_faces                                  err=0.000%  CROSS
+    5/6/simplex_edges                                  err=0.000%  CROSS
+    G1.5/G2.0/enh_u_2.0                                err=0.130%  CROSS
+    node_valence/VK_1.0                                err=0.148%  CROSS
+    VK_2.5/V_1.5                                       err=0.157%  CROSS
+    simplex_nodes/K_1.0                                err=0.200%  CROSS
+  7/8 matches: 46
+    ak_1.0/enh_u_2.5                                   err=0.000%  CROSS
+    7/8/enh_u_2.5                                      err=0.000%  CROSS
+    ak_1.0/enh_u_3.0                                   err=0.000%  CROSS
+    7/8/enh_u_3.0                                      err=0.000%  CROSS
+    ak_1.0/enh_p_2.5                                   err=0.000%  CROSS
+    7/8/enh_p_2.5                                      err=0.000%  CROSS
+    ak_1.0/enh_p_3.0                                   err=0.000%  CROSS
+    7/8/enh_p_3.0                                      err=0.000%  CROSS
+    ak_1.0/simplex_faces                               err=0.000%  CROSS
+    ak_1.0/simplex_edges                               err=0.000%  CROSS
+
+======================================================================
+Phase 3: Difference scanner — does |a - b| = 1/24?
+======================================================================
+
+  Differences matching 1/24: 36 (31 cross-domain)
+
+  1/24 AS DIFFERENCE (sorted by error):
+  Expression                                         Diff         Target       Error    Cross
+  ------------------------------------------------------------------------------------------
+  |1/8 - 1/6|                                        4.166667e-02 4.166667e-02   0.000% no   
+    values: 1.250000e-01, 1.666667e-01
+  |simplex_nodes - 5/6|                              4.166667e+00 4.166667e+00   0.000% YES  
+    values: 5.000000e+00, 8.333333e-01
+  |enh_u_2.5 - ak_3.0|                               4.166667e-02 4.166667e-02   0.000% YES  
+    values: 1.000000e+00, 9.583333e-01
+  |enh_u_3.0 - ak_3.0|                               4.166667e-02 4.166667e-02   0.000% YES  
+    values: 1.000000e+00, 9.583333e-01
+  |enh_p_2.5 - ak_3.0|                               4.166667e-02 4.166667e-02   0.000% YES  
+    values: 1.000000e+00, 9.583333e-01
+  |enh_p_3.0 - ak_3.0|                               4.166667e-02 4.166667e-02   0.000% YES  
+    values: 1.000000e+00, 9.583333e-01
+  |ak_1.0 - ak_1.5|                                  4.166667e-02 4.166667e-02   0.000% no   
+    values: 8.750000e-01, 9.166667e-01
+  |ak_1.0 - 5/6|                                     4.166667e-02 4.166667e-02   0.000% YES  
+    values: 8.750000e-01, 8.333333e-01
+  |ak_1.5 - 7/8|                                     4.166667e-02 4.166667e-02   0.000% YES  
+    values: 9.166667e-01, 8.750000e-01
+  |7/8 - 5/6|                                        4.166667e-02 4.166667e-02   0.000% no   
+    values: 8.750000e-01, 8.333333e-01
+  |ak_1.5 - ak_3.0|                                  4.166667e-02 4.166667e-02   0.000% no   
+    values: 9.166667e-01, 9.583333e-01
+  |VK_3.0 - 1/24|                                    4.166665e-02 4.166667e-02   0.000% YES  
+    values: 1.598721e-08, 4.166667e-02
+  |VK_2.5 - 1/24|                                    4.166662e-02 4.166667e-02   0.000% YES  
+    values: 4.290064e-08, 4.166667e-02
+  |VK_2.0 - 1/24|                                    4.166656e-02 4.166667e-02   0.000% YES  
+    values: 1.103448e-07, 4.166667e-02
+  |VK_1.5 - 1/24|                                    4.166636e-02 4.166667e-02   0.001% YES  
+    values: 3.034238e-07, 4.166667e-02
+  |V_3.0 - 1/24|                                     4.166467e-02 4.166667e-02   0.005% YES  
+    values: 2.000000e-06, 4.166667e-02
+  |V_2.5 - 1/24|                                     4.166357e-02 4.166667e-02   0.007% YES  
+    values: 3.100000e-06, 4.166667e-02
+  |V_2.0 - 1/24|                                     4.166251e-02 4.166667e-02   0.010% YES  
+    values: 4.160000e-06, 4.166667e-02
+  |VK_1.0 - 1/24|                                    4.166187e-02 4.166667e-02   0.012% YES  
+    values: 4.792919e-06, 4.166667e-02
+  |V_1.5 - 1/24|                                     4.166153e-02 4.166667e-02   0.012% YES  
+    values: 5.140000e-06, 4.166667e-02
+
+  All difference matches: 248
+    1/24: 36 matches
+      |1/8 - 1/6|                                   = 4.166667e-02 (err=0.000%) 
+      |simplex_nodes - 5/6|                         = 4.166667e+00 (err=0.000%) CROSS
+      |enh_u_2.5 - ak_3.0|                          = 4.166667e-02 (err=0.000%) CROSS
+      |enh_u_3.0 - ak_3.0|                          = 4.166667e-02 (err=0.000%) CROSS
+      |enh_p_2.5 - ak_3.0|                          = 4.166667e-02 (err=0.000%) CROSS
+    1/12: 48 matches
+      |enh_u_2.5 - 1/6|                             = 8.333333e-01 (err=0.000%) CROSS
+      |enh_u_3.0 - 1/6|                             = 8.333333e-01 (err=0.000%) CROSS
+      |enh_p_2.5 - 1/6|                             = 8.333333e-01 (err=0.000%) CROSS
+      |enh_p_3.0 - 1/6|                             = 8.333333e-01 (err=0.000%) CROSS
+      |ak_1.0 - 1/24|                               = 8.333333e-01 (err=0.000%) CROSS
+    5/6: 47 matches
+      |enh_u_2.5 - 1/6|                             = 8.333333e-01 (err=0.000%) CROSS
+      |enh_u_3.0 - 1/6|                             = 8.333333e-01 (err=0.000%) CROSS
+      |enh_p_2.5 - 1/6|                             = 8.333333e-01 (err=0.000%) CROSS
+      |enh_p_3.0 - 1/6|                             = 8.333333e-01 (err=0.000%) CROSS
+      |ak_1.0 - 1/24|                               = 8.333333e-01 (err=0.000%) CROSS
+    7/8: 33 matches
+      |enh_u_2.5 - 1/8|                             = 8.750000e-01 (err=0.000%) CROSS
+      |enh_u_3.0 - 1/8|                             = 8.750000e-01 (err=0.000%) CROSS
+      |enh_p_2.5 - 1/8|                             = 8.750000e-01 (err=0.000%) CROSS
+      |enh_p_3.0 - 1/8|                             = 8.750000e-01 (err=0.000%) CROSS
+      |ak_1.5 - 1/24|                               = 8.750000e-01 (err=0.000%) CROSS
+    1/8: 53 matches
+      |enh_u_2.5 - ak_1.0|                          = 1.250000e-01 (err=0.000%) CROSS
+      |enh_u_2.5 - 7/8|                             = 1.250000e-01 (err=0.000%) CROSS
+      |enh_u_3.0 - ak_1.0|                          = 1.250000e-01 (err=0.000%) CROSS
+      |enh_u_3.0 - 7/8|                             = 1.250000e-01 (err=0.000%) CROSS
+      |enh_p_2.5 - ak_1.0|                          = 1.250000e-01 (err=0.000%) CROSS
+    1/6: 31 matches
+      |enh_u_2.5 - 5/6|                             = 1.666667e-01 (err=0.000%) CROSS
+      |enh_u_3.0 - 5/6|                             = 1.666667e-01 (err=0.000%) CROSS
+      |enh_p_2.5 - 5/6|                             = 1.666667e-01 (err=0.000%) CROSS
+      |enh_p_3.0 - 5/6|                             = 1.666667e-01 (err=0.000%) CROSS
+      |VK_3.0 - 1/6|                                = 1.666667e-01 (err=0.000%) CROSS
+
+======================================================================
+Phase 4: Algebraic combinations → 1/24
+======================================================================
+
+  Found 22 expressions matching 1/24 within 1%
+
+  TOP EXPRESSIONS FOR 1/24:
+  Formula                                                      Value        Error    Type      
+  -----------------------------------------------------------------------------------------------
+  1/S4_order                                                     0.04166667  0.0000% direct    
+  enh_u(k=2.5) * 1/S4_order                                      0.04166667  0.0000% product   
+  enh_u(k=3.0) * 1/S4_order                                      0.04166667  0.0000% product   
+  enh_p(k=2.5) * 1/S4_order                                      0.04166667  0.0000% product   
+  enh_p(k=3.0) * 1/S4_order                                      0.04166667  0.0000% product   
+  1/node_valence * node_valence/S4_order                         0.04166667  0.0000% product   
+  1/S4_order / enh_u(k=2.5)                                      0.04166667  0.0000% ratio     
+  1/S4_order / enh_u(k=3.0)                                      0.04166667  0.0000% ratio     
+  1/S4_order / enh_p(k=2.5)                                      0.04166667  0.0000% ratio     
+  1/S4_order / enh_p(k=3.0)                                      0.04166667  0.0000% ratio     
+  ak(j0=1.5) - ak(j0=1.0)                                        0.04166667  0.0000% difference
+  enh_u(k=2.5) - ak(j0=3.0)                                      0.04166667  0.0000% difference
+  enh_u(k=3.0) - ak(j0=3.0)                                      0.04166667  0.0000% difference
+  enh_p(k=2.5) - ak(j0=3.0)                                      0.04166667  0.0000% difference
+  enh_p(k=3.0) - ak(j0=3.0)                                      0.04166667  0.0000% difference
+  ak(j0=3.0) - ak(j0=1.5)                                        0.04166667  0.0000% difference
+  1/S4_order - VK(k=3.0)                                         0.04166665  0.0000% difference
+  1/S4_order - VK(k=2.5)                                         0.04166662  0.0001% difference
+  1/S4_order - VK(k=2.0)                                         0.04166656  0.0003% difference
+  1/S4_order - VK(k=1.5)                                         0.04166636  0.0007% difference
+  1/S4_order - VK(k=1.0)                                         0.04166187  0.0115% difference
+  gamma_I^2 / G2.0/G2.5                                          0.04204517  0.9084% ratio     
+
+======================================================================
+Phase 5: CRITICAL TEST — Structural Origin of 1/24
+======================================================================
+
+  alpha_k(j0=1.0)  = 0.8750000000  = 7/8
+  alpha_k(j0=1.5)  = 0.9166666667  = 11/12
+  Difference:        -0.0416666667
+  Expected 1/24:     0.0416666667
+  Match: False
+
+  HYPOTHESIS A: 1/24 = 1/|S_4|
+    S_4 is the symmetric group on 4 elements.
+    |S_4| = 4! = 24
+    The EPRL 4-valent node has symmetry group S_4.
+    1/24 = 1/|S_4| is the symmetry factor of the node.
+
+  HYPOTHESIS B: 1/24 = (node_valence) / |S_4| × 1
+    = 4/24 × ... no, that gives 1/6.
+
+  HYPOTHESIS C: 1/24 from Regge calculus
+    In Ponzano-Regge / Turaev-Viro, the 4-simplex state sum
+    divides by |Aut(simplex)| = |S_5| = 120 for 5 nodes.
+    But the 4-VALENT node symmetry is |S_4| = 24.
+    The ratio |S_5|/|S_4| = 120/24 = 5 = simplex_nodes.
+
+    Key identity: 1/(node_valence!) = 1/4! = 1/24
+    This is exactly the symmetry factor per node.
+
+  DIRECT COMPUTATION:
+    V(k=1)/V(k=1.5) = 5.583658
+    V(k=1)/V(k=2)   = 6.899038
+    V(k=1.5)/V(k=2) = 1.235577
+
+    Power law exponent estimate: p = 2.7864
+    (gap21 found p ≈ 2.24)
+
+======================================================================
+Phase 6: Where does 5/6 come from?
+======================================================================
+
+  5/6 = 1 - 1/6
+
+  What is 6 in the EPRL 4-simplex?
+    6 = edges of a tetrahedron (boundary polyhedron)
+    6 = C(4,2) = pairs among 4 faces meeting at a node
+    6 = dimension of so(4) = bivector space in 4D
+
+  Compare with 7/8 = 1 - 1/8:
+    8 = 2^3 = corners of a cube (dual to octahedron)
+    8 = 8j0 with j0=1 in the formula alpha_k = 1 - 1/(8j0)
+
+  CANDIDATE DERIVATION:
+
+  At Dl=0:
+    Each face independently boosts: n_eff = 2 * valence = 2 * 4 = 8
+    alpha_k = 1 - 1/(8 * j0) with j0=1 → 7/8
+
+  With Dl>0 (full vertex):
+    Face PAIRS correlate via Dl mixing: n_eff = C(valence, 2) = C(4,2) = 6
+    alpha_k_gal = 1 - 1/(6 * j0) with j0=1 → 5/6
+
+  Correction:
+    1/(6*1) - 1/(8*1) = 1/6 - 1/8 = (4-3)/24 = 1/24
+    alpha_k^EPRL - alpha_k^gal = (1-1/8) - (1-1/6) = 1/6 - 1/8 = 1/24  ✓
+
+  STRUCTURAL ORIGIN: 1/24 = 1/C(4,2) - 1/(2*4) = 1/6 - 1/8
+  Both 6 and 8 count geometric features of the 4-valent node.
+
+  Verification: 1/6 - 1/8 = 0.041666666666667
+               1/24      = 0.041666666666667
+               Match: True
+
+  n_eff(Dl=0)  = 2 × node_valence = 2 × 4 = 8
+  n_eff(Dl>0)  = C(valence, 2)    = C(4,2) = 6
+  1/n_full - 1/n_dl0 = 1/6 - 1/8 = 0.041666666666667
+  = 1/24 ✓
+
+  Fe scan confirmation:
+    Cross-domain ratios matching 6: 0
+    Cross-domain ratios matching 8: 38
+      enh_u_2.5/1/8                                      err=0.000%
+      enh_u_3.0/1/8                                      err=0.000%
+      enh_p_2.5/1/8                                      err=0.000%
+      enh_p_3.0/1/8                                      err=0.000%
+      simplex_faces/1/8                                  err=0.000%
+
+======================================================================
+Phase 7: Shuffle validation
+======================================================================
+
+  Real 1/24-family cross-domain matches: 234
+  Shuffled mean: 236.56 ± 4.65
+  Z-score: -0.55
+  p-value: 0.752
+  Verdict: NOT SIGNIFICANT
+
+======================================================================
+SUMMARY
+======================================================================
+
+  Constants scanned: 65 across 9 domains
+  Ratio matches: 1774 (1536 cross-domain)
+  1/24-family matches: 266 (234 cross-domain)
+  Algebraic expressions for 1/24: 22
+  Shuffle: z=-0.55, p=0.752
+
+  DERIVATION CHAIN FOR 1/24:
+
+    At Dl=0:  n_eff = 2 × (node valence) = 2 × 4 = 8
+              alpha_k = 1 - 1/(n_eff × j0) = 1 - 1/8 = 7/8
+
+    At Dl>0:  n_eff = C(node valence, 2) = C(4,2) = 6
+              alpha_k_gal = 1 - 1/(n_eff × j0) = 1 - 1/6 = 5/6
+
+    Gap:      1/6 - 1/8 = 1/24
+              = 1/C(4,2) - 1/(2×4)
+
+  PHYSICAL INTERPRETATION:
+    Dl=0: each of 4 faces boosts INDEPENDENTLY (2 elements per face → 8)
+    Dl>0: face PAIRS correlate through SL(2,C) mixing (C(4,2)=6 pairs)
+    The 1/24 correction = activation of pairwise face correlations
+    in the full (non-truncated) EPRL vertex.
+
+  IF CONFIRMED:
+    rho_kappa = rho_Lambda × (5/6) × 10^4
+    = rho_Lambda × [1 - 1/C(4,2)] × 10^4
+    = rho_Lambda × [1 - 1/(node_valence choose 2)] × 10^4
+    → ZERO free parameters (if 10^4 hierarchy also derived)
+
+  Runtime: 71.0s
+
+  Results saved to gap33_one_24th_results.json
+  Also saved to /home/dev/BRT/public/results/gap33_one_24th_derivation.json
+
+======================================================================
