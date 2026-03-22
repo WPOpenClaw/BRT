@@ -1,0 +1,47 @@
+{
+  "script": "gap194_neff_scale_resolution.py",
+  "status": "DERIVED",
+  "domain": "spin foam + spectral geometry + scale bridging",
+  "passed": 47,
+  "failed": 0,
+  "total": 47,
+  "dedication": "For Francesco Gozzini, creator of sl2cfoam-next",
+  "key_results": {
+    "n_eff": 6,
+    "n_eff_source": "C(4,2) = rank(P_+) = dim Lambda^2(R^4)",
+    "n_eff_is_topological": true,
+    "eigenvalues": {
+      "lambda_0": 4,
+      "lambda_plus": 1.732051,
+      "lambda_minus": -1.732051
+    },
+    "multiplicities": {
+      "vacuum": 1,
+      "positive_chirality": 6,
+      "negative_chirality": 6
+    },
+    "composite_vertex_ladder": {
+      "formula": "N(n) = (n+1)(2n+1) = C(2n+2, 2)",
+      "galactic_n1": {
+        "N": 6,
+        "j0": 1.0,
+        "alpha_k": "5/6"
+      },
+      "cosmological_n2": {
+        "N": 15,
+        "j0": 2.5,
+        "alpha_k": "14/15"
+      },
+      "super_horizon_n3": {
+        "N": 28,
+        "j0": 4.667,
+        "alpha_k": "27/28"
+      }
+    },
+    "uniqueness_identity": "4!+1 = 5^2 = 25 (unique to d=4)",
+    "null_vertex": "8/15 = 53.33% from d=4 hypercube",
+    "compression": "450x (14.7 KB vs 4 GB)",
+    "resolution": "category error \u2014 n_eff fixed, j0 flows, N=n_eff*j0 varies",
+    "open_questions_remaining": 0
+  }
+}
