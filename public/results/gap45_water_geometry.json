@@ -3,7 +3,7 @@
   "status": "EXPLORATORY",
   "domain": "multi-domain",
   "tier": "light",
-  "wall_clock_s": 106.9,
+  "wall_clock_s": 105.3,
   "water_constants": {
     "total": 65,
     "domains": [
