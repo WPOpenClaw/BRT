@@ -6,7 +6,7 @@ Complete setup and installation guide. See [README](../README.md) for overview.
 
 ### Fresh Ubuntu Install (Full Automated Setup)
 
-If you are starting from a **clean Ubuntu system** (22.04, 24.04, or 25.04) with nothing pre-installed, use the one-command installer. It handles everything: system packages, DNS, git, Python 3.10+, Node.js 20, Julia 1.11.5, JupyterLab, sl2cfoam-next, and all project dependencies.
+If you are starting from a **clean Ubuntu system** (24.04, or 25.04) with nothing pre-installed, use the one-command installer. It handles everything: system packages, DNS, git, Python 3.10+, Node.js 20, Julia 1.11.5, JupyterLab, sl2cfoam-next, and all project dependencies.
 
 ```bash
 # Download and run the installer (requires sudo)
