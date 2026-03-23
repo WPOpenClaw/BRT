@@ -9,6 +9,8 @@ import {
 import { DerivationBadge } from '../ui/derivation-badge';
 import { useParameters } from '../../contexts/ParameterContext';
 import { ParamSlider } from '../ui/param-slider';
+import { usePipelineResult } from '../../hooks/usePipelineResult';
+import propulsionFallback from '../../data/python-results/propulsion-data.json';
 
 // ── Constants ──────────────────────────────────────────────────
 const C_LIGHT = 2.99792458e8;
@@ -38,6 +40,7 @@ export default function PropulsionTab() {
   const { params, setParam } = useParameters();
   const accelG = params.accelG ?? 0.01;
   const nozzleDelta = params.nozzleDelta ?? 1.0;
+  const { data: pipelineData, source: pipelineSource } = usePipelineResult('propulsion-data', propulsionFallback);
 
   const accel = accelG * 9.81;
 
@@ -162,6 +165,55 @@ export default function PropulsionTab() {
             White (NASA, 2011) confirmed: thicker walls = less energy.
           </p>
         </CardHeader>
+      </Card>
+
+      {/* Verified Results from gap175/176 */}
+      <Card className="bg-slate-900 border-emerald-800/50">
+        <CardHeader>
+          <div className="flex items-center gap-3 flex-wrap">
+            <CardTitle className="text-lg">Verified Results (gap175 + gap176)</CardTitle>
+            <Badge variant="outline" className={pipelineSource === 'live' ? 'text-green-400 border-green-600' : 'text-slate-400 border-slate-600'}>
+              {pipelineSource === 'live' ? 'Live' : 'Cached'}
+            </Badge>
+            <Badge variant="outline" className="text-emerald-400 border-emerald-600">
+              {(pipelineData.tests?.gap175 ?? 26) + (pipelineData.tests?.gap176 ?? 32)} tests PASS
+            </Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="font-mono text-lg text-blue-400">{pipelineData.time_to_speed?.sech2_17kms_days_001g ?? 2.0} days</p>
+              <p className="text-xs text-slate-500">Voyager speed (17 km/s)</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="font-mono text-lg text-blue-400">{pipelineData.time_to_speed?.sech2_001c_days_001g ?? 35.4} days</p>
+              <p className="text-xs text-slate-500">0.001c (300 km/s)</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="font-mono text-lg text-green-400">{pipelineData.voyager_intercept?.at_001c_years ?? 2.7} yr</p>
+              <p className="text-xs text-slate-500">Voyager intercept @0.001c</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="font-mono text-lg text-amber-400">{pipelineData.time_to_speed?.speedup_ratio ?? 364}&times;</p>
+              <p className="text-xs text-slate-500">vs gravity assists</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="font-mono text-sm text-slate-300">Nozzle &eta; = {((pipelineData.nozzle?.efficiency_corrected ?? 0.8883) * 100).toFixed(1)}%</p>
+              <p className="text-xs text-slate-500">(15/16 corrected)</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="font-mono text-sm text-slate-300">v_eff = {pipelineData.performance?.v_eff_corrected_over_c ?? 0.3626}c</p>
+              <p className="text-xs text-slate-500">{(pipelineData.performance?.v_eff_corrected_kms ?? 108713).toLocaleString()} km/s</p>
+            </div>
+            <div className="bg-slate-800 rounded p-3 text-center">
+              <p className="font-mono text-sm text-slate-300">MR(0.001c) = {pipelineData.engine_mass_ratios?.['001c_fusion_sech2'] ?? 2.769}</p>
+              <p className="text-xs text-slate-500">Fusion + sech&sup2;</p>
+            </div>
+          </div>
+        </CardContent>
       </Card>
 
       {/* Controls */}
