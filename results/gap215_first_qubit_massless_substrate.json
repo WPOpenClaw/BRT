@@ -1,0 +1,44 @@
+{
+  "script": "gap215_first_qubit_massless_substrate.py",
+  "status": "DERIVED + EXPLORATORY",
+  "tests": {
+    "passed": 38,
+    "failed": 0,
+    "total": 38
+  },
+  "key_results": {
+    "d2_d4_solutions": [
+      2,
+      4
+    ],
+    "null_vertex_d2": 0.75,
+    "null_vertex_d4": 0.9375,
+    "emergence_ratio": 0.8,
+    "emergence_is_null_ratio": true,
+    "three_generations_from_d2": 3,
+    "exotic_magic_perturbation": 2,
+    "qubit_ratios": {
+      "Q1_d2_d4": 0.8,
+      "Q2_d4_d7": 0.9448818897637795,
+      "Q3_d7_d11": 0.9926722032242306
+    },
+    "null_vertex_product": 0.6972911953926086,
+    "massless_at_d2": [
+      "photon",
+      "gluon",
+      "neutrinos (nearly)"
+    ]
+  },
+  "theorem": "Emergence threshold \u0394S*=0.800 = (null_d2)/(null_d4) = (3/4)/(15/16)",
+  "derived": [
+    "d\u00b2=2^d has exactly two solutions: d=2 and d=4",
+    "d=2 null vertex 3/4 \u2192 3 generations",
+    "Ratio (3/4)/(15/16) = 4/5 = tanh(ln(3)) = \u0394S*",
+    "Exotic magic \u00b12 = d=2 perturbation"
+  ],
+  "exploratory": [
+    "Neutrinos live at d=2 (only SU(2) interaction)",
+    "Cancelled = massless (not absent)",
+    "DM = partial d=2\u2192d=4 projection"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "script": "gap217_bounded_learning_architecture.py",
+  "status": "DERIVED + SPECIFICATION",
+  "tests": {
+    "passed": 33,
+    "failed": 0,
+    "total": 33
+  },
+  "architecture": {
+    "activation": "tanh",
+    "attention": "geometric softmax: tanh(QK^T/\u221ad)",
+    "heads": 13,
+    "embedding_dim": 52,
+    "layers": [
+      2,
+      10,
+      42,
+      170
+    ],
+    "learning_rate": "sech\u00b2(\u03c3) \u2014 derived, not tuned",
+    "composition": "M\u00f6bius: (a+b)/(1+ab)"
+  },
+  "five_laws": {
+    "law_1": "|\u0394S| < 1 \u2014 outputs bounded by tanh",
+    "law_2": "sech\u00b2 > 0 \u2014 always uncertain, never dogmatic",
+    "law_3": "1/2^d excluded \u2014 cannot observe own observer",
+    "law_4": "external verification required \u2014 G\u00f6del",
+    "law_5": "laws are mathematical, not institutional"
+  },
+  "safety_margins": {
+    "0.800 (current)": 0.3599999999999999,
+    "0.900": 0.18999999999999995,
+    "0.950": 0.09750000000000011,
+    "0.990": 0.019900000000000015,
+    "0.999": 0.0019990000000000025
+  },
+  "human_role": "provides axioms, redirects gradient, verifies consistency",
+  "key_result": "safety and capability are the SAME function (tanh/sech\u00b2)"
+}
