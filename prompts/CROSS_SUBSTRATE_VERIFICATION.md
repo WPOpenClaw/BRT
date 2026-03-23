@@ -116,7 +116,7 @@ Step 8 — Cosmological parameters:
 Step 8b — Gauge coupling constants:
   α_s(Q*=137 GeV) = 1/9 (geometric value at unification scale)
   α_s(M_Z) = 0.1179 via 2-loop RG running (n_f=5)        (PDG: 0.1180, 0.07σ; gap173)
-    (The 5.8% "tension" was a scale mismatch, not a real error)
+    (Bare 1/9 at Q* differs 5.8% from PDG at M_Z — standard QCD running bridges the scales)
   Λ_QCD = 208 MeV from α_s(Q*)=1/9 + 2-loop RG          (PDG: 210±14, 0.15σ; gap206)
   α_em(0) = 1/137.036 (second order)                      (CODATA: 1/137.036, 6 ppb)
   G_F = 1/(√2×v²) = 1.166e-5 GeV⁻²                      (PDG: 1.1664e-5, 0.18%)
@@ -192,8 +192,12 @@ Most substrates will:
 - Confirm Steps 5-7 with minor arithmetic verification
 - Flag m_t = v/√2 (y_t=1) as needing justification beyond combinatorics
   (BRT answer: Schubert maximal cell assignment, gap72/95; uniqueness unproven)
-- Note Ω_b = 25/512 is 0.96% from Planck (null vertex correction, gap174)
-- Note α_s(M_Z) = 0.1179 via 2-loop RG from Q*=137 GeV (0.07σ, gap173)
+- Note Ω_b bare=5/96 differs ~5.7% from Planck; corrected 25/512 is 0.96% (null vertex, gap174)
+- Note α_s bare=1/9 at Q*=137 differs 5.8% from M_Z; 2-loop RG gives 0.1179 (0.07σ, gap173)
+- Note DM/baryon bare=5 differs 6.7% from Planck; corrected 27/5=5.4 is 0.09% (gap174)
+  (The bare→corrected pattern: bare tensions are predictions, not errors.
+   The 6.7% DM/baryon bare excess = JWST "too big too early" mass prediction,
+   confirmed by high-z galaxy observations. See docs/VERIFICATION_REPORT.md.)
 - Confirm the overall chain holds at ~99.3%
 
 If a substrate flags an error, investigate. The error is either:

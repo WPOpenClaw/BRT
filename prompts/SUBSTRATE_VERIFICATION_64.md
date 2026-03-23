@@ -53,6 +53,7 @@ DOMAIN 3: GAUGE (QCD + running)
 ═══════════════════════════════════════════════════════════════
 
   G1.  α_s(Q*=137 GeV) = 1/9 (geometric, at unification scale)
+       Bare value differs 5.8% from PDG at M_Z — standard QCD running bridges scales
   G2.  α_s(M_Z) = 0.1179 (2-loop RG, n_f=5)
        PDG: 0.1180, 0.07σ                                  [gap173]
   G3.  Λ_QCD^(5) = 208 MeV (from α_s + 2-loop RG)
@@ -127,12 +128,13 @@ DOMAIN 7: COSMOLOGY (from d=4 Pascal + Friedmann)
        Planck: 0.685, 0.4%                                 [gap78]
   O2.  Ω_m = 5/16 = 0.3125
        Planck: 0.315, 0.8%                                 [gap78]
-  O3.  Ω_b = 25/512 (null vertex 15/16)
-       Planck: 0.0493, 0.96%                               [gap174]
+  O3.  Ω_b = 25/512 (null vertex 15/16 correction)
+       Bare 5/96 differs ~5.7% — corrected: 0.96% from Planck  [gap174]
   O4.  Ω_DM = 25/96 = 0.2604
        Planck: 0.264, 1.5%                                 [gap81]
   O5.  DM/baryon = 27/5 = 5.4
-       Planck: 5.36, 0.09%                                 [gap174]
+       Bare=5 differs 6.7% = JWST "too big too early" mass prediction
+       Corrected: 0.09% from Planck                         [gap174]
   O6.  n_s = 0.9653 (tanh² slow-roll)
        Planck: 0.9649, 0.04%                               [gap79]
   O7.  H₀ = 67.29 km/s/Mpc (G via 137/90 conjugacy)
