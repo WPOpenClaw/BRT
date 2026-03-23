@@ -9,18 +9,18 @@
     "total": 30
   },
   "discovery": {
-    "total_scripts_on_disk": 230,
+    "total_scripts_on_disk": 231,
     "registered_in_pipeline": 230,
-    "unregistered_count": 0,
-    "with_json_results": 230,
+    "unregistered_count": 1,
+    "with_json_results": 231,
     "without_json_results": 0,
     "missing_json_scripts": []
   },
   "harvest": {
-    "total_tests_passed": 4653,
-    "total_tests_total": 4653,
+    "total_tests_passed": 4681,
+    "total_tests_total": 4681,
     "pass_rate_pct": 100.0,
-    "unique_constants": 473
+    "unique_constants": 476
   },
   "consistency": {
     "constants_checked_multi_source": 32,
@@ -438,6 +438,12 @@
   },
   "holes": [
     {
+      "type": "unregistered",
+      "script": "gap198_fermion_mass_nogo.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
       "type": "conflict",
       "constant": "b1",
       "severity": "HIGH",
@@ -505,16 +511,16 @@
     }
   ],
   "holes_summary": {
-    "total": 11,
+    "total": 12,
     "HIGH": 11,
     "MEDIUM": 0,
-    "LOW": 0
+    "LOW": 1
   },
   "epistemic_quad": {
     "existence": {
       "manifest_scripts_found": 42,
       "manifest_total": 44,
-      "total_tests": 4653,
+      "total_tests": 4681,
       "pass_rate": 100.0
     },
     "uniqueness": {

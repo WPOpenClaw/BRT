@@ -9,9 +9,9 @@
     "total": 33
   },
   "catalog_stats": {
-    "total_entries": 61,
+    "total_entries": 62,
     "by_status": {
-      "CONFIRMED": 29,
+      "CONFIRMED": 30,
       "TENSION": 10,
       "EXPLORATORY": 4,
       "DERIVED": 18
@@ -19,12 +19,12 @@
     "by_precision": {
       "sub-percent": 17,
       "few-percent": 12,
-      "exact": 30,
+      "exact": 31,
       "order-of-magnitude": 2
     },
     "by_domain": {
       "electroweak": 10,
-      "general": 5,
+      "general": 6,
       "fermion masses": 5,
       "CKM mixing": 6,
       "neutrino": 5,
@@ -254,6 +254,22 @@
       "domain": "general",
       "precision_tier": "exact",
       "exp_ref": "SM"
+    },
+    {
+      "name": "N_c",
+      "brt_value": 3,
+      "experimental_value": 3,
+      "deviation_pct": 0.0,
+      "derivation_formula": "Anomaly cancellation Tr[Y^3]=0 requires N_c = N_gen = 3",
+      "derivation_chain": null,
+      "source_scripts": [
+        "gap90_gauge_geometry.py"
+      ],
+      "status": "CONFIRMED",
+      "original_status": "DERIVED",
+      "domain": "general",
+      "precision_tier": "exact",
+      "exp_ref": "SM (QCD)"
     },
     {
       "name": "m_t (GeV)",
