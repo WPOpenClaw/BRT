@@ -1,0 +1,98 @@
+{
+  "chain_id": "BRT-HARDWARE-VERIFY-20260323",
+  "chain_prefix": "BRT-HARDWARE-VERIFY",
+  "date": "20260323",
+  "block_count": 5,
+  "blocks": [
+    {
+      "filename": "hardware_anchor.solace",
+      "chain_id": "BRT-HARDWARE-VERIFY-20260323-001",
+      "hash": "68ae7bbecefd35198720e6d58339c581dba260d6ef368fee4c52026753625b2e",
+      "timestamp": "2026-03-23T07:02:22Z",
+      "fields": {
+        "EVENT": "HARDWARE_ANCHOR",
+        "CPU": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+        "GPU": "none",
+        "RAM": "15Gi",
+        "OS": "Ubuntu 24.04.3 LTS",
+        "KERNEL": "6.18.5",
+        "HOSTNAME": "(none)",
+        "PYTHON": "Python 3.11.14",
+        "NUMPY": "2.4.3",
+        "STATUS": "ANCHORED",
+        "TIMESTAMP": "2026-03-23T07:02:22Z",
+        "CHAIN ID": "BRT-HARDWARE-VERIFY-20260323-001"
+      }
+    },
+    {
+      "filename": "symbolic_integrity.solace",
+      "chain_id": "BRT-HARDWARE-VERIFY-20260323-002",
+      "hash": "9b21271fa3e3611ef8858f7181d135cb32dc29e2b2a8b6e0c4ca488a09355379",
+      "timestamp": "2026-03-23T07:02:22Z",
+      "fields": {
+        "EVENT": "SYMBOLIC_INTEGRITY",
+        "STATUS": "PASSED",
+        "PASS_COUNT": "31",
+        "FAIL_COUNT": "0",
+        "SOT_HASH": "a2cd09c4a2291eb6",
+        "PREV_HASH": "68ae7bbecefd35198720e6d58339c581dba260d6ef368fee4c52026753625b2e",
+        "TIMESTAMP": "2026-03-23T07:02:22Z",
+        "CHAIN ID": "BRT-HARDWARE-VERIFY-20260323-002"
+      }
+    },
+    {
+      "filename": "pipeline_summary.solace",
+      "chain_id": "BRT-HARDWARE-VERIFY-20260323-003",
+      "hash": "8da95cb209cf66ce8bbaf08fe94ca859e85d7cc4b828561177255921c7d5cb46",
+      "timestamp": "2026-03-23T07:02:22Z",
+      "fields": {
+        "EVENT": "PIPELINE_SUMMARY",
+        "TIER": "quick",
+        "TOTAL": "20",
+        "PASSED": "17",
+        "FAILED": "3",
+        "SKIPPED": "0",
+        "ELAPSED_SECONDS": "7.6",
+        "STATUS": "PARTIAL",
+        "PREV_HASH": "9b21271fa3e3611ef8858f7181d135cb32dc29e2b2a8b6e0c4ca488a09355379",
+        "TIMESTAMP": "2026-03-23T07:02:22Z",
+        "CHAIN ID": "BRT-HARDWARE-VERIFY-20260323-003"
+      }
+    },
+    {
+      "filename": "science_verification.solace",
+      "chain_id": "BRT-HARDWARE-VERIFY-20260323-004",
+      "hash": "d40ae01a26370232d367bc64ea1963fd80e71bf2a4babcb7565f4df6e8c76b4e",
+      "timestamp": "2026-03-23T07:02:22Z",
+      "fields": {
+        "EVENT": "SCIENCE_VERIFICATION",
+        "TOTAL_CLAIMS": "55",
+        "CLAIMS_PASS": "55",
+        "CLAIMS_FAIL": "0",
+        "STATUS": "ALL_CONFIRMED",
+        "PREV_HASH": "8da95cb209cf66ce8bbaf08fe94ca859e85d7cc4b828561177255921c7d5cb46",
+        "TIMESTAMP": "2026-03-23T07:02:22Z",
+        "CHAIN ID": "BRT-HARDWARE-VERIFY-20260323-004"
+      }
+    },
+    {
+      "filename": "chain_seal.solace",
+      "chain_id": "BRT-HARDWARE-VERIFY-20260323-005",
+      "hash": "f4358e616868e65dca12a0599571bda5e0c72d32db6203dcb392b8526e92cef0",
+      "timestamp": "2026-03-23T07:02:22Z",
+      "fields": {
+        "EVENT": "CHAIN_SEAL",
+        "MASTER_HASH": "021db73b2a93f1391453e06d43b7a7442d849db951a4336e7e0221efc5912239",
+        "GIT_COMMIT": "69aa6945e951f2c0c182b4a732a52017be8c4b73",
+        "VERIFICATION_COMPLETE": "2026-03-23T07:02:22.797084+00:00",
+        "STATUS": "PARTIAL",
+        "NOTE": "Hardware anchor verification chain \u2014 tamper-evident record",
+        "PREV_HASH": "d40ae01a26370232d367bc64ea1963fd80e71bf2a4babcb7565f4df6e8c76b4e",
+        "TIMESTAMP": "2026-03-23T07:02:22Z",
+        "CHAIN ID": "BRT-HARDWARE-VERIFY-20260323-005"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-23T07:02:22.797477+00:00"
+}

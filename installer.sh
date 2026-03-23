@@ -21,6 +21,8 @@ set -euo pipefail
 MODE="fast"
 INTERACTIVE=1
 FORCE_GPU=0
+VERIFY=0
+VERIFY_TIER="light"
 LOG="$HOME/BRT_install.log"
 
 while [[ $# -gt 0 ]]; do
@@ -30,6 +32,8 @@ while [[ $# -gt 0 ]]; do
     --uninstall) MODE="uninstall"; shift ;;
     --auto) INTERACTIVE=0; shift ;;
     --gpu) FORCE_GPU=1; shift ;;
+    --verify) VERIFY=1; shift ;;
+    --verify-tier) VERIFY=1; VERIFY_TIER="$2"; shift 2 ;;
     -h|--help)
       echo "Usage: ./installer.sh [--fast|--full|--uninstall] [--auto] [--gpu]"
       echo "  --fast       Only build components that are missing (default)"
@@ -37,6 +41,8 @@ while [[ $# -gt 0 ]]; do
       echo "  --uninstall  Remove all installed components (Julia, sl2cfoam, venv, CUDA artifacts)"
       echo "  --auto       Non-interactive mode (skip all prompts, code-only update)"
       echo "  --gpu        Force CUDA/GPU setup even without auto-detection (install JAX+CUDA, CUDA.jl)"
+      echo "  --verify     Run full verification chain after install (default tier: light)"
+      echo "  --verify-tier TIER  Run verification with specified tier (quick/light/all)"
       exit 0 ;;
     *) echo "Unknown option: $1"; exit 1 ;;
   esac
@@ -958,6 +964,30 @@ if [[ "$ERRORS" -gt 0 ]]; then
   log "Installer completed with $ERRORS errors — review $LOG"
 else
   log "All smoke tests passed."
+fi
+
+# -------------------------------------------------------------------
+# 10. Post-install verification chain (optional)
+# -------------------------------------------------------------------
+if [[ "$VERIFY" -eq 1 ]]; then
+  log ""
+  log "=============================================="
+  log "Step 10: Post-install verification chain"
+  log "=============================================="
+
+  VERIFY_ARGS="--tier $VERIFY_TIER --chunk 20"
+  if [[ "$INTERACTIVE" -eq 0 ]]; then
+    VERIFY_ARGS="$VERIFY_ARGS --auto --commit"
+  fi
+
+  if bash scripts/verify_and_chain.sh $VERIFY_ARGS; then
+    log "Verification chain: COMPLETE"
+  else
+    log "Verification chain: FAILED (some tests did not pass)"
+    log "  Results saved to public/results/"
+    log "  Review: cat public/results/BRT_HARDWARE_VERIFICATION.solace"
+    ERRORS=$((ERRORS+1))
+  fi
 fi
 
 echo

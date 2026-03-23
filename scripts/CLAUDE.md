@@ -11,15 +11,18 @@
 | `generate_context_cache.py` | Generates per-directory CLAUDE.md context files |
 | `rg_running.py` | Explicit RG flow from Q*=137 GeV to PDG scales (19/19 PASS) |
 | `reproducibility_manifest.py` | Generates JSON manifest of all 43 BRT observables |
+| `verify_and_chain.sh` | Hardware anchor: pipeline + science verify + SHA256 solace chain |
+| `build_master_chain.py` | Assembles master solace chain from verification outputs |
+| `verify_against_science.py` | Verifies all BRT claims against CODATA/PDG/Planck/NuFIT |
 
 ## Pipeline Tiers
 
-    python scripts/run_pipeline.py --tier quick       # fast scripts only (≤0.3 min each, ~6s total)
-    python scripts/run_pipeline.py --tier light       # 119 scripts (~40 min): gap1-105 + derive_mstar + constraint_analysis
+    python scripts/run_pipeline.py --tier quick       # fast scripts only (≤0.3 min each, ~6s total, 125 scripts)
+    python scripts/run_pipeline.py --tier light       # 222 scripts (~40 min): gap1-198 + derive_mstar + utilities
     python scripts/run_pipeline.py --tier moderate    # 6 scripts (~44 min): gap6,8,14,15,31b,31f
     python scripts/run_pipeline.py --tier heavy       # 3 scripts (~96 min): gap5,7,19
     python scripts/run_pipeline.py --tier sl2cfoam    # 4 scripts (~45 min): gap16 Julia bridge + GPU validation + analysis + gap17 (needs Julia + sl2cfoam-next)
-    python scripts/run_pipeline.py --tier all         # light+moderate+heavy (128 scripts, excludes sl2cfoam)
+    python scripts/run_pipeline.py --tier all         # light+moderate+heavy (231 scripts, excludes sl2cfoam)
     python scripts/run_pipeline.py --tier light --verify  # run tier then test_mstar_propagator + verify_all_claims
     python scripts/run_pipeline.py --gap gap1 gap7    # specific scripts
     python scripts/run_pipeline.py --tier heavy --cuda # force GPU mode for GPU-capable scripts (gap5,7,19)
