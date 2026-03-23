@@ -1,28 +1,47 @@
 {
   "script": "gap198_fermion_mass_nogo",
-  "domain": "particle physics + algebraic geometry + uniqueness proof",
-  "tier": "light",
+  "title": "Fermion Mass Uniqueness No-Go + Emergence Exactness",
   "status": "DERIVED",
-  "passed": 28,
-  "failed": 0,
-  "total": 28,
-  "results": {
-    "emergence_threshold": 0.8,
+  "domain": "particle physics + projective geometry + no-go theorem",
+  "tests": {
+    "total": 53,
+    "passed": 53,
+    "failed": 0
+  },
+  "key_results": {
+    "emergence_exact": "\u0394S* = tanh(ln(3)) = 4/5 = 0.800",
+    "sigma_star": "atanh(4/5) = ln(3)",
+    "poincare_metric": "625/81",
+    "confinement": "d\u00b2=9\u22602^d=8 at d=3",
+    "closure": "d\u00b2=16=2^d at d=4",
+    "gluons": "q\u00b2-1 = 8",
+    "casimir": [
+      0,
+      3,
+      36,
+      351
+    ],
+    "permutations_tested": 24,
+    "survivors": 1,
     "canonical_assignment": [
       1,
       4,
       13,
       40
     ],
-    "permutations_tested": 24,
-    "survivors": 1,
-    "casimir_eigenvalues": [
-      0,
+    "canonical_score": 0.006535479013095799,
+    "q_tested": [
+      2,
       3,
-      36,
-      351
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      13
     ],
     "q_unique": 3,
-    "no_go": "Fermion mass assignment on PG(3,F_3) is UNIQUE"
+    "nogo_statement": "Fermion mass assignment on PG(3,F_3) is UNIQUE"
   }
 }
