@@ -1,0 +1,361 @@
+{
+  "script": "gap202_geometric_binary",
+  "title": "Compressed Geometric Binary \u2014 Self-Verifying Truth Engine",
+  "status": "DERIVED",
+  "domain": "foundations/geometric-compression",
+  "binary": {
+    "v": "1.0.0",
+    "s": [
+      4,
+      3
+    ],
+    "ax": [
+      "|dS|<1",
+      "dS(a+b)=tanh(atanh(a)+atanh(b))",
+      "ds2=Poincare(unique)"
+    ],
+    "r": {
+      "Ng": "C(d,2)//2",
+      "ng": "PG-1",
+      "fg": "2**d",
+      "ia": "C(2**d+1,2)+1",
+      "iap": "137+9/250",
+      "s2w": "q/PG",
+      "als": "1/q**2",
+      "vh": "F(d)*C(d+1,2)+C(d,2)",
+      "he": "C(d+1,2)*C(d,2)",
+      "OL": "(PG-2)/2**d",
+      "Ob": "25/512",
+      "OD": "135/512",
+      "DB": "q**3/5",
+      "ns": "1-2/(C(d+1,2)*C(d,2))",
+      "rt": "0.0035",
+      "H0": "67.29",
+      "Z": "118",
+      "tQ": "0",
+      "s13": "1/C(C(d+1,2),2)",
+      "s23": "15/26",
+      "dC": "pi+4*pi/39"
+    },
+    "g": {
+      "A": [
+        7,
+        8
+      ],
+      "B": [
+        5,
+        6
+      ],
+      "C": [
+        9,
+        8
+      ],
+      "br": [
+        2,
+        3
+      ],
+      "em": [
+        4,
+        5
+      ],
+      "pt": [
+        8,
+        15
+      ],
+      "nv": [
+        15,
+        16
+      ]
+    },
+    "an": {
+      "1a": [
+        9,
+        "anchors"
+      ]
+    },
+    "a": {
+      "iap": [
+        137.035999084,
+        "CODATA2022",
+        0.001
+      ],
+      "s2w": [
+        0.23122,
+        "PDG2024",
+        0.5
+      ],
+      "Ng": [
+        3,
+        "SM",
+        0.01
+      ],
+      "vh": [
+        246.22,
+        "PDG2024",
+        0.15
+      ],
+      "OL": [
+        0.6847,
+        "Planck2018",
+        0.5
+      ],
+      "Ob": [
+        0.0493,
+        "Planck2018",
+        1.5
+      ],
+      "OD": [
+        0.2607,
+        "Planck2018",
+        1.5
+      ],
+      "ns": [
+        0.9649,
+        "Planck2018",
+        0.3
+      ],
+      "H0": [
+        67.36,
+        "Planck2018",
+        0.15
+      ],
+      "t12": [
+        33.41,
+        "NuFIT6.0",
+        0.3
+      ],
+      "t13": [
+        8.54,
+        "NuFIT6.0",
+        0.5
+      ],
+      "t23": [
+        49.26,
+        "NuFIT6.0",
+        0.6
+      ],
+      "dC": [
+        197.0,
+        "NuFIT6.0",
+        1.5
+      ],
+      "Z": [
+        118,
+        "IUPAC",
+        0.01
+      ],
+      "tQ": [
+        0,
+        "Experiment",
+        0.01
+      ],
+      "als": [
+        0.1111,
+        "BRT_Qstar",
+        1.0
+      ],
+      "DB": [
+        5.355,
+        "Planck2018",
+        1.5
+      ]
+    }
+  },
+  "binary_sha256": "a16fa041c6f5b105dc4b57006859902b9ce9dd3e41789b779b38916cb6c51e6f",
+  "binary_json_bytes": 1068,
+  "binary_b85_bytes": 1335,
+  "binary_b85": "dm>>XI(s5SLLxd_H7+wXH7p`fY+-I=Ycen~I3g@DE;U^&B1kYII$Jh3E;BYPB2a8$ZewdQFflkHEHExHHC-$sPG=%ITQe*oQ%xc)FfK4LT`VF`L?Sv{FfKASFgGkBP;6mtV{0-nF*qVDF)lS-EFw=#B05_zE;cwcH!LDhY+-I=Ycen~I3g@CE;U^&B2Qu>I$JO<Ff=(cEFw^BVQyn<GB7bXA}ld3HC-$sS|U1IF)=tSB1u(HK|>-eFfK4LT`VGDY;z(yTQDv$F)=YLB0^GBUr}>(VR9lYF)lD&EFxq>B05_!IX5maEFw;IMoCmQE-)f2F)lS-EFx)Pa3VTeF*7$VFf%ndIXN&mG%O-RPeegfK{7BhG9oN6E-)}LT`VGQb0RuhFfKVZG&w9HP;6mtV{0-nF*qVDFfKD)EFyC<cOp7lFfKAPF)}hNB2Yv}GB7eUA}la2HC-$sbTKj_I$JX{E;KPLB2INiNmMp2Fd{54E;C&$B6Kk`B05_*E;TePB2INiNmMp2Fd{54E;U^&B6Kn{B05_%IW96bEFw;IMoCmQE-)f2FfKM-EFyGKB05_zEFwjCaAk67ZDnqBA}la2Ffm;$B6esZI$JU{HZC$UEFw@uM=~%nG$Jf8E-^J-eJmnjZX!B+A~9hiI$Jp`B4KW0Xm4_JB3*qfB4KzUI$I)qWK(=RF(ND?WK$?%D`F`<bYX62C}DJAZfGcBDJx-gVQy$BVks#iEFxrcGCfdlX>Ma-a%CuWZfS9KWho+EEFxzjI(s5PB05_)EI3^(B0?fMTQw{;T`VF)B05_+EI3^(B4TnPI$JU<GhHkqWo;rlTQn>+T`VGQb|N}kF*PhPHeD<taC9O%TR1E+HC=ryB61=+dm=<aB03^*Dk?KCH6kn`NH8KgA~rWJGC3kFB2H%_IwC_TWGpf%FE278EFw=tB03^5Gc_+YF)|`7B2P>rIwB}gM=dfbFET1BWFjmgPhuiEA~H2EH8C<GEFxMWIwCPKI3g?}VQh0EIwCPIaVjb@A}k_gLn1mNaA_+vDsX8pGdUtGB4%eIIwCSEDr6!oB4}kIIwC_TWGgW&GASxUC}b=$DIzQ)X<;HdB10%LDk@|vF)T7ED={K0B57f8B03^5GdC+aFETYSA}k_qXCgWxP)98>A}k_qb0Rt-F)cDLC_^Y@D={oGDJnxKWGpf%DIzQ)a&#g(A}}s6Ff%nGEFyC;Ga@=7F)u?XLnve`F)T7EEHWt~EFyC<Ga@=7F*PqTHX<w{b24`#IwEl|P)8yxB6LwAIwCM4EFyMjB03^QC}b%rLnve`F)T7ED?=z`EHWt~eJmn#B05_%EHhm!B6cD=A~7y7E-)f}",
+  "binary_tokens_est": 267,
+  "computed": {
+    "N_gen": 3,
+    "n_gauge_bosons": 12,
+    "fermion_states/gen": 16,
+    "1/alpha_zeroth": 137,
+    "1/alpha_precise": 137.036,
+    "sin2_theta_W": 0.23076923076923078,
+    "alpha_s_Qstar": 0.1111111111111111,
+    "v_higgs_GeV": 246,
+    "hierarchy_exponent": 60,
+    "Omega_Lambda": 0.6875,
+    "Omega_b": 0.048828125,
+    "Omega_DM": 0.263671875,
+    "DM_baryon_ratio": 5.4,
+    "n_s": 0.9666666666666667,
+    "r_tensor": 0.0035,
+    "H0_km_s_Mpc": 67.29,
+    "Z_periodic_table": 118,
+    "theta_QCD": 0,
+    "sin2_theta_13": 0.022222222222222223,
+    "sin2_theta_23": 0.5769230769230769,
+    "delta_CP_rad": 198.46153846153845,
+    "theta_12_deg": 33.35104527233295,
+    "theta_13_deg": 8.573104999445892,
+    "theta_23_deg": 49.424941549214516,
+    "sigma_star": 1.0986122886681098,
+    "delta_S": 0.8
+  },
+  "anchors_verified": 17,
+  "anchors_total": 17,
+  "tests": {
+    "passed": 31,
+    "failed": 0,
+    "total": 31
+  },
+  "results": [
+    {
+      "test": "d=4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "q=3=d-1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "|PG(2,F\u2083)|=13",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "13 lines",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Row sums all 4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Col sums all 4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Schubert cells [1,3,9] sum=13",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Schubert 1+3+9=13",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Eigenvalues {4,\u00b1\u221a3}",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Trace = q+1 = 4",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u03c3*=ln(q)=ln(3)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u0394S=tanh(\u03c3*)=4/5 EXACT",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "21 derivation rules",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "17 verification anchors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "7 glyphs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "3 axioms",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All 17 anchors verified",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Compact JSON < 2048 bytes (1068)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Under 5k tokens (~267)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "SHA256 deterministic",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Base85 roundtrip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Chunk split/reassemble",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Deterministic serialize",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Pure stdlib (no numpy)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Bridge glyph = 2/3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Null vertex = 15/16",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "1/\u03b1=137 (zeroth)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "1/\u03b1=137.036 (precise)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "sin\u00b2\u03b8_W=3/13",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "v=246 GeV",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "\u03a9_\u039b=11/16",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}
