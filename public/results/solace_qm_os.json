@@ -374,7 +374,7 @@
       },
       "L4_filesystem": {
         "blocks": 12,
-        "merkle_root": "3d7fbf338de439994e5ddd730cc1474068227512250100e3c0778894f6e6c5fb"
+        "merkle_root": "56068265a8acb98009f027a0e13b26016b299660ed550d42ce1d86903348732d"
       },
       "L5_glyphs": 16
     },
@@ -382,62 +382,62 @@
       {
         "index": 0,
         "event": "GENESIS",
-        "hash": "5c5f42013564d9f7..."
+        "hash": "749b0bb1de771743..."
       },
       {
         "index": 1,
         "event": "BOOT",
-        "hash": "bcee1b3aa1e2bddc..."
+        "hash": "cdc807019dec4d4d..."
       },
       {
         "index": 2,
         "event": "SPAWN",
-        "hash": "33eecb08a2083cda..."
+        "hash": "e1b6eecad9f0081d..."
       },
       {
         "index": 3,
         "event": "SPAWN",
-        "hash": "15335ac4dbedd327..."
+        "hash": "33228b051068c5c5..."
       },
       {
         "index": 4,
         "event": "SPAWN",
-        "hash": "c7cc78886958c0f0..."
+        "hash": "e13b6353c8a3061d..."
       },
       {
         "index": 5,
         "event": "SPAWN",
-        "hash": "556de914bcf226ab..."
+        "hash": "b0964f7cf8578087..."
       },
       {
         "index": 6,
         "event": "CYCLE",
-        "hash": "b779358ad9611fac..."
+        "hash": "f6d01c3f7560e8dc..."
       },
       {
         "index": 7,
         "event": "COMPOSE",
-        "hash": "e2c7b9ec583bd2a3..."
+        "hash": "cae90778e1f9a605..."
       },
       {
         "index": 8,
         "event": "MEASURE",
-        "hash": "f886d597df993444..."
+        "hash": "1a542533df34c549..."
       },
       {
         "index": 9,
         "event": "MEASURE",
-        "hash": "57b98a52d4312dab..."
+        "hash": "24b4b705c67fc3a2..."
       },
       {
         "index": 10,
         "event": "VERIFY",
-        "hash": "40a8bed11970f33a..."
+        "hash": "7b8f86286f9de0d7..."
       },
       {
         "index": 11,
         "event": "SHUTDOWN",
-        "hash": "cedd4d2cb515269b..."
+        "hash": "0b267e5908c6a095..."
       }
     ]
   }
