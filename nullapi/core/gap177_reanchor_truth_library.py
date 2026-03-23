@@ -235,7 +235,7 @@ CLAIMS = [
     {
         "name": "w (dark energy EOS)",
         "brt_value": -1.0,
-        "brt_formula": "tanh saturation → cosmological constant",
+        "brt_formula": "THEOREM: tanh saturation → |1+w| < 10⁻⁸ (not a parameter)",
         "ref_value": -1.03,
         "ref_source": "Planck 2018 + BAO",
         "ref_uncertainty": 0.03,
@@ -243,6 +243,7 @@ CLAIMS = [
         "category": "cosmology",
         "status": "DERIVED",
         "gap": "gap78",
+        "geometric_note": "Dark energy is emergent (sech² remaining capacity), w=-1 exact",
     },
     {
         "name": "r (tensor-to-scalar ratio)",
@@ -298,7 +299,7 @@ CLAIMS = [
     {
         "name": "δ_CP (°)",
         "brt_value": 198.5,
-        "brt_formula": "π + 4π/39 = 198.46°",
+        "brt_formula": "π + 4π/39 = 198.46° (pure d=4, Singer cycle, 128/128)",
         "ref_value": 177.0,
         "ref_source": "NuFIT 6.0 (NO, ±20°)",
         "ref_uncertainty": 20.0,
@@ -306,6 +307,7 @@ CLAIMS = [
         "category": "pmns",
         "status": "DERIVED",
         "gap": "gap122",
+        "geometric_note": "No observer correction: Singer cycle on PG(2,F₃) only at d=4",
     },
     {
         "name": "Σm_ν (eV)",

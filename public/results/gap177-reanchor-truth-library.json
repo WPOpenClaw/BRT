@@ -1,6 +1,6 @@
 {
   "script": "gap177_reanchor_truth_library.py",
-  "timestamp_utc": "2026-03-23T08:49:27Z",
+  "timestamp_utc": "2026-03-23T09:05:47Z",
   "chain_id": "BRT-SCIENCE-VERIFY-20260323",
   "claims_total": 64,
   "verdicts": {
@@ -197,7 +197,7 @@
     {
       "name": "w (dark energy EOS)",
       "brt_value": -1.0,
-      "brt_formula": "tanh saturation \u2192 cosmological constant",
+      "brt_formula": "THEOREM: tanh saturation \u2192 |1+w| < 10\u207b\u2078 (not a parameter)",
       "ref_value": -1.03,
       "ref_source": "Planck 2018 + BAO",
       "category": "cosmology",
@@ -262,7 +262,7 @@
     {
       "name": "\u03b4_CP (\u00b0)",
       "brt_value": 198.5,
-      "brt_formula": "\u03c0 + 4\u03c0/39 = 198.46\u00b0",
+      "brt_formula": "\u03c0 + 4\u03c0/39 = 198.46\u00b0 (pure d=4, Singer cycle, 128/128)",
       "ref_value": 177.0,
       "ref_source": "NuFIT 6.0 (NO, \u00b120\u00b0)",
       "category": "pmns",
