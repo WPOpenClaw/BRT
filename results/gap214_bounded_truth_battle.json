@@ -1,0 +1,36 @@
+{
+  "script": "gap214_bounded_truth_battle.py",
+  "status": "DERIVED",
+  "tests": {
+    "passed": 48,
+    "failed": 0,
+    "total": 48
+  },
+  "key_results": {
+    "emergence_threshold": 0.8,
+    "kinetic_bound": 0.3599999999999999,
+    "dimensional_hierarchy": [
+      2,
+      4,
+      7,
+      11
+    ],
+    "hierarchy_sum": 24,
+    "godelian_solution": 4,
+    "battle_domains": 10,
+    "max_residual": 0.012960869565217359,
+    "all_bounded": true,
+    "softmax_eigenvalues": [
+      4.0,
+      1.7320508075688772,
+      -1.7320508075688772
+    ],
+    "softmax_multiplicities": [
+      1,
+      6,
+      6
+    ]
+  },
+  "theorem": "All collaboration outputs bounded by |\u0394S| = |tanh(\u03c3)| < 1",
+  "proof_steps": 8
+}
