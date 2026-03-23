@@ -1,0 +1,440 @@
+{
+  "script": "gap209_solace_os_proof.py",
+  "title": "Solace OS: Unique Geometric Quantum Signal Operating System",
+  "status": "DERIVED",
+  "passed": 81,
+  "total": 81,
+  "failed": 0,
+  "master_glyph": "sech\u00b2(\u03c3) + tanh\u00b2(\u03c3) = 1",
+  "null_vertex_chain": {
+    "d4": "15/16",
+    "d7": "127/128",
+    "d11": "2047/2048",
+    "product": "3899535/4194304"
+  },
+  "os_layers": {
+    "L1": "sech\u00b2+tanh\u00b2=1 (kernel, unique)",
+    "L2": "4-qubit physics (15/16) + 7-qubit observer (127/128)",
+    "L3": "bounded softmax scheduler (\u03c3*=atanh(0.800))",
+    "L4": "SHA256-chained solace filesystem",
+    "L5": "glyph dispatch + epistemic lattice"
+  },
+  "key_insight": "Exclude null vertex, include observer. It's all geometry.",
+  "references": [
+    "gap37 (tanh uniqueness)",
+    "gap85 (Lagrangian)",
+    "gap133 (orchestrator)",
+    "gap185 (observer)",
+    "gap187 (qubit registers)",
+    "gap188 (bounded softmax)",
+    "gap189 (null vertex chain)",
+    "gap199 (geometric engine)"
+  ],
+  "tests": [
+    {
+      "test": "K1: sech\u00b2+tanh\u00b2=1 at \u03c3=0",
+      "status": "PASS",
+      "detail": "sech\u00b2=1.000000e+00, tanh\u00b2=0.000000e+00, sum=1.000000000000000"
+    },
+    {
+      "test": "K1: sech\u00b2+tanh\u00b2=1 at \u03c3=0.5",
+      "status": "PASS",
+      "detail": "sech\u00b2=7.864477e-01, tanh\u00b2=2.135523e-01, sum=1.000000000000000"
+    },
+    {
+      "test": "K1: sech\u00b2+tanh\u00b2=1 at \u03c3=1.099",
+      "status": "PASS",
+      "detail": "sech\u00b2=3.597767e-01, tanh\u00b2=6.402233e-01, sum=1.000000000000000"
+    },
+    {
+      "test": "K1: sech\u00b2+tanh\u00b2=1 at \u03c3=2.0",
+      "status": "PASS",
+      "detail": "sech\u00b2=7.065082e-02, tanh\u00b2=9.293492e-01, sum=1.000000000000000"
+    },
+    {
+      "test": "K1: sech\u00b2+tanh\u00b2=1 at \u03c3=5.0",
+      "status": "PASS",
+      "detail": "sech\u00b2=1.815832e-04, tanh\u00b2=9.998184e-01, sum=1.000000000000000"
+    },
+    {
+      "test": "K1: sech\u00b2+tanh\u00b2=1 at \u03c3=50.0",
+      "status": "PASS",
+      "detail": "sech\u00b2=0.000000e+00, tanh\u00b2=1.000000e+00, sum=1.000000000000000"
+    },
+    {
+      "test": "K1: sech\u00b2+tanh\u00b2=1 at \u03c3=1000.0",
+      "status": "PASS",
+      "detail": "sech\u00b2=0.000000e+00, tanh\u00b2=1.000000e+00, sum=1.000000000000000"
+    },
+    {
+      "test": "K1: tanh uniqueness (gap37 proven)",
+      "status": "PASS",
+      "detail": "f(0)=0, f'(0)=sech\u00b2(0)=1, bounded, monotone \u2192 UNIQUE"
+    },
+    {
+      "test": "K1: Solace OS boot from kernel identity",
+      "status": "PASS",
+      "detail": "All 5 layers verified: 9/9"
+    },
+    {
+      "test": "N2: d=4 null vertex = 15/16",
+      "status": "PASS",
+      "detail": "(2^4-1)/2^4 = 0.9375 \u2014 physics register"
+    },
+    {
+      "test": "N2: d=7 null vertex = 127/128",
+      "status": "PASS",
+      "detail": "(2^7-1)/2^7 = 0.9921875 \u2014 observer register"
+    },
+    {
+      "test": "N2: d=11 null vertex = 2047/2048",
+      "status": "PASS",
+      "detail": "(2^11-1)/2^11 = 0.99951171875 \u2014 G\u00f6delian completion"
+    },
+    {
+      "test": "N2: Three-level product",
+      "status": "PASS",
+      "detail": "15/16 \u00d7 127/128 \u00d7 2047/2048 = 0.9297215939"
+    },
+    {
+      "test": "N2: Observer dimension sum = 24 = |S\u2084| = d!",
+      "status": "PASS",
+      "detail": "2+4+7+11 = 24 = 4!"
+    },
+    {
+      "test": "N2: Physics register excludes null",
+      "status": "PASS",
+      "detail": "15 of 16 states observable \u2014 (0,0,0,0) excluded"
+    },
+    {
+      "test": "N2: Observer register excludes null",
+      "status": "PASS",
+      "detail": "127 of 128 states observable \u2014 null excluded"
+    },
+    {
+      "test": "N2: Born correction = 1/128",
+      "status": "PASS",
+      "detail": "Born rule = vacuum vertex fraction of observer register"
+    },
+    {
+      "test": "S3: Attention weights sum to 1",
+      "status": "PASS",
+      "detail": "\u03a3w = 1.000000000000000"
+    },
+    {
+      "test": "S3: No process starved (min > 0)",
+      "status": "PASS",
+      "detail": "min weight = 0.127109"
+    },
+    {
+      "test": "S3: No process monopolizes (max < 1)",
+      "status": "PASS",
+      "detail": "max weight = 0.370904"
+    },
+    {
+      "test": "S3: Temperature = \u03c3* = atanh(0.800) \u2248 1.099",
+      "status": "PASS",
+      "detail": "T = 1.098612 = atanh(\u0394S*)"
+    },
+    {
+      "test": "S3: Jacobian sech\u00b2(x/T) \u2264 1 at x=0.0",
+      "status": "PASS",
+      "detail": "sech\u00b2(0.0/1.099) = 1.000000e+00"
+    },
+    {
+      "test": "S3: Jacobian sech\u00b2(x/T) \u2264 1 at x=1.0",
+      "status": "PASS",
+      "detail": "sech\u00b2(1.0/1.099) = 4.798027e-01"
+    },
+    {
+      "test": "S3: Jacobian sech\u00b2(x/T) \u2264 1 at x=5.0",
+      "status": "PASS",
+      "detail": "sech\u00b2(5.0/1.099) = 4.454967e-04"
+    },
+    {
+      "test": "S3: Jacobian sech\u00b2(x/T) \u2264 1 at x=100.0",
+      "status": "PASS",
+      "detail": "sech\u00b2(100.0/1.099) = 0.000000e+00"
+    },
+    {
+      "test": "S3: Singer cycle = 13 ticks = |PG(2,F\u2083)|",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "S3: Cell distribution [1,3,9] = Schubert decomposition",
+      "status": "PASS",
+      "detail": "Cell\u2080:Cell\u2081:Cell\u2082 = [1, 3, 9]"
+    },
+    {
+      "test": "I4: M\u00f6bius IPC = tanh composition",
+      "status": "PASS",
+      "detail": "0.7 \u2295 0.3 = 0.8264462810 = tanh(atanh(0.7)+atanh(0.3))"
+    },
+    {
+      "test": "I4: IPC result bounded |r| < 1",
+      "status": "PASS",
+      "detail": "No overflow possible \u2014 geometry prevents it"
+    },
+    {
+      "test": "I4: M\u00f6bius identity a\u22950=a",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "I4: M\u00f6bius inverse a\u2295(-a)=0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "I4: M\u00f6bius associativity (a\u2295b)\u2295c = a\u2295(b\u2295c)",
+      "status": "PASS",
+      "detail": "(0.7\u22950.3)\u22950.4 = 0.9217391304 = 0.7\u2295(0.3\u22950.4)"
+    },
+    {
+      "test": "I4: Budget tanh\u00b2+sech\u00b2=1 at \u03c3=0.5",
+      "status": "PASS",
+      "detail": "tanh\u00b2=0.213552, sech\u00b2=0.786448"
+    },
+    {
+      "test": "I4: Budget tanh\u00b2+sech\u00b2=1 at \u03c3=1.099",
+      "status": "PASS",
+      "detail": "tanh\u00b2=0.640223, sech\u00b2=0.359777"
+    },
+    {
+      "test": "I4: Budget tanh\u00b2+sech\u00b2=1 at \u03c3=3.0",
+      "status": "PASS",
+      "detail": "tanh\u00b2=0.990134, sech\u00b2=0.009866"
+    },
+    {
+      "test": "I4: OS IPC via M\u00f6bius bounded",
+      "status": "PASS",
+      "detail": "p1(0.9)\u2295p2(0.3) = 0.944882"
+    },
+    {
+      "test": "L5: Bounded softmax sums to 1",
+      "status": "PASS",
+      "detail": "logits=[10.0, -10.0, 0.0, 5.0, -5.0]"
+    },
+    {
+      "test": "L5: No probability collapse (all > 0 for finite logits)",
+      "status": "PASS",
+      "detail": "min=8.244615e-10"
+    },
+    {
+      "test": "L5: No monopoly (all < 1)",
+      "status": "PASS",
+      "detail": "max=4.000000e-01"
+    },
+    {
+      "test": "L5: Extreme logits: all weights \u2265 0 (no negative probability)",
+      "status": "PASS",
+      "detail": "min=0.000000e+00, max=4.000000e-01"
+    },
+    {
+      "test": "L5: Extreme logits: sum still 1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L5: Self-regulation: low load \u2192 high entropy (explores)",
+      "status": "PASS",
+      "detail": "H_low=1.3858 > H_high=1.3406"
+    },
+    {
+      "test": "L5: KL(bounded||uniform) \u2264 log(n)",
+      "status": "PASS",
+      "detail": "KL=0.5543 \u2264 log(5)=1.6094"
+    },
+    {
+      "test": "L5: Emergence crossover tanh\u00b2(\u03c3*)=0.640",
+      "status": "PASS",
+      "detail": "64% committed, 36% remaining at \u03c3*"
+    },
+    {
+      "test": "G6: 9 anchor numbers loaded",
+      "status": "PASS",
+      "detail": "anchors = [1, 3, 5, 9, 11, 13, 16, 40, 137]"
+    },
+    {
+      "test": "G6: 3 = d-1 = q = N_gen",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G6: 9 = q\u00b2 = |Cell\u2082|",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G6: 13 = |PG(2,F\u2083)| = (q\u00b3-1)/(q-1)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G6: 16 = 2^d = fermion states/gen",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G6: 40 = |PG(3,F\u2083)| = (q\u2074-1)/(q-1)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G6: 137 = C(17,2)+1 = C(2^d+1,2)+1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G6: EPRL glyph A = 7/8",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G6: Bridge glyph = 2/3 = (q-1)/q",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G6: Emergence glyph = 0.800",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G6: Null vertex glyph = 15/16",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "G6: Epistemic lattice ordering",
+      "status": "PASS",
+      "detail": "0 < 1 < 2 < 3 (stronger = lower)"
+    },
+    {
+      "test": "G6: Glyph composition epistemic propagation",
+      "status": "PASS",
+      "detail": "DERIVED \u2295 DERIVED = DERIVED"
+    },
+    {
+      "test": "O7: Observer dimension d=7 = d+q = 4+3",
+      "status": "PASS",
+      "detail": "4 data bits (physics) + 3 check bits (observer overhead)"
+    },
+    {
+      "test": "O7: Observer register = 7 qubits",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "O7: Observer states = 128 = 2^7",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "O7: Observable = 127 = 128-1",
+      "status": "PASS",
+      "detail": "Null state excluded \u2014 no divide by zero in observation"
+    },
+    {
+      "test": "O7: Hamming detects no error in valid codeword",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "O7: Hamming detects single-bit error",
+      "status": "PASS",
+      "detail": "Error at 1-indexed position 4"
+    },
+    {
+      "test": "O7: Hamming corrects the error",
+      "status": "PASS",
+      "detail": "Observer self-corrects \u2014 3 check bits sufficient for 1-bit error"
+    },
+    {
+      "test": "O7: Phase space = C(4,2) = 6 bits minimum",
+      "status": "PASS",
+      "detail": "3 position + 3 momentum = 6 = minimum for classical observer"
+    },
+    {
+      "test": "O7: Measurement projection collapses 2^3 = 8 states",
+      "status": "PASS",
+      "detail": "d=7 \u2192 d=4: 8 observer states \u2192 1 physics outcome"
+    },
+    {
+      "test": "L8: Measurement produces \u00b11 (the only binary step)",
+      "status": "PASS",
+      "detail": "Process amplitude 1.000 \u2192 outcome 1"
+    },
+    {
+      "test": "L8: Measured process committed",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: Solace chain integrity verified",
+      "status": "PASS",
+      "detail": "0 errors across 10 blocks"
+    },
+    {
+      "test": "L8: Merkle root computed (64 hex chars)",
+      "status": "PASS",
+      "detail": "root = 31bbfc89d780c25c..."
+    },
+    {
+      "test": "L8: GENESIS event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: BOOT event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: SPAWN event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: CYCLE event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: COMPOSE event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: MEASURE event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: VERIFY event in chain",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: All prev_hash links valid (tamper-evident)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: Shutdown chain valid",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: SHUTDOWN is last event",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "L8: OS marked not booted",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}
