@@ -23,6 +23,7 @@
       "s2w": "q/PG",
       "als": "1/q**2",
       "vh": "F(d)*C(d+1,2)+C(d,2)",
+      "vho": "2*(2**(d+3)-1)-2**(d-1)",
       "he": "C(d+1,2)*C(d,2)",
       "OL": "(PG-2)/2**d",
       "Ob": "25/512",
@@ -161,11 +162,11 @@
       ]
     }
   },
-  "binary_sha256": "a16fa041c6f5b105dc4b57006859902b9ce9dd3e41789b779b38916cb6c51e6f",
-  "binary_json_bytes": 1068,
-  "binary_b85_bytes": 1335,
-  "binary_b85": "dm>>XI(s5SLLxd_H7+wXH7p`fY+-I=Ycen~I3g@DE;U^&B1kYII$Jh3E;BYPB2a8$ZewdQFflkHEHExHHC-$sPG=%ITQe*oQ%xc)FfK4LT`VF`L?Sv{FfKASFgGkBP;6mtV{0-nF*qVDF)lS-EFw=#B05_zE;cwcH!LDhY+-I=Ycen~I3g@CE;U^&B2Qu>I$JO<Ff=(cEFw^BVQyn<GB7bXA}ld3HC-$sS|U1IF)=tSB1u(HK|>-eFfK4LT`VGDY;z(yTQDv$F)=YLB0^GBUr}>(VR9lYF)lD&EFxq>B05_!IX5maEFw;IMoCmQE-)f2F)lS-EFx)Pa3VTeF*7$VFf%ndIXN&mG%O-RPeegfK{7BhG9oN6E-)}LT`VGQb0RuhFfKVZG&w9HP;6mtV{0-nF*qVDFfKD)EFyC<cOp7lFfKAPF)}hNB2Yv}GB7eUA}la2HC-$sbTKj_I$JX{E;KPLB2INiNmMp2Fd{54E;C&$B6Kk`B05_*E;TePB2INiNmMp2Fd{54E;U^&B6Kn{B05_%IW96bEFw;IMoCmQE-)f2FfKM-EFyGKB05_zEFwjCaAk67ZDnqBA}la2Ffm;$B6esZI$JU{HZC$UEFw@uM=~%nG$Jf8E-^J-eJmnjZX!B+A~9hiI$Jp`B4KW0Xm4_JB3*qfB4KzUI$I)qWK(=RF(ND?WK$?%D`F`<bYX62C}DJAZfGcBDJx-gVQy$BVks#iEFxrcGCfdlX>Ma-a%CuWZfS9KWho+EEFxzjI(s5PB05_)EI3^(B0?fMTQw{;T`VF)B05_+EI3^(B4TnPI$JU<GhHkqWo;rlTQn>+T`VGQb|N}kF*PhPHeD<taC9O%TR1E+HC=ryB61=+dm=<aB03^*Dk?KCH6kn`NH8KgA~rWJGC3kFB2H%_IwC_TWGpf%FE278EFw=tB03^5Gc_+YF)|`7B2P>rIwB}gM=dfbFET1BWFjmgPhuiEA~H2EH8C<GEFxMWIwCPKI3g?}VQh0EIwCPIaVjb@A}k_gLn1mNaA_+vDsX8pGdUtGB4%eIIwCSEDr6!oB4}kIIwC_TWGgW&GASxUC}b=$DIzQ)X<;HdB10%LDk@|vF)T7ED={K0B57f8B03^5GdC+aFETYSA}k_qXCgWxP)98>A}k_qb0Rt-F)cDLC_^Y@D={oGDJnxKWGpf%DIzQ)a&#g(A}}s6Ff%nGEFyC;Ga@=7F)u?XLnve`F)T7EEHWt~EFyC<Ga@=7F*PqTHX<w{b24`#IwEl|P)8yxB6LwAIwCM4EFyMjB03^QC}b%rLnve`F)T7ED?=z`EHWt~eJmn#B05_%EHhm!B6cD=A~7y7E-)f}",
-  "binary_tokens_est": 267,
+  "binary_sha256": "93dd9f4ef2c3d0684c8a42f5359c3fef5bd56c0d06af337ad18fc921a179ae47",
+  "binary_json_bytes": 1100,
+  "binary_b85_bytes": 1375,
+  "binary_b85": "dm>>XI(s5SLLxd_H7+wXH7p`fY+-I=Ycen~I3g@DE;U^&B1kYII$Jh3E;BYPB2a8$ZewdQFflkHEHExHHC-$sPG=%ITQe*oQ%xc)FfK4LT`VF`L?Sv{FfKASFgGkBP;6mtV{0-nF*qVDF)lS-EFw=#B05_zE;cwcH!LDhY+-I=Ycen~I3g@CE;U^&B2Qu>I$JO<Ff=(cEFw^BVQyn<GB7bXA}ld3HC-$sS|U1IF)=tSB1u(HK|>-eFfK4LT`VGDY;z(yTQDv$F)=YLB0^GBUr}>(VR9lYF)lD&EFxq>B05_!IX5maEFw;IMoCmQE-)f2F)lS-EFx)Pa3VTeF*7$VFf%ndIXN&mG%O-RPeegfK{7BhG9oN6E-)}LT`VGQb0RuhFfKVZG&w9HP;6mtV{0-nF*qVDFfKD)EFyC<cOp7lFfKAPF)}hNB2Yv}GB7eUA}la2HC-$sbTKj_I$JX{E;KPLB2INiNmMp2Fd{54E;C&$B6Kk`B05_*E;TePB2INiNmMp2Fd{54E;U^&B6Kn{B05_%IW96bEFw;IMoCmQE-)f2FfKM-EFyGKB05_zEFwjCaAk67ZDnqBA}la2Ffm;$B6esZI$JU{HZC$UEFw@uM=~%nG$Jf8E-^J-eJmnjZX!B+A~9hiI$Jp`B4KW0Xm4_JB3*qfB4KzUI$I)qWK(=RF(ND?WK$?%D`F`<bYX62C}DJAZfGcBDJx-gVQy$BVks#iEFxrcGCfdlX>Ma-a%CuWZfS9KWho+EEFxzjI(s5PB05_)EI3^(B0?fMTQw{;T`VF)B05_+EI3^(B4TnPI$JU<GhHkqWo;rlTQn>+T`VGQb|N}kF*PhPHeD<taC9O%TR1E+HC=ryB61=+dm=<aB03^*Dk?KCH6kn`NH8KgA~rWJGC3kFB2H%_IwC_TWGpf%FE278EFw=tB03^5Gc_+YF)|`7B2P>rIwB}gM=dfbFET1BWFjmgPhuiEA~H2EH8C<GEFxMWIwCPKI3g?}VQh0EIwCPIaVjb@A}k_gLn1mNaA_+vDsX8pGdUtGB4%eIIwCSEDr6!oB4}kIIwC_TWGgW&GASxUC}b=$DIzQ)X<;HdB10%LDk@|vF)T7ED={K0B57f8B03^5GdC+aFETYSA}k_qXCgWxP)98>A}k_qb0Rt-F)cDLC_^Y@D={oGDJnxKWGpf%DIzQ)a&#g(A}}s6Ff%nGEFyC;Ga@=7F)u?XLnve`F)T7EEHWt~EFyC<Ga@=7F*PqTHX<w{b24`#IwEl|P)8yxB6LwAIwCM4EFyMjB03^QC}b%rLnve`F)T7ED?=z`EHWt~EFyMjZz4J(GAbxCDk>;sD>ErAF)1xFDk>;sEiow~eJmn#B05_%EHhm!B6cD=A~7y7E-)f}",
+  "binary_tokens_est": 275,
   "computed": {
     "N_gen": 3,
     "n_gauge_bosons": 12,
@@ -175,6 +176,7 @@
     "sin2_theta_W": 0.23076923076923078,
     "alpha_s_Qstar": 0.1111111111111111,
     "v_higgs_GeV": 246,
+    "v_higgs_observer": 246,
     "hierarchy_exponent": 60,
     "Omega_Lambda": 0.6875,
     "Omega_b": 0.048828125,
@@ -197,9 +199,9 @@
   "anchors_verified": 17,
   "anchors_total": 17,
   "tests": {
-    "passed": 31,
+    "passed": 38,
     "failed": 0,
-    "total": 31
+    "total": 38
   },
   "results": [
     {
@@ -263,7 +265,7 @@
       "detail": ""
     },
     {
-      "test": "21 derivation rules",
+      "test": "22 derivation rules",
       "status": "PASS",
       "detail": ""
     },
@@ -288,12 +290,12 @@
       "detail": ""
     },
     {
-      "test": "Compact JSON < 2048 bytes (1068)",
+      "test": "Compact JSON < 2048 bytes (1100)",
       "status": "PASS",
       "detail": ""
     },
     {
-      "test": "Under 5k tokens (~267)",
+      "test": "Under 5k tokens (~275)",
       "status": "PASS",
       "detail": ""
     },
@@ -348,7 +350,42 @@
       "detail": ""
     },
     {
-      "test": "v=246 GeV",
+      "test": "v=246 GeV (Pascal)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "v=246 GeV (observer)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Dual v_higgs convergence",
+      "status": "PASS",
+      "detail": "Pascal route = observer route: both give 246 exactly"
+    },
+    {
+      "test": "Hierarchy {2,4,7,11}",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Hierarchy sum = |S\u2084| = 24",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Null vertex d=4 = 15/16",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Null vertex d=7 = 127/128",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Observer v formula",
       "status": "PASS",
       "detail": ""
     },

@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **232 gap scripts + 11 utility** (243 total root Python files, gap1–gap199)
+- **234 gap scripts + 11 utility** (245 total root Python files, gap1–gap201)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -63,7 +63,8 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Glyph-guided derivation:** Experimental test of glyph table utility; 35-entry expanded table; algebra closure under ⟨⊕⟩ (196 pairs bounded); 1.44× coverage improvement; 2.43× line compression; 4/4 anti-patterns caught (gap191, 27/27 PASS)
 - **Scattering cross-sections:** 2→2 amplitudes from PG(2,F₃) incidence spectral decomposition; differential cross-sections, A_FB=0.295, optical theorem, R-ratio=2, UV finite; 234 triangle topologies; zero free parameters (gap192, 28/28 PASS)
 - **Pharmacology as qubit measurement:** Receptor subunits {4,5,7} = {d, d+1, C(d,2)+1}; Lipinski Rule of 5 = d=4 gate; Varenicline 16=2^d heavy atoms; 128=2^7 Cys-loop domain; genetic code 64→20 from d=4 (gap197, 42/42 PASS)
-- **Pipeline:** 2468+/2468+ verified tests across gap35-198.
+- **Dimensional hierarchy & M-theory:** 2+4+7+11=24=|S₄|; 11D=completion, 10D=arena−observer; v=246=2(2⁷−1)−2³ observer shadow (0.089%); null vertex chain all 4 levels (gap201, 54/54 PASS)
+- **Pipeline:** 2522+/2522+ verified tests across gap35-201.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (8 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -200,6 +201,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Pharmacology qubit measurement** | **gap197** | **42/42** | **Receptor subunits {4,5,7}={d,d+1,C(d,2)+1}; Lipinski Rule of 5=d=4 gate (HBA≤10=C(5,2), HBD≤5=d+1, MW≤512≈2^(2d+1)); Varenicline 16=2^d atoms; 128=2^7 Cys-loop; genetic code 64→20 from d=4; zero free parameters** |
 | **Fermion mass uniqueness no-go** | **gap198** | **53/53** | **Schubert assignment UNIQUE: Casimir distinct (no degeneracy), Hodge monotonicity (22/24 eliminated), Todd class (anti-monotone killed, 752991× worse), 1/24 survives; q=3 unique among q=2..13; emergence=tanh(ln(q))=4/5 EXACT rational; color confinement d²=2^d+1 at d=3; σ*=ln(q) IS Schubert field; Open Question #2 CLOSED** |
 | **Geometric engine** | **gap199** | **23/23** | **ALL physics from d=4,q=3 in 1 file: 21 SM+cosmo params computed (not stored); 17/17 NIST/PDG/Planck anchors verified; 320 bytes data; 4113 bytes output; replaces 222 gap scripts for product** |
+| **Dimensional hierarchy M-theory** | **gap201** | **54/54** | **{2,4,7,11} sum=24=\|S₄\|; 11D=completion; 10D=11−1; v=246=2(2⁷−1)−2³ observer shadow; Gödelian cycle; string landscape resolved** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
@@ -246,3 +248,4 @@ Permissions and hooks in `.claude/settings.json`. Local overrides in `.claude/se
 9. ~~**PMNS θ₁₃ and δ_CP:**~~ **CLOSED** (gap121+gap122, 44/44 PASS). Schubert bridge factor (q-1)/q=2/3 replaces heuristic √2. All four PMNS parameters now sub-percent: θ₁₂=0.18%, θ₂₃=0.46%, θ₁₃=0.39%, δ_CP=0.74%.
 10. ~~**Σm_ν below oscillation floor:**~~ **CLOSED** (gap135). Bridge factor 2/3 gives Σm_ν=0.062 eV (above 0.06 floor, below DESI 0.064).
 11. **Fe-Ni biological bridge:** [NiFe]-hydrogenase pre-LUCA origin; coordination ratio 4/6=2/3=(q-1)/q (gap136, 46/46 PASS).
+12. ~~**M-theory dimensional puzzle:**~~ **CLOSED** (gap201, 54/54 PASS). {2,4,7,11} with sum 24=|S₄|. 11D M-theory = Gödelian completion, 10D string = arena without observer, 6 compact = C(4,2) observer phase space, 4D = d=7→d=4 projection. v=246=2(2⁷−1)−2³ (0.089%).

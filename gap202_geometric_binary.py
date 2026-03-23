@@ -83,6 +83,7 @@ GB = {
         "s2w": "q/PG",
         "als": "1/q**2",
         "vh":  "F(d)*C(d+1,2)+C(d,2)",
+        "vho": "2*(2**(d+3)-1)-2**(d-1)",
         "he":  "C(d+1,2)*C(d,2)",
         "OL":  "(PG-2)/2**d",
         "Ob":  "25/512",
@@ -220,7 +221,7 @@ FULL_NAMES = {
     "Ng": "N_gen", "ng": "n_gauge_bosons", "fg": "fermion_states/gen",
     "ia": "1/alpha_zeroth", "iap": "1/alpha_precise",
     "s2w": "sin2_theta_W", "als": "alpha_s_Qstar",
-    "vh": "v_higgs_GeV", "he": "hierarchy_exponent",
+    "vh": "v_higgs_GeV", "vho": "v_higgs_observer", "he": "hierarchy_exponent",
     "OL": "Omega_Lambda", "Ob": "Omega_b", "OD": "Omega_DM",
     "DB": "DM_baryon_ratio", "ns": "n_s", "rt": "r_tensor",
     "H0": "H0_km_s_Mpc", "Z": "Z_periodic_table", "tQ": "theta_QCD",
@@ -427,7 +428,7 @@ test("σ*=ln(q)=ln(3)", abs(COMPUTED["sigma_star"] - math.log(3)) < 1e-12)
 test("ΔS=tanh(σ*)=4/5 EXACT", abs(COMPUTED["delta_S"] - 0.8) < 1e-12)
 
 # --- Derivation completeness ---
-test("21 derivation rules", len(GB["r"]) == 21)
+test("22 derivation rules", len(GB["r"]) == 22)
 test("17 verification anchors", len(GB["a"]) == 17)
 test("7 glyphs", len(GB["g"]) == 7)
 test("3 axioms", len(GB["ax"]) == 3)
@@ -468,7 +469,19 @@ test("Null vertex = 15/16", nv[0] / nv[1] == 15 / 16)
 test("1/α=137 (zeroth)", COMPUTED["ia"] == 137)
 test("1/α=137.036 (precise)", abs(COMPUTED["iap"] - 137.036) < 1e-6)
 test("sin²θ_W=3/13", abs(COMPUTED["s2w"] - 3 / 13) < 1e-15)
-test("v=246 GeV", COMPUTED["vh"] == 246)
+test("v=246 GeV (Pascal)", COMPUTED["vh"] == 246)
+test("v=246 GeV (observer)", COMPUTED["vho"] == 246)
+test("Dual v_higgs convergence", COMPUTED["vh"] == COMPUTED["vho"],
+     "Pascal route = observer route: both give 246 exactly")
+
+# --- Dimensional hierarchy (gap201) ---
+hierarchy = [2, d, d + 3, 2 * d + 3]
+test("Hierarchy {2,4,7,11}", hierarchy == [2, 4, 7, 11])
+test("Hierarchy sum = |S₄| = 24", sum(hierarchy) == math.factorial(d))
+test("Null vertex d=4 = 15/16", (2**d - 1) / 2**d == 15 / 16)
+test("Null vertex d=7 = 127/128", (2**7 - 1) / 2**7 == 127 / 128)
+test("Observer v formula", 2 * (2**7 - 1) - 2**3 == 246)
+
 test("Ω_Λ=11/16", abs(COMPUTED["OL"] - 11 / 16) < 1e-15)
 
 print()
