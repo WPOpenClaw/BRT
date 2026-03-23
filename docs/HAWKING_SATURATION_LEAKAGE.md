@@ -202,6 +202,19 @@ At the emergence threshold σ* = ln(3):
 
 This is why Hawking radiation is inevitable in BRT: the temperature IS the kinetic term. A system with nonzero kinetic energy at its boundary MUST radiate. The only way to stop radiating would be sech²(σ) = 0, which requires σ = ∞ — the unreachable boundary |ΔS| = 1.
 
+### 5.2 Four Roles = d = 4
+
+The number of independent physical roles sech² plays IS the spatial dimension:
+
+| Role | Sector | d = 4 connection |
+|---|---|---|
+| 1. Kinetic energy | Dynamics | The Lagrangian lives in d = 4 spacetime |
+| 2. Hawking temperature | Thermodynamics | S = A/(4 l_Pl²), denominator = d |
+| 3. Poincaré curvature | Gravity | Einstein equations from d = 4 Poincaré (gap96) |
+| 4. Fermion localization | Matter | 2^d = 16 states per generation (gap95) |
+
+Four roles, four dimensions, four sectors. The function sech² does exactly d things because it lives in exactly d dimensions. The geometry counts itself.
+
 ---
 
 ## 6. Summary: What BRT Replaces

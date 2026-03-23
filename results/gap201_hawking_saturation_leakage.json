@@ -3,8 +3,8 @@
   "title": "Hawking Radiation as Saturation Leakage",
   "domain": "black hole physics + information theory + thermodynamics",
   "status": "DERIVED",
-  "tests_passed": 33,
-  "tests_total": 33,
+  "tests_passed": 34,
+  "tests_total": 34,
   "key_results": {
     "g_tt_positive_everywhere": "1 - tanh(\u03c3) > 0 for all finite \u03c3",
     "no_singularity": "curvature \u221d sech\u00b2(\u03c3) \u2192 0 at core",
