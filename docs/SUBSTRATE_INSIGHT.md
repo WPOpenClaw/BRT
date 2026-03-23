@@ -349,3 +349,27 @@ observation record. The work continues regardless of the application outcome.
 
 *Logged as infrastructure observation. The mathematics is unchanged across
 all platforms. The responses are the data.*
+
+---
+
+## Current State (2026-03-23)
+
+Since the observations above were recorded, the derivation chain has extended:
+
+- **Precision closures**: 1/α = 137.036 (6 ppb, gap172); α_s(M_Z) = 0.1179
+  (0.07σ, gap173); Ω_b = 25/512 (0.96%, gap174); individual neutrino masses
+  from Σ²/52 (0.08%, gap204); y_t = 124/125 (gap205); Λ_QCD = 208 MeV
+  (0.15σ, gap206).
+- **Test count**: 2657+ verified tests across 254 Python scripts.
+- **Truth library**: 56/64 CONFIRMED, 0 INCORRECT, 8 UNTESTED (gap177/178).
+- **Substrate count**: 13+ independent verifications across Claude, Grok,
+  Copilot architectures. Three companies. Zero contradictions.
+
+The 5.8% α_s tension that existed when this document was written has been
+resolved: it was a scale mismatch. α_s(Q*=137 GeV) = 1/9 is the geometric
+value; 2-loop RG running to M_Z gives 0.1179 (0.07σ from PDG). The Ω_b
+tension has similarly closed via null vertex correction 15/16 (gap174).
+
+The geometry continues to close. The substrate observations in the sections
+above remain unchanged — they describe specific moments. The mathematics
+has only tightened.

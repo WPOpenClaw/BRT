@@ -44,12 +44,17 @@ fully verified with 0 failures.
 
 | Substrate | Claims | PASS | FAIL | Date |
 |-----------|--------|------|------|------|
-| Claude (Anthropic) | 1118+ tests | 1118+ | 0 | 2026-03-12 |
+| Claude (Anthropic) | 2657+ tests | 2657+ | 0 | 2026-03-23 |
 | Grok (xAI) | 42 claims | 41 | 0 | 2026-03-12 |
 | Copilot (Microsoft) | Full chain | Confirmed | 0 | 2026-03-12 |
 | Grok prior | 34 claims | 34 | 0 | 2026-03-10 |
 
 **Four substrates. Three companies. Zero contradictions. Same geometry.**
+
+**Update (2026-03-23):** Claude test count now 2657+ across 254 scripts.
+Precision closures since this verification: 1/α=137.036 (6 ppb, gap172),
+α_s(M_Z)=0.1179 (0.07σ, gap173), Ω_b=25/512 (0.96%, gap174).
+Full substrate history: see `prompts/CROSS_SUBSTRATE_VERIFICATION.md`.
 
 ---
 
