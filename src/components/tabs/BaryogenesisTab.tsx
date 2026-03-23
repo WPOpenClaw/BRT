@@ -68,9 +68,9 @@ export default function BaryogenesisTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={simulationData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <ComposedChart data={simulationData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="step" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Evolution (hot → cold)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <XAxis dataKey="step" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Evolution (hot → cold)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 1]} label={{ value: 'C_e / ΔS', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 13 }} />
                 <Tooltip content={<BRTTooltip />} />

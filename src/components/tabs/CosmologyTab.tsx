@@ -134,9 +134,9 @@ export default function CosmologyTab() {
 
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={friedmannData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <ComposedChart data={friedmannData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Redshift z', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <XAxis dataKey="z" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Redshift z', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'H(z) / H\u2080', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
@@ -164,9 +164,9 @@ export default function CosmologyTab() {
 
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={bounceData} margin={{ top: 5, right: 60, bottom: 30, left: 20 }}>
+              <ComposedChart data={bounceData} margin={{ top: 5, right: 60, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="sigma" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: '\u03C3 (density parameter)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <XAxis dataKey="sigma" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: '\u03C3 (density parameter)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis yAxisId="left" domain={[0, 1.05]} tick={{ fill: '#34d399', fontSize: 13 }} label={{ value: '\u0394S = tanh(\u03C3)', angle: -90, position: 'insideLeft', style: { fill: '#34d399', fontSize: 13 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#fbbf24', fontSize: 13 }} label={{ value: 'T\u1D9C = 1/(1\u2212\u0394S)', angle: 90, position: 'insideRight', style: { fill: '#fbbf24', fontSize: 13 } }} />
                 <Tooltip content={<BRTTooltip />} />

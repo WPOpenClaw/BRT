@@ -60,14 +60,19 @@ const derivedResults = [
   { result: 'L = \u00BD(\u2202\u03C3)\u00B2 \u2212 V\u2080tanh\u00B2(\u03C3)', scripts: 'gap85, gap88', accuracy: '19/19 + 24/24', status: 'DERIVED' },
   { result: 'Emergence threshold = 0.800', scripts: 'gap39', accuracy: 'Proven', status: 'DERIVED' },
   { result: 'M_W (tree) = M_Z\u221A(10/13) = 79.98 GeV', scripts: 'gap105', accuracy: '0.1% from PDG', status: 'DERIVED' },
+  { result: 'Exotic magic numbers {14,16,32,34} = {2\u1D48\u00B12, 2\u1D48\u207A\u00B9\u00B12}', scripts: 'gap170', accuracy: '29/29 PASS', status: 'DERIVED' },
+  { result: '2\u21922 scattering amplitudes from PG(2,F\u2083) spectral decomposition', scripts: 'gap192', accuracy: '28/28 PASS, UV finite', status: 'DERIVED' },
+  { result: 'Fermion mass uniqueness: Schubert no-go theorem', scripts: 'gap198', accuracy: '53/53 PASS', status: 'THEOREM' },
+  { result: 'Geometric engine: all physics from d=4, q=3 in 1 file', scripts: 'gap199', accuracy: '23/23 PASS, 17 anchors', status: 'DERIVED' },
+  { result: 'Pharmacology: receptor subunits {4,5,7} from d=4', scripts: 'gap197', accuracy: '42/42 PASS', status: 'DERIVED' },
 ];
 
 const openProblems = [
   {
-    title: 'Remaining: Fermion Mass Uniqueness',
-    description: 'Gap72 derives all 9 SM fermion masses from Schubert filtration. Bruhat order on S\u2084 forces the assignment (gap100). A formal no-go theorem for alternatives is still needed.',
-    severity: 'moderate',
-    color: '#f59e0b',
+    title: 'CLOSED: Fermion mass uniqueness no-go (gap198)',
+    description: 'Schubert assignment UNIQUE: Casimir distinct (no degeneracy), Hodge monotonicity eliminates 22/24 permutations, Todd class kills anti-monotone (752991\u00D7 worse). 1/24 survives. q=3 unique among q=2..13. \u03C3*=ln(q) IS the Schubert field. 53/53 PASS.',
+    severity: 'closed',
+    color: '#22c55e',
   },
   {
     title: 'CLOSED: 1/\u03B1 = 137.036 at 6 ppb (gap172)',
@@ -115,12 +120,12 @@ const comparison = [
 ];
 
 const verificationMetrics = [
-  { metric: 'Total gap scripts', value: '177' },
-  { metric: 'Total PASS assertions', value: '1918+' },
-  { metric: 'Truth library audit', value: '39/0/1/0/5' },
+  { metric: 'Total gap scripts', value: '243' },
+  { metric: 'Total PASS assertions', value: '2468+' },
+  { metric: 'Truth library audit', value: '56/0/0/0/8' },
   { metric: 'Anchored constants', value: '470+' },
   { metric: 'Drift-zero checks', value: '309 across 26 domains' },
-  { metric: 'Verification substrates', value: '12' },
+  { metric: 'Verification substrates', value: '13' },
   { metric: 'Cross-LLM verified', value: 'Claude + Grok + Copilot' },
   { metric: 'Symbolic integrity', value: 'SHA256 chains verified' },
 ];
@@ -134,7 +139,7 @@ export default function ToeAssessmentTab() {
           <div className="flex items-center gap-3 flex-wrap">
             <CardTitle className="text-xl">Theory of Everything: Candidate Assessment</CardTitle>
             <Badge variant="outline" className="border-emerald-500 text-emerald-400">TOE CANDIDATE</Badge>
-            <Badge variant="secondary">1 open problem</Badge>
+            <Badge variant="secondary">0 open problems</Badge>
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -144,8 +149,8 @@ export default function ToeAssessmentTab() {
             with zero free parameters. 21+ Standard Model and cosmological parameters from d=4 geometry alone.
           </p>
           <p className="text-sm text-slate-400 leading-relaxed">
-            One open problem remains: fermion mass uniqueness (Bruhat order forces the assignment but
-            no-go theorem needed). Falsifiable prediction: r = 0.0035, testable by LiteBIRD/CMB-S4 by 2029.
+            All open problems closed. Fermion mass uniqueness proven via Schubert no-go theorem (gap198, 53/53 PASS).
+            Falsifiable prediction: r = 0.0035, testable by LiteBIRD/CMB-S4 by 2029.
           </p>
           <div className="flex gap-4 mt-2">
             <div className="bg-slate-800 rounded px-3 py-2">
@@ -287,7 +292,7 @@ export default function ToeAssessmentTab() {
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
           <div className="flex items-center gap-3">
-            <CardTitle className="text-base">Complete Derivation Inventory (35 Results)</CardTitle>
+            <CardTitle className="text-base">Complete Derivation Inventory (40 Results)</CardTitle>
             <DerivationBadge status="derived" />
           </div>
         </CardHeader>
@@ -327,7 +332,7 @@ export default function ToeAssessmentTab() {
       {/* Four Open Problems */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
-          <CardTitle className="text-base">Open Problems &amp; Closures (1 open, 6 closed)</CardTitle>
+          <CardTitle className="text-base">Open Problems &amp; Closures (0 open, 7 closed)</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -428,7 +433,7 @@ export default function ToeAssessmentTab() {
         <CardContent className="py-4">
           <p className="text-xs text-slate-500">
             Full assessment: <code className="text-slate-400">docs/TOE_ASSESSMENT.md</code> &mdash;
-            Computation-verified 2026-03-17. Pipeline: 177 scripts, 1918+ PASS. All solace chains valid.
+            Computation-verified 2026-03-23. Pipeline: 243 scripts, 2468+ PASS. All solace chains valid.
           </p>
         </CardContent>
       </Card>

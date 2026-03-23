@@ -61,13 +61,13 @@ export default function CompactObjectsTab() {
         <CardContent>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <ComposedChart margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis
                   dataKey="R" type="number" name="Radius"
                   domain={[8, 18]}
                   tick={{ fill: '#94a3b8', fontSize: 12 }}
-                  label={{ value: 'Radius (km)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }}
+                  label={{ value: 'Radius (km)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 12 } }}
                 />
                 <YAxis
                   dataKey="M" type="number" name="Mass"
@@ -166,7 +166,7 @@ export default function CompactObjectsTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <BarChart data={chartData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 14 }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Radius (km)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} domain={[8, 16]} />

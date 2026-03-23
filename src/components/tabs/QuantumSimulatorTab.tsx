@@ -94,9 +94,9 @@ export default function QuantumSimulatorTab() {
             <div className="h-64">
               <h4 className="text-sm font-medium text-slate-400 mb-4">Particle Number Expectation &langle;n&rangle;</h4>
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Time (t)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Time (t)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <Tooltip content={<BRTTooltip />} />
                   <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
@@ -108,7 +108,7 @@ export default function QuantumSimulatorTab() {
             <div className="h-48">
               <h4 className="text-sm font-medium text-slate-400 mb-4">Coherence &amp; Bounded Drift Evolution</h4>
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} />

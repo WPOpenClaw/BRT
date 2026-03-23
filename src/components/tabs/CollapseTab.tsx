@@ -114,9 +114,9 @@ export default function CollapseTab() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="density" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u03c1/\u03c1_P', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                  <XAxis dataKey="density" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u03c1/\u03c1_P', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }} />
                   <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <Tooltip content={<BRTTooltip />} />
@@ -128,9 +128,9 @@ export default function CollapseTab() {
             </div>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <LineChart data={simData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="density" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u03c1/\u03c1_P', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                  <XAxis dataKey="density" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u03c1/\u03c1_P', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} />
                   <Tooltip content={<BRTTooltip />} />
                   <Line type="monotone" dataKey="Tc" name={'T\u1d9c (Time Compression)'} stroke="#f87171" strokeWidth={2} dot={false} />
@@ -160,9 +160,9 @@ export default function CollapseTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={bhRadialData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <ComposedChart data={bhRadialData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="r_rs" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'r / r_s', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <XAxis dataKey="r_rs" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'r / r_s', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u0394S(r)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'T\u1d9c(r)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip content={<BRTTooltip />} />
@@ -196,9 +196,9 @@ export default function CollapseTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={tcData} margin={{ top: 5, right: 30, bottom: 30, left: 20 }}>
+              <ComposedChart data={tcData} margin={{ top: 5, right: 30, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="deltaS" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u0394S', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <XAxis dataKey="deltaS" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u0394S', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'T\u1d9c = 1/(1-\u0394S)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} domain={[0, 500]} />
                 <Tooltip content={<BRTTooltip />} />
                 <Line type="monotone" dataKey="Tc" name={'T\u1d9c'} stroke="#f472b6" strokeWidth={3} dot={false} />
@@ -237,10 +237,10 @@ export default function CollapseTab() {
                     trust: parseFloat(calculateTrust(ds).toFixed(4)),
                   };
                 })}
-                margin={{ top: 5, right: 20, bottom: 30, left: 20 }}
+                margin={{ top: 5, right: 20, bottom: 45, left: 20 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="deltaS" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u0394S', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <XAxis dataKey="deltaS" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: '\u0394S', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'm\u03ba\u00b2', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} domain={[0, 1]} label={{ value: 'Trust', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip content={<BRTTooltip />} />

@@ -82,9 +82,9 @@ export default function QGPTab() {
             <div className="h-64">
               <h4 className="text-sm font-medium text-slate-400 mb-4">Pressure p/T&#x2074; vs Temperature</h4>
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={latticeData.data_points} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <ComposedChart data={latticeData.data_points} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
+                  <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 12 } }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'p/T⁴', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }} />
                   <Tooltip content={<BRTTooltip />} />
                   <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
@@ -98,9 +98,9 @@ export default function QGPTab() {
             <div className="h-64">
               <h4 className="text-sm font-medium text-slate-400 mb-4">&sigma;(T) and &Delta;S(T) Profiles</h4>
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={latticeData.profile} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <LineChart data={latticeData.profile} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                  <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
+                  <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 12 } }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} />
                   <Tooltip content={<BRTTooltip />} />
                   <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
@@ -115,9 +115,9 @@ export default function QGPTab() {
           <div className="h-64 mt-6">
             <h4 className="text-sm font-medium text-slate-400 mb-4">Shear Viscosity &eta;/s from BRT</h4>
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={latticeData.eta_s} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <LineChart data={latticeData.eta_s} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
+                <XAxis dataKey="T_MeV" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'T (MeV)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 12 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'η/s', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }} />
                 <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
@@ -176,9 +176,9 @@ export default function QGPTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <ComposedChart data={chartData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="centrality" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Centrality', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 13 } }} />
+                <XAxis dataKey="centrality" tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'Centrality', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} label={{ value: 'v₂ (elliptic flow)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 13 } }} />
                 <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 13 }} />
@@ -192,7 +192,7 @@ export default function QGPTab() {
             <div className="h-64">
               <h4 className="text-sm font-medium text-slate-400 mb-4">Shear Viscosity &eta;/s vs Centrality</h4>
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <ComposedChart data={chartData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="centrality" tick={{ fill: '#94a3b8', fontSize: 13 }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 0.3]} />
@@ -206,7 +206,7 @@ export default function QGPTab() {
             <div className="h-64">
               <h4 className="text-sm font-medium text-slate-400 mb-4">Trust = exp(-&Delta;S) vs Centrality</h4>
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <LineChart data={chartData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="centrality" tick={{ fill: '#94a3b8', fontSize: 13 }} />
                   <YAxis tick={{ fill: '#94a3b8', fontSize: 13 }} domain={[0, 1]} />
