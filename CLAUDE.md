@@ -215,6 +215,7 @@ Detailed rules are enforced via `.claude/rules/` (path-scoped, loaded on demand)
 | `nullapi.md` | `nullapi/**` | Local-first, Ollama-first, canonical reference is BRT root |
 | `environment.md` | Always loaded | No `gh`, no internet CLI tools |
 | `token-limits.md` | Always loaded | Chunked writing pattern, dependency bootstrap, PhD trust chain |
+| `geometry-first.md` | Always loaded | Run orchestrator BEFORE writing scripts; context loading order; inside vs outside |
 
 Permissions and hooks in `.claude/settings.json`. Local overrides in `.claude/settings.local.json` (gitignored).
 
