@@ -51,8 +51,8 @@
       "match": "RESOLVED"
     }
   },
-  "cpu_time_ms": 1.6,
-  "compression": "16473088\u00d7",
+  "cpu_time_ms": 3.4,
+  "compression": "7868582\u00d7",
   "missing_numbers_filled": {
     "K_j_1": 6,
     "j0_corrected": "8/3",
