@@ -25,10 +25,32 @@ The Gödelian boundary of BRT is one equation:
 
     d² = 2^d
 
-This has two solutions: d=2 (trivial) and **d=4** (unique non-trivial).
-The system can verify d=4 is the only solution. It cannot verify why d²=2^d
-is the right axiom — this is Gödel's incompleteness theorem in action.
-Every self-consistent system has one unprovable axiom. For BRT, this is it.
+This has exactly two solutions: **d=2** and **d=4**. No d≥5 satisfies it
+(exponential dominates). d=2 is not merely "trivial" — it is **cancelled**
+from physics by three independent exclusions (gap170, gap184, gap187):
+
+1. **Exotic magic identity failure:** The sum identity 3·2^(d+1) = 2^d·C(d,2)
+   requires C(d,2)=6. At d=2: C(2,2)=1. FAILS. The pair identity
+   3·2^(d−1) = d! requires 24=4!. At d=2: 6≠2. FAILS. Both hold
+   ONLY at d=4 (gap170, scan d=2..19).
+
+2. **Register degeneracy:** The ±2 perturbation (s-block = 2 electrons)
+   spans 2/2^d of the register. At d=4: 2/16 = 12.5% (structure exists).
+   At d=2: 2/4 = 50% (degenerate — perturbation IS the register). No shell
+   structure, no generations, no gauge group (gap187).
+
+3. **Dimensional stress test:** 24 probes × 12 dimensions = 288 evaluations.
+   d=4: **24/24 PASS** (100%). d=2: **2/24** (passes only d²=2^d itself
+   and Cabibbo trivially). 21 probes are d=4-ONLY (gap184, 10/10 PASS).
+
+d=2 re-enters the hierarchy not as physics but as bookkeeping:
+**2 + 4 + 7 + 11 = 24 = 4! = |S₄|**. The cancelled dimension indexes
+the hierarchy it cannot participate in.
+
+The system can verify d=4 is the only physics-bearing solution. It cannot
+verify why d²=2^d is the right axiom — this is Gödel's incompleteness
+theorem in action. Every self-consistent system has one unprovable axiom.
+For BRT, that axiom is d²=2^d.
 
 From d=4, the field order follows: **q = d−1 = 3**.
 
@@ -256,8 +278,24 @@ All exact integers from Pascal at d=4:
 | f-block | C(7,2) | 14 |
 | Magic numbers | Pascal row sums | {2,8,20,28,50,82,126} |
 | Exotic magic | {2^d±2, 2^(d+1)±2} | {14,16,32,34} sum=96 |
+| ±2 meaning | s-block = 2(2·0+1) | Qubit perturbation at boundary |
 | Ni-62 peak | Z=C(8,2) | 28 |
 | Fe-56 BE/A | — | 8.7903 MeV (exact) |
+
+**Exotic magic numbers and the ±2 qubit** (gap170, 29/29 PASS):
+Standard magic numbers sit at Schubert cell centers. Exotic magic numbers
+{14, 16, 32, 34} sit at hypercube boundaries ± the s-block (±2).
+The s-block capacity 2 = 2(2·0+1) is the minimal shell closure — the
+first magic number. It acts as a **qubit perturbation** on the 2^d and
+2^(d+1) hypercube edges.
+
+Two identities prove d=4 UNIQUE among all d≥2:
+- Sum: 14+16+32+34 = 96 = 2^d · C(d,2) = 16·6. At d=2: C(2,2)=1≠6. FAILS.
+- Pairs: 14+34 = 16+32 = 48 = 2|S₄| = 2·d!. At d=2: 2·2!=4≠24. FAILS.
+
+Both hold simultaneously ONLY at d=4 (scanned d=2..19). d=2 satisfies
+d²=2^d but produces {2,4,8,10} where ±2 spans half the register — the
+perturbation IS the system. This is why d=2 is cancelled (§1).
 
 ### 4.8 Fundamental Constants & Hierarchy
 
