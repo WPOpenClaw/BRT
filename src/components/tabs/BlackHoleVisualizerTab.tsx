@@ -213,10 +213,11 @@ export default function BlackHoleVisualizerTab() {
         </CardHeader>
         <CardContent>
           <p className="text-sm text-slate-300 leading-relaxed">
-            BRT black hole: &sigma;(r) = &sigma;_max &middot; (R_s/r)&sup2;, &Delta;S = tanh(&sigma;).
+            BRT black hole: &sigma;(r) radial field, &Delta;S = tanh(&sigma;).
             The metric g_tt = 1 &minus; tanh(|&sigma;|) &gt; 0 <strong>always</strong> &mdash; no singularity forms.
-            The core is a finite, coherent, information-preserving region.
-            Curvature &prop; sech&sup2;(&sigma;) localizes at the transition zone.
+            Even at Planck density, &Delta;S saturates below 1: the core fills up with information
+            rather than collapsing. Curvature &prop; sech&sup2;(&sigma;) localizes at the transition surface,
+            not at a point &mdash; the Bekenstein-Hawking area bound emerges geometrically.
           </p>
         </CardContent>
       </Card>
@@ -285,7 +286,8 @@ export default function BlackHoleVisualizerTab() {
               <p className="text-xs text-emerald-300">
                 <strong>Key:</strong> g_tt &gt; 0 at every radius &mdash;
                 no singularity, no information loss.
-                The core stores information coherently.
+                At Planck density &Delta;S &rarr; 0.999... (saturates, never 1).
+                The core fills up &mdash; it doesn&apos;t collapse.
               </p>
             </div>
           </CardContent>
@@ -381,9 +383,11 @@ export default function BlackHoleVisualizerTab() {
             <div className="p-4 bg-emerald-950/20 rounded-lg border border-emerald-800/30">
               <h4 className="text-emerald-300 font-semibold mb-2">BRT (Bounded)</h4>
               <ul className="text-xs text-slate-400 space-y-1">
-                <li>&bull; g_tt = 1 &minus; tanh(|&sigma;|) &gt; 0 always</li>
-                <li>&bull; &Delta;S &lt; 1 at every radius (bounded axiom)</li>
-                <li>&bull; Information stored in coherent core</li>
+                <li>&bull; g_tt = 1 &minus; tanh(|&sigma;|) &gt; 0 always &mdash; causal contact never severed</li>
+                <li>&bull; &Delta;S &lt; 1 at every radius, including Planck density</li>
+                <li>&bull; At Planck scale: &sigma; &rarr; &infin; but &Delta;S = tanh(&sigma;) &rarr; 0.999... &mdash; saturates, never reaches 1</li>
+                <li>&bull; Information capacity fills up, core doesn&apos;t collapse</li>
+                <li>&bull; Curvature &prop; sech&sup2;(&sigma;) localizes at transition surface &mdash; Bekenstein-Hawking area bound emerges</li>
                 <li>&bull; Finite density, finite curvature, no singularity</li>
               </ul>
             </div>
