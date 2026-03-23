@@ -179,6 +179,29 @@ $$\text{sech}^2(\sigma) + \tanh^2(\sigma) = 1$$
 
 As σ increases (interior fills): sech² → 0 (curvature vanishes at core), tanh² → 1 (saturation approaches). The identity guarantees that curvature and saturation are complementary — one grows exactly as the other shrinks.
 
+### 5.1 Four Roles, One Function
+
+sech²(σ) is not merely "associated with" the Hawking temperature. It IS four things simultaneously:
+
+| Role | Expression | Source |
+|---|---|---|
+| **Kinetic energy** | Jacobian of ΔS = tanh(σ) in L = ½(∂σ)² − V₀tanh²(σ) | gap85 |
+| **Hawking temperature** | Surface gravity = d/dσ[tanh(σ)] = sech²(σ) | gap96 |
+| **Poincaré curvature** | Gaussian curvature K = −2 sech²(σ) | gap96 |
+| **Fermion localization** | Jackiw-Rebbi zero mode ψ₀ ∝ sech^ν(x/δ) | gap149 |
+
+At the emergence threshold σ* = ln(3):
+- sech²(σ*) = 9/25 = 0.36
+- K = −2 × 0.36 = −0.72
+
+**The temperature of a black hole IS the energy of movement of the field at the would-be horizon.** Not an analogy — the same function, the same mechanism. The derivative of the bounded composition (d/dσ[tanh] = sech²) is simultaneously:
+- How fast the saturation changes (kinetic energy)
+- How hot the horizon is (Hawking temperature)
+- How curved spacetime is (Poincaré curvature)
+- Where fermions live (Jackiw-Rebbi localization)
+
+This is why Hawking radiation is inevitable in BRT: the temperature IS the kinetic term. A system with nonzero kinetic energy at its boundary MUST radiate. The only way to stop radiating would be sech²(σ) = 0, which requires σ = ∞ — the unreachable boundary |ΔS| = 1.
+
 ---
 
 ## 6. Summary: What BRT Replaces
