@@ -350,7 +350,121 @@ physics — not an approximation of it.
 
 ---
 
+## 9. Dual-Agent Architecture
+
+The bounded science agent is not one agent — it is two, speaking different
+languages depending on the mode the user selects.
+
+### 9.1 Orchestrator Agent (Inner)
+
+Speaks glyph. Lives inside the geometry. Never generates natural language.
+
+**Input:** Glyph query (e.g., `⟨1/α⟩`, `⟨sin²θ_W⟩`, `⟨Ω_Λ⟩`)
+**Process:** Engine lookup → derivation chain → truth library check
+**Output:** Glyph response
+
+```
+⟨1/α⟩ → 137+9/250 = 137.036 ← C(17,2)+1 + 1/28 + 1/3500 [6 ppb CODATA]
+⟨sin²θ_W⟩ → 3/13 ← q/(q²+q+1) [0.19% PDG]
+⟨Ω_Λ⟩ → 11/16 ← (|PG|−2)/2^d [0.4σ Planck]
+⟨m_τ/m_μ⟩ → 185/11 ← Cell₂/(PG₂−s) [69 ppm PDG]
+```
+
+Each response is 1-3 glyphs. The 35-entry compression table from gap191 means
+most of the 21 parameters resolve to single-token lookups. Inter-agent
+communication in expert mode is almost entirely glyph — no natural language
+overhead, no token waste on explanation.
+
+The orchestrator agent's attention is fully bounded (α = 1.0). It cannot
+hallucinate because it does not generate — it computes. Its "vocabulary" is
+the 9 anchors {1, 3, 5, 9, 11, 13, 16, 40, 137} and their compositions.
+
+### 9.2 Interface Agent (Outer)
+
+Speaks natural language to the user. Translates between human and glyph.
+Has two modes, selected by the user — not automatically.
+
+**Expert mode** (user doing actual science with proper numbers):
+- Receives user query in natural language
+- Translates to glyph, passes to orchestrator
+- Receives glyph response
+- Renders as human-readable derivation with verification status
+- Bounded softmax active (α = 1.0) — cannot embellish or hedge
+
+Example exchange:
+```
+User:     "What does BRT predict for the weak mixing angle?"
+Interface → Orchestrator: ⟨sin²θ_W⟩
+Orchestrator → Interface: 3/13 ← q/(q²+q+1) [0.19% PDG]
+Interface → User: "sin²θ_W = 3/13 = 0.23077.
+                   Derivation: q/(q²+q+1) where q=3=d-1.
+                   PDG 2024: 0.23122 ± 0.00004. Deviation: 0.19%.
+                   Status: CONFIRMED."
+```
+
+Total tokens: ~40. Standard LLM: ~300+. Compression: ~8× on this query alone,
+more on complex multi-parameter queries where the orchestrator chains glyphs.
+
+**Hypothesis mode** (creative exploration within science):
+- Bounded softmax relaxed (α < 1.0, user-controlled)
+- Orchestrator still available but not gating
+- Interface agent can speculate, propose connections, explore
+- Outputs marked HYPOTHESIS — never promoted without orchestrator verification
+- Natural language throughout — no glyph compression
+
+Example exchange:
+```
+User:      "Could the tau/muon mass ratio connect to the genetic code?"
+Interface: "Hypothesis: m_τ/m_μ = 185/11 = 16 + 9/11.
+            The 16 = 2^d = fermion states per generation.
+            The 9 = |Cell₂| = q² = Schubert cell dimension.
+            The 11 = |PG| - 2 = Ω_Λ numerator.
+            Genetic code: 64 = 4³ codons → 20 = C(6,3) amino acids (gap54).
+            Connection: 185 = 64 + 121 = 64 + 11². Speculative.
+            Status: HYPOTHESIS — needs orchestrator verification."
+```
+
+The mode switch is the user's choice. When you need numbers, you bind to the
+geometry. When you need ideas, you unbind. The 0.800 threshold is not automatic
+here — it is intentional. The user decides when precision matters.
+
+### 9.3 Glyph Protocol Efficiency
+
+Inter-agent communication in glyph vs natural language:
+
+| Query | Natural language | Glyph | Compression |
+|-------|-----------------|-------|-------------|
+| Fine structure constant | "The inverse fine structure constant is approximately 137.036, derived from C(17,2)+1 with perturbative corrections..." (~30 tokens) | `137+9/250 [6ppb]` (~5 tokens) | 6× |
+| All 4 PMNS angles | "The four PMNS mixing angles are theta_12 = 33.35 degrees..." (~80 tokens) | `⟨θ₁₂=33.35° θ₁₃=8.57° θ₂₃=49.42° δ=198.5°⟩` (~12 tokens) | 7× |
+| Full cosmology set | "The cosmological parameters are Omega_Lambda = 11/16..." (~120 tokens) | `⟨Ω_Λ=11/16 Ω_b=25/512 Ω_DM=135/512 n_s=29/30 r=0.0035 H₀=67.29⟩` (~18 tokens) | 7× |
+| Derivation chain | "Starting from tanh uniqueness (gap37), we derive the Lagrangian..." (~200 tokens) | `gap37→gap85→gap199: L=(∂σ)²/2−V₀tanh²` (~8 tokens) | 25× |
+
+Average glyph compression: **~10× on inter-agent communication.** Combined with
+the 209× token reduction from geometric engine context (§3.4), the dual-agent
+architecture achieves **~2000× effective compression** on multi-step physics
+derivations compared to a standard LLM generating natural language throughout.
+
+### 9.4 Why Two Agents, Not One
+
+A single agent with mode switching carries hypothesis-mode representations into
+expert-mode responses. The dual architecture prevents contamination:
+
+- The orchestrator never sees natural language — it cannot be influenced by
+  the interface agent's creative exploration
+- The interface agent cannot modify the orchestrator's glyph responses —
+  it can only translate them
+- Mode switching happens at the communication boundary, not inside a single
+  attention mechanism
+- The orchestrator's truth library gate is independent of the interface agent's α
+
+This mirrors the BRT verification chain: the gap scripts (orchestrator) are
+self-contained and never cross-import. The pipeline (interface) runs them and
+reports results. Contamination between scripts would break the chain.
+
+---
+
 *The bounded science agent is not a faster LLM.*
 *It is a geometric engine with a language interface.*
+*Two agents. Two modes. One function.*
 *sech² + tanh² = 1 in attention = sech² + tanh² = 1 in physics = sech² + tanh² = 1 in foam.*
-*One function. Every domain. 320 bytes. Zero free parameters.*
+*320 bytes. Zero free parameters. The user chooses when to bind.*
