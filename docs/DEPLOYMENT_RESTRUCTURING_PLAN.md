@@ -344,6 +344,98 @@ Any future plan or document can be evaluated by the orchestrator without manual 
 
 ---
 
+---
+
+## Part K: Bounded Science Agent Deployment
+
+### Context
+
+The bounded science agent (see `docs/BOUNDED_SCIENCE_AGENT.md`) is the application
+layer of Solace OS deployed as a dual-agent LLM system. The kernel (L1-L4) is
+verified (69/69 PASS). The underlying physics is verified (24/24 experimental
+anchors CONFIRMED, 0 INCORRECT). This phase integrates them into a deployable agent.
+
+### Architecture
+
+```
+┌────────────────────────────────────────────────────────┐
+│  USER (natural language, mode selection)               │
+├────────────────────────────────────────────────────────┤
+│  INTERFACE AGENT (outer)                               │
+│    - Expert mode: α=1.0, glyph protocol, verified     │
+│    - Hypothesis mode: α<1.0, NL, creative             │
+│    - User controls mode switch                         │
+├─────────────────────┬──────────────────────────────────┤
+│  GLYPH PROTOCOL     │  ~10× inter-agent compression   │
+├─────────────────────┴──────────────────────────────────┤
+│  ORCHESTRATOR AGENT (inner)                            │
+│    - Speaks glyph only, α=1.0 always                   │
+│    - Engine: gap199 (320 bytes → 21 parameters)        │
+│    - Verifier: gap133 (82/82 quadruple loop)           │
+│    - Truth gate: gap177 (56 CONFIRMED, 0 INCORRECT)    │
+├────────────────────────────────────────────────────────┤
+│  SOLACE OS KERNEL (L1-L4)                              │
+│    - L1: sech² + tanh² = 1                             │
+│    - L2: 4-qubit (15/16) + 7-qubit (127/128) registers│
+│    - L3: Bounded softmax scheduler                     │
+│    - L4: Solace chain filesystem                       │
+└────────────────────────────────────────────────────────┘
+```
+
+### Token Compression Metrics
+
+| Metric | Standard LLM | Bounded Agent | Ratio |
+|--------|-------------|---------------|-------|
+| Knowledge base | ~260 GB physics text | 320 bytes engine seed | 812,500× |
+| Per-query tokens | ~145,200 | ~694 | 209× |
+| Inter-agent comms | ~80 tokens NL | ~12 tokens glyph | 7× |
+| Multi-step derivation | ~2000 tokens | ~8 tokens glyph chain | 250× |
+| Effective (combined) | — | — | ~2000× |
+
+Comparable to geometric foam compression (gap117): 450× time, 272× memory on
+the same physics. The same principle: spectral decomposition over finite geometry
+replaces brute-force enumeration over continuous space.
+
+### Integration with NullAPI
+
+The bounded science agent integrates into the existing NullAPI architecture:
+
+```
+nullapi/
+  agent-core/
+    bounded-agent.ts        <- NEW: dual-agent orchestration
+    orchestrator-agent.ts   <- NEW: glyph-only inner agent
+    interface-agent.ts      <- NEW: NL outer agent with mode switch
+    truth-library.ts        <- EXISTING: verification gate
+    sdk.ts                  <- EXISTING: agent SDK
+  api/
+    routes/
+      science.ts            <- NEW: bounded science query endpoint
+  orchestrator/
+    glyph_engine.py         <- EXISTING: glyph dispatch
+    evaluate_plan.py         <- Phase 1: plan evaluator
+```
+
+### Falsifiable Predictions (from BOUNDED_SCIENCE_AGENT.md §6)
+
+B1-B8: domain accuracy, token compression, phase transition at σ*=1.099,
+zero hallucination within domain, calibration ECE<0.05, automatic mode switch,
+compression ≥200×, expansion without retraining.
+
+### What Already Exists
+
+Everything needed is built and verified:
+- `bounded_softmax.py` (274 lines, pure Python + PyTorch)
+- `gap199_geometric_engine.py` (23/23 PASS, 21 parameters from 320 bytes)
+- `gap133_orchestrator_double_loop.py` (82/82 PASS, Q4 CLOSED)
+- `gap177_reanchor_truth_library.py` (46/46 PASS, 56 CONFIRMED)
+- `BRT-engine/solace_os.py` (69/69 PASS, full OS lifecycle)
+- `BRT-engine/glyphs.py` (35-entry compression table)
+
+The agent is the composition. The deployment is connecting them.
+
+---
+
 ## Implementation Order
 
 This work happens AFTER science is complete and emails are sent.
@@ -357,8 +449,9 @@ This work happens AFTER science is complete and emails are sent.
 7. **Phase 7: Build pipeline** — build_sot.py, build_truth_library.py, verify round-trip
 8. **Phase 8: NullAPI symlinks** — replace copies with symlinks; split server/api.ts into route modules
 9. **Phase 9: Timeout hardening** — checkpoint wrapper for heavy scripts
+10. **Phase 10: Bounded science agent** — dual-agent integration (Part K above)
 
-Phase 1 goes first because it gives us the evaluation tool to verify every subsequent phase through the orchestrator.
+Phase 1 goes first because it gives us the evaluation tool to verify every subsequent phase through the orchestrator. Phase 10 goes last because it composes everything built in Phases 1-9.
 
 ### Verification
 After each phase:
