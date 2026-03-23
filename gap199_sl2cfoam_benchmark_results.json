@@ -71,10 +71,10 @@
     "shells_delta_s": 1,
     "sl2cfoam_next_time_s": 10.0,
     "sl2cfoam_next_source": "arXiv:2107.13952",
-    "brt_geometric_time_ms": 0.192,
+    "brt_geometric_time_ms": 0.366,
     "brt_geometric_runs": 100,
-    "speedup_over_sl2cfoam_next": 52088,
-    "speedup_over_original": 520880809,
+    "speedup_over_sl2cfoam_next": 27323,
+    "speedup_over_original": 273228150,
     "memory_bytes": 15080,
     "memory_kb": 14.7,
     "free_parameters": 0,
@@ -82,7 +82,7 @@
     "vertex_norm_sl2cfoam": 4.2083012683
   },
   "hardware": {
-    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
     "gpu": "none",
     "ram_gb": 15.7,
     "os": "Linux-6.18.5-x86_64-with-glibc2.39",
@@ -95,5 +95,5 @@
     "arxiv": "arXiv:2107.13952",
     "journal": "Class. Quant. Grav. 38 (2021) 225010"
   },
-  "timestamp": "2026-03-23T13:30:41Z"
+  "timestamp": "2026-03-23T14:01:53Z"
 }

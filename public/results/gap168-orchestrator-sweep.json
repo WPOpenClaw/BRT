@@ -9,18 +9,18 @@
     "total": 30
   },
   "discovery": {
-    "total_scripts_on_disk": 235,
+    "total_scripts_on_disk": 236,
     "registered_in_pipeline": 232,
-    "unregistered_count": 3,
-    "with_json_results": 234,
+    "unregistered_count": 4,
+    "with_json_results": 235,
     "without_json_results": 1,
     "missing_json_scripts": [
       "gap201_hawking_saturation_leakage.py"
     ]
   },
   "harvest": {
-    "total_tests_passed": 4750,
-    "total_tests_total": 4750,
+    "total_tests_passed": 4781,
+    "total_tests_total": 4781,
     "pass_rate_pct": 100.0,
     "unique_constants": 477
   },
@@ -458,6 +458,12 @@
       "detail": "On disk but not in pipeline TIERS"
     },
     {
+      "type": "unregistered",
+      "script": "gap202_geometric_binary.py",
+      "severity": "LOW",
+      "detail": "On disk but not in pipeline TIERS"
+    },
+    {
       "type": "missing_json",
       "script": "gap201_hawking_saturation_leakage.py",
       "severity": "MEDIUM",
@@ -531,16 +537,16 @@
     }
   ],
   "holes_summary": {
-    "total": 15,
+    "total": 16,
     "HIGH": 11,
     "MEDIUM": 1,
-    "LOW": 3
+    "LOW": 4
   },
   "epistemic_quad": {
     "existence": {
       "manifest_scripts_found": 42,
       "manifest_total": 44,
-      "total_tests": 4750,
+      "total_tests": 4781,
       "pass_rate": 100.0
     },
     "uniqueness": {
