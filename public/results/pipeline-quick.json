@@ -1,151 +1,151 @@
 {
-  "timestamp": "2026-03-23T07:07:15.194752+00:00",
+  "timestamp": "2026-03-23T07:08:52.341930+00:00",
   "tier": "quick",
-  "total_elapsed_seconds": 1.7,
+  "total_elapsed_seconds": 10.6,
   "results": [
     {
-      "script": "gap37_lie_algebra.py",
-      "returncode": 1,
+      "script": "gap3_sensitivity.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap3_sensitivity.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap13_zgrav_predictions.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap13_zgrav_predictions.log",
+      "status": "PASS"
+    },
+    {
+      "script": "derive_mstar.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "derive_mstar.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap22_alpha_k_derivation.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap22_alpha_k_derivation.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap23_hierarchy_bridge.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap23_hierarchy_bridge.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap26_iron_geometry.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.2,
+      "log_file": "gap26_iron_geometry.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap28_ratio_clusters.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.2,
+      "log_file": "gap28_ratio_clusters.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap29_bounded_friedmann.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.2,
+      "log_file": "gap29_bounded_friedmann.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap30_carbon_universality.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap30_carbon_universality.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap31d_alpha_k_universality.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.0,
+      "log_file": "gap31d_alpha_k_universality.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap32_rho_kappa_geometry.py",
+      "returncode": 0,
+      "elapsed_seconds": 5.0,
+      "log_file": "gap32_rho_kappa_geometry.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap34_pairwise_proof.py",
+      "returncode": 0,
       "elapsed_seconds": 0.6,
+      "log_file": "gap34_pairwise_proof.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap35_rapidity_composition.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap35_rapidity_composition.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap36_hyperbolic_geometry.py",
+      "returncode": 0,
+      "elapsed_seconds": 0.1,
+      "log_file": "gap36_hyperbolic_geometry.log",
+      "status": "PASS"
+    },
+    {
+      "script": "gap37_lie_algebra.py",
+      "returncode": 0,
+      "elapsed_seconds": 1.4,
       "log_file": "gap37_lie_algebra.log",
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "script": "gap38_information_geometry.py",
-      "returncode": 1,
-      "elapsed_seconds": 0.1,
+      "returncode": 0,
+      "elapsed_seconds": 0.6,
       "log_file": "gap38_information_geometry.log",
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "script": "gap39_heat_kernel.py",
-      "returncode": 1,
-      "elapsed_seconds": 0.1,
+      "returncode": 0,
+      "elapsed_seconds": 1.5,
       "log_file": "gap39_heat_kernel.log",
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
-      "script": "gap43_simplex_combinatorics.py",
+      "script": "gap41_neff_scale_geometry.py",
       "returncode": 0,
       "elapsed_seconds": 0.0,
-      "log_file": "gap43_simplex_combinatorics.log",
+      "log_file": "gap41_neff_scale_geometry.log",
       "status": "PASS"
     },
     {
-      "script": "gap44d_pisano_node.py",
+      "script": "gap41_geometric_navigation.py",
       "returncode": 0,
       "elapsed_seconds": 0.0,
-      "log_file": "gap44d_pisano_node.log",
+      "log_file": "gap41_geometric_navigation.log",
       "status": "PASS"
     },
     {
-      "script": "gap45_grok_pascal.py",
+      "script": "gap42_composite_vertex.py",
       "returncode": 0,
       "elapsed_seconds": 0.0,
-      "log_file": "gap45_grok_pascal.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap47c_branch_ratio_scan.py",
-      "returncode": 1,
-      "elapsed_seconds": 0.1,
-      "log_file": "gap47c_branch_ratio_scan.log",
-      "status": "FAIL"
-    },
-    {
-      "script": "gap47g_drake_brt.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.1,
-      "log_file": "gap47g_drake_brt.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap48d_partition_geometry.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.1,
-      "log_file": "gap48d_partition_geometry.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap49d_candidate_planets.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap49d_candidate_planets.log",
-      "status": "PASS"
-    },
-    {
-      "script": "constraint_analysis.py",
-      "returncode": 1,
-      "elapsed_seconds": 0.1,
-      "log_file": "constraint_analysis.log",
-      "status": "FAIL"
-    },
-    {
-      "script": "gap68_pascal_self_feeding.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap68_pascal_self_feeding.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap71_pascal_null_convergence.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap71_pascal_null_convergence.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap73_gravitational_constant.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap73_gravitational_constant.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap74_ckm_geometric.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap74_ckm_geometric.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap75_hierarchy_closure.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap75_hierarchy_closure.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap76_neutrino_seesaw.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap76_neutrino_seesaw.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap77_strong_cp_topology.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap77_strong_cp_topology.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap78_cosmological_constant.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap78_cosmological_constant.log",
-      "status": "PASS"
-    },
-    {
-      "script": "gap79_inflation_tanh.py",
-      "returncode": 0,
-      "elapsed_seconds": 0.0,
-      "log_file": "gap79_inflation_tanh.log",
+      "log_file": "gap42_composite_vertex.log",
       "status": "PASS"
     }
   ],
-  "passed": 15,
-  "failed": 5,
+  "passed": 20,
+  "failed": 0,
   "skipped": 0,
   "verified": false
 }
