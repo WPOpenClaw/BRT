@@ -1,0 +1,41 @@
+{
+  "gap": 204,
+  "title": "Individual neutrino masses from pure d=4 geometry",
+  "status": "DERIVED",
+  "tests": {
+    "passed": 35,
+    "failed": 0,
+    "total": 35
+  },
+  "masses_eV": {
+    "m1": 0.003321,
+    "m2": 0.00923,
+    "m3": 0.049548
+  },
+  "sigma_nu_eV": 0.0621,
+  "splittings_eV2": {
+    "dm2_21": 7.41606621326746e-05,
+    "dm2_31": 0.0024440002334150494,
+    "dm2_32": 0.0023698395712823746
+  },
+  "hierarchy_ratio": 33.0,
+  "ordering": "normal",
+  "splitting_formula": "Sigma^2 / (d * |PG(2,F_3)|) = Sigma^2 / 52",
+  "derivation_chain": [
+    "d=4, q=3 (geometric seed)",
+    "v=246 GeV (gap201, observer shadow)",
+    "alpha=1/137.036 (gap172)",
+    "M_R = M_Pl * alpha^2 (gap76, seesaw)",
+    "Sigma = v^2/M_R * 2/3 (gap135, bridge)",
+    "m3/Sigma = sqrt(2/pi) (gap141, emergence)",
+    "Dm2_21 = Sigma^2/52 (NEW, this gap)",
+    "m1, m2 solved algebraically"
+  ],
+  "cross_references": [
+    "gap76 (seesaw)",
+    "gap135 (bridge)",
+    "gap141 (emergence)",
+    "gap190 (52=mantissa)",
+    "gap201 (v=246 observer)"
+  ]
+}

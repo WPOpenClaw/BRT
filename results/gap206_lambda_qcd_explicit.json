@@ -1,0 +1,19 @@
+{
+  "gap": 206,
+  "title": "Lambda_QCD explicit from alpha_s = 1/9",
+  "status": "DERIVED",
+  "tests": {
+    "passed": 18,
+    "failed": 0,
+    "total": 18
+  },
+  "lambda5_msbar_MeV": 207.9,
+  "lambda5_1loop_MeV": 85.8,
+  "alpha_s_MZ": 0.117933,
+  "inputs": {
+    "alpha_s_Qstar": "1/9 (algebraic)",
+    "Qstar_GeV": 137,
+    "beta_b0": "23/3",
+    "beta_b1": "116/3"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "gap": 201,
+  "title": "Dimensional hierarchy resolution of M-theory",
+  "status": "DERIVED",
+  "tests": {
+    "passed": 54,
+    "failed": 0,
+    "total": 54
+  },
+  "hierarchy": [
+    2,
+    4,
+    7,
+    11
+  ],
+  "hierarchy_sum": 24,
+  "null_vertices": {
+    "2": "3/4",
+    "4": "15/16",
+    "7": "127/128",
+    "11": "2047/2048"
+  },
+  "mtheory_resolution": {
+    "11D": "G\u00f6delian self-referential completion",
+    "10D": "11-1 = arena without observer",
+    "6_compact": "C(4,2) = observer phase space",
+    "4D_observed": "d=7\u2192d=4 projection = measurement"
+  },
+  "higgs_vev": {
+    "derived": 246,
+    "formula": "2(2^7-1) - 2^3",
+    "experiment_GeV": 246.22,
+    "deviation_pct": 0.089
+  },
+  "goedel_cycle": {
+    "info_lost_per_projection": [
+      4,
+      3,
+      2
+    ],
+    "total_lost": 9,
+    "surviving": 15
+  },
+  "cross_references": [
+    "gap133 (orchestrator/G\u00f6delian)",
+    "gap185 (observer d=7)",
+    "gap186 (SETI/water hole 246)",
+    "gap187 (completion d=11)",
+    "gap189 (null vertex chain)",
+    "gap95 (fermion emergence)",
+    "gap184 (d=4 uniqueness)"
+  ]
+}

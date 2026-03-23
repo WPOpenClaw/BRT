@@ -1,0 +1,61 @@
+{
+  "gap": 208,
+  "title": "Proof Atlas: 29 formal lemmas of BRT",
+  "status": "DERIVED",
+  "tests": {
+    "passed": 29,
+    "failed": 0,
+    "total": 29
+  },
+  "axioms": 3,
+  "lemmas": 29,
+  "sections": {
+    "S1_foundation": [
+      "L1_tanh",
+      "L2_poincare",
+      "L3_flat_measure"
+    ],
+    "S2_dimension": [
+      "L4_d4",
+      "L5_3gen",
+      "L6_gauge"
+    ],
+    "S3_lagrangian": [
+      "L7_potential",
+      "L8_action"
+    ],
+    "S4_couplings": [
+      "L9_alpha0",
+      "L10_alpha2",
+      "L11_weinberg",
+      "L12_strong",
+      "L13_lambda"
+    ],
+    "S5_masses": [
+      "L14_vev",
+      "L15_vev_corr",
+      "L16_yukawa",
+      "L17_uniqueness",
+      "L18_tau_mu"
+    ],
+    "S6_mixing": [
+      "L19_ckm",
+      "L20_bridge",
+      "L21_pmns"
+    ],
+    "S7_neutrinos": [
+      "L22_sigma_nu",
+      "L23_splitting"
+    ],
+    "S8_cosmology": [
+      "L24_omega",
+      "L25_ns"
+    ],
+    "S9_structure": [
+      "L26_singularity",
+      "L27_epsilon",
+      "L28_observer",
+      "L29_godelian"
+    ]
+  }
+}
