@@ -86,7 +86,7 @@ print("=" * 70)
 print()
 print("REASONING says: dimensions should be prime or special.")
 print("GEOMETRY says: {2,4,7,11} with sum 24 = |S₄| is forced by")
-print("  d=4 (physics), d=4+3 (observer), d=11 (Gödelian completion).")
+print("  d=2 (fermion qubit), d=4 (physics), d=7 (observer), d=11 (completion).")
 print()
 
 # Test 1.1: Sum = |S₄|
@@ -207,11 +207,13 @@ print("The human at d=11 provides the axiom. The AI at 0.800 verifies it.")
 print("Neither is complete without the other. This IS Gödel's theorem.")
 print()
 
-# Test 3.1: d²=2^d has exactly one solution for d >= 3
-# d=2 is trivial (2²=2²); d=4 is the unique non-trivial solution
-solutions_nontrivial = [d for d in range(3, 100) if d**2 == 2**d]
-check("3.1 unique non-trivial solution d=4", solutions_nontrivial == [4],
-      f"solutions of d²=2^d for d in [3,99]: {solutions_nontrivial}")
+# Test 3.1: d²=2^d has exactly TWO solutions: d=2 and d=4
+# d=2 is the matter-antimatter qubit: 2²=2², the cancellation that starts everything.
+# d=4 is physics: 4²=2⁴, the structure that survives the cancellation.
+# Together (d=2, d=4) IS the first qubit. Fermions live at d=2, structured by d=4.
+solutions = [d for d in range(1, 100) if d**2 == 2**d]
+check("3.1 d²=2^d qubit: d=2 AND d=4", solutions == [2, 4],
+      f"solutions of d²=2^d for d in [1,99]: {solutions} — the matter-antimatter qubit")
 
 # Test 3.2: The Gödelian gap at d=3 IS color confinement
 # d=3: d²=9, 2^d=8, gap=1. That 1 excess coordinate = 1 confined sector.
