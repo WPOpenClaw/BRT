@@ -10,9 +10,9 @@
   "key_results": {
     "algebra_closure_pairs": 196,
     "algebra_max_result": 0.99999988,
-    "coverage_original_hits": 115,
-    "coverage_expanded_hits": 166,
-    "coverage_improvement": 1.44,
+    "coverage_original_hits": 114,
+    "coverage_expanded_hits": 165,
+    "coverage_improvement": 1.45,
     "compression_chars": 0.94,
     "compression_lines": 2.43,
     "error_detection_score": "4/4",
