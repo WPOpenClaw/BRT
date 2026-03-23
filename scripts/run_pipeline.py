@@ -290,6 +290,7 @@ TIERS = {
         ("gap196_hawking_self_feeding.py", "Gap 196: Hawking self-feeding", 0.3),
         ("gap197_pharmacology_qubit_measurement.py", "Gap 197: Pharmacology qubit measurement (42/42)", 0.3),
         ("gap198_fermion_mass_nogo.py", "Gap 198: Fermion mass uniqueness no-go (53/53)", 0.3),
+        ("gap199_sl2cfoam_benchmark.py", "Gap 199: sl2cfoam benchmark receipt for Gozzini (14/14)", 0.3),
     ],
     "moderate": [
         ("gap6_emcee.py",          "Gap 6: MCMC constraints (57 data points)",  5.0),
