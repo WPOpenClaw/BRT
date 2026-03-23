@@ -1,0 +1,29 @@
+{
+  "gap": 205,
+  "title": "Top Yukawa correction from vacuum gap",
+  "status": "DERIVED",
+  "tests": {
+    "passed": 27,
+    "failed": 0,
+    "total": 27
+  },
+  "yukawa_t": {
+    "tree": 1.0,
+    "corrected": 0.992,
+    "formula": "1 - 1/125"
+  },
+  "m_t_GeV": 172.713,
+  "m_t_error_pct": 0.0131,
+  "v_higgs_GeV": 246.222222,
+  "expansion_parameter": {
+    "value": 0.007999999999999995,
+    "formula": "(1-DeltaS_star)^3 = 1/125"
+  },
+  "H0_kmsMpc": 67.29,
+  "unified_series": {
+    "1/alpha": "137 + 9/250 = 137.036 (6 ppb)",
+    "y_t": "1 - 1/125 = 124/125 (0.06%)",
+    "v": "246 + 2/9 = 246.222 (11 ppm)",
+    "tau_mu": "16 + 9/11 = 185/11 (69 ppm)"
+  }
+}
