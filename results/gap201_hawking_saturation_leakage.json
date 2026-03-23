@@ -1,0 +1,22 @@
+{
+  "script": "gap201_hawking_saturation_leakage",
+  "title": "Hawking Radiation as Saturation Leakage",
+  "domain": "black hole physics + information theory + thermodynamics",
+  "status": "DERIVED",
+  "tests_passed": 31,
+  "tests_total": 31,
+  "key_results": {
+    "g_tt_positive_everywhere": "1 - tanh(\u03c3) > 0 for all finite \u03c3",
+    "no_singularity": "curvature \u221d sech\u00b2(\u03c3) \u2192 0 at core",
+    "hawking_mechanism": "saturated reservoir leaks coherence outward",
+    "planck_saturation": "\u0394S \u2192 0.999... at Planck density, never 1",
+    "area_law": "S = A/(4 l_Pl\u00b2) from sech\u00b2 localization, 1/4 = 1/d",
+    "information_preserved": "g_tt > 0 \u2192 causal contact \u2192 no info paradox",
+    "master_identity": "sech\u00b2(\u03c3) + tanh\u00b2(\u03c3) = 1 (curvature + saturation)",
+    "EPRL_active_fraction": "8/15 = 53.33% at transition surface",
+    "null_vertex_exclusion": "15/16 = (2^d - 1)/2^d",
+    "emergence_threshold": "\u03c3* = ln(3) = 1.098612, \u0394S* = 0.800"
+  },
+  "derivation_chain": "gap96 \u2192 gap117 \u2192 gap180 \u2192 gap201",
+  "thesis": "Hawking got the phenomenon right. BRT supplies the mechanism."
+}
