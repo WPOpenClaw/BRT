@@ -1,0 +1,18 @@
+{
+  "gap": 207,
+  "title": "G_N: The gravitational anchor (Godelian boundary)",
+  "status": "DERIVED (chain) + EXPLORATORY (137/90)",
+  "tests": {
+    "passed": 26,
+    "failed": 0,
+    "total": 26
+  },
+  "G_NIST": 6.6743e-11,
+  "M_Pl_GeV": 1.220890128209864e+19,
+  "H0_predicted": 67.29,
+  "hierarchy_exponent": 60,
+  "residual": "137/90 = 1.5222 (EXPLORATORY, 0.2% match)",
+  "n_dimensionless_derived": 21,
+  "n_dimensional_measured": 1,
+  "godelian_argument": "Gravity IS geometry; geometry cannot measure own curvature"
+}
