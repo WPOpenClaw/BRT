@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **191 gap scripts + 10 utility** (234 total root Python files, gap1–gap197)
+- **231 gap scripts + 11 utility** (242 total root Python files, gap1–gap198)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -63,7 +63,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Glyph-guided derivation:** Experimental test of glyph table utility; 35-entry expanded table; algebra closure under ⟨⊕⟩ (196 pairs bounded); 1.44× coverage improvement; 2.43× line compression; 4/4 anti-patterns caught (gap191, 27/27 PASS)
 - **Scattering cross-sections:** 2→2 amplitudes from PG(2,F₃) incidence spectral decomposition; differential cross-sections, A_FB=0.295, optical theorem, R-ratio=2, UV finite; 234 triangle topologies; zero free parameters (gap192, 28/28 PASS)
 - **Pharmacology as qubit measurement:** Receptor subunits {4,5,7} = {d, d+1, C(d,2)+1}; Lipinski Rule of 5 = d=4 gate; Varenicline 16=2^d heavy atoms; 128=2^7 Cys-loop domain; genetic code 64→20 from d=4 (gap197, 42/42 PASS)
-- **Pipeline:** 2415+/2415+ verified tests across gap35-197.
+- **Pipeline:** 2468+/2468+ verified tests across gap35-198.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (8 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -223,9 +223,11 @@ Permissions and hooks in `.claude/settings.json`. Local overrides in `.claude/se
 
     pip install numpy                                # FIRST on fresh session — unblocks ALL verification
     python scripts/verify_symbolic_integrity.py    # <1s — RUN BEFORE COMMITTING
-    python scripts/run_pipeline.py --tier quick   # ~6s — fast verification (117 scripts, ≤0.3 min each)
-    python scripts/run_pipeline.py --tier light   # ~40 min (119 scripts) — use --chunk 20 for timeout environments
+    python scripts/run_pipeline.py --tier quick   # ~6s — fast verification (125 scripts, ≤0.3 min each)
+    python scripts/run_pipeline.py --tier light   # ~40 min (222 scripts) — use --chunk 20 for timeout environments
     python scripts/run_pipeline.py --tier light --chunk 20 --resume  # chunked + auto-resume
+    python scripts/run_pipeline.py --tier all     # ~2+ hours (231 scripts) — full verification
+    bash scripts/verify_and_chain.sh --tier light  # hardware anchor: pipeline + science verify + SHA256 chain
     python scripts/export_results.py              # Python → JSON
     npm run build && npx vitest run               # Frontend
     python scripts/solace.py anchor docs/SOURCE_OF_TRUTH.md

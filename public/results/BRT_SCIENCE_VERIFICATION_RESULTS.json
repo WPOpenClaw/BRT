@@ -1,11 +1,11 @@
 {
-  "verification_utc": "2026-03-22T03:00:32Z",
-  "chain_id": "BRT-SCIENCE-VERIFY-20260322",
+  "verification_utc": "2026-03-23T07:02:22Z",
+  "chain_id": "BRT-SCIENCE-VERIFY-20260323",
   "claims_total": 55,
   "claims_passed": 55,
   "claims_failed": 0,
   "pass_rate_pct": 100.0,
-  "sot_hash": "148880fc719d336c77f38a499f6cce6af60d6057036e76649225d6ef4c2119ae",
+  "sot_hash": "a2cd09c4a2291eb6c1046b5496044fcbcd0699a655701f7ee7b78d99c77877f1",
   "results": [
     {
       "name": "1/alpha (fine structure, second order)",
