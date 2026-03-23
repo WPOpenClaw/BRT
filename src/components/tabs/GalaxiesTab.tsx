@@ -178,9 +178,9 @@ export default function GalaxiesTab() {
           <h4 className="text-sm font-medium text-slate-400 mt-6 mb-2">UGC 2885 Radial Profile (Fitted)</h4>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={sparcFits.ugc2885_profile.data} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <ComposedChart data={sparcFits.ugc2885_profile.data} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="r_kpc" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'Radius (kpc)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }} />
+                <XAxis dataKey="r_kpc" tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'Radius (kpc)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 12 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} label={{ value: 'Velocity (km/s)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 12 } }} domain={[100, 380]} />
                 <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 11 }} />
@@ -221,9 +221,9 @@ export default function GalaxiesTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={curveData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <ComposedChart data={curveData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="radius" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Radius (kpc)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <XAxis dataKey="radius" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Radius (kpc)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Velocity (km/s)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />
@@ -249,9 +249,9 @@ export default function GalaxiesTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={rarData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <ComposedChart data={rarData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="log_g_bar" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'log₁₀(g_bar)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <XAxis dataKey="log_g_bar" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'log₁₀(g_bar)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'log₁₀(g_obs)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip content={<BRTTooltip />} />
                 <Legend wrapperStyle={{ color: '#94a3b8', fontSize: 14 }} />

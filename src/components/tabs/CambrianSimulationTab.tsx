@@ -190,12 +190,12 @@ export default function CambrianSimulationTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <ComposedChart data={simData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis
                   dataKey="gen"
                   tick={{ fill: '#94a3b8', fontSize: 14 }}
-                  label={{ value: 'Generation', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }}
+                  label={{ value: 'Generation', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }}
                 />
                 <YAxis
                   tick={{ fill: '#94a3b8', fontSize: 14 }}
@@ -222,12 +222,12 @@ export default function CambrianSimulationTab() {
         <CardContent>
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={simData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <LineChart data={simData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis
                   dataKey="gen"
                   tick={{ fill: '#94a3b8', fontSize: 14 }}
-                  label={{ value: 'Generation', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }}
+                  label={{ value: 'Generation', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }}
                 />
                 <YAxis
                   tick={{ fill: '#94a3b8', fontSize: 14 }}

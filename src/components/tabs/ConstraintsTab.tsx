@@ -161,13 +161,13 @@ export default function ConstraintsTab() {
           <CardContent>
             <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
-                <ScatterChart margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <ScatterChart margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis
                     dataKey="beta" type="number" name="β"
                     domain={[0, 2.1]}
                     tick={{ fill: '#94a3b8', fontSize: 12 }}
-                    label={{ value: 'β (drift saturation)', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }}
+                    label={{ value: 'β (drift saturation)', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 12 } }}
                   />
                   <YAxis
                     dataKey="alpha" type="number" name="α"
@@ -213,13 +213,13 @@ export default function ConstraintsTab() {
           <CardContent>
             <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
-                <ScatterChart margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+                <ScatterChart margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis
                     dataKey="beta" type="number" name="β"
                     domain={[0, 2.1]}
                     tick={{ fill: '#94a3b8', fontSize: 12 }}
-                    label={{ value: 'β', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 12 } }}
+                    label={{ value: 'β', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 12 } }}
                   />
                   <YAxis
                     dataKey="alpha" type="number" name="α"

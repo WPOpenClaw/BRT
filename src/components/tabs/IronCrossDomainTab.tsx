@@ -194,7 +194,7 @@ export default function IronCrossDomainTab() {
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={ferroCurve} margin={{ top: 10, right: 20, bottom: 30, left: 20 }}>
+              <LineChart data={ferroCurve} margin={{ top: 10, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis
                   dataKey="sigma"
@@ -238,7 +238,7 @@ export default function IronCrossDomainTab() {
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={nuclearData} margin={{ top: 10, right: 20, bottom: 30, left: 20 }}>
+              <BarChart data={nuclearData} margin={{ top: 10, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis
                   dataKey="name"
@@ -287,7 +287,7 @@ export default function IronCrossDomainTab() {
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={hbCurve} margin={{ top: 10, right: 20, bottom: 30, left: 20 }}>
+              <LineChart data={hbCurve} margin={{ top: 10, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis
                   dataKey="pO2"
@@ -330,7 +330,7 @@ export default function IronCrossDomainTab() {
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
-              <LineChart data={debyeCurve} margin={{ top: 10, right: 20, bottom: 30, left: 20 }}>
+              <LineChart data={debyeCurve} margin={{ top: 10, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis
                   dataKey="T_K"

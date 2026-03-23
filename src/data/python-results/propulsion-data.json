@@ -1,0 +1,137 @@
+{
+  "time_to_speed": {
+    "voyager_17kms_years": 2.0,
+    "sech2_17kms_days_001g": 2.0,
+    "speedup_ratio": 364,
+    "sech2_0001c_days_001g": 3.5,
+    "sech2_001c_days_001g": 35.4
+  },
+  "mass_ratios": {
+    "vasimr_sech2_0001c": 1.819,
+    "fusion_sech2_001c": 2.964,
+    "null_vertex_correction": "15/16 = 0.9375"
+  },
+  "mission_profiles": {
+    "0001c_heliopause_years": 19.1,
+    "001c_heliopause_years": 1.9,
+    "voyager_heliopause_years": 34
+  },
+  "nozzle": {
+    "profile": "B(z) = B_0 * sech^2(z/L)",
+    "coil_ratio": 0.42,
+    "divergence_deg": 37.3,
+    "efficiency_raw": 0.9475,
+    "efficiency_corrected": 0.8883,
+    "null_vertex": "15/16",
+    "B_center_mT": 12.6,
+    "coils": 3,
+    "turns": 100,
+    "radius_cm": 5.0,
+    "center_current_A": 10.0,
+    "side_current_A": 4.2
+  },
+  "performance": {
+    "v_eff_raw_over_c": 0.3868,
+    "v_eff_corrected_over_c": 0.3626,
+    "v_eff_corrected_kms": 108713,
+    "f_star": 0.5802,
+    "u_star": 0.771702,
+    "pion_fraction": "2/3",
+    "null_vertex": "15/16"
+  },
+  "engine_mass_ratios": {
+    "0001c_vasimr_sech2": 1.752,
+    "001c_fusion_sech2": 2.769,
+    "01c_geometric": 1.3175
+  },
+  "acceleration_times": {
+    "voyager_17kms_days": 2.0,
+    "parker_190kms_days": 22.4,
+    "001c_days": 35.4
+  },
+  "voyager_intercept": {
+    "at_001c_years": 2.7,
+    "at_001c_distance_au": 174,
+    "at_0001c_years": 60
+  },
+  "references": [
+    {
+      "num": 1,
+      "authors": "Alcubierre M.",
+      "journal": "CQG 11, L73",
+      "year": 1994,
+      "title": "The warp drive"
+    },
+    {
+      "num": 2,
+      "authors": "White H.",
+      "journal": "AIAA-2011-3492",
+      "year": 2011,
+      "title": "Warp Field Mechanics 101"
+    },
+    {
+      "num": 3,
+      "authors": "White H.",
+      "journal": "AIAA-2012-3903",
+      "year": 2012,
+      "title": "Warp Field Mechanics 102"
+    },
+    {
+      "num": 4,
+      "authors": "Jackiw R., Rebbi C.",
+      "journal": "PRD 13, 3398",
+      "year": 1976,
+      "title": "Solitons with fermion number 1/2"
+    },
+    {
+      "num": 5,
+      "authors": "Poschl G., Teller E.",
+      "journal": "Z. Physik 83, 143",
+      "year": 1933,
+      "title": "Anharmonic oscillator"
+    },
+    {
+      "num": 6,
+      "authors": "Schwinger J.",
+      "journal": "PR 82, 664",
+      "year": 1951,
+      "title": "Gauge invariance and vacuum polarization"
+    },
+    {
+      "num": 7,
+      "authors": "Cole J. et al.",
+      "journal": "PRX 8, 011020",
+      "year": 2018,
+      "title": "LWFA radiation reaction"
+    },
+    {
+      "num": 8,
+      "authors": "Tajima T., Dawson J.",
+      "journal": "PRL 43, 267",
+      "year": 1979,
+      "title": "Laser electron accelerator"
+    },
+    {
+      "num": 9,
+      "authors": "Tsiolkovsky K.",
+      "journal": "manuscript",
+      "year": 1903,
+      "title": "Rocket equation"
+    },
+    {
+      "num": 10,
+      "authors": "Lentz E.",
+      "journal": "CQG 38, 075015",
+      "year": 2021,
+      "title": "Breaking the warp barrier"
+    }
+  ],
+  "scripts": [
+    "gap175",
+    "gap176"
+  ],
+  "tests": {
+    "gap175": 26,
+    "gap176": 32
+  }
+}

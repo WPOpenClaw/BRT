@@ -25,6 +25,9 @@ const modelStatus = [
   { domain: 'Chemistry', formula: 'C valence=d=4, sp³=109.47°, benzene=C(4,2) π-electrons', status: 'derived' as const },
   { domain: 'Genetic code', formula: '64=d³ codons → 20=2·C(5,2) amino acids', status: 'derived' as const },
   { domain: 'Matter replicator chain', formula: '9 stages: Planck → LUCA, each gap-anchored', status: 'derived' as const },
+  { domain: 'Scattering amplitudes', formula: '2→2 from PG(2,F₃) spectral decomposition; UV finite', status: 'derived' as const },
+  { domain: 'Fermion mass uniqueness', formula: 'Schubert no-go: 1/24 survives; q=3 unique', status: 'derived' as const },
+  { domain: 'Pharmacology', formula: 'Receptor subunits {4,5,7}={d,d+1,C(d,2)+1}; Lipinski=d=4', status: 'derived' as const },
   { domain: 'Galaxy rotation', formula: 'V_BRT = V_bar(1+k·e^{-ΔS})', status: 'phenomenological' as const },
   { domain: 'Neutron stars', formula: 'TOV with BRT corrections', status: 'phenomenological' as const },
 ];
@@ -48,7 +51,7 @@ export default function HomeTab() {
             The unique composition law is tanh, the unique metric is Poincar&eacute;,
             and d=4 is forced by d&sup2;=2&sup1;. The projective plane PG(2,F&sub3;)
             provides the internal geometry: Schubert cells [1,3,9] yield SU(3)&times;SU(2)&times;U(1).
-            Zero free parameters for derived chains. 177 scripts, 1918+ verified tests.
+            Zero free parameters for derived chains. 243 scripts, 2468+ verified tests.
             The matter replicator chain traces 9 derived stages from Planck geometry to self-replicating biology.
             The full cosmological timeline — inflation through reionization to dark energy — is derived
             with zero free cosmological parameters. 12 falsifiable predictions are SHA256-hashed and awaiting experiment.
@@ -325,7 +328,7 @@ export default function HomeTab() {
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                177 self-contained scripts, 1918+ tests, pipeline PASS. Clone the repo,
+                243 self-contained scripts, 2468+ tests, pipeline PASS. Clone the repo,
                 run the pipeline, check the numbers against public data (NIST/CODATA/Planck/NuFIT).
                 Docker and one-command verification available. If the numbers match, the physics is independently verified.
               </p>

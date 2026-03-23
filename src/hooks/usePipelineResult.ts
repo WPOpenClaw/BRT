@@ -60,6 +60,8 @@ export function usePipelineResult<T>(name: string, fallback: T): PipelineResult<
   const [source, setSource] = useState<'live' | 'fallback'>('fallback');
   const [updatedAt, setUpdatedAt] = useState<number | null>(null);
   const fallbackRef = useRef(fallback);
+  const lastJsonRef = useRef<string>('');
+  const pendingRef = useRef(false);
 
   const fetchResult = useCallback(async () => {
     try {
@@ -68,21 +70,49 @@ export function usePipelineResult<T>(name: string, fallback: T): PipelineResult<
       });
       if (!res.ok) throw new Error('not ok');
       const json = await res.json();
-      setData(json.data);
-      setSource('live');
-      setUpdatedAt(json.updatedAt);
+      const jsonStr = JSON.stringify(json.data);
+      // Only re-render if data actually changed
+      if (jsonStr !== lastJsonRef.current) {
+        lastJsonRef.current = jsonStr;
+        setData(json.data);
+        setSource('live');
+        setUpdatedAt(json.updatedAt);
+      }
     } catch {
       // Keep current data (fallback on first load, or last live data)
-      setData(fallbackRef.current);
-      setSource('fallback');
+      if (lastJsonRef.current === '') {
+        setData(fallbackRef.current);
+        setSource('fallback');
+      }
     }
   }, [name]);
 
+  // Fetch pending updates when page becomes visible again
+  useEffect(() => {
+    const onVisible = () => {
+      if (!document.hidden && pendingRef.current) {
+        pendingRef.current = false;
+        fetchResult();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [fetchResult]);
+
+  // SSE-triggered fetch: defer if page is hidden
+  const onSSEUpdate = useCallback(() => {
+    if (document.hidden) {
+      pendingRef.current = true;
+    } else {
+      fetchResult();
+    }
+  }, [fetchResult]);
+
   useEffect(() => {
     fetchResult();
-    const unsub = subscribe(name, fetchResult);
+    const unsub = subscribe(name, onSSEUpdate);
     return unsub;
-  }, [name, fetchResult]);
+  }, [name, fetchResult, onSSEUpdate]);
 
   return { data, source, updatedAt };
 }

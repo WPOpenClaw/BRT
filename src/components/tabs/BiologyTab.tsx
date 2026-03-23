@@ -56,9 +56,9 @@ export default function BiologyTab() {
         <CardContent>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={chartData} margin={{ top: 5, right: 20, bottom: 30, left: 20 }}>
+              <ComposedChart data={chartData} margin={{ top: 5, right: 20, bottom: 45, left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="gen" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Generations', position: 'insideBottom', offset: -15, style: { fill: '#94a3b8', fontSize: 14 } }} />
+                <XAxis dataKey="gen" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Generations', position: 'insideBottom', offset: -5, style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="left" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Coherence (C_e)', angle: -90, position: 'insideLeft', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <YAxis yAxisId="right" orientation="right" tick={{ fill: '#94a3b8', fontSize: 14 }} label={{ value: 'Drift (ΔS)', angle: 90, position: 'insideRight', style: { fill: '#94a3b8', fontSize: 14 } }} />
                 <Tooltip content={<BRTTooltip />} />
