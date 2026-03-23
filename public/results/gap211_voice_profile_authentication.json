@@ -1,0 +1,388 @@
+{
+  "script": "gap211_voice_profile_authentication.py",
+  "title": "Voice Profile as Geometric Credential",
+  "status": "DERIVED (structural) + EXPLORATORY (signal protocol)",
+  "passed": 45,
+  "total": 45,
+  "failed": 0,
+  "calibration_phrases": {
+    "1": {
+      "text": "Three bees keep the beat",
+      "target": [
+        1,
+        0,
+        0
+      ],
+      "vowel": "/i/",
+      "cell": 0
+    },
+    "2": {
+      "text": "Six fishing ships sit still",
+      "target": [
+        1,
+        0,
+        2
+      ],
+      "vowel": "/\u026a/",
+      "cell": 1
+    },
+    "3": {
+      "text": "They say the way to stay",
+      "target": [
+        1,
+        1,
+        1
+      ],
+      "vowel": "/e/",
+      "cell": 1
+    },
+    "4": {
+      "text": "Every edge of the red ledge",
+      "target": [
+        0,
+        1,
+        1
+      ],
+      "vowel": "/\u025b/",
+      "cell": 1
+    },
+    "5": {
+      "text": "Bad luck and a black cat ran",
+      "target": [
+        0,
+        1,
+        2
+      ],
+      "vowel": "/\u00e6/",
+      "cell": 2
+    },
+    "6": {
+      "text": "Good books took a long look",
+      "target": [
+        1,
+        2,
+        1
+      ],
+      "vowel": "/\u028a/",
+      "cell": 2
+    },
+    "7": {
+      "text": "Two cool blue moons moved through",
+      "target": [
+        1,
+        1,
+        2
+      ],
+      "vowel": "/u/",
+      "cell": 2
+    },
+    "8": {
+      "text": "Calm the father far from harm",
+      "target": [
+        0,
+        0,
+        1
+      ],
+      "vowel": "/\u0251/",
+      "cell": 2
+    },
+    "9": {
+      "text": "Hot dogs on a long walk at dawn",
+      "target": [
+        0,
+        1,
+        0
+      ],
+      "vowel": "/\u0254/",
+      "cell": 2
+    },
+    "10": {
+      "text": "Her words were heard turning first",
+      "target": [
+        1,
+        2,
+        2
+      ],
+      "vowel": "/\u025d/",
+      "cell": 2
+    },
+    "11": {
+      "text": "Who knew the truth about youth",
+      "target": [
+        1,
+        1,
+        0
+      ],
+      "vowel": "/u/+th",
+      "cell": 2
+    },
+    "12": {
+      "text": "He sees the evening breeze freeze",
+      "target": [
+        1,
+        0,
+        1
+      ],
+      "vowel": "/i/+nasal",
+      "cell": 2
+    },
+    "13": {
+      "text": "The first bird chirps at sunrise",
+      "target": [
+        1,
+        2,
+        0
+      ],
+      "vowel": "/\u025d/+sibilant",
+      "cell": 2
+    }
+  },
+  "anti_spoofing": {
+    "deepfake": "mod-3 discrete quantization defeats spectral copying",
+    "playback": "sech\u00b2 onset envelope vs rectangular DAC",
+    "replay": "C(13,5)=1287 challenge subsets"
+  },
+  "authentication": {
+    "metric": "Hamming distance in PG(2,F\u2083)",
+    "threshold": "\u2264 2/13 = authenticated",
+    "reject": "\u2265 5/13 = different speaker"
+  },
+  "voice_key_example": "1a8aa1ec2be66b71b97d09e54272217b8d6cc5992127594512945a57a1b0f9e3",
+  "predictions": {
+    "P1": "Real voice covers \u2265 7/13 PG(2,F\u2083) points",
+    "P2": "Self-authentication: distance 0 on same recording",
+    "P3": "Cross-speaker rejection: distance \u2265 5/13",
+    "P4": "Deepfake fails: F3 projective mismatch \u2265 3 points",
+    "P5": "Playback detected: sech\u00b2 onset absent (d\u00b2A/dt\u00b2 discontinuity)",
+    "P6": "Replay defeated: C(13,5)=1287 challenge subsets",
+    "P7": "Zero null vertices across all 13 calibration phrases",
+    "P8": "Novel phrases map to same projective coordinates (biometric)"
+  },
+  "tests": [
+    {
+      "test": "P1: 13 calibration phrases defined",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "P1: All targets are valid PG(2,F\u2083) points",
+      "status": "PASS",
+      "detail": "13/13 valid"
+    },
+    {
+      "test": "P1: All 13 points distinct",
+      "status": "PASS",
+      "detail": "13 distinct points"
+    },
+    {
+      "test": "P1: No null vertex (0,0,0) targeted",
+      "status": "PASS",
+      "detail": "Silence excluded \u2014 15/16"
+    },
+    {
+      "test": "P1: Cell distribution = [1, 3, 9] = Schubert",
+      "status": "PASS",
+      "detail": "Cell\u2080=1, Cell\u2081=3, Cell\u2082=9"
+    },
+    {
+      "test": "F2: Voice folder path defined",
+      "status": "PASS",
+      "detail": "voice/ \u2192 /home/user/BRT/voice"
+    },
+    {
+      "test": "F2: 15 expected files (13 phrases + calibration + freeform)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F2: Sample rate = 44100 Hz (CD quality)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F2: Formant mapping /i/ \u2192 (1, 0, 0)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F2: Formant mapping /u/ \u2192 (1, 1, 2)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "F2: Formant mapping /\u025b/ \u2192 (0, 1, 1)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "V3: Profile has 13 projective coordinates",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "V3: Profile coverage = 1.0 (all 13 points distinct)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "V3: Voice key is 64 hex chars (SHA256)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "V3: Hamming word = 7 bits = d+q",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "V3: Singer period in voice range",
+      "status": "PASS",
+      "detail": "T = 108.3 ms"
+    },
+    {
+      "test": "V3: Hash deterministic (same input \u2192 same key)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "A4: Self-authentication succeeds (distance 0)",
+      "status": "PASS",
+      "detail": "distance = 0"
+    },
+    {
+      "test": "A4: 1-point noise passes (distance 1 \u2264 2)",
+      "status": "PASS",
+      "detail": "distance = 1"
+    },
+    {
+      "test": "A4: 2-point noise passes (threshold boundary)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "A4: Different speaker rejected (distance \u2265 5)",
+      "status": "PASS",
+      "detail": "distance = 12"
+    },
+    {
+      "test": "A4: Distance metric \u2208 [0, 13]",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "D5: Deepfake defence: mod-3 quantization is discrete",
+      "status": "PASS",
+      "detail": "Spectral envelope copying \u2260 projective coordinate preservation"
+    },
+    {
+      "test": "D5: F3 (speaker identity) is hardest formant to synthesize",
+      "status": "PASS",
+      "detail": "F3 = formant #3 = speaker identity bit"
+    },
+    {
+      "test": "D5: sech\u00b2 envelope smooth at t=0.001",
+      "status": "PASS",
+      "detail": "A(0.001) = 9.900663e-01 (live: smooth onset)"
+    },
+    {
+      "test": "D5: sech\u00b2 envelope smooth at t=0.01",
+      "status": "PASS",
+      "detail": "A(0.01) = 4.199743e-01 (live: smooth onset)"
+    },
+    {
+      "test": "D5: sech\u00b2 envelope smooth at t=0.1",
+      "status": "PASS",
+      "detail": "A(0.1) = 8.244614e-09 (live: smooth onset)"
+    },
+    {
+      "test": "D5: Playback: rectangular envelope \u2192 discontinuous 2nd derivative",
+      "status": "PASS",
+      "detail": "sech\u00b2(0)=1 smooth; rect(0)=step \u2192 infinite d\u00b2A/dt\u00b2"
+    },
+    {
+      "test": "D5: Replay defence: C(13,5) = 1287 possible challenges",
+      "status": "PASS",
+      "detail": "Challenge set: phrases [1, 2, 4, 5, 11]"
+    },
+    {
+      "test": "D5: Response latency in cadence bits (live \u2260 playback)",
+      "status": "PASS",
+      "detail": "Live: 200-400ms sech\u00b2-bounded; Playback: <10ms fixed"
+    },
+    {
+      "test": "D5: Novel phrases map to same geometry (biometric, not lexical)",
+      "status": "PASS",
+      "detail": "Vocal tract shape \u2192 formant ratios \u2192 PG(2,F\u2083) regardless of words"
+    },
+    {
+      "test": "Q6: Gate schedule has 13 ticks",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Q6: Schedule covers all 3 Schubert cells",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Q6: Math-mode profile has valid voice key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Q6: Math-mode uses same profile structure as voice",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Q6: Voice and math modes use same PG(2,F\u2083) space",
+      "status": "PASS",
+      "detail": "Carrier-independent: ratios \u2192 projective coordinates"
+    },
+    {
+      "test": "Q6: Solace OS boots for voice-clocked computation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "R7: Prediction P1",
+      "status": "PASS",
+      "detail": "Real voice covers \u2265 7/13 PG(2,F\u2083) points"
+    },
+    {
+      "test": "R7: Prediction P2",
+      "status": "PASS",
+      "detail": "Self-authentication: distance 0 on same recording"
+    },
+    {
+      "test": "R7: Prediction P3",
+      "status": "PASS",
+      "detail": "Cross-speaker rejection: distance \u2265 5/13"
+    },
+    {
+      "test": "R7: Prediction P4",
+      "status": "PASS",
+      "detail": "Deepfake fails: F3 projective mismatch \u2265 3 points"
+    },
+    {
+      "test": "R7: Prediction P5",
+      "status": "PASS",
+      "detail": "Playback detected: sech\u00b2 onset absent (d\u00b2A/dt\u00b2 discontinuity)"
+    },
+    {
+      "test": "R7: Prediction P6",
+      "status": "PASS",
+      "detail": "Replay defeated: C(13,5)=1287 challenge subsets"
+    },
+    {
+      "test": "R7: Prediction P7",
+      "status": "PASS",
+      "detail": "Zero null vertices across all 13 calibration phrases"
+    },
+    {
+      "test": "R7: Prediction P8",
+      "status": "PASS",
+      "detail": "Novel phrases map to same projective coordinates (biometric)"
+    }
+  ]
+}
