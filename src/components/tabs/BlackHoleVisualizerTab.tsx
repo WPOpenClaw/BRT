@@ -394,6 +394,44 @@ export default function BlackHoleVisualizerTab() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Hawking radiation as saturation leakage */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader><CardTitle className="text-base">Hawking Radiation in BRT: Saturation Leakage</CardTitle></CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 bg-red-950/20 rounded-lg border border-red-800/30">
+              <h4 className="text-red-300 font-semibold mb-2">Classical Picture</h4>
+              <ul className="text-xs text-slate-400 space-y-1">
+                <li>&bull; Hawking radiation is a quantum correction on a singular background</li>
+                <li>&bull; Virtual pair splits at the horizon; one falls into the singularity</li>
+                <li>&bull; &ldquo;Evaporation&rdquo; from a geometry that is already pathological</li>
+                <li>&bull; Information paradox: what happens to the infallen partner?</li>
+              </ul>
+            </div>
+            <div className="p-4 bg-emerald-950/20 rounded-lg border border-emerald-800/30">
+              <h4 className="text-emerald-300 font-semibold mb-2">BRT Picture</h4>
+              <ul className="text-xs text-slate-400 space-y-1">
+                <li>&bull; Interior fills up: &Delta;S &rarr; 1&minus; (saturation, never singular)</li>
+                <li>&bull; Transition zone = information boundary where sech&sup2;(&sigma;) peaks</li>
+                <li>&bull; Curvature concentrates at the boundary, not a point</li>
+                <li>&bull; Once saturated, the only way to maintain |&Delta;S| &lt; 1 is to shed coherence outward</li>
+                <li>&bull; Hawking leakage = the bounded system relaxing from a saturated state</li>
+                <li>&bull; No information paradox: g_tt &gt; 0 means causal contact is never severed</li>
+              </ul>
+            </div>
+          </div>
+          <div className="mt-4 p-3 bg-amber-950/20 rounded-lg border border-amber-800/30">
+            <p className="text-xs text-amber-200">
+              <strong>The inversion:</strong> In GR, Hawking radiation is mysterious &mdash; quantum fields on a
+              classical singularity. In BRT, it&apos;s inevitable &mdash; a finite-capacity reservoir that has
+              filled up MUST leak to stay bounded. The radiation is not &ldquo;evaporation from a
+              singularity&rdquo; but relaxation from saturation. The temperature T &prop; sech&sup2;(&sigma;)
+              peaks at the transition surface, exactly where the curvature localizes.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
