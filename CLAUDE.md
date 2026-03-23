@@ -6,7 +6,7 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 
 ## Project Status (March 2026)
 
-- **235 gap scripts + 11 utility** (246 total root Python files, gap1–gap204)
+- **243 gap scripts + 11 utility** (254 total root Python files, gap1–gap208)
 - **Capstone:** Z=118 from Pascal identity + d=4 uniqueness (gap51, 20/20 PASS)
 - **Extended:** Z=128 = 118 + C(5,2) simplex completion (gap82, 26/26 PASS)
 - **Complete periodic table:** 118+anti-118+20 dark=256=2^(2d); nuclear magic numbers from d=4 (gap99, 42/42 PASS)
@@ -65,7 +65,11 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 - **Pharmacology as qubit measurement:** Receptor subunits {4,5,7} = {d, d+1, C(d,2)+1}; Lipinski Rule of 5 = d=4 gate; Varenicline 16=2^d heavy atoms; 128=2^7 Cys-loop domain; genetic code 64→20 from d=4 (gap197, 42/42 PASS)
 - **Dimensional hierarchy & M-theory:** 2+4+7+11=24=|S₄|; 11D=completion, 10D=arena−observer; v=246=2(2⁷−1)−2³ observer shadow (0.089%); null vertex chain all 4 levels (gap201, 54/54 PASS)
 - **Neutrino mass splitting:** Δm²₂₁=Σ²/(d×|PG|)=Σ²/52 (0.08% NuFIT); all 3 masses from pure d=4; m₁=0.00332, m₂=0.00923, m₃=0.04955 eV; normal ordering; m₃/m₁≈15=2^d−1 (gap204, 35/35 PASS)
-- **Pipeline:** 2557+/2557+ verified tests across gap35-204.
+- **Top Yukawa correction:** y_t = 1 − (1−ΔS*)³ = 124/125; v = 246+2/9 (11 ppm); ε = 1/125 universal expansion parameter (gap205, 27/27 PASS)
+- **Λ_QCD explicit:** Λ^(5)_MS-bar = 208 MeV from α_s(Q*=137)=1/9 + 2-loop RG; 0.15σ from PDG 210±14 MeV (gap206, 18/18 PASS)
+- **Gravitational anchor:** G_N = Gödelian axiom (1 measurement); all dimensional constants from G_N via 137/90 conjugacy; H₀=67.29 km/s/Mpc (gap207, 26/26 PASS)
+- **Proof Atlas:** 29 formal lemmas L1-L29 spanning axioms→predictions; 9 sections; zero free parameters + G_N Gödelian (gap208, 29/29 PASS)
+- **Pipeline:** 2657+/2657+ verified tests across gap35-208.
 - **External review docs:** `docs/BRT_CORE_STRUCTURE.md` (8 pillars), `docs/TECHNICAL_SUMMARY.md`, `REPRODUCE.md`
 - **Canonical reference:** `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct
 
@@ -80,9 +84,9 @@ Core identity: DeltaS = tanh(sigma), |DeltaS| < 1.
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 214 gap scripts + 10 utility |
+| Root `*.py` | 243 gap scripts + 11 utility |
 
-## Script Series (181 gap scripts)
+## Script Series (185 gap scripts)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 
@@ -204,6 +208,10 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Geometric engine** | **gap199** | **23/23** | **ALL physics from d=4,q=3 in 1 file: 21 SM+cosmo params computed (not stored); 17/17 NIST/PDG/Planck anchors verified; 320 bytes data; 4113 bytes output; replaces 222 gap scripts for product** |
 | **Dimensional hierarchy M-theory** | **gap201** | **54/54** | **{2,4,7,11} sum=24=\|S₄\|; 11D=completion; 10D=11−1; v=246=2(2⁷−1)−2³ observer shadow; Gödelian cycle; string landscape resolved** |
 | **Neutrino mass splitting** | **gap204** | **35/35** | **Δm²₂₁=Σ²/(d×\|PG\|)=Σ²/52 (0.08%); m₁=0.00332, m₂=0.00923, m₃=0.04955 eV; NO confirmed; m₃/m₁≈15=2^d−1; zero free parameters** |
+| **Top Yukawa correction** | **gap205** | **27/27** | **y_t=124/125 from vacuum gap ε=(1−ΔS*)³=1/125; v=246+2/9 (11 ppm); universal expansion parameter** |
+| **Λ_QCD explicit** | **gap206** | **18/18** | **Λ^(5)=208 MeV from α_s(Q*)=1/9 + 2-loop RG (0.15σ PDG); presentation gap #3 CLOSED** |
+| **Gravitational anchor** | **gap207** | **26/26** | **G_N=Gödelian axiom; all SI units from 1 measurement; H₀=67.29 via 137/90; 21 derived + 1 measured** |
+| **Proof Atlas** | **gap208** | **29/29** | **29 formal lemmas (L1-L29); 3 axioms → 9 sections → complete SM+cosmology; zero free parameters** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
