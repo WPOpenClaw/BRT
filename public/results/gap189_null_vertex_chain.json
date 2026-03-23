@@ -23,9 +23,9 @@
       "factor": "127/128",
       "decimal": 0.9921875,
       "fixes": [
-        "sin2_theta23",
-        "delta_CP"
-      ]
+        "sin2_theta23"
+      ],
+      "note": "\u03b8\u2082\u2083 only \u2014 \u03b4_CP is pure d=4 (Singer cycle)"
     },
     "cell2_loop": {
       "factor": "1+1/512",
@@ -38,12 +38,12 @@
   "predictions": {
     "sin2_theta23": 0.5724158653846153,
     "theta23_deg": 49.16376760728611,
-    "delta_CP_deg": 196.91105769230768,
+    "delta_CP_deg": 198.46153846153845,
     "sin2_theta_W": 0.23121995192307693
   },
   "key_results": {
     "chain_sum": 24,
     "S4_order": 24,
-    "avg_improvement": 62.49865871896964
+    "avg_improvement": 87.27963221718844
   }
 }
