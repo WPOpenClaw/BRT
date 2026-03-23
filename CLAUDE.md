@@ -198,7 +198,7 @@ Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.p
 | **Glyph-guided derivation** | **gap191** | **27/27** | **Experimental test: 35-entry expanded table; algebra closure ⟨⊕⟩ (196 pairs bounded); 1.44× coverage; 2.43× line compression; 4/4 anti-patterns caught; glyph validator** |
 | **Scattering cross-sections** | **gap192** | **28/28** | **2→2 amplitudes from PG(2,F₃) incidence spectral decomposition; differential cross-sections; A_FB=0.295; optical theorem; R-ratio=2; UV finite; 234 triangle topologies; zero free parameters** |
 | **Pharmacology qubit measurement** | **gap197** | **42/42** | **Receptor subunits {4,5,7}={d,d+1,C(d,2)+1}; Lipinski Rule of 5=d=4 gate (HBA≤10=C(5,2), HBD≤5=d+1, MW≤512≈2^(2d+1)); Varenicline 16=2^d atoms; 128=2^7 Cys-loop; genetic code 64→20 from d=4; zero free parameters** |
-| **Fermion mass uniqueness no-go** | **gap198** | **28/28** | **Schubert assignment UNIQUE: Casimir distinct (no degeneracy), Hodge monotonicity (22/24 eliminated), Todd class (anti-monotone killed), 1/12 dynamical pairs survive; q=3 unique (376×); emergence=tanh(ln(q))=4/5 EXACT; color confinement d²≠2^d; Open Question #2 CLOSED** |
+| **Fermion mass uniqueness no-go** | **gap198** | **53/53** | **Schubert assignment UNIQUE: Casimir distinct (no degeneracy), Hodge monotonicity (22/24 eliminated), Todd class (anti-monotone killed, 752991× worse), 1/24 survives; q=3 unique among q=2..13; emergence=tanh(ln(q))=4/5 EXACT rational; color confinement d²=2^d+1 at d=3; σ*=ln(q) IS Schubert field; Open Question #2 CLOSED** |
 
 **Status key:** derived = zero free parameters | phenomenological = free parameters | exploratory = census
 
@@ -232,7 +232,7 @@ Permissions and hooks in `.claude/settings.json`. Local overrides in `.claude/se
 ## Open Research Questions
 
 1. ~~**G and H₀ from first principles:**~~ **CLOSED** (gap102). H₀=67.29 km/s/Mpc from G_NIST via 137/90 conjugacy (0.1σ from Planck).
-2. ~~**Fermion mass uniqueness:**~~ **CLOSED** (gap198, 28/28 PASS). Schubert assignment on PG(3,F₃) is UNIQUE: Casimir eigenvalues all distinct (no degeneracy), Hodge monotonicity eliminates 22/24 permutations, Todd class kills anti-monotone → 1/24. Only (d_eff=4, heavy=40) works out of 12 dynamical pairs. q=3 unique field order (376× better than runner-up).
+2. ~~**Fermion mass uniqueness:**~~ **CLOSED** (gap198, 53/53 PASS). Schubert assignment on PG(3,F₃) is UNIQUE: Casimir eigenvalues all distinct (no degeneracy), Hodge monotonicity eliminates 22/24 permutations, Todd class kills anti-monotone (752991× worse) → 1/24. Only (s₁=4, s₃=40) pair works. q=3 unique among q=2..13. Emergence σ*=ln(q) IS the Schubert field parameter.
 3. ~~**Perturbative amplitudes:**~~ **CLOSED** (gap101, 39/39 PASS). Feynman rules from PG(2,F₃) incidence spectral decomposition. UV finite.
 4. **n_eff scale-dependence:** n_eff=6 at galactic, ~15 at cosmological. Pending sl2cfoam-next.
 5. ~~**Ω_b tension:**~~ **CLOSED** (gap174, 30/30 PASS). Null vertex exclusion (2^d-1)/2^d=15/16 gives Ω_b=25/512 (0.96% from Planck). Baryon fraction 5/32 matches Planck to 0.07%. DM/baryon=27/5=q³/5 (0.09% from Planck). Supersedes gap103's ad hoc r-subtraction.
