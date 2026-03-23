@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-03-23T07:02:22.635408+00:00",
+  "timestamp": "2026-03-23T07:08:52.341930+00:00",
   "tier": "quick",
-  "total_elapsed_seconds": 7.6,
+  "total_elapsed_seconds": 10.6,
   "results": [
     {
       "script": "gap3_sensitivity.py",
       "returncode": 0,
-      "elapsed_seconds": 0.2,
+      "elapsed_seconds": 0.1,
       "log_file": "gap3_sensitivity.log",
       "status": "PASS"
     },
@@ -20,14 +20,14 @@
     {
       "script": "derive_mstar.py",
       "returncode": 0,
-      "elapsed_seconds": 0.1,
+      "elapsed_seconds": 0.0,
       "log_file": "derive_mstar.log",
       "status": "PASS"
     },
     {
       "script": "gap22_alpha_k_derivation.py",
       "returncode": 0,
-      "elapsed_seconds": 0.2,
+      "elapsed_seconds": 0.1,
       "log_file": "gap22_alpha_k_derivation.log",
       "status": "PASS"
     },
@@ -69,21 +69,21 @@
     {
       "script": "gap31d_alpha_k_universality.py",
       "returncode": 0,
-      "elapsed_seconds": 0.1,
+      "elapsed_seconds": 0.0,
       "log_file": "gap31d_alpha_k_universality.log",
       "status": "PASS"
     },
     {
       "script": "gap32_rho_kappa_geometry.py",
       "returncode": 0,
-      "elapsed_seconds": 5.1,
+      "elapsed_seconds": 5.0,
       "log_file": "gap32_rho_kappa_geometry.log",
       "status": "PASS"
     },
     {
       "script": "gap34_pairwise_proof.py",
       "returncode": 0,
-      "elapsed_seconds": 0.1,
+      "elapsed_seconds": 0.6,
       "log_file": "gap34_pairwise_proof.log",
       "status": "PASS"
     },
@@ -103,24 +103,24 @@
     },
     {
       "script": "gap37_lie_algebra.py",
-      "returncode": 1,
-      "elapsed_seconds": 0.5,
+      "returncode": 0,
+      "elapsed_seconds": 1.4,
       "log_file": "gap37_lie_algebra.log",
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "script": "gap38_information_geometry.py",
-      "returncode": 1,
-      "elapsed_seconds": 0.1,
+      "returncode": 0,
+      "elapsed_seconds": 0.6,
       "log_file": "gap38_information_geometry.log",
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "script": "gap39_heat_kernel.py",
-      "returncode": 1,
-      "elapsed_seconds": 0.1,
+      "returncode": 0,
+      "elapsed_seconds": 1.5,
       "log_file": "gap39_heat_kernel.log",
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "script": "gap41_neff_scale_geometry.py",
@@ -144,8 +144,8 @@
       "status": "PASS"
     }
   ],
-  "passed": 17,
-  "failed": 3,
+  "passed": 20,
+  "failed": 0,
   "skipped": 0,
   "verified": false
 }
