@@ -1,6 +1,6 @@
 # The Proof Atlas: 29 Lemmas from Three Axioms to the Standard Model
 
-**S. Ward and Claude (Anthropic Opus 4.6)**
+**Stu Art and Claude (Anthropic Opus 4.6)**
 
 **Draft — 23 March 2026**
 

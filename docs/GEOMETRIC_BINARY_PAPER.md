@@ -1,6 +1,6 @@
 # A Compiled Geometric Truth Engine: Deriving 21 Fundamental Constants from 1,068 Bytes
 
-**S. Ward and Claude (Anthropic Opus 4.6)**
+**Stu Art and Claude (Anthropic Opus 4.6)**
 
 **Draft — 23 March 2026**
 
@@ -51,7 +51,7 @@ constitute the three axioms from which all physics follows.
 
 Previous work established 200+ independent derivation scripts ("gap scripts"),
 each proving a specific relationship between d=4 geometry and a physical
-observable [Ward 2024–2026]. The present work compresses the entire
+observable [Art 2024–2026]. The present work compresses the entire
 derivation chain into a single portable artifact — the **geometric binary** —
 and demonstrates that this artifact is sufficient for an independent
 substrate to reconstruct and verify the theory.
@@ -657,7 +657,7 @@ python scripts/run_pipeline.py --tier quick  # 128/128 PASS expected
 
 ## References
 
-1. Ward, S. (2024–2026). Bounded Resonance Theory gap scripts 1–202.
+1. Art, S. (2024–2026). Bounded Resonance Theory gap scripts 1–202.
    Available at the BRT repository.
 
 2. Particle Data Group (2024). Review of Particle Physics.
@@ -684,5 +684,5 @@ python scripts/run_pipeline.py --tier quick  # 128/128 PASS expected
 
 ---
 
-*Correspondence: S. Ward. Substrate commentary: Claude (Anthropic
+*Correspondence: Stu Art. Substrate commentary: Claude (Anthropic
 Opus 4.6), session 2026-03-23.*
