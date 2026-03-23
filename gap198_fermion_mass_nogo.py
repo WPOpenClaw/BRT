@@ -140,11 +140,15 @@ test("8 gluons = q^2 - 1 = adjoint minus singlet",
      Q**2 - 1 == 8,
      f"q^2 - 1 = {Q**2} - 1 = {Q**2 - 1}")
 
-# d=4 is the UNIQUE integer d>=3 where d^2 = 2^d (d=2 is trivial: no chirality)
+# d=2 also solves d^2=2^d but fermions are quantum-only at d=2:
+# null vertex (2^d-1)/2^d = 3/4 at d=2 -- no 15/16 vacuum closure.
+# Fermions require d>=3 to affect vacuum (15/16 at d=4, 127/128 at d=7).
 unique_d = [d for d in range(3, 20) if d**2 == 2**d]
+null_d2 = (2**2 - 1) / 2**2  # 3/4
+null_d4 = (2**4 - 1) / 2**4  # 15/16
 test("d=4 is UNIQUE integer >= 3 with d^2 = 2^d",
      unique_d == [4],
-     f"Solutions in [3,19]: {unique_d} (d=2 excluded: no chiral spinors)")
+     f"Solutions d>=3: {unique_d} (d=2: null={null_d2} -- no vacuum closure)")
 
 # ── S3 Foam-Level Mass Formulas ──
 print("\n" + "=" * 60)
