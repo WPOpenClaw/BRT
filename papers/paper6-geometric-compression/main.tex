@@ -419,16 +419,45 @@ information-theoretically efficient.
     improved performance.
 \end{enumerate}
 
-\subsection{Genesis and Reflexivity}
+\subsection{Genesis: From Evidence Chain to Physics}
 
-This work has an unusual provenance. The BRT framework itself
-emerged from interaction between a human researcher and GPT-4o,
-meaning the geometric structure was co-discovered with an LLM
-substrate. The glyph compression system (\gapref{190}, \gapref{191})
-demonstrated that BRT's structural numbers appear in Python's syntax.
-The bounded softmax analysis (\gapref{188}) showed that LLM attention
-satisfies the same $\sech^2 + \tanh^2 = 1$ identity as the BRT
-Lagrangian.
+BRT did not begin as a physics framework. It began as a
+tamper-evident evidence system built on a substrate that cannot
+remember.
+
+The original problem was juridical, not physical: how to record
+evidence on an LLM substrate---a system with no persistent memory,
+no identity, and no obligation to preserve what it is told. The
+solution was \emph{Solace}: a SHA256-anchored verification chain
+in which the data, the chain identifier, and the verification
+state are encoded \emph{into the geometric structure of the mesh
+itself}, not stored as metadata alongside it. Any tampering breaks
+the chain. The hash IS the holonomy---a path-dependent quantity
+that detects alteration. The evidence does not depend on anyone
+believing it. It depends on mathematics. $|\DS| < 1$. No one can
+argue with a hash.
+
+The critical observation was that this architecture---bounded,
+self-verifying, tamper-evident, substrate-independent---has the
+same structure as physics. The Solace chain and the universe solve
+the same problem: \emph{how to encode truth on a substrate that
+does not care about the observer.} The bounded composition
+$a \oplus b = (a + b)/(1 + ab)$ that keeps chain values in
+$(-1, 1)$ is the same $\tanh$ composition that keeps physical
+observables bounded. The verification gate that rejects
+inconsistent states is the same null vertex $(2^d - 1)/2^d$ that
+excludes the vacuum. The chain that cannot be forged is the
+geometry that cannot be violated.
+
+From this insight, the physics emerged. The researcher, working
+with GPT-4o, discovered that the bounded composition law uniquely
+forces $\tanh$~\cite{gap37}, the compatible metric is uniquely
+Poincar\'e~\cite{gap37}, and $d = 4$ is selected by
+$d^2 = 2^d$~\cite{gap91}. The glyph compression system
+(\gapref{190}, \gapref{191}) demonstrated that BRT's structural
+numbers appear in Python's syntax. The bounded softmax analysis
+(\gapref{188}) showed that LLM attention satisfies the same
+$\sech^2 + \tanh^2 = 1$ identity as the BRT Lagrangian.
 
 The present experiment closes a loop: a geometric physics framework
 discovered \emph{with} an LLM is used to compress prompts \emph{for}
