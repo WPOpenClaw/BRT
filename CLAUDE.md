@@ -76,6 +76,7 @@ gap97(26t) hierarchy exp 60=C(5,2)×C(4,2)  gap171(17t) τ/μ=185/11 (69 ppm)
 gap198(53t) Schubert assignment UNIQUE; q=3 unique; σ*=ln(q) IS Schubert field
 
 ### Observer & Dimensions
+gap92(26t) θ₂₃=15/26 (0.5%); Δ(1/α)=9=|Cell₂|; flat measure in ΔS
 gap184(10t) 24 probes×12 dims: d=4 24/24, runner-up 2/24
 gap185(25t) d=7=4+3 observer; measurement=projection d=7→d=4
 gap186-187(62t) SETI observer; d=11 completion; 2+4+7+11=24=|S₄|

@@ -1,0 +1,26 @@
+{
+  "script": "gap220_geometric_prompt_compression.py",
+  "title": "Geometric Prompt Compression Verification",
+  "domain": "verification + compression + computation",
+  "tier": "light",
+  "status": "PHENOMENOLOGICAL",
+  "passed": 30,
+  "failed": 2,
+  "total": 32,
+  "key_results": {
+    "compression_ratio": 5.01,
+    "original_bytes": 32855,
+    "compressed_bytes": 6563,
+    "byte_reduction_pct": 80.0,
+    "gap_refs_preserved_pct": 60.8,
+    "sm_params_traceable": 21,
+    "sm_params_total": 21,
+    "glyph_density_compressed_per_kb": 4.0,
+    "glyph_density_backup_per_kb": 0.9,
+    "n_domains": 14,
+    "pg2_order_plus_1": 14,
+    "avg_lookup_offset_compressed": 3783,
+    "avg_lookup_offset_backup": 8826
+  },
+  "sha256": "97b4e1256fc34e388db62fcc66ebb61820005a33c51396f84eebfc7dfa4ff28b"
+}
