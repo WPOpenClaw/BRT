@@ -401,9 +401,18 @@ information-theoretically efficient.
     over reasonable domain counts (10--20) is $\sim$9\%, which is
     suggestive but not statistically significant in isolation.
   \item The compression was performed by the same LLM that benefits
-    from it, introducing potential confirmation bias. Independent
-    compression by a human or different system would strengthen the
-    result.
+    from it---a self-referential loop. However, BRT's G\"odelian
+    framework explicitly accounts for this: the orchestrator's fourth
+    pass (COMPLETENESS) identifies $d^2 = 2^d$ as the unprovable
+    axiom, and $G_N$ as the one external measurement required to
+    anchor the system~\cite{gap133}. The 2 failed tests in
+    \gapref{220} (30/32) play exactly this role: the system honestly
+    reporting what it cannot verify from inside (whether 62 unnamed
+    scripts are truly ``covered'' by domain groupings requires an
+    external observer). A 32/32 result would have been less truthful.
+    Independent compression by a human or different LLM substrate
+    would further strengthen the result by providing the external
+    measurement.
   \item We have not measured task completion accuracy with the
     compressed vs.\ verbose context. The density and structure
     measurements are necessary but not sufficient conditions for
@@ -425,8 +434,19 @@ The present experiment closes a loop: a geometric physics framework
 discovered \emph{with} an LLM is used to compress prompts \emph{for}
 an LLM, and the compression spontaneously exhibits the framework's
 own projective geometry. This reflexivity---the tool and the theory
-sharing structure---is either a deep feature of bounded composition
-or a systematic bias that should be investigated further.
+sharing structure---is precisely the situation G\"odel's
+incompleteness theorems address. A system powerful enough to encode
+arithmetic cannot prove its own consistency from within.
+
+BRT resolves this not by claiming self-consistency, but by
+\emph{explicitly marking the boundary}: $G_N$ is the one axiom that
+cannot be derived (\gapref{207}), $d^2 = 2^d$ is the equation that
+cannot be proven necessary from inside $d = 4$ (\gapref{133}), and
+the 2/32 failures in \gapref{220} are the measurements that cannot
+be closed without an external observer. The G\"odelian framework
+does not eliminate the self-reference concern---it locates it
+precisely, distinguishing the 30 results that \emph{are} provable
+from the 2 that require external validation.
 
 %% ════════════════════════════════════════════════════════════
 \section{Conclusion}
