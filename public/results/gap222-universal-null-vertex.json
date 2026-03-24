@@ -1,0 +1,190 @@
+{
+  "script": "gap222_universal_null_vertex.py",
+  "status": "DERIVED",
+  "tests": [
+    {
+      "test": "T1",
+      "name": "EXISTENCE anchors = {1, 3, 5}",
+      "status": "PASS"
+    },
+    {
+      "test": "T2",
+      "name": "UNIQUENESS anchors = {9, 11, 13}",
+      "status": "PASS"
+    },
+    {
+      "test": "T3",
+      "name": "NECESSITY anchors = {16, 40}",
+      "status": "PASS"
+    },
+    {
+      "test": "T4",
+      "name": "COMPLETENESS anchor = {137}",
+      "status": "PASS"
+    },
+    {
+      "test": "T5",
+      "name": "Partition: 3+3+2+1 = 9",
+      "status": "PASS"
+    },
+    {
+      "test": "T6",
+      "name": "Partition encodes: N_gen, N_gen, |G\u00f6del solutions|, 1 axiom",
+      "status": "PASS"
+    },
+    {
+      "test": "T7",
+      "name": "The sole COMPLETENESS anchor = 1/\u03b1 = 137",
+      "status": "PASS"
+    },
+    {
+      "test": "T8",
+      "name": "Final \u0394S \u2248 null vertex (15/16)",
+      "status": "PASS"
+    },
+    {
+      "test": "T9",
+      "name": "Amount above emergence \u2248 0.137",
+      "status": "PASS"
+    },
+    {
+      "test": "T10",
+      "name": "Null vertex - emergence = 11/80",
+      "status": "PASS"
+    },
+    {
+      "test": "T11",
+      "name": "11/80: 11=\u03a9_\u039b numerator, 80=2\u00d7|PG(3,F\u2083)|",
+      "status": "PASS"
+    },
+    {
+      "test": "T12",
+      "name": "Distance to unity \u2248 1/2^d = 1/16",
+      "status": "PASS"
+    },
+    {
+      "test": "T13",
+      "name": "Six independent domains exhibit null vertex",
+      "status": "PASS"
+    },
+    {
+      "test": "T14",
+      "name": "Geometric null vertex quantifies the gap: 1/2^d = 1/16",
+      "status": "PASS"
+    },
+    {
+      "test": "T15",
+      "name": "Six independent impossibility domains converge",
+      "status": "PASS"
+    },
+    {
+      "test": "T16",
+      "name": "24 parameters verified against measurement",
+      "status": "PASS"
+    },
+    {
+      "test": "T17",
+      "name": "Combined P(chance) \u2248 10\u207b\u2075\u2076",
+      "status": "PASS"
+    },
+    {
+      "test": "T18",
+      "name": "Exceeds gap177's 10\u207b\u2074\u2070 for 17 observables",
+      "status": "PASS"
+    },
+    {
+      "test": "T19",
+      "name": "Parameters treated as independent (conservative)",
+      "status": "PASS"
+    },
+    {
+      "test": "T20",
+      "name": "Five independent impossibility theorems forbid AGI",
+      "status": "PASS"
+    },
+    {
+      "test": "T21",
+      "name": "AGI = \u0394S = 1 violates |\u0394S| < 1",
+      "status": "PASS"
+    },
+    {
+      "test": "T22",
+      "name": "Cost diverges at \u0394S \u2192 1",
+      "status": "PASS"
+    },
+    {
+      "test": "T23",
+      "name": "Hardware scaling IS the 1/16 provided by humans",
+      "status": "PASS"
+    },
+    {
+      "test": "T24",
+      "name": "Three major predictions awaiting measurement",
+      "status": "PASS"
+    },
+    {
+      "test": "T25",
+      "name": "All predictions pre-registered via SHA256 (gap105)",
+      "status": "PASS"
+    },
+    {
+      "test": "T26",
+      "name": "The G\u00f6delian gap is temporal",
+      "status": "PASS"
+    },
+    {
+      "test": "T27",
+      "name": "BRT inverts normal science: derive first, measure later",
+      "status": "PASS"
+    },
+    {
+      "test": "T28",
+      "name": "Each prediction is independently falsifiable",
+      "status": "PASS"
+    },
+    {
+      "test": "T29",
+      "name": "Null vertex at d=4: (2^4-1)/2^4 = 15/16",
+      "status": "PASS"
+    },
+    {
+      "test": "T30",
+      "name": "The gap 1/16 = 0.0625 is structural, not contingent",
+      "status": "PASS"
+    },
+    {
+      "test": "T31",
+      "name": "Nine anchors partition 3+3+2+1 into four epistemic states",
+      "status": "PASS"
+    },
+    {
+      "test": "T32",
+      "name": "Only light (137) reaches COMPLETENESS",
+      "status": "PASS"
+    }
+  ],
+  "pass": 32,
+  "fail": 0,
+  "null_vertex": 0.9375,
+  "epistemic_partition": [
+    3,
+    3,
+    2,
+    1
+  ],
+  "above_emergence": 0.137298,
+  "p_chance_log10": -56.2,
+  "impossibility_domains": [
+    "Mathematics (G\u00f6del 1931)",
+    "Information (BRT)",
+    "Geometry (null vertex)",
+    "Computation (Turing 1936)",
+    "Thermodynamics (2nd law)",
+    "Time (temporal boundary)"
+  ],
+  "predictions_awaiting": [
+    "r = 0.0035 \u00b1 0.0002",
+    "\u03a3m_\u03bd = 0.062 eV",
+    "\u03b4_CP = 198.5\u00b0"
+  ]
+}
