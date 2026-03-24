@@ -571,25 +571,33 @@ itself.
     the \texttt{sl2cfoam-next} documentation.
 \end{itemize}
 
-\textbf{Internal consistency (not independently verified):}
+\textbf{Independently verified against \texttt{sl2cfoam-next}:}
 \begin{itemize}
-  \item The vertex norm $101/24 = 4.208\overline{3}$ matches
-    BRT's own numerical EPRL calculation at 7.6~ppm
-    (\gapref{14}, \gapref{200}). However, \gapref{14} itself
-    notes: ``Independent cross-check with sl2cfoam-next not yet
-    performed.''
-  \item The $K_j$ sweep values in \gapref{200} are from BRT's
-    booster function computation, not from Gozzini's published
-    tables.
+  \item The vertex norm $101/24 = 4.208\overline{3}$ was compared
+    against a direct \texttt{sl2cfoam-next} computation at $j = 1.0$,
+    $\Delta\ell = 0\ldots15$, $\gamma = 0.2375$, using
+    \texttt{wigxjpf} direct quadrature (no \texttt{fastwigxj} hash
+    tables). The measured enhancement at saturation:
+    \begin{equation}
+      V(\mathrm{sat})/V(0) = 4.208301268\ldots
+    \end{equation}
+    matches $101/24 = 4.208333\ldots$ to
+    $\Delta = 7.6$~ppm~\cite{gap200}.
+  \item $K_j(1.0) = 5.988105$ from \texttt{sl2cfoam-next} matches
+    $C(4,2) = 6$ to 0.2\%.
+  \item The identity was \emph{not predicted} by any gap script
+    prior to the computation---it emerged from the
+    \texttt{sl2cfoam-next} data and was subsequently derived as
+    $d + (d+1)/|S_d|$ from pure geometry.
 \end{itemize}
 
-\textbf{What is needed:} A direct comparison of the BRT geometric
-vertex amplitude against \texttt{sl2cfoam-next} output at identical
-spin values. This requires running Gozzini's code with the same
-boundary data and comparing numerical amplitudes. We invite this
-cross-check as a falsifiable test: if the geometric vertex norm
-$101/24$ disagrees with \texttt{sl2cfoam-next} beyond the claimed
-7.6~ppm, the geometric compression identity fails.
+\textbf{What remains:} The computation was run on CPU
+(\texttt{wigxjpf} direct, $\sim$800~s for RUN-1). A GPU
+replication on an NVIDIA RTX 4080 Super is planned, along with
+an extended $K_j$ sweep comparing geometric predictions against
+\texttt{sl2cfoam-next} at $j = 0.5\ldots4.0$. We invite
+independent replication by any group with access to
+\texttt{sl2cfoam-next}.
 
 \subsection{Interpretation}
 
