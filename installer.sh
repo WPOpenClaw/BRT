@@ -928,6 +928,324 @@ source "$ENV_FILE"
 log "  Environment written to $ENV_FILE"
 
 # -------------------------------------------------------------------
+# 9b. LLM Setup for Bounded Intelligence (optional, interactive)
+# -------------------------------------------------------------------
+SETUP_LLM=0
+
+if [[ "$INTERACTIVE" -eq 1 ]]; then
+  echo
+  echo "=== Optional: LLM Setup for Bounded Intelligence ==="
+  echo
+  echo "  This installs the components needed to test Bounded Intelligence"
+  echo "  (bounded softmax attention) on a local LLM."
+  echo
+  echo "  Components:"
+  echo "    - PyTorch (CUDA if GPU detected, CPU otherwise)"
+  echo "    - HuggingFace transformers + accelerate"
+  echo "    - A small model (Phi-3-mini 3.8B or Llama-3.2 3B, Q4)"
+  echo "    - BI attention patching script"
+  echo
+  echo "  Requirements: ~8-12 GB disk, ~4 GB VRAM (Q4 quantized)"
+  echo "  See HARDWARE.md for full Phase 1-4 test plan."
+  echo
+  read -rp "  Set up LLM for Bounded Intelligence testing? [y/N] " _llm_choice
+  if [[ "$_llm_choice" =~ ^[Yy] ]]; then
+    SETUP_LLM=1
+  fi
+fi
+
+if [[ "$SETUP_LLM" -eq 1 ]]; then
+  log "Step 9b: Setting up LLM for Bounded Intelligence..."
+
+  PIP="$VENV_DIR/bin/pip"
+
+  # --- PyTorch ---
+  log "  [1/4] Installing PyTorch..."
+  if command -v nvidia-smi &>/dev/null || [[ "$FORCE_GPU" -eq 1 ]]; then
+    log "  GPU detected — installing PyTorch with CUDA support..."
+    "$PIP" install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121 \
+      >>"$LOG" 2>&1 || {
+      log "  Warning: CUDA PyTorch failed — falling back to CPU..."
+      "$PIP" install torch torchvision torchaudio >>"$LOG" 2>&1 \
+        || die "PyTorch installation failed"
+    }
+  else
+    log "  No GPU detected — installing CPU PyTorch..."
+    "$PIP" install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu \
+      >>"$LOG" 2>&1 || die "PyTorch installation failed"
+  fi
+  log "  PyTorch installed."
+
+  # --- HuggingFace stack ---
+  log "  [2/4] Installing HuggingFace transformers + accelerate..."
+  "$PIP" install transformers accelerate bitsandbytes safetensors >>"$LOG" 2>&1 || {
+    log "  Warning: bitsandbytes failed (optional for quantization)"
+    "$PIP" install transformers accelerate safetensors >>"$LOG" 2>&1 \
+      || die "transformers installation failed"
+  }
+  log "  HuggingFace stack installed."
+
+  # --- Model download ---
+  log "  [3/4] Downloading small model for BI testing..."
+  echo
+  echo "  Choose a model to download for BI testing:"
+  echo
+  echo "    1) Phi-3-mini-4k-instruct (3.8B, ~2.5GB Q4) — recommended"
+  echo "    2) Llama-3.2-3B-Instruct (3B, ~2GB Q4)"
+  echo "    3) Skip model download (download later manually)"
+  echo
+  read -rp "  Enter choice [1/2/3]: " _model_choice
+
+  BI_MODEL_DIR="$HOME/BRT/.models"
+  mkdir -p "$BI_MODEL_DIR"
+
+  case "${_model_choice:-1}" in
+    1)
+      log "  Downloading Phi-3-mini-4k-instruct..."
+      "$VENV_DIR/bin/python" -c "
+from huggingface_hub import snapshot_download
+snapshot_download('microsoft/Phi-3-mini-4k-instruct',
+                  local_dir='$BI_MODEL_DIR/phi-3-mini',
+                  ignore_patterns=['*.bin', '*.gguf', 'onnx/*'])
+print('Phi-3-mini downloaded.')
+" >>"$LOG" 2>&1 && log "  Phi-3-mini downloaded to $BI_MODEL_DIR/phi-3-mini" \
+        || log "  Warning: Phi-3-mini download failed — you can retry later."
+      ;;
+    2)
+      log "  Downloading Llama-3.2-3B-Instruct..."
+      "$VENV_DIR/bin/python" -c "
+from huggingface_hub import snapshot_download
+snapshot_download('meta-llama/Llama-3.2-3B-Instruct',
+                  local_dir='$BI_MODEL_DIR/llama-3.2-3b',
+                  ignore_patterns=['*.bin', '*.gguf', 'onnx/*'])
+print('Llama-3.2-3B downloaded.')
+" >>"$LOG" 2>&1 && log "  Llama-3.2-3B downloaded to $BI_MODEL_DIR/llama-3.2-3b" \
+        || log "  Warning: Llama-3.2-3B download failed — you may need to accept the license at huggingface.co first."
+      ;;
+    *)
+      log "  Skipping model download."
+      ;;
+  esac
+
+  # --- BI patching script ---
+  log "  [4/4] Creating BI attention patching script..."
+
+  cat > "$HOME/BRT/scripts/bi_patch_test.py" << 'BIPATCH'
+#!/usr/bin/env python3
+"""bi_patch_test.py — Bounded Intelligence inference test.
+
+Patches a HuggingFace model's attention softmax with BoundedSoftmax,
+then compares standard vs bounded outputs on test prompts.
+
+Usage:
+    python scripts/bi_patch_test.py                          # auto-detect model
+    python scripts/bi_patch_test.py --model .models/phi-3-mini
+    python scripts/bi_patch_test.py --model microsoft/Phi-3-mini-4k-instruct
+"""
+
+import argparse
+import json
+import sys
+import os
+from pathlib import Path
+
+# Add BRT root to path for bounded_softmax import
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+try:
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+except ImportError:
+    print("ERROR: PyTorch and transformers required.")
+    print("  Run: pip install torch transformers accelerate")
+    sys.exit(1)
+
+from bounded_softmax import BoundedSoftmax
+
+
+def find_model():
+    """Auto-detect a downloaded model in .models/"""
+    models_dir = Path(__file__).resolve().parent.parent / ".models"
+    if not models_dir.exists():
+        return None
+    for candidate in ["phi-3-mini", "llama-3.2-3b"]:
+        path = models_dir / candidate
+        if path.exists() and (path / "config.json").exists():
+            return str(path)
+    return None
+
+
+def patch_model_softmax(model):
+    """Replace all nn.Softmax modules with BoundedSoftmax in attention layers."""
+    bounded = BoundedSoftmax(temperature=1.0)
+    patched = 0
+    for name, module in model.named_modules():
+        for child_name, child in module.named_children():
+            if isinstance(child, torch.nn.Softmax):
+                setattr(module, child_name, bounded)
+                patched += 1
+    return patched
+
+
+def get_token_probs(model, tokenizer, prompt, max_tokens=1):
+    """Get probability distribution for next token."""
+    inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+    with torch.no_grad():
+        outputs = model(**inputs)
+    logits = outputs.logits[0, -1, :]
+    probs = torch.softmax(logits, dim=-1)
+    return probs
+
+
+def run_test(model_path, device="auto"):
+    """Run bounded vs standard comparison."""
+    print("=" * 60)
+    print("  Bounded Intelligence — Inference Patch Test")
+    print("=" * 60)
+    print()
+
+    # Load model
+    print(f"  Loading model: {model_path}")
+    print(f"  Device: {device}")
+
+    dtype = torch.float16 if torch.cuda.is_available() else torch.float32
+    model = AutoModelForCausalLM.from_pretrained(
+        model_path,
+        torch_dtype=dtype,
+        device_map=device,
+        trust_remote_code=True,
+    )
+    tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+
+    print(f"  Model loaded: {model.config._name_or_path}")
+    print(f"  Parameters: {sum(p.numel() for p in model.parameters()):,}")
+    print()
+
+    # Test prompts — mix of factual (should be confident) and edge cases
+    prompts = [
+        "The capital of France is",
+        "The speed of light is approximately",
+        "The 45th president of Mars was",
+        "In quantum mechanics, the uncertainty principle states",
+        "The chemical formula for water is",
+    ]
+
+    results = []
+
+    # --- Standard inference ---
+    print("  STANDARD SOFTMAX:")
+    print("  " + "-" * 40)
+    for prompt in prompts:
+        probs = get_token_probs(model, tokenizer, prompt)
+        max_p = probs.max().item()
+        top5 = torch.topk(probs, 5)
+        entropy = -(probs * (probs + 1e-10).log()).sum().item()
+        print(f"    \"{prompt}\"")
+        print(f"      max P = {max_p:.6f}  entropy = {entropy:.4f}")
+        results.append({
+            "prompt": prompt,
+            "mode": "standard",
+            "max_prob": max_p,
+            "entropy": entropy,
+        })
+    print()
+
+    # --- Patch with bounded softmax ---
+    n_patched = patch_model_softmax(model)
+    print(f"  BOUNDED SOFTMAX (patched {n_patched} softmax layers):")
+    print("  " + "-" * 40)
+
+    for prompt in prompts:
+        probs = get_token_probs(model, tokenizer, prompt)
+        max_p = probs.max().item()
+        top5 = torch.topk(probs, 5)
+        entropy = -(probs * (probs + 1e-10).log()).sum().item()
+        print(f"    \"{prompt}\"")
+        print(f"      max P = {max_p:.6f}  entropy = {entropy:.4f}")
+        results.append({
+            "prompt": prompt,
+            "mode": "bounded",
+            "max_prob": max_p,
+            "entropy": entropy,
+        })
+    print()
+
+    # --- Summary ---
+    std_results = [r for r in results if r["mode"] == "standard"]
+    bi_results = [r for r in results if r["mode"] == "bounded"]
+
+    avg_std_max = sum(r["max_prob"] for r in std_results) / len(std_results)
+    avg_bi_max = sum(r["max_prob"] for r in bi_results) / len(bi_results)
+    avg_std_ent = sum(r["entropy"] for r in std_results) / len(std_results)
+    avg_bi_ent = sum(r["entropy"] for r in bi_results) / len(bi_results)
+
+    print("  COMPARISON:")
+    print("  " + "-" * 40)
+    print(f"    Avg max probability:  standard={avg_std_max:.6f}  bounded={avg_bi_max:.6f}")
+    print(f"    Avg entropy:          standard={avg_std_ent:.4f}  bounded={avg_bi_ent:.4f}")
+    print(f"    Softmax layers patched: {n_patched}")
+
+    if avg_bi_max < avg_std_max:
+        print()
+        print("    Bounded softmax REDUCES overconfidence.")
+        print("    The null vertex is working.")
+    print()
+
+    # Export
+    out_dir = Path("public/results")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / "bi_patch_test.json", "w") as f:
+        json.dump({
+            "model": model_path,
+            "n_patched": n_patched,
+            "results": results,
+            "avg_standard_max_prob": avg_std_max,
+            "avg_bounded_max_prob": avg_bi_max,
+            "avg_standard_entropy": avg_std_ent,
+            "avg_bounded_entropy": avg_bi_ent,
+        }, f, indent=2)
+    print(f"  Results exported to public/results/bi_patch_test.json")
+    print("=" * 60)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="BI inference patch test")
+    parser.add_argument("--model", type=str, default=None,
+                        help="Model path or HuggingFace name")
+    parser.add_argument("--device", type=str, default="auto",
+                        help="Device: auto, cpu, cuda")
+    args = parser.parse_args()
+
+    model_path = args.model or find_model()
+    if model_path is None:
+        print("No model found. Specify --model or download one first:")
+        print("  python -c \"from huggingface_hub import snapshot_download; "
+              "snapshot_download('microsoft/Phi-3-mini-4k-instruct', "
+              "local_dir='.models/phi-3-mini')\"")
+        sys.exit(1)
+
+    run_test(model_path, args.device)
+BIPATCH
+
+  chmod +x "$HOME/BRT/scripts/bi_patch_test.py"
+  log "  BI patching script created at scripts/bi_patch_test.py"
+
+  log "  LLM setup complete."
+  echo
+  echo "  To run the BI test:"
+  echo "    python scripts/bi_patch_test.py"
+  echo
+  echo "  This will:"
+  echo "    1. Load the model with standard softmax — measure confidence"
+  echo "    2. Patch attention with BoundedSoftmax — measure again"
+  echo "    3. Compare: bounded should reduce overconfidence"
+  echo "    4. Export results to public/results/bi_patch_test.json"
+  echo
+fi
+
+# -------------------------------------------------------------------
 # Smoke test
 # -------------------------------------------------------------------
 log "Running smoke tests..."
@@ -958,6 +1276,28 @@ elif [[ "$FORCE_GPU" -eq 1 ]]; then
 else
   log "  [INFO] No NVIDIA GPU — gap16 will use CPU (OpenMP, $(nproc) threads)"
   log "         Use --gpu to force CUDA install, --cuda in pipeline to enable GPU mode"
+fi
+
+# BI / LLM components (only if installed)
+if [[ "$SETUP_LLM" -eq 1 ]]; then
+  "$VENV_DIR/bin/python" -c "import torch; print(torch.__version__)" >>"$LOG" 2>&1 \
+    && log "  [OK] PyTorch ($("$VENV_DIR/bin/python" -c 'import torch; print(torch.__version__)'))" \
+    || { log "  [FAIL] PyTorch"; ERRORS=$((ERRORS+1)); }
+  "$VENV_DIR/bin/python" -c "import transformers" >>"$LOG" 2>&1 \
+    && log "  [OK] transformers" \
+    || { log "  [FAIL] transformers"; ERRORS=$((ERRORS+1)); }
+  "$VENV_DIR/bin/python" -c "from bounded_softmax import BoundedSoftmax; print('BoundedSoftmax OK')" >>"$LOG" 2>&1 \
+    && log "  [OK] bounded_softmax.py (BoundedSoftmax class)" \
+    || { log "  [FAIL] bounded_softmax"; ERRORS=$((ERRORS+1)); }
+  [[ -f "$HOME/BRT/scripts/bi_patch_test.py" ]] \
+    && log "  [OK] bi_patch_test.py" \
+    || { log "  [FAIL] bi_patch_test.py"; ERRORS=$((ERRORS+1)); }
+  if [[ -d "$HOME/BRT/.models" ]] && ls "$HOME/BRT/.models"/*/config.json &>/dev/null; then
+    _model_name=$(ls -d "$HOME/BRT/.models"/*/ 2>/dev/null | head -1 | xargs basename)
+    log "  [OK] Model: $_model_name"
+  else
+    log "  [INFO] No model downloaded — run: python scripts/bi_patch_test.py --model <name>"
+  fi
 fi
 
 if [[ "$ERRORS" -gt 0 ]]; then
@@ -1013,6 +1353,11 @@ echo
 echo "  Start the web app:"
 echo "    cd ~/BRT && npm run dev"
 echo
+if [[ "$SETUP_LLM" -eq 1 ]]; then
+echo "  Run the Bounded Intelligence test:"
+echo "    cd ~/BRT && python scripts/bi_patch_test.py"
+echo
+fi
 echo "  Launch JupyterLab (for interactive analysis):"
 echo "    cd ~/BRT && jupyter lab"
 echo
