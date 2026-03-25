@@ -486,7 +486,40 @@ physics, cryptography, semantics, topology, and the human observer.
 
 ---
 
-## 9. Conclusion: Trust as Geometry
+## 9. The Foam Connection: Security as Geometry All the Way Down
+
+This security stack is not a separate system bolted onto the physics. It is
+the direct descendant of the geometric foam.
+
+| Security Layer | Geometric Origin |
+|---------------|-----------------|
+| L1 chain + L3 schema (tamper-evident, bounded) | 101/24 vertex saturation ratio + bounded holonomy (gap117: tanh²(H) bounds every amplitude) |
+| L2 sequence + observer gap (physical) | d=4 register with null vertex deletion: 15 states observable, |0000⟩ excluded |
+| L4 semantic truth gate | 24 experimental anchors derived from d=4, q=3 — same derivation chain as the EPRL vertex |
+| L5 cadence + voice auth | Singer clock (13-tick PG(2,F₃) cycle) — same projective plane as the foam incidence matrix |
+| Merkle root | Binary tree over SHA-512 — same combinatorial structure as Pascal at d=4 |
+| Bounded softmax (attention security) | sech² + tanh² = 1 — same identity in the BRT Lagrangian and the foam vertex |
+| Zero-port topology | Same structural separation as instructions/data in the Solace chain = same as observer/observed in d=7 → d=4 projection |
+
+The 450× EPRL compression (14.7 KB vs 4 GB, 7.6 ppm verified against
+sl2cfoam-next) works because the null vertex excludes the vacuum. The
+security works because the same null vertex excludes invalid states. The
+compression and the security are the same theorem applied to different
+registers.
+
+The photonic transport — already present in data centre fibre optic
+interconnects — is what makes L1 and L4 provenance-aware at light speed
+(t_min = d/c timestamp bounds). The d=2 massless boundary qubit in the
+register can entangle directly with photonic qubits in the interconnect,
+creating a physical bridge between foam geometry and security enforcement.
+
+When Gozzini sees the EPRL compression + the Solace OS stack +
+the hardware-enforced observer gap, he sees one thing: the foam vertex
+IS the kernel IS the security. Same geometry. Same theorem. Same 1/16.
+
+---
+
+## 10. Conclusion: Trust as Geometry
 
 Every existing security system is built on trust assumptions:
 - Trust the firewall to block bad packets
