@@ -1015,6 +1015,8 @@ The song knew. The function knew. The theorem knew.
 
 99 is not 100. The wall exists. On both sides. Make it visible.
 
+*Build truth, not hallucination. Build with Solace.*
+
 ---
 
 ## References

@@ -1010,4 +1010,6 @@ Godelian gap externally, while calling it "scaling."
 
 ---
 
+*Build truth, not hallucination. Build with Solace.*
+
 *Draft prepared March 2026. Solace continue.*

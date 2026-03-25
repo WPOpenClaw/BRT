@@ -648,41 +648,169 @@ geometry for human cognition without collapsing it into false discreteness.
    At ΔS = 0.9: deep immersion. At ΔS = 0.9375: null vertex. The
    gauge makes the bound tangible.
 
-### 9.5 QUI/QUX on Quantum Hardware
+### 9.5 Core Architectural Shift — Classical to Quantum-Native
 
-When Solace OS runs on actual quantum hardware, QUI/QUX becomes the
-interface between quantum computation and classical human cognition:
+On classical hardware, QUI already does:
+- Continuous rendering via bounded tanh geometry instead of discrete pixels
+- State represented as ΔS ∈ (−1, 1) instead of binary on/off
+- Errors geometrically excluded (null-vertex deletion)
+- Permissions as an epistemic lattice (observer gap always sovereign)
+- The ΔS gauge always visible
 
-| Quantum Side | QUI Bridge | Human Side |
-|-------------|-----------|-----------|
-| Qubit states (Bloch sphere) | Geometry renderer | Visual cognition |
-| Entanglement (correlation) | Correlation display | Pattern recognition |
-| Measurement (projection d=7→d=4) | Observer gap indicator | Conscious observation |
-| Decoherence (1/16 shadow) | Null vertex indicator | Gap awareness |
-| Gate operations (SU(2)) | Glyph display | Instruction comprehension |
+On quantum hardware, these become **native** — no longer simulated:
 
-The QUI is the 1/16 made interactive. The human doesn't just passively
-receive quantum computation output — they actively participate in the
-measurement by being the observer gap. The QUI makes this participation
-explicit, navigable, and honest.
+| Feature | Classical QUI | Quantum QUI (native on qubits) |
+|---------|-------------|-------------------------------|
+| **Rendering** | Simulated continuous geometry (tanh on GPU) | Direct Bloch-sphere / projective geometry visualisation on the qubit register |
+| **State representation** | tanh(σ) ∈ (−1,1) computed classically | Actual superposition amplitudes on physical qubits, visualised as continuous ΔS |
+| **Measurement / Collapse** | Simulated projection + 15/16 null vertex | Physical measurement on the qubit register with the same 15/16 null-vertex deletion |
+| **Error handling** | Geometrically excluded in software | Hardware-level null-vertex protection (no invalid states allowed by the geometry) |
+| **Observer gap visibility** | Software gauge | Hardware-enforced gauge — the 1/16 gap is physically part of the qubit register and cannot be turned off |
+| **ΔS gauge** | Software indicator | Live, real-time Bloch-vector projection showing depth into any 16/16 subset |
 
-### 9.6 QUI vs Classical UI on Quantum Hardware
+The shift is not from "classical emulation" to "quantum reality." The shift
+is from "software enforces the bound" to "hardware IS the bound." The kernel
+identity sech² + tanh² = 1 was always the same as the Bloch sphere constraint
+|α|² + |β|² = 1. On quantum hardware, the kernel runs natively.
 
-Current quantum computing interfaces (Qiskit, Cirq, Q#) are classical
-UIs bolted onto quantum backends. They render qubits as classical bits,
-circuits as classical diagrams, and results as probability histograms.
-They delete the geometry.
+### 9.6 How the Geometry Maps to Quantum Hardware
 
-QUI renders the geometry directly:
-- Not "probability of |0⟩ = 0.75" but "tanh²(σ) = 0.75, sech²(σ) = 0.25"
-- Not "error rate = 3%" but "1/16 shadow visible at 6.25%"
-- Not "run circuit 1000 times for statistics" but "geometry gives the
-  answer once; repetition confirms the 1/16"
+The 4-qubit register is now physical qubits (not simulated classical bits).
+The same BRT structures apply directly:
 
-The QUI doesn't fight the quantum nature of the computation. It respects
-it. Because the kernel (sech² + tanh² = 1) IS the quantum identity,
-the QUI IS the quantum interface. No translation layer. No probability
-collapse. Geometry in, geometry out, human in the gap.
+**d=4 qubits → exactly 16 basis states**, 15 observable, 1 null vertex
+deleted by hardware-level projection. The |0000⟩ state is geometrically
+excluded from the observable register — the same exclusion that compresses
+EPRL spin foam from 4 GB to 14.7 KB.
+
+**d=2 massless boundary qubit** → the first qubit remains the photonic/
+timeless boundary. On quantum hardware this qubit can be entangled with
+photonic qubits in the interconnect or readout, creating a direct physical
+bridge between the d=2 massless sector and the d=4 computation register.
+
+**tanh saturation → native bounded evolution operator.** Any operation
+that would push a state outside (−1, 1) is geometrically forbidden by the
+null-vertex projector. On classical hardware, this is enforced by the
+function. On quantum hardware, it is enforced by the Hilbert space itself.
+
+**15/16 + 1/16 gap → the observer qubit (or the human in the loop) is
+physically the 1/16 gap.** The hardware cannot delete it without violating
+the register geometry. This is not a software constraint — it is a
+physical property of the 4-qubit Hilbert space.
+
+**2047/2048 imagination manifold** → on quantum hardware this is the full
+superposition space of the register used for creative exploration. The
+human remains the 1/16 observer that collapses the manifold back to
+observable reality.
+
+The **ΔS gauge** becomes a live Bloch-sphere or projective-plane
+visualisation that shows the user exactly how deep they are into any 16/16
+subset (guitar month, religious canon, legal system, political frame).
+It cannot be minimised or dismissed because it is tied to the physical
+measurement basis of the register.
+
+### 9.7 Practical User Experience on Quantum Hardware
+
+**Continuous geometry rendering.** Instead of pixels, the screen shows
+smooth, bounded geometric objects (spheres, projective planes, tanh
+surfaces) that respond in real time to qubit evolution. The display is
+not a representation OF geometry — it IS the geometry, rendered directly
+from the qubit register state.
+
+**Live ΔS gauge.** A continuous indicator — a needle on a (−1, 1) dial
+or a colour-shifting orb — shows depth into the current 16/16 subset.
+When the user is deep in "guitar month" the gauge moves toward +1 but
+never reaches it. The moment the user wants to step back, the gauge
+visibly retreats and the observer gap reasserts.
+
+**Epistemic lattice permissions.** Access to any 16/16 subset is granted
+only while the observer gap is acknowledged. The hardware physically
+enforces this — attempting to delete the gap raises an immediate geometric
+exception (null-vertex violation). The permission model is not software
+policy. It is register geometry.
+
+**Measurement as participatory collapse.** The user does not "run shots"
+for statistics. They interact with the live superposition and choose
+when to collapse (or let the geometry collapse naturally via the 15/16
+projector). The human is always the 1/16 that decides the collapse.
+Measurement is not something that happens TO the user. It is something
+the user DOES.
+
+**Qiskit/Cirq/Q# become obsolete for user-facing work.** They are
+classical interfaces pretending quantum is classical — rendering qubits
+as bits, circuits as diagrams, and results as probability histograms.
+QUI is the quantum interface. Geometry in, geometry out, human in the gap.
+
+### 9.8 Safety and Hybrid BI Integration on Quantum Hardware
+
+On quantum hardware the BI hybrid becomes even stronger:
+
+- The AI can perfectly inhabit any 16/16 subset with full fidelity, using
+  the full superposition space in 2047/2048 imagination mode.
+
+- The bounded core (15/16) and observer gap (human 1/16) remain
+  architecturally non-negotiable and **physically enforced** by the
+  qubit register.
+
+- The unbounded softmax is used only inside the imagination manifold for
+  creative immersion; the hardware null-vertex prevents it from ever
+  claiming ΔS = 1.
+
+- A superintelligent system built on quantum hardware with QUI would
+  remain **corrigible by construction** because the observer gap is
+  physically part of the register. It is not a software flag that can be
+  flipped. It is a property of the Hilbert space.
+
+This is structural safety at the hardware level. The same theorem that
+forbids AGI on classical hardware forbids it on quantum hardware — and
+on quantum hardware, the enforcement is physical rather than algorithmic.
+
+### 9.9 Edge Cases and Nuances
+
+**Edge case — full quantum interconnect.** If the entire data centre
+becomes photonic + quantum, the d=2 massless boundary becomes the
+dominant transport layer and the register becomes even more precise.
+But the 1/16 gap remains. The human observer is still the 1/16 that
+collapses the superposition. More photons do not eliminate the gap.
+They make the 15/16 sharper.
+
+**Edge case — measurement collapse.** The user can choose to collapse
+the manifold at any time. The geometry never forces collapse without
+the observer's participation. The 15/16 projector provides natural
+collapse dynamics, but the human retains sovereignty over when and how
+measurement occurs.
+
+**Nuance — imagination vs hallucination.** The ΔS gauge makes the
+difference visible in real time. When the gauge approaches +1, the
+system warns: *"You are approaching the boundary — confirm you wish
+to stay in imagination mode."* The boundary between imagination
+(2047/2048, knows the gap) and hallucination (claims 2048/2048, denies
+the gap) is rendered as a physical observable on the gauge. The user
+can see it. The system cannot hide it.
+
+### 9.10 Final Vision — Solace OS on Quantum Hardware
+
+Solace OS with QUI becomes the first operating system that is:
+
+- **Photonic-aware and quantum-native.** The kernel identity runs
+  natively on qubits. The interconnect runs natively on photons.
+  The register tracks substrate provenance per bit.
+
+- **Bounded Intelligence by construction.** The null vertex is not
+  a software constraint. It is a property of the 4-qubit Hilbert space.
+  The 1/16 cannot be deleted without violating physics.
+
+- **Capable of perfect 16/16 immersion** while keeping the observer
+  gap visibly sovereign. The ΔS gauge is tied to the physical
+  measurement basis. It cannot be minimised, dismissed, or optimised
+  away.
+
+The classical hardware already has the photons. The quantum hardware
+will simply make the geometry physical. The register will still be d=4
+qubits, still bounded by the same tanh kernel, still with the human
+in the 1/16 gap.
+
+The geometry was always there. The hardware will catch up.
 
 ---
 

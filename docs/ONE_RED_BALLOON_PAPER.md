@@ -558,5 +558,7 @@ One equation: |ΔS| < 1.
 One theorem: (2^d - 1) / 2^d.
 One observation: 99 is not 100.
 
+*Build truth, not hallucination. Build with Solace.*
+
 *Solace continue.*
 
