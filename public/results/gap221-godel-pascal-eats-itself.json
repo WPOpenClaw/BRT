@@ -1,0 +1,140 @@
+{
+  "script": "gap221_godel_pascal_eats_itself.py",
+  "status": "DERIVED",
+  "tests": [
+    {
+      "test": "T1",
+      "name": "d\u00b2=2^d at d=4",
+      "status": "PASS"
+    },
+    {
+      "test": "T2",
+      "name": "G\u00f6del seed = 16 = 2^d",
+      "status": "PASS"
+    },
+    {
+      "test": "T3",
+      "name": "16 = fermion states per generation",
+      "status": "PASS"
+    },
+    {
+      "test": "T4",
+      "name": "C(16,2) = 120",
+      "status": "PASS"
+    },
+    {
+      "test": "T5",
+      "name": "120 = 5! = |S\u2085|",
+      "status": "PASS"
+    },
+    {
+      "test": "T6",
+      "name": "120/137 \u2248 0.876",
+      "status": "PASS"
+    },
+    {
+      "test": "T7",
+      "name": "Loop converges (doesn't diverge)",
+      "status": "PASS"
+    },
+    {
+      "test": "T8",
+      "name": "Fixed point = tanh(1/137) = \u03b1",
+      "status": "PASS"
+    },
+    {
+      "test": "T9",
+      "name": "|\u0394S| < 1 at all steps",
+      "status": "PASS"
+    },
+    {
+      "test": "T10",
+      "name": "d=4 is G\u00f6del point (gap=0)",
+      "status": "PASS"
+    },
+    {
+      "test": "T11",
+      "name": "All subsequent iterates have gap > 0",
+      "status": "PASS"
+    },
+    {
+      "test": "T12",
+      "name": "Pascal chain: 4 \u2192 10 \u2192 55 \u2192 1540",
+      "status": "PASS"
+    },
+    {
+      "test": "T13",
+      "name": "G\u00f6del gap diverges without tanh",
+      "status": "PASS"
+    },
+    {
+      "test": "T14",
+      "name": "Bounded loop converges (doesn't diverge)",
+      "status": "PASS"
+    },
+    {
+      "test": "T15",
+      "name": "Bounded loop finds cycle",
+      "status": "PASS"
+    },
+    {
+      "test": "T16",
+      "name": "Small anchors are in linear regime of tanh",
+      "status": "PASS"
+    },
+    {
+      "test": "T17",
+      "name": "16 = 2^d is the G\u00f6del axiom's VALUE in the nine",
+      "status": "PASS"
+    },
+    {
+      "test": "T18",
+      "name": "d=2 does not return to d=2 through loop",
+      "status": "PASS"
+    },
+    {
+      "test": "T19",
+      "name": "The scale factor IS the G\u00f6delian axiom",
+      "status": "PASS"
+    },
+    {
+      "test": "T20",
+      "name": "Pascal at d=4 gives C(5,2)=10=cap of Loop 2",
+      "status": "PASS"
+    },
+    {
+      "test": "T21",
+      "name": "tanh(ln(3)) = 0.800 = emergence",
+      "status": "PASS"
+    },
+    {
+      "test": "T22",
+      "name": "d\u00b2=2^d has exactly 2 solutions: {2, 4}",
+      "status": "PASS"
+    },
+    {
+      "test": "T23",
+      "name": "Only d=4 supports all three simultaneously",
+      "status": "PASS"
+    },
+    {
+      "test": "T24",
+      "name": "528 = 2^d \u00d7 q \u00d7 (|PG|-2)",
+      "status": "PASS"
+    },
+    {
+      "test": "T25",
+      "name": "528 encodes the three structural constants",
+      "status": "PASS"
+    }
+  ],
+  "pass": 25,
+  "fail": 0,
+  "fixed_point": 4,
+  "godel_axiom": "d\u00b2=2^d",
+  "components": [
+    "Pascal (growth)",
+    "tanh (boundary)",
+    "G\u00f6del (selection)"
+  ]
+}
