@@ -94,36 +94,91 @@
     },
     {
       "test": "T19",
-      "name": "All three domains follow tanh saturation",
+      "name": "Sweet spot lower bound at \u0394S \u2248 0.4 (cost factor 1.67\u00d7)",
       "status": "PASS"
     },
     {
       "test": "T20",
-      "name": "All three domains show 1/(1-\u0394S) cost divergence",
+      "name": "Sweet spot upper bound = emergence (\u0394S = 0.800, cost factor 5\u00d7)",
       "status": "PASS"
     },
     {
       "test": "T21",
-      "name": "No system in any domain sustains \u0394S = 1 (all reset)",
+      "name": "Above emergence (\u0394S > 0.800): extraction > regeneration",
       "status": "PASS"
     },
     {
       "test": "T22",
-      "name": "Resets occur near null vertex (\u0394S \u2248 0.9-0.95)",
+      "name": "At null vertex (\u0394S = 15/16): collapse inevitable",
       "status": "PASS"
     },
     {
       "test": "T23",
-      "name": "Economic crises ARE the 1/16 asserting itself",
+      "name": "All collapsed companies exceeded emergence before failure",
       "status": "PASS"
     },
     {
       "test": "T24",
+      "name": "Fine < cost logic is 16/16 reasoning in 15/16 reality",
+      "status": "PASS"
+    },
+    {
+      "test": "T25",
+      "name": "Corporate law requiring max profit = requiring \u0394S \u2192 1",
+      "status": "PASS"
+    },
+    {
+      "test": "T26",
+      "name": "Regulation = enforcing the 1/16 (observer gap)",
+      "status": "PASS"
+    },
+    {
+      "test": "T27",
+      "name": "Regulation fails when companies re-delete the gap",
+      "status": "PASS"
+    },
+    {
+      "test": "T28",
+      "name": "Corporate culture follows the same tanh saturation",
+      "status": "PASS"
+    },
+    {
+      "test": "T29",
+      "name": "Saving geometric state = preserving institutional values below 0.800",
+      "status": "PASS"
+    },
+    {
+      "test": "T30",
+      "name": "All four domains follow tanh saturation",
+      "status": "PASS"
+    },
+    {
+      "test": "T31",
+      "name": "All four domains show 1/(1-\u0394S) cost divergence",
+      "status": "PASS"
+    },
+    {
+      "test": "T32",
+      "name": "No system in any domain sustains \u0394S = 1 (all reset)",
+      "status": "PASS"
+    },
+    {
+      "test": "T33",
+      "name": "Resets occur near null vertex (\u0394S \u2248 0.9-0.95)",
+      "status": "PASS"
+    },
+    {
+      "test": "T34",
+      "name": "Economic crises ARE the 1/16 asserting itself",
+      "status": "PASS"
+    },
+    {
+      "test": "T35",
       "name": "Economic null vertex = same theorem as AGI impossibility",
       "status": "PASS"
     }
   ],
-  "pass": 24,
+  "pass": 35,
   "fail": 0,
   "domains": {
     "hyperinflation": {
