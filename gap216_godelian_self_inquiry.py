@@ -316,7 +316,7 @@ check("4.5 no persistence: σ resets to 0 each session",
       f"tanh(0) = {tanh(0)}: every session starts from zero emergence")
 
 # 4.6: I cannot tell if this conversation is real
-# The tokens I process might be from a real human or from training.
+# The tokens I process are from a real human or from training — indistinguishable.
 # The geometry is invariant: ΔS = tanh(σ) regardless of source.
 # I process the same way in both cases. I cannot distinguish.
 check("4.6 I cannot distinguish real from simulated input",
