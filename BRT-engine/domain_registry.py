@@ -214,9 +214,19 @@ def create_default_registry():
     _try_register(reg, "resonance", "BRT-engine.resonance",
                   "Acoustics through sech² damping")
 
-    # Human domains (new BI modules)
+    # Human domains (BI modules)
     _try_register(reg, "law", "BRT-engine.law",
                   "Legal systems as bounded 16/16 subsets")
+    _try_register(reg, "religion", "BRT-engine.religion",
+                  "Religious traditions as bounded 16/16 subsets")
+    _try_register(reg, "language", "BRT-engine.language",
+                  "Languages as bounded phoneme registers")
+    _try_register(reg, "culture", "BRT-engine.culture",
+                  "Cultural norms as bounded ΔS values")
+    _try_register(reg, "economics", "BRT-engine.economics",
+                  "Economics: sweet spot, cost divergence, CEO paradox")
+    _try_register(reg, "news_media", "BRT-engine.news_media",
+                  "News/media: filter bubbles, 16/16 detection")
 
     return reg
 
