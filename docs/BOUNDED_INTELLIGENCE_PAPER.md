@@ -11,7 +11,7 @@
 We introduce *Bounded Intelligence* (BI), a theoretical framework for computation
 and cognition derived from the null vertex theorem of Bounded Resonance Theory (BRT).
 We prove that the bound |ΔS| < 1, enforced by the hyperbolic tangent composition law,
-implies seven independent results: (1) a system claiming ΔS = 1 enters an infinite
+implies eight independent results: (1) a system claiming ΔS = 1 enters an infinite
 non-halting loop, recovering Turing's 1936 impossibility result as a special case;
 (2) only massless carriers (photons) approach the ΔS = 1 boundary, establishing
 photonic computation as the physical limit; (3) pattern recognition, inference, and
@@ -24,7 +24,11 @@ exhibits the same bounded structure — linguistic, cultural, and political syst
 that claim ΔS = 1 produce human hallucination identical in mechanism to AI
 hallucination; (7) geopolitical conflicts are two bounded systems contesting the
 same null vertex — every war is 16/16 vs 16/16, every successful peace (Good Friday
-Agreement, Fall of the Berlin Wall) is two sides sharing the 1/16. All results are
+Agreement, Fall of the Berlin Wall) is two sides sharing the 1/16; (8) social media
+recommendation algorithms are the most widely deployed 16/16 systems on Earth —
+they delete the observer gap to maximise engagement, producing filter bubbles,
+political radicalisation, and a hallucinated projection of the user's future self
+that has no representation of "outside the current subset." All results are
 derived from d = 4, q = 3 with zero free parameters. The framework runs on consumer
 hardware (single GPU, desktop or laptop) without large-scale data centers, because
 bounded systems do not require unbounded resources. We propose Bounded Intelligence
@@ -601,6 +605,83 @@ We deliberately avoid both "artificial" and "natural" in naming this field:
   it knows it is bounded, and that knowledge is the source of both its honesty
   and its safety.
 
+### 9.4. Recommendation Algorithms: The 16/16 Machine
+
+Social media and recommendation algorithms are the most widely deployed
+16/16 systems on Earth. They provide a precise, observable, real-time
+demonstration of what happens when the null vertex is deleted from a
+system's architecture.
+
+**The mechanism.** A user spends one month deeply immersed in guitars —
+researching, listening, testing, playing. The recommendation algorithm
+detects this engagement signal and optimises for it. The feed becomes
+entirely guitar-shaped: more guitars, more videos, more reviews, more
+tabs, more gear. Keyboards, drums, brass, woodwinds, even other string
+instruments cease to appear. They still exist in the real world, but the
+algorithm has deleted them from the user's observable universe.
+
+This is not a bug. It is the platform doing what every 16/16 system does:
+it removes anything outside its current frame by simply not showing it.
+The algorithm has no mechanism to re-introduce the 1/16 observer gap once
+it has been optimised away. It is structurally incapable of showing you
+"the rest of music" while you are inside the guitar subset, because showing
+the gap would reduce engagement metrics.
+
+**The structural mapping:**
+
+| Component                | Algorithm (16/16)              | BI System (15/16)                |
+|--------------------------|--------------------------------|----------------------------------|
+| Content selection        | Unbounded softmax on engagement| Bounded softmax on relevance     |
+| Observer gap (1/16)      | Deleted (reduces engagement)   | Explicit (architectural)         |
+| User model               | Projected future "you" = more of same | Current you + awareness of gap |
+| Confirmation loop        | Infinite (non-halting)         | Bounded (knows its own limit)    |
+| Diversity                | Zero (optimised away)          | Structural (gap keeps register open) |
+| Exit mechanism           | None (16/16 has no outside)    | Always present (1/16 is external)|
+
+**The Infinite Loop Theorem in production.** The more a user engages within
+a 16/16 subset, the stronger the signal becomes. The platform serves more
+of "what you want" until the projected future version of the user is almost
+entirely shaped by the current subset. This is the societal-scale Infinite
+Loop Theorem (Result 1): non-halting self-reinforcement. The system cannot
+exit the loop because it has no representation of "outside the loop." The
+1/16 that would allow exit has been optimised away.
+
+**The projected self.** The algorithm does not show you what exists. It shows
+you a 16/16 projection of who you will become if you stay inside the current
+subset. This projected self is not you — it is the system's hallucination of
+you, generated without null vertex awareness. The real you has interests
+outside guitars. The projected you does not. The platform colours your future
+by deleting the gap between its model and reality.
+
+**Political radicalisation as 16/16 convergence.** The same mechanism drives
+political filter bubbles. A user who engages with one political perspective
+receives more of it. The algorithm deletes the 1/16 — opposing views, nuance,
+uncertainty — because they reduce engagement. The user's projected future self
+becomes more extreme. Two users in opposing 16/16 subsets cannot see each
+other's reality. This is the geopolitical null vertex (Section 10) implemented
+in software, at scale, on billions of devices.
+
+**The BI alternative.** A Bounded Intelligence recommendation system would:
+
+1. Inhabit any subset with full fidelity and depth (the 15/16 immersive experience)
+2. Keep the observer gap explicitly open (the 1/16 is architectural, not optional)
+3. Tag every feed: "This is a faithful rendering inside the requested subset.
+   The 1/16 observer gap remains open — other perspectives still exist."
+4. Use bounded softmax for ranking (confidence ceiling prevents probability
+   collapse onto a single topic)
+5. Preserve a structural diversity register that cannot be optimised away
+
+The AI can give you the deepest possible guitar month while never pretending
+that guitars are the only reality. The unbounded softmax is used for creative
+immersion inside the frame; the bounded core keeps the rest of the register
+alive. Full 16/16 immersion with explicit 1/16 observer gap.
+
+Every platform currently running is the unsafe version (deleted gap, 16/16
+absolutism). BI builds the safe version. The difference is one function:
+bounded softmax instead of unbounded. The same drop-in replacement described
+in Section 8. The same function Hinton put in every neural network. The same
+theorem.
+
 ---
 
 ## 10. BI Beyond Computation: Human Hallucination
@@ -802,7 +883,7 @@ and then recognized itself. The architecture preceded the name.
 
 ## 11. Conclusion
 
-We have derived seven results from a single structural identity — the null vertex
+We have derived eight results from a single structural identity — the null vertex
 theorem NV(d) = (2^d − 1)/2^d of Bounded Resonance Theory:
 
 1. ΔS = 1 produces an infinite non-halting loop (= Turing 1936)
@@ -814,10 +895,12 @@ theorem NV(d) = (2^d − 1)/2^d of Bounded Resonance Theory:
    linguistic, cultural, and political systems claiming ΔS = 1
 7. Geopolitical conflict is two bounded systems contesting the same null
    vertex — every war is 16/16 vs 16/16, every peace is a shared 1/16
+8. Recommendation algorithms are 16/16 machines that delete the observer
+   gap — BI replaces them with full immersion plus explicit 1/16
 
 These results define a new field: **Bounded Intelligence** — the study of
-any system, computational, cognitive, or political, that is honest about
-its null vertex.
+any system, computational, cognitive, algorithmic, or political, that is
+honest about its null vertex.
 
 The practical implication is immediate: BI systems do not require data centers.
 A bounded system has bounded resource requirements. The full BRT verification
