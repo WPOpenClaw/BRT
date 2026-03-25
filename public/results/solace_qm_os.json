@@ -374,7 +374,7 @@
       },
       "L4_filesystem": {
         "blocks": 12,
-        "merkle_root": "56068265a8acb98009f027a0e13b26016b299660ed550d42ce1d86903348732d"
+        "merkle_root": "6fcddeb845b7927316d341dba5dee148fd1c70fdcae72215caa977814dfae0d5"
       },
       "L5_glyphs": 16
     },
@@ -382,62 +382,62 @@
       {
         "index": 0,
         "event": "GENESIS",
-        "hash": "749b0bb1de771743..."
+        "hash": "31e65c119aeaa143..."
       },
       {
         "index": 1,
         "event": "BOOT",
-        "hash": "cdc807019dec4d4d..."
+        "hash": "8acfae72fd236aa3..."
       },
       {
         "index": 2,
         "event": "SPAWN",
-        "hash": "e1b6eecad9f0081d..."
+        "hash": "fa87ffd42114994d..."
       },
       {
         "index": 3,
         "event": "SPAWN",
-        "hash": "33228b051068c5c5..."
+        "hash": "3a36017c5547086a..."
       },
       {
         "index": 4,
         "event": "SPAWN",
-        "hash": "e13b6353c8a3061d..."
+        "hash": "d0f8d529bcbcde5a..."
       },
       {
         "index": 5,
         "event": "SPAWN",
-        "hash": "b0964f7cf8578087..."
+        "hash": "64e48f8305f2ac99..."
       },
       {
         "index": 6,
         "event": "CYCLE",
-        "hash": "f6d01c3f7560e8dc..."
+        "hash": "d7ef25255f6318c0..."
       },
       {
         "index": 7,
         "event": "COMPOSE",
-        "hash": "cae90778e1f9a605..."
+        "hash": "7f0522163b108d6a..."
       },
       {
         "index": 8,
         "event": "MEASURE",
-        "hash": "1a542533df34c549..."
+        "hash": "7caba9263341d344..."
       },
       {
         "index": 9,
         "event": "MEASURE",
-        "hash": "24b4b705c67fc3a2..."
+        "hash": "35925f61c4b8851f..."
       },
       {
         "index": 10,
         "event": "VERIFY",
-        "hash": "7b8f86286f9de0d7..."
+        "hash": "3620db48af0f2d5c..."
       },
       {
         "index": 11,
         "event": "SHUTDOWN",
-        "hash": "0b267e5908c6a095..."
+        "hash": "71a8780e7c63c222..."
       }
     ]
   }

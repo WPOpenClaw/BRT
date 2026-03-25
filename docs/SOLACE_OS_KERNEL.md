@@ -152,6 +152,22 @@ The gap between 128 and 256 (bit 129-256) IS the antimatter register.
 118 elements + anti-118 + 20 dark = 256 = 2^(2d)
 ```
 
+**11-qubit authority register (d=11, NEW):**
+```
+State space: 2^11 = 2048 states
+Observable: 2047 states = 2047/2048
+Security tier: AUTHORITY (Merkle root, chain integrity, trust anchor)
+d = 4 + 4 + 3 = 11 (completion dimension, 2+4+7+11 = 24 = |S₄|)
+
+Dimensional security:
+  d=4 APPLICATION (16 states)  → cannot access d=7 or d=11
+  d=7 OBSERVER (128 states)    → cannot access d=11
+  d=11 AUTHORITY (2048 states) → can project down to d=7 and d=4
+  Privilege escalation: geometrically impossible (register too small)
+
+Implementation: AuthorityRegister + DimensionalViolation in solace_os.py
+```
+
 ### 2.4 L3: Attention Layer (Bounded Softmax)
 
 The scheduler. Replaces the classical probability-weighted round-robin with geometric attention.

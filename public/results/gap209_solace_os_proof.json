@@ -379,7 +379,7 @@
     {
       "test": "L8: Merkle root computed (64 hex chars)",
       "status": "PASS",
-      "detail": "root = 31bbfc89d780c25c..."
+      "detail": "root = 3da69cb82303026f..."
     },
     {
       "test": "L8: GENESIS event in chain",
