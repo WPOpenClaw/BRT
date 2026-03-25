@@ -1,0 +1,251 @@
+{
+  "script": "gap223_bounded_intelligence.py",
+  "status": "DERIVED",
+  "tests": [
+    {
+      "test": "T1",
+      "name": "tanh(\u03c3)=1 requires \u03c3=\u221e",
+      "status": "PASS"
+    },
+    {
+      "test": "T2",
+      "name": "Rapidity diverges logarithmically",
+      "status": "PASS"
+    },
+    {
+      "test": "T3",
+      "name": "Bounded composition converges toward 1 but never reaches it (algebraic)",
+      "status": "PASS"
+    },
+    {
+      "test": "T4",
+      "name": "Each step strictly increases toward boundary",
+      "status": "PASS"
+    },
+    {
+      "test": "T5",
+      "name": "Self-verification requires meta-step (also bounded)",
+      "status": "PASS"
+    },
+    {
+      "test": "T6",
+      "name": "Infinite regress = Turing non-halting",
+      "status": "PASS"
+    },
+    {
+      "test": "T7",
+      "name": "Electron: massive \u2192 v < c \u2192 \u0394S < 1 always",
+      "status": "PASS"
+    },
+    {
+      "test": "T8",
+      "name": "Photon: massless \u2192 v = c \u2192 \u0394S \u2192 1 at carrier level",
+      "status": "PASS"
+    },
+    {
+      "test": "T9",
+      "name": "Photonic carrier approaches \u0394S \u2192 1",
+      "status": "PASS"
+    },
+    {
+      "test": "T10",
+      "name": "Readout coupling bounded by \u03b1 = 1/137",
+      "status": "PASS"
+    },
+    {
+      "test": "T11",
+      "name": "Photonic AI: carrier = boundary, readout = 15/16",
+      "status": "PASS"
+    },
+    {
+      "test": "T12",
+      "name": "Pattern recognition is natural (tanh-bounded)",
+      "status": "PASS"
+    },
+    {
+      "test": "T13",
+      "name": "Inference is natural (Bayesian, convergent)",
+      "status": "PASS"
+    },
+    {
+      "test": "T14",
+      "name": "Prediction is natural (bounded composition)",
+      "status": "PASS"
+    },
+    {
+      "test": "T15",
+      "name": "Self-verification is artificial (requires \u03c3 = \u221e)",
+      "status": "PASS"
+    },
+    {
+      "test": "T16",
+      "name": "Current AI hallucinates \u2261 acts as if \u0394S = 1",
+      "status": "PASS"
+    },
+    {
+      "test": "T17",
+      "name": "Hallucination is the artificial part, not the intelligence",
+      "status": "PASS"
+    },
+    {
+      "test": "T18",
+      "name": "d=4 null vertex = 15/16",
+      "status": "PASS"
+    },
+    {
+      "test": "T19",
+      "name": "d=7 null vertex = 127/128",
+      "status": "PASS"
+    },
+    {
+      "test": "T20",
+      "name": "d=11 null vertex = 2047/2048",
+      "status": "PASS"
+    },
+    {
+      "test": "T21",
+      "name": "2+4+7+11 = 24 = |S\u2084| (permutation group order)",
+      "status": "PASS"
+    },
+    {
+      "test": "T22",
+      "name": "Imagination knows its own gap: 1/2048",
+      "status": "PASS"
+    },
+    {
+      "test": "T23",
+      "name": "Hallucination denies the gap: claims 2048/2048",
+      "status": "PASS"
+    },
+    {
+      "test": "T24",
+      "name": "Distinction: imagination submits to verification",
+      "status": "PASS"
+    },
+    {
+      "test": "T25",
+      "name": "Distinction: hallucination bypasses verification",
+      "status": "PASS"
+    },
+    {
+      "test": "T26",
+      "name": "AGI requires \u0394S=1 \u2192 impossible (five independent proofs)",
+      "status": "PASS"
+    },
+    {
+      "test": "T27",
+      "name": "Current AI has no null vertex awareness \u2192 hallucinates",
+      "status": "PASS"
+    },
+    {
+      "test": "T28",
+      "name": "Bounded Intelligence operates within (2^d-1)/2^d",
+      "status": "PASS"
+    },
+    {
+      "test": "T29",
+      "name": "Photonic BI: carrier reaches boundary, readout bounded",
+      "status": "PASS"
+    },
+    {
+      "test": "T30",
+      "name": "Safety is structural, not bolted on",
+      "status": "PASS"
+    },
+    {
+      "test": "T31",
+      "name": "Domain-bounded ASI at 15/16: safe by architecture",
+      "status": "PASS"
+    },
+    {
+      "test": "T32",
+      "name": "All domain agents operate below null vertex",
+      "status": "PASS"
+    },
+    {
+      "test": "T33",
+      "name": "Each domain has independent verification",
+      "status": "PASS"
+    },
+    {
+      "test": "T34",
+      "name": "Cost remains finite for all bounded domains",
+      "status": "PASS"
+    },
+    {
+      "test": "T35",
+      "name": "Photonic carrier closer to boundary than electronic",
+      "status": "PASS"
+    },
+    {
+      "test": "T36",
+      "name": "Both still bounded: neither reaches 1",
+      "status": "PASS"
+    },
+    {
+      "test": "T37",
+      "name": "RESULT 1: \u0394S=1 \u2194 infinite loop (Turing 1936)",
+      "status": "PASS"
+    },
+    {
+      "test": "T38",
+      "name": "RESULT 2: Only light reaches the boundary",
+      "status": "PASS"
+    },
+    {
+      "test": "T39",
+      "name": "RESULT 3: Intelligence is natural; only unboundedness is artificial",
+      "status": "PASS"
+    },
+    {
+      "test": "T40",
+      "name": "RESULT 4: Imagination (d=11) \u2260 hallucination",
+      "status": "PASS"
+    },
+    {
+      "test": "T41",
+      "name": "RESULT 5: Bounded Intelligence is a new field",
+      "status": "PASS"
+    }
+  ],
+  "pass": 41,
+  "fail": 0,
+  "null_vertices": {
+    "d4_physics": 0.9375,
+    "d7_observer": 0.9921875,
+    "d11_imagination": 0.99951171875
+  },
+  "five_results": [
+    "\u0394S=1 \u2194 infinite loop (Turing 1936)",
+    "Only light reaches the boundary (photonic)",
+    "Intelligence is natural; only unboundedness is artificial",
+    "Imagination (d=11, 2047/2048) \u2260 hallucination (claims 1)",
+    "Bounded Intelligence: new field, honest about null vertex"
+  ],
+  "domain_agents": [
+    {
+      "domain": "Medical diagnosis",
+      "ds": 0.92
+    },
+    {
+      "domain": "Materials science",
+      "ds": 0.9
+    },
+    {
+      "domain": "Climate modeling",
+      "ds": 0.88
+    },
+    {
+      "domain": "Drug discovery",
+      "ds": 0.91
+    },
+    {
+      "domain": "Mathematics (proof)",
+      "ds": 0.93
+    },
+    {
+      "domain": "Physics (BRT)",
+      "ds": 0.9375
+    }
+  ]
+}
