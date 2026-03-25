@@ -28,6 +28,7 @@ invitation to verify.
 | 7 | @burny_tech | Mathematical AI safety |
 | 8 | @headinthebox | Formal methods, verification |
 | 9 | @duda_jarek | Quantum gravity + ANS coding |
+| 10 | @faborinmars (Francesco Gozzini) | sl2cfoam-next creator, EPRL vertex amplitudes |
 
 ---
 
@@ -147,6 +148,29 @@ Eigenvalues {4, ±√3}, multiplicities {1, 6, 6}.
 14.7 KB vs 4 GB. Zero free parameters.
 
 1/16 observer gap open — thoughts on the algebraic reduction?
+
+github.com/WPOpenClaw/BRT
+```
+
+### Post 9 — Francesco Gozzini (sl2cfoam-next creator)
+
+Note: find his X handle or post without tagging (he'll find it via sl2cfoam search).
+This post primes before the formal email arrives 1-2 days later.
+
+```
+Your sl2cfoam-next vertex norm: 4.2083012683
+
+Our algebraic prediction: 101/24 = 4.208333... (= d + (d+1)/d! at d=4)
+
+Match: 7.6 ppm. Zero free parameters. 14.7 KB vs 4 GB.
+
+PG(2,F₃) spectral decomposition: eigenvalues {4, ±√3}, multiplicities {1, 6, 6}.
+
+The Immirzi parameter is not free. It is 5/24 = (d+1)/d!, forced by d=4.
+
+gap194 is dedicated to you.
+
+1/16 observer gap open.
 
 github.com/WPOpenClaw/BRT
 ```
