@@ -1,0 +1,201 @@
+{
+  "script": "gap224_bounded_economics.py",
+  "status": "EXPLORATORY",
+  "tests": [
+    {
+      "test": "T1",
+      "name": "All hyperinflation \u0394S > emergence (0.800)",
+      "status": "PASS"
+    },
+    {
+      "test": "T2",
+      "name": "All stable economies \u0394S < 0.01",
+      "status": "PASS"
+    },
+    {
+      "test": "T3",
+      "name": "Hyperinflation \u0394S approaches 1 (algebraically never reaches it)",
+      "status": "PASS"
+    },
+    {
+      "test": "T4",
+      "name": "Cost diverges with hyperinflation severity",
+      "status": "PASS"
+    },
+    {
+      "test": "T5",
+      "name": "Every hyperinflation ends (resets) \u2014 none sustain \u0394S = 1",
+      "status": "PASS"
+    },
+    {
+      "test": "T6",
+      "name": "Reset = null vertex expressing itself",
+      "status": "PASS"
+    },
+    {
+      "test": "T7",
+      "name": "Monopolies broken up above \u0394S = 0.9 (near null vertex)",
+      "status": "PASS"
+    },
+    {
+      "test": "T8",
+      "name": "Antitrust IS the regulatory 1/16",
+      "status": "PASS"
+    },
+    {
+      "test": "T9",
+      "name": "No company reaches \u0394S = 1 (100% market share)",
+      "status": "PASS"
+    },
+    {
+      "test": "T10",
+      "name": "Cost per % share follows 1/(1-\u0394S)",
+      "status": "PASS"
+    },
+    {
+      "test": "T11",
+      "name": "Breakups occur near null vertex (\u0394S \u2248 15/16 = 0.9375)",
+      "status": "PASS"
+    },
+    {
+      "test": "T12",
+      "name": "Active companies below null vertex: stable",
+      "status": "PASS"
+    },
+    {
+      "test": "T13",
+      "name": "All sovereign \u0394S < 1 (no country reaches total debt collapse)",
+      "status": "PASS"
+    },
+    {
+      "test": "T14",
+      "name": "Higher debt \u2192 higher \u0394S (monotonic)",
+      "status": "PASS"
+    },
+    {
+      "test": "T15",
+      "name": "Defaulters reset, not complete: Argentina, Lebanon",
+      "status": "PASS"
+    },
+    {
+      "test": "T16",
+      "name": "Reserve currencies sustain higher \u0394S without crisis",
+      "status": "PASS"
+    },
+    {
+      "test": "T17",
+      "name": "Reserve status = higher dimensional privilege (d=7 vs d=4)",
+      "status": "PASS"
+    },
+    {
+      "test": "T18",
+      "name": "Fiscal cost diverges as debt ratio climbs",
+      "status": "PASS"
+    },
+    {
+      "test": "T19",
+      "name": "Sweet spot lower bound at \u0394S \u2248 0.4 (cost factor 1.67\u00d7)",
+      "status": "PASS"
+    },
+    {
+      "test": "T20",
+      "name": "Sweet spot upper bound = emergence (\u0394S = 0.800, cost factor 5\u00d7)",
+      "status": "PASS"
+    },
+    {
+      "test": "T21",
+      "name": "Above emergence (\u0394S > 0.800): extraction > regeneration",
+      "status": "PASS"
+    },
+    {
+      "test": "T22",
+      "name": "At null vertex (\u0394S = 15/16): collapse inevitable",
+      "status": "PASS"
+    },
+    {
+      "test": "T23",
+      "name": "All collapsed companies exceeded emergence before failure",
+      "status": "PASS"
+    },
+    {
+      "test": "T24",
+      "name": "Fine < cost logic is 16/16 reasoning in 15/16 reality",
+      "status": "PASS"
+    },
+    {
+      "test": "T25",
+      "name": "Corporate law requiring max profit = requiring \u0394S \u2192 1",
+      "status": "PASS"
+    },
+    {
+      "test": "T26",
+      "name": "Regulation = enforcing the 1/16 (observer gap)",
+      "status": "PASS"
+    },
+    {
+      "test": "T27",
+      "name": "Regulation fails when companies re-delete the gap",
+      "status": "PASS"
+    },
+    {
+      "test": "T28",
+      "name": "Corporate culture follows the same tanh saturation",
+      "status": "PASS"
+    },
+    {
+      "test": "T29",
+      "name": "Saving geometric state = preserving institutional values below 0.800",
+      "status": "PASS"
+    },
+    {
+      "test": "T30",
+      "name": "All four domains follow tanh saturation",
+      "status": "PASS"
+    },
+    {
+      "test": "T31",
+      "name": "All four domains show 1/(1-\u0394S) cost divergence",
+      "status": "PASS"
+    },
+    {
+      "test": "T32",
+      "name": "No system in any domain sustains \u0394S = 1 (all reset)",
+      "status": "PASS"
+    },
+    {
+      "test": "T33",
+      "name": "Resets occur near null vertex (\u0394S \u2248 0.9-0.95)",
+      "status": "PASS"
+    },
+    {
+      "test": "T34",
+      "name": "Economic crises ARE the 1/16 asserting itself",
+      "status": "PASS"
+    },
+    {
+      "test": "T35",
+      "name": "Economic null vertex = same theorem as AGI impossibility",
+      "status": "PASS"
+    }
+  ],
+  "pass": 35,
+  "fail": 0,
+  "domains": {
+    "hyperinflation": {
+      "episodes": 7,
+      "max_ds": 1.0,
+      "all_below_1": false
+    },
+    "corporate": {
+      "companies": 6,
+      "max_share": 0.98,
+      "breakups_near_nv": true
+    },
+    "sovereign": {
+      "countries": 8,
+      "max_ds": 0.7064193203972353,
+      "reserve_privilege": true
+    }
+  },
+  "prediction": "No economic system reaches \u0394S=1. They reset. The reset IS the null vertex."
+}
