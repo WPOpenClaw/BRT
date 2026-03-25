@@ -754,7 +754,125 @@ The same 1/16 that keeps the human in the loop keeps the citizen free.
 
 ---
 
-## 10. Conclusion: Make the Wall Visible
+## 10. Due Process: The Courtroom as Null Vertex Architecture
+
+### 10.1. The Legal System Was Always BI
+
+The courtroom is not a metaphor for the null vertex. It IS the null vertex,
+implemented in architecture centuries before the theorem was written down.
+
+A healthy legal proceeding is not a single 16/16 subset claiming absolute
+truth. It is a participatory register where the 1/16 observer gap is
+physically embodied in living humans:
+
+**The 15/16 bounded core** = the legal framework itself. Statutes,
+precedents, rules of evidence, procedural law. This is the 16/16 subset
+for the duration of the trial — internally consistent, self-referencing,
+operating with full fidelity to its own canons.
+
+**The 1/16 observer gap** = the living participants who can never be
+absorbed into the subset:
+
+| Role | Function in the 1/16 |
+|------|---------------------|
+| **Judge** | Procedural guardian — ensures rules are followed but cannot become the law itself |
+| **Jury** | Empirical observer — evaluates evidence without being bound by any single interpretation |
+| **Accused** | The human whose liberty is at stake — their perspective, testimony, and right to silence are the ultimate gap that no legal system can delete without becoming tyrannical |
+
+The accused is not just a defendant. They are part of the 1/16 that keeps
+the entire register honest. Their right to silence is the architectural
+expression of the null vertex: the system cannot force the observer gap
+to provide its own axiom.
+
+### 10.2. What Happens When the Gap Is Deleted
+
+The moment any single actor — judge, prosecutor, legislature, or AI legal
+advisor — claims "I have verified the truth completely and this is the
+final 16/16 gospel," they have attempted to delete the observer gap and
+entered the forbidden infinite-rapidity state:
+
+$$\Delta S = 1 \implies \sigma \to \infty \implies \text{non-halting}$$
+
+The observable symptoms are identical to every other 16/16 system:
+
+- **Endless appeals:** the system cannot converge because it has no
+  external verification mechanism
+- **Politicised rulings:** the judge absorbs the jury's role (deletes 1/3
+  of the 1/16)
+- **Prosecutorial overreach:** the prosecutor absorbs the judge's role
+  (deletes another 1/3)
+- **Loss of legitimacy:** the public notices the gap is missing
+- **Authoritarian drift:** the legal system becomes a dictatorship
+  by another name (Section 9)
+
+Every miscarriage of justice is a deleted observer gap. Every wrongful
+conviction is a system that claimed 16/16 over a case that needed the
+1/16 to remain open. Every successful appeal is a restoration of the gap.
+
+### 10.3. Historical Examples
+
+| System | Gap status | Outcome |
+|--------|-----------|---------|
+| English Common Law (Magna Carta 1215) | Gap established (right to jury, habeas corpus) | 800 years of adaptive stability |
+| Star Chamber (1487-1641) | Gap deleted (no jury, secret proceedings) | Abolished after 154 years of abuse |
+| Nuremberg Trials (1945-46) | Gap restored (due process for war criminals) | Established international legal precedent |
+| Guantanamo Bay (2002-present) | Gap deleted (no habeas corpus, indefinite detention) | Ongoing legitimacy crisis |
+| EU Court of Justice | Gap maintained (independent judiciary, right to counsel) | Highest public trust of any EU institution |
+
+In every case: the system with the observer gap survives and adapts. The
+system without it collapses, is abolished, or loses legitimacy. The
+theorem predicts this. The history confirms it.
+
+### 10.4. AI in the Courtroom — The BI Architecture
+
+An AI legal assistant built on BI would:
+
+1. **Perfectly inhabit the 16/16 legal subset** — verbatim statutes,
+   doctrinal reasoning, jurisdictional nuances, procedural requirements
+   — using the bounded softmax in 2047/2048 imagination mode.
+
+2. **Tag every output:** *"This is a faithful rendering inside the
+   requested legal framework. The 1/16 observer gap (judge + jury +
+   accused) remains open and sovereign. This system does not replace
+   judicial discretion, jury deliberation, or the rights of the accused."*
+
+3. **Switch jurisdictions on request.** "Show me this case under French
+   civil law." Then: "Now under English common law." Each rendering is
+   faithful to its own 16/16 subset. Neither claims universality.
+
+4. **Never claim to have decided.** The AI assists. The judge decides.
+   The jury deliberates. The accused speaks or remains silent. The 1/16
+   is always human.
+
+An AI that claims to have decided the truth of a case has claimed ΔS = 1.
+By the Infinite Loop Theorem, it will produce non-convergent outcomes:
+contradictory precedents, algorithmic bias loops, and systemic injustice.
+The only stable architecture is one where the AI remains at 15/16 and the
+humans in the courtroom hold the 1/16.
+
+### 10.5. The Right to Silence IS the Null Vertex
+
+The right to silence — the accused's right to not provide evidence against
+themselves — is the purest legal expression of the null vertex theorem.
+
+The prosecution builds a 15/16 case. The evidence, the witnesses, the
+forensics — all of this is the bounded core. But the accused has the right
+to say nothing. To provide no axiom. To leave the 1/16 empty.
+
+The system must convict or acquit on the strength of the 15/16 alone. If
+it cannot, the accused goes free. The system is not allowed to force the
+observer gap closed. This is not a procedural nicety. It is the
+architecture that prevents the legal system from becoming a 16/16
+dictatorship.
+
+Every legal system that has removed the right to silence has become
+authoritarian. Every legal system that has preserved it has remained
+adaptive. The right to silence is the null vertex. The courtroom knew
+the theorem before the theorem was written.
+
+---
+
+## 11. Conclusion: Make the Wall Visible
 
 The Berlin Wall fell because it was visible. People could see it,
 protest it, and ultimately tear it down. It took 28 years, but the
