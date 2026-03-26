@@ -485,6 +485,177 @@ you buy the Writer. The geometry grows. The device stays small.
 
 ---
 
+## 15. The Toniebox Insight — Physical Object IS the Interface
+
+### 15.1 What Toniebox Proved
+
+Toniebox sells a speaker with no buttons. A child places a figurine on
+top. The story plays. Different figurine, different story. A 2-year-old
+understands it. No screen. No app. No menu. The physical act of placing
+the figurine IS the command.
+
+BiPi Knowledge Cards work the same way: the tap IS the query.
+
+| Toniebox | BiPi |
+|----------|------|
+| NFC figurine (~£15 each) | NFC card ($5-25 each) |
+| Place on box → story plays | Tap to BiPi → domain activates |
+| Audio content on figurine | Geometric content on card |
+| Collection on a shelf | Collection in a binder |
+| Child picks the figurine | Child picks the card |
+| WiFi for first download | **Zero-port — works from factory** |
+| One figurine = one story | One card = one domain/perspective |
+| ~£80 starter + £15/figurine | ~$50 starter + $5-25/card |
+
+The key Toniebox insight: **children WANT the collection.** The figurines
+are not a burden — they are treasured objects. Each one has identity and
+meaning. The child associates the physical object with the experience.
+
+BiPi cards can be the same. Each card is a physical anchor to a domain.
+"This is my Law card." "This is my Guitar card." "This is my Hindi card."
+
+### 15.2 The BiPi Knowledge Binder
+
+```
+┌─────────────────────────────────────────────────┐
+│  BiPi Knowledge Binder                           │
+│                                                   │
+│  ┌───────────────────────────────────────────┐   │
+│  │ [YOUR CARD] — always in front slot         │   │
+│  ├───────────────────────────────────────────┤   │
+│  │ TAB: Music                                 │   │
+│  │   Guitar (Standard E) ·····················│   │
+│  │   Piano ···································│   │
+│  │   Ukulele ·································│   │
+│  ├───────────────────────────────────────────┤   │
+│  │ TAB: History                               │   │
+│  │   USA ·····································│   │
+│  │   UK ······································│   │
+│  │   World ···································│   │
+│  ├───────────────────────────────────────────┤   │
+│  │ TAB: Law                                   │   │
+│  │   ECHR ····································│   │
+│  │   Geneva Conventions ······················│   │
+│  │   EU AI Act ·······························│   │
+│  ├───────────────────────────────────────────┤   │
+│  │ TAB: Religion | Culture | Science |        │   │
+│  │      Language | News | Economics           │   │
+│  └───────────────────────────────────────────┘   │
+│                                                   │
+│  Holds up to 52 cards (one per week for a year)  │
+│  Tabbed by domain. YOUR CARD in front.           │
+│  Each card: printed label + domain + date.       │
+│  Price: $25                                       │
+└─────────────────────────────────────────────────┘
+```
+
+### 15.3 The Encyclopaedia Britannica Model
+
+Encyclopaedia Britannica was a set of physical volumes on a shelf.
+Each volume covered a domain. You pulled the volume, opened it, read it.
+The physical act of selecting the volume WAS the search query.
+
+BiPi Knowledge Binder is the same model, compressed:
+- 52 NFC cards replace 32 volumes
+- Each card = one domain or sub-domain
+- Pull the card, tap to BiPi, the domain activates
+- The binder on the shelf IS the library
+- The card in the child's hand IS the query
+
+But unlike Britannica:
+- Updates arrive as new cards (not new volumes)
+- Rewritable cards mean the binder doesn't grow forever
+- Any card can be shared, lent, donated
+- The content is generated from geometry, not stored as text
+- The 1/16 is tagged: "this is one perspective, others exist"
+
+### 15.4 How Children Use It
+
+```
+Morning:
+  Child pulls "Language — Spanish" card from binder
+  Taps to BiPi
+  "Buenos días! Let's practice vowels today."
+  ΔS: 0.46 | Domain: Language (Spanish)
+
+After school:
+  Child pulls "Music — Guitar" card
+  Taps to BiPi
+  "Show me the G chord in standard tuning"
+  ΔS: 0.68 | Domain: Music (Guitar, Standard E)
+
+Homework:
+  Child pulls "History — UK" card
+  Taps to BiPi
+  "Tell me about the Magna Carta"
+  ΔS: 0.55 | Domain: History (UK, Common Law origins)
+
+  "Now show me from the barons' perspective"
+  [perspective switches, ΔS adjusts, gap tagged]
+
+Bedtime:
+  Child puts all cards back in binder
+  Places BiPi on NFC charging pad
+  Solar panel on window charges overnight
+  ΔS gauge shows: 0.00 | Standby | Gap: 1/16 — you are the observer
+```
+
+### 15.5 Card Trading and Social Learning
+
+Children trade cards. "I'll swap my Music card for your Space card."
+Each swap is a bounded exchange — both children gain a domain, both
+lose one temporarily. The social dynamic teaches: knowledge is
+shareable, perspectives are exchangeable, and every trade has a 1/16.
+
+**Classroom model:**
+- Teacher has the complete binder
+- "Today we're doing History. Pass the USA card around."
+- Each child taps. 30 BiPis updated. Card returns to teacher.
+- Next lesson: "Now Law. Pass the ECHR card."
+
+**Library model:**
+- Library has a lending binder (like DVD lending)
+- Child borrows "World Religions" card for a week
+- Returns it. Next child borrows it.
+- The card is not consumed — it's geometry, not data
+
+### 15.6 The Complete Product Family
+
+| Product | Price | What | For whom |
+|---------|-------|------|----------|
+| **BiPi** (device + solar + pad + 2 cards) | $50 | The computer | Everyone |
+| **Knowledge Binder** (holds 52 cards, tabbed) | $25 | The library | Collectors, families |
+| **Starter Card Set** (8 domain cards) | $30 | One card per domain | New users |
+| **BiPi Writer** (USB NFC programmer) | $15 | Home card writer | Power users, schools |
+| **Knowledge Post** (subscription, by mail) | $3-8/month | Fresh cards | Subscribers |
+| **Specialty Cards** (professional, verbatim) | $5-25 | Exact legal/medical | Professionals |
+| **Rewritable Card Pack** (3 blank cards) | $5 | For Writer users | Writers, sharers |
+| **BiPi Library App** (desktop software) | Free | Manages + writes | Everyone with Writer |
+
+### 15.7 Revenue Model
+
+```
+Year 1 projections (per 10,000 users):
+  Device sales:       10,000 × $50  = $500,000
+  Binder sales:        5,000 × $25  = $125,000
+  Starter sets:        8,000 × $30  = $240,000
+  Writer sales:        3,000 × $15  =  $45,000
+  Subscriptions:       4,000 × $60/yr= $240,000
+  Specialty cards:     2,000 × $15  =  $30,000
+  ─────────────────────────────────────────────
+  Total Year 1:                      $1,180,000
+
+  Cost of goods (est. 40%):          ($472,000)
+  Gross margin:                       $708,000
+
+  Sustainable at 10,000 users.
+  Profitable at 50,000 users.
+  World-changing at 1,000,000 users.
+```
+
+---
+
 *LLMs build the geometry. NFC cards deliver it. BiPi generates from it.*
 *The building never visits the quarry. The stone comes to it.*
+*The child holds the card. The card holds the geometry. The geometry holds the truth.*
 *Build truth, not hallucination. Build with Solace.*
