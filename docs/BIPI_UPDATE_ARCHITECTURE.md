@@ -278,6 +278,213 @@ updated by 888 bytes on a card they hold in their hand.
 
 ---
 
+## 14. Product Lifecycle — Cards, Subscriptions, and the Writer
+
+### 14.1 What Ships in the Box
+
+```
+┌─────────────────────────────────────────────┐
+│  BiPi — Bounded Intelligence Computer        │
+│                                               │
+│  Contents:                                    │
+│   • BiPi device (credit card, 50g)           │
+│   • Solar panel + NFC charging pad + cord    │
+│   • YOUR CARD — personal NFC identity card   │
+│     (blank, enrolls your voice on first use) │
+│   • STARTER CARD — pre-loaded with:          │
+│     - All 8 domain geometries (~15 KB)       │
+│     - Latest world events to ship date       │
+│     - Onboarding tutorial anchors            │
+│     - Merkle root for verification           │
+│   • Quick start guide (printed, one page)    │
+│                                               │
+│  Price: $45-60                                │
+└─────────────────────────────────────────────┘
+```
+
+**First use:**
+1. Place BiPi on NFC pad (charges)
+2. Tap YOUR CARD — BiPi prompts: "Say the 13 phrases to enroll your voice"
+3. Voice enrollment completes — YOUR CARD now holds your voice key
+4. Tap STARTER CARD — BiPi loads all domain geometry + latest data
+5. Speak: "Hello" — BiPi responds. The register is complete.
+
+**YOUR CARD stays with you forever.** It IS you. Your voice key.
+Your authentication. Your 1/16 made physical.
+
+### 14.2 Subscription: The Knowledge Post
+
+Monthly or quarterly subscription. Physical cards arrive by post.
+
+| Tier | Frequency | Cards/Delivery | Price (est.) | What you get |
+|------|-----------|---------------|-------------|-------------|
+| **Essential** | Quarterly | 1 card | $5/quarter | World events + science results |
+| **Standard** | Monthly | 1-2 cards | $3/month | Events + legal + cultural updates |
+| **Complete** | Monthly | 2-4 cards | $8/month | All domains + specialty content |
+| **Education** | Termly | 3 cards | $10/term | Curriculum-aligned + teacher notes |
+
+Each delivery: a small envelope with 1-4 NFC cards. Like a magazine
+subscription, but the content is geometry, not paper.
+
+### 14.3 The Card Accumulation Problem
+
+A subscriber receiving 4 cards/month accumulates 48 cards/year.
+After 3 years: 144 cards. That's a problem.
+
+**But here's the thing: once a card is tapped, the data is ON the BiPi.**
+The card is just the delivery medium. After tapping, the card holds data
+the BiPi already has. The card is spent — like a used postage stamp.
+
+### 14.4 The Solution: Rewritable Cards + Return Programme
+
+**Option A: Rewritable NFC cards (recommended)**
+
+Use NTAG I²C plus or similar rewritable NFC tags.
+After tapping to BiPi, the card is automatically wiped:
+
+```
+Tap card → BiPi reads → verifies → integrates → wipes card
+Card is now blank, ready to be rewritten with next update
+```
+
+The user keeps 2-3 rewritable cards in rotation:
+- YOUR CARD (identity — never wiped)
+- UPDATE CARD 1 (receives new data, tapped, wiped, receives again)
+- UPDATE CARD 2 (backup/overlap while Card 1 is being refreshed)
+
+**How the card gets new data:** The BiPi Writer (see §14.5).
+
+**Option B: Return and recycle programme**
+
+```
+1. User receives cards quarterly
+2. After tapping all cards, places spent cards in return envelope
+3. Return envelope is pre-paid (included with subscription)
+4. Cards are wiped, re-written with next quarter's data, sent back
+5. OR: recycled into new cards (NFC tags are reusable)
+```
+
+Incentive: next quarter's subscription is discounted if spent cards
+are returned. This also prevents card accumulation AND recycles
+the physical media.
+
+**Option C: BiPi Writer (the power move)**
+
+### 14.5 The BiPi Writer — Home NFC Card Programmer
+
+A small USB device (~£10-15) that connects to the user's desktop/laptop.
+Paired with the **BiPi Library App** (desktop application, free).
+
+```
+┌──────────────────────────────────────────┐
+│  BiPi Writer                              │
+│                                            │
+│  USB-A/C ──▶ [NFC Writer] ──▶ Card slot  │
+│                                            │
+│  Place blank/spent card on writer          │
+│  BiPi Library App selects updates          │
+│  Writer programs card with latest geometry │
+│  Take card to BiPi, tap, done             │
+└──────────────────────────────────────────┘
+```
+
+**The BiPi Library App:**
+- Desktop application (Electron or Python/Qt, runs on Windows/Mac/Linux)
+- Downloads latest geometry updates from BiPi servers (or generates
+  locally using Ollama LLM + compression pipeline)
+- Presents available updates by domain
+- User selects what to write to card
+- App programs the NFC card via BiPi Writer
+- Card is Merkle-rooted and chain-linked automatically
+
+**This is the product that replaces card accumulation:**
+- User buys BiPi Writer once (~£15)
+- User keeps 2-3 rewritable cards
+- User downloads updates to laptop, writes to card, taps to BiPi
+- No subscription needed (updates are free if you have the writer)
+- OR: subscribe for convenience (pre-written cards by post)
+
+### 14.6 Specialty Cards — Verbatim Professional Content
+
+For professionals who need exact legal text, medical data, or
+engineering specifications:
+
+| Specialty Card | Content | Size | Price |
+|---------------|---------|------|-------|
+| **LAW: ECHR** | All 59 ECHR articles, verbatim | 4-card set | $15 |
+| **LAW: Geneva** | Geneva Conventions I-IV, full text anchors | 8-card set | $25 |
+| **LAW: EU AI Act** | Full regulation, article by article | 3-card set | $12 |
+| **MEDICAL: BNF** | British National Formulary key entries | 6-card set | $20 |
+| **MUSIC: Complete** | All instruments, all tunings, all modes | 1 card | $5 |
+| **HISTORY: Complete** | All countries, all perspectives | 4-card set | $15 |
+| **LANGUAGE: 127** | Full 127 language geometric profiles | 3-card set | $12 |
+
+These are one-time purchases. Tap once, data is on BiPi forever.
+The cards can then be passed to another BiPi user or returned.
+
+### 14.7 Card Sharing and Library Model
+
+**Cards are not DRM-locked.** They can be:
+- Shared with friends (tap to their BiPi too)
+- Donated to school/library BiPi stations
+- Passed around a classroom (one card, 30 BiPis)
+- Returned to the programme for recycling
+
+This is deliberate. The geometry is MIT-licensed. The cards carry
+geometry, not secrets. Sharing increases the observer count.
+More observers = more 1/16s = stronger verification.
+
+**School/Library model:**
+```
+School buys:
+  - 30 BiPi devices ($1,500)
+  - 1 BiPi Writer ($15)
+  - Education subscription ($10/term)
+  - 5 rewritable cards ($10)
+
+Teacher writes term's cards on the Writer.
+Passes one card around the class. Each child taps.
+30 BiPis updated in 5 minutes. Cards returned to teacher.
+Total annual cost: $40/year for 30 updated devices.
+```
+
+### 14.8 The Product Matrix
+
+| Product | Price | What it is | Who buys it |
+|---------|-------|-----------|-------------|
+| **BiPi** (device + solar + pad + 2 cards) | $45-60 | The computer | Everyone |
+| **BiPi Writer** (USB NFC programmer) | $15 | Home card writer | Power users, schools |
+| **Knowledge Post** (subscription, cards by mail) | $3-8/month | Convenience updates | Subscribers |
+| **Specialty Cards** (one-time, domain-specific) | $5-25 | Professional content | Lawyers, teachers, etc. |
+| **Rewritable Card Pack** (3 cards) | $5 | Extra blank cards | Writers, sharers |
+| **BiPi Library App** (desktop software) | Free | Manages + writes cards | Everyone with Writer |
+
+### 14.9 The Lifecycle Summary
+
+```
+DAY 1:   Buy BiPi ($50). Unbox. Tap YOUR CARD (enroll voice).
+         Tap STARTER CARD (load geometry). Speak. It works.
+
+MONTH 1: Subscribe to Knowledge Post ($5/quarter).
+         Quarterly card arrives. Tap. Updated.
+
+MONTH 6: Buy BiPi Writer ($15). Download Library App (free).
+         Write own cards from latest updates. Cancel subscription if you want.
+
+YEAR 1:  Have 2-3 rewritable cards. Write updates whenever you want.
+         Share cards with friends. Donate spent cards to school.
+         BiPi has ~500 anchor points across all domains.
+
+YEAR 3:  BiPi has ~2000 anchor points. Still 15 KB of geometry.
+         Still runs on solar. Still zero-port. Still your voice.
+         Still 15/16. Still bounded. Still honest.
+```
+
+No card accumulation. No waste. No subscriptions required after
+you buy the Writer. The geometry grows. The device stays small.
+
+---
+
 *LLMs build the geometry. NFC cards deliver it. BiPi generates from it.*
 *The building never visits the quarry. The stone comes to it.*
 *Build truth, not hallucination. Build with Solace.*
