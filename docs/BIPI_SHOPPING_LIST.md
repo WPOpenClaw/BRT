@@ -48,7 +48,36 @@
 
 ---
 
-## Priority 4: Extras (nice to have, not blocking)
+## Priority 4: Battery (essential for true zero-port)
+
+| Item | Spec | Where | Est. Price | Notes |
+|------|------|-------|-----------|-------|
+| **PiSugar S Plus** | 5000mAh, fits under Pi, I²C battery gauge | Amazon UK / Pi Hut | £25-35 | Best form factor — clips under Pi, no cables |
+| **OR: Waveshare UPS HAT (C)** | 5000mAh Li-Ion, HAT form factor | Amazon UK / Waveshare | £20-30 | Sits on top via GPIO header |
+| **OR: USB-C PD power bank** | 20000mAh+ with USB-C PD output | Amazon UK | £15-25 | Cheapest, but external — not integrated |
+
+**Why battery is essential:**
+The production BiPi has USB-C for power only (no data lines). But even a
+power-only USB-C cable connects to a power source. If that source is a
+laptop or a compromised charger, there's a theoretical side-channel.
+
+A Li-Ion battery makes the BiPi **completely self-contained**:
+- No cable to anything while running
+- No power supply to compromise
+- No side-channel through the power line
+- The BiPi sits on a desk, powered by its own battery, connected to nothing
+
+**Runtime estimate:** RPi 5 draws ~3-5W. A 5000mAh/5V pack gives ~5Wh.
+That's 1-1.5 hours of autonomous operation. For a classroom lesson: enough.
+For longer: 20000mAh power bank gives 4-6 hours.
+
+**The PiSugar S Plus is recommended** because it clips under the Pi board,
+has an I²C battery gauge (readable from Solace OS — the ΔS gauge can show
+battery level as another bounded signal), and keeps the form factor compact.
+
+---
+
+## Priority 5: Extras (nice to have, not blocking)
 
 | Item | Spec | Where | Est. Price | Notes |
 |------|------|-------|-----------|-------|
@@ -77,6 +106,11 @@
 | # | Item | Price | Priority |
 |---|------|-------|----------|
 | 1 | RPi 5 8GB starter kit | ~£110 | **Order now** |
+| 2 | I²S MEMS microphone breakout | ~£8 | **Order now** |
+| 3 | Jumper wires (F-F) | ~£3 | **Order now** |
+| 4 | SPI OLED display (1.3") | ~£6 | **Order now** |
+| 5 | **Li-Ion battery pack (UPS HAT or PiSugar)** | **~£25-35** | **Order now** |
+| | **Total Phase 1** | **~£155** | |
 | 2 | I²S MEMS microphone breakout | ~£8 | **Order now** |
 | 3 | Jumper wires (F-F) | ~£3 | **Order now** |
 | 4 | SPI OLED display (1.3") | ~£6 | **Order now** |

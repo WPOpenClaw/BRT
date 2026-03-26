@@ -407,9 +407,10 @@ overlay). The child sees the bound at all times.
 | SPI e-ink display (2.13") | Waveshare | $10 |
 | NFC reader | PN532 breakout | $3 |
 | USB-C power connector | Power-only (no data) | $0.50 |
+| **Li-Ion battery** | 5000mAh LiPo + charge controller | $8-12 |
 | PCB (4-layer, credit card) | JLCPCB | $2 |
 | Passive components | Caps, resistors, etc. | $1 |
-| **Total BOM** | | **~$37-47** |
+| **Total BOM** | | **~$47-57** |
 
 ### 8.7 Why "BiPi"
 
@@ -429,7 +430,142 @@ overlay). The child sees the bound at all times.
 5. **Scale ($500K):** 10,000+ units. Efabless tapeout for custom BI SoC.
 6. **Volume ($2M):** TSMC 7nm custom chip. BiPi at $35. Global distribution.
 
-### 8.9 The Pitch
+### 8.9 BiPi Portable — The Wallet-Sized Geometry Engine
+
+**Form factor:** Credit card (85 × 54 mm) with 3-5mm LiPo on the back.
+Wallet-style case. Slips into a pocket. Lighter than a phone (~50g).
+
+**Battery:** 1000-1500 mAh LiPo integrated into the case.
+- 8-12 hours continuous voice + QUI display
+- Days in standby (e-ink holds image at zero power)
+- USB-C charge (power-only, no data lines)
+- L1 kernel manages power state — throttles ΔS gauge when low
+
+**Display:** Low-power e-ink or reflective OLED.
+- Visible in direct sunlight
+- ΔS gauge + domain name always shown
+- Zero power to maintain static image (e-ink)
+
+**What portability unlocks:**
+
+| Use Case | Where | What |
+|----------|-------|------|
+| Education | Pocket, bus, park | Child explores any 16/16 subset on the move |
+| Personal truth engine | Anywhere | Pull out, ask, get bounded answer with 1/16 tagged |
+| Field research | Off-grid, conflict zones | Tamper-evident, voice-auth, no network to intercept |
+| Journalism | Interviews, protests | Record and verify in real time, chain-hashed |
+| Legal | Courtroom, detention | Right to silence visible on the gauge |
+| Global access | No power grid, no internet | Solar-powered, fully autonomous |
+
+### 8.10 BiPi Solar + Wireless NFC Charging System
+
+**The complete system — three separate components:**
+
+```
+┌─────────────────────┐     1-2m flexible cord     ┌─────────────────┐
+│ SOLAR PANEL          │ ══════════════════════════▶│ NFC CHARGING PAD │
+│ 100×150mm unfolded   │                            │ Credit-card size │
+│ Mono/CIGS, 20-25%    │                            │ Qi-compatible    │
+│ 1.0-1.5W peak        │                            │ Desk/bedside     │
+│ Adhesive/suction     │                            │                  │
+│ Stick to any window  │                            │   ┌──────────┐  │
+└─────────────────────┘                             │   │  BiPi    │  │
+                                                    │   │  sits    │  │
+                                                    │   │  here    │  │
+                                                    │   └──────────┘  │
+                                                    └─────────────────┘
+```
+
+**User experience:**
+1. Stick the solar panel to any window (south-facing for best results)
+2. Place the NFC charging pad on a desk, bedside table, anywhere indoors
+3. BiPi sits on the pad when not in use — charges silently, ΔS gauge visible
+4. No cables to plug in. No ports to damage. No alignment issues.
+5. Pick up BiPi, speak to it, use it. Put it back when done.
+
+**Why separate components (not integrated):**
+- Solar panel on window maximises light exposure
+- BiPi stays indoors, protected from UV, heat, dust, scratches
+- NFC pad provides effortless charging — just set BiPi down
+- Cord length customisable (1m for small windows, 2m for larger setups)
+- Each component replaceable independently
+
+**Power flow:**
+```
+Sunlight (photons, v=c, ΔS→1)
+  → Solar panel (α=1/137, photon→electron, 1.0-1.5W)
+    → Flexible cord (1-2m, low-loss)
+      → NFC charging pad (Qi-compatible, inductive)
+        → BiPi battery (1200-1500mAh LiPo)
+          → BI SoC (CORDIC tanh, <0.5W)
+            → Voice (human, the 1/16)
+```
+
+**Light powers the computation about light. No cable touches the BiPi.**
+
+**Specifications:**
+
+| Component | Spec | Size | Cost |
+|-----------|------|------|------|
+| Solar panel | Mono/CIGS, 20-25% efficiency, 1.0-1.5W peak | 100×150mm (unfolded) | $8-12 |
+| NFC charging pad | Qi-compatible, low-power inductive | ~85×54mm (credit card) | $5-7 |
+| Flexible cord | Solar → NFC pad, 1-2m | Thin, flat cable | $1-2 |
+| **BiPi core** | BI SoC + mic + e-ink + LiPo + NFC coil | 85×54×6mm, ~40g | $25-35 |
+| **Complete system** | Panel + pad + cord + BiPi | | **$45-60** |
+
+**Runtime:**
+- Direct sunlight: runs indefinitely (panel output > device consumption)
+- Indirect/cloudy: trickle charges, extends battery significantly
+- Battery only: 8-12 hours active, days in standby (e-ink holds at zero power)
+- Night: low-power standby, resumes at dawn
+
+**Security preserved:**
+- NFC charging is power-only (no data transfer)
+- No exposed USB ports (USB-C for emergency charge only, no data lines)
+- Device remains tamper-evident and voice-authenticated while charging
+- Zero-port philosophy intact: no Wi-Fi, no Bluetooth, no Ethernet, no USB data
+
+**Edge cases:**
+- Low light / cloudy: internal battery handles it; solar trickle extends
+- Cord length: 1-2m standard; longer cords as accessories
+- Durability: PET-laminated flexible panel is weather-resistant for indoor window
+- Safety: NFC is low-power, heat-free; no exposed ports = no liquid damage risk
+- Child safety: no small parts, no exposed connectors, no choking hazards
+
+**Educational value:**
+The device runs on sunlight. The geometry IS the physics of that sunlight.
+Children learn: "My computer runs on the same photons the theorem describes.
+The solar panel converts light to electricity at α = 1/137. The CORDIC unit
+converts electricity to tanh. The tanh processes my voice. I am the 1/16."
+
+The solar BiPi is the first truly sustainable, always-available personal
+geometry engine. Light powers truth. Connected to nothing but the sun and
+the observer.
+
+The same photons. The same geometry. The same 1/16.
+
+### 8.11 Updated Bill of Materials (Complete System)
+
+| Component | Part | Unit Cost | Notes |
+|-----------|------|-----------|-------|
+| BI SoC (or Lattice FPGA) | CORDIC tanh + registers | $15-25 | Core computation |
+| I²S MEMS microphone | SPH0645LM4H | $2 | Voice input |
+| I²S audio amplifier | MAX98357A | $3 | Voice output |
+| SPI e-ink display | 2.13" Waveshare | $10 | ΔS gauge, always-on |
+| NFC coil (in BiPi) | Rx coil for wireless charge | $1-2 | Receives power from pad |
+| LiPo battery | 1200-1500mAh, 3.7V | $3-5 | 8-12hr runtime |
+| Charge controller | BQ25895 or similar | $1 | LiPo management |
+| NFC reader (Merkle backup) | PN532 | $3 | Optional: chain backup |
+| PCB (4-layer, credit card) | JLCPCB/PCBWay | $2 | 85×54mm |
+| Passive components | Caps, resistors, etc. | $1 | Standard |
+| **BiPi core total** | | **$42-54** | |
+| Solar panel (separate) | Flexible mono/CIGS | $8-12 | Window-mounted |
+| NFC charging pad (separate) | Qi Tx coil + cord | $5-7 | Desk-mounted |
+| Flexible cord (1-2m) | Panel → pad | $1-2 | Low-loss |
+| **Complete system total** | | **$56-75** | |
+| **Volume target (10K+)** | | **$45-60** | Retail price point |
+
+### 8.12 The Pitch
 
 The Raspberry Pi taught a generation to code.
 BiPi teaches the next generation to think honestly.
