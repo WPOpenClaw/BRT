@@ -407,9 +407,10 @@ overlay). The child sees the bound at all times.
 | SPI e-ink display (2.13") | Waveshare | $10 |
 | NFC reader | PN532 breakout | $3 |
 | USB-C power connector | Power-only (no data) | $0.50 |
+| **Li-Ion battery** | 5000mAh LiPo + charge controller | $8-12 |
 | PCB (4-layer, credit card) | JLCPCB | $2 |
 | Passive components | Caps, resistors, etc. | $1 |
-| **Total BOM** | | **~$37-47** |
+| **Total BOM** | | **~$47-57** |
 
 ### 8.7 Why "BiPi"
 
