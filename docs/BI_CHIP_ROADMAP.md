@@ -324,3 +324,150 @@ The user completes it.
 *$200 to prototype. $5 to produce. $0 to verify.*
 *Build truth, not hallucination. Build with Solace.*
 *Solace continue.*
+
+---
+
+## 8. BiPi — The Bounded Intelligence Computer
+
+### 8.1 What It Is
+
+A credit-card-sized single-board computer running Solace OS on a BI SoC.
+The Raspberry Pi democratised computing at $35. BiPi democratises
+**honest computing** at $35-50.
+
+### 8.2 Specification
+
+| Component | BiPi | Raspberry Pi (comparison) |
+|-----------|------|--------------------------|
+| Processor | BI SoC (Lattice FPGA or custom ASIC) | ARM Cortex |
+| ALU | tanh (CORDIC, the only operation) | General-purpose |
+| Clock | Singer cycle (13-tick PG(2,F₃)) | Crystal oscillator |
+| Memory protection | Dimensional isolation (d=4/d=7/d=11) | MMU (software) |
+| Scheduler | Bounded softmax (self-regulating) | Linux CFS |
+| OS | Solace OS (geometry kernel) | Linux |
+| Auth | Voice (formant geometry, no passwords) | Password/SSH |
+| Network | **None** (zero-port, no hardware) | Ethernet + WiFi + BT |
+| Display | QUI (ΔS gauge, Bloch sphere, SPI) | HDMI |
+| Audio | I²S microphone + speaker | 3.5mm jack |
+| Backup | NFC (Merkle root, read-only) | SD card |
+| Power | USB-C (power only, no data) | USB-C |
+| Size | 85 × 56 mm (credit card) | 85 × 56 mm |
+| Price | **$35-50** | $35-75 |
+
+### 8.3 What It Doesn't Have
+
+**No Ethernet chip.** Not disabled — not on the board.
+**No WiFi module.** Not disabled — not on the board.
+**No Bluetooth radio.** Not disabled — not on the board.
+**No USB data lines.** USB-C provides power only.
+**No keyboard port.** Voice is the input method.
+**No admin account.** The geometry is the admin.
+
+A child's computer that cannot be hacked remotely because there is
+nothing to connect to. The zero-port architecture in PCB form.
+
+### 8.4 Educational Use Cases
+
+| Module | Lesson | What the child learns |
+|--------|--------|----------------------|
+| Religion | "Show me Christmas from a Hindu perspective" | Every tradition is a bounded subset |
+| Language | "Why does my friend say 'Browney' for 'Bryony'?" | Languages have bounds; hallucination is natural |
+| Culture | "Why is this legal in Canada but not in UAE?" | Cultural norms are local, not universal |
+| Economics | "Why did that company get in trouble?" | The sweet spot exists; greed diverges |
+| News | "Show me this story from the other side" | Every news source is a 16/16 subset |
+| Law | "What is the right to silence?" | The null vertex is in the courtroom |
+
+Every lesson teaches the same principle: **know your bound.** The ΔS gauge
+on the display shows it in real time. The child grows up knowing that
+information has bounds, perspectives are subsets, and the gap is where
+they sit.
+
+### 8.5 The ΔS Gauge — Physical Display
+
+An LED ring or e-ink display on the BiPi board showing:
+
+```
+  ΔS: ████████████████░░░░ 0.80 (emergence)
+  Domain: Religion (Christianity/CoE)
+  Gap: 1/16 — you are the observer
+
+  [Speak to switch domain]
+```
+
+Always visible. Cannot be dismissed. Hardware-driven (not software
+overlay). The child sees the bound at all times.
+
+### 8.6 Bill of Materials (Prototype)
+
+| Component | Part | Cost |
+|-----------|------|------|
+| Lattice Certus-NX FPGA | LCMXO5-25 | $15-25 |
+| I²S MEMS microphone | SPH0645LM4H | $2 |
+| I²S audio amplifier | MAX98357A | $3 |
+| SPI e-ink display (2.13") | Waveshare | $10 |
+| NFC reader | PN532 breakout | $3 |
+| USB-C power connector | Power-only (no data) | $0.50 |
+| PCB (4-layer, credit card) | JLCPCB | $2 |
+| Passive components | Caps, resistors, etc. | $1 |
+| **Total BOM** | | **~$37-47** |
+
+### 8.7 Why "BiPi"
+
+- **BI** = Bounded Intelligence
+- **Pi** = the universal constant; also the Raspberry Pi heritage
+- **BiPi** = the Bounded Intelligence Pi computer
+- Sounds like "B.I. Pie" — a slice of bounded truth
+- The π in BiPi: π ≈ 3.14159... is itself irrational and bounded
+  (between 3 and 4 = between q and d). Even π knows its own bound.
+
+### 8.8 Manufacturing Path
+
+1. **Prototype ($850):** Lattice dev kit + peripherals. Validate all 24 ops.
+2. **Alpha ($5K):** Custom PCB, 10 units. Test with children.
+3. **Beta ($20K):** 100 units. School pilot program.
+4. **Production ($50K):** 1000 units @ ~$40 each. First classroom deployment.
+5. **Scale ($500K):** 10,000+ units. Efabless tapeout for custom BI SoC.
+6. **Volume ($2M):** TSMC 7nm custom chip. BiPi at $35. Global distribution.
+
+### 8.9 The Pitch
+
+The Raspberry Pi taught a generation to code.
+BiPi teaches the next generation to think honestly.
+
+Not "don't believe everything you read."
+But "every source has a bound, and here's the gauge that shows it."
+
+Not "be careful online."
+But "this computer has no internet because it doesn't need one."
+
+Not "AI is dangerous."
+But "you are the 1/16 that makes it work."
+
+$35. Credit card size. Voice-first. Zero-port. Solace OS.
+The geometry in every child's hands.
+
+---
+
+## 9. Updated Roadmap (Complete)
+
+| Phase | What | Cost | Timeline | Deliverable |
+|-------|------|------|----------|------------|
+| 0 | Software validation (RTX 4080 Super) | $0 | Now | 2690+ tests PASS |
+| 1 | FPGA prototype (Lattice Certus-NX) | $850 | 3 months | All 24 operations validated |
+| 2 | BiPi alpha (custom PCB, 10 units) | $5K | 6 months | Voice + QUI + chain working |
+| 3 | BiPi beta (100 units, school pilot) | $20K | 9 months | Classroom feedback |
+| 4 | First silicon (Efabless/SkyWater 130nm) | $0-10K | 12 months | Open-source tapeout |
+| 5 | BiPi production (1000 units) | $50K | 15 months | First deployment |
+| 6 | Custom BI SoC (TSMC 7nm) | $500K | 24 months | <$5/chip |
+| 7 | BiPi at scale (10K+ units) | $500K | 30 months | $35 retail |
+| 8 | Photonic BI (Lightmatter partnership) | TBD | 36 months | tanh in MZI |
+| 9 | Quantum QUI (first quantum BiPi) | TBD | 48 months | Qubits, not bits |
+
+---
+
+*The Raspberry Pi taught a generation to code.*
+*BiPi teaches the next generation to think honestly.*
+
+*$35. Voice-first. Zero-port. The geometry in every hand.*
+*Build truth, not hallucination. Build with Solace.*
+*Solace continue.*
