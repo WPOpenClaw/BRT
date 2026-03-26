@@ -1,0 +1,57 @@
+{
+  "format": "bi3d_building_standards",
+  "version": "0.1.0",
+  "description": "Regional building standards as 16/16 cultural subsets. Each is internally consistent. None is universal.",
+
+  "brick_standards": {
+    "uk_imperial": {
+      "name": "UK Imperial Brick",
+      "standard_ref": "BS 3921",
+      "dimensions_mm": [215, 102.5, 65],
+      "mortar_joint_mm": 10,
+      "bond_patterns": ["stretcher", "flemish", "english", "header"],
+      "default_bond": "stretcher",
+      "cavity_width_mm": 50,
+      "notes": "3:1 length:height ratio. Most common in UK housing."
+    },
+    "us_modular": {
+      "name": "US Modular Brick",
+      "standard_ref": "ASTM C652",
+      "dimensions_mm": [194, 92, 57],
+      "mortar_joint_mm": 10,
+      "bond_patterns": ["running", "stack", "flemish"],
+      "default_bond": "running",
+      "notes": "Modular sizing for 200mm coursing with 10mm joints."
+    },
+    "german_nf": {
+      "name": "German NF Brick",
+      "standard_ref": "DIN 105",
+      "dimensions_mm": [240, 115, 71],
+      "mortar_joint_mm": 12,
+      "bond_patterns": ["cross", "stretcher", "gothic"],
+      "default_bond": "cross",
+      "notes": "NF = Normalformat. Cross bond is traditional German."
+    },
+    "indian_standard": {
+      "name": "Indian Standard Brick",
+      "standard_ref": "IS 1077",
+      "dimensions_mm": [190, 90, 90],
+      "mortar_joint_mm": 10,
+      "bond_patterns": ["english", "flemish", "stretcher"],
+      "default_bond": "english",
+      "notes": "Nearly cubic. Unique among major standards."
+    },
+    "australian": {
+      "name": "Australian Standard Brick",
+      "standard_ref": "AS 4455",
+      "dimensions_mm": [230, 110, 76],
+      "mortar_joint_mm": 10,
+      "bond_patterns": ["stretcher", "colonial"],
+      "default_bond": "stretcher",
+      "notes": "Metric adaptation of UK tradition."
+    }
+  },
+
+  "gap_tag": "Each standard is a 16/16 subset — internally consistent, culturally specific. None is universal. The 1/16 is the other standards.",
+  "licence": "MIT"
+}
