@@ -1,0 +1,67 @@
+{
+  "format": "bi3d_atmosphere_library",
+  "version": "0.1.0",
+  "name": "Sky and Atmosphere — Rendered from Physics",
+  "description": "Sky colour, clouds, stars, moon — all computed from the same functions in vr_engine.py. No skybox textures needed.",
+
+  "sky_model": {
+    "daytime": {
+      "colour": "rayleigh_scatter(wavelength, altitude) for each pixel",
+      "sun_disc": "planck_colour_temperature(5778) with limb darkening = sech²(angle_from_centre)",
+      "horizon_gradient": "tanh(elevation_angle / atmosphere_thickness)",
+      "note": "Blue sky = Rayleigh 1/λ⁴. Already in vr_engine.py."
+    },
+    "sunset_sunrise": {
+      "colour": "rayleigh_scatter with long path length → red/orange dominates",
+      "cloud_illumination": "planck_colour_temperature(3000-4000) from below",
+      "note": "Same function, different path length. No separate sunset shader."
+    },
+    "night": {
+      "stars": "planck_colour_temperature(star_temp) for each visible star",
+      "moon": "reflected_sun * fresnel_reflectance(lunar_surface, angle) * phase_fraction",
+      "milky_way": "aggregate rayleigh_scatter of distant stars",
+      "note": "Stars are blackbody points. Moon is reflected Planck. Same functions."
+    }
+  },
+
+  "cloud_model": {
+    "type": "volumetric_tanh",
+    "density": "tanh(moisture * altitude_factor * turbulence)",
+    "opacity": "incense_fog_density(path_length, cloud_density)",
+    "colour": "planck_colour_temperature(sun_temp) * scatter_factor",
+    "shadow": "shadow_intensity(sun_angle, cloud_base_normal)",
+    "types": {
+      "cumulus": {"base_m": 2000, "density": 0.6, "turbulence": 0.8},
+      "stratus": {"base_m": 1000, "density": 0.3, "turbulence": 0.1},
+      "cirrus": {"base_m": 8000, "density": 0.1, "turbulence": 0.3},
+      "desert_clear": {"base_m": 5000, "density": 0.02, "turbulence": 0.05}
+    },
+    "note": "Clouds use the SAME incense_fog_density function from vr_engine.py. Fog in a temple and clouds in the sky are the same equation at different scales."
+  },
+
+  "atmospheric_effects": {
+    "haze": "tanh(distance_km * humidity * dust_density)",
+    "dust_storm": "tanh(wind_speed * dust_concentration * distance)",
+    "aurora": "emission_lines at specific wavelengths (O: 557nm green, N: 630nm red)",
+    "rainbow": "stained_glass_dispersion applied to water droplets at 42° angle",
+    "note": "Rainbow uses the same dispersion function as stained glass in the cathedral. Same physics, different medium."
+  },
+
+  "time_of_day_presets": {
+    "dawn":    {"hour": 6,  "sun_elevation": -2, "colour_temp": 2500, "sky_state": "orange_horizon"},
+    "morning": {"hour": 9,  "sun_elevation": 30, "colour_temp": 5000, "sky_state": "blue"},
+    "noon":    {"hour": 12, "sun_elevation": 60, "colour_temp": 5778, "sky_state": "bright_blue"},
+    "afternoon": {"hour": 15, "sun_elevation": 40, "colour_temp": 5200, "sky_state": "warm_blue"},
+    "sunset":  {"hour": 18, "sun_elevation": -1, "colour_temp": 3000, "sky_state": "red_orange"},
+    "twilight": {"hour": 19, "sun_elevation": -8, "colour_temp": 7000, "sky_state": "deep_blue_purple"},
+    "night":   {"hour": 22, "sun_elevation": -30, "colour_temp": 0, "sky_state": "stars"}
+  },
+
+  "metadata": {
+    "textures_needed": 0,
+    "skybox_images_needed": 0,
+    "functions_used": ["rayleigh_scatter", "planck_colour_temperature", "incense_fog_density", "fresnel_reflectance", "stained_glass_dispersion", "shadow_intensity"],
+    "note": "All sky rendering uses functions already in vr_engine.py. No skybox textures. No HDR images. Physics computes every pixel.",
+    "licence": "MIT"
+  }
+}
