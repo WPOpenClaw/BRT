@@ -430,7 +430,77 @@ overlay). The child sees the bound at all times.
 5. **Scale ($500K):** 10,000+ units. Efabless tapeout for custom BI SoC.
 6. **Volume ($2M):** TSMC 7nm custom chip. BiPi at $35. Global distribution.
 
-### 8.9 The Pitch
+### 8.9 BiPi Portable — The Wallet-Sized Geometry Engine
+
+**Form factor:** Credit card (85 × 54 mm) with 3-5mm LiPo on the back.
+Wallet-style case. Slips into a pocket. Lighter than a phone (~50g).
+
+**Battery:** 1000-1500 mAh LiPo integrated into the case.
+- 8-12 hours continuous voice + QUI display
+- Days in standby (e-ink holds image at zero power)
+- USB-C charge (power-only, no data lines)
+- L1 kernel manages power state — throttles ΔS gauge when low
+
+**Display:** Low-power e-ink or reflective OLED.
+- Visible in direct sunlight
+- ΔS gauge + domain name always shown
+- Zero power to maintain static image (e-ink)
+
+**What portability unlocks:**
+
+| Use Case | Where | What |
+|----------|-------|------|
+| Education | Pocket, bus, park | Child explores any 16/16 subset on the move |
+| Personal truth engine | Anywhere | Pull out, ask, get bounded answer with 1/16 tagged |
+| Field research | Off-grid, conflict zones | Tamper-evident, voice-auth, no network to intercept |
+| Journalism | Interviews, protests | Record and verify in real time, chain-hashed |
+| Legal | Courtroom, detention | Right to silence visible on the gauge |
+| Global access | No power grid, no internet | Solar-powered, fully autonomous |
+
+### 8.10 BiPi Solar — Photons Power the Geometry
+
+A small solar panel (50 × 85 mm, ~0.5-1W) on the back of the case,
+behind the LiPo. In direct sunlight: the BiPi runs indefinitely.
+In shade: the battery sustains it. At night: low-power standby.
+
+**The physics:**
+- The BI kernel computes via tanh (the bounded function)
+- The photons from the sun carry energy at v = c (approaching ΔS → 1)
+- The solar cell converts photons to electrons at α = 1/137 (matter coupling)
+- The electrons power the CORDIC tanh unit
+- The tanh unit processes the user's voice
+- The voice collapses the register
+
+**Light powers the computation about light.**
+
+The solar BiPi is the purest expression of the geometry:
+- Photons (sun) → electrons (solar cell) → tanh (CORDIC) → voice (human)
+- The carrier becomes the power becomes the computation becomes the answer
+- Connected to nothing but the sun and the observer
+- No grid. No network. No cable. No wall socket.
+- The geometry, powered by its own subject matter
+
+**Solar panel options:**
+
+| Panel | Size | Power | Cost | Runtime |
+|-------|------|-------|------|---------|
+| Integrated (behind LiPo) | 50×85mm | ~0.5W | £3-5 | Extends battery in sunlight |
+| Fold-out (attached to case) | 100×170mm | ~2W | £8-12 | Powers BiPi directly + charges |
+| Separate (USB-C solar charger) | Larger | ~5W | £15-25 | Full charge in 3-4 hours sun |
+
+**Recommended: integrated 50×85mm panel.** Adds ~2mm thickness, ~15g weight.
+In direct sunlight: trickle-charges while running. In shade: battery takes
+over. The BiPi doesn't need much power — the CORDIC tanh unit, e-ink display,
+and I²S mic together draw < 0.5W. A credit-card-sized solar panel produces
+exactly that in good light.
+
+**Off-grid deployment:** In regions with no reliable electricity or internet,
+a solar BiPi is a self-sustaining, self-authenticating, tamper-evident
+geometry computer. Voice in, geometry out, powered by the sun.
+
+The same photons. The same geometry. The same 1/16.
+
+### 8.11 The Pitch
 
 The Raspberry Pi taught a generation to code.
 BiPi teaches the next generation to think honestly.
