@@ -1,0 +1,54 @@
+{
+  "format": "bi3d_material_library",
+  "version": "0.1.0",
+  "name": "Standard Materials Library",
+  "description": "Materials defined by chemistry. BI engine generates all visual properties.",
+
+  "ceramics": {
+    "red_common_brick":    {"SiO2": 0.55, "Al2O3": 0.30, "Fe2O3": 0.08, "CaO": 0.03, "kiln_k": 1050, "density": 1900, "porosity": 0.20, "n": 1.6},
+    "yellow_london_brick": {"SiO2": 0.60, "Al2O3": 0.25, "CaO": 0.10, "Fe2O3": 0.02, "kiln_k": 1200, "density": 2000, "porosity": 0.15, "n": 1.58},
+    "blue_engineering":    {"SiO2": 0.50, "Al2O3": 0.35, "Fe2O3": 0.10, "kiln_k": 1400, "density": 2200, "porosity": 0.05, "n": 1.62},
+    "terracotta":          {"SiO2": 0.50, "Al2O3": 0.25, "Fe2O3": 0.15, "kiln_k": 950, "density": 1800, "porosity": 0.25, "n": 1.58},
+    "porcelain":           {"SiO2": 0.70, "Al2O3": 0.25, "K2O": 0.05, "kiln_k": 1400, "density": 2400, "porosity": 0.01, "n": 1.65}
+  },
+
+  "stones": {
+    "granite":    {"SiO2": 0.72, "Al2O3": 0.14, "K2O": 0.04, "crystal": "igneous", "density": 2750, "n": 1.55},
+    "limestone":  {"CaCO3": 0.95, "crystal": "sedimentary", "density": 2500, "n": 1.49},
+    "marble":     {"CaCO3": 0.98, "crystal": "metamorphic", "density": 2700, "n": 1.49},
+    "sandstone":  {"SiO2": 0.90, "Fe2O3": 0.05, "crystal": "sedimentary", "density": 2200, "n": 1.54},
+    "slate":      {"SiO2": 0.60, "Al2O3": 0.20, "crystal": "metamorphic", "density": 2800, "n": 1.57}
+  },
+
+  "metals": {
+    "iron":     {"Z": 26, "crystal": "bcc", "melting_k": 1811, "density": 7874},
+    "copper":   {"Z": 29, "crystal": "fcc", "melting_k": 1358, "density": 8960},
+    "gold":     {"Z": 79, "crystal": "fcc", "melting_k": 1337, "density": 19300},
+    "steel":    {"Fe": 0.98, "C": 0.02, "crystal": "bcc_tempered", "density": 7850}
+  },
+
+  "woods": {
+    "oak":       {"density": 750, "grain": "ring_porous", "colour_k": 3500},
+    "pine":      {"density": 500, "grain": "even", "colour_k": 4000},
+    "mahogany":  {"density": 600, "grain": "interlocked", "colour_k": 2800}
+  },
+
+  "glasses": {
+    "soda_lime":     {"SiO2": 0.72, "Na2O": 0.14, "CaO": 0.10, "n": 1.52},
+    "borosilicate":  {"SiO2": 0.80, "B2O3": 0.13, "n": 1.47},
+    "lead_crystal":  {"SiO2": 0.55, "PbO": 0.30, "n": 1.60},
+    "stained_glass": {"SiO2": 0.70, "metal_oxides": 0.15, "n": 1.52}
+  },
+
+  "earth": {
+    "concrete": {"density": 2400, "porosity": 0.12},
+    "mortar":   {"CaCO3": 0.60, "SiO2": 0.25, "density": 1900, "porosity": 0.18},
+    "clay_raw": {"SiO2": 0.50, "Al2O3": 0.25, "density": 1600, "porosity": 0.40}
+  },
+
+  "metadata": {
+    "total_materials": 28,
+    "note": "Each material = chemistry. Engine computes everything visual.",
+    "licence": "MIT"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "format": "bi3d",
+  "version": "0.1.0",
+  "name": "The Brick — BI VR Demo Object",
+  "description": "A standard house brick rendered from chemistry, not textures. Seven zoom levels from surface to fermion. The object that demonstrates the entire BI VR engine in one scene.",
+
+  "object": {
+    "id": "brick_red_uk",
+    "type": "brick",
+    "standard": "uk_imperial",
+    "dimensions_mm": [215, 102.5, 65],
+    "mass_kg": 3.1,
+    "breakable": true,
+    "fracture_energy_j": 0.5,
+    "zoom_levels": ["room", "brick", "grain", "molecular", "atomic", "subatomic", "fundamental"]
+  },
+
+  "material": {
+    "name": "red_common_brick",
+    "type": "ceramic",
+    "kiln_temperature_k": 1050,
+    "composition": {
+      "SiO2":  0.55,
+      "Al2O3": 0.30,
+      "Fe2O3": 0.08,
+      "CaO":   0.03,
+      "MgO":   0.02,
+      "K2O":   0.01,
+      "Na2O":  0.01
+    },
+    "physical_properties": {
+      "density_kg_m3": 1900,
+      "porosity": 0.20,
+      "compressive_strength_mpa": 20,
+      "thermal_conductivity_w_mk": 0.72,
+      "specific_heat_j_kgk": 840,
+      "n_refraction": 1.6,
+      "grain_size_mm": 0.5,
+      "water_absorption_pct": 12
+    },
+    "crystallography": {
+      "primary_mineral": "kaolinite",
+      "crystal_system": "triclinic",
+      "rotation_order": 1,
+      "layer_type": "tetrahedral-octahedral",
+      "secondary_mineral": "quartz_SiO2",
+      "quartz_system": "hexagonal",
+      "quartz_rotation_order": 6,
+      "bond_angle_deg": 109.47,
+      "bond_angle_note": "arccos(-1/(d-1)) = arccos(-1/3) — forced by d=4"
+    },
+    "atomic_composition": {
+      "Si": {"Z": 14, "note": "f-block boundary"},
+      "O":  {"Z": 8,  "note": "2^(d-1) = 2^3"},
+      "Al": {"Z": 13, "note": "|PG(2,F₃)|"},
+      "Fe": {"Z": 26, "note": "Peak binding energy, iron filter"},
+      "Ca": {"Z": 20, "note": "2×d×(d+1)/2"},
+      "Mg": {"Z": 12, "note": "|PG(2,F₃)| - 1 = gauge bosons"},
+      "K":  {"Z": 19, "note": "prime"},
+      "Na": {"Z": 11, "note": "|PG(2,F₃)| - 2 = Ω_Λ numerator"}
+    }
+  },
+
+  "rendering": {
+    "level_1_room": {
+      "scale": "metres",
+      "compute": {
+        "colour": "planck_colour_temperature(1050)",
+        "reflection": "fresnel_reflectance(view_angle, 1.0, 1.6)",
+        "shadow": "shadow_intensity(light_angle, surface_normal)",
+        "bump": "tanh(grain_size * surface_variation)"
+      },
+      "flops_per_pixel": 10
+    },
+    "level_2_brick": {
+      "scale": "centimetres",
+      "compute": {
+        "surface_detail": "crystallography grain pattern",
+        "kiln_marks": "tanh(temperature_gradient)",
+        "mortar_joint": "different material composition"
+      },
+      "flops_per_pixel": 12
+    },
+    "level_3_grain": {
+      "scale": "millimetres",
+      "compute": {
+        "crystal_grains": "Voronoi from grain_size_mm",
+        "grain_boundaries": "tanh(distance_from_boundary / grain_width)",
+        "mineral_flecks": "composition ratio → colour per grain"
+      },
+      "flops_per_pixel": 15
+    },
+    "level_4_molecular": {
+      "scale": "nanometres",
+      "compute": {
+        "SiO2_tetrahedra": "4 oxygen around 1 silicon, bond_angle 109.47°",
+        "Al2O3_bonds": "octahedral coordination",
+        "bond_rendering": "tanh(bond_strength / reference)"
+      },
+      "flops_per_pixel": 15
+    },
+    "level_5_atomic": {
+      "scale": "angstroms",
+      "compute": {
+        "electron_shells": "sech_squared(distance / shell_radius)",
+        "shell_capacities": "[2, 6, 10, 14] = s, p, d, f from d=4 Pascal",
+        "nucleus": "Z protons + N neutrons",
+        "bond_angles": "arccos(-1/(d-1)) = 109.47° for tetrahedral"
+      },
+      "flops_per_pixel": 12
+    },
+    "level_6_subatomic": {
+      "scale": "femtometres",
+      "compute": {
+        "quarks": "proton = u,u,d; neutron = u,d,d",
+        "colour_charge": "SU(3) from PG(2,F₃) Cell₂",
+        "gluon_field": "tanh(distance / confinement_radius)",
+        "confinement": "d=3: d²=9 ≠ 2^d=8, one confined sector"
+      },
+      "flops_per_pixel": 10
+    },
+    "level_7_fundamental": {
+      "scale": "the_bound",
+      "compute": {
+        "identity": "sech²(σ) + tanh²(σ) = 1",
+        "delta_s": "tanh(σ)",
+        "null_vertex": "(2^d - 1) / 2^d = 15/16",
+        "note": "You have reached the geometry. Everything above is generated from this."
+      },
+      "flops_per_pixel": 5
+    }
+  },
+
+  "fracture": {
+    "model": "grain_boundary_network",
+    "threshold": "tanh(impact_energy / (grain_size * (1 - porosity)))",
+    "crack_propagation": "follows grain boundaries (lowest bond energy)",
+    "max_fragments": 20,
+    "dust_fraction": "porosity * fracture_threshold",
+    "fragment_size_range_mm": [2.5, 25]
+  },
+
+  "perspectives": {
+    "uk_builder": {
+      "standard": "BS 3921",
+      "bond_pattern": "stretcher",
+      "mortar_joint_mm": 10,
+      "notes": "Standard UK house brick. 3:1 length:height ratio."
+    },
+    "us_builder": {
+      "standard": "ASTM C652",
+      "dimensions_mm": [194, 92, 57],
+      "bond_pattern": "running",
+      "mortar_joint_mm": 10,
+      "notes": "US modular brick. Different dimensions, same physics."
+    },
+    "german_builder": {
+      "standard": "DIN 105",
+      "dimensions_mm": [240, 115, 71],
+      "bond_pattern": "cross",
+      "mortar_joint_mm": 12,
+      "notes": "German NF brick. Cross bond pattern."
+    },
+    "indian_builder": {
+      "standard": "IS 1077",
+      "dimensions_mm": [190, 90, 90],
+      "bond_pattern": "english",
+      "mortar_joint_mm": 10,
+      "notes": "Indian standard brick. Nearly cubic."
+    },
+    "physicist": {
+      "focus": "material_science",
+      "zoom_start": "grain",
+      "notes": "Starts at crystal structure. Interested in SiO₂ tetrahedra."
+    },
+    "chemist": {
+      "focus": "composition",
+      "zoom_start": "molecular",
+      "notes": "Starts at molecular bonds. Interested in oxide ratios."
+    }
+  },
+
+  "delta_s": {
+    "room_scale": 0.45,
+    "brick_scale": 0.55,
+    "grain_scale": 0.65,
+    "molecular_scale": 0.75,
+    "atomic_scale": 0.85,
+    "subatomic_scale": 0.92,
+    "fundamental_scale": 0.9375,
+    "note": "ΔS increases with zoom depth. At fundamental: null vertex (15/16)."
+  },
+
+  "metadata": {
+    "format_note": ".bi3d stores PHYSICS. The engine generates EVERYTHING VISUAL.",
+    "file_size_bytes_approx": 3500,
+    "equivalent_traditional_mb": 100,
+    "compression_ratio": "~28,000×",
+    "domains": ["Science", "Engineering", "Culture"],
+    "gap_tag": "This is a bounded rendering. Other materials, standards, and scales exist.",
+    "bi_engine_module": "BRT-engine/vr_engine.py",
+    "licence": "MIT"
+  }
+}

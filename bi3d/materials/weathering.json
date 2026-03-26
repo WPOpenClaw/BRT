@@ -1,0 +1,88 @@
+{
+  "format": "bi3d_weathering_library",
+  "version": "0.1.0",
+  "name": "Weathering Functions — Time as tanh",
+  "description": "All weathering follows tanh(age × exposure × rate / hardness). Time erodes everything but nothing reaches zero (the 1/16 persists).",
+
+  "erosion_models": {
+    "wind_erosion": {
+      "formula": "tanh(age_years * wind_ms * exposure_factor / hardness_mohs)",
+      "note": "Sand abrasion. Dominant in desert (Giza). Directional.",
+      "parameters": {
+        "wind_ms": "average wind speed in m/s",
+        "exposure_factor": "0.0-1.0 (sheltered to fully exposed)",
+        "hardness_mohs": "material hardness (limestone ~3, granite ~6)"
+      }
+    },
+    "freeze_thaw": {
+      "formula": "tanh(cycles * porosity * water_ingress / tensile_strength)",
+      "note": "Water enters pores, freezes, expands. Dominant in mountain (Great Wall).",
+      "parameters": {
+        "cycles": "freeze-thaw cycles per year (~100 at Great Wall elevation)",
+        "porosity": "material porosity (brick ~0.20, granite ~0.01)",
+        "water_ingress": "0.0-1.0 (sealed to saturated)"
+      }
+    },
+    "chemical_weathering": {
+      "formula": "tanh(age * rainfall_mm * acidity / chemical_resistance)",
+      "note": "Acid rain dissolves CaCO₃. Dominant on limestone, marble.",
+      "parameters": {
+        "rainfall_mm": "annual rainfall",
+        "acidity": "pH factor (pre-industrial ~0.3, industrial ~0.8)",
+        "chemical_resistance": "material-specific (granite high, limestone low)"
+      }
+    },
+    "biological_weathering": {
+      "formula": "tanh(age * moisture * organic_growth_rate)",
+      "note": "Lichens, moss, roots. Follows ecological succession.",
+      "parameters": {
+        "moisture": "0.0-1.0 (desert to tropical)",
+        "organic_growth_rate": "climate-dependent"
+      }
+    },
+    "salt_crystallisation": {
+      "formula": "tanh(cycles * salt_concentration * porosity)",
+      "note": "Salt crystals grow in pores, exerting pressure. Coastal/desert.",
+      "parameters": {
+        "cycles": "wet-dry cycles per year",
+        "salt_concentration": "environmental salt level"
+      }
+    }
+  },
+
+  "colour_aging": {
+    "limestone_fresh": {"colour_k": 6000, "note": "Brilliant white (Tura casing)"},
+    "limestone_100yr": {"colour_k": 5000, "note": "Cream — early patina"},
+    "limestone_1000yr": {"colour_k": 4000, "note": "Honey — iron staining accumulates"},
+    "limestone_4500yr": {"colour_k": 3200, "note": "Golden-brown — Giza current state"},
+    "formula": "planck_colour_temperature(6000 - tanh(age/1000) * 2800)",
+    "note": "Colour temperature decreases with age. tanh ensures it never reaches 0K."
+  },
+
+  "surface_roughness": {
+    "polished": 0.0,
+    "new_cut": 0.1,
+    "100yr_weathered": 0.3,
+    "1000yr_weathered": 0.6,
+    "4500yr_weathered": 0.85,
+    "formula": "tanh(age * erosion_rate)",
+    "note": "Roughness increases but never reaches 1.0 — the original surface geometry persists (the 1/16 of the original polish)."
+  },
+
+  "structural_integrity": {
+    "formula": "1.0 - tanh(age * degradation_rate / original_strength)",
+    "note": "Strength decreases over time but never reaches 0. The pyramids still stand after 4,500 years because tanh(4500 * rate) < 1.",
+    "examples": {
+      "giza_pyramid": {"age": 4500, "integrity": 0.92, "note": "Lost 8% — casing stripped, capstone gone, but core intact"},
+      "great_wall_ming": {"age": 521, "integrity": 0.85, "note": "Freeze-thaw more aggressive than wind"},
+      "colosseum": {"age": 1946, "integrity": 0.65, "note": "Earthquake damage + material stripping"},
+      "parthenon": {"age": 2461, "integrity": 0.70, "note": "Explosion 1687 + acid rain"}
+    }
+  },
+
+  "metadata": {
+    "models": 5,
+    "principle": "All weathering is tanh(time × factors). Time erodes but never erases. The 1/16 of the original always persists.",
+    "licence": "MIT"
+  }
+}
