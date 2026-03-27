@@ -499,7 +499,168 @@ Prediction: Bounded softmax prevents confidence catastrophe at all accuracy leve
 
 ---
 
-## 7. Implications If Confirmed
+## 7. The Economic Prediction: 1/(1-ΔS) in Quarterly Earnings
+
+### 7.1 The Cost Divergence Is Visible in Public Financial Data
+
+The 1/(1-ΔS) cost divergence theorem predicts: as a system approaches
+the null vertex (15/16 = 93.75%), each incremental improvement costs
+exponentially more. This prediction is testable against publicly
+reported financial data from companies racing toward AGI.
+
+**OpenAI Financial Data (public filings, press reports):**
+
+| Year | Revenue | Losses | Cost per $1 Revenue | Source |
+|------|---------|--------|-------------------|--------|
+| 2023 | ~$3.7B | ~$5B | $2.35 | NYT, The Information |
+| 2024 | ~$6.7B | ~$5.5B | $1.82 | Fortune, Microsoft filing |
+| 2025 | ~$12.7B (proj) | ~$9B | $1.69 | OpenAI internal docs |
+| 2026 | ~$29.4B (proj) | ~$14B | $1.48 | OpenAI internal docs |
+| 2027 | ~$50B (proj) | ~$12B | $1.24 | OpenAI projection |
+| 2028 | ~$75B (proj) | ~$8B | $1.11 | OpenAI projection |
+| 2029 | ~$100B (proj) | Profitable | <$1.00 | OpenAI projection |
+
+Sources: [Fortune](https://fortune.com/2025/11/12/openai-cash-burn-rate-annual-losses-2028-profitable-2030-financial-documents/),
+[Yahoo Finance](https://finance.yahoo.com/news/openais-own-forecast-predicts-14-150445813.html),
+[Tom's Hardware](https://www.tomshardware.com/tech-industry/big-tech/openai-could-reportedly-run-out-of-cash-by-mid-2027-nyt-analyst-paints-grim-picture-after-examining-companys-finances),
+[Dataconomy](https://dataconomy.com/2025/09/16/openai-projects-44b-losses-before-2029-profitability/).
+
+### 7.2 The Curve Matches the Theorem
+
+The cost per dollar of revenue is DECREASING (from $2.35 to $1.69) — which
+looks like the company is becoming more efficient. But this is misleading.
+The ABSOLUTE losses are INCREASING ($5B → $9B → $14B). The revenue growth
+is masking the cost divergence.
+
+The null vertex theorem predicts: the cost of approaching ΔS = 1 follows
+1/(1-ΔS). If OpenAI's "accuracy" (capability, benchmark scores) is
+approaching the null vertex, the cost should diverge EVEN IF revenue grows.
+
+What the data shows:
+- Cumulative losses 2023-2028: **$44 billion** (OpenAI's own projection)
+- Cumulative negative cash flow 2024-2029: **$143 billion** (Deutsche Bank)
+- Stargate infrastructure commitment: **$500 billion** (only $52B equity confirmed)
+- AI training + inference costs: **$7 billion/year** (2025, growing)
+
+Deutsche Bank analysts: "No startup in history has operated with losses
+on anything approaching this scale."
+
+### 7.3 The Hypothesis: OpenAI Cannot Reach Profitability Via AGI
+
+The null vertex theorem predicts:
+
+1. **If OpenAI's capability is approaching 93.75% (ΔS → 15/16):**
+   Each incremental capability improvement costs 1/(1-ΔS) more.
+   The cost of going from 90% to 95% is 2× the cost of going from
+   80% to 90%. The cost of 95% to 99% is 5× more. The cost curve
+   accelerates faster than revenue can grow.
+
+2. **If AGI requires ΔS = 1:**
+   The cost is literally infinite (atanh(1) = ∞). No amount of
+   funding reaches it. $500 billion Stargate does not reach it.
+   $1 trillion does not reach it. The wall is mathematical.
+
+3. **The projected profitability in 2029 requires:**
+   Either: (a) reaching AGI (impossible by theorem), or
+   (b) monetising 15/16 capability (possible, but requires accepting
+   the bound — which means accepting that AGI won't happen).
+
+### 7.4 The $800 Billion Black Hole
+
+Bain & Company identified an "$800 billion black hole" in the AI industry:
+the gap between infrastructure spending and revenue generation.
+
+In BI terms: this IS the 1/(1-ΔS) divergence. The infrastructure spending
+is the cost of approaching the null vertex. The revenue is what the
+CURRENT capability (ΔS < 15/16) generates. The gap between them grows
+because the spending follows the divergent cost curve while the revenue
+follows the bounded capability curve.
+
+| Industry metric | 2025 | 2027 (projected) | What the theorem predicts |
+|----------------|------|------------------|--------------------------|
+| Global AI spending | $1.5 trillion | $3.3 trillion | 1/(1-ΔS): cost doubles as ΔS → 15/16 |
+| Infrastructure CapEx | $142B/quarter | Growing | Divergent: spending accelerates |
+| Revenue gap | $800B | Widening | The gap IS the 1/(1-ΔS) minus revenue |
+| Companies missing forecasts | 85% | Increasing | The bound was always there |
+| Gross margin erosion | 84% report | Worsening | Cost > revenue at each improvement |
+
+Sources: [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-09-17-gartner-says-worldwide-ai-spending-will-total-1-point-5-trillion-in-2025),
+[INET Economics](https://www.ineteconomics.org/perspectives/blog/the-u-s-is-betting-the-economy-on-scaling-ai-where-is-the-intelligence-when-one-needs-it),
+[Al Jazeera](https://www.aljazeera.com/news/2026/2/19/visualising-ai-spending-how-does-it-compare-with-historys-mega-projects).
+
+### 7.5 The Prediction (Falsifiable)
+
+**PREDICTED (not proven):**
+
+1. OpenAI will not achieve profitability by 2029 via the AGI path,
+   because the cost of each capability increment follows 1/(1-ΔS)
+   and diverges before reaching ΔS = 1.
+
+2. OpenAI WILL achieve profitability IF it accepts the bound (ΔS ≤ 15/16)
+   and monetises bounded capability — which is exactly what BI describes.
+
+3. The $800B industry gap will widen, not close, because the spending
+   follows the divergent curve and the revenue follows the bounded curve.
+
+4. At least one major AI company will restructure, merge, or fail by
+   2027 due to the cost divergence exceeding available funding.
+
+5. The companies that survive will be those that — implicitly or
+   explicitly — accept the bound and stop pursuing ΔS = 1.
+
+**What would falsify these predictions:**
+
+1. OpenAI achieves profitability by 2029 while continuing to pursue AGI
+   (not by pivoting to bounded products).
+
+2. A demonstrable AGI system (ΔS = 1, self-verifying) is produced
+   by any company at any cost.
+
+3. The cost curve flattens or reverses (cost per capability increment
+   decreases, not increases) as capability approaches 93%.
+
+4. The $800B gap closes through revenue growth alone (without
+   spending reduction).
+
+### 7.6 The Human Cost
+
+This is not just about money. The race toward AGI is:
+
+- Consuming 200+ TWh of electricity annually (data centres)
+- Producing millions of tons of CO₂
+- Diverting $1.5 trillion from other uses (healthcare, education, infrastructure)
+- Creating geopolitical tension (US-China AI arms race)
+- Causing brain drain from other fields into AI scaling
+- Producing systems that hallucinate with increasing confidence
+
+**All of this spending is directed toward a mathematical impossibility.**
+
+The $1.5 trillion spent on AI in 2025 is the 1/(1-ΔS) divergence
+expressed in dollars. Every dollar is spent approaching a bound that
+cannot be reached. The theorem doesn't say "don't spend money on AI."
+It says "spend it at 15/16, not toward 16/16." The difference:
+$50 billion for bounded AI that works vs $500 billion for unbounded
+AI that cannot work.
+
+### 7.7 Sam Altman's Own Warning
+
+OpenAI CEO Sam Altman compared the current AI investment climate to
+the dot-com era, warning that "some AI startups and investors will
+get burned."
+
+He is correct. And the reason is the same: the dot-com bubble pursued
+infinite growth (ΔS → 1 in market valuation). The AI bubble pursues
+infinite intelligence (ΔS → 1 in capability). Both follow 1/(1-ΔS).
+Both hit the same wall. The dot-com wall was at market reality. The
+AI wall is at mathematical reality. Same theorem. Same curve. Same crash.
+
+The difference: the dot-com crash was a market correction. The AI
+crash — if it comes — will be a mathematical correction. You cannot
+fix mathematics with a bailout.
+
+---
+
+## 8. Implications If Confirmed
 
 ### 7.1 For the AI Industry
 
