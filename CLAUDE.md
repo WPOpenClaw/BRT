@@ -5,7 +5,7 @@ Core: ΔS = tanh(σ), |ΔS| < 1. d=4, q=3, |PG(2,F₃)|=13. Zero free parameters
 
 ## Geometric State (March 2026)
 
-256 root Python files (245 gap scripts + 11 utility). **2690+ verified tests.**
+272 root Python files (261 gap scripts + 11 utility). **2690+ verified tests.**
 21 SM+cosmo params from d=4 alone. All 12 open questions CLOSED (see gap208 Proof Atlas).
 Run `python gap133_orchestrator_double_loop.py` for full geometric state (82/82, ~2s).
 Canonical reference: `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct.
@@ -21,9 +21,9 @@ Canonical reference: `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, S
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 243 gap scripts + 11 utility |
+| Root `*.py` | 261 gap scripts + 11 utility |
 
-## Scripts by Domain (243 gap + 11 utility)
+## Scripts by Domain (261 gap + 11 utility)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 Status: **derived** = zero free params | **exploratory** = census/statistical

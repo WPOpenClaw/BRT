@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: SOURCE_OF_TRUTH.md -->
 <!-- Chunk: 7/8 -->
-<!-- Whole-doc hash: 37ae06822674719d807a928b37ed081e... -->
+<!-- Whole-doc hash: d0d9d8749cea76a3acbc0e8ec88dddb8... -->
 <!-- Sections: 8gg. H₀ from G-Conjugacy (gap102); 8hh. Ω\_b Correction = r (gap103); 9. Known Limitations; 9b. Falsifiable Predictions: n\_eff Scale-Dependence (sl2cfoam-next); 9c. Fe-Ni Resolution: Four Tensions Closed (gap135); 9d. Fe-Ni Biological Bridge (gap136); 9d. Optics from tanh (gap161); 9e. Nuclear fission from nine numbers (gap163–166); 9f. String theory dimensions from d=4 (gap167); 9g. Full library orchestrator sweep (gap168); 9h. Universal truth library (gap169); 9i. Precision couplings (gap170-174); 9j. Hierarchy problem resolution -->
 ---
 

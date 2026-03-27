@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: BOUNDED_INTELLIGENCE_PAPER.md -->
 <!-- Chunk: 3/4 -->
-<!-- Whole-doc hash: fafa68db59c233822b3a5734f0b90f51... -->
+<!-- Whole-doc hash: f069150eb759d2c71b75625881107cba... -->
 <!-- Sections: 10. BI Beyond Computation: Human Hallucination; 11. Conclusion; References; Appendix A: Verification; Appendix B: The Cost Divergence Table -->
 ---
 

@@ -1,7 +1,7 @@
 {
   "source_file": "/home/user/BRT/docs/THE_MONEY_SHOT.md",
   "source_name": "THE_MONEY_SHOT.md",
-  "whole_doc_hash": "a50ec698839bb8049d1d3ef533da03961fa5e1be3acf38a1ba9ad85d1c9fdff1",
+  "whole_doc_hash": "a48901d2ee7abbae73949d71bfef6b8acf4ffd5fa3afa047b9e35776b4ed6f0b",
   "whole_doc_size": 32772,
   "whole_doc_lines": 726,
   "max_chunk_kb": 20,
@@ -18,13 +18,13 @@
         "Two Equations, One Universe",
         "The Complete Derivation Chain",
         "The Schubert Connection to r = 0.0035",
-        "The 20/21 Scorecard",
+        "The 21/21 Scorecard",
         "The \u03b1\\_s Resolution: Scale Mismatch, Not Deficiency"
       ],
       "size_bytes": 17817,
       "size_kb": 17.4,
       "tokens_est": 4165,
-      "hash": "f33dd41142a113343e58e07ae6e2f550ed3d017677d4e1c58183e96e21ba78d8"
+      "hash": "995be3fb919d0cce56450b414be4673beff4bcc2c0369d58a89e07ebe1f1097b"
     },
     {
       "chunk": "chunk_001.md",
@@ -43,9 +43,9 @@
       "size_bytes": 14954,
       "size_kb": 14.6,
       "tokens_est": 3585,
-      "hash": "ad3259023ae6b35b04f6bb428c61e1ade03f97794b720617dcb587cebe2913c9"
+      "hash": "385254c09eb89e18fedf9ce6953bab865aaf43c2e30949ab7d2fe50e563fe0aa"
     }
   ],
   "chain_id": "CTX-THE_MONEY_SHOT-20260327",
-  "generated": "2026-03-27T19:40:38.772962+00:00"
+  "generated": "2026-03-27T19:52:19.641077+00:00"
 }

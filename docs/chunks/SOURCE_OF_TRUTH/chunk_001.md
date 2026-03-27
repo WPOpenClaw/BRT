@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: SOURCE_OF_TRUTH.md -->
 <!-- Chunk: 2/8 -->
-<!-- Whole-doc hash: 37ae06822674719d807a928b37ed081e... -->
+<!-- Whole-doc hash: d0d9d8749cea76a3acbc0e8ec88dddb8... -->
 <!-- Sections: 8b. Iron (Fe) Cross-Domain Validation (gap25, gap26); 8c. Bounded-Response Friedmann Equation (gap29); 8d. Carbon Universality Test (gap30); 8e. Ceiling and Gateway: The Two Boundary Conditions of Bounded Response; 8g. Genesis Geometry: 3D Bounded-Response Manifold -->
 ---
 

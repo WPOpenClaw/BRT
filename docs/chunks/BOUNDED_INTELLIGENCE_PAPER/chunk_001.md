@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: BOUNDED_INTELLIGENCE_PAPER.md -->
 <!-- Chunk: 2/4 -->
-<!-- Whole-doc hash: fafa68db59c233822b3a5734f0b90f51... -->
+<!-- Whole-doc hash: f069150eb759d2c71b75625881107cba... -->
 <!-- Sections: 6. Result 4: Imagination vs. Hallucination; 7. Result 5: Structural Safety and the New Field; 8. Practical Implementation: Consumer Hardware; 9. Discussion -->
 ---
 
@@ -148,7 +148,7 @@ These are modest, finite multipliers — not divergent asymptotes.
 
 ### 8.2. The Desktop Configuration
 
-The entire BRT verification suite — 243 gap scripts, 2657+ tests, 24 verified
+The entire BRT verification suite — 261 gap scripts, 2690+ tests, 24 verified
 physical parameters at P(chance) ≈ 10^{-56} — runs on:
 
 - **CPU:** Consumer desktop processor

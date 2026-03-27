@@ -1,7 +1,7 @@
 {
   "source_file": "/home/user/BRT/docs/BOUNDED_INTELLIGENCE_PAPER.md",
   "source_name": "BOUNDED_INTELLIGENCE_PAPER.md",
-  "whole_doc_hash": "fafa68db59c233822b3a5734f0b90f513ac30d35566e9a8e10e979f998667b05",
+  "whole_doc_hash": "f069150eb759d2c71b75625881107cba7a798340cf250757d4efee88fbc036ce",
   "whole_doc_size": 55323,
   "whole_doc_lines": 1100,
   "max_chunk_kb": 20,
@@ -38,7 +38,7 @@
       "size_bytes": 16556,
       "size_kb": 16.2,
       "tokens_est": 4112,
-      "hash": "3fadedf277bc0567a47909eb909ff4143c4e3bae0a20d3e94ef794d5f6f63e77"
+      "hash": "3c826b8f1ac12b206b69258ec3ba8db1a271c21415671912231c3f34b36160a0"
     },
     {
       "chunk": "chunk_002.md",
@@ -68,5 +68,5 @@
     }
   ],
   "chain_id": "CTX-BOUNDED_INTELLIGENCE-20260327",
-  "generated": "2026-03-27T19:40:33.950682+00:00"
+  "generated": "2026-03-27T19:52:19.685998+00:00"
 }

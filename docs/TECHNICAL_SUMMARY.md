@@ -67,7 +67,7 @@ No horizon, no singularity, no divergence. The path integral measure in
 | θ₁₃ (PMNS) | 8.57° (1/√45) | 8.54° | 0.39% match |
 | δ_CP | 196.9° (gap189 corrected) | ~197° | 0.05% match |
 
-**21+ parameters from d = 4. Zero free. 234 scripts. 2415+ tests. Truth library: 56/0/0/0/8.**
+**21+ parameters from d = 4. Zero free. 261 scripts. 2690+ tests. Truth library: 56/0/0/0/8.**
 
 **Why residuals exist:** Experimental fits (Planck, NuFIT, PDG) extract parameters
 using the FULL state count at every scale — they use 16/16 (not 15/16) at d=4 and
@@ -219,4 +219,4 @@ No claim exists only in prose.
 
 - gap197: Pharmacology as d=4 qubit measurement — receptor {4,5,7}, Lipinski=d=4 gate, Varenicline=2^d (42/42 PASS)
 
-**Total pipeline: 2415+ tests across 191 gap scripts. 100% pass rate. Zero free parameters.**
+**Total pipeline: 2690+ tests across 261 gap scripts. 100% pass rate. Zero free parameters.**

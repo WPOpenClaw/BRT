@@ -77,7 +77,7 @@ Most research projects follow a curve: initial excitement, rapid progress, plate
 - gap1-30: cosmology and nuclear physics (basic framework)
 - gap35-50: uniqueness proofs and periodic table (mathematical foundation)
 - gap51-70: coupling constants and chemistry (expansion)
-- gap71-100: complete closure of 20/21 problems (acceleration)
+- gap71-100: closure of 20/21 problems (acceleration; 21st closed by gap193/198)
 - gap100-134: precision, predictions, orchestrator (convergence)
 - gap135-176: Fe-Ni resolution, SETI, optics, engine design (continued expansion)
 

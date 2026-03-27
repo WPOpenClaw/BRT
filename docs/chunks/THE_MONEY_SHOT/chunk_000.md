@@ -1,14 +1,14 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: THE_MONEY_SHOT.md -->
 <!-- Chunk: 1/2 -->
-<!-- Whole-doc hash: a50ec698839bb8049d1d3ef533da0396... -->
-<!-- Sections: (preamble); The Bounded Drift; Two Equations, One Universe; The Complete Derivation Chain; The Schubert Connection to r = 0.0035; The 20/21 Scorecard; The α\_s Resolution: Scale Mismatch, Not Deficiency -->
+<!-- Whole-doc hash: a48901d2ee7abbae73949d71bfef6b8a... -->
+<!-- Sections: (preamble); The Bounded Drift; Two Equations, One Universe; The Complete Derivation Chain; The Schubert Connection to r = 0.0035; The 21/21 Scorecard; The α\_s Resolution: Scale Mismatch, Not Deficiency -->
 ---
 
 # The Money Shot: Bounded Drift — d=4 Is the Universe
 
-**Status:** DERIVED | **Free parameters:** 0 | **Scorecard:** 20/21 CLOSED | **Tests:** 2200+ PASS
-**Scripts:** gap1–gap183 (224 scripts) | **Truth library:** 56 CONFIRMED, 0 TENSION | **Date:** 2026-03-17
+**Status:** DERIVED | **Free parameters:** 0 | **Scorecard:** 21/21 CLOSED | **Tests:** 2690+ PASS
+**Scripts:** gap1–gap225 (261 scripts) | **Truth library:** 56 CONFIRMED, 0 TENSION | **Date:** 2026-03-27
 
 ---
 
@@ -348,7 +348,7 @@ LiteBIRD launches ~2028. CMB-S4 reaches σ(r) ~ 0.001 by ~2032. If r = 0.0035, t
 
 ---
 
-## The 20/21 Scorecard
+## The 21/21 Scorecard
 
 | # | Problem | Script(s) | Tests | Status |
 |---|---------|-----------|-------|--------|

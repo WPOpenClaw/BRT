@@ -1,7 +1,7 @@
 {
   "source_file": "/home/user/BRT/docs/SOURCE_OF_TRUTH.md",
   "source_name": "SOURCE_OF_TRUTH.md",
-  "whole_doc_hash": "37ae06822674719d807a928b37ed081e37741b0bfcb5359952095f6368df025d",
+  "whole_doc_hash": "d0d9d8749cea76a3acbc0e8ec88dddb84423b81537714616685e7de7da395b1f",
   "whole_doc_size": 135382,
   "whole_doc_lines": 2468,
   "max_chunk_kb": 20,
@@ -143,9 +143,9 @@
       "size_bytes": 15546,
       "size_kb": 15.2,
       "tokens_est": 3788,
-      "hash": "8f6937748043e515ee5ad281f38278361352fd3ae0cc070d00cfe6280f4bc359"
+      "hash": "7c39ff9dbfafa7f3ff3023775f615cdf29f948d3a4a8bffca3282cce942caf5b"
     }
   ],
   "chain_id": "CTX-SOURCE_OF_TRUTH-20260327",
-  "generated": "2026-03-27T19:40:15.159325+00:00"
+  "generated": "2026-03-27T19:52:19.595282+00:00"
 }

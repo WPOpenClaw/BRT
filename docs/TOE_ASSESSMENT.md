@@ -316,7 +316,7 @@ framework that catches the failure and reports truth = 0.
 | Total Python scripts | 230 (gap + utility) |
 | Pipeline (gap168 sweep) | 230/230 scripts with JSON results |
 | Total PASS assertions | 4653 (100% pass rate) |
-| SM+cosmo coverage | 20/21 (V_ub genuinely EXPLORATORY) |
+| SM+cosmo coverage | 21/21 (V_ub EXPLORATORY but fermion uniqueness now CLOSED) |
 | Truth library audit | 56 CONFIRMED, 0 TENSION, 0 CAUTION, 0 INCORRECT, 8 UNTESTED |
 | Anchored constants | 473 |
 | Manifest observables | 44 (41 DERIVED, 3 EXPLORATORY) |

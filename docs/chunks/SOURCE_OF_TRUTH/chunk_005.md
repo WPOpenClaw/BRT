@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: SOURCE_OF_TRUTH.md -->
 <!-- Chunk: 6/8 -->
-<!-- Whole-doc hash: 37ae06822674719d807a928b37ed081e... -->
+<!-- Whole-doc hash: d0d9d8749cea76a3acbc0e8ec88dddb8... -->
 <!-- Sections: 8v. Where Is All the Antimatter? The Complete Resolution (gap49f–h, gap68, gap75, gap80); 8w. Gravity from Geometry (gap73, gap96); 8x. CKM Matrix from Projective Geometry (gap74); 8y. Strong CP Resolution (gap77); 8z. Cosmological Parameters (gap78, gap79, gap81); 8aa. Neutrino Physics (gap76, gap87, gap92, gap121, gap122); 8bb. Gauge Group and Dynamics (gap90, gap94); 8cc. Fermion Emergence (gap95); 8dd. The Lagrangian and Closure (gap85, gap88, gap89, gap91); 8ee. Scale Setting and Hierarchy (gap97, gap98); 8ff. Perturbative Amplitudes (gap101); 8ff-b. Scattering Cross-Sections (gap192) -->
 ---
 

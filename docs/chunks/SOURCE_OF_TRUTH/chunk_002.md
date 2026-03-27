@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: SOURCE_OF_TRUTH.md -->
 <!-- Chunk: 3/8 -->
-<!-- Whole-doc hash: 37ae06822674719d807a928b37ed081e... -->
+<!-- Whole-doc hash: d0d9d8749cea76a3acbc0e8ec88dddb8... -->
 <!-- Sections: 8h. AI Genesis and Anchor Verification; 8i. Hexalogy: Algebraic Uniqueness & Information Compression; 8j. n\_eff Scale-Dependence Trilogy (gap41→42→43); 8k. Periodic Table Geometry & Master Object (gap44→44b→44c) -->
 ---
 

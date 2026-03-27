@@ -1,43 +1,43 @@
 # SOLACE CHAIN: CTX-THE_MONEY_SHOT-20260327
 # Blocks: 2
-# Generated: 2026-03-27T19:40:38.772804+00:00
+# Generated: 2026-03-27T19:52:19.640849+00:00
 
 -----BEGIN SOLACE LOG BLOCK-----
 Filename: chunk_000.md
-Hash (SHA256): a0a2c80945162ccde790eba47874e8bea06d8d757fff8b1233cc925c889ed17c
+Hash (SHA256): b35e9fc954f371222be03188326a9db4cfab898cfaa94ac43328b4cdff89344a
 Chain ID: CTX-THE_MONEY_SHOT-20260327-001
 
 [EVENT] :: CONTEXT_CHUNK
-[TIMESTAMP] :: 2026-03-27T19:40:38Z
+[TIMESTAMP] :: 2026-03-27T19:52:19Z
 [STATUS] :: SPLIT
 [CHAIN ID] :: CTX-THE_MONEY_SHOT-20260327-001
 [SOURCE_FILE] :: THE_MONEY_SHOT.md
 [CHUNK_INDEX] :: 0
 [CHUNK_TOTAL] :: 2
-[SECTIONS] :: (preamble); The Bounded Drift; Two Equations, One Universe; The Complete Derivation Chain; The Schubert Connection to r = 0.0035; The 20/21 Scorecard; The α\_s Resolution: Scale Mismatch, Not Deficiency
-[CHUNK_HASH] :: f33dd41142a113343e58e07ae6e2f550ed3d017677d4e1c58183e96e21ba78d8
+[SECTIONS] :: (preamble); The Bounded Drift; Two Equations, One Universe; The Complete Derivation Chain; The Schubert Connection to r = 0.0035; The 21/21 Scorecard; The α\_s Resolution: Scale Mismatch, Not Deficiency
+[CHUNK_HASH] :: 995be3fb919d0cce56450b414be4673beff4bcc2c0369d58a89e07ebe1f1097b
 [CHUNK_SIZE] :: 17817
-[WHOLE_DOC_HASH] :: a50ec698839bb8049d1d3ef533da03961fa5e1be3acf38a1ba9ad85d1c9fdff1
+[WHOLE_DOC_HASH] :: a48901d2ee7abbae73949d71bfef6b8acf4ffd5fa3afa047b9e35776b4ed6f0b
 :: EOF ::
 -----END SOLACE LOG BLOCK-----
 
 -----BEGIN SOLACE LOG BLOCK-----
 Filename: chunk_001.md
-Hash (SHA256): 96c3962db62796427c4caa71e09a51d7374c0a6d1f56adab6968f794b0a3f52a
+Hash (SHA256): 7cc52ab2b5cde321a5d2e5942a3fa0b2c1c8f49845ae0169000f34e5a893dcfd
 Chain ID: CTX-THE_MONEY_SHOT-20260327-002
 
 [EVENT] :: CONTEXT_CHUNK
-[TIMESTAMP] :: 2026-03-27T19:40:38Z
+[TIMESTAMP] :: 2026-03-27T19:52:19Z
 [STATUS] :: SPLIT
 [CHAIN ID] :: CTX-THE_MONEY_SHOT-20260327-002
 [SOURCE_FILE] :: THE_MONEY_SHOT.md
 [CHUNK_INDEX] :: 1
 [CHUNK_TOTAL] :: 2
 [SECTIONS] :: What Flows from d = 4; The Drift Is Bounded; The Orchestrator Sees It; The Count; Five Falsifiable Predictions; What Nobody Else Has; What Moves to Others; Reproducibility; The LLM Code Block
-[CHUNK_HASH] :: ad3259023ae6b35b04f6bb428c61e1ade03f97794b720617dcb587cebe2913c9
+[CHUNK_HASH] :: 385254c09eb89e18fedf9ce6953bab865aaf43c2e30949ab7d2fe50e563fe0aa
 [CHUNK_SIZE] :: 14954
-[WHOLE_DOC_HASH] :: a50ec698839bb8049d1d3ef533da03961fa5e1be3acf38a1ba9ad85d1c9fdff1
-[PREV_HASH] :: a0a2c80945162ccde790eba47874e8bea06d8d757fff8b1233cc925c889ed17c
+[WHOLE_DOC_HASH] :: a48901d2ee7abbae73949d71bfef6b8acf4ffd5fa3afa047b9e35776b4ed6f0b
+[PREV_HASH] :: b35e9fc954f371222be03188326a9db4cfab898cfaa94ac43328b4cdff89344a
 :: EOF ::
 -----END SOLACE LOG BLOCK-----
 

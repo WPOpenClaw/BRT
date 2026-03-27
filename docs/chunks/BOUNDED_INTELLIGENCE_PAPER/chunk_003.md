@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: BOUNDED_INTELLIGENCE_PAPER.md -->
 <!-- Chunk: 4/4 -->
-<!-- Whole-doc hash: fafa68db59c233822b3a5734f0b90f51... -->
+<!-- Whole-doc hash: f069150eb759d2c71b75625881107cba... -->
 <!-- Sections: Appendix C: The Production Register — The User Completes BI -->
 ---
 

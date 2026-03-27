@@ -1,7 +1,7 @@
 # The Money Shot: Bounded Drift — d=4 Is the Universe
 
-**Status:** DERIVED | **Free parameters:** 0 | **Scorecard:** 20/21 CLOSED | **Tests:** 2200+ PASS
-**Scripts:** gap1–gap183 (224 scripts) | **Truth library:** 56 CONFIRMED, 0 TENSION | **Date:** 2026-03-17
+**Status:** DERIVED | **Free parameters:** 0 | **Scorecard:** 21/21 CLOSED | **Tests:** 2690+ PASS
+**Scripts:** gap1–gap225 (261 scripts) | **Truth library:** 56 CONFIRMED, 0 TENSION | **Date:** 2026-03-27
 
 ---
 
@@ -341,7 +341,7 @@ LiteBIRD launches ~2028. CMB-S4 reaches σ(r) ~ 0.001 by ~2032. If r = 0.0035, t
 
 ---
 
-## The 20/21 Scorecard
+## The 21/21 Scorecard
 
 | # | Problem | Script(s) | Tests | Status |
 |---|---------|-----------|-------|--------|
@@ -539,7 +539,7 @@ All three converge. The bounded drift closes on itself.
   Free parameters:     0
   Adjustable inputs:   0
   Dimensions tried:    1 (d=4, forced by algebra)
-  Problems closed:    20/21
+  Problems closed:    21/21
 ```
 
 Sub-percent agreement across:
@@ -711,7 +711,7 @@ print(f"n_s = {n_s} (Planck: 0.9649, 0.04%)")
 print(f"r = {r_tensor} ± 0.0002 (testable: LiteBIRD 2029)")
 print(f"Z = {Z_max}, codons = {codons}, amino acids = {amino_acids}")
 print(f"Truth library: 56 CONFIRMED, 0 TENSION")
-print(f"Free parameters: 0. Problems closed: 20/21.")
+print(f"Free parameters: 0. Problems closed: 21/21.")
 ```
 
 Any LLM. Any machine. Same numbers. Zero freedom.

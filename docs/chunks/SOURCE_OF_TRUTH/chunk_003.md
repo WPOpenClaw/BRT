@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: SOURCE_OF_TRUTH.md -->
 <!-- Chunk: 4/8 -->
-<!-- Whole-doc hash: 37ae06822674719d807a928b37ed081e... -->
+<!-- Whole-doc hash: d0d9d8749cea76a3acbc0e8ec88dddb8... -->
 <!-- Sections: 8m. Spacetime σ Generators and Galactic Habitability (gap47–48e); 8c. BRT Black Hole, Antimatter Geometry, and Truth Loop (gap49 series); 8n. Z=118 from Pascal's Triangle and d=4 Uniqueness (gap51); 8o. Coupling Constants from Pascal Windows (gap53 → gap55) -->
 ---
 

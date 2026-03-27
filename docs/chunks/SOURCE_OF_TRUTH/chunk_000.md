@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: SOURCE_OF_TRUTH.md -->
 <!-- Chunk: 1/8 -->
-<!-- Whole-doc hash: 37ae06822674719d807a928b37ed081e... -->
+<!-- Whole-doc hash: d0d9d8749cea76a3acbc0e8ec88dddb8... -->
 <!-- Sections: (preamble); 1. Core Definitions; 2. Canonical Equations; 3. Canonical Parameter Values; 4. Domain Status Table; 5. Naming Conventions; 6. Data Sources; 7. Derivation Chain; 8. Numerical Precision Requirements -->
 ---
 

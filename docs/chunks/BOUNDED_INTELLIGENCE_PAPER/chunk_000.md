@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: BOUNDED_INTELLIGENCE_PAPER.md -->
 <!-- Chunk: 1/4 -->
-<!-- Whole-doc hash: fafa68db59c233822b3a5734f0b90f51... -->
+<!-- Whole-doc hash: f069150eb759d2c71b75625881107cba... -->
 <!-- Sections: (preamble); Abstract; 1. Introduction; 2. Theoretical Foundation; 3. Result 1: The Infinite Loop Theorem; 4. Result 2: The Photonic Boundary; 5. Result 3: The Natural Intelligence Decomposition -->
 ---
 

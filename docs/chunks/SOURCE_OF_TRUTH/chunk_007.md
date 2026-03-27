@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: SOURCE_OF_TRUTH.md -->
 <!-- Chunk: 8/8 -->
-<!-- Whole-doc hash: 37ae06822674719d807a928b37ed081e... -->
+<!-- Whole-doc hash: d0d9d8749cea76a3acbc0e8ec88dddb8... -->
 <!-- Sections: 9k. Dimensional stress test and observer geometry; 9l. Chemistry from d=4 (gap60–67); 9m. Pharmacology as d=4 Qubit Measurement (gap197); 10. Repository Metadata -->
 ---
 
@@ -342,7 +342,7 @@ Drugs cluster at HBA/heavy-atom ratio = 3/10. Numerator 3 = q = d−1; denominat
 | Repository created | February 25, 2026 |
 | Date policy | Original date fixed; git history tracks revisions |
 | Tabs | 31 tabs in 6 groups |
-| Scripts | 234 (191 gap + 10 utility) |
-| Tests | 2415+ verified |
+| Scripts | 272 (261 gap + 11 utility) |
+| Tests | 2690+ verified |
 | Framework | React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4 |
 | Papers | 4 modular LaTeX papers (papers/) + 12 standalone (paper/) |

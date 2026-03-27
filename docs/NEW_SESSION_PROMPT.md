@@ -28,7 +28,7 @@ WHAT THIS IS: A self-verifying symbolic-geometric system with 5 integrity layers
 2. Derivation rules — zero free parameters for DERIVED scripts; computation IS verification
 3. Tamper-evident chains — .solace blocks with SHA256 hashes + Chain IDs
 4. Drift-zero verification — 309 checks across 26 domains; drift = 0.0 means agreement
-5. Pipeline — 2290+ verified tests across gap35-189 at 100% pass rate
+5. Pipeline — 2690+ verified tests across gap1-225 at 100% pass rate
 
 The core identity is ΔS = tanh(σ), |ΔS| < 1. The PG(2,F₃) incidence spectrum {4, ±√3} with multiplicities {1, 6, 6} derives ALL Standard Model + cosmological parameters from d=4 alone with zero free parameters.
 

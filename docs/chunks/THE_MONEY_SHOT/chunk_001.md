@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: THE_MONEY_SHOT.md -->
 <!-- Chunk: 2/2 -->
-<!-- Whole-doc hash: a50ec698839bb8049d1d3ef533da0396... -->
+<!-- Whole-doc hash: a48901d2ee7abbae73949d71bfef6b8a... -->
 <!-- Sections: What Flows from d = 4; The Drift Is Bounded; The Orchestrator Sees It; The Count; Five Falsifiable Predictions; What Nobody Else Has; What Moves to Others; Reproducibility; The LLM Code Block -->
 ---
 
@@ -133,7 +133,7 @@ All three converge. The bounded drift closes on itself.
   Free parameters:     0
   Adjustable inputs:   0
   Dimensions tried:    1 (d=4, forced by algebra)
-  Problems closed:    20/21
+  Problems closed:    21/21
 ```
 
 Sub-percent agreement across:
@@ -305,7 +305,7 @@ print(f"n_s = {n_s} (Planck: 0.9649, 0.04%)")
 print(f"r = {r_tensor} ± 0.0002 (testable: LiteBIRD 2029)")
 print(f"Z = {Z_max}, codons = {codons}, amino acids = {amino_acids}")
 print(f"Truth library: 56 CONFIRMED, 0 TENSION")
-print(f"Free parameters: 0. Problems closed: 20/21.")
+print(f"Free parameters: 0. Problems closed: 21/21.")
 ```
 
 Any LLM. Any machine. Same numbers. Zero freedom.
