@@ -439,10 +439,10 @@ LiteBIRD measures r far from 0.0035, BRT is falsified. Clean.
 
 Three items. All refinements, not missing physics.
 
-1. **Fermion mass uniqueness proof** — gap72 derives all 9 masses from
-   Schubert filtration. Bruhat order forces the assignment (gap100).
-   Formal no-go theorem proving uniqueness of filtration weights not yet
-   written. This is a pure mathematics task.
+1. ~~**Fermion mass uniqueness proof**~~ **CLOSED** (gap193, 31/31 PASS; gap198, 53/53 PASS).
+   Three independent proofs converge: exhaustive search (1/48 survives),
+   CKM+Koide algebraic lock (1/6), dimensional necessity (d=4 unique).
+   All 9 masses within 5% of PDG, 5 within 1%.
 
 2. **n_eff scale dependence** — n_eff = 6 at galactic, ~15 at cosmological.
    Needs sl2cfoam-next numerics. Computational, not conceptual.

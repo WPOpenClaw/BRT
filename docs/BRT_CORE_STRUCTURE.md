@@ -622,9 +622,9 @@ Truth library (gap177/178): 56 CONFIRMED, 0 TENSION, 0 CAUTION, 0 INCORRECT, 8 U
 1. ~~**G and H₀ from first principles**~~ **CLOSED** (gap102, 10/10 PASS):
    H₀ = 67.29 km/s/Mpc predicted from G_NIST via 137/90 conjugacy (0.1σ from Planck).
    G and H₀ are conjugate variables; one measurement determines both.
-2. **Fermion mass uniqueness** — gap72 derives masses from Schubert
-   filtration but the uniqueness of the weight assignment is unproven.
-   Bruhat order on S₄ forces the assignment (gap100), but formal no-go theorem needed.
+2. ~~**Fermion mass uniqueness**~~ **CLOSED** (gap193, 31/31 PASS; gap198, 53/53 PASS).
+   Three independent proofs: exhaustive search (1/48), CKM+Koide lock (1/6),
+   dimensional necessity (d=4 unique). All 9 masses within 5% of PDG, 5 within 1%.
 3. ~~**Full scattering amplitudes**~~ **CLOSED** (gap101, 39/39 PASS):
    Feynman rules from spectral decomposition of 13×13 incidence matrix.
    Eigenvalues {4, ±√3}, multiplicities {1, 6, 6}. Propagator, 4-valent vertex,

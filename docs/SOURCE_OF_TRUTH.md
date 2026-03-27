@@ -109,7 +109,10 @@ g_μν = (1 − ΔS) η_μν + h_μν(R, C)
 A = 8π γ ℓ_P² √(j(j+1))
 ```
 
-γ ≈ 0.2375 (Immirzi parameter).
+γ = 5/24 = (d+1)/d! ≈ 0.2083 (Immirzi parameter — DERIVED, not free).
+Vertex norm 101/24 = d + (d+1)/|S_d| forces γ from d=4 alone (gap181, 48/48 PASS).
+Historical value γ ≈ 0.2375 (Meissner 2004) was from black hole entropy fitting;
+BRT derives it geometrically with zero free parameters.
 
 ### 2.10 Collective Resonance
 
@@ -754,7 +757,7 @@ Three scripts, each forced by the previous one's output, resolving the apparent 
 | gap42 | j₀ = C(6,2)/C(4,2) = 15/6 = 5/2 — composite vertex hypothesis | Two 4-valent EPRL nodes sharing an internal edge → 6-valent effective vertex with C(6,2) = 15 channels |
 | gap43 | j₀ = 2n/(n−1) for n=5 (4-simplex); 4!+1 = 5² is unique to n=5 | Three independent routes: composite vertex, simplex topology, gap arithmetic |
 
-**Complete derivation chain:** spacetime d = 4 → Δ^4 → v = 4 → C(4,2) = 6 → C(6,2) = 15 → 14/15 → C = 5.771. Inputs: dimension d + Immirzi γ. Everything else is combinatorics.
+**Complete derivation chain:** spacetime d = 4 → Δ^4 → v = 4 → C(4,2) = 6 → C(6,2) = 15 → 14/15 → C = 5.771. Input: dimension d alone. γ = 5/24 is derived from d=4 (gap181). Everything else is combinatorics.
 
 **Predictions:** 14 falsifiable predictions (P1–P14) for sl2cfoam-next. See gap41–43 scripts and §9b.
 

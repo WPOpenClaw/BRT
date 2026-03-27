@@ -540,7 +540,7 @@ All 12 predictions SHA256-hashed in gap105. No retroactive adjustment possible â
 ## 14. Open Research Questions
 
 1. **G\_N numerical value:** Hierarchy exponent 60 = C(5,2) x C(4,2) is derived (gap97). Converting to Newton's constant requires M\* precision.
-2. **Fermion mass uniqueness:** Schubert filtration weights reproduce all 9 masses. Proof that these are the only consistent weights is not yet complete.
+2. ~~**Fermion mass uniqueness:**~~ **CLOSED** (gap193, 31/31 PASS; gap198, 53/53 PASS). Three independent proofs: exhaustive search (1/48 survives 5% PDG criterion), CKM+Koide algebraic lock (1/6), dimensional necessity (d=4 scores 9/9, all others 0/9).
 3. **CKM rho-bar and eta-bar:** 7/9 CKM elements derived from geometry. The remaining 2 require geometric derivation of CP-violating parameters.
 4. **Omega\_b tension:** Raw 5/96 = 0.0521 vs Planck 0.0493 (5.6%). Corrected via r = 0.0035 to 0.04858 (0.03%). Mechanism for the correction requires further development.
 
