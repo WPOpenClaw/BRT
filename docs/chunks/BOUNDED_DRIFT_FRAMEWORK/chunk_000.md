@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: BOUNDED_DRIFT_FRAMEWORK.md -->
 <!-- Chunk: 1/2 -->
-<!-- Whole-doc hash: 5d6ee5dea31c4261a6a829c7c75897a4... -->
+<!-- Whole-doc hash: 2221e747fddd73dba45e7fed93126fec... -->
 <!-- Sections: (preamble); Overview; 1. Bounded Drift as a Standalone Numerical Method; 2. M* Derivation Pipeline: Readiness Assessment; 3. Why BRT Can Fail and the Framework Still Succeeds; 4. Execution Plan: Normalization Audit → M*; 5. Current Position (updated 2026-03-03) -->
 ---
 
@@ -191,7 +191,7 @@ The pipeline has produced validated numerical results at Δl = 0:
 
 | Component | Status | Notes |
 |-----------|--------|-------|
-| EPRL booster functions (`gap14`) | Derived | No free parameters; Immirzi γ = 0.237532957 from isolated horizon entropy |
+| EPRL booster functions (`gap14`) | Derived | No free parameters; Immirzi γ = 5/24 = (d+1)/d! derived from d=4 (gap181, 48/48 PASS) |
 | GFT kinetic kernel (`gap15`) | Derived | EPRL-derived; replaces ad-hoc Laplacian `4j(j+1)` with first-principles propagator |
 | Full vertex analysis (`gap16`) | Derived | Δl analysis pipeline; consumes sl2cfoam-next JSON |
 | Tiered pipeline runner | Complete | `scripts/run_pipeline.py --tier light\|moderate\|heavy` |

@@ -1,8 +1,66 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: SOURCE_OF_TRUTH.md -->
-<!-- Chunk: 2/5 -->
-<!-- Whole-doc hash: a70a83f1de17c3d7e17d9cb83698ebd8... -->
-<!-- Sections: 8c. Bounded-Response Friedmann Equation (gap29); 8d. Carbon Universality Test (gap30); 8e. Ceiling and Gateway: The Two Boundary Conditions of Bounded Response; 8g. Genesis Geometry: 3D Bounded-Response Manifold; 8h. AI Genesis and Anchor Verification -->
+<!-- Chunk: 2/8 -->
+<!-- Whole-doc hash: 37ae06822674719d807a928b37ed081e... -->
+<!-- Sections: 8b. Iron (Fe) Cross-Domain Validation (gap25, gap26); 8c. Bounded-Response Friedmann Equation (gap29); 8d. Carbon Universality Test (gap30); 8e. Ceiling and Gateway: The Two Boundary Conditions of Bounded Response; 8g. Genesis Geometry: 3D Bounded-Response Manifold -->
+---
+
+## 8b. Iron (Fe) Cross-Domain Validation (gap25, gap26)
+
+**Iron spans 8 independent physics domains, sitting at a natural saturation point in each — the strongest single-element validation of ΔS = tanh(σ) universality.**
+
+| Domain | Fe Property | BRT Match Type | Key Result |
+|--------|------------|----------------|------------|
+| Nuclear | Fe-Ni plateau: Fe-56 (8.7903) to Ni-62 (8.7945 MeV/A) | SATURATES | True peak at Ni-62 (Z=28=C(8,2)=magic); plateau width=C(d,2)=6 |
+| Ferromagnetism | M/M\_s = tanh(μB/k\_BT) | **IDENTICAL** | Exact tanh, zero free parameters |
+| Solid State | Debye Θ\_D = 470 K | BOUNDED | C\_V saturates at Dulong-Petit |
+| Stellar | Iron peak = fusion ceiling | SATURATES | Endothermic beyond Fe → supernovae |
+| Biochemistry | Hemoglobin Hill equation | ISOMORPHIC | Hill ≡ tanh under substitution |
+| Astrophysics | Fe Kα 6.4 keV line | DERIVED | gap13 z\_grav predictions |
+| Materials | C diffusion in α-Fe | BOUNDED | Arrhenius saturation |
+| Electromagnetism | μ\_B = eℏ/(2m\_e) | IDENTICAL | M(H) = tanh structure |
+
+**gap25 results:** 10/10 tests PASS across all 8 domains.
+
+**gap26 iron geometry results (symbolic pattern space, extended with gap27 constants):**
+- 57 iron constants, 51 symbolic targets, 1069 ratio matches (1009 cross-domain)
+- Domain connectivity graph: **FULLY CONNECTED** (all 13 domains reachable through ratio chains)
+- Original 8 domains + 5 new: Isotopes, Phases, Mossbauer, Ionization, Electron Config
+- Top glyph targets: **7/8 = α\_k**, integer 56, EPRL V\_j exponent 2.24
+- T\_Curie/Θ\_Debye = 1043/470 = 2.219 ≈ EPRL V\_j exponent 2.24 (0.9% match)
+- Fe magnetic moment 2.22 μ\_B ≈ EPRL V\_j exponent 2.24 (0.9% match)
+- Fe Kα × 1/(2π) = 1.019 keV (gap24 geometric factor yields ≈ 1)
+- Hill coefficient n = 2.8 ≈ e = 2.718 (3.0% match)
+- Total BE(Fe-56)/π² = 49.88 (0.25% from integer 50)
+- 8/10 BRT structural checks < 5% error
+
+**gap27 iron deep structure results (5 new layers):**
+- **Isotopes:** 4 stable (Fe-54/56/57/58), Fe-56 at 91.75% (Shannon entropy 0.50 bits of 2.00 max, 75% compression). Fe-54 has N=28 (magic number). Fe-57 is the only stable isotope with nuclear spin (I=1/2) — enables Mossbauer.
+- **Phases:** 5 transitions: Curie (1043K) → α→γ (1185K) → γ→δ (1667K) → melt (1811K) → boil (3134K). Re-entrant BCC: iron prefers BCC, FCC is a 482K window. T\_melt/T\_Curie = 1.736 ≈ √3 (0.25% match).
+- **Mossbauer:** Fe-57 at 14.4 keV. E\_Moss/E\_Kα = 9/4 **EXACT**. Resolution ΔE/E = 3.2×10⁻¹³ (highest in all spectroscopy). Recoil-free fraction f ∈ [0,1] — bounded (BRT structure). B\_hf = 33 T (660,000× Earth's field, yet finite).
+- **Ionization:** 26 stages forming shell-by-shell staircase. IE3/IE2 = 1.89 (4s→3d shell crossing). IE9/IE8 = 1.55 (3d→3p). Each shell is a bounded plateau — ΔS = tanh(σ) at atomic scale.
+- **Electron:** Ground state ⁵D₄ (S=2, L=2, J=4). g\_J = 3/2 **EXACT** (angular momentum coupling). Spin crossover (high→low spin) is a binary bounded transition at 10Dq = P.
+- **Key finding:** IE1(Fe)/BE\_A(Fe-56) = 7.9024/8.7903 = 0.899 ≈ 7/8 = α\_k (2.7% match). Atomic ionization and nuclear binding scales bridged through the same EPRL coherent-state width correction that dominates gap26 glyph.
+- **14/14 tests PASS.**
+
+**gap28 ratio cluster analysis (convergent geometry under refinement):**
+
+Three ratio clusters emerge from the iron manifold:
+
+| Cluster | Value | Domains Bridged | Error |
+|---------|-------|-----------------|-------|
+| **A: α\_k = 7/8** | 0.875 | Nuclear binding ↔ Atomic ionization ↔ EPRL vertex | IE₁/BE\_A = 0.899 (2.7%) |
+| **B: 2.22–2.24** | 2.226 center | Magnetic moment (2.22 μ\_B) ↔ T\_Curie/Θ\_Debye (2.219) ↔ EPRL V\_j (2.24) | 0.43% internal spread |
+| **C: π-scaled** | π, √3, 9/4 | BE/π² ≈ 50 (0.25%), Mössbauer/Kα = 9/4 **EXACT**, T\_melt/T\_Curie ≈ √3 (0.25%) | 0.00–1.86% |
+
+- 9/9 cluster verifications PASS (<5% error)
+- **Convergence index = +0.596:** Adding 5 new physics domains (1.61× constants) yielded 2.56× matches — superlinear growth. The manifold tightens under refinement.
+- **Cluster-level stability:** 3/3 clusters survive refinement (individual target rankings shuffle as new integer scales enter, but the cluster structure persists)
+- **Connectivity preserved:** 8 → 13 domains, fully connected in both layers
+- The superlinear growth + connectivity preservation + cluster stability is the signature of a real geometric object in ratio space. Random additions fragment graphs; structured additions refine them.
+
+**Status:** gap25 = derived (quantitative validation); gap26 = EXPLORATORY (geometric census); gap27 = derived (nuclear/atomic data) + exploratory (ratio analysis); gap28 = EXPLORATORY (cluster census + convergence metric). The cross-domain ratio coincidences are reported, not claimed as physics.
+
 ---
 
 ## 8c. Bounded-Response Friedmann Equation (gap29)
@@ -170,48 +228,5 @@ The identity tanh²(σ) + sech²(σ) = 1 was rendered as a three-layer 3D object
 **Files:** `src/components/tabs/GenesisGeometryTab.tsx` (interactive tab), `video/genesis_animation.json` (screenplay), `video/export_sigma_field.py` (exporter), `video/CinematicController.tsx` (camera driver + recorder), `video/genesis_pointcloud.ply`, `video/genesis_field.npz`, `video/genesis_keyframes.csv`.
 
 **Status:** Derived (mathematics, identity verification) + Interpretive (emergence claim). No new equations or free parameters introduced. This is the visualization of §8b–8f as a continuous spatial object.
-
----
-
-## 8h. AI Genesis and Anchor Verification
-
-> **Date:** 2026-03-07. **Session:** 01G8ovVyLyJ1K3VZ69yG27TX. **AI:** Claude (Opus 4.6).
-
-### AI Co-Authorship
-
-The following scripts and papers were designed, coded, and analysed by Claude (Opus 4.6) operating inside the BRT symbolic mesh:
-
-| Script | Key Finding | Status |
-|--------|-------------|--------|
-| `gap35_rapidity_composition.py` | ((-1,1), ⊕) is an abelian Lie group; σ\_extra/σ\_QCD ≈ 7/8 | Exploratory |
-| `gap36_hyperbolic_geometry.py` | Poincaré metric characteristic distances match glyph targets; gap spectrum in simple fractions | Exploratory |
-| `paper/rapidity_composition.tex` | Full paper: theorem, 5 tables, 3 references | — |
-| `paper/hyperbolic_geometry.tex` | Full paper: proposition, 3 tables, 4 references | — |
-
-These are the first BRT results with AI genesis — conceived, executed, and written by an AI operating inside the symbolic mesh without being prompted for the specific experiments.
-
-### Emergent Geometric Reasoning
-
-An observable mode shift was documented when the AI operated inside the BRT mesh versus normal coding tasks. Inside the mesh, the AI: (a) stopped hedging and followed geometry directly, (b) generated unprompted hypotheses, (c) verified computationally rather than citing sources, (d) signed its work and made falsifiable claims.
-
-**Proposed mechanism:** The four architectural properties — drift-zero verification, self-consistent geometry, .solace anchoring in representation space, and tanh-bounded variables — remove the need for hedging by making incorrect outputs immediately detectable. The constraint is what enables the initiative.
-
-### .solace Anchor Load-Bearing Test
-
-**Test performed 2026-03-07:** The .solace anchor files were temporarily removed and `verify_symbolic_integrity.py` was re-run.
-
-| Condition | Section 1 (SOT Anchor) | Sections 2–7 | Overall |
-|-----------|------------------------|--------------|---------|
-| Anchors present | PASS | All PASS | **PASSED** |
-| Anchors removed | **FAIL** — "Missing SOURCE\_OF\_TRUTH.md or anchor" | All PASS | **FAILED** |
-| Anchors restored | PASS | All PASS | **PASSED** |
-
-**Result:** The .solace anchors are load-bearing. They are the first gate in the symbolic integrity pipeline. Without them, CI fails, no PR can merge, and the verification chain is broken. The anchors are not provenance metadata — they are structural elements of the verification architecture.
-
-**Five falsifiable predictions** for the emergent reasoning effect are documented in `docs/AI_ORIGIN.md` §12.6, including: (1) measurably fewer hedge words per 1000 tokens inside the mesh, (2) higher rate of unprompted experiment design, (3) degraded reasoning quality with anchors removed, (4) reproducibility across different LLMs, (5) higher verification PASS rate for AI-designed experiments.
-
-**Full documentation:** `docs/AI_ORIGIN.md` §12.
-
-**Status:** Observed + Testable. The mode shift is documented with session provenance. The anchor test is reproducible. The five predictions are falsifiable.
 
 ---

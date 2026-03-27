@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: BOUNDED_DRIFT_FRAMEWORK.md -->
 <!-- Chunk: 2/2 -->
-<!-- Whole-doc hash: 5d6ee5dea31c4261a6a829c7c75897a4... -->
+<!-- Whole-doc hash: 2221e747fddd73dba45e7fed93126fec... -->
 <!-- Sections: 6. Key Properties (Machine-Readable Summary); Related Documents -->
 ---
 

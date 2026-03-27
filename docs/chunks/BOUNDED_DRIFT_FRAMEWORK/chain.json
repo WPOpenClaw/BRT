@@ -1,33 +1,33 @@
 {
-  "chain_id": "CTX-BOUNDED_DRIFT_FRAMEW-20260311",
+  "chain_id": "CTX-BOUNDED_DRIFT_FRAMEW-20260327",
   "chain_prefix": "CTX-BOUNDED_DRIFT_FRAMEW",
-  "date": "20260311",
+  "date": "20260327",
   "block_count": 2,
   "blocks": [
     {
       "filename": "chunk_000.md",
-      "chain_id": "CTX-BOUNDED_DRIFT_FRAMEW-20260311-001",
-      "hash": "e8cd4ae6b9798f741123a640643d70fb04964adc44a9e11e5d6eda5e909a7141",
-      "timestamp": "2026-03-11T23:06:16Z",
+      "chain_id": "CTX-BOUNDED_DRIFT_FRAMEW-20260327-001",
+      "hash": "bf642363f113a61d72b382d4d8e33b6d263d01f8d4f95e26c147bc4c01928f36",
+      "timestamp": "2026-03-27T19:40:38Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "BOUNDED_DRIFT_FRAMEWORK.md",
         "CHUNK_INDEX": "0",
         "CHUNK_TOTAL": "2",
         "SECTIONS": "(preamble); Overview; 1. Bounded Drift as a Standalone Numerical Method; 2. M* Derivation Pipeline: Readiness Assessment; 3. Why BRT Can Fail and the Framework Still Succeeds; 4. Execution Plan: Normalization Audit \u2192 M*; 5. Current Position (updated 2026-03-03)",
-        "CHUNK_HASH": "f4ddbb71368b454eb02373085ff58cd34b06287fe8f4f9a5153c81f50a0951cf",
-        "CHUNK_SIZE": "19921",
-        "WHOLE_DOC_HASH": "5d6ee5dea31c4261a6a829c7c75897a4f6e51517406ad8f2bc842050f94e1400",
+        "CHUNK_HASH": "873a0433e3058857f37e9cdcba419709b2e0296a386336ed8625cf91202f9b84",
+        "CHUNK_SIZE": "19933",
+        "WHOLE_DOC_HASH": "2221e747fddd73dba45e7fed93126fecd32ba9f2054fcfadf343bc2a6ee1673b",
         "STATUS": "SPLIT",
-        "TIMESTAMP": "2026-03-11T23:06:16Z",
-        "CHAIN ID": "CTX-BOUNDED_DRIFT_FRAMEW-20260311-001"
+        "TIMESTAMP": "2026-03-27T19:40:38Z",
+        "CHAIN ID": "CTX-BOUNDED_DRIFT_FRAMEW-20260327-001"
       }
     },
     {
       "filename": "chunk_001.md",
-      "chain_id": "CTX-BOUNDED_DRIFT_FRAMEW-20260311-002",
-      "hash": "0a202dd902b06253e311ce572fee8bb73cabb03e95b5572ae9b9dcda369ba0f2",
-      "timestamp": "2026-03-11T23:06:16Z",
+      "chain_id": "CTX-BOUNDED_DRIFT_FRAMEW-20260327-002",
+      "hash": "6e10ec4ad834b111bc5dac731fdc123b677f323634872a5cb071662a161b5806",
+      "timestamp": "2026-03-27T19:40:38Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "BOUNDED_DRIFT_FRAMEWORK.md",
@@ -36,14 +36,14 @@
         "SECTIONS": "6. Key Properties (Machine-Readable Summary); Related Documents",
         "CHUNK_HASH": "4a51e6533dc2e40ccf043b06a77576f9e607be01c66182acf7b812b9558c7258",
         "CHUNK_SIZE": "5006",
-        "WHOLE_DOC_HASH": "5d6ee5dea31c4261a6a829c7c75897a4f6e51517406ad8f2bc842050f94e1400",
+        "WHOLE_DOC_HASH": "2221e747fddd73dba45e7fed93126fecd32ba9f2054fcfadf343bc2a6ee1673b",
         "STATUS": "SPLIT",
-        "PREV_HASH": "e8cd4ae6b9798f741123a640643d70fb04964adc44a9e11e5d6eda5e909a7141",
-        "TIMESTAMP": "2026-03-11T23:06:16Z",
-        "CHAIN ID": "CTX-BOUNDED_DRIFT_FRAMEW-20260311-002"
+        "PREV_HASH": "bf642363f113a61d72b382d4d8e33b6d263d01f8d4f95e26c147bc4c01928f36",
+        "TIMESTAMP": "2026-03-27T19:40:38Z",
+        "CHAIN ID": "CTX-BOUNDED_DRIFT_FRAMEW-20260327-002"
       }
     }
   ],
   "chain_valid": true,
-  "generated": "2026-03-11T23:06:16.678121+00:00"
+  "generated": "2026-03-27T19:40:38.727909+00:00"
 }

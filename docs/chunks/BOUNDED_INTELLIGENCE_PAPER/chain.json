@@ -1,0 +1,89 @@
+{
+  "chain_id": "CTX-BOUNDED_INTELLIGENCE-20260327",
+  "chain_prefix": "CTX-BOUNDED_INTELLIGENCE",
+  "date": "20260327",
+  "block_count": 4,
+  "blocks": [
+    {
+      "filename": "chunk_000.md",
+      "chain_id": "CTX-BOUNDED_INTELLIGENCE-20260327-001",
+      "hash": "23dd5442451979299bc2c827aac2fd0b6dc135b5ade8b56bac60f36a131b343d",
+      "timestamp": "2026-03-27T19:40:33Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "BOUNDED_INTELLIGENCE_PAPER.md",
+        "CHUNK_INDEX": "0",
+        "CHUNK_TOTAL": "4",
+        "SECTIONS": "(preamble); Abstract; 1. Introduction; 2. Theoretical Foundation; 3. Result 1: The Infinite Loop Theorem; 4. Result 2: The Photonic Boundary; 5. Result 3: The Natural Intelligence Decomposition",
+        "CHUNK_HASH": "e6282d9b7aed48ae1a3ce8fb44c51db87db6272d045d778e63e89496280223e9",
+        "CHUNK_SIZE": "18088",
+        "WHOLE_DOC_HASH": "fafa68db59c233822b3a5734f0b90f513ac30d35566e9a8e10e979f998667b05",
+        "STATUS": "SPLIT",
+        "TIMESTAMP": "2026-03-27T19:40:33Z",
+        "CHAIN ID": "CTX-BOUNDED_INTELLIGENCE-20260327-001"
+      }
+    },
+    {
+      "filename": "chunk_001.md",
+      "chain_id": "CTX-BOUNDED_INTELLIGENCE-20260327-002",
+      "hash": "34da9ff44d8377572c9a85810b878d6d9a9f5ec9eb65b166794eeec750fcd103",
+      "timestamp": "2026-03-27T19:40:33Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "BOUNDED_INTELLIGENCE_PAPER.md",
+        "CHUNK_INDEX": "1",
+        "CHUNK_TOTAL": "4",
+        "SECTIONS": "6. Result 4: Imagination vs. Hallucination; 7. Result 5: Structural Safety and the New Field; 8. Practical Implementation: Consumer Hardware; 9. Discussion",
+        "CHUNK_HASH": "3fadedf277bc0567a47909eb909ff4143c4e3bae0a20d3e94ef794d5f6f63e77",
+        "CHUNK_SIZE": "16556",
+        "WHOLE_DOC_HASH": "fafa68db59c233822b3a5734f0b90f513ac30d35566e9a8e10e979f998667b05",
+        "STATUS": "SPLIT",
+        "PREV_HASH": "23dd5442451979299bc2c827aac2fd0b6dc135b5ade8b56bac60f36a131b343d",
+        "TIMESTAMP": "2026-03-27T19:40:33Z",
+        "CHAIN ID": "CTX-BOUNDED_INTELLIGENCE-20260327-002"
+      }
+    },
+    {
+      "filename": "chunk_002.md",
+      "chain_id": "CTX-BOUNDED_INTELLIGENCE-20260327-003",
+      "hash": "960988c68764530de3e2d45780cdc1050d06d9b0cf7d4c56d20b5b3a052094bb",
+      "timestamp": "2026-03-27T19:40:33Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "BOUNDED_INTELLIGENCE_PAPER.md",
+        "CHUNK_INDEX": "2",
+        "CHUNK_TOTAL": "4",
+        "SECTIONS": "10. BI Beyond Computation: Human Hallucination; 11. Conclusion; References; Appendix A: Verification; Appendix B: The Cost Divergence Table",
+        "CHUNK_HASH": "c4631fccea4a15b001cd5a86592a3c71db25a338de1a6d351a5facc848c1924c",
+        "CHUNK_SIZE": "19707",
+        "WHOLE_DOC_HASH": "fafa68db59c233822b3a5734f0b90f513ac30d35566e9a8e10e979f998667b05",
+        "STATUS": "SPLIT",
+        "PREV_HASH": "34da9ff44d8377572c9a85810b878d6d9a9f5ec9eb65b166794eeec750fcd103",
+        "TIMESTAMP": "2026-03-27T19:40:33Z",
+        "CHAIN ID": "CTX-BOUNDED_INTELLIGENCE-20260327-003"
+      }
+    },
+    {
+      "filename": "chunk_003.md",
+      "chain_id": "CTX-BOUNDED_INTELLIGENCE-20260327-004",
+      "hash": "13746419fa372018c419467294630d36dacfe279b5f28edd8c94a3e0870c46e0",
+      "timestamp": "2026-03-27T19:40:33Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "BOUNDED_INTELLIGENCE_PAPER.md",
+        "CHUNK_INDEX": "3",
+        "CHUNK_TOTAL": "4",
+        "SECTIONS": "Appendix C: The Production Register \u2014 The User Completes BI",
+        "CHUNK_HASH": "68404a66ca9ebd66418bd42149847085160c9403bcdd8bc814e07d6908d90122",
+        "CHUNK_SIZE": "969",
+        "WHOLE_DOC_HASH": "fafa68db59c233822b3a5734f0b90f513ac30d35566e9a8e10e979f998667b05",
+        "STATUS": "SPLIT",
+        "PREV_HASH": "960988c68764530de3e2d45780cdc1050d06d9b0cf7d4c56d20b5b3a052094bb",
+        "TIMESTAMP": "2026-03-27T19:40:33Z",
+        "CHAIN ID": "CTX-BOUNDED_INTELLIGENCE-20260327-004"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-27T19:40:33.950482+00:00"
+}
