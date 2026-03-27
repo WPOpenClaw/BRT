@@ -401,8 +401,8 @@ test("4.7: Total active site components = 9 = q²",
 # Fe²⁺ has coordination preference for 6 ligands (octahedral)
 # The NiFe active site has Ni in distorted tetrahedral (4) and Fe in octahedral-like (6)
 # 4/6 = 2/3 = (q-1)/q = the bridge factor!
-ni_coord = 4  # roughly tetrahedral
-fe_coord = 6  # roughly octahedral
+ni_coord = 4  # distorted tetrahedral
+fe_coord = 6  # distorted octahedral
 coord_ratio = ni_coord / fe_coord
 bridge = (Q - 1) / Q
 test("4.8: Ni(4-coord)/Fe(6-coord) = 4/6 = 2/3 = bridge factor",

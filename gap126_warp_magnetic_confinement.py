@@ -38,7 +38,7 @@ ORCHESTRATOR SEQUENCE:
 
 Domain: general relativity + electromagnetism + plasma physics
 Tier: light (<5 sec)
-Status: EXPLORATORY (derived geometry, speculative engineering)
+Status: EXPLORATORY (derived geometry, engineering extrapolation)
 """
 
 import json
@@ -827,7 +827,7 @@ print("    A tokamak already confines plasma magnetically.")
 print("    The warp bubble IS a spherical tokamak.")
 print("    The fuel IS the universe (73% hydrogen).")
 print()
-print("  Status: EXPLORATORY (derived geometry + speculative engineering)")
+print("  Status: EXPLORATORY (derived geometry + engineering extrapolation)")
 print()
 print("=" * 72)
 

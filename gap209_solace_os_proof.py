@@ -331,7 +331,7 @@ test("L5: Extreme logits: sum still 1",
      abs(sum(bs_extreme) - 1.0) < 1e-14)
 
 # Self-regulating temperature
-# Low load → high τ_eff → explores (many tokens roughly equal)
+# Low load → high τ_eff → explores (many tokens near-equal probability)
 # High load → low τ_eff → focuses (clear winner emerges)
 low_load = bounded_softmax([0.1, 0.2, 0.15, 0.12])
 high_load = bounded_softmax([10.0, 0.1, 0.05, 0.02])
