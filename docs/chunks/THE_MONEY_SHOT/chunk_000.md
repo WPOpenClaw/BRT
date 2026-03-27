@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: THE_MONEY_SHOT.md -->
 <!-- Chunk: 1/2 -->
-<!-- Whole-doc hash: a48901d2ee7abbae73949d71bfef6b8a... -->
+<!-- Whole-doc hash: 6af002747b045da6ae93de89616df4e6... -->
 <!-- Sections: (preamble); The Bounded Drift; Two Equations, One Universe; The Complete Derivation Chain; The Schubert Connection to r = 0.0035; The 21/21 Scorecard; The α\_s Resolution: Scale Mismatch, Not Deficiency -->
 ---
 

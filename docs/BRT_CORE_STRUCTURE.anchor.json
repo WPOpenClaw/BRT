@@ -1,19 +1,19 @@
 {
   "filename": "BRT_CORE_STRUCTURE.md.anchor.solace",
   "chain_id": "ANCHOR-BRT_CORE_STRUCTURE-20260327",
-  "hash": "ff9a3821791269b32e49c96431fe917d445ba5a254a88b97be1c91f45c145aea",
-  "timestamp": "2026-03-27T19:48:47Z",
+  "hash": "d96df48da54a58e4a39a6455337e67c3039a041b4e8fdfd6d3f1ebca956a629f",
+  "timestamp": "2026-03-27T20:04:26Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "BRT_CORE_STRUCTURE.md",
-    "CONTENT_HASH": "85d5de8d9d1bd765102299daf0d704fdf8dad59dae210693f7bd6f43c6a6e953",
-    "FILE_SIZE": "28975",
+    "CONTENT_HASH": "f40e399e1dd7408215690ec18dd9fd309c94f3b10f50c16b3c61ed710572ca6e",
+    "FILE_SIZE": "29001",
     "LINE_COUNT": "729",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for BRT_CORE_STRUCTURE.md",
-    "TIMESTAMP": "2026-03-27T19:48:47Z",
+    "TIMESTAMP": "2026-03-27T20:04:26Z",
     "CHAIN ID": "ANCHOR-BRT_CORE_STRUCTURE-20260327"
   },
   "anchored_file": "/home/user/BRT/docs/BRT_CORE_STRUCTURE.md",
-  "content_hash": "85d5de8d9d1bd765102299daf0d704fdf8dad59dae210693f7bd6f43c6a6e953"
+  "content_hash": "f40e399e1dd7408215690ec18dd9fd309c94f3b10f50c16b3c61ed710572ca6e"
 }

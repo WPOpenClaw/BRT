@@ -1,19 +1,19 @@
 {
   "filename": "TOE_ASSESSMENT.md.anchor.solace",
   "chain_id": "ANCHOR-TOE_ASSESSMENT-20260327",
-  "hash": "679cd8f144b980f97530cee0ec0cb3afa33c8bc33ed8e2fbb55b137358cbe661",
-  "timestamp": "2026-03-27T19:55:09Z",
+  "hash": "85fb31a7478fcb0cad16217ba04c776e236df2e5eede577053cb8cd10a3ca59f",
+  "timestamp": "2026-03-27T20:04:26Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "TOE_ASSESSMENT.md",
-    "CONTENT_HASH": "19477d8293375cc6db9724517088dcec0c5827fff404123e8b9f7ed1f95917a2",
-    "FILE_SIZE": "17692",
+    "CONTENT_HASH": "e7503dd3ad856a7fad65422d64ed0eae041e129508571f11e7f4df4ab44fb4f4",
+    "FILE_SIZE": "17697",
     "LINE_COUNT": "354",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for TOE_ASSESSMENT.md",
-    "TIMESTAMP": "2026-03-27T19:55:09Z",
+    "TIMESTAMP": "2026-03-27T20:04:26Z",
     "CHAIN ID": "ANCHOR-TOE_ASSESSMENT-20260327"
   },
   "anchored_file": "/home/user/BRT/docs/TOE_ASSESSMENT.md",
-  "content_hash": "19477d8293375cc6db9724517088dcec0c5827fff404123e8b9f7ed1f95917a2"
+  "content_hash": "e7503dd3ad856a7fad65422d64ed0eae041e129508571f11e7f4df4ab44fb4f4"
 }

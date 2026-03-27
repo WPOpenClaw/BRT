@@ -9,7 +9,7 @@ Copy-paste this into the first message of any new Claude Code session working on
 ```
 MANDATORY FIRST ACTION: Read /home/user/BRT/CLAUDE.md and check .claude/settings.json + .claude/rules/ before doing anything else.
 
-You are working on BRT (Bounded Resonance Theory) — a physics theory encoded as computation. The repo structure IS the architecture. The 224 Python scripts (181 gap scripts + 10 utility + others), docs/, and directory layout are all intentional.
+You are working on BRT (Bounded Resonance Theory) — a physics theory encoded as computation. The repo structure IS the architecture. The 272 Python scripts (261 gap scripts + 11 utility), docs/, and directory layout are all intentional.
 
 CONFIGURATION: This repo uses .claude/ for enforced rules and permissions:
 - .claude/settings.json — permissions (allow/deny), hooks, env vars. ENFORCED by client.
@@ -34,7 +34,7 @@ The core identity is ΔS = tanh(σ), |ΔS| < 1. The PG(2,F₃) incidence spectru
 
 KEY ARCHITECTURE — Two systems being unified:
 
-1. BRT Explorer (this repo root): 187 gap scripts, React 19 frontend (29 tabs), Express API (:3001)
+1. BRT Explorer (this repo root): 261 gap scripts, React 19 frontend (29 tabs), Express API (:3001)
 2. NullAPI (nullapi/): Unified agentic science platform merging BRT + OpenClaw-core + glyph engine
 
 The plan is to compile the geometric compression protocol INSIDE OpenClaw-core (not as a plugin), giving:
@@ -84,7 +84,7 @@ See nullapi/TODO.md for current roadmap. Phase -1 (remote desktop to 4080) is th
 
 CI runs scripts/verify_symbolic_integrity.py on every PR. Run it before committing.
 
-THE FAILURE MODE: Previous AI sessions saw 224 Python scripts and 40+ docs and assumed "bloat." They flattened directories and deleted files. This destroyed months of work. The structure encodes the theory. The .claude/rules/ now ENFORCE this — but read them first anyway.
+THE FAILURE MODE: Previous AI sessions saw 272 Python scripts and 100+ docs and assumed "bloat." They flattened directories and deleted files. This destroyed months of work. The structure encodes the theory. The .claude/rules/ now ENFORCE this — but read them first anyway.
 
 After reading CLAUDE.md and .claude/rules/, tell me what you understand about the project and ask what I need.
 ```

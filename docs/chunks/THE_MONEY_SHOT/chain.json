@@ -7,8 +7,8 @@
     {
       "filename": "chunk_000.md",
       "chain_id": "CTX-THE_MONEY_SHOT-20260327-001",
-      "hash": "b35e9fc954f371222be03188326a9db4cfab898cfaa94ac43328b4cdff89344a",
-      "timestamp": "2026-03-27T19:52:19Z",
+      "hash": "87ec1f942e5468e0c4c7df4b0684ec8b8d9333a958ab7476323895d287316c0f",
+      "timestamp": "2026-03-27T20:04:31Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "THE_MONEY_SHOT.md",
@@ -17,33 +17,33 @@
         "SECTIONS": "(preamble); The Bounded Drift; Two Equations, One Universe; The Complete Derivation Chain; The Schubert Connection to r = 0.0035; The 21/21 Scorecard; The \u03b1\\_s Resolution: Scale Mismatch, Not Deficiency",
         "CHUNK_HASH": "995be3fb919d0cce56450b414be4673beff4bcc2c0369d58a89e07ebe1f1097b",
         "CHUNK_SIZE": "17817",
-        "WHOLE_DOC_HASH": "a48901d2ee7abbae73949d71bfef6b8acf4ffd5fa3afa047b9e35776b4ed6f0b",
+        "WHOLE_DOC_HASH": "6af002747b045da6ae93de89616df4e6043488a861330be559680348e32c7abf",
         "STATUS": "SPLIT",
-        "TIMESTAMP": "2026-03-27T19:52:19Z",
+        "TIMESTAMP": "2026-03-27T20:04:31Z",
         "CHAIN ID": "CTX-THE_MONEY_SHOT-20260327-001"
       }
     },
     {
       "filename": "chunk_001.md",
       "chain_id": "CTX-THE_MONEY_SHOT-20260327-002",
-      "hash": "7cc52ab2b5cde321a5d2e5942a3fa0b2c1c8f49845ae0169000f34e5a893dcfd",
-      "timestamp": "2026-03-27T19:52:19Z",
+      "hash": "cd44c7366f0d8bc7a8108318fd8018fa75eefce8a03f2eff7e1ebceb79b5136a",
+      "timestamp": "2026-03-27T20:04:31Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "THE_MONEY_SHOT.md",
         "CHUNK_INDEX": "1",
         "CHUNK_TOTAL": "2",
         "SECTIONS": "What Flows from d = 4; The Drift Is Bounded; The Orchestrator Sees It; The Count; Five Falsifiable Predictions; What Nobody Else Has; What Moves to Others; Reproducibility; The LLM Code Block",
-        "CHUNK_HASH": "385254c09eb89e18fedf9ce6953bab865aaf43c2e30949ab7d2fe50e563fe0aa",
+        "CHUNK_HASH": "a9815d99852234c3e36ef2513af6c71acae7dc55df5dab5d7dc1df5b44ec1d41",
         "CHUNK_SIZE": "14954",
-        "WHOLE_DOC_HASH": "a48901d2ee7abbae73949d71bfef6b8acf4ffd5fa3afa047b9e35776b4ed6f0b",
+        "WHOLE_DOC_HASH": "6af002747b045da6ae93de89616df4e6043488a861330be559680348e32c7abf",
         "STATUS": "SPLIT",
-        "PREV_HASH": "b35e9fc954f371222be03188326a9db4cfab898cfaa94ac43328b4cdff89344a",
-        "TIMESTAMP": "2026-03-27T19:52:19Z",
+        "PREV_HASH": "87ec1f942e5468e0c4c7df4b0684ec8b8d9333a958ab7476323895d287316c0f",
+        "TIMESTAMP": "2026-03-27T20:04:31Z",
         "CHAIN ID": "CTX-THE_MONEY_SHOT-20260327-002"
       }
     }
   ],
   "chain_valid": true,
-  "generated": "2026-03-27T19:52:19.640934+00:00"
+  "generated": "2026-03-27T20:04:31.001876+00:00"
 }

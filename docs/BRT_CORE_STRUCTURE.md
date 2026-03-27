@@ -711,7 +711,7 @@ python gap182_hydrogen_helium_geometric_compression.py # H/He spectra (31/31)
 # Observer completion (March 2026)
 python gap187_qubit_register_observer.py   # 11th dimension + hierarchy (35/35)
 
-# Full pipeline (2200+ tests)
+# Full pipeline (2690+ tests)
 python scripts/run_pipeline.py --tier light
 ```
 
@@ -722,8 +722,8 @@ results to JSON.
 ---
 
 *Document version: 2026-03-19 (computation-verified). Pipeline: 511/511 PASS (100%).
-Generated from 184 gap scripts (227 total Python files), 2200+ verified tests, zero free parameters
-for derived chains. 4/5 open problems closed (amplitudes, H₀, Ω_b, PMNS).
+Generated from 261 gap scripts (272 total Python files), 2690+ verified tests, zero free parameters
+for derived chains. All structural problems closed (amplitudes, H₀, Ω_b, PMNS, fermion uniqueness).
 Eight pillars: 7 physics + 1 observer completion (d=11, Gödelian).
 Truth library: 56 CONFIRMED, 0 TENSION, 8 UNTESTED.
 Canonical reference: docs/SOURCE_OF_TRUTH.md.*

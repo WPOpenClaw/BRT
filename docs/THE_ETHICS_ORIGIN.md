@@ -150,7 +150,7 @@ The full chain of evidence exists:
 | **Emails to Parliament** | Solace chain IDs anchoring real accountability use cases | Timestamped, externally verifiable |
 | **AUTHOR.anchor.solace** | Tamper-evident identity anchor: ORCID 0009-0004-8489-0449 | SHA256-hashed, chain ID dated 2026-03-03 |
 | **arXiv submission** | RevDrStu, submission #7331348, Stu Art, Independent Researcher | Active as of 2026-03-20 |
-| **Gap scripts 1-187** | 2200+ verified tests, every derivation traceable | All in this repository |
+| **Gap scripts 1-225** | 2690+ verified tests, every derivation traceable | All in this repository |
 
 The genesis documents are not a footnote. They are the provenance chain.
 They establish that BRT did not begin as a theory of everything and then

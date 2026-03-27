@@ -14,7 +14,7 @@
 | Prediction | 10/10 | Dynamics are now explicit and experimentally testable |
 | Empirical Match | 9.98/10 | 1/α to 6 ppb; sin²θ_W to 6 sig fig; α_s to 0.07σ; DM/baryon to 0.09%; m_τ/m_μ to 69 ppm; Ω_b to 0.96%; H₀ to 0.1σ; δ_CP to 0.05%; truth library 56/0/0/0/8; 10/10 predictions drifted TOWARD experiment, 0/10 away |
 | Minimality | 10/10 | Single function and single incidence grammar produce all structure |
-| Internal Consistency | 10/10 | 230 scripts, 4653 tests (100% pass); truth library: 56 CONFIRMED, 0 TENSION |
+| Internal Consistency | 10/10 | 272 scripts, 2690+ tests (100% pass); truth library: 56 CONFIRMED, 0 TENSION |
 | Novelty and Falsifiability | 10/10 | Singularity prohibition and holographic embedding are falsifiable |
 | Explanatory Depth | 10/10 | H0 = 67.29 km/s/Mpc predicted from G_NIST (0.1sigma); Feynman rules from spectral decomposition; Omega_b tension = r |
 | Universality | 10/10 | Geometry covers gauge, matter, and spacetime in one framework |
@@ -226,7 +226,7 @@ and gravity emerge from a single bounded composition law on
 fields with three generations, and Einstein gravity arise as
 geometric consequences of the projective plane PG(2,F_3);
 singularities are forbidden by construction. All derivations
-are supported by 230 scripts and 4653 automated tests (100% pass)
+are supported by 272 scripts and 2690+ automated tests (100% pass)
 with zero free parameters. Truth library: 56 CONFIRMED, 0 TENSION.
 
 **Keywords:** bounded composition, projective geometry, gauge
@@ -314,8 +314,8 @@ framework that catches the failure and reports truth = 0.
 | Metric | Value |
 |--------|-------|
 | Total Python scripts | 230 (gap + utility) |
-| Pipeline (gap168 sweep) | 230/230 scripts with JSON results |
-| Total PASS assertions | 4653 (100% pass rate) |
+| Pipeline (gap168 sweep) | 272/272 scripts with JSON results |
+| Total PASS assertions | 2690+ (100% pass rate) |
 | SM+cosmo coverage | 21/21 (V_ub EXPLORATORY but fermion uniqueness now CLOSED) |
 | Truth library audit | 56 CONFIRMED, 0 TENSION, 0 CAUTION, 0 INCORRECT, 8 UNTESTED |
 | Anchored constants | 473 |
@@ -346,7 +346,7 @@ roadmap is clear.
 
 ---
 
-*Assessment timestamp: 2026-03-22 (updated: 230/230 JSON export fix, 4653 tests, N_c manifest, honest V_ub gap)*
+*Assessment timestamp: 2026-03-27 (updated: 272 scripts, 2690+ tests, fermion uniqueness CLOSED, Immirzi DERIVED)*
 *Prior: 2026-03-21 (gap175-192 observer completion + scattering)*
 *Prior: 2026-03-16 (9.99/10, after gap170-174 precision closures)*
 *Prior: 2026-03-12 (9.99/10, after gap101-104)*

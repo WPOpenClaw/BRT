@@ -1,7 +1,7 @@
 <!-- SOLACE-CHAINED CHUNK -->
 <!-- Source: THE_MONEY_SHOT.md -->
 <!-- Chunk: 2/2 -->
-<!-- Whole-doc hash: a48901d2ee7abbae73949d71bfef6b8a... -->
+<!-- Whole-doc hash: 6af002747b045da6ae93de89616df4e6... -->
 <!-- Sections: What Flows from d = 4; The Drift Is Bounded; The Orchestrator Sees It; The Count; Five Falsifiable Predictions; What Nobody Else Has; What Moves to Others; Reproducibility; The LLM Code Block -->
 ---
 
@@ -218,7 +218,7 @@ python gap122_delta_cp_bridge.py            # 21/21 PASS — δ_CP bridge
 python scripts/verify_symbolic_integrity.py # integrity check
 ```
 
-Total: 2200+ tests across 224 scripts. 100% pass rate. Zero free parameters.
+Total: 2690+ tests across 272 scripts. 100% pass rate. Zero free parameters.
 
 ---
 

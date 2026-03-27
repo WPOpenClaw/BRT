@@ -624,7 +624,7 @@ python gap122_delta_cp_bridge.py            # 21/21 PASS — δ_CP bridge
 python scripts/verify_symbolic_integrity.py # integrity check
 ```
 
-Total: 2200+ tests across 224 scripts. 100% pass rate. Zero free parameters.
+Total: 2690+ tests across 272 scripts. 100% pass rate. Zero free parameters.
 
 ---
 
