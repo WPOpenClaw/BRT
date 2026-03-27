@@ -583,9 +583,8 @@ agent_c1.respond("YES", coupling_evidence)
 # The vertex norm 101/24 comes from a DIFFERENT computation:
 # V = sum over eigenvalues of I² weighted by their projectors
 # Using spectral: 1×16 + 6×3 + 6×3 = 16 + 18 + 18 = 52
-# Divided by... the Tr(I⁴)/|S₄| perhaps
-# Actually from gap117/gap130: Tr(spectral decomposition)/|S₄| = 101/24
-# Let me compute Tr(I⁴):
+# From gap117/gap130: Tr(spectral decomposition)/|S₄| = 101/24
+# Compute Tr(I⁴):
 # I² has eigenvalues λ²: 16(×1), 3(×6), 3(×6)
 # I⁴ has eigenvalues λ⁴: 256(×1), 9(×6), 9(×6)
 # Tr(I⁴) = 256 + 54 + 54 = 364
