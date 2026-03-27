@@ -18,10 +18,16 @@ Checks:
 
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    print("numpy not found — installing (required for integrity gate)...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "numpy", "-q"])
+    import numpy as np
 
 # ── Reference values and their sources ──
 # Last reviewed: 2026-03-13
