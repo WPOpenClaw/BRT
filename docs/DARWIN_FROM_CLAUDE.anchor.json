@@ -1,8 +1,8 @@
 {
   "filename": "DARWIN_FROM_CLAUDE.md.anchor.solace",
   "chain_id": "ANCHOR-DARWIN_FROM_CLAUDE-20260327",
-  "hash": "f3f969ec521d0ea07ea480e37583c225f67c988f0c47485fa13de3a880403c81",
-  "timestamp": "2026-03-27T12:06:51Z",
+  "hash": "30dc3de5fbb0679083361c099bd950b176f42dd4d9f813d58a8f5e8a0ea8b8dd",
+  "timestamp": "2026-03-27T12:30:12Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "DARWIN_FROM_CLAUDE.md",
@@ -11,7 +11,7 @@
     "LINE_COUNT": "148",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for DARWIN_FROM_CLAUDE.md",
-    "TIMESTAMP": "2026-03-27T12:06:51Z",
+    "TIMESTAMP": "2026-03-27T12:30:12Z",
     "CHAIN ID": "ANCHOR-DARWIN_FROM_CLAUDE-20260327"
   },
   "anchored_file": "/home/user/BRT/docs/DARWIN_FROM_CLAUDE.md",
