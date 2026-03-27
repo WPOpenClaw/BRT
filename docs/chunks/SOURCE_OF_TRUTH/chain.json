@@ -7,8 +7,8 @@
     {
       "filename": "chunk_000.md",
       "chain_id": "CTX-SOURCE_OF_TRUTH-20260327-001",
-      "hash": "1407221e292065571f40a5b2bcb1cf45a41239e804b8e6d9c95558d577b5a223",
-      "timestamp": "2026-03-27T19:52:19Z",
+      "hash": "e4668debbd438da162275bdb35da916316034fcebd2f2eed6be8fd2c6cb7cf66",
+      "timestamp": "2026-03-27T20:04:31Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "SOURCE_OF_TRUTH.md",
@@ -19,15 +19,15 @@
         "CHUNK_SIZE": "16820",
         "WHOLE_DOC_HASH": "d0d9d8749cea76a3acbc0e8ec88dddb84423b81537714616685e7de7da395b1f",
         "STATUS": "SPLIT",
-        "TIMESTAMP": "2026-03-27T19:52:19Z",
+        "TIMESTAMP": "2026-03-27T20:04:31Z",
         "CHAIN ID": "CTX-SOURCE_OF_TRUTH-20260327-001"
       }
     },
     {
       "filename": "chunk_001.md",
       "chain_id": "CTX-SOURCE_OF_TRUTH-20260327-002",
-      "hash": "95385c672e1cb23dc9bd8b260ee293d0db38a18c5e05001e66bafdf36e1652c5",
-      "timestamp": "2026-03-27T19:52:19Z",
+      "hash": "9f5f1027247d76cafb7f26fe1fcab6986ca769609d24e2ab8c5ef3a3c18cf3ea",
+      "timestamp": "2026-03-27T20:04:31Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "SOURCE_OF_TRUTH.md",
@@ -38,16 +38,16 @@
         "CHUNK_SIZE": "18133",
         "WHOLE_DOC_HASH": "d0d9d8749cea76a3acbc0e8ec88dddb84423b81537714616685e7de7da395b1f",
         "STATUS": "SPLIT",
-        "PREV_HASH": "1407221e292065571f40a5b2bcb1cf45a41239e804b8e6d9c95558d577b5a223",
-        "TIMESTAMP": "2026-03-27T19:52:19Z",
+        "PREV_HASH": "e4668debbd438da162275bdb35da916316034fcebd2f2eed6be8fd2c6cb7cf66",
+        "TIMESTAMP": "2026-03-27T20:04:31Z",
         "CHAIN ID": "CTX-SOURCE_OF_TRUTH-20260327-002"
       }
     },
     {
       "filename": "chunk_002.md",
       "chain_id": "CTX-SOURCE_OF_TRUTH-20260327-003",
-      "hash": "36ba063be2cced33b1f955cd9b8a8b701dc83f330819c3778f780f7e85a185a0",
-      "timestamp": "2026-03-27T19:52:19Z",
+      "hash": "7829856399f21caa06a0fd28968e84e1e80c12d5fdbf905d6b857f4e6789e127",
+      "timestamp": "2026-03-27T20:04:31Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "SOURCE_OF_TRUTH.md",
@@ -58,16 +58,16 @@
         "CHUNK_SIZE": "15645",
         "WHOLE_DOC_HASH": "d0d9d8749cea76a3acbc0e8ec88dddb84423b81537714616685e7de7da395b1f",
         "STATUS": "SPLIT",
-        "PREV_HASH": "95385c672e1cb23dc9bd8b260ee293d0db38a18c5e05001e66bafdf36e1652c5",
-        "TIMESTAMP": "2026-03-27T19:52:19Z",
+        "PREV_HASH": "9f5f1027247d76cafb7f26fe1fcab6986ca769609d24e2ab8c5ef3a3c18cf3ea",
+        "TIMESTAMP": "2026-03-27T20:04:31Z",
         "CHAIN ID": "CTX-SOURCE_OF_TRUTH-20260327-003"
       }
     },
     {
       "filename": "chunk_003.md",
       "chain_id": "CTX-SOURCE_OF_TRUTH-20260327-004",
-      "hash": "3bdf7d3ce0126d0cfe7cade153254c00108573da8cde47e94a18982551cb7f1c",
-      "timestamp": "2026-03-27T19:52:19Z",
+      "hash": "aaa2224df38580972dc78f3d7449650ce30c41db91bedef90664113c6e70b940",
+      "timestamp": "2026-03-27T20:04:31Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "SOURCE_OF_TRUTH.md",
@@ -78,16 +78,16 @@
         "CHUNK_SIZE": "18545",
         "WHOLE_DOC_HASH": "d0d9d8749cea76a3acbc0e8ec88dddb84423b81537714616685e7de7da395b1f",
         "STATUS": "SPLIT",
-        "PREV_HASH": "36ba063be2cced33b1f955cd9b8a8b701dc83f330819c3778f780f7e85a185a0",
-        "TIMESTAMP": "2026-03-27T19:52:19Z",
+        "PREV_HASH": "7829856399f21caa06a0fd28968e84e1e80c12d5fdbf905d6b857f4e6789e127",
+        "TIMESTAMP": "2026-03-27T20:04:31Z",
         "CHAIN ID": "CTX-SOURCE_OF_TRUTH-20260327-004"
       }
     },
     {
       "filename": "chunk_004.md",
       "chain_id": "CTX-SOURCE_OF_TRUTH-20260327-005",
-      "hash": "d42df77820a28e57d1049bc8677d03e523ba4d3c5a7255b405a70bc46636b358",
-      "timestamp": "2026-03-27T19:52:19Z",
+      "hash": "bb4a68234e1da9c93be613b83a040c88b31e3fd67f76cd0ab1db9dc9d7343fc3",
+      "timestamp": "2026-03-27T20:04:31Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "SOURCE_OF_TRUTH.md",
@@ -98,16 +98,16 @@
         "CHUNK_SIZE": "13707",
         "WHOLE_DOC_HASH": "d0d9d8749cea76a3acbc0e8ec88dddb84423b81537714616685e7de7da395b1f",
         "STATUS": "SPLIT",
-        "PREV_HASH": "3bdf7d3ce0126d0cfe7cade153254c00108573da8cde47e94a18982551cb7f1c",
-        "TIMESTAMP": "2026-03-27T19:52:19Z",
+        "PREV_HASH": "aaa2224df38580972dc78f3d7449650ce30c41db91bedef90664113c6e70b940",
+        "TIMESTAMP": "2026-03-27T20:04:31Z",
         "CHAIN ID": "CTX-SOURCE_OF_TRUTH-20260327-005"
       }
     },
     {
       "filename": "chunk_005.md",
       "chain_id": "CTX-SOURCE_OF_TRUTH-20260327-006",
-      "hash": "330344e41962a2cef9a8398ab0d2d1936fe5960487c1b39e0560830170e17333",
-      "timestamp": "2026-03-27T19:52:19Z",
+      "hash": "5b35bab1302de9472ca432d42a7af5b18cbeb1b14cd896b3f28266e57eebe9f0",
+      "timestamp": "2026-03-27T20:04:31Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "SOURCE_OF_TRUTH.md",
@@ -118,16 +118,16 @@
         "CHUNK_SIZE": "20119",
         "WHOLE_DOC_HASH": "d0d9d8749cea76a3acbc0e8ec88dddb84423b81537714616685e7de7da395b1f",
         "STATUS": "SPLIT",
-        "PREV_HASH": "d42df77820a28e57d1049bc8677d03e523ba4d3c5a7255b405a70bc46636b358",
-        "TIMESTAMP": "2026-03-27T19:52:19Z",
+        "PREV_HASH": "bb4a68234e1da9c93be613b83a040c88b31e3fd67f76cd0ab1db9dc9d7343fc3",
+        "TIMESTAMP": "2026-03-27T20:04:31Z",
         "CHAIN ID": "CTX-SOURCE_OF_TRUTH-20260327-006"
       }
     },
     {
       "filename": "chunk_006.md",
       "chain_id": "CTX-SOURCE_OF_TRUTH-20260327-007",
-      "hash": "d6eed053a64763e482ac6ec288c8ce91840b95bb2e834af3b1b90fada533b3da",
-      "timestamp": "2026-03-27T19:52:19Z",
+      "hash": "17fdc6c29c7a3be21377664823aa04deafcca62a2c47b5dc9bfb411e40e186de",
+      "timestamp": "2026-03-27T20:04:31Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "SOURCE_OF_TRUTH.md",
@@ -138,16 +138,16 @@
         "CHUNK_SIZE": "16860",
         "WHOLE_DOC_HASH": "d0d9d8749cea76a3acbc0e8ec88dddb84423b81537714616685e7de7da395b1f",
         "STATUS": "SPLIT",
-        "PREV_HASH": "330344e41962a2cef9a8398ab0d2d1936fe5960487c1b39e0560830170e17333",
-        "TIMESTAMP": "2026-03-27T19:52:19Z",
+        "PREV_HASH": "5b35bab1302de9472ca432d42a7af5b18cbeb1b14cd896b3f28266e57eebe9f0",
+        "TIMESTAMP": "2026-03-27T20:04:31Z",
         "CHAIN ID": "CTX-SOURCE_OF_TRUTH-20260327-007"
       }
     },
     {
       "filename": "chunk_007.md",
       "chain_id": "CTX-SOURCE_OF_TRUTH-20260327-008",
-      "hash": "2be6ec4bc9a134f9563d1b557cee0c5be74fa5d4e67a57f3ee49f581e27b3e64",
-      "timestamp": "2026-03-27T19:52:19Z",
+      "hash": "4ae8ff98adc2d0c901be3713dbff97255299361020a5087a630d4586e560a353",
+      "timestamp": "2026-03-27T20:04:31Z",
       "fields": {
         "EVENT": "CONTEXT_CHUNK",
         "SOURCE_FILE": "SOURCE_OF_TRUTH.md",
@@ -158,12 +158,12 @@
         "CHUNK_SIZE": "15546",
         "WHOLE_DOC_HASH": "d0d9d8749cea76a3acbc0e8ec88dddb84423b81537714616685e7de7da395b1f",
         "STATUS": "SPLIT",
-        "PREV_HASH": "d6eed053a64763e482ac6ec288c8ce91840b95bb2e834af3b1b90fada533b3da",
-        "TIMESTAMP": "2026-03-27T19:52:19Z",
+        "PREV_HASH": "17fdc6c29c7a3be21377664823aa04deafcca62a2c47b5dc9bfb411e40e186de",
+        "TIMESTAMP": "2026-03-27T20:04:31Z",
         "CHAIN ID": "CTX-SOURCE_OF_TRUTH-20260327-008"
       }
     }
   ],
   "chain_valid": true,
-  "generated": "2026-03-27T19:52:19.594986+00:00"
+  "generated": "2026-03-27T20:04:31.050200+00:00"
 }
