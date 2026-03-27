@@ -19,7 +19,8 @@ where:
                        proved Roberts 1999); propagates to 4D via Barrett et al. 2009
   1/√(1+γ²) = 0.9725 — Lorentzian EPRL simplicity constraint
   α_k = 1 - 1/(8j₀)  — coherent-state width at dominant spin j₀
-  γ = 0.237532957     — Immirzi parameter (Meissner 2004)
+  γ = 0.237532957     — Immirzi parameter (historical: Meissner 2004;
+                       now DERIVED: γ = 5/24 = (d+1)/d! from d=4, gap181)
 
 Key new result (from gap20 + this derivation):
   2√3/√(1+γ²) × √(7/8) = 3.1457 ≈ π  (0.13% error)

@@ -502,7 +502,7 @@ These are modest, finite multipliers — not divergent asymptotes.
 
 ### 8.2. The Desktop Configuration
 
-The entire BRT verification suite — 243 gap scripts, 2657+ tests, 24 verified
+The entire BRT verification suite — 261 gap scripts, 2690+ tests, 24 verified
 physical parameters at P(chance) ≈ 10^{-56} — runs on:
 
 - **CPU:** Consumer desktop processor

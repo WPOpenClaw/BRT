@@ -1,0 +1,72 @@
+{
+  "source_file": "/home/user/BRT/docs/BOUNDED_INTELLIGENCE_PAPER.md",
+  "source_name": "BOUNDED_INTELLIGENCE_PAPER.md",
+  "whole_doc_hash": "f069150eb759d2c71b75625881107cba7a798340cf250757d4efee88fbc036ce",
+  "whole_doc_size": 55323,
+  "whole_doc_lines": 1100,
+  "max_chunk_kb": 20,
+  "chunk_count": 4,
+  "total_sections": 17,
+  "latex_warnings": [],
+  "chunks": [
+    {
+      "chunk": "chunk_000.md",
+      "index": 0,
+      "sections": [
+        "(preamble)",
+        "Abstract",
+        "1. Introduction",
+        "2. Theoretical Foundation",
+        "3. Result 1: The Infinite Loop Theorem",
+        "4. Result 2: The Photonic Boundary",
+        "5. Result 3: The Natural Intelligence Decomposition"
+      ],
+      "size_bytes": 18088,
+      "size_kb": 17.7,
+      "tokens_est": 4476,
+      "hash": "e6282d9b7aed48ae1a3ce8fb44c51db87db6272d045d778e63e89496280223e9"
+    },
+    {
+      "chunk": "chunk_001.md",
+      "index": 1,
+      "sections": [
+        "6. Result 4: Imagination vs. Hallucination",
+        "7. Result 5: Structural Safety and the New Field",
+        "8. Practical Implementation: Consumer Hardware",
+        "9. Discussion"
+      ],
+      "size_bytes": 16556,
+      "size_kb": 16.2,
+      "tokens_est": 4112,
+      "hash": "3c826b8f1ac12b206b69258ec3ba8db1a271c21415671912231c3f34b36160a0"
+    },
+    {
+      "chunk": "chunk_002.md",
+      "index": 2,
+      "sections": [
+        "10. BI Beyond Computation: Human Hallucination",
+        "11. Conclusion",
+        "References",
+        "Appendix A: Verification",
+        "Appendix B: The Cost Divergence Table"
+      ],
+      "size_bytes": 19707,
+      "size_kb": 19.2,
+      "tokens_est": 4888,
+      "hash": "c4631fccea4a15b001cd5a86592a3c71db25a338de1a6d351a5facc848c1924c"
+    },
+    {
+      "chunk": "chunk_003.md",
+      "index": 3,
+      "sections": [
+        "Appendix C: The Production Register \u2014 The User Completes BI"
+      ],
+      "size_bytes": 969,
+      "size_kb": 0.9,
+      "tokens_est": 240,
+      "hash": "68404a66ca9ebd66418bd42149847085160c9403bcdd8bc814e07d6908d90122"
+    }
+  ],
+  "chain_id": "CTX-BOUNDED_INTELLIGENCE-20260327",
+  "generated": "2026-03-27T19:52:19.685998+00:00"
+}

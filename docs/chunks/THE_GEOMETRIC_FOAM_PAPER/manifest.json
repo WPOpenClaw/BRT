@@ -1,0 +1,34 @@
+{
+  "source_file": "/home/user/BRT/docs/THE_GEOMETRIC_FOAM_PAPER.md",
+  "source_name": "THE_GEOMETRIC_FOAM_PAPER.md",
+  "whole_doc_hash": "1267fdf01a7e8ec0a1bbcd17f9ea8ccbb377d5c01d3d196f58d90e3a4e32c6e9",
+  "whole_doc_size": 12742,
+  "whole_doc_lines": 329,
+  "max_chunk_kb": 20,
+  "chunk_count": 1,
+  "total_sections": 10,
+  "chunks": [
+    {
+      "chunk": "chunk_000.md",
+      "index": 0,
+      "sections": [
+        "(preamble)",
+        "Abstract",
+        "1. Introduction",
+        "2. The PG(2, F\u2083) Spectral Decomposition",
+        "3. UV Finiteness as a Theorem",
+        "4. The Null Vertex IS the Foam Vertex",
+        "5. Solace OS: The Foam as a Kernel",
+        "6. Summary for the Spin Foam Researcher",
+        "References",
+        "Appendix: Reproduction"
+      ],
+      "size_bytes": 12742,
+      "size_kb": 12.4,
+      "tokens_est": 3153,
+      "hash": "1267fdf01a7e8ec0a1bbcd17f9ea8ccbb377d5c01d3d196f58d90e3a4e32c6e9"
+    }
+  ],
+  "chain_id": "CTX-THE_GEOMETRIC_FOAM_P-20260327",
+  "generated": "2026-03-27T19:39:03.192136+00:00"
+}

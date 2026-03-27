@@ -622,9 +622,9 @@ Truth library (gap177/178): 56 CONFIRMED, 0 TENSION, 0 CAUTION, 0 INCORRECT, 8 U
 1. ~~**G and H₀ from first principles**~~ **CLOSED** (gap102, 10/10 PASS):
    H₀ = 67.29 km/s/Mpc predicted from G_NIST via 137/90 conjugacy (0.1σ from Planck).
    G and H₀ are conjugate variables; one measurement determines both.
-2. **Fermion mass uniqueness** — gap72 derives masses from Schubert
-   filtration but the uniqueness of the weight assignment is unproven.
-   Bruhat order on S₄ forces the assignment (gap100), but formal no-go theorem needed.
+2. ~~**Fermion mass uniqueness**~~ **CLOSED** (gap193, 31/31 PASS; gap198, 53/53 PASS).
+   Three independent proofs: exhaustive search (1/48), CKM+Koide lock (1/6),
+   dimensional necessity (d=4 unique). All 9 masses within 5% of PDG, 5 within 1%.
 3. ~~**Full scattering amplitudes**~~ **CLOSED** (gap101, 39/39 PASS):
    Feynman rules from spectral decomposition of 13×13 incidence matrix.
    Eigenvalues {4, ±√3}, multiplicities {1, 6, 6}. Propagator, 4-valent vertex,
@@ -711,7 +711,7 @@ python gap182_hydrogen_helium_geometric_compression.py # H/He spectra (31/31)
 # Observer completion (March 2026)
 python gap187_qubit_register_observer.py   # 11th dimension + hierarchy (35/35)
 
-# Full pipeline (2200+ tests)
+# Full pipeline (2690+ tests)
 python scripts/run_pipeline.py --tier light
 ```
 
@@ -722,8 +722,8 @@ results to JSON.
 ---
 
 *Document version: 2026-03-19 (computation-verified). Pipeline: 511/511 PASS (100%).
-Generated from 184 gap scripts (227 total Python files), 2200+ verified tests, zero free parameters
-for derived chains. 4/5 open problems closed (amplitudes, H₀, Ω_b, PMNS).
+Generated from 261 gap scripts (272 total Python files), 2690+ verified tests, zero free parameters
+for derived chains. All structural problems closed (amplitudes, H₀, Ω_b, PMNS, fermion uniqueness).
 Eight pillars: 7 physics + 1 observer completion (d=11, Gödelian).
 Truth library: 56 CONFIRMED, 0 TENSION, 8 UNTESTED.
 Canonical reference: docs/SOURCE_OF_TRUTH.md.*

@@ -634,12 +634,12 @@ T_21_MAX = 27.0 * (OMEGA_B_H2 / 0.023) * sqrt(0.15 / OMEGA_M_H2 * 20.0 / 10.0)
 print("  Maximum 21 cm absorption signal (z ~ 20):")
 print(f"  δT_b ≈ {T_21_MAX:.0f} mK (assuming T_S << T_CMB)")
 
-# EDGES tentative detection: ~500 mK at z ~ 17 (Bowman+ 2018)
+# EDGES claimed detection: ~500 mK at z ~ 17 (Bowman+ 2018)
 # SARAS3: non-detection constraining EDGES
 # Standard prediction: ~200 mK
 print("  Standard prediction: ~200 mK")
 print(f"  BRT prediction:     ~{T_21_MAX:.0f} mK (from Ω_b h², Ω_m h²)")
-print("  EDGES tentative:    ~500 mK (disputed)")
+print("  EDGES claimed:      ~500 mK (disputed by SARAS3)")
 
 test("21 cm global signal > 20 mK (detectable by SKA/HERA)",
      T_21_MAX > 20,

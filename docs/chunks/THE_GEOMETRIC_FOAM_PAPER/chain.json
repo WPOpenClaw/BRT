@@ -1,0 +1,29 @@
+{
+  "chain_id": "CTX-THE_GEOMETRIC_FOAM_P-20260327",
+  "chain_prefix": "CTX-THE_GEOMETRIC_FOAM_P",
+  "date": "20260327",
+  "block_count": 1,
+  "blocks": [
+    {
+      "filename": "chunk_000.md",
+      "chain_id": "CTX-THE_GEOMETRIC_FOAM_P-20260327-001",
+      "hash": "4e02a6f41ba52afad9db4079c3274bc5c01e2d65bdf74e31420d76a7fb0cf492",
+      "timestamp": "2026-03-27T19:39:03Z",
+      "fields": {
+        "EVENT": "CONTEXT_CHUNK",
+        "SOURCE_FILE": "THE_GEOMETRIC_FOAM_PAPER.md",
+        "CHUNK_INDEX": "0",
+        "CHUNK_TOTAL": "1",
+        "SECTIONS": "(preamble); Abstract; 1. Introduction; 2. The PG(2, F\u2083) Spectral Decomposition; 3. UV Finiteness as a Theorem; 4. The Null Vertex IS the Foam Vertex; 5. Solace OS: The Foam as a Kernel; 6. Summary for the Spin Foam Researcher; References; Appendix: Reproduction",
+        "CHUNK_HASH": "1267fdf01a7e8ec0a1bbcd17f9ea8ccbb377d5c01d3d196f58d90e3a4e32c6e9",
+        "CHUNK_SIZE": "12742",
+        "WHOLE_DOC_HASH": "1267fdf01a7e8ec0a1bbcd17f9ea8ccbb377d5c01d3d196f58d90e3a4e32c6e9",
+        "STATUS": "SPLIT",
+        "TIMESTAMP": "2026-03-27T19:39:03Z",
+        "CHAIN ID": "CTX-THE_GEOMETRIC_FOAM_P-20260327-001"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "generated": "2026-03-27T19:39:03.191775+00:00"
+}

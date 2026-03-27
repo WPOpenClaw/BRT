@@ -184,7 +184,7 @@ The pipeline has produced validated numerical results at Δl = 0:
 
 | Component | Status | Notes |
 |-----------|--------|-------|
-| EPRL booster functions (`gap14`) | Derived | No free parameters; Immirzi γ = 0.237532957 from isolated horizon entropy |
+| EPRL booster functions (`gap14`) | Derived | No free parameters; Immirzi γ = 5/24 = (d+1)/d! derived from d=4 (gap181, 48/48 PASS) |
 | GFT kinetic kernel (`gap15`) | Derived | EPRL-derived; replaces ad-hoc Laplacian `4j(j+1)` with first-principles propagator |
 | Full vertex analysis (`gap16`) | Derived | Δl analysis pipeline; consumes sl2cfoam-next JSON |
 | Tiered pipeline runner | Complete | `scripts/run_pipeline.py --tier light\|moderate\|heavy` |

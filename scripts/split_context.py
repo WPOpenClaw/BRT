@@ -78,6 +78,45 @@ def estimate_tokens(text):
     return len(text) // 4
 
 
+def validate_latex_integrity(text, chunk_name=""):
+    """Check that LaTeX delimiters are balanced in a chunk.
+
+    Validates:
+      - $$ display math blocks are paired
+      - $ inline math is balanced (heuristic: even count)
+      - No orphaned \\begin{} without \\end{}
+
+    Returns list of warnings (empty = clean).
+    """
+    warnings = []
+
+    # Display math $$...$$ (must be even count)
+    display_count = text.count("$$")
+    if display_count % 2 != 0:
+        warnings.append(f"{chunk_name}: unbalanced $$ display math ({display_count} delimiters)")
+
+    # Inline math $ (strip $$ first, then count remaining $)
+    # Exclude currency patterns like $100, $5M, $100B+ which are not LaTeX
+    stripped = text.replace("$$", "")
+    stripped = re.sub(r"\$\d[\d.,]*[BMKTk+]*", "", stripped)  # currency: $100B+, $5M, etc.
+    inline_count = stripped.count("$")
+    if inline_count % 2 != 0:
+        warnings.append(f"{chunk_name}: unbalanced $ inline math ({inline_count} delimiters)")
+
+    # LaTeX environments \begin{X}...\end{X}
+    begins = re.findall(r"\\begin\{(\w+)\}", text)
+    ends = re.findall(r"\\end\{(\w+)\}", text)
+    if sorted(begins) != sorted(ends):
+        missing_ends = [b for b in begins if b not in ends]
+        missing_begins = [e for e in ends if e not in begins]
+        if missing_ends:
+            warnings.append(f"{chunk_name}: \\begin{{{missing_ends[0]}}} without \\end")
+        if missing_begins:
+            warnings.append(f"{chunk_name}: \\end{{{missing_begins[0]}}} without \\begin")
+
+    return warnings
+
+
 # ═══════════════════════════════════════════════════════════════════════
 # Chunk Builder — groups sections to fit within context limits
 # ═══════════════════════════════════════════════════════════════════════
@@ -212,6 +251,27 @@ def split_document(file_path, max_kb=20, output_dir=None):
         })
         chunk_files.append(chunk_path)
 
+    # Validate LaTeX integrity across all chunks
+    latex_warnings = []
+    for i, chunk_sections in enumerate(chunks):
+        chunk_parts = []
+        for heading, body in chunk_sections:
+            if heading:
+                chunk_parts.append(f"{heading}\n{body}")
+            else:
+                chunk_parts.append(body)
+        chunk_text_for_check = "\n".join(chunk_parts)
+        latex_warnings.extend(
+            validate_latex_integrity(chunk_text_for_check, f"chunk_{i:03d}")
+        )
+
+    if latex_warnings:
+        print("\n  LaTeX integrity warnings:")
+        for w in latex_warnings:
+            print(f"    WARNING: {w}")
+    else:
+        print("  LaTeX integrity: OK (all chunks balanced)")
+
     # Save chain
     chain_path = chunk_dir / "chain.solace"
     chain.save(chain_path)
@@ -226,6 +286,7 @@ def split_document(file_path, max_kb=20, output_dir=None):
         "max_chunk_kb": max_kb,
         "chunk_count": len(chunks),
         "total_sections": len(sections),
+        "latex_warnings": latex_warnings,
         "chunks": manifest_entries,
         "chain_id": chain.chain_id,
         "generated": datetime.now(timezone.utc).isoformat(),
