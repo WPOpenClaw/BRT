@@ -105,7 +105,45 @@ chunk the most critical:
 
 ---
 
-## Session 5 — Derivation Chain Verification
+## Session 5 — Ground ~300 Hardcoded True Tests Across 60+ Scripts
+
+**CRITICAL FINDING (Session 1 audit):** The orchestrator's 9 hardcoded `True` tests
+were the tip of the iceberg. A full audit found **~300+ hardcoded `True` conditions
+across 60+ gap scripts**. Same shadow space pattern — tests that say PASS without
+computing anything.
+
+Worst offenders (by % hardcoded):
+
+| Script | Hardcoded/Total | % |
+|--------|----------------|---|
+| gap65_extended_pressure_d4.py | 14/26 | 54% |
+| gap223_bounded_intelligence.py | 20/42 | 48% |
+| gap152_qgp_edge_ratio.py | 13/30 | 43% |
+| gap88_axiom_to_lagrangian.py | 11/26 | 42% |
+| gap224_bounded_economics.py | 14/36 | 39% |
+| gap136_fe_ni_hydrogenase_bridge.py | 15/47 | 32% |
+| gap150_bounded_equilibrium_crossover.py | 16/53 | 30% |
+| gap119_orchestrator_full_chain.py | 14/84 | 17% |
+
+**Approach (same as gap133 fix):**
+1. Replace with real computation (preferred)
+2. Mark as THEOREM_CITED if referencing published proof not computable inline
+3. Remove if it's a status label
+
+**This is the biggest task.** Run full pipeline after each batch of fixes.
+Prioritize DERIVED scripts over EXPLORATORY.
+
+**Command to find them all:**
+```bash
+for f in gap*.py; do
+  count=$(grep -c 'True,' "$f" 2>/dev/null); total=$(grep -c 'test(' "$f" 2>/dev/null)
+  [ "$count" -gt 0 ] && [ "$total" -gt 0 ] && echo "$count/$total — $f"
+done | sort -rn
+```
+
+---
+
+## Session 6 — Derivation Chain Verification
 
 Verify the compressed geometric binary and BiPi derivation chains:
 
