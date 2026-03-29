@@ -89,6 +89,13 @@ Gaussian lets plasma fly apart.
 Largest advantage at widest plume angle — sech² helps most where divergence
 loss is worst. The bound prevents over-expansion at the edges.
 
+**Note:** These efficiency numbers are from a simplified variational
+calculation (gap129) assuming ideal plasma and uniform temperature.
+Real-world gains will depend on plasma species, temperature gradients,
+and magnetic field strength. The qualitative advantage (sech² > Gaussian
+at all angles) is robust; the quantitative percentages need experimental
+confirmation.
+
 ### The Test
 
 Same thruster, same power, same gas. Change coil current ratios to
@@ -181,6 +188,13 @@ For a typical 200 kW EV motor (comparable to Tesla Plaid or similar):
 
 At fleet scale (millions of EVs), 2–5% efficiency improvement translates
 to measurable range extension and reduced battery requirements.
+
+**Note:** These numbers are geometric predictions from the same variational
+framework as the nozzle (gap129), adapted to the motor domain. No motor
+FEA or experimental data has been used. The qualitative predictions
+(reduced harmonics → reduced losses, smoother profile → less ripple)
+follow from Fourier analysis of the sech² profile. The quantitative
+percentages are estimates pending experimental validation.
 
 ### The Test
 

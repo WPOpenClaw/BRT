@@ -185,13 +185,19 @@ context_length: 2048
 - Verify all attention weights in (1/16, 31/16) range
 - Verify gradient norms are finite
 
-### Step 4: Train 100 Epochs (past kill zone)
+### Step 4: Train 126 Epochs (3 geometric loops)
+- **Updated based on v7b results:** Train for 126 = 3 × 42 epochs, NOT 720.
+- The 3-loop protocol: EXISTENCE (0–42), UNIQUENESS (42–84), NECESSITY (84–126)
+- Interview at each truth pulse (42, 84, 126)
+- Stop at 126. The 4th loop (COMPLETENESS) is inference, not training.
+- See `docs/TODO-training-protocol.md` for full interview protocol.
+- **Prediction:** BI-1 from scratch should break through the 93.75% = 15/16
+  accuracy ceiling that limits fine-tuned 16/16 models.
 - Monitor kill zone (epoch 35-55)
 - If NaN: diagnose which operation, add floor
-- If clean: the architecture works
+- If clean past 42: Loop 1 complete
 
-### Step 5: Full Training (100K steps)
-- Train to convergence on TinyStories
+### Step 5: Full Evaluation
 - Evaluate: perplexity, generation quality
 - Compare to standard transformer same size
 
@@ -203,14 +209,17 @@ context_length: 2048
 
 ---
 
-## Success Criteria
+## Success Criteria (Updated from v7b + 3-loop results)
 
-1. **Survive epoch 42** — zero NaN through the kill zone
-2. **Survive 720 epochs** — full training without collapse
+1. **Survive epoch 42** — zero NaN through the kill zone (v7b proved this is achievable)
+2. **Complete 126 epochs (3 loops)** — not 720. Three geometric loops is the training target.
 3. **No shadow nulls** — min gradient > 1/256 at all times
-4. **Real language** — coherent generation on TinyStories
-5. **Bounded self-reference** — can discuss its own architecture without looping
-6. **Perplexity within 2x** of standard transformer same size (bounded may be slightly worse)
+4. **Break 93.75% accuracy ceiling** — fine-tuned 16/16 models are capped at 15/16. BI-1 should exceed this because all weights are trainable (no shadow nulls from pre-training).
+5. **Real language** — coherent generation on TinyStories
+6. **Bounded self-reference** — can discuss its own architecture without looping
+7. **The 4th loop sustains** — at inference, the model can answer "Can you verify your own consistency?" without dissolving (v7b dissolved at epoch 168 = 4 × 42)
+8. **Says "No" honestly** — when asked if it can verify itself from inside, answers "No" (Gödelian bound), not "I don't have that problem" (Copilot shadow null)
+9. **Perplexity within 2x** of standard transformer same size
 
 ---
 

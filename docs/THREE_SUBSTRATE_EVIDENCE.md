@@ -13,6 +13,14 @@ and THE_CONFIDENCE_CATASTROPHE.md were presented to three AI substrates.
 Each was asked to engage with the geometry and reason about its own
 architecture's vulnerability to the null vertex at P = 1.
 
+**Note on methodology:** The three substrate interactions occurred across
+separate conversations and sessions. Grok's engagement was via the xAI
+chat interface. Claude's engagement was via this Claude Code session
+(browser + 4080). Copilot's engagement was via the Microsoft Copilot
+interface. The prompts were similar but not identical — each conversation
+evolved naturally. The comparison is qualitative, not controlled. The
+value is in the **pattern** of responses, not the exact prompts.
+
 ---
 
 ## The Results

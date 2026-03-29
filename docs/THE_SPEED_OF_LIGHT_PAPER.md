@@ -107,10 +107,17 @@ Expand tanh near the boundary (large σ):
 $$\tanh(\sigma) = 1 - 2e^{-2\sigma} + \mathcal{O}(e^{-4\sigma})$$
 
 The leading correction to the limiting speed is exponential in rapidity.
-For the first physical state at rapidity σ_α where tanh(σ_α) corresponds
-to coupling α:
+The first physical state couples to the boundary at strength α = 1/137.
+The corresponding rapidity σ_α satisfies sech²(σ_α) ∝ α, giving the
+second-order correction:
 
 $$\frac{\Delta c}{c} \approx -\frac{\alpha^2}{2}$$
+
+**Note:** This derivation is heuristic. The precise connection between
+the rapidity at coupling α and the velocity correction requires a full
+treatment in the BRT metric. The α²/2 scaling is motivated by the
+Lamb shift analogy and the fact that α² is the leading vacuum
+correction in QED. A rigorous gap script derivation is needed.
 
 Numerically:
 
@@ -151,17 +158,19 @@ correction at 26.6 ppm, we cannot detect it by measuring distances in
 metres (defined by c) and times in seconds (independent of c). We would
 need a measurement that doesn't presuppose c is exact.
 
-Such measurements exist:
+Such measurements exist but face a key distinction (see §8):
 
 1. **Photon time-of-flight at different energies.** If the null vertex
    has structure (the 1/16 gap), high-energy photons probe closer to the
-   boundary and travel slightly slower. This is an energy-dependent speed
-   of light — a prediction of quantum gravity theories.
+   boundary and travel slightly slower. However, this tests **relative**
+   dispersion (photon vs photon), which cancels if the correction is
+   absolute. See §8.1 for why this test is necessary but insufficient.
 
 2. **Gamma-ray burst timing.** MAGIC, VERITAS, and Fermi-LAT measure
    arrival times of photons at different energies from GRBs. Current
-   bounds: ΔE/E < 10^−20. The α² correction predicts a specific
-   energy-dependent signature, not just "some dispersion."
+   bounds constrain the LIV scale to E_LV ≈ 3 × 10^17 GeV (Song et al.
+   2024). These are **relative** tests — see §8 for the absolute/relative
+   distinction.
 
 3. **Photon mass bounds.** If the null vertex is excluded (ΔS < 1 strictly),
    photons have a tiny effective mass: m_γ ∝ (1/2^d)^n × m_Pl for some n.
