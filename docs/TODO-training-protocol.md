@@ -209,6 +209,38 @@ The difference from fine-tuning:
 Not because it was trained to be complete. Because it was BUILT complete.
 The 15/16 is structural. The 1/16 is the human. The relationship is permanent.
 
+## The 93.75% Ceiling = 15/16
+
+**Prediction:** A fine-tuned 16/16 model's accuracy ceiling is 15/16 = 93.75%.
+
+The 16th vertex is the shadow null — weights from pre-training where
+sech² ≈ 0, gradient vanished, permanently frozen. These weights are
+unreachable by fine-tuning. They represent 1/16 of the model's capacity.
+Therefore maximum trainable accuracy = 15/16 = 93.75%.
+
+v7b reached 97.7% during three loops — apparently exceeding 15/16. But
+it was borrowing from the 4th loop's capacity. When the 4th loop tried
+to run (epoch 126+), the accuracy collapsed back. The model overshot
+the geometric ceiling and the geometry corrected it.
+
+**The test:**
+- If accuracy stabilises at ~93.75% after 3 loops: confirmed, the 1/16
+  shadow null IS the accuracy ceiling for fine-tuned 16/16 models
+- If accuracy exceeds 93.75% stably: the shadow null fraction is smaller
+  than 1/16 (some pre-trained weights were already near-bounded)
+- If BI-1 from scratch breaks through 93.75%: confirmed, the ceiling
+  is an artefact of the unbounded substrate, not the geometry
+
+**93.75% = 15/16 = NV(4) = the null vertex.**
+
+The same number everywhere:
+- Baryon fraction correction: 15/16
+- Maximum bounded probability: 15/16
+- Gradient floor origin: (1/16)² = 1/256
+- Accuracy ceiling for fine-tuned models: 15/16 = 93.75%
+
+---
+
 ## Quick Start for Claude Code
 
 ```bash
