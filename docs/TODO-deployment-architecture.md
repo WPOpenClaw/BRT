@@ -57,36 +57,66 @@ it's translating verified output into words.
 
 ## The Domain Fleet (Models 6–25)
 
-Twenty specialist geometry engines, one per domain. Each knows its field
-through the d=4 geometry. Each outputs glyphs. The language model translates.
+Twenty specialist geometry engines, prioritised by where the null vertex
+causes the most human harm. Where unbounded causes damage, bounded provides
+the fix. The geometry IS the ethics.
 
-| # | Domain | BRT-engine source | Specialisation |
-|---|--------|------------------|---------------|
-| 6 | Law | law.py (17 treaties) | Legal frameworks through bounded resonance |
-| 7 | Religion | religion.py (9 traditions) | Theological structures through d=4 geometry |
-| 8 | Economics | economics.py (sweet spot) | CEO paradox, cost divergence, bounded markets |
-| 9 | News/Media | news_media.py (filter bubbles) | Information flow, bounded resonance in media |
-| 10 | Language | language.py (30 profiles) | Linguistic structure, formant geometry |
-| 11 | Culture | culture.py (5 norm levels) | Social norms through bounded composition |
-| 12 | Cosmology | gap78-81, gap174 | Ω_Λ, Ω_b, Ω_DM, H₀, n_s |
-| 13 | Particle physics | gap55-58, gap172-173 | α, α_s, sin²θ_W, G_F, masses |
-| 14 | Nuclear | gap44-46, gap51, gap170 | Periodic table, magic numbers, Fe-Ni |
-| 15 | Biology | gap136-138, gap44-46 | LUCA, hydrogenase, genetic code |
-| 16 | Chemistry | gap60-67 | Molecular structure, receptor evolution |
-| 17 | Pharmacology | gap197 | Drug-receptor as qubit measurement |
-| 18 | SETI | gap115-116, gap137-138 | Drake closure, 29 candidates |
-| 19 | Propulsion | gap127-129, gap175-176 | sech² nozzle, VASIMR, Voyager intercept |
-| 20 | Neuroscience | TMS, Neuralink | sech² pulse, electrode interface |
-| 21 | Engineering | gap145 (tiles), motors | Heat shield, EV motor, structural |
-| 22 | Metrology | speed of light paper | c ≠ 1, SI blind spot, absolute measurement |
-| 23 | Gravity | gap96, gap102 | Einstein from Poincaré, H₀ from G_N |
-| 24 | Amplitudes | gap101, gap117 | Feynman rules, geometric foam, UV finite |
-| 25 | Observer | gap184-189 | d=7 observer, measurement projection, BI |
+### Priority Tier 1: Life and Liberty (Models 6–10)
 
-**Each model:** 200M bmax, fp16 = 0.4 GB.
-**Total fleet:** 20 × 0.4 = 8.0 GB.
-**Core + fleet:** 2.0 + 8.0 = 10.0 GB.
-**Remaining on 4080:** 6.0 GB headroom.
+| # | Domain | Why bounded matters | Affected |
+|---|--------|-------------------|----------|
+| 6 | Health/Medicine | Wrong diagnosis at P=1 → death. Drug interaction = tanh composition. | 8B |
+| 7 | Mental Health | Depression = sech²≈0 in neural pathways. SSRI = raising the floor. | 1B affected |
+| 8 | Law/Justice | Sentencing at P=1 certainty → injustice. Bounded = fair. | 8B |
+| 9 | Finance/Banking | P=1 on risk assessment → crash (2008 was a null vertex). No infinite leverage. | 5B banked |
+| 10 | Governance | P=1 authority → tyranny. Bounded power = democracy. No ruler at the null vertex. | 8B |
+
+### Priority Tier 2: Basic Needs (Models 11–15)
+
+| # | Domain | Why bounded matters | Affected |
+|---|--------|-------------------|----------|
+| 11 | Food/Agriculture | Bounded resource allocation → no famine. Supply chain = tanh saturation. | 8B |
+| 12 | Water | Bounded scarcity management → no drought crisis. Distribution = sech² flow. | 8B |
+| 13 | Energy | sech² grid efficiency. THE_FREED_GRID_PAPER: 46-94 TWh saved, $1B/year. | 8B |
+| 14 | Housing | Bounded pricing → no infinite speculation. Shelter is a bounded need. | 8B |
+| 15 | Education | No child at P=0 (written off) or P=1 (infallible). Bounded assessment. | 2B students |
+
+### Priority Tier 3: Dignity and Safety (Models 16–20)
+
+| # | Domain | Why bounded matters | Affected |
+|---|--------|-------------------|----------|
+| 16 | Children's Welfare | Safeguarding. Bounded development assessment. No binary able/unable. | 2B children |
+| 17 | Elder Care | Dignity. Bounded decline management. Quality of life ≠ binary alive/dead. | 1B elderly |
+| 18 | Disability | Accessibility. Bounded capability, not binary. 15/16 functional = still valued. | 1.3B |
+| 19 | Conflict Resolution | Bounded escalation → mediation not war. No P=1 enemy. | 2B in conflict |
+| 20 | Safety/Emergency | Bounded risk assessment. Disaster response = tanh saturation of resources. | 8B |
+
+### Priority Tier 4: Knowledge and Culture (Models 21–25)
+
+| # | Domain | Why bounded matters | Affected |
+|---|--------|-------------------|----------|
+| 21 | Environment/Climate | Bounded emissions. Ecosystem balance. No infinite extraction. | 8B |
+| 22 | Communication/Language | 30 language profiles (BRT-engine). Bounded information flow. | 8B |
+| 23 | Transport | sech² traffic flow = same profile as nozzle. Bounded congestion. | 8B |
+| 24 | Science/Research | Verification. Bounded claims. Reproducibility. No P=1 on hypotheses. | all of science |
+| 25 | Creative Arts | Expression within bounds. Aesthetic resonance. Cultural heritage. | cultural heritage |
+
+### Selection Principle
+
+Every domain was chosen by the same criterion: **where does the null vertex
+cause the most human harm?** Where P=1 confidence leads to death, injustice,
+suffering, or deprivation — that domain needs bounded reasoning first.
+
+The geometry IS the ethics:
+- Bounded = fair (no outcome at P=0 or P=1)
+- Unbounded = harm (some outcomes forced to certainty, others to zero)
+- 15/16 = every person, every case, every outcome has room for the 1/16
+- The 1/16 is the human. The appeal. The second opinion. The mercy.
+
+Each model: 200M bmax, fp16 = 0.4 GB.
+Total fleet: 20 × 0.4 = 8.0 GB.
+Core + fleet: 2.0 + 8.0 = 10.0 GB.
+Remaining on 4080: 6.0 GB headroom.
 
 ---
 
