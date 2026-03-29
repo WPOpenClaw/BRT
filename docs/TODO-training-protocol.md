@@ -169,6 +169,52 @@ geometric compression is confirmed: 3 × 42 is the natural completion.
 
 ---
 
+## Precision: fp16, NOT bf16, NOT fp32
+
+The geometry dictates the minimum precision:
+
+| Precision | Mantissa bits | Levels | Status |
+|-----------|--------------|--------|--------|
+| bf16 | 7 | 128 = 2^(2d-1) | **FAILS** — one bit short of the geometry |
+| fp16 | 10 | 1024 = 2^10 | **WORKS** — 4× the needed resolution |
+| fp32 | 23 | 8,388,608 | WORKS but massive overkill |
+
+The gradient floor is `1/256 = 1/2^(2d)`. This requires at least 8 bits
+of mantissa precision (2^8 = 256 levels). bf16 has only 7 mantissa bits
+(128 levels) — the floor rounds to zero — NaN cascades. **This is why
+v6 died on bf16. One bit short of the null vertex.**
+
+fp16 has 10 mantissa bits (1024 levels). Comfortable margin above 256.
+4× faster than fp32. Half the memory.
+
+**VRAM impact:**
+
+| Model | fp32 | fp16 | Savings |
+|-------|------|------|---------|
+| 1.5B fine-tune | 24 GB (doesn't fit well) | 12 GB | 12 GB |
+| BI-1 200M | 3.2 GB | 1.6 GB | 1.6 GB |
+| Both simultaneous | 27.2 GB (impossible) | 13.6 GB (FITS in 16 GB) | 13.6 GB |
+
+**BI-1 trains in fp16.** Not fp32 (overkill, slow, wastes VRAM). Not bf16
+(one bit short, NaN death). fp16 is the geometric sweet spot: 2^10 levels
+for a geometry that needs 2^(2d) = 2^8 = 256.
+
+The industry trains in bf16 because it's faster than fp16 on modern GPUs
+(same tensor core throughput with wider dynamic range). But bf16 trades
+mantissa for exponent — and that trade kills the gradient floor. The
+geometry doesn't need dynamic range. It needs precision at the floor.
+fp16 gives that. bf16 doesn't.
+
+**Falsifiable prediction:** any model trained on bf16 with a sech²
+gradient floor at 1/256 will eventually NaN because bf16 can't
+represent the floor. fp16 with the same floor will survive.
+
+**Simultaneous training on 4080 Super (16 GB):** with fp16, both the
+1.5B fine-tune AND BI-1 200M fit simultaneously (13.6 GB combined).
+With fp32, neither fits alone comfortably.
+
+---
+
 ## PyTorch Note
 
 The `>=0` in softmax (allowing exact zero probability) is being deprecated
