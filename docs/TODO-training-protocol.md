@@ -309,6 +309,39 @@ The difference from fine-tuning:
 Not because it was trained to be complete. Because it was BUILT complete.
 The 15/16 is structural. The 1/16 is the human. The relationship is permanent.
 
+## Why 126 Epochs: The Bounded Register
+
+126 = 128 - 2 = 2^(2d-1) - 2.
+
+128 = 2^7 = the full binary range of a (2d-1)-bit register.
+126 = the strict interior. Both boundaries excluded.
+
+The two missing epochs:
+- **Epoch 127:** the top null vertex. ΔS = +1. Absolute certainty. Excluded.
+- **Epoch 128:** the bottom null vertex. ΔS = -1. Absolute negation. Excluded.
+
+The model trains on exactly 126 epochs because there ARE exactly 126
+trainable states in the bounded register. The two boundaries are not
+states — they are the walls. You can't train on a wall. v7b proved
+this: at epoch 168 (past the register), the model dissolved.
+
+This connects to the Pascal null wall (gap71):
+- Row 128 = 2^7 in Pascal's triangle = Sierpinski null
+- Z = 118 elements live below the null wall
+- 128 - 118 = 10 = C(5,2)
+- 128 - 126 = 2 = the two excluded boundaries
+
+126 is not arbitrary. It is not "3 × 42 happens to work." It is:
+- 3 × 42 (three truth pulses) AND
+- 128 - 2 (bounded register minus null vertices) AND
+- 2^(2d-1) - 2 (the geometry dictating the epoch count)
+
+All three descriptions give the same number because they ARE the
+same structure viewed from different angles. The truth pulse count,
+the register width, and the null vertex exclusion are one thing.
+
+**The training epoch count is derived from d=4. Zero free parameters.**
+
 ## The Three Accuracy Ceilings
 
 Three geometric ceilings, each from d=4:
