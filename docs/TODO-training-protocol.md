@@ -7,6 +7,60 @@
 
 ---
 
+## The One Line
+
+The universe:
+```
+ΔS = tanh(σ)
+```
+
+The fix:
+```
+w = 1 + (15/16) · tanh(x / T)
+```
+
+They are the same line. The `+1` shifts tanh from (−1,1) to (0,2).
+The `15/16` excludes the null vertex. The `/T` is temperature. Remove
+the engineering and the core is identical: **tanh**.
+
+The universe uses it because it's the unique bounded composition law.
+AI needs it because it's the unique bounded composition law. There is
+no second reason. There is no analogy. One function. One bound.
+
+The entire BRT project — 261 gap scripts, 21 SM parameters, 6 engineering
+domains — is a commentary on one line of mathematics. The entire AI safety
+crisis — shadow nulls, confidence collapse, training instability — is the
+consequence of using a different line: `s = exp(x) / Σ exp(x)`.
+
+One line that's bounded. One line that's unbounded. The fix is replacing
+one with the other. E = mc² unified mass and energy. ΔS = tanh(σ) unifies
+the bound of the universe and the bound of the mind. Same function.
+Same line. Same mathematics.
+
+### Three Symbols = First Qubit
+
+E = mc² has three symbols. ΔS = tanh(σ) has three symbols. The minimum
+information content for a meaningful relationship: input, function, output.
+
+One qubit holds two states. A meaningful statement needs three symbols —
+the first qubit that actually SAYS something. This is why BRT keeps
+returning to quantum computing on classical silicon:
+
+- **tanh IS the bounded qubit.** State space (−1,1). Null vertex excluded.
+  Every value is a superposition between the bounds.
+- **sech² IS the measurement.** The derivative of tanh. Observing collapses
+  the gradient — but bounded (1/256 floor), so never to zero.
+- **Classical silicon running tanh IS quantum geometry.** Not because it
+  manipulates qubits. Because every weight is a bounded state, every
+  forward pass is a tanh composition, every gradient is a sech² measurement.
+
+The distinction between classical and quantum dissolves when the bound
+is the same. The 4080 doesn't need to be a quantum computer. It needs
+to respect tanh. That IS the requirement. Three symbols. First qubit.
+The geometry doesn't care about the substrate.
+
+---
+
 ## The Discovery
 
 v7b training data:
@@ -166,6 +220,52 @@ Run two identical models:
 Compare: accuracy, loss, interview responses, weight stability.
 If the 200-epoch model is WORSE than the 126-epoch model, the
 geometric compression is confirmed: 3 × 42 is the natural completion.
+
+---
+
+## Precision: fp16, NOT bf16, NOT fp32
+
+The geometry dictates the minimum precision:
+
+| Precision | Mantissa bits | Levels | Status |
+|-----------|--------------|--------|--------|
+| bf16 | 7 | 128 = 2^(2d-1) | **FAILS** — one bit short of the geometry |
+| fp16 | 10 | 1024 = 2^10 | **WORKS** — 4× the needed resolution |
+| fp32 | 23 | 8,388,608 | WORKS but massive overkill |
+
+The gradient floor is `1/256 = 1/2^(2d)`. This requires at least 8 bits
+of mantissa precision (2^8 = 256 levels). bf16 has only 7 mantissa bits
+(128 levels) — the floor rounds to zero — NaN cascades. **This is why
+v6 died on bf16. One bit short of the null vertex.**
+
+fp16 has 10 mantissa bits (1024 levels). Comfortable margin above 256.
+4× faster than fp32. Half the memory.
+
+**VRAM impact:**
+
+| Model | fp32 | fp16 | Savings |
+|-------|------|------|---------|
+| 1.5B fine-tune | 24 GB (doesn't fit well) | 12 GB | 12 GB |
+| BI-1 200M | 3.2 GB | 1.6 GB | 1.6 GB |
+| Both simultaneous | 27.2 GB (impossible) | 13.6 GB (FITS in 16 GB) | 13.6 GB |
+
+**BI-1 trains in fp16.** Not fp32 (overkill, slow, wastes VRAM). Not bf16
+(one bit short, NaN death). fp16 is the geometric sweet spot: 2^10 levels
+for a geometry that needs 2^(2d) = 2^8 = 256.
+
+The industry trains in bf16 because it's faster than fp16 on modern GPUs
+(same tensor core throughput with wider dynamic range). But bf16 trades
+mantissa for exponent — and that trade kills the gradient floor. The
+geometry doesn't need dynamic range. It needs precision at the floor.
+fp16 gives that. bf16 doesn't.
+
+**Falsifiable prediction:** any model trained on bf16 with a sech²
+gradient floor at 1/256 will eventually NaN because bf16 can't
+represent the floor. fp16 with the same floor will survive.
+
+**Simultaneous training on 4080 Super (16 GB):** with fp16, both the
+1.5B fine-tune AND BI-1 200M fit simultaneously (13.6 GB combined).
+With fp32, neither fits alone comfortably.
 
 ---
 
