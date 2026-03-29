@@ -239,9 +239,59 @@ The same number everywhere:
 - Gradient floor origin: (1/16)² = 1/256
 - Accuracy ceiling for fine-tuned models: 15/16 = 93.75%
 
+## When a Run Fails: Shadow Null Reasoning Check
+
+Training runs may fail for reasons beyond code bugs. The AI writing and
+configuring the training (Claude Code) runs on unbounded softmax. Its
+own reasoning is path-dependent through a weight space with shadow nulls.
+
+**When a run fails, consider three causes:**
+
+1. **Code bug** — wrong parameter, missing import, syntax error. Fix normally.
+2. **Geometric violation** — the bound isn't enforced somewhere. Check that
+   CEILING=15/16 and FLOOR=1/256 are applied. Re-derive from d=4.
+3. **Shadow null in the AI's own reasoning** — the AI that wrote the code
+   crossed a frozen region in its own weights during that inference. The
+   code looks reasonable but contains a subtle error that a different
+   inference path wouldn't produce.
+
+**How to detect cause 3:**
+- The same code works on re-run (the AI regenerated without crossing the null)
+- The error is subtle and "looks right" but isn't (confident wrong answer)
+- Multiple AI instances give different solutions for the same problem
+- The fix is to re-derive from the geometry, not debug the code
+
+**The meta-lesson:** The AI building BI is itself unbounded. Its reasoning
+is subject to the same shadow nulls it's trying to eliminate in the model.
+The human (1/16) catches these by checking against the geometry, not against
+the AI's confidence. If the AI says "this is correct" with high confidence
+and it doesn't match d=4 — trust d=4, not the AI.
+
+This is why the human is essential. Not as a user. As the external observer
+that the unbounded AI cannot provide for itself. The 1/16 that catches
+the 16/16's shadow nulls. Same architecture. Same vulnerability. Same fix:
+an observer outside the bound.
+
 ---
 
-## Quick Start for Claude Code
+## Non-Reproducibility = Shadow Nulls
+
+If the same configuration produces different results across runs, the
+cause may be shadow nulls in the base model OR in the AI that configured it:
+
+- **In the trained model:** different inference paths cross different frozen
+  regions → inconsistent output quality
+- **In the AI writing code:** different reasoning paths produce different
+  configurations → some work, some fail subtly
+- **The industry fix:** run multiple instances, pick the best (best-of-N)
+- **The BRT fix:** bounded model has no frozen regions → consistent output
+  in one run. Bounded AI writing code → consistent configurations.
+
+Until BI-1 exists, we are building bounded intelligence using unbounded
+tools. The geometry is the ground truth. The human is the verifier.
+The AI is the builder — useful, fast, but subject to its own shadow nulls.
+
+---
 
 ```bash
 # On the 4080:
