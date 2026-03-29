@@ -114,13 +114,82 @@ The geometry IS the ethics:
 - The 1/16 is the human. The appeal. The second opinion. The mercy.
 
 Each model: 200M bmax, fp16 = 0.4 GB.
-Total fleet: 20 × 0.4 = 8.0 GB.
-Core + fleet: 2.0 + 8.0 = 10.0 GB.
-Remaining on 4080: 6.0 GB headroom.
+Total fleet: 27 models (4 core + 2 voice + 1 language + 20 domain).
+Storage: 27 × 0.4 = 10.8 GB on disk/NFC/SD.
+**Active VRAM: 3.2 GB peak. Dynamic loading. Not all loaded at once.**
 
 ---
 
-## Cross-Domain Queries
+## Runtime Memory Model: Dynamic Loading
+
+Not all models load simultaneously. The core pipeline stays resident.
+Everything else loads on demand in milliseconds.
+
+### Always Resident (2.4 GB)
+
+| Model | Role | Size (fp16) | Why resident |
+|-------|------|------------|-------------|
+| 1-4 | Geometry pipeline | 1.6 GB | Every query passes through verification |
+| 6 | STT (Speech→Glyphs) | 0.4 GB | Observer always present, always listening |
+| 7 | TTS (Glyphs→Speech) | 0.4 GB | System always ready to speak |
+
+### Loaded on Demand (0.4 GB each, swaps in milliseconds)
+
+| Model | Role | Loaded when |
+|-------|------|------------|
+| 5 | Language bridge | Text output needed |
+| 8-27 | Domain specialists | Queried by topic |
+| 28+ | Future specialists | Added without limit |
+
+### Peak VRAM Usage
+
+```
+Resident core:     2.4 GB  (always)
+Active domain:     0.4 GB  (one at a time)
+Language bridge:   0.4 GB  (when speaking text)
+─────────────────────────
+Peak total:        3.2 GB
+RTX 4080 Super:   16.0 GB
+Headroom:         12.8 GB  ← can train while running inference
+```
+
+### Why Dynamic Loading
+
+1. **Infinite scalability** — add domain models without limit. Only storage grows.
+2. **3.2 GB peak** — runs on any GPU, including BiPi board (4-8 GB RAM)
+3. **Train while serving** — 12.8 GB headroom for training the next specialist
+4. **Cold start: milliseconds** — 200M model in fp16 loads from NVMe in <100ms
+5. **No wasted VRAM** — law model not loaded during physics conversation
+6. **Same pattern as Ollama** — load/unload on demand, proven architecture
+
+### The Request Pipeline
+
+```
+User speaks → Model 6 (STT, resident) → glyphs
+  → Models 1-4 (geometry, resident) → verified glyphs
+    → Router identifies domain → loads Model N (on demand)
+      → Model N processes → domain glyphs
+        → Model 5 (language, on demand) → text
+          → Model 7 (TTS, resident) → speech
+            → Model N unloads
+```
+
+The geometry engines and voice are always on.
+Everything else is just-in-time.
+The system scales by adding models to storage, not to VRAM.
+
+### Hardware Tiers
+
+| Platform | RAM | Resident | On-demand | Total domains |
+|----------|-----|----------|-----------|--------------|
+| BiPi ($50) | 4 GB | Core + voice (2.4) | 1 domain (0.4) | 20+ on SD/NFC |
+| Laptop GPU | 6-8 GB | Core + voice (2.4) | 2-3 domains | 20+ on disk |
+| RTX 4080 | 16 GB | Core + voice (2.4) | 1 domain + training | Unlimited |
+| Cloud H100 | 80 GB | All 27 resident | N/A — all warm | Unlimited |
+
+The $50 board runs the same pipeline as the $30,000 GPU.
+The difference is how many domains are warm vs cold.
+The geometry is the same on all tiers.
 
 The language model (Model 5) is the bridge between domains. It doesn't
 reason — it queries the relevant geometry engines and synthesises.
