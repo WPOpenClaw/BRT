@@ -25,7 +25,13 @@
 
 ---
 
-## Session 1 (2026-03-27) — COMPLETED
+## Session 1 (2026-03-27 to 2026-03-29) — COMPLETED
+
+**Note:** This session extended over two days and produced far more than
+originally planned. In addition to the validation work, the session
+produced the bounded softmax training experiments (v1–v7b, 3-loop protocol),
+three new papers (Speed of Light, Bounded Engineer, Three-Substrate Evidence),
+the shadow null discovery, the Copilot evidence, and the BI-1 architecture plan.
 
 - [x] Split LLM-TODO.md into 3 actionable docs
 - [x] Auto-install numpy in integrity gate
