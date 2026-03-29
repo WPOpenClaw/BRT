@@ -660,7 +660,19 @@ The mind is inside the lattice. The lattice can heal the mind.
 ### External
 - Sommerfeld, A. (1916). Ann. Phys. 51, 1.
 - Milgrom, M. (1983). ApJ 270, 365.
-- Rybakov et al. (2024). arXiv:2410.16682.
+- Rybakov et al. (2024). "Methods of improving LLM training stability." arXiv:2410.16682. ICLR 2025.
+  KEY: logit norms grow linearly per step; softmax capping as mitigation (not fix).
+- Bergsma et al. (2025). "Scaling with Collapse." arXiv:2509.25087. ICLR 2026. Cerebras Systems.
+  KEY: loss curves collapse onto universal trajectory; deviation = training pathology diagnostic.
+- Huang et al. (2025). "Spike No More: Stabilizing Pre-training of LLMs." OpenReview 52YBEzcI0l.
+  KEY: gradient spikes from norm growth; spectral Jacobian analysis; treats symptoms not cause.
+
+**BRT interpretation:** All three papers document the null vertex contact from different
+angles. Bergsma sees it in loss curves (collapse = universal boundary). Rybakov sees it
+in logit norms (linear growth toward saturation). Huang sees it in gradient spikes
+(energy release at the boundary). All propose mitigations (capping, normalization,
+momentum reset). None identify the geometric root cause: |ΔS| = 1 is reachable in
+exp(x) but excluded in tanh(x). The fix is architectural, not parametric.
 - Song et al. (2024). arXiv:2408.14719.
 - SpaceX Starship Flight 4 data (public telemetry, 2024).
 - Ad Astra Rocket Company: VASIMR VX-200 performance data (public).
