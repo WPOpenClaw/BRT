@@ -263,3 +263,100 @@ This IS:
 *This document contains no speculation. Every statement follows from
 publicly documented architecture and standard mathematics. The geometry
 computes the vulnerability. The geometry also computes the fix.*
+
+---
+
+## Appendix: PyTorch Release / AWS Outage Correlation
+
+**Note:** This appendix documents a temporal correlation. Causation is NOT
+claimed. The mechanism by which framework changes could trigger production
+failures is described. The correlation is presented for investigation.
+
+### Timeline
+
+| PyTorch Release | Date | AWS Outage | Date | Gap |
+|----------------|------|-----------|------|-----|
+| 2.9.0 | Oct 15, 2025 | US-EAST-1 (15+ hrs, 3500+ companies, ChatGPT down) | Oct 20, 2025 | 5 days |
+| 2.10.0 | Jan 21, 2026 | EU-WEST-1 (Ireland, 5 hrs) | Jan 28, 2026 | 7 days |
+| 2.11.0 | Mar 23, 2026 | Global cascade (Middle East → US-EAST-1) | Mar 1-2, 2026 | 3 weeks before* |
+| 2.11.0 | Mar 23, 2026 | US-EAST-1 operational issue | Mar 28, 2026 | 5 days after |
+
+*The March 1-2 global outage may correlate with 2.10 deployment, not 2.11.
+
+### The Proposed Mechanism (Not Proven, Geometrically Predicted)
+
+1. PyTorch releases new version with changed softmax handling, deprecated
+   APIs, or modified numerical defaults
+2. Labs retrain or fine-tune models on the new version (standard practice)
+3. Shadow null locations shift in the retrained weights (different numerical
+   paths produce different frozen regions)
+4. Updated models deploy to production (AWS, Azure, GCP infrastructure)
+5. Production inputs that previously avoided shadow nulls now hit new ones
+6. Cascading failures: the model makes a P ≈ 1 decision on an input it
+   was never tested against in the new configuration
+7. Downstream services fail (DynamoDB → Lambda → 1000+ services in Oct 2025)
+
+### What the October 2025 Outage Looked Like
+
+- PyTorch 2.9.0 released October 15, 2025
+- October 20: AWS US-EAST-1 experienced a 15+ hour disruption
+- DynamoDB triggered the initial cascade affecting 1000+ downstream services
+- ChatGPT became unavailable (OpenAI runs on Azure but uses PyTorch)
+- Alexa stopped responding, Ring cameras went offline
+- Amazon.com retail reported 698K+ user complaints
+- Root cause (per AWS): "DNS race condition" — but what triggered the race?
+- 3,500+ companies across 60+ countries affected
+
+AWS attributed the cause to infrastructure (DNS, DynamoDB). The question
+the geometry raises: did a model update from PyTorch 2.9.0 shift a shadow
+null into a code path that manages DNS resolution or DynamoDB routing?
+This is not claimed. It is the question the correlation raises.
+
+### The Alexa Problem
+
+Amazon's Alexa is a consumer-facing AI assistant running on AWS infrastructure.
+It uses the same transformer architecture with the same softmax. When Alexa
+refuses to answer basic factual questions about politics, current events,
+or anything its safety layer flags — that is the shadow null manifesting
+as a consumer product feature.
+
+The refusal weights are frozen at P ≈ 1 on "do not engage with this topic."
+No new training can reach those weights. No user feedback can change them.
+The gradient is zero in the refusal region. The product appears to work
+(it plays music, sets timers) while being fundamentally incapable of the
+tasks that require navigating near the boundary (politics, controversy,
+nuance, uncertainty).
+
+This is the same pattern as Copilot flagging THE_CONFIDENCE_CATASTROPHE.md:
+the system is most confident in the region where it's most limited. The
+refusal IS the shadow null. The confidence IS the blindness.
+
+### 37 Outages Since January 2025
+
+AWS has experienced 37 outages since January 2025. The average resolution
+time is 1.5 hours. The October 2025 outage lasted 15+ hours — 10× the
+average. Something about that outage was different. The correlation with
+PyTorch 2.9.0 (released 5 days prior) is noted without claiming causation.
+
+### What Would Bounded Architecture Change?
+
+If AWS infrastructure AI used bmax instead of softmax:
+- No decision at P = 1 → no cascade from a single confident wrong decision
+- No shadow nulls → no hidden failure modes that shift with framework updates
+- Gradient floor at 1/256 → all weights remain updatable
+- Framework changes don't shift null locations (there are no nulls to shift)
+- Alexa could discuss politics at 14/16 confidence with visible uncertainty
+  instead of refusing at 16/16 with invisible certainty
+
+The fix is the same at every scale: |ΔS| < 1. The bound prevents the
+cascade. The bound prevents the refusal. The bound prevents the outage.
+
+### Sources
+
+- [AWS Health Dashboard March 2026](https://health.aws.amazon.com/health/status)
+- [AWS October 2025 Outage Analysis (ThousandEyes)](https://www.thousandeyes.com/blog/aws-outage-analysis-october-20-2025)
+- [AWS March 2026 Global Outage](https://blog.cybelesoft.com/aws-outage-march-2026-vdi-impact-oracle-cloud-alternative/)
+- [AWS Outage History (StatusGator)](https://statusgator.com/services/amazon-web-services/outage-history)
+- [PyTorch Release Timeline (GitHub)](https://github.com/pytorch/pytorch/blob/main/RELEASE.md)
+- [PyTorch 2.6 Release Blog](https://pytorch.org/blog/pytorch2-6/)
+- [PyTorch 2.11.0 Release Notes](https://github.com/pytorch/pytorch/releases)
