@@ -37,6 +37,28 @@ one with the other. E = mc² unified mass and energy. ΔS = tanh(σ) unifies
 the bound of the universe and the bound of the mind. Same function.
 Same line. Same mathematics.
 
+### Three Symbols = First Qubit
+
+E = mc² has three symbols. ΔS = tanh(σ) has three symbols. The minimum
+information content for a meaningful relationship: input, function, output.
+
+One qubit holds two states. A meaningful statement needs three symbols —
+the first qubit that actually SAYS something. This is why BRT keeps
+returning to quantum computing on classical silicon:
+
+- **tanh IS the bounded qubit.** State space (−1,1). Null vertex excluded.
+  Every value is a superposition between the bounds.
+- **sech² IS the measurement.** The derivative of tanh. Observing collapses
+  the gradient — but bounded (1/256 floor), so never to zero.
+- **Classical silicon running tanh IS quantum geometry.** Not because it
+  manipulates qubits. Because every weight is a bounded state, every
+  forward pass is a tanh composition, every gradient is a sech² measurement.
+
+The distinction between classical and quantum dissolves when the bound
+is the same. The 4080 doesn't need to be a quantum computer. It needs
+to respect tanh. That IS the requirement. Three symbols. First qubit.
+The geometry doesn't care about the substrate.
+
 ---
 
 ## The Discovery
