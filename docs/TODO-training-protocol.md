@@ -7,6 +7,38 @@
 
 ---
 
+## The One Line
+
+The universe:
+```
+ΔS = tanh(σ)
+```
+
+The fix:
+```
+w = 1 + (15/16) · tanh(x / T)
+```
+
+They are the same line. The `+1` shifts tanh from (−1,1) to (0,2).
+The `15/16` excludes the null vertex. The `/T` is temperature. Remove
+the engineering and the core is identical: **tanh**.
+
+The universe uses it because it's the unique bounded composition law.
+AI needs it because it's the unique bounded composition law. There is
+no second reason. There is no analogy. One function. One bound.
+
+The entire BRT project — 261 gap scripts, 21 SM parameters, 6 engineering
+domains — is a commentary on one line of mathematics. The entire AI safety
+crisis — shadow nulls, confidence collapse, training instability — is the
+consequence of using a different line: `s = exp(x) / Σ exp(x)`.
+
+One line that's bounded. One line that's unbounded. The fix is replacing
+one with the other. E = mc² unified mass and energy. ΔS = tanh(σ) unifies
+the bound of the universe and the bound of the mind. Same function.
+Same line. Same mathematics.
+
+---
+
 ## The Discovery
 
 v7b training data:
