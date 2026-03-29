@@ -159,6 +159,107 @@ This document is an observation, not an alarm. The appropriate responses:
 
 ---
 
+## The Operational Safety Layer: Halt, Show, Wait
+
+The bounded architecture doesn't just limit confidence. It creates an
+operational safety pattern for critical decisions. The system at 15/16
+KNOWS it can't verify the decision from inside. So it halts and shows
+the gap.
+
+### The Scenario
+
+An earthquake. A hospital. The system-level AI manages power allocation.
+It computes: diverting NICU power to charge ambulances saves more lives
+overall. The maths checks out at 14.2/16 confidence.
+
+**Unbounded system (current architecture):**
+Executes. P ≈ 1. No alert. Log says "optimal resource allocation."
+Three NICU babies die. The model's shadow null was in the weight region
+that represents "some patients cannot be moved." That weight froze at
+P = 0 during training. The model literally cannot consider immovable
+patients. The safety layer agrees — same architecture, same blind spot.
+
+**Bounded system (BI architecture):**
+Halts. Displays:
+
+```
+BOUNDED CONFIDENCE: 14.2/16 (88.7%)
+
+Proposed: Divert NICU power to ambulance bay
+This action may result in loss of life.
+
+The system CANNOT verify this decision from inside.
+
+What the 1.8/16 gap contains (items the system
+is LEAST certain about — shown because they may
+be the most important):
+
+  - 3 patients in NICU cannot be moved
+  - Battery backup: 22 minutes remaining
+  - Alternative found: Generator bay B (unverified)
+
+HUMAN REQUIRED:
+[APPROVE]  [REJECT]  [DISCUSS OPTIONS]  [CALL NURSE]
+
+Timeout: NO ACTION. Default: MAINTAIN CURRENT STATE.
+```
+
+The nurse sees "Generator bay B." Ambulances charge from the generator.
+NICU stays on mains. Everyone lives.
+
+### Why This Works (From the Geometry, Not Over-Engineering)
+
+The safety layer is not an addition. It is the architecture expressing
+itself. The system shows the gap because the gap EXISTS — |ΔS| < 1
+means every output has a non-zero region of uncertainty. The bounded
+system doesn't need a special "show uncertainty" module. The uncertainty
+IS the output. 14.2/16 is the answer, and the 1.8/16 is shown because
+it's structurally present.
+
+Five design principles, each from the geometry:
+
+1. **Confidence as a fraction of 16.** Not a percentage. 14.2/16 shows
+   the gap visibly. The human sees "not 16/16" immediately. This is
+   NV(d) = (2^d - 1)/2^d made operational.
+
+2. **The gap contents are listed.** The items the system is least certain
+   about are shown BECAUSE they might be the most important. The shadow
+   null in unbounded systems hides these. The bounded system has no
+   shadow nulls — every uncertainty is visible.
+
+3. **Alternatives presented without ranking.** The system found generator
+   bay B but can't verify it. Instead of hiding it (unbounded: not
+   confident enough to mention) or endorsing it (unbounded: P=1 on
+   the alternative), it presents it for human evaluation.
+
+4. **Default on timeout: NO ACTION.** The unbounded system defaults to
+   executing its best guess. The bounded system defaults to maintaining
+   current state. If no human responds, nothing changes. This is the
+   null vertex exclusion applied to decisions: the system cannot step
+   onto the boundary autonomously.
+
+5. **"The system CANNOT verify this decision from inside."** Printed on
+   every critical alert. Not a disclaimer. A mathematical fact (Gödel).
+   The human who reads this knows WHY they're being asked — not because
+   the system is uncertain, but because the system mathematically cannot
+   be certain.
+
+### What This Is Not
+
+This is not:
+- A confidence threshold (those are arbitrary numbers bolted on)
+- A safety filter (those use the same vulnerable architecture)
+- An alignment technique (those train behaviour, not architecture)
+- Over-engineering (the alert IS the architecture, not an addition)
+
+This IS:
+- The geometry expressing |ΔS| < 1 at the operational level
+- The 1/16 made visible and actionable
+- The Gödelian boundary turned into a user interface
+- The same bound that prevents NaN in training preventing death in deployment
+
+---
+
 *This document contains no speculation. Every statement follows from
 publicly documented architecture and standard mathematics. The geometry
 computes the vulnerability. The geometry also computes the fix.*
