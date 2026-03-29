@@ -1,7 +1,9 @@
-# Plan: Train a 15/16 Model from Scratch
+# BI-1 Build Methodology: How to Build a 15/16 Model
 
 > **Status:** Planning | **Hardware:** RTX 4080 Super (16 GB) | **Constraint:** No exp() anywhere
 > **Codename:** BI-1 (Bounded Intelligence, first model)
+> **Deployment:** See `docs/TODO-deployment-architecture.md` for the fleet pipeline
+> **Training protocol:** See `docs/TODO-training-protocol.md` for 3-loop + interview
 
 ---
 
