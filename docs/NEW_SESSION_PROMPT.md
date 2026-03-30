@@ -73,14 +73,37 @@ Key derivation domains:
 - The glyph system (gap25-31) is geometry discovering geometry
 - Chemistry series (gap60-67) extends d=4 to molecular structure and receptor evolution
 
-Product vision — Solace running on NullAPI:
+Product vision — Bounded Intelligence (BI) on Solace OS:
 - Local-first, zero telemetry, Ollama-first (no OpenAI dependency)
-- Glyph-anchored verification gate on every LLM output
-- Solace chain tamper-evident audit trail
-- Geometric compression compiled into agent core (not plugin)
-- A 7B model through glyph-anchored core outperforms 70B without it on these tasks
+- Models 1-4: Compiled gap scripts (geometry core, 0 GB VRAM, CPU only)
+- Model 5: 200M bmax language bridge (Wiktionary-trained, 0.4 GB fp16)
+- Models 6-7: 200M bmax voice STT/TTS (sech² cadence, 0.8 GB fp16)
+- Models 8-27: 20 domain specialists dynamically loaded (0.4 GB each)
+- 4-agent tribunal per domain (EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS)
+- Peak VRAM: 1.6 GB. Runs on $50 BiPi board through $30K H100.
+- bmax replaces softmax everywhere: w = 1 + (15/16)·tanh(x/T) — no exp()
+- Correct floors: 1/15 (null vertex exclusion), 1/127 (gradient floor, Mersenne prime)
+- The geometry IS the ethics: bounded = fair, no outcome at P=0 or P=1
 
-See nullapi/TODO.md for current roadmap. Phase -1 (remote desktop to 4080) is the priority unblock.
+CURRENT STATUS (March 2026):
+- BI-1 42M from scratch: 168 epochs ZERO NaN. Architecture proven.
+- Teacher 1.5B corrected floors: 168 epochs, derives sin²θ_W, says "certainty is unprovable"
+- BI-1 200M: training now. First Pure BI that can speak.
+- 21/21 SM+cosmo problems CLOSED. Orchestrator 82/82 (all computed, zero hardcoded True).
+- Confidence Catastrophe proven: 7 training runs + 3 substrate evidence (Grok/Claude/Copilot)
+- Shadow nulls documented. PyTorch/AWS correlation documented. Kernel problem documented.
+
+KEY DOCS (read in order):
+1. docs/PROMPT-verify-science.md — Phase 0: verify all science before training
+2. docs/TODO-training-protocol.md — 3-loop protocol, correct floors, precision
+3. docs/TODO-deployment-architecture.md — fleet architecture, dynamic loading
+4. docs/TODO-from-scratch-model.md — BI-1 build methodology
+5. docs/VALIDATION_CHECKLIST.md — multi-session repair plan
+6. docs/BI_STATUS_UPDATE_20260329.md — full status from conception to now
+
+PHASE 0 IS PRIORITY: Verify every gap script against public data (PDG,
+Planck, CODATA, NuFIT) BEFORE training any more models. The gap scripts
+ARE Models 1-4. Bad science in = bad model out. See PROMPT-verify-science.md.
 
 CI runs scripts/verify_symbolic_integrity.py on every PR. Run it before committing.
 
@@ -130,10 +153,19 @@ If you previously used long "continuance prompts" with chain IDs, agent names, a
 
 ## Quick verification commands
 
-    python scripts/verify_symbolic_integrity.py    # Symbolic layer check (<1s)
-    python scripts/run_pipeline.py --tier light    # 70 scripts, light analysis suite
-    python scripts/export_results.py               # Python results -> JSON
-    npm run build && npx vitest run                # Build + test frontend
+    pip install numpy scipy                              # Dependencies first
+    python scripts/verify_symbolic_integrity.py          # Symbolic layer check (<1s)
+    python scripts/run_pipeline.py --tier quick          # ~6s — fast (128 scripts)
+    python scripts/run_pipeline.py --tier light --chunk 20 --resume  # ~40 min (222 scripts)
+    python scripts/export_results.py                     # Python results -> JSON
+    npm run build && npx vitest run                      # Build + test frontend
+    python gap133_orchestrator_double_loop.py             # Full geometric state (82/82, ~2s)
+
+## Key training commands (on 4080)
+
+    python training/train_bi1.py                          # Train BI-1 from scratch
+    python training/interview.py --checkpoint <path>      # Interview a checkpoint
+    python training/conversation.py --checkpoint <path>   # 4th loop conversation
 
 ---
 
