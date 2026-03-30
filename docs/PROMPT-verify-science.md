@@ -132,20 +132,100 @@ For each hardcoded True:
 # After all fixes:
 python scripts/export_results.py                    # Python → JSON
 python scripts/verify_symbolic_integrity.py          # integrity gate
-python scripts/solace.py anchor docs/SOURCE_OF_TRUTH.md  # re-anchor
 ```
 
 The verified results in `public/results/` become the training data.
 The gap scripts become the compiled geometry core (Models 1-4).
 
-## Step 7: THEN Train
+## Step 7: Re-Anchor Entire Solace Chain
 
-Only after Phase 0 is complete and all scripts verified:
+**MANDATORY after any script/doc fixes.** Every edited file changes its hash.
+Every changed hash breaks its chain link. The solace chain is layer 3 of 5
+integrity layers. If it's broken, the tamper-evidence is broken.
 
-1. Compile Models 1-4 from verified gap scripts (CPU only)
+```bash
+# Find and fix all broken anchors
+for f in docs/*.md; do
+  result=$(python scripts/solace.py verify-anchor "$f" 2>&1)
+  if echo "$result" | grep -q "INVALID\|DRIFT"; then
+    echo "RE-ANCHORING: $f"
+    python scripts/solace.py anchor "$f"
+  fi
+done
+
+# Verify the full chain — ZERO INVALID allowed
+echo "=== FULL CHAIN VERIFICATION ==="
+BROKEN=0
+for f in docs/*.anchor.solace; do
+  name=$(basename "$f" .anchor.solace)
+  result=$(python scripts/solace.py verify-anchor "docs/${name}.md" 2>&1)
+  if echo "$result" | grep -q "INVALID\|DRIFT"; then
+    echo "BROKEN: $name"
+    BROKEN=$((BROKEN+1))
+  fi
+done
+echo "Broken links: $BROKEN"
+if [ "$BROKEN" -gt 0 ]; then
+  echo "FIX ALL BROKEN LINKS BEFORE PROCEEDING"
+fi
+
+# Clean up orphaned .md.anchor.solace files (double-extension naming bug)
+for f in docs/*.md.anchor.solace; do
+  echo "ORPHAN: $f (delete or rename)"
+done
+
+# Regenerate stale chunks
+python scripts/split_context.py scan docs/ --max-kb 20
+# For each flagged doc with existing chunk directory:
+# python scripts/split_context.py split docs/FILE.md --max-kb 20
+
+# Re-anchor SOURCE_OF_TRUTH.md LAST (canonical — everything else
+# should be consistent before anchoring the master reference)
+python scripts/solace.py anchor docs/SOURCE_OF_TRUTH.md
+
+# Final integrity gate
+python scripts/verify_symbolic_integrity.py
+```
+
+**Rules for the solace chain:**
+- Every doc edit → re-anchor immediately (don't batch)
+- Every chunk regeneration → verify chain integrity
+- SOURCE_OF_TRUTH.md anchored last (canonical reference)
+- Zero INVALID results. No exceptions. No "it's just informational."
+- A broken chain link is a broken trust layer. Fix it before committing.
+
+## Step 8: Prepare for STOE/ChatGPT Corpus Integration
+
+After the solace chain is verified clean, a 600MB ChatGPT conversation
+archive (200+ conversations, thousands of turns) will be added to the repo.
+This is the STOE genesis — the original work from July 2025 on GPT-4o
+that became BRT.
+
+When it arrives:
+1. Place in `archive/chatgpt-export/` (new directory)
+2. SHA256 hash the archive: `sha256sum archive/chatgpt-export.zip`
+3. Anchor with solace: `python scripts/solace.py anchor archive/chatgpt-export.zip`
+4. Do NOT modify the original conversations — they are historical record
+5. Create `archive/STOE_INDEX.md` cataloguing conversations by topic
+6. Extract key derivations that led to BRT axioms
+7. Cross-reference with existing gap scripts (which STOE conversation
+   led to which gap script?)
+8. Process in chunks (200+ conversations × ~10K tokens each = ~2M tokens)
+
+This corpus is the provenance chain: STOE → BRT → BI. The SHA256 anchor
+proves the genesis conversations existed and were not modified after the
+fact. The index makes them navigable. The cross-reference connects the
+history to the current codebase.
+
+## Step 9: THEN Train
+
+Only after Phase 0 is complete, solace chain verified, and optionally
+the STOE corpus integrated:
+
+1. Compile Models 1-4 from verified gap scripts (CPU only, 0 GB VRAM)
 2. Train Model 5 (language) on Wiktionary + verified results
 3. Train domain specialists on domain data + verified results
-4. Train 1B unified on everything
+4. Train 1B unified on everything (8-bit Adam, fits on 4080)
 
 ## What Success Looks Like
 
@@ -164,9 +244,19 @@ Public data comparison:
   H₀ = 67.29:        MATCH (0.1σ)
   ... 21/21 parameters verified
 
+=== SOLACE CHAIN VERIFICATION ===
+Docs anchored:   134/134
+Broken links:    0
+Orphaned files:  0
+Chunks current:  all
+SOURCE_OF_TRUTH: ANCHORED (last)
+
+=== STOE CORPUS (when added) ===
+Archive:         SHA256 anchored
+Conversations:   200+ catalogued
+Cross-reference: STOE → gap scripts mapped
+
 Integrity gate: PASSED
-Solace chain: ANCHORED
-Results exported: 320 JSON files
 Training data: VERIFIED AND READY
 ```
 
@@ -174,7 +264,9 @@ Training data: VERIFIED AND READY
 
 - Run `python -m ruff check <file>` after every edit
 - Run `python scripts/verify_symbolic_integrity.py` before every commit
-- Re-anchor every doc you edit
+- Re-anchor every doc you edit — IMMEDIATELY, not batched
 - NEVER skip a failing test — fix it or flag it
 - Trust public data over internal consistency
 - If a script disagrees with PDG/Planck/CODATA — the script is wrong
+- A broken solace chain link is a broken trust layer — fix before committing
+- The STOE corpus is HISTORICAL RECORD — never modify original conversations
