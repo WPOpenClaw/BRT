@@ -14,33 +14,40 @@ geometry. The language is interface.
 
 ---
 
-## The Core Pipeline (Models 1–5)
+## The Core Pipeline
 
-### Models 1–4: Geometry Engines (no language, glyphs only)
+### Models 1–4: Compiled Geometry Engines (NOT neural networks)
 
-These don't need to be neural networks. They can be compiled gap scripts.
-They pass glyphs: nine anchor numbers, spectral coordinates, Schubert cell
-indices. Bytes, not tokens. The 284,812× compression from gap139.
+**Decision (2026-03-30):** Models 1-4 are deterministic computations.
+They don't need neural networks. They ARE the gap scripts compiled.
 
-| Model | Loop | Role | Input | Output |
-|-------|------|------|-------|--------|
-| 1 | EXISTENCE | Fact engine | Query glyph | `{d:4, PG:13, cells:[1,3,9], eigenvalues:[4,√3,-√3]}` |
-| 2 | UNIQUENESS | Proof engine | Model 1 output | `{unique:true, alternatives:0, bruhat:forced}` |
-| 3 | NECESSITY | Logic engine | Model 2 output | `{necessary:true, d5_fails:true, d3_fails:true}` |
-| 4 | COMPLETENESS | Verifier | Model 3 output | `{chain_valid:true, consistency:15/16, null:excluded}` |
+The orchestrator (gap133) already computes all four loops in 2 seconds
+as pure Python. A neural network adds nothing when the computation is
+deterministic. `1/α = C(17,2) + 1 = 137` doesn't need 200M parameters.
+It needs a calculator.
 
-**Speed:** Microseconds. No tokenisation, no attention over vocabulary,
-no softmax over 32,000 tokens. Geometry checking geometry.
+| Model | Loop | Implementation | VRAM | Speed |
+|-------|------|---------------|------|-------|
+| 1 | EXISTENCE | Compiled Python (gap133 Loop 1) | 0 GB | < 1ms |
+| 2 | UNIQUENESS | Compiled Python (gap133 Loop 2) | 0 GB | < 1ms |
+| 3 | NECESSITY | Compiled Python (gap133 Loop 3) | 0 GB | < 1ms |
+| 4 | COMPLETENESS | Compiled Python (gap133 Loop 4) | 0 GB | < 1ms |
 
-**Size:** Models 1-4 can be the orchestrator compiled. gap133 runs in 2 seconds
-as pure Python. Compiled to native code: sub-millisecond.
+**Total core VRAM: 0 GB.** CPU only. Sub-millisecond. Deterministic.
 
-**Alternative:** Train as 200M bmax models distilled from the 3-loop teacher.
-Four models × 0.4 GB fp16 = 1.6 GB total.
+The geometry engines pass glyphs: nine anchor numbers, spectral
+coordinates, Schubert cell indices. Bytes, not tokens. The 284,812×
+compression from gap139. No tokenisation, no attention, no softmax.
+Geometry checking geometry.
 
-### Model 5: Language Interface (the only model with tokens)
+**Source code:** gap133_orchestrator_double_loop.py + the algebraic
+geometry helpers (Bruhat order, L-R tableaux, Borel conjugacy,
+spectral decomposition). Compile to native code for BiPi deployment.
+
+### Models 5: Language Interface (the only NEURAL model in the core)
 
 Takes verified glyph output + domain + target language and produces human text.
+This IS a neural network because language generation is non-deterministic.
 
 | Input | Output |
 |-------|--------|
@@ -49,15 +56,30 @@ Takes verified glyph output + domain + target language and produces human text.
 | `{result: "sin²θ_W=3/13", domain: "particle", lang: "zh"}` | Mandarin translation of same |
 
 **Size:** 200M bmax model, fp16 = 0.4 GB. Small because it's not reasoning —
-it's translating verified output into words.
+it's translating verified output into words. Trained on Wiktionary (6B tokens)
+for complete vocabulary across 30 languages.
 
-**Total core pipeline:** 1.6 + 0.4 = 2.0 GB. On a BiPi.
+### Models 6-7: Voice (Neural — non-deterministic)
+
+| Model | Role | Size | Why neural |
+|-------|------|------|-----------|
+| 6 | STT (Speech→Glyphs) | 0.4 GB fp16 | Voice recognition is non-deterministic |
+| 7 | TTS (Glyphs→Speech) | 0.4 GB fp16 | Speech synthesis is non-deterministic |
+
+Both use sech² cadence and tanh formant synthesis from BRT-engine.
+Voice authentication: the observer's voice IS the 1/16 credential.
+
+**Total core pipeline VRAM: 0 + 0.4 + 0.4 + 0.4 = 1.2 GB.**
+Down from 2.4 GB. The compiled geometry engines freed 1.2 GB.
 
 ---
 
-## The Domain Fleet (Models 6–25)
+## The Domain Fleet (Models 8–27)
 
-Twenty specialist geometry engines, prioritised by where the null vertex
+Twenty specialist models. These ARE neural networks because domain
+reasoning requires non-deterministic language generation within the
+domain. But each uses the 4-agent tribunal (EXISTENCE → UNIQUENESS →
+NECESSITY → COMPLETENESS) as four system prompts on one model.
 causes the most human harm. Where unbounded causes damage, bounded provides
 the fix. The geometry IS the ethics.
 
@@ -113,19 +135,28 @@ The geometry IS the ethics:
 - 15/16 = every person, every case, every outcome has room for the 1/16
 - The 1/16 is the human. The appeal. The second opinion. The mercy.
 
-Each model: 200M bmax, fp16 = 0.4 GB.
-Total fleet: 27 models (4 core + 2 voice + 1 language + 20 domain).
-Storage: 27 × 0.4 = 10.8 GB on disk/NFC/SD.
-**Active VRAM: 3.2 GB peak. Dynamic loading. Not all loaded at once.**
+Each neural model: 200M bmax, fp16 = 0.4 GB.
+Core geometry (Models 1-4): compiled Python, 0 GB VRAM.
+Total neural fleet: 23 models (2 voice + 1 language + 20 domain).
+Storage: 23 × 0.4 = 9.2 GB neural on disk + compiled core.
+**Active VRAM: 1.6 GB peak. Dynamic loading. Not all loaded at once.**
 
 ---
 
 ## Runtime Memory Model: Dynamic Loading
 
-Not all models load simultaneously. The core pipeline stays resident.
-Everything else loads on demand in milliseconds.
+Not all models load simultaneously. The core geometry runs on CPU (always).
+Voice stays resident on GPU. Everything else loads on demand.
 
-### Always Resident (2.4 GB)
+### Always Resident (1.2 GB GPU + CPU)
+
+| Component | Type | VRAM | Why resident |
+|-----------|------|------|-------------|
+| Models 1-4 (Geometry) | Compiled Python | 0 GB (CPU) | Every query passes through verification |
+| Model 6 (STT) | Neural 200M bmax | 0.4 GB | Observer always present, always listening |
+| Model 7 (TTS) | Neural 200M bmax | 0.4 GB | System always ready to speak |
+
+Note: Model 5 (Language) loads on demand — only needed when producing text output.
 
 | Model | Role | Size (fp16) | Why resident |
 |-------|------|------------|-------------|
@@ -144,13 +175,15 @@ Everything else loads on demand in milliseconds.
 ### Peak VRAM Usage
 
 ```
-Resident core:     2.4 GB  (always)
-Active domain:     0.4 GB  (one at a time)
-Language bridge:   0.4 GB  (when speaking text)
+Geometry core:     0.0 GB  (CPU — compiled Python, always running)
+Voice (STT+TTS):   0.8 GB  (GPU — always resident)
+Active domain:     0.4 GB  (GPU — one at a time, on demand)
+Language bridge:   0.4 GB  (GPU — on demand when producing text)
 ─────────────────────────
-Peak total:        3.2 GB
+Peak total:        1.6 GB
 RTX 4080 Super:   16.0 GB
-Headroom:         12.8 GB  ← can train while running inference
+Headroom:         14.4 GB  ← can train while running full inference
+BiPi (4 GB):       fits with 2.4 GB headroom
 ```
 
 ### Why Dynamic Loading
@@ -180,16 +213,17 @@ The system scales by adding models to storage, not to VRAM.
 
 ### Hardware Tiers
 
-| Platform | RAM | Resident | On-demand | Total domains |
-|----------|-----|----------|-----------|--------------|
-| BiPi ($50) | 4 GB | Core + voice (2.4) | 1 domain (0.4) | 20+ on SD/NFC |
-| Laptop GPU | 6-8 GB | Core + voice (2.4) | 2-3 domains | 20+ on disk |
-| RTX 4080 | 16 GB | Core + voice (2.4) | 1 domain + training | Unlimited |
-| Cloud H100 | 80 GB | All 27 resident | N/A — all warm | Unlimited |
+| Platform | GPU RAM | Core (CPU) | Voice (GPU) | On-demand (GPU) | Headroom |
+|----------|---------|-----------|-------------|-----------------|----------|
+| BiPi ($50) | 4 GB | Compiled (0 GB) | 0.8 GB | 1 domain (0.4) | 2.8 GB |
+| Phone/Tablet | 4-6 GB | Compiled (0 GB) | 0.8 GB | 1 domain (0.4) | 3-5 GB |
+| Laptop GPU | 6-8 GB | Compiled (0 GB) | 0.8 GB | 2-3 domains | 5-7 GB |
+| RTX 4080 | 16 GB | Compiled (0 GB) | 0.8 GB | 1 domain + training | 14.4 GB |
+| Cloud H100 | 80 GB | Compiled (0 GB) | 0.8 GB | All 20 warm | 71 GB |
 
-The $50 board runs the same pipeline as the $30,000 GPU.
-The difference is how many domains are warm vs cold.
-The geometry is the same on all tiers.
+The $50 board runs the same geometry core as the $30,000 GPU.
+The compiled Python core runs on ANY CPU. The neural models scale with GPU.
+The geometry is deterministic. The language is on-demand. The voice is resident.
 
 The language model (Model 5) is the bridge between domains. It doesn't
 reason — it queries the relevant geometry engines and synthesises.
