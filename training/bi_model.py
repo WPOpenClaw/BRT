@@ -46,25 +46,34 @@ CONFIGS = {
         "n_layers": 8,
         "vocab_size": 32000,
         "max_seq_len": 256,
-        "description": "42M — proven 168 epochs zero NaN",
+        "description": "42M — PROVEN: 168 epochs zero NaN. THE ORIGINAL.",
+    },
+    "medium": {
+        "d_model": 1024,
+        "n_heads": 8,
+        "d_head": 128,
+        "n_layers": 8,
+        "vocab_size": 32000,
+        "max_seq_len": 256,
+        "description": "~130M — scale WIDTH not depth. Same 8 layers as proven 42M.",
     },
     "pg13": {
         "d_model": 768,
         "n_heads": 12,
         "d_head": 64,
-        "n_layers": 13,        # |PG(2,F_3)| = 13
+        "n_layers": 13,        # |PG(2,F_3)| = 13 — EXPERIMENTAL
         "vocab_size": 32000,
         "max_seq_len": 256,
-        "description": "198M — the complete projective plane",
+        "description": "~198M — EXPERIMENTAL: 13 layers = PG(2,F₃). NOT YET PROVEN.",
     },
     "pg13_qwen": {
         "d_model": 1024,
         "n_heads": 16,
         "d_head": 64,
-        "n_layers": 13,        # |PG(2,F_3)| = 13
+        "n_layers": 13,        # |PG(2,F_3)| = 13 — EXPERIMENTAL
         "vocab_size": 151936,   # Qwen tokenizer
         "max_seq_len": 256,
-        "description": "~475M with Qwen vocab, 198M with 32K vocab",
+        "description": "~475M with Qwen vocab — EXPERIMENTAL. NOT YET PROVEN.",
     },
 }
 
