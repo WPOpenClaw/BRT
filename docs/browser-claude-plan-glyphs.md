@@ -184,6 +184,7 @@ Compromise: ~512 tokens (= 2^(2d+1)) — use the best 512 Unicode math chars.
 - ~2000 Unicode math symbols is not a geometric number
 - Could expand to 512 = 2^(2d+1) if 256 proves too constrained
 - The model should discover it needs more tokens, not be given them
+Unicode was already the original approach (importing languages started with Unicode), the system picked up glyphs from that, and the 4080 Claude has Ubuntu with FontForge access.
 
 ## Verification
 
