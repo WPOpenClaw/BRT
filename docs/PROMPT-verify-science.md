@@ -270,3 +270,8 @@ Training data: VERIFIED AND READY
 - If a script disagrees with PDG/Planck/CODATA — the script is wrong
 - A broken solace chain link is a broken trust layer — fix before committing
 - The STOE corpus is HISTORICAL RECORD — never modify original conversations
+- **NEVER overwrite a working file. Create a NEW file instead.**
+- **COMMIT working code BEFORE making any changes.**
+- **If you break something, git stash pop or git checkout to restore.**
+- **One change at a time. Test after EVERY change. Not after five changes.**
+- **If the human says "don't modify" — DO NOT MODIFY.**

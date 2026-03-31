@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-03-27T19:48:48.366832+00:00",
+  "timestamp": "2026-03-31T13:52:42.286953+00:00",
   "tier": "quick",
-  "total_elapsed_seconds": 11.5,
+  "total_elapsed_seconds": 11.7,
   "results": [
     {
       "script": "gap3_sensitivity.py",
@@ -76,7 +76,7 @@
     {
       "script": "gap32_rho_kappa_geometry.py",
       "returncode": 0,
-      "elapsed_seconds": 3.4,
+      "elapsed_seconds": 3.6,
       "log_file": "gap32_rho_kappa_geometry.log",
       "status": "PASS"
     },
@@ -594,7 +594,7 @@
     {
       "script": "gap153_hurricane_tanh_boundary.py",
       "returncode": 0,
-      "elapsed_seconds": 0.6,
+      "elapsed_seconds": 0.3,
       "log_file": "gap153_hurricane_tanh_boundary.log",
       "status": "PASS"
     },

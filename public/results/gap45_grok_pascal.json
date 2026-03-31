@@ -139,7 +139,7 @@
     {
       "name": "3 distinct architectures",
       "status": "PASS",
-      "detail": "{'Grok/xAI', 'Python', 'Claude/Anthropic'}"
+      "detail": "{'Grok/xAI', 'Claude/Anthropic', 'Python'}"
     },
     {
       "name": "Cl(3) grades = Pascal row 3, dim = 2^3 = 8",
