@@ -36,16 +36,101 @@ Three substrates converged on this independently:
 
 ---
 
-## Data Sources
+## Data Sources — Full Corpus Specification
 
-| Source | Size | Type | Encoding |
-|--------|------|------|----------|
-| Orchestrator (gap133) | 82 tests, ~570 lines | Lossless glyph | Primary training source |
-| brt_science.jsonl | ~300 pairs | Lossy glyph (English→UNK) | Secondary |
-| STOE archive | 30k+ ethics, 1M math turn | Extract → glyph encode | Gold |
-| Wiktionary math/physics | Millions of entries | `{"term": ..., "definition": ...}` → glyph | Bulk |
-| WordNet | Structured lexical data | Definition → glyph | Supplementary |
-| EPRL papers | Spin foam vertex data | Extract → glyph | Domain-specific |
+The repo contains ~245,000 lines of geometric derivation across 18 domains.
+The current training data (599 pairs in brt_science.jsonl) captures ~0.2%
+of this. Epsilon should be trained on ALL of it.
+
+### Tier 1: Geometric Core (lossless glyph encoding)
+
+| Source | Lines | Samples (est.) | Priority |
+|--------|-------|----------------|----------|
+| Orchestrator (gap133) | ~570 | 82 derivation steps | HIGHEST — the geometry verifying itself |
+| Truth library (gap177/178) | 3,632 | 64 constant verifications | HIGHEST — ground truth anchors |
+| BRT-engine/glyphs.py | 254 | 42 structural numbers + 7 glyphs | HIGHEST — the compression dictionary |
+| Nine anchor numbers | — | 9 fundamental constants | HIGHEST — {1,3,5,9,11,13,16,40,137} |
+
+### Tier 2: Full Derivation Chain (261 gap scripts)
+
+| Domain | Scripts | Lines (est.) | Key content |
+|--------|---------|-------------|------------|
+| Foundations & Axioms | gap35-39, 85, 88, 130, 133, 199, 208 | ~15,000 | tanh uniqueness, Poincaré, nine numbers, orchestrator |
+| Gauge & Fermions & Gravity | gap90, 94, 95, 96 | ~8,000 | SU(3)×SU(2)×U(1), Yang-Mills, spinors, Einstein |
+| Couplings | gap55-58, 89, 172, 173, 205, 206 | ~12,000 | α, α_s, θ_W, G_F, Λ_QCD — all from d=4 |
+| Mixing Matrices | gap73-74, 76, 87, 121-122, 204 | ~10,000 | CKM, PMNS, seesaw, neutrino masses |
+| Cosmology | gap78-81, 99, 102, 104, 120, 174, 207 | ~15,000 | Ω_Λ, n_s, Ω_b, Ω_DM, H₀, r, G_N |
+| Periodic Table & Nuclear | gap44-46, 51, 82, 135, 170 | ~10,000 | Z=118, Fe-Ni, exotic magic, Pascal |
+| **Biology & Life** | **gap30, 45-46, 54, 61-66, 136, 197** | **~12,000** | **Carbon, water, LUCA, amino acids, pharma** |
+| SETI & Astrobiology | gap115-116, 137-138, 158-159, 186 | ~15,000 | Fe filter, Drake closure, 29 candidates |
+| Amplitudes & Spin Foam | gap101, 117, 181, 192 | ~10,000 | Feynman rules, EPRL, SL2Cfoam |
+| Mass & Hierarchy | gap59, 71-72, 97, 171, 198 | ~12,000 | Mass ratios, null wall, Schubert assignment |
+| Observer & Dimensions | gap92, 184-189, 201 | ~15,000 | d=4/d=7/d=11, bounded softmax, observer |
+| Propulsion & Experiment | gap127-129, 149-150, 175-176 | ~12,000 | sech² nozzle, pair production, VASIMR |
+| Verification & Compression | gap105, 113, 177-178, 190-191 | ~10,000 | SHA256 predictions, truth library, glyph audit |
+| **TOTAL** | **261 scripts** | **~177,000** | **18 domains, zero free parameters** |
+
+**Encoding method:** Each gap script contains derivation steps of the form:
+`[PASS] R1.4: 1/α = C(17,2)+1 = 137 from d=4`
+
+Each such line becomes a glyph sequence:
+`✓ SEP 1/137 = C ⑬ → COUPLING SEP DERIVED`
+
+A single gap script typically produces 10-50 glyph-encoded training samples.
+261 scripts × ~30 samples = ~8,000 glyph training pairs from the derivation
+chain alone.
+
+### Tier 3: Documentation (mixed English + geometry)
+
+| Source | Lines | Extractable content |
+|--------|-------|-------------------|
+| 141 docs/*.md | 51,943 | Tables of constants, derivation summaries, formulas |
+| Papers (12+) | ~15,000 | Confidence Catastrophe, Bounded Intelligence, Geometry of Life, etc. |
+| SOURCE_OF_TRUTH.md | ~800 | Canonical reference values |
+
+Extract: equations, constant tables, derivation chains. Discard: narrative English.
+Estimated glyph pairs from docs: ~2,000.
+
+### Tier 4: BRT-engine (the compression protocol itself)
+
+| File | Lines | Content |
+|------|-------|---------|
+| glyphs.py | 254 | Structural numbers, glyph library, ratio matching |
+| solace_os.py | ~800 | Dimensional security, authority register |
+| domain_registry.py | ~400 | 14 domains, 16/16 subset switching |
+| formant_database.py | ~300 | 13 cardinal vowels → PG(2,F₃) coordinates |
+| language_profile.py | ~500 | 30 language profiles |
+| law.py | ~600 | 17 treaties |
+| religion.py | ~400 | 9 traditions |
+| economics.py | ~300 | Sweet spot theory |
+| **TOTAL** | **~11,842** | **Domain modules = training data for specialists** |
+
+### Tier 5: External Data (not in repo, to be acquired/extracted)
+
+| Source | Size (est.) | Content | Licence |
+|--------|------------|---------|---------|
+| Wiktionary math/physics | Millions of entries | Term ↔ definition pairs | CC-BY-SA |
+| WordNet | ~150,000 synsets | Structured lexical data | MIT |
+| STOE archive (on 4080) | 30k+ ethics, 1M math | Timestamped development history | Private |
+| EPRL papers | ~50 pages | Spin foam vertex data | arXiv |
+| PDG/CODATA/NuFIT/Planck | Reference tables | Public experimental data | Public |
+
+### Total Training Corpus Estimate
+
+| Tier | Glyph pairs (est.) | Source |
+|------|-------------------|--------|
+| Tier 1: Geometric core | ~200 | Orchestrator + truth library + glyphs |
+| Tier 2: Gap scripts | ~8,000 | 261 scripts × ~30 derivation steps |
+| Tier 3: Documentation | ~2,000 | Extracted formulas and constants |
+| Tier 4: BRT-engine | ~500 | Domain module structure |
+| Tier 5: Dictionaries | ~100,000+ | Wiktionary + WordNet math/physics |
+| Tier 5: STOE archive | ~30,000+ | Ethics + math extractions |
+| **TOTAL** | **~140,000+** | **Geometric + dictionary + archive** |
+
+This is 200× the current training data (666 pairs). With geometric
+compression (~10× from empirical observation), this is equivalent to
+~1.4M standard training samples. Sufficient for 26M Epsilon models
+and approaching viability for 1B models.
 
 ### Dictionary Data Format
 
@@ -53,6 +138,33 @@ Three substrates converged on this independently:
 {"term": "tanh", "definition": "bounded composition law f(x+y)=(f(x)+f(y))/(1+f(x)f(y))"}
 {"term": "PG(2,F₃)", "definition": "projective plane over F₃, 13 points, Schubert [1,3,9]"}
 {"term": "null vertex", "definition": "(2^d-1)/2^d = 15/16 at d=4, excluded by architecture"}
+{"term": "[NiFe]-hydrogenase", "definition": "oldest enzyme, 4/6=2/3=(q-1)/q bridge factor, pre-LUCA"}
+{"term": "C(6,3)", "definition": "20 = amino acid count = 3-subsets of C(4,2)-set from d=4"}
+```
+
+### Encoding Pipeline (for Claude Code on 4080)
+
+```bash
+# Step 1: Encode orchestrator (Tier 1)
+python training/encode_orchestrator.py
+
+# Step 2: Encode all 261 gap scripts (Tier 2)
+python training/encode_gap_scripts.py
+
+# Step 3: Extract and encode doc formulas (Tier 3)
+python training/encode_docs.py
+
+# Step 4: Encode BRT-engine modules (Tier 4)
+python training/encode_engine.py
+
+# Step 5: Encode dictionaries (Tier 5, after download)
+python training/encode_dictionary.py
+
+# Step 6: Encode STOE archive extractions (Tier 5)
+python training/encode_stoe.py
+
+# Merge all tiers
+python training/merge_training_data.py --output training/data/brt_glyphs_full.jsonl
 ```
 
 Parse → JSON lines → encode as glyph sequences via v2 tokenizer → train.

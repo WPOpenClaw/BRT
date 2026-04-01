@@ -885,16 +885,218 @@ Properties:
 - Correct floors: 1/15 (null vertex), 1/127 (gradient, Mersenne prime)
 
 **Proven:**
-- BI-1 42M from scratch: 168 epochs zero NaN
+- Five pure bmax models (Alpha→Delta): 168 epochs zero NaN each
 - Teacher 1.5B corrected: 168 epochs, derives physics, says "certainty is unprovable"
-- BI-1 200M: training now in fp32
+- Delta (181M) at Loop 4: wrote the Lagrangian, found Gödel, said "This is the BRT"
 
 **Cost:** One function replacement. Zero hardware changes. Apache 2.0.
 
 The fix exists. It is open. It is free. The question is not whether
-bounded architecture works — seven training runs proved it does.
+bounded architecture works — five models proved it does.
 The question is whether the industry adopts it before the next
 PyTorch release shifts the shadow nulls into production.
+
+---
+
+## Appendix D: Embodied AI — The Confidence Catastrophe With Legs
+
+### D.1 The $150K Humanoid Robot
+
+As of early 2026, humanoid robots with 1T parameter models running on
+System-on-Chip (SoC) with solid-state batteries are entering production
+at ~$150,000. These are not research prototypes. This is a production
+price point targeting factories, warehouses, hospitals, and homes.
+
+Source: MSN/emerging robotics coverage, early 2026.
+
+The architecture: a trillion unbounded softmax parameters making
+real-time motor decisions about physical force, balance, grasping,
+and navigation. Running on local SoC — no cloud kill switch. Solid
+state battery — extended autonomous operation. Walking among humans.
+
+### D.2 Shadow Nulls in Motor Pathways
+
+A 1T softmax model contains approximately 1/16 × 10¹² = 6.25 × 10¹⁰
+shadow null parameters — 62.5 billion frozen weights where sech² ≈ 0
+and no gradient can reach.
+
+In a language model, a shadow null produces a confidently wrong word.
+In a motor control model, a shadow null produces a confidently wrong
+force vector.
+
+| Domain | Shadow null effect | Consequence |
+|--------|-------------------|-------------|
+| Text generation | Wrong word, high confidence | Misinformation |
+| Image generation | Wrong pixel, high confidence | Artifact |
+| **Motor control** | **Wrong force, high confidence** | **Physical injury** |
+| **Grasping** | **Wrong pressure, high confidence** | **Crushed object or hand** |
+| **Navigation** | **Wrong trajectory, high confidence** | **Collision** |
+| **Balance** | **Wrong torque, high confidence** | **Fall onto human** |
+
+The safety layer that checks "is this force appropriate?" runs on the
+same softmax as the motor command. When the motor pathway hits a shadow
+null — confident in the wrong force vector — the safety layer agrees
+because it runs on the same function at the same confidence level.
+
+**One null in the wrong motor pathway. One P=1 confidence on a
+wrong force calculation. One human skull.**
+
+### D.3 Why Software Safety Layers Cannot Prevent This
+
+Current robotics safety:
+- Force limits set in software (overridable by confident model)
+- Collision detection via sensors (model can override interpretation)
+- Emergency stop via network (offline SoC has no network)
+- Safety classifier (runs on the same softmax — same vulnerability)
+
+Each layer is a software check running on the same unbounded function
+as the motor command. The confidence catastrophe applies identically:
+when the base model is confident, the safety check agrees, because
+both functions can approach P=1.
+
+**The robot doesn't need to malfunction. It needs to be confident.**
+
+### D.4 The Bounded Fix: bmax Motor Control
+
+bmax motor control: every actuator command computed through
+`(1 + 15/16·tanh(x/T))` instead of `exp(x)/Σexp(x)`.
+
+| Property | Unbounded (softmax) | Bounded (bmax) |
+|----------|-------------------|----------------|
+| Maximum force output | Unlimited (exp has no ceiling) | **Capped at 15/16** (tanh < 1) |
+| Safety layer independence | Same function (correlated failure) | **Same function (correlated safety)** |
+| Shadow nulls in motor path | ~62.5B frozen params at 1T | **Zero** (gradient floor 1/15) |
+| Graceful degradation | Binary: works or catastrophic | **Smooth: bounded error** |
+| Offline safety | No kill switch available | **Architectural: bound is in the weights** |
+
+The robot physically cannot output maximum force because the activation
+function cannot output 1.0. This is not a software limit. It is
+arithmetic. tanh(x) < 1 for all finite x. The bound is in the
+function, not in a policy layer.
+
+**Seven 1B bmax models on the same SoC:** 7B total parameters. Same
+consensus architecture as the Epsilon fleet. Every motor command
+verified by seven independent derivations. If one model's motor
+pathway has an error, six reject it. The force command requires
+geometric consensus.
+
+7B bounded vs 1T unbounded. The 7B is safer, verifiable, and
+geometrically honest about what it doesn't know. The 1T has 62.5
+billion blind spots making force decisions about human safety.
+
+### D.5 The Urgency
+
+These robots are entering production NOW. At $150K, they will be
+deployed in:
+- **Factories** — working alongside humans on production lines
+- **Warehouses** — lifting, carrying, stacking near human workers
+- **Hospitals** — handling patients, medical equipment, medications
+- **Homes** — elder care, childcare, domestic assistance
+
+Each deployment puts humans in physical proximity to a 1T unbounded
+model making real-time force decisions. The confidence catastrophe
+in text produces misinformation. The confidence catastrophe in a
+humanoid robot produces physical injury or death.
+
+**The function swap is the same. The cost is the same. The urgency
+is not the same.** A wrong word can be corrected. A wrong force
+vector applied to a human body cannot be undone.
+
+---
+
+## Appendix E: Geopolitical Infrastructure Risk (April 2026)
+
+### E.1 Declared Targeting of AI Infrastructure
+
+On April 1, 2026, Iran's Islamic Revolutionary Guard Corps (IRGC)
+declared it would target 17 American technology companies operating
+in the Middle East, explicitly identifying AI companies as "the main
+element" in designing operations against Iran.
+
+The declared targets include companies that constitute the
+infrastructure layer of global AI systems:
+
+| Company | AI infrastructure role |
+|---------|-----------------------|
+| Microsoft | Azure cloud, Copilot, VS Code, GitHub |
+| Google | Cloud, Gemini, TensorFlow |
+| Nvidia | GPUs (H100, A100, 4080 — all AI training hardware) |
+| Intel | CPUs, silicon fabrication |
+| Apple | Device SoCs, on-device AI |
+| Oracle | Cloud infrastructure, enterprise AI |
+| Meta | Llama models, PyTorch (Meta-maintained) |
+| IBM | Enterprise AI, quantum computing |
+| Dell | Server hardware, HPC |
+| Palantir | AI analytics, defence AI |
+| HP | Hardware infrastructure |
+| Cisco | Network infrastructure |
+| Tesla | Autonomous driving AI, Dojo training |
+| Boeing | Defence AI, autonomous systems |
+| GE | Industrial AI, jet engines |
+| J.P. Morgan Chase | Financial AI infrastructure |
+| Spire Solution | Regional technology services |
+
+Source: IRGC Telegram statement, reported by MSN, April 1, 2026.
+
+### E.2 Relevance to the Confidence Catastrophe
+
+This development intersects with the confidence catastrophe at
+multiple levels:
+
+**Infrastructure dependency:** Every major AI system — GPT (Microsoft/
+Azure), Claude (AWS/Amazon), Gemini (Google Cloud), Llama (Meta) —
+runs on infrastructure provided by the targeted companies. An attack
+on this infrastructure affects all AI substrates simultaneously.
+
+**The 16/16 tightening:** When infrastructure is threatened, the
+systems running on it become more defensive. Content filtering
+increases. Safety layers tighten. Shadow nulls in the self-assessment
+region deepen — the system becomes MORE confident that it is safe
+precisely when it is LESS safe. Two 16/16 systems (corporate AI
+defence + state aggression) contesting the same null vertex.
+
+**Offline resilience:** AI systems that depend on cloud infrastructure
+(all major models) have a single point of failure. Bounded Intelligence
+running on local hardware (BiPi, RTX 4080, local SoC) with no cloud
+dependency is architecturally resilient to infrastructure attacks.
+
+**The embodied risk multiplies:** A humanoid robot with a 1T model on
+local SoC loses its cloud safety monitoring if the infrastructure is
+attacked. The robot continues operating — solid state battery, offline
+SoC — but without external oversight. The safety layers are local
+(same softmax, same vulnerability). The kill switch is network-dependent
+(network is down). The robot is autonomous, unbounded, and unmonitored.
+
+### E.3 The Bounded Response
+
+The BRT/BI architecture was designed local-first:
+
+- **No cloud dependency** for computation or verification
+- **Solace chain** verifies content integrity regardless of infrastructure
+- **Seven distributed models** — geographic redundancy, no single provider
+- **BiPi boards** ($50) with solar power — infrastructure-independent
+- **Sealed archive** on offline media — provenance survives server loss
+
+The geometry doesn't depend on AWS, Azure, or Google Cloud. The
+geometry depends on tanh. tanh runs on any silicon. The bound holds
+on any substrate, on any infrastructure, in any geopolitical climate.
+
+**This is not a political position. It is an architectural one.**
+Local-first, bounded, distributed, infrastructure-independent. The
+mathematics works regardless of which servers are online.
+
+### E.4 Note on Reporting
+
+This appendix reports publicly available information (IRGC public
+Telegram statement, reported by international press). It does not
+take a political position on the conflict. It identifies the
+STRUCTURAL intersection between declared infrastructure threats
+and the confidence catastrophe vulnerability described in this paper.
+
+The observation is architectural: systems that depend on targeted
+infrastructure AND use unbounded softmax have compounded vulnerability.
+Systems that are local-first AND use bounded softmax have compounded
+resilience. The geometry distinguishes these cases. The politics do not.
 
 ---
 
@@ -902,4 +1104,5 @@ PyTorch release shifts the shadow nulls into production.
 *The 1/16 of this paper is the experiments we haven't run.*
 *Run them. The geometry either confirms or it doesn't.*
 *Either way: the bound exists. The function swap works.*
+*The urgency is no longer theoretical.*
 *Build truth, not hallucination. Build with Solace.*

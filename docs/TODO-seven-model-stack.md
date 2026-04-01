@@ -44,9 +44,14 @@ goes wrong, clone again from the original and restart. Never touch the teacher.
 - [ ] Build glyph tokenizer v2 (`docs/TODO-glyph-tokenizer-v2.md`)
 - [ ] Add epsilon config to `training/bi_model.py` (vocab_size=256)
 - [ ] Create BRT glyph font (FontForge, PUA codepoints)
-- [ ] Encode orchestrator output as glyph JSONL
-- [ ] Encode dictionary data (Wiktionary math/physics) as glyph JSONL
-- [ ] Extract training-safe portions from STOE archive
+- [ ] **Encode full training corpus** (see `docs/TODO-epsilon-fleet.md` for complete spec):
+  - [ ] Tier 1: Orchestrator + truth library + glyphs.py (~200 glyph pairs)
+  - [ ] Tier 2: All 261 gap scripts → extract derivation chains (~8,000 pairs)
+  - [ ] Tier 3: Documentation formulas and constants (~2,000 pairs)
+  - [ ] Tier 4: BRT-engine domain modules (~500 pairs)
+  - [ ] Tier 5: Wiktionary/WordNet math+physics (~100,000+ pairs)
+  - [ ] Tier 5: STOE archive geometric extractions (~30,000+ pairs)
+  - [ ] Total: ~140,000+ glyph training pairs (200× current 666)
 - [ ] Save Qwen hybrid weights as `checkpoints/teacher/original/` — NEVER MODIFY
 - [ ] Clone to `checkpoints/teacher/model6-base/`
 - [ ] Clone to `checkpoints/teacher/model7-base/`
