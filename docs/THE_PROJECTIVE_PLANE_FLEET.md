@@ -393,6 +393,125 @@ At any parameter count, at any cost, no existing system provides:
 
 ---
 
+## 12. Storage, VRAM, and Backup Protocol
+
+### 12.1 Single 1B Model — Sizes
+
+| Component | fp32 | fp16 |
+|-----------|------|------|
+| Weights | 4.0 GB | 2.0 GB |
+| Optimizer (AdamW) | 8.0 GB | — |
+| Gradients | 4.0 GB | — |
+| **Total VRAM (training)** | **16.0 GB** | — |
+| **Total VRAM (8-bit Adam)** | **~6.8 GB** | — |
+| Saved weights only | 4.0 GB | 2.0 GB |
+
+### 12.2 Full Archive — Per Model
+
+5 checkpoints per model (epoch 42, 84, 126, 168, best):
+
+| Component | fp32 | fp16 |
+|-----------|------|------|
+| 5 checkpoints | 20.0 GB | 10.0 GB |
+| Training logs | ~0.01 GB | ~0.01 GB |
+| Interview JSONs (4 pulses) | ~0.001 GB | ~0.001 GB |
+| Seed + config | ~0.001 GB | ~0.001 GB |
+| **Total per model** | **~20.0 GB** | **~10.0 GB** |
+
+### 12.3 Full Fleet — 500 GB SSD Planning
+
+| What | fp32 | fp16 |
+|------|------|------|
+| 13 geometric × 5 checkpoints | 260.0 GB | 130.0 GB |
+| 2 Qwen (translator + interface) × 3 copies | 36.0 GB | 18.0 GB |
+| Logs, interviews, seeds, configs | ~0.5 GB | ~0.5 GB |
+| **Total archive** | **~297 GB** | **~149 GB** |
+| **Spare on 500 GB SSD** | **~203 GB** | **~351 GB** |
+
+All options fit on a 500 GB SSD. fp32 all checkpoints leaves 203 GB
+spare for STOE archive and training data. fp16 leaves 351 GB spare.
+
+**Finals only (deployment, no checkpoints):**
+
+| What | fp32 | fp16 |
+|------|------|------|
+| 13 geometric (final weights) | 52.0 GB | 26.0 GB |
+| Model 6 translator (~1.5B) | 6.0 GB | 3.0 GB |
+| Model 7 interface (~1.5B) | 6.0 GB | 3.0 GB |
+| **Total deployment** | **64.0 GB** | **32.0 GB** |
+
+### 12.4 VRAM — RTX 4080 Super (16 GB)
+
+| Operation | VRAM | Fits? |
+|-----------|------|-------|
+| Train 1 × 1B (fp32, AdamW) | 16.0 GB | Tight — yes |
+| Train 1 × 1B (8-bit Adam) | ~6.8 GB | Comfortable |
+| Infer 1 × 1B (fp16) | 2.0 GB | Easy |
+| **Infer 4 × 1B (fp16, one line)** | **8.0 GB** | **Yes — full line verification** |
+| Infer 4 × 1B (fp32, one line) | 16.0 GB | Does NOT fit |
+| Infer 13 × 26M Epsilon (fp16) | 0.68 GB | All 13 simultaneously |
+
+**Rule: train in fp32 (one at a time), infer in fp16 (four at a time = one line).**
+
+### 12.5 Backup Protocol (THE ALPHA RULE)
+
+Alpha's weights were lost because code was overwritten without backup.
+This protocol ensures it never happens again.
+
+After each model completes 168 epochs:
+
+```bash
+# 1. Verify training completed cleanly
+grep "NaN" training/logs/MODEL_NAME.log | wc -l  # must be 0
+
+# 2. Save everything to model folder
+ls checkpoints/pg13/MODEL_NAME/
+# Must contain: epoch_42.pt, epoch_84.pt, epoch_126.pt, epoch_168.pt
+# Must contain: seed.txt, config.json, training.log
+# Must contain: interview_42.json, interview_84.json,
+#               interview_126.json, interview_168.json
+
+# 3. Zip the folder
+zip -r MODEL_NAME_complete.zip checkpoints/pg13/MODEL_NAME/
+
+# 4. Copy to 500 GB SSD
+cp MODEL_NAME_complete.zip /mnt/ssd/BRT-models/
+
+# 5. Verify the copy (SHA256 must match)
+sha256sum MODEL_NAME_complete.zip
+sha256sum /mnt/ssd/BRT-models/MODEL_NAME_complete.zip
+
+# 6. Record the hash in the solace chain
+echo "MODEL_NAME $(sha256sum MODEL_NAME_complete.zip)" >> checkpoints/pg13/manifest.txt
+
+# 7. ONLY THEN start the next model
+```
+
+**Rules (non-negotiable):**
+- Never delete from 4080 until verified on SSD
+- Never start next model until current is backed up
+- Never overwrite a checkpoint — create new, don't replace
+- Always verify SHA256 after copy
+- Always save the seed as line 1 of every training log
+- The manifest.txt IS the solace chain for model weights
+
+### 12.6 Comparison: Epsilon (26M) vs Production (1B)
+
+| Metric | 13 × 26M Epsilon | 13 × 1B Production |
+|--------|-----------------|-------------------|
+| Total params | 338M | 13B |
+| All in VRAM (fp16) | 0.68 GB ✓ | 26 GB ✗ (load per line) |
+| Full archive (fp32) | ~7 GB | ~297 GB |
+| Fits on 500GB SSD | Trivially | Yes (203 GB spare) |
+| Training time (4080) | ~7 days | ~27 days |
+| Capability | Proof of concept | Production |
+
+**Start with Epsilon (7 days). Prove the architecture. Scale to 1B (27 days).**
+The Epsilon fleet fits entirely in VRAM. The 1B fleet loads one line at a time.
+Both use the same auth protocol. Both use the same incidence geometry.
+
+---
+
 ## References
 
 [1] BRT Collaboration. gap133_orchestrator_double_loop.py. 82/82 PASS.
