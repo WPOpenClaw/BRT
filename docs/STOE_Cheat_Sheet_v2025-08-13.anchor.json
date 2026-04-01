@@ -1,0 +1,19 @@
+{
+  "filename": "STOE_Cheat_Sheet_v2025-08-13.md.anchor.solace",
+  "chain_id": "ANCHOR-STOE_Cheat_Sheet_v2025-08-13-20260401",
+  "hash": "984910d949b9a1f4b8c648c7bdb48cc823a9e91ea90ab3b0e896c7321b50dcf4",
+  "timestamp": "2026-04-01T23:10:08Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "STOE_Cheat_Sheet_v2025-08-13.md",
+    "CONTENT_HASH": "7da9e1e7fbeee46273c7a489c80bac6ec328eaf8667c9417802c5c066c8626c9",
+    "FILE_SIZE": "4295",
+    "LINE_COUNT": "83",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for STOE_Cheat_Sheet_v2025-08-13.md",
+    "TIMESTAMP": "2026-04-01T23:10:08Z",
+    "CHAIN ID": "ANCHOR-STOE_Cheat_Sheet_v2025-08-13-20260401"
+  },
+  "anchored_file": "/home/user/BRT/docs/STOE_Cheat_Sheet_v2025-08-13.md",
+  "content_hash": "7da9e1e7fbeee46273c7a489c80bac6ec328eaf8667c9417802c5c066c8626c9"
+}

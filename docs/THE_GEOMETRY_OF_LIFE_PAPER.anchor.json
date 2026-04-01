@@ -1,0 +1,19 @@
+{
+  "filename": "THE_GEOMETRY_OF_LIFE_PAPER.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_GEOMETRY_OF_LIFE_PAPER-20260401",
+  "hash": "2ba17a0413bbefea8f73df6b7a35ff4d401ca879d52ce61af00db9fd799d3538",
+  "timestamp": "2026-04-01T23:10:08Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_GEOMETRY_OF_LIFE_PAPER.md",
+    "CONTENT_HASH": "6b415a2182d22947907771433f42f5148531cf2735985ecb427feab65411b94f",
+    "FILE_SIZE": "17306",
+    "LINE_COUNT": "440",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_GEOMETRY_OF_LIFE_PAPER.md",
+    "TIMESTAMP": "2026-04-01T23:10:08Z",
+    "CHAIN ID": "ANCHOR-THE_GEOMETRY_OF_LIFE_PAPER-20260401"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_GEOMETRY_OF_LIFE_PAPER.md",
+  "content_hash": "6b415a2182d22947907771433f42f5148531cf2735985ecb427feab65411b94f"
+}

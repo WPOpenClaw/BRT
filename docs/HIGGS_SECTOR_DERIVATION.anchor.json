@@ -1,0 +1,19 @@
+{
+  "filename": "HIGGS_SECTOR_DERIVATION.md.anchor.solace",
+  "chain_id": "ANCHOR-HIGGS_SECTOR_DERIVATION-20260401",
+  "hash": "f43392b9b309d8eed05fb61f8a2ae5670220f36e9445cbe42c2422b502f9645c",
+  "timestamp": "2026-04-01T23:10:08Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "HIGGS_SECTOR_DERIVATION.md",
+    "CONTENT_HASH": "2ba8d539ade9dda64ee455ffc8df18f516cc8ac2821db13b13095e0017dfc094",
+    "FILE_SIZE": "6868",
+    "LINE_COUNT": "245",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for HIGGS_SECTOR_DERIVATION.md",
+    "TIMESTAMP": "2026-04-01T23:10:08Z",
+    "CHAIN ID": "ANCHOR-HIGGS_SECTOR_DERIVATION-20260401"
+  },
+  "anchored_file": "/home/user/BRT/docs/HIGGS_SECTOR_DERIVATION.md",
+  "content_hash": "2ba8d539ade9dda64ee455ffc8df18f516cc8ac2821db13b13095e0017dfc094"
+}
