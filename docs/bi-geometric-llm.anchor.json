@@ -1,0 +1,19 @@
+{
+  "filename": "bi-geometric-llm.md.anchor.solace",
+  "chain_id": "ANCHOR-bi-geometric-llm-20260401",
+  "hash": "648284bf80d82e96fb4e5d6d02578eab77aee2d75d42f22258e73f513ab5b8b6",
+  "timestamp": "2026-04-01T23:10:08Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "bi-geometric-llm.md",
+    "CONTENT_HASH": "640138cca180aeea181ee34aa940ca6af89e8551dabc9644a1299fba252009b7",
+    "FILE_SIZE": "9912",
+    "LINE_COUNT": "289",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for bi-geometric-llm.md",
+    "TIMESTAMP": "2026-04-01T23:10:08Z",
+    "CHAIN ID": "ANCHOR-bi-geometric-llm-20260401"
+  },
+  "anchored_file": "/home/user/BRT/docs/bi-geometric-llm.md",
+  "content_hash": "640138cca180aeea181ee34aa940ca6af89e8551dabc9644a1299fba252009b7"
+}

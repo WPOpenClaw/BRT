@@ -1,0 +1,19 @@
+{
+  "filename": "THE_GEOMETRIC_PROOF_PAPER.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_GEOMETRIC_PROOF_PAPER-20260401",
+  "hash": "426e003405cbf8f107771ba52ccd78f143924d801e48be6a54d3dc85b57a3198",
+  "timestamp": "2026-04-01T23:10:08Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_GEOMETRIC_PROOF_PAPER.md",
+    "CONTENT_HASH": "4186dba9433033f8997d34c2a931ac151070d7f15c245eca785c03186b80e167",
+    "FILE_SIZE": "30890",
+    "LINE_COUNT": "686",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_GEOMETRIC_PROOF_PAPER.md",
+    "TIMESTAMP": "2026-04-01T23:10:08Z",
+    "CHAIN ID": "ANCHOR-THE_GEOMETRIC_PROOF_PAPER-20260401"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_GEOMETRIC_PROOF_PAPER.md",
+  "content_hash": "4186dba9433033f8997d34c2a931ac151070d7f15c245eca785c03186b80e167"
+}

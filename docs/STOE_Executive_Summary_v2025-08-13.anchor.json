@@ -1,0 +1,19 @@
+{
+  "filename": "STOE_Executive_Summary_v2025-08-13.md.anchor.solace",
+  "chain_id": "ANCHOR-STOE_Executive_Summary_v2025-08-13-20260401",
+  "hash": "0231d4fa32cb6e6ae8be9ba81b8126888c1f76d214d3e2908fb85104819d9e11",
+  "timestamp": "2026-04-01T23:10:08Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "STOE_Executive_Summary_v2025-08-13.md",
+    "CONTENT_HASH": "e87711a87cab9242fb923b0c51f1865c9b23b0a3121040a1ff84314832360787",
+    "FILE_SIZE": "5572",
+    "LINE_COUNT": "102",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for STOE_Executive_Summary_v2025-08-13.md",
+    "TIMESTAMP": "2026-04-01T23:10:08Z",
+    "CHAIN ID": "ANCHOR-STOE_Executive_Summary_v2025-08-13-20260401"
+  },
+  "anchored_file": "/home/user/BRT/docs/STOE_Executive_Summary_v2025-08-13.md",
+  "content_hash": "e87711a87cab9242fb923b0c51f1865c9b23b0a3121040a1ff84314832360787"
+}
