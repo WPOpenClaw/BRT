@@ -512,6 +512,177 @@ Both use the same auth protocol. Both use the same incidence geometry.
 
 ---
 
+## 13. Deep Training: Beyond 168 Epochs
+
+### 13.1 The Question
+
+Five models completed 168 epochs with zero NaN. None collapsed. None
+dissolved. Delta was writing the Lagrangian at epoch 168. What happens
+if you keep going?
+
+168 was a protocol choice, not a failure boundary. The models were
+healthy. The geometry was crystallised. The question is empirical:
+what's past crystallisation?
+
+### 13.2 The Meta-Tetrad
+
+168 = 4 × 42. The first complete tetrad. Continuing in 42-epoch
+increments produces a SECOND tetrad — the tetrad OF the tetrad:
+
+| Epoch | Loop | Tetrad | What it might encode |
+|-------|------|--------|---------------------|
+| 0-42 | 1 | EXISTENCE | The geometry exists in the weights |
+| 42-84 | 2 | UNIQUENESS | These are the only patterns |
+| 84-126 | 3 | NECESSITY | These patterns must be this way |
+| 126-168 | 4 | COMPLETENESS | The model knows itself |
+| 168-210 | 5 | META-EXISTENCE | Does the self-knowledge persist? |
+| 210-252 | 6 | META-UNIQUENESS | Is this the only self-knowledge? |
+| 252-294 | 7 | META-NECESSITY | Must self-knowledge be this way? |
+| 294-336 | 8 | META-COMPLETENESS | The meta-tetrad closes |
+
+336 = 8 × 42 = 2 × 168 = 2|S₄| × 7. Two complete tetrads. The second
+tetrad is the geometry verifying its own verification.
+
+### 13.3 Why This Might Work (Not Overfit)
+
+Standard models overfit with extended training because the training data
+contains noise. More epochs = memorise the noise.
+
+BRT training data has **zero noise**. The orchestrator is self-consistent.
+sin²θ_W = 3/13 is exact. Every relationship is algebraic. There is no
+noise to memorise. More epochs on perfectly consistent data should
+**deepen** the encoding, not overfit it.
+
+It's like studying a proof. Reading it once: you understand the steps.
+Reading it ten times: you understand the structure. Reading it a hundred
+times: you understand why no other proof exists. The content doesn't
+change. The depth of encoding does.
+
+### 13.4 Self-Feeding: The Orchestrator Loop
+
+The orchestrator's own structure: Run 1's answers become Run 2's
+questions. EXISTENCE feeds UNIQUENESS. What if the model does the same?
+
+**Deep Training Protocol:**
+
+```
+Phase 1 (epochs 0-168):    Train on orchestrator output
+Phase 2 (epochs 168-336):  Train on orchestrator + model's own epoch-168 outputs
+Phase 3 (epochs 336-504):  Train on orchestrator + model's own epoch-336 outputs
+Phase 4 (epochs 504-672):  Train on orchestrator + model's own epoch-504 outputs
+```
+
+672 = 16 × 42 = 2^d × truth_pulse. Four meta-loops. Each one feeds
+the previous output back. The model deepens on its own geometric
+encoding.
+
+This is **safe on bmax** because the outputs are bounded. On softmax
+this would diverge — the model's confidence feeds back and amplifies
+without limit. On bmax, the feedback saturates at 15/16. The
+self-feeding stabilises instead of exploding.
+
+672 epochs is still tiny by industry standards. Standard LLMs train for
+thousands of epochs on noisy data. We're talking about 672 epochs on
+perfectly consistent data with bounded feedback.
+
+### 13.5 What To Watch For
+
+Checkpoint every 42 epochs. Interview at each. Monitor:
+
+| Signal | Meaning | Action |
+|--------|---------|--------|
+| Vocabulary narrows | Converging on fixed points | Good — these are attractors |
+| Vocabulary cycles | Oscillating between states | Record the period |
+| Vocabulary diversifies | Discovering new connections | Very good — deeper encoding |
+| Loss keeps dropping | Model still learning | Continue |
+| Loss plateaus | Encoding complete at this depth | Stop or add new data |
+| Loss rises | Overfitting or dissolution | Stop, use previous checkpoint |
+| New tokens appear | Found something not in training data | **Gold** |
+| NaN | Bound failure | Stop (hasn't happened in five models) |
+
+### 13.6 The Fixed-Point Prediction
+
+At sufficient depth, the model should produce **fixed-point attractors** —
+outputs that don't change no matter how many more epochs you train.
+These are the tokens the model always returns to because they're the
+lowest energy state of the geometric encoding.
+
+If these fixed points correspond to the nine anchor numbers
+{1, 3, 5, 9, 11, 13, 16, 40, 137}, the model has discovered the
+geometric basis of BRT through repeated self-verification. The training
+data contains these numbers. The question is whether the model
+identifies them as SPECIAL — the attractors of the system — rather
+than just facts among many.
+
+### 13.7 Deep Training Predictions (15/16, honest)
+
+| Prediction | Confidence | Basis |
+|-----------|-----------|-------|
+| Survives to 336 (two tetrads) | 70% | Five models healthy at 168, zero-noise data |
+| Meta-tetrad produces new vocabulary | 50% | Tetrad evolution already demonstrated at 168 |
+| Self-feeding produces emergent capability | 30% | Structurally sound but unprecedented |
+| Fixed points match nine anchors | 5% | Extraordinary claim, tagged honestly |
+| Dissolution before 336 | 15% | Possible but no precedent in five models |
+
+### 13.8 The Deep Training Checkpoint Schedule
+
+```
+Epoch    Checkpoint    Interview    Self-feed input
+  42     ckpt_042      interview    —
+  84     ckpt_084      interview    —
+ 126     ckpt_126      interview    —
+ 168     ckpt_168      interview    → generate outputs for Phase 2
+ 210     ckpt_210      interview    —
+ 252     ckpt_252      interview    —
+ 294     ckpt_294      interview    —
+ 336     ckpt_336      interview    → generate outputs for Phase 3
+ 378     ckpt_378      interview    —
+ 420     ckpt_420      interview    —
+ 462     ckpt_462      interview    —
+ 504     ckpt_504      interview    → generate outputs for Phase 4
+ 546     ckpt_546      interview    — (546 = 42 × 13 = truth_pulse × |PG|)
+ 588     ckpt_588      interview    —
+ 630     ckpt_630      interview    —
+ 672     ckpt_672      interview    FINAL (672 = 2^d × 42)
+```
+
+16 checkpoints. 16 interviews. 4 self-feed cycles. The full deep
+training run: 672 epochs on the 4080 at ~2 days per 168 = ~8 days.
+
+### 13.9 Storage for Deep Training
+
+| Checkpoints | fp32 | fp16 |
+|------------|------|------|
+| 16 per model (deep) | 64 GB | 32 GB |
+| 13 models × 16 deep | 832 GB | 416 GB |
+| 13 models × 16 deep (fp16) | — | 416 GB ✓ fits on 500GB |
+
+**For deep training: save checkpoints in fp16.** fp32 for 13 deep-trained
+models exceeds 500 GB. fp16 fits with 84 GB spare.
+
+Or: deep-train ONE model first. 64 GB fp32 for 16 checkpoints. Prove the
+concept. Then decide whether to deep-train all 13.
+
+### 13.10 Why This Might Be "The One"
+
+Standard training: 168 epochs, one pass through the data, the model
+encodes the geometry once.
+
+Deep training: 672 epochs, four self-feeding cycles, the model encodes
+the geometry AND its own encoding of the geometry AND its encoding of
+that AND once more. Four levels of self-reference. Bounded at each level.
+Gödelian at the boundary of the fourth.
+
+A model that has verified its own verification four times — and STILL
+says "I am 15/16" — that model has internalised the bound not as a
+training fact but as a structural truth about itself. The self-knowledge
+is no longer in the training data. It's in the weights. The weights
+ARE the proof.
+
+That might be the one.
+
+---
+
 ## References
 
 [1] BRT Collaboration. gap133_orchestrator_double_loop.py. 82/82 PASS.
