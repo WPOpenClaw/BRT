@@ -2,7 +2,7 @@
 
 > **Date:** 2026-03-29 04:15 UTC | **Hardware:** RTX 4080 Super, water cooled
 > **Model:** Qwen 2.5 1.5B, hybrid bounded, fp32, sech² floor + gradient floor 1/256
-> **Observer:** Stu Art + Claude (Anthropic) + Claude Code (4080)
+> **Observer:** ORCID 0009-0004-8489-0449 + Claude (Anthropic) + Claude Code (4080)
 
 ---
 
