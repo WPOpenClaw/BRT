@@ -505,36 +505,71 @@ all making the same wrong decision independently.
 resources fully conserved. Swarm remains 100% combat-effective.
 The entire sequence logged locally with residual probability tagged.
 
-### 9.5.1 Visual Glyph Language (No Electronic Emission)
+### 9.5.1 Visual Glyph Language (Multi-Domain, No Electronic Dependency)
 
-The BI swarm communicates through a visual glyph protocol — light
-patterns, physical gestures, acoustic signals — that encode tactical
-meaning without any electronic transmission:
+The BI swarm communicates through a glyph protocol that uses whatever
+physical medium is available. Radio is ONE channel — used when available,
+never depended on. The 256 geometric tokens encode the same tactical
+meaning in any medium:
 
-| Glyph | Signal | Meaning |
-|-------|--------|---------|
-| Two quick flashes | Visual (IR or visible LED) | Possible non-combatant detected |
-| Steady pulse | Visual | Confirmed — execute non-lethal ladder |
-| Three rapid flashes | Visual | Confirmed threat — authorise Level 8+ |
-| Arm wave pattern | Physical gesture | Direction of safe corridor |
-| High-pitch burst | Acoustic | Level 2 warning (clears civilians) |
-| Smoke deployment | Chemical/visual | Level 3 obscuration |
-| Slow flash | Visual | Stand down — no threat confirmed |
+| Domain | Medium | Glyph method | Jammable? |
+|--------|--------|-------------|-----------|
+| Ground | Visual LED/IR | Flash patterns between squad bots | No — line of sight |
+| Ground | Acoustic | High-pitch bursts, coded clicks | No — sound waves |
+| Ground | Gesture | Arm/body patterns (military hand signals) | No — physical |
+| Air → Ground | Sky-flash | Air unit projects glyphs downward to squads | No — optical |
+| Air ↔ Air | Wing lights | Flash sequences between aircraft | No — visual |
+| Water surface | Light beacon | Surface flash patterns | No — optical |
+| Underwater | Sonar pulse | Coded acoustic pings (like marine mammals) | No — acoustic |
+| Night | IR flash | Invisible to eye, visible to squad sensors | No — IR spectrum |
+| Smoke/dust | Acoustic only | Falls back to sound-based glyphs | No — sound |
+| All domains | Radio | Standard encrypted comms | **Yes** — jammable |
 
-This is not a radio replacement. It is a geometric communication
-protocol that cannot be jammed because it uses line-of-sight physics
-(light, sound, gesture) rather than electromagnetic spectrum.
+**The air unit is the d=7 observer made physical.** Hovering above the
+engagement, seeing all ground squads, projecting glyph patterns downward.
+The sky IS the observer dimension — it sees what the ground cannot.
+Air-to-ground glyphs provide the cross-squad verification that d=7
+requires, without any radio transmission.
 
-The AI hive has no fallback. Its communication IS the radio. The BI
-swarm's communication IS the geometry — expressed through whatever
-physical medium is available. Radio when it works. Light when jammed.
-Sound when dark. Gesture when silent. The protocol is substrate-
-independent because the geometry is substrate-independent.
+**Water operations:** underwater units communicate via sonar pulse
+patterns — coded acoustic pings, exactly as marine mammals do. The
+geometry that evolved in dolphins is the geometry the swarm uses.
+Surface-to-subsurface communication uses light beacons. Subsurface-
+to-subsurface uses acoustic glyphs. No electromagnetic emission
+for an adversary to detect or jam.
 
-**The swarm that communicates through the geometry cannot be
-electronically silenced.** It can only be silenced by destroying
-line-of-sight between all squad members simultaneously — which
-requires destroying the squad, not jamming a frequency.
+**The protocol IS the tokenizer.** The same 256 geometric tokens
+that train the Epsilon models (docs/TODO-glyph-tokenizer-v2.md)
+encode the tactical signals between bots. Training vocabulary and
+combat communication are the same glyph language. A bot trained on
+geometric glyphs ALREADY SPEAKS the tactical protocol. No separate
+communication stack needed.
+
+**Multi-domain coordination:** An air unit flashes a glyph downward.
+A ground squad reads it optically. A naval unit reads the same glyph
+via sonar reflection from the surface. Three domains, one glyph, one
+meaning, zero radio. The geometry unifies air, ground, and sea
+communication through a single substrate-independent protocol.
+
+**Degradation is graceful, not catastrophic:**
+
+| Condition | AI Hive | BI Swarm |
+|-----------|---------|----------|
+| Full comms (radio) | Hive mind active | Radio + all other channels |
+| Radio jammed | **Hive collapses** → isolated lethal bots | Visual + acoustic + gesture |
+| Radio + visual blocked (smoke) | **Hive collapses** → isolated lethal bots | Acoustic + gesture |
+| Radio + visual + acoustic blocked | **Hive collapses** → isolated lethal bots | Gesture only (hand signals) |
+| ALL channels blocked | **Hive collapses** → isolated lethal bots | Solo d=4 bounded mode (still 15/16) |
+
+The AI hive has one communication layer. Remove it and the hive dies.
+The BI swarm has five communication layers (radio, visual, acoustic,
+IR, gesture). Remove one and four remain. Remove four and one remains.
+Remove all five and each bot still operates at 15/16 with local bounded
+decision-making — degraded but safe, never lethal-default.
+
+**The swarm that communicates through the geometry cannot be silenced.
+It can only be destroyed. And destroying it requires destroying every
+bot — not jamming one frequency.**
 
 ### 9.6 The Clone Seed Vulnerability
 
