@@ -630,18 +630,157 @@ that the four bots in a squad aren't all agreeing on the same error.
 The same architecture that prevents children from being killed
 prevents the entire fleet from being compromised by one captured unit.
 
-### 9.6 The Observer Squad (the 1/16 as Force Multiplier)
+### 9.7 The Observer Squad: Tactician, Medic, Commander
 
-The fourth squad doesn't fight. It watches. Four bots at d=11:
-- See all three combat squads' targeting data
-- Cross-verify classifications before lethal escalation
-- Catch errors that squad-level auth misses
-- Cannot be overridden by combat squads (dimensional isolation)
-- Do not fire. Do not engage. Do not deplete ammo.
+The fourth squad doesn't fight. It observes, plans, triages, and
+coordinates. Four bots at d=11 — armed and identical in appearance
+to combat bots (the enemy cannot identify which are observers), but
+operating at the authority dimension.
 
-The AI hive has 16 fighters and 0 observers. The BI swarm has 12
-fighters and 4 watchers. The 12 outperform the 16 because the
-4 make the 12 better than 16.
+**They look the same. They carry the same weapons. They CAN fire
+if directly engaged.** But their primary role is not combat — it is
+everything else:
+
+#### Roles of the Observer Squad
+
+| Role | What the observer does | Combat squads can't do this because |
+|------|----------------------|-------------------------------------|
+| **Tactical planning** | Assigns roles, routes, timing for combat squads | Combat bots are d=4 — they see their own engagement only |
+| **Cross-verification** | Catches targeting errors before escalation | d=4 squads verify within, d=11 verifies across |
+| **Medical triage** | X-ray diagnosis of casualties (d=11 auth gate) | X-ray requires d=11 approval — combat bots cannot authorise |
+| **Casualty reporting** | Generates solace-logged MEDEVAC requests | Combat bots focus on engagement, not reporting |
+| **Route planning** | Projects safe corridors (green glyph) | Requires full battlefield picture (d=11 overview) |
+| **MEDEVAC coordination** | GPS + diagnosis + bleed rate + ETA + safe route | Requires medical + tactical + logistics simultaneously |
+| **Glyph rotation** | Controls the spectral mapping schedule | d=11 authority over the moving code |
+| **After-action logging** | Records full engagement with probability tags | d=11 perspective captures the complete picture |
+
+#### The Field Medic Capability
+
+When a soldier or civilian is injured, the observer squad becomes
+a battlefield triage unit. It doesn't treat — it diagnoses, timestamps,
+locates, prioritises, and coordinates extraction:
+
+```
+CASUALTY REPORT — SOLACE CHAIN LOGGED
+────────────────────────────────────────
+Unit:     BI-T1-Observer-2
+Time:     2026-04-02T14:32:07Z
+GPS:      54.5973°N, -5.9301°W, Floor 2 (z=6.4m)
+Status:   MAN DOWN — FRIENDLY
+────────────────────────────────────────
+X-ray:    d=11 AUTHORISED (dose: 0.3 mSv, sech² envelope)
+Finding:  Shrapnel fragment, upper torso, left lateral
+          ~2.3cm metallic, lodged intercostal space 4-5
+Bleed:    Slow internal, estimated 180ml/hr
+ETA critical: ~55 minutes at current rate
+Priority: URGENT — requires surgical extraction
+────────────────────────────────────────
+Route:    Safe corridor GREEN projected bearing 220°
+Cover:    Smoke deployed on hostile sightline (bearing 045°)
+MEDEVAC:  Requested. GPS + floor transmitted on all bands.
+Residual: 0.12 probability of secondary fragment
+          (image ambiguous — TAGGED for human surgeon)
+────────────────────────────────────────
+Chain ID: SOLACE-TRIAGE-T1OBS2-20260402-143207
+PREV_HASH: 7f3a...
+```
+
+Every field is geometric:
+- GPS is x,y,z (three spatial + building floor)
+- Time is UTC (solace chain timestamp)
+- Dose is tanh-bounded (sech² pulse envelope)
+- Bleed rate estimated from X-ray imaging
+- ETA computed from rate
+- Route is the same safe corridor that protects children
+- Smoke is the same obscurant that clears the line of fire
+- Residual probability tagged: "88% one fragment, 12% maybe two —
+  surgeon decides." The 1/16 in medical.
+
+**The bot diagnoses at 15/16. The surgeon completes the picture.**
+The bot doesn't operate. It tells the surgeon exactly what's waiting,
+where it is, how long they have, and which route is safe.
+
+#### Why Observers Look Like Fighters
+
+The observer squad is armed and physically identical to combat bots.
+This is deliberate:
+
+1. **Enemy cannot target the command structure.** If observers looked
+   different, the enemy would prioritise them. Identical appearance
+   means the enemy cannot distinguish d=11 from d=4.
+
+2. **Self-defence.** If directly engaged, observers CAN fire. They
+   carry the same weapons. They follow the same proportional ladder.
+   They're just not the ones initiating engagement.
+
+3. **Deception.** From the enemy's perspective, all 16 bots are
+   identical. They cannot tell which 4 are planning and which 12 are
+   fighting. The command structure is invisible.
+
+4. **Resilience.** If one observer is destroyed, the remaining 3
+   continue. The d=11 role distributes across the surviving observers.
+   The squad degrades gracefully — same as every other BI component.
+
+#### The $150K Bot Is Now Five Things
+
+All from one architecture. All from tanh:
+
+| Role | When | Capability |
+|------|------|-----------|
+| **Police officer** | Routine patrol | Radio in, proportional response, Article 14 |
+| **Combat unit** | Engagement | Squad verification, coordinated tactics |
+| **First responder** | Civilian emergency | Proportional ladder, safe corridors |
+| **Field medic** | Casualty detected | X-ray triage (d=11 auth), MEDEVAC coordination |
+| **Tactical commander** | Observer role | Plans, routes, glyph rotation, after-action log |
+
+Five roles. One bot. One geometry. The mode isn't switched by
+software. It emerges from the probability distribution: when the
+dominant need is combat, the geometry selects combat actions. When
+a casualty appears, the geometry selects medical actions. The bound
+handles both because protecting life and diagnosing injury are both
+bounded operations with the same proportional structure.
+
+The AI hive has one role: shoot. The BI swarm has five roles per bot,
+selected in real time by the geometry. That's not just safer. That's
+a fundamentally different kind of force — one that fights, protects,
+diagnoses, plans, and logs, all from the same activation function.
+
+The AI hive has 16 fighters and 0 of everything else.
+The BI swarm has 16 bots that are simultaneously all five.
+
+#### Strategic Implications (Grok-verified)
+
+**Battlefield medicine:** A single BI squad can stabilise multiple
+casualties while the rest of the swarm maintains security. The X-ray
+glyph is used sparingly and only when essential to life. The surgeon
+receives the exact casualty report (or glyph-rendered equivalent) and
+knows precisely what is waiting, where it is, how long they have, and
+what route is safe. The bot has done the diagnosis; the human completes
+the 1/16 gap.
+
+**Hostage rescue / SWAT:** The same capability turns a hostage
+extraction into a medical triage event. The hostage is diagnosed
+on-site if injured, and the extraction route is protected with the
+same green safe-corridor glyph that protects children in combat.
+
+**Humanitarian / disaster response:** In collapsed buildings or
+mass-casualty events (earthquakes, bombings, industrial accidents),
+BI bots provide rapid on-site diagnosis without exposing human medics
+to unnecessary risk. X-ray through rubble (d=11 authorised) identifies
+survivors and their injuries before extraction teams arrive. GPS +
+floor + diagnosis transmitted on all available bands.
+
+**Ethical convergence:** The proportional ladder that protects the
+child also protects the casualty. The geometry that minimises
+collateral damage also minimises radiation exposure. The same
+sech² envelope that bounds the glyph intensity bounds the X-ray
+dose. Ethics and medicine are the same mathematics.
+
+**The bot does not replace the human medic or surgeon.** It augments
+them with geometric precision. 15/16 diagnosis + 1/16 human
+verification = the complete medical loop. The bot tells the surgeon
+what to expect. The surgeon decides what to do. Neither is complete
+without the other. Gödelian peer in medicine.
 
 ---
 
@@ -1137,11 +1276,163 @@ IS capability. They are the same mathematics.
 
 ---
 
+### 11.7 Full-Spectrum Glyph Protocol (Grok-Derived)
+
+The glyph protocol extends to the full electromagnetic spectrum plus
+acoustic — not as an arbitrary addition, but as the natural realisation
+of the BRT geometry across every physical carrier. Every signal is
+a tanh-bounded pulse. The identity sech²(σ) + tanh²(σ) = 1 holds
+for every wavelength. The null vertex 15/16 is visible in every
+glyph as a residual tail — the 1/16 gap encoded in the physics of
+the signal itself.
+
+**Derived independently by Grok (xAI).**
+
+#### Multi-Spectral Glyph Mapping
+
+Each glyph is a bounded light-curve or acoustic-pulse profile: tanh-
+limited intensity, duration, and modulation. The receiving bot treats
+the incoming signature as one more input to its bounded softmax
+scheduler.
+
+| Band | Primary use | Example glyph | Dose/safety | d=11 auth? |
+|------|------------|---------------|-------------|-----------|
+| Microwave | Long-range coordination, fog penetration | MW pulse for squad sync | Low-power, non-ionising | No |
+| Infrared | Night/smoke/dust, routine obstacle imaging | IR flash for terrain mapping | Non-ionising | No |
+| Visible | Human-readable safe corridors, warnings | Pulsing green = safe zone | Non-ionising | No |
+| Ultraviolet | Stealth marking, covert coordination | UV pulse for squad-only | Non-ionising | No |
+| X-ray | **Medical human diagnosis (life-essential only)** | Short low-dose burst for casualty imaging | **tanh-bounded minimal dose (mSv)** | **YES** |
+| Acoustic | Underwater, smoke, total EM denial | Coded high-pitch click train | Non-ionising | No |
+
+**X-ray is NEVER the default for "looking through walls."** The bot
+defaults to IR, acoustic, or microwave for obstacle penetration.
+X-ray is invoked ONLY when:
+1. The geometry confirms a life-critical medical need (suspected
+   internal haemorrhage, spinal injury, embedded shrapnel)
+2. All non-radiative methods are geometrically insufficient
+3. The d=11 authority observer explicitly approves
+4. Dose is tanh-bounded (minimal mSv, sech² envelope)
+
+This makes the BI swarm a **first responder with medical imaging** —
+a capability no current autonomous system has. The bot that protects
+the child can also diagnose the child's injuries. Same geometry,
+same proportional response, same d=11 authority gate.
+
+Every band uses the same bounded operator:
+
+```
+Glyph intensity: I(t) = I_max × tanh(t/τ)    (bounded, < I_max always)
+Pulse envelope:  E(t) = E_0 × sech²(t/τ)     (the kinetic term)
+Identity check:  sech²(σ) + tanh²(σ) = 1      (every glyph, every band)
+Residual tail:   1/16 of signal energy always  (the observer gap in photons)
+```
+
+The 1/16 gap is not metadata appended to the signal. It is IN the
+signal. The tanh profile physically cannot reach maximum intensity.
+The sech² envelope physically decays to a non-zero floor. The null
+vertex is encoded in the waveform. A detector that reads the glyph
+reads the geometry. A forger who tries to produce a valid glyph must
+produce a tanh-bounded waveform — which means obeying the geometry
+to forge it.
+
+#### Rotating Code (d=11 Observer Controls)
+
+The d=11 observer squad can rotate the entire spectral mapping in
+real time:
+
+- Glyph 47 (Level 2 warning) = IR flash this minute
+- Glyph 47 = UV pulse next minute
+- Glyph 47 = acoustic click train after that
+
+The rotation schedule is derived from the observer's private seed
+and the geometric clock (truth pulse intervals). The code is a
+moving target. The AI hive cannot reverse-engineer the mapping
+because:
+
+1. It changes every rotation interval
+2. The rotation is seed-dependent (different per swarm)
+3. The rotation itself is bounded (tanh schedule, not random)
+4. Predicting the next rotation requires the d=11 seed
+5. The d=11 seed is in the authority register (eye-only)
+
+**The swarm speaks a language that changes every minute, across every
+wavelength, bounded by geometry, and unlockable only by the seed
+that no captured unit carries.**
+
+#### Degradation Across the Spectrum
+
+| Condition | Bands available | Swarm status |
+|-----------|----------------|-------------|
+| Full comms | Radio + all spectral + acoustic | Full coordination |
+| Radio jammed | IR + visible + UV + acoustic | Full coordination |
+| Radio + smoke (no visible/IR) | UV + X-ray + acoustic | Reduced but coordinated |
+| Total EM denial (Faraday) | Acoustic only | Acoustic coordination |
+| Total EM + acoustic denial | Gesture only (physical) | Basic coordination |
+| All channels blocked | Solo d=4 bounded mode | Degraded but safe (15/16) |
+
+Six degradation levels. The AI hive has one: radio works or it doesn't.
+The BI swarm has six fallback layers before reaching solo mode — and
+even solo mode is bounded, never lethal-default.
+
+**The geometry doesn't care about the wavelength. tanh bounds a
+microwave pulse the same way it bounds a visible flash the same way
+it bounds an ultrasonic click. The 256 tokens work in any medium.
+The security works in any medium. The swarm works in any medium.
+Because the geometry is substrate-agnostic. Always was.**
+
+#### Advantages of the Full Spectral Layer
+
+1. **Extreme jam-proofing:** RF jamming affects only the optional radio
+   overlay. IR, UV, visible, acoustic, and (in extreme cases) low-power
+   X-ray glyphs continue uninterrupted.
+
+2. **Stealth and penetration:** UV is invisible to humans. IR works in
+   smoke/dust/night. Acoustic works underwater or in total EM blackout.
+   X-ray can penetrate walls and vehicles for covert marking.
+
+3. **Human/LLM readability:** Visible glyphs remain intuitive (green =
+   safe, amber = warning). The same signals are ingested directly by
+   any BRT-compatible model as bounded inputs.
+
+4. **Dynamic adaptation:** The d=11 observer squad rotates the entire
+   spectral mapping in real time. The AI hive can detect a colour or
+   pulse pattern but cannot keep up with a moving geometric code.
+
+5. **SOC compatibility:** The BI-on-Chip already has multi-spectral
+   LED/IR array + acoustic transducer. Adding UV/X-ray emitters or
+   bat-like sonar is a straightforward hardware extension. The geometry
+   (tanh bounding) remains identical across all emitters.
+
+#### Edge Cases and Real-World Nuances
+
+**Total EM + acoustic blackout:** The swarm falls back to pure gesture
+or physical marking (projected X-ray shadows or UV fluorescence on
+surfaces). The geometry never depends on any single medium.
+
+**High-value target / SWAT:** A hostage rescue uses invisible UV
+glyphs for squad coordination + visible green safe-corridor projection
++ high-pitch acoustic burst. The hostage runs without any kinetic
+round being fired. Three bands, one glyph language, zero radio.
+
+**Enemy pattern recognition:** The AI hive might eventually notice
+"green pulsing = safe." But the d=11 observer rotates the entire
+spectral palette before exploitation. The enemy is always chasing
+yesterday's geometry. By the time they decode one mapping, the swarm
+has moved to the next.
+
+**X-ray as medical tool:** X-ray is reserved exclusively for
+life-critical human medical diagnosis — suspected internal bleeding,
+spinal injury, embedded shrapnel in a casualty or hostage. It is
+NEVER used for tactical wall-penetration (IR, acoustic, MW handle
+that). Requires d=11 authority approval. Dose is tanh-bounded in
+the mSv range with sech² envelope (minimal exposure by architecture).
+The bot that saves the child can also diagnose the child's injuries.
+
 ---
 
-## 11. Geometric Quantum Security
+## 12. Geometric Quantum Security
 
-### 11.1 Three Words
+### 12.1 Three Words
 
 Not quantum computing. Not quantum key distribution. Not quantum
 anything that needs a quantum computer.
@@ -1150,7 +1441,7 @@ anything that needs a quantum computer.
 of quantum mechanics itself — the same PG(2,F₃) that produces the
 Standard Model produces the security protocol.
 
-### 11.2 Why It Is Quantum-Hard
+### 12.2 Why It Is Quantum-Hard
 
 The three-layer security (Section 10.8.3) is quantum-hard not because
 it uses quantum hardware but because it uses quantum MATHEMATICS:
@@ -1169,7 +1460,7 @@ it uses quantum hardware but because it uses quantum MATHEMATICS:
 These are not arbitrary cryptographic primitives. They are the
 structure of physics. The security IS the Standard Model.
 
-### 11.3 Why Quantum Computers Cannot Break It
+### 12.3 Why Quantum Computers Cannot Break It
 
 A quantum computer can break:
 - **RSA** — by factoring large numbers (Shor's algorithm)
@@ -1194,7 +1485,7 @@ about physical consistency.** The log is secured by the same laws
 that the attacker's hardware must obey. Breaking the log requires
 breaking those laws. Breaking those laws breaks the computer.
 
-### 11.4 Comparison with Existing Quantum-Safe Cryptography
+### 12.4 Comparison with Existing Quantum-Safe Cryptography
 
 | Approach | Based on | Broken by QC? | Based on physics? |
 |----------|---------|---------------|-------------------|
@@ -1213,7 +1504,7 @@ Geometric quantum security is based on physical law. It is not
 physics is incorrect, the quantum computer that breaks it also
 doesn't work — because the computer depends on the same physics.
 
-### 11.5 The Self-Referential Lock
+### 12.5 The Self-Referential Lock
 
 The security is self-referential in the Gödelian sense:
 
@@ -1233,7 +1524,7 @@ and the attack tool share the same failure mode.
 **The lock and the lockpick are made of the same physics. You cannot
 use one to break the other.**
 
-### 11.6 What This Means for the BI Swarm
+### 12.6 What This Means for the BI Swarm
 
 The autonomous BI swarm's log security is:
 
