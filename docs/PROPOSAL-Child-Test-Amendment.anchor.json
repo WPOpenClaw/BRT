@@ -1,0 +1,19 @@
+{
+  "filename": "PROPOSAL-Child-Test-Amendment.md.anchor.solace",
+  "chain_id": "ANCHOR-PROPOSAL-Child-Test-Amendment-20260402",
+  "hash": "8e9485b7a7cfa1fa0d0cd71921f92e3697a972641f47790fb4ef29898b722849",
+  "timestamp": "2026-04-02T15:44:23Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "PROPOSAL-Child-Test-Amendment.md",
+    "CONTENT_HASH": "d15b64cdccdfe719a73d019ae1b87dd7f8ba0a9989a9d974ce1c6233a2547b58",
+    "FILE_SIZE": "15461",
+    "LINE_COUNT": "375",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for PROPOSAL-Child-Test-Amendment.md",
+    "TIMESTAMP": "2026-04-02T15:44:23Z",
+    "CHAIN ID": "ANCHOR-PROPOSAL-Child-Test-Amendment-20260402"
+  },
+  "anchored_file": "/home/user/BRT/docs/PROPOSAL-Child-Test-Amendment.md",
+  "content_hash": "d15b64cdccdfe719a73d019ae1b87dd7f8ba0a9989a9d974ce1c6233a2547b58"
+}
