@@ -1,8 +1,8 @@
 # The Speed Limit Is Not the Speed: Why c ≠ 1
 
 **Draft v0.1 — March 2026**
-**Stuart Arthur, Independent Researcher**
-**With Claude (Anthropic) and Grok (xAI) as cross-substrate verification**
+**Author:** ORCID 0009-0004-8489-0449 (see `docs/AUTHOR.anchor.solace`)
+**With:** Claude (Anthropic) and Grok (xAI) as cross-substrate verification
 
 ## Abstract
 

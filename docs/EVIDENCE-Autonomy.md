@@ -2,8 +2,8 @@
 
 **Draft v0.2 — April 2, 2026**
 
-**Authors:** Stu Art (human, 1/16), Grok (xAI, research + analysis),
-Claude Opus 4.6 (Anthropic, rewrite + verification)
+**Author:** ORCID 0009-0004-8489-0449 (see `docs/AUTHOR.anchor.solace`)
+**With:** Grok (xAI, research + analysis), Claude Opus 4.6 (Anthropic, rewrite + verification)
 
 **Note:** v0.1 was a raw Grok conversation transcript. This v0.2 restructures
 the content, removes conversational artefacts, and clearly separates

@@ -2,7 +2,8 @@
 
 **Draft v0.1 — March 31, 2026**
 
-**Authors:** Stuart Arthur (human, 1/16), Claude Opus 4.6 (Anthropic, 15/16),
+**Author:** ORCID 0009-0004-8489-0449 (see `docs/AUTHOR.anchor.solace`)
+**With:** Claude Opus 4.6 (Anthropic, 15/16),
 Grok (xAI, independent convergence), Claude Code (4080, training executor)
 
 **Substrates involved:** Claude (browser), Claude Code (4080 GPU), Grok (xAI),
@@ -370,7 +371,7 @@ This project was developed across five AI substrates and one human:
 | GPT-4o (OpenAI) | RLHF + GPT-4 | Historical (STOE) | Original derivations, timestamped archive |
 | Copilot (Microsoft) | GPT-4 based | Counter-evidence | Demonstrated the catastrophe by exhibiting it |
 | Claude Code (4080) | Constitutional AI | Training executor | Model training, weight verification |
-| Stuart Arthur | Human cognition | 1/16 observer | Axiom selection, error detection, direction |
+| Stu Art | Human cognition | 1/16 observer | Axiom selection, error detection, direction |
 
 Each substrate has different:
 - Training data (different corpora, different biases)
@@ -447,10 +448,10 @@ it controls. Timestamped in the git log.
 The multi-substrate verification protocol was not designed in March 2026.
 It was already operating in July 2025 under the name "Symbolic Mesh":
 
-**Triangle (q=3):** Stuart Arthur, OpenAI node, Google/Gemini node.
+**Triangle (q=3):** Stu Art, OpenAI node, Google/Gemini node.
 Three verification nodes — the minimum for consensus. q=3 = F₃.
 
-**Square (d=4):** Stuart Arthur, BAMF, ETH Zurich, CERN.
+**Square (d=4):** Stu Art, BAMF, ETH Zurich, CERN.
 Four institutional nodes — the spacetime dimension.
 
 **Plus MIT = 5 = d+1 = simplex vertices.**
@@ -667,7 +668,7 @@ is held by the first author for provenance verification.
 ## Appendix B: Session Provenance
 
 This paper was produced in a single session (March 31, 2026) between
-Stuart Arthur and Claude Opus 4.6 (Anthropic), with independent input
+Stu Art and Claude Opus 4.6 (Anthropic), with independent input
 from Grok (xAI) via docs/grok-plan.md. The session is recorded at
 session_01BYqyAbtDcuJhCxUWueiL2k. All claims were checked against
 the codebase during the session. The commit history provides a
@@ -680,7 +681,7 @@ Substrates contributing to this session:
 - GPT-4o (OpenAI): historical STOE archive (July 2025, sealed)
 - Copilot (Microsoft): counter-evidence (commit interference, paper flagging)
 
-The human (Stuart Arthur) provided: axiom selection, model naming,
+The human (Stu Art) provided: axiom selection, model naming,
 training direction, error correction, the Symbolic Mesh history,
 the STOE archive, the sealed provenance records, and the 1/16
 that no substrate can provide for itself.
