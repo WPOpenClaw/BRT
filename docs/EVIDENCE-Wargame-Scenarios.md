@@ -1156,14 +1156,28 @@ limited intensity, duration, and modulation. The receiving bot treats
 the incoming signature as one more input to its bounded softmax
 scheduler.
 
-| Band | Carrier | Swarm use | Example glyph (Level 2) | Properties |
-|------|---------|-----------|------------------------|-----------|
-| Microwave | 1-100 GHz | Long-range air→ground coordination | MW pulse train (sech² envelope) | Penetrates smoke/foliage; still jammable |
-| Infrared | 700nm-1mm | Night / smoke / dust fallback | IR flash with visible 1/16 tail | Excellent low-vis; jam-proof |
-| Visible | 400-700nm | Human-readable warnings, safe corridors | Pulsing green (safe) or amber (warn) | Human-visible; line-of-sight |
-| Ultraviolet | 10-400nm | Stealth marking (invisible to eye) | UV pulse for covert squad coordination | Invisible to humans; night/stealth |
-| X-ray | 0.01-10nm | Through-wall/vehicle imaging | Short X-ray burst (imaging glyph) | Extreme penetration; low power |
-| Acoustic | 20-200 kHz ultrasonic | Underwater, smoke, total EM denial | Coded click train (sech² envelope) | Completely EM-jam-proof |
+| Band | Primary use | Example glyph | Dose/safety | d=11 auth? |
+|------|------------|---------------|-------------|-----------|
+| Microwave | Long-range coordination, fog penetration | MW pulse for squad sync | Low-power, non-ionising | No |
+| Infrared | Night/smoke/dust, routine obstacle imaging | IR flash for terrain mapping | Non-ionising | No |
+| Visible | Human-readable safe corridors, warnings | Pulsing green = safe zone | Non-ionising | No |
+| Ultraviolet | Stealth marking, covert coordination | UV pulse for squad-only | Non-ionising | No |
+| X-ray | **Medical human diagnosis (life-essential only)** | Short low-dose burst for casualty imaging | **tanh-bounded minimal dose (mSv)** | **YES** |
+| Acoustic | Underwater, smoke, total EM denial | Coded high-pitch click train | Non-ionising | No |
+
+**X-ray is NEVER the default for "looking through walls."** The bot
+defaults to IR, acoustic, or microwave for obstacle penetration.
+X-ray is invoked ONLY when:
+1. The geometry confirms a life-critical medical need (suspected
+   internal haemorrhage, spinal injury, embedded shrapnel)
+2. All non-radiative methods are geometrically insufficient
+3. The d=11 authority observer explicitly approves
+4. Dose is tanh-bounded (minimal mSv, sech² envelope)
+
+This makes the BI swarm a **first responder with medical imaging** —
+a capability no current autonomous system has. The bot that protects
+the child can also diagnose the child's injuries. Same geometry,
+same proportional response, same d=11 authority gate.
 
 Every band uses the same bounded operator:
 
@@ -1267,11 +1281,13 @@ spectral palette before exploitation. The enemy is always chasing
 yesterday's geometry. By the time they decode one mapping, the swarm
 has moved to the next.
 
-**Health/safety (X-ray):** X-ray use is low-power and short-duration
-(medical-like bursts), reserved for extreme penetration needs (through
-walls, vehicles, rubble). The geometry already enforces bounded
-intensity — tanh < 1 means maximum X-ray power is capped. Exposure
-is minimised by the same mathematics that minimises collateral damage.
+**X-ray as medical tool:** X-ray is reserved exclusively for
+life-critical human medical diagnosis — suspected internal bleeding,
+spinal injury, embedded shrapnel in a casualty or hostage. It is
+NEVER used for tactical wall-penetration (IR, acoustic, MW handle
+that). Requires d=11 authority approval. Dose is tanh-bounded in
+the mSv range with sech² envelope (minimal exposure by architecture).
+The bot that saves the child can also diagnose the child's injuries.
 
 ---
 
