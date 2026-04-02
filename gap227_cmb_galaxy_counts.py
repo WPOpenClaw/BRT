@@ -42,8 +42,8 @@ Omega_b = 25.0 / 512.0             # (d+1)²/2^(2d+1) [gap174]
 Omega_DM = (27.0 / 5.0) * Omega_b  # q³/(d+1) × Ω_b [gap174]
 Omega_Lambda = 11.0 / 16.0         # (|PG|-2)/2^d [gap78]
 n_s = 0.9653                       # spectral index [gap80]
-A_s = 2.1e-9                       # NOT derived — standard amplitude
-tau_reio = 0.054                    # NOT derived — standard reionization
+A_s = 2.1e-9                       # ~2.7% from V₀ tanh² potential [gap146]
+tau_reio = 0.054                    # DERIVED: d=4→P(k)→σ(M)→f_coll→x_e→τ [gap148]
 
 omega_b = Omega_b * h**2
 omega_cdm = Omega_DM * h**2

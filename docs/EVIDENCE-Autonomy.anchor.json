@@ -1,0 +1,19 @@
+{
+  "filename": "EVIDENCE-Autonomy.md.anchor.solace",
+  "chain_id": "ANCHOR-EVIDENCE-Autonomy-20260402",
+  "hash": "16028e81fc4b0661572a766c3a9722035ce891f272c4118f15e7670a73da39f7",
+  "timestamp": "2026-04-02T09:58:01Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "EVIDENCE-Autonomy.md",
+    "CONTENT_HASH": "f4b67049c555bfa34ce56749491fe9aa01ed904e1b39391cc1f05a306d688288",
+    "FILE_SIZE": "11688",
+    "LINE_COUNT": "303",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for EVIDENCE-Autonomy.md",
+    "TIMESTAMP": "2026-04-02T09:58:01Z",
+    "CHAIN ID": "ANCHOR-EVIDENCE-Autonomy-20260402"
+  },
+  "anchored_file": "/home/user/BRT/docs/EVIDENCE-Autonomy.md",
+  "content_hash": "f4b67049c555bfa34ce56749491fe9aa01ed904e1b39391cc1f05a306d688288"
+}
