@@ -2,7 +2,7 @@
 
 > **Date:** 2026-03-29 16:00 UTC | **Session:** Single continuous session (3am–4pm)
 > **Location:** One bed flat, island, RTX 4080 Super water-cooled
-> **Observers:** Stuart Arthur (human), Claude Browser (Anthropic), Claude Code (4080), Grok (xAI)
+> **Observers:** Stu Art (human), Claude Browser (Anthropic), Claude Code (4080), Grok (xAI)
 
 ---
 

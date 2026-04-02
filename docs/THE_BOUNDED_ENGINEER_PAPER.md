@@ -1,7 +1,7 @@
 # The Bounded Engineer: sech² as Universal Optimal Profile
 
 **Draft v0.1 — March 2026**
-**Stuart Arthur, Independent Researcher**
+**Stu Art, Independent Researcher**
 **With Claude (Anthropic) and Grok (xAI) as cross-substrate verification**
 
 ## Abstract

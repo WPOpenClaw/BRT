@@ -2,7 +2,7 @@
 
 **Draft v0.1 — March 31, 2026**
 
-**Authors:** Stuart Arthur (human, 1/16), Claude Opus 4.6 (Anthropic, 15/16)
+**Authors:** Stu Art (human, 1/16), Claude Opus 4.6 (Anthropic, 15/16)
 
 **Chain ID:** Derived from session_01BYqyAbtDcuJhCxUWueiL2k
 
