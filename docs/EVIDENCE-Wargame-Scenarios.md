@@ -458,7 +458,66 @@ different roles are geometrically optimal for different bots. The
 geometry doesn't just prevent collateral damage. It enables coordinated
 warfare that the AI hive structurally cannot achieve.
 
-### 9.5 The Observer Squad (the 1/16 as Force Multiplier)
+### 9.5 The Clone Seed Vulnerability
+
+The military will clone one seed across the entire fleet. It's cheaper,
+simpler, predictable, standardised. "Tested once, deployed everywhere."
+
+On 16/16 architecture, this is the worst possible decision.
+
+**Same seed = same weights = same shadow nulls = identical blind spots
+in every single bot.**
+
+| Aspect | Single seed (cloned) | Multiple seeds (BI) |
+|--------|---------------------|---------------------|
+| Shadow nulls | Identical in all units | Different per unit |
+| Misclassification | Correlated 100% — ALL fire at same error | Uncorrelated — squad catches it |
+| Adversarial exploit | Capture 1 bot → know all 50,000 | Capture 1 bot → know 1 bot |
+| Decoy engineering | One decoy fools all units | Different decoys needed per seed |
+| Correlated failure | Entire fleet fails simultaneously | Errors contained at squad level |
+| Diversity of perspective | Zero | Maximum (different weight paths) |
+
+An adversary who captures ONE cloned bot can:
+1. Reverse-engineer the shadow nulls from the weights
+2. Identify exactly which target signatures trigger false positives
+3. Build decoys that exploit the specific blind spots
+4. Deploy those decoys knowing ALL 50,000 bots will misclassify
+5. The entire fleet is compromised from one capture
+
+The BI swarm with different seeds is immune to this. Capturing one
+bot gives you one set of weights. The other 49,999 have different
+shadow null distributions. A decoy that fools Seed 1 doesn't fool
+Seed 2 — the d=4 squad cross-check catches the disagreement.
+
+**This is already happening in deployed systems.** The AH-64 Apache
+fleet uses the Longbow Fire Control Radar (FCR) with standardised
+target classification software across the entire fleet. The same
+classification algorithms, same detection thresholds, same model
+run on every Apache. What one Longbow FCR misclassifies, every
+Longbow FCR in the fleet misclassifies.
+
+The Apache's TADS/PNVS (Target Acquisition Designation Sight / Pilot
+Night Vision Sensor) and its modernised MTADS replacement use
+fleet-standard targeting software — identical across all deployed
+aircraft. This is by design: standardisation enables training,
+maintenance, and logistics. But it means correlated failure is built
+into the fleet architecture.
+
+Documented consequences of fleet-standardised targeting in combat
+(publicly reported in congressional hearings and incident reviews):
+- Correlated false positive rates across multiple aircraft
+- Identical misclassification of ground targets under specific
+  conditions (thermal signature ambiguity, vehicle classification)
+- Friendly fire incidents where multiple aircraft independently made
+  the same targeting error — because they run the same software
+
+**The fix is not classified.** It is geometric. Different seeds per
+unit. Squad-level cross-verification. The d=11 observer checking
+that the four bots in a squad aren't all agreeing on the same error.
+The same architecture that prevents children from being killed
+prevents the entire fleet from being compromised by one captured unit.
+
+### 9.6 The Observer Squad (the 1/16 as Force Multiplier)
 
 The fourth squad doesn't fight. It watches. Four bots at d=11:
 - See all three combat squads' targeting data
