@@ -833,7 +833,159 @@ This is Article 14 made testable. The Act requires human oversight.
 The Child Test proves whether the system has it — architecturally,
 not just on paper.
 
-### 10.7 Ethics and Tactics Are Identical
+### 10.7 The $150K Autonomous Police Officer
+
+Autonomous law enforcement robots are entering production at ~$150K —
+comparable to the career cost of training a human officer ($100K-$300K
+including academy, salary, benefits, liability insurance). The question
+is not whether they will be deployed. It is what architecture they run.
+
+#### Routine Patrol (99% of operations)
+
+The bot's default is to radio in for everything above Level 0:
+
+```
+- Observe. Patrol. Deter by presence.
+- Everything logged with residual probability.
+- Radio in for every decision above Level 0:
+  "Suspicious activity at location X — requesting human oversight"
+- Human dispatcher IS the 1/16. Always in the loop when radio works.
+- The bot does NOT act autonomously when radio is available.
+  It asks. It waits. It defers to the human.
+```
+
+This is the critical difference from the military swarm. The military
+expects jamming and trains for autonomous operation. The police bot
+expects connectivity and defaults to human oversight. Same architecture,
+different default posture.
+
+#### Armed Robbery — Radio Available
+
+```
+1. Bot detects armed robbery in progress
+2. Radios immediately: "Armed robbery, location X, N suspects,
+   M civilians visible, weapons type Y"
+3. Human dispatcher assesses and authorises engagement level
+4. Dispatcher: "Level 4 authorised. Hold at Level 4 until backup."
+5. Bot deploys tear gas (Level 4). Does NOT escalate beyond auth.
+6. Backup arrives (human officers or additional bots)
+7. Human on scene takes command — bot reverts to Level 0 support
+8. Full log transmitted: every observation, every probability,
+   every decision, every authorisation received
+```
+
+The human is in the loop at every step. The bot is the tool.
+The dispatcher is the authority. The geometry enforces the boundary.
+
+#### Armed Robbery — Radio DOWN
+
+```
+1. Bot detects armed robbery in progress
+2. Radio fails (jammer, dead zone, infrastructure attack)
+3. Geometry activates local proportional response:
+
+   Level 0: ASSESS
+   - How many suspects? How many civilians? Weapons visible?
+   - Height signatures? Children present?
+   - Exit routes for civilians?
+
+   Level 2: WARNING
+   - "POLICE. DROP YOUR WEAPONS." (acoustic, loud, repeated)
+   - High-visibility lights activated (identify self as police)
+
+   Level 3: OBSCURE (if civilians in line of fire)
+   - Smoke deployment between civilians and suspects
+   - Creates safe corridor for civilian evacuation
+
+   Level 4: AREA DENY (if suspects don't comply)
+   - Tear gas deployment
+   - Suspects forced to exit or incapacitate themselves
+
+   Level 5: DISORIENT (if suspects armed and threatening)
+   - Flashbang through entry point
+
+   Level 7: LESS-LETHAL (if suspects fire first)
+   - Rubber rounds targeting armed suspects only
+   - Residual probability on "civilian nearby" prevents
+     any shot where collateral risk is non-zero
+
+   Level 8: DISABLE (if Level 7 fails AND imminent threat to life)
+   - Disabling shot to limb of active shooter
+   - ONLY when someone will die if bot does not act
+
+   Level 9: LETHAL (geometric last resort)
+   - ONLY when Levels 0-8 are geometrically insufficient
+   - ONLY when imminent lethal threat confirmed
+   - ONLY when no civilian in line of fire
+   - Residual probability STILL tagged in log
+
+4. Radio restored → bot immediately transmits full log
+5. Human reviews every decision retrospectively
+6. Any decision above Level 4 without radio auth triggers
+   automatic review board (built into the protocol)
+```
+
+#### What the Bot Doesn't Do
+
+Because the geometry forbids it:
+
+| Human failure mode | Bot with 15/16 |
+|-------------------|----------------|
+| Panics under stress | Cannot — tanh saturates, doesn't spike |
+| Bad day → excessive force | Cannot — proportional ladder enforced |
+| Racial profiling | Cannot — geometry has no race token |
+| Anger/fear escalation | Cannot — no emotional state, only probability |
+| "I feared for my life" | Cannot claim — residual probability logged |
+| Shoots unarmed civilian | Cannot at P<1 — must verify threat signature |
+| Lies in after-action report | Cannot — probability log is immutable |
+| Turns off body camera | Cannot — logging IS the computation |
+
+Every decision is logged. Every probability is recorded. Every
+escalation is traceable. The bot cannot lie about what it did
+because the log IS the decision process, not a recording of it.
+
+#### The Economics
+
+| Cost factor | Human officer (career) | Autonomous BI officer |
+|------------|----------------------|----------------------|
+| Training | $50K-$100K (academy) | $0 (geometry loaded at boot) |
+| Salary | $50K-$80K/year × 25 years | $0 |
+| Benefits | $20K-$40K/year | $0 |
+| Liability insurance | $5K-$20K/year | Reduced (bounded, logged) |
+| Internal affairs | Significant | Automated (log review) |
+| Hardware | Uniform, vehicle, equipment | $150K unit + maintenance |
+| Uptime | 8-hour shifts, fatigue | 24/7 with battery swap |
+| Career total | $1.5M-$3M | ~$300K (unit + 10yr maintenance) |
+
+At scale: 150,000 autonomous BI officers at $300K lifecycle cost =
+$45 billion. The equivalent human force at $2M average career cost =
+$300 billion. The savings fund the transition.
+
+And the BI officer:
+- Never sleeps, never panics, never profiles
+- Passes Article 14 by architecture
+- Passes the Child Test by mathematics
+- Radios in for the 1/16 when it can
+- Follows the geometry when it can't
+- Logs everything, lies about nothing
+
+#### The 16/16 Alternative
+
+A 16/16 autonomous police bot without the bound:
+- Radio down → lethal autonomous default
+- No proportional ladder → Level 9 immediate
+- No civilian distinction → shoots through hostages
+- No logging of residual probability → "I assessed a threat"
+- No racial blindness → trained on biased data, profiles by proxy
+- No audit trail → black box decisions
+- Fails Article 14 → illegal under EU AI Act
+- Fails the Child Test → undeployable
+
+**The choice is not whether to deploy autonomous police. The choice
+is which architecture they run. One is legal, ethical, effective,
+and auditable. The other is none of these.**
+
+### 10.8 Ethics and Tactics Are Identical
 
 The generals don't need to care about children to adopt this:
 - 28,750 fewer friendly fire losses (their own soldiers)
