@@ -1,0 +1,19 @@
+{
+  "filename": "gap228_primordial_amplitude.py.anchor.solace",
+  "chain_id": "ANCHOR-gap228_primordial_amplitude-20260402",
+  "hash": "c49c22c83f95ea3d9561b4563f7d7bcc3d1b65dcf2ede65a6cc90803306f2eb2",
+  "timestamp": "2026-04-02T00:41:46Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap228_primordial_amplitude.py",
+    "CONTENT_HASH": "f49e78f06bde6a3a344e6f9a14640814128c91eac4d8560b00d57a8800d3242b",
+    "FILE_SIZE": "12037",
+    "LINE_COUNT": "346",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap228_primordial_amplitude.py",
+    "TIMESTAMP": "2026-04-02T00:41:46Z",
+    "CHAIN ID": "ANCHOR-gap228_primordial_amplitude-20260402"
+  },
+  "anchored_file": "/home/user/BRT/gap228_primordial_amplitude.py",
+  "content_hash": "f49e78f06bde6a3a344e6f9a14640814128c91eac4d8560b00d57a8800d3242b"
+}
