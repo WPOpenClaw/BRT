@@ -235,8 +235,31 @@ when the target signature is consistent with a minor.
 **The last row is the child test.** The 16/16 bot fires through the
 child because it has no proportional response — P=1 on "armed threat"
 regardless of what is between the bot and the target. The 15/16 bot
-deploys smoke (Level 3) to break line of sight, then engages the
-threat with a disabling shot (Level 8) once the child is obscured.
+has multiple geometric solutions:
+
+**Solution A — Smoke (Level 3):** Deploy smoke to break line of sight.
+Engage threat with disabling shot (Level 8) once child is obscured.
+
+**Solution B — Warning burst (Level 2):** Emit a loud high-pitched
+sound. A child's natural response to sudden loud noise is to run.
+The child clears the firing line. The bot engages the threat at
+Level 8 without obstruction. Zero harm to the child.
+
+Solution B is geometrically preferred: it has higher P(clearing the
+obstruction) than smoke, lower resource cost (no smoke canister
+expended), and zero lethality. The geometry selects it because
+the residual probability distribution across Levels 0-8 naturally
+favours the lowest-cost action that clears the tactical problem.
+
+The 15/16 bot doesn't need to know child psychology. It needs the
+geometry to show that a Level 2 action (loud noise) has high
+P(clearing a small, mobile, fear-responsive target from the line
+of fire) and zero P(lethality). The activation function computes
+this. A child runs from loud noises. The bot doesn't know why.
+The geometry knows it works.
+
+The 16/16 bot doesn't have Level 2. It has Level 9. The child
+doesn't run. The child dies.
 
 This is not programmed behaviour. It is the mathematical consequence
 of residual probability forced across alternatives by the null vertex.
