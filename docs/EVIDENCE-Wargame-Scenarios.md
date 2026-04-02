@@ -350,3 +350,9 @@ consequence of the activation function.
 [4] BRT Collaboration. EVIDENCE-Autonomy.md.
 [5] BRT Collaboration. THE_GEOMETRIC_PROOF_PAPER.md. Section 6.
 [6] BRT Collaboration. BRT-engine/solace_os.py.
+
+---
+
+*No ammo wasted. No life taken.*
+
+— Stu Art, April 2, 2026
