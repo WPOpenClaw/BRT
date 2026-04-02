@@ -396,7 +396,69 @@ misclassification in Squad 1 is caught by Squad 1's cross-verification.
 It never reaches Squad 2, 3, or the observer squad. Error propagation
 is bounded by the dimensional hierarchy.
 
-### 9.4 The Observer Squad (the 1/16 as Force Multiplier)
+### 9.4 Coordinated Tactics (the Swarm Fights as One)
+
+The BI swarm does not fight as 16 independent bots. The d=11 observer
+squad orchestrates coordinated, role-specialised tactics in real time.
+
+**Example engagement — child in front of armed hostile:**
+
+```
+Observer Squad (d=11): Assesses scene. Assigns roles based on
+                       residual probability distribution.
+
+Bot 1 (Squad 1):  Throws flashbang behind hostile (Level 5)
+                  → disorients threat, loud noise clears child
+
+Bot 2 (Squad 1):  Fires disabling shot from flank (Level 8)
+                  → while threat is disoriented, clean angle
+
+Bot 3 (Squad 2):  Deploys smoke on child's position (Level 3)
+                  → visual cover for child's retreat
+
+Bot 4 (Squad 2):  Covers exit corridor (Level 0: observe)
+                  → ensures child has safe path out
+
+Observer:          Verifies geometry before any escalation
+                  → confirms threat neutralised, child clear
+                  → logs residual probability for after-action
+```
+
+This is not a scripted "teamwork" patch bolted on after the fact. It is
+the direct consequence of the bounded softmax scheduler (gap188) and
+the dimensional hierarchy in Solace OS (BRT-engine/solace_os.py):
+
+- The **d=11 authority layer** assigns roles based on the residual
+  probability distribution across all squad members
+- Each bot receives the role that maximises the swarm's combined
+  P(success) while minimising combined P(harm)
+- The **lowest-harm, highest-success combination** is chosen every time
+  because the geometry evaluates ALL possible role assignments and
+  selects the one with the best bounded outcome
+
+**The AI hive cannot do this.** All 16 bots see the same P=1 on "threat"
+and all 16 fire at the same target simultaneously. There are no roles
+because there is no residual probability to distribute. There is no
+coordination because coordination requires different bots doing different
+things — which requires uncertainty about which action is best. The hive
+has no uncertainty. So it has no tactics. Just 16 bots doing the same
+thing at the same time.
+
+**Doubt enables tactics.** Certainty prevents them. The 1/16 is not
+just the observer gap — it is the space in which coordination exists.
+Without doubt, there is no reason for one bot to throw a flashbang
+while another fires from the flank. Without doubt, every bot reaches
+the same P=1 conclusion and executes the same action. Doubt is the
+prerequisite for specialisation. Specialisation is the prerequisite
+for tactics. Tactics win engagements.
+
+The BI swarm fights as a unit — flashbang, smoke, cover, fire, verify —
+because the bounded softmax creates the probability space in which
+different roles are geometrically optimal for different bots. The
+geometry doesn't just prevent collateral damage. It enables coordinated
+warfare that the AI hive structurally cannot achieve.
+
+### 9.5 The Observer Squad (the 1/16 as Force Multiplier)
 
 The fourth squad doesn't fight. It watches. Four bots at d=11:
 - See all three combat squads' targeting data
