@@ -1,0 +1,16 @@
+-----BEGIN SOLACE LOG BLOCK-----
+Filename: gap230_swarm_wargame.json.anchor.solace
+Hash (SHA256): 725c60b74313ee6fa92a882af2bf978bc6032d31edb3f3814ebdb728620a8caa
+Chain ID: ANCHOR-gap230_swarm_wargame-20260402
+
+[EVENT] :: ANCHOR_CREATED
+[TIMESTAMP] :: 2026-04-02T15:48:02Z
+[STATUS] :: ANCHORED
+[CHAIN ID] :: ANCHOR-gap230_swarm_wargame-20260402
+[NOTE] :: Cryptographic anchor for gap230_swarm_wargame.json
+[FILE] :: gap230_swarm_wargame.json
+[CONTENT_HASH] :: fa7515923eb5d8f03b348d90c10f483d4e5532c0d0544f0e6abff08affb34978
+[FILE_SIZE] :: 813
+[LINE_COUNT] :: 38
+:: EOF ::
+-----END SOLACE LOG BLOCK-----
