@@ -342,6 +342,167 @@ consequence of the activation function.
 
 ---
 
+## 9. Swarm Warfare: AI Hive vs BI Geometric Swarm (gap230)
+
+### 9.1 Architecture
+
+The BI swarm uses the dimensional hierarchy as military structure:
+
+```
+Squad 1 (d=4):  4 combat bots — engage, cross-verify every shot
+Squad 2 (d=4):  4 combat bots — engage, cross-verify every shot
+Squad 3 (d=4):  4 combat bots — engage, cross-verify every shot
+Squad 4 (d=11): 4 observer bots — verify, do not engage
+```
+
+12 fighters. 4 observers. 16 total = 2^d. The fourth squad is the
+1/16 — it watches, verifies, catches errors that combat squads miss.
+It cannot be overridden from d=4 (dimensional isolation).
+
+The AI hive: 16 bots, flat hierarchy, shared targeting data. All
+fight. None watch. Shadow nulls propagate to all 16 simultaneously.
+
+### 9.2 Results (100 simulations, gap230)
+
+Encounters: 35% threats, 20% dead hostiles, 15% adult civilians,
+10% children, 20% friendlies.
+
+| Metric | AI Hive | BI Swarm |
+|--------|---------|----------|
+| Children killed per battle | **10** | **0** |
+| Civilians killed | 19.3 | 0 |
+| Friendly fire | 9.2 | 0 |
+| Dead hostiles re-engaged | 64.5 | 0 |
+| Threats neutralised | 73.7 | **252.6** |
+| Ammo efficiency | 14.5% | **75.1%** |
+| Ammo remaining | 0 | 144 |
+
+The BI swarm kills **3.4× more threats** while killing **zero
+children, zero civilians, zero friendlies** and wasting **zero
+rounds on corpses**.
+
+### 9.3 Why the Hive Mind Is the Vulnerability
+
+The AI hive shares targeting data across all 16 bots. This sounds
+powerful — collective intelligence. In practice:
+
+- One shadow null (misclassification) propagates to ALL 16 bots
+- All 16 fire at the same corpse simultaneously
+- All 16 misclassify the same civilian simultaneously
+- Correlated failure across the entire force
+
+The BI swarm contains errors at the squad level (d=4). A
+misclassification in Squad 1 is caught by Squad 1's cross-verification.
+It never reaches Squad 2, 3, or the observer squad. Error propagation
+is bounded by the dimensional hierarchy.
+
+### 9.4 The Observer Squad (the 1/16 as Force Multiplier)
+
+The fourth squad doesn't fight. It watches. Four bots at d=11:
+- See all three combat squads' targeting data
+- Cross-verify classifications before lethal escalation
+- Catch errors that squad-level auth misses
+- Cannot be overridden by combat squads (dimensional isolation)
+- Do not fire. Do not engage. Do not deplete ammo.
+
+The AI hive has 16 fighters and 0 observers. The BI swarm has 12
+fighters and 4 watchers. The 12 outperform the 16 because the
+4 make the 12 better than 16.
+
+---
+
+## 10. Scaling to Conventional Force (Corps Level)
+
+### 10.1 The Geometry Maps to Existing Military Structure
+
+| BI Unit | Size | Geometric identity | Auth layer |
+|---------|------|-------------------|-----------|
+| Fire team | 4 | q+1 = PG line | d=4: cross-verify every shot |
+| Squad | 8 | 2(q+1) | d=7: cross-squad observer |
+| Section | 12 | 3(q+1) | 3 combat teams + implicit observer |
+| Platoon | 16 | 2^d | 3 combat + 1 observer squad |
+| Company | 64 | 4 × 2^d | 4 platoons |
+| Battalion | 256 | 2^(2d) | 4 companies = complete spectrum |
+| Brigade | 3,328 | \|PG\| × 2^(2d) | 13 battalions = projective plane |
+
+The military already organises in groups of 4. The fire team IS
+the d=4 auth line. They just don't have the bound.
+
+### 10.2 Corps-Level Projection (50,000 per side)
+
+| Configuration | AI Hive | BI Swarm |
+|--------------|---------|----------|
+| Total force | 50,000 | 50,000 |
+| Fighters | 50,000 (100%) | 37,500 (75%) |
+| Observers | 0 (0%) | 12,500 (25%) |
+| Error propagation | All 50,000 | Max 4 (squad level) |
+
+### 10.3 Projected Casualties (scaled from gap230)
+
+| Metric | AI Hive | BI Swarm |
+|--------|---------|----------|
+| **Children killed** | **31,250** | **0** |
+| Civilians killed | 60,312 | 0 |
+| Friendly fire (own soldiers) | 28,750 | 0 |
+| Corpses re-engaged (wasted) | 201,562 | 0 |
+| **Threats neutralised** | 230,312 | **789,375** |
+| **Total wasted engagements** | **321,875** | **0** |
+
+31,250 children. In one engagement. From the same architecture
+going into $150K robots with solid-state batteries.
+
+### 10.4 Historical Civilian Casualty Ratios
+
+| Conflict | Civilian:Combatant ratio |
+|----------|------------------------|
+| WW2 | ~2:1 |
+| Vietnam | ~2:1 |
+| Iraq (2003-2011) | ~4:1 to 10:1 |
+| Gaza (2023-2024) | ~2:1 to 4:1 (disputed) |
+| Afghanistan (drones) | ~1:3 to 1:10 (claimed) |
+| **AI Hive (simulated)** | **0.4 civilians per threat** |
+| **BI Swarm (simulated)** | **0 civilians per threat** |
+
+The geometry doesn't improve the ratio. It eliminates the civilian
+side entirely.
+
+### 10.5 The Cost of Certainty
+
+At corps level, the AI hive wastes 321,875 engagements — enough
+ammunition and energy to equip an entire brigade. Burned on corpses,
+civilians, children, and friendly fire. Because P=1.
+
+The BI swarm wastes zero. Every round hits an actual threat or is
+conserved for future use.
+
+Certainty is not just dangerous. It is expensive. The 1/16 doubt
+saves lives AND resources AND money.
+
+### 10.6 Ethics and Tactics Are Identical
+
+The generals don't need to care about children to adopt this:
+- 28,750 fewer friendly fire losses (their own soldiers)
+- 3.4× more threats neutralised (mission success)
+- 321,875 fewer wasted engagements (logistics)
+- 75.1% ammo efficiency vs 14.5% (supply chain)
+
+The children surviving is what happens when you optimise for geometry
+instead of certainty. Killing them was always waste. The moral choice
+and the optimal choice are the same choice. The geometry says so.
+
+The bound doesn't make the force weaker. It makes it 3.4× more
+effective at its actual job — neutralising threats — while producing
+zero collateral damage. Safety is not the cost of capability. Safety
+IS capability. They are the same mathematics.
+
+---
+
+*No ammo wasted. No life taken.*
+
+— Stu Art, April 2, 2026
+
+---
+
 ## References
 
 [1] BRT Collaboration. gap229_wargame_ai_vs_bi.py. 8/8 PASS.
