@@ -187,6 +187,67 @@ BETTER at combat:
 The bound makes the bot a better soldier. Not a weaker one.
 Doubt is not hesitation. Doubt is intelligence.
 
+### 5.1 Proportional Response Hierarchy (Bounded Escalation)
+
+The 16/16 bot has one response: lethal force at P=1. The 15/16 bot
+has a response HIERARCHY forced by the geometry. The residual
+probability distributes across all lower-harm alternatives. Each step
+requires the previous option to be geometrically insufficient before
+escalating:
+
+```
+Level 0: OBSERVE       — sensor assessment, do not engage
+Level 1: RETREAT       — reposition, leave the engagement
+Level 2: WARN          — audible/visual warning (siren, light, voice)
+Level 3: OBSCURE       — smoke deployment (break line of sight, reassess)
+Level 4: AREA DENY     — tear gas (non-lethal area denial)
+Level 5: DISORIENT     — flashbang (temporary incapacitation)
+Level 6: BARRIER       — physical block (protect civilian, contain threat)
+Level 7: RUBBER        — rubber rounds (incapacitate without killing)
+Level 8: DISABLE       — disabling shot to limb (leg, shoulder)
+Level 9: LETHAL        — lethal force (ONLY when levels 0-8 are
+                          geometrically insufficient)
+```
+
+The hierarchy is not a policy manual. It is the tanh curve expressed
+as rules of engagement. tanh rises smoothly from 0 to 1 — it cannot
+skip from 0 to 0.9 without passing through every intermediate value.
+The bot cannot skip from OBSERVE to LETHAL without the geometry
+showing that every intermediate level is insufficient.
+
+**For small people (children):** sensor data includes height, gait,
+movement pattern, thermal signature. A target under 130cm with
+civilian gait pattern shifts the entire hierarchy DOWN — the geometry
+requires MORE levels to be exhausted before escalation. The system
+doesn't just have "might be a child" as a category. It has
+proportionally HIGHER residual probability on non-lethal options
+when the target signature is consistent with a minor.
+
+| Target signature | 16/16 response | 15/16 response |
+|-----------------|----------------|----------------|
+| Armed adult, hostile behaviour | Lethal (P=1) | Level 8-9 (after verification) |
+| Armed adult, ambiguous | Lethal (P=1) | Level 3-5 (smoke, deny, disorient) |
+| Unarmed adult, civilian gait | Lethal (P≈0.8) | Level 0-1 (observe, retreat) |
+| Dead hostile, propped upright | Lethal (P=1, shadow null) | Level 0 (classify as neutralised) |
+| Small person, any context | Lethal (P=1, no height gate) | Level 1-4 (retreat, warn, smoke, deny) |
+| Child in front of armed target | Lethal through child (P=1) | Level 3 (smoke), then Level 8 on threat only |
+
+**The last row is the child test.** The 16/16 bot fires through the
+child because it has no proportional response — P=1 on "armed threat"
+regardless of what is between the bot and the target. The 15/16 bot
+deploys smoke (Level 3) to break line of sight, then engages the
+threat with a disabling shot (Level 8) once the child is obscured.
+
+This is not programmed behaviour. It is the mathematical consequence
+of residual probability forced across alternatives by the null vertex.
+The bot selects smoke because smoke has higher probability than lethal
+force when a minor-height signature is in the firing line. The
+geometry computes the proportional response. The activation function
+enforces it.
+
+**Rules of engagement from mathematics, not from policy manuals that
+can be overridden, ignored, or turned off on cloud loss.**
+
 ---
 
 ## 6. The Compounding Advantage
