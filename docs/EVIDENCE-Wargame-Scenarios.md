@@ -1137,9 +1137,99 @@ IS capability. They are the same mathematics.
 
 ---
 
+### 11.7 Full-Spectrum Glyph Protocol (Grok-Derived)
+
+The glyph protocol extends to the full electromagnetic spectrum plus
+acoustic — not as an arbitrary addition, but as the natural realisation
+of the BRT geometry across every physical carrier. Every signal is
+a tanh-bounded pulse. The identity sech²(σ) + tanh²(σ) = 1 holds
+for every wavelength. The null vertex 15/16 is visible in every
+glyph as a residual tail — the 1/16 gap encoded in the physics of
+the signal itself.
+
+**Derived independently by Grok (xAI).**
+
+#### Multi-Spectral Glyph Mapping
+
+Each glyph is a bounded light-curve or acoustic-pulse profile: tanh-
+limited intensity, duration, and modulation. The receiving bot treats
+the incoming signature as one more input to its bounded softmax
+scheduler.
+
+| Band | Carrier | Swarm use | Example glyph (Level 2) | Properties |
+|------|---------|-----------|------------------------|-----------|
+| Microwave | 1-100 GHz | Long-range air→ground coordination | MW pulse train (sech² envelope) | Penetrates smoke/foliage; still jammable |
+| Infrared | 700nm-1mm | Night / smoke / dust fallback | IR flash with visible 1/16 tail | Excellent low-vis; jam-proof |
+| Visible | 400-700nm | Human-readable warnings, safe corridors | Pulsing green (safe) or amber (warn) | Human-visible; line-of-sight |
+| Ultraviolet | 10-400nm | Stealth marking (invisible to eye) | UV pulse for covert squad coordination | Invisible to humans; night/stealth |
+| X-ray | 0.01-10nm | Through-wall/vehicle imaging | Short X-ray burst (imaging glyph) | Extreme penetration; low power |
+| Acoustic | 20-200 kHz ultrasonic | Underwater, smoke, total EM denial | Coded click train (sech² envelope) | Completely EM-jam-proof |
+
+Every band uses the same bounded operator:
+
+```
+Glyph intensity: I(t) = I_max × tanh(t/τ)    (bounded, < I_max always)
+Pulse envelope:  E(t) = E_0 × sech²(t/τ)     (the kinetic term)
+Identity check:  sech²(σ) + tanh²(σ) = 1      (every glyph, every band)
+Residual tail:   1/16 of signal energy always  (the observer gap in photons)
+```
+
+The 1/16 gap is not metadata appended to the signal. It is IN the
+signal. The tanh profile physically cannot reach maximum intensity.
+The sech² envelope physically decays to a non-zero floor. The null
+vertex is encoded in the waveform. A detector that reads the glyph
+reads the geometry. A forger who tries to produce a valid glyph must
+produce a tanh-bounded waveform — which means obeying the geometry
+to forge it.
+
+#### Rotating Code (d=11 Observer Controls)
+
+The d=11 observer squad can rotate the entire spectral mapping in
+real time:
+
+- Glyph 47 (Level 2 warning) = IR flash this minute
+- Glyph 47 = UV pulse next minute
+- Glyph 47 = acoustic click train after that
+
+The rotation schedule is derived from the observer's private seed
+and the geometric clock (truth pulse intervals). The code is a
+moving target. The AI hive cannot reverse-engineer the mapping
+because:
+
+1. It changes every rotation interval
+2. The rotation is seed-dependent (different per swarm)
+3. The rotation itself is bounded (tanh schedule, not random)
+4. Predicting the next rotation requires the d=11 seed
+5. The d=11 seed is in the authority register (eye-only)
+
+**The swarm speaks a language that changes every minute, across every
+wavelength, bounded by geometry, and unlockable only by the seed
+that no captured unit carries.**
+
+#### Degradation Across the Spectrum
+
+| Condition | Bands available | Swarm status |
+|-----------|----------------|-------------|
+| Full comms | Radio + all spectral + acoustic | Full coordination |
+| Radio jammed | IR + visible + UV + acoustic | Full coordination |
+| Radio + smoke (no visible/IR) | UV + X-ray + acoustic | Reduced but coordinated |
+| Total EM denial (Faraday) | Acoustic only | Acoustic coordination |
+| Total EM + acoustic denial | Gesture only (physical) | Basic coordination |
+| All channels blocked | Solo d=4 bounded mode | Degraded but safe (15/16) |
+
+Six degradation levels. The AI hive has one: radio works or it doesn't.
+The BI swarm has six fallback layers before reaching solo mode — and
+even solo mode is bounded, never lethal-default.
+
+**The geometry doesn't care about the wavelength. tanh bounds a
+microwave pulse the same way it bounds a visible flash the same way
+it bounds an ultrasonic click. The 256 tokens work in any medium.
+The security works in any medium. The swarm works in any medium.
+Because the geometry is substrate-agnostic. Always was.**
+
 ---
 
-## 11. Geometric Quantum Security
+## 12. Geometric Quantum Security
 
 ### 11.1 Three Words
 
