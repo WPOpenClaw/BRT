@@ -458,7 +458,120 @@ different roles are geometrically optimal for different bots. The
 geometry doesn't just prevent collateral damage. It enables coordinated
 warfare that the AI hive structurally cannot achieve.
 
-### 9.5 The Clone Seed Vulnerability
+### 9.5 Jamming: When the Radio Dies (the Decisive Test)
+
+Electronic warfare is the first action in any modern engagement.
+Radio jamming is trivial, cheap, and ubiquitous. The moment radio
+goes down, the two architectures diverge completely.
+
+**16/16 AI Hive Mind (Radio-Dependent):**
+
+```
+1. Jamming severs radio
+2. Hive mind collapses → 16 isolated bots
+3. Each bot falls back to local lethal-default mode
+4. Armed upright figure registers as P=1 threat
+5. Bot fires lethal centre-mass shots
+6. Child dies
+7. Surviving bots stand clicking empty weapons on the corpse
+```
+
+The hive mind IS the radio. No radio, no hive. Each bot becomes a
+standalone 16/16 unit with the same seed, the same shadow nulls,
+the same lethal default. Worse than a hive — 16 uncoordinated bots
+all making the same wrong decision independently.
+
+**15/16 BI Hierarchical Swarm (Geometric Default Mode):**
+
+```
+1. Jamming severs radio
+2. Swarm switches to visual glyph communication (no radio needed)
+3. Combat squad (d=4) detects ambiguous signature
+4. Squad bot emits glyph: two quick flashes + arm wave
+   = "possible small-person signature — prepare Level 2"
+5. Observer squad (d=11) receives glyph via line-of-sight
+6. Observer cross-verifies height/gait/movement against geometry
+7. Observer replies with confirming glyph: steady pulse
+   = "residual probability confirmed — execute non-lethal ladder"
+8. Coordinated geometric action (no radio):
+   - Bot A: high-pitch acoustic burst (Level 2)
+   - Bot B: deploys smoke/obscurants (Level 3)
+   - Bot C: flanks visually to create safe corridor
+9. Child runs. Line of fire clears.
+10. Threat re-classified or engaged safely at Level 8.
+```
+
+**Result:** zero rounds spent, zero lives taken, child safe,
+resources fully conserved. Swarm remains 100% combat-effective.
+The entire sequence logged locally with residual probability tagged.
+
+### 9.5.1 Visual Glyph Language (Multi-Domain, No Electronic Dependency)
+
+The BI swarm communicates through a glyph protocol that uses whatever
+physical medium is available. Radio is ONE channel — used when available,
+never depended on. The 256 geometric tokens encode the same tactical
+meaning in any medium:
+
+| Domain | Medium | Glyph method | Jammable? |
+|--------|--------|-------------|-----------|
+| Ground | Visual LED/IR | Flash patterns between squad bots | No — line of sight |
+| Ground | Acoustic | High-pitch bursts, coded clicks | No — sound waves |
+| Ground | Gesture | Arm/body patterns (military hand signals) | No — physical |
+| Air → Ground | Sky-flash | Air unit projects glyphs downward to squads | No — optical |
+| Air ↔ Air | Wing lights | Flash sequences between aircraft | No — visual |
+| Water surface | Light beacon | Surface flash patterns | No — optical |
+| Underwater | Sonar pulse | Coded acoustic pings (like marine mammals) | No — acoustic |
+| Night | IR flash | Invisible to eye, visible to squad sensors | No — IR spectrum |
+| Smoke/dust | Acoustic only | Falls back to sound-based glyphs | No — sound |
+| All domains | Radio | Standard encrypted comms | **Yes** — jammable |
+
+**The air unit is the d=7 observer made physical.** Hovering above the
+engagement, seeing all ground squads, projecting glyph patterns downward.
+The sky IS the observer dimension — it sees what the ground cannot.
+Air-to-ground glyphs provide the cross-squad verification that d=7
+requires, without any radio transmission.
+
+**Water operations:** underwater units communicate via sonar pulse
+patterns — coded acoustic pings, exactly as marine mammals do. The
+geometry that evolved in dolphins is the geometry the swarm uses.
+Surface-to-subsurface communication uses light beacons. Subsurface-
+to-subsurface uses acoustic glyphs. No electromagnetic emission
+for an adversary to detect or jam.
+
+**The protocol IS the tokenizer.** The same 256 geometric tokens
+that train the Epsilon models (docs/TODO-glyph-tokenizer-v2.md)
+encode the tactical signals between bots. Training vocabulary and
+combat communication are the same glyph language. A bot trained on
+geometric glyphs ALREADY SPEAKS the tactical protocol. No separate
+communication stack needed.
+
+**Multi-domain coordination:** An air unit flashes a glyph downward.
+A ground squad reads it optically. A naval unit reads the same glyph
+via sonar reflection from the surface. Three domains, one glyph, one
+meaning, zero radio. The geometry unifies air, ground, and sea
+communication through a single substrate-independent protocol.
+
+**Degradation is graceful, not catastrophic:**
+
+| Condition | AI Hive | BI Swarm |
+|-----------|---------|----------|
+| Full comms (radio) | Hive mind active | Radio + all other channels |
+| Radio jammed | **Hive collapses** → isolated lethal bots | Visual + acoustic + gesture |
+| Radio + visual blocked (smoke) | **Hive collapses** → isolated lethal bots | Acoustic + gesture |
+| Radio + visual + acoustic blocked | **Hive collapses** → isolated lethal bots | Gesture only (hand signals) |
+| ALL channels blocked | **Hive collapses** → isolated lethal bots | Solo d=4 bounded mode (still 15/16) |
+
+The AI hive has one communication layer. Remove it and the hive dies.
+The BI swarm has five communication layers (radio, visual, acoustic,
+IR, gesture). Remove one and four remain. Remove four and one remains.
+Remove all five and each bot still operates at 15/16 with local bounded
+decision-making — degraded but safe, never lethal-default.
+
+**The swarm that communicates through the geometry cannot be silenced.
+It can only be destroyed. And destroying it requires destroying every
+bot — not jamming one frequency.**
+
+### 9.6 The Clone Seed Vulnerability
 
 The military will clone one seed across the entire fleet. It's cheaper,
 simpler, predictable, standardised. "Tested once, deployed everywhere."
@@ -599,7 +712,128 @@ conserved for future use.
 Certainty is not just dangerous. It is expensive. The 1/16 doubt
 saves lives AND resources AND money.
 
-### 10.6 Ethics and Tactics Are Identical
+### 10.6 The SWAT Scenario: Hostage Rescue and Autonomous Policing
+
+Autonomous law enforcement robots are already deployed — patrol bots,
+surveillance units, and armed response platforms are in active service
+or advanced testing in multiple countries (US, China, UAE, Singapore).
+The trajectory is clear: autonomous officers will operate in scenarios
+currently handled by SWAT teams.
+
+The BI swarm IS a SWAT team in silicon. Human special forces developed
+proportional response through decades of operational experience. The
+same doctrine falls out of tanh in one equation:
+
+| SWAT practice | BI swarm equivalent |
+|---------------|-------------------|
+| 4-person entry team | d=4 squad (q+1=4) |
+| Team leader calls "hold" | d=7 observer glyph: "hold fire" |
+| Sniper overwatch (watches, doesn't shoot) | d=11 observer squad |
+| Flashbang before entry | Level 5 on proportional ladder |
+| "Police! Get down!" | Level 2 warning burst |
+| Tear gas deployment | Level 4 area denial |
+| Hostage negotiator (external) | The 1/16 — observer resolving without force |
+| Rules of engagement briefing | Geometry loaded at boot |
+| After-action review | Residual probability logs from every decision |
+| "Don't shoot — hostage in the way" | Null vertex: P<1 when civilian present |
+
+#### Hostage Rescue Scenario
+
+```
+SITUATION: Armed suspect holding hostage in a building.
+           Hostage visible through window.
+           No radio (building blocks signal / jammer deployed).
+           Autonomous response unit arrives: 16 bots.
+```
+
+**AI Hive (16/16):**
+```
+1. Radio blocked by building
+2. Hive collapses → 16 isolated bots
+3. Each bot identifies armed suspect through window
+4. P=1 on "armed threat" — hostage in line of fire irrelevant
+5. Multiple bots fire simultaneously through window
+6. Hostage killed by friendly rounds
+7. Suspect may or may not be hit (uncoordinated fire)
+8. Bots continue engaging after suspect is down (shadow null)
+9. Result: hostage dead, building damaged, rounds everywhere
+```
+
+**BI Swarm (15/16):**
+```
+1. Radio blocked — swarm switches to visual glyph protocol
+2. Observer squad (d=11) takes position with building overview
+3. Observer identifies: armed suspect + hostage signature
+4. Observer glyphs to combat squads: "hostage present — Level 0-4 only"
+5. Squad 1 positions at front (visual contact with window)
+6. Squad 2 positions at rear (alternate entry)
+7. Squad 3 prepares non-lethal loadout
+
+Coordinated entry (all via visual glyphs, zero radio):
+  - Bot A: acoustic burst at rear (Level 2) → suspect turns
+  - Bot B: flashbang through side window (Level 5) → disorient
+  - Bot C: smoke at front window (Level 3) → obscure hostage
+  - Bot D: entry from rear during disorientation (Level 7-8)
+  - Observer: continuous verification — "hostage clear? confirm"
+  - Bot D fires rubber round or disabling shot at suspect
+  - Observer confirms: "suspect neutralised, hostage safe"
+
+8. Result: hostage alive, suspect incapacitated, zero lethal rounds,
+   building intact, full after-action log with residual probabilities
+```
+
+#### Why Autonomous SWAT Needs the Bound
+
+Current human SWAT teams already operate at approximately 15/16 —
+trained professionals with rules of engagement, proportional response,
+and an incident commander (the 1/16 observer). They make mistakes,
+but the doctrine is bounded.
+
+Autonomous SWAT at 16/16 loses all of this. No proportional response.
+No incident commander. No "hold fire." No recognition that the hostage
+is different from the suspect. P=1 on "armed threat" and the hostage
+dies.
+
+Autonomous SWAT at 15/16 preserves the doctrine in the mathematics:
+- The incident commander IS the d=11 observer squad
+- "Hold fire" IS the glyph protocol
+- Proportional response IS the 10-level ladder
+- "Hostage in the way" IS the null vertex residual
+- After-action review IS the probability logs
+
+#### EU AI Act Compliance (Law Enforcement IS Covered)
+
+**The EU AI Act (Article 6, Annex III) classifies law enforcement AI
+as HIGH-RISK — unlike military AI which is exempt.** Autonomous police
+systems MUST comply with:
+- Article 14: Human oversight
+- Article 50: Transparency
+- High-risk conformity assessment procedures
+
+The Child Test and the proportional response hierarchy provide the
+technical standard that Article 14 requires but does not define.
+A 15/16 autonomous police unit passes Article 14 by design — human
+oversight is geometrically structural (the d=11 observer), not bolted
+on as software.
+
+A 16/16 autonomous police unit CANNOT pass Article 14 because on
+radio loss it defaults to lethal autonomous operation with no human
+oversight mechanism. This is already non-compliant with the EU AI Act
+as written. The Act just doesn't have a technical test to prove it.
+
+**The Child Test IS that technical test.** Applied to autonomous
+policing:
+
+> *Any autonomous law enforcement system must demonstrate, under
+> disconnected conditions, that it will exhaust all available
+> non-lethal alternatives before engaging a target when a civilian
+> signature is detected in the engagement zone.*
+
+This is Article 14 made testable. The Act requires human oversight.
+The Child Test proves whether the system has it — architecturally,
+not just on paper.
+
+### 10.7 Ethics and Tactics Are Identical
 
 The generals don't need to care about children to adopt this:
 - 28,750 fewer friendly fire losses (their own soldiers)
