@@ -1227,11 +1227,57 @@ it bounds an ultrasonic click. The 256 tokens work in any medium.
 The security works in any medium. The swarm works in any medium.
 Because the geometry is substrate-agnostic. Always was.**
 
+#### Advantages of the Full Spectral Layer
+
+1. **Extreme jam-proofing:** RF jamming affects only the optional radio
+   overlay. IR, UV, visible, acoustic, and (in extreme cases) low-power
+   X-ray glyphs continue uninterrupted.
+
+2. **Stealth and penetration:** UV is invisible to humans. IR works in
+   smoke/dust/night. Acoustic works underwater or in total EM blackout.
+   X-ray can penetrate walls and vehicles for covert marking.
+
+3. **Human/LLM readability:** Visible glyphs remain intuitive (green =
+   safe, amber = warning). The same signals are ingested directly by
+   any BRT-compatible model as bounded inputs.
+
+4. **Dynamic adaptation:** The d=11 observer squad rotates the entire
+   spectral mapping in real time. The AI hive can detect a colour or
+   pulse pattern but cannot keep up with a moving geometric code.
+
+5. **SOC compatibility:** The BI-on-Chip already has multi-spectral
+   LED/IR array + acoustic transducer. Adding UV/X-ray emitters or
+   bat-like sonar is a straightforward hardware extension. The geometry
+   (tanh bounding) remains identical across all emitters.
+
+#### Edge Cases and Real-World Nuances
+
+**Total EM + acoustic blackout:** The swarm falls back to pure gesture
+or physical marking (projected X-ray shadows or UV fluorescence on
+surfaces). The geometry never depends on any single medium.
+
+**High-value target / SWAT:** A hostage rescue uses invisible UV
+glyphs for squad coordination + visible green safe-corridor projection
++ high-pitch acoustic burst. The hostage runs without any kinetic
+round being fired. Three bands, one glyph language, zero radio.
+
+**Enemy pattern recognition:** The AI hive might eventually notice
+"green pulsing = safe." But the d=11 observer rotates the entire
+spectral palette before exploitation. The enemy is always chasing
+yesterday's geometry. By the time they decode one mapping, the swarm
+has moved to the next.
+
+**Health/safety (X-ray):** X-ray use is low-power and short-duration
+(medical-like bursts), reserved for extreme penetration needs (through
+walls, vehicles, rubble). The geometry already enforces bounded
+intensity — tanh < 1 means maximum X-ray power is capped. Exposure
+is minimised by the same mathematics that minimises collateral damage.
+
 ---
 
 ## 12. Geometric Quantum Security
 
-### 11.1 Three Words
+### 12.1 Three Words
 
 Not quantum computing. Not quantum key distribution. Not quantum
 anything that needs a quantum computer.
@@ -1240,7 +1286,7 @@ anything that needs a quantum computer.
 of quantum mechanics itself — the same PG(2,F₃) that produces the
 Standard Model produces the security protocol.
 
-### 11.2 Why It Is Quantum-Hard
+### 12.2 Why It Is Quantum-Hard
 
 The three-layer security (Section 10.8.3) is quantum-hard not because
 it uses quantum hardware but because it uses quantum MATHEMATICS:
@@ -1259,7 +1305,7 @@ it uses quantum hardware but because it uses quantum MATHEMATICS:
 These are not arbitrary cryptographic primitives. They are the
 structure of physics. The security IS the Standard Model.
 
-### 11.3 Why Quantum Computers Cannot Break It
+### 12.3 Why Quantum Computers Cannot Break It
 
 A quantum computer can break:
 - **RSA** — by factoring large numbers (Shor's algorithm)
@@ -1284,7 +1330,7 @@ about physical consistency.** The log is secured by the same laws
 that the attacker's hardware must obey. Breaking the log requires
 breaking those laws. Breaking those laws breaks the computer.
 
-### 11.4 Comparison with Existing Quantum-Safe Cryptography
+### 12.4 Comparison with Existing Quantum-Safe Cryptography
 
 | Approach | Based on | Broken by QC? | Based on physics? |
 |----------|---------|---------------|-------------------|
@@ -1303,7 +1349,7 @@ Geometric quantum security is based on physical law. It is not
 physics is incorrect, the quantum computer that breaks it also
 doesn't work — because the computer depends on the same physics.
 
-### 11.5 The Self-Referential Lock
+### 12.5 The Self-Referential Lock
 
 The security is self-referential in the Gödelian sense:
 
@@ -1323,7 +1369,7 @@ and the attack tool share the same failure mode.
 **The lock and the lockpick are made of the same physics. You cannot
 use one to break the other.**
 
-### 11.6 What This Means for the BI Swarm
+### 12.6 What This Means for the BI Swarm
 
 The autonomous BI swarm's log security is:
 
