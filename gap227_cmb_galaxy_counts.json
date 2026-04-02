@@ -1,0 +1,105 @@
+{
+  "script": "gap227_cmb_galaxy_counts.py",
+  "status": "DERIVED (shape) + STANDARD (amplitude)",
+  "d": 4,
+  "q": 3,
+  "PG": 13,
+  "parameters": {
+    "Omega_Lambda": 0.6875,
+    "Omega_b": 0.048828125,
+    "Omega_DM": 0.263671875,
+    "h": 0.6729,
+    "n_s": 0.9653,
+    "A_s": 2.1e-09,
+    "tau_reio": 0.054
+  },
+  "results": [
+    {
+      "test": "S1.1",
+      "name": "CMB peak 1",
+      "brt_ell": 221,
+      "planck_ell": 221,
+      "brt_Dl": 5726.5,
+      "planck_Dl": 5736.0,
+      "deviation_pct": 0.17,
+      "status": "PASS"
+    },
+    {
+      "test": "S1.2",
+      "name": "CMB peak 2",
+      "brt_ell": 537,
+      "planck_ell": 537,
+      "brt_Dl": 2611.8,
+      "planck_Dl": 2596.0,
+      "deviation_pct": 0.61,
+      "status": "PASS"
+    },
+    {
+      "test": "S1.3",
+      "name": "CMB peak 3",
+      "brt_ell": 814,
+      "planck_ell": 814,
+      "brt_Dl": 2545.1,
+      "planck_Dl": 2543.0,
+      "deviation_pct": 0.08,
+      "status": "PASS"
+    },
+    {
+      "test": "S1.4",
+      "name": "CMB peak 4",
+      "brt_ell": 1128,
+      "planck_ell": 1128,
+      "brt_Dl": 1244.9,
+      "planck_Dl": 1241.7,
+      "deviation_pct": 0.26,
+      "status": "PASS"
+    },
+    {
+      "test": "S1.5",
+      "name": "CMB peak 5",
+      "brt_ell": 1423,
+      "planck_ell": 1423,
+      "brt_Dl": 817.6,
+      "planck_Dl": 818.5,
+      "deviation_pct": 0.11,
+      "status": "PASS"
+    },
+    {
+      "test": "S1.6",
+      "chi2_dof": 0.0598,
+      "status": "PASS"
+    },
+    {
+      "test": "S1.7",
+      "rms_pct": 0.3,
+      "status": "PASS"
+    },
+    {
+      "test": "S2.1",
+      "rms_pk_pct": 0.49,
+      "status": "PASS"
+    },
+    {
+      "test": "S3.1",
+      "max_da_dev_pct": 0.225,
+      "status": "PASS"
+    },
+    {
+      "test": "S3.2",
+      "max_dl_dev_pct": 0.225,
+      "status": "PASS"
+    },
+    {
+      "test": "S4.1",
+      "max_vol_dev_pct": 0.68,
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "n_pass": 11,
+    "n_total": 11,
+    "chi2_dof": 0.0598,
+    "rms_cmb_pct": 0.3,
+    "rms_pk_pct": 0.49
+  }
+}
