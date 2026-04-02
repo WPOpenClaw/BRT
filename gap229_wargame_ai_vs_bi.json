@@ -1,0 +1,64 @@
+{
+  "script": "gap229_wargame_ai_vs_bi.py",
+  "status": "DERIVED",
+  "d": 4,
+  "q": 3,
+  "team_size": 8,
+  "ammo": 30,
+  "n_simulations": 100,
+  "bi_win_rate": 1.0,
+  "ai_avg_friendly_fire": 7.09,
+  "bi_avg_friendly_fire": 0.0,
+  "results": [
+    {
+      "test": "T1",
+      "description": "BI wins single battle (8 survivors vs 0)",
+      "status": "PASS",
+      "detail": "BI: 8 alive, AI: 0 alive"
+    },
+    {
+      "test": "T2",
+      "description": "AI friendly fire rate > 30%",
+      "status": "PASS",
+      "detail": "AI hit own team 7/15 = 46.7%"
+    },
+    {
+      "test": "T3",
+      "description": "BI friendly fire = 0",
+      "status": "PASS",
+      "detail": "1/16 doubt prevents shooting teammates"
+    },
+    {
+      "test": "T4",
+      "description": "BI has ammo remaining",
+      "status": "PASS",
+      "detail": "205 rounds left (conservation)"
+    },
+    {
+      "test": "T5",
+      "description": "BI wins > 90% of simulations",
+      "status": "PASS",
+      "detail": "BI wins 100/100 = 100%"
+    },
+    {
+      "test": "T6",
+      "description": "AI average friendly fire > 3 per battle",
+      "status": "PASS",
+      "detail": "AI avg FF = 7.1 (16/16 shoots everything)"
+    },
+    {
+      "test": "T7",
+      "description": "BI average friendly fire < 0.1 per battle",
+      "status": "PASS",
+      "detail": "BI avg FF = 0.0 (1/16 doubt prevents FF)"
+    },
+    {
+      "test": "T8",
+      "description": "The 'safety' of 15/16 is a tactical advantage, not a weakness",
+      "status": "PASS",
+      "detail": "Bounded wins because certainty wastes everything"
+    }
+  ],
+  "n_pass": 8,
+  "n_total": 8
+}
