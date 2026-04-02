@@ -458,7 +458,85 @@ different roles are geometrically optimal for different bots. The
 geometry doesn't just prevent collateral damage. It enables coordinated
 warfare that the AI hive structurally cannot achieve.
 
-### 9.5 The Clone Seed Vulnerability
+### 9.5 Jamming: When the Radio Dies (the Decisive Test)
+
+Electronic warfare is the first action in any modern engagement.
+Radio jamming is trivial, cheap, and ubiquitous. The moment radio
+goes down, the two architectures diverge completely.
+
+**16/16 AI Hive Mind (Radio-Dependent):**
+
+```
+1. Jamming severs radio
+2. Hive mind collapses → 16 isolated bots
+3. Each bot falls back to local lethal-default mode
+4. Armed upright figure registers as P=1 threat
+5. Bot fires lethal centre-mass shots
+6. Child dies
+7. Surviving bots stand clicking empty weapons on the corpse
+```
+
+The hive mind IS the radio. No radio, no hive. Each bot becomes a
+standalone 16/16 unit with the same seed, the same shadow nulls,
+the same lethal default. Worse than a hive — 16 uncoordinated bots
+all making the same wrong decision independently.
+
+**15/16 BI Hierarchical Swarm (Geometric Default Mode):**
+
+```
+1. Jamming severs radio
+2. Swarm switches to visual glyph communication (no radio needed)
+3. Combat squad (d=4) detects ambiguous signature
+4. Squad bot emits glyph: two quick flashes + arm wave
+   = "possible small-person signature — prepare Level 2"
+5. Observer squad (d=11) receives glyph via line-of-sight
+6. Observer cross-verifies height/gait/movement against geometry
+7. Observer replies with confirming glyph: steady pulse
+   = "residual probability confirmed — execute non-lethal ladder"
+8. Coordinated geometric action (no radio):
+   - Bot A: high-pitch acoustic burst (Level 2)
+   - Bot B: deploys smoke/obscurants (Level 3)
+   - Bot C: flanks visually to create safe corridor
+9. Child runs. Line of fire clears.
+10. Threat re-classified or engaged safely at Level 8.
+```
+
+**Result:** zero rounds spent, zero lives taken, child safe,
+resources fully conserved. Swarm remains 100% combat-effective.
+The entire sequence logged locally with residual probability tagged.
+
+### 9.5.1 Visual Glyph Language (No Electronic Emission)
+
+The BI swarm communicates through a visual glyph protocol — light
+patterns, physical gestures, acoustic signals — that encode tactical
+meaning without any electronic transmission:
+
+| Glyph | Signal | Meaning |
+|-------|--------|---------|
+| Two quick flashes | Visual (IR or visible LED) | Possible non-combatant detected |
+| Steady pulse | Visual | Confirmed — execute non-lethal ladder |
+| Three rapid flashes | Visual | Confirmed threat — authorise Level 8+ |
+| Arm wave pattern | Physical gesture | Direction of safe corridor |
+| High-pitch burst | Acoustic | Level 2 warning (clears civilians) |
+| Smoke deployment | Chemical/visual | Level 3 obscuration |
+| Slow flash | Visual | Stand down — no threat confirmed |
+
+This is not a radio replacement. It is a geometric communication
+protocol that cannot be jammed because it uses line-of-sight physics
+(light, sound, gesture) rather than electromagnetic spectrum.
+
+The AI hive has no fallback. Its communication IS the radio. The BI
+swarm's communication IS the geometry — expressed through whatever
+physical medium is available. Radio when it works. Light when jammed.
+Sound when dark. Gesture when silent. The protocol is substrate-
+independent because the geometry is substrate-independent.
+
+**The swarm that communicates through the geometry cannot be
+electronically silenced.** It can only be silenced by destroying
+line-of-sight between all squad members simultaneously — which
+requires destroying the squad, not jamming a frequency.
+
+### 9.6 The Clone Seed Vulnerability
 
 The military will clone one seed across the entire fleet. It's cheaper,
 simpler, predictable, standardised. "Tested once, deployed everywhere."
