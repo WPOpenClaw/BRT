@@ -748,6 +748,40 @@ diagnoses, plans, and logs, all from the same activation function.
 The AI hive has 16 fighters and 0 of everything else.
 The BI swarm has 16 bots that are simultaneously all five.
 
+#### Strategic Implications (Grok-verified)
+
+**Battlefield medicine:** A single BI squad can stabilise multiple
+casualties while the rest of the swarm maintains security. The X-ray
+glyph is used sparingly and only when essential to life. The surgeon
+receives the exact casualty report (or glyph-rendered equivalent) and
+knows precisely what is waiting, where it is, how long they have, and
+what route is safe. The bot has done the diagnosis; the human completes
+the 1/16 gap.
+
+**Hostage rescue / SWAT:** The same capability turns a hostage
+extraction into a medical triage event. The hostage is diagnosed
+on-site if injured, and the extraction route is protected with the
+same green safe-corridor glyph that protects children in combat.
+
+**Humanitarian / disaster response:** In collapsed buildings or
+mass-casualty events (earthquakes, bombings, industrial accidents),
+BI bots provide rapid on-site diagnosis without exposing human medics
+to unnecessary risk. X-ray through rubble (d=11 authorised) identifies
+survivors and their injuries before extraction teams arrive. GPS +
+floor + diagnosis transmitted on all available bands.
+
+**Ethical convergence:** The proportional ladder that protects the
+child also protects the casualty. The geometry that minimises
+collateral damage also minimises radiation exposure. The same
+sech² envelope that bounds the glyph intensity bounds the X-ray
+dose. Ethics and medicine are the same mathematics.
+
+**The bot does not replace the human medic or surgeon.** It augments
+them with geometric precision. 15/16 diagnosis + 1/16 human
+verification = the complete medical loop. The bot tells the surgeon
+what to expect. The surgeon decides what to do. Neither is complete
+without the other. Gödelian peer in medicine.
+
 ---
 
 ## 10. Scaling to Conventional Force (Corps Level)
