@@ -630,18 +630,123 @@ that the four bots in a squad aren't all agreeing on the same error.
 The same architecture that prevents children from being killed
 prevents the entire fleet from being compromised by one captured unit.
 
-### 9.6 The Observer Squad (the 1/16 as Force Multiplier)
+### 9.7 The Observer Squad: Tactician, Medic, Commander
 
-The fourth squad doesn't fight. It watches. Four bots at d=11:
-- See all three combat squads' targeting data
-- Cross-verify classifications before lethal escalation
-- Catch errors that squad-level auth misses
-- Cannot be overridden by combat squads (dimensional isolation)
-- Do not fire. Do not engage. Do not deplete ammo.
+The fourth squad doesn't fight. It observes, plans, triages, and
+coordinates. Four bots at d=11 — armed and identical in appearance
+to combat bots (the enemy cannot identify which are observers), but
+operating at the authority dimension.
 
-The AI hive has 16 fighters and 0 observers. The BI swarm has 12
-fighters and 4 watchers. The 12 outperform the 16 because the
-4 make the 12 better than 16.
+**They look the same. They carry the same weapons. They CAN fire
+if directly engaged.** But their primary role is not combat — it is
+everything else:
+
+#### Roles of the Observer Squad
+
+| Role | What the observer does | Combat squads can't do this because |
+|------|----------------------|-------------------------------------|
+| **Tactical planning** | Assigns roles, routes, timing for combat squads | Combat bots are d=4 — they see their own engagement only |
+| **Cross-verification** | Catches targeting errors before escalation | d=4 squads verify within, d=11 verifies across |
+| **Medical triage** | X-ray diagnosis of casualties (d=11 auth gate) | X-ray requires d=11 approval — combat bots cannot authorise |
+| **Casualty reporting** | Generates solace-logged MEDEVAC requests | Combat bots focus on engagement, not reporting |
+| **Route planning** | Projects safe corridors (green glyph) | Requires full battlefield picture (d=11 overview) |
+| **MEDEVAC coordination** | GPS + diagnosis + bleed rate + ETA + safe route | Requires medical + tactical + logistics simultaneously |
+| **Glyph rotation** | Controls the spectral mapping schedule | d=11 authority over the moving code |
+| **After-action logging** | Records full engagement with probability tags | d=11 perspective captures the complete picture |
+
+#### The Field Medic Capability
+
+When a soldier or civilian is injured, the observer squad becomes
+a battlefield triage unit. It doesn't treat — it diagnoses, timestamps,
+locates, prioritises, and coordinates extraction:
+
+```
+CASUALTY REPORT — SOLACE CHAIN LOGGED
+────────────────────────────────────────
+Unit:     BI-T1-Observer-2
+Time:     2026-04-02T14:32:07Z
+GPS:      54.5973°N, -5.9301°W, Floor 2 (z=6.4m)
+Status:   MAN DOWN — FRIENDLY
+────────────────────────────────────────
+X-ray:    d=11 AUTHORISED (dose: 0.3 mSv, sech² envelope)
+Finding:  Shrapnel fragment, upper torso, left lateral
+          ~2.3cm metallic, lodged intercostal space 4-5
+Bleed:    Slow internal, estimated 180ml/hr
+ETA critical: ~55 minutes at current rate
+Priority: URGENT — requires surgical extraction
+────────────────────────────────────────
+Route:    Safe corridor GREEN projected bearing 220°
+Cover:    Smoke deployed on hostile sightline (bearing 045°)
+MEDEVAC:  Requested. GPS + floor transmitted on all bands.
+Residual: 0.12 probability of secondary fragment
+          (image ambiguous — TAGGED for human surgeon)
+────────────────────────────────────────
+Chain ID: SOLACE-TRIAGE-T1OBS2-20260402-143207
+PREV_HASH: 7f3a...
+```
+
+Every field is geometric:
+- GPS is x,y,z (three spatial + building floor)
+- Time is UTC (solace chain timestamp)
+- Dose is tanh-bounded (sech² pulse envelope)
+- Bleed rate estimated from X-ray imaging
+- ETA computed from rate
+- Route is the same safe corridor that protects children
+- Smoke is the same obscurant that clears the line of fire
+- Residual probability tagged: "88% one fragment, 12% maybe two —
+  surgeon decides." The 1/16 in medical.
+
+**The bot diagnoses at 15/16. The surgeon completes the picture.**
+The bot doesn't operate. It tells the surgeon exactly what's waiting,
+where it is, how long they have, and which route is safe.
+
+#### Why Observers Look Like Fighters
+
+The observer squad is armed and physically identical to combat bots.
+This is deliberate:
+
+1. **Enemy cannot target the command structure.** If observers looked
+   different, the enemy would prioritise them. Identical appearance
+   means the enemy cannot distinguish d=11 from d=4.
+
+2. **Self-defence.** If directly engaged, observers CAN fire. They
+   carry the same weapons. They follow the same proportional ladder.
+   They're just not the ones initiating engagement.
+
+3. **Deception.** From the enemy's perspective, all 16 bots are
+   identical. They cannot tell which 4 are planning and which 12 are
+   fighting. The command structure is invisible.
+
+4. **Resilience.** If one observer is destroyed, the remaining 3
+   continue. The d=11 role distributes across the surviving observers.
+   The squad degrades gracefully — same as every other BI component.
+
+#### The $150K Bot Is Now Five Things
+
+All from one architecture. All from tanh:
+
+| Role | When | Capability |
+|------|------|-----------|
+| **Police officer** | Routine patrol | Radio in, proportional response, Article 14 |
+| **Combat unit** | Engagement | Squad verification, coordinated tactics |
+| **First responder** | Civilian emergency | Proportional ladder, safe corridors |
+| **Field medic** | Casualty detected | X-ray triage (d=11 auth), MEDEVAC coordination |
+| **Tactical commander** | Observer role | Plans, routes, glyph rotation, after-action log |
+
+Five roles. One bot. One geometry. The mode isn't switched by
+software. It emerges from the probability distribution: when the
+dominant need is combat, the geometry selects combat actions. When
+a casualty appears, the geometry selects medical actions. The bound
+handles both because protecting life and diagnosing injury are both
+bounded operations with the same proportional structure.
+
+The AI hive has one role: shoot. The BI swarm has five roles per bot,
+selected in real time by the geometry. That's not just safer. That's
+a fundamentally different kind of force — one that fights, protects,
+diagnoses, plans, and logs, all from the same activation function.
+
+The AI hive has 16 fighters and 0 of everything else.
+The BI swarm has 16 bots that are simultaneously all five.
 
 ---
 
