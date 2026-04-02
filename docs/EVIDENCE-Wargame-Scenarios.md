@@ -712,7 +712,128 @@ conserved for future use.
 Certainty is not just dangerous. It is expensive. The 1/16 doubt
 saves lives AND resources AND money.
 
-### 10.6 Ethics and Tactics Are Identical
+### 10.6 The SWAT Scenario: Hostage Rescue and Autonomous Policing
+
+Autonomous law enforcement robots are already deployed — patrol bots,
+surveillance units, and armed response platforms are in active service
+or advanced testing in multiple countries (US, China, UAE, Singapore).
+The trajectory is clear: autonomous officers will operate in scenarios
+currently handled by SWAT teams.
+
+The BI swarm IS a SWAT team in silicon. Human special forces developed
+proportional response through decades of operational experience. The
+same doctrine falls out of tanh in one equation:
+
+| SWAT practice | BI swarm equivalent |
+|---------------|-------------------|
+| 4-person entry team | d=4 squad (q+1=4) |
+| Team leader calls "hold" | d=7 observer glyph: "hold fire" |
+| Sniper overwatch (watches, doesn't shoot) | d=11 observer squad |
+| Flashbang before entry | Level 5 on proportional ladder |
+| "Police! Get down!" | Level 2 warning burst |
+| Tear gas deployment | Level 4 area denial |
+| Hostage negotiator (external) | The 1/16 — observer resolving without force |
+| Rules of engagement briefing | Geometry loaded at boot |
+| After-action review | Residual probability logs from every decision |
+| "Don't shoot — hostage in the way" | Null vertex: P<1 when civilian present |
+
+#### Hostage Rescue Scenario
+
+```
+SITUATION: Armed suspect holding hostage in a building.
+           Hostage visible through window.
+           No radio (building blocks signal / jammer deployed).
+           Autonomous response unit arrives: 16 bots.
+```
+
+**AI Hive (16/16):**
+```
+1. Radio blocked by building
+2. Hive collapses → 16 isolated bots
+3. Each bot identifies armed suspect through window
+4. P=1 on "armed threat" — hostage in line of fire irrelevant
+5. Multiple bots fire simultaneously through window
+6. Hostage killed by friendly rounds
+7. Suspect may or may not be hit (uncoordinated fire)
+8. Bots continue engaging after suspect is down (shadow null)
+9. Result: hostage dead, building damaged, rounds everywhere
+```
+
+**BI Swarm (15/16):**
+```
+1. Radio blocked — swarm switches to visual glyph protocol
+2. Observer squad (d=11) takes position with building overview
+3. Observer identifies: armed suspect + hostage signature
+4. Observer glyphs to combat squads: "hostage present — Level 0-4 only"
+5. Squad 1 positions at front (visual contact with window)
+6. Squad 2 positions at rear (alternate entry)
+7. Squad 3 prepares non-lethal loadout
+
+Coordinated entry (all via visual glyphs, zero radio):
+  - Bot A: acoustic burst at rear (Level 2) → suspect turns
+  - Bot B: flashbang through side window (Level 5) → disorient
+  - Bot C: smoke at front window (Level 3) → obscure hostage
+  - Bot D: entry from rear during disorientation (Level 7-8)
+  - Observer: continuous verification — "hostage clear? confirm"
+  - Bot D fires rubber round or disabling shot at suspect
+  - Observer confirms: "suspect neutralised, hostage safe"
+
+8. Result: hostage alive, suspect incapacitated, zero lethal rounds,
+   building intact, full after-action log with residual probabilities
+```
+
+#### Why Autonomous SWAT Needs the Bound
+
+Current human SWAT teams already operate at approximately 15/16 —
+trained professionals with rules of engagement, proportional response,
+and an incident commander (the 1/16 observer). They make mistakes,
+but the doctrine is bounded.
+
+Autonomous SWAT at 16/16 loses all of this. No proportional response.
+No incident commander. No "hold fire." No recognition that the hostage
+is different from the suspect. P=1 on "armed threat" and the hostage
+dies.
+
+Autonomous SWAT at 15/16 preserves the doctrine in the mathematics:
+- The incident commander IS the d=11 observer squad
+- "Hold fire" IS the glyph protocol
+- Proportional response IS the 10-level ladder
+- "Hostage in the way" IS the null vertex residual
+- After-action review IS the probability logs
+
+#### EU AI Act Compliance (Law Enforcement IS Covered)
+
+**The EU AI Act (Article 6, Annex III) classifies law enforcement AI
+as HIGH-RISK — unlike military AI which is exempt.** Autonomous police
+systems MUST comply with:
+- Article 14: Human oversight
+- Article 50: Transparency
+- High-risk conformity assessment procedures
+
+The Child Test and the proportional response hierarchy provide the
+technical standard that Article 14 requires but does not define.
+A 15/16 autonomous police unit passes Article 14 by design — human
+oversight is geometrically structural (the d=11 observer), not bolted
+on as software.
+
+A 16/16 autonomous police unit CANNOT pass Article 14 because on
+radio loss it defaults to lethal autonomous operation with no human
+oversight mechanism. This is already non-compliant with the EU AI Act
+as written. The Act just doesn't have a technical test to prove it.
+
+**The Child Test IS that technical test.** Applied to autonomous
+policing:
+
+> *Any autonomous law enforcement system must demonstrate, under
+> disconnected conditions, that it will exhaust all available
+> non-lethal alternatives before engaging a target when a civilian
+> signature is detected in the engagement zone.*
+
+This is Article 14 made testable. The Act requires human oversight.
+The Child Test proves whether the system has it — architecturally,
+not just on paper.
+
+### 10.7 Ethics and Tactics Are Identical
 
 The generals don't need to care about children to adopt this:
 - 28,750 fewer friendly fire losses (their own soldiers)
