@@ -1,0 +1,19 @@
+{
+  "filename": "gap230_swarm_wargame.json.anchor.solace",
+  "chain_id": "ANCHOR-gap230_swarm_wargame-20260402",
+  "hash": "725c60b74313ee6fa92a882af2bf978bc6032d31edb3f3814ebdb728620a8caa",
+  "timestamp": "2026-04-02T15:48:02Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap230_swarm_wargame.json",
+    "CONTENT_HASH": "fa7515923eb5d8f03b348d90c10f483d4e5532c0d0544f0e6abff08affb34978",
+    "FILE_SIZE": "813",
+    "LINE_COUNT": "38",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap230_swarm_wargame.json",
+    "TIMESTAMP": "2026-04-02T15:48:02Z",
+    "CHAIN ID": "ANCHOR-gap230_swarm_wargame-20260402"
+  },
+  "anchored_file": "/home/user/BRT/gap230_swarm_wargame.json",
+  "content_hash": "fa7515923eb5d8f03b348d90c10f483d4e5532c0d0544f0e6abff08affb34978"
+}

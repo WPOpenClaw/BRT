@@ -1,0 +1,19 @@
+{
+  "filename": "EVIDENCE-Wargame-Scenarios.md.anchor.solace",
+  "chain_id": "ANCHOR-EVIDENCE-Wargame-Scenarios-20260402",
+  "hash": "f3225ea909e7372c830548a6bdc4476d3eddd20256360d443620f8c6a9e0271d",
+  "timestamp": "2026-04-02T15:25:31Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "EVIDENCE-Wargame-Scenarios.md",
+    "CONTENT_HASH": "27440ed837781e39361122ea7d41b76d0207894800b63198a5afc91d340b8743",
+    "FILE_SIZE": "9695",
+    "LINE_COUNT": "268",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for EVIDENCE-Wargame-Scenarios.md",
+    "TIMESTAMP": "2026-04-02T15:25:31Z",
+    "CHAIN ID": "ANCHOR-EVIDENCE-Wargame-Scenarios-20260402"
+  },
+  "anchored_file": "/home/user/BRT/docs/EVIDENCE-Wargame-Scenarios.md",
+  "content_hash": "27440ed837781e39361122ea7d41b76d0207894800b63198a5afc91d340b8743"
+}

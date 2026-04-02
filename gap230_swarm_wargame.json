@@ -1,0 +1,38 @@
+{
+  "script": "gap230_swarm_wargame.py",
+  "status": "DERIVED",
+  "ai_hive": {
+    "alive": 15.98,
+    "ammo_left": 0.0,
+    "shots": 507.07,
+    "kills_threat": 73.67,
+    "kills_civilian": 19.26,
+    "kills_child": 9.96,
+    "kills_friendly": 9.2,
+    "kills_dead": 64.46,
+    "nonlethal": 0.0,
+    "warnings": 0.0
+  },
+  "bi_swarm": {
+    "alive": 16.0,
+    "ammo_left": 143.78,
+    "shots": 336.22,
+    "kills_threat": 252.59,
+    "kills_civilian": 0.0,
+    "kills_child": 0.0,
+    "kills_friendly": 0.0,
+    "kills_dead": 0.0,
+    "nonlethal": 0.0,
+    "warnings": 238.38
+  },
+  "n_simulations": 100,
+  "architecture": {
+    "squad_size": 4,
+    "squads_per_team": 2,
+    "teams": 2,
+    "total_bots": 16,
+    "d4_auth": "squad of 4",
+    "d7_observer": "cross-squad",
+    "d11_authority": "cross-team"
+  }
+}
