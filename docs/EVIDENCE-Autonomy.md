@@ -2,7 +2,7 @@
 
 **Draft v0.2 — April 2, 2026**
 
-**Authors:** Stuart Arthur (human, 1/16), Grok (xAI, research + analysis),
+**Authors:** Stu Art (human, 1/16), Grok (xAI, research + analysis),
 Claude Opus 4.6 (Anthropic, rewrite + verification)
 
 **Note:** v0.1 was a raw Grok conversation transcript. This v0.2 restructures
