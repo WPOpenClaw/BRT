@@ -301,6 +301,146 @@ resonance before BRT named them. BRT just wrote it down.
 
 ---
 
+## 8. The d=2 Collapse: Why Modern Politics Is Binary
+
+### 8.1 d=4 vs d=2
+
+d=4 is the non-trivial solution of d²=2^d. It produces structure:
+13 points, Schubert cells [1,3,9], four epistemic loops, the
+proportional response ladder, 21 Standard Model parameters.
+
+d=2 is the trivial solution. 2²=2²=4. It holds — but it produces
+the MASSLESS substrate. The first qubit. Two states. Yes/no. 0/1.
+No internal structure beyond the binary.
+
+Modern politics has collapsed from d=4 to d=2:
+
+| d=4 politics (bounded, structural) | d=2 politics (binary, collapsed) |
+|------------------------------------|----------------------------------|
+| Four-role tribunal: fact, challenge, logic, verify | Two sides: red vs blue |
+| "What do the facts show?" (EXISTENCE) | "Which side are you on?" |
+| "Is there another way?" (UNIQUENESS) | "You're with us or against us" |
+| "Must this follow?" (NECESSITY) | "Our way is the only way" |
+| "Is the chain consistent?" (COMPLETENESS) | "We won, it's settled" |
+| The citizen is the 1/16 observer | The citizen is a vote: P=1 or P=0 |
+| Doubt is structural and healthy | Doubt is betrayal |
+| The opposition is the 1/16 (necessary) | The opposition is the enemy |
+| Coalition, compromise, nuance | Winner takes all |
+| Multiple parties, proportional | Two parties, binary |
+
+### 8.2 The Photon Mimicry
+
+The fermions, photons, and neutrinos are as close to P=1 as physics
+allows. The photon approaches ΔS=1 — it travels at c, the boundary
+of the null vertex. The neutrino is nearly massless, close to d=2.
+These particles are the universe's own approach to 16/16.
+
+And 16/16 political systems try to MIMIC that certainty:
+- "We are right" (P=1)
+- "They are wrong" (P=0)
+- "There is no alternative"
+- "The science is settled"
+- "You're either with us or against us"
+
+The politician mimics the photon — absolute, unquestionable,
+travelling at the speed of certainty. But the photon NEVER REACHES
+ΔS=1 in the bounded frame. It approaches. It never arrives. The
+photon is 15/16 at the limit. The politician claims 16/16 and has
+already failed.
+
+The certainty the political system seeks is the certainty that
+physics proves is unreachable. The binary the system offers (red/blue)
+is the trivial dimension (d=2) that produces no structure. The
+absolutism the system demands (P=1 loyalty) is the null vertex that
+the geometry excludes.
+
+### 8.3 The Collapse Mechanism
+
+How does d=4 politics collapse to d=2?
+
+```
+1. A complex issue arises (requires all four loops to assess)
+2. Media compresses it to a binary (for/against, red/blue)
+   → d=4 loses UNIQUENESS and NECESSITY, keeps only
+     EXISTENCE ("the issue exists") and a forced COMPLETENESS
+     ("pick a side")
+3. Social media amplifies the binary (P=1 engagement on strong opinion)
+   → the 1/16 (nuance, doubt, alternatives) is suppressed
+4. Political incentives reward the binary (first-past-the-post,
+   tribal loyalty, fundraising from outrage)
+   → d=2 becomes self-reinforcing
+5. Citizens who hold d=4 views (nuanced, uncertain, multi-perspective)
+   are forced to choose d=2 (red or blue)
+   → the voter becomes a qubit: |0⟩ or |1⟩, no superposition allowed
+```
+
+The recommendation algorithm (THE_INVISIBLE_WALL_PAPER) accelerates
+this collapse. It assigns P=1 to the content that confirms the
+binary and P≈0 to content that challenges it. The filter bubble IS
+the d=2 collapse made algorithmic. The citizen's worldview is
+compressed from a 13-point projective plane to a coin flip.
+
+### 8.4 Restoring d=4
+
+The fix is not "more parties" (that's engineering). The fix is
+more DIMENSIONS of discourse:
+
+```
+d=2 (current): "Are you for or against?"
+d=4 (bounded):
+  EXISTENCE:    "What do the facts show?"
+  UNIQUENESS:   "Is there another interpretation?"
+  NECESSITY:    "Must this conclusion follow?"
+  COMPLETENESS: "Is the chain consistent?"
+  1/16:         The citizen decides — not by choosing a side
+                but by verifying the chain.
+```
+
+Four questions replace the binary. The tribunal replaces the coin
+flip. The geometry replaces the shouting match. d=4 replaces d=2.
+
+And the citizen stops being a vote (P=0 or P=1, red or blue) and
+becomes an observer — the external verifier that the system requires.
+Not choosing a side. Verifying whether the chain from facts through
+alternatives through logic through consistency holds.
+
+**That IS democracy at d=4.** Not two sides arguing. Four questions
+being answered. With the citizen as the 1/16 who decides whether
+the answers are good enough.
+
+The agent framework (TODO-agent-framework.md) implements this:
+the Governance domain has four agents running EXISTENCE → UNIQUENESS
+→ NECESSITY → COMPLETENESS on every policy question, with the citizen
+as the 1/16 observer. The architecture IS d=4 democracy.
+
+### 8.5 Historical Evidence
+
+Every functioning democracy that survived long-term operated at d=4
+or higher, not d=2:
+
+| System | Dimensions | Lasted |
+|--------|-----------|--------|
+| Athenian democracy | Assembly + Council + Courts + Ostracism | ~200 years |
+| Roman Republic | Senate + Consuls + Tribunes + Assembly | ~500 years |
+| UK Parliament | Commons + Lords + Monarch + Judiciary | ~800 years |
+| US Constitution | Executive + Legislative + Judicial + Amendment | ~250 years |
+| Swiss Confederation | Federal + Cantonal + Direct democracy + Neutrality | ~700+ years |
+
+| System | Dimensions | Lasted |
+|--------|-----------|--------|
+| Soviet Union | Party (d=1, P=1) | 69 years |
+| Nazi Germany | Führer (d=1, P=1) | 12 years |
+| Modern US polarisation | Red/Blue (d=2) | Declining since ~2000 |
+
+The d=1 systems (absolute authority) collapse fastest. The d=2
+systems (binary opposition) are collapsing now. The d=4 systems
+(four branches, separation of powers, the 1/16 of judicial review)
+persist for centuries.
+
+The data is the evidence. The geometry is the explanation.
+
+---
+
 ## References
 
 [1] BRT Collaboration. THE_INVISIBLE_WALL_PAPER.md. 1,217 lines.
