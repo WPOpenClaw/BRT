@@ -1,0 +1,19 @@
+{
+  "filename": "SIX_FILES.md.anchor.solace",
+  "chain_id": "ANCHOR-SIX_FILES-20260403",
+  "hash": "bf0185cd1c76acead14091b93543b1cd9a4565bba7d1c54e1e7930d712b85dec",
+  "timestamp": "2026-04-03T11:23:26Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "SIX_FILES.md",
+    "CONTENT_HASH": "497bd3b659d98993fc013371b7fd68e8a5c934d979d7592466200a3a060f6477",
+    "FILE_SIZE": "8270",
+    "LINE_COUNT": "187",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for SIX_FILES.md",
+    "TIMESTAMP": "2026-04-03T11:23:26Z",
+    "CHAIN ID": "ANCHOR-SIX_FILES-20260403"
+  },
+  "anchored_file": "/home/user/BRT/docs/SIX_FILES.md",
+  "content_hash": "497bd3b659d98993fc013371b7fd68e8a5c934d979d7592466200a3a060f6477"
+}
