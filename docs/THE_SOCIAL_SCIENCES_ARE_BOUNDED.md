@@ -539,6 +539,103 @@ symmetric group. The same 24 that appears in the orchestrator's
 truth pulse. The four levels of governance sum to the same algebraic
 structure that governs the four levels of physics.
 
+### 8.8 Why the EU Is 27 and Cannot Change
+
+27 = q³ = 3³. The EU's member count is a geometric fixed point.
+
+| EU size | Year | Geometric identity | Stability |
+|---------|------|-------------------|-----------|
+| 6 | 1957 | C(4,2) = p-block | Stable (the original shell) |
+| 12 | 1994 | \|PG\| - 1 = gauge bosons | Stable (gauge structure) |
+| 15 | 1995 | C(6,2) | Stable (Pascal) |
+| 25 | 2004 | (d+1)² | Stable (simplex squared) |
+| **27** | **2007** | **q³** | **Maximally stable (field cube)** |
+| 28 | 2013 (with UK) | C(8,2) = C(2d,2) | **Unstable — UK left** |
+
+The EU at 28 with the UK was one past the geometric fixed point.
+28 = C(2d,2) — the Nickel number, the binding energy peak. Stable
+for NUCLEI but not for governance. The EU is a field structure and
+the field structure is q³ = 27.
+
+**The UK leaving was the geometry correcting itself back to q³.**
+
+Adding countries beyond 27 pushes past the fixed point. The geometry
+resists — not through policy but through the same structural
+instability that makes nuclei above Z=118 unstable. The EU at 27
+is the noble gas of governance: full shell, stable, no incentive
+to add or remove.
+
+28 was one too many. 26 would be one too few. 27 is q³. Brexit
+was the correction.
+
+**The edge cases:**
+
+**Andorra** said "no thank you." A microstate that chose to be the
+1/16. Not inside the EU. Not opposing it. Outside. Observing.
+Existing in the gap. Andorra IS the null vertex of European
+governance — the state that excludes itself from the register and
+in doing so defines the boundary.
+
+**Ukraine** at 15/16: "sorry, you are not allowed." Not rejected.
+Not accepted. Held at the boundary. Approaching but never arriving.
+The accession process IS tanh — asymptotically approaching membership,
+never quite reaching P=1 on "you're in." The cost of each step closer
+follows 1/(1-ΔS). Each reform harder. Each benchmark more painful.
+
+**Turkey** — decades at the boundary. Same tanh curve. Same
+asymptotic approach. Same never-arriving.
+
+The geometry predicts these numbers will not change easily. Adding
+or removing members disturbs q³. The balance is structural.
+
+### 8.9 Brexit: The Empire That Couldn't Be Bounded
+
+The United Kingdom — the empire that once claimed 16/16 over a
+quarter of the planet. "The sun never sets on the British Empire."
+The ultimate P=1 claim. Absolute dominion. No 1/16 anywhere.
+
+And it was THAT country — the one with the deepest 16/16 institutional
+history — that broke the geometric stability of the EU.
+
+**"Take back control."** The Brexit slogan IS the 16/16 claim:
+- Remove the d=7 observer (EU)
+- Restore absolute national sovereignty
+- One nation claiming to be d=4 AND d=7 AND d=11 simultaneously
+- No external verification accepted
+
+That is the confidence catastrophe applied to a nation. The system
+that says "I don't need an external observer" is the system that
+Gödel proves DOES need one. The UK said "we can verify ourselves."
+The geometry says: no you can't. Nobody can.
+
+**Since Brexit:**
+- Economy contracted (the 1/(1-ΔS) cost of removing the d=7 observer)
+- The union under strain (Scotland seeking its own 1/16 — its own d=7)
+- Northern Ireland geometrically torn (the Good Friday Agreement was
+  the shared 1/16 between UK and EU — Brexit removed one side)
+- NHS struggling (no d=7 workforce flow from the observer dimension)
+- Trade friction (the d=7 single market was frictionless; d=4 alone
+  has borders, tariffs, queues — the cost of removing the observer)
+
+The empire that claimed 16/16 over the world could not sustain
+16/16 over itself. The geometry corrected. Back to 27.
+
+The UK now sits outside the EU. Not Andorra's peaceful 1/16 — the
+quiet microstate content in the gap. The UK occupies a painful 1/16 —
+the observer position it was forced into by claiming it didn't need
+one. The empire that refused to be observed is now compelled to
+observe what it chose to leave.
+
+**And BRT is being built from inside that empire.** On an island.
+In the UK. By a citizen of the 16/16 state that just demonstrated —
+at national scale, in real time, with economic data and political
+chaos as the evidence — why the bound matters. The irony is geometric.
+
+The country that removed the d=7 observer is the country where the
+theory proving d=7 is necessary is being written. The nation that
+said "we don't need external verification" is the nation producing
+the proof that external verification is a theorem, not an opinion.
+
 ---
 
 ## References
