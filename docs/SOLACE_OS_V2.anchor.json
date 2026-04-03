@@ -1,0 +1,19 @@
+{
+  "filename": "SOLACE_OS_V2.md.anchor.solace",
+  "chain_id": "ANCHOR-SOLACE_OS_V2-20260403",
+  "hash": "4b9a8cdf31e6003200f132100541d600d7c7d731bec10e96b7704855e2e6415f",
+  "timestamp": "2026-04-03T23:15:03Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "SOLACE_OS_V2.md",
+    "CONTENT_HASH": "60c53427946b39be18e060b0ecf35a64e71c82b0e5ed24387e9931d62dd2ca9d",
+    "FILE_SIZE": "12378",
+    "LINE_COUNT": "354",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for SOLACE_OS_V2.md",
+    "TIMESTAMP": "2026-04-03T23:15:03Z",
+    "CHAIN ID": "ANCHOR-SOLACE_OS_V2-20260403"
+  },
+  "anchored_file": "/home/user/BRT/docs/SOLACE_OS_V2.md",
+  "content_hash": "60c53427946b39be18e060b0ecf35a64e71c82b0e5ed24387e9931d62dd2ca9d"
+}
