@@ -1,0 +1,19 @@
+{
+  "filename": "THE_AMERICAN_DREAM_IS_TANH.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_AMERICAN_DREAM_IS_TANH-20260403",
+  "hash": "612cd68c64e8a5465e00fccd19763d4a156445ae232636352e4d059b8ba66e6f",
+  "timestamp": "2026-04-03T11:27:54Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_AMERICAN_DREAM_IS_TANH.md",
+    "CONTENT_HASH": "3d91cdb32c86d903999376083e24f0f47189f1f53573d1807061772d664ddd82",
+    "FILE_SIZE": "7017",
+    "LINE_COUNT": "188",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_AMERICAN_DREAM_IS_TANH.md",
+    "TIMESTAMP": "2026-04-03T11:27:54Z",
+    "CHAIN ID": "ANCHOR-THE_AMERICAN_DREAM_IS_TANH-20260403"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_AMERICAN_DREAM_IS_TANH.md",
+  "content_hash": "3d91cdb32c86d903999376083e24f0f47189f1f53573d1807061772d664ddd82"
+}
