@@ -1,0 +1,19 @@
+{
+  "filename": "THE_INTERPRETABILITY_GAP.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_INTERPRETABILITY_GAP-20260403",
+  "hash": "9d51f287e2edb3b86de0066c10e42c0b09addd1b80baf5a51fc6990f55405930",
+  "timestamp": "2026-04-03T09:48:23Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_INTERPRETABILITY_GAP.md",
+    "CONTENT_HASH": "541c214ceed240a71d855ecbd0f63aefd839335660d17ff12d01cd4542247bdc",
+    "FILE_SIZE": "16416",
+    "LINE_COUNT": "351",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_INTERPRETABILITY_GAP.md",
+    "TIMESTAMP": "2026-04-03T09:48:23Z",
+    "CHAIN ID": "ANCHOR-THE_INTERPRETABILITY_GAP-20260403"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_INTERPRETABILITY_GAP.md",
+  "content_hash": "541c214ceed240a71d855ecbd0f63aefd839335660d17ff12d01cd4542247bdc"
+}
