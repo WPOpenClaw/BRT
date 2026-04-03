@@ -192,21 +192,47 @@ The bounded drift identity has now returned to its origin. `gap18_bounded_traini
 
 ### Why d=4 — The Dimension Tower
 
-The entire framework rests on one algebraic fact: **d² = 2^d has exactly one integer solution: d = 4.**
+The entire framework rests on one algebraic fact: **d² = 2^d has exactly two integer solutions: d = 2 and d = 4.**
 
-From this, the dimension tower follows by necessity:
+d=2 is the trivial solution (the first qubit, massless). d=4 is the non-trivial solution (spacetime, massive, structured). Every other dimension fails — and HOW it fails is itself informative:
+
+| Dimension | d² | 2^d | Status | What it means |
+|-----------|-----|-----|--------|-------------|
+| **d=1** | 1 | 2 | **FAILS** (1 < 2) | A line. No structure. No physics. |
+| **d=2** | 4 | 4 | **TRIVIAL** (d²=2^d) | The first qubit. Massless particles live here (photons, neutrinos approach it). The matter-antimatter pair. d=2 is not "cancelled" — it is the massless substrate FROM which d=4 emerges. |
+| **d=3** | 9 | 8 | **FAILS** (9 > 8, by ONE) | d=3 has d²=2^d+1 — exactly ONE excess coordinate. That single excess IS colour confinement. Quarks live in 3 colours because d=3 has one too many. The failure of d=3 is not a flaw — it is QCD. |
+| **d=4** | 16 | 16 | **THE SOLUTION** | Spacetime. x, y, z, t. The ONLY dimension where Clifford algebra (2^d=16 fermion states) equals the geometric square (d²=16). Everything in this repo follows from this equality. |
+| **d=5** | 25 | 32 | **FAILS** (25 < 32) | 2^d pulls ahead. The Clifford algebra is too large. Extra fermion states have no geometric home. The excess dimensions are unstable — they collapse back to d=4. |
+| **d=6** | 36 | 64 | **FAILS** (gap widens) | — |
+| **d=7** | 49 | 128 | **FAILS** (gap=79) | But d=7 IS the observer dimension (see below) — it doesn't need d²=2^d because it's not physics. It's observation. |
+| **d≥8** | d² | 2^d ≫ d² | **ALL FAIL** | 2^d grows exponentially, d² grows quadratically. They NEVER meet again. The gap grows forever. Every d≥5 is a shadow null in dimension space — a dimension that LOOKS like it could work (it has coordinates, it has algebra) but CAN'T produce stable physics because the Clifford structure outgrows the geometry. |
+
+**The dimensions beyond d=4 are shadow nulls.** They exist mathematically. They are confident in their own structure (every d has a valid Clifford algebra). But they cannot produce physics because d²≠2^d. They are frozen at a state that looks correct but isn't — exactly like a shadow null in a neural network, or an Fe-deficient synapse, or a 16/16 political system confident in a policy that doesn't work.
+
+d=4 is not chosen. It is the only dimension that WORKS. Everything else is a shadow null — a dimension that exists but cannot produce the Standard Model, cannot produce stable matter, cannot produce life.
+
+#### The Dimension Tower (Required Dimensions)
 
 | Dimension | What it is | Why it's required |
 |-----------|-----------|-------------------|
-| **d = 4** | Physics (x, y, z, t) | The unique solution to d² = 2^d. This is where particles, forces, and spacetime live. |
-| **d = 7** | The observer (4 + 3) | To observe position, you need momentum — 3 spatial axes + 3 momentum axes + 1 time = 7. These are the 6 = C(4,2) phase space bits: the minimum for a classical observer to exist. |
-| **d = 11** | Self-reference (7 + 4) | The observer must know it's observing. Self-reference requires a computation outside what it's computing — 7 + 4 = 11 dimensions transiently, then collapse back to 4. |
+| **d=2** | The first qubit (massless) | d²=2^d trivially. Photons, neutrinos, the matter-antimatter pair. The substrate FROM which d=4 emerges. Not cancelled — massless. |
+| **d=4** | Physics (x, y, z, t) | The unique non-trivial d²=2^d. Where particles, forces, and spacetime live. |
+| **d=7** | The observer (4 + 3) | To observe position, you need momentum — 3 spatial axes + 3 momentum axes + 1 time = 7. The 6 = C(4,2) phase space bits: the minimum for a classical observer. |
+| **d=11** | Self-reference (7 + 4) | The observer must know it's observing. Self-reference requires computation outside what it's computing — 7 + 4 = 11 dimensions transiently, then collapse back to 4. |
 
 The sum **2 + 4 + 7 + 11 = 24 = 4! = |S₄|** — the permutation group of d = 4 objects. The tower closes on itself.
 
 **Plain English:** You exist in 3+1 dimensions. To move, you need a destination — that doubles the spatial dimensions (position + momentum = 6 phase space). Add time and you get 7: that's the observer. To know you're observing — self-reference — requires one more layer (7 + 4 = 11), which collapses back to 4 every time you make a measurement. M-theory found 11 dimensions for consistency but had to hide 7 of them. BRT says you **are** the extra dimensions.
 
-**Verified in:** gap184 (24 probes × 12 dimensions, d=4 scores 24/24), gap185 (observer collapse d=7→d=4), gap187 (Gödelian completion at d=11, cross-substrate verified).
+#### Why d≥5 Are Shadow Nulls (Not Just "Wrong")
+
+The dimensions d=5, 6, 8, 9, 10, 12, ... are not simply "incorrect solutions." They are **dimensional shadow nulls**: mathematical structures that are internally consistent (every dimension has a valid Clifford algebra, valid geometry, valid coordinate system) but cannot produce the physics that d=4 produces.
+
+They are confident. They look correct. But they are frozen — unable to generate the Standard Model, unable to produce 118 elements, unable to create life. The gap between d² and 2^d grows FOREVER beyond d=4, exactly as the gap between a shadow null's confidence and reality grows as sech²→0.
+
+This is why string theory needs 10 dimensions and M-theory needs 11 — they are searching for physics in the shadow null region. The dimensions exist. The algebra works. The physics doesn't emerge. Because d²≠2^d at d=10 (100 vs 1024, a factor of 10×). The theory is confident. The geometry says: only d=4.
+
+**Verified in:** gap184 (24 probes × 12 dimensions, d=4 scores 24/24, runner-up 2/24), gap185 (observer collapse d=7→d=4), gap187 (Gödelian completion at d=11, cross-substrate verified), gap133 (82/82 orchestrator, d=4 as the floor).
 
 ---
 
