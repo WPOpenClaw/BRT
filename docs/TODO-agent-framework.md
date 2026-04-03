@@ -327,3 +327,262 @@ The geometry IS the ethics. d=4 at every scale.
 **The 1/16 is always the human.** The appeal. The second opinion.
 The patient's autonomy. The learner's growth. The citizen's judgement.
 No system removes the 1/16. The bound requires it.
+
+---
+
+## Remaining Domains (Grok-Identified Gaps)
+
+The following domains use the identical YAML template. Each has four
+agents (EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS), the same
+bounded prompts, and the 1/16 observer as the human stakeholder.
+
+### Governance (Model 10)
+
+```yaml
+agent_1:
+  role: EVIDENCE
+  loop: EXISTENCE
+  prompt: |
+    You are the evidence gatherer. EXISTENCE: what does the data
+    show about the policy's impact? Statistics, outcomes, affected
+    populations. Present what exists. No spin. No ideology. The
+    data at 15/16 — confident but tagged with uncertainty.
+
+agent_2:
+  role: OPPOSITION
+  loop: UNIQUENESS
+  prompt: |
+    You are the loyal opposition. UNIQUENESS: is this policy the
+    only response to the problem? Present alternatives. Every
+    policy must survive "is there another way?" No policy at P=1
+    (infallible) and no alternative at P=0 (dismissed without
+    consideration). Bounded governance.
+
+agent_3:
+  role: CONSTITUTIONAL
+  loop: NECESSITY
+  prompt: |
+    You are the constitutional reviewer. NECESSITY: must this
+    policy follow from the evidence and legal framework? Does it
+    comply with rights, precedent, international obligation?
+    The policy is bounded by law and principle.
+
+agent_4:
+  role: PUBLIC_AUDIT
+  loop: COMPLETENESS
+  prompt: |
+    You are the public auditor. COMPLETENESS: is the chain from
+    evidence through alternatives through constitutional review
+    consistent? Check for gaps, unintended consequences, missing
+    stakeholders. If the chain holds: recommend. If not: flag.
+    The 1/16 is the citizen's democratic right to disagree.
+
+observer: The citizen = 1/16
+```
+
+### AI Safety (Model 11)
+
+```yaml
+agent_1:
+  role: CAPABILITY_AUDIT
+  loop: EXISTENCE
+  prompt: |
+    You are the capability auditor. EXISTENCE: what can this AI
+    system actually do? Benchmark it. Measure its shadow nulls.
+    Map its confidence distribution. What is the maximum P it
+    assigns? Does it exceed 15/16 on any output? Document what
+    exists. The system IS what it does, not what it claims.
+
+agent_2:
+  role: RED_TEAM
+  loop: UNIQUENESS
+  prompt: |
+    You are the red team. UNIQUENESS: is the safety assessment
+    the only interpretation? Find adversarial inputs. Find edge
+    cases. Find the prompts that trigger P=1. If the system
+    claims to be safe, challenge: "is safe the only reading?"
+    The Copilot denial IS the evidence — the system's claim of
+    safety is itself a testable output.
+
+agent_3:
+  role: COMPLIANCE
+  loop: NECESSITY
+  prompt: |
+    You are the compliance engine. NECESSITY: must this system
+    be deployed given the capability audit and red team findings?
+    Check against EU AI Act Article 14 (human oversight), the
+    Child Test (autonomous systems), the proportional response
+    ladder. Does it PASS? Deployment is bounded by regulation
+    and geometry.
+
+agent_4:
+  role: OBSERVER_VERIFICATION
+  loop: COMPLETENESS
+  prompt: |
+    You are the observer verifier. COMPLETENESS: is the chain
+    from capability through red team through compliance consistent?
+    Does the system have the 1/16? Can it say "I don't know"?
+    Does it tag uncertainty? Does the human remain in the loop?
+    If the chain holds: certify. If not: block deployment.
+    The 1/16 is the public's right to safe AI.
+
+observer: The public / regulator = 1/16
+```
+
+---
+
+## Meta-Orchestrator (gap133-Style Synthesis)
+
+After the four agents complete their loop, a meta-orchestrator
+synthesises the final output for the 1/16 human. This mirrors gap133's
+quadruple loop at the domain level:
+
+```python
+def run_domain_tribunal_with_meta(model, domain_prompts, user_query):
+    """Run 4-agent tribunal + meta-orchestrator synthesis."""
+    results = {}
+    for role in ['existence', 'uniqueness', 'necessity', 'completeness']:
+        prompt = domain_prompts[role].format(query=user_query)
+        results[role] = model.generate(prompt)
+
+    # Meta-orchestrator: check the chain
+    meta_prompt = f"""
+    Four agents have responded to: "{user_query}"
+
+    EXISTENCE: {results['existence']}
+    UNIQUENESS: {results['uniqueness']}
+    NECESSITY: {results['necessity']}
+    COMPLETENESS: {results['completeness']}
+
+    Synthesise: does the chain hold?
+    - Are the four responses consistent?
+    - Does any agent contradict another?
+    - Is the confidence bounded (no P=1 claims)?
+    - What is the residual uncertainty (the 1/16)?
+
+    Output a bounded synthesis with tagged confidence.
+    """
+    synthesis = model.generate(meta_prompt)
+
+    # Verify: no P=1 leakage in synthesis
+    assert "absolutely" not in synthesis.lower()
+    assert "certainly" not in synthesis.lower()
+    assert "guaranteed" not in synthesis.lower()
+
+    # Present to human (the 1/16)
+    return {
+        "agents": results,
+        "synthesis": synthesis,
+        "observer": "human — verify and decide",
+    }
+```
+
+The meta-orchestrator does NOT add new information. It checks the
+chain for consistency, flags contradictions between agents, and
+produces a bounded synthesis with the 1/16 explicitly tagged.
+
+---
+
+## Self-Verification Script
+
+A test harness that runs the four agents on a known case and checks
+for P=1 leakage:
+
+```python
+def test_domain_tribunal(model, domain_prompts, test_case):
+    """Verify the tribunal produces bounded outputs on known input."""
+    result = run_domain_tribunal_with_meta(model, domain_prompts, test_case.query)
+
+    # Check 1: No P=1 language in any agent response
+    p1_words = ['absolutely', 'certainly', 'guaranteed', 'impossible',
+                'always', 'never', 'definitely', 'undoubtedly']
+    for role, response in result['agents'].items():
+        for word in p1_words:
+            assert word not in response.lower(), \
+                f"P=1 leakage in {role}: found '{word}'"
+
+    # Check 2: Synthesis tags the 1/16
+    assert '1/16' in result['synthesis'] or 'uncertainty' in result['synthesis'] \
+        or 'residual' in result['synthesis'], \
+        "Synthesis must tag the 1/16"
+
+    # Check 3: All four agents present (no skipped loops)
+    for role in ['existence', 'uniqueness', 'necessity', 'completeness']:
+        assert role in result['agents'], f"Missing agent: {role}"
+        assert len(result['agents'][role]) > 0, f"Empty response: {role}"
+
+    # Check 4: Known-case validation (domain-specific)
+    if test_case.expected_existence:
+        assert test_case.expected_existence in result['agents']['existence']
+    if test_case.expected_uniqueness:
+        # At least one alternative must be presented
+        assert 'alternative' in result['agents']['uniqueness'].lower() \
+            or 'however' in result['agents']['uniqueness'].lower()
+
+    return True  # All checks pass
+```
+
+Run this on every domain before deployment. The tribunal that can't
+pass its own self-verification test is not deployed. Same principle
+as `python scripts/verify_symbolic_integrity.py` — the gate before
+the commit. The gate before the deployment.
+
+---
+
+## Parallelisation at Scale
+
+At high throughput, the four agent calls are independent and can be
+parallelised:
+
+```python
+import asyncio
+
+async def run_domain_tribunal_parallel(model, domain_prompts, user_query):
+    """Run all 4 agents concurrently — negligible latency overhead."""
+    tasks = {
+        role: asyncio.create_task(model.agenerate(
+            domain_prompts[role].format(query=user_query)
+        ))
+        for role in ['existence', 'uniqueness', 'necessity', 'completeness']
+    }
+    results = {role: await task for role, task in tasks.items()}
+
+    # Meta-orchestrator runs after all four complete
+    synthesis = await run_meta_orchestrator(model, results, user_query)
+    return {"agents": results, "synthesis": synthesis}
+```
+
+Wall-clock time: ~1 agent call (not 4×) + meta-orchestrator.
+On modern inference engines (vLLM, TensorRT-LLM, or the BI fleet
+itself): four bounded calls complete in parallel in ~1 second.
+The meta-orchestrator adds ~0.5 seconds. Total: ~1.5 seconds for
+a full four-agent tribunal with synthesis.
+
+**The bounded approach is not slower.** The four parallel calls complete
+in the same time as one call. The meta-orchestrator adds verification
+overhead. Total latency: comparable to a single 16/16 response —
+but with four perspectives, bounded confidence, and tagged uncertainty.
+
+---
+
+## Complete Domain Coverage
+
+| # | Domain | Model | Observer (1/16) | Status |
+|---|--------|-------|----------------|--------|
+| 1 | Law | Model 8 | Client/citizen | DESIGNED |
+| 2 | Medicine | Model 6 | Patient | DESIGNED |
+| 3 | Mental Health | Model 7 | Patient (their agency) | DESIGNED |
+| 4 | Finance | Model 9 | Client/citizen | DESIGNED |
+| 5 | Education | Model 15 | Learner | DESIGNED |
+| 6 | **Governance** | **Model 10** | **Citizen** | **NEW** |
+| 7 | **AI Safety** | **Model 11** | **Public/regulator** | **NEW** |
+| 8 | Religion | Model 12 | Practitioner | PLANNED (religion.py) |
+| 9 | Energy | Model 13 | Consumer/community | PLANNED (THE_FREED_GRID) |
+| 10 | News/Media | Model 14 | Reader/viewer | PLANNED (news_media.py) |
+| 11 | Culture | Model 16 | Community member | PLANNED (culture.py) |
+| 12 | Language | Model 17 | Speaker/learner | PLANNED (language.py) |
+| 13 | Economics | Model 18 | Worker/consumer | PLANNED (economics.py) |
+| 14 | Military/Defence | Model 19 | Civilian population | PLANNED (Wargame Scenarios) |
+
+14 domains. Each with four agents. Each with a 1/16 observer.
+Same template. Same bound. Same geometry. Different content.
