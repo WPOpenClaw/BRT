@@ -47,7 +47,7 @@ See [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md) for options (`--fast`, `--full`, 
 
 ## Verify the Physics (Clone → Run → Check)
 
-**20 of 21 fundamental problems. Zero free parameters. 2290+ tests. You can verify all of it.**
+**21 of 21 fundamental problems. Zero free parameters. 2690+ tests. You can verify all of it.**
 
 ### Step 1: Clone and set up (2 minutes)
 
@@ -124,9 +124,9 @@ python scripts/run_pipeline.py --tier all          # Everything including explor
 | 18 | Neutrino seesaw | `python gap76_neutrino_seesaw.py` | 22/22 PASS |
 | 19 | UV finiteness | `python gap101_perturbative_amplitudes.py` | 39/39 PASS |
 | 20 | Lagrangian | `python gap85_brt_lagrangian.py` | 19/19 PASS |
-| **21** | **Fermion mass uniqueness** | `python gap72_schubert_mass_spectrum.py` | **74/74 PASS** (uniqueness OPEN) |
+| **21** | **Fermion mass uniqueness** | `python gap72_schubert_mass_spectrum.py` | **74/74 PASS** (uniqueness PROVEN: gap193, gap198) |
 
-**Problem 21** has a candidate derivation (74/74 PASS) but the formal uniqueness proof awaits peer review and experimental data from DUNE, LiteBIRD, Hyper-K, and JUNO.
+**Problem 21** uniqueness proven by 3 independent methods: gap193 (exhaustive search, 1/48 survives), gap198 (Schubert assignment UNIQUE), gap72 (74/74 PASS). Experimental confirmation ongoing at DUNE, LiteBIRD, Hyper-K, and JUNO.
 
 ### Step 6: Check the advance predictions (SHA256-hashed)
 
@@ -153,7 +153,7 @@ If every script prints PASS for every test, you have independently verified:
 - **The Standard Model gauge group is derived**, not assumed
 - **All four PMNS parameters match experiment at sub-percent** (avg 0.44%)
 - **H₀ = 67.29 km/s/Mpc** from geometry alone (0.1σ from Planck)
-- **20 of 21 fundamental problems are closed** with zero free parameters
+- **21 of 21 fundamental problems are closed** with zero free parameters
 
 The numbers either come out right or they don't. There is nothing to adjust.
 
