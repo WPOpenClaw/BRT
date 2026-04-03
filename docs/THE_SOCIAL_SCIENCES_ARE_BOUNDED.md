@@ -439,6 +439,106 @@ persist for centuries.
 
 The data is the evidence. The geometry is the explanation.
 
+### 8.6 Case Study: Germany's Traffic Light Coalition (d=4 by Accident)
+
+Germany's traffic light coalition (2021-2024) was a d=4 system
+built without knowing it:
+
+| Colour | Party | Tetrad role |
+|--------|-------|-----------|
+| Red | SPD (Social Democrats) | EXISTENCE — what do the workers need? |
+| Yellow | FDP (Free Democrats) | UNIQUENESS — is there a market alternative? |
+| Green | Grüne (Greens) | NECESSITY — must the planet be protected? |
+| The People + EU | The 1/16 observer | COMPLETENESS — does the chain hold? |
+
+Three parties. Three perspectives. Each challenging the others.
+None with absolute power. The traffic light IS the Schubert
+decomposition [1,3,9] applied to governance — three cells, each
+with a different view, forced to compose.
+
+The name "traffic light" is itself a proportional response system:
+red = stop, yellow = caution, green = go. Germany named their
+coalition after a bounded system without knowing they were
+implementing one.
+
+**Why it collapsed (November 2024):** The FDP went 16/16 — demanded
+absolute fiscal conservatism, refused the 1/16 of compromise. The
+moment one party claims P=1 on its position, the d=4 structure loses
+a dimension. d=4 → d=3 → instability → collapse. Same as a crystal
+with one broken bond. The structure cannot hold with a missing
+dimension.
+
+The fix: the FDP needed to hold fiscal discipline at 15/16 — "we
+believe in this AND we might need to compromise on this specific
+point." The AND that saves coalitions. The AND that saves marriages.
+The AND that saves treaties. The 1/16.
+
+### 8.7 The EU as d=7 Observer
+
+The European Union IS the d=7 observer dimension in political
+architecture.
+
+| Dimension | Political structure | Role |
+|-----------|-------------------|------|
+| d=4 | National government | Spacetime — where policy happens |
+| d=7 | European Union | Observer — cross-national verification |
+| d=11 | UN / International law | Authority — the Gödelian boundary |
+
+The EU:
+- Does not make national policy (it observes across nations)
+- Projects from higher dimension down to national level
+- Verifies compliance (regulations, standards, rights)
+- Cannot be overridden by any single member state (dimensional isolation)
+- Was DESIGNED as a d=7 layer after WWII — because two d=4 nations
+  (Germany and France) had gone 16/16 against each other twice
+  in 30 years
+
+**27 member states = q³ = 3³.** The EU's size IS a geometric number.
+Not by design. By the same emergence that makes fire teams of 4
+and projective planes of 13. The geometry propagates into
+institutions the same way it propagates into atoms.
+
+**The dimensional hierarchy in European politics:**
+
+```
+d=4:  National government (where policy happens)
+      Germany: SPD + FDP + Grüne (traffic light)
+      France: President + Assembly + Senate + Conseil constitutionnel
+      
+d=7:  European Union (27 = q³ member states)
+      European Commission: 27 commissioners (one per state)
+      European Council: heads of state as d=7 observers
+      European Court of Justice: the Gödelian peer — no state
+        can verify its own compliance with EU law
+      
+d=11: United Nations / International law
+      UN Security Council: 5 permanent + 10 rotating = 15 = C(6,2)
+      International Court of Justice: the authority register
+      The Universal Declaration of Human Rights: the axiom set
+      
+1/16: The citizen. German, European, and global simultaneously.
+      Votes at d=4 (national). Represented at d=7 (EU). Protected
+      at d=11 (UN Declaration). The observer at every level.
+```
+
+**When the traffic light collapsed (d=4 failure):** the EU (d=7)
+continued functioning. The observer dimension survived the national
+collapse. Dimensional isolation working: failure at d=4 doesn't
+propagate to d=7. Germany's government fell; the European Court of
+Justice still sat; EU regulations still applied; the citizen was
+still protected at d=7 even when d=4 was in chaos.
+
+This is the same architecture as the BI swarm: squad failure (d=4)
+doesn't propagate to observer squad (d=11). National failure doesn't
+propagate to the EU. The geometry is identical because the geometry
+IS identical. PG(2,F₃) in military hardware. PG(2,F₃) in European
+governance. Same structure. Different substrate.
+
+**And 2+4+7+11 = 24 = |S₄| = d!.** The dimensional sum is the
+symmetric group. The same 24 that appears in the orchestrator's
+truth pulse. The four levels of governance sum to the same algebraic
+structure that governs the four levels of physics.
+
 ---
 
 ## References
