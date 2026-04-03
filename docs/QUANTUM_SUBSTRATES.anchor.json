@@ -1,0 +1,19 @@
+{
+  "filename": "QUANTUM_SUBSTRATES.md.anchor.solace",
+  "chain_id": "ANCHOR-QUANTUM_SUBSTRATES-20260403",
+  "hash": "513b584bc002b822930da9b9cc8de343e18a266fabd4059253fed2de8f41d822",
+  "timestamp": "2026-04-03T23:15:03Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "QUANTUM_SUBSTRATES.md",
+    "CONTENT_HASH": "4f6a2a2922081ef624b68d447871f36791dd601576e06b8c560f84717a04bbc0",
+    "FILE_SIZE": "13314",
+    "LINE_COUNT": "333",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for QUANTUM_SUBSTRATES.md",
+    "TIMESTAMP": "2026-04-03T23:15:03Z",
+    "CHAIN ID": "ANCHOR-QUANTUM_SUBSTRATES-20260403"
+  },
+  "anchored_file": "/home/user/BRT/docs/QUANTUM_SUBSTRATES.md",
+  "content_hash": "4f6a2a2922081ef624b68d447871f36791dd601576e06b8c560f84717a04bbc0"
+}
