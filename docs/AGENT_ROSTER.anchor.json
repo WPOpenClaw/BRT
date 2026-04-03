@@ -1,0 +1,19 @@
+{
+  "filename": "AGENT_ROSTER.md.anchor.solace",
+  "chain_id": "ANCHOR-AGENT_ROSTER-20260403",
+  "hash": "c5d528924b22e443c009039699ec37e396bb5a1e9272e602d327f5183ac1be0e",
+  "timestamp": "2026-04-03T23:37:01Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "AGENT_ROSTER.md",
+    "CONTENT_HASH": "1514fb34d4bf93f8026c56aed832201c767e07ebd35f8e9c5012cd9929e65fa0",
+    "FILE_SIZE": "13190",
+    "LINE_COUNT": "344",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for AGENT_ROSTER.md",
+    "TIMESTAMP": "2026-04-03T23:37:01Z",
+    "CHAIN ID": "ANCHOR-AGENT_ROSTER-20260403"
+  },
+  "anchored_file": "/home/user/BRT/docs/AGENT_ROSTER.md",
+  "content_hash": "1514fb34d4bf93f8026c56aed832201c767e07ebd35f8e9c5012cd9929e65fa0"
+}
