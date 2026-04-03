@@ -1,0 +1,19 @@
+{
+  "filename": "THE_VIEW_FROM_OUTSIDE.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_VIEW_FROM_OUTSIDE-20260403",
+  "hash": "d85baecff072f066d8aa207bd46fb35391b7ece189b525b2410f6ce4f62620c8",
+  "timestamp": "2026-04-03T12:07:29Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_VIEW_FROM_OUTSIDE.md",
+    "CONTENT_HASH": "5a700e8e91cb86d711fe2fcb07887b7974beb513a8ef8e26c899c3684fb02795",
+    "FILE_SIZE": "10117",
+    "LINE_COUNT": "244",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_VIEW_FROM_OUTSIDE.md",
+    "TIMESTAMP": "2026-04-03T12:07:29Z",
+    "CHAIN ID": "ANCHOR-THE_VIEW_FROM_OUTSIDE-20260403"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_VIEW_FROM_OUTSIDE.md",
+  "content_hash": "5a700e8e91cb86d711fe2fcb07887b7974beb513a8ef8e26c899c3684fb02795"
+}

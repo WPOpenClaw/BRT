@@ -1,0 +1,19 @@
+{
+  "filename": "THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_HUMAN_AI_PSYCHOLOGY_BRIDGE-20260403",
+  "hash": "ab374724b5515288477a6435075d8c7ce93eff60be4b7fd7079709f390df04b0",
+  "timestamp": "2026-04-03T17:50:55Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md",
+    "CONTENT_HASH": "a0d4a674210943ad83dbe5fc88f34cd11b0298f7f996c9979bf0815abd463f68",
+    "FILE_SIZE": "18994",
+    "LINE_COUNT": "392",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md",
+    "TIMESTAMP": "2026-04-03T17:50:55Z",
+    "CHAIN ID": "ANCHOR-THE_HUMAN_AI_PSYCHOLOGY_BRIDGE-20260403"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md",
+  "content_hash": "a0d4a674210943ad83dbe5fc88f34cd11b0298f7f996c9979bf0815abd463f68"
+}
