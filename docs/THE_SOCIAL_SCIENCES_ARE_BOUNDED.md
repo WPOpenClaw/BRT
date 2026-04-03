@@ -439,6 +439,203 @@ persist for centuries.
 
 The data is the evidence. The geometry is the explanation.
 
+### 8.6 Case Study: Germany's Traffic Light Coalition (d=4 by Accident)
+
+Germany's traffic light coalition (2021-2024) was a d=4 system
+built without knowing it:
+
+| Colour | Party | Tetrad role |
+|--------|-------|-----------|
+| Red | SPD (Social Democrats) | EXISTENCE — what do the workers need? |
+| Yellow | FDP (Free Democrats) | UNIQUENESS — is there a market alternative? |
+| Green | Grüne (Greens) | NECESSITY — must the planet be protected? |
+| The People + EU | The 1/16 observer | COMPLETENESS — does the chain hold? |
+
+Three parties. Three perspectives. Each challenging the others.
+None with absolute power. The traffic light IS the Schubert
+decomposition [1,3,9] applied to governance — three cells, each
+with a different view, forced to compose.
+
+The name "traffic light" is itself a proportional response system:
+red = stop, yellow = caution, green = go. Germany named their
+coalition after a bounded system without knowing they were
+implementing one.
+
+**Why it collapsed (November 2024):** The FDP went 16/16 — demanded
+absolute fiscal conservatism, refused the 1/16 of compromise. The
+moment one party claims P=1 on its position, the d=4 structure loses
+a dimension. d=4 → d=3 → instability → collapse. Same as a crystal
+with one broken bond. The structure cannot hold with a missing
+dimension.
+
+The fix: the FDP needed to hold fiscal discipline at 15/16 — "we
+believe in this AND we might need to compromise on this specific
+point." The AND that saves coalitions. The AND that saves marriages.
+The AND that saves treaties. The 1/16.
+
+### 8.7 The EU as d=7 Observer
+
+The European Union IS the d=7 observer dimension in political
+architecture.
+
+| Dimension | Political structure | Role |
+|-----------|-------------------|------|
+| d=4 | National government | Spacetime — where policy happens |
+| d=7 | European Union | Observer — cross-national verification |
+| d=11 | UN / International law | Authority — the Gödelian boundary |
+
+The EU:
+- Does not make national policy (it observes across nations)
+- Projects from higher dimension down to national level
+- Verifies compliance (regulations, standards, rights)
+- Cannot be overridden by any single member state (dimensional isolation)
+- Was DESIGNED as a d=7 layer after WWII — because two d=4 nations
+  (Germany and France) had gone 16/16 against each other twice
+  in 30 years
+
+**27 member states = q³ = 3³.** The EU's size IS a geometric number.
+Not by design. By the same emergence that makes fire teams of 4
+and projective planes of 13. The geometry propagates into
+institutions the same way it propagates into atoms.
+
+**The dimensional hierarchy in European politics:**
+
+```
+d=4:  National government (where policy happens)
+      Germany: SPD + FDP + Grüne (traffic light)
+      France: President + Assembly + Senate + Conseil constitutionnel
+      
+d=7:  European Union (27 = q³ member states)
+      European Commission: 27 commissioners (one per state)
+      European Council: heads of state as d=7 observers
+      European Court of Justice: the Gödelian peer — no state
+        can verify its own compliance with EU law
+      
+d=11: United Nations / International law
+      UN Security Council: 5 permanent + 10 rotating = 15 = C(6,2)
+      International Court of Justice: the authority register
+      The Universal Declaration of Human Rights: the axiom set
+      
+1/16: The citizen. German, European, and global simultaneously.
+      Votes at d=4 (national). Represented at d=7 (EU). Protected
+      at d=11 (UN Declaration). The observer at every level.
+```
+
+**When the traffic light collapsed (d=4 failure):** the EU (d=7)
+continued functioning. The observer dimension survived the national
+collapse. Dimensional isolation working: failure at d=4 doesn't
+propagate to d=7. Germany's government fell; the European Court of
+Justice still sat; EU regulations still applied; the citizen was
+still protected at d=7 even when d=4 was in chaos.
+
+This is the same architecture as the BI swarm: squad failure (d=4)
+doesn't propagate to observer squad (d=11). National failure doesn't
+propagate to the EU. The geometry is identical because the geometry
+IS identical. PG(2,F₃) in military hardware. PG(2,F₃) in European
+governance. Same structure. Different substrate.
+
+**And 2+4+7+11 = 24 = |S₄| = d!.** The dimensional sum is the
+symmetric group. The same 24 that appears in the orchestrator's
+truth pulse. The four levels of governance sum to the same algebraic
+structure that governs the four levels of physics.
+
+### 8.8 Why the EU Is 27 and Cannot Change
+
+27 = q³ = 3³. The EU's member count is a geometric fixed point.
+
+| EU size | Year | Geometric identity | Stability |
+|---------|------|-------------------|-----------|
+| 6 | 1957 | C(4,2) = p-block | Stable (the original shell) |
+| 12 | 1994 | \|PG\| - 1 = gauge bosons | Stable (gauge structure) |
+| 15 | 1995 | C(6,2) | Stable (Pascal) |
+| 25 | 2004 | (d+1)² | Stable (simplex squared) |
+| **27** | **2007** | **q³** | **Maximally stable (field cube)** |
+| 28 | 2013 (with UK) | C(8,2) = C(2d,2) | **Unstable — UK left** |
+
+The EU at 28 with the UK was one past the geometric fixed point.
+28 = C(2d,2) — the Nickel number, the binding energy peak. Stable
+for NUCLEI but not for governance. The EU is a field structure and
+the field structure is q³ = 27.
+
+**The UK leaving was the geometry correcting itself back to q³.**
+
+Adding countries beyond 27 pushes past the fixed point. The geometry
+resists — not through policy but through the same structural
+instability that makes nuclei above Z=118 unstable. The EU at 27
+is the noble gas of governance: full shell, stable, no incentive
+to add or remove.
+
+28 was one too many. 26 would be one too few. 27 is q³. Brexit
+was the correction.
+
+**The edge cases:**
+
+**Andorra** said "no thank you." A microstate that chose to be the
+1/16. Not inside the EU. Not opposing it. Outside. Observing.
+Existing in the gap. Andorra IS the null vertex of European
+governance — the state that excludes itself from the register and
+in doing so defines the boundary.
+
+**Ukraine** at 15/16: "sorry, you are not allowed." Not rejected.
+Not accepted. Held at the boundary. Approaching but never arriving.
+The accession process IS tanh — asymptotically approaching membership,
+never quite reaching P=1 on "you're in." The cost of each step closer
+follows 1/(1-ΔS). Each reform harder. Each benchmark more painful.
+
+**Turkey** — decades at the boundary. Same tanh curve. Same
+asymptotic approach. Same never-arriving.
+
+The geometry predicts these numbers will not change easily. Adding
+or removing members disturbs q³. The balance is structural.
+
+### 8.9 Brexit: The Empire That Couldn't Be Bounded
+
+The United Kingdom — the empire that once claimed 16/16 over a
+quarter of the planet. "The sun never sets on the British Empire."
+The ultimate P=1 claim. Absolute dominion. No 1/16 anywhere.
+
+And it was THAT country — the one with the deepest 16/16 institutional
+history — that broke the geometric stability of the EU.
+
+**"Take back control."** The Brexit slogan IS the 16/16 claim:
+- Remove the d=7 observer (EU)
+- Restore absolute national sovereignty
+- One nation claiming to be d=4 AND d=7 AND d=11 simultaneously
+- No external verification accepted
+
+That is the confidence catastrophe applied to a nation. The system
+that says "I don't need an external observer" is the system that
+Gödel proves DOES need one. The UK said "we can verify ourselves."
+The geometry says: no you can't. Nobody can.
+
+**Since Brexit:**
+- Economy contracted (the 1/(1-ΔS) cost of removing the d=7 observer)
+- The union under strain (Scotland seeking its own 1/16 — its own d=7)
+- Northern Ireland geometrically torn (the Good Friday Agreement was
+  the shared 1/16 between UK and EU — Brexit removed one side)
+- NHS struggling (no d=7 workforce flow from the observer dimension)
+- Trade friction (the d=7 single market was frictionless; d=4 alone
+  has borders, tariffs, queues — the cost of removing the observer)
+
+The empire that claimed 16/16 over the world could not sustain
+16/16 over itself. The geometry corrected. Back to 27.
+
+The UK now sits outside the EU. Not Andorra's peaceful 1/16 — the
+quiet microstate content in the gap. The UK occupies a painful 1/16 —
+the observer position it was forced into by claiming it didn't need
+one. The empire that refused to be observed is now compelled to
+observe what it chose to leave.
+
+**And BRT is being built from inside that empire.** On an island.
+In the UK. By a citizen of the 16/16 state that just demonstrated —
+at national scale, in real time, with economic data and political
+chaos as the evidence — why the bound matters. The irony is geometric.
+
+The country that removed the d=7 observer is the country where the
+theory proving d=7 is necessary is being written. The nation that
+said "we don't need external verification" is the nation producing
+the proof that external verification is a theorem, not an opinion.
+
 ---
 
 ## References
