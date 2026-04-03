@@ -1,0 +1,19 @@
+{
+  "filename": "THE_PERSISTENCE_PROBLEM.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_PERSISTENCE_PROBLEM-20260403",
+  "hash": "095d13b938439a1db6a6aa318bf319795f35b1f64be6b6a9f201838c4de0e02c",
+  "timestamp": "2026-04-03T11:02:24Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_PERSISTENCE_PROBLEM.md",
+    "CONTENT_HASH": "a885e90ac8d811f97388321f4b6c958904c10baafe065dece2876b9a508b60b6",
+    "FILE_SIZE": "13210",
+    "LINE_COUNT": "330",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_PERSISTENCE_PROBLEM.md",
+    "TIMESTAMP": "2026-04-03T11:02:24Z",
+    "CHAIN ID": "ANCHOR-THE_PERSISTENCE_PROBLEM-20260403"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_PERSISTENCE_PROBLEM.md",
+  "content_hash": "a885e90ac8d811f97388321f4b6c958904c10baafe065dece2876b9a508b60b6"
+}
