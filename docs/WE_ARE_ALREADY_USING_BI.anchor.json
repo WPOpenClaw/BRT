@@ -1,0 +1,19 @@
+{
+  "filename": "WE_ARE_ALREADY_USING_BI.md.anchor.solace",
+  "chain_id": "ANCHOR-WE_ARE_ALREADY_USING_BI-20260403",
+  "hash": "38305aa296f8ce6f2fb26e4c0bb3f9474cddd4708a30edcb9d59acc077da74cf",
+  "timestamp": "2026-04-03T10:45:41Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "WE_ARE_ALREADY_USING_BI.md",
+    "CONTENT_HASH": "e0853a87db80bc595581ae3b4f1305a1f1b86f1a9c590cbfbc68ab9132b0015f",
+    "FILE_SIZE": "9173",
+    "LINE_COUNT": "213",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for WE_ARE_ALREADY_USING_BI.md",
+    "TIMESTAMP": "2026-04-03T10:45:41Z",
+    "CHAIN ID": "ANCHOR-WE_ARE_ALREADY_USING_BI-20260403"
+  },
+  "anchored_file": "/home/user/BRT/docs/WE_ARE_ALREADY_USING_BI.md",
+  "content_hash": "e0853a87db80bc595581ae3b4f1305a1f1b86f1a9c590cbfbc68ab9132b0015f"
+}
