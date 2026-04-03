@@ -38,22 +38,35 @@ explains itself because the explanation IS the model.
 This is not a fringe position. It is the consensus of the field's
 founders and leaders:
 
-**Geoffrey Hinton** (Turing Award, left Google 2024): "I don't think
-we understand how these systems work... We need to understand them
-better before they get smarter than us."
+**Geoffrey Hinton** (Turing Award, left Google 2024): "We don't really
+understand exactly how they do those things." Disputes they're "just
+statistical tricks" but admits the gap. Positions LLMs as "the best
+theory we've currently got of how the brain understands language" —
+which means we don't understand either.
 
 **Ilya Sutskever** (co-founder OpenAI, left 2024 to found SSI):
-Founded Safe Superintelligence Inc specifically because he believed
-safety cannot be bolted onto systems we don't understand.
+Argues LLMs learn "world models" through next-token prediction. At
+NeurIPS 2024 declared "LLM scaling has plateaued" and called the
+internet "the fossil fuel of AI." Founded Safe Superintelligence Inc
+because safety cannot be bolted onto systems we don't understand.
 
-**Connor Leahy** (Conjecture): Has argued that the AI industry
-understands approximately 3% of what happens inside language models.
-The remaining 97% is empirical — we know inputs and outputs but not
-the mechanism between them.
+**Connor Leahy** (Conjecture): Built the company around mechanistic
+interpretability, then pivoted away from it in 2025 because frontier
+research on state-of-the-art models is too expensive. The original
+interpretability roadmap was financially unsustainable. Has argued
+the industry understands approximately 3% of what happens inside.
 
-**Yoshua Bengio** (Turing Award): Has advocated for fundamental
-research into understanding neural networks, warning that current
-approaches are building on foundations we don't comprehend.
+**Yoshua Bengio** (Turing Award): Published "Chain-of-thought is
+not explainability" (2025). Established LawZero (June 2025), a
+safety-focused nonprofit pursuing non-agentic interpretable AI.
+Advocates sparse, attention-based mechanisms for human-like reasoning.
+
+**Chris Olah** (Anthropic): Coined "mechanistic interpretability."
+Led discovery of millions of features in Claude models via sparse
+autoencoders. MIT Technology Review named mechanistic interpretability
+a 2026 Breakthrough Technology. But his own research reveals the
+non-identifiability problem: multiple circuits can replicate the
+same behaviour, multiple interpretations exist for any single circuit.
 
 ### 1.2 What the Industry DOES Understand (~3%)
 
@@ -69,10 +82,21 @@ interpretability research (Anthropic, OpenAI, DeepMind):
 | Superposition: features packed into fewer dimensions | Sparse autoencoders | Active research |
 | Some toy models fully reverse-engineered | Mechanistic interp | Small models only |
 
-This is real progress. But it explains WHY specific circuits form,
-not WHY the system as a whole behaves as it does. It's anatomy
-without physiology — knowing what the parts are without knowing
-why the organism works.
+This is real progress. Anthropic's circuit tracing (2025) moved from
+individual features to computational graphs showing model reasoning
+steps. Sparse autoencoders scale to production models (Claude 3 Sonnet).
+MIT Technology Review named it a 2026 Breakthrough Technology.
+
+But it explains what specific circuits DO, not WHY the system as a
+whole behaves as it does. It's anatomy without physiology. And it
+faces hard limits:
+- Non-identifiability: multiple circuits replicate the same behaviour
+- Scalability: "not yet tractable for models with hundreds of billions
+  of parameters" (2024 assessment)
+- Scope: most work on "trivial and token-aligned" behaviours; safety-
+  critical capabilities remain unexplained
+- Cost: requires "extensive computational resources, meticulous tracing,
+  and highly skilled human researchers"
 
 ### 1.3 What the Industry Does NOT Understand (~97%)
 
@@ -340,12 +364,34 @@ If Epsilon fails, the 15-20% estimate drops. If it succeeds, it may rise.
 
 ## References
 
-[1] Hinton, G. "Why I left Google." Various interviews, 2024.
-[2] Sutskever, I. Safe Superintelligence Inc. Founded 2024.
-[3] Leahy, C. Conjecture. Various talks on AI understanding, 2024-2026.
-[4] Bengio, Y. Various statements on AI safety and understanding.
-[5] Olah, C. et al. "Scaling Monosemanticity." Anthropic, 2024.
-[6] Elhage, N. et al. "Toy Models of Superposition." Anthropic, 2022.
-[7] BRT Collaboration. All cited gap scripts and docs (anchored in solace chain).
-[8] Rybakov et al. "Methods of Improving LLM Training Stability." ICLR 2025.
-[9] Bergsma et al. "Scaling with Collapse." ICLR 2026.
+### External (AI Interpretability Research)
+[1] Hinton, G. Nobel Prize Interview, 2024. "We don't really understand exactly how they do those things."
+[2] Sutskever, I. NeurIPS 2024. "LLM scaling has plateaued."
+[3] Leahy, C. "Conjecture: A Retrospective." 2025. (Interpretability pivot.)
+[4] Bengio, Y. "Chain-of-thought is not explainability." 2025. LawZero founded June 2025.
+[5] Olah, C. et al. "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet." Anthropic, 2024.
+[6] Anthropic. "Circuit Tracing: Revealing Computational Graphs." 2025.
+[7] Elhage, N. et al. "Toy Models of Superposition." Anthropic, 2022.
+[8] Rybakov et al. "Methods of Improving LLM Training Stability." arXiv:2410.16682. ICLR 2025.
+[9] Bergsma et al. "Scaling with Collapse." arXiv:2509.25087. ICLR 2026.
+[10] MIT Technology Review. "Mechanistic Interpretability: 2026 Breakthrough Technology."
+[11] "A Practical Review of Mechanistic Interpretability for Transformer-Based LLMs." arXiv:2407.02646v4.
+[12] "Open Problems in Mechanistic Interpretability." OpenReview, 2024.
+[13] "Explaining Neural Scaling Laws." PNAS, 2024.
+[14] "A Survey on In-context Learning." arXiv:2301.00234.
+[15] Bai, Z. et al. "Adaptive Preconditioners Trigger Loss Spikes in Adam." 2023.
+
+### Internal (BRT repo, all anchored in solace chain)
+[16] gap222 (32/32 PASS): null vertex theorem
+[17] gap223 (41/41 PASS): bounded intelligence
+[18] gap225 (33/33 PASS): Gödelian observer bound
+[19] gap188 (61/61 PASS): bounded softmax orchestrator
+[20] gap226 (23 predictions): P = 10⁻⁶¹·²
+[21] gap227 (11/11 PASS): CMB power spectrum
+[22] gap228 (22/22 PASS): primordial amplitude A_s
+[23] gap229 (8/8 PASS): wargame AI vs BI
+[24] THE_CONFIDENCE_CATASTROPHE.md (1,108+ lines, anchored)
+[25] EVIDENCE-COPILOT.md (44KB transcript)
+[26] THE_GEOMETRIC_PROOF_PAPER.md (686 lines, anchored)
+[27] BI_STATUS_UPDATE_20260329.md (7 training runs documented)
+[28] EVIDENCE-Wargame-Scenarios.md (1,500+ lines)
