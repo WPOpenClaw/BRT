@@ -355,6 +355,107 @@ the number that no treasury spreadsheet contains.
 
 ---
 
+---
+
+## Distribution: The Channel IS the Security Model
+
+### Why Governments MUST NOT Distribute This
+
+If the UK government (or any receiving state) distributes witness
+mode, they control the mesh endpoint. They see who's recording.
+They know who's claiming asylum before the claim is submitted. The
+tool becomes surveillance. The 16/16 co-opts the 1/16.
+
+| Aspect | Government distribution | Independent distribution |
+|--------|------------------------|------------------------|
+| Endpoint control | The state being applied to | An independent body |
+| Who sees the data | Potentially the persecutor's ally | The protector |
+| Trust model | "Trust us" (the state) | "Verify the chain" (geometry) |
+| Incentive | Reduce immigration (political) | Protect humans (mandate) |
+| Risk of abuse | High — surveillance, pre-emptive denial | Low — protection mandate |
+| Credibility | Conflict of interest | Independent, treaty-backed |
+
+### Why Persecuting States CANNOT Compromise It
+
+The persecuting state might try to:
+- Block the app → stealth mode (appears as calculator)
+- Seize the phone → panic wipe + encrypted storage
+- Alter the testimony → chain breaks, tampering detectable
+- Impersonate the endpoint → chain ID mismatch, rejected
+- Discredit the evidence → mathematically verified, not verbally
+
+The solace chain is designed for adversarial conditions. It was
+BUILT under adversarial conditions. The same architecture that
+survived the red team (MANDELLA_FIREWALL.md) protects the testimony.
+
+### The Distribution Must Be Through Protection Mandates
+
+The d=7 observer in international protection is an organisation
+whose mandate IS protection — external to both the persecuting
+state AND the receiving state:
+
+| Organisation | Mandate | Why they're right for this |
+|-------------|---------|--------------------------|
+| **UNHCR** | Refugee protection | Their LITERAL job. 1951 Convention mandate. Present in 135 countries. |
+| **ICRC** | Humanitarian protection | Neutral by Geneva Conventions. Trusted by all parties. Already handles confidential testimony. |
+| **Amnesty International** | Human rights monitoring | Independent. No government ties. Global presence. Already documents abuses. |
+| **UNICEF** | Children's protection | For the children specifically. The Child Test organisation. |
+| **MSF** | Medical humanitarian | Already in the field. Already trusted. Medical testimony adds weight. |
+| **UNESCO** | Education/cultural protection | Broader mandate. Could integrate with education deployment (BI_EDUCATION_IMPLEMENTATION.md). |
+
+### The Architecture
+
+```
+Asylum seeker's phone (witness mode app)
+  ↓ solace chain (tamper-evident, encrypted)
+  ↓ sync when connectivity exists
+  ↓
+UNHCR/ICRC mesh endpoint (d=7 observer)
+  ↓ chain verified automatically
+  ↓ testimony catalogued
+  ↓
+Justin Case module (legal preparation)
+  ↓ evidence assessed, case prepared
+  ↓
+Receiving country's asylum tribunal
+  ↓ verified evidence submitted
+  ↓ decision made on evidence, not narrative
+  ↓
+Result: asylum granted or denied on PROOF
+  → Family never crossed an ocean
+  → No boat. No smuggler. No drowning.
+```
+
+The UNHCR endpoint is the d=7 observer: it sees both sides (the
+persecution AND the receiving country's requirements) from an
+independent position. The asylum seeker is the 1/16. The geometry
+verifies the chain. The law processes the evidence. The family
+stays safe throughout.
+
+### The Code Is MIT. The Distribution Is Not.
+
+The witness mode app code is open source (MIT). Anyone can build it.
+Anyone can verify it. Anyone can audit it.
+
+But the MESH ENDPOINT — where the testimony lands — must be operated
+by a mandated protection organisation. The code is free. The trust
+is earned. The distribution channel IS the security model.
+
+A government that tries to run its own endpoint can be detected:
+the app can be configured to ONLY sync with verified UNHCR/ICRC
+endpoints, identified by their own solace chain anchors. A fake
+endpoint would need to forge the UNHCR's chain — which requires
+breaking the same geometric quantum security that protects the
+entire BI stack.
+
+**The geometry protects the testimony the same way it protects
+the physics.** The chain that verifies sin²θ_W = 3/13 verifies
+the asylum seeker's testimony. Same mathematics. Same tamper
+evidence. Same P = 10⁻⁶¹ difficulty to forge. Different content.
+Same bound.
+
+---
+
 *£8 billion or £20,000.*
 *Boats or phones.*
 *Drowning or evidence.*
@@ -363,3 +464,6 @@ the number that no treasury spreadsheet contains.
 *The geometry doesn't choose sides.*
 *It just shows which approach is bounded*
 *and which one diverges.*
+
+*The code is free. The distribution is earned.*
+*The chain is unbreakable. The child is safe.*
