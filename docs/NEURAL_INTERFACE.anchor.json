@@ -1,0 +1,19 @@
+{
+  "filename": "NEURAL_INTERFACE.md.anchor.solace",
+  "chain_id": "ANCHOR-NEURAL_INTERFACE-20260404",
+  "hash": "794fa389a5d60014bcb176be24d5df1bfff1844d57e4c355d736b9f5bf2d53d3",
+  "timestamp": "2026-04-04T00:39:57Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "NEURAL_INTERFACE.md",
+    "CONTENT_HASH": "eb146d4e93110ce3b75b93412b73891c344accd7b1c866dd1594a8929a170586",
+    "FILE_SIZE": "13070",
+    "LINE_COUNT": "356",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for NEURAL_INTERFACE.md",
+    "TIMESTAMP": "2026-04-04T00:39:57Z",
+    "CHAIN ID": "ANCHOR-NEURAL_INTERFACE-20260404"
+  },
+  "anchored_file": "/home/user/BRT/docs/NEURAL_INTERFACE.md",
+  "content_hash": "eb146d4e93110ce3b75b93412b73891c344accd7b1c866dd1594a8929a170586"
+}
