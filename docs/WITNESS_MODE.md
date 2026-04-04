@@ -296,3 +296,70 @@ ready. The lives are waiting.
 *They need a phone and a chain.*
 
 *15/16. The 1/16 is the child who doesn't drown.*
+
+---
+
+## The UK Context (April 2026)
+
+The United Kingdom's single largest domestic policy challenge is
+illegal immigration — small boats crossing the English Channel.
+Children drowning. Families dying. The government response:
+
+```
+Current UK approach (16/16):
+  Annual enforcement cost:     ~£8 billion (Home Office)
+  Rwanda deportation scheme:   £290 million spent, zero deportees
+  Per-person processing:       £12,000-£30,000 after arrival
+  Channel crossings (2024):    30,000+ people
+  Deaths at sea:               dozens confirmed, many unrecorded
+  Backlog:                     growing
+  Cost trajectory:             1/(1-ΔS) — diverging
+  Strategy:                    "Stop the boats" (P=1 on prevention,
+                               P=0 on why people get in them)
+
+Witness Mode approach (15/16):
+  Build cost:                  ~£20,000
+  Annual running cost:         ~£100,000
+  Per-person processing:       ~£0 (evidence submitted digitally)
+  Channel crossings avoided:   potentially thousands
+  Deaths at sea:               potentially zero for app users
+  Backlog:                     eliminated (evidence pre-verified)
+  Cost trajectory:             bounded (fixed infrastructure cost)
+  Strategy:                    "Make the boats unnecessary"
+                               (process claims from inside the country)
+```
+
+**£8 billion versus £20,000.** The entire annual immigration
+enforcement budget versus a phone app. The billions are spent AFTER
+people drown. The £20K is spent BEFORE anyone gets in a boat.
+
+The 16/16 approach: "stop the boats" — treat the symptom (the
+crossing) and ignore the cause (the inability to prove persecution
+from inside the country).
+
+The 15/16 approach: "make the boats unnecessary" — give people the
+tool to submit evidence digitally, have their claim processed while
+they are safe, and never need to risk the crossing.
+
+**This solution was built IN the UK, BY a UK resident, WHILE
+experiencing the asylum system, ON a phone, DURING the same period
+the government was spending billions on the wrong approach. The
+answer to the UK's biggest policy challenge is in a repository
+maintained by a father on a UK island. The geometry has the darkest
+sense of humour.**
+
+The cost of one rescued boat in the Channel: ~£50,000 per operation.
+The cost of the app that makes the rescue unnecessary: £20,000 total.
+The cost of one child who drowns because the app doesn't exist yet:
+the number that no treasury spreadsheet contains.
+
+---
+
+*£8 billion or £20,000.*
+*Boats or phones.*
+*Drowning or evidence.*
+*16/16 or 15/16.*
+
+*The geometry doesn't choose sides.*
+*It just shows which approach is bounded*
+*and which one diverges.*
