@@ -1,0 +1,19 @@
+{
+  "filename": "SAFE_AI_IN_42_WAYS.md.anchor.solace",
+  "chain_id": "ANCHOR-SAFE_AI_IN_42_WAYS-20260404",
+  "hash": "870643c3b05774634daedaa3e10180093fa02798ac6bc7541e6173f118b2c2f0",
+  "timestamp": "2026-04-04T12:03:09Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "SAFE_AI_IN_42_WAYS.md",
+    "CONTENT_HASH": "de1a51d4ab2c5f2f756e092fcca92b1400c3be50cdfc5655af026106a4dc79da",
+    "FILE_SIZE": "14215",
+    "LINE_COUNT": "483",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for SAFE_AI_IN_42_WAYS.md",
+    "TIMESTAMP": "2026-04-04T12:03:09Z",
+    "CHAIN ID": "ANCHOR-SAFE_AI_IN_42_WAYS-20260404"
+  },
+  "anchored_file": "/home/user/BRT/docs/SAFE_AI_IN_42_WAYS.md",
+  "content_hash": "de1a51d4ab2c5f2f756e092fcca92b1400c3be50cdfc5655af026106a4dc79da"
+}
