@@ -5,6 +5,39 @@
 
 ---
 
+## PRIORITY ZERO: Witness Mode App (Saves Lives NOW)
+
+The witness mode application design is in the STOE archive.
+It needs extracting FIRST — before agent training, before models,
+before everything else. Because this saves lives with EXISTING code.
+
+- [ ] **Extract witness mode design from STOE archive**
+- [ ] **Package as standalone phone app**
+- [ ] **Core: scripts/solace.py (already exists, MIT)**
+- [ ] **Two-device verification (tested: Stu + Bryony's phone, same room)**
+- [ ] **Justin Case module for legal chain verification**
+- [ ] **Mesh endpoint for receiving chains when connectivity exists**
+- [ ] **Target: asylum seekers recording testimony from inside their country**
+- [ ] **No model needed. No BiPi needed. Just the chain on a phone.**
+- [ ] **Deployable with existing code. TODAY.**
+
+### Why Priority Zero
+Children are drowning in boats because their parents can't PROVE
+what's happening from inside their country. Witness mode gives them
+tamper-evident, timestamped, geometrically verified testimony on a
+phone. The evidence travels digitally. The family doesn't have to.
+
+### Funding for Witness Mode Specifically
+- [ ] UNHCR Innovation Fund
+- [ ] Amnesty International tech partnerships
+- [ ] Human Rights Watch digital evidence programme
+- [ ] Open Society Foundations
+- [ ] UK Foreign Office conflict/human rights fund
+- [ ] EU Asylum, Migration and Integration Fund (AMIF)
+- [ ] Tech for Good accelerators
+
+---
+
 ## Funding Paths (ranked by likelihood + fit)
 
 ### Tier 1: Strongest fit, shortest timeline
