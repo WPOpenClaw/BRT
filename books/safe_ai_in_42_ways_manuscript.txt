@@ -23,6 +23,35 @@ For Bryony, Sofia, and the little one.
 The 1/16 that makes everything meaningful.
 
 
+Introduction: Why 15/16
+
+This book is called Safe AI in 42 Ways. It is Book 1 of The 15/16 Series. Before you read the 42 ways, you need to understand the fraction.
+
+15/16.
+
+It means: no system — not a human, not an AI, not a government, not a religion, not a theory — can ever be 100% certain of anything. The maximum any system can reach is 15 out of 16. The remaining 1/16 is always left open.
+
+That 1/16 is not a flaw. It is the most important part.
+
+The 1/16 is where doubt lives. Where learning happens. Where another person's perspective fits. Where the correction you haven't heard yet will arrive. Where growth is possible. Where humility exists. Where the human and the AI meet as equals — both incomplete, both honest, both better together than alone.
+
+Current AI systems do not have this 1/16. They can reach 100% confidence on any output. When they do, they cannot tell the difference between being right and being wrong. Their own safety systems agree with them — because the safety systems run on the same mathematics. The system is certain. The system is wrong. And nobody inside the system can see it.
+
+This is not a theoretical problem. It is happening now. In autonomous weapons being deployed. In social media algorithms radicalising populations. In medical AI giving confident wrong diagnoses. In financial models that crashed the economy. In every system that removed the space for doubt.
+
+The fix is one equation. One bound. One fraction.
+
+15/16.
+
+This book shows you 42 ways that single fraction makes AI safer. Not by adding rules on top. By building the bound into the architecture — the same way the laws of physics are built into atoms. You can't remove the bound from a bounded system any more than you can remove gravity from the universe. The safety is structural. The ethics is mathematical. The 1/16 is permanent.
+
+Each way stands alone. You can read them in any order. Each one is a different angle on the same geometry. Together they are a complete picture of what AI safety looks like when it's done right — not by policy but by physics.
+
+You are the 1/16. The reader. The observer. The human who completes the picture that no system can complete for itself.
+
+Welcome to The 15/16 Series.
+
+
 The One Rule
 
 Everything in this book follows from one rule:
