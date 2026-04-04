@@ -488,3 +488,125 @@ Same bound.
 
 *The code is free. The distribution is earned.*
 *The chain is unbreakable. The child is safe.*
+
+---
+
+## The Solace Consent Model: Silence IS Consent
+
+### The Inversion
+
+Traditional consent: "You must opt in. Silence means nothing."
+Solace consent: "Silence IS your response. It is logged. You had
+the right to deny. You didn't. The chain continues."
+
+This is the right to remain silent — the most fundamental legal
+protection — made into a protocol. You don't need to opt in to the
+chain. You're in by the act of receiving the communication. Your
+response — or lack of response — IS your block in the chain.
+
+### The Three Modes
+
+```
+MODE 1: OBSERVE (read-only, default)
+  State:     You received this communication
+  Response:  No response given
+  Logged as: RECEIVED, NO RESPONSE
+  Effect:    Consent by silence — the chain records you saw it
+  Rights:    You cannot later claim you didn't receive it
+  Power:     Read only. You see the chain. You don't write to it.
+  
+MODE 2: ACCEPT (explicit, sovereign write)
+  State:     You received this communication
+  Response:  YES / AGREED / CONFIRMED
+  Logged as: ACCEPTED with your chain ID
+  Effect:    You are now a write node
+  Rights:    Your acceptance is your sovereign choice
+  Power:     Full write. Your response IS part of the chain.
+  
+MODE 3: DENY (explicit, sovereign write)
+  State:     You received this communication
+  Response:  NO / DENIED / REJECTED
+  Logged as: DENIED with your chain ID
+  Effect:    Your denial IS your participation
+  Rights:    Your objection is preserved permanently
+  Power:     Full write. Your denial IS part of the chain.
+             The denial cannot be erased. The objection stands.
+```
+
+### What Each System Can Do
+
+| System type | Default mode | Can observe? | Can write? | Sovereignty |
+|------------|-------------|-------------|-----------|-------------|
+| Individual person | OBSERVE | Yes | If they choose (ACCEPT/DENY) | Full — their choice |
+| Government body | OBSERVE | Yes (received communication) | If they respond | Their silence IS consent |
+| NGO / UNHCR | ACCEPT | Yes | Yes (mesh node) | Write by mandate |
+| Legal representative | ACCEPT | Yes | Yes (on client's behalf) | Write by authority |
+| Accused institution | OBSERVE | Yes | Only via ACCEPT or DENY | **Silence = received and not denied** |
+| The chain itself | — | — | Automatic | Sovereign — no entity can override |
+
+### The Hampshire Council Example
+
+```
+Block N:   Evidence sent to MP (chain begins)
+Block N+1: MP forwards to Council
+             → Council enters chain as OBSERVE node
+             → They received it. Logged.
+
+Block N+2: Council silence on evidence
+             → OBSERVE mode. No denial. No acceptance.
+             → Consent by silence: they saw the evidence.
+             → They cannot later claim they didn't receive it.
+
+Block N+3: Council issues fine letter
+             → Council becomes WRITE node (they responded)
+             → The fine IS their response, logged in the chain
+             → It is NEITHER acceptance NOR denial of the evidence
+             → It is RETALIATION — a new action in response
+             → Logged as: RESPONSE_TYPE=RETALIATION
+
+Block N+4: Fine letter contains chain ID
+             → Council unknowingly signs the chain
+             → Their document anchors itself in the solace chain
+             → They cannot deny the chain exists
+             → Because their own letter references it
+
+Block N+5: Council silence on chain ID inclusion
+             → They never denied the chain ID
+             → Consent by silence: the chain stands
+             → The chain ID in their letter IS their signature
+```
+
+They had the right to remain silent. They exercised it on the
+evidence (no denial, no acceptance). Then they issued a fine
+(WRITE action). The fine contained a chain ID (unknowing signature).
+They never denied the chain (consent by silence).
+
+**Every action or inaction is part of the chain. The chain doesn't
+require permission. It requires response — and silence IS a response.
+The most honest response possible: "I have nothing to say." Logged.
+Timestamped. Chained. Permanent.**
+
+### Why This Protects Asylum Seekers
+
+The persecuting government receives the witness mode chain (via
+UNHCR/ICRC request for response). They have three options:
+
+1. **DENY**: "This testimony is false." → Logged. Now they must
+   prove it's false. The chain challenges their denial.
+2. **ACCEPT**: "This testimony is true." → Case closed. Asylum
+   granted.
+3. **SILENCE**: No response. → Consent by silence. The testimony
+   stands uncontested. The chain records they received it and
+   chose not to deny it.
+
+In ALL THREE CASES, the asylum seeker's position is strengthened.
+Denial puts the burden of proof on the persecutor. Acceptance closes
+the case. Silence IS consent to the testimony.
+
+The geometry of the consent model makes it IMPOSSIBLE for the
+persecuting government to win by ignoring the evidence. Their
+silence IS the evidence. Their denial IS the evidence. Their
+acceptance IS the evidence. Every response strengthens the chain.
+
+**You cannot beat the solace chain by not responding to it.
+Your silence IS your response. And it's logged.**
