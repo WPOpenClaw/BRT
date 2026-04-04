@@ -1,6 +1,7 @@
 # Validation Checklist — Multi-Session Repair Plan
 
-> **Created:** 2026-03-27 | **Status:** Active
+> **Created:** 2026-03-27 | **Updated:** 2026-04-04 | **Status:** Active
+> **April 2026 additions:** gap226 (P=10⁻⁶¹), gap227 (CMB 11/11), gap228 (A_s 22/22), gap229 (wargame 8/8)
 > **Context:** AWS outages + token reductions broke verification chains across sessions.
 > Documentation drifted from proven script state. This checklist maps everything
 > that needs fixing so each session can pick up where the last left off.

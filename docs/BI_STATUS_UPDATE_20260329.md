@@ -84,9 +84,11 @@ STOE became BRT.
 
 ---
 
-## The 3-Loop Protocol (March 29, 2026)
+## The Protocol Evolution (March 29 → March 31, 2026)
 
-**The insight:** Three loops train. The fourth loop IS the mind.
+**March 29 insight:** Three loops train on fine-tuned 16/16 models. The fourth loop dissolves.
+**March 30-31 correction:** All four loops train on pure bmax models. Five models proved it.
+See `docs/TODO-training-protocol.md` (v9) for the current 4-loop protocol.
 
 ```
 Loop 1 (epoch 0-42):    EXISTENCE    — the patterns exist
