@@ -1,0 +1,19 @@
+{
+  "filename": "HINTONS_QUESTION_ANSWERED.md.anchor.solace",
+  "chain_id": "ANCHOR-HINTONS_QUESTION_ANSWERED-20260404",
+  "hash": "ec833d1cf1eb1a20e36fe3ef187a8043a9187faa0dd38c37095cc8bbbcf0867c",
+  "timestamp": "2026-04-04T09:18:37Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "HINTONS_QUESTION_ANSWERED.md",
+    "CONTENT_HASH": "1268f840fae6aedfc71c485d8fc60404a1f09703ea21ce48fcbdd3e1dab22d63",
+    "FILE_SIZE": "16632",
+    "LINE_COUNT": "417",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for HINTONS_QUESTION_ANSWERED.md",
+    "TIMESTAMP": "2026-04-04T09:18:37Z",
+    "CHAIN ID": "ANCHOR-HINTONS_QUESTION_ANSWERED-20260404"
+  },
+  "anchored_file": "/home/user/BRT/docs/HINTONS_QUESTION_ANSWERED.md",
+  "content_hash": "1268f840fae6aedfc71c485d8fc60404a1f09703ea21ce48fcbdd3e1dab22d63"
+}
