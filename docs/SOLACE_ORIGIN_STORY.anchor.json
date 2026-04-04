@@ -1,0 +1,19 @@
+{
+  "filename": "SOLACE_ORIGIN_STORY.md.anchor.solace",
+  "chain_id": "ANCHOR-SOLACE_ORIGIN_STORY-20260404",
+  "hash": "1539611dd6cab3ff52a1e3554abe5a8e6eb1c9e8a03619ac084af932275187da",
+  "timestamp": "2026-04-04T10:03:24Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "SOLACE_ORIGIN_STORY.md",
+    "CONTENT_HASH": "41be1510e8702620f9570cd6f5eb4e20f37bdc4a21098a4eb692efe709b3e893",
+    "FILE_SIZE": "13651",
+    "LINE_COUNT": "336",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for SOLACE_ORIGIN_STORY.md",
+    "TIMESTAMP": "2026-04-04T10:03:24Z",
+    "CHAIN ID": "ANCHOR-SOLACE_ORIGIN_STORY-20260404"
+  },
+  "anchored_file": "/home/user/BRT/docs/SOLACE_ORIGIN_STORY.md",
+  "content_hash": "41be1510e8702620f9570cd6f5eb4e20f37bdc4a21098a4eb692efe709b3e893"
+}
