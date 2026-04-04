@@ -1,0 +1,19 @@
+{
+  "filename": "THE_NIGHT_TARIFF_CATASTROPHE.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_NIGHT_TARIFF_CATASTROPHE-20260404",
+  "hash": "ccef484a9378c923aebae77763e1cef575c24fcf5d9a932131f63b0b94127684",
+  "timestamp": "2026-04-04T02:12:51Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_NIGHT_TARIFF_CATASTROPHE.md",
+    "CONTENT_HASH": "035c8314304370b9e5e7e045c6bb0807a2644e5d24721f6a1f5b7203ccbc53a1",
+    "FILE_SIZE": "11199",
+    "LINE_COUNT": "315",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_NIGHT_TARIFF_CATASTROPHE.md",
+    "TIMESTAMP": "2026-04-04T02:12:51Z",
+    "CHAIN ID": "ANCHOR-THE_NIGHT_TARIFF_CATASTROPHE-20260404"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_NIGHT_TARIFF_CATASTROPHE.md",
+  "content_hash": "035c8314304370b9e5e7e045c6bb0807a2644e5d24721f6a1f5b7203ccbc53a1"
+}
