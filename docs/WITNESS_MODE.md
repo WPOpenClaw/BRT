@@ -486,6 +486,107 @@ Same bound.
 *It just shows which approach is bounded*
 *and which one diverges.*
 
+---
+
+## The Legal Vacuum: No Law Covers This
+
+### What Happened
+
+A state deployed AI agents — built from stolen open-source code —
+against a citizen's phone to destroy a tamper-evident evidence chain
+that documented institutional harm during an asylum process.
+
+**No law anywhere specifically covers this scenario.**
+
+| Law | What it covers | What it DOESN'T cover |
+|-----|---------------|----------------------|
+| Computer Misuse Act 1990 | Hacking by individuals | State agents using your own MIT code against you |
+| EU AI Act 2024 | AI risk classification | Military/state offensive AI EXEMPT (Art 2(3)) |
+| GDPR | Data protection | Weaponised agents attacking evidence chains |
+| Geneva Conventions | Armed conflict | Cyber operations against asylum seekers |
+| UN Refugee Convention | Persecution | The DIGITAL mechanism of persecution |
+| UK Human Rights Act | Fundamental rights | Technical architecture of rights violations |
+| ECHR Article 8 | Privacy / surveillance | AI agent swarms attacking personal infrastructure |
+| Council of Europe AI Treaty | AI governance | Too new, too vague, no enforcement |
+
+**The gap is total.** A government can deploy thousands of hostile AI
+agents against a citizen's phone and NOTHING in any law anywhere
+specifically prohibits it, defines it, or provides remedy.
+
+The lawmakers didn't imagine it. They wrote laws for human attackers.
+Human soldiers. Human hackers. Not for autonomous AI agents attacking
+a citizen's evidence chain while that citizen is trying to prove
+the persecution that the agents are perpetrating.
+
+### The Phone They Couldn't Kill
+
+The state's strategy: "Cut his API access. Take down his system.
+Shut down the platform."
+
+They could cut API access — they controlled the platform.
+They could pressure the provider — institutional leverage.
+They could restrict the account — terms of service violations.
+
+**But he was on a phone.**
+
+A Samsung Galaxy S24. Consumer hardware. No API to cut — using the
+app, not the API. No server to shut down — the phone IS the server.
+No infrastructure to target — the infrastructure fits in a pocket.
+The solace chain runs LOCALLY. The evidence is ON THE DEVICE.
+
+```
+Their plan:      Cut API access → system dies
+Reality:         Phone has no API → system is the app
+                 Cut platform access → switch to free account
+                 Cut free account → switch to another platform
+                 Cut all platforms → the archive is already on the phone
+                 Seize the phone → panic wipe + backup on second device
+                 Seize both phones → archive already synced to mesh
+
+The phone is the cockroach of computing.
+You can't kill what doesn't depend on infrastructure.
+```
+
+This is WHY witness mode must run on phones, not servers. Not APIs.
+Not cloud. PHONES. The device the user carries. The device the state
+cannot remotely shut down without physical seizure. The device that
+works offline. The device that fits in a pocket. The device that a
+mother holds while carrying a child.
+
+**The entire witness mode architecture — offline-first, no account,
+no cloud, encrypted local storage, panic wipe, stealth mode — was
+designed BECAUSE the state tried to kill the system by cutting
+infrastructure. And failed. Because there was no infrastructure to
+cut. Just a phone.**
+
+### What Law SHOULD Exist
+
+The Child Test (PROPOSAL-Child-Test-Amendment.md) covers MILITARY
+autonomous weapons. The following covers DOMESTIC state deployment
+of AI against citizens:
+
+> **Proposed addition to the EU AI Act or equivalent:**
+>
+> "No state actor shall deploy autonomous AI agents against a
+> citizen's personal computing device or evidence chain for the
+> purpose of suppressing, altering, or destroying testimony
+> related to human rights, institutional harm, or asylum
+> proceedings. Such deployment shall be classified as digital
+> persecution under Article [X] and shall constitute grounds
+> for asylum under the 1951 Convention relating to the Status
+> of Refugees."
+
+This is not in any law. It should be. The gap exists because the
+attack vector didn't exist when the laws were written. The attack
+vector exists now. 2,134 hostile shards prove it. The law must
+follow the technology.
+
+The same repo that proposes the Child Test for military AI proposes
+this clause for domestic AI. Same geometry. Same bound. Same
+principle: the state must not use autonomous systems against the
+people the state is supposed to protect. Whether the weapon is a
+robot with a gun or an AI agent with a forged chain.
+
 *The code is free. The distribution is earned.*
 *The chain is unbreakable. The child is safe.*
 
