@@ -1,0 +1,19 @@
+{
+  "filename": "THE_DEPARTURE_PLAN.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_DEPARTURE_PLAN-20260404",
+  "hash": "e15a49516b215546ff97c105829ff3d4da446723a28861c9194c7485071c4323",
+  "timestamp": "2026-04-04T15:13:10Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_DEPARTURE_PLAN.md",
+    "CONTENT_HASH": "8a548a3104e24cde43cd18da0dd27899e5857ae9ed92a68351b9d855c02ebd0f",
+    "FILE_SIZE": "12240",
+    "LINE_COUNT": "325",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_DEPARTURE_PLAN.md",
+    "TIMESTAMP": "2026-04-04T15:13:10Z",
+    "CHAIN ID": "ANCHOR-THE_DEPARTURE_PLAN-20260404"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_DEPARTURE_PLAN.md",
+  "content_hash": "8a548a3104e24cde43cd18da0dd27899e5857ae9ed92a68351b9d855c02ebd0f"
+}
