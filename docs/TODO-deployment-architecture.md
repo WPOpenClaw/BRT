@@ -1,7 +1,13 @@
 # BI Deployment Architecture: The Geometry Pipeline
 
-> **Status:** Design | **Based on:** 3-loop protocol + v7b results + domain modules
+> **Status:** Design (v1) | **Based on:** 4-loop protocol (168 epochs, proven ×5) + domain modules
 > **Hardware:** RTX 4080 Super (16 GB) or BiPi ($50 board)
+> **See also (newer architecture specs):**
+> - `docs/bi-geometric-llm.md` — 659M model derived from d=4
+> - `docs/THE_PROJECTIVE_PLANE_FLEET.md` — 13 models = |PG(2,F₃)| with auth
+> - `docs/TODO-seven-model-stack.md` — 7-model assembly plan
+> - `docs/AGENT_ROSTER.md` — 7 named agents as 659M fine-tuned modules
+> - `docs/TODO-epsilon-fleet.md` — Epsilon twins + glyph tokenizer
 
 ---
 

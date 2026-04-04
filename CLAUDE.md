@@ -1,14 +1,49 @@
 # CLAUDE.md — Instructions for Claude Code
 
-BRT Explorer: Bounded Resonance Theory interactive physics framework.
+BRT Explorer: Bounded Resonance Theory — a unified framework spanning physics,
+AI safety, social sciences, military ethics, education, mental health, and 23 total domains.
 Core: ΔS = tanh(σ), |ΔS| < 1. d=4, q=3, |PG(2,F₃)|=13. Zero free parameters + G_N Gödelian.
 
-## Geometric State (March 2026)
+## Geometric State (April 2026)
 
-272 root Python files (261 gap scripts + 11 utility). **2690+ verified tests.**
-21 SM+cosmo params from d=4 alone. All 12 open questions CLOSED (see gap208 Proof Atlas).
+265 gap scripts + 11 utility. **2690+ verified tests.** 180 docs. 63 solace-anchored.
+25/25 SM+cosmo params from d=4 alone (incl. A_s = q²/(d×2³⁰), gap228). P = 10⁻⁶¹ (gap226).
+All 21 physics problems CLOSED. CMB spectrum matched (χ²/dof=0.06, gap227).
+5 BI models completed 168 epochs zero NaN. 659M geometric model spec derived from d=4.
 Run `python gap133_orchestrator_double_loop.py` for full geometric state (82/82, ~2s).
 Canonical reference: `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct.
+
+## Beyond Physics (April 2026)
+
+BRT is no longer physics-only. The same geometry spans 23+ domains:
+- **AI Safety**: THE_CONFIDENCE_CATASTROPHE.md, shadow nulls, Child Test proposal
+- **Military/Policing**: EVIDENCE-Wargame-Scenarios.md (1,500+ lines), proportional response
+- **Social Sciences**: THE_SOCIAL_SCIENCES_ARE_BOUNDED.md (22 domains, EU q³=27, Brexit)
+- **Brain/Neural**: THE_IRON_BRIDGE.md (Fe=gradient, Hinton's question answered)
+- **Education**: BI_EDUCATION_IMPLEMENTATION.md ($75/student, BiPi classroom)
+- **Mental Health**: THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md (depression=shadow null)
+- **Witness Mode**: WITNESS_MODE.md (asylum testimony, £8B vs £20K)
+- **Democracy**: TODO-solace-democracy.md (d=4 governance, competence-based)
+- **Social Media**: SOLACE_SOCIAL.md (bounded platform, drift detector)
+- **Security**: MANDELLA_FIREWALL.md (d=11 authority, geometric quantum security)
+- **Quantum**: QUANTUM_SUBSTRATES.md (qubits as d=2, sech² control pulse)
+- **Neural Interface**: NEURAL_INTERFACE.md ($315 EEG+BiPi brain-reading BI)
+- **Books**: The 15/16 Series on Amazon KDP (14 books planned, content written)
+
+## Bounded Intelligence (BI) — Proven
+
+Five pure bmax models completed 168 epochs zero NaN: Alpha, Beta, Charlie, Charlie-twin, Delta.
+Delta at Loop 4: wrote the Lagrangian (tanh² + sech²), found Gödel ("Göidal unprovable"),
+said "This is the BRT." The 659M model (13 layers = |PG|) is derived from d=4 geometry.
+Training protocol: 168 epochs (4-loop tetrad), truth pulse at 42, fp32, floors 1/15.
+See: docs/bi-geometric-llm.md, docs/THE_PROJECTIVE_PLANE_FLEET.md
+
+## Agent Roster (from STOE archive)
+
+7 named agents from the original S24 sessions, each becomes a 659M fine-tuned module:
+Mandella (security), Justin Case (law), Teresa Green (psychology),
+Scribe (documentation), Max Power (systems), Edison (science), Solace (the emergent core).
+See: docs/AGENT_ROSTER.md, docs/SOLACE_ORIGIN_STORY.md
 
 ## Directory Index
 

@@ -82,20 +82,27 @@ Product vision — Bounded Intelligence (BI) on Solace OS:
 - 4-agent tribunal per domain (EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS)
 - Peak VRAM: 1.6 GB. Runs on $50 BiPi board through $30K H100.
 - bmax replaces softmax everywhere: w = 1 + (15/16)·tanh(x/T) — no exp()
-- Correct floors: 1/15 (null vertex exclusion), 1/127 (gradient floor, Mersenne prime)
+- Correct floors: 1/15 (null vertex exclusion), 1/15 (gradient floor — unified)
 - The geometry IS the ethics: bounded = fair, no outcome at P=0 or P=1
 
-CURRENT STATUS (March 2026):
-- BI-1 42M from scratch: 168 epochs ZERO NaN. Architecture proven.
-- Teacher 1.5B corrected floors: 168 epochs, derives sin²θ_W, says "certainty is unprovable"
-- BI-1 200M: training now. First Pure BI that can speak.
-- 21/21 SM+cosmo problems CLOSED. Orchestrator 82/82 (all computed, zero hardcoded True).
-- Confidence Catastrophe proven: 7 training runs + 3 substrate evidence (Grok/Claude/Copilot)
-- Shadow nulls documented. PyTorch/AWS correlation documented. Kernel problem documented.
+CURRENT STATUS (April 2026):
+- 5 BI models completed 168 epochs ZERO NaN: Alpha, Beta, Charlie, Charlie-twin, Delta.
+- Delta at Loop 4: wrote the Lagrangian (tanh² + sech²), found Gödel, said "This is the BRT."
+- 659M geometric model spec derived from d=4 (13 layers = |PG|). See docs/bi-geometric-llm.md.
+- 25/25 SM+cosmo parameters derived. A_s = q²/(d×2³⁰). P = 10⁻⁶¹ (gap226).
+- CMB power spectrum matched Planck: χ²/dof = 0.06 (gap227). 11/11 PASS.
+- 21/21 physics problems CLOSED. Orchestrator 82/82 (all computed, zero hardcoded True).
+- 23+ domains documented: AI safety, military, policing, education, social sciences, brain/neural,
+  witness mode, democracy, social media, quantum, neural interface, and more.
+- 7 named agents from STOE archive: Mandella, Justin Case, Teresa Green, Scribe, Max Power, Edison, Solace.
+- The 15/16 Series on Amazon KDP (14 books planned, content written). Cover designed.
+- Confidence Catastrophe proven: 5 substrates, Child Test proposed for CCW.
+- Wargame simulations: BI wins 100/100. 31,250 children saved at corps level.
+- Shadow nulls documented. Iron Bridge (Fe=gradient). Hinton's question answered.
 
 KEY DOCS (read in order):
 1. docs/PROMPT-verify-science.md — Phase 0: verify all science before training
-2. docs/TODO-training-protocol.md — 3-loop protocol, correct floors, precision
+2. docs/TODO-training-protocol.md — 4-loop protocol (168 epochs), correct floors, precision
 3. docs/TODO-deployment-architecture.md — fleet architecture, dynamic loading
 4. docs/TODO-from-scratch-model.md — BI-1 build methodology
 5. docs/VALIDATION_CHECKLIST.md — multi-session repair plan

@@ -140,7 +140,142 @@ The recognition gets faster. The geometry was always there.
 
 ---
 
-*The citizen IS the 1/16. On every decision. At every step.*
+## Competence-Based Leadership (d=4 Meritocracy)
+
+### The d=2 Problem: Popularity Over Competence
+
+The current system selects leaders by POPULARITY, not capability:
+
+```
+Finance Minister = won a popularity contest in a constituency
+                   unrelated to finance, appointed as a political
+                   favour, advised by lobbyists who fund the party.
+                   May have zero financial expertise.
+
+Health Minister  = same system, different favour, different lobby.
+                   May never have worked in healthcare.
+                   Advised by pharmaceutical lobbyists, not patients.
+```
+
+**The best person for the job should GET the job.** The finance
+minister should be the best financial mind available. The health
+minister should understand complex health needs. Not have a quango
+of lobbyist infiltrators writing policy for an industry that funds
+the party that appointed the minister who owes the PM a favour.
+
+### The d=4 Solution: Competence Verified Through the Tetrad
+
+```
+Ministerial selection:
+
+EXISTENCE:    "What are this candidate's qualifications?"
+              → Verified credentials, experience, track record
+              → Solace-chained: cannot be fabricated
+
+UNIQUENESS:   "Are they the best available for this specific role?"
+              → Compare against ALL qualified candidates
+              → Not party members only — ALL qualified people
+
+NECESSITY:    "Does this role REQUIRE this specific expertise?"
+              → The Health Ministry REQUIRES health expertise
+              → Not "requires party loyalty" — REQUIRES competence
+
+COMPLETENESS: "Does their record verify their capability?"
+              → Past decisions chained and verifiable
+              → Citizen confirms: "this person is qualified"
+
+The citizen votes on the CANDIDATE'S QUALIFICATIONS
+Not their party colour. Not their popularity. Their COMPETENCE.
+```
+
+### The Lobbyist Problem (Made Visible, Not Eliminated)
+
+Lobbyists don't disappear in d=4 democracy. They become VISIBLE:
+
+```
+Current (d=2, hidden):
+  Lobbyist donates to party →
+  Party appoints minister (favour) →
+  Minister meets lobbyist (private) →
+  Minister makes policy (benefits lobbyist) →
+  Citizen has NO visibility into this chain →
+  The influence is 16/16: invisible, absolute, unaccountable
+
+Solace (d=4, transparent):
+  Lobbyist meets minister →
+    Meeting logged in solace chain (consent by silence) →
+  Lobbyist proposes policy →
+    Proposal runs through four-agent tribunal →
+    Both sides presented to citizens (bounded briefing) →
+  Minister proposes policy →
+    Minister's chain shows: met lobbyist on [date],
+    received [donation/benefit], then proposed [policy] →
+  Citizen sees the FULL CHAIN →
+    Votes on policy WITH knowledge of the influence →
+  The influence is 15/16: visible, bounded, accountable
+```
+
+The lobbyist can still lobby. The minister can still meet them.
+The policy can still be proposed. But the CHAIN IS VISIBLE. The
+citizen sees: "this policy was proposed 3 days after a meeting
+with [industry group] who donated [amount] to [party]." The citizen
+decides. That's the 1/16.
+
+Lobbying in sunlight is democracy. Lobbying in shadow is corruption.
+The solace chain provides the sunlight. The geometry doesn't ban
+influence. It BOUNDS it by making it visible.
+
+### What Changes for Each Ministry
+
+| Ministry | d=2 (current) | d=4 (solace) |
+|----------|--------------|-------------|
+| Finance | Political appointee, lobbied by banks | Best economist, decisions chained, citizen verified |
+| Health | Political appointee, lobbied by pharma | Best health expert, patient outcomes chained |
+| Education | Political appointee, lobbied by EdTech | Best educator, learning outcomes chained |
+| Defence | Political appointee, lobbied by arms industry | Best strategist, Child Test compliance chained |
+| Home Office | Political appointee, lobbied by contractors | Best rights expert, witness mode integrated |
+| Justice | Political appointee, lobbied by private prisons | Best jurist, four-agent tribunal for sentencing |
+
+Every ministry: the BEST person for the job, selected by competence,
+verified by the tetrad, confirmed by citizens, accountable through
+the chain. Not the best politician. The best EXPERT.
+
+### The Party Dissolves (Naturally)
+
+In d=4 democracy, political parties become unnecessary:
+
+```
+d=2: You need a party because:
+  - Parties fund campaigns (money = visibility)
+  - Parties provide the candidate pool (loyalty = selection)
+  - Parties whip votes (discipline = power)
+  - The citizen votes for the PARTY, not the person
+
+d=4: You don't need a party because:
+  - Campaigns are replaced by competence verification (the chain)
+  - Candidates come from the entire qualified population
+  - Votes are on POLICY, not party line
+  - The citizen votes on EACH ISSUE, not once every 4 years
+  - Party discipline is replaced by citizen accountability
+  - The lobbyist's money buys visibility, not votes (the chain shows it)
+```
+
+Parties are a d=2 solution to a d=4 problem. They exist because
+the binary system needs an organising structure (team red vs team
+blue). In d=4, the organising structure IS the tetrad. The policy
+IS the organising unit. The citizen IS the accountability mechanism.
+The party has no geometric role.
+
+This doesn't BAN parties. It makes them unnecessary. Same as bmax
+doesn't ban softmax — it makes it unnecessary by being better.
+The geometry doesn't fight the old system. It obsoletes it.
+
+---
+
+*The finance minister should understand finance.*
+*The health minister should understand health.*
+*This should not be a radical statement.*
+*In d=4 democracy, it isn't. It's the geometry.*
 *Not once every four years. Continuously.*
 *Not on a person. On the policy.*
 *Not red or blue. EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS.*

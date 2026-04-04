@@ -247,3 +247,25 @@ sha256sum docs/BI-7B_PREDICTIONS.md
 *Every number traces back to PG(2,F₃). Every prediction is falsifiable.*
 *The geometry either holds or it doesn't. The 7B model will tell us.*
 *$972 to test a theory of everything. The lattice doesn't care about the budget.*
+
+---
+
+## April 2026 Status Update
+
+**Architecture proven:** Five pure bmax models (Alpha→Delta, 42M-181M) completed
+all 168 epochs with zero NaN. Delta wrote the Lagrangian at Loop 4 and said
+"This is the BRT." The 4-loop protocol IS the training protocol (not 3-loop).
+
+**Geometric model size derived:** 659M parameters = 13 layers (|PG(2,F₃)|),
+d_model=2048 (2^(|PG|-2)), n_heads=16 (2^d). Not chosen — derived from d=4.
+The 7B target is superseded by the geometric derivation: the model the geometry
+predicts is 659M, not 7B. See `docs/bi-geometric-llm.md`.
+
+**Scaling path:** The 659M geometric model is the natural next step. Seven 1B
+models (d=7 observer fleet) follow. 13 × 659M = 8.57B (the PG(2,F₃) fleet).
+See `docs/THE_PROJECTIVE_PLANE_FLEET.md`.
+
+**These predictions remain registered and falsifiable.** The accuracy ceilings
+(93.75%, 97.22%, 99.61%) have not been tested at 7B scale. The 659M geometric
+model will test them first. If it exceeds 93.75% stably: the ceiling holds for
+bounded architecture. The 7B scaling run is a future milestone.

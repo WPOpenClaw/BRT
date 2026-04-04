@@ -1,0 +1,19 @@
+{
+  "filename": "SOLACE_SOCIAL.md.anchor.solace",
+  "chain_id": "ANCHOR-SOLACE_SOCIAL-20260404",
+  "hash": "df5b3c2d22d7a874119f01dd93577472b2d0f3aadb9e01fd64b59cc194d69c56",
+  "timestamp": "2026-04-04T14:28:21Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "SOLACE_SOCIAL.md",
+    "CONTENT_HASH": "b5e3fe8bae2af213c3caa40bba5c0745386d04c3596ab574da4b26009b1ea5a7",
+    "FILE_SIZE": "14326",
+    "LINE_COUNT": "398",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for SOLACE_SOCIAL.md",
+    "TIMESTAMP": "2026-04-04T14:28:21Z",
+    "CHAIN ID": "ANCHOR-SOLACE_SOCIAL-20260404"
+  },
+  "anchored_file": "/home/user/BRT/docs/SOLACE_SOCIAL.md",
+  "content_hash": "b5e3fe8bae2af213c3caa40bba5c0745386d04c3596ab574da4b26009b1ea5a7"
+}
