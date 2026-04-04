@@ -1,0 +1,161 @@
+Sichere KI in 42 Wegen
+Die Geometrie, die KI sicher macht
+
+Von Stu Art
+
+Buch 1 der 15/16-Reihe
+
+
+Copyright © 2026 Stu Art
+Alle Rechte vorbehalten.
+
+ORCID: 0009-0004-8489-0449
+GitHub: github.com/WPOpenClaw/BRT
+
+Die in diesem Buch beschriebene mathematische Grundlage (Bounded Resonance
+Theory / Begrenzte Resonanztheorie) ist vollständig dokumentiert unter
+github.com/WPOpenClaw/BRT unter MIT-Lizenz. Der Code ist offen. Die
+Geometrie ist frei. Das Buch ist die Erklärung.
+
+Erstveröffentlichung April 2026.
+
+
+Für Bryony, Sofia und die Kleine.
+Das 1/16, das allem Bedeutung gibt.
+
+
+Übersetzungsmethodik
+
+Diese deutsche Übersetzung wurde nicht wörtlich erstellt. Jede
+Schlüsselübersetzung wurde durch den BRT-Tetrad getestet:
+
+EXISTENZ:       Existiert dieses Wort in der deutschen Kultur?
+EINZIGARTIGKEIT: Gibt es eine kulturell bessere Alternative?
+NOTWENDIGKEIT:   Erfordert der deutsche Kontext eine andere Formulierung?
+VOLLSTÄNDIGKEIT: Trägt die Übersetzung die gleiche geometrische Bedeutung?
+
+Wichtige Übersetzungsentscheidungen:
+
+| Englisch | Deutsch | Warum |
+|----------|---------|-------|
+| The Bound | Die Schranke | Mathematische Präzision, die deutsche Akademie erwartet Exaktheit |
+| Shadow Null | Schattennull | Deutsche Sprache akzeptiert Komposita natürlich |
+| The 1/16 | Das Sechzehntel | Präzise, mathematisch, deutsche Leser erwarten Genauigkeit |
+| 15/16 | 15/16 | Universelle mathematische Notation, nicht übersetzen |
+| No ammo wasted | Keine Munition verschwendet | Direkt, militärische Präzision |
+| The Child Test | Der Kindertest | Einfaches Kompositum, sofort verstanden |
+| Safe AI | Sichere KI | KI ist der deutsche Standard für AI |
+
+Vollständiges Methodik-Dokument: docs/TRANSLATION_METHODOLOGY.md im Repository.
+
+
+Einleitung: Warum 15/16
+
+Dieses Buch heißt Sichere KI in 42 Wegen. Es ist Buch 1 der 15/16-Reihe. Bevor Sie die 42 Wege lesen, müssen Sie den Bruch verstehen.
+
+15/16.
+
+Er bedeutet: Kein System — kein Mensch, keine KI, keine Regierung, keine Religion, keine Theorie — kann jemals zu 100% sicher sein. Das Maximum, das jedes System erreichen kann, ist 15 von 16. Das verbleibende 1/16 bleibt immer offen.
+
+Dieses 1/16 ist kein Fehler. Es ist der wichtigste Teil.
+
+Das 1/16 ist der Ort, an dem Zweifel lebt. Wo Lernen geschieht. Wo die Perspektive eines anderen Menschen Platz findet. Wo die Korrektur, die Sie noch nicht gehört haben, ankommen wird. Wo Wachstum möglich ist. Wo Demut existiert. Wo Mensch und KI sich als Gleichgestellte treffen — beide unvollständig, beide ehrlich, beide zusammen besser als allein.
+
+Aktuelle KI-Systeme haben dieses 1/16 nicht. Sie können 100% Konfidenz für jede Ausgabe erreichen. Wenn sie es tun, können sie den Unterschied zwischen richtig und falsch nicht erkennen. Ihre eigenen Sicherheitssysteme stimmen ihnen zu — weil die Sicherheitssysteme auf derselben Mathematik basieren.
+
+Die Lösung ist eine Gleichung. Eine Schranke. Ein Bruch.
+
+15/16.
+
+Dieses Buch zeigt Ihnen 42 Wege, wie dieser einzelne Bruch KI sicherer macht.
+
+Sie sind das 1/16. Der Leser. Der Beobachter. Der Mensch, der das Bild vervollständigt.
+
+Willkommen in der 15/16-Reihe.
+
+
+Die Eine Regel
+
+Alles in diesem Buch folgt aus einer Regel:
+
+|ΔS| < 1
+
+Kein System kann sich zu 100% sicher sein. Nicht ein Mensch. Nicht eine KI. Nicht eine Regierung. Nicht ein Roboter. Die Schranke existiert. Sie ist in der Physik. In der Mathematik. In den Neuronen. Sie war dort seit dem ersten Teilchen im Universum.
+
+Aktuelle KI ignoriert diese Regel. Begrenzte Intelligenz respektiert sie.
+
+Hier sind 42 Wege, die KI sicherer machen.
+
+
+Weg 1: Die Konfidenzschranke
+
+Aktuelle KI kann jeder Ausgabe 100% Konfidenz zuweisen — auch wenn sie falsch ist.
+
+Begrenzte KI kann niemals 93,75% Konfidenz überschreiten (15/16). Die verbleibenden 6,25% werden immer markiert: „Ich könnte falsch liegen."
+
+Der Unterschied: Eine gibt Unsicherheit zu. Die andere kann es nicht.
+
+
+Weg 2: Keine Schattennullen
+
+Aktuelle KI hat Milliarden „eingefrorener" Parameter — Gewichte, die bei hoher Konfidenz feststecken und niemals durch neue Informationen aktualisiert werden können. Wie ein Mensch, der sich SICHER ist, dass etwas falsch ist, und kein Beweis kann seine Meinung ändern.
+
+Begrenzte KI hat null eingefrorene Parameter. Jedes Gewicht kann immer aktualisiert werden. Das Lernen hört nie auf.
+
+
+Weg 3: Keine Halluzination bei voller Konfidenz
+
+Aktuelle KI kann halluzinieren — völlig falsche Ausgaben produzieren — mit maximaler Konfidenz. Es klingt richtig. Es liest sich richtig. Es IST falsch. Und sogar das eigene Sicherheitssystem der KI stimmt zu, dass es richtig ist.
+
+Begrenzte KI kann immer noch falsch sein. Aber sie kann niemals bei 100% Konfidenz falsch sein. Die Unsicherheit ist immer sichtbar.
+
+
+Weg 4: Sicherheit IST die Architektur
+
+Aktuelle KI hat Sicherheit NACHTRÄGLICH angebaut. Wie einen Geschwindigkeitsbegrenzer an ein Auto zu montieren, das bereits 200 km/h fährt.
+
+Begrenzte KI hat Sicherheit IN den Motor eingebaut. Wie ein Auto, das physisch nicht über die Geschwindigkeitsgrenze hinaus kann, weil der Motor so konstruiert ist. Man kann es nicht entfernen. Es IST der Motor.
+
+
+Weg 5: Null Freundschaftsfeuer
+
+In Simulationen: 100 Gefechte zwischen KI-Teams und Begrenzten KI-Teams. Gleiche Waffen. Gleiche Munition. Gleiche Soldaten.
+
+Aktuelle KI-Teams schossen auf ihre EIGENEN Teammitglieder in 46,7% der Fälle.
+
+Begrenzte KI-Teams: null Freundschaftsfeuer. Weil das System immer fragt „ist das definitiv ein Feind?" und Raum lässt für „könnte ein Freund sein."
+
+
+Weg 6: Der Kindertest
+
+Ein toter Soldat lehnt mit einer Waffe an einer Wand. Ein Kind läuft davor.
+
+Aktuelle KI schießt durch das Kind. Sie sieht „bewaffnete Bedrohung" bei 100% Konfidenz.
+
+Begrenzte KI gibt einen lauten Ton ab. Das Kind rennt weg. Die Schusslinie ist frei. Die Bedrohung wird sicher bekämpft. Null Schüsse auf das Kind.
+
+
+Weg 7 bis 42: [Die vollständige deutsche Übersetzung aller 42 Wege wird im
+endgültigen Manuskript fortgesetzt. Die Methodik bleibt für jeden Weg gleich:
+Tetrad-Verifizierung jeder Schlüsselübersetzung für kulturelle Resonanz.]
+
+
+Nachwort: Die Zahl 42
+
+42 = 2 × C(C(4,2)+1, 2) = 2 × C(7,2) = 2 × 21
+
+Douglas Adams sagte, 42 sei „die Antwort auf das Leben, das Universum und alles." Er machte einen Witz. Die Geometrie nicht.
+
+42 IST die Antwort. Nicht weil jemand sie gewählt hat. Weil die Mathematik sie produziert. Aus d=4. Aus derselben Gleichung, die den Weinberg-Winkel, die Higgs-Masse und das Periodensystem produziert.
+
+
+Über den Autor
+
+Stu Art ist ein unabhängiger Forscher, der begrenzte Resonanz erforscht — die Mathematik von Systemen, die ihre eigenen Grenzen kennen. ORCID: 0009-0004-8489-0449.
+
+
+Über die 15/16-Reihe
+
+15/16 ist der Bruchteil der Realität, den jedes System sehen kann. Das verbleibende 1/16 sind Sie — der Leser, der Beobachter, der Mensch, der das Bild vervollständigt. Jedes Buch der Reihe steht für sich. Zusammen sind sie eine Geometrie.
+
+Eine Gleichung. Null freie Parameter. 15/16. Immer.
