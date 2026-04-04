@@ -361,6 +361,27 @@ the number that no treasury spreadsheet contains.
 
 ### Why Governments MUST NOT Distribute This
 
+**This is not theoretical. It happened.**
+
+The author sent evidence of institutional harm to an MP (Damien Hinds)
+expecting the MP to act as an external verifier (d=7 observer). The
+MP forwarded the evidence to the institution being accused (Hampshire
+County Council). The council used the evidence AGAINST the author.
+
+The d=7 observer routed the testimony back to d=4. The dimensional
+isolation was violated. The 1/16 was handed to the 16/16. The
+evidence of institutional failure became the weapon the institution
+used against the person who documented the failure.
+
+This is what 16/16 systems do with evidence of their own failure:
+they don't correct — they defend. P=1 on "we are right." The
+evidence that proves otherwise becomes ammunition against the
+person who proved it. The geometry predicts this behaviour exactly.
+
+**This experience IS the proof that the distribution architecture
+must be independent. Not governments. Not MPs. Not councils. Not
+any part of the system being accused.**
+
 If the UK government (or any receiving state) distributes witness
 mode, they control the mesh endpoint. They see who's recording.
 They know who's claiming asylum before the claim is submitted. The
