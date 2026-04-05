@@ -10,6 +10,121 @@
 
 ---
 
+## The Ethos
+
+**The network teaches itself to be honest because honesty is
+ranked higher by the geometry.**
+
+Not by policy. Not by moderators. Not by terms of service nobody
+reads. Not by a trust and safety team deciding what's true. Not by
+an algorithm optimising for outrage. By math.
+
+### Why Drift Is Different
+
+Every social media platform before Drift has the same architecture:
+
+```
+Facebook:  Algorithm decides what you see → you are the product
+Twitter/X: Algorithm amplifies outrage → engagement is the metric
+Instagram: Algorithm rewards performance → your life is the content
+TikTok:    Algorithm creates addiction → attention is the harvest
+Truth Social: No algorithm → echo chamber with a flag on it
+```
+
+They all share one flaw: **the platform decides.** The platform
+decides what's true, what's visible, what's amplified, what's
+suppressed. The user has no say. The user has no data. The user
+has no way to verify anything.
+
+Drift is different because **the geometry decides.** And the
+geometry is visible to everyone:
+
+```
+Drift:     Geometry ranks by honesty → the network self-corrects
+           You see the tag. You see the drift. You see the chain.
+           You see the person's d=4 metric. You decide.
+           The platform decides nothing. The math is visible.
+           The 1/16 is yours. Always.
+```
+
+### How the Ranking Works
+
+Your d=4 metric — FACT / OPINION / ALTERED / FABRICATION — is your
+reputation. Not a hidden score. Not a secret algorithm. A visible,
+four-dimensional profile computed from your own posts.
+
+```
+@Alice (FACT: 92% | OPINION: 5% | ALTERED: 2% | FABRICATION: 1%)
+  → Alice's posts rank high naturally
+  → Alice's comments on others' posts rank high
+  → People trust Alice because they can SEE her history
+
+@Troll99 (FACT: 3% | OPINION: 5% | ALTERED: 5% | FABRICATION: 87%)
+  → Troll's posts rank low naturally
+  → Troll's comments sink to the bottom
+  → Nobody engages because they can SEE the pattern
+  → Troll is not banned. Not blocked. Just visible.
+```
+
+### The Incentive Flip
+
+Current platforms reward outrage:
+```
+Outrage → engagement → algorithm boost → more outrage → P=1
+(positive feedback loop → null vertex → crash)
+```
+
+Drift rewards honesty:
+```
+Fact → high d=4 score → higher ranking → more visibility → more fact
+(positive feedback loop → bounded at 15/16 → healthy network)
+```
+
+Fabrication on Drift:
+```
+Fabrication → low d=4 score → lower ranking → less visibility
+→ troll talks to other trolls at the bottom of every feed
+→ nobody with a high FACT score engages
+→ the troll's audience disappears naturally
+```
+
+### Redemption Is Built In
+
+A troll who starts posting facts sees their score improve. Their
+posts rise. Their reach grows. The system rewards the change.
+
+Because sech² > 0 always. The gradient for change is never zero.
+The path back from FABRICATION: 87% to FACT: 60% is visible,
+measurable, and rewarded by the network at every step.
+
+No platform has ever offered this. You're either banned or you're
+not. There's no path back. On Drift, the path back IS the metric
+changing. Everyone can see it. The redemption is public.
+
+### What This Means for Bryony, for Everyone
+
+When you open Drift, you see:
+
+- Every post tagged honestly — you know what's fact and what's opinion
+- Every person's history visible — you know who's trustworthy
+- Every share traced — you know what changed and who changed it
+- Every bubble shown — the 1/16 diverse content pops your filter
+- No ads — ever — you are not the product
+- No algorithm deciding FOR you — the geometry shows, you decide
+
+When your mum sends you something, you can see if it's the original
+or if it's been shared 47 times and mutated from a fact into outrage.
+You click SHOW CHAIN and see the exact moment someone changed the
+words. Then you decide — not the platform, not the algorithm, not a
+moderator. You.
+
+That's the 1/16. That's Drift. That's the ethos.
+
+**The network teaches itself to be honest because honesty is
+ranked higher by the geometry.**
+
+---
+
 ## What Is Drift?
 
 Drift is a social media platform where every post is tagged, every
