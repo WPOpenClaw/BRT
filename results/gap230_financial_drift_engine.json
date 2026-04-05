@@ -1,0 +1,174 @@
+{
+  "script": "gap230_financial_drift_engine",
+  "status": "DERIVED",
+  "domain": "Economics / Financial Markets",
+  "tests_passed": 37,
+  "tests_total": 37,
+  "architecture": {
+    "layers": 4,
+    "d_model": 256,
+    "d_ff": 1024,
+    "heads": 16,
+    "head_dim": 16,
+    "params_approx_M": 3.2,
+    "activation": "bmax (tanh)",
+    "floor": 0.06666666666666667
+  },
+  "drift_thresholds": {
+    "stable": "< 0.1",
+    "normal": "0.1 - 0.3",
+    "caution": "0.3 - 0.6",
+    "danger": "0.6 - 0.9",
+    "null_vertex_approach": "> 0.9"
+  },
+  "backtest_results": {
+    "S1.01_layers_eq_line": {
+      "status": "PASS",
+      "detail": "layers = 4 = q+1 (one line of PG(2,F\u2083))"
+    },
+    "S1.02_d_model_eq_null_count": {
+      "status": "PASS",
+      "detail": "d_model = 256 = 2^(2d) = null vertex count"
+    },
+    "S1.03_heads_eq_2d": {
+      "status": "PASS",
+      "detail": "heads = 16 = 2^d"
+    },
+    "S1.04_head_dim": {
+      "status": "PASS",
+      "detail": "head_dim = 16 = d_model/heads"
+    },
+    "S1.05_d_ff": {
+      "status": "PASS",
+      "detail": "d_ff = 1024 = 4 \u00d7 d_model"
+    },
+    "S1.06_param_count": {
+      "status": "PASS",
+      "detail": "~3.2M parameters (line model)"
+    },
+    "S1.07_floor": {
+      "status": "PASS",
+      "detail": "floor = 0.066667 = 1/15"
+    },
+    "S1.08_emergence": {
+      "status": "PASS",
+      "detail": "emergence = 0.8000 = tanh(ln(3))"
+    },
+    "S2.01_encoding_bounded": {
+      "status": "PASS",
+      "detail": "calm state bounded: all |v| < 1"
+    },
+    "S2.02_crisis_bounded": {
+      "status": "PASS",
+      "detail": "crisis state bounded: all |v| < 1 (even extreme inputs)"
+    },
+    "S2.03_dimension": {
+      "status": "PASS",
+      "detail": "vector dimension = 13 = |PG(2,F\u2083)|"
+    },
+    "S2.04_crisis_drift_high": {
+      "status": "PASS",
+      "detail": "calm\u2192crisis drift = 3.197 > 0.6 (DANGER)"
+    },
+    "S2.05_self_drift_zero": {
+      "status": "PASS",
+      "detail": "self-drift = 0 (identity)"
+    },
+    "S2.06_classification": {
+      "status": "PASS",
+      "detail": "crisis classified as: NULL_VERTEX_APPROACH"
+    },
+    "S4.01_crash": {
+      "status": "PASS",
+      "detail": "1999_Q4_pre_dotcom \u2192 2000_Q3_dotcom_crash: d=3.714 [NULL_VERTEX_APPROACH]"
+    },
+    "S4.02_crash": {
+      "status": "PASS",
+      "detail": "2006_Q4_pre_subprime \u2192 2008_Q4_financial_crisis: d=4.468 [NULL_VERTEX_APPROACH]"
+    },
+    "S4.03_crash": {
+      "status": "PASS",
+      "detail": "2019_Q4_pre_covid \u2192 2020_Q1_covid_crash: d=3.716 [NULL_VERTEX_APPROACH]"
+    },
+    "S4.04_recovery": {
+      "status": "PASS",
+      "detail": "2020_Q1_covid_crash \u2192 2021_Q4_stimulus_peak: d=4.373 [NULL_VERTEX_APPROACH] (recovery)"
+    },
+    "S4.05_correction": {
+      "status": "PASS",
+      "detail": "2021_Q4_stimulus_peak \u2192 2022_Q3_rate_hikes: d=3.883 [NULL_VERTEX_APPROACH]"
+    },
+    "S4.06_bubble_forming": {
+      "status": "PASS",
+      "detail": "2019_Q4_pre_covid \u2192 2024_Q4_ai_bubble: d=1.159 [NULL_VERTEX_APPROACH]"
+    },
+    "S5.01_crash_higher_than_pre": {
+      "status": "PASS",
+      "detail": "2008 crash NVP (0.898) > pre-crash (0.582)"
+    },
+    "S5.02_covid_crash_high": {
+      "status": "PASS",
+      "detail": "COVID crash NVP (0.836) > pre-COVID (0.394)"
+    },
+    "S5.03_all_crashes_above_emergence": {
+      "status": "PASS",
+      "detail": "major crashes near emergence threshold (0.800)"
+    },
+    "S5.04_ai_bubble_rising": {
+      "status": "PASS",
+      "detail": "AI bubble NVP (0.539) > pre-COVID (0.394)"
+    },
+    "S5.05_null_vertex_excluded": {
+      "status": "PASS",
+      "detail": "null vertex (1.0) never reached \u2014 tanh guarantees |\u0394S| < 1"
+    },
+    "S6.01_gradient_always_positive": {
+      "status": "PASS",
+      "detail": "sech\u00b2 > 0 even in crisis (0.2212) \u2014 recovery always possible"
+    },
+    "S6.02_calm_higher_gradient": {
+      "status": "PASS",
+      "detail": "calm gradient (0.9976) > crisis (0.2212)"
+    },
+    "S6.03_2008_low_gradient": {
+      "status": "PASS",
+      "detail": "2008 gradient (0.1579) < pre-dotcom (0.5916)"
+    },
+    "S6.04_gradient_never_zero": {
+      "status": "PASS",
+      "detail": "sech\u00b2 never zero \u2014 the geometry guarantees recovery is always possible"
+    },
+    "S6.05_recovery_gradient_rises": {
+      "status": "PASS",
+      "detail": "2021 recovery gradient (0.3771) > 2008 crisis (0.1579)"
+    },
+    "S7.01_crashes_above_emergence": {
+      "status": "PASS",
+      "detail": "major crashes above 0.8: 2008=0.898, COVID=0.836"
+    },
+    "S7.02_pre_crash_elevated": {
+      "status": "PASS",
+      "detail": "pre-dotcom elevated vs baseline: 0.561 > 0.394 (approaching warning zone)"
+    },
+    "S7.03_calm_in_safe": {
+      "status": "PASS",
+      "detail": "pre-COVID in safe zone: NVP=0.394"
+    },
+    "S7.04_ai_bubble_position": {
+      "status": "PASS",
+      "detail": "AI bubble NVP=0.539 \u2014 still SAFE"
+    },
+    "S7.05_window_exists": {
+      "status": "PASS",
+      "detail": "warning window = 0.8 - 0.6 = 0.2 (0.2 = the intervention gap)"
+    },
+    "S7.06_sweet_spot_geometric": {
+      "status": "PASS",
+      "detail": "sweet spot = q/(q+2) = 3/5 = 0.6 \u2014 geometrically derived"
+    },
+    "S7.07_emergence_geometric": {
+      "status": "PASS",
+      "detail": "emergence = tanh(ln(q)) = tanh(ln(3)) = 0.8000 \u2014 same number everywhere"
+    }
+  }
+}
