@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drift — Not blocked. Not boosted. Just tagged.</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --border: #1e1e2e;
+      --text: #e0e0e8;
+      --text-dim: #888898;
+      --accent: #6366f1;
+      --fact: #22c55e;
+      --opinion: #3b82f6;
+      --altered: #f59e0b;
+      --fabrication: #ef4444;
+      --drift-low: #22c55e;
+      --drift-mid: #f59e0b;
+      --drift-high: #ef4444;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+    }
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .header .tagline {
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+    .header .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    /* ── Layout ── */
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tab {
+      padding: 12px 20px;
+      cursor: pointer;
+      color: var(--text-dim);
+      border-bottom: 2px solid transparent;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ── Composer ── */
+    .composer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .composer textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 16px;
+      resize: none;
+      outline: none;
+      min-height: 80px;
+      font-family: inherit;
+    }
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .confidence-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .confidence-control input[type="range"] {
+      width: 120px;
+      accent-color: var(--accent);
+    }
+    .confidence-value {
+      font-weight: 600;
+      color: var(--text);
+      min-width: 40px;
+    }
+    .post-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .post-btn:hover { opacity: 0.9; }
+    .post-btn:disabled { opacity: 0.4; cursor: default; }
+
+    /* ── Post Card ── */
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .post-author {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .post-time {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .post-content {
+      font-size: 15px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ── Tags ── */
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .tag-FACT { background: var(--fact); color: #000; }
+    .tag-OPINION { background: var(--opinion); color: #fff; }
+    .tag-ALTERED { background: var(--altered); color: #000; }
+    .tag-FABRICATION { background: var(--fabrication); color: #fff; }
+
+    /* ── Drift Badge ── */
+    .drift-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--border);
+    }
+    .drift-low { color: var(--drift-low); }
+    .drift-mid { color: var(--drift-mid); }
+    .drift-high { color: var(--drift-high); }
+
+    /* ── Confidence ── */
+    .confidence-badge {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* ── Actions ── */
+    .post-actions {
+      display: flex;
+      gap: 16px;
+    }
+    .action-btn {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .action-btn:hover { color: var(--text); background: var(--border); }
+
+    /* ── Chain Viewer ── */
+    .chain-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .chain-modal.open { display: flex; }
+    .chain-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 560px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .chain-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .chain-item {
+      padding: 12px;
+      border-left: 3px solid var(--border);
+      margin-left: 8px;
+      margin-bottom: 8px;
+    }
+    .chain-item.original { border-left-color: var(--fact); }
+    .chain-item.drifted { border-left-color: var(--fabrication); }
+    .chain-close {
+      margin-top: 16px;
+      width: 100%;
+      padding: 10px;
+      background: var(--border);
+      border: none;
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* ── Metrics ── */
+    .metrics {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .metrics h3 { font-size: 14px; margin-bottom: 12px; }
+    .metric-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .metric-label { width: 100px; color: var(--text-dim); }
+    .metric-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .metric-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+    .metric-value { width: 45px; text-align: right; font-weight: 600; }
+
+    /* ── Diverse marker ── */
+    .diverse-marker {
+      background: var(--accent);
+      color: white;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* ── Share modal ── */
+    .share-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .share-modal.open { display: flex; }
+    .share-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 500px;
+      width: 90%;
+    }
+    .share-content textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      resize: none;
+      outline: none;
+      min-height: 80px;
+      font-family: inherit;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .share-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+    /* ── Loading ── */
+    .loading { text-align: center; padding: 40px; color: var(--text-dim); }
+
+    /* ── Onboarding ── */
+    .onboard {
+      max-width: 400px;
+      margin: 80px auto;
+      text-align: center;
+    }
+    .onboard h2 { font-size: 32px; margin-bottom: 8px; }
+    .onboard p { color: var(--text-dim); margin-bottom: 24px; }
+    .onboard input {
+      width: 100%;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 16px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .onboard input:focus { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const API = 'http://localhost:3002/api';
+let currentUser = null;
+let currentTab = 'feed';
+let feedData = [];
+let shareTarget = null;
+
+// ── API helpers ──
+async function api(path, opts = {}) {
+  const res = await fetch(API + path, {
+    headers: { 'Content-Type': 'application/json' },
+    ...opts,
+  });
+  return res.json();
+}
+
+// ── Render helpers ──
+function $(sel) { return document.querySelector(sel); }
+
+function tagClass(tag) {
+  return `tag tag-${tag}`;
+}
+
+function driftClass(d) {
+  if (d < 0.3) return 'drift-low';
+  if (d < 0.6) return 'drift-mid';
+  return 'drift-high';
+}
+
+function timeAgo(ts) {
+  const diff = Math.floor(Date.now() / 1000) - ts;
+  if (diff < 60) return 'just now';
+  if (diff < 3600) return Math.floor(diff / 60) + 'm';
+  if (diff < 86400) return Math.floor(diff / 3600) + 'h';
+  return Math.floor(diff / 86400) + 'd';
+}
+
+function metricBar(label, ratio, color) {
+  const pct = (ratio * 100).toFixed(1);
+  return `
+    <div class="metric-row">
+      <span class="metric-label">${label}</span>
+      <div class="metric-bar">
+        <div class="metric-fill" style="width:${pct}%;background:${color}"></div>
+      </div>
+      <span class="metric-value">${pct}%</span>
+    </div>`;
+}
+
+// ── Post Card ──
+function renderPost(post) {
+  const drift = post.max_drift || 0;
+  const shares = post.share_count || 0;
+  const diverse = post.feed_type === 'diverse'
+    ? '<span class="diverse-marker">1/16</span>' : '';
+
+  return `
+    <div class="post-card" data-hash="${post.post_hash}">
+      <div class="post-header">
+        <span class="post-author">${post.author_anchor.slice(0,8)}... ${diverse}</span>
+        <span class="post-time">${timeAgo(post.timestamp)}</span>
+      </div>
+      <div class="post-content">${escapeHtml(post.content)}</div>
+      <div class="post-footer">
+        <div class="post-meta">
+          <span class="${tagClass(post.tag)}">${post.tag}</span>
+          <span class="confidence-badge">⚖ ${(post.confidence * 100).toFixed(0)}%</span>
+          ${drift > 0 ? `<span class="drift-badge ${driftClass(drift)}">↕ ${drift.toFixed(2)}</span>` : ''}
+        </div>
+        <div class="post-actions">
+          <button class="action-btn" onclick="openShare('${post.post_hash}')">↗ Share</button>
+          <button class="action-btn" onclick="showChain('${post.post_hash}')">⛓ Chain${shares > 0 ? ` (${shares})` : ''}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// ── Composer ──
+function renderComposer() {
+  return `
+    <div class="composer">
+      <textarea id="compose-text" placeholder="What's on your mind? Be honest — the geometry will be."></textarea>
+      <div class="composer-footer">
+        <div class="confidence-control">
+          <span>Confidence:</span>
+          <input type="range" id="confidence" min="0" max="93.75" value="50" step="6.25"
+            oninput="$('#conf-val').textContent = (this.value) + '%'">
+          <span class="confidence-value" id="conf-val">50%</span>
+        </div>
+        <button class="post-btn" onclick="submitPost()">Post</button>
+      </div>
+    </div>`;
+}
+
+// ── Feed ──
+async function loadFeed() {
+  const data = await api('/feed?limit=30');
+  feedData = data.feed || [];
+  renderFeed();
+}
+
+function renderFeed() {
+  const container = $('#feed-container');
+  if (!container) return;
+  if (feedData.length === 0) {
+    container.innerHTML = '<div class="loading">No posts yet. Be the first.</div>';
+    return;
+  }
+  container.innerHTML = feedData.map(renderPost).join('');
+}
+
+// ── Profile ──
+async function loadProfile() {
+  if (!currentUser) return;
+  const data = await api(`/profile/${currentUser.anchor_hash}`);
+  const container = $('#profile-container');
+  if (!container) return;
+
+  const m = data.metrics || {};
+  container.innerHTML = `
+    <div class="metrics">
+      <h3>@${data.citizen.display_name} — d=4 Metrics (${data.total_posts} posts)</h3>
+      ${metricBar('FACT', m.FACT || 0, 'var(--fact)')}
+      ${metricBar('OPINION', m.OPINION || 0, 'var(--opinion)')}
+      ${metricBar('ALTERED', m.ALTERED || 0, 'var(--altered)')}
+      ${metricBar('FABRICATION', m.FABRICATION || 0, 'var(--fabrication)')}
+    </div>
+    <div>
+      ${(data.posts || []).map(renderPost).join('')}
+    </div>`;
+}
+
+// ── Submit Post ──
+async function submitPost() {
+  const text = $('#compose-text').value.trim();
+  if (!text || !currentUser) return;
+  const conf = parseFloat($('#confidence').value) / 100;
+
+  await api('/post', {
+    method: 'POST',
+    body: JSON.stringify({
+      author_anchor: currentUser.anchor_hash,
+      content: text,
+      confidence: Math.min(conf, 0.9375),
+    }),
+  });
+
+  $('#compose-text').value = '';
+  await loadFeed();
+}
+
+// ── Share ──
+function openShare(postHash) {
+  shareTarget = postHash;
+  $('#share-modal').classList.add('open');
+  $('#share-text').value = '';
+  $('#share-text').focus();
+}
+
+function closeShare() {
+  $('#share-modal').classList.remove('open');
+  shareTarget = null;
+}
+
+async function submitShare() {
+  if (!shareTarget || !currentUser) return;
+  const comment = $('#share-text').value.trim();
+
+  const result = await api('/share', {
+    method: 'POST',
+    body: JSON.stringify({
+      original_hash: shareTarget,
+      sharer_anchor: currentUser.anchor_hash,
+      comment: comment,
+    }),
+  });
+
+  closeShare();
+  if (result.drift_score !== undefined) {
+    alert(`Shared! Drift: ${result.drift_score.toFixed(3)} [${result.tag}]`);
+  }
+  await loadFeed();
+}
+
+// ── Chain Viewer ──
+async function showChain(postHash) {
+  const chain = await api(`/chain/${postHash}`);
+  const modal = $('#chain-modal');
+  const content = $('#chain-items');
+
+  let html = `
+    <div class="chain-item original">
+      <div><span class="${tagClass(chain.original.tag)}">${chain.original.tag}</span>
+        <span class="confidence-badge">⚖ ${(chain.original.confidence * 100).toFixed(0)}%</span></div>
+      <div style="margin-top:6px;font-size:14px">${escapeHtml(chain.original.content)}</div>
+    </div>`;
+
+  for (const share of (chain.shares || [])) {
+    const dc = driftClass(share.drift_score);
+    html += `
+      <div class="chain-item drifted">
+        <div>
+          <span class="${tagClass(share.tag)}">${share.tag}</span>
+          <span class="drift-badge ${dc}">↕ ${share.drift_score.toFixed(3)}</span>
+        </div>
+        <div style="margin-top:6px;font-size:14px">${escapeHtml(share.comment || '(shared without comment)')}</div>
+      </div>`;
+  }
+
+  content.innerHTML = html;
+  modal.classList.add('open');
+}
+
+function closeChain() {
+  $('#chain-modal').classList.remove('open');
+}
+
+// ── Tabs ──
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+
+  if (tab === 'feed') {
+    $('#main-content').innerHTML = renderComposer() + '<div id="feed-container"></div>';
+    loadFeed();
+  } else if (tab === 'profile') {
+    $('#main-content').innerHTML = '<div id="profile-container"></div>';
+    loadProfile();
+  }
+}
+
+// ── Onboarding ──
+function renderOnboard() {
+  $('#app').innerHTML = `
+    <div class="onboard">
+      <h2>Drift</h2>
+      <p>Not blocked. Not boosted. Just tagged.</p>
+      <input id="onboard-name" placeholder="Display name" autofocus />
+      <input id="onboard-secret" placeholder="Secret phrase (your identity anchor)" type="password" />
+      <button class="post-btn" style="width:100%;padding:12px;font-size:16px" onclick="createAccount()">
+        Create Anchor
+      </button>
+      <p style="margin-top:16px;font-size:12px">One person. One anchor. One chain.</p>
+    </div>`;
+}
+
+async function createAccount() {
+  const name = $('#onboard-name').value.trim();
+  const secret = $('#onboard-secret').value.trim();
+  if (!name || !secret) return;
+
+  currentUser = await api('/anchor', {
+    method: 'POST',
+    body: JSON.stringify({ display_name: name, identity_secret: secret }),
+  });
+
+  localStorage.setItem('drift_user', JSON.stringify(currentUser));
+  renderApp();
+}
+
+// ── Main App ──
+function renderApp() {
+  $('#app').innerHTML = `
+    <div class="header">
+      <div>
+        <h1>Drift</h1>
+        <div class="tagline">Not blocked. Not boosted. Just tagged.</div>
+      </div>
+      <div class="user-info">
+        <span>@${currentUser.display_name}</span>
+        <span style="font-size:11px;color:var(--text-dim)">${currentUser.anchor_hash.slice(0,8)}...</span>
+      </div>
+    </div>
+    <div class="app">
+      <div class="tabs">
+        <div class="tab active" data-tab="feed" onclick="switchTab('feed')">Feed</div>
+        <div class="tab" data-tab="profile" onclick="switchTab('profile')">Profile</div>
+      </div>
+      <div id="main-content"></div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="share-modal" id="share-modal">
+      <div class="share-content">
+        <h3>Share this post</h3>
+        <textarea id="share-text" placeholder="Add your thoughts (or share without comment)..."></textarea>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px">
+          Your comment will be compared to the original. The drift score shows how much you changed the meaning.
+        </div>
+        <div class="share-actions">
+          <button class="action-btn" onclick="closeShare()">Cancel</button>
+          <button class="post-btn" onclick="submitShare()">Share</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chain Modal -->
+    <div class="chain-modal" id="chain-modal">
+      <div class="chain-content">
+        <div class="chain-title">⛓ Show Chain</div>
+        <div id="chain-items"></div>
+        <button class="chain-close" onclick="closeChain()">Close</button>
+      </div>
+    </div>`;
+
+  switchTab('feed');
+}
+
+// ── Init ──
+function init() {
+  const saved = localStorage.getItem('drift_user');
+  if (saved) {
+    currentUser = JSON.parse(saved);
+    renderApp();
+  } else {
+    renderOnboard();
+  }
+}
+
+init();
+</script>
+</body>
+</html>
