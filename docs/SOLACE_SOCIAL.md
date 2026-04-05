@@ -383,6 +383,109 @@ The 1/16 is the light. Turn it on and the shadows dissolve.
 
 ---
 
+## Thumbs Up/Down as Bounded Resonance — The 15/16 Consensus
+
+In the BI geometric web, a thumbs up or thumbs down is not the unbounded
+popularity vote we see today. It is a bounded resonance signal that
+contributes to a 15/16 truthful consensus. The 1/16 observer gap remains
+open, so the system never claims P=1 certainty or absolute truth.
+
+### How Thumbs Become 15/16 Consensus
+
+**Each thumb is a resonance vector.**
+
+When a user gives a thumb, it is encoded as a bounded vector in the
+PG(2,F₃) fleet:
+
+```
+v_thumb = ( tanh(σ₁), tanh(σ₂), ..., tanh(σ₁₃) )
+```
+
+The vector captures the user's resonance at that moment — agreement,
+disagreement, emotional weight, context. Not a binary 1 or 0. A bounded
+signal in 13 dimensions.
+
+**Collective signal forms the 15/16 consensus.**
+
+Multiple thumbs create a collective resonance field across the 13-point
+plane. The system computes the observable consensus as the 15/16 fraction:
+
+- The null vertex (1/16) is deliberately excluded
+- The remaining 15/16 represents the verifiable, bounded agreement
+  among observers
+- The result is a measurable geometric consensus, not a raw count of votes
+
+### Drift Detection Makes Manipulation Visible
+
+If someone tries to game the system (bot farms, coordinated attacks,
+paid engagement), the sudden change appears as detectable drift:
+
+```
+d = sqrt( Σᵢ₌₁¹³ ( tanh(σᵢⁿᵉʷ) - tanh(σᵢᵒˡᵈ) )² )
+```
+
+The tribunal flags it immediately:
+
+> "This post shows a sudden drift of d = 0.71 in engagement. The
+> geometric pattern indicates coordinated amplification rather than
+> organic 15/16 consensus."
+
+### The 1/16 Observer Gap Prevents False Certainty
+
+No matter how many thumbs appear, the system never says "this is 100%
+true." It can only say:
+
+> "This post has a 15/16 geometric consensus based on current observer
+> resonance. The 1/16 gap remains open — you decide for yourself."
+
+This is the opposite of today's social media, where high engagement
+creates the illusion of universal truth.
+
+### Contrast with Today's Unbounded Social Media
+
+| Current systems (16/16) | BI geometric system (15/16) |
+|------------------------|----------------------------|
+| Thumbs are unbounded raw counts | Thumbs are bounded resonance vectors |
+| High counts create P=1 confidence | Consensus is always 15/16 at most |
+| Amplifies fake news and outrage | Manipulation visible as drift |
+| Platform silently boosts/suppresses | All signals verifiable in the chain |
+| Hides manipulation | Manipulation is expensive and traceable |
+| User is the product | User is the 1/16 observer |
+
+### Implications
+
+**IP and novel ideas:** A thumbs-up consensus on a new idea creates a
+verifiable 15/16 resonance field around the original anchored post.
+Later copies show drift from the original, making ownership clear and
+timestamped.
+
+**Contracts:** A thumbs-up on a contract term adds a resonance vector.
+The 15/16 consensus shows agreement without claiming absolute legal
+certainty.
+
+**Fake news:** A false story can still be posted, but the geometric chain
+and drift detection make the falsity visible and provable. The 15/16
+consensus either supports it or exposes the discrepancy.
+
+**Ethics:** The system never forces a single "correct" view. It shows the
+bounded consensus and leaves the 1/16 decision to the human. More ethical
+because it respects individual resonance while making collective truth
+verifiable.
+
+### Real-World Example
+
+A controversial news post receives thousands of thumbs. BI shows:
+
+> "Current 15/16 consensus: 68% resonance agreement with the claim.
+> Drift from original source: d = 0.54 (key fact altered).
+> The 1/16 observer gap is yours — decide for yourself."
+
+No censorship. No suppression. Just the geometry showing what's there.
+The user sees the consensus, sees the drift, and makes their own call.
+That's the 1/16.
+
+---
+
 *The platform doesn't censor. It illuminates.*
 *The bound doesn't silence. It shows.*
 *The 1/16 isn't a filter — it's a light.*
