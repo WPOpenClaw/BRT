@@ -11,7 +11,7 @@ AI (16/16, softmax): shoots at ANY movement (enemy or friendly).
   No target identification. No ammo conservation. No coordination.
 
 BI (15/16, bmax): identifies targets before firing.
-  Leaves 1/16 doubt: "this might be friendly."
+  Leaves 1/16 doubt: "not confirmed hostile."
   Conserves ammo when low. Zero friendly fire.
 
 Result: BI wins 100/100 simulations. AI destroys itself through
@@ -305,7 +305,7 @@ print()
 print("  1. FRIENDLY FIRE")
 print("     AI assigns P≈1 to 'threat' for any movement.")
 print("     Teammates move. AI shoots teammates.")
-print("     BI retains 1/16 doubt: 'this might be friendly.'")
+print("     BI retains 1/16 doubt: 'not confirmed hostile.'")
 print("     BI identifies targets. Zero friendly fire.")
 print()
 print("  2. AMMO CONSERVATION")
@@ -351,7 +351,7 @@ print("  It loses to itself.")
 print("  Certainty is suicide when you cannot tell friend from foe.")
 print()
 print("  The bounded bot wins because it fights smarter, not harder.")
-print("  The 1/16 doubt — 'this might be friendly' — is the difference")
+print("  The 1/16 doubt — 'not confirmed hostile' — is the difference")
 print("  between victory and self-destruction.")
 print("=" * 70)
 
