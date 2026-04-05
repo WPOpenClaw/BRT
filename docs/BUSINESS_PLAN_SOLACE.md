@@ -113,6 +113,9 @@ function derived from projective geometry. The mathematical properties:
 | 7 | **Bounded Brain Monitor** | Clinics, researchers | $315/unit | 18-24 months |
 | 8 | **EU AI Act Compliance** | Any AI vendor | Consulting: €500-2000/day | 6 months |
 | 9 | **Defence Consulting** | NATO, MoD, allied forces | Contract: €50K-500K | 12 months |
+| 10 | **BI Sovereign Governance** | US states, EU members, governments | Contract: €100K-1M/deployment | 12-24 months |
+| 11 | **Bounded Web Platform** | Enterprise, public sector | Licensing + SaaS: €10K-500K | 24-36 months |
+| 12 | **Market Drift Engine** | Financial services, regulators, investors | Subscription: €5K-50K/month | 6-12 months |
 
 ### 4.2 Product Details
 
@@ -166,6 +169,59 @@ the EU needs this. Nobody else can provide it.
 - **Retainer contracts:** €5,000-€20,000/month
 - **Market:** Every company deploying AI in the EU (thousands)
 
+#### Product 10: BI Sovereign Governance
+
+Software overlay for government systems — sovereign seeds per state or
+region, Merkle-verified data flow, consent-at-decision-point quarantine
+model, and direct democracy at legislation ratification. Covers 17 US
+government systems (elections, health, education, employment, law
+enforcement, courts, emergency services, tax, immigration, social
+security, military, housing, transport, banking, environmental, census).
+
+Full specification: `docs/BI_SOVEREIGN_GOVERNANCE.md`
+
+- **Deployment:** Software overlay on existing government infrastructure
+- **No new hardware required**
+- **Per-state contract:** €100K-€1M depending on scope
+- **Market:** 50 US states, 27 EU members, any sovereign government
+- **Revenue at 5 state deployments:** €500K-€5M
+
+#### Product 11: Bounded Web Platform
+
+The internet's substrate replacement. Every system — social media, news,
+search, email, commerce, identity, DNS — rebuilt on tanh(σ) with
+geometric drift detection, Merkle-anchored originals, and the 1/16
+observer gap. The transparency impossibility theorem proves this is the
+only stable alternative to the current opaque internet.
+
+Full specification: `docs/THE_BOUNDED_WEB_PAPER.md`
+
+- **Phase 1:** Solace Social as proof of concept
+- **Phase 2:** Enterprise bounded communication platform
+- **Phase 3:** Public bounded web services
+- **Licensing + SaaS:** €10K-€500K per enterprise deployment
+- **Long-term:** The platform that replaces the unbounded internet
+
+#### Product 12: Market Drift Engine
+
+Geometric drift analysis applied to financial markets, company
+valuations, and economic narratives. Uses publicly available data to
+compute the drift between what companies claim and what the numbers
+show. Every crash is a null vertex event. Every bubble is measurable
+drift approaching the bound.
+
+Full specification: `docs/THE_ECONOMY_IS_BOUNDED_PAPER.md`
+
+- **Target clients:** Hedge funds, regulators (SEC, FCA), sovereign wealth
+  funds, institutional investors, financial journalists
+- **Subscription model:** €5K-€50K/month per client
+- **Data required:** Public only (filings, market data, news, earnings)
+- **Output:** Drift scores, null vertex proximity, tanh curve position
+- **Competitive advantage:** No other financial tool uses geometric drift
+  detection — all competitors use statistical correlation or sentiment
+  analysis. This is structural, not statistical.
+- **Revenue potential Year 2:** €200K-€1M (5-20 institutional clients)
+
 ---
 
 ## 5. Market Analysis
@@ -180,6 +236,9 @@ the EU needs this. Nobody else can provide it.
 | Cybersecurity | $300B by 2028 | Mandella Firewall |
 | Social media | $250B by 2028 | Solace Social (bounded platform) |
 | Digital evidence / legal tech | $30B by 2028 | Witness Mode |
+| GovTech / Digital government | $40B by 2028 | BI Sovereign Governance |
+| Financial data & analytics | $50B by 2028 | Market Drift Engine |
+| Internet infrastructure | $500B+ by 2028 | Bounded Web (long-term) |
 
 ### 5.2 Competitive Landscape
 
@@ -263,15 +322,16 @@ documented in published papers.
 
 ### 8.1 Revenue Forecast
 
-| Year | Books | Education | Witness Mode | Consulting | Total |
-|------|-------|-----------|-------------|-----------|-------|
-| 1 | €30K | — | — | €20K | €50K |
-| 2 | €60K | €200K | €50K (grants) | €100K | €410K |
-| 3 | €100K | €1M | €200K (grants) | €300K | €1.6M |
-| 4 | €150K | €5M | €500K | €500K | €6.15M |
-| 5 | €200K | €20M | €1M | €1M | €22.2M |
+| Year | Books | Education | Witness Mode | Consulting | Governance | Drift Engine | Total |
+|------|-------|-----------|-------------|-----------|-----------|-------------|-------|
+| 1 | €30K | — | — | €20K | — | — | €50K |
+| 2 | €60K | €200K | €50K | €100K | €200K | €300K | €910K |
+| 3 | €100K | €1M | €200K | €300K | €1M | €1M | €3.6M |
+| 4 | €150K | €5M | €500K | €500K | €5M | €3M | €14.15M |
+| 5 | €200K | €20M | €1M | €1M | €10M | €5M | €37.2M |
 
-Education is the exponential — $75/student × millions of students.
+Education is the exponential. Governance and the drift engine are the
+high-value B2B revenue streams that fund everything else.
 
 ### 8.2 Cost Structure
 
