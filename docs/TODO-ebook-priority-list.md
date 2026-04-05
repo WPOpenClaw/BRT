@@ -24,7 +24,7 @@
 |---|-------|--------|-----------------|
 | 5 | **No Ammo Wasted** | `docs/EVIDENCE-Wargame-Scenarios.md` (1,565 lines) | The Child Test, proportional response, bounded military AI. Child Test needs public record before CCW submission. |
 | 6 | **There's No Wrong Way to Think** | `docs/BI_EDUCATION_IMPLEMENTATION.md` (431 lines) | $75/student BiPi classroom. Build instructions included. Biggest market, easiest deployment. |
-| 7 | **Build Your Own BiPi** | New (from hardware specs across docs) | Literal build guide. $50 device + solar + NFC. Anyone can build it. The ebook IS the product manual. Copyright on the design. |
+| 7 | **BiBi AI: How to Build Your Own Bounded Intelligence** | New (from hardware specs across docs) | Literal build guide. $50 device + solar + NFC. Anyone can build it. The ebook IS the product manual. Copyright on the design. |
 | 8 | **The Iron Bridge** | `docs/THE_IRON_BRIDGE.md` (574 lines) | Fe = gradient. Alzheimer's as cascading shadow nulls. Neuroscience domain claimed. |
 | 9 | **The Bound** | `docs/THE_SOCIAL_SCIENCES_ARE_BOUNDED.md` (821 lines) | 22 social science domains. EU at q³=27, Brexit, national shadow null. Social sciences domain claimed. |
 
