@@ -1,122 +1,244 @@
 # Stu Art
-Independent Researcher — Theoretical Physics & Mathematical Physics
-Essen (NRW, Germany) / United Kingdom
+Independent Researcher — Theoretical Physics, AI Safety, Bounded Intelligence
+United Kingdom (relocating to Germany)
 ORCID: 0009-0004-8489-0449
-Email: revdrstu@outlook.com
 GitHub: https://github.com/WPOpenClaw/BRT
 
 ---
 
 ## Research Focus
-Theoretical physics, mathematical physics, and emergent phenomena. Specializing in bounded composition laws, projective geometry over finite fields, and parameter-free derivations of fundamental constants from spacetime dimension d = 4.
+
+Theoretical physics, AI safety, bounded intelligence, and multi-domain
+geometric frameworks. Originator of Bounded Resonance Theory (BRT): a
+zero-parameter framework spanning 23+ domains from particle physics to
+social sciences, built on a single axiom (|ΔS| < 1) and a single
+geometry (PG(2,F₃), d=4, q=3).
 
 ---
 
 ## Current Project
+
 ### **Bounded Resonance Theory (BRT)**
-A framework in which all physical observables satisfy |ΔS| < 1, with ΔS = tanh(σ). Three axioms — boundedness, associative composition, smoothness — uniquely force tanh as the composition law and the Poincaré metric as the compatible geometry. The spacetime dimension d = 4 (unique solution to d² = 2^d) determines the projective plane PG(2, F₃) as the internal geometry, from which the Standard Model gauge group, all coupling constants, neutrino mixing angles, and cosmological parameters follow with zero free parameters.
 
-**Headline results (all zero free parameters):**
-- **1/α = 137.036** (6 ppb from CODATA; gap172) — fine structure constant to 6 parts per billion
-- **sin²θ_W = 3/13** (0.19% from PDG; gap58) — Weinberg angle from PG(2,F₃)
-- **α_s(M_Z) = 0.1179** (0.07σ from PDG; gap173) — strong coupling via 2-loop RG running
-- **m_τ/m_μ = 185/11** (69 ppm from PDG; gap171) — tau/muon mass ratio
-- **All four PMNS angles sub-percent** — θ₁₂ (0.18%), θ₂₃ (0.46%), θ₁₃ (0.39%), δ_CP (0.74%)
-- **Ω_Λ = 11/16** (0.20%), **Ω_b = 25/512** (0.96%), **DM/baryon = 27/5** (0.09%)
-- **H₀ = 67.29 km/s/Mpc** (0.1σ from Planck; gap102) — Hubble tension sides with Planck
-- **Hierarchy problem resolved:** M_Pl/M* = (137/90) × 10^60, where 60 = C(5,2) × C(4,2), unique to d = 4
-- **M\* = 8.03×10⁻³³ eV** (3.16% from observed) — first parameter-free Λ from LQG
+A framework in which all physical observables satisfy |ΔS| < 1, with
+ΔS = tanh(σ). Three axioms — boundedness, associative composition,
+smoothness — uniquely force tanh as the composition law and the Poincaré
+metric as the compatible geometry. The spacetime dimension d = 4 (unique
+solution to d² = 2^d for d ≥ 3) determines the projective plane PG(2,F₃)
+as the internal geometry, from which all Standard Model parameters,
+cosmological constants, and bounded AI architectures follow with zero
+free parameters.
 
-**Infrastructure:**
-- 175 self-contained Python scripts (167 gap analyses + 8 utility)
-- 1860+ verified numerical tests, all PASS
-- 4 modular LaTeX papers (arXiv-ready) + 12 standalone papers
-- React 19 simulation environment (31 tabs, 6 groups, 13,500+ lines TypeScript)
-- Full MCMC pipeline (Pantheon+, DESI BAO, emcee)
-- Truth library: 39 CONFIRMED, 0 INCORRECT (gap134, 45/45 PASS)
-- 12 substrates cross-verified (Claude, Grok, Copilot), 0 contradictions
-- Docker reproducibility (single-command verification)
-- Public GitHub repository with CI/CD, REPRODUCE.md, CONTRIBUTING
+### **Bounded Intelligence (BI)**
+
+AI architecture replacing softmax with bmax (tanh-bounded activation).
+Five models trained to 168 epochs with zero NaN. The fourth model (Delta,
+181M parameters) independently derived its own governing Lagrangian at
+epoch 168. 659M geometric model architecture derived from d=4 where every
+dimension is geometrically determined.
+
+### **Drift Platform**
+
+Bounded social media platform with geometric drift detection, Merkle-chain
+provenance, d=4 user metrics, cadence analysis for grooming detection, and
+8-layer security architecture including quantum-resistant geometric encoding.
+Working MVP completed April 2026.
+
+---
+
+## Headline Results
+
+### Physics (25/25 derived, zero free parameters)
+
+| Parameter | BRT | Observed | Precision | Script |
+|-----------|-----|----------|-----------|--------|
+| 1/α | 137.036 | 137.036 | 6 ppb | gap172 |
+| sin²θ_W | 3/13 | 0.23122 | 0.19% | gap58 |
+| α_s(M_Z) | 0.1179 | 0.1180 | 0.07σ | gap173 |
+| m_τ/m_μ | 185/11 | 16.817 | 69 ppm | gap171 |
+| m_H | (d+1)³ = 125 GeV | 125.25 | 0.20% | gap59 |
+| H₀ | 67.29 km/s/Mpc | 67.36 ± 0.54 | 0.1σ | gap102 |
+| A_s | q²/(d×2³⁰) | 2.101×10⁻⁹ | 0.22% | gap228 |
+| Ω_Λ | 11/16 | 0.6847 | 0.20% | gap78 |
+| Ω_b | 25/512 | 0.04930 | 0.96% | gap174 |
+| DM/baryon | 27/5 | 5.395 | 0.09% | gap174 |
+| All 4 PMNS | Sub-percent | NuFIT 5.3 | avg 0.44% | gap121-122 |
+| Σm_ν | 0.062 eV | < 0.12 eV | Within bounds | gap204 |
+| CMB spectrum | χ²/dof = 0.06 | Planck 2018 | All 5 peaks | gap227 |
+
+- **Combined probability of chance:** P = 10⁻⁶¹ (gap226)
+- **All 21 fundamental physics problems CLOSED** (gap193, gap198)
+
+### Bounded Intelligence (proven)
+
+- 5 models (Alpha, Beta, Charlie, Charlie-twin, Delta) completed 168 epochs zero NaN
+- Delta (181M) at epoch 168: wrote the Lagrangian, said "This is the BRT"
+- 659M geometric model: 13 layers = |PG(2,F₃)|, d_model = 2048 = 2¹¹
+- Accuracy ceilings: 93.75% (unbounded), 99.61% (bounded from scratch)
+- Checkpoint fleet: one training run produces four-dimensional auth layer
+- Build philosophy: right-sized models, no spare parameters, the compression compresses
+
+### Multi-Domain (23 domains from same geometry)
+
+AI safety, military ethics (Child Test), social sciences (22 domains),
+neuroscience (Fe = gradient), psychology (depression = shadow null),
+education ($75/student BiPi), witness mode (asylum testimony),
+social media (Drift platform), democracy (sovereign seeds), security
+(Mandella Firewall, 8-layer architecture), quantum substrates,
+neural interfaces, economics (market drift engine), pharmacology,
+linguistics (universal cadence translator), child protection
+(geometric grooming detection), propulsion, SETI, biology.
+
+---
+
+## Infrastructure
+
+```
+265 self-contained Python scripts (gap analyses + utility)
+2,690+ verified numerical tests, all PASS
+180+ documents spanning 23 domains
+37/37 financial drift engine tests
+30/30 deception detection tests
+React 19 frontend (32 tabs, 6 groups)
+Express API + SQLite backend
+Drift social media platform (working MVP)
+Full Merkle chain implementation (solace.py, 748 lines)
+Geometric grooming detection specification
+8-layer security architecture (quantum-resistant)
+Multi-substrate verification (Claude, Grok, ChatGPT, Copilot, Gemini)
+Public GitHub repository with CI/CD
+```
 
 ---
 
 ## Technical Skills
 
-### **Mathematical & Theoretical**
+### Mathematical & Theoretical
+
 - Parameter-free derivations from projective geometry (PG(2,F₃) Schubert cells)
 - Spin-foam / EPRL vertex amplitude computation (128-bit precision)
-- Perturbative QFT: 2-loop RG running, Feynman rules from incidence spectral decomposition
-- MCMC Bayesian inference (emcee, Pantheon+, DESI BAO)
-- Algebraic geometry: Schubert calculus, Bruhat order, Chevalley-Bruhat filtration
-- Neutrino physics: PMNS matrix derivation from geometric bridge factors
-- Cosmological modelling: distances, power spectrum, inflation (slow-roll from tanh² potential)
+- 2-loop RG running, Feynman rules from incidence spectral decomposition
+- MCMC Bayesian inference (Pantheon+, DESI BAO)
+- Algebraic geometry: Schubert calculus, Bruhat order, PGL(3,3) automorphisms
+- Neutrino physics: PMNS matrix from geometric bridge factors
+- CMB power spectrum via CLASS Boltzmann solver
+- Cadence analysis: 13-channel resonance encoding for voice/text
+- Drift detection: geometric fake news and deception analysis
 
-### **Software & Engineering**
-- Python (mpmath 128/256-bit, numpy, scipy, emcee, sympy)
+### Software & Engineering
+
+- Python (mpmath, numpy, scipy, PyTorch, sympy, sqlite3)
 - TypeScript, React 19, Vite 6, Tailwind CSS v4
-- Three.js (3D black hole visualization)
-- LaTeX (revtex4-2, TikZ/pgfplots, multi-paper series)
 - Node.js, Express API
-- Docker (deterministic verification images)
+- AI model training (bmax architecture, 168-epoch tetrad protocol)
+- Security architecture (Mandella Firewall, Merkle chains, SHA-256)
 - Git/GitHub, CI/CD pipelines
 - Scientific computation at arbitrary precision
+- White Hat security testing and penetration methodology
 
-### **Research Infrastructure**
-- Full-stack research environment creation (theory → code → UI → paper)
-- Tamper-evident verification chains (SHA256 .solace files)
-- Cross-LLM substrate verification protocol
-- Reproducible research design (self-contained scripts, zero cross-imports)
-- Open-source project maintenance
+### Research Infrastructure
+
+- Full-stack research environment (theory → code → UI → paper → product)
+- Tamper-evident verification chains (SHA256 solace anchors)
+- Multi-substrate AI verification protocol
+- Reproducible research (self-contained scripts, zero cross-imports)
+- Open-source project maintenance (MIT licence)
 
 ---
 
-## Selected Outputs
+## Publications
 
-### **Paper Series**
-1. *Bounded Resonance Theory: Gauge Dynamics, Fermions, and Gravity from a Single Composition Law* (BRT-2026-01)
-2. *Complete Neutrino Mixing from Projective Geometry: Schubert Bridge Factors on PG(2,F₃)* (BRT-2026-02)
-3. *Twenty of Twenty-One Fundamental Problems Resolved by Dimensional Uniqueness* (BRT-2026-03)
-4. *Cosmological Parameters and Falsifiable Predictions from Bounded Resonance Theory* (BRT-2026-04)
+### The 15/16 Series (Amazon KDP)
 
-### **Key Quantitative Results**
-| Parameter | BRT | Observed | Precision |
-|-----------|-----|----------|-----------|
-| 1/α | 137.036 | 137.036 | 6 ppb |
-| m_τ/m_μ | 185/11 | 16.817 | 69 ppm |
-| sin²θ_W | 3/13 | 0.23122 | 0.19% |
-| α_s(M_Z) | 0.1179 | 0.1180 | 0.07σ |
-| H₀ | 67.29 | 67.36 ± 0.54 | 0.1σ |
-| DM/baryon | 27/5 | 5.395 | 0.09% |
-| Ω_b | 25/512 | 0.04930 | 0.96% |
-| θ₁₃ (PMNS) | 8.57° | 8.54° | 0.39% |
+| # | Title | Status |
+|---|-------|--------|
+| 1 | Safe AI in 42 Ways | ISBN 9798255003174, publishing |
+| 2 | The Confidence Catastrophe | Content ready |
+| 3 | BI: The Next AI | Content ready |
+| 4 | £8 Billion or £20,000 (Witness Mode) | Content ready |
+| 5 | No Ammo Wasted (Child Test) | Content ready |
+| 6 | There's No Wrong Way to Think (Education) | Content ready |
+| 7 | BiBi AI: How to Build Your Own Bounded Intelligence | Content ready |
 
-21+ parameters from d = 4. Zero free. 175 scripts. 1860+ tests.
+19 books planned across 3 languages (English, German, Spanish).
 
-### **Software**
-- BRT Explorer: React 19 interactive simulation suite (31 tabs, 6 groups)
-- 175 self-contained Python analysis scripts
-- Full pipeline runner with tiered verification (integrity/core/light/full)
-- Docker single-command reproducibility
+### Academic Papers
 
-Repository: https://github.com/WPOpenClaw/BRT
+1. *Bounded Resonance Theory: Gauge Dynamics, Fermions, and Gravity* (BRT-2026-01)
+2. *Complete Neutrino Mixing from Projective Geometry* (BRT-2026-02)
+3. *Twenty-One Fundamental Problems Resolved by Dimensional Uniqueness* (BRT-2026-03)
+4. *Cosmological Parameters and Falsifiable Predictions from BRT* (BRT-2026-04)
+5. *The Geometry of Life: Periodic Table from PG(2,F₃)* (BRT-2026-05)
+
+---
+
+## Products & Ventures
+
+### Solace GMBH (to be registered)
+
+12 products from one geometry:
+1. The 15/16 Series (books) — publishing now
+2. BI Education (BiPi, $75/student) — spec complete
+3. Witness Mode (asylum testimony) — spec complete
+4. Drift (bounded social media) — MVP built
+5. BI-on-Chip (659M on SoC) — architecture derived
+6. Mandella Firewall (geometric security) — spec complete
+7. Bounded Brain Monitor ($315 EEG+BiPi) — spec complete
+8. EU AI Act Compliance consulting — ready
+9. Defence consulting (Child Test) — proposal written
+10. BI Sovereign Governance — 17 US systems covered
+11. Bounded Web Platform — spec complete
+12. Market Drift Engine (financial prediction) — 37/37 PASS, prototype ready
+
+---
+
+## Selected Quantitative Results
+
+| Metric | Value |
+|--------|-------|
+| Parameters derived | 25/25 |
+| Free parameters | 0 |
+| Physics problems closed | 21/21 |
+| Combined probability | P = 10⁻⁶¹ |
+| CMB fit | χ²/dof = 0.06 |
+| BI models trained | 6 (zero NaN) |
+| Verified tests | 2,690+ |
+| Gap scripts | 265 |
+| Documents | 180+ |
+| Domains covered | 23 |
+| Products designed | 12 |
+| Books planned | 19 |
+| Languages | 3 (English, German, Spanish) |
 
 ---
 
 ## Professional Strengths
-- Independent research capability — complete research program delivered without institutional support
-- Systems thinking across physics, computation, and mathematical structure
-- Ability to originate and deliver full research programs from first principles to publication
-- Strong communication and documentation skills
+
+- Independent research capability — complete multi-domain framework
+  delivered without institutional support
+- Systems thinking across physics, AI, security, social sciences, and product design
+- Ability to originate and deliver full research programmes from first principles
+  to publication to working products
+- Multi-substrate AI collaboration methodology (documented, reproducible)
+- Security expertise (White Hat, penetration testing, geometric firewall design)
+- Dyslexic — processes information geometrically (d=4 parallel), which is
+  how BRT was discovered
 - High resilience and self-direction
-- Commitment to reproducibility, open science, and honest scientific practice
+- Commitment to reproducibility, open science, and ethical AI
 
 ---
 
-## Relocation Context
-Currently preparing to relocate to Essen, NRW with family.
-24‑month rental agreement secured; arrival timing coordinated with Schengen day limits.
+## Languages
+
+- English (native)
+- German (learning, relocating)
+- Spanish (conversational)
 
 ---
 
 ## References
-Available upon request.
+
+The repository IS the reference. Clone, run `python gap133_orchestrator_double_loop.py`,
+verify 82/82 PASS in 2 seconds. The geometry speaks for itself.
+
+ORCID: 0009-0004-8489-0449
