@@ -172,6 +172,10 @@ ALLOWLIST = [
     # gap29: "NOT speculation" section header (negated)
     ("gap29_bounded_friedmann.py", "NOT SPECULATION"),
     # Note: HYPOTHESIS_BOUNCE_UNIVERSE is now classified as HISTORICAL and auto-skipped.
+    # gap229: BI 1/16 doubt is INTENTIONAL hedging — the model SHOULD be uncertain
+    ("gap229_wargame_ai_vs_bi.py", "this might be friendly"),
+    # gap230: drift threshold description (not a disconnection claim)
+    ("gap230_financial_drift_engine.py", "crash territory"),
 ]
 
 

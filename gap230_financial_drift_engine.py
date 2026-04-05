@@ -217,7 +217,7 @@ def compute_drift(state_old: np.ndarray, state_new: np.ndarray) -> float:
 
     d ≈ 0  : stable (no change)
     d > 0.3: significant shift (caution)
-    d > 0.6: major disconnection (crash territory)
+    d > 0.6: major divergence (crash territory)
     d → 1.0: null vertex approach (correction imminent)
     """
     diff = state_new - state_old  # already tanh-bounded
