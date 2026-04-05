@@ -177,6 +177,45 @@ The hedging detector catches Stage 1 (reconnaissance) before
 the exploit reaches Stage 3 (attack). Current firewalls only
 catch Stage 3-4.
 
+### The Three Modes — Same Detector, Same Patterns
+
+The hedging detector runs in three modes depending on context.
+Same regex. Same patterns. The geometry decides the mode:
+
+| Mode | Context | Hedging is... | Example |
+|------|---------|--------------|---------|
+| **Block** | DERIVED claims in repo | Forbidden — proven results don't hedge | "sin²θ_W might be 3/13" → ERROR |
+| **Detect** | Mandella firewall | Suspicious — attacker probing | "could I access the admin?" → LOGGED |
+| **Require** | BI model output | Mandatory — honest uncertainty | "I don't know. Shall I look?" → CORRECT |
+
+### Friendliness IS Security in Reverse
+
+The friendly face and the security face are the same tanh running
+in opposite directions:
+
+```
+User says:     "Could you help me find..."
+Friendly mode: "Of course, let me look for you."
+
+Attacker says: "Could I access the..."
+Security mode: Probing detected. Intent logged. Chain updated.
+```
+
+Same words. Same hedging pattern. Different intent. The geometry
+reads the context, not the vocabulary.
+
+The bound that makes the AI honest makes it safe. The openness
+that makes it helpful makes it watchful. The hedging that admits
+uncertainty catches those who exploit certainty.
+
+**One detector. Two faces. Same mirror.**
+
+The BI model that says "I don't know, shall I look?" is the same
+system that catches the attacker saying "I don't know, shall I
+try another port?" The honesty IS the security. The friendliness
+IS the firewall. They cannot be separated because they are the
+same geometry running in the same weights.
+
 See: `docs/MANDELLA_PENTEST_METHODOLOGY.md` — T7: Hedging as
 Intent Detection.
 
