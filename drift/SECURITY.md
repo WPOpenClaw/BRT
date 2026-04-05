@@ -385,3 +385,15 @@ If a security incident occurs:
 *The intent IS detectable.*
 *And the whole thing is quantum-resistant*
 *because there's nothing to decrypt.*
+
+---
+
+## See Also
+
+- `docs/BRT_VS_BLOCKCHAIN.md` — why 15/16 beats every blockchain
+- `docs/PGL33_SYMMETRY_ENGINE.md` — 5,616 automorphisms, the mirror math
+- `docs/MANDELLA_FIREWALL.md` — the Mandella security model
+- `docs/MANDELLA_PENTEST_METHODOLOGY.md` — 20 tests including intent detection
+- `docs/MANDELLA_FLEET_ARCHITECTURE.md` — multi-seed deployment, black hole
+- `docs/GEOMETRIC_GROOMING_DETECTION.md` — cadence analysis for child safety
+- `drift/API.md` — endpoint spec and deployment architecture
