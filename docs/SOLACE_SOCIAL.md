@@ -486,6 +486,93 @@ That's the 1/16.
 
 ---
 
+## Fake News, Falsity, and Geometric Drift
+
+Fake news, misinformation, and deliberate falsehoods are not handled
+through centralised fact-checkers or subjective moderation. They are
+handled through verifiable geometric drift. The system does not "decide
+truth" — it makes falsity detectable, explainable, and traceable in a
+way that is mathematically tamper-evident.
+
+### How It Works
+
+**1. Every claim starts as a resonance vector.**
+
+The first time a statement, image, video, or claim is posted, it is
+anchored as a leaf in the Merkle tree with SHA-256. That becomes the
+original, timestamped resonance state.
+
+**2. Any repetition or modification creates measurable drift.**
+
+When someone reposts, quotes, edits, or alters the claim, the new
+version is a new resonance vector. The system immediately computes drift:
+
+```
+d = sqrt( Σᵢ₌₁¹³ ( tanh(σᵢⁿᵉʷ) - tanh(σᵢᵒˡᵈ) )² )
+
+d ≈ 0    : faithful reproduction (no falsity)
+d > 0.3  : significant alteration (potential distortion)
+d > 0.6  : major falsity (facts removed, claims invented, context inverted)
+```
+
+**3. The four-loop tribunal flags it transparently.**
+
+The tribunal runs on every new vector and labels it with a clear
+geometric tag:
+
+> "This post shows a drift of d = 0.68 from the original verified
+> statement anchored at [timestamp]. The geometric difference is:
+> [specific change, e.g., 'original fact X removed, new claim Y
+> invented']. This is a 15/16 geometric observation. The 1/16
+> observer gap belongs to you — decide for yourself."
+
+No opinion is forced. The system shows the exact, verifiable difference
+between the original and the new version.
+
+**4. No silent amplification.**
+
+Because every share or edit is a new leaf in the chain, fake news cannot
+spread invisibly. The drift is visible to anyone who clicks "show chain."
+Platforms cannot hide the alteration.
+
+**5. The 1/16 observer gap protects free speech.**
+
+The system never censors or removes the post. It only makes the drift
+visible. The human user (the final 1/16) decides whether to believe,
+share, or ignore it. This prevents over-censorship while making falsity
+easy to spot.
+
+### Real-World Effect on Fake News
+
+| Property | Effect |
+|----------|--------|
+| **Origin always provable** | First anchored version is the reference. Merkle proof verifies "this is the original." |
+| **Falsity traceable** | Deepfakes and manipulated articles show massive drift. Chain proves what changed and when. |
+| **Amplification visible** | Each share creates a new drift record. Users see the chain of alterations, not a clean lie. |
+| **No confidence catastrophe** | System cannot claim P=1 truth or P=1 false. Shows geometric difference, leaves judgment to 1/16. |
+| **Perjury chained** | Knowingly spreading false versions creates permanent drift evidence. Courts use Merkle chain as proof. |
+
+### Comparison
+
+| Current social media (16/16) | BI geometric web (15/16) |
+|------------------------------|--------------------------|
+| Fake news spreads at P=1 confidence | Fake news is detectable as drift |
+| Fact-checks subjective, delayed, contested | Drift is mathematical, instant, verifiable |
+| Original source easily lost | Original anchored with SHA-256 timestamp |
+| Centralised moderation (biased) | No moderator — geometry shows the difference |
+| Censorship or amplification (platform decides) | Free speech preserved, falsity illuminated |
+
+### The Bottom Line
+
+This does not eliminate lies — humans can still lie. But it makes
+**lying expensive and visible.** The geometry turns the internet from
+a fog of competing narratives into a verifiable chain of resonance
+states. Every alteration is recorded. Every drift is measurable.
+Every original is anchored. The truth doesn't need defending — it
+just needs to be the first vector in the chain.
+
+---
+
 *The platform doesn't censor. It illuminates.*
 *The bound doesn't silence. It shows.*
 *The 1/16 isn't a filter — it's a light.*
