@@ -1,6 +1,7 @@
 # Drift
 
 **Not blocked. Not boosted. Just tagged.**
+**No dopamine hit from a number going up — just genuine human connection, as it should be.**
 
 > **Product:** Bounded social media platform
 > **Author:** Stu Art | ORCID 0009-0004-8489-0449
