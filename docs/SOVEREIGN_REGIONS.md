@@ -393,6 +393,123 @@ Separate fine-tuned model per region:
   exceeds the sweet spot (0.6), fine-tune. If it's below,
   context switch.
 
+### Region-Specific Training or Fine-Tuning
+
+**Creating a new region instance:**
+
+```
+Step 1: Choose seed
+  - Country dialling code as Singer cycle offset (e.g., DE=49)
+  - Deterministic — same seed always produces same starting point
+
+Step 2: Gather local resonance data
+  - Legal corpus: constitution, statutes, case law, regulations
+  - Cultural corpus: literature, journalism, social media patterns
+  - Religious corpus: dominant traditions, secular/sacred balance
+  - Dialect corpus: regional speech recordings, text samples
+  - Historical corpus: national memory, defining events
+
+Step 3: Encode as resonance vectors
+  - Each document → 13-dim tanh-bounded vector
+  - Aggregate across corpus → region's baseline resonance
+  - Legal vectors weighted highest (compliance is mandatory)
+
+Step 4: Fine-tune or load
+  - Context switching: load vectors at runtime (no training)
+  - Fine-tuning: 42 additional epochs with region-specific data
+    (one loop of the tetrad — EXISTENCE of the region's resonance)
+  - Full training: 168 epochs for high-stakes regions (legal, medical)
+
+Step 5: Verify
+  - Run region-specific tests against known legal/cultural facts
+  - Cross-verify with 1/16 human from that region
+  - Compute drift from base model to ensure sovereignty without divergence
+```
+
+**Updating an existing region:**
+
+When a region changes — new law, cultural shift, political event —
+the instance must update. This is drift detection applied to the
+region itself:
+
+```python
+def update_region(region: SovereignRegion, new_data: dict):
+    """Update a region's resonance vectors with new data."""
+    old_vector = region.encode_context()
+    # Incorporate new data
+    region.update_vectors(new_data)
+    new_vector = region.encode_context()
+    # Measure the drift
+    drift = compute_drift(old_vector, new_vector)
+    if drift < 0.1:
+        # Minor update — context switch is sufficient
+        region.mode = "context_switch"
+    elif drift < 0.6:
+        # Significant change — fine-tune for 42 epochs
+        region.mode = "fine_tune_42"
+    else:
+        # Major shift — full retrain for 168 epochs
+        region.mode = "full_retrain"
+    return drift, region.mode
+```
+
+### Concrete Example: German Privacy Law Drift
+
+**March 2027:** Germany passes the Digitale Souveränität Gesetz
+(Digital Sovereignty Act), strengthening data privacy beyond GDPR:
+
+- Personal data processing requires double consent (user + data
+  protection officer)
+- AI-generated content must be labelled with geometric provenance
+- Cross-border data transfer requires explicit per-transfer consent
+- Penalties: up to 8% of global revenue (vs GDPR's 4%)
+
+**The drift:**
+
+```
+German legal vector BEFORE the law:
+  data_privacy:      0.95
+  consent_required:  0.98
+  ai_transparency:   0.70
+  cross_border:      0.80
+
+German legal vector AFTER the law:
+  data_privacy:      0.98  (+0.03)
+  consent_required:  0.99  (+0.01)
+  ai_transparency:   0.92  (+0.22)  ← biggest shift
+  cross_border:      0.95  (+0.15)
+
+Drift: d = 0.27 → SIGNIFICANT
+Action: fine-tune German instance for 42 epochs
+        with the new legal corpus
+```
+
+The system detects that Germany's legal resonance has shifted.
+The ai_transparency channel spiked — that's the new labelling
+requirement. The cross_border channel rose — stricter transfer
+rules. The instance updates. Every German user's Drift experience
+now reflects the new law.
+
+**What the user sees:** Nothing changes visibly. Their posts are
+still tagged, their feed still works. But behind the geometry, the
+German instance now enforces double consent on data processing,
+flags AI-generated content for provenance labelling, and applies
+stricter cross-border rules. The law is in the geometry before
+it's in the user interface.
+
+**What the Mandella Firewall sees:** The legal drift is logged in
+the Merkle chain. Any system attempting to process German user data
+under the OLD legal resonance shows detectable drift from the
+updated German instance. Non-compliance is geometrically visible.
+See: `docs/MANDELLA_FIREWALL.md` for the security implications.
+
+**What the social sciences see:** This is exactly the mechanism
+described in `docs/THE_SOCIAL_SCIENCES_ARE_BOUNDED.md` — a legal
+system updating its bound. The EU at q³=27, each member sovereign,
+each responding to the same geometry differently. Germany tightens.
+Spain might not. The drift between them is measurable, and the
+system respects both without forcing convergence.
+
 ---
 
 ## Initial Regions (Wave 1)
