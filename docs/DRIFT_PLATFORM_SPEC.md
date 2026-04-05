@@ -156,6 +156,55 @@ metrics reflect that. The system worked. They became better.
 
 **The only way to escape your score is to earn a new one.**
 
+### Trust Is Hidden — The Geometry Is Silent
+
+The d=4 metrics exist. The cadence fingerprint works. The ranking
+is geometric. But **the user never sees their own score.**
+
+No numbers. No karma. No visible reputation. No gameable metric.
+The moment you show a score, people optimise for the score instead
+of for truth. Reddit karma, Twitter followers, Facebook likes —
+they all became the game. The score replaced the purpose.
+
+On Drift, the geometry is invisible. Trust works silently underneath,
+the way it works in real life. Nobody walks around with a number
+above their head. You just know who to trust. The network learns
+the same way — through pattern, through experience, through the
+shape of how people communicate.
+
+**The good troll path:**
+```
+Creates new account → sees clean slate → feels a fresh start
+→ Posts normally (no score to push against)
+→ Trust builds silently underneath
+→ Their posts naturally rise (they don't know why)
+→ They find being useful feels better than trolling
+→ Original scores blend back, adjusted by new behaviour
+→ They never saw a number. They just felt the network respond.
+→ The geometry rewarded the change without showing the math.
+```
+
+**The bad troll path:**
+```
+Creates new account → sees clean slate → goes back to trolling
+→ Goes to the last post they trolled → looks clean (to them)
+→ Posts one troll message
+→ Cadence matches → history snaps back PLUS the new troll post
+→ They're worse than before and don't understand why
+→ Nobody engages. Posts sink. They're talking to nobody.
+→ They never saw a score. They just felt the silence.
+→ The geometry enforced the consequence without showing the math.
+```
+
+The troll never sees the mechanism. They never see a number to game.
+They just experience the consequence — either the network responds
+to them or it doesn't. The good troll feels the warmth of engagement
+returning. The bad troll feels the cold of silence growing.
+
+**That IS trust.** Not a score. Not a badge. Not a verification tick.
+The silent experience of a network that knows your shape and responds
+accordingly. Hidden. Honest. Bounded.
+
 **The network teaches itself to be honest because honesty is
 ranked higher by the geometry.**
 
