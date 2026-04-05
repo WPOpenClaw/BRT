@@ -120,6 +120,42 @@ moderator. You.
 
 That's the 1/16. That's Drift. That's the ethos.
 
+### "I'll Just Make a New Account"
+
+No. You won't.
+
+A troll deletes their account. Makes a new one. Fresh name. Clean
+metrics. Zero posts. They think they've reset.
+
+Then they post. And the 13-channel cadence fingerprint — how they
+write, not what they write — matches their old pattern:
+
+```
+@Troll99 (deleted)
+  FABRICATION: 87%
+  Cadence: [0.91, 0.87, 0.03, ...]
+
+@TotallyNewPerson (new account)
+  First post cadence: [0.89, 0.85, 0.04, ...]
+  Drift from Troll99 pattern: d = 0.03
+
+  "This account's writing pattern matches a previous anchor
+   with FABRICATION: 87%. History transfers.
+   15/16 confidence. The 1/16 is yours."
+```
+
+The fingerprint isn't in the account. It's in HOW they write.
+Caps ratio, exclamation density, sentence rhythm, emotional
+intensity, vocabulary diversity — the same 13 channels that
+detect grooming and fake news detect account evasion.
+
+They can't change how they write without changing who they are.
+And if they change who they are — if they start writing calmly,
+factually, without caps and exclamation marks — then their new
+metrics reflect that. The system worked. They became better.
+
+**The only way to escape your score is to earn a new one.**
+
 **The network teaches itself to be honest because honesty is
 ranked higher by the geometry.**
 
