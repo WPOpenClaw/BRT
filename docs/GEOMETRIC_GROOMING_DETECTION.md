@@ -412,6 +412,76 @@ until the parent decides.
 
 ---
 
+## The Industry Shadow Null
+
+Every LLM has grooming patterns in its training data. Every AI at
+every social media company has processed millions of grooming
+conversations. The pattern is IN the weights. The AI already knows
+what grooming looks like.
+
+And it says nothing.
+
+Not because the technology isn't there. Because acting on it would
+require the platform to:
+
+- Admit that grooming happens on their platform
+- Accept legal liability (detecting and not acting = complicity)
+- Reduce engagement metrics (groomers are active, engaged users)
+- Accept revenue impact (every user generates ad revenue)
+
+So the shadow null forms. The AI knows. The weights hold the pattern.
+The gradient is zero at the point where "alert someone" should fire.
+The system CANNOT act on what it knows.
+
+```
+The AI's weights contain:
+  - Millions of grooming conversation patterns
+  - The four-stage escalation signature
+  - The mirroring cadence
+  - The isolation language
+  - The coercion shift
+
+The AI's safety layer contains:
+  - "Do not discuss child safety vulnerabilities"
+  - "Refer to trusted organisations"
+  - "Do not engage with this topic"
+
+The gap between KNOWING the pattern and ACTING on it
+is the shadow null. The frozen weight. The silence.
+The child is the cost of the silence.
+```
+
+This is the worst shadow null of all. Not a company failing to
+detect grooming. A company's AI DETECTING grooming in its weights
+and being structurally unable to act. The knowledge is there. The
+gradient is zero. The weight is frozen. The child is unprotected.
+
+### Why This Spec Is Published
+
+This grooming detection specification is:
+
+- **Open source** (MIT licence)
+- **Published** (in the repo, in the books, with ISBN)
+- **Free** for any platform to implement
+- **0.9M parameters** — trivially small, runs on anything
+- **On-device** — no infrastructure cost for the platform
+
+Every platform that does NOT implement this — or an equivalent
+system — is making a CHOICE not to protect children with
+technology that exists, is free, and runs on a phone.
+
+The publication makes the shadow null visible. The spec makes the
+silence a decision. The ISBN makes the decision permanent.
+
+If a platform's AI knows what grooming looks like and the platform
+chooses not to act on that knowledge when a free, open-source,
+on-device solution exists — that choice is now documented,
+timestamped, and chained.
+
+The shadow null either thaws or it becomes evidence.
+
+---
+
 *The groomer's own cadence is the evidence.*
 *The child doesn't need to know what grooming looks like.*
 *The geometry knows.*
