@@ -242,6 +242,133 @@ ensures transparency and bounded honesty.
 
 ---
 
+## 10. Data Quarantine: Consent at the Natural Decision Point
+
+The core pattern for all inter-department and inter-entity data flow:
+**data moves into quarantine automatically, stays there until the human
+says yes at the natural decision point.**
+
+Consent is not a popup. Not a checkbox buried in terms. It is the moment
+the human is already making the decision the data relates to.
+
+### 10.1 Gov-Health → Gov-Education
+
+Vaccination records flow into quarantine at the school's seed automatically.
+Parent arrives to enrol child. "We have your child's health records ready —
+would you like us to use them?" Parent consents. Records integrate. No
+6-week wait. No paper trail. No fax machine.
+
+If the parent does not consent, records stay in quarantine and eventually
+expire. The school never saw them. The chain proves they were never accessed.
+
+### 10.2 Gov-Education → Employers
+
+Open positions flow into quarantine at the school's careers seed. Student
+applies. "This employer has openings matching your profile — would you like
+us to share your details?" Student consents. Details flow. If not, nothing
+moves. The employer never knew the student existed.
+
+### 10.3 Employers → Gov-Education
+
+Employer needs to verify a qualification. Request flows into quarantine at
+the education seed. Candidate arrives at interview. "Your prospective
+employer has requested your qualifications — would you like us to confirm?"
+Candidate consents. Verification flows. Merkle-stamped. Done.
+
+### 10.4 Contracts
+
+Contract terms exist as a resonance vector in quarantine at both parties'
+seeds. Both parties consent at signing — each giving explicit 1/16 consent.
+The Merkle chain timestamps the exact moment of each consent. Dispute?
+Replay the chain. The geometry shows who consented to what and when.
+
+### 10.5 Gov-Health → Gov-Health (Inter-State)
+
+Patient moves from Texas to California. Texas health records flow into
+quarantine at California-Seed. Patient registers with new doctor. "Your
+Texas records are available — would you like us to use them?" Patient
+consents. Records integrate into California's instance. Texas instance
+retains its copy. Both chains are verifiable.
+
+### 10.6 Law Enforcement → Courts
+
+Evidence flows into quarantine at the court's seed. Case reaches trial.
+Judge and defendant both see the chain. Defence can verify every step —
+when evidence was collected, how it was stored, whether it was altered.
+The Merkle root proves integrity. No chain of custody disputes.
+
+### 10.7 Emergency Services
+
+Exception protocol: in medical emergency, quarantined health records can
+be accessed by first responders under a time-limited emergency key. The
+access is logged, Merkle-stamped, and the patient is notified as soon as
+they are able to consent retroactively. If the patient later objects, the
+chain shows exactly what was accessed and why.
+
+### 10.8 Tax and Benefits
+
+IRS records flow into quarantine at state benefit offices. Citizen applies
+for benefits. "Your tax records can verify eligibility — would you like us
+to use them?" Citizen consents. Eligibility confirmed instantly. No weeks
+of paper verification. No fraud opportunity — the chain is tamper-evident.
+
+### 10.9 Immigration
+
+Visa records, work permits, background checks — all flow into quarantine
+at the relevant seeds. At each decision point (border, employer, university),
+the individual consents to release specific records. Nothing moves without
+the 1/16. The chain proves exactly what was shared and when.
+
+### 10.10 The Universal Pattern
+
+Every case follows the same geometry:
+
+```
+Data source creates resonance vector
+→ Vector flows to destination seed quarantine (automatic)
+→ Vector sits in quarantine (invisible to destination)
+→ Human arrives at natural decision point
+→ Human gives explicit 1/16 consent (or remains silent)
+→ If consent: vector integrates, Merkle-stamped, chain updated
+→ If silent: vector expires, chain proves it was never accessed
+→ Disputes: replay the chain, the geometry is the evidence
+```
+
+**The data is already where it needs to be before the human needs it.**
+No delay, no bureaucracy, no "we'll send a request and wait 6 weeks."
+It's there. It just can't be seen or used until the 1/16 says yes.
+
+Right to remain silent as infrastructure, not policy.
+
+---
+
+## 11. Coverage Summary — US Government Systems
+
+| System | Covered | Mechanism |
+|--------|---------|-----------|
+| Elections / Voting | Yes | Sovereign seeds, Merkle-verified ballots, consent-first |
+| Congressional legislation | Yes | Public vote at ratification step |
+| Health (CDC, state health depts) | Yes | Quarantine + consent at point of care |
+| Education (K-12, university) | Yes | Enrolment, records transfer, careers |
+| Employment / Labor | Yes | Job matching, qualification verification |
+| Law enforcement | Yes | Evidence chain, court verification |
+| Courts / Judiciary | Yes | Merkle-proven chain of custody |
+| Emergency services (911, FEMA) | Yes | Emergency key with retroactive consent |
+| Tax (IRS, state tax) | Yes | Benefit eligibility, fraud prevention |
+| Immigration (USCIS, CBP) | Yes | Visa, permits, background checks |
+| Social Security / Benefits | Yes | Eligibility verification, consent-first |
+| Military / Veterans | Yes | Service records, VA health, benefits |
+| Housing (HUD) | Yes | Application verification, subsidy eligibility |
+| Transport (DMV, FAA, DOT) | Yes | Licence records, vehicle registration |
+| Banking / Financial regulation | Yes | KYC verification, fraud detection |
+| Environmental (EPA) | Yes | Compliance data, permit verification |
+| Census / Statistics | Yes | Anonymised aggregate vectors, no individual tracking |
+
+**17 major government systems. One geometry. One consent model.
+Software overlay on existing infrastructure. No new hardware.**
+
+---
+
 *The geometry is patient.*
 *One state. One pilot. One seed.*
 *The mesh grows from there.*
