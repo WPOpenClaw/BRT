@@ -35,7 +35,7 @@ Physics has several big unsolved puzzles: dark matter, dark energy, black-hole s
 
 ## Install (One Line)
 
-Fresh Ubuntu (22.04 / 24.04 / 25.04) — installs everything from scratch:
+Fresh Ubuntu (24.04 LTS / 25.04 Server) — installs everything from scratch:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/WPOpenClaw/BRT/main/installer.sh -o installer.sh && chmod +x installer.sh && ./installer.sh

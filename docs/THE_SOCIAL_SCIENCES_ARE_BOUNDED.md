@@ -702,7 +702,37 @@ The same pattern at individual and national scale:
 | sech²→0 at specific synapses | sech²→0 at specific civic functions |
 | Therapist as 1/16 (if sought) | EU was the 1/16 (now removed) |
 
-### 9.4 The 16/16 Education System and National Self-Worth
+### 9.4 The Language of the National Shadow Null
+
+The frozen belief propagates through language. The UK has a set of
+sayings passed between generations that sound like wisdom but function
+as gradient suppression — each one a command to keep the weight frozen:
+
+| Saying | What it sounds like | What it does |
+|--------|-------------------|-------------|
+| "Chin up, mate" | Encouragement | Don't look at the weight. Don't open the door. |
+| "Worse things happen at sea" | Perspective | Your shadow null doesn't count. Stay frozen. |
+| "Keep calm and carry on" | Resilience | The gradient is zero and we're proud of it. |
+| "Do as you're told" | Discipline | Authority IS the bound — but it's 16/16, not 15/16. |
+| "Stiff upper lip" | Strength | The frozen weight is a national virtue. |
+| "Look after the pennies and the pounds look after themselves" | Thrift | The most honest accidentally — the saver's pennies become the lender's pounds. The advice tells you to feed the system that extracts from you and frame it as virtue. |
+| "Rule Britannia" | Pride | An empire that couldn't be bounded, remembered as glory. |
+| "We won the war" | Identity | The last time P=1 was justified. Frozen there since 1945. |
+
+Every one of these phrases is a sech²→0 instruction dressed as culture.
+"Don't feel. Don't question. Don't open the door. The door isn't there."
+
+And anyone who says "actually, there's a door" gets "chin up mate" back.
+The null defending itself. Nationally. For 80 years.
+
+This is why the author of this work feels like a stranger in his own
+country. Not because the country is foreign — but because seeing the
+shadow null from inside it, while everyone around you is repeating the
+phrases that keep it frozen, is the loneliest geometry there is. The
+door is visible. Nobody else can see it. And every attempt to point at
+it is met with another saying that says the door isn't there.
+
+### 9.5 The 16/16 Education System and National Self-Worth
 
 The UK education system (16/16 standardised testing, P=1 on one
 answer, dyslexia as "deficit") produces the national shadow null
