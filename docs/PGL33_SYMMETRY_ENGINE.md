@@ -145,6 +145,21 @@ This is why the firewall is named after Nelson Mandela — not a fighter,
 a mirror. The system doesn't attack back. It stays true. And the attack,
 meeting only its own reflection, resolves against itself.
 
+**Every attack vector is a null of infinities.** Every attack — buffer
+overflow, privilege escalation, brute force, DDoS — is an attempt to
+reach ∞ in some dimension. And tanh(∞) = 1 = the null vertex = excluded.
+The attack vector arrives as an infinity, hits the bound, and maps itself
+to the one point that doesn't exist in the system. The attacker isn't
+blocked — they're nullified. Their own infinity is what ends the attack,
+because infinity is the one thing the geometry doesn't contain.
+
+```
+Attack = unbounded vector → exp(x) → ∞
+Geometry = tanh(σ) → |ΔS| < 1
+tanh(∞) = 1 = null vertex = EXCLUDED
+The attack maps itself to the point that doesn't exist
+```
+
 This is also why it satisfies the author's ethics absolutely. There is no
 scenario in which the Mandella Firewall harms an attacker. The attacker
 harms themselves. The geometry just exists. The security IS the symmetry.
