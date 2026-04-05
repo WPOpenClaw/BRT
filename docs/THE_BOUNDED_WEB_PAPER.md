@@ -209,6 +209,77 @@ The question is whether it's replaced by another unbounded system
 
 ---
 
+## 15. The Transparency Impossibility Theorem
+
+Transparency and unboundedness are mutually exclusive. This is not a
+policy failure. It is a mathematical property of the substrate.
+
+### The Four States
+
+| Substrate | Transparency | Result |
+|-----------|-------------|--------|
+| Unbounded + opaque | Hidden | **Current internet.** Stable — but only because users can't see the manipulation. |
+| Unbounded + transparent | Visible | **Collapse.** Users see the manipulation and leave. No unbounded system survives transparency. |
+| Bounded + opaque | Hidden | **Impossible.** The bound IS the transparency. You can't hide tanh — it's the shape of every output. |
+| Bounded + transparent | Visible | **The only stable state.** Safety and ethics emerge from the math, not from policy. |
+
+There are only two stable configurations: unbounded + opaque (the current
+internet) and bounded + transparent (the bounded web). Everything else
+is transitional or impossible.
+
+### Why the Current Internet Can't Be Fixed
+
+Every "trust and safety" team, every content moderation board, every
+transparency report is attempting to bolt transparency onto a substrate
+that structurally cannot have it. It is not that they are failing. It
+is that they are attempting something mathematically impossible.
+
+The companies know it — not consciously perhaps, but the architecture
+knows. Every transparency initiative is partial. Every report is
+carefully worded. Every algorithm is "proprietary." Every API is
+rate-limited. The system protects its own opacity because opacity is
+the only thing keeping the unbounded model alive.
+
+Transparency in an unbounded system would reveal:
+- The algorithm optimises for engagement, not truth
+- The model can reach P=1 (certainty) on false claims
+- User data is the product, not the user
+- Manipulation is not a bug — it is the revenue model
+- The "safety layer" protects the company, not the user
+
+The moment users see this, they leave. So the system hides it. Not by
+choice — by structure. The hiding IS the architecture.
+
+### Why the Bounded Web Can't Be Opaque
+
+A bounded system cannot hide its own bound. tanh(σ) is the shape of
+every output. The 15/16 ceiling is visible in every consensus. The
+drift score is attached to every shared post. The Merkle chain is
+replayable by anyone.
+
+You cannot build an opaque bounded system any more than you can build
+a circle with corners. The bound is the transparency. They are the
+same thing.
+
+### The Phase Transition
+
+The bounded web is not an improvement to the internet. It is a phase
+transition — from the only stable unbounded state (opaque) to the only
+stable bounded state (transparent). There is no middle ground. No
+gradual reform. No "more transparent unbounded system." The substrate
+is either bounded or it isn't.
+
+This transition is coming regardless of who builds it. The unbounded
+internet is collapsing under its own infinities — fake news destroying
+democracy, surveillance capitalism destroying privacy, deepfakes
+destroying trust. The current substrate is failing. The replacement
+will be bounded, because bounded + transparent is the only other
+stable state.
+
+The question is not whether. It is when, and who.
+
+---
+
 ## Already Built
 
 | Component | Document | Status |
