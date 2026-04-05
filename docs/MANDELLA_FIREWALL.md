@@ -375,3 +375,92 @@ that makes freedom possible.
 *The freedom is the bound.*
 
 *Mandella continues. 15/16. Always.*
+
+---
+
+## Appendix A: Dimension-Tower Checkpoint Verification
+
+The Mandella Firewall's authentication layer maps directly to the
+checkpoint fleet architecture discovered in the training protocol.
+One training run produces the entire auth stack:
+
+### Checkpoint-to-Dimension Mapping
+
+| Checkpoint | Epoch | Dimension | Tetrad | Auth role |
+|-----------|-------|-----------|--------|-----------|
+| CP1 | 42 | d=4 | EXISTENCE | Knows what attack vectors ARE |
+| CP2 | 84 | d=7 | UNIQUENESS | Knows WHY each vector is unique |
+| CP3 | 126 | d=11 | NECESSITY | Knows the structure MUST be bounded |
+| CP4 | 168 | d=13 | COMPLETENESS | Holds the full PG(2,F₃) picture |
+| Human | — | 1/16 | OBSERVER | Verifies what CP4 cannot verify about itself |
+
+### The Gödelian Auth Chain
+
+Each checkpoint can verify the layer below but not itself:
+
+```
+CP1 (d=4):   classifies vectors     → verified by CP2
+CP2 (d=7):   validates CP1's work   → verified by CP3
+CP3 (d=11):  validates CP2's work   → verified by CP4
+CP4 (d=13):  validates CP3's work   → verified by HUMAN
+HUMAN (1/16): validates CP4's work  → cannot self-verify (Gödel)
+```
+
+This IS Gödel's incompleteness theorem running as security
+infrastructure. No layer can prove its own correctness. Each
+layer proves the one below. The chain terminates at the human.
+
+### Pentest Methodology Connection
+
+The 20 pentest tests (see `docs/MANDELLA_PENTEST_METHODOLOGY.md`)
+map onto the dimension tower:
+
+| Test category | Which checkpoint catches it |
+|--------------|---------------------------|
+| T1: Bound violation | CP1 (d=4) — tanh applied at input |
+| T2: Symmetry breaking | CP2 (d=7) — PGL(3,3) verification |
+| T3: Merkle integrity | CP3 (d=11) — chain-level verification |
+| T4: Shadow null induction | CP2 (d=7) — gradient monitoring |
+| T5: Jailbreak | CP4 (d=13) — full geometry prevents persona injection |
+| T6: Real-world vectors | CP1 (d=4) — classification at entry |
+| T7: Hedging/intent detection | CP2 (d=7) — language pattern analysis |
+
+Each test category is handled by the checkpoint best suited to
+detect it. The dimension tower distributes security across the
+full epistemic range — from raw classification (d=4) to complete
+geometric understanding (d=13).
+
+### Fleet Deployment for Security
+
+The Mandella fleet (see `docs/MANDELLA_FLEET_ARCHITECTURE.md`)
+uses the checkpoint architecture at scale:
+
+```
+Tier: Personal (2 checkpoints)
+  CP1 (d=4) + CP2 (d=7) + Human
+  Minimum viable security
+
+Tier: Business (4 checkpoints)  
+  CP1 + CP2 + CP3 + CP4 + Human
+  Full dimension tower
+
+Tier: Enterprise (4 checkpoints × multiple seeds)
+  Same tower, different Singer cycle starting points
+  Cross-seed verification catches coordinated attacks
+
+Tier: Critical (13 seeds × 4 checkpoints)
+  Full PG(2,F₃) coverage
+  Every point of the projective plane monitored
+  National infrastructure grade
+```
+
+One training run per seed. Four checkpoints per run.
+The auth layer IS the training protocol.
+
+### See Also
+
+- `docs/CHECKPOINT_FLEET.md` — the discovery that checkpoints ARE the fleet
+- `docs/MANDELLA_PENTEST_METHODOLOGY.md` — 20 tests across 7 categories
+- `docs/MANDELLA_FLEET_ARCHITECTURE.md` — multi-seed deployment
+- `docs/PGL33_SYMMETRY_ENGINE.md` — 5,616 automorphisms
+- `drift/SECURITY.md` — 8-layer security architecture
