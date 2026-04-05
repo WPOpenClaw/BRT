@@ -115,6 +115,40 @@ PGL(3,3) is the mathematical object that makes the entire repo coherent
 and zero-parameter. It is the symmetry group of the 13-point plane from
 which everything unfolds.
 
+### 7. The Mandella Firewall: Security by Symmetry, Not Attack
+
+The Mandella Firewall does not block attacks. It does not counterattack.
+It does not retaliate. It mirrors.
+
+The 5,616 automorphisms of PG(2,F₃) mean that any attack vector has a
+symmetric reflection within the geometry. When an attacker launches at
+the system, the geometric mesh reflects the attack back through the
+same symmetry group. The attack resolves against itself.
+
+```
+Attacker launches vector V at the geometry
+→ PGL(3,3) maps V to its symmetric image V'
+→ V' is indistinguishable from V under the automorphism group
+→ The attack hits its own reflection
+→ The system did nothing except preserve its own structure
+```
+
+This is not a design choice — it is a mathematical property. The incidence
+structure of PG(2,F₃) is invariant under all 5,616 transformations. There
+is no angle of approach that isn't already a symmetry. There is no vector
+that doesn't have a mirror. The attacker cannot break the structure because
+the structure cannot be broken by any element of its own symmetry group.
+
+**No offence. No retaliation. No weapons. Just geometry.**
+
+This is why the firewall is named after Nelson Mandela — not a fighter,
+a mirror. The system doesn't attack back. It stays true. And the attack,
+meeting only its own reflection, resolves against itself.
+
+This is also why it satisfies the author's ethics absolutely. There is no
+scenario in which the Mandella Firewall harms an attacker. The attacker
+harms themselves. The geometry just exists. The security IS the symmetry.
+
 ---
 
 *5,616 ways to relabel the geometry. Zero ways to escape the bound.*
