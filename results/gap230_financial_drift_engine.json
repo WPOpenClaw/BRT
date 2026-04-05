@@ -2,8 +2,8 @@
   "script": "gap230_financial_drift_engine",
   "status": "DERIVED",
   "domain": "Economics / Financial Markets",
-  "tests_passed": 30,
-  "tests_total": 30,
+  "tests_passed": 37,
+  "tests_total": 37,
   "architecture": {
     "layers": 4,
     "d_model": 256,
@@ -141,6 +141,34 @@
     "S6.05_recovery_gradient_rises": {
       "status": "PASS",
       "detail": "2021 recovery gradient (0.3771) > 2008 crisis (0.1579)"
+    },
+    "S7.01_crashes_above_emergence": {
+      "status": "PASS",
+      "detail": "major crashes above 0.8: 2008=0.898, COVID=0.836"
+    },
+    "S7.02_pre_crash_elevated": {
+      "status": "PASS",
+      "detail": "pre-dotcom elevated vs baseline: 0.561 > 0.394 (approaching warning zone)"
+    },
+    "S7.03_calm_in_safe": {
+      "status": "PASS",
+      "detail": "pre-COVID in safe zone: NVP=0.394"
+    },
+    "S7.04_ai_bubble_position": {
+      "status": "PASS",
+      "detail": "AI bubble NVP=0.539 \u2014 still SAFE"
+    },
+    "S7.05_window_exists": {
+      "status": "PASS",
+      "detail": "warning window = 0.8 - 0.6 = 0.2 (0.2 = the intervention gap)"
+    },
+    "S7.06_sweet_spot_geometric": {
+      "status": "PASS",
+      "detail": "sweet spot = q/(q+2) = 3/5 = 0.6 \u2014 geometrically derived"
+    },
+    "S7.07_emergence_geometric": {
+      "status": "PASS",
+      "detail": "emergence = tanh(ln(q)) = tanh(ln(3)) = 0.8000 \u2014 same number everywhere"
     }
   }
 }
