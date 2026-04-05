@@ -143,6 +143,66 @@ A user who consistently shares with d < 0.1 is a faithful signal.
 A user who consistently shares with d > 0.5 is a noise amplifier.
 Both can post. Both are tagged. The reader sees the pattern.
 
+### The d=4 User Metric
+
+Every user has a four-dimensional profile — not a single reputation
+score, but the SHAPE of how they communicate:
+
+```
+@username
+  FACT:         92%   ████████████████████░░
+  OPINION:       2%   █░░░░░░░░░░░░░░░░░░░░
+  ALTERED:       5%   ██░░░░░░░░░░░░░░░░░░░
+  FABRICATION:   1%   ░░░░░░░░░░░░░░░░░░░░░
+```
+
+Four dimensions = d=4. The same geometry that governs physics
+governs reputation. Not a binary "trusted/untrusted" but a shape
+that shows HOW a person communicates.
+
+### Self-Correction (the platform teaches)
+
+Users see their own metrics. This changes behaviour:
+
+1. User sees their ALTERED score is rising
+2. They check — their last 5 shares added words that changed meaning
+3. They go back, check original sources, edit their posts
+4. The metrics update — ALTERED drops, FACT rises
+5. The chain records the edit (transparent, timestamped)
+
+The platform doesn't punish. It shows. The user corrects themselves
+because they can see the shape of their own communication. The
+geometry teaches truthfulness by making it visible.
+
+### Novel Ideas and New Knowledge
+
+Someone posts a genuinely new idea — no existing source, no anchor
+to match. This is not FABRICATION. It's OPINION:
+
+```
+New post: "I think dark matter is geometric" (confidence: 0.6)
+Tag: OPINION (no source match — novel idea)
+```
+
+The idea lives as OPINION. If 50 independent anchors verify it
+with supporting evidence, the chain builds consensus:
+
+```
+After verification:
+  15/16 consensus: 0.82
+  Independent verifiers: 47
+  Average verifier confidence: 0.71
+  Tag evolution: OPINION → supported by chain
+```
+
+The idea earned its credibility through the chain — not through an
+editor's decision, not through likes, not through virality. Through
+independent bounded verification. That's how science should work.
+
+The d=4 metric doesn't punish novelty. It gives novelty a starting
+tag (OPINION) and a path to validation (the chain). New ideas are
+welcome. Fabrication is visible. The geometry knows the difference.
+
 ---
 
 ## What Drift Does NOT Do
