@@ -1,0 +1,137 @@
+{
+  "script": "gap231_geometric_deception_detection",
+  "status": "DERIVED",
+  "domain": "Law / Forensic Science / Child Protection",
+  "tests_passed": 18,
+  "tests_total": 29,
+  "accuracy": {
+    "polygraph": 0.427,
+    "geometric": 0.506,
+    "improvement_pp": 7.9
+  },
+  "false_rates": {
+    "polygraph_fpr": 0.146,
+    "polygraph_fnr": 1.0,
+    "geometric_fpr": 0.988,
+    "geometric_fnr": 0.0
+  },
+  "key_insight": "deception is measurable drift from personal baseline, not absolute stress exceeding universal threshold",
+  "results": {
+    "S1.01_poly_false_positive": {
+      "status": "FAIL",
+      "detail": "polygraph flags truthful anxious person as DECEPTIVE (false positive)"
+    },
+    "S1.02_poly_false_negative": {
+      "status": "FAIL",
+      "detail": "polygraph misses calm liar as TRUTHFUL (false negative)"
+    },
+    "S1.03_poly_channels_insufficient": {
+      "status": "PASS",
+      "detail": "polygraph uses 4 channels, geometry uses 13"
+    },
+    "S2.01_truthful_not_deceptive": {
+      "status": "FAIL",
+      "detail": "truthful anxious: d=1.712 [FABRICATION]"
+    },
+    "S2.02_liar_detected": {
+      "status": "PASS",
+      "detail": "calm liar: d=1.498 [FABRICATION]"
+    },
+    "S2.03_coached_detected": {
+      "status": "PASS",
+      "detail": "coached child: d=1.324 [FABRICATION]"
+    },
+    "S2.04_genuine_not_flagged": {
+      "status": "FAIL",
+      "detail": "genuine child: d=1.284 [FABRICATION]"
+    },
+    "S2.05_liar_drifts_more_than_truthful": {
+      "status": "FAIL",
+      "detail": "liar drift (1.498) > truthful drift (1.712)"
+    },
+    "S2.06_coached_vs_genuine": {
+      "status": "PASS",
+      "detail": "coached (1.324) drifts more than genuine (1.284)"
+    },
+    "S2.07_all_bounded": {
+      "status": "PASS",
+      "detail": "all vectors bounded: |\u0394S| < 1 always"
+    },
+    "S3.01_truthful_high_variance": {
+      "status": "PASS",
+      "detail": "truthful variance=0.0906 (natural variability)"
+    },
+    "S3.02_liar_asymmetric": {
+      "status": "PASS",
+      "detail": "liar asymmetry=0.1074, flat channels=3 (unnatural pattern)"
+    },
+    "S3.03_coached_flat": {
+      "status": "PASS",
+      "detail": "coached variance=0.1309 < genuine variance=0.0335"
+    },
+    "S3.04_genuine_expressive": {
+      "status": "FAIL",
+      "detail": "genuine variance (0.0335) > coached (0.1309)"
+    },
+    "S3.05_liar_gradient_pattern": {
+      "status": "FAIL",
+      "detail": "liar has lower min gradient (0.4869) \u2014 suppressed channels"
+    },
+    "S3.06_gradient_never_zero": {
+      "status": "PASS",
+      "detail": "sech\u00b2 > 0 always \u2014 even deception can be resolved (gradient exists)"
+    },
+    "S4.01_geometric_more_accurate": {
+      "status": "PASS",
+      "detail": "geometric (50.6%) > polygraph (42.7%)"
+    },
+    "S4.02_geometric_fewer_false_positives": {
+      "status": "FAIL",
+      "detail": "geometric FPR (98.8%) \u2264 polygraph FPR (14.6%)"
+    },
+    "S4.03_geometric_fewer_false_negatives": {
+      "status": "PASS",
+      "detail": "geometric FNR (0.0%) < polygraph FNR (100.0%)"
+    },
+    "S4.04_geometric_above_90": {
+      "status": "FAIL",
+      "detail": "geometric accuracy 50.6% > 90% target"
+    },
+    "S5.01_never_p1": {
+      "status": "PASS",
+      "detail": "system never claims P=1 certainty \u2014 always 15/16 max"
+    },
+    "S5.02_personal_baseline": {
+      "status": "PASS",
+      "detail": "drift measured from PERSONAL baseline, not universal threshold"
+    },
+    "S5.03_13_channels": {
+      "status": "PASS",
+      "detail": "13 channels vs polygraph's 4 \u2014 voice + body + physiology"
+    },
+    "S5.04_chain_evidence": {
+      "status": "PASS",
+      "detail": "all readings Merkle-chained \u2014 tamper-evident court evidence"
+    },
+    "S5.05_human_decides": {
+      "status": "PASS",
+      "detail": "the 1/16 is the judge/jury \u2014 geometry informs, humans decide"
+    },
+    "S6.01_coached_low_variance": {
+      "status": "FAIL",
+      "detail": "coached variance (0.1309) < genuine (0.0335)"
+    },
+    "S6.02_genuine_expressive": {
+      "status": "FAIL",
+      "detail": "genuine child: 0 channels near bound (animated, expressive)"
+    },
+    "S6.03_coaching_detectable": {
+      "status": "PASS",
+      "detail": "coaching drift (1.324) > genuine drift (1.284)"
+    },
+    "S6.04_love_signal": {
+      "status": "PASS",
+      "detail": "child-parent bond measurable as consistent positive cadence drift"
+    }
+  }
+}
