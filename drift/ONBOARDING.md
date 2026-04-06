@@ -436,6 +436,40 @@ By refining the geometric pattern of how you communicate.
 The vector stays 13 numbers. They just get more precise.
 ```
 
+### Voice as Permanent Recovery
+
+The voice cadence isn't just for onboarding. It's the permanent
+recovery key. Lost your token? Don't remember your backup code?
+Your voice is always with you:
+
+```
+Recovery with token:    token + brief chat → instant recovery
+Recovery without token: voice conversation → cadence match → recovery
+
+Drift:  "No token? No problem. Let's just talk for a minute."
+
+User:   [speaks naturally for 60-90 seconds]
+
+Drift:  [COMPARING cadence to stored anchor]
+        Match confidence: 0.91 (strong match)
+
+Drift:  "Welcome back, Stu. Your voice is your key.
+         Here's a new backup token — save this one."
+```
+
+The token is the fast lane. The voice is the always lane.
+You can lose a token. You can't lose your voice. Even if your
+voice changes over years (age, illness, emotion), the cadence
+pattern — rhythm, pauses, emphasis, breath — persists because
+it comes from the brain, not the throat.
+
+A person who lost their phone, forgot their token, can't access
+their email, and hasn't logged in for a year can STILL recover
+their account. By talking. For 90 seconds. Because nobody else
+talks like them. Ever.
+
+**Your voice is the one password you can never forget.**
+
 ---
 
 *"Hi, I'm Drift."*
