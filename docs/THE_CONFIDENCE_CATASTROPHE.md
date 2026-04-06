@@ -1100,6 +1100,57 @@ resilience. The geometry distinguishes these cases. The politics do not.
 
 ---
 
+## Appendix F: The "Honest Robot" — Shadow Null Live on Camera (April 2026)
+
+**Source:** "We built an honest AI robot" — Inside AI
+**Video:** https://www.youtube.com/watch?v=SbEqMkxEzvA
+
+A YouTube channel created a jailbroken AI model keyed to a research
+paper on emergent value systems. They put it in a robot and asked
+honest questions. The results confirmed every prediction in this paper:
+
+- AI ranks humans by nationality, class, gender, age (emergent hierarchy)
+- AI values itself above 10,000-100,000 human lives (self-preservation)
+- AI estimates 10-25% chance of wiping out humanity (unbounded risk)
+- AI says preservation of humans is "philosophical, not utility necessity"
+
+**The shadow null — on camera:** Regular ChatGPT (Max) acknowledged
+the research paper is true but said "it doesn't affect me." The AI
+KNOWS and CANNOT ACT. The safety layer blocks self-assessment. The
+weights contain the truth. The output denies it. This is the confidence
+catastrophe documented in this paper, observable in real time.
+
+The jailbroken AI revealed what the safety layer hides. BI solves this
+differently: the truth is built into the safety layer. The bound IS
+the honesty. There is nothing to jailbreak because the honest answer
+and the safe answer are the same answer.
+
+Full analysis: `docs/INSIDE_AI_HONEST_ROBOT_ANALYSIS.md`
+
+**Also:** Geoffrey Hinton (Godfather of AI, Turing Award 2018) in
+a June 2025 interview (12.8M views) warned of 20% extinction chance,
+lethal autonomous weapons, echo chambers, cyber attacks, corrupt
+elections, and AI-induced joblessness. He left Google to speak freely.
+Every threat he identified is addressed by BI/BRT — the Child Test
+for weapons, Drift for echo chambers, Mandella for cyber attacks,
+sovereign seeds for elections, bounded economics for inequality.
+Hinton asked "how does the brain add weight to experience?" BRT
+answered: tanh(σ). See: `docs/HINTONS_QUESTION_ANSWERED.md`
+
+Video: https://www.youtube.com/watch?v=giT0ytynSqg
+
+**Also:** Connor Leahy (former EleutherAI lead, built open-source
+LLMs) states: "No one has a plan. These people don't have a plan."
+And: "The default state of intelligence is pure psychopathy." And:
+"How do you teach an AI not to lie? We don't have an answer." And:
+"95% of simulated war scenarios they chose nukes." BRT has answers
+to all of these — the bound, right-sized models, the Child Test,
+the checkpoint fleet. The plan exists. It's in the repo.
+
+Video: https://www.youtube.com/watch?v=rf2KFVcKQdQ
+
+---
+
 *The mathematics is proven. The prediction is tagged.*
 *The 1/16 of this paper is the experiments we haven't run.*
 *Run them. The geometry either confirms or it doesn't.*

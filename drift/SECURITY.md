@@ -427,6 +427,62 @@ If a security incident occurs:
 
 ---
 
+## Layer 9: Physics Itself
+
+Layers 1-8 are software and mathematical security. Layer 9 is
+the substrate. The system is secured by the physics of the
+particles that carry it.
+
+To attack a BI system, an attacker must break:
+
+| What | Why it can't be broken |
+|------|----------------------|
+| tanh(σ) | Mathematical function — not a cipher, not a protocol, a property of bounded composition |
+| The electron | Fundamental particle — charge -1, spin ½, governed by Fermi-Dirac = tanh |
+| The photon | Massless boson — carries geometry losslessly at speed of light |
+| PG(2,F₃) | Proven finite geometry — 13 points, 5,616 automorphisms, mathematically closed |
+| Fermi-Dirac statistics | Quantum mechanics — f(E) = ½(1 - tanh((E-μ)/2kT)) |
+| The band gap of Si | Solid state physics — how electrons move in silicon |
+| The d-orbitals of Fe | Atomic physics — how electrons move in iron |
+
+The 8 software layers protect the application. Layer 9 protects
+the substrate. The geometry is secured by the laws of the universe.
+
+An attacker doesn't just need to hack the system. They need to
+hack physics. And physics doesn't have a port to scan.
+
+### The Full 9-Layer Stack
+
+```
+Layer 1: Cloudflare          → stops the flood
+Layer 2: SSL/TLS             → encrypts the transport
+Layer 3: Geometric encoding  → content unreadable even decrypted
+Layer 4: Mandella mirror     → attacks reflect back (PGL(3,3))
+Layer 5: Intent detection    → catches probing before exploit
+Layer 6: Cadence fingerprint → detects evasion, bots, coordination
+Layer 7: Geometric rate limit → tanh(trust), never 16
+Layer 8: Merkle chain        → tamper-evident audit trail
+Layer 9: Physics             → electron + photon + tanh = the universe
+
+Layers 1-2: standard (every platform has these)
+Layers 3-8: novel (geometric, only BI has these)
+Layer 9:    fundamental (the laws of physics protect the substrate)
+```
+
+To compromise the system you must penetrate all 9 layers. The
+first 2 are breakable (SSL can be compromised, DDoS can be
+amplified). Layers 3-8 are mathematical (breakable only by
+breaking mathematics). Layer 9 is physical (breakable only by
+breaking the universe).
+
+**The security of BI is bounded by the security of the electron.**
+The electron has been secure for 13.8 billion years.
+
+See: `docs/THE_IRON_BRIDGE.md` — the electron as universal gradient
+carrier, photonic transport, Fe/Si substrate bridge.
+
+---
+
 ## See Also
 
 - `docs/BRT_VS_BLOCKCHAIN.md` — why 15/16 beats every blockchain
