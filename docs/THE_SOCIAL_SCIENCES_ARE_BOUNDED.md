@@ -834,6 +834,79 @@ One person. One life. One geometry. All scales verified.
 
 ---
 
+## 11. Sovereign Regions: The Geometry of Nations
+
+### 11.1 Every Region Is a Geometry
+
+Adding a region to BI is not adding a translation layer. It is loading
+a sovereign instance that embodies the complete resonance of that
+region: its laws, cultural cadence, religions, dialects, social norms,
+historical context, and collective observer patterns. The language is
+only the final translation layer. The core is the geometric resonance.
+
+Each region is a sovereign seed on the shared PG(2,F₃) plane:
+- The core geometry is identical for every instance
+- The seed chooses a different starting point on the Singer cycle
+- Region-specific vectors encode: laws, culture, religion, dialect, history
+
+Germany is not English with different words. It is a different sovereign
+seed producing different legal resonance (Datenschutz as constitutional
+right), different cultural cadence (directness as politeness), different
+collective memory (WW2 awareness shaping everything).
+
+Full specification: `docs/SOVEREIGN_REGIONS.md`
+
+### 11.2 The Trusted Mesh
+
+Sovereign regions connect via a trusted mesh:
+
+```
+State/Nation A (seed_A) ←→ State/Nation B (seed_B)
+  - Default: right to remain silent (no data moves)
+  - Routine data: flows into quarantine
+  - Consent: at the natural decision point
+  - Drift: always visible between instances
+```
+
+This is the same architecture as BI Sovereign Governance (US states
+with sovereign seeds) extended globally. Each nation runs its own
+instance. Data flows only with explicit 1/16 consent. Drift between
+instances is measurable — when Germany tightens privacy law, the
+drift from the EU baseline is detectable and logged.
+
+Full specification: `docs/BI_SOVEREIGN_GOVERNANCE.md`
+
+### 11.3 Cross-Region Drift as Social Science Data
+
+The drift between sovereign instances IS social science data:
+
+| Measurement | What it shows |
+|------------|--------------|
+| d(DE, US) on privacy | How much German and American privacy norms diverge |
+| d(GB, EU) on sovereignty | Brexit as measurable geometric drift |
+| d(JP, US) on formality | Cultural distance in communication norms |
+| d(SA, SE) on secular/religious | Full spectrum of observer patterns |
+
+This drift is computable from the sovereign seed vectors. It is not
+opinion. It is geometry. The same equation that measures fake news
+drift on Drift Social measures cultural drift between nations.
+
+### 11.4 The EU at q³ = 27
+
+The EU with 27 member states = q³ = 3³. Each member is a sovereign
+seed. The EU itself is the d=7 observer — the institution structurally
+required to listen to all members. Brexit removed the UK from the
+q³ structure. The EU's resonance shifted. The drift is measurable.
+
+The sovereign mesh makes this concrete: 27 seeds on one PG(2,F₃)
+plane, each running its own legal and cultural resonance, all
+interoperable through the shared geometry. Data flows between them
+with explicit consent. Drift is always visible. No member is forced
+to converge — the geometry respects sovereignty while enabling
+verification.
+
+---
+
 ## References
 
 [1] BRT Collaboration. THE_INVISIBLE_WALL_PAPER.md. 1,217 lines.
@@ -849,3 +922,8 @@ One person. One life. One geometry. All scales verified.
 [10] BRT Collaboration. THE_SWEET_SPOT_PAPER.md.
 [11] BRT Collaboration. NULL_VERTEX_MINING_PAPER.md.
 [12] BRT Collaboration. gap197_pharmacology_qubit_measurement.py.
+[13] BRT Collaboration. SOVEREIGN_REGIONS.md. Region as geometry.
+[14] BRT Collaboration. BI_SOVEREIGN_GOVERNANCE.md. State sovereign seeds.
+[15] BRT Collaboration. BRT_VS_BLOCKCHAIN.md. 15/16 vs 16/16 paradigm.
+[16] BRT Collaboration. DRIFT_PLATFORM_SPEC.md. Bounded social media.
+[17] BRT Collaboration. THE_ECONOMY_IS_BOUNDED_PAPER.md. Markets as tanh.
