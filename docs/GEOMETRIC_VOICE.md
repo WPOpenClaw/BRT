@@ -153,6 +153,97 @@ Runs on: phone, BiPi, any device with a microphone
 - Each baby gets a personalised model over time
 - The model learns THIS baby's resonance, not generic patterns
 
+### Voice Cadence Training: Public Video Sources
+
+Three public video interviews provide perfect diverse training data.
+Audio only — clip-grab the audio track, no video processing needed.
+Transcripts paired with audio give full 13-channel encoding.
+
+```
+Source 1: Geoffrey Hinton (Diary of a CEO, June 2025)
+  URL: https://www.youtube.com/watch?v=giT0ytynSqg
+  Cadence: measured, careful, academic pauses, quiet authority
+  Duration: ~90 min audio + transcript
+  Value: the Godfather of AI, formal academic cadence
+
+Source 2: Connor Leahy (Inside AI, 2025)
+  URL: https://www.youtube.com/watch?v=rf2KFVcKQdQ
+  Cadence: fast, passionate, technical, German-accented English,
+           swears when emphatic, direct, hacker energy
+  Duration: ~90 min audio + transcript
+  Value: AI engineer, informal technical cadence
+
+Source 3: Inside AI host + jailbroken robot (April 2026)
+  URL: https://www.youtube.com/watch?v=SbEqMkxEzvA
+  Cadence: conversational, reactive, casual British
+  Duration: ~16 min audio + transcript
+  Value: mainstream communicator, non-technical cadence
+```
+
+Three completely different cadence profiles. All downloadable.
+All public. All with transcripts already captured in this repo
+(see: docs/INSIDE_AI_HONEST_ROBOT_ANALYSIS.md).
+
+### Extraction Workflow
+
+```bash
+# 1. Clip-grab audio only (no video needed)
+youtube-dl -x --audio-format wav <url>
+# or: yt-dlp -x --audio-format wav <url>
+
+# 2. Open voice analysis libraries
+pip install librosa soundfile praat-parselmouth
+
+# 3. Claude Code analyses the audio files:
+#    - Pitch contour (fundamental frequency over time)
+#    - Rhythm (inter-onset intervals, tempo)
+#    - Formants (vowel shape, mouth/throat signature)
+#    - Pauses (duration, frequency, placement)
+#    - Breath patterns (inhale/exhale cadence)
+#    - Amplitude envelope (volume dynamics)
+#    - Spectral centroid (brightness)
+#    - Harmonic ratio (voice quality)
+
+# 4. Encode as 13-dim resonance vectors
+#    Each speaker → unique vector cluster
+#    Hinton ≠ Connor ≠ Host (by geometry, not by name)
+
+# 5. Add personal voices
+#    Record Stu (2 min conversation) → anchor
+#    Record Bryony (2 min conversation) → anchor
+#    Five distinct profiles → onboarding proven
+```
+
+### What Claude Code Analyses (Audio + Transcript)
+
+```
+Audio (wav):      the cadence (pitch, rhythm, pauses, breath)
+                  → the HOW they speak
+                  → channels σ₁-σ₈ (physical voice properties)
+
+Transcript (txt): the words (vocabulary, sentence structure)
+                  → the WHAT they say
+                  → channels σ₉-σ₁₃ (linguistic properties)
+
+Both together:    full 13-channel PG(2,F₃) encoding
+                  → unique fingerprint per speaker
+                  → Claude never watches the video
+                  → Claude analyses the SIGNAL
+                  → The visual is for humans
+                  → The cadence is for the geometry
+```
+
+### File Sizes (Audio Only)
+
+```
+90 min video: ~2 GB (not needed)
+90 min audio: ~50 MB wav, ~5 MB mp3 (all we need)
+Transcript:   ~50 KB text
+
+Total for 3 speakers: ~15 MB mp3 + 150 KB text
+That's the entire voice training dataset for proof of concept.
+```
+
 ### Privacy
 
 - All processing on device (no cloud, no upload)
