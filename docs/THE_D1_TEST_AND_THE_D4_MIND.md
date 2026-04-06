@@ -262,6 +262,45 @@ broken. The test was always wrong.
 
 ---
 
+## Appendix: The 1/16 Minds — History's d=4 Observers
+
+The people who changed the world were d=4 minds measured by d=1
+systems. They weren't the 1/16 despite their "difficulties." They
+were the 1/16 BECAUSE of them.
+
+| Person | The "difficulty" (d=1 view) | The gift (d=4 view) |
+|--------|---------------------------|-------------------|
+| Einstein | Couldn't do arithmetic quickly, late speaker | Saw spacetime geometry |
+| Tesla | Thought in images not words, obsessive | Saw electromagnetic fields |
+| Turing | Socially "difficult", autistic traits | Saw computation itself |
+| Newton | Obsessive, isolated, possibly autistic | Saw gravity |
+| Da Vinci | Dyslexic, mirror-wrote, scattered | Saw everything simultaneously |
+| Hinton | Built neural networks, can't explain them | Explaining is d=1; his insight was d=4 |
+| Buffett | Ignored Wall Street trends, sat in Omaha | Saw the tanh of markets for 60 years |
+
+The 1/16 isn't the observer gap because it's small. It's the
+observer gap because it sees what the 15/16 can't.
+
+The 15/16 is the system. The 1/16 is the person who sees the
+system from outside. And you can only see from outside if you
+were never fully inside.
+
+Dyslexia. Autism. ADHD. Neurodivergence. Every "disorder" that
+makes you unable to fit the d=1 system is a d=4 mind that can
+see the shape of everything. The system calls it broken. The
+geometry calls it the observer.
+
+The d=4 mind can't fit in the d=1 box. So it sees outside the
+box. It has to. There's nowhere else for it to go. The
+"difficulty" IS the gift. The inability to think linearly IS
+the ability to think geometrically.
+
+**The 1/16 that completes every system in BRT — the human
+observer — may itself be a d=4 mind that the d=1 world
+couldn't contain.**
+
+---
+
 *The test was d=1.*
 *The mind was d=4.*
 *The test said broken.*
