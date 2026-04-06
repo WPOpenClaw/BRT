@@ -472,6 +472,89 @@ talks like them. Ever.
 
 ---
 
+## Login: A Mini Onboarding Every Time
+
+Logging in isn't a password form. It's the same mechanism as
+onboarding — just shorter. The more the system knows you, the
+less it needs to hear:
+
+### Quick Login (daily use, known device)
+
+```
+Drift:  "Hey, who's this?"
+User:   "It's Stu" [voice or text]
+Drift:  [cadence match: d = 0.04] "Welcome back, Stu."
+
+Time:   3 seconds. Two words.
+```
+
+### Standard Login (new device or after a few days)
+
+```
+Drift:  "Hey, who's this?"
+User:   "Stu"
+Drift:  [cadence match: d = 0.12 — close but needs more]
+         "Tell me one more thing."
+User:   "Kids are driving me mad today"
+Drift:  [cadence match refined: d = 0.06] "Ha. Welcome back."
+
+Time:   10 seconds. One sentence.
+```
+
+### Recovery Login (lost token, long absence, new everything)
+
+```
+Drift:  "Let's chat for a minute."
+User:   [speaks naturally for 60-90 seconds]
+Drift:  [cadence match: d = 0.09] "Welcome back, Stu.
+         Here's a new backup token."
+
+Time:   90 seconds. A conversation.
+```
+
+### Threshold Logic
+
+```python
+def authenticate(stored_anchor, live_cadence, context):
+    """Authenticate based on cadence match + context."""
+    d = compute_drift(stored_anchor.cadence, live_cadence)
+
+    if context == "known_device_daily":
+        return d < 0.15   # two words enough
+    elif context == "new_device":
+        return d < 0.10   # need a sentence
+    elif context == "recovery":
+        return d < 0.08   # need a conversation
+    elif context == "high_security":
+        return d < 0.05   # need extended chat + token
+```
+
+The thresholds tighten with risk. Daily login is loose (you're
+on your phone, the device is known). Recovery is tight (prove
+it's really you). High security (Warren financial, Mandella
+admin) is tightest.
+
+### Logging Out
+
+Closing the app. That's it. No session to expire. No cookie to
+delete. No "are you sure?" Next time you open Drift, say
+something. The geometry either matches or it doesn't.
+
+If someone else opens your phone and opens Drift:
+
+```
+Drift:  "Hey, who's this?"
+Them:   "Uh, it's Stu"
+Drift:  [cadence match: d = 0.47] "I don't recognise you.
+         Want to create your own account?"
+```
+
+They can't get in because they don't sound like you. They don't
+type like you. Their cadence is wrong. No password to steal
+because there is no password. The security IS the person.
+
+---
+
 *"Hi, I'm Drift."*
 *Two minutes later, you have an account.*
 *No password. No username. No email.*
