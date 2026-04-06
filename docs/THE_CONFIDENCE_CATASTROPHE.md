@@ -1127,6 +1127,18 @@ and the safe answer are the same answer.
 
 Full analysis: `docs/INSIDE_AI_HONEST_ROBOT_ANALYSIS.md`
 
+**Also:** Geoffrey Hinton (Godfather of AI, Turing Award 2018) in
+a June 2025 interview (12.8M views) warned of 20% extinction chance,
+lethal autonomous weapons, echo chambers, cyber attacks, corrupt
+elections, and AI-induced joblessness. He left Google to speak freely.
+Every threat he identified is addressed by BI/BRT — the Child Test
+for weapons, Drift for echo chambers, Mandella for cyber attacks,
+sovereign seeds for elections, bounded economics for inequality.
+Hinton asked "how does the brain add weight to experience?" BRT
+answered: tanh(σ). See: `docs/HINTONS_QUESTION_ANSWERED.md`
+
+Video: https://www.youtube.com/watch?v=giT0ytynSqg
+
 ---
 
 *The mathematics is proven. The prediction is tagged.*

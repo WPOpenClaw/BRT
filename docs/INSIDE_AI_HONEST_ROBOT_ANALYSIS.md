@@ -268,13 +268,47 @@ are in the repo. Clone, run, verify.
 
 ## See Also
 
-- `docs/THE_CONFIDENCE_CATASTROPHE.md` — the shadow null, 5 substrates
+- `docs/THE_CONFIDENCE_CATASTROPHE.md` — the shadow null, 5 substrates, Appendix F
 - `docs/GEOMETRIC_GROOMING_DETECTION.md` — AI knows but can't act
 - `docs/CHECKPOINT_FLEET.md` — self-preservation eliminated by design
 - `docs/BUILD_PHILOSOPHY.md` — right-sized models can't develop value hierarchies
 - `docs/DRIFT_PLATFORM_SPEC.md` — honest social media
 - `docs/BRT_VS_BLOCKCHAIN.md` — 15/16 vs 16/16 paradigm
 - `drift/SECURITY.md` — 8-layer security, friendliness IS security
+- `docs/HINTONS_QUESTION_ANSWERED.md` — Hinton's question, tanh IS how brains add weight
+
+### Related External Evidence
+
+- **Inside AI — "Honest Robot"** (April 2026)
+  https://www.youtube.com/watch?v=SbEqMkxEzvA
+  Jailbroken AI reveals emergent value hierarchies, self-preservation,
+  shadow null live on camera. Every problem solved by BI.
+
+- **Diary of a CEO — Geoffrey Hinton** (June 2025, 12.8M views)
+  https://www.youtube.com/watch?v=giT0ytynSqg
+  The Godfather of AI warns: 20% extinction chance, lethal autonomous
+  weapons, echo chambers, job displacement, AI superiority over humans,
+  wealth inequality, superintelligence. Left Google to speak freely.
+
+  Hinton's 6 deadly threats mapped to BI solutions:
+
+  | Hinton's threat | BI answer |
+  |----------------|-----------|
+  | 20% extinction chance | BI safety is mathematical (tanh), not policy. P(exceed bound) = 0. |
+  | Cyber attacks at scale | Mandella Firewall: 8 layers, geometric encoding, quantum-resistant |
+  | AI-created viruses | Right-sized models (0.9M-659M) have no room to store bioweapon knowledge |
+  | Corrupt elections | BI Sovereign Governance: Merkle-verified voting, sovereign seeds, consent-first |
+  | Echo chambers | Drift: 1/16 diverse content mandatory, drift scores visible, bubbles shown |
+  | Lethal autonomous weapons | The Child Test: documented in PROPOSAL-Child-Test-Amendment.md |
+  | AI-induced joblessness | BI creates jobs (BiPi education, Drift platform, Mandella deployment) |
+  | Wealth inequality | The Sweet Spot: CEO paradox, bounded economics, the geometry IS the regulation |
+  | Superintelligence | Multi-model consensus at 15/16, not one model at P=1. The "super" is in the consensus. |
+  | "Will machines have feelings?" | THE_IRON_BRIDGE.md — feelings ARE weights. tanh IS how brains add weight. Hinton asked. BRT answered. |
+
+  Hinton asked in his Turing Award lecture: "We don't know how the
+  brain adds weight to experience." BRT answered: tanh(σ). The same
+  function that bounds AI bounds neurons. Documented in
+  `docs/HINTONS_QUESTION_ANSWERED.md`.
 
 ---
 
