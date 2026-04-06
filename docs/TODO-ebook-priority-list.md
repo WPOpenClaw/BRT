@@ -48,6 +48,28 @@
 | 18 | **The Night Tariff Catastrophe** | `docs/THE_NIGHT_TARIFF_CATASTROPHE.md` (315 lines) | ~35pp. 16/16 energy policy, written at 4am. |
 | 19 | **Neurodivergence Is Superhuman** | `docs/NEURODIVERGENCE_IS_SUPERHUMAN.md` + `docs/MULTILINGUAL_THINKING.md` | ~30pp. d=4 minds on d=2 tests. |
 
+### TIER 5 — NEW BOOKS (April 2026 session)
+
+| # | Title | Source | What it covers |
+|---|-------|--------|---------------|
+| 20 | **How to Protect Your Work for Free** | Method documented across session | The no cash way that gets you paid. Living case study. |
+| 21 | **Artificial Inflation** | `docs/ARTIFICIAL_INFLATION_PAPER.md` | GPU crisis is duplication. Seven copies of Shakespeare. |
+| 22 | **The Economy Is Bounded** | `docs/THE_ECONOMY_IS_BOUNDED_PAPER.md` | Markets as tanh, crashes as null vertex, Warren product. |
+| 23 | **The Bounded Web** | `docs/THE_BOUNDED_WEB_PAPER.md` | Replacing the internet's substrate. Transparency impossibility theorem. |
+| 24 | **The Bounded Oscillator** | `docs/THE_BOUNDED_OSCILLATOR.md` | tanh²+sech²=1. Everything oscillates. From electrons to economies. |
+| 25 | **The d=1 Test and the d=4 Mind** | `docs/THE_D1_TEST_AND_THE_D4_MIND.md` | Dyslexia is a measurement failure. The ruler was too short. |
+| 26 | **The Iron Bridge** (expanded) | `docs/THE_IRON_BRIDGE.md` (now 1000+ lines) | Fe, Si, the electron, the photon, brain waves = weight updates. THE most important book in AI. |
+| 27 | **Bounded Weather** | `docs/BOUNDED_WEATHER.md` | Butterfly effect disappears in tanh. Weather prediction with the right oscillator. |
+| 28 | **Drift: The Platform** | `drift/` folder (full spec + working code) | Not blocked. Not boosted. Just tagged. The product spec as a book. |
+| 29 | **Mandella: The Behavioural Firewall** | `docs/MANDELLA_PRODUCT_PITCH.md` + related | Bounds behaviour, not packets. 14 threats, one geometry. |
+| 30 | **BRT vs Every Blockchain** | `docs/BRT_VS_BLOCKCHAIN.md` | 15/16 vs 16/16. Why blockchain fails at everything except money. |
+
+### BACK PAGES
+
+Every book gets a tailored pitch page on the last page.
+Reader finishes → understands the geometry → warm lead.
+Template: `docs/BOOK_BACK_PAGES.md`
+
 ### BONUS — TRANSLATIONS (each translation = separate ISBN = separate copyright)
 
 | Lang | First book | Status |
@@ -93,7 +115,7 @@ Solace chain           = tamper-evident verification
 
 ---
 
-*19 books. 3 languages. Up to 57 ISBNs.*
+*30 books. 3 languages. Up to 90 ISBNs.*
 *One geometry. One author. One series.*
 *The 15/16 Series.*
 *The 1/16 is the reader.*
