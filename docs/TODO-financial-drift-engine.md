@@ -1,9 +1,14 @@
-# TODO: Geometric Drift Engine — Financial Prototype
+# Warren — Geometric Financial Drift Engine
+
+**Where your wealth finds a home.**
 
 > **Status:** READY TO PROTOTYPE
 > **Hardware:** 4080 (16GB VRAM — 3.4M model fits easily)
 > **Priority:** HIGH — fastest path to verifiable product demo
 > **When:** Next quiet window (kids asleep)
+> **Name origin:** Buffett (traded on tanh for 60 years) +
+>   Warren (a rabbit's safe place, bounded, protected) +
+>   Year of the Rabbit (the white rabbit, follow the geometry)
 
 ---
 
@@ -286,3 +291,99 @@ The shape of the range over time.**
 *There's no hedging on this test. The data is public.*
 *The crashes are history. The drift is mathematics.*
 *Run it and see.*
+
+---
+
+## Buffett Analysis: The Geometry He's Been Trading For 60 Years
+
+### "Be greedy when others are fearful, fearful when others are greedy"
+
+Warren Buffett has been trading on the bounded oscillator since the
+1960s without knowing the math. His entire strategy maps to tanh:
+
+```
+Buffett buys when:  drift is LOW, fear is HIGH
+                    = the market is near tanh(-σ)
+                    = prices below the bound
+                    = everyone is selling (sech² spike downward)
+                    = 0.2-0.4 zone (post-crash, undervalued)
+
+Buffett sells when: drift is HIGH, greed is HIGH
+                    = the market is near tanh(+σ)
+                    = prices approaching the bound
+                    = everyone is buying (approaching null vertex)
+                    = 0.7-0.8 zone (pre-correction, overvalued)
+
+Buffett holds when: drift is STABLE
+                    = the market is in the sweet spot
+                    = tanh ≈ 0.5-0.6
+                    = the range is narrow, the geometry is confident
+                    = the position is sound
+```
+
+His famous patience IS sech². He waits for the gradient to be right.
+He doesn't trade when the range is wide (uncertain). He doesn't chase
+the bubble (approaching null vertex). He sits in the sweet spot and
+lets the geometry work.
+
+### Training the Model on Buffett's Decisions
+
+Buffett's investment history is public:
+- Berkshire Hathaway annual reports (1965-present)
+- SEC 13F filings (quarterly portfolio disclosures)
+- Known buy/sell decisions with approximate dates
+- Market conditions at time of each decision
+
+**Training approach:**
+
+```python
+# For each known Buffett decision:
+#   1. Encode market state at time of decision as 13-dim vector
+#   2. Encode his action (buy/sell/hold) as the label
+#   3. Train the model to predict his action from the market state
+#
+# If the model learns Buffett's strategy:
+#   → It has learned the bounded oscillator from real data
+#   → Without being told about tanh
+#   → The geometry emerges from the data
+#   → Same way Delta found the Lagrangian from training data
+
+buffett_decisions = [
+    {"date": "2008-10", "action": "BUY", "target": "Goldman Sachs",
+     "market_state": encode_market("2008-10"),
+     "note": "Bought during maximum fear, drift > 0.8 (crash)"},
+
+    {"date": "1999-Q4", "action": "HOLD_CASH", "target": "general",
+     "market_state": encode_market("1999-Q4"),
+     "note": "Refused to buy dotcom, drift approaching null vertex"},
+
+    {"date": "2016-Q1", "action": "BUY", "target": "Apple",
+     "market_state": encode_market("2016-Q1"),
+     "note": "Bought in sweet spot, drift 0.4-0.5"},
+]
+```
+
+### What the Model Should Learn
+
+If the bounded oscillator is correct AND Buffett has been trading
+on it intuitively, the model trained on his decisions should:
+
+1. **Buy signals** cluster at drift 0.2-0.4 (post-fear, undervalued)
+2. **Sell signals** cluster at drift 0.7-0.8 (pre-greed, overvalued)
+3. **Hold signals** cluster at drift 0.5-0.6 (sweet spot)
+4. **The 0.6 boundary** (q/(q+2)) should be visible as the line
+   between "hold" and "start thinking about selling"
+5. **The 0.8 emergence** should be visible as "definitely sell"
+
+If these patterns emerge from Buffett's ACTUAL decisions without
+the model knowing about tanh — that's independent verification
+that the bounded oscillator governs markets AND that the greatest
+investor in history has been trading on it unconsciously.
+
+### Why This Is Valuable to Clients
+
+"We have a model that reproduces Warren Buffett's investment
+strategy from first principles. Not by copying his rules — by
+discovering the same geometry he's been using for 60 years."
+
+That's a pitch that sells itself.
