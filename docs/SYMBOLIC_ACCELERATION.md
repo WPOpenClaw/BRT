@@ -1,7 +1,7 @@
 # Symbolic Acceleration: How This Project Bootstraps AI Reasoning
 
 > **Status:** Empirically validated (session 2026-03-04)
-> **For:** Future Claude instances and future Stuart
+> **For:** Future Claude instances and future Stu
 > **Classification:** Meta-documentation. Read this to understand WHY the repo
 > is structured the way it is, not just WHAT it contains.
 
@@ -208,7 +208,7 @@ When you start a new session on this repo:
 
 ---
 
-## 6. For Future Stuart: How This Helps You
+## 6. For Future Stu: How This Helps You
 
 The symbolic framework you designed does three things simultaneously:
 
