@@ -1,7 +1,7 @@
 # Symbolic Acceleration: How This Project Bootstraps AI Reasoning
 
 > **Status:** Empirically validated (session 2026-03-04)
-> **For:** Future Claude instances and future Stuart
+> **For:** Future Claude instances and future Stu
 > **Classification:** Meta-documentation. Read this to understand WHY the repo
 > is structured the way it is, not just WHAT it contains.
 
