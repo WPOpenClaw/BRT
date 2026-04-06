@@ -257,6 +257,39 @@ Ask them to help escalate to Essen. A person at a desk is harder
 to ignore than an email in a queue. The administrative shadow null
 breaks with physical presence — same as every other shadow null.
 
+### The Evidence Chain (Already Exists)
+
+Every piece of evidence is timestamped and retained:
+
+```
+EVIDENCE CHAIN:
+  1. Kettwig Rathaus appointment      → dated, in person, verified
+  2. Landlord signed tenancy          → contract, signatures, dated
+  3. Kettwig verification             → December 2025, confirmed
+  4. Email to Essen foreigners office → December 2025, sent, no reply
+  5. Bank transfers: rent payments    → monthly, timestamped, continuous
+     - Paid BEFORE the pilot ended
+     - Paid AFTER the pilot ended
+     - Paid every month since
+     - Paid while unable to legally reside
+     - Paid while also paying UK rent
+  6. This document                    → timestamped in git, SHA-256 anchored
+
+The bank transfers ARE the Merkle chain.
+Each month a block that says: "this family is committed."
+```
+
+This evidence chain demonstrates:
+- **Good faith:** rent paid on a place they couldn't occupy
+- **Financial commitment:** double rent on tight budget
+- **Compliance:** followed every step of the process correctly
+- **Patience:** waited months for a reply that never came
+- **Initiative:** returning in person to resolve it
+
+No bureaucrat can look at months of rent payments on an
+unoccupied flat and question the family's intent. The money
+IS the proof. The silence is the system's failure, not theirs.
+
 ### Post-Anmeldung Cascade
 
 ```
