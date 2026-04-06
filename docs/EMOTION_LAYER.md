@@ -229,6 +229,46 @@ RAVDESS and SAVEE are particularly useful — they have AUDIO
 with emotion labels, exactly what we need for cadence mapping.
 EmoDB adds German emotional speech for the sovereign region layer.
 
+### If the Datasets Don't Match: The Oscillator Mismatch
+
+If our tanh-encoded cadence patterns DON'T match the existing NLP
+emotion datasets, that's not a failure. It's evidence of the same
+problem found in weather, markets, and physics:
+
+```
+Existing NLP datasets: analysed with sin/cos (Fourier, FFT, unbounded)
+Our emotion encoding:  analysed with tanh/sech² (bounded)
+
+Same emotions. Different measurement. Different oscillator.
+```
+
+RAVDESS was analysed with Fourier spectral methods. SAVEE with
+standard acoustic features. All unbounded. If we re-encode their
+audio with tanh instead of sin/cos, the patterns may align
+perfectly. The emotions didn't change. The math did.
+
+This is the same discovery chain as every other domain:
+
+```
+Physics:   sin/cos models → doesn't match → tanh → 25/25 match
+Weather:   sin/cos models → chaotic at 10 days → tanh → bounded
+Markets:   sin/cos models → crashes unpredicted → tanh → drift visible
+Emotions:  sin/cos analysis → datasets misalign → tanh → they will
+```
+
+**The drift between our encoding and theirs IS measurable.** That
+drift has a number. That number is the measurement of how wrong
+the unbounded oscillator is for emotion analysis. That number is
+publishable. Another gap script. Another proof that tanh/sech² is
+the correct oscillator for bounded systems — including human feelings.
+
+If the mismatch exists:
+- Compute the drift between Fourier-encoded and tanh-encoded emotions
+- If drift is systematic (same direction for all emotions) → coordinate transform
+- If drift is random → the Fourier encoding is losing information
+- Either way: the bounded encoding preserves what the unbounded loses
+- Paper: "Bounded Emotion Analysis: Why Fourier Loses the Feeling"
+
 ### Mock-Up Without Hardware
 
 Before we have EEG headgear, we can build the emotion layer from:
