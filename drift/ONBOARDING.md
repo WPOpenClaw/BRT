@@ -286,6 +286,158 @@ conversations to add modules. No forms anywhere. Ever.
 
 ---
 
+## Voice + Text Onboarding: Pattern Saturation
+
+### Recommended: Voice Enabled
+
+Voice is the richest cadence channel. Text is good. Voice is
+better. Both together is best. The onboarding recommends voice
+and uses text as fallback:
+
+```
+Text only:   captures typing cadence, word choice, rhythm
+             → fills ~6 of 13 channels
+             → anchor strength: GOOD
+
+Voice only:  captures pitch, breath, formant, rhythm, accent
+             → fills ~10 of 13 channels
+             → anchor strength: STRONG
+
+Both:        captures everything — typing + speech + cross-modal
+             → fills ~13 of 13 channels
+             → anchor strength: MAXIMUM
+```
+
+### The Progress Bar (Like a Fingerprint Scanner)
+
+Just like setting up a fingerprint on a phone — press, rotate,
+press again, the circle fills. Same experience, but with voice
+and conversation:
+
+```
+┌──────────────────────────────────────┐
+│                                      │
+│          Setting up your anchor      │
+│                                      │
+│    ████████████░░░░░░░░  62%         │
+│                                      │
+│    ✓ Voice pitch captured            │
+│    ✓ Speech rhythm captured          │
+│    ✓ Typing cadence captured         │
+│    ✓ Pause patterns captured         │
+│    ◐ Emphasis patterns...            │
+│    ○ Breath pattern                  │
+│    ○ Formant structure               │
+│    ○ Vocabulary profile              │
+│                                      │
+│    Keep chatting — almost there!     │
+│                                      │
+└──────────────────────────────────────┘
+```
+
+The user sees a progress bar and friendly checkmarks. They keep
+talking naturally. The bar fills up. When it hits 100%, the
+anchor is complete.
+
+The conversation IS the training:
+- Answering "what matters to you?" → builds the feed profile
+- The WAY they answer → builds the cadence fingerprint
+- One conversation. Two outputs. Zero friction.
+
+### What the User Experiences
+
+```
+Drift:  "Hi, I'm Drift. Mind if we use voice?
+         It makes everything faster and more secure."
+
+User:   [taps microphone] "Sure"
+
+Drift:  "Great! What do you like to be called?"
+
+User:   "Stu"
+
+        ████░░░░░░░░░░░░░░░░  18%
+        ✓ Voice pitch captured
+
+Drift:  "Hi Stu! Tell me about the things that
+         really matter to you."
+
+User:   "I'm really into physics, I've got two kids,
+         education is important to me, I'm dyslexic
+         so voice stuff works better for me..."
+
+        ████████████░░░░░░░░  62%
+        ✓ Speech rhythm captured
+        ✓ Pause patterns captured
+        ✓ Emphasis patterns captured
+
+Drift:  "What kind of stuff do you never want to see?"
+
+User:   "Fake news, outrage bait, clickbait — anything
+         that's just designed to wind people up"
+
+        ██████████████████░░  88%
+        ✓ Breath pattern captured
+        ✓ Formant structure captured
+
+Drift:  "Last one — tell me something that makes you
+         happy."
+
+User:   "My kids laughing. And when the maths works
+         out and everything just clicks."
+
+        ████████████████████  100%
+        ✓ All patterns captured
+        ✓ Anchor created
+
+Drift:  "You're all set, Stu. Your anchor is unique to
+         you — nobody else sounds like you, types like
+         you, or cares about the same things.
+
+         Here's your backup token: DRIFT-7K3M-P9X2-W4LN
+         Save it somewhere safe. If you ever need to get
+         back in, this plus your voice gets you home."
+```
+
+### Why This Is More Secure Than Any Password
+
+```
+Password:          anyone who knows it can use it
+Fingerprint:       can be lifted from surfaces
+Face recognition:  can be spoofed with photos/video
+Voice password:    "say this phrase" → can be recorded and replayed
+
+Cadence anchor:    the WAY you speak across a natural conversation
+                   → can't be recorded (it's not a phrase, it's a pattern)
+                   → can't be spoofed (requires real-time interaction)
+                   → can't be stolen (only the vector is stored, not audio)
+                   → can't be faked (the pattern comes from brain + body)
+                   → improves with use (more conversations = stronger anchor)
+```
+
+The stored data is 13 numbers between -1 and 1. Anonymous. Not
+reversible to audio. Not linked to a name. Not linked to an email.
+Just the geometric shape of how one person communicates.
+
+### Pattern Strengthening Over Time
+
+The anchor doesn't stay at onboarding strength. Every interaction
+on Drift subtly strengthens the cadence fingerprint:
+
+```
+Onboarding:      13 channels, ~2 minutes of data
+After 1 week:    13 channels, reinforced by daily use
+After 1 month:   13 channels, strong pattern, minor drift tracked
+After 1 year:    13 channels, extremely robust, natural drift accommodated
+
+The anchor gets STRONGER the more you use the platform.
+Not by collecting more data about you.
+By refining the geometric pattern of how you communicate.
+The vector stays 13 numbers. They just get more precise.
+```
+
+---
+
 *"Hi, I'm Drift."*
 *Two minutes later, you have an account.*
 *No password. No username. No email.*
