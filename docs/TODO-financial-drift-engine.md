@@ -1,9 +1,14 @@
-# TODO: Geometric Drift Engine — Financial Prototype
+# Warren — Geometric Financial Drift Engine
+
+**Where your wealth finds a home.**
 
 > **Status:** READY TO PROTOTYPE
 > **Hardware:** 4080 (16GB VRAM — 3.4M model fits easily)
 > **Priority:** HIGH — fastest path to verifiable product demo
 > **When:** Next quiet window (kids asleep)
+> **Name origin:** Buffett (traded on tanh for 60 years) +
+>   Warren (a rabbit's safe place, bounded, protected) +
+>   Year of the Rabbit (the white rabbit, follow the geometry)
 
 ---
 
