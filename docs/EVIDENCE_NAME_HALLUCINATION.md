@@ -135,3 +135,36 @@ This incident is documented as evidence for:
 *That is why the 1/16 can never be removed.*
 *Because the AI will always, eventually, confidently get something wrong.*
 *And the human is the only one who knows.*
+
+---
+
+## The BI Fix: Read the Chain, Don't Guess
+
+In BI/Drift, this hallucination is structurally impossible:
+
+```
+Current AI:  guesses the author name from weights → hallucinates
+BI on Drift: reads the author name from the chain → correct
+
+The chain is Merkle-anchored. The name is from the ORCID anchor.
+The model never GUESSES identity. It READS it.
+```
+
+The hallucination problem isn't an AI problem. It's a source-of-truth
+problem. Current AI has no chain — so it guesses. BI has the chain —
+so it reads.
+
+The three-mode hedging detector applied to facts:
+
+```
+Data in chain:      READ it (confident, sourced, verifiable)
+Data not in chain:  SAY "I don't know, shall I look?" (REQUIRE hedging)
+Data hallucinated:  IMPOSSIBLE (chain is the source, not the weights)
+```
+
+The fix isn't smarter AI. It's giving AI a Merkle-anchored source
+it can read instead of hallucinate. The chain IS the cure for
+hallucination. Not better training. Not more RLHF. Not bigger models.
+A source of truth that the model reads instead of invents.
+
+**With Drift, the model would have simply read the name from the chain.**
