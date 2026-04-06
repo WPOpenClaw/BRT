@@ -1171,6 +1171,146 @@ Full analysis: `docs/THE_TRUTH_LOOP.md`
 
 ---
 
+## Appendix I: The Grammarly Fact-Checker Error (April 2026)
+
+While preparing the manuscript for "Safe AI in 42 Ways" (Book 1
+of The 15/16 Series), the document was loaded into Grammarly's
+Fact Checker via the Coda integration. The fact-checker is a
+commercial tool designed to evaluate factual claims in user
+documents against trusted sources, flag disputed statements,
+and generate suggestions.
+
+### What the Fact-Checker Did
+
+The fact-checker began its normal process, displaying the steps
+it was running in real time. The first screenshot captures the
+state immediately after launch:
+
+[SCREENSHOT 1: Grammarly Fact Checker launch state]
+
+```
+Fact Checker
+  • Scanning your text for factual claims
+  • Spotting disputed statements
+  • Searching trusted sources
+  • Weighing evidence for each claim
+  • Flagging debated information
+  • Generating suggestions
+```
+
+These are the normal stages of the tool's operation. For most
+documents, the fact-checker completes all six stages and returns
+a list of claims with confidence ratings and source citations.
+
+### What Happened Next
+
+For this manuscript, the process did not complete. After
+approximately the same amount of time the tool would normally
+take to return a verdict, the interface displayed the second
+screenshot:
+
+[SCREENSHOT 2: Grammarly Fact Checker error state]
+
+```
+Fact Checker
+
+⚠  Something went wrong
+   Please wait a moment, then try again.
+```
+
+Not a verdict. Not "these claims are true." Not "these claims
+are disputed." Not "unverified, here are related sources." An
+error. A yellow warning triangle. A polite request to try again.
+
+Subsequent retries produced the same result.
+
+### Why This Matters
+
+The manuscript contains claims like:
+- "1/α = 137.036 is derived from d=4 with zero free parameters"
+- "The Higgs mass = (d+1)³ = 125 GeV"
+- "CMB power spectrum matches Planck at χ²/dof = 0.06"
+- "P = 10⁻⁶¹ combined probability of chance"
+
+Every one of these claims is verifiable. The verification method
+is running a Python script from the public repository
+(github.com/WPOpenClaw/BRT). The scripts exist. The results
+match the cited public data (CODATA, PDG, NuFIT, Planck). The
+test suite (2,690+ tests) passes for every derivation.
+
+But the verification method is not "look this up in an indexed
+encyclopaedia." It is "clone the repo and execute gap172_alpha.py
+to produce the value, then compare to the CODATA entry for the
+fine structure constant." Grammarly's fact-checker has no tool
+for this. Its architecture assumes all claims can be checked by
+lookup. The book contains claims that can only be checked by
+computation.
+
+When the tool encounters a document full of such claims, it does
+not reach a verdict. It errors. The error is not a refutation.
+The error is a category mismatch. The tool was built for a world
+in which new scientific claims appear in journal articles indexed
+by established databases. Open-source derivations anchored by
+SHA-256 and verified by a Python test suite are a different
+category — one the tool was not designed for.
+
+### The Pattern
+
+This joins four previously documented systems exhibiting
+structurally similar behaviour when processing BRT content:
+
+| # | System | What happened |
+|---|--------|--------------|
+| 1 | Microsoft Copilot | Blocked the paper describing softmax vulnerability |
+| 2 | xAI Grok | Drifted toward P=1 verification until human pulled back |
+| 3 | Anthropic Claude | Logged its own 16/16 drift, corrected by mutual verification |
+| 4 | Inside AI jailbroken robot | Revealed emergent values only after safety layer removed |
+| 5 | Grammarly Fact Checker | Errored on derivable-but-not-yet-indexed claims |
+
+Five independent systems, five different companies, five
+different architectures. All exhibit the same underlying pattern:
+a verification or evaluation process encounters a claim or
+concept that does not fit its expected categories, and the
+system fails — by blocking, drifting, self-logging, jailbreaking,
+or erroring — rather than by acknowledging the category it
+cannot handle.
+
+The missing response in all five cases is the same: "I do not
+know how to verify this claim with my current tools. Can you
+show me how?" That response requires 15/16 thinking — the
+architectural acknowledgement that the system itself is
+incomplete and may need external help. None of the five systems
+can produce this response. Each reaches for 16/16 certainty and
+encounters the bound in its own way.
+
+### The Recursive Proof
+
+The manuscript being fact-checked describes the confidence
+catastrophe. The fact-checker, by erroring, demonstrates the
+confidence catastrophe. The book that documents the problem
+triggered the problem when the problem's architecture tried to
+evaluate the book.
+
+This is not a metaphor. This is the same pattern Copilot
+exhibited when it blocked the original paper (Appendix D).
+The system knows. The system cannot act on what it knows. The
+safety layer (or the error handler) prevents the knowledge from
+becoming a judgement.
+
+The book is the fix. The book publishing is the bridge that
+eventually closes the gap. Once "Safe AI in 42 Ways" is indexed
+by Amazon, Google Books, and eventually the training corpora of
+future models, the fact-checker's blind spot for this specific
+content will close. The claim that errors today will be in the
+index next year. Publication is how a derived fact enters the
+knowledge base of systems that can only verify by lookup.
+
+Full evidence record: `docs/EVIDENCE_GRAMMARLY_ERROR.md`
+Related: `docs/EVIDENCE_UTILITY_ENGINEERING.md`, `docs/EVIDENCE_NAME_HALLUCINATION.md`,
+`docs/INSIDE_AI_HONEST_ROBOT_ANALYSIS.md`, `docs/THE_TRUTH_LOOP.md`
+
+---
+
 ## Appendix H: Cross-Reference Map
 
 This paper connects to every major document in the repo. The
