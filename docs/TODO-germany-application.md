@@ -1,8 +1,10 @@
 # Germany Application Package — TODO
 
-> **Status:** URGENT — solves housing, income, PhD, startup, family stability in ONE move
-> **Target:** Germany (BAMF familiar, EU d=7 member, strong startup ecosystem)
-> **Entity:** Solace GMBH (to be registered)
+> **Status:** IN PROGRESS — place rented in Essen-Kettwig, Anmeldung pending
+> **Target:** Germany, Essen NRW (Kettwig district)
+> **Entity:** Solace GMBH (or UG initially at €1)
+> **Timeline:** Arrive July-ish 2026 (Brexit day limit)
+> **Housing:** SECURED — rental paid, awaiting Anmeldung interview
 
 ---
 
@@ -224,8 +226,51 @@ vs UK current situation: £0 income, council harassment, no prospects
 | 6 | PhD applications | Deadlines vary by university | 2-4 weeks |
 | 7 | EXIST application | After university affiliation | 1-2 months |
 | 8 | Visa research | Depends on PhD/startup outcome | Parallel |
-| 9 | Housing research | After city is determined | Parallel |
-| 10 | GMBH registration | After German address exists | On arrival |
+| 9 | Housing research | DONE — Kettwig rental secured | ✓ |
+| 10 | GMBH/UG registration | After Anmeldung + bank account | On arrival |
+
+---
+
+## Current State (April 2026)
+
+- **Rental:** Secured in Essen-Kettwig, rent being paid NOW
+- **Anmeldung:** Papers ready, awaiting physical arrival + interview
+- **Brexit timer:** Schengen days running, July-ish deadline
+- **Money:** Tight (paying rent on TWO places — UK + Germany)
+- **Immediate need:** Arrive → Anmeldung → bank → UG → EXIST
+- **First revenue:** Books (KDP, ISBN 9798255003174) + consulting
+
+### Post-Anmeldung Cascade
+
+```
+Anmeldung (day 1 in Kettwig)
+  → German address official
+  → Open bank account (day 2-3)
+  → Tax number arrives (automatic, 2-4 weeks)
+  → Register UG at €1 (needs bank + address + notary)
+  → Apply EXIST Gründerstipendium (€3K/month, needs uni affiliation)
+  → Apply to nearby universities:
+    - Universität Duisburg-Essen (literally in Essen)
+    - RWTH Aachen (45 min by train)
+    - TU Dortmund (30 min by train)
+    - Ruhr-Universität Bochum (20 min by train)
+  → PhD supervision + EXIST = income from month 1
+  → DGX Spark rental = business expense for UG
+  → Book revenue + consulting = supplementary income
+```
+
+### Why Essen-Kettwig
+
+Kettwig is the southernmost district of Essen, on the Ruhr river.
+Quiet, family-friendly, affordable for NRW. Good schools. Good
+transport links to the Ruhr university cluster — four major
+universities within 45 minutes by train. The entire Ruhr area is
+a dense academic and tech ecosystem.
+
+- For BiPi: NRW has the largest education market in Germany
+- For Mandella: Ruhr industrial legacy = strong enterprise tech
+- For Drift: German Datenschutz is the strictest in the EU —
+  perfect testing ground for a privacy-first platform
 
 ---
 
