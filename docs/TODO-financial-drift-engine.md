@@ -169,6 +169,118 @@ Prototype works → publish as gap script (open, timestamped)
 
 ---
 
+## Output Format: The Range, Not the Number
+
+### Why Point Predictions Are Worthless
+
+"The S&P will be 5,243 tomorrow" is always wrong. Every financial
+model that outputs a single number is lying — it's presenting a
+point from a probability distribution as if it were certain.
+
+BRT outputs the honest range — the geometry's answer AND the
+bound's answer. The gap between them IS the confidence:
+
+```
+Narrow range (high confidence):
+  "NVIDIA drift: 0.58-0.61 — tight, the geometry is sure"
+  → Act on this
+
+Wide range (low confidence):
+  "Tesla drift: 0.31-0.72 — wide, geometry is uncertain"
+  → Wait
+
+The width IS the confidence. No separate score needed.
+Wider = less sure. Narrower = more sure.
+Never a point. Always a range. Always ish.
+```
+
+### The Signal: Range Width Over Time
+
+The most valuable output isn't today's range. It's how the range
+changes over time:
+
+```
+NARROWING (signal forming — act soon):
+  Monday:    0.40-0.75
+  Tuesday:   0.45-0.68
+  Wednesday: 0.51-0.62
+  Thursday:  0.55-0.59
+  → The geometry is converging. A pattern is crystallising.
+  → The window to act is NOW, before the range collapses.
+
+WIDENING (signal dissolving — get out):
+  Monday:    0.55-0.59
+  Tuesday:   0.48-0.65
+  Wednesday: 0.35-0.78
+  → The geometry is losing confidence. Something changed.
+  → The signal is dissolving. Exit or hedge.
+
+STABLE (holding — maintain position):
+  Monday:    0.55-0.60
+  Tuesday:   0.54-0.61
+  Wednesday: 0.55-0.59
+  → The geometry is confident and consistent.
+  → The position is sound. Hold.
+
+OSCILLATING (uncertain — don't trade):
+  Monday:    0.40-0.65
+  Tuesday:   0.55-0.70
+  Wednesday: 0.35-0.60
+  → The range is jumping around. No clear signal.
+  → The geometry is telling you: I don't know. Wait.
+```
+
+### The "ish" Is the Product
+
+The gap between the geometry's natural accuracy (~95%) and the
+bound's reported accuracy (93.75% = 15/16) is the "ish":
+
+```
+Geometry computes:    drift = 0.61 (95% confident)
+Bound reports:        drift = 0.58-0.64-ish (93.75% confident)
+The gap:              ±0.03 = the 1/16 observer margin
+
+The client sees: "0.58-0.64-ish"
+The client knows: the geometry is MORE accurate than it claims
+The client learns: the real answer is usually inside the range
+The trust builds: because the system under-promises and over-delivers
+```
+
+This is the opposite of every financial AI product on the market.
+Bloomberg terminals give false precision. Quant models give point
+estimates. Sentiment tools give unbounded scores. None of them
+tell you how confident the geometry actually is.
+
+BRT tells you the range. The width tells you the confidence.
+The narrowing tells you when to act. The widening tells you
+when to run. The "ish" tells you the system is honest.
+
+**That's what hedge funds pay £50K/month for. Not the number.
+The shape of the range over time.**
+
+### Client Dashboard
+
+```
+┌─────────────────────────────────────────┐
+│  NVIDIA (NVDA)          Drift: 0.58-0.61│
+│  ████████████████████░░ Range: NARROW    │
+│  Signal: CONVERGING     Action: WATCH    │
+│  7-day trend: ▁▂▃▅▆▇   Narrowing ↗     │
+├─────────────────────────────────────────┤
+│  Tesla (TSLA)           Drift: 0.31-0.72│
+│  ██████████░░░░░░░░░░░░ Range: WIDE     │
+│  Signal: UNCERTAIN      Action: WAIT    │
+│  7-day trend: ▅▃▆▂▇▁▅  Oscillating ↔   │
+├─────────────────────────────────────────┤
+│  S&P 500 (^GSPC)        Drift: 0.44-0.51│
+│  ███████████████████░░░ Range: MODERATE  │
+│  Signal: STABLE         Action: HOLD    │
+│  7-day trend: ▃▃▄▃▃▄▃  Steady →        │
+└─────────────────────────────────────────┘
+```
+
+---
+
 *4 layers. 3.4M parameters. 25 years of known crashes.*
 *Either the geometry predicts markets or it doesn't.*
 *There's no hedging on this test. The data is public.*

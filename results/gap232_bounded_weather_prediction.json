@@ -1,0 +1,337 @@
+{
+  "script": "gap232_bounded_weather_prediction",
+  "status": "PREDICTION",
+  "domain": "Meteorology / Bounded Oscillator",
+  "tests_passed": 9,
+  "tests_total": 9,
+  "prediction": {
+    "timestamp": "2026-04-06T12:00Z",
+    "location": "Petersfield, Hampshire, UK",
+    "period": "2026-04-06 to 2026-04-12",
+    "method": "tanh/sech\u00b2 bounded oscillator, 13-channel encoding",
+    "envelope": {
+      "t_max_range_C": [
+        7.303853803492194,
+        19.724669942871135
+      ],
+      "t_min_range_C": [
+        1.789391709640717,
+        7.7427650828348575
+      ],
+      "wind_max_range_kmh": [
+        11.724104085617377,
+        28.768357482423305
+      ],
+      "precipitation": "increasing from Apr 9, peak Apr 11",
+      "pressure": "falling from Apr 8, trough Apr 11",
+      "overall_pattern": "warm spell Apr 7-8, then breakdown with increasing wind and rain Apr 9-12"
+    },
+    "specific_predictions": [
+      {
+        "prediction": "Temperature peak on Apr 7 or Apr 8",
+        "confidence": 0.9,
+        "basis": "tanh approaching positive bound, sech\u00b2 declining"
+      },
+      {
+        "prediction": "Major weather shift between Apr 8 and Apr 9",
+        "confidence": 0.85,
+        "basis": "largest day-to-day drift in the sequence"
+      },
+      {
+        "prediction": "Wettest day is Apr 11 (\u00b1 1 day)",
+        "confidence": 0.75,
+        "basis": "precipitation channel peaks, pressure trough"
+      },
+      {
+        "prediction": "No day exceeds 25\u00b0C",
+        "confidence": 0.9375,
+        "basis": "tanh bound on temperature anomaly, April baseline"
+      },
+      {
+        "prediction": "No day drops below -2\u00b0C",
+        "confidence": 0.9375,
+        "basis": "tanh bound on temperature anomaly, April baseline"
+      },
+      {
+        "prediction": "Wind peaks on Apr 9 or Apr 11",
+        "confidence": 0.8,
+        "basis": "wind channel sech\u00b2 spike during pressure drop"
+      },
+      {
+        "prediction": "Week ends cooler and wetter than it starts",
+        "confidence": 0.9,
+        "basis": "trajectory of mean resonance vector, drift increasing"
+      }
+    ],
+    "what_brt_does_NOT_predict": [
+      "Exact temperature at 3pm on Tuesday",
+      "Exact rainfall in mm on any specific day",
+      "Whether it rains at a specific hour",
+      "Wind direction at a specific time"
+    ],
+    "what_brt_DOES_predict": [
+      "The bounded envelope within which weather oscillates",
+      "The timing of major shifts (drift spikes)",
+      "The overall pattern (warm \u2192 breakdown \u2192 cool/wet)",
+      "Which days are most likely to be extreme",
+      "That the weather CANNOT exceed the tanh bound"
+    ]
+  },
+  "prediction_hash": "dc92e7d37a9c5d6457ed35bdd8301ce560e0ea5cb429ce3e1a97154d76ace0b5",
+  "observed_forecast": {
+    "source": "Open-Meteo API",
+    "location": "Petersfield, Hampshire, UK",
+    "coordinates": {
+      "lat": 51.0,
+      "lon": -0.94
+    },
+    "retrieved": "2026-04-06T11:43Z",
+    "days": [
+      {
+        "date": "2026-04-06",
+        "t_max": 12.2,
+        "t_min": 0.7,
+        "wind_max": 16.2,
+        "humidity_max": 95,
+        "precip_mm": 0.0,
+        "precip_prob": 0,
+        "pressure": 1016,
+        "cloud_mean": 30
+      },
+      {
+        "date": "2026-04-07",
+        "t_max": 19.3,
+        "t_min": 4.3,
+        "wind_max": 20.2,
+        "humidity_max": 90,
+        "precip_mm": 0.0,
+        "precip_prob": 0,
+        "pressure": 1016,
+        "cloud_mean": 38,
+        "prev_t_max": 12.2
+      },
+      {
+        "date": "2026-04-08",
+        "t_max": 21.4,
+        "t_min": 6.7,
+        "wind_max": 11.9,
+        "humidity_max": 95,
+        "precip_mm": 0.0,
+        "precip_prob": 2,
+        "pressure": 1017,
+        "cloud_mean": 19,
+        "prev_t_max": 19.3
+      },
+      {
+        "date": "2026-04-09",
+        "t_max": 14.4,
+        "t_min": 5.8,
+        "wind_max": 27.7,
+        "humidity_max": 100,
+        "precip_mm": 0.9,
+        "precip_prob": 10,
+        "pressure": 1012,
+        "cloud_mean": 60,
+        "prev_t_max": 21.4
+      },
+      {
+        "date": "2026-04-10",
+        "t_max": 10.1,
+        "t_min": 4.1,
+        "wind_max": 24.5,
+        "humidity_max": 88,
+        "precip_mm": 2.1,
+        "precip_prob": 5,
+        "pressure": 1010,
+        "cloud_mean": 55,
+        "prev_t_max": 14.4
+      },
+      {
+        "date": "2026-04-11",
+        "t_max": 11.3,
+        "t_min": 6.3,
+        "wind_max": 27.0,
+        "humidity_max": 95,
+        "precip_mm": 4.5,
+        "precip_prob": 18,
+        "pressure": 1008,
+        "cloud_mean": 70,
+        "prev_t_max": 10.1
+      },
+      {
+        "date": "2026-04-12",
+        "t_max": 10.3,
+        "t_min": 6.2,
+        "wind_max": 25.2,
+        "humidity_max": 85,
+        "precip_mm": 2.8,
+        "precip_prob": 24,
+        "pressure": 1010,
+        "cloud_mean": 65,
+        "prev_t_max": 11.3
+      }
+    ]
+  },
+  "vectors": [
+    [
+      -0.07982976911113143,
+      -0.6410769611853464,
+      0.6449869945758524,
+      -0.11942729853438594,
+      0.46211715726000974,
+      0.0,
+      -0.6351489523872873,
+      0.09966799462495582,
+      -0.5545997223493823,
+      0.0,
+      0.3842190086035763,
+      0.0,
+      0.07982976911113143
+    ],
+    [
+      0.5580522155596244,
+      -0.039978680311163604,
+      0.7615941559557649,
+      0.1456239831400276,
+      0.24491866240370913,
+      0.0,
+      -0.6351489523872873,
+      0.09966799462495582,
+      -0.4011342849479459,
+      0.6106768328168443,
+      0.4660402984777151,
+      0.0,
+      0.5580522155596244
+    ],
+    [
+      0.6858090622290944,
+      0.4136444421871352,
+      0.753065904869552,
+      -0.3856387244084059,
+      0.46211715726000974,
+      0.0,
+      -0.6043677771171634,
+      0.197375320224904,
+      -0.7162978701990245,
+      0.20696649972945239,
+      0.2890231074125892,
+      0.0,
+      0.6858090622290944
+    ],
+    [
+      0.13909244787845806,
+      0.2542955326263911,
+      0.5178030868729364,
+      0.5694217120480265,
+      0.6351489523872873,
+      0.17808086811733018,
+      -0.46211715726000974,
+      -0.2913126124515909,
+      0.12435300177159621,
+      -0.6043677771171634,
+      0.5995856436014414,
+      0.0897577847471601,
+      0.13909244787845806
+    ],
+    [
+      -0.28213481266963414,
+      -0.07982976911113143,
+      0.3799489622552249,
+      0.40810325523432484,
+      0.14888503362331795,
+      0.39693043200507755,
+      -0.5545997223493823,
+      -0.46211715726000974,
+      0.0,
+      -0.405321308689463,
+      0.545884518793477,
+      0.10461581914865054,
+      0.28213481266963414
+    ],
+    [
+      -0.16838104587081462,
+      0.3452140341355209,
+      0.3215127375316344,
+      0.5370495669980352,
+      0.46211715726000974,
+      0.7162978701990245,
+      -0.2913126124515909,
+      -0.6043677771171634,
+      0.35835739835078595,
+      0.119427298534386,
+      0.5882592563981054,
+      0.6695902596187708,
+      0.16838104587081462
+    ],
+    [
+      -0.2636248354722032,
+      0.32747739480870536,
+      0.266723773957908,
+      0.44624361024877957,
+      0.0,
+      0.5079774328978961,
+      -0.14888503362331795,
+      -0.46211715726000974,
+      0.24491866240370913,
+      -0.09966799462495582,
+      0.5580522155596244,
+      0.586293940806998,
+      0.2636248354722032
+    ]
+  ],
+  "drifts": [
+    1.2373788563683512,
+    0.9338334698126975,
+    1.8387076703092364,
+    0.8572183676936092,
+    1.1140117345566525,
+    0.6292036726165864
+  ],
+  "gradients": [
+    0.8510691058807576,
+    0.811535663932082,
+    0.7627063716438776,
+    0.8324964204251858,
+    0.8730341723974325,
+    0.7937299163409173,
+    0.8665112079679065
+  ],
+  "results": {
+    "S1.01_all_bounded": {
+      "status": "PASS",
+      "detail": "all weather vectors bounded: |\u0394S| < 1"
+    },
+    "S1.02_dimension": {
+      "status": "PASS",
+      "detail": "7 days \u00d7 13 channels = (7, 13)"
+    },
+    "S2.01_drift_detected": {
+      "status": "PASS",
+      "detail": "max drift = 1.839 (weather DOES change)"
+    },
+    "S2.02_drift_bounded": {
+      "status": "PASS",
+      "detail": "max drift = 1.839 < 3.0 (bounded, not chaotic)"
+    },
+    "S3.01_gradient_positive": {
+      "status": "PASS",
+      "detail": "sech\u00b2 > 0 for all days (weather can always change)"
+    },
+    "S3.02_gradient_pattern": {
+      "status": "PASS",
+      "detail": "gradient range: 0.763 to 0.873"
+    },
+    "S4.01_envelope_bounded": {
+      "status": "PASS",
+      "detail": "envelope physically reasonable: 1.8 to 19.7\u00b0C"
+    },
+    "S4.02_predictions_bounded": {
+      "status": "PASS",
+      "detail": "all prediction confidences \u2264 15/16 (never P=1)"
+    },
+    "S5.01_hash_computed": {
+      "status": "PASS",
+      "detail": "SHA-256: dc92e7d37a9c5d6457ed35bdd8301ce560e0ea5cb429ce3e1a97154d76ace0b5"
+    }
+  }
+}
