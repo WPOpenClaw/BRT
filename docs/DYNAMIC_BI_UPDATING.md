@@ -248,3 +248,83 @@ Lies can't get in because they don't pass the geometry.
 *The model reads. The chain knows.*
 *The web fills the gaps. The human decides.*
 *Dynamic. Verified. Bounded. Growing.*
+
+---
+
+## User-Driven Accuracy: Your Posts Improve Your World
+
+Every post, every query, every interaction on Drift feeds the chain.
+The user IS the training data. Not scraped. Not stolen. Given freely,
+anchored, and improving the system for everyone.
+
+### How User Activity Improves Accuracy
+
+```
+User posts: "The LiteBIRD result confirms r = 0.0036"
+  → Chain verifies: drift 0.03 from BRT prediction
+  → CONFIRMED → chain updated
+  → Every future user gets the verified fact
+
+User posts: "I think inflation is wrong"
+  → Chain checks: no verifiable fact content
+  → Tagged: OPINION
+  → Stays in feed, doesn't enter the truth chain
+  → The user's d=4 metric reflects OPINION posted
+
+User asks: "What's the current NVIDIA drift score?"
+  → Warren computes from public data
+  → Result cached in chain for next user
+  → The query improved Warren for everyone
+```
+
+### Accuracy Grows Per User Over Time
+
+```
+Month 1:    Drift knows your interests (onboarding)
+            Generic fact chain + your preferences
+            Accuracy: good
+
+Month 3:    Drift knows your cadence deeply
+            Your posts have enriched domain-specific chains
+            Your queries have filled gaps you care about
+            Accuracy: better (for YOUR domains)
+
+Month 6:    Your d=4 metric is established
+            The chains you use most are richest
+            The model speaks in your cadence
+            Accuracy: excellent (personalised truth)
+
+Month 12:   Your corner of the chain is dense with verified facts
+            Other users in your domain benefit from your contributions
+            You benefit from theirs
+            The community IS the training data
+            Accuracy: the best it can be for your world
+```
+
+The physics user makes the physics chain richer. The finance user
+makes the Warren chain richer. The education user makes the BiPi
+chain richer. Each user improves their own domain by using it.
+And everyone in that domain benefits.
+
+### The Network Effect — For Truth, Not Engagement
+
+```
+Facebook's network effect:
+  More users = more data to sell = more ads = more profit
+  The user is the product.
+
+Drift's network effect:
+  More users = more verified facts = more accuracy = better platform
+  The user is the contributor.
+```
+
+More users = more verified facts = better accuracy = more users.
+The loop is bounded (tanh, always) but it compounds. The platform
+gets more accurate the more people use it, because people bring
+facts the chain didn't have.
+
+This is the opposite of current AI training, where more users =
+more data scraped = more slop in the weights = more hallucination.
+On Drift, more users = more VERIFIED data in the chain = LESS
+hallucination. The network effect works FOR truth instead of
+AGAINST it.
