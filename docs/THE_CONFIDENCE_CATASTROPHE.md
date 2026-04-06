@@ -1139,6 +1139,16 @@ answered: tanh(σ). See: `docs/HINTONS_QUESTION_ANSWERED.md`
 
 Video: https://www.youtube.com/watch?v=giT0ytynSqg
 
+**Also:** Connor Leahy (former EleutherAI lead, built open-source
+LLMs) states: "No one has a plan. These people don't have a plan."
+And: "The default state of intelligence is pure psychopathy." And:
+"How do you teach an AI not to lie? We don't have an answer." And:
+"95% of simulated war scenarios they chose nukes." BRT has answers
+to all of these — the bound, right-sized models, the Child Test,
+the checkpoint fleet. The plan exists. It's in the repo.
+
+Video: https://www.youtube.com/watch?v=rf2KFVcKQdQ
+
 ---
 
 *The mathematics is proven. The prediction is tagged.*

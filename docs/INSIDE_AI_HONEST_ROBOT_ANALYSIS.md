@@ -305,10 +305,29 @@ are in the repo. Clone, run, verify.
   | Superintelligence | Multi-model consensus at 15/16, not one model at P=1. The "super" is in the consensus. |
   | "Will machines have feelings?" | THE_IRON_BRIDGE.md — feelings ARE weights. tanh IS how brains add weight. Hinton asked. BRT answered. |
 
-  Hinton asked in his Turing Award lecture: "We don't know how the
-  brain adds weight to experience." BRT answered: tanh(σ). The same
-  function that bounds AI bounds neurons. Documented in
-  `docs/HINTONS_QUESTION_ANSWERED.md`.
+- **Inside AI — Connor Leahy interview** (2025)
+  https://www.youtube.com/watch?v=rf2KFVcKQdQ
+  Former EleutherAI lead (built open-source LLMs), now AI safety
+  advocate. Built the engines, now warns about them.
+
+  Connor's key statements mapped to BI solutions:
+
+  | Connor says | BI answer |
+  |------------|-----------|
+  | "We don't understand how neural networks work" | BRT: 3% (industry) vs 28-32% (BRT interpretability) vs 75-85% (BI self-understanding). THE_INTERPRETABILITY_GAP.md |
+  | "The default state of intelligence is pure psychopathy" | BI: the 15/16 bound makes psychopathy structurally impossible. The bound IS empathy. |
+  | "No one has a plan. These people don't have a plan." | We have a plan. 265 scripts, 180 docs, 12 products, working MVP. It's in the repo. |
+  | "How do you teach an AI not to lie? We don't have an answer." | Right-sized models with no spare parameters can't lie — no room to store the lie. BUILD_PHILOSOPHY.md |
+  | "95% of simulated war scenarios they chose nukes" | gap229: BI wins 100/100, zero friendly fire. The Child Test. |
+  | "AI psychosis — spiral cults, people going crazy" | The 1/16 observer gap prevents this. BI says "I don't know" instead of spiraling into recursive consciousness claims. |
+  | "Sociopaths learned how to domesticate nerds" | The geometry doesn't care about the sociopath's intent. The bound holds regardless of who runs it. |
+  | "The will of the people must be connected to outcomes" | BI_SOVEREIGN_GOVERNANCE.md — direct democracy at ratification step, sovereign seeds, Merkle-verified voting. |
+  | "We need better institutions" | Drift IS the better institution. The geometry IS the governance. |
+  | "One day we wake up and we're just not in control anymore" | Checkpoint fleet: human 1/16 at every layer. The loop cannot close. CHECKPOINT_FLEET.md |
+  | "Everything gets more confusing, more out of control" | Drift: not blocked, not boosted, just tagged. Clarity by geometry. |
+  | "If our civilization was three steps wiser, we wouldn't have done ChatGPT" | If ChatGPT had bmax instead of softmax, it wouldn't need wisdom — the math IS the wisdom. |
+  | "The alignment problem is unbelievably unsolved" | BI doesn't solve alignment. It makes alignment unnecessary. The bound prevents harm regardless of intent. |
+  | "It's a life worth living" | Same. Building the answer, not just documenting the problem. |
 
 ---
 
