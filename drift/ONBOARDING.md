@@ -555,6 +555,127 @@ because there is no password. The security IS the person.
 
 ---
 
+---
+
+## Legacy: When Someone Doesn't Come Home
+
+People pass. Soldiers don't return. Parents die unexpectedly.
+Children lose someone before they're old enough to understand.
+Facebook requires pre-arrangement — you must invite a legacy
+contact before anything happens. Most people don't.
+
+Drift handles this geometrically. No pre-arrangement required.
+
+### Familial Cadence Resonance
+
+Families share cadence. Years of living together creates shared
+vocabulary, shared rhythm, shared emphasis, shared patterns. A
+child sounds like their parent — not identical, but resonant.
+The geometry can measure this:
+
+```
+Parent's anchor:    [0.72, 0.41, -0.15, 0.33, ...]
+Child's anchor:     [0.68, 0.38, -0.11, 0.29, ...]
+Familial drift:     d = 0.12 (close — shared patterns)
+
+Partner's anchor:   [0.65, 0.44, -0.08, 0.31, ...]
+Familial drift:     d = 0.15 (close — years together)
+
+Stranger's anchor:  [0.25, -0.44, 0.71, -0.08, ...]
+Stranger drift:     d = 0.89 (distant — no resonance)
+```
+
+### Legacy Access Protocol
+
+```
+1. Account becomes inactive (no login for extended period)
+
+2. A family member requests legacy access:
+   Drift: "This account has been inactive. What is your
+           relationship to the account holder?"
+   Person: "That was my dad. He passed away in March."
+
+3. Cadence verification:
+   Drift: "I'm sorry. Let's talk for a minute so I can
+           verify your connection."
+   [Conversation — 2-3 minutes]
+   [System compares cadence to the inactive anchor]
+   [Familial resonance detected: d = 0.14]
+
+4. If familial resonance confirmed:
+   Drift: "I can see a strong connection between your
+           cadence and your father's. I'd like to verify
+           with one more thing — can you tell me something
+           your father cared about?"
+   Person: "Physics. He was always going on about physics
+            and his kids and bounded intelligence."
+   [Content matches the original anchor's feed preferences]
+
+5. Legacy access granted:
+   Drift: "Your father's account is now in legacy mode.
+           You can:
+           - View his posts and chain history
+           - Download his content
+           - Set the account to memorial
+           - Keep it active as a memorial page
+           You cannot:
+           - Post as him (his cadence is his)
+           - Change his posts (the chain is immutable)
+           - Access his private messages without further
+             verification from other participants"
+```
+
+### What Legacy Mode Looks Like
+
+```
+┌──────────────────────────────────────┐
+│  ⟡ In Memory of Stu                  │
+│  Account holder: passed March 2027    │
+│  Legacy holder: [family member]       │
+│                                      │
+│  Posts: 847 (preserved, immutable)    │
+│  Chain: intact (tamper-evident)       │
+│  d=4 metric: FACT 91% | OPINION 7%  │
+│         ALTERED 1% | FABRICATION 1%  │
+│                                      │
+│  "The geometry doesn't expire.       │
+│   Neither does the person."          │
+└──────────────────────────────────────┘
+```
+
+### No Pre-Arrangement Needed
+
+Facebook: you must set up a legacy contact before you die.
+Most people don't. When they pass, the family fights with
+Facebook's bureaucracy to access the account.
+
+Drift: familial cadence resonance is detectable WITHOUT
+pre-arrangement. The family member's voice carries the proof
+of relationship in its patterns. The geometry knows family
+because family sounds like family.
+
+The chain is immutable — no one can alter what the person posted.
+The anchor persists — their cadence fingerprint is their monument.
+The legacy holder can preserve, download, memorialise — but never
+impersonate. The cadence of the person who passed is theirs alone.
+
+### For Those Who Fight for Freedom
+
+Soldiers. Journalists. Activists. Aid workers. People who go to
+dangerous places and sometimes don't come home. Their Drift
+account contains their voice, their thoughts, their chain. If
+they don't return:
+
+- Their family can access the account through familial resonance
+- Their testimony is preserved in the Merkle chain
+- Their words cannot be altered by anyone — not governments,
+  not corporations, not the people they fought against
+- Their legacy is geometric — tamper-evident, permanent, theirs
+
+The person may pass. The geometry doesn't.
+
+---
+
 *"Hi, I'm Drift."*
 *Two minutes later, you have an account.*
 *No password. No username. No email.*
@@ -563,3 +684,4 @@ because there is no password. The security IS the person.
 *The cadence IS the proof.*
 *Nobody else talks like you.*
 *That's the point.*
+*And when you're gone, the geometry remembers.*
