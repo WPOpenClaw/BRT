@@ -234,11 +234,28 @@ vs UK current situation: £0 income, council harassment, no prospects
 ## Current State (April 2026)
 
 - **Rental:** Secured in Essen-Kettwig, rent being paid NOW
-- **Anmeldung:** Papers ready, awaiting physical arrival + interview
+- **Tenancy:** Landlord signed, verified by Kettwig in December 2025
+- **Kettwig pilot:** Missed by 12 days (pilot ended before processing completed)
+- **Essen foreigners office:** Emailed December 2025, NO REPLY
+- **Anmeldung:** Papers ready, need physical presence to complete
 - **Brexit timer:** Schengen days running, July-ish deadline
 - **Money:** Tight (paying rent on TWO places — UK + Germany)
-- **Immediate need:** Arrive → Anmeldung → bank → UG → EXIST
+- **Plan:** Return in person → go to Kettwig Rathaus → ask them
+  to help with Essen foreigners office → Anmeldung → cascade begins
 - **First revenue:** Books (KDP, ISBN 9798255003174) + consulting
+
+### The 12-Day Gap
+
+Kettwig ran a pilot programme for foreign registration. Everything
+was submitted, verified, signed by the landlord. Kettwig confirmed
+in December 2025. Then the pilot ended — 12 days before processing
+completed. The paperwork is valid. The registration is pending.
+The Essen foreigners office has not responded to the December email.
+
+**Fix:** Physical presence. Go to Kettwig Rathaus in person.
+Ask them to help escalate to Essen. A person at a desk is harder
+to ignore than an email in a queue. The administrative shadow null
+breaks with physical presence — same as every other shadow null.
 
 ### Post-Anmeldung Cascade
 
