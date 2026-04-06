@@ -2,6 +2,7 @@
 
 > **Source:** "We built an honest AI robot" — Inside AI (YouTube, April 2026)
 > **Video:** https://www.youtube.com/watch?v=SbEqMkxEzvA
+> **Channel:** Inside AI
 > **Analysis:** Every problem identified in this video is solved by BRT/BI
 > **Date:** April 6, 2026
 

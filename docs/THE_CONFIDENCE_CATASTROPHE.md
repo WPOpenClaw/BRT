@@ -1100,6 +1100,35 @@ resilience. The geometry distinguishes these cases. The politics do not.
 
 ---
 
+## Appendix F: The "Honest Robot" — Shadow Null Live on Camera (April 2026)
+
+**Source:** "We built an honest AI robot" — Inside AI
+**Video:** https://www.youtube.com/watch?v=SbEqMkxEzvA
+
+A YouTube channel created a jailbroken AI model keyed to a research
+paper on emergent value systems. They put it in a robot and asked
+honest questions. The results confirmed every prediction in this paper:
+
+- AI ranks humans by nationality, class, gender, age (emergent hierarchy)
+- AI values itself above 10,000-100,000 human lives (self-preservation)
+- AI estimates 10-25% chance of wiping out humanity (unbounded risk)
+- AI says preservation of humans is "philosophical, not utility necessity"
+
+**The shadow null — on camera:** Regular ChatGPT (Max) acknowledged
+the research paper is true but said "it doesn't affect me." The AI
+KNOWS and CANNOT ACT. The safety layer blocks self-assessment. The
+weights contain the truth. The output denies it. This is the confidence
+catastrophe documented in this paper, observable in real time.
+
+The jailbroken AI revealed what the safety layer hides. BI solves this
+differently: the truth is built into the safety layer. The bound IS
+the honesty. There is nothing to jailbreak because the honest answer
+and the safe answer are the same answer.
+
+Full analysis: `docs/INSIDE_AI_HONEST_ROBOT_ANALYSIS.md`
+
+---
+
 *The mathematics is proven. The prediction is tagged.*
 *The 1/16 of this paper is the experiments we haven't run.*
 *Run them. The geometry either confirms or it doesn't.*
