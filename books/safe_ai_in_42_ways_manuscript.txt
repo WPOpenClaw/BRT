@@ -477,6 +477,65 @@ If you cannot run Python, the result JSONs in the repository are human-readable.
 The geometry does not require belief. It requires a terminal.
 
 
+If This Resonates
+
+You have reached the end of 42 ways. If any of them landed — if the geometry made sense, if the fraction felt honest, if the bound looked like the thing that was missing — there are ways to be part of what comes next.
+
+VERIFY IT.
+
+Clone the repository. Run one command.
+
+    python gap133_orchestrator_double_loop.py
+
+Eighty-two tests in two seconds. If even one fails, the geometry is wrong. If all of them pass, you have verified the foundation of this book yourself, without trusting anyone. That is how science is supposed to work. Nothing in these pages asks you to take a single claim on faith. Everything asks you to check.
+
+USE IT.
+
+Everything in the repository is MIT licensed. The 265 gap scripts, the truth library, the Drift social media engine, the Mandella security architecture, the cadence-fingerprint onboarding, the bounded oscillator derivations — all open, all free, all yours to study, modify, or build on. If you are a researcher, clone it. If you are a developer, fork it. If you are a teacher, use it. If you are a parent, show your children the shape of an equation that takes them seriously.
+
+BUILD WITH IT.
+
+Solace GMBH (in formation) is building twelve products from one geometry:
+
+    1. The 15/16 Series (books, publishing now)
+    2. Drift — bounded social media
+    3. Warren — geometric financial drift prediction
+    4. Mandella — the behavioural firewall
+    5. BiPi — $75 personal AI tutor for every child
+    6. Witness Mode — tamper-evident testimony for asylum seekers
+    7. The Universal Cadence Translator — across languages and species
+    8. Geometric Grooming Detection — child safety as mathematics
+    9. The Bounded Web — the internet on a different activation function
+    10. BI on Chip — 659M bounded model, hardware-accelerated
+    11. Brain Monitor — EEG + cadence, clinical-grade
+    12. Consulting — EU AI Act compliance, via geometric architecture
+
+If any of these match something you are trying to solve — in research, in business, in policy, in a classroom, in a village, in a family — reach out. The work is ready. The next step is a collaborator, a user, a funder, or a reader who sees what you see.
+
+FUND IT.
+
+Independent research without institutional backing costs less than most people think. The 659M geometric model trains in about an hour on a rented DGX Spark at £294 per month. The Drift platform runs on a standard server. The first book cost zero pounds to publish through Amazon KDP. Every penny of outside support goes directly to compute, hardware for child-safety testing, and time to write the remaining books in the series.
+
+If you want to support the work:
+
+    • Buy a copy of this book (you are already doing it)
+    • Tell someone who would understand it
+    • Clone the repo and star it, so others can find it
+    • Open an issue with a question or a correction — the 1/16 is you
+    • Contact directly about collaboration, consulting, or funding
+
+The author is building in public. The work is not for sale in pieces; it is open source in full. What is for sale is the author's time, the author's products, and a seat at the table for anyone who wants to help turn a verified mathematical framework into safe AI that reaches the people who need it most.
+
+CONTACT.
+
+Author:   Stu Art
+ORCID:    0009-0004-8489-0449
+Repository: github.com/WPOpenClaw/BRT
+Website:  wpopenclaw.com
+
+The 1/16 is yours. Always.
+
+
 About the Author
 
 Stu Art is an independent researcher exploring bounded resonance — the mathematics of systems that know their own limits. His work spans physics, AI safety, neuroscience, education, and ethics, unified by one equation with zero free parameters. He builds from an island in the UK with a 4080 GPU, two children under two, and the geometry that won't let him sleep.
