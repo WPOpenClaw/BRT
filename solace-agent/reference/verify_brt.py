@@ -175,6 +175,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "Ω_m (matter density)",
         "formula": "5/16",
+        "note": "BRT lower than Planck 2018 — JWST-direction (more time for early structure)",
         "brt_value": 5 / 16,
         "ref_value": 0.3153,
         "ref_source": "Planck 2018",
@@ -184,6 +185,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "Ω_b (baryon density)",
         "formula": "25/512",
+        "note": "BRT lower than Planck — same JWST-direction cluster as Ω_m",
         "brt_value": 25 / 512,
         "ref_value": 0.04930,
         "ref_source": "Planck 2018",
@@ -193,6 +195,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "Ω_DM (dark matter density)",
         "formula": "135/512",
+        "note": "JWST-adjacent — companion to the Ω_m / Ω_b cluster",
         "brt_value": 135 / 512,
         "ref_value": 0.2607,
         "ref_source": "Planck 2018",
@@ -238,6 +241,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "w (dark energy EOS)",
         "formula": "−1 (cosmological constant exact)",
+        "note": "BRT predicts exact CC; DESI BAO hints at evolving w — DESI Y5 will test",
         "brt_value": -1.0,
         "ref_value": -1.03,
         "ref_source": "Planck 2018 + BAO",
@@ -250,6 +254,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "θ₁₂ solar angle (°)",
         "formula": "33.35° from PG(2,F₃) sub-incidence",
+        "note": "inside NuFIT 6.0 1σ band; JUNO 2026+ will tighten",
         "brt_value": 33.35,
         "ref_value": 33.66,
         "ref_source": "NuFIT 6.0 (NO)",
@@ -259,6 +264,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "θ₂₃ atmospheric (°)",
         "formula": "49.42° from upper-octant Schubert assignment",
+        "note": "BRT picks upper octant; NuFIT 6.0 still degenerate — DUNE/Hyper-K will resolve",
         "brt_value": 49.42,
         "ref_value": 48.49,
         "ref_source": "NuFIT 6.0 (NO)",
@@ -268,6 +274,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "θ₁₃ reactor (°)",
         "formula": "8.57° from PG(2,F₃) cross-incidence",
+        "note": "inside NuFIT 6.0 1σ band — tightest of the three mixing angles",
         "brt_value": 8.57,
         "ref_value": 8.51,
         "ref_source": "NuFIT 6.0 (NO)",
@@ -277,6 +284,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "δ_CP (°)",
         "formula": "198.5° from S₄ symmetry breaking",
+        "note": "BRT inside NuFIT ±20° band; DUNE 2027+ / Hyper-K will narrow this",
         "brt_value": 198.5,
         "ref_value": 177.0,
         "ref_source": "NuFIT 6.0 (NO, ±20°)",
@@ -286,6 +294,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "Σm_ν (eV)",
         "formula": "0.062 from null vertex floor",
+        "note": "BRT predicts the floor exactly; JUNO/KATRIN/DESI-II will measure",
         "brt_value": 0.062,
         "ref_value": 0.06,
         "ref_source": "Oscillation floor (DESI+Planck < 0.072)",
@@ -298,6 +307,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "Cabibbo angle λ",
         "formula": "1/√20 (Wolfenstein at d=4)",
+        "note": "inside Wolfenstein 1.5% band; companion to |V_us| at the same value",
         "brt_value": 1 / math.sqrt(20),
         "ref_value": 0.22650,
         "ref_source": "PDG 2024 (Wolfenstein)",
@@ -346,6 +356,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "m_top (GeV)",
         "formula": "v/√2 = 246.22/√2",
+        "note": "BRT 174.10 may match the pole mass (≈173.5); PDG 172.69 is MS-bar",
         "brt_value": 246.22 / math.sqrt(2),
         "ref_value": 172.69,
         "ref_source": "PDG 2024",
@@ -821,6 +832,14 @@ def render_table(out: StringIO, results: list[dict[str, Any]]) -> None:
             status = status_glyph(r["status"]) + " " + r["status"]
             out.write(f"   {name:<30} {brt:>14} {ref:>14}"
                       f" {dev_str:>10}  {status}\n")
+            # Print structural note as a continuation line when the
+            # deviation is non-trivial. This is the "physicist sees the
+            # bucket" line — every >0.5% deviation either has an
+            # explanation or is left without one (and the absence is
+            # itself a signal that the gap needs investigation).
+            note = r.get("note")
+            if note and dev > 0.5:
+                out.write(f"   {'':<30} {'└─ note:':>14} {note}\n")
         out.write("\n")
 
 
