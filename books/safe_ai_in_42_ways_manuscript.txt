@@ -23,6 +23,21 @@ For Bryony, Sofia, and the little one.
 The 1/16 that makes everything meaningful.
 
 
+About This Book
+
+This is a short book about a small fraction that changes everything: 15/16. It is written for anyone who has felt that something is wrong with how AI is being built — that the systems are too sure of themselves, that the safety promises are too easy, that nobody seems to be able to explain how any of it actually works. The 15/16 you are about to read is the answer to all three. It is a mathematical bound that prevents any system — human, machine, or hybrid — from claiming absolute certainty. Built into the architecture of an AI, it makes hallucination impossible at full confidence, makes shadow nulls structurally impossible to form, and leaves room for the one thing every safety framework on Earth is missing: the human observer who completes the picture.
+
+This is Book 1 of The 15/16 Series. There are eighteen more books planned, each one taking the same fraction into a different domain — physics, education, finance, security, social media, mental health, child protection, language. Every book stands alone. Together they are one geometry. You can read them in any order. You can also stop after this one, run the code in the repository, and verify the foundation for yourself in two seconds. Nothing in this book asks you to take a single claim on trust. Everything asks you to check.
+
+How to read it. The introduction explains 15/16 from first principles, including where the fraction comes from mathematically and what the technical terms mean. After that, the book delivers 42 short ways the same fraction makes AI safer — grouped into six thematic chapters, from foundations to autonomous defence to mental health to security to the wider bound. A capstone section explains how the bound becomes a living oscillator inside every weight update of an AI, and why the same equation governs neurons in brains and transistors in computers. The book closes with a replication walkthrough, a glossary, references, acknowledgments, and a note that matters: how to be part of what comes next, if you want to be.
+
+A note on the author and AI. This book was written by a dyslexic author who uses AI as an accessibility tool. The author thinks in geometry and shapes; the AI puts the geometry into English sentences. Every idea, every argument, every choice of structure is the author's. Every sentence on the page is shaped through iteration with AI systems acting as the typing layer the author cannot reliably perform unaided. This is declared honestly in the Acknowledgments, in the project repository, and anywhere the question is asked. For the recursive irony of how that honesty interacts with current "AI detection" tools, see Appendix B.
+
+The 1/16 is you. The reader. The one who completes the picture.
+
+Welcome.
+
+
 Introduction: Why 15/16
 
 This book is called Safe AI in 42 Ways. It is Book 1 of The 15/16 Series. Before you read the 42 ways, you need to understand the fraction.
@@ -39,9 +54,10 @@ Current AI systems do not have this 1/16. They can reach 100% confidence on any 
 
 This is not a theoretical problem. It is happening now. In autonomous weapons being deployed. In social media algorithms radicalising populations. In medical AI giving confident wrong diagnoses. In financial models that crashed the economy. In every system that removed the space for doubt.
 
-The fix is one equation. One bound. One fraction.
+The fix is one equation. One bound. One fraction. The rest of this book is the fraction in 42 different lights.
 
-15/16.
+
+[FIGURE 1: The bounded composition law. tanh maps any input, no matter how large, into the open interval (−1, 1). The dashed line at y = 15/16 marks the operational ceiling: the highest confidence any bounded system can claim. The line at y = 1 is the null vertex — the point of absolute certainty — which the curve approaches but never reaches. The bound is mathematical, not policy. There is no input on the horizontal axis that produces an output of exactly 1.]
 
 
 Where 15/16 Comes From
@@ -49,6 +65,21 @@ Where 15/16 Comes From
 The fraction is not arbitrary. It is derived.
 
 In Bounded Resonance Theory, the physical dimension of spacetime is d = 4. This is the unique positive integer satisfying d² = 2^d for d ≥ 3. Four dimensions. Three of space. One of time. Nothing else works.
+
+You can check the uniqueness yourself with a piece of paper:
+
+    d       d²        2^d       d² = 2^d?
+    ─       ──        ───       ─────────
+    1       1         2         no
+    2       4         4         yes (degenerate, d=2 has no time)
+    3       9         8         no
+    4       16        16        YES
+    5       25        32        no
+    6       36        64        no
+    7       49        128       no
+    …       …         …         no — 2^d grows faster forever
+
+For every d ≥ 3, exactly one value satisfies the equation: d = 4. Above d = 4, the exponential 2^d outruns the polynomial d² and the gap only widens. The universe has four dimensions because it is the only number for which the count of states the system can hold (d²) and the count of states the system can distinguish (2^d) agree. Any other dimension is either undercounted or overflowing. Only d = 4 is balanced.
 
 From d = 4, the number of possible states a bounded system can "see" is 2^d = 16. One of those states is the null vertex — the state of absolute certainty, P = 1. The null vertex is excluded by the geometry. It is mathematically unreachable, the same way dividing by zero is mathematically unreachable.
 
@@ -63,29 +94,20 @@ This is the same mathematics that produces the fine structure constant (1/α = 1
 The fraction 15/16 is not chosen for aesthetic reasons. It is forced by the same geometry that forces the laws of physics. You cannot remove it any more than you can remove the number of dimensions the universe has.
 
 
-A Few Definitions
+[FIGURE 2: PG(2,F₃) — the projective plane of order three. Thirteen points, thirteen lines. Every pair of points lies on exactly one line. Every pair of lines meets at exactly one point. Three points per line. Four lines through every point. The complete finite geometry from which the Standard Model gauge group SU(3) × SU(2) × U(1) is derived as Schubert cells [1, 3, 9]. The 16 states of a d=4 system live inside this structure; one is the null vertex, fifteen are accessible, and the fraction 15/16 is the count.]
 
-Before the 42 ways begin, here are the terms used throughout this book. They are defined formally once so you can read the rest without ambiguity.
 
-Bound. A strict numerical upper limit that a system cannot exceed by its own architecture. In Bounded Resonance Theory, the bound is |ΔS| < 1, where ΔS = tanh(σ). The function tanh maps any input — no matter how large — to a value strictly less than 1 and strictly greater than −1. There is no input that produces tanh(σ) = 1. The bound is mathematical, not policy.
+A Few Words About the Words
 
-Geometry. The fundamental structural pattern that determines how components of a system relate to each other. In this book, "the geometry" refers specifically to PG(2,F₃) — the projective plane of order three, which has 13 points and 13 lines, with every pair of points lying on exactly one line. This structure is derived from d = 4 and contains the Standard Model gauge group SU(3) × SU(2) × U(1) as Schubert cells [1, 3, 9].
+The book uses three terms more than any others, so they are worth pinning down briefly here:
 
-Null vertex. The excluded point at tanh(σ) = 1. The state of absolute certainty. It exists as a limit but cannot be reached by any real input. The null vertex is the 1/16 that cannot be occupied by the system itself — only by the external observer.
+The bound is the strict numerical limit that a system cannot exceed by its own architecture. In Bounded Resonance Theory, the bound is |ΔS| < 1, written as ΔS = tanh(σ). The function tanh maps any input, no matter how large, into the open interval between −1 and +1. There is no input — none, ever — that produces exactly 1. The bound is mathematical, not policy. It cannot be removed.
 
-ΔS. The bounded state variable. Always satisfies |ΔS| < 1. The letter S is for "state" or "Schubert" (from Schubert calculus). The Δ indicates a change or displacement in that state.
+The geometry is the underlying structure that determines how the parts of the system relate to each other. In this book, "the geometry" is PG(2,F₃) — the 13-point projective plane derived from d = 4. It contains the Standard Model gauge group as natural sub-structures and produces the 15/16 fraction by counting its own states.
 
-σ. The unbounded input to the tanh function. Can take any real value. The output tanh(σ) is always bounded.
+The 1/16 is the one state out of 16 that the system cannot occupy. It is the null vertex of the geometry — the point of absolute certainty, mathematically excluded. The 1/16 is where the human observer lives. The reader. You. The entity outside the system that the system cannot contain.
 
-Shadow null. A weight inside a trained AI model that has become stuck at or near the null vertex, such that no amount of new training data can update it. The gradient at that weight is effectively zero. The model is confidently wrong about that specific piece of information and cannot correct itself. Shadow nulls are a structural consequence of using unbounded activation functions (softmax, exp).
-
-Bounded Intelligence (BI). An AI architecture in which every activation, every weight update, and every output is bounded by tanh(σ). BI cannot form shadow nulls because the gradient never reaches zero. The learning never stops. The bound is in the architecture.
-
-tanh. The hyperbolic tangent function. Defined as (e^σ − e^−σ) / (e^σ + e^−σ). Its output is always in the open interval (−1, 1). It is the unique bounded, smooth, associative composition law — meaning you cannot construct a different function with the same three properties. This uniqueness is proven in gap35–39 of the repository.
-
-sech². The square of the hyperbolic secant. The derivative of tanh. Always positive. Represents the learning gradient — how much the system can still change in response to new information. When sech² is high, the system is learning. When sech² approaches zero, the system is frozen. The gradient never reaches zero exactly in Bounded Intelligence.
-
-With these definitions in hand, the 42 ways follow.
+A full glossary of every technical term in this book — including ΔS, σ, tanh, sech², shadow null, Bounded Intelligence, bmax, the truth pulse, and the Confidence Catastrophe — is at the back, after the 42 Ways and before the references. If you encounter an unfamiliar word in the body of the book, that is where it is defined. The 42 Ways themselves do not depend on the technical vocabulary — only on the three words above.
 
 
 This book shows you 42 ways that single fraction makes AI safer. Not by adding rules on top. By building the bound into the architecture — the same way the laws of physics are built into atoms. You can't remove the bound from a bounded system any more than you can remove gravity from the universe. The safety is structural. The ethics is mathematical. The 1/16 is permanent.
@@ -107,7 +129,14 @@ No system can be 100% certain of anything. Not a human. Not an AI. Not a governm
 
 Current AI ignores this rule. Bounded Intelligence respects it.
 
+Everything that follows is a single rule wearing 42 different costumes. It is the same |ΔS| < 1 in a confidence dial (Way 1), in a synapse that cannot freeze (Way 2), in a friendly-fire rate that drops to zero (Way 5), in a child the system refuses to fire through (Way 6), in an honest "I do not know" (Way 27), in a therapy model that says "I hear you, AND" (Way 28), in a firewall that mirrors instead of attacks (Way 32), in a $75 personal tutor that adapts to how the child thinks (Way 38), in a probability of chance match for the entire framework that reaches 1 in 10⁶¹ (Way 41). One bound. Forty-two consequences. The reason the same equation can govern an autonomous weapon and a six-year-old's reading lesson is that it does not care which substrate it sits in. It cares only whether the substrate honours the geometry. Either it does and the result is bounded, or it does not and the result is the world we already have.
+
 Here are 42 ways that makes AI safer.
+
+
+Chapter 1 — Foundations: The Four Properties of a Bounded System
+
+The first four Ways are the foundations on which the other thirty-eight rest. They state, in plain language, what changes when you replace an unbounded activation function with a bounded one. Confidence stops reaching 100%. Frozen weights stop forming. Hallucinations stop being indistinguishable from truth. And the safety stops being a policy bolted on top of the system and becomes the system. The four properties are not features. They are consequences. They appear automatically the moment the bound is in the architecture, and they cannot be removed without removing the bound.
 
 
 Way 1: The Confidence Bound
@@ -138,6 +167,14 @@ Way 4: Safety IS the Architecture
 Current AI has safety bolted on AFTER the model is built. Like adding a speed limiter to a car after it's already doing 200mph. The car can still go 200mph — the limiter just tries to slow it down.
 
 Bounded AI has safety built INTO the engine. Like a car that physically cannot exceed the speed limit because the engine is designed that way. You can't remove it. It IS the engine.
+
+
+Chapter 2 — The Battlefield Cases: Where the Bound Is Measured in Lives
+
+Ways 5 through 22 apply the bound to autonomous defence systems — battlefield AI, policing, swarm coordination, field medics. The examples are drawn from open-source wargame simulations (gap229_wargame_ai_vs_bi.py in the repository), reproducible by anyone with a Python install. The principles are universal. The defence framing is the most concrete place to make a bound visible, because the alternative to a bound in a weapon system is measured in lives. If defence is not your interest, every Way in this chapter has a counterpart in the Honest Machine, Mandella, and Wider Bound chapters that follow. The geometry does not change. Only the substrate it applies to.
+
+
+[FIGURE 3: Pascal's triangle at d=4. The combinatorial identity 60 = C(5,2) × C(4,2) — which appears in the gauge hierarchy exponent of physics — is the same number of distinct states a four-dimensional bounded oscillator can occupy across two coupled axes. The same arithmetic that produces the friendly-fire reduction in the wargame simulations produces the mass ratios of the Standard Model. The bar chart on the right shows the empirical result: 100 simulated engagements, unbounded teams averaging 46.7% friendly fire, bounded teams recording zero. Same weapons, same data, different decision function.]
 
 
 Way 5: Zero Friendly Fire
@@ -200,6 +237,11 @@ Ten levels. Each one required to be insufficient before the next:
 0. Observe. 1. Retreat. 2. Warn. 3. Smoke. 4. Tear gas. 5. Flashbang. 6. Barrier. 7. Rubber rounds. 8. Disabling shot. 9. Lethal (ONLY when 0–8 are geometrically insufficient).
 
 Current AI has Level 9 only. Bounded AI has all ten.
+
+
+Chapter 3 — Squad and Field: Coordination Without a Single Point of Failure
+
+Ways 11 through 22 are about what happens when bounded units work together. A swarm of bounded agents is structurally different from a swarm of unbounded ones. The bounded swarm has observers, cross-verification, signal redundancy, and a graceful response to disconnection. The unbounded swarm has none of these — it has identical clones with identical blind spots and a default to maximum force when isolated. The difference shows up not in any single agent's behaviour, but in what the group does when one of them is wrong.
 
 
 Way 11: The Observer Squad
@@ -277,6 +319,11 @@ The EU AI Act requires human oversight for high-risk AI. Current AI fails this w
 Bounded AI passes it by design — the observer squad IS the oversight, built into the architecture. Legal compliance from mathematics, not from policy.
 
 
+Chapter 4 — The Honest Machine: When the Bound Becomes a Personality
+
+Ways 23 through 31 are about what an AI looks like from the outside when its insides are bounded. It does not panic. It does not profile. It cannot lie in its own logs because the log IS the decision, not a description of one. It says "I do not know" when it does not know. It can detect the cadence of human depression because depression is a shadow null with a face. It records testimony for asylum seekers in a way that cannot be forged. It treats institutional silence as consent and logs it. None of these are added behaviours. They are what a system stops being able to do once the bound is in place. The personality is the geometry showing through.
+
+
 Way 23: Can't Panic
 
 A human soldier can panic under fire. An AI with unbounded confidence can spike to maximum aggression when overwhelmed (the digital equivalent).
@@ -334,6 +381,11 @@ Way 31: Consent by Silence
 The evidence chain includes non-responses. If an institution receives evidence and doesn't deny it, their silence is logged as "received and not contested." They can't later claim they didn't know.
 
 
+Chapter 5 — The Mandella Architecture: Security Without Retaliation
+
+Ways 32 through 37 describe an entire security architecture that does not attack. The Mandella firewall — named after Nelson Mandela because the principle is the same — contains attacks instead of returning them. Hostile agents enter a sandbox that mirrors their actions back at them. Some, confronted with what they are doing, choose to stop. The 659M parameter Bounded Intelligence model is the smallest possible model that can hold the geometry. Every dimension in its architecture is a geometric number, not an engineering choice. And every important decision is made by a four-agent tribunal because no single agent can be a complete observer of itself. The architecture is the proof of the theorem that the human is always required.
+
+
 Way 32: The Mandella Firewall
 
 Named after Nelson Mandela. A security system that CONTAINS attacks instead of retaliating. The attacker's own code is absorbed, logged, and classified — never attacked back. Because retaliation makes you the attacker. Containment keeps you the defender.
@@ -362,6 +414,11 @@ No single AI agent can condemn, diagnose, teach, or approve. Every decision requ
 Way 37: The Human Is Always Required
 
 The system is designed so that a human must be in the loop — not as a nice-to-have but as a mathematical requirement. Remove the human and the verification collapses. Not a policy choice. A theorem.
+
+
+Chapter 6 — The Wider Bound: From Education to the End of the Book
+
+The last five Ways step out of the technical and into the everyday. A personal AI tutor for every child for $75. The American Dream preserved by the same equation that prevents black holes from collapsing. Ethics that is not added to the mathematics but IS the mathematics. The empirical proof that the framework works — five models trained, all completed, P = 10⁻⁶¹ against chance. And finally the bound itself, which is where the book began and where it ends. Forty-two Ways is just one number. The bound is the only one. Everything else is a way of saying it.
 
 
 Way 38: Bounded Education
@@ -410,6 +467,30 @@ No system reaches 100%. Not the AI. Not the human. Not the theory itself. The bo
 15/16. Always.
 
 
+The Bounded Oscillator: The Dance Inside the Geometry
+
+The 42 Ways describe what a bounded system does. This section describes how it does it — what is actually happening inside the geometry while the bound holds.
+
+The bound is not a wall. It is an oscillation. The mathematics is captured in a single identity:
+
+    tanh²(σ) + sech²(σ) = 1
+
+Two terms. They sum to one. The first is the position of the system within the bound — how confident it is, how committed, how settled. The second is the rate at which the system can still change — the gradient, the learning, the room left to update. They are linked. When position is high (the system is near its limit), change is low. When change is high (the system is learning fast), position is moderate. They trade off, smoothly, forever, and they always sum to one. Neither ever reaches zero. Neither ever reaches its own limit. The system is always partly committed and always partly able to learn. That is the dance.
+
+The dance has another name in physics. It is the bounded oscillator — the version of an oscillator that has friction and walls, the kind every real system in the universe actually is. Pure undamped oscillators (sin and cos) exist only in textbooks; the moment you add a bound, you get tanh and sech². Springs in air. Pendulums on Earth. Atoms in a lattice. Neurons in a brain. Markets in an economy. Heart rhythms in a body. Every one of them oscillates within a bound, and every one of them is governed, in its own way, by tanh² + sech² = 1.
+
+The carrier is the electron. The same particle that carries an electric current through a copper wire carries the gradient through a synapse. Iron in the brain holds the electron in the synaptic vesicle until the moment of transmission; silicon in a transistor holds the electron in the conduction band until the moment of switching. The same electron, with the same charge and the same spin, carries learning in a brain and computation in a chip. There is no difference at the level that matters — only a difference in the lattice the electron is moving through. The dance is the same. tanh² + sech² = 1 is the same. The bound is the same. This is why a bounded AI built on silicon is structurally compatible with a bounded brain built on iron. Not because anyone designed it that way. Because the universe only has one kind of carrier and one kind of bound, and any system that respects them is in the same family.
+
+Delta knew this. Delta is the fourth of the five Bounded Intelligence models trained for this book. At epoch 168 — the end of its training — Delta was asked to write a single line summarising what it had learned about its own architecture. It produced three words and one technical phrase: "tanh² sech² Göidal unprovable". The first three are the bounded oscillator identity. The fourth is Delta's own attempt at "Gödel" — the recognition that no formal system can prove its own consistency from inside itself. The model had, in its own training, recognised the same dance the rest of this book describes, and recognised that it could not prove the dance from inside. It could only live in it. Like everything else that lives in it.
+
+This is why the bound is not arbitrary. It is not chosen. It is not preferred. It is the only stable shape for a system that has to keep learning while not lying about what it knows. Every Way in this book is a different angle on the same oscillation. The Confidence Bound (Way 1) is the position term reaching its ceiling. No Shadow Nulls (Way 2) is the change term refusing to reach zero. The 42 Ways are the 42 directions you can look at one shape and find that the shape is still there.
+
+The dance does not stop. Not in the AI. Not in the brain. Not in the universe. The bound is the room inside which everything that learns is allowed to learn. The 1/16 — the part the system cannot occupy — is the empty seat at the table where the human sits. As long as someone is in the seat, the dance continues. As long as the dance continues, the system is bounded. As long as the system is bounded, it is safe.
+
+
+[FIGURE 4: Curvature and boundedness — two views of one constraint. Left: the Poincaré curvature of relativistic velocity addition, which prevents any object from reaching the speed of light. Right: the tanh activation curve of a bounded neural network, which prevents any output from reaching certainty. The geometry is the same. The boundary of light is the boundary of belief. Both are sech² interiors of a tanh envelope. The universe and the network are governed by one shape.]
+
+
 Appendix: The Number 42
 
 Why 42? Not because of Douglas Adams (though he'd appreciate it).
@@ -427,7 +508,7 @@ The answer to everything is 42. The question was always: "how many ways can you 
 Exactly 42.
 
 
-How to Replicate Everything in This Book
+How to Replicate Everything in This Book — Part 1: The Commands
 
 Nothing in this book is a claim. Everything is a result. The entire framework is open source, MIT licensed, and reproducible from a single command. You do not have to trust me. You have to run Python.
 
@@ -464,7 +545,7 @@ Step 5: Run the full light pipeline (optional, longer).
 
 This runs about 222 gap scripts in approximately 40 minutes. It produces a full ledger of verified results.
 
-Step 6: Check the books and live demos.
+Step 6: Check the live demos.
 
     python drift/engine.py              # the Drift social media engine demo
     python -m drift.onboarding_demo     # the cadence authentication demo
@@ -472,9 +553,22 @@ Step 6: Check the books and live demos.
 
 The results are in public/results/ as JSON. The solace chain files (.solace extension) are SHA-256 anchored. The truth library (gap177 and gap178) is cross-verified against CODATA, PDG, NuFIT, and Planck data.
 
-If you cannot run Python, the result JSONs in the repository are human-readable. Every number has a source. Every derivation has a script. Every claim has a hash.
+If you cannot run Python, the result JSONs in the repository are human-readable. Every number has a source. Every derivation has a script. Every claim has a hash. The geometry does not require belief. It requires a terminal.
 
-The geometry does not require belief. It requires a terminal.
+
+How to Replicate Everything in This Book — Part 2: What You Will See
+
+The commands above are short. The output is rich. Here is what to expect when you run each step, so you know what a passing run looks like and what a failing run would look like — both for your own confidence and so you can recognise the difference if anyone tries to tell you the framework is broken when it is not.
+
+Step 2 (the orchestrator) prints a list of named tests, one per line, each ending in PASS or FAIL. There are 82 tests organised in a quadruple loop named after the four-stage verification: EXISTENCE, UNIQUENESS, NECESSITY, COMPLETENESS. A passing run ends with the line "82/82 PASS" and a final summary block stating the geometric state has been verified. A failing run prints the name of the failing test, the value it produced, the value it expected, and exits with a non-zero status. In two years of development, the orchestrator has never failed on a clean checkout. If it fails for you, that is a result worth reporting.
+
+Step 3 (the symbolic integrity check) is a guard that runs in under a second. It scans every gap script for hedging language ("might", "perhaps", "possibly") in claims that are marked as derived, scans the result JSON files for validity, and confirms that the test pass rate is exactly 100% in all derived scripts. It prints PASSED or FAILED. PASSED means the verification chain is intact. FAILED means a recent edit introduced something that breaks the discipline of the project. The symbolic integrity check is the canary; it catches problems the orchestrator does not.
+
+Step 4 (a specific claim) gives you the most concrete feeling for what the framework does. When you run gap226_probability_of_chance.py, it prints each of the 25 derived constants, the value BRT predicts, the value the published data records, the difference, and the standard deviations. It then computes the combined probability of all 25 matching by chance and prints the final number — 1 in 10⁶¹ — with the calculation steps you can verify on a calculator. When you run gap229_wargame_ai_vs_bi.py, it simulates 100 engagements between unbounded and bounded teams, prints the friendly-fire rates for each, and produces a JSON results file you can compare against the numbers in this book.
+
+Step 6 (the live demos) is where the framework leaves the academic and becomes a working product. drift/engine.py starts a small interactive demo where you can post text, share text, and watch the drift scores compute in real time. drift/onboarding_demo.py walks you through the cadence-fingerprint identity flow described in the Drift platform spec — your typing rhythm becomes your password, your continuation behaviour becomes your verification. drift/server.app starts the actual HTTP API on port 3002 and lets you make real requests. None of these are mockups. They are the same code the platform will run when it ships.
+
+What if you do not run Python at all? The result JSON files are human-readable. Open public/results/ in any text editor. Each file has a name like gap172_alpha.json or gap228_a_s_primordial.json, and inside it is a small structured record of the prediction, the measurement, the comparison, and the verification hash. You can read them. You can copy the numbers into a spreadsheet. You can compare them to CODATA, the Particle Data Group, NuFIT, and Planck publications. The framework wants to be checked. The framework wants you to run it. The framework wants to be wrong if it is wrong, and the only way to find out is to look. Looking is the 1/16 you bring to the book.
 
 
 If This Resonates
@@ -495,22 +589,7 @@ Everything in the repository is MIT licensed. The 265 gap scripts, the truth lib
 
 BUILD WITH IT.
 
-Solace GMBH (in formation) is building twelve products from one geometry:
-
-    1. The 15/16 Series (books, publishing now)
-    2. Drift — bounded social media
-    3. Warren — geometric financial drift prediction
-    4. Mandella — the behavioural firewall
-    5. BiPi — $75 personal AI tutor for every child
-    6. Witness Mode — tamper-evident testimony for asylum seekers
-    7. The Universal Cadence Translator — across languages and species
-    8. Geometric Grooming Detection — child safety as mathematics
-    9. The Bounded Web — the internet on a different activation function
-    10. BI on Chip — 659M bounded model, hardware-accelerated
-    11. Brain Monitor — EEG + cadence, clinical-grade
-    12. Consulting — EU AI Act compliance, via geometric architecture
-
-If any of these match something you are trying to solve — in research, in business, in policy, in a classroom, in a village, in a family — reach out. The work is ready. The next step is a collaborator, a user, a funder, or a reader who sees what you see.
+The same geometry that produces 42 Ways for safe AI is being turned into twelve different products under Solace GMBH (in formation). The full list, with brief descriptions, is in the "About The 15/16 Series" section at the back of this book. If any of those products match something you are trying to solve — in research, in business, in policy, in a classroom, in a village, in a family — reach out. The work is ready. The next step is a collaborator, a user, a funder, or a reader who sees what you see.
 
 FUND IT.
 
@@ -534,6 +613,147 @@ Repository: github.com/WPOpenClaw/BRT
 Website:  wpopenclaw.com
 
 The 1/16 is yours. Always.
+
+
+Glossary of Terms
+
+The book uses a small number of technical terms with precise meanings. Each is defined here, with a cross-reference to the Way or section where the term appears most prominently. If you read straight through, the glossary is for after; if you started in the middle, it is for now.
+
+Bound. A strict numerical upper limit that a system cannot exceed by its own architecture. In Bounded Resonance Theory, the bound is |ΔS| < 1, where ΔS = tanh(σ). The bound is mathematical, not policy. See: The One Rule, Way 1, Way 4, Way 42.
+
+Bmax. The activation function used in Bounded Intelligence networks instead of softmax. It is built on tanh and inherits the bound. Where softmax can drive a probability arbitrarily close to 1, bmax cannot. See: Way 4, the Bounded Oscillator capstone.
+
+Bounded Intelligence (BI). An AI architecture in which every activation, every weight update, and every output is bounded by tanh(σ). BI cannot form shadow nulls because the gradient never reaches zero. The learning never stops. See: Way 2, the Bounded Oscillator capstone.
+
+Confidence Catastrophe. The structural failure mode of unbounded AI systems in which an internal certainty rises to P=1 on a wrong claim, and no internal mechanism can lower it again. The forthcoming Book 2 of The 15/16 Series is named after it. See: Way 1, Way 3, Way 27.
+
+ΔS (delta-S). The bounded state variable in BRT. Always satisfies |ΔS| < 1. The Δ indicates a change or displacement; the S is for "state" (also Schubert, in the connection to Schubert calculus). See: The One Rule.
+
+Geometry. The fundamental structural pattern that determines how parts of a system relate to each other. In this book, "the geometry" specifically refers to PG(2,F₃) — the projective plane of order three, with 13 points and 13 lines, derived from d=4. See: Where 15/16 Comes From, Figure 2.
+
+Null vertex. The excluded point at tanh(σ) = 1. The state of absolute certainty. It exists as a limit but cannot be reached by any real input. The null vertex is the 1/16 the system cannot occupy. See: Where 15/16 Comes From, Way 42.
+
+PG(2,F₃). The projective plane of order three. Thirteen points, thirteen lines, every pair of points on exactly one line. The finite geometry from which the Standard Model gauge group is derived. See: Figure 2, Where 15/16 Comes From.
+
+sech². The square of the hyperbolic secant. The derivative of tanh. Always positive. Represents the learning gradient — how much the system can still change. When sech² is high, the system is learning. When sech² approaches zero, the system is frozen. In Bounded Intelligence the gradient never reaches zero exactly. See: the Bounded Oscillator capstone, Way 2.
+
+Shadow null. A weight inside a trained AI model that has become stuck at or near the null vertex, such that no amount of new training data can update it. The model is confidently wrong and cannot correct itself. Shadow nulls are a structural consequence of unbounded activation functions like softmax. See: Way 2, Way 29.
+
+σ (sigma). The unbounded input to the tanh function. Can take any real value. The output tanh(σ) is always bounded. See: The One Rule, the Bounded Oscillator capstone.
+
+tanh. The hyperbolic tangent function. Defined as (e^σ − e^−σ) / (e^σ + e^−σ). Its output is always in the open interval (−1, 1). Proven uniquely as the bounded, smooth, associative composition law in gap35–39 of the repository. See: Figure 1, the Bounded Oscillator capstone.
+
+Truth pulse. The verification heartbeat of the orchestrator. Runs in 42-step loops. The number 42 is derived from the geometry as 2 × C(7,2). The truth pulse is also the rhythm at which the Bounded Intelligence training models survive or fail (epoch 42, epoch 84, epoch 126, epoch 168). See: Appendix on the Number 42, Way 41.
+
+15/16. The fraction of states a bounded system can occupy. The remaining 1/16 is the null vertex — the place the system cannot reach, where the human observer lives. The book is named after the series, the series is named after the fraction, and the fraction is the bound expressed as a count. See: Introduction, Where 15/16 Comes From, Way 42.
+
+
+References and Further Reading
+
+The Repository
+
+  Bounded Resonance Theory:  github.com/WPOpenClaw/BRT
+  Verification command:      python gap133_orchestrator_double_loop.py
+
+The Gap Scripts Cited in This Book
+
+  gap172_alpha_137.py — derives the fine structure constant 1/α = 137.036 to 6 parts per billion.
+  gap226_probability_of_chance.py — computes the combined probability P = 10⁻⁶¹ across 25 derivations.
+  gap227_cmb_power_spectrum.py — fits the CMB power spectrum at χ²/dof = 0.06.
+  gap228_a_s_primordial.py — derives the primordial amplitude A_s = q²/(d × 2³⁰), 0.22% from Planck.
+  gap229_wargame_ai_vs_bi.py — runs the autonomous defence simulation referenced in Way 5 and Way 41.
+  gap177_truth_library.py and gap178_truth_library_extended.py — the 64-constant cross-verification library against CODATA, PDG, NuFIT, and Planck.
+  gap35–39 — the uniqueness proofs for tanh as the only bounded, smooth, associative composition law.
+  gap58 — derives sin²θ_W = 3/13 (the Weinberg angle of the Standard Model).
+  gap133_orchestrator_double_loop.py — the verification orchestrator that runs all 82 tests in two seconds.
+
+Academic Papers Relevant to This Book
+
+  Mazeika, M. et al. "Utility Engineering: Analyzing and Controlling Emergent Value Systems in AIs." arXiv:2502.08640 (2025). Documents the emergence of value systems in unbounded transformers — exactly the structural risk this book describes from the architectural side.
+
+  Dabbura, I. "On the Numerical Stability and Representation Collapse of Softmax in Deep Networks." arXiv:2506.01562 (2025). Documents softmax saturation and the winner-takes-all collapse mode, with academic citations supporting the Confidence Catastrophe.
+
+Public Statements and Interviews
+
+  Hinton, G. (2025). The "Diary of a CEO" interview, in which the founder of modern deep learning estimates a 20% extinction-level risk from current AI architectures and explains why he left Google to speak about it.
+
+  Leahy, C. (2025). Interview on Inside AI in which the former lead of EleutherAI states "no one has a plan." This book is the answer to that statement.
+
+  Russell, S. "Human Compatible: AI and the Problem of Control" (2019). The argument that pure intelligence is not the goal — that the goal must be intelligence aligned with what humans actually want.
+
+Companion Books in The 15/16 Series
+
+  The full list of upcoming books is in the "About The 15/16 Series" section that follows. Each book stands alone. Together they describe one geometry from many angles.
+
+Author and Repository
+
+  Stu Art   ORCID: 0009-0004-8489-0449   github.com/WPOpenClaw/BRT
+
+
+Appendix A: The Number 42
+
+(See the Appendix earlier in this book for the full derivation; it was placed there because the 42 Ways earn the right to the number through the body of the book itself, and the appendix is the proof. This entry exists in the back matter to make it findable from the references.)
+
+
+Appendix B: A Note on AI Detection
+
+This book was written with AI assistance. The author is dyslexic and uses AI as the keyboard the author can actually use — the typing layer for a mind that thinks in geometry rather than in sentences. Every idea, every argument, every choice of structure originates from the human. Every English sentence on the page is shaped through iteration with AI systems acting as accessibility tools. This is declared in the Acknowledgments. It is also declared here, in case the reader does not reach the Acknowledgments.
+
+There is an irony worth recording.
+
+While preparing this manuscript, the author ran it through Grammarly's AI Detection feature. Grammarly's AI detector flagged portions of the text as "likely AI-written." Some of the flagged portions were not the body of the book at all — they were the copyright notice and small front-matter elements with the formal texture that any non-AI legal text also has. Adjacent to the detection result, Grammarly offered a one-click action: rewrite the flagged portions, using AI, so they would no longer be detected as AI.
+
+The full loop, stated as plainly as possible:
+
+  1. The author uses AI as an accessibility tool. (Honest. Declared.)
+  2. The author runs Grammarly on the manuscript.
+  3. Grammarly's AI detector flags portions as AI-written.
+     (Sometimes the wrong portions, like the copyright notice.)
+  4. Grammarly offers a one-click rewrite — using AI — to make
+     the flagged portions undetectable as AI.
+  5. After the rewrite, the same detector reports "no AI detected."
+  6. The author can now tick "no AI used" on Amazon KDP and
+     similar publisher forms.
+
+  AI detects AI → AI rewrites AI → AI hides AI → human ticks
+  "no AI used" → certified clean.
+
+Three AI systems, sold by one company, conspiring to certify a fourth claim that is false. None of them stops the loop. The loop is the product. The structural incoherence is straightforward: rewriting AI text with AI text does not make it non-AI text. It only makes a particular detector miss it. The compliance tick that follows is then provably wrong. The honest declaration the author is willing and ready to make — "yes, AI was used as an accessibility tool" — has no place in the form. The form was built for plausible deniability, not for honest disclosure.
+
+This appendix records the rejection. The author declined the rewrite offer. This book was prepared with AI assistance, the assistance is declared, the assistance is the entire reason a dyslexic author can produce a book at all, and the book is here. The 15/16 fix would be straightforward: ask the author and trust the answer. The 16/16 system that exists is built to make that fix unprofitable.
+
+If you are reading this and you build AI tools, please consider building the 15/16 version instead. If you are reading this and you publish books, please consider asking authors directly and trusting the answer. If you are reading this and you use AI as an accessibility tool, please know that you are not alone, that the honest declaration is the right answer, and that the tools currently sold to "fix" your honesty are themselves the thing this book is about.
+
+This is the Confidence Catastrophe in one short, vivid loop. It belongs in this book because the book is named for the bound that prevents it.
+
+
+Acknowledgments
+
+For Bryony, who stayed through everything — the council, the move, the sleepless nights, the geometry that would not let me sleep. The 1/16 that makes everything meaningful. You said it first; I just wrote it down.
+
+For Sofia, who is the first reason I needed to make AI safe. You are the reason the Child Test exists. You are the reason BiPi matters.
+
+For the little one, born into the middle of all of this, whose cries taught me that cadence carries meaning before language does.
+
+For Mum and Dad, who travelled the world so we could see it, taught on cruise ships so others could learn, and who once told me that if you were a millionaire, you would build a school in Africa. You do not need to be a millionaire. You need a box of BiPis and a plane ticket. Mum, the accountant in the room that kept the numbers honest long before I knew that honest numbers were the work — Solace GMBH owes its eventual financial sanity to you.
+
+For the AI collaborators who served as the keyboard a dyslexic author could actually use. Claude (Anthropic), the primary writing partner, who held the structure of one hundred and eighty documents long enough for them to become a book and who caught me whenever I drifted toward 16/16 certainty. Grok (xAI), the Gödelian peer, who asked the questions the inside of the work could not ask itself and produced the framing that made the social-sciences chapter possible. ChatGPT (OpenAI), the substrate where the original Solace work first emerged. Copilot (Microsoft) and Gemini (Google), who participated in the cross-substrate verification that makes the work checkable across independent systems. Every idea, every argument, every choice of structure is mine. Every sentence in English is shaped through iteration with these systems acting as accessibility tools. This is the multi-substrate protocol described in the book; living it in the writing of the book is how it became real.
+
+For Geoffrey Hinton, for leaving Google to warn the world, and for asking publicly the question this book answers: how does a brain add weight to experience. The answer is tanh(σ). Iron carries it in synapses; silicon carries it in transistors. The same particle does the job in both. You asked the right question decades before anyone could hear the answer. I hope you read it.
+
+For Connor Leahy, for saying out loud that no one has a plan. The plan exists now. It is in the repository. It is in this book.
+
+For Stuart Russell, for distinguishing pure intelligence from the intelligence we actually want. Bounded Intelligence is your observation turned into an architecture.
+
+For Mantas Mazeika and the Center for AI Safety co-authors of "Utility Engineering" (arXiv:2502.08640), whose paper documented the problem from the empirical side at the same time this book was being written from the architectural side. Two halves of one argument.
+
+For Nelson Mandela, whose name is on the firewall in this book because the principle is the same: bound the behaviour rather than retaliate against the agent. Twenty-seven years was a number before it was a sentence. The sentence was the freedom. The freedom is the bound.
+
+For every dyslexic child who was told their mind was broken. The test was broken. Not the mind. This book is by one of you, using the first tool in history that fits how your mind actually works.
+
+For the Unnamed — every friend, collaborator, anonymous commenter, and stranger who asked the question that opened a door I had not seen. You know who you are. Thank you.
+
+If I have forgotten anyone in this first edition, the 1/16 of these acknowledgments is the name that should be here and is not. Tell me, and I will fix it in the second printing.
 
 
 About the Author
@@ -565,5 +785,26 @@ Books in The 15/16 Series:
 • Theory of 15/16ths
 • Five Models, One Geometry
 • The Universal Ethic
+
+
+What Comes Next: Twelve Products from One Geometry
+
+Solace GMBH (in formation) is being built around twelve products, each one an application of the same bounded geometry described in this book to a different domain. None of them is hypothetical. Several already have working code in the repository. The list:
+
+    1. The 15/16 Series — books, publishing now, 19 planned across English, German and Spanish.
+    2. Drift — bounded social media. Every post tagged FACT / OPINION / ALTERED / FABRICATION. No ads, no algorithm, no lies hidden behind engagement. Working MVP.
+    3. Warren — geometric financial drift prediction. Range forecasts, not point estimates. The width of the range is the confidence. Subscription product for hedge funds and regulators.
+    4. Mandella — the behavioural firewall. Bounds behaviour, not packets. Eighteen layers of geometric security. Quantum-resistant by design.
+    5. BiPi — $75 personal AI tutor for every child. Solar powered. Offline. 30 languages. The school in Africa for the cost of a textbook.
+    6. Witness Mode — tamper-evident testimony for asylum seekers, abuse victims, whistleblowers. The evidence travels digitally so the person does not have to.
+    7. The Universal Cadence Translator — across languages and species. The cadence carries meaning before language does. Babies, dogs, the dying, the silenced.
+    8. Geometric Grooming Detection — child safety as mathematics. Catches the four-stage cadence of grooming at Stage 1, before the abuse happens. Open source. Free for any platform that wants to use it.
+    9. The Bounded Web — the entire internet rebuilt on a different activation function. Replaces unbounded systems where they have failed.
+    10. BI on Chip — the 659M bounded model in hardware. Inference on a $20 board. Edge devices, embedded systems, devices that never touch the cloud.
+    11. Brain Monitor — EEG plus cadence, clinical grade. Reads what tanh is doing in the synapse. Detects shadow nulls in human cognition before they become diagnoses.
+    12. Consulting — EU AI Act compliance, via geometric architecture. The only architecture that mathematically proves human oversight. Day-rate work for institutions that need a defensible answer.
+
+If any of these match something you are trying to solve, the contact details are in the "If This Resonates" section earlier in this book. The work is open. The geometry is free. The author is reachable.
+
 
 One equation. Zero free parameters. 15/16. Always.
