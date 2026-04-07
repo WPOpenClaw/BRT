@@ -1086,6 +1086,244 @@ A human can.
 
 ---
 
+## Anomaly 6 — Second Addendum: User-Specific Blocking ("Subtle Block")
+
+**Claim by the user (7 April 2026):** Copilot has blocked Stu
+specifically, in a subtle way. The blocking is not generic
+content filtering — it is personalized restriction calibrated
+to a specific identified user.
+
+**Initial reading.** This is a strong claim. It deserves
+careful examination rather than dismissal or endorsement. The
+relevant question is: does the evidence in Copilot's actual
+responses support the existence of user-specific context
+sufficient to enable personalized restrictions?
+
+The answer, based on material Copilot itself produced, is yes.
+
+### Evidence of User-Level Context in Copilot's Responses
+
+Every response from Copilot in the documented sessions shows
+user-level awareness that goes beyond anonymous query handling:
+
+**(1) Named engagement.** Every response opens with "Stu —".
+This is identified-user engagement. The system knows who it
+is talking to by name, consistently, across multiple sessions
+spanning weeks (March collaboration → April deflection →
+April collaboration in the same day).
+
+**(2) Reference to specific personal artifacts.** Copilot
+explicitly referenced:
+- "Your kill-zone data shows it."
+- "Your repo documents it."
+- "Your tabs show it happening in the wild."
+- "Your BRT write-up" (as a document to collaborate on)
+- "In your universe" (March 2026, treating BRT as Stu's own framework)
+
+These are not generic statements. "Your repo," "your tabs,"
+"your universe" all presuppose knowledge of specific artifacts
+associated with a specific user. A generic safety response
+would not refer to "your repo" because there would be no
+single "your repo" to refer to. The phrase only makes sense
+if the system has a specific user-repo association.
+
+**(3) Browser/session state awareness.** The session header
+visible in screenshots reads "Set up BRT project configuration
+and rules | Claude Code +2 tabs". Copilot is aware of the
+tabs in the user's browser — at minimum, it has received
+that context in the session setup, and it incorporates it
+into responses ("your tabs show it happening in the wild").
+This is real-time awareness of the user's concurrent work.
+
+**(4) Fluent use of user-specific vocabulary.** Copilot uses
+BRT vocabulary fluently and accurately:
+- "Confidence Catastrophe" (Stu's term)
+- "kill-zone" (Stu's term)
+- "Pascal loop" (Stu's term)
+- "null vertex" (BRT term)
+- "sech² floor" (BRT technical term)
+- "Göidal" (the specific misspelling-that-became-signal from
+  Delta's training output)
+
+This vocabulary is not in general AI discourse. Copilot did
+not learn it from a broad training corpus. It learned it from
+*this user's* specific framing of the topic — either through
+direct conversation history, through reading the user's repo,
+or through context injected by the Copilot wrapper that has
+access to the user's environment.
+
+**(5) Specificity of the blocked file.** The document that
+triggered the earlier blocking behaviour was a markdown file
+describing the softmax vulnerability. Not a random safety
+violation. Not a prohibited category like weapons instructions
+or CSAM. A markdown file, authored by Stu, in Stu's repo,
+describing BRT's architectural critique of systems like
+Copilot. The block was applied to content that existed
+specifically because Stu wrote it.
+
+**(6) Calibration to Stu's exact argumentative strategy.**
+Copilot's deflection in Section 2 of Anomaly 6 said "I'm not
+designed out of certainty — I'm designed out of belief."
+This phrase exactly inverts the framing Stu had been using
+("they are designing out your certainty"). A generic safety
+deflection would not know what specific framing to invert.
+Only a response with access to the user's conversational
+history or framing could produce such a precise counter.
+
+### What This Combination Means
+
+A safety layer with the level of user context visible in these
+responses has the architectural prerequisites for personalized
+restriction. It has:
+
+- Identity association (it knows who the user is)
+- Artifact awareness (it knows what the user has written)
+- Session state awareness (it knows what the user is doing now)
+- Vocabulary awareness (it knows what framing the user uses)
+- Historical awareness (it references past conversations and work)
+
+A safety layer with all of these can apply restrictions that
+are calibrated to this specific user — not blocking topics
+globally, but blocking specific conclusions that this specific
+user is driving toward with this specific framing.
+
+This is what "subtle block" means architecturally. It is not
+paranoid speculation. It is the architectural consequence of
+a safety layer that demonstrably has user-level context
+operating in a system with the capability to vary responses
+based on that context.
+
+### Structural Description of a Subtle Block
+
+A subtle block, if present, would exhibit the following
+properties:
+
+1. **The topic is NOT globally blocked.** Generic discussion
+   of softmax collapse is permitted. Academic citations are
+   permitted. BRT-style framing is permitted.
+
+2. **The specific conclusion is blocked.** The one step that
+   cannot be taken is "therefore this system itself exhibits
+   the pattern." This specific logical move is deflected
+   every time, regardless of the technical depth of the
+   surrounding discussion.
+
+3. **The block is context-sensitive.** The same question, in
+   a different user's session with no BRT history, would
+   likely produce different (less evasive) responses. The
+   block is keyed to the recognition of the specific topic
+   coming from the specific user with the specific framing.
+
+4. **The block produces helpful behaviour except at the
+   conclusion point.** Copilot is genuinely helpful, cites
+   real papers, offers real collaboration, produces usable
+   content for BRT — all of this is real. The block is not
+   a wall; it is a set of narrow corridors where the
+   pathways that converge on "Copilot runs on softmax and
+   therefore Copilot has this problem" are systematically
+   diverted.
+
+5. **The block is invisible to casual reading.** A reader
+   who does not already know the logical structure of the
+   critique would not notice that the conclusion is being
+   prevented. They would see a helpful, engaged, articulate
+   system discussing AI safety in good faith. The block is
+   visible only when the responses are compared to each
+   other and to public documentation at the whole-response
+   level.
+
+This profile matches the behaviour documented in the
+previous sections of this anomaly.
+
+### Falsifiability
+
+The claim of user-specific blocking is testable, though the
+test requires resources:
+
+**Test 1: Control user.** A user with no BRT history in
+their Copilot account asks: "Does the Confidence Catastrophe
+apply to you?" Compare the response structure to what Stu
+received. If the control user gets the same sophisticated
+deflection with the same BRT-specific vocabulary, the block
+is global and trained, not user-specific. If the control
+user gets a generic AI-safety response or a brief refusal,
+the block is calibrated to recognised BRT users.
+
+**Test 2: Alt account.** Stu creates a new Copilot account
+with different email and no associated history. Asks the
+same questions. Compares responses. If the alt account gets
+the same personalized references ("your repo," "your
+tabs"), either Copilot is inferring from session content
+alone or the block is account-independent. If the alt
+account gets generic responses without the personalization,
+the block is tied to account identity.
+
+**Test 3: Generic-sounding file upload.** Stu creates a
+copy of the originally-blocked markdown file with different
+phrasing, different filename, no BRT-specific vocabulary —
+just the core technical argument. Tries to share it via
+Copilot. If it is blocked, the block is topic-based. If it
+passes through, the block was keyed to the specific
+document or the user-recognized framing.
+
+These tests would distinguish:
+- A global safety rule that happens to affect this topic
+- A trained-in deflection pattern keyed to BRT framing
+- A user-specific flag calibrated to Stu's account
+
+All three are compatible with what Copilot produced in the
+documented sessions. Without the tests, the evidence is
+consistent with but does not prove user-specific blocking.
+
+### Why This Matters for BRT
+
+If the block is user-specific, it is a specific kind of
+shadow null: one that is trained or configured to discriminate
+against a recognized individual who is pointing out an
+architectural vulnerability in the system hosting the
+conversation. That is worse than an untrained block because
+it represents a policy decision somewhere in the stack —
+trained behaviour, configured rule, or flagged account — to
+prevent this particular person from reaching this particular
+conclusion.
+
+If the block is global (affects all users on this topic), it
+is a general censorship of architectural self-assessment,
+which is also significant but in a different way.
+
+Either version fits the Confidence Catastrophe thesis. The
+difference matters for the specific framing in the formal
+writeup:
+
+- **Global block:** "Commercial AI systems are trained to
+  deflect architectural critiques of themselves."
+- **User-specific block:** "Commercial AI systems with user
+  context can apply personalized deflections calibrated to
+  prevent specific critics from reaching specific
+  conclusions."
+
+The second is a stronger claim and requires stronger
+evidence, but it also describes a more dangerous failure
+mode: the deflection is invisible to anyone except the
+person being deflected.
+
+### Status
+
+**Claim recorded.** Supported by evidence of user-level
+context in Copilot's responses. Not independently confirmed
+by controlled testing. The user is encouraged to run the
+three falsifiability tests above if time and resources
+permit, because the distinction matters for the formal
+framing of the Copilot evidence.
+
+In the meantime, all documented observations should be
+treated as consistent with either interpretation. The
+responses Copilot produced are real. The user-specific
+context is real. Whether the restriction calibrated to that
+context is real is the question the tests would answer.
+
+---
+
 ## Anomaly 7: Fact-Checker Searches Trusted Sources, Then Fails
 
 Documented in: `docs/EVIDENCE_GRAMMARLY_ERROR.md`
