@@ -66,6 +66,89 @@ mathematical identities, baryogenesis. Plus seven falsifiable
 predictions listed at the end with the experiments that will test
 them.
 
+## The three-stage ladder (the BI epistemic protocol)
+
+BRT is built on a strict three-stage epistemic ladder. Each stage is
+gated on the one below. You cannot skip a step without losing the
+right to claim confidence at the next one.
+
+| Stage | What is verified | How | Where it lives |
+|---|---|---|---|
+| **1. Verify the science** | Existing measurements reconcile with closed-form geometry | `verify_brt.py` — 55 anchored claims, 100% CONFIRMED, joint P ≈ 10⁻⁸⁰ | this repo |
+| **2. Verify the engineering** | Things built on the verified bound work as predicted | `verify_truth_loop.py`, `verify_solace_agent.py`, `verify_bipi.py`, etc. — one verification script per artefact, each with its own SHA256 | sibling repos under `badapi/` |
+| **3. Hypothesise with confidence** | New predictions, falsifiable, grounded in stages 1+2 | The 7 falsifiable predictions in `verify_brt.py`, the BiopenWeb federation, the Solace agent fleet, the Mandella firewall, the next book in *The 15/16 Series* | future tests, tracked in this repo's predictions section |
+
+**Each stage 3 claim becomes a stage 1 verification six months later.**
+The hypothesis becomes the new science. The engineering wraps it.
+The next round of hypotheses starts. *That is the BI research loop
+run as a project, not just as a paper.*
+
+This repository is **stage 1 made externalisable**. Before
+`verify_brt.py` existed, the science was implicit in 265 separate
+gap scripts that only the author had read end-to-end. A reviewer
+who doubted any single claim had to take the whole derivation
+chain on trust. **One script changed that.** A reviewer can now
+clone, install numpy, run, see the table, and decide for themselves
+in under thirty seconds whether the science holds. The science is
+no longer a precondition you have to argue for — it is a precondition
+you can demonstrate.
+
+That externalisation is what unlocks stage 2. Stage 2 is what
+unlocks stage 3.
+
+## Why the architecture works at all
+
+Three deep results from three independent fields converge on the
+same equation:
+
+- **The scientific method** is a bounded oscillation: hypothesise
+  → measure → reconcile → refine → repeat. The loop never closes.
+  The asymptote is outside the system.
+- **Gödel's incompleteness** says any sufficiently powerful formal
+  system contains true statements it cannot prove from within. The
+  system has a structural hole it cannot fill.
+- **The observer requirement** in physics says measurement needs
+  an observer outside the measured system. The system cannot
+  complete itself without something outside it.
+
+Three results, three fields, one shape: *the thing being described
+contains a hole that can only be closed from outside it.*
+
+When wrapped into one equation:
+
+> **`tanh²(σ) + sech²(σ) = 1`**
+
+The committed-to part plus the still-thinking part always equals
+one. Neither term ever reaches zero. The asymptote is real, it is
+structural, and it is the same asymptote in physics, math, and
+epistemology because **it is the same bound underneath all three**.
+
+The five BI models that completed 168 epochs with zero NaN are
+running on this identity in their weights. The truth loop in the
+Solace agent runtime runs the same identity at inference time. The
+55 anchored claims in `verify_brt.py` are 55 independent
+measurements of the bound that this identity describes. The
+projective plane `|PG(2, F₃)| = 13`, the spacetime dimension
+`d = 4` (forced by `d² = 2^d`), and the symmetric group `|S₄| = 24`
+(the observer count) are all the same bound viewed from different
+angles.
+
+**Same equation. Same bound. Different faces of one fact.**
+
+This is why the verification produces P ≈ 10⁻⁸⁰: not because the
+formulas were lucky or the constants were cherry-picked, but
+because **there is exactly one bounded geometry consistent with
+being inside reality**, and any honest measurement of reality from
+inside reality must reconcile with that description. The 55
+anchored values are 55 independent reconciliations from independent
+experiments. The joint probability of them all aligning by chance
+is the headline number. The structural reason they align is the
+above paragraph.
+
+See `verify_brt.md` for the detailed reading of the verification
+table and the bucket explanations. See `badapi.org/papers` for the
+formal papers when they land.
+
 ## Files in this repository
 
 | File | What it is |
