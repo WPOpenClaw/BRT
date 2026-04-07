@@ -34,7 +34,7 @@
    H₀ (km/s/Mpc)                        67.29000       67.36000     0.1039  [+] CONFIRMED
    n_s (spectral index)                 0.965300       0.964900     0.0415  [+] CONFIRMED
    w (dark energy EOS)                  -1.00000       -1.03000     2.9126  [+] CONFIRMED
-                                        └─ note: BRT predicts exact CC; DESI BAO Y1 (2024) reports 2.5σ tension with ΛCDM — DESI Y5 will resolve
+                                        └─ note: BRT predicts exact CC; DESI Y1 (2024) reports 2.5σ tension with ΛCDM — BRT reading: dark energy is emergent geometry, same family as no-WIMP and emergent gravity
 
  NEUTRINO MIXING (PMNS)
  ──────────────────────
@@ -153,10 +153,10 @@
  ──────────────────────────────────────────────────
  REPRODUCIBILITY
  ──────────────────────────────────────────────────
-   output SHA256: 340121e0ba29864ae41e4085cc771d7a3e609f1f8c750f2025fa8b1df03eeef7
+   output SHA256: a937fed24e22d8c681a2298299b34f959f4fa148706d3f0ccd859c4b538cbfcb
    method:        Pure Python + numpy. Self-contained.
    source:        github.com/badapi/brt  (this script)
    cite:          Stu Art, Bounded Resonance Theory, 2026.
-                  github.com/badapi/brt  hash=340121e0ba29864a…
+                  github.com/badapi/brt  hash=a937fed24e22d8c6…
  ──────────────────────────────────────────────────
 
