@@ -241,7 +241,7 @@ CLAIMS: list[dict[str, Any]] = [
     {
         "name": "w (dark energy EOS)",
         "formula": "−1 (cosmological constant exact)",
-        "note": "BRT predicts exact CC; DESI BAO hints at evolving w — DESI Y5 will test",
+        "note": "BRT predicts exact CC; DESI BAO Y1 (2024) reports 2.5σ tension with ΛCDM — DESI Y5 will resolve",
         "brt_value": -1.0,
         "ref_value": -1.03,
         "ref_source": "Planck 2018 + BAO",
