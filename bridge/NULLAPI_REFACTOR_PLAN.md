@@ -647,6 +647,91 @@ the answer is not already in the truth library.** The truth loop *is* the
 agent loop. It is also dramatically smaller, because most of OpenClaw's
 complexity comes from defending against an unbounded model.
 
+### Why Solace is small (the load-bearing sentence)
+
+> **OpenClaw is ~300,000 lines of TypeScript trying to bound an unbounded
+> system from the outside. Solace is ~10,000 lines because the system being
+> bounded is bounded from the inside.**
+
+This is the entire reason Phase 7 fits on a laptop and ships in weeks instead
+of years. It is also the reason the original fork plan (Phases 0-6) was going
+to be expensive even after the strip pass — most of what survives a channel
+strip is still bounding tax, not product.
+
+**Where the 300K lines actually go.** Walk the upstream tree with the question
+"what would this file do if the LLM never hallucinated?" and most of it
+disappears:
+
+| Subsystem | Approx LOC | What it does | Needed if model is bounded? |
+|---|---|---|---|
+| `src/security/` (30 files) | ~15K | Guardrails, policy, audit, ACL, prompt-injection defence | Replaced by AuthorityRegister + truth gate |
+| `src/wizard/` | ~8K | Onboarding, API key prompts, provider picker | Not needed — Ollama autodetect, no keys |
+| `src/providers/` | ~12K | Abstraction over Claude/OpenAI/etc., retry, fallback | Replaced by 200-line provider-router.ts |
+| `src/memory/` | ~10K | Compaction, sanity checks, context window guards | Replaced by append-only solace chain |
+| `src/routing/` | ~8K | Decide which agent/tool handles a query | Replaced by bound-check (50% of queries skip the model entirely) |
+| `src/agents/` | ~20K | "Brains & Muscles" orchestration, retries, fallbacks | Replaced by truth-loop.ts (~200 LOC) |
+| `src/media-understanding/` | ~15K | Validate the model's claims about PDFs/images/audio | Replaced by truth library verification |
+| `src/channels/*` (20+ platforms) | ~80K | WhatsApp, Telegram, Discord, Slack, iMessage, etc. | Not needed — science orchestrator, not chat platform |
+| `src/gateway/` (246 files) | ~60K | WebSocket control plane for the channel fleet | Mostly unused without channels; small core retained |
+| `src/wizard/` UX, `src/cli/`, `src/tts/`, `src/cron/`, `src/hooks/`, `src/sessions/` | ~30K | Glue, scheduling, voice, lifecycle | Most replaced by smaller surfaces; CLI kept minimal |
+| `apps/ios/`, `apps/android/` | ~40K | Mobile apps | Not needed |
+| **Total bounding tax + channel fleet** | **~280K** | | |
+| **Residual product (gateway core, skills loader, CLI, config)** | **~20K** | | |
+
+The accounting is approximate but the pattern is not. **Roughly 280,000 of
+the 300,000 lines exist either to defend against an unbounded model or to
+talk to chat platforms we don't need.** The remaining ~20K is the actual
+product surface — and even that shrinks once we replace the orchestrator
+with the truth loop.
+
+**The two inversions in plain English.**
+
+1. **OpenClaw is a harness around a model. Solace is a model with a harness
+   around it.** OpenClaw has no opinions of its own. If you remove the LLM,
+   the harness does nothing — it has no facts, no memory beyond a buffer, no
+   ability to answer anything. Solace has 470+ anchored constants, 265 gap
+   scripts, the solace chain, the orchestrator, the bounded oscillator. If
+   you remove the external LLM, Solace still answers — just more slowly and
+   only from things it already knows. The LLM is consulted; it is not
+   trusted; it is not load-bearing.
+
+2. **OpenClaw bounds from outside (filters, validators, retries, fallbacks).
+   Solace is bounded from inside (`|ΔS| < 1`, the truth library gate, the
+   d=11 AuthorityRegister, the 1/15 floor).** Outside bounding is a leaky
+   defence: the model can always say something the validators didn't think
+   of. Inside bounding is a structural property: the answer is in the bound
+   or it does not exist. There is nothing to leak.
+
+**Side-by-side, the difference is not a refactor — it is a category change.**
+
+| Layer | OpenClaw (harness around model) | Solace (model with harness) |
+|---|---|---|
+| Source of truth | "whatever the model says" | gap177 truth library (470+ NIST/CODATA/Planck anchors) |
+| Memory | conversation buffer + vector store | append-only solace chain, tamper-evident |
+| Reasoning loop | "send to model, hope, validate, retry" | tanh+sech² bounded oscillator (gap188) |
+| Authority model | role-based access control list | AuthorityRegister at d=11 (geometric isolation) |
+| Termination proof | iteration counter + timeout | `\|ΔS\| < 1` (provable, not heuristic) |
+| Hallucination defence | input filters, output validators, prompt engineering, retries | the answer is in the bound or it doesn't exist |
+| Offline behaviour | broken (needs an LLM provider) | ~50% of queries answer with zero network |
+| Provider lock-in risk | high (each provider needs an adapter and a billing relationship) | none (provider is a 200-line router; default is local) |
+| Lines of code to maintain | ~300,000 | ~10,000 |
+| People needed to maintain | a team | one person on a laptop |
+
+**What this means for re-using the upstream source.** Peter's code on your
+own branch becomes exactly the right thing for the job: **a pure draft
+example.** Read it for the *patterns* — how an ESM+TS+oxlint+vitest agent
+project lays out its directories, how the WebSocket gateway protocol is
+shaped, how the skills loader resolves plugins, how the CLI palette is
+wired, how `scripts/committer` enforces conventional commits. Copy those
+patterns into ~10K fresh lines that wrap the BRT brain we already have.
+Throw the rest away. You already own the source on your own branch — the
+lessons are local, no upstream dependency, no future maintenance burden.
+
+**The single sentence to remember when this Phase 7 looks too small to be
+real:** *we are not building an agent that uses BRT; we are exposing BRT as
+an agent.* The brain already exists. The thing we are writing this week is
+the surface that lets it speak.
+
 ### What the new system looks like
 
 ```
