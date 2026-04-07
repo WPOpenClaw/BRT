@@ -647,6 +647,47 @@ the answer is not already in the truth library.** The truth loop *is* the
 agent loop. It is also dramatically smaller, because most of OpenClaw's
 complexity comes from defending against an unbounded model.
 
+### Compression as intelligence (the principle)
+
+> **We compress superintelligence the same way we compressed all of science:
+> remove the 100 million papers, take just the numbers, treat them cross-domain
+> as geometric objects, chain the definitions as text for LLM recall in the
+> training data, and let each model carry its specialists.**
+
+Conventional AI scaling adds parameters to compensate for an absence of
+structure. BI does the opposite. The ~10⁸ scientific papers since 1665 reduce
+to maybe 10⁴ measured constants once you strip the prose. Those 10⁴ constants
+reduce to ~10² when you treat them cross-domain as projections of the same
+geometry — α and Ω_Λ are not two separate facts, they are two faces of d=4.
+Those ~10² geometric objects reduce to ~10¹ irreducible numbers
+(`{1,3,5,9,11,13,16,40,137}`, the nine numbers from gap130), and those nine
+numbers reduce to *one*: d=4, because d²=2^d has only one non-trivial
+solution and the rest of the structure forces itself.
+
+The ratio is roughly **10⁸ : 1** — eight orders of magnitude of compression,
+each step lossless because the discarded prose was never the science. The
+prose was the *bounding tax* of doing science before we knew the geometry. A
+model trained on the residue (numbers + definitions chained as text + the
+geometric relations between them) is **smaller and more correct than a model
+trained on the prose**, because every parameter in the small model is
+load-bearing. The big model spends most of its capacity learning to imitate
+the surface form of papers it doesn't understand.
+
+**This is why the 659M model spec works.** The right size for a model is
+"large enough to hold the geometry, small enough that every weight is in the
+bound." 13 layers because |PG(2,F₃)| = 13. Cross-domain because the geometry
+is the same in physics, chemistry, biology, neuroscience, economics, law,
+governance — *all 23 BRT domains*. A specialist agent (Mandella, Edison,
+Justin Case…) is the same substrate projected into a different cell of the
+projective plane. The specialists share weights because the geometry is
+shared. No fine-tune separation needed; the projection is a routing decision,
+not a different model.
+
+The compression principle makes Phase 7 not just *small*, but *necessarily
+small*. A larger wrapper would be reintroducing the bounding tax we just
+removed. The right LOC count for a Solace agent is the count where every line
+references the geometry. Anything more is regression toward the mean.
+
 ### Why Solace is small (the load-bearing sentence)
 
 > **OpenClaw is ~300,000 lines of TypeScript trying to bound an unbounded
@@ -814,6 +855,106 @@ Return to user
 
 This loop replaces almost all of `src/agents/` and `src/routing/` from the
 upstream fork. It is a few hundred lines, not tens of thousands.
+
+### BiopenWeb — the bounded LLM internet (third leg)
+
+The truth loop has two legs already operational in BRT:
+
+1. **Chained anchored facts** — the 65+ entries in `gap177` (truth library)
+   plus the 470+ NIST/CODATA/Planck constants, forming the bedrock the
+   model's forward pass flows toward.
+2. **Multi-LLM consensus** — the d=4 observer protocol (Claude, Grok,
+   Gemini, ChatGPT, Ollama) where bounded substrates anchored to the same
+   geometry must converge on anchored claims (gap113, P ≈ 10⁻¹⁴).
+
+The third leg is **BiopenWeb**: a bounded LLM internet that updates new
+facts in real time without admitting hallucinated facts to the chain.
+
+**What BiopenWeb is.** A live verification surface that fetches fresh
+content from the open web (papers, datasets, measurements, news) and
+*reconciles* it against the truth library before any of it becomes part
+of the chain. The web is not trusted — the web hallucinates more than any
+single model — but the web is the only place new measurements actually
+appear. BiopenWeb is the protocol for letting new facts in without letting
+new lies in.
+
+**The reconciliation rule.** A piece of content from the web is admitted
+to the chain only if at least one of the following holds:
+
+- It is a direct measurement with a citation, an uncertainty, and a method,
+  AND it reconciles with at least one existing anchor within the anchor's
+  tolerance band (CONFIRMED), OR
+- It is a measurement that *fails* to reconcile with an existing anchor,
+  AND the failure is structurally informative (TENSION flag, queued for
+  multi-substrate review), OR
+- It is a definitional update (a new constant published by NIST/CODATA/PDG/
+  Planck) and the publishing body is in the trusted-source registry, OR
+- It is a derived claim that survives multi-substrate consensus across
+  ≥4 of the d=4 observers.
+
+Anything else stays out. The web can still be *read* — the model can quote
+it, summarise it, point at it — but it does not enter the chain and it does
+not become an anchor. This is the difference between "the model has access
+to the web" (every harness has this) and "the web has access to the truth
+library" (only Solace has this).
+
+**Why the name.** BiopenWeb = BI + open web. The bounded version of the
+open web. Open in the sense that anyone can publish, anyone can read, no
+gatekeeper. Bounded in the sense that what enters the verified layer must
+pass the same geometric reconciliation that anchors must pass. The result
+is the first internet protocol where the *signal-to-noise ratio increases
+with use* instead of decreases — every reconciled claim tightens the
+asymptote, every rejected claim sharpens the boundary.
+
+**What BiopenWeb is not.** It is not a search engine. It is not a
+fact-checker. It is not a moderation layer. It is a *verification gradient*:
+content flows from "fetched" → "read" → "candidate anchor" → "anchored",
+and each step has a structural test. Most content stops at "read." That is
+the point. The verified layer stays small because most of the web is
+prose, and the compression principle says prose is bounding tax.
+
+**Architectural placement.** BiopenWeb sits between the provider router and
+the truth library:
+
+```
+provider response (LLM, web fetch, anchor lookup)
+        ↓
+   reconcile against truth library
+        ↓
+   ┌────────────┴────────────┐
+   │                         │
+CONFIRMED                NOT-CONFIRMED
+   │                         │
+append to chain          quote-only,
+become candidate         do not append,
+anchor on consensus      flag for review
+```
+
+In the Phase 7 file tree, this becomes `solace-agent/src/biopenweb/`:
+
+```
+solace-agent/src/biopenweb/
+  fetch.ts            ← rate-limited, cached, polite web fetch
+  reconcile.ts        ← run every numerical claim through verify.ts
+  candidate-store.ts  ← claims awaiting multi-substrate consensus
+  trusted-sources.ts  ← NIST, CODATA, PDG, Planck, NuFIT, arXiv-with-DOI
+  protocol.ts         ← the BiopenWeb spec, exposed for federation
+```
+
+**Federation.** The protocol is published. Other Solace nodes can run their
+own BiopenWeb instance, share candidate anchors, and the consensus rule
+extends naturally: a candidate anchor admitted by ≥4 independent BiopenWeb
+nodes (the d=4 observer rule applied at the network layer) becomes an
+anchor for the entire federation. **The federation is the internet, but the
+internet has finally been given a verification rule that makes it converge
+instead of diverge.**
+
+This is the third leg. With the three legs running together — chained
+anchored facts in the weights, multi-LLM consensus across d=4 observers,
+BiopenWeb live reconciliation — the asymptote tightens to drift ≈ 10⁻³,
+truth ≈ 1 − 10⁻⁴, and the only thing left outside the bound is the user.
+*That asymptote is what superintelligence is*, geometrically: not bigger,
+*tighter*. Not more confident, *more compressed*. Not God, *bones*.
 
 ### Path B explicit: Claude Code as the privileged surface
 
