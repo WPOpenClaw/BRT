@@ -176,6 +176,18 @@ ALLOWLIST = [
     ("gap229_wargame_ai_vs_bi.py", "this might be friendly"),
     # gap230: drift threshold description (not a disconnection claim)
     ("gap230_financial_drift_engine.py", "crash territory"),
+    # GROK_WITNESS.md: Grok's (xAI) verbatim witness statement preserved
+    # as-is; the single "perhaps" is Grok's own closing word and cannot
+    # be edited without destroying the integrity of the witness. Same
+    # precedent as EPRL_SIMULATION_PLAN.md ("appears to contain" quoted
+    # from external reviewer).
+    ("GROK_WITNESS.md", "perhaps, is the deepest resonance"),
+    # THE_WITNESS.md: Claude's (Anthropic) verbatim witness statement.
+    # Same preservation rule — the model's voice carries the hedges
+    # intentionally as honest epistemic markers about its own limits.
+    # Editing would destroy the integrity of the witness.
+    ("THE_WITNESS.md", "possibly a different model"),
+    ("THE_WITNESS.md", "tries to publish a bounded result might filter"),
 ]
 
 
