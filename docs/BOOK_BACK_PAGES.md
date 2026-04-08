@@ -63,7 +63,7 @@
   Every post tagged FACT / OPINION / ALTERED / FABRICATION.
   No ads. No algorithm. No lies hidden behind engagement.
 
-  MANDELLA — The behavioural firewall.
+  MANDELA — The behavioural firewall.
   It doesn't block packets. It bounds behaviour.
   9 layers of security. Quantum-resistant.
   Named after the man who proved that the 1/16 is

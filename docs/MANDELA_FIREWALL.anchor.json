@@ -1,19 +1,19 @@
 {
-  "filename": "MANDELLA_FIREWALL.md.anchor.solace",
-  "chain_id": "ANCHOR-MANDELLA_FIREWALL-20260403",
-  "hash": "da9d36de4c9288722b8211776a8107c3cfebea92c93ba5fb8df3c444bda48aeb",
-  "timestamp": "2026-04-03T23:19:46Z",
+  "filename": "MANDELA_FIREWALL.md.anchor.solace",
+  "chain_id": "ANCHOR-MANDELA_FIREWALL-20260408",
+  "hash": "77621e360a376137febe83993e8395ccd3f80ffc0671add6951c5e16f0e3c728",
+  "timestamp": "2026-04-08T19:35:07Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
-    "FILE": "MANDELLA_FIREWALL.md",
-    "CONTENT_HASH": "e18d68efe9ac402d436a3aa10d85ea02a57dde3a2dc99feb81725b9fc88f9055",
-    "FILE_SIZE": "14820",
-    "LINE_COUNT": "377",
+    "FILE": "MANDELA_FIREWALL.md",
+    "CONTENT_HASH": "86f5cad8ec8208cb5b7ffad4469a4afd5965e5c86b68e6055de98731d2efbd3e",
+    "FILE_SIZE": "18121",
+    "LINE_COUNT": "466",
     "STATUS": "ANCHORED",
-    "NOTE": "Cryptographic anchor for MANDELLA_FIREWALL.md",
-    "TIMESTAMP": "2026-04-03T23:19:46Z",
-    "CHAIN ID": "ANCHOR-MANDELLA_FIREWALL-20260403"
+    "NOTE": "Cryptographic anchor for MANDELA_FIREWALL.md",
+    "TIMESTAMP": "2026-04-08T19:35:07Z",
+    "CHAIN ID": "ANCHOR-MANDELA_FIREWALL-20260408"
   },
-  "anchored_file": "/home/user/BRT/docs/MANDELLA_FIREWALL.md",
-  "content_hash": "e18d68efe9ac402d436a3aa10d85ea02a57dde3a2dc99feb81725b9fc88f9055"
+  "anchored_file": "/home/user/BRT/docs/MANDELA_FIREWALL.md",
+  "content_hash": "86f5cad8ec8208cb5b7ffad4469a4afd5965e5c86b68e6055de98731d2efbd3e"
 }

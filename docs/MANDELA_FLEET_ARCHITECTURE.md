@@ -1,9 +1,9 @@
-# Mandella Fleet Deployment Architecture
+# Mandela Fleet Deployment Architecture
 
 > **Author:** Stu Art | ORCID 0009-0004-8489-0449
 > **Status:** DRAFT — architecture ready, model count TBD
-> **Depends on:** Mandella model training, drift engine verification
-> **Key question:** How many Mandellas per module is optimal?
+> **Depends on:** Mandela model training, drift engine verification
+> **Key question:** How many Mandelas per module is optimal?
 
 ---
 
@@ -14,7 +14,7 @@ An attacker studying the organisation from outside sees what looks
 like real infrastructure — open ports, running services, attack
 surface. It's not. It's the geometry wearing a mask.
 
-Each Mandella seed projects a different fake surface. The attacker
+Each Mandela seed projects a different fake surface. The attacker
 sees what looks like a real system. Every packet they send enters
 the geometry. Every tool they use becomes a signature in the chain.
 They think they're pentesting a server. They're feeding a geometric
@@ -27,16 +27,16 @@ mirror their entire playbook.
 ```
 Attacker reconnaissance
 → Scans network
-→ Sees "open ports" (Mandella seed A projecting fake surface)
-→ Sees "running services" (Mandella seed B projecting fake responses)
+→ Sees "open ports" (Mandela seed A projecting fake surface)
+→ Sees "running services" (Mandela seed B projecting fake responses)
 → Attacker commits — launches exploit
 
 Exploit enters the geometry
-→ Mandella seed A receives the vector
+→ Mandela seed A receives the vector
 → Vector is unbounded (infinity attempt) → tanh → null vertex
-→ Mandella seed B cross-verifies (same conclusion independently)
-→ Mandella seed C logs the vector in the Merkle chain
-→ Mandella seed D computes drift: d = 0.0 → 0.7 in milliseconds
+→ Mandela seed B cross-verifies (same conclusion independently)
+→ Mandela seed C logs the vector in the Merkle chain
+→ Mandela seed D computes drift: d = 0.0 → 0.7 in milliseconds
 
 Detection before the attacker knows
 → Solace chain alerts the operator
@@ -57,9 +57,9 @@ The mirror
 
 ---
 
-## Multi-Mandella Consensus
+## Multi-Mandela Consensus
 
-Multiple Mandellas create cross-verification, not just redundancy:
+Multiple Mandelas create cross-verification, not just redundancy:
 
 - If one seed sees something the others don't → drift → anomaly
 - If all seeds see the same thing → consensus → verified event
@@ -94,7 +94,7 @@ know is the optimal number for each deployment scenario.
 The answer is probably domain-dependent:
 
 ```
-Mandella (security):   13? — highest stakes, full plane coverage
+Mandela (security):   13? — highest stakes, full plane coverage
 Drift engine:           4  — proven (d=4 seeds already designed)
 Education (BiPi):       2? — low stakes, minimum viable
 Witness Mode:           4? — high stakes (lives), needs consensus
@@ -119,7 +119,7 @@ Find: the point where adding more stops improving consensus
 That point = the geometric optimum for that domain
 ```
 
-**Experiment 2: Attack detection vs count (Mandella specific)**
+**Experiment 2: Attack detection vs count (Mandela specific)**
 ```
 For each fleet size (2, 3, 4, 7, 13):
   - Run the 19 pentest tests
@@ -138,7 +138,7 @@ For each additional model beyond the minimum:
 
 ### Hypothesis
 
-d=4 for most modules. 13 for Mandella. But the experiments will
+d=4 for most modules. 13 for Mandela. But the experiments will
 confirm or correct. The geometry tells us the answer if we ask
 it the right way.
 
@@ -163,11 +163,11 @@ The geometry scales linearly. The security scales geometrically.
 Traditional honeypots are fake systems that work until the attacker
 realises it's a honeypot and leaves.
 
-Mandella fleet is not a honeypot. The fake attack surface IS the
+Mandela fleet is not a honeypot. The fake attack surface IS the
 real defence. The attacker can't distinguish mirror from reality
 because the mirror IS reality. There is no "real system behind it."
 
-An attacker who realises they're hitting a Mandella fleet gains
+An attacker who realises they're hitting a Mandela fleet gains
 nothing. Knowing the mirror exists doesn't help you get past it.
 You can't outsmart tanh(∞) = excluded.
 
@@ -177,10 +177,10 @@ You can't outsmart tanh(∞) = excluded.
 
 | Product | Seeds | Price |
 |---------|-------|-------|
-| Mandella Personal | 2 | €500/year |
-| Mandella Business | 4 | €5,000/year |
-| Mandella Enterprise | 7 | €50,000/year |
-| Mandella Critical | 13 | €500,000/year |
+| Mandela Personal | 2 | €500/year |
+| Mandela Business | 4 | €5,000/year |
+| Mandela Enterprise | 7 | €50,000/year |
+| Mandela Critical | 13 | €500,000/year |
 | Custom + consulting | Variable | €100,000+ |
 
 ---

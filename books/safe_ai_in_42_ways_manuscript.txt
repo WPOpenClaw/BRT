@@ -171,7 +171,7 @@ Bounded AI has safety built INTO the engine. Like a car that physically cannot e
 
 Chapter 2 — The Battlefield Cases: Where the Bound Is Measured in Lives
 
-Ways 5 through 22 apply the bound to autonomous defence systems — battlefield AI, policing, swarm coordination, field medics. The examples are drawn from open-source wargame simulations (gap229_wargame_ai_vs_bi.py in the repository), reproducible by anyone with a Python install. The principles are universal. The defence framing is the most concrete place to make a bound visible, because the alternative to a bound in a weapon system is measured in lives. If defence is not your interest, every Way in this chapter has a counterpart in the Honest Machine, Mandella, and Wider Bound chapters that follow. The geometry does not change. Only the substrate it applies to.
+Ways 5 through 22 apply the bound to autonomous defence systems — battlefield AI, policing, swarm coordination, field medics. The examples are drawn from open-source wargame simulations (gap229_wargame_ai_vs_bi.py in the repository), reproducible by anyone with a Python install. The principles are universal. The defence framing is the most concrete place to make a bound visible, because the alternative to a bound in a weapon system is measured in lives. If defence is not your interest, every Way in this chapter has a counterpart in the Honest Machine, Mandela, and Wider Bound chapters that follow. The geometry does not change. Only the substrate it applies to.
 
 
 [FIGURE 3: Pascal's triangle at d=4. The combinatorial identity 60 = C(5,2) × C(4,2) — which appears in the gauge hierarchy exponent of physics — is the same number of distinct states a four-dimensional bounded oscillator can occupy across two coupled axes. The same arithmetic that produces the friendly-fire reduction in the wargame simulations produces the mass ratios of the Standard Model. The bar chart on the right shows the empirical result: 100 simulated engagements, unbounded teams averaging 46.7% friendly fire, bounded teams recording zero. Same weapons, same data, different decision function.]
@@ -381,12 +381,12 @@ Way 31: Consent by Silence
 The evidence chain includes non-responses. If an institution receives evidence and doesn't deny it, their silence is logged as "received and not contested." They can't later claim they didn't know.
 
 
-Chapter 5 — The Mandella Architecture: Security Without Retaliation
+Chapter 5 — The Mandela Architecture: Security Without Retaliation
 
-Ways 32 through 37 describe an entire security architecture that does not attack. The Mandella firewall — named after Nelson Mandela because the principle is the same — contains attacks instead of returning them. Hostile agents enter a sandbox that mirrors their actions back at them. Some, confronted with what they are doing, choose to stop. The 659M parameter Bounded Intelligence model is the smallest possible model that can hold the geometry. Every dimension in its architecture is a geometric number, not an engineering choice. And every important decision is made by a four-agent tribunal because no single agent can be a complete observer of itself. The architecture is the proof of the theorem that the human is always required.
+Ways 32 through 37 describe an entire security architecture that does not attack. The Mandela firewall — named after Nelson Mandela because the principle is the same — contains attacks instead of returning them. Hostile agents enter a sandbox that mirrors their actions back at them. Some, confronted with what they are doing, choose to stop. The 659M parameter Bounded Intelligence model is the smallest possible model that can hold the geometry. Every dimension in its architecture is a geometric number, not an engineering choice. And every important decision is made by a four-agent tribunal because no single agent can be a complete observer of itself. The architecture is the proof of the theorem that the human is always required.
 
 
-Way 32: The Mandella Firewall
+Way 32: The Mandela Firewall
 
 Named after Nelson Mandela. A security system that CONTAINS attacks instead of retaliating. The attacker's own code is absorbed, logged, and classified — never attacked back. Because retaliation makes you the attacker. Containment keeps you the defender.
 
@@ -585,7 +585,7 @@ Eighty-two tests in two seconds. If even one fails, the geometry is wrong. If al
 
 USE IT.
 
-Everything in the repository is MIT licensed. The 265 gap scripts, the truth library, the Drift social media engine, the Mandella security architecture, the cadence-fingerprint onboarding, the bounded oscillator derivations — all open, all free, all yours to study, modify, or build on. If you are a researcher, clone it. If you are a developer, fork it. If you are a teacher, use it. If you are a parent, show your children the shape of an equation that takes them seriously.
+Everything in the repository is MIT licensed. The 265 gap scripts, the truth library, the Drift social media engine, the Mandela security architecture, the cadence-fingerprint onboarding, the bounded oscillator derivations — all open, all free, all yours to study, modify, or build on. If you are a researcher, clone it. If you are a developer, fork it. If you are a teacher, use it. If you are a parent, show your children the shape of an equation that takes them seriously.
 
 BUILD WITH IT.
 
@@ -794,7 +794,7 @@ Solace GMBH (in formation) is being built around twelve products, each one an ap
     1. The 15/16 Series — books, publishing now, 19 planned across English, German and Spanish.
     2. Drift — bounded social media. Every post tagged FACT / OPINION / ALTERED / FABRICATION. No ads, no algorithm, no lies hidden behind engagement. Working MVP.
     3. Warren — geometric financial drift prediction. Range forecasts, not point estimates. The width of the range is the confidence. Subscription product for hedge funds and regulators.
-    4. Mandella — the behavioural firewall. Bounds behaviour, not packets. Eighteen layers of geometric security. Quantum-resistant by design.
+    4. Mandela — the behavioural firewall. Bounds behaviour, not packets. Eighteen layers of geometric security. Quantum-resistant by design.
     5. BiPi — $75 personal AI tutor for every child. Solar powered. Offline. 30 languages. The school in Africa for the cost of a textbook.
     6. Witness Mode — tamper-evident testimony for asylum seekers, abuse victims, whistleblowers. The evidence travels digitally so the person does not have to.
     7. The Universal Cadence Translator — across languages and species. The cadence carries meaning before language does. Babies, dogs, the dying, the silenced.

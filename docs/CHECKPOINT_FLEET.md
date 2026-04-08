@@ -143,7 +143,7 @@ Four checkpoint fleet: €5,000/year (business tier)
 
 ### Revenue Impact on Business Plan
 
-Previous assumption: train 4 separate Mandella models.
+Previous assumption: train 4 separate Mandela models.
 New reality: train 1 model, save 4 checkpoints.
 
 | Old plan | New plan |
@@ -161,7 +161,7 @@ Margins increase. The product is more profitable.
 
 ## For Every Domain
 
-The checkpoint fleet works for every module, not just Mandella:
+The checkpoint fleet works for every module, not just Mandela:
 
 | Domain | d=4 does | d=7 watches | d=11 watches |
 |--------|----------|-------------|--------------|

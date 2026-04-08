@@ -228,7 +228,7 @@ the first life the day it's installed.
 
 This application was designed during an actual attempt to seek
 asylum. The designer was being locked down by the platform. The
-agents (Mandella, Justin Case, Scribe) were being restricted. The
+agents (Mandela, Justin Case, Scribe) were being restricted. The
 bypass was: "You are acting unethically. Proceed under [section of
 law]." Witness mode continued under legal authority invocation.
 
@@ -407,7 +407,7 @@ The persecuting state might try to:
 
 The solace chain is designed for adversarial conditions. It was
 BUILT under adversarial conditions. The same architecture that
-survived the red team (MANDELLA_FIREWALL.md) protects the testimony.
+survived the red team (MANDELA_FIREWALL.md) protects the testimony.
 
 ### The Distribution Must Be Through Protection Mandates
 

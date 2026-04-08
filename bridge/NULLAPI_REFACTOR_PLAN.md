@@ -677,7 +677,7 @@ the surface form of papers it doesn't understand.
 "large enough to hold the geometry, small enough that every weight is in the
 bound." 13 layers because |PG(2,F₃)| = 13. Cross-domain because the geometry
 is the same in physics, chemistry, biology, neuroscience, economics, law,
-governance — *all 23 BRT domains*. A specialist agent (Mandella, Edison,
+governance — *all 23 BRT domains*. A specialist agent (Mandela, Edison,
 Justin Case…) is the same substrate projected into a different cell of the
 projective plane. The specialists share weights because the geometry is
 shared. No fine-tune separation needed; the projection is a routing decision,
@@ -790,7 +790,7 @@ solace-agent/                        ← new, ~5-10 KLOC instead of 300 KLOC
       conversation.ts                ← every turn is a chain entry
       bounded-context.ts             ← context window IS the bound
     agents/                          ← the 7 named agents
-      mandella.ts                    ← security, d=11 authority
+      mandela.ts                    ← security, d=11 authority
       justin-case.ts                 ← law, treaty registry
       teresa-green.ts                ← psychology, witness mode
       scribe.ts                      ← documentation
@@ -980,7 +980,7 @@ Now, from inside any Claude Code session, the user has access to:
 - `brt.gap(number)` — run a specific gap script and return its result
 - `brt.solace_anchor(file)` — anchor a document into the chain
 - `brt.bound_check(query)` — ask whether an answer is already known
-- `brt.agent(name, query)` — route to a named agent (Mandella, Edison, etc.)
+- `brt.agent(name, query)` — route to a named agent (Mandela, Edison, etc.)
 
 Claude Code is doing the LLM work. BRT is providing tools and verification.
 This is the architectural relationship Anthropic's email is *steering people
@@ -1084,7 +1084,7 @@ backup plan.** Specifically:
 5. **The April 4 billing change is irrelevant to users of the Solace agent.**
    They can use it free with Ollama, or via their existing Claude Code
    subscription, with no separate pay-as-you-go prompt.
-6. **The seven named agents (Mandella, Justin Case, Teresa Green, Scribe,
+6. **The seven named agents (Mandela, Justin Case, Teresa Green, Scribe,
    Max Power, Edison, Solace) each have a working stub** in `src/agents/`
    that routes to the appropriate skills and respects the AuthorityRegister.
 

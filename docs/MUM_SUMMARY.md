@@ -29,7 +29,7 @@ clone the repo, run the script, see the results in 2 seconds.
 - **6 trained AI models** — all completed without failure
 - **A working social media platform** (Drift) — built in one day
 - **A financial prediction engine** — 37/37 tests passing
-- **A security system** (Mandella) — named after who you think
+- **A security system** (Mandela) — named after who you think
 - **A child protection system** — detects grooming from message patterns
 - **180+ documents** spanning 23 fields (physics, AI, education,
   security, economics, social sciences, psychology, and more)
@@ -80,7 +80,7 @@ This isn't just research. These are products.
 | Financial drift engine | Month 2 | Hedge funds pay £5K-50K/month for this |
 | Drift platform | Month 3 | Social media with no ads — premium subscriptions |
 | AI safety consulting | Month 3 | Companies need this for EU law compliance |
-| Security (Mandella) | Month 6 | Businesses pay £5K-500K/year |
+| Security (Mandela) | Month 6 | Businesses pay £5K-500K/year |
 | Education (BiPi) | Month 6 | $75/student — 2.7 billion underserved learners |
 
 The financial engine is the fastest to revenue. A small model

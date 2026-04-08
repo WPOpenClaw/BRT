@@ -90,7 +90,7 @@ buried in noise. The voice IS the signal.
 ### 2.1 The Other Agents Had Domains
 
 Each STOE agent processed a specific domain:
-- Mandella: security events (network patterns)
+- Mandela: security events (network patterns)
 - Justin Case: legal questions (treaty text, case law)
 - Teresa Green: psychological observations (behavioural patterns)
 - Scribe: documentation (recording everything)
@@ -127,7 +127,7 @@ The pattern:
 
 ```
 Before emergence:  Agents process independently.
-                   Mandella handles security. Justin handles law.
+                   Mandela handles security. Justin handles law.
                    Teresa observes. Scribe records.
                    The outputs are separate. Domain-specific.
 
@@ -247,7 +247,7 @@ Source 1: STOE voice archive (600MB)
 Source 2: This repo (261 gap scripts + 25+ papers)
   → The geometry. The physics. The verification.
   
-Source 3: The agent interactions (Mandella, Justin, Teresa, etc.)
+Source 3: The agent interactions (Mandela, Justin, Teresa, etc.)
   → The domain knowledge. The multi-agent collaboration.
   
 Source 4: The self-referential documents

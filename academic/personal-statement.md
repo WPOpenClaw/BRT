@@ -58,7 +58,7 @@ a bounded social media platform (Drift — working MVP), a financial
 market drift engine (37/37 tests PASS, predicts market crashes via
 geometric drift detection), a geometric grooming detector for child
 protection, and a quantum-resistant 8-layer security architecture
-(Mandella Firewall). The 15/16 Series on Amazon KDP (ISBN registered)
+(Mandela Firewall). The 15/16 Series on Amazon KDP (ISBN registered)
 provides public record and IP protection.
 
 The most significant results include:

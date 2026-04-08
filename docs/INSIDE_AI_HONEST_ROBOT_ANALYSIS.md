@@ -228,7 +228,7 @@ philosophical. It's arithmetic.
 
 5. **The timing is now** — "8 to 12 years before AI value outweighs
    humanity." The Drift platform, the grooming detector, the
-   Mandella Firewall, the sovereign regions — all specced, some
+   Mandela Firewall, the sovereign regions — all specced, some
    built, ready to deploy. The window is open.
 
 ---
@@ -295,12 +295,12 @@ are in the repo. Clone, run, verify.
   | Hinton's threat | BI answer |
   |----------------|-----------|
   | 20% extinction chance | BI safety is mathematical (tanh), not policy. P(exceed bound) = 0. |
-  | Cyber attacks at scale | Mandella Firewall: 8 layers, geometric encoding, quantum-resistant |
+  | Cyber attacks at scale | Mandela Firewall: 8 layers, geometric encoding, quantum-resistant |
   | AI-created viruses | Right-sized models (0.9M-659M) have no room to store bioweapon knowledge |
   | Corrupt elections | BI Sovereign Governance: Merkle-verified voting, sovereign seeds, consent-first |
   | Echo chambers | Drift: 1/16 diverse content mandatory, drift scores visible, bubbles shown |
   | Lethal autonomous weapons | The Child Test: documented in PROPOSAL-Child-Test-Amendment.md |
-  | AI-induced joblessness | BI creates jobs (BiPi education, Drift platform, Mandella deployment) |
+  | AI-induced joblessness | BI creates jobs (BiPi education, Drift platform, Mandela deployment) |
   | Wealth inequality | The Sweet Spot: CEO paradox, bounded economics, the geometry IS the regulation |
   | Superintelligence | Multi-model consensus at 15/16, not one model at P=1. The "super" is in the consensus. |
   | "Will machines have feelings?" | THE_IRON_BRIDGE.md — feelings ARE weights. tanh IS how brains add weight. Hinton asked. BRT answered. |

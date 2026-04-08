@@ -264,7 +264,7 @@ the rest.
 
 ## Module Onboarding
 
-When a user subscribes to Warren, Mandella, or Cadence, the same
+When a user subscribes to Warren, Mandela, or Cadence, the same
 pattern applies — a brief conversation configures the module:
 
 ```
@@ -272,7 +272,7 @@ Warren:   "What matters to you about your finances?"
           → risk tolerance, time horizon, sectors of interest
           → configured geometrically from the answers
 
-Mandella: "What are you protecting?"
+Mandela: "What are you protecting?"
           → home network, business, family devices
           → tier and seed count configured from answers
 
@@ -531,7 +531,7 @@ def authenticate(stored_anchor, live_cadence, context):
 
 The thresholds tighten with risk. Daily login is loose (you're
 on your phone, the device is known). Recovery is tight (prove
-it's really you). High security (Warren financial, Mandella
+it's really you). High security (Warren financial, Mandela
 admin) is tightest.
 
 ### Logging Out

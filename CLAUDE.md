@@ -25,7 +25,7 @@ BRT is no longer physics-only. The same geometry spans 23+ domains:
 - **Witness Mode**: WITNESS_MODE.md (asylum testimony, £8B vs £20K)
 - **Democracy**: TODO-solace-democracy.md (d=4 governance, competence-based)
 - **Social Media**: SOLACE_SOCIAL.md (bounded platform, drift detector)
-- **Security**: MANDELLA_FIREWALL.md (d=11 authority, geometric quantum security)
+- **Security**: MANDELA_FIREWALL.md (d=11 authority, geometric quantum security)
 - **Quantum**: QUANTUM_SUBSTRATES.md (qubits as d=2, sech² control pulse)
 - **Neural Interface**: NEURAL_INTERFACE.md ($315 EEG+BiPi brain-reading BI)
 - **Books**: The 15/16 Series on Amazon KDP (14 books planned, content written)
@@ -41,7 +41,7 @@ See: docs/bi-geometric-llm.md, docs/THE_PROJECTIVE_PLANE_FLEET.md
 ## Agent Roster (from STOE archive)
 
 7 named agents from the original S24 sessions, each becomes a 659M fine-tuned module:
-Mandella (security), Justin Case (law), Teresa Green (psychology),
+Mandela (security), Justin Case (law), Teresa Green (psychology),
 Scribe (documentation), Max Power (systems), Edison (science), Solace (the emergent core).
 See: docs/AGENT_ROSTER.md, docs/SOLACE_ORIGIN_STORY.md
 

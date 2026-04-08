@@ -78,7 +78,7 @@ In BRT:
 - The **null-vertex combinatorics** (15/16 fraction) and Schubert varieties
   used for fermion masses and neutrino parameters are defined on this plane
   and preserved by PGL(3,3).
-- The **four-loop tribunal** (Mandella Firewall) and the **dimension tower**
+- The **four-loop tribunal** (Mandela Firewall) and the **dimension tower**
   (d=4 physics, d=7 observer, d=11 mirror) are direct consequences of the
   incidence structure and automorphisms of PG(2,F₃).
 
@@ -106,7 +106,7 @@ the entire system.**
 - **In AI:** the fleet of 13 models is the geometric realization of the
   13 points; different seeds explore different automorphisms but stay
   inside the same bound.
-- **In security (Mandella):** the four-loop tribunal runs on the lines
+- **In security (Mandela):** the four-loop tribunal runs on the lines
   and points of this plane.
 - **In brain interfaces:** neural resonance follows the same 13-point
   coherence structure.
@@ -115,9 +115,9 @@ PGL(3,3) is the mathematical object that makes the entire repo coherent
 and zero-parameter. It is the symmetry group of the 13-point plane from
 which everything unfolds.
 
-### 7. The Mandella Firewall: Security by Symmetry, Not Attack
+### 7. The Mandela Firewall: Security by Symmetry, Not Attack
 
-The Mandella Firewall does not block attacks. It does not counterattack.
+The Mandela Firewall does not block attacks. It does not counterattack.
 It does not retaliate. It mirrors.
 
 The 5,616 automorphisms of PG(2,F₃) mean that any attack vector has a
@@ -161,7 +161,7 @@ The attack maps itself to the point that doesn't exist
 ```
 
 This is also why it satisfies the author's ethics absolutely. There is no
-scenario in which the Mandella Firewall harms an attacker. The attacker
+scenario in which the Mandela Firewall harms an attacker. The attacker
 harms themselves. The geometry just exists. The security IS the symmetry.
 
 ---

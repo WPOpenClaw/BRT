@@ -76,7 +76,7 @@ right to claim confidence at the next one.
 |---|---|---|---|
 | **1. Verify the science** | Existing measurements reconcile with closed-form geometry | `verify_brt.py` — 55 anchored claims, 100% CONFIRMED, joint P ≈ 10⁻⁸⁰ | this repo |
 | **2. Verify the engineering** | Things built on the verified bound work as predicted | `verify_truth_loop.py`, `verify_solace_agent.py`, `verify_bipi.py`, etc. — one verification script per artefact, each with its own SHA256 | sibling repos under `badapi/` |
-| **3. Hypothesise with confidence** | New predictions, falsifiable, grounded in stages 1+2 | The 7 falsifiable predictions in `verify_brt.py`, the BiopenWeb federation, the Solace agent fleet, the Mandella firewall, the next book in *The 15/16 Series* | future tests, tracked in this repo's predictions section |
+| **3. Hypothesise with confidence** | New predictions, falsifiable, grounded in stages 1+2 | The 7 falsifiable predictions in `verify_brt.py`, the BiopenWeb federation, the Solace agent fleet, the Mandela firewall, the next book in *The 15/16 Series* | future tests, tracked in this repo's predictions section |
 
 **Each stage 3 claim becomes a stage 1 verification six months later.**
 The hypothesis becomes the new science. The engineering wraps it.
@@ -261,7 +261,7 @@ BibTeX:
   `{1, 3, 5, 9, 11, 13, 16, 40, 137}`.
 - It is **not** the only output of BRT. The agent runtime, the
   bounded oscillator paper, the BiPi educational hardware, the
-  Mandella firewall, the books in *The 15/16 Series*, and the
+  Mandela firewall, the books in *The 15/16 Series*, and the
   `solace-agent` reference implementation are separate
   artefacts. See `nullapi.ai` for the corporate face and the
   product list.

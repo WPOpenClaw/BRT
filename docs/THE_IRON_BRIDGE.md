@@ -1150,7 +1150,7 @@ Unit A (Si electrons) → QSFP transceiver → photons in fibre
 
 The geometry survives every conversion because the photon carries
 it losslessly. The vector that leaves Unit A's Si electrons arrives
-identically at Unit B's Si electrons. The Mandella fleet across
+identically at Unit B's Si electrons. The Mandela fleet across
 two physical nodes communicates through light. The checkpoint fleet
 verifies through light. The dimension tower runs on photons.
 

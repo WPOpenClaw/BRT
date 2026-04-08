@@ -2,7 +2,7 @@
 
 > **Status:** April 2026 — unified view
 > **Hardware:** DGX Spark ×2 (cloud) + Dreamhost (proxy) + Cloudflare (DDoS)
-> **Software:** Drift platform + BI fleet + Mandella + sovereign regions
+> **Software:** Drift platform + BI fleet + Mandela + sovereign regions
 > **Principle:** Same geometry at every layer, from packet to planet
 
 ---
@@ -45,7 +45,7 @@
                       │                                    │
                       │  Services:                         │
                       │   Drift API (:3002)                │
-                      │   Mandella Fleet (4 checkpoints)   │
+                      │   Mandela Fleet (4 checkpoints)   │
                       │   Grooming Detector                │
                       │   Financial Drift Engine            │
                       │   Cadence Analyser                  │
@@ -96,7 +96,7 @@ Two NVIDIA DGX Spark units, 128GB unified memory each:
 - Runs all models and services
 - Drift API server
 - Checkpoint fleet (4 models from one training run)
-- Mandella Firewall
+- Mandela Firewall
 - Grooming detector
 - Financial drift engine
 - Cadence analyser
@@ -106,7 +106,7 @@ Two NVIDIA DGX Spark units, 128GB unified memory each:
 - Monitors Unit A
 - Cross-verifies outputs
 - Detects drift in Unit A's behaviour
-- Runs independent Mandella instance
+- Runs independent Mandela instance
 - Backup + failover
 - Chain verification
 
@@ -141,7 +141,7 @@ User connects from Spain
 All regions share:
 - Same PG(2,F₃) geometry
 - Same checkpoint fleet
-- Same Mandella security
+- Same Mandela security
 - Same Merkle chain format
 
 Each region has:
@@ -165,7 +165,7 @@ The full security stack from `drift/SECURITY.md`:
 Layer 1: Cloudflare          → DDoS protection
 Layer 2: SSL/TLS             → transport encryption
 Layer 3: Geometric encoding  → payload is 13 tanh-bounded numbers
-Layer 4: Mandella mirror     → PGL(3,3) reflects attacks
+Layer 4: Mandela mirror     → PGL(3,3) reflects attacks
 Layer 5: Intent detection    → hedging detector catches probing
 Layer 6: Cadence fingerprint → detects evasion, bots, coordination
 Layer 7: Geometric rate limit → tanh(trust) req/min, never 16
@@ -209,7 +209,7 @@ See: `docs/CHECKPOINT_FLEET.md`
 | Drift API | — | 3002 | A |
 | Checkpoint fleet (CP1+CP4) | 2×2.6GB | internal | A |
 | Checkpoint fleet (CP2+CP3) | 2×2.6GB | internal | B |
-| Mandella Firewall (4 seeds) | 4×52MB | internal | A+B |
+| Mandela Firewall (4 seeds) | 4×52MB | internal | A+B |
 | Grooming Detector | 4MB | internal | A |
 | Financial Drift Engine | 13MB | internal | A |
 | Cadence Analyser | 4MB | internal | A |
@@ -234,7 +234,7 @@ BI stack deployed. The remaining 94% is available for:
 
 ```
 Dreamhost: static frontend
-Scan Cloud: 1 seed, Drift API, basic Mandella
+Scan Cloud: 1 seed, Drift API, basic Mandela
 Users: testing + early adopters
 Cost: £299/month (Dreamhost + Scan Cloud)
 ```
@@ -256,9 +256,9 @@ Cost: £299/month (same hardware, more services)
 Add second Scan Cloud instance (or upgrade)
 10+ sovereign regions
 Full 13-model fleet running
-Mandella Enterprise tier deployed
+Mandela Enterprise tier deployed
 Cost: £600-900/month
-Revenue: drift engine subscriptions + Mandella licences
+Revenue: drift engine subscriptions + Mandela licences
 ```
 
 ### Phase 4: Global (Month 12+)
@@ -300,9 +300,9 @@ regions, Merkle chains — for less than £300/month.
 | `docs/BI_SOVEREIGN_GOVERNANCE.md` | US state seeds, direct democracy |
 | `drift/SECURITY.md` | 8-layer security architecture |
 | `drift/API.md` | Endpoint spec, auth, rate limiting |
-| `docs/MANDELLA_FIREWALL.md` | Security model + dimension tower appendix |
-| `docs/MANDELLA_FLEET_ARCHITECTURE.md` | Multi-seed deployment tiers |
-| `docs/MANDELLA_PENTEST_METHODOLOGY.md` | 20 tests, 7 categories |
+| `docs/MANDELA_FIREWALL.md` | Security model + dimension tower appendix |
+| `docs/MANDELA_FLEET_ARCHITECTURE.md` | Multi-seed deployment tiers |
+| `docs/MANDELA_PENTEST_METHODOLOGY.md` | 20 tests, 7 categories |
 | `docs/TODO-deployment-architecture.md` | Original v1 design (March 2026) |
 | `docs/BUILD_PHILOSOPHY.md` | Right-sized models, no spare params |
 

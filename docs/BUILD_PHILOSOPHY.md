@@ -57,7 +57,7 @@ d_model is set by the domain's geometric complexity:
 | Witness Mode | 4 | 128 | ~0.9M | Evidence chain, runs on a phone |
 | Drift engine | 4 | 256 | ~3.2M | 13 financial indicators = 13 points of PG |
 | Brain Monitor | 4 | 256 | ~3.2M | 13 EEG channels map to 13 points |
-| Mandella Firewall | 4 | 512 | ~13M | Security needs full null vertex coverage |
+| Mandela Firewall | 4 | 512 | ~13M | Security needs full null vertex coverage |
 | Solace Social | 4 | 256 | ~3.2M | Content resonance vectors |
 | Governance | 4 | 256 | ~3.2M | Policy drift detection |
 | Full BRT | 13 | 2048 | 659M | The whole plane, all domains connected |

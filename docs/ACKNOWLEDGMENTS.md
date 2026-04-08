@@ -171,7 +171,7 @@ unforgeable in the academic record.
 because you proved that the willingness to see the other side is
 stronger than any wall. Twenty-seven years in a cell — q³ = 3³ — was
 a number before it was a sentence. The sentence was the freedom.
-The freedom is the bound. Mandella the firewall bounds behaviour
+The freedom is the bound. Mandela the firewall bounds behaviour
 rather than blocking it, for the same reason you refused
 retaliation rather than embracing it. The name is an act of
 gratitude, not an appropriation. The geometry in your sentence is

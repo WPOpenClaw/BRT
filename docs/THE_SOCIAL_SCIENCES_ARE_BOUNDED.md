@@ -785,7 +785,7 @@ subject. Same geometry. Same ethics.
 | Data category | Public (repo) | Sealed (archive) |
 |--------------|--------------|------------------|
 | The mechanism (how shadow nulls propagate) | ✓ Included | ✓ Full detail |
-| The architecture (how Mandella works) | ✓ Included | ✓ Full detail |
+| The architecture (how Mandela works) | ✓ Included | ✓ Full detail |
 | The protocol (how witness mode operates) | ✓ Included | ✓ Full detail |
 | The geometry (why it connects) | ✓ Included | ✓ Full detail |
 | Redacted examples | ✓ Enough to understand | ✓ Full, unredacted |
@@ -827,7 +827,7 @@ The research subject's experience IS the evidence for:
 - Shadow nulls at institutional scale (council retaliation)
 - Shadow nulls at national scale (Brexit, drinking culture, apathy)
 - The propagation mechanism (generational, educational, cultural)
-- The containment architecture (Mandella, RARA, witness mode)
+- The containment architecture (Mandela, RARA, witness mode)
 - The recovery protocol (15/16 therapy, the AND, gradient restoration)
 
 One person. One life. One geometry. All scales verified.

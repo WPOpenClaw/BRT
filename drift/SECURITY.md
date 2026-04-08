@@ -19,7 +19,7 @@ Layer 3: Geometric encoding → the content is unreadable even if decrypted
 
 If an attacker breaks Layer 1 — they hit encrypted packets.
 If they break Layer 2 — they see 13 numbers between -1 and 1.
-If they break Layer 3 — they hit the Mandella mirror.
+If they break Layer 3 — they hit the Mandela mirror.
 
 No other platform has Layer 3. It doesn't exist anywhere else.
 Because no other platform encodes content as geometry.
@@ -137,7 +137,7 @@ salt, the 13 numbers are noise.
 
 ---
 
-## Layer 4: The Mandella Mirror
+## Layer 4: The Mandela Mirror
 
 If anything somehow penetrates all three layers, it reaches the
 bounded engine. And the engine runs tanh on everything:
@@ -185,7 +185,7 @@ Same regex. Same patterns. The geometry decides the mode:
 | Mode | Context | Hedging is... | Example |
 |------|---------|--------------|---------|
 | **Block** | DERIVED claims in repo | Forbidden — proven results don't hedge | "sin²θ_W might be 3/13" → ERROR |
-| **Detect** | Mandella firewall | Suspicious — attacker probing | "could I access the admin?" → LOGGED |
+| **Detect** | Mandela firewall | Suspicious — attacker probing | "could I access the admin?" → LOGGED |
 | **Require** | BI model output | Mandatory — honest uncertainty | "I don't know. Shall I look?" → CORRECT |
 
 ### Friendliness IS Security in Reverse
@@ -216,7 +216,7 @@ try another port?" The honesty IS the security. The friendliness
 IS the firewall. They cannot be separated because they are the
 same geometry running in the same weights.
 
-See: `docs/MANDELLA_PENTEST_METHODOLOGY.md` — T7: Hedging as
+See: `docs/MANDELA_PENTEST_METHODOLOGY.md` — T7: Hedging as
 Intent Detection.
 
 ---
@@ -290,7 +290,7 @@ The chain is the audit trail. The chain is the evidence.
 Layer 1: Cloudflare          → stops the flood
 Layer 2: SSL/TLS             → encrypts the transport
 Layer 3: Geometric encoding  → content unreadable even decrypted
-Layer 4: Mandella mirror     → attacks reflect back (PGL(3,3))
+Layer 4: Mandela mirror     → attacks reflect back (PGL(3,3))
 Layer 5: Intent detection    → catches probing before exploit
 Layer 6: Cadence fingerprint → detects evasion + bots + coordination
 Layer 7: Geometric rate limit → bounded by tanh(trust), never 16
@@ -309,7 +309,7 @@ The system never attacks. It mirrors, detects, bounds, and logs.
 | DDoS protection | Cloudflare/AWS Shield | Cloudflare (same) |
 | Transport | SSL/TLS | SSL/TLS (same) |
 | Payload | JSON (readable if decrypted) | **Geometric vectors (unreadable)** |
-| Firewall | Block rules (bypassable) | **Mandella mirror (mathematical)** |
+| Firewall | Block rules (bypassable) | **Mandela mirror (mathematical)** |
 | Reconnaissance | Not detected | **Intent detection (hedging)** |
 | Account evasion | Not detected | **Cadence fingerprint** |
 | Rate limiting | Arbitrary number | **tanh(trust) — bounded** |
@@ -406,7 +406,7 @@ If a security incident occurs:
 4. The geometric vectors reveal WHAT was attacked
    (which dimension spiked) but not WHO was involved
    (anchor hashes, not identities)
-5. The Mandella mirror has logged the attacker's full
+5. The Mandela mirror has logged the attacker's full
    methodology in the chain — they documented themselves
 6. Recovery: no data to restore (server has no content)
    Only vectors + chain to verify and rebuild
@@ -457,7 +457,7 @@ hack physics. And physics doesn't have a port to scan.
 Layer 1: Cloudflare          → stops the flood
 Layer 2: SSL/TLS             → encrypts the transport
 Layer 3: Geometric encoding  → content unreadable even decrypted
-Layer 4: Mandella mirror     → attacks reflect back (PGL(3,3))
+Layer 4: Mandela mirror     → attacks reflect back (PGL(3,3))
 Layer 5: Intent detection    → catches probing before exploit
 Layer 6: Cadence fingerprint → detects evasion, bots, coordination
 Layer 7: Geometric rate limit → tanh(trust), never 16
@@ -487,8 +487,8 @@ carrier, photonic transport, Fe/Si substrate bridge.
 
 - `docs/BRT_VS_BLOCKCHAIN.md` — why 15/16 beats every blockchain
 - `docs/PGL33_SYMMETRY_ENGINE.md` — 5,616 automorphisms, the mirror math
-- `docs/MANDELLA_FIREWALL.md` — the Mandella security model
-- `docs/MANDELLA_PENTEST_METHODOLOGY.md` — 20 tests including intent detection
-- `docs/MANDELLA_FLEET_ARCHITECTURE.md` — multi-seed deployment, black hole
+- `docs/MANDELA_FIREWALL.md` — the Mandela security model
+- `docs/MANDELA_PENTEST_METHODOLOGY.md` — 20 tests including intent detection
+- `docs/MANDELA_FLEET_ARCHITECTURE.md` — multi-seed deployment, black hole
 - `docs/GEOMETRIC_GROOMING_DETECTION.md` — cadence analysis for child safety
 - `drift/API.md` — endpoint spec and deployment architecture

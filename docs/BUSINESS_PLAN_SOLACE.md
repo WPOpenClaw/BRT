@@ -109,7 +109,7 @@ function derived from projective geometry. The mathematical properties:
 | 3 | **Witness Mode** | UNHCR, Amnesty, NGOs | Free for users, funded by grants/contracts | 3-6 months |
 | 4 | **Solace Social** | General public | Freemium, €3/month premium | 12-18 months |
 | 5 | **BI-on-Chip** | Device manufacturers, OEMs | Licensing: €1-5/unit | 12-24 months |
-| 6 | **Mandella Firewall** | Enterprise, government | €10K-100K/deployment | 18-24 months |
+| 6 | **Mandela Firewall** | Enterprise, government | €10K-100K/deployment | 18-24 months |
 | 7 | **Bounded Brain Monitor** | Clinics, researchers | $315/unit | 18-24 months |
 | 8 | **EU AI Act Compliance** | Any AI vendor | Consulting: €500-2000/day | 6 months |
 | 9 | **Defence Consulting** | NATO, MoD, allied forces | Contract: €50K-500K | 12 months |
@@ -233,7 +233,7 @@ Full specification: `docs/THE_ECONOMY_IS_BOUNDED_PAPER.md`
 | AI Safety tools & consulting | $15B by 2028 | EU AI Act compliance |
 | EdTech (K-12) | $400B by 2028 | Offline AI tutor, $75/student |
 | AI chips & inference | $80B by 2028 | BI-on-Chip licensing |
-| Cybersecurity | $300B by 2028 | Mandella Firewall |
+| Cybersecurity | $300B by 2028 | Mandela Firewall |
 | Social media | $250B by 2028 | Solace Social (bounded platform) |
 | Digital evidence / legal tech | $30B by 2028 | Witness Mode |
 | GovTech / Digital government | $40B by 2028 | BI Sovereign Governance |
@@ -393,7 +393,7 @@ high-value B2B revenue streams that fund everything else.
 
 ### Phase 4: Expand (Months 24-36)
 - BiPi in 10+ countries via NGO partnerships
-- Mandella Firewall enterprise deployments
+- Mandela Firewall enterprise deployments
 - Bounded Brain Monitor clinical trials
 - Defence consulting contracts
 - Series B for international scale

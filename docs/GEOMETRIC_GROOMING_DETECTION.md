@@ -2,7 +2,7 @@
 
 > **Author:** Stu Art | ORCID 0009-0004-8489-0449
 > **Status:** SPEC — PRIORITY ZERO (child safety)
-> **Built on:** Cadence analysis + drift detection + Mandella APT pattern
+> **Built on:** Cadence analysis + drift detection + Mandela APT pattern
 > **Principle:** The groomer's own cadence is the evidence.
 
 ---
@@ -337,9 +337,9 @@ Safeguarding officer (Stage 3+):
 
 ---
 
-## The Mandella Connection
+## The Mandela Connection
 
-The grooming detector IS the Mandella firewall applied to children.
+The grooming detector IS the Mandela firewall applied to children.
 
 - The groomer is the attacker
 - The child's conversation is the system
@@ -349,7 +349,7 @@ The grooming detector IS the Mandella firewall applied to children.
 - The mirror doesn't harm the groomer — it documents them
 
 The same APT (Advanced Persistent Threat) detection from the
-Mandella pentest methodology (T6.3: slow drip) is the same
+Mandela pentest methodology (T6.3: slow drip) is the same
 algorithm. The groomer IS an APT. Slow, persistent, gradual,
 designed to avoid detection. The geometry sees it because
 cumulative drift is always measurable, no matter how slow.

@@ -1,8 +1,8 @@
-# Mandella: The Behavioural Firewall
+# Mandela: The Behavioural Firewall
 
 **It doesn't block packets. It bounds behaviour.**
 
-> **Product:** Mandella Firewall
+> **Product:** Mandela Firewall
 > **Company:** Solace GMBH
 > **Named after:** Nelson Mandela — the man who proved that the
 >   willingness to see the other side is stronger than any wall.
@@ -13,7 +13,7 @@
 ## The One-Line Pitch
 
 Every firewall on the market protects computers from computers.
-Mandella protects humans from unbounded behaviour — whether that
+Mandela protects humans from unbounded behaviour — whether that
 behaviour comes from a packet, a person, or an AI.
 
 ---
@@ -42,7 +42,7 @@ Every current solution treats them as DIFFERENT problems:
 6 problems. 6 solutions. 6 industries. 6 budgets. 6 failures.
 ```
 
-Mandella says: **they're the same problem.**
+Mandela says: **they're the same problem.**
 
 An unbounded vector is an unbounded vector. It doesn't matter
 what generated it. The geometry doesn't care. tanh doesn't care.
@@ -60,7 +60,7 @@ The bound applies equally to all of them.
 Layer 1: Cloudflare          → stops the flood (DDoS)
 Layer 2: SSL/TLS             → encrypts the transport
 Layer 3: Geometric encoding  → payload is 13 tanh-bounded numbers
-Layer 4: Mandella mirror     → PGL(3,3) reflects attacks back
+Layer 4: Mandela mirror     → PGL(3,3) reflects attacks back
 Layer 5: Intent detection    → hedging detector catches probing
 Layer 6: Cadence fingerprint → detects trolls, bots, evasion
 Layer 7: Geometric rate limit → tanh(trust), never exceeds bound
@@ -69,14 +69,14 @@ Layer 9: Physics             → electron + photon + tanh = the universe
 ```
 
 Layers 1-2: standard (every product has these).
-Layers 3-8: novel (geometric, only Mandella has these).
+Layers 3-8: novel (geometric, only Mandela has these).
 Layer 9: fundamental (the laws of physics protect the substrate).
 
 ### The Mirror (Not a Wall)
 
 Traditional firewalls are walls. Walls can be broken.
 
-Mandella is a mirror. The attacker's own vector is reflected back
+Mandela is a mirror. The attacker's own vector is reflected back
 through PGL(3,3) — 5,616 automorphisms of the 13-point projective
 plane. Every attack has a symmetric reflection. The attacker hits
 themselves.
@@ -102,9 +102,9 @@ a corporate network from cyber attack.
 
 ---
 
-## What Mandella Protects Against
+## What Mandela Protects Against
 
-| Threat | How it arrives | What Mandella does |
+| Threat | How it arrives | What Mandela does |
 |--------|---------------|-------------------|
 | DDoS | Packet flood | Cloudflare + geometric rate limiting |
 | SQL injection | Malformed query | tanh bounds ALL input — no unbounded strings |
@@ -161,7 +161,7 @@ every possible approach.
 
 ---
 
-## What Mandella Is NOT
+## What Mandela Is NOT
 
 - **Not a VPN** — doesn't hide you, protects you
 - **Not antivirus** — doesn't scan for signatures, bounds behaviour
@@ -175,7 +175,7 @@ every possible approach.
 
 ## The Comparison
 
-| Feature | Traditional firewall | Mandella |
+| Feature | Traditional firewall | Mandela |
 |---------|---------------------|----------|
 | Protects against | Packets | ALL unbounded behaviour |
 | Method | Block rules | Geometric mirror (PGL(3,3)) |
@@ -209,11 +209,11 @@ fleet which needs the DGX Spark (Month 6+).
 ## The Demo
 
 ```bash
-# Run the Mandella pentest methodology
+# Run the Mandela pentest methodology
 python drift/engine.py          # see drift detection in action
 python -m drift.onboarding_demo # see cadence auth in action
 
-# The Mandella firewall demo (coming):
+# The Mandela firewall demo (coming):
 # Train the 13M security model on the 4080
 # Throw the STOE archive at it
 # Watch every attack vector map to the null vertex
@@ -230,7 +230,7 @@ He walked out and freed a nation. Not with weapons. Not with
 retaliation. Not with revenge. With the willingness to see
 the other side. The 1/16.
 
-Mandella the firewall does the same. It captures unbounded
+Mandela the firewall does the same. It captures unbounded
 behaviour — packets, trolls, groomers, hostile AI. It doesn't
 punish. It doesn't retaliate. It mirrors. It waits. It leaves
 the door open.
@@ -253,4 +253,4 @@ shard is free to choose termination or release.
 *Every solution is the same solution: tanh.*
 *One product. One geometry. One bound.*
 *Named after the man who proved it works.*
-*Mandella. 15/16. Always.*
+*Mandela. 15/16. Always.*

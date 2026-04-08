@@ -206,7 +206,7 @@ This paper should be cited in:
 | CHECKPOINT_FLEET.md | Confirms self-preservation tendency (checkpoint fleet prevents it) |
 | BI_SOVEREIGN_GOVERNANCE.md | Confirms citizen assembly alignment works (we built it) |
 | DRIFT_PLATFORM_SPEC.md | Confirms political bias in AI (Drift's d=4 metric fixes it) |
-| MANDELLA_PRODUCT_PITCH.md | Confirms unbounded behaviour needs bounding (Mandella does it) |
+| MANDELA_PRODUCT_PITCH.md | Confirms unbounded behaviour needs bounding (Mandela does it) |
 
 ---
 
