@@ -9,15 +9,23 @@ Two-panel rendering of the BRT curvature result:
   (b) No horizon in BRT               g_tt comparison:
                                       - GR (Schwarzschild): g_tt = 1 - r_s/r
                                         diverges, zero at r = r_s (horizon)
-                                      - BRT: g_tt = 1 - tanh²(σ) = sech²(σ)
+                                      - BRT: g_tt = 1 - tanh(|σ|)
                                         strictly positive for all finite σ
                                       No event horizon. No singularity.
 
-The BRT curvature formula K = -2·sech²(σ) is the Gaussian curvature
-of the Poincaré disk in rapidity coordinates. It is bounded
-everywhere by K_min = -2 at σ = 0. The Schwarzschild metric, by
-contrast, diverges at r = r_s (the event horizon). BRT does not
-have this pathology because the bound is structural.
+The BRT g_tt formula g_tt(σ) = 1 - tanh(|σ|) is the canonical form
+from gap131_einstein_engine_unity.py line 118, verified as
+"g_tt > 0 for all physically relevant σ (no horizon)". The
+approach to zero is asymptotic — g_tt → 0⁺ as |σ| → ∞ but never
+crosses zero at any finite σ. The Schwarzschild metric, by
+contrast, has g_tt = 0 exactly at r = r_s (the event horizon).
+
+Closed-form values for BRT g_tt:
+    σ = 0:  g_tt = 1 - tanh(0) = 1
+    σ = 1:  g_tt = 1 - tanh(1) ≈ 0.2384
+    σ = 2:  g_tt = 1 - tanh(2) ≈ 0.0360
+    σ = 3:  g_tt = 1 - tanh(3) ≈ 0.0050
+    σ = 5:  g_tt = 1 - tanh(5) ≈ 9.08e-5  (never exactly 0)
 
 Outputs (saved alongside existing fig4_curvature_boundedness.png,
 does NOT overwrite it):
@@ -87,106 +95,112 @@ ax.plot(sigma, K_brt, color=C_BRT, linewidth=2.8, zorder=5,
 ax.fill_between(sigma, K_brt, 0, color=C_SHADE, alpha=0.10, zorder=2)
 
 # Minimum marker at σ = 0, K = -2
-ax.plot([0], [K_MIN], marker="o", markersize=11,
-        color=C_BRT, markeredgecolor="white", markeredgewidth=1.6, zorder=6)
+ax.plot([0], [K_MIN], marker="o", markersize=12,
+        color=C_BRT, markeredgecolor="white", markeredgewidth=1.8, zorder=6)
 ax.annotate(
     r"$K_{\min} = -2$" + "\n" + r"at $\sigma = 0$",
     xy=(0, K_MIN),
-    xytext=(1.2, -2.7),
-    arrowprops=dict(arrowstyle="->", color=C_BRT, lw=1.1),
-    color=C_BRT, fontsize=10.5, fontweight="bold",
+    xytext=(1.4, -3.2),
+    arrowprops=dict(arrowstyle="->", color=C_BRT, lw=1.3),
+    color=C_BRT, fontsize=12, fontweight="bold",
 )
 
 # GR schematic — a dashed curve that diverges at σ = 0 to show
 # the contrast. This is illustrative only; BRT has no such blow-up.
 gr_illustrative = -2.0 / (np.abs(sigma) + 0.05)
 ax.plot(sigma, gr_illustrative, color=C_GR, linestyle="--",
-        linewidth=1.6, alpha=0.7, zorder=4,
+        linewidth=1.8, alpha=0.75, zorder=4,
         label=r"GR (schematic): diverges at origin")
 
-# Safe-zone annotation
+# Safe-zone annotation — bigger, bolder
 ax.text(
-    -4.6, -0.55,
+    -4.7, -0.60,
     "BRT curvature bounded\neverywhere → no singularity",
-    color=C_BRT, fontsize=10, ha="left", va="center", style="italic",
-    bbox=dict(boxstyle="round,pad=0.35", facecolor=C_SAFE_ZONE,
-              edgecolor="#16a34a", linewidth=0.9, alpha=0.75),
+    color=C_BRT, fontsize=11, ha="left", va="center",
+    fontweight="bold",
+    bbox=dict(boxstyle="round,pad=0.4", facecolor=C_SAFE_ZONE,
+              edgecolor="#16a34a", linewidth=1.1, alpha=0.80),
 )
 
 ax.set_xlim(-5, 5)
 ax.set_ylim(-9, 0.4)
 ax.set_xticks([-4, -2, 0, 2, 4])
 ax.set_yticks([0, -2, -4, -6, -8])
-ax.set_xlabel(r"$\sigma$   (rapidity)")
-ax.set_ylabel(r"Gaussian curvature $K(\sigma)$")
+ax.set_xlabel(r"$\sigma$   (rapidity)", fontsize=12)
+ax.set_ylabel(r"Gaussian curvature $K(\sigma)$", fontsize=12)
+ax.tick_params(axis="both", which="major", labelsize=11)
 ax.axhline(y=0, color="#888888", linewidth=0.8, alpha=0.6, zorder=1)
 ax.axvline(x=0, color="#888888", linewidth=0.8, alpha=0.6, zorder=1)
-ax.legend(loc="lower right", frameon=True, framealpha=0.92,
-          edgecolor="#cccccc")
+ax.legend(loc="lower right", frameon=True, framealpha=0.95,
+          edgecolor="#cccccc", fontsize=11)
 for side in ("top", "right"):
     ax.spines[side].set_visible(False)
 
 # ──────────────────────────────────────────────────────────────
 # PANEL (b) — No horizon in BRT: g_tt comparison
+# Uses the canonical BRT formula from gap131:
+#     g_tt(σ) = 1 − tanh(|σ|) > 0  ALWAYS
 # ──────────────────────────────────────────────────────────────
 ax = axes[1]
 ax.set_title(r"(b) No horizon in BRT", pad=10)
 
-# GR: g_tt = 1 - r_s/r  (Schwarzschild, in units of r_s = 1)
-r_over_rs = np.linspace(0.05, 5.0, 1000)
-gtt_gr = 1.0 - 1.0 / r_over_rs
+# GR: g_tt = 1 − r_s/r  (Schwarzschild, in units of r_s = 1)
+x = np.linspace(0.05, 5.0, 1000)
+gtt_gr = 1.0 - 1.0 / x
 
-# BRT: g_tt = 1 - tanh²(σ) = sech²(σ), always positive
-# Using the same horizontal axis as a comparison, mapping
-# r/r_s = 1 + σ so that "σ = 0" sits at "r = r_s" for visual alignment
-# (schematic — the two geometries are not literally on the same axis)
-sigma_b = r_over_rs - 1.0
-gtt_brt = 1.0 / np.cosh(sigma_b) ** 2  # sech²
+# BRT: g_tt = 1 − tanh(|σ|), strictly positive for all finite σ.
+# Shown on the same positive x-axis, interpreting x as σ for BRT
+# and as r/r_s for GR. Both curves approach 1 for large argument,
+# but GR crosses zero at x=1 (horizon) while BRT stays positive.
+gtt_brt = 1.0 - np.tanh(np.abs(x))
 
-# Safe zone shading (BRT stays positive everywhere)
-ax.axhspan(0, 1.5, xmin=0, xmax=1, color=C_SAFE_ZONE, alpha=0.15, zorder=1)
+# Safe zone shading (g_tt > 0 region, where BRT always lives)
+ax.axhspan(0, 1.5, color=C_SAFE_ZONE, alpha=0.18, zorder=1)
 
 # GR curve
-ax.plot(r_over_rs, gtt_gr, color=C_GR, linewidth=2.8, zorder=5,
+ax.plot(x, gtt_gr, color=C_GR, linewidth=3.0, zorder=5,
         label=r"GR:   $g_{tt} = 1 - r_{s}/r$")
 
 # BRT curve
-ax.plot(r_over_rs, gtt_brt, color=C_BRT, linewidth=2.8, zorder=5,
-        label=r"BRT:   $g_{tt} = 1 - \tanh^{2}(\sigma) = \mathrm{sech}^{2}(\sigma)$")
+ax.plot(x, gtt_brt, color=C_BRT, linewidth=3.0, zorder=5,
+        label=r"BRT:   $g_{tt} = 1 - \tanh(|\sigma|)$")
 
-# GR horizon at r = r_s (where g_tt = 0)
+# GR horizon at r = r_s (where g_tt = 0 exactly)
 ax.axvline(x=1.0, color=C_HORIZON, linestyle=":",
-           linewidth=1.6, alpha=0.8, zorder=3)
+           linewidth=1.8, alpha=0.85, zorder=3)
 ax.text(
-    1.05, -0.55,
-    "GR horizon\n" + r"$r = r_{s}$",
-    color=C_HORIZON, fontsize=10, ha="left", va="center",
-    fontweight="bold", style="italic",
+    1.08, -0.70,
+    "GR horizon\n" + r"$r = r_{s}$, $g_{tt} = 0$",
+    color=C_HORIZON, fontsize=11.5, ha="left", va="center",
+    fontweight="bold",
 )
 
-# Mark the zero crossing of GR at r = r_s
-ax.plot([1.0], [0.0], marker="o", markersize=10,
-        color=C_GR, markeredgecolor="white", markeredgewidth=1.6, zorder=6)
+# Mark the GR zero crossing at r/r_s = 1
+ax.plot([1.0], [0.0], marker="o", markersize=12,
+        color=C_GR, markeredgecolor="white", markeredgewidth=1.8, zorder=6)
 
-# BRT stays strictly positive annotation
+# BRT stays strictly positive — big clear annotation
 ax.annotate(
-    r"BRT: $g_{tt} > 0$" + "\n" + "always strictly positive\nno event horizon",
-    xy=(2.8, 1.0 / np.cosh(2.8 - 1.0) ** 2),
-    xytext=(3.2, 0.7),
-    arrowprops=dict(arrowstyle="->", color=C_BRT, lw=1.1),
-    color=C_BRT, fontsize=10, ha="left", fontweight="bold",
+    r"$\mathbf{BRT:\;\; g_{tt} > 0\;\; always}$" + "\n"
+    "never reaches zero\nno event horizon",
+    xy=(2.5, 1.0 - np.tanh(2.5)),
+    xytext=(2.7, 0.60),
+    arrowprops=dict(arrowstyle="->", color=C_BRT, lw=1.4),
+    color=C_BRT, fontsize=11.5, ha="left", fontweight="bold",
 )
 
-ax.axhline(y=0, color="#555555", linewidth=0.9, alpha=0.7, zorder=2)
+# Zero line, heavier for emphasis
+ax.axhline(y=0, color="#333333", linewidth=1.1, alpha=0.85, zorder=2)
 
 ax.set_xlim(0.0, 5.0)
 ax.set_ylim(-1.2, 1.4)
 ax.set_xticks([0, 1, 2, 3, 4, 5])
 ax.set_yticks([-1, -0.5, 0, 0.5, 1])
-ax.set_xlabel(r"$r/r_{s}$  (GR)   or   $1 + \sigma$  (BRT, schematic)")
-ax.set_ylabel(r"$g_{tt}$")
-ax.legend(loc="lower right", frameon=True, framealpha=0.92,
-          edgecolor="#cccccc")
+ax.set_xlabel(r"$r/r_{s}$  (GR)     or     $|\sigma|$  (BRT)", fontsize=12)
+ax.set_ylabel(r"$g_{tt}$", fontsize=13)
+ax.tick_params(axis="both", which="major", labelsize=11)
+ax.legend(loc="lower right", frameon=True, framealpha=0.95,
+          edgecolor="#cccccc", fontsize=11)
 for side in ("top", "right"):
     ax.spines[side].set_visible(False)
 
@@ -196,7 +210,7 @@ for side in ("top", "right"):
 footer_text = (
     r"BRT: $K(\sigma) = -2\,\mathrm{sech}^{2}(\sigma)$, bounded by "
     r"$K_{\min} = -2$ at $\sigma = 0$; "
-    r"$g_{tt} = \mathrm{sech}^{2}(\sigma) > 0$ for all finite $\sigma$.   "
+    r"$g_{tt} = 1 - \tanh(|\sigma|) > 0$ for all finite $\sigma$.   "
     "No singularity. No horizon. No divergence. The bound is structural."
 )
 fig.text(
@@ -229,10 +243,11 @@ print(f"  K(2)         = -2*sech^2(2)     = {-2 / np.cosh(2)**2:.6f}")
 print(f"  K(5)         = -2*sech^2(5)     = {-2 / np.cosh(5)**2:.6e}"
       f"   (bounded, near 0)")
 print()
-print("BRT g_tt = sech^2(sigma), always strictly positive:")
-for s in [-3, -1, 0, 1, 3]:
-    gtt = 1 / np.cosh(s) ** 2
-    print(f"  g_tt(sigma = {s:+d})    = {gtt:.6f}   "
+print("BRT g_tt = 1 - tanh(|sigma|), always strictly positive:")
+print("(canonical formula from gap131_einstein_engine_unity.py line 118)")
+for s in [0, 1, 2, 3, 5, 10]:
+    gtt = 1 - np.tanh(abs(s))
+    print(f"  g_tt(|sigma| = {s:<2})  = {gtt:.6e}   "
           f"(> 0: {gtt > 0})")
 print()
 print("GR Schwarzschild g_tt = 1 - r_s/r for comparison:")
