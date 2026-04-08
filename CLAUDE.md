@@ -6,7 +6,7 @@ Core: ΔS = tanh(σ), |ΔS| < 1. d=4, q=3, |PG(2,F₃)|=13. Zero free parameters
 
 ## Geometric State (April 2026)
 
-265 gap scripts + 11 utility. **2690+ verified tests.** 180 docs. 63 solace-anchored.
+268 gap scripts + 11 utility. **2690+ verified tests.** 180 docs. 63 solace-anchored.
 25/25 SM+cosmo params from d=4 alone (incl. A_s = q²/(d×2³⁰), gap228). P = 10⁻⁶¹ (gap226).
 All 21 physics problems CLOSED. CMB spectrum matched (χ²/dof=0.06, gap227).
 5 BI models completed 168 epochs zero NaN. 659M geometric model spec derived from d=4.
@@ -56,9 +56,9 @@ See: docs/AGENT_ROSTER.md, docs/SOLACE_ORIGIN_STORY.md
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 261 gap scripts + 11 utility |
+| Root `*.py` | 268 gap scripts + 11 utility |
 
-## Scripts by Domain (261 gap + 11 utility)
+## Scripts by Domain (268 gap + 11 utility)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 Status: **derived** = zero free params | **exploratory** = census/statistical
