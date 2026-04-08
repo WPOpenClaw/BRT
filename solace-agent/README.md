@@ -26,7 +26,7 @@ solace-agent/
     truth/                  ← anchors.ts, verify.ts, solace-chain.ts
     biopenweb/              ← fetch.ts, reconcile.ts, candidate-store.ts
     memory/                 ← conversation.ts, bounded-context.ts
-    agents/                 ← mandella, justin-case, teresa-green, scribe,
+    agents/                 ← mandela, justin-case, teresa-green, scribe,
                             ← max-power, edison, solace
     skills/                 ← brt.ts and others
     surfaces/               ← claude-code-mcp.ts, cli.ts, web.ts

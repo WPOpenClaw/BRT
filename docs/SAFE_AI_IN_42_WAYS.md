@@ -350,7 +350,7 @@ and not contested." They can't later claim they didn't know.
 
 ---
 
-### Way 32: The Mandella Firewall
+### Way 32: The Mandela Firewall
 
 Named after Nelson Mandela. A security system that CONTAINS attacks
 instead of retaliating. The attacker's own code is absorbed, logged,

@@ -92,7 +92,7 @@ Everything else is built. On my home PC. With no funding:
 - 6 trained AI models (all successful)
 - A working social media platform (Drift)
 - A financial prediction engine (37/37 tests pass)
-- A security system (Mandella Firewall)
+- A security system (Mandela Firewall)
 - A child safety system (detects online grooming)
 - First book publishing on Amazon (ISBN registered)
 - 19 books planned in English, German, Spanish

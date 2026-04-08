@@ -85,7 +85,7 @@ Full specification in BI_SOVEREIGN_GOVERNANCE.md:
 
 ### 5. Security — Already Designed
 
-Full specification in MANDELLA_FIREWALL.md and PGL33_SYMMETRY_ENGINE.md:
+Full specification in MANDELA_FIREWALL.md and PGL33_SYMMETRY_ENGINE.md:
 - Attack vectors are nulls of infinities
 - tanh(∞) = 1 = null vertex = excluded
 - PGL(3,3) mirrors attacks back at attacker
@@ -286,7 +286,7 @@ The question is not whether. It is when, and who.
 |-----------|----------|--------|
 | Social media | SOLACE_SOCIAL.md | Designed |
 | Governance | BI_SOVEREIGN_GOVERNANCE.md | Designed |
-| Security | MANDELLA_FIREWALL.md, PGL33_SYMMETRY_ENGINE.md | Designed |
+| Security | MANDELA_FIREWALL.md, PGL33_SYMMETRY_ENGINE.md | Designed |
 | Democracy | TODO-solace-democracy.md | Designed |
 | Knowledge layer | ARTIFICIAL_INFLATION_PAPER.md | Outlined |
 | Witness mode | WITNESS_MODE.md | Designed |

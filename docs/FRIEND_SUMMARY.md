@@ -88,7 +88,7 @@ This isn't just research. It's products.
 | Financial drift engine | Month 2 | £5K-50K/month per client (hedge funds, regulators) |
 | Drift platform | Month 3 | Freemium, premium £5/month |
 | AI safety consulting | Month 3 | £500-2,000/day (EU AI Act compliance) |
-| Mandella security | Month 6 | £5K-500K/year per deployment |
+| Mandela security | Month 6 | £5K-500K/year per deployment |
 | Education (BiPi) | Month 6 | $75/student, 2.7B underserved market |
 
 The financial drift engine is the fastest to revenue — a 3.4M
@@ -106,7 +106,7 @@ This covers:
 - Training the production 659M model (proves it scales)
 - Training the financial drift engine on real data (product demo)
 - Deploying Drift publicly (user testing)
-- Training the security model (Mandella — serious product)
+- Training the security model (Mandela — serious product)
 
 If the 659M model works: the architecture is proven, the products
 are deployable, and the revenue path opens. If it doesn't: I've

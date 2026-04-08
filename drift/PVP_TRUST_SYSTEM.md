@@ -53,7 +53,7 @@ The internet has the same structure as open-world PvP:
 | Kill a noob | Bully a newcomer → cowardly, everyone sees it |
 | Serial killer | Serial troll → isolated by the community |
 | Name colour system | d=4 metric (reputation from behaviour) |
-| Guards | Mandella (geometric protection for vulnerable users) |
+| Guards | Mandela (geometric protection for vulnerable users) |
 | White name | High FACT user — trusted, posts rise |
 | Yellow name | Drifting — some ALTERED content, engagement slowing |
 | Red name | Serial FABRICATION — posts sink, talking to nobody |
@@ -215,24 +215,24 @@ the geometry just made it visible.
 
 ---
 
-## Guard System (Mandella as Town Guards)
+## Guard System (Mandela as Town Guards)
 
-In Mir, guards protected towns. In Drift, Mandella protects
+In Mir, guards protected towns. In Drift, Mandela protects
 vulnerable users:
 
 ```
-Mandella guard triggers:
+Mandela guard triggers:
   - New user being targeted (noob protection)
   - Grooming pattern detected (child protection)
   - Coordinated attack (bot farm or pile-on)
   - Grief/bereavement post being trolled (sensitivity)
 
-Mandella response:
+Mandela response:
   - NOT banning the attacker
   - Geometric penalty on the aggressor
   - Shield on the victim (their posts protected from pile-on)
   - Chain evidence logged (for the victim if they need it later)
-  - The guard doesn't fight. It shields. Same as Mandella — the
+  - The guard doesn't fight. It shields. Same as Mandela — the
     mirror, not the sword.
 ```
 

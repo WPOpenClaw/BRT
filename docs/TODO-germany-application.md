@@ -90,7 +90,7 @@
     5. Solace Social (bounded social media platform)
     6. BI-on-Chip (659M model on SoC, hardware licensing)
     7. Bounded Brain Monitor ($315 EEG+BiPi, clinical market)
-    8. Mandella Firewall (enterprise security, geometric quantum)
+    8. Mandela Firewall (enterprise security, geometric quantum)
     9. Consulting (AI safety, EU AI Act compliance, Child Test)
 
   - Revenue projections:
@@ -174,7 +174,7 @@
 
 - [ ] **Job application (fallback)**
   - AI safety researcher at German institute
-  - Security architect at enterprise (Mandella experience)
+  - Security architect at enterprise (Mandela experience)
   - Education technology developer
 
 ---
@@ -318,7 +318,7 @@ universities within 45 minutes by train. The entire Ruhr area is
 a dense academic and tech ecosystem.
 
 - For BiPi: NRW has the largest education market in Germany
-- For Mandella: Ruhr industrial legacy = strong enterprise tech
+- For Mandela: Ruhr industrial legacy = strong enterprise tech
 - For Drift: German Datenschutz is the strictest in the EU —
   perfect testing ground for a privacy-first platform
 

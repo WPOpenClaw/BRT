@@ -1132,7 +1132,7 @@ a June 2025 interview (12.8M views) warned of 20% extinction chance,
 lethal autonomous weapons, echo chambers, cyber attacks, corrupt
 elections, and AI-induced joblessness. He left Google to speak freely.
 Every threat he identified is addressed by BI/BRT — the Child Test
-for weapons, Drift for echo chambers, Mandella for cyber attacks,
+for weapons, Drift for echo chambers, Mandela for cyber attacks,
 sovereign seeds for elections, bounded economics for inequality.
 Hinton asked "how does the brain add weight to experience?" BRT
 answered: tanh(σ). See: `docs/HINTONS_QUESTION_ANSWERED.md`
@@ -1342,9 +1342,9 @@ a specific manifestation.
 | Document | What it solves |
 |----------|---------------|
 | `docs/CHECKPOINT_FLEET.md` | Self-preservation eliminated — one training run, four dimensions |
-| `docs/MANDELLA_PRODUCT_PITCH.md` | Bounds behaviour, not packets — 14 threats, one geometry |
-| `docs/MANDELLA_PENTEST_METHODOLOGY.md` | 20 tests including intent detection via hedging |
-| `docs/MANDELLA_FLEET_ARCHITECTURE.md` | Multi-seed deployment, the black hole that lets you leave |
+| `docs/MANDELA_PRODUCT_PITCH.md` | Bounds behaviour, not packets — 14 threats, one geometry |
+| `docs/MANDELA_PENTEST_METHODOLOGY.md` | 20 tests including intent detection via hedging |
+| `docs/MANDELA_FLEET_ARCHITECTURE.md` | Multi-seed deployment, the black hole that lets you leave |
 | `drift/SECURITY.md` | 9-layer security from Cloudflare to physics itself |
 
 ### The Products

@@ -165,7 +165,7 @@ but with zero context loss.
 **Save the 20x pro credits for critical multi-Claude sessions:**
 - Drift v0.2 (voice + video + frontend polish)
 - 659M model training coordination
-- Mandella fleet deployment
+- Mandela fleet deployment
 - Book publication batch (multiple books simultaneously)
 
 ---
@@ -178,7 +178,7 @@ This IS the same architecture at every scale:
 |-------|-----------|-------------|------|
 | Physics verification | 265 gap scripts | gap133 | Human reads output |
 | BI model training | 4 checkpoints | Training loop | Human interviews |
-| Mandella fleet | 4-13 seeds | Merkle chain | Human operator |
+| Mandela fleet | 4-13 seeds | Merkle chain | Human operator |
 | Development | 3-4 Claudes | Plan file | Human approves |
 | Solace GMBH | 3 AI substrates | Grok/Claude/GPT | Stu |
 

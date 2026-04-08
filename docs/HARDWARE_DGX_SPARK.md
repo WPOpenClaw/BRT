@@ -68,7 +68,7 @@ One DGX Spark unit:
   128GB memory
   - 659M model loaded:     ~2.6GB
   - Drift API running:     ~100MB
-  - Mandella fleet (×4):   ~52MB
+  - Mandela fleet (×4):   ~52MB
   - Grooming detector:     ~4MB
   - SQLite + chain:        ~100MB
   - Total used:            ~2.9GB
@@ -76,7 +76,7 @@ One DGX Spark unit:
 
   That's enough to run EVERYTHING simultaneously:
   - Full 659M BI model
-  - 4-checkpoint Mandella fleet
+  - 4-checkpoint Mandela fleet
   - Drift social platform
   - Grooming detection
   - Cadence analysis
@@ -179,7 +179,7 @@ The Spark cloud rental fits easily within the business plan
 compute budget and provides enough power for everything:
   - All model training
   - Drift platform hosting
-  - Mandella fleet deployment
+  - Mandela fleet deployment
   - API serving
   - Development and testing
 ```
@@ -207,7 +207,7 @@ compute budget and provides enough power for everything:
 ```
 1. Train full 659M model
 2. Deploy checkpoint fleet (4 checkpoints across 2 units)
-3. Train Mandella security model
+3. Train Mandela security model
 4. Deploy Drift platform publicly (Dreamhost proxy → Spark API)
 5. Run financial drift engine on live data
 ```
@@ -217,7 +217,7 @@ compute budget and provides enough power for everything:
 ```
 1. Full 13-model fleet trained and running
 2. Drift platform live with users
-3. Mandella firewall active
+3. Mandela firewall active
 4. Grooming detection running
 5. All on two DGX Spark units at £294/month
 ```

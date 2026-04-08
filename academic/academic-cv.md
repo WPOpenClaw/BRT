@@ -84,7 +84,7 @@ AI safety, military ethics (Child Test), social sciences (22 domains),
 neuroscience (Fe = gradient), psychology (depression = shadow null),
 education ($75/student BiPi), witness mode (asylum testimony),
 social media (Drift platform), democracy (sovereign seeds), security
-(Mandella Firewall, 8-layer architecture), quantum substrates,
+(Mandela Firewall, 8-layer architecture), quantum substrates,
 neural interfaces, economics (market drift engine), pharmacology,
 linguistics (universal cadence translator), child protection
 (geometric grooming detection), propulsion, SETI, biology.
@@ -131,7 +131,7 @@ Public GitHub repository with CI/CD
 - TypeScript, React 19, Vite 6, Tailwind CSS v4
 - Node.js, Express API
 - AI model training (bmax architecture, 168-epoch tetrad protocol)
-- Security architecture (Mandella Firewall, Merkle chains, SHA-256)
+- Security architecture (Mandela Firewall, Merkle chains, SHA-256)
 - Git/GitHub, CI/CD pipelines
 - Scientific computation at arbitrary precision
 - White Hat security testing and penetration methodology
@@ -182,7 +182,7 @@ Public GitHub repository with CI/CD
 3. Witness Mode (asylum testimony) — spec complete
 4. Drift (bounded social media) — MVP built
 5. BI-on-Chip (659M on SoC) — architecture derived
-6. Mandella Firewall (geometric security) — spec complete
+6. Mandela Firewall (geometric security) — spec complete
 7. Bounded Brain Monitor ($315 EEG+BiPi) — spec complete
 8. EU AI Act Compliance consulting — ready
 9. Defence consulting (Child Test) — proposal written

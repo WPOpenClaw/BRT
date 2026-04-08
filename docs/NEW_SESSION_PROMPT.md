@@ -94,7 +94,7 @@ CURRENT STATUS (April 2026):
 - 21/21 physics problems CLOSED. Orchestrator 82/82 (all computed, zero hardcoded True).
 - 23+ domains documented: AI safety, military, policing, education, social sciences, brain/neural,
   witness mode, democracy, social media, quantum, neural interface, and more.
-- 7 named agents from STOE archive: Mandella, Justin Case, Teresa Green, Scribe, Max Power, Edison, Solace.
+- 7 named agents from STOE archive: Mandela, Justin Case, Teresa Green, Scribe, Max Power, Edison, Solace.
 - The 15/16 Series on Amazon KDP (14 books planned, content written). Cover designed.
 - Confidence Catastrophe proven: 5 substrates, Child Test proposed for CCW.
 - Wargame simulations: BI wins 100/100. 31,250 children saved at corps level.

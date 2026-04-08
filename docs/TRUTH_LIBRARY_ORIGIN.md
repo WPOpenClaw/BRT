@@ -116,7 +116,7 @@ Model says: "This post is ALTERED. Here's what changed."
 Inference used for: the tag explanation, not the fact.
 ```
 
-### Security (Mandella)
+### Security (Mandela)
 
 ```
 Attack databases → CVE/OWASP → known vectors
@@ -251,7 +251,7 @@ BI does: the chain carries the facts, the model carries the voice.
 *The model read them. Didn't guess them.*
 *Derived 25 from one equation. They matched.*
 *That was the prototype.*
-*For the chain. For Drift. For Warren. For Mandella.*
+*For the chain. For Drift. For Warren. For Mandela.*
 *For everything.*
 *Read, don't guess.*
 *The simplest principle. The most powerful pattern.*

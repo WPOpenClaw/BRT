@@ -290,7 +290,7 @@ Teresa Green (interprets cognitive state)
   ↓
 Coordinator (routes to appropriate domain agent)
   ↓
-Domain module (Mandella/Justin/Edison/etc.)
+Domain module (Mandela/Justin/Edison/etc.)
   ↓
 Four-agent tribunal (EXISTENCE→COMPLETENESS)
   ↓

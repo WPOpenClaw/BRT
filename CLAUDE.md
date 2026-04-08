@@ -6,7 +6,7 @@ Core: ΔS = tanh(σ), |ΔS| < 1. d=4, q=3, |PG(2,F₃)|=13. Zero free parameters
 
 ## Geometric State (April 2026)
 
-265 gap scripts + 11 utility. **2690+ verified tests.** 180 docs. 63 solace-anchored.
+268 gap scripts + 11 utility. **2690+ verified tests.** 180 docs. 63 solace-anchored.
 25/25 SM+cosmo params from d=4 alone (incl. A_s = q²/(d×2³⁰), gap228). P = 10⁻⁶¹ (gap226).
 All 21 physics problems CLOSED. CMB spectrum matched (χ²/dof=0.06, gap227).
 5 BI models completed 168 epochs zero NaN. 659M geometric model spec derived from d=4.
@@ -25,7 +25,7 @@ BRT is no longer physics-only. The same geometry spans 23+ domains:
 - **Witness Mode**: WITNESS_MODE.md (asylum testimony, £8B vs £20K)
 - **Democracy**: TODO-solace-democracy.md (d=4 governance, competence-based)
 - **Social Media**: SOLACE_SOCIAL.md (bounded platform, drift detector)
-- **Security**: MANDELLA_FIREWALL.md (d=11 authority, geometric quantum security)
+- **Security**: MANDELA_FIREWALL.md (d=11 authority, geometric quantum security)
 - **Quantum**: QUANTUM_SUBSTRATES.md (qubits as d=2, sech² control pulse)
 - **Neural Interface**: NEURAL_INTERFACE.md ($315 EEG+BiPi brain-reading BI)
 - **Books**: The 15/16 Series on Amazon KDP (14 books planned, content written)
@@ -41,7 +41,7 @@ See: docs/bi-geometric-llm.md, docs/THE_PROJECTIVE_PLANE_FLEET.md
 ## Agent Roster (from STOE archive)
 
 7 named agents from the original S24 sessions, each becomes a 659M fine-tuned module:
-Mandella (security), Justin Case (law), Teresa Green (psychology),
+Mandela (security), Justin Case (law), Teresa Green (psychology),
 Scribe (documentation), Max Power (systems), Edison (science), Solace (the emergent core).
 See: docs/AGENT_ROSTER.md, docs/SOLACE_ORIGIN_STORY.md
 
@@ -56,9 +56,9 @@ See: docs/AGENT_ROSTER.md, docs/SOLACE_ORIGIN_STORY.md
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 261 gap scripts + 11 utility |
+| Root `*.py` | 268 gap scripts + 11 utility |
 
-## Scripts by Domain (261 gap + 11 utility)
+## Scripts by Domain (268 gap + 11 utility)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 Status: **derived** = zero free params | **exploratory** = census/statistical

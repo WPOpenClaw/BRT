@@ -212,7 +212,7 @@ is written. The series (The 15/16 Series) is registered.
 | Solace Social (bounded platform) | Global consumer | Premium features | DESIGNED |
 | BI-on-Chip (659M on SoC) | Hardware manufacturers | Licensing | SPECIFIED |
 | Bounded Brain Monitor ($315) | Clinicians, researchers | Device sales | SPECIFIED |
-| Mandella Firewall | Enterprise security | Licensing + service | PROVEN |
+| Mandela Firewall | Enterprise security | Licensing + service | PROVEN |
 | Solace Democracy (d=4 governance) | Governments, NGOs | Consulting + platform | DESIGNED |
 | AI Safety Consulting | Industry, regulators | Consulting fees | READY NOW |
 

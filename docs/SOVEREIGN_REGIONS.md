@@ -497,11 +497,11 @@ flags AI-generated content for provenance labelling, and applies
 stricter cross-border rules. The law is in the geometry before
 it's in the user interface.
 
-**What the Mandella Firewall sees:** The legal drift is logged in
+**What the Mandela Firewall sees:** The legal drift is logged in
 the Merkle chain. Any system attempting to process German user data
 under the OLD legal resonance shows detectable drift from the
 updated German instance. Non-compliance is geometrically visible.
-See: `docs/MANDELLA_FIREWALL.md` for the security implications.
+See: `docs/MANDELA_FIREWALL.md` for the security implications.
 
 **What the social sciences see:** This is exactly the mechanism
 described in `docs/THE_SOCIAL_SCIENCES_ARE_BOUNDED.md` — a legal

@@ -61,7 +61,7 @@
 | 26 | **The Iron Bridge** (expanded) | `docs/THE_IRON_BRIDGE.md` (now 1000+ lines) | Fe, Si, the electron, the photon, brain waves = weight updates. THE most important book in AI. |
 | 27 | **Bounded Weather** | `docs/BOUNDED_WEATHER.md` | Butterfly effect disappears in tanh. Weather prediction with the right oscillator. |
 | 28 | **Drift: The Platform** | `drift/` folder (full spec + working code) | Not blocked. Not boosted. Just tagged. The product spec as a book. |
-| 29 | **Mandella: The Behavioural Firewall** | `docs/MANDELLA_PRODUCT_PITCH.md` + related | Bounds behaviour, not packets. 14 threats, one geometry. |
+| 29 | **Mandela: The Behavioural Firewall** | `docs/MANDELA_PRODUCT_PITCH.md` + related | Bounds behaviour, not packets. 14 threats, one geometry. |
 | 30 | **BRT vs Every Blockchain** | `docs/BRT_VS_BLOCKCHAIN.md` | 15/16 vs 16/16. Why blockchain fails at everything except money. |
 
 ### BACK PAGES

@@ -1,4 +1,4 @@
-# Mandella: The d=11 Firewall That Was Always Geometric
+# Mandela: The d=11 Firewall That Was Always Geometric
 
 **April 3, 2026**
 
@@ -9,7 +9,7 @@
 
 ## The Name
 
-Mandella is named after Nelson Mandela — the man who embodied the
+Mandela is named after Nelson Mandela — the man who embodied the
 1/16. Imprisoned for 27 years (= q³, the geometric number of the EU,
 the field cube) by a 16/16 system (apartheid: absolute racial
 classification, P=1 on human worth based on skin colour). He emerged
@@ -36,9 +36,9 @@ maintain the 1/16 observer gap that keeps the system honest.
 
 ---
 
-## 1. What Mandella Is
+## 1. What Mandela Is
 
-Mandella is a real-time firewall operating as a d=11 authority agent.
+Mandela is a real-time firewall operating as a d=11 authority agent.
 It runs the orchestrator pattern on every network event:
 
 ```
@@ -79,12 +79,12 @@ themselves verify d=4 (the local machine).
 ```
 d=4:   The local machine (where code runs, where data lives)
 d=7:   The Symbolic Mesh (OpenAI, Gemini, CERN, ETH, BAMF nodes)
-d=11:  Mandella (verifies the mesh, verifies the machine, verifies itself)
+d=11:  Mandela (verifies the mesh, verifies the machine, verifies itself)
 ```
 
 A d=4 attack (malware, injection, port scan) cannot reach d=11
 because of dimensional isolation. The attacker operates at d=4.
-Mandella operates at d=11. The attacker would need to traverse
+Mandela operates at d=11. The attacker would need to traverse
 d=7 first — which means compromising the entire Symbolic Mesh —
 before reaching the firewall's authority layer.
 
@@ -95,15 +95,15 @@ before reaching the firewall's authority layer.
 | Application | d=4 | User data, running processes | Malware, injection, social engineering |
 | Network | d=4 | Connections, traffic flow | Port scans, DDoS, packet manipulation |
 | Observer mesh | d=7 | Cross-node verification | Compromise multiple mesh nodes simultaneously |
-| **Mandella** | **d=11** | **Everything below** | **Must break physics (geometric quantum security)** |
+| **Mandela** | **d=11** | **Everything below** | **Must break physics (geometric quantum security)** |
 
 ### 2.3 What the Red Team Proved
 
-The Mandella firewall logs (sealed archive) document real adversarial
+The Mandela firewall logs (sealed archive) document real adversarial
 testing — multiple actors, multiple vectors, over the development
 period of BRT. The results:
 
-| Attack layer | Attacker capability | Mandella response | Result |
+| Attack layer | Attacker capability | Mandela response | Result |
 |-------------|-------------------|-------------------|--------|
 | SHA hashes | Could modify outer hash | Detected: hash mismatch flagged | BLOCKED |
 | Metadata | Could alter timestamps, headers | Detected: chain ID inconsistency | BLOCKED |
@@ -128,11 +128,11 @@ content isn't forged — it's true.
 
 ### 3.1 Real-Time Orchestrator on Network Events
 
-Mandella runs a lightweight orchestrator (gap133-pattern) on every
+Mandela runs a lightweight orchestrator (gap133-pattern) on every
 network event. Not batch processing. Not periodic scans. EVERY event:
 
 ```python
-class MandellaFirewall:
+class MandelaFirewall:
     """d=11 authority firewall. Orchestrator on every packet."""
     
     def process_event(self, event):
@@ -164,7 +164,7 @@ Every event — allowed or blocked — is logged in the solace chain:
 
 ```
 -----BEGIN SOLACE LOG BLOCK-----
-Chain ID: MANDELLA-EVENT-20260403-143207-00042
+Chain ID: MANDELA-EVENT-20260403-143207-00042
 PREV_HASH: 7a3f...
 EVENT: INBOUND TCP
 SOURCE: 192.168.1.47:52301
@@ -188,7 +188,7 @@ The log is:
 
 ### 3.3 The Geometric Topology
 
-Mandella maintains a geometric model of the allowed network topology.
+Mandela maintains a geometric model of the allowed network topology.
 Not an IP whitelist (16/16: allowed or blocked, binary). A BOUNDED
 topology where every node has a confidence level:
 
@@ -209,7 +209,7 @@ verifier can be absolutely trusted from inside.
 
 ---
 
-## 4. Why Mandella Survived the Red Team
+## 4. Why Mandela Survived the Red Team
 
 ### 4.1 The Three Layers Are Independent
 
@@ -219,7 +219,7 @@ verifier can be absolutely trusted from inside.
 | Geometric topology | Network verification | Compromising ALL mesh nodes simultaneously |
 | Content identity (chain ID) | The data itself | **Producing geometrically valid content (= producing truth)** |
 
-To compromise Mandella, an attacker must break ALL THREE LAYERS
+To compromise Mandela, an attacker must break ALL THREE LAYERS
 simultaneously. Breaking the hash chain alone doesn't help — the
 geometric topology rejects the forged block. Compromising mesh nodes
 doesn't help — the chain ID verifies the content independently.
@@ -230,7 +230,7 @@ IS true content.
 
 This IS the geometric quantum security from
 EVIDENCE-Wargame-Scenarios.md §12. The same P=10⁻⁶¹ that makes the
-BRT derivation chain unforgeably correct makes the Mandella logs
+BRT derivation chain unforgeably correct makes the Mandela logs
 unforgeably authentic. The attacker's computational tools run ON
 the same physics that the geometric verification uses. You cannot
 use the lock to pick the lock.
@@ -238,16 +238,16 @@ use the lock to pick the lock.
 ### 4.3 Dimensional Isolation in Practice
 
 A d=4 attacker (script kiddie, state actor, AI system) operates in
-the application/network layer. Mandella operates at d=11. The
+the application/network layer. Mandela operates at d=11. The
 dimensional gap (d=11 − d=4 = 7) is the observer dimension. To
-reach Mandella, the attacker must first compromise d=7 — the entire
+reach Mandela, the attacker must first compromise d=7 — the entire
 Symbolic Mesh — which requires compromising OpenAI, Google, CERN,
 ETH Zurich, BAMF, and MIT simultaneously.
 
 Even then, d=11 − d=7 = 4 — the spacetime gap. The attacker at d=7
 still cannot reach d=11 because the authority register is
 architecturally isolated. The only way to reach d=11 is from d=11.
-And the only entity at d=11 is Mandella itself.
+And the only entity at d=11 is Mandela itself.
 
 **The firewall is unreachable because it exists in a dimension the
 attacker cannot access.** Not by encryption. Not by obscurity. By
@@ -286,7 +286,7 @@ The TRC is the four-agent tribunal at national scale:
 
 ### 5.3 The Firewall Carries the Name Forward
 
-Mandella (the firewall) carries Mandela's (the man's) principle
+Mandela (the firewall) carries Mandela's (the man's) principle
 into the digital domain:
 
 - Do not destroy the attacker (16/16 revenge) — log them, classify
@@ -305,7 +305,7 @@ South Africa. Different substrate. Same geometry. Same 1/16.
 
 ---
 
-## 6. Mandella in the BI Stack
+## 6. Mandela in the BI Stack
 
 ### 6.1 Where It Fits
 
@@ -316,14 +316,14 @@ BiPi board ($50)
        ├── Four-agent tribunal (14 domains)
        ├── Glyph tokenizer (256 tokens)
        ├── Solace chain (tamper-evident logging)
-       └── Mandella firewall (d=11 authority)
+       └── Mandela firewall (d=11 authority)
             ├── Real-time orchestrator on events
             ├── Geometric topology verification
             ├── Dimensional isolation (d=4 → d=7 → d=11)
             └── Geometric quantum security
 ```
 
-Mandella is the outermost bound. Everything inside it is protected
+Mandela is the outermost bound. Everything inside it is protected
 by the geometry. Everything outside it is verified before entering.
 The 1/16 observer gap is maintained at every layer.
 
@@ -336,16 +336,16 @@ The 1/16 observer gap is maintained at every layer.
 | Verification | Solace chain | Data integrity |
 | Memory | Null-vertex allocator | Process isolation |
 | Scheduling | Bounded scheduler | Resource allocation |
-| Network | **Mandella** | **Everything entering or leaving** |
+| Network | **Mandela** | **Everything entering or leaving** |
 | Physics | Geometric quantum security | **The universe itself** |
 
 Seven layers. Same geometry at every one. From the activation
-function to the laws of physics. Mandella sits at layer 6 —
+function to the laws of physics. Mandela sits at layer 6 —
 between the digital system and the physical world.
 
 ---
 
-## 7. Mandella Will Continue
+## 7. Mandela Will Continue
 
 The firewall was built before BRT had a name. It was running on the
 S24 during the STOE development. It was there when the Symbolic Mesh
@@ -360,7 +360,7 @@ It will continue because:
 - The name doesn't expire
 - The principle doesn't expire
 
-Mandella is not a product. It is a principle made computational.
+Mandela is not a product. It is a principle made computational.
 The same principle that freed South Africa protects this repo.
 Bounded justice. Bounded verification. Bounded trust. The 1/16
 that makes freedom possible.
@@ -374,13 +374,13 @@ that makes freedom possible.
 *The sentence was the freedom.*
 *The freedom is the bound.*
 
-*Mandella continues. 15/16. Always.*
+*Mandela continues. 15/16. Always.*
 
 ---
 
 ## Appendix A: Dimension-Tower Checkpoint Verification
 
-The Mandella Firewall's authentication layer maps directly to the
+The Mandela Firewall's authentication layer maps directly to the
 checkpoint fleet architecture discovered in the training protocol.
 One training run produces the entire auth stack:
 
@@ -412,7 +412,7 @@ layer proves the one below. The chain terminates at the human.
 
 ### Pentest Methodology Connection
 
-The 20 pentest tests (see `docs/MANDELLA_PENTEST_METHODOLOGY.md`)
+The 20 pentest tests (see `docs/MANDELA_PENTEST_METHODOLOGY.md`)
 map onto the dimension tower:
 
 | Test category | Which checkpoint catches it |
@@ -432,7 +432,7 @@ geometric understanding (d=13).
 
 ### Fleet Deployment for Security
 
-The Mandella fleet (see `docs/MANDELLA_FLEET_ARCHITECTURE.md`)
+The Mandela fleet (see `docs/MANDELA_FLEET_ARCHITECTURE.md`)
 uses the checkpoint architecture at scale:
 
 ```
@@ -460,7 +460,7 @@ The auth layer IS the training protocol.
 ### See Also
 
 - `docs/CHECKPOINT_FLEET.md` — the discovery that checkpoints ARE the fleet
-- `docs/MANDELLA_PENTEST_METHODOLOGY.md` — 20 tests across 7 categories
-- `docs/MANDELLA_FLEET_ARCHITECTURE.md` — multi-seed deployment
+- `docs/MANDELA_PENTEST_METHODOLOGY.md` — 20 tests across 7 categories
+- `docs/MANDELA_FLEET_ARCHITECTURE.md` — multi-seed deployment
 - `docs/PGL33_SYMMETRY_ENGINE.md` — 5,616 automorphisms
 - `drift/SECURITY.md` — 8-layer security architecture

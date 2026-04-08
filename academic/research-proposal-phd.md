@@ -156,7 +156,7 @@ NVIDIA DGX Spark Double Stack (2× units, 256GB unified memory, 2000 TOPS):
 - Cloud rental: £294/month (Scan.co.uk)
 - Trains full 659M model in ~45-60 minutes
 - Trains 13-model fleet in ~3-4 hours
-- Runs entire BI stack (Drift + Mandella + inference) simultaneously
+- Runs entire BI stack (Drift + Mandela + inference) simultaneously
 - Two physical nodes = d=2 verification architecture
 
 ---
