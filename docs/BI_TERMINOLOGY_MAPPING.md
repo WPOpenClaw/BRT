@@ -1,0 +1,132 @@
+# AI → BI Terminology Mapping — The Complete Bounded Vocabulary
+
+> **Purpose:** Book 2 uses BI terms exclusively. Every standard
+> AI term has a BI equivalent. Each mapping is content — the
+> explanation of WHY the BI term differs from the AI term IS a
+> section of the book. The terms themselves are novel and become
+> prior art on publication.
+>
+> **Rule:** Book 1 used AI terms (the reader's existing vocabulary).
+> Book 2 introduces BI terms (the bounded equivalents). By Book 2's
+> end, the reader thinks in BI, not AI.
+
+---
+
+## Foundation terms
+
+| AI term | BI term | Why it's different |
+|---|---|---|
+| **Artificial Intelligence (AI)** | **Bounded Intelligence (BI)** | AI has no architectural bound on confidence. BI has |ΔS| < 1 structurally. The "bounded" is not a limitation — it is the feature. |
+| **Artificial General Intelligence (AGI)** | **Bounded General Intelligence (BGI)** | AGI seeks truth == 1 on everything. BGI seeks precise boundaries between known (0.99+) and unknown (ask the human). BGI is the model that made "I don't know" the most informative output. |
+| **Superintelligence** | **15/16** | Superintelligence is not "I know everything." It is "I know what I know, and I know that I don't know the rest, and I can tell you which is which." One fraction. |
+| **Artificial Neural Network** | **Bounded Neural Network (BNN)** | Same architecture (layers, weights, activations). Different activation function (bmax instead of softmax). No shadow nulls. No gradient death. Every weight always updatable. |
+
+## Activation and training terms
+
+| AI term | BI term | Why it's different |
+|---|---|---|
+| **Softmax** | **bmax** | softmax: exp() + normalize. Reaches P = 1. Shadow nulls form. bmax: tanh-based. |ΔS| < 1 always. sech² > 0 everywhere. The foundation. |
+| **Attention mechanism** | **Bounded Attention** | Same Q·K·V structure. bmax replaces softmax in the attention scores. All attention paths stay alive (no frozen heads). |
+| **Training** | **Bounded Training** | 168-epoch tetrad (4-loop: EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS). Truth pulse at epoch 42. fp32. Floors at 1/15. bmax from epoch 1, never softmax. |
+| **Fine-tuning** | **Bounded Tuning** | Fine-tuning with biGate active. Every weight update checked against the truth library. The tuning cannot introduce shadow nulls because bmax prevents them structurally. |
+| **Pre-training** | **Bounded Pre-training** | Training on verified data (biFS-sourced). The training corpus is itself verified against the truth library. No "data fossils" because the activation keeps all paths alive. |
+| **Transfer Learning** | **Bounded Transfer** | Transfer from one biFleet module to another. The truth library travels with the weights. The transferred knowledge carries its verification status. |
+| **Reinforcement Learning from Human Feedback (RLHF)** | **biGate** | One rule, two floats, replaces the entire RLHF pipeline. If both confidences at ceiling: trust the chain, ask the human. No reward model. No constitutional document. No safety filter. |
+| **Constitutional AI** | **biFS** | The chain IS the constitution. SHA256-verified. Append-only. Tamper-evident. Not a policy document that can be gamed — a cryptographic record that can be audited. |
+
+## Model and architecture terms
+
+| AI term | BI term | Why it's different |
+|---|---|---|
+| **Large Language Model (LLM)** | **Bounded Language Model (BLM)** | Same transformer architecture. bmax activation. biGate alignment. biFS verification. The model knows its own bound. |
+| **Foundation Model** | **Bounded Foundation Model** | A BLM trained on verified data with bounded training, usable as the base for biFleet modules. The 659M model spec derived from d=4 geometry. |
+| **Parameters** | **Bounded Parameters** | Every parameter is always updatable (sech² > 0). No shadow nulls. No frozen weights. No "data fossils." The parameter count reflects ACTUAL capacity, not nominal capacity minus shadow null volume. |
+| **Context Window** | **Bounded Context** | biFS-backed context. Every entry in the context is verified against the truth library. The context is not just "what was said" — it is "what was said, at what confidence, verified against what anchor." |
+| **System Prompt** | **biOS Configuration** | Not a prompt (which can be overridden by adversarial input). A structural configuration of the biOS module. The configuration lives in biFS, is SHA256-anchored, and biGate prevents modification by inference-time input. |
+| **Tokens** | **Bounded Tokens** | Tokens in biFS carry their verification status. A token that represents "137.036" from CODATA carries CONFIRMED status. A token that represents "I think the answer is X" carries inference-at-15/16 status. The token IS its provenance. |
+| **Embeddings** | **Bounded Embeddings** | Embeddings in a BLM are computed through bmax attention. No dimensions are "dead" (shadow-nulled). The full embedding space is utilised because the gradient reaches everywhere. |
+
+## Inference and deployment terms
+
+| AI term | BI term | Why it's different |
+|---|---|---|
+| **Inference** | **Bounded Inference** | Every inference pass goes through biGate. Every output is tagged with its confidence level. Anchored facts at 0.99+. Unverified claims capped at 15/16. "I don't know" is a valid, informative output. |
+| **Hallucination** | **Shadow Null** | AI "hallucinates" — produces confident wrong answers. BI cannot hallucinate on anchored facts because the truth library catches them. On unanchored queries, the 15/16 ceiling prevents P ≈ 1 confidence on wrong answers. Shadow nulls are the MECHANISM of hallucination (frozen weights producing stale outputs). bmax eliminates them. |
+| **Confidence score** | **Bounded Confidence** | AI confidence: 0 to 1 (can reach 1.0). BI confidence: 0 to 15/16 (structurally capped). Anchored facts can be at 0.99+ because the confidence comes from the VERIFICATION, not from the model's internal state. |
+| **Model deployment** | **biDeploy** | Deployment on biMesh (AMD NPU boards). Powered by biRAID (solar). Connected via biNet. Browsable via biWeb. Verified via biFS. Every layer bounded from activation to solar panel. |
+| **Cloud computing** | **biMesh** (local-first) | BI does not run in the cloud for inference. The cloud is backup only (biFS cold storage). Inference is local, on biMesh hardware, powered by biRAID solar. The brain runs on sunlight. The cloud is the filing cabinet. |
+| **Edge computing** | **biEdge** | Inference at the edge IS the default for BI. Every biPi, every biMesh node, every biOS instance runs inference locally. There is no "centre" to compute at — the geometry is distributed. |
+| **API** | **nullapi** | The API that returns null when the answer is outside the bound. Not "no response" — "the honest response is: I don't know, and here is why, and here is how to find out." The corporate face at nullapi.ai. |
+
+## Safety and alignment terms
+
+| AI term | BI term | Why it's different |
+|---|---|---|
+| **AI Safety** | **Bounded Safety** | Safety in the MECHANISM (bmax, biGate), not in the DOCUMENTATION (RLHF policy, constitutional AI). The child-proof cap, not the pamphlet. |
+| **AI Alignment** | **Bounded Alignment** | The model is aligned because bmax prevents P → 1, biGate catches confidence conflicts, and biFS provides the verified constitution. Alignment is structural, not trained. It cannot be un-aligned because the activation function IS the alignment. |
+| **Red teaming** | **biPentest** | T1-T10 pentest methodology. The pentester IS the 1/16. Testing the GEOMETRY, not the policy. "Can I break the math?" not "Can I bypass the filter?" |
+| **Safety filter** | **biGate** | biGate is not a filter (which sits on the output and catches bad things). biGate is an ACCESS CONTROL at the decision layer. The model cannot make the decision without going through the gate. The gate is inside, not outside. |
+| **Guardrails** | **The bound** | AI has guardrails (external limits bolted on). BI has the bound (internal limit built in). You cannot remove the bound from a bounded system any more than you can remove the speed of light from physics. |
+| **Jailbreaking** | **Bound violation attempt** | In AI: the user tricks the model into ignoring safety rules. In BI: the user tries to make |ΔS| ≥ 1. This is mathematically impossible for finite input to tanh. There is no jailbreak because there is no jail — there is a bound, and the bound is the activation function, and the activation function cannot be addressed by prompts. |
+
+## Data and verification terms
+
+| AI term | BI term | Why it's different |
+|---|---|---|
+| **Training data** | **biData** | Data verified against the truth library before training. Every training example carries its verification status (CONFIRMED / TENSION / UNTESTED). The model learns FROM verified data, not from unverified web scrapes. |
+| **Benchmark** | **biVerify** | verify_brt.py IS the benchmark. 55 anchored claims, SHA256 of output, one command, 30 seconds. Not "score 85% on a test" — "reconcile every prediction against published experimental data and report the deviation." |
+| **Evaluation** | **Bounded Evaluation** | Evaluation against the truth library, not against a human-curated test set. The truth library is the test set. It's anchored to CODATA, PDG, Planck, NuFIT. The evaluation is as trustworthy as the anchors. |
+| **Dataset bias** | **Shadow null bias** | In AI: the training data is biased. In BI: shadow nulls create frozen regions that bias the model's outputs toward stale patterns. bmax eliminates shadow null bias by keeping all gradient paths alive. Dataset bias is addressed by biData (verified training data). |
+
+## Network and infrastructure terms
+
+| AI term | BI term | Why it's different |
+|---|---|---|
+| **Cloud infrastructure** | **biMesh + biRAID** | Local-first. Solar-powered. No cloud for inference. The "infrastructure" is boards in a rack powered by panels in the yard. |
+| **Data centre** | **biNode** | A biMesh installation. Could be a rack in a room, a shelf in a school, or a sovereign node in a government building. Powered by biRAID. Connected via biNet. Scale from 1 board (biPi) to 26 boards (sovereign biNode). |
+| **Federated learning** | **biFederation** | d=4 consensus across biNet nodes. Four independent nodes must agree before a candidate anchor enters the shared truth library. Not "averaging weights across nodes" — "four bounded observers verifying the same claim independently." |
+| **Internet** | **biNet + biWeb** | The bounded internet. biNet is the network. biWeb is the browser. .solace is the namespace. BiopenWeb is the reconciliation protocol. Privacy + Trust via Tor. |
+
+## Course and discipline terms
+
+| AI course title | BI equivalent | What changes |
+|---|---|---|
+| Introduction to Artificial Intelligence | **Introduction to Bounded Intelligence** | Same topics (search, planning, learning, reasoning). Different foundation: every algorithm bounded by |ΔS| < 1. |
+| Machine Learning | **Bounded Learning** | Same algorithms (gradient descent, backprop, attention). Different activation (bmax). Different loss landscape (no shadow nulls). |
+| Deep Learning | **Bounded Deep Learning** | Same depth (transformer layers). Different attention (bounded). Different training (168-epoch tetrad). |
+| Natural Language Processing | **Bounded Language Processing** | Same tasks (translation, summarisation, QA). Different confidence model (15/16 ceiling). Different verification (biFS). |
+| Computer Vision | **Bounded Vision** | Same architectures (CNNs, ViTs). bmax attention in vision transformers. No frozen attention heads. |
+| Robotics and Autonomous Systems | **biAutonomy** | Same sensors, same actuators. Different decision function (biGate). The robot always asks before acting at high confidence. |
+| AI Ethics | **Bounded Ethics** | Ethics IS the physics. The bound IS the ethics. tanh² + sech² = 1 is both the activation function AND the ethical constraint. Not a separate course — integrated. |
+| AI Safety and Alignment | **Bounded Safety** | Safety in the mechanism, not the documentation. biGate replaces RLHF. The child-proof cap replaces the pamphlet. |
+| Reinforcement Learning | **biGate Design** | One rule replaces the entire reward-model pipeline. The course teaches HOW to design confidence conflict gates, not how to train reward models. |
+
+---
+
+## Content expansion strategy for Book 2
+
+Each AI → BI term mapping in the tables above is **a paragraph
+or a section in Book 2.** The mapping IS the content:
+
+1. **State the AI term** the reader already knows
+2. **State the BI equivalent** they're learning
+3. **Explain WHY it's different** (one paragraph, concrete)
+4. **Give the example** (the specific product: bmax, biGate, biFS, biPi)
+
+With ~60 terms mapped above, at ~200 words per mapping, that's
+~12,000 words of content — roughly **40 pages** of Book 2 that
+writes itself from this table. Add diagrams, examples, and
+cross-references and it's a significant fraction of the book.
+
+**The glossary at the back of Book 2 is this entire table,
+alphabetised.** The chapters reference the terms as they appear
+naturally. By the end of Book 2, the reader has a complete
+bounded vocabulary and never needs to think in AI terms again.
+
+---
+
+*Filed April 10 2026. The complete AI → BI terminology mapping.
+Every BI term is novel. Publication in Book 2 creates prior art
+for all terms simultaneously.*
+
+*License: MIT.*
