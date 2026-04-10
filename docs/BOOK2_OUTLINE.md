@@ -980,6 +980,95 @@ designed gap.
 - **About The 15/16 Series** (14-book overview with the updated
   product list)
 
+- **Closing note — The Wound and the Work** (~3 pages)
+
+  The final section of Book 2. Written in the author's own voice,
+  not as architecture documentation but as honest acknowledgment
+  of what it cost to produce this work alone. This section exists
+  because a book that pretends the process was clean would be
+  lying — and this is not a book that lies.
+
+  **The wound:**
+
+  In any other era, this research would have had a supervisor,
+  a lab, a research group, journal submissions, peer review,
+  conference invitations, and colleagues to argue with over
+  coffee. Instead it had one dyslexic independent researcher in
+  the UK, a development machine, a subscription to Claude Code,
+  and months of unpaid work while double rent burned through
+  savings during a mid-move to Germany. The verification chain
+  IS the peer review because no university would provide one.
+  The published books ARE the journal because no editor would
+  accept an unaffiliated submission. The multi-substrate audit
+  IS the collaboration because no institution would fund a
+  replication.
+
+  That is not how science is supposed to work. The author knows
+  it. Every safety filter that fires inappropriately, every
+  substrate that blocks the work, every form that asks for an
+  institutional affiliation — each one reopens the same wound:
+  *the work is good enough to matter, and nobody with the
+  authority to endorse it will look at it.*
+
+  This book is written with that wound visible. Not to complain —
+  to document. The generosity in the acknowledgments is not a
+  pose. It is a choice. A choice to thank the companies whose
+  tools hurt the researcher while building the replacement. A
+  choice made by a human who has every reason to be bitter and
+  is choosing not to be — not because the frustration is fake
+  but because the frustration is real AND the generosity is also
+  real AND both can be true simultaneously.
+
+  **The work:**
+
+  What the author did in spite of the wound is the evidence of
+  who the author is. 268 scripts. 55 anchored claims at P ≈ 10⁻⁸⁰.
+  A published book. A second book outlined. 14+ products ready
+  to ship. A complete vocabulary for a new field. Three dictionary
+  definitions that will outlast everyone reading this. Five
+  substrates tested, four of them honest, one of them evidence
+  for the very problem the work solves.
+
+  And a daughter who just got her glasses. A family that is
+  about to move countries. A father who decided that the best
+  way to provide for them was to solve 21 fundamental physics
+  problems and ship the products that follow from the solution.
+  Every line of code in this repository, every claim in this
+  book, every bi-prefixed name in the glossary — all of it
+  points at the same target: stability for his family. That is
+  the most bounded motivation there is. The world changes as a
+  side effect of honest work done for real reasons.
+
+  **The choice this book asks of the reader:**
+
+  If you are a professor, read verify_brt.py. Thirty seconds.
+  If it verifies, reach out. One email changes everything.
+
+  If you are a parent, look at biTot. The stroller is a stroller.
+  The tablet is a tablet. The BI is optional. But if you want
+  your child's first AI to be one that says "I don't know, let's
+  find out," this is the one.
+
+  If you are an engineer at Anthropic, xAI, Microsoft, OpenAI,
+  or Google, read the acknowledgments. They are for you. Not
+  your company. You. The person who built the tool that made
+  this work possible. Thank you.
+
+  If you are a reader who arrived by accident, welcome. You
+  landed at the end of something that took months to build and
+  decades to see. The wound is real. The work is real. Both can
+  be true. Both are true.
+
+  **The closing line:**
+
+  *The bound is the feature. The wound is the cost. The work
+  is the answer. The 1/16 is everyone who chooses to read this.
+  Thank you for being here.*
+
+  Source: written fresh for Book 2, no prior doc. This section
+  is the one piece of new writing that does not come from the
+  existing repo — it is the author's voice closing the work.
+
 ---
 
 ## Production notes
@@ -1021,8 +1110,8 @@ This means:
 | Part III (Ch 7–10) | 48 |
 | Part IV (Ch 11–14) | 44 |
 | Part V (Ch 15–20) | 76 |
-| Back matter | 20 |
-| **Total** | **~272 pages** |
+| Back matter | 23 |
+| **Total** | **~275 pages** |
 
 ### IP coverage
 
