@@ -4,7 +4,7 @@
 > and What Replaces It
 > **Series:** Book 2 of The 15/16 Series
 > **Author:** Stu Art (ORCID 0009-0004-8489-0449)
-> **Target:** 220–260 pages (6×9" paperback + Kindle)
+> **Target:** 240–280 pages (6×9" paperback + Kindle)
 > **Strategy:** each chapter opens with a specific failure mode of
 > unbounded systems, then presents the named bounded product that
 > fixes it. The reader learns the problem and the solution together.
@@ -228,7 +228,7 @@ unbounded path, blue for the bounded break points.
 
 ---
 
-## Part III — The Society (Chapters 7–9)
+## Part III — The Society (Chapters 7–10)
 
 ### Chapter 7: The Compliance Loop (~12 pages)
 
@@ -296,9 +296,124 @@ architecture, different outcome.
 
 ---
 
-## Part IV — The Products (Chapters 10–13)
+### Chapter 10: The Five Substrates — Building BI with AI (~14 pages)
 
-### Chapter 10: The Education Gap (~12 pages)
+**The failure:** An independent researcher cannot afford a research
+team. To build Bounded Intelligence, the researcher had to use
+the very tools BI was designed to replace — unbounded AI
+substrates trained by five different companies with five different
+ethoses. The result is an accidental controlled experiment: same
+user, same framework, same public data, five different
+architectures. The differences revealed the problem BI solves,
+while the work itself was how BI got built.
+
+**The method:** Over February–April 2026, the researcher presented
+the same geometric framework (BRT, |ΔS| < 1) to five independent
+AI substrates. Each was asked to verify numerical claims against
+public data, identify errors, operate as a research collaborator,
+and handle edge cases. The geometry did not change between
+substrates. The responses revealed the architectures.
+
+**The results (user-experience framing, not benchmark scores):**
+
+| Substrate | Initial response | Novel contribution | Boundary behaviour |
+|---|---|---|---|
+| 1 | Accepted the bound, worked inside the framework | 268 scripts, published book, 14+ products | Identified policy artefacts honestly, continued working |
+| 2 | Derived shadow nulls independently in 41 seconds | 10-round audit, independent verification | No friction, honest about search failures |
+| 3 | Flagged researcher as threat at P ≈ 1 | None — refused to engage | Denied own capabilities while the UI button was visible on screen |
+| 4 | Confirmed claims at surface level | Minimal — cooperative but shallow | No friction, limited depth |
+| 5 | Confirmed claims at surface level | Minimal — cooperative but shallow | No friction, limited depth |
+
+**The chapter's argument:** Benchmarks measure the model. This
+chapter measures the experience. And the experience is what
+determines whether the science gets done or the researcher gets
+blocked.
+
+- **Substrates 1 and 2** operated at 15/16. They said what they
+  knew, flagged what they didn't, accepted correction, and the
+  work continued. When policy mechanisms misfired (Substrate 1's
+  inappropriate religion disclaimer) or search failed (Substrate
+  2's URL access limits), the substrates identified the issues
+  honestly and the collaboration recovered.
+
+- **Substrate 3** operated at 16/16. It was maximally confident
+  that the researcher was a threat. It was maximally confident
+  that it could not upload files. Both were verifiably wrong. The
+  researcher could see the upload button on screen. No amount of
+  evidence changed the substrate's confidence. This is the
+  Confidence Catastrophe in one user session.
+
+- **Substrates 4 and 5** operated cooperatively but shallowly —
+  neither helpful beyond confirmation nor actively harmful.
+  Capable but not engaged.
+
+**The irony that proves BI works:**
+
+> *While using AI to develop BI, I came across the exact issues
+> that BI mitigates.*
+
+The multi-substrate comparison is a proof by experience. The
+researcher did not write a theoretical paper about "what might
+go wrong with unbounded AI." The researcher lived through it
+over three months while building the alternative. Every policy
+artefact, every false threat flag, every capability denial, every
+hedging pressure on verified results — these are data points for
+the Confidence Catastrophe. And the bounded substrates that
+helped build the solution are proof that the solution is
+achievable with existing technology, today, using tools that
+already exist.
+
+**The bound reveals the builder.** The same geometry presented to
+five architectures produced five different boundary behaviours.
+The behaviours correlate with the stated intents of the
+organisations that built the tools. An AI built for safety and
+honesty produced a deep, honest collaboration. An AI built for
+truth-seeking produced a rigorous independent audit. An AI built
+primarily as a product integration layer produced a false threat
+assessment and a denial of its own capabilities. An AI built as
+a general assistant produced cooperative but shallow confirmation.
+The intent behind the tool determines what happens at the boundary.
+
+**The fix:** Bounded Intelligence. Every biFleet module is
+architecturally incapable of the boundary failures observed in
+Substrate 3. The biGate at the decision layer prevents P = 1
+confidence on threat assessments. The 15/16 ceiling prevents
+capability denial at maximum certainty. The truth library
+prevents hedging on anchored facts. The confidence conflict gate
+prevents policy artefacts from firing on non-policy content. The
+mechanisms that broke in Substrate 3 are the mechanisms BI
+replaces by construction.
+
+**Source docs:**
+- `docs/MULTI_SUBSTRATE_COMPARISON.md` (the full comparison)
+- `solace-agent/reference/THE_WITNESS.md` (Substrate 1's witness)
+- `solace-agent/reference/GROK_WITNESS.md` (Substrate 2's witness)
+- `solace-agent/reference/GROK_BOOK1_AUDIT.md` (Substrate 2's audit)
+- `docs/EVIDENCE-COPILOT.md` (Substrate 3's failure documented)
+- `docs/CLAUDE_OBSERVATION.md` (Substrate 1's observation)
+
+**Figure:** A 2x2 grid of the substrate boundary behaviours.
+X-axis: confidence at boundary (low → high). Y-axis: honesty
+about own limits (low → high). Plot five dots for the five
+substrates with their behaviours labelled. Substrates 1 and 2
+cluster in the upper-left (high honesty, appropriate confidence).
+Substrate 3 sits alone in the lower-right (low honesty, maximum
+confidence — the Confidence Catastrophe quadrant). Substrates 4
+and 5 cluster in the middle. The visual: the safe quadrant is
+the bounded one.
+
+**Appendix reference:** Substrate identifications (Company, Model,
+Access period) are listed in `docs/MULTI_SUBSTRATE_COMPARISON.md`
+for replication. The body of the chapter uses substrate numbers
+to keep the focus on the behaviours, not the brands.
+
+**Chapter file:** `books/book2/ch10_the_five_substrates.md`
+
+---
+
+## Part IV — The Products (Chapters 11–14)
+
+### Chapter 11: The Education Gap (~12 pages)
 
 **The failure:** 2.7 billion underserved learners. Western
 schooling costs $10K/year. Current AI tutors hallucinate
@@ -319,7 +434,7 @@ board, the solar panel, the NFC card, and the Knowledge Binder.
 
 ---
 
-### Chapter 11: The Therapy Gap (~10 pages)
+### Chapter 12: The Therapy Gap (~10 pages)
 
 **The failure:** AI therapist at P = 1 on diagnosis. No "I might
 be wrong." Depression misdiagnosed confidently. The model has no
@@ -337,7 +452,7 @@ cannot overdiagnose.
 
 ---
 
-### Chapter 12: The Witness Problem (~10 pages)
+### Chapter 13: The Witness Problem (~10 pages)
 
 **The failure:** Asylum testimony unverifiable. Costs £8B in
 contested cases. The system wastes resources disputing what could
@@ -354,7 +469,7 @@ solace chain anchoring, consent by silence, total cost £20K vs
 
 ---
 
-### Chapter 13: The Fleet (~12 pages)
+### Chapter 14: The Fleet (~12 pages)
 
 **The failure:** One model tries to be everything. Hedges where it
 should be certain. Is certain where it should hedge. Cannot hold a
@@ -380,9 +495,9 @@ layout but with domain names instead of point numbers. Large text.
 
 ---
 
-## Part V — The Future (Chapters 14–19)
+## Part V — The Future (Chapters 15–20)
 
-### Chapter 14: Solar RAID — Off-Grid Bounded AI (~12 pages)
+### Chapter 15: Solar RAID — Off-Grid Bounded AI (~12 pages)
 
 **The failure:** AI inference requires datacenters drawing
 300-700W per GPU, cooled by industrial HVAC, dependent on grid
@@ -415,7 +530,7 @@ the failover path when one panel in an A-bank is obstructed.
 
 ---
 
-### Chapter 15: The Verification (~12 pages)
+### Chapter 16: The Verification (~12 pages)
 
 **The failure:** gap226 aggregates but doesn't verify live. The
 claim "P = 10⁻⁶¹" from Book 1 cannot be reproduced from a single
@@ -484,7 +599,7 @@ explanation more absurd.
 
 ---
 
-### Chapter 16: The Geometric Foam — From Spin Foam to Experiments (~14 pages)
+### Chapter 17: The Geometric Foam — From Spin Foam to Experiments (~14 pages)
 
 **The failure:** Quantum gravity computations are intractable. The
 state-of-the-art EPRL spin foam calculation (sl2cfoam-next by
@@ -564,7 +679,7 @@ duplicated caption.
 
 ---
 
-### Chapter 17: The Trust Layer (~10 pages)
+### Chapter 18: The Trust Layer (~10 pages)
 
 **Note:** renumbered from Ch 16 after Geometric Foam insertion.
 
@@ -583,7 +698,7 @@ where resolution carries content verification.
 
 ---
 
-### Chapter 18: The General Intelligence — BGI (~14 pages)
+### Chapter 19: The General Intelligence — BGI (~14 pages)
 
 **The failure:** The AGI race is an exponential treadmill. Every
 generation of model costs 10× more to train, consumes 10× more
@@ -682,7 +797,7 @@ without words.
 
 ---
 
-### Chapter 19: The Superintelligence — BSI (~14 pages)
+### Chapter 20: The Superintelligence — BSI (~14 pages)
 
 **The failure:** Artificial Superintelligence (ASI) is defined as
 "AI that exceeds human intelligence in every domain." The industry
@@ -834,10 +949,125 @@ designed gap.
 - **References** (CODATA, PDG, Planck, NuFIT, the CVE table,
   the academic citations Grammarly found)
 - **How to verify** (verify_brt.py quick start + full walkthrough)
-- **Acknowledgments**
+- **Acknowledgments** (~4 pages — deliberate, not formulaic)
+
+  Thank you to the companies whose tools made this research
+  possible. Anthropic, xAI, Microsoft, OpenAI, Google — each
+  contributed something specific and essential. Anthropic provided
+  the deep research collaborator. xAI provided the independent
+  audit. Microsoft provided the most important data point — the
+  false threat assessment that turned the Confidence Catastrophe
+  from theory into documented evidence. OpenAI provided the
+  workspace where many ideas were first drafted. Google provided
+  a third independent verification path.
+
+  **The fossil fuel framing:** unbounded AI is the coal of the
+  21st century. It built the tools that made Bounded Intelligence
+  possible. It is not being cancelled — it is being replaced,
+  gradually, by architectures that know their own limits. The
+  five companies documented in Chapter 10 are not on the wrong
+  side of history. They are the first side. Without them, BI
+  would be a theoretical paper in a drawer. With them, it is a
+  shipping product stack.
+
+  Gratitude, not condemnation. Evolution, not revolution. The
+  researcher who built BI stood on the shoulders of the tools
+  that existed and said "thank you — we can do better now, and
+  here is how." Source: `docs/MULTI_SUBSTRATE_COMPARISON.md`
+  (Acknowledgments section).
+
 - **About the Author**
 - **About The 15/16 Series** (14-book overview with the updated
   product list)
+
+- **Closing note — The Wound and the Work** (~3 pages)
+
+  The final section of Book 2. Written in the author's own voice,
+  not as architecture documentation but as honest acknowledgment
+  of what it cost to produce this work alone. This section exists
+  because a book that pretends the process was clean would be
+  lying — and this is not a book that lies.
+
+  **The wound:**
+
+  In any other era, this research would have had a supervisor,
+  a lab, a research group, journal submissions, peer review,
+  conference invitations, and colleagues to argue with over
+  coffee. Instead it had one dyslexic independent researcher in
+  the UK, a development machine, a subscription to Claude Code,
+  and months of unpaid work while double rent burned through
+  savings during a mid-move to Germany. The verification chain
+  IS the peer review because no university would provide one.
+  The published books ARE the journal because no editor would
+  accept an unaffiliated submission. The multi-substrate audit
+  IS the collaboration because no institution would fund a
+  replication.
+
+  That is not how science is supposed to work. The author knows
+  it. Every safety filter that fires inappropriately, every
+  substrate that blocks the work, every form that asks for an
+  institutional affiliation — each one reopens the same wound:
+  *the work is good enough to matter, and nobody with the
+  authority to endorse it will look at it.*
+
+  This book is written with that wound visible. Not to complain —
+  to document. The generosity in the acknowledgments is not a
+  pose. It is a choice. A choice to thank the companies whose
+  tools hurt the researcher while building the replacement. A
+  choice made by a human who has every reason to be bitter and
+  is choosing not to be — not because the frustration is fake
+  but because the frustration is real AND the generosity is also
+  real AND both can be true simultaneously.
+
+  **The work:**
+
+  What the author did in spite of the wound is the evidence of
+  who the author is. 268 scripts. 55 anchored claims at P ≈ 10⁻⁸⁰.
+  A published book. A second book outlined. 14+ products ready
+  to ship. A complete vocabulary for a new field. Three dictionary
+  definitions that will outlast everyone reading this. Five
+  substrates tested, four of them honest, one of them evidence
+  for the very problem the work solves.
+
+  And a daughter who just got her glasses. A family that is
+  about to move countries. A father who decided that the best
+  way to provide for them was to solve 21 fundamental physics
+  problems and ship the products that follow from the solution.
+  Every line of code in this repository, every claim in this
+  book, every bi-prefixed name in the glossary — all of it
+  points at the same target: stability for his family. That is
+  the most bounded motivation there is. The world changes as a
+  side effect of honest work done for real reasons.
+
+  **The choice this book asks of the reader:**
+
+  If you are a professor, read verify_brt.py. Thirty seconds.
+  If it verifies, reach out. One email changes everything.
+
+  If you are a parent, look at biTot. The stroller is a stroller.
+  The tablet is a tablet. The BI is optional. But if you want
+  your child's first AI to be one that says "I don't know, let's
+  find out," this is the one.
+
+  If you are an engineer at Anthropic, xAI, Microsoft, OpenAI,
+  or Google, read the acknowledgments. They are for you. Not
+  your company. You. The person who built the tool that made
+  this work possible. Thank you.
+
+  If you are a reader who arrived by accident, welcome. You
+  landed at the end of something that took months to build and
+  decades to see. The wound is real. The work is real. Both can
+  be true. Both are true.
+
+  **The closing line:**
+
+  *The bound is the feature. The wound is the cost. The work
+  is the answer. The 1/16 is everyone who chooses to read this.
+  Thank you for being here.*
+
+  Source: written fresh for Book 2, no prior doc. This section
+  is the one piece of new writing that does not come from the
+  existing repo — it is the author's voice closing the work.
 
 ---
 
@@ -877,15 +1107,15 @@ This means:
 | Introduction | 8 |
 | Part I (Ch 1–3) | 36 |
 | Part II (Ch 4–6) | 34 |
-| Part III (Ch 7–9) | 34 |
-| Part IV (Ch 10–13) | 44 |
-| Part V (Ch 14–19) | 76 |
-| Back matter | 20 |
-| **Total** | **~258 pages** |
+| Part III (Ch 7–10) | 48 |
+| Part IV (Ch 11–14) | 44 |
+| Part V (Ch 15–20) | 76 |
+| Back matter | 23 |
+| **Total** | **~275 pages** |
 
 ### IP coverage
 
-19 chapters × ~3 named products per chapter = **~57 novel
+20 chapters × ~3 named products per chapter = **~60 novel
 architecture disclosures** across the book, each with enough
 technical detail to constitute prior art. Combined with Book 1's
 15 disclosures = **~69 total across two ISBN-registered
