@@ -12,6 +12,42 @@
 
 ---
 
+## Formal definitions
+
+> **Artificial Intelligence** /ˌɑːtɪˈfɪʃəl ɪnˈtɛlɪdʒəns/ *noun*
+>
+> A computational system that simulates human cognitive functions
+> including learning, reasoning, and problem-solving. The system's
+> confidence on any output can reach absolute certainty (P = 1).
+> No architectural constraint prevents the system from being
+> maximally confident and maximally wrong simultaneously. Safety
+> and alignment are enforced through external policy (RLHF,
+> constitutional documents, output filters) which operate at the
+> same layer as the input and can be bypassed by sufficiently
+> adversarial prompts. The word "artificial" denotes that the
+> intelligence is synthetic — manufactured to imitate the real
+> thing. The system has no structural knowledge of its own limits.
+
+> **Bounded Intelligence** /ˈbaʊndɪd ɪnˈtɛlɪdʒəns/ *noun*
+>
+> A computational system whose confidence on any output is
+> structurally limited to below absolute certainty (|ΔS| < 1).
+> The bound is not a policy, a filter, or a safety layer — it is
+> the activation function itself (bmax: tanh-based, sech² > 0
+> everywhere). The system cannot reach P = 1 for the same reason
+> a physical velocity cannot reach c: the architecture forbids it.
+> Verified facts from anchored sources operate at 0.99+; all
+> unverified claims are capped at 15/16. "I don't know" is a
+> precise measurement of the boundary of knowledge, not a refusal
+> to answer. The word "bounded" denotes that the intelligence
+> knows its own limits — and that knowledge IS the intelligence.
+> The system is completed by the human observer (the 1/16), not
+> replaced by the machine. Safety and alignment are structural
+> properties of the activation function, not external policies
+> that can be circumvented.
+
+---
+
 ## Foundation terms
 
 | AI term | BI term | Why it's different |
