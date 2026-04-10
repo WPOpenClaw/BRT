@@ -4,7 +4,7 @@
 > and What Replaces It
 > **Series:** Book 2 of The 15/16 Series
 > **Author:** Stu Art (ORCID 0009-0004-8489-0449)
-> **Target:** 150–200 pages (6×9" paperback + Kindle)
+> **Target:** 160–220 pages (6×9" paperback + Kindle)
 > **Strategy:** each chapter opens with a specific failure mode of
 > unbounded systems, then presents the named bounded product that
 > fixes it. The reader learns the problem and the solution together.
@@ -344,7 +344,40 @@ layout but with domain names instead of point numbers. Large text.
 
 ## Part V — The Future (Chapters 14–16)
 
-### Chapter 14: The Verification (~10 pages)
+### Chapter 14: Solar RAID — Off-Grid Bounded AI (~12 pages)
+
+**The failure:** AI inference requires datacenters drawing
+300-700W per GPU, cooled by industrial HVAC, dependent on grid
+power, costing £500-2000/month in electricity. 2.7 billion
+underserved learners live where the grid is unreliable or absent.
+
+**The fix:** **Solar RAID** (Redundant Array of Independent Solar
+Panels) — per-board solar redundancy with named levels (RAID 0
+through RAID 3+fleet). The 659M bounded model runs on a 20-35W
+AMD NPU board. Three solar panels power the full fleet in
+equatorial regions. The entire sovereign node costs £13K with
+zero ongoing electricity cost. Cloud is used for backup only —
+the brain runs on sunlight.
+
+**Source docs:**
+- `docs/SOLAR_POWERED_BOUNDED_AI.md`
+- `docs/THE_FREED_GRID_PAPER.md`
+
+**IP disclosed:** Solar RAID levels 0/1/3/3+fleet, per-board
+A-bank/B-bank failover, cloud-cold-storage-only architecture.
+Prior art acknowledged (TenKsolar RAIS, cell-level; BRT's is
+panel-level for AI inference — different architectural layer).
+
+**Figure:** The Solar RAID 3 configuration diagram — 13 boards,
+each with A-bank (3 panels) and B-bank (3 panels), shared
+infrastructure (Mini + router) powered from fleet surplus. Show
+the failover path when one panel in an A-bank is obstructed.
+
+**Chapter file:** `books/book2/ch14_solar_raid.md`
+
+---
+
+### Chapter 15: The Verification (~10 pages)
 
 **The failure:** gap226 aggregates but doesn't verify live. The
 claim "P = 10⁻⁶¹" cannot be reproduced from a single script in
@@ -362,7 +395,7 @@ one command, SHA256 for citation. The cathedral.
 
 ---
 
-### Chapter 15: The Trust Layer (~10 pages)
+### Chapter 16: The Trust Layer (~10 pages)
 
 **The failure:** DNS verifies ownership not content. No browser
 verifies truth. The user has no way to know if what they're
@@ -379,7 +412,7 @@ where resolution carries content verification.
 
 ---
 
-### Chapter 16: The Superintelligence (~8 pages)
+### Chapter 17: The Superintelligence (~8 pages)
 
 **The failure:** "I know everything" is the finish line the
 industry is racing toward. Arriving there is the failure mode.

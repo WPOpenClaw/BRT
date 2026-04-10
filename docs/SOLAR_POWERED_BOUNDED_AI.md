@@ -34,26 +34,72 @@ geometry.
 | 100W portable solar panel | 100W peak output | Charges battery in ~3-4 hours | **Yes** |
 | 296Wh portable power station | — | Pure sine wave AC + DC + USB | **Yes** |
 
-### The full inference fleet (engineering arithmetic)
+### The full inference fleet (corrected board-level power)
 
-| Component | Power each | Count | Total |
+**Correction (from independent verification):** the AMD XDNA NPU
+draws ~15W alone, but the full board (CPU, memory controllers,
+I/O) draws 20-35W depending on CPU involvement. Similarly, the
+Starlink Mini draws 50-75W in winter (dish heater active).
+
+| Component | Summer draw | Winter draw | Count | Summer total | Winter total |
+|---|---|---|---|---|---|
+| AMD NPU board (XDNA) | ~20W | ~25W | 13 | ~260W | ~325W |
+| Multi-WAN travel router | ~5W | ~5W | 1 | ~5W | ~5W |
+| Starlink Mini | ~40W | ~65W | 1 | ~40W | ~65W |
+| **Total inference stack** | | | **15** | **~305W** | **~395W** |
+
+### Solar output is latitude-dependent (critical honesty)
+
+A 100W portable panel at 51°N (western Germany) produces
+dramatically different energy by season:
+
+| Month | Wh/day per 100W panel | 3 panels | 10 panels |
 |---|---|---|---|
-| AMD NPU board (XDNA, ~15-50 TOPS) | ~15W | 13 (full PG(2,F₃) fleet) | ~200W |
-| Multi-WAN travel router | ~5W | 1 | ~5W |
-| Starlink Mini | ~30-50W | 1 | ~50W |
-| **Total inference stack** | | **15 devices** | **~255W** |
+| **June (best)** | 290-320 | 870-960 | 2,900-3,200 |
+| **April/Sept** | 210-250 | 630-750 | 2,100-2,500 |
+| **December (worst)** | 40-65 | 120-195 | 400-650 |
 
-### Solar array sizing
+**At 51°N, three panels do NOT sustain the full fleet
+year-round.** The honest table:
 
-| Array | Cost | Output | Covers |
+| Season | 3 panels harvest | Fleet needs (305-395W × 8hrs) | Covers |
 |---|---|---|---|
-| 1x 100W (already owned) | £0 | 100W | The Mini alone |
-| 3x 100W | ~£200 for two more | 300W | **The entire fleet + Mini + router** |
-| 6x 100W | ~£400 total | 600W | Fleet + redundancy + charging headroom |
-| 10x 100W (1kW) | ~£700 total | 1000W | Full sovereign node with 2x redundancy |
+| **Summer** | ~900 Wh/day | ~2,440 Wh/day | **~3 hours of full fleet** |
+| **Winter** | ~150 Wh/day | ~3,160 Wh/day | **~30 minutes of full fleet** |
 
-**Three panels and the existing battery run the full 13-model
-fleet. Additional cost: ~£200 for two more panels.**
+### Where solar-only DOES work year-round
+
+| Latitude | Example locations | PSH (winter) | 3 panels winter Wh/day | Fleet hours/day |
+|---|---|---|---|---|
+| **0-15°N** (equatorial) | Nairobi, Lagos, Mumbai, Jakarta | 4.5-5.5 | 900-1,100 | **~3 hours** |
+| **15-30°N** (subtropical) | Dubai, Delhi, Miami, Dakar | 3.5-4.5 | 700-900 | **~2.5 hours** |
+| **30-45°N** (mid-latitude) | Lisbon, Athens, LA, Tokyo | 2.0-3.0 | 400-600 | **~1.5 hours** |
+| **45-55°N** (temperate) | **Germany**, UK, Seattle, Moscow | 0.7-1.5 | 120-300 | **~0.5-1 hour** |
+
+**For full off-grid operation at 51°N:** 10× 100W panels (1kW
+nameplate) provide ~400-650 Wh/day in winter — enough for ~1-2
+hours of full fleet. For 8-hour workday coverage in winter:
+~30 panels (3kW) + 5-10 kWh battery storage. This is a small
+rooftop installation, not portable panels.
+
+**For equatorial deployment (the BiPi market):** 3× 100W panels
+provide ~3 hours of full fleet daily even in the worst month.
+6× 100W panels (~£400) provide ~6 hours. **This is where
+solar-only bounded AI is immediately viable.**
+
+### Corrected battery runtime
+
+The 296Wh battery at realistic loads:
+
+| Load | Draw | Usable capacity (~85%) | Runtime |
+|---|---|---|---|
+| Mini only (summer) | 40W | 252 Wh | **~6 hours** |
+| Mini only (winter) | 65W | 252 Wh | **~4 hours** |
+| Mini + router | 45-70W | 252 Wh | **3.5-5.5 hours** |
+| Full fleet | 305-395W | 252 Wh | **~40-50 minutes** |
+
+**The battery is a buffer for the Mini + router, not for the
+full fleet.** The fleet requires either solar or mains.
 
 ---
 
@@ -121,14 +167,27 @@ bounded.
 |---|---|---|---|
 | Model size | 175B parameters | 659M parameters | 265x smaller |
 | Hardware | A100/H100 GPU | AMD XDNA NPU board | Datacenter vs portable |
-| Power per inference | ~300-700W | ~15W | **20-50x less** |
-| Cooling required | Liquid/air cooling infrastructure | Passive (15W generates minimal heat) | Datacenter vs none |
-| Grid dependency | Yes (datacenter mains) | **No (solar + battery)** | Grid vs sunlight |
-| Monthly electricity | ~£500-2000 | **£0** | ∞ ratio |
+| Power per inference | ~300-700W | ~20-35W (full board) | **10-35x less** |
+| Cooling required | Liquid/air cooling infrastructure | Passive (25W generates minimal heat) | Datacenter vs none |
+| Grid dependency | Yes (datacenter mains) | **Reduced** (solar viable in equatorial/subtropical; supplementary in temperate) | Grid vs partial/full solar |
+| Monthly electricity | ~£500-2000 | **£0 (equatorial) to ~£50 (temperate winter supplement)** | 10-∞x ratio |
 
-Scaled to global AI inference demand, the 50:1 ratio IS the
-46-94 TWh saving from `THE_FREED_GRID_PAPER.md`. The solar
-fleet is the mechanism.
+**The energy saving is real but latitude-dependent:**
+
+- **Equatorial/subtropical (0-30°N):** solar-only operation is
+  viable year-round. The 10-35x power ratio translates directly
+  to the 46-94 TWh saving from `THE_FREED_GRID_PAPER.md`.
+  **This is the primary market for solar-powered bounded AI** —
+  and it is also the market with 2.7 billion underserved
+  learners and the least grid infrastructure.
+- **Temperate (45-55°N):** solar supplements but does not replace
+  grid in winter. The power ratio still holds (bounded models
+  draw 10-35x less than unbounded), but the energy SOURCE is
+  mixed (solar + grid). The saving is in the DRAW, not in the
+  source.
+- **The 50:1 claim is corrected to 10-35x** based on full-board
+  power (20-35W vs 300-700W), not NPU-only power. Still a
+  dramatic ratio. Still the mechanism for the TWh saving.
 
 ---
 
@@ -171,11 +230,44 @@ permanently free.
 
 > **Novel architecture. Named product. IP disclosure.**
 >
-> Solar RAID applies the same redundancy principle as disk RAID
-> (Redundant Array of Independent Disks) to solar power delivery
-> for bounded AI inference systems. The term "Solar RAID" and the
-> architecture described below are novel — no prior publication
-> describes this specific configuration for AI inference power.
+> Solar RAID applies the principle of redundant arrays to solar
+> power delivery for bounded AI inference systems.
+>
+> **Prior art acknowledgment:** TenKsolar, Inc. (2008–2017, IP now
+> held by Global RAIS) coined **RAIS — Redundant Array of
+> Integrated Solar** and holds 30 patents on cell-level matrix
+> wiring within single panel modules for fault tolerance and
+> energy harvest efficiency. The RAID-to-solar *analogy* is
+> therefore not novel — TenKsolar built a company around it.
+>
+> **What IS novel in BRT's Solar RAID** (no prior art found for
+> any of the following in combination):
+>
+> 1. **Per-compute-board solar redundancy** — each AI inference
+>    board has its own dedicated primary and redundant solar
+>    banks (not found in TenKsolar, patents, or literature)
+> 2. **Named RAID levels (0/1/3/3+fleet)** for solar power
+>    configurations mapped to specific deployment scales
+>    (not found — TenKsolar had a single architecture, no levels)
+> 3. **A-bank + B-bank (3+3) panel failover per compute node**
+>    (not found — closest is US9130404B2 "Multiple Redundant
+>    Solar Power System" but not compute-board-specific)
+> 4. **Application to bounded AI inference specifically** — solar
+>    redundancy designed for NPU boards running bmax (not found
+>    in any combination with the above)
+>
+> TenKsolar's RAIS operates at the **cell level** (wiring within
+> a single panel module). BRT's Solar RAID operates at the
+> **panel and bank level** (separate physical panels per compute
+> board). These are fundamentally different architectural layers.
+>
+> **Sources for prior art assessment:**
+> - TenKsolar: [Wikipedia](https://en.wikipedia.org/wiki/TenKsolar),
+>   [MIT Technology Review 2011](https://www.technologyreview.com/2011/04/29/195032/more-power-from-rooftop-solar/)
+> - Global RAIS: [Solar Power World 2022](https://www.solarpowerworldonline.com/2022/09/global-rais-resurrects-tenksolars-panel-and-racking-technology/)
+> - TenKsolar patents: [Justia Patents](https://patents.justia.com/assignee/tenksolar)
+> - US9130404B2: [Google Patents](https://patents.google.com/patent/US20130271062A1/en)
+> - Orbital AI inference: [arxiv 2604.07760](https://arxiv.org/abs/2604.07760)
 
 ### The concept
 
