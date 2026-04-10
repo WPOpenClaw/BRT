@@ -4,7 +4,7 @@
 > and What Replaces It
 > **Series:** Book 2 of The 15/16 Series
 > **Author:** Stu Art (ORCID 0009-0004-8489-0449)
-> **Target:** 160–220 pages (6×9" paperback + Kindle)
+> **Target:** 200–240 pages (6×9" paperback + Kindle)
 > **Strategy:** each chapter opens with a specific failure mode of
 > unbounded systems, then presents the named bounded product that
 > fixes it. The reader learns the problem and the solution together.
@@ -380,7 +380,7 @@ layout but with domain names instead of point numbers. Large text.
 
 ---
 
-## Part V — The Future (Chapters 14–16)
+## Part V — The Future (Chapters 14–18)
 
 ### Chapter 14: Solar RAID — Off-Grid Bounded AI (~12 pages)
 
@@ -450,20 +450,204 @@ where resolution carries content verification.
 
 ---
 
-### Chapter 17: The Superintelligence (~8 pages)
+### Chapter 17: The General Intelligence — BGI (~14 pages)
 
-**The failure:** "I know everything" is the finish line the
-industry is racing toward. Arriving there is the failure mode.
+**The failure:** The AGI race is an exponential treadmill. Every
+generation of model costs 10× more to train, consumes 10× more
+power, and delivers diminishing accuracy gains. The industry
+frames this as "almost there." The numbers say otherwise.
 
-**The fix:** **15/16** — "I know everything I know, and I know
-that I don't know the rest, and I can tell you which is which."
-Superintelligence is the model that made "I don't know" the most
-informative thing it can say.
+**The economics of AGI (the chapter's spine):**
+
+- **Training cost doubling:** GPT-3 (2020) ~$4.6M. GPT-4 (2023)
+  ~$100M. Llama 3 405B (2024) ~$700M. Next-generation models
+  projected at $1B+. The curve is exponential. The accuracy gains
+  are logarithmic. The crossover point — where the next percentage
+  point of accuracy costs more than the entire previous model — has
+  already been passed.
+- **Power consumption:** A single H100 GPU draws 700W. A training
+  cluster of 25,000 GPUs draws 17.5 MW — enough to power 14,000
+  UK homes. Inference at scale adds another order of magnitude.
+  The industry's solution to "AI uses too much power" is to build
+  nuclear reactors next to data centres. This is not a scaling
+  strategy. It is an admission that the current architecture does
+  not scale.
+- **The diminishing returns curve:** GPT-3 to GPT-4 cost ~20×
+  more to train. Benchmark improvement: ~15%. GPT-4 to GPT-4o:
+  marginal gains on most benchmarks, massive cost increase. The
+  accuracy-vs-cost curve is asymptotic. Each step toward P = 1
+  costs more than the last, and the last step — true certainty
+  on everything — is infinitely expensive because it requires
+  infinite data verified against infinite ground truth. AGI's
+  finish line is a mathematical asymptote, not an engineering
+  milestone.
+- **The false confidence problem:** Even if AGI achieved 99.9%
+  accuracy, the 0.1% error at P = 1 confidence is the
+  Confidence Catastrophe. The system is wrong AND certain. Its
+  own safety mechanisms echo the mistake. The last fraction of a
+  percent is not a rounding error — it is the failure mode that
+  the entire architecture cannot address because softmax allows
+  P = 1 by design.
+
+**The fix: Bounded General Intelligence (BGI)**
+
+BGI does not try to build one model that knows everything. It
+builds 13 specialist models (one per point of PG(2,F₃)), each
+16/16 in its own domain, and the system operates at 15/16 at
+the boundaries between domains. The human IS the general
+intelligence — the 1/16 that routes queries to the right
+specialist and resolves conflicts at domain boundaries.
+
+**Why BGI scales and AGI does not:**
+
+- **Cost predictability:** Each biFleet module is a 659M-parameter
+  model. 13 modules = ~8.6B total parameters. A single GPT-4 is
+  estimated at 1.8T parameters — 200× larger. But the fleet covers
+  every domain because each module is an expert, not a generalist.
+  The cost of adding a new domain is training ONE 659M module, not
+  retraining the entire system.
+- **Power predictability:** Each module runs on a 20-35W AMD NPU
+  board. The full 13-module fleet draws 260-455W — less than a
+  single H100. Powered by biRAID solar in equatorial regions.
+  The entire sovereign biNode costs £13K with zero ongoing
+  electricity cost. Compare: a single H100 server costs £25K+
+  and draws £5K/year in electricity.
+- **Accuracy by architecture:** The fleet does not try to be
+  90% right about everything. Each module is trained to be 99%+
+  right within its verified domain (anchored facts from the truth
+  library) and structurally capped at 15/16 outside its domain.
+  The accuracy comes from the BOUNDARY, not from the model size.
+  A 659M expert with a truth library beats a 1.8T generalist on
+  anchored facts — because the expert's confidence comes from
+  verification, not from statistical pattern matching.
+- **The human completes the system:** AGI replaces the human. BGI
+  requires the human. The 1/16 is not a limitation — it is the
+  feature that makes the system general. The human routes between
+  domains, resolves conflicts at boundaries, and provides the
+  context that no model can anchor from a truth library. This is
+  why BGI is achievable now and AGI is an asymptote: BGI does not
+  need to solve the last 1/16. It architecturally allocates the
+  last 1/16 to the entity that already has it.
 
 **Source docs:**
+- `docs/BI_PRODUCT_NAMESPACE.md` (BGI definition)
+- `docs/BI_TERMINOLOGY_MAPPING.md` (AGI → BGI mapping)
+- `docs/THE_PROJECTIVE_PLANE_FLEET.md`
 - `docs/WHAT_REAL_SUPERINTELLIGENCE_LOOKS_LIKE.md`
+- `docs/SOLAR_POWERED_BOUNDED_AI.md` (cost comparisons)
 
-**Chapter file:** `books/book2/ch16_the_superintelligence.md`
+**Figure:** The exponential cost curve. X-axis: model generation
+(GPT-3, GPT-4, Llama 3, projected next-gen). Left Y-axis:
+training cost ($M). Right Y-axis: benchmark accuracy (%).
+Show the cost curve rising exponentially while the accuracy
+curve flattens. Annotate the crossover point. Then overlay the
+BGI cost as a flat horizontal line at £13K with accuracy at
+0.99+ for anchored domains. The visual makes the argument
+without words.
+
+**Chapter file:** `books/book2/ch17_the_general_intelligence.md`
+
+---
+
+### Chapter 18: The Superintelligence — BSI (~14 pages)
+
+**The failure:** Artificial Superintelligence (ASI) is defined as
+"AI that exceeds human intelligence in every domain." The industry
+treats this as the ultimate goal — the moment the machine becomes
+smarter than every human at everything. This definition contains
+its own catastrophe: a system that claims to exceed human
+intelligence on everything must claim P = 1 on everything. ASI is
+the Confidence Catastrophe at its theoretical limit. The finish
+line IS the failure mode.
+
+**What "exceeding human intelligence" actually requires:**
+
+- A doctor who says "I'm certain" on every diagnosis is dangerous.
+  A doctor who says "this is 95% likely, but here are the three
+  things that would change my mind" is excellent. The second doctor
+  is not less intelligent than the first — they are more intelligent.
+  Intelligence is not the ability to claim certainty. Intelligence
+  is the ability to measure the boundary between what you know and
+  what you don't.
+- A pilot who says "I know the weather will be fine" is dangerous.
+  A pilot who says "current conditions are VFR, but there's a
+  front moving in from the west that could change that in 90
+  minutes, so here's my alternate" is excellent. The second pilot
+  has situational awareness. The first pilot has false confidence.
+- An engineer who says "this bridge will hold" is dangerous. An
+  engineer who says "this bridge will hold 1.5× the design load
+  with a safety factor derived from the material properties, and
+  here is the inspection schedule that catches degradation before
+  it reaches the safety margin" is excellent. The second engineer
+  is not hedging. They are being precisely right about the boundary
+  of their certainty.
+
+**The fix: Bounded Super Intelligence (BSI)**
+
+BSI redefines superintelligence as the system that exceeds human
+capability on anchored facts while being structurally honest about
+unknowns:
+
+- **On verified claims:** BSI operates at 0.99+ — faster and more
+  accurate than any human at retrieving, cross-referencing, and
+  verifying published data. A human physicist checking the fine
+  structure constant against CODATA takes minutes. BSI takes
+  milliseconds. On anchored facts, BSI already exceeds human
+  performance. This is not hypothetical. verify_brt.py
+  demonstrates it: 55 claims verified against CODATA, PDG, Planck,
+  and NuFIT in under 30 seconds. No human can do that.
+- **On unverified claims:** BSI is capped at 15/16 (0.9375). The
+  cap is structural (bmax activation), not policy (RLHF prompt).
+  The system says "I don't know" as a precise measurement — not
+  "I refuse to answer" but "the confidence on this claim is 12/16
+  because the source is unverified, and here is what would verify
+  it." That "I don't know" carries more information than ASI's
+  confident wrong answer.
+- **On conflict:** When two high-confidence claims conflict, the
+  confidence conflict gate fires. Trust the chain. Ask the human.
+  This is the moment where BSI is most superintelligent — not
+  because it knows the answer, but because it knows it has reached
+  the boundary and it knows exactly what to do at the boundary.
+
+**Why BSI is achievable now and ASI is not:**
+
+- ASI requires P = 1 on everything. That requires infinite verified
+  training data. That does not exist and cannot exist (Godel).
+- BSI requires P = 0.99+ on anchored facts and a structural ceiling
+  on everything else. That requires a truth library, a bounded
+  activation function, and a confidence conflict gate. All three
+  exist today. verify_brt.py is the proof.
+- ASI's cost scales exponentially because each additional domain at
+  P = 1 costs more than the last. BSI's cost scales linearly
+  because each additional biFleet module is a fixed-size model
+  trained on a fixed-size truth library shard.
+- ASI cannot say "I don't know" because P = 1 is architecturally
+  reachable. BSI cannot NOT say "I don't know" because the ceiling
+  is in the activation function.
+
+**The one-sentence summary:** Superintelligence is not "I know
+everything." It is "I know what I know, I know what I don't know,
+and I can tell you which is which." BSI is 15/16 at its peak.
+ASI is the Confidence Catastrophe at its limit.
+
+**Source docs:**
+- `docs/BI_PRODUCT_NAMESPACE.md` (BSI definition)
+- `docs/BI_TERMINOLOGY_MAPPING.md` (ASI → BSI mapping)
+- `docs/WHAT_REAL_SUPERINTELLIGENCE_LOOKS_LIKE.md`
+- `solace-agent/reference/verify_brt.py` (the proof that BSI
+  already works on anchored facts)
+
+**Figure:** Two paths to superintelligence. Left path: ASI — a
+single vertical arrow rising toward P = 1 at the top, labelled
+with exponentially increasing costs at each step, the arrow
+fading to a dotted line as it approaches the asymptote. Right
+path: BSI — a horizontal bar at 15/16 with verified anchored
+domains reaching up to 0.99+ as solid blocks, and the 1/16 gap
+at the top labelled "the observer (human)." The visual: ASI is
+an impossible climb. BSI is a completed architecture with a
+designed gap.
+
+**Chapter file:** `books/book2/ch18_the_superintelligence.md`
 
 ---
 
@@ -526,16 +710,16 @@ This means:
 | Part II (Ch 4–6) | 34 |
 | Part III (Ch 7–9) | 34 |
 | Part IV (Ch 10–13) | 44 |
-| Part V (Ch 14–16) | 28 |
+| Part V (Ch 14–18) | 60 |
 | Back matter | 12 |
-| **Total** | **~202 pages** |
+| **Total** | **~234 pages** |
 
 ### IP coverage
 
-16 chapters × ~3 named products per chapter = **~48 novel
+18 chapters × ~3 named products per chapter = **~54 novel
 architecture disclosures** across the book, each with enough
 technical detail to constitute prior art. Combined with Book 1's
-15 disclosures = **~63 total across two ISBN-registered
+15 disclosures = **~69 total across two ISBN-registered
 publications.**
 
 The code stays MIT. The names are protected by publication date.
