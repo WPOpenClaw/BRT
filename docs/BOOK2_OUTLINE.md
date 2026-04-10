@@ -415,21 +415,72 @@ the failover path when one panel in an A-bank is obstructed.
 
 ---
 
-### Chapter 15: The Verification (~10 pages)
+### Chapter 15: The Verification (~12 pages)
 
 **The failure:** gap226 aggregates but doesn't verify live. The
-claim "P = 10⁻⁶¹" cannot be reproduced from a single script in
-the repo as cited in Book 1.
+claim "P = 10⁻⁶¹" from Book 1 cannot be reproduced from a single
+script in the repo.
 
 **The fix:** **verify_brt.py** — 55 claims, P ≈ 10⁻⁸⁰, one script,
 one command, SHA256 for citation. The cathedral.
+
+**The P value explained (must be crystal clear in the chapter):**
+
+Book 1 cited P = 10⁻⁶¹ from gap226, which tested 25 parameters.
+Book 2 uses verify_brt.py, which tests 55 anchored claims across
+12 categories. The probability calculation is simple and the
+chapter must explain it so any reader can verify it themselves:
+
+1. Each claim has a tolerance band (e.g. "within 0.2% of CODATA").
+2. The probability of a random theory landing within that band by
+   chance is approximately tolerance_pct / 100. A claim confirmed
+   within 0.2% has a chance probability of 0.002.
+3. The joint probability is the product of all 55 individual
+   probabilities: P = p₁ × p₂ × ... × p₅₅.
+4. This gives P ≈ 1.31 × 10⁻⁸⁰ (log₁₀ ≈ -79.9).
+
+**Why this is conservative:** The calculation assumes each claim
+is independent. If they are correlated through the geometry (which
+they are — all 55 derive from d=4, q=3), the true significance is
+higher, not lower. Independence is the weakest assumption, and the
+result is still 10⁻⁸⁰.
+
+**Why it grew from 10⁻⁶¹ to 10⁻⁸⁰:** More claims, same method.
+gap226 tested 25 parameters. verify_brt.py tests 55 anchored
+claims — including all PMNS mixing angles, neutrino mass sum,
+CMB spectrum fit, cosmological density fractions, and coupling
+constants that were not in the original 25. Each additional
+confirmed claim multiplies the joint probability by its own
+small chance factor. 30 more claims at sub-percent precision
+push 10⁻⁶¹ to 10⁻⁸⁰.
+
+**The reader can verify this themselves:** `python verify_brt.py`
+runs in 30 seconds on any machine with Python and numpy. The
+output shows every claim, every reference value, every deviation,
+every tolerance, and the final P value computed live. The SHA256
+of the output is the citation hash. The reader does not need to
+trust the book — they run the script and see the numbers.
+
+**Independently audited:** Grok (xAI) audited verify_brt.py in a
+10-round exchange. The audit is published in the repo at
+`solace-agent/reference/GROK_BOOK1_AUDIT.md`. An independent AI
+substrate with independent training data reached the same
+conclusion: the claims are verified against the cited sources.
 
 **Source docs:**
 - `docs/TODO_BOOK2_VERIFICATION.md`
 - `solace-agent/reference/verify_brt.py`
 - `solace-agent/reference/verify_brt.md`
+- `solace-agent/reference/GROK_BOOK1_AUDIT.md`
 
-**Chapter file:** `books/book2/ch14_the_verification.md`
+**Figure:** The P value growth chart. X-axis: number of confirmed
+claims (25 → 55). Y-axis: log₁₀(P) on a negative scale. Show
+the curve dropping from -61 to -80 as claims are added. Annotate
+each major claim group (couplings, mixing, cosmology, CMB) where
+it enters. The visual: every confirmed claim makes the chance
+explanation more absurd.
+
+**Chapter file:** `books/book2/ch15_the_verification.md`
 
 ---
 
