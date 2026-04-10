@@ -64,8 +64,12 @@ biProducts ── applications built on the stack
             │     ├── biBot (individual agent instances)
             │     └── biAutonomy (the autonomy framework)
             ├── biDrift (finance + business analysis)
-            └── biWitness (tamper-evident testimony)
-                  └── Witness Mode (the user-facing feature)
+            ├── biWitness (tamper-evident testimony)
+            │     └── Witness Mode (the user-facing feature)
+            └── biTot (baby and toddler technology)
+                  ├── biTot Stroller (smart stroller)
+                  ├── biTot Voice (voice products)
+                  └── biTot Monitor (baby monitor, cadence-based)
 ```
 
 ---
@@ -125,6 +129,7 @@ biProducts ── applications built on the stack
 | **biBot** | An individual autonomous agent instance running the biAgent framework. | BI bots, bounded squad bots | A biBot is one agent. A squad of biBots is a biFleet deployment. Each biBot runs biAgent on biOS. |
 | **biDrift** | Finance and business analysis technology. Market sentiment, CEO paradox detection, sweet spot economics, drift-from-truth detection. | Drift Engine | Broader than markets. Any domain where drift from verified truth is measurable — financial filings, corporate narratives, policy proposals, news reporting. |
 | **biWitness** | Tamper-evident testimony technology. | Witness Mode | biWitness is the product. **Witness Mode** is the user-facing feature name (the mode you activate when recording testimony). Like how a camera has "Video Mode" — the camera is biWitness, the mode is Witness Mode. |
+| **biTot** | Baby and toddler technology. Smart strollers, voice products, baby monitors. Local-first, no cloud, cadence-based. | TotTechBaby | Consumer domain: tottechbaby.com. The baby monitor that hears cadence, not words. The stroller with structural safety. Privacy is mathematical (cadence vectors only, irreversible), not policy (a privacy notice). Shares the 0.9M cadence model with biWitness. |
 
 ---
 
@@ -189,6 +194,7 @@ biProducts ── applications built on the stack
 | **biAgent** | Autonomous agents that always ask before they act. |
 | **biDrift** | The technology that measures when narratives drift from truth. |
 | **biWitness** | Testimony that cannot be forged or denied. |
+| **biTot** | Baby tech where the data never leaves the room. |
 
 ---
 

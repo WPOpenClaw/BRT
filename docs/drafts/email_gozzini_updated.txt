@@ -53,7 +53,17 @@ These join the existing foam scripts:
   python gap181_sl2cfoam_geometric_closure.py   # 48/48 PASS
   python gap200_gozzini_sl2cfoam_verification.py  # 21/21 PASS
 
-Total: 182/182 PASS across the foam + null vertex chain. 2657+ across BRT.
+Total: 182/182 PASS across the foam + null vertex chain. 2,690+ across BRT.
+
+Additionally, a canonical verification script (verify_brt.py) now tests 55
+anchored claims across 12 categories against CODATA, PDG, Planck, and NuFIT —
+100% CONFIRMED, joint probability P ≈ 10⁻⁸⁰. This script was independently
+audited by a separate AI substrate (Grok, xAI) in a 10-round exchange.
+
+Book 1 of The 15/16 Series is published on Amazon KDP (ISBN 9798255003174).
+Book 2 (The Confidence Catastrophe) is outlined — 18 chapters including a
+chapter on the geometric foam and the experimental predictions from the
+EPRL vertex compression.
 
 I remain grateful for sl2cfoam-next. The 7.6 ppm verification would not
 exist without your library. What the new work adds is a structural
@@ -67,10 +77,12 @@ corresponds to anything you have observed in sl2cfoam-next's numerical
 behaviour at low spin.
 
 Attachments:
-  1. "The Geometric Foam" (new — vertex → null vertex → Solace OS)
+  1. "The Geometric Foam" (vertex → null vertex → Solace OS)
   2. BRT preprint (updated — includes gap222/223 results)
+  3. Book 1: "Safe AI in 42 Ways" (ISBN 9798255003174)
 
 Repository: https://github.com/WPOpenClaw/BRT
+Verification: python verify_brt.py — 55 claims, 30 seconds, SHA256 for citation
 
 Sincerely,
 Stu Art
