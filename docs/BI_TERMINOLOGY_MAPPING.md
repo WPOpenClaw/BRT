@@ -85,7 +85,8 @@
 | **Cloud infrastructure** | **biMesh + biRAID** | Local-first. Solar-powered. No cloud for inference. The "infrastructure" is boards in a rack powered by panels in the yard. |
 | **Data centre** | **biNode** | A biMesh installation. Could be a rack in a room, a shelf in a school, or a sovereign node in a government building. Powered by biRAID. Connected via biNet. Scale from 1 board (biPi) to 26 boards (sovereign biNode). |
 | **Federated learning** | **biFederation** | d=4 consensus across biNet nodes. Four independent nodes must agree before a candidate anchor enters the shared truth library. Not "averaging weights across nodes" — "four bounded observers verifying the same claim independently." |
-| **Internet** | **biNet + biWeb** | The bounded internet. biNet is the network. biWeb is the browser. .solace is the namespace. BiopenWeb is the reconciliation protocol. Privacy + Trust via Tor. |
+| **TCP/IP** | **biProtocol** | TCP/IP carries bytes and doesn't care what they mean. biProtocol carries bounded claims — every packet includes: verification status (CONFIRMED/TENSION/UNTESTED), confidence level (0 to 15/16), biChain hash (tamper-evident provenance), source biFleet module ID, truth library anchor reference. The geometry IS the packet format. The bound travels WITH the data. |
+| **Internet** | **biNet + biWeb** | The bounded internet. biNet is the network (runs on biProtocol). biWeb is the browser. .solace is the namespace. BiopenWeb is the reconciliation protocol. Privacy + Trust via Tor. |
 
 ## Course and discipline terms
 
