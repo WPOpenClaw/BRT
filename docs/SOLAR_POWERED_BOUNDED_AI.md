@@ -167,6 +167,218 @@ permanently free.
 
 ---
 
+## Solar RAID — Redundant Array of Independent Solar Panels
+
+> **Novel architecture. Named product. IP disclosure.**
+>
+> Solar RAID applies the same redundancy principle as disk RAID
+> (Redundant Array of Independent Disks) to solar power delivery
+> for bounded AI inference systems. The term "Solar RAID" and the
+> architecture described below are novel — no prior publication
+> describes this specific configuration for AI inference power.
+
+### The concept
+
+In disk RAID, data is striped or mirrored across multiple drives
+so that the failure of any single drive does not cause data loss.
+The redundancy is structural — it works by design, not by luck.
+
+**Solar RAID applies the same principle to power:**
+
+- Each inference board has a **primary solar panel** and a
+  **redundant solar panel**
+- If the primary panel fails (damage, obstruction, degradation),
+  the redundant panel takes over
+- The system continues operating at full capacity on the
+  redundant panel alone
+- The failed panel can be replaced without downtime
+
+### The 3×2 configuration (per system)
+
+Each inference system (one AMD NPU board + its share of the
+shared infrastructure) is powered by a **3×2 Solar RAID array**:
+
+```
+System N power supply:
+
+  Panel A1 ──┐
+  Panel A2 ──┤── Controller ── NPU Board N
+  Panel A3 ──┘       │
+                     │ (failover)
+  Panel B1 ──┐       │
+  Panel B2 ──┤── Controller ──┘
+  Panel B3 ──┘
+
+  A-bank: 3 panels (primary) = 300W peak
+  B-bank: 3 panels (redundant) = 300W peak
+  Total per system: 6 panels, 600W peak capacity
+  Required draw: ~15-20W (NPU board + share of Mini + router)
+  Redundancy: the B-bank is idle unless the A-bank degrades
+```
+
+**Why 3 panels per bank instead of 1:** three smaller panels
+(e.g., 3× 100W) provide better partial-failure resilience than
+one large panel. If one panel in the A-bank is obstructed
+(bird, leaf, shadow), the other two still deliver ~200W — more
+than enough for a 15W board. A single-panel system has zero
+tolerance for partial obstruction.
+
+### Full fleet: 13 primary + 13 redundant systems
+
+The PG(2,F₃) fleet has 13 inference boards. Each board needs
+a primary system AND a redundant system to achieve full
+Solar RAID:
+
+| Layer | Boards | Solar panels | Purpose |
+|---|---|---|---|
+| **Primary fleet** | 13 AMD NPU boards | 13 × 3 = 39 panels (A-banks) | Active inference |
+| **Redundant fleet** | 13 AMD NPU boards | 13 × 3 = 39 panels (B-banks) | Hot standby — takes over on primary board failure |
+| **Shared infrastructure** | Mini + router + battery | Powered from fleet surplus | Always-on connectivity |
+| **Total** | **26 boards** | **78 panels** (39 primary + 39 redundant) | **Full Solar RAID** |
+
+**26 boards and 78 panels is the sovereign-grade deployment.**
+This is the configuration that a government, a hospital, a
+military base, or a school district would run. It tolerates:
+
+- Any single board failure (PG(2,F₃) incidence reroutes)
+- Any single panel failure (redundant panel in the same bank)
+- Any single bank failure (B-bank takes over from A-bank)
+- Any single fleet failure (redundant fleet takes over from
+  primary fleet)
+- Multiple simultaneous failures across different systems
+  (each system's RAID is independent)
+
+### Solar RAID levels (named, like disk RAID levels)
+
+| Level | Configuration | Redundancy | Panels per board | Use case |
+|---|---|---|---|---|
+| **Solar RAID 0** | 1 panel per board, no redundancy | None — any panel failure takes a board offline | 1 | Development / personal (cheapest) |
+| **Solar RAID 1** | 2 panels per board (1 primary + 1 mirror) | Single panel failure tolerance | 2 | Small office / BiPi classroom |
+| **Solar RAID 3** | 3+3 panels per board (A-bank + B-bank) | Full bank failure tolerance + partial obstruction tolerance | 6 | **Sovereign node / enterprise** |
+| **Solar RAID 3+fleet** | 3+3 panels + redundant board | Full bank + full board failure tolerance | 6 + board | **Government / military / hospital** |
+
+### Cost at each RAID level
+
+| Level | Boards | Panels | Panel cost (~£70 each) | Board cost (~£300 each) | Total |
+|---|---|---|---|---|---|
+| **RAID 0** (13 fleet) | 13 | 13 | ~£900 | ~£3,900 | **~£4,800** |
+| **RAID 1** (13 fleet) | 13 | 26 | ~£1,820 | ~£3,900 | **~£5,720** |
+| **RAID 3** (13 fleet) | 13 | 78 | ~£5,460 | ~£3,900 | **~£9,360** |
+| **RAID 3+fleet** (26 boards) | 26 | 78 | ~£5,460 | ~£7,800 | **~£13,260** |
+
+The jump from RAID 0 to RAID 3+fleet is ~£8,500. That buys
+**complete redundancy at every layer** — board, panel, bank,
+fleet. The system tolerates any combination of single-point
+failures across all 26 boards and 78 panels simultaneously.
+
+---
+
+## Cloud-backed cold storage (the only cloud dependency)
+
+The Solar RAID fleet is **fully self-sufficient for inference.**
+It does not need the cloud to think, to verify, to serve
+requests, or to run the truth library. The fleet runs on
+sunlight and local storage.
+
+**The cloud is used for one thing only: backup.**
+
+### Architecture
+
+```
+Solar RAID Fleet (local, off-grid, real-time)
+  ├── Inference: local (13-26 AMD NPU boards)
+  ├── Truth library: local (on each board's storage)
+  ├── Solace chain: local (append-only, each board)
+  ├── Model weights: local (fp16, ~1.3 GB per model)
+  ├── BiopenWeb reconciliation: local
+  ├── .solace resolution: local (chain lookup)
+  └── Results / logs / chain entries: local
+         │
+         │ (periodic cold backup, not real-time)
+         ↓
+Cloud Cold Storage (conventional, encrypted, off-site)
+  ├── Model weight snapshots (versioned)
+  ├── Solace chain full backup (append-only mirror)
+  ├── Training checkpoints (from the 4080, not from fleet)
+  ├── Truth library snapshots (versioned)
+  └── Encrypted, at rest, standard cloud storage pricing
+```
+
+### What the cloud provides
+
+| Function | Local (Solar RAID) | Cloud (cold backup) |
+|---|---|---|
+| Real-time inference | **Yes** | No |
+| Truth library verification | **Yes** | No |
+| Solace chain audit | **Yes** | No |
+| .solace resolution | **Yes** | No |
+| Request serving | **Yes** | No |
+| Model weight storage | **Yes** (primary) | Yes (backup copy) |
+| Disaster recovery | Local redundancy (RAID 3+fleet) | **Off-site backup** (if the entire site is lost) |
+| Long-term archival | Limited (local storage capacity) | **Yes** (cheap, scalable) |
+
+**The cloud is the safety net, not the engine.** If the entire
+Solar RAID fleet is destroyed (fire, flood, theft), the cloud
+backup allows rebuilding from cold storage. But the cloud is
+never in the inference path. The cloud never sees a user query.
+The cloud never processes data in real-time. **The fleet is the
+brain. The cloud is the filing cabinet.**
+
+### Cloud cost
+
+Cold storage (e.g., AWS S3 Glacier, Backblaze B2, Wasabi):
+
+| Data volume | Monthly cost | What it holds |
+|---|---|---|
+| ~50 GB | ~£0.20/month | 13 model weights + truth library + chain |
+| ~500 GB | ~£2/month | Full training checkpoints + all versions |
+| ~5 TB | ~£20/month | Complete archive including all training data |
+
+**The cloud cost is negligible.** Even at 5 TB of full archival,
+the monthly cost is less than a coffee. The cloud is the
+cheapest layer of the entire system.
+
+### Why this matters for sovereignty
+
+A system that runs on sunlight and only touches the cloud for
+backup is **sovereign by architecture:**
+
+- **No cloud provider can cut off inference.** If AWS bans your
+  account, your fleet keeps running. You lose backup, not
+  capability. Move the backup to another provider (Backblaze,
+  Wasabi, a friend's NAS) and you're restored.
+- **No cloud outage affects real-time service.** If S3 goes
+  down, the fleet doesn't notice. Backup is periodic, not
+  real-time. A 24-hour cloud outage means one missed backup
+  cycle, not one second of inference downtime.
+- **No government can seize the cloud and stop the system.**
+  The cloud has encrypted backups, not running infrastructure.
+  The running infrastructure is 26 boards and 78 panels in
+  a physical location under your control. Seizing the cloud
+  gets them encrypted blobs. Seizing the fleet requires
+  physical access to the site.
+- **Data sovereignty is structural.** User queries never leave
+  the fleet. The truth library never leaves the fleet. The
+  solace chain is local. The only thing that goes to the cloud
+  is encrypted weight snapshots and chain backups — no user
+  data, no query logs, no PII. **GDPR compliance by
+  architecture, not by policy.**
+
+---
+
+## Updated scale table with Solar RAID levels
+
+| Scale | RAID level | Boards | Panels | Cloud | Grid? | Total cost |
+|---|---|---|---|---|---|---|
+| **Personal** | RAID 0 | 13 | 13 | Optional | No | ~£5K |
+| **BiPi classroom** | RAID 0 | 1 | 1 | Optional | No | ~£400 |
+| **Small office** | RAID 1 | 13 | 26 | Recommended | No | ~£6K |
+| **Sovereign node** | RAID 3 | 13 | 78 | **Yes** (cold) | No | ~£10K |
+| **Gov / mil / hospital** | RAID 3+fleet | 26 | 78 | **Yes** (cold + warm) | No | ~£13K |
+| **Rural school district** | RAID 1 | 13 + 100 BiPi | 26 + 100 | **Yes** (cold) | No | ~£15K + £75/student |
+
+---
+
 ## Cross-references
 
 | Document | Relationship |
