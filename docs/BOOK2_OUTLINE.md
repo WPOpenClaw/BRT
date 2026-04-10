@@ -29,7 +29,7 @@
 - About This Book (the Confidence Catastrophe is the failure mode;
   this book is the product catalogue that fixes it)
 
-## Introduction: What is the Confidence Catastrophe? (~8 pages)
+## Introduction: What is the Confidence Catastrophe? (~10 pages)
 
 The thesis in three paragraphs. Every current AI system can reach
 P = 1 confidence on any output. When it does, its own safety
@@ -37,7 +37,45 @@ mechanisms echo the mistake. The error reinforces itself. The
 system becomes structurally incapable of correction. This is not
 a bug — it is the default behaviour of softmax.
 
-Source: `docs/THE_CONFIDENCE_CATASTROPHE.md`
+**The declaration (page 2 of the introduction):**
+
+> *From this point on in this book, we use the term BI — Bounded
+> Intelligence. BI is not an artificial intelligence. It is a
+> bounded intelligence. The distinction is not branding. It is
+> architectural. AI systems can reach absolute confidence. BI
+> systems cannot. AI systems hallucinate because their activation
+> function allows it. BI systems do not because theirs forbids it.
+> Every term in this book — every product, every protocol, every
+> layer of the stack — carries the "bi" prefix because every layer
+> is bounded. The bound is not a limitation. It is the feature.
+> It is the thing that makes the system safe, honest, and
+> trustworthy. AI is unbounded by default. BI is bounded by
+> design. This book describes BI — a new architecture, novel
+> science, and a new kind of intelligence.*
+
+**The stack introduction (page 3-4):**
+
+Show the full stack once, early, so the reader has the map
+before the chapters fill in the territory:
+
+```
+bmax → biFS → biOS → biMesh → biProtocol → biNet → biWeb
+```
+
+One sentence per layer. The reader sees the whole picture. Each
+chapter then zooms into one layer and one failure mode.
+
+**The glossary forward-reference (page 4):**
+
+> *A complete glossary of every bi-prefixed term, every BI concept,
+> and the full AI → BI terminology mapping is at the back of this
+> book. If you encounter a term you don't recognise, the glossary
+> has the definition. Every term is novel. Every term is described
+> for the first time in this publication. The glossary is not just
+> a reference — it is the vocabulary of a new field.*
+
+Source: `docs/THE_CONFIDENCE_CATASTROPHE.md`,
+`docs/BI_PRODUCT_NAMESPACE.md`, `docs/BI_TERMINOLOGY_MAPPING.md`
 
 ---
 
@@ -431,8 +469,15 @@ informative thing it can say.
 
 ## Back matter (~12 pages)
 
-- **Glossary** (expanded from Book 1, covering all 16 named
-  products + new terms)
+- **Glossary of Bounded Intelligence** (the complete BI vocabulary:
+  all bi-prefixed product names from `BI_PRODUCT_NAMESPACE.md` +
+  the full AI → BI terminology mapping from
+  `BI_TERMINOLOGY_MAPPING.md` + biProtocol packet field
+  definitions. ~60 terms alphabetised with one-paragraph
+  explanations. This glossary IS the vocabulary of a new field.
+  Every term is novel. Every term is described for the first
+  time in this ISBN-registered publication. Estimated: 15-20
+  pages — substantial enough to be a reference in its own right.)
 - **References** (CODATA, PDG, Planck, NuFIT, the CVE table,
   the academic citations Grammarly found)
 - **How to verify** (verify_brt.py quick start + full walkthrough)
