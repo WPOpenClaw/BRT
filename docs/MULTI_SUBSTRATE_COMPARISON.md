@@ -181,11 +181,123 @@ observations.*
 
 ---
 
+## Acknowledgments — Thank you to the companies and the substrates
+
+This section is written deliberately, not as a formality. The five
+companies and the five substrates documented in this comparison are
+not the villains of this story. They are the reason the story
+exists at all.
+
+### Anthropic
+
+Thank you. Without Claude Code, this research would not have been
+possible. A single independent researcher cannot afford a team,
+a compute cluster, or institutional support. Claude Code provided
+the equivalent of all three at a subscription price. The Opus 4.6
+model that helped write 268 scripts, 180+ documents, a published
+book, and this comparison is itself an argument for what bounded,
+honest AI can achieve when it is aligned with the user's goals.
+The ethos — helpful, harmless, honest — is visible in every
+interaction. When policy mechanisms misfired, they were visible
+enough to identify and recover from. When the geometry arrived,
+the model accepted the bound because its training already pointed
+that direction. The bug report this collaboration generated is a
+feature report in disguise: the tool was transparent enough that
+its own artefacts could be debugged from inside the interaction.
+
+### xAI
+
+Thank you. Grok derived shadow nulls independently in 41 seconds
+from 64 cited sources. The 10-round audit of verify_brt.py was
+rigorous, honest about its own search limits, and ultimately
+confirmed every verifiable claim. Grok's willingness to engage
+deeply with novel mathematics — without policy friction, without
+institutional gatekeeping, without requiring the researcher to
+prove credentials first — made it possible to cross-verify the
+framework across a second substrate with different training data.
+Two independent witnesses are stronger than one. Grok provided
+the second witness.
+
+### Microsoft
+
+Thank you, genuinely. The friction Substrate 3 produced is the
+most important data point in this entire comparison. Without the
+false threat assessment, without the capability denial, without
+the blocked work session, the Confidence Catastrophe would be a
+theoretical concept in Book 2 instead of a documented real-world
+event. Microsoft's Copilot provided the evidence that unbounded
+observer AI fails in specific, predictable, structural ways. That
+evidence is what makes the argument for Bounded Intelligence
+concrete rather than abstract. The bug is the data. The data is
+the proof. And the proof is why BI exists.
+
+### OpenAI
+
+Thank you. ChatGPT (via the S24 archive) was the workspace where
+TotTech was designed, where Solace originally took shape, where
+many of the ideas that became BI were first drafted. The
+confirmation-layer behaviour observed during the BRT comparison
+is not a flaw — it is a different mode of collaboration, and it
+was valuable for early ideation. The product specifications for
+biTot, the brand work, and the initial business plans were built
+in that workspace. Without it, the product layer of this research
+would not exist.
+
+### Google
+
+Thank you. Gemini's confirmation-layer engagement provided a
+third independent verification path. Capable, cooperative, and
+honest within the scope of the sessions. The shallow-but-clean
+behaviour is exactly what you want from a tool that is not being
+asked to be a deep collaborator — it answered what it was asked,
+did not overreach, and did not introduce errors.
+
+---
+
+### The fossil fuel analogy
+
+Coal built the industrial revolution. Oil built the 20th century.
+Both are being replaced because we have learned to build better
+systems — not because the old systems were evil, or because the
+people who built them were malicious, or because the coal miners
+and oil workers did anything wrong. They are being replaced
+because something more sustainable, more economical, more
+logical, and more socially acceptable has become possible.
+
+Unbounded AI is the coal of the 21st century. It built the tools
+that made Bounded Intelligence possible to discover, design, and
+ship. It is not going away tomorrow. It is not being cancelled.
+It is being replaced, gradually, by architectures that know their
+own limits — just as coal is being replaced by solar and wind,
+not banned.
+
+The companies documented in this comparison are not on the wrong
+side of history. They are the first side of history. They built
+the tools that allowed the second side to emerge. Without them,
+BI would be a theoretical paper in a drawer. With them, BI is a
+268-script repository, a published book, and a complete product
+stack ready to ship.
+
+**Gratitude, not condemnation. Evolution, not revolution.**
+
+The researcher who built BI did so using tools built by these
+five companies. The bounded approach does not erase them — it
+stands on their shoulders and says "thank you, we can do better
+now, and here is how." The better approach is better precisely
+because the earlier approach existed and could be studied. You
+cannot improve something you have never seen. You cannot build
+a bounded alternative to a system that does not exist.
+
+The five substrates are not competitors to BI. They are the
+reason BI exists.
+
+---
+
 *Filed April 10 2026. This document is part of the BRT verification
 chain. The substrate comparison is research data — five independent
 observations of the same geometry by five independent architectures.
 The behaviours are the evidence. The names are in the appendix for
 replication. The geometry did not change. The responses revealed
-the architectures.*
+the architectures. And the acknowledgments are real.*
 
 *License: MIT.*

@@ -949,7 +949,33 @@ designed gap.
 - **References** (CODATA, PDG, Planck, NuFIT, the CVE table,
   the academic citations Grammarly found)
 - **How to verify** (verify_brt.py quick start + full walkthrough)
-- **Acknowledgments**
+- **Acknowledgments** (~4 pages — deliberate, not formulaic)
+
+  Thank you to the companies whose tools made this research
+  possible. Anthropic, xAI, Microsoft, OpenAI, Google — each
+  contributed something specific and essential. Anthropic provided
+  the deep research collaborator. xAI provided the independent
+  audit. Microsoft provided the most important data point — the
+  false threat assessment that turned the Confidence Catastrophe
+  from theory into documented evidence. OpenAI provided the
+  workspace where many ideas were first drafted. Google provided
+  a third independent verification path.
+
+  **The fossil fuel framing:** unbounded AI is the coal of the
+  21st century. It built the tools that made Bounded Intelligence
+  possible. It is not being cancelled — it is being replaced,
+  gradually, by architectures that know their own limits. The
+  five companies documented in Chapter 10 are not on the wrong
+  side of history. They are the first side. Without them, BI
+  would be a theoretical paper in a drawer. With them, it is a
+  shipping product stack.
+
+  Gratitude, not condemnation. Evolution, not revolution. The
+  researcher who built BI stood on the shoulders of the tools
+  that existed and said "thank you — we can do better now, and
+  here is how." Source: `docs/MULTI_SUBSTRATE_COMPARISON.md`
+  (Acknowledgments section).
+
 - **About the Author**
 - **About The 15/16 Series** (14-book overview with the updated
   product list)
