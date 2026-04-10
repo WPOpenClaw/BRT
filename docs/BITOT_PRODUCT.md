@@ -1,114 +1,152 @@
-# biTot — Bounded Baby and Toddler Technology
+# biTot — Premium Smart Electric Strollers
 
-> **Status:** product specification (partial — full specs, designs,
-> and BOM in ChatGPT S24 archive, to be migrated)
+> **Status:** product specification (migrated from ChatGPT S24
+> archive, Master Launch Document v35)
 > **Domain:** tottechbaby.com (expires 2026-04-27 — simple landing
 > page currently live)
 > **bi-name:** biTot (the bi-prefixed product name)
-> **Old name:** TotTechBaby
-> **Category:** biProducts → consumer hardware → baby and toddler
-> **Principle:** The smallest voice in the room deserves the
-> strongest architecture in the building.
+> **Brand name:** TotTech
+> **Tagline:** *Smarter Journeys Begin Here.*
+> **Category:** biProducts → consumer hardware → smart mobility
+> **Logo:** baby face integrated into the letter "o" of TotTech —
+> clean, premium, emotional. Black and gold theme, luxury
+> automotive aesthetic.
 
 ---
 
-## What biTot Is
+## What TotTech Is
 
-A technology product line for babies and toddlers — strollers,
-voice products, and baby monitors. Full specifications, industrial
-designs, hardware BOM, and market analysis are in Stu's ChatGPT
-S24 archive. tottechbaby.com currently has a simple landing page.
+A premium brand specialising in smart, modular electric pushchairs
+designed for modern adventure families. Rugged performance, luxury
+design, and intuitive technology. TotTech bridges the gap between
+everyday strollers and high-performance all-terrain solutions.
 
-This document establishes the product line in the bi-namespace
-and maps the connection to the bounded intelligence stack.
+---
 
-### Product Lines
+## Product Line
 
-| Product | What it is | BI connection |
+| Model | Description | Retail | COGS | Margin |
+|---|---|---|---|---|
+| **TotTech E-Stroller Plus** | Premium single-child electric stroller | £1,799 | ~£450 | ~75% |
+| **TotTech E-Stroller Dual** | Side-by-side dual-child electric stroller with dual solar panels (one on each hood) | £2,299 | ~£650 | ~71% |
+
+### Target Market
+
+Adventure families. Beaches, parks, airports, all-terrain. The
+side-by-side Dual is the hero product — better for the core
+audience than tandem (front/back) configurations.
+
+---
+
+## Hardware Features
+
+### Power Module
+
+- Removable battery pack — sleek, rectangular, matte black finish
+  with gold TotTech branding
+- USB-C port for phone charging
+- Bluetooth button with LED indicator
+- Foldable clip-on solar panel on the hood for trickle charging
+- Dual model: dual solar panels (one per hood)
+- Gold-accent TotTech branding on battery and frame
+
+### Smart Features
+
+- Tablet mount system (parent-facing and child-facing)
+- Two-way communication: parent views live video and talks to
+  child through the TotTech tablet + smartphone app
+- Parent-side mount for phone or tablet (see child and road)
+- Bluetooth speaker system
+- Solar trickle charge for all electronics
+
+---
+
+## TotTech OS & Tablet Ecosystem
+
+### The Vision
+
+The tablet mount is designed for a future TotTech OS tablet —
+not just a generic Android tablet in a clip. The OS is the
+product differentiation.
+
+### TotTech OS (custom Android fork)
+
+- **Base:** Android fork — flexibility without rebuilding from
+  scratch
+- **Edutainment platform:** stories, maths games, ABCs, colours,
+  shapes — age-appropriate content for babies and toddlers
+- **Revenue model:** subscription service and/or in-app purchases
+  for content packs
+- **Two-way video:** live feed between parent phone and child
+  tablet, both mounted
+- **Navigation integration:** route planning, terrain mapping
+- **Smart stroller control:** battery status, solar charge level,
+  speed, distance
+
+### The BI Connection (TotTech OS → biOS)
+
+TotTech OS on a custom Android fork is the v1. The v2 is
+**TotTech OS running biOS** — the bounded operating system with
+the same architecture as the rest of the BI stack:
+
+- **Edutainment becomes biPi content.** The same bounded
+  curriculum from `docs/BI_EDUCATION_IMPLEMENTATION.md` runs on
+  the TotTech tablet. Stories, maths, ABCs — all from a truth
+  library, all bounded, all saying "I don't know, let's find out"
+  instead of confidently wrong answers.
+- **Communication becomes local-first.** The two-way video feed
+  between parent and child stays on the local network. No cloud
+  relay. No third-party server seeing your baby. Direct
+  device-to-device over Bluetooth or local WiFi.
+- **The cadence engine runs on the tablet.** The 0.9M cadence
+  model from `docs/CADENCE_CHILD_PROTECTION.md` can monitor the
+  child's voice patterns through the tablet microphone — detecting
+  the love signal, distress, or discomfort without recording audio.
+  Cadence vectors only. Privacy by architecture.
+- **Solar is biRAID at stroller scale.** The foldable clip-on
+  solar panel on the hood IS the same principle as biRAID — solar
+  redundancy for local compute. The panel trickle-charges the
+  battery that powers the tablet that runs biOS. Sunlight → compute
+  → bounded education. Same stack, stroller form factor.
+
+**The USP:** Parents buying TotTech are buying a vehicle, a power
+bank, a speaker system, AND an edutainment centre — a total family
+adventure solution. With biOS, they're also buying bounded AI
+education for their child that runs on sunlight and never uploads
+a byte.
+
+---
+
+## Go-To-Market Strategy
+
+| Phase | Action | Timeline |
 |---|---|---|
-| **biTot Stroller** | Tech-enhanced stroller | Bounded by design — safety is structural, not a warning label |
-| **biTot Voice** | Voice-activated baby products | Cadence analysis — hears the shape of the voice, not the words |
-| **biTot Monitor** | Baby monitor | Local-first — no cloud, no subscription, no upload. Privacy is structural. |
+| **Phase 1: Early Buzz** | Tease TotTech on social media, parent forums, lifestyle teaser videos | -2 months before crowdfunding |
+| **Phase 2: Crowdfunding** | Launch on Kickstarter/Indiegogo with lifestyle photo mockups (beaches, parks, airports) | Launch |
+| **Phase 3: Prototype Build** | Focus on Plus and Dual models with brand and visuals finalised | Post-funding |
+| **Phase 4: Tablet Development** | Begin TotTech OS tablet development and integration | Q3 2026 |
+| **Phase 5: Edutainment Launch** | Launch TotTech OS edutainment platform | Q4 2026 |
 
-**Full specs to be migrated from the ChatGPT archive.**
+### Lifestyle Mockup Scenes
 
----
-
-## The BI Connection
-
-Baby tech is the purest test case for bounded intelligence.
-The user cannot read a terms-of-service agreement. The user
-cannot opt out of data collection. The user cannot switch
-providers. The user is a baby. Every architectural decision
-you make for a baby product reveals what you actually believe
-about privacy, safety, and trust.
-
-### Why biTot is bounded by nature
-
-- **The 1/16 is the parent.** The product assists and informs.
-  It does not override parental judgement. The parent decides.
-  The product provides data at 15/16 confidence.
-- **Local-first is non-negotiable.** A baby's voice, sleep
-  patterns, and environment are the most private data that
-  exists. No cloud. No upload. No app that stops working when
-  the company folds. No subscription to monitor your child.
-  Processing happens on-device, stays on-device.
-- **Safety is structural.** The stroller's safety is in the
-  harness, the brakes, the frame geometry — the child-proof
-  cap, not the pamphlet. The monitor's safety is in local
-  processing — the architecture, not the privacy policy.
-- **No shadow nulls in child data.** Current baby monitors
-  stream video and audio to cloud servers where it trains
-  models the parent never consented to. That is a shadow null
-  — data that exists in a frozen state the user cannot see,
-  update, or delete. biTot stores cadence vectors only —
-  irreversible, non-reconstructible, local.
-- **Solar integration.** biRAID principles at product scale.
-  A small panel charges onboard electronics from daylight.
-  No charging cables for the stroller electronics. No battery
-  anxiety on a long walk.
+- Beaches (sand, surf, adventure family)
+- Parks (all-terrain, trails, picnics)
+- Airports (travel, compact fold, premium aesthetic)
+- Urban streets (pavements, cafes, city life)
 
 ---
 
-## Cadence Technology (from the BRT repo)
+## Financial Summary
 
-The voice products and baby monitor connect directly to existing
-BRT cadence analysis work:
+| Model | COGS | Retail | Margin | Notes |
+|---|---|---|---|---|
+| TotTech Plus | ~£450 | £1,799 | ~75% | Single child, single solar panel |
+| TotTech Dual | ~£650 | £2,299 | ~71% | Side-by-side, dual solar panels |
 
-### What the cadence engine hears
-
-From `docs/CADENCE_CHILD_PROTECTION.md`:
-
-| Signal | What it means |
-|---|---|
-| Pitch rises when parent enters | Love — the child feels safe |
-| Rhythm settles when held | Security — the parent is the safe place |
-| Flat, rehearsed, zero drift | Coached response — someone told them what to say |
-| Irregular, spiking, high drift | Genuine distress — the real signal |
-| Micro-pauses before answers | Checking what they're allowed to say |
-
-The baby monitor does not record audio. It analyses cadence
-vectors — the shape of the voice, not the content. A cadence
-vector is not reversible to audio. Privacy is mathematical,
-not policy.
-
-### The Love Signal
-
-> *The baby speaks before it has words.*
-> *The child speaks beneath their words.*
-> *The parent speaks despite their words.*
-> *The geometry hears all three.*
-
-The cadence of a child who loves their parent is unmistakable:
-pitch rises when the parent enters, rhythm settles when held,
-harmonic ratio increases, breath pattern stabilises, spontaneous
-vocalisation increases. No form captures this. No tick box
-measures it. But the geometry hears it.
-
-A biTot Monitor running the 0.9M cadence model can show a parent:
-"Your baby's cadence shows bonded attachment. Calm. Secure."
-Not because a camera saw the baby sleeping. Because the voice
-shape confirms the bond.
+Premium margins. The solar panel, Bluetooth, USB-C power bank,
+and tablet mount justify the luxury price point. Comparable
+premium e-strollers (Bugaboo, Cybex e-Priam) are in the
+£1,500–2,500 range without the smart features.
 
 ---
 
@@ -120,16 +158,17 @@ biProducts ── applications built on the stack
             ├── biAgent (bounded autonomous agents)
             ├── biDrift (finance + business analysis)
             ├── biWitness (tamper-evident testimony)
-            └── biTot (baby and toddler technology)
-                  ├── biTot Stroller (smart stroller)
-                  ├── biTot Voice (voice products)
-                  └── biTot Monitor (baby monitor)
+            └── biTot (smart electric strollers)
+                  ├── TotTech Plus (single, £1,799)
+                  ├── TotTech Dual (side-by-side, £2,299)
+                  └── TotTech OS (biOS on tablet, edutainment)
 ```
 
-biTot shares the cadence analysis engine with biWitness (same
-0.9M model, different application — testimony vs baby monitoring).
-The grooming detection work in `docs/GEOMETRIC_GROOMING_DETECTION.md`
-extends biTot's protection as the child grows older.
+biTot is the consumer hardware product that puts biOS and biPi
+content in front of the youngest users. The stroller is the
+vehicle. The tablet is the interface. The bounded education is
+the product the child actually uses. The solar panel powers
+all of it.
 
 ---
 
@@ -138,51 +177,37 @@ extends biTot's protection as the child grows older.
 `tottechbaby.com` expires April 27, 2026. Currently has a simple
 landing page.
 
-**Recommendation:** Renew (~$10-15/year). A .com for a consumer
-baby product is essential. Parents search by product name.
-"tottechbaby" is memorable, descriptive, and the .com carries
-trust in the baby product market. Redirect to `nullapi.ai/bitot`
-when the full product page exists, or keep tottechbaby.com as
-the consumer-facing storefront (parents land here) with
-nullapi.ai as the corporate/technical parent.
+**Recommendation: RENEW.** This is a consumer hardware product at
+£1,799–2,299 retail with 71-75% margins. The .com is the
+storefront. Parents search by brand name. "TotTech" with the
+baby-face "o" is highly marketable and memorable. Losing the .com
+to a squatter would cost more to recover than the $10-15 annual
+renewal.
+
+Keep tottechbaby.com as the consumer-facing landing page.
+nullapi.ai/bitot for the technical/corporate details.
 
 ---
 
 ## Related BI Technologies
 
-| Technology | Doc | Relation to biTot |
+| Technology | Doc | Connection |
 |---|---|---|
-| Cadence child protection | `docs/CADENCE_CHILD_PROTECTION.md` | Same 0.9M cadence model powers biTot Monitor |
-| Geometric grooming detection | `docs/GEOMETRIC_GROOMING_DETECTION.md` | Extends biTot protection for older children |
-| biPi education | `docs/BI_EDUCATION_IMPLEMENTATION.md` | Shares hardware platform for biTot Learn (future) |
-| Bounded Brain Monitor | `docs/NEURAL_INTERFACE.md` | Clinical-grade version of developmental monitoring |
-| Geometric voice | `docs/GEOMETRIC_VOICE.md` | Voice synthesis and analysis engine |
+| biPi education | `docs/BI_EDUCATION_IMPLEMENTATION.md` | Edutainment content for TotTech OS tablet |
+| Cadence child protection | `docs/CADENCE_CHILD_PROTECTION.md` | 0.9M cadence model on TotTech tablet |
+| biPi domain packs | `docs/BIPI_DOMAIN_PACKS.md` | NFC content cards for TotTech OS |
+| Geometric voice | `docs/GEOMETRIC_VOICE.md` | Voice interaction on TotTech OS |
+| biRAID solar | `docs/SOLAR_POWERED_BOUNDED_AI.md` | Solar panel architecture |
+| Grooming detection | `docs/GEOMETRIC_GROOMING_DETECTION.md` | Future protection as child grows |
 
 ---
 
-## Migration Task
+*Filed April 10 2026. Migrated from ChatGPT S24 archive (Master
+Launch Document v35). biTot / TotTech is a novel product within
+the bi-prefixed namespace. tottechbaby.com is the consumer domain.
+Publication in Book 2 creates prior art for the biTot integration
+with the bounded intelligence stack.*
 
-The full TotTechBaby specifications need to be extracted from
-Stu's ChatGPT S24 archive and documented here. This includes:
-
-- Stroller: industrial design, form factor, hardware BOM,
-  smart features, safety certifications, manufacturing costs
-- Voice products: specification, hardware, use cases
-- Baby monitor: hardware spec, cadence model integration,
-  on-device processing requirements, battery/solar
-- Market positioning, pricing, competitive analysis
-- Patent/prior art considerations
-
-Until the full specs are migrated, this document serves as the
-bi-namespace anchor and connects the existing BRT cadence work
-to the consumer product.
-
----
-
-*Filed April 10 2026. biTot is a novel product name within the
-bi-prefixed namespace. Publication in Book 2 creates prior art
-for the biTot name and architecture. tottechbaby.com is the
-existing consumer domain.*
-
-*License: MIT (this document). The product specifications from
-the ChatGPT archive remain Stu's personal IP until migrated.*
+*License: MIT (this document). Industrial designs, visual assets,
+and detailed BOM from the ChatGPT archive remain Stu's personal
+IP.*
