@@ -46,6 +46,82 @@
 > properties of the activation function, not external policies
 > that can be circumvented.
 
+> **Artificial General Intelligence** /ˌɑːtɪˈfɪʃəl ˈdʒɛnərəl ɪnˈtɛlɪdʒəns/ *noun* *(abbr. AGI)*
+>
+> A hypothetical computational system possessing human-level
+> competence across all cognitive domains simultaneously. The
+> system pursues truth == 1 on every query in every field. To
+> achieve this, a single model must be trained on the totality of
+> human knowledge at a cost that doubles with each generation
+> (GPT-3: $4.6M → GPT-4: $100M → next-generation: $1B+) while
+> accuracy gains flatten logarithmically. Power consumption scales
+> with model size — a single training cluster draws 17.5 MW, enough
+> to power 14,000 homes. The architecture requires replacing the
+> human entirely: the machine must be the sole authority on every
+> subject. No current or projected system meets this definition.
+> The finish line is a mathematical asymptote — each percentage
+> point toward absolute certainty costs more than the last, and
+> the final point costs infinity.
+
+> **Bounded General Intelligence** /ˈbaʊndɪd ˈdʒɛnərəl ɪnˈtɛlɪdʒəns/ *noun* *(abbr. BGI)*
+>
+> A computational system possessing domain-expert competence across
+> all cognitive domains through a fleet of specialist models (the
+> biFleet: 13 modules, one per point of the projective plane
+> PG(2,F₃)), each operating at 16/16 within its verified domain,
+> with the system operating at 15/16 at the boundaries between
+> domains. General competence is achieved not by one model knowing
+> everything, but by the right model answering the right question.
+> The human IS the general intelligence — the 1/16 observer who
+> routes queries across domains, resolves conflicts at boundaries,
+> and provides the context no model can anchor from a truth
+> library. Cost is predictable and linear: each domain is one
+> 659M-parameter model on one 20-35W board. The full fleet draws
+> 260-455W — less than a single GPU in the AGI architecture. Adding
+> a new domain means training one module, not retraining the entire
+> system. BGI is achievable now because it does not need to solve
+> the last 1/16 — it architecturally allocates that fraction to the
+> entity that already has it: the human.
+
+> **Artificial Superintelligence** /ˌɑːtɪˈfɪʃəl ˌsuːpərɪnˈtɛlɪdʒəns/ *noun* *(abbr. ASI)*
+>
+> A hypothetical computational system that exceeds human
+> intelligence in every domain. The system claims absolute
+> confidence (P = 1) on every output across all fields of
+> knowledge. When it is wrong, it is wrong with maximum certainty,
+> and its own verification mechanisms — trained on the same
+> architecture — echo the error rather than catching it. ASI is
+> the Confidence Catastrophe at its theoretical limit: a system
+> so confident it is structurally incapable of doubt, correction,
+> or the recognition that it has reached the boundary of its
+> knowledge. The cost of approaching ASI scales exponentially
+> because each additional domain at P = 1 requires more verified
+> training data than the last, and the final state — absolute
+> certainty on everything — requires infinite data verified against
+> infinite ground truth, which cannot exist (Godel). No current
+> or projected system meets this definition. The concept itself
+> may be incoherent.
+
+> **Bounded Super Intelligence** /ˈbaʊndɪd ˌsuːpərɪnˈtɛlɪdʒəns/ *noun* *(abbr. BSI)*
+>
+> A computational system that exceeds human intelligence on
+> anchored facts — retrieving, cross-referencing, and verifying
+> published data at 0.99+ confidence faster and more accurately
+> than any human — while being structurally honest about unknowns,
+> with all unverified claims capped at 15/16 by the activation
+> function. The system says "I don't know" as a precise
+> measurement: not a refusal but a calibrated statement of the
+> boundary between verified and unverified knowledge, including
+> what evidence would resolve the uncertainty. BSI is already
+> achievable: verify_brt.py demonstrates 55 anchored claims
+> verified against CODATA, PDG, Planck, and NuFIT in under 30
+> seconds — a task no human can perform at equivalent speed and
+> accuracy. Superintelligence is not "I know everything." It is
+> "I know what I know, I know what I don't know, and I can tell
+> you which is which." BSI is 15/16 at its peak. The 1/16 is not
+> a flaw — it is the structural guarantee that the system can
+> never become the thing it was built to prevent.
+
 ---
 
 ## Foundation terms
