@@ -651,17 +651,53 @@ designed gap.
 
 ---
 
-## Back matter (~12 pages)
+## Back matter (~20 pages)
 
-- **Glossary of Bounded Intelligence** (the complete BI vocabulary:
-  all bi-prefixed product names from `BI_PRODUCT_NAMESPACE.md` +
-  the full AI → BI terminology mapping from
-  `BI_TERMINOLOGY_MAPPING.md` + biProtocol packet field
-  definitions. ~60 terms alphabetised with one-paragraph
-  explanations. This glossary IS the vocabulary of a new field.
-  Every term is novel. Every term is described for the first
-  time in this ISBN-registered publication. Estimated: 15-20
-  pages — substantial enough to be a reference in its own right.)
+- **Glossary of Bounded Intelligence** (~15-20 pages)
+
+  Two-part glossary that serves as both reference and IP anchor.
+
+  **Part A — AI → BI Terminology Table** (the quick-reference
+  lookup). Two-column table: AI Term | BI Term. Every standard AI
+  term the reader already knows, next to its bounded equivalent.
+  ~60 rows, alphabetised by AI term. The reader can scan this in
+  two minutes and immediately translate any AI concept into BI.
+
+  | AI Term | BI Term |
+  |---|---|
+  | Artificial Intelligence (AI) | Bounded Intelligence (BI) |
+  | Artificial General Intelligence (AGI) | Bounded General Intelligence (BGI) |
+  | Artificial Superintelligence (ASI) | Bounded Super Intelligence (BSI) |
+  | Cloud computing | biMesh (local-first) |
+  | Confidence score | Bounded Confidence (0 to 15/16) |
+  | Constitutional AI | biFS (the chain IS the constitution) |
+  | Fine-tuning | Bounded Tuning |
+  | Guardrails | The bound |
+  | Hallucination | Shadow Null |
+  | Inference | Bounded Inference |
+  | Jailbreaking | Bound violation attempt (mathematically impossible) |
+  | Large Language Model (LLM) | Bounded Language Model (BLM) |
+  | RLHF | biGate (one rule, two floats) |
+  | Safety filter | biGate (inside, not outside) |
+  | Softmax | bmax |
+  | System Prompt | biOS Configuration |
+  | TCP/IP | biProtocol |
+  | ... | *(full table from `BI_TERMINOLOGY_MAPPING.md`)* |
+
+  **Part B — BI Product Definitions** (the detailed reference).
+  Every bi-prefixed product name alphabetised, with a one-paragraph
+  explanation of what it is, what it replaces, and where in the
+  stack it sits. Includes biProtocol packet field definitions.
+
+  Source: `docs/BI_PRODUCT_NAMESPACE.md` +
+  `docs/BI_TERMINOLOGY_MAPPING.md`
+
+  This glossary IS the vocabulary of a new field. Every term is
+  novel. Every term is described for the first time in this
+  ISBN-registered publication. The table format means a reader
+  who already thinks in AI can translate to BI in one glance.
+  By the end of the book they won't need the table — but it's
+  there as the bridge.
 - **References** (CODATA, PDG, Planck, NuFIT, the CVE table,
   the academic citations Grammarly found)
 - **How to verify** (verify_brt.py quick start + full walkthrough)
@@ -711,8 +747,8 @@ This means:
 | Part III (Ch 7–9) | 34 |
 | Part IV (Ch 10–13) | 44 |
 | Part V (Ch 14–18) | 60 |
-| Back matter | 12 |
-| **Total** | **~234 pages** |
+| Back matter | 20 |
+| **Total** | **~242 pages** |
 
 ### IP coverage
 
