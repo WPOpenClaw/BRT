@@ -119,6 +119,111 @@ TLDs, not just `.solace`.
 | Scribe agent | Auto-generates verification reports for `.solace` pages |
 | badapi.org | First `.solace` mirror — `feed.solace` alongside `badapi.org/feed` |
 
+## Privacy + Trust: leverage the Tor network
+
+> Don't rebuild anonymity infrastructure. Tor already did it.
+> Use Tor for the privacy layer, Solace for the trust layer.
+> One browser, two protocols, three modes.
+
+### The three modes
+
+| Mode | Route | Anonymous? | Verified? |
+|---|---|---|---|
+| **Normal** | Regular DNS → HTTPS | No (ISP, trackers see everything) | No |
+| **Privacy** (.onion) | Tor circuit → hidden service | **Yes** | No |
+| **Trust** (.solace) | Solace chain → verified node | No (ISP sees connection) | **Yes** |
+| **Privacy + Trust** | **Tor circuit → Solace chain** | **Yes** | **Yes** |
+
+**Privacy + Trust is the mode nobody has built.** That's the
+product. Anonymous AND verified. The reader is hidden. The
+content is confirmed.
+
+### Why leverage Tor instead of building from scratch
+
+- **Tor has been operational since 2002** — 23+ years of
+  battle-tested anonymity infrastructure
+- **Thousands of relay nodes** worldwide, run by volunteers,
+  funded by multiple governments and NGOs
+- **The Tor protocol is open** — any application can route
+  through Tor via SOCKS5 proxy
+- **Tor Browser is open source** (Chromium-based) — the Solace
+  Browser could fork it directly and add `.solace` resolution
+  on top of the existing `.onion` support
+- **Building anonymity from scratch would take years and
+  millions.** Using Tor takes a SOCKS5 configuration.
+
+### Implementation
+
+The Solace Browser does NOT need to build a privacy network.
+It needs to:
+
+1. **Fork Tor Browser** (or integrate Tor via `tor` daemon +
+   SOCKS5 proxy, the way Brave does)
+2. **Add `.solace` resolution** via the solace chain (the same
+   extension mechanism from Phase 1-2)
+3. **Let the user toggle modes:**
+   - Normal: direct connection, no Tor, no chain
+   - Privacy: Tor circuit, `.onion` resolution
+   - Trust: direct connection, `.solace` resolution + verification
+   - Privacy + Trust: Tor circuit, `.solace` resolution +
+     verification through the Tor tunnel
+
+```
+Privacy + Trust route:
+
+User → Tor entry node → Tor relay → Tor exit node
+         ↓
+    Solace chain query (over Tor — anonymous)
+         ↓
+    Content fetched from .solace node (over Tor — anonymous)
+         ↓
+    Reconciled against truth library (locally — no network call)
+         ↓
+    Rendered with verification badges
+         ↓
+Nobody knows WHO is reading. Everyone knows WHAT is verified.
+```
+
+### Why this combination matters
+
+**Journalists** in authoritarian countries need BOTH: they need
+to read verified scientific data (trust) without the government
+knowing they're reading it (privacy). Currently they choose one
+or the other. With Solace Browser in Privacy + Trust mode, they
+get both.
+
+**Whistleblowers** need to verify that the documents they're
+leaking are authentic (trust) while remaining anonymous
+(privacy). Currently they use Tor for anonymity but have no
+verification layer for content.
+
+**Researchers in censored environments** need to access the BRT
+verification scripts, the truth library, the evidence docs —
+all verified content — without their institution or government
+knowing. Privacy + Trust mode serves this directly.
+
+**Ordinary users** who just want to know whether a health claim
+on a website is backed by published data — Trust mode alone is
+enough. Add Privacy mode if they don't want their health
+queries tracked by their ISP.
+
+### Updated phase path
+
+| Phase | Ships | Tor integration |
+|---|---|---|
+| **1** | Browser extension (`.solace` only) | No Tor (just trust) |
+| **2** | Standalone browser (`.solace` native) | Optional Tor via SOCKS5 |
+| **3** | Federation + Tor fork | **Full Tor integration** — `.onion` + `.solace` + Privacy + Trust mode |
+| **4** | ICANN application | N/A (the pseudo-TLD operates independently regardless) |
+
+Phase 3 is where the Tor integration lands. By that point the
+`.solace` namespace is operational, the federation is running,
+and adding Tor is a configuration step (point the browser's
+network layer at `localhost:9050`) rather than an infrastructure
+build.
+
+---
+
 ## Not urgent, not blocking
 
 Current priority stack:
