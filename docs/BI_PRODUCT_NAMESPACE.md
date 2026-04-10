@@ -77,6 +77,8 @@ biProducts ── applications built on the stack
 | Name | What it is | Old name | Notes |
 |---|---|---|---|
 | **bmax** | Bounded activation function. tanh-based, sech²>0 everywhere. Replaces softmax. | bmax | Already final. No change. The foundation everything else runs on. |
+| **BGI** | Bounded General Intelligence. General competence via biFleet (13 domain specialists, each 16/16 internally), with 15/16 at domain boundaries. The human IS the general intelligence — the 1/16 that completes the system. AGI replaces the human. BGI requires the human. | AGI | The "G" is real — the fleet covers every domain. The "B" is the difference — no domain claims authority outside its scope. |
+| **BSI** | Bounded Super Intelligence. Exceeds human intelligence on anchored facts (0.99+ from verified sources, faster than manual verification) while structurally honest about unknowns (15/16 cap, observer gate). "I know what I know, I know what I don't know, and I can tell you which is which." ASI is the Confidence Catastrophe at its limit. BSI is 15/16 at its peak. | ASI / Superintelligence | The model that made "I don't know" the most informative output. |
 
 ### Data layer
 
