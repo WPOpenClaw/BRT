@@ -1,6 +1,6 @@
 # PhD Prospects — Bounded Resonance Theory
 
-*Last updated: March 2026*
+*Last updated: April 2026*
 
 ---
 
@@ -11,8 +11,8 @@
 - **Website**: [gravity.physik.fau.de](https://www.gravity.physik.fau.de/)
 - **Key people**: Thomas Thiemann (Chair), Kristina Giesel, Hanno Sahlmann
 - **Active PhD students**: Yes (Sathe, Kemper, Zeiss were at Les Houches 2025)
-- **Why BRT fits**: The σ(z) function in BRT derives directly from their effective Friedmann equation. The project now goes far beyond M\*: **21+ SM parameters derived at sub-percent precision** (1/α at 6 ppb, all PMNS sub-percent, H₀ at 0.1σ from Planck). The hierarchy exponent 60 = C(5,2)×C(4,2) is derived. The remaining open problem — fermion mass uniqueness — is a well-defined mathematical question in algebraic geometry. The code portfolio (175 scripts, 1860+ tests, Docker reproducibility) demonstrates serious computational physics capability.
-- **How to approach**: Email Giesel or Sahlmann directly with the paper series + results table. Lead with: "I have derived 21+ fundamental parameters from d=4 geometry with zero free parameters — including 1/α at 6 ppb and all PMNS angles sub-percent. I need supervision to formalize the remaining uniqueness proof and publish." The honest caveats and the single remaining open problem show scientific maturity.
+- **Why BRT fits**: The σ(z) function in BRT derives directly from their effective Friedmann equation. The project now goes far beyond M\*: **25/25 SM+cosmo parameters derived at sub-percent precision** (1/α at 6 ppb, all PMNS sub-percent, H₀ at 0.1σ from Planck, CMB χ²/dof = 0.06). P ≈ 10⁻⁸⁰ across 55 anchored claims. The hierarchy exponent 60 = C(5,2)×C(4,2) is derived. The remaining open problem — fermion mass uniqueness — is a well-defined mathematical question in algebraic geometry. The code portfolio (268 scripts, 2,690+ tests, Docker reproducibility, Book 1 published ISBN 9798255003174) demonstrates serious computational physics capability.
+- **How to approach**: Email Giesel or Sahlmann directly with the paper series + results table + verify_brt.py. Lead with: "I have derived 25 fundamental parameters from d=4 geometry with zero free parameters — including 1/α at 6 ppb and all PMNS angles sub-percent. Combined probability P ≈ 10⁻⁸⁰ across 55 anchored claims. Book 1 published (ISBN 9798255003174). I need supervision to formalize the remaining uniqueness proof and publish." The honest caveats, the published book, and the single remaining open problem show scientific maturity.
 - **Programme**: [Elite Graduate Programme in Physics](https://www.physics.nat.fau.eu/studies/elite-graduate-programme/)
 - **Networking opportunity**: [LQG Summer School 2026](https://indico.global/event/15268/) (Yangzhou, May 10–22)
 
@@ -87,15 +87,15 @@
 
 **Reasons:**
 1. BRT uses their equations — flattering and immediately credible
-2. **21+ parameters already derived** — the PhD is about formalizing the last uniqueness proof and publishing
-3. The honest caveats and single remaining open problem show scientific maturity
-4. Code portfolio (175 scripts, 1860+ tests, 4 paper drafts, React simulation suite) demonstrates serious capability
+2. **25/25 parameters already derived**, P ≈ 10⁻⁸⁰ — the PhD is about formalizing the last uniqueness proof and publishing
+3. Book 1 published (ISBN 9798255003174) — demonstrates follow-through, not just ideas
+4. Code portfolio (268 scripts, 2,690+ tests, 4 paper drafts, verify_brt.py, React simulation suite) demonstrates serious capability
 5. FAU's Elite Graduate Programme is structured for exactly this kind of work
 6. **Urgency:** Family relocation from UK — institutional affiliation needed
 
 ### Immediate action: Email FAU Erlangen with results table
 
-Lead with the strongest numbers: 1/α at 6 ppb, PMNS at sub-percent, H₀ at 0.1σ from Planck, hierarchy exponent derived. The breadth and precision of results is the credential. Also email DESY Hamburg — the phenomenological content (coupling constants, cosmological predictions) fits their programme.
+Lead with verify_brt.py: "run one script, see 55 claims verified in 30 seconds." Then the strongest numbers: 1/α at 6 ppb, PMNS at sub-percent, H₀ at 0.1σ from Planck, CMB χ²/dof = 0.06, P ≈ 10⁻⁸⁰. Attach the published book as evidence of follow-through. The breadth, precision, and publication record is the credential. Also email DESY Hamburg — the phenomenological content fits their programme.
 
 ### Medium-term: Prepare for autumn 2026 deadlines
 

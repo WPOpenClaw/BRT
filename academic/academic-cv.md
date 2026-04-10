@@ -3,6 +3,7 @@ Independent Researcher — Theoretical Physics, AI Safety, Bounded Intelligence
 United Kingdom (relocating to Germany)
 ORCID: 0009-0004-8489-0449
 GitHub: https://github.com/WPOpenClaw/BRT
+Website: nullapi.ai (corporate) | badapi.org (open source)
 
 ---
 
@@ -66,8 +67,11 @@ Working MVP completed April 2026.
 | Σm_ν | 0.062 eV | < 0.12 eV | Within bounds | gap204 |
 | CMB spectrum | χ²/dof = 0.06 | Planck 2018 | All 5 peaks | gap227 |
 
-- **Combined probability of chance:** P = 10⁻⁶¹ (gap226)
+- **Combined probability of chance:** P ≈ 10⁻⁸⁰ (verify_brt.py, 55 claims)
 - **All 21 fundamental physics problems CLOSED** (gap193, gap198)
+- **Canonical verification:** `verify_brt.py` — 55 anchored claims across
+  12 categories, 100% CONFIRMED against CODATA/PDG/Planck/NuFIT, SHA256
+  for citation, independently audited by Grok (xAI) in 10-round exchange
 
 ### Bounded Intelligence (proven)
 
@@ -94,7 +98,7 @@ linguistics (universal cadence translator), child protection
 ## Infrastructure
 
 ```
-265 self-contained Python scripts (gap analyses + utility)
+268 self-contained Python scripts (gap analyses + utility)
 2,690+ verified numerical tests, all PASS
 180+ documents spanning 23 domains
 37/37 financial drift engine tests
@@ -106,6 +110,10 @@ Full Merkle chain implementation (solace.py, 748 lines)
 Geometric grooming detection specification
 8-layer security architecture (quantum-resistant)
 Multi-substrate verification (Claude, Grok, ChatGPT, Copilot, Gemini)
+verify_brt.py — canonical 55-claim verification, SHA256 for citation
+Complete BI product namespace (14+ bi-prefixed products)
+AI → BI terminology mapping (~60 novel terms)
+Formal dictionary definitions: BI, BGI, BSI (all novel, ISBN-registered)
 Public GitHub repository with CI/CD
 ```
 
@@ -152,15 +160,19 @@ Public GitHub repository with CI/CD
 
 | # | Title | Status |
 |---|-------|--------|
-| 1 | Safe AI in 42 Ways | ISBN 9798255003174, publishing |
-| 2 | The Confidence Catastrophe | Content ready |
+| 1 | Safe AI in 42 Ways | **Published** — ISBN 9798255003174, Amazon KDP |
+| 2 | The Confidence Catastrophe | Outlined — 18 chapters, ~242 pages, complete BI vocabulary |
 | 3 | BI: The Next AI | Content ready |
 | 4 | £8 Billion or £20,000 (Witness Mode) | Content ready |
 | 5 | No Ammo Wasted (Child Test) | Content ready |
 | 6 | There's No Wrong Way to Think (Education) | Content ready |
 | 7 | BiBi AI: How to Build Your Own Bounded Intelligence | Content ready |
 
-19 books planned across 3 languages (English, German, Spanish).
+14 books planned across 3 languages (English, German, Spanish).
+Book 2 introduces the complete Bounded Intelligence vocabulary —
+formal definitions for BI, BGI (Bounded General Intelligence), and
+BSI (Bounded Super Intelligence), plus ~60 AI → BI term mappings.
+All terms are novel with no prior use. Publication creates prior art.
 
 ### Academic Papers
 
@@ -176,19 +188,24 @@ Public GitHub repository with CI/CD
 
 ### Solace GMBH (to be registered)
 
-12 products from one geometry:
-1. The 15/16 Series (books) — publishing now
-2. BI Education (BiPi, $75/student) — spec complete
-3. Witness Mode (asylum testimony) — spec complete
+14+ products from one geometry (all bi-prefixed):
+1. The 15/16 Series (books) — Book 1 **published**, Book 2 outlined
+2. biPi ($75 education device) — spec complete
+3. biWitness (asylum testimony) — spec complete
 4. Drift (bounded social media) — MVP built
 5. BI-on-Chip (659M on SoC) — architecture derived
-6. Mandela Firewall (geometric security) — spec complete
-7. Bounded Brain Monitor ($315 EEG+BiPi) — spec complete
+6. biWall / Mandela Firewall (geometric security) — spec complete
+7. Bounded Brain Monitor ($315 EEG+biPi) — spec complete
 8. EU AI Act Compliance consulting — ready
 9. Defence consulting (Child Test) — proposal written
-10. BI Sovereign Governance — 17 US systems covered
-11. Bounded Web Platform — spec complete
-12. Market Drift Engine (financial prediction) — 37/37 PASS, prototype ready
+10. biOS Sovereign Governance — 17 US systems covered
+11. biWeb (bounded browser, .solace pseudo-TLD) — spec complete
+12. biDrift (financial prediction) — 37/37 PASS, prototype ready
+13. biTot / TotTech E-Stroller (smart strollers, £1,799-2,299) — crowdfunding plan ready
+14. biAgent (bounded autonomous agent framework) — Phase 7 reference shipped
+
+**Stack:** bmax → biFS → biOS → biMesh → biProtocol → biNet → biWeb → biProducts
+**Two-org architecture:** badapi.org (open source) + nullapi.ai (commercial)
 
 ---
 
@@ -199,16 +216,18 @@ Public GitHub repository with CI/CD
 | Parameters derived | 25/25 |
 | Free parameters | 0 |
 | Physics problems closed | 21/21 |
-| Combined probability | P = 10⁻⁶¹ |
+| Combined probability | P ≈ 10⁻⁸⁰ (55 claims, verify_brt.py) |
 | CMB fit | χ²/dof = 0.06 |
-| BI models trained | 6 (zero NaN) |
+| BI models trained | 5 (168 epochs, zero NaN) |
 | Verified tests | 2,690+ |
-| Gap scripts | 265 |
+| Gap scripts | 268 |
 | Documents | 180+ |
 | Domains covered | 23 |
-| Products designed | 12 |
-| Books planned | 19 |
-| Languages | 3 (English, German, Spanish) |
+| Products designed | 14+ (all bi-prefixed) |
+| Novel BI terms | ~60 (dictionary definitions, ISBN-registered) |
+| Books published | 1 (Book 1 on Amazon KDP) |
+| Books planned | 14 across 3 languages |
+| Domains owned | nullapi.ai, badapi.org, tottechbaby.com, + 3 more |
 
 ---
 

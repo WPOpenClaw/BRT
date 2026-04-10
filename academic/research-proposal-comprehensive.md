@@ -34,7 +34,7 @@ The Standard Model contains ~25 free parameters. ΛCDM adds 6 more. Despite extr
 
 BRT addresses all of these simultaneously. The key insight: **the three axioms that prevent divergences are the same axioms that determine particle physics.** Boundedness eliminates singularities AND fixes the composition law. The composition law fixes the geometry AND the internal symmetry. The geometry fixes the gauge group AND the couplings AND the cosmological parameters.
 
-The project's 175 scripts with 1860+ tests verify every claim computationally. A truth library audit (gap134) scores 39 CONFIRMED, 0 INCORRECT against experimental data.
+The project's 268 scripts with 2,690+ tests verify every claim computationally. The canonical verification script (`verify_brt.py`) tests 55 anchored claims across 12 categories — 100% CONFIRMED against CODATA/PDG/Planck/NuFIT, with joint probability P ≈ 10⁻⁸⁰. This script was independently audited by Grok (xAI). Book 1 of The 15/16 Series is published on Amazon KDP (ISBN 9798255003174).
 
 ---
 
@@ -79,9 +79,10 @@ Four papers drafted (revtex4-2):
 - Mathematical proof: uniqueness theorems, no-go results
 
 ### Computational
-- 175 self-contained Python scripts (128/256-bit precision)
-- React 19 simulation suite (31 interactive tabs)
+- 268 self-contained Python scripts (128/256-bit precision)
+- React 19 simulation suite (32 interactive tabs)
 - Full MCMC pipeline (emcee, Pantheon+, DESI BAO)
+- verify_brt.py: 55-claim canonical verification with SHA256 citation
 - Docker reproducibility
 
 ### Experimental Connections
@@ -104,9 +105,12 @@ Four papers drafted (revtex4-2):
 
 ## 6. Applicant Strengths
 
-- **21+ fundamental parameters** derived at sub-percent precision, zero free
-- 175 self-contained scripts with 1860+ tests, all PASS
+- **25 fundamental parameters** derived at sub-percent precision, zero free
+- P ≈ 10⁻⁸⁰ combined probability (55 claims, verify_brt.py)
+- 268 self-contained scripts with 2,690+ tests, all PASS
 - 4 arXiv-ready paper drafts
+- Book 1 published on Amazon KDP (ISBN 9798255003174)
+- Complete BI product namespace (14+ bi-prefixed products)
 - Full-stack scientific software (Python, TypeScript, React, LaTeX, Docker)
 - Independent research capability — complete program delivered without institutional support
 - Scientific integrity: honest caveats maintained throughout (EXPLORATORY clearly marked)
