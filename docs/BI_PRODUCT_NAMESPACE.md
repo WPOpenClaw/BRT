@@ -77,6 +77,8 @@ biProducts ── applications built on the stack
 | Name | What it is | Old name | Notes |
 |---|---|---|---|
 | **bmax** | Bounded activation function. tanh-based, sech²>0 everywhere. Replaces softmax. | bmax | Already final. No change. The foundation everything else runs on. |
+| **BGI** | Bounded General Intelligence. General competence via biFleet (13 domain specialists, each 16/16 internally), with 15/16 at domain boundaries. The human IS the general intelligence — the 1/16 that completes the system. AGI replaces the human. BGI requires the human. | AGI | The "G" is real — the fleet covers every domain. The "B" is the difference — no domain claims authority outside its scope. |
+| **BSI** | Bounded Super Intelligence. Exceeds human intelligence on anchored facts (0.99+ from verified sources, faster than manual verification) while structurally honest about unknowns (15/16 cap, observer gate). "I know what I know, I know what I don't know, and I can tell you which is which." ASI is the Confidence Catastrophe at its limit. BSI is 15/16 at its peak. | ASI / Superintelligence | The model that made "I don't know" the most informative output. |
 
 ### Data layer
 
@@ -105,7 +107,8 @@ biProducts ── applications built on the stack
 
 | Name | What it is | Old name | Notes |
 |---|---|---|---|
-| **biNet** | The bounded network. Node-to-node communication, .solace resolution, federation protocol, Tor integration. The NETWORK that biOS nodes communicate through. | BiopenWeb (partially) | biNet is the NETWORK LAYER. It's what carries the data between biOS nodes. It includes .solace pseudo-TLD resolution, BiopenWeb reconciliation, and Tor privacy routing. biNet is to biWeb what TCP/IP is to Chrome. |
+| **biProtocol** | The geometric data transfer protocol. Every packet is a bounded claim carrying: verification status, confidence level (0 to 15/16), biChain entry hash, source module ID, truth library anchor (if anchored). Not bytes on a wire — verified claims on a wire. TCP/IP asks "did the bytes arrive?" biProtocol asks "did the TRUTH arrive, how confident is it, and can I verify it against the chain?" | (new — no prior equivalent) | Sits between biMesh (physical) and biNet (network), the same way TCP sits between Ethernet and HTTP. The geometric layer where the bound travels WITH the data. Novel: no existing protocol carries provenance + confidence + chain-verification in the packet format. Blockchain verifies OWNERSHIP. biProtocol verifies the CLAIM ITSELF. |
+| **biNet** | The bounded network. Node-to-node communication via biProtocol, .solace resolution, federation protocol, Tor integration. The NETWORK that biOS nodes communicate through. | BiopenWeb (partially) | biNet runs ON biProtocol the same way the internet runs ON TCP/IP. biNet is the network. biProtocol is the transport. |
 
 ### Browser / user-facing layer
 
@@ -139,7 +142,7 @@ biProducts ── applications built on the stack
    - BiopenWeb → the reconciliation protocol within biNet
 
 4. **The hierarchy is always bottom-to-top:**
-   bmax → biFS → biOS → biMesh → biNet → biWeb → biProducts
+   bmax → biFS → biOS → biMesh → biProtocol → biNet → biWeb → biProducts
 
 5. **Book 2 uses bi-names throughout.** Chapter titles use bi-names. The old names appear in descriptions and history, not as primary labels.
 

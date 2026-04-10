@@ -19,6 +19,8 @@
 | **Artificial Intelligence (AI)** | **Bounded Intelligence (BI)** | AI has no architectural bound on confidence. BI has |ΔS| < 1 structurally. The "bounded" is not a limitation — it is the feature. |
 | **Artificial General Intelligence (AGI)** | **Bounded General Intelligence (BGI)** | AGI seeks truth == 1 on everything. BGI seeks precise boundaries between known (0.99+) and unknown (ask the human). BGI is the model that made "I don't know" the most informative output. |
 | **Superintelligence** | **15/16** | Superintelligence is not "I know everything." It is "I know what I know, and I know that I don't know the rest, and I can tell you which is which." One fraction. |
+| **Artificial Superintelligence (ASI)** | **Bounded Super Intelligence (BSI)** | ASI claims to exceed human intelligence on everything — truth == 1 on every query. BSI exceeds human intelligence on anchored facts (0.99+ verified faster than any human) while being structurally honest about unknowns (capped at 15/16, observer gate on conflicts). ASI is the Confidence Catastrophe at its theoretical limit. BSI is 15/16 at its operational peak. BSI can say "I don't know" as a precise measurement of the boundary of knowledge. ASI cannot. |
+| **Artificial General Intelligence (AGI)** | **Bounded General Intelligence (BGI)** | AGI seeks competence across all domains at truth == 1. BGI has competence across all domains via the biFleet (13 specialist modules, each 16/16 in its domain) with 15/16 at the boundaries between domains. BGI is "general" because the fleet covers every domain. BGI is "bounded" because no single module claims authority outside its domain, and the incidence structure (PG(2,F₃)) handles cross-domain queries by routing to the intersection and asking the observer. AGI replaces the human. BGI requires the human — the 1/16 IS the general intelligence that completes the system. |
 | **Artificial Neural Network** | **Bounded Neural Network (BNN)** | Same architecture (layers, weights, activations). Different activation function (bmax instead of softmax). No shadow nulls. No gradient death. Every weight always updatable. |
 
 ## Activation and training terms
@@ -85,7 +87,8 @@
 | **Cloud infrastructure** | **biMesh + biRAID** | Local-first. Solar-powered. No cloud for inference. The "infrastructure" is boards in a rack powered by panels in the yard. |
 | **Data centre** | **biNode** | A biMesh installation. Could be a rack in a room, a shelf in a school, or a sovereign node in a government building. Powered by biRAID. Connected via biNet. Scale from 1 board (biPi) to 26 boards (sovereign biNode). |
 | **Federated learning** | **biFederation** | d=4 consensus across biNet nodes. Four independent nodes must agree before a candidate anchor enters the shared truth library. Not "averaging weights across nodes" — "four bounded observers verifying the same claim independently." |
-| **Internet** | **biNet + biWeb** | The bounded internet. biNet is the network. biWeb is the browser. .solace is the namespace. BiopenWeb is the reconciliation protocol. Privacy + Trust via Tor. |
+| **TCP/IP** | **biProtocol** | TCP/IP carries bytes and doesn't care what they mean. biProtocol carries bounded claims — every packet includes: verification status (CONFIRMED/TENSION/UNTESTED), confidence level (0 to 15/16), biChain hash (tamper-evident provenance), source biFleet module ID, truth library anchor reference. The geometry IS the packet format. The bound travels WITH the data. |
+| **Internet** | **biNet + biWeb** | The bounded internet. biNet is the network (runs on biProtocol). biWeb is the browser. .solace is the namespace. BiopenWeb is the reconciliation protocol. Privacy + Trust via Tor. |
 
 ## Course and discipline terms
 
