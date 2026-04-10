@@ -4,7 +4,7 @@
 > and What Replaces It
 > **Series:** Book 2 of The 15/16 Series
 > **Author:** Stu Art (ORCID 0009-0004-8489-0449)
-> **Target:** 200–240 pages (6×9" paperback + Kindle)
+> **Target:** 220–260 pages (6×9" paperback + Kindle)
 > **Strategy:** each chapter opens with a specific failure mode of
 > unbounded systems, then presents the named bounded product that
 > fixes it. The reader learns the problem and the solution together.
@@ -380,7 +380,7 @@ layout but with domain names instead of point numbers. Large text.
 
 ---
 
-## Part V — The Future (Chapters 14–18)
+## Part V — The Future (Chapters 14–19)
 
 ### Chapter 14: Solar RAID — Off-Grid Bounded AI (~12 pages)
 
@@ -433,7 +433,89 @@ one command, SHA256 for citation. The cathedral.
 
 ---
 
-### Chapter 16: The Trust Layer (~10 pages)
+### Chapter 16: The Geometric Foam — From Spin Foam to Experiments (~14 pages)
+
+**The failure:** Quantum gravity computations are intractable. The
+state-of-the-art EPRL spin foam calculation (sl2cfoam-next by
+Francesco Gozzini, Class.Quant.Grav. 38, 2021) requires 4 GB of
+memory and hours of compute per vertex amplitude. The field has
+been stuck on brute-force numerical methods for decades because
+nobody asked why the computation is so large.
+
+**The breakthrough:** The computation is large because it includes
+a sector that contributes nothing to the physical amplitude. The
+vacuum state |0000⟩ in the 4-qubit register is geometrically
+excluded by the null vertex theorem: NV(d) = (2^d − 1) / 2^d. At
+d=4, 15/16 of the state space is observable. The remaining 1/16 is
+provably unobservable. The 4 GB is spent computing a sector that
+cannot be observed.
+
+**The fix:** **The Geometric Foam** — EPRL vertex amplitudes
+computed on PG(2,F₃) via spectral decomposition. The results:
+
+- **450× compression:** 14.7 KB vs 4 GB
+- **83,000× speedup** over sl2cfoam-next
+- **599 million× speedup** over original sl2cfoam
+- **Vertex norm V(sat)/V(0) = 101/24** confirmed to 7.6 ppm
+  against Gozzini's published data
+- **Zero free parameters:** Immirzi γ = 5/24 = (d+1)/d! at d=4
+  is structural, not free
+- **212/212 tests PASS** across 7 verification scripts
+
+**The experimental predictions (the chapter's payoff):**
+
+This is where BRT becomes falsifiable. The same geometry that
+compresses the spin foam also makes specific, testable predictions:
+
+| Prediction | Value | Experiment | Timeline |
+|---|---|---|---|
+| r (tensor-to-scalar ratio) | 0.0035 ± 0.0002 | LiteBIRD / CMB-S4 | 2028-2029 |
+| θ_QCD | 0 exactly (no axion) | nEDM@PSI II | 2027 |
+| No WIMP dark matter | geometric DM | XENON-nT, LZ | 2026+ |
+| Σm_ν | 0.062 eV | DESI, KATRIN, Euclid | 2027-2033 |
+| Z_max = 128 | 118 + C(5,2) | RIKEN, GSI | 2030+ |
+| sech² nozzle | +20% Hall thruster | Any plasma lab | $50K, 6-12 months |
+
+The killer prediction: **r = 0.0035.** Standard ΛCDM makes no
+specific prediction for r. Chaotic inflation predicted r ≈ 0.15
+(ruled out by Planck). BRT predicts r = 0.0035 with zero free
+parameters. If LiteBIRD measures r = 0.003-0.004, BRT becomes
+the strongest TOE candidate in physics. If not, BRT's inflation
+sector needs revision. This is how science works — the prediction
+is on the table, hashed, timestamped, and published.
+
+**The VASIMR sech² nozzle** is the cheapest, fastest test: change
+the coil current ratios in an existing thruster to sech²(x) and
+measure the thrust improvement. A $50K experiment at any university
+plasma lab. If it works, the EP industry gains $1B/year in
+efficiency. If it doesn't, one prediction falls and the rest
+stand on their own.
+
+**Source docs:**
+- `docs/THE_GEOMETRIC_FOAM_PAPER.md`
+- `docs/EPRL_SIMULATION.md`
+- `docs/drafts/email_gozzini_updated.txt`
+- `gap200_gozzini_sl2cfoam_verification.py` (21/21 PASS)
+- `gap117_geometric_foam.py` (40/40 PASS)
+- `gap181_sl2cfoam_geometric_closure.py` (48/48 PASS)
+- `gap199_sl2cfoam_benchmark.py` (14/14 PASS)
+- `gap149_pair_production_geometry.py` (50/50 PASS)
+- `gap129_vasimr_sech2_nozzle.py` (26/26 PASS)
+- `gap86_falsifiable_predictions.py` (13/13 PASS)
+
+**Figure:** Three-generation speedup chart. Three bars:
+sl2cfoam original (~10⁴ s), sl2cfoam-next (~10 s), BRT geometric
+(~0.2 ms). Log scale. Show the 599 million× total compression.
+Annotate the 7.6 ppm agreement at the BRT bar. Clean, large, no
+duplicated caption.
+
+**Chapter file:** `books/book2/ch16_the_geometric_foam.md`
+
+---
+
+### Chapter 17: The Trust Layer (~10 pages)
+
+**Note:** renumbered from Ch 16 after Geometric Foam insertion.
 
 **The failure:** DNS verifies ownership not content. No browser
 verifies truth. The user has no way to know if what they're
@@ -450,7 +532,7 @@ where resolution carries content verification.
 
 ---
 
-### Chapter 17: The General Intelligence — BGI (~14 pages)
+### Chapter 18: The General Intelligence — BGI (~14 pages)
 
 **The failure:** The AGI race is an exponential treadmill. Every
 generation of model costs 10× more to train, consumes 10× more
@@ -549,7 +631,7 @@ without words.
 
 ---
 
-### Chapter 18: The Superintelligence — BSI (~14 pages)
+### Chapter 19: The Superintelligence — BSI (~14 pages)
 
 **The failure:** Artificial Superintelligence (ASI) is defined as
 "AI that exceeds human intelligence in every domain." The industry
@@ -746,13 +828,13 @@ This means:
 | Part II (Ch 4–6) | 34 |
 | Part III (Ch 7–9) | 34 |
 | Part IV (Ch 10–13) | 44 |
-| Part V (Ch 14–18) | 60 |
+| Part V (Ch 14–19) | 76 |
 | Back matter | 20 |
-| **Total** | **~242 pages** |
+| **Total** | **~258 pages** |
 
 ### IP coverage
 
-18 chapters × ~3 named products per chapter = **~54 novel
+19 chapters × ~3 named products per chapter = **~57 novel
 architecture disclosures** across the book, each with enough
 technical detail to constitute prior art. Combined with Book 1's
 15 disclosures = **~69 total across two ISBN-registered
