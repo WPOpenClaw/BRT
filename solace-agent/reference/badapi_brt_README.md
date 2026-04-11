@@ -275,6 +275,11 @@ Improve freely.
 
 - **`verify_brt.md`** — the companion document that frames the
   table (read this first)
+- **Book 1: *Safe AI in 42 Ways*** — live on Amazon UK:
+  [amazon.co.uk/dp/B0GWSG8PTC](https://www.amazon.co.uk/dp/B0GWSG8PTC)
+  (ASIN B0GWSG8PTC, ISBN 9798255003174) — the book companion
+  to this repository. The physics in this repo. The plain-English
+  explanation in the book. Read either first; they reinforce.
 - **`badapi.org/papers`** — the formal papers when they land
 - **`badapi.org/feed`** — the live blog of AI safety / ethics
   incidents (Scribe-authored, BiopenWeb-reconciled)
