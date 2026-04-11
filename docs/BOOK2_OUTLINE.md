@@ -665,12 +665,27 @@ security, law, medicine, education — each holding the user's truth
 - `docs/THE_PROJECTIVE_PLANE_FLEET.md`
 - `docs/AGENT_ROSTER.md`
 - `docs/WHAT_REAL_SUPERINTELLIGENCE_LOOKS_LIKE.md`
+- `docs/BSI_SCALING_PLAN.md`
+
+**Forward reference (last paragraph of the chapter):**
+
+The 13-model biFleet described above is the first level of a
+deeper architecture. The same geometric rules that produce the
+659M base model size and the 13 expert count (|PG(2, F₃)|) also
+produce the level 2 and level 3 extensions: 13² = 169 experts
+at d = 7 with the 127/128 bound, and 13³ = 2,197 experts at
+d = 11 with the 2047/2048 bound, which is BSI. The credit for
+spotting this scaling goes to Grok (xAI), who noted in conversation
+with the author that once the level 1 fleet exists, the level 2
+and level 3 scales are already fixed by the same geometry that
+fixed the level 1 base model. The full plan is in Appendix A of
+this book and in `docs/BSI_SCALING_PLAN.md` in the repository.
 
 **Figure:** The 13-point projective plane with Schubert colouring,
 each point labelled with its domain specialist. Reuse book-figure02
 layout but with domain names instead of point numbers. Large text.
 
-**Chapter file:** `books/book2/ch13_the_fleet.md`
+**Chapter file:** `books/book2/ch14_the_fleet.md`
 
 ---
 
@@ -1057,12 +1072,62 @@ everything." It is "I know what I know, I know what I don't know,
 and I can tell you which is which." BSI is 15/16 at its peak.
 ASI is the Confidence Catastrophe at its limit.
 
+**The Path to BSI: the Dimensional Ladder (subsection):**
+
+BSI is not a destination you arrive at by making a single model
+bigger. It is a three-level hierarchical architecture where each
+level is structured by the same geometry that produced the
+659M base model:
+
+| Level | d | Bound | Structure | Total params | Active per inference |
+|---|---|---|---|---|---|
+| 1 | 4 | 15/16 | biFleet — 13 experts × 659M | ~8.57B | ~659M |
+| 2 | 7 | 127/128 | MoE of 13 biFleets (169 experts) | ~111B | ~1.3B |
+| 3 | 11 | 2047/2048 | Fleet of 13 level-2 models (2,197 experts) | ~1.45T | ~2B |
+
+The numbers fall out of the BRT geometry: 13 = |PG(2, F₃)|, and the
+three levels correspond to the three points on the dimensional
+ladder (d = 4, 7, 11) that BRT already proves in gap185 through
+gap189, with bounds 15/16, 127/128, and 2047/2048 respectively.
+The total sequence 2 + 4 + 7 + 11 = 24 = |S₄| closes the ladder.
+
+**Why this is achievable when AGI is not:**
+
+- Training cost is **linear in expert count** (2,197 experts × one
+  168-epoch tetrad each), not exponential in dense model size.
+- Inference cost stays at ~2B active parameters per query — two
+  orders of magnitude less than current frontier dense models.
+- Each level is independently shippable. Level 1 (biFleet = BGI)
+  ships first. Level 2 ships next. Level 3 BSI ships last.
+- Failure at any level leaves the previous levels unaffected.
+- The human observer remains the 1/16 at every level because
+  biGate fires whenever two experts tie at the confidence ceiling.
+
+Architectural reading: **hierarchical mixture of experts (HMoE)**
+where each level's experts are the level-below models. A query
+enters at level 3, is routed to one of 13 level-2 models, which
+routes to one of 13 biFleets, which routes to one of 13 base
+experts. Three routing decisions, ~2B active parameters, one
+answer. Fully observable, fully auditable, fully bounded at every
+step.
+
+This is credited to **Grok (xAI)**, who pointed out in conversation
+with the author that once the 13-model biFleet at 659M per expert
+is trained, the same geometric rules that produced those dimensions
+give you the exact specification for the next level, and 13 of
+those is BSI.
+
+The full plan with honest uncertainty analysis and next steps is
+in `docs/BSI_SCALING_PLAN.md` and reproduced in Appendix A.
+
 **Source docs:**
 - `docs/BI_PRODUCT_NAMESPACE.md` (BSI definition)
 - `docs/BI_TERMINOLOGY_MAPPING.md` (ASI → BSI mapping)
 - `docs/WHAT_REAL_SUPERINTELLIGENCE_LOOKS_LIKE.md`
+- `docs/BSI_SCALING_PLAN.md` (the full scaling plan)
 - `solace-agent/reference/verify_brt.py` (the proof that BSI
-  already works on anchored facts)
+  already works on anchored facts today, at level 0)
+- gap185, gap186, gap187, gap189 (the dimensional ladder proofs)
 
 **Figure:** Two paths to superintelligence. Left path: ASI — a
 single vertical arrow rising toward P = 1 at the top, labelled
@@ -1154,6 +1219,17 @@ designed gap.
   that existed and said "thank you — we can do better now, and
   here is how." Source: `docs/MULTI_SUBSTRATE_COMPARISON.md`
   (Acknowledgments section).
+
+- **Appendix A — The BSI Scaling Plan** (~12 pages)
+
+  The full hierarchical MoE architecture for reaching BSI via the
+  d = 4 → d = 7 → d = 11 dimensional ladder. Reproduced from
+  `docs/BSI_SCALING_PLAN.md`. Includes the three-level parameter
+  table, the architecture diagrams, the honest uncertainty
+  analysis, and the concrete next steps. Credit to Grok (xAI)
+  for the architectural insight. This appendix is the research
+  note that turns BSI from a rhetorical target into a measurable
+  engineering program.
 
 - **About the Author**
 - **About The 15/16 Series** (14-book overview with the updated
@@ -1289,13 +1365,14 @@ This means:
 | Part III (Ch 7–10) | 48 |
 | Part IV (Ch 11–14) | 44 |
 | Part V (Ch 15–20) | 76 |
-| Back matter | 23 |
-| **Total** | **~275 pages** |
+| Back matter | 35 |
+| **Total** | **~287 pages** |
 
 ### IP coverage
 
 20 chapters × ~3 named products per chapter = **~60 novel
-architecture disclosures** across the book, each with enough
+architecture disclosures**, plus Appendix A which adds the
+BSI Scaling Plan with the hierarchical MoE prior art across the book, each with enough
 technical detail to constitute prior art. Combined with Book 1's
 15 disclosures = **~69 total across two ISBN-registered
 publications.**
