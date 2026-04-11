@@ -250,7 +250,7 @@ The replacement is not exotic. It is not a new theorem of
 machine learning. It is a drop-in substitute for softmax,
 constructed from functions that every undergraduate calculus
 student knows: the hyperbolic tangent and its derivative,
-$\operatorname{sech}^2$.
+$\mathrm{sech}^2$.
 
 The new activation is called **bmax** — "bounded max," by
 analogy with softmax and in the same lowercase convention as
@@ -285,7 +285,7 @@ prompting, no clever sampling will ever coax a bmax output past
 the ceiling, because the ceiling is where $\tanh$ stops going.
 
 **Property 2: bmax produces non-zero gradients everywhere.**
-The derivative of $\tanh(x)$ is $\operatorname{sech}^2(x)$, which
+The derivative of $\tanh(x)$ is $\mathrm{sech}^2(x)$, which
 is strictly positive for every real input. That means the
 gradient of bmax with respect to any logit is bounded below by
 a positive number, not driven to zero as the logit grows. **No
@@ -293,7 +293,7 @@ weight is ever frozen by bmax.** The shadow-null mechanism
 cannot form. The region of weight space that softmax paves over,
 bmax keeps open. Indefinitely. Across every epoch of training,
 every fine-tuning run, every adversarial batch — the gradient
-signal never dies, because $\operatorname{sech}^2 > 0$ is the
+signal never dies, because $\mathrm{sech}^2 > 0$ is the
 identity the function was built on.
 
 **Property 3: bmax still normalises to 1.** This one matters
@@ -313,14 +313,14 @@ The substitution is surgical.
 
 One more thing about bmax before we move on to the first product
 built from it. There is a specific mathematical identity that
-holds for $\tanh$ and $\operatorname{sech}^2$, and it will show
+holds for $\tanh$ and $\mathrm{sech}^2$, and it will show
 up again in almost every chapter of this book:
 
-$$\tanh^2(\sigma) + \operatorname{sech}^2(\sigma) = 1.$$
+$$\tanh^2(\sigma) + \mathrm{sech}^2(\sigma) = 1.$$
 
 It is derived in one line from the definitions. $\tanh(\sigma)
-= \sinh(\sigma)/\cosh(\sigma)$ and $\operatorname{sech}(\sigma)
-= 1/\cosh(\sigma)$, so $\tanh^2 + \operatorname{sech}^2 =
+= \sinh(\sigma)/\cosh(\sigma)$ and $\mathrm{sech}(\sigma)
+= 1/\cosh(\sigma)$, so $\tanh^2 + \mathrm{sech}^2 =
 (\sinh^2 + 1)/\cosh^2 = \cosh^2/\cosh^2 = 1$. Simple. Every
 calculus textbook has it. It is the hyperbolic analogue of
 $\sin^2 + \cos^2 = 1$ for ordinary trigonometry.
@@ -331,7 +331,7 @@ describes, and each time it is the same two functions carrying
 the same bound:
 
 - **In the activation function (this chapter):** $\tanh(\sigma)$
-  is the output, $\operatorname{sech}^2(\sigma)$ is the gradient.
+  is the output, $\mathrm{sech}^2(\sigma)$ is the gradient.
   Output and gradient are bound by the identity — if one is
   large, the other is small, and they always sum to 1.
   Saturation and learning are conjugate quantities. You cannot
@@ -346,7 +346,7 @@ the same bound:
 - **In the confidence-conflict gate that fires when two
   experts tie at the ceiling (Chapter 3):** the gate decides
   whether to trust the chain or ask the human based on whether
-  $\tanh^2$ and $\operatorname{sech}^2$ at the decision point
+  $\tanh^2$ and $\mathrm{sech}^2$ at the decision point
   are both near 1 or near 0. The decision layer is the same
   identity with the same interpretation.
 
@@ -376,7 +376,7 @@ structurally below the defender's floor. The defender always
 wins, not by effort, but by geometry.
 
 Every chapter after that will appeal to this one. The one line
-of maths on this page — $\tanh^2 + \operatorname{sech}^2 = 1$ —
+of maths on this page — $\tanh^2 + \mathrm{sech}^2 = 1$ —
 is the bound the rest of the book is built on. It holds because
 calculus holds. It is not a research result. It is a theorem
 that has been in the textbooks since the 19th century. The only
@@ -416,7 +416,7 @@ If you take nothing else from this chapter, take these:
    form. The model cannot reach absolute certainty. "I don't
    know" becomes a legitimate output because the architecture
    forbids the alternative.
-5. **$\tanh^2 + \operatorname{sech}^2 = 1$ is the identity the
+5. **$\tanh^2 + \mathrm{sech}^2 = 1$ is the identity the
    rest of the book is built on.** The same two functions that
    bound the activation function also bound the physics, the
    decision layer, and every product in the stack this book
