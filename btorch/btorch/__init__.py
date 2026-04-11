@@ -7,12 +7,20 @@ See README.md for usage. Quick start:
 
     logits = torch.randn(4, 10)
     probs = btorch.bmax(logits, dim=-1)      # drop-in for torch.softmax
-    model_bounded = btorch.patch(some_model)  # replace every nn.Softmax
+
+    # Patch an existing model in place (reversible)
+    btorch.patch(some_model)     # mode="bmax" by default
+    bmax_output = some_model(inputs)
+    btorch.unpatch(some_model)   # restores the original softmax exactly
+
+    # Or run all three modes on the same inputs for comparison
+    results = btorch.compare(some_model, inputs)
+    # results = {"softmax": ..., "hybrid": ..., "bmax": ...}
 """
 
 from btorch._version import __version__
 from btorch.functional import bmax, hybrid_bmax
-from btorch.patch import patch, is_patched
+from btorch.patch import patch, unpatch, is_patched, compare
 
 # Expose submodules so `import btorch.nn` and `btorch.nn.BoundedSoftmax`
 # work naturally.
@@ -23,6 +31,8 @@ __all__ = [
     "bmax",
     "hybrid_bmax",
     "patch",
+    "unpatch",
     "is_patched",
+    "compare",
     "nn",
 ]

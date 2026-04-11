@@ -7,6 +7,14 @@ btorch is a small Python package that replaces softmax with **bmax**
 operators that matter: classification heads, attention layers, and
 any module that would otherwise saturate to `P = 1`.
 
+More importantly, btorch is a **playground**. You keep your existing
+`torch` install. You keep your existing models. You load a model once
+and then run the same inputs through it in three modes — standard
+softmax, hybrid blend, pure bmax — and see exactly what changes. No
+retraining. No fine-tuning. No losing your working environment. The
+bound is applied and removed at runtime, reversibly, so you can
+compare the behaviours on the same model in the same session.
+
 The key facts:
 
 - **It is not a fork.** It imports PyTorch as a normal dependency.
@@ -18,10 +26,16 @@ The key facts:
   signature as `torch.softmax`. `btorch.nn.BoundedSoftmax` is a
   `nn.Module`. `btorch.nn.MultiheadAttention` is a bounded
   `nn.MultiheadAttention`.
-- **It is also a patch.** `btorch.patch(model)` walks an existing
-  model and replaces every `nn.Softmax` with a bounded equivalent.
-  Existing HuggingFace / torchvision / custom models become
-  bounded in one line.
+- **It is also a reversible patch.** `btorch.patch(model)` walks an
+  existing model and replaces every `nn.Softmax` with a bounded
+  equivalent. `btorch.unpatch(model)` restores the originals exactly.
+  Existing HuggingFace / torchvision / custom models can be bounded
+  and unbounded in one line each.
+- **It is a comparison framework.** `btorch.compare(model, inputs)`
+  runs the same inputs through the same model in all three modes
+  and returns the outputs side by side. This is the research
+  workflow: load Qwen once, compare the three modes, see which
+  prompts change, which don't, and by how much.
 - **It is MIT licensed** and lives at
   [github.com/WPOpenClaw/BRT](https://github.com/WPOpenClaw/BRT) as
   part of the Bounded Resonance Theory (BRT) repository.
@@ -91,17 +105,65 @@ model = nn.Sequential(
 )
 ```
 
-### Patch an existing model
+### Patch an existing model (reversibly)
 
 ```python
 from transformers import AutoModelForCausalLM
 import btorch
 
 model = AutoModelForCausalLM.from_pretrained("microsoft/Phi-3-mini-4k-instruct")
-btorch.patch(model)
-# Every nn.Softmax in the model is now a BoundedSoftmax.
-# Attention layers, output heads, auxiliary classifiers — all bounded.
+
+# Install the bound
+btorch.patch(model, mode="bmax")
+bounded_output = model(**inputs)
+
+# Remove the bound — model is now back to its original state
+btorch.unpatch(model)
+original_output = model(**inputs)
+
+# Both outputs came from the same model weights, same input, same
+# forward pass. The only difference is the softmax operator.
 ```
+
+### The playground: compare three modes on the same model
+
+This is the core research workflow of btorch. Load a model once,
+run it in all three modes on the same inputs, compare.
+
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import btorch
+
+tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B")
+
+inputs = tokenizer("The speed of light is", return_tensors="pt")
+
+# Runs the model three times: softmax, hybrid(α=0.5), bmax.
+# Restores the original state after each run automatically.
+results = btorch.compare(model, inputs.input_ids)
+
+# results = {
+#     "softmax": tensor(...),  # original Qwen
+#     "hybrid":  tensor(...),  # 50/50 blend
+#     "bmax":    tensor(...),  # pure bounded
+# }
+
+# Now compute whatever comparison metrics you care about:
+softmax_max = results["softmax"].softmax(-1).max().item()
+bmax_max    = results["bmax"].softmax(-1).max().item()
+print(f"softmax max prob: {softmax_max:.4f}")
+print(f"bmax max prob:    {bmax_max:.4f}")
+```
+
+**What you're measuring:** how a working, trained model (Qwen
+in the example) behaves when you swap its softmax for bmax. Some
+models barely change — they were already operating away from the
+P=1 boundary. Some models change dramatically — they were
+relying on saturation. **Either result is informative.** A
+production model that changes dramatically is giving you a
+fingerprint of where it was silently drifting.
 
 ### Hybrid (training warm-up)
 
@@ -129,7 +191,9 @@ layer.set_alpha(1.0)   # pure bmax
 | `btorch.nn.BoundedSoftmax` | `nn.Module` drop-in for `nn.Softmax`. |
 | `btorch.nn.HybridSoftmax` | `nn.Module` with a training-time alpha. |
 | `btorch.nn.MultiheadAttention` | Attention layer using bmax in score normalisation. |
-| `btorch.patch(model)` | Walk a model, replace every `nn.Softmax` with `BoundedSoftmax`. |
+| `btorch.patch(model, mode=...)` | Walk a model, replace every `nn.Softmax` with `BoundedSoftmax` (mode=`"bmax"`) or `HybridSoftmax` (mode=`"hybrid"`). Reversible. |
+| `btorch.unpatch(model)` | Restore the original softmax modules exactly. |
+| `btorch.compare(model, inputs)` | Run the model in all three modes on the same inputs and return the outputs. |
 | `btorch.is_patched(model)` | Return True if any module in `model` is a `BoundedSoftmax`. |
 | `btorch.__version__` | Current package version. |
 

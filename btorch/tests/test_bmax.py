@@ -174,3 +174,97 @@ def test_patch_preserves_state_dict_layout():
 def test_is_patched_on_unpatched_model():
     model = nn.Sequential(nn.Linear(3, 2), nn.Softmax(dim=-1))
     assert btorch.is_patched(model) is False
+
+
+# ──────────────────────────────────────────────────────────────────
+# Unpatch + compare API (the playground)
+# ──────────────────────────────────────────────────────────────────
+
+
+def test_unpatch_restores_original():
+    """unpatch must restore the exact original Softmax module."""
+    model = nn.Sequential(
+        nn.Linear(4, 3),
+        nn.Softmax(dim=-1),
+    )
+    original_softmax = model[1]
+    btorch.patch(model)
+    assert btorch.is_patched(model)
+    btorch.unpatch(model)
+    assert not btorch.is_patched(model)
+    # Must be the *same* object, not a replacement
+    assert model[1] is original_softmax
+
+
+def test_patch_twice_raises():
+    """Patching an already-patched model must raise — avoids lost originals."""
+    model = nn.Sequential(nn.Linear(4, 3), nn.Softmax(dim=-1))
+    btorch.patch(model)
+    with pytest.raises(RuntimeError):
+        btorch.patch(model)
+    btorch.unpatch(model)  # cleanup
+
+
+def test_unpatch_noop_on_unpatched_model():
+    """unpatch on an unpatched model is a no-op, not an error."""
+    model = nn.Sequential(nn.Linear(4, 3), nn.Softmax(dim=-1))
+    btorch.unpatch(model)  # should not raise
+    assert not btorch.is_patched(model)
+
+
+def test_compare_runs_all_three_modes():
+    """compare() returns a dict with outputs for every requested mode."""
+    model = nn.Sequential(
+        nn.Linear(4, 3),
+        nn.Softmax(dim=-1),
+    )
+    x = torch.tensor([[0.0, 1.0, 2.0, 3.0]])
+    results = btorch.compare(model, x)
+    assert set(results.keys()) == {"softmax", "hybrid", "bmax"}
+    for out in results.values():
+        assert out.shape == (1, 3)
+        # Each mode produces a valid probability distribution
+        assert torch.allclose(out.sum(dim=-1), torch.ones(1), atol=1e-5)
+    # Model is left unpatched after compare
+    assert not btorch.is_patched(model)
+
+
+def test_compare_outputs_differ_on_extreme_input():
+    """bmax output and softmax output must differ on an extreme input.
+
+    This is the whole point of bmax: softmax saturates to ~1 on a
+    dominant logit, bmax does not. If they agree to numerical precision
+    on extreme inputs, the package is broken.
+    """
+    model = nn.Sequential(
+        nn.Linear(4, 3, bias=False),
+        nn.Softmax(dim=-1),
+    )
+    # Set weights so the Linear passes through a dominant channel
+    with torch.no_grad():
+        model[0].weight.copy_(torch.eye(3, 4) * 100.0)
+    x = torch.tensor([[1.0, 0.0, 0.0, 0.0]])
+    results = btorch.compare(model, x)
+    softmax_max = results["softmax"].max().item()
+    bmax_max = results["bmax"].max().item()
+    # Softmax saturates much closer to 1 than bmax on this input
+    assert softmax_max > 0.99
+    assert bmax_max < softmax_max
+
+
+def test_compare_subset_of_modes():
+    """compare() respects the modes argument."""
+    model = nn.Sequential(nn.Linear(3, 2), nn.Softmax(dim=-1))
+    x = torch.randn(1, 3)
+    results = btorch.compare(model, x, modes=("softmax", "bmax"))
+    assert set(results.keys()) == {"softmax", "bmax"}
+    assert "hybrid" not in results
+
+
+def test_compare_rejects_already_patched_model():
+    """compare requires an unpatched model — catches user error early."""
+    model = nn.Sequential(nn.Linear(3, 2), nn.Softmax(dim=-1))
+    btorch.patch(model)
+    with pytest.raises(RuntimeError):
+        btorch.compare(model, torch.randn(1, 3))
+    btorch.unpatch(model)
