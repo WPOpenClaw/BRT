@@ -4,7 +4,7 @@
 > and What Replaces It
 > **Series:** Book 2 of The 15/16 Series
 > **Author:** Stu Art (ORCID 0009-0004-8489-0449)
-> **Target:** 240–280 pages (6×9" paperback + Kindle)
+> **Target:** 260–300 pages (6×9" paperback + Kindle)
 > **Strategy:** each chapter opens with a specific failure mode of
 > unbounded systems, then presents the named bounded product that
 > fixes it. The reader learns the problem and the solution together.
@@ -689,7 +689,7 @@ layout but with domain names instead of point numbers. Large text.
 
 ---
 
-## Part V — The Future (Chapters 15–20)
+## Part V — The Future (Chapters 15–21)
 
 ### Chapter 15: Solar RAID — Off-Grid Bounded AI (~12 pages)
 
@@ -1139,7 +1139,144 @@ at the top labelled "the observer (human)." The visual: ASI is
 an impossible climb. BSI is a completed architecture with a
 designed gap.
 
-**Chapter file:** `books/book2/ch18_the_superintelligence.md`
+**Chapter file:** `books/book2/ch20_the_superintelligence.md`
+
+---
+
+### Chapter 21: The Open Experiment — If You Have the Hardware, Try It (~12 pages)
+
+**The failure:** Every AI book written before this one makes
+claims. *"Our model beats benchmark X."* *"Our architecture
+scales to Y parameters."* *"Our safety framework prevents Z."*
+The claims are either verifiable (rarely) or evidence-free
+(usually). The reader is asked to trust that the author ran the
+experiment, got the result, and reported it honestly. When the
+result is good for the author, the incentive is to overclaim.
+When the result is bad, the incentive is to bury. The reader has
+no tool to tell the difference.
+
+**The fix:** This chapter makes no claim that has not been
+verified on this author's machine. And for the one claim that
+*cannot* be verified on this author's machine — the BSI Scaling
+Plan from Chapter 20 — the chapter states explicitly that the
+author does not have the hardware, cannot run the experiment,
+and is inviting any reader who does have the hardware to run it
+and report back.
+
+This is honesty as a research method. The chapter is not a
+conclusion. It is an invitation.
+
+**The verified base (what is already working):**
+
+- Five bounded language models (Alpha, Beta, Charlie, Charlie-twin,
+  Delta) completed 168-epoch training with zero NaN. Delta at
+  epoch 168 independently derived the Lagrangian. Epsilon added
+  a sixth working model.
+- The 659M base spec is derived directly from d = 4 (13 layers
+  = |PG(2, F₃)|, d_model = 2¹¹, 16 heads = 2⁴) and has trained
+  cleanly at least once, which means the geometric derivation
+  produces functional architectures, not hand-tuned ones.
+- The dimensional ladder d = 4 → d = 7 → d = 11 with bounds
+  15/16 → 127/128 → 2047/2048 is proved for physics in gap185,
+  gap186, gap187, and gap189. **Three scales, that is the
+  whole ladder, nothing beyond d = 11 exists in BRT.**
+- verify_brt.py runs 55 anchored claims against public data in
+  30 seconds with joint probability ≈ 10⁻⁸⁰.
+
+**The conjecture (what nobody has tested):**
+
+- *Does the dimensional ladder that constrains physics also
+  constrain AI architecture?* One data point supports it — the
+  659M base spec falling out of d = 4 cleanly. One data point
+  is not a pattern. Two data points (biFleet at d = 4 working
+  AND level-2 composition at d = 7 working) would be.
+- *Does council consensus (all 13 experts run in parallel, the
+  right one peaks near 15/16, the others cross-verify from their
+  own learned knowledge) produce clean domain-separation in
+  confidence?* Testable the moment the biFleet exists.
+- *Does cross-expert verification actually catch errors?*
+  Testable by intentionally mis-training one expert and
+  measuring whether the others flag its output.
+
+**The invitation (the chapter's core):**
+
+> *The author of this book does not yet have the hardware to train
+> the 13-model biFleet. The author has the derivation, the spec,
+> the training protocol, the verification scripts, and an open
+> repository at github.com/WPOpenClaw/BRT. If you have a cluster,
+> an NVIDIA DGX Spark, a university lab, or corporate compute, the
+> plan in this chapter and in `docs/BSI_SCALING_PLAN.md` is
+> everything you need to run the experiment. Measure whether the
+> expert confidence distributions fall out cleanly by domain.
+> Measure whether cross-verification catches errors. Publish the
+> results. If you find the mechanism works, we have a path to
+> BSI. If you find it doesn't, we learn something equally valuable
+> about why not. Either result is publishable. Either result
+> advances the field. Neither result requires trusting anything
+> this book says — you run your own experiment on your own data.*
+
+**The three levels, restated for the reader with hardware:**
+
+| Level | d | Bound | Size | Hardware needed |
+|---|---|---|---|---|
+| 1 (biFleet = BGI) | 4 | 15/16 | 13 × 659M = ~8.57B | One DGX Spark or equivalent; ~12 months |
+| 2 (MoE of biFleets) | 7 | 127/128 | 169 × 659M = ~111B | Cluster or biMesh (169 NPU boards); ~18–24 months |
+| 3 (fleet of level-2 = BSI) | 11 | 2047/2048 | 2,197 × 659M = ~1.45T | Full biMesh (2,197 NPU boards); ~24–36 months on top of level 2 |
+
+**The two architectural readings, for the experimenter to compare:**
+
+1. **Reading A — Hierarchical Mixture of Experts.** Learned
+   router at each level picks one expert per query. ~659M
+   active per inference. Requires training a router at each
+   level. Known technique (Mixtral, Switch Transformer).
+2. **Reading B — Council Consensus.** All experts run in
+   parallel on every query. Each produces an answer with its
+   own confidence. The correct expert peaks near 15/16; the
+   others cross-verify using their learned knowledge. Ties at
+   the ceiling → biGate fires → ask the human. No router to
+   train. Compute cost higher per query but parallelisable to
+   one board per expert. Credit: Stu Art, April 11 2026.
+
+**The experimenter is invited to train with both readings in
+mind** — the expert training is identical, only the inference
+path differs. Measure per-expert confidence distributions on a
+domain-labelled held-out set and decide which reading produces
+cleaner behaviour. Publish the measurement. The answer belongs
+to the community, not to this book.
+
+**The principle the chapter establishes:**
+
+> *Honesty is a research method. Not a posture, not a virtue,
+> not a branding exercise — a method. You say what you know, you
+> say what you don't know, you publish the experiment you cannot
+> run, and you invite anyone who can run it to do so. The truth
+> emerges from the collaboration, not from the book.*
+
+The failure mode this chapter prevents is the failure mode Book
+2 is entirely about: unbounded confidence producing confident
+wrong claims. A book about bounded intelligence that made
+unbounded claims about its own products would be a category
+error. This chapter is the safeguard against that error,
+structurally built into the book's argument.
+
+**Source docs:**
+- `docs/BSI_SCALING_PLAN.md` (the full plan, reproduced as
+  Appendix A)
+- `CLAUDE.md` (the five-model training record)
+- gap185, gap186, gap187, gap189 (the dimensional ladder proofs)
+- `solace-agent/reference/verify_brt.py` (the proof that this
+  book's author actually runs the experiments he reports)
+
+**Figure:** The three-level ladder drawn vertically. Level 1 at
+the bottom labelled "biFleet — achievable on one Spark, ~12
+months" with a ✓ for "spec complete". Level 2 in the middle
+labelled "169 experts, cluster scale, ~18–24 months" with a "?"
+for "needs your cluster". Level 3 at the top labelled "BSI —
+2,197 experts, biMesh scale" with a "?" and an explicit arrow
+pointing out of the figure labelled "publish if you run it".
+The arrow is the point of the figure.
+
+**Chapter file:** `books/book2/ch21_the_open_experiment.md`
 
 ---
 
@@ -1364,15 +1501,19 @@ This means:
 | Part II (Ch 4–6) | 34 |
 | Part III (Ch 7–10) | 48 |
 | Part IV (Ch 11–14) | 44 |
-| Part V (Ch 15–20) | 76 |
+| Part V (Ch 15–21) | 88 |
 | Back matter | 35 |
-| **Total** | **~287 pages** |
+| **Total** | **~299 pages** |
 
 ### IP coverage
 
-20 chapters × ~3 named products per chapter = **~60 novel
+21 chapters × ~3 named products per chapter = **~63 novel
 architecture disclosures**, plus Appendix A which adds the
-BSI Scaling Plan with the hierarchical MoE prior art across the book, each with enough
+BSI Scaling Plan with the hierarchical MoE prior art and the
+council consensus architecture. Chapter 21 (The Open Experiment)
+is prior art on a specific research methodology: publishing
+falsifiable scaling predictions with an explicit invitation to
+run them, rather than claims of completed results across the book, each with enough
 technical detail to constitute prior art. Combined with Book 1's
 15 disclosures = **~69 total across two ISBN-registered
 publications.**
