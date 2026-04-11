@@ -22,6 +22,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Local helper: append-only audit log for integrity gate runs
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from integrity_log import log_run  # noqa: E402
+
 try:
     import numpy as np
 except ImportError:
@@ -47,15 +51,21 @@ except ImportError:
 
 REPO = Path(__file__).resolve().parent.parent
 FAIL = False
+PASSED_COUNT = 0
+FAILED_COUNT = 0
+FAILED_CHECKS = []  # Names of checks that failed, for the log
 
 
 def check(name, condition, detail=""):
-    global FAIL
+    global FAIL, PASSED_COUNT, FAILED_COUNT
     if condition:
         print(f"  [PASS] {name}")
+        PASSED_COUNT += 1
     else:
         print(f"  [FAIL] {name}  {detail}")
         FAIL = True
+        FAILED_COUNT += 1
+        FAILED_CHECKS.append({"name": name, "detail": detail})
 
 
 # ── 1. SOURCE_OF_TRUTH anchor ──
@@ -267,6 +277,23 @@ else:
 
 # ── Summary ──
 print("\n" + "=" * 60)
+status = "FAILED" if FAIL else "PASSED"
+
+# Append one solace-chained line to the integrity audit log.
+# Every run is recorded forever; the chain detects tampering.
+try:
+    log_path = log_run(
+        script="verify_symbolic_integrity",
+        status=status,
+        passed=PASSED_COUNT,
+        failed=FAILED_COUNT,
+        details={"failed_checks": FAILED_CHECKS} if FAILED_CHECKS else None,
+    )
+    print(f"[audit] logged to {log_path.relative_to(REPO)}")
+except Exception as e:
+    # Never let a logging failure block the integrity gate itself.
+    print(f"[audit] WARNING: failed to write integrity log ({e})")
+
 if FAIL:
     print("SYMBOLIC INTEGRITY: FAILED")
     print("A code change has broken the symbolic layer.")

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "btorch"
+version = "0.1.0"
+description = "Bounded Intelligence modifications for PyTorch — bmax instead of softmax"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Stu Art", email = "revdrstu@outlook.com" }
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    # Version-pinned range. Bump the upper bound when you've tested a new
+    # PyTorch version. Keeps frozen installs frozen.
+    "torch>=2.0,<3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/WPOpenClaw/BRT"
+Repository = "https://github.com/WPOpenClaw/BRT"
+"Bug Tracker" = "https://github.com/WPOpenClaw/BRT/issues"
+
+[tool.setuptools]
+packages = ["btorch", "btorch.nn"]

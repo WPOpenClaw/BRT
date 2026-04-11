@@ -47,6 +47,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 STATE_FILE = REPO / ".hedge_verified"
 
+# Local helper: append-only, solace-chained audit log for integrity gates
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from integrity_log import log_run  # noqa: E402
+
 # ── Geometric anchors ──
 # Hedges cluster near these keywords.  Lines within GEOMETRIC_RADIUS
 # of an anchor line are scanned first (fast pass).  The pattern:
@@ -640,6 +644,49 @@ def main():
 
     # Save state
     new_state = save_state(errors, len(files))
+
+    # Append one solace-chained line to the integrity audit log.
+    # Every run is recorded forever; the chain detects tampering.
+    if errors > 0:
+        run_status = "FAILED"
+    elif warnings > 0:
+        run_status = "PASSED_WITH_WARNINGS"
+    else:
+        run_status = "CLEAN"
+
+    try:
+        # For the hedge scanner, "passed" = files that had no errors,
+        # "failed" = total error findings. This keeps the schema
+        # consistent with verify_symbolic_integrity.
+        log_details = {
+            "mode": mode,
+            "files_scanned": len(files),
+            "errors": errors,
+            "warnings": warnings,
+        }
+        if all_findings:
+            # Record only a compact summary of each finding (no full line text
+            # — the log is metadata, not a secondary source of the content).
+            log_details["findings"] = [
+                {
+                    "file": f["file"],
+                    "line": f["line"],
+                    "level": f["level"],
+                    "pattern": f["pattern"],
+                }
+                for f in all_findings
+            ]
+        log_path = log_run(
+            script="verify_no_hedging",
+            status=run_status,
+            passed=max(0, len(files) - errors),
+            failed=errors,
+            details=log_details,
+        )
+        print(f"[audit] logged to {log_path.relative_to(REPO)}")
+    except Exception as e:
+        # Never let a logging failure block the hedge gate itself.
+        print(f"[audit] WARNING: failed to write integrity log ({e})")
 
     # Summary
     print(f"\n{'=' * 60}")
