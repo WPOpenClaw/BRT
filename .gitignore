@@ -11,6 +11,10 @@ coverage/
 !.env.example
 *.db
 
+# Python packaging artefacts — never commit these
+*.egg-info/
+*.egg
+
 # LaTeX build artifacts
 *.aux
 *.out
