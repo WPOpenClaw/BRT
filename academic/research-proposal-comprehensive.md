@@ -34,7 +34,7 @@ The Standard Model contains ~25 free parameters. ΛCDM adds 6 more. Despite extr
 
 BRT addresses all of these simultaneously. The key insight: **the three axioms that prevent divergences are the same axioms that determine particle physics.** Boundedness eliminates singularities AND fixes the composition law. The composition law fixes the geometry AND the internal symmetry. The geometry fixes the gauge group AND the couplings AND the cosmological parameters.
 
-The project's 268 scripts with 2,690+ tests verify every claim computationally. The canonical verification script (`verify_brt.py`) tests 55 anchored claims across 12 categories — 100% CONFIRMED against CODATA/PDG/Planck/NuFIT, with joint probability P ≈ 10⁻⁸⁰. This script was independently audited by Grok (xAI). Book 1 of The 15/16 Series is published on Amazon KDP (ISBN 9798255003174).
+The project's 268 scripts with 2,690+ tests verify every claim computationally. The canonical verification script (`verify_brt.py`) tests 55 anchored claims across 12 categories — 100% CONFIRMED against CODATA/PDG/Planck/NuFIT, with joint probability P ≈ 10⁻⁸⁰. This script was independently audited by Grok (xAI). Book 1 of The 15/16 Series, *Safe AI in 42 Ways*, is live on Amazon UK (ASIN B0GWSG8PTC, ISBN 9798255003174).
 
 ---
 
@@ -109,7 +109,7 @@ Four papers drafted (revtex4-2):
 - P ≈ 10⁻⁸⁰ combined probability (55 claims, verify_brt.py)
 - 268 self-contained scripts with 2,690+ tests, all PASS
 - 4 arXiv-ready paper drafts
-- Book 1 published on Amazon KDP (ISBN 9798255003174)
+- Book 1 *Safe AI in 42 Ways* live on Amazon UK (ASIN B0GWSG8PTC, ISBN 9798255003174)
 - Complete BI product namespace (14+ bi-prefixed products)
 - Full-stack scientific software (Python, TypeScript, React, LaTeX, Docker)
 - Independent research capability — complete program delivered without institutional support

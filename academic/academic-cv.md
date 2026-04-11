@@ -160,8 +160,8 @@ Public GitHub repository with CI/CD
 
 | # | Title | Status |
 |---|-------|--------|
-| 1 | Safe AI in 42 Ways | **Published** — ISBN 9798255003174, Amazon KDP |
-| 2 | The Confidence Catastrophe | Outlined — 18 chapters, ~242 pages, complete BI vocabulary |
+| 1 | Safe AI in 42 Ways | **Live on Amazon UK** — ISBN 9798255003174, ASIN B0GWSG8PTC ([amazon.co.uk/dp/B0GWSG8PTC](https://www.amazon.co.uk/dp/B0GWSG8PTC)) |
+| 2 | The Confidence Catastrophe | Outlined — 20 chapters, ~272 pages, complete BI vocabulary |
 | 3 | BI: The Next AI | Content ready |
 | 4 | £8 Billion or £20,000 (Witness Mode) | Content ready |
 | 5 | No Ammo Wasted (Child Test) | Content ready |
@@ -225,7 +225,7 @@ All terms are novel with no prior use. Publication creates prior art.
 | Domains covered | 23 |
 | Products designed | 14+ (all bi-prefixed) |
 | Novel BI terms | ~60 (dictionary definitions, ISBN-registered) |
-| Books published | 1 (Book 1 on Amazon KDP) |
+| Books published | 1 — *Safe AI in 42 Ways* live on Amazon UK (ASIN B0GWSG8PTC) |
 | Books planned | 14 across 3 languages |
 | Domains owned | nullapi.ai, badapi.org, tottechbaby.com, + 3 more |
 

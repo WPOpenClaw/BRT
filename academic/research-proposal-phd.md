@@ -40,8 +40,10 @@ tests, 180+ documents, 5 trained BI models (168 epochs, zero NaN),
 working social media platform, financial prediction engine, 8-layer
 security architecture. Canonical verification: `verify_brt.py` — 55
 anchored claims, P ≈ 10⁻⁸⁰, independently audited by Grok (xAI).
-Book 1 published on Amazon KDP (ISBN 9798255003174). Complete BI
-vocabulary (~60 novel terms) and 14+ bi-prefixed products established.
+Book 1 *Safe AI in 42 Ways* live on Amazon UK (ASIN B0GWSG8PTC,
+ISBN 9798255003174). Book 2 *The Confidence Catastrophe* outlined
+(20 chapters). Complete BI vocabulary (~60 novel terms) and 14+
+bi-prefixed products established.
 
 ---
 
@@ -145,7 +147,8 @@ the 659M model and running the full 13-model fleet.
 - Financial drift engine (37/37 PASS)
 - 8-layer quantum-resistant security architecture
 - 180+ documents spanning 23 domains
-- Book 1 published (ISBN 9798255003174), Book 2 outlined (18 chapters)
+- Book 1 *Safe AI in 42 Ways* live on Amazon UK (ASIN B0GWSG8PTC),
+  Book 2 outlined (20 chapters)
 - 14 books planned across 3 languages
 - Complete BI vocabulary (~60 novel terms, formal dictionary definitions)
 - 14+ bi-prefixed products (biOS, biFS, biGate, biPi, biTot, etc.)

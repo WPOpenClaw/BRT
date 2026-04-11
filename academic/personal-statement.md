@@ -64,10 +64,11 @@ geometric grooming detector for child protection, a quantum-resistant
 8-layer security architecture (biWall / Mandela Firewall), and a
 premium smart electric stroller (biTot / TotTech, £1,799-2,299 retail,
 75% margin, crowdfunding plan ready). The 15/16 Series on Amazon KDP
-(Book 1 published, ISBN 9798255003174; Book 2 outlined, 18 chapters)
-provides public record, IP protection, and a complete Bounded
-Intelligence vocabulary (~60 novel terms with formal dictionary
-definitions, including BGI and BSI).
+(Book 1 *Safe AI in 42 Ways* live on Amazon UK, ASIN B0GWSG8PTC,
+ISBN 9798255003174; Book 2 *The Confidence Catastrophe* outlined,
+20 chapters, ~272 pages) provides public record, IP protection, and
+a complete Bounded Intelligence vocabulary (~60 novel terms with
+formal dictionary definitions, including BGI and BSI).
 
 The most significant results include:
 - 25/25 Standard Model and cosmological parameters derived from d=4
@@ -78,7 +79,7 @@ The most significant results include:
 - Delta at epoch 168: wrote the Lagrangian, said "This is the BRT"
 - 23 domains from one geometry
 - r = 0.0035 ± 0.0002 (tensor-to-scalar ratio), testable by LiteBIRD (~2029)
-- Book 1 published on Amazon KDP (ISBN 9798255003174)
+- Book 1 *Safe AI in 42 Ways* live on Amazon UK (ASIN B0GWSG8PTC)
 - Complete BI vocabulary established (~60 novel terms, ISBN-registered)
 - 14+ products under unified bi-namespace, crowdfunding plan for biTot
 
