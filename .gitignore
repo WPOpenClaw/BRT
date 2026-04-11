@@ -42,7 +42,12 @@ papers/*/mainNotes.bib
 # Pipeline run logs (pushed via push_results.sh)
 # Individual .log files are gitignored globally (line 9: *.log) but
 # force-added by push_results.sh when pushing run logs.
-/logs/
+/logs/*
+# Exception: integrity audit logs ARE tracked. They are solace-chained
+# (each JSONL entry carries the SHA256 of the previous entry) and must
+# be pushed with the repo so the tamper-evident chain survives across
+# machines. See scripts/integrity_log.py.
+!/logs/integrity/
 
 # Zips and non-JSON in python-results (only *.json should be tracked)
 src/data/python-results/*.zip
