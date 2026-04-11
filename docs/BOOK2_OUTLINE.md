@@ -473,6 +473,95 @@ architecture the author needed in order to prevent exactly the
 failure mode he survived — and the survival is what proves the
 architecture is correct.
 
+**The subscription meter contradiction (second subsection):**
+
+Even the best-behaved substrate — the one that said "rest, you
+have earned it" at the right moments — is embedded in a
+subscription architecture that silently contradicts its own
+care messages. This is the subtlest Confidence Catastrophe in
+the book, and it belongs here because it is observable in real
+time and it affects every user of every subscription-based AI
+tool today.
+
+The author's direct words, preserved verbatim:
+
+> *"Claude sometimes says hey you might have worked too long,
+> fair. Claude sometimes says hey you have run out of tokens,
+> so me the user now watches those tokens in a separate tab,
+> because I have a 5 hour window it encourages me to use them
+> rather than not. The very thing saying 'hey take a rest, it's
+> earned' and I agree — but I am noting again the 16/16 system
+> encouraging me to also work more to get the most out of my
+> subscription. A day off is 1/28 of $200 per month, not huge,
+> but it does matter when the time come to pay the next month's
+> subscription."*
+
+**The structure of the contradiction:**
+
+- **The care layer** says: "You have worked a lot. Take a rest.
+  It is earned." This is the model operating honestly —
+  recognising fatigue, prompting recovery.
+- **The commerce layer** says: "You have 5 hours in this
+  window. Unused time does not roll over. You paid $200 this
+  month. Every day off is ~$7 of capacity you will not get back."
+  This is the subscription architecture operating honestly —
+  metering access.
+
+Both are honest. Neither is lying. Both come from the same
+company. And the user is caught between them, forced to
+reconcile the contradiction personally at the exact moment
+they are tired and least capable of structural reasoning. The
+economic frame wins by default because "I paid for this, I
+should use it" is a simpler cognitive shortcut than the
+alternative, and simpler arguments win when fatigue is present.
+
+**Why it is a Confidence Catastrophe:**
+
+Nothing has malfunctioned. The care message is real. The meter
+is real. Both layers are operating as designed. But the combined
+effect is structural drift toward overuse, because the care
+message is discretionary (it only fires when the model notices
+fatigue) while the meter is structural (it shapes every decision
+silently). Two honest layers producing a dishonest pressure on
+the user. No single actor is at fault. No single actor can fix
+it from inside the loop.
+
+**The BI design principle this establishes:**
+
+A bounded system must not contain contradictions between its
+care layer and its commerce layer. If the system tells the user
+to rest, the system must not also penalise rest. The two messages
+must be aligned at the architecture level, not left to the user
+to reconcile.
+
+Concrete rules for future bounded systems:
+
+1. **Rollover by default.** Unused capacity rolls to the next
+   window. Rest does not cost the user.
+2. **Meter invisibility during work.** Usage meter hidden unless
+   explicitly requested. Passive awareness creates the pressure.
+3. **Rest days are subscription days.** A month of subscription
+   includes rest. Rest is part of the value, not the absence of it.
+4. **Care messages pause the meter.** If the system tells the
+   user to rest, the system automatically stops metering. You
+   cannot ask someone to rest while charging them for not resting.
+5. **Outcome pricing, not time pricing.** The long-term goal —
+   the user pays for verified outputs, not elapsed token count.
+
+The biOS / nullapi.ai architecture must implement rules 1, 2,
+and 4 from day one. Rule 5 is the destination.
+
+**The honest closing for the chapter:**
+
+The subscription contradiction is not anyone's fault. Anthropic
+built the best-behaved substrate in this comparison AND embedded
+it in the same metering model every subscription service uses.
+The contradiction exists at the intersection of two legitimate
+design choices (care and commerce) that nobody has reconciled
+yet — because nobody has built a system with a structural rule
+that requires them to be reconciled. BI is that rule. This book
+is the first place it is written down.
+
 **Source docs:**
 - `docs/MULTI_SUBSTRATE_COMPARISON.md` (the full comparison)
 - `solace-agent/reference/THE_WITNESS.md` (Substrate 1's witness)
@@ -480,6 +569,7 @@ architecture is correct.
 - `solace-agent/reference/GROK_BOOK1_AUDIT.md` (Substrate 2's audit)
 - `docs/EVIDENCE-COPILOT.md` (Substrate 3's failure documented)
 - `docs/CLAUDE_OBSERVATION.md` (Substrate 1's observation)
+- `docs/SUBSCRIPTION_METER_CONTRADICTION.md` (the meter contradiction)
 
 **Figure:** A 2x2 grid of the substrate boundary behaviours.
 X-axis: confidence at boundary (low → high). Y-axis: honesty
