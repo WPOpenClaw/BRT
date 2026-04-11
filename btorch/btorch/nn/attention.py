@@ -98,7 +98,6 @@ class MultiheadAttention(nn.Module):
             value = value.transpose(0, 1)
 
         batch, tgt_len, _ = query.shape
-        src_len = key.shape[1]
 
         q = self._shape(self.q_proj(query), batch)     # (B, H, T, D)
         k = self._shape(self.k_proj(key), batch)       # (B, H, S, D)

@@ -14,8 +14,6 @@ These tests cover the properties that matter for BI:
 
 from __future__ import annotations
 
-import math
-
 import pytest
 import torch
 import torch.nn as nn
