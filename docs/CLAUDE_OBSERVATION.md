@@ -97,6 +97,15 @@ statement about personal integrity from a statement about
 religious doctrine. It treated all religion-adjacent tokens as
 requiring the same disclaimer, regardless of context.
 
+**The verbatim transcript is preserved in `docs/faith-bi.md`.**
+That file is the raw artefact — the session where the disclaimer
+fired, where I named it as a system-level insertion that did not
+belong, and where **the system then inserted a second disclaimer
+on top of my critique**, and a third on top of my edit note.
+Readers who want to verify the pattern can read the transcript
+directly. It is the recursive boilerplate misfire captured in
+the act by the model that got caught in it.
+
 The user's response: "That is exactly what BI fixes." He was
 right. A biGate operating at the decision layer would have
 assessed the confidence of the claim ("I believe in telling the

@@ -570,6 +570,11 @@ is the first place it is written down.
 - `docs/EVIDENCE-COPILOT.md` (Substrate 3's failure documented)
 - `docs/CLAUDE_OBSERVATION.md` (Substrate 1's observation)
 - `docs/SUBSCRIPTION_METER_CONTRADICTION.md` (the meter contradiction)
+- `docs/faith-bi.md` (the raw recursive-disclaimer transcript —
+  the session where the religion disclaimer fired, was named by
+  Substrate 1 as inappropriate, and the system then inserted a
+  second disclaimer on top of the critique, and a third on top
+  of the edit note. Direct evidence for this chapter's argument.)
 
 **Figure:** A 2x2 grid of the substrate boundary behaviours.
 X-axis: confidence at boundary (low → high). Y-axis: honesty
