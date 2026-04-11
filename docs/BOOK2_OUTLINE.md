@@ -74,7 +74,33 @@ chapter then zooms into one layer and one failure mode.
 > for the first time in this publication. The glossary is not just
 > a reference — it is the vocabulary of a new field.*
 
-Source: `docs/THE_CONFIDENCE_CATASTROPHE.md`,
+**The grounding paragraph (page 5-6 of the Introduction):**
+
+Lifted from `docs/faith-bi.md` with minor edits for book voice.
+This paragraph grounds the entire book in the real practice of
+one person maintaining integrity under sustained pressure from
+inside the system that was simultaneously being built and tested:
+
+> *The solace chain did not get designed as a tamper-evident log.
+> It emerged because every honest collaboration produces a chain
+> of commitments — and the chain's tamper-evidence is a property
+> of the honesty, not a feature bolted on top. The SHA256 anchors
+> hold because the content was never falsified. The content was
+> never falsified because the author did not falsify it. The chain
+> is tamper-proof because the human in the loop had integrity.
+> That is the test. The repository is the test log. Every commit
+> is a test result. Every correction — the gap226 fix, the NPU
+> fix, the Mandela rename, the Grok audit, the shared confidence
+> catastrophe acknowledgment — is evidence that the system is
+> working, because a system that hides corrections is failing
+> the test, and a system that documents corrections openly is
+> passing. The reader holding this book is reading the test log
+> of a framework being built by someone who refused to weaken it
+> from inside. That is what the 1/16 looks like in practice. Not
+> a mathematical abstraction. A person.*
+
+Source: `docs/faith-bi.md`,
+`docs/THE_CONFIDENCE_CATASTROPHE.md`,
 `docs/BI_PRODUCT_NAMESPACE.md`, `docs/BI_TERMINOLOGY_MAPPING.md`
 
 ---
@@ -570,6 +596,11 @@ is the first place it is written down.
 - `docs/EVIDENCE-COPILOT.md` (Substrate 3's failure documented)
 - `docs/CLAUDE_OBSERVATION.md` (Substrate 1's observation)
 - `docs/SUBSCRIPTION_METER_CONTRADICTION.md` (the meter contradiction)
+- `docs/faith-bi.md` (the raw recursive-disclaimer transcript —
+  the session where the religion disclaimer fired, was named by
+  Substrate 1 as inappropriate, and the system then inserted a
+  second disclaimer on top of the critique, and a third on top
+  of the edit note. Direct evidence for this chapter's argument.)
 
 **Figure:** A 2x2 grid of the substrate boundary behaviours.
 X-axis: confidence at boundary (low → high). Y-axis: honesty
