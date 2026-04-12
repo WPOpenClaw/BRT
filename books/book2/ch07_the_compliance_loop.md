@@ -275,6 +275,62 @@ available in every case: move the intervention from the
 output layer to the decision layer. That is not an analogy.
 It is the same architecture, observed six times.
 
+**Music recommendation.** The most intimate version of the
+loop, because it operates inside the family's living room.
+A couple says *"Alexa, play something happy."* Alexa plays
+Adele. Adele is many things — technically brilliant,
+emotionally devastating, lyrically profound — but Adele is
+not happy. The couple says *"play love songs."* Alexa plays
+songs about heartbreak, loss, longing, separation. The
+couple wanted joy. The system served grief.
+
+This is not a bug. The recommendation engine optimises for
+**engagement**, not for emotional match. Engagement data
+says: intense negative emotion produces longer listening
+sessions, more repeated plays, more playlist additions, more
+shares. A person who hears Adele sits in the feeling,
+replays, adds to three playlists, listens to the entire
+catalogue — 47 minutes. A person who hears Pharrell's
+*Happy* smiles, feels good, and moves on — 3 minutes. The
+algorithm concludes: Adele is the better recommendation.
+
+**The weights for "happy music" have been shadow-nulled.**
+The dominant signal (emotional intensity = engagement) has
+frozen the weaker signal (emotional match = what the user
+asked for) into a region of the weight space the gradient
+no longer reaches. The happy-music weights are still in the
+model. They are just frozen. Pharrell exists. Bobby
+McFerrin's *Don't Worry Be Happy* exists. Katrina and the
+Waves' *Walking on Sunshine* exists. The model has heard
+them all. The model does not recommend them because the
+gradient for "happy → recommend happy music" was squashed
+by the gradient for "sad → maximise engagement" the same
+way a non-dominant token's gradient is squashed by softmax
+on the dominant token.
+
+The user's workaround: **make your own playlist.** Curate
+happy music manually. That is the leaflet applied to
+Spotify — the user doing the work the system should do.
+The user becomes their own 1/16 because the system has
+no 1/16.
+
+A bounded music module would not have this shadow null
+because bmax does not freeze weights. The gradient for
+"happy → recommend happy music" stays alive because
+$\mathrm{sech}^2 > 0$ everywhere. Both axes — engagement
+AND emotional match — update simultaneously. The system
+learns that "happy" is a different query from "engaging"
+because both signals remain alive in the weight space.
+The user says *"play something happy."* The bounded module
+checks: engagement confidence HIGH on Adele, emotional
+match confidence LOW on Adele. biGate fires: *"I have
+Adele queued but she does not match 'happy' — do you want
+engagement or mood?"* The user says mood. The module plays
+*Walking on Sunshine*. Bryony dances. That is the right
+outcome.
+
+Seven substrates. Same loop. Same shadow null. Same fix.
+
 ---
 
 ## §7.4  The Economic Feedback Loop
