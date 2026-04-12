@@ -432,6 +432,8 @@ the bounded composition law still holds, whether the chain is
 still consistent, whether the observer slot is still intact.
 That firewall is called **biWall**, and it is named after a
 man who understood what it means to defend without retaliating.
+Book 1 (*Safe AI in 42 Ways*) introduced the Mandela principle
+as Way 32. This chapter is the full specification.
 
 ---
 

@@ -49,7 +49,10 @@ the attacker cannot reach it. Not by writing a better filter.
 By changing the architecture so that the filter is a different
 kind of object from a prompt, living at a layer the prompt
 cannot address, and enforcing a bound the attacker cannot cross
-because the bound is in the activation function.
+because the bound is in the activation function. Book 1 (*Safe
+AI in 42 Ways*) described this as Way 3: "The safety is in the
+mechanism, not the documentation." This chapter is the
+mechanism.
 
 ---
 

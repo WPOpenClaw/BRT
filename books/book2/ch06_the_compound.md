@@ -23,6 +23,11 @@ security community does not attend AI safety workshops. The
 two failures coexist in the same machine and neither community
 has published a paper about what happens when they combine.
 
+Book 1 (*Safe AI in 42 Ways*) described 42 ways AI systems
+fail. This chapter describes what happens when two of them
+combine in the same machine — and why the 1/16 observer gate
+from Ways 1-42 breaks the compound chain at every step.
+
 **This chapter is about what happens when they combine.**
 
 ## §6.2  The Ten-Step Attack Chain

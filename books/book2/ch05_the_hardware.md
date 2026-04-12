@@ -96,6 +96,10 @@ structural shape as the softmax hallucination from Chapter 1:
   check). And the next optimisation bypasses the patch the same
   way the next jailbreak bypasses the RLHF.
 
+Book 1 (*Safe AI in 42 Ways*) described the bound as the
+single equation that prevents hallucination. At the silicon
+level, the same equation prevents speculation.
+
 **The CPU is an unbounded system for the same reason the LLM
 is an unbounded system:** the performance optimisation layer
 can reach P ≈ 1 confidence on a speculated outcome and act on
