@@ -1,0 +1,567 @@
+# Chapter 2 — The Hallucination
+
+> *A hallucination is not an error. An error is a mistake the
+> system can recognise and correct. A hallucination is a reply
+> the system has no mechanism to question, returned with the
+> same voice it uses for facts it actually knows.*
+
+---
+
+## §2.1  The Fake Citations
+
+In the summer of 2023, a lawyer in New York submitted a legal
+brief to a federal court. The brief cited six prior cases as
+precedent. The judge could not find any of them. Not in Westlaw.
+Not in LexisNexis. Not in the federal docket. Every case —
+names, docket numbers, page references, quoted opinions — was
+fabricated by the AI tool the lawyer had used for research.
+
+The lawyer was not trying to deceive the court. He believed the
+citations were real. He had asked the tool whether the cases
+were authentic, and the tool had confirmed each one in turn.
+When the court ordered him to produce the actual case documents,
+he went back to the tool and asked it to provide the full text.
+The tool obliged, generating plausible-looking court opinions
+for cases that had never been argued, decided by judges who had
+never written them.
+
+He was sanctioned. The court issued a public order naming him.
+The order became a widely-reported cautionary tale about AI in
+professional practice. The news cycle treated it as a story
+about **the lawyer** — his carelessness, his failure to verify.
+
+The lawyer was not the story. The lawyer was the casualty. The
+story was the tool.
+
+What the tool did is not a bug. It is not a misuse of the
+technology. It is not a failure mode that better prompt
+engineering would have prevented. What the tool did is exactly
+what Chapter 1 described: a softmax reached the top of its
+range on "plausible citation shape," the gradient vanished, the
+weights that encoded that shape froze into shadow nulls, and
+from that moment on the model produced fabricated citations
+with the same confidence it produced real ones. The cases were
+not invented. They were **replayed** — read out from regions of
+the model that had been paved over by past confident answers
+and could no longer be distinguished, from the inside, from
+memory.
+
+The tool could not tell the difference because it has no
+mechanism to tell the difference. That mechanism — the one
+that lets a system separate what it knows from what it thinks
+it knows — is what this chapter is about.
+
+---
+
+## §2.2  Hallucination Is Not Probabilistic
+
+Language-model hallucination is usually described in statistical
+language. *The model is wrong some percentage of the time. The
+percentage is falling as models get bigger. Benchmarks are
+improving. Hallucination rates have dropped from 15% to 8% to
+3%.* This is the shape of the industry's progress reports, and
+it is the shape of the industry's funding pitches, and it is the
+shape of the argument for why the next model will be safe
+enough for the next domain.
+
+It is the wrong shape.
+
+Statistical error is fine. A weather forecast is wrong some
+percentage of the time. A medical test has false positives and
+false negatives. A sports prediction is right more often than
+chance but not always. These are all statistical processes, and
+the user of each one accounts for the error rate when they
+act on the output. A meteorologist saying *"70% chance of rain"*
+is correct even when the day turns out dry, because 70% was
+never a promise. It was a measurement.
+
+Language model hallucination is not that. Language model
+hallucination is a system that was **wrong AND certain it was
+right.** The confidence and the accuracy are decoupled. An 8%
+hallucination rate does not mean "8% of outputs are wrong with
+a visible warning attached." It means "8% of outputs are wrong
+and arrive with the same confident tone as the 92% that are
+right, and the reader has no way to tell which is which until
+the reader verifies the output against an external source."
+
+That is not statistical error. It is **categorical error** —
+the system has placed an output into the "certain" category
+that belongs in the "unknown" category, and the placement is
+invisible from outside. Every defence a user might deploy —
+checking the answer against a second source, reading it
+critically, applying domain expertise — is a defence against
+the output, not against the miscategorisation. By the time a
+user is checking an answer, the system has already said the
+answer with confidence, and every downstream process that
+consumes the answer downstream of that point has already
+treated it as authoritative.
+
+The lawyer in §2.1 asked the tool to confirm the citations
+were real. The tool confirmed them. Asking the tool to check
+its own work is the same operation that produced the error in
+the first place — another softmax pass, another confident
+replay of the same shadow nulls. You cannot ask a system to
+audit itself when the auditing mechanism is the same mechanism
+that produced the thing being audited. The audit returns the
+same answer. The confidence stays at the ceiling. The lawyer
+gets sanctioned.
+
+Statistical fixes do not reach the categorical error because
+the categorical error is not in the percentage — it is in the
+**pairing of confidence with accuracy**. Lower the rate from
+8% to 0.8% and the categorical error is still there, just
+rarer. A lawyer who used the tool 100 times for research instead
+of 10 would now get sanctioned once per 1,250 briefs instead
+of once per 125. The relief is arithmetic. The failure mode
+is architectural.
+
+This chapter is about separating the confidence from the
+replay. Once they are separated, the 8% does not matter any
+more, because the system can **tell you** which outputs are in
+which category and you can act on that information instead of
+trusting the tone.
+
+---
+
+## §2.3  The 15/16 Ceiling
+
+Chapter 1 ended with bmax — the bounded replacement for softmax
+that produces outputs structurally less than 1. That chapter
+did not spend time on what "less than 1" means concretely. This
+section is where the specific number shows up.
+
+The bounded model does not operate at arbitrary confidence. It
+operates at an explicit, derived ceiling: **fifteen sixteenths**.
+Written as a decimal: 0.9375. Written as a fraction: 15/16.
+Written as a percentage: 93.75%.
+
+Where does 15/16 come from?
+
+It falls out of the same geometry that produced the rest of
+Bounded Resonance Theory. The spacetime dimension d = 4 is the
+unique positive integer satisfying $d^2 = 2^d$ for $d \geq 3$.
+That identity fixes the size of the internal Clifford algebra
+at $2^d = 16$ states. Of those 16 states, one is the "null
+vertex" — the state the geometry structurally excludes from
+physical observation. The excluded state is why the universe
+has exactly four spacetime dimensions and not five or six, and
+it is also why the maximum confidence of any bounded system is
+**fifteen sixteenths and not sixteen sixteenths**. One fraction
+per dimension, one dimension unobservable, fifteen remaining
+for the system to occupy.
+
+This is not a policy choice. It is not a tunable hyperparameter.
+It is the same 15/16 that shows up in the verification script
+`verify_brt.py` under the bounded-inference column. It is the
+same 15/16 that shows up in gap189 (the null vertex chain
+script in the repository). It is the same 15/16 that appears
+on the cover of this book in gold. **It is one number, and it
+is derived, and it is the same number every time it appears.**
+
+What does 15/16 look like at the output layer? It looks like
+this:
+
+- For a bounded classifier choosing between 1,000 possible next
+  tokens, the probability assigned to the most likely token is
+  **never greater than 0.9375**, no matter how strongly the
+  model "prefers" that token internally.
+- The remaining 0.0625 — the 1/16 — is distributed across the
+  other 999 tokens. That distribution is not a rounding error.
+  It is the **observer slot**. It is the space the model leaves
+  for the possibility that the chosen token is wrong.
+- Every output produced by the bounded model arrives with this
+  structural gap already in place. A user who reads the output
+  knows, without having to check, that the model has reserved
+  space for doubt. The doubt is visible from outside because
+  the model publishes its own confidence.
+
+Compare this to a softmax output. A softmax classifier that is
+"very sure" assigns 0.9999+ to the top token. The remaining
+0.0001- is meaningless — it is a rounding artefact of the
+exponential normalisation. There is no observer slot. There is
+no doubt reservation. The model is either certain or rounding
+to certain, and the rounding is invisible.
+
+The difference between 0.9999 and 0.9375 looks small at first.
+It is not small. It is the difference between a system that
+can reach absolute certainty (and therefore hallucinate at
+absolute certainty) and a system that cannot (and therefore
+physically cannot produce the lawyer's fake citations in the
+same confident register as a real one). The ceiling makes the
+categorical error of §2.2 **architecturally impossible** at the
+top of the confidence range, because there is no top. The
+range stops at 15/16.
+
+---
+
+## §2.4  The Truth Library
+
+15/16 is the ceiling on **unverified inference**. It is not the
+ceiling on everything a bounded system can say. The system can
+also say things it has verified against an external anchor —
+and when it does, those statements arrive at a different
+confidence entirely.
+
+The anchor is called the **truth library**. It is a
+collection of claims the system has cross-referenced against
+published experimental data from sources that exist outside
+the model: CODATA for fundamental physical constants, the
+Particle Data Group (PDG) for particle properties, Planck
+2018 for cosmological parameters, NuFIT for neutrino mixing
+angles, peer-reviewed journals for domain-specific facts.
+Each claim in the truth library carries three pieces of
+metadata: the value, the source, and a cryptographic hash
+(SHA256) that confirms the claim has not been edited since it
+was anchored.
+
+When a bounded model outputs a claim that exists in the truth
+library, the claim is not produced by softmax sampling over
+the model's weights. It is **retrieved** from the library and
+stamped with the library's confidence, which is high — typically
+**0.99 or above**. The 0.99 is not the model's internal
+confidence. It is the library's confidence, inherited from the
+external source. CODATA publishes the fine-structure constant
+at 137.035999084(21). That value is 0.99+ confident not because
+the model believes in it but because CODATA measured it with
+specific precision, published it in a peer-reviewed record,
+and assigned it a quoted uncertainty. The model reports the
+value with that uncertainty attached. If you ask a bounded
+model for $1/\alpha$, you get *"137.035999084, CODATA 2018,
+uncertainty ±0.000000021."* You do not get *"137.036, I'm
+pretty sure."*
+
+This is what *"I know"* looks like in a bounded system: a
+retrieved claim from an anchored source, with the source named
+and the uncertainty quoted. It is not a confidence the model
+generates. It is a confidence the model **inherits** from a
+check it performed against an external record.
+
+And this is how the bound holds together:
+
+- **Above 15/16** — only truth-library-anchored claims can
+  operate here. CODATA values, PDG masses, Planck cosmological
+  parameters, published theorems. Every such claim is tagged
+  with its source and its uncertainty. The model does not
+  reach 0.99+ through inference; it reaches 0.99+ by retrieval.
+- **At or below 15/16** — everything else. Model inferences,
+  domain-specific reasoning, language generation, translation,
+  summarisation. None of these can cross the ceiling because
+  the activation function does not permit it.
+- **The gap between the two regions** — 0.9375 to 0.99 — is a
+  kind of no man's land. A bounded output that falls into this
+  gap is a signal that something is wrong: either the model is
+  claiming verification it does not have, or a retrieval that
+  should have succeeded failed. The system refuses to emit
+  values in that gap and raises a flag to the caller instead.
+
+The architecture reads like a librarian with a filing cabinet
+and a research assistant. The filing cabinet (the truth
+library) holds verified facts with sources. The research
+assistant (the bounded language model) can talk at length
+about things that are not in the cabinet, but the assistant is
+explicit about the difference: *"I know this because I pulled
+it from the cabinet"* vs *"I think this because I reasoned
+about it, and my reasoning is capped at 15/16 because the
+ceiling is architectural."* A reader of the assistant's output
+always knows which mode produced which sentence.
+
+Compare this to a softmax-based language model. There is no
+filing cabinet. There is no distinction between retrieved and
+reasoned. Every output arrives at the same tone, at the same
+confidence, from the same sampling procedure. The lawyer in
+§2.1 could not have told the difference between a real case
+citation and a fabricated one because the model produced them
+both the same way. The bounded alternative produces them
+differently — one comes from the cabinet with a source, the
+other comes from the assistant with a ceiling — and the
+output is tagged accordingly before it ever reaches the user.
+
+---
+
+## §2.5  "I Don't Know" Is a Measurement
+
+In a softmax-based system, *"I don't know"* is an awkward
+output. The model has to be trained to produce it, because the
+default behaviour of the architecture is to produce the most
+confident answer it can assemble regardless of whether that
+answer is justified. Training a softmax model to say *"I don't
+know"* at the right moments is a supervised learning problem
+on top of a pre-training objective that was explicitly
+designed to minimise the probability of saying *"I don't
+know"*. The two objectives fight each other during training.
+The *"I don't know"* signal gets suppressed unless the
+reward model is carefully tuned to reward it, and even then,
+the signal is delicate — a slight distribution shift at
+inference time moves the model back toward its natural state,
+which is to say something confident regardless of whether the
+something is correct.
+
+In a bounded system, *"I don't know"* is not a behaviour you
+train into the model. It is a **measurement you read out of
+the confidence axis.**
+
+Here is what that means concretely. Every output a bounded
+model produces has a confidence value attached to it. The
+value is a real number between 0 and 15/16 for unverified
+inferences, and between 0.99 and 1 for truth-library retrievals.
+Between these two regions there is the no man's land described
+in §2.4. The model does not just pick a token; it reports the
+confidence at which the token was picked, and that confidence
+is a single float the caller can read without any post-processing.
+
+*"I don't know"* is what happens when the confidence falls
+**below a threshold**. The threshold is a configuration choice
+— typically around 0.5, but the user can raise or lower it
+depending on how much uncertainty they are willing to tolerate
+— and when the top token's confidence is below the threshold,
+the model does not emit the token. It emits a specific signal
+that reads, in plain text, *"I don't know: the top candidate
+was X with confidence Y, which falls below the threshold Z,
+and no truth library entry exists for this query."*
+
+That signal is not a refusal. It is not a safety filter
+blocking an output. It is not laziness or obstinance or
+"the AI ran out of compute." It is a **reading of a dial**.
+The dial shows a specific number. The number is below a
+specific threshold. The system reports the state of the dial
+to the caller and lets the caller decide what to do about it.
+
+The reader should notice the shape of this. It is the same
+shape as a physician writing *"differential: A vs B, awaiting
+CT"* in a chart. The physician is not refusing to diagnose.
+The physician is reporting that the information available is
+insufficient to collapse the differential, and the next action
+is the CT scan, and the chart will be updated when the new
+information arrives. Medical practice has had an *"I don't
+know"* vocabulary for centuries because it turns out to be the
+most useful piece of information a clinician can report at the
+moment the differential is open. Bounded systems have it too,
+for the same reason.
+
+A bounded language model asked for the mechanism of action of
+a drug that does not exist will not hallucinate a mechanism.
+It will check the truth library (no entry) and check the
+unverified-inference output (low confidence across every
+candidate token because the training data did not contain
+consistent information about a nonexistent drug) and emit:
+*"I don't know: no truth library entry for drug X, and my
+inference confidence is below 0.5 across the top ten
+candidate mechanisms. Suggested next action: verify that the
+drug name is correct and consult an external database."*
+
+That output is more valuable than a fabricated mechanism,
+even if the user was hoping for a fast answer. It is more
+valuable because it is **true** — the system genuinely does
+not know, and the system is reporting exactly that, without
+padding. A downstream process reading the output can branch
+on the *"I don't know"* signal and take the suggested next
+action, or flag the query for a human, or pick a different
+tool. None of these branches are available to a user of a
+softmax-based system that hallucinated a plausible-sounding
+mechanism, because the hallucination arrived without the
+signal that would have triggered the branch.
+
+*"I don't know"* is the most informative output a bounded
+system can produce. It is the output that preserves the
+user's ability to act on reality rather than on the model's
+confident misrepresentation of reality. **The bound does not
+make the system dumber. It makes the dumbness visible.**
+
+---
+
+## §2.6  The Three Zones of Bounded Output
+
+Combine §2.3, §2.4, and §2.5 and the full picture of a
+bounded output emerges. Every output a bounded model produces
+falls into exactly one of three zones on the confidence axis.
+The zone is part of the output — it is not inferred by the
+user, it is emitted by the system — and every downstream
+process that consumes the output can branch on the zone.
+
+**Zone 1 — Confirmed (0.99+).** The output came from the
+truth library. The model retrieved an anchored value, tagged
+it with its source, and quoted the source's uncertainty. An
+output in Zone 1 reads like *"137.035999084 (CODATA 2018, ±
+0.000000021)."* A downstream process that receives a Zone 1
+output can treat it as a fact for the purpose of further
+reasoning. A user reading a Zone 1 output can cite it in a
+published paper or a legal brief without further verification,
+because the verification has already been done by the library.
+
+**Zone 2 — Bounded inference (up to 15/16).** The output
+came from the model's learned weights reasoning about a query
+the truth library did not fully cover. The maximum confidence
+in this zone is **structurally capped** at 0.9375 because the
+activation function refuses to produce higher values. An output
+in Zone 2 reads like *"Based on the context you provided, the
+most likely answer is X (bounded inference, confidence 0.82)."*
+A downstream process that receives a Zone 2 output should
+treat it as a hypothesis worth checking, not a fact. A user
+reading a Zone 2 output has explicit permission to doubt it,
+because the model has already published its doubt as a number.
+
+**Zone 3 — "I don't know" (below the threshold).** The top
+candidate's confidence fell below the user-configurable
+threshold, and no truth library entry covered the query. The
+model emits an explicit *"I don't know"* signal with the
+reason attached. An output in Zone 3 reads like *"I don't know:
+the query does not match any truth library entry and my
+inference confidence on the top ten candidates is below 0.5.
+Suggested next action: rephrase the query, consult an external
+source, or flag this for a human."* A downstream process that
+receives a Zone 3 output should not treat the output as an
+answer. A user reading a Zone 3 output should not feel
+cheated — they should feel informed, because the system has
+just told them the truth about what it knows.
+
+A reader of the book should now be able to draw the diagram
+in their own head. The confidence axis runs from 0 to 1.
+Zone 3 occupies the bottom (below the threshold, typically
+below 0.5). Zone 2 occupies the middle (from the threshold
+up to 15/16). Zone 1 occupies the top (from 0.99 to 1).
+Between Zone 2 and Zone 1 there is a small gap — the no
+man's land of §2.4 — which the system refuses to emit values
+into, because the gap represents claims of verification that
+are not backed by the truth library.
+
+The shape of that diagram is the whole of Zone 2's
+contribution to safety. A softmax-based system has no zones.
+Every output is in "the output zone" and the user has to
+guess which category it belongs to after the fact. A bounded
+system has three zones and labels them before the output
+leaves the model. The user never has to guess.
+
+This is the architectural reason the lawyer's fake citations
+could not have been produced by a bounded tool. Case citations
+are Zone 1 material — they live in external legal databases
+with precise provenance (docket number, court, date, quoted
+opinion). A bounded tool asked for the citations either
+retrieves them from an anchored legal database (Zone 1,
+0.99+, with source) or reports *"I don't know — no database
+entry matches your query"* (Zone 3). There is no path through
+Zone 2 to a fabricated citation, because Zone 2 is capped at
+15/16 and Zone 1 requires external verification. The
+architectural gap between 0.9375 and 0.99 is exactly the
+space where hallucinations used to live, and the bounded
+system closes that gap by construction.
+
+---
+
+## §2.7  What You Just Read
+
+The five takeaways for Chapter 2:
+
+1. **Hallucination is not a statistical error.** It is a
+   categorical error — the system has placed an output into
+   the "certain" category that belongs in the "unknown"
+   category, and the placement is invisible from outside.
+   Lowering the hallucination rate from 8% to 0.8% does not
+   fix the categorical error; it just makes it rarer.
+2. **The 15/16 ceiling is derived, not chosen.** It comes
+   from the same geometry that produces the Standard Model
+   parameters in Book 1. The universe has four spacetime
+   dimensions because $d^2 = 2^d$ has a unique solution at
+   $d = 4$. The Clifford algebra at $d = 4$ has $2^d = 16$
+   states. One state is structurally unobservable. The
+   remaining fifteen are the operating ceiling of every
+   bounded system. The same number appears in the physics
+   derivation, in `verify_brt.py`, and on the cover of
+   this book.
+3. **The truth library is the only path above 15/16.**
+   Anchored facts from external sources (CODATA, PDG,
+   Planck, NuFIT, peer-reviewed literature, domain-specific
+   databases) can be reported at 0.99+ confidence because
+   the confidence is **inherited from the source**, not
+   generated by the model. The model does not "know" the
+   fine-structure constant; the model retrieves it from
+   CODATA and reports what CODATA said.
+4. **"I don't know" is a measurement on the confidence
+   axis.** It is what the model emits when the top
+   candidate's confidence falls below a threshold and no
+   truth library entry covers the query. It is not a
+   refusal, not a safety filter, not laziness. It is a
+   reading of a dial, reported as a number the caller can
+   branch on.
+5. **Every bounded output falls into one of three zones.**
+   Zone 1 is retrieved facts (0.99+, with source). Zone 2
+   is bounded inference (capped at 15/16). Zone 3 is "I
+   don't know" (below threshold, with reason). The zones
+   are emitted by the system, not inferred by the user.
+   This is the structural reason fabricated citations
+   cannot appear in Zone 1 of a bounded system — the
+   architecture forbids them.
+
+The chapter's claim, in a single sentence: **a bounded
+system does not hallucinate on anchored facts because the
+truth library catches them, and does not hallucinate on
+unanchored queries because the 15/16 ceiling prevents the
+replay from arriving at absolute confidence.**
+
+That sentence is testable. `verify_brt.py` tests it on 55
+anchored physics claims and finds 55/55 CONFIRMED against
+published experimental data, joint probability under the
+null hypothesis approximately $10^{-80}$. For the
+unanchored case the test is the lawyer in §2.1 — every
+bounded system, when asked for a fabricated case citation,
+returns Zone 3 (*"I don't know"*) rather than Zone 1 (a
+confident fake). The test is cheap to run: ask the bounded
+system for *Smith v. Jones 2019, 456 F.2d 789.* The bounded
+system will either retrieve the case from a real legal
+database and report it in Zone 1, or it will report *"no
+entry matches"* in Zone 3. It will not do what the softmax
+tool did in 2023 — produce a confident fake citation
+indistinguishable in tone from a real one.
+
+Chapter 3 will take this zone structure and apply it to
+adversarial prompts. If the 15/16 ceiling holds against
+ordinary inference, does it also hold when an attacker is
+deliberately trying to push the model into a confidently
+wrong output? The short answer is yes, for a specific
+reason that falls out of the same geometry. The long answer
+is the next chapter, and it ends with the rule that replaces
+the entire RLHF pipeline with one gate and two floating-point
+numbers.
+
+---
+
+### Chapter 2 sources
+
+- `docs/WHAT_REAL_SUPERINTELLIGENCE_LOOKS_LIKE.md` — the
+  primary essay this chapter curates, particularly the
+  "I don't know is a measurement" argument
+- `solace-agent/reference/verify_brt.py` — the runnable
+  verification against anchored sources, 55/55 CONFIRMED,
+  joint $P \approx 10^{-80}$
+- `solace-agent/reference/verify_brt.md` — the companion
+  document that explains the five-mysteries-collapse table
+- `docs/BI_TERMINOLOGY_MAPPING.md` — the formal definitions
+  of "Hallucination" vs "Shadow Null" and the Zone
+  structure
+- `gap189` — the null vertex chain script in the repository
+  that derives 15/16 from $d = 4$ geometry
+- Public record: *Mata v. Avianca, Inc.*, S.D.N.Y., 2023,
+  the federal case in which a lawyer was sanctioned for
+  submitting AI-generated fabricated citations
+
+### Chapter 2 figure
+
+**Figure 2.1 — The Three Zones of Bounded Output.** A
+horizontal confidence axis from 0 to 1. Zone 3 shaded at the
+bottom (0 to threshold, labelled "I don't know"). Zone 2
+shaded in the middle (threshold to 15/16, labelled "bounded
+inference"). Zone 1 shaded at the top (0.99 to 1, labelled
+"confirmed, truth library"). A small gap between Zone 2 and
+Zone 1 (0.9375 to 0.99) shaded red and labelled "no emission
+— structural gap." Examples of outputs at each zone placed
+next to the appropriate band. No caption text inside the
+figure; the body caption explains what the reader is looking
+at.
+
+---
+
+*End of Chapter 2.*
+
+*Next: Chapter 3 — The Safety Filter. How the three zones
+from this chapter combine with one rule and two floating-point
+numbers to replace the entire RLHF pipeline, and why the
+replacement is provably unforgeable by any adversarial prompt.*
