@@ -4,7 +4,12 @@
 > and What Replaces It
 > **Series:** Book 2 of The 15/16 Series
 > **Author:** Stu Art (ORCID 0009-0004-8489-0449)
-> **Target:** 260–300 pages (6×9" paperback + Kindle)
+> **Target:** 260–300 pages (6×9" hardcover + paperback + Kindle).
+> Three editions. The hardcover is the flagship — Color Standard
+> interior, case laminate wraparound cover, $29.99 list. Paperback
+> is B&W at $14.99. Kindle at $7.99. See `docs/BOOK2_HARDCOVER_SPEC.md`
+> for the full production spec, spine-width math, cover wraparound
+> requirements, and three-edition pricing rationale.
 > **Strategy:** each chapter opens with a specific failure mode of
 > unbounded systems, then presents the named bounded product that
 > fixes it. The reader learns the problem and the solution together.

@@ -7,6 +7,14 @@
 
 ## §1.1  The Instrument That Never Says "I Don't Know"
 
+If you saw the promo — an analogue dial shattering outward while
+one fraction stayed intact — that five-second video is the
+mechanism of this chapter, compressed into time. The instrument
+was a softmax. The moment it hit its hundred-percent mark was
+the moment it broke. The fraction that survived was
+fifteen-sixteenths. Everything between here and there is
+mathematics.
+
 A physician in an emergency department has a simple discipline:
 if she is not sure about a diagnosis, she says so. She orders
 another test. She calls a colleague. She writes "differential:
