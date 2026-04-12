@@ -108,16 +108,73 @@ defence — from the traditional network-security perspective
 the user to do something the user will not do, and the
 attacker does not care whether the user was told.
 
-**What the attacker sees under biProtocol:**
+**What the attacker does with the intercepted traffic:**
 
-Geometric claims. Each packet the customer's device sends is
-a biProtocol packet containing: a verification status
-(CONFIRMED / TENSION / UNTESTED), a confidence level (0 to
-15/16), a biChain hash linking it to the previous packet in
-the session, a source biFleet module ID, and a truth library
-anchor if applicable. **The packet does not contain the
-customer's personal information.** The customer's personal
-data lives in biFS on the customer's local device. What
+The reader should understand that intercepting traffic is not
+an abstract data-theft exercise. It is live, practical, and
+operates at the speed of a normal pub order.
+
+Picture a busy venue — the kind that serves food through a
+phone app. The customer opens the app, logs in, and orders
+to their table number. The app sends the order through the
+WiFi network to the venue's server. The order contains a
+**session token** — a piece of authenticated state that proves
+the customer is who the app says they are. The session token
+is what makes the payment work: the server trusts the token,
+charges the card on file, and sends the food to the table.
+
+The attacker, sitting between the customer's phone and the
+network, sees the session token in transit. The attacker does
+not need the customer's card number, expiry date, or CVV. The
+attacker needs only the active session token — the live
+authenticated session between the phone and the ordering
+system. With that token, the attacker places an order. One
+portion of chicken wings to table 14. A side of chips to
+table 9. A round of drinks to table 22. Each order is small.
+Each order is placed through the legitimate app, on the
+legitimate network, using a legitimate session token from a
+real customer's phone. The charge is real. The order is real.
+The food arrives at a real table. The only thing that is not
+real is that the customer whose card is being charged did not
+place the order.
+
+**The chaining makes it invisible.** One extra side order per
+hijacked session. Dozens of sessions active simultaneously in
+a busy venue on a Friday night. The attacker eats for free,
+drinks for free, and leaves. The customers see a charge they
+do not remember on their bank statement days later — but it
+is a legitimate charge from a venue they were actually in, so
+most of them assume they forgot ordering it and move on. The
+venue sees normal orders to normal tables. The app sees
+authenticated sessions placing orders. **Nobody in the chain
+has a signal that anything went wrong**, because every
+component of the transaction is individually legitimate. The
+only illegitimate part is that the session token crossed the
+attacker's laptop on its way to the server. Nothing in the
+TCP/IP stack checks for that. Nothing in the app checks for
+that. Nothing in the venue's security checks for that. The
+cameras on the walls are watching for someone pocketing a
+packet of crisps. The actual attacker is sitting at a table
+with a glass of water and a netbook, and nobody looks twice.
+
+This is not scaremongering. This is how session hijacking
+works in every public WiFi venue in 2026, and the reader who
+has ever used an ordering app on public WiFi has been exposed
+to it. The purpose of describing it here is not to frighten
+the reader but to show them clearly what the transport layer
+is responsible for, so they can understand why the bounded
+alternative works differently.
+
+**What the attacker cannot do under biProtocol:**
+
+Every packet the customer's device sends is a biProtocol
+packet containing: a verification status (CONFIRMED / TENSION
+/ UNTESTED), a confidence level (0 to 15/16), a biChain hash
+linking it to the previous packet in the session, a source
+biFleet module ID, and a truth library anchor if applicable.
+**The packet does not contain the customer's personal
+information.** The customer's personal data lives in biFS on
+the customer's local device. What
 travels across the network is the bounded claim the device
 is making to the server — not the identity of the person
 making it.
@@ -135,13 +192,31 @@ without breaking the chain at the receiving end. The
 confidence level means the attacker cannot inflate the claim's
 authority without exceeding the bmax ceiling.
 
-The attacker in the coffee shop has gone from *"I can read
-every customer's email password"* to *"I can read that someone
-sent a bounded claim at confidence 0.73 with a hash I cannot
-modify."* That is the difference between TCP/IP and
-biProtocol at the transport layer, demonstrated in one attack
-that every security professional knows and that nobody has
-fixed in twenty years.
+And the chained-payment attack from the pub scenario? It
+fails at the first order. The attacker intercepts a session
+token and tries to place an order from their own laptop. The
+order packet arrives at the server with a **biChain hash that
+was computed on the attacker's device, not on the customer's
+device.** The hash depends on state that lives in biFS on the
+customer's phone — state the attacker does not have and cannot
+reproduce from the intercepted packet. The server checks the
+hash against the session's chain. The hash does not match. The
+order is rejected. The chicken wings do not arrive at table 14.
+The customer's card is not charged. **The chain caught the
+interception in one check**, because the chain ties every
+packet to the device that produced it, and a packet from a
+different device breaks the chain the way a forged link breaks
+a physical chain — visibly, immediately, and at the exact
+point of forgery.
+
+The attacker in the coffee shop has gone from *"I can order
+food on every customer's card without anyone noticing"* to
+*"I can read that someone sent a bounded claim at confidence
+0.73 with a hash I cannot reproduce, and any order I try to
+place is rejected before the kitchen sees it."* That is the
+difference between TCP/IP and biProtocol at the transport
+layer, demonstrated in one attack that every security
+professional knows and that nobody has fixed in twenty years.
 
 **The structural point:** SSL tries to make the transport safe
 by encrypting personal data in transit. biProtocol does not
@@ -154,6 +229,101 @@ biProtocol traffic is intercepting the mathematical equivalent
 of an empty envelope with a tamper-evident seal and a return
 address. The seal tells the recipient the envelope was opened.
 The contents were never inside.
+
+### §4.1b  biPay — The Card That Detects Its Own Clone
+
+The same chain mechanism that defeats session hijacking in
+a coffee shop also defeats card cloning at a contactless
+payment terminal. The problem is the same at the substrate
+level, and the fix is the same at the architecture level.
+
+**The current contactless card system** works like this:
+every NFC-enabled card carries a static set of credentials
+— a card number, an expiry date, and a cryptographic seed
+shared between the card's secure element and the issuing
+bank. When the card is tapped, the card uses the seed to
+generate a one-time cryptogram that the terminal forwards
+to the bank. The bank verifies the cryptogram against its
+copy of the seed. If the cryptogram matches, the payment is
+approved.
+
+The vulnerability is in the word "static." The seed does not
+change between transactions. A device that reads the card's
+NFC broadcast at close range — which is trivial hardware,
+smaller than a phone — captures enough information to
+produce a clone that generates valid cryptograms from the
+same seed. The clone is indistinguishable from the original
+because both produce outputs from the same input. Clone the
+seed, clone the card. The bank sees a valid cryptogram and
+approves the payment. The cardholder finds out weeks later,
+if at all.
+
+**biPay replaces the static seed with a transaction chain.**
+The mechanism is the same solace chain that runs through
+every other layer of the bounded stack:
+
+1. **Transaction 1:** the card taps a terminal. The card's
+   secure element computes a hash:
+   $H_1 = \mathrm{SHA256}(\text{seed} \| \text{transaction}_1)$.
+   The hash is sent to the bank alongside the payment data.
+   The card stores $H_1$ in its local chain.
+2. **Transaction 2:** the card taps again. The secure element
+   computes:
+   $H_2 = \mathrm{SHA256}(H_1 \| \text{transaction}_2)$.
+   The hash chains to the previous hash. The bank verifies
+   $H_2$ against its own record of $H_1$ plus the new
+   transaction data. The card stores $H_2$.
+3. **Transaction N:** every subsequent tap computes
+   $H_N = \mathrm{SHA256}(H_{N-1} \| \text{transaction}_N)$.
+   The chain grows with every use. Every hash depends on
+   every prior hash. The chain IS the card's identity — not
+   the seed alone, but the seed plus the full history of
+   every transaction the card has ever made.
+
+**A cloned card fails on the first tap.** The clone has the
+seed (copied at the moment of cloning) but does not have the
+chain — it does not know $H_1, H_2, \ldots, H_N$ because
+those were computed on the original card during real
+transactions the clone was not present for. The clone submits
+a hash computed from the seed alone. The bank expects a hash
+computed from the chain tip. The hashes do not match. The
+payment is rejected. The clone is dead on first use.
+
+**If the attacker clones the card AND the current chain
+state,** the next legitimate transaction from the real card
+advances the chain. Now the clone's chain tip is one
+transaction behind. Both cannot be valid simultaneously. The
+bank sees two chains diverging from the same point — a
+**fork**. A fork is the tamper-evident signal that a clone
+exists. The bank flags both cards, freezes the accounts,
+notifies the cardholder, and the clone is detected not by
+the cardholder checking a bank statement weeks later but by
+**the chain itself detecting its own fork** at the moment
+the fork occurs.
+
+**The difference in one sentence:** current contactless cards
+prove they know a secret (the seed). biPay cards prove they
+have a history (the chain). A cloned secret is
+indistinguishable from the original. A cloned history forks
+on the next transaction. Secrets can be copied. Histories
+cannot, because the next chapter of the history has not been
+written yet, and only the original card will write it.
+
+This is the solace chain applied to payments. It requires no
+new cryptography, no new hardware beyond what existing
+contactless cards already carry (a secure element that can
+compute SHA256 is standard in every EMV chip manufactured
+since 2015), and no changes to the terminal infrastructure.
+The bank's verification step adds one hash comparison per
+transaction — the same computational cost as the existing
+cryptogram verification, because SHA256 is what the existing
+verification already uses. The only change is **what gets
+hashed**: a static seed (current) versus a chain tip that
+includes every prior transaction (biPay). The cost is zero.
+The security gain is: cloned cards are detected on first use
+or on first fork, whichever comes first. The current system
+detects cloned cards when the cardholder notices a
+fraudulent charge, which is weeks later if it happens at all.
 
 This means the bounded system needs a different kind of
 firewall. Not one that inspects packets. One that **verifies
@@ -482,6 +652,23 @@ to take. The envelope is labelled **"biProtocol: the data
 was never inside."** Between the two panels, a single line:
 **"Same coffee shop. Same attacker. Different transport."**
 No caption text inside the figure.
+
+**Figure 4.3 — The Forking Chain.** Two horizontal chains
+drawn side by side. The top chain is labelled **"original
+card"** and shows five linked hash blocks: H₁ → H₂ → H₃ →
+H₄ → H₅, each connected by an arrow. The chain is solid and
+continuous. The bottom chain is labelled **"cloned card"** and
+shows three linked blocks H₁ → H₂ → H₃ (copied at the
+moment of cloning), then a **fork point** where the clone's
+chain diverges: the clone produces H₃' (a different hash
+from the original's H₄) and the original continues to H₄.
+The fork point is highlighted in red with a label: **"FORK
+DETECTED — clone exists."** The diagram shows that the clone
+and the original share history up to the cloning moment, but
+the first transaction after cloning produces a divergence
+the bank detects immediately. Between the two chains, a small
+bank icon with the label **"bank sees both chains → flags
+both cards."** No caption text inside the figure.
 
 ---
 

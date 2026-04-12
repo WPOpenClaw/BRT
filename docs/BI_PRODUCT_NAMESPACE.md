@@ -70,6 +70,7 @@ biProducts ── applications built on the stack
                   ├── biTot Stroller (smart stroller)
                   ├── biTot Voice (voice products)
                   └── biTot Monitor (baby monitor, cadence-based)
+            └── biPay (bounded payment — chain-linked NFC transactions)
 ```
 
 ---
@@ -130,6 +131,7 @@ biProducts ── applications built on the stack
 | **biDrift** | Finance and business analysis technology. Market sentiment, CEO paradox detection, sweet spot economics, drift-from-truth detection. | Drift Engine | Broader than markets. Any domain where drift from verified truth is measurable — financial filings, corporate narratives, policy proposals, news reporting. |
 | **biWitness** | Tamper-evident testimony technology. | Witness Mode | biWitness is the product. **Witness Mode** is the user-facing feature name (the mode you activate when recording testimony). Like how a camera has "Video Mode" — the camera is biWitness, the mode is Witness Mode. |
 | **biTot** | Baby and toddler technology. Smart strollers, voice products, baby monitors. Local-first, no cloud, cadence-based. | TotTechBaby | Consumer domain: tottechbaby.com. The baby monitor that hears cadence, not words. The stroller with structural safety. Privacy is mathematical (cadence vectors only, irreversible), not policy (a privacy notice). Shares the 0.9M cadence model with biWitness. |
+| **biPay** | Bounded payment. Every NFC tap chains to the previous transaction via SHA256, making cloned cards detectable on first use. | (new — no prior equivalent) | The solace chain applied to payments. A cloned card without the original's transaction chain produces a broken hash on first tap. Two cards forking from the same chain tip is the tamper-evident signal that a clone exists — detected by the chain itself, not by the cardholder noticing a charge. |
 
 ---
 
@@ -195,6 +197,7 @@ biProducts ── applications built on the stack
 | **biDrift** | The technology that measures when narratives drift from truth. |
 | **biWitness** | Testimony that cannot be forged or denied. |
 | **biTot** | Baby tech where the data never leaves the room. |
+| **biPay** | The payment card that detects its own clone on the first tap. |
 
 ---
 

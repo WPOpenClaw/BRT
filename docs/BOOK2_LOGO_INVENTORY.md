@@ -288,6 +288,23 @@
   characters below the seal in slate, flat vector, 256x256
   rounded square"
 
+### `biPay` — chain-linked contactless payments
+- **Concept:** the standard contactless-payment symbol (four
+  curved lines radiating from a point) with a small chain link
+  icon threaded through the radiating lines, suggesting "every
+  tap is linked to the previous tap." The chain link is the
+  distinguishing element — without it, the symbol is a generic
+  contactless icon; with it, the symbol says "chained."
+- **Colour:** cool blue contactless lines + warm earth chain link
+- **Use:** Chapter 4 (biPay section), future payment product
+  pages, any reference to bounded contactless payments
+- **Grok prompt:** "minimalist logo icon, the standard
+  contactless payment symbol (four curved lines radiating from
+  a small circle at bottom-left), with a small chain link shape
+  threaded through the middle of the radiating lines, cool blue
+  lines with a warm earth chain link accent, flat vector, 256x256
+  rounded square, no text"
+
 ### `biTot` — TotTech smart strollers (existing brand)
 - **Concept:** USE THE EXISTING BRAND. "TotTech" wordmark with
   a baby face integrated into the letter "o" of "Tot", per the
