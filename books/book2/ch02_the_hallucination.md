@@ -373,6 +373,59 @@ observer is not a bug the theory has to work around. The
 observer is a slot in the geometry with a specific size:
 one sixteenth of the state space.
 
+There is a measurement-practice consequence worth naming
+explicitly. The distance ladder — the chain of calibrations
+astronomers use to turn nearby Cepheid brightnesses into
+distances to galaxies hundreds of megaparsecs away — is
+written in **natural units**, where the speed of light is
+set to $c = 1$. That is a unit convention, not a physical
+claim about what $c$ is. It treats the asymptote of the
+composition law as the number 1 and measures everything
+else as a fraction of it. BRT's contribution to this picture
+is: $\Delta S < 1$ strictly, which means the "1" in "$c = 1$"
+is the 16/16 ceiling — the value the composition law
+approaches but never reaches. Every measurement made with a
+distance ladder calibrated to that ceiling is implicitly
+taking the ceiling as the ruler. The 1/16 gap between "the
+fastest thing a physical signal can do" and "the fastest
+thing that is possible in principle" is the space the
+distance ladder structurally cannot resolve, because the
+distance ladder is using the ceiling itself as the unit of
+measurement. Across the chain of calibrations — Cepheid to
+Type Ia supernova to cosmic distance — that gap compounds
+into a measurable bias, and the bias is of the right order
+of magnitude to account for the full difference between
+what Planck infers and what SH0ES directly reads. It is not
+a fudge factor. It is what happens when the tool you are
+using is the same as the thing the theory says you cannot
+treat as exact.
+
+There is also a deeper equivalence worth naming, because it
+is the place where the physics and the AI architecture in
+this book become the same argument at two scales. Chapter 1
+introduced the null vertex as the frozen weight region of a
+softmax-based language model — the 1/16 that the optimiser
+cannot reach, the source of shadow nulls and hallucinations.
+In cosmology, the same structural role is played by a
+different physical thing: **the vacuum**. The cosmological
+vacuum is the ground state of spacetime, the substrate from
+which particles and fields manifest, what current physics
+calls "dark energy." BRT already derives its fraction of the
+critical density as $\Omega_\Lambda = 11/16$ in
+`gap78_cosmological_constant.py` — a direct calculation from
+d = 4 geometry, no free parameters, 0.1σ from Planck's
+measured value. The null vertex of the language model and
+the vacuum of the cosmos are the same structural slot in
+the same d = 4 geometry, expressed in two different
+substrates. Both are excluded from dynamics but present in
+the geometry. Both produce observable effects only when you
+forget them. Shadow nulls produce hallucinations. The
+cosmological null vertex produces the Hubble tension and
+the dark energy that every cosmologist is trying to
+account for without adding new fields. One bound, two
+substrates, two open problems in two different fields,
+one underlying cause.
+
 When you put the observer into the cosmological equations,
 the Hubble tension stops looking like a contradiction and
 starts looking like a signature. The Planck value (67.36)
