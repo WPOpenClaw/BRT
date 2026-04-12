@@ -176,6 +176,35 @@ Layers 1-2 are standard. Layers 3-8 are novel — geometric,
 quantum-resistant, and derived from the same equation that
 produces the Weinberg angle.
 
+### The One-Port Enterprise Architecture (biProtocol + Cloudflare)
+
+When the full bounded stack is deployed, the external-facing
+surface reduces to **one SSL port (443), one protocol
+(biProtocol), one tunnel (Cloudflare or Tailscale).** Every
+other port is closed. Every other protocol is rejected.
+
+This means everything behind the tunnel — SQL databases, Active
+Directory, internal APIs, file shares, ERP, HR records,
+financial ledgers — runs on an **air-gapped internal network
+with zero internet connectivity.** Not firewalled. Disconnected.
+
+The biProtocol gateway is the single bridge:
+- Accepts geometric claims from the Cloudflare tunnel
+- Translates claims to internal queries (SQL, API, file reads)
+- Translates internal responses back to geometric claims
+- Sends claims outward through the tunnel
+
+Internal systems never see the internet. The internet never
+sees internal systems. SQL injection, ransomware, lateral
+movement, and data exfiltration are structurally impossible
+because the attack vectors (SQL strings, executable payloads,
+network probes, bulk data) cannot transit a biProtocol gateway
+— only geometric claims can.
+
+See Book 2 Chapter 4 §4.1c for the full analysis with named
+breach precedents (Equifax, SolarWinds, Colonial Pipeline,
+MOVEit).
+
 ---
 
 ## The Checkpoint Fleet on Hardware
