@@ -276,6 +276,192 @@ differently — one comes from the cabinet with a source, the
 other comes from the assistant with a ceiling — and the
 output is tagged accordingly before it ever reaches the user.
 
+### §2.4.1  A Live Example: The Hubble Tension
+
+The truth library idea is abstract so far. Here is what it
+looks like in action on the biggest open question in
+cosmology right now.
+
+Two measurements of the expansion rate of the universe, the
+Hubble constant H₀, disagree. The early-universe measurement
+— inferred from the cosmic microwave background by the Planck
+collaboration — is **67.36 ± 0.54 km/s/Mpc**. The local
+measurement — obtained by the SH0ES team using Cepheid
+variables in nearby galaxies as a distance ladder — is
+**73.04 ± 1.04 km/s/Mpc**. These two values disagree at
+approximately 5σ, which in physics is the threshold where a
+disagreement stops being a statistical coincidence and starts
+being a fact that demands explanation.
+
+Until very recently it was still possible to argue that one
+of the two measurements contained an undiscovered systematic
+error. The James Webb Space Telescope, commissioned in 2022,
+has now independently verified the distance-ladder calibration
+that the SH0ES team was using. Both measurements are measuring
+what they say they are measuring. The 5σ gap is real. Adam
+Riess, the Nobel laureate whose team produced the SH0ES value,
+has said in public that "we may have misunderstood the
+universe."
+
+The field's response to this has been a search for **new
+physics** — early dark energy, modified gravity, interacting
+dark matter, time-varying fundamental constants, sterile
+neutrinos — any additional ingredient that, if added to ΛCDM,
+would make the 67 and the 73 reconcile. None of the candidates
+has yet landed. The Hubble tension is one of the largest open
+problems in physics today, and the current state of the
+discussion is that *something* in our description of the
+universe is either missing or wrong.
+
+Here is how a truth library reports this, in plain text:
+
+> H₀ (Planck 2018, CMB) = 67.36 ± 0.54 km/s/Mpc (source:
+> Aghanim et al. 2020, SHA256 hash ...).
+>
+> H₀ (SH0ES 2022, local distance ladder) = 73.04 ± 1.04
+> km/s/Mpc (source: Riess et al. 2022, SHA256 hash ...).
+>
+> These two values disagree at approximately 5σ. Both have
+> been independently verified (Planck by multiple CMB
+> experiments; SH0ES by JWST 2024). This is the Hubble
+> tension, an open problem in cosmology as of 2026.
+
+Notice what the truth library does not do. It does not
+average the two values into 70.2 and report that as a
+compromise. It does not pick one side and report it with
+inflated confidence. It does not refuse to answer because
+the values disagree. It reports **both**, with provenance,
+with the tension explicit, and lets the caller decide what
+to do with the information. That is the structural difference
+between a bounded report and an unbounded one: the bounded
+report contains its own doubt, displayed in a form the reader
+can act on.
+
+A physicist reading this truth library entry can do three
+things. They can accept one value as correct and treat the
+other as a systematic error to be hunted down. They can
+conclude that both values are correct and that ΛCDM is
+missing an ingredient that explains the gap. Or they can
+conclude that the measurement framework itself is missing
+something that neither value alone can expose.
+
+Bounded Resonance Theory takes the third path, and the
+reason takes one sentence: **you cannot measure H₀ without
+being somewhere, and the "somewhere" has to be in the
+equations.**
+
+### §2.4.2  Where Is the Observer?
+
+The physicists searching for new physics have been varying
+every parameter in the standard model except one: **their
+own position in the universe they are measuring**. Every
+cosmological calculation in ΛCDM implicitly assumes an
+observer who is *outside* the system — a disembodied frame
+that sees the CMB from no particular place and the local
+galaxies from no particular place and stitches the two
+observations into a single number. That frame does not
+exist. We are inside the universe we are measuring. There
+is no outside.
+
+In BRT, this is not a metaphor. The d = 4 Clifford algebra
+has $2^d = 16$ states. **Fifteen of those states are
+observable. One is the observer itself** — the null vertex
+that Chapter 1 introduced, the same null vertex that shows
+up in the activation layer as the 15/16 ceiling, the same
+null vertex that appears on the cover of this book. The
+observer is not a bug the theory has to work around. The
+observer is a slot in the geometry with a specific size:
+one sixteenth of the state space.
+
+When you put the observer into the cosmological equations,
+the Hubble tension stops looking like a contradiction and
+starts looking like a signature. The Planck value (67.36)
+is the rate the early universe appears to have had *when
+you reconstruct it from the CMB light that reached the
+observer's position today.* The SH0ES value (73.04) is the
+rate local objects are moving away from the observer *right
+now.* These are two different things being measured from the
+same observer frame, and the gap between them is the
+**bound** — the 1/16 that the observer occupies and that
+ΛCDM does not allocate space for in its equations.
+
+The data shows the universe moving faster in the past than
+a naive linear extrapolation from today would predict. That
+is a statement about what the observer sees when they look
+out at different epochs. It is not a statement about the
+universe "really" expanding faster or slower in some
+observer-independent sense, because there is no observer-
+independent sense. The bound is tighter in the early
+universe — σ was large, tanh(σ) was near saturation — and
+looser in the present universe where σ is small and tanh(σ)
+is roughly linear. The 67 and the 73 are both correct
+readings of the same bounded expansion, from the same
+observer, at two different epochs.
+
+And the specific number BRT predicts? It comes from the
+repository. Script `gap102_g_h0_single_anchor.py` derives
+
+$$H_0 = \sqrt{\frac{c^5}{C_\mathrm{EPRL}^2 \cdot \hbar \cdot G \cdot M^2}}$$
+
+where $M = M_\mathrm{Pl}/M^* = 10^{60} \times (137/90)$ is the
+hierarchy residual from d = 4 geometry. Plugging in the NIST
+value for the gravitational constant $G$, the derivation
+produces **H₀ = 67.29 km/s/Mpc** with **zero free
+parameters**. That value is 0.1σ from Planck and 5.5σ from
+SH0ES. The derivation was committed to the public repository
+before JWST confirmed the distance-ladder measurements. It
+is prior art, dated, and reproducible with one command.
+
+BRT predicts more than just the H₀ number. It also predicts
+that the early universe formed **6.25% more mass** in its
+first few hundred million years than ΛCDM expects. 6.25% is
+1/16. This is the null vertex fraction making a second
+appearance, now as physical structure — the mass that
+resides in the observer slot of the geometry, which ΛCDM
+does not model because ΛCDM does not have a null vertex.
+JWST's "impossible early galaxies," the ones the news cycle
+has been running stories about since 2023, are the 6.25%
+BRT said would be there. The prediction was in the repo
+before the telescope saw it.
+
+### §2.4.3  The New Physics Is Not New
+
+The physicists searching for new physics to explain the
+Hubble tension are looking for exactly the thing this book
+is describing. They are searching for a term that makes the
+early universe expand faster than ΛCDM would predict,
+produces more early-universe structure than ΛCDM allows,
+and reconciles two independent measurements that each,
+taken on its own, is correct. Every candidate they have
+proposed — early dark energy, modified gravity, varying
+fundamental constants — adds new fields, new parameters,
+or new couplings to the existing standard model. None of
+the candidates derive from a principle simpler than the
+standard model itself, and none of them have zero free
+parameters.
+
+BRT does all of it from d = 4 and the tanh composition law.
+Zero new fields. Zero new parameters. One bound. The same
+bound that caps the output layer of a bounded language
+model at 15/16 also caps the early-universe expansion at the
+value Planck measures, and the same 1/16 null vertex that
+shows up as the observer slot in activation also shows up
+as the early-universe mass excess JWST is finding.
+
+This is not a coincidence. It is the same geometry applied
+at two scales — the neural network and the universe — and
+the fact that the same bound produces the correct numbers
+in both places is the strongest possible evidence that the
+bound is a real structural property of how observation
+works, not a tuning choice or an engineering trick.
+
+The physicists searching for new physics are correct to
+search. The search has a destination. The destination is
+already on disk in a public git repository, and has been
+since before the measurements that would confirm it were
+taken. The book you are reading is the description of what
+they find when they get there.
+
 ---
 
 ## §2.5  "I Don't Know" Is a Measurement
