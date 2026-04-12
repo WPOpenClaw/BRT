@@ -230,6 +230,106 @@ of an empty envelope with a tamper-evident seal and a return
 address. The seal tells the recipient the envelope was opened.
 The contents were never inside.
 
+### §4.1c  The Enterprise Consequence — Internal Systems Go Dark
+
+The coffee-shop attack and the biProtocol fix have an
+enterprise-scale consequence that a corporate reader will see
+immediately.
+
+If the **only** external-facing surface of a bounded system is
+one SSL port, running one protocol (biProtocol), through one
+tunnel (Cloudflare or Tailscale), then everything behind that
+single port can be **completely disconnected from the
+internet.** The SQL databases, the Active Directory server, the
+internal APIs, the file shares, the legacy applications, the
+ERP system, the HR records, the financial ledgers — all of it
+runs on an internal network with **zero external connectivity.**
+Not firewalled. Not VPN'd. Not zero-trusted. Disconnected.
+Air-gapped. Physically unreachable from outside the building.
+
+The biProtocol gateway is the only bridge between inside and
+outside. The gateway accepts geometric claims from the
+external tunnel. It translates those claims into internal
+queries (SQL, API calls, file reads) on the internal network.
+It translates the internal responses back into geometric
+claims and sends them out through the tunnel. **The internal
+systems never see the internet. The internet never sees the
+internal systems.** The gateway is the 1/16 — the single
+observer point between two worlds that do not otherwise touch.
+
+**What this makes structurally impossible:**
+
+- **SQL injection.** The attacker sends a biProtocol packet
+  containing a geometric claim. The claim does not contain SQL.
+  The gateway translates the claim into SQL on the internal
+  side, but the attacker cannot influence the SQL because the
+  translation is on the air-gapped side of the boundary. The
+  attacker never sees SQL, never touches SQL, and cannot inject
+  SQL through a geometric claim because a geometric claim is
+  not SQL. SQL injection — the number-one web vulnerability for
+  twenty years running — is structurally eliminated by the
+  simple fact that the SQL server is not connected to the
+  internet.
+
+- **Ransomware.** The attacker needs to reach the file system
+  to encrypt it. The file system is on the internal network.
+  The internal network has no internet connectivity. The
+  biProtocol gateway does not accept executable code — it
+  accepts geometric claims. Ransomware cannot transit a
+  biProtocol gateway because ransomware is not a geometric
+  claim. The payload is rejected at the first byte by the
+  four-loop verification (§4.3): it fails EXISTENCE (not a
+  valid claim), fails UNIQUENESS (not interpretable as a
+  bounded packet), and never reaches NECESSITY or COMPLETENESS.
+
+- **Lateral movement.** Once inside a traditional corporate
+  network, an attacker moves laterally from system to system
+  using internal trust relationships. In a biMesh enterprise
+  deployment, lateral movement is bounded by the same
+  biProtocol that bounds external traffic — every internal
+  node communicates through biProtocol too, every packet is
+  chain-linked, every connection is four-loop-verified. A
+  compromised node cannot silently probe other nodes because
+  every probe is a geometric claim that either passes
+  verification or does not. The internal network is not a
+  flat trust domain; it is a mesh of bounded nodes, each
+  verifying every packet from every other node, using the
+  same architecture that verifies external traffic.
+
+- **Data exfiltration.** An attacker who has somehow reached
+  the internal network (physically, through a compromised
+  employee device, through supply-chain access) cannot
+  exfiltrate data through the biProtocol gateway because the
+  gateway only sends geometric claims outward. The claims do
+  not contain the raw internal data — they contain bounded
+  responses to bounded queries. Bulk-copying a database
+  through the gateway is structurally impossible because the
+  gateway does not support bulk transfer; it supports
+  claim-response pairs, each chain-linked, each
+  confidence-bounded, each logged in the solace chain.
+
+**Every major corporate data breach of the last decade** —
+Equifax (2017, 147M records), SolarWinds (2020, supply chain),
+Colonial Pipeline (2021, ransomware), MOVEit (2023, file
+transfer exploit) — happened because internal systems were
+reachable from external networks, either directly or through
+lateral movement from a compromised external-facing service.
+The bounded enterprise architecture makes the internal network
+**unreachable by construction.** Not unreachable because the
+firewall rules are correct (they can be misconfigured). Not
+unreachable because the VPN is properly locked down (VPNs are
+bypassed regularly). Unreachable because the physical network
+cable between the internal systems and the internet **does not
+exist.** The only cable that crosses the boundary carries
+biProtocol through one port via one tunnel, and biProtocol
+does not carry personal data, does not carry executable code,
+and does not carry SQL.
+
+**One port. One protocol. One tunnel. Everything else is
+dark.** That is the enterprise version of the same architecture
+this chapter has been describing at every other scale. The
+geometry is the security. The absence is the defence.
+
 ### §4.1b  biPay — The Card That Detects Its Own Clone
 
 The same chain mechanism that defeats session hijacking in

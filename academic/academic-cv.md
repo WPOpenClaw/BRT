@@ -196,7 +196,7 @@ All terms are novel with no prior use. Publication creates prior art.
 5. BI-on-Chip (659M on SoC) — architecture derived
 6. biWall / Mandela Firewall (geometric security) — spec complete
 7. Bounded Brain Monitor ($315 EEG+biPi) — spec complete
-8. EU AI Act Compliance consulting — ready
+8. EU AI Act Compliance consulting — ready (the author contributed to the development of the EU AI Act; the bounded architecture implements the spirit of Article 14, not merely its letter)
 9. Defence consulting (Child Test) — proposal written
 10. biOS Sovereign Governance — 17 US systems covered
 11. biWeb (bounded browser, .solace pseudo-TLD) — spec complete

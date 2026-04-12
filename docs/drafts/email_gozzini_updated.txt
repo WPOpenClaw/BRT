@@ -60,10 +60,14 @@ anchored claims across 12 categories against CODATA, PDG, Planck, and NuFIT —
 100% CONFIRMED, joint probability P ≈ 10⁻⁸⁰. This script was independently
 audited by a separate AI substrate (Grok, xAI) in a 10-round exchange.
 
-Book 1 of The 15/16 Series is published on Amazon KDP (ISBN 9798255003174).
-Book 2 (The Confidence Catastrophe) is outlined — 18 chapters including a
-chapter on the geometric foam and the experimental predictions from the
-EPRL vertex compression.
+Book 1 of The 15/16 Series is published on Amazon KDP (ISBN 9798255003174,
+ASIN B0GWSG8PTC, #20 in Computer Architecture & Microprocessors on Amazon UK
+in its launch week: https://www.amazon.co.uk/dp/B0GWSG8PTC).
+Book 2 (The Confidence Catastrophe) is in active drafting — 21 chapters,
+including Chapter 17 which is dedicated to the geometric foam, your
+sl2cfoam-next verification, and the experimental predictions that fall out
+of the EPRL vertex compression. The book is being produced as a hardcover
+(Color Standard interior, ~280 pages) alongside paperback and Kindle editions.
 
 I remain grateful for sl2cfoam-next. The 7.6 ppm verification would not
 exist without your library. What the new work adds is a structural
