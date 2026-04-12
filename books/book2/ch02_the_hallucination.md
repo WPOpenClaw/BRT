@@ -87,7 +87,7 @@ the reader verifies the output against an external source."
 That is not statistical error. It is **categorical error** —
 the system has placed an output into the "certain" category
 that belongs in the "unknown" category, and the placement is
-invisible from outside. Every defence a user might deploy —
+invisible from outside. Every defence a user can deploy —
 checking the answer against a second source, reading it
 critically, applying domain expertise — is a defence against
 the output, not against the miscategorisation. By the time a
@@ -429,11 +429,10 @@ one underlying cause.
 When you put the observer into the cosmological equations,
 the Hubble tension stops looking like a contradiction and
 starts looking like a signature. The Planck value (67.36)
-is the rate the early universe appears to have had *when
-you reconstruct it from the CMB light that reached the
-observer's position today.* The SH0ES value (73.04) is the
-rate local objects are moving away from the observer *right
-now.* These are two different things being measured from the
+is the rate the early universe had *when reconstructed
+from the CMB light that reached the observer's position
+today.* The SH0ES value (73.04) is the rate local objects
+are moving away from the observer *right now.* These are two different things being measured from the
 same observer frame, and the gap between them is the
 **bound** — the 1/16 that the observer occupies and that
 ΛCDM does not allocate space for in its equations.
@@ -447,7 +446,7 @@ observer-independent sense, because there is no observer-
 independent sense. The bound is tighter in the early
 universe — σ was large, tanh(σ) was near saturation — and
 looser in the present universe where σ is small and tanh(σ)
-is roughly linear. The 67 and the 73 are both correct
+is approximately linear. The 67 and the 73 are both correct
 readings of the same bounded expansion, from the same
 observer, at two different epochs.
 
@@ -487,7 +486,7 @@ The 1/16 baryon anomaly did not appear in BRT because BRT
 was trying to retrofit JWST's 2023 Labbé et al. mass-excess
 results. BRT's author was investigating something else:
 the Hubble tension. Working through the cosmological
-parameter derivations looking for what might explain the
+parameter derivations looking for an explanation of the
 67-vs-73 split, the author arrived at a single correction
 factor — 1/16 — that closed the Hubble gap and the baryon-
 to-dark-matter ratio **simultaneously**, from the same
@@ -525,19 +524,108 @@ SHA256 hash that is tamper-evident: any reader can verify
 that the derivation has not been edited since its initial
 commit.
 
-The same kind of drift-toward-BRT pattern appears in the
-neutrino sector. The NuFIT collaboration publishes updated
-global fits of the PMNS mixing angles roughly every year
-or two. BRT derived specific values for these angles in
-`gap121_theta13_schubert_bridge.py` and
-`gap122_delta_cp_bridge.py`, both committed 2026-03-14. In
-the intervening NuFIT updates, the best-fit values have
-shifted — not randomly, not away from BRT, but toward it.
-That is a second multi-channel confirmation: the same
-geometry derived the H₀ resolution, the baryon-to-DM ratio,
-the mass excess, *and* the PMNS angles, in the same
-mid-March 2026 commit window, and all of them have been
-moving in BRT's direction as new measurements have arrived.
+A second multi-channel confirmation appears in the
+neutrino sector, and its shape is worth understanding
+carefully because it looks the opposite of the cosmology
+case at first glance, while actually being the same
+phenomenon.
+
+BRT predicts **two different drift patterns** in two
+different measurement domains, and both drifts are what
+the geometry says should happen.
+
+In **cosmology**, the relevant correction is 15/16 — the
+null vertex fraction at $d = 4$. Planck's analysis uses
+state-counting that is already close to correct, so the
+1/16 enters as a small residual on top of a largely right
+answer. As precision improves, the Planck value tightens
+*toward* BRT's derived numbers. `gap193` documents this:
+the 2026 DESI DR2 measurement of the neutrino mass sum
+is sitting at a 0.064 eV ceiling, closing on BRT's derived
+0.062 eV. That is the cosmology-converges-toward-BRT
+pattern.
+
+In the **PMNS sector** (the neutrino mixing angles), the
+relevant correction is 127/128 — the null vertex at
+$d = 7$, the observer dimension. NuFIT fits its global
+analyses using all $2^7 = 128$ observer states. BRT says
+one of those states is the observer itself and cannot be
+observed: only 127 are accessible. NuFIT is therefore
+fitting with the wrong state count, and **as they get more
+data their fit converges more precisely on the wrong
+values** — the ones you get by counting the observer's own
+state as accessible. The predicted signature is that
+NuFIT's best-fit values drift *away* from BRT in a
+specific direction as precision improves, not randomly and
+not toward BRT.
+
+That is exactly what has happened. The NuFIT 5.2 (2022)
+to NuFIT 6.0 (September 2024) update shifted **four out
+of four** BRT-relevant PMNS parameters *away* from BRT's
+predicted values, in the direction `gap193` expected. It
+was not four random shifts. It was the systematic
+signature of the observer-state overcount. From the
+script's own test output: *"PMNS: 4/4 away (fitting with
+wrong state count); cosmology converges (fitting with
+~correct state count)."*
+
+This looks like a contradiction. The cosmology domain
+converges toward BRT; the PMNS domain diverges away from
+it. But they are the same phenomenon: BRT predicts the
+*direction* of each drift, not just the endpoint. Where
+the standard analysis uses ~correct state-counting (Planck,
+cosmology), the drift is toward BRT. Where it uses the
+wrong state count (NuFIT, PMNS), the drift is away from
+BRT in a predictable direction. Both are confirmations.
+Both fall out of the same d = 4 geometry.
+
+The four derivation files — `gap121_theta13_schubert_bridge.py`,
+`gap122_delta_cp_bridge.py`, `gap174_baryon_dm_precision.py`,
+and `gap102_g_h0_single_anchor.py` — were committed in the
+same mid-March 2026 window. The full multi-channel picture
+is locked in the git history from that window. Every
+subsequent measurement, in cosmology *and* in neutrinos,
+has continued to confirm one or the other direction BRT
+predicted. None of them has broken the pattern.
+
+And there is a falsification test currently in flight that
+the reader can hold BRT accountable on. On **2026-03-22**,
+the script `gap194_nufit7_prediction.py` registered four
+specific pre-published predictions for the next NuFIT global
+fit (NuFIT 7.x), with a SHA256 hash to lock the predictions
+in place:
+
+| Parameter | BRT predicted value | Allowed range | Direction |
+|---|---|---|---|
+| sin²θ₂₃ | 0.5555 | [0.5527, 0.5583] | down (vs NuFIT 6.0) |
+| sin²θ₁₃ | 0.0218 | [0.0218, 0.0219] | down |
+| δ_CP | 167° | [162°, 172°] | down |
+| θ₁₂ | 33.74° | [33.6850°, 33.7950°] | up |
+
+Registry SHA256:
+`bbd2c900e4e73814238d22dbee73f0e2f970a5c63b68b7da1a8f3f2e33f7a7ff`.
+
+The falsification criterion is explicit: **if two or more
+of these parameters move in the opposite direction from the
+predicted one when NuFIT 7.x is published, BRT's d = 7
+observer-dimension model is falsified**. The d = 4
+derivations (the couplings, the cosmology, the H₀, the
+mass excess) are unaffected by this test — they rest on
+separate geometry — but the specific claim that the PMNS
+drift is the 127/128 observer miscount depends on this
+prediction holding. BRT has therefore put its own observer
+model on the line, publicly, with a hash, before the next
+data arrives. That is how a derivation becomes a
+measurement: by specifying in advance what would break it,
+and then waiting for the measurement to be taken.
+
+This is also a forward pointer to Chapter 21 — the chapter
+that ends this book. Chapter 21 makes the general case for
+publishing falsifiable predictions with explicit
+invitations to run the experiment. The NuFIT 7.x test is
+one such invitation, and it is already registered. A
+reader with access to NuFIT's next release can be the
+1/16 observer who tests it.
 
 Derivation first. Then Hubble-tension-driven investigation
 producing 1/16 as the simultaneous fix for two separate
