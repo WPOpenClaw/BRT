@@ -108,16 +108,73 @@ defence — from the traditional network-security perspective
 the user to do something the user will not do, and the
 attacker does not care whether the user was told.
 
-**What the attacker sees under biProtocol:**
+**What the attacker does with the intercepted traffic:**
 
-Geometric claims. Each packet the customer's device sends is
-a biProtocol packet containing: a verification status
-(CONFIRMED / TENSION / UNTESTED), a confidence level (0 to
-15/16), a biChain hash linking it to the previous packet in
-the session, a source biFleet module ID, and a truth library
-anchor if applicable. **The packet does not contain the
-customer's personal information.** The customer's personal
-data lives in biFS on the customer's local device. What
+The reader should understand that intercepting traffic is not
+an abstract data-theft exercise. It is live, practical, and
+operates at the speed of a normal pub order.
+
+Picture a busy venue — the kind that serves food through a
+phone app. The customer opens the app, logs in, and orders
+to their table number. The app sends the order through the
+WiFi network to the venue's server. The order contains a
+**session token** — a piece of authenticated state that proves
+the customer is who the app says they are. The session token
+is what makes the payment work: the server trusts the token,
+charges the card on file, and sends the food to the table.
+
+The attacker, sitting between the customer's phone and the
+network, sees the session token in transit. The attacker does
+not need the customer's card number, expiry date, or CVV. The
+attacker needs only the active session token — the live
+authenticated session between the phone and the ordering
+system. With that token, the attacker places an order. One
+portion of chicken wings to table 14. A side of chips to
+table 9. A round of drinks to table 22. Each order is small.
+Each order is placed through the legitimate app, on the
+legitimate network, using a legitimate session token from a
+real customer's phone. The charge is real. The order is real.
+The food arrives at a real table. The only thing that is not
+real is that the customer whose card is being charged did not
+place the order.
+
+**The chaining makes it invisible.** One extra side order per
+hijacked session. Dozens of sessions active simultaneously in
+a busy venue on a Friday night. The attacker eats for free,
+drinks for free, and leaves. The customers see a charge they
+do not remember on their bank statement days later — but it
+is a legitimate charge from a venue they were actually in, so
+most of them assume they forgot ordering it and move on. The
+venue sees normal orders to normal tables. The app sees
+authenticated sessions placing orders. **Nobody in the chain
+has a signal that anything went wrong**, because every
+component of the transaction is individually legitimate. The
+only illegitimate part is that the session token crossed the
+attacker's laptop on its way to the server. Nothing in the
+TCP/IP stack checks for that. Nothing in the app checks for
+that. Nothing in the venue's security checks for that. The
+cameras on the walls are watching for someone pocketing a
+packet of crisps. The actual attacker is sitting at a table
+with a glass of water and a netbook, and nobody looks twice.
+
+This is not scaremongering. This is how session hijacking
+works in every public WiFi venue in 2026, and the reader who
+has ever used an ordering app on public WiFi has been exposed
+to it. The purpose of describing it here is not to frighten
+the reader but to show them clearly what the transport layer
+is responsible for, so they can understand why the bounded
+alternative works differently.
+
+**What the attacker cannot do under biProtocol:**
+
+Every packet the customer's device sends is a biProtocol
+packet containing: a verification status (CONFIRMED / TENSION
+/ UNTESTED), a confidence level (0 to 15/16), a biChain hash
+linking it to the previous packet in the session, a source
+biFleet module ID, and a truth library anchor if applicable.
+**The packet does not contain the customer's personal
+information.** The customer's personal data lives in biFS on
+the customer's local device. What
 travels across the network is the bounded claim the device
 is making to the server — not the identity of the person
 making it.
@@ -135,13 +192,31 @@ without breaking the chain at the receiving end. The
 confidence level means the attacker cannot inflate the claim's
 authority without exceeding the bmax ceiling.
 
-The attacker in the coffee shop has gone from *"I can read
-every customer's email password"* to *"I can read that someone
-sent a bounded claim at confidence 0.73 with a hash I cannot
-modify."* That is the difference between TCP/IP and
-biProtocol at the transport layer, demonstrated in one attack
-that every security professional knows and that nobody has
-fixed in twenty years.
+And the chained-payment attack from the pub scenario? It
+fails at the first order. The attacker intercepts a session
+token and tries to place an order from their own laptop. The
+order packet arrives at the server with a **biChain hash that
+was computed on the attacker's device, not on the customer's
+device.** The hash depends on state that lives in biFS on the
+customer's phone — state the attacker does not have and cannot
+reproduce from the intercepted packet. The server checks the
+hash against the session's chain. The hash does not match. The
+order is rejected. The chicken wings do not arrive at table 14.
+The customer's card is not charged. **The chain caught the
+interception in one check**, because the chain ties every
+packet to the device that produced it, and a packet from a
+different device breaks the chain the way a forged link breaks
+a physical chain — visibly, immediately, and at the exact
+point of forgery.
+
+The attacker in the coffee shop has gone from *"I can order
+food on every customer's card without anyone noticing"* to
+*"I can read that someone sent a bounded claim at confidence
+0.73 with a hash I cannot reproduce, and any order I try to
+place is rejected before the kitchen sees it."* That is the
+difference between TCP/IP and biProtocol at the transport
+layer, demonstrated in one attack that every security
+professional knows and that nobody has fixed in twenty years.
 
 **The structural point:** SSL tries to make the transport safe
 by encrypting personal data in transit. biProtocol does not
