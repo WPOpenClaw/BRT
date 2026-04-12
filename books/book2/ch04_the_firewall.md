@@ -54,6 +54,107 @@ bolted on top of it. biProtocol is to TCP/IP what bmax is to
 softmax: the same structural role, with the bound inside rather
 than the bound absent.
 
+### §4.1a  The Coffee Shop Attack That Still Works in 2026
+
+Here is a practical example of why the transport layer matters.
+As of the date this book was written, the following attack
+works in every public WiFi venue in the United Kingdom — every
+Wetherspoons, every Costa, every hotel lobby, every airport
+lounge — and it has not been patched.
+
+The attacker sits down with a laptop containing two wireless
+network cards. One card connects to the venue's real public
+WiFi network. The other card is configured as an access point
+with **the same network name** as the real one. The attacker
+then sends deauthentication packets — unauthenticated WiFi
+management frames that the 802.11 protocol does not encrypt or
+verify — to every device in range. Every customer's phone and
+laptop receives the deauth frame, disconnects from the real
+network, and automatically reconnects to the strongest signal
+with the matching name. The strongest signal is now the
+attacker's access point, because it is two metres away on the
+same table.
+
+From that moment, every byte of every customer's internet
+traffic flows through the attacker's laptop. The attacker is
+the network. The customer does not know. The venue does not
+know. The attack takes less than sixty seconds to set up using
+tools freely available in Kali Linux, and it requires no
+special hardware beyond a laptop and two commodity WiFi
+adapters.
+
+**What the attacker sees under TCP/IP:**
+
+Every HTTP request in plaintext. Every DNS query in plaintext.
+Every app that does not use certificate-pinned HTTPS — and
+many apps do not, or fall back to HTTP on redirect — sends
+its payload through the attacker's machine unencrypted. The
+Wetherspoons app. The Costa loyalty card. Payment tokens.
+Session cookies. Login credentials for any service that has
+not implemented HSTS with preloading. **All of this is visible
+to the attacker before any SSL handshake occurs**, because
+the SSL handshake happens between the customer's device and
+the destination server, and the attacker is sitting between
+the two, forwarding traffic and reading it as it passes.
+
+This is not theoretical. This is a well-documented attack
+class (Evil Twin / MitM) that has been known since the early
+2000s, that WPA3's Protected Management Frames were supposed
+to address, and that remains effective in 2026 because most
+public WiFi networks still use WPA2 or run open (no
+encryption). The tools are free. The attack is trivial. The
+defence — from the traditional network-security perspective
+— is "use a VPN," which is a pamphlet-layer fix: it tells
+the user to do something the user will not do, and the
+attacker does not care whether the user was told.
+
+**What the attacker sees under biProtocol:**
+
+Geometric claims. Each packet the customer's device sends is
+a biProtocol packet containing: a verification status
+(CONFIRMED / TENSION / UNTESTED), a confidence level (0 to
+15/16), a biChain hash linking it to the previous packet in
+the session, a source biFleet module ID, and a truth library
+anchor if applicable. **The packet does not contain the
+customer's personal information.** The customer's personal
+data lives in biFS on the customer's local device. What
+travels across the network is the bounded claim the device
+is making to the server — not the identity of the person
+making it.
+
+The attacker intercepts the packet. The attacker sees: a
+verification status, a confidence float, a SHA256 hash, a
+module ID, and an anchor reference. The attacker does not see:
+a name, an email address, a payment token, a session cookie,
+a login credential, or any personally identifiable
+information. The attacker can read the geometric claim. The
+attacker cannot use it to impersonate the customer, because
+the claim is not the customer — the claim is the claim. The
+biChain hash means the attacker cannot modify the packet
+without breaking the chain at the receiving end. The
+confidence level means the attacker cannot inflate the claim's
+authority without exceeding the bmax ceiling.
+
+The attacker in the coffee shop has gone from *"I can read
+every customer's email password"* to *"I can read that someone
+sent a bounded claim at confidence 0.73 with a hash I cannot
+modify."* That is the difference between TCP/IP and
+biProtocol at the transport layer, demonstrated in one attack
+that every security professional knows and that nobody has
+fixed in twenty years.
+
+**The structural point:** SSL tries to make the transport safe
+by encrypting personal data in transit. biProtocol does not
+encrypt personal data in transit. **biProtocol does not
+transport personal data in the first place.** The personal
+data stays on the device. The geometric claim travels. The
+distinction is not "better encryption." It is "nothing worth
+stealing in the packet." A MitM attacker who intercepts
+biProtocol traffic is intercepting the mathematical equivalent
+of an empty envelope with a tamper-evident seal and a return
+address. The seal tells the recipient the envelope was opened.
+The contents were never inside.
+
 This means the bounded system needs a different kind of
 firewall. Not one that inspects packets. One that **verifies
 the geometry** — that checks, on every network event, whether
@@ -351,7 +452,7 @@ than a silicon fix.
   that Chapter 5 will expand on, referenced here for the
   T9 (microarchitectural persistence) tier.
 
-### Chapter 4 figure
+### Chapter 4 figures
 
 **Figure 4.1 — The Mirror Defence.** A simple diagram with
 three elements. On the left, an arrow labelled **"attacker
@@ -364,6 +465,23 @@ contained, logged, no retaliation."** The figure
 communicates the entire Mandela principle in one visual
 gesture: the probe enters, the probe is reflected, the
 system remains unchanged. No caption text inside the figure.
+
+**Figure 4.2 — The Empty Envelope.** Split panel. Left side:
+a traditional TCP/IP packet shown as a sealed envelope with
+visible contents — a login credential, a payment token, a
+session cookie, readable through the paper. An attacker's
+hand reaching toward it from below. The envelope is labelled
+**"TCP/IP: personal data inside."** Right side: a biProtocol
+packet shown as a sealed envelope with a tamper-evident wax
+seal and a return-address hash, but the envelope is
+**visibly empty** — transparent, nothing inside except a
+small card reading **"bounded claim, confidence 0.73,
+SHA256: a9f3..."** The same attacker's hand is reaching
+toward it, but the hand is open and empty — there is nothing
+to take. The envelope is labelled **"biProtocol: the data
+was never inside."** Between the two panels, a single line:
+**"Same coffee shop. Same attacker. Different transport."**
+No caption text inside the figure.
 
 ---
 

@@ -136,6 +136,41 @@ inference 15/16 / "I don't know").
   is not a product logo, it is a historical acknowledgment.
 - Style: respectful monochrome portrait, no product association
 
+**Concept image 4.3 — The Empty Envelope (coffee shop MitM)**
+- Subject: split panel. Left: a traditional TCP/IP packet as a
+  sealed envelope with personal data visible through the paper —
+  a login credential, a payment token, a session cookie — with
+  an attacker's hand reaching toward it from below. Labelled
+  "TCP/IP: personal data inside." Right: a biProtocol packet as
+  a sealed envelope with a tamper-evident wax seal and a hash
+  return address, but visibly empty — transparent, nothing inside
+  except a small card reading "bounded claim, confidence 0.73,
+  SHA256: a9f3..." The same attacker's hand reaching toward it,
+  open and empty — nothing to take. Labelled "biProtocol: the
+  data was never inside." Between the two panels a single line:
+  "Same coffee shop. Same attacker. Different transport."
+- Style: clean split-panel illustration, warm tones for the
+  TCP/IP side (danger), cool blue for the biProtocol side
+  (bounded), same attacker silhouette in both panels
+- Purpose: the MitM attack from §4.1a made visual. The reader
+  sees immediately that the difference is not better encryption
+  but an empty packet. You cannot steal what was never sent.
+- Grok prompt starter: "split panel illustration, left side
+  shows a sealed paper envelope with visible contents inside
+  (text reading LOGIN and PASSWORD visible through the paper),
+  a shadowy hand reaching toward it from below, warm orange
+  tint suggesting danger, right side shows the same style
+  envelope but completely transparent and empty inside except
+  for a tiny card with a hash number, a wax seal on the flap,
+  the same shadowy hand reaching but open and empty, cool blue
+  tint suggesting safety, between the two panels a thin line
+  with text 'Same coffee shop. Same attacker. Different
+  transport.' Clean illustration style, no photographs, no
+  caption text inside the image"
+- **Priority: Tier 1** — this image is the most accessible
+  security concept in the book. Every reader has used public
+  WiFi. This figure makes the argument in two seconds.
+
 ## Chapter 5 — The Hardware
 
 **Computed figure:** four-layer vulnerability stack.
