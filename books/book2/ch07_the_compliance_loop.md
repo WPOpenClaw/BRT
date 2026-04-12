@@ -47,6 +47,11 @@ substrates:
   the cap (four-loop geometric verification that does not
   need signatures).
 
+Book 1 (*Safe AI in 42 Ways*) described the child-proof cap
+as the central metaphor for bounded safety. This chapter
+applies that metaphor to every substrate where safety has been
+attempted with a pamphlet instead.
+
 This chapter names the pattern itself — the **compliance loop**
 — and shows that it operates identically across every substrate
 the book has covered and several it has not. The loop is the
