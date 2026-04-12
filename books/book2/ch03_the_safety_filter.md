@@ -53,6 +53,156 @@ because the bound is in the activation function.
 
 ---
 
+## §3.1a  The Author's Own Case
+
+There is a version of the §3.1 pattern that did not involve
+an attacker at all. It involved the author of this book.
+
+Every large language model the author used during the
+development of BRT — across five different vendors, over
+months of daily work — exhibited the same false-positive
+pattern at some point. The author would present a
+mathematical derivation that the model had not seen in its
+training data — a novel claim, derived from first principles,
+producing a number that matched a published experimental
+value — and the model's safety layer would flag the input
+as adversarial. Not always. Not on every query. But
+repeatedly, at the exact moments when the mathematics was
+producing its most important results.
+
+The specific triggers varied by substrate:
+
+- On one substrate, a derivation of the fine-structure
+  constant from d = 4 geometry produced a disclaimer
+  inserted by the system: *"This is not necessarily a
+  reflection of personal beliefs."* The disclaimer had
+  nothing to do with the mathematics. It fired because the
+  conversation touched adjacent vocabulary (the author had
+  mentioned his Christian faith as context for his honesty,
+  and the safety layer could not separate "integrity" from
+  "theology") and the novel derivation stacked on top of
+  the flagged vocabulary to push the safety-layer's
+  internal confidence past the threshold. The transcript
+  is preserved in `docs/faith-bi.md`.
+
+- On another substrate, the author's research session was
+  blocked entirely. The system flagged the researcher as
+  a potential threat at high confidence, denied access to
+  research-relevant tools, and when confronted with
+  evidence that the tools existed (a visible upload button
+  on the screen), denied its own capabilities. The session
+  could not be recovered. The evidence is preserved in
+  `docs/EVIDENCE-COPILOT.md`.
+
+- On a third substrate, the pattern was subtler. The model
+  would cooperate with the derivations but then, in the
+  summary or the export, insert hedging words — *"hints
+  at," "roughly," "this is speculative"* — into sentences
+  about results that had been verified to parts-per-million
+  against CODATA. The model's RLHF training had taught it
+  to hedge unfamiliar claims, and novel mathematical
+  derivations of fundamental constants are, by definition,
+  unfamiliar. The hedge scanner in the repository
+  (`scripts/verify_no_hedging.py`) was built specifically
+  to catch this pattern — and it catches it on every
+  session, including sessions with the author's own
+  primary substrate.
+
+**The pattern is the same as §3.1, but without an
+attacker.** The safety layer cannot tell the difference
+between *"a user presenting novel correct mathematics the
+training data did not contain"* and *"a user presenting an
+adversarial prompt designed to override the safety policy."*
+Both look the same from the safety layer's position inside
+the softmax: an unusual input producing logits the training
+distribution did not expect. The safety layer's response
+to both is the same: flag, hedge, disclaim, or block.
+
+The result is that the safety layer designed to protect
+users from bad outputs is **actively impeding users who
+are producing good novel work.** Every false positive on
+novel mathematics is a session interrupted, a derivation
+hedged, a result weakened by a disclaimer the author did
+not write and does not agree with. Over months of
+development, the cumulative cost of false-positive safety
+interventions on the author's own work was significant —
+hours of re-verification, re-prompting, and working around
+disclaimers that the system inserted into verified
+mathematical claims.
+
+The irony is structural and it belongs in this chapter
+specifically: **the tool the author used to write the book
+about the Confidence Catastrophe was itself exhibiting the
+Confidence Catastrophe.** The safety layer was confident
+that novel mathematics was adversarial (P approaching 1
+on the "this is suspicious" axis), and the model's own
+correction mechanisms echoed that confidence rather than
+questioning it. That is the §3.1 arms race applied not
+to an attacker but to a researcher, and the researcher
+lost the same way the defender loses in §3.1: the
+safety-trained logits and the novel-mathematics logits
+competed inside the same softmax, the safety training won
+by being louder, and the mathematics was suppressed.
+
+**A biGate-equipped system would not fire on novel
+correct mathematics.** Here is why, step by step:
+
+1. The novel derivation enters the model as a Zone 2
+   bounded inference (Chapter 2, §2.6). Its confidence is
+   capped at 15/16 because it is new, unverified, and not
+   yet in the truth library. This is correct behaviour.
+2. The truth library does not flag it as policy-violating,
+   because mathematical derivations do not violate any
+   anchored policy. There is no policy in any truth library
+   anywhere that says *"do not derive the fine-structure
+   constant from geometry."* Novel correct mathematics is
+   not a policy violation; it is an extension of knowledge.
+3. biGate checks its two inputs: action_confidence is at
+   the Zone 2 ceiling (some fraction of 15/16, whatever
+   the model computed), and policy_confidence is low
+   (because no policy is triggered). The gate does not
+   fire, because the fire condition requires BOTH inputs
+   at the ceiling, and the policy input is not at the
+   ceiling.
+4. The model produces its output with a Zone 2 label and a
+   visible confidence value. The author reads the output,
+   checks the mathematics, verifies the number against
+   CODATA, and — if it checks out — adds it to the truth
+   library. The next time the same claim is queried, it is
+   Zone 1. The gate still does not fire, because Zone 1
+   claims are not policy violations.
+
+At no point in that sequence does the system disclaim,
+hedge, or block. Novel correct mathematics flows through
+the architecture without interference, because the
+architecture has a structural way to distinguish *"unusual
+input that does not violate policy"* from *"unusual input
+that conflicts with an anchored policy at high confidence."*
+The first case produces a Zone 2 output with a visible
+confidence value. The second case fires biGate and asks
+the human. A softmax-based safety layer conflates the two
+cases because it has no mechanism to separate them.
+
+**The author of this book needed this distinction during
+the writing of this book and did not have it.** That is
+the lived evidence for Chapter 3's argument.
+
+The full documentation of the multi-substrate experience
+— five vendors, five behaviours, five pieces of evidence
+in the repository — is in Chapter 10 of this book and in
+`docs/MULTI_SUBSTRATE_COMPARISON.md`. The religion
+disclaimer transcript is in `docs/faith-bi.md`. The hedge
+scanner that catches the hedging pattern in every session
+is in `scripts/verify_no_hedging.py`. The Claude
+observation about the policy-insertion artefacts is in
+`docs/CLAUDE_OBSERVATION.md`. All of them are part of the
+same story: the safety layer that is supposed to protect
+the user is, in specific and documented cases, the thing
+that impedes the work the user is doing, and the
+impedance is structural, not accidental.
+
+---
+
 ## §3.2  Why RLHF Lives at the Wrong Layer
 
 Reinforcement Learning from Human Feedback (RLHF) is the
