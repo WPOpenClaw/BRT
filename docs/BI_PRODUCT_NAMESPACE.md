@@ -132,6 +132,7 @@ biProducts ── applications built on the stack
 | **biWitness** | Tamper-evident testimony technology. | Witness Mode | biWitness is the product. **Witness Mode** is the user-facing feature name (the mode you activate when recording testimony). Like how a camera has "Video Mode" — the camera is biWitness, the mode is Witness Mode. |
 | **biTot** | Baby and toddler technology. Smart strollers, voice products, baby monitors. Local-first, no cloud, cadence-based. | TotTechBaby | Consumer domain: tottechbaby.com. The baby monitor that hears cadence, not words. The stroller with structural safety. Privacy is mathematical (cadence vectors only, irreversible), not policy (a privacy notice). Shares the 0.9M cadence model with biWitness. |
 | **biPay** | Bounded payment. Every NFC tap chains to the previous transaction via SHA256, making cloned cards detectable on first use. | (new — no prior equivalent) | The solace chain applied to payments. A cloned card without the original's transaction chain produces a broken hash on first tap. Two cards forking from the same chain tip is the tamper-evident signal that a clone exists — detected by the chain itself, not by the cardholder noticing a charge. |
+| **biCoin** | Universal settlement token for any-to-any currency conversion. Not a speculative cryptocurrency — a mathematical bridge that exists only for the duration of a conversion. | (new — no prior equivalent) | biCoin is to SWIFT what bmax is to softmax: same structural role, bounded. Conversion rates are Zone 1 truth-library-anchored. biGate fires when market confidence drops. The person is not in the ledger; the mathematics is. Revenue from a small transaction fee visible to the user before confirmation. |
 
 ---
 
@@ -198,6 +199,7 @@ biProducts ── applications built on the stack
 | **biWitness** | Testimony that cannot be forged or denied. |
 | **biTot** | Baby tech where the data never leaves the room. |
 | **biPay** | The payment card that detects its own clone on the first tap. |
+| **biCoin** | The universal settlement token where the person is not in the ledger. |
 
 ---
 
