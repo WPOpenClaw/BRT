@@ -288,6 +288,23 @@
   characters below the seal in slate, flat vector, 256x256
   rounded square"
 
+### `biCoin` — universal settlement token
+- **Concept:** a coin shape (circle) with the bi-prefix
+  typography inside and a small bidirectional arrow (↔)
+  cutting through the centre horizontally, representing
+  "any-to-any conversion." The coin is NOT gold (that is
+  Bitcoin's colour). The coin is cool blue with a slate
+  arrow — bounded, not precious.
+- **Colour:** cool blue coin + slate arrow
+- **Use:** biCoin product pages, the financial stack chapter,
+  any reference to bounded settlement or currency conversion
+- **Grok prompt:** "minimalist logo icon, a circular coin
+  shape with the letters 'bi' centred inside in a clean
+  sans-serif, a small horizontal bidirectional arrow cutting
+  through the centre of the coin, cool blue coin with slate
+  arrow, flat vector, 256x256 rounded square, NOT gold colour,
+  no text outside the coin"
+
 ### `biPay` — chain-linked contactless payments
 - **Concept:** the standard contactless-payment symbol (four
   curved lines radiating from a point) with a small chain link
