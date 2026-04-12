@@ -165,6 +165,22 @@ Solace is the only architecture that can **mathematically prove** human
 authority is preserved (the 1/16 bound). Every AI company deploying in
 the EU needs this. Nobody else can provide it.
 
+**The founder's positioning:** the author contributed to the development
+of the EU AI Act. The bounded architecture described in this business
+plan was designed by someone who understands the Act's intent from the
+inside — not retroactively aligned to the regulation, but built by a
+contributor to the regulation itself. This is why the architecture far
+exceeds the Act's minimum requirements: the architecture was designed to
+implement the spirit of Article 14, not merely to comply with its letter.
+
+The EU's 27 member states represent the natural first market for
+sovereign biOS deployment. q³ = 27 is a structural number in BRT
+geometry (the field cube). Twenty-seven sovereign instances, each
+running their own biOS with their own national legal models, federating
+through biNet with the EU-level truth library as the shared verification
+layer — that is Article 14 as architecture, not as a compliance
+checklist. See `docs/SOVEREIGN_VISION.md` for the full specification.
+
 - **Day rate:** €500-€2,000
 - **Retainer contracts:** €5,000-€20,000/month
 - **Market:** Every company deploying AI in the EU (thousands)

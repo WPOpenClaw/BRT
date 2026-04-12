@@ -198,6 +198,38 @@ world to build.
 
 ---
 
+## The EU as first market — 27 sovereign instances
+
+The EU has 27 member states. q³ = 27 in BRT geometry (the field
+cube). Twenty-seven sovereign instances, one geometric standard.
+
+**The author contributed to the development of the EU AI Act.**
+The bounded architecture in this document was designed by
+someone who understands the Act's intent from the inside. The
+architecture does not retroactively comply with the regulation
+— it was built by a contributor to the regulation itself. This
+is why the architecture far exceeds the Act's minimum
+requirements: it implements the spirit of Article 14 (human
+oversight), not merely its letter.
+
+The EU is the natural first market because:
+
+1. **27 nations = the right scale** for validating federation
+2. **The EU AI Act already requires** what biOS already does
+   (human oversight = the 1/16 observer gate = biGate)
+3. **GDPR is already the privacy standard** — biProtocol's
+   "personal data stays on the device" is GDPR by construction
+4. **MiCA is already the crypto framework** — biCoin operates
+   within MiCA's existing settlement-token categories
+5. **The digital sovereignty conversation is already happening**
+   — the EU has been discussing technological sovereignty for
+   years. biOS is the implementation of that conversation:
+   sovereign instances, sovereign hardware, sovereign control,
+   open-source architecture
+6. **q³ = 27** — the geometry knew
+
+---
+
 ## Stu's framing (verbatim, for the record)
 
 > *"When you look at every user globally using bounded tech over
