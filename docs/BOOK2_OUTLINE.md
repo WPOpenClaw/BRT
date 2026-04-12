@@ -638,14 +638,32 @@ confidently and have no doubt mechanism.
 powered. NFC knowledge cards. Bounded curriculum. The AI tutor
 that says "I don't know, let's find out together."
 
+**The fleet-as-safety principle (from Ch 7 §7.5a):**
+
+A biPi for a child deploys ONLY the education modules. No
+erotica model. No weapons model. No unrestricted search model.
+The child cannot encounter content that does not exist in the
+fleet inventory. The safety is not a filter the child has to
+not-bypass — it is the absence of the thing the filter would
+have been guarding against. You cannot jailbreak an empty slot.
+
+A parent buying a biPi for their child is buying a device with
+a specific fleet inventory. The fleet inventory is printed on
+the box the way ingredients are printed on food. The parent
+reads the fleet list the way they read a cereal box — not a
+47-page EULA, not a cookie banner, not a "we are watching you"
+leaflet. A list of models. Present or absent. That is the whole
+safety story, and a parent can understand it in ten seconds.
+
 **Source docs:**
 - `docs/BI_EDUCATION_IMPLEMENTATION.md`
 - `docs/BIPI_USE_CASES.md`
+- Chapter 7 §7.5a ("The Model IS the Policy")
 
 **Figure:** The BiPi device concept — simple diagram showing the
 board, the solar panel, the NFC card, and the Knowledge Binder.
 
-**Chapter file:** `books/book2/ch10_the_education_gap.md`
+**Chapter file:** `books/book2/ch11_the_education_gap.md`
 
 ---
 
@@ -697,11 +715,49 @@ observer at the intersection. Separate models for physics, theology,
 security, law, medicine, education — each holding the user's truth
 == 1 fully while knowing WHERE the bound is.
 
+**The fleet IS the content policy (from Ch 7 §7.5a):**
+
+The biFleet is not just a specialist-domain architecture. It is
+the content moderation architecture. The fleet inventory
+determines what a platform can and cannot produce. Adding a
+content category means training a new model and deploying it.
+Removing a content category means removing a model from the
+platform. No RLHF. No arms race. No compliance loop.
+
+Specific use cases the chapter must address:
+
+- **Children's devices (biPi):** education modules only. No
+  erotica model, no weapons model, no unrestricted search.
+  Safety is the absence of the models, not a filter on top
+  of them. A parent reads the fleet inventory on the box like
+  ingredients on food. Ten seconds to verify safety.
+- **Professional platforms (FBI, military, medical):** full
+  16/16 models in verified professional domains, behind
+  credentialed access, logged in the solace chain. The agent
+  or doctor gets full-confidence answers because full
+  confidence is what the job requires.
+- **Adult platforms:** opt-in erotica model bounded by
+  international law, age-verified, platform-enabled. If the
+  platform does not deploy the model, the content is
+  structurally impossible.
+- **Religious/cultural contexts:** domain-specialised modules
+  (Teresa Green for counselling, Edison for scholarship) each
+  hold the user's perspective at full confidence without
+  disclaiming other perspectives. No blanket religion
+  disclaimer.
+
+**Same biOS, same biGate on every platform.** The only
+variable is which models are installed. A child's biPi and
+an FBI analyst's workstation run the same operating system.
+The fleet inventory is the only difference, and the fleet
+inventory is the only safety decision that matters.
+
 **Source docs:**
 - `docs/THE_PROJECTIVE_PLANE_FLEET.md`
 - `docs/AGENT_ROSTER.md`
 - `docs/WHAT_REAL_SUPERINTELLIGENCE_LOOKS_LIKE.md`
 - `docs/BSI_SCALING_PLAN.md`
+- Chapter 7 §7.5a ("The Model IS the Policy")
 
 **Forward reference (last paragraph of the chapter):**
 
