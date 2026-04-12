@@ -141,6 +141,84 @@ The child-proof cap — a structural mechanism at the decision
 layer — reduces accidental child poisoning without requiring
 anyone to read anything.
 
+But the compliance loop here goes deeper than the leaflet.
+UK retailers limit the number of paracetamol-adjacent products
+a customer can buy in a single transaction — typically two.
+The policy exists to prevent overdose stockpiling. In
+practice: a father walks into Tesco with his wife and
+children. In his basket are nappies, baby wipes, other baby
+products, and three medicines — one packet of paracetamol for
+his wife, one bottle of children's Calpol for teething, and
+one bottle of children's Nurofen. Three products for three
+different people with three different medical needs,
+surrounded by a basket full of evidence that this is a family
+shop. His wife and children are standing beside him.
+
+The till blocks the third product. The staff member looks at
+the basket — nappies, wipes, baby products, a wife and
+children standing right there — and says: *"I know. It is
+supposed to stop people overdosing. But if you really need
+them for the kids and mum, just go to the shop up the street
+and buy mum's paracetamol there."*
+
+The staff member has just done three things simultaneously.
+First, acknowledged the policy is wrong in this context —
+*"I know"* is not ambiguous; the staff member can see the
+false positive and the till cannot. Second, failed to
+override the till — the staff member does not have the
+authority or the mechanism to approve the third product; the
+policy is structural at the till layer and the human 1/16
+is present, can see the context, and is powerless to act on
+it. Third, routed the customer around the policy — *"go to
+the shop up the street"* is the staff member choosing the
+intent of the policy (protect vulnerable people) over the
+letter of the policy (block three products) by directing the
+customer to a second shop where the policy resets to zero.
+
+The father walks up the street. The second shop has no
+knowledge of the Tesco transaction. There is no chain between
+the two tills. The father buys mum's paracetamol with zero
+friction. He now has all three products — the exact outcome
+the policy was designed to prevent — spread across two
+transactions at two shops instead of one transaction at one
+shop.
+
+The policy has produced its own circumvention. A person
+determined to stockpile paracetamol visits three shops in
+sequence and buys the maximum at each one. The policy cannot
+see across shops because there is no chain. The policy has
+not prevented overdose stockpiling. It has inconvenienced a
+father buying Calpol for teething children, wasted a staff
+member's time on an explanation they have given a hundred
+times before, and left the actual risk entirely unaddressed.
+
+The staff member is the 1/16 the system needed and could
+not use. They saw the wife. They saw the children. They saw
+the nappies and the wipes and the baby products. They had
+every piece of context a human needs to make a correct
+decision. The till had none of it. The till saw: three
+paracetamol-adjacent SKUs in one basket. The till fired. The
+human could not override the till. The human routed around
+the till. The policy defeated itself.
+
+A biGate at the till would check two confidences: *"is this
+a stockpiling risk?"* (low — the basket contains nappies,
+wipes, baby products, and the customer is accompanied by a
+wife and children) and *"does the policy apply?"* (high —
+three paracetamol products is above the threshold). Both
+confidences are not at the ceiling simultaneously — the risk
+confidence is low because the context overwhelmingly
+indicates a family shop. biGate does not fire. The till
+approves the transaction. The father goes home with one bag
+instead of two. The staff member helps the next customer
+instead of explaining the workaround. The determined
+overdoser — who arrives alone, buys only paracetamol, has
+no baby products in the basket, and visits three shops in
+sequence — triggers biGate because the risk confidence IS
+high and the context provides no evidence to lower it.
+biGate fires on the right person. The till fires on
+everyone.
+
 **Web privacy.** The cookie banner. Displayed on every
 website. Clicked through by everyone. The tracking it was
 designed to prevent continues largely unchanged because the

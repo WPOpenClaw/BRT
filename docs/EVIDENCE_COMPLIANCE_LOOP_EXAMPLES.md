@@ -92,6 +92,40 @@ read the leaflet. The cap works on every user, every time,
 without text. The cap IS the safety. The leaflet is the
 appearance of safety.
 
+**The till-level compliance loop (real incident):** UK
+retailers limit paracetamol-adjacent products to two per
+transaction. A father in Tesco with his wife and children
+buys nappies, wipes, baby products, plus three medicines
+(paracetamol for mum, Calpol for teething, Nurofen for
+teething). The till blocks the third product. The staff
+member — who can see the wife, the children, the nappies,
+the full basket of family-shop evidence — says *"I know,
+it is supposed to stop overdosing, but just go to the
+shop up the street and buy mum's there."*
+
+Result: the father now has all three products (the exact
+outcome the policy was designed to prevent) spread across
+two shops. The second shop has no knowledge of the Tesco
+transaction. There is no chain between tills. The
+determined overdoser visits three shops in sequence with
+zero friction. The policy inconveniences the father,
+wastes the staff member's time, and leaves the actual
+risk unaddressed.
+
+The staff member IS the 1/16 the system could not use:
+they had the full context (wife present, children present,
+baby products in basket, three different medicines for
+three different people) and were powerless to override
+the till. The till saw three SKUs. The human saw a family.
+The human routed around the till because the till had no
+mechanism for context. biGate at the till would check
+risk-confidence (low — family evidence overwhelming) vs
+policy-confidence (high — three products) and NOT fire
+because both are not at ceiling simultaneously. biGate
+fires on the overdoser (alone, only paracetamol, no
+context to lower risk confidence). The till fires on
+everyone.
+
 **Photo evidence:** (generic — every paracetamol box in
 every UK pharmacy contains the leaflet. No specific photo
 needed; the artefact is universal.)
