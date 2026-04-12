@@ -204,6 +204,7 @@ biProducts ── applications built on the stack
 | **biCoin** | The universal settlement token where the person is not in the ledger. |
 | **biVoice** | The author reads the book. The book trains the model. The 1/16 is in the weights. |
 | **biIP** | Novel creation detected. Timestamped. Hashed. Chained. Prior art by construction. Works from day one without any SLA — the chain IS the prior art, the filing is the enforcement. |
+| **biOmetrics** | Biometric authentication layer for d=11 sovereign authority. The government chooses the modality (fingerprint, iris, face, voice). The biometric unlocks the d=11 key on the hardware secure element. The biometric data never leaves the device. The authority never leaves the sovereign. Plain text protocol means humans can read it and LLMs can process it — the security is in the dimension, not in hiding the content. |
 
 ---
 
