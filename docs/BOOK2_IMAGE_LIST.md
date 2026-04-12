@@ -171,6 +171,39 @@ inference 15/16 / "I don't know").
   security concept in the book. Every reader has used public
   WiFi. This figure makes the argument in two seconds.
 
+**Concept image 4.4 — The Forking Chain (biPay clone detection)**
+- Subject: two horizontal chains drawn side by side. Top chain
+  labelled "original card" with five linked hash blocks (H₁ →
+  H₂ → H₃ → H₄ → H₅), solid and continuous. Bottom chain
+  labelled "cloned card" with three blocks copied from the
+  original (H₁ → H₂ → H₃), then a fork point where the clone
+  diverges (H₃') while the original continues (H₄). The fork
+  point is highlighted in red: "FORK DETECTED — clone exists."
+  A small bank icon between the two chains: "bank sees both
+  chains → flags both cards."
+- Style: clean technical diagram, monochrome with red fork
+  highlight, same visual family as the biChain diagrams in the
+  repo documentation
+- Purpose: shows that a cloned card shares history with the
+  original up to the cloning moment, but the first transaction
+  after cloning creates a visible fork the bank detects
+  immediately. The visual makes the "histories cannot be cloned
+  because the next chapter hasn't been written yet" argument
+  concrete.
+- Grok prompt starter: "technical diagram showing two horizontal
+  blockchains side by side, top chain labelled 'original card'
+  with five linked blocks H1 through H5 connected by arrows,
+  bottom chain labelled 'cloned card' with three blocks H1
+  through H3 matching the top chain then forking at H3 into a
+  different block H3-prime while the top chain continues to H4,
+  the fork point highlighted in red with the label 'FORK
+  DETECTED', a small bank building icon between the chains with
+  the label 'flags both cards', clean monochrome line art with
+  red accent at the fork, no text inside except the labels, flat
+  technical diagram style"
+- **Priority: Tier 1** — card cloning affects every reader with
+  a contactless card. This figure explains the fix in one image.
+
 ## Chapter 5 — The Hardware
 
 **Computed figure:** four-layer vulnerability stack.
