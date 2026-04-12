@@ -452,7 +452,7 @@ than a silicon fix.
   that Chapter 5 will expand on, referenced here for the
   T9 (microarchitectural persistence) tier.
 
-### Chapter 4 figure
+### Chapter 4 figures
 
 **Figure 4.1 — The Mirror Defence.** A simple diagram with
 three elements. On the left, an arrow labelled **"attacker
@@ -465,6 +465,23 @@ contained, logged, no retaliation."** The figure
 communicates the entire Mandela principle in one visual
 gesture: the probe enters, the probe is reflected, the
 system remains unchanged. No caption text inside the figure.
+
+**Figure 4.2 — The Empty Envelope.** Split panel. Left side:
+a traditional TCP/IP packet shown as a sealed envelope with
+visible contents — a login credential, a payment token, a
+session cookie, readable through the paper. An attacker's
+hand reaching toward it from below. The envelope is labelled
+**"TCP/IP: personal data inside."** Right side: a biProtocol
+packet shown as a sealed envelope with a tamper-evident wax
+seal and a return-address hash, but the envelope is
+**visibly empty** — transparent, nothing inside except a
+small card reading **"bounded claim, confidence 0.73,
+SHA256: a9f3..."** The same attacker's hand is reaching
+toward it, but the hand is open and empty — there is nothing
+to take. The envelope is labelled **"biProtocol: the data
+was never inside."** Between the two panels, a single line:
+**"Same coffee shop. Same attacker. Different transport."**
+No caption text inside the figure.
 
 ---
 
