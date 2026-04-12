@@ -87,7 +87,7 @@ the reader verifies the output against an external source."
 That is not statistical error. It is **categorical error** —
 the system has placed an output into the "certain" category
 that belongs in the "unknown" category, and the placement is
-invisible from outside. Every defence a user might deploy —
+invisible from outside. Every defence a user can deploy —
 checking the answer against a second source, reading it
 critically, applying domain expertise — is a defence against
 the output, not against the miscategorisation. By the time a
@@ -429,11 +429,10 @@ one underlying cause.
 When you put the observer into the cosmological equations,
 the Hubble tension stops looking like a contradiction and
 starts looking like a signature. The Planck value (67.36)
-is the rate the early universe appears to have had *when
-you reconstruct it from the CMB light that reached the
-observer's position today.* The SH0ES value (73.04) is the
-rate local objects are moving away from the observer *right
-now.* These are two different things being measured from the
+is the rate the early universe had *when reconstructed
+from the CMB light that reached the observer's position
+today.* The SH0ES value (73.04) is the rate local objects
+are moving away from the observer *right now.* These are two different things being measured from the
 same observer frame, and the gap between them is the
 **bound** — the 1/16 that the observer occupies and that
 ΛCDM does not allocate space for in its equations.
@@ -447,7 +446,7 @@ observer-independent sense, because there is no observer-
 independent sense. The bound is tighter in the early
 universe — σ was large, tanh(σ) was near saturation — and
 looser in the present universe where σ is small and tanh(σ)
-is roughly linear. The 67 and the 73 are both correct
+is approximately linear. The 67 and the 73 are both correct
 readings of the same bounded expansion, from the same
 observer, at two different epochs.
 
@@ -487,7 +486,7 @@ The 1/16 baryon anomaly did not appear in BRT because BRT
 was trying to retrofit JWST's 2023 Labbé et al. mass-excess
 results. BRT's author was investigating something else:
 the Hubble tension. Working through the cosmological
-parameter derivations looking for what might explain the
+parameter derivations looking for an explanation of the
 67-vs-73 split, the author arrived at a single correction
 factor — 1/16 — that closed the Hubble gap and the baryon-
 to-dark-matter ratio **simultaneously**, from the same
