@@ -100,6 +100,50 @@ bounded response — UK law at 0.99+ confidence with the
 statutory source cited. The citizen's personal identity never
 leaves their device.
 
+### d=11 authority — why no external system can compromise a sovereign
+
+Each sovereign biOS instance holds a **d=11 authority register**
+generated internally, on the sovereign's own hardware secure
+element, and the register **never leaves the sovereign's
+physical infrastructure.**
+
+The dimensional hierarchy from BRT (gap185, gap186, gap189):
+
+| Dimension | Role | Bound | Who operates here |
+|---|---|---|---|
+| d=4 | Base fleet, physics, activation | 15/16 | Everyone — users, agents, external queries |
+| d=7 | Observer, measurement, corrections | 127/128 | Authenticated observers, auditors |
+| d=11 | Authority, sovereign, firewall | 2047/2048 | The sovereign's own hardware ONLY |
+
+An external entity — another sovereign, a corporation, an
+attacker, a foreign intelligence service — operates at d=4
+or d=7 at most. They can send biProtocol packets. They can
+participate in d=4 federation. They can query public truth
+library entries. What they **cannot** do is present a d=11
+authority credential, because d=11 authority is generated
+inside the sovereign's own biMesh on the sovereign's own
+hardware secure element, and the generation process requires
+physical access to that hardware.
+
+**This is not encryption. This is dimensional isolation.**
+Encryption says: the data is scrambled and you do not have the
+key. A sufficiently powerful attacker can brute-force the key,
+steal it, or find a side channel. Dimensional isolation says:
+the authority credential exists in a dimension you cannot reach
+from outside. The d=11 register lives on hardware inside a
+government building, inside a biMesh rack, inside a tamper-
+evident enclosure, inside a country the attacker is not in.
+The attack surface is not computational. It is physical. And
+physical security is something governments already know how
+to do.
+
+**The dimensional ladder closes at d=11.** From gap186-187:
+2 + 4 + 7 + 11 = 24 = |S₄|. There is no d=12 or d=15 an
+attacker could escalate to. The sovereign's authority is at
+the ceiling of the geometry itself. Above d=11, the mathematics
+does not produce another level. The sovereign IS the top of
+the ladder by construction, not by policy.
+
 ### The d=4 federation rule at the international level
 
 Four sovereign instances independently verifying the same

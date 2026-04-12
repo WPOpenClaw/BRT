@@ -1,0 +1,23 @@
+{
+  "script": "gap_d2_observer_pair.py",
+  "title": "The d=2 Bounded Observer Pair",
+  "status": "DERIVED",
+  "pass_count": 24,
+  "total_count": 24,
+  "d2_states": 4,
+  "d2_null_vertex": 0.75,
+  "d2_ceiling": 0.75,
+  "d2_excluded_fraction": 0.25,
+  "d2_gradient_at_ceiling": 0.4375,
+  "d4_gradient_at_ceiling": 0.12109375,
+  "acceleration_ratio": 3.6129032258064515,
+  "tetrad_passes": true,
+  "hierarchy": [
+    2,
+    4,
+    7,
+    11
+  ],
+  "hierarchy_sum": 24,
+  "identity_holds": true
+}
