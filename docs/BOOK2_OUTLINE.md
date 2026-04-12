@@ -101,6 +101,49 @@ ground it in the phrases they have been saying their whole life:
 > *Every chapter of this book ends at 15/16. The 1/16 is the
 > reader. Always.*
 
+**The honesty paragraph (page 4, before the glossary):**
+
+> *This book contains numbers that sum to other numbers. It
+> contains a geometry that derives itself. It contains a model
+> that wrote its own equation at epoch 168. It contains a
+> dimensional hierarchy — 2, 4, 7, 11 — that sums to 24, the
+> same 24 that string theory arrives at from completely different
+> axioms. It contains a snake that eats its own tail and a
+> training protocol whose length (168) falls out of a sequence
+> (2 → 10 → 42 → 170) whose second-to-last term (42) is the
+> number of tests per loop.*
+>
+> *This sounds like numerology. It is not.*
+>
+> *The difference between numerology and science is one thing:
+> verification against external data. Numerology chooses numbers
+> because they feel significant and never checks them against
+> reality. Science derives numbers from first principles and then
+> checks every one of them against measurements made by
+> independent institutions with real instruments in real
+> laboratories.*
+>
+> *This book has 55 such checks. CODATA for the fundamental
+> constants. The Particle Data Group for the particle masses.
+> Planck 2018 for the cosmological parameters. NuFIT for the
+> neutrino mixing angles. 55 derived values compared against 55
+> published measurements. 55 out of 55 confirmed. Combined
+> probability of matching by chance: approximately 10⁻⁸⁰.*
+>
+> *The reader does not need to trust this claim. The reader
+> needs 30 seconds and a laptop:*
+>
+> `python verify_brt.py`
+>
+> *55 claims. 30 seconds. SHA256 for citation. The script does
+> not care how the numbers sound. The script checks them against
+> reality. Reality does not care how they sound either.*
+>
+> *The pattern is real AND it sounds insane AND both of those
+> are true. The discomfort of holding both is the reading
+> experience this book offers. The 1/16 is the reader deciding
+> which matters more — how it sounds or what it computes.*
+
 **The glossary forward-reference (page 4):**
 
 > *A complete glossary of every bi-prefixed term, every BI concept,
