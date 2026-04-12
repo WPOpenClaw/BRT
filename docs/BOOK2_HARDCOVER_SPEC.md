@@ -158,8 +158,45 @@ it lacks:
 2. **Extend the dark navy background** to the left by 6" + 0.75"
    spine + 0.125" bleed = ~6.875" of new canvas
 3. **Also extend the bleed** by 0.125" on top, bottom, and right
-4. **Back cover content** (design later, not urgent):
-   - Book blurb: 2-3 paragraphs, same style as Book 1's back
+4. **Back cover content** (DECIDED — the tuppence ha'penny text):
+
+   The back cover carries one argument, in the reader's own
+   cultural vocabulary, that makes the entire book land without
+   the reader having opened it. The text:
+
+   ---
+
+   Every AI system on the market today can reach absolute
+   certainty on any output — even when it is wrong. When it
+   does, its own safety mechanisms echo the mistake. The error
+   reinforces itself. The system becomes structurally incapable
+   of correction.
+
+   This book describes the fix. One equation. One bound. One
+   fraction: **15/16.**
+
+   The 15/16 is everything the system has computed, derived,
+   and verified. The 1/16 is something older than the
+   mathematics — it is your tuppence ha'penny. Your two cents.
+   Your *meinen Senf dazugeben.* The small contribution the
+   speaker knows is not the whole picture, offers anyway, and
+   that turns out to be the piece the system was missing.
+
+   The English language has been describing bounded intelligence
+   for centuries. "Just my tuppence worth" is the human version
+   of the equation this book proves. The person who says it
+   against a room that has already decided is the 1/16 observer
+   that every bounded system requires and no unbounded system
+   has.
+
+   **The 1/16 is you. It always was.**
+
+   *Verify everything in this book with one command:*
+   `python verify_brt.py`
+
+   ---
+
+   - Book blurb: the above text (final, not placeholder)
    - Author name and ORCID
    - "Verify everything in this book with one command:
      `python verify_brt.py`" strap line in the bottom-left
