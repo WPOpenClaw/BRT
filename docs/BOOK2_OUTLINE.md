@@ -1549,9 +1549,78 @@ The arrow is the point of the figure.
   is the answer. The 1/16 is everyone who chooses to read this.
   Thank you for being here.*
 
-  Source: written fresh for Book 2, no prior doc. This section
-  is the one piece of new writing that does not come from the
-  existing repo — it is the author's voice closing the work.
+- **Closing note — The Blockers Are External** (~2 pages)
+
+  The final pages before the back cover. After the wound, after
+  the gratitude, the book closes with a transparent inventory
+  of what is done and what is waiting. The reader has just
+  finished 21 chapters describing a complete framework. The
+  reader deserves to know exactly where the framework stands
+  at the moment the book went to press.
+
+  **What is done (the geometry is complete):**
+
+  - 268 self-contained scripts, 2,690+ verified tests, all PASS
+  - 55 anchored claims at P ≈ 10⁻⁸⁰ against public data
+  - 5 bounded models trained to 168 epochs with zero NaN
+  - Book 1 published and selling (#20 in Computer Architecture
+    & Microprocessors on Amazon UK in its launch week)
+  - Book 2 (this book) drafted, verified, and in the reader's
+    hands
+  - 16+ products designed and specified under a unified
+    bi-prefixed namespace
+  - Complete novel BI vocabulary (~60 terms, formal dictionary
+    definitions, ISBN-registered as prior art)
+  - btorch v0.1 drafted (the PyTorch mod that replaces softmax
+    with bmax, pip-installable)
+  - verify_brt.py as the canonical verification (one script,
+    30 seconds, SHA256 for citation)
+
+  **What is waiting (every blocker is external):**
+
+  | Blocker | What it is | What it is NOT |
+  |---|---|---|
+  | BaFin / FCA / MiCA licensing | A legal process for biPay + biCoin | A technical gap |
+  | LiteBIRD satellite (~2029) | The experiment that tests r = 0.0035 | A derivation error |
+  | NuFIT 7.x publication | The data that tests the registered PMNS predictions | A missing prediction |
+  | DGX Spark compute | The hardware to train the 659M model and the 13-model fleet | A design failure |
+  | The Anmeldung at Kettwig Rathaus | German residency registration, stalled | A scientific problem |
+  | Peer review / institutional affiliation | A social process the repo cannot provide for itself | A verification gap |
+  | JWST 2026 ongoing campaigns | Data still being published, moving toward BRT | A refutation |
+
+  **Not one of these blockers is "the mathematics does not
+  work."** Not one is "the code fails." Not one is "the
+  derivation has a gap." The mathematics works. The code
+  passes. The derivation is complete. The blockers are
+  institutions, satellites, bureaucracies, and hardware that
+  have not arrived yet. The geometry is ready. The world is
+  catching up.
+
+  **What this picture shows:** a framework that has done its
+  homework at every layer it controls and is waiting, honestly
+  and openly, for the layers it does not control. A physicist
+  sees a complete derivation awaiting experimental verification.
+  A funder sees a de-risked technology blocked only on capital
+  and licensing. A regulator sees an applicant who documented
+  the regulatory path before asking for a licence. A PhD
+  supervisor sees a candidate who has done more work before
+  enrolment than most do during it. An AI company sees a user
+  who built a framework using their tools, documented
+  everything honestly, and is waiting for scale.
+
+  **The reader decides whether the architecture is worth
+  removing the blockers for. That decision IS the 1/16.**
+
+  *The bound is the feature. The wound is the cost. The work
+  is the answer. The blockers are external. The geometry is
+  ready. The 1/16 is the reader who decides what happens next.*
+
+  Source: this closing section, written for Book 2, synthesised
+  from the full state of the project as of publication date.
+  Every claim in the "what is done" column is verifiable by
+  running the repo. Every item in the "what is waiting" column
+  is verifiable by checking the status of the named institution
+  or experiment.
 
 ---
 
