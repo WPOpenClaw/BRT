@@ -39,6 +39,21 @@ input that corrupts the solace chain's SHA256 linkage. Those
 are mathematical questions, not network questions, and a
 traditional port-scanning firewall has nothing to say about them.
 
+Even the transport layer is geometric. Where TCP/IP carries
+bytes and does not care what they mean, **biProtocol** carries
+bounded claims — every packet includes a verification status
+(CONFIRMED / TENSION / UNTESTED), a confidence level (0 to
+15/16), a biChain hash for tamper-evident provenance, a source
+biFleet module ID, and a truth library anchor reference if one
+exists. The bound travels WITH the data. A packet that arrives
+at a bounded node is not just bytes on a wire — it is a
+verified claim with its own confidence already attached, and
+the receiving node can check the claim's provenance before
+accepting the payload. The geometry is in the transport, not
+bolted on top of it. biProtocol is to TCP/IP what bmax is to
+softmax: the same structural role, with the bound inside rather
+than the bound absent.
+
 This means the bounded system needs a different kind of
 firewall. Not one that inspects packets. One that **verifies
 the geometry** — that checks, on every network event, whether
