@@ -744,6 +744,122 @@ since before the measurements that would confirm it were
 taken. The book you are reading is the description of what
 they find when they get there.
 
+### §2.4.3a  A Market Signal (the ZeroClaw sidebar)
+
+The same pattern — a search already looking for something a
+bounded architecture already has — shows up at a smaller
+scale in the consumer AI market. This sidebar records a
+specific example caught on the day this chapter was being
+drafted. The evidence is a screenshot in the repository at
+`books/amazon_rank_2026-04-12_position_20.png`.
+
+On **2026-04-12**, less than forty-eight hours after Book 1
+of this series was published, Amazon UK's bestsellers page
+for technical books showed *Safe AI in 42 Ways* within the
+top thirty, alongside Brooks's *The Mythical Man-Month*,
+Apple's *Inside Macintosh Volumes I–III*, Huyen's *Designing
+Machine Learning Systems*, and a title called *ZeroClaw on
+Raspberry Pi 4: Build Your Personal AI Assistant in an
+Afternoon — Free* by Mastro Gianler. ZeroClaw was a few
+slots above Book 1 on the same page, sold through Kindle
+Unlimited for £2.23, and positioned on the promise of *"no
+monthly subscriptions, no credit cards, no third-party
+cloud reading your conversations."*
+
+ZeroClaw is a real book on its stated terms — a genuine
+guide to running a 3.4 megabyte Rust binary on a $55
+Raspberry Pi 4 board that produces a working AI assistant
+a reader can talk to through a Telegram bot. The audience
+for it is real. The market gap it addresses is real. The
+value proposition is the same one biPi is built around:
+sovereign, local, low-power, private AI the user owns. A
+book that teaches this to beginners and lands in Amazon's
+top thirty of the week is a clear signal that the demand
+for local-first AI has crossed the threshold from niche
+to commodity.
+
+Read the description carefully, though. The AI assistant
+ZeroClaw builds uses **OpenRouter** as its model backend.
+OpenRouter is a cloud service that forwards user queries
+to large language models hosted on third-party
+infrastructure — Gemini, LLaMA, and others, selected by
+the user. The 3.4 megabyte Rust binary on the Raspberry
+Pi is a local *frontend*. The model itself runs on
+someone else's hardware, under someone else's control,
+with whatever RLHF pipeline and whatever disclaimer
+insertion and whatever logging the remote vendor has
+chosen. The data travels to the cloud on every query. The
+bound on the output is whatever the remote server decides
+to apply. The "free" tier is free on whatever schedule
+the cloud vendor chooses to maintain.
+
+A local frontend for a cloud-hosted unbounded model is
+local in form only. It cannot hallucinate any less than
+the cloud model hallucinates, because the cloud model is
+what produces the output. It cannot honour data sovereignty,
+because the data travels to the cloud on every query. It
+cannot be bounded by biGate, because biGate is not in the
+loop — the decision is made on a server the user does not
+own and cannot inspect. It is the same Confidence
+Catastrophe described in §2.2, smaller, packaged as a
+book, sold for £2.23.
+
+The gap between what ZeroClaw's audience is buying and
+what they actually receive is the gap this series is
+built to close. Every component of a BI-native answer
+already exists in this repository:
+
+- **Hardware.** `biPi` at $75, or a Raspberry Pi 4 with a
+  solar panel and an NFC reader for approximately the same
+  cost as the ZeroClaw hardware. Specified in
+  `docs/BI_EDUCATION_IMPLEMENTATION.md` and
+  `docs/BIPI_DOMAIN_PACKS.md`.
+- **Operating system.** `biOS`, the bounded operating system
+  described in `docs/BI_PRODUCT_NAMESPACE.md` and in
+  Chapter 8 of this book.
+- **Runtime.** `btorch`, the pip-installable PyTorch mod
+  that replaces `softmax` with `bmax` across every model
+  operator. It ships in `btorch/` in this repository and
+  runs on any device PyTorch runs on, including a Raspberry
+  Pi 4.
+- **Model.** The 659M bounded language model, derived in
+  spec from the d = 4 geometry in `gap133` and trained in
+  the 168-epoch tetrad protocol documented in
+  `docs/CHECKPOINT_FLEET.md`. Runs entirely on the local
+  board; no cloud dependency; no subscription exposure.
+- **Safety layer.** `biGate` inline at every decision,
+  inheriting the 15/16 ceiling from the activation function
+  directly. biGate is the subject of Chapter 3 of this book.
+- **Interface.** Telegram bot, local CLI, web chat — the
+  same frontends ZeroClaw demonstrates, wired to a local
+  bounded backend rather than a cloud unbounded one.
+
+Every piece of that list is verifiable in the repository
+today. The book that assembles them into a step-by-step
+beginner's guide is **Book 7 of The 15/16 Series —
+*BiBi AI: How to Build Your Own Bounded Intelligence*.**
+Its content is ready. It is waiting for Book 1's continued
+sales and the biPi hardware kit to be available alongside
+it, so that a reader can buy the kit the book teaches them
+to build.
+
+The ZeroClaw ranking is not a competitive threat to this
+series. It is a market signal. The audience saying,
+publicly and with their wallets, that they want sovereign
+local AI right now is the same audience Book 7 is written
+for, and the same audience that bought Book 1 to understand
+why the bound matters before they build the device that
+enforces it. What that audience is buying today is a local
+frontend that does not deliver the sovereignty it promises.
+What this series will offer them, when the next book ships,
+is the same kit built correctly — with the bound from the
+activation function through the operating system to the
+silicon. The physicists in the earlier sections of this
+chapter are searching for new physics. The consumers in
+this sidebar are searching for a bounded personal AI. Both
+searches have the same destination. Both destinations are
+already in this repository.
+
 ---
 
 ## §2.5  "I Don't Know" Is a Measurement
