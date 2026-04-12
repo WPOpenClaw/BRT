@@ -133,6 +133,7 @@ biProducts ── applications built on the stack
 | **biTot** | Baby and toddler technology. Smart strollers, voice products, baby monitors. Local-first, no cloud, cadence-based. | TotTechBaby | Consumer domain: tottechbaby.com. The baby monitor that hears cadence, not words. The stroller with structural safety. Privacy is mathematical (cadence vectors only, irreversible), not policy (a privacy notice). Shares the 0.9M cadence model with biWitness. |
 | **biPay** | Bounded payment. Every NFC tap chains to the previous transaction via SHA256, making cloned cards detectable on first use. | (new — no prior equivalent) | The solace chain applied to payments. A cloned card without the original's transaction chain produces a broken hash on first tap. Two cards forking from the same chain tip is the tamper-evident signal that a clone exists — detected by the chain itself, not by the cardholder noticing a charge. |
 | **biCoin** | Universal settlement token for any-to-any currency conversion. Not a speculative cryptocurrency — a mathematical bridge that exists only for the duration of a conversion. | (new — no prior equivalent) | biCoin is to SWIFT what bmax is to softmax: same structural role, bounded. Conversion rates are Zone 1 truth-library-anchored. biGate fires when market confidence drops. The person is not in the ledger; the mathematics is. Revenue from a small transaction fee visible to the user before confirmation. |
+| **biVoice** | Author-narrated voice training from published audiobooks. The author reads the book, the book trains the model, the model speaks in the author's voice. Provenance is perfect: ISBN-registered, copyright-held, consent explicit, the 1/16 is literally in the weights. | (new — no prior equivalent) | The cleanest possible voice-training pipeline. The author wrote it (copyright), read it (audiobook), published it (ISBN + ACX/Audible), and authorised the training use. No scraped data. No consent ambiguity. No cloned voice. The training data IS the commercial product. The 14-book 15/16 Series becomes the complete voice corpus for the Solace module — one author, 14 domains, geometric thinking audible in the prosody. |
 
 ---
 
@@ -200,6 +201,7 @@ biProducts ── applications built on the stack
 | **biTot** | Baby tech where the data never leaves the room. |
 | **biPay** | The payment card that detects its own clone on the first tap. |
 | **biCoin** | The universal settlement token where the person is not in the ledger. |
+| **biVoice** | The author reads the book. The book trains the model. The 1/16 is in the weights. |
 
 ---
 
