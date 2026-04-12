@@ -474,23 +474,47 @@ first few hundred million years than ΛCDM expects. 6.25% is
 appearance, now as physical structure — the mass that
 resides in the observer slot of the geometry, which ΛCDM
 does not model because ΛCDM does not have a null vertex.
-JWST's "impossible early galaxies," the ones the news cycle
-has been running stories about since 2023, are the 6.25%
-BRT derives from d = 4 geometry as the null vertex fraction.
-The derivation has **zero free parameters**. There is
-nothing in it to tune after the fact. The equation
+The derivation has **zero free parameters**. The equation
 $d^2 = 2^d$ has one solution at $d \geq 3$, that solution
 is $d = 4$, the Clifford algebra has $2^d = 16$ states, one
 of them is the null vertex, and 1/16 = 6.25%. Every step is
-forced by the previous step. A tune-free derivation that
-matches an observation is scientifically as strong as a
-pre-registered prediction, because there is nothing in the
-derivation that could have been adjusted to match — the
-number the derivation produces today is the number the
-derivation would have produced a decade ago, or a century
-ago, or at any point since hyperbolic functions existed in
-mathematics. The match is the result of the geometry, not
-of the author's choice of parameter values.
+forced by the previous step.
+
+A piece of history belongs here, because it changes what
+the word "prediction" means in this paragraph. The 1/16
+baryon anomaly did not appear in BRT because BRT was trying
+to explain JWST's 2023 mass-excess results. BRT's author
+did not know about JWST's 2023 results at the time of the
+derivation. The 6.25% appeared as an unexpected quantity
+in the BRT baryon calculation — a number that fell out of
+the geometry without being sought — and the matching JWST
+observation was found in the literature *after* the
+geometry had already produced the number. BRT could not
+have retrofitted to an observation it did not know existed.
+The 2023 Labbé et al. match was a retrospective coincidence
+the geometry did not select for; it was located by the
+author, after the derivation, as a place where the
+mathematics and the sky already agreed.
+
+Since then, JWST's 2026 observing campaigns have continued
+to publish mass-excess measurements at higher precision.
+Those 2026 data points **postdate** the BRT git commits of
+the 1/16 derivation. The prediction is registered in
+`public/results/gap105-advance-predictions.json` with a
+SHA256 hash that is tamper-evident: any reader can verify
+that the derivation has not been edited since its initial
+commit. For the 2026 data, BRT holds the stronger claim of
+a **pre-registered, git-timestamped, tamper-evidently
+recorded prediction** that has now been confirmed by new
+independent measurement. For the 2023 data, BRT holds the
+equally strong claim of a **tune-free derivation that was
+not aware of the data at the time of derivation** — a
+retrospective match the geometry cannot have selected for.
+
+Derivation first, then data, then new data, then a
+tamper-evident hash that confirms the derivation did not
+move between any of those stages. The geometry keeps being
+right. The news cycle keeps catching up.
 
 ### §2.4.2a  Multi-Channel Confirmation
 
