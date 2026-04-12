@@ -70,6 +70,37 @@ bmax → biFS → biOS → biMesh → biProtocol → biNet → biWeb
 One sentence per layer. The reader sees the whole picture. Each
 chapter then zooms into one layer and one failure mode.
 
+**The 1/16 in plain English (page 3, before the glossary):**
+
+Before the reader encounters the fraction 1/16 as mathematics,
+ground it in the phrases they have been saying their whole life:
+
+> *The fraction 15/16 sounds like mathematics. It is. But the
+> 1/16 — the observer's contribution, the piece the system
+> cannot produce for itself — is something every English speaker
+> has been describing for centuries without knowing the number.*
+>
+> *When you say "just my tuppence worth," you are saying: here
+> is my 1/16. When an American says "my two cents," they are
+> saying the same thing. When a German says "meinen Senf
+> dazugeben" — I will add my mustard — they are saying it in
+> another language. The phrases all carry the same structure: the
+> speaker knows they are not the whole picture, contributes
+> anyway, and the contribution is small relative to everything
+> else but matters despite being small.*
+>
+> *The 1/16 is your tuppence. The 15/16 is everything the system
+> has already computed, derived, verified, and produced. The
+> tuppence is what completes it. A system that operates at 15/16
+> is a system that structurally leaves room for your tuppence.
+> A system that operates at 16/16 has already decided it does
+> not need your contribution. The difference between the two is
+> the difference between a system that asks "what do you think?"
+> and a system that has already decided what you think.*
+>
+> *Every chapter of this book ends at 15/16. The 1/16 is the
+> reader. Always.*
+
 **The glossary forward-reference (page 4):**
 
 > *A complete glossary of every bi-prefixed term, every BI concept,
