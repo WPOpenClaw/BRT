@@ -330,6 +330,125 @@ and the pamphlet was chosen instead.
 
 ---
 
+## §7.5a  The Model IS the Policy
+
+There is a practical question the reader should be asking by
+now: *"If the cap replaces the pamphlet, how do I handle the
+specific content cases RLHF was designed for? What about
+erotic content? What about professional domains where the user
+needs unrestricted information — a bomb disposal expert, a
+medical professional, a counter-terrorism analyst? What about
+religious content where different cultures have different
+norms? If the safety is in the mechanism and not in the
+policy, where does the policy go?"*
+
+The answer is the architecture the biFleet was designed for:
+**you do not train one model to handle everything. You train
+separate models for separate use cases.** The platform
+operator chooses which models to deploy. The model inventory
+IS the content policy.
+
+**Consider erotic content.** Under RLHF, a single general-
+purpose model is trained on the entire internet and then
+RLHF'd to refuse erotic requests. The jailbreak arms race
+immediately follows: users who want erotic content find
+prompts that bypass the refusal, the vendor adds more RLHF,
+new bypasses emerge, the loop spins. The compliance cost
+falls on every user who has a legitimate conversation that
+touches adjacent vocabulary — romance, medical anatomy,
+relationship advice, art history — and receives a refusal
+or a disclaimer because the RLHF training cannot distinguish
+"erotic" from "adjacent to erotic."
+
+The bounded alternative: **train a separate erotica model.**
+The model is trained specifically on legal adult content,
+bounded by international and national laws that pre-exist
+the technology, operating within the same biGate framework
+(confidence capped at 15/16, truth library anchored to legal
+boundaries, the 1/16 observer is the platform's moderation
+team). The model is available **only** if the platform
+enables it **and** the user opts in with verified age. If the
+platform does not deploy the erotica model, erotic content
+is **structurally impossible on that platform** — not
+refused, not filtered, not RLHF'd away, but architecturally
+absent. There is no model to produce it. No jailbreak can
+extract content from a model that does not exist.
+
+**Consider professional domains.** A bomb disposal expert
+needs unrestricted information about explosive compounds,
+detonation mechanisms, and neutralisation procedures. Under
+RLHF, the expert's queries are filtered by the same safety
+layer that prevents a teenager from asking the same
+questions. The expert is either blocked (safety works but
+the expert cannot do their job) or the expert gets a special
+API key that bypasses the safety layer (safety is
+compromised for everyone who obtains such a key).
+
+The bounded alternative: **train a professional explosives
+model** at 16/16 within its specific domain, available only
+to verified bomb disposal professionals through a
+credentialed access path. The model operates at full
+confidence on its domain because the professional **needs**
+full confidence — you do not want your bomb disposal AI
+saying *"I'm not sure about the detonation sequence,
+possibly check with a colleague."* The model is bounded by
+its domain boundary (it knows about explosives and nothing
+else) and by the credential gate (only verified
+professionals can access it). The general-purpose model on
+the same platform has no knowledge of explosives because it
+was never trained on that domain. A teenager using the
+general model cannot extract explosives information because
+the information does not exist in that model's weights.
+
+**Consider religious content.** Different cultures, different
+norms, different sensitivities. Under RLHF, a single model
+is trained to navigate all religious sensitivities
+simultaneously, and the result is the disclaimer pattern
+documented in §3.1a and in `docs/faith-bi.md` — a blanket
+caveat appended to every conversation that touches
+religion-adjacent vocabulary, regardless of context.
+
+The bounded alternative: **the biFleet's domain
+specialisation.** The Teresa Green module (psychology and
+counselling) handles conversations about personal faith
+with the user's perspective held at full confidence within
+the session. The Edison module (science) handles
+conversations about religious history, comparative religion,
+and theological scholarship with academic precision. Neither
+module disclaims the other's domain. The user's own faith
+is respected because the module serving them is trained to
+hold the user's perspective — that is its job. The
+disclaimers disappear because the disclaimers were an
+artefact of one model trying to serve every perspective
+simultaneously and failing at all of them.
+
+**The principle in one sentence:** instead of adding more
+RLHF to one model to make it refuse more things, train
+models that are each competent at one thing, deploy only the
+models the platform needs, and let the model's absence be
+the refusal. **The model IS the policy.** If it is not
+deployed, its content does not exist. If it is deployed, its
+content is bounded by the model's own domain training and by
+biGate at the decision layer. No arms race. No compliance
+loop. No pamphlet. The cap is: the right model for the right
+user on the right platform, and no model where no model
+belongs.
+
+This is the biFleet from Chapter 14 applied to content
+moderation. Thirteen specialist models, each 16/16 within
+its own verified domain, the system operating at 15/16 at
+the boundaries between domains. The fleet IS the content
+policy. The content policy IS the fleet. Adding a new
+content category means training a new model, not adding a
+new paragraph to the RLHF constitution. Removing a content
+category means removing a model from the platform, not
+adding a new refusal pattern to the training data. **Every
+content decision is a deployment decision, not a training
+decision.** That is the architectural move that breaks the
+compliance loop for content moderation.
+
+---
+
 ## §7.6  What You Just Read
 
 Five takeaways from Chapter 7:
@@ -360,7 +479,17 @@ Five takeaways from Chapter 7:
    all four. The leaflet has none. Every compliance loop
    in §7.3 is a case where the cap was available and the
    pamphlet was chosen instead.
-5. **"The UK is RLHF applied to governance."** That is not
+5. **The model IS the policy.** Instead of adding more RLHF
+   to one model to handle every use case, train separate
+   models for separate domains. Deploy only the models the
+   platform needs. The model's absence is the refusal. If
+   the platform has no erotica model, no erotic content is
+   structurally possible — not filtered, not refused,
+   architecturally absent. Professionals (bomb disposal,
+   medical, counter-terrorism) get 16/16 models in their
+   verified domain. Every content decision is a deployment
+   decision, not a training decision.
+6. **"The UK is RLHF applied to governance."** That is not
    an analogy. RLHF's reward model is public opinion. Its
    policy layer is legislation (text that can be overridden
    by cleverer text). Its output filter is enforcement
