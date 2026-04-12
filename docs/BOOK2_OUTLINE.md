@@ -729,7 +729,61 @@ solace chain anchoring, consent by silence, total cost £20K vs
 **Source docs:**
 - `docs/WITNESS_MODE.md`
 
-**Chapter file:** `books/book2/ch12_the_witness_problem.md`
+**Chapter file:** `books/book2/ch13_the_witness_problem.md`
+
+**Connection to biIP and biVoice (sidebar or subsection):**
+
+biWitness, biIP, and biVoice are the same chain viewed through
+three different lenses:
+
+- **biWitness** — the chain entry is testimony. The lens is
+  evidential. The user is a witness.
+- **biIP** — the chain entry is a novel creation. The lens is
+  intellectual property. The user is an inventor.
+- **biVoice** — the chain entry is a voice recording. The lens
+  is training data provenance. The user is the author.
+
+All three are one chain entry. The chain does not know which
+product is looking at it. The chain just chains.
+
+**biIP in Chapter 13's context:** a witness recording a
+testimony in Witness Mode simultaneously creates an IP event.
+The testimony is timestamped, hashed, chained. If the
+testimony contains novel information (a previously unreported
+pattern of abuse, a new method of fraud, a first-person
+account of a specific event), biDrift detects the novelty and
+biIP registers it as prior art. The witness does not need to
+know about IP. The chain protects their creation automatically.
+
+**biIP's day-one architecture (no SLA required):**
+
+biIP works from day one without any partnership with WIPO, EPO,
+USPTO, or any patent office:
+
+1. biDrift detects novelty (no match in truth library)
+2. biChain timestamps and SHA256-hashes the creation
+3. biIP searches existing public databases for prior-art
+   conflicts (Google Patents API free, Espacenet API free,
+   USPTO PAIR free, Semantic Scholar free, CrossRef free,
+   TMview free for trademark search)
+4. biIP presents the user with confidence levels on potential
+   conflicts — biGate fires if conflict confidence is high
+5. The user takes the chain receipt and files manually with
+   the relevant patent/trademark office, paying that office's
+   fees directly
+6. The chain receipt IS the first-creation proof. The filing
+   date may be months later. The creation date is already
+   locked in the chain.
+
+**Premium tier (with SLA/API to filing offices):** automated
+form population from chain data + electronic submission. The
+convenience layer comes later. The chain value is immediate.
+
+**The graceful degradation principle:** biIP degrades from
+full-automation (with SLA) → semi-automated (with free APIs)
+→ manual filing (with chain receipt). The chain receipt is
+valuable at every stage. The user never waits for a
+partnership before their IP is protected.
 
 ---
 
@@ -782,6 +836,31 @@ variable is which models are installed. A child's biPi and
 an FBI analyst's workstation run the same operating system.
 The fleet inventory is the only difference, and the fleet
 inventory is the only safety decision that matters.
+
+**biVoice — the fleet's voice comes from the author's audiobooks:**
+
+The Solace module's voice is not synthetic TTS. It is trained on
+the author's own audiobook recordings (published via ACX/Audible,
+ISBN-registered, copyright-held, consent explicit). biVoice is
+the product name for this pipeline:
+
+- The author reads Book 1 → audiobook sells on Audible → same
+  audio file becomes training data for the Solace module's voice
+- 14 books in the series → 14 audiobooks → the complete voice
+  corpus covering all 14 domains the fleet is built to serve
+- The provenance chain is unassailable: the author wrote it,
+  read it, published it, and authorised the training use
+- No scraped data. No consent ambiguity. No cloned voice.
+- The training data IS the commercial product — one recording,
+  two revenue streams (audiobook sales + voice training)
+
+The dyslexic geometric thinking that makes the author a better
+narrator than a professional reader is the same thinking that
+makes the voice data richer than a standard TTS corpus. The
+pauses, the emphasis, the moments where two domains connect
+mid-sentence — those train into the model's prosody. The Solace
+module does not speak like a chatbot. It speaks like a person
+who thinks in geometry.
 
 **Source docs:**
 - `docs/THE_PROJECTIVE_PLANE_FLEET.md`
