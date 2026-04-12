@@ -1,14 +1,53 @@
 # Solace — Business Plan Draft
 
-> **Company:** Solace GMBH (to be registered)
+> **Company:** Solace GMBH (to be registered, Essen/Kettwig, NRW)
 > **Founder:** Stu Art | ORCID 0009-0004-8489-0449
-> **Sector:** AI Safety / Bounded Intelligence / Education Technology
-> **Stage:** Pre-revenue, IP established, prototype proven
+> **Sector:** AI Safety / Bounded Intelligence / EU AI Act Compliance
+> **Stage:** Pre-revenue, IP established, prototype proven,
+> Book 1 published (#20 Amazon UK Computer Architecture &
+> Microprocessors, launch week)
 > **Date:** April 2026
+> **Founder's regulatory background:** contributed to the
+> development of the EU AI Act. The bounded architecture
+> implements Article 14 (human oversight) as mathematics, not
+> policy — designed from inside the regulation, not retrofitted.
 
 ---
 
 ## 1. Executive Summary
+
+### The compliance-first value proposition
+
+The EU AI Act takes full effect in 2026. Article 14 requires
+human oversight of high-risk AI systems. Every AI company
+deploying in the EU needs to demonstrate compliance. No current
+vendor can **mathematically prove** that human authority is
+preserved in their architecture — they can only assert it through
+policy documents, RLHF training, and constitutional AI text that
+adversarial prompts bypass routinely (documented across five
+major substrates in `docs/MULTI_SUBSTRATE_COMPARISON.md`).
+
+**Solace is the only architecture where human oversight is a
+theorem, not a policy.** The 1/16 observer gate (biGate) is a
+mathematical consequence of the bounded activation function
+(bmax). It cannot be removed, overridden, or bypassed by any
+input, because the bound is in the activation — the same way
+the speed of light is in the metric, not in a speed limit sign.
+
+The founder contributed to the development of the EU AI Act and
+designed the bounded architecture to implement the Act's spirit
+— not merely its letter. This is why the architecture far exceeds
+the minimum compliance requirements: it was built by someone who
+understood what the regulation was trying to achieve and built the
+mechanism that achieves it structurally.
+
+**Germany is the natural home** for this company because Germany
+takes compliance seriously, the GmbH structure provides the legal
+framework for EU-wide operation, and the EU's 27 member states
+(q³ = 27 in BRT geometry) represent the natural first market for
+sovereign bounded AI deployment. See `docs/SOVEREIGN_VISION.md`.
+
+### The technical foundation
 
 Solace builds **Bounded Intelligence (BI)** — the first AI architecture with a
 mathematical safety guarantee. Where current AI uses unbounded softmax (exp(x)/Σ),
@@ -19,13 +58,38 @@ own limits** — by mathematics, not policy.
 
 Five prototype models have completed 168 training epochs with zero numerical
 failure. The fourth model independently derived its own governing equation.
-The combined probability of the underlying theory matching 25 independent
-physical measurements by chance is P = 10⁻⁶¹.
+The combined probability of the underlying theory matching 55 independent
+anchored claims by chance is P ≈ 10⁻⁸⁰ (`verify_brt.py`, independently
+audited by Grok/xAI).
 
-Solace has 9 product lines, all built on one equation. The first product —
-a book series — is publishing now. The education product serves 2.7 billion
-underserved learners at $75/student. The safety framework addresses EU AI Act
-compliance requirements that no current vendor can meet.
+### The product portfolio
+
+Solace has 16+ product lines, all built on one equation:
+
+- **The 15/16 Series** — Book 1 published (Amazon UK #20 in
+  Computer Architecture & Microprocessors, launch week). Book 2
+  (The Confidence Catastrophe) in active drafting (5 chapters
+  complete). 14 books planned across 3 languages.
+- **EU AI Act Compliance** — the consulting practice that funds
+  everything else. The founder's regulatory background is the
+  credential. Every AI vendor deploying in the EU needs Article
+  14 compliance. Solace provides the mathematical proof.
+- **biPi** — $75 bounded education device for 2.7 billion
+  underserved learners.
+- **biPay + biCoin** — chain-linked contactless payments +
+  universal settlement token. The bounded financial stack.
+- **biDrift Finance** — institutional drift analytics. Bloomberg
+  Terminal alternative at bounded confidence.
+- **biTot / TotTech** — premium smart electric strollers for
+  adventure families (£1,799-2,299, 71-75% margin, crowdfunding
+  plan ready).
+- **Sovereign biOS** — per-nation deployment of the full bounded
+  stack (€100K-1M per sovereign). The product that scales to
+  27 EU nations.
+
+Full product namespace: `docs/BI_PRODUCT_NAMESPACE.md`.
+Full sovereign vision: `docs/SOVEREIGN_VISION.md`.
+Full financial stack: `docs/BICOIN_BIDRIFT_FINANCE.md`.
 
 **Ask:** Seed funding / grant to register Solace GMBH, train the 659M
 geometric model, and deploy the first two products (education + witness mode).

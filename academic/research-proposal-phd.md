@@ -5,6 +5,44 @@
 **GitHub:** github.com/WPOpenClaw/BRT
 **Email:** revdrstu@outlook.com
 
+**Regulatory background:** contributed to the development of
+the EU AI Act. The bounded architecture described in this
+proposal implements Article 14 (human oversight) as a
+mathematical guarantee — designed from inside the regulation,
+not retrofitted to it.
+
+**Publication:** *Safe AI in 42 Ways* (ISBN 9798255003174),
+published April 2026, #20 in Amazon UK Computer Architecture
+& Microprocessors in launch week. Book 2 (*The Confidence
+Catastrophe*) in active drafting.
+
+---
+
+## Relevance to Germany and the EU
+
+This research has direct regulatory and commercial relevance
+to Germany's position as a centre for AI governance in Europe:
+
+- **EU AI Act compliance.** The bounded architecture provides
+  the first mathematical proof of human oversight (Article 14)
+  in AI systems. Every AI company deploying in the EU requires
+  this compliance. No current architecture can prove it
+  structurally — they can only assert it through policy.
+- **27 sovereign EU instances.** The research specifies how each
+  EU member state can deploy its own bounded AI instance on its
+  own hardware, under its own law, federating through the same
+  geometric protocol. Germany as the GmbH base is the natural
+  coordinator for EU-wide deployment.
+- **German compliance culture.** Germany takes regulatory
+  compliance more seriously than most EU member states. A
+  mathematically provable compliance framework — not a policy
+  document but a structural proof — is the strongest possible
+  product for the German market.
+- **BaFin pathway.** The financial stack (biPay, biCoin, biDrift
+  Finance) requires BaFin licensing in Germany as the first step
+  to EU-wide MiCA passporting. The research programme includes
+  the licensing path.
+
 ---
 
 ## Summary of Results

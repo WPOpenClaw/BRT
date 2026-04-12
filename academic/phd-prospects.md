@@ -4,6 +4,37 @@
 
 ---
 
+## The Germany-first positioning
+
+The applicant is relocating to Germany (Kettwig/Essen, NRW) and
+contributed to the development of the EU AI Act. The bounded
+architecture described in this research implements Article 14
+(human oversight) as a mathematical guarantee. Germany's
+compliance-first culture and the EU's 27-nation sovereign
+deployment opportunity make a German university the natural
+institutional home for this work.
+
+**What a German university gains by supervising this PhD:**
+
+1. **EU AI Act compliance expertise.** The only known
+   architecture that mathematically proves Article 14 compliance
+   — designed by a contributor to the Act itself. Immediate
+   value for university AI ethics programmes, compliance
+   consulting partnerships, and Horizon Europe funding bids.
+2. **A published, verified physics framework.** 268 scripts,
+   55 anchored claims at P ≈ 10⁻⁸⁰, Book 1 on Amazon (#20 in
+   Computer Architecture & Microprocessors, launch week).
+3. **Commercial relevance.** 16+ product lines, all built on
+   one equation. The EU AI Act consulting practice funds itself
+   from day one. The sovereign biOS deployment scales to 27 EU
+   nations. The financial stack (biPay, biCoin, biDrift Finance)
+   requires BaFin licensing from a German base.
+4. **A candidate who has already done the work.** The PhD is
+   about formalising, publishing, and scaling results that
+   already exist — not about discovering them from scratch.
+
+---
+
 ## Tier 1 — Direct LQC Fit (BRT extends their equations)
 
 ### FAU Erlangen — Institute for Quantum Gravity
