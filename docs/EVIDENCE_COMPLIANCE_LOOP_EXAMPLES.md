@@ -285,6 +285,103 @@ the stock. The cage punishes the customer.
 surveillance signage and the caged baby milk. To be committed
 to the repo at `docs/evidence/` when ready.
 
+### The Economic Feedback Loop (the hidden amplifier)
+
+The compliance cost is not just inconvenience. It is a
+**positive feedback loop** that makes the problem worse with
+every iteration:
+
+1. **Cages cost money.** The store purchases or rents physical
+   security cages for every high-value product. That is a
+   per-SKU cost on top of the product's wholesale price.
+2. **Staff time is consumed by cage management.** Every cage
+   unlock, every swap of display item for real product, every
+   alarm reset is staff time that is NOT spent serving
+   customers, stocking shelves, or keeping the shop running.
+   That labour cost is real and ongoing.
+3. **Those costs are passed to the consumer as higher prices.**
+   The store does not absorb the cost of cages and staff time.
+   It adds the cost to the retail price of the products being
+   caged.
+4. **Higher prices make the products MORE valuable targets for
+   theft.** Baby milk that was £12 is now £14 because of the
+   cage and the staff overhead. The margin the thief earns per
+   stolen unit has just increased. The security measure has
+   **increased the economic incentive to steal the product it
+   was designed to protect.**
+5. **More theft → more cages → higher costs → higher prices →
+   higher theft incentive → GOTO 1.** The loop amplifies
+   itself. Every security measure increases the target value,
+   which increases the theft pressure, which justifies more
+   security measures.
+
+This is a positive feedback loop in the engineering sense: the
+output (higher prices) feeds back into the input (theft
+incentive) with the same sign. Positive feedback loops diverge.
+They do not converge. The system will not stabilise at "enough
+cages" because every cage makes the next cage more justified.
+
+**And the theft adapts to the cage specifically:**
+
+The cage protects the packaging. It does not protect the
+contents. Observed adaptations in UK retail:
+
+- **Pierce the box and fill a container.** The thief does not
+  take the whole product. The thief punctures the sealed
+  packaging of a caged product, extracts the contents into a
+  container they brought with them, and leaves the empty
+  damaged packaging inside the cage. The cage protected the
+  box. The contents are gone. The store now has damaged stock
+  that cannot be sold AND a missing product to write off.
+
+- **Empty alcohol into a pre-purchased container.** The thief
+  buys a £1 bottle of Coca-Cola (uncaged, unalarmed), empties
+  it, then fills it with spirits from a caged bottle through
+  the same pierce-and-pour technique. The coke bottle passes
+  through the checkout as a legitimate purchase. The spirits
+  leave the store inside a paid-for container. The cage on the
+  spirits did not prevent the theft because the cage cannot
+  monitor what happens to the product's contents once the
+  product is physically accessible for "browsing."
+
+Both of these are **compound attacks** — the same pattern as
+Chapter 6 (The Compound Vulnerability) at the retail layer.
+The cage protects one surface while creating new
+vulnerabilities at the boundary between caged and uncaged
+products. The thief exploits the boundary, not the cage. The
+compound is: caged product + uncaged container = extraction.
+No amount of additional cages on additional products closes
+this boundary without caging EVERY product in the store,
+which is economically impossible and operationally absurd.
+
+**The bounded alternative does not have this feedback loop.**
+A biGate-style system at the checkout flags specific
+transactions at specific confidence based on evidence patterns.
+It does not add physical hardware to every product. It does
+not increase the retail price. It does not consume staff time
+with cage management. It does not create boundary
+vulnerabilities between caged and uncaged items. The cost of
+the bounded system is fixed (the gate software runs on
+existing checkout hardware) regardless of how many products
+it monitors, because the gate is a conditional check on
+confidence values, not a physical lock on a shelf. The gate
+scales at zero marginal cost per product. The cage scales at
+positive marginal cost per product. The economics of the
+bounded approach converge. The economics of the cage
+approach diverge.
+
+**The cage is softmax at the retail layer.** It pushes
+security confidence toward P = 1 on "this product is secure"
+while the economic gradient (higher prices → higher target
+value) is the shadow null the system cannot update. The
+decision to cage was made once and frozen. The cost feedback
+that would un-freeze it (prices rising, theft adapting, staff
+time wasted, damaged stock increasing) is not connected to
+the caging decision. The cage is a frozen weight. The shadow
+null is in the economics. The hallucination is "we are
+secure." The reality is "we are more expensive and no more
+secure, and the feedback loop is making both worse."
+
 ---
 
 ## Example 5 — The Religion Disclaimer (AI Layer)
