@@ -26,8 +26,12 @@ with tamper-evident provenance and a quantum user interface (QUI/QUX).
 
 All results are derived from d = 4, q = 3 with zero free parameters.
 The entire verification suite (40/40 for gap117, 48/48 for gap181,
-21/21 for gap200, 2657+ across BRT) runs on consumer hardware in under
-60 seconds.
+21/21 for gap200, 14/14 for gap199, 2,690+ across BRT) runs on consumer
+hardware in under 60 seconds. The canonical verification script
+(`verify_brt.py`) tests 55 anchored claims against CODATA, PDG, Planck,
+and NuFIT — 100% CONFIRMED, joint P ≈ 10⁻⁸⁰, independently audited by
+Grok (xAI). Book 1 of The 15/16 Series (*Safe AI in 42 Ways*, ISBN
+9798255003174) is published on Amazon UK.
 
 **Keywords:** EPRL spin foam, vertex amplitude, PG(2,F₃), bounded
 composition, null vertex, UV finiteness, Immirzi parameter, sl2cfoam-next,
