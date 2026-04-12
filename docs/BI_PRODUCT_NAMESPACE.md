@@ -203,7 +203,7 @@ biProducts ── applications built on the stack
 | **biPay** | The payment card that detects its own clone on the first tap. |
 | **biCoin** | The universal settlement token where the person is not in the ledger. |
 | **biVoice** | The author reads the book. The book trains the model. The 1/16 is in the weights. |
-| **biIP** | Novel creation detected. Timestamped. Hashed. Chained. Prior art by construction. |
+| **biIP** | Novel creation detected. Timestamped. Hashed. Chained. Prior art by construction. Works from day one without any SLA — the chain IS the prior art, the filing is the enforcement. |
 
 ---
 
