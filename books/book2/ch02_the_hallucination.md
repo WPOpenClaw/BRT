@@ -753,18 +753,45 @@ specific example caught on the day this chapter was being
 drafted. The evidence is a screenshot in the repository at
 `books/amazon_rank_2026-04-12_position_20.png`.
 
-On **2026-04-12**, less than forty-eight hours after Book 1
-of this series was published, Amazon UK's bestsellers page
-for technical books showed *Safe AI in 42 Ways* within the
-top thirty, alongside Brooks's *The Mythical Man-Month*,
-Apple's *Inside Macintosh Volumes I–III*, Huyen's *Designing
-Machine Learning Systems*, and a title called *ZeroClaw on
-Raspberry Pi 4: Build Your Personal AI Assistant in an
-Afternoon — Free* by Mastro Gianler. ZeroClaw was a few
-slots above Book 1 on the same page, sold through Kindle
-Unlimited for £2.23, and positioned on the promise of *"no
-monthly subscriptions, no credit cards, no third-party
-cloud reading your conversations."*
+On **2026-04-12**, four days after Book 1 of this series
+was published on Amazon UK (ASIN B0GWSG8PTC, ISBN-13
+979-8255003174, publication date 8 April 2026), the
+Amazon UK product page for *Safe AI in 42 Ways* showed
+its Best Sellers Rank as **#75,790 in Books** overall and
+**#20 in Computer Architecture & Microprocessors** — the
+hardware-centric technical category where *Inside Macintosh
+Volumes I, II, and III*, *Programming Massively Parallel
+Processors*, *The Mythical Man-Month*, and *Designing
+Machine Learning Systems* are the neighbours. On the
+bestsellers page for that category, the book sat between
+Apple Computer Inc.'s *Inside Macintosh* at #19 and Benjamin
+Spahic's *Arduino Without Prior Knowledge* at #21. Two slots
+above *Safe AI in 42 Ways*, at **position #18**, sat a title
+called *ZeroClaw on Raspberry Pi 4: Build Your Personal AI
+Assistant in an Afternoon — Free* by Mastro Gianler, sold
+through Kindle Unlimited for £2.23, and positioned on the
+promise of *"no monthly subscriptions, no credit cards, no
+third-party cloud reading your conversations."* Dated
+screenshots of this state are preserved in the repository
+at `books/amazon_rank_2026-04-12_position_20.png`.
+
+The overall rank of #75,790 in Books is Amazon UK's
+aggregated-across-every-genre count, which runs into tens
+of millions of titles and includes every cookery book,
+romance novel, academic reference, and backlist classic in
+their catalogue. The subcategory rank of #20 in Computer
+Architecture & Microprocessors is the one that matters for
+audience identification: that is the specific shelf where
+hardware engineers, systems programmers, and technical
+readers who buy books like Brooks and Apple live. Amazon's
+classification algorithm, which assigns books to categories
+based on who buys them and what else those buyers buy, has
+placed Book 1 on the same shelf as those readers on its
+own, without manual intervention. That classification is
+the stronger signal than the rank number itself. It means
+the audience Amazon has identified as the correct one for
+*Safe AI in 42 Ways* is the exact audience this series is
+written for: engineers who take architecture seriously.
 
 ZeroClaw is a real book on its stated terms — a genuine
 guide to running a 3.4 megabyte Rust binary on a $55
