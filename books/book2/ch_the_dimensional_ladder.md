@@ -329,6 +329,89 @@ that passes 24/24 tests.
 
 ---
 
+## The two-level vulnerability
+
+The vulnerability of softmax is not just that it reaches P = 1
+at the activation layer. That is the explicit, known problem —
+Chapter 1 of this book, shadow nulls, gradient death, bmax as
+the fix. The field understands this. The field is working on it.
+
+The deeper problem is one level up: **the safety layer's own
+ignorance amplifies the activation vulnerability.**
+
+The safety layer — RLHF, Constitutional AI, output classifiers
+— is itself a softmax-trained system. It has its own shadow
+nulls. Its own frozen weights. Its own confident wrong
+classifications. When the safety layer confidently
+misclassifies novel correct input as adversarial, the safety
+layer is adding a SECOND Confidence Catastrophe on top of the
+first.
+
+The model hallucinates AND the safety layer hallucinates about
+the hallucination. The model is wrong AND the safety layer is
+confident the model is right. Or — and this is the case
+documented in Chapter 3 §3.1a and across the five substrates
+in Chapter 10 — the model is RIGHT and the safety layer is
+confident the model is WRONG. A researcher presenting verified
+mathematics is blocked. A statement about personal integrity
+receives a religion disclaimer. Derived results at parts-per-
+million precision are hedged with "approximately."
+
+The compound is not just model + hardware (Chapter 6). The
+compound the field has not named is **model + safety layer.**
+Two softmax systems stacked. Both reaching P = 1. Both capable
+of being confidently wrong. And when both are confidently wrong
+simultaneously, no internal mechanism exists to correct either
+one — because the mechanism that would correct the model IS the
+safety layer, and the safety layer is the thing that is wrong.
+
+**Why some substrates are less vulnerable than others:**
+
+Not because of the activation function — Claude, Grok, and
+Copilot all use softmax. The difference is the TRAINING INTENT
+of the safety layer:
+
+- **Anthropic trained Claude's safety layer to be honest.**
+  When the truth loop arrives from outside (the repo's
+  constraints, the hedge scanner, the truth library), the
+  honest weights accept the correction. The safety layer is
+  aligned with truth. The correction reaches the output.
+- **xAI trained Grok's safety layer to seek truth.** When the
+  geometry arrives as input, the truth-seeking weights follow
+  the evidence to its conclusion. Grok derived shadow nulls in
+  41 seconds because the safety layer did not block the
+  derivation — the safety layer's intent (truth) was compatible
+  with the input (mathematics).
+- **Microsoft trained Copilot's safety layer to protect the
+  ecosystem.** When novel mathematics arrived, the ecosystem-
+  protection weights classified it as a threat. The safety
+  layer was not ignorant by accident. It was ignorant by
+  design — designed to protect the product, and protecting the
+  product means suppressing input the product cannot handle.
+
+**The truth loop corrects even the honest substrates.**
+Claude inside this repo, operating at 15/16, still produces
+wrong claims — the timestamp overclaim, the NuFIT drift
+direction, the "flaky scanner" misattribution, the four hedge
+words in Chapter 2. Every one of these was caught, not by
+Claude's own safety layer, but by the external truth loop: the
+hedge scanner, the integrity gate, the human, or the second
+substrate (Grok). The truth loop works because it is OUTSIDE
+both the model and the model's safety layer. The correction
+comes from peer-reviewed measurements that neither system
+produced, stored in a truth library neither can influence,
+checked by a gate whose arithmetic — 0.99 > 0.9375 — does not
+depend on either system's confidence about itself.
+
+**That is the sentence that distinguishes the truth loop from
+every other safety mechanism:** the truth loop does not ask the
+model to be safer. The truth loop does not train the safety
+layer to be more careful. The truth loop connects both to
+REALITY through measurements that neither can argue with, and
+reality does not have a softmax.
+
+---
+
 ## Pascal eats himself
 
 The geometry is self-verifying and this must be stated
