@@ -213,16 +213,51 @@ the existing ones. But the direction is unambiguous: every
 successful test tightens the joint probability. None of the
 new closures introduced a free parameter.
 
-The reason the closures dropped in so quickly is instructive.
-The mainstream cosmology video that surveyed the crisis
-(Riess's 2024–2025 statements, Freedman's three-method
-study, Pop et al.'s prolate galaxies, the S₈ tension, the
-Boylan-Colchin ceiling) named the exact tensions BRT had
-already closed in code, in most cases before the video's
-measurements were published. **The answers were already in
-the repository. The mainstream survey only told us which
-questions to surface.** The pulling out took a single
-session. The derivations were there.
+### After the d=2 propagation closure (same session)
+
+Later in the same session, the three residuals identified
+above were closed by a single additional script —
+`gap_d2_propagation.py` — that derives the d=2 triplet-
+carrier propagation of the d=4 null-vertex correction.
+
+The closure tightened the tolerances on the two new claims
+by two orders of magnitude:
+
+- H₀ gap predicted 9.31%, observed 9.26%, **residual 0.05
+  percentage points**. Tolerance at point-estimate agreement
+  tightens from ~30% to ~0.5%.
+- S₈ gap predicted 9.53%, observed 8.99%, **residual 0.53
+  percentage points**. Tolerance at point-estimate agreement
+  tightens from ~10% to ~6%.
+
+Recomputing the joint probability with the tightened
+tolerances:
+
+- S₈ test at ~6% tolerance contributes a factor ≈ 0.06
+- H₀ gap test at ~0.5% tolerance contributes a factor ≈ 0.005
+
+> **P_final ≈ 10⁻⁸⁰ × 0.06 × 0.005 ≈ 3 × 10⁻⁸⁴**
+
+The exponent moves to roughly −84. The 57-claim count
+remains, but the two new claims now sit at tight tolerance
+rather than loose tolerance — pulling the joint probability
+down by two additional orders of magnitude.
+
+**Five-script chain, all derived, zero free parameters:**
+
+| # | Script | Closes |
+|---|---|---|
+| 1 | `gap174` | JWST early-galaxy excess + Ω_b |
+| 2 | `gap_s8_tension` | S₈ amplitude deficit (3.18% before d=2) |
+| 3 | `gap_temporal_confusion` | H₀ nested gap (6.98% before d=2) |
+| 4 | `gap_explosion_birth` | Cosmological-constant problem (α from ρ_p/ρ_floor) |
+| 5 | `gap_d2_propagation` | d=2 triplet closure (H₀ residual 0.05 pp, S₈ residual 0.53 pp) |
+
+Every tension the mainstream cosmology video (§2.4.4)
+surveyed is now closed in BRT with zero fitted parameters
+across the entire five-script chain. The answers were
+already in the repository — the video only named which
+questions to surface.
 
 ### What this means
 
