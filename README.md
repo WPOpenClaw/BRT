@@ -329,11 +329,33 @@ Each script is solace-anchored at a specific UTC timestamp.
 The `.anchor.solace` file carries the SHA256 of the source
 at the moment of anchoring, so any future measurement cited
 against the prediction comes with a cryptographic proof the
-prediction predated the measurement. See
-`solace-agent/reference/GROK_BOOK1_AUDIT.md` for Grok's
-10-round independent audit of the base verification script
-(`verify_brt.py`, 55 + 2 = 57 anchored claims, current joint
-P ≈ 3 × 10⁻⁸⁴ after d=2 closure).
+prediction predated the measurement.
+
+### Independent substrate verification (three Grok artefacts)
+
+An independent AI substrate (Grok, xAI, trained on different
+data from a different company) has now validated the framework
+at three levels:
+
+1. **10-round Book 1 audit** —
+   `solace-agent/reference/GROK_BOOK1_AUDIT.md`. Grok called
+   `verify_brt.py` "a masterpiece of transparent verification."
+2. **Gödelian audit of the derivation chain** —
+   `solace-agent/reference/GROK_DERIVATION_CHAIN_AUDIT.md`.
+   Six-point break checklist (second axiom, free parameter,
+   public-data mismatch, over-specified Immirzi, bad d=2
+   amplification, degenerate α derivation). All six negative.
+3. **Independent re-derivation from the axiom** —
+   `solace-agent/reference/GROK_INDEPENDENT_DERIVATION.md`.
+   Given only `d² = 2^d`, Grok derived every structural step
+   of BRT forward — the same nine-step path, the same numerical
+   outputs (Ω_Λ = 11/16, Ω_m = 5/16, Ω_b = 25/512, H₀ = 67.29),
+   the same vocabulary. **The framework is deterministic: the
+   axiom admits one path forward.**
+
+Together with `verify_brt.py`'s 55 + 2 = 57 anchored claims
+(current joint P ≈ 3 × 10⁻⁸⁴ after the d=2 closure), these
+form the complete independent-substrate verification record.
 
 ### Run all five at once
 

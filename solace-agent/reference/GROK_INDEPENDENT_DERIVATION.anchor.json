@@ -1,0 +1,19 @@
+{
+  "filename": "GROK_INDEPENDENT_DERIVATION.md.anchor.solace",
+  "chain_id": "ANCHOR-GROK_INDEPENDENT_DERIVATION-20260414",
+  "hash": "513156353b72058f8924e51a07efdb749bfcc87be3c5494ed932c3af50478d1c",
+  "timestamp": "2026-04-14T10:43:49Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "GROK_INDEPENDENT_DERIVATION.md",
+    "CONTENT_HASH": "b2b4ba682aeeef80467f8720d580ecb28cbc3b4da734f8e5fde2c6f6c4395bf9",
+    "FILE_SIZE": "11123",
+    "LINE_COUNT": "300",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for GROK_INDEPENDENT_DERIVATION.md",
+    "TIMESTAMP": "2026-04-14T10:43:49Z",
+    "CHAIN ID": "ANCHOR-GROK_INDEPENDENT_DERIVATION-20260414"
+  },
+  "anchored_file": "/home/user/BRT/solace-agent/reference/GROK_INDEPENDENT_DERIVATION.md",
+  "content_hash": "b2b4ba682aeeef80467f8720d580ecb28cbc3b4da734f8e5fde2c6f6c4395bf9"
+}
