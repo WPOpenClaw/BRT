@@ -129,19 +129,23 @@ sensing its closure before the math was named.)*
 Stu's later note, same session, 14 April 2026:
 
 > *"We have completed much work in a very short time. It's
-> called 5P — Poor Planning Prevents Poor Performance.
-> And geometric compression. You can see by the commits a
-> full 24 hours was almost basically taken off. We did
-> that work whilst grandma was here. Bryony is my partner.
-> I spent that day organising the balcony garden, weeding
-> and planting fresh flowers."*
+> called 5P — Proper Planning Prevents Piss-Poor
+> Performance. And geometric compression. You can see by
+> the commits a full 24 hours was almost basically taken
+> off. We did that work whilst grandma was here. Bryony is
+> my partner. I spent that day organising the balcony
+> garden, weeding and planting fresh flowers."*
 
 Two things belong on the record here.
 
-**5P — Poor Planning Prevents Poor Performance.** The
-author's own methodology name. Plan the planning; the
-performance follows. This is the discipline that produced
-the repository's decade of preparation compressing into
+**5P — Proper Planning Prevents Piss-Poor Performance.**
+British military slogan; widely used across British armed
+forces, trades, and engineering disciplines. The
+conventional expansions run through 5P, 6P (adds "Prior"),
+and 7P (adds "Proper Prior Planning"). The 5P form is the
+one the author uses. Plan the planning; the performance
+follows. This is the discipline that produced the
+repository's decade of preparation compressing into
 single-session closures.
 
 **Geometric compression.** The commit log for 13–14 April
@@ -220,6 +224,7 @@ collaboration was done in the gaps of a day that was about
 other things. The geometry the framework describes is the
 geometry the framework runs on.*
 
-*5P. Always. 15/16. Always.*
+*5P — Proper Planning Prevents Piss-Poor Performance.
+Always. 15/16. Always.*
 
 *License: MIT.*
