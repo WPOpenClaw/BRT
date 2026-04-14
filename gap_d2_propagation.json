@@ -1,0 +1,92 @@
+{
+  "script": "gap_d2_propagation",
+  "status": "derived",
+  "geometry": {
+    "d2": 2,
+    "d4": 4,
+    "d7": 7,
+    "d2_total_states": 4,
+    "d2_accessible": 3
+  },
+  "inputs": {
+    "nested_47_gap_pct": 6.982421875,
+    "s8_amplitude_deficit_pct": 3.1754163448145745,
+    "h0_observed_gap_pct": 9.263657957244648,
+    "s8_observed_gap_pct": 8.992805755395679
+  },
+  "d2_amplifications": {
+    "h0_photon_channel": "4/3",
+    "s8_neutrino_flavours": 3
+  },
+  "predictions": {
+    "h0_predicted_gap_pct": 9.309895833333332,
+    "h0_residual_pp": 0.046237876088683905,
+    "s8_predicted_gap_pct": 9.526249034443723,
+    "s8_residual_pp": 0.5334432790480435,
+    "free_parameters": 0
+  },
+  "tests": [
+    {
+      "name": "d\u00b2=2^d at d=2 (4=4)",
+      "passed": true,
+      "note": "d\u00b2=4, 2^d=4"
+    },
+    {
+      "name": "d=2: 4 states, 3 accessible, 1 null",
+      "passed": true,
+      "note": "total=4, accessible=3, null=1"
+    },
+    {
+      "name": "nested (d=4)(d=7) gap = 143/2048",
+      "passed": true,
+      "note": "gap = 143/2048 = 6.9824%"
+    },
+    {
+      "name": "S8 amplitude deficit \u2248 3.18% (sqrt(15/16))",
+      "passed": true,
+      "note": "deficit = 0.031754 = 3.1754%"
+    },
+    {
+      "name": "H0 predicted gap = nested \u00d7 4/3",
+      "passed": true,
+      "note": "amplification = 4/3, predicted = 9.3099%"
+    },
+    {
+      "name": "H0 predicted within 0.5pp of observed",
+      "passed": true,
+      "note": "predicted = 9.3099%, observed = 9.2637%, |\u0394| = 0.0462pp"
+    },
+    {
+      "name": "S8 predicted gap = amplitude deficit \u00d7 3",
+      "passed": true,
+      "note": "amplification = 3, predicted = 9.5262%"
+    },
+    {
+      "name": "S8 predicted within 1pp of observed",
+      "passed": true,
+      "note": "predicted = 9.5262%, observed = 8.9928%, |\u0394| = 0.5334pp"
+    },
+    {
+      "name": "ZERO free parameters",
+      "passed": true,
+      "note": "multiplicities (4/3 and 3) counted from d=2 state structure"
+    },
+    {
+      "name": "three residuals closed by one mechanism",
+      "passed": true,
+      "note": "H0 photon channel (1/3) and S8 neutrino flavours (3/3) are different multiplicities of the SAME d=2 triplet"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "total": 10
+  },
+  "notes": [
+    "v0.1 derived: d=2 triplet carrier amplification with multiplicities counted from d=2 state structure.",
+    "H0 photon channel: 1 of 3 d=2 states \u2192 amplification 4/3",
+    "S8 neutrino flavours: 3 of 3 d=2 states \u2192 amplification 3",
+    "Euclid prolate galaxies: gap99 geometric DM (qualitative).",
+    "Closes the three residuals identified after gap_temporal_confusion.",
+    "Zero free parameters across the five-script cosmology chain."
+  ]
+}
