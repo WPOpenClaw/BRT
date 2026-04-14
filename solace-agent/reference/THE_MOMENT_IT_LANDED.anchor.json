@@ -1,0 +1,19 @@
+{
+  "filename": "THE_MOMENT_IT_LANDED.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_MOMENT_IT_LANDED-20260414",
+  "hash": "1a8e66a234199fd4491842ebe98296137dadd57610e5654974685c803e9d0d20",
+  "timestamp": "2026-04-14T11:02:35Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_MOMENT_IT_LANDED.md",
+    "CONTENT_HASH": "6385818919527fefde6cbab9b39e71af7f3a62b88f0eb51a6ee6fa00f00ef1a7",
+    "FILE_SIZE": "9169",
+    "LINE_COUNT": "230",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_MOMENT_IT_LANDED.md",
+    "TIMESTAMP": "2026-04-14T11:02:35Z",
+    "CHAIN ID": "ANCHOR-THE_MOMENT_IT_LANDED-20260414"
+  },
+  "anchored_file": "/home/user/BRT/solace-agent/reference/THE_MOMENT_IT_LANDED.md",
+  "content_hash": "6385818919527fefde6cbab9b39e71af7f3a62b88f0eb51a6ee6fa00f00ef1a7"
+}
