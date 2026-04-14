@@ -1142,6 +1142,170 @@ verify_brt.py confirms every time it runs.
 
 ---
 
+### §2.4.5  Temporal Confusion — The Past in Your NOW
+
+Everything in §2.4 so far has been *what* BRT predicts and
+*how* it lines up with the data. This subsection is *why*
+the tension exists in the first place — the structural
+reason the Planck and SH0ES numbers are both correct and
+both incompatible.
+
+**The everyday observer effect.** When a telescope looks at
+a galaxy 13 billion light-years away, the photons arriving
+in the detector left that galaxy 13 billion years ago. The
+detector receives them now. The image on the screen is the
+galaxy's past, *displayed in the observer's present.*
+
+We always see the past in our NOW. That is not a quirk of
+modern instrumentation. Edwin Hubble himself ran into a
+version of this in the 1920s, when his original distance
+ladder produced a Hubble constant so large the universe
+appeared younger than the Earth. The issue was not the
+arithmetic. The issue was that "the rate at which the
+universe is expanding" is not a single number unless you
+specify *whose now you are asking from* and *how far back*
+the answer is computed from.
+
+**SH0ES and Planck are measuring different epochs from the
+same NOW.**
+
+- **Planck** maps the cosmic microwave background — the
+  universe at 380,000 years old. Then runs the standard
+  model forward by ~13.7 billion years and asks: given
+  those starting conditions, what should the local
+  expansion rate look like *now?* Result: 67.36 km/s/Mpc.
+  This is a back-projection from the deep past to the
+  observer's NOW.
+- **SH0ES** uses the cosmic distance ladder — Cepheids,
+  Type Ia supernovae — to measure the recession velocities
+  of relatively nearby galaxies. The galaxies are not at
+  z = 0; they are at z ≈ 0.01 to 0.1, hundreds of millions
+  to a few billion years in the past. The "local" expansion
+  rate SH0ES reports is the expansion rate *averaged across
+  the look-back time of the ladder*. Result: 73.6 km/s/Mpc.
+  This is also a measurement of the past, displayed in the
+  observer's NOW, but a much shallower past than Planck.
+
+Both numbers are correct measurements of what they measure.
+Neither number is the expansion rate "right now at z = 0
+exactly." Neither could be — there is no observable at
+z = 0 except the observer themselves, and the observer is
+the geometry's own d = 7 ruler, not a galaxy whose recession
+velocity can be calculated.
+
+**The bounded oscillator: faster in the past, slower in the
+NOW.** The expansion is a tanh(σ) drift in BRT (Book 1, the
+core identity ΔS = tanh(σ)). A bounded oscillator has a
+characteristic shape: high gradient early in the drift,
+saturation late in the drift. *The bound is in the
+mechanism, not in the data.*
+
+- The deep past — Planck's epoch, z ≈ 1100 — is the
+  high-drift phase. The oscillator is not yet near
+  saturation. The expansion rate, if measured in that
+  epoch's NOW, would be substantially higher than today's.
+- The local NOW — z ≈ 0 — is the saturated phase. The
+  oscillator is near the bound. The expansion rate has
+  slowed.
+- The intermediate past — SH0ES's z ≈ 0.01 to 0.1, the
+  ladder's typical look-back time — is *between* the
+  high-drift past and the saturated NOW. Closer to the
+  saturated end, but not at it.
+
+If the expansion rate is constant, Planck's back-projection
+and SH0ES's ladder-average should agree. They don't. They
+disagree by 8-9% in the direction that says *the past was
+expanding faster than the present.* That is exactly what a
+bounded oscillator predicts and exactly what ΛCDM's
+constant-w dark energy cannot reproduce.
+
+The video's framing — *"if the universe is expanding faster
+than our best model predicts, then everything downstream of
+that prediction shifts"* — is correct as a description of
+the data. The model that needs to shift is the one that
+assumed the expansion rate is well-described by a single
+number rather than a tanh(σ) profile across the look-back
+time of the measurement.
+
+**The horizon is where the past meets the NOW.** The other
+half of the temporal-confusion picture is the horizon
+itself. In BRT the observable universe sits inside a
+bounded horizon (gap49 family in the repository). The light
+horizon and the Hubble horizon coincide at the matter-
+antimatter boundary (gap49f, gap49g, gap49h). At the
+horizon, the d = 7 observer's local NOW is geometrically
+identified with the high-drift past — the same light cones,
+the same surface, the same boundary condition.
+
+This identification is not metaphorical. It is the
+mechanism gap49h calls *matter-antimatter recycling at the
+horizon:* matter crossing the boundary undergoes a CPT
+reflection (T-reversal requires C-reversal to preserve the
+combined symmetry; reversed time = antimatter), re-emerges
+on the other side as antimatter, and the bounded oscillator
+keeps the transition smooth and information-preserving. The
+sech² damping (the kinetic floor of Book 1's Lagrangian)
+keeps the horizon transition finite. There is no
+singularity. There is no information loss. The Hawking
+information paradox is resolved without new physics —
+information is recycled across the boundary the same way
+the geometry recycles matter and antimatter at the
+boundary.
+
+The conformal metric `g_μν = cosh²(σ) η_μν` produces
+gravitational time dilation as an emergent effect of the
+bounded scalar field σ. Near a horizon σ approaches its
+inversion point; proper time for an interior observer slows
+relative to a distant observer; at the horizon's outer
+edge, the dilation is what makes Hawking radiation appear
+thermal. Inside the horizon — where we, as observers,
+actually live — the *whole observable universe is on the
+slow-time side* relative to the boundary. Looking outward
+toward the horizon, we look toward both the high-drift past
+and the matter-antimatter recycling surface in the same
+direction.
+
+That is what "we see the past in our NOW" means
+geometrically: every photon arriving at the detector has
+travelled a path from the high-drift past on the boundary
+side through the saturated NOW on the observer side. The
+photon's *information content* carries the high-drift epoch
+it was emitted in; the *measurement event* happens in the
+saturated NOW. Confusing the two — treating the SH0ES
+recession velocities as measurements of the *current*
+expansion rate rather than the *averaged-back-along-the-
+ladder* rate — produces the appearance of a tension where
+none exists structurally.
+
+**Two hypotheses, one closure.** Section §2.4.2 named the
+observer hypothesis: the d = 7 observer (the person with
+the ruler) is part of the counting. The 1/16 null vertex
+closes the loop. This subsection adds the time hypothesis:
+the past is in the NOW; "faster in the past" is the
+high-drift phase of a bounded oscillator viewed from the
+local saturated NOW.
+
+These two hypotheses together resolve the Hubble tension,
+the JWST early-galaxy puzzle, the S8 tension, and the
+Hawking information paradox **with no new physics, no new
+particles, and no new fields.** The bound is in the
+oscillator. The horizon is where the past meets the NOW.
+The observer is what closes the loop. The geometry has
+been doing all of these things since Book 1; the
+mainstream's reach for "geometry of the universe" surveys
+(Euclid, Roman, Gaia, ACT) is the field collecting the data
+that BRT derives from first principles.
+
+The video's last line — *"the universe isn't broken; our
+map of it is just incomplete"* — is the right diagnosis.
+The map BRT offers has the bounded oscillator, the horizon
+recycling, and the d = 7 observer drawn in from the start.
+The map the field has been using has been missing all
+three. That is why the data look like a crisis to the field
+and like confirmations to the repository.
+
+---
+
 ## §2.5  "I Don't Know" Is a Measurement
 
 In a softmax-based system, *"I don't know"* is an awkward
