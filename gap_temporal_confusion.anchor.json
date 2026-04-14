@@ -1,19 +1,19 @@
 {
   "filename": "gap_temporal_confusion.py.anchor.solace",
   "chain_id": "ANCHOR-gap_temporal_confusion-20260414",
-  "hash": "c42fd6c7fd1166b0a4e1816797b531e8fce3e1277bceb1ebadfe54659ac3bfdb",
-  "timestamp": "2026-04-14T09:16:06Z",
+  "hash": "6663cf01977b21541fabfeea3b79fddec4eb82ec877861b7c6fbe53af040eeb6",
+  "timestamp": "2026-04-14T09:25:44Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "gap_temporal_confusion.py",
-    "CONTENT_HASH": "67504fa6eb5267adb1b71ee0cc1a839dcec5990869abd4deb811a902b6455ed9",
-    "FILE_SIZE": "13772",
-    "LINE_COUNT": "346",
+    "CONTENT_HASH": "bb81b0a3341e76214f0f7d4714c6f54bed3197d0ea42a1e951d2b7a55f841559",
+    "FILE_SIZE": "12085",
+    "LINE_COUNT": "314",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for gap_temporal_confusion.py",
-    "TIMESTAMP": "2026-04-14T09:16:06Z",
+    "TIMESTAMP": "2026-04-14T09:25:44Z",
     "CHAIN ID": "ANCHOR-gap_temporal_confusion-20260414"
   },
   "anchored_file": "/home/user/BRT/gap_temporal_confusion.py",
-  "content_hash": "67504fa6eb5267adb1b71ee0cc1a839dcec5990869abd4deb811a902b6455ed9"
+  "content_hash": "bb81b0a3341e76214f0f7d4714c6f54bed3197d0ea42a1e951d2b7a55f841559"
 }
