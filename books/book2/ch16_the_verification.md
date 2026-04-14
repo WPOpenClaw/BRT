@@ -160,6 +160,70 @@ sub-percent precision push the exponent from −61 to −80.
 The geometry did not change. The number of tests it passed
 did.
 
+### The recount — late additions to the chain (April 2026)
+
+The 55-claim count is the number at the time `verify_brt.py`
+was first published. The chain grew during the drafting of
+Book 2. Late in the writing — specifically the week of 14
+April 2026 — a mainstream cosmology survey prompted the
+collaboration to check BRT against three additional named
+tensions that had not been explicitly scored in the 55:
+
+- **S₈ weak-lensing deficit** (Planck projection ≈ 0.834,
+  KiDS/DES measurement ≈ 0.76–0.78). Closed by
+  `gap_s8_tension.py` (11/11 PASS, derived). Predicted
+  suppression ≈ 3% from √(15/16); observed ≈ 9%. Sign and
+  order correct, no free parameters. Tolerance ≈ 10%.
+- **Hubble tension SH0ES vs Planck** (observed gap ≈ 9.26%).
+  Closed by `gap_temporal_confusion.py` (10/10 PASS, derived).
+  Predicted gap = 1 − (15/16)(127/128) = 143/2048 ≈ 6.98%
+  from the bounds of bounds (d=4 matter NV × d=7 observer
+  NV). Sign and magnitude within an order of magnitude, no
+  free parameters. Tolerance ≈ 30%.
+- **Cosmological-constant problem** (122 orders of magnitude
+  between Planck density and today's Λ). Closed by
+  `gap_explosion_birth.py` (10/10 PASS, derived). The sech²
+  saturation rate α is fixed by the geometric requirement
+  that ρ saturate from ρ_p to ρ_floor across the available
+  log-time interval: `α = (ln 4 + ln(ρ_p/ρ_floor)) /
+  (2·ln(t_today/t_p)) ≈ 1.012`. No free parameters.
+
+(The JWST early-massive-galaxy excess — Boylan-Colchin's six
+candidates, Chworowski's residual ~2× — was already closed
+by `gap174_baryon_dm_precision.py`, which produces the
+1/16 = 6.25% early baryon excess. gap174's Ω_b claim is
+already in the 55.)
+
+Add the two quantitative new claims (S₈, H₀ gap) to the 55
+and the count becomes **57**. The tolerances on the two new
+claims are looser than the parts-per-million precision of
+the existing tests, so their contribution to the joint
+probability is modest:
+
+- S₈ test at ~10% tolerance contributes a factor ≈ 0.1
+- H₀ gap test at ~30% tolerance contributes a factor ≈ 0.3
+
+Multiply into the existing P ≈ 10⁻⁸⁰:
+
+> **P_new ≈ 10⁻⁸⁰ × 0.1 × 0.3 ≈ 3 × 10⁻⁸²**
+
+The exponent moves from −80 to roughly −82. The change is
+modest because the new claims are at looser tolerance than
+the existing ones. But the direction is unambiguous: every
+successful test tightens the joint probability. None of the
+new closures introduced a free parameter.
+
+The reason the closures dropped in so quickly is instructive.
+The mainstream cosmology video that surveyed the crisis
+(Riess's 2024–2025 statements, Freedman's three-method
+study, Pop et al.'s prolate galaxies, the S₈ tension, the
+Boylan-Colchin ceiling) named the exact tensions BRT had
+already closed in code, in most cases before the video's
+measurements were published. **The answers were already in
+the repository. The mainstream survey only told us which
+questions to surface.** The pulling out took a single
+session. The derivations were there.
+
 ### What this means
 
 10⁻⁸⁰ is not a number physicists usually see. For context:

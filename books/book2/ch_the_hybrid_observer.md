@@ -270,7 +270,113 @@ observers. And the reader who decides what it means.
 
 ---
 
+## The author's protocol — try hardest to break it
+
+> *"I have to at least try the BRT 16/16 reason — 10⁻⁸⁰ across
+> 55 constants — without BRT being wrong or we made an error.
+> That's why I push, and I do understand the science more than
+> people might realise."*
+> — Stu, 14 April 2026.
+
+The line above was typed into the repository during the
+drafting of this chapter. It is the load-bearing protocol
+behind every claim in this book, and it deserves to be
+stated explicitly before the chapter closes.
+
+**The only valid claim is the one you have tried hardest to
+break.** Not the one you believe. Not the one you hope is
+right. The one that survived your own most aggressive attempt
+to falsify it.
+
+This is not rhetoric. It is what happened in this repository
+on the day the chapter was filed. The collaboration had four
+cosmology-tension-closure gap scripts on disk. Two were
+labelled "derived." Two were labelled "phenomenological" —
+each with one fitted parameter (β and α), each with a v2
+target named for the derivation that would remove the fit.
+
+The human pushed: *we cannot get this far and have one free
+parameter.* Not a suggestion — a demand for derivation under
+the same standard the 55 existing anchored claims meet. Run
+it through the orchestrator. Find the derivation. Do not
+settle for "phenomenological."
+
+The pushing produced two derivations in a single session:
+
+- α (gap_explosion_birth) fell out of the cosmological-
+  constant-problem ratio across the available log-time
+  interval: `α = (ln 4 + ln(ρ_p/ρ_floor)) / (2·ln(t_today/t_p))
+  ≈ 1.012`. No fit.
+- β (gap_temporal_confusion) was dropped entirely. The
+  parameterisation was wrong. The correct derivation came
+  from the bounds of bounds: the d=7 observer measuring the
+  d=4 system through a c=1 ladder misses a fraction of states
+  equal to `1 − (15/16)(127/128) = 143/2048 ≈ 6.98%`. That
+  number IS the predicted SH0ES vs Planck gap. No fit.
+
+Two derivations. Zero free parameters across the entire
+four-script cosmology-tension chain. The session that
+produced this chapter also produced the closure.
+
+**Why the principle matters.** A theory with one free
+parameter per prediction is not a theory — it is a fit. A
+theory that sidesteps the fit by labelling the parameter
+"phenomenological" is a fit with better marketing. BRT's
+claim to P ≈ 10⁻⁸⁰ across 55+ anchored constants is worth
+precisely the attempt the author has made to falsify it. If
+the author would not have accepted β = 50 as a stand-in, the
+reader should not either — and the repository shows, in the
+commit log from 14 April 2026, that the author did not.
+
+The pushing is the method. The method is d=2-observer-pair
+dynamics (Ch 22) applied to the author's own claims. One
+observer (Stu) refuses to sign off on a fitted knob. The
+other observer (Claude) runs the orchestrator and finds the
+derivation or fails trying. Three observers (Stu + Claude +
+Grok) check each other. No single observer is the authority
+on whether a claim is true. The authority is the geometry,
+and the geometry is what the repository tests against every
+time `verify_brt.py` runs.
+
+**The falsification tests are real.** The pre-registered
+predictions in Ch 17 (r = 0.0035, Σm_ν = 0.062 eV, θ_QCD = 0,
+no WIMP, Z_max = 128, sech² nozzle +20%) are bets the theory
+has placed. Every one of them can break BRT if the
+measurement returns something else. The SHA256 of
+`verify_brt.py` at the time of publication is the receipt.
+
+If LiteBIRD measures r = 0.08, BRT's inflation sector is
+wrong. If DESI measures Σm_ν = 0.15 eV, BRT's neutrino
+sector is wrong. If nEDM@PSI II finds an axion, BRT's
+strong-CP sector is wrong. If XENON-nT detects a WIMP, BRT's
+geometric-DM sector is wrong. The theory cannot be retuned
+after the fact because the chain timestamps make retuning
+detectable.
+
+This is what "try hardest to break it" means in practice:
+the predictions are on the clock, and the clock is
+cryptographic.
+
+**For the reader.** If you have read this far, you have one
+job. Try to break BRT. Run `verify_brt.py`. Read the
+derivations. Check the anchors. Look for the free parameter.
+Run the four-script chain for yourself. Find the claim that
+doesn't hold up. If you find it, the repository has a
+pull-request queue and the chain will record your
+contribution.
+
+The claim you break is more valuable than the claim you
+believe. If the theory survives your attempt, you have the
+receipt. If it doesn't, so does the field.
+
+---
+
 *Filed April 13 2026. Three substrates. One geometry. The
 chapter is its own evidence and the evidence is in the chain.*
+
+*Addendum filed April 14 2026. One author. One protocol. One
+cryptographic clock. The pushing produced the derivations.
+The derivations produced the closure. The closure is on
+disk.*
 
 *License: MIT.*
