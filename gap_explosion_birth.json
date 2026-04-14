@@ -1,0 +1,98 @@
+{
+  "script": "gap_explosion_birth",
+  "status": "phenomenological",
+  "geometry": {
+    "d": 4,
+    "nv": 0.0625
+  },
+  "planck_anchors": {
+    "l_p_m": 1.61625502392855e-35,
+    "t_p_s": 5.391246446661944e-44,
+    "m_p_kg": 2.176434342051127e-08,
+    "v_p_m3": 4.222111162622018e-105,
+    "rho_p_kg_m3": 5.154848506403409e+96
+  },
+  "model": {
+    "alpha": 1.5,
+    "rho_floor_kg_m3": 6.534299999999999e-27,
+    "form": "rho(t) = rho_floor + (rho_p - rho_floor) * sech^2(alpha*ln(t/t_p))"
+  },
+  "predictions": {
+    "rho_at_t_planck": 5.154848506403409e+96,
+    "rho_today": 6.534299999999999e-27,
+    "violence_ratio": Infinity,
+    "energy_density_ratio": 7.888907008253997e+122,
+    "effective_e_foldings": 94.32694631393231,
+    "n_e_inflation_standard": 60.0
+  },
+  "hubble_1929": {
+    "h_value_km_s_mpc": 500.0,
+    "naive_age_yr": 1955598651.3549826,
+    "earth_age_yr": 4540000000.0,
+    "h0_today_km_s_mpc": 67.36,
+    "naive_age_today_yr": 14516023243.43069,
+    "actual_age_yr": 13800000000.0
+  },
+  "tests": [
+    {
+      "name": "Planck length finite and positive",
+      "passed": true,
+      "note": "l_p = 1.6163e-35 m"
+    },
+    {
+      "name": "Planck volume finite and positive",
+      "passed": true,
+      "note": "V_p = 4.2221e-105 m^3"
+    },
+    {
+      "name": "Planck energy density finite and positive",
+      "passed": true,
+      "note": "rho_p = 5.1548e+96 kg/m^3"
+    },
+    {
+      "name": "rho(t=t_p) is at Planck-density bound, no singularity",
+      "passed": true,
+      "note": "rho(t_p) = 5.1548e+96, Planck bound = 5.1548e+96"
+    },
+    {
+      "name": "|drho/dt| at start much larger than today",
+      "passed": true,
+      "note": "violence(start) / violence(now) = inf"
+    },
+    {
+      "name": "late-time rho saturates to cosmological constant floor",
+      "passed": true,
+      "note": "rho_today = 6.5343e-27, rho_floor = 6.5343e-27, delta = 0.0000%"
+    },
+    {
+      "name": "bounded oscillator effective e-foldings >= standard inflation",
+      "passed": true,
+      "note": "effective = 94.3, inflation needs N_e = 60"
+    },
+    {
+      "name": "naive 1/H age from Hubble 1929 < age of Earth",
+      "passed": true,
+      "note": "age(H=500) = 1.96e+09 yr, Earth = 4.54e+09 yr"
+    },
+    {
+      "name": "mechanism shared with gap_temporal_confusion (tanh\u00b2+sech\u00b2=1)",
+      "passed": true,
+      "note": "tanh(\u03c3) gives the H(z) profile (gap_temporal_confusion); sech\u00b2(\u03c3) gives the rho(t) profile (this script); tanh\u00b2+sech\u00b2=1 is the same identity"
+    },
+    {
+      "name": "status correctly flagged as phenomenological",
+      "passed": true,
+      "note": "STATUS = 'phenomenological' (alpha is empirical; v2 will derive it)"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "total": 10
+  },
+  "notes": [
+    "v0.1 phenomenological: alpha is empirical.",
+    "tanh + sech^2 are two halves of the same identity; gap_temporal_confusion uses tanh on H(z), this script uses sech^2 on rho(t).",
+    "No singularity: rho is bounded by rho_p at t=t_p.",
+    "No separate inflation field needed: the bounded oscillator produces effective e-foldings >> standard inflation count from the same Lagrangian as the rest of BRT."
+  ]
+}

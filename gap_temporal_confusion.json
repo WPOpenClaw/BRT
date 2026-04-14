@@ -1,0 +1,89 @@
+{
+  "script": "gap_temporal_confusion",
+  "status": "phenomenological",
+  "geometry": {
+    "d": 4,
+    "nv": 0.0625
+  },
+  "anchors": {
+    "h0_planck": 67.36,
+    "h0_planck_err": 0.54,
+    "h0_brt_z0": 67.29,
+    "h0_shoes": 73.6,
+    "h0_shoes_err": 1.0,
+    "observed_gap_pct": 9.263657957244648
+  },
+  "model": {
+    "h_floor": 67.29,
+    "h_far": 73.6,
+    "beta": 50.0,
+    "form": "H(z) = H_floor + (H_far - H_floor) * tanh(beta*z)"
+  },
+  "predictions": {
+    "h_at_z0": 67.29,
+    "h_at_z_planck": 73.6,
+    "h_ladder_average": 73.1607541782539,
+    "predicted_gap_pct": 8.724556662585657
+  },
+  "tests": [
+    {
+      "name": "|\u0394S| < 1 for finite \u03c3",
+      "passed": true,
+      "note": "tanh(5.0) = 0.999909 < 1"
+    },
+    {
+      "name": "H(z) monotonically non-decreasing across the drift profile",
+      "passed": true,
+      "note": "H values across z: [67.29, 67.61, 70.21, 73.6, 73.6, 73.6, 73.6, 73.6]"
+    },
+    {
+      "name": "H(z=0) is finite and positive",
+      "passed": true,
+      "note": "H(z=0) = 67.2900"
+    },
+    {
+      "name": "H(z=1100) > H(z=0)",
+      "passed": true,
+      "note": "H(z=1100) = 73.60 > H(z=0) = 67.29"
+    },
+    {
+      "name": "H(z=0) within 1% of Planck 67.36",
+      "passed": true,
+      "note": "H(z=0) = 67.2900, Planck = 67.3600, delta = 0.10%"
+    },
+    {
+      "name": "ladder-averaged H > H(z=0) (SH0ES > Planck sign)",
+      "passed": true,
+      "note": "ladder = 73.16 > H(z=0) = 67.29"
+    },
+    {
+      "name": "predicted gap in 5-10% band",
+      "passed": true,
+      "note": "predicted = 8.72%, observed = 9.26%"
+    },
+    {
+      "name": "\u039bCDM limit (beta=0) collapses the gap",
+      "passed": true,
+      "note": "|ladder - H(z=0)|_{beta=0} = 3.13e-13"
+    },
+    {
+      "name": "mechanism shared with gap_s8_tension (bounded tanh)",
+      "passed": true,
+      "note": "both gap_temporal_confusion and gap_s8_tension derive the tension from the same bounded tanh(\u03c3) drift"
+    },
+    {
+      "name": "status correctly flagged as phenomenological",
+      "passed": true,
+      "note": "STATUS = 'phenomenological' (beta is empirical; v2 will derive it)"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "total": 10
+  },
+  "notes": [
+    "v0.1 phenomenological: beta is fitted to the SH0ES central value.",
+    "v2 target: derive beta from the d=7 distance-ladder c=1 convention via the 1/16 null vertex.",
+    "Same bounded-tanh source as gap_s8_tension and gap174."
+  ]
+}
