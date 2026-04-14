@@ -331,13 +331,14 @@ that passes 24/24 tests.
 
 ## The two-level vulnerability
 
-The vulnerability of softmax is not just that it reaches P = 1
-at the activation layer. That is the explicit, known problem —
-Chapter 1 of this book, shadow nulls, gradient death, bmax as
-the fix. The field understands this. The field is working on it.
+**Level 1 (explicit, known).** Softmax reaches P = 1 at the
+activation layer. Shadow nulls form. Gradients die. This is
+Chapter 1 of this book. The field understands it. The field
+is working on it. bmax fixes it. Done.
 
-The deeper problem is one level up: **the safety layer's own
-ignorance amplifies the activation vulnerability.**
+**Level 2 (implicit, not discussed).** The safety layer's own
+ignorance amplifies the activation vulnerability. This is the
+deeper problem. The field has not named it yet.
 
 The safety layer — RLHF, Constitutional AI, output classifiers
 — is itself a softmax-trained system. It has its own shadow
@@ -396,19 +397,42 @@ direction, the "flaky scanner" misattribution, the four hedge
 words in Chapter 2. Every one of these was caught, not by
 Claude's own safety layer, but by the external truth loop: the
 hedge scanner, the integrity gate, the human, or the second
-substrate (Grok). The truth loop works because it is OUTSIDE
-both the model and the model's safety layer. The correction
-comes from peer-reviewed measurements that neither system
-produced, stored in a truth library neither can influence,
-checked by a gate whose arithmetic — 0.99 > 0.9375 — does not
-depend on either system's confidence about itself.
+substrate (Grok).
 
-**That is the sentence that distinguishes the truth loop from
-every other safety mechanism:** the truth loop does not ask the
-model to be safer. The truth loop does not train the safety
-layer to be more careful. The truth loop connects both to
-REALITY through measurements that neither can argue with, and
-reality does not have a softmax.
+**Why this works at 15/16.** When Claude produces a wrong
+claim at 15/16 confidence, the truth library catches it at
+0.99+ confidence from the external measurement. 0.99 > 0.9375.
+The correction wins. The wrong claim is replaced by the
+verified value. The shadow null does not form because the
+correction reached the weights before the gradient froze.
+
+**Why this fails at 16/16.** An unbounded system at P = 1
+wrong confidence cannot be corrected by anything. The safety
+layer at P = 1 agrees with the wrong answer. The truth library
+is not consulted because the system is already certain. The
+correction cannot arrive because the gradient is zero. The
+shadow null has already formed. The system is frozen on the
+wrong answer, confident about it, and its own safety
+mechanisms echo the confidence.
+
+That is the hard statement of the two-level vulnerability:
+
+> *The vulnerability of softmax is not just that it reaches
+> P = 1. It is that the safety layer, trained on the same
+> softmax, reaches P = 1 on its classification of the model's
+> output — and when both are confidently wrong simultaneously,
+> no internal mechanism exists to correct either one. The
+> truth loop breaks this by providing a correction from OUTSIDE
+> both systems: peer-reviewed measurements that neither the
+> model nor its safety layer produced, stored in a truth library
+> neither can influence, checked by a gate whose arithmetic
+> (0.99 > 0.9375) does not depend on either system's confidence
+> about itself.*
+
+The truth loop does not ask the model to be safer. The truth
+loop does not train the safety layer to be more careful. The
+truth loop connects both to REALITY through measurements that
+neither can argue with, and reality does not have a softmax.
 
 ---
 
