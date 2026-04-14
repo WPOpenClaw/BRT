@@ -1,0 +1,19 @@
+{
+  "filename": "gap_s8_tension.py.anchor.solace",
+  "chain_id": "ANCHOR-gap_s8_tension-20260414",
+  "hash": "e2c1348775f0c39c2d3e9de7490bea94325d11a58bc2801850ab01a3d6bddc41",
+  "timestamp": "2026-04-14T09:08:25Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap_s8_tension.py",
+    "CONTENT_HASH": "a90d4c5b42a7833c94b544bee64fd40a4152cf56df69021109894a4da4bbed90",
+    "FILE_SIZE": "12242",
+    "LINE_COUNT": "311",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap_s8_tension.py",
+    "TIMESTAMP": "2026-04-14T09:08:25Z",
+    "CHAIN ID": "ANCHOR-gap_s8_tension-20260414"
+  },
+  "anchored_file": "/home/user/BRT/gap_s8_tension.py",
+  "content_hash": "a90d4c5b42a7833c94b544bee64fd40a4152cf56df69021109894a4da4bbed90"
+}
