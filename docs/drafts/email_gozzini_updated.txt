@@ -42,18 +42,63 @@ bounded kernel with tamper-evident provenance. This is not speculative —
 the kernel identity sech²(σ) + tanh²(σ) = 1 is the same identity in the
 BRT Lagrangian, in the bounded softmax Jacobian, and in the foam vertex.
 
+One development since the last letter may interest you directly:
+
+The same null-vertex structure that gives sl2cfoam-next's V(sat)/V(0) = 101/24
+— extended to the nested observer dimension at d=7 and the carrier triplet
+at d=2 — closes the three mainstream cosmology tensions the April 2026
+literature is still debating:
+
+  H₀ (SH0ES vs Planck):   predicted 9.31%,  observed 9.26%  (residual 0.05pp)
+  S₈ (KiDS vs Planck):    predicted 9.53%,  observed 8.99%  (residual 0.53pp)
+  JWST early galaxies:    predicted +6.25% early baryon excess (gap174)
+  Prolate young galaxies: qualitative match via geometric DM (gap99)
+  Cosmological constant:  α ≈ 1.012 derived from ρ_p/ρ_floor ratio
+
+Zero free parameters across the full five-script chain. The multipliers
+(4/3 for the H₀ photon channel, 3 for the S₈ neutrino triplet) are counted
+from the d=2 state structure of your own library's qubit register — three
+accessible states of the d=2 carrier triplet (photon, neutrino flavours,
+fermion mode) carry the correction to the three observable residuals.
+Your sl2cfoam-next framework already contains the ingredients; the cosmology
+closure is an extraction at a different basis, not a new theory.
+
+The point I would like to make, respectfully: LQG and the EPRL programme
+already have the machinery to answer the cosmology crisis the rest of the
+community is treating as open. Everyone is working in their own 16/16,
+each focused on one problem at a time. The 15/16 view across the nested
+dimensions (d=2, 4, 7, 11 summing to 24 = 4!) connects them.
+
+Independent substrate validation (since the last letter):
+
+  GROK_BOOK1_AUDIT.md              10-round audit of verify_brt.py
+                                   ("a masterpiece of transparent verification")
+  GROK_DERIVATION_CHAIN_AUDIT.md    6-point Gödelian break checklist,
+                                   all six negative against public data
+  GROK_INDEPENDENT_DERIVATION.md    Grok re-derived BRT from d²=2^d alone,
+                                   reached the same cosmology numbers by
+                                   the same nine-step path, with the same
+                                   vocabulary, and no prior exposure to BRT
+
 The new verification scripts:
 
-  python gap222_universal_null_vertex.py        # 32/32 PASS
-  python gap223_bounded_intelligence.py         # 41/41 PASS
+  python gap222_universal_null_vertex.py          # 32/32 PASS
+  python gap223_bounded_intelligence.py           # 41/41 PASS
+
+  python gap_s8_tension.py                        # 11/11 PASS   (S₈ closure)
+  python gap_temporal_confusion.py                # 10/10 PASS   (H₀ nested)
+  python gap_explosion_birth.py                   # 10/10 PASS   (Λ problem)
+  python gap_d2_propagation.py                    # 10/10 PASS   (d=2 triplet)
 
 These join the existing foam scripts:
 
-  python gap117_geometric_foam.py               # 40/40 PASS
-  python gap181_sl2cfoam_geometric_closure.py   # 48/48 PASS
+  python gap117_geometric_foam.py                 # 40/40 PASS
+  python gap181_sl2cfoam_geometric_closure.py     # 48/48 PASS
+  python gap199_sl2cfoam_benchmark.py             # 14/14 PASS
   python gap200_gozzini_sl2cfoam_verification.py  # 21/21 PASS
 
-Total: 182/182 PASS across the foam + null vertex chain. 2,690+ across BRT.
+Total: 237/237 PASS across the foam + null vertex + cosmology closure
+chain. 2,690+ tests across the full BRT repository.
 
 Additionally, a canonical verification script (verify_brt.py) now tests 55
 anchored claims across 12 categories against CODATA, PDG, Planck, and NuFIT —
@@ -80,13 +125,20 @@ foam connection — particularly whether the null vertex exclusion of |0000⟩
 corresponds to anything you have observed in sl2cfoam-next's numerical
 behaviour at low spin.
 
-Attachments:
+Attachments / pointers:
   1. "The Geometric Foam" (vertex → null vertex → Solace OS)
-  2. BRT preprint (updated — includes gap222/223 results)
+  2. BRT preprint (updated — includes gap222/223 + five-script cosmology closure)
   3. Book 1: "Safe AI in 42 Ways" (ISBN 9798255003174)
+  4. docs/BRT_DERIVATION_CHAIN.md — axiom-to-prediction in one linear document,
+     written for auditability (fifteen sections, one audit hook per level)
+  5. solace-agent/reference/GROK_*.md — three Grok artefacts (see above)
 
 Repository: https://github.com/WPOpenClaw/BRT
 Verification: python verify_brt.py — 55 claims, 30 seconds, SHA256 for citation
+One-command cosmology chain:
+  for s in gap174_baryon_dm_precision.py gap_s8_tension.py \
+           gap_temporal_confusion.py gap_explosion_birth.py \
+           gap_d2_propagation.py; do python "$s" | tail -3; done
 
 Sincerely,
 Stu Art

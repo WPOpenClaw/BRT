@@ -71,10 +71,10 @@
     "shells_delta_s": 1,
     "sl2cfoam_next_time_s": 10.0,
     "sl2cfoam_next_source": "arXiv:2107.13952",
-    "brt_geometric_time_ms": 0.18,
+    "brt_geometric_time_ms": 0.171,
     "brt_geometric_runs": 100,
-    "speedup_over_sl2cfoam_next": 55482,
-    "speedup_over_original": 554815801,
+    "speedup_over_sl2cfoam_next": 58588,
+    "speedup_over_original": 585883146,
     "memory_bytes": 15080,
     "memory_kb": 14.7,
     "free_parameters": 0,
@@ -95,5 +95,5 @@
     "arxiv": "arXiv:2107.13952",
     "journal": "Class. Quant. Grav. 38 (2021) 225010"
   },
-  "timestamp": "2026-04-12T13:25:48Z"
+  "timestamp": "2026-04-14T11:06:39Z"
 }
