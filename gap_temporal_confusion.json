@@ -83,7 +83,9 @@
   },
   "notes": [
     "v0.1 phenomenological: beta is fitted to the SH0ES central value.",
-    "v2 target: derive beta from the d=7 distance-ladder c=1 convention via the 1/16 null vertex.",
+    "Honest note (Stu correction, 2026-04-14): pure SR rapidity does NOT reproduce the gap magnitude. With sigma = SR rapidity, the model predicts H(z=0.05) ~ 67.6, not 73.6.",
+    "Real mechanism: c=1 distance-ladder systematic (Ch 2 \u00a72.4.2).",
+    "v2 target: derive the c=1 ladder correction from the d=7 observer slot via the 1/16 null vertex; replaces beta and moves status from phenomenological to derived.",
     "Same bounded-tanh source as gap_s8_tension and gap174."
   ]
 }

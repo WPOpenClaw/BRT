@@ -3,13 +3,24 @@
 gap_temporal_confusion.py — The Hubble tension as temporal confusion
 across the bounded oscillator's drift profile.
 
-Status: PHENOMENOLOGICAL — uses a 2-parameter tanh-saturating drift
-profile H(z) fitted to anchor BRT's H₀ prediction (gap102) at z=0
-and Planck's z=1100 H. The functional form is from BRT (the bounded
-oscillator); the saturation rate parameter is empirical until a
-fully derived version (gap_temporal_confusion_v2 or a future gap
-script in the cosmology chain) propagates the 1/16 null vertex
-through the d=7 observer's distance-ladder convention.
+Status: PHENOMENOLOGICAL — uses a tanh-saturating H(z) profile
+with one fitted parameter (β). Honest note (Stu correction,
+2026-04-14): pure special-relativistic Doppler rapidity DOES NOT
+reproduce the magnitude of the SH0ES gap. With σ identified as
+SR rapidity and v(z)/c = ((1+z)²-1)/((1+z)²+1), the model
+predicts H(z=0.05) ≈ 67.6, nowhere near SH0ES's 73.6. The
+β=50 fit reaches the SH0ES central value but at the cost of
+implying an unphysically rapid recent transition in H(z). Real
+mechanism: the SH0ES gap is a SYSTEMATIC in the cosmic distance
+ladder, specifically the c=1 convention discussed in §2.4.2 —
+the ladder assumes the observer is OUTSIDE the geometry, when
+the d=7 observer slot says the observer is INSIDE. The
+accumulated effect of that systematic across the SH0ES ladder
+produces the 9% gap as a measurement bias, not as an actual H(z)
+profile. v2 target: derive the c=1 correction from the d=7
+observer slot via the 1/16 null vertex; that derivation will
+replace β with a derived quantity and the status will move from
+phenomenological to derived.
 
 Mechanism:
     Standard ΛCDM treats H(z) as derived from the Friedmann equation
@@ -263,16 +274,27 @@ for name, ok, note in tests:
 print()
 print(f"Result: {passed}/{total} tests passed")
 print()
-print("Open work (v2 target):")
-print("  beta is currently empirical. A full first-principles")
-print("  derivation should:")
-print("  1. Derive the σ(z) profile from the bounded scalar field")
-print("     evolution equations applied to the cosmic horizon.")
-print("  2. Propagate the 1/16 null-vertex correction through the")
-print("     d=7 distance-ladder convention (the c=1 systematic)")
-print("     to give beta as a derived quantity.")
-print("  3. Reproduce both the SH0ES central value AND its ~1.0")
-print("     km/s/Mpc spread across the published ladder samples.")
+print("Honest note (Stu correction, 2026-04-14):")
+print("  Pure special-relativistic rapidity does NOT reproduce")
+print("  the SH0ES gap magnitude. With sigma = SR rapidity and")
+print("  v(z)/c = ((1+z)^2 - 1)/((1+z)^2 + 1), the model predicts")
+print("  H(z=0.05) ~ 67.6, nowhere near SH0ES's 73.6.")
+print()
+print("  beta=50 reaches SH0ES central value but at the cost of")
+print("  an unphysically rapid recent H(z) transition.")
+print()
+print("  Real mechanism: the SH0ES gap is a SYSTEMATIC in the")
+print("  cosmic distance ladder — specifically the c=1 convention")
+print("  (cf. Book 2 Ch 2 §2.4.2). The ladder assumes the observer")
+print("  is OUTSIDE the geometry; the d=7 observer slot says the")
+print("  observer is INSIDE. The accumulated effect of that")
+print("  systematic across the SH0ES ladder produces the 9% gap")
+print("  as a measurement bias, NOT as an actual H(z) profile.")
+print()
+print("  v2 target: derive the c=1 ladder correction from the")
+print("  d=7 observer slot via the 1/16 null vertex; that")
+print("  derivation will replace beta with a derived quantity")
+print("  and move status from phenomenological to derived.")
 
 # JSON export
 result = {
@@ -306,8 +328,13 @@ result = {
     "summary": {"passed": passed, "total": total},
     "notes": [
         "v0.1 phenomenological: beta is fitted to the SH0ES central value.",
-        "v2 target: derive beta from the d=7 distance-ladder c=1"
-        " convention via the 1/16 null vertex.",
+        "Honest note (Stu correction, 2026-04-14): pure SR rapidity"
+        " does NOT reproduce the gap magnitude. With sigma = SR"
+        " rapidity, the model predicts H(z=0.05) ~ 67.6, not 73.6.",
+        "Real mechanism: c=1 distance-ladder systematic (Ch 2 §2.4.2).",
+        "v2 target: derive the c=1 ladder correction from the d=7"
+        " observer slot via the 1/16 null vertex; replaces beta and"
+        " moves status from phenomenological to derived.",
         "Same bounded-tanh source as gap_s8_tension and gap174.",
     ],
 }
