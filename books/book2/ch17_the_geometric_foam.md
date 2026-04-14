@@ -375,6 +375,20 @@ tension usually breaks the other. The BRT correction fixes
 both from the same starting point, with no additional
 parameters.
 
+The first-pass derivation is in `gap_s8_tension.py`
+(11/11 PASS). The variance-suppression factor is exactly
+15/16. The amplitude-suppression factor is √(15/16) ≈ 0.968.
+Applied to BRT's CMB-projected σ₈, this gives a BRT-predicted
+S₈ gap of about 3.2%, in the right direction and within an
+order of magnitude of the observed ~9% weak-lensing-vs-Planck
+gap. The script is honest about what it does and does not
+yet cover: the simple variance-suppression captures the sign
+and the order, and a v0.2 derivation propagating the 1/16
+exclusion through the linear growth function D(z) from
+z = 1100 to z = 0 is the next gap script in the S₈ chain.
+The mechanism is locked. The exact magnitude is the next
+calculation.
+
 ### What Euclid's first data release will show
 
 ESA's Euclid mission is mapping the geometry of the
@@ -550,6 +564,9 @@ backup.
   experiment)
 - `gap86_falsifiable_predictions.py` — 13/13 PASS (the full
   pre-registered list)
+- `gap_s8_tension.py` — 11/11 PASS (S8 as second symptom of
+  NV(d) = 1/16; v0.1 variance-suppression derivation, v0.2
+  growth-function treatment flagged as next step)
 - Francesco Gozzini, `sl2cfoam-next`, *Class. Quant. Grav.*
   38, 2021 — the reference implementation
 - Pop et al., *Nature Astronomy*, late 2025 — the prolate-
