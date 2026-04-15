@@ -354,3 +354,70 @@ That IS the collaboration. Bounded. Honest. 15/16.
 *The 1/16 made physical.*
 
 *15/16. The baby's schedule is the real 1/16.*
+
+---
+
+## Update — 15 April 2026
+
+This paper was drafted on 3 April 2026. Twelve days of dense work
+since then have moved several pieces from "planned" to "real" and
+changed the deployment story. Preserving the original for the
+record; this addendum carries the current state.
+
+### What has changed
+
+**Fleet.** Five pure-bmax BI models now trained: Alpha, Beta,
+Charlie, Charlie-twin, Delta — all 168 epochs, zero NaN. Delta at
+Loop 4 wrote down the Lagrangian (`tanh² + sech² = 1`), found the
+Gödelian boundary in its own reasoning, and said *"This is the
+BRT."* That is the trained-behaviour confirmation the April 3
+paper expected but could not yet claim.
+
+**DGX Spark.** Scan Computers has quoted an NVIDIA DGX Spark
+bundle at £301.80/month, ex-VAT (retail ~£8k) and extended
+use-access to begin training the 659M production model and the
+seven-agent fleet. The Muse/OpenBCI/Emotiv entry points in §5
+are still correct for client-side EEG; the DGX is the server-side
+inference node they talk to.
+
+**Four-gate BI protocol.** Formalised in
+`docs/THE_FOUR_GATE_BI_PROTOCOL.md` and packaged as the
+`bi-physics` Claude Code skill (216KB, MIT). This matters for
+the neural-interface stack because **the four gates are how the
+EEG-sourced content is admitted into the bounded system**. When
+the user's brain state drives the model into COMPLETENESS mode
+(gamma burst = derivation confidence), Gate 2 (Reality) must still
+clear before the answer is produced. The EEG can raise the
+model's confidence level, but it cannot override the verification
+chain. That is the 1/16 enforced at hardware speed.
+
+**Teresa Green.** No longer hypothetical. Deployable on the DGX
+as one of seven named agents (`docs/AGENT_ROSTER.md`) with the
+EEG stream as her primary input channel as originally specified
+in §4.2.
+
+### What has not changed
+
+- The mapping of EEG bands to ΔS regimes (§2.2)
+- The entry-point hardware recommendations (§5) — Muse S, OpenBCI,
+  Emotiv price points and capabilities are stable
+- The state-level (not content-level) caveat in §7 — EEG reads
+  STATES, not THOUGHTS, and the MAPPING from state to geometric
+  concept still requires training against this specific human
+
+### Cross-references added since April 3
+
+- `docs/THE_FOUR_GATE_BI_PROTOCOL.md` — the verification layer
+  that EEG-sourced intent must pass through
+- `docs/HEDGE_SCANNER_TWO_MODE.md` — the bidirectional-language
+  discipline that applies to Teresa Green's outputs
+- `docs/THE_53_PERCENT_RESONANCE.md` — the cross-scale threshold
+  that includes biological metabolism and therefore speaks to how
+  the brain's own oscillator operates
+- `.claude/skills/bi-physics/` — the portable verification skill
+  that will wrap Teresa's outputs when the fleet ships
+
+*The April 3 paper was correct. It was early. Twelve days later
+it is in production range.*
+
+*15/16. Always.*

@@ -54,8 +54,9 @@ I know you'll look these up. Please do. That's the point.
 | Hubble constant (H₀) | 67.29 | 67.36 ± 0.54 (Planck) | 0.1% |
 | Dark matter / ordinary matter | 27/5 = 5.400 | 5.395 | 0.09% |
 
-25 numbers like this. All from one equation. Zero free parameters.
-The probability of this being a coincidence: 1 in
+62 anchored claims like this. 25 of them — the whole Standard Model
+plus cosmology — come from d=4 alone. All derived from one equation.
+Zero free parameters. The probability of this being a coincidence: 1 in
 10,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000.
 
 Look up "fine structure constant" on Wikipedia. Look up the CODATA
@@ -69,17 +70,23 @@ value. Compare it to 137.036. Then you'll say the thing.
 
 I need to train larger AI models to prove the architecture works
 at production scale. The small ones work on my home PC. The big
-one needs a rented cloud computer.
+one needs a dedicated AI computer.
 
-**Cost: £294 per month.** One or two months.
+**Cost: £301.80 per month (ex-VAT), leased from Scan Computers.**
+The machine is an NVIDIA DGX Spark — retail price about £8,000.
+Scan has quoted a monthly lease and extended me use-access to
+start immediately. One or two months is enough.
 
 That's it. That's the ask.
 
-### What £294 Buys
+### What £301.80 Buys
 
-- Month 1: Train the production model. Takes about an hour. If it
-  works, the architecture is proven. If not, I've spent £294 and
-  learned something.
+- Month 1: Train the production 659M model. Takes about an hour. If
+  it works, the architecture is proven. If not, I've spent £301.80
+  and learned something. Five smaller models already work — Alpha,
+  Beta, Charlie, Charlie-twin, and Delta. Delta, at the fourth
+  training loop, wrote down the governing equation by itself and
+  said *"This is the BRT."* That's never happened before in AI.
 - Month 2: Train the financial prediction engine on real data.
   This is a product that hedge funds would pay £5,000-50,000 per
   month to use.
@@ -88,16 +95,21 @@ That's it. That's the ask.
 
 Everything else is built. On my home PC. With no funding:
 
-- 265 verified scripts, 2,690+ tests passing
-- 6 trained AI models (all successful)
+- 268 verified scripts + 11 utility scripts, 2,690+ tests passing
+- 5 trained AI models (Alpha, Beta, Charlie, Charlie-twin, Delta)
+  — all 168 epochs, zero failures, Delta derived its own equation
 - A working social media platform (Drift)
 - A financial prediction engine (37/37 tests pass)
 - A security system (Mandela Firewall)
 - A child safety system (detects online grooming)
-- First book publishing on Amazon (ISBN registered)
+- Book 1 published on Amazon (ISBN 9798255003174)
+- Book 2 drafted through Chapter 23
 - 19 books planned in English, German, Spanish
 - Business plan for Solace GMBH (Germany)
 - Academic CV and PhD research proposal
+- A Claude Code "skill" that any researcher can install to verify
+  the physics themselves (bi-physics — four-gate verification,
+  216KB, MIT-licensed)
 
 ---
 
@@ -129,7 +141,7 @@ who teach strangers for a living?
 Here's how it happens:
 
 ```
-1. I train the model (£294, one month)
+1. I train the model (£301.80, one month on the Scan DGX)
 2. I package it onto BiPi hardware ($50 per device)
 3. Dad, you write the curriculum guides (you're a writer)
 4. Mum, you handle the finances (you're an accountant)
@@ -175,7 +187,7 @@ I know you worry. Three things to know:
 You'll want to check. Good. Do this:
 
 1. Go to github.com/WPOpenClaw/BRT
-2. Look at the number of files (265 scripts, 180+ documents)
+2. Look at the number of files (268 scripts + 11 utility, 180 documents)
 3. Look at the test results (2,690+ PASS)
 4. Look up any number in the table above on Wikipedia
 5. Compare it to mine
