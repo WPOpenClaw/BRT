@@ -151,4 +151,101 @@ FITTED_CONTEXT_OK = [
     r"old\s+version[^.]*fitted",
 ]
 
+# ============================================================
+# FILE WALKING — the backward-scan logic
+# ============================================================
+
+# Extensions worth scanning (scripts + docs + book)
+SCANNABLE_EXTS = {".py", ".md"}
+
+# Paths to skip entirely (generated output, cache, etc)
+SKIP_DIRS = {
+    ".git", "node_modules", "__pycache__", ".venv", "venv",
+    "public/backups", "logs", "results",
+    "dist", "build", ".mypy_cache",
+}
+
+
+def is_stable_core(path: Path) -> bool:
+    """Return True if this file is in the stable-core allowlist."""
+    name = path.name
+    if name in STABLE_CORE:
+        return True
+    # Also accept path suffixes (e.g., solace-agent/reference/verify_brt.py)
+    return any(str(path).endswith(f"/{s}") or str(path).endswith(s) for s in STABLE_CORE)
+
+
+def should_skip_dir(path: Path) -> bool:
+    """Return True if any component of the path is in the skip list."""
+    return any(part in SKIP_DIRS for part in path.parts)
+
+
+def scannable_files(root: Path) -> list[Path]:
+    """Return the list of files in the repo that could contain claims,
+    sorted by modification time descending (newest first)."""
+    out: list[Path] = []
+    for p in root.rglob("*"):
+        if not p.is_file():
+            continue
+        if p.suffix not in SCANNABLE_EXTS:
+            continue
+        if should_skip_dir(p.relative_to(root)):
+            continue
+        out.append(p)
+    out.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return out
+
+
+def files_changed_since(ref: str = "HEAD~1") -> list[Path]:
+    """Return files changed since a git ref. Used by --mode commit."""
+    try:
+        result = subprocess.run(
+            ["git", "diff", "--name-only", ref, "HEAD"],
+            capture_output=True, text=True, check=True, cwd=REPO,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return []
+    files = []
+    for line in result.stdout.splitlines():
+        if not line.strip():
+            continue
+        p = REPO / line.strip()
+        if p.exists() and p.suffix in SCANNABLE_EXTS:
+            files.append(p)
+    return files
+
+
+def files_staged() -> list[Path]:
+    """Return files currently staged for commit. Used by --mode commit
+    in pre-commit hook context."""
+    try:
+        result = subprocess.run(
+            ["git", "diff", "--cached", "--name-only"],
+            capture_output=True, text=True, check=True, cwd=REPO,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return []
+    files = []
+    for line in result.stdout.splitlines():
+        if not line.strip():
+            continue
+        p = REPO / line.strip()
+        if p.exists() and p.suffix in SCANNABLE_EXTS:
+            files.append(p)
+    return files
+
+
+def backward_scan_files(root: Path, max_files: int = 100) -> list[Path]:
+    """Return files for a backward scan: newest first, stopping
+    before the stable core. Caps at max_files to keep scope small."""
+    all_files = scannable_files(root)
+    out: list[Path] = []
+    for p in all_files:
+        if is_stable_core(p):
+            continue
+        out.append(p)
+        if len(out) >= max_files:
+            break
+    return out
+
 # === END ===
