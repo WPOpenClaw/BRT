@@ -243,6 +243,78 @@ of the BRT residual pattern, not as a derivation.
 
 ## §9. Why physics is the same everywhere — the saturation plateau
 
+### §9a. The time-dilation criterion: any time dilation ⇒ SR
+
+Before the saturation argument, a foundational principle
+must be stated. It is the reason every cosmology
+measurement has an SR-projection component in the first
+place, regardless of whether the measurement's authors
+name it that way:
+
+> **Any form of time dilation — classical velocity-frame,
+> gravitational, or cosmological redshift — is Special
+> Relativistic by definition. Time dilation is what SR
+> mathematically is. A measurement pipeline that involves
+> time dilation at any step is invoking SR (or SR + GR)
+> at that step, necessarily.**
+
+Every cosmology measurement involves time dilation in
+some form:
+
+- **CMB at z = 1100** is time-dilated by a factor
+  (1 + z) = 1101. Extracting "today's H₀" from
+  Planck/ACT data is an SR + GR translation of that
+  time-dilated signal back to the observer's frame,
+  using the assumed cosmic-evolution model (ΛCDM).
+- **Distance ladder at z ≈ 0.01–0.1** has modest
+  time-dilation factors (1.01–1.1). Every SN Ia light
+  curve is observed as *time-stretched* relative to its
+  rest-frame template, and that stretch IS SR time
+  dilation. The `c = 1` ladder convention is classical
+  SR applied at low z.
+- **Weak lensing at z < 0.3** has small time-dilation
+  factors. Nearby galaxy images are near-local-frame;
+  the measurement invokes minimal SR projection.
+- **BAO, galaxy clustering, cluster counts** each carry
+  their own time-dilation factor depending on the
+  effective redshift of the signal.
+
+The time-dilation criterion is non-negotiable: **there is
+no form of time dilation that sits outside SR's
+framework.** Classical SR covers velocity frames; GR
+adds gravitational potential; the two together cover
+cosmological redshift. A cosmology measurement that
+involves any of these is SR-ing, whether the paper names
+it that way or not.
+
+**Consequence for the residual ordering in §2.** The
+magnitude of the residual between BRT's prediction and a
+measurement's quoted value is expected to scale with the
+depth of the time-dilation factor in the measurement's
+extraction pipeline. σ8 (smallest time dilation) has the
+tightest BRT match (0.4σ against ACT). H₀ from the CMB
+(largest time dilation) has the loosest (2.6–4.9σ against
+ACT). The ordering is not a coincidence; it is the
+signature of SR systematics propagating through the
+cosmology-extraction pipeline with residuals accumulating
+wherever ΛCDM's assumed cosmic evolution differs from the
+true BRT geometry.
+
+**Why the residual is small rather than enormous.** At
+z = 1100, the naive (1 + z) factor is 1101. If BRT
+disagreed with ΛCDM structurally across cosmic history,
+the residual would be of order 1101× the disagreement.
+The fact that BRT's CMB-projected H₀ is off by only
+~2 % rather than ~1100 × is evidence that BRT and ΛCDM
+**agree almost everywhere along the SR projection path**.
+The residual is the trace of the few places they
+geometrically differ (the baryon-budget +6.25%, the
+clustering −3%, the distance-ladder c = 1 convention)
+propagated through the evolution and landing as a small
+accumulated systematic at the observer's NOW.
+
+### §9b. The saturation plateau
+
 The cosmological principle, as ordinarily stated, is
 *"the universe is homogeneous and isotropic on large
 scales."* This is usually taken as an axiom or an
