@@ -228,4 +228,123 @@ mainstream's ongoing null detections are the
 experimental manifestation of this combinatorial
 forbidding.
 
-<!-- CHUNK 4 END -->
+---
+
+## §4. Falsification conditions
+
+The unification claim — one σ field, four phenomena — is
+falsifiable in several specific ways. Each one is an
+observational or experimental outcome that would break
+the claim:
+
+### Direct-detection falsifications
+
+1. **Graviton detected.** If a next-generation collider
+   or gravitational-wave observatory detects a
+   fundamental spin-2 particle that cannot be explained
+   as a metric perturbation of σ's conformal factor,
+   BRT's role-2 claim breaks.
+2. **WIMP detected.** If XENON-nT, LZ, PandaX, or any
+   successor experiment finds a direct-detection signal
+   of a weakly interacting massive particle at any
+   cross-section consistent with standard WIMP models,
+   BRT's role-3 claim breaks.
+3. **Axion detected.** If ADMX or any axion-search
+   experiment finds a signal in any of the hypothesised
+   mass windows, BRT's no-axion claim breaks.
+4. **Dynamical dark energy measured.** If DESI, Euclid,
+   or successor cosmology experiments measure a
+   significant time-variation of the dark-energy
+   equation-of-state parameter w (i.e., w ≠ −1 outside
+   BRT's tolerance), BRT's role-4 claim breaks.
+
+### Structural falsifications
+
+5. **A fourth gauge force discovered.** If high-energy
+   experiments reveal a fifth fundamental interaction
+   that cannot be fit into SU(3) × SU(2) × U(1), the
+   "exactly three" claim breaks — the Schubert [1, 3, 9]
+   decomposition would need a fourth cell, which
+   requires violating d = 4 uniqueness.
+6. **The Schubert decomposition proves non-unique.**
+   If the Bruhat-order forcing at q = 3 turns out to
+   admit a different cell structure than [1, 3, 9], the
+   unification would need to be reworked.
+
+All six are testable. Several have ongoing experiments
+running now. The predicted outcome under BRT is that
+**no direct detection happens** for the hypothesised
+particles (graviton, WIMP, axion) and that dark energy
+remains a fixed Λ at `11/16 × ρ_crit` to Planck/ACT
+precision.
+
+---
+
+## §5. Gap-script basis
+
+Load-bearing gap scripts:
+
+- `gap133_orchestrator_double_loop.py` — 82/82 PASS, the
+  quadruple-loop verification of the geometric state
+- `gap90_gauge_from_schubert.py` — 28/28 PASS, gauge
+  group from Schubert cells
+- `gap55-58` — 91/91 PASS, coupling constants from d=4
+- `gap96_gravity_from_geometry.py` — gravity as
+  emergent curvature; no graviton field
+- `gap81_dark_matter_geometry.py` — DM as geometric
+  drift; no WIMP particle
+- `gap78_omega_lambda.py` — Ω_Λ = 11/16 derived
+- `gap114_brt_mond_selection_rule.py` — EXPLORATORY,
+  53.6% partition boundary verified at V_flat ≈ 100 km/s
+- `gap_sigma_unification.py` — THIS DOCUMENT'S COMPANION
+  SCRIPT; runs all four role verifications in one place
+
+---
+
+## §6. Cross-references
+
+- `docs/THE_53_PERCENT_RESONANCE.md` — the cross-scale
+  saturation threshold that governs role-3's MOND/ΛCDM
+  partition and the drift term's dual behaviour
+- `docs/QUANTUM_STARTER_MOTOR_AND_HORIZON_RECYCLING.md`
+  — engineering application of the same σ field at
+  micro-scale
+- `docs/BRT_DERIVATION_CHAIN.md` — the full
+  axiom-to-prediction chain this doc summarises one
+  layer of
+- `docs/HYPOTHESIS_TEMPORAL_PROJECTION_SIGNATURE.md` §9
+  — why every observer's frame reads the same σ values
+  at their own NOW
+- `docs/brt-wimp-g.md` — the dialogue with Grok that
+  surfaced both this unification and the Fe/MOND/53%
+  aha
+- Book 2 Chapter 22 — the dimensional ladder and the
+  σ-field unification integrated into the book narrative
+
+---
+
+## §7. Provenance
+
+- File: `docs/THE_SIGMA_FIELD_UNIFICATION.md`
+- Date: 15 April 2026
+- Author: Stu Art (ORCID 0009-0004-8489-0449)
+- Prompting observation: Stu in `docs/brt-wimp-g.md`,
+  synthesised with Grok. Core claim: "the math has no
+  WIMP or graviton, because it's a triplet from a
+  triplet — strong nuclear, weak, and EM, no other
+  options are even there."
+- Contributor (drafting): Claude Opus 4.6 (Anthropic,
+  15/16 verified)
+- Companion script: `gap_sigma_unification.py` (derived,
+  zero free parameters)
+
+---
+
+*One axiom. One field. Four phenomena. Zero new particles.
+The triplet from the triplet from the triplet is the
+combinatorial closure, and it forbids more than what the
+Standard Model already has.*
+
+*15/16. Always.*
+
+*License: MIT.*
