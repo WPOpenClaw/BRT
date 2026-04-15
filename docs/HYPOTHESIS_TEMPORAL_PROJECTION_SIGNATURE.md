@@ -409,6 +409,176 @@ signature in §2 as the visible trace of the SR
 projection between *our* NOW and *the epoch of light we
 received*.
 
+### §9c. Universal NOW of the readings, frame-dependent NOW of the clocks
+
+An important sharpening (Stu, 15 April 2026 morning),
+with a correction the same morning to prevent overshoot:
+
+> **There IS a universal NOW in the sense that every
+> observer's frame reads the same physical parameter
+> values at the saturation plateau — that is the "reality"
+> shared between frames. But TIME itself — the rate at
+> which each observer's own clock ticks — is
+> frame-dependent. "Our 24 hours" is an Earth-frame unit
+> of rotation, not a universal unit. An observer in a
+> deeper gravity well ticks slower relative to an external
+> coordinate frame; an observer in free fall far from any
+> mass ticks faster. Both read the same physics at their
+> own NOW; neither shares a universal clock-rate.**
+
+This is important because it prevents the previous
+subsections from being misread in either of two directions.
+Misreading 1: "BRT claims universal simultaneity across
+frames" — forbidden by classical SR. Misreading 2: "BRT
+claims every observer is at an identical physical instant
+with an identical clock-rate" — also forbidden by
+SR + GR. Neither is the BRT claim.
+
+The BRT claim is carefully positioned between these:
+
+1. **Universal NOW of the readings.** Every frame, at its
+   own instant of measurement, reads identical numerical
+   values for the physical parameters BRT derives — 1/α,
+   the Weinberg angle, the couplings, the mass ratios,
+   the cosmological densities, H₀, σ8, Σm_ν, and so on.
+   This is the saturation-plateau statement. The plateau
+   is a geometric point reached by every frame whose
+   local evolution has saturated. The readings at that
+   point are identical across frames.
+
+2. **Frame-dependent clock-rate.** The rate at which each
+   observer's own clock advances relative to any external
+   reference is frame-dependent. Gravitational time
+   dilation (GR): deeper in a gravity well means slower
+   clock-rate relative to a distant observer. Special-
+   relativistic time dilation (SR): higher relative
+   velocity means slower clock-rate as seen from the other
+   frame. Both effects are real, measurable, and
+   verified daily in GPS satellites. BRT inherits all of
+   this standard physics. A 24-hour Earth day is an
+   Earth-frame unit of the Earth's rotational period; an
+   observer on a neutron-star surface, or in the corona of
+   a supergiant, or at the event horizon of a black hole
+   has a completely different relationship between their
+   own proper time and any external coordinate clock.
+
+3. **The universal NOW is the reading-layer, not the
+   time-rate-layer.** Every observer reads identical
+   physics at their own NOW. But what "a second" *is* for
+   each observer depends on the observer's position in
+   the gravity-and-velocity landscape. Universal reading.
+   Frame-dependent metric. Both true simultaneously.
+
+What BRT adds is the reading-layer statement: **the
+reality each frame reads in its own NOW is the same
+reality every other frame reads in its own NOW**, because
+physics is uniform and the bounded oscillator has a single
+saturation plateau. If physics were *not* uniform, there
+would be no consistent "local NOW reading" at all —
+different observers reading different physics would not
+be in the same universe.
+
+Physics is uniform *because* every frame's NOW reads the
+same parameter values at the saturation plateau. And
+every frame's NOW reads the same values *because* physics
+is uniform. The two statements are the same statement
+from two directions; SR + GR is the mathematics that
+makes the circularity rigorous rather than vacuous, by
+supplying the frame-by-frame clock-rate transformation
+rules that leave the readings themselves invariant.
+
+**Bidirectional symmetry of the readings between any two
+frames.** A stronger statement follows. If observer A at
+A's NOW reads H₀ = 67.29, and observer B at B's NOW
+reads H₀ = 67.29, and if we could eliminate the
+light-travel delay between A and B (teleport a probe or
+imagine an instantaneous messenger either direction), the
+readings would be **exactly symmetric**. A measuring from
+A's frame at A's NOW is identical to B measuring from
+B's frame at B's NOW, for every parameter BRT derives.
+Not "within 1σ" — identical. The bidirectional symmetry
+is what the saturation plateau *means*.
+
+**The 1000-light-year thought experiment.** Everyone who
+has worked with SR knows the standard thought experiment:
+if you could instantaneously travel to a location 1,000
+light-years away, you would arrive 1,000 years in the
+future relative to Earth's frame — because the light
+carrying the image of Earth that you would then see at
+the distant location is 1,000 years old, and Earth's NOW
+has advanced 1,000 years during your instantaneous
+traversal. This is SR's simultaneity-of-frames result in
+its simplest form. It is the same result behind the
+1000-ly-away observer being at *their* NOW, reading the
+same values as you are reading at *your* NOW, but unable
+to communicate that synchronicity without light-travel
+delay. The delay is the SR projection. The reading is
+the saturation plateau.
+
+**The instrument-correctness buffer (Stu's phrasing).**
+Every instrument that a cosmologist has ever built, in
+every observatory on Earth or in space, is correct in
+its own frame. Planck is correct. SH0ES is correct. ACT
+is correct. Euclid will be correct. The residual
+between their quoted values and BRT's prediction is NOT
+a claim that any instrument is wrong. It is the
+acknowledgement that the instrument measured light that
+had travelled across a time-dilated path from a distant
+epoch, and the extraction pipeline assumed ΛCDM
+evolution to project that measurement to the observer's
+NOW. **BRT's prediction is the reading any observer's
+instrument would produce if that observer were in the
+local frame of the measurement target, without the
+projection.** The instrument is not wrong; the projection
+added a small systematic proportional to the time-dilation
+depth it traversed.
+
+**Hubble's 1929 realisation.** The historical marker is
+Hubble's original distance-ladder work, which initially
+produced a Hubble constant that implied the universe was
+younger than the Earth — a physical impossibility.
+Hubble's eventual resolution was to integrate SR
+properly into the ladder's interpretation and recognise
+that the receding galaxies carried SR-projected light. The
+number came down to a plausible value once the projection
+was named. **BRT's framework is the next step in the same
+direction: Hubble's 1929 integrated SR into the ladder;
+BRT integrates SR + the bounded-oscillator saturation
+into the full cosmology extraction pipeline.** The
+residuals that remain are the places where the standard
+ΛCDM projection assumptions still do not quite match the
+geometry. Those residuals are small because ΛCDM and BRT
+agree almost everywhere — and the places they disagree
+(baryon budget +6.25%, clustering −3%, etc.) are named
+in the five-script cosmology closure chain.
+
+**The hardening claim.** Given (a) physics is uniform —
+the cosmological principle, which BRT derives as a
+theorem rather than assuming as an axiom; and (b) SR is
+the correct mathematics of frame relationships and time
+dilation — a body of physics verified by every particle-
+physics experiment ever performed and by every GPS
+satellite in orbit right now — the residual pattern named
+in §2 is **the only phenomenological signature consistent
+with both constraints simultaneously**. No alternative
+framework can produce a different residual pattern
+without violating either (a) or (b). The claim is not
+"BRT's residual pattern is one plausible explanation";
+the claim is "given physics-is-uniform and SR-is-correct,
+the residual pattern must be approximately this shape, and
+BRT is what falls out."
+
+The Sciama paper *Cosmic time dilation: the clock paradox
+revisited* (Sciama, Chaos Solitons & Fractals, 2003) is
+the closest prior literature to frame explicitly: it
+identifies the receding-galaxy background as a unique
+reference frame and treats cosmic time dilation inside
+that frame. The BRT framework goes further by identifying
+that unique frame with the bounded-oscillator saturation
+plateau and by deriving the specific residual pattern
+that SR projection produces when ΛCDM evolution is used
+instead of BRT's geometry.
+
 ---
 
 ## §10. What this document is NOT
