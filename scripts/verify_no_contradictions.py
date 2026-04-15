@@ -74,4 +74,81 @@ STABLE_CORE = {
     "TECHNICAL_SUMMARY.md",           # docs/
 }
 
+# ============================================================
+# CANONICAL VALUES — the numerical anchors every file should
+# agree on. Extracted from the stable core. If a file claims
+# a different value for any of these, flag it.
+# ============================================================
+
+# Key: canonical name
+# Value: (expected numeric value, tolerance for "different", display string)
+CANONICAL_VALUES = {
+    "H0_BRT": (67.29, 0.05, "67.29 km/s/Mpc"),
+    "OMEGA_LAMBDA": (0.6875, 0.001, "11/16 = 0.6875"),
+    "OMEGA_M": (0.3125, 0.001, "5/16 = 0.3125"),
+    "OMEGA_B": (0.04883, 0.001, "25/512 ≈ 0.04883"),
+    "SIGMA_8": (0.811, 0.005, "0.811"),
+    "INV_ALPHA": (137.036, 0.01, "137.036"),
+    "SIN2_THETA_W": (0.23077, 0.001, "3/13 ≈ 0.23077"),
+    "ALPHA_S": (0.1179, 0.01, "~0.1179"),
+    "NS": (0.9653, 0.005, "0.9653"),
+    "R_TENSOR": (0.0035, 0.0005, "0.0035"),
+    "SIGMA_M_NU": (0.062, 0.005, "0.062 eV"),
+    "NV_4": (0.0625, 1e-6, "1/16 = 0.0625"),
+    "NV_7": (0.0078125, 1e-6, "1/128 = 0.0078125"),
+    "NV_11": (0.000488, 1e-6, "1/2048 ≈ 0.000488"),
+    "DM_BARYON": (5.4, 0.01, "27/5 = 5.4"),
+}
+
+# Numeric patterns to search for in files
+# Each pattern maps file-text to a canonical key if it references that value
+NUMERIC_PATTERNS = [
+    # H₀
+    (r"H_?0?\s*(?:=|≈|\s+is\s+)\s*(\d+\.\d+)\s*(?:km/s/Mpc|km·s-1·Mpc-1)?", "H0_BRT"),
+    # Ω_Λ
+    (r"Omega_?Lambda\s*(?:=|≈)\s*(\d+\.\d+)", "OMEGA_LAMBDA"),
+    (r"Ω_?Λ\s*(?:=|≈)\s*(\d+\.\d+)", "OMEGA_LAMBDA"),
+    # Ω_m
+    (r"Omega_?m\s*(?:=|≈)\s*(\d+\.\d+)", "OMEGA_M"),
+    (r"Ω_?m\s*(?:=|≈)\s*(\d+\.\d+)", "OMEGA_M"),
+    # 1/α
+    (r"1\s*/\s*alpha\s*(?:=|≈)\s*(\d+\.\d+)", "INV_ALPHA"),
+    (r"1\s*/\s*α\s*(?:=|≈)\s*(\d+\.\d+)", "INV_ALPHA"),
+    # sin²θ_W
+    (r"sin\^?2\s*theta_?W\s*(?:=|≈)\s*(\d+\.\d+)", "SIN2_THETA_W"),
+    (r"sin²\s*θ_?W\s*(?:=|≈)\s*(\d+\.\d+)", "SIN2_THETA_W"),
+    # Σm_ν
+    (r"Sigma\s*m_?nu\s*(?:=|≈)\s*(\d+\.\d+)\s*eV", "SIGMA_M_NU"),
+    (r"Σ\s*m_?ν\s*(?:=|≈)\s*(\d+\.\d+)\s*eV", "SIGMA_M_NU"),
+    # r tensor
+    (r"\br\s*\(tensor[^)]*\)\s*(?:=|≈)\s*(\d+\.\d+)", "R_TENSOR"),
+    # σ_8
+    (r"sigma_?8\s*(?:=|≈)\s*(\d+\.\d+)", "SIGMA_8"),
+    (r"σ_?8\s*(?:=|≈)\s*(\d+\.\d+)", "SIGMA_8"),
+]
+
+# ============================================================
+# STATUS CONSISTENCY — keywords that suggest fitted parameters,
+# which should not appear in scripts claiming STATUS = "derived"
+# unless immediately followed by a correction note.
+# ============================================================
+
+FITTED_KEYWORDS = [
+    r"\bfitted\b",
+    r"\bempirical\b",
+    r"\bfree parameter\b",
+    r"\btuned\b",
+]
+
+# Whitelist patterns that make fitted-keyword appearances OK
+FITTED_CONTEXT_OK = [
+    r"NOT\s+fitted",
+    r"no\s+free\s+parameters?",
+    r"zero\s+free\s+parameters?",
+    r"empirical[^_a-z]",  # "empirical anchor" is OK
+    r"was\s+fitted",  # historical note
+    r"previously\s+fitted",
+    r"old\s+version[^.]*fitted",
+]
+
 # === END ===
