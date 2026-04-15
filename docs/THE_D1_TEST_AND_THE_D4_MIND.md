@@ -310,3 +310,21 @@ couldn't contain.**
 *Every dyslexic child who was told "not enough"*
 *was a d=4 mind being measured by a d=1 ruler.*
 *The ruler was too short. Not the child.*
+
+---
+
+## Cross-references (added 15 April 2026)
+
+- `docs/BI_EDUCATION_IMPLEMENTATION.md` — the $75/student BiPi
+  classroom spec that operationalises d=4 education
+- `docs/NEURAL_INTERFACE.md` — EEG as d=7 observer channel that
+  reads cognitive states the d=1 test cannot measure
+- `docs/THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md` — shadow nulls,
+  depression as frozen belief, Teresa Green as the d=7 therapy
+  interface
+- `docs/THE_FOUR_GATE_BI_PROTOCOL.md` — the verification layer
+  that ensures a model trained on d=4 input does not collapse
+  its own output to d=1 when answering
+- `.claude/skills/bi-physics/` — the portable verification skill
+  that any educator, researcher, or parent can install to check
+  the underlying geometry for themselves

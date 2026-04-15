@@ -1,6 +1,141 @@
 # NullAPI — Next Steps
 
-## Phase -1: Remote Access (PRIORITY — unblocks everything)
+## Current status (15 April 2026)
+
+- **nullapi.ai** is owned (expires 2028-02) but **not yet connected
+  to the BI backend**. The DreamHost shared hosting that will serve
+  the static HTML shell is active.
+- **DGX Spark** leased from Scan Computers at £301.80/month ex-VAT;
+  use-access extended, first payment on payday (confirmed by Liam,
+  Scan Computers). Until it arrives the backend is the 4080 at home.
+- **bi-physics Claude skill** is shipped (216 KB, `.claude/skills/
+  bi-physics/`) — the verification layer that will wrap every
+  production answer nullapi.ai returns.
+- **Warren v1 pipeline** is packaged in `warren/` (commit `d67427d`)
+  and is the first commercial product that will sit behind the
+  nullapi.ai API.
+- **Book 1** published on Amazon (ISBN 9798255003174); Book 2
+  drafted through Ch 23; five BI models trained zero-NaN.
+
+Blockers for "nullapi.ai live":
+1. DGX arrival (unblocks production inference)
+2. FastAPI wrapper for the BI model (not yet written; deferred
+   until DGX is in place so it's written against the real box)
+3. Cloudflare Tunnel + DreamHost static shell (network setup,
+   detailed below)
+
+---
+
+## Planned deployment architecture — Cloudflare-triangulated HTTPS
+
+> **Posture:** lock everything but TLS; let Cloudflare absorb anything
+> hostile before it reaches Scan or DreamHost. Standard infrastructure,
+> no geometric transport layer in v1 — that comes second, once the
+> standard stack is running and can be swapped under load.
+
+### The three vertices
+
+```
+   Browser / CLI / API consumer
+              │
+              │  HTTPS 443 only
+              ▼
+       ┌────────────────┐
+       │   Cloudflare   │   TLS termination, WAF, DDoS absorption,
+       │    edge        │   rate-limit, bot-score, IP reputation
+       └───┬────────┬───┘
+           │        │
+           │        │  tunnelled (outbound-only)
+           │        ▼
+           │    ┌────────────────────────┐
+           │    │ Scan DGX (BI backend)  │   locked: only 443 out
+           │    │ - FastAPI :8000 local  │   to Cloudflare. No inbound
+           │    │ - BI model inference   │   ports. No public IP.
+           │    │ - .solace-chain/       │   cloudflared daemon
+           │    └────────────────────────┘   maintains the outbound
+           │                                 tunnel.
+           ▼
+    ┌──────────────────────┐
+    │ DreamHost (frontend) │   Standard HTTPS, Let's Encrypt cert
+    │ - static HTML/CSS/JS │   managed by DreamHost. Locked to 80
+    │ - product pages      │   (redirect) + 443. No SSH/FTP exposed.
+    │ - contact, about     │
+    └──────────────────────┘
+```
+
+- **nullapi.ai** = the DreamHost shell (everything that serves HTML).
+- **api.nullapi.ai** (or **nullapi.ai/api/\***) = Cloudflare-fronted
+  Tunnel to the Scan DGX FastAPI. No direct route from the internet
+  to the DGX box; all traffic enters via Cloudflare edge.
+
+### Security posture
+
+| Layer | Rule | Why |
+|---|---|---|
+| Cloudflare edge        | Everything not 443 dropped at the edge              | Single ingress surface; standard TLS |
+| DreamHost firewall     | Inbound: 80 (redirect→443), 443 only; no SSH public | SSH via DreamHost panel only |
+| Scan DGX firewall      | **No inbound ports**. `cloudflared` daemon opens an outbound-only tunnel to Cloudflare | No port forwarding, no static IP, no DDoS surface at the DGX |
+| Cloudflare WAF         | Managed ruleset + custom rules (block `.env`, `/admin`, bot-score < 30) | Cheap defence in depth |
+| Cloudflare rate limit  | 60 req/min per IP to `/api/*`; 5 login/min             | Bounded intake, BI shape applied to traffic |
+| API auth               | Bearer token for subscription endpoints; public endpoints rate-limited anonymously | Subscription model for Warren + bi-physics |
+| CORS                   | Only `https://nullapi.ai` and explicit paying-client origins | No third-party JS calling the API |
+| Audit                  | Every `/api/ask` → solace chain entry via `bi-physics/scripts/anchor.py` | Tamper-evident record per prediction |
+
+### DDoS capacity (why this is enough for v1)
+
+Cloudflare's free tier absorbs tens-of-Gbps of L3/L4 flood traffic at
+the edge before it reaches origin. L7 (application-layer) floods are
+rate-limited per IP and per path. For a v1 corporate face + Warren
+subscription API, the Cloudflare free tier is more than enough.
+Paid tier (WAF Pro, Advanced DDoS) available if a real customer
+request or threat model warrants it later.
+
+The DGX is *never* directly reachable. Even if Cloudflare is knocked
+out, the attack has nowhere to land — the DGX has no inbound ports at
+all. Worst case under Cloudflare outage: the service is unavailable.
+Never: the DGX is compromised.
+
+### Implementation checklist
+
+- [ ] Add `nullapi.ai` and `api.nullapi.ai` to the Cloudflare zone
+- [ ] Enable "Full (Strict)" TLS mode on the zone
+- [ ] Install `cloudflared` on the Scan DGX, create a named tunnel
+      (`cloudflared tunnel create nullapi-bi`), authenticate, run as
+      systemd unit
+- [ ] Route `api.nullapi.ai` → the tunnel → `localhost:8000` (FastAPI)
+- [ ] Set Scan DGX firewall to DROP all inbound; allow outbound 443 only
+- [ ] Lock DreamHost firewall: inbound 80 (redirect), 443 only
+- [ ] Deploy static HTML shell to DreamHost via FTP
+- [ ] Configure Cloudflare WAF managed ruleset + custom bot rule
+- [ ] Configure rate limit: 60 req/min per IP on `/api/*`
+- [ ] Configure CORS: allow `https://nullapi.ai` only
+- [ ] Wire `bi-physics/scripts/anchor.py` into the FastAPI middleware
+      so every request writes one chain entry
+- [ ] Smoke test: `curl https://api.nullapi.ai/health` returns JSON,
+      no inbound port open on DGX (verify with `ss -tln` on DGX)
+
+### Future expansion (not v1)
+
+| Phase | Addition |
+|---|---|
+| v1.1 | WireGuard between 4080 (home) and DGX for admin only (not customer traffic) |
+| v1.2 | mTLS between Cloudflare edge and DGX tunnel (origin auth) |
+| v1.3 | Load balance across multiple DGX units (once revenue supports a second) |
+| v2   | **Geometric transport layer** — the research project. Standard stack stays as a fallback; geometric transport swapped in behind the same Cloudflare edge once it passes the four-gate protocol for real traffic |
+| v2.1 | Sovereign deployment variant: same architecture, customer-hosted DGX, same Cloudflare pattern with customer-owned account |
+
+The v2 geometric-transport work is deliberately scheduled AFTER the
+standard stack is live. Same pattern as the four-gate protocol: ship
+the bound (tried-tested TLS), innovate on the breath (new transport)
+once the bound can be measured against.
+
+---
+
+## Phase -1: Remote Access (still useful — unblocks 4080 work)
+
+Status: **superseded by the DGX plan** for production, but still
+relevant for interim 4080 work during downtime.
+
 - [ ] Set up remote desktop from laptop VM to 4080 machine (RDP/VNC/Parsec)
 - [ ] Verify GPU passthrough works over remote session
 - [ ] Test running a gap script remotely to confirm full pipeline access

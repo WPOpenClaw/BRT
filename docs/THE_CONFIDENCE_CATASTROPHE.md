@@ -1365,7 +1365,7 @@ a specific manifestation.
 | `docs/SOVEREIGN_REGIONS.md` | Every region is a geometry, not a translation |
 | `docs/BI_SOVEREIGN_GOVERNANCE.md` | 50 states, 50 seeds, direct democracy at ratification |
 | `docs/DEPLOYMENT_OVERVIEW.md` | Dreamhost + Scan Cloud + Cloudflare, £299/month |
-| `docs/HARDWARE_DGX_SPARK.md` | DGX Spark ×2, 256GB, 2000 TOPS, £294/month |
+| `docs/HARDWARE_DGX_SPARK.md` | DGX Spark, 128GB unified, 2000 TOPS, £301.80/month ex-VAT |
 | `docs/DYNAMIC_BI_UPDATING.md` | Chain grows with verified facts, not internet slop |
 | `docs/GEOMETRIC_FILE_SYSTEM.md` | EARTH — nothing is 1, everything has a gap |
 | `docs/MULTI_CLAUDE_DEVELOPMENT.md` | Plan holds the context, not the conversation |
@@ -1391,7 +1391,7 @@ a specific manifestation.
 | `docs/AUTHORSHIP_AND_AI_STATEMENT.md` | The AI writes. The human thinks. Both are real. |
 | `docs/THE_SOCIAL_SCIENCES_ARE_BOUNDED.md` | 22 domains + sovereign regions + national shadow null |
 | `docs/THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md` | Depression = shadow null, therapy = sech² pulse |
-| `docs/FRIEND_SUMMARY.md` | Risk: £294. Upside: a company. |
+| `docs/FRIEND_SUMMARY.md` | Risk: £301.80/month. Upside: a company. |
 | `docs/DAD_SUMMARY.md` | The school in Africa costs $75 per child |
 | `docs/MUM_SUMMARY.md` | The work can't be lost again |
 | `docs/BOOK_BACK_PAGES.md` | 30 books, 30 tailored pitches, the reader is warm |

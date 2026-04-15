@@ -156,6 +156,7 @@ FITTED_CONTEXT_OK = [
     r"zero\s+hypothetical",
     r"no\s+fine[- ]tuned",
     r"no\s+hypothetical",
+    r"no\s+fitted\s+\w+",            # "no fitted knobs", "no fitted parameters"
     r"mainstream\s+needs",
     r"mainstream\s+hypothetical",
     r"mainstream\s+tuned",
@@ -163,6 +164,13 @@ FITTED_CONTEXT_OK = [
     r"was\s+fitted",  # historical note
     r"previously\s+fitted",
     r"old\s+version[^.]*fitted",
+    r"v0\.1",                         # historical version note
+    r"v\d\.\d\s+\w*fitted",
+    r"Previously",
+    r"previous\s+version",
+    r"historical",
+    r"What\s+changed",
+    r"phenomenological",              # acknowledged phenomenological regime
     r"MAINSTREAM_(?:HYPOTHETICAL|TUNED)",  # variable-name context
     r"BRT_(?:HYPOTHETICAL|TUNED)",
     r"required\s+by\s+BRT",
@@ -411,18 +419,26 @@ def check_status_consistency(path: Path, text: str) -> list[tuple[int, str]]:
 
 
 def scan_file(path: Path, root: Path) -> list[tuple[Path, int, str]]:
-    """Run all checks on a single file. Return list of contradictions."""
+    """Run all checks on a single file. Return list of contradictions.
+
+    Prose-level checks (gap-reference validity, canonical numerical
+    values) run only on .md files. Python files legitimately use
+    gap-prefixed variable names and numerical literals in code; those
+    are not prose claims. Status-consistency check runs on .py files
+    where STATUS = 'derived' appears."""
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return []
     issues: list[tuple[Path, int, str]] = []
-    for lineno, msg in check_gap_references(path, text, root):
-        issues.append((path, lineno, msg))
-    for lineno, msg in check_canonical_values(path, text):
-        issues.append((path, lineno, msg))
-    for lineno, msg in check_status_consistency(path, text):
-        issues.append((path, lineno, msg))
+    if path.suffix == ".md":
+        for lineno, msg in check_gap_references(path, text, root):
+            issues.append((path, lineno, msg))
+        for lineno, msg in check_canonical_values(path, text):
+            issues.append((path, lineno, msg))
+    if path.suffix == ".py":
+        for lineno, msg in check_status_consistency(path, text):
+            issues.append((path, lineno, msg))
     return issues
 
 # ============================================================

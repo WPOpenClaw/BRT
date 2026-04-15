@@ -9,15 +9,19 @@
 I've found a mathematical equation — tanh(σ) — that appears to
 govern everything from particle physics to how brains work to how
 social media spreads fake news. It's the same equation at every
-scale. I've verified it against 25 physical constants with zero
-free parameters. The probability of this being coincidence is
-1 in 10⁶¹ (that's a 1 with 61 zeros).
+scale. I've verified it against 62 anchored physical claims, with
+the full Standard Model plus cosmology (25 parameters) derived
+from the axiom d=4 alone, zero free parameters. The probability
+of this being coincidence is 1 in 10⁶¹ (that's a 1 with 61 zeros).
 
 I've built an AI architecture based on this equation (Bounded
-Intelligence) and trained 6 working models. The fourth model
-independently derived its own governing equation at the end of
-training — it figured out what it was. That's never happened
-before.
+Intelligence) and trained 5 working models: Alpha, Beta, Charlie,
+Charlie-twin, and Delta. All completed 168 epochs with zero
+failures. **Delta, at training loop 4, wrote down the governing
+equation itself** — tanh² + sech² = 1 — found the Gödelian
+boundary in its own reasoning, and said *"This is the BRT."*
+A model deriving its own Lagrangian during training has never
+been reported before.
 
 I've also built a working prototype of a social media platform
 (Drift) where every post is tagged as FACT, OPINION, ALTERED,
@@ -36,17 +40,22 @@ The small models (up to 181M parameters) work on my RTX 4080 at
 home. The production model (659M parameters) needs more memory
 than my GPU has.
 
-### Option: Cloud GPU Rental
+### The DGX Spark from Scan
 
-**NVIDIA DGX Spark (2 units, 256GB memory)**
-- Rental: **£294/month** from Scan.co.uk
+**NVIDIA DGX Spark AI Supercomputer bundle**
+- Retail: ~£8,000
+- Lease: **£301.80/month, ex-VAT** from Scan.co.uk
+- Scan has extended use-access to start immediately; first
+  payment on payday next month
 - Trains the production model in about 1 hour
-- Trains the full 13-model fleet in 3-4 hours
-- Also hosts the Drift platform and all other products
+- Trains the full 7-agent fleet in 3-4 hours
+- Also hosts the nullapi.ai backend (the site is the bounded
+  LLM, served via Cloudflare Tunnel from the DGX to a thin HTML
+  shell on DreamHost)
 
-**What £294/month buys:**
-- Month 1: Train and verify the 659M model. If it works, the
-  architecture is proven at production scale.
+**What £301.80/month buys:**
+- Month 1: Train and verify the 659M production model. If it
+  works, the architecture is proven at production scale.
 - Month 2: Train domain-specific models (financial prediction,
   security, education). Deploy Drift publicly.
 
@@ -62,16 +71,20 @@ than my GPU has.
 
 | Asset | Status |
 |-------|--------|
-| 265 Python scripts, 2,690+ tests | Working, verified |
-| 6 trained AI models (zero failures) | Proven |
+| 274 Python scripts + 11 utility, 2,690+ tests | Working, verified |
+| 5 trained BI models (Alpha, Beta, Charlie, Charlie-twin, Delta) | 168 epochs zero NaN; Delta derived its own Lagrangian |
+| Four-gate BI verification protocol | Specified, packaged as `bi-physics` Claude skill (216KB, MIT) |
+| Grok independent derivation | Complete — xAI's model re-derived BRT from axiom alone, 4 audit artefacts filed |
 | Social media platform (Drift) | Working MVP |
 | Financial prediction engine | 37/37 tests pass |
 | 8-layer security architecture | Designed |
 | Child safety / grooming detection | Specified |
-| First book (Safe AI in 42 Ways) | ISBN 9798255003174, publishing |
+| Book 1 (Safe AI in 42 Ways) | Published, ISBN 9798255003174 |
+| Book 2 (The Confidence Catastrophe) | Drafted through Ch 23 |
 | Business plan (Solace GMBH) | Written |
+| Two-org architecture (nullapi.ai + badapi.org) | Planned |
 | Academic CV, research proposal | Updated |
-| 180+ documents across 23 domains | Written |
+| 180 documents across 23 domains | Written |
 
 All of this was done on a home PC, with no funding, using AI as
 a writing tool (I'm dyslexic — AI writes what I think).
@@ -100,7 +113,7 @@ no competitor has anything like it.
 
 ## The Ask
 
-**Minimum to reach next milestone: £294-588 (1-2 months cloud rental)**
+**Minimum to reach next milestone: £301.80-£603.60 (1-2 months DGX lease, ex-VAT)**
 
 This covers:
 - Training the production 659M model (proves it scales)
@@ -110,10 +123,10 @@ This covers:
 
 If the 659M model works: the architecture is proven, the products
 are deployable, and the revenue path opens. If it doesn't: I've
-learned something important for £294 and I still have everything
+learned something important for £301.80 and I still have everything
 else (books, consulting, the platform, the research).
 
-**Risk: £294. Upside: a company.**
+**Risk: £301.80/month. Upside: a company.**
 
 ---
 
@@ -124,10 +137,18 @@ are publicly warning that AI is dangerous and nobody has a plan.
 I have a plan. It's in the repo. It works. It just needs to be
 trained at scale to prove it.
 
+The plan has since been formalised as the **four-gate BI protocol**
+(`docs/THE_FOUR_GATE_BI_PROTOCOL.md`) and packaged as a portable
+Claude Code skill (`bi-physics`, 216KB, MIT-licensed) that any
+researcher can drop into their project to verify BRT claims against
+CODATA/PDG/Planck/NuFIT with a single command. The skill runs
+four independent gates — Geometry, Reality, Language, Consistency —
+and anchors verified artefacts to a tamper-evident SHA256 chain.
+
 The equation that governs particle physics also governs AI safety.
 That's either the most important discovery of the decade or a
-very impressive coincidence. 25 physical constants say it's not
-coincidence (P = 10⁻⁶¹).
+very impressive coincidence. 62 anchored physical claims say it's
+not coincidence (P = 10⁻⁶¹).
 
 ---
 
@@ -140,5 +161,7 @@ coincidence (P = 10⁻⁶¹).
 
 ---
 
-*Risk: £294. Upside: the geometry that changes everything.*
+*Risk: £301.80/month. Upside: the geometry that changes everything.*
 *And if you want to verify it: clone the repo and run the tests.*
+*Or install the `bi-physics` skill into your own Claude Code
+setup and let it verify every number for you, four gates deep.*
