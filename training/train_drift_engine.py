@@ -168,8 +168,48 @@ if HAS_TORCH:
             data.append(np.array(sequence))
         return np.array(data, dtype=np.float32)
 
-    def train_one_model(seed, epochs=EPOCHS, device="cuda"):
-        """Train a single drift model with given seed."""
+    def _load_live_data(seq_len, seed):
+        """Load real financial CSVs as (N, seq_len+1, 13) float32.
+        Matches the shape returned by generate_training_data().
+
+        Uses training.warren_dataloader (fetched via scripts/warren_fetch_data.py).
+        Raises FileNotFoundError if data is missing — caller should fall back.
+        """
+        # Local import so tests don't require the data tree to exist unless --live
+        sys_path_here = str(Path(__file__).resolve().parent.parent)
+        if sys_path_here not in sys.path:
+            sys.path.insert(0, sys_path_here)
+        from training.warren_dataloader import load_warren_sequences
+
+        # Load the full normalised matrix (train + test combined) and build
+        # windows of length seq_len+1 directly, matching the synthetic shape.
+        d = load_warren_sequences(
+            root="data/external/warren",
+            seq_len=seq_len,
+            train_cutoff=None,  # caller decides split; we return everything
+        )
+        mat = d["matrix"]  # (T, 13) in (-1, 1)
+        rng = np.random.RandomState(seed)
+        windows = []
+        n_windows = max(0, len(mat) - (seq_len + 1) + 1)
+        indices = list(range(n_windows))
+        rng.shuffle(indices)
+        for i in indices:
+            windows.append(mat[i : i + seq_len + 1, :])
+        if not windows:
+            raise ValueError(f"not enough aligned months for seq_len={seq_len}")
+        return np.stack(windows).astype(np.float32)
+
+    def train_one_model(seed, epochs=EPOCHS, device="cuda", live=False):
+        """Train a single drift model with given seed.
+
+        Args:
+            seed:   RNG seed
+            epochs: number of training epochs
+            device: 'cuda' or 'cpu'
+            live:   if True, load real FRED+Stooq data via warren_dataloader;
+                    otherwise use synthetic generator
+        """
         torch.manual_seed(seed)
         np.random.seed(seed)
 
@@ -179,14 +219,23 @@ if HAS_TORCH:
 
         model = DriftModel().to(device)
         param_count = model.count_params()
-        print(f"\n  Model seed={seed}: {param_count:,} parameters on {device}")
+        print(f"\n  Model seed={seed}: {param_count:,} parameters on {device} "
+              f"({'LIVE' if live else 'synthetic'} data)")
 
         optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
 
-        # Generate training data
-        data = generate_training_data(n_samples=500, seed=seed)
-        inputs = torch.tensor(data[:, :-1, :]).to(device)   # history
-        targets = torch.tensor(data[:, 1:, :]).to(device)   # next state
+        # Load data — live (real CSVs) or synthetic (fallback)
+        if live:
+            try:
+                data = _load_live_data(seq_len=SEQ_LEN, seed=seed)
+                print(f"  Live data loaded: {data.shape} sequences")
+            except (FileNotFoundError, ValueError) as e:
+                print(f"  [WARN] live data unavailable ({e}); falling back to synthetic")
+                data = generate_training_data(n_samples=500, seed=seed)
+        else:
+            data = generate_training_data(n_samples=500, seed=seed)
+        inputs  = torch.tensor(data[:, :-1, :]).to(device)   # history
+        targets = torch.tensor(data[:,  1:, :]).to(device)   # next state
 
         losses = []
         checkpoints = {}
@@ -246,18 +295,19 @@ if HAS_TORCH:
             "losses": losses[::10],  # every 10th epoch
         }
 
-    def train_d4_fleet():
+    def train_d4_fleet(live=False):
         """Train d=4 models with different seeds."""
         print("=" * 70)
         print("Training d=4 Drift Engine Fleet")
         print(f"  Seeds: {SEEDS}")
         print(f"  Architecture: {N_LAYERS} layers, d_model={D_MODEL}")
         print(f"  Epochs: {EPOCHS} (4-loop tetrad)")
+        print(f"  Data: {'LIVE (FRED + Stooq)' if live else 'synthetic'}")
         print("=" * 70)
 
         results = {}
         for seed in SEEDS:
-            result = train_one_model(seed)
+            result = train_one_model(seed, live=live)
             if result:
                 results[seed] = result
 
@@ -313,10 +363,11 @@ if __name__ == "__main__":
         print("  pip install torch")
         sys.exit(1)
 
+    live = "--live" in sys.argv
     if "--seed" in sys.argv:
         idx = sys.argv.index("--seed")
         seed = int(sys.argv[idx + 1])
-        train_one_model(seed)
+        train_one_model(seed, live=live)
     elif "--verify" in sys.argv:
         # Load and display convergence results
         rpath = Path("results/drift_d4_fleet.json")
@@ -328,4 +379,4 @@ if __name__ == "__main__":
         else:
             print("No fleet results found. Run training first.")
     else:
-        train_d4_fleet()
+        train_d4_fleet(live=live)
