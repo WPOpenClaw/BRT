@@ -364,4 +364,90 @@ SHA256 of `gap129`'s output at publication date.
   §9c — why the reading-layer is universal (the
   cosmology-side reason why the engineered copy works)
 
-<!-- CHUNK 6 END -->
+---
+
+## §7. For the experimenter — step-by-step
+
+If you are a plasma-physics group considering the test,
+the minimal protocol is:
+
+1. **Start from an existing Hall thruster** you already
+   operate at baseline performance levels. Typical
+   laboratory Hall thrusters operate at 1–5 kW power,
+   produce 50–250 mN thrust, and have published Isp
+   around 1600–2200 s depending on design.
+2. **Characterise the baseline.** Measure thrust, Isp,
+   and efficiency at your standard operating points.
+   Publish or record these numbers before any
+   modification.
+3. **Modify the coil current profile along the
+   discharge channel to match sech²(x).** The
+   normalised profile is
+   `I(x) = I_max × sech²(k(x − x₀))`, where `x₀` is the
+   throat position, `k` is the sharpness parameter, and
+   `I_max` is the peak current. The specific values of
+   `k` and `x₀` depend on channel geometry; start with
+   `k` such that the sech² width is approximately
+   matched to the channel's natural resonance length.
+4. **Re-run the thrust and Isp measurements at the same
+   operating points** used in the baseline.
+5. **Compare.** BRT predicts +20% Isp. Record the
+   measurement honestly — positive, zero, or negative
+   — and submit the result.
+
+### How to submit results
+
+- Open an issue or pull request at
+  `github.com/WPOpenClaw/BRT` (or the eventual
+  `github.com/badapi/brt` mirror).
+- Include the raw data, the baseline characterisation,
+  the modified-coil characterisation, and a short
+  methods section describing the coil-current profile
+  used.
+- The solace chain will anchor the submission at the
+  UTC timestamp of the PR.
+- The next release of `verify_brt.py` will cite the
+  result — confirming or falsifying the gap129
+  prediction.
+
+### For the author of this document
+
+Stu Art (ORCID 0009-0004-8489-0449) does not have
+access to a Hall-thruster facility. This document is
+the specification of the experiment and the invitation
+to run it; the running itself belongs to the
+plasma-physics community. If you do run it, the chain
+records your contribution at the time of submission;
+the priority claim is the chain timestamp, not the
+book's publication date.
+
+---
+
+## §8. Citation
+
+- File: `docs/QUANTUM_STARTER_MOTOR_AND_HORIZON_RECYCLING.md`
+- Version date: 15 April 2026
+- Author: Stu Art (ORCID 0009-0004-8489-0449)
+- Contributor (drafting): Claude Opus 4.6 (Anthropic,
+  15/16 verified)
+- Independent substrate review:
+  `solace-agent/reference/GROK_TEMPORAL_MECHANICS_INTEGRATION.md`
+- Primary gap-script basis: `gap49f/g/h` (cosmological),
+  `gap129/149/175/176` (engineering), `gap135/136`
+  (biology-scale resonance)
+- Falsification test: Book 2 Chapter 17 §17.3 bet #6;
+  £50K university-plasma-lab Hall-thruster experiment
+- Repository: `github.com/WPOpenClaw/BRT`
+  (transitioning to `github.com/badapi/brt`)
+
+---
+
+*The geometry does not claim to be the final truth. It
+claims to be a description that keeps bounds
+fundamental, the observer in the counting, and the same
+physics operating from cosmic horizons to the iron in
+your brain to the magnetic nozzle on a satellite. The
+quantum starter motor is the engineering application of
+that description at the micro-scale end of the ladder.*
+
+*License: MIT.*
