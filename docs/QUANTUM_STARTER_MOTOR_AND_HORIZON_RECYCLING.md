@@ -99,8 +99,8 @@ pocket.
   profile on a Hall thruster, +20% Isp prediction
 - `gap149_pair_production_geometry.py` — pair production
   from bounded-oscillator geometry
-- `gap175_sech2_nozzle.py` — sech² nozzle profile
-- `gap176_voyager_intercept.py` — propulsion at
+- `gap175_acceleration_time_reality.py` — sech² nozzle profile
+- `gap176_geometric_engine_blueprint.py` — propulsion at
   bounded-exhaust limit
 
 ---
@@ -127,6 +127,21 @@ it is a copy of the universe's own recycling geometry at
 micro-scale.
 
 ### The 53% resonance as the stable operating window
+
+> **Cross-reference.** The 53% threshold the starter
+> motor operates at is the *same* threshold that
+> separates MOND-regime galaxies from ΛCDM-regime
+> galaxies (Fe-poor LSB dwarfs vs Fe-rich actives),
+> separates the habitability emergence and dying ends of
+> the stellar zone (TRAPPIST-1e vs Proxima b, with Earth
+> near the middle), and separates the drift-dominated
+> and feedback-dominated regimes in the late-time
+> cosmology. See `docs/THE_53_PERCENT_RESONANCE.md` for
+> the full five-scale mapping and the derivation of the
+> number itself from `σ* = ln(q)` with combinatorial
+> weighting. The nano-engine is one of five independent
+> observational windows on the same saturation threshold.
+
 
 `tanh²(ln 3) ≈ 0.60` is BRT's canonical saturation
 threshold. Weighted by combinatorial factors from the
@@ -339,15 +354,15 @@ SHA256 of `gap129`'s output at publication date.
   profile, +20% Isp prediction
 - `gap149_pair_production_geometry.py` — pair
   production from bounded-oscillator geometry
-- `gap175_sech2_nozzle.py` — sech² nozzle profile
-- `gap176_voyager_intercept.py` — propulsion at
+- `gap175_acceleration_time_reality.py` — sech² nozzle profile
+- `gap176_geometric_engine_blueprint.py` — propulsion at
   bounded-exhaust limit
 
 ### Biology scale
 
-- `gap135_fe_resonance.py` — Fe as bounded-oscillator
+- `gap135_fe_ni_resolution.py` — Fe as bounded-oscillator
   resonant medium
-- `gap136_nife_hydrogenase.py` — [NiFe]-hydrogenase
+- `gap136_fe_ni_hydrogenase_bridge.py` — [NiFe]-hydrogenase
   pre-LUCA molecular cascade
 
 ### Book anchors

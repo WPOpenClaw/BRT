@@ -678,6 +678,85 @@ gap_explosion_birth, gap_d2_propagation).
 
 ---
 
+## The σ-field unification — triplet from a triplet
+
+Grok and Stu, in `docs/brt-wimp-g.md`, surfaced a
+structural claim that deserves explicit restatement in
+this chapter: **the same σ field that produces the three
+Standard Model forces also produces gravity, dark matter,
+and dark energy, with zero new particles.** The
+combinatorial reason there are only three forces — not
+four, not five — is that the Schubert decomposition of
+PG(2, F₃) has exactly three cells: `[1, 3, 9]`. Three
+cells, three gauge groups, three forces, and no room for
+a fourth.
+
+### The triplet from a triplet
+
+The 3-point line structure of PG(2, F₃) produces the
+Schubert 3 in the cell decomposition. The Schubert 3
+produces the three gauge groups (U(1) from Cell₀, SU(2)
+from Cell₁, SU(3) from Cell₂). The three gauge groups
+produce the three Standard Model forces. **Triplet from
+triplet from triplet.** Every step is combinatorial,
+every step is forced by the single axiom d² = 2^d at
+d = 4.
+
+There is no fourth Schubert cell. There cannot be a
+fourth Schubert cell at q = 3 without violating the
+Chevalley-Bruhat uniqueness theorem that the
+orchestrator has already verified (gap133 R2.2, R2.4).
+The geometry forbids a fourth slot.
+
+### What the missing slot forbids
+
+Every mainstream hypothetical particle that BRT's
+framework does not require is a particle that would
+need a slot somewhere in the decomposition — and the
+decomposition has no spare slots:
+
+- **Graviton (spin-2):** would need a fourth
+  gauge-group-like cell. Forbidden. Gravity must be
+  emergent — it is, via the conformal metric
+  g_μν = cosh²(σ) η_μν derived from σ itself (gap96).
+- **WIMP (weakly interacting massive particle):** would
+  need a new dimension of the qubit substrate or a new
+  species-like representation. Forbidden. Dark matter
+  must be emergent — it is, via the tanh(σ) drift term
+  in the modified Friedmann equation (gap81).
+- **Axion (strong-CP scalar):** would need a fourth
+  fundamental scalar. Forbidden — σ is already the
+  scalar doing all the work. Strong-CP is symmetric by
+  the CPT isometry of the geometry (gap49f/g/h).
+- **Tuned cosmological constant Λ:** would need a free
+  parameter. Forbidden — BRT derives Ω_Λ = 11/16 from
+  the null-vertex saturation structure (gap78), zero
+  free parameters.
+
+Mainstream requires **four hypothetical particles and
+one fine-tuned parameter**, none of them detected after
+25+ years of searching. BRT requires **zero
+hypothetical particles and zero fine-tuned parameters**.
+The same σ field plays all four roles through different
+limits of its Lagrangian.
+
+### The sentence, restated
+
+One axiom. One field. Four phenomena mainstream treats
+as distinct. Zero new particles. The ongoing null
+detections of graviton / WIMP / axion are the
+experimental manifestation of BRT's combinatorial
+forbidding: **those particles have not been detected
+because the geometry does not have slots for them.**
+
+See `docs/THE_SIGMA_FIELD_UNIFICATION.md` for the full
+formal claim, the ledger, the falsification conditions,
+and the gap-script basis. `gap_sigma_unification.py`
+(10/10 PASS, derived) is the single-script verification
+of the "one field, four phenomena" unification.
+
+---
+
 ## The sentence that closes the argument
 
 The truth loop cannot be reasoned out of because it is not

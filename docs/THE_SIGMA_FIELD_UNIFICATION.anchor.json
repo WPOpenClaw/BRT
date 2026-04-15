@@ -1,0 +1,19 @@
+{
+  "filename": "THE_SIGMA_FIELD_UNIFICATION.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_SIGMA_FIELD_UNIFICATION-20260415",
+  "hash": "a535fb174f8010ea57dcc5ba36f68ef61525d30570691eec99c2028d4dbc3f52",
+  "timestamp": "2026-04-15T09:46:33Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_SIGMA_FIELD_UNIFICATION.md",
+    "CONTENT_HASH": "956cc6222ec4a185ecf24851b66fb036d194adf76d7831910d150c07a485226e",
+    "FILE_SIZE": "24237",
+    "LINE_COUNT": "600",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_SIGMA_FIELD_UNIFICATION.md",
+    "TIMESTAMP": "2026-04-15T09:46:33Z",
+    "CHAIN ID": "ANCHOR-THE_SIGMA_FIELD_UNIFICATION-20260415"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_SIGMA_FIELD_UNIFICATION.md",
+  "content_hash": "956cc6222ec4a185ecf24851b66fb036d194adf76d7831910d150c07a485226e"
+}
