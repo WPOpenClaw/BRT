@@ -99,4 +99,76 @@ the geometry, showing up wherever the geometry applies
 dimensional hierarchy is active in this collaboration",
 is everywhere with matter and energy and observers.
 
-<!-- CHUNK 3 END -->
+---
+
+## §3. The galactic MOND-vs-ΛCDM partition (the sharpest observational test)
+
+MOND (Modified Newtonian Dynamics) has fit the rotation
+curves of many low-surface-brightness and dwarf galaxies
+for four decades with extraordinary precision. It has
+also systematically failed on high-surface-brightness,
+Fe-rich galaxies like the Milky Way when you try to
+apply it to cluster dynamics or full cosmology. The
+mainstream resolution has been *"MOND is an effective
+phenomenology, not a fundamental theory; ΛCDM is the
+fundamental story, MOND fits are approximations that
+work when conditions are right."*
+
+BRT sharpens this. The bounded drift term in the
+modified Friedmann equation
+
+`H² = (8πG/3) ρ (1 − ρ/ρ_c) + tanh(σ)-drift term`
+
+has two limits of behaviour — cold-DM-like at high local
+density, warm-DM-like at low average density. The
+transition between the two IS the 53% saturation
+threshold. Galaxies sitting below that threshold (in
+density, in Fe abundance, in stellar feedback) show
+MOND-like rotation curves because the drift dominates
+their dynamics without much help from supernova-driven
+feedback. Galaxies sitting above that threshold (Milky
+Way, M31, high-SB actives) show ΛCDM-like behaviour
+because stellar feedback — specifically Fe production
+from repeated supernova cycles — has saturated the drift
+and is now the dominant dynamical influence.
+
+**The Fe abundance is the astrophysical marker.** You
+can read it off the spectra. Low [Fe/H] galaxies sit in
+the MOND regime; high [Fe/H] galaxies sit in the ΛCDM
+regime. This is not a fit — it is what `gap114` predicts
+from the geometry, and the 53.6% partition at V_flat ≈
+100 km/s is already verified in the existing simulation
+against published rotation-curve data.
+
+### Why the mainstream has not spotted this
+
+The MOND community and the ΛCDM community have been
+treating each other's successes as threats rather than
+complements. MOND fits LSB galaxies; ΛCDM fits cluster
+dynamics and CMB; neither fits all regimes at once, and
+each side interprets the other's successes as evidence
+that its own framework is wrong. The 53%-resonance view
+says both are right, neither is fundamental, and the
+drift term is the single underlying mechanism that
+produces the two apparent phenomenologies at two sides
+of the saturation threshold. **Fe abundance is the
+observable that tells you which side you are on.**
+
+### Status of the prediction
+
+- `gap81_dark_matter_geometry.py` — DERIVED (geometric DM
+  as tanh drift; no WIMP)
+- `gap114_brt_mond_selection_rule.py` — EXPLORATORY
+  (53.6% partition at V_flat ≈ 100 km/s, verified in
+  the existing sample)
+- **Explicit Fe-abundance mapping** — NAMED here for the
+  first time. Testable by cross-correlating published
+  galaxy rotation-curve catalogues with metallicity
+  surveys (SDSS, GAMA, MaNGA). If the Fe-poor population
+  systematically shows MOND-like behaviour and the
+  Fe-rich population systematically shows ΛCDM-like
+  behaviour, the 53%-resonance prediction is confirmed
+  at a new observational level. If not, the mapping is
+  broken.
+
+<!-- CHUNK 4 END -->
