@@ -248,4 +248,121 @@ def backward_scan_files(root: Path, max_files: int = 100) -> list[Path]:
             break
     return out
 
+# ============================================================
+# CHECK FUNCTIONS — return list of (line_number, message) tuples
+# ============================================================
+
+# Pattern for gap-script references
+GAP_REF_PATTERN = re.compile(
+    r"\bgap(_?[a-zA-Z0-9_]*\d+[a-zA-Z0-9_]*)\b"
+)
+
+
+def _gap_exists(ref: str, root: Path) -> bool:
+    """Return True if any file matching this gap-ref exists in the repo.
+    Accepts gap123_foo, gap123, gap_X_bar, etc."""
+    # Normalise leading underscore
+    ref = ref.lstrip("_")
+    # Try exact prefix match on repo gap files
+    candidates = list(root.glob(f"gap{ref}*"))
+    if candidates:
+        return True
+    candidates = list(root.glob(f"gap_{ref}*"))
+    if candidates:
+        return True
+    # Check if ref itself is a known full name
+    candidates = list(root.glob(f"*{ref}*.py"))
+    return bool(candidates)
+
+
+def check_gap_references(path: Path, text: str, root: Path) -> list[tuple[int, str]]:
+    """Flag gap-script references that don't resolve to any file."""
+    out: list[tuple[int, str]] = []
+    seen: set[str] = set()
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        for match in GAP_REF_PATTERN.finditer(line):
+            ref = match.group(1)
+            key = ref.lstrip("_")
+            if key in seen or not key:
+                continue
+            seen.add(key)
+            # Skip common false positives (gaps plural, gap word, etc.)
+            if key.lower() in {"s", "scripts"}:
+                continue
+            if not _gap_exists(key, root):
+                out.append((lineno,
+                    f"gap-script reference 'gap{key}' does not resolve "
+                    f"to any file in the repository"))
+    return out
+
+
+def check_canonical_values(path: Path, text: str) -> list[tuple[int, str]]:
+    """Flag numerical claims that disagree with the canonical values."""
+    out: list[tuple[int, str]] = []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        stripped = line.strip()
+        # Skip obvious non-claim lines
+        if stripped.startswith("#") and "=" not in stripped:
+            continue
+        for pattern, canonical_key in NUMERIC_PATTERNS:
+            for match in re.finditer(pattern, line, re.IGNORECASE):
+                try:
+                    claimed = float(match.group(1))
+                except (ValueError, IndexError):
+                    continue
+                expected, tolerance, display = CANONICAL_VALUES[canonical_key]
+                if abs(claimed - expected) > tolerance:
+                    out.append((lineno,
+                        f"canonical-value mismatch on {canonical_key}: "
+                        f"file claims {claimed}, canonical = {display} "
+                        f"(tolerance ±{tolerance})"))
+    return out
+
+
+def check_status_consistency(path: Path, text: str) -> list[tuple[int, str]]:
+    """Flag DERIVED scripts with fitted-parameter keywords that lack
+    a corrective context marker."""
+    if path.suffix != ".py":
+        return []
+    # Is this script claiming DERIVED status?
+    status_match = re.search(
+        r'STATUS\s*=\s*["\'](\w+)["\']', text)
+    if not status_match:
+        return []
+    status = status_match.group(1).lower()
+    if status != "derived":
+        return []
+
+    out: list[tuple[int, str]] = []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        for pattern in FITTED_KEYWORDS:
+            if re.search(pattern, line, re.IGNORECASE):
+                # Check for whitelist context within the same line
+                is_ok = any(
+                    re.search(wh, line, re.IGNORECASE)
+                    for wh in FITTED_CONTEXT_OK
+                )
+                if not is_ok:
+                    out.append((lineno,
+                        f"STATUS = 'derived' but line contains "
+                        f"fitted-parameter keyword; expected explicit "
+                        f"'NOT fitted' / 'no free parameters' context"))
+    return out
+
+
+def scan_file(path: Path, root: Path) -> list[tuple[Path, int, str]]:
+    """Run all checks on a single file. Return list of contradictions."""
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return []
+    issues: list[tuple[Path, int, str]] = []
+    for lineno, msg in check_gap_references(path, text, root):
+        issues.append((path, lineno, msg))
+    for lineno, msg in check_canonical_values(path, text):
+        issues.append((path, lineno, msg))
+    for lineno, msg in check_status_consistency(path, text):
+        issues.append((path, lineno, msg))
+    return issues
+
 # === END ===
