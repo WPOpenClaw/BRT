@@ -2,13 +2,50 @@
 
 **Where your wealth finds a home.**
 
-> **Status:** READY TO PROTOTYPE
-> **Hardware:** 4080 (16GB VRAM — 3.4M model fits easily)
-> **Priority:** HIGH — fastest path to verifiable product demo
-> **When:** Next quiet window (kids asleep)
+> **Status:** PACKAGED — see `warren/` workspace and the Warren v1
+>   pipeline (commit `e8172a9`, 15 April 2026). Analytical framework
+>   (`gap230_financial_drift_engine.py`) passes 37/37. Data fetcher,
+>   real-data dataloader, and `--live` trainer flag all shipped.
+>   Next step is a training run on the 4080 during downtime.
+> **Hardware:** 4080 (16GB VRAM — 3.4M model fits easily) for v1.
+>   Production runs move to the DGX Spark (£301.80/month ex-VAT lease).
+> **Priority:** HIGH — fastest path to verifiable product demo; first
+>   commercial test of the bi-physics four-gate verification skill.
+> **When:** Next quiet window (kids asleep). The warren/ flat
+>   workspace means a fresh Claude session on the 4080 can pick up
+>   where we left off without the full BRT repo context.
 > **Name origin:** Buffett (traded on tanh for 60 years) +
 >   Warren (a rabbit's safe place, bounded, protected) +
 >   Year of the Rabbit (the white rabbit, follow the geometry)
+
+---
+
+## Current state (15 April 2026)
+
+Shipped in the Warren v1 pipeline commit:
+
+- `scripts/warren_fetch_data.py` — public-CSV downloader (FRED +
+  Stooq, stdlib-only, no API keys). 11 FRED series + 4 indices.
+- `training/warren_dataloader.py` — CSV → tanh-bounded 13-indicator
+  resonance matrix. Monthly alignment, forward-fill, train/test
+  split on any cutoff date. Smoke test verifies `|matrix| < 1`.
+- `training/train_drift_engine.py` — `--live` flag dispatches to
+  the real-data loader; falls back gracefully to synthetic.
+- `training/download_warren.sh` — packager that creates a flat
+  `warren/` workspace with CLAUDE.md, README, SESSION_PROMPT,
+  requirements, and all five Python files. 108-120 KB total.
+- `warren/` — the packaged workspace, committed so it can be
+  downloaded as a zip from GitHub or pulled via sparse-checkout
+  onto the 4080 without cloning the full 617 MB repo.
+
+Still to do (post-training):
+
+- `warren/warren_backtest.py` — 2000-2025 held-out crash scorer
+  (authored in the main repo, copied into warren/ by the packager)
+- `docs/WARREN_V1_RESULTS.md` — structured results doc with
+  placeholders the training session fills in
+- FastAPI wrapper for nullapi.ai (after DGX is online)
+- Anchor trained weights to solace chain via `bi-physics` skill
 
 ---
 
