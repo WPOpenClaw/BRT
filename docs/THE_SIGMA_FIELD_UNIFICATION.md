@@ -208,7 +208,44 @@ d = 2 carrier modes. One geometry, one σ field, both
 gravity and gauge interactions inside the same 10d
 vacuum.
 
-<!-- CHUNK 3 END -->
+### §1a.C — The 9 / 13 / 27 ladder
+
+Three combinatorial counts appear at three different
+scales of the same geometry:
+
+| Count | Origin | Role |
+|---|---|---|
+| **9** | Schubert Cell₂ dimension = q² | The strong-interaction space. SU(3) has an 8-dim adjoint plus 1 singlet = 9 total modes in Cell₂. Arranged as a 3×3 grid of colour × colour products. |
+| **13** | \|PG(2, F₃)\| = full projective-plane order | The complete Schubert decomposition 1 + 3 + 9. All three gauge sectors together. `13 − 1 = 12` is the total gauge-boson count (8 gluons + 3 weak + 1 photon). |
+| **27** | q³ — the q = 3 cube, or the relevant size at the next projective level | Where the dark-matter-to-baryon ratio lives: DM/baryon = 27/5 from `gap174`, verified against Planck at 0.09%. The 27 is *not* an interaction count; it is a mass-ratio count at a higher level of the projective hierarchy. |
+
+**These are not multiplicative.** The 9 is *inside* the
+13 (as Cell₂ is one of three Schubert cells). The 27
+is *above* the 13 (at the next projective level). The
+ladder is sequential, not nested in the multiplicative
+sense. Each count has its own role:
+
+- 9 = "how many strong-sector modes exist in a single
+  Cell₂"
+- 13 = "how many total interaction modes exist in the
+  full PG(2, F₃) gauge decomposition"
+- 27 = "how many states exist at the q = 3 cube, which
+  is where the DM/baryon ratio 27/5 has its structural
+  origin"
+
+When a sceptic asks *"but why 13 total gauge
+dimensions and not 12 or 14?"* the answer is: because
+PG(2, F₃) has exactly 13 points by combinatorics, and
+every finite projective plane of order q has q² + q + 1
+points, and at q = 3 that is `9 + 3 + 1 = 13`. When a
+sceptic asks *"why is DM/baryon precisely 27/5?"* the
+answer is: because q³ = 27 is the next-level projective
+size and 5 is the Pascal-cell boundary at d = 4 (`gap130`
+nine canonical numbers).
+
+Three counts, three scales, one `q = 3`.
+
+<!-- CHUNK 4 END -->
 
 ---
 
