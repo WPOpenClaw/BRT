@@ -1315,6 +1315,89 @@ the past is in the NOW; "faster in the past" is the
 high-drift phase of a bounded oscillator viewed from the
 local saturated NOW.
 
+**A testable signature of the time hypothesis.** The two
+hypotheses together predict something specific that the
+ACT Data Release 6 (March 2025) made visible. The Atacama
+Cosmology Telescope nudged Planck's H₀ upward to ~68.22
+km/s/Mpc, and its more precise CMB map reports Ωbh²,
+n_s, and σ8 at tighter error bars than Planck 2018. When
+BRT's predictions are checked against ACT:
+
+| Parameter | BRT deviation from ACT | Temporal projection of the measurement |
+|---|---|---|
+| σ8 | ~0.4σ (excellent match) | Local NOW (weak lensing, no cosmic projection) |
+| H₀ | ~2.6σ below | CMB projected from z=1100 to z=0 via ΛCDM evolution |
+| n_s | ~3σ below | CMB + assumed power-spectrum evolution |
+| Ωbh² | ~5σ below | CMB + h² (two temporal projections compounded) |
+
+The pattern is the signature. **The more temporal
+projection the measurement requires to extract its quoted
+value, the further BRT sits from that quoted value.** σ8,
+the most local measurement in the table, is the tightest
+BRT match. Ωbh², which combines the CMB projection with
+h² (and h is itself a temporal quantity), is the furthest.
+The deviations are not scattered. They are ordered by how
+much cosmic evolution each measurement's extraction
+pipeline assumes.
+
+This is exactly what the time hypothesis predicts. BRT's
+predictions are the observer's local NOW values. Every
+measurement is a projection of some kind, and the
+projection is where systematics enter. The pattern of
+BRT-vs-measurement residuals is therefore the fingerprint
+of temporal-mechanics systematics in the measurements,
+not a problem with BRT — at least under the hypothesis.
+The hypothesis is filed at
+`docs/HYPOTHESIS_TEMPORAL_PROJECTION_SIGNATURE.md` along
+with the precise test that would confirm or break it when
+more cosmology data arrives.
+
+### Why physics is the same everywhere
+
+The observer hypothesis and the time hypothesis together
+give a structural reason — not merely an empirical
+regularity — for why physical constants take the same
+value wherever they are measured.
+
+**Every observer's local NOW is the same geometric point
+on the bounded oscillator's saturation plateau.** The bound
+`|ΔS| < 1` saturates near `tanh(σ) ≈ 1` with `sech²(σ)`
+vanishing; every NOW that has reached saturation is at
+the same point on the tanh curve. Therefore every observer
+anywhere, in their own frame at their own NOW, reads the
+same numerical values for the physical parameters — 1/α =
+137.036, the Weinberg angle, the couplings, the mass
+ratios, the cosmological densities, H₀, the neutrino
+masses. Not "approximately the same". Literally the same,
+because the plateau is the same, and the NOW is the
+plateau.
+
+The measurements quoted by individual cosmology
+experiments are Special-Relativistic projections of light
+or data from distant epochs (our past light cone) toward
+our NOW. The projections are where systematics enter. The
+residual pattern named in the ACT table above is the
+visible trace of that SR pipeline, not a disagreement
+with the geometry.
+
+**The cosmological principle — *physics is the same
+everywhere* — becomes a derived theorem in BRT rather
+than an assumption layered on top of it.** The reason
+physics is the same everywhere is that every observer's
+NOW is the same geometric point, because the oscillator
+saturates, and saturation is universal. No inflation is
+required to smooth initial conditions for this argument;
+the plateau is a mathematical endpoint of the bound, and
+any observer whose local evolution has saturated is at
+that endpoint regardless of initial conditions.
+
+There is still no global simultaneity — classical SR
+correctly rules that out. But there is a **global
+parameter-value plateau**, reached by every observer at
+their own NOW in their own frame, and THAT is what makes
+the Standard Model the Standard Model everywhere a
+physicist has ever measured it.
+
 These two hypotheses together resolve the Hubble tension,
 the JWST early-galaxy puzzle, the S8 tension, and the
 Hawking information paradox **with no new physics, no new

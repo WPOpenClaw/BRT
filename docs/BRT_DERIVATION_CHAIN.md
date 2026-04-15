@@ -424,6 +424,26 @@ combinatorial identity, a binomial coefficient, a Schubert
 cell count, a projective plane count, or a consequence of
 the null-vertex theorem.
 
+**Note on observer-frame invariance of the numerical
+predictions.** Every numerical value derived in this chain
+is the value at an observer's local NOW in their own
+frame. The bounded oscillator saturates; every observer's
+NOW is the same geometric point on the saturation
+plateau; therefore every observer anywhere reads the same
+numerical value for the same parameter in their own frame
+at their own NOW. There is no global simultaneity (SR is
+respected), but there is a universal parameter-value
+plateau (because the saturation is universal). This is
+why physics is the same everywhere in the universe:
+not by empirical regularity, but by the geometric property
+of the bound. The cosmological principle is a derived
+theorem rather than an assumption. See
+`docs/HYPOTHESIS_TEMPORAL_PROJECTION_SIGNATURE.md` §9 for
+the structural argument and the falsification conditions
+for the residual pattern between BRT's prediction and any
+experiment's quoted measurement (which is always an SR
+projection toward the measuring observer's NOW).
+
 **What this means for auditors.** If you find a claim in this
 document or in any gap script that does not trace back to
 `d² = 2^d` plus a finite chain of standard identities, you
