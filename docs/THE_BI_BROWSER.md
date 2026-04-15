@@ -304,6 +304,19 @@ human operating at the 1/16 position and asking the LLM *"should I
 open this elsewhere?"* — which the LLM can answer honestly because
 the four gates apply to *that* question too.
 
+**The same pattern runs on Drift.** Trolls on the Drift platform
+do not get banned; their drift-high posts simply do not propagate
+into the social graph. From the troll's side, the platform is
+working — posts appear, they can reply to themselves, the feed
+looks normal. From the graph's side, the posts are in an empty
+room. They either tune their behaviour to rejoin propagation, or
+they leave of their own accord, or they keep posting into the
+void forever without harm. Exactly the same architectural move as
+tokenise-don't-execute in the BiBrowser: *remove the receiver
+rather than fight the sender*. See
+`drift/PVP_TRUST_SYSTEM.md` §"The Jurassic Park denial" for the
+full write-up. Same geometric primitive, different substrate.
+
 ### What that means for the classical-browser attack catalogue
 
 Gone entirely — because the thing they attack has no presence in

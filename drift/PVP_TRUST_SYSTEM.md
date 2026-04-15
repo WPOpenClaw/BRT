@@ -213,6 +213,69 @@ showed them that performance generates silence and honesty
 generates connection. The same lesson every human learns —
 the geometry just made it visible.
 
+### The Jurassic Park denial — what the troll actually experiences
+
+Stu, 15 April 2026: *"They don't get banned — they simply talk to
+themselves until they are nice or leave the platform."*
+
+That is the cleanest statement of how Drift's geometric
+moderation feels from the troll's side. From *their* view, the
+platform is working: their posts appear in their own feed, they
+can scroll through their own history, they can even reply to
+themselves and see the thread grow. It looks like engagement.
+
+From the rest of the platform's view, nothing happens. The posts
+do not propagate into the wider social graph. There is no
+feedback loop the troll can iterate against — no dopamine hit of
+a stranger's reply, no anger to feed on, no cycle of provocation
+and response. There is silence on the receiving side and a
+normal-looking feed on the posting side. The Jurassic Park *"ah
+ah ah, you didn't say the magic word"* denial in social form.
+
+Three endings, all good for the platform:
+
+1. **They moderate themselves back into propagation.** Their
+   drift scores drop. Posts rejoin the graph. They didn't get
+   *banned*; they tuned themselves to the geometry and got
+   re-included. No punishment, no appeal, no narrative of
+   grievance to organise around.
+2. **They get bored and leave.** Shouting into a silence that
+   looks like engagement is strangely exhausting. There is no
+   hit. No one to fight. The performance collapses of its own
+   weight. They close the tab and do not come back — *quietly,
+   without a ban notification, without a victim story.*
+3. **They never notice and keep posting happily into the void.**
+   Harmless. The platform costs nothing to host their isolated
+   feed. Nobody sees it. The social graph is unaffected.
+
+The load-bearing property, the same as it is for the BiBrowser's
+refusal of injected scripts: **the attacker has no oracle telling
+them they've failed.** Classical moderation hands the troll a
+ban notice and a grievance narrative. Drift hands them nothing —
+no ban, no warning, no acknowledgement of their performance.
+Just the sound of their own voice in a room that is, to them,
+full, and to everyone else, empty.
+
+The cost asymmetry is enormous. Traditional moderation costs a
+platform: moderator hours, appeal processes, legal exposure,
+radicalisation events from banned users building counter-
+communities. Drift's geometric denial costs the platform nothing
+beyond the storage of posts nobody else sees. No moderator
+decisions. No appeals. No courts. No counter-platforms formed
+around "Drift banned me" grievance. *Nothing for the troll to
+organise around because nothing happened to them.*
+
+This is the same architectural move as the BiBrowser's
+tokenise-don't-execute pattern (`docs/THE_BI_BROWSER.md` §5) and
+as the four-gate protocol's refusal semantic
+(`docs/THE_FOUR_GATE_BI_PROTOCOL.md` §4). Three substrates, one
+geometric primitive: **the defender removes the receiver rather
+than fighting the sender.** Classical defence hardens the
+target; geometric defence makes the target absent from the
+attacker's reach. Payloads delivered into empty rooms have no
+oracle. Posts broadcast to empty graphs have no resonance. The
+bound is the same and it is substrate-agnostic.
+
 ---
 
 ## Guard System (Mandela as Town Guards)
