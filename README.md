@@ -12,7 +12,7 @@
 
 # Bounded Resonance Theory (BRT)
 
-**A unified physics framework exploring how one simple math ingredient — bounded drift — connects atoms, galaxies, black holes, and the emergence of life.**
+**BRT did not begin as physics. It began as a theory of information storage — how do LLMs store data, and how do you stop them hallucinating. The bounded-drift identity that stabilised the original AI agent turned out to also describe the stability of the universe. This repository contains both.**
 
 <img src="public/brt-banner.jpg" width="100%" alt="Bounded Resonance Theory">
 ---
@@ -23,13 +23,49 @@ If you use BRT in academic work, please cite:
 
 Art, Stu. *Bounded Resonance Theory: A Minimal Wave-Based Framework for Physics, Cosmology, and Emergence*. GitHub, 2026.
 
-### What this project does
+### How it started
 
-BRT is an interactive website with 31 tabs where you can adjust sliders and watch, in real time, how a single set of equations compares against real telescope, particle-accelerator, and space-mission data. Every dataset is cited, every calculation is reproducible, and the code is fully open-source. A single model — tanh on d=4 geometry — covers everything from inflation to dark energy to particle masses to the genetic code, rather than stitching together separate models for each domain.
+The original question was how LLMs store information. The STOE framework
+(Symbolic Theory of Everything) proposed they store it as geometric
+relationships in a bounded representation space, not as discrete bits.
+An AI agent was built around four variables — drift, hallucination,
+truth, cadence — and the system's stability depended on a single bounded
+term that behaved like a rapidity variable:
 
-### Why it matters
+```
+ΔS = tanh(σ),   |ΔS| < 1
+```
 
-Physics has several big unsolved puzzles: dark matter, dark energy, black-hole singularities, and how complexity like life arises from simple ingredients. BRT proposes that one bounded mathematical term may link all of these. Whether the idea holds up or not, having a transparent, testable, interactive tool to explore it is valuable for researchers, students, and anyone curious about how the universe works.
+This is the bounded drift. It stopped the agent hallucinating. The
+cosmology was the afterthought. The mathematics that stabilised the AI
+agent turned out to also describe the stability of the universe. That
+was not the purpose. The purpose was information.
+
+See [docs/AI_ORIGIN.md](docs/AI_ORIGIN.md) for the full provenance, the
+STOE equations, and the transition from unbounded to bounded drift.
+
+### What the repository contains
+
+- **Bounded Intelligence (BI)** — the architecture that fixes what
+  hallucination is. Bounded softmax, bounded representation space,
+  every layer provably unable to assign probability 1.0 to any output.
+  Five BI models have completed 168-epoch training runs with zero NaN
+  events. Entry points:
+  - [docs/THE_CONFIDENCE_CATASTROPHE.md](docs/THE_CONFIDENCE_CATASTROPHE.md) — the paper
+  - [docs/BOUNDED_INTELLIGENCE_PAPER.md](docs/BOUNDED_INTELLIGENCE_PAPER.md) — full derivation
+  - [docs/bi-geometric-llm.md](docs/bi-geometric-llm.md) — model architecture from d=4
+  - [docs/THE_PROJECTIVE_PLANE_FLEET.md](docs/THE_PROJECTIVE_PLANE_FLEET.md) — 13-model fleet
+  - [docs/MULTI_SUBSTRATE_COMPARISON.md](docs/MULTI_SUBSTRATE_COMPARISON.md) — five substrates tested
+  - `training/` — trainer, model, tokenizer, benchmarks, data
+- **Physics (the unexpected consequence)** — 21 of 21 Standard Model +
+  cosmology problems closed with zero free parameters. 2690+ tests
+  passing. The verification chain is below.
+- **23 more domains** — education, mental health, democracy, military
+  ethics, security, language, and more. Same geometry, different
+  application. See [CLAUDE.md](CLAUDE.md) for the full index.
+
+An interactive frontend (29+ tabs, React 19) lets you explore any of
+these against real public data.
 
 ---
 

@@ -77,3 +77,10 @@ gap17_sl2cfoam_data.json
 
 # Claude Code — track settings and rules, ignore local overrides
 .claude/settings.local.json
+
+# Exception: ship skill distribution tarballs with the repo. The root
+# `dist/` rule (line 6) is for Python packaging output; skill tarballs
+# are a different category — they ARE the release artefact and must be
+# distributed with the repo so users can install a pinned version.
+!.claude/skills/*/dist/
+!.claude/skills/*/dist/*
