@@ -1915,7 +1915,10 @@ print()
 # JSON EXPORT
 # =====================================================================
 
-os.makedirs("public/results", exist_ok=True)
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_OUT_DIR = os.path.join(os.path.dirname(_HERE), "logs", "orchestrator")
+os.makedirs(_OUT_DIR, exist_ok=True)
+_OUT_PATH = os.path.join(_OUT_DIR, "gap133-orchestrator-double-loop.json")
 export = {
     "script": "gap133_orchestrator_double_loop.py",
     "title": "The Orchestrator Eats Itself: Quadruple Pascal Loop",
@@ -1979,6 +1982,6 @@ export = {
     "chain_hash": chain_hash,
 }
 
-with open("public/results/gap133-orchestrator-double-loop.json", "w") as f:
+with open(_OUT_PATH, "w") as f:
     json.dump(export, f, indent=2)
-print("Results written to public/results/gap133-orchestrator-double-loop.json")
+print(f"Results written to {_OUT_PATH}")

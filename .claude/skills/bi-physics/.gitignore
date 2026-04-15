@@ -1,0 +1,8 @@
+# Derived artefacts — regenerated on every four-gate run.
+# The integrity logs (logs/integrity/) ARE the solace chain and
+# are committed. The orchestrator JSON is a large derived dump
+# and is not.
+logs/orchestrator/
+.hedge_verified
+__pycache__/
+*.pyc
