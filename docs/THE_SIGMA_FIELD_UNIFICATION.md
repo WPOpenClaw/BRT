@@ -107,7 +107,52 @@ parameters.**
 > (particle physicists, string-theory-fluent readers,
 > cosmologists, and GR practitioners).
 
-<!-- CHUNK 1 END -->
+### §1a.A — Three independent triplicates
+
+BRT has three *independent* triplet-structured phenomena.
+They are not nested multiplications; they are three
+distinct triplets each doing a different job, each
+tracing to `q = 3` combinatorially:
+
+1. **The spatial triplicate — (x, y, z)** in the d = 4
+   spacetime core. Three orthogonal directions the
+   observer can move or point instruments along. Derived:
+   the d = 4 spacetime has exactly 3 spatial dimensions
+   plus 1 time dimension, forced by the axiom
+   `d² = 2^d` at d = 4 plus the Lorentzian signature that
+   makes chirality possible (see orchestrator gap133 R3.5).
+
+2. **The gauge-group triplicate — U(1), SU(2), SU(3)** from
+   the Schubert cells [1, 3, 9]. Three gauge groups
+   producing three forces (EM, weak, strong). Derived:
+   the Schubert decomposition at q = 3 has exactly three
+   cells (gap90, gap133 R1.2). No fourth slot.
+
+3. **The generation / colour / carrier triplicate —**
+   three fermion generations (e/μ/τ, ν_e/ν_μ/ν_τ, u/c/t,
+   d/s/b), three quark colours (r, g, b), three d = 2
+   carrier modes (|01⟩ photon, |10⟩ neutrino, |11⟩
+   fermion-mode from `gap_d2_observer_pair`). All three
+   instances are *q = 3* showing up at different layers:
+   the generation count is Pascal-derived from d = 4,
+   the colour count is the SU(3) fundamental triplet,
+   and the carrier count is the d = 2 accessible-states
+   fraction `(2^d − 1)/2^d` evaluated at d = 2.
+
+These three triplicates are **independent**. The spatial
+triplicate is observable directly; the gauge-group
+triplicate is derived from Schubert combinatorics; the
+generation / colour / carrier triplicate is what
+populates the representations inside the gauge groups.
+They coexist; they do not multiply together. The reason
+"3" shows up three times in different roles is that
+`q = 3` is the single field-order parameter, and every
+structure at q = 3 inherits a factor of three somewhere
+in its combinatorics.
+
+Three triplets. One q. One axiom.
+
+<!-- CHUNK 2 END -->
 
 ---
 
