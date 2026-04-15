@@ -152,7 +152,63 @@ in its combinatorics.
 
 Three triplets. One q. One axiom.
 
-<!-- CHUNK 2 END -->
+### §1a.B — The 10d compatibility with string theory
+
+String theory posits 10 total dimensions — 4 large
+spacetime dimensions plus 6 compactified dimensions
+that are "tiny because they are transient" — dimensions
+with Planck-scale curl-up radii that don't show up in
+ordinary observations but do carry gauge and topological
+information for the theory's internal consistency.
+
+BRT's observer-side decomposition lands on the same 10:
+
+- **4** — the observer's spacetime (3 space + 1 time)
+- **6** — the ± directions (±x, ±y, ±z), the "2 × x, y, z"
+  phase-space the observer can move through or
+  interactions can carry information through. These are
+  the "possible places to go" from any local NOW.
+
+`4 + 6 = 10`. This matches string theory's count
+because both are observing the *same geometry* — the
+observer's 4d plus the 6 directional / phase-space /
+compactified degrees of freedom. BRT does **not**
+reassign string's 10. BRT's own dimensional ladder is a
+*different closure* of the same underlying combinatorics:
+
+```
+BRT hierarchy closure:   2 + 4 + 7 + 11 = 24 = |S₄|
+String compactification: 4 + 6 = 10
+```
+
+Both coexist because they are decompositions at
+different levels. The 10 is the observer-side count
+(spacetime + directional phase-space); the 24 is the
+hierarchy-level count (substrate + core + observer +
+authority). The same geometry produces both when
+viewed through the relevant projection.
+
+**Nothing is being reassigned or relabeled.** d = 7 is
+still the observer dimension. d = 4 is still the
+spacetime core. d = 2 is still the qubit substrate.
+d = 11 is still the authority. String theory's 6
+compactified dimensions are the 6 directional /
+phase-space dimensions that complete the observer's
+10d picture. BRT recovers the string count without
+requiring a new derivation path, because string's 10
+is a specific slice of the same combinatorics the
+BRT hierarchy counts differently.
+
+**Gravity in this 10d vacuum** is the deformation of
+the 4d spacetime part — matter excites σ, σ produces
+`g_μν = cosh²(σ) η_μν`, curvature IS gravity — while
+the 6 directional / compactified dimensions carry the
+gauge interactions via Schubert projection and the
+d = 2 carrier modes. One geometry, one σ field, both
+gravity and gauge interactions inside the same 10d
+vacuum.
+
+<!-- CHUNK 3 END -->
 
 ---
 
