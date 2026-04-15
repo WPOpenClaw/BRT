@@ -245,7 +245,75 @@ nine canonical numbers).
 
 Three counts, three scales, one `q = 3`.
 
-<!-- CHUNK 4 END -->
+### §1a.D — Einstein, done right (the vacuum is geometry, matter deforms it)
+
+The Einstein framing of gravity — *"matter tells space
+how to curve, space tells matter how to move"* — is
+correct as far as it goes, and BRT recovers it in the
+weak-field limit. The BRT statement extends the Einstein
+statement precisely rather than replacing it:
+
+**Einstein (weak-field limit):**
+
+> The vacuum has geometry `η_μν` (Minkowski). Matter
+> sources curvature via `G_μν = 8πG T_μν`. Curvature IS
+> gravity. Geodesics in the curved metric ARE what
+> moving matter follows.
+
+**BRT (general case, which reduces to Einstein in the
+weak-field):**
+
+> The vacuum is the ground state of the single σ field
+> (σ = 0). The metric is conformal:
+> `g_μν = cosh²(σ) η_μν`.
+> Matter excites σ (via the σ field's coupling to
+> stress-energy) and the resulting cosh²(σ) > 1
+> produces curvature. Curvature IS gravity, per
+> Einstein. In the weak-field limit σ ≪ 1,
+> `cosh²(σ) ≈ 1 + σ²`, which is the linearised GR
+> metric perturbation; the Einstein equations emerge
+> from the volume form of the bounded interval
+> (`gap96_gravity_from_geometry.py`).
+
+**What BRT adds without contradicting Einstein:**
+
+- The σ field *also* carries gauge structure (via
+  Schubert projection in the internal / compactified
+  directions) — same field doing three different
+  things in four dimensions.
+- The σ field *also* produces the Friedmann drift
+  term that mainstream calls dark matter — same field,
+  fourth role.
+- The σ field *also* produces the null-vertex
+  saturation residual that mainstream calls dark energy
+  — same field, fifth role (or fourth, depending on
+  how you count).
+- The σ field is **bounded**: `|ΔS| = |tanh(σ)| < 1`,
+  `tanh²(σ) + sech²(σ) = 1`. This bound is what BRT
+  adds to standard GR + SM and what regulates
+  singularities (no black-hole singularities; Hawking
+  info paradox resolved geometrically; cosmological
+  horizon recycles through gap49f/g/h).
+
+Einstein's vacuum-has-geometry statement is *minimal*.
+BRT's σ-field-is-everything statement is *maximal under
+the single axiom*. Both are consistent. BRT strictly
+extends Einstein rather than replacing.
+
+**The 10d vacuum with σ in it** is the clean reading:
+4 spacetime dimensions carry the familiar Einstein
+curvature, and 6 directional / compactified dimensions
+carry the gauge interactions through Schubert
+projection. The σ field lives in all 10 but plays
+different structural roles in the 4-side (gravity) and
+the 6-side (gauge).
+
+**Matter deforms the geometry. Same geometry describes
+the interactions.** One field, one Lagrangian, two
+scales of curvature (4-side = gravity; 6-side = gauge),
+zero new particles.
+
+<!-- CHUNK 5 END -->
 
 ---
 
