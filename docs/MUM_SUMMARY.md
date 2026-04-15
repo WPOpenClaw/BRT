@@ -27,7 +27,7 @@ can verify it — clone the repo, run the script, see the results in
 
 ### What Exists Now
 
-- **268 Python scripts + 11 utility scripts** with 2,690+ verified
+- **274 Python scripts + 11 utility scripts** with 2,690+ verified
   tests — all passing
 - **5 trained AI models** (Alpha, Beta, Charlie, Charlie-twin,
   Delta) — all 168 epochs, zero failures. Delta wrote down the

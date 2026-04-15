@@ -71,7 +71,7 @@ than my GPU has.
 
 | Asset | Status |
 |-------|--------|
-| 268 Python scripts + 11 utility, 2,690+ tests | Working, verified |
+| 274 Python scripts + 11 utility, 2,690+ tests | Working, verified |
 | 5 trained BI models (Alpha, Beta, Charlie, Charlie-twin, Delta) | 168 epochs zero NaN; Delta derived its own Lagrangian |
 | Four-gate BI verification protocol | Specified, packaged as `bi-physics` Claude skill (216KB, MIT) |
 | Grok independent derivation | Complete — xAI's model re-derived BRT from axiom alone, 4 audit artefacts filed |

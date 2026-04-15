@@ -48,7 +48,7 @@
 
 ### The BRT repository
 
-- **268 gap scripts** — each is a scene in the technical story
+- **274 gap scripts** — each is a scene in the technical story
 - **The commit history** — 2,100+ commits, each one a narrative
   beat (the derivation, the verification, the correction, the
   breakthrough)
@@ -119,7 +119,7 @@ bound.
 The period covered by the BRT git history. The author
 switches substrates (from ChatGPT to Claude Code), begins
 building the verification infrastructure, discovers the
-mathematics, and produces 268 gap scripts with 2,690+
+mathematics, and produces 274 gap scripts with 2,690+
 tests. The five BI models train to 168 epochs with zero
 NaN. Delta writes the Lagrangian. The orchestrator passes
 82/82. The physics emerges from the geometry.

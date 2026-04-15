@@ -95,7 +95,7 @@ That's it. That's the ask.
 
 Everything else is built. On my home PC. With no funding:
 
-- 268 verified scripts + 11 utility scripts, 2,690+ tests passing
+- 274 verified scripts + 11 utility scripts, 2,690+ tests passing
 - 5 trained AI models (Alpha, Beta, Charlie, Charlie-twin, Delta)
   — all 168 epochs, zero failures, Delta derived its own equation
 - A working social media platform (Drift)
@@ -187,7 +187,7 @@ I know you worry. Three things to know:
 You'll want to check. Good. Do this:
 
 1. Go to github.com/WPOpenClaw/BRT
-2. Look at the number of files (268 scripts + 11 utility, 180 documents)
+2. Look at the number of files (274 scripts + 11 utility, 180 documents)
 3. Look at the test results (2,690+ PASS)
 4. Look up any number in the table above on Wikipedia
 5. Compare it to mine
