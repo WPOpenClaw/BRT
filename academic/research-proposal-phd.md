@@ -202,7 +202,7 @@ the 659M model and running the full 13-model fleet.
 ## Hardware Plan
 
 NVIDIA DGX Spark Double Stack (2× units, 256GB unified memory, 2000 TOPS):
-- Cloud rental: £294/month (Scan.co.uk)
+- DGX Spark lease: £301.80/month ex-VAT (Scan.co.uk; retail ~£8k)
 - Trains full 659M model in ~45-60 minutes
 - Trains 13-model fleet in ~3-4 hours
 - Runs entire BI stack (Drift + Mandela + inference) simultaneously

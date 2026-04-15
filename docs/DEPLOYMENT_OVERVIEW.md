@@ -26,7 +26,7 @@
               ▼                 ▼
 ┌──────────────────┐  ┌──────────────────────────────────┐
 │    DREAMHOST     │  │         SCAN CLOUD                │
-│   (frontend)     │  │    DGX Spark ×2 (£294/mo)        │
+│   (frontend)     │  │    DGX Spark ×2 (£301.80/mo)        │
 │                  │  │                                    │
 │  Static HTML/JS  │  │  ┌─────────┐    ┌─────────┐      │
 │  drift/web/      │  │  │ Unit A  │◄──►│ Unit B  │      │
@@ -51,7 +51,7 @@
                       │   Cadence Analyser                  │
                       │   Sovereign Region Router           │
                       │                                    │
-                      │  Cost: £294/month                   │
+                      │  Cost: £301.80/month                   │
                       └──────────────────────────────────┘
                                     │
                               ┌─────┴─────┐
@@ -265,7 +265,7 @@ BI stack deployed. The remaining 94% is available for:
 Dreamhost: static frontend
 Scan Cloud: 1 seed, Drift API, basic Mandela
 Users: testing + early adopters
-Cost: £299/month (Dreamhost + Scan Cloud)
+Cost: £306.80/month ex-VAT (Dreamhost + Scan Cloud)
 ```
 
 ### Phase 2: Multi-Region (Month 3 → Month 6)
@@ -276,7 +276,7 @@ Scan Cloud: 3 sovereign seeds (GB, DE, ES)
             Full checkpoint fleet
             Grooming detection live
             Financial drift engine (subscription)
-Cost: £299/month (same hardware, more services)
+Cost: £306.80/month ex-VAT (same hardware, more services)
 ```
 
 ### Phase 3: Scale (Month 6 → Month 12)
@@ -309,9 +309,9 @@ Revenue: multiple product lines generating income
 |-----------|---------|--------|
 | Cloudflare (free tier) | £0 | £0 |
 | Dreamhost (shared) | £5 | £60 |
-| Scan Cloud (DGX Spark ×2) | £294 | £3,528 |
+| Scan Cloud (DGX Spark lease, ex-VAT) | £301.80 | £3,621.60 |
 | Domain (drift.com, when purchased) | — | ~£50/year |
-| **Total** | **£299** | **£3,638** |
+| **Total** | **£306.80** | **£3,681.60** |
 
 The entire BI deployment stack — AI models, social platform,
 security firewall, grooming detection, financial engine, sovereign
@@ -337,7 +337,7 @@ regions, Merkle chains — for less than £300/month.
 
 ---
 
-*£299/month. Two boxes. One geometry.*
+*£306.80/month ex-VAT. Two boxes. One geometry.*
 *Every product. Every region. Every security layer.*
 *The entire BI stack running at 6% of available memory.*
 *The other 94% is room to grow.*

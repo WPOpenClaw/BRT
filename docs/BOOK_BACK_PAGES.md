@@ -88,7 +88,7 @@
 
   The fix exists. It needs to be trained at scale.
 
-  Investment: £294/month trains the production model.
+  Investment: £301.80/month trains the production model.
   Return: the only AI architecture with a mathematical
   safety guarantee. In a world that desperately needs one.
 ```
@@ -102,7 +102,7 @@
   Every script runs. Every test passes.
 
   What it needs:
-  - Compute to train the 659M model (£294/month)
+  - Compute to train the 659M model (£301.80/month)
   - A company to deploy it (Solace GMBH)
   - People who understand it (you, if you've read this far)
 

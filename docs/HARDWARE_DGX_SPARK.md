@@ -1,6 +1,6 @@
 # Hardware Plan: NVIDIA DGX Spark Double Stack
 
-> **Status:** PREFERRED OPTION — £294/month cloud rental from Scan
+> **Status:** ACTIVE — £301.80/month ex-VAT lease from Scan (retail ~£8k; use-access extended April 2026; first payment on payday)
 > **Supplier:** Scan.co.uk (existing relationship, bought 4080 from them)
 > **Product:** NVIDIA DGX Spark Double Stack Bundle (2× DGX Spark)
 > **Scan code:** LN149928
@@ -12,7 +12,7 @@
 For £9/month more than an RTX 5090 desktop, we get purpose-built
 AI hardware with 8× the memory:
 
-| Spec | RTX 5090 (£285/mo) | DGX Spark ×2 (£294/mo) | Winner |
+| Spec | RTX 5090 (£285/mo) | DGX Spark (£301.80/mo ex-VAT) | Winner |
 |------|-------------------|----------------------|--------|
 | Memory | 32GB VRAM | 256GB unified (128×2) | Spark ×8 |
 | AI Performance | ~1000 TOPS | 2000 TOPS (1000×2) | Spark ×2 |
@@ -21,7 +21,7 @@ AI hardware with 8× the memory:
 | Storage | 4TB NVMe | 8TB NVMe (4×2) | Spark ×2 |
 | Network | Standard ethernet | ConnectX-7 SmartNIC 10GbE | Spark |
 | Purpose | Gaming GPU doing AI | AI machine doing AI | Spark |
-| Monthly cost | £285 | £294 | +£9 |
+| Monthly cost | £285 | £301.80 ex-VAT | +£16.80 |
 
 ---
 
@@ -144,7 +144,7 @@ On the 4080 it would take 27 hours. On the Spark, a morning.
 ### Cloud Rental (recommended to start)
 
 ```
-Monthly:  £294.30
+Monthly:  £301.80 ex-VAT
 Hourly:   £0.41
 Annual:   £3,531.60
 
@@ -160,7 +160,7 @@ and more powerful than consumer GPU cloud.
 
 ```
 Purchase price: £7,847.99
-Monthly rental:   £294.30
+Monthly rental:   £301.80 ex-VAT
 Break-even:       26.7 months (~2.2 years)
 
 If we need it for > 2 years → buy
@@ -175,7 +175,7 @@ Previous compute budget (business plan):
   Year 1: €5K compute → covers 14 months of Spark rental
   Year 2: €20K compute → covers 56 months of Spark rental
 
-The Spark cloud rental fits easily within the business plan
+The Spark lease fits easily within the business plan
 compute budget and provides enough power for everything:
   - All model training
   - Drift platform hosting
@@ -219,7 +219,7 @@ compute budget and provides enough power for everything:
 2. Drift platform live with users
 3. Mandela firewall active
 4. Grooming detection running
-5. All on two DGX Spark units at £294/month
+5. All on two DGX Spark units at £301.80/month ex-VAT
 ```
 
 ---
@@ -234,7 +234,7 @@ compute budget and provides enough power for everything:
 
 ---
 
-*Two nodes. 256GB. 2000 TOPS. £294/month.*
+*Two nodes. 256GB. 2000 TOPS. £301.80/month ex-VAT.*
 *Purpose-built AI. Not a gaming GPU pretending.*
 *The dimension tower in physical hardware.*
 *d=4 on Unit A. d=7 on Unit B. 1/16 is Stu.*

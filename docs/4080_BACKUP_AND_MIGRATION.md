@@ -475,7 +475,7 @@ Once Spark is validated:
 | USB-C cage | already owned | available |
 | borgbackup (software) | free (OSS) | ready to install |
 | DGX Spark | TBD (enquiry with Scan) | pending |
-| DGX Spark cloud rental | £294 / month (per `academic/research-proposal-phd.md`) | backup option if purchase isn't feasible |
+| DGX Spark lease | £301.80 / month ex-VAT (Scan, confirmed April 2026) | active plan; retail ~£8k |
 | Time to run Phase 1 | ~2 hours first time | |
 | Time to run Phase 4 | ~1 full day (careful) | |
 
