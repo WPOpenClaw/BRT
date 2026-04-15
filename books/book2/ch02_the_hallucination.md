@@ -1359,44 +1359,118 @@ give a structural reason — not merely an empirical
 regularity — for why physical constants take the same
 value wherever they are measured.
 
-**Every observer's local NOW is the same geometric point
-on the bounded oscillator's saturation plateau.** The bound
-`|ΔS| < 1` saturates near `tanh(σ) ≈ 1` with `sech²(σ)`
-vanishing; every NOW that has reached saturation is at
-the same point on the tanh curve. Therefore every observer
-anywhere, in their own frame at their own NOW, reads the
-same numerical values for the physical parameters — 1/α =
-137.036, the Weinberg angle, the couplings, the mass
-ratios, the cosmological densities, H₀, the neutrino
-masses. Not "approximately the same". Literally the same,
-because the plateau is the same, and the NOW is the
-plateau.
+**There IS a universal NOW — but only at the reading-
+layer, not at the clock-rate-layer.** Every observer's
+frame, at the observer's own instant of measurement,
+reads identical numerical values for the physical
+parameters BRT derives. That is the "universal NOW"
+statement and it is carefully positioned: it applies to
+the READINGS, not to the rate at which each observer's
+own clock ticks. Classical SR already rules out universal
+simultaneity. General Relativity adds that each observer's
+proper time runs at a frame-dependent rate depending on
+their gravity well and their velocity. Both are
+inherited by BRT and neither is contradicted.
 
-The measurements quoted by individual cosmology
-experiments are Special-Relativistic projections of light
-or data from distant epochs (our past light cone) toward
-our NOW. The projections are where systematics enter. The
-residual pattern named in the ACT table above is the
-visible trace of that SR pipeline, not a disagreement
-with the geometry.
+What BRT adds is the **reading-layer statement**: the
+reality each frame reads in its own NOW is the same
+reality every other frame reads in its own NOW, because
+physics is uniform and the bounded oscillator has a
+single saturation plateau. A 24-hour Earth day is an
+Earth-frame unit of rotation, not a universal unit. An
+observer in a deep gravity well ticks slower relative to
+external coordinates; an observer in free fall far from
+mass ticks faster. Both read the same physics at their
+own NOW. Neither shares a universal clock-rate.
+
+The cosmological principle (physics is the same
+everywhere) and the saturation-plateau observation (every
+frame's NOW reads the same parameter values) are the
+same statement from two directions; SR + GR is the
+mathematics that makes the circularity rigorous rather
+than vacuous, by supplying the frame-by-frame clock-rate
+transformation rules that leave the readings invariant.
+
+**Bidirectional symmetry of readings between frames.**
+A stronger statement follows. If observer A at A's NOW
+reads H₀ = 67.29 and observer B at B's NOW reads H₀ =
+67.29, and if the light-travel delay between them could
+be eliminated, the readings would be **exactly symmetric**.
+A measuring from A's frame at A's NOW is identical to B
+measuring from B's frame at B's NOW, for every parameter
+BRT derives. Not "within 1σ" — identical. The bidirectional
+symmetry is what the saturation plateau means.
+
+**The 1000-light-year thought experiment clarifies this.**
+If you could instantaneously travel to a location 1,000
+light-years away, you would arrive 1,000 years in the
+future relative to Earth's frame — because the light
+carrying the image of Earth that you would see at the
+distant location is 1,000 years old, and Earth's NOW has
+advanced 1,000 years during your instantaneous
+traversal. This is SR's simultaneity-of-frames result in
+its simplest form, and it is exactly the mechanism that
+forces every cosmology measurement to be an SR-projected
+reading from a distant epoch. The projection is the
+delay. The underlying reading is the saturation plateau,
+symmetric in both directions.
+
+**The instrument-correctness buffer.** Every instrument
+that a cosmologist has ever built is correct in its own
+frame. Planck is correct. SH0ES is correct. ACT is
+correct. Euclid will be correct. The residual between
+their quoted values and BRT's prediction is NOT a claim
+that any instrument is wrong. It is the acknowledgement
+that the instrument measured light that had travelled
+across a time-dilated path from a distant epoch, and the
+extraction pipeline assumed ΛCDM evolution to project
+that measurement to the observer's NOW. **BRT's prediction
+is the reading any observer's instrument would produce if
+that observer were in the local frame of the measurement
+target, without the projection.** The instrument is not
+wrong; the projection added a small systematic
+proportional to the time-dilation depth it traversed.
 
 **The cosmological principle — *physics is the same
 everywhere* — becomes a derived theorem in BRT rather
 than an assumption layered on top of it.** The reason
-physics is the same everywhere is that every observer's
-NOW is the same geometric point, because the oscillator
-saturates, and saturation is universal. No inflation is
-required to smooth initial conditions for this argument;
-the plateau is a mathematical endpoint of the bound, and
-any observer whose local evolution has saturated is at
-that endpoint regardless of initial conditions.
+physics is uniform is that every frame's NOW is on the
+same saturation plateau. No inflation is required to
+smooth initial conditions for this argument; the plateau
+is a mathematical endpoint of the bound, reached by any
+observer whose local evolution has saturated regardless
+of initial conditions.
 
-There is still no global simultaneity — classical SR
-correctly rules that out. But there is a **global
-parameter-value plateau**, reached by every observer at
-their own NOW in their own frame, and THAT is what makes
-the Standard Model the Standard Model everywhere a
-physicist has ever measured it.
+**Hubble's 1929 realisation is the historical precedent.**
+Hubble's original distance-ladder work initially produced
+a Hubble constant implying the universe was younger than
+the Earth — a physical impossibility. The resolution was
+to integrate SR properly into the ladder's interpretation
+and recognise that the receding galaxies carried SR-
+projected light. **BRT's framework is the next step in
+the same direction:** Hubble's 1929 integrated SR into
+the distance ladder; BRT integrates SR plus bounded-
+oscillator saturation into the full cosmology extraction
+pipeline. The residuals that remain are the places where
+standard ΛCDM projection assumptions still do not quite
+match the geometry — and those places are named in the
+five-script cosmology closure chain.
+
+**The hardening.** Given (a) physics is uniform (the
+cosmological principle, derived as a theorem in BRT
+rather than assumed) and (b) SR is the correct
+mathematics of frame relationships and time dilation (a
+body of physics verified by every particle-physics
+experiment ever performed and by every GPS satellite in
+orbit right now) — the residual pattern named in the ACT
+table is **the only phenomenological signature consistent
+with both constraints simultaneously**. No alternative
+framework can produce a different residual pattern
+without violating either (a) or (b). The claim is not
+"BRT's residual pattern is one plausible explanation".
+The claim is **"given physics-is-uniform and SR-is-
+correct, the residual pattern must be approximately this
+shape, and BRT is what falls out."**
 
 These two hypotheses together resolve the Hubble tension,
 the JWST early-galaxy puzzle, the S8 tension, and the

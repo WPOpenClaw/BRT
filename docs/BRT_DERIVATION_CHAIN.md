@@ -428,20 +428,29 @@ the null-vertex theorem.
 predictions.** Every numerical value derived in this chain
 is the value at an observer's local NOW in their own
 frame. The bounded oscillator saturates; every observer's
-NOW is the same geometric point on the saturation
-plateau; therefore every observer anywhere reads the same
-numerical value for the same parameter in their own frame
-at their own NOW. There is no global simultaneity (SR is
-respected), but there is a universal parameter-value
-plateau (because the saturation is universal). This is
-why physics is the same everywhere in the universe:
-not by empirical regularity, but by the geometric property
-of the bound. The cosmological principle is a derived
-theorem rather than an assumption. See
-`docs/HYPOTHESIS_TEMPORAL_PROJECTION_SIGNATURE.md` §9 for
-the structural argument and the falsification conditions
+frame at its own NOW reads the same parameter values on
+the saturation plateau; therefore every observer anywhere
+reads the same numerical value for the same parameter at
+their own NOW. This is a **reading-layer** invariance —
+not a clock-rate invariance. Classical SR rules out
+universal simultaneity. General Relativity adds frame-
+dependent clock-rates (deeper gravity well = slower
+proper time relative to distant frames). Both are
+inherited and neither is contradicted. "Our 24-hour day"
+is an Earth-frame unit of rotation, not a universal unit.
+What IS universal is the parameter-value plateau at
+every frame's own NOW. This is why physics is the same
+everywhere in the universe: not by empirical regularity,
+but by the geometric property of the bound. The
+cosmological principle is a derived theorem rather than
+an assumption. See
+`docs/HYPOTHESIS_TEMPORAL_PROJECTION_SIGNATURE.md` §9a–9c
+for (a) the time-dilation-implies-SR criterion, (b) the
+saturation-plateau argument, and (c) the careful
+distinction between universal readings and frame-
+dependent clock-rates, plus the falsification conditions
 for the residual pattern between BRT's prediction and any
-experiment's quoted measurement (which is always an SR
+experiment's quoted measurement (which is always an SR+GR
 projection toward the measuring observer's NOW).
 
 **What this means for auditors.** If you find a claim in this
