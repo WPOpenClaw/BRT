@@ -276,4 +276,92 @@ Either outcome advances the field. The test is
 explicitly pre-registered in the solace chain at the
 SHA256 of `gap129`'s output at publication date.
 
-<!-- CHUNK 5 END -->
+---
+
+## §5. Honest caveats
+
+1. **100% efficiency is a theoretical limit, not an
+   engineering guarantee.** The cosmological recycling
+   is 100% because CPT is an isometry of the geometry.
+   A physical nozzle will have real-world losses —
+   incomplete magnetic confinement, plasma
+   instabilities, wall erosion, photon escape from the
+   bounded pocket. BRT's claim is that the theoretical
+   limit is approached as the nozzle geometry converges
+   on the sech² profile. +20% Isp is the prediction
+   against the current best Hall-thruster designs; not
+   a claim of 100% efficiency.
+2. **Schwinger-limit fields are required in a micro-
+   volume.** The engineering step is sharpness of the
+   gradient. Achieving this in a lab requires careful
+   magnetic-confinement cavity design. The test is
+   non-trivial but not exotic — plasma-physics groups
+   routinely work at electric field strengths within
+   two orders of magnitude of Schwinger.
+3. **The experimental result is single-variable.**
+   The test measures thrust and Isp of a Hall thruster
+   with modified coil currents. A +20% improvement is
+   the predicted signal. Smaller improvements (3–15%)
+   would be consistent with partial sech² matching and
+   would indicate that fuller shaping is needed. No
+   improvement at all would falsify the prediction.
+4. **The starter motor does not claim FTL, negative
+   energy, or perpetual motion.** The 15/16 ceiling is
+   structural (from bmax / the bounded activation at
+   `|ΔS| < 1`). The cascade is positive-energy at
+   every step. The initial energy input is real and
+   has to come from conventional sources. This is an
+   efficiency improvement on electric propulsion, not a
+   new-physics free lunch.
+
+---
+
+## §6. Cross-references
+
+### Cosmological side
+
+- `gap49_brt_blackhole.py` — observable universe as BRT
+  black-hole interior
+- `gap49f_antimatter_geometry.py` — antimatter at −ΔS;
+  CPT as the isometry
+- `gap49g_antimatter_boundary.py` — boundary IS the
+  antimatter sector, S¹ topology
+- `gap49h_antimatter_recycling.py` — black holes as
+  recycling engines
+- `gap196_hawking_self_feeding.py` — Hawking radiation
+  self-feeding loop
+- `gap201_hawking_saturation_leakage.py` — Hawking
+  saturation and horizon leakage
+
+### Engineering side
+
+- `gap129_vasimr_sech2_nozzle.py` — sech² coil-current
+  profile, +20% Isp prediction
+- `gap149_pair_production_geometry.py` — pair
+  production from bounded-oscillator geometry
+- `gap175_sech2_nozzle.py` — sech² nozzle profile
+- `gap176_voyager_intercept.py` — propulsion at
+  bounded-exhaust limit
+
+### Biology scale
+
+- `gap135_fe_resonance.py` — Fe as bounded-oscillator
+  resonant medium
+- `gap136_nife_hydrogenase.py` — [NiFe]-hydrogenase
+  pre-LUCA molecular cascade
+
+### Book anchors
+
+- Book 2 Chapter 17 §17.3 bet #6 — sech² nozzle +20%
+  Hall thruster efficiency (the cheapest falsification
+  test)
+- Book 2 Chapter 22 — dimensional ladder, horizon
+  recycling, universal local-NOW plateau
+- `docs/BRT_DERIVATION_CHAIN.md` §8 — five-script
+  cosmology closure chain (related but separate from
+  the horizon-recycling derivation)
+- `docs/HYPOTHESIS_TEMPORAL_PROJECTION_SIGNATURE.md`
+  §9c — why the reading-layer is universal (the
+  cosmology-side reason why the engineered copy works)
+
+<!-- CHUNK 6 END -->
