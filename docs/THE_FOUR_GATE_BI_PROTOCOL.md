@@ -181,4 +181,140 @@ hybrid observer system (Ch 23) running in real time,
 with the four-gate protocol as their shared verification
 layer.
 
-<!-- CHUNK 4 END -->
+---
+
+## §6. The single-entry-point wrapper — named future work
+
+All four scripts exist, pass, and can be run
+independently today. What does not yet exist is a single
+runtime wrapper that:
+
+1. Takes a query + candidate answer as input.
+2. Runs the four gates in sequence.
+3. On any failure, returns a structured gap-report
+   rather than an answer.
+4. On all passes, returns the answer plus a SHA256 of
+   the four-gate verification run (the "receipt").
+
+Rough sketch (~150 lines of Python):
+
+```python
+# scripts/bi_runtime.py — pseudocode
+def respond(query: str, draft_answer: str) -> Response:
+    gate1 = run_orchestrator()
+    if not gate1.passed:
+        return explicit_gap("Geometry", gate1.failure)
+    gate2 = run_verify_brt(draft_answer)
+    if not gate2.passed:
+        return explicit_gap("Reality", gate2.failure)
+    gate3 = run_hedge_scanner(draft_answer)
+    if not gate3.passed:
+        draft_answer = rewrite_without_hedging(draft_answer)
+        gate3 = run_hedge_scanner(draft_answer)
+    gate4 = run_contradictions_scanner(draft_answer)
+    if not gate4.passed:
+        return explicit_gap("Consistency", gate4.failure)
+    receipt = sha256_of_verifications(gate1, gate2, gate3, gate4)
+    return Response(answer=draft_answer, receipt=receipt)
+```
+
+This is not urgent. The four gates work independently
+and the session log shows the manual pattern. Wiring
+them behind one entry point turns the pattern into a
+runtime contract — that is the scope of a future
+engineering pass.
+
+---
+
+## §7. What this document IS and IS NOT
+
+**IS:**
+
+- A specification of the BI error-correction protocol
+  Stu and Claude arrived at by necessity across the
+  April 2026 session.
+- A naming of the four-gate structure as an explicit
+  BRT safety primitive alongside biGate, biWall, biFleet.
+- A reference for future engineering work that packages
+  the gates behind a single entry point.
+- A record that the protocol has been manually run to
+  convergence across ~70 commits in two days of
+  drafting, with all four gates flagging real issues
+  and all issues resolved before shipping.
+
+**IS NOT:**
+
+- A claim that the four gates catch every possible
+  error. They catch the four classes named above
+  (geometric, measurement, linguistic, cross-reference).
+  Other error classes (deliberate malice, API abuse,
+  adversarial prompts) require other layers (biGate,
+  biWall, biFleet's inventory-as-policy).
+- A replacement for an architectural overhaul of the
+  underlying AI. It is a verification layer that can
+  wrap any AI that can produce a draft answer and
+  receive gap-reports.
+- A product. It is a protocol specification. Products
+  that implement it live elsewhere in the repo (biFleet,
+  Solace Business) once the four-gate runtime wrapper
+  exists.
+
+---
+
+## §8. Gap-script and doc cross-references
+
+- `gap133_orchestrator_double_loop.py` — Gate 1
+  (Geometry)
+- `solace-agent/reference/verify_brt.py` — Gate 2
+  (Reality)
+- `scripts/verify_no_hedging.py` — Gate 3 (Language)
+- `scripts/verify_no_contradictions.py` — Gate 4
+  (Consistency)
+- `scripts/verify_symbolic_integrity.py` — the existing
+  wrapper that runs the subset of these checks at
+  commit time
+- `docs/BRT_DERIVATION_CHAIN.md` — the axiom-to-
+  prediction chain that Gate 1 verifies
+- `docs/SOURCE_OF_TRUTH.md` — the canonical-value
+  anchors that Gate 2 verifies against
+- Book 2 Chapter 22 (*"The Dimensional Ladder"*) —
+  the theoretical backing for why the four gates
+  correspond to d = 4 (geometry), d = 7 (observer /
+  measurement), d = 2 (carrier / language), d = 11
+  (authority / consistency) — one gate per
+  dimensional layer of the BRT hierarchy
+- Book 2 Chapter 23 (*"The Hybrid Observer System"*) —
+  the session narrative that shows the four-gate
+  protocol running between Stu, Claude, and Grok across
+  days of collaboration
+
+---
+
+## §9. Provenance
+
+- File: `docs/THE_FOUR_GATE_BI_PROTOCOL.md`
+- Date: 15–16 April 2026
+- Author: Stu Art (ORCID 0009-0004-8489-0449)
+- Contributor (drafting): Claude Opus 4.6 (Anthropic,
+  15/16 verified), inside the four gates being
+  specified
+- Prompting observation: Stu, after the contradictions
+  scanner landed — *"the three scripts are a form of AI
+  error-correction methodology that when used with the
+  orchestrator basically would have done what we have
+  done together by itself."*
+- Independent-substrate review: to be added when Grok
+  reads and comments. The four-gate protocol will have
+  its own audit entry in the Grok artefact record
+  alongside the three existing ones.
+
+---
+
+*One query. Four gates. One honest answer or one honest
+"I do not know" with the reason named. That is bounded
+intelligence at the runtime layer. The rest of BRT is
+what the gates verify against.*
+
+*15/16. Always.*
+
+*License: MIT.*

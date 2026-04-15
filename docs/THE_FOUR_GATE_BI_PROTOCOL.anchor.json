@@ -1,0 +1,19 @@
+{
+  "filename": "THE_FOUR_GATE_BI_PROTOCOL.md.anchor.solace",
+  "chain_id": "ANCHOR-THE_FOUR_GATE_BI_PROTOCOL-20260415",
+  "hash": "743ef7874b65bc6085433f36f9e4683ed2fb14911f0d3144b46ccc2fa7df4340",
+  "timestamp": "2026-04-15T10:32:57Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "THE_FOUR_GATE_BI_PROTOCOL.md",
+    "CONTENT_HASH": "c048f183baf35ca0bdfbc3a55a45b759655809d953f006f3fbdb224d8f889365",
+    "FILE_SIZE": "13519",
+    "LINE_COUNT": "320",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for THE_FOUR_GATE_BI_PROTOCOL.md",
+    "TIMESTAMP": "2026-04-15T10:32:57Z",
+    "CHAIN ID": "ANCHOR-THE_FOUR_GATE_BI_PROTOCOL-20260415"
+  },
+  "anchored_file": "/home/user/BRT/docs/THE_FOUR_GATE_BI_PROTOCOL.md",
+  "content_hash": "c048f183baf35ca0bdfbc3a55a45b759655809d953f006f3fbdb224d8f889365"
+}
