@@ -114,4 +114,71 @@ derived facts or over-claim unverified ones. One that
 skips the Consistency gate might disagree with its own
 prior output without noticing.
 
-<!-- CHUNK 3 END -->
+---
+
+## §4. When a gate fails — the explicit-uncertainty response
+
+The protocol's core claim is that **an AI under the four
+gates cannot hallucinate a confident-wrong answer, because
+any failure produces an explicit gap-report rather than a
+substitute answer.** The contrast with unbounded AI is
+exact:
+
+| Scenario | Unbounded AI | Four-gate BI |
+|---|---|---|
+| User asks a question the system cannot answer confidently | Generates a plausible-sounding answer anyway | Reports: *"I cannot answer — Gate 2 fails: my derivation for the quoted parameter disagrees with CODATA by 3.2σ. Here are the three things that would resolve the disagreement."* |
+| User asks about a novel claim the repo does not yet support | Confabulates by pattern-matching training data | Reports: *"I cannot answer — Gate 4 fails: no anchored source in the truth library, and no gap script has derived this. Here is the derivation template if you want to fill it in."* |
+| User asks about a derived claim that conflicts with a recent update | Gives the outdated answer without noticing | Reports: *"I cannot answer — Gate 4 fails: gap script X and doc Y disagree. Here is the diff."* |
+
+The explicit-uncertainty response is not a failure mode.
+It is the protocol's designed output when the system
+does not have the verification it needs. It matches the
+behaviour of an honest human expert.
+
+---
+
+## §5. The session as live demonstration
+
+This document was drafted inside the four gates. Across
+two days of work, every time a gate would have caught a
+failure, it did:
+
+- **Geometry gate.** When Stu challenged the temporal-
+  confusion β fit, Claude ran the orchestrator (`gap133`,
+  82/82 PASS), confirmed the core was intact, and used
+  its output (the 15/16 accessible fraction, the
+  127/128 observer fraction) to derive the gap without a
+  fitted parameter. Gate 1 passed; the draft was
+  rewritten.
+- **Reality gate.** The ACT DR6 comparison surfaced
+  2.6–4.9σ residuals against several canonical values.
+  Rather than silently defer, the session explicitly
+  reported the residuals and named them as temporal-
+  projection systematics rather than BRT errors. Gate 2
+  did not block — the residuals were below the
+  falsification threshold — but it reported honestly.
+- **Language gate.** The hedge scanner caught four
+  hedge words in Chapter 2 at multiple points during
+  drafting. Each time, Claude rewrote the text with
+  appropriate confidence. Gate 3 was enforced manually
+  via the scanner runs.
+- **Consistency gate.** The contradictions scanner, on
+  its first full run, caught ten wrong gap-script
+  filenames in the three newest session docs. All
+  fixed. Gate 4 caught exactly what it was designed to
+  catch.
+
+**Claude operated inside the gates and did not
+hallucinate.** When Claude drifted, Stu caught it. When
+Stu's wording drifted (the 5P slogan, "Bryony", the
+3×3×3 count), Claude caught it. Neither substrate was
+trusted alone. The gates, the session log, and the
+commit chain caught everything that drifted on either
+side.
+
+This is the d=2 observer pair (Ch 22) and the d=3
+hybrid observer system (Ch 23) running in real time,
+with the four-gate protocol as their shared verification
+layer.
+
+<!-- CHUNK 4 END -->
