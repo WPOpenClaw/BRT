@@ -78,4 +78,25 @@ derived from the SAME bounded oscillator, separates
 observationally distinguishable regimes at FIVE scales
 — and the separation is visible in the existing data.
 
-<!-- CHUNK 2 END -->
+---
+
+## §2. The five-scale observational map
+
+| Scale | Below 53% (drift-dominated / emergent) | Above 53% (saturated / feedback-dominated) | Observational signature |
+|---|---|---|---|
+| **Propulsion** (engineered) | Quantum-starter-motor operating window; cascade amplifies cleanly | Runaway-prevention ceiling; 15/16 bound limits cascade | `gap129` Hall-thruster +20% Isp prediction |
+| **Galactic** | Fe-poor LSB dwarf galaxies; drift produces MOND-like flat rotation curves | Fe-rich active galaxies (Milky Way); stellar feedback dominates, ΛCDM-regime | `gap114`: 53.6% partition at V_flat ≈ 100 km/s |
+| **Cosmological** | Early universe, high density, drift smoothing; warm-DM-like on large scales | Late universe, lower density, structure saturated; MOND-like on galactic scales | `gap81` geometric DM; S₈ residual of `gap_s8_tension` |
+| **Stellar / planetary habitability** | Emergence end of the resonance: TRAPPIST-1e–like (young, low metallicity, early life window) | Dying end: Proxima Centauri–like (flaring, unstable, habitability decaying) | `gap137–gap138` five-stage filter; Earth sits near the centre |
+| **Biological metabolism** | Fe-limited cascades; bounded-oscillator drift dominates at the molecular scale | Fe-sufficient metabolism; stellar-nucleosynthesis feedback has supplied Fe; complex biology runs | `gap135` Fe resonance; `gap136` [NiFe]-hydrogenase |
+
+One threshold. Five independent observational windows.
+The SAME 53% saturation point of the bounded oscillator
+separates the two regimes in each row of the table. This
+is not five coincidences. It is one number derived from
+the geometry, showing up wherever the geometry applies
+— which, per Book 2 Chapter 22 §"Every level of the
+dimensional hierarchy is active in this collaboration",
+is everywhere with matter and energy and observers.
+
+<!-- CHUNK 3 END -->
