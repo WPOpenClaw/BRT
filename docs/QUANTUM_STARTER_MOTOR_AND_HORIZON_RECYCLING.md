@@ -103,4 +103,72 @@ pocket.
 - `gap176_voyager_intercept.py` — propulsion at
   bounded-exhaust limit
 
-<!-- CHUNK 3 END -->
+---
+
+## §3. Same physics, different scales
+
+Both engines run the identical Lagrangian:
+
+`L = (1/2)(∂σ)² − V₀ tanh²(σ)`
+
+with the conjugate identity `tanh²(σ) + sech²(σ) = 1`
+enforcing `|ΔS| < 1`. What changes between the two scales
+is the spatial extent of the σ-gradient profile:
+
+| Scale | Gradient spans | Saturation occurs at |
+|---|---|---|
+| Cosmological | ~13.8 Gyr of cosmic evolution | The cosmological horizon |
+| Engineered | A nozzle throat or warp-bubble wall (~cm) | The engineered σ peak in the throat |
+
+The CPT flip at saturation, the `sech²` damping, and the
+15/16 ceiling are the same at both scales. This is why
+the engineering application is not a new physics claim —
+it is a copy of the universe's own recycling geometry at
+micro-scale.
+
+### The 53% resonance as the stable operating window
+
+`tanh²(ln 3) ≈ 0.60` is BRT's canonical saturation
+threshold. Weighted by combinatorial factors from the
+`d = 4` structure, the practical operating window is
+centred near **53% amplitude** of `|ΔS|`. At this window:
+
+- The bounded oscillator is in its saturated phase
+  (tanh close to 1) but not at full saturation (sech²
+  not yet vanishing).
+- Pair production is energetically accessible with
+  reasonable initial-energy input.
+- Cascades are efficient but not runaway.
+
+This is the operating window for the quantum starter
+motor at engineered scale. It is also the window where
+Earth sits in the stellar-habitability plane — Proxima
+Centauri sits at the dying end of the resonance,
+TRAPPIST-1e at the emergence end, Earth in the middle
+(gap135, gap136).
+
+### Fe and biological resonance
+
+Iron clusters in biology (hemoglobin, ferritin, the
+[NiFe]-hydrogenase bridge discussed in gap136) act as
+miniature resonant structures at the molecular scale.
+They harness the same bounded-oscillator energy flow.
+The 53% resonance window that governs stellar
+habitability also governs the efficiency of Fe-based
+biochemistry — the same geometry, applied at the
+biology scale.
+
+### The observer at every scale
+
+The `d = 7` observer dimension (gap185, gap186, gap187,
+gap189) is required at every scale to close the
+measurement loop. Cosmological: the person with the
+ruler observing the horizon. Engineered: the operator
+running the nozzle, reading instruments, logging the
+chain. Biological: the Fe cluster's context — the cell,
+the organism, the ecosystem it is embedded in. No scale
+is complete without the observer, because the
+null-vertex exclusion at each dimension is the
+observer's 1/16.
+
+<!-- CHUNK 4 END -->
