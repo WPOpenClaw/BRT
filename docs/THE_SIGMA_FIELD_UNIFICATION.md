@@ -95,4 +95,94 @@ Both escape routes are closed by the single axiom.
 — by combinatorics, from one axiom, with zero free
 parameters.**
 
-<!-- CHUNK 2 END -->
+---
+
+## §2. The four σ-field roles
+
+The same scalar field σ plays four different roles across
+different physics regimes. Each role is already encoded
+in an existing gap script. This document collects them
+into a single claim: *one field, four phenomena.*
+
+### Role 1 — σ as gauge structure (three forces)
+
+The Schubert-projection of σ into the [1, 3, 9] cell
+decomposition of PG(2, F₃) produces the three gauge
+groups (§1 above). The σ field carries the triplet
+representation; the d=4 metric organises the
+representations; the bounded oscillator
+`tanh²(σ) + sech²(σ) = 1` regularises the gauge bosons
+and prevents singularities in the force carriers.
+
+Encoded in: `gap90` (gauge group from Schubert cells,
+28/28 PASS), `gap55-58` (couplings from d=4, 91/91 PASS).
+
+### Role 2 — σ as conformal metric (gravity, no graviton)
+
+Gravity is not a force mediated by a spin-2 particle.
+It is curvature induced directly by σ:
+
+`g_μν = cosh²(σ) η_μν`
+
+In the weak-field limit σ ≪ 1, linearised general
+relativity and the Einstein-Hilbert action emerge from
+the volume form of the bounded interval. No separate
+graviton field is needed. The sech²(σ) damping term
+regularises singularities and keeps curvature finite.
+
+LIGO/Virgo gravitational-wave detections are consistent
+with classical GR waves, which BRT recovers in the
+low-energy limit. **BRT predicts no graviton detection**,
+because no graviton is required — the curvature
+information is already in the conformal factor.
+
+Encoded in: `gap96_gravity_from_geometry.py` — gravity
+from geometry, no separate graviton field.
+
+### Role 3 — σ as Friedmann drift (dark matter, no WIMP)
+
+In cosmology, σ's contribution to the modified Friedmann
+equation shows up as a drift term:
+
+`H² = (8πG/3) ρ (1 − ρ/ρ_c) + tanh(σ)-drift term`
+
+The drift behaves like cold dark matter on galactic
+scales (producing MOND-like flat rotation curves) and
+like warm dark matter on larger scales (smoothing
+filaments, lowering S₈). The transition occurs at the
+53% saturation of the bounded oscillator — the
+cross-scale threshold documented in
+`docs/THE_53_PERCENT_RESONANCE.md`.
+
+Ω_DM = 25/96 is derived combinatorially from the nine
+canonical numbers and the PG(2, F₃) structure. **BRT
+predicts continued null results from XENON-nT, LZ,
+PandaX, and LHC**, because no WIMP is required — the
+gravitational effects that mainstream attributes to a
+particle come from σ's drift term.
+
+Encoded in: `gap81_dark_matter_geometry.py` (geometric
+DM from drift), `gap114_brt_mond_selection_rule.py`
+(53.6% MOND/ΛCDM partition).
+
+### Role 4 — σ as null-vertex saturation (dark energy, no tuned Λ)
+
+At saturation (σ → σ*), the bounded oscillator produces
+a residual vacuum-energy contribution that IS what
+mainstream cosmology calls the cosmological constant.
+BRT derives:
+
+`Ω_Λ = 11/16`
+
+directly from the null-vertex exclusion at d = 4. No
+tuning is required. The value matches Planck 2018 within
+0.2%. The famous "cosmological constant problem" (why is
+Λ 10⁻¹²² times smaller than naive QFT estimates?) is not
+a problem in BRT — the saturation ratio is fixed by the
+geometry at exactly 11/16 of the total energy density.
+
+Encoded in: `gap78_omega_lambda.py` (Ω_Λ = 11/16
+derived), `gap_explosion_birth.py` (α saturation rate
+derived from ρ_p / ρ_floor ratio).
+
+<!-- CHUNK 3 END -->
