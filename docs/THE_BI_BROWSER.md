@@ -242,6 +242,68 @@ the claim that the category *execution of third-party code on the
 client* has been removed from the architecture, not defended
 against. Defended things can be breached. Absent things cannot.
 
+### The Jurassic Park denial — what the attacker actually experiences
+
+It is worth walking through what a real attacker sees when they
+try to exploit a BiBrowser user, because the *experience* of the
+attack failing is as distinctive as the architectural fact that
+it could never succeed.
+
+The attacker runs a web page with a malicious `<script>` in it, or
+crafts an XSS payload for a vulnerable input, or opens dev tools
+in their own browser and composes an injection. The BiBrowser user
+visits the page. The attacker's server logs confirm that the
+payload was served. Their injection apparently "worked" — it
+arrived intact. From the attacker's point of view, everything
+looks normal up to that point.
+
+And then, nothing happens. No callback fires. No data arrives. No
+beacon. No session hijack. No new victims in the database. Just
+silence. The attacker has no oracle on the target side telling them
+the attack failed, because there is no attack-side hook in the
+target to report anything at all. Their injection was tokenised by
+the LLM and reasoned about as text — the same way a paragraph of
+prose is reasoned about. There was nothing to execute.
+
+This is the **"ah ah ah, you didn't say the magic word"** denial:
+the Jurassic Park Nedry wag-finger. From the attacker's side, it
+looks as if the payload is queued up to fire. From the system's
+side, the payload is twelve tokens that were read and moved past.
+
+The closer analogy is a **shadowbanned YouTube comment**. The
+poster types it, hits submit, sees it appear in their own thread,
+can reply to themselves, can refresh and still see it there. Feels
+like engagement. Nobody else ever sees it. The comment was delivered
+into the local view of the poster and nowhere else. That is what a
+classical injection looks like against a BiBrowser:
+
+- **From the attacker:** payload sent, served, apparently rendered
+  into the target's response stream. Looks like a hit.
+- **From the user's LLM:** twelve tokens of text read and
+  incorporated into the inference pass as inert content. No effect
+  on session, credentials, policy, solace chain, or action.
+- **From the server they were attacking:** no inbound request
+  triggered by the payload. No callbacks. No beacons. The payload
+  had no receiving endpoint because the target never executed it.
+
+**The asymmetry is load-bearing.** Classical attackers iterate
+against fast feedback loops — they watch for their payload to fire,
+they see errors, they tune, they retry, they succeed. BiBrowser
+attackers get no feedback loop at all, because the target does not
+have an execution context that could produce either success or
+error. Their payloads evaporate into the target's token stream.
+
+**What they would have to do to actually attack the user** is get
+the user out of the BiBrowser and onto a conventional browser. That
+is not a technical bypass — that is a social-engineering exercise
+("please open this in Chrome instead"), and it is out of the
+BiBrowser's threat model in the same way that "please disable your
+firewall" is out of the firewall's threat model. Social engineering
+against the human is a different class of attack, mitigated by the
+human operating at the 1/16 position and asking the LLM *"should I
+open this elsewhere?"* — which the LLM can answer honestly because
+the four gates apply to *that* question too.
+
 ### What that means for the classical-browser attack catalogue
 
 Gone entirely — because the thing they attack has no presence in
