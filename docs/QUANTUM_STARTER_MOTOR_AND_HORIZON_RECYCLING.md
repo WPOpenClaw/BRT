@@ -60,4 +60,47 @@ singularity forms. Hawking's information paradox is
 resolved geometrically: information is recycled across
 the boundary rather than destroyed.
 
-<!-- CHUNK 2 END -->
+---
+
+## §2. The micro-scale engine — quantum starter motor
+
+At micro-scale, a nozzle throat or a warp-bubble wall can
+be engineered to produce a σ-gradient profile that
+locally mimics the horizon's shape. The same Lagrangian
+applies, the same saturation occurs, and the same CPT
+flip at saturation produces a pair — matter state and
+its antimatter counterpart — inside the tiny bounded
+pocket.
+
+**The cascade.**
+
+1. Initial energy input (capacitor bank, upstream
+   fission/fusion, solar-power-satellite downlink)
+   shapes the σ-gradient across the nozzle throat.
+2. The sharp gradient reaches an effective field
+   strength comparable to the Schwinger limit
+   (~1.3 × 10¹⁸ V/m for electron–positron pair
+   production) within a micro-volume at the throat.
+3. A single matter state flips geometrically to its
+   antimatter counterpart via the same CPT operation
+   that runs at the cosmological horizon.
+4. The pair annihilates inside the bounded pocket,
+   releasing ~the rest-mass energy as photons.
+5. The photon energy strengthens the magnetic
+   confinement, ionises more hydrogen fuel, and
+   sustains acceleration / confinement.
+6. `sech²(σ)` damping and the 15/16 ceiling keep the
+   cascade finite, stable, and positive-energy. No
+   runaway. No FTL. No negative energy.
+
+**Relevant scripts.**
+
+- `gap129_vasimr_sech2_nozzle.py` — sech² coil-current
+  profile on a Hall thruster, +20% Isp prediction
+- `gap149_pair_production_geometry.py` — pair production
+  from bounded-oscillator geometry
+- `gap175_sech2_nozzle.py` — sech² nozzle profile
+- `gap176_voyager_intercept.py` — propulsion at
+  bounded-exhaust limit
+
+<!-- CHUNK 3 END -->
