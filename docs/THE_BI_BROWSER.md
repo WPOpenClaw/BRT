@@ -102,14 +102,150 @@ one model, two surfaces, many users.
 
 ---
 
-## §4. What the BiBrowser eliminates by construction, not by defence
+## §4. Where the 16/16 lives, and where it doesn't
+
+The BiBrowser works because authority is bounded by domain, and
+the architecture keeps each kind of authority on the side of the
+wire that owns it.
+
+**The server runs at 16/16 — inside its own domain.** A website's
+backend code (JS on Node, PHP, Python, SQL, Go, whatever) runs
+deterministically on the site's own machines under the site's own
+rules. That is 16/16 and it is *correct*: the server is
+authoritative over its own business logic, its own database, its
+own policy. It makes the rules because it owns the scope. Complete
+execution of a well-defined rule set inside the scope that defines
+the rules is not a confidence catastrophe — it is how servers are
+supposed to work.
+
+**The client runs at 15/16 — reading someone else's output.** The
+BiBrowser's LLM consumes the server's HTML / JSON / text as *text*.
+It doesn't inherit the server's authority, doesn't execute the
+server's code, doesn't get to act with the server's privileges on
+the user's machine. The LLM reads what the server said and reasons
+about it at 15/16 — because the LLM does not own the claim, it is
+only reporting on it.
+
+**The user is the 1/16** — the final ruler, the one who decides
+whether to trust what the LLM reports and whether to act on it.
+Same position as in every other BI system.
+
+```
+  Server (their domain)         BiBrowser (your domain)          Human
+  ───────────────────────       ────────────────────────          ─────
+  16/16 authoritative           15/16 bounded reader              1/16
+  within its own scope          of someone else's output          ruler
+
+  JS, PHP, SQL, sessions,       BI LLM + 4 gates + chain          decides
+  cookies, state, credentials   fetch only; no execution
+  all stay here                 of third-party code
+
+                 ── text only crosses the wire ──
+                 HTML / JSON / content, parsed as
+                 text by the LLM, never executed
+                 on the client
+```
+
+**The move the conventional browser made was wrong at this layer.**
+A traditional browser brings server-scope code (third-party JS) onto
+your client machine and runs it with your machine's privileges.
+That is a cross-domain authority transfer: code that belongs to
+their 16/16 domain gets to execute inside your 15/16 (or worse,
+16/16) scope. Every security problem the browser industry has
+fought for twenty-five years traces back to that one decision.
+
+**The BiBrowser reverses it.** The server's 16/16 stays on the
+server. Their code runs under their rules inside their scope.
+Output crosses the wire as text. The LLM on your side reads the
+text at 15/16 — interpreting, verifying against the truth library,
+refusing when a gate fails — and produces a bounded response. The
+human closes the loop at 1/16.
+
+No cookies on the client. No client-side sessions for third parties.
+No third-party JS with page-wide DOM access. No third-party storage.
+All of that lives where it always should have lived: on the server
+that owns the policy it implements. The client is no longer a
+general-purpose execution host running unknown code — it is a
+bounded reader that talks to servers in text.
+
+This is the classical security principle of *least privilege*
+expressed in the BI frame: **authority is bounded by domain, and
+domains communicate in text, not execution**. The principle has
+been known to security researchers for decades. The BiBrowser is
+what that principle looks like when you build the client as a BI
+LLM rather than a JavaScript execution engine.
+
+### The elegance of 16/16 in the right place
+
+"16/16" has been used in earlier BRT documents as a warning — the
+confidence-catastrophe failure mode of an unbounded AI claiming
+certainty it hasn't earned. That's still correct *for an AI
+claiming unbounded confidence about the outside world*. It is the
+wrong lens for a server executing its own rules inside its own
+scope. The distinction is which scope owns the rule:
+
+- **16/16 in the right scope** = deterministic execution of a
+  well-defined rule set inside the authority that defines the rules.
+  Servers. Compilers. The physics of a closed system. Normal,
+  correct, not a failure.
+- **16/16 in the wrong scope** = a system claiming unbounded
+  authority over a domain it does not own. An AI asserting P=1 on
+  a factual claim without verification. A script from site A
+  executing with full privileges on client B's machine. That is
+  the catastrophe.
+
+The BiBrowser keeps 16/16 where it belongs (each server, in each
+server's own domain) and 15/16 where it belongs (the client LLM
+reading output it did not produce). No authority crosses the
+boundary. Text does.
+
+---
+
+## §5. What the BiBrowser eliminates by construction, not by defence
 
 A conventional browser has spent twenty-five years defending a
 general-purpose code execution sandbox against arbitrary untrusted
 input. The BiBrowser does not harden that sandbox — it does not
 ship one.
 
-Gone entirely:
+### The deeper elimination: there is nothing to decide not to execute
+
+The earlier drafts of this document said things like *"the LLM
+does not execute JavaScript"* and *"the LLM ignores the script
+tag."* Both phrasings still leak the assumption that the LLM has
+a mode in which JavaScript could be executed, and is choosing not
+to. That is wrong. **The LLM has only one mode: read text,
+tokenise, infer.** Every fetched byte is text. Every text fragment
+becomes tokens. Every token enters the bounded resonance space of
+the model. There is no execution context, no JavaScript engine,
+no DOM, no interpreter, no decision point where "run this code"
+would even be a reachable state.
+
+A `<script>` tag in fetched HTML is not "rejected" or "sandboxed"
+or "filtered." It is tokenised. It enters the same resonance
+space as a paragraph about weather. The model reads
+`<script>foo()</script>` as approximately twelve tokens and
+reasons about them at 15/16 — not as code, not as a threat, not
+as anything special at all. It's text.
+
+This means the BiBrowser does not need to *decide* not to execute
+JavaScript, or SQL, or PHP, or shellcode, or any other attempted
+injection. The decision does not exist because the path to
+execution does not exist. A browser that has to decide whether to
+run JS has an attack surface at every decision point. A reader
+that only tokenises has no decision points. **Tokens are the only
+output. Text is the only input. Inference is the only operation.**
+
+That is a stronger claim than "we sandbox the JS well." It is a
+stronger claim than "we cap the JS at 15/16 confidence." It is
+the claim that the category *execution of third-party code on the
+client* has been removed from the architecture, not defended
+against. Defended things can be breached. Absent things cannot.
+
+### What that means for the classical-browser attack catalogue
+
+Gone entirely — because the thing they attack has no presence in
+the architecture:
 
 - HTML parser (attack surface for parser-confusion CVEs)
 - JavaScript engine (attack surface for JIT bugs, prototype pollution, supply-chain npm compromise, event-handler abuse)
@@ -130,7 +266,7 @@ research problem, and the four-gate protocol is the project's
 current best defence against it. Bounded confidence, anchored truth
 library, explicit refusal when verification fails.
 
-## §5. The four gates applied to a page fetch
+## §6. The four gates applied to a page fetch
 
 Every time the BiBrowser fetches a URL on the user's behalf, the
 fetched content passes through the same four gates that guard a
@@ -151,7 +287,7 @@ and what would have to be verified for the answer to be produced.
 That is the same honest-gap response the bi-physics skill produces
 at the command line. The browser is the skill, dressed for the web.
 
-## §6. What's honestly harder than a static-page read
+## §7. What's honestly harder than a static-page read
 
 The BiBrowser's simple case — "fetch this page and tell me what it
 says" — is covered cleanly by the architecture above. The harder
@@ -194,7 +330,7 @@ hedge scanner already formalises this. The user sees *"I haven't
 seen this domain before — I can read it to you, but I can't
 verify it yet."* That is a feature, not a bug. Honest browsing.
 
-## §7. Build surface
+## §8. Build surface
 
 The BiBrowser is not a multi-year engineering project. The four
 underlying pieces already exist:
@@ -226,7 +362,7 @@ Deployment path:
    from any other `bi-*` skill all land in `.solace-chain/` side
    by side, cross-referenceable.
 
-## §8. Why this is the right product shape (and not a Chromium fork)
+## §9. Why this is the right product shape (and not a Chromium fork)
 
 A Chromium fork would commit a team to defending the same sandbox
 everyone else has been defending since 2001. It would ship the same
@@ -253,7 +389,7 @@ Three sentences, end to end:
 
 ---
 
-## §9. Provenance and cross-references
+## §10. Provenance and cross-references
 
 - File: `docs/THE_BI_BROWSER.md`
 - Date: 15 April 2026
