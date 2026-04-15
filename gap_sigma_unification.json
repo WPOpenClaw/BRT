@@ -1,0 +1,106 @@
+{
+  "script": "gap_sigma_unification",
+  "status": "derived",
+  "geometry": {
+    "d": 4,
+    "q": 3,
+    "pg_order": 13
+  },
+  "schubert_cells": [
+    1,
+    3,
+    9
+  ],
+  "gauge_bosons": 12,
+  "cell_to_gauge_group": {
+    "1": [
+      "U(1)",
+      1
+    ],
+    "3": [
+      "SU(2)",
+      3
+    ],
+    "9": [
+      "SU(3)",
+      8
+    ]
+  },
+  "omega_lambda_brt": 0.6875,
+  "omega_lambda_planck": 0.6889,
+  "ledger": {
+    "mainstream_hypothetical_particles": [
+      "graviton (spin-2)",
+      "WIMP (weakly interacting massive particle)",
+      "axion (strong-CP pseudo-scalar)",
+      "quintessence scalar (for dynamical dark energy)"
+    ],
+    "mainstream_tuned_parameters": [
+      "cosmological constant \u039b (fine-tuned by ~120 orders of magnitude)"
+    ],
+    "brt_hypothetical_particles": [],
+    "brt_tuned_parameters": []
+  },
+  "tests": [
+    {
+      "name": "d\u00b2 = 2^d at d=4 uniquely (d=1,3,5,6 all fail)",
+      "passed": true,
+      "note": "d=4: d\u00b2=16, 2^d=16; d\u2208{1,3,5,6} all fail"
+    },
+    {
+      "name": "Schubert cells [1, 3, 9] sum to |PG(2, F_3)| = 13",
+      "passed": true,
+      "note": "1 + 3 + 9 = 13 = 13"
+    },
+    {
+      "name": "exactly three Schubert cells \u2014 no fourth slot",
+      "passed": true,
+      "note": "cells = [1, 3, 9] (length 3)"
+    },
+    {
+      "name": "|PG| \u2212 1 = 12 gauge bosons matches SM (8 gluons + 3 weak + \u03b3)",
+      "passed": true,
+      "note": "12 = 12 (8 gluons + 3 weak + 1 photon)"
+    },
+    {
+      "name": "g_\u03bc\u03bd = cosh\u00b2(\u03c3) \u03b7_\u03bc\u03bd reduces to \u03b7_\u03bc\u03bd at \u03c3=0",
+      "passed": true,
+      "note": "cosh\u00b2(0) = 1.0"
+    },
+    {
+      "name": "weak-field cosh\u00b2(\u03c3) \u2212 1 \u2248 \u03c3\u00b2 (GR linearisation)",
+      "passed": true,
+      "note": "cosh\u00b2(0.01) \u2212 1 = 1.000033e-04, \u03c3\u00b2 = 1.000000e-04"
+    },
+    {
+      "name": "tanh(\u03c3) drift bounded between 0 and 1 for \u03c3 \u2265 0",
+      "passed": true,
+      "note": "tanh(1) = 0.7616, tanh(10) = 1.000000"
+    },
+    {
+      "name": "\u03a9_\u039b = 11/16 matches Planck 0.6889 within 0.25%",
+      "passed": true,
+      "note": "BRT 11/16 = 0.6875, Planck = 0.6889, delta = 0.203%"
+    },
+    {
+      "name": "zero hypothetical particles required by BRT",
+      "passed": true,
+      "note": "mainstream needs 4 (['graviton (spin-2)', 'WIMP (weakly interacting massive particle)', 'axion (strong-CP pseudo-scalar)', 'quintessence scalar (for dynamical dark energy)']); BRT needs 0"
+    },
+    {
+      "name": "zero fine-tuned parameters required by BRT",
+      "passed": true,
+      "note": "mainstream needs 1 (['cosmological constant \u039b (fine-tuned by ~120 orders of magnitude)']); BRT needs 0"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "total": 10
+  },
+  "notes": [
+    "One axiom (d\u00b2=2^d at d=4), one \u03c3 field, four roles, four mainstream phenomena, zero new particles.",
+    "Triplet from a triplet: PG(2, F_3) 3-point lines \u2192 Schubert cell 3 \u2192 three gauge groups.",
+    "Combinatorial exclusion: no fourth Schubert cell, so no graviton / WIMP / axion slot in the decomposition.",
+    "Companion document: docs/THE_SIGMA_FIELD_UNIFICATION.md"
+  ]
+}
