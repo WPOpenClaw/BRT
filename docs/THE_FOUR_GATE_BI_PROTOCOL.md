@@ -50,4 +50,68 @@ produce a valid response.
 Each gate returns a boolean. The composition is an AND:
 the AI answers only when all four are true.
 
-<!-- CHUNK 2 END -->
+---
+
+## §3. Runtime flow
+
+```
+Query arrives
+     │
+     ▼
+┌─────────────────────────────────────────┐
+│ Gate 1 — Geometry                       │
+│   Run gap133 → 82/82 PASS?              │
+│   If NO: abort, report "geometric state │
+│          invalid; core axiom d²=2^d at  │
+│          d=4 not reproducing."          │
+└─────────────────────────────────────────┘
+     │ (pass)
+     ▼
+┌─────────────────────────────────────────┐
+│ Gate 2 — Reality                        │
+│   Run verify_brt → 55/55 CONFIRMED      │
+│   within tolerance?                     │
+│   If NO: abort, report which claim is   │
+│          in TENSION and by how many σ.  │
+└─────────────────────────────────────────┘
+     │ (pass)
+     ▼
+    Draft answer
+     │
+     ▼
+┌─────────────────────────────────────────┐
+│ Gate 3 — Language                       │
+│   Run hedge scanner on draft.           │
+│   If hedging on derived claim: rewrite  │
+│     with appropriate confidence and     │
+│     re-run from Gate 3.                 │
+│   If the draft genuinely doesn't know:  │
+│     state "I don't know" explicitly     │
+│     and exit with that answer.          │
+└─────────────────────────────────────────┘
+     │ (pass)
+     ▼
+┌─────────────────────────────────────────┐
+│ Gate 4 — Consistency                    │
+│   Run contradictions scanner in --mode  │
+│   staged against the draft + its        │
+│   supporting references.                │
+│   If contradictions: abort, report      │
+│     which file/line disagrees with      │
+│     which canonical source.             │
+└─────────────────────────────────────────┘
+     │ (pass)
+     ▼
+Return answer + confidence bound +
+SHA256 of supporting verification run
+```
+
+**No gate is optional.** An AI that skips the Geometry
+gate might produce physics-like output that violates the
+axiom. One that skips the Reality gate might hallucinate
+numbers. One that skips the Language gate might over-hedge
+derived facts or over-claim unverified ones. One that
+skips the Consistency gate might disagree with its own
+prior output without noticing.
+
+<!-- CHUNK 3 END -->
