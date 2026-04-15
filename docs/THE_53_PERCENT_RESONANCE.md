@@ -171,4 +171,93 @@ observable that tells you which side you are on.**
   at a new observational level. If not, the mapping is
   broken.
 
-<!-- CHUNK 4 END -->
+---
+
+## §4. The habitability zone — Earth, Proxima, TRAPPIST-1e
+
+The same 53% threshold separates two extremes of stellar
+and planetary habitability:
+
+- **Emergence end (below 53%).** The planetary system is
+  young or its star is still in its pre-main-sequence /
+  late-evolving phase. The bounded oscillator has not
+  yet saturated. Local conditions are drift-dominated:
+  high radiation variability, high flare activity,
+  incomplete heavy-element chemistry. TRAPPIST-1e sits
+  here — an M-dwarf host with habitability potential but
+  without sustained Fe enrichment or stable surface
+  conditions over gigayear timescales.
+- **Dying end (above 53%).** The host star has past its
+  stable main-sequence window or is entering saturation
+  of its nuclear cycles. Proxima Centauri b sits here —
+  an evolving M-dwarf host whose flare activity is now
+  dominated by magnetic saturation effects, with
+  habitability degrading.
+- **Habitable sweet spot (at the resonance).** Earth
+  sits near the 53% saturation point — stellar
+  nucleosynthesis has enriched the ISM with Fe and heavier
+  elements (above the threshold for complex chemistry),
+  stellar feedback is stable (not yet at the saturation
+  end that produces catastrophic events at galactic
+  timescales), and the planet has benefited from ~4.5 Gyr
+  of quiet bounded-oscillator operation in the stable
+  window.
+
+This is derived and tested in `gap137_seti_filter.py`,
+`gap138_nasa_candidates.py`, and the five-stage filter
+that selects 29 NASA candidates from a starting population
+of ~10⁴ candidate systems. The 53%-resonance view of
+habitability is that it is NOT a bell curve of distance
+from a parent star; it is a saturation-threshold window
+on the bounded oscillator. Life emerges on the
+emergence-end of the threshold and persists into the
+middle (stable window) before exiting at the dying end.
+
+Earth's position near the middle is not an
+observational selection effect alone. It is a geometric
+consequence of where the bounded oscillator has to be
+for biology to operate — and the same threshold governs
+MOND-vs-ΛCDM at galactic scales because the same
+oscillator is doing the work.
+
+---
+
+## §5. The cross-scale unification
+
+The five rows of the table in §2 are not five separate
+physics. They are five observational windows on the same
+bounded-oscillator saturation threshold.
+
+Concretely:
+
+1. **Same Lagrangian at every scale.** `L = (1/2)(∂σ)² −
+   V₀ tanh²(σ)`. Same composition law `ΔS = tanh(σ)`.
+   Same bound `|ΔS| < 1`.
+2. **Same saturation point.** `σ* = ln(q) = ln(3)` with
+   combinatorial weighting from the `d = 4` Schubert
+   decomposition. Lands at ~53% of the total bounded
+   range in every scale's relevant observable.
+3. **Same two-regime behaviour across the threshold.**
+   Drift-dominated below; feedback-dominated above. The
+   specific feedback mechanism varies by scale (stellar,
+   electromagnetic, metabolic, engineered magnetic) but
+   the structural role is the same.
+4. **Same observer at every scale.** The d = 7 observer
+   is the instrument that reads which side of the
+   threshold the system is on. Fe abundance in a galaxy
+   spectrum; a planet's [Fe/H] and its star's age;
+   coil-current profile on a thruster; nuclear-cascade
+   balance in a cell; the observer reads the threshold
+   position directly.
+
+The 53%-resonance claim, in one sentence: **one number,
+derived from `d = 4` with zero free parameters, is the
+transition boundary between drift-dominated and
+feedback-dominated regimes at every scale BRT touches,
+and it shows up in existing data at each scale if you
+look for it.**
+
+This is the strongest form of the cross-scale unification
+BRT claims. It is testable at every scale independently.
+
+<!-- CHUNK 5 END -->
