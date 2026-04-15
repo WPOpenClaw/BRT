@@ -97,6 +97,20 @@ parameters.**
 
 ---
 
+## §1a. Three triplicates, the 10d compatibility, the 9/13/27 ladder, and Einstein done right
+
+> An expansion added after the initial `§1` restatement.
+> The triplet-from-a-triplet argument of §1 is the
+> spine. This subsection surrounds the spine with four
+> structural observations that make the same claim more
+> legible to three different reader communities
+> (particle physicists, string-theory-fluent readers,
+> cosmologists, and GR practitioners).
+
+<!-- CHUNK 1 END -->
+
+---
+
 ## §2. The four σ-field roles
 
 The same scalar field σ plays four different roles across
