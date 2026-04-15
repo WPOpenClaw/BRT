@@ -313,7 +313,37 @@ the interactions.** One field, one Lagrangian, two
 scales of curvature (4-side = gravity; 6-side = gauge),
 zero new particles.
 
-<!-- CHUNK 5 END -->
+### §1a.E — The synthesis in one paragraph
+
+BRT has three independent triplet structures (spatial
+(x, y, z), gauge (U(1), SU(2), SU(3)), and
+generation/colour/carrier), all traceable to `q = 3`.
+The observer's 4d spacetime plus the 6 directional
+(±x, ±y, ±z) / compactified dimensions add to 10,
+compatible with string theory's 10d count as the same
+geometry viewed through one projection; BRT's own
+dimensional hierarchy closes at 2 + 4 + 7 + 11 = 24 = |S₄|
+as a different projection of the same combinatorics.
+The combinatorial counts 9 (Schubert Cell₂ = strong
+sector), 13 (|PG(2, F₃)| = full gauge count), and
+27 (q³ = next-level projective structure, DM/baryon site)
+are three sequential scales of the same q = 3 Schubert
+ladder. The vacuum is the σ = 0 ground state of the
+single σ field; matter excites σ, producing
+`g_μν = cosh²(σ) η_μν` curvature (gravity, recovering
+Einstein in the weak-field limit), gauge interactions
+via Schubert projection into the internal directions,
+dark-matter-like drift in Friedmann, and dark-energy
+saturation residual at the null vertex. **One axiom.
+One σ field. Three triplicates. Two dimensional
+closures (4 + 6 = 10 and 2 + 4 + 7 + 11 = 24). Three
+counts (9, 13, 27). Four roles. Zero new particles.**
+Einstein is recovered in the weak-field limit; string
+theory's 10d is compatible at the observer-side
+decomposition; d = 7 is still the observer; `d² = 2^d`
+at d = 4 is still the single unprovable axiom.
+
+<!-- CHUNK 6 END -->
 
 ---
 
