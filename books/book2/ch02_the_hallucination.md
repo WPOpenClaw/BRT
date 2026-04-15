@@ -1352,6 +1352,52 @@ The hypothesis is filed at
 with the precise test that would confirm or break it when
 more cosmology data arrives.
 
+### Why physics is the same everywhere
+
+The observer hypothesis and the time hypothesis together
+give a structural reason — not merely an empirical
+regularity — for why physical constants take the same
+value wherever they are measured.
+
+**Every observer's local NOW is the same geometric point
+on the bounded oscillator's saturation plateau.** The bound
+`|ΔS| < 1` saturates near `tanh(σ) ≈ 1` with `sech²(σ)`
+vanishing; every NOW that has reached saturation is at
+the same point on the tanh curve. Therefore every observer
+anywhere, in their own frame at their own NOW, reads the
+same numerical values for the physical parameters — 1/α =
+137.036, the Weinberg angle, the couplings, the mass
+ratios, the cosmological densities, H₀, the neutrino
+masses. Not "approximately the same". Literally the same,
+because the plateau is the same, and the NOW is the
+plateau.
+
+The measurements quoted by individual cosmology
+experiments are Special-Relativistic projections of light
+or data from distant epochs (our past light cone) toward
+our NOW. The projections are where systematics enter. The
+residual pattern named in the ACT table above is the
+visible trace of that SR pipeline, not a disagreement
+with the geometry.
+
+**The cosmological principle — *physics is the same
+everywhere* — becomes a derived theorem in BRT rather
+than an assumption layered on top of it.** The reason
+physics is the same everywhere is that every observer's
+NOW is the same geometric point, because the oscillator
+saturates, and saturation is universal. No inflation is
+required to smooth initial conditions for this argument;
+the plateau is a mathematical endpoint of the bound, and
+any observer whose local evolution has saturated is at
+that endpoint regardless of initial conditions.
+
+There is still no global simultaneity — classical SR
+correctly rules that out. But there is a **global
+parameter-value plateau**, reached by every observer at
+their own NOW in their own frame, and THAT is what makes
+the Standard Model the Standard Model everywhere a
+physicist has ever measured it.
+
 These two hypotheses together resolve the Hubble tension,
 the JWST early-galaxy puzzle, the S8 tension, and the
 Hawking information paradox **with no new physics, no new

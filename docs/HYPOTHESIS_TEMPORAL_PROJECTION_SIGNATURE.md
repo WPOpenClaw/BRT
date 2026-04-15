@@ -21,26 +21,40 @@
 
 ## §1. The hypothesis in one sentence
 
-**The deviation of BRT's cosmology predictions from any
-single measurement, expressed in standard deviations, is
-an increasing function of the temporal projection distance
-that measurement requires to extract its quoted value.**
+**BRT predicts the universal local-NOW values of
+cosmological parameters — reached identically by every
+observer in their own frame at their own NOW, because every
+observer's NOW is the same geometric point on the bounded
+oscillator's saturation plateau. Measurements quoted by any
+single experiment are Special-Relativistic projections of
+light or data from past epochs toward the measuring
+observer's NOW, and the deviation between BRT's prediction
+and an experiment's quoted value is an increasing function
+of how much SR projection that experiment's extraction
+pipeline performs.**
 
-Equivalently, in the terms Book 2 §2.4.5 uses: BRT
-predicts the observer's strictly-local NOW value. Every
-cosmology measurement is a projection of some kind — from
-a CMB surface at z=1100, or a ladder-averaged epoch
-around z≈0.05, or a galaxy-clustering survey at z<1 —
-toward the observer's NOW. The projection is where
-temporal-mechanics systematics enter. The pattern of
-BRT-vs-measurement residuals is therefore the fingerprint
-of those systematics.
+In plainer terms: the bounded oscillator saturates. At
+saturation, `tanh(σ) → 1`. Every observer anywhere, at
+their own local NOW, is at the same saturation point — the
+same geometric endpoint of the drift. Therefore every
+observer reads the same values for the same parameters in
+their own frame at their own NOW. BRT's numerical
+predictions are those universal NOW values. Cosmology
+experiments measure light or data from distant epochs (our
+past light cone) and SR-project the measurement toward our
+NOW; the projection is where systematics enter. The pattern
+of residuals between BRT and the measurements is therefore
+the fingerprint of the SR projection pipeline, ordered by
+how much projection is involved in each measurement's
+extraction of its quoted parameter value.
 
-This is a specific, testable claim about the
-*ordering* of BRT's residuals, not about their existence.
-The existence of residuals is already known; the claim is
-that the residuals are not random but ordered by
-projection distance.
+This is a specific, testable claim about the *ordering*
+of BRT's residuals, not about their existence. The
+existence of residuals is already known; the claim is that
+the residuals are not random but ordered by SR-projection
+distance, and the underlying reason — why physics is the
+same everywhere in the universe — is the saturation
+plateau itself (see §9).
 
 ---
 
@@ -227,7 +241,105 @@ of the BRT residual pattern, not as a derivation.
 
 ---
 
-## §8. What this document is NOT
+## §9. Why physics is the same everywhere — the saturation plateau
+
+The cosmological principle, as ordinarily stated, is
+*"the universe is homogeneous and isotropic on large
+scales."* This is usually taken as an axiom or an
+empirical regularity, not a theorem. The present hypothesis
+gives it a structural reason.
+
+**Claim (stronger than the cosmological principle):** every
+observer's local NOW is the same geometric point on the
+bounded oscillator's saturation plateau. The bound
+`|ΔS| < 1` with `ΔS = tanh(σ)` saturates at the same value
+(approaching 1, never reaching it) for every observer
+whose NOW has reached saturation. At saturation, `sech²(σ)`
+vanishes and the oscillator's further evolution is
+vanishingly slow. Every NOW that has arrived at saturation
+is, to very high precision, at the same point on the tanh
+curve.
+
+The consequence is not merely that *distributions* of matter
+and energy look statistically the same everywhere. The
+consequence is that **the numerical values of the physical
+parameters an observer measures at their own NOW — the
+fine-structure constant, the Weinberg angle, the coupling
+constants, the mass ratios, the cosmological densities,
+the Hubble constant, the neutrino masses — are the same
+for every observer anywhere, because every observer's NOW
+is the same geometric point.**
+
+This is why physics is the same everywhere. Not because the
+universe was set up uniformly at the big bang. Not because
+of some fine-tuning of initial conditions. Because the
+bounded oscillator has a saturation plateau, and the plateau
+is the NOW, and every observer's NOW is on that same
+plateau. The cosmological principle is a **derived consequence**
+of the geometry rather than an assumption layered on top of
+it.
+
+### Consequences for the Hubble tension and other residuals
+
+1. **BRT's single numerical predictions are observer-frame
+   invariant.** 1/α = 137.036 is the value at every
+   observer's NOW. H₀ = 67.29 is the value at every
+   observer's NOW. The values are universal because the
+   plateau is universal.
+2. **Measurements of other observers' epochs are not
+   measurements of our NOW.** SH0ES averages over z ≈
+   0.01–0.1 (the observers at those galaxies, 100 Myr to
+   1 Gyr ago in cosmic time, were at their own NOWs, each
+   reading the same saturation values). SH0ES's pipeline
+   SR-projects that averaged past-light-cone data to our
+   NOW. The projection is where ~1.3 km/s/Mpc of
+   systematic enters. BRT's 67.29 is the value at any
+   observer's actual NOW, ours included.
+3. **Planck/ACT CMB projections are longer-range SR
+   projections.** The CMB photons arriving now left the
+   z=1100 surface 13.8 Gyr ago. Extracting "today's H₀"
+   from CMB data is an SR-plus-GR projection across the
+   full cosmic evolution. The projection adds additional
+   systematics, ordered by projection depth as described
+   in §3. BRT's 67.29 is what any observer at z=0 in their
+   own NOW actually has on their clock.
+4. **There is no global simultaneity, but there IS a global
+   parameter-value plateau.** Classical SR correctly rules
+   out universal "now" as a time. BRT adds: the saturated
+   oscillator provides a universal parameter-value plateau,
+   reached by every observer at their own NOW in their own
+   frame. Simultaneity is not universal. *Values read from
+   the saturated oscillator at any NOW* are.
+
+### The closure
+
+The cosmological principle is often justified empirically
+(*we see the same kind of physics everywhere we can
+measure*) or by appeal to inflation (*initial conditions
+were smoothed by a brief early epoch*). The saturation-
+plateau argument does neither. It says the plateau is a
+mathematical endpoint of a bounded oscillator, and any
+observer whose NOW has reached saturation is at the same
+endpoint. The inflation-or-not question becomes
+orthogonal: even without inflation smoothing initial
+conditions, any observer whose local evolution has
+saturated reads the same parameter values, because
+saturation is a geometric property of the bound, not a
+consequence of initial conditions.
+
+This is the deepest form of the time hypothesis from
+Book 2 §2.4.5. *"We always see the past in our NOW"* is
+the observer-local statement. *"Every observer's NOW is
+the same geometric point"* is the observer-universal
+statement. The two together close the cosmological
+principle into a theorem and supply the residual
+signature in §2 as the visible trace of the SR
+projection between *our* NOW and *the epoch of light we
+received*.
+
+---
+
+## §10. What this document is NOT
 
 - Not a derivation. The hypothesis is an empirical
   conjecture about the ordering of residuals, not a
