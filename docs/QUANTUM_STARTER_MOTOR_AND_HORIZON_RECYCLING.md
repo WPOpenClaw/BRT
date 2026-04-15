@@ -99,8 +99,8 @@ pocket.
   profile on a Hall thruster, +20% Isp prediction
 - `gap149_pair_production_geometry.py` — pair production
   from bounded-oscillator geometry
-- `gap175_sech2_nozzle.py` — sech² nozzle profile
-- `gap176_voyager_intercept.py` — propulsion at
+- `gap175_acceleration_time_reality.py` — sech² nozzle profile
+- `gap176_geometric_engine_blueprint.py` — propulsion at
   bounded-exhaust limit
 
 ---
@@ -354,15 +354,15 @@ SHA256 of `gap129`'s output at publication date.
   profile, +20% Isp prediction
 - `gap149_pair_production_geometry.py` — pair
   production from bounded-oscillator geometry
-- `gap175_sech2_nozzle.py` — sech² nozzle profile
-- `gap176_voyager_intercept.py` — propulsion at
+- `gap175_acceleration_time_reality.py` — sech² nozzle profile
+- `gap176_geometric_engine_blueprint.py` — propulsion at
   bounded-exhaust limit
 
 ### Biology scale
 
-- `gap135_fe_resonance.py` — Fe as bounded-oscillator
+- `gap135_fe_ni_resolution.py` — Fe as bounded-oscillator
   resonant medium
-- `gap136_nife_hydrogenase.py` — [NiFe]-hydrogenase
+- `gap136_fe_ni_hydrogenase_bridge.py` — [NiFe]-hydrogenase
   pre-LUCA molecular cascade
 
 ### Book anchors

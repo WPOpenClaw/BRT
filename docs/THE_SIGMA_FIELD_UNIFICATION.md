@@ -431,7 +431,7 @@ tuning is required. The value matches Planck 2018 within
 a problem in BRT — the saturation ratio is fixed by the
 geometry at exactly 11/16 of the total energy density.
 
-Encoded in: `gap78_omega_lambda.py` (Ω_Λ = 11/16
+Encoded in: `gap78_cosmological_constant.py` (Ω_Λ = 11/16
 derived), `gap_explosion_birth.py` (α saturation rate
 derived from ρ_p / ρ_floor ratio).
 
@@ -536,14 +536,14 @@ Load-bearing gap scripts:
 
 - `gap133_orchestrator_double_loop.py` — 82/82 PASS, the
   quadruple-loop verification of the geometric state
-- `gap90_gauge_from_schubert.py` — 28/28 PASS, gauge
+- `gap90_gauge_geometry.py` — 28/28 PASS, gauge
   group from Schubert cells
 - `gap55-58` — 91/91 PASS, coupling constants from d=4
 - `gap96_gravity_from_geometry.py` — gravity as
   emergent curvature; no graviton field
 - `gap81_dark_matter_geometry.py` — DM as geometric
   drift; no WIMP particle
-- `gap78_omega_lambda.py` — Ω_Λ = 11/16 derived
+- `gap78_cosmological_constant.py` — Ω_Λ = 11/16 derived
 - `gap114_brt_mond_selection_rule.py` — EXPLORATORY,
   53.6% partition boundary verified at V_flat ≈ 100 km/s
 - `gap_sigma_unification.py` — THIS DOCUMENT'S COMPANION

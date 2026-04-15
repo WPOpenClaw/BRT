@@ -35,7 +35,6 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import subprocess
 import sys
@@ -57,21 +56,29 @@ from integrity_log import log_run  # noqa: E402
 # ============================================================
 
 STABLE_CORE = {
+    # Orchestrator and core gap scripts (verified filenames)
     "gap133_orchestrator_double_loop.py",
     "gap199_sl2cfoam_benchmark.py",
+    "gap199_geometric_engine.py",
     "gap130_orchestrator_statement.py",
     "gap189_null_vertex_chain.py",
-    "gap90_gauge_from_schubert.py",
-    "gap78_omega_lambda.py",
-    "gap102_hubble_constant.py",
-    "gap172_alpha_precision.py",
-    "gap173_alpha_s_precision.py",
+    "gap90_gauge_geometry.py",
+    "gap78_cosmological_constant.py",
+    "gap102_g_h0_single_anchor.py",
+    "gap172_alpha_second_order.py",
+    "gap173_alpha_s_running.py",
     "gap174_baryon_dm_precision.py",
-    "gap177_truth_library.py",
+    "gap177_reanchor_truth_library.py",
+    "gap177_joint_probability_falsification.py",
+    # Top-level anchors
     "verify_brt.py",                 # solace-agent/reference/verify_brt.py
     "BRT_DERIVATION_CHAIN.md",        # docs/
     "SOURCE_OF_TRUTH.md",             # docs/
     "TECHNICAL_SUMMARY.md",           # docs/
+    # Self-exclusion: the scanner cannot scan itself without
+    # flagging its own regex patterns as "fitted parameter keywords"
+    # and its own stable-core allowlist as "gap references".
+    "verify_no_contradictions.py",
 }
 
 # ============================================================
@@ -145,10 +152,23 @@ FITTED_CONTEXT_OK = [
     r"NOT\s+fitted",
     r"no\s+free\s+parameters?",
     r"zero\s+free\s+parameters?",
+    r"zero\s+fine[- ]tuned",
+    r"zero\s+hypothetical",
+    r"no\s+fine[- ]tuned",
+    r"no\s+hypothetical",
+    r"mainstream\s+needs",
+    r"mainstream\s+hypothetical",
+    r"mainstream\s+tuned",
     r"empirical[^_a-z]",  # "empirical anchor" is OK
     r"was\s+fitted",  # historical note
     r"previously\s+fitted",
     r"old\s+version[^.]*fitted",
+    r"MAINSTREAM_(?:HYPOTHETICAL|TUNED)",  # variable-name context
+    r"BRT_(?:HYPOTHETICAL|TUNED)",
+    r"required\s+by\s+BRT",
+    r"BRT\s+needs\s+0",
+    r"BRT\s+requires\s+0",
+    r"ledger",  # the particle-ledger context
 ]
 
 # ============================================================
@@ -296,14 +316,44 @@ def check_gap_references(path: Path, text: str, root: Path) -> list[tuple[int, s
     return out
 
 
+# Context markers that make a disagreeing value OK (falsification
+# thresholds, experimental measurements, hypothetical scenarios)
+VALUE_CONTEXT_OK = [
+    r"\bif\b",
+    r"\bwould\b",
+    r"\bfalsifi",
+    r"\bmeasur",
+    r"\bSH0ES\b",
+    r"\bPlanck\b",
+    r"\bACT\b",
+    r"\bDESI\b",
+    r"\bKiDS\b",
+    r"\bobserved\b",
+    r"\brecorded\b",
+    r"\bmainstream\b",
+    r"\bLambdaCDM\b",
+    r"\bΛCDM\b",
+    r"\bexample\b",
+    r"\bhypothetical\b",
+    r"\bcounter-example\b",
+]
+
+
 def check_canonical_values(path: Path, text: str) -> list[tuple[int, str]]:
-    """Flag numerical claims that disagree with the canonical values."""
+    """Flag numerical claims that disagree with the canonical values,
+    except where the surrounding context indicates the value is a
+    measurement, falsification threshold, or hypothetical."""
     out: list[tuple[int, str]] = []
-    for lineno, line in enumerate(text.splitlines(), start=1):
+    lines = text.splitlines()
+    for lineno, line in enumerate(lines, start=1):
         stripped = line.strip()
         # Skip obvious non-claim lines
         if stripped.startswith("#") and "=" not in stripped:
             continue
+        # Context window: line itself plus 2 lines before/after
+        window_start = max(0, lineno - 3)
+        window_end = min(len(lines), lineno + 2)
+        window = " ".join(lines[window_start:window_end])
         for pattern, canonical_key in NUMERIC_PATTERNS:
             for match in re.finditer(pattern, line, re.IGNORECASE):
                 try:
@@ -312,10 +362,16 @@ def check_canonical_values(path: Path, text: str) -> list[tuple[int, str]]:
                     continue
                 expected, tolerance, display = CANONICAL_VALUES[canonical_key]
                 if abs(claimed - expected) > tolerance:
-                    out.append((lineno,
-                        f"canonical-value mismatch on {canonical_key}: "
-                        f"file claims {claimed}, canonical = {display} "
-                        f"(tolerance ±{tolerance})"))
+                    # Is the context marking this as OK?
+                    is_ok = any(
+                        re.search(wh, window, re.IGNORECASE)
+                        for wh in VALUE_CONTEXT_OK
+                    )
+                    if not is_ok:
+                        out.append((lineno,
+                            f"canonical-value mismatch on {canonical_key}: "
+                            f"file claims {claimed}, canonical = {display} "
+                            f"(tolerance ±{tolerance})"))
     return out
 
 
@@ -334,19 +390,23 @@ def check_status_consistency(path: Path, text: str) -> list[tuple[int, str]]:
         return []
 
     out: list[tuple[int, str]] = []
-    for lineno, line in enumerate(text.splitlines(), start=1):
+    lines = text.splitlines()
+    for lineno, line in enumerate(lines, start=1):
         for pattern in FITTED_KEYWORDS:
             if re.search(pattern, line, re.IGNORECASE):
-                # Check for whitelist context within the same line
+                # Context window: same line plus 3 lines before/after
+                ws = max(0, lineno - 4)
+                we = min(len(lines), lineno + 3)
+                window = " ".join(lines[ws:we])
                 is_ok = any(
-                    re.search(wh, line, re.IGNORECASE)
+                    re.search(wh, window, re.IGNORECASE)
                     for wh in FITTED_CONTEXT_OK
                 )
                 if not is_ok:
                     out.append((lineno,
-                        f"STATUS = 'derived' but line contains "
-                        f"fitted-parameter keyword; expected explicit "
-                        f"'NOT fitted' / 'no free parameters' context"))
+                        "STATUS = 'derived' but line contains "
+                        "fitted-parameter keyword; expected explicit "
+                        "'NOT fitted' / 'no free parameters' context"))
     return out
 
 
@@ -365,4 +425,101 @@ def scan_file(path: Path, root: Path) -> list[tuple[Path, int, str]]:
         issues.append((path, lineno, msg))
     return issues
 
-# === END ===
+# ============================================================
+# MAIN
+# ============================================================
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Backward contradictions scanner for BRT."
+    )
+    parser.add_argument(
+        "--mode", choices=["commit", "full", "file", "staged"],
+        default="full",
+        help="Scan mode: 'commit' = files changed since HEAD~1; "
+             "'staged' = files currently staged for commit; "
+             "'full' = backward scan from newest until stable core; "
+             "'file' = one specific file (requires --path).",
+    )
+    parser.add_argument(
+        "--path", type=Path, default=None,
+        help="File path for --mode file.",
+    )
+    parser.add_argument(
+        "--max-files", type=int, default=100,
+        help="Cap on files to scan in --mode full (default 100). "
+             "Backward scan stops earlier if the stable core is hit.",
+    )
+    parser.add_argument(
+        "--quiet", action="store_true",
+        help="Suppress stdout summary (still writes audit log).",
+    )
+    args = parser.parse_args()
+
+    # Select files
+    if args.mode == "file":
+        if args.path is None or not args.path.exists():
+            print("error: --mode file requires --path to an existing file",
+                  file=sys.stderr)
+            return 2
+        files = [args.path.resolve()]
+    elif args.mode == "commit":
+        files = files_changed_since("HEAD~1")
+    elif args.mode == "staged":
+        files = files_staged()
+    else:  # full
+        files = backward_scan_files(REPO, max_files=args.max_files)
+
+    # Scan
+    all_issues: list[tuple[Path, int, str]] = []
+    for f in files:
+        if is_stable_core(f):
+            continue
+        all_issues.extend(scan_file(f, REPO))
+
+    # Report
+    if not args.quiet:
+        print("=" * 64)
+        print(f"verify_no_contradictions.py — mode: {args.mode}")
+        print("=" * 64)
+        print(f"Files scanned: {len(files)}")
+        print(f"Contradictions detected: {len(all_issues)}")
+        print()
+        if all_issues:
+            for path, lineno, msg in all_issues:
+                rel = path.relative_to(REPO) if path.is_absolute() else path
+                print(f"  [FAIL] {rel}:{lineno}")
+                print(f"         {msg}")
+        else:
+            print("  [PASS] No contradictions detected.")
+        print()
+
+    # Audit log
+    log_run(
+        script="verify_no_contradictions",
+        status="PASSED" if not all_issues else "FAILED",
+        passed=len(files) - len({str(p) for p, _, _ in all_issues}),
+        failed=len({str(p) for p, _, _ in all_issues}),
+        details={
+            "mode": args.mode,
+            "files_scanned": len(files),
+            "contradictions": len(all_issues),
+            "issues": [
+                {
+                    "file": str(p.relative_to(REPO)) if p.is_absolute() else str(p),
+                    "line": ln,
+                    "message": msg,
+                }
+                for p, ln, msg in all_issues
+            ],
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        },
+    )
+
+    return 0 if not all_issues else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+

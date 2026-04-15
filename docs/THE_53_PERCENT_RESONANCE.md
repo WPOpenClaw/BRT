@@ -38,7 +38,7 @@ the oscillator is
 
 `σ* = ln(q) = ln(3)`
 
-(see `gap198_bruhat_order_forcing.py`, `gap72_null_wall.py`).
+(see `gap198_fermion_mass_nogo.py`, `gap72_schubert_mass_spectrum.py`).
 At that point, the drift saturation is
 
 `tanh²(ln 3) = ((3 − 1)/(3 + 1))² × ...`
@@ -203,8 +203,8 @@ and planetary habitability:
   of quiet bounded-oscillator operation in the stable
   window.
 
-This is derived and tested in `gap137_seti_filter.py`,
-`gap138_nasa_candidates.py`, and the five-stage filter
+This is derived and tested in `gap137_fe_ni_seti_filter.py`,
+`gap138_seti_target_list.py`, and the five-stage filter
 that selects 29 NASA candidates from a starting population
 of ~10⁴ candidate systems. The 53%-resonance view of
 habitability is that it is NOT a bell curve of distance
@@ -266,10 +266,10 @@ BRT claims. It is testable at every scale independently.
 
 Load-bearing scripts already in the repository:
 
-- `gap198_bruhat_order_forcing.py` — derives `σ* = ln(q)`
+- `gap198_fermion_mass_nogo.py` — derives `σ* = ln(q)`
   as the emergence threshold (the exact mathematical
   origin of the 53% figure)
-- `gap72_null_wall.py` — the null-wall saturation and
+- `gap72_schubert_mass_spectrum.py` — the null-wall saturation and
   the 53% weighting from combinatorics
 - `gap81_dark_matter_geometry.py` — DERIVED; geometric
   DM as tanh drift in the modified Friedmann equation
@@ -278,11 +278,11 @@ Load-bearing scripts already in the repository:
   the existing sample
 - `gap96_gravity_from_geometry.py` — conformal metric
   `g_μν = cosh²(σ) η_μν`; no graviton required
-- `gap135_fe_resonance.py` — Fe as bounded-oscillator
+- `gap135_fe_ni_resolution.py` — Fe as bounded-oscillator
   resonant medium
-- `gap136_nife_hydrogenase.py` — pre-LUCA metabolic
+- `gap136_fe_ni_hydrogenase_bridge.py` — pre-LUCA metabolic
   cascade with the Fe/Ni bridge ratio
-- `gap137_seti_filter.py`, `gap138_nasa_candidates.py`
+- `gap137_fe_ni_seti_filter.py`, `gap138_seti_target_list.py`
   — habitability five-stage filter, 29 NASA candidates,
   Earth in the stable window
 - `gap129_vasimr_sech2_nozzle.py` — quantum-starter-motor
