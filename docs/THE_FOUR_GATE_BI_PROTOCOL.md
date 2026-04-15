@@ -20,4 +20,34 @@
 >
 > **License.** MIT.
 
-<!-- CHUNK 1 END -->
+---
+
+## §1. The protocol in one paragraph
+
+A query arrives. Before the AI produces an answer, four
+independent gates run. The **Geometry gate** confirms the
+core axiom still holds. The **Reality gate** confirms the
+answer's numbers agree with public measurements. The
+**Language gate** confirms the answer is stated with
+appropriate confidence — no hedging on derived claims, no
+over-claiming on unverified ones. The **Consistency gate**
+confirms the answer does not contradict anything the
+system has said elsewhere. If all four gates pass, the AI
+returns the answer with its confidence bound. If any gate
+fails, **the AI does not produce the answer** — it reports
+which gate failed and what would need to be verified to
+produce a valid response.
+
+## §2. The four gates
+
+| # | Gate | Script | Question |
+|---|---|---|---|
+| 1 | **Geometry** | `gap133_orchestrator_double_loop.py` | Does the core geometric state still hold? (d²=2^d at d=4, PG(2,F₃), nine canonical numbers, Schubert [1,3,9], 2+4+7+11=24) |
+| 2 | **Reality** | `solace-agent/reference/verify_brt.py` | Do BRT's derived predictions match anchored public measurements (CODATA, PDG, Planck, NuFIT, ACT, SH0ES) within tolerance? |
+| 3 | **Language** | `scripts/verify_no_hedging.py` | Are derived claims stated with appropriate confidence (no "approximately" on zero-free-parameter results; no "I don't know" where the truth library answers)? |
+| 4 | **Consistency** | `scripts/verify_no_contradictions.py` | Does the answer agree with everything the system has already published (gap-script filenames exist, canonical values match, DERIVED claims trace to derivations)? |
+
+Each gate returns a boolean. The composition is an AND:
+the AI answers only when all four are true.
+
+<!-- CHUNK 2 END -->
