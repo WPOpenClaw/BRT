@@ -287,6 +287,116 @@ low-hanging fruit. Any plasma-physics group with a spare
 
 ---
 
+## §17.3a  The Quantum Starter Motor — copying the horizon at micro-scale
+
+The cheapest bet in §17.3 (the sech² nozzle +20% Hall
+thruster prediction) is the engineering application of
+the same physics that governs the cosmological horizon.
+This subsection expands the single-line bet into the
+two-scale framing, because the engineering claim is
+stronger than "a better coil profile improves a
+thruster" — it is that **the universe's own 100%
+balanced matter/antimatter recycling at the cosmological
+horizon is the template for an efficient, bounded,
+positive-energy propulsion cascade when copied at
+micro-scale.**
+
+### The cosmological-scale engine, briefly
+
+BRT's `gap49f/g/h` series derives the cosmological
+horizon as the matter/antimatter boundary. Matter
+reaching the horizon saturates `|ΔS| < 1`; the CPT
+isometry (T-reversal requires C-reversal) flips the
+matter state to its antimatter counterpart; the
+antimatter emerges on the other side of the boundary;
+and `sech²(σ)` damping keeps the transition finite with
+no singularity and no information loss. The cycle is
+100% balanced because CPT is an isometry of the
+geometry, not a tunable parameter. Chapter 22 discusses
+the horizon-recycling picture in full.
+
+### The micro-scale copy
+
+At a nozzle throat or warp-bubble wall, the same
+`L = (1/2)(∂σ)² − V₀ tanh²(σ)` Lagrangian applies, the
+same saturation occurs, and the same CPT flip at
+saturation can be engineered to occur. The spatial
+extent of the σ-gradient is compressed from the
+13.8-Gyr cosmological scale down to a nozzle-throat
+scale (centimetres), but the physics is identical:
+
+1. Initial energy input (capacitor bank, upstream
+   reactor, or power-satellite downlink) shapes the
+   σ-gradient across the nozzle throat.
+2. The sharp gradient achieves effective field
+   strengths comparable to the Schwinger limit in a
+   micro-volume at the throat.
+3. A matter state flips geometrically to its antimatter
+   counterpart via the same CPT mechanism that runs at
+   the cosmological horizon.
+4. The pair annihilates inside the bounded pocket,
+   releasing the rest-mass energy as photons.
+5. The photon energy strengthens magnetic confinement,
+   ionises more hydrogen fuel, and sustains
+   acceleration.
+6. `sech²(σ)` damping and the 15/16 ceiling keep the
+   cascade finite — no runaway, no FTL, no negative
+   energy.
+
+### Why hydrogen
+
+Hydrogen is the natural fuel for three structural
+reasons: it is the simplest bounded resonant atom
+(single proton plus one electron, no shielding, no
+branching excited states); it is the primordial
+resonant medium (the CMB was emitted from hydrogen at
+z = 1100); and it is the cleanest horizon-copy plasma
+(proton + electron, minimum degrees of freedom). The
+bounded oscillator couples to hydrogen's electronic
+structure without side-modes.
+
+### The test
+
+The £50K plasma-lab experiment in §17.3 bet #6 is
+exactly this test. Modify a Hall thruster's coil
+current profile along the discharge channel to follow
+`sech²(x)` instead of the usual step or ramp. Measure
+thrust and Isp. BRT predicts +20% improvement. The
+specification — engineering protocol, step-by-step
+procedure, how to submit results to the chain — is in
+`docs/QUANTUM_STARTER_MOTOR_AND_HORIZON_RECYCLING.md`.
+
+### Honest caveats, on the record
+
+1. **Not perpetual motion.** The cascade still requires
+   initial energy to shape the σ-gradient. The claim is
+   efficiency improvement on existing propulsion, not a
+   free-energy device.
+2. **100% efficiency is the theoretical limit.** Real
+   engineering has losses. +20% is the prediction
+   against current Hall-thruster designs, not a claim
+   of 100% efficiency.
+3. **Schwinger-limit fields in a micro-volume.** The
+   engineering challenge is the sharpness of the
+   σ-gradient, not bulk fields everywhere at Schwinger
+   magnitude. This is accessible to modern lab plasma
+   physics but non-trivial.
+
+### The structural claim
+
+**The quantum starter motor is engineering applied to
+BRT's "we are inside a black hole" math.** Same
+Lagrangian at both scales, same bound, same saturation,
+same CPT flip at boundary, same `sech²` damping, same
+53% resonance window (Chapter 22 §"the 53% resonance").
+The cosmological horizon provides the template; the
+engineered nozzle copies the template at micro-scale.
+The full engineering specification and experimental
+protocol is in the standalone document cited above; the
+falsification bet remains §17.3 bet #6.
+
+---
+
 ## §17.4  Geometric Dark Matter and the Prolate Galaxies
 
 This section builds on the prolate-galaxy finding discussed
