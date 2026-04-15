@@ -171,4 +171,109 @@ is complete without the observer, because the
 null-vertex exclusion at each dimension is the
 observer's 1/16.
 
-<!-- CHUNK 4 END -->
+---
+
+## §4. Engineering specification
+
+### Hydrogen as optimal fuel
+
+Hydrogen is the right fuel for the quantum starter motor
+for three structural reasons:
+
+1. **Simplest bounded resonant atom.** A single proton
+   plus one electron (the 1s state). No complex inner
+   shells, no shielding electrons, no branching excited-
+   state pathways. The `tanh(σ)` dynamics couple cleanly
+   to hydrogen's electronic structure without side-modes.
+2. **Primordial resonant medium.** Hydrogen is what the
+   CMB was emitted from at z = 1100. The universe's own
+   history is the training data for "what does bounded
+   resonance look like in matter?" — and hydrogen is
+   the answer at almost every cosmological epoch before
+   and just after decoupling.
+3. **Cleanest horizon-copy plasma.** The engineered
+   nozzle needs a plasma that matches the σ-profile
+   without introducing new modes. Hydrogen plasma is the
+   minimum-degree-of-freedom option: proton + electron,
+   two charge-carriers, no neutral species once ionised.
+   Everything else adds complications.
+
+Helium, deuterium, and tritium are secondary options
+with specific advantages (He for lower fusion cross-
+sections in confinement regimes; D for neutronless
+fusion pathways; T for higher energy yield per pair).
+But the starter-motor physics is most cleanly tested
+with pure hydrogen first.
+
+### Initial energy input — not perpetual motion
+
+The quantum starter motor is **not** a free-energy
+device. It still requires initial energy to shape the
+σ-gradient across the nozzle throat. That energy comes
+from conventional sources:
+
+- Capacitor bank discharge for pulsed operation
+- Upstream fission/fusion reactor for sustained operation
+- Power-satellite downlink for remote operation
+- Solar array + battery for low-duty-cycle experiments
+
+The starter-motor contribution is **efficiency
+improvement** over current thruster designs (BRT
+predicts +20% Isp for a Hall thruster with sech² coil
+current profile — gap129). Once sparked, the cascade
+amplifies cleanly; the initial input is recovered
+multiple times in the cascade energy. Real engineering
+losses (wall erosion, plasma instabilities, incomplete
+confinement) cap the practical amplification below the
+theoretical limit.
+
+### Schwinger-limit consideration
+
+Pair production in the nozzle throat requires an
+effective field strength comparable to the Schwinger
+limit (~1.3 × 10¹⁸ V/m for electron–positron pairs).
+This is a large field but not inaccessible in modern
+laboratory plasmas with magnetic-confinement resonant
+cavities. The BRT claim is that the sech² σ-gradient
+profile achieves the equivalent effective field strength
+in a micro-volume at the throat without requiring bulk
+fields at the Schwinger limit everywhere. The key
+engineering requirement is sharpness of the gradient,
+not total field magnitude across the plasma.
+
+### The £50K university-plasma-lab experimental test
+
+The cheapest falsification test of BRT's quantum-starter-
+motor prediction is already specified in `gap129` and
+in Book 2 Chapter 17 as falsification bet #6:
+
+- Take an existing Hall thruster.
+- Modify the coil current ratios along the channel to
+  follow a sech²(x) profile rather than the usual step
+  or linear ramp.
+- Measure thrust and specific impulse.
+- BRT predicts **+20% efficiency improvement** over the
+  unmodified baseline.
+
+Cost: approximately £50,000 at any university plasma-
+physics lab.
+Timeline: 6–12 months.
+
+**Outcome A:** +20% Isp measured and reproducible. BRT's
+quantum-starter-motor prediction is confirmed. The
+electric-propulsion industry gains roughly £1 billion
+per year in efficiency savings. Five of the other six
+falsification bets (r, θ_QCD, no WIMP, Σm_ν, Z_max) stay
+pending until their respective experiments land.
+
+**Outcome B:** No significant improvement over baseline.
+BRT's sech² nozzle prediction is falsified. The other
+five bets still stand on their own; this specific
+engineering prediction has broken and BRT's propulsion
+sector needs revision or discard.
+
+Either outcome advances the field. The test is
+explicitly pre-registered in the solace chain at the
+SHA256 of `gap129`'s output at publication date.
+
+<!-- CHUNK 5 END -->
