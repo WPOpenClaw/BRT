@@ -53,6 +53,7 @@ copy() {
 copy gap230_financial_drift_engine.py    gap230_financial_drift_engine.py
 copy training/train_drift_engine.py      train_drift_engine.py
 copy training/warren_dataloader.py       warren_dataloader.py
+copy training/warren_backtest.py         warren_backtest.py
 copy training/bi_model.py                bi_model.py
 copy scripts/warren_fetch_data.py        warren_fetch_data.py
 
@@ -106,6 +107,7 @@ historical data. Everything in this folder; nothing outside it.
 | `warren_dataloader.py` | CSV → 13-indicator tanh-bounded resonance matrix. Stdlib + numpy only. |
 | `bi_model.py` | Shared bmax model definition. |
 | `train_drift_engine.py` | Trainer. `--live` reads the fetched CSVs; omit for synthetic fallback. |
+| `warren_backtest.py` | Scores trained model against 2000-2025 known crashes. Runs synthetic baseline if no checkpoint. |
 | `CLAUDE.md` | Project rules scoped to this folder. |
 | `SESSION_PROMPT.md` | Fresh-session seed prompt (paste into Claude's first message). |
 
@@ -130,6 +132,10 @@ python train_drift_engine.py --live --seed 42
 
 # 6. Train the 4-seed fleet (convergence check)
 python train_drift_engine.py --live
+
+# 7. Backtest against 2000-2025 known events
+python warren_backtest.py --seed 42           # if checkpoint exists
+python warren_backtest.py --synthetic         # baseline (no model needed)
 ```
 
 Checkpoints land in `results/` relative to this folder.
