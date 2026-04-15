@@ -1,0 +1,43 @@
+{
+  "_doc": "Manifest of the 62 anchored physics claims verified by the Reality gate. Authoritative values (formulas, tolerances, reference targets) are embedded in scripts/verify.py — this JSON is a machine-readable index, not a source of truth.",
+  "source_of_truth": "scripts/verify.py (self-contained, no imports)",
+  "anchors": {
+    "CODATA_2018": "fundamental constants",
+    "PDG_2023": "particle masses, mixing, widths",
+    "Planck_2018": "cosmological parameters",
+    "NuFIT_v5": "neutrino mixing",
+    "ACT_DR6": "CMB cross-check",
+    "SH0ES_2022": "H0 distance ladder cross-check",
+    "AME_2020": "nuclear mass table"
+  },
+  "total_claims": 62,
+  "categories": {
+    "coupling":   {"count": 6,  "examples": ["1/α", "sin²θ_W", "G_F", "α_s(M_Z)", "N_gen", "Higgs VEV"]},
+    "cosmology":  {"count": 8,  "examples": ["Ω_Λ", "Ω_m", "Ω_b", "Ω_DM", "DM/baryon", "H₀", "n_s", "w"]},
+    "pmns":       {"count": 5,  "examples": ["θ₁₂", "θ₂₃", "θ₁₃", "δ_CP", "Σm_ν"]},
+    "ckm":        {"count": 5,  "examples": ["λ Cabibbo", "Wolfenstein A", "|V_ud|", "|V_us|", "|V_cb|"]},
+    "mass":       {"count": "remainder", "examples": ["m_top", "m_charm", "m_bottom", "m_tau", "m_mu", "m_e", "π, K, p, n, W, Z, H"]}
+  },
+  "status_taxonomy": {
+    "CONFIRMED": "BRT prediction within published tolerance of anchored reference",
+    "TENSION":   "BRT prediction outside 1σ but within falsification threshold (3σ by default)",
+    "CAUTION":   "BRT prediction agrees but the reference measurement itself has known systematics",
+    "INCORRECT": "BRT prediction outside falsification threshold — theory broken for that claim"
+  },
+  "tolerance_policy": {
+    "default":    "experimental σ reported by the anchor",
+    "tightened":  "when BRT agreement is sub-ppm, the tolerance is tightened to the agreement level (prevents lazy CONFIRMED)",
+    "falsification": "3σ by default; claim-specific override allowed"
+  },
+  "exit_codes": {
+    "0":    "all claims CONFIRMED",
+    "1":    "at least one TENSION",
+    "2":    "at least one INCORRECT",
+    "127":  "numpy missing or import error"
+  },
+  "reproducibility": {
+    "method":       "verify.py prints SHA256 of its own output",
+    "stability":    "hash is identical across machines and years if numpy version is pinned",
+    "citation_form": "Stu Art, BRT, 2026. Repo: github.com/badapi/brt. SHA256: <hash>"
+  }
+}

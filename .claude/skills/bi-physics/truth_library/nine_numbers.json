@@ -1,0 +1,20 @@
+{
+  "_doc": "The nine canonical numbers of BRT. Any physics prediction is a closed-form expression in these nine integers plus d=4, q=3, and |PG(2,F_3)|=13.",
+  "source": "gap130_nine_numbers.py",
+  "status": "derived",
+  "numbers": {
+    "1":   "identity / unit / trivial Schubert cell",
+    "3":   "Schubert field parameter q; non-trivial Schubert cell size; spatial triplet",
+    "5":   "Ω_b numerator (5/96); exotic magic 5 in {14,16,32,34}",
+    "9":   "|Cell_2| = q^2; PMNS shift Δ(1/α); spatial-squared triplet count",
+    "11":  "d=11 authority layer; Ω_Λ numerator (11/16); 11-th dimension completion",
+    "13":  "|PG(2,F_3)| = 13; 13 points, 13 lines; projective plane of order 3",
+    "16":  "2^d at d=4; null-vertex denominator NV(4)=1/16; observer-completion bound",
+    "40":  "gauge sector coefficient; 40 = 8 × 5",
+    "137": "integer floor of 1/alpha; 137 + 9/250 = 137.036"
+  },
+  "d": 4,
+  "q": 3,
+  "PG_2_F3": 13,
+  "d_squared_equals_2_to_d_at_d_equals_4": true
+}

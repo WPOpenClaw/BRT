@@ -1,0 +1,18 @@
+{
+  "_doc": "Schubert cell decomposition of PG(2, F_3). The [1, 3, 9] spectrum carries the Standard Model gauge structure.",
+  "source": "gap90_gauge_geometry.py, gap72_schubert_mass_spectrum.py, gap198_fermion_mass_nogo.py",
+  "status": "derived",
+  "field": "F_3",
+  "q": 3,
+  "cells": [
+    {"dim": 0, "size": 1, "role": "U(1)_Y hypercharge trivial cell"},
+    {"dim": 1, "size": 3, "role": "SU(2)_L weak doublet cell"},
+    {"dim": 2, "size": 9, "role": "SU(3)_C colour adjoint cell"}
+  ],
+  "total_points_PG_2_F3": 13,
+  "total_lines_PG_2_F3": 13,
+  "gauge_bosons_from_cells": 12,
+  "gauge_bosons_derivation": "13 - 1 = 12 = 8 gluons + 3 weak + 1 hypercharge (the -1 is the overall U(1) quotient)",
+  "emergence_threshold_sigma_star": "ln(q) = ln(3) ≈ 1.0986",
+  "emergence_saturation_tanh_squared_sigma_star": "((q-1)/(q+1))^2 = (2/4)^2 = 1/4, weighted to 53% by combinatorial factors"
+}
