@@ -185,4 +185,47 @@ Encoded in: `gap78_omega_lambda.py` (Ω_Λ = 11/16
 derived), `gap_explosion_birth.py` (α saturation rate
 derived from ρ_p / ρ_floor ratio).
 
-<!-- CHUNK 3 END -->
+---
+
+## §3. What mainstream needs vs what BRT needs
+
+A ledger of fundamental ingredients, side by side.
+
+| Phenomenon | Mainstream ingredient (hypothesised) | Detected? (2026) | BRT ingredient |
+|---|---|---|---|
+| Strong force | Gluons (8), quarks in colour triplets | Yes (well-established) | σ via Schubert Cell₂ (dim 9 → SU(3)) |
+| Weak force | W+, W−, Z bosons, left-handed fermions | Yes (well-established) | σ via Schubert Cell₁ (dim 3 → SU(2)) |
+| EM | Photon, hypercharge boson | Yes (well-established) | σ via Schubert Cell₀ (dim 1 → U(1)) |
+| Gravity | **Graviton** (spin-2) | **No — never detected** | σ as conformal metric |
+| Dark matter | **WIMP** (weakly interacting massive particle) | **No — 25+ years of null results** | σ as Friedmann drift |
+| Dark energy | **Tuned cosmological constant Λ** | (Value known, but unexplained tuning) | σ at null-vertex saturation Ω_Λ = 11/16 |
+| Strong-CP violation | **Axion** (hypothesised) | **No — never detected** | σ-symmetric CP naturally, no axion needed |
+
+Mainstream requires **four hypothetical particles**
+(graviton, WIMP, axion, and possibly a quintessence
+scalar for dynamical dark energy) plus one fine-tuned
+parameter (Λ) that the Standard Model itself cannot
+predict.
+
+BRT requires **zero hypothetical particles** and **zero
+fine-tuned parameters**. Every ingredient is the same
+σ field playing a different role depending on which
+limit of the Lagrangian is active.
+
+### The combinatorial forbidding
+
+Mainstream's hypothesised particles are all "extra
+slots" that don't fit into the Schubert [1, 3, 9]
+decomposition. A graviton would need a fourth gauge-
+group-like slot — forbidden. A WIMP would need a new
+dimension of the qubit substrate — forbidden. An axion
+would need a fourth scalar — forbidden (σ is already
+the scalar doing all the work).
+
+**The geometry doesn't allow the missing particles
+because it doesn't have spare slots for them.** The
+mainstream's ongoing null detections are the
+experimental manifestation of this combinatorial
+forbidding.
+
+<!-- CHUNK 4 END -->
