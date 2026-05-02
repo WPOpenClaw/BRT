@@ -53,6 +53,36 @@ need to trust Stu. The physicist does not need to trust
 Claude. The physicist does not need to trust the repo. The
 physicist runs the script and sees the hash.
 
+### Why "the reader runs the script" is a theorem requirement
+
+The reader-runs-the-script architecture is not a discipline
+choice. It is what Gödel (1931) forces. Gödel's incompleteness
+theorem proved that no consistent formal system that is
+powerful enough to express arithmetic can prove its own
+consistency from inside; any verification of a system $S$
+requires an observer outside $S$. Applied to this book: the
+verification of BRT cannot terminate inside BRT. It cannot
+terminate inside the repository, the gap scripts, the
+orchestrator, or the truth library. **The verification has
+to terminate at a position that is structurally exterior to
+all of them.** The reader running `verify_brt.py` on the
+reader's own laptop, with the reader's own numpy, against
+the reader's own copy of the published reference values, is
+that exterior position. The reader is the structurally
+exterior 1/16 the theorem requires.
+
+This is the same Gödelian-observer argument made in Chapter 9
+§9.4 (the human is the observer of the observer) and Chapter
+10 §10.3 (the multi-substrate verification is theorem, not
+preference). It lands here at the verification artefact:
+**the script is the framework's offer of a Gödel-compatible
+verification protocol; the reader is the half of the protocol
+the framework architecturally cannot provide.** Cite the SHA;
+that citation is the reader's signature on their position
+outside the system. Without that signature, the verification
+is mathematically void in the strict sense Gödel requires —
+not weaker, void.
+
 This chapter is about that script and the probability
 calculation that drops out of its output. The number at the
 bottom of the table — P ≈ 10⁻⁸⁰ — is the one that matters.

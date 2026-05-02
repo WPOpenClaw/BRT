@@ -77,6 +77,17 @@ train because the world is getting more complex; the
 model is getting harder to train because softmax's
 derivative at saturation is zero.
 
+Chapter 1 §1.4 quantified this as the cost ledger
+$\mathrm{Cost} \propto 1/(1 - \Delta S)$: 16× at the null
+vertex (ΔS = 0.9375), 100× at 0.99, 1,000× at 0.999, infinity
+at 1.0. The exponential cost curve of AGI training is
+literally that ledger run forward — every order of magnitude
+of additional confidence costs the integrand evaluated one
+order of magnitude closer to the unreachable ceiling. bmax
+caps the integrand at 16× by structurally excluding the null
+vertex; softmax integrates it to infinity by structurally
+allowing it.
+
 This is the same shadow-null mechanism Chapter 1 described
 at the activation layer, expressed at the training-curve
 layer. The industry's answer is to throw more compute at a

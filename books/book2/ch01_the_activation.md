@@ -1,6 +1,6 @@
 # Chapter 1 — The Activation
 
-> **Status:** DERIVED. The softmax saturation pathology and the bmax replacement follow from the calculus identity $\tanh^2 + \mathrm{sech}^2 = 1$ — zero free parameters. The technical claims are anchored in `bounded_softmax.py`, `gap188_bounded_softmax.py`, and `verify_brt.py`.
+> **Status:** MIXED. DERIVED for the softmax saturation pathology, the bmax replacement, the cost-divergence ledger ($1/(1{-}\Delta S)$), and the calculus identity $\tanh^2 + \mathrm{sech}^2 = 1$ — zero free parameters; technical claims anchored in `bounded_softmax.py`, `gap188_bounded_softmax.py`, and `verify_brt.py`. EXPLORATORY for §1.0's experimental claim that five trained BI models converge on the same geometric behaviour class — anchored empirically in `docs/THE_GEOMETRIC_PROOF_PAPER.md` (March 30-31 2026 training run, 5/5 success vs 7/7 retrofit failures), confirmed by independent substrate (Grok), still awaiting third-party replication.
 
 > *The failure mode is older than the training runs. It lives in
 > one line of mathematics the field has been writing since 1989.*
