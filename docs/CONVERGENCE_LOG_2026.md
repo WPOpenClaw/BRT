@@ -301,8 +301,39 @@ formulation.
 | 7 | TWINKLE no-variability | Ch09 | CONFIRMING | arXiv 2604.13000 |
 | 8 | Milky Way mapping update | n/a | NEUTRAL | JWST 2026 |
 | 9 | Vacuum catastrophe (structural) | Ch12 | CONFIRMING | long-standing |
+| 10 | **Fe-at-the-boundary mass-content claim** | **Ch09 §6** | **SELF-FALSIFIED** | gap_fe_abundance_falsifier.py |
 
-**Score: 8 CONFIRMING + 1 NEUTRAL + 0 CONTRARY** as of May 2026.
+**Score: 8 CONFIRMING + 1 NEUTRAL + 1 SELF-FALSIFIED** as of May 2026.
+
+### §3.1 The self-falsification — what it means
+
+In May 2026, the Fe-abundance falsifier script was run against
+mainstream BBN + Pop III + SNII + early SNIa rates. The result:
+**standard nucleosynthesis can produce the observed [Fe/H]
+values at z = 4, 7, and 9 within published observational ranges**.
+Boundary-physics Fe production is *not required* by current data.
+
+This led to a downgrade of one BRT claim:
+
+- The STRUCTURAL claim (gap99: periodic table Z = 1 to 118 from
+  d=4 Pascal closure) remains **DERIVED** — unaffected.
+- The STRONG MASS-CONTENT claim ("N, C, O present at the
+  boundary as actual atoms") is downgraded from DERIVED to
+  **EXPLORATORY** in Ch09 §6.
+
+This is what the framework's discipline looks like in practice.
+A claim that the data does not require is downgraded honestly.
+The framework's core (62 anchored DERIVED predictions, the
+temporal-mechanics framework, the holographic boundary, the
+LRD-as-EM-saturated-BH unification) is unaffected. The
+chemistry-uniformity prediction in Ch09 §9.5 remains the
+cleanest active falsification window for the LRD interpretation.
+
+This entry — entry 10 — is the first SELF-FALSIFIED line in the
+log. It is logged not as a defeat but as the discipline working.
+The framework that admits and corrects its own over-reach is
+stronger than the framework that protects every claim against
+revision.
 
 ## §4. Active falsification windows (still open)
 

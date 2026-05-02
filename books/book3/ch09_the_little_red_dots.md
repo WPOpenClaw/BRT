@@ -168,7 +168,7 @@ That description matches the LRD population term-for-term:
 | Line broadening by electron scattering | Confirmed by Naidu 2025 — matches BRT cocoon picture |
 | Black-hole-like mass inference | +1/16 baryon excess (gap174) inflates apparent mass |
 | No variability (TWINKLE) | Saturation surfaces are geometrically stable |
-| N, C, O present at z = 9 | d=4 Pascal allows direct bounce nucleosynthesis |
+| N, C, O present at z = 9 | d=4 Pascal sets structural capacity; actual atoms via Pop III + early SNII (test: chemistry uniformity §9.5) |
 | Population peaks at ~600 Myr | Matches the bounce era / fermion emergence epoch |
 | Population declines by ~1.5 Gyr | Boundary signatures fade as matter-dominated phase takes over |
 
@@ -239,37 +239,59 @@ strongest possible indirect support for BRT.
 
 ## §6. Early N, C, O — the d=4 Pascal closure
 
-Mainstream cosmology requires multiple stellar generations to
-produce nitrogen, carbon, and oxygen in significant abundance.
-The standard chronology: first stars (Pop III) form at z ~ 15–30,
-explode as supernovae, seeding the interstellar medium with
-metals; second-generation stars (Pop II) form from this enriched
-medium and produce additional metals. The full N/C/O abundance
-in JWST's high-z LRDs is uncomfortable for this chronology
-because there has not been enough cosmic time to run through
-even one full cycle.
+> **Status of this section:** STRUCTURAL CLAIM is DERIVED.
+> STRONG MASS-CONTENT CLAIM (about Fe, N, C, O present at the
+> bounce as actual atoms) is **EXPLORATORY**, downgraded after
+> the May 2026 honest-test in `gap_fe_abundance_falsifier.py`.
+> The book's first edition over-reached on this point and is
+> now corrected.
 
-BRT inverts the chronology. From `gap99_periodic_table_complete.py`,
-the **complete periodic table** — all 118 elements — is a d=4
-Pascal closure. The full Z-dimensional structure exists at the
-EM→mass transition; it is not built up element-by-element via
-stellar nucleosynthesis. Stellar nucleosynthesis happens, and is
-real, but it is not the *origin* of the element library; it is a
-secondary process that redistributes elements that emerged at
-the bounce.
+Mainstream cosmology produces nitrogen, carbon, oxygen, and iron
+through multiple stellar generations: first stars (Pop III) form
+at z ~ 15–30, explode as supernovae, seeding the interstellar
+medium; second-generation stars (Pop II) form from the enriched
+medium and produce additional metals. Type Ia supernovae become
+the dominant Fe producer over cosmic time.
 
-So: at z = 9, in the BRT picture, N, C, O are already present
-at the boundary. Their presence is not evidence for prior stellar
-generations; it is evidence for the d=4 Pascal closure operating
-at the bounce. The CAPERS-LRD-z9 spectrum's [OIII] lines are
-*expected* in BRT, not *anomalous*.
+The honest test: can standard nucleosynthesis produce the
+observed [Fe/H] values at z = 4 to 9 in the available cosmic
+time? `gap_fe_abundance_falsifier.py` checks this against
+mainstream BBN + Pop III + SNII + early SNIa rates and finds
+that **standard channels can produce the observed [Fe/H]
+within published ranges** at z = 4, 7, and 9. Boundary-physics
+Fe production is therefore *not required* by current data.
 
-This is also why **Fe abundance is globally constant** (Chapter
-10, gap113-114, gap135): the boundary physics is the same
-everywhere, so the element distribution that emerges is the
-same everywhere. Distant galaxies and local galaxies share the
-same Fe baseline because they share the same emergence event,
-not because of careful averaging across stellar history.
+What BRT actually claims, after correction:
+
+**STRUCTURAL CLAIM (DERIVED, gap99):** the periodic table —
+all 118 elements with atomic numbers Z = 1 to 118 — emerges
+from the d=4 Pascal closure as the structural capacity for
+which elements *can* exist. This is unaffected by stellar
+nucleosynthesis considerations: the d=4 geometry sets *which
+elements are possible*, while stellar processes set *when their
+actual atoms are synthesised*.
+
+**MASS-CONTENT CLAIM (EXPLORATORY):** whether actual N, C, O,
+and Fe atoms are present in significant quantities *at the
+boundary itself* (rather than only after stellar processing) is
+a hypothesis still awaiting decisive observational test.
+
+The CAPERS-LRD-z9 spectrum's [OIII] lines and inferred
+metallicities are consistent with rapid Pop III + early-SNII
+enrichment in the available 500 Myr; they do not by themselves
+require boundary-physics production. The cleanest BRT-
+distinguishing test is now the **chemistry-uniformity
+prediction** (§9.5 below): if every LRD shares the same
+N/C/O/Fe ratios across z = 4 to 9, BRT's same-evolutionary-phase
+unification is supported. If the chemistry varies widely as in
+heterogeneous AGN populations, the mainstream picture wins.
+
+The Fe-abundance-globally-constant claim is also softened. The
+true claim is: **the binding-energy peak at Fe/Ni is set by
+d=4 Pascal combinatorics** (gap135 derives 1/α = 137 + 1/28 to
+2.1 ppm from this). The fact that Fe sits at the binding peak
+is structural; the absolute abundance of Fe in any given galaxy
+is set by stellar history, not by boundary physics.
 
 ## §7. Why this window is once-in-a-lifetime
 
