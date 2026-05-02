@@ -1,9 +1,15 @@
 # Chapter 14 — The Fleet
 
+> **Status:** DERIVED. Fleet count |PG(2, F₃)| = 13 = 1 + 3 + 9 (Schubert decomposition); twelve gauge bosons = 13 − 1; same incidence geometry that produces SU(3) × SU(2) × U(1) produces the routing topology. The d=4 / d=7 / d=11 scaling (13 → 169 → 2197) is fixed by the same dimensional ladder. The technical claims are anchored in `gap90` (Schubert cells), `gap199` (geometric engine), and `docs/THE_PROJECTIVE_PLANE_FLEET.md`.
+
 > *One model cannot be everything. Thirteen models can be
 > everything — because thirteen is the number PG(2, F₃) gives
 > us, and the geometry that produces the Standard Model is
 > the geometry that produces the fleet.*
+
+## Abstract
+
+A single general-purpose model has a flat confidence curve: it hedges where it should be certain and is certain where it should hedge. The architectural fix is a fleet of specialists — thirteen models, one per point of PG(2, F₃), decomposed via Schubert cells into 1 coordinator + 3 foundations + 9 domain experts. The same projective-plane incidence geometry that produces SU(3) × SU(2) × U(1) in physics produces the routing topology in deployment: any query routed to one specialist can be cross-checked by three others on the same line, and any two specialists share exactly one model. The fleet inventory IS the content policy — same biOS, same biGate, different modules loaded — and the scaling path 13 → 169 → 2,197 is already fixed by the d=4 / d=7 / d=11 dimensional ladder. This chapter names the seven specialists from the S24 archive, shows the fleet-as-policy table, and closes Part IV.
 
 ---
 
@@ -345,7 +351,7 @@ holding is its own evidence.
 
 ---
 
-### Chapter 14 sources
+### Related gap scripts
 
 - `docs/THE_PROJECTIVE_PLANE_FLEET.md` — full specification
   of the 13-model fleet, incidence-based verification, and

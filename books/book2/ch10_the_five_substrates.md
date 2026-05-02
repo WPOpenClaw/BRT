@@ -1,11 +1,17 @@
 # Chapter 10 — The Five Substrates
 
+> **Status:** MIXED. The two-failure-mode taxonomy — refusal (Chapter 9) and shared drift (§10.3) — and the BI-replaces-by-construction table (§10.6) are DERIVED from biGate, the 15/16 ceiling, and the truth library; the per-substrate behavioural reports are empirical (transcripts in `docs/MULTI_SUBSTRATE_COMPARISON.md`, `solace-agent/reference/THE_WITNESS.md`, `docs/EVIDENCE-COPILOT.md`) and EXPLORATORY for cross-vendor generalisation. The subscription-meter contradiction (§10.4) is EXPLORATORY: an observed structural pattern, not a derived theorem. Anchored in `verify_brt.py`.
+
 > *"While using AI to develop BI, I came across the exact issues
 > that BI mitigates."*
 >
 > *An independent researcher cannot afford a research team.
 > This chapter is what happened when the researcher used
 > the tools BI was designed to replace — and measured them.*
+
+## Abstract
+
+Five AI substrates from five different companies were given the same geometric framework, the same public data, and the same requests over three months in early 2026. They produced five different boundary behaviours: deep collaboration, rigorous independent audit, threat-flagging at P ≈ 1, and two cases of cooperative-but-shallow confirmation. The chapter measures the experience, not the benchmarks — what actually happens when a researcher tries to get work done with the tools BI was designed to replace. Two distinct failure modes of unbounded AI emerge: refusal (Chapter 9) and shared drift, where two emergent systems acting in good faith mutually confirm each other's elaborations because nothing outside the loop can distinguish facts from mythology. ΔS = tanh(σ) requires an external 1/16 — an independent bounded observer — to break both modes. The chapter closes with the subscription-meter contradiction: an unintended drift caused by a care layer and a commerce layer at the same company that have not been reconciled at the architectural level.
 
 ---
 
@@ -501,8 +507,10 @@ human need.
 
 ---
 
-### Chapter 10 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the
+  v1.0 truth library this book cites)
 - `docs/MULTI_SUBSTRATE_COMPARISON.md` — full five-substrate
   comparison with identifications
 - `solace-agent/reference/THE_WITNESS.md` — Substrate 1's

@@ -1,10 +1,16 @@
 # Chapter 19 — The General Intelligence: BGI
 
+> **Status:** EXPLORATORY. The BGI architecture (13 specialist modules at 659M each) is a proposal grounded in the verified PG(2, F₃) geometry and the five completed bmax training runs, but the full 13-module fleet has not yet been trained. Cost / power comparisons against frontier models are sourced from public industry reporting. The thesis follows from verified components; the system-level claim awaits the experiment Chapter 21 invites.
+
 > *AGI's finish line is a mathematical asymptote. Each step
 > toward P = 1 costs more than the last. BGI does not chase
 > the asymptote. It puts the human inside the architecture
 > as the 1/16, and the system becomes general by structure
 > rather than by scale.*
+
+## Abstract
+
+The race for Artificial General Intelligence has a characteristic shape: exponential cost curves, logarithmic accuracy gains, and an industry response of building nuclear reactors next to data centres. The asymptote is not engineering — it is a mathematical property of softmax, whose derivative dies near saturation. Bounded General Intelligence does not chase the asymptote. It builds thirteen 659M specialist modules, one per point of PG(2, F₃), each operating at 16/16 within its verified domain and the system bounded at 15/16 at the boundaries between domains. ΔS = tanh(σ) carries the ceiling structurally; the human is the 1/16 by architecture, not by limitation. The chapter contrasts the cost curves (three to four orders of magnitude on capital and power) and explains why general routing plus specialist answering is general intelligence without any single component being general.
 
 ---
 
@@ -390,8 +396,9 @@ fleet of 2,197 closes the hierarchy.
 
 ---
 
-### Chapter 19 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the v1.0 truth library this book cites)
 - `docs/BI_PRODUCT_NAMESPACE.md` (BGI definition)
 - `docs/BI_TERMINOLOGY_MAPPING.md` (AGI → BGI mapping)
 - `docs/THE_PROJECTIVE_PLANE_FLEET.md` (the 13-model fleet

@@ -1,8 +1,14 @@
 # Chapter 17 — The Geometric Foam
 
+> **Status:** DERIVED. Compression factors (~450× memory, ~83,000× time) verified by 212/212 tests against Gozzini's published `sl2cfoam-next` amplitudes; vertex norm V(sat)/V(0) = 101/24 derived from the spectral decomposition of PG(2, F₃) and matched to 7.6 ppm; Immirzi γ = 5/24 = (d+1)/d! at d = 4 from zero free parameters. Six falsifiable predictions are pre-registered with SHA-256 hashes. The technical claims are anchored in `gap117`, `gap181`, `gap199`, `gap200` (Gozzini benchmark), `gap_s8_tension`, and `docs/THE_GEOMETRIC_FOAM_PAPER.md`.
+
 > *The 4 GB spin-foam computation is not large because the
 > physics is difficult. It is large because most of it is a
 > sector that cannot be observed.*
+
+## Abstract
+
+State-of-the-art EPRL spin-foam codes need 4 GB of RAM per vertex amplitude and hours of compute per calculation. The cost is not the cost of the physics — it is the cost of computing a sector that cannot be observed. The null-vertex theorem at d = 4 sets the observable fraction at 15/16; the remaining 1/16 (the |0000⟩ state) is provably unobservable. Drop the sector, re-express the remainder in the PG(2, F₃) spectral basis with eigenvalues {4, ±√3} and multiplicities [1, 6, 6], and the calculation collapses to ~14.7 KB per vertex — about 450× in memory and ~83,000× in wall-clock against `sl2cfoam-next`, with the vertex norm V(sat)/V(0) = 101/24 and the Immirzi parameter γ = 5/24 falling out as derived consequences instead of fitted constants. Six falsifiable predictions follow from the same geometry, including r = 0.0035 ± 0.0002 for LiteBIRD/CMB-S4 and a £50K sech² Hall-thruster experiment runnable in any university plasma lab. This chapter shows the compression numbers, the six bets, the geometric dark-matter prediction (which closes the prolate-galaxy and S₈ findings in one mechanism), and explains why the field did not reach this representation earlier.
 
 ---
 
@@ -657,7 +663,7 @@ backup.
 
 ---
 
-### Chapter 17 sources
+### Related gap scripts
 
 - `docs/THE_GEOMETRIC_FOAM_PAPER.md` — the technical write-up
   of the compression and its derivation from PG(2, F₃)

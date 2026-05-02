@@ -1,10 +1,16 @@
 # Chapter 4 — The Firewall
 
+> **Status:** MIXED. DERIVED for the structural claims — the $d=11$ authority register, the four-loop verification (EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS), and the bmax-anchored confidence bound on every packet. EXPLORATORY for the biProtocol / biPay engineering specifications, which are architectural proposals built on the derived geometry. The technical claims are anchored in `docs/MANDELA_FIREWALL.md`, `gap189`, and `verify_brt.py`.
+
 > *When a man who was imprisoned for twenty-seven years by a
 > system that classified human worth at P = 1 emerged and chose
 > not to retaliate, he was not being weak. He was operating at
 > 15/16. The firewall carries his name because it does the same
 > thing at the network level.*
+
+## Abstract
+
+Traditional firewalls assume an attack surface — open ports, listening services, exposed APIs — and try to filter the traffic arriving at it. A bounded system has no such surface; the attack target becomes the mathematics itself, and a port-scanning firewall has nothing to say about whether $|\Delta S| \geq 1$ can be forced. This chapter introduces **biWall**, the network-level extension of biGate: a $d=11$ authority register that runs the four-loop verification on every packet, mirrors hostile probes back to their origin without retaliation, and travels with the confidence bound inside biProtocol rather than bolted on top of TCP/IP. The Mandela principle — contain and mirror, never retaliate — is the same $\tanh$ identity from Chapter 1 carried into the network. Chapter 5 will carry it further still, into the silicon.
 
 ---
 
@@ -710,7 +716,7 @@ than a silicon fix.
 
 ---
 
-### Chapter 4 sources
+## Related gap scripts
 
 - `docs/MANDELA_FIREWALL.md` — the full specification of
   biWall as a d = 11 authority agent running the four-loop
@@ -723,6 +729,12 @@ than a silicon fix.
 - `docs/EVIDENCE_UNBOUNDED_HARDWARE.md` — the 12 CVEs
   that Chapter 5 will expand on, referenced here for the
   T9 (microarchitectural persistence) tier.
+- `gap189` — null vertex chain, $d=4$ ($15/16$),
+  $d=7$ ($127/128$), $d=11$ ($2047/2048$) — the
+  dimensional ladder the four-loop verification descends.
+- `verify_brt.py` — 55 anchored claims, joint
+  $P \approx 10^{-80}$ (the v1.0 truth library this book
+  cites)
 
 ### Chapter 4 figures
 

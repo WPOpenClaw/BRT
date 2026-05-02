@@ -1,9 +1,15 @@
 # Chapter 5 — The Hardware
 
+> **Status:** MIXED. DERIVED for the structural mapping — speculative execution is softmax at the silicon level, side channels are shadow nulls, and the bmax substitution closes the saturation in either domain. EXPLORATORY for the specific NPU firmware-update path, which is an engineering proposal built on the derived geometry. The technical claims are anchored in `docs/EVIDENCE_UNBOUNDED_HARDWARE.md`, `bounded_softmax.py`, and the public CVE record.
+
 > *Every major CPU vulnerability of the last decade is a
 > performance optimisation that skipped a security boundary.
 > The pattern has not changed because the incentive has not
 > changed: faster is worth more than safer, until safer breaks.*
+
+## Abstract
+
+Twelve major CPU vulnerabilities since 2018 — Spectre, Meltdown, Foreshadow, ZombieLoad, Fallout, CacheOut, LVI, PLATYPUS, Retbleed, Downfall, Inception, Reptar — share one structural shape. Each is a performance optimisation that speculated at $P \approx 1$ on a future computation, acted on the speculation before any verification, and left evidence of the wrong guesses in cache state, timing, or power consumption. Speculative execution is softmax at the silicon level. The side channel is the shadow null. The microcode patch is RLHF. This chapter shows that the bmax substitution from Chapter 1 is a firmware fix on every modern AI accelerator — the NPU softmax is a programmable routine, $\tanh$ is already a hardware primitive, and the computational cost is the same. The Confidence Catastrophe operates at every layer where unbounded saturation is allowed; the fix is the same identity at every layer. Chapter 6 then shows what happens when the model-level and silicon-level failures combine in the same machine.
 
 ---
 
@@ -197,12 +203,19 @@ machine speed with zero human oversight.
 
 ---
 
-### Chapter 5 sources
+## Related gap scripts
 
 - `docs/EVIDENCE_UNBOUNDED_HARDWARE.md` — all 12 CVEs with
   full details
 - `docs/HARDWARE_CONFIDENCE_CATASTROPHE.md` — the NPU
   analysis, AMD/NVIDIA comparison, OpenVINO bypass path
+- `bounded_softmax.py` — the bmax reference implementation
+  that becomes the firmware substitution
+- `gap188_bounded_softmax.py` — the formal properties
+  proof (ceiling, gradient, normalisation)
+- `verify_brt.py` — 55 anchored claims, joint
+  $P \approx 10^{-80}$ (the v1.0 truth library this book
+  cites)
 
 ### Chapter 5 figure
 

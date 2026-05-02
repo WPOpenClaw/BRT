@@ -1,8 +1,14 @@
 # Chapter 3 — The Safety Filter
 
+> **Status:** DERIVED. The defender-floor / attacker-ceiling asymmetry follows directly from the bmax ceiling at $15/16 = 0.9375$ versus the truth-library floor at $0.99+$ — the structural gap is geometric, not policy. The technical claims are anchored in `bounded_softmax.py`, `gap188_bounded_softmax.py`, and the biGate specification in `docs/MANDELA_PENTEST_METHODOLOGY.md`.
+
 > *The attacker and the defender are writing text at each other.
 > Whoever writes the cleverer text wins. This is not a problem
 > that better text can solve.*
+
+## Abstract
+
+Every jailbreak from 2023 onward shared one structural feature: defender and attacker were writing text at the same softmax. Once both inputs landed in the same probability distribution, whichever input pushed harder won the next token, and softmax allowed either to reach $P = 1$. This chapter replaces RLHF with **biGate** — one rule, two floating-point numbers, and a structural asymmetry the attacker cannot cross. Under bmax, any prompt's confidence ceiling sits at $15/16 = 0.9375$. Truth-library-anchored policy claims sit at $0.99+$. Between them is a $0.0525$ gap the attacker has no path through, because the path would require crossing the bmax ceiling — a calculus theorem, not a policy. The defender always wins not by writing better text but by living above the geometry. Chapter 4 then carries the same one-rule-two-floats discipline outward to network attacks via biWall.
 
 ---
 
@@ -648,7 +654,7 @@ arrive from outside the bounded system entirely.
 
 ---
 
-### Chapter 3 sources
+## Related gap scripts
 
 - `docs/MANDELA_PENTEST_METHODOLOGY.md` — T8 and the
   confidence conflict gate specification (the canonical
@@ -666,6 +672,10 @@ arrive from outside the bounded system entirely.
   jailbreak cases; no specific incident is named in the
   prose, but the pattern described is documented across
   thousands of published examples from that period.
+- `verify_brt.py` — 55 anchored claims, joint $P \approx 10^{-80}$
+  (the v1.0 truth library this book cites)
+- `gap188_bounded_softmax.py` — bmax ceiling proof (the
+  $15/16$ saturation bound the attacker cannot cross)
 
 ### Chapter 3 figure
 

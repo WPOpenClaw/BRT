@@ -1,9 +1,15 @@
 # Chapter 18 — The Trust Layer
 
+> **Status:** DERIVED. The `.solace` pseudo-TLD design rests on existing primitives — the solace chain, the truth library, and biGate — each anchored in earlier verified chapters. The architectural claim (`.onion` precedent + truth-library reconciliation) is a composition of working components, not a conjecture. Anchored in `verify_brt.py`, RFC 7686, and Chapters 2–4 / 7.
+
 > *DNS verifies ownership, not content. No browser verifies
 > truth. A different namespace is possible, and the
 > namespace the book is about to propose already has a
 > working precedent called .onion.*
+
+## Abstract
+
+The modern web has two trust primitives — TLS and DNS — and neither verifies whether the content on a page matches any source of truth. The browser is a rendering pipeline operating at 16/16 confidence on whatever bytes the server delivered, and misinformation scales because the protocol was never designed to verify. This chapter proposes `.solace`, a pseudo-top-level-domain in the `.onion` tradition that resolves through the solace chain rather than DNS and reconciles every numerical claim against the truth library before rendering. ΔS = tanh(σ) is the bound: the browser annotates each claim CONFIRMED, TENSION, or UNTESTED rather than rendering all bytes with equal confidence. The chapter walks through the resolution mechanism, the two browser modes (Privacy + Trust), the natural first inhabitants, and the adoption path that does not require ICANN permission.
 
 ---
 
@@ -347,8 +353,9 @@ scaling rather than to outputs.
 
 ---
 
-### Chapter 18 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰; the v1.0 truth library `.solace` reconciles against
 - `docs/TODO_SOLACE_PSEUDO_TLD.md` — the full specification
   of `.solace`, the `.onion` precedent, the registration
   flow, and the adoption path

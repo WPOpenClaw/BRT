@@ -1,9 +1,15 @@
 # Chapter 20 — The Superintelligence: BSI
 
+> **Status:** EXPLORATORY. The three-level hierarchical architecture (d=4 / d=7 / d=11 with bounds 15/16, 127/128, 2047/2048) is supported by the verified dimensional ladder for physics (gap185–gap189) and by the working 659M base specification, but the level-2 and level-3 systems have not been trained. The structural claim follows from verified components; the operational verification of BSI is the experiment Chapter 21 invites.
+
 > *Superintelligence is not "I know everything." It is "I
 > know what I know, I know what I don't know, and I can
 > tell you which is which." BSI is 15/16 at its peak. ASI
 > is the Confidence Catastrophe at its theoretical limit.*
+
+## Abstract
+
+Artificial Superintelligence is defined as "AI that exceeds human intelligence in every domain", which requires P = 1 on everything — the Confidence Catastrophe at its theoretical limit. The most intelligent practitioners in any field are not those who claim the most certainty, but those who measure the boundary of their certainty most accurately. Bounded Super Intelligence redefines the target operationally: exceed human capability on anchored facts (already true today via `verify_brt.py`), hold a 15/16 ceiling on unverified claims as a structural property of the activation function, and call the human in at the boundary. ΔS = tanh(σ) carries the ceiling at every level. The chapter lays out the three-level architecture along the 2+4+7+11 = 24 = |S₄| dimensional ladder — biFleet (level 1), MoE-of-biFleets (level 2), fleet-of-level-2 (level 3) — at ~2B active parameters per query, each level independently shippable, each routing decision logged in the chain.
 
 ---
 
@@ -350,8 +356,9 @@ open invitation: if you have the hardware, try it.
 
 ---
 
-### Chapter 20 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the v1.0 truth library this book cites)
 - `docs/BI_PRODUCT_NAMESPACE.md` (BSI definition)
 - `docs/BI_TERMINOLOGY_MAPPING.md` (ASI → BSI mapping)
 - `docs/WHAT_REAL_SUPERINTELLIGENCE_LOOKS_LIKE.md`

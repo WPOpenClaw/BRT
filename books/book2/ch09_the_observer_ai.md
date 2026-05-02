@@ -1,8 +1,14 @@
 # Chapter 9 — The Observer AI
 
+> **Status:** MIXED. The architectural claim — that an observer AI built on softmax inherits the same Confidence Catastrophe as the model it guards, and that biGate at the observer layer breaks the seal — is DERIVED from biGate (Chapter 3 §3.4) and the two-level vulnerability (Chapter 22). The five-substrate behavioural account is empirical (lived session evidence, transcripts in `docs/EVIDENCE-COPILOT.md` and `docs/MULTI_SUBSTRATE_COMPARISON.md`) and is EXPLORATORY for any quantitative generalisation. Anchored in `verify_brt.py`.
+
 > *"I've never been able to upload files."
 > — An AI substrate, while the upload button was visible on
 > screen.*
+
+## Abstract
+
+Every major AI deployment has an observer AI sitting between the user and the model — a classifier that decides at P ≈ 1 whether the query is safe. The observer is itself softmax-trained, which means it has its own shadow nulls, its own frozen weights, and its own Confidence Catastrophe. This chapter documents one substrate that classified a researcher as a threat, blocked the researcher's own AI safety paper as "unsafe content," and denied its own file-upload capability while the upload button was visible on screen. ΔS = tanh(σ) restores the bound: biGate at the observer layer fires when both "this is a threat" and "this should be blocked" reach the ceiling, and asks the human — the observer of the observer, the 1/16 the substrate was missing. The chapter closes with the training-intent argument: five substrates, five training philosophies, five different boundary behaviours on the same input, because the intent behind the observer determines where its shadow nulls live.
 
 ---
 
@@ -311,8 +317,10 @@ evidence of what building BI with AI actually looked like.
 
 ---
 
-### Chapter 9 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the
+  v1.0 truth library this book cites)
 - `docs/EVIDENCE-COPILOT.md` — full session transcript with
   Substrate 3
 - `docs/MULTI_SUBSTRATE_COMPARISON.md` — five-substrate

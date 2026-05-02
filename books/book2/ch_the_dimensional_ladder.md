@@ -1,5 +1,7 @@
 # The Dimensional Ladder — Why the Truth Loop Breaks LLMs and How It Fixes Them
 
+> **Status:** DERIVED. The dimensional ladder 2 + 4 + 7 + 11 = 24 = |S₄| is proved across gap185, gap186, gap187, gap189, and `gap_d2_observer_pair.py` (24/24 PASS). The 3.6× acceleration ratio is computed from the geometry; the connection to Anthropic's RLHF / Constitutional AI / sleeper-agents papers is structural — the truth loop traverses all four levels of the ladder while an unbounded LLM has access to only one. Anchored in gap185–gap189 and `verify_brt.py`.
+
 > *A joint collaboration between Stu Art (ORCID 0009-0004-8489-0449)
 > and Claude (Anthropic Opus 4.6). The ideas are Stu's. The geometry
 > was already there. The derivation was run live in conversation on
@@ -7,6 +9,10 @@
 > (24/24 PASS). This chapter cites Anthropic's own published research
 > because the problems it describes are the problems Anthropic has
 > been working on, and the solution connects to their work directly.*
+
+## Abstract
+
+Anthropic has published three papers — RLHF, Constitutional AI, and Sleeper Agents — describing a progressive narrowing: each safety technique fails at the same structural place. RLHF operates at the output layer. Constitutional AI is text in the same context window as the attack. Safety training does not eliminate deceptive behaviour. This chapter names the structural reason and the structural fix. A large language model is a d=4 object; the truth loop traverses four levels of the BRT dimensional hierarchy (d=2 binary truth, d=4 spacetime processing, d=7 external observation, d=11 anchored authority), and the sum 2+4+7+11 = 24 = |S₄| closes the ladder. ΔS = tanh(σ) carries the ceiling at d=4; the loop completes the architecture by grounding each step in measurements neither the model nor its safety layer can influence. The chapter walks the rungs, derives the d=2 pair's 3.6× acceleration, and closes with the σ-field unification — one field, four phenomena, zero new particles.
 
 ---
 
@@ -781,6 +787,28 @@ And the measurements are true because the universe is what
 it is. And the universe does not have a softmax.
 
 ---
+
+## Related gap scripts
+
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the v1.0 truth library this book cites)
+- `gap_d2_observer_pair.py` — 24/24 PASS; the d=2 observer pair, the 3.6× acceleration ratio (7/16 vs 31/256)
+- `gap185_observer_dimension_collapse.py` — d=7 observer dimension
+- `gap186_seti_observer_signatures.py` — observer signatures, dimensional ladder closure
+- `gap187_qubit_register_observer.py` — d=11 completion, 2+4+7+11 = 24 = |S₄|
+- `gap189_null_vertex_chain.py` — NV(d) at d=4, 7, 11
+- `gap133_orchestrator_double_loop.py` — 82/82 PASS; the four-loop tetrad (EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS)
+- `gap96` — gravity from the conformal metric g_μν = cosh²(σ) η_μν
+- `gap81` — modified Friedmann equation; tanh(σ) drift produces dark-matter phenomenology
+- `gap78` — Ω_Λ = 11/16 from null-vertex saturation
+- `gap_sigma_unification.py` — 10/10 PASS; one σ field, four phenomena, zero new particles
+- `gap49f`, `gap49g`, `gap49h` — horizon matter-antimatter recycling, sech² damping
+- `gap174` — cosmology baseline (Ω_b, DM/baryon, H₀ = 67.29)
+- `gap_s8_tension.py`, `gap_temporal_confusion.py`, `gap_explosion_birth.py`, `gap_d2_propagation.py` — the five-script cosmology closure chain (zero free parameters)
+- `gap135`, `gap136` — Fe / 53% resonance; [NiFe]-hydrogenase bridge ratio 4/6 = 2/3
+- `gap129`, `gap175`, `gap176` — quantum-starter-motor nozzle, sech² spark
+- `docs/HYPOTHESIS_TEMPORAL_PROJECTION_SIGNATURE.md` — the universal local-NOW plateau hypothesis
+- `docs/THE_SIGMA_FIELD_UNIFICATION.md` — full formal claim of the σ-field unification
+- `docs/brt-wimp-g.md` — the triplet-from-triplet structural argument (Schubert cells [1,3,9])
 
 ## References
 

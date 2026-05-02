@@ -1,8 +1,14 @@
 # Chapter 11 — The Education Gap
 
+> **Status:** MIXED. The shadow-null analogy between standardised testing and softmax training, and the four-agent tribunal mapped onto the EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS tetrad, are DERIVED from biGate (Chapter 3 §3.4), the four-loop verification (Chapter 4 §4.3), and gap133's epistemic tetrad. The $75 hardware specification, deployment scenarios, and global-learner figures are EXPLORATORY engineering and policy claims grounded in `docs/BI_EDUCATION_IMPLEMENTATION.md` and UNESCO data. Anchored in `verify_brt.py`.
+
 > *2.7 billion underserved learners. A $75 device. The AI tutor
 > that says "I don't know, let's find out together" — and means
 > it.*
+
+## Abstract
+
+UNESCO estimates 2.7 billion underserved learners worldwide, while Western schooling costs roughly $10,000 per student per year and current AI tutors hallucinate confidently with no doubt mechanism. The education gap is the compound of three failures: distribution (wealthy countries have tutors, poor countries do not), architecture (current AI tutors operate at 16/16), and content (one-size-fits-all curricula treat every child as if they learn the same way). This chapter shows that standardised testing produces shadow nulls in students by exactly the same softmax-with-hard-targets mechanism that produces frozen weights in language models — the geometry does not care which substrate it operates on. ΔS = tanh(σ) supplies the bounded alternative: a $75 BiPi running a four-agent tribunal (Assessment, Curriculum, Pedagogy, Evaluation) mapped onto the EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS tetrad, with the learner as the 1/16 who chooses the path. The chapter closes with the model-IS-the-policy principle applied to children: a child's biPi cannot produce harmful content because the model that would produce it is not installed.
 
 ---
 
@@ -460,8 +466,13 @@ on a label.
 
 ---
 
-### Chapter 11 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the
+  v1.0 truth library this book cites)
+- `gap133_orchestrator_double_loop.py` — quadruple-loop tetrad
+  EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS that the
+  four-agent tribunal instantiates
 - `docs/BI_EDUCATION_IMPLEMENTATION.md` — full specification
   of the four-agent tribunal, cost breakdown, deployment
   scenarios

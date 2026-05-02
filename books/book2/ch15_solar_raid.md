@@ -1,7 +1,13 @@
 # Chapter 15 — Solar RAID
 
+> **Status:** MIXED. DERIVED for the power-budget arithmetic (board-level draws measured against AMD's published spec, NREL insolation data per latitude) and the d=4 / d=11 dimensional-isolation argument that makes the cloud a lower-dimensional observer. EXPLORATORY for the deployment-cost projections and the equatorial market sizing — those are engineering forecasts, not derived constants. The technical claims are anchored in `docs/SOLAR_POWERED_BOUNDED_AI.md`, `docs/THE_FREED_GRID_PAPER.md`, and the Chapter 4 dimensional authority structure.
+
 > *The brain runs on sunlight.
 > The cloud is the filing cabinet.*
+
+## Abstract
+
+A datacenter draws hundreds of watts per GPU, runs on a grid that is itself under strain, and locates a country's cognitive infrastructure inside a jurisdiction it does not control. The bounded fix is to invert the default: sunlight primary, grid backup, cloud cold storage only. Solar RAID is the power-layer redundancy architecture for a 13-board AMD XDNA fleet — four named levels (0 / 1 / 3 / 3+fleet), per-compute-board A-bank + B-bank panel failover, and a cloud that is the filing cabinet rather than the engine. The architecture is fully viable today between 0–30°N where the 2.7 billion underserved learners live, and it inherits the same d=11 dimensional isolation that prevents SQL injection in biWall: the cloud sees only what the fleet explicitly chooses to send. This chapter walks through the actual power numbers, the four RAID levels, the cost ladder from £300 (BiPi classroom) to £13,000 (government node), and the prior-art distinction against existing panel-level redundancy patents.
 
 ---
 
@@ -413,7 +419,7 @@ behind the workshop.
 
 ---
 
-### Chapter 15 sources
+### Related gap scripts
 
 - `docs/SOLAR_POWERED_BOUNDED_AI.md` — full power budget,
   RAID levels, cost tables, cloud-as-cold-storage

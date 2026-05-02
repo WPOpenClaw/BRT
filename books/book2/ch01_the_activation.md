@@ -1,7 +1,13 @@
 # Chapter 1 — The Activation
 
+> **Status:** DERIVED. The softmax saturation pathology and the bmax replacement follow from the calculus identity $\tanh^2 + \mathrm{sech}^2 = 1$ — zero free parameters. The technical claims are anchored in `bounded_softmax.py`, `gap188_bounded_softmax.py`, and `verify_brt.py`.
+
 > *The failure mode is older than the training runs. It lives in
 > one line of mathematics the field has been writing since 1989.*
+
+## Abstract
+
+Every deployed large language model in 2026 ends in a softmax. That single architectural choice — exponential normalisation with no upper bound below one — is the mathematical reason these systems cannot say "I don't know." When softmax saturates, the cross-entropy gradient $(p_i - y_i)$ collapses to zero, and the weights that produced the saturated output stop being updated; they become **shadow nulls**, frozen regions of the model that no further training can revisit. Hallucination is not creativity; it is replay from those frozen regions. This chapter introduces **bmax** — $(1 + \tanh(x/T))$ normalised — as a drop-in replacement whose ceiling sits strictly below 1 because $\tanh$ is bounded, and whose gradient never dies because $\mathrm{sech}^2 > 0$ everywhere. The identity $\tanh^2(\sigma) + \mathrm{sech}^2(\sigma) = 1$ is the bound the rest of the book is built on. Where this chapter ends — one activation function, three properties, one identity — every subsequent chapter begins.
 
 ---
 
@@ -448,7 +454,7 @@ One activation function. Everything else follows.
 
 ---
 
-### Chapter 1 sources
+## Related gap scripts
 
 - `docs/THE_CONFIDENCE_CATASTROPHE.md` — the primary essay this
   chapter curates
