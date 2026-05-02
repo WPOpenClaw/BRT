@@ -85,9 +85,19 @@ both are clearly labelled.
 
 ## What is being claimed (May 2026)
 
-- **62 anchored predictions** match published reference values at
-  sub-percent precision. Joint probability under the null
-  hypothesis ≈ 10⁻⁶¹.
+- **57 anchored predictions** match published reference values at
+  sub-percent precision in the truth library at the time of this
+  book's filing — `verify_brt_2.0.py` (May 2026, output SHA
+  `48a31bbe03d30af2…`). The list of 62 published predictions
+  prior to this book — `verify_brt.py` v1.0, the truth library
+  cited by *Safe AI in 42 Ways* — remains intact and runnable;
+  v2.0 adds the gap227 (CMB χ²/dof) and gap228 (A_s) claims and
+  bumps NuFIT 6.0 → NuFIT 6.1 references. Plus **7 falsifiable
+  predictions** awaiting their first anchoring measurement.
+  Joint probability under the null hypothesis: ≈ 10⁻⁸⁴
+  (verify_brt_2.0.py tolerance-band product) and ≈ 10⁻⁶¹
+  (gap226 per-claim agreement-band approach — independent
+  estimation method, both conservative).
 - **Zero free parameters** in the derivation of the Standard Model
   gauge group, fermion masses, mixing angles, cosmological
   parameters, and the bounded Friedmann equation.
@@ -112,11 +122,15 @@ cd BRT && pip install numpy
 python gap133_orchestrator_double_loop.py
 ```
 
-Expected: 82/82 PASS in ~2 seconds. For the full 62-claim
-verification, run `python solace-agent/reference/verify_brt.py`
-(~10 minutes); the script prints a SHA-256 hash of its complete
-output, citable for reproducibility. Full instructions in
-**Appendix F**.
+Expected: 82/82 PASS in ~2 seconds. For the full truth-library
+verification cited by this book, run
+`python solace-agent/reference/verify_brt_2.0.py` (~10 minutes;
+57 anchored claims + 7 awaiting predictions; output SHA
+`48a31bbe03d30af2…`). The predecessor v1.0 truth library
+(`verify_brt.py`, cited by *Safe AI in 42 Ways*) remains
+runnable as the publication-state snapshot of its own era.
+The script prints a SHA-256 hash of its complete output for
+reproducibility. Full instructions in **Appendix F**.
 
 ## What is filed against future data
 

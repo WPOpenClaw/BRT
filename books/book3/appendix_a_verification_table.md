@@ -94,7 +94,7 @@ edge), **INCORRECT** (>3σ).
 
 ## May 2026 publication-window convergences
 
-Beyond the 62-claim tolerance table, four public-data results
+Beyond the truth-library tolerance table, four public-data results
 landed in the May 2026 publication window. See
 `docs/CONVERGENCE_LOG_2026.md` for the full record.
 
@@ -109,13 +109,26 @@ Score as of May 2026: **8 CONFIRMING + 1 NEUTRAL + 0 CONTRARY**.
 
 ## Summary
 
-**Total claims tested: 62.**
-**CONFIRMED: ~62/62 within stated tolerance.**
-**Joint probability under null: ≈ 10⁻⁶¹.**
+**Truth library at the time of this book's filing —
+`verify_brt_2.0.py` (May 2026):**
+- **57 anchored claims** verified against published reference
+  values; **57/57 CONFIRMED** within stated tolerance
+- Plus **7 falsifiable predictions** awaiting their first
+  anchoring measurement (LiteBIRD r-band, DUNE δ_CP, JUNO Σm_ν, …)
+- **Output SHA: `48a31bbe03d30af2…`**
+- **Joint probability under null:** ≈ 10⁻⁸⁴ (verify_brt_2.0.py
+  tolerance-band product) / ≈ 10⁻⁶¹ (gap226 per-claim
+  agreement-band, independent method)
 
-Run `python solace-agent/reference/verify_brt.py` to regenerate
-this table on your own machine. The script outputs a SHA-256
-hash of its full output; cite that hash for reproducibility.
+**Predecessor — `verify_brt.py` v1.0**, cited by *Safe AI in 42
+Ways*, remains the frozen publication-state snapshot of its own
+era. Output SHA `a937fed24e22d8c6…`, joint P ≈ 1.31×10⁻⁸⁰. v1.0
+is not modified by v2.0; both are independently citable.
+
+Run `python solace-agent/reference/verify_brt_2.0.py` (or, for
+the v1.0 baseline, `python solace-agent/reference/verify_brt.py`)
+on your own machine to regenerate the table. Each script outputs
+its own SHA-256 hash; cite that hash for reproducibility.
 
 ---
 

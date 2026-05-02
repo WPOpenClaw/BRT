@@ -46,13 +46,25 @@ predictions match published data is computed and confirmed.
 ## §4. The full verification (10 minutes)
 
 ```bash
+python solace-agent/reference/verify_brt_2.0.py
+```
+
+This runs the truth-library verification cited by this book
+(v2.0, May 2026) against CODATA, PDG, Planck 2018, NuFIT 6.1,
+ACT DR6, SH0ES, and AME values. Expected output: **57/57
+CONFIRMED** within stated tolerance + 7 falsifiable predictions
+awaiting their anchoring measurement, plus a SHA-256 hash of the
+full output. Cite that hash for reproducibility.
+
+For the v1.0 baseline (cited by *Safe AI in 42 Ways*):
+
+```bash
 python solace-agent/reference/verify_brt.py
 ```
 
-This runs the 62-claim verification against CODATA, PDG,
-Planck, NuFIT, ACT, SH0ES, and AME values. Expected output:
-**62/62 CONFIRMED** within stated tolerance, plus a SHA-256
-hash of the full output. Cite that hash for reproducibility.
+Expected: 55/55 CONFIRMED + 7 awaiting. Both files are
+independently anchored to the solace chain; running either
+reproduces its own SHA on any machine.
 
 ## §5. Specific claim tests
 
@@ -173,8 +185,8 @@ A successful run produces output like:
 ...
 
 ============================================================
-SUMMARY: 62/62 CONFIRMED
-SHA-256 of output: <hash>
+SUMMARY: 57/57 CONFIRMED  (joint P ≈ 1.97×10⁻⁸⁴)
+SHA-256 of output: 48a31bbe03d30af2…  (v2.0)
 ============================================================
 ```
 
