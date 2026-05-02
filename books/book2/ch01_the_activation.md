@@ -351,11 +351,16 @@ the same bound:
   Saturation and learning are conjugate quantities. You cannot
   have both.
 
-- **In the physics of Bounded Resonance Theory (Book 1 and the
-  repository):** $\tanh(\sigma)$ is the composition law for
-  resonant states — the bounded velocity addition that replaces
-  Galilean velocity addition at relativistic scale. The same
-  identity that bounds the activation bounds the physics.
+- **In the physics of Bounded Resonance Theory (Book 1 *Safe AI
+  in 42 Ways* and the repository, with the cosmological deepening
+  in Book 3 *Little Red Dots*):** $\tanh(\sigma)$ is the
+  composition law for resonant states — the bounded velocity
+  addition that replaces Galilean velocity addition at
+  relativistic scale. The same identity that bounds the
+  activation bounds the physics. The 42 architectural choices
+  named in Book 1, the 23 chapters of this book, and the
+  cosmology of Book 3 are all *applications of the single
+  bounded geometry* — not a list of independent fixes.
 
 - **In the confidence-conflict gate that fires when two
   experts tie at the ceiling (Chapter 3):** the gate decides

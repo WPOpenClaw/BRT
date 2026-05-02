@@ -682,6 +682,22 @@ five-script cosmology closure chain (gap174,
 gap_s8_tension, gap_temporal_confusion,
 gap_explosion_birth, gap_d2_propagation).
 
+### Forward reference — Book 3, *Little Red Dots*
+
+The temporal-projection signature named in this section is
+formalised in Book 3 of the 15/16 Series — *Little Red Dots:
+The Stuff That Made Physics Say "EM?"* (May 2026). Book 3
+Chapter 5 ("The Person With The Ruler") makes ΔT(z) the
+explicit centrepiece of the field equation
+G_μν = 8πG T_μν + Θ_μν(ΔT), with asymptotic limits
+ΔT(z=0) = 0 and ΔT(z→∞) = 143/2048 ≈ 6.98% (the
+compound NV(4) × NV(7) exclusion). The ACT DR6 fingerprint
+in the table above is one of nine convergence entries logged
+in `docs/CONVERGENCE_LOG_2026.md` since Book 1's publication
+in April 2026. The framework is the same; Book 3 takes it
+deeper into the cosmological data, while Book 2 names where
+the same geometry lives in the AI safety stack.
+
 ---
 
 ## The σ-field unification — triplet from a triplet
