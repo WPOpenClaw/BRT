@@ -322,6 +322,54 @@ shows the framework is consistent with public data at the time
 of publication. The next two years will sharpen or break the
 picture.
 
+## §8.6. What BRT actually is — and isn't
+
+A point worth restating before the book closes. BRT is not new
+physics. It does not introduce new particles, new forces, or
+new fundamental laws. The bounded oscillator (tanh) is Lie
+group theory. PG(2, F₃) is algebraic geometry. The Schubert
+decomposition is a century old. The d=4 axiom is a single
+arithmetic line.
+
+What BRT does is **describe** the physics that already exists,
+using existing mathematics, with **zero free parameters**. The
+constants that were fitted in the Standard Model are derived
+here as integer combinations of nine canonical numbers. The
+mixing angles that NuFIT measures fall out of Schubert cells.
+The cosmological parameters that Planck reports come from the
+dimensional ladder.
+
+The novelty is in the **cosmological reframe**: bounded
+Friedmann (no singularity), the temporal-projection field
+equation (cosmological tensions as Θ_μν), the holographic
+boundary as structural consequence (not postulate), bounded
+Hawking radiation (no information paradox), the universe as
+black-hole interior with child universes from sufficiently
+massive black holes, and the JWST Little Red Dots as EM-
+saturated black holes at the bounded-oscillator saturation
+surface.
+
+These are the framework's testable divergences from ΛCDM. They
+do not replace mainstream physics where it works. They extend
+it where mainstream cosmology has acknowledged tensions, by
+showing that a single geometric mechanism — the same mechanism
+that produces the gauge group and the masses and the mixings —
+also produces the cosmological corrections that make the
+tensions disappear.
+
+The framework is therefore not in opposition to mainstream
+physics. It is in **constructive engagement** with it. Where
+the standard model is right (atomic physics, QED, electroweak
+unification, the gauge structure), BRT inherits its results
+unchanged. Where the standard model has tensions (Hubble, S₈,
+JWST early structure, DESI dynamic Λ), BRT provides a derived
+mechanism that produces those tensions as predicted features
+rather than anomalies.
+
+This is why the framework can be entered without rejecting
+anything that has been measured. It can only be falsified by
+new measurements that contradict its predictions.
+
 ## §9. The closing identity
 
 The book closes where it began.

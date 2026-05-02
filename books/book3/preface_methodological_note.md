@@ -18,11 +18,52 @@ minutes on a laptop with Python and numpy.
 
 ## What this book is not
 
-It is not a finished theory. It is not a replacement for General
-Relativity or quantum field theory. It does not claim
-mathematical certainty on any prediction. It is one author's
-hypothesis about how physics fits together, formalised with the
-discipline of falsifiability and submitted for evaluation.
+It is not new physics. It does not propose new particles, new
+forces, or new fundamental laws. It is not a replacement for
+General Relativity or quantum field theory. It does not claim
+mathematical certainty on any prediction.
+
+What BRT does is **describe** the physics that already exists,
+using geometric math to derive the constants, ratios, and
+mixing angles that were previously fitted parameters. The
+bounded oscillator (tanh) has been in physics since Lie group
+theory; the projective plane PG(2, F₃) has been in mathematics
+since Euclid extended; the Schubert decomposition has been in
+algebraic geometry for a century. BRT shows that **applying
+this existing mathematics with d = 4 produces the Standard Model
+and the cosmology with zero free parameters**.
+
+The novelty in this book is therefore not in the physics. It is
+in the **cosmological reframe** — the parts of the framework
+where the geometric description's predictions diverge from ΛCDM
+in observable ways:
+
+- The bounded Friedmann equation (no Big Bang singularity; a
+  bounce at finite ρ_c)
+- The temporal-projection field equation G_μν = 8πG T_μν +
+  Θ_μν(ΔT) (cosmological tensions are the Θ correction made
+  visible)
+- The d=2 holographic boundary as a structural consequence of
+  the dimensional ladder, not an independent postulate
+- Bounded Hawking radiation; the universe as a black-hole
+  interior; sufficiently large black holes as child universe
+  seeds
+- The JWST Little Red Dots as EM-saturated black holes at the
+  bounded-oscillator saturation surface (Chapter 9 §9.5)
+
+These cosmological claims are the framework's testable
+divergence from the standard model. They do not replace the
+standard model where it works (atomic physics, QED running,
+electroweak unification, particle masses, mixing angles — all
+of which BRT *derives* from the same geometry). They extend it
+where the standard model has acknowledged tensions (Hubble, S₈,
+JWST early structure, DESI dynamic Λ), proposing a single
+geometric mechanism for what mainstream cosmology treats as
+multiple independent anomalies.
+
+It is one author's hypothesis about how physics fits together,
+formalised with the discipline of falsifiability and submitted
+for evaluation.
 
 ## How the claims are labelled
 
