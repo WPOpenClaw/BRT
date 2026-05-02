@@ -56,15 +56,17 @@ CONFIRMED** within stated tolerance + 7 falsifiable predictions
 awaiting their anchoring measurement, plus a SHA-256 hash of the
 full output. Cite that hash for reproducibility.
 
-For the v1.0 baseline (cited by *Safe AI in 42 Ways*):
+For the v1.0 baseline (cited by Book 1 *Safe AI in 42 Ways* and
+Book 2 *The Confidence Catastrophe*):
 
 ```bash
 python solace-agent/reference/verify_brt.py
 ```
 
-Expected: 55/55 CONFIRMED + 7 awaiting. Both files are
-independently anchored to the solace chain; running either
-reproduces its own SHA on any machine.
+Expected: 55/55 CONFIRMED + 7 awaiting; output SHA
+`a937fed24e22d8c6…`. Both files are independently anchored to
+the solace chain; running either reproduces its own SHA on any
+machine.
 
 ## §5. Specific claim tests
 

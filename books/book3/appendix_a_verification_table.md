@@ -120,10 +120,12 @@ Score as of May 2026: **8 CONFIRMING + 1 NEUTRAL + 0 CONTRARY**.
   tolerance-band product) / ≈ 10⁻⁶¹ (gap226 per-claim
   agreement-band, independent method)
 
-**Predecessor — `verify_brt.py` v1.0**, cited by *Safe AI in 42
-Ways*, remains the frozen publication-state snapshot of its own
-era. Output SHA `a937fed24e22d8c6…`, joint P ≈ 1.31×10⁻⁸⁰. v1.0
-is not modified by v2.0; both are independently citable.
+**Predecessor — `verify_brt.py` v1.0**, cited by both
+**Book 1 (*Safe AI in 42 Ways*, published Apr 11 2026)** and
+**Book 2 (*The Confidence Catastrophe*, basically finished)**,
+remains the frozen publication-state snapshot of its own era.
+Output SHA `a937fed24e22d8c6…`, joint P ≈ 1.31×10⁻⁸⁰. v1.0 is
+not modified by v2.0; both are independently citable.
 
 Run `python solace-agent/reference/verify_brt_2.0.py` (or, for
 the v1.0 baseline, `python solace-agent/reference/verify_brt.py`)

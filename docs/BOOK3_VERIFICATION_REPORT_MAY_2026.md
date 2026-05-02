@@ -128,12 +128,23 @@ citation chain is not broken.**
 
 The truth library follows the NuFIT discipline of append-only
 versioning. Each version is a frozen artifact with its own output
-SHA:
+SHA, anchored at a specific publication moment:
 
-| Version | File | Date | Anchored CLAIMS | Joint P (null) | Output SHA |
+| Version | File | Cited by | Anchored CLAIMS | Joint P (null) | Output SHA |
 |---|---|---|---|---|---|
-| v1.0 | `verify_brt.py` | May 2026 (publication) | 55 + 7 | 1.31×10⁻⁸⁰ | `a937fed24e22d8c6…` |
-| v2.0 | `verify_brt_2.0.py` | May 2026 (post-publication) | 57 + 7 | 1.97×10⁻⁸⁴ | `48a31bbe03d30af2…` |
+| v1.0 | `verify_brt.py` | **Book 1** *Safe AI in 42 Ways* (Apr 11 2026, Amazon UK ASIN B0GWSG8PTC); **Book 2** *The Confidence Catastrophe* (basically finished, sidelined) | 55 + 7 | 1.31×10⁻⁸⁰ | `a937fed24e22d8c6…` |
+| v2.0 | `verify_brt_2.0.py` | **Book 3** *Little Red Dots* (May 2026) | 57 + 7 | 1.97×10⁻⁸⁴ | `48a31bbe03d30af2…` |
+
+**Book 1 and Book 2** both reference v1.0 because they were
+written / completed before the May 2026 cosmic events (LRDs
+peaking, Naidu et al. 2025, NuFIT 6.1 in November 2025, gap227
++ gap228 entering the anchored claims set). Book 2 was basically
+finished and got sidelined when these data arrived — Book 3 took
+priority because the JWST window is open and closing.
+
+**Book 3** uses v2.0 because it was filed *after* those events
+and incorporates the new claims (gap227 CMB χ²/dof, gap228 A_s)
+plus the NuFIT 6.0 → 6.1 reference bump.
 
 v2.0 is anchored to the solace chain at file SHA
 `06c970256684d1b4…` (recorded in `.solace-chain/physics.jsonl`,
@@ -148,6 +159,8 @@ Future versions (v3.0+) will be added when:
   anchored set
 
 Each new version is a new file; no previous version is modified.
+**The chain reflects the lived chronology of the framework's
+contact with public data, not a planned release schedule.**
 
 ## §8. Corrections applied during verification
 

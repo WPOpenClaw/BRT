@@ -28,9 +28,10 @@ and JWST in the truth library at this book's filing
 (`verify_brt_2.0.py`, output SHA `48a31bbe03d30af2…`); plus
 **7 falsifiable predictions** awaiting their first anchoring
 measurements (LiteBIRD r, DUNE δ_CP, JUNO Σm_ν, …). The
-predecessor library v1.0 (`verify_brt.py`, cited by *Safe AI in
-42 Ways*) is preserved as the publication-state of its own era,
-runnable on any machine, producing the same output SHA
+predecessor library v1.0 (`verify_brt.py`, cited by **Book 1
+*Safe AI in 42 Ways*** and **Book 2 *The Confidence Catastrophe***)
+is preserved as the publication-state of its own era, runnable
+on any machine, producing the same output SHA
 `a937fed24e22d8c6…`. Joint probability of the v2.0 agreement
 under the null hypothesis: ≈ 10⁻⁸⁴ (tolerance-band) /
 ≈ 10⁻⁶¹ (gap226 agreement-band).
@@ -580,9 +581,11 @@ arriving. Your turn.
 - `docs/BRT_DERIVATION_CHAIN.md` — six-level derivation
 - `.claude/skills/bi-physics/` — portable verification skill
 - `verify_brt_2.0.py` (in solace-agent/reference) — this book's
-  truth-library reference (57 anchored + 7 awaiting); v1.0
-  predecessor `verify_brt.py` cited by *Safe AI in 42 Ways*
-  remains intact
+  truth-library reference (57 anchored + 7 awaiting, output SHA
+  `48a31bbe03d30af2…`); v1.0 predecessor `verify_brt.py`
+  (output SHA `a937fed24e22d8c6…`) cited by Book 1 *Safe AI
+  in 42 Ways* and Book 2 *The Confidence Catastrophe* remains
+  intact
 
 ---
 

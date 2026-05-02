@@ -255,13 +255,14 @@ asymptotic value at high z is 6.98% = compound NV(4) × NV(7)
 
 **Truth library.** The append-only chain of frozen verification
 snapshots. **v1.0** = `verify_brt.py` (55 anchored + 7 awaiting
-= 62 entries; cited by *Safe AI in 42 Ways*; output SHA
-`a937fed24e22d8c6…`). **v2.0** = `verify_brt_2.0.py` (57
-anchored + 7 awaiting = 64 entries; cited by this book; output
-SHA `48a31bbe03d30af2…`; adds gap227 CMB χ²/dof and gap228 A_s,
-bumps NuFIT 6.0 → 6.1). Future v3.0+ will land when NuFIT 7
-ships, when LiteBIRD measures r, etc. — each version is a
-frozen file; previous versions are not edited.
+= 62 entries; cited by Book 1 *Safe AI in 42 Ways* and Book 2
+*The Confidence Catastrophe*; output SHA `a937fed24e22d8c6…`).
+**v2.0** = `verify_brt_2.0.py` (57 anchored + 7 awaiting = 64
+entries; cited by this book; output SHA `48a31bbe03d30af2…`;
+adds gap227 CMB χ²/dof and gap228 A_s, bumps NuFIT 6.0 → 6.1).
+Future v3.0+ will land when NuFIT 7 ships, when LiteBIRD
+measures r, etc. — each version is a frozen file; previous
+versions are not edited.
 
 **Truth loop.** The universal verification structure of bounded
 intelligence. The framework cannot self-verify completely
@@ -280,11 +281,13 @@ Chapter 12.
 
 **verify_brt.py / verify_brt_2.0.py.** Self-contained Python
 scripts that run the truth-library verification against external
-published data. **v1.0** (`verify_brt.py`) is cited by *Safe AI
-in 42 Ways*; **v2.0** (`verify_brt_2.0.py`) is cited by this book.
-The append-only versioning follows NuFIT discipline: each release
-is a frozen artifact with its own output SHA; no previous version
-is edited. The scripts are the proof of method.
+published data. **v1.0** (`verify_brt.py`) is cited by Book 1
+*Safe AI in 42 Ways* and Book 2 *The Confidence Catastrophe*;
+**v2.0** (`verify_brt_2.0.py`) is cited by this book (Book 3
+*Little Red Dots*). The append-only versioning follows NuFIT
+discipline: each release is a frozen artifact with its own output
+SHA; no previous version is edited. The scripts are the proof of
+method.
 
 ---
 

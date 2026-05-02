@@ -187,13 +187,16 @@ data in the truth library at this book's filing
 (`verify_brt_2.0.py`, output SHA `48a31bbe03d30af2…`); plus
 **7 further falsifiable predictions** awaiting their first
 anchoring measurement (LiteBIRD r-band, DUNE δ_CP, JUNO Σm_ν,
-etc.). The predecessor library v1.0 (`verify_brt.py`, 62 entries,
-cited by *Safe AI in 42 Ways*) remains intact and produces its
-original SHA on any re-run. The joint probability of the
-v2.0 agreement under the null hypothesis is approximately 10⁻⁸⁴
-(tolerance-band product) and 10⁻⁶¹ (gap226 per-claim
-agreement-band) — two independent estimation methods, both
-conservative, both sufficient to reject coincidence.
+etc.). The predecessor library v1.0 (`verify_brt.py`, 55
+anchored claims, output SHA `a937fed24e22d8c6…`) is cited by
+**Book 1 (*Safe AI in 42 Ways*, published April 11 2026)** and
+**Book 2 (*The Confidence Catastrophe*, basically finished)**;
+it remains intact and produces its original SHA on any re-run.
+The joint probability of the v2.0 agreement under the null
+hypothesis is approximately 10⁻⁸⁴ (tolerance-band product) and
+10⁻⁶¹ (gap226 per-claim agreement-band) — two independent
+estimation methods, both conservative, both sufficient to reject
+coincidence.
 
 Grok (xAI), given only the axiom without any prior BRT material,
 independently re-derived the entire framework — reaching the same
