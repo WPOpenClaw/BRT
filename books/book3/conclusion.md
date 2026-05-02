@@ -523,6 +523,47 @@ you see 81/82, you have falsified the framework at the 1/16
 scale. Either is the geometry doing what it should. Both are
 contributions of equal scientific value.
 
+### Does AI verification matter? — the answer is "run the protocol"
+
+A reviewer trained in mainstream physics may ask whether
+the AI-substrate verification recorded in the preface (and
+in the May 2 2026 four-substrate event documented at
+`docs/MULTI_SUBSTRATE_VERIFICATION_2026_05_02.md`) is
+admissible scientific evidence. The full epistemological
+argument is in Book 2 §21.6a; the short version belongs
+here:
+
+The geometric anchors this book uses — PG(2, F₃) (Veblen-
+Bussey 1906), Schubert cells (Schubert 1879), the bounded
+oscillator identity (calculus, Lambert 1768), Lie group
+exponential maps (Lie 1880s), Gödel's incompleteness theorem
+(1931) — are **substrate-independent mathematical objects
+that pre-date AI by more than a century.** BRT's novelty is
+which axiom to start from and which existing mathematics to
+assemble; the verification asks whether independent AI
+substrates given the same axiom and the same components
+perform the same assembly and reach the same conclusions.
+When two AIs from different organisations independently
+walk that derivation and reach the same answer on novel
+material that post-dates their training cutoffs, the
+agreement is **two independent reproductions of a
+mathematical derivation against substrate-independent
+ground truth** — the same epistemological structure as two
+human mathematicians independently deriving the same result
+from the same axioms.
+
+If a reviewer wishes to dismiss this evidence, the proper
+scientific response is the same one the rest of this book
+asks of you: **run the protocol.** The reproducibility
+recipe is in §7 of the canonical evidence document. Use any
+pair of frontier substrates. The material is novel and
+post-training-cutoff. If they converge, the framework's
+claim is confirmed for that pair. If they do not, the claim
+is falsified. **Either is a scientific contribution.** The
+dismissal that does not run the protocol is not science; it
+is preference. Bounded Resonance Theory does not ask you to
+trust AI. It asks you to verify it.
+
 ### Why the LRDs are the perfect moment for BRT
 
 The Little Red Dots are the data signature this framework has
