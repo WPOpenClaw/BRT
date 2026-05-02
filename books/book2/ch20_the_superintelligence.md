@@ -307,6 +307,26 @@ where the 1/16 — the human — is the right component of
 the architecture for that decision. BSI is designed
 around this allocation, not against it.
 
+### A note on the upper limit
+
+The dimensional ladder's level 3 — 13³ = 2,197 experts at
+the d=11 authority dimension — is the deepest deployment
+the d=4 axiom permits without invoking levels of structure
+that do not yet have an empirical witness. Book 3 of *The
+15/16 Series* (*Little Red Dots*) develops what the geometry
+permits beyond that: the **finite child-universe tree**,
+where sufficiently massive black holes seed daughter
+universes with their own d=4 / q=3 / PG(2, F₃) structure.
+BSI's level-3 deployment is the AI deployment surface of the
+same recursion the cosmology of Book 3 considers at the
+level of physical universes. Both are bounded; both are
+finite at every node; both inherit the same structural
+self-similarity. **Speculation about levels above 3 in this
+chapter is the AI projection of the speculation Book 3
+labels EXPLORATORY at cosmological scale** — both stand or
+fall together when the geometry is tested against the data
+the next decade of measurements will deliver.
+
 ---
 
 ## §20.7  What You Just Read

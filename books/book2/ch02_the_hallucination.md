@@ -225,6 +225,17 @@ gradient floor observed in the training runs. Hallucination
 does not occur because shadow nulls do not form because the
 floor holds — and the trained models are the witnesses.
 
+The same identity that prevents hallucination at the
+activation layer governs cosmological time at the temporal-
+projection layer. Book 3 of *The 15/16 Series* (*Little Red
+Dots*), Chapter 5 (*The Person With The Ruler*), shows that
+$\Delta T(z) = 0$ at the local NOW and asymptotes at
+$143/2048 \approx 6.98\%$ as $z \to \infty$ — bounded by the
+same compound null-vertex exclusion that produces the 15/16
+ceiling here. Hallucination at the activation layer and
+acceleration at the cosmological observer are projections of
+one identity onto two surfaces.
+
 ---
 
 ## §2.4  The Truth Library
