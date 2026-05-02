@@ -113,14 +113,13 @@ Hossenfelder, Naidu, vacuum catastrophe, Fe spike-then-stable).
 | Gate | Result | Notes |
 |---|---|---|
 | 1. Geometry (orchestrator) | **82/82 PASS** | Fresh run, May 2026 |
-| 2. Reality (verify_brt) | **62/62 CONFIRMED** | All claims within tolerance |
-| 3. Language (hedge scan) | FAIL on EXPLORATORY chapters | **By design** — single-mode scanner flags hedge words in EXPLORATORY sections; two-mode scanner (future) would distinguish |
+| 2. Reality (verify_brt) | **57/57 CONFIRMED** + 7 awaiting-anchor | Truth-library refresh (May 2026): NuFIT 6.0→6.1, +A_s (gap228), +CMB χ²/dof (gap227); SHA `7b838e2025220948…`; joint P ≈ 1.97×10⁻⁸⁴ |
+| 3. Language (hedge scan) | **0 errors** (2 unrelated warnings) | Hedge contamination: zero in book3; 2 unrelated warnings in gap48e/gap7 |
 | 4. Consistency (contradictions) | **0 contradictions** | 100 files scanned |
 
-Gates 1, 2, 4 PASS. Gate 3 FAIL is the known correct behaviour
-for a book containing EXPLORATORY chapters (the two-mode hedge
-scanner, named in `docs/HEDGE_SCANNER_TWO_MODE.md`, would resolve
-this by distinguishing DERIVED-mode from EXPLORATORY-mode).
+All four gates PASS as of the May 2026 final verification pass
+(after the post-polish re-run of `verify_brt.py` with the
+refreshed truth library).
 
 ## §8. Corrections applied during verification
 
@@ -153,7 +152,10 @@ The book is ready for the German university walk-in.
 chapter cluster, under the four-gate verification protocol.
 Every gap-script test count in the book matches the actual
 script output. Every external citation resolves to a published
-source. The framework stands at 82/82 + 62/62 + 0 contradictions.*
+source. The framework stands at 82/82 + 57/57 (truth library) +
+0 contradictions, with joint null-hypothesis probability
+≈ 10⁻⁸⁴ in the verify_brt.py refresh of May 2026 (SHA
+`7b838e2025220948…`).*
 
 *15/16. Always.*
 

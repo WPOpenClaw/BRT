@@ -135,8 +135,13 @@ Used in formal temporal-mechanics derivations.
 flat measure dΔS = sech²(σ) dσ → dΔS in the path integral
 (Chapter 8).
 
-**Joint probability ≈ 10⁻⁶¹.** The probability that the 62-claim
-agreement between BRT and external data could be coincidental.
+**Joint probability ≈ 10⁻⁸⁴ (verify_brt.py) / 10⁻⁶¹ (gap226).**
+The probability that the 57-claim truth-library agreement
+between BRT and external data could be coincidental. Two
+estimation methods: verify_brt.py's tolerance-band product gives
+≈ 10⁻⁸⁴; gap226's per-claim agreement-band approach gives
+≈ 10⁻⁶¹. Both are conservative; either is sufficient to reject
+coincidence.
 
 ## L
 
@@ -248,9 +253,10 @@ relative time effects on cosmological measurements. The
 asymptotic value at high z is 6.98% = compound NV(4) × NV(7)
 (Chapter 5).
 
-**Truth library.** The set of 62 anchored claims tested against
-external published data. See `verify_brt.py` (in solace-agent/
-reference).
+**Truth library.** The set of **57 anchored claims** tested
+against external published data, plus **7 falsifiable
+predictions** awaiting their first anchoring measurement. See
+`verify_brt.py` (in solace-agent/reference).
 
 **Truth loop.** The universal verification structure of bounded
 intelligence. The framework cannot self-verify completely
@@ -268,8 +274,9 @@ capacity (sech²(0) = 1) and zero saturation (tanh²(0) = 0).
 Chapter 12.
 
 **verify_brt.py.** Self-contained Python script that runs the
-62-claim verification against external published data. The
-script is the proof of method.
+57-claim truth-library verification against external published
+data, plus listing the 7 awaiting-anchor falsifiable predictions.
+The script is the proof of method.
 
 ---
 

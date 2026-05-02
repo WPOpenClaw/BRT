@@ -49,10 +49,13 @@ predictions match published data is computed and confirmed.
 python solace-agent/reference/verify_brt.py
 ```
 
-This runs the 62-claim verification against CODATA, PDG,
-Planck, NuFIT, ACT, SH0ES, and AME values. Expected output:
-**62/62 CONFIRMED** within stated tolerance, plus a SHA-256
-hash of the full output. Cite that hash for reproducibility.
+This runs the 57-claim truth-library verification against
+CODATA, PDG, Planck 2018, NuFIT 6.1, ACT DR6, SH0ES, and AME
+values. Expected output (May 2026): **57/57 CONFIRMED** within
+stated tolerance, plus 7 falsifiable predictions listed for
+future measurement (LiteBIRD r-band, DUNE/Hyper-K δ_CP, JUNO
+Σm_ν, etc.), plus a SHA-256 hash of the full output. Cite that
+hash for reproducibility.
 
 ## §5. Specific claim tests
 
@@ -173,7 +176,7 @@ A successful run produces output like:
 ...
 
 ============================================================
-SUMMARY: 62/62 CONFIRMED
+SUMMARY: 57/57 CONFIRMED  (joint P ≈ 1.97×10⁻⁸⁴)
 SHA-256 of output: <hash>
 ============================================================
 ```
