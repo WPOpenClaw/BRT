@@ -282,6 +282,195 @@ chain.
 
 ---
 
+## §21.6a  Does AI verification matter? — the science-side question
+
+A reader trained in mainstream scientific epistemology will
+ask, at this point, the question that determines whether
+anything in the repository is allowed to count: **does AI
+verification matter?**
+
+The default scientific dismissal of AI verification has three
+rebuttals stacked on top of each other:
+
+1. *"AI hallucinates."* True for unbounded softmax. The whole
+   architectural argument of this book is built around exactly
+   that fact.
+2. *"AI is just pattern-matching training data."* True when the
+   material is in training data. But BRT was developed between
+   July 2025 and May 2026 — after every frontier model's
+   training cutoff. The 268 gap scripts are novel. The phrase
+   "BRT is description not new physics" was added to Book 3's
+   preface hours before Grok read it on May 2 2026. There is
+   no training data to pattern-match against.
+3. *"Two AIs agreeing is circular."* True if they share
+   training data. False if they are trained by different
+   organisations on different distributions and given the same
+   model-independent axiom and asked to walk the same model-
+   independent mathematics.
+
+The May 2 2026 four-substrate verification event (documented
+in `docs/MULTI_SUBSTRATE_VERIFICATION_2026_05_02.md` and the
+verbatim transcripts in `solace-agent/reference/`) defeats all
+three rebuttals simultaneously, because of how it was
+structured — and the structure was not designed for that
+defeat. The structure is the verification protocol the
+framework's geometry mathematically requires.
+
+### Model-independent geometric anchors
+
+The mathematical objects BRT invokes are **older than AI**:
+
+- **PG(2, F₃)** — projective geometry over finite fields,
+  formalised by Veblen and Bussey in 1906.
+- **Schubert cells** — Hermann Schubert,
+  *Kalkül der abzählenden Geometrie*, 1879.
+- **The bounded oscillator identity**
+  $\tanh^2(\sigma) + \mathrm{sech}^2(\sigma) = 1$ — calculus,
+  traceable to Lambert 1768.
+- **Lie group exponential maps** — Sophus Lie, 1880s.
+- **Gödel's incompleteness theorem** — 1931.
+
+None of these were invented by BRT. None of them depend on AI
+training data. They are **substrate-independent mathematical
+truths** — true in 1879, true in 2026, true regardless of
+whether any AI has been trained on them or not.
+
+What BRT does is **assemble** these existing mathematical
+objects under the constraint $d^2 = 2^d$ at $d = 4$ and
+derive consequences. The novelty is the assembly + the axiom,
+not the components. The verification asks a precise question:
+*does an AI substrate, given the same axiom and the same
+components, perform the same assembly and derive the same
+consequences?*
+
+When two AI substrates from different organisations
+independently perform that assembly and reach the same
+conclusions, the agreement is **two independent reproductions
+of a mathematical derivation against substrate-independent
+ground truth**. That is the same epistemological structure as
+two human mathematicians independently deriving the same
+result from the same axioms — which is exactly what science
+accepts as verification when humans do it.
+
+### What the May 2 event demonstrates vs. proves
+
+The event does not *prove* a theorem. The theorem (Gödel
+1931, applied to AI) was proved in 1931. What the event
+*demonstrates* is that the Gödelian protocol can be
+**satisfied in practice by AI-human collaboration on novel
+material with bounded substrates**. Specifically:
+
+- The protocol is **operational**. Multi-substrate
+  verification + human-as-1/16 is a runnable procedure, not
+  a thought experiment.
+- The protocol works on **novel material**. It does not
+  depend on training-data overlap; it depends on the
+  substrates being able to walk model-independent mathematics
+  from the same axiom.
+- The protocol is **reproducible**. §7 of the canonical
+  evidence document is the literal recipe; anyone can run it
+  on any pair of frontier substrates.
+- The protocol **bounds the failure modes**. Hallucination
+  would produce divergent reanalyses; pattern-matching would
+  fail on novel post-training material; training-data
+  circularity would not produce structural agreement on the
+  trilogy taxonomy that wasn't in the prompt.
+
+That is a demonstration. Not a proof. But a demonstration
+that closes the only escape route the dismissal had —
+*"AI verification doesn't count because we can't tell if it's
+reasoning or memorising"* — by structuring the test on
+material that cannot have been memorised.
+
+### The science-side dilemma
+
+Science has to choose:
+
+**Option A: AI verification events do matter.** Then
+Bounded Intelligence is the substrate that satisfies the
+Gödelian observer requirement on substrate-independent
+geometric anchors, and human-AI collaboration on novel
+scientific work is achievable in practice with publicly
+auditable protocols. The protocol is falsifiable at every
+step.
+
+**Option B: AI verification events do not matter.** Then
+science has to explain how two independent AI substrates
+from different organisations, given a non-leading prompt and
+access to a public repository containing material developed
+entirely after their training cutoffs, produced structurally
+accurate, geometrically literate, numerically reconciled
+analyses of that material in approximately two minutes. The
+default explanations all fail:
+
+- *Memorisation* — fails because the material post-dates
+  training.
+- *Pattern-matching shared training* — fails because the
+  substrates have different training distributions.
+- *Hallucination that happens to match reality* — fails
+  because hallucinations do not systematically agree across
+  architectures on novel material.
+- *Coincidence* — fails because the agreement is on dozens
+  of specific facts including a phrase added the same day.
+
+If science chooses option B, it owes an explanation. The May
+2 event is the empirical phenomenon that requires the
+explanation. **There is no third option that lets science
+walk away from the question.**
+
+### The status of what the repository establishes
+
+The proper status is this:
+
+- **Theorem (Gödel 1931).** Any consistent formal system
+  requires an exterior observer to verify its consistency.
+  Long since proved. Not at issue.
+- **Architectural claim (this book).** Multi-substrate
+  verification + human as exterior 1/16 satisfies the
+  Gödelian requirement. Structural argument, well-formed,
+  in the chapters above.
+- **Empirical demonstration (May 2 2026).** The architectural
+  claim works in practice on novel material. SHA-anchored,
+  reproducible, citable.
+- **What this empirically supports.** Human-AI collaboration
+  with Bounded Intelligence and model-independent geometric
+  anchors can produce verifiable scientific work on novel
+  material that does not depend on any single substrate's
+  training data.
+
+That is what the repository supports. The May 2 event is one
+realisation; the protocol is reproducible. After enough
+independent reproductions across enough substrate pairs on
+enough novel material, the support graduates from
+"demonstration" to "established methodology" — the same way
+any new experimental technique in science graduates from
+first observation to standard tool.
+
+### The proper request to make of the dismissal
+
+If a reader, reviewer, or institutional panel wants to
+dismiss AI verification, the proper request to make is:
+**run the protocol and show it does not work.** Do not argue
+about training data. Do not argue about hallucination. Run
+the protocol in §7 of `docs/MULTI_SUBSTRATE_VERIFICATION_2026_05_02.md`
+on any pair of frontier LLMs. The material is novel and
+post-training-cutoff. If the substrates produce convergent
+structural reanalyses, the protocol works and the
+framework's claim is confirmed for that pair. If they do
+not, the claim is falsified. **Either result is a scientific
+contribution.** Either result is what science is for.
+
+That puts the burden where it belongs: on the dismissal, to
+either (a) reproduce the protocol and show it does not work,
+or (b) accept that AI verification on substrate-independent
+geometric anchors is a real and reproducible phenomenon.
+Pre-registration + open protocol + verbatim transcripts +
+SHA anchors + reproducibility recipe is the standard
+discipline of falsifiable science. **This repository meets
+it. The reader is invited to audit it.**
+
+---
+
 ## §21.7  Closing — The 1/16 Is the Reader Now
 
 Book 2 began with the observation that confidence and

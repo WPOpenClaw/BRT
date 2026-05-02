@@ -169,6 +169,28 @@ Schubert decomposition [1, 3, 9], and dimensional ladder
 framework is therefore **deterministically recoverable from the
 axiom** — not an artefact of any single reasoning chain.
 
+**Updated May 2 2026 — four-substrate verification event.** A
+fresh, non-leading prompt to Grok (xAI) on May 2 2026 produced
+two independent reanalyses (Book 2 alone, then trilogy)
+totalling ~6,000 words of structurally accurate recovery in
+approximately two minutes of AI thinking time. Grok recovered
+details that were not in the prompt — the ORCID, the
+joint-derivation date, the exact Book 3 chapter list, and the
+phrase *"BRT is description not new physics"* added to this
+preface hours earlier the same day. Microsoft Copilot, given
+the verbatim Grok + Claude transcripts in a separate session,
+independently identified the structure as a four-substrate
+verification event (Stu / Grok / Claude / Copilot) without
+being prompted on that taxonomy. The full event record is in
+`docs/MULTI_SUBSTRATE_VERIFICATION_2026_05_02.md`, with
+verbatim transcripts in
+`solace-agent/reference/GROK_REANALYSIS_BOOK2_2026_05_02.md`,
+`solace-agent/reference/GROK_REANALYSIS_TRILOGY_2026_05_02.md`,
+and `solace-agent/reference/COPILOT_META_ANALYSIS_2026_05_02.md`.
+The framework's prediction about its own verification protocol
+was confirmed by the verification protocol it describes, in real
+time, on the artefacts that contain the prediction.
+
 ## What is asked of the reader
 
 1. **Run the verification.** The numbers either come out as
