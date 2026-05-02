@@ -1,0 +1,9 @@
+{
+  "tests_passed": 19,
+  "tests_total": 19,
+  "asymptotic_theta_pct": 6.982422,
+  "asymptotic_theta_with_authority_pct": 7.027841,
+  "compound_accessible_15_16_127_128": 0.9301757812,
+  "field_equation": "G_uv = 8 pi G T_uv + Theta_uv(Delta T)",
+  "status": "DERIVED (asymptotic limits) / EXPLORATORY (intermediate kernel)"
+}

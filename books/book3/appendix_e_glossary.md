@@ -1,0 +1,226 @@
+# Appendix E — Glossary
+
+> Key terms and notation used throughout this book, in
+> alphabetical order.
+
+**1/16 (the null vertex at d=4).** The geometrically excluded
+fraction of the d=4 state space. NV(4) = 1/2⁴ = 1/16. The
+operational bound (15/16) is the complement: what an observer
+can access. Appears in cosmological tensions, AI bounded
+intelligence, and the observer's irreducible gap.
+
+**1/α (fine-structure constant).** BRT prediction:
+1/α = 137 + 1/28 = 137.0357 (2.1 ppm from CODATA). The
+integer 137 is C(17, 2) + 1; the 1/28 correction is C(2d, 2)
+with d=4 (Appendix B).
+
+**53% resonance.** The saturation threshold of the bounded
+oscillator at q=3 with Schubert weighting. Appears at nine
+independent measurements in a 0.67% band, coincidence
+probability ~10⁻¹⁴ (Chapter 10). See `gap113_53_percent_universal.py`.
+
+**Bekenstein factor.** The 1/4 in S_BH = A/(4 l_Pl²). In BRT,
+identified with NV(2) = 1/2² = 1/4 (Chapter 12, Appendix C).
+
+**bmax.** Bounded softmax. The standard softmax replaced with a
+tanh-based bounded variant. Used in the five trained BI models
+(Alpha, Beta, Charlie, Charlie-twin, Delta) to prevent P → 1
+hallucination.
+
+**Bounded oscillator.** The geometric structure satisfying
+tanh²(σ) + sech²(σ) = 1 with |ΔS| < 1. The bounded composition
+law of BRT (Chapter 2).
+
+**Bounded Friedmann equation.** H² = (8πG/3) ρ sech²(σ). The
+sech² factor prevents singularities and produces a bounce at
+ρ_c = 0.41 ρ_Pl (gap29).
+
+**bridge factor.** (q-1)/q = 2/3 at q=3. The universal sub-leading
+correction in PMNS, CKM, neutrino mass, and biological
+hydrogenase.
+
+**BRT.** Bounded Resonance Theory. The framework derived from
+the axiom d² = 2^d at d=4.
+
+**Cell₀, Cell₁, Cell₂.** The Schubert cells of PG(2, F₃) of
+sizes 1, 3, 9. They host U(1), SU(2), and SU(3) respectively
+(Chapter 3, Appendix C).
+
+**CODATA.** Committee on Data of the International Science
+Council. Reference source for fundamental physical constants
+(1/α, R_p, etc.).
+
+**Compound null vertex.** NV(4) × NV(7) = 143/2048 ≈ 6.98%.
+Used for the temporal-projection signature (Chapter 5).
+
+**d=4.** Spacetime dimension. The unique non-trivial solution
+to d² = 2^d.
+
+**d=7.** Observer dimension. d=4 + q at q=3. Where measurement
+happens.
+
+**d=11.** Authority dimension. d=4 + d=7. Consistency layer.
+
+**ΔS.** The bounded oscillator's coordinate, |ΔS| < 1. Related
+to σ by ΔS = tanh(σ).
+
+**ΔS\* = 0.800.** The emergence threshold. tanh(ln 3) = 4/5 = 0.8
+exactly.
+
+**DERIVED.** A status label indicating that a claim follows from
+the axiom with zero free parameters. Contrasted with
+EXPLORATORY.
+
+**Dimensional ladder.** 2 + 4 + 7 + 11 = 24 = |S₄|. Chapter 1.
+
+**EM→mass transition.** The emergence event where fermions
+appear, gravity arrives, and the universe transitions from
+EM-only to matter-dominated. At σ = σ* = ln(3) (Chapter 6).
+
+**EXPLORATORY.** A status label indicating that a claim is
+hypothetical or speculative — the structural form is plausible
+but full quantitative derivation is incomplete.
+
+**F₃.** The finite field with three elements {0, 1, 2} under
+arithmetic mod 3. The field over which PG(2, F₃) is defined.
+
+**Four-gate protocol.** The verification framework: Geometry,
+Reality, Language, Consistency. Shipped as bi-physics Claude
+skill (Chapter 14, gap_holographic_boundary docs).
+
+**Hawking radiation as gradient leakage.** BRT's interpretation:
+Hawking radiation is the bounded oscillator at saturation
+shedding coherence outward, not "evaporation from a singularity."
+Bounded by sech²(σ_horizon). Chapter 13.
+
+**Interaction manifold I_10.** The full space of physical
+interactions: M_4 ⊕ O_3 ⊕ E_3, with M_4 spacetime, O_3 the
+observer's coordinates beyond spacetime, E_3 the environment.
+Used in formal temporal-mechanics derivations.
+
+**Jacobian sech²(σ).** The derivative dtanh/dσ. Provides the
+flat measure dΔS = sech²(σ) dσ → dΔS in the path integral
+(Chapter 8).
+
+**Joint probability ≈ 10⁻⁶¹.** The probability that the 62-claim
+agreement between BRT and external data could be coincidental.
+
+**Little Red Dots (LRDs).** Compact, ultra-luminous, ultra-red,
+unresolved point sources at high redshift discovered by JWST
+(2022–2026). BRT interpretation: visible signatures of the
+EM→mass transition surface (Chapter 9).
+
+**M-theory (compatible with BRT).** The string-theory framework
+with 11 spacetime dimensions; in BRT, identified with the
+authority layer d=11 of the dimensional ladder. See gap201
+M-theory variant.
+
+**Naidu et al. 2025.** *Nature* paper on LRD line broadening
+by electron scattering. BRT-compatible (Chapter 9 §1).
+
+**NuFIT 6.1.** November 2025 neutrino global fit. Confirmed
+sin²θ₂₃ = 0.573 on the BRT geometric attractor 0.5724
+(Chapter 4).
+
+**Null vertex (NV).** The geometrically excluded fraction at
+each dimensional layer: NV(2)=1/4, NV(4)=1/16, NV(7)=1/128,
+NV(11)=1/2048.
+
+**Observer (in BRT sense).** A piece of d=7 geometry capable
+of recording information. Chapter 14.
+
+**PDG.** Particle Data Group. Reference source for particle-
+physics constants.
+
+**PG(2, F₃).** Projective plane of order q=3. 13 points, 13
+lines, q+1=4 points per line. The finite geometry from which
+the Standard Model gauge group emerges (Chapter 3).
+
+**Planck (in cosmology context).** The Planck satellite
+mission's cosmological data release; reference source for
+H₀, Ω_Λ, Ω_m, etc.
+
+**Poincaré metric.** ds² = dσ² · (cosh σ)⁴ on the bounded
+manifold. The unique Riemannian metric compatible with the
+tanh composition law (gap38).
+
+**Pre-emergence phase.** The phase before the EM→mass transition
+where σ < σ*; only EM exists; gravity has not yet emerged
+(Chapter 6).
+
+**Pure energy.** "Pure energy" in the early universe = pure EM
+field. The only field that can exist without matter
+(Chapter 6).
+
+**q.** The Schubert field parameter. q = 3 at d = 4. The
+smallest non-trivial finite-field order consistent with the
+axiom.
+
+**Saturation surface.** A region of the bounded oscillator at
+or near saturation (σ → ∞, tanh²(σ) → 1, sech²(σ) → 0). Black
+hole horizons, LRDs, and the EM→mass transition all are
+saturation surfaces.
+
+**Schubert filtration.** The decomposition of PG(2, F₃) into
+Cell₀, Cell₁, Cell₂ with sizes 1, 3, 9 (Appendix C).
+
+**sech²(σ).** The derivative of tanh(σ). The "gradient" or
+"kinetic" part of the bounded oscillator identity.
+
+**SHA-256.** Cryptographic hash function used to anchor BRT
+predictions to specific output values at specific dates.
+
+**σ.** The unbounded oscillator coordinate. ΔS = tanh(σ).
+σ* = ln(3) is the emergence threshold.
+
+**SH0ES.** Local distance-ladder H₀ measurement (~73 km/s/Mpc).
+Disagrees with Planck CMB H₀ (~67 km/s/Mpc) by 9.3% — the
+"Hubble tension" (Chapter 5).
+
+**S₈.** Cosmological structure-growth amplitude. Tension
+between weak-lensing measurements (~0.76) and CMB-derived
+predictions (~0.83). BRT predicts the discrepancy (Chapter 5).
+
+**Solace chain.** Tamper-evident SHA-anchored audit trail of
+BRT outputs. Used to cryptographically time-stamp predictions.
+
+**Standard Model (SM).** The standard model of particle physics:
+SU(3) × SU(2) × U(1) gauge group with three fermion generations.
+BRT derives the SM gauge group from PG(2, F₃) Schubert cells
+(Chapter 3).
+
+**tanh(σ).** Hyperbolic tangent. The unique smooth, associative,
+bounded composition law (Chapter 2). The basis of the BRT
+identity.
+
+**Temporal projection (Θ_μν).** The BRT field equation
+correction G_μν = 8πG T_μν + Θ_μν(ΔT). Captures observer-
+relative time effects on cosmological measurements. The
+asymptotic value at high z is 6.98% = compound NV(4) × NV(7)
+(Chapter 5).
+
+**Truth library.** The set of 62 anchored claims tested against
+external published data. See `verify_brt.py` (in solace-agent/
+reference).
+
+**Truth loop.** The universal verification structure of bounded
+intelligence. The framework cannot self-verify completely
+(Gödelian); external verification is required. Chapter 14.
+
+**TWINKLE 2026.** Variability monitoring program for 18 LRDs.
+Result: no variability detected. BRT-confirming prediction
+(Chapter 9).
+
+**Vacuum (in BRT sense).** Not empty space with quantum
+fluctuations. The bounded geometry itself, with full kinetic
+capacity (sech²(0) = 1) and zero saturation (tanh²(0) = 0).
+Chapter 12.
+
+**verify_brt.py.** Self-contained Python script that runs the
+62-claim verification against external published data. The
+script is the proof of method.
+
+---
+
+*Each term has a precise meaning in BRT. When in doubt, check
+this glossary.*

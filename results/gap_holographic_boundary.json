@@ -1,0 +1,11 @@
+{
+  "tests_passed": 13,
+  "tests_total": 13,
+  "d_carrier": 2,
+  "ladder_sum": 24,
+  "nv_2": 0.25,
+  "bekenstein_factor": 0.25,
+  "structural_identification": "Bekenstein 1/4 = NV(2) at d=2",
+  "status": "DERIVED (structural) / EXPLORATORY (vacuum interpretation)",
+  "license": "MIT"
+}

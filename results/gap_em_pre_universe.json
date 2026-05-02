@@ -1,0 +1,9 @@
+{
+  "tests_passed": 15,
+  "tests_total": 15,
+  "sigma_star": 1.0986122887,
+  "delta_s_star": 0.8000000000,
+  "sigma_crossover": 0.8813735870,
+  "cpt_completion_total": 256,
+  "status": "DERIVED (structural claims) / EXPLORATORY (EM barrier rate)"
+}
