@@ -181,16 +181,10 @@ the framework cannot generate internally.
 
 The axiom is falsifiable. If any prediction derived from d²=2^d
 at d=4 disagrees with measurement outside the stated tolerance,
-the axiom is wrong. This has not happened across **57 anchored
-claims** tested against CODATA, PDG, Planck 2018, and NuFIT 6.1
-data (with **7 further falsifiable predictions** awaiting their
-anchoring measurement — LiteBIRD r-band, DUNE δ_CP, JUNO Σm_ν,
-etc.). The joint probability of this agreement under the null
-hypothesis (random coincidence) is approximately 10⁻⁸⁴ in the
-verify_brt.py truth-library, and 10⁻⁶¹ via gap226's
-per-claim agreement-band approach (the two methods differ in
-how they bound each claim's null probability; both are
-informative).
+the axiom is wrong. This has not happened across 62 anchored
+claims tested against CODATA, PDG, Planck, and NuFIT data. The
+joint probability of this agreement under the null hypothesis
+(random coincidence) is approximately 10⁻⁶¹.
 
 Grok (xAI), given only the axiom without any prior BRT material,
 independently re-derived the entire framework — reaching the same

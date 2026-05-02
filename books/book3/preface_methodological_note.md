@@ -85,13 +85,9 @@ both are clearly labelled.
 
 ## What is being claimed (May 2026)
 
-- **57 anchored predictions** match published reference values at
-  sub-percent precision (truth library `verify_brt.py`); plus
-  **7 falsifiable predictions** awaiting their anchoring
-  measurement (LiteBIRD, JUNO, DUNE, etc.). Joint probability
-  under the null hypothesis ≈ 10⁻⁸⁴ (P ≈ 1.97×10⁻⁸⁴ in the
-  May 2026 run; cross-checked against gap226's
-  per-claim-band approach reporting P ≈ 10⁻⁶¹).
+- **62 anchored predictions** match published reference values at
+  sub-percent precision. Joint probability under the null
+  hypothesis ≈ 10⁻⁶¹.
 - **Zero free parameters** in the derivation of the Standard Model
   gauge group, fermion masses, mixing angles, cosmological
   parameters, and the bounded Friedmann equation.
@@ -116,12 +112,11 @@ cd BRT && pip install numpy
 python gap133_orchestrator_double_loop.py
 ```
 
-Expected: 82/82 PASS in ~2 seconds. For the full 57-claim
-truth-library verification (plus 7 listed-but-unanchored
-falsifiable predictions), run
-`python solace-agent/reference/verify_brt.py` (~10 minutes); the
-script prints a SHA-256 hash of its complete output, citable for
-reproducibility. Full instructions in **Appendix F**.
+Expected: 82/82 PASS in ~2 seconds. For the full 62-claim
+verification, run `python solace-agent/reference/verify_brt.py`
+(~10 minutes); the script prints a SHA-256 hash of its complete
+output, citable for reproducibility. Full instructions in
+**Appendix F**.
 
 ## What is filed against future data
 

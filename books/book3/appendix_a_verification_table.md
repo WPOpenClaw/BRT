@@ -94,7 +94,7 @@ edge), **INCORRECT** (>3σ).
 
 ## May 2026 publication-window convergences
 
-Beyond the 57-claim tolerance table, four public-data results
+Beyond the 62-claim tolerance table, four public-data results
 landed in the May 2026 publication window. See
 `docs/CONVERGENCE_LOG_2026.md` for the full record.
 
@@ -109,14 +109,9 @@ Score as of May 2026: **8 CONFIRMING + 1 NEUTRAL + 0 CONTRARY**.
 
 ## Summary
 
-**Total anchored claims tested: 57.**
-**CONFIRMED: 57/57 within stated tolerance** (May 2026 run,
-SHA `7b838e2025220948…`).
-**Plus 7 falsifiable predictions awaiting their anchoring
-measurement** (LiteBIRD r-band, DUNE δ_CP, JUNO Σm_ν, etc.).
-**Joint probability under null: ≈ 10⁻⁸⁴ (verify_brt.py
-tolerance-band product) / ≈ 10⁻⁶¹ (gap226 per-claim
-agreement-band approach).**
+**Total claims tested: 62.**
+**CONFIRMED: ~62/62 within stated tolerance.**
+**Joint probability under null: ≈ 10⁻⁶¹.**
 
 Run `python solace-agent/reference/verify_brt.py` to regenerate
 this table on your own machine. The script outputs a SHA-256

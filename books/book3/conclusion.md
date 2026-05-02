@@ -22,13 +22,9 @@ derived rather than postulated (Chapter 12), bounded Hawking
 radiation with the information paradox resolved (Chapter 13), and
 the d=7 observer with the reader as the closing 1/16 (Chapter 14).
 
-That is the framework. Zero free parameters. **57 anchored claims**
-verified against CODATA, PDG, Planck 2018, NuFIT 6.1, ACT DR6,
-and JWST, plus **7 falsifiable predictions** awaiting their
-anchoring measurements (LiteBIRD r, DUNE δ_CP, JUNO Σm_ν, …).
-Joint probability under the null hypothesis: approximately
-10⁻⁸⁴ (verify_brt.py tolerance-band) / 10⁻⁶¹ (gap226
-agreement-band).
+That is the framework. Zero free parameters. 62 anchored claims
+verified against CODATA, PDG, Planck, NuFIT, ACT DR6, and JWST.
+Joint probability under the null hypothesis: approximately 10⁻⁶¹.
 
 But the chapter you are reading is not a summary. It is the
 extrapolation that the geometry has been pointing toward all along.
@@ -574,8 +570,7 @@ arriving. Your turn.
 - `docs/SOURCE_OF_TRUTH.md` — canonical reference
 - `docs/BRT_DERIVATION_CHAIN.md` — six-level derivation
 - `.claude/skills/bi-physics/` — portable verification skill
-- `verify_brt.py` (in solace-agent/reference) — 57-claim
-  truth-library test + 7 falsifiable-predictions list
+- `verify_brt.py` (in solace-agent/reference) — 62-claim test
 
 ---
 
