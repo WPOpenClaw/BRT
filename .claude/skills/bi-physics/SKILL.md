@@ -35,6 +35,48 @@ Do NOT invoke for:
 - Non-physics domain work (use `bi-chemistry`, `bi-biology`, `bi-social` once they exist)
 - Conversation that does not touch numerical claims
 
+## Requirements
+
+- **Python 3.10 or newer** (the scripts use PEP 604 union types and built-in generic types)
+- **numpy** — required by the Reality gate (`verify.py`). Install with
+  `pip install numpy` or whichever method fits the invoking environment.
+- **git** (optional) — the integrity log records the current git HEAD when
+  available; without it the log still works but records `git_head=unknown`.
+
+No network access is used at any point. No JSON is fetched. No cache.
+The truth library is embedded literally in `verify.py`.
+
+## Install
+
+The skill is a single directory. Drop it into any project's `.claude/skills/`.
+
+### From the BRT tarball
+
+```bash
+# Distributed as .claude/skills/bi-physics/dist/bi-physics-<version>.tar.gz
+cd /path/to/your/project
+mkdir -p .claude/skills
+tar -xzf /path/to/bi-physics-<version>.tar.gz -C .claude/skills/
+```
+
+### From a git checkout
+
+```bash
+cd /path/to/your/project
+mkdir -p .claude/skills
+cp -r /path/to/BRT/.claude/skills/bi-physics .claude/skills/
+```
+
+### Verify install
+
+```bash
+python .claude/skills/bi-physics/scripts/four_gate.py
+```
+
+All four gates should print `PASS` and a SHA256 receipt. If any gate
+fails, re-run with `--verbose` to see which claim, file, or reference
+triggered it.
+
 ## How to invoke
 
 From the invoking project root:
