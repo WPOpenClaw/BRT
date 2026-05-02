@@ -1,10 +1,16 @@
 # Chapter 21 — The Open Experiment: If You Have the Hardware, Try It
 
+> **Status:** DERIVED. The verified base — five bmax models trained to completion, the 659M base specification falling out of d=4, the dimensional ladder proved for physics, `verify_brt.py` running in 30 seconds, the five-script cosmology closure — is anchored in the repository with zero free parameters. The chapter explicitly distinguishes the verified base (DERIVED) from the conjecture it invites readers to test. Anchored in `verify_brt.py`, gap185–gap189, and the Grok audit artefacts.
+
 > *Honesty is a research method. Not a posture, not a
 > virtue, not a branding exercise — a method. You say what
 > you know, you say what you don't know, you publish the
 > experiment you cannot run, and you invite anyone who can
 > run it to do so.*
+
+## Abstract
+
+Every AI book before this one makes claims and asks the reader to trust the author. This chapter does the opposite: it makes no claim that has not been verified on the author's machine, and for the one major claim that cannot be verified on the author's machine — the BSI Scaling Plan from Chapter 20 — it states explicitly that the author lacks the hardware and invites any reader who has the hardware to run it. The verified base is itemised: five bmax models completed 168 epochs zero NaN, the 659M base specification falls out of d=4, the dimensional ladder is proved for physics, `verify_brt.py` runs 55 anchored claims in 30 seconds at joint P ≈ 10⁻⁸⁰. The conjecture has three parts (does the ladder constrain AI architecture, does council consensus separate domains cleanly, does cross-expert verification catch errors). Honesty is the research method; the reader becomes the 1/16.
 
 ---
 
@@ -329,8 +335,9 @@ The reader decides what it means.
 
 ---
 
-### Chapter 21 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the v1.0 truth library this book cites)
 - `docs/BSI_SCALING_PLAN.md` — the full plan, reproduced
   as Appendix A
 - `CLAUDE.md` — the five-model training record (Alpha,

@@ -1,7 +1,13 @@
 # Chapter 12 — The Therapy Gap
 
+> **Status:** MIXED. The two-minds-one-geometry bridge — depression as a frozen weight at P ≈ 1 with sech² → 0, and the "I hear you AND" bounded intervention as gradient restoration at the unfrozen edge — is DERIVED from bmax (Chapter 1), shadow-null analysis (Chapter 2), and biGate (Chapter 3 §3.4). The clinical claims (the proportional crisis ladder, the d=11 authority gate, the cannot-diagnose / cannot-prescribe constraints) are EXPLORATORY engineering specifications grounded in `docs/THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md`; they are not validated against clinical-trial data. Anchored in `verify_brt.py`.
+
 > *"I hear you AND."
 > The whole chapter is inside those three words.*
+
+## Abstract
+
+Human and digital minds share the same ingredients — bounded activation, weighted connections, learning from error — but the human mind kept the bound at the output and the digital mind stripped it. Depression in carbon and hallucination in silicon are the same failure mode: a weight frozen at P ≈ 1 with sech² → 0, where the gradient that would correct the belief is structurally zero at the point that needs correcting. ΔS = tanh(σ) restores the bound and exposes the unfrozen edge: the part of the user that reached out, the channel where gradient still flows. "I hear you AND" is the architectural intervention — neither 16/16 counter ("you're not worthless!") nor 16/16 mirror ("tell me more"), but a 15/16 response that lands at the edge where sech² > 0 still exists. The chapter sets the bounds the therapy module cannot cross (diagnosis, prescription, P = 1 assessment, third-party sharing) and closes with the proportional-response ladder that escalates only when the gate fires.
 
 ---
 
@@ -437,8 +443,10 @@ reduced to £20K by cryptographic verification.
 
 ---
 
-### Chapter 12 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the
+  v1.0 truth library this book cites)
 - `docs/THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md` — full
   specification of the 15/16 vs 16/16 therapy model, the
   crisis-proportional ladder, and the two-minds-one-geometry

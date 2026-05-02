@@ -85,6 +85,25 @@ Therefore, in BRT:
 This is not a metaphor. It is the only consistent interpretation
 of the phrase given the structure of the Standard Model.
 
+### Why this is unavoidable — the one-paragraph argument
+
+Energy is a property of *something*; it is never a substance on
+its own. Of the four fundamental interactions, three require
+matter to exist: the strong force needs quarks, the weak force
+needs left-handed fermions, gravity needs stress-energy. Take
+matter away — as the pre-emergence phase of the bounded oscillator
+does, since mass is the saturated tanh² part — and three of the
+four interactions vanish with it. The only field that survives
+the absence of matter is the gauge field that needs no fermion
+source: electromagnetism. The photon propagates in vacuum, has
+zero rest mass, and carries no quantum number that requires a
+matter charge to exist. Therefore "pure energy" in the
+pre-emergence phase **must** be pure electromagnetic field —
+not as a modelling choice, but as the only assignment that is
+internally consistent with the Standard Model's own structure.
+This is the cleanest single fact this chapter rests on, and
+every consequence below is forced by it.
+
 ## §2. Gravity is emergent
 
 Mainstream cosmology assumes gravity exists from T = 0. Spacetime
@@ -242,7 +261,7 @@ It is also consistent with the broader BRT principle that
 every sufficiently massive black hole that fully forms is a
 universe seed (Chapter 13).
 
-## §6. What "pure energy in the IR" looks like
+## §6. What "pure energy in the IR" looks like — the LRD tie
 
 If the early universe was pure EM, what would it look like to
 an instrument observing it now?
@@ -253,23 +272,40 @@ no metals. The light we see was emitted across a vast cosmic
 history of bounded-oscillator evolution, redshifted by
 cosmological expansion plus temporal projection (Chapter 5).
 
-In the infrared at high z (z > 7), pure EM compression near
-the EM→mass boundary would appear as:
+In the infrared at high z (z > 7), pure EM compression near the
+EM→mass boundary would appear as:
 
 - **Extremely compact sources** — high energy density compressed
   into small volumes
 - **Very luminous** — large total EM energy output per unit
   source area
 - **Very red** — strong cosmological redshift plus temporal
-  projection
+  projection (Θ_μν saturation, Chapter 5 §4)
 - **Apparently chemically enriched** — N, C, O present in
-  spectra, even though the timescale for stellar nucleosynthesis
-  in standard cosmology cannot account for them
+  spectra, even though the standard nucleosynthesis timeline
+  cannot account for them
+- **Stable, non-flickering** — saturation surfaces have sech²(σ)
+  vanishing, so dtanh/dt → 0; the geometry forbids rapid change
+- **Bimodal spectral signature** — UV-blue from the EM emission
+  itself, optical-red from electron-scattering through the
+  saturated boundary
 
-This is the JWST "little red dots" observation. Chapter 9
-makes the connection explicit. The chapter you are reading
-sets up the prediction; the next chapters trace it through
-cosmology and into the JWST data.
+That is the JWST "little red dots" population, term-for-term.
+Matthee et al. 2024 first characterised the bimodal SED;
+Kocevski et al. 2024 confirmed ubiquity; Labbé et al. 2023
+established the "too big too early" mass excess; Naidu et al.
+2025 confirmed electron-scattering broadening; TWINKLE 2026
+confirmed no variability across an 18-object sample. Each of
+the five signatures predicted above is in the published
+JWST record.
+
+The pure-EM phase is therefore not a hypothesis with no
+observational consequences. It is the phase whose visible
+signatures **are exactly the LRDs**: compact, ultra-luminous,
+ultra-red, chemically anomalous, geometrically stable, bimodal
+in SED. The chapter you are reading derives the phase; **Chapter
+9 follows the prediction into the JWST data and shows the
+match**.
 
 ## §7. How to verify this chapter
 

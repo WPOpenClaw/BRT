@@ -1,6 +1,12 @@
 # Chapter 7 — The Compliance Loop
 
+> **Status:** MIXED. The eight-step loop and the four-property child-proof-cap principle are DERIVED from biGate (Chapter 3) and the bmax bound; the cross-substrate generalisation to UK governance, retail security, and music recommendation is EXPLORATORY pattern-matching. The technical claims are anchored in `verify_brt.py`, biGate (Chapter 3 §3.4), and `scripts/verify_no_hedging.py`.
+
 > *The United Kingdom is RLHF applied to governance.*
+
+## Abstract
+
+The compliance loop is what happens when a real decision-layer problem is met with an output-layer patch: a leaflet instead of a child-proof cap, a banner instead of a browser-level block, a cage instead of a gate. The loop has eight steps and they are the same in pharmaceutical safety, web privacy, disability access, retail security, AI alignment, and scientific publishing — and they are the same because output-layer interventions cannot reach decision-layer causes. ΔS = tanh(σ) gives the bounded alternative: a structural cap that holds by the shape of the function, not by the user reading the documentation. The chapter establishes the child-proof cap as a four-property design principle (structural, proportional, invisible to the legitimate user, resistant to attacker adaptation) and shows that bmax has all four properties applied to AI. It closes with the model-IS-the-policy architecture: train separate bounded models for separate domains, deploy only what the platform needs, and let the model's absence be the refusal.
 
 ---
 
@@ -659,7 +665,7 @@ model predicts which one produces better outcomes.
 
 ---
 
-### Chapter 7 sources
+## Related gap scripts
 
 - `docs/THE_UNBOUNDED_COMPLIANCE_LOOP.md` — the primary
   essay on the compliance loop with the paracetamol and

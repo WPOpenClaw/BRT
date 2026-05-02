@@ -2,6 +2,23 @@
 
 > Key terms and notation used throughout this book, in
 > alphabetical order.
+>
+> **Scope:** this glossary defines all technical terms used in
+> BRT. Each term has a unique meaning within the framework. When
+> a term is used in a way that diverges from its mainstream
+> physics usage, the BRT-specific meaning is given here.
+>
+> **Units:** unless otherwise stated, natural units (ℏ = c = 1)
+> are used throughout. Where SI units appear (e.g. H₀ in km/s/Mpc,
+> [Fe/H] in dex, T_CMB in K), they are noted explicitly.
+>
+> **Cross-references:** many entries depend on the **nine canonical
+> numbers** {1, 3, 5, 9, 11, 13, 16, 40, 137}. See **Appendix B**
+> for their derivation and roles. The Schubert decomposition
+> [1, 3, 9] underpinning the gauge-structure entries is in
+> **Appendix C**.
+
+## Numbers and symbols
 
 **1/16 (the null vertex at d=4).** The geometrically excluded
 fraction of the d=4 state space. NV(4) = 1/2⁴ = 1/16. The
@@ -18,6 +35,8 @@ with d=4 (Appendix B).
 oscillator at q=3 with Schubert weighting. Appears at nine
 independent measurements in a 0.67% band, coincidence
 probability ~10⁻¹⁴ (Chapter 10). See `gap113_53_percent_universal.py`.
+
+## B
 
 **Bekenstein factor.** The 1/4 in S_BH = A/(4 l_Pl²). In BRT,
 identified with NV(2) = 1/2² = 1/4 (Chapter 12, Appendix C).
@@ -42,6 +61,8 @@ hydrogenase.
 **BRT.** Bounded Resonance Theory. The framework derived from
 the axiom d² = 2^d at d=4.
 
+## C
+
 **Cell₀, Cell₁, Cell₂.** The Schubert cells of PG(2, F₃) of
 sizes 1, 3, 9. They host U(1), SU(2), and SU(3) respectively
 (Chapter 3, Appendix C).
@@ -52,6 +73,8 @@ Council. Reference source for fundamental physical constants
 
 **Compound null vertex.** NV(4) × NV(7) = 143/2048 ≈ 6.98%.
 Used for the temporal-projection signature (Chapter 5).
+
+## D
 
 **d=4.** Spacetime dimension. The unique non-trivial solution
 to d² = 2^d.
@@ -73,6 +96,8 @@ EXPLORATORY.
 
 **Dimensional ladder.** 2 + 4 + 7 + 11 = 24 = |S₄|. Chapter 1.
 
+## E
+
 **EM→mass transition.** The emergence event where fermions
 appear, gravity arrives, and the universe transitions from
 EM-only to matter-dominated. At σ = σ* = ln(3) (Chapter 6).
@@ -81,6 +106,8 @@ EM-only to matter-dominated. At σ = σ* = ln(3) (Chapter 6).
 hypothetical or speculative — the structural form is plausible
 but full quantitative derivation is incomplete.
 
+## F
+
 **F₃.** The finite field with three elements {0, 1, 2} under
 arithmetic mod 3. The field over which PG(2, F₃) is defined.
 
@@ -88,32 +115,49 @@ arithmetic mod 3. The field over which PG(2, F₃) is defined.
 Reality, Language, Consistency. Shipped as bi-physics Claude
 skill (Chapter 14, gap_holographic_boundary docs).
 
+## H
+
 **Hawking radiation as gradient leakage.** BRT's interpretation:
 Hawking radiation is the bounded oscillator at saturation
 shedding coherence outward, not "evaporation from a singularity."
 Bounded by sech²(σ_horizon). Chapter 13.
+
+## I
 
 **Interaction manifold I_10.** The full space of physical
 interactions: M_4 ⊕ O_3 ⊕ E_3, with M_4 spacetime, O_3 the
 observer's coordinates beyond spacetime, E_3 the environment.
 Used in formal temporal-mechanics derivations.
 
+## J
+
 **Jacobian sech²(σ).** The derivative dtanh/dσ. Provides the
 flat measure dΔS = sech²(σ) dσ → dΔS in the path integral
 (Chapter 8).
 
-**Joint probability ≈ 10⁻⁶¹.** The probability that the 62-claim
-agreement between BRT and external data could be coincidental.
+**Joint probability ≈ 10⁻⁸⁴ (verify_brt_2.0) / 10⁻⁶¹ (gap226).**
+The probability that the truth-library agreement between BRT and
+external data could be coincidental. Two independent estimation
+methods: `verify_brt_2.0.py`'s tolerance-band product gives ≈
+10⁻⁸⁴ (57 anchored claims); gap226's per-claim agreement-band
+approach gives ≈ 10⁻⁶¹. Both are conservative; either is
+sufficient to reject coincidence.
+
+## L
 
 **Little Red Dots (LRDs).** Compact, ultra-luminous, ultra-red,
 unresolved point sources at high redshift discovered by JWST
 (2022–2026). BRT interpretation: visible signatures of the
 EM→mass transition surface (Chapter 9).
 
+## M
+
 **M-theory (compatible with BRT).** The string-theory framework
 with 11 spacetime dimensions; in BRT, identified with the
 authority layer d=11 of the dimensional ladder. See gap201
 M-theory variant.
+
+## N
 
 **Naidu et al. 2025.** *Nature* paper on LRD line broadening
 by electron scattering. BRT-compatible (Chapter 9 §1).
@@ -126,8 +170,12 @@ sin²θ₂₃ = 0.573 on the BRT geometric attractor 0.5724
 each dimensional layer: NV(2)=1/4, NV(4)=1/16, NV(7)=1/128,
 NV(11)=1/2048.
 
+## O
+
 **Observer (in BRT sense).** A piece of d=7 geometry capable
 of recording information. Chapter 14.
+
+## P
 
 **PDG.** Particle Data Group. Reference source for particle-
 physics constants.
@@ -152,9 +200,13 @@ where σ < σ*; only EM exists; gravity has not yet emerged
 field. The only field that can exist without matter
 (Chapter 6).
 
+## Q
+
 **q.** The Schubert field parameter. q = 3 at d = 4. The
 smallest non-trivial finite-field order consistent with the
 axiom.
+
+## S
 
 **Saturation surface.** A region of the bounded oscillator at
 or near saturation (σ → ∞, tanh²(σ) → 1, sech²(σ) → 0). Black
@@ -189,6 +241,8 @@ SU(3) × SU(2) × U(1) gauge group with three fermion generations.
 BRT derives the SM gauge group from PG(2, F₃) Schubert cells
 (Chapter 3).
 
+## T
+
 **tanh(σ).** Hyperbolic tangent. The unique smooth, associative,
 bounded composition law (Chapter 2). The basis of the BRT
 identity.
@@ -199,9 +253,16 @@ relative time effects on cosmological measurements. The
 asymptotic value at high z is 6.98% = compound NV(4) × NV(7)
 (Chapter 5).
 
-**Truth library.** The set of 62 anchored claims tested against
-external published data. See `verify_brt.py` (in solace-agent/
-reference).
+**Truth library.** The append-only chain of frozen verification
+snapshots. **v1.0** = `verify_brt.py` (55 anchored + 7 awaiting
+= 62 entries; cited by Book 1 *Safe AI in 42 Ways* and Book 2
+*The Confidence Catastrophe*; output SHA `a937fed24e22d8c6…`).
+**v2.0** = `verify_brt_2.0.py` (57 anchored + 7 awaiting = 64
+entries; cited by this book; output SHA `48a31bbe03d30af2…`;
+adds gap227 CMB χ²/dof and gap228 A_s, bumps NuFIT 6.0 → 6.1).
+Future v3.0+ will land when NuFIT 7 ships, when LiteBIRD
+measures r, etc. — each version is a frozen file; previous
+versions are not edited.
 
 **Truth loop.** The universal verification structure of bounded
 intelligence. The framework cannot self-verify completely
@@ -211,14 +272,22 @@ intelligence. The framework cannot self-verify completely
 Result: no variability detected. BRT-confirming prediction
 (Chapter 9).
 
+## V
+
 **Vacuum (in BRT sense).** Not empty space with quantum
 fluctuations. The bounded geometry itself, with full kinetic
 capacity (sech²(0) = 1) and zero saturation (tanh²(0) = 0).
 Chapter 12.
 
-**verify_brt.py.** Self-contained Python script that runs the
-62-claim verification against external published data. The
-script is the proof of method.
+**verify_brt.py / verify_brt_2.0.py.** Self-contained Python
+scripts that run the truth-library verification against external
+published data. **v1.0** (`verify_brt.py`) is cited by Book 1
+*Safe AI in 42 Ways* and Book 2 *The Confidence Catastrophe*;
+**v2.0** (`verify_brt_2.0.py`) is cited by this book (Book 3
+*Little Red Dots*). The append-only versioning follows NuFIT
+discipline: each release is a frozen artifact with its own output
+SHA; no previous version is edited. The scripts are the proof of
+method.
 
 ---
 

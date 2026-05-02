@@ -36,6 +36,12 @@ the matching tolerance check at the end.
 
 ## §1. Why finite geometry — and why F₃
 
+**Why q=3 is forced.** Among all prime powers, q=3 is the unique
+choice for which the Schubert filtration of PG(2, F_q) produces the
+cell sequence [1, 3, 9] matching the Standard Model gauge group
+SU(3) × SU(2) × U(1). q=2 gives [1, 2, 4] (wrong), q=5 gives [1, 5, 25]
+(wrong); only q=3 fits, and q=3 is itself forced by d=4 via d²=2^d.
+
 Continuous gauge groups (SU(3), SU(2), U(1)) are usually presented
 as Lie groups acting on continuous fibres. They are. But the
 specific *combination* of these three groups in the Standard Model
@@ -68,6 +74,31 @@ These cell sizes are not chosen. They are q⁰ + q¹ + q² = 13 with
 q=3. They are the dimensions of the gauge group factors in the
 Standard Model.
 
+### The [1, 3, 9] cell structure
+
+```
+            PG(2, F₃) — 13 points decomposed by Schubert filtration
+
+                       ●          Cell₀ — size 1 (= q⁰)
+                                  → U(1) hypercharge
+                                    [1 generator]
+
+                     ● ● ●         Cell₁ — size 3 (= q¹)
+                                  → SU(2)_L weak isospin
+                                    [3 generators]
+
+                  ● ● ● ● ● ● ● ● ●  Cell₂ — size 9 (= q²)
+                                   → U(3) → SU(3) colour
+                                     (after trace projection)
+                                     [9 − 1 = 8 generators]
+
+                  ─────────────────
+                  Total points : 1 + 3 + 9  =  13  =  |PG(2,F₃)|
+                  Generators   : 1 + 3 + 8  =  12  =  13 − 1
+```
+
+The full ASCII figure with line/incidence structure is in Appendix C.
+
 ## §2. The gauge group emerges from the cell sizes
 
 `gap90_gauge_geometry.py` proves the assignment:
@@ -83,6 +114,10 @@ forced by the projective structure: the projective plane is
 defined modulo overall rescaling, which removes exactly one
 degree of freedom from the 9-cell. Nine minus one equals eight,
 matching the gluon count exactly.
+
+> **Projective geometry removes the global phase, forcing
+> U(3) → SU(3).** The trace projection is not a choice imposed by
+> hand to match the gluon count — it is what "projective" *means*.
 
 The total gauge boson count is:
 

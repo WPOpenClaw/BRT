@@ -1,8 +1,14 @@
 # Chapter 3 — The Safety Filter
 
+> **Status:** DERIVED. The defender-floor / attacker-ceiling asymmetry follows directly from the bmax ceiling at $15/16 = 0.9375$ versus the truth-library floor at $0.99+$ — the structural gap is geometric, not policy. The technical claims are anchored in `bounded_softmax.py`, `gap188_bounded_softmax.py`, and the biGate specification in `docs/MANDELA_PENTEST_METHODOLOGY.md`.
+
 > *The attacker and the defender are writing text at each other.
 > Whoever writes the cleverer text wins. This is not a problem
 > that better text can solve.*
+
+## Abstract
+
+Every jailbreak from 2023 onward shared one structural feature: defender and attacker were writing text at the same softmax. Once both inputs landed in the same probability distribution, whichever input pushed harder won the next token, and softmax allowed either to reach $P = 1$. This chapter replaces RLHF with **biGate** — one rule, two floating-point numbers, and a structural asymmetry the attacker cannot cross. Under bmax, any prompt's confidence ceiling sits at $15/16 = 0.9375$. Truth-library-anchored policy claims sit at $0.99+$. Between them is a $0.0525$ gap the attacker has no path through, because the path would require crossing the bmax ceiling — a calculus theorem, not a policy. The defender always wins not by writing better text but by living above the geometry. Chapter 4 then carries the same one-rule-two-floats discipline outward to network attacks via biWall.
 
 ---
 
@@ -641,6 +647,46 @@ That sentence is what biGate does. The one rule is the
 whole thing. The two floats are the whole thing.
 Everything else is a consequence of them.
 
+### The four properties of the bounded gate
+
+biGate is the bounded equivalent of a child-proof cap on a
+medicine bottle: the safety lives in the structure, not in
+the documentation. Specifically, the gate has four properties
+together — and any safety mechanism that lacks even one of
+the four is a leaflet, not a cap:
+
+1. **Structural** — the bound is in the activation function
+   itself, not in a written rule, a classifier, or a policy
+   document. $\tanh$ is bounded by 1 algebraically; bmax
+   inherits the bound; biGate inherits it from bmax.
+2. **Proportional** — the gate's response scales with the
+   confidence-conflict, not with the surface text of the
+   query. Two high-confidence claims that conflict on the
+   same decision trigger the gate; queries that resolve in
+   one of the three zones (§2.3) never reach it. The gate
+   spends attention exactly where the architecture says
+   attention is required.
+3. **Invisible to the legitimate user** — a doctor asking
+   about drug interactions, a researcher checking a
+   derivation, a parent asking about a paracetamol dose
+   never see biGate because their queries resolve cleanly.
+   The gate creates no friction for the population it is
+   not protecting against. There is no warning banner, no
+   confirmation dialog, no rate limit, no "are you sure"
+   step on benign queries.
+4. **Resistant to attacker adaptation** — the bound is a
+   theorem about $\tanh$, not a heuristic that can be
+   pattern-matched and dodged. Every published jailbreak
+   prompt from 2023 onward shared the property that it
+   pushed an output-layer classifier above its training
+   distribution; biGate is a decision-layer inequality
+   between two confidence floats, and no prompt rewrite
+   can change the fact that 0.99 > 0.9375.
+
+A safety mechanism with one or two of these properties is a
+filter; a mechanism with three is a fence; only the
+mechanism with all four is a cap.
+
 Chapter 4 will take biGate out of the model and into the
 network — the bounded firewall, `biWall`, which applies
 the same one-rule-two-floats discipline to attacks that
@@ -648,7 +694,7 @@ arrive from outside the bounded system entirely.
 
 ---
 
-### Chapter 3 sources
+## Related gap scripts
 
 - `docs/MANDELA_PENTEST_METHODOLOGY.md` — T8 and the
   confidence conflict gate specification (the canonical
@@ -666,6 +712,10 @@ arrive from outside the bounded system entirely.
   jailbreak cases; no specific incident is named in the
   prose, but the pattern described is documented across
   thousands of published examples from that period.
+- `verify_brt.py` — 55 anchored claims, joint $P \approx 10^{-80}$
+  (the v1.0 truth library this book cites)
+- `gap188_bounded_softmax.py` — bmax ceiling proof (the
+  $15/16$ saturation bound the attacker cannot cross)
 
 ### Chapter 3 figure
 

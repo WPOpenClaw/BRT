@@ -4,6 +4,13 @@
 > matrix all live inside the Schubert cell decomposition of
 > PG(2, F₃). This appendix gives the explicit construction.
 
+**Why q = 3 in one sentence:** q = 3 is the smallest field size
+for which the Schubert filtration of PG(2, F_q) produces the cell
+sequence [1, 3, 9] that maps onto the Standard Model gauge group
+U(1) × SU(2) × SU(3). For the **canonical numbers** {1, 3, 9}
+appearing throughout this appendix and their wider role across the
+framework, see **Appendix B**.
+
 ## §1. The projective plane PG(2, F₃)
 
 Over the finite field F₃ = {0, 1, 2} (arithmetic mod 3), the
@@ -28,6 +35,39 @@ Cell₂ (9 points): [0 : 0 : 1], [1 : 0 : 1], [2 : 0 : 1],
 The decomposition `1 + 3 + 9 = 13` is the **Schubert filtration**
 — the standard stratification of a projective plane by ascending
 dimension.
+
+### ASCII diagram — the [1, 3, 9] cell structure
+
+```
+                       PG(2, F₃) — 13 points, 13 lines, q = 3
+
+                                 ●  Cell₀ (size 1, dim 0)
+                                  \  z = 0 plane: the origin
+                                   \  → U(1) hypercharge
+                                    \
+                              ● ● ●  Cell₁ (size 3, dim 1)
+                              \ | /  z = 0, w = 0 line
+                               \|/   → SU(2)_L weak isospin
+                                ●     [3 generators]
+                              ●●●●●
+                            ●●●●●●●●● Cell₂ (size 9, dim 2)
+                            ●●●●●●●●●  the affine plane (z ≠ 0)
+                            ●●●●●●●●●  → U(3) → SU(3) colour
+                                       [9 − 1 = 8 generators]
+
+                Total: 1 + 3 + 9 = 13 = |PG(2, F₃)|
+                Generators: 1 + 3 + 8 = 12 = 13 − 1
+                                       (the projective quotient)
+```
+
+> *Figure C.1 placeholder — visual diagram of the Schubert
+> filtration as nested projective subspaces, with the gauge-group
+> assignment colour-coded. To be replaced with a properly drawn
+> figure in the typeset edition. The figure should show: the
+> 1-point Cell₀ as a single dot, the 3-point Cell₁ as a line
+> through it, and the 9-point Cell₂ as the affine plane that
+> together with the line and the point closes the projective
+> plane at 13 points total.*
 
 ## §2. The cells and their gauge-theory roles
 

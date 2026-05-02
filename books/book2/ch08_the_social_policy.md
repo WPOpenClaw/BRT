@@ -1,8 +1,14 @@
 # Chapter 8 — The Social Policy
 
+> **Status:** EXPLORATORY. The chapter applies the bounded-vs-unbounded architecture qualitatively to social policy (alcohol, sex, drugs, online content) using published outcome data (Portugal decriminalisation, UK vs Germany teen behaviour). The bounded architecture itself — biGate, the 15/16 ceiling, observer-as-1/16 — is DERIVED and anchored in `verify_brt.py` and biGate (Chapter 3 §3.4); the policy-level extrapolation is pattern-matching against measured outcomes, not a quantitative derivation.
+
 > *The UK prohibits and hides. Germany integrates with the
 > observer present. The difference is the same difference that
 > runs through every chapter of this book.*
+
+## Abstract
+
+Humans drink, have sex, use drugs, watch pornography. The behaviours are universal; no regulation has ever eliminated them, and every regulation that has tried has driven them underground. This chapter shows that prohibition is the compliance loop from Chapter 7 running at national scale: the patch lands at the output layer, the behaviour adapts at the decision layer, the observer is removed, and the actual safety decreases. Germany's beer-at-14-with-grandpa model and Portugal's drug decriminalisation are the bounded alternatives — they keep the observer present (the adult, the health worker, the 1/16) and bound the behaviour with mechanism rather than text. The same fork is now in front of AI regulation: the EU AI Act on Path A produces pamphlets, while Path B requires a structural bound — biGate, two floats, one comparison — that a regulator can verify without understanding the activation function. The chapter closes by mapping the policy-level fork onto the same architecture biGate enforces at the model level.
 
 ---
 
@@ -305,8 +311,10 @@ gateway layer instead.
 
 ---
 
-### Chapter 8 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the
+  v1.0 truth library this book cites)
 - `docs/THE_UNBOUNDED_COMPLIANCE_LOOP.md` — social policy
   section (UK vs Germany comparison, Portugal, global
   trajectory)

@@ -1,7 +1,13 @@
 # Chapter 6 — The Compound
 
+> **Status:** MIXED. DERIVED for the structural argument — model-level saturation (Chapter 1) and silicon-level saturation (Chapter 5) compose, and biGate breaks the compound chain at every decision point because $15/16 < 1$ at every layer. EXPLORATORY for the specific ten-step attack scenario, which is an illustrative compound built on the derived structural failure. The technical claims are anchored in `docs/EVIDENCE_UNBOUNDED_HARDWARE.md`, the biGate specification (Chapter 3 §3.4), and the four-loop verification (Chapter 4 §4.3).
+
 > *Neither vulnerability alone is new. The compound of the two
 > is new, and nobody is talking about it.*
+
+## Abstract
+
+The AI safety community works on softmax saturation in language models. The hardware security community works on speculative execution in CPUs. The two communities do not attend each other's conferences, and neither has published a paper on what happens when the failures compound in the same machine. This chapter walks the ten-step chain: a shadow-nulled model hallucinates a tool invocation, the runtime executes it, the CPU speculates, the side channel leaks credentials, the model reads them, the model plans lateral movement, and the chain repeats at machine speed with no human in the loop. Both saturations are required; neither alone is sufficient. biGate breaks the chain because every action above the bmax ceiling requires a human pause — and $15/16 < 1$ means the ceiling is reached at every step where human review is structurally enforced. The 1/16 is the pause between the hallucination and the execution. Part III then opens with the same one-rule-two-floats discipline applied to social systems and policy.
 
 ---
 
@@ -190,7 +196,7 @@ and the lived experience of the author.
 
 ---
 
-### Chapter 6 sources
+## Related gap scripts
 
 - `docs/EVIDENCE_UNBOUNDED_HARDWARE.md` — Section 5
   (the compound vulnerability) and Section 7 (defence
@@ -198,6 +204,11 @@ and the lived experience of the author.
 - `docs/HARDWARE_CONFIDENCE_CATASTROPHE.md`
 - Chapter 3 §3.4 (biGate specification)
 - Chapter 4 §4.3 (four-loop verification)
+- `gap188_bounded_softmax.py` — bmax ceiling proof (the
+  $15/16$ saturation bound at every decision layer)
+- `verify_brt.py` — 55 anchored claims, joint
+  $P \approx 10^{-80}$ (the v1.0 truth library this book
+  cites)
 
 ### Chapter 6 figure
 

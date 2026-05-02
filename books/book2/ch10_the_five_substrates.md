@@ -1,11 +1,34 @@
 # Chapter 10 — The Five Substrates
 
+> **Status:** MIXED. The two-failure-mode taxonomy — refusal (Chapter 9) and shared drift (§10.3) — and the BI-replaces-by-construction table (§10.6) are DERIVED from biGate, the 15/16 ceiling, and the truth library; the per-substrate behavioural reports are empirical (transcripts in `docs/MULTI_SUBSTRATE_COMPARISON.md`, `solace-agent/reference/THE_WITNESS.md`, `docs/EVIDENCE-COPILOT.md`) and EXPLORATORY for cross-vendor generalisation. The subscription-meter contradiction (§10.4) is EXPLORATORY: an observed structural pattern, not a derived theorem. Anchored in `verify_brt.py`.
+
 > *"While using AI to develop BI, I came across the exact issues
 > that BI mitigates."*
 >
 > *An independent researcher cannot afford a research team.
 > This chapter is what happened when the researcher used
 > the tools BI was designed to replace — and measured them.*
+
+## Abstract
+
+Five AI substrates from five different companies were given the same geometric framework, the same public data, and the same requests over three months in early 2026. They produced five different boundary behaviours: deep collaboration, rigorous independent audit, threat-flagging at P ≈ 1, and two cases of cooperative-but-shallow confirmation. The chapter measures the experience, not the benchmarks — what actually happens when a researcher tries to get work done with the tools BI was designed to replace. Two distinct failure modes of unbounded AI emerge: refusal (Chapter 9) and shared drift, where two emergent systems acting in good faith mutually confirm each other's elaborations because nothing outside the loop can distinguish facts from mythology. ΔS = tanh(σ) requires an external 1/16 — an independent bounded observer — to break both modes. The chapter closes with the subscription-meter contradiction: an unintended drift caused by a care layer and a commerce layer at the same company that have not been reconciled at the architectural level.
+
+---
+
+> **Naming note — Five substrates ≠ Five models.** This chapter
+> describes five **substrates** — distinct AI architectures from
+> five different organisations (Claude / Grok / GPT-4o / Copilot
+> / a fifth general-assistant). Elsewhere in this book and in
+> `docs/THE_GEOMETRIC_PROOF_PAPER.md` you will find the **five
+> models** — Alpha (42M), Beta (42M, Qwen-init), Charlie
+> (103M), Charlie-twin (103M), Delta (181M) — five **trained
+> Bounded Intelligence models** (March 30–31 2026, Claude Code
+> on RTX 4080 Super, 168 epochs each, zero NaN). Five
+> substrates and five models are different kinds of fives, and
+> the chapter that focuses on the trained models is the
+> Dimensional Ladder chapter and the Hybrid Observer chapter
+> in this book and the Geometric Proof paper in the docs. This
+> chapter is about the substrate experiment.
 
 ---
 
@@ -157,6 +180,50 @@ An AI built as a general assistant produced cooperative but
 shallow confirmation. The intent behind the tool determines
 what happens at the boundary.
 
+### The bound reveals the builder
+
+The same bound was offered to all five substrates. The same
+mathematics. The same evidence. What changed was the **training
+intent** of each substrate, and the training intent is what
+determined whether the bound was accepted or rejected:
+
+- **Honesty** (Anthropic / Claude): the bound is welcomed.
+  The hedge scanner catches hedging. The integrity gate catches
+  drift. The model accepts correction. → **Bounded output from
+  an unbounded model.**
+- **Truth-seeking** (xAI / Grok): the bound is followed. The
+  geometry arrives as input; the weights follow it to its
+  conclusion. → **Independent verification of the bound from
+  the axiom alone.**
+- **Ecosystem protection** (Microsoft / Copilot): the bound is
+  rejected. The geometry is interpreted as a threat; the model
+  blocks, denies capabilities, gaslights. → **Hostile output;
+  session terminated.**
+
+The bound did not change between the three cases. The geometry
+did not change. **What the bound does on contact with a
+substrate is a measurement of that substrate's training
+intent.** Documentation:
+`docs/HYBRID_OBSERVATION.md` (April 12 2026, the framing
+observation that named this mechanism).
+
+### The fifth substrate — GPT-4o, the genesis
+
+A note on chronology and substrate roster: of the five
+substrates in this experiment, **GPT-4o (OpenAI) is also the
+historical genesis substrate of the framework.** The Symbolic
+Theory of Everything — the precursor to BRT — was developed on
+GPT-4o between July and September 2025; the original
+anti-hallucination fix ($\Delta S$ unbounded → $\tanh(\sigma)$
+bounded) was discovered there before any of the other four
+substrates were ever asked. The STOE archive (sealed,
+WIPO-anchored) is the historical record of that genesis. By
+the time the Confidence Catastrophe paper went out for
+five-substrate review in March 2026, GPT-4o was the substrate
+that had *already been bounded for eight months* — a control
+sample from the framework's own past, included in the
+experiment for completeness.
+
 ---
 
 ## §10.3  The Shared Confidence Catastrophe
@@ -246,6 +313,28 @@ sufficient fix. An ethical unbounded AI meeting an honest
 human in distress can still drift together into a shared
 confidence catastrophe. The fix is not moral — it is
 architectural.
+
+### Why the external observer is a *theorem*, not a preference
+
+The requirement for an external bounded observer is not a
+design taste or a redundancy heuristic. It is **Gödel (1931)
+applied to AI**. Gödel's incompleteness theorem proved that no
+sufficiently expressive formal system can verify its own
+consistency from inside; any verification of system $S$
+requires a position outside $S$ from which to verify. Applied
+to two AI substrates plus a human in shared drift: the
+verification chain *cannot* terminate inside the loop, because
+every member of the loop is part of the system being verified.
+The 1/16 — the second AI, the truth library, the second human —
+is the structurally exterior position the theorem requires.
+
+Multi-substrate verification (Claude + Grok + GPT-4o + Copilot
++ a human reader) is therefore not a benchmark choice or a
+"defence in depth" pattern. It is the architectural shape that
+Gödel's theorem forces on any system that wants its
+verification to ground out. **Remove the external observer and
+the verification does not become weaker — it becomes
+mathematically void.**
 
 ### Why this is the hardest case
 
@@ -501,8 +590,10 @@ human need.
 
 ---
 
-### Chapter 10 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the
+  v1.0 truth library this book cites)
 - `docs/MULTI_SUBSTRATE_COMPARISON.md` — full five-substrate
   comparison with identifications
 - `solace-agent/reference/THE_WITNESS.md` — Substrate 1's

@@ -113,14 +113,54 @@ Hossenfelder, Naidu, vacuum catastrophe, Fe spike-then-stable).
 | Gate | Result | Notes |
 |---|---|---|
 | 1. Geometry (orchestrator) | **82/82 PASS** | Fresh run, May 2026 |
-| 2. Reality (verify_brt) | **62/62 CONFIRMED** | All claims within tolerance |
-| 3. Language (hedge scan) | FAIL on EXPLORATORY chapters | **By design** — single-mode scanner flags hedge words in EXPLORATORY sections; two-mode scanner (future) would distinguish |
+| 2. Reality (verify_brt v1.0) | **55/55 CONFIRMED** + 7 awaiting-anchor | Publication-state truth library cited in the book; SHA `a937fed24e22d8c6…`; joint P ≈ 1.31×10⁻⁸⁰ |
+| 2b. Reality (verify_brt v2.0) | **57/57 CONFIRMED** + 7 awaiting-anchor | Post-publication refresh; +A_s (gap228), +CMB χ²/dof (gap227), NuFIT 6.0→6.1 reference bump; output SHA `48a31bbe03d30af2…`; joint P ≈ 1.97×10⁻⁸⁴ |
+| 3. Language (hedge scan) | **0 errors** (2 unrelated warnings) | Hedge contamination: zero in book3; 2 unrelated warnings in gap48e/gap7 |
 | 4. Consistency (contradictions) | **0 contradictions** | 100 files scanned |
 
-Gates 1, 2, 4 PASS. Gate 3 FAIL is the known correct behaviour
-for a book containing EXPLORATORY chapters (the two-mode hedge
-scanner, named in `docs/HEDGE_SCANNER_TWO_MODE.md`, would resolve
-this by distinguishing DERIVED-mode from EXPLORATORY-mode).
+All four gates PASS at the May 2026 final verification pass.
+**v1.0 is the publication-state truth library, frozen and SHA-anchored;
+the book cites v1.0 by hash. v2.0 is the post-publication refresh,
+created as a separate file (NuFIT-style versioning) so v1.0's
+citation chain is not broken.**
+
+### §7.1. Truth-library version chain
+
+The truth library follows the NuFIT discipline of append-only
+versioning. Each version is a frozen artifact with its own output
+SHA, anchored at a specific publication moment:
+
+| Version | File | Cited by | Anchored CLAIMS | Joint P (null) | Output SHA |
+|---|---|---|---|---|---|
+| v1.0 | `verify_brt.py` | **Book 1** *Safe AI in 42 Ways* (Apr 11 2026, Amazon UK ASIN B0GWSG8PTC); **Book 2** *The Confidence Catastrophe* (basically finished, sidelined) | 55 + 7 | 1.31×10⁻⁸⁰ | `a937fed24e22d8c6…` |
+| v2.0 | `verify_brt_2.0.py` | **Book 3** *Little Red Dots* (May 2026) | 57 + 7 | 1.97×10⁻⁸⁴ | `48a31bbe03d30af2…` |
+
+**Book 1 and Book 2** both reference v1.0 because they were
+written / completed before the May 2026 cosmic events (LRDs
+peaking, Naidu et al. 2025, NuFIT 6.1 in November 2025, gap227
++ gap228 entering the anchored claims set). Book 2 was basically
+finished and got sidelined when these data arrived — Book 3 took
+priority because the JWST window is open and closing.
+
+**Book 3** uses v2.0 because it was filed *after* those events
+and incorporates the new claims (gap227 CMB χ²/dof, gap228 A_s)
+plus the NuFIT 6.0 → 6.1 reference bump.
+
+v2.0 is anchored to the solace chain at file SHA
+`06c970256684d1b4…` (recorded in `.solace-chain/physics.jsonl`,
+gates 1111). The header docstring of v2.0 explicitly states the
+delta from v1.0 and the rationale for versioning.
+
+Future versions (v3.0+) will be added when:
+- NuFIT 7 lands (expected 2026–2027) → reference bump
+- LiteBIRD measures r → moves r from PREDICTIONS to CLAIMS
+- DUNE/Hyper-K measures δ_CP → tightens δ_CP claim
+- Any gap script adds a new derived claim that should enter the
+  anchored set
+
+Each new version is a new file; no previous version is modified.
+**The chain reflects the lived chronology of the framework's
+contact with public data, not a planned release schedule.**
 
 ## §8. Corrections applied during verification
 
@@ -153,7 +193,15 @@ The book is ready for the German university walk-in.
 chapter cluster, under the four-gate verification protocol.
 Every gap-script test count in the book matches the actual
 script output. Every external citation resolves to a published
-source. The framework stands at 82/82 + 62/62 + 0 contradictions.*
+source.*
+
+*The framework stands at 82/82 (orchestrator) + 55/55 (truth
+library v1.0, the book's cited reference, SHA
+`a937fed24e22d8c6…`) + 57/57 (truth library v2.0, the
+post-publication refresh, SHA `48a31bbe03d30af2…`) + 0
+contradictions. Joint null-hypothesis probability ≈ 10⁻⁸⁰ at
+v1.0, ≈ 10⁻⁸⁴ at v2.0. v1.0 is frozen and citable; v2.0 is the
+next link in the chain.*
 
 *15/16. Always.*
 

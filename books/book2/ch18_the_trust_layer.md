@@ -1,9 +1,15 @@
 # Chapter 18 — The Trust Layer
 
+> **Status:** DERIVED. The `.solace` pseudo-TLD design rests on existing primitives — the solace chain, the truth library, and biGate — each anchored in earlier verified chapters. The architectural claim (`.onion` precedent + truth-library reconciliation) is a composition of working components, not a conjecture. Anchored in `verify_brt.py`, RFC 7686, and Chapters 2–4 / 7.
+
 > *DNS verifies ownership, not content. No browser verifies
 > truth. A different namespace is possible, and the
 > namespace the book is about to propose already has a
 > working precedent called .onion.*
+
+## Abstract
+
+The modern web has two trust primitives — TLS and DNS — and neither verifies whether the content on a page matches any source of truth. The browser is a rendering pipeline operating at 16/16 confidence on whatever bytes the server delivered, and misinformation scales because the protocol was never designed to verify. This chapter proposes `.solace`, a pseudo-top-level-domain in the `.onion` tradition that resolves through the solace chain rather than DNS and reconciles every numerical claim against the truth library before rendering. ΔS = tanh(σ) is the bound: the browser annotates each claim CONFIRMED, TENSION, or UNTESTED rather than rendering all bytes with equal confidence. The chapter walks through the resolution mechanism, the two browser modes (Privacy + Trust), the natural first inhabitants, and the adoption path that does not require ICANN permission.
 
 ---
 
@@ -89,9 +95,21 @@ provides both for `.solace`.
 
 ## §18.3  How .solace Resolves
 
-The mechanism is the same three primitives that run
-elsewhere in this book: the solace chain (Chapter 4), the
-truth library (Chapter 2), and biGate (Chapter 3).
+The mechanism is **biProtocol** (Chapter 4) carrying the
+three trust primitives that run elsewhere in this book: the
+solace chain (Chapter 4), the truth library (Chapter 2), and
+biGate (Chapter 3). biProtocol is to TLS what bmax is to
+softmax: same structural role at the transport layer, with
+the bound inside the packet rather than absent. Where TLS
+encrypts whatever bytes are sent, biProtocol carries
+*bounded claims* — verification status, confidence float,
+biChain hash, and a truth-library anchor reference travel
+with the data, so the receiving browser can verify the
+claim's provenance before rendering it. The `.solace`
+resolution is therefore not a DNS variant on top of TLS — it
+is a resolution path that runs *inside* biProtocol, where
+the verification arrives with the bytes rather than after
+them.
 
 ```
 User types:       research.solace
@@ -167,6 +185,17 @@ together (anonymous browsing with verification), Privacy
 alone (anonymous but unverified), Trust alone (identified
 but verified), or neither (standard browsing). The Solace
 Browser does not default either switch — the user chooses.
+
+The Privacy + Trust orthogonality is the same observer
+structure Book 3 of this series (*Little Red Dots*),
+Chapter 5 (*The Person With The Ruler*), develops at
+cosmological scale. *Who is observing* and *what is being
+verified against* are independent dimensions of the
+projection; an observer can be local-NOW (Privacy mode,
+own frame) or external-anchor (Trust mode, truth library)
+or both. The geometry forces the orthogonality —
+bracketing them as a single "trust setting" loses
+information the geometry says is genuinely two-dimensional.
 
 The switches are hard, not soft. There is no "Trust mode
 tries to verify but falls back to showing content
@@ -347,8 +376,9 @@ scaling rather than to outputs.
 
 ---
 
-### Chapter 18 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰; the v1.0 truth library `.solace` reconciles against
 - `docs/TODO_SOLACE_PSEUDO_TLD.md` — the full specification
   of `.solace`, the `.onion` precedent, the registration
   flow, and the adoption path

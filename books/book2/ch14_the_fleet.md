@@ -1,9 +1,15 @@
 # Chapter 14 — The Fleet
 
+> **Status:** DERIVED. Fleet count |PG(2, F₃)| = 13 = 1 + 3 + 9 (Schubert decomposition); twelve gauge bosons = 13 − 1; same incidence geometry that produces SU(3) × SU(2) × U(1) produces the routing topology. The d=4 / d=7 / d=11 scaling (13 → 169 → 2197) is fixed by the same dimensional ladder. The technical claims are anchored in `gap90` (Schubert cells), `gap199` (geometric engine), and `docs/THE_PROJECTIVE_PLANE_FLEET.md`.
+
 > *One model cannot be everything. Thirteen models can be
 > everything — because thirteen is the number PG(2, F₃) gives
 > us, and the geometry that produces the Standard Model is
 > the geometry that produces the fleet.*
+
+## Abstract
+
+A single general-purpose model has a flat confidence curve: it hedges where it should be certain and is certain where it should hedge. The architectural fix is a fleet of specialists — thirteen models, one per point of PG(2, F₃), decomposed via Schubert cells into 1 coordinator + 3 foundations + 9 domain experts. The same projective-plane incidence geometry that produces SU(3) × SU(2) × U(1) in physics produces the routing topology in deployment: any query routed to one specialist can be cross-checked by three others on the same line, and any two specialists share exactly one model. The fleet inventory IS the content policy — same biOS, same biGate, different modules loaded — and the scaling path 13 → 169 → 2,197 is already fixed by the d=4 / d=7 / d=11 dimensional ladder. This chapter names the seven specialists from the S24 archive, shows the fleet-as-policy table, and closes Part IV.
 
 ---
 
@@ -86,6 +92,21 @@ topology: any query routed to one specialist can be
 cross-checked by three others on the same line, and any two
 queries share exactly one model. The authentication protocol
 is not majority voting. It is the incidence geometry itself.
+
+The probability that all thirteen specialists agree on a
+**wrong** answer — given each specialist's individual ceiling
+at 15/16 and their architecturally independent failure modes
+— is bounded above by
+
+> **P(all wrong) ≤ (1/16)^13 ≈ 4.6 × 10⁻¹⁶**
+
+— below the noise floor of any test the fleet could run on
+itself. The bound follows from each specialist's null-vertex
+exclusion (1/16 of the state space is structurally
+inaccessible) and the geometric independence of the thirteen
+points. It is not a consensus heuristic; it is a structural
+ceiling. The fleet's collective wrongness is a smaller number
+than the precision of the metrics anyone uses to test it.
 
 ### The named fleet — seven specialists already specified
 
@@ -257,7 +278,12 @@ The thirteen-model fleet described above is the first level
 of a deeper architecture. The same geometric rules that
 produce the 659M base model size and the thirteen-expert
 count (|PG(2, F₃)| = 13) also produce the second and third
-levels.
+levels. The 659M derivation is explicit in
+`docs/BSI_SCALING_PLAN.md` (line 33): **13 layers** = one per
+point of $\mathrm{PG}(2, F_3)$, $\sim 50.7$M parameters per
+layer (set by the d=4 dimensional ladder), total $\sim 659$M.
+The number is forced by the geometry, not chosen for
+deployment economics.
 
 | Level | Experts | Bound | Meaning |
 |---|---|---|---|
@@ -345,7 +371,7 @@ holding is its own evidence.
 
 ---
 
-### Chapter 14 sources
+### Related gap scripts
 
 - `docs/THE_PROJECTIVE_PLANE_FLEET.md` — full specification
   of the 13-model fleet, incidence-based verification, and

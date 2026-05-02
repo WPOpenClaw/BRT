@@ -129,22 +129,79 @@ spontaneously created at the horizon," but the bounded
 oscillator at saturation relaxing through the transition
 surface.
 
-The radiation rate is bounded by the gradient at the horizon:
+### The central formula — P ∝ sech²(σ_H)
 
-> **Power_radiated = -(∂σ/∂t) · sech²(σ) · A_horizon**
+The radiation rate at the horizon is determined by the bounded
+oscillator's gradient at the horizon's saturation parameter
+σ_H:
 
-The factor sech²(σ) at saturation is small but never zero
-outside the null vertex. So the radiation rate is finite and
-positive — there is always some coherence leaking out, but the
-rate is bounded by sech²(σ).
+> **P(σ_H) = -(∂σ/∂t) · sech²(σ_H) · A_horizon**
 
-This recovers Hawking's temperature formula at leading order
-(the standard T ∝ ℏ c³ / (G M) scaling) but corrects it at
-the boundary of validity: the radiation rate is bounded above
-by the saturation gradient, so **black holes cannot evaporate
-faster than the bounded oscillator allows**. There is no
-infinite-temperature evaporation of micro-black-holes; the
-maximum radiation rate is finite and set by sech²(σ_max).
+Or, writing the σ_H-dependence as the dominant factor and
+absorbing the rest into a geometric prefactor:
+
+> **P(σ_H) ∝ sech²(σ_H)**
+
+This is the central formula of this chapter, and it has three
+properties that distinguish it from mainstream Hawking
+evaporation:
+
+1. **Finite at saturation.** Even at σ_H → ∞ (deep saturation),
+   sech²(σ_H) > 0 outside the null-vertex measure-zero point.
+   Power never blows up; there is no UV catastrophe at the
+   horizon.
+
+2. **Self-limiting.** As mass leaves the black hole, σ_H
+   decreases (the interior is less saturated), but P also
+   decreases because σ_H moves *away* from saturation only
+   slightly while sech² remains a smooth bounded function. The
+   rate auto-regulates — radiation slows as the black hole
+   shrinks.
+
+3. **Bounded ceiling.** The maximum value of sech²(σ) is sech²(0)
+   = 1, set when the geometry is at its full kinetic capacity.
+   Even in the most extreme regime, P cannot exceed this
+   geometric ceiling. A "Planck-scale micro-black-hole" with
+   σ_H near zero radiates at finite power, not infinite.
+
+### Why this matters: no infinite evaporation
+
+Mainstream Hawking evaporation gives T_H ∝ 1/M, which means as
+M shrinks, T_H rises, which means radiation accelerates, which
+means M shrinks faster, which means T_H rises faster — a runaway
+that ends with the black hole evaporating in a final burst of
+arbitrarily high-energy quanta in the limit. This is the
+"Planck-scale endgame" problem: standard Hawking has no
+mechanism to stop, and the final moments of evaporation involve
+energies above the Planck scale where the calculation itself
+breaks down.
+
+In BRT, **the runaway does not happen**. The sech²(σ_H) factor
+is a smooth, bounded function for all finite σ_H. As the black
+hole loses mass:
+
+- σ_H decreases (interior less saturated)
+- sech²(σ_H) **smoothly approaches its maximum 1** (at σ_H = 0)
+- P approaches a finite ceiling, not an infinity
+- Below some threshold, the "black hole" is no longer
+  saturated enough to count as one — the geometry returns to
+  its un-saturated form and radiation stops because there is
+  no longer a saturation gradient to leak
+
+The radiation is **finite, self-limiting, and naturally
+terminating**. There is no final-burst Planck explosion; there
+is no information catastrophe at the endpoint; there is no need
+to invoke quantum gravity beyond the bounded geometry to handle
+the late stages.
+
+This recovers Hawking's temperature formula at leading order —
+the T ∝ ℏ c³ / (G M) scaling holds in the slow-radiation regime
+— but **corrects the runaway** at the late-evolution boundary
+of validity. Black holes cannot evaporate faster than the
+bounded oscillator allows. The maximum radiation rate is set by
+sech²(0) = 1; the minimum is set by the residual gradient on
+the saturation plateau; everything in between is what Hawking
+radiation actually looks like in a bounded geometry.
 
 ## §4. The area law — S = A/4 from sech² localization
 

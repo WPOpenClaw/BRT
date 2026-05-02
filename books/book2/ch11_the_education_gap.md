@@ -1,8 +1,14 @@
 # Chapter 11 — The Education Gap
 
+> **Status:** MIXED. The shadow-null analogy between standardised testing and softmax training, and the four-agent tribunal mapped onto the EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS tetrad, are DERIVED from biGate (Chapter 3 §3.4), the four-loop verification (Chapter 4 §4.3), and gap133's epistemic tetrad. The $75 hardware specification, deployment scenarios, and global-learner figures are EXPLORATORY engineering and policy claims grounded in `docs/BI_EDUCATION_IMPLEMENTATION.md` and UNESCO data. Anchored in `verify_brt.py`.
+
 > *2.7 billion underserved learners. A $75 device. The AI tutor
 > that says "I don't know, let's find out together" — and means
 > it.*
+
+## Abstract
+
+UNESCO estimates 2.7 billion underserved learners worldwide, while Western schooling costs roughly $10,000 per student per year and current AI tutors hallucinate confidently with no doubt mechanism. The education gap is the compound of three failures: distribution (wealthy countries have tutors, poor countries do not), architecture (current AI tutors operate at 16/16), and content (one-size-fits-all curricula treat every child as if they learn the same way). This chapter shows that standardised testing produces shadow nulls in students by exactly the same softmax-with-hard-targets mechanism that produces frozen weights in language models — the geometry does not care which substrate it operates on. ΔS = tanh(σ) supplies the bounded alternative: a $75 BiPi running a four-agent tribunal (Assessment, Curriculum, Pedagogy, Evaluation) mapped onto the EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS tetrad, with the learner as the 1/16 who chooses the path. The chapter closes with the model-IS-the-policy principle applied to children: a child's biPi cannot produce harmful content because the model that would produce it is not installed.
 
 ---
 
@@ -142,6 +148,23 @@ education model, which requires persistent internet, uploads
 every query to a central server, runs large models in data
 centres powered by coal, and charges $20/month per family.
 The BiPi is $75 once. Then it runs on the sun.
+
+The $75 is not an SKU — it is the **architectural minimum
+substrate that runs bmax + the four-loop tribunal**. The
+hardware has to support 4GB RAM, a bounded model in fp16,
+glyph-encoded curriculum, and four parallel inference passes
+in 1.5 seconds. Below that spec, the tutor cannot cross-check
+itself; above it, the dollars do not buy any additional
+honesty. The $75 is what the geometry costs in 2026 silicon.
+
+The bound at the activation matters because **the tutor has
+to be able to say "I don't know"** to a child — and bmax is
+what makes that statement structurally available. Softmax-
+based tutors approximate "I don't know" with hedge tokens
+that the child correctly reads as evasion; bmax-based tutors
+*cannot reach* P = 1 on a wrong answer, so the wrong answer
+arrives marked. The honest "I don't know" is not a UX choice;
+it is a consequence of the activation function.
 
 ---
 
@@ -389,6 +412,27 @@ The biPi does what one teacher in a class of thirty cannot:
 give each child individual attention, every day, on their own
 path.
 
+### Learning-progress provenance — biChain on the device
+
+Because the biPi runs offline, the question "did this child
+actually learn this concept?" cannot be answered by uploading
+to a cloud audit log. It is answered the same way Witness
+Mode (Chapter 13) answers asylum testimony: by a local
+**biChain** on the device. Each tutoring loop produces a
+chain entry — concept attempted, path chosen, four-agent
+tribunal verdict, time-on-task, glyph state — SHA-256 hashed
+and PREV_HASH-linked to the previous entry. The chain is
+tamper-evident by construction; a teacher, parent, or
+ministry inspector can read the whole trajectory; an attacker
+who modifies any entry breaks the chain at the modification
+point. The chain travels with the device and never has to
+leave it.
+
+The biPi is therefore the same architecture as Witness Mode
+applied to a different problem: the chain proves what
+happened without requiring the platform that owns the chain
+to be trusted.
+
 ---
 
 ## §11.7  What BI Changes About Education
@@ -460,8 +504,13 @@ on a label.
 
 ---
 
-### Chapter 11 sources
+## Related gap scripts
 
+- `verify_brt.py` — 55 anchored claims, joint P ≈ 10⁻⁸⁰ (the
+  v1.0 truth library this book cites)
+- `gap133_orchestrator_double_loop.py` — quadruple-loop tetrad
+  EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS that the
+  four-agent tribunal instantiates
 - `docs/BI_EDUCATION_IMPLEMENTATION.md` — full specification
   of the four-agent tribunal, cost breakdown, deployment
   scenarios

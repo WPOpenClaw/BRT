@@ -1,6 +1,12 @@
 # Chapter 13 — The Witness Problem
 
+> **Status:** DERIVED. The tamper-evident chain (SHA-256 + PREV_HASH) is the same solace chain used in biWall and biPay; the d=11 authority gate is the consent mechanism. The technical claims are anchored in `scripts/solace.py` (verify-chain), `docs/WITNESS_MODE.md`, and the d=11 dimensional authority structure of Chapter 4.
+
 > *The family does not cross the ocean. The evidence does.*
+
+## Abstract
+
+Asylum is not blocked by persecution. It is blocked by proof. The current system spends £8 billion a year interdicting boats after people have already chosen to risk their lives, because the only way to bring tamper-evident testimony across a border is to cross the border in person. Witness Mode replaces the boat with a phone. A solace-chained recording — SHA-256 hashed, PREV_HASH-linked, consent-by-silence by construction — lets evidence travel without requiring its author to. The same chain serves biWitness (asylum), biIP (invention), and biVoice (training-data provenance) because the chain does not know what it is recording: it only knows that ΔS = tanh(σ) bounds the state and the d=11 authority gate guards the user's tap. This chapter walks through the seven-step mechanism, the £8B-vs-£20K cost reckoning, and how three legal lenses share one geometric chain.
 
 ---
 
@@ -194,6 +200,17 @@ to an unaccountable server is not a witness tool. It is a
 surveillance tool. Witness Mode is the opposite by
 construction.
 
+The deeper geometric point — that consent by silence is the
+same observer-projection logic that produces cosmological
+temporal projection — is developed in Book 3 of this series
+(*Little Red Dots*), Chapter 5 (*The Person With The Ruler*).
+Witness Mode's "the witness's tap is the only signal that
+crosses the boundary" and Book 3's "ΔT(z) = 0 at the local
+NOW" are the same mechanism at different scales: an observer
+defines what crosses out of their own frame, and what is not
+volunteered does not project. The asylum chain is the
+cosmological field equation applied at human scale.
+
 ---
 
 ## §13.5  biWitness, biIP, biVoice — Three Lenses, One Chain
@@ -356,7 +373,7 @@ boundaries, the observer at the intersection.
 
 ---
 
-### Chapter 13 sources
+### Related gap scripts
 
 - `docs/WITNESS_MODE.md` — full specification of Witness
   Mode, the seven-step mechanism, consent-by-silence design,

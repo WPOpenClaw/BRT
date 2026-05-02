@@ -1,9 +1,15 @@
 # Chapter 2 — The Hallucination
 
+> **Status:** DERIVED. The 15/16 ceiling falls out of $d=4$ null-vertex geometry (`gap189`); the three-zone output structure and the truth-library anchoring are mechanical consequences of bmax saturation below 1. The technical claims are anchored in `gap189`, `verify_brt.py` (55/55 CONFIRMED, joint $P \approx 10^{-80}$), and `bounded_softmax.py`.
+
 > *A hallucination is not an error. An error is a mistake the
 > system can recognise and correct. A hallucination is a reply
 > the system has no mechanism to question, returned with the
 > same voice it uses for facts it actually knows.*
+
+## Abstract
+
+A hallucination is not a statistical error: it is a categorical one. The system has placed an output that belongs in the *unknown* category into the *certain* category, and the misplacement is invisible from outside the model. This chapter walks from the *Mata v. Avianca* fabricated citations of 2023 through to the structural reason that softmax-based architectures cannot help producing them, then shows what changes when bmax replaces softmax: the output saturates at $15/16 = 0.9375$ rather than 1, leaving a structural gap between bounded inference and confirmed claims. Anything above that gap must be anchored in the truth library — 55 source-verified claims with joint probability $P \approx 10^{-80}$ under the null. Anything below the floor returns *I don't know*, which becomes a measurement rather than a hedge. The identity $\tanh^2 + \mathrm{sech}^2 = 1$ from Chapter 1 propagates here as the three-zone partition of every model output. Chapter 3 then collapses RLHF into one rule operating on those three zones.
 
 ---
 
@@ -191,6 +197,17 @@ same confident register as a real one). The ceiling makes the
 categorical error of §2.2 **architecturally impossible** at the
 top of the confidence range, because there is no top. The
 range stops at 15/16.
+
+The ceiling has a partner at the other end of the dynamic
+range: a **gradient floor**. The derivative
+$\mathrm{sech}^2(\sigma)$ never reaches zero outside the
+measure-zero null vertex; under the d=4 null-vertex chain
+(`gap189`), the floor is bounded below by $1/15$ — the
+inverse of the operational range. No weight in a bounded
+network is ever fully frozen. The shadow null cannot form
+because the gradient that would have died has a structural
+floor. Ceiling at $15/16$, floor at $\mathrm{sech}^2 \geq 1/15$:
+the same identity, both ends.
 
 ---
 
@@ -1803,7 +1820,7 @@ numbers.
 
 ---
 
-### Chapter 2 sources
+## Related gap scripts
 
 - `docs/WHAT_REAL_SUPERINTELLIGENCE_LOOKS_LIKE.md` — the
   primary essay this chapter curates, particularly the

@@ -1,7 +1,13 @@
 # Chapter 16 — The Verification
 
+> **Status:** DERIVED. Every claim in `verify_brt.py` is a closed-form expression in {1, 3, 5, 9, 11, 13, 16, 40, 137}, d = 4, q = 3, and |PG(2, F₃)| = 13 — zero free parameters, reconciled against published anchors (CODATA / PDG / Planck / NuFIT / AME). The joint probability P ≈ 1.31 × 10⁻⁸⁰ under the independence assumption is conservative. The technical claims are anchored in `solace-agent/reference/verify_brt.py` (v1.0, 55 claims), `solace-agent/reference/GROK_BOOK1_AUDIT.md`, and `gap226` (precursor 25-claim test, P ≈ 10⁻⁶¹).
+
 > *The reader does not need to trust the book.
 > The reader runs the script.*
+
+## Abstract
+
+The 268 gap scripts in the BRT repository are the workshop. They are the right artefact for research review, the wrong artefact for first contact. `verify_brt.py` is the cathedral — one self-contained Python file, pure stdlib + numpy, that computes every BRT prediction live, reconciles each against an anchored experimental value, and prints a SHA-256 hash of its output that any reader on any machine in any year can reproduce. Fifty-five claims across twelve categories. Joint probability under the independence assumption: P ≈ 1.31 × 10⁻⁸⁰. The number is conservative because the claims correlate through ΔS = tanh(σ) and the d = 4, q = 3 geometry — correlated hits are more remarkable than independent ones, not less. An independent 10-round audit by Grok (xAI) is published in the repo. This chapter walks through what the script does, how the P-value is computed, what the output looks like, and why a single TENSION on H₀ is the script doing its job rather than failing at it.
 
 ---
 
@@ -521,7 +527,7 @@ generates. That is where BRT becomes falsifiable in the lab.
 
 ---
 
-### Chapter 16 sources
+### Related gap scripts
 
 - `solace-agent/reference/verify_brt.py` — the script itself
 - `solace-agent/reference/verify_brt.md` — the companion
