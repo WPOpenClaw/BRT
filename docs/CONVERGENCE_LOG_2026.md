@@ -331,6 +331,17 @@ These are the predictions that haven't yet had their data:
   core is unaffected, but Conclusion §3 is falsified). Either
   outcome resolves the "two possibilities" open in the book's
   conclusion.
+- **LRD chemistry-uniformity test** *(NEW, May 2026)* — a
+  Stu Art unification: if every LRD is an EM-boundary black
+  hole at the same evolutionary phase (Ch09 §9.5), the
+  population should show remarkable uniformity in N/C/O/Fe
+  abundance ratios across z=4 to z=9. If mainstream is right
+  and LRDs are heterogeneous SMBHs, the chemistry should vary
+  widely. The Naidu et al. 2025 bimodal-SED finding across the
+  spectroscopic sample is an early partial confirmation of
+  uniformity. The cleaner test: cross-correlate Fe/Ni + N/C/O
+  abundances across the full LRD population. Tight clustering
+  → BRT unification. Wide spread → mainstream heterogeneity.
 
 ## §5. How this log gets updated
 

@@ -395,6 +395,71 @@ Hypothesis-mode discipline:
   is not about the scattering; it is about whether what is
   scattering is around an SMBH or around a saturation surface.
 
+## §9.5. The unification — both labels apply
+
+A sharpening introduced in the May 2026 publication-window
+review (Stu Art): the mainstream "young SMBH in dense cocoon"
+interpretation and the BRT "EM-dominated boundary structure"
+interpretation are **not in opposition**. They describe the same
+physical objects from two angles.
+
+In BRT, the universe interior is the interior of a black hole
+(Chapter 6 §5). Inside that interior, after the bounce, fermions
+emerge, gravity arrives, and **anything physically possible can
+form** — including new black holes that are themselves child
+universe seeds (Chapter 13 §6). The LRDs are exactly such
+objects: black holes that formed in the bounce era (~500 Myr
+post-bounce), still in their EM-saturation phase, with the dense
+ionized cocoon mainstream observers detect being precisely the
+EM-dominated boundary surface BRT predicts.
+
+So:
+
+- **Mainstream**: "young SMBH in dense ionized cocoon"
+- **BRT**: "black hole at bounded-oscillator saturation surface,
+  with the surface itself being the EM-dominated boundary"
+- **Same object. Same observations. Different mechanism story.**
+
+The mechanism difference is at the centre:
+
+- Mainstream: central singular BH with gravitational accretion;
+  cocoon is dense gas around it
+- BRT: no central singularity (Chapter 13 §2: g_tt = 1 - tanh(σ)
+  > 0 everywhere); the "cocoon" *is* the saturation surface
+  itself; electron scattering broadens lines because the
+  saturation surface scatters electrons by construction
+
+The TWINKLE no-variability null (§4) is consistent with the BRT
+mechanism: a saturation-surface BH does not flicker because the
+saturation surface is geometrically stable. Mainstream AGN
+flicker because their accretion has variable feeding; an EM-
+boundary BH at saturation has no feeding to vary.
+
+### The chemistry-uniformity prediction
+
+The unification makes a sharp testable prediction. If BRT is
+right and every LRD is an EM-boundary black hole at the same
+evolutionary phase, the population should show **remarkable
+chemical uniformity**: the same N/C/O/Fe ratios across z=4 to
+z=9, because they're all sampling the same boundary physics
+through the same d=4 Pascal closure (Chapter 10).
+
+If mainstream is right and LRDs are heterogeneous SMBHs at
+different evolutionary stages, the chemistry should vary widely
+depending on host environment and formation channel.
+
+The Naidu et al. 2025 *Nature* paper already notes the bimodal
+SED is "a defining characteristic of LRDs" across the
+spectroscopic sample — the population is already showing
+chemistry uniformity. The cleaner test is cross-correlation of
+Fe/Ni and N/C/O abundance ratios across the full LRD sample at
+different redshifts. If they cluster tightly (as BRT predicts),
+the unification holds. If they spread like a normal AGN
+distribution, the mainstream picture wins.
+
+This is an **active falsification window** logged in
+`docs/CONVERGENCE_LOG_2026.md` §4.
+
 ## §10. How to verify this chapter
 
 ```
