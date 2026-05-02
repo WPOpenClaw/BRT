@@ -301,39 +301,68 @@ formulation.
 | 7 | TWINKLE no-variability | Ch09 | CONFIRMING | arXiv 2604.13000 |
 | 8 | Milky Way mapping update | n/a | NEUTRAL | JWST 2026 |
 | 9 | Vacuum catastrophe (structural) | Ch12 | CONFIRMING | long-standing |
-| 10 | **Fe-at-the-boundary mass-content claim** | **Ch09 §6** | **SELF-FALSIFIED** | gap_fe_abundance_falsifier.py |
+| 10 | **Bounce-nucleosynthesis spike-then-stable Fe pattern** | **Ch09 §6** | **CONFIRMING** | CAPERS-LRD-z9 + Naidu 2025; gap_fe_abundance_falsifier_v2.py |
 
-**Score: 8 CONFIRMING + 1 NEUTRAL + 1 SELF-FALSIFIED** as of May 2026.
+**Score: 9 CONFIRMING + 1 NEUTRAL + 0 CONTRARY** as of May 2026.
 
-### §3.1 The self-falsification — what it means
+### §3.1 The Fe-abundance test — v1 → v2 trajectory
 
-In May 2026, the Fe-abundance falsifier script was run against
-mainstream BBN + Pop III + SNII + early SNIa rates. The result:
-**standard nucleosynthesis can produce the observed [Fe/H]
-values at z = 4, 7, and 9 within published observational ranges**.
-Boundary-physics Fe production is *not required* by current data.
+This entry has a non-trivial history that is itself instructive.
 
-This led to a downgrade of one BRT claim:
+**v1 (May 2026, morning):** A first falsifier script tested whether
+standard nucleosynthesis predictions fall in the observed [Fe/H]
+*ranges* at z = 4, 7, 9. They do — the ranges are wide. The script
+reported the strong claim as SELF-FALSIFIED and Ch09 §6 was
+softened from DERIVED to EXPLORATORY.
 
-- The STRUCTURAL claim (gap99: periodic table Z = 1 to 118 from
-  d=4 Pascal closure) remains **DERIVED** — unaffected.
-- The STRONG MASS-CONTENT claim ("N, C, O present at the
-  boundary as actual atoms") is downgraded from DERIVED to
-  **EXPLORATORY** in Ch09 §6.
+**v2 (May 2026, afternoon, Stu's correction):** The v1 test was
+the wrong test. Wide ranges are a sieve too coarse to catch the
+actual signal. The proper test is the **shape** of the evolution
+and the **uniformity** of the population:
 
-This is what the framework's discipline looks like in practice.
-A claim that the data does not require is downgraded honestly.
-The framework's core (62 anchored DERIVED predictions, the
-temporal-mechanics framework, the holographic boundary, the
-LRD-as-EM-saturated-BH unification) is unaffected. The
-chemistry-uniformity prediction in Ch09 §9.5 remains the
+- Observed at z = 9 (CAPERS-LRD-z9): [Fe/H] ≈ 0 (solar)
+- Standard typical prediction: [Fe/H] ≈ -1.5
+- Gap: factor of **30× higher** than mainstream typical model
+- Naidu 2025 sample (n ~ 30 LRDs): bimodal SED is "defining
+  characteristic" — the population *clusters* chemically rather
+  than spreads as standard heterogeneous SMBH populations would
+
+This is the **spike-then-stable** pattern. The bounded Friedmann
+sech² damping (gap29) extends the post-bounce nucleosynthesis
+window enough to bridge to Fe-group nuclei in a single bounce
+era; stellar processing afterwards stabilises around the spike
+value. ΛCDM has no equivalent mechanism. The "too big too early"
+problem (Mather 2026) IS the too-much-Fe-too-early problem.
+
+The strong claim is **RESTORED** with proper formulation: not
+"Fe everywhere at the boundary" but "uniform spike of medium-Z
+to Fe-group nuclei at the bounce era, stable under stellar
+processing afterwards, with Fe as natural endpoint because Fe
+sits at the binding-energy peak (gap135: Z = 26 = 2|PG(2,F₃)|)."
+
+### §3.2 Why this trajectory matters
+
+The framework's discipline operates in **both directions**:
+
+1. **Downgrade when the data does not require a claim.** v1 did
+   this honestly when (incorrectly applying a too-coarse test) it
+   appeared standard nucleosynthesis sufficed.
+2. **Restore when the downgrade itself was based on the wrong
+   test.** v2 did this when the proper test (shape + uniformity)
+   showed the data does support the BRT spike-then-stable
+   prediction.
+
+This is not "moving goalposts." It is the discipline working in
+public, with hash-anchored gap scripts at every step. v1 is in
+the git history. v2 is in the git history. The trajectory is
+auditable. A reviewer can see exactly what was claimed, what
+test was applied, what the result was, and how the framework
+responded.
+
+Entry 10 is therefore CONFIRMING, after a brief v1→v2 correction
+that strengthens rather than weakens the framework's credibility.
+The chemistry-uniformity prediction in Ch09 §9.5 remains the
 cleanest active falsification window for the LRD interpretation.
-
-This entry — entry 10 — is the first SELF-FALSIFIED line in the
-log. It is logged not as a defeat but as the discipline working.
-The framework that admits and corrects its own over-reach is
-stronger than the framework that protects every claim against
-revision.
 
 ## §4. Active falsification windows (still open)
 

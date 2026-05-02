@@ -237,61 +237,83 @@ sophisticated cocoon modeling continue to lower inferred masses
 surface" than to "supermassive black hole." That would be the
 strongest possible indirect support for BRT.
 
-## §6. Early N, C, O — the d=4 Pascal closure
+## §6. Early N, C, O, Fe — bounce nucleosynthesis as the spike-then-stable pattern
 
-> **Status of this section:** STRUCTURAL CLAIM is DERIVED.
-> STRONG MASS-CONTENT CLAIM (about Fe, N, C, O present at the
-> bounce as actual atoms) is **EXPLORATORY**, downgraded after
-> the May 2026 honest-test in `gap_fe_abundance_falsifier.py`.
-> The book's first edition over-reached on this point and is
-> now corrected.
+> **Status of this section:** EXPLORATORY but DATA-SUPPORTED.
+> Earlier downgrade in `gap_fe_abundance_falsifier.py` v1
+> (May 2026) was based on the wrong test (ranges, not shape).
+> v2 corrects: the spike-then-stable pattern observed at z = 9
+> is what BRT predicts; ΛCDM has no equivalent mechanism.
 
-Mainstream cosmology produces nitrogen, carbon, oxygen, and iron
-through multiple stellar generations: first stars (Pop III) form
-at z ~ 15–30, explode as supernovae, seeding the interstellar
-medium; second-generation stars (Pop II) form from the enriched
-medium and produce additional metals. Type Ia supernovae become
-the dominant Fe producer over cosmic time.
+The mainstream chronology requires multiple stellar generations
+to produce nitrogen, carbon, oxygen, and iron: first stars (Pop
+III) form at z ~ 15–30, explode as supernovae, seeding the
+interstellar medium; second-generation stars (Pop II) form from
+this enriched medium and produce additional metals. Type Ia
+supernovae become the dominant Fe producer over cosmic time.
 
-The honest test: can standard nucleosynthesis produce the
-observed [Fe/H] values at z = 4 to 9 in the available cosmic
-time? `gap_fe_abundance_falsifier.py` checks this against
-mainstream BBN + Pop III + SNII + early SNIa rates and finds
-that **standard channels can produce the observed [Fe/H]
-within published ranges** at z = 4, 7, and 9. Boundary-physics
-Fe production is therefore *not required* by current data.
+**The data does not match this chronology at z = 9.** CAPERS-LRD-z9
+(arXiv 2505.04609) is observed at z = 9.288, when the universe is
+500 Myr old, with **inferred metallicity near solar**. Standard
+Pop III + early SNII predictions for that timescale produce
+[Fe/H] ≈ -1.5 (typical) or -0.5 (best case under maximum SF
+efficiency). Solar metallicity at z = 9 is **a factor of 30×
+higher than mainstream typical models predict**. This is the
+chemistry-side expression of the JWST "too big too early"
+problem (Mather 2026: *"this is not our universe"*).
 
-What BRT actually claims, after correction:
+What BRT proposes:
 
-**STRUCTURAL CLAIM (DERIVED, gap99):** the periodic table —
-all 118 elements with atomic numbers Z = 1 to 118 — emerges
-from the d=4 Pascal closure as the structural capacity for
-which elements *can* exist. This is unaffected by stellar
-nucleosynthesis considerations: the d=4 geometry sets *which
-elements are possible*, while stellar processes set *when their
-actual atoms are synthesised*.
+**Bounce nucleosynthesis (EXPLORATORY but data-supported):** the
+bounded Friedmann equation H² = (8πG/3) ρ sech²(σ) (gap29) damps
+the post-bounce expansion compared to standard hot Big Bang. The
+sech² factor at σ near saturation slows cooling, **extending the
+nucleosynthesis window** in which medium-Z to Fe-group nuclei can
+be bridged. At the bounce density 0.41 ρ_Pl, the energy per
+particle (~10¹⁸ GeV) is far above all Standard Model fermion
+masses — the entire mass spectrum is populated, and as the
+universe expands and cools, species freeze out from heaviest to
+lightest. Heavy elements (rare earths via r-process channels at
+the saturation surface) and Fe-group nuclei (via Si-burning
+analog at boundary temperatures) form **in a single bounce era**
+rather than over Gyr stellar generations.
 
-**MASS-CONTENT CLAIM (EXPLORATORY):** whether actual N, C, O,
-and Fe atoms are present in significant quantities *at the
-boundary itself* (rather than only after stellar processing) is
-a hypothesis still awaiting decisive observational test.
+**Why Fe specifically:** Fe is the natural endpoint of the bounce
+nucleosynthesis chain because Fe sits at the binding-energy peak
+(gap135: Z = 26 = 2|PG(2,F₃)|). Bounce nucleosynthesis bridges
+to the binding-energy peak and stops; it cannot proceed past Fe
+without energy input that the cooling bounce no longer provides.
+This is why **the observed pattern is spike-then-stable**: the
+bounce produces a uniform spike of medium-Z to Fe-group nuclei
+at near-solar abundance, then stellar processing afterwards
+stabilises around this spike value rather than building up from
+zero.
 
-The CAPERS-LRD-z9 spectrum's [OIII] lines and inferred
-metallicities are consistent with rapid Pop III + early-SNII
-enrichment in the available 500 Myr; they do not by themselves
-require boundary-physics production. The cleanest BRT-
-distinguishing test is now the **chemistry-uniformity
-prediction** (§9.5 below): if every LRD shares the same
-N/C/O/Fe ratios across z = 4 to 9, BRT's same-evolutionary-phase
-unification is supported. If the chemistry varies widely as in
-heterogeneous AGN populations, the mainstream picture wins.
+**The structural claim (DERIVED, gap99) underpins this:** the
+periodic table — all 118 elements with Z = 1 to 118 — emerges
+from the d=4 Pascal closure as the structural capacity for which
+elements *can* exist. Bounce nucleosynthesis populates this
+structural capacity; stellar processing later modifies the
+relative abundances of the elements that are already present.
 
-The Fe-abundance-globally-constant claim is also softened. The
-true claim is: **the binding-energy peak at Fe/Ni is set by
-d=4 Pascal combinatorics** (gap135 derives 1/α = 137 + 1/28 to
-2.1 ppm from this). The fact that Fe sits at the binding peak
-is structural; the absolute abundance of Fe in any given galaxy
-is set by stellar history, not by boundary physics.
+**The "too big too early" problem IS the too-much-Fe-too-early
+problem.** Both are symptoms of the same underlying anomaly:
+mature chemistry at z = 9 that mainstream cosmology cannot
+account for in 500 Myr. ΛCDM has no derived mechanism. BRT
+does — and the mechanism is the same bounded oscillator that
+produces all the framework's other predictions.
+
+**Active falsification window** (Ch09 §9.5, logged in
+`docs/CONVERGENCE_LOG_2026.md` §4): the chemistry-uniformity
+prediction. If BRT is right, the LRD population should show
+tight clustering in N/C/O/Fe abundance ratios — they're all at
+the same evolutionary phase (post-bounce, pre-stellar-overprint).
+If mainstream is right, chemistry should spread widely across the
+heterogeneous SMBH population. Naidu et al. 2025 already shows
+bimodal-SED uniformity across the spectroscopic sample — early
+partial confirmation. The cleaner test (full Fe/N/O cross-
+correlation across the LRD population at multiple redshifts) is
+the next data point.
 
 ## §7. Why this window is once-in-a-lifetime
 

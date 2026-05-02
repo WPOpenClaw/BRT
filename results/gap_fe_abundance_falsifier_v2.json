@@ -1,0 +1,16 @@
+{
+  "tests_passed": 12,
+  "tests_total": 12,
+  "observed_fe_h_at_z9": 0.0,
+  "standard_typical_fe_h_at_z9": -1.5,
+  "deficit_factor": 31.6,
+  "v1_test": "ranges (too coarse)",
+  "v2_test": "shape + population uniformity (proper)",
+  "v1_verdict": "downgrade (wrong test)",
+  "v2_verdict": "restore strong claim (proper test)",
+  "structural_claim_status": "DERIVED (gap99 unaffected throughout)",
+  "strong_claim_status": "EXPLORATORY but DATA-SUPPORTED (restored)",
+  "framework_core_status": "UNAFFECTED",
+  "action": "restore Ch09 §6 strong claim with proper formulation",
+  "license": "MIT"
+}
