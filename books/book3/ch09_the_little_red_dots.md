@@ -51,6 +51,32 @@ derived interpretation for what we are seeing.
 This section is not interpretation. It is the published observational
 record as of May 2026.
 
+**The discovery sequence (2023–2024).** The LRD population was
+first systematically described by **Matthee et al. 2024** (*ApJ*,
+"Little Red Dots: An Abundant Population of Faint AGN at z ~ 5",
+arXiv 2306.05448), who characterised the bimodal SED and broad-Hα
+signature in JWST/NIRSpec data. **Kocevski et al. 2024** (*ApJ*,
+"Hidden Little Monsters", arXiv 2404.03576) confirmed that LRDs
+are *ubiquitous* in deep JWST surveys at z = 4–8, not rare
+anomalies. **Labbé et al. 2023** (*Nature*, "A Population of Red
+Candidate Massive Galaxies ~600 Myr after the Big Bang",
+DOI 10.1038/s41586-023-06281-4) demonstrated the "too big too
+early" mass-excess problem that LRDs share with other JWST
+high-z compact sources. Together these three papers established
+LRDs as a coherent population with derived properties — bimodal
+SED, broad lines, point-like morphology, extreme luminosity at
+small inferred sizes — that no ΛCDM galaxy-formation model
+predicted.
+
+The 2025–2026 follow-up sharpened the picture in three directions:
+the redshift frontier (Taylor et al. 2025, CAPERS-LRD-z9 at
+z = 9.288), the line-broadening mechanism (Naidu et al. 2025,
+electron scattering rather than Doppler motion), and the
+variability null (TWINKLE 2026, no flicker across 18 objects).
+This chapter takes those three follow-ups as the core data; the
+Matthee/Kocevski/Labbé sequence is the foundational discovery
+record they build on.
+
 **The defining spectral signature.** Little Red Dots have a bimodal
 spectral energy distribution: blue in the rest-frame UV, red in
 the rest-frame optical. They are spatially compact (unresolved or
@@ -504,6 +530,72 @@ distribution, the mainstream picture wins.
 This is an **active falsification window** logged in
 `docs/CONVERGENCE_LOG_2026.md` §4.
 
+## §9.6. What if they are not dots but the actual boundary?
+
+> **Status:** EXPLORATORY. This subsection takes the unification
+> in §9.5 one structural step further. It is the more radical
+> reading of the geometry that the Conclusion of the book carries
+> through to its closing.
+
+The unification in §9.5 says: mainstream's "young SMBH in dense
+cocoon" and BRT's "EM-saturation surface" describe the same
+physical objects. Both labels apply because, in BRT, the universe
+interior is the interior of a black hole (Chapter 6 §5), and
+black holes inside that interior are themselves saturation
+surfaces of the same bounded oscillator (Chapter 13 §6). The LRDs
+are objects-within-our-universe that happen to share the same
+boundary mathematics as our universe's own boundary.
+
+There is a sharper hypothesis the geometry permits but does not
+force, and that the data is actively pushing toward:
+
+> **The LRDs are not objects within our universe. They are the
+> only places where we can still see the EM→mass transition
+> surface of our universe directly, point-by-point along our past
+> light cone.**
+
+In this reading, every LRD is a *direction*, not a *thing*. The
+boundary surface is at the bounce era, ~500 Myr after the bounce.
+When we look toward redshift z ≈ 9 with JWST, we are looking back
+in cosmic time to that surface. The "compact" appearance is not
+a physical object's size — it is the transverse coherence length
+of the boundary's saturation structure, the same way that the CMB
+is "all-sky compact" because the last-scattering surface is at
+fixed look-back distance everywhere.
+
+What changes under this reading:
+
+| Observation | Object reading (§9.5) | Boundary reading (§9.6) |
+|---|---|---|
+| Compact morphology | Saturation surface ~light-week thick | Boundary's transverse coherence length |
+| Bimodal SED | Surface emission + scattered cocoon | Boundary's UV-blue and electron-red signatures |
+| No variability | Geometrically stable saturation | Boundary surface does not flicker — it is the surface |
+| Mass inference | Inflated by +1/16, then cocoon physics | Mass inference is category-mistaken — no centred mass |
+| Population redshift | Objects at the bounce era | All directions toward the bounce era |
+| Population decline by z ≈ 4 | Boundary objects fade as matter dominates | Light cone has moved past the bounce era |
+
+The boundary reading makes a stronger structural prediction: the
+LRD *number density* should follow the geometry of the past light
+cone intersecting a fixed-look-back-time surface, not the
+clustering statistics of a galaxy population. This is in principle
+testable — the angular two-point correlation function of LRDs
+should be the angular correlation function of a *surface*, not of
+a 3D distribution of objects.
+
+If that prediction holds, the LRDs are not "young SMBHs in
+cocoons." They are not even "saturation-surface black holes
+inside our universe." They are **the visible part of our
+universe's own holographic boundary**, seen at the angular and
+temporal projection where the past light cone happens to
+intersect the boundary at JWST sensitivity.
+
+This is the reading the book's Conclusion carries through. Both
+readings — the §9.5 unification and the §9.6 boundary hypothesis
+— are EXPLORATORY. The data over the next 1–3 years will
+distinguish them: if the LRD spatial statistics match a 3D
+population, §9.5 wins; if they match a 2D surface, §9.6 wins.
+Either way, the framework gains a sharp test.
+
 ## §10. How to verify this chapter
 
 ```
@@ -540,14 +632,25 @@ The cited JWST papers:
 - `gap29_bounded_friedmann.py` — bounded Friedmann
 
 External references (May 2026):
-- Naidu et al. 2025, *Nature* (DOI: 10.1038/s41586-025-09900-4) —
-  "Little red dots as young supermassive black holes in dense
-  ionized cocoons"
-- Taylor et al. 2025, *ApJ Letters* (arXiv:2505.04609) —
-  "CAPERS-LRD-z9: A Gas-enshrouded Little Red Dot Hosting a
-  Broad-line AGN at z = 9.288"
-- TWINKLE Collaboration 2026 (arXiv:2604.13000) — "How I Wonder
-  What You Are — JWST's Little Red Dots do not TWINKLE"
+- **Discovery papers (2023–2024):**
+  - Labbé et al. 2023, *Nature* (DOI 10.1038/s41586-023-06281-4) —
+    "A Population of Red Candidate Massive Galaxies ~600 Myr after
+    the Big Bang"
+  - Matthee et al. 2024, *ApJ* (arXiv:2306.05448) — "Little Red
+    Dots: An Abundant Population of Faint AGN at z ~ 5"
+  - Kocevski et al. 2024, *ApJ* (arXiv:2404.03576) — "Hidden
+    Little Monsters: Spectroscopic Identification of LRDs"
+- **Follow-up / refinement (2025–2026):**
+  - Naidu et al. 2025, *Nature* (DOI 10.1038/s41586-025-09900-4) —
+    "Little Red Dots as Young Supermassive Black Holes in Dense
+    Ionized Cocoons"
+  - Taylor et al. 2025, *ApJ Letters* (arXiv:2505.04609) —
+    "CAPERS-LRD-z9: A Gas-enshrouded Little Red Dot Hosting a
+    Broad-line AGN at z = 9.288"
+  - TWINKLE Collaboration 2026 (arXiv:2604.13000) — "How I Wonder
+    What You Are — JWST's Little Red Dots do not TWINKLE"
+- **Mainstream framing:** Mather 2026 ("this is not our universe"
+  — JWST early-universe anomalies talk, NASA Goddard symposium)
 
 ---
 
