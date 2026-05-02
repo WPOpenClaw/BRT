@@ -1,0 +1,12 @@
+{
+  "tests_passed": 12,
+  "tests_total": 12,
+  "predicted_fe_h_at_z9": -0.8239,
+  "predicted_fe_h_at_z7": -0.6047,
+  "predicted_fe_h_at_z4": -0.2007,
+  "structural_claim_status": "DERIVED (gap99 unaffected)",
+  "strong_claim_status": "EXPLORATORY (downgraded from DERIVED)",
+  "framework_core_status": "UNAFFECTED",
+  "action": "review and soften book Ch09 §6 and Ch10 §1",
+  "license": "MIT"
+}

@@ -25,7 +25,7 @@ sharpest pre-registered confirmations available in the field.
 ## Gap scripts
 
 - `gap72_schubert_mass_spectrum.py` — fermion masses from null wall
-- `gap74_ckm_geometric.py` — CKM matrix from Schubert cells (49/49)
+- `gap74_ckm_geometric.py` — CKM matrix from Schubert cells (31/31)
 - `gap87_pmns_schubert.py` — PMNS from dual cells (20/20)
 - `gap92_quantum_geometry.py` — θ₂₃ octant from cell asymmetry (26/26)
 - `gap121_theta13_schubert_bridge.py` — θ₁₃ bridge correction
