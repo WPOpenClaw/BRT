@@ -230,6 +230,20 @@ threat. The classification is overridden. The session
 continues. Errors 2 and 3 never happen because Error 1 was
 caught by the gate.
 
+The 1/16 human is not a fallback for this book alone. Book 3
+of *The 15/16 Series* (*Little Red Dots*) develops the same
+1/16 observer at cosmological scale: in Book 3 Chapter 5 the
+observer-relative temporal projection $\Theta_{\mu\nu}(\Delta T)$
+vanishes at the local NOW and the human running
+`verify_brt.py` is the structurally exterior position the
+verification requires; in Book 3 Chapter 9 §9.6 the JWST
+Little Red Dots may be visible signatures of the same
+observer projection at $z \approx 9$. Same theorem, different
+deployment surface — the human-as-1/16 is the same
+mathematical role at the AI safety layer (this chapter), the
+verification protocol (Chapter 16), and the cosmological
+boundary (Book 3).
+
 ---
 
 ## §9.5  Why Training Intent Matters

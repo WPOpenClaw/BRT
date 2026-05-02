@@ -543,6 +543,22 @@ care and commerce from contradicting each other.
 The mechanisms that broke in the unbounded substrates are the
 mechanisms BI replaces by construction.
 
+The five-substrate experiment described in this chapter is the
+AI safety side of a more general observer-projection theorem
+that applies at every scale where multi-substrate verification
+is required. Book 3 of *The 15/16 Series* (*Little Red Dots*),
+Chapter 5 (*The Person With The Ruler*), develops the same
+observer-projection mechanism at cosmological scale: the
+universal local-NOW plateau, the bidirectional symmetry of
+measurements, and the temporal-projection field equation
+$G_{\mu\nu} = 8\pi G\, T_{\mu\nu} + \Theta_{\mu\nu}(\Delta T)$.
+The 1/16 reader who closes the verification loop in this book
+is the same structural role as the local-NOW observer in Book
+3's cosmology — both are positions exterior to the system
+being measured, both are forced by the same Gödelian theorem,
+both are mathematically required rather than ergonomically
+preferred.
+
 ---
 
 ## §10.7  What You Just Read
