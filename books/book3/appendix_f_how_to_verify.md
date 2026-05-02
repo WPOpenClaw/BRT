@@ -76,7 +76,7 @@ python gap173_alpha_s_running.py         # α_s(M_Z) at 0.07σ
 
 # Chapter 4: Masses and Mixing
 python gap72_schubert_mass_spectrum.py   # mass hierarchy
-python gap74_ckm_geometric.py            # 49/49 CKM
+python gap74_ckm_geometric.py            # 31/31 CKM
 python gap92_quantum_geometry.py         # 26/26 PMNS
 python gap198_fermion_mass_nogo.py       # 53/53 uniqueness
 
