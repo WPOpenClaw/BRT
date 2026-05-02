@@ -4,12 +4,31 @@
 > This appendix lists the active predictions, their SHA-256
 > hashes, and their falsification conditions. The full registry
 > is `gap105_advance_predictions.py`.
+>
+> **A SHA-256 hash is a cryptographic fingerprint of the
+> prediction file; any change to the prediction value, the
+> filing date, or the gap-script that produced it changes the
+> hash.** This means a prediction filed in March 2026 with a
+> specific hash cannot be silently revised when the data arrives.
+> If the value moves, the hash moves with it, and the original
+> hash remains in the git history as proof of what was actually
+> claimed at the original filing date.
+>
+> For the matching record of which predictions have already been
+> **confirmed against published data**, see **Appendix A**
+> (the verification table) and `docs/CONVERGENCE_LOG_2026.md`.
 
 ## §1. The pre-registration principle
 
 A scientific framework's strength is in what it predicts before
-the data is in. BRT operationalises this by hash-anchoring every
-prediction in the gap-script registry. Each prediction is:
+the data is in. **Pre-registration prevents retrofitting and
+ensures predictions are evaluated honestly:** once a value is
+hash-anchored and committed to a public git history, it cannot
+be silently revised when the data arrives. The framework either
+matches its pre-registered value or it does not.
+
+BRT operationalises this by hash-anchoring every prediction in
+the gap-script registry. Each prediction is:
 
 1. Computed from a closed-form expression in the nine canonical
    numbers (Appendix B)
@@ -23,6 +42,11 @@ If the comparison passes, the framework gains a data point. If
 the comparison fails outside tolerance, the corresponding gap
 script is downgraded (DERIVED → EXPLORATORY) or, in extreme
 cases, the framework is broken.
+
+For the running record of which predictions have already been
+confirmed against published data, **see Appendix A** (the 62-
+claim verification table) and `docs/CONVERGENCE_LOG_2026.md`
+(the running log of post-prediction confirmations).
 
 ## §2. The active predictions registry
 
