@@ -1,0 +1,19 @@
+{
+  "tests_passed": 15,
+  "tests_total": 15,
+  "baryon_excess_pct": 6.2500,
+  "theta_at_z9_pct": 6.982422,
+  "asymptotic_theta_pct": 6.982422,
+  "capers_lrd_z9": {
+    "redshift": 9.288,
+    "hbeta_fwhm_kms": 3500,
+    "bh_mass_log_canonical": 7.58,
+    "gas_density_cm3": 1e+10
+  },
+  "twinkle_2026": {
+    "sample_size": 18,
+    "variability_detected": false
+  },
+  "status": "DERIVED (structural claims) / EXPLORATORY (full spectral modeling)",
+  "license": "MIT"
+}
