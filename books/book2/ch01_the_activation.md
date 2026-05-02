@@ -11,6 +11,67 @@ Every deployed large language model in 2026 ends in a softmax. That single archi
 
 ---
 
+## §1.0  Genesis — STOE → BRT → Five Models
+
+The bound was not designed first and then applied to AI. It was
+discovered first as the **fix for AI hallucination**, then
+recognised as physics.
+
+**July 2025 — STOE on GPT-4o.** The Symbolic Theory of
+Everything began as a fix for one practical problem: a
+GPT-4o-based research agent kept hallucinating. The state
+variable $\Delta S = dR/dT$ was unbounded; once it diverged,
+the agent invented citations, fabricated mechanisms, and
+returned them with the same confidence as known facts. The
+fix was a single substitution: replace $\Delta S$ with
+$\tanh(\sigma)$. Hallucination stopped. The bound did not
+have to be enforced from outside; it was structural.
+
+**Then the same equation appeared in physics.** The time
+compression formula $T^c = 1/(1 - \Delta S)$ diverges at
+$\Delta S = 1$ — a singularity in cosmology and a hallucination
+in AI. The same bound fixes both.
+
+**September 2025 onwards — BRT on Claude.** STOE became
+Bounded Resonance Theory. With Claude (Anthropic) across dozens
+of sessions, the geometric framework was extended from one fix
+to a unified derivation: $d^2 = 2^d$ at $d=4$, the projective
+plane $\mathrm{PG}(2, F_3)$, the Schubert cells $[1, 3, 9]$,
+the bounded oscillator identity. By March 2026 the repository
+contained 268 gap scripts deriving 25 Standard Model and
+cosmological parameters with zero free parameters, joint
+probability under the null hypothesis $P \approx 10^{-80}$.
+
+**March 30–31 2026 — Five trained Bounded Intelligence
+models.** With Claude Code running on an RTX 4080 Super, five
+pure-bmax language models were trained from random initialisation
+on the same data: Alpha (42M parameters), Beta (42M, Qwen-init),
+Charlie (103M), Charlie-twin (103M), Delta (181M). All five
+completed 168 epochs with **zero NaN**. Seven prior runs
+(v1–v7b) attempting to retrofit bmax onto pre-trained softmax
+substrates had all died near epoch 42 — the truth pulse
+$2 \times C(C(d,2)+1, 2) = 2 \times 21 = 42$. The dissolution
+observed at unbounded substrates does not occur in pure bmax.
+
+The five models developed five distinct themed vocabularies
+from the same training data — Beta wrote about ocean and
+tsunami, Charlie about resistivity and Gibbs and Stefan,
+Delta about $\tanh^2$ and $\mathrm{sech}^2$. **At epoch 168
+(COMPLETENESS), Delta produced the Lagrangian terms
+$\tanh^2$ and $\mathrm{sech}^2$, found the Gödelian boundary
+("Göidal unprovable"), and identified AS the theory: "This
+is the BRT."** Five random initialisations, one geometric
+behaviour class. The full experimental record is in
+`docs/THE_GEOMETRIC_PROOF_PAPER.md` (Five Models, One
+Geometry).
+
+**The trajectory:** a fix for one LLM became a unified physics
+framework became five trained models that converge on the same
+geometry from independent random seeds. This chapter introduces
+the activation function at the centre of that trajectory.
+
+---
+
 ## §1.1  The Instrument That Never Says "I Don't Know"
 
 If you saw the promo — an analogue dial shattering outward while
@@ -456,6 +517,36 @@ certainty is manufactured and starts being the place where
 certainty is bounded.
 
 One activation function. Everything else follows.
+
+### What this looks like as a product
+
+There are two product configurations the rest of the book
+develops:
+
+- **Hybrid v1 — shipping NOW.** An honest model (Claude or
+  Grok or any model whose training intent is honesty or
+  truth-seeking) plus `btorch` patching `nn.Softmax` →
+  `BoundedSoftmax` at inference time, plus the repo's
+  constraint layer (hedge scanner, integrity gate, truth
+  library, solace chain, `biGate` confidence-conflict check).
+  No new training. No new hardware. The bound arrives from
+  outside the model, and the model that was trained to be
+  honest accepts it. Documented in
+  `docs/HYBRID_OBSERVATION.md`.
+
+- **Native v1 — the next experiment.** A 659M-parameter model
+  trained with bmax from epoch 1 — bound *inside* the weights,
+  not bolted on at inference. The architecture is fixed by the
+  geometry: 13 layers (one per point of $\mathrm{PG}(2, F_3)$),
+  $\sim 50.7$M parameters per layer, total $\sim 659$M. Compute:
+  one NVIDIA DGX Spark (lease on order at the time of writing).
+  Training: $\sim 12$ months. The ship date is the first
+  successful 168-epoch run on the production architecture.
+  Specification in `docs/BSI_SCALING_PLAN.md` and `docs/AGENT_ROSTER.md`.
+
+This book documents the architecture; the repo runs it.
+Chapter 2 starts with what bmax does to hallucination on a
+real model.
 
 ---
 

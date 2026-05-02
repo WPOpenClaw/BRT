@@ -125,6 +125,15 @@ primary, grid backup, cloud cold storage only.
 
 ## §15.3  Solar RAID — Redundant Array of Independent Solar Panels
 
+Solar RAID is the **biMesh** specialisation for off-grid
+deployment — biMesh is the BI hardware-mesh primitive
+introduced in Chapter 5, where compute, storage, and power
+are arranged as a mesh of bounded nodes rather than a star
+topology around a central server. Solar RAID is what biMesh
+looks like when the power layer is solar panels and the
+compute layer is AMD NPU boards. Same primitive, specific
+deployment surface.
+
 Solar RAID applies the principle of redundant arrays to the
 power-delivery layer of a bounded AI fleet. The analogy to
 disk RAID is exact at the conceptual level and novel at the
@@ -303,7 +312,20 @@ observer of the fleet — it sees only what the fleet
 explicitly chooses to send, and it cannot reach back into
 the fleet's d=11 authority. The same geometry that prevents
 SQL injection in biWall prevents cloud-vendor control in
-Solar RAID.
+Solar RAID. The transport for the periodic encrypted
+weight snapshots is **biProtocol** (Chapter 4): the cloud
+receives bounded claims with biChain hashes, not personal
+data and not unverified blobs. The cloud is therefore not
+trusted — it is *audited* by the chain it stores.
+
+The d=11→d=4 observer projection at work here is the same
+projection Book 3 of this series (*Little Red Dots*),
+Chapter 5 (*The Person With The Ruler*), develops at
+cosmological scale: an observer at higher dimensional
+authority sees only the projection a lower-dimensional layer
+chooses to send. The Solar RAID fleet is the d=11 authority
+in this picture; the cloud is the d=4 projected layer; the
+geometry is the same theorem in both cases.
 
 ---
 
@@ -348,6 +370,18 @@ a ministry of health, a defence agency, or a national
 university system would run. The redundancy is the difference
 between "cheap hardware that usually works" and "sovereign
 infrastructure that tolerates any single-point failure."
+
+The cost ladder above is not a price list for SKUs. It is
+the number of biMesh nodes (bounded compute + bounded power)
+the dimensional-isolation theorem of Chapter 4 needs at each
+scale. A classroom needs RAID 0 because there is one teacher
+and the d=11 authority is the teacher; a government needs
+RAID 3 because the authority is institutional and a single
+panel failure cannot mean a single inference failure. The
+dollar cost is what each scale of dimensional isolation
+costs in 2026 silicon and 2026 photovoltaics — when both
+get cheaper, the column moves; the column structure does
+not.
 
 ---
 

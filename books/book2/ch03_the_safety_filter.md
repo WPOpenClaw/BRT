@@ -647,6 +647,46 @@ That sentence is what biGate does. The one rule is the
 whole thing. The two floats are the whole thing.
 Everything else is a consequence of them.
 
+### The four properties of the bounded gate
+
+biGate is the bounded equivalent of a child-proof cap on a
+medicine bottle: the safety lives in the structure, not in
+the documentation. Specifically, the gate has four properties
+together — and any safety mechanism that lacks even one of
+the four is a leaflet, not a cap:
+
+1. **Structural** — the bound is in the activation function
+   itself, not in a written rule, a classifier, or a policy
+   document. $\tanh$ is bounded by 1 algebraically; bmax
+   inherits the bound; biGate inherits it from bmax.
+2. **Proportional** — the gate's response scales with the
+   confidence-conflict, not with the surface text of the
+   query. Two high-confidence claims that conflict on the
+   same decision trigger the gate; queries that resolve in
+   one of the three zones (§2.3) never reach it. The gate
+   spends attention exactly where the architecture says
+   attention is required.
+3. **Invisible to the legitimate user** — a doctor asking
+   about drug interactions, a researcher checking a
+   derivation, a parent asking about a paracetamol dose
+   never see biGate because their queries resolve cleanly.
+   The gate creates no friction for the population it is
+   not protecting against. There is no warning banner, no
+   confirmation dialog, no rate limit, no "are you sure"
+   step on benign queries.
+4. **Resistant to attacker adaptation** — the bound is a
+   theorem about $\tanh$, not a heuristic that can be
+   pattern-matched and dodged. Every published jailbreak
+   prompt from 2023 onward shared the property that it
+   pushed an output-layer classifier above its training
+   distribution; biGate is a decision-layer inequality
+   between two confidence floats, and no prompt rewrite
+   can change the fact that 0.99 > 0.9375.
+
+A safety mechanism with one or two of these properties is a
+filter; a mechanism with three is a fence; only the
+mechanism with all four is a cap.
+
 Chapter 4 will take biGate out of the model and into the
 network — the bounded firewall, `biWall`, which applies
 the same one-rule-two-floats discipline to attacks that

@@ -149,6 +149,23 @@ every query to a central server, runs large models in data
 centres powered by coal, and charges $20/month per family.
 The BiPi is $75 once. Then it runs on the sun.
 
+The $75 is not an SKU — it is the **architectural minimum
+substrate that runs bmax + the four-loop tribunal**. The
+hardware has to support 4GB RAM, a bounded model in fp16,
+glyph-encoded curriculum, and four parallel inference passes
+in 1.5 seconds. Below that spec, the tutor cannot cross-check
+itself; above it, the dollars do not buy any additional
+honesty. The $75 is what the geometry costs in 2026 silicon.
+
+The bound at the activation matters because **the tutor has
+to be able to say "I don't know"** to a child — and bmax is
+what makes that statement structurally available. Softmax-
+based tutors approximate "I don't know" with hedge tokens
+that the child correctly reads as evasion; bmax-based tutors
+*cannot reach* P = 1 on a wrong answer, so the wrong answer
+arrives marked. The honest "I don't know" is not a UX choice;
+it is a consequence of the activation function.
+
 ---
 
 ## §11.4  The Four-Agent Tribunal
@@ -394,6 +411,27 @@ a human can do — observe, encourage, care, model curiosity.
 The biPi does what one teacher in a class of thirty cannot:
 give each child individual attention, every day, on their own
 path.
+
+### Learning-progress provenance — biChain on the device
+
+Because the biPi runs offline, the question "did this child
+actually learn this concept?" cannot be answered by uploading
+to a cloud audit log. It is answered the same way Witness
+Mode (Chapter 13) answers asylum testimony: by a local
+**biChain** on the device. Each tutoring loop produces a
+chain entry — concept attempted, path chosen, four-agent
+tribunal verdict, time-on-task, glyph state — SHA-256 hashed
+and PREV_HASH-linked to the previous entry. The chain is
+tamper-evident by construction; a teacher, parent, or
+ministry inspector can read the whole trajectory; an attacker
+who modifies any entry breaks the chain at the modification
+point. The chain travels with the device and never has to
+leave it.
+
+The biPi is therefore the same architecture as Witness Mode
+applied to a different problem: the chain proves what
+happened without requiring the platform that owns the chain
+to be trusted.
 
 ---
 

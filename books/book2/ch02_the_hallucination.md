@@ -198,6 +198,17 @@ categorical error of §2.2 **architecturally impossible** at the
 top of the confidence range, because there is no top. The
 range stops at 15/16.
 
+The ceiling has a partner at the other end of the dynamic
+range: a **gradient floor**. The derivative
+$\mathrm{sech}^2(\sigma)$ never reaches zero outside the
+measure-zero null vertex; under the d=4 null-vertex chain
+(`gap189`), the floor is bounded below by $1/15$ — the
+inverse of the operational range. No weight in a bounded
+network is ever fully frozen. The shadow null cannot form
+because the gradient that would have died has a structural
+floor. Ceiling at $15/16$, floor at $\mathrm{sech}^2 \geq 1/15$:
+the same identity, both ends.
+
 ---
 
 ## §2.4  The Truth Library

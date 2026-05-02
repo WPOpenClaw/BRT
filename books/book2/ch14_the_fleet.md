@@ -93,6 +93,21 @@ cross-checked by three others on the same line, and any two
 queries share exactly one model. The authentication protocol
 is not majority voting. It is the incidence geometry itself.
 
+The probability that all thirteen specialists agree on a
+**wrong** answer — given each specialist's individual ceiling
+at 15/16 and their architecturally independent failure modes
+— is bounded above by
+
+> **P(all wrong) ≤ (1/16)^13 ≈ 4.6 × 10⁻¹⁶**
+
+— below the noise floor of any test the fleet could run on
+itself. The bound follows from each specialist's null-vertex
+exclusion (1/16 of the state space is structurally
+inaccessible) and the geometric independence of the thirteen
+points. It is not a consensus heuristic; it is a structural
+ceiling. The fleet's collective wrongness is a smaller number
+than the precision of the metrics anyone uses to test it.
+
 ### The named fleet — seven specialists already specified
 
 From the original S24 archive, seven of the nine specialist
@@ -263,7 +278,12 @@ The thirteen-model fleet described above is the first level
 of a deeper architecture. The same geometric rules that
 produce the 659M base model size and the thirteen-expert
 count (|PG(2, F₃)| = 13) also produce the second and third
-levels.
+levels. The 659M derivation is explicit in
+`docs/BSI_SCALING_PLAN.md` (line 33): **13 layers** = one per
+point of $\mathrm{PG}(2, F_3)$, $\sim 50.7$M parameters per
+layer (set by the d=4 dimensional ladder), total $\sim 659$M.
+The number is forced by the geometry, not chosen for
+deployment economics.
 
 | Level | Experts | Bound | Meaning |
 |---|---|---|---|

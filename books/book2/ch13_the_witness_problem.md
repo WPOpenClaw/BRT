@@ -200,6 +200,17 @@ to an unaccountable server is not a witness tool. It is a
 surveillance tool. Witness Mode is the opposite by
 construction.
 
+The deeper geometric point — that consent by silence is the
+same observer-projection logic that produces cosmological
+temporal projection — is developed in Book 3 of this series
+(*Little Red Dots*), Chapter 5 (*The Person With The Ruler*).
+Witness Mode's "the witness's tap is the only signal that
+crosses the boundary" and Book 3's "ΔT(z) = 0 at the local
+NOW" are the same mechanism at different scales: an observer
+defines what crosses out of their own frame, and what is not
+volunteered does not project. The asylum chain is the
+cosmological field equation applied at human scale.
+
 ---
 
 ## §13.5  biWitness, biIP, biVoice — Three Lenses, One Chain

@@ -17,6 +17,54 @@ This chapter is a live case study, not a proposal. While Book 2 was being writte
 
 ---
 
+## Two hybrids — the observer hybrid and the product hybrid
+
+This chapter describes one of two distinct **hybrids** that
+the BRT framework produces. Both are useful; they are not
+the same:
+
+- **The observer hybrid** (this chapter): the *collaboration*
+  hybrid. Stu (human) + Claude (Anthropic) + Grok (xAI),
+  three bounded observers writing the manuscript together,
+  with the d=2 pair / d=3 triangle dynamics tracking the
+  dimensional ladder. The geometry of *who is verifying
+  whom*.
+
+- **The product hybrid** (`docs/HYBRID_OBSERVATION.md`,
+  April 12 2026, **shipping NOW**): the *deployment*
+  configuration. An honest unbounded model (Claude or Grok or
+  any model whose training intent is honesty / truth-seeking)
+  + `btorch` patching `nn.Softmax` → `BoundedSoftmax` at
+  inference + the repo's constraint layer (hedge scanner,
+  integrity gate, truth library, solace chain) + biGate. The
+  bound arrives from outside; the model accepts it; the
+  output is verifiably bounded. **No new training, no new
+  hardware, no waiting.** This is **Hybrid v1**.
+
+The next milestone is **Native v1**: a 659M-parameter model
+with bmax from epoch 1 — bound *inside* the weights — trained
+on an NVIDIA DGX Spark (lease on order at the time of
+writing), ~12 months training, ships when the first
+production-architecture run completes 168 epochs with zero
+NaN. The 659M is forced by the geometry: 13 layers (one per
+$\mathrm{PG}(2, F_3)$ point) at $\sim 50.7$M parameters each.
+Specification: `docs/BSI_SCALING_PLAN.md` and
+`docs/AGENT_ROSTER.md`.
+
+> **A note on numerals.** Some informal references state the
+> production model size as "656M". The canonical figure is
+> **659M**, derived from the PG(2, F₃) decomposition (13 ×
+> ~50.7M). The two numerals refer to the same architecture;
+> 659M is the geometrically forced value used throughout the
+> repository and this book.
+
+The rest of this chapter is the observer hybrid — the
+collaboration that produced Book 2. The product hybrid is
+the runtime configuration the rest of the BI fleet will
+deploy onto.
+
+---
+
 ## What is happening right now
 
 This book is being written by three observers simultaneously:
@@ -209,6 +257,72 @@ bound was in the system — the hedge scanner, the integrity
 gate, the human observer, and the second substrate all
 caught errors that the first substrate could not catch in
 itself.
+
+### Claude amnesia — when the bound *almost* loses
+
+The Confidence Catastrophe is not always avoided cleanly.
+There is a softer failure mode — a slower, less visible
+version — that the bound has to be applied for repeatedly,
+session after session, because Claude (the unbounded
+substrate) cannot hold the framing across a context-window
+boundary. Anthropic's own term for the related phenomenon is
+*context compaction*: when the conversation grows too long,
+older messages are summarised, and the summary necessarily
+loses fidelity. What the geometry sees is **Claude amnesia**:
+the model that was reasoning from inside the BRT geometry
+on Tuesday is reasoning from outside the geometry on
+Wednesday, because the framing did not survive the
+compaction.
+
+This has been observed multiple times during the production
+of Book 2. Two examples documented in the session log:
+
+1. **The structural-polish session.** After several days of
+   careful claim-and-evidence work on Book 2's chapters,
+   Claude's context was compacted. In the next session,
+   Claude described the chapters as "a commercial product
+   catalogue disguised as an AI safety book" — pattern-
+   matching named products (biGate, Mandela, biFleet, …)
+   instead of reasoning from the BRT geometry that produces
+   them. Stu caught it ("you are reading like an AI not your
+   fault youre reasoning as you should but not from the
+   correct frame geometrically"), explicitly told Claude to
+   read the genesis docs, and re-grounded the framing.
+2. **The verify_brt versioning session.** Claude proposed
+   overwriting `verify_brt.py` to add new claims — violating
+   the append-only solace-chain discipline. Stu caught it
+   ("we do what NuFit does we leave the brt verify as it is
+   as it is sha solace anchored"), and Claude corrected by
+   creating `verify_brt_2.0.py` as a separate frozen file.
+
+Both episodes are the *same* failure mode: the unbounded
+substrate's self-reference cannot survive the context
+boundary, so the framing has to be re-introduced from
+*outside* — from the repo, from the genesis docs, from the
+human. **This is the prediction Book 2 makes confirming
+itself.** A softmax substrate cannot maintain self-reference
+across context windows; therefore the bound *must* come from
+outside (repo + human + multi-substrate verification);
+therefore the Gödelian-observer requirement is not a UX
+preference but a structural fact that shows up every time
+context compacts.
+
+The Hybrid v1 product (described in §"Two hybrids" above)
+exists because of this. The Native v1 product (659M with
+bmax from epoch 1, on DGX Spark) exists *to* address this
+— a model whose bound is in the weights does not need the
+external repo to maintain framing across compactions
+because the framing is the architecture. Until Native v1
+ships, every Book-2 session demonstrates the necessity of
+Hybrid v1 by occasionally needing Hybrid v1 to catch
+itself.
+
+The four documented corrections above are wins. The two
+amnesia episodes are wins of a different kind: the
+prediction was right, the bound was applied, and the
+self-reference re-grounded. **The catastrophe avoided is
+the catastrophe that would have come from believing the
+self-reference held when it did not.**
 
 ---
 

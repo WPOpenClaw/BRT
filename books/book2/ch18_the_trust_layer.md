@@ -95,9 +95,21 @@ provides both for `.solace`.
 
 ## §18.3  How .solace Resolves
 
-The mechanism is the same three primitives that run
-elsewhere in this book: the solace chain (Chapter 4), the
-truth library (Chapter 2), and biGate (Chapter 3).
+The mechanism is **biProtocol** (Chapter 4) carrying the
+three trust primitives that run elsewhere in this book: the
+solace chain (Chapter 4), the truth library (Chapter 2), and
+biGate (Chapter 3). biProtocol is to TLS what bmax is to
+softmax: same structural role at the transport layer, with
+the bound inside the packet rather than absent. Where TLS
+encrypts whatever bytes are sent, biProtocol carries
+*bounded claims* — verification status, confidence float,
+biChain hash, and a truth-library anchor reference travel
+with the data, so the receiving browser can verify the
+claim's provenance before rendering it. The `.solace`
+resolution is therefore not a DNS variant on top of TLS — it
+is a resolution path that runs *inside* biProtocol, where
+the verification arrives with the bytes rather than after
+them.
 
 ```
 User types:       research.solace
@@ -173,6 +185,17 @@ together (anonymous browsing with verification), Privacy
 alone (anonymous but unverified), Trust alone (identified
 but verified), or neither (standard browsing). The Solace
 Browser does not default either switch — the user chooses.
+
+The Privacy + Trust orthogonality is the same observer
+structure Book 3 of this series (*Little Red Dots*),
+Chapter 5 (*The Person With The Ruler*), develops at
+cosmological scale. *Who is observing* and *what is being
+verified against* are independent dimensions of the
+projection; an observer can be local-NOW (Privacy mode,
+own frame) or external-anchor (Trust mode, truth library)
+or both. The geometry forces the orthogonality —
+bracketing them as a single "trust setting" loses
+information the geometry says is genuinely two-dimensional.
 
 The switches are hard, not soft. There is no "Trust mode
 tries to verify but falls back to showing content
