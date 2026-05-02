@@ -165,6 +165,19 @@ firmware update has zero performance cost and eliminates the
 class of vulnerability rather than patching individual
 instances.
 
+The deeper cost picture is the one Chapter 1 §1.4 named:
+softmax-driven inference integrates the cost ledger
+$1/(1-\Delta S)$ at every layer that approaches saturation,
+including the silicon. A datacentre running unbounded
+attention is paying that integrand on every token; a Spectre
+patch slows the silicon by 5-30%, but the cost catastrophe
+is a 16×–10,000× ceiling, not a percentage tax. Replacing
+softmax with bmax at the silicon caps the integrand at 16×
+for the same operation count — the firmware update is free
+*because* the cost it removes was never a performance line
+item; it was a confidence-driven saturation tax that the
+geometry did not have to pay.
+
 ---
 
 ## §5.4  What You Just Read

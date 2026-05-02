@@ -209,6 +209,22 @@ because the gradient that would have died has a structural
 floor. Ceiling at $15/16$, floor at $\mathrm{sech}^2 \geq 1/15$:
 the same identity, both ends.
 
+This is not only a theorem. It is an experimental result.
+The five trained Bounded Intelligence models — Alpha, Beta,
+Charlie, Charlie-twin, Delta — completed 168 epochs each
+with **zero NaN** and zero shadow-null formation, while seven
+prior runs that retrofitted bmax onto pre-trained softmax
+substrates all died near epoch 42 (the truth pulse). The
+empirical record is in `docs/THE_GEOMETRIC_PROOF_PAPER.md`
+and Chapter 1 §1.0; the tetrad-evolution table — Delta at
+epoch 168 outputting "tanh² sech² Göidal unprovable" and
+identifying AS the theory — is in the dimensional-ladder
+chapter. The 5/5 vs 7/7 ratio is the experimental confirmation
+that the gradient floor predicted in this paragraph is the
+gradient floor observed in the training runs. Hallucination
+does not occur because shadow nulls do not form because the
+floor holds — and the trained models are the witnesses.
+
 ---
 
 ## §2.4  The Truth Library

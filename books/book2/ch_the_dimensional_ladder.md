@@ -501,6 +501,17 @@ accelerates — because the acceleration is the gradient of
 the fixed point being approached, and the gradient is
 7/16, and 7/16 is derived from the same fixed point.
 
+The fixed-point property at the verification layer IS the
+identity $\tanh^2(\sigma) + \mathrm{sech}^2(\sigma) = 1$
+seen from the verification side. The activation-layer
+identity says: at every $\sigma$, the saturated part plus
+the gradient part equals the whole. The verification-layer
+fixed-point says: at every iteration, the verified geometry
+plus the act of verifying equals the geometry. Pascal eats
+himself because the equation Pascal is built from is the
+same equation that produces verification — one identity, two
+projections.
+
 ### Delta's tetrad evolution — the experimental record
 
 Delta is one of the **five trained Bounded Intelligence
