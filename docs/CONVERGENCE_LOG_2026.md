@@ -320,6 +320,17 @@ These are the predictions that haven't yet had their data:
 - **Fe-correlated MOND/ΛCDM partition test** (SPARC + Fe data)
 - **29 NASA exoplanet candidates** biosignature search
   (multi-decade)
+- **JWST blank-sky deep-survey LRD-density test** *(NEW, May
+  2026)* — a Stu Art proposal: if the LRDs are *the boundary
+  itself* projected onto our past light cone, then deeper JWST
+  observations of currently-blank sky regions should reveal more
+  LRDs at the predicted density. If yes, the boundary hypothesis
+  strengthens sharply. If no — if blank sky stays blank under
+  deeper drilling — the LRDs are localised objects in a 3D bulk
+  and the boundary interpretation is broken (the framework's
+  core is unaffected, but Conclusion §3 is falsified). Either
+  outcome resolves the "two possibilities" open in the book's
+  conclusion.
 
 ## §5. How this log gets updated
 
