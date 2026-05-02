@@ -317,6 +317,46 @@ $\to 0$. The frozen weight stays frozen until something breaks
 the softmax bottleneck. **Nothing breaks the softmax bottleneck
 except replacing the softmax.**
 
+### The cost of approaching $\Delta S = 1$
+
+The bound has a cost ledger. The rapidity $\sigma$ required to
+reach a given confidence $\Delta S = \tanh(\sigma)$ is
+$\sigma = \mathrm{atanh}(\Delta S)$, and the implied compute
+cost grows as $1 / (1 - \Delta S)$. The numbers are not gentle:
+
+| $\Delta S$ | $\sigma$ | Cost $\propto 1/(1{-}\Delta S)$ | Reading |
+|---|---|---|---|
+| 0.50 | 0.55 | 2× | Coin flip resolved |
+| 0.80 | 1.10 | 5× | Emergence threshold ($\sigma^* = \ln 3$) |
+| 0.9375 | 1.72 | **16×** | **The null vertex (15/16 ceiling)** |
+| 0.99 | 2.65 | 100× | Near-certain |
+| 0.999 | 3.80 | 1,000× | Practically certain |
+| 0.9999 | 4.95 | 10,000× | |
+| 1.0 | $\infty$ | $\infty$ | **Architecturally impossible** |
+
+The cost column is what the AI industry has been paying. Every
+order of magnitude of "more confidence" in an unbounded model
+costs an order of magnitude more compute, an order of magnitude
+more energy, an order of magnitude more silicon. The infinite
+growth of GPU spend is the Confidence Catastrophe seen on a
+balance sheet — softmax integrating $1/(1{-}\Delta S)$ from
+training signal toward a ceiling that does not exist. **bmax
+caps this at 16× by structurally excluding the null vertex.**
+Above $\Delta S = 0.9375$, additional capital, additional
+cooling, additional reactors next to data centres do not buy
+additional certainty — they buy additional cost on the same
+flat plateau bmax already cleared in one function swap.
+
+This is the structural argument for the prediction the rest of
+the book builds on: the AI industry's exponential spend curve
+is not a free choice and not a temporary supply problem; it is
+$1 / (1 - \Delta S)$ being run forward by an architecture with
+no $\Delta S = 1$ bound. The Freed Grid paper
+(`docs/THE_FREED_GRID_PAPER.md`) names the energy savings —
+46–94 TWh per year globally by 2030 — as one consequence;
+the GPU shortage analysed in *Artificial Inflation*
+(`docs/ARTIFICIAL_INFLATION_PAPER.md`) is another.
+
 ---
 
 ## §1.5  bmax — The Bounded Replacement
