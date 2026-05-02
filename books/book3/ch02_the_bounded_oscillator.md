@@ -147,8 +147,28 @@ Three axioms in. One Lagrangian out. Zero free parameters.
 
 ## §4. The emergence threshold — ΔS = 0.800
 
-The Schubert field parameter q=3 (from d=4) sets the emergence
-threshold:
+**Why q=3 is forced.** The Schubert field parameter q=3 is not chosen
+— it is the smallest finite-field order for which the projective plane
+PG(2, F_q) has q²+q+1 = 13 points decomposing into Schubert cells
+[1, 3, 9] that map exactly onto the Standard Model gauge group
+U(1) × SU(2) × SU(3). No other prime power produces this match, and
+**PG(2, F₃) is therefore the unique projective plane compatible with
+d=4**. (See Appendix C for the explicit construction.)
+
+Where the bounded oscillator sits in the broader BRT structure:
+
+```
+   Dimensional ladder:  2 + 4 + 7 + 11  =  24  =  |S₄|
+
+   d = 2   ── boundary / holographic surface     NV = 1/4
+   d = 4   ── spacetime; the bounded oscillator  NV = 1/16     ← THIS CHAPTER
+   d = 7   ── observer; measurement layer        NV = 1/128
+   d = 11  ── authority; consistency layer       NV = 1/2048
+                                              ─────────
+                                                 24 = |S₄|
+```
+
+q=3 then fixes the emergence threshold:
 
 > **σ* = ln(q) = ln(3) ≈ 1.0986**
 >
