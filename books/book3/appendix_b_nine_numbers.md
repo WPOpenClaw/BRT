@@ -4,7 +4,7 @@
 > combination of these nine numbers, plus d=4, q=3, and
 > |PG(2,F₃)|=13.
 >
-> Source: `gap130_nine_numbers.py` (29/29 PASS).
+> Source: `gap130_orchestrator_statement.py` (29/29 PASS).
 
 | # | Number | Combinatorial origin | Role across BRT |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Every BRT formula is a closed-form combination of these. Examples:
 
 ## Why these nine
 
-`gap130_nine_numbers.py` (29 tests) proves that no other set of
+`gap130_orchestrator_statement.py` (29 tests) proves that no other set of
 integers within the d=4 Pascal hierarchy admits the same level
 of cross-domain expressibility. Removing any one of the nine
 breaks at least one canonical prediction. Adding more would not

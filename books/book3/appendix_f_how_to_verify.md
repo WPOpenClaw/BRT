@@ -61,8 +61,8 @@ individually:
 
 ```bash
 # Chapter 1: The Axiom
-python gap130_nine_numbers.py            # 29/29
-python gap184_dimensional_probes.py      # 24/24
+python gap130_orchestrator_statement.py            # 29/29
+python gap184_dimensional_stress_test.py      # 24/24
 
 # Chapter 2: The Bounded Oscillator
 python gap37_lie_algebra.py              # tanh uniqueness
@@ -95,7 +95,7 @@ python gap81_dark_matter_geometry.py     # MOND from BRT
 
 # Chapter 8: The QM→GR Bridge
 python gap96_gravity_from_geometry.py    # gravity from Poincaré
-python gap117_eprl_compression.py        # 450× compression
+python gap117_geometric_foam.py        # 450× compression
 
 # Chapter 9: The Little Red Dots
 python gap_little_red_dots.py            # 15/15 boundary structures
@@ -115,7 +115,7 @@ python gap_holographic_boundary.py       # 13/13 d=2 boundary
 python gap201_hawking_saturation_leakage.py  # bounded radiation
 
 # Chapter 14: The Observer
-python gap185_observer_emergence.py      # d=7 in ladder
+python gap185_observer_dimension_collapse.py      # d=7 in ladder
 python gap189_null_vertex_chain.py       # NV chain
 ```
 

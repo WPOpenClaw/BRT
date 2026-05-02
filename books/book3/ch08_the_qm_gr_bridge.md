@@ -30,7 +30,7 @@ same finite geometry.
 - `gap92_quantum_geometry.py` — quantum theory IS the geometry (26/26)
 - `gap96_gravity_from_geometry.py` — gravity from Poincaré curvature
 - `gap29_bounded_friedmann.py` — bounded GR, no singularity
-- `gap117_eprl_compression.py` — EPRL spin foam on PG(2,F₃)
+- `gap117_geometric_foam.py` — EPRL spin foam on PG(2,F₃)
 - `gap181_sl2cfoam_geometric_closure.py` — vertex norm 101/24
 - `gap37_lie_algebra.py` — tanh as exponential map (basis for §3)
 
@@ -105,7 +105,7 @@ summing contributions across the 13 points and 13 lines, with
 the Schubert filtration providing the natural cut-off at each
 level of perturbation theory.
 
-`gap117_eprl_compression.py` shows this explicitly for the
+`gap117_geometric_foam.py` shows this explicitly for the
 Engle-Pereira-Rovelli-Livine spin foam vertex amplitude — a
 key quantum-gravity computation. Standard EPRL evaluation on
 generic spin networks requires summing over an infinite
@@ -265,7 +265,7 @@ two sides are the same geometry.
 python gap92_quantum_geometry.py             # 26/26 PASS, full QM bridge
 python gap96_gravity_from_geometry.py        # gravity from Poincaré
 python gap29_bounded_friedmann.py            # bounded GR
-python gap117_eprl_compression.py            # 450× EPRL compression
+python gap117_geometric_foam.py            # 450× EPRL compression
 python gap181_sl2cfoam_geometric_closure.py  # vertex norm 101/24
 python gap37_lie_algebra.py                  # tanh exponential map
 python gap38_information_geometry.py         # Poincaré metric uniqueness
@@ -285,7 +285,7 @@ python gap38_information_geometry.py         # Poincaré metric uniqueness
 - `gap92_quantum_geometry.py` — full QM bridge (26/26 PASS)
 - `gap96_gravity_from_geometry.py` — gravity from curvature
 - `gap29_bounded_friedmann.py` — bounded GR
-- `gap117_eprl_compression.py` — 450× EPRL compression
+- `gap117_geometric_foam.py` — 450× EPRL compression
 - `gap181_sl2cfoam_geometric_closure.py` — vertex norm 7.6 ppm
 - `gap37_lie_algebra.py`, `gap38_information_geometry.py` —
   tanh and Poincaré uniqueness

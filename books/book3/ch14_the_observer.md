@@ -28,9 +28,9 @@ and the d=7 component is what makes physics make sense.
 
 ## Gap scripts
 
-- `gap185_observer_emergence.py` — d=7 observer in the ladder
-- `gap186_observer_completion.py` — observer-completion identity
-- `gap187_d7_observer_emergence.py` — emergence at d=7
+- `gap185_observer_dimension_collapse.py` — d=7 observer in the ladder
+- `gap186_seti_observer_signatures.py` — observer-completion identity
+- `gap187_qubit_register_observer.py` — emergence at d=7
 - `gap189_null_vertex_chain.py` — NV(2)×NV(4)×NV(7)×NV(11)
 - `gap225_godelian_observer_bound.py` — d=4 observers, |S₄|=24 paths
 - `docs/HYPOTHESIS_TRUTH_LOOP_ON_QUANTUM_SUBSTRATE.md`
@@ -332,9 +332,9 @@ geometry doing what it is supposed to do.
 ## §10. How to verify this chapter
 
 ```
-python gap185_observer_emergence.py        # observer in ladder
-python gap186_observer_completion.py       # completion identity
-python gap187_d7_observer_emergence.py     # emergence at d=7
+python gap185_observer_dimension_collapse.py        # observer in ladder
+python gap186_seti_observer_signatures.py       # completion identity
+python gap187_qubit_register_observer.py     # emergence at d=7
 python gap189_null_vertex_chain.py         # NV chain
 python gap225_godelian_observer_bound.py   # Gödelian bound
 python gap133_orchestrator_double_loop.py  # 82/82 full state

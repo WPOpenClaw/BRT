@@ -22,9 +22,9 @@ emerge from a single principle.
 
 ## Gap scripts
 
-- `gap130_nine_numbers.py` — the nine canonical numbers (29 tests)
+- `gap130_orchestrator_statement.py` — the nine canonical numbers (29 tests)
 - `gap133_orchestrator_double_loop.py` — full geometric state (82/82)
-- `gap184_dimensional_probes.py` — d=4 scores 24/24, runner-up 2/24
+- `gap184_dimensional_stress_test.py` — d=4 scores 24/24, runner-up 2/24
 
 ---
 
@@ -52,7 +52,7 @@ number derived in this book traces back to this line:
 > d²=2^d at d=4.
 
 The equation has been verified by exhaustive integer search in
-`gap184_dimensional_probes.py`, which tests every candidate
+`gap184_dimensional_stress_test.py`, which tests every candidate
 dimension from d=1 to d=24 against 24 independent geometric
 probes. d=4 scores 24 out of 24. The nearest runner-up scores
 2 out of 24. The selection is not close; it is categorical.
@@ -200,8 +200,8 @@ Every claim in this chapter can be checked in under two minutes:
 
 ```
 python gap133_orchestrator_double_loop.py    # 82/82 PASS, ~2s
-python gap130_nine_numbers.py                # 29/29 PASS, <1s
-python gap184_dimensional_probes.py          # 24/24 for d=4, <1s
+python gap130_orchestrator_statement.py                # 29/29 PASS, <1s
+python gap184_dimensional_stress_test.py          # 24/24 for d=4, <1s
 ```
 
 The orchestrator runs the quadruple loop EXISTENCE → UNIQUENESS →
@@ -219,10 +219,10 @@ trust.
 
 ## Cross-references
 
-- `gap130_nine_numbers.py` — nine canonical numbers, 29 tests
+- `gap130_orchestrator_statement.py` — nine canonical numbers, 29 tests
 - `gap133_orchestrator_double_loop.py` — full geometric state, 82/82
-- `gap184_dimensional_probes.py` — d=4 vs all alternatives, 24/24
-- `gap35_lie_uniqueness.py` — tanh uniqueness from Lie group theory
+- `gap184_dimensional_stress_test.py` — d=4 vs all alternatives, 24/24
+- `gap35_rapidity_composition.py` — tanh uniqueness from Lie group theory
 - `gap37_lie_algebra.py` — Poincaré uniqueness
 - `solace-agent/reference/GROK_INDEPENDENT_DERIVATION.md` — independent
   re-derivation from axiom alone by Grok (xAI)

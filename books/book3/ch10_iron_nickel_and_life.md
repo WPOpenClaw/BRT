@@ -155,7 +155,7 @@ hypothesis of approximately **10⁻¹⁴**.
 | Habitability | Liquid-water / habitable-zone partition | 53% | gap137-138 |
 | Biological | [NiFe]-hydrogenase active threshold | 53% Fe/Ni saturation | gap136 |
 | Nuclear | Fe/Ni binding-peak partition | 53% | gap135 |
-| AI training | bmax saturation transition | 53% | gap130s |
+| AI training | bmax saturation transition | 53% | gap130_orchestrator_statement |
 | Neural | Gamma-burst emergence threshold | 53% cortical saturation | gap186-187 |
 | Cosmology | Late-time S₈ vs early-time amplitude | 53% partition | gap_s8_tension |
 

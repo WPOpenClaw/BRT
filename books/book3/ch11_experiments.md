@@ -34,7 +34,7 @@ named conditions.
 - `gap176_geometric_engine_blueprint.py` — full engine spec
 - `gap194_nufit7_prediction.py` — SHA-registered NuFIT 7 fit
 - `gap149_pair_production_geometry.py` — pair production
-- `gap150_brt_pair_predictions.py` — beam-experiment specifics
+- `gap150_bounded_equilibrium_crossover.py` — beam-experiment specifics
 - `gap137_fe_ni_seti_filter.py`, `gap138_seti_target_list.py`
   — 29 candidates
 
@@ -243,7 +243,7 @@ predicted band.
 ## §7. Pair-production beam experiments
 
 `gap149_pair_production_geometry.py` and
-`gap150_brt_pair_predictions.py` derive specific cross-section
+`gap150_bounded_equilibrium_crossover.py` derive specific cross-section
 modifications for high-energy pair production at the bounded-
 equilibrium boundary. The predictions distinguish BRT from
 standard QED at:
@@ -322,7 +322,7 @@ python gap175_acceleration_time_reality.py  # interplanetary timing
 python gap176_geometric_engine_blueprint.py # full engine spec
 python gap194_nufit7_prediction.py          # NuFIT 7 SHA-anchored
 python gap149_pair_production_geometry.py   # pair production
-python gap150_brt_pair_predictions.py       # beam experiment specs
+python gap150_bounded_equilibrium_crossover.py       # beam experiment specs
 python gap137_fe_ni_seti_filter.py          # 5-stage filter
 python gap138_seti_target_list.py           # 29 candidates
 ```
@@ -344,7 +344,7 @@ python gap138_seti_target_list.py           # 29 candidates
 - `gap176_geometric_engine_blueprint.py` — engine spec
 - `gap194_nufit7_prediction.py` — SHA bbd2c900...
 - `gap149_pair_production_geometry.py` — pair production
-- `gap150_brt_pair_predictions.py` — beam experiments
+- `gap150_bounded_equilibrium_crossover.py` — beam experiments
 - `gap137_fe_ni_seti_filter.py` — filter
 - `gap138_seti_target_list.py` — 29 candidates
 - `docs/HYPOTHESIS_TEMPORAL_PROJECTION_SIGNATURE.md` —
