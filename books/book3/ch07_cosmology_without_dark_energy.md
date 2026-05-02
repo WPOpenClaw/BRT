@@ -139,6 +139,48 @@ with α = 1.012 (zero free parameters from the ratio
 ρ_p / ρ_floor). Two independent derivations, one mechanism:
 sech² bounding the Friedmann equation prevents the singularity.
 
+## §3.5. The DESI dynamic-Λ result — May 2026 confirmation
+
+> *"DESI's measurements indicate dark energy may not be constant.
+> Its effective value changes over cosmic time."*
+
+This addition was made after the book's main draft was complete,
+during the May 2026 publication-window review. It is among the
+strongest external confirmations the framework has received.
+
+The Dark Energy Spectroscopic Instrument (DESI) collaboration
+mapped 6 million galaxies via baryon acoustic oscillations and
+released results showing a **2.5–3σ signal that the cosmological
+constant Λ is not constant** — its effective value varies with
+cosmic time. The signal could be:
+
+- Dark energy stronger in the past, weaker today
+- Dark energy weakening monotonically
+- Dark energy oscillating
+
+This is precisely what the BRT temporal-projection field equation
+(Chapter 5) requires. The Friedmann fit, when forced into the
+ΛCDM framework that has no Θ_μν term, must absorb the projection
+correction somewhere — and that "somewhere" is the apparent
+dynamics of Λ.
+
+The framework's claim, before DESI:
+
+> Section §4 below: "Acceleration is a projection effect, not a
+> local phenomenon."
+
+DESI's measurement shows: **acceleration is also not constant**.
+That is consistent with — even predicted by — the temporal-
+projection picture, in which the effective Λ is the projection-
+distance-weighted Θ_μν integrated over the past light cone. As
+DESI's signal sharpens (Y4, Y5 releases expected 2027–2028), the
+prediction is that the dynamics will look more and more like a
+Θ_μν saturation curve and less like a smooth quintessence field.
+
+If that pattern holds, this is one of the largest experimental
+confirmations of BRT's cosmology framework available. It is
+recorded in `docs/CONVERGENCE_LOG_2026.md` §2.2 as CONFIRMING.
+
 ## §4. "Acceleration" — the temporal-projection signature
 
 In 1998, observations of distant Type Ia supernovae led to the

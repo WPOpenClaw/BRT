@@ -312,6 +312,24 @@ it with hash-anchored gap scripts. Every prediction in this
 chapter has a registered SHA-256 in the gap-script chain. None
 has been retro-fitted.
 
+## §9.5. Convergence log — public-data record
+
+The matching artefact to this chapter is `docs/CONVERGENCE_LOG_2026.md`
+— the post-prediction record of public-data convergences as they
+arrive. As of May 2026, the log records:
+
+- **8 CONFIRMING** entries (NuFIT 6.1 sin²θ₂₃, Hubble tension,
+  S₈ tension, DESI dynamic Λ, JWST early massive galaxies,
+  TWINKLE no-variability, MOND + stellar remnants, vacuum
+  catastrophe structural resolution)
+- **1 NEUTRAL** entry (JWST Milky Way mapping update — not a
+  BRT prediction but contextually illuminating)
+- **0 CONTRARY** entries
+
+The log is updated as new data arrives. Cherry-picking is
+forbidden; contrary results when they arrive will be logged
+honestly with the relevant gap-script status downgraded.
+
 ## §10. How to verify this chapter
 
 ```

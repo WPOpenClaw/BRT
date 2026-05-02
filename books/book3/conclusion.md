@@ -285,6 +285,43 @@ piece of d=4 geometry might be a spurious coincidence rather
 than a structural truth. Each is possible. The framework is
 not infallible. It is falsifiable, and that is its strength.
 
+## §8.5. May 2026 publication-window convergences
+
+In the days immediately before this book went to print, four
+public-data results landed that align with BRT predictions in
+ways worth naming:
+
+1. **DESI announces dark energy is not constant** (2.5–3σ
+   signal). This is what the temporal-projection field equation
+   (Chapter 5) predicts: any ΛCDM fit must absorb Θ_μν into an
+   apparently varying Λ.
+
+2. **Hossenfelder 2026: MOND fits clusters when stellar
+   remnants are included** (factor-of-2 reduction in missing
+   mass). Consistent with Chapter 10's Fe-correlated partition
+   rule — stellar remnants are Fe-bearing.
+
+3. **JWST "Universe Breakers"** (Mather: *"this is not our
+   universe"*). The early-massive-galaxy puzzle is exactly the
+   +1/16 baryon excess Chapter 9 derives.
+
+4. **JWST Milky Way mapping** — Earth is 12% farther from the
+   galactic center than believed, Orion is a major arm not a
+   spur. This is contextually illuminating: even our local
+   galactic cartography was wrong. The deep-cosmological
+   assumptions deserve the same scrutiny.
+
+The full record is kept in `docs/CONVERGENCE_LOG_2026.md` as
+the matching artefact to the pre-registered prediction
+documents. The score as of May 2026: **8 CONFIRMING + 1
+NEUTRAL + 0 CONTRARY**.
+
+This is the strongest external-confirmation record the BRT
+framework has had. It does not prove the framework correct; it
+shows the framework is consistent with public data at the time
+of publication. The next two years will sharpen or break the
+picture.
+
 ## §9. The closing identity
 
 The book closes where it began.

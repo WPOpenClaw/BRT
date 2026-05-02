@@ -92,6 +92,21 @@ edge), **INCORRECT** (>3σ).
 | [NiFe]-hydrogenase pre-LUCA | 4/6=2/3 bridge factor | both Bacteria + Archaea | CONFIRMED |
 | 53% threshold | 9 measurements in 0.67% band | P ≈ 10⁻¹⁴ | CONFIRMED |
 
+## May 2026 publication-window convergences
+
+Beyond the 62-claim tolerance table, four public-data results
+landed in the May 2026 publication window. See
+`docs/CONVERGENCE_LOG_2026.md` for the full record.
+
+| Convergence | Source | Status |
+|---|---|---|
+| DESI: Λ not constant (2.5-3σ) | DESI 2024-2026 | CONFIRMING |
+| MOND + stellar remnants closes cluster gap | Hossenfelder 2026 | CONFIRMING (partial) |
+| JWST early massive galaxies "Universe Breakers" | Mather, Labbé | CONFIRMING |
+| JWST Milky Way mapping update (12% distance shift) | JWST 2026 | NEUTRAL (context) |
+
+Score as of May 2026: **8 CONFIRMING + 1 NEUTRAL + 0 CONTRARY**.
+
 ## Summary
 
 **Total claims tested: 62.**
