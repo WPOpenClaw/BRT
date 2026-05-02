@@ -6,6 +6,14 @@
 >
 > Source: `gap130_orchestrator_statement.py` (29/29 PASS).
 
+**"Canonical"** here means these integers appear unavoidably in
+every closed-form BRT derivation. They are not chosen — they are
+forced by the d=4 axiom and the q=3 Schubert structure. **q = 3
+is the only field size for which the Schubert decomposition of
+PG(2, F₃) produces the Standard Model gauge group SU(3) × SU(2)
+× U(1) with the correct generator counts** (see Appendix C for
+the full construction).
+
 | # | Number | Combinatorial origin | Role across BRT |
 |---|---|---|---|
 | 1 | **1** | trivial Schubert cell |Cell₀ size; identity; U(1) generator count |
@@ -66,6 +74,11 @@ The nine numbers are the *canonical* set. They are also the
 *minimal* set: any framework that derives the Standard Model and
 cosmology from a single axiom must use at least these nine
 integers (or expressions equivalent to them).
+
+The numbers `1`, `3`, and `9` correspond to the Schubert cells
+[1, 3, 9] of PG(2, F₃) — see **Appendix C** for the explicit
+projective-plane construction and the proof that this
+decomposition is unique at q = 3.
 
 ---
 
