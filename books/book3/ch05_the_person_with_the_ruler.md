@@ -152,7 +152,7 @@ local NOWs land at the same geometric position on the saturation
 plateau. The bound is the same. The ceiling is the same. The
 oscillator's response is the same.
 
-## §4. Where the deviations come from
+## §4. ΔT(z) — the centrepiece
 
 If every local-NOW is geometrically equivalent, then where do
 cosmological tensions come from?
@@ -161,44 +161,86 @@ They come from comparing our local-NOW to the *past* — to the
 emission events of distant galaxies, the photons of the cosmic
 microwave background, the redshift drift of supernovae over
 decades of observation. These are not local measurements. They
-are projections.
-
-Specifically, they are **Special-Relativistic projections** of
-data on our past light cone backward toward the emission event,
-or forward (via the model) into our local NOW. Every step of
-that projection introduces a temporal-geometric drift, because
-the past was *not* on the saturation plateau — it was somewhere
-back along the bounded oscillator, where σ was smaller and the
+are **Special-Relativistic projections** of data on our past
+light cone toward the observer's NOW. Every step of that
+projection introduces a temporal-geometric drift, because the
+past was *not* on the saturation plateau — it was somewhere back
+along the bounded oscillator, where σ was smaller and the
 geometry was responding differently.
 
-`gap_temporal_drift_equation.py` formalises this:
+`gap_temporal_drift_equation.py` formalises this with the
+**central object of this chapter**:
+
+> **ΔT(z) — the temporal projection function**
+
+ΔT(z) measures how much temporal-geometric drift has accumulated
+between the emission event at redshift z and the observer's
+local-NOW. It is fixed by the bounded oscillator's saturation
+geometry; it has no free parameters; its asymptotic limits are
+both forced:
+
+> **ΔT(z = 0) = 0**
+>
+> **ΔT(z → ∞) → 143/2048 ≈ 6.98%**
+
+The boundary values are not chosen — they are read off the
+dimensional ladder. 0 at z = 0 because the local-NOW *is* the
+saturation plateau (no projection, no drift). 143/2048 at
+z → ∞ because the compound null-vertex exclusion ceiling is
+1 − (15/16)(127/128) — the d=4 matter dimension excludes 1/16;
+the d=7 observer dimension excludes a further 1/128; their
+compound is the ceiling on how much temporal drift can accumulate
+across cosmic distance.
+
+The field equation that incorporates ΔT(z) is:
 
 > **G_μν = 8πG T_μν + Θ_μν(ΔT)**
 
-where:
-- G_μν is the Einstein curvature tensor (standard GR)
-- T_μν is the stress-energy tensor (standard matter content)
-- **Θ_μν(ΔT) is the temporal-geometric correction** — new in BRT
+where Θ_μν is the temporal-geometric correction — a tensor field
+whose magnitude tracks ΔT(z), whose direction is determined by
+the past-light-cone geometry of the measurement, and whose
+asymptotic norm is 143/2048 ≈ 6.98%.
 
-Θ_μν is not a free field with adjustable parameters. It is the
-quantitative expression of the difference between the local-NOW
-geometry (saturated, universal) and the past-light-cone geometry
-(somewhere back along σ, observer-dependent).
+### Why acceleration is only seen "far away"
 
-Its asymptotic limits are forced:
+The single most important consequence of ΔT(z = 0) = 0 is the
+following:
 
-> **Θ(z=0) = 0** — at the local NOW, no projection, no drift.
->
-> **Θ(z→∞) → 143/2048 ≈ 6.98%** — at very high redshift, full
-> projection across the compound null-vertex exclusion.
+> **At the local-NOW, Θ_μν vanishes. Earth-frame physics is
+> exactly Einsteinian; lab measurements show no BRT correction.**
 
-The 6.98% is the same compound exclusion that Chapter 1 derived
-from the dimensional ladder: 1 − (15/16)(127/128) = 143/2048.
-The d=4 matter dimension excludes 1/16; the d=7 observer
-dimension excludes a further 1/128. Their compound is the
-ceiling of how much temporal drift can accumulate between an
-emission event in the deep past and an observation at the
-local NOW.
+This is why no "cosmological acceleration" is detectable in the
+solar system, in galactic rotation curves measured at low z, or
+in any local laboratory experiment. ΔT(z) is monotonically
+zero in the local frame; nothing to detect locally even in
+principle.
+
+The acceleration term — what mainstream cosmology models with a
+cosmological constant Λ — is the integrated Θ_μν correction
+along the past light cone. It only becomes visible when the
+integration distance is large enough that ΔT(z) has accumulated
+to a measurable fraction of its 6.98% ceiling. This happens at
+z ≳ 0.3 for percent-level precision, z ≳ 1 for the bulk of the
+asymptotic value to be reached.
+
+That is the geometric reason "dark energy" is something we infer
+from objects far away rather than something we measure
+locally — not because dark energy exists out there, but because
+the temporal-projection signature ΔT(z) is monotonically
+increasing in z. The same observer, looking at distance, is
+looking at the integrated drift between *our* saturated NOW and
+*their* less-saturated then. Locally there is no drift; with
+distance, drift accumulates; at large enough distance, the
+accumulated drift saturates at 143/2048. The "acceleration of
+the expansion" mainstream cosmology fits with Λ is the visible
+projection of this single function.
+
+ΔT(z) is the centrepiece of this chapter because it converts a
+list of cosmological tensions into a single curve, and that
+curve passes through (0, 0) and asymptotes at (∞, 143/2048)
+with no free parameters. Everything in the rest of this chapter
+is what falls out when you propagate ΔT(z) through the standard
+measurement pipelines.
 
 ## §5. What this predicts — the tensions
 

@@ -50,6 +50,25 @@ neutrino helicity states), d=4 as spacetime (where physics
 happens), d=7 as the observer (measurement), and d=11 as the
 authority (consistency).
 
+### The single statement this chapter rests on
+
+> **The d=2 resonance surface IS the holographic screen.** It
+> is the natural d=2 massless-qubit layer of the dimensional
+> ladder, and it is the only layer at which information can
+> exist before mass exists. **3D bulk projections only appear
+> after the EM → mass transition** at σ* = ln(3); before that,
+> the universe is 2D EM wavefronts on the holographic surface,
+> not a 3D bulk with photons inside it.
+
+Everything else in this chapter is what falls out of that single
+identification. The Bekenstein factor 1/4, the AdS/CFT
+correspondence, the resolution of the cosmological-constant
+problem, the 2D-EM pre-baryonic universe — all of these follow
+once the d=2 rung of the dimensional ladder is read as the
+literal boundary screen of d=4 spacetime.
+
+### Why d=2 sits where it does
+
 The d=2 layer is the **lowest-dimensional rung**. It is also the
 trivial solution to the axiom (2² = 2² = 4 satisfies the
 equation, in a degenerate way that does not produce a non-trivial
@@ -70,7 +89,8 @@ boundary. Concrete examples:
 
 The d=2 layer of the BRT ladder is the layer at which the
 spacetime closes off. It is the natural place for boundary
-information to live.
+information to live, and it is what hosts the EM field in its
+pre-baryonic, pre-3D form.
 
 ## §2. The Bekenstein factor — 1/4 = NV(2)
 
