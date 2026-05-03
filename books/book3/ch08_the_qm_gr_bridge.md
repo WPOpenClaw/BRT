@@ -350,17 +350,27 @@ and the Immirzi parameter (free→derived).**
 
 ### The dimensional ladder test — γ at d=3
 
-A natural question (raised independently by an external AI
-substrate during review): if γ = (d+1)/d!, what happens at
+A natural question (raised independently by external AI
+substrates during review): if γ = (d+1)/d!, what happens at
 other dimensions?
 
 | d | γ = (d+1)/d! | Value | Physical character |
 |---|---|---|---|
-| 3 | 4/3! = 4/6 | **2/3** | Topological (3D gravity has no local degrees of freedom) |
-| **4** | **5/4!** = **5/24** | **0.2083** | **Dynamical — verified to 7.6 ppm** |
+| 2 | 3/2! = 3/2 | **1.5** | Carrier / holographic boundary — the ratio 24/16 connecting the Immirzi and NV denominators |
+| 3 | 4/3! = 4/6 | **2/3** | Topological — the bridge factor (q-1)/q; 3D gravity has no local DOF |
+| **4** | **5/4! = 5/24** | **0.2083** | **Dynamical — the Immirzi parameter, verified to 7.6 ppm** |
 | 5 | 6/5! = 6/120 | 1/20 | No physical realisation ($d^2 \neq 2^d$ at d=5) |
 
-At d=3, γ = 2/3 — the **bridge factor** (q-1)/q at q=3. This
+The formula (d+1)/d! produces a known BRT structural number at
+**every rung of the dimensional ladder**:
+
+- At d=2 (the carrier): γ = 3/2 = the ratio that connects the
+  null-vertex denominator (2⁴ = 16) to the Immirzi denominator
+  (4! = 24). This is the holographic boundary's contribution —
+  the d=2 layer from which the d=4 vertex inherits its
+  normalisation.
+- At d=3 (the topological sector): γ = 2/3 = the **bridge
+  factor** (q-1)/q at q=3. This
 is the single most recurring sub-leading correction in BRT:
 PMNS θ₁₃ (gap121), δ_CP (gap122), Σm_ν = 0.0933 × 2/3
 (gap204), [NiFe]-hydrogenase 4/6 = 2/3 (gap136), CKM
@@ -387,6 +397,26 @@ the right structural character at every dimension, but only
 at d=4 does it produce a physical constant that can be
 verified against a numerical tool — because only at d=4 does
 gravity have local degrees of freedom to compute.
+
+**The dimensional ladder doesn't stack — it nests.** The d=3
+topological sector is not discarded when d=4 physics takes
+over. It persists as the **sub-leading correction** — the
+bridge factor 2/3 that appears in PMNS θ₁₃, δ_CP, Σm_ν, and
+the [NiFe]-hydrogenase geometry. The universe does not throw
+away the d=3 logic; it uses it as the (q-1)/q correction to
+the d=4 main event. Similarly, the d=2 carrier layer persists
+as the holographic boundary (Chapter 12) and the 3/2 ratio
+that connects the denominators. Each lower rung of the ladder
+is folded into the physics of every higher rung — not as an
+approximation but as a structural memory of the topological
+phase the geometry passed through on its way to d=4.
+
+The formula γ = (d+1)/d! is therefore not a single-point
+result at d=4. It is a **scaling law of combinatorial
+constants** across the dimensional ladder, with each value
+carrying the right physical character for its dimension. The
+Immirzi parameter is not a number we found; it is a coordinate
+on the ladder we are climbing.
 
 ### The first purely combinatorial physical constant
 
