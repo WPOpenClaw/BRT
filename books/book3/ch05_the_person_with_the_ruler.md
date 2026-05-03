@@ -9,7 +9,14 @@
 Cosmology has confused itself for a hundred years by using two
 different clocks at the same time. Local clocks — Earth seconds,
 the cesium transition, the rotation of pulsars — are correct
-within their own gravitational frame. But cosmology routinely
+within their own gravitational frame. But they are **measurably
+local**: the Hafele-Keating experiment (1971) showed cesium
+clocks drift when flown around the world; GPS satellites require
+a 38.6 μs/day relativistic correction or positions drift 10 km
+per day; NIST optical clocks (2022) detect time dilation across
+one millimetre of altitude. Clocks are local. This is not a
+hypothesis — it is an operational fact running on the reader's
+phone. Yet cosmology routinely
 applies these local clocks to the entire observable universe as
 if they were universal, then expresses surprise when the
 predictions disagree with observation. This chapter formalises
