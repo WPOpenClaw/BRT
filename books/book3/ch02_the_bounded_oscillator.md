@@ -172,7 +172,7 @@ q=3 then fixes the emergence threshold:
 
 > **σ* = ln(q) = ln(3) ≈ 1.0986**
 >
-> **ΔS* = tanh(ln 3) = (q-1)/(q+1) = 2/4 = 4/5 = 0.800**
+> **ΔS* = tanh(ln 3) = (q²-1)/(q²+1) = (9-1)/(9+1) = 8/10 = 4/5 = 0.800**
 
 This is derived exactly in `gap198_fermion_mass_nogo.py` (53
 tests). The emergence threshold 0.800 is the value of σ at which
