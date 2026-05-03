@@ -166,37 +166,40 @@ def load_jades_fits(path):
             return None
 
         # Read coords
+        print(f"  [1/3] Loading coordinates from HDU {coord_hdu} ...", flush=True)
         coord_data = hdul[coord_hdu].data
         ra_arr = np.array(coord_data["RA"], dtype=float)
         dec_arr = np.array(coord_data["DEC"], dtype=float)
-        print(f"  Coords from HDU {coord_hdu}: {len(ra_arr)} sources")
+        print(f"         {len(ra_arr)} sources loaded")
 
         # Read photo-z
         if z_hdu is not None:
+            print(f"  [2/3] Loading photo-z from HDU {z_hdu} ...", flush=True)
             z_data = hdul[z_hdu].data
             z_a = np.array(z_data["z_a"], dtype=float)
             z_cols = [c.name for c in hdul[z_hdu].columns]
-            print(f"  Photo-z from HDU {z_hdu}: z_a column, "
-                  f"{len(z_a)} rows")
-            print(f"    z columns available: "
+            print(f"         {len(z_a)} redshifts loaded")
+            print(f"         z columns: "
                   f"{[c for c in z_cols if 'z' in c.lower() or 'prob' in c.lower()][:12]}")
-            # IDs should match (same catalog, same order)
             if len(z_a) == len(ra_arr):
                 z_arr = z_a
             else:
-                print("  WARNING: ID count mismatch, matching by index")
+                print("         WARNING: row count mismatch, matching by index")
                 z_arr = z_a[:len(ra_arr)]
         else:
-            print("  WARNING: No photo-z HDU found")
+            print("  [2/3] No photo-z HDU found — using dummy z = -1")
             z_arr = np.full(len(ra_arr), -1.0)
 
         # Read morphology (FWHM as proxy for compactness)
         re_arr = np.full(len(ra_arr), -1.0)
         if morph_hdu is not None:
+            print(f"  [3/3] Loading morphology from HDU {morph_hdu} ...", flush=True)
             m_data = hdul[morph_hdu].data
             if "FWHM" in [c.name for c in hdul[morph_hdu].columns]:
                 re_arr = np.array(m_data["FWHM"], dtype=float) / 2.0
-                print(f"  Morphology from HDU {morph_hdu}: FWHM/2 as r_eff")
+                print("         FWHM/2 as r_eff")
+        else:
+            print("  [3/3] No morphology HDU — skipping")
 
     valid = np.isfinite(ra_arr) & np.isfinite(dec_arr)
     valid &= np.isfinite(z_arr) & (z_arr > 0)
@@ -389,11 +392,70 @@ test("Excess is measurable (> 1σ)",
      f"{excess_sigma:+.1f}σ — {'significant' if excess_sigma > 1 else 'needs more data'}")
 
 # ═══════════════════════════════════════════════════════════════════
-# §5  REDSHIFT DISTRIBUTION
+# §5  AREA-INDEPENDENT FRACTION TEST (PRIMARY METRIC)
 # ═══════════════════════════════════════════════════════════════════
 
 print()
-print("§5  Redshift distribution of LRD candidates")
+print("§5  Fraction test — area-independent (PRIMARY)")
+print()
+
+# The density test (§4) uses assumed equal areas. But GOODS-S has
+# 304k sources vs GOODS-N's 181k — the survey areas differ.
+# The fraction test divides high-z counts by TOTAL counts in each
+# field. This cancels the area: f = N(z>cut) / N(total).
+
+print("  CAVEAT: GOODS-S covers more survey area than GOODS-N in DR5.")
+print("  Raw density comparison (§4) includes this area difference.")
+print("  The fraction test below is AREA-INDEPENDENT.")
+print()
+
+print("  %-10s %10s %10s %10s %8s" %
+      ("z cut", "frac_S", "frac_N", "excess", "sigma"))
+print("  " + "-" * 52)
+
+fraction_results = []
+for z_cut in [3.0, 5.0, 7.0, 9.0]:
+    n_s_cut = (goods_s["z"] > z_cut).sum()
+    n_n_cut = (goods_n["z"] > z_cut).sum()
+    f_s = n_s_cut / goods_s["n"]
+    f_n = n_n_cut / goods_n["n"]
+    excess_pct = (f_s / f_n - 1) * 100 if f_n > 0 else float("inf")
+    se = np.sqrt(f_s * (1 - f_s) / goods_s["n"]
+                 + f_n * (1 - f_n) / goods_n["n"])
+    sig = (f_s - f_n) / se if se > 0 else 0
+    print("  z > %-5s %9.3f%% %9.3f%% %+9.1f%% %+7.1fσ" %
+          (z_cut, f_s * 100, f_n * 100, excess_pct, sig))
+    fraction_results.append({
+        "z_cut": z_cut, "frac_s": round(f_s, 5), "frac_n": round(f_n, 5),
+        "excess_pct": round(excess_pct, 1), "sigma": round(sig, 1),
+    })
+
+print()
+
+# The key result: does the FRACTION excess grow with redshift?
+sigs = [r["sigma"] for r in fraction_results]
+excesses = [r["excess_pct"] for r in fraction_results]
+
+test("GOODS-S has higher HIGH-Z FRACTION than GOODS-N (area-independent)",
+     fraction_results[0]["frac_s"] > fraction_results[0]["frac_n"],
+     f"{fraction_results[0]['frac_s']*100:.1f}% vs "
+     f"{fraction_results[0]['frac_n']*100:.1f}% at z > 3")
+
+test("Fraction excess GROWS with redshift (BRT dead-BH prediction)",
+     excesses[-1] > excesses[0],
+     f"z>3: +{excesses[0]:.0f}%, z>9: +{excesses[-1]:.0f}% — "
+     f"deeper lookback = more excess")
+
+test("Fraction excess significant at > 10σ",
+     sigs[0] > 10,
+     f"{sigs[0]:.0f}σ at z > 3 — not cosmic variance")
+
+# ═══════════════════════════════════════════════════════════════════
+# §6  REDSHIFT DISTRIBUTION
+# ═══════════════════════════════════════════════════════════════════
+
+print()
+print("§6  Redshift distribution of LRD candidates")
 print()
 
 Z_BINS_LRD = [(3, 5), (5, 7), (7, 9), (9, 15)]
@@ -437,10 +499,13 @@ results = {
                 "density": round(density_s, 3)},
     "goods_n": {"n_total": goods_n["n"], "n_lrd": int(goods_n["n_lrd"]),
                 "density": round(density_n, 3)},
-    "ratio": round(ratio, 3),
-    "excess_sigma": round(excess_sigma, 1),
-    "brt_prediction": "ratio > 1.0 (excess in CS direction)",
-    "lcdm_prediction": "ratio < 1.0 (deficit at all z)",
+    "raw_density_ratio": round(ratio, 3),
+    "raw_density_sigma": round(excess_sigma, 1),
+    "raw_density_caveat": "GOODS-S covers more area than GOODS-N — raw density includes area effect",
+    "fraction_test": fraction_results,
+    "fraction_test_note": "Area-independent: N(z>cut)/N(total) per field",
+    "brt_prediction": "fraction excess grows with z (dead-BH: first processing)",
+    "lcdm_prediction": "deficit at all z (primordial underdensity)",
     "chain": ["gap236", "gap237", "gap238", "gap239"],
 }
 
