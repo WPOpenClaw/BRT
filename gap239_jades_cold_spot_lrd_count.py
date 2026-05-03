@@ -166,37 +166,40 @@ def load_jades_fits(path):
             return None
 
         # Read coords
+        print(f"  [1/3] Loading coordinates from HDU {coord_hdu} ...", flush=True)
         coord_data = hdul[coord_hdu].data
         ra_arr = np.array(coord_data["RA"], dtype=float)
         dec_arr = np.array(coord_data["DEC"], dtype=float)
-        print(f"  Coords from HDU {coord_hdu}: {len(ra_arr)} sources")
+        print(f"         {len(ra_arr)} sources loaded")
 
         # Read photo-z
         if z_hdu is not None:
+            print(f"  [2/3] Loading photo-z from HDU {z_hdu} ...", flush=True)
             z_data = hdul[z_hdu].data
             z_a = np.array(z_data["z_a"], dtype=float)
             z_cols = [c.name for c in hdul[z_hdu].columns]
-            print(f"  Photo-z from HDU {z_hdu}: z_a column, "
-                  f"{len(z_a)} rows")
-            print(f"    z columns available: "
+            print(f"         {len(z_a)} redshifts loaded")
+            print(f"         z columns: "
                   f"{[c for c in z_cols if 'z' in c.lower() or 'prob' in c.lower()][:12]}")
-            # IDs should match (same catalog, same order)
             if len(z_a) == len(ra_arr):
                 z_arr = z_a
             else:
-                print("  WARNING: ID count mismatch, matching by index")
+                print("         WARNING: row count mismatch, matching by index")
                 z_arr = z_a[:len(ra_arr)]
         else:
-            print("  WARNING: No photo-z HDU found")
+            print("  [2/3] No photo-z HDU found — using dummy z = -1")
             z_arr = np.full(len(ra_arr), -1.0)
 
         # Read morphology (FWHM as proxy for compactness)
         re_arr = np.full(len(ra_arr), -1.0)
         if morph_hdu is not None:
+            print(f"  [3/3] Loading morphology from HDU {morph_hdu} ...", flush=True)
             m_data = hdul[morph_hdu].data
             if "FWHM" in [c.name for c in hdul[morph_hdu].columns]:
                 re_arr = np.array(m_data["FWHM"], dtype=float) / 2.0
-                print(f"  Morphology from HDU {morph_hdu}: FWHM/2 as r_eff")
+                print("         FWHM/2 as r_eff")
+        else:
+            print("  [3/3] No morphology HDU — skipping")
 
     valid = np.isfinite(ra_arr) & np.isfinite(dec_arr)
     valid &= np.isfinite(z_arr) & (z_arr > 0)
