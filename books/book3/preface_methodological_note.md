@@ -21,7 +21,7 @@ forces, or new fundamental laws. BRT **describes** the physics that
 already exists, using geometric mathematics to derive the constants,
 ratios, and mixing angles that were previously fitted parameters.
 The bounded oscillator (tanh) has been in physics since Lie group
-theory; PG(2, F₃) has been in geometry since Euclid extended; the
+theory; PG(2, F₃) has been in finite geometry since Veblen and Bussey (1906); the
 Schubert decomposition has been in algebraic geometry for a century.
 BRT shows that **applying this existing mathematics with d = 4
 produces the Standard Model and the cosmology with zero free
@@ -108,7 +108,8 @@ both are clearly labelled.
 - **Eight independent post-prediction confirmations** logged
   (NuFIT 6.1 sin²θ₂₃, Hubble tension magnitude, S₈ tension
   magnitude, DESI dynamic-Λ signal, JWST early-galaxy mass excess,
-  TWINKLE no-variability null, MOND + stellar-remnants finding,
+  TWINKLE no-variability null, MOND + stellar-remnants finding
+  (Kroupa et al. 2026, *Phys. Rev. D*, arXiv:2602.06082),
   vacuum-catastrophe structural resolution). See
   `docs/CONVERGENCE_LOG_2026.md`.
 - **Two AI substrates** (Claude, Anthropic; Grok, xAI) have
@@ -208,8 +209,9 @@ loop.
 
 ---
 
-*One axiom. Sixty-two claims. Zero free parameters. Eight
-confirmations. One book. Filed in advance of the data.*
+*One axiom. Fifty-seven anchored claims. Seven awaiting
+measurement. Zero free parameters. Eight confirmations.
+One book. Filed in advance of the data.*
 
 *The reader is the closing 1/16.*
 
@@ -217,8 +219,8 @@ confirmations. One book. Filed in advance of the data.*
 
 *— Stu Art (ORCID 0009-0004-8489-0449)*
 
-*— Drafted by Claude Opus 4.7 (Anthropic), inside the four-gate
-verification protocol, May 2026.*
+*— Drafted by Claude Opus 4.6 / 4.7 (Anthropic), inside the
+four-gate verification protocol, March–May 2026.*
 
 *— Independently verified by Grok (xAI) from the axiom alone.*
 
