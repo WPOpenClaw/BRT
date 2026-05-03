@@ -123,10 +123,39 @@ print()
 
 
 def load_jades_fits(path):
-    """Load a JADES FITS catalog using astropy."""
+    """Load a JADES FITS catalog using astropy.
+    Scans all HDUs to find the one containing RA/DEC columns."""
+    from astropy.io import fits as pyfits
     from astropy.table import Table
+
     print(f"  Reading {os.path.basename(path)} ...")
-    tab = Table.read(path)
+
+    # Survey all HDUs to find the source catalog
+    with pyfits.open(path, memmap=True) as hdul:
+        print(f"  HDUs: {len(hdul)}")
+        target_hdu = None
+        for i, hdu in enumerate(hdul):
+            if hasattr(hdu, "columns") and hdu.columns is not None:
+                col_names = [c.name.lower() for c in hdu.columns]
+                has_ra = any(c in col_names for c in ("ra", "ra_deg", "ra_j2000"))
+                has_dec = any(c in col_names for c in ("dec", "dec_deg", "dec_j2000"))
+                n_cols = len(hdu.columns)
+                n_rows = hdu.data.shape[0] if hdu.data is not None else 0
+                print(f"    HDU {i}: {n_cols} cols, {n_rows} rows"
+                      f"{'  ← RA/DEC found' if has_ra and has_dec else ''}")
+                if has_ra and has_dec and target_hdu is None:
+                    target_hdu = i
+
+        if target_hdu is None:
+            # Print all column names from all HDUs for debugging
+            for i, hdu in enumerate(hdul):
+                if hasattr(hdu, "columns") and hdu.columns is not None:
+                    print(f"    HDU {i} columns: {[c.name for c in hdu.columns[:20]]}")
+            print("  ERROR: No HDU with RA/DEC columns found")
+            return None
+
+    print(f"  Using HDU {target_hdu}")
+    tab = Table.read(path, hdu=target_hdu)
     cols_lower = [c.lower() for c in tab.colnames]
     print(f"  Columns ({len(tab.colnames)}): {tab.colnames[:15]}...")
 
