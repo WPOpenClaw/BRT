@@ -423,6 +423,95 @@ def check_status_consistency(path: Path, text: str) -> list[tuple[int, str]]:
     return out
 
 
+# ============================================================
+# INTRA-FILE CONSISTENCY — find the same labelled quantity
+# appearing with different numerical values within one file.
+# Catches "86,136×" vs "79,067×" for the same speedup, etc.
+# ============================================================
+
+# Patterns that capture a number + unit/context label.
+# Each match produces (value_str, label) where label is the unit/context.
+# Patterns require SPECIFIC context labels — not just units.
+# "79,000× faster" and "285,000× faster" would be a contradiction,
+# but "79,000× faster" and "285,000× memory" are different quantities.
+LABELLED_NUMBER_PATTERNS = [
+    # speedup ratios with SAME qualifier
+    (r"([\d,]+(?:\.\d+)?)\s*×\s*(faster)\b",
+     lambda m: (m.group(1).replace(",", ""), "×faster")),
+    (r"[Ss]peedup[^:]*?:\s*\*?\*?([\d,]+(?:\.\d+)?)\s*×",
+     lambda m: (m.group(1).replace(",", ""), "×speedup")),
+    # memory compression with SAME qualifier
+    (r"([\d,]+(?:\.\d+)?)\s*×\s*(less memory|memory compression|memory reduction)",
+     lambda m: (m.group(1).replace(",", ""), "×memory")),
+    # vertex norm specifically
+    (r"(?:vertex\s+norm|V\(sat\)/V\(0\))\s*(?:=|≈|:)\s*([\d.]+)",
+     lambda m: (m.group(1), "vertex_norm")),
+    # ppm match specifically
+    (r"([\d.]+)\s*ppm\s*(?:match|discrepancy|agreement|from)",
+     lambda m: (m.group(1), "ppm_match")),
+    # BRT runtime specifically
+    (r"(?:BRT|PG|runtime|median)[^:]*?:\s*\*?\*?([\d.]+)\s*ms\b",
+     lambda m: (m.group(1), "runtime_ms")),
+]
+
+
+def check_intra_file_consistency(path: Path, text: str) -> list[tuple[int, str]]:
+    """Flag labelled quantities that appear with inconsistent values
+    within the same file. A quantity is 'labelled' when a number
+    appears next to a unit or context word (μK, ppm, ×faster, etc.)."""
+    from collections import defaultdict
+    out: list[tuple[int, str]] = []
+    lines = text.splitlines()
+
+    # Collect: label → [(value_str, lineno), ...]
+    seen: dict[str, list[tuple[str, int]]] = defaultdict(list)
+
+    for lineno, line in enumerate(lines, start=1):
+        for pattern, extractor in LABELLED_NUMBER_PATTERNS:
+            for match in re.finditer(pattern, line, re.IGNORECASE):
+                try:
+                    val_str, label = extractor(match)
+                    float(val_str)  # validate it's a number
+                except (ValueError, IndexError):
+                    continue
+                seen[label].append((val_str, lineno))
+
+    # Context words that make a different value OK (thresholds,
+    # comparisons with different quantities, hardware specs)
+    intra_ok = [
+        r"\bfalsifi",
+        r"\bthreshold\b",
+        r"\bwould\b",
+        r"\bRAM\b",
+        r"\boriginal\s+SL2Cfoam\b",
+        r"\bcompared\s+to\b",
+        r"\brather\s+than\b",
+    ]
+
+    # For each label, check if all values agree
+    for label, occurrences in seen.items():
+        if len(occurrences) < 2:
+            continue
+        values = {v for v, _ in occurrences}
+        if len(values) > 1:
+            first_val, first_line = occurrences[0]
+            for val, lineno in occurrences[1:]:
+                if val != first_val:
+                    ws = max(0, lineno - 3)
+                    we = min(len(lines), lineno + 1)
+                    window = " ".join(lines[ws:we])
+                    is_ok = any(
+                        re.search(w, window, re.IGNORECASE)
+                        for w in intra_ok
+                    )
+                    if not is_ok:
+                        out.append((lineno,
+                            f"intra-file inconsistency [{label}]: "
+                            f"line {first_line} has {first_val}, "
+                            f"line {lineno} has {val}"))
+    return out
+
+
 def scan_file(path: Path, root: Path) -> list[tuple[Path, int, str]]:
     """Run all checks on a single file. Return list of contradictions.
 
@@ -440,6 +529,8 @@ def scan_file(path: Path, root: Path) -> list[tuple[Path, int, str]]:
         for lineno, msg in check_gap_references(path, text, root):
             issues.append((path, lineno, msg))
         for lineno, msg in check_canonical_values(path, text):
+            issues.append((path, lineno, msg))
+        for lineno, msg in check_intra_file_consistency(path, text):
             issues.append((path, lineno, msg))
     if path.suffix == ".py":
         for lineno, msg in check_status_consistency(path, text):

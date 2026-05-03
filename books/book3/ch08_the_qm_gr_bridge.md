@@ -206,7 +206,7 @@ the BRT geometric vertex amplitude on PG(2, F₃) and compares
 it to SL2Cfoam's output for the same vertex. The result:
 **vertex norm 101/24 matched to 7.6 ppm.** The BRT
 computation produces the same answer as the standard tool —
-but 450× smaller in memory and ~83,000× faster in time.
+but 285,000× smaller in memory and ~79,000× faster in time.
 
 The holonomy flow on PG(2, F₃) also produces the **n_eff
 discrete ladder** — a combinatorial invariant (not a running
