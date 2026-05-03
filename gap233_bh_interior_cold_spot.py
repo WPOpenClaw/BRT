@@ -26,7 +26,6 @@ Tier: quick (<5 sec)
 """
 
 import json
-import math
 import os
 import numpy as np
 
@@ -226,17 +225,17 @@ DT_TOTAL = DT_AFTER_GRADIENT
 COVERAGE = abs(DT_TOTAL / DT_OBSERVED)
 IMPROVEMENT = abs(DT_TOTAL / DT_STANDARD_ISW)
 
-print(f"  ┌─────────────────────────────────────────────────┐")
+print("  ┌─────────────────────────────────────────────────┐")
 print(f"  │  Standard ISW (void only):     {DT_STANDARD_ISW:>8.1f} μK      │")
 print(f"  │  × bounded potential (sech²):  ×{BOUNDED_ENHANCEMENT:>5.2f}          │")
 print(f"  │  × Fe-NV enhancement:          ×{COMPOUND_RATIO:>5.2f}          │")
 print(f"  │  × gradient ratio (BH int.):   ×{GRADIENT_RATIO:>5.4f}        │")
-print(f"  │  ───────────────────────────────────────────     │")
+print("  │  ───────────────────────────────────────────     │")
 print(f"  │  BRT TOTAL:                    {DT_TOTAL:>8.1f} μK      │")
 print(f"  │  OBSERVED:                     {DT_OBSERVED:>8.1f} μK      │")
 print(f"  │  COVERAGE:                     {COVERAGE*100:>7.0f}%         │")
 print(f"  │  IMPROVEMENT OVER STANDARD:    {IMPROVEMENT:>7.1f}×         │")
-print(f"  └─────────────────────────────────────────────────┘")
+print("  └─────────────────────────────────────────────────┘")
 print()
 
 test("BRT total covers >50% of Cold Spot",
@@ -320,7 +319,7 @@ print()
 print(f"  Cold Spot coverage: {COVERAGE*100:.0f}%")
 print(f"  Improvement over standard: {IMPROVEMENT:.1f}×")
 print(f"  Total multiplier: {TOTAL_MULTIPLIER:.2f}×")
-print(f"  Zero free parameters. Three mechanisms. One geometry.")
+print("  Zero free parameters. Three mechanisms. One geometry.")
 print("=" * 70)
 
 # Save results

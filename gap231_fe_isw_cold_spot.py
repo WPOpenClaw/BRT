@@ -47,7 +47,6 @@ Tier: quick (<5 sec)
 import json
 import math
 import os
-import numpy as np
 
 print("=" * 70)
 print("  gap231_fe_isw_cold_spot.py")
@@ -428,7 +427,7 @@ print("     projection correction from the dimensional ladder.")
 DT_AT_VOID_Z = 143/2048 * (1 - math.exp(-Z_CENTER / 1.5))
 print(f"     At z = {Z_CENTER}: ΔT(z) ≈ {DT_AT_VOID_Z*100:.2f}%")
 print(f"     This modifies the ISW integral by ~{DT_AT_VOID_Z*100:.1f}%")
-print(f"     — small at z=0.22 (linear regime) but non-zero.")
+print("     — small at z=0.22 (linear regime) but non-zero.")
 print()
 
 # Component 3: The void is deeper than measured
@@ -436,10 +435,10 @@ print("  3. THE VOID IS DEEPER THAN MEASURED")
 print(f"     Standard surveys measure δ = {DELTA_VOID} (visible).")
 print(f"     Including Fe-remnant deficit: δ_eff = {DELTA_EFF:.4f}")
 print(f"     The void is {abs(DELTA_EFF/DELTA_VOID)*100:.0f}% of")
-print(f"     its measured depth in total mass terms. Standard")
-print(f"     void surveys underestimate the true density contrast")
-print(f"     because they don't count the missing Fe-correlated")
-print(f"     stellar remnants (Kroupa 2026).")
+print("     its measured depth in total mass terms. Standard")
+print("     void surveys underestimate the true density contrast")
+print("     because they don't count the missing Fe-correlated")
+print("     stellar remnants (Kroupa 2026).")
 print()
 
 # Component 4: The σ* = ln(3) release valve
@@ -450,12 +449,12 @@ print("  4. THE σ* = ln(3) RELEASE VALVE (Ch06)")
 print(f"     At σ* = ln(3) ≈ {SIGMA_STAR:.4f}:")
 print(f"       tanh²(σ*) = {TANH2_STAR:.3f} (64% saturated)")
 print(f"       sech²(σ*) = {SECH2_STAR:.3f} (36% gradient)")
-print(f"     This is the 'dew point' where matter condenses")
-print(f"     from pure EM. Regions that expanded faster through")
-print(f"     σ* produced LESS matter and LESS Fe — creating the")
-print(f"     primordial voids that later appear as cold spots.")
-print(f"     The Cold Spot may be the oldest scar from the")
-print(f"     geometry's first moment of matter creation.")
+print("     This is the 'dew point' where matter condenses")
+print("     from pure EM. Regions that expanded faster through")
+print("     σ* produced LESS matter and LESS Fe — creating the")
+print("     primordial voids that later appear as cold spots.")
+print("     The Cold Spot may be the oldest scar from the")
+print("     geometry's first moment of matter creation.")
 print()
 
 # Estimate: if primordial + ISW + Θ_μν all contribute
@@ -464,7 +463,7 @@ DT_PRIMORDIAL_EST = DT_BRT_ISW * 3.0  # rough: primordial ≈ 3× ISW
 DT_THETA_CORRECTION = DT_BRT_ISW * DT_AT_VOID_Z
 DT_TOTAL_BRT = DT_BRT_ISW + DT_PRIMORDIAL_EST + DT_THETA_CORRECTION
 
-print(f"  ROUGH TOTAL ESTIMATE (all components):")
+print("  ROUGH TOTAL ESTIMATE (all components):")
 print(f"    Late-time Fe-ISW:    {DT_BRT_ISW:.1f} μK")
 print(f"    Primordial (est 3×): {DT_PRIMORDIAL_EST:.1f} μK")
 print(f"    Θ_μν correction:     {DT_THETA_CORRECTION:.1f} μK")
@@ -516,6 +515,6 @@ if failed == 0:
     print("  ALL TESTS PASSED")
 else:
     print(f"  {failed} FAILURE(S) — the 10% gap threshold (§5)")
-    print(f"  This is the Fe-ISW floor. Primordial component needed for full explanation.")
+    print("  This is the Fe-ISW floor. Primordial component needed for full explanation.")
 print("=" * 70)
 print(f"\n  Updated results → {out_path}")

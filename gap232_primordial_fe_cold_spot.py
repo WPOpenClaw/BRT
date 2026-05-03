@@ -34,7 +34,6 @@ Tier: quick (<5 sec)
 import json
 import math
 import os
-import numpy as np
 
 print("=" * 70)
 print("  gap232_primordial_fe_cold_spot.py")
@@ -242,11 +241,11 @@ print(f"  At emergence (void):    σ = {SIGMA_VOID:.4f}, sech² = {SECH2_VOID:.4
 print(f"  Pair-production ratio:  {PAIR_EFFICIENCY_RATIO:.6f}")
 print(f"  Deficit:                {(1-PAIR_EFFICIENCY_RATIO)*100:.4f}%")
 print()
-print(f"  At the linear level, the primordial Fe deficit from")
+print("  At the linear level, the primordial Fe deficit from")
 print(f"  differential expansion through σ* is tiny ({(1-PAIR_EFFICIENCY_RATIO)*1e6:.1f} ppm).")
-print(f"  The observed 50% metallicity deficit in the Eridanus void")
-print(f"  is dominated by LATER processes (missed enrichment cycles,")
-print(f"  feedback winds) — but the primordial seed is set at σ*.")
+print("  The observed 50% metallicity deficit in the Eridanus void")
+print("  is dominated by LATER processes (missed enrichment cycles,")
+print("  feedback winds) — but the primordial seed is set at σ*.")
 
 test("Void has lower pair-production efficiency at σ*",
      PAIR_EFFICIENCY_RATIO < 1.0,
@@ -263,11 +262,11 @@ print()
 # All components:
 DT_TOTAL = DT_PRIMORDIAL_TOTAL + DT_LATE_ISW
 
-print(f"  Component breakdown:")
+print("  Component breakdown:")
 print(f"    Sachs-Wolfe (primordial):  {DT_SW:.1f} μK")
 print(f"    Early ISW (eISW):          {DT_EISW:.1f} μK")
 print(f"    Late-time Fe-ISW (gap231): {DT_LATE_ISW:.1f} μK")
-print(f"    ────────────────────────────────")
+print("    ────────────────────────────────")
 print(f"    TOTAL BRT prediction:      {DT_TOTAL:.1f} μK")
 print(f"    Observed Cold Spot:        {DT_OBSERVED_UK:.1f} μK")
 print(f"    Coverage:                  {abs(DT_TOTAL/DT_OBSERVED_UK)*100:.0f}%")
@@ -377,9 +376,9 @@ print("  NET BRT PREDICTION (corrected):")
 
 DT_NET_BRT = DT_LATE_ISW  # Only the late-time ISW counts
 print(f"    Fe-amplified late-time ISW: {DT_NET_BRT:.1f} μK (gap231)")
-print(f"    This IS the BRT contribution: 21% of observed.")
-print(f"    The remaining 79% is primordial + alignment — not")
-print(f"    from the Fe partition. This is honest.")
+print("    This IS the BRT contribution: 21% of observed.")
+print("    The remaining 79% is primordial + alignment — not")
+print("    from the Fe partition. This is honest.")
 print()
 
 test("gap232 correctly identified the sign of the primordial component",

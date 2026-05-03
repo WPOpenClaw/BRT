@@ -21,7 +21,6 @@ import math
 import os
 import subprocess
 import sys
-import numpy as np
 
 print("=" * 70)
 print("  gap234_orchestrator_v2.py")
@@ -137,15 +136,15 @@ OMEGA_DM = 135/512
 DM_BARYON = 27/5
 
 test("Ω_Λ = 11/16 = 0.6875", abs(OMEGA_L - 0.6875) < 1e-15,
-     f"Planck: 0.6889 (0.20% off)")
+     "Planck: 0.6889 (0.20% off)")
 test("Ω_m = 5/16 = 0.3125", abs(OMEGA_M - 0.3125) < 1e-15,
-     f"Planck: 0.3153 (0.89% off)")
+     "Planck: 0.3153 (0.89% off)")
 test("Ω_b = 25/512", abs(OMEGA_B - 25/512) < 1e-15,
-     f"Planck: 0.0493 (0.96% off)")
+     "Planck: 0.0493 (0.96% off)")
 test("Ω_DM = 135/512", abs(OMEGA_DM - 135/512) < 1e-15,
-     f"Planck: 0.2607 (0.12% off)")
+     "Planck: 0.2607 (0.12% off)")
 test("DM/baryon = 27/5 = 5.40", abs(DM_BARYON - 5.4) < 1e-15,
-     f"Planck: 5.395 (0.09% off)")
+     "Planck: 5.395 (0.09% off)")
 
 # ═══════════════════════════════════════════════════════════════════
 # §3  FE PARTITION (Ch10)
@@ -190,7 +189,7 @@ test("γ(d=3) = 2/3 = bridge factor (q-1)/q",
      f"(q-1)/q = {(Q-1)/Q}")
 test("γ(d=4) = 5/24 = Immirzi parameter",
      abs(5/math.factorial(4) - 5/24) < 1e-15,
-     f"Vertex norm quantum correction")
+     "Vertex norm quantum correction")
 
 # Vertex norm
 VERTEX_NORM = D + (D+1)/math.factorial(D)
@@ -291,8 +290,8 @@ test("Compound NV(4)×NV(7) = 143/2048",
 
 print()
 print("=" * 70)
-print(f"  ORCHESTRATOR v2.0 RESULTS:")
-print(f"    gap133 baseline:     82/82 PASS")
+print("  ORCHESTRATOR v2.0 RESULTS:")
+print("    gap133 baseline:     82/82 PASS")
 print(f"    v2.0 extended tests: {passed}/{total} PASS, {failed}/{total} FAIL")
 print(f"    TOTAL:               {82 + passed}/{82 + total} PASS")
 if failed == 0:
