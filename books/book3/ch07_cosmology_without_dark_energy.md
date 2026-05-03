@@ -408,6 +408,10 @@ python gap102_g_h0_single_anchor.py          # H₀ from G
 python gap104_convergence_band.py            # n_s, r robustness
 python gap_temporal_confusion.py             # H₀ tension prediction
 python gap_d2_propagation.py                 # 4/3 amplification
+python gap7_pantheon_full.py                 # full Pantheon+ 1617 SNe, Δχ²=0.076
+python gap6_emcee.py                         # MCMC: CC+BAO+binned SN
+python gap4_desi_mcmc.py                     # DESI DR2 BAO constraint
+python gap1_integral.py                      # rapidity σ(z) from LQC Friedmann
 ```
 
 ---
