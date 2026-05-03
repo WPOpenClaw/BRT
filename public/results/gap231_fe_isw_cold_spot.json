@@ -1,0 +1,47 @@
+{
+  "script": "gap231_fe_isw_cold_spot.py",
+  "domain": "cosmology + CMB + Fe-partition",
+  "status": "EXPLORATORY",
+  "tests": {
+    "total": 11,
+    "passed": 10,
+    "failed": 1
+  },
+  "void_params": {
+    "delta": -0.3,
+    "R_Mpc": 200.0,
+    "z_center": 0.22,
+    "source": "Kov\u00e1cs+ 2022, DES MNRAS 510:216"
+  },
+  "metallicity": {
+    "deficit": 0.5,
+    "source": "Pustilnik+ 2018, MNRAS 479:3"
+  },
+  "fe_remnant": {
+    "factor": 2.0,
+    "source": "Kroupa+ 2026, Phys Rev D 113:043027"
+  },
+  "results": {
+    "DT_observed_uK": -150.0,
+    "DT_standard_ISW_uK": -20.0,
+    "DT_BRT_ISW_uK": -31.7,
+    "amplification_factor": 1.58,
+    "delta_effective": -0.475,
+    "gap_closed_fraction": 0.09,
+    "pct_of_observed": 21.0
+  },
+  "predictions": [
+    "Fe-depleted voids should show enhanced ISW cooling vs Fe-normal voids",
+    "Cold Spot direction should correlate with low metallicity in void surveys",
+    "Axis of Evil alignment should correlate with Fe gradient in cosmic web",
+    "Other CMB cold/hot spots should correlate with void/filament Fe abundance"
+  ],
+  "references": {
+    "cold_spot": "Planck Collaboration, A&A 594:A16 (2016)",
+    "supervoid": "Kov\u00e1cs+ 2022, MNRAS 510:216 (DES)",
+    "standard_ISW": "Mackenzie+ 2017, MNRAS 470:2328",
+    "void_metallicity": "Pustilnik+ 2018, MNRAS 479:3",
+    "stellar_remnants": "Kroupa+ 2026, Phys Rev D 113:043027",
+    "fe_partition": "gap114_brt_mond_selection_rule.py"
+  }
+}
