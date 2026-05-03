@@ -96,6 +96,11 @@ everything else:
 > **g_tt = 1 - tanh(σ)**
 
 Since |tanh(σ)| < 1 for all finite σ, we have g_tt > 0 **everywhere**.
+> ![Figure 13.2 — Regular interior](figures/fig_13_2_regular_interior.png)
+> *Figure 13.2: Standard GR $g_{tt} = 1 - 2GM/r$ (crosses zero
+> at horizon, diverges to $-\infty$) vs BRT
+> $g_{tt} = 1 - \tanh(\sigma)$ ($> 0$ everywhere, no singularity).*
+
 The metric never crosses zero. There is no flip. There is no
 singularity at "r = 0" because the geometry is bounded before
 the singular point can be reached.
@@ -193,6 +198,11 @@ terminating**. There is no final-burst Planck explosion; there
 is no information catastrophe at the endpoint; there is no need
 to invoke quantum gravity beyond the bounded geometry to handle
 the late stages.
+
+> ![Figure 13.1 — Bounded vs unbounded Hawking radiation](figures/fig_13_1_hawking_bounded.png)
+> *Figure 13.1: Standard Hawking ($P \propto 1/M^2$, diverges as
+> $M \to 0$) vs BRT bounded ($P \propto \mathrm{sech}^2(\sigma_H)$,
+> finite ceiling). The runaway evaporation problem vanishes.*
 
 This recovers Hawking's temperature formula at leading order —
 the T ∝ ℏ c³ / (G M) scaling holds in the slow-radiation regime

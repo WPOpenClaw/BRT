@@ -85,6 +85,17 @@ brightness of small galaxies despite their compactness. And they
 are abundant: the LRD population peaks around 600 Myr after the
 Big Bang and declines by ~1.5 Gyr, then disappears.
 
+> ![Figure 9.2 — Bimodal SED](figures/fig_09_2_bimodal_sed.png)
+> *Figure 9.2: Schematic LRD spectral energy distribution —
+> blue UV component + red optical component with the Balmer
+> break marked. The bimodal shape is the defining observational
+> signature.*
+
+> ![Figure 9.4 — LRD population timeline](figures/fig_09_4_lrd_population.png)
+> *Figure 9.4: LRD number density vs redshift. The population
+> peaks at the bounce era (~600 Myr, $z \approx 8$) and declines
+> by $z \approx 4$. CAPERS-LRD-z9 at $z = 9.288$ marked.*
+
 **The high-redshift anchor: CAPERS-LRD-z9 (arXiv 2505.04609,
 Taylor et al.).** Confirmed spectroscopically at **z = 9.288**.
 Broad Hβ emission line at FWHM ≈ 3500 km/s. Narrow [OIII] λλ4959,

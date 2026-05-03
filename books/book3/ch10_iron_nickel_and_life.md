@@ -86,6 +86,11 @@ structure:
 
 Iron's atomic number is twice the projective plane's point
 count. Nickel's is the central Pascal coefficient at d=4. The
+> ![Figure 10.1 — Nuclear binding energy curve](figures/fig_10_1_binding_energy.png)
+> *Figure 10.1: Binding energy per nucleon vs atomic number.
+> Fe ($Z = 26 = 2|PG(2,F_3)|$) and Ni ($Z = 28 = C(8,2)$)
+> sit at the peak — the structural endpoint of nucleosynthesis.*
+
 two numbers bracket the binding-energy peak because they are
 the closest integers to the maximum of the d=4 stability
 function — the BRT analogue of the symmetry-energy term in
@@ -162,7 +167,13 @@ hypothesis of approximately **10⁻¹⁴**.
 Nine independent measurements, all in a narrow band around
 53%. The coincidence probability is ~10⁻¹⁴. The BRT explanation:
 53% is the saturation threshold of the bounded oscillator at
-q = 3, weighted by the Schubert decomposition. It is the
+q = 3, weighted by the Schubert decomposition.
+
+> ![Figure 10.2 — The 53% resonance](figures/fig_10_2_53_percent.png)
+> *Figure 10.2: Nine independent measurements cluster at
+> 53% ± 0.67%. The 53% threshold (gold dashed) and the 0.67%
+> band are marked. $P \approx 10^{-14}$ under the null
+> hypothesis.* It is the
 cross-scale signature of the same geometry operating at every
 scale.
 

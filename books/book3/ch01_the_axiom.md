@@ -80,6 +80,12 @@ dimension from d=1 to d=24 against 24 independent geometric
 probes. d=4 scores 24 out of 24. The nearest runner-up scores
 2 out of 24. The selection is not close; it is categorical.
 
+> ![Figure 1.1 — d² = 2^d uniqueness](figures/fig_01_1_d2_eq_2d.png)
+> *Figure 1.1: The parabola $d^2$ and the exponential $2^d$ for
+> $d = 1$ to $8$. They intersect exactly once, at $d = 4$. The
+> near-miss at $d = 3$ ($9$ vs $8$, one unit of excess) is colour
+> confinement (§3).*
+
 ## §2. What d=4 gives you — immediately
 
 Once d is fixed at 4, five structural consequences follow without
