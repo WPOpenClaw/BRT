@@ -116,6 +116,105 @@ universe directly and it is 13.787 Gyr*. We have measured no
 such thing. We have measured local quantities — redshifts, fluxes,
 durations on Earth — and inferred the rest.
 
+## §2.5. The evidence — clocks actually drift
+
+The claim that time runs at different rates in different frames
+is not hypothetical. It has been measured continuously since
+1971 and is operationally verified every second of every day by
+every GPS receiver on Earth.
+
+### Hafele-Keating (1971) — the airplane experiment
+
+Joseph Hafele and Richard Keating flew four cesium-beam atomic
+clocks on commercial airliners around the world — eastward,
+then westward — and compared them to reference clocks at the
+US Naval Observatory (Hafele & Keating, *Science* 177:166–170,
+1972).
+
+| Direction | Predicted drift | Measured drift |
+|---|---|---|
+| Eastward | −40 ± 23 ns | −59 ± 10 ns |
+| Westward | +275 ± 21 ns | +273 ± 7 ns |
+
+The clocks disagreed with each other when reunited. The
+disagreement was consistent with **both** special relativity
+(velocity-dependent slowing) and general relativity
+(altitude-dependent speeding). The westward clocks gained more
+than the eastward clocks lost because the GR effect (higher
+altitude = weaker gravity = faster ticking) partially overcame
+the SR effect (moving = slower ticking). **Two relativistic
+corrections, in the same experiment, measured simultaneously.**
+
+### GPS — 38.6 microseconds per day, continuously since 1978
+
+The Global Positioning System is the most precise, continuously
+operating confirmation that time dilation is real:
+
+- **GR effect:** satellite clocks at 20,200 km altitude tick
+  **faster** by +45.8 μs/day (weaker gravitational potential)
+- **SR effect:** satellite clocks moving at 3.9 km/s tick
+  **slower** by −7.2 μs/day (velocity time dilation)
+- **Net:** satellite clocks gain **+38.6 μs/day** relative to
+  ground clocks
+
+The correction is applied by pre-tuning the satellite clock
+frequency from 10.23 MHz to 10.22999999543 MHz before launch —
+deliberately set "wrong" on the ground so it reads correctly in
+orbit. **If the relativistic correction is turned off, GPS
+positions drift by ~10 km per day and the system becomes
+useless within 2 minutes** (Ashby, *Living Reviews in
+Relativity* 6:1, 2003).
+
+This is not a theoretical prediction awaiting confirmation. It
+is an operational system running on the phone in the reader's
+pocket. Every GPS fix the reader has ever used is a measurement
+of time dilation.
+
+### NIST optical clocks (2010–2023) — the precision frontier
+
+- **2010:** NIST measured time dilation between two
+  aluminium-ion clocks separated by **33 cm** — one foot of
+  height difference. The higher clock ticked faster. (Chou
+  et al., *Science* 329:1630–1633, 2010.)
+- **2022:** JILA measured gravitational time dilation across
+  **1 mm** — the width of a pencil tip — using ~100,000
+  strontium atoms in an optical lattice. (Bothwell et al.,
+  *Nature* 602:420–424, 2022.)
+- **2023:** A miniature clock network spanning **1 cm**
+  measured a frequency gradient of −10.9 × 10⁻¹⁹ per cm,
+  consistent with GR's predicted gravitational redshift.
+  (Zheng et al., *Nature Communications* 14:4886, 2023.)
+
+**The precision has gone from airplanes (1971) to centimetres
+(2010) to millimetres (2022).** At every scale, the measurement
+confirms: clocks at different gravitational potentials tick at
+different rates. The effect is real, local, and measured.
+
+### What this means for the rest of this chapter
+
+GPS proves that time dilation is operational at the **local**
+scale — 38.6 μs/day at 20,200 km altitude, requiring both SR
+and GR simultaneously. The correction has been running
+continuously for nearly fifty years. No physicist disputes it.
+
+BRT's temporal-projection claim (§4 below) is the
+**cosmological extension** of the same mechanism: the same
+time dilation, integrated across the past light cone from
+z = 0 to z → ∞, accumulates to ΔT(z) → 143/2048 ≈ 6.98%.
+The local physics is GR. The cosmological extension is
+Θ_μν(ΔT). **No new physics is required** — only the
+recognition that what GPS corrects at 20,200 km, cosmology
+must correct across 13 billion light-years.
+
+The Hubble tension (9.31%) and the S₈ tension (9.53%) are
+what this accumulated temporal drift looks like in
+measurements that project across large redshift without
+accounting for Θ_μν. GPS is the proof that the physics is
+real. The tensions are the proof that the cosmological
+extension matters.
+
+---
+
 ## §3. The universal local-NOW
 
 BRT's claim is sharp:
