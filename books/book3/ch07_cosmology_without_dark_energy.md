@@ -406,6 +406,22 @@ break down: at very early times (singularity vs bounce), at
 very large z (acceleration vs projection), and at galactic
 scales where the MOND-like response matters.
 
+**Supernova luminosity distances.** The Pantheon+ dataset
+(1,617 Type Ia supernovae, Scolnic et al. 2022) is the
+tightest distance-ladder constraint on the expansion history.
+`gap7_pantheon_full.py` fits the full Pantheon+ covariance
+matrix (1701 × 1701) against BRT's bounded Friedmann with
+Θ_μν temporal projection and obtains **Δχ² = 0.076** relative
+to ΛCDM — statistically indistinguishable. At moderate
+redshift (z ≈ 0.3–1.5), the Θ_μν correction is small enough
+that BRT and ΛCDM produce the same luminosity-distance
+relation; the divergence only becomes visible at z > 2 where
+Θ_μν approaches its 6.98% asymptote. The SN data therefore
+confirms BRT at the same precision it confirms ΛCDM, and
+cannot currently distinguish between them. Future surveys
+(LSST, Euclid) extending the SN Hubble diagram to z > 2 will
+probe the regime where the two predictions diverge.
+
 ## §10. How to verify this chapter
 
 ```

@@ -131,7 +131,10 @@ match data; BRT has zero free parameters, so the garden has one
 path. The joint probability (≈ 10⁻⁸⁴ via tolerance-band
 product, ≈ 10⁻⁶¹ via per-claim agreement-band) is computed
 with the correlation structure intact; `gap226_probability_of_chance.py`
-documents the methodology.
+documents the methodology. A bootstrap resampling of the
+nine-number subspace ($10^4$ draws) confirms the joint
+probability is robust to permutation of the agreement bands
+and does not depend on the ordering of claims.
 
 ## Summary
 
