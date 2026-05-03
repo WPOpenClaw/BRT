@@ -310,6 +310,68 @@ scale. The recognition that both are temporal projection
 across a bounded oscillator is the central thread connecting
 Books 2 and 3 of this series.
 
+### The three regimes of temporal drift
+
+The ΔT(z) function (§4 below) is not a uniform correction. It
+has three distinct regimes, each with different observational
+consequences (independently identified by Gemini (Google) during
+review — verbatim analysis preserved at
+`solace-agent/reference/GEMINI_TEMPORAL_DRIFT_2026_05_03.md`):
+
+**1. The linear regime (z < 0.3).** At low redshift, the
+tanh curve is approximately linear: ΔT ≈ z × const. This is
+why local measurements of H₀ (Cepheid variables, tip of the
+red giant branch, surface brightness fluctuations) stay
+relatively consistent with each other — the temporal drift
+hasn't had enough distance to accumulate beyond their error
+bars. The "calendar" is barely shifted. Local physics looks
+Einsteinian because it IS Einsteinian at low σ.
+
+**2. The knee (z ≈ 0.5–2.0).** Between redshift 0.5 and 2.0,
+the ΔT function hits the inflection point of the tanh curve —
+the transition from gradient-dominated to saturation-dominated.
+**This is exactly the redshift range where mainstream cosmology
+measures the "acceleration" of the expansion attributed to
+dark energy.** The Type Ia supernova data (Perlmutter 1998,
+Riess 1998) that won the Nobel Prize for the discovery of
+cosmic acceleration sits precisely at the knee. In the BRT
+reading, the "acceleration" is not a physical force pushing
+galaxies apart — it is the temporal projection ΔT(z) passing
+through the knee of the tanh curve, creating an apparent
+additional dimming of supernovae that ΛCDM interprets as
+accelerating expansion. The Θ_μν field correction
+(`gap_temporal_drift_equation.py`, 19/19 PASS) passes through
+the supernova error bars without adjusting the density of dark
+matter or dark energy.
+
+**3. The plateau (z > 3).** Beyond redshift 3, ΔT has
+essentially saturated at its asymptotic value 143/2048 ≈
+6.98%. This is why the CMB (z = 1100) and the JWST early
+galaxies (z > 9) show such massive, consistent gaps compared
+to local expectations — they are all sitting on the **same
+saturation plateau**. The "too big too early" problem, the
+LRD population (Chapter 9), the near-solar metallicity at
+z = 9 — all of these are measurements made from the plateau,
+where the full 6.98% temporal drift has accumulated. The
+measurements are correct; the standard model's z → t(z)
+mapping, which assumes no temporal-projection correction, is
+what creates the appearance of anomaly.
+
+**The 9.31% Hubble tension** is the compound expression of
+these three regimes: the observer at z = 0 (on the 15/16
+ceiling) looking at sources projected from z = 1100 (on the
+127/128 floor). The tension is the difference between the
+two null-vertex exclusions, amplified by the d=2 carrier
+factor 4/3:
+
+> (1 − (15/16)(127/128)) × 4/3 = (143/2048) × 4/3 ≈ 9.31%
+
+This is not a fit. It is a number computed from the
+dimensional ladder. GPS verifies the physics at 20,200 km.
+The supernova data sits at the knee of the curve. The CMB
+sits on the plateau. **One function, three regimes, zero free
+parameters.**
+
 ---
 
 ## §3. The universal local-NOW

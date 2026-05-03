@@ -1,0 +1,28 @@
+{
+  "script": "gap234_orchestrator_v2.py",
+  "domain": "full BRT geometric state v2.0",
+  "status": "DERIVED (core) + EXPLORATORY (Cold Spot)",
+  "gap133_baseline": {
+    "tests": 82,
+    "passed": 82
+  },
+  "v2_extended": {
+    "tests": 49,
+    "passed": 49,
+    "failed": 0
+  },
+  "total": {
+    "tests": 131,
+    "passed": 131
+  },
+  "sections": {
+    "temporal_mechanics": "\u00a71",
+    "bounded_friedmann": "\u00a72",
+    "fe_partition": "\u00a73",
+    "immirzi": "\u00a74",
+    "cmb_bao_sn": "\u00a75",
+    "cold_spot": "\u00a76",
+    "emergence": "\u00a77",
+    "dimensional_ladder": "\u00a78"
+  }
+}

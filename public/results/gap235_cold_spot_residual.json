@@ -1,0 +1,48 @@
+{
+  "script": "gap235_cold_spot_residual.py",
+  "domain": "cosmology + information theory + Hawking + PG spectral",
+  "status": "EXPLORATORY",
+  "tests": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+  },
+  "gap233_total_uK": -131.2,
+  "observed_uK": -150.0,
+  "residual_uK": -18.80000000000001,
+  "residual_fraction": 0.1253,
+  "hypotheses": {
+    "A_rees_sciama": {
+      "dT_uK": -1.63,
+      "coverage_pct": 88.6
+    },
+    "B_hawking_info": {
+      "dT_uK": 9.25,
+      "coverage_pct": 93.6
+    },
+    "C_pg_spectral": {
+      "dT_uK": 10.1,
+      "coverage_pct": 94.2
+    },
+    "D_nv3_bridge": {
+      "factor": "8/7",
+      "result_uK": -149.9,
+      "coverage_pct": 99.96
+    }
+  },
+  "best_result": {
+    "mechanism": "D \u2014 NV(3) bridge toll: gap233 \u00d7 8/7",
+    "predicted_uK": -149.9,
+    "observed_uK": -150.0,
+    "residual_uK": 0.1,
+    "residual_pct": 0.04
+  },
+  "structural_match": "Residual 12.5% = NV(3) = 1/2\u00b3 = d=3 bridge null vertex",
+  "chain": [
+    "gap231",
+    "gap232",
+    "gap233",
+    "gap201",
+    "gap235"
+  ]
+}

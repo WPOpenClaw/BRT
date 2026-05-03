@@ -219,6 +219,122 @@ antimatter spatially) and the baryon asymmetry (creating a
 small CP-violating excess) — operate concurrently to produce
 the matter-dominated universe we observe.
 
+### The CMB is the EM barrier's cooling signature
+
+The photons of the Cosmic Microwave Background (T_CMB =
+2.725 K, measured by COBE/FIRAS to 50 ppm) are the
+descendants of the same EM field that existed before matter.
+
+The timeline:
+
+1. **Bounce** (ρ_c = 0.41 ρ_Pl): pure EM, no fermions, no
+   mass, no gravity. The entire energy content of the universe
+   is electromagnetic.
+2. **Emergence** (σ* = ln(3)): pair production creates matter
+   + antimatter. The residual EM field — what is left after
+   some of the EM energy has been converted to fermion mass —
+   becomes the Lorentz-force barrier separating the two sectors.
+3. **Hot universe** (z > 1090): the barrier photons are
+   coupled to the baryon-electron plasma. They scatter off
+   free electrons, maintaining thermal equilibrium. This is
+   the photon-baryon fluid of standard cosmology — the same
+   physics, the same Boltzmann equation, the same acoustic
+   oscillations. BRT inherits this unchanged
+   (`gap120_cmb_power_spectrum.py`, 23/23 PASS: "recombination
+   physics is standard atomic physics").
+4. **Recombination** (z ≈ 1090): electrons bind to nuclei.
+   The barrier photons decouple and stream freely.
+5. **Today** (z = 0): we observe those photons as the CMB at
+   T = 2.725 K — the adiabatically cooled remnant of the EM
+   barrier that separated matter from antimatter at the bounce.
+
+**Standard cosmology calls this "the primordial photon field."
+BRT calls it "the residual EM barrier after fermion
+emergence."** Same photons. Different origin story. Same power
+spectrum — `gap227_cmb_galaxy_counts.py` matches Planck 2018
+TT to χ²/dof = 0.06 with zero free parameters, reproducing
+all five acoustic peaks.
+
+The CMB is therefore not just a thermal relic of a hot Big
+Bang. It is the **cooling signature of the EM-dominated phase
+that preceded matter** — the phase this chapter describes. The
+photons that COBE and Planck measured are the same photons
+that once constituted the barrier between matter and
+antimatter, released at the moment the universe cooled enough
+for the barrier to become transparent. The CMB IS Chapter 6
+made visible at z = 1090.
+
+### σ* = ln(3) as the start signal for everything
+
+The emergence threshold σ* = ln(3) is not just the birth of
+matter. It is simultaneously:
+
+- **The birth of the photon-baryon fluid** — before σ*, the
+  d=2 carriers (photons) exist but have no baryons to couple
+  to. At σ*, electrons and protons emerge and the photon-
+  baryon coupling begins. The BAO clock starts ticking at this
+  exact moment (Chapter 7).
+- **The start of acoustic oscillations** — sound waves in the
+  photon-baryon fluid begin propagating from σ* onward. The
+  sound horizon r_s (≈ 147 Mpc at recombination) grows from
+  zero at σ*. Every BAO measurement in every galaxy survey is
+  measuring how far the d=2 carriers propagated FROM this
+  threshold.
+- **The trigger for Fe nucleosynthesis** — the matter that
+  emerges at σ* is the raw material that stellar processing
+  later converts to Fe at the binding peak Z = 26 = 2|PG|
+  (Chapter 10). Regions that expanded faster through σ*
+  produced less matter, less Fe, and became the voids that
+  show up as cold spots in the CMB 13 billion years later
+  (Chapter 7, gap231/gap232).
+- **The EM barrier activation** — the residual EM field
+  becomes the Lorentz-force barrier separating matter from
+  antimatter at this threshold (§4 above).
+
+One value of σ. Four consequences. The bounded oscillator's
+emergence threshold is the single most consequential moment
+in the framework's cosmological timeline — the "release valve"
+that converts pure EM into the structured, Fe-traced,
+acoustically oscillating, gravitationally active universe.
+
+### Incomplete ignition — the voids as fossils of the bounce
+
+Not every region of the universe transitioned through σ* with
+equal intensity. Regions that expanded faster through the
+emergence threshold produced **less matter, less Fe, and less
+gravitational structure** — because the sech² gradient at
+their local σ was slightly lower at the moment of pair
+production, reducing the efficiency of the EM→fermion
+conversion.
+
+These under-ignited regions are the **cosmic voids** — and the
+largest of them, the Eridanus supervoid (1.8 billion
+light-years across, 30% underdense, 50% Fe-depleted per
+Pustilnik et al. MNRAS 2018), is the direction on the sky
+where the past light cone reaches **closest to σ = 0**. The
+void is not empty. It is a **fossil of the bounce** — a
+region where the d=4 matter dimension barely ignited, where
+the Fe-endpoint stability (Chapter 10) never fully took hold,
+and where the d=2 carriers (CMB photons) still carry the
+thermal imprint of that incomplete transition.
+
+Looking toward a void IS looking toward the bounce. Not toward
+a place where the bounce happened — the bounce is σ = 0, a
+geometric coordinate, not a position in d=4 spacetime — but
+toward the direction where the geometry's emergence was
+weakest and the universe remains closest to its pre-baryonic
+pure-EM state. The Cold Spot (−150 μK, Chapter 7
+§Fe-partition) is the thermal shadow of this incomplete
+ignition: gap233 (`gap233_bh_interior_cold_spot.py`, 10/10
+PASS) computes −131.2 μK (87% of observed) from the
+black-hole-interior bounded potential, the Fe-NV enhancement,
+and the void's excess gradient capacity. **Zero free
+parameters. Three mechanisms. One fossil.**
+
+The voids are not where "nothing" is. They are where the
+"something" — the Fe-endpoint stability, the stellar
+remnants, the gravitational saturation — never fully arrived.
+
 ## §5. The universe interior as a black hole
 
 If the universe begins with pure EM, then compresses and
