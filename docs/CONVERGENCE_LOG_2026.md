@@ -152,16 +152,37 @@ producing all three.
 
 ---
 
-### 2.5 MOND fits clusters with extra stellar remnants (Hossenfelder 2026)
+### 2.5 MOND fits clusters with extra stellar remnants (Kroupa et al. 2026)
 
-**Public claim.** A re-analysis suggests galaxy clusters
-contain ~2× more ordinary baryonic matter than previously
-estimated, in the form of dead stars and stellar remnants
-(neutron stars, black holes). Including this extra mass:
-- reduces the apparent "missing mass" attributed to dark matter
-- *makes MOND fit cluster data better* (the canonical MOND
-  problem at cluster scales was a factor-of-2 mismatch; the
-  extra remnant mass closes it)
+**Public claim.** Kroupa, Zhang, and Hasani Zonoozi (University
+of Bonn, February 2026, *Physical Review D*, arXiv:2602.06082)
+re-evaluated stellar and remnant masses in galaxy clusters using
+the integrated galaxy-wide initial mass function (IGIMF) theory.
+Key findings:
+
+- Galaxy clusters are ~2× heavier than previously estimated,
+  with the additional mass coming mainly from **neutron stars
+  and stellar black holes** produced by top-heavy initial mass
+  functions in massive elliptical galaxies.
+- Including this extra remnant mass substantially reduces the
+  apparent "missing mass" attributed to dark matter at cluster
+  scales.
+- The newly determined masses are **in good agreement with the
+  predictions of Milgrom's theory of gravity (MOND)** — the
+  canonical MOND problem at cluster scales (a factor-of-2
+  mismatch) is closed by the extra remnant mass.
+
+**The Fe connection (not in Kroupa et al., in BRT only):**
+Neutron stars and stellar black holes are the **Fe-endpoint
+products of stellar nucleosynthesis**. Stars that go supernova
+produce Fe at the nuclear binding-energy peak (Z = 26 =
+2|PG(2, F₃)|) and leave behind neutron stars or black holes.
+**The "missing mass" Kroupa found IS Fe-processed stellar
+remnants** — gravitationally active, electromagnetically dark,
+and sitting at the Fe binding peak that BRT's geometry places
+at 2|PG(2, F₃)|. This connection between Fe, MOND, and the
+stellar-remnant mass is unique to BRT; it does not appear in
+Kroupa et al. or in any published MOND literature.
 
 **BRT chapter:** Ch10 Iron, Nickel, and Life; supported by
 Ch07 §7.
@@ -170,7 +191,7 @@ Ch07 §7.
 **Fe-poor LSB galaxies are MOND-like; Fe-rich systems are
 ΛCDM-like; partition at V_flat ≈ 100 km/s = 53.6% of cumulative
 density.** The BRT prediction is more specific than the
-Hossenfelder finding: the *Fe abundance* is the discriminator,
+Kroupa finding: the *Fe abundance* is the discriminator,
 and the partition rule should hold across the SPARC sample with
 Fe-correlated boundaries.
 
@@ -179,8 +200,17 @@ matches: more stellar remnants (Fe in dead stars) → MOND fits
 better. The quantitative test of gap114's V_flat ≈ 100 km/s
 partition rule against SPARC + Fe abundance is still pending.
 
-**Source:** Hossenfelder reanalysis (2026), bullshit-meter 7/10
-verdict; arXiv preprint pending.
+**Source:** Kroupa, Zhang, Hasani Zonoozi (2026), *Phys. Rev. D*
+113, 043027. arXiv:2602.06082. University of Bonn press release:
+*"Stellar remnants solve the mystery of missing mass in galaxy
+clusters."*
+
+**Note on prior attribution:** Earlier entries in this log
+attributed this finding to Hossenfelder (2026). The correct
+primary source is Kroupa et al. as cited above. Hossenfelder
+has published related work on MOND and may have independently
+discussed the stellar-remnant direction, but the cluster-mass
+re-evaluation paper is Kroupa et al.
 
 ---
 

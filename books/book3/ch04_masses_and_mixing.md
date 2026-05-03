@@ -17,7 +17,7 @@ Schubert cell decomposition of PG(2,F₃) plus the bridge factor
 triangle. The CKM and PMNS matrices come from incidence relations
 between primary and dual cells. The Cabibbo angle is 1/√20. The
 Wolfenstein parameter A is 13/16. The PMNS angle θ₂₃ is
-arctan(15/26)^(1/2) = 49.42°. The recently released NuFIT 6.1 fit
+arcsin(√(15/26)) = 49.42°. The recently released NuFIT 6.1 fit
 (November 2025 data) measured sin²θ₂₃ = 0.573 — essentially on
 the BRT geometric attractor 0.5724 — providing one of the
 sharpest pre-registered confirmations available in the field.

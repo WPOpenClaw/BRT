@@ -306,7 +306,8 @@ ways worth naming:
    (Chapter 5) predicts: any ΛCDM fit must absorb Θ_μν into an
    apparently varying Λ.
 
-2. **Hossenfelder 2026: MOND fits clusters when stellar
+2. **Kroupa et al. 2026 (*Phys. Rev. D*, arXiv:2602.06082):
+   MOND fits clusters when stellar
    remnants are included** (factor-of-2 reduction in missing
    mass). Consistent with Chapter 10's Fe-correlated partition
    rule — stellar remnants are Fe-bearing.
