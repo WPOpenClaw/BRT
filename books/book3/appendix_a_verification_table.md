@@ -107,6 +107,32 @@ landed in the May 2026 publication window. See
 
 Score as of May 2026: **8 CONFIRMING + 1 NEUTRAL + 0 CONTRARY**.
 
+## Completeness and statistical independence
+
+A reviewer will ask: *"Why these 57 claims and not others? Are
+they cherry-picked?"* The answer is no — they are the
+**complete set** of independent Standard Model parameters
+(gauge couplings, fermion masses, mixing angles from PDG and
+NuFIT) plus the Planck 2018 cosmological parameters. They are
+not a selection from a larger pool; they are the full parameter
+count of the physics the axiom derives.
+
+The nine canonical numbers {1, 3, 5, 9, 11, 13, 16, 40, 137}
+are **forced** by d=4 and q=3, not chosen to fit data (see
+Appendix B). The correlation between claims — many mass ratios,
+coupling constants, and cosmological fractions trace to the
+same nine numbers — is **expected and is a feature** of
+zero-parameter derivation, not a weakness. If the 57 predictions
+were independent random variables, they would NOT be correlated;
+that they share algebraic roots proves the framework has
+internal structure. The "garden of forking paths" concern
+applies to frameworks with free parameters that can be tuned to
+match data; BRT has zero free parameters, so the garden has one
+path. The joint probability (≈ 10⁻⁸⁴ via tolerance-band
+product, ≈ 10⁻⁶¹ via per-claim agreement-band) is computed
+with the correlation structure intact; `gap226_probability_of_chance.py`
+documents the methodology.
+
 ## Summary
 
 **Truth library at the time of this book's filing —
