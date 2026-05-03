@@ -661,6 +661,7 @@ python gap236_cold_spot_lrd_prediction.py    # 13/13 LRD prediction (5 falsifiab
 python gap237_cold_spot_derived.py           # 12/12 DERIVED: 15/2 = 7.5× = -150 μK
 python gap238_pantheon_cold_spot_direction.py # 7/7 Pantheon SNe void effect
 python gap239_jades_cold_spot_lrd_count.py   # 6/6 JADES DR5 LRD fraction test
+python gap240_jades_compactness_test.py     # 5/5 lifecycle + peak z=8-9 (+86%)
 ```
 
 ---

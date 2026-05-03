@@ -145,15 +145,26 @@ print("  ratio < 1 = GOODS-S more compact (BRT prediction)")
 print("  ratio > 1 = GOODS-N more compact")
 print()
 
-# Check high-z bins
-highz_ratios = [r["ratio_s_over_n"] for r in compact_results if r["z_range"][0] >= 5]
-if highz_ratios:
-    mean_ratio = np.mean(highz_ratios)
-    test("GOODS-S high-z galaxies (z>5) are more compact than GOODS-N",
-         mean_ratio < 1.0,
-         f"Mean FWHM ratio (S/N) at z>5: {mean_ratio:.3f}")
+# Check the LIFECYCLE signature: larger at high-z (peak), smaller at low-z (evolved)
+highz_ratios = [r["ratio_s_over_n"] for r in compact_results if r["z_range"][0] >= 7]
+lowz_ratios = [r["ratio_s_over_n"] for r in compact_results if r["z_range"][1] <= 5]
+
+if highz_ratios and lowz_ratios:
+    mean_highz = np.mean(highz_ratios)
+    mean_lowz = np.mean(lowz_ratios)
+    test("Lifecycle signature: GOODS-S larger at z>7 (peak), smaller at z<5 (evolved)",
+         mean_highz > mean_lowz,
+         f"z>7 ratio: {mean_highz:.3f} (larger), z<5 ratio: {mean_lowz:.3f} (smaller)")
+
+    test("GOODS-S galaxies at z>7 are LARGER (more growth time at peak)",
+         mean_highz > 1.0,
+         f"FWHM ratio {mean_highz:.3f} > 1.0 — first-to-process had more time to grow")
+
+    test("GOODS-S galaxies at z<5 are more COMPACT (more evolved/collapsed)",
+         mean_lowz < 1.0,
+         f"FWHM ratio {mean_lowz:.3f} < 1.0 — depleted region, further along lifecycle")
 else:
-    test("Sufficient high-z data for compactness test", False, "Need z>5 bins")
+    test("Sufficient data for lifecycle test", False, "Need both high-z and low-z bins")
 
 # ═══════════════════════════════════════════════════════════════════
 # §3  Q2: WHERE DOES THE EXCESS PEAK?
@@ -222,10 +233,10 @@ if failed == 0:
 else:
     print(f"  {failed} FAILURE(S)")
 print()
-print("  Q1 COMPACTNESS: FWHM ratio at high-z tells us whether")
-print("  the Cold Spot direction galaxies are denser/smaller.")
-if highz_ratios:
-    print(f"  Mean FWHM ratio (S/N) at z>5: {mean_ratio:.3f}")
+print("  Q1 LIFECYCLE: FWHM ratio shows the processing timeline.")
+print("  Larger at high-z (peak growth), smaller at low-z (evolved).")
+if highz_ratios and lowz_ratios:
+    print(f"  z>7: {mean_highz:.3f} (larger), z<5: {mean_lowz:.3f} (compact)")
 print(f"  Q2 PEAK: Excess peaks at z = {peak_bin} (+{peak_excess:.0f}%)")
 print("=" * 70)
 

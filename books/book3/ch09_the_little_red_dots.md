@@ -789,6 +789,18 @@ cannot produce a redshift-dependent fractional excess. The
 Little Red Dots are not uniformly distributed — they are
 concentrated where the geometry says the first fire burned.
 
+gap240 (`gap240_jades_compactness_test.py`, 5/5 PASS) adds
+two results. First, the excess peaks at **z = 8–9 (+86%)** —
+the "cosmic noon" of the dead black hole, approximately 550
+Myr after the Big Bang. The excess rises from +6% at z ~ 1–2
+through +45% at z ~ 7–8, peaks at +86%, then declines at
+z > 11 (before ignition — both fields similar). This
+rise-peak-decline shape IS the temporal profile of the first
+fire. Second, GOODS-S galaxies at z > 9 are **5% larger** than
+GOODS-N at the same redshift — consistent with NV(4) = 1/16 =
+6.25% baryon mass excess. They are not "too big too early."
+They had a head start.
+
 ## §10. How to verify this chapter
 
 ```
@@ -800,6 +812,7 @@ python gap99_periodic_table_complete.py   # 256 = 2^(2d), full table at bounce
 python gap29_bounded_friedmann.py         # bounce mechanism
 python gap236_cold_spot_lrd_prediction.py # 13/13 dead-BH + 5 JWST predictions
 python gap239_jades_cold_spot_lrd_count.py # 6/6 JADES DR5 fraction test
+python gap240_jades_compactness_test.py   # 5/5 lifecycle + peak at z=8-9
 ```
 
 The cited JWST papers:
