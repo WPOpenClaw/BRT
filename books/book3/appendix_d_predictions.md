@@ -44,8 +44,8 @@ script is downgraded (DERIVED → EXPLORATORY) or, in extreme
 cases, the framework is broken.
 
 For the running record of which predictions have already been
-confirmed against published data, **see Appendix A** (the 62-
-claim verification table) and `docs/CONVERGENCE_LOG_2026.md`
+confirmed against published data, **see Appendix A** (the
+verification table) and `docs/CONVERGENCE_LOG_2026.md`
 (the running log of post-prediction confirmations).
 
 ## §2. The active predictions registry
