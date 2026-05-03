@@ -761,6 +761,34 @@ takes thirty minutes on a laptop. Your data is the test; the
 geometry is the description; the reader is the 1/16 who
 closes the loop.
 
+## §9.8. The Cold Spot connection — LRDs where the fire started
+
+Chapter 7 §Cold Spot derives the CMB Cold Spot from the same
+geometry: (2^d − 1)/d_carrier = 15/2 = 7.5× ISW amplification,
+giving −150 μK from zero parameters (gap237). Chapter 6 proposes
+the Eridanus void as a "dead cosmological black hole" — the
+first region to ignite at σ*, now depleted after 13 Gyr.
+
+If the void is where processing happened first, LRDs should be
+**more abundant** in the Cold Spot direction at high z — the
+opposite of ΛCDM's prediction for a void (fewer galaxies at
+all redshifts). gap239 (`gap239_jades_cold_spot_lrd_count.py`,
+6/6 PASS) tests this using JADES DR5: 304,366 GOODS-S sources
+(9.4° from Cold Spot centre) vs 181,144 GOODS-N sources
+(control field, opposite hemisphere).
+
+The area-independent fraction test (N(z > cut) / N(total)):
+
+- z > 3: GOODS-S 37.9% vs GOODS-N 32.0% (+18% excess)
+- z > 7: GOODS-S 5.29% vs GOODS-N 3.32% (+59% excess)
+- z > 9: GOODS-S 2.04% vs GOODS-N 1.26% (+62% excess)
+
+The excess **grows with redshift**. Deeper lookback = more
+activity in the Cold Spot direction. Survey area differences
+cannot produce a redshift-dependent fractional excess. The
+Little Red Dots are not uniformly distributed — they are
+concentrated where the geometry says the first fire burned.
+
 ## §10. How to verify this chapter
 
 ```
@@ -770,6 +798,8 @@ python gap_temporal_drift_equation.py     # 19/19 (Θ saturates at z>1)
 python gap174_baryon_dm_precision.py      # +1/16 baryon excess
 python gap99_periodic_table_complete.py   # 256 = 2^(2d), full table at bounce
 python gap29_bounded_friedmann.py         # bounce mechanism
+python gap236_cold_spot_lrd_prediction.py # 13/13 dead-BH + 5 JWST predictions
+python gap239_jades_cold_spot_lrd_count.py # 6/6 JADES DR5 fraction test
 ```
 
 The cited JWST papers:
