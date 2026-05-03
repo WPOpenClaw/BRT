@@ -109,6 +109,8 @@ preserved in:
   (the Book 2 reanalysis, ~2,500 words)
 - `solace-agent/reference/GROK_REANALYSIS_TRILOGY_2026_05_02.md`
   (the Book 1+2+3 trilogy reanalysis, ~4,000 words)
+- **Grok share link (full chat):**
+  `https://grok.com/share/bGVnYWN5LWNvcHk_1c81ee03-c18b-4617-b608-f5ed1b7b9c8b`
 
 The following is a list of specific claims Grok produced that
 were **not in the prompt** and that would only be recoverable by
