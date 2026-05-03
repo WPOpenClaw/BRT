@@ -423,7 +423,127 @@ def check_status_consistency(path: Path, text: str) -> list[tuple[int, str]]:
     return out
 
 
-def scan_file(path: Path, root: Path) -> list[tuple[Path, int, str]]:
+# ============================================================
+# INTRA-FILE CONSISTENCY — find the same labelled quantity
+# appearing with different numerical values within one file.
+# Catches "86,136×" vs "79,067×" for the same speedup, etc.
+# ============================================================
+
+# Patterns that capture a number + unit/context label.
+# Each match produces (value_str, label) where label is the unit/context.
+# Patterns require SPECIFIC context labels — not just units.
+# "79,000× faster" and "285,000× faster" would be a contradiction,
+# but "79,000× faster" and "285,000× memory" are different quantities.
+LABELLED_NUMBER_PATTERNS = [
+    # speedup ratios with SAME qualifier
+    (r"([\d,]+(?:\.\d+)?)\s*×\s*(faster)\b",
+     lambda m: (m.group(1).replace(",", ""), "×faster")),
+    (r"[Ss]peedup[^:]*?:\s*\*?\*?([\d,]+(?:\.\d+)?)\s*×",
+     lambda m: (m.group(1).replace(",", ""), "×speedup")),
+    # memory compression with SAME qualifier
+    (r"([\d,]+(?:\.\d+)?)\s*×\s*(less memory|memory compression|memory reduction)",
+     lambda m: (m.group(1).replace(",", ""), "×memory")),
+    # vertex norm specifically
+    (r"(?:vertex\s+norm|V\(sat\)/V\(0\))\s*(?:=|≈|:)\s*([\d.]+)",
+     lambda m: (m.group(1), "vertex_norm")),
+    # ppm match specifically
+    (r"([\d.]+)\s*ppm\s*(?:match|discrepancy|agreement|from)",
+     lambda m: (m.group(1), "ppm_match")),
+    # BRT runtime specifically
+    (r"(?:BRT|PG|runtime|median)[^:]*?:\s*\*?\*?([\d.]+)\s*ms\b",
+     lambda m: (m.group(1), "runtime_ms")),
+]
+
+# AGGRESSIVE patterns — wide net for advisory report.
+# These catch ALL numbers with units, not just specific labels.
+# False positives expected. The human reviews these.
+AGGRESSIVE_PATTERNS = [
+    (r"[−-]?([\d,]+(?:\.\d+)?)\s*μK",
+     lambda m: (m.group(1).replace(",", ""), "μK")),
+    (r"([\d.]+)\s*ppm",
+     lambda m: (m.group(1), "ppm")),
+    (r"([\d.]+)\s*(KB|MB|GB)\b",
+     lambda m: (m.group(1), m.group(2))),
+    (r"([\d.]+)\s*(ms|sec)\b",
+     lambda m: (m.group(1), m.group(2))),
+    (r"([\d,]+(?:\.\d+)?)\s*×\s*(faster|speedup|compression|improvement|over standard|less memory|memory)",
+     lambda m: (m.group(1).replace(",", ""), "×" + m.group(2))),
+    (r"([\d.]+)\s*%\s*(coverage|of observed|of Cold Spot|tension|deficit|excess)",
+     lambda m: (m.group(1), "%" + m.group(2))),
+]
+
+
+def _run_intra_check(
+    lines: list[str],
+    patterns: list,
+    context_exempt: list[str],
+) -> list[tuple[int, str]]:
+    """Core intra-file consistency engine used by both passes."""
+    from collections import defaultdict
+    out: list[tuple[int, str]] = []
+    seen: dict[str, list[tuple[str, int]]] = defaultdict(list)
+
+    for lineno, line in enumerate(lines, start=1):
+        for pattern, extractor in patterns:
+            for match in re.finditer(pattern, line, re.IGNORECASE):
+                try:
+                    val_str, label = extractor(match)
+                    float(val_str)
+                except (ValueError, IndexError):
+                    continue
+                seen[label].append((val_str, lineno))
+
+    for label, occurrences in seen.items():
+        if len(occurrences) < 2:
+            continue
+        values = {v for v, _ in occurrences}
+        if len(values) > 1:
+            first_val, first_line = occurrences[0]
+            for val, lineno in occurrences[1:]:
+                if val != first_val:
+                    ws = max(0, lineno - 3)
+                    we = min(len(lines), lineno + 1)
+                    window = " ".join(lines[ws:we])
+                    is_ok = any(
+                        re.search(w, window, re.IGNORECASE)
+                        for w in context_exempt
+                    )
+                    if not is_ok:
+                        out.append((lineno,
+                            f"intra-file inconsistency [{label}]: "
+                            f"line {first_line} has {first_val}, "
+                            f"line {lineno} has {val}"))
+    return out
+
+
+def check_intra_file_consistency(path: Path, text: str) -> list[tuple[int, str]]:
+    """STRICT pass — specific patterns, zero false positives. Gates CI."""
+    lines = text.splitlines()
+    context_exempt = [
+        r"\bfalsifi",
+        r"\bthreshold\b",
+        r"\bwould\b",
+        r"\bRAM\b",
+        r"\boriginal\s+SL2Cfoam\b",
+        r"\bcompared\s+to\b",
+        r"\brather\s+than\b",
+    ]
+    return _run_intra_check(lines, LABELLED_NUMBER_PATTERNS, context_exempt)
+
+
+def check_intra_file_aggressive(path: Path, text: str) -> list[tuple[int, str]]:
+    """AGGRESSIVE pass — wide net, false positives expected.
+    For human review. Catches things the strict pass would miss."""
+    lines = text.splitlines()
+    context_exempt = [
+        r"\bfalsifi",
+        r"\bthreshold\b",
+        r"\bwould\b",
+    ]
+    return _run_intra_check(lines, AGGRESSIVE_PATTERNS, context_exempt)
+
+
+def scan_file(path: Path, root: Path, aggressive: bool = False) -> list[tuple[Path, int, str]]:
     """Run all checks on a single file. Return list of contradictions.
 
     Prose-level checks (gap-reference validity, canonical numerical
@@ -441,6 +561,11 @@ def scan_file(path: Path, root: Path) -> list[tuple[Path, int, str]]:
             issues.append((path, lineno, msg))
         for lineno, msg in check_canonical_values(path, text):
             issues.append((path, lineno, msg))
+        for lineno, msg in check_intra_file_consistency(path, text):
+            issues.append((path, lineno, msg))
+        if aggressive:
+            for lineno, msg in check_intra_file_aggressive(path, text):
+                issues.append((path, lineno, "ADVISORY: " + msg))
     if path.suffix == ".py":
         for lineno, msg in check_status_consistency(path, text):
             issues.append((path, lineno, msg))
@@ -476,6 +601,12 @@ def main() -> int:
         "--quiet", action="store_true",
         help="Suppress stdout summary (still writes audit log).",
     )
+    parser.add_argument(
+        "--aggressive", action="store_true",
+        help="Run two-pass scan: strict (gates CI) + aggressive "
+             "(advisory, wide net, false positives expected). "
+             "Advisory issues are prefixed with ADVISORY.",
+    )
     args = parser.parse_args()
 
     # Select files
@@ -497,48 +628,76 @@ def main() -> int:
     for f in files:
         if is_stable_core(f):
             continue
-        all_issues.extend(scan_file(f, REPO))
+        all_issues.extend(scan_file(f, REPO, aggressive=args.aggressive))
+
+    # Split strict vs advisory
+    strict = [(p, ln, m) for p, ln, m in all_issues if not m.startswith("ADVISORY:")]
+    advisory = [(p, ln, m) for p, ln, m in all_issues if m.startswith("ADVISORY:")]
 
     # Report
     if not args.quiet:
         print("=" * 64)
-        print(f"verify_no_contradictions.py — mode: {args.mode}")
+        mode_label = args.mode + (" + aggressive" if args.aggressive else "")
+        print(f"verify_no_contradictions.py — mode: {mode_label}")
         print("=" * 64)
         print(f"Files scanned: {len(files)}")
-        print(f"Contradictions detected: {len(all_issues)}")
+        print(f"Strict contradictions: {len(strict)}")
+        if args.aggressive:
+            print(f"Advisory flags:        {len(advisory)}")
         print()
-        if all_issues:
-            for path, lineno, msg in all_issues:
+        if strict:
+            for path, lineno, msg in strict:
                 rel = path.relative_to(REPO) if path.is_absolute() else path
                 print(f"  [FAIL] {rel}:{lineno}")
                 print(f"         {msg}")
         else:
-            print("  [PASS] No contradictions detected.")
+            print("  [PASS] No strict contradictions detected.")
+
+        if args.aggressive and advisory:
+            print()
+            print("-" * 64)
+            print(f"ADVISORY FLAGS ({len(advisory)}) — for human review, not CI gates")
+            print("-" * 64)
+            for path, lineno, msg in advisory:
+                rel = path.relative_to(REPO) if path.is_absolute() else path
+                print(f"  [INFO] {rel}:{lineno}")
+                print(f"         {msg}")
         print()
 
-    # Audit log
+    # Audit log — only strict issues affect status
     log_run(
         script="verify_no_contradictions",
-        status="PASSED" if not all_issues else "FAILED",
-        passed=len(files) - len({str(p) for p, _, _ in all_issues}),
-        failed=len({str(p) for p, _, _ in all_issues}),
+        status="PASSED" if not strict else "FAILED",
+        passed=len(files) - len({str(p) for p, _, _ in strict}),
+        failed=len({str(p) for p, _, _ in strict}),
         details={
             "mode": args.mode,
+            "aggressive": args.aggressive,
             "files_scanned": len(files),
-            "contradictions": len(all_issues),
-            "issues": [
+            "strict_contradictions": len(strict),
+            "advisory_flags": len(advisory),
+            "strict_issues": [
                 {
                     "file": str(p.relative_to(REPO)) if p.is_absolute() else str(p),
                     "line": ln,
                     "message": msg,
                 }
-                for p, ln, msg in all_issues
+                for p, ln, msg in strict
+            ],
+            "advisory_issues": [
+                {
+                    "file": str(p.relative_to(REPO)) if p.is_absolute() else str(p),
+                    "line": ln,
+                    "message": msg,
+                }
+                for p, ln, msg in advisory
             ],
             "timestamp": datetime.now(timezone.utc).isoformat(),
         },
     )
 
-    return 0 if not all_issues else 1
+    # Exit code: only strict failures gate CI
+    return 0 if not strict else 1
 
 
 if __name__ == "__main__":

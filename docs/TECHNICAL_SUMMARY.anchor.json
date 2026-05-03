@@ -1,19 +1,19 @@
 {
   "filename": "TECHNICAL_SUMMARY.md.anchor.solace",
-  "chain_id": "ANCHOR-TECHNICAL_SUMMARY-20260331",
-  "hash": "f9bf3e0f5ec55bbfa1e008b5bc04891a97b393d2e5aa6318c9213d0b81e27e4e",
-  "timestamp": "2026-03-31T13:52:41Z",
+  "chain_id": "ANCHOR-TECHNICAL_SUMMARY-20260503",
+  "hash": "feca54127bd8c5699e747bc42ea0294a1beec7368a151e2876df8a56b5ad7cb1",
+  "timestamp": "2026-05-03T19:24:52Z",
   "fields": {
     "EVENT": "ANCHOR_CREATED",
     "FILE": "TECHNICAL_SUMMARY.md",
-    "CONTENT_HASH": "f3c67ce5683154e8e75239b96d3e82117521e83440d8888cec0480394c7a09f3",
-    "FILE_SIZE": "11650",
-    "LINE_COUNT": "222",
+    "CONTENT_HASH": "b0bba5fb2b41ddeb7f83d8d852845216d5c43ede5de7084f5719be96056bd062",
+    "FILE_SIZE": "13758",
+    "LINE_COUNT": "253",
     "STATUS": "ANCHORED",
     "NOTE": "Cryptographic anchor for TECHNICAL_SUMMARY.md",
-    "TIMESTAMP": "2026-03-31T13:52:41Z",
-    "CHAIN ID": "ANCHOR-TECHNICAL_SUMMARY-20260331"
+    "TIMESTAMP": "2026-05-03T19:24:52Z",
+    "CHAIN ID": "ANCHOR-TECHNICAL_SUMMARY-20260503"
   },
   "anchored_file": "/home/user/BRT/docs/TECHNICAL_SUMMARY.md",
-  "content_hash": "f3c67ce5683154e8e75239b96d3e82117521e83440d8888cec0480394c7a09f3"
+  "content_hash": "b0bba5fb2b41ddeb7f83d8d852845216d5c43ede5de7084f5719be96056bd062"
 }

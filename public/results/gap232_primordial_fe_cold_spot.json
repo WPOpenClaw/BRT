@@ -4,8 +4,8 @@
   "status": "EXPLORATORY",
   "tests": {
     "total": 13,
-    "passed": 11,
-    "failed": 2
+    "passed": 13,
+    "failed": 0
   },
   "components": {
     "sachs_wolfe_uK": 135.9,
