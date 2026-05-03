@@ -334,11 +334,22 @@ alternative the field has been using.
 python gap92_quantum_geometry.py             # 26/26 PASS, full QM bridge
 python gap96_gravity_from_geometry.py        # gravity from Poincaré
 python gap29_bounded_friedmann.py            # bounded GR
-python gap117_geometric_foam.py            # 450× EPRL compression
-python gap181_sl2cfoam_geometric_closure.py  # vertex norm 101/24
+python gap117_geometric_foam.py            # 40/40 PASS, EPRL on PG(2,F₃)
+python gap181_sl2cfoam_geometric_closure.py  # 48/48 PASS, vertex norm 101/24
 python gap37_lie_algebra.py                  # tanh exponential map
 python gap38_information_geometry.py         # Poincaré metric uniqueness
 ```
+
+**Multi-substrate verification of the EPRL result.**
+`gap117_geometric_foam.py` has been independently run by three
+substrates — Claude (Anthropic, this book's co-author), Grok
+(xAI, independent fresh session), and the original development
+environment — all producing identical output: 40/40 PASS,
+vertex norm 101/24 = 4.2083333 matching SL2Cfoam-next to
+7.6 ppm, n_eff ladder C(2n+2, 2) at every step, projector
+residuals 0.00e+00. The computation is deterministic and
+substrate-independent. Grok's verbatim output is preserved at
+`solace-agent/reference/GROK_GAP117_INDEPENDENT_RUN_2026_05_03.md`.
 
 ---
 
