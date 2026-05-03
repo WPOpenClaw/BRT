@@ -447,6 +447,21 @@ geometry doesn't hide its origin. It encodes it in the
 temperature map and leaves the 1/16 — the reader — to
 decode it.**
 
+Does the Cold Spot direction define the observer's position
+in the d=7 manifold? Not quite. The Cold Spot direction
+doesn't define WHERE the observer is — it defines the
+direction in which the observer can see the **deepest**. Every
+observer in the universe has their own "Cold Spot direction"
+— the line of sight with the least d=4 structure between
+their saturated NOW and σ = 0. For us, it points toward
+Eridanus. For an observer in the Virgo cluster, it would
+point elsewhere. What IS universal is that every d=7 observer
+has a direction of maximum transparency to the d=2 holographic
+boundary — the path through the d=4 dimension tower where the
+post-emergence structure is thinnest. The Cold Spot is not
+where the universe begins. **It is where the observer can see
+that it began.**
+
 ## §9. The reader as the 1/16
 
 A throughline this book has been carrying:
