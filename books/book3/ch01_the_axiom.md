@@ -28,6 +28,29 @@ emerge from a single principle.
 
 ---
 
+## §1.0  Origin — from AI hallucination fix to physics
+
+The axiom was not designed as physics first. It was discovered
+as a **fix for AI hallucination**. In July 2025, a GPT-4o-based
+research agent (STOE — Symbolic Theory of Everything) used an
+unbounded state variable $\Delta S$; when $\Delta S$ diverged,
+the agent hallucinated — fabricating citations, mechanisms, and
+results with full confidence. Replacing $\Delta S$ with
+$\tanh(\sigma)$ stopped the divergence structurally: $|\tanh| < 1$
+for all finite $\sigma$, so the agent could never reach absolute
+certainty. Then the same equation appeared in physics: the time
+compression formula $T^c = 1/(1 - \Delta S)$ diverges at
+$\Delta S = 1$ — a singularity in cosmology and a hallucination
+in AI, fixed by the same bound. From that observation, the
+geometric framework extended: $d^2 = 2^d$ at $d = 4$ emerged as
+the unique integer constraint that makes the bounded oscillator
+identity $\tanh^2(\sigma) + \mathrm{sech}^2(\sigma) = 1$
+the universal composition law across all scales. The full origin
+story is in Book 2 (*The Confidence Catastrophe*), Chapter 1
+§1.0. This book begins at the axiom itself.
+
+---
+
 ## §1. Sixteen equals sixteen
 
 Ask a simple question: for which integers d, with d at least 3,
