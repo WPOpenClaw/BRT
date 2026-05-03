@@ -220,6 +220,55 @@ accounting for Θ_μν. GPS is the proof that the physics is
 real. The tensions are the proof that the cosmological
 extension matters.
 
+### The gravitational well sets the clock
+
+The locality is not a special property of Earth. It is a
+property of the **gravitational geometry the observer sits
+in.** Earth's clocks tick at the rate set by Earth's
+gravitational potential. If the observer were born on the
+Moon (weaker gravity), the same physics would apply but the
+clock would tick faster — and the calculated temporal and
+gravitational potential would be different. If the observer
+were on the surface of a neutron star (gravitational
+potential $\sim 0.2 c^2$, vs Earth's $\sim 10^{-9} c^2$),
+clocks would run measurably slower by a factor detectable
+across light-seconds.
+
+Extrapolate further: an observer deep inside a dense
+early-universe region — near the bounce density
+$\rho_c = 0.41 \rho_{\mathrm{Pl}}$ — experiences time at a
+rate so different from a present-day low-density observer
+that what we measure as 13.8 billion years of cosmic
+history could correspond to profoundly less elapsed proper
+time in the dense frame. This is not speculative — it is
+GR's gravitational time dilation applied honestly. The
+mathematics of the Schwarzschild solution already predicts
+that time near a sufficiently deep gravitational well
+effectively freezes relative to a distant observer. The
+cosmological case is the same physics at the scale of the
+bounded Friedmann equation.
+
+**The evidence chain:**
+
+1. **GPS (20,200 km altitude):** 38.6 μs/day drift. Measured.
+2. **NIST (33 cm → 1 mm):** gravitational time dilation at
+   laboratory scale. Measured.
+3. **Neutron star surfaces:** gravitational redshift observed
+   in X-ray spectra (Cottam et al. 2002, EXO 0748-676).
+   Measured.
+4. **Cosmological scale:** Θ_μν → 6.98% asymptotic
+   accumulation. **Predicted** — the Hubble and S₈ tensions
+   are consistent with the prediction.
+
+Each step increases the gravitational potential difference
+and the temporal drift with it. The physics does not change
+between steps — only the depth of the well. BRT's
+contribution is not new physics; it is the honest
+application of the physics GPS already verifies, extended
+to the scale GR always said it should apply at but that
+cosmology has not yet accounted for in its parameter-
+extraction pipelines.
+
 ---
 
 ## §3. The universal local-NOW
