@@ -1,0 +1,65 @@
+{
+  "script": "gap238_pantheon_cold_spot_direction.py",
+  "domain": "cosmology + Pantheon + ISW + Cold Spot",
+  "status": "EXPLORATORY",
+  "tests": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "cold_spot": {
+    "ra": 48.8,
+    "dec": -19.35,
+    "radius": 10.0
+  },
+  "n_sne_in_cs": 66,
+  "n_sne_total": 1701,
+  "bins": [
+    {
+      "z_range": [
+        0.01,
+        0.1
+      ],
+      "delta_mu": -0.526,
+      "sigma": -2.4
+    },
+    {
+      "z_range": [
+        0.1,
+        0.3
+      ],
+      "delta_mu": 0.218,
+      "sigma": 1.6
+    },
+    {
+      "z_range": [
+        0.3,
+        0.6
+      ],
+      "delta_mu": -0.045,
+      "sigma": -0.5
+    },
+    {
+      "z_range": [
+        0.6,
+        1.0
+      ],
+      "delta_mu": 0.154,
+      "sigma": 0.9
+    },
+    {
+      "z_range": [
+        1.0,
+        2.5
+      ],
+      "delta_mu": 0.143,
+      "sigma": 1.0
+    }
+  ],
+  "chain": [
+    "gap231",
+    "gap233",
+    "gap237",
+    "gap238"
+  ]
+}
