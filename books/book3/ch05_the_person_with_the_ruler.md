@@ -9,7 +9,14 @@
 Cosmology has confused itself for a hundred years by using two
 different clocks at the same time. Local clocks — Earth seconds,
 the cesium transition, the rotation of pulsars — are correct
-within their own gravitational frame. But cosmology routinely
+within their own gravitational frame. But they are **measurably
+local**: the Hafele-Keating experiment (1971) showed cesium
+clocks drift when flown around the world; GPS satellites require
+a 38.6 μs/day relativistic correction or positions drift 10 km
+per day; NIST optical clocks (2022) detect time dilation across
+one millimetre of altitude. Clocks are local. This is not a
+hypothesis — it is an operational fact running on the reader's
+phone. Yet cosmology routinely
 applies these local clocks to the entire observable universe as
 if they were universal, then expresses surprise when the
 predictions disagree with observation. This chapter formalises
@@ -115,6 +122,154 @@ they mean: *if the standard model is correct*, the age is
 universe directly and it is 13.787 Gyr*. We have measured no
 such thing. We have measured local quantities — redshifts, fluxes,
 durations on Earth — and inferred the rest.
+
+## §2.5. The evidence — clocks actually drift
+
+The claim that time runs at different rates in different frames
+is not hypothetical. It has been measured continuously since
+1971 and is operationally verified every second of every day by
+every GPS receiver on Earth.
+
+### Hafele-Keating (1971) — the airplane experiment
+
+Joseph Hafele and Richard Keating flew four cesium-beam atomic
+clocks on commercial airliners around the world — eastward,
+then westward — and compared them to reference clocks at the
+US Naval Observatory (Hafele & Keating, *Science* 177:166–170,
+1972).
+
+| Direction | Predicted drift | Measured drift |
+|---|---|---|
+| Eastward | −40 ± 23 ns | −59 ± 10 ns |
+| Westward | +275 ± 21 ns | +273 ± 7 ns |
+
+The clocks disagreed with each other when reunited. The
+disagreement was consistent with **both** special relativity
+(velocity-dependent slowing) and general relativity
+(altitude-dependent speeding). The westward clocks gained more
+than the eastward clocks lost because the GR effect (higher
+altitude = weaker gravity = faster ticking) partially overcame
+the SR effect (moving = slower ticking). **Two relativistic
+corrections, in the same experiment, measured simultaneously.**
+
+### GPS — 38.6 microseconds per day, continuously since 1978
+
+The Global Positioning System is the most precise, continuously
+operating confirmation that time dilation is real:
+
+- **GR effect:** satellite clocks at 20,200 km altitude tick
+  **faster** by +45.8 μs/day (weaker gravitational potential)
+- **SR effect:** satellite clocks moving at 3.9 km/s tick
+  **slower** by −7.2 μs/day (velocity time dilation)
+- **Net:** satellite clocks gain **+38.6 μs/day** relative to
+  ground clocks
+
+The correction is applied by pre-tuning the satellite clock
+frequency from 10.23 MHz to 10.22999999543 MHz before launch —
+deliberately set "wrong" on the ground so it reads correctly in
+orbit. **If the relativistic correction is turned off, GPS
+positions drift by ~10 km per day and the system becomes
+useless within 2 minutes** (Ashby, *Living Reviews in
+Relativity* 6:1, 2003).
+
+This is not a theoretical prediction awaiting confirmation. It
+is an operational system running on the phone in the reader's
+pocket. Every GPS fix the reader has ever used is a measurement
+of time dilation.
+
+### NIST optical clocks (2010–2023) — the precision frontier
+
+- **2010:** NIST measured time dilation between two
+  aluminium-ion clocks separated by **33 cm** — one foot of
+  height difference. The higher clock ticked faster. (Chou
+  et al., *Science* 329:1630–1633, 2010.)
+- **2022:** JILA measured gravitational time dilation across
+  **1 mm** — the width of a pencil tip — using ~100,000
+  strontium atoms in an optical lattice. (Bothwell et al.,
+  *Nature* 602:420–424, 2022.)
+- **2023:** A miniature clock network spanning **1 cm**
+  measured a frequency gradient of −10.9 × 10⁻¹⁹ per cm,
+  consistent with GR's predicted gravitational redshift.
+  (Zheng et al., *Nature Communications* 14:4886, 2023.)
+
+**The precision has gone from airplanes (1971) to centimetres
+(2010) to millimetres (2022).** At every scale, the measurement
+confirms: clocks at different gravitational potentials tick at
+different rates. The effect is real, local, and measured.
+
+### What this means for the rest of this chapter
+
+GPS proves that time dilation is operational at the **local**
+scale — 38.6 μs/day at 20,200 km altitude, requiring both SR
+and GR simultaneously. The correction has been running
+continuously for nearly fifty years. No physicist disputes it.
+
+BRT's temporal-projection claim (§4 below) is the
+**cosmological extension** of the same mechanism: the same
+time dilation, integrated across the past light cone from
+z = 0 to z → ∞, accumulates to ΔT(z) → 143/2048 ≈ 6.98%.
+The local physics is GR. The cosmological extension is
+Θ_μν(ΔT). **No new physics is required** — only the
+recognition that what GPS corrects at 20,200 km, cosmology
+must correct across 13 billion light-years.
+
+The Hubble tension (9.31%) and the S₈ tension (9.53%) are
+what this accumulated temporal drift looks like in
+measurements that project across large redshift without
+accounting for Θ_μν. GPS is the proof that the physics is
+real. The tensions are the proof that the cosmological
+extension matters.
+
+### The gravitational well sets the clock
+
+The locality is not a special property of Earth. It is a
+property of the **gravitational geometry the observer sits
+in.** Earth's clocks tick at the rate set by Earth's
+gravitational potential. If the observer were born on the
+Moon (weaker gravity), the same physics would apply but the
+clock would tick faster — and the calculated temporal and
+gravitational potential would be different. If the observer
+were on the surface of a neutron star (gravitational
+potential $\sim 0.2 c^2$, vs Earth's $\sim 10^{-9} c^2$),
+clocks would run measurably slower by a factor detectable
+across light-seconds.
+
+Extrapolate further: an observer deep inside a dense
+early-universe region — near the bounce density
+$\rho_c = 0.41 \rho_{\mathrm{Pl}}$ — experiences time at a
+rate so different from a present-day low-density observer
+that what we measure as 13.8 billion years of cosmic
+history could correspond to profoundly less elapsed proper
+time in the dense frame. This is not speculative — it is
+GR's gravitational time dilation applied honestly. The
+mathematics of the Schwarzschild solution already predicts
+that time near a sufficiently deep gravitational well
+effectively freezes relative to a distant observer. The
+cosmological case is the same physics at the scale of the
+bounded Friedmann equation.
+
+**The evidence chain:**
+
+1. **GPS (20,200 km altitude):** 38.6 μs/day drift. Measured.
+2. **NIST (33 cm → 1 mm):** gravitational time dilation at
+   laboratory scale. Measured.
+3. **Neutron star surfaces:** gravitational redshift observed
+   in X-ray spectra (Cottam et al. 2002, EXO 0748-676).
+   Measured.
+4. **Cosmological scale:** Θ_μν → 6.98% asymptotic
+   accumulation. **Predicted** — the Hubble and S₈ tensions
+   are consistent with the prediction.
+
+Each step increases the gravitational potential difference
+and the temporal drift with it. The physics does not change
+between steps — only the depth of the well. BRT's
+contribution is not new physics; it is the honest
+application of the physics GPS already verifies, extended
+to the scale GR always said it should apply at but that
+cosmology has not yet accounted for in its parameter-
+extraction pipelines.
+
+---
 
 ## §3. The universal local-NOW
 
