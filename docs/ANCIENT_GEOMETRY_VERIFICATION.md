@@ -27,6 +27,40 @@ BRT derives all physics from three axioms: bounded composition (tanh), dimension
 
 ## Civilization-by-Civilization Analysis
 
+### 0. BABYLON / SUMER (~3000–500 BCE) — The Zodiac as Projective Quotient
+
+**Source:** Babylonian star catalogues (MUL.APIN, c. 1100 BCE),
+ecliptic constellation records, IAU modern constellation
+boundaries.
+
+The ecliptic — the Sun's annual path through the sky — passes
+through **13 constellations**, not 12. The 13th is Ophiuchus
+(the serpent-bearer), between Scorpius and Sagittarius. The
+Babylonians observed all 13 but dropped Ophiuchus to produce a
+12-sign zodiac fitting their 12-month solar calendar.
+
+| Zodiac value | BRT identity | Verification |
+|---:|:---|:---|
+| 13 ecliptic constellations | \|PG(2, F₃)\| = q²+q+1 | **EXACT** |
+| 12 zodiac signs (after removal) | \|PG\| - 1 = gauge boson count | **EXACT** |
+| ~28-day lunar month | C(8,2) = C(2d,2) at d=4 | **APPROXIMATE** (synodic 29.53, sidereal 27.32) |
+| 13 lunar months per year | 13 × 28 = 364 ≈ 365 | **APPROXIMATE** |
+
+**Key insight:** The operation of reducing 13 to 12 by removing
+one element that does not fit the periodic coordinate system is
+the **projective quotient** — the same operation that takes the
+13 points of PG(2, F₃) down to 12 gauge bosons by modding out
+the overall U(1) rescaling (Book 3, Chapter 3). The Babylonians
+performed this operation on the sky ~2,500 years before
+projective geometry was formalised.
+
+**What they had:** The 13 → 12 reduction, the ~28-day cycle.
+**What they lacked:** The projective-plane formalism; the
+identification of 28 = C(2d, 2); the reason WHY 13 is the
+natural count (it is q²+q+1 at q=3).
+
+---
+
 ### 1. SUMER (~3000 BCE) — Cuneiform and Base 60
 
 **Source:** Mathematical cuneiform tablets from Ur, Nippur, Babylon. Plimpton 322 (c. 1800 BCE), YBC 7289 (c. 1600 BCE).
@@ -159,16 +193,18 @@ al-Karaji proved the binomial theorem using the arithmetic triangle — 300+ yea
 
 The same BRT structural numbers, discovered independently:
 
-| Number | Sumer | Pythagoras | Plato | China | Egypt | India | Islam |
-|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **4** | | rows=4 | tet faces | | pyr faces | | |
-| **6** | 60/10 | | tet edges | I Ching lines | | C(4,2) | C(4,2) |
-| **10** | base/6 | Tetractys | | | | | |
-| **12** | months | | ico V, oct E | zodiac | | | |
-| **24** | hours | | S₄ | | | | |
-| **60** | **base** | | | | | | |
-| **64** | | | | **hexagrams** | | **Pingala** | |
-| **360** | **degrees** | | | | | | |
+| Number | Babylon | Sumer | Pythagoras | Plato | China | Egypt | India | Islam |
+|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **4** | | | rows=4 | tet faces | | pyr faces | | |
+| **6** | | 60/10 | | tet edges | I Ching lines | | C(4,2) | C(4,2) |
+| **10** | | base/6 | Tetractys | | | | | |
+| **12** | zodiac signs | months | | ico V, oct E | | | | |
+| **13** | **ecliptic** | | | | | | | |
+| **24** | | hours | | S₄ | | | | |
+| **28** | **lunar month** | | | | | | | |
+| **60** | | **base** | | | | | | |
+| **64** | | | | | **hexagrams** | | **Pingala** | |
+| **360** | | **degrees** | | | | | | |
 
 ---
 
