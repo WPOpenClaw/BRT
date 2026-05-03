@@ -43,5 +43,16 @@
     "void_metallicity": "Pustilnik+ 2018, MNRAS 479:3",
     "stellar_remnants": "Kroupa+ 2026, Phys Rev D 113:043027",
     "fe_partition": "gap114_brt_mond_selection_rule.py"
+  },
+  "primordial_extensions": {
+    "DT_at_void_z": 0.95,
+    "delta_eff_deeper": -0.475,
+    "sigma_star": 1.0986,
+    "tanh2_star": 0.64,
+    "sech2_star": 0.36,
+    "DT_total_estimate_uK": -127.0,
+    "total_coverage_pct": 85.0,
+    "primordial_factor": "3\u00d7 (placeholder \u2014 gap232 needed)",
+    "note": "The 21% from ISW alone is the floor. Primordial + \u0398_\u03bc\u03bd raise it. Exact calculation requires gap232."
   }
 }
