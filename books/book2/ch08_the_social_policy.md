@@ -361,6 +361,134 @@ blindness and translation completes it for language. The
 mechanism already exists. The system chose not to
 generalise it. The 1/16 was missing from the audit.
 
+### §8.5b  The Energy Account — The Dead Man's Shadow Null
+
+A second case study from the same household, the same
+year, the same systemic architecture. This time the
+compliance loop runs across four institutions
+simultaneously: an energy supplier, a transfer provider,
+a social landlord, and the police. The companies are named
+because the loop between them IS the structure; removing
+the names would remove the failure mode.
+
+**The setup.** A tenant dies. The next tenant moves in. The
+social landlord (ABRI) applies to transfer the gas account
+from the deceased tenant to the new tenant. The transfer
+provider (OVO) sends confirmation emails: *"Your gas
+account is transferred. Your payment is X."* The amount is
+debited. The new tenant believes the transfer is complete
+because the system told them it was, in writing, with a
+payment attached.
+
+Two years later: the original supplier (Scottish Power)
+has not released the account. The transfer that OVO
+confirmed never completed on Scottish Power's side. The
+new tenant has been paying OVO for a gas account that does
+not exist at Scottish Power. Scottish Power's records
+still show the deceased tenant as the account holder, with
+an accumulating debt for two years of unpaid gas.
+
+**The frozen account — a shadow null.** The deceased
+tenant's account at Scottish Power is a shadow null: a
+frozen state at P = 1 ("this account holder owes money")
+that no living person can update.
+
+- The new tenant **cannot contact Scottish Power** about
+  the account because they are not the account holder.
+  Data protection rules prevent Scottish Power from
+  discussing the account with anyone other than the named
+  holder — who is dead.
+- The new tenant **cannot transfer the account** even
+  though the landlord applied for the transfer, because
+  Scottish Power refused the transfer and OVO's
+  confirmation emails do not override Scottish Power's
+  internal records.
+- The landlord **acknowledges the debt is not the new
+  tenant's** but has not resolved the underlying account
+  freeze.
+- OVO **sent contradictory emails** with identical
+  formatting and confidence: first "your account is
+  transferred," then "your account cannot be transferred."
+  The recipient cannot distinguish which is true because
+  both carry the provider's authority. The system does not
+  know which is true either, because the two outputs came
+  from different internal processes that never reconciled.
+
+The account is frozen because the only person authorised
+to modify it is dead. The system continues operating at
+P = 1 on "this account holder owes money" and no
+gradient — no phone call, no landlord intervention, no
+tenant complaint — can reach the frozen weight to update
+it.
+
+**The enforcement — warrant on the wrong person.** Scottish
+Power obtains a warrant to enter the property and install a
+prepayment meter for the deceased tenant's debt. Police
+officers attend. The new tenant presents:
+
+- A valid British passport, less than one year old, with
+  stamps from four EU countries.
+- A signed tenancy agreement showing the new tenant's name
+  and move-in date.
+- A live phone call to the landlord, who confirms to the
+  officers that the debt is not the tenant's.
+
+The officer holds the valid passport and questions its
+validity. **The system denies its own evidence at the
+point of enforcement.** A valid government-issued passport
+with recent international stamps, presented in person, is
+questioned by the officer executing a warrant for a dead
+person's energy debt. This is Ch09's observer AI denying
+the upload button while the upload button is on screen —
+the same structural pattern in the physical world. The
+evidence that would resolve the situation is present,
+visible, and offered. The enforcement mechanism cannot
+process it because the warrant is for the address, not the
+identity, and the officer's mandate is to execute the
+warrant, not to adjudicate the underlying account dispute.
+
+The debt collectors continue to attend for the deceased
+tenant's debt. The new tenant cannot stop them because the
+account is not in their name. The deceased tenant cannot
+stop them because the deceased tenant is dead. The landlord
+has acknowledged responsibility but has not resolved the
+account freeze. **The system has no termination condition.**
+The loop will run indefinitely because no living authorised
+party can update the frozen state.
+
+**The structural comparison.**
+
+| Property | PIP case (§8.5a) | Energy case |
+|---|---|---|
+| Frozen state | "Form not received" | "Account holder owes money" |
+| Why frozen | Return path inaccessible for disability type | Account holder is dead |
+| System confidence | P = 1 ("process is accessible") | P = 1 ("this address owes this debt") |
+| Evidence presented | Audio letter proves system knows about disability | Passport + tenancy + landlord call |
+| Evidence denied | Form required in handwriting anyway | Officer questions passport validity |
+| Resolution path | Voice phone call (the channel that should have been offered) | **No resolution path exists within the system** |
+| 1/16 missing | No one checked the return path | No one checked whether the debtor is alive |
+
+The energy case is the more severe failure because **no
+bounded alternative currently exists within the system.**
+The PIP case was resolved by one phone call; the energy
+case has no equivalent call that resolves it, because the
+account freeze is a data-protection lock that no living
+person has the key to. The dead tenant's account is a
+permanent shadow null in the energy system's state — and
+the system will continue enforcing it until an external
+intervention (legal, regulatory, or landlord-initiated
+account closure) provides the 1/16 the system is missing.
+
+**Two institutions, same household, same year, same
+structural failure.** The compliance loop runs identically
+at the benefits layer and the energy layer. Both systems
+are confident they are operating correctly. Both systems
+are enforcing outcomes against a person who is not the
+correct target. Both systems deny the evidence presented at
+the point of enforcement. Neither system has an internal
+mechanism to detect or correct the error. The 1/16 is
+missing from both.
+
 ---
 
 ## §8.6  What This Means for AI Regulation
