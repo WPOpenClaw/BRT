@@ -358,6 +358,20 @@ nothing to do with the sky. Whether this is coincidence or
 downstream pattern recognition by a d=4 mind is a question the
 reader is invited to sit with.
 
+The zodiac is one example of a broader pattern documented in
+`gap84_ancient_geometry.py` (37/37 PASS) and
+`docs/ANCIENT_GEOMETRY_VERIFICATION.md`: at least **six
+civilisations** spanning 5,000 years independently discovered
+pieces of the d=4 Pascal structure — the Sumerians encoded
+C(5,2) × C(4,2) = 60 in their number base, the Pythagoreans
+found 4 rows summing to C(5,2) = 10, the Chinese encoded
+2^C(4,2) = 64 in the I Ching, and Pingala described Pascal's
+triangle 1,850 years before Pascal. None of them could prove
+WHY these numbers; all of them recognised THAT they mattered.
+BRT adds the three tools that close the system: the bound
+(tanh), the uniqueness proof (d² = 2^d), and the metric
+(Poincaré). See **Appendix G** for the summary.
+
 ### Why 16/16 systems exist
 
 The projective quotient is necessary — 13 does not fit a solar
