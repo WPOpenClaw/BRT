@@ -59,8 +59,15 @@ print()
 DATA_DIR = os.path.join(os.path.dirname(__file__) or ".", "data",
                         "external", "jades")
 
-GOODS_S_PATH = os.path.join(DATA_DIR, "jades_goods_s.csv")
-GOODS_N_PATH = os.path.join(DATA_DIR, "jades_goods_n.csv")
+# Auto-detect: FITS (original) or CSV (extracted)
+FITS_S = os.path.join(DATA_DIR, "hlsp_jades_jwst_nircam_goods-s_photometry_v5.0_catalog.fits")
+FITS_N = os.path.join(DATA_DIR, "hlsp_jades_jwst_nircam_goods-n_photometry_v5.0_catalog.fits")
+CSV_S = os.path.join(DATA_DIR, "jades_goods_s.csv")
+CSV_N = os.path.join(DATA_DIR, "jades_goods_n.csv")
+
+GOODS_S_PATH = FITS_S if os.path.exists(FITS_S) else CSV_S
+GOODS_N_PATH = FITS_N if os.path.exists(FITS_N) else CSV_N
+USE_FITS = GOODS_S_PATH.endswith(".fits")
 
 has_goods_s = os.path.exists(GOODS_S_PATH)
 has_goods_n = os.path.exists(GOODS_N_PATH)
@@ -73,12 +80,11 @@ if not has_goods_s or not has_goods_n:
     if not has_goods_n:
         print(f"  MISSING: {GOODS_N_PATH}")
     print()
-    print("  Download from MAST (https://archive.stsci.edu):")
-    print("    Search: HLSP_JADES → DR5 Photometric Catalog")
-    print("    Save GOODS-S as: jades_goods_s.csv")
-    print("    Save GOODS-N as: jades_goods_n.csv")
-    print()
-    print("  See: data/external/jades/README.md for full instructions")
+    print("  Download from: https://slate.ucsc.edu/~brant/jades-dr5/")
+    print("    GOODS-S: hlsp_jades_jwst_nircam_goods-s_photometry_v5.0_catalog.fits")
+    print("    GOODS-N: hlsp_jades_jwst_nircam_goods-n_photometry_v5.0_catalog.fits")
+    print("    Place in: data/external/jades/")
+    print("    Then: pip install astropy && python gap239_jades_cold_spot_lrd_count.py")
     print()
 
     test("JADES DR5 catalogs available",
@@ -111,8 +117,62 @@ if not has_goods_s or not has_goods_n:
 # §2  LOAD CATALOGS
 # ═══════════════════════════════════════════════════════════════════
 
-print("§2  Loading JADES DR5 catalogs")
+fmt = "FITS" if USE_FITS else "CSV"
+print(f"§2  Loading JADES DR5 catalogs ({fmt} format)")
 print()
+
+
+def load_jades_fits(path):
+    """Load a JADES FITS catalog using astropy."""
+    from astropy.table import Table
+    print(f"  Reading {os.path.basename(path)} ...")
+    tab = Table.read(path)
+    cols_lower = [c.lower() for c in tab.colnames]
+    print(f"  Columns ({len(tab.colnames)}): {tab.colnames[:15]}...")
+
+    def find_col(candidates):
+        for c in candidates:
+            if c in cols_lower:
+                return tab.colnames[cols_lower.index(c)]
+        return None
+
+    ra_col = find_col(["ra", "ra_deg", "ra_j2000"])
+    dec_col = find_col(["dec", "dec_deg", "dec_j2000"])
+    z_col = find_col(["z_phot", "zphot", "z_best", "zbest",
+                       "z_a", "z_ml", "redshift", "z"])
+    re_col = find_col(["re", "r_eff", "reff", "re_arcsec",
+                        "flux_radius", "kron_radius"])
+
+    if ra_col is None or dec_col is None:
+        print("  ERROR: Could not find RA/DEC columns")
+        print(f"  Available: {tab.colnames[:30]}")
+        return None
+
+    if z_col is None:
+        print("  WARNING: No z_phot column found. Available:")
+        print(f"  {[c for c in tab.colnames if 'z' in c.lower()]}")
+        print("  Will use dummy z = -1 for all sources.")
+
+    ra_arr = np.array(tab[ra_col], dtype=float)
+    dec_arr = np.array(tab[dec_col], dtype=float)
+    z_arr = np.array(tab[z_col], dtype=float) if z_col else np.full(len(ra_arr), -1.0)
+    re_arr = np.array(tab[re_col], dtype=float) if re_col else np.full(len(ra_arr), -1.0)
+
+    valid = np.isfinite(ra_arr) & np.isfinite(dec_arr)
+    if z_col:
+        valid &= np.isfinite(z_arr) & (z_arr > 0)
+
+    print(f"  Total rows: {len(tab)}, valid: {valid.sum()}")
+    if z_col:
+        print(f"  z column: {z_col}, range: {z_arr[valid].min():.2f} to {z_arr[valid].max():.2f}")
+    if re_col:
+        print(f"  re column: {re_col}")
+
+    return {
+        "ra": ra_arr[valid], "dec": dec_arr[valid],
+        "z": z_arr[valid], "re": re_arr[valid],
+        "n": int(valid.sum()),
+    }
 
 
 def load_jades_csv(path):
@@ -150,28 +210,27 @@ def load_jades_csv(path):
             if len(parts) <= max(ra_col, dec_col, z_col):
                 continue
             try:
-                r = float(parts[ra_col])
-                d = float(parts[dec_col])
+                rv = float(parts[ra_col])
+                dv = float(parts[dec_col])
                 zv = float(parts[z_col])
                 rev = float(parts[re_col]) if re_col is not None else -1
-                ra_list.append(r)
-                dec_list.append(d)
+                ra_list.append(rv)
+                dec_list.append(dv)
                 z_list.append(zv)
                 re_list.append(rev)
             except (ValueError, IndexError):
                 continue
 
     return {
-        "ra": np.array(ra_list),
-        "dec": np.array(dec_list),
-        "z": np.array(z_list),
-        "re": np.array(re_list),
+        "ra": np.array(ra_list), "dec": np.array(dec_list),
+        "z": np.array(z_list), "re": np.array(re_list),
         "n": len(ra_list),
     }
 
 
-goods_s = load_jades_csv(GOODS_S_PATH)
-goods_n = load_jades_csv(GOODS_N_PATH)
+loader = load_jades_fits if USE_FITS else load_jades_csv
+goods_s = loader(GOODS_S_PATH)
+goods_n = loader(GOODS_N_PATH)
 
 if goods_s is None or goods_n is None:
     print("  ERROR: Failed to parse catalogs. Check format.")
