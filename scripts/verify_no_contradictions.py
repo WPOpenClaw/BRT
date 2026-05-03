@@ -344,6 +344,11 @@ VALUE_CONTEXT_OK = [
     r"\bexample\b",
     r"\bhypothetical\b",
     r"\bcounter-example\b",
+    r"\bsynodic\b",
+    r"\bsidereal\b",
+    r"\blunar\b",
+    r"\bmonth\b",
+    r"\bdays\b",
 ]
 
 
