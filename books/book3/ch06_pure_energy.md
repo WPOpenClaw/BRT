@@ -219,6 +219,51 @@ antimatter spatially) and the baryon asymmetry (creating a
 small CP-violating excess) — operate concurrently to produce
 the matter-dominated universe we observe.
 
+### The CMB is the EM barrier's cooling signature
+
+The photons of the Cosmic Microwave Background (T_CMB =
+2.725 K, measured by COBE/FIRAS to 50 ppm) are the
+descendants of the same EM field that existed before matter.
+
+The timeline:
+
+1. **Bounce** (ρ_c = 0.41 ρ_Pl): pure EM, no fermions, no
+   mass, no gravity. The entire energy content of the universe
+   is electromagnetic.
+2. **Emergence** (σ* = ln(3)): pair production creates matter
+   + antimatter. The residual EM field — what is left after
+   some of the EM energy has been converted to fermion mass —
+   becomes the Lorentz-force barrier separating the two sectors.
+3. **Hot universe** (z > 1090): the barrier photons are
+   coupled to the baryon-electron plasma. They scatter off
+   free electrons, maintaining thermal equilibrium. This is
+   the photon-baryon fluid of standard cosmology — the same
+   physics, the same Boltzmann equation, the same acoustic
+   oscillations. BRT inherits this unchanged
+   (`gap120_cmb_power_spectrum.py`, 23/23 PASS: "recombination
+   physics is standard atomic physics").
+4. **Recombination** (z ≈ 1090): electrons bind to nuclei.
+   The barrier photons decouple and stream freely.
+5. **Today** (z = 0): we observe those photons as the CMB at
+   T = 2.725 K — the adiabatically cooled remnant of the EM
+   barrier that separated matter from antimatter at the bounce.
+
+**Standard cosmology calls this "the primordial photon field."
+BRT calls it "the residual EM barrier after fermion
+emergence."** Same photons. Different origin story. Same power
+spectrum — `gap227_cmb_galaxy_counts.py` matches Planck 2018
+TT to χ²/dof = 0.06 with zero free parameters, reproducing
+all five acoustic peaks.
+
+The CMB is therefore not just a thermal relic of a hot Big
+Bang. It is the **cooling signature of the EM-dominated phase
+that preceded matter** — the phase this chapter describes. The
+photons that COBE and Planck measured are the same photons
+that once constituted the barrier between matter and
+antimatter, released at the moment the universe cooled enough
+for the barrier to become transparent. The CMB IS Chapter 6
+made visible at z = 1090.
+
 ## §5. The universe interior as a black hole
 
 If the universe begins with pure EM, then compresses and
