@@ -129,6 +129,23 @@ This is the count of the Standard Model. The minus-one is the
 overall U(1) quotient inherent to projective geometry — the same
 quotient that takes U(3)→SU(3) on the 9-cell.
 
+### How cell sizes become generator counts
+
+The assignment is not arbitrary — it is forced by the projective
+structure. A Schubert cell of dimension $k$ in PG(2, F_q)
+carries $q^k$ points. The gauge group hosted on that cell has
+rank equal to the cell size: $q^0 = 1$ generator for Cell₀
+(the U(1) photon), $q^1 = 3$ generators for Cell₁ (the SU(2)
+triplet W⁺, W⁻, Z). For Cell₂, the cell size is $q^2 = 9$,
+but the projective quotient — the defining property of
+projective geometry that identifies lines through the origin —
+removes exactly one generator from the top cell, giving
+$9 - 1 = 8$ (the SU(3) colour octet). This quotient applies
+once, globally, at the level of the full projective plane; it
+affects only the top-dimensional cell because that is the only
+cell that sees the full ambient-plane rescaling. The complete
+computational proof is in `gap90_gauge_geometry.py`.
+
 The structure is unique. There are no other Schubert cell
 decompositions of finite projective planes that yield the cell
 size sequence [1, 3, 9] with q=3. PG(2,F₂) (over the binary
