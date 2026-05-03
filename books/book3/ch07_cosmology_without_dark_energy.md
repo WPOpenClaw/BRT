@@ -422,6 +422,38 @@ cannot currently distinguish between them. Future surveys
 (LSST, Euclid) extending the SN Hubble diagram to z > 2 will
 probe the regime where the two predictions diverge.
 
+**Baryon Acoustic Oscillations — d=2 carrier propagation
+frozen into d=4 structure.** The BAO signal — the ~150 Mpc
+excess in galaxy clustering first detected by SDSS (2005) and
+now measured to sub-percent precision by DESI (2024–2026) — is
+the frozen imprint of sound waves that propagated through the
+photon-baryon fluid before recombination. In BRT's dimensional
+framework, **the sound wave IS d=2 carrier propagation**: the
+photons (d=2 massless carriers from the holographic boundary,
+Chapter 12) are coupled to the baryons and propagate acoustic
+oscillations through d=4 spacetime. At recombination (z ≈
+1090), the photons decouple and the sound wave freezes. The
+BAO scale is the sound horizon r_s — the maximum distance the
+d=2 carriers could propagate before decoupling — measured by
+a d=7 observer in the galaxy distribution.
+
+`gap120_cmb_power_spectrum.py` computes r_s from BRT's locked
+parameters: **r_s ≈ 147 Mpc** (within 5% of Planck 2018).
+`gap147_full_cosmology.py` §3 computes the full BAO
+observables (D_V/r_d, D_A/r_d, H·r_d) and tests against BOSS
+DR12 + DESI 2024 data. `gap4_desi_mcmc.py` runs the DESI DR2
+analysis with 7 BAO bins: **BRT distance deviations < 0.02%
+at all DESI redshifts** — far below measurement precision,
+statistically indistinguishable from ΛCDM.
+
+The BAO is therefore not a separate test of BRT — it is the
+d=2 carrier propagation from Chapter 12 (the holographic
+boundary) made visible in the d=4 galaxy distribution at the
+scale the sound horizon sets. The same carriers that produce
+the CMB acoustic peaks (gap120, 5 peaks matched) produce the
+BAO peak in galaxy clustering. One propagation mechanism, two
+observational imprints, zero free parameters.
+
 ## §10. How to verify this chapter
 
 ```
