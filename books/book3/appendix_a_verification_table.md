@@ -101,7 +101,7 @@ landed in the May 2026 publication window. See
 | Convergence | Source | Status |
 |---|---|---|
 | DESI: Λ not constant (2.5-3σ) | DESI 2024-2026 | CONFIRMING |
-| MOND + stellar remnants closes cluster gap | Hossenfelder 2026 | CONFIRMING (partial) |
+| MOND + stellar remnants closes cluster gap | Kroupa et al. 2026 (*Phys. Rev. D*, arXiv:2602.06082) | CONFIRMING (partial) |
 | JWST early massive galaxies "Universe Breakers" | Mather, Labbé | CONFIRMING |
 | JWST Milky Way mapping update (12% distance shift) | JWST 2026 | NEUTRAL (context) |
 
