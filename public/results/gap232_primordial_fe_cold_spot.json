@@ -1,0 +1,40 @@
+{
+  "script": "gap232_primordial_fe_cold_spot.py",
+  "domain": "cosmology + CMB + Fe-partition + primordial",
+  "status": "EXPLORATORY",
+  "tests": {
+    "total": 13,
+    "passed": 11,
+    "failed": 2
+  },
+  "components": {
+    "sachs_wolfe_uK": 135.9,
+    "early_ISW_uK": 67.9,
+    "late_ISW_uK": -31.7,
+    "total_uK": 172.1,
+    "observed_uK": -150.0,
+    "coverage_pct": 115.0,
+    "improvement_over_standard": 8.6
+  },
+  "sigma_star": {
+    "value": 1.0986,
+    "tanh_star": 0.8,
+    "sech2_star": 0.36,
+    "pair_efficiency_ratio": 0.999517
+  },
+  "fe_chain_length": 10,
+  "predictions": [
+    "Primordial density perturbation in Eridanus direction should be detectable in CMB lensing maps",
+    "Other large voids should show correlated metallicity deficit AND CMB cold spots",
+    "Fe-rich filaments should show ISW HOT spots in the CMB (inverse of Cold Spot)",
+    "The ratio of Cold Spot \u0394T to void metallicity deficit should be consistent across voids",
+    "Planck lensing reconstruction in the Eridanus direction should show enhanced convergence deficit"
+  ],
+  "references": {
+    "gap231": "gap231_fe_isw_cold_spot.py (late-time ISW)",
+    "cold_spot": "Planck Collaboration, A&A 594:A16 (2016)",
+    "void_metallicity": "Pustilnik+ 2018, MNRAS 479:3",
+    "stellar_remnants": "Kroupa+ 2026, Phys Rev D 113:043027",
+    "eISW": "Crittenden & Turok 1996; Sachs & Wolfe 1967"
+  }
+}
