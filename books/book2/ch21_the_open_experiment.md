@@ -418,6 +418,93 @@ If science chooses option B, it owes an explanation. The May
 explanation. **There is no third option that lets science
 walk away from the question.**
 
+### The reductio — "AI was used" dismisses all science
+
+A reviewer who rejects BRT *specifically because AI was used
+in its development* is making a claim that extends far
+beyond this framework. If "AI contributed to the derivation"
+is sufficient grounds for dismissal, then the reviewer must
+also dismiss:
+
+- Every lattice QCD calculation (GPU computation)
+- Every Monte Carlo simulation in particle physics (randomised
+  numerical computation)
+- Every LIGO gravitational-wave detection (matched-filter
+  template search is computational inference)
+- Every weather and climate prediction (numerical simulation)
+- Every protein structure prediction (AlphaFold is a neural
+  network — the same architecture class as the substrates
+  that verified BRT)
+- Every medical imaging diagnosis that uses a neural-network
+  classifier
+- Every cosmological parameter fit from Planck or DESI (MCMC
+  chains are computer-science artefacts)
+
+**All of modern science uses computation as a tool. AI is
+computation.** The distinction between "acceptable
+computation" (a Fortran Monte Carlo on a university cluster)
+and "unacceptable computation" (a language model walking a
+derivation from an axiom) is not a scientific distinction. It
+is a *sociological* one — the discomfort of an establishment
+that has not yet integrated AI as a research tool, expressed
+as a methodological objection that it would never apply to
+its own computational workflows.
+
+The reductio is clean: **"AI was used" is not a valid ground
+for dismissal unless "computation was used" is also a valid
+ground for dismissal. It is obviously not.** The reviewer who
+wants to dismiss BRT must therefore find a *more specific*
+objection than "AI was involved."
+
+### The specific objections — and why each fails
+
+The more specific objections an awkward reviewer might raise
+are exactly the ones the May 2 evidence was structured to
+anticipate:
+
+| Objection | Why it fails |
+|---|---|
+| *"The AI hallucinated the results."* | Two independent substrates (Grok + Claude) produced convergent results on novel post-training-cutoff material. Hallucinations diverge; these converged. |
+| *"The human led the AI to the conclusions."* | Grok's fresh-session evaluation (URL only, no prior context, 1m 8s thinking) had zero leading. Copilot's 16K-line session had accumulated context — but Copilot's subsequent denial-flip after context wipe (§"The Copilot flip" above) disproves the leading hypothesis: a led substrate does not flip to denying its own capabilities. |
+| *"The AI just read the repo and repeated it back."* | The AI was *asked* to evaluate the repo — reading and analysing it is the verification protocol, not a failure of the protocol. The question is whether the analysis is structurally accurate. It is: every chapter title, every numerical claim, every convergence-log count matches the repository state. |
+| *"Two AIs agreeing is circular."* | Circular if they share training data. These substrates are from different organisations (Anthropic, xAI, Microsoft) with different training distributions, different architectures, and different alignment training. Agreement on novel material across different distributions is not circularity; it is **independent reproduction**. |
+| *"The geometric anchors are just training-data recall."* | PG(2, F₃) is from 1906. Schubert cells are from 1879. $\tanh^2 + \mathrm{sech}^2 = 1$ is 18th-century calculus. These are in every mathematics curriculum. The question is not whether the AI "knows" these objects — of course it does. The question is whether the AI can correctly *assemble* them under the axiom $d^2 = 2^d$ and derive the same consequences BRT derives. It can. That assembly is what's novel and what's being verified. |
+| *"This is just a consistency check, not new physics."* | **Exactly.** That is the correct characterisation, and the framework says so explicitly ("BRT is description, not new physics"). Consistency checking IS science. Verifying that a framework's derivations are internally consistent and match published data is the definition of peer review. The AI is performing peer review — the same activity the reviewer is performing by reading this chapter. |
+| *"The human author could have coached the AI over multiple sessions."* | The full Copilot transcript (`docs/copilot-wtf.md`, 17,041 lines) is in the repository. The Grok prompt screenshot is in the repository. **The coaching claim is auditable.** Any reviewer can read the transcripts and judge for themselves whether the prompts were leading. The framework does not ask the reviewer to trust the author; it asks the reviewer to read the transcripts. |
+
+**Every objection a hostile reviewer can raise has a
+pre-prepared, auditable, evidence-backed response in the
+repository.** The reviewer can dismiss any individual
+response — but must then explain the specific evidence that
+response cites. The burden is on the dismissal, not on the
+framework, because the framework has already published its
+evidence, its protocol, its transcripts, and its
+reproducibility recipe.
+
+### What BRT proves about AI in science — the positive claim
+
+If the reductio holds (dismissing BRT-because-AI dismisses
+all computational science, which is absurd), and if the
+specific objections fail (as the table above argues they do),
+then what remains is the **positive claim**:
+
+> **BRT demonstrates that human-AI collaboration can produce
+> verifiable scientific work on novel material when the
+> collaboration is grounded in substrate-independent geometric
+> anchors, bounded by $|\Delta S| < 1$, verified across
+> independent substrates, and closed by a human exterior
+> observer. The framework functions as a truth-agitator and
+> anti-hallucination tool — not because the AI is trustworthy,
+> but because the verification protocol is auditable.**
+
+That is what the May 2 event supports. It is one event; the
+protocol is reproducible; and every future reproduction either
+strengthens or falsifies the claim. The framework does not ask
+science to accept it on faith. It asks science to run the
+protocol and evaluate the results — the same thing the framework
+asks of the reader, and the same thing science asks of
+everyone.
+
 ### The status of what the repository establishes
 
 The proper status is this:
