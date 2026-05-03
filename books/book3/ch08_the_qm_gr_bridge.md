@@ -14,16 +14,21 @@ safety — each proposes a complex new framework to bridge the
 two. BRT does not propose a bridge. It points out that the
 bridge already exists inside the geometry of d=4. This chapter
 shows three things in detail. First (§1-§2), the quantum theory
-is the geometry: PMNS angles, radiative corrections, and the
-path integral measure all live inside PG(2, F₃). Second (§3-§4),
-gravity is the curvature of the bounded composition law: Einstein's
-equations come from the Poincaré metric on (-1, 1), with no
-graviton needed. Third (§5-§6), the bounded oscillator's
-identity prevents both quantum UV divergences and gravitational
-singularities through the same mechanism. The bridge is not
-constructed; it is uncovered. Quantum mechanics and general
-relativity are the same theory at different resolutions of the
-same finite geometry.
+is the geometry: PMNS angles, radiative corrections, the path
+integral measure, and the EPRL spin-foam vertex amplitude all
+live inside PG(2, F₃) — and the vertex amplitude computation
+on PG(2, F₃) matches Gozzini's SL2Cfoam-next library (the LQG
+community's standard numerical tool) to **7.6 ppm** while
+running **86,000× faster** and using **285,000× less memory**,
+with the Immirzi parameter eliminated as a free parameter.
+Second (§3-§4), gravity is the curvature of the bounded
+composition law: Einstein's equations come from the Poincaré
+metric on (-1, 1), with no graviton needed. Third (§5-§6), the
+bounded oscillator's identity prevents both quantum UV
+divergences and gravitational singularities through the same
+mechanism. The bridge is not constructed; it is uncovered.
+Quantum mechanics and general relativity are the same theory at
+different resolutions of the same finite geometry.
 
 ## Gap scripts
 
@@ -298,9 +303,9 @@ another bounded-Friedmann universe — a child universe seeded
 by the parent's collapse. Information is preserved on the
 boundary plus the interior. There is no information paradox.
 
-## §7. The five-line summary
+## §7. The six-line summary
 
-The bridge can be stated in five lines:
+The bridge can be stated in six lines:
 
 1. The bounded oscillator identity tanh²(σ) + sech²(σ) = 1
    is the conservation law (Chapter 2).
@@ -312,9 +317,16 @@ The bridge can be stated in five lines:
 5. The Poincaré metric on (-1, 1), extended to 4D by the
    conformal factor cosh²(σ), gives Einstein's equations
    (this chapter §3).
+6. The EPRL vertex amplitude on PG(2, F₃) matches the
+   field's standard numerical tool (SL2Cfoam-next) to
+   7.6 ppm while running 86,000× faster, using 285,000×
+   less memory, and eliminating the Immirzi parameter —
+   the last free parameter in the EPRL framework (§2).
 
-Five lines. One identity. No bridge to construct because the
-two sides are the same geometry.
+Six lines. One identity. One verified computation. No bridge
+to construct because the two sides are the same geometry —
+and the geometry computes faster than the brute-force
+alternative the field has been using.
 
 ## §8. How to verify this chapter
 
