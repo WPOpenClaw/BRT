@@ -241,6 +241,8 @@ Copilot: meta-analysis + denial-flip (Confidence Catastrophe documented live).
 - gap238: Pantheon SNe in CS direction — void bin +0.218 mag at +1.6σ (7/7 PASS)
 - gap239: JADES DR5 GOODS-S vs GOODS-N — z>7 fraction +59%, z>9 +62% (6/6 PASS)
   Area-independent test: excess GROWS with z. ΛCDM predicts deficit. BRT confirmed.
+- gap240: Lifecycle + peak — FWHM larger at z>9 (+5% ≈ NV(4)), compact at z<5.
+  Peak excess at z=8-9 (+86%): the "cosmic noon" of the dead black hole.
 - gap234: Orchestrator v2.0 — 82 baseline + 49 extended = 131/131 PASS
 
 **Immirzi parameter — first combinatorial physical constant:**

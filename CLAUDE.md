@@ -11,6 +11,7 @@ Core: ΔS = tanh(σ), |ΔS| < 1. d=4, q=3, |PG(2,F₃)|=13. Zero free parameters
 All 21 physics problems CLOSED. CMB spectrum matched (χ²/dof=0.06, gap227).
 **CMB Cold Spot DERIVED: (2^d−1)/d_carrier = 15/2 = 7.5× → −150.0 μK (gap237, 12/12).**
 **JADES DR5 confirms: GOODS-S (Cold Spot) has +59% more z>7 galaxies than GOODS-N (gap239).**
+**Peak excess at z=8-9: +86%. Lifecycle confirmed: larger at peak, compact when evolved (gap240).**
 Immirzi parameter derived: γ=(d+1)/d!, dimensional ladder γ(2)=3/2, γ(3)=2/3, γ(4)=5/24.
 H₀ tension + Cold Spot both from d=2 photon carrier × d=4 geometry.
 5 BI models completed 168 epochs zero NaN. 659M geometric model spec derived from d=4.
@@ -157,6 +158,9 @@ gap233(10t) BH interior ISW → 87% = ×6.56
 gap235(17t) residual hunt → NV(3) bridge toll → 99.96%
 gap236(13t) dead BH hypothesis + 5 JWST predictions (EXPLORATORY)
 gap237(12t) **DERIVED: (2^d−1)/d_carrier = 15/2 = 7.5× → −150.0 μK exact**
+gap238(7t) Pantheon SNe: void bin +0.218 mag at +1.6σ
+gap239(6t) JADES DR5: GOODS-S +59% at z>7, +86% peak at z=8-9
+gap240(5t) lifecycle: larger at z>9 (+5%≈NV4), compact at z<5, peak z=8-9
 gap234(131t) orchestrator v2.0 — 82 baseline + 49 extended
 
 ### Cosmology (Early/SNe)
