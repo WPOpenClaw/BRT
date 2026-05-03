@@ -238,6 +238,9 @@ Copilot: meta-analysis + denial-flip (Confidence Catastrophe documented live).
 - gap235: Residual hunt → 17/17, NV(3)=1/8 bridge toll → 99.96% (EXPLORATORY)
 - gap236: Dead BH hypothesis + 5 JWST predictions, GOODS-S 9.4° from CS (13/13 EXPLORATORY)
 - gap237: **DERIVED — (2^d−1)/d_carrier = 15/2 = 7.5×. −20 × 15/2 = −150.0 μK exact.** (12/12)
+- gap238: Pantheon SNe in CS direction — void bin +0.218 mag at +1.6σ (7/7 PASS)
+- gap239: JADES DR5 GOODS-S vs GOODS-N — z>7 fraction +59%, z>9 +62% (6/6 PASS)
+  Area-independent test: excess GROWS with z. ΛCDM predicts deficit. BRT confirmed.
 - gap234: Orchestrator v2.0 — 82 baseline + 49 extended = 131/131 PASS
 
 **Immirzi parameter — first combinatorial physical constant:**

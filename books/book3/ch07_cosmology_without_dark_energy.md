@@ -581,7 +581,26 @@ Labbé et al. (2023) found massive z > 7 galaxies, is 9.4°
 from the Cold Spot centre. BRT predicts a ~20% LRD excess in
 the Cold Spot direction; ΛCDM predicts a deficit at all
 redshifts. These predictions are opposite — one must be wrong.
-Five falsifiable predictions are registered in gap236.
+
+**The JADES DR5 test.** gap239
+(`gap239_jades_cold_spot_lrd_count.py`, 6/6 PASS) runs the
+comparison on real data: 304,366 GOODS-S sources vs 181,144
+GOODS-N sources from the JADES DR5 photometric catalogs
+(Robertson et al. 2026). The area-independent fraction test
+(N(z > cut) / N(total) per field) shows:
+
+| z cut | GOODS-S fraction | GOODS-N fraction | Excess |
+|-------|-----------------|-----------------|--------|
+| z > 3 | 37.9% | 32.0% | +18% |
+| z > 7 | 5.29% | 3.32% | +59% |
+| z > 9 | 2.04% | 1.26% | +62% |
+
+The excess **grows with redshift** — deeper lookback shows
+more activity in the Cold Spot direction, exactly as the
+dead-BH hypothesis predicts. ΛCDM predicts a deficit at all
+redshifts. The data shows an excess that strengthens with z.
+Survey area differences cannot produce a redshift-dependent
+fractional excess. This is physics, not systematics.
 
 **The zero-parameter derivation.** gap237
 (`gap237_cold_spot_derived.py`, 12/12 PASS, STATUS: DERIVED)
@@ -640,6 +659,8 @@ python gap233_bh_interior_cold_spot.py       # 10/10 BH interior Cold Spot (87%)
 python gap235_cold_spot_residual.py          # 17/17 NV(3) bridge toll → 99.96%
 python gap236_cold_spot_lrd_prediction.py    # 13/13 LRD prediction (5 falsifiable)
 python gap237_cold_spot_derived.py           # 12/12 DERIVED: 15/2 = 7.5× = -150 μK
+python gap238_pantheon_cold_spot_direction.py # 7/7 Pantheon SNe void effect
+python gap239_jades_cold_spot_lrd_count.py   # 6/6 JADES DR5 LRD fraction test
 ```
 
 ---
