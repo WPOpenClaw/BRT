@@ -4,8 +4,8 @@
   "status": "EXPLORATORY",
   "tests": {
     "total": 11,
-    "passed": 10,
-    "failed": 1
+    "passed": 11,
+    "failed": 0
   },
   "void_params": {
     "delta": -0.3,
