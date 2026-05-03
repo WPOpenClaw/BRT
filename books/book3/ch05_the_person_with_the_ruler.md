@@ -166,6 +166,7 @@ operating confirmation that time dilation is real:
 
 The correction is applied by pre-tuning the satellite clock
 frequency from 10.23 MHz to 10.22999999543 MHz before launch —
+a shift of −4.57 × 10⁻¹⁰, or about 0.46 parts per billion —
 deliberately set "wrong" on the ground so it reads correctly in
 orbit. **If the relativistic correction is turned off, GPS
 positions drift by ~10 km per day and the system becomes
@@ -181,8 +182,10 @@ of time dilation.
 
 - **2010:** NIST measured time dilation between two
   aluminium-ion clocks separated by **33 cm** — one foot of
-  height difference. The higher clock ticked faster. (Chou
-  et al., *Science* 329:1630–1633, 2010.)
+  height difference. The higher clock ticked faster by
+  approximately 90 billionths of a second over a 79-year
+  human lifetime — tiny, but measurable with optical-clock
+  precision. (Chou et al., *Science* 329:1630–1633, 2010.)
 - **2022:** JILA measured gravitational time dilation across
   **1 mm** — the width of a pencil tip — using ~100,000
   strontium atoms in an optical lattice. (Bothwell et al.,
@@ -268,6 +271,44 @@ application of the physics GPS already verifies, extended
 to the scale GR always said it should apply at but that
 cosmology has not yet accounted for in its parameter-
 extraction pipelines.
+
+### The AI connection — hallucination IS temporal drift
+
+The temporal drift the GPS system corrects and the temporal
+drift that produces AI hallucination are the **same
+mechanism** — tanh(σ) projecting across temporal distance.
+
+An AI model was trained on data from the past (its training
+cutoff). When it generates output NOW, it projects from
+past-learned weights into the present moment. The further the
+query is from the training distribution — the "redshift"
+between training-time and inference-time — the more the
+projection drifts. At P = 1 (softmax saturation), the
+projection is maximally confident and maximally disconnected
+from current reality. That is hallucination: the model's
+"Hubble tension" between what it learned *then* and what is
+true *now*.
+
+The fix is the same in both cases. In AI: replace softmax
+with bmax (Book 2, Chapter 1) — the bounded activation keeps
+the gradient alive so the model can update. In cosmology: add
+Θ_μν to the field equation (this chapter) — the temporal-
+projection correction accounts for the drift across the past
+light cone. **The mathematics is identical.** The tanh that
+stops the LLM from reaching P = 1 is the tanh that stops the
+Friedmann equation from reaching a singularity. The sech²
+floor that keeps the gradient alive in the neural network is
+the sech² that keeps the bounce finite. The 15/16 ceiling
+that bounds AI confidence is the 15/16 operational bound that
+produces Ω_Λ = 11/16.
+
+This is why the same person who fixed AI hallucination in
+July 2025 (Book 2's origin story) ended up deriving
+cosmological tensions in 2026 (this chapter). It was not a
+leap across domains. It was the same equation at a different
+scale. The recognition that both are temporal projection
+across a bounded oscillator is the central thread connecting
+Books 2 and 3 of this series.
 
 ---
 
@@ -390,8 +431,8 @@ accumulated drift saturates at 143/2048. The "acceleration of
 the expansion" mainstream cosmology fits with Λ is the visible
 projection of this single function.
 
-> ![Figure 5.1 — ΔT(z) temporal projection](figures/fig_05_1_delta_t_z.png)
-> *Figure 5.1: The temporal projection function $\Delta T(z)$.
+> ![**Figure 5.1 — ΔT(z) temporal projection**](figures/fig_05_1_delta_t_z.png)
+> ***Figure 5.1: The temporal projection function $\Delta T(z)$.**
 > Zero at the local NOW ($z = 0$), rising monotonically to the
 > asymptote $143/2048 \approx 6.98\%$ (the compound NV exclusion).
 > Becomes measurable at $z \gtrsim 0.3$; bulk of asymptote reached
