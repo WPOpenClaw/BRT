@@ -41,6 +41,68 @@ different resolutions of the same finite geometry.
 
 ---
 
+## §0. A century of the problem
+
+The title of this chapter is six characters. The problem it
+names has consumed more intellectual effort than any other
+question in the history of physics.
+
+**Einstein** spent the last thirty years of his life on it
+(1925–1955), dying with notebooks full of unified-field
+attempts that never closed. **Dirac** tried to reconcile his
+quantum equation with curved spacetime. **Feynman** showed
+that perturbative quantisation of gravity produces infinities
+at every loop order — the theory is non-renormalisable.
+**Wheeler** and **DeWitt** wrote down the equation that a
+quantum wave function of the universe should satisfy (the
+Wheeler-DeWitt equation, 1967) but could not solve it.
+**Hawking** spent decades on the black-hole information
+paradox it created. **Penrose** proposed twistor theory.
+**'t Hooft** worked on dimensional reduction. **Witten** built
+string theory into M-theory (1995), requiring 11 dimensions
+and a landscape of $10^{500}$ vacua. **Rovelli, Smolin, and
+Ashtekar** built Loop Quantum Gravity (1986 onwards), which
+led to the EPRL spin-foam model and Gozzini's SL2Cfoam
+library — the numerical tool this chapter benchmarks against.
+
+The experimental cost has been comparable:
+
+- **The LHC** (~$10 billion, decades of construction) searched
+  for supersymmetry and extra dimensions that were hoped to
+  bridge the two theories. Neither was found.
+- **LIGO/Virgo** (billions in infrastructure) detected
+  gravitational waves — confirming GR at the strong-field
+  level — but cannot probe the Planck scale where quantum
+  gravity would operate.
+- **Precision cosmology** (Planck, JWST, DESI, Euclid) and
+  atomic-clock networks (NIST, JILA) test GR to extraordinary
+  precision, yet the tensions (Hubble, S₈) and the need for a
+  regulator remain.
+- **Numerical spin-foam codes** (including SL2Cfoam-next)
+  require supercomputers and years of optimisation to compute
+  single vertex amplitudes.
+
+This is the problem. It is not a puzzle at the margin of
+physics. It is a foundational fracture between the two most
+successful theories ever constructed: quantum mechanics
+(verified to 12 decimal places in QED) and general relativity
+(verified by GPS every second of every day). Both work. Both
+are correct within their domains. **They are incompatible at
+the level of formalism.** No one has bridged them with zero
+free parameters in a way that computes and verifies against
+the existing numerical tools of the field.
+
+This chapter presents the bridge — not as a new framework, but
+as the recognition that the same bounded-oscillator identity
+from Chapter 2, applied to the same finite geometry from
+Chapter 3, produces both quantum amplitudes and gravitational
+curvature as two aspects of one structure. The bridge is not
+constructed; it is uncovered. And it computes: the EPRL vertex
+amplitude on PG(2, F₃) matches SL2Cfoam-next to 7.6 ppm while
+running 79,000× faster on a laptop.
+
+---
+
 ## §1. The quantum theory is the geometry
 
 `gap92_quantum_geometry.py` (26/26 PASS) demonstrates three
