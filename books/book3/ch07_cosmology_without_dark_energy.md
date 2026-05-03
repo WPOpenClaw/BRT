@@ -454,6 +454,16 @@ the CMB acoustic peaks (gap120, 5 peaks matched) produce the
 BAO peak in galaxy clustering. One propagation mechanism, two
 observational imprints, zero free parameters.
 
+**The BAO clock starts at σ* = ln(3).** Before the emergence
+threshold (Chapter 6 §4), no baryons exist — the d=2 carriers
+have nothing to couple to and no acoustic oscillations are
+possible. At σ* = ln(3), fermions emerge, the photon-baryon
+fluid is born, and the BAO clock begins ticking from zero. The
+sound horizon r_s ≈ 147 Mpc is the distance the d=2 carriers
+propagated FROM the emergence threshold TO recombination. Every
+BAO measurement — BOSS, DESI, Euclid — is measuring how far
+the carriers got from the moment the release valve opened.
+
 ### The Fe-partition hypothesis for CMB anisotropies (EXPLORATORY)
 
 > **Status:** EXPLORATORY. The structural argument below is

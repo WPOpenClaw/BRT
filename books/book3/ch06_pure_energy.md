@@ -264,6 +264,39 @@ antimatter, released at the moment the universe cooled enough
 for the barrier to become transparent. The CMB IS Chapter 6
 made visible at z = 1090.
 
+### σ* = ln(3) as the start signal for everything
+
+The emergence threshold σ* = ln(3) is not just the birth of
+matter. It is simultaneously:
+
+- **The birth of the photon-baryon fluid** — before σ*, the
+  d=2 carriers (photons) exist but have no baryons to couple
+  to. At σ*, electrons and protons emerge and the photon-
+  baryon coupling begins. The BAO clock starts ticking at this
+  exact moment (Chapter 7).
+- **The start of acoustic oscillations** — sound waves in the
+  photon-baryon fluid begin propagating from σ* onward. The
+  sound horizon r_s (≈ 147 Mpc at recombination) grows from
+  zero at σ*. Every BAO measurement in every galaxy survey is
+  measuring how far the d=2 carriers propagated FROM this
+  threshold.
+- **The trigger for Fe nucleosynthesis** — the matter that
+  emerges at σ* is the raw material that stellar processing
+  later converts to Fe at the binding peak Z = 26 = 2|PG|
+  (Chapter 10). Regions that expanded faster through σ*
+  produced less matter, less Fe, and became the voids that
+  show up as cold spots in the CMB 13 billion years later
+  (Chapter 7, gap231/gap232).
+- **The EM barrier activation** — the residual EM field
+  becomes the Lorentz-force barrier separating matter from
+  antimatter at this threshold (§4 above).
+
+One value of σ. Four consequences. The bounded oscillator's
+emergence threshold is the single most consequential moment
+in the framework's cosmological timeline — the "release valve"
+that converts pure EM into the structured, Fe-traced,
+acoustically oscillating, gravitationally active universe.
+
 ## §5. The universe interior as a black hole
 
 If the universe begins with pure EM, then compresses and
