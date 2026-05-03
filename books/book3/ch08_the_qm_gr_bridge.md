@@ -185,6 +185,43 @@ finite geometry doing what it is supposed to do: making the
 quantum theory tractable by replacing infinite integrals with
 finite sums over the projective plane.
 
+### Why the compression works — the null vertex is the key
+
+The geometric foam compression was not designed theoretically
+and then tested. It was discovered by **necessity**. The
+original SL2Cfoam runs (gap14–16, eight planned experiments,
+~450 minutes of CPU on a single RTX 4080 in a one-bed flat)
+exceeded the available compute. The question was forced: *which
+of the states being computed are actually physical?*
+
+The answer came from Chapter 1's null vertex: **1/16 of the
+state space is geometrically excluded.** The null vertex
+NV(4) = 1/2⁴ = 1/16 is the fraction no physical process can
+reach. Standard SL(2,C) integration sums over the full
+continuous group — including the null states. PG(2, F₃)
+integration sums over only the 13 projective points and their
+169 incidences — the operational 15/16 of the state space, with
+the null sector already removed by the projective structure.
+
+**The compression IS the removal of the null vertex from the
+computation.** The states that SL2Cfoam spends ~10 seconds
+computing include a geometrically inaccessible sector. Remove
+that sector and you have PG(2, F₃) — 169 incidences, 0.126 ms,
+same answer to 7.6 ppm. The 79,067× speedup is not a clever
+algorithm. It is the geometry telling you which states to stop
+wasting time on.
+
+This is the same operation that produces bmax in AI (Book 2,
+Chapter 1). Softmax computes probabilities for states
+approaching P = 1 — states the bounded oscillator says are
+unreachable. bmax doesn't compute them. The gradient floor
+1/15 = 1/(2⁴ - 1) is the operational complement of the null
+vertex 1/16 = 1/2⁴. **Remove the null states from the
+computation and you get both the AI fix AND the quantum gravity
+compression from the same operation.** The bounded oscillator
+knows which states are null; stop computing them; the answer
+is the same but the computation is 79,000× faster.
+
 ## §3. Gravity is curvature of the bounded composition law
 
 `gap96_gravity_from_geometry.py` derives Einstein's equations
