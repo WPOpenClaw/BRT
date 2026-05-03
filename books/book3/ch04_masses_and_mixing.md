@@ -17,10 +17,14 @@ Schubert cell decomposition of PG(2,F₃) plus the bridge factor
 triangle. The CKM and PMNS matrices come from incidence relations
 between primary and dual cells. The Cabibbo angle is 1/√20. The
 Wolfenstein parameter A is 13/16. The PMNS angle θ₂₃ is
-arcsin(√(15/26)) = 49.42°. The recently released NuFIT 6.1 fit
-(November 2025 data) measured sin²θ₂₃ = 0.573 — essentially on
-the BRT geometric attractor 0.5724 — providing one of the
-sharpest pre-registered confirmations available in the field.
+arcsin(√(15/26)) = 49.42° (bare geometric value); the d=7
+null-vertex correction × 127/128 refines this to sin²θ₂₃ =
+0.5724 / 49.16° (canonical BRT prediction). The recently
+released NuFIT 6.1 fit (November 2025 data) measured
+sin²θ₂₃ = 0.573 / 49.20° — 0.10% from the NV-corrected
+prediction and 6.5× closer to it than to the bare value,
+providing one of the sharpest pre-registered confirmations
+available in the field.
 
 ## Gap scripts
 
@@ -122,13 +126,40 @@ the Cell₁ to Cell₂ ratio, modulated by the projective structure.
 > θ₁₂ = 33.45° (BRT)
 > NuFIT 6.1: 33.44° ± 0.74° (0.03% off)
 
-**θ₂₃ (atmospheric angle):**
+**θ₂₃ (atmospheric angle) — bare geometric value:**
 > sin²θ₂₃ = (1/2)(1 + 2/13) = 15/26 = 0.5769
 
 This is from `gap92_quantum_geometry.py` §1: the μ-τ asymmetry
 is the Schubert cell asymmetry between Cell₁ (size 3) and Cell₂
 (size 9). The deviation from maximal mixing (0.5) is fixed by
-the cell-size ratio.
+the cell-size ratio. 15/26 is the **bare geometric attractor** —
+the value the geometry produces before any observer correction.
+
+**θ₂₃ — NV-corrected prediction (the canonical BRT value):**
+> sin²θ₂₃ = 15/26 × 127/128 = 0.5724
+
+The factor 127/128 = (2⁷-1)/2⁷ is the d=7 observer-dimension
+null-vertex correction from the dimensional ladder (Chapter 1
+§4). The d=7 observer cannot access 1/128 of the state space
+(NV(7) = 1/2⁷ = 1/128); the measured value is the bare
+geometric value × the accessible fraction at the observer
+layer. The correction takes the prediction from 0.68% off the
+data (bare) to **0.10% off** (corrected) — a 6.5× improvement.
+This is not a fit; it is the observer dimension doing what the
+dimensional ladder says it must.
+
+| Value | sin²θ₂₃ | θ₂₃ | What it is |
+|---|---|---|---|
+| Bare BRT (15/26) | 0.5769 | 49.42° | The incidence-matrix geometric value |
+| **NV-corrected BRT** | **0.5724** | **49.16°** | **The canonical prediction (with d=7 observer correction)** |
+| NuFIT 5.2 (2022) | 0.572 | 49.13° | Experimental — sat 0.07% from NV-corrected |
+| NuFIT 6.0 (2024) | 0.561 | 48.49° | Experimental — drifted 2% away from BRT |
+| **NuFIT 6.1 (2025)** | **0.573** | **49.20°** | **Experimental — snapped back to 0.10% of NV-corrected** |
+
+The observation (0.573) is 6.5× closer to the NV-corrected
+value (gap = 0.0006) than to the bare value (gap = 0.0039).
+The NV correction is not decorative — it is the d=7 observer
+measurement doing measurable work on the prediction.
 
 **θ₁₃ (reactor angle):**
 > θ₁₃ = 8.57° (gap121, from the bridge factor)
