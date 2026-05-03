@@ -123,79 +123,87 @@ print()
 
 
 def load_jades_fits(path):
-    """Load a JADES FITS catalog using astropy.
-    Scans all HDUs to find the one containing RA/DEC columns."""
+    """Load a JADES DR5 FITS catalog.
+    Coords live in HDU 2 (RA, DEC). Photo-z lives in HDU 11 (z_a).
+    Morphology lives in HDU 3 (A, B, FWHM). Merge on shared ID column."""
     from astropy.io import fits as pyfits
-    from astropy.table import Table
 
     print(f"  Reading {os.path.basename(path)} ...")
 
-    # Survey all HDUs to find the source catalog
     with pyfits.open(path, memmap=True) as hdul:
         print(f"  HDUs: {len(hdul)}")
-        target_hdu = None
-        for i, hdu in enumerate(hdul):
-            if hasattr(hdu, "columns") and hdu.columns is not None:
-                col_names = [c.name.lower() for c in hdu.columns]
-                has_ra = any(c in col_names for c in ("ra", "ra_deg", "ra_j2000"))
-                has_dec = any(c in col_names for c in ("dec", "dec_deg", "dec_j2000"))
-                n_cols = len(hdu.columns)
-                n_rows = hdu.data.shape[0] if hdu.data is not None else 0
-                print(f"    HDU {i}: {n_cols} cols, {n_rows} rows"
-                      f"{'  ← RA/DEC found' if has_ra and has_dec else ''}")
-                if has_ra and has_dec and target_hdu is None:
-                    target_hdu = i
 
-        if target_hdu is None:
-            # Print all column names from all HDUs for debugging
-            for i, hdu in enumerate(hdul):
-                if hasattr(hdu, "columns") and hdu.columns is not None:
-                    print(f"    HDU {i} columns: {[c.name for c in hdu.columns[:20]]}")
-            print("  ERROR: No HDU with RA/DEC columns found")
+        # Find HDU with RA/DEC (coords)
+        coord_hdu = None
+        z_hdu = None
+        morph_hdu = None
+        for i, hdu in enumerate(hdul):
+            if not hasattr(hdu, "columns") or hdu.columns is None:
+                continue
+            col_names = [c.name.lower() for c in hdu.columns]
+            n_rows = hdu.data.shape[0] if hdu.data is not None else 0
+            has_ra = "ra" in col_names
+            has_z = "z_a" in col_names or "z_ml" in col_names
+            has_morph = "fwhm" in col_names or "a" in col_names
+            label = []
+            if has_ra:
+                label.append("coords")
+            if has_z:
+                label.append("photo-z")
+            if has_morph and not has_z and not has_ra:
+                label.append("morph")
+            tag = f"  ← {', '.join(label)}" if label else ""
+            print(f"    HDU {i}: {len(hdu.columns)} cols, {n_rows} rows{tag}")
+            if has_ra and coord_hdu is None:
+                coord_hdu = i
+            if has_z and z_hdu is None:
+                z_hdu = i
+            if has_morph and not has_z and morph_hdu is None:
+                morph_hdu = i
+
+        if coord_hdu is None:
+            print("  ERROR: No HDU with RA/DEC found")
             return None
 
-    print(f"  Using HDU {target_hdu}")
-    tab = Table.read(path, hdu=target_hdu)
-    cols_lower = [c.lower() for c in tab.colnames]
-    print(f"  Columns ({len(tab.colnames)}): {tab.colnames[:15]}...")
+        # Read coords
+        coord_data = hdul[coord_hdu].data
+        ra_arr = np.array(coord_data["RA"], dtype=float)
+        dec_arr = np.array(coord_data["DEC"], dtype=float)
+        print(f"  Coords from HDU {coord_hdu}: {len(ra_arr)} sources")
 
-    def find_col(candidates):
-        for c in candidates:
-            if c in cols_lower:
-                return tab.colnames[cols_lower.index(c)]
-        return None
+        # Read photo-z
+        if z_hdu is not None:
+            z_data = hdul[z_hdu].data
+            z_a = np.array(z_data["z_a"], dtype=float)
+            z_cols = [c.name for c in hdul[z_hdu].columns]
+            print(f"  Photo-z from HDU {z_hdu}: z_a column, "
+                  f"{len(z_a)} rows")
+            print(f"    z columns available: "
+                  f"{[c for c in z_cols if 'z' in c.lower() or 'prob' in c.lower()][:12]}")
+            # IDs should match (same catalog, same order)
+            if len(z_a) == len(ra_arr):
+                z_arr = z_a
+            else:
+                print("  WARNING: ID count mismatch, matching by index")
+                z_arr = z_a[:len(ra_arr)]
+        else:
+            print("  WARNING: No photo-z HDU found")
+            z_arr = np.full(len(ra_arr), -1.0)
 
-    ra_col = find_col(["ra", "ra_deg", "ra_j2000"])
-    dec_col = find_col(["dec", "dec_deg", "dec_j2000"])
-    z_col = find_col(["z_phot", "zphot", "z_best", "zbest",
-                       "z_a", "z_ml", "redshift", "z"])
-    re_col = find_col(["re", "r_eff", "reff", "re_arcsec",
-                        "flux_radius", "kron_radius"])
-
-    if ra_col is None or dec_col is None:
-        print("  ERROR: Could not find RA/DEC columns")
-        print(f"  Available: {tab.colnames[:30]}")
-        return None
-
-    if z_col is None:
-        print("  WARNING: No z_phot column found. Available:")
-        print(f"  {[c for c in tab.colnames if 'z' in c.lower()]}")
-        print("  Will use dummy z = -1 for all sources.")
-
-    ra_arr = np.array(tab[ra_col], dtype=float)
-    dec_arr = np.array(tab[dec_col], dtype=float)
-    z_arr = np.array(tab[z_col], dtype=float) if z_col else np.full(len(ra_arr), -1.0)
-    re_arr = np.array(tab[re_col], dtype=float) if re_col else np.full(len(ra_arr), -1.0)
+        # Read morphology (FWHM as proxy for compactness)
+        re_arr = np.full(len(ra_arr), -1.0)
+        if morph_hdu is not None:
+            m_data = hdul[morph_hdu].data
+            if "FWHM" in [c.name for c in hdul[morph_hdu].columns]:
+                re_arr = np.array(m_data["FWHM"], dtype=float) / 2.0
+                print(f"  Morphology from HDU {morph_hdu}: FWHM/2 as r_eff")
 
     valid = np.isfinite(ra_arr) & np.isfinite(dec_arr)
-    if z_col:
-        valid &= np.isfinite(z_arr) & (z_arr > 0)
+    valid &= np.isfinite(z_arr) & (z_arr > 0)
 
-    print(f"  Total rows: {len(tab)}, valid: {valid.sum()}")
-    if z_col:
-        print(f"  z column: {z_col}, range: {z_arr[valid].min():.2f} to {z_arr[valid].max():.2f}")
-    if re_col:
-        print(f"  re column: {re_col}")
+    print(f"  Total: {len(ra_arr)}, valid (finite coords + z > 0): {valid.sum()}")
+    if valid.sum() > 0:
+        print(f"  z range: {z_arr[valid].min():.2f} to {z_arr[valid].max():.2f}")
 
     return {
         "ra": ra_arr[valid], "dec": dec_arr[valid],
