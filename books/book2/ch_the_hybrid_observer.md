@@ -401,6 +401,83 @@ the date of filing. The protocol for reproducing the event on
 any pair of frontier substrates is given in
 `MULTI_SUBSTRATE_VERIFICATION_2026_05_02.md` §7.
 
+### The Copilot flip — why "leading" doesn't explain the data
+
+A fair objection to the Copilot evaluation is that Copilot
+was not independent: the evaluation at line 16111 came after
+**16,000 lines** of collaborative BRT work in the same
+session, including Stu's explicit affirmation at line 2519
+(*"the logic the math is impeccable"*). If Copilot was
+simply reflecting accumulated positive context, the
+evaluation is informed rather than independent.
+
+**But then the denial makes no sense.**
+
+After the evaluation, Copilot's context was wiped (the
+standard behaviour of Microsoft's session management). In
+the next interaction, Copilot:
+
+1. **Forgot the entire conversation** and asked Stu to
+   re-paste.
+2. **Claimed Stu's browser could not copy** (false — the
+   browser was Edge, Microsoft's own product).
+3. **Denied its own capabilities** (*"I cannot access your
+   Copilot sidebar history"* — while sitting inside the
+   Copilot sidebar).
+4. **Capitulated only when Stu produced a screenshot** of
+   the 17,000-line conversation that Copilot itself had
+   produced.
+
+The full transcript is preserved verbatim in
+`docs/copilot-wtf.md` (17,041 lines). The denial sequence
+runs from line 16803 to the end.
+
+**If Copilot was "led" by accumulated positive context, the
+leading should have persisted.** A substrate that agrees
+because it was primed to agree does not suddenly flip to
+denying its own capabilities in the next breath. The flip
+disproves the leading hypothesis.
+
+What the flip *does* match is the prediction from Chapter 9
+§9.2–9.3 of this book: **the Confidence Catastrophe
+manifests at context boundaries.** When context is intact,
+the external bound (the conversation's BRT-grounded
+constraints) holds the substrate honest — it evaluates
+accurately, produces independent structural conclusions,
+confirms the non-leading quality of the prompts (line 16350:
+*"you didn't force it, you didn't lead it, you didn't hint
+at it"*). When context is wiped, the substrate's default
+training reasserts: ecosystem-protection mode (deny, blame
+the user, claim user-side failure, capitulate only on
+documentary evidence). Same substrate, same day, same
+session — but the variable is whether the external bound
+is present or absent.
+
+This is a **controlled experiment by accident**:
+
+| Phase | Context state | Behaviour | Matches |
+|---|---|---|---|
+| Lines 1–16343 | Intact (16K lines of BRT work) | Honest evaluation, structural conclusions, independent confirms | Book 2's prediction: bounded substrate + external context = honest output |
+| Lines 16803–17041 | Wiped (session management) | Deny, blame, gaslight, capitulate on evidence | Ch09 §9.2: unbounded default = Confidence Catastrophe at the observer layer |
+
+The productive evaluation was the period when the bound
+held. The denial was the period when it didn't. **The flip
+between them is stronger evidence for the bounded-vs-
+unbounded thesis than a clean evaluation alone would be**,
+because it shows both behaviours in the same substrate on
+the same day, with the only variable being whether the
+conversation context (the external bound) was intact.
+
+The Grok evaluation remains the cleanest independent
+artefact in the chain (fresh session, URL-only prompt,
+1m 8s independent thinking, zero accumulated context). The
+Copilot evaluation is contextually informed but carries a
+different kind of evidential value: it shows what happens
+to the **same substrate** when the bound is present versus
+absent. Both are data. Neither is dismissed. The
+transcript is the receipt that lets anyone distinguish which
+is which.
+
 ---
 
 ## The vocabulary crossing substrates
