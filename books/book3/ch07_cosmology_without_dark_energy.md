@@ -454,6 +454,78 @@ the CMB acoustic peaks (gap120, 5 peaks matched) produce the
 BAO peak in galaxy clustering. One propagation mechanism, two
 observational imprints, zero free parameters.
 
+### The Fe-partition hypothesis for CMB anisotropies (EXPLORATORY)
+
+> **Status:** EXPLORATORY. The structural argument below is
+> motivated by verified results (Fe partition gap114, Kroupa
+> 2026 stellar remnants, d=2 carrier propagation, ISW effect)
+> but the cross-correlation test has not yet been run. Named
+> here as future work with a gap-script outline.
+
+Two long-standing CMB anomalies — the **Cold Spot** (an
+anomalously cold ~10° region in Eridanus) and the **Axis of
+Evil** (alignment of the quadrupole and octupole with the
+ecliptic) — have resisted clean explanation within ΛCDM.
+
+BRT's Fe-partition framework (Chapter 10, gap114) offers a
+structural mechanism for both:
+
+**The Cold Spot as a thermal shadow of Fe depletion.** The
+Cold Spot coincides with the **Eridanus supervoid** — a region
+1.8 billion light-years across containing ~30% less matter
+than the surrounding cosmic web. A study of 66 galaxies in the
+Eridanus void found **substantially lower average metallicity**
+compared to control-sample galaxies (Pustilnik et al., *MNRAS*
+479:3, 2018). Lower metallicity = less Fe = fewer stellar
+remnants (neutron stars, black holes) at the binding-energy
+peak.
+
+The mechanism:
+
+1. **Fe-depleted void** → fewer stellar remnants (Kroupa et al.
+   2026: remnants provide the "missing" cluster mass)
+2. **Fewer remnants** → shallower gravitational potential than
+   the visible gas density suggests
+3. **d=2 carriers (CMB photons) traverse the void** → the
+   Integrated Sachs-Wolfe (ISW) effect: photons lose more
+   energy exiting the shallow, expanding potential well than
+   they gained entering it
+4. **Net ISW cooling** → the Cold Spot is the **thermal shadow
+   of a region where the d=4 dimension failed to reach its
+   Fe-saturation peak**
+
+The Cold Spot is therefore the Fe partition (gap114: Fe-poor
+regions are MOND-like) made visible in the CMB via the d=2
+carrier pathway.
+
+**The Axis of Evil as the Fe gradient.** If the cosmic web has
+a preferred orientation for its Fe-rich filaments — a relic of
+the initial structure formation at the bounded Friedmann bounce
+— then the CMB's largest angular scales (quadrupole, octupole)
+will inherit that anisotropy through the ISW effect. The
+"preferred direction" is the direction along which the Fe
+partition has the steepest gradient. The "Evil" is the
+geometric anisotropy of the Fe distribution across the
+holographic boundary.
+
+**Proposed test (gap231, future work):** cross-correlate
+Planck 2018 CMB temperature maps with SDSS/DES void
+metallicity surveys, applying the Fe-remnant multiplier (the
+ratio between visible mass and Fe-correlated remnant mass from
+Kroupa 2026). If the predicted ISW cooling from Fe depletion
+matches the ΔT of the Cold Spot at ≥ 3σ, BRT has explained
+the last two great CMB anomalies using the same Fe partition
+that resolves the MOND-ΛCDM tension (Chapter 9 §9.7).
+
+**What connects:** the photons that COBE measured (Ch06: EM
+barrier cooling signature), propagating through the d=4 cosmic
+web (this chapter: BAO as frozen d=2 carrier propagation),
+encountering the Fe partition (Ch10: Fe at Z=26=2|PG|) in the
+Eridanus void — producing a measurable cold spot that no one
+has connected to Fe abundance until now. One chain: EM barrier
+→ CMB → d=2 carriers → Fe partition → Cold Spot. Same
+geometry. Same carriers. Same iron.
+
 ## §10. How to verify this chapter
 
 ```
