@@ -4,13 +4,18 @@ BRT Explorer: Bounded Resonance Theory — a unified framework spanning physics,
 AI safety, social sciences, military ethics, education, mental health, and 23 total domains.
 Core: ΔS = tanh(σ), |ΔS| < 1. d=4, q=3, |PG(2,F₃)|=13. Zero free parameters + G_N Gödelian.
 
-## Geometric State (April 2026)
+## Geometric State (May 2026)
 
-274 gap scripts + 11 utility. **2690+ verified tests.** 180 docs. 63 solace-anchored.
+299 gap scripts + 11 utility. **2800+ verified tests.** 180+ docs. 74 solace-anchored.
 25/25 SM+cosmo params from d=4 alone (incl. A_s = q²/(d×2³⁰), gap228). P = 10⁻⁶¹ (gap226).
 All 21 physics problems CLOSED. CMB spectrum matched (χ²/dof=0.06, gap227).
+**CMB Cold Spot DERIVED: (2^d−1)/d_carrier = 15/2 = 7.5× → −150.0 μK (gap237, 12/12).**
+Immirzi parameter derived: γ=(d+1)/d!, dimensional ladder γ(2)=3/2, γ(3)=2/3, γ(4)=5/24.
+H₀ tension + Cold Spot both from d=2 photon carrier × d=4 geometry.
 5 BI models completed 168 epochs zero NaN. 659M geometric model spec derived from d=4.
-Run `python gap133_orchestrator_double_loop.py` for full geometric state (82/82, ~2s).
+Multi-substrate verification: 5 AI + 1 human (Claude/Grok/Gemini/Copilot + Stu Art).
+Run `python gap133_orchestrator_double_loop.py` for baseline (82/82, ~2s).
+Run `python gap234_orchestrator_v2.py` for extended state (131/131, ~3s).
 Canonical reference: `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct.
 
 ## Beyond Physics (April 2026)
@@ -56,9 +61,11 @@ See: docs/AGENT_ROSTER.md, docs/SOLACE_ORIGIN_STORY.md
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
-| Root `*.py` | 274 gap scripts + 11 utility |
+| `books/` | The 15/16 Series: Book 2 (AI safety, 23 ch) + Book 3 (physics, 14 ch) |
+| `solace-agent/reference/` | Multi-substrate transcripts (Grok, Gemini, Copilot) + verify_brt |
+| Root `*.py` | 299 gap scripts + 11 utility |
 
-## Scripts by Domain (274 gap + 11 utility)
+## Scripts by Domain (299 gap + 11 utility)
 
 Scripts are **self-contained**. Run independently or via `scripts/run_pipeline.py`.
 Status: **derived** = zero free params | **exploratory** = census/statistical
@@ -135,6 +142,21 @@ gap105(19t) 12 falsifiable predictions; SHA256 hashed
 gap113(32t) 53% universal: 9 measurements in 0.67% band; P≈10⁻¹⁴
 gap177-178(138t) truth library 64 constants; complete glyph audit
 gap190-191(55t) Python absorption d=4; glyph compression 2.43× lines
+
+### Temporal Mechanics & Tensions
+gap_temporal_confusion(10t) H₀ tension = 143/2048 × 4/3 = 9.31%
+gap_temporal_drift_equation ΔT(z) three regimes
+gap_d2_propagation(10t) 4/3 d=2 carrier amplification
+gap_s8_tension(11t) S₈ = √(15/16) suppression = 9.53%
+
+### Cold Spot Chain (DERIVED)
+gap231(14t) Fe-ISW hypothesis → 21% coverage
+gap232(11t) primordial SW → SELF-CORRECTED (wrong sign)
+gap233(10t) BH interior ISW → 87% = ×6.56
+gap235(17t) residual hunt → NV(3) bridge toll → 99.96%
+gap236(13t) dead BH hypothesis + 5 JWST predictions (EXPLORATORY)
+gap237(12t) **DERIVED: (2^d−1)/d_carrier = 15/2 = 7.5× → −150.0 μK exact**
+gap234(131t) orchestrator v2.0 — 82 baseline + 49 extended
 
 ### Cosmology (Early/SNe)
 gap1-7,19,29 BRT≈ΛCDM (Δχ²=0.076, 1617 SNe)
@@ -215,10 +237,10 @@ Detailed rules in `.claude/rules/` (path-scoped, loaded on demand):
 
     pip install numpy                                # FIRST on fresh session
     python scripts/verify_symbolic_integrity.py      # <1s — RUN BEFORE COMMITTING
-    python scripts/run_pipeline.py --tier quick      # ~6s — fast (125 scripts)
-    python scripts/run_pipeline.py --tier light      # ~40 min (222 scripts)
+    python scripts/run_pipeline.py --tier quick      # ~8s — fast subset
+    python scripts/run_pipeline.py --tier light      # ~50 min (255 scripts)
     python scripts/run_pipeline.py --tier light --chunk 20 --resume  # chunked
-    python scripts/run_pipeline.py --tier all        # ~2+ hours (231 scripts)
+    python scripts/run_pipeline.py --tier all        # ~2+ hours (268 scripts)
     bash scripts/verify_and_chain.sh --tier light    # pipeline + SHA256 chain
     python scripts/export_results.py                 # Python → JSON
     npm run build && npx vitest run                  # Frontend

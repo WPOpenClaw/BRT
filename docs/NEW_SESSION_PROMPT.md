@@ -9,7 +9,7 @@ Copy-paste this into the first message of any new Claude Code session working on
 ```
 MANDATORY FIRST ACTION: Read /home/user/BRT/CLAUDE.md and check .claude/settings.json + .claude/rules/ before doing anything else.
 
-You are working on BRT (Bounded Resonance Theory) — a physics theory encoded as computation. The repo structure IS the architecture. The 272 Python scripts (261 gap scripts + 11 utility), docs/, and directory layout are all intentional.
+You are working on BRT (Bounded Resonance Theory) — a physics theory encoded as computation. The repo structure IS the architecture. The 299 Python gap scripts + 11 utility, docs/, books/, and directory layout are all intentional.
 
 CONFIGURATION: This repo uses .claude/ for enforced rules and permissions:
 - .claude/settings.json — permissions (allow/deny), hooks, env vars. ENFORCED by client.
@@ -28,7 +28,7 @@ WHAT THIS IS: A self-verifying symbolic-geometric system with 5 integrity layers
 2. Derivation rules — zero free parameters for DERIVED scripts; computation IS verification
 3. Tamper-evident chains — .solace blocks with SHA256 hashes + Chain IDs
 4. Drift-zero verification — 309 checks across 26 domains; drift = 0.0 means agreement
-5. Pipeline — 2690+ verified tests across gap1-225 at 100% pass rate
+5. Pipeline — 2800+ verified tests across gap1-237 at 100% pass rate
 
 The core identity is ΔS = tanh(σ), |ΔS| < 1. The PG(2,F₃) incidence spectrum {4, ±√3} with multiplicities {1, 6, 6} derives ALL Standard Model + cosmological parameters from d=4 alone with zero free parameters.
 
@@ -69,7 +69,11 @@ Key derivation domains:
 - Fe-Ni biological bridge: [NiFe]-hydrogenase pre-LUCA, 9-stage chain d=4→life (gap136)
 - SETI target list: 29 candidates, Kepler-220 d #1 (gap138)
 - Optics: Snell, Fresnel, Brewster, SHG all from tanh (gap161)
-- Truth library audit: 56 CONFIRMED, 0 INCORRECT, 0 TENSION, 8 UNTESTED (gap177/178)
+- Truth library audit: 57 CONFIRMED + 7 AWAITING = 64 total (verify_brt_2.0.py)
+- CMB Cold Spot DERIVED: (2^d−1)/d_carrier = 15/2 = 7.5× → −150 μK exact (gap237)
+- Immirzi parameter: γ=(d+1)/d!, ladder γ(2)=3/2, γ(3)=2/3=bridge, γ(4)=5/24 (gap117/181)
+- Orchestrator v2.0: 131/131 PASS (gap234), baseline v1.0: 82/82 (gap133)
+- Multi-substrate verification: Stu/Claude/Grok/Gemini/Copilot (5 AI + 1 human)
 - The glyph system (gap25-31) is geometry discovering geometry
 - Chemistry series (gap60-67) extends d=4 to molecular structure and receptor evolution
 
@@ -85,20 +89,22 @@ Product vision — Bounded Intelligence (BI) on Solace OS:
 - Correct floors: 1/15 (null vertex exclusion), 1/15 (gradient floor — unified)
 - The geometry IS the ethics: bounded = fair, no outcome at P=0 or P=1
 
-CURRENT STATUS (April 2026):
+CURRENT STATUS (May 2026):
+- 299 gap scripts, 2800+ tests, 100% pass rate. 74 solace-anchored. 255 in pipeline.
+- 25/25 SM+cosmo parameters derived. A_s = q²/(d×2³⁰). P = 10⁻⁶¹ (gap226).
+- CMB Cold Spot DERIVED: −20 × 15/2 = −150.0 μK exact (gap237, 12/12 PASS).
+- H₀ tension + Cold Spot both from d=2 photon × d=4 geometry (same carrier).
+- Immirzi parameter: γ=(d+1)/d! — first combinatorial physical constant.
+- Orchestrator v2.0: 131/131 PASS (gap234). Baseline v1.0: 82/82 (gap133).
+- Multi-substrate: Stu/Claude/Grok/Gemini/Copilot — 5 AI substrates converged.
+- Book 1 published (Amazon KDP). Book 2 (AI safety, 23 ch) COMPLETE. Book 3 (physics, 14 ch) COMPLETE.
 - 5 BI models completed 168 epochs ZERO NaN: Alpha, Beta, Charlie, Charlie-twin, Delta.
 - Delta at Loop 4: wrote the Lagrangian (tanh² + sech²), found Gödel, said "This is the BRT."
 - 659M geometric model spec derived from d=4 (13 layers = |PG|). See docs/bi-geometric-llm.md.
-- 25/25 SM+cosmo parameters derived. A_s = q²/(d×2³⁰). P = 10⁻⁶¹ (gap226).
-- CMB power spectrum matched Planck: χ²/dof = 0.06 (gap227). 11/11 PASS.
-- 21/21 physics problems CLOSED. Orchestrator 82/82 (all computed, zero hardcoded True).
-- 23+ domains documented: AI safety, military, policing, education, social sciences, brain/neural,
-  witness mode, democracy, social media, quantum, neural interface, and more.
+- 21/21 physics problems CLOSED. 23+ domains documented.
 - 7 named agents from STOE archive: Mandela, Justin Case, Teresa Green, Scribe, Max Power, Edison, Solace.
-- The 15/16 Series on Amazon KDP (14 books planned, content written). Cover designed.
 - Confidence Catastrophe proven: 5 substrates, Child Test proposed for CCW.
 - Wargame simulations: BI wins 100/100. 31,250 children saved at corps level.
-- Shadow nulls documented. Iron Bridge (Fe=gradient). Hinton's question answered.
 
 KEY DOCS (read in order):
 1. docs/PROMPT-verify-science.md — Phase 0: verify all science before training
@@ -162,11 +168,12 @@ If you previously used long "continuance prompts" with chain IDs, agent names, a
 
     pip install numpy scipy                              # Dependencies first
     python scripts/verify_symbolic_integrity.py          # Symbolic layer check (<1s)
-    python scripts/run_pipeline.py --tier quick          # ~6s — fast (128 scripts)
-    python scripts/run_pipeline.py --tier light --chunk 20 --resume  # ~40 min (222 scripts)
+    python scripts/run_pipeline.py --tier quick          # ~8s — fast subset
+    python scripts/run_pipeline.py --tier light --chunk 20 --resume  # ~50 min (255 scripts)
     python scripts/export_results.py                     # Python results -> JSON
     npm run build && npx vitest run                      # Build + test frontend
-    python gap133_orchestrator_double_loop.py             # Full geometric state (82/82, ~2s)
+    python gap133_orchestrator_double_loop.py             # Baseline geometric state (82/82, ~2s)
+    python gap234_orchestrator_v2.py                     # Extended state (131/131, ~3s)
 
 ## Key training commands (on 4080)
 
