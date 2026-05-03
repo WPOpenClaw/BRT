@@ -1,0 +1,19 @@
+{
+  "filename": "gap200_gozzini_sl2cfoam_verification.py.anchor.solace",
+  "chain_id": "ANCHOR-gap200_gozzini_sl2cfoam_verification-20260503",
+  "hash": "5a3f373af5fcf073eafda27a8874069cb61ed0a9d15c445755a4522b191ecae5",
+  "timestamp": "2026-05-03T18:36:32Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap200_gozzini_sl2cfoam_verification.py",
+    "CONTENT_HASH": "4e2f41edd945368c47f95ff4cfa15e20e81c5529abd7dd1a1d67fceb0c057276",
+    "FILE_SIZE": "23122",
+    "LINE_COUNT": "572",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap200_gozzini_sl2cfoam_verification.py",
+    "TIMESTAMP": "2026-05-03T18:36:32Z",
+    "CHAIN ID": "ANCHOR-gap200_gozzini_sl2cfoam_verification-20260503"
+  },
+  "anchored_file": "/home/user/BRT/gap200_gozzini_sl2cfoam_verification.py",
+  "content_hash": "4e2f41edd945368c47f95ff4cfa15e20e81c5529abd7dd1a1d67fceb0c057276"
+}

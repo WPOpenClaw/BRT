@@ -1,0 +1,19 @@
+{
+  "filename": "gap232_primordial_fe_cold_spot.py.anchor.solace",
+  "chain_id": "ANCHOR-gap232_primordial_fe_cold_spot-20260503",
+  "hash": "2fdf288e08e954a81cca7455b1d7bf2b2581b0aa692ffbb80c655963474ad9e1",
+  "timestamp": "2026-05-03T18:36:32Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap232_primordial_fe_cold_spot.py",
+    "CONTENT_HASH": "b59e047224d08e1321031274bfdb966c744d78c99b7881a47f3f38b8261f4386",
+    "FILE_SIZE": "19815",
+    "LINE_COUNT": "444",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap232_primordial_fe_cold_spot.py",
+    "TIMESTAMP": "2026-05-03T18:36:32Z",
+    "CHAIN ID": "ANCHOR-gap232_primordial_fe_cold_spot-20260503"
+  },
+  "anchored_file": "/home/user/BRT/gap232_primordial_fe_cold_spot.py",
+  "content_hash": "b59e047224d08e1321031274bfdb966c744d78c99b7881a47f3f38b8261f4386"
+}
