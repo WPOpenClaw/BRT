@@ -238,8 +238,47 @@ is Chapter 1.
   boundary (σ → ∞): extreme curvature.
 - Style: Poincaré disk with geodesic lines, colour gradient
   from centre (flat/light) to edge (curved/dark).
-- Computed: no — concept render (classical Poincaré disk
-  diagram with physical interpretation labels).
+- Computed: no — concept render.
+- SuperGrok prompt: "Poincaré disk model, geodesic lines
+  curving toward the boundary, colour gradient from white
+  centre (flat spacetime) to dark blue edge (extreme
+  curvature), labels 'σ=0 flat' at centre and 'σ→∞
+  curvature' at edge, scientific publication style"
+
+**Figure 8.2 — PG(2,F₃) EPRL incidence diagram**
+- Subject: the 13 points and 13 lines of PG(2,F₃) with
+  Schubert cells colour-coded: 1 point (Cell₀, red), 3
+  points (Cell₁, blue), 9 points (Cell₂, green). The EPRL
+  vertex amplitude lives on the 169 = 13×13 incidence
+  structure. Highlight one vertex with its four incident
+  lines to show the q+1=4 incidence property.
+- Style: geometric diagram, dots and lines, colour-coded
+  cells, one vertex highlighted in gold.
+- Computed: no — concept render.
+- SuperGrok prompt: "geometric incidence diagram, 13 points
+  and 13 lines of projective plane PG(2,F3), three colour
+  groups: 1 red point, 3 blue points, 9 green points, all
+  lines drawn showing 4 points per line, one vertex
+  highlighted in gold with its 4 lines emphasised, clean
+  white background, scientific publication"
+
+**Figure 8.3 — EPRL compression: infinite vs finite**
+- Subject: a before/after split diagram. Left: a dense mesh
+  of integration points representing continuous SL(2,C)
+  (thousands of dots, overwhelming, labelled "~75,000
+  states, ~10 s, ~4 GB"). Right: the clean 13×13 PG(2,F₃)
+  incidence structure (169 dots, orderly, labelled "169
+  incidences, 0.116 ms, 14.7 KB"). Same vertex norm
+  101/24 = 7.6 ppm both sides.
+- Style: two-panel comparison, left dense/chaotic, right
+  clean/ordered. Same result at the bottom of both panels.
+- Computed: no — concept render.
+- SuperGrok prompt: "two panel comparison diagram, left
+  panel: dense cloud of thousands of random dots labelled
+  'SL(2,C) brute force: 10s, 4GB', right panel: orderly
+  grid of 169 dots in a 13x13 structure labelled 'PG(2,F3):
+  0.116ms, 14.7KB', both panels showing '101/24 = 7.6 ppm'
+  at bottom, scientific publication style"
 
 ---
 
@@ -431,7 +470,7 @@ is Chapter 1.
 | Ch05 | 1 | 1 | 2 |
 | Ch06 | 0 | 1 | 1 |
 | Ch07 | 2 | 0 | 2 |
-| Ch08 | 0 | 1 | 1 |
+| Ch08 | 0 | 3 | 3 |
 | Ch09 | 2 | 2 | 4 |
 | Ch10 | 2 | 1 | 3 |
 | Ch11 | 0 | 1 | 1 |
@@ -440,7 +479,7 @@ is Chapter 1.
 | Ch14 | 0 | 1 | 1 |
 | Conclusion | 0 | 1 | 1 |
 | Appendix C | 0 | 1 | 1 |
-| **Total** | **13** | **17** | **30** |
+| **Total** | **13** | **19** | **32** |
 
 13 computed figures (gap scripts / matplotlib).
 17 concept renders (SuperGrok Imagine).

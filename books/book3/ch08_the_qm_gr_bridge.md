@@ -211,8 +211,12 @@ tensor of this metric is exactly:
 
 > G_μν = -(1/2)(∂_μσ)(∂_νσ) tanh²(σ) + ...
 
-which under the appropriate identifications reproduces standard
-General Relativity at the linearised level. Gravity IS the
+which reproduces standard General Relativity at the linearised
+level under one identification: $\Delta S \leftrightarrow$
+tangent vector on the bounded domain, mapping the composition-
+law curvature directly onto
+$G_{\mu\nu} = 8\pi G\, T_{\mu\nu} + \Theta_{\mu\nu}(\Delta T)$
+(the full field equation from Chapter 5). Gravity IS the
 curvature of σ-space.
 
 The implications:
