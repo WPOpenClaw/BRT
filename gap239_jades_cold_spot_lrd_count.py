@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""
+gap239_jades_cold_spot_lrd_count.py — LRD count: GOODS-S vs GOODS-N
+
+STATUS: AWAITING DATA (script ready, needs JADES DR5 catalogs)
+
+THE TEST:
+  BRT (gap236) predicts: LRD number density in the Cold Spot direction
+  (GOODS-S, 9.4° from CS centre) should EXCEED the control field
+  (GOODS-N, opposite hemisphere). ΛCDM predicts a deficit at all z.
+
+  GOODS-S and GOODS-N are the same survey (JADES), same instrument
+  (NIRCam), same depth, same selection — different sky positions.
+  This is the cleanest possible comparison.
+
+  Download JADES DR5 catalogs from MAST (see data/external/jades/README.md)
+  and place as:
+    data/external/jades/jades_goods_s.csv
+    data/external/jades/jades_goods_n.csv
+
+Domain: cosmology + JWST + LRDs + Cold Spot
+Tier: quick (<5 sec once data is available)
+"""
+
+import json
+import os
+import sys
+import numpy as np
+
+print("=" * 70)
+print("  gap239_jades_cold_spot_lrd_count.py")
+print("  LRD count: GOODS-S (Cold Spot) vs GOODS-N (control)")
+print("=" * 70)
+print()
+
+passed = 0
+failed = 0
+total = 0
+
+def test(name, condition, detail=""):
+    global passed, failed, total
+    total += 1
+    if condition:
+        passed += 1
+        print(f"  [PASS] {name}")
+    else:
+        failed += 1
+        print(f"  [FAIL] {name}")
+    if detail:
+        print(f"         {detail}")
+
+# ═══════════════════════════════════════════════════════════════════
+# §1  CHECK FOR DATA
+# ═══════════════════════════════════════════════════════════════════
+
+print("§1  Checking for JADES DR5 catalogs")
+print()
+
+DATA_DIR = os.path.join(os.path.dirname(__file__) or ".", "data",
+                        "external", "jades")
+
+# Auto-detect: FITS (original) or CSV (extracted)
+FITS_S = os.path.join(DATA_DIR, "hlsp_jades_jwst_nircam_goods-s_photometry_v5.0_catalog.fits")
+FITS_N = os.path.join(DATA_DIR, "hlsp_jades_jwst_nircam_goods-n_photometry_v5.0_catalog.fits")
+CSV_S = os.path.join(DATA_DIR, "jades_goods_s.csv")
+CSV_N = os.path.join(DATA_DIR, "jades_goods_n.csv")
+
+GOODS_S_PATH = FITS_S if os.path.exists(FITS_S) else CSV_S
+GOODS_N_PATH = FITS_N if os.path.exists(FITS_N) else CSV_N
+USE_FITS = GOODS_S_PATH.endswith(".fits")
+
+has_goods_s = os.path.exists(GOODS_S_PATH)
+has_goods_n = os.path.exists(GOODS_N_PATH)
+
+if not has_goods_s or not has_goods_n:
+    print("  JADES DR5 catalogs not found.")
+    print()
+    if not has_goods_s:
+        print(f"  MISSING: {GOODS_S_PATH}")
+    if not has_goods_n:
+        print(f"  MISSING: {GOODS_N_PATH}")
+    print()
+    print("  Download from: https://slate.ucsc.edu/~brant/jades-dr5/")
+    print("    GOODS-S: hlsp_jades_jwst_nircam_goods-s_photometry_v5.0_catalog.fits")
+    print("    GOODS-N: hlsp_jades_jwst_nircam_goods-n_photometry_v5.0_catalog.fits")
+    print("    Place in: data/external/jades/")
+    print("    Then: pip install astropy && python gap239_jades_cold_spot_lrd_count.py")
+    print()
+
+    test("JADES DR5 catalogs available",
+         False,
+         "Download catalogs to run this test — prediction registered in gap236")
+
+    print()
+    print("=" * 70)
+    print(f"  RESULTS: {passed}/{total} PASS, {failed}/{total} FAIL")
+    print("  STATUS: AWAITING DATA")
+    print("  The prediction is registered (gap236, SHA-anchored).")
+    print("  The test is ready. The data is public. Download and run.")
+    print("=" * 70)
+
+    results = {
+        "script": "gap239_jades_cold_spot_lrd_count.py",
+        "status": "AWAITING_DATA",
+        "tests": {"total": total, "passed": passed, "failed": failed},
+        "note": "JADES DR5 catalogs not yet downloaded. Prediction registered in gap236.",
+    }
+    out_dir = os.path.join(os.path.dirname(__file__) or ".", "public", "results")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "gap239_jades_cold_spot_lrd_count.json")
+    with open(out_path, "w") as f:
+        json.dump(results, f, indent=2)
+    print(f"\n  Results → {out_path}")
+    sys.exit(0)
+
+# ═══════════════════════════════════════════════════════════════════
+# §2  LOAD CATALOGS
+# ═══════════════════════════════════════════════════════════════════
+
+fmt = "FITS" if USE_FITS else "CSV"
+print(f"§2  Loading JADES DR5 catalogs ({fmt} format)")
+print()
+
+
+def load_jades_fits(path):
+    """Load a JADES FITS catalog using astropy."""
+    from astropy.table import Table
+    print(f"  Reading {os.path.basename(path)} ...")
+    tab = Table.read(path)
+    cols_lower = [c.lower() for c in tab.colnames]
+    print(f"  Columns ({len(tab.colnames)}): {tab.colnames[:15]}...")
+
+    def find_col(candidates):
+        for c in candidates:
+            if c in cols_lower:
+                return tab.colnames[cols_lower.index(c)]
+        return None
+
+    ra_col = find_col(["ra", "ra_deg", "ra_j2000"])
+    dec_col = find_col(["dec", "dec_deg", "dec_j2000"])
+    z_col = find_col(["z_phot", "zphot", "z_best", "zbest",
+                       "z_a", "z_ml", "redshift", "z"])
+    re_col = find_col(["re", "r_eff", "reff", "re_arcsec",
+                        "flux_radius", "kron_radius"])
+
+    if ra_col is None or dec_col is None:
+        print("  ERROR: Could not find RA/DEC columns")
+        print(f"  Available: {tab.colnames[:30]}")
+        return None
+
+    if z_col is None:
+        print("  WARNING: No z_phot column found. Available:")
+        print(f"  {[c for c in tab.colnames if 'z' in c.lower()]}")
+        print("  Will use dummy z = -1 for all sources.")
+
+    ra_arr = np.array(tab[ra_col], dtype=float)
+    dec_arr = np.array(tab[dec_col], dtype=float)
+    z_arr = np.array(tab[z_col], dtype=float) if z_col else np.full(len(ra_arr), -1.0)
+    re_arr = np.array(tab[re_col], dtype=float) if re_col else np.full(len(ra_arr), -1.0)
+
+    valid = np.isfinite(ra_arr) & np.isfinite(dec_arr)
+    if z_col:
+        valid &= np.isfinite(z_arr) & (z_arr > 0)
+
+    print(f"  Total rows: {len(tab)}, valid: {valid.sum()}")
+    if z_col:
+        print(f"  z column: {z_col}, range: {z_arr[valid].min():.2f} to {z_arr[valid].max():.2f}")
+    if re_col:
+        print(f"  re column: {re_col}")
+
+    return {
+        "ra": ra_arr[valid], "dec": dec_arr[valid],
+        "z": z_arr[valid], "re": re_arr[valid],
+        "n": int(valid.sum()),
+    }
+
+
+def load_jades_csv(path):
+    """Load a JADES CSV catalog, auto-detecting column names."""
+    with open(path) as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            header = line.strip().split(",")
+            break
+
+    header_lower = [h.strip().lower() for h in header]
+
+    ra_col = next((i for i, h in enumerate(header_lower)
+                   if h in ("ra", "ra_deg", "ra_j2000")), None)
+    dec_col = next((i for i, h in enumerate(header_lower)
+                    if h in ("dec", "dec_deg", "dec_j2000")), None)
+    z_col = next((i for i, h in enumerate(header_lower)
+                  if h in ("z_phot", "zphot", "z_best", "zbest",
+                           "redshift", "z")), None)
+    re_col = next((i for i, h in enumerate(header_lower)
+                   if h in ("re", "r_eff", "reff", "re_arcsec")), None)
+
+    if ra_col is None or dec_col is None or z_col is None:
+        print(f"  ERROR: Could not find RA/DEC/z columns in {path}")
+        print(f"  Header: {header[:10]}...")
+        return None
+
+    ra_list, dec_list, z_list, re_list = [], [], [], []
+    with open(path) as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            parts = line.strip().split(",")
+            if len(parts) <= max(ra_col, dec_col, z_col):
+                continue
+            try:
+                rv = float(parts[ra_col])
+                dv = float(parts[dec_col])
+                zv = float(parts[z_col])
+                rev = float(parts[re_col]) if re_col is not None else -1
+                ra_list.append(rv)
+                dec_list.append(dv)
+                z_list.append(zv)
+                re_list.append(rev)
+            except (ValueError, IndexError):
+                continue
+
+    return {
+        "ra": np.array(ra_list), "dec": np.array(dec_list),
+        "z": np.array(z_list), "re": np.array(re_list),
+        "n": len(ra_list),
+    }
+
+
+loader = load_jades_fits if USE_FITS else load_jades_csv
+goods_s = loader(GOODS_S_PATH)
+goods_n = loader(GOODS_N_PATH)
+
+if goods_s is None or goods_n is None:
+    print("  ERROR: Failed to parse catalogs. Check format.")
+    sys.exit(1)
+
+print(f"  GOODS-S: {goods_s['n']} sources loaded")
+print(f"  GOODS-N: {goods_n['n']} sources loaded")
+print()
+
+test("Both catalogs loaded successfully",
+     goods_s["n"] > 100 and goods_n["n"] > 100,
+     f"S={goods_s['n']}, N={goods_n['n']}")
+
+# ═══════════════════════════════════════════════════════════════════
+# §3  LRD SELECTION
+# ═══════════════════════════════════════════════════════════════════
+
+print()
+print("§3  LRD selection — compact + high-z")
+print()
+
+# LRD criteria (from Matthee+ 2024, Kocevski+ 2024):
+# 1. z_phot > 3 (high redshift)
+# 2. Compact: re < 0.3 arcsec (if morphology available)
+# We use z > 3 as the primary cut. If re is available, add compactness.
+
+Z_CUT = 3.0
+RE_CUT = 0.3  # arcsec
+
+for label, cat in [("GOODS-S", goods_s), ("GOODS-N", goods_n)]:
+    z_mask = cat["z"] > Z_CUT
+    if cat["re"][0] >= 0:  # re data available
+        compact_mask = cat["re"] < RE_CUT
+        lrd_mask = z_mask & compact_mask
+        method = f"z > {Z_CUT} AND re < {RE_CUT} arcsec"
+    else:
+        lrd_mask = z_mask
+        method = f"z > {Z_CUT} (no morphology data)"
+
+    cat["lrd_mask"] = lrd_mask
+    cat["n_lrd"] = lrd_mask.sum()
+    cat["n_highz"] = z_mask.sum()
+
+    print(f"  {label}:")
+    print(f"    Total sources: {cat['n']}")
+    print(f"    z > {Z_CUT}: {cat['n_highz']}")
+    print(f"    LRD candidates ({method}): {cat['n_lrd']}")
+    print()
+
+# ═══════════════════════════════════════════════════════════════════
+# §4  NUMBER DENSITY COMPARISON
+# ═══════════════════════════════════════════════════════════════════
+
+print()
+print("§4  Number density comparison — the test")
+print()
+
+# JADES survey areas (approximate, from Eisenstein+ 2023):
+# GOODS-S: ~25 arcmin²  (NIRCam deep)
+# GOODS-N: ~25 arcmin²  (NIRCam deep)
+# These are approximate — actual areas depend on the DR5 footprint.
+AREA_S = 25.0  # arcmin²
+AREA_N = 25.0  # arcmin²
+
+density_s = goods_s["n_lrd"] / AREA_S
+density_n = goods_n["n_lrd"] / AREA_N
+
+# Poisson errors
+err_s = np.sqrt(goods_s["n_lrd"]) / AREA_S if goods_s["n_lrd"] > 0 else 0
+err_n = np.sqrt(goods_n["n_lrd"]) / AREA_N if goods_n["n_lrd"] > 0 else 0
+
+ratio = density_s / density_n if density_n > 0 else float("inf")
+ratio_err = ratio * np.sqrt(
+    (err_s / density_s)**2 + (err_n / density_n)**2
+) if density_s > 0 and density_n > 0 else 0
+
+excess_sigma = (density_s - density_n) / np.sqrt(
+    err_s**2 + err_n**2
+) if (err_s + err_n) > 0 else 0
+
+print("  GOODS-S (Cold Spot direction):")
+print(f"    LRDs: {goods_s['n_lrd']}")
+print(f"    Density: {density_s:.2f} ± {err_s:.2f} per arcmin²")
+print()
+print("  GOODS-N (control field):")
+print(f"    LRDs: {goods_n['n_lrd']}")
+print(f"    Density: {density_n:.2f} ± {err_n:.2f} per arcmin²")
+print()
+print(f"  Ratio GOODS-S / GOODS-N: {ratio:.2f} ± {ratio_err:.2f}")
+print(f"  Excess significance: {excess_sigma:+.1f}σ")
+print()
+
+# THE VERDICT
+print("  ┌────────────────────────────────────────────────────────┐")
+if ratio > 1.0:
+    print("  │  GOODS-S has MORE LRDs than GOODS-N                   │")
+    print(f"  │  Ratio: {ratio:.2f} ± {ratio_err:.2f} ({excess_sigma:+.1f}σ)"
+          + " " * max(0, 24 - len(f"{ratio:.2f} ± {ratio_err:.2f}")) + "│")
+    print("  │  CONSISTENT with BRT prediction (gap236)              │")
+    print("  │  INCONSISTENT with ΛCDM (predicts deficit)            │")
+elif ratio < 1.0:
+    print("  │  GOODS-S has FEWER LRDs than GOODS-N                  │")
+    print(f"  │  Ratio: {ratio:.2f} ± {ratio_err:.2f} ({excess_sigma:+.1f}σ)"
+          + " " * max(0, 24 - len(f"{ratio:.2f} ± {ratio_err:.2f}")) + "│")
+    print("  │  INCONSISTENT with BRT prediction (gap236)            │")
+    print("  │  CONSISTENT with ΛCDM (predicts deficit)              │")
+else:
+    print("  │  GOODS-S and GOODS-N have equal LRD density           │")
+    print("  │  Inconclusive — need more area or deeper survey       │")
+print("  └────────────────────────────────────────────────────────┘")
+print()
+
+test("GOODS-S LRD density exceeds GOODS-N (BRT prediction)",
+     ratio > 1.0,
+     f"Ratio = {ratio:.2f} — {'BRT confirmed' if ratio > 1.0 else 'BRT challenged'}")
+
+test("Excess is measurable (> 1σ)",
+     excess_sigma > 1.0,
+     f"{excess_sigma:+.1f}σ — {'significant' if excess_sigma > 1 else 'needs more data'}")
+
+# ═══════════════════════════════════════════════════════════════════
+# §5  REDSHIFT DISTRIBUTION
+# ═══════════════════════════════════════════════════════════════════
+
+print()
+print("§5  Redshift distribution of LRD candidates")
+print()
+
+Z_BINS_LRD = [(3, 5), (5, 7), (7, 9), (9, 15)]
+
+print("  %-10s %8s %8s %8s" % ("z bin", "GOODS-S", "GOODS-N", "S/N ratio"))
+print("  " + "-" * 40)
+
+for z_lo, z_hi in Z_BINS_LRD:
+    n_s = ((goods_s["z"] > z_lo) & (goods_s["z"] <= z_hi)
+           & goods_s["lrd_mask"]).sum()
+    n_n = ((goods_n["z"] > z_lo) & (goods_n["z"] <= z_hi)
+           & goods_n["lrd_mask"]).sum()
+    r = n_s / n_n if n_n > 0 else float("inf")
+    print("  %-10s %8d %8d %8s" %
+          (f"{z_lo}-{z_hi}", n_s, n_n, f"{r:.2f}" if n_n > 0 else "inf"))
+
+# ═══════════════════════════════════════════════════════════════════
+# SUMMARY
+# ═══════════════════════════════════════════════════════════════════
+
+print()
+print("=" * 70)
+print(f"  RESULTS: {passed}/{total} PASS, {failed}/{total} FAIL")
+if failed == 0:
+    print("  ALL TESTS PASSED")
+else:
+    print(f"  {failed} FAILURE(S)")
+print()
+print("  GOODS-S/GOODS-N LRD comparison complete.")
+print(f"  Density ratio: {ratio:.2f} ± {ratio_err:.2f}")
+print("  BRT prediction (gap236): ratio > 1.0")
+print("  ΛCDM prediction: ratio < 1.0")
+print("=" * 70)
+
+results = {
+    "script": "gap239_jades_cold_spot_lrd_count.py",
+    "domain": "cosmology + JWST + LRDs + Cold Spot",
+    "status": "EXPLORATORY",
+    "tests": {"total": total, "passed": passed, "failed": failed},
+    "goods_s": {"n_total": goods_s["n"], "n_lrd": int(goods_s["n_lrd"]),
+                "density": round(density_s, 3)},
+    "goods_n": {"n_total": goods_n["n"], "n_lrd": int(goods_n["n_lrd"]),
+                "density": round(density_n, 3)},
+    "ratio": round(ratio, 3),
+    "excess_sigma": round(excess_sigma, 1),
+    "brt_prediction": "ratio > 1.0 (excess in CS direction)",
+    "lcdm_prediction": "ratio < 1.0 (deficit at all z)",
+    "chain": ["gap236", "gap237", "gap238", "gap239"],
+}
+
+out_dir = os.path.join(os.path.dirname(__file__) or ".", "public", "results")
+os.makedirs(out_dir, exist_ok=True)
+out_path = os.path.join(out_dir, "gap239_jades_cold_spot_lrd_count.json")
+with open(out_path, "w") as f:
+    json.dump(results, f, indent=2)
+print(f"\n  Results → {out_path}")
