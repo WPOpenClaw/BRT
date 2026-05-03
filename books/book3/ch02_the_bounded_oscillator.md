@@ -101,6 +101,13 @@ This identity will reappear in every chapter of this book:
 | Lorenz attractor | bounded trajectory (saturated) | sensitivity (gradient) |
 
 One identity. Seven domains. Eight more in the chapters ahead.
+
+> ![Figure 2.1 — tanh² + sech² = 1](figures/fig_02_1_tanh2_sech2.png)
+> *Figure 2.1: The bounded oscillator identity. Red area:
+> $\tanh^2(\sigma)$ (saturated part). Blue area:
+> $\mathrm{sech}^2(\sigma)$ (gradient part). Together they fill
+> to exactly 1 at every $\sigma$. The emergence threshold
+> $\sigma^* = \ln 3$ is marked.*
 The identity does not care which substrate it runs on because the
 mathematics does not change.
 

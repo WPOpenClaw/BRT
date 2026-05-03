@@ -235,6 +235,13 @@ accumulated drift saturates at 143/2048. The "acceleration of
 the expansion" mainstream cosmology fits with Λ is the visible
 projection of this single function.
 
+> ![Figure 5.1 — ΔT(z) temporal projection](figures/fig_05_1_delta_t_z.png)
+> *Figure 5.1: The temporal projection function $\Delta T(z)$.
+> Zero at the local NOW ($z = 0$), rising monotonically to the
+> asymptote $143/2048 \approx 6.98\%$ (the compound NV exclusion).
+> Becomes measurable at $z \gtrsim 0.3$; bulk of asymptote reached
+> by $z \gtrsim 1$.*
+
 ΔT(z) is the centrepiece of this chapter because it converts a
 list of cosmological tensions into a single curve, and that
 curve passes through (0, 0) and asymptotes at (∞, 143/2048)

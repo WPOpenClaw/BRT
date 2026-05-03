@@ -200,6 +200,16 @@ continued.
 
 NuFIT 6.1 measured 0.573 — **back on the BRT geometric attractor**.
 
+> ![Figure 4.1 — Fermion mass staircase](figures/fig_04_1_fermion_mass_staircase.png)
+> *Figure 4.1: All nine SM fermion masses on a log scale, with
+> BRT mass-ratio predictions annotated ($m_t/m_b = 40$,
+> $m_\tau/m_\mu = 16$, $m_b/m_s = 45$, etc.).*
+
+> ![Figure 4.2 — PMNS mixing angles](figures/fig_04_2_pmns_mixing.png)
+> *Figure 4.2: BRT predictions vs NuFIT 6.1 measurements for
+> $\sin^2\theta_{12}$, $\sin^2\theta_{23}$, $\sin^2\theta_{13}$.
+> Sub-percent agreement on all three.*
+
 The drift between releases (5.2 → 6.0) was real but transient.
 The eventual fit, with more data, returned to the value the BRT
 geometry predicted from `gap92_quantum_geometry.py`. This is not

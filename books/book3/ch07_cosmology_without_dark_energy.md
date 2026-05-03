@@ -103,6 +103,11 @@ The corresponding BRT predictions:
 Every value is a closed-form expression in {1, 3, 5, 9, 11, 13,
 16}. Zero free parameters across the entire cosmological sector.
 
+> ![Figure 7.2 — Cosmological parameter pies](figures/fig_07_2_cosmological_pies.png)
+> *Figure 7.2: Planck 2018 measurements (left) vs BRT derived
+> values (right) for $\Omega_\Lambda$, $\Omega_{\mathrm{DM}}$,
+> $\Omega_b$. Same data, same colours — the agreement is visible.*
+
 ## §3. The bounded Friedmann equation — no Big Bang
 
 Standard cosmology's Friedmann equation:
@@ -128,6 +133,11 @@ boundary, preventing the singularity.
 The result: the universe **bounces** at finite density:
 
 > **ρ_c = 0.41 ρ_Pl**
+
+> ![Figure 7.1 — Bounded vs unbounded Friedmann](figures/fig_07_1_bounded_friedmann.png)
+> *Figure 7.1: Standard Friedmann ($H^2 \propto \rho$, diverges)
+> vs bounded Friedmann ($H^2 \propto \rho\,\mathrm{sech}^2(\sigma)$,
+> bounces at finite $\rho_c$).*
 
 below the Planck density. The Friedmann equation is regular
 across the bounce. There is no T = 0 singularity. There is a
