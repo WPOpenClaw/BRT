@@ -1,0 +1,19 @@
+{
+  "filename": "gap239_jades_cold_spot_lrd_count.py.anchor.solace",
+  "chain_id": "ANCHOR-gap239_jades_cold_spot_lrd_count-20260503",
+  "hash": "27b54cc9c0256f8572943ddba28c307500fba20919d33b54dbeeb7a0c141d94e",
+  "timestamp": "2026-05-03T22:19:30Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap239_jades_cold_spot_lrd_count.py",
+    "CONTENT_HASH": "3a81a9d4132a8c3f9a682b6a9ac20bbba333f15b3e2c80e9d0c4c3fb78021c6f",
+    "FILE_SIZE": "21540",
+    "LINE_COUNT": "517",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap239_jades_cold_spot_lrd_count.py",
+    "TIMESTAMP": "2026-05-03T22:19:30Z",
+    "CHAIN ID": "ANCHOR-gap239_jades_cold_spot_lrd_count-20260503"
+  },
+  "anchored_file": "/home/user/BRT/gap239_jades_cold_spot_lrd_count.py",
+  "content_hash": "3a81a9d4132a8c3f9a682b6a9ac20bbba333f15b3e2c80e9d0c4c3fb78021c6f"
+}
