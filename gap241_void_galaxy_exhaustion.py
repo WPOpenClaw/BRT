@@ -123,20 +123,91 @@ with open(DATA_PATH) as f:
                 "dec": float(row["dec"]),
                 "z": float(row["z"]),
                 "d4000": float(row["d4000_n"]),
-                "d4000_err": float(row.get("d4000_n_err", 0)),
-                "log_mass": float(row.get("log_mass", 0)),
-                "in_void": int(row.get("in_void", 0)),
+                "d4000_err": float(row.get("d4000_n_err", "0") or "0"),
+                "log_mass": float(row.get("log_mass", "0") or "0"),
             })
         except (ValueError, KeyError):
             pass
 
-data = {k: np.array([r[k] for r in rows]) for k in rows[0]}
-n_void = (data["in_void"] == 1).sum()
-n_field = (data["in_void"] == 0).sum()
+print(f"  Loaded: {len(rows)} galaxies with D4000 measurements")
 
-print(f"  Total galaxies: {len(rows)}")
-print(f"  Void galaxies: {n_void}")
-print(f"  Field galaxies: {n_field}")
+# Check if in_void column exists (pre-classified data)
+has_void_flag = False
+with open(DATA_PATH) as f:
+    header = f.readline().lower()
+    has_void_flag = "in_void" in header
+
+if has_void_flag:
+    print("  Using pre-classified void/field labels")
+    with open(DATA_PATH) as f:
+        reader = csv.DictReader(f)
+        void_flags = []
+        for row in reader:
+            try:
+                void_flags.append(int(row.get("in_void", 0)))
+            except (ValueError, KeyError):
+                void_flags.append(0)
+    for i, r in enumerate(rows):
+        r["in_void"] = void_flags[i] if i < len(void_flags) else 0
+else:
+    # Compute local density from RA/DEC to classify void vs field.
+    # Count neighbours within 5 Mpc (comoving) for each galaxy.
+    # Bottom 20% in neighbour count = void. Rest = field.
+    print("  No in_void column — computing local density ...", flush=True)
+    ra_arr = np.array([r["ra"] for r in rows])
+    dec_arr = np.array([r["dec"] for r in rows])
+    z_arr = np.array([r["z"] for r in rows])
+
+    # Comoving distance (approximate, Mpc)
+    H0 = 67.29
+    c_kms = 299792.458
+    d_com = c_kms * z_arr / H0  # Hubble-flow approximation for z < 0.15
+
+    # Count neighbours within 5 Mpc for each galaxy (brute force, O(N²))
+    # For large N, subsample. For N < 50k, direct computation is fine.
+    N = len(rows)
+    R_NEIGHBOUR = 5.0  # Mpc
+    print(f"  Computing {N}-body neighbour counts (R={R_NEIGHBOUR} Mpc) ...", flush=True)
+
+    if N > 50000:
+        print(f"  Large catalog ({N}) — using random subsample of 30000")
+        idx = np.random.default_rng(42).choice(N, 30000, replace=False)
+        ra_sub = ra_arr[idx]
+        dec_sub = dec_arr[idx]
+        d_sub = d_com[idx]
+        rows_sub = [rows[i] for i in idx]
+    else:
+        ra_sub = ra_arr
+        dec_sub = dec_arr
+        d_sub = d_com
+        rows_sub = rows
+
+    n_sub = len(rows_sub)
+    neighbour_count = np.zeros(n_sub, dtype=int)
+
+    for i in range(n_sub):
+        if i % 5000 == 0 and i > 0:
+            print(f"    {i}/{n_sub} ...", flush=True)
+        dx = (ra_sub - ra_sub[i]) * np.cos(np.radians(dec_sub[i])) * np.pi / 180 * d_sub[i]
+        dy = (dec_sub - dec_sub[i]) * np.pi / 180 * d_sub[i]
+        dz = d_sub - d_sub[i]
+        dist = np.sqrt(dx**2 + dy**2 + dz**2)
+        neighbour_count[i] = (dist < R_NEIGHBOUR).sum() - 1  # exclude self
+
+    # Bottom 20% = void
+    threshold = np.percentile(neighbour_count, 20)
+    for i, r in enumerate(rows_sub):
+        r["in_void"] = 1 if neighbour_count[i] <= threshold else 0
+
+    rows = rows_sub
+    print(f"  Density threshold: ≤{threshold} neighbours = void")
+
+data = {k: np.array([r[k] for r in rows]) for k in rows[0]}
+n_void = int((data["in_void"] == 1).sum())
+n_field = int((data["in_void"] == 0).sum())
+
+print(f"  Void galaxies: {n_void} ({n_void/len(rows)*100:.0f}%)")
+print(f"  Field galaxies: {n_field} ({n_field/len(rows)*100:.0f}%)")
 print()
 
 test("Sufficient void galaxies for statistics",
