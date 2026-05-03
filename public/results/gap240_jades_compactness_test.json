@@ -1,0 +1,178 @@
+{
+  "script": "gap240_jades_compactness_test.py",
+  "domain": "cosmology + JWST + morphology + Cold Spot",
+  "status": "EXPLORATORY",
+  "tests": {
+    "total": 4,
+    "passed": 3,
+    "failed": 1
+  },
+  "q1_compactness": [
+    {
+      "z_range": [
+        1,
+        3
+      ],
+      "n_s": 112930,
+      "n_n": 64069,
+      "median_fwhm_s": 0.21557,
+      "median_fwhm_n": 0.22106,
+      "ratio_s_over_n": 0.9752
+    },
+    {
+      "z_range": [
+        3,
+        5
+      ],
+      "n_s": 65866,
+      "n_n": 34803,
+      "median_fwhm_s": 0.19735,
+      "median_fwhm_n": 0.20179,
+      "ratio_s_over_n": 0.978
+    },
+    {
+      "z_range": [
+        5,
+        7
+      ],
+      "n_s": 31325,
+      "n_n": 15824,
+      "median_fwhm_s": 0.1852,
+      "median_fwhm_n": 0.18798,
+      "ratio_s_over_n": 0.9852
+    },
+    {
+      "z_range": [
+        7,
+        9
+      ],
+      "n_s": 9926,
+      "n_n": 3739,
+      "median_fwhm_s": 0.18355,
+      "median_fwhm_n": 0.1828,
+      "ratio_s_over_n": 1.0041
+    },
+    {
+      "z_range": [
+        9,
+        15
+      ],
+      "n_s": 6239,
+      "n_n": 2303,
+      "median_fwhm_s": 0.18311,
+      "median_fwhm_n": 0.1749,
+      "ratio_s_over_n": 1.0469
+    }
+  ],
+  "q2_peak_excess": {
+    "z_bin": "8-9",
+    "excess_pct": 85.9
+  },
+  "q2_distribution": [
+    {
+      "z_range": [
+        1,
+        2
+      ],
+      "frac_s": 20.483,
+      "frac_n": 19.352,
+      "excess_pct": 5.8,
+      "ratio": 1.058
+    },
+    {
+      "z_range": [
+        2,
+        3
+      ],
+      "frac_s": 16.62,
+      "frac_n": 16.017,
+      "excess_pct": 3.8,
+      "ratio": 1.038
+    },
+    {
+      "z_range": [
+        3,
+        4
+      ],
+      "frac_s": 12.575,
+      "frac_n": 10.953,
+      "excess_pct": 14.8,
+      "ratio": 1.148
+    },
+    {
+      "z_range": [
+        4,
+        5
+      ],
+      "frac_s": 9.065,
+      "frac_n": 8.26,
+      "excess_pct": 9.7,
+      "ratio": 1.097
+    },
+    {
+      "z_range": [
+        5,
+        6
+      ],
+      "frac_s": 5.704,
+      "frac_n": 5.279,
+      "excess_pct": 8.1,
+      "ratio": 1.081
+    },
+    {
+      "z_range": [
+        6,
+        7
+      ],
+      "frac_s": 4.588,
+      "frac_n": 3.457,
+      "excess_pct": 32.7,
+      "ratio": 1.327
+    },
+    {
+      "z_range": [
+        7,
+        8
+      ],
+      "frac_s": 2.035,
+      "frac_n": 1.404,
+      "excess_pct": 44.9,
+      "ratio": 1.449
+    },
+    {
+      "z_range": [
+        8,
+        9
+      ],
+      "frac_s": 1.226,
+      "frac_n": 0.66,
+      "excess_pct": 85.9,
+      "ratio": 1.859
+    },
+    {
+      "z_range": [
+        9,
+        11
+      ],
+      "frac_s": 1.356,
+      "frac_n": 0.746,
+      "excess_pct": 81.8,
+      "ratio": 1.818
+    },
+    {
+      "z_range": [
+        11,
+        15
+      ],
+      "frac_s": 0.694,
+      "frac_n": 0.526,
+      "excess_pct": 32.1,
+      "ratio": 1.321
+    }
+  ],
+  "chain": [
+    "gap236",
+    "gap239",
+    "gap240"
+  ]
+}
