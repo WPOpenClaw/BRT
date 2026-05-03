@@ -1,0 +1,19 @@
+{
+  "filename": "gap204_neutrino_mass_splitting.py.anchor.solace",
+  "chain_id": "ANCHOR-gap204_neutrino_mass_splitting-20260503",
+  "hash": "843e2db69e58a7d68bf9db71d80d323ceb669985dfdcba5b5c7d4d7f4717e276",
+  "timestamp": "2026-05-03T18:36:32Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap204_neutrino_mass_splitting.py",
+    "CONTENT_HASH": "3da35415f9406683b5dc815f8e2bdf9bc9d1f9e2676c67f2b26517877d833e43",
+    "FILE_SIZE": "17089",
+    "LINE_COUNT": "409",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap204_neutrino_mass_splitting.py",
+    "TIMESTAMP": "2026-05-03T18:36:32Z",
+    "CHAIN ID": "ANCHOR-gap204_neutrino_mass_splitting-20260503"
+  },
+  "anchored_file": "/home/user/BRT/gap204_neutrino_mass_splitting.py",
+  "content_hash": "3da35415f9406683b5dc815f8e2bdf9bc9d1f9e2676c67f2b26517877d833e43"
+}

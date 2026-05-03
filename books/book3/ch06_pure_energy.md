@@ -335,6 +335,51 @@ The voids are not where "nothing" is. They are where the
 "something" — the Fe-endpoint stability, the stellar
 remnants, the gravitational saturation — never fully arrived.
 
+### The dead black hole — an alternative reading
+
+There is a deeper interpretation of the same geometry. The
+"incomplete ignition" picture describes the void from the
+outside: a region that transitioned weakly. But there is an
+equally valid reading from the inside: a region that
+transitioned **first**, processed through the full stellar
+cycle — hydrogen, fusion chains, Fe endpoint, remnant
+collapse, Hawking saturation leakage (gap201) — and is now
+**exhausted**. The biggest empty place in the observable
+universe is empty not because nothing happened there, but
+because everything happened there **first**.
+
+At σ = 0, all energy was present — pure EM, maximum gradient,
+sech² = 1. The first region to cross σ* had the steepest
+sech² (highest emergence rate), the most Fe production, the
+earliest stellar deaths, and the earliest black holes. After
+13.8 billion years of Hawking saturation leakage (the bounded
+shedding mechanism where the BH interior must release coherence
+to stay below ΔS = 1), that region is the most depleted. It is
+a dead cosmological black hole.
+
+This reading makes a testable prediction that the "incomplete
+ignition" picture does not. Standard cosmology says a void
+traces back to a primordial underdensity — fewer galaxies at
+**all** redshifts. The dead-BH reading says the same direction
+should show **more** early galaxies (Little Red Dots) at z > 3,
+because it is looking back at the processing region during its
+peak. Below z ≈ 3, the region is depleted; above z ≈ 3, it is
+at maximum activity. A crossover in the galaxy count exists.
+GOODS-S, the JWST deep field where Labbé et al. (2023) found
+massive galaxies at z > 7, sits 9.4° from the Cold Spot
+centre — inside the outer radius. Whether this is coincidence
+or evidence is testable: a dedicated JWST pointing at the Cold
+Spot centre would determine whether LRD density increases
+toward the thermal scar. See gap236
+(`gap236_cold_spot_lrd_prediction.py`, 13/13 PASS) for the
+five falsifiable predictions.
+
+The Fe depletion in the void is not absence — it is
+**exhaustion**. The iron was made, was processed, was buried in
+remnants that have been radiating for the longest time in the
+observable universe. The Cold Spot is not where the fire never
+started. It is the ash heap of the first fire.
+
 ## §5. The universe interior as a black hole
 
 If the universe begins with pure EM, then compresses and

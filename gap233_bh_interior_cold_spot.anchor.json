@@ -1,0 +1,19 @@
+{
+  "filename": "gap233_bh_interior_cold_spot.py.anchor.solace",
+  "chain_id": "ANCHOR-gap233_bh_interior_cold_spot-20260503",
+  "hash": "50e31f0f0a9ced0f66881c674068ac511f125aa90dc53b61087cba05f8ac7f19",
+  "timestamp": "2026-05-03T18:36:32Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap233_bh_interior_cold_spot.py",
+    "CONTENT_HASH": "1db451534fb309535233f3aa8e2d5e504eddc8631ceee4283020e1605e0de777",
+    "FILE_SIZE": "16023",
+    "LINE_COUNT": "361",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap233_bh_interior_cold_spot.py",
+    "TIMESTAMP": "2026-05-03T18:36:32Z",
+    "CHAIN ID": "ANCHOR-gap233_bh_interior_cold_spot-20260503"
+  },
+  "anchored_file": "/home/user/BRT/gap233_bh_interior_cold_spot.py",
+  "content_hash": "1db451534fb309535233f3aa8e2d5e504eddc8631ceee4283020e1605e0de777"
+}

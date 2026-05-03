@@ -1,0 +1,51 @@
+{
+  "script": "gap236_cold_spot_lrd_prediction.py",
+  "domain": "cosmology + JWST + LRDs + Fe-partition",
+  "status": "EXPLORATORY \u2014 FALSIFIABLE PREDICTIONS",
+  "tests": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0
+  },
+  "dead_black_hole_hypothesis": {
+    "claim": "Eridanus void = first-to-process region, now depleted",
+    "mechanism": "H \u2192 stars \u2192 Fe \u2192 remnants \u2192 BH \u2192 Hawking \u2192 void",
+    "processing_advantage_gyr": 0.1
+  },
+  "crossover": {
+    "z_cross_range": [
+      2.0,
+      4.0
+    ],
+    "z_cross_best": 3.0,
+    "brt_below": "deficit (depleted)",
+    "brt_above": "excess (first processing)",
+    "lcdm_all_z": "deficit (primordial underdensity)"
+  },
+  "lrd_excess": {
+    "z_range": [
+      4.0,
+      9.0
+    ],
+    "excess_factor": 1.2,
+    "expected_excess_n": 12630
+  },
+  "nearest_jwst_field": {
+    "name": "GOODS-S/JADES",
+    "separation_deg": 9.4,
+    "note": "GOODS-S is where Labb\u00e9+ 2023 found massive z>7 galaxies"
+  },
+  "predictions": [
+    "P1: LRD number density excess in Cold Spot direction at z > 3",
+    "P2: Galaxy count crossover at z_cross \u2248 2-4",
+    "P3: Higher Fe abundance in CS-direction galaxies at z ~ 5",
+    "P4: Old stellar populations in void galaxies (z ~ 0.2)",
+    "P5: Enhanced X-ray background in Cold Spot direction"
+  ],
+  "chain": [
+    "gap231",
+    "gap233",
+    "gap235",
+    "gap236"
+  ]
+}

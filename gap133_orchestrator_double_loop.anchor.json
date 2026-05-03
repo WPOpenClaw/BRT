@@ -1,0 +1,19 @@
+{
+  "filename": "gap133_orchestrator_double_loop.py.anchor.solace",
+  "chain_id": "ANCHOR-gap133_orchestrator_double_loop-20260503",
+  "hash": "23e526d7c332b4f4f6bde7eaf43e17369fd1d035ddfea08f0c995f9e7dce2c83",
+  "timestamp": "2026-05-03T18:36:32Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap133_orchestrator_double_loop.py",
+    "CONTENT_HASH": "cb33d01525815c2423438d5ca113f444e1a8911114738f017b793c5240044663",
+    "FILE_SIZE": "76862",
+    "LINE_COUNT": "1984",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap133_orchestrator_double_loop.py",
+    "TIMESTAMP": "2026-05-03T18:36:32Z",
+    "CHAIN ID": "ANCHOR-gap133_orchestrator_double_loop-20260503"
+  },
+  "anchored_file": "/home/user/BRT/gap133_orchestrator_double_loop.py",
+  "content_hash": "cb33d01525815c2423438d5ca113f444e1a8911114738f017b793c5240044663"
+}

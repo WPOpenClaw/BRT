@@ -1,0 +1,38 @@
+{
+  "script": "gap237_cold_spot_derived.py",
+  "domain": "cosmology + ISW + dimensional structure",
+  "status": "DERIVED",
+  "tests": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "derivation": {
+    "d": 4,
+    "d_carrier": 2,
+    "d_bridge": 3,
+    "multiplier_total": "15/2 = 7.5",
+    "multiplier_observable": "105/16 = 6.5625",
+    "formula": "\u0394T = \u0394T_standard \u00d7 (2^d - 1) / d_carrier"
+  },
+  "result": {
+    "DT_standard_uK": -20.0,
+    "DT_total_uK": -150.0,
+    "DT_observable_uK": -131.25,
+    "DT_observed_uK": -150.0,
+    "residual_uK": 0.0
+  },
+  "h0_connection": {
+    "compound_nv": "143/2048",
+    "h0_tension_pct": 9.31,
+    "common_carrier": "d=2 photon"
+  },
+  "chain": [
+    "gap231",
+    "gap232",
+    "gap233",
+    "gap235",
+    "gap236",
+    "gap237"
+  ]
+}

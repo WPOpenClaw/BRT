@@ -1,0 +1,19 @@
+{
+  "filename": "gap194_neff_scale_resolution.py.anchor.solace",
+  "chain_id": "ANCHOR-gap194_neff_scale_resolution-20260503",
+  "hash": "b7937d8846cb408c2832f98ab35184f659b362266752f39da0beae99a7015bc8",
+  "timestamp": "2026-05-03T18:36:32Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap194_neff_scale_resolution.py",
+    "CONTENT_HASH": "596ca9a17e4b7844ae6ff33d712c6b0b610df37a69efa40610fe4d5a092141c3",
+    "FILE_SIZE": "18344",
+    "LINE_COUNT": "527",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap194_neff_scale_resolution.py",
+    "TIMESTAMP": "2026-05-03T18:36:32Z",
+    "CHAIN ID": "ANCHOR-gap194_neff_scale_resolution-20260503"
+  },
+  "anchored_file": "/home/user/BRT/gap194_neff_scale_resolution.py",
+  "content_hash": "596ca9a17e4b7844ae6ff33d712c6b0b610df37a69efa40610fe4d5a092141c3"
+}
