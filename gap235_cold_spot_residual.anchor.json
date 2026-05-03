@@ -1,0 +1,19 @@
+{
+  "filename": "gap235_cold_spot_residual.py.anchor.solace",
+  "chain_id": "ANCHOR-gap235_cold_spot_residual-20260503",
+  "hash": "2b02c2216995056bd69162cc6476639d77b5858754eca22ab7cd555036883ea2",
+  "timestamp": "2026-05-03T18:33:30Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap235_cold_spot_residual.py",
+    "CONTENT_HASH": "3c0fc5633268328b6ffc0011e006b4f29143449e8210e5f9f225a540d40629e6",
+    "FILE_SIZE": "29015",
+    "LINE_COUNT": "643",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap235_cold_spot_residual.py",
+    "TIMESTAMP": "2026-05-03T18:33:30Z",
+    "CHAIN ID": "ANCHOR-gap235_cold_spot_residual-20260503"
+  },
+  "anchored_file": "/home/user/BRT/gap235_cold_spot_residual.py",
+  "content_hash": "3c0fc5633268328b6ffc0011e006b4f29143449e8210e5f9f225a540d40629e6"
+}
