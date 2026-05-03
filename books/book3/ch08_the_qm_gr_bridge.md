@@ -19,7 +19,7 @@ integral measure, and the EPRL spin-foam vertex amplitude all
 live inside PG(2, F₃) — and the vertex amplitude computation
 on PG(2, F₃) matches Gozzini's SL2Cfoam-next library (the LQG
 community's standard numerical tool) to **7.6 ppm** while
-running **86,000× faster** and using **285,000× less memory**,
+running **79,000× faster** and using **285,000× less memory**,
 with the Immirzi parameter eliminated as a free parameter.
 Second (§3-§4), gravity is the curvature of the bounded
 composition law: Einstein's equations come from the Poincaré
@@ -185,7 +185,7 @@ uses for EPRL vertex amplitudes — is:
 | Metric | BRT on PG(2, F₃) | SL2Cfoam-next (Gozzini) | Ratio |
 |---|---|---|---|
 | Vertex norm | 101/24 = 4.20833… (exact) | 4.2083012683 (numerical) | **7.6 ppm** |
-| Runtime | **0.116 ms** | ~10 s | **86,136×** |
+| Runtime | **0.126 ms** (hardware median, 100 runs) | ~10 s | **79,067×** |
 | Memory | **14.7 KB** | ~4 GB | **284,812×** |
 
 The vertex norm is algebraic: 101/24 = d + (d+1)/d! = 4 + 5/24,
@@ -582,7 +582,7 @@ The bridge can be stated in six lines:
    (this chapter §3).
 6. The EPRL vertex amplitude on PG(2, F₃) matches the
    field's standard numerical tool (SL2Cfoam-next) to
-   7.6 ppm while running 86,000× faster, using 285,000×
+   7.6 ppm while running 79,000× faster, using 285,000×
    less memory, and eliminating the Immirzi parameter —
    the last free parameter in the EPRL framework (§2).
 
