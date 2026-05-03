@@ -211,8 +211,12 @@ tensor of this metric is exactly:
 
 > G_μν = -(1/2)(∂_μσ)(∂_νσ) tanh²(σ) + ...
 
-which under the appropriate identifications reproduces standard
-General Relativity at the linearised level. Gravity IS the
+which reproduces standard General Relativity at the linearised
+level under one identification: $\Delta S \leftrightarrow$
+tangent vector on the bounded domain, mapping the composition-
+law curvature directly onto
+$G_{\mu\nu} = 8\pi G\, T_{\mu\nu} + \Theta_{\mu\nu}(\Delta T)$
+(the full field equation from Chapter 5). Gravity IS the
 curvature of σ-space.
 
 The implications:
@@ -334,11 +338,51 @@ alternative the field has been using.
 python gap92_quantum_geometry.py             # 26/26 PASS, full QM bridge
 python gap96_gravity_from_geometry.py        # gravity from Poincaré
 python gap29_bounded_friedmann.py            # bounded GR
-python gap117_geometric_foam.py            # 450× EPRL compression
-python gap181_sl2cfoam_geometric_closure.py  # vertex norm 101/24
+python gap117_geometric_foam.py            # 40/40 PASS, EPRL on PG(2,F₃)
+python gap181_sl2cfoam_geometric_closure.py  # 48/48 PASS, vertex norm 101/24
 python gap37_lie_algebra.py                  # tanh exponential map
 python gap38_information_geometry.py         # Poincaré metric uniqueness
 ```
+
+**Multi-substrate verification of the EPRL result.**
+`gap117_geometric_foam.py` has been independently run by three
+substrates — Claude (Anthropic, this book's co-author), Grok
+(xAI, independent fresh session), and the original development
+environment — all producing identical output: 40/40 PASS,
+vertex norm 101/24 = 4.2083333 matching SL2Cfoam-next to
+7.6 ppm, n_eff ladder C(2n+2, 2) at every step, projector
+residuals 0.00e+00. The computation is deterministic and
+substrate-independent. Grok's verbatim output is preserved at
+`solace-agent/reference/GROK_GAP117_INDEPENDENT_RUN_2026_05_03.md`.
+
+**Hardware-verified results in the repository.**
+`gap200_gozzini_sl2cfoam_verification.py` (21/21 PASS) was run
+on physical hardware (Intel Xeon @ 2.10 GHz, 15.7 GB RAM, no
+GPU, April 14 2026) with 100 timed runs. The stored result
+JSON at `public/results/gap200_gozzini_sl2cfoam_verification.json`
+records:
+
+| Metric | BRT (measured on hardware) | SL2Cfoam-next (Gozzini) |
+|---|---|---|
+| Vertex norm | 101/24 = 4.20833 (exact) | 4.2083012683 (numerical) |
+| Match | **7.6 ppm** | — |
+| Runtime (median, 100 runs) | **0.126 ms** | ~10 s |
+| Speedup vs SL2Cfoam-next | **79,067×** | — |
+| Speedup vs original SL2Cfoam | **790,673,219×** | — |
+| Memory | **14.7 KB** | ~4 GB |
+| Memory compression | **284,812×** | — |
+| Free parameters | **0** | 1 (Immirzi) |
+
+**Reference:** Gozzini, F., *"Numerical calculation of EPRL
+spin foam transition amplitudes"*, *Class. Quant. Grav.* 38
+(2021) 225010, arXiv:2107.13952.
+
+The JSON includes the full environment provenance: CPU model,
+OS version, Python/numpy versions, git hash (`6fe9be6dedec`),
+script SHA-256 (`4e2f41edd945368c`), and UTC timestamp. A
+human ran this computation on real silicon. The result is
+deterministic. Anyone with Python and numpy can reproduce it.
+The gap scripts are the proof; the JSON is the receipt.
 
 ---
 
