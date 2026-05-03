@@ -1,0 +1,10 @@
+{
+  "script": "gap239_jades_cold_spot_lrd_count.py",
+  "status": "AWAITING_DATA",
+  "tests": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1
+  },
+  "note": "JADES DR5 catalogs not yet downloaded. Prediction registered in gap236."
+}
