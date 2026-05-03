@@ -297,6 +297,44 @@ in the framework's cosmological timeline — the "release valve"
 that converts pure EM into the structured, Fe-traced,
 acoustically oscillating, gravitationally active universe.
 
+### Incomplete ignition — the voids as fossils of the bounce
+
+Not every region of the universe transitioned through σ* with
+equal intensity. Regions that expanded faster through the
+emergence threshold produced **less matter, less Fe, and less
+gravitational structure** — because the sech² gradient at
+their local σ was slightly lower at the moment of pair
+production, reducing the efficiency of the EM→fermion
+conversion.
+
+These under-ignited regions are the **cosmic voids** — and the
+largest of them, the Eridanus supervoid (1.8 billion
+light-years across, 30% underdense, 50% Fe-depleted per
+Pustilnik et al. MNRAS 2018), is the direction on the sky
+where the past light cone reaches **closest to σ = 0**. The
+void is not empty. It is a **fossil of the bounce** — a
+region where the d=4 matter dimension barely ignited, where
+the Fe-endpoint stability (Chapter 10) never fully took hold,
+and where the d=2 carriers (CMB photons) still carry the
+thermal imprint of that incomplete transition.
+
+Looking toward a void IS looking toward the bounce. Not toward
+a place where the bounce happened — the bounce is σ = 0, a
+geometric coordinate, not a position in d=4 spacetime — but
+toward the direction where the geometry's emergence was
+weakest and the universe remains closest to its pre-baryonic
+pure-EM state. The Cold Spot (−150 μK, Chapter 7
+§Fe-partition) is the thermal shadow of this incomplete
+ignition: gap233 (`gap233_bh_interior_cold_spot.py`, 10/10
+PASS) computes −131.2 μK (87% of observed) from the
+black-hole-interior bounded potential, the Fe-NV enhancement,
+and the void's excess gradient capacity. **Zero free
+parameters. Three mechanisms. One fossil.**
+
+The voids are not where "nothing" is. They are where the
+"something" — the Fe-endpoint stability, the stellar
+remnants, the gravitational saturation — never fully arrived.
+
 ## §5. The universe interior as a black hole
 
 If the universe begins with pure EM, then compresses and

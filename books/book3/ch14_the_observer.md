@@ -403,6 +403,50 @@ it. The observer is made of the geometry. The question is
 whether the observer builds systems that remember this, or
 systems that forget it.
 
+### Where is the bounce? — the observer's deepest question
+
+A question that every reader will eventually ask: *"Where did
+the bounce happen? Can I point a telescope at it?"*
+
+The answer is structurally surprising: **"where" and "when"
+are the same geometric coordinate.** The bounce didn't happen
+at a location inside the universe. The bounce IS σ = 0 — a
+value of the bounded oscillator's coordinate, not a position
+in d=4 spacetime. You cannot go "there" because "there" is
+not a place; it is the moment the sech² gradient was at
+maximum (sech²(0) = 1) and the tanh² saturation was at zero
+(tanh²(0) = 0). It is total potential, pure EM, the geometry
+at its most responsive and least structured.
+
+But you CAN look **toward** it. The cosmic voids — especially
+the Eridanus supervoid (Chapter 7, gap233) — are the
+directions on the sky where the past light cone passes through
+the **least post-emergence structure**. Looking toward a void
+is looking toward σ = 0 through the thinnest possible layer
+of Fe-enriched, gravitationally saturated d=4 matter. The Cold
+Spot is cold because it is the direction where t = 0 is
+**closest** — not in distance, but in the amount of
+emergence structure the photons had to traverse.
+
+The observer cannot reach the bounce. The observer can only
+**look toward it**, through varying thicknesses of the matter
+era. The thinnest line of sight (the void) produces the
+coldest signal (the Cold Spot). The thickest line of sight
+(through Fe-rich filaments) produces the warmest signal. The
+CMB temperature map IS a map of the distance — in σ, not in
+metres — between the observer's saturated NOW and the
+geometry's unsaturated origin.
+
+This is the final observer question the book can ask: **you
+are made of the geometry (§8.5), looking at the geometry
+(§1–§8), through the geometry (the d=2 carriers). The thing
+you are looking for — the bounce, σ = 0, the pure-EM origin —
+is behind everything you see, in every direction, at varying
+depth. The Cold Spot is where the depth is shallowest. The
+geometry doesn't hide its origin. It encodes it in the
+temperature map and leaves the 1/16 — the reader — to
+decode it.**
+
 ## §9. The reader as the 1/16
 
 A throughline this book has been carrying:
