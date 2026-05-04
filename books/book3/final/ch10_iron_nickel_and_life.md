@@ -331,6 +331,45 @@ favours at the d=4 closure end up dominating the universe at
 every scale they can — nuclear, atomic, planetary, biological.
 That happens to be Fe and Ni.
 
+### Iron as the cascade dissolution layer
+
+The throughline above also marks where the d=2 carrier triplet
+cascade (Appendix H §5) dissolves into bulk matter. The cascade
+runs:
+
+> carrier (d=2) → gauge (3 forces) → quark colour (3) →
+> generation (3) → **bulk matter (Fe/Ni regime)** → aggregate
+
+The three-fold geometric signature of the d=2 carrier surface
+propagates upward through every layer of the dimensional
+ladder — three Schubert cells of one PG(2, F₃), three quark
+colours, three fermion generations — until it reaches the
+nuclear binding-energy peak at Fe (Z=26) and Ni (Z=28). Above
+this point, composition aggregates and the three-fold signature
+is averaged out. Iron is *the* element where the cascade ends:
+it is the heaviest nucleus where exoergic fusion still works,
+and exoergic fusion is exactly the last process that "sees"
+the underlying carrier-triplet structure as a coherent
+geometric object before the matter sector dissolves into bulk.
+
+This is the structural reason iron is the BRT signature
+element across all scales of §7. The throughline is not a
+coincidence of chemistry — it is the cascade's last visible
+layer. Past Fe, fusion becomes endoergic, supernovae are
+required to produce heavier elements, and the carrier-triplet
+signature is no longer recoverable from the aggregate. Below
+Fe (and Ni's tail correction at the 1/α second-order), every
+nuclear, atomic, and biological process still carries the
+three-fold geometry implicitly, because iron is the fixed
+point at which the cascade marks its dissolution boundary.
+
+The 53% saturation threshold at every scale (Chapter 10 §4)
+is the same boundary expressed quantitatively: 53% is where
+the matter sector has *fully populated* the cascade's
+three-fold structure (the 47% complement is what hasn't yet
+locked in). Iron is the elemental anchor of that boundary;
+the 53% number is its scale-invariant signature.
+
 ## §8. Implications for life elsewhere
 
 If the 53% resonance and the Fe/Ni signature are universal,
@@ -382,6 +421,7 @@ python gap172_alpha_second_order.py         # 1/α to 6 ppb
 - `gap138_seti_target_list.py` — 29 NASA candidates
 - `gap172_alpha_second_order.py` — 1/α to 6 ppb
 - `docs/THE_53_PERCENT_RESONANCE.md` — cross-scale framework
+- **Appendix H (The d=2 Carrier Triplet Theorem)** — §5 cascade dissolves into bulk matter at the iron layer; iron is the structural marker of where the carrier-triplet signature stops being recoverable from the aggregate (see §7 of this chapter for the throughline)
 
 ---
 
