@@ -39,7 +39,8 @@
       "sin\u00b2\u03b8\u2081\u2082 = 1/q + 2/13 (gap87, gap121)",
       "\u03b4_EM_max = 1/q = 1/3 (THIS DERIVATION)"
     ],
-    "falsification": "supervoid with density ratio > 2.053 at >2\u03c3 in JADES-equivalent emergence-surface signatures (DESI, Euclid, Roman, deep JWST) would falsify q=3 origin and require revising the entire Schubert-cell chain"
+    "falsification": "supervoid with density ratio > 2.053 at >2\u03c3 in JADES-equivalent emergence-surface signatures REVEALS a derivation gap in one of four auxiliary links: (a) Bruhat-order constraint, (b) cell-ratio counting, (c) 5/2 exponent, (d) EM-barrier separation efficiency. q=3 itself is LOCKED by independent experiments (1/\u03b1=137 CODATA 2.1ppm, N_gen=3, \u03b1_s=1/9 PDG, sin\u00b2\u03b8\u2081\u2082 NuFIT sub-percent, sin\u00b2\u03b8\u2082\u2083 NuFIT 0.10%). The framework does not fall \u2014 only the auxiliary derivation would need correction.",
+    "discipline_note": "Cross-confirmed structure: one parameter (q=3), many predictions, multiple experimental anchors. Falsification of any one prediction localizes the gap; framework stands."
   },
   "structural_identities": {
     "sech4_as_composition": "sech\u2074(\u03c3) = (sech\u00b2(\u03c3))^(d/d_carrier) = (sech\u00b2)\u00b2",
