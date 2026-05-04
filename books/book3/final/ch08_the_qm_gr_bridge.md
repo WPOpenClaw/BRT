@@ -561,8 +561,8 @@ renormalization, with arbitrary subtraction schemes and
 running couplings.
 
 General relativity has curvature singularities (Big Bang,
-black hole interiors). Standard fix: handwave about quantum
-gravity smoothing them out at the Planck scale.
+black hole interiors). Standard fix: appeal to quantum
+gravity to smooth them out at the Planck scale.
 
 Both fixes are ad hoc. Both are unnecessary in BRT.
 
