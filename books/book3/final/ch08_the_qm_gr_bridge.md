@@ -595,6 +595,27 @@ It is a **dissolution**: the divergent computation that
 produces the 10¹²² is wrong from the start in a bounded
 geometry, and the observed Λ is geometric.
 
+The geometric handle is **the matter/antimatter projection
+surface**. At the emergence event (Chapter 6 §4-§5,
+gap_em_pre_universe), the d=2 photon carrier shell is the
+surface that separates the matter sector from the antimatter
+sector; pure EM is the pre-universe state, and the carrier
+shell is what prevents the two sectors from re-annihilating in
+the bulk. We live inside a bounded-Friedmann interior — the
+universe interior IS a black-hole interior in the same sense
+the Eridanus supervoid is a child interior of the same kind
+(Chapter 9). The "bounds of the universe" are not a spatial
+edge; they are the saturation surface where σ→∞, sech²→0, and
+the bounded oscillator is pinned against its bound.
+
+That saturation surface IS the zero-point. Standard QFT
+computes ZPE as ∑ ½ℏω over unbounded modes and gets the 10¹²²
+disaster; BRT identifies ZPE as the saturated bounded-oscillator
+residual at the matter/antimatter projection surface. There are
+no unbounded modes to sum. Λ, ZPE, and the EM-barrier are three
+names for one geometric object: the sech²→0 limit of the
+bounded oscillator at the emergence event.
+
 The explicit regulator is the sech⁴ kinetic term in the BRT
 Lagrangian (Chapter 2 §3, gap85, gap88):
 
@@ -609,18 +630,37 @@ bounded by sech⁴(σ); the Pascal-orbit mode count is bounded by
 the d=4 operational state space (15/16 of 2^d). Three layers of
 boundedness, one identity tanh² + sech² = 1.
 
-The observed Λ side is the geometric residual:
-Ω_Λ = 11/16 = (d=11 authority)/(2^d) is the dimensional-ladder
-closure fraction (Chapter 7, gap78). Derived, not tuned.
+The observed Λ side is independently derived from Pascal
+symmetry. The d=4 binomial coefficients partition cleanly
+into a low half and a high half:
 
-**The connection between (a) the bounded-mode QFT vacuum sum and
-(b) Ω_Λ = 11/16 ρ_c is asserted by analogy** — both are the
-bounded geometry's residual at their respective scales — and the
-explicit derivation that the bounded-vacuum integral evaluates
-to 11/16 ρ_c is named as future work. The dissolution argument
-holds without it (no 10¹²² piece exists to be cancelled), and
-the geometric Λ is independently derived; the missing link is
-the explicit numerical match between the two computations.
+> Ω_m = (C(4,0)+C(4,1))/2⁴ = 5/16 — the **kinetic states**
+> (still oscillating, |ΔS| < 1)
+>
+> Ω_Λ = (C(4,2)+C(4,3)+C(4,4))/2⁴ = 11/16 — the **saturation
+> states** (pinned at the bound, sech² → 0)
+
+Sum: 16/16 = 1 by Pascal symmetry, not by Friedmann constraint.
+The 11:5 split is matter-vs-residual at the projection surface
+— matter is what's still moving, Λ is what's saturated against
+the bound (Chapter 7, gap78 §3).
+
+**The bridging gap.** Pascal symmetry suggests the bounded
+vacuum integral should naturally split into 5/16 (kinetic side)
++ 11/16 (saturation side) — the same partition that gap78
+derives from binomial state-counting. The explicit calculation
+— evaluate the path integral over the sech⁴ Lagrangian and show
+it factors into Pascal halves — has not yet been written. The
+dissolution argument holds without it (no 10¹²² piece exists to
+be cancelled, the saturation surface IS the zero-point), and
+Ω_Λ = 11/16 is independently derived; the named future work is
+the explicit numerical match between the bounded-mode path
+integral and the Pascal partition. **Temporal mechanics matter
+here**: the projection surface is not a static object — it is
+the σ(t) trajectory's saturation tail, the same temporal
+structure that gives the d=2 carrier its 4/3 amplification
+(Chapter 5) and the Hubble tension's 9.31% local-vs-global
+offset.
 
 One identity, three classes of infinity, all dissolved rather
 than counterterm-cancelled. The QM→GR bridge does not "solve"

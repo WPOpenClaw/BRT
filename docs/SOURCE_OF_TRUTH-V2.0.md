@@ -72,6 +72,22 @@ V1 for a verbatim derivation, the V1 line range is the source.
   Low quadrupole C₂ = (2/11) × 1024 = 186 μK² vs Planck 178 ± 130 (0.06σ).
   Sources: `gap237` through `gap244`.
 
+### Foundational dissolutions
+
+- **Cosmological constant problem** — [`SOT/cosmological_constant_dissolution.md`](./SOT/cosmological_constant_dissolution.md) —
+  CLOSED (dissolution). The 10¹²² QFT-vs-observation disaster
+  dissolves: no unbounded modes exist to be summed. ZPE, Λ, and the
+  matter/antimatter EM-barrier (ch06 §4-§5) are three names for one
+  geometric object — the sech²→0 saturation surface at the emergence
+  event. Path-integral regulator: sech⁴ kinetic term (gap85, gap88).
+  Independently derived Λ value: Pascal high-half partition
+  Ω_Λ = (C(4,2)+C(4,3)+C(4,4))/2⁴ = 11/16; Ω_m = 5/16 (gap78 §3) —
+  matches Planck 0.6889 ± 0.0056 at 0.25σ. **Open thread:** explicit
+  bounded-mode path-integral factorisation into 5/16 (kinetic) +
+  11/16 (saturation) Pascal halves not yet written; dissolution is
+  geometric and complete without it. Sources: `gap78`,
+  `gap_em_pre_universe`, `gap85`, `gap88`, ch08 §5, ch06 §4-§5.
+
 ### Verification protocols
 
 - **Truth loop** — [`SOT/truth_loop.md`](./SOT/truth_loop.md) —
