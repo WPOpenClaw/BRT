@@ -342,6 +342,7 @@ python gap173_alpha_s_running.py       # α_s(M_Z) at 0.07σ
 - `gap172_alpha_second_order.py` — 1/α=137.036 to 6 ppb
 - `gap173_alpha_s_running.py` — α_s(M_Z)=0.1179 (0.07σ)
 - `gap135_fe_ni_resolution.py` — 1/α second-order via Fe/Ni
+- **Appendix H (The d=2 Carrier Triplet Theorem)** — the gauge triplet U(1)×SU(2)×SU(3) is instance §4.7 (three Schubert cells [1, 3, 9] of one PG(2, F₃)); the cascade §5 shows how the three-fold signature propagates from the gauge layer through quark colour and three generations into bulk matter
 
 ---
 

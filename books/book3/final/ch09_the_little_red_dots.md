@@ -909,6 +909,7 @@ The cited JWST papers:
 - `gap174_baryon_dm_precision.py` — +1/16 baryon excess
 - `gap99_periodic_table_complete.py` — full periodic table at bounce
 - `gap29_bounded_friedmann.py` — bounded Friedmann
+- **Appendix H (The d=2 Carrier Triplet Theorem)** — the Cold Spot triplet (ΔT = 15/2 × −20, ratio (4/3)^(5/2), C₂ = (2/11) × 1024) is instance §4.3, with d_carrier = 2 in every formula; LRDs sit on the boundary structure where the carrier transitions to bulk matter (the cascade dissolution point in §5)
 
 External references (May 2026):
 - **Discovery papers (2023–2024):**

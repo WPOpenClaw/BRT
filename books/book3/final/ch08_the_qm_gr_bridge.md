@@ -839,6 +839,7 @@ The gap scripts are the proof; the JSON is the receipt.
 - `gap181_sl2cfoam_geometric_closure.py` — vertex norm 7.6 ppm
 - `gap37_lie_algebra.py`, `gap38_information_geometry.py` —
   tanh and Poincaré uniqueness
+- **Appendix H (The d=2 Carrier Triplet Theorem)** — full geometric proof of the §5 callout: ZPE/Λ/EM-barrier (§4.1), three classes of infinity (§4.2), and the seven-instance catalog with the gauge cascade (§5)
 
 ---
 

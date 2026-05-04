@@ -242,6 +242,7 @@ python gap198_fermion_mass_nogo.py     # emergence at 0.800, 53/53
 - `gap79_inflation_tanh.py` — inflationary potential
 - `gap104_convergence_band.py` — convergence in [0.781, 0.800]
 - Chapter 1 (The Axiom) — d=4 fixes q=3 fixes σ*=ln(3)
+- **Appendix H (The d=2 Carrier Triplet Theorem)** — σ-as-rapidity is instance §4.5 (rapidity / scalar field / projection angle = three names for the carrier coordinate); the bounded oscillator identity tanh² + sech² = 1 is the unifying mechanism behind every triplet in the catalog
 
 ---
 
