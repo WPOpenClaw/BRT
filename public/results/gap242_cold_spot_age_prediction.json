@@ -1,0 +1,53 @@
+{
+  "script": "gap242_cold_spot_age_prediction.py",
+  "domain": "cosmology + Cold Spot + temporal mechanics + void age",
+  "status": "PARTIAL DERIVED \u2014 DERIVED for direction (gap236 P4 structural); EXPLORATORY for magnitude (observationally anchored: JADES z=7-9, MD-SFH z=2-3, BC03 D4000 slope)",
+  "tests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "supervoid_params": {
+    "delta": -0.3,
+    "z_center": 0.22,
+    "R_Mpc": 200.0,
+    "RA": 49.0,
+    "DEC": -19.0
+  },
+  "term_1_cosmic_time_at_z022_Gyr": 11.109,
+  "term_2_gravitational_dilation_Myr": 0.259,
+  "term_3_ignition_time_diff_Gyr": {
+    "central": 2.033,
+    "range": [
+      1.389,
+      2.782
+    ]
+  },
+  "term_4_theta_mu_nu_at_z022_Myr": 41.44,
+  "predicted_age_offset_Gyr": {
+    "central": 2.075,
+    "range": [
+      1.41,
+      2.845
+    ]
+  },
+  "predicted_d4000_offset": 0.056,
+  "prediction_sha256": "fe19235c68e5cb125e67481c64fc4891108d9e7dc3ffb66e33e72d71089d8993",
+  "prediction_text": "BRT gap242 prediction filed before measurement: Cold Spot (Eridanus Supervoid, z=0.22) stellar populations are OLDER than cosmic-mean field at z=0.22 by \u0394\u03c4 = 2.075 Gyr (range [1.410, 2.845]), corresponding to \u0394D4000 = +0.056.  Falsified if 6dFGS / 2MRS / DESI Y1 data finds void D4000 < field D4000 at >2\u03c3 in the supervoid region (RA 30-70\u00b0, Dec -30 to -10\u00b0, z 0.18-0.28) when controlled for mass.",
+  "chain": [
+    "gap29",
+    "gap231",
+    "gap233",
+    "gap236",
+    "gap237",
+    "gap239",
+    "gap_temporal_drift_equation",
+    "gap_temporal_confusion"
+  ],
+  "books_cited": [
+    "Book 3 Ch 5",
+    "Book 3 Ch 6",
+    "Book 3 Ch 11",
+    "Book 3 Ch 13"
+  ]
+}
