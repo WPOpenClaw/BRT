@@ -1,6 +1,6 @@
 ---
 name: bi-physics
-description: Four-gate Bounded Intelligence verification protocol for physics claims. Use this skill whenever a conversation produces, edits, or reviews a claim about a physical constant, cosmological parameter, particle-physics quantity, or BRT-derived result — or whenever the user asks to verify, anchor, or audit such a claim. The skill runs Geometry (orchestrator) → Reality (62-claim truth library vs CODATA/PDG/Planck/NuFIT) → Language (hedge scan) → Consistency (backward contradictions scan) and anchors the result into an append-only solace chain. Invoke when the user says "verify", "anchor", "check against CODATA/Planck", "run the four gates", "is this consistent with BRT", or when drafting docs that contain numerical physics claims. Also invoke proactively before committing any file that adds a physics number, a canonical constant, or a derivation claim.
+description: Four-gate Bounded Intelligence verification protocol for physics claims. Use this skill whenever a conversation produces, edits, or reviews a claim about a physical constant, cosmological parameter, particle-physics quantity, or BRT-derived result — or whenever the user asks to verify, anchor, or audit such a claim. The skill runs Geometry (orchestrator) → Reality (v2.1 truth library: 59 anchored claims + 7 awaiting predictions, vs CODATA 2022 / PDG 2024 / Planck 2018 / NuFIT 6.1 / ACT DR6 / SH0ES / AME 2020 / Vielva 2004 / Cruz 2005 / JADES DR5) → Language (hedge scan) → Consistency (backward contradictions scan) and anchors the result into an append-only solace chain. Invoke when the user says "verify", "anchor", "check against CODATA/Planck", "run the four gates", "is this consistent with BRT", or when drafting docs that contain numerical physics claims. Also invoke proactively before committing any file that adds a physics number, a canonical constant, or a derivation claim.
 ---
 
 # bi-physics — Four-Gate BI Verification for Physics
@@ -9,7 +9,7 @@ This skill packages the Bounded Intelligence error-correction protocol as a
 portable Claude Code skill. It wraps any session in four independent gates:
 
 1. **Geometry** — `scripts/orchestrator.py` (82/82 tests; d²=2^d at d=4, PG(2,F₃), nine canonical numbers, Schubert [1,3,9], 2+4+7+11=24)
-2. **Reality** — `scripts/verify.py` (62 anchored claims from CODATA, PDG, Planck 2018, NuFIT, ACT DR6, SH0ES — claim manifest at `truth_library/constants.json`)
+2. **Reality** — `scripts/verify.py` (v2.1: 59 anchored claims + 7 awaiting predictions from CODATA 2022, PDG 2024, Planck 2018, NuFIT 6.1, ACT DR6, SH0ES 2022, AME 2020, Vielva 2004, Cruz 2005, JADES DR5 — claim manifest at `truth_library/constants.json`)
 3. **Language** — `scripts/verify_no_hedging.py` (no hedging on derived claims; no over-claim on unverified ones)
 4. **Consistency** — `scripts/verify_no_contradictions.py` (no canonical-value drift, no invented gap-script filenames, no status-claim conflicts)
 
@@ -104,7 +104,7 @@ short-circuits on first failure and prints a structured gap-report.
 
 ```
 [GATE 1 — GEOMETRY]       PASS  82/82 tests
-[GATE 2 — REALITY]        PASS  62/62 claims within tolerance
+[GATE 2 — REALITY]        PASS  59/59 anchored claims within tolerance (+7 awaiting)
 [GATE 3 — LANGUAGE]       PASS  0 hedge words on derived claims
 [GATE 4 — CONSISTENCY]    PASS  0 contradictions against stable core
 [RECEIPT] sha256: <hash of the four gate outputs concatenated>
@@ -121,20 +121,29 @@ ABORT — no answer produced.
 The fail output is the point. An answer without four-gate approval is not
 produced. This is the protocol's designed behaviour.
 
-## Truth library
+## Truth library (v2.1)
 
-The 62 anchored claims are embedded literally in `scripts/verify.py` (the
-script IS the source of truth — no JSON dependency, no network, no
-cache). `truth_library/constants.json` is a machine-readable manifest of
-what is covered; `verify.py` is authoritative.
+The 59 anchored claims (plus 7 awaiting-anchor predictions) are embedded
+literally in `scripts/verify.py` (the script IS the source of truth — no
+JSON dependency, no network, no cache). `truth_library/constants.json` is
+a machine-readable manifest of what is covered; `verify.py` is authoritative.
 
 Coverage by category:
 
 - **Couplings** (6): 1/α, sin²θ_W, G_F, α_s(M_Z), N_gen, Higgs VEV
-- **Cosmology** (8): Ω_Λ, Ω_m, Ω_b, Ω_DM, DM/baryon, H₀, n_s, w
+- **Cosmology** (13): Ω_Λ, Ω_m, Ω_b, Ω_DM, DM/baryon, H₀, n_s, w, A_s, CMB χ²/dof, Cold Spot ΔT, Cold Spot ratio ceiling, low-ℓ holographic
 - **PMNS** (5): θ₁₂, θ₂₃, θ₁₃, δ_CP, Σm_ν
 - **CKM** (5): λ Cabibbo, Wolfenstein A, |V_ud|, |V_us|, |V_cb|
-- **Masses** (remainder): top, charm, bottom, tau, mu, e; π, K, p, n; W, Z, Higgs
+- **Masses** (remainder): m_top, m_charm, m_τ/m_μ, m_muon, Z_max=118, etc.
+
+Joint probability under null: **3.67×10⁻⁸⁶** (v2.1, 59 claims).
+
+Versions are pinned and citable:
+- v1.0 — Books 1+2 era, 55 claims, SHA `a937fed24e22d8c6...`
+- v2.0 — Book 3 era, 57 claims, SHA `48a31bbe03d30af2...`
+- v2.1 — Book 3 + Cold Spot chain, 59 claims, SHA `c8dd46b70b9c97fb...`
+
+v1.0 and v2.0 verifiers remain available at `solace-agent/reference/`.
 
 Tolerances are embedded per-claim. Default: experimental σ reported by
 the anchor, tightened to the agreement level when BRT prediction is
