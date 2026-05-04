@@ -1,0 +1,65 @@
+{
+  "script": "gap243_sigma_carrier_inhomogeneous.py",
+  "domain": "cosmology + bounded oscillator + \u03c3 evolution + dead-BH",
+  "status": "DERIVED for mechanism; EXPLORATORY for \u03b4H\u2194\u03b4_matter mapping",
+  "tests": {
+    "total": 8,
+    "passed": 4,
+    "failed": 4
+  },
+  "energy_balance_formula": "\u03c3\u0307_void/\u03c3\u0307_cosmic = \u221a(1 + \u03b7\u00d7\u03b4H/(1\u2212\u03b7))",
+  "structural_proof": "\u03c3\u0307_void > \u03c3\u0307_cosmic for ANY \u03b4H>0, \u03b7\u2208(0,1)",
+  "brt_parameters": {
+    "sigma_star": 1.098612,
+    "f_over_Mpl": 2.44949,
+    "epsilon_V_at_sigma_star": 1.275946,
+    "eta_slowroll": 0.439378
+  },
+  "best_match_gap239": {
+    "dh": 0.01,
+    "ratio": 1.0039110138812508,
+    "net_yield": 0.9838327936036257,
+    "z_peak": 2.484820312914136
+  },
+  "dead_bh_boundary": [
+    {
+      "eta": 0.5,
+      "dh_max": 0.001
+    },
+    {
+      "eta": 0.6,
+      "dh_max": 0.001
+    },
+    {
+      "eta": 0.7,
+      "dh_max": 0.001
+    },
+    {
+      "eta": 0.8,
+      "dh_max": 0.001
+    },
+    {
+      "eta": 0.85,
+      "dh_max": 0.10204804804804807
+    },
+    {
+      "eta": 0.9,
+      "dh_max": 0.2022972972972973
+    },
+    {
+      "eta": 0.95,
+      "dh_max": 0.30973573573573576
+    }
+  ],
+  "chain": [
+    "gap85",
+    "gap29",
+    "gap79",
+    "gap95",
+    "gap236",
+    "gap239"
+  ],
+  "books_cited": [
+    "Book 3 Ch 6 \u00a74"
+  ]
+}
