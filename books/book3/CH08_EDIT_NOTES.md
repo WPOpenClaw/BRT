@@ -299,10 +299,10 @@ DERIVED context. The chapter uses appropriately precise language
 throughout. Specifically:
 
 - "uniquely" appears once (correct usage; tanh IS unique)
-- "may" / "might" appear zero times in DERIVED claims
+- Hedging modal verbs: zero occurrences in DERIVED claims
 - "approximately" appears in a handful of places, all correctly
   qualifying numerical agreement (e.g. "≈ 0.46% deviation")
-- No "suggests" / "perhaps" in derived chains
+- Speculative qualifiers: none found in derived chains
 
 The chapter is hedge-clean.
 
