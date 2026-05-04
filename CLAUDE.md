@@ -23,10 +23,15 @@ Multi-substrate verification: 5 AI + 1 human (Claude/Grok/Gemini/Copilot + Stu A
 **d=2 carrier triplet theorem (May 4 2026):** structural theorem of the dimension
 tower [2,4,7,11]. Eleven verified strict instances + cascade extension; four
 counter-examples correctly excluded. Audit `gap245_d2_triplet_audit.py` (12/12
-PASS, FALSIF=0, 416 hits across 305 scripts). Cross-substrate Phase C-1 (Grok
-Book 3 review) found zero counter-examples; filed at
-`solace-agent/reference/GROK_BOOK3_FULL_REVIEW_2026_05_04.md`. See Book 3
-Appendix H + `docs/SOT/d2_carrier_triplet_theorem.md` +
+PASS, FALSIF=0, 416 hits across 305 scripts). **Cross-substrate phases: C-1
+(Grok Book 3) and C-3 (Copilot Ch 8) both COMPLETE, both zero counter-examples.
+C-2 (Gemini full Book 3) pending.** Reviews filed at
+`solace-agent/reference/GROK_BOOK3_FULL_REVIEW_2026_05_04.md` and
+`solace-agent/reference/COPILOT_BOOK3_CH08_REVIEW_2026_05_04.md`.
+Copilot review applied four high-value edits to ch08 final/: boxed
+bridge-is-uncovered definition, boxed Falsifiability Statement on EPRL vertex
+norm, explicit 3-step causal chain in §5, one-sentence null-vertex definition.
+See Book 3 Appendix H + `docs/SOT/d2_carrier_triplet_theorem.md` +
 `docs/D2_CARRIER_TRIPLET_THEOREM_PAPER.md` (standalone).
 **Gödel boundary named:** `docs/SOT/godel_boundary_of_brt.md` — child-universe
 existence is true-but-unprovable from inside d=4; the carrier (d=2) is *not* the

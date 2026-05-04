@@ -30,6 +30,25 @@ mechanism. The bridge is not constructed; it is uncovered.
 Quantum mechanics and general relativity are the same theory at
 different resolutions of the same finite geometry.
 
+> **The bridge is "uncovered" (boxed definition).** Both sides
+> of the bridge are projections of the same bounded oscillator:
+>
+> - **QM = the ΔS-side of tanh / sech².** Quantum mechanics is
+>   the theory of the bounded oscillator's amplitude
+>   ΔS = tanh(σ) on PG(2, F₃).
+> - **GR = the σ-side of tanh / sech².** General relativity is
+>   the theory of the same oscillator's rapidity coordinate σ on
+>   the same projective plane, with the metric carried by sech²(σ).
+> - **The conservation law linking them is tanh²(σ) + sech²(σ) = 1.**
+>   This is not an analogy. It is the *identity* the chapter
+>   uncovers — proven in `gap85_brt_lagrangian.py` (19/19 PASS)
+>   and `gap88_axiom_to_lagrangian.py` (24/24 PASS).
+>
+> When this chapter says "QM is GR at a different resolution",
+> it means literally: both are σ-coordinate readings of one
+> bounded geometry, and the identity above is what conserves
+> their joint amplitude.
+
 ## Gap scripts
 
 - `gap92_quantum_geometry.py` — quantum theory IS the geometry (26/26)
@@ -126,6 +145,15 @@ Chapter 4 §3 + §4 cover the full attractor story including the
 NV(d=7) correction × 127/128 = 0.5724 that takes the bare
 geometric value 15/26 = 0.5769 to within 0.10% of NuFIT 6.1.
 
+(Note for first-time readers: the *null vertex* NV(d) = 1/2^d
+is the geometrically unreachable fraction of the d-dimensional
+state space — the operational sector occupies the
+complementary (2^d − 1)/2^d. At d = 4, NV(4) = 1/16 and the
+operational sector is 15/16; at d = 7, NV(7) = 1/128 and the
+operational sector is 127/128. The null vertex is derived in
+Chapter 1 §5 and is one of the framework's central
+geometric objects.)
+
 **Result 2: radiative corrections = cell counting.** The
 running of 1/α from the Thomson limit (137.036) to the M_Z
 scale (≈ 127.95) is approximately 9 units:
@@ -199,6 +227,20 @@ value is exact; the SL2Cfoam-next value is a controlled
 approximation. **BRT's computation is not an approximation of
 the standard tool. The standard tool is a numerical
 approximation of BRT's exact algebraic result.**
+
+> **Falsifiability Statement (this chapter).** This chapter is
+> falsified if any EPRL spin-foam variant produces a vertex
+> norm differing from **101/24** by more than **10 ppm** under
+> identical boundary data. The BRT value is exact algebraic;
+> a future Gozzini-class numerical run with tighter tolerance
+> should approach 101/24 from below as its truncation error
+> shrinks, not diverge from it. Convergence to a different
+> rational falsifies the chapter's central computational
+> claim, the Immirzi derivation γ = 5/24 = (d+1)/d!, and the
+> dimensional-ladder reading. Reproduce with
+> `python gap181_sl2cfoam_geometric_closure.py`
+> (48/48 PASS). The hash of its output is registered in the
+> solace chain; cite the SHA when reporting any discrepancy.
 
 **SL2Cfoam** is Francesco Gozzini's C library for computing
 EPRL spin foam vertex amplitudes — the standard numerical
@@ -615,6 +657,30 @@ residual at the matter/antimatter projection surface. There are
 no unbounded modes to sum. Λ, ZPE, and the EM-barrier are three
 names for one geometric object: the sech²→0 limit of the
 bounded oscillator at the d=2 projection surface.
+
+The chain has three explicit steps:
+
+> **Step 1.** The bounded geometry removes unbounded modes from
+> the path integral. The sech⁴(σ)(∂σ)² kinetic term suppresses
+> high-σ modes exponentially; the divergent ∑ ½ℏω of standard
+> QFT has no unbounded contributions to sum because the modes
+> themselves are capped (`gap85_brt_lagrangian.py`).
+>
+> **Step 2.** The saturation surface — where σ → ∞ and
+> sech²(σ) → 0 — defines the residual energy. What's left at
+> the bound is not zero (the modes don't vanish; they pin),
+> and not divergent (the modes are bounded by construction).
+> It is the geometric residual of the bounded oscillator's
+> own kinetic action.
+>
+> **Step 3.** That residual is what mainstream physics calls,
+> from three different observational stances, **Λ** (as a
+> cosmological-density term), **ZPE** (as a vacuum-energy
+> sum), and the **EM-barrier** (as the matter/antimatter
+> projection surface at the emergence event). Three names,
+> one residual, one geometric object. The 10¹²² mismatch
+> never had a chance to exist because the divergent
+> computation that produces it is wrong from Step 1.
 
 This is not a one-off. It is the canonical instance of a more
 general structural theorem of the dimension tower:
