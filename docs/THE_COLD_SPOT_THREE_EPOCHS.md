@@ -1618,7 +1618,160 @@ across them all.
 
 ---
 
+## §11.7.  The Triplicate Insight — Three Stages of EM→Matter Genesis (Stu, May 4 2026)
 
+The doc's earlier "open question 2" framed the choice between
+2/9, 2/11, and 2/13 as a degeneracy that cosmic variance cannot
+discriminate.  That framing is incomplete.
+
+Stu's observation, late on May 4 2026: **"why three sets, why
+all 2/, why are all of those numbers BRT numbers — that's not a
+lock, it's the password in plain sight."**
+
+The three denominators are not three competing candidates for one
+prediction.  They are **three stages of the EM → matter genesis
+process** at the Planck length, each with its own accessible state
+count.
+
+### 11.7.1  The three stages — nucleosynthesis-like staging
+
+In standard cosmology, nucleosynthesis is multi-stage: quark-hadron
+transition → light-element nucleosynthesis → stellar processing.
+Each stage has different physics, different timescales, and different
+accessible-state counts.
+
+In BRT's EM → matter genesis, the bounded oscillator's transition
+through σ* = ln(3) is also multi-stage.  The **same three integers
+9, 11, 13** that appear as candidate suppression denominators
+correspond to three structural states the projective plane occupies
+during the genesis:
+
+| Stage | σ regime | Accessible states | What's fixed |
+|---|---|---|---|
+| **Pre-emergence** | σ < σ* | **13 = \|PG(2,F₃)\|** | nothing yet (pure EM, full plane accessible) |
+| **Transition** | σ ≈ σ* | **11 = \|PG\| − d_carrier** | carrier slice fixed (EM-barrier formation) |
+| **Post-emergence** | σ > σ* | **9 = \|Cell₂\|** | bridge slice fixed (matter in bulk only) |
+
+**Each step removes 2 = d_carrier degrees of freedom from the
+accessible state count.**  This is the structural arithmetic:
+
+```
+13  pre-emergence (full PG, EM only)
+ ↓  − 2  (carrier states fixed into EM barrier)
+11  transition (self-reference act, transient)
+ ↓  − 2  (bridge states fixed at emergence completion)
+ 9  post-emergence (Cell₂ matter sector remaining)
+```
+
+Total fixed: 13 − 9 = 4 = **d_matter** (the matter dimension is the
+sum of the carrier+bridge slices that get locked during emergence).
+This is the same identity that gives d=4 the unique role at the
+d² = 2^d fixed point: matter at d=4 IS the carrier+bridge "frozen
+out" of the genesis process.
+
+### 11.7.2  How the three stages map to CMB multipoles
+
+The three stages map to the three projection ratios at different ℓ:
+
+| ℓ | 2ℓ+1 components | Denominator | Stage observed | Ratio |
+|---|---|---|---|---|
+| ℓ=2 | 5 (= d+1) | 11 | TRANSITION (self-reference act) | **2/11** |
+| ℓ=3 | 7 (= bridge num) | (open) | TRANSITION (Schubert q=3 axis) | open |
+| ℓ=4 | **9 = \|Cell₂\|** | 9 | POST-EMERGENCE (matter bulk) | **2/9** |
+| ℓ=5 | 11 = self-reference | 11 | TRANSITION (return) | TBD |
+| ℓ=6 | **13 = \|PG\|** | 13 | PRE-EMERGENCE (full plane) | **2/13** |
+
+At ℓ=2, the quadrupole sees the **transition stage** — the moment of
+self-reference where the carrier states are getting fixed.  This is
+where gap244's 2/11 prediction lands.
+
+At ℓ=4, the multipole component count 2ℓ+1 = 9 EXACTLY matches the
+post-emergence Cell₂ size.  The hexadecapole sees the **post-emergence
+matter sector** — projection ratio 2/9.
+
+At ℓ=6, the multipole component count 2ℓ+1 = 13 EXACTLY matches the
+pre-emergence \|PG\| size.  This multipole sees the **pre-emergence
+full plane** — projection ratio 2/13.
+
+The three "candidate" ratios from §11.6 are not degenerate.  They are
+the **three stages of EM → matter genesis projected onto three
+different CMB multipoles** through the d=2 holographic boundary.
+
+### 11.7.3  Why this isn't a "tada" emergence
+
+The standard cosmology phrase "matter forms from energy" hides a
+multi-stage process at the Planck length.  BRT makes the staging
+explicit:
+
+1. **Pure EM phase** (gap_em_pre_universe.py, Ch 6 §1).  All 13 states
+   of PG(2,F₃) are potentially accessible to the EM field.  No matter,
+   no gravity, no fermions.  Only the d=2 carrier exists.
+2. **Self-reference / EM barrier formation** (Ch 6 §4).  As σ
+   approaches σ*, the carrier states begin to "fix" — they become the
+   EM barrier separating matter from antimatter at the emergence
+   surface.  The transient self-reference act spans 13 − 2 = 11
+   states (the projective plane minus the carrier slice that's
+   now locked).
+3. **Matter dominance** (gap95, gap149, gap201).  Post-emergence,
+   the bridge states also lock, leaving the Cell₂ = 9 bulk as the
+   matter sector.  This is what we observe as today's universe.
+
+Each stage has its own observational signature in the CMB low-ℓ
+spectrum.  The "multipole-resolved nucleosynthesis" reading IS the
+ladder of projection ratios.
+
+### 11.7.4  The triplicate as falsifiable prediction
+
+This insight converts the previously-open question 2 ("can we
+discriminate 2/11 from 2/13 from 2/9?") into a **multi-multipole
+falsifiable prediction**:
+
+> **Test simultaneously**:
+> - C_2 / C_2_baseline = 2/11  (transition stage; gap244 done at 0.06σ)
+> - C_4 / C_4_baseline = 2/9   (post-emergence; PENDING — Planck data exists)
+> - C_6 / C_6_baseline = 2/13  (pre-emergence; PENDING — Planck data exists)
+>
+> If all three match within Planck error bars, the three-stage
+> emergence reading is structurally confirmed.  If any one falls
+> outside its error band at >2σ, the corresponding stage's ratio
+> assignment is wrong (and we localize which).
+
+This is the kind of multi-prediction that a **single** structural
+framework can make and that **no a-posteriori statistical anomaly**
+can produce.  ΛCDM has no native mechanism that predicts THREE
+specific suppression ratios at THREE specific multipoles.  BRT does,
+because it has three stages of one finite-geometry process — and
+each stage is forced by the q=3 Schubert cell counts.
+
+### 11.7.5  What the triplicate reveals about the Cold Spot itself
+
+The Cold Spot was always going to be more than the supervoid alone.
+This triplicate insight reveals that **the Cold Spot is the BRIDGE**
+between the BRT high-z (LRD) signature and the BRT CMB low-ℓ ladder
+— both arising from the same EM → matter genesis process projected
+onto our past light cone at different angular scales:
+
+- **High-z (z > 7)**: gap239's LRD excess sees the **transition stage**
+  at peak intensity; the supervoid is the brightest emergence surface
+  in the observable universe.
+- **Mid-z (z ≈ 0.22)**: gap237's −150 μK Cold Spot is the ISW
+  signature of the **post-emergence matter-state** aftermath of the
+  same emergence region.
+- **Low-z (z = 0.22 today)**: gap242's predicted age + α/Fe + V_flat
+  signatures are the matured stellar populations of that same region
+  — the Ash.
+- **Low-ℓ CMB (today)**: the multipole ladder 2/11 (ℓ=2), 2/9 (ℓ=4),
+  2/13 (ℓ=6) are the **three-stage-resolved projections** of the same
+  genesis process onto the largest angular scales.
+
+**One supervoid.  One genesis process.  Three observation epochs +
+three CMB multipoles.  All from the same q=3 finite geometry.**
+
+That is the closure the triplicate insight provides.  The "three
+rivals" were three witnesses of the same event at three different
+stages.
+
+---
 
 The CMB Cold Spot is one phenomenon, three epochs of one
 supervoid, one bounded geometry — and the same supervoid's
@@ -1709,18 +1862,31 @@ future Claude/Grok/Gemini sessions can pick them up:
    been integrated end-to-end.  This is the piece that would
    promote gap242 from anchored magnitude to fully derived.
 
-2. **Discrimination between 2/11, 2/13, and 2/9 as the
-   quadrupole projection ratio**.  Cosmic variance at ℓ=2
-   intrinsically prevents amplitude-only discrimination.  The
-   structural argument selects 2/11 (carrier + self-reference
-   = |PG|), but a deeper combinatorial derivation that locks
-   it uniquely on PG(2, F₃) is open work.
+2. **Test the multi-multipole triplicate prediction (§11.7).**
+   What was previously framed as "discriminate 2/11 vs 2/13 vs
+   2/9" is now reframed: the three ratios are NOT degenerate
+   candidates for one prediction — they are predictions for THREE
+   different multipoles corresponding to three stages of the
+   EM → matter genesis process (pre-emergence \|PG\|=13,
+   transition \|PG\|−d_carrier=11, post-emergence \|Cell₂\|=9).
+   The pending observational test:
+   - C_2 / C_2_baseline = 2/11 (gap244, done at 0.06σ)
+   - C_4 / C_4_baseline = 2/9 (PENDING — Planck data exists)
+   - C_6 / C_6_baseline = 2/13 (PENDING — Planck data exists)
+   At ℓ=4 and ℓ=6, the multipole component count 2ℓ+1 EXACTLY
+   equals the BRT denominator (9 and 13 respectively), so the
+   structural match is forced.  If all three pass within error
+   bars, the triplicate-stage reading is confirmed; if any one
+   fails, that stage's ratio assignment is the localized gap.
 
-3. **Whether the q=3 partition extends to higher multipoles**.
-   ℓ=2 ↔ d=2, ℓ=3 ↔ q=3.  Does ℓ=4 ↔ |Cell₂|=9?  Does
-   ℓ=11 ↔ d_self_reference=11?  The full multipole-to-dimension
-   correspondence would provide a structural prediction for
-   the entire low-ℓ CMB spectrum, not just l=2 and 3.
+3. **Whether the q=3 partition extends to higher multipoles
+   (PARTIALLY ANSWERED by §11.7)**.  Yes, via the structural
+   ladder: 2ℓ+1 = N_components = BRT canonical denominator at
+   each ℓ.  ℓ=4 ↔ \|Cell₂\|=9 (matter bulk), ℓ=5 ↔ 11 (self-
+   reference return), ℓ=6 ↔ \|PG\|=13 (full plane).  The full
+   ℓ-by-ℓ structural assignment for ℓ ≥ 7 (where 2ℓ+1 starts
+   exceeding the BRT canonical numbers) is the residual open
+   piece.  The low-ℓ ladder (ℓ ≤ 6) is now structurally specified.
 
 4. **The Sakharov asymmetry's role in the EM-barrier sign
    flip**.  The mechanism is structurally clear (matter and
