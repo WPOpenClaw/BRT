@@ -64,6 +64,7 @@ import sys
 from dataclasses import dataclass, field
 from fractions import Fraction
 from math import comb, log, sqrt, tanh
+from pathlib import Path
 
 # ── The geometric ground (all derived from d=4) ──────────────────────
 # Internal representation uses Fraction for exact rationals. The
@@ -182,18 +183,214 @@ class PassResult:
 
 
 # ─── Geometric library: every structure d=4 derives ─────────────────
-def geometric_structures(d: int = D) -> list[StructureHit]:
-    """Return all named geometric values at the given d.
+# ════════════════════════════════════════════════════════════════════
+# Engine imports — primitives live in BRT-engine, gap20, gap201, and
+# verify.py. The orchestrator READS those; it does not re-derive.
+# Import is wrapped so the file still runs in isolation if an engine
+# module is missing (e.g. truth library not installed in a fork).
+# ════════════════════════════════════════════════════════════════════
 
-    Values are stored as Fraction for exact rationals (most of the
-    BRT geometry) and as float only for genuine irrationals (ln q,
-    products with √3). When d != 4, the same FORMULAS produce
-    different values — Pass 3 (Necessity) uses this to test
-    d=4-specificity."""
+_REPO = Path(__file__).resolve().parent
+ENGINE: dict = {"glyphs": None, "pg2f3": None,
+                "dim_tower": None, "gap20_targets": None,
+                "claims": None, "errors": []}
+
+
+def _try_import_engine() -> None:
+    """Populate ENGINE with whatever surfaces from the repo. Each
+    failure is recorded but does not abort — the orchestrator will
+    fall back to its formulaic primitives for any missing source."""
+    import sys as _sys
+
+    # BRT-engine modules (the dash forces importlib)
+    try:
+        from importlib import import_module
+        _sys.path.insert(0, str(_REPO))
+        ENGINE["glyphs"] = import_module("BRT-engine.glyphs")
+    except Exception as e:
+        ENGINE["errors"].append(f"glyphs: {e!r}")
+    try:
+        from importlib import import_module
+        ENGINE["pg2f3"] = import_module("BRT-engine.pg2f3")
+    except Exception as e:
+        ENGINE["errors"].append(f"pg2f3: {e!r}")
+
+    # Dimension tower — gap201 calls sys.exit() at module level, so
+    # we AST-extract HIERARCHY and NULL_VERTICES directly without
+    # executing the script. We synthesize a tiny module-like object.
+    try:
+        import ast as _ast
+        _gap201_txt = (_REPO / "gap201_dimensional_hierarchy_mtheory.py").read_text()
+        _tree = _ast.parse(_gap201_txt)
+
+        class _DimTower:
+            HIERARCHY: list[int] = []
+            NULL_VERTICES: dict = {}
+
+        for node in _ast.walk(_tree):
+            if (isinstance(node, _ast.Assign)
+                    and len(node.targets) == 1
+                    and isinstance(node.targets[0], _ast.Name)):
+                tname = node.targets[0].id
+                if tname == "HIERARCHY":
+                    _DimTower.HIERARCHY = _ast.literal_eval(node.value)
+                elif tname == "NULL_VERTICES":
+                    # NULL_VERTICES uses a dict comprehension; rebuild
+                    # from HIERARCHY directly since the formula is
+                    # standard `(2**d - 1) / 2**d`.
+                    pass
+
+        if _DimTower.HIERARCHY:
+            _DimTower.NULL_VERTICES = {
+                d: Fraction(2**d - 1, 2**d) for d in _DimTower.HIERARCHY
+            }
+            ENGINE["dim_tower"] = _DimTower
+    except Exception as e:
+        ENGINE["errors"].append(f"gap201: {e!r}")
+
+    # gap20 TARGETS: pure-math irrationals + simple fractions + small
+    # integers + 1/α + BRT-specific values. We import the module and
+    # pluck the dict so we don't run gap20's full census pipeline.
+    try:
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location(
+            "_gap20", _REPO / "gap20_symbolic_patterns.py"
+        )
+        if _spec and _spec.loader:
+            _mod = _ilu.module_from_spec(_spec)
+            # gap20 has heavy side effects at import (FDR scan); read
+            # only the TARGETS dict via direct AST extraction.
+            _txt = (_REPO / "gap20_symbolic_patterns.py").read_text()
+            import ast as _ast
+            _tree = _ast.parse(_txt)
+            for node in _ast.walk(_tree):
+                if (isinstance(node, _ast.Assign)
+                        and len(node.targets) == 1
+                        and isinstance(node.targets[0], _ast.Name)
+                        and node.targets[0].id == "TARGETS"):
+                    # Evaluate within a controlled namespace
+                    _ns = {"math": __import__("math"),
+                           "PHI": (1 + math.sqrt(5)) / 2}
+                    ENGINE["gap20_targets"] = eval(
+                        compile(_ast.Expression(node.value),
+                                "gap20.TARGETS", "eval"), _ns)
+                    break
+    except Exception as e:
+        ENGINE["errors"].append(f"gap20.TARGETS: {e!r}")
+
+    # verify.py CLAIMS list (the 59 anchored constants)
+    try:
+        import importlib.util as _ilu
+        _verify_path = (_REPO / ".claude" / "skills" / "bi-physics"
+                        / "scripts" / "verify.py")
+        if _verify_path.exists():
+            _spec = _ilu.spec_from_file_location("_verify", _verify_path)
+            if _spec and _spec.loader:
+                _vmod = _ilu.module_from_spec(_spec)
+                _spec.loader.exec_module(_vmod)
+                ENGINE["claims"] = getattr(_vmod, "CLAIMS", None)
+    except Exception as e:
+        ENGINE["errors"].append(f"verify.CLAIMS: {e!r}")
+
+
+_try_import_engine()
+
+
+def _engine_structures() -> list[StructureHit]:
+    """All d=4 primitives drawn from BRT-engine, gap201, gap20, and
+    verify.CLAIMS. Each source contributes StructureHit entries with
+    the engine's own representation preserved (Fraction stays
+    Fraction, float stays float)."""
+    out: list[StructureHit] = []
+    seen: set[str] = set()
+
+    def _add(name: str, value: object, expr: str) -> None:
+        if name in seen:
+            return
+        seen.add(name)
+        out.append(StructureHit(name, value, expr))
+
+    # --- glyphs.STRUCTURAL_NUMBERS — 60+ named integers/identities ---
+    g = ENGINE.get("glyphs")
+    if g is not None:
+        for n, info in getattr(g, "STRUCTURAL_NUMBERS", {}).items():
+            _add(f"struct_{n}", n, info.get("formula", str(n)))
+        # NINE_ANCHORS — values are plain strings (descriptions),
+        # keys are the nine numbers themselves.
+        for n, label in getattr(g, "NINE_ANCHORS", {}).items():
+            _add(f"nine_{n}", n, f"nine: {label}")
+        # GLYPHS — seven named fixed points (emergence, EPRL, …).
+        # These are dicts with {value, name, derivation}.
+        for key, info in getattr(g, "GLYPHS", {}).items():
+            val = info.get("value")
+            if val is None:
+                continue
+            _add(f"glyph_{key}", val,
+                 info.get("name", info.get("derivation", key)))
+
+    # --- gap201 dimension tower — null vertices at d=2/4/7/11 -----
+    dt = ENGINE.get("dim_tower")
+    if dt is not None:
+        nv = getattr(dt, "NULL_VERTICES", {})
+        for d, _ in nv.items():
+            _add(f"null_vertex_d{d}",
+                 Fraction(2**d - 1, 2**d),
+                 f"(2^{d}−1)/2^{d}")
+        for d in getattr(dt, "HIERARCHY", []):
+            _add(f"two_to_d_{d}", 2**d, f"2^{d}")
+
+    # --- gap20.TARGETS — irrationals + simple fractions + integers ---
+    targets = ENGINE.get("gap20_targets")
+    if targets:
+        for name, val in targets.items():
+            _add(f"target_{name}", val, f"gap20: {name}")
+
+    # --- verify.CLAIMS — the 59 anchored published values ---------
+    claims = ENGINE.get("claims")
+    if claims:
+        for c in claims:
+            n = c.get("name", "")
+            brt = c.get("brt_value")
+            if brt is None:
+                continue
+            _add(f"claim_{n}", brt,
+                 f"{c.get('formula', n)}  [anchor: {c.get('ref_source','')}]")
+
+    # --- d=4-specific exact ratios that aren't always in the engine ---
+    _add("vertex_norm", Fraction(101, 24), "101/24")
+    _add("emergence", emergence_exact(Q),
+         f"tanh(ln {Q}) = (q²−1)/(q²+1)")
+    _add("h0_conjugacy", Fraction(137, 90), "137/90 (gap102)")
+    _add("cold_spot_ratio",
+         (Fraction(4, 3) ** 2) * sqrt(Fraction(4, 3)),
+         "(4/3)^(5/2) = 32√3/27")
+    _add("ratio_q_plus_1_over_q", Fraction(Q + 1, Q), "(q+1)/q")
+    _add("ratio_q_over_q_plus_1", Fraction(Q, Q + 1), "q/(q+1)")
+    _add("ratio_1_over_q", Fraction(1, Q), "1/q")
+    _add("ratio_1_over_pg", Fraction(1, PG), "1/|PG|")
+    _add("alpha_inv_geom", comb(2**D + 1, 2) + 1, "C(2^d+1, 2)+1")
+    _add("godel_value", D**2, f"d²={D**2}")
+
+    # --- orchestrator caps + Pascal orbit + Schubert cells ---------
+    for c in CAPS:
+        _add(f"orchestrator_cap_{c}", c, f"cap={c}")
+    for ev in EIGENVALUES:
+        _add(f"eigenvalue_{ev:+.3f}", ev, "PG incidence eigenvalue")
+    for cell in SCHUBERT_CELLS:
+        _add(f"schubert_cell_{cell}", cell, f"Schubert [{cell}]")
+    for n in PASCAL_AT_D4[:5]:
+        _add(f"pascal_orbit_{n}", n, "Pascal orbit")
+
+    return out
+
+
+def _formulaic_structures(d: int) -> list[StructureHit]:
+    """Generate primitives at an arbitrary d from formulas alone.
+    Used by Pass 3 (NECESSITY) to test whether the geometry depends
+    on d=4 specifically — same formulas, different d."""
     q = d - 1
     pg = (q**3 - 1) // (q - 1) if q > 1 else 1
     out: list[StructureHit] = []
-
     out.append(StructureHit("nine_number_1", 1, "1"))
     if d >= 2:
         out.append(StructureHit("dim_d", d, f"d={d}"))
@@ -206,63 +403,237 @@ def geometric_structures(d: int = D) -> list[StructureHit]:
                             "C(2^d+1, 2)+1"))
     out.append(StructureHit("null_vertex", Fraction(2**d - 1, 2**d),
                             "(2^d−1)/2^d"))
-    # tanh(ln q) = (q² − 1)/(q² + 1) — exact rational for integer q
     if q >= 1:
         out.append(StructureHit("emergence", emergence_exact(max(q, 1)),
                                 f"tanh(ln {max(q, 1)}) = (q²−1)/(q²+1)"))
     out.append(StructureHit("sigma_star", log(max(q, 2)),
-                            f"ln({max(q, 2)})"))   # genuine irrational
-    out.append(StructureHit("vertex_norm", Fraction(101, 24),
-                            "101/24"))
+                            f"ln({max(q, 2)})"))
+    out.append(StructureHit("vertex_norm", Fraction(101, 24), "101/24"))
     out.append(StructureHit("truth_pulse",
                             2 * comb(comb(d, 2) + 1, 2),
                             "2·C(C(d,2)+1, 2)"))
-
-    # Derived ratios from (d, q) — formulas that produce values at any d
     if q >= 1:
         out.append(StructureHit("ratio_q_plus_1_over_q",
                                 Fraction(q + 1, q), "(q+1)/q"))
         out.append(StructureHit("ratio_q_over_q_plus_1",
                                 Fraction(q, q + 1), "q/(q+1)"))
-        out.append(StructureHit("ratio_1_over_q",
-                                Fraction(1, q), "1/q"))
-    out.append(StructureHit("ratio_1_over_pg",
-                            Fraction(1, pg), "1/|PG|"))
-
-    if d == 4:
-        # Constants that only exist at d=4 (closed-form ratios)
-        # Cold-Spot ratio: (4/3)^(5/2) = 32√3/27 — irrational, kept as float
-        out.append(StructureHit("cold_spot_ratio",
-                                (Fraction(4, 3) ** 2) * sqrt(Fraction(4, 3)),
-                                "(4/3)^(5/2) = 32√3/27"))
-        out.append(StructureHit("omega_lambda",  Fraction(11, 16),  "11/16 (Ω_Λ)"))
-        out.append(StructureHit("omega_m",       Fraction(5, 16),   "5/16 (Ω_m)"))
-        out.append(StructureHit("omega_b",       Fraction(25, 512), "25/512 (Ω_b)"))
-        out.append(StructureHit("omega_dm",      Fraction(25, 96),  "25/96 (Ω_DM)"))
-        out.append(StructureHit("dm_baryon",     Fraction(27, 5),   "27/5 (DM/baryon)"))
-        out.append(StructureHit("sin2_theta_w",  Fraction(3, 13),   "3/13 (sin²θ_W)"))
-        out.append(StructureHit("ratio_1_over_9", Fraction(1, 9),   "1/9"))
-        out.append(StructureHit("ratio_5",        5,                "5"))
-        out.append(StructureHit("ratio_125_27",  Fraction(125, 27), "125/27"))
-        # 137/90 is the pure-geometric H₀ conjugacy factor (gap102).
-        # The km/s/Mpc decimal lives in the truth library because it
-        # multiplies through G_NIST (a measured input). The orchestrator
-        # carries only the d=4/q=3-derived ratio.
-        out.append(StructureHit("h0_conjugacy", Fraction(137, 90),
-                                "137/90 (H₀ conjugacy factor)"))
-        for k, v in enumerate(NINE):
-            out.append(StructureHit(f"nine_number_{v}", v, f"nine[{k}]"))
-        for c in CAPS:
-            out.append(StructureHit(f"orchestrator_cap_{c}", c, f"cap={c}"))
-        for ev in EIGENVALUES:
-            out.append(StructureHit(f"eigenvalue_{ev:+.3f}", ev,
-                                    "PG incidence eigenvalue"))
-        for cell in SCHUBERT_CELLS:
-            out.append(StructureHit(f"schubert_cell_{cell}", cell,
-                                    f"Schubert [{cell}]"))
-        for n in PASCAL_AT_D4[:5]:
-            out.append(StructureHit(f"pascal_orbit_{n}", n, "Pascal orbit"))
+        out.append(StructureHit("ratio_1_over_q", Fraction(1, q), "1/q"))
+    out.append(StructureHit("ratio_1_over_pg", Fraction(1, pg), "1/|PG|"))
     return out
+
+
+def geometric_structures(d: int = D) -> list[StructureHit]:
+    """Return primitives at the requested d.
+
+    For d=4 (the real geometry), pull from BRT-engine + gap201 +
+    gap20.TARGETS + verify.CLAIMS — never re-derive what already
+    lives in the engine. For d != 4, generate from formulas (used by
+    Pass 3 NECESSITY to test d=4-specificity)."""
+    if d == 4:
+        return _engine_structures()
+    return _formulaic_structures(d)
+
+
+# ════════════════════════════════════════════════════════════════════
+# Structured composition search
+# ════════════════════════════════════════════════════════════════════
+#
+# BRT compositions follow a specific shape, not arbitrary 2-term
+# products. From gap189: published = base × null_vertex × (optional)
+# loop_factor. This search runs four tiers in order, returning all
+# matches sorted by residual:
+#
+#   1. Direct primitive hit (fastest, exact for rationals)
+#   2. base × NULL_VERTEX(d)  for d ∈ {2, 4, 7, 11}
+#   3. base × loop_factor (1 + 1/2^k)  for k ∈ {3..11}
+#   4. base × dimension_factor  for f ∈ {1, 2^d, d, q+1, |PG|, …}
+#   5. fallback: 2-term primitive × primitive (×, ÷, ^)
+#
+# Catches:
+#   67.333 ≈ vertex_norm × 2^d         (tier 4)
+#   0.04883 = (5/96) × (15/16)          (tier 2 — Ω_b base × NV(d=4))
+#   0.5726 = (15/26) × (127/128)        (tier 2 — θ₂₃ base × NV(d=7))
+#   0.23122 = (3/13) × (1 + 1/512)       (tier 3 — sin²θ_W loop)
+#   2.053 = (4/3)^(5/2)                  (tier 5 — Cold Spot ceiling)
+
+
+@dataclass
+class Composition:
+    """A factorisation of a query against geometric primitives."""
+    expression: str
+    value: object             # Fraction | float
+    residual: float           # |query_value − composition_value|
+    tier: str                 # "direct" | "nv" | "loop" | "dim" | "fallback"
+
+    def __str__(self) -> str:
+        return f"{self.expression} = {_value_repr(self.value)} (res {self.residual:.3g})"
+
+
+def _value_repr(v: object) -> str:
+    if isinstance(v, Fraction):
+        return f"{v.numerator}/{v.denominator}" if v.denominator != 1 else str(v.numerator)
+    if isinstance(v, int):
+        return str(v)
+    return f"{float(v):.6g}"
+
+
+def _val(x) -> float:
+    if isinstance(x, Fraction):
+        return x.numerator / x.denominator
+    return float(x)
+
+
+# Dimension factors used by tier 4. These are integers / Fractions
+# pulled from the geometry directly.
+DIMENSION_FACTORS: tuple = (
+    1, D, Q, Q + 1, 2 * D, 2**D, D**2, comb(D + 1, 2),
+    PG, PG - 1, PG + 2,
+    Fraction(1, 2), Fraction(1, D), Fraction(1, PG),
+)
+
+
+def composition_search(query_value: object,
+                       primitives: list[StructureHit],
+                       tol: float = 1e-3,
+                       max_results: int = 8) -> list[Composition]:
+    """Factor `query_value` against `primitives`. Returns up to
+    `max_results` matches sorted by residual (smallest first).
+
+    Tolerance `tol` is relative when the query is non-trivially
+    nonzero, absolute otherwise. Rational primitives are checked
+    against rational queries via exact `Fraction` equality first."""
+    qv = _val(query_value)
+    abs_tol = max(abs(qv), 1.0) * tol
+    results: list[Composition] = []
+
+    # Tier 1: direct primitive hit
+    for p in primitives:
+        if isinstance(query_value, (Fraction, int)) and isinstance(p.canonical, (Fraction, int)):
+            if Fraction(query_value) == Fraction(p.canonical):
+                results.append(Composition(
+                    expression=p.expression,
+                    value=p.canonical,
+                    residual=0.0,
+                    tier="direct",
+                ))
+                continue
+        if abs(_val(p.canonical) - qv) <= abs_tol:
+            results.append(Composition(
+                expression=p.expression,
+                value=p.canonical,
+                residual=abs(_val(p.canonical) - qv),
+                tier="direct",
+            ))
+
+    # Tier 2: base × null_vertex (and divisions thereof)
+    NV = {2: Fraction(3, 4), 4: Fraction(15, 16),
+          7: Fraction(127, 128), 11: Fraction(2047, 2048)}
+    for p in primitives:
+        for d, nv in NV.items():
+            for op, computed in (
+                ("×", _val(p.canonical) * float(nv)),
+                ("÷", _val(p.canonical) / float(nv)),
+            ):
+                if abs(computed - qv) <= abs_tol:
+                    results.append(Composition(
+                        expression=f"{p.expression} {op} NV(d={d})",
+                        value=computed,
+                        residual=abs(computed - qv),
+                        tier="nv",
+                    ))
+
+    # Tier 3: base × loop_factor (1 + 1/2^k) for k in 3..11
+    for p in primitives:
+        for k in range(3, 12):
+            loop = Fraction(2**k + 1, 2**k)
+            for op, computed in (
+                ("×", _val(p.canonical) * float(loop)),
+                ("÷", _val(p.canonical) / float(loop)),
+            ):
+                if abs(computed - qv) <= abs_tol:
+                    results.append(Composition(
+                        expression=f"{p.expression} {op} (1+1/2^{k})",
+                        value=computed,
+                        residual=abs(computed - qv),
+                        tier="loop",
+                    ))
+
+    # Tier 4: base × dimension_factor
+    for p in primitives:
+        for f in DIMENSION_FACTORS:
+            for op, computed in (
+                ("×", _val(p.canonical) * _val(f)),
+                ("÷", _val(p.canonical) / _val(f) if _val(f) != 0 else None),
+            ):
+                if computed is None:
+                    continue
+                if abs(computed - qv) <= abs_tol:
+                    results.append(Composition(
+                        expression=f"{p.expression} {op} {_value_repr(f)}",
+                        value=computed,
+                        residual=abs(computed - qv),
+                        tier="dim",
+                    ))
+
+    # Tier 5: fallback 2-term × / ÷ / ^
+    # Bound by primitive count squared; cap the inner loop count to
+    # keep wall time predictable on large primitive sets (~200 entries
+    # → ~40 K combos × 3 ops ≈ 120 K checks; sub-second in Python).
+    base_pool = primitives[:120]   # cap to keep this fast
+    for a in base_pool:
+        av = _val(a.canonical)
+        if av == 0:
+            continue
+        for b in base_pool:
+            if a is b:
+                continue
+            bv = _val(b.canonical)
+            for op, computed in (
+                ("×", av * bv),
+                ("÷", av / bv if bv != 0 else None),
+            ):
+                if computed is None:
+                    continue
+                if abs(computed - qv) <= abs_tol:
+                    results.append(Composition(
+                        expression=f"{a.expression} {op} {b.expression}",
+                        value=computed,
+                        residual=abs(computed - qv),
+                        tier="fallback",
+                    ))
+            # Powers — only small bv to avoid combinatorial explosion
+            if isinstance(b.canonical, int) and 2 <= b.canonical <= 5 and av > 0:
+                computed = av ** b.canonical
+                if abs(computed - qv) <= abs_tol:
+                    results.append(Composition(
+                        expression=f"({a.expression})^{b.canonical}",
+                        value=computed,
+                        residual=abs(computed - qv),
+                        tier="fallback",
+                    ))
+            # Half-integer power (5/2 etc.) — just 5/2 because that's
+            # the gap243 Cold Spot exponent.
+            if isinstance(b.canonical, int) and b.canonical == 5 and av > 0:
+                computed = av ** 2.5
+                if abs(computed - qv) <= abs_tol:
+                    results.append(Composition(
+                        expression=f"({a.expression})^(5/2)",
+                        value=computed,
+                        residual=abs(computed - qv),
+                        tier="fallback",
+                    ))
+
+    # Sort by residual, dedupe by expression, cap at max_results
+    seen: set[str] = set()
+    deduped: list[Composition] = []
+    for c in sorted(results, key=lambda x: x.residual):
+        if c.expression in seen:
+            continue
+        seen.add(c.expression)
+        deduped.append(c)
+        if len(deduped) >= max_results:
+            break
+    return deduped
 
 
 def parse_query(spec: str):
@@ -313,20 +684,39 @@ def parse_query(spec: str):
 # PASS 1 — EXISTENCE: does the value appear in any d=4 structure?
 # ═══════════════════════════════════════════════════════════════════════
 
-def pass_existence(value) -> tuple[PassResult, list[StructureHit]]:
+def pass_existence(value) -> tuple[PassResult, list[StructureHit], list[Composition]]:
     """Find every structure at d=4 whose canonical form matches the query.
 
-    Comparison is exact when both sides are rational (Fraction/int).
-    For irrationals (the few entries like ln q, the cold-spot ratio
-    that carries √3) it falls to a tight tolerance — never to truth-
-    library decimals."""
+    Tier 1: direct primitive hits (exact for rationals).
+    Tier 2-5: structured composition_search.
+
+    Returns (result, direct_hits, all_compositions). EXISTENCE PASSes
+    if either a direct hit or a non-trivial composition is found."""
     r = PassResult(name="existence", verdict="FAIL")
     structs = geometric_structures(D)
     hits = [s for s in structs if _matches(value, s.canonical)]
+    comps = composition_search(value, structs, tol=1e-3, max_results=8)
+
     if hits:
         r.verdict = "PASS"
-        for h in hits:
+        for h in hits[:6]:
             r.findings.append(f"E1 PASS: matches {h}")
+        if len(hits) > 6:
+            r.findings.append(f"E1 PASS: …and {len(hits) - 6} more direct hit(s)")
+        non_direct = [c for c in comps if c.tier != "direct"]
+        if non_direct:
+            r.findings.append(
+                f"E2 INFO: {len(non_direct)} composition(s) also match — "
+                f"top: {non_direct[0]}"
+            )
+    elif comps:
+        # No direct primitive, but the query FACTORS. Verdict PASS:
+        # the target lives in the geometry as a composition.
+        r.verdict = "PASS"
+        for c in comps[:5]:
+            r.findings.append(f"E1 PASS [{c.tier}]: {c}")
+        if len(comps) > 5:
+            r.findings.append(f"E2 INFO: {len(comps) - 5} more composition(s)")
     else:
         # Soft check: within 5% of any structure (informational)
         near = [s for s in structs
@@ -345,9 +735,9 @@ def pass_existence(value) -> tuple[PassResult, list[StructureHit]]:
             shown = (str(value) if isinstance(value, (int, Fraction))
                      else f"{value:g}")
             r.findings.append(
-                f"E1 FAIL: value {shown} matches no d=4 structure"
+                f"E1 FAIL: value {shown} matches no d=4 structure or composition"
             )
-    return r, hits
+    return r, hits, comps
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -581,20 +971,21 @@ def render(value, query: str, passes: dict[str, PassResult],
     return "\n".join(out)
 
 
-def run_query(query: str) -> tuple[object, dict[str, PassResult], str]:
+def run_query(query: str) -> tuple[object, dict[str, PassResult], str, list[Composition]]:
     """Public entry point — usable from another Python module too.
 
-    Returns (value, passes, composite). `value` is a Fraction when
-    the query was rational, an int when it was an integer, a float
-    otherwise. The orchestrator never re-decimalises a rational."""
+    Returns (value, passes, composite, compositions). `value` is a
+    Fraction when the query was rational, an int when it was an
+    integer, a float otherwise. `compositions` is the list of
+    factorisations from EXISTENCE — surfaced for --show-comp."""
     value = parse_query(query)
     passes: dict[str, PassResult] = {}
-    e, hits = pass_existence(value)
+    e, hits, comps = pass_existence(value)
     passes["existence"] = e
     passes["uniqueness"] = pass_uniqueness(value, hits, e)
     passes["necessity"] = pass_necessity(value, hits, passes["uniqueness"])
     passes["completeness"] = pass_completeness(value, hits, passes["necessity"])
-    return value, passes, composite_verdict(passes)
+    return value, passes, composite_verdict(passes), comps
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -606,10 +997,13 @@ def main(argv: list[str] | None = None) -> int:
                              "(e.g. 67.29, '3/13', 'C(5,2)', 'tanh(ln(3))')")
     parser.add_argument("--json", action="store_true",
                         help="emit JSON to stdout instead of formatted text")
+    parser.add_argument("--show-comp", action="store_true",
+                        help="print the full composition table for the "
+                             "query (all tier-1..5 factorisations found)")
     args = parser.parse_args(argv)
 
     try:
-        value, passes, verdict = run_query(args.query)
+        value, passes, verdict, comps = run_query(args.query)
     except (ValueError, SyntaxError, NameError, ZeroDivisionError) as exc:
         print(f"error: cannot parse query {args.query!r}: {exc}",
               file=sys.stderr)
@@ -623,9 +1017,25 @@ def main(argv: list[str] | None = None) -> int:
             "passes": {n: {"verdict": p.verdict, "findings": p.findings}
                        for n, p in passes.items()},
             "composite": verdict,
+            "compositions": [
+                {"expression": c.expression,
+                 "value_decimal": float(_val(c.value)),
+                 "residual": c.residual,
+                 "tier": c.tier}
+                for c in comps
+            ],
         }, indent=2))
     else:
         print(render(value, args.query, passes, verdict))
+        if args.show_comp:
+            print()
+            print("─" * 64)
+            print(f"  COMPOSITION TABLE ({len(comps)} factorisation(s))")
+            print("─" * 64)
+            for c in comps:
+                print(f"  [{c.tier:<8s}] {c.expression}")
+                print(f"             = {_value_repr(c.value)}  "
+                      f"(residual {c.residual:.3g})")
 
     return EXIT_CODES.get(verdict, 1)
 
