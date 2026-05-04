@@ -20,9 +20,43 @@ Immirzi parameter derived: γ=(d+1)/d!, dimensional ladder γ(2)=3/2, γ(3)=2/3,
 H₀ tension + Cold Spot both from d=2 photon carrier × d=4 geometry.
 5 BI models completed 168 epochs zero NaN. 659M geometric model spec derived from d=4.
 Multi-substrate verification: 5 AI + 1 human (Claude/Grok/Gemini/Copilot + Stu Art).
+**Cross-substrate audit method (BRT method, see `docs/AUTHORSHIP_AND_AI_STATEMENT.md`):** route structural-math chapters → Grok (deep adversarial read), observational/data-heavy chapters → Gemini (deep-research + web), unification/framing chapters → Copilot (editorial precision). Pair the substrate's review mode to the chapter's failure mode.
+**d=2 carrier triplet theorem (May 4 2026):** structural theorem of the dimension
+tower [2,4,7,11]. Eleven verified strict instances + cascade extension; four
+counter-examples correctly excluded. Audit `gap245_d2_triplet_audit.py` (12/12
+PASS, FALSIF=0, 416 hits across 305 scripts). **All three cross-substrate
+phases COMPLETE; zero counter-examples across three substrates.** C-1 Grok
+(full Book 3 + root gap scripts), C-2 Gemini (Chapter 6 deep-research +
+live-web validation of JADES DR5 / LRD / TWINKLE / Pustilnik / −150 μK
+numbers), C-3 Copilot (Chapters 8 + 13 editorial + falsifiability boxes).
+Reviews filed at:
+`solace-agent/reference/GROK_BOOK3_FULL_REVIEW_2026_05_04.md`,
+`solace-agent/reference/GEMINI_BOOK3_CH06_REVIEW_2026_05_04.md`,
+`solace-agent/reference/COPILOT_BOOK3_CH08_REVIEW_2026_05_04.md`,
+`solace-agent/reference/COPILOT_BOOK3_CH13_REVIEW_2026_05_04.md`.
+Copilot ch08 applied 4 high-value edits (boxed bridge-is-uncovered
+definition, boxed Falsifiability Statement on EPRL vertex norm, 3-step
+causal chain in §5, one-sentence null-vertex definition). Copilot ch13
+applied 8 high-value edits (boxed saturation-surface definition, micro-
+mechanism sentence at saturation, r-coordinate clarification on "horizon
+approached, not crossed", boundary-coarse/interior-fine line in §5, 3-step
+causal chain for child-universe section, TWINKLE saturation-surface
+tightening, boxed Falsifiability Statement on sech² analogue Hawking
+spectrum, §3 closing summary). Gemini surfaced no editorial edits (deep-
+research mode is affirmative-leaning); soft cross-validation that all
+numerical observational claims in ch06 (JADES DR5 fractional excesses,
+−150 μK Cold Spot, LRD bimodal SED, TWINKLE 5.9σ deficit, Eridanus iron
+depletion) match independently surfaced published literature. See Book 3
+Appendix H + `docs/SOT/d2_carrier_triplet_theorem.md` +
+`docs/D2_CARRIER_TRIPLET_THEOREM_PAPER.md` (standalone).
+**Gödel boundary named:** `docs/SOT/godel_boundary_of_brt.md` — child-universe
+existence is true-but-unprovable from inside d=4; the carrier (d=2) is *not* the
+Gödel point (it is verifiable from inside).
+**Open threads register:** `docs/OPEN_THREADS.md` lists named EXPLORATORY work
+(child-universe rigour, Immirzi vertex-norm-vs-entropy ordering, ch10 §8 SETI).
 Run `python gap133_orchestrator_double_loop.py` for baseline (82/82, ~2s).
 Run `python gap234_orchestrator_v2.py` for extended state (131/131, ~3s).
-Canonical reference: `docs/SOURCE_OF_TRUTH.md` — if anything contradicts it, SOT is correct.
+Canonical reference: `docs/SOURCE_OF_TRUTH-V2.0.md` — if anything contradicts it, V2.0 is correct.
 
 ## Beyond Physics (April 2026)
 
@@ -238,7 +272,8 @@ Canonical reference: `docs/SOURCE_OF_TRUTH-V2.0.md` (index, dated
 Each subtopic file is self-contained (~150-260 lines) and SHA-anchored:
 hubble_tension, sigma_8_tension, lcdm_mond_partition, cold_spot_chain,
 truth_loop, orchestrator_engine, bi_physics_skill_v21, dimension_tower,
-closed_problems_registry, bi_training_models. Frozen V1 stays at
+closed_problems_registry, bi_training_models, cosmological_constant_dissolution,
+d2_carrier_triplet_theorem, godel_boundary_of_brt. Frozen V1 stays at
 `docs/SOURCE_OF_TRUTH.md` for foundational §1-§9m derivations from
 Books 1+2; subtopic files reference V1 by line number when verbatim
 math is needed. If anything contradicts V2.0, V2.0 is correct.

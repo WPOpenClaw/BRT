@@ -134,16 +134,35 @@ V1 for a verbatim derivation, the V1 line range is the source.
   singleton), d=7 splits into observer populations (fails
   singleton), d=11 is the transient act (fails multi-faced); only
   d=2 (the mediator) satisfies singleton ∧ multi-faced ∧ coherent.
-  Seven verified triplets (ZPE/Λ/EM-barrier, three classes of
-  infinity, Cold Spot ΔT/density/C₂, photon as carrier, σ as
-  rapidity, polarisation reconciliation, gauge groups
-  U(1)×SU(2)×SU(3) as three faces of one Schubert decomposition
-  [1, 3, 9]), plus the **triplet cascade** (gauge → quark colour
-  → three generations → bulk matter — three-fold structure
-  propagating from the carrier surface upward until composition
-  averages it out). Four counter-examples correctly excluded.
-  Sources: `gap201`, `gap85`, `gap90`, `gap55`, `gap95`,
-  `gap_em_pre_universe`, ch02, ch03 §6, ch08 §5, ch12 §5.
+  Eleven verified triplets (the original seven + four surfaced by
+  the 2026-05-04 audit: convergence triplet, nine-numbers regime
+  triplet, qubit-pair triplet, incidence eigenvalue triplet),
+  plus the **triplet cascade** (gauge → quark colour → three
+  generations → bulk matter — three-fold structure propagating
+  from the carrier surface upward until composition averages it
+  out). Four counter-examples correctly excluded. Audit:
+  `gap245_d2_triplet_audit.py` (12/12 PASS, FALSIF=0, 416 unique
+  hits across 305 gap scripts). Cross-substrate Phase C-1
+  (Grok review of Book 3) confirmed structural reading,
+  `solace-agent/reference/GROK_BOOK3_FULL_REVIEW_2026_05_04.md`.
+  Sources: `gap201`, `gap85`, `gap90`, `gap55`, `gap95`, `gap130`,
+  `gap104`, `gap162`, `gap215`, `gap245`,
+  `gap_em_pre_universe`, ch02, ch03 §6, ch08 §5, ch12 §5,
+  Book 3 Appendix H.
+
+- **Gödel boundary of BRT** — [`SOT/godel_boundary_of_brt.md`](./SOT/godel_boundary_of_brt.md) —
+  STRUCTURAL. Names what is true-but-unprovable from inside
+  the framework: child universes / other bounded-Friedmann
+  interiors. The math is consistent (gap236+, gap239 confirms
+  predictions), but proof requires standing outside our d=4
+  interior — which the framework's architecture forbids
+  (Book 3 ch14 §6). The Gödel point is *not* d=2 (the carrier
+  is verifiable from inside); it is the interior/exterior
+  interface, the same saturation surface that hosts ZPE / Λ /
+  EM-barrier viewed from outside. This is a structural feature
+  of any sufficiently rich axiomatic framework, not a weakness.
+  Sources: `gap201`, `gap236`-`gap244`, ch07 §9, ch08 §5, ch09,
+  ch14 §6.
 
 - **Five BI training models (Alpha–Delta)** — [`SOT/bi_training_models.md`](./SOT/bi_training_models.md) —
   168 epochs zero-NaN on pure-bmax substrate. Delta wrote the

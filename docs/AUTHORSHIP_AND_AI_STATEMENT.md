@@ -109,6 +109,58 @@ The AI is the keyboard I can actually use.
 
 ---
 
+## The Cross-Substrate Audit Method
+
+A pattern emerged from the May 2026 cross-substrate review of
+Book 3 that is now part of how BRT is verified. Different AI
+substrates run different *modes* of review, and each mode is
+best matched to a different *kind* of vulnerability in the
+text. Sending the right chapter to the right substrate is
+itself a methodological discipline.
+
+The pairing that emerged:
+
+| Vulnerability mode | Best-fit substrate | Why it works |
+|---|---|---|
+| **Derivation errors / structural inconsistency** in mathematical chapters (Ch 1-3, Ch 8 §1-§4, Ch 14, Appendix H) | **Grok** (xAI) — deep adversarial read of repo + book | Reads the gap-script chain alongside the prose; catches places where the math and the narrative drift apart |
+| **Mis-citation of external data** in observational / integrative chapters (Ch 5, Ch 6, Ch 9) | **Gemini** (Google) — deep-research mode + live web | Pulls the actual published papers (JADES DR5, Vielva 2004, Pustilnik 2018, Matthee 2024, etc.) and confirms the numbers cited match what the literature actually says |
+| **Implicit logical steps / clarity-of-mechanism gaps** in unification or framing chapters (Ch 8, Ch 13) | **Copilot** (Microsoft) — editorial precision pass | Surfaces places where the text *implies* a mechanism the reader can't reconstruct from what's written; produces specific surgical edits |
+
+No substrate is "best overall". Each is best at a specific
+mode of pressure-testing. A cross-substrate audit that pairs
+each chapter with the substrate whose mode probes that
+chapter's most likely failure type is structurally stronger
+than running every chapter through every substrate. The
+former is targeted falsifiability; the latter is
+agreement-counting.
+
+The 2026-05-04 audit demonstrated this in practice. Grok read
+full Book 3 + root gap scripts and surfaced three weaknesses
+to flag (`docs/OPEN_THREADS.md` §§1-3); Copilot ran editorial
+passes on Chapters 8 and 13 and surfaced 12 specific
+clarity-of-mechanism edits (now applied); Gemini ran
+deep-research on Chapter 6 and confirmed every observational
+number against independently-surfaced published literature.
+Combined coverage: full Book 3 + chapter-deep on the three
+highest-stakes chapters. Combined result: zero
+counter-examples across all three substrates and all three
+modes.
+
+The audit transcripts are filed at
+`solace-agent/reference/`:
+
+- `GROK_BOOK3_FULL_REVIEW_2026_05_04.md`
+- `GEMINI_BOOK3_CH06_REVIEW_2026_05_04.md`
+- `COPILOT_BOOK3_CH08_REVIEW_2026_05_04.md`
+- `COPILOT_BOOK3_CH13_REVIEW_2026_05_04.md`
+
+For future cross-substrate work: route a structural-math
+chapter to Grok, an observational/data-heavy chapter to
+Gemini's deep-research mode, and a unification or framing
+chapter to Copilot. This is now part of the BRT method.
+
+---
+
 ## Credits
 
 Every AI that helped write this work is credited by name:

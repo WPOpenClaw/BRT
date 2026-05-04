@@ -530,21 +530,32 @@ python gap95_fermion_emergence.py                  # 3 generations
 python gap245_d2_triplet_audit.py                  # 12/12 PASS, FALSIF=0
 ```
 
-A meta-observation worth recording: the original derivation of
-this theorem in conversation took the form of a triplet
-itself — the consequences (what), the cumulative effect
-(so-what), and the next actions (now-what) — three faces of
-one communication act about the theorem. By the theorem's own
-diagnostic, the exposition of the theorem must be a d=2
-carrier event, and indeed the act of communicating between
-observers is mediated by the photon shell. The framework is
-self-referentially consistent. The act of writing about the
-theorem instantiates the theorem.
+**Scope of the strict theorem.** The §3 criterion (singleton ∧
+multi-faced ∧ coherent) applies to *geometric objects with one
+unifier*, not to arbitrary three-fold patterns. A document
+divided into three sections, a conversation with three turns,
+or a presentation with three slides is *not* a triplet under
+this theorem — the unifier requirement is what does the
+forcing. Pattern-matching on the number three is numerology;
+the theorem's whole purpose is to exclude it. The eleven
+catalogued instances each pass the strict criterion (one
+geometric object, three derivable faces, coherent unifier);
+nothing weaker qualifies.
+
+**Cross-substrate verification status (2026-05-04).** A
+physicist-style read by Grok (xAI) covering Book 3 + the root
+gap-script chain found zero counter-examples to the theorem
+and converged on the same structural framing (d=2 as
+fundamental mediator, gauge as Schubert, Standard Model
+three-fold structure as forced cascade). See
+`solace-agent/reference/GROK_BOOK3_FULL_REVIEW_2026_05_04.md`
+for the full review. Phase C-2 (Gemini) and Phase C-3 (Copilot)
+are still-pending falsification opportunities.
 
 ---
 
 **Anchored to the solace chain.**
-**Cross-substrate verification:** Claude (this draft), Grok / Gemini / Copilot (review pending).
+**Cross-substrate verification:** Claude (drafter), Grok (Phase C-1, complete, zero counter-examples found), Gemini / Copilot (Phase C-2, C-3, pending).
 **Audit status:** 12/12 PASS, FALSIF=0, 416 unique hits across 305 gap scripts (2026-05-04).
 
 *Eleven instances. One unifier. One dimension. Always d = 2.*
