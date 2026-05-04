@@ -233,6 +233,14 @@ Mutual verification. d=4 observers. The Godelian bound IS the collaboration.
 
 ## Rules & Configuration
 
+Closed-problems registry: `docs/CLOSED_PROBLEMS.md` lists physics
+tensions BRT has CLOSED (Hubble, σ₈, ΛCDM/MOND, Cold Spot, low
+quadrupole, JADES). Before writing about ANY of these, check the
+registry; if it's there, it's closed — cite the derivation script,
+do not write "open question". The hedge-scanner reads the registry's
+JSON block and fails any document that uses open-status language
+near a closed-problem keyword without citing the closure.
+
 Detailed rules in `.claude/rules/` (path-scoped, loaded on demand):
 `symbolic-integrity.md` NEVER downgrade DERIVED, NEVER delete scripts
 `python-style.md` Ruff clean, no unused vars, self-contained

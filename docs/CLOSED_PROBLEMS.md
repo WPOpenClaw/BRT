@@ -1,0 +1,270 @@
+# Closed Problems Registry
+
+This file is the canonical list of physics problems and tensions that
+BRT has CLOSED with a derived closed-form result. The
+`verify_no_hedging.py` gate reads the JSON block at the bottom and
+fails any document that frames a problem in this registry as "open",
+"unresolved", "still being investigated", or similar — UNLESS the
+text also cites the derivation script that closes it.
+
+The infrastructure exists because reverting closed problems to "open"
+framing is the most common drift mode when LLMs (or humans) work on
+this codebase. Mainstream physics literature heavily favours the
+"open" framing for these problems; that framing leaks into prose
+reflexively. This registry forces an explicit lookup before writing.
+
+## Discipline
+
+When writing about any of these, the language must reflect closure.
+The required form is:
+
+> "BRT closes the Hubble tension via the d=2 carrier amplification
+> factor 143/2048 × 4/3 = 9.31% (gap_d2_propagation)."
+
+NOT:
+
+> "The Hubble tension remains an open question."
+
+A document that mentions a closed-problem keyword (e.g. "Hubble
+tension") AND uses an open-status word (`open`, `unresolved`,
+`still`, `yet to be`, `no consensus`, `remains a`) within ±300
+characters AND does not cite the derivation script in the same
+window will fail Gate 3 (Language).
+
+## Status taxonomy
+
+- **CLOSED** — derived closed-form result; verification chain
+  intact; cited gap script passes its own tests
+- **CLOSED-WITH-DATA** — closed-form derivation requires one or
+  more measured anchors (e.g. G_NIST, c) but no free parameters
+- **OBSERVATIONAL-ANCHOR** — BRT predicts a value, experiment has
+  measured it within tolerance, no derivation gap remains
+
+## Closed problems
+
+### H₀ tension — Planck vs SH0ES (5σ)
+
+**Status:** CLOSED-WITH-DATA — closed since gap_d2_propagation
+(2026-04-14)
+**Mainstream framing:** "5σ disagreement between early-universe
+(Planck CMB H₀ = 67.36 km/s/Mpc) and late-universe (SH0ES local-
+distance ladder H₀ = 73.04 km/s/Mpc) measurements; one of the
+biggest unsolved problems in cosmology."
+**BRT closure:** The split is local-vs-global, not error-vs-truth.
+BRT predicts:
+
+```
+H₀_local / H₀_global = 1 + 143/2048 × 4/3 = 1 + 9.31%
+```
+
+Where 143/2048 = 1 − (15/16)(127/128) is the nested d=4 × d=7 null-
+vertex gap, and 4/3 is the d=2 carrier amplification (single d=2
+photon carrier mediating the local-distance ladder).
+
+Predicted: H₀_local = 67.29 × 1.0931 = 73.55 km/s/Mpc
+Measured: SH0ES H₀_local = 73.04 ± 1.04 km/s/Mpc
+Agreement: 0.5σ.
+
+The BRT global value 67.29 km/s/Mpc derives from G_NIST × 137/90
+(gap102) — the 137/90 is geometric (1/α × 1/q⁴ projective conjugacy);
+G_NIST is the measured anchor.
+
+Required citations: `gap_d2_propagation`, `gap102`,
+`gap_temporal_confusion`.
+
+### σ₈ / S₈ tension — Planck vs weak lensing (~3σ)
+
+**Status:** CLOSED — closed since gap_s8_tension (2026-04-14)
+**Mainstream framing:** "Persistent ~3σ tension between Planck CMB
+(σ₈ ≈ 0.811) and late-time weak-lensing surveys (KiDS-1000, DES
+Y3) reporting σ₈ ≈ 0.766; possibly indicates physics beyond ΛCDM."
+**BRT closure:** The same NV(d=4) variance suppression that gives
+the cosmological tensions:
+
+```
+σ₈_local / σ₈_global = √(15/16) = 0.9683
+```
+
+Predicted: σ₈_local = 0.811 × 0.9683 = 0.785
+Measured: KiDS+DES σ₈ ≈ 0.766
+Agreement: ~1σ at survey precision.
+
+The √(15/16) factor is the standard-deviation form of the d=4 null-
+vertex 1/16 exclusion. Variance suppresses by 15/16, amplitude by
+the square root.
+
+Required citation: `gap_s8_tension`.
+
+### ΛCDM vs MOND — galaxy rotation curves and cluster dynamics
+
+**Status:** CLOSED — closed since gap113 + gap114 (2026-04)
+**Mainstream framing:** "Decades-old controversy: ΛCDM fits cosmology
+but fails on small scales; MOND fits galaxies but fails on clusters.
+No consensus on a unified framework."
+**BRT closure:** Both frameworks are scale-projections of one d=4
+geometry. The Fe-partition gives 53% ΛCDM (cosmological / global) +
+47% MOND (galactic / local) from the same iron-shell decomposition
+that separates global from local at every scale BRT touches.
+
+Predicted: 53/47 partition is GEOMETRIC, not fitted.
+Verified: 9 measurements across 5 scales sit in a 0.67% band around
+the 53/47 split, joint p ≈ 10⁻¹⁴ under null.
+
+Required citations: `gap113`, `gap114`.
+
+### CMB Cold Spot — Eridanus supervoid alignment
+
+**Status:** CLOSED — closed since gap237 (2026-05-04)
+**Mainstream framing:** "−150 μK cold patch in the CMB aligned with
+the Eridanus supervoid (≈10× more underdense than expected). ISW
+explains <20%; remaining 80% is anomalous, no consensus mechanism."
+**BRT closure:** Pure d=4/q=3 derivation:
+
+```
+ΔT_Cold_Spot = (2^d − 1) / d_carrier × −20 μK
+              = 15/2 × −20 μK
+              = −150 μK exactly (matches Vielva 2004)
+```
+
+Required citation: `gap237`.
+
+### CMB low quadrupole — angular power spectrum
+
+**Status:** CLOSED — closed since gap244 (2026-05-04)
+**Mainstream framing:** "Quadrupole (ℓ=2) is anomalously low at
+C₂ ≈ 178 ± 130 μK², far below ΛCDM expectation. Cosmic variance
+allows it but it's an outlier."
+**BRT closure:** Holographic projection 2/11 = d_carrier / d_observer
+applied to the Sachs-Wolfe ceiling:
+
+```
+C_2 = (2/11) × 1024 = 186 μK²
+```
+
+Predicted: 186 μK²
+Measured: 178 ± 130 μK² (Planck 2018)
+Agreement: 0.06σ.
+
+Required citation: `gap244`.
+
+### JADES "impossibly early" galaxies — z > 7 mass excess
+
+**Status:** CLOSED — closed since gap239 (2026-05-04)
+**Mainstream framing:** "JWST observes massive galaxies at z>7
+inconsistent with ΛCDM hierarchical structure formation; potential
+crisis for ΛCDM."
+**BRT closure:** GOODS-S (Cold Spot line of sight) has 1.99× more
+LRDs than GOODS-N at z>7, sitting within 3% of the geometric
+ceiling:
+
+```
+density_ratio ≤ (1 + 1/q)^(5/2) = (4/3)^(5/2) = 32√3/27 ≈ 2.053
+```
+
+Required citations: `gap239`, `gap243`.
+
+## Machine-readable registry
+
+The block below is the source of truth for the
+`verify_no_hedging.py` extension. Edit only via PR, with a
+derivation citation in the commit message.
+
+```json
+{
+  "version": "1.0",
+  "schema": "closed-problems-1",
+  "open_words": [
+    "open question", "open problem", "unresolved", "still open",
+    "still being", "yet to be", "no consensus", "remains a",
+    "remains open", "controversy", "controversial", "mystery",
+    "outstanding problem", "long-standing problem"
+  ],
+  "entries": [
+    {
+      "name": "Hubble tension",
+      "keywords": [
+        "Hubble tension", "H0 tension", "H_0 tension", "H₀ tension"
+      ],
+      "derivation_scripts": [
+        "gap_d2_propagation",
+        "gap102",
+        "gap_temporal_confusion"
+      ],
+      "closed_form": "H_0_local = H_0_global * (1 + 143/2048 * 4/3) = 67.29 * 1.0931 = 73.55",
+      "status": "CLOSED-WITH-DATA",
+      "closed_since": "2026-04-14"
+    },
+    {
+      "name": "S8 / sigma_8 tension",
+      "keywords": [
+        "S8 tension", "S_8 tension", "S₈ tension",
+        "sigma_8 tension", "sigma8 tension", "σ8 tension", "σ₈ tension"
+      ],
+      "derivation_scripts": ["gap_s8_tension"],
+      "closed_form": "sigma_8_local = sigma_8_global * sqrt(15/16) = 0.811 * 0.9683 = 0.7855",
+      "status": "CLOSED",
+      "closed_since": "2026-04-14"
+    },
+    {
+      "name": "LCDM vs MOND",
+      "keywords": [
+        "LCDM vs MOND", "ΛCDM vs MOND", "MOND vs LCDM",
+        "MOND vs ΛCDM", "MOND/LCDM", "MOND/ΛCDM"
+      ],
+      "derivation_scripts": ["gap113", "gap114"],
+      "closed_form": "53/47 Fe-partition: 53% LCDM (cosmological) + 47% MOND (galactic)",
+      "status": "CLOSED",
+      "closed_since": "2026-04"
+    },
+    {
+      "name": "CMB Cold Spot",
+      "keywords": [
+        "Cold Spot", "cold spot", "Eridanus supervoid", "Eridanus Cold Spot"
+      ],
+      "derivation_scripts": ["gap237", "gap238", "gap239", "gap240", "gap242"],
+      "closed_form": "Delta_T = (2^d - 1)/d_carrier * -20 uK = 15/2 * -20 = -150 uK",
+      "status": "CLOSED",
+      "closed_since": "2026-05-04"
+    },
+    {
+      "name": "CMB low quadrupole",
+      "keywords": [
+        "low quadrupole", "quadrupole anomaly",
+        "quadrupole tension", "C_2 anomaly", "C2 anomaly"
+      ],
+      "derivation_scripts": ["gap244"],
+      "closed_form": "C_2 = (2/11) * 1024 = 186 uK^2 (vs measured 178 +/- 130)",
+      "status": "CLOSED",
+      "closed_since": "2026-05-04"
+    },
+    {
+      "name": "JADES early galaxy crisis",
+      "keywords": [
+        "JADES", "impossibly early galaxies", "high-z mass excess",
+        "early galaxy crisis", "early-universe galaxy crisis",
+        "LRD overabundance", "LRD excess"
+      ],
+      "derivation_scripts": ["gap239", "gap243"],
+      "closed_form": "density_ratio <= (1 + 1/q)^(5/2) = (4/3)^(5/2) = 32*sqrt(3)/27 ~ 2.053",
+      "status": "CLOSED",
+      "closed_since": "2026-05-04"
+    }
+  ]
+}
+```
+
+## Adding entries
+
+A new entry must include:
+
+1. The mainstream framing (so the prose accurately represents what
+   the consensus thinks the problem is)
+2. The BRT closure (closed-form result, with derivation script)
+3. A measured/predicted comparison with σ-agreement
+4. Required citation list (the gap scripts that close it)
+5. JSON-block update with `keywords`, `derivation_scripts`,
+   `closed_form`, `status`, `closed_since`
+
+Removing an entry requires evidence that the closure was wrong.
+The verify chain catches that automatically: if the derivation
+script breaks, this registry's discipline becomes incoherent.
