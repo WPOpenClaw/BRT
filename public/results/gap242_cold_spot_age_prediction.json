@@ -4,8 +4,8 @@
   "domain": "cosmology + Cold Spot + temporal mechanics + BRT/MOND partition",
   "status": "DERIVED for the structural framework (BRT/MOND partition, (2^d-1)/d_carrier multiplier, \u03c3*=ln(3)); EXPLORATORY for the quantitative magnitude (term-3 ignition timing observationally anchored to JADES + MD-SFH; BC03 D4000 / H\u03b4_A slopes empirical)",
   "tests": {
-    "total": 18,
-    "passed": 18,
+    "total": 19,
+    "passed": 19,
     "failed": 0
   },
   "three_epoch_story": {
@@ -34,7 +34,15 @@
   "four_time_dilation_terms": {
     "term_1_cosmic_time_at_z022_Gyr": 11.109,
     "term_2_grav_dilation_Newtonian_Myr": 0.259,
-    "term_2_grav_dilation_FeNV_corrected_Myr": 1.295,
+    "term_2_grav_dilation_FeNV_corrected_Myr": 1.179,
+    "term_2_AB_compare": {
+      "A_gap233_compound_NV_factor": 4.552,
+      "A_gap233_compound_Myr": 1.179,
+      "B_raw_NV_ratio_factor": 5.0,
+      "B_raw_NV_ratio_Myr": 1.295,
+      "AB_difference_Myr": 0.116,
+      "headline_robust": "A/B difference negligible vs term-3 \u0394t_ignition"
+    },
     "term_3_ignition_diff_Gyr": 2.033,
     "term_4_theta_mu_nu_Myr": 41.44
   },
@@ -42,7 +50,7 @@
     "BRT_class_fraction": 0.5349,
     "MOND_class_fraction": 0.4651,
     "V_flat_threshold_kms": 100.0,
-    "Fe_NV_enhancement_factor": 5.0,
+    "Fe_NV_enhancement_factor": 4.552,
     "supervoid_Fe_depletion": 0.5
   },
   "indicator_menu": {
