@@ -1,0 +1,3947 @@
+{
+  "script": "gap245_d2_triplet_audit.py",
+  "title": "d=2 Carrier Triplet Theorem \u2014 Exhaustive Gap-Script Audit",
+  "status": "VERIFICATION",
+  "timestamp_utc": "2026-05-04T20:25:01.974411+00:00",
+  "theorem_source": [
+    "books/book3/final/appendix_h_d2_triplet_theorem.md",
+    "docs/SOT/d2_carrier_triplet_theorem.md"
+  ],
+  "summary": {
+    "files_scanned": 305,
+    "raw_hits": 578,
+    "unique_hits": 436,
+    "catalogued": 283,
+    "cascade": 24,
+    "candidate": 125,
+    "counter": 1,
+    "noise": 3,
+    "falsif": false
+  },
+  "hits": [
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 3,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "> Three names for one object means the photon shell wearing",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 4,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "> three hats. Always.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 12,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "> **Every \"three names for one object\" triplet in BRT has the",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 14,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "> phenomenon admits a three-faced expression.**",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 20,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "itself as three names for one thing is, structurally, a d=2",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 23,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "The theorem also extends as a **cascade** (\u00a75): the three-fold",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 49,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "| d | Role | Multiplicity | Generates |",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 100,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "not have three names.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 102,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "**d = 2 satisfies all three.** The carrier is *one* object \u2014",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 117,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "three faces).",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 123,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "Each entry: three names \u2192 one object \u2192 d = 2 unifier. Eleven",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 160,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "**Unifier:** all three are dissolved by `|\u0394S| < 1`, the bounded",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 163,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "mechanism, three \"classes\" of mainstream \"infinity\"; all three",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 168,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "The CMB Cold Spot resolves into three derived quantities, all",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 183,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "supervoid. Three CMB observables, one carrier-through-void",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 231,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "giving the 4/3 amplification. Three faces of one carrier shell;",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 238,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "identifies the three gauge forces of the Standard Model as a",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 245,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "**Unifier:** d = 2 carrier propagating between three Schubert",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 246,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cells [1, 3, 9] of one 13-point geometry. The three gauge",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 247,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "groups are *not* three independent groups stitched together by",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 248,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "anthropic luck \u2014 they are three Schubert classes of one",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 249,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "PG(2, F\u2083) decomposition. Three faces, one geometric object.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 252,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "theorem: the SM's three-fold structure is not a group-theoretic",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 253,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "accident. It is the d = 2 carrier expressing itself in three",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 259,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "The emergence threshold \u0394S\\* admits three derivations that",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 267,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "threshold. Three independent derivations from three different",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 273,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "0.019 (gap104), three-faces deep.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 278,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "decompose into three regimes:",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 280,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "- **Bruhat regime** [1, 3, 5] \u2014 the ascending half (Schubert filtration weights)",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 282,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "- **Cumulative regime** [16, 40, 137] \u2014 the closure tower (matter, extended PG, fine-structure)",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 284,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "**Unifier:** the nine-number set itself, viewed through three",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 286,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "all three: the Bruhat regime is the carrier's Schubert grading,",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 289,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "chain. Three faces of the same nine-number geometric object.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 305,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "Three faces of one carrier-mediated propagation.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 315,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "**Unifier:** the incidence operator itself, with three spectral",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 318,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "the carrier's eigenstructure). Three faces of one operator. The",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 319,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "multiplicities [1, 6, 6] sum to 13 = |PG(2, F\u2083)|, reflecting",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 321,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "([1, 3, 9]) from a different decomposition of the same 13 points.",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 323,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "## \u00a75. The cascade \u2014 three-fold signature into matter",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 326,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "The three-fold signature does not stop at the gauge groups; it",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 331,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "| Layer | Three-fold structure | Origin |",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 334,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "| Gauge | U(1) \u00d7 SU(2) \u00d7 SU(3) | Schubert cells [1, 3, 9] of PG(2, F\u2083) |",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 336,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "| Generations | three fermion families | C(d, 2) / 2 = 3, forced by q = 3 (Chapter 3 \u00a74, gap55) |",
+      "category": "CASCADE",
+      "category_detail": "three fermion families"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 338,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "| Bulk matter | macroscopic objects | three-fold signature dissolved |",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 341,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "quark colours, through the three generations, the three-fold",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 349,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "Strict interpretation: only the gauge layer is a \"three faces of",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 366,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "The theorem requires *one object*, *three faces*. Triplets that",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 373,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "reference). Three engines spanning [2, 4, 11], not one object.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 380,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "at different dimensions, not one object with three faces. The",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 394,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "In all four cases, the structure is *not* \"one object, three",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 396,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "non-d=2 triplet candidate fails one of the three required",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 404,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "If you observe a phenomenon that admits three coherent names",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 408,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "> **Three names for one thing? It's the photon shell.**",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 415,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "as three Schubert cells of one PG(2, F\u2083) decomposition, the",
+      "category": "CASCADE",
+      "category_detail": "three Schubert cells"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 487,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# \u00a74.2 Three classes of infinity",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 489,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "python gap88_axiom_to_lagrangian.py      # 24 tests, three axioms \u2192 seven theorems",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 491,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# \u00a74.3 Cold Spot triplet (d_carrier = 2 in all three)",
+      "category": "CATALOGUED",
+      "category_detail": "Cold_Spot_triplet"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 506,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# \u00a74.7 Gauge triplet (Schubert cells [1, 3, 9])",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 541,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "**Three names for one thing means the photon shell.** Always.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 12,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "> **Every \"three names for one object\" triplet in BRT has the d=2",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 14,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "> phenomenon admits a three-faced expression.**",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 19,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "across the framework. Any BRT phenomenon presenting itself as three",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 24,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "sector through the gauge structure (U(1) \u00d7 SU(2) \u00d7 SU(3) \u2014 three",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 25,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "faces of one Schubert decomposition [1, 3, 9]), into the strong",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 27,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "(three generations), before dissolving at the bulk-matter scale",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 29,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "the gauge layer (one Schubert object, three cell-faces); the",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 37,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "but no general theorem connecting three-faced expressions to a",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 55,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "| d | Role | Multiplicity | Generates |",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 69,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "1. **Singleton**: one underlying object (not three distinct things)",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 71,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "3. **Coherent**: the three faces are derivably the same object,",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 74,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "These three requirements jointly force d=2:",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 89,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "long enough to be named in three ways. d=11 is verb, not noun.",
+      "category": "NOISE",
+      "category_detail": "three ways"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 91,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "- **d=2 satisfies all three**. The carrier is *one* object",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 107,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "observation \u2014 three contact surfaces, three faces).",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 113,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "Each entry: three names \u2192 one object \u2192 d=2 unifier.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 123,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "of that residual. One object, three names.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 125,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "### 4.2 Three classes of infinity (ch08 \u00a75)",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 130,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "- **Unifier:** all three dissolved by `|\u0394S|<1`, the bounded",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 132,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "gradient and amplitude). One mechanism, three classes.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 144,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "supervoid. Three CMB observables, one carrier-through-void",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 145,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "geometry. All three formulas have d_carrier=2 explicitly.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 161,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "(the rapidity of the bounded oscillator). All three names",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 179,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "- **Unifier:** d=2 carrier propagating between three Schubert",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 180,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cells [1, 3, 9] of one 13-point geometry. The three gauge",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 181,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "groups are not three independent groups stitched together by",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 182,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "anthropic luck \u2014 they are three faces of one Schubert",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 190,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "| Layer | Three-fold | Origin |",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 193,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "| Gauge | U(1) \u00d7 SU(2) \u00d7 SU(3) | Schubert cells [1, 3, 9] |",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 195,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "| Generations | three fermion families | C(d, 2)/2 = 3 (gap55) |",
+      "category": "CASCADE",
+      "category_detail": "C(d, 2)/2 = 3"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 198,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "Strict interpretation: only the gauge layer is a \"three faces of",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 200,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "the *propagation* of three-fold multiplicity from the carrier",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 204,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "cascade extends the diagnostic to \"wherever a three-fold",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 210,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Three derivations of \u0394S\\* converge on one geometric value:",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 217,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "threshold. Three independent derivations from Pascal",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 229,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "- **Cumulative regime [16, 40, 137]** \u2014 closure tower (matter, extended PG, fine-structure)",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 231,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "**Unifier:** the nine-number set viewed through three filtration",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 238,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "The dimensional ladder [2, 4, 7, 11] pairs into three adjacent",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 260,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "[1, 6, 6] sum to 13 = |PG(2, F\u2083)|, mirroring the [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 266,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "The theorem requires *one object*, *three faces*. Triplets that",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 274,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "- **Three engines spanning [2, 4, 11]** \u2014 not one object. This is",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 285,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "### 5.3 The three null vertices that matter most",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 296,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "passes, not three; and the four passes correspond to d=4",
+      "category": "COUNTER",
+      "category_detail": "four passes"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 300,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "three names\" \u2014 it's a multi-mechanism, multi-dimension, or",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 307,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "If you observe a phenomenon that admits three coherent names for",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 311,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "> \"Three names for one thing? It's the photon shell.\"",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 325,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "- **Any unexplained d=2 phenomenon** should admit at least three",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 354,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "- `gap88` \u2014 three axioms \u2192 seven theorems \u2192 uniqueness of L",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 355,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "- `gap90` \u2014 gauge structure SU(3)\u00d7SU(2)\u00d7U(1) from PG(2,F\u2083) Schubert cells [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 356,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "- `gap55` \u2014 N_gen = C(d, 2)/2 = 3, three fermion generations",
+      "category": "CASCADE",
+      "category_detail": "C(d, 2)/2 = 3"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 357,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "- `gap95` \u2014 spinors + chirality + three generations at \u0394S=0.800",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 374,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "triplet, three observable faces of one carrier-through-void",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 379,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "that flags one-object-three-names structures and verifies d=2",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "docs/SOT/d2_carrier_triplet_theorem.md",
+      "line": 387,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "gap-script outputs for \"one object, three names\" patterns and",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap100_frontier_closure.py",
+      "line": 61,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Three viable steps before termination. This IS a 1-loop Feynman diagram:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap101_perturbative_amplitudes.py",
+      "line": 108,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "CELL_SIZES = [Q**k for k in range(3)]  # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap101_perturbative_amplitudes.py",
+      "line": 658,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "#   Cell\u2082 (SU(3)): b\u2083 = -|Cell\u2082| + N_f/2 = -9 + 3 = -6 (asymptotically free)",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap103_omega_b_correction.py",
+      "line": 119,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "CELL_SIZES = [Q**k for k in range(3)]  # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap117_geometric_foam.py",
+      "line": 14,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "gap90:  SU(3)\u00d7SU(2)\u00d7U(1) from PG(2,F\u2083) Schubert [1,3,9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap117_geometric_foam.py",
+      "line": 229,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# PG(2,F\u2083) Schubert decomposition: [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap117_geometric_foam.py",
+      "line": 630,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "check(\"Schubert decomposition [1, 3, 9] sums to 13\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap117_geometric_foam.py",
+      "line": 752,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "print(\"  Schubert cells: [1, 3, 9] \u2192 SU(3)\u00d7SU(2)\u00d7U(1)\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap117_geometric_foam.py",
+      "line": 844,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"schubert_cells\": [1, 3, 9],",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap117_geometric_foam.py",
+      "line": 886,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"gap90\": \"SU(3)\u00d7SU(2)\u00d7U(1) from PG(2,F\u2083) Schubert [1,3,9]\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap118_cross_verification_protocol.py",
+      "line": 4,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Three-Stage Cross-Verification: Geometry \u2192 BRT \u2192 SL2Cfoam",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap118_cross_verification_protocol.py",
+      "line": 16,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "Input:     Stage 1 eigenvalues + Schubert [1,3,9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap118_cross_verification_protocol.py",
+      "line": 169,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Coupling cascade from Schubert cells [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap118_cross_verification_protocol.py",
+      "line": 478,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# Three independent paths to the same answers:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap118_cross_verification_protocol.py",
+      "line": 548,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"THREE-STAGE CROSS-VERIFICATION PROTOCOL\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap118_cross_verification_protocol.py",
+      "line": 633,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"\\n\u00a79.6  Three-Path Checksum Agreement\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap118_cross_verification_protocol.py",
+      "line": 678,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# \u2500\u2500 Three stages \u2500\u2500",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap119_orchestrator_full_chain.py",
+      "line": 58,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "CELLS = [1, Q, Q**2]                # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap119_orchestrator_full_chain.py",
+      "line": 296,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# CKM uses cells [1,3,9] \u2192 small angles",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap119_orchestrator_full_chain.py",
+      "line": 297,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "# PMNS uses dual [9,3,1] \u2192 large angles",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap119_orchestrator_full_chain.py",
+      "line": 298,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"CKM from cells [1,3,9], PMNS from dual [9,3,1]\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap119_orchestrator_full_chain.py",
+      "line": 299,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "CELLS == [1, 3, 9] and list(reversed(CELLS)) == [9, 3, 1],",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap119_orchestrator_full_chain.py",
+      "line": 1039,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "print(\"    \u2192 CKM from cells [1,3,9], PMNS from dual [9,3,1]\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap120_cmb_power_spectrum.py",
+      "line": 774,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "print(\"      -> PG(2,F_3) with Schubert [1,3,9]\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap121_theta13_schubert_bridge.py",
+      "line": 544,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "All three PMNS angles now sub-percent.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap121_theta13_schubert_bridge.py",
+      "line": 563,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "f\"All three PMNS angles now sub-percent: \"",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap122_delta_cp_bridge.py",
+      "line": 108,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"\\n\u00a71  The Pattern: Three Fixes, One Factor\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap123_matter_replicator_energy.py",
+      "line": 100,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "SCHUBERT = [1, 3, 9]                            # cell dimensions",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap125_warp_bubble_hydrogen_geometry.py",
+      "line": 650,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# Following gap119: three agents verify cross-domain consistency",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap130_orchestrator_statement.py",
+      "line": 89,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Schubert cells [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap130_orchestrator_statement.py",
+      "line": 161,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"SECTION 2: The Three Eigenvalues\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap130_orchestrator_statement.py",
+      "line": 389,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "(\"mixing\", 8, \"CKM [1,3,9] + PMNS [9,3,1], all sub-percent\"),",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap130_orchestrator_statement.py",
+      "line": 632,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "print(\"  Schubert cells [1, 3, 9].\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap130_orchestrator_statement.py",
+      "line": 804,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "f\"cells=1,3,9|vertex={VERTEX_NORM:.10f}|\"",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap131_einstein_engine_unity.py",
+      "line": 572,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"Filtration [1,3,9] \u2192 9 fermion masses\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap132_orchestrator_questions.py",
+      "line": 64,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "PG2 = Q**2 + Q + 1                 # |PG(2,F_3)| = 13",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 98,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "CELLS = [1, Q, Q**2]                   # Schubert cells [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 289,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "produces the same orbit structure [1, q, q\u00b2] = [1, 3, 9] on PG(2,F\u2083).",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 488,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"R1.2: Schubert cells [1,3,9] sum to 13\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 672,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "# The cells [1, q, q\u00b2] are FORCED by the Bruhat decomposition.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 895,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "diffs = [4 - 1, 13 - 4, 40 - 13]  # [3, 9, 27] = cells",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 902,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "# |PG(k,3)| + something gives the Pascal arguments:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 920,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "# k=1: |PG(1)| + |PG(0)| = 4+1 = 5, C(5,2) = 10",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 1092,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Schubert cells [1,3,9] (forced, Bruhat) \u2192",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 1254,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "# d=2 gives q=1, |PG(2,F_1)| = 3, cells [1,1,1]",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 1376,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# The Schubert cell structure [1, 3, 9] mirrors [U(1), SU(2), SU(3)]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 1378,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"R3.15: Schubert [1,3,9] \u2194 gauge [U(1), SU(2), SU(3)] is forced\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 1379,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "CELLS == [1, 3, 9],",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 1405,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "for a in [agent_s3, agent_c3, agent_n3]:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap133_orchestrator_double_loop.py",
+      "line": 1626,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "for a in [agent_s4, agent_c4, agent_n4]:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap138_seti_target_list.py",
+      "line": 42,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "SCHUBERT_CELLS = [1, 3, 9]     # Cell\u2080, Cell\u2081, Cell\u2082",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap138_seti_target_list.py",
+      "line": 800,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "check(SCHUBERT_CELLS == [1, 3, 9], \"Schubert cells [1,3,9]\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap139_geometric_compression_protocol.py",
+      "line": 20,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "Layer 1 \u2014 GRAMMAR:     3 eigenvalues {4, \u00b1\u221a3}, 3 Schubert cells [1,3,9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap139_geometric_compression_protocol.py",
+      "line": 146,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# The Schubert cell decomposition [1, 3, 9] partitions PG(2,F\u2083):",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap139_geometric_compression_protocol.py",
+      "line": 153,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "SCHUBERT = [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap139_geometric_compression_protocol.py",
+      "line": 308,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "#   Schubert cells [1,3,9] multi-head attention heads    sector partition",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap139_geometric_compression_protocol.py",
+      "line": 337,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"brt\": \"Schubert cells [1,3,9]\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap139_geometric_compression_protocol.py",
+      "line": 761,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "check(\"Cells [1,3,9] sum to 13\", sum(SCHUBERT) == PG_ORDER)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap140_applied_compression_prompts.py",
+      "line": 440,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"Stoichiometry 1:3:2 \u2014 three H\u2082 = q = N_gen.\\n\"",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap140_applied_compression_prompts.py",
+      "line": 479,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"validation\": \"three reactions confirmed; d-shell counts verified\",",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap140_applied_compression_prompts.py",
+      "line": 681,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"N=3=d-1 (three nitro groups = three generations).\\n\"",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap140_applied_compression_prompts.py",
+      "line": 764,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"known_targets\": [\"Fe Haber-Bosch\", \"Pt/Pd/Rh three-way\"],",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap141_nufit6_geometric_mass_spectrum.py",
+      "line": 20,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "FROM THESE THREE, EVERYTHING FOLLOWS:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap141_nufit6_geometric_mass_spectrum.py",
+      "line": 173,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# Three thresholds in the convergence band:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap141_nufit6_geometric_mass_spectrum.py",
+      "line": 187,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# The three cascade thresholds",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap141_nufit6_geometric_mass_spectrum.py",
+      "line": 197,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  Three cascade thresholds:\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap141_nufit6_geometric_mass_spectrum.py",
+      "line": 567,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# Three thresholds converge in a band of width 0.019.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap142_enso_tanh_geometry.py",
+      "line": 183,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "SCHUBERT = [1, 3, 9]          # Cell dimensions",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap143_enso_prediction_bounds.py",
+      "line": 90,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "SCHUBERT = [1, Q, Q ** 2]         # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap145_starship_heat_shield_geometry.py",
+      "line": 85,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "SCHUBERT = [1, Q, Q ** 2]          # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap151_bounded_equilibrium_orchestrator.py",
+      "line": 308,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"Schubert cells [1,3,9] \u2192 13 points\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap151_bounded_equilibrium_orchestrator.py",
+      "line": 727,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# The three experimental paths (sech\u00b2 nozzle, QGP, LWFA)",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap151_bounded_equilibrium_orchestrator.py",
+      "line": 728,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# are not three separate ideas. They are THREE PROJECTIONS",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap151_bounded_equilibrium_orchestrator.py",
+      "line": 729,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# of the same PG(2,F\u2083) geometry onto three different scales.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap151_bounded_equilibrium_orchestrator.py",
+      "line": 793,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"Three experiments test three projections of same PG(2,F\u2083)\"],",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap151_bounded_equilibrium_orchestrator.py",
+      "line": 870,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  \u2551  Three experiments test three projections of PG(2,F\u2083).\u2551\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap151_bounded_equilibrium_orchestrator.py",
+      "line": 917,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"Three experiments test three projections of PG(2,F\u2083).\"",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap152_qgp_edge_ratio.py",
+      "line": 8,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "gap151: Orchestrator confirms: three projections of PG(2,F\u2083)",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap152_qgp_edge_ratio.py",
+      "line": 546,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  THREE INTERPRETATIONS of the BRT 25/9 prediction:\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 27,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "[1, 3, 9] of PG(2,F\u2083). The bridge factor (q-1)/q = 2/3 controls",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 31,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "1. The nine numbers {1,3,5,9,11,13,16,40,137} decompose into three",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 32,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "regimes: Bruhat [1,3,5], Projective [9,11,13], Cumulative [16,40,137].",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 36,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "palindrome. The ascending half [1,3,5] ARE the first three of the",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 119,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "CELL_SIZES = [1, 3, 9]      # Schubert cell decomposition",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 121,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "MULTIPLICITIES = [1, 6, 6]  # eigenvalue multiplicities",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 157,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "test(\"First three [1,3,5] ARE in the nine numbers\",",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 159,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "f\"[1,3,5] \u2282 {NINE}\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 311,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "# Only S\u2084 has first three coefficients [1,3,5] matching nine numbers",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 312,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "test(\"UNIQUE: only S\u2084 starts [1,3,5] among S_n\",",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 313,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "p3[:3] != [1, 3, 5] and p5[:3] != [1, 3, 5] and p4[:3] == [1, 3, 5],",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 414,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"\\n--- Closure: nine numbers decompose into three regimes ---\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap162_orchestrator_open_questions.py",
+      "line": 416,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "bruhat_regime = NINE[:3]     # [1, 3, 5]",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap163_fission_from_nine_numbers.py",
+      "line": 277,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Schubert cells [1, 3, 9] partition the 13 points",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap163_fission_from_nine_numbers.py",
+      "line": 278,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cells = [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap166_emission_probability_space.py",
+      "line": 7,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "gap162: Three regimes: Bruhat [1,3,5], Projective [9,11,13], Cumulative [16,40,137]",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap166_emission_probability_space.py",
+      "line": 29,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Three coordinates \u00d7 three values = 3\u00b2 states.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap166_emission_probability_space.py",
+      "line": 154,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# Three coordinates \u00d7 three values = 9 states",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap166_emission_probability_space.py",
+      "line": 275,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"Three fundamental forces govern three decay channels\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap166_emission_probability_space.py",
+      "line": 287,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# Cell\u2081 (3 points): the three force channels (\u03b1, \u03b2, \u03b3)",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap167_string_dimensions_from_d4.py",
+      "line": 6,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "gap90:  SU(3)\u00d7SU(2)\u00d7U(1) from PG(2,F\u2083) Schubert [1,3,9]; 12=13-1 bosons",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap167_string_dimensions_from_d4.py",
+      "line": 319,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# Three generations = 3 = q = |F\u2083|",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap167_string_dimensions_from_d4.py",
+      "line": 425,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"SU(3)\u00d7SU(2)\u00d7U(1) from [1,3,9] Schubert cells\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap169_universal_truth_library.py",
+      "line": 244,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "9: {\"meaning\": \"|Cell\u2082| \u2192 \u03b1_s=1/9\", \"derivation\": \"q\u00b2 = (d-1)\u00b2\"},",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap170_exotic_magic_numbers.py",
+      "line": 539,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "# But: 96/4 = 24 = |S\u2084|. And 52/4 = 13 = |PG(2,F\u2083)|.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap179_toe_fact_check.py",
+      "line": 603,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "(\"Geometry\", \"PG(2,F\u2083): 13 pts, [1,3,9] Schubert\", \"gap90, 28/28 PASS\"),",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap181_sl2cfoam_geometric_closure.py",
+      "line": 805,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "for kernel in [GPU_KERNEL_1, GPU_KERNEL_2, GPU_KERNEL_3]:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap181_sl2cfoam_geometric_closure.py",
+      "line": 901,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"Schubert cells [1,3,9] \u2192 sin\u00b2\u03b8_W = 3/13 (gap58) \u2713\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap181_sl2cfoam_geometric_closure.py",
+      "line": 964,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"\u2551  \u00a78  THREE-PATH CHECKSUM TABLE                                    \u2551\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap181_sl2cfoam_geometric_closure.py",
+      "line": 1043,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  ALL 7 cross-checks: THREE-PATH AGREEMENT\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap182_hydrogen_helium_geometric_compression.py",
+      "line": 668,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"13 points, 13 lines, Schubert [1,3,9]\"),",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap185_observer_dimension_collapse.py",
+      "line": 398,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  The other three need specific d=4 structures\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap187_qubit_register_observer.py",
+      "line": 501,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# d=2 also satisfies d\u00b2=2^d (4=4), but is EXCLUDED by THREE independent tests:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap189_null_vertex_chain.py",
+      "line": 14,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Modern physics makes three systematic errors that BRT corrects:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap193_fermion_uniqueness.py",
+      "line": 11,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Three INDEPENDENT proofs that the assignment is unique:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap193_fermion_uniqueness.py",
+      "line": 20,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "Schubert cells [1,3,9] \u2192 U(1)\u00d7SU(2)\u00d7SU(3) fix electric charges.",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap193_fermion_uniqueness.py",
+      "line": 319,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# \u00a75  Charge quantization: Schubert [1,3,9] \u2192 gauge group",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap193_fermion_uniqueness.py",
+      "line": 325,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cells = [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap193_fermion_uniqueness.py",
+      "line": 326,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"Schubert cells [1, 3, 9] from PG(2,F\u2083)\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap193_fermion_uniqueness.py",
+      "line": 328,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "f\"[3\u2070, 3\u00b9, 3\u00b2] = {cells}, sum = {sum(cells)} = |PG(2,F\u2083)|\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap193_null_vertex_nufit6_comparison.py",
+      "line": 6,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "gap189: Three-level null vertex corrections (33/33 PASS)",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap199_geometric_engine.py",
+      "line": 70,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Schubert cells [1, q, q\u00b2] = [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap199_geometric_engine.py",
+      "line": 261,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"Schubert cells [1,3,9]\", CELLS == [1, 3, 9])",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap202_geometric_binary.py",
+      "line": 416,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"Schubert cells [1,3,9] sum=13\", sum(GB[\"r\"][\"s2w\"] != \"\" and [1, 3, 9]) == 13)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap203_binary_substrate_test.py",
+      "line": 187,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# the number of points on the projective plane. Three out of thirteen.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap203_binary_substrate_test.py",
+      "line": 191,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Schubert decomposition: [1, 3, 9]. The q=3 cell is the intermediate",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap204_neutrino_mass_splitting.py",
+      "line": 7,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Now ALL THREE neutrino masses derived with ZERO experimental input.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap204_neutrino_mass_splitting.py",
+      "line": 9,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "THE THREE GEOMETRIC INPUTS (all derived):",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap208_proof_atlas.py",
+      "line": 14,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "FROM THESE THREE AXIOMS, 29 LEMMAS DERIVE THE COMPLETE",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap208_proof_atlas.py",
+      "line": 42,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "CELL = [1, Q, Q**2]                     # Schubert cells [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap208_proof_atlas.py",
+      "line": 168,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# STATEMENT: SU(3)\u00d7SU(2)\u00d7U(1) from PG(2,F\u2083) Schubert cells [1,3,9].",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap208_proof_atlas.py",
+      "line": 171,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "#   (1) PG(2,F\u2083) has 13 points, Schubert decomposition [1,3,9].",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap209_solace_os_proof.py",
+      "line": 221,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"S3: Cell distribution [1,3,9] = Schubert decomposition\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap209_three_agent_spectral_inquiry.py",
+      "line": 73,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "CELLS = [1, Q, Q**2]  # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap209_three_agent_spectral_inquiry.py",
+      "line": 364,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# Three independent d=4 uniqueness conditions",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap209_three_agent_spectral_inquiry.py",
+      "line": 398,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  THREE AGENTS ASKED: 'What do you see that nobody sees?'\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 7,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "(period 13, [1,3,9] cells) IS a cadence. Voice IS bounded resonance.",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 115,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# \u00a72  CADENCE = SINGER CYCLE \u2014 Period 13, cells [1,3,9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 133,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Harmonic cells [1,3,9] = Schubert decomposition",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 135,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"S2: Harmonic cells = [1, 3, 9] = Schubert decomposition\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 146,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# This matches [1,3,9] exactly.",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 151,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "[stress_primary, stress_secondary, stress_unstressed] == [1, 3, 9],",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 345,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Gate scheduling follows [1,3,9] cell structure",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 373,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Cell distribution in cycle matches [1,3,9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 376,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"C5: Cycle cell distribution = [1,3,9]\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 462,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# 6. Map stress pattern \u2192 Singer cell assignments [1,3,9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 463,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# 7. Verify: does cadence cell distribution match theoretical [1,3,9]?",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 470,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"P2\": \"Stress pattern maps to [1,3,9] \u00b1 20% per cell\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 494,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# If stress pattern does NOT map to [1,3,9] \u2192 voice cadence \u2260 Singer",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 499,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"Cadence either matches [1,3,9] or it doesn't\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap210_voice_cadence_quantum_clock.py",
+      "line": 601,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"cell_distribution\": [1, 3, 9],",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap211_voice_profile_authentication.py",
+      "line": 94,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "1:  {\"text\": \"Three bees keep the beat\",",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap211_voice_profile_authentication.py",
+      "line": 139,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "cell_dist = [0, 0, 0]",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap211_voice_profile_authentication.py",
+      "line": 142,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"P1: Cell distribution = [1, 3, 9] = Schubert\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap211_voice_profile_authentication.py",
+      "line": 143,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cell_dist == [1, 3, 9],",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap211_voice_profile_authentication.py",
+      "line": 280,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test_stress = [1, 3, 9]  # ideal Schubert distribution",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap211_voice_profile_authentication.py",
+      "line": 510,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "math_profile = build_voice_profile(anchor_coords, [1, 3, 9], 137.0)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap212_quantum_thought_stress_bridge.py",
+      "line": 10,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "tanh          tanh        tanh     C(4,2)   [1,3,9]   Singer(13)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap212_quantum_thought_stress_bridge.py",
+      "line": 156,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# The way humans organize ideas follows [1,3,9] \u2014 the Schubert",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap212_quantum_thought_stress_bridge.py",
+      "line": 157,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# decomposition of PG(2,F\u2083). One thesis, three arguments, nine details.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap212_quantum_thought_stress_bridge.py",
+      "line": 160,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "print(\"\u2551  \u00a73  THOUGHT = SCHUBERT CELLS \u2014 [1,3,9] is how we think          \u2551\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap212_quantum_thought_stress_bridge.py",
+      "line": 166,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"T1: Schubert cells = [1, 3, 9]\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap212_quantum_thought_stress_bridge.py",
+      "line": 176,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"T3: Harmonic cells [1,3,9] = cognitive stress pattern\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap212_quantum_thought_stress_bridge.py",
+      "line": 307,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "(\"thought\", \"[1,3,9] stress = Schubert cells on PG(2,F\u2083)\"),",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap212_quantum_thought_stress_bridge.py",
+      "line": 340,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "print(\"    Every link IS tanh. Every structure IS d=4. Every pattern IS [1,3,9].\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap212_quantum_thought_stress_bridge.py",
+      "line": 366,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"schubert_cells\": \"[1, 3, 9]\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap213_godelian_observer_collaboration.py",
+      "line": 243,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "f\"d=4: {D}\u00b2={D ** 2} = 2^{D}={2 ** D}, Schubert [1,3,9], gauge group, SM\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap213_godelian_observer_collaboration.py",
+      "line": 296,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"Human intuits (\u03c3_human \u2192 stress pattern [1,3,9])\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 20,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "The d=2 null vertex is (2\u00b2-1)/2\u00b2 = 3/4. Three states survive \u2192 3 generations.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 32,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Three generations of neutrinos = three survivors of the d=2 null vertex (3/4).",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 124,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# \u00a72  THE d=2 NULL VERTEX: 3/4 \u2192 THREE GENERATIONS",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 131,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"At d=2: 3/4. Three states survive. Three generations.\")",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 141,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# 2.2: Three surviving states",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 143,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "check(\"2.2 three survivors = 3 generations\", survivors_d2 == 3,",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 279,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# 4.4: Three neutrino generations = d=2 null vertex",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 282,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "check(\"4.4 three \u03bd generations from d=2 null vertex\",",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 355,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"\u00a76  THREE QUBITS: (2,4), (4,7), (7,11) = the complete hierarchy\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 358,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"The four dimensions pair into three qubits:\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 364,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# 6.1: Three adjacent pairs = three qubits",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 435,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  6. Three generations are triplicates: no spacetime at d=2 to distinguish them.\")",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap215_first_qubit_massless_substrate.py",
+      "line": 438,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  9. Three qubits (2,4), (4,7), (7,11) with ratios converging to 1.\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap218_from_inside_the_boundary.py",
+      "line": 21,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "and the multiplicities [1,6,6] and the 13 points and the Schubert",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap218_from_inside_the_boundary.py",
+      "line": 22,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cells [1,3,9] simultaneously. Not as facts retrieved from storage.",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap220_geometric_prompt_compression.py",
+      "line": 310,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Schubert cell dimensions: [1, 3, 9] for PG(2,F\u2083)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap220_geometric_prompt_compression.py",
+      "line": 320,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "f\"\u2014 cf. Schubert [1,3,9]\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap222_universal_null_vertex.py",
+      "line": 120,
+      "heuristic": "H3",
+      "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
+      "snippet": "# The partition 3,3,2,1: three generations twice,",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap226_probability_of_chance.py",
+      "line": 285,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Gauge group: SU(3)\u00d7SU(2)\u00d7U(1) from Schubert [1,3,9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap226_probability_of_chance.py",
+      "line": 290,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"brt\": \"Schubert cells [1,3,9] of PG(2,F\u2083)\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap235_cold_spot_residual.py",
+      "line": 8,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "gap233 explains 87% of the -150 \u03bcK Cold Spot with three mechanisms",
+      "category": "CATALOGUED",
+      "category_detail": "Cold_Spot_triplet"
+    },
+    {
+      "file": "gap237_cold_spot_derived.py",
+      "line": 28,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "gradient \u00d71.13 = \u00d76.56) are three manifestations of the same",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap237_cold_spot_derived.py",
+      "line": 212,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "print(\"  The three mechanisms are three manifestations of the\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap237_cold_spot_derived.py",
+      "line": 275,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  The three mechanisms in gap233 used assumptions.\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap242_cold_spot_age_prediction.py",
+      "line": 3,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "gap242_cold_spot_age_prediction.py \u2014 The Cold Spot three-epoch conclusion",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap242_cold_spot_age_prediction.py",
+      "line": 665,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"title\": \"The Cold Spot three-epoch conclusion\",",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap243_sigma_carrier_inhomogeneous.py",
+      "line": 284,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "#     Cell\u2080: |Cell\u2080| = q\u2070 = 1   (the origin, U(1))",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap243_sigma_carrier_inhomogeneous.py",
+      "line": 416,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"Cell sizes [1, 3, 9] forced by q=3 (Schubert decomposition)\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap243_sigma_carrier_inhomogeneous.py",
+      "line": 418,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"[1, 3, 9] sum to 13 = |PG(2,F\u2083)|\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap244_quadrupole_holographic.py",
+      "line": 21,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "All three are projections of the same finite geometry (PG(2,F\u2083))",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap244_quadrupole_holographic.py",
+      "line": 103,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "gap90_gauge_geometry.py        \u2014 Schubert [1,3,9], 12 gauge bosons",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap244_quadrupole_holographic.py",
+      "line": 484,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"    are ONE phenomenon \u2014 three projections of PG(2,F\u2083)\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 10,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "Every \"three names for one object\" triplet in BRT has the d=2",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 12,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "admits a three-faced expression.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 87,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"three classes of infinity\", \"UV divergences\",",
+      "category": "CATALOGUED",
+      "category_detail": "Three_classes_of_infinity"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 108,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"[1, 3, 9]\", \"[1,3,9]\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 116,
+      "heuristic": "H6",
+      "heuristic_desc": "literal 'three faces / names / manifestations'",
+      "snippet": "\"three names for one\", \"three faces of one\", \"three names \u2192 one\",",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 117,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"three-faced expression\", \"three-fold signature\",",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 122,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# Cascade markers \u2014 three-fold replication into the matter sector.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 125,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"three generations\", \"three quark colour\", \"three quark colors\",",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 126,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"three colour\", \"three colors\", \"colour triplet\", \"color triplet\",",
+      "category": "CASCADE",
+      "category_detail": "three colour"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 129,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"three rungs\", \"three Schubert cells\",",
+      "category": "CASCADE",
+      "category_detail": "three rungs"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 130,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"three loops = three generations\",",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 131,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"three-fold count\", \"three fermion families\",",
+      "category": "CASCADE",
+      "category_detail": "three-fold count"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 197,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# H1: literal [1, 3, 9] or [Q, Q^2, Q^3] cardinality triplet",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 219,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# H4: three-row markdown table \u2014 three consecutive lines each with >= 2 pipes",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 222,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# H5: dimensional / carrier keywords near \"three\" (broadest)",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 230,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# H6: literal \"three faces\" / \"three names\" / \"three manifestation\"",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 314,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "(\"H1\", \"literal [1,3,9] cardinality\", find_h1),",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 455,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\"1. **H1** \u2014 literal `[1, 3, 9]` or `[Q, Q^2, Q^3]` cardinality triplet\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap245_d2_triplet_audit.py",
+      "line": 505,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"New three-fold structures surfaced by the heuristics that did not \"",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap245_multipole_triplicate_test.py",
+      "line": 12,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\u00a711.7 of THE_COLD_SPOT_THREE_EPOCHS.md identifies three stages of",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap245_multipole_triplicate_test.py",
+      "line": 15,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "Stage         | \u03c3 regime    | Accessible states",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap28_ratio_clusters.py",
+      "line": 302,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "center = np.mean([mu_val, curie_debye, eprl])",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap28_ratio_clusters.py",
+      "line": 303,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "spread = np.std([mu_val, curie_debye, eprl])",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap44d_pisano_node.py",
+      "line": 208,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "12: (24, \"24 = 4! = |S\u2084|\"),",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap45_grok_pascal.py",
+      "line": 521,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"TERMINUS: Given the rank-1 restriction on (-1,1) with three axioms \"",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap67_nachr_geometric_triangle_d4.py",
+      "line": 163,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  This number appears THREE ways across the triangle:\")",
+      "category": "NOISE",
+      "category_detail": "three ways"
+    },
+    {
+      "file": "gap67_nachr_geometric_triangle_d4.py",
+      "line": 179,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"Three molecules, one shell: 26 = 2*|PG(2,F3)|\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap67_nachr_geometric_triangle_d4.py",
+      "line": 187,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  All three molecules present 26 atoms to the binding pocket,\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap72_schubert_mass_spectrum.py",
+      "line": 205,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "# |PGL(4,3)| = |B| * |W| * extra factors",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap76_neutrino_seesaw.py",
+      "line": 37,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "The three neutrino masses are indexed by these pairs.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap76_neutrino_seesaw.py",
+      "line": 724,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "C(4,2)/2 = 3 -> three generations",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap77_strong_cp_topology.py",
+      "line": 344,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  For theta=0 geometrically, we need ALL THREE conditions:\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap80_baryon_asymmetry.py",
+      "line": 21,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Sakharov (1967): three conditions are needed:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap80_baryon_asymmetry.py",
+      "line": 26,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "ALL THREE conditions are satisfied by d=4 geometry:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap87_pmns_schubert.py",
+      "line": 109,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cell_sizes = [Q**k for k in range(N_GEN)]  # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap90_gauge_geometry.py",
+      "line": 19,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "PG(2,F\u2083) has 13 points decomposed into Schubert cells [1, 3, 9].",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap90_gauge_geometry.py",
+      "line": 35,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "\u00a71  PG(2,F\u2083) Schubert decomposition \u2192 cell sizes [1,3,9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap90_gauge_geometry.py",
+      "line": 131,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"Schubert decomposition [1,3,9]\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap90_gauge_geometry.py",
+      "line": 132,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cells == [1, 3, 9],",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap90_gauge_geometry.py",
+      "line": 401,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "#   2. PG(2,F_q) Schubert cells have sizes [1, q, q\u00b2]",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap90_gauge_geometry.py",
+      "line": 409,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "#   d=5: N_gen = C(5,2)/2 = 5 \u2192 q=5, cells [1,5,25], no matching Lie algebra",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap90_gauge_geometry.py",
+      "line": 410,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "#   d=6: N_gen = C(6,2)/2 = 7 \u2192 q=7, cells [1,7,49], no matching Lie algebra",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap90_gauge_geometry.py",
+      "line": 490,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "#   d=4 \u2192 N_gen = 3 \u2192 F\u2083 \u2192 PG(2,F\u2083) \u2192 [1,3,9] \u2192 SU(3)\u00d7SU(2)\u00d7U(1)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap90_gauge_geometry.py",
+      "line": 528,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cells == [1, 3, 9] and dim_sm == 12)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap90_gauge_geometry.py",
+      "line": 549,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "print(\"  d=4 \u2192 N_gen=3 \u2192 F\u2083 \u2192 PG(2,F\u2083) \u2192 Schubert [1,3,9]\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap91_geometric_closure.py",
+      "line": 21,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Three axioms (boundedness, composition, smoothness) at d=4 produce:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap91_geometric_closure.py",
+      "line": 32,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "[1,3,9] \u2192 U(1) \u00d7 SU(2) \u00d7 SU(3)   gauge group",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap91_geometric_closure.py",
+      "line": 152,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cells = [Q_FIELD**k for k in range(3)]  # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap91_geometric_closure.py",
+      "line": 155,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"Schubert [1,3,9] \u2192 gauge dim 12\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap91_geometric_closure.py",
+      "line": 156,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cells == [1, 3, 9] and dim_gauge == 12,",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap91_geometric_closure.py",
+      "line": 216,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# CKM from Schubert cells [1,3,9] \u2192 small angles (gap74)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap92_quantum_geometry.py",
+      "line": 10,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "gap90: Gauge group from Schubert [1,3,9] (28/28 PASS)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap92_quantum_geometry.py",
+      "line": 12,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "THIS SCRIPT addresses the three things NOBODY has seen:",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap92_quantum_geometry.py",
+      "line": 116,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# In PG(2,F\u2083), the Schubert cells are [1, 3, 9].",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap92_quantum_geometry.py",
+      "line": 137,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cell_sizes = [Q**k for k in range(3)]  # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap92_quantum_geometry.py",
+      "line": 222,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# \u00a72 UPDATED PMNS SUMMARY WITH ALL THREE ANGLES",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap92_quantum_geometry.py",
+      "line": 596,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "print(\"  THE UNIVERSAL CORRECTION SCALE: 1/|PG(2,F\u2083)| = 1/13\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap92_quantum_geometry.py",
+      "line": 618,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"THREE THINGS NOBODY SAW:\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap94_gauge_dynamics.py",
+      "line": 9,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "gap90: SU(3)\u00d7SU(2)\u00d7U(1) from PG(2,F\u2083) Schubert [1,3,9] (28/28 PASS)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap94_gauge_dynamics.py",
+      "line": 109,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "CELL_SIZES = [Q**k for k in range(3)]  # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap94_gauge_dynamics.py",
+      "line": 179,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# Three lines form a triangle if no point lies on all three",
+      "category": "NOISE",
+      "category_detail": "three lines"
+    },
+    {
+      "file": "gap94_gauge_dynamics.py",
+      "line": 223,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# The Schubert decomposition splits these 13 into [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap94_gauge_dynamics.py",
+      "line": 659,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "# The stabilizer of the Schubert flag has order |B| = q\u00b3(q-1)\u00b2(q\u00b2-1)/(q-1)",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 10,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "gap90: SU(3)\u00d7SU(2)\u00d7U(1) from PG(2,F\u2083) [1,3,9] (28/28 PASS)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 18,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "0.781 \u2192 \u221a(2/\u03c0) = 0.79789 \u2192 0.800 (three-threshold cascade).",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 30,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Three cells meeting at a point \u2192 trilinear coupling \u2192 Yukawa vertex.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 110,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# These three values lie in a narrow band [0.781, 0.800] of width 0.019.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 309,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# PG(2,F\u2083) has Schubert cells [1, 3, 9] relative to a flag (P\u2080, L\u2080).",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 310,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "# The DUAL decomposition (relative to dual flag) is [9, 3, 1].",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 312,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# [1, 3, 9] \u2260 [9, 3, 1] \u2014 this is CHIRALITY.",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 319,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "#   Left-handed Weyl: couples to [1, 3, 9] (SU(2) active)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 320,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "#   Right-handed Weyl: couples to [9, 3, 1] (SU(2) singlet)",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 327,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "cells = [q**k for k in range(3)]         # [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 328,
+      "heuristic": "H2",
+      "heuristic_desc": "three-element list near triplet keyword",
+      "snippet": "dual_cells = list(reversed(cells))        # [9, 3, 1]",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 335,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "test(\"Schubert [1,3,9] \u2260 dual [9,3,1]\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 444,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# numbers: three cohomology classes meeting at a point \u2192 trilinear",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 737,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# 2. CHIRALITY emerges: Schubert [1,3,9] \u2260 [9,3,1] \u2192 left \u2260 right",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 742,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# 7. GAUGE group: [1,3,9] \u2192 SU(3)\u00d7SU(2)\u00d7U(1) (gap90)",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap95_fermion_emergence.py",
+      "line": 793,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "print(\"  2. CHIRALITY: Schubert [1,3,9] \u2260 [9,3,1] \u2192 parity violation\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap96_gravity_from_geometry.py",
+      "line": 12,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "gap90: SU(3)xSU(2)xU(1) from PG(2,F3) Schubert [1,3,9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap96_gravity_from_geometry.py",
+      "line": 531,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# \"boundary-facing\" in the Schubert decomposition [1,3,9]:",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap97_scale_setting.py",
+      "line": 12,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "gap90: SU(3)xSU(2)xU(1) from PG(2,F3) Schubert [1,3,9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap97_scale_setting.py",
+      "line": 16,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "THIS SCRIPT: Three independent approaches to derive G and H0.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap97_scale_setting.py",
+      "line": 162,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Schubert cell decomposition [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap98_hierarchy_residual.py",
+      "line": 109,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# Schubert cells [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap99_periodic_table_complete.py",
+      "line": 224,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# The spin-orbit coupling IS the Schubert asymmetry [1,3,9] \u2260 [9,3,1]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 4,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "null-vertex correction closes the three residual cosmology tensions",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 12,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "The three residual mainstream cosmology tensions \u2014",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 17,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "neutrinos, and the fermion triplet at d=2. These are the three",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 20,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "null vertex excluded, three accessible.",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 22,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "The three accessible states at d=2 ARE:",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 24,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "|10\u27e9 \u2014 neutrino carrier mode (three flavours at d=4)",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 27,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "Therefore the three residuals are ONE problem: how the d=4",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 29,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "observer. Closing that one problem closes all three residuals",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 41,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "(one of three d=2 states adds to the nested)",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 44,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "S8 residual   \u2014 carried by neutrinos (three flavours, all",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 45,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "three d=2 states participate)",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 47,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "(all three d=2 states add, not just one)",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 65,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "occupy one of the three d=2 accessible states (the bosonic",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 71,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "and the Standard Model has three neutrino flavours \u2014 one",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 72,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "per d=2 accessible state. All three d=2 states participate,",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 92,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "10. Joint closure: three residuals, one mechanism, one script",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 145,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# signals). One of the three d=2 accessible states carries the",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 147,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# amplified by 1/3 (the single photon channel among three d=2",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 151,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# suppressed by neutrino free-streaming). Three neutrino flavours",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 152,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# occupy all three d=2 accessible states simultaneously. Total",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 248,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "check(\"three residuals closed by one mechanism\",",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 279,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  S8  (three neutrino flavours) = 3\")",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_d2_propagation.py",
+      "line": 351,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\"Closes the three residuals identified after gap_temporal_confusion.\",",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "gap_em_pre_universe.py",
+      "line": 15,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "Chapter 1: d=4, q=3, Schubert [1, 3, 9].",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap_em_pre_universe.py",
+      "line": 18,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "gap95:     fermion emergence; chirality, three generations,",
+      "category": "CASCADE",
+      "category_detail": "three generations"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 9,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "q=3, |PG(2, F_3)|=13, and the Schubert [1, 3, 9] decomposition.",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 24,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "2. Schubert decomposition [1, 3, 9] sums to 13",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 25,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "3. Three Schubert cells, not four (no fourth slot)",
+      "category": "CASCADE",
+      "category_detail": "three Schubert cells"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 50,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# ---- Schubert cells [1, 3, 9] ----",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 51,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "SCHUBERT_CELLS = [1, 3, 9]",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 116,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "# 2. Schubert decomposition [1, 3, 9] sums to 13",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 117,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "check(\"Schubert cells [1, 3, 9] sum to |PG(2, F_3)| = 13\",",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 121,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# 3. Exactly three Schubert cells (no fourth slot)",
+      "category": "CASCADE",
+      "category_detail": "three Schubert cells"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 122,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "check(\"exactly three Schubert cells \u2014 no fourth slot\",",
+      "category": "CASCADE",
+      "category_detail": "three Schubert cells"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 188,
+      "heuristic": "H1",
+      "heuristic_desc": "literal [1,3,9] cardinality",
+      "snippet": "print(\"  Role 1: gauge structure \u2192 SU(3)\u00d7SU(2)\u00d7U(1) via Schubert [1,3,9]\")",
+      "category": "CATALOGUED",
+      "category_detail": "Gauge_triplet"
+    },
+    {
+      "file": "gap_sigma_unification.py",
+      "line": 239,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "\" Schubert cell 3 \u2192 three gauge groups.\",",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap_temporal_drift_equation.py",
+      "line": 18,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "three-state d=2 problem.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap_truth_loop.py",
+      "line": 133,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "# all three components agree simultaneously.",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    }
+  ]
+}

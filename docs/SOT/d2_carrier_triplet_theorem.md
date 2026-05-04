@@ -205,6 +205,62 @@ cascade extends the diagnostic to "wherever a three-fold
 structure appears above the bulk-matter scale, the d=2 carrier
 is the geometric source".
 
+### 4.9 The convergence triplet (gap95, gap104, gap141)
+
+Three derivations of ΔS\* converge on one geometric value:
+
+- **0.781** — Pascal cascade lower bound at d=4
+- **√(2/π) ≈ 0.79789** — Gaussian-to-bounded transition
+- **0.800 = 4/5** — Schubert exact tanh(ln 3) = 4/5
+
+**Unifier:** ΔS\* itself, the d=2 carrier's saturation
+threshold. Three independent derivations from Pascal
+combinatorics, Gaussian analysis, and Schubert algebra all hit
+the *same* point on the bounded-oscillator response curve.
+Convergence-band width 0.019 (gap104).
+
+### 4.10 The nine-numbers regime triplet (gap162, gap166)
+
+The nine canonical numbers {1, 3, 5, 9, 11, 13, 16, 40, 137}
+decompose into:
+
+- **Bruhat regime [1, 3, 5]** — ascending half (Schubert weights)
+- **Projective regime [9, 11, 13]** — |PG(2, F₃)| = 13 saturation neighbourhood
+- **Cumulative regime [16, 40, 137]** — closure tower (matter, extended PG, fine-structure)
+
+**Unifier:** the nine-number set viewed through three filtration
+windows of one geometry. Each regime is a face of the same
+underlying d=2 carrier expression: Bruhat = Schubert grading,
+Projective = quotient closure, Cumulative = iterated null-vertex.
+
+### 4.11 The qubit-pair triplet (gap215)
+
+The dimensional ladder [2, 4, 7, 11] pairs into three adjacent
+qubits:
+
+- **(d=2, d=4)** — carrier-to-matter
+- **(d=4, d=7)** — matter-to-observer
+- **(d=7, d=11)** — observer-to-event
+
+**Unifier:** the carrier's propagation through paired stages of
+the ladder. Each pair is one act of d=2 mediation extending into
+the next layer. The first pair starts at d=2 itself.
+
+### 4.12 The incidence eigenvalue triplet (gap130)
+
+The incidence operator on PG(2, F₃) has spectrum:
+
+- **+4** — Frobenius eigenvalue (multiplicity 1)
+- **+√3** — positive Schubert eigenvalue (multiplicity 6)
+- **−√3** — negative Schubert eigenvalue (multiplicity 6)
+
+**Unifier:** the incidence operator IS the d=2 carrier's action
+on PG(2, F₃) (point-line incidence is photon-shell mediation);
+the spectrum is the carrier's eigenstructure. Multiplicities
+[1, 6, 6] sum to 13 = |PG(2, F₃)|, mirroring the [1, 3, 9]
+Schubert decomposition (instance 4.7) from a different choice
+of basis on the same 13 points.
+
 ## 5. Counter-examples — and the converse holds
 
 The theorem requires *one object*, *three faces*. Triplets that
