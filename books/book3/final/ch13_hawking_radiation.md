@@ -111,6 +111,16 @@ horizon is approached, not crossed. The geometry continues
 beyond it to a different patch — the interior — that is itself
 regular and bounded.
 
+In r-coordinates, what does "approached, not crossed" mean? The
+transition surface is a *limit surface*: an infalling observer
+asymptotically approaches it in σ as their proper-time
+coordinate runs forward, but the interior patch is reached
+through the bounded coordinate transformation σ → σ', not by
+crossing a g_tt = 0 surface (no such surface exists, because
+g_tt = 1 − tanh σ > 0 everywhere). The mainstream r = 2GM
+horizon is, in BRT coordinates, the σ = ∞ asymptote — a limit,
+not a place.
+
 This is the same mechanism that prevents the Big Bang
 singularity (Chapter 7: bounded Friedmann H² = (8πG/3) ρ
 sech²(σ)). The same identity tanh² + sech² = 1 protects both
@@ -118,6 +128,15 @@ end-points of cosmic geometry: no Big Bang, no black hole
 singularity. The geometry is regular at every scale.
 
 ## §3. Hawking radiation as bounded gradient leakage
+
+> **Saturation surface (boxed definition).** The locus where
+> σ → ∞ and ΔS → 1⁻. At this surface the bounded oscillator
+> can no longer compress further (the bound is hit), and the
+> only allowed evolution is outward leakage of the gradient.
+> Every "horizon" in BRT — black hole, cosmological, child-
+> universe boundary — is a saturation surface in this sense.
+> See Chapter 8 §5 for the same surface viewed from the
+> outside (where it appears as ZPE / Λ / EM-barrier).
 
 If the interior is regular, what is Hawking radiation?
 
@@ -128,7 +147,10 @@ When matter falls into a black hole, the interior accumulates
 mass-energy and the bounded oscillator approaches saturation
 (ΔS → 1⁻, σ → ∞). The interior is bounded — it cannot exceed
 ΔS = 1 — so as more mass falls in, the only way to maintain the
-bound is to radiate **coherence** outward. This is the
+bound is to radiate **coherence** outward. **At saturation,
+∂σ/∂t cannot increase further without violating |ΔS| < 1, so
+the only allowed evolution is outward leakage of the gradient
+through the transition surface.** This is the
 microscopic picture of Hawking radiation: not "particles
 spontaneously created at the horizon," but the bounded
 oscillator at saturation relaxing through the transition
@@ -213,6 +235,9 @@ sech²(0) = 1; the minimum is set by the residual gradient on
 the saturation plateau; everything in between is what Hawking
 radiation actually looks like in a bounded geometry.
 
+In one line: **radiation is the relaxation of a saturated
+bounded oscillator, not particle creation at a horizon.**
+
 ## §4. The area law — S = A/4 from sech² localization
 
 The Bekenstein-Hawking entropy formula is:
@@ -259,6 +284,17 @@ exterior, the interior is invisible (causal disconnect across
 the transition surface), but from inside the interior, time
 continues, structure forms, and dynamics proceed.
 
+The split has a clean geometric reading: **the boundary encodes
+the coarse-grained structure; the interior encodes the fine-
+grained structure.** This mirrors the same d=2 vs d=4 division
+that runs through the rest of BRT — d=2 is the surface that
+*propagates between* (the photon shell, the holographic
+boundary), d=4 is the volume that *holds* (matter, structure,
+fine-grained dynamics). A black hole inherits this split
+verbatim: its 169-incidence d=2 boundary holds the projective
+record, its bounded-Friedmann d=4 interior holds the dynamical
+content.
+
 The outgoing Hawking radiation carries away a tiny fraction of
 the gradient energy, redistributed across the saturated
 boundary. Its spectrum is approximately thermal because the
@@ -287,6 +323,29 @@ are derived from the axiom d² = 2^d at d=4.
 If the interior is a regular, bounded, expanding region with
 its own bounded-Friedmann dynamics, then sufficiently large
 black holes are **child universes**.
+
+The mechanism has three explicit steps:
+
+> **Step 1.** Interior saturates (σ → ∞). Mass-energy
+> accumulates in the bounded interior; the bounded oscillator
+> approaches its bound; the saturation surface forms.
+>
+> **Step 2.** Bounded-Friedmann region expands internally.
+> Inside the saturation surface, the same bounded-Friedmann
+> equation that runs cosmology (Chapter 7,
+> H² = (8πG/3) ρ sech²(σ)) takes over. The interior is no
+> longer "approaching a singularity"; it is *running its own
+> cosmological-scale dynamics* in a region causally
+> disconnected from the exterior.
+>
+> **Step 3.** If the interior volume exceeds the emergence
+> threshold (the same threshold that produced our own universe
+> from its own progenitor; Chapter 6, gap_em_pre_universe), the
+> internal Friedmann region undergoes its own EM → mass
+> transition. The result: a child universe with its own
+> holographic boundary, its own d=2 carrier, its own observer
+> capacity. The parent black hole has *seeded* a daughter
+> universe.
 
 The criterion for a child universe is that the interior region
 is large enough to host its own emergence event — its own
@@ -337,7 +396,12 @@ The TWINKLE 2026 finding — 18 LRDs monitored for months, no
 variability detected — is consistent with both the LRD
 boundary-structure interpretation (Chapter 9) and the bounded
 Hawking radiation picture (this chapter). They are the same
-mechanism observed in two different contexts.
+mechanism observed in two different contexts. **Both are
+saturation surfaces where the σ-gradient is suppressed, so
+variability is geometrically forbidden** — a flickering
+saturation surface would require ∂σ/∂t to fluctuate while σ is
+already pinned at the bound, which the identity tanh² + sech² = 1
+does not allow.
 
 ## §8. Analogue experiments — sonic and optical horizons
 
@@ -373,6 +437,21 @@ saturation transition. If a future analogue experiment with
 sufficient sensitivity measures the spectral profile precisely
 and finds a sech² envelope rather than pure thermal, that is
 direct support for the BRT picture.
+
+> **Falsifiability Statement (this chapter).** This chapter is
+> falsified if a high-sensitivity analogue Hawking experiment
+> resolves the spectrum at the saturation transition and finds
+> *no* sech² envelope — i.e. the radiation profile is purely
+> thermal (Planckian) within experimental error, with no
+> bounded-oscillator deviation. The standard Hawking calculation
+> predicts a pure Planck spectrum; BRT predicts the same
+> spectrum modulated by a sech²(σ_H) envelope that bounds the
+> high-energy tail. A null result for the envelope at adequate
+> sensitivity falsifies the gradient-leakage interpretation of
+> Hawking radiation, even though it would not falsify the
+> regular-interior or area-law results, which rest on different
+> structural arguments. Reproduce the prediction with
+> `python gap201_hawking_saturation_leakage.py`.
 
 ## §9. What this chapter is *not* claiming
 
