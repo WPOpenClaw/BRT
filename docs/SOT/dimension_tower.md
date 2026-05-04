@@ -181,6 +181,41 @@ VEV match to 0.1% from a pure-integer derivation
 - [`SOT/cosmological_constant_dissolution.md`](./cosmological_constant_dissolution.md) — Higgs VEV emerges from d=11 path, ZPE/Λ/EM-barrier triplet from d=2 carrier saturation
 - [`SOT/orchestrator_engine.md`](./orchestrator_engine.md) — loads NULL_VERTICES dict as primitives for tier-2 composition search
 - [`SOT/truth_loop.md`](./truth_loop.md) — the four-pass tetrad maps to the four-dimensional hierarchy
+- [`SOT/godel_boundary_of_brt.md`](./godel_boundary_of_brt.md) — the interior/exterior interface of this tower is BRT's Gödel boundary
+
+## 5b. Immirzi parameter — ordering choice (vertex-norm before entropy)
+
+The dimension tower yields the Immirzi parameter directly:
+
+> **γ = (d + 1) / d! = 5 / 24 ≈ 0.20833** at d = 4 (`gap201`).
+
+The mainstream LQG entropy-counting derivation (matching the
+Bekenstein-Hawking constant) gives γ ≈ 0.2375 — disagreement
+of ~14%. BRT prioritises the **vertex-norm** form:
+
+- The vertex-norm 101/24 (`gap117`, `gap181`) matches the
+  SL2Cfoam-next reference to **7.6 ppm** — far tighter than
+  any entropy match.
+- The vertex-norm computation is **upstream** of black-hole
+  entropy: it lives at the EPRL vertex level, before any
+  microstate counting choice is made.
+- Black-hole entropy is **downstream** — it depends on which
+  microstate ensemble is averaged, which counting prescription
+  is used, and how horizon area is discretised.
+
+BRT therefore takes γ = 5/24 from the dimensional ladder as
+canonical and reserves the entropy-derived 0.2375 as a
+*derived diagnostic* whose reconciliation under specific
+counting choices is named open work
+(`docs/OPEN_THREADS.md` §2).
+
+**This is not a free choice.** The ordering is forced by the
+geometric architecture: upstream (purely combinatorial) results
+take precedence over downstream (counting-dependent) results
+when the two disagree, because the downstream computation
+admits free choices that the upstream one does not.
+Entropy-tuned values are still useful as cross-checks; they
+are simply not canonical when the geometric form is available.
 
 ## 6. Followup / open threads
 
