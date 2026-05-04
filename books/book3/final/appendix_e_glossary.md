@@ -93,6 +93,11 @@ Used for the temporal-projection signature (Chapter 5).
 
 ## D
 
+**d=2.** Carrier dimension. The mediator — light, EM, gauge
+fields, the photon shell. The unique dimension whose role is to
+propagate *between* d=4 matter, d=7 observers, and d=11 events.
+Source of all "three names for one object" structures (Appendix H).
+
 **d=4.** Spacetime dimension. The unique non-trivial solution
 to d² = 2^d.
 
@@ -100,6 +105,19 @@ to d² = 2^d.
 happens.
 
 **d=11.** Authority dimension. d=4 + d=7. Consistency layer.
+
+**d=2 carrier triplet theorem.** Structural theorem of the
+dimension tower (Appendix H): every "three names for one object"
+triplet in BRT has the d=2 carrier as its unifier. d=4 splits
+into Pascal states (fails singleton); d=7 splits into observer
+populations (fails singleton); d=11 is the transient act (fails
+multi-faced); only d=2 — the mediator — satisfies singleton ∧
+multi-faced ∧ coherent. Seven verified instances (ZPE/Λ/EM-barrier,
+three classes of infinity, Cold Spot triplet, photon as carrier,
+σ as rapidity, polarisation reconciliation, U(1)×SU(2)×SU(3) as
+Schubert cells [1, 3, 9]); four counter-examples correctly
+excluded; cascade extension into matter through quark colour and
+generations until composition averages it out.
 
 **ΔS.** The bounded oscillator's coordinate, |ΔS| < 1. Related
 to σ by ΔS = tanh(σ).

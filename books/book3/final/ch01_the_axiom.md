@@ -282,6 +282,7 @@ trust.
 - `gap_truth_loop.py` — canonical drop-in spec for the outer game loop
 - Chapter 12 (The Holographic Boundary) — d=2 layer of the ladder
 - Chapter 14 (The Observer) — d=7 layer + the 1/16 closure
+- **Appendix H (The d=2 Carrier Triplet Theorem)** — structural consequence of the axiom: every "three names for one object" triplet in BRT has the d=2 carrier as its unifier, including the three gauge groups U(1)×SU(2)×SU(3) as Schubert cells [1, 3, 9]
 - `solace-agent/reference/GROK_INDEPENDENT_DERIVATION.md` — independent
   re-derivation from axiom alone by Grok (xAI)
 - `solace-agent/reference/verify_brt_2.1.py` — truth library v2.1

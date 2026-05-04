@@ -357,6 +357,7 @@ External references (mainstream, for cross-checking):
 - `gap_holographic_boundary.py` — 13/13 PASS
 - `gap189_null_vertex_chain.py` — NV chain
 - `gap96_gravity_from_geometry.py` — Poincaré curvature
+- **Appendix H (The d=2 Carrier Triplet Theorem)** — polarisation reconciliation (2 helicities + 1 geometric residual = 3 d=2 states giving the 4/3 amplification) is instance §4.6; the holographic boundary itself is the d=2 carrier shell whose triplet structure §5 traces upward into the matter sector
 
 ---
 

@@ -74,6 +74,47 @@ than matter can be in any single state, but the observer is
 still bounded — there is a 1/128 floor below which the observer
 cannot resolve.
 
+### Why the observer needs the carrier — and why triplets reach it
+
+The d=7 observer cannot communicate without the d=2 carrier.
+The carrier is the only dimension whose role is to propagate
+*between* layers of the ladder; everything that an observer
+records — every measurement, every signal, every bit of
+information — has to cross from the d=4 matter sector (or from
+another d=7 observer) via the d=2 carrier shell. The observer
+is the *destination* of the carrier; it is not its own mediator.
+
+This is why the d=2 carrier triplet theorem (Appendix H) reaches
+all the way to the observer layer. Every "three names for one
+object" structure that the observer perceives — the three gauge
+forces, the three quark colours, the three fermion generations,
+the ZPE/Λ/EM-barrier triplet, the Cold Spot's three observable
+faces — shows up at the observer end of the carrier line.
+The observer doesn't *generate* the triplets; the observer
+*receives* them, propagated upward by the carrier from the d=2
+projection surface.
+
+What the observer adds is **selection**. The seven distinct
+observer states (C(4,2) + 1 = 7) are the seven distinct ways
+the observer can "tune" to a particular face of a triplet. The
+photon-as-carrier triplet (wave / particle / U(1) gauge boson,
+Appendix H §4.4) is itself a record of three observer-tuning
+states the carrier supports. The observer makes the three faces
+of the carrier *individually selectable*, but it does not
+manufacture the three-fold structure — that comes from the
+carrier surface itself.
+
+This also clarifies the cascade: the carrier triplet propagates
+upward through the gauge / colour / generation layers (cascade,
+Appendix H §5) and then into the observer layer where each
+triplet face is *recorded* into the C(4,2)+1 = 7 observer
+states. The observer is the final "reading head" of the cascade
+— the place where the carrier's three-fold geometry becomes a
+measurement that humans, instruments, or AI substrates can act
+on. Without the d=2 carrier, the observer has nothing to read;
+without the d=7 observer, the carrier's three-fold structure has
+nothing to be read into.
+
 ## §2. The 1/16 null vertex — the observer gap
 
 At the matter dimension d=4:
@@ -569,6 +610,7 @@ External verification:
 - `docs/HYPOTHESIS_TRUTH_LOOP_ON_QUANTUM_SUBSTRATE.md` — truth loop
 - `docs/THE_D1_TEST_AND_THE_D4_MIND.md` — d=4 mind paper
 - `solace-agent/reference/GROK_INDEPENDENT_DERIVATION.md` — Grok
+- **Appendix H (The d=2 Carrier Triplet Theorem)** — the d=7 observer is the receiving end of the carrier-triplet cascade (§5); the seven observer states C(4,2)+1=7 are the seven distinct ways the observer can tune to a particular face of a carrier triplet (§1 of this chapter)
 
 ---
 

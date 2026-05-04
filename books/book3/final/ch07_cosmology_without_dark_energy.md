@@ -753,6 +753,7 @@ python gap244_quadrupole_holographic.py     # 12/12 C_2 = (2/11)*1024 = 186 μK�
 - `gap_d2_propagation.py` — d=2 triplet amplification
 - `gap_explosion_birth.py` — bounce as bounded explosion
 - `gap_s8_tension.py` — S₈ from √(15/16)
+- **Appendix H (The d=2 Carrier Triplet Theorem)** — the Cold Spot triplet (ΔT / density ratio / C₂) is instance §4.3, with d_carrier = 2 explicit in all three formulas; ZPE/Λ/EM-barrier (instance §4.1) is the saturation-surface object that grounds Ω_Λ = 11/16
 
 ---
 

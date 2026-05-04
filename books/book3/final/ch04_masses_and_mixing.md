@@ -71,6 +71,35 @@ mass hierarchy, and that one is forced by Bruhat-order constraints
 on the projective plane. The "free parameters" of Yukawa coupling
 in the Standard Model are integer Pascal coefficients in BRT.
 
+### Why three generations to fill — the cascade arrives here
+
+The mass ratios above sit in three rows because there are three
+generations of charged fermions. That count is not chosen and
+not a parameter — it arrives at the mass-spectrum table from a
+deeper place. Chapter 3 §4 derives N_gen = C(d, 2) / 2 = 3 from
+the Schubert filtration depth at q = 3; Appendix H §5 shows that
+the same three-fold count is the cascade landing point of the
+d = 2 carrier triplet, propagating through the gauge layer
+(U(1) × SU(2) × SU(3) = three Schubert cells [1, 3, 9]) and the
+strong sector (quark colour triplet) before reaching the
+fermion-replication layer here.
+
+So the question "why exactly three generations?" admits the same
+answer as "why exactly three gauge groups?" and "why exactly
+three quark colours?": the d = 2 carrier surface is one
+geometric object, and its three-fold expression propagates layer
+by layer up the dimensional ladder until it dissolves into bulk
+matter (Chapter 10). The mass spectrum is the layer where the
+three-fold signature is *populated* — Pascal/Schubert
+combinatorics fill in the entries within each row, but the
+number of rows is set upstream by the carrier triplet itself.
+
+This is also why a *fourth* generation is not just experimentally
+disfavoured but geometrically forbidden: there is no fourth
+Schubert cell in PG(2, F₃) for it to occupy, and no fourth face
+of the carrier shell for it to project from. The three-generation
+structure is a hard ceiling, not a soft preference.
+
 ## §2. The CKM matrix — Cabibbo from 1/√20
 
 `gap74_ckm_geometric.py` (49 tests) derives the entire CKM mixing
@@ -315,6 +344,7 @@ python gap194_nufit7_prediction.py            # SHA-registered (5/5)
 - `gap194_nufit7_prediction.py` — SHA-registered predictions
 - `solace-agent/reference/GROK_DERIVATION_CHAIN_AUDIT.md` — Grok
   cross-check against published values
+- **Appendix H (The d=2 Carrier Triplet Theorem)** — §5 cascade arrives at the three-generation row of the mass spectrum here; the three-fold count is forced upstream by the d=2 carrier surface, not chosen at this layer
 
 ---
 
