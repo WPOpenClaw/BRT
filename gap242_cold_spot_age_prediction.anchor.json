@@ -1,0 +1,19 @@
+{
+  "filename": "gap242_cold_spot_age_prediction.py.anchor.solace",
+  "chain_id": "ANCHOR-gap242_cold_spot_age_prediction-20260504",
+  "hash": "241396975bab00dfed204fea0f15afb50c88dbac885259896ab32233cc5710c0",
+  "timestamp": "2026-05-04T10:30:53Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap242_cold_spot_age_prediction.py",
+    "CONTENT_HASH": "6d3a69ddb7a8e855c01372602f2d4e9e6c324be6e6a6975ae08e4495f9c12364",
+    "FILE_SIZE": "39039",
+    "LINE_COUNT": "777",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap242_cold_spot_age_prediction.py",
+    "TIMESTAMP": "2026-05-04T10:30:53Z",
+    "CHAIN ID": "ANCHOR-gap242_cold_spot_age_prediction-20260504"
+  },
+  "anchored_file": "/home/user/BRT/gap242_cold_spot_age_prediction.py",
+  "content_hash": "6d3a69ddb7a8e855c01372602f2d4e9e6c324be6e6a6975ae08e4495f9c12364"
+}
