@@ -1824,21 +1824,21 @@ stands at 0.06σ; gap243's cell-ratio ceiling stands; gap237's
 DERIVED −150 μK stands.  What is held for review is the
 ambitious extension of §11.7 to a multi-multipole ladder.
 
-The next iteration is **gap245b** (not gap246) — same question
-(multi-multipole triplicate test), refined methodology.  This
-follows the existing letter-suffix discipline in the chain
-(gap40 → gap40b/c/d, etc.): a gap script's number is permanent
-once committed, but iterations within that question carry letters.
+**The next iteration is gap245 itself, refined.**  The script
+carries its own iteration history through git — each refinement
+committed with an honest explanation in the message — until the
+question converges.  Letter suffixes (gap40a/b/c/d pattern) are
+reserved for genuine STRUCTURAL VARIANTS of a question, not for
+methodology refinements within one variant.
 
-Per Stu (May 4 2026, this session): **"one run of a gap script
-is not the result.  The result comes after refinement testing."**
-Otherwise the chain would have thousands of scripts — one per
-iteration of every question.  We can't iterate like build numbers
-(245.1, 245.2 ...) but we DO have the letter-suffix pattern
-(gap40, gap40a, gap40b, gap40c, gap40d) for genuine refinements
-of the same question.
+Per Stu (May 4 2026): **"we just keep working on the script and
+publish the results.  Some scripts have taken many runs and
+refinements but we pushed the results even if wrong with the
+explanations until we get the script right.  Or we can not.  The
+'can not' is lack of data — that is the cut-off point — when
+there is NO data whatsoever, such as LiteBIRD."**
 
-**gap245b will close all three methodology gaps:**
+**gap245 will be iterated** to close all three methodology gaps:
 
   (a) BRT-derived baseline from `gap227_cmb_galaxy_counts.py`
       (which already matches Planck 2018 at χ²/dof = 0.06),
@@ -1851,16 +1851,17 @@ of the same question.
 Per Stu (this session): **"we have the Planck problem sorted
 already geometrically."**  The right baseline isn't out there in
 the published Planck data — it's already in our chain at gap227.
-The gap245 first-pass used the wrong baseline; gap245b will use
-BRT's own geometric CMB derivation.
+gap245's first-pass used the wrong baseline; the next iteration
+will use BRT's own geometric CMB derivation.
 
-This is the third instance of the same pattern in two days:
+This is the third instance of the same pattern in two days, all
+within the same scripts:
   • gap241 first run → audit revealed wrong region/indicator/MOND
-    → resolved in the same gap (gap241 stayed; gap242 + gap243
-    addressed the question properly)
-  • gap244 first run → right baseline → 0.06σ confirmed
+    → script's status updated, audit trail in commit history
+    (gap242 + gap243 addressed the wider question)
+  • gap244 first run → right baseline → 0.06σ confirmed in one pass
   • gap245 first run → wrong baseline (ΛCDM-only, single
-    pipeline) → gap245b will refine with gap227 baseline
+    pipeline) → next iteration will refine
 
 Each "tension" in gap245 may dissolve once the BRT-geometric
 baseline (gap227) is used in place of the standard ΛCDM
@@ -1871,15 +1872,36 @@ because the baselines are not BRT-aware.  Held PROVISIONAL.
 
 **The discipline summary (Stu, May 4 2026):**
 > "One run of a gap script is not the result.  The result comes
-> after refinement testing.  Iterations within the same question
-> carry letter suffixes (a, b, c, d ...).  We don't burn new
-> gap numbers on methodology refinements of the same question."
+> after refinement testing.  We iterate the SAME script with
+> committed explanations until it works.  Letter suffixes are
+> for genuinely different structural variants (gap40a/b/c/d are
+> different topics under the same question), not for methodology
+> refinements of one variant.  The cut-off — when we 'can not'
+> — is the absence of decisive data, such as LiteBIRD's r
+> measurement awaiting launch.  For BRT to stand at the scale
+> of what it claims (many problems addressed, many derivations
+> from first principles), every test must be exhaustively
+> iterated until convergence or a documented data-cut-off."
 
-gap245 will accumulate gap245b (and gap245c if needed) until the
-question — does the §11.7 triplicate hold across the multipole
-ladder under the BRT-correct baseline? — is settled.  Only then
-does the question's status convert from PROVISIONAL to either
-CONFIRMED or LOCALIZED.
+gap245 will be iterated until the question — does the §11.7
+triplicate hold across the multipole ladder under the BRT-correct
+baseline? — is settled.  Only then does the question's status
+convert from PROVISIONAL to either CONFIRMED or LOCALIZED.
+
+**The cut-off conditions** (Stu's framing):
+- gap245 is NOT cut off — Planck data exists; iteration
+  continues with refined methodology
+- gap242 IS cut off pending data — 6dFGS / 2MRS / DESI Y1
+  Lick-index data of the supervoid region is needed
+- gap244 IS settled — ℓ=2 confirmed at 0.06σ, no further
+  iteration needed unless a new precision measurement
+  changes the constraint
+- LiteBIRD r prediction (n_s = 0.9653, r = 0.0035) IS cut off
+  pending the satellite launch (~2032)
+
+Each script in the chain is in one of these states: SETTLED,
+ITERATING, or CUT-OFF-PENDING-DATA.  The truth library v2.x
+snapshots the SETTLED state at each version.
 
 **Held for review.**  The test result is recorded; the
 interpretation is not yet decided.  What survives unconditionally:
