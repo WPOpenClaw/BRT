@@ -1,0 +1,21 @@
+{
+  "script": "gap241_void_galaxy_exhaustion.py",
+  "domain": "cosmology + SDSS + Fe-partition + void galaxies",
+  "status": "EXPLORATORY",
+  "tests": {
+    "total": 4,
+    "passed": 2,
+    "failed": 2
+  },
+  "d4000_void_mean": 1.5621,
+  "d4000_field_mean": 1.5791,
+  "difference_sigma": -4.9,
+  "brt_prediction": "void D4000 > field D4000 (exhausted, not primitive)",
+  "lcdm_prediction": "void D4000 < field D4000 (primitive, slow evolution)",
+  "chain": [
+    "gap237",
+    "gap239",
+    "gap240",
+    "gap241"
+  ]
+}

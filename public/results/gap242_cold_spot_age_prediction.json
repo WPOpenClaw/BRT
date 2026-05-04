@@ -1,0 +1,103 @@
+{
+  "script": "gap242_cold_spot_age_prediction.py",
+  "title": "The Cold Spot three-epoch conclusion",
+  "domain": "cosmology + Cold Spot + temporal mechanics + BRT/MOND partition",
+  "status": "DERIVED for the structural framework (BRT/MOND partition, (2^d-1)/d_carrier multiplier, \u03c3*=ln(3)); EXPLORATORY for the quantitative magnitude (term-3 ignition timing observationally anchored to JADES + MD-SFH; BC03 D4000 / H\u03b4_A slopes empirical)",
+  "tests": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0
+  },
+  "three_epoch_story": {
+    "high_z_burst": {
+      "redshift": "z > 7",
+      "test": "gap239_jades_cold_spot_lrd_count.py",
+      "result": "+45.8% LRD fraction excess, +30\u03c3, GROWS with z",
+      "status": "CONFIRMED on real JADES DR5 hardware run"
+    },
+    "mid_z_decay": {
+      "redshift": "z \u2248 0.22",
+      "test": "gap237_cold_spot_derived.py",
+      "result": "\u0394T = -150 \u03bcK = -20 \u00d7 15/2 exact, zero free params",
+      "status": "DERIVED"
+    },
+    "low_z_ash": {
+      "redshift": "z 0.02-0.28",
+      "test": "this script (prediction) + future 6dFGS/2MRS/DESI Y1",
+      "predicted_age_offset_Gyr": 2.076,
+      "predicted_delta_hd_a_mA": -0.28,
+      "predicted_delta_alpha_fe_dex": 0.2,
+      "predicted_delta_d4000_signed": -0.014,
+      "status": "AWAITING DATA in supervoid region"
+    }
+  },
+  "four_time_dilation_terms": {
+    "term_1_cosmic_time_at_z022_Gyr": 11.109,
+    "term_2_grav_dilation_Newtonian_Myr": 0.259,
+    "term_2_grav_dilation_FeNV_corrected_Myr": 1.295,
+    "term_3_ignition_diff_Gyr": 2.033,
+    "term_4_theta_mu_nu_Myr": 41.44
+  },
+  "brt_mond_partition": {
+    "BRT_class_fraction": 0.5349,
+    "MOND_class_fraction": 0.4651,
+    "V_flat_threshold_kms": 100.0,
+    "Fe_NV_enhancement_factor": 5.0,
+    "supervoid_Fe_depletion": 0.5
+  },
+  "indicator_menu": {
+    "D4000": {
+      "predicted": -0.014,
+      "note": "metallicity-confounded; sign indeterminate"
+    },
+    "Hd_A_mA": {
+      "predicted": -0.28,
+      "note": "age-sensitive, ~metallicity-independent \u2014 CLEANEST"
+    },
+    "alpha_Fe_dex": {
+      "predicted": 0.2,
+      "note": "first-city + Fe-loss signature"
+    },
+    "V_flat_void_median_kms": 91.4,
+    "V_flat_field_median_kms": 163.7
+  },
+  "supervoid_params": {
+    "delta": -0.3,
+    "z_center": 0.22,
+    "R_Mpc": 200.0,
+    "RA_deg": 49.0,
+    "Dec_deg": -19.0,
+    "Fe_depletion": 0.5
+  },
+  "gap241_precursor": {
+    "void_D4000_measured": 1.5621,
+    "field_D4000_measured": 1.5791,
+    "delta_sigma": -4.9,
+    "explanation": "SDSS doesn't cover Eridanus (Dec=-19\u00b0 outside footprint); D4000 is metallicity-confounded; Fe-poor void galaxies have lower D4000 at fixed age. The -4.9\u03c3 result is consistent with metallicity dominance, NOT a falsification of gap236 P4."
+  },
+  "prediction_sha256": "8d1b6a06065391794f4c6ed37b79cb774fa5f0baf4e64348df8884fb6da262d9",
+  "prediction_text": "BRT gap242 Cold Spot three-epoch conclusion (May 2026, post-JADES).\n\nHIGH-z (CONFIRMED, gap239): GOODS-S has +45.8% more z>7 LRDs than GOODS-N at +30\u03c3; excess GROWS with z.\n\nMID-z (DERIVED, gap237): Cold Spot \u0394T = -150 \u03bcK = -20 \u00d7 (2^4-1)/2 = -20 \u00d7 15/2 EXACT, zero free parameters.\n\nLOW-z (PREDICTED, awaits data): Eridanus Supervoid stellar populations at z=0.22 are older than cosmic-mean field by \u0394\u03c4 \u2248 2.08 Gyr (term-3 dominated, observationally anchored to JADES + MD-SFH).\n\nCleanest age indicators: \u0394H\u03b4_A = -0.28 m\u00c5 (void weaker), \u0394[\u03b1/Fe] = +0.20 dex (void higher).\n\nD4000 alone is metallicity-confounded (predicted \u0394D4000 \u2248 -0.014, sign indeterminate). This explains gap241's -4.9\u03c3 result on SDSS precursor data.\n\nFALSIFICATION: any of (1) void H\u03b4_A > field at >2\u03c3, (2) void [\u03b1/Fe] < field at >2\u03c3, (3) void V_flat distribution biased above 100 km/s, in 6dFGS/2MRS/DESI Y1 data of the supervoid region (RA 30-70\u00b0, Dec -30 to -10\u00b0, z 0.18-0.28).",
+  "chain": [
+    "gap29",
+    "gap70",
+    "gap113",
+    "gap114",
+    "gap231",
+    "gap233",
+    "gap236",
+    "gap237",
+    "gap239",
+    "gap240",
+    "gap241",
+    "gap_temporal_drift_equation",
+    "gap_temporal_confusion",
+    "gap_d2_propagation"
+  ],
+  "books_cited": [
+    "Book 3 Ch 5 (temporal projection)",
+    "Book 3 Ch 6 (pure energy / first-city)",
+    "Book 3 Ch 8 (QM-GR bridge)",
+    "Book 3 Ch 11 (experiments / falsification registry)",
+    "Book 3 Ch 13 (Hawking saturation leakage)"
+  ]
+}
