@@ -359,7 +359,15 @@ def _engine_structures() -> list[StructureHit]:
     # --- d=4-specific exact ratios that aren't always in the engine ---
     _add("vertex_norm", Fraction(101, 24), "101/24")
     _add("emergence", emergence_exact(Q),
-         f"tanh(ln {Q}) = (q²−1)/(q²+1)")
+         f"tanh(ln {Q}) = (q²−1)/(q²+1) — value at the threshold")
+    # cosh⁴(σ*) at σ*=ln q is the spinor-amplification factor that
+    # ACTIVATES fermion structure at the emergence plateau. At q=3:
+    # cosh(ln 3) = (3 + 1/3)/2 = 5/3, so cosh⁴(ln 3) = (5/3)⁴ = 625/81.
+    # SOURCE_OF_TRUTH §1728: "Fermion fields emerge at the 0.800 plateau
+    # where cosh⁴(σ*) ≈ 7.7 amplification activates spinor structure."
+    # 0.8 is the threshold value; 625/81 is the derivation handle.
+    _add("cosh4_sigma_star", Fraction(625, 81),
+         "cosh⁴(σ*) = (5/3)⁴ = 625/81 (spinor-amplification at emergence)")
     _add("h0_conjugacy", Fraction(137, 90), "137/90 (gap102)")
     _add("cold_spot_ratio",
          (Fraction(4, 3) ** 2) * sqrt(Fraction(4, 3)),
@@ -408,7 +416,11 @@ def _formulaic_structures(d: int) -> list[StructureHit]:
                                 f"tanh(ln {max(q, 1)}) = (q²−1)/(q²+1)"))
     out.append(StructureHit("sigma_star", log(max(q, 2)),
                             f"ln({max(q, 2)})"))
-    out.append(StructureHit("vertex_norm", Fraction(101, 24), "101/24"))
+    # vertex_norm 101/24 is d=4-specific (derived from PG(2,F₃)
+    # incidence at q=3). Including it at d≠3 would make NECESSITY
+    # falsely report d-independence for the value 4.20833.
+    if d == 4:
+        out.append(StructureHit("vertex_norm", Fraction(101, 24), "101/24"))
     out.append(StructureHit("truth_pulse",
                             2 * comb(comb(d, 2) + 1, 2),
                             "2·C(C(d,2)+1, 2)"))
@@ -432,6 +444,83 @@ def geometric_structures(d: int = D) -> list[StructureHit]:
     if d == 4:
         return _engine_structures()
     return _formulaic_structures(d)
+
+
+# ════════════════════════════════════════════════════════════════════
+# Tension table — observational dualities BRT lives across
+# ════════════════════════════════════════════════════════════════════
+#
+# Several measured quantities have TWO disagreeing observational
+# anchors (early-universe vs late-universe, CMB vs lensing, ΛCDM vs
+# MOND). verify.CLAIMS records ONE ref_value per quantity; the second
+# anchor and the BRT side-of-tension live here.
+#
+# Each entry: (label_match, anchor_a, value_a, sigma_a,
+#              anchor_b, value_b, sigma_b, brt_value, side, note)
+
+TENSIONS: list[dict] = [
+    {
+        "label":   "H₀ (km/s/Mpc)",
+        "match_keywords": ("H0", "H_0", "H₀", "Hubble"),
+        "anchor_a": "Planck 2018 CMB (early-universe)",
+        "value_a":  67.36,
+        "sigma_a":  0.5,
+        "anchor_b": "SH0ES 2022 local-distance ladder (late-universe)",
+        "value_b":  73.04,
+        "sigma_b":  1.04,
+        "brt":      67.29,
+        "side":     "Planck",
+        "note":     ("BRT derives 67.29 from Ω_Λ + comoving distance "
+                     "(gap102, G_NIST × 137/90); the 5σ Planck/SH0ES "
+                     "tension is the d=2 carrier-correction question "
+                     "still open."),
+    },
+    {
+        "label":   "σ₈ (matter clustering)",
+        "match_keywords": ("σ8", "sigma8", "sigma_8", "S₈", "S8"),
+        "anchor_a": "Planck 2018 CMB",
+        "value_a":  0.811,
+        "sigma_a":  0.006,
+        "anchor_b": "KiDS-1000 + DES Y3 weak lensing",
+        "value_b":  0.766,
+        "sigma_b":  0.020,
+        "brt":      0.811,
+        "side":     "Planck",
+        "note":     ("σ₈ tension ≈ √(15/16) × Planck = 9.53% "
+                     "suppression toward weak-lensing — gap_s8_tension."),
+    },
+    {
+        "label":   "Cosmology framework",
+        "match_keywords": ("LCDM", "ΛCDM", "MOND"),
+        "anchor_a": "ΛCDM (mainstream)",
+        "value_a":  0.53,                    # BRT's ΛCDM weight
+        "sigma_a":  0.0,
+        "anchor_b": "MOND (Milgrom)",
+        "value_b":  0.47,                    # BRT's MOND weight
+        "sigma_b":  0.0,
+        "brt":      0.53,
+        "side":     "53/47 partition",
+        "note":     ("BRT is neither pure ΛCDM nor pure MOND. The "
+                     "Fe-partition (gap113/114) gives 53% ΛCDM + "
+                     "47% MOND from the same d=4 geometry — both "
+                     "frameworks are projections, and the partition "
+                     "is forced."),
+    },
+]
+
+
+def find_tension_for_query(query_value: object,
+                           query_text: str = "",
+                           tol: float = 0.10) -> dict | None:
+    """If the query lands near a tension's anchor_a, anchor_b, or
+    brt value (within `tol` relative), return the tension entry.
+    Used by passes to surface "second-anchor" findings."""
+    qv = _val(query_value)
+    for t in TENSIONS:
+        for v in (t["value_a"], t["value_b"], t["brt"]):
+            if abs(v) > 0 and abs(qv - v) / abs(v) <= tol:
+                return t
+    return None
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -696,6 +785,7 @@ def pass_existence(value) -> tuple[PassResult, list[StructureHit], list[Composit
     structs = geometric_structures(D)
     hits = [s for s in structs if _matches(value, s.canonical)]
     comps = composition_search(value, structs, tol=1e-3, max_results=8)
+    tension = find_tension_for_query(value)
 
     if hits:
         r.verdict = "PASS"
@@ -709,6 +799,26 @@ def pass_existence(value) -> tuple[PassResult, list[StructureHit], list[Composit
                 f"E2 INFO: {len(non_direct)} composition(s) also match — "
                 f"top: {non_direct[0]}"
             )
+        if tension is not None:
+            qv = _val(value)
+            # Identify which anchor the query landed near
+            near = []
+            if abs(qv - tension["value_a"]) / max(abs(tension["value_a"]), 1) <= 0.05:
+                near.append(("anchor_a", tension["anchor_a"], tension["value_a"]))
+            if abs(qv - tension["value_b"]) / max(abs(tension["value_b"]), 1) <= 0.05:
+                near.append(("anchor_b", tension["anchor_b"], tension["value_b"]))
+            if abs(qv - tension["brt"]) / max(abs(tension["brt"]), 1) <= 0.05:
+                near.append(("brt", "BRT", tension["brt"]))
+            for slot, name, val in near:
+                r.findings.append(
+                    f"E3 TENSION: {tension['label']} has two anchors. "
+                    f"Query lands near {slot}={name} ({val}). "
+                    f"BRT predicts {tension['brt']} (sides {tension['side']}). "
+                    f"Disagreeing anchor: {tension['anchor_a'] if slot != 'anchor_a' else tension['anchor_b']} "
+                    f"= {tension['value_b'] if slot == 'anchor_a' else tension['value_a']}. "
+                    f"{tension['note']}"
+                )
+                break  # one mention per tension is enough
     elif comps:
         # No direct primitive, but the query FACTORS. Verdict PASS:
         # the target lives in the geometry as a composition.
@@ -717,6 +827,16 @@ def pass_existence(value) -> tuple[PassResult, list[StructureHit], list[Composit
             r.findings.append(f"E1 PASS [{c.tier}]: {c}")
         if len(comps) > 5:
             r.findings.append(f"E2 INFO: {len(comps) - 5} more composition(s)")
+        if tension is not None:
+            qv = _val(value)
+            r.findings.append(
+                f"E3 TENSION: {tension['label']} has two anchors. "
+                f"Query value {qv} lies in the disagreement range "
+                f"({tension['anchor_a']}={tension['value_a']} vs "
+                f"{tension['anchor_b']}={tension['value_b']}). "
+                f"BRT predicts {tension['brt']} (sides {tension['side']}). "
+                f"{tension['note']}"
+            )
     else:
         # Soft check: within 5% of any structure (informational)
         near = [s for s in structs
