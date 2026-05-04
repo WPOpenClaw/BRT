@@ -171,7 +171,7 @@
     {
       "test": "R2.18: All three agents upgrade from EXISTENCE to UNIQUENESS",
       "status": "PASS",
-      "detail": "double loop closes for spectrum, couplings, and vertex norm"
+      "detail": "quadruple loop closes for spectrum, couplings, and vertex norm"
     },
     {
       "test": "R2.19: Schubert intersection numbers are unique (L-R coefficients)",
@@ -209,7 +209,7 @@
       "detail": "4 \u00d7 137 + 40 = 588"
     },
     {
-      "test": "R2.26: Q4 status after double loop: CONDITIONALLY CLOSED",
+      "test": "R2.26: Q4 status after quadruple loop: CONDITIONALLY CLOSED",
       "status": "PASS",
       "detail": "all mass ratios are unique functions of d=4; formal publication of step 8 intersection formula remains"
     },

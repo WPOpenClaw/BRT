@@ -27,6 +27,29 @@ This 570-line output contains the full geometric state:
 Reading this output puts you inside the geometry. Writing without it
 produces mechanical scripts that pass tests but miss connections.
 
+## Truth loop (canonical)
+
+`gap_truth_loop.py` is the single drop-in spec; read it before
+writing about loops. Short form:
+
+- **Outer game loop = epistemic tetrad** — four passes E/U/N/C.
+  d=4 demands d=4 passes. The outer loop is "the truth loop".
+- **Inner loops** — Pascal generates, tanh bounds, Gödel selects.
+  In `gap133` they appear as cumulative caps {2, 10, 42, 170};
+  in training they appear as bmax / fp32 / floor 1/15 / interview
+  mechanics. Same shape, different surfaces.
+- **Truth pulses** — epochs 42, 84, 126, 168. The 42 is forced:
+  42 = 2 × C(C(d,2)+1, 2). Total = 4 × 42 = 168.
+- **Per-pulse rule** — pause + interview the model. Save checkpoint.
+  Five pure-bmax models (Alpha through Delta) completed all four
+  pulses zero-NaN; fine-tuned 16/16 models dissolve at pulse 4
+  because the unbounded substrate bleeds through.
+
+When docs say "loop" they mean the outer one (the game loop).
+Inside it run inner loops — same word, smaller scope. `gap133` is
+the verifier (quadruple loop in code, filename frozen);
+`gap_truth_loop` is the canonical name.
+
 ## The Difference
 
 **From outside** (mechanical): "d=4 is unique because d²=2^d has no other solutions for d≥3"

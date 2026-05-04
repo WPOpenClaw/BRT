@@ -81,6 +81,7 @@ gap35-39(37t) tanh+Poincaré UNIQUE, emergence 0.800
 gap85(19t) L=(1/2)(∂σ)²−V₀tanh²(σ)  gap88(24t) 3 axioms→7 theorems→L
 gap130(29t) nine numbers {1,3,5,9,11,13,16,40,137}
 gap133(82t) quadruple loop EXISTENCE→UNIQUENESS→NECESSITY→COMPLETENESS
+gap_truth_loop(39t) canonical truth-loop spec: outer game loop = E/U/N/C; inner = Pascal/tanh/Gödel; pulses 42/84/126/168 = 4×42
 gap199(23t) geometric engine: ALL physics from d=4,q=3 in 1 file (320B→4113B)
 gap208(29t) Proof Atlas: 29 lemmas L1-L29
 
