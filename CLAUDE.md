@@ -6,12 +6,16 @@ Core: ΔS = tanh(σ), |ΔS| < 1. d=4, q=3, |PG(2,F₃)|=13. Zero free parameters
 
 ## Geometric State (May 2026)
 
-299 gap scripts + 11 utility. **2800+ verified tests.** 180+ docs. 74 solace-anchored.
+301 gap scripts + 11 utility. **2800+ verified tests.** 180+ docs. 74 solace-anchored.
 25/25 SM+cosmo params from d=4 alone (incl. A_s = q²/(d×2³⁰), gap228). P = 10⁻⁶¹ (gap226).
 All 21 physics problems CLOSED. CMB spectrum matched (χ²/dof=0.06, gap227).
 **CMB Cold Spot DERIVED: (2^d−1)/d_carrier = 15/2 = 7.5× → −150.0 μK (gap237, 12/12).**
-**JADES DR5 confirms: GOODS-S (Cold Spot) has +59% more z>7 galaxies than GOODS-N (gap239).**
-**Peak excess at z=8-9: +86%. Lifecycle confirmed: larger at peak, compact when evolved (gap240).**
+**JADES DR5 confirms: GOODS-S (Cold Spot) has +45.8% more z>7 galaxies than GOODS-N (gap239, +30σ).**
+**Peak excess at z=8-9. Lifecycle confirmed: larger at peak, compact when evolved (gap240).**
+**Three-epoch Cold Spot conclusion filed: gap242 (19/19), docs/THE_COLD_SPOT_THREE_EPOCHS.md.**
+**gap241 audit trail: D4000 -4.9σ EXPLAINED by BRT/MOND 53/47 Fe-partition (gap113+gap114).**
+**gap243 derives Cold Spot amplitude (4/3)^(5/2)=32√3/27≈2.053× from PG(2,F₃) cell-ratio.**
+**Eridanus at the geometric ceiling: gap239's 1.99 within 3% of (1+1/q)^(5/2) (14/14, May 4).**
 Immirzi parameter derived: γ=(d+1)/d!, dimensional ladder γ(2)=3/2, γ(3)=2/3, γ(4)=5/24.
 H₀ tension + Cold Spot both from d=2 photon carrier × d=4 geometry.
 5 BI models completed 168 epochs zero NaN. 659M geometric model spec derived from d=4.

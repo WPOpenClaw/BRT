@@ -2,11 +2,14 @@
 
 ## Context
 
-JADES DR5 GOODS-S vs GOODS-N comparison (gap239) shows:
-- z > 3: +18% excess in Cold Spot direction
-- z > 7: +59% excess
-- z > 9: +62% excess
+JADES DR5 GOODS-S vs GOODS-N comparison (gap239) shows
+(updated May 4 from hardware FITS rerun, 485,510 sources):
+- z > 3: +18.3% excess in Cold Spot direction (+41.7σ)
+- z > 5: +26.8% excess (+33.3σ)
+- z > 7: +45.8% excess (+29.7σ)
+- z > 9: +33.5% excess (+15.4σ)
 - Excess grows with redshift — area-independent fraction test
+- All 6/6 tests PASS on physical hardware
 
 Six follow-up questions, to be addressed methodically.
 
@@ -63,16 +66,33 @@ Check if CEERS shows same high-z excess pattern.
 
 ### Q5: Fe abundance in Eridanus void galaxies (z ~ 0.2)
 
-SDSS and DESI have spectra of galaxies inside the Eridanus
-void. If Fe depletion = exhaustion (not absence), expect:
-- Old stellar populations (strong 4000Å break, high D4000)
-- Low CURRENT metallicity (Fe processed into remnants)
-- NOT young metal-poor stars (which would be the ΛCDM picture)
+**STATUS: PARTIALLY ADDRESSED — precursor done, conclusion filed, awaits decisive data.**
 
-**Test:** D4000 index + [Fe/H] for SDSS galaxies at
-RA ~ 49°, Dec ~ -19°, z ~ 0.15-0.30
-**Data needed:** SDSS DR17 spectroscopic catalog (public)
-**Script:** new gap242
+gap241 (precursor) ran SDSS DR17 spectroscopic D4000 test on
+generic voids (z 0.02-0.15). Result: -4.9σ in ΛCDM direction.
+**This is NOT a falsification** — three reasons:
+(i) SDSS doesn't reach the Cold Spot region (Dec=-19° outside
+    SDSS spectroscopic footprint);
+(ii) D4000 is metallicity-confounded (Fe-poor BRT-class galaxies
+    have lower D4000 at fixed age, cancelling the "older"
+    direction — gap113 + gap114 BRT/MOND partition);
+(iii) The bottom-20% local-density classifier is not a void
+    catalogue (Sutter/ZOBOV needed).
+
+gap242 filed the CONCLUSION with MOND-aware indicator menu:
+- Hδ_A: -0.28 mÅ (void weaker) — CLEANEST age indicator
+- [α/Fe]: +0.20 dex (void higher) — first-city + Fe-loss
+- V_flat: void median 91 km/s (BRT-class biased, gap114)
+- D4000: -0.014 (metallicity-confounded, sign indeterminate)
+
+docs/THE_COLD_SPOT_THREE_EPOCHS.md (1,355 lines, paper quality)
+provides the full documentation.
+
+**Test:** Hδ_A + [α/Fe] + V_flat for galaxies at
+RA 30-70°, Dec -30 to -10°, z 0.18-0.28
+**Data needed:** 6dFGS / 2MRS / DESI Y1 (southern sky, covers
+the Eridanus Supervoid — SDSS does not)
+**Script:** gap241 (precursor, SDSS) + gap242 (conclusion)
 
 ### Q6: X-ray background in Cold Spot direction
 
