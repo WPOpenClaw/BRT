@@ -147,7 +147,7 @@ BRT is, in one sentence, the assertion that all 25 of those
 numbers — plus 50 more — fall out of integer arithmetic on
 a single axiom: d² = 2^d at d = 4.
 
-> **0 free parameters. 1 integer axiom. 75 derivations.**
+> **0** free parameters. 1 integer axiom. **75** derivations.
 
 The integer axiom is independently testable: d = 4 is the
 unique non-trivial solution to d² = 2^d in the integers. (The
@@ -234,3 +234,7 @@ its subtopic files under `docs/SOT/`.
 *3.67 × 10⁻⁸⁶ under null.*
 
 *15/16. Always.*
+
+---
+
+**Run the 30-second verification recipe in Appendix F of Book 3 and see the numbers for yourself.**
