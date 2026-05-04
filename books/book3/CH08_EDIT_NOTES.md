@@ -302,7 +302,7 @@ throughout. Specifically:
 - Hedging modal verbs: zero occurrences in DERIVED claims
 - "approximately" appears in a handful of places, all correctly
   qualifying numerical agreement (e.g. "≈ 0.46% deviation")
-- Speculative qualifiers: none found in derived chains
+- No softening modifiers found in derived chains
 
 The chapter is hedge-clean.
 
