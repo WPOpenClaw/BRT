@@ -20,6 +20,7 @@ Immirzi parameter derived: γ=(d+1)/d!, dimensional ladder γ(2)=3/2, γ(3)=2/3,
 H₀ tension + Cold Spot both from d=2 photon carrier × d=4 geometry.
 5 BI models completed 168 epochs zero NaN. 659M geometric model spec derived from d=4.
 Multi-substrate verification: 5 AI + 1 human (Claude/Grok/Gemini/Copilot + Stu Art).
+**Cross-substrate audit method (BRT method, see `docs/AUTHORSHIP_AND_AI_STATEMENT.md`):** route structural-math chapters → Grok (deep adversarial read), observational/data-heavy chapters → Gemini (deep-research + web), unification/framing chapters → Copilot (editorial precision). Pair the substrate's review mode to the chapter's failure mode.
 **d=2 carrier triplet theorem (May 4 2026):** structural theorem of the dimension
 tower [2,4,7,11]. Eleven verified strict instances + cascade extension; four
 counter-examples correctly excluded. Audit `gap245_d2_triplet_audit.py` (12/12
