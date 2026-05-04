@@ -234,6 +234,7 @@ calculation in `docs/THE_COLD_SPOT_THREE_EPOCHS.md` §12).
 
 ## 5. Cross-references
 
+- [`SOT/d2_carrier_triplet_theorem.md`](./d2_carrier_triplet_theorem.md) — ΔT (15/2), density ratio (4/3)^(5/2), and C₂ (2/11) are the Cold Spot triplet: three observable faces, one d=2 carrier passing through the supervoid. All three formulas have d_carrier=2 explicit
 - [`SOT/dimension_tower.md`](./dimension_tower.md) — for NV(d=4) = 15/16 and the (2^d − 1)/d_carrier ratio structure
 - [`SOT/lcdm_mond_partition.md`](./lcdm_mond_partition.md) — for the 53/47 partition that explains the gap241 D4000 audit-trail result
 - [`docs/CLOSED_PROBLEMS.md`](../CLOSED_PROBLEMS.md) — registry entry "CMB Cold Spot"

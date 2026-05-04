@@ -155,6 +155,7 @@ tensions are symptoms of one structure.
 
 ## 5. Cross-references
 
+- [`SOT/d2_carrier_triplet_theorem.md`](./d2_carrier_triplet_theorem.md) — the 4/3 amplification factor in this closure is the d=2 carrier's signature; appears alongside ZPE/Λ/EM-barrier and the Cold Spot triplet as carrier-mediated phenomena
 - [`SOT/sigma_8_tension.md`](./sigma_8_tension.md) — σ₈ closure via the same NV(d=4) variance suppression
 - [`SOT/lcdm_mond_partition.md`](./lcdm_mond_partition.md) — 53/47 partition that explains why both H₀ values are simultaneously valid (one for the cosmological / global regime, one for the galactic / local regime)
 - [`SOT/dimension_tower.md`](./dimension_tower.md) — for NV(d=4) = 15/16, NV(d=7) = 127/128, and the d=2 carrier structure

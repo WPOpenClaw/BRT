@@ -163,6 +163,61 @@ density_ratio ≤ (1 + 1/q)^(5/2) = (4/3)^(5/2) = 32√3/27 ≈ 2.053
 
 Required citations: `gap239`, `gap243`.
 
+### Cosmological constant problem — vacuum energy 10¹²² disaster
+
+**Status:** CLOSED (dissolution) — closed since gap78 (Pascal
+partition, 2026-03) + ch08 §5 framing (2026-05-04)
+**Mainstream framing:** "Standard QFT predicts a vacuum energy
+~10¹²² times the observed cosmological constant; the largest
+disagreement between theory and observation in physics. 'Solutions'
+require fine-tuned counterterms or anthropic selection."
+**BRT closure:** This is a **dissolution, not a cancellation**.
+There is no 10¹²² piece on one side and a 10⁻⁴⁷ piece on the other
+almost-but-not-quite cancelling. The divergent computation that
+produces the 10¹²² is wrong from the start in a bounded geometry.
+
+The geometric handle is the **matter/antimatter projection
+surface** at the emergence event (gap_em_pre_universe, ch06 §4-§5):
+the d=2 photon carrier shell separates the matter sector from the
+antimatter sector. The "bounds of the universe" are not a spatial
+edge — they are the saturation surface where σ→∞, sech²→0, the
+bounded oscillator pinned against its bound. ZPE, Λ, and the
+EM-barrier are three names for one geometric object.
+
+The path-integral regulator is the sech⁴ kinetic term:
+
+```
+L_kin = (1/2) sech⁴(σ) (∂_μσ)²
+```
+
+High-σ modes (which would source the divergent zero-point sum in
+unbounded QFT) are exponentially suppressed by sech⁴. No
+unbounded modes exist to be summed.
+
+The observed Λ is independently derived from Pascal symmetry
+at d=4 (gap78 §3):
+
+```
+Ω_m = (C(4,0)+C(4,1))/2⁴ = 5/16   (kinetic states, |ΔS|<1)
+Ω_Λ = (C(4,2)+C(4,3)+C(4,4))/2⁴ = 11/16   (saturation states, sech²→0)
+```
+
+Sum: 16/16 = 1 by Pascal symmetry, not by Friedmann constraint.
+
+**Open thread (named, bounded):** Pascal symmetry suggests the
+bounded vacuum integral over the sech⁴ Lagrangian should naturally
+factor into 5/16 (kinetic) + 11/16 (saturation) — the same partition
+gap78 derives from binomial state-counting. The explicit path-
+integral calculation showing this factorisation has not yet been
+written. The dissolution argument holds without it (no 10¹²² piece
+exists), and Ω_Λ = 11/16 is independently derived; the future work
+is the explicit numerical match between the bounded-mode path
+integral and the Pascal partition. This is the only remaining
+calculation; the dissolution is geometric.
+
+Required citations: `gap78`, `gap_em_pre_universe`, `gap85`,
+`gap88`, ch08 §5, ch06 §4-§5.
+
 ## Machine-readable registry
 
 The block below is the source of truth for the
@@ -248,6 +303,19 @@ derivation citation in the commit message.
       "closed_form": "density_ratio <= (1 + 1/q)^(5/2) = (4/3)^(5/2) = 32*sqrt(3)/27 ~ 2.053",
       "status": "CLOSED",
       "closed_since": "2026-05-04"
+    },
+    {
+      "name": "Cosmological constant problem",
+      "keywords": [
+        "cosmological constant problem", "vacuum energy problem",
+        "vacuum catastrophe", "10^122 problem", "zero-point energy problem",
+        "ZPE problem", "Lambda problem", "Λ problem"
+      ],
+      "derivation_scripts": ["gap78", "gap_em_pre_universe", "gap85", "gap88"],
+      "closed_form": "Dissolution: sech^4 path-integral regulator + Omega_Lambda = 11/16 Pascal high-half partition",
+      "status": "CLOSED",
+      "closed_since": "2026-05-04",
+      "open_thread": "Explicit path-integral factorisation into 5/16 kinetic + 11/16 saturation Pascal halves not yet written; dissolution argument is independent of this calculation"
     }
   ]
 }

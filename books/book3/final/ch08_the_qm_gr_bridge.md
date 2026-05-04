@@ -561,8 +561,8 @@ renormalization, with arbitrary subtraction schemes and
 running couplings.
 
 General relativity has curvature singularities (Big Bang,
-black hole interiors). Standard fix: handwave about quantum
-gravity smoothing them out at the Planck scale.
+black hole interiors). Standard fix: appeal to quantum
+gravity to smooth them out at the Planck scale.
 
 Both fixes are ad hoc. Both are unnecessary in BRT.
 
@@ -588,17 +588,113 @@ infinity vanish at once.
 **Third class: the cosmological constant problem.** Standard
 QFT estimates a vacuum energy ~10¹²² times the observed
 cosmological constant. Standard "fixes" require fine-tuned
-counterterms or anthropic selection. In BRT, the mismatch
-doesn't exist: the QFT side is bounded (sech² → no ~10¹²²
-piece to cancel) and the Λ side is the bounded oscillator's
-*residual*, not a separately tuned constant. Ω_Λ = 11/16 falls
-out of the d=4 operational fraction (Chapter 7, gap78). One
-identity, three classes of infinity, all gone by physical
-consequence rather than by counterterm. The QM→GR bridge
-solves quantum-UV, gravitational-singularity, AND
-cosmological-constant infinities by the same bounded-oscillator
-identity — it does not "solve" three separate problems; it
-reveals them as one problem expressed in three formalisms.
+counterterms or anthropic selection. In BRT, this is not a
+**cancellation** — there is no 10¹²² piece on one side and a
+10⁻⁴⁷ piece on the other almost-but-not-quite cancelling.
+It is a **dissolution**: the divergent computation that
+produces the 10¹²² is wrong from the start in a bounded
+geometry, and the observed Λ is geometric.
+
+The geometric handle is **the matter/antimatter projection
+surface**. At the emergence event (Chapter 6 §4-§5,
+gap_em_pre_universe), the d=2 photon carrier shell is the
+surface that separates the matter sector from the antimatter
+sector; pure EM is the pre-universe state, and the carrier
+shell is what prevents the two sectors from re-annihilating in
+the bulk. We live inside a bounded-Friedmann interior — the
+universe interior IS a black-hole interior in the same sense
+the Eridanus supervoid is a child interior of the same kind
+(Chapter 9). The "bounds of the universe" are not a spatial
+edge; they are the saturation surface where σ→∞, sech²→0, and
+the bounded oscillator is pinned against its bound.
+
+That saturation surface IS the zero-point. Standard QFT
+computes ZPE as ∑ ½ℏω over unbounded modes and gets the 10¹²²
+disaster; BRT identifies ZPE as the saturated bounded-oscillator
+residual at the matter/antimatter projection surface. There are
+no unbounded modes to sum. Λ, ZPE, and the EM-barrier are three
+names for one geometric object: the sech²→0 limit of the
+bounded oscillator at the d=2 projection surface.
+
+This is not a one-off. It is the canonical instance of a more
+general structural theorem of the dimension tower:
+
+> **d=2 carrier triplet theorem.** Every "three names for one
+> object" triplet in BRT has the d=2 carrier as its unifier.
+> d=4 splits into Pascal states (fails singleton); d=7 splits
+> into observer populations (fails singleton); d=11 is the
+> transient act (fails multi-faced). Only d=2 — the mediator —
+> can be one object with many faces, because it is the one
+> dimension whose job is to propagate *between* everything else.
+
+Six verified instances: ZPE/Λ/EM-barrier (this section), three
+classes of infinity (UV/curvature/Λ all dissolved by tanh/sech²,
+the d=2 oscillator family), Cold Spot triplet (ΔT/density/C₂
+all carrying d_carrier=2 explicitly, Chapter 9), photon as
+carrier (wave/particle/U(1) gauge boson, the textbook case),
+σ as rapidity (rapidity/scalar/projection, Chapter 2), and
+polarisation reconciliation (2 helicities + 1 residual = 3 d=2
+states, Chapter 12 §5). Four counter-examples (Pascal/tanh/Gödel,
+the Hubble factor 143/2048 × 4/3, the dimensional ladder
+NV(2)/NV(4)/NV(7), the four-pass tetrad E/U/N/C) are *not* one-
+object triplets and the theorem correctly excludes them.
+
+The full statement, geometric proof, and catalog are in
+[`docs/SOT/d2_carrier_triplet_theorem.md`](../docs/SOT/d2_carrier_triplet_theorem.md).
+The diagnostic value is one line: if you observe "X / Y / Z are
+the same thing" anywhere in BRT, it is the photon shell wearing
+three hats.
+
+The explicit regulator is the sech⁴ kinetic term in the BRT
+Lagrangian (Chapter 2 §3, gap85, gap88):
+
+> **L_kin = (1/2) sech⁴(σ) (∂_μσ)²**
+
+Path-integral modes are weighted by e^(−S_E) with a kinetic
+action carrying sech⁴ — high-σ modes (which would source the
+divergent zero-point sum in unbounded QFT) are exponentially
+suppressed before they can produce the 10⁷⁶ GeV⁴ piece. Each
+mode's amplitude is bounded by |ΔS| < 1; the modal weight is
+bounded by sech⁴(σ); the Pascal-orbit mode count is bounded by
+the d=4 operational state space (15/16 of 2^d). Three layers of
+boundedness, one identity tanh² + sech² = 1.
+
+The observed Λ side is independently derived from Pascal
+symmetry. The d=4 binomial coefficients partition cleanly
+into a low half and a high half:
+
+> Ω_m = (C(4,0)+C(4,1))/2⁴ = 5/16 — the **kinetic states**
+> (still oscillating, |ΔS| < 1)
+>
+> Ω_Λ = (C(4,2)+C(4,3)+C(4,4))/2⁴ = 11/16 — the **saturation
+> states** (pinned at the bound, sech² → 0)
+
+Sum: 16/16 = 1 by Pascal symmetry, not by Friedmann constraint.
+The 11:5 split is matter-vs-residual at the projection surface
+— matter is what's still moving, Λ is what's saturated against
+the bound (Chapter 7, gap78 §3).
+
+**The bridging gap.** Pascal symmetry suggests the bounded
+vacuum integral should naturally split into 5/16 (kinetic side)
++ 11/16 (saturation side) — the same partition that gap78
+derives from binomial state-counting. The explicit calculation
+— evaluate the path integral over the sech⁴ Lagrangian and show
+it factors into Pascal halves — has not yet been written. The
+dissolution argument holds without it (no 10¹²² piece exists to
+be cancelled, the saturation surface IS the zero-point), and
+Ω_Λ = 11/16 is independently derived; the named future work is
+the explicit numerical match between the bounded-mode path
+integral and the Pascal partition. **Temporal mechanics matter
+here**: the projection surface is not a static object — it is
+the σ(t) trajectory's saturation tail, the same temporal
+structure that gives the d=2 carrier its 4/3 amplification
+(Chapter 5) and the Hubble tension's 9.31% local-vs-global
+offset.
+
+One identity, three classes of infinity, all dissolved rather
+than counterterm-cancelled. The QM→GR bridge does not "solve"
+three separate problems; it reveals them as one problem
+expressed in three formalisms.
 
 ## §6. What about black hole interiors?
 
