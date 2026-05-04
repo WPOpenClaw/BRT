@@ -588,17 +588,44 @@ infinity vanish at once.
 **Third class: the cosmological constant problem.** Standard
 QFT estimates a vacuum energy ~10¹²² times the observed
 cosmological constant. Standard "fixes" require fine-tuned
-counterterms or anthropic selection. In BRT, the mismatch
-doesn't exist: the QFT side is bounded (sech² → no ~10¹²²
-piece to cancel) and the Λ side is the bounded oscillator's
-*residual*, not a separately tuned constant. Ω_Λ = 11/16 falls
-out of the d=4 operational fraction (Chapter 7, gap78). One
-identity, three classes of infinity, all gone by physical
-consequence rather than by counterterm. The QM→GR bridge
-solves quantum-UV, gravitational-singularity, AND
-cosmological-constant infinities by the same bounded-oscillator
-identity — it does not "solve" three separate problems; it
-reveals them as one problem expressed in three formalisms.
+counterterms or anthropic selection. In BRT, this is not a
+**cancellation** — there is no 10¹²² piece on one side and a
+10⁻⁴⁷ piece on the other almost-but-not-quite cancelling.
+It is a **dissolution**: the divergent computation that
+produces the 10¹²² is wrong from the start in a bounded
+geometry, and the observed Λ is geometric.
+
+The explicit regulator is the sech⁴ kinetic term in the BRT
+Lagrangian (Chapter 2 §3, gap85, gap88):
+
+> **L_kin = (1/2) sech⁴(σ) (∂_μσ)²**
+
+Path-integral modes are weighted by e^(−S_E) with a kinetic
+action carrying sech⁴ — high-σ modes (which would source the
+divergent zero-point sum in unbounded QFT) are exponentially
+suppressed before they can produce the 10⁷⁶ GeV⁴ piece. Each
+mode's amplitude is bounded by |ΔS| < 1; the modal weight is
+bounded by sech⁴(σ); the Pascal-orbit mode count is bounded by
+the d=4 operational state space (15/16 of 2^d). Three layers of
+boundedness, one identity tanh² + sech² = 1.
+
+The observed Λ side is the geometric residual:
+Ω_Λ = 11/16 = (d=11 authority)/(2^d) is the dimensional-ladder
+closure fraction (Chapter 7, gap78). Derived, not tuned.
+
+**The connection between (a) the bounded-mode QFT vacuum sum and
+(b) Ω_Λ = 11/16 ρ_c is asserted by analogy** — both are the
+bounded geometry's residual at their respective scales — and the
+explicit derivation that the bounded-vacuum integral evaluates
+to 11/16 ρ_c is named as future work. The dissolution argument
+holds without it (no 10¹²² piece exists to be cancelled), and
+the geometric Λ is independently derived; the missing link is
+the explicit numerical match between the two computations.
+
+One identity, three classes of infinity, all dissolved rather
+than counterterm-cancelled. The QM→GR bridge does not "solve"
+three separate problems; it reveals them as one problem
+expressed in three formalisms.
 
 ## §6. What about black hole interiors?
 
