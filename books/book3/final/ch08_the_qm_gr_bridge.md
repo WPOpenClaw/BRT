@@ -627,17 +627,29 @@ general structural theorem of the dimension tower:
 > can be one object with many faces, because it is the one
 > dimension whose job is to propagate *between* everything else.
 
-Six verified instances: ZPE/Λ/EM-barrier (this section), three
+Seven verified instances: ZPE/Λ/EM-barrier (this section), three
 classes of infinity (UV/curvature/Λ all dissolved by tanh/sech²,
 the d=2 oscillator family), Cold Spot triplet (ΔT/density/C₂
 all carrying d_carrier=2 explicitly, Chapter 9), photon as
 carrier (wave/particle/U(1) gauge boson, the textbook case),
-σ as rapidity (rapidity/scalar/projection, Chapter 2), and
+σ as rapidity (rapidity/scalar/projection, Chapter 2),
 polarisation reconciliation (2 helicities + 1 residual = 3 d=2
-states, Chapter 12 §5). Four counter-examples (Pascal/tanh/Gödel,
-the Hubble factor 143/2048 × 4/3, the dimensional ladder
+states, Chapter 12 §5), and the **gauge triplet** U(1) × SU(2) ×
+SU(3) — three faces of one Schubert decomposition [1, 3, 9] of
+PG(2, F₃) (Chapter 3 §6). Four counter-examples (Pascal/tanh/
+Gödel, the Hubble factor 143/2048 × 4/3, the dimensional ladder
 NV(2)/NV(4)/NV(7), the four-pass tetrad E/U/N/C) are *not* one-
 object triplets and the theorem correctly excludes them.
+
+The gauge instance comes with a **cascade**: from the carrier
+triplet (ZPE / Λ / EM-barrier) to the gauge triplet (U(1) /
+SU(2) / SU(3)) to the strong-sector colour triplet (r / g / b)
+to the three fermion generations, the three-fold signature
+propagates upward until it dissolves at the bulk-matter scale
+where composition averages it out. Three is not the multiplicity
+of matter; three is the geometric fingerprint of the single d=2
+projection surface, propagated layer by layer until it fades
+into the aggregate (Chapter 3 §6 has the full table).
 
 The full statement, geometric proof, and catalog are in
 [`docs/SOT/d2_carrier_triplet_theorem.md`](../docs/SOT/d2_carrier_triplet_theorem.md).

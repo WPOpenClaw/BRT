@@ -271,6 +271,50 @@ running of 1/α — all are integer multiples of 1/13. The
 projective plane sets the resolution; everything finer than 1/13
 is forbidden by the finite geometry.
 
+### The gauge triplet — three faces of one Schubert object
+
+The three gauge forces U(1) × SU(2) × SU(3) are themselves a
+clean d=2 triplet in the sense of the dimension-tower theorem:
+three faces of one Schubert-cell decomposition [1, 3, 9] of
+PG(2, F₃) (gap90, this chapter §1). The 1-cell carries U(1),
+the 3-cell carries SU(2), the 9-cell carries SU(3). The three
+forces are not three independent gauge groups stitched together
+by anthropic luck — they are the three Schubert classes of one
+13-point geometry, and the carrier (d=2) is what propagates
+between them. Three faces, one geometric object: the canonical
+triplet pattern ([`docs/SOT/d2_carrier_triplet_theorem.md`](../../docs/SOT/d2_carrier_triplet_theorem.md)).
+
+### The cascade — gauge → colour → generation → bulk
+
+The triplet signature does not stop at the gauge groups. It
+propagates upward into the matter sector and only dissolves
+when matter aggregates past the cascade depth where a single
+projection surface remains visible:
+
+| Layer | Structure | Three-fold? | Origin |
+|---|---|---|---|
+| Carrier | d=2 photon shell | one object, three names (ZPE / Λ / EM-barrier) | sech²→0 saturation surface |
+| Gauge | U(1) × SU(2) × SU(3) | three Schubert cells [1, 3, 9] | gap90 |
+| Strong sector | quark colour triplet (r, g, b) | SU(3) fundamental, dim = 3 | 3-cell projection into d=4 |
+| Generations | 3 fermion families | C(d, 2) / 2 = 3 (this chapter §4) | gap55, q=3 forces three rungs |
+| Atoms / molecules / bulk | aggregates | dissolved | composition averages across triplet structure |
+
+From the gauge-force triplet at the carrier surface, through
+quark colours, through the three generations, the three-fold
+structure cascades up the dimensional ladder until it reaches
+"actual matter" — atoms, molecules, bulk — where the threefold
+gives way to aggregate composition and the signature is no
+longer visible at the surface. **Three is not the multiplicity
+of matter; three is the geometric signature of the single d=2
+projection surface, propagated upward until composition averages
+it out.** Wherever you find a clean three-fold structure in BRT
+above the bulk-matter scale, you are looking at the d=2 carrier
+expressing itself in another guise. The diagnostic from the
+triplet theorem applies exactly: three faces of one object ⟺
+d=2 carrier; here, three Schubert cells of one PG(2, F₃)
+mediate three forces, three colours, and three generations
+before the cascade dissolves into bulk.
+
 ## §7. How to verify this chapter
 
 ```

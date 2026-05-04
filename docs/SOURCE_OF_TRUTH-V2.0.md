@@ -134,11 +134,16 @@ V1 for a verbatim derivation, the V1 line range is the source.
   singleton), d=7 splits into observer populations (fails
   singleton), d=11 is the transient act (fails multi-faced); only
   d=2 (the mediator) satisfies singleton ∧ multi-faced ∧ coherent.
-  Six verified triplets (ZPE/Λ/EM-barrier, three classes of
+  Seven verified triplets (ZPE/Λ/EM-barrier, three classes of
   infinity, Cold Spot ΔT/density/C₂, photon as carrier, σ as
-  rapidity, polarisation reconciliation), four counter-examples
-  correctly excluded. Sources: `gap201`, `gap85`, `gap90`,
-  `gap_em_pre_universe`, ch02, ch08 §5, ch12 §5.
+  rapidity, polarisation reconciliation, gauge groups
+  U(1)×SU(2)×SU(3) as three faces of one Schubert decomposition
+  [1, 3, 9]), plus the **triplet cascade** (gauge → quark colour
+  → three generations → bulk matter — three-fold structure
+  propagating from the carrier surface upward until composition
+  averages it out). Four counter-examples correctly excluded.
+  Sources: `gap201`, `gap85`, `gap90`, `gap55`, `gap95`,
+  `gap_em_pre_universe`, ch02, ch03 §6, ch08 §5, ch12 §5.
 
 - **Five BI training models (Alpha–Delta)** — [`SOT/bi_training_models.md`](./SOT/bi_training_models.md) —
   168 epochs zero-NaN on pure-bmax substrate. Delta wrote the

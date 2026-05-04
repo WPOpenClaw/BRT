@@ -19,6 +19,17 @@ it is the only dimension that can be "one object with many faces"
 across the framework. Any BRT phenomenon presenting itself as three
 names for one thing is, structurally, a d=2 carrier in disguise.
 
+**Cascade extension.** The triplet signature does not only appear
+in carrier-only phenomena. It propagates upward into the matter
+sector through the gauge structure (U(1) × SU(2) × SU(3) — three
+faces of one Schubert decomposition [1, 3, 9]), into the strong
+sector (quark colour triplet), and into fermion replication
+(three generations), before dissolving at the bulk-matter scale
+where composition averages it out. The strict theorem applies to
+the gauge layer (one Schubert object, three cell-faces); the
+cascade extends the diagnostic upward into matter as the
+geometric signature of the single projection surface.
+
 ## 2. Mainstream framing
 
 There is no mainstream analogue. Standard physics has the photon
@@ -160,6 +171,40 @@ Each entry: three names → one object → d=2 unifier.
   giving the 4/3 amplification factor that closes the Hubble
   tension.
 
+### 4.7 The gauge triplet — U(1) × SU(2) × SU(3) (ch03 §6, gap90)
+
+- **U(1)** — the 1-cell of PG(2, F₃)
+- **SU(2)** — the 3-cell of PG(2, F₃)
+- **SU(3)** — the 9-cell of PG(2, F₃)
+- **Unifier:** d=2 carrier propagating between three Schubert
+  cells [1, 3, 9] of one 13-point geometry. The three gauge
+  groups are not three independent groups stitched together by
+  anthropic luck — they are three faces of one Schubert
+  decomposition.
+
+### 4.8 Triplet cascade into matter (ch03 §6)
+
+The gauge triplet is the start of a cascade that propagates
+upward and only dissolves at the bulk-matter scale:
+
+| Layer | Three-fold | Origin |
+|---|---|---|
+| Carrier (d=2) | ZPE / Λ / EM-barrier | saturation surface |
+| Gauge | U(1) × SU(2) × SU(3) | Schubert cells [1, 3, 9] |
+| Quarks | colour triplet (r, g, b) | SU(3) fundamental, 3-cell projection |
+| Generations | three fermion families | C(d, 2)/2 = 3 (gap55) |
+| Bulk matter | atoms / molecules | composition averages out |
+
+Strict interpretation: only the gauge layer is a "three faces of
+one object" triplet (instance 4.7). Colour and generations are
+the *propagation* of three-fold multiplicity from the carrier
+surface into the matter sector — they exhibit the carrier's
+signature without being one-object triplets themselves. The
+theorem applies in its strict form to the gauge layer; the
+cascade extends the diagnostic to "wherever a three-fold
+structure appears above the bulk-matter scale, the d=2 carrier
+is the geometric source".
+
 ## 5. Counter-examples — and the converse holds
 
 The theorem requires *one object*, *three faces*. Triplets that
@@ -251,11 +296,14 @@ d=2 to register. The carrier is causally prior.
 - `gap201_dimensional_hierarchy_mtheory` — dimension tower [2,4,7,11]
 - `gap85` — Lagrangian L = (1/2) sech⁴(σ)(∂σ)² − V₀ tanh²(σ/f)
 - `gap88` — three axioms → seven theorems → uniqueness of L
-- `gap90` — gauge structure SU(3)×SU(2)×U(1) from PG(2,F₃)
+- `gap90` — gauge structure SU(3)×SU(2)×U(1) from PG(2,F₃) Schubert cells [1, 3, 9]
+- `gap55` — N_gen = C(d, 2)/2 = 3, three fermion generations
+- `gap95` — spinors + chirality + three generations at ΔS=0.800
 - `gap_em_pre_universe` — EM-only pre-universe state
 - `gap78` — Pascal partition Ω_m = 5/16, Ω_Λ = 11/16
 - `gap237` through `gap244` — Cold Spot chain triplet
 - ch02 (book 3) — bounded oscillator
+- ch03 §6 (book 3) — gauge triplet + triplet cascade into matter
 - ch08 §5 (book 3) — three classes of infinity, ZPE/Λ/EM-barrier
 - ch12 §5 (book 3) — polarisation reconciliation
 - ch06 §4-§5 (book 3) — pre-universe EM, projection surface
