@@ -95,6 +95,74 @@ Suggested addition (2 lines after the existing §2 end):
 > integer parameter (q = 3), different scale. Both are pure
 > counting on the same projective plane.
 
+### 1.6 §5 — add the cosmological constant as a THIRD class of infinity (Stu, May 4 2026)
+
+§5 currently identifies two classes of infinity that the same
+identity tanh²(σ) + sech²(σ) = 1 fixes:
+
+- Quantum side: UV divergences in the path integral
+- Gravitational side: curvature singularities (Big Bang, BH)
+
+There is a **third class** that the bounded oscillator cancels
+by physical consequence rather than by direct regularisation:
+**the cosmological constant problem.**
+
+The standard problem is well-known: QFT vacuum-energy estimates
+exceed the observed Λ by ~122 orders of magnitude. Standard
+"fixes" range from anthropic selection to fine-tuned
+counterterms. None is satisfying.
+
+In BRT, the problem doesn't exist because:
+
+1. The QFT side is bounded (sech² regulator → vacuum energy is
+   bounded too, no ~10¹²² piece to cancel).
+2. The Λ side is geometric — Ω_Λ = 11/16 is the OPERATIONAL
+   residual after Ω_m = 5/16 + null vertex correction
+   (Chapter 7, gap78).
+3. There is no "fundamental Λ" to cancel against. Λ is the
+   bounded geometry's residual, not a separately tuned constant.
+   "The cosmological constant problem" is two unbounded functions
+   meeting and producing a 122-order mismatch. Bounded oscillator
+   removes both unbounded pieces simultaneously.
+
+Suggested addition to §5 (after the existing two paragraphs on
+quantum and gravitational sides):
+
+> **Third class: the cosmological constant problem.** Standard
+> QFT estimates a vacuum energy ~10¹²² times the observed
+> cosmological constant. Standard "fixes" require fine-tuned
+> counterterms or anthropic selection. In BRT, the mismatch
+> doesn't exist: the QFT side is bounded (sech² → no ~10¹²²
+> piece to cancel) and the Λ side is the bounded oscillator's
+> *residual*, not a separately tuned constant. Ω_Λ = 11/16 falls
+> out of the d=4 operational fraction (Chapter 7, gap78). One
+> identity, three classes of infinity, all gone by physical
+> consequence rather than by counterterm.
+
+This is the **Λ-cancellation by physical consequence** that
+Stu noted in May 2026. It is the third leg of the QM→GR bridge:
+quantum infinities, gravitational infinities, and the
+cosmological-constant infinity all vanish by the same bounded
+identity. The bridge does not "solve" three separate problems;
+it reveals them as one problem expressed in three formalisms.
+
+**Why this matters for the chapter's framing.** The chapter
+currently positions the QM→GR bridge as solving (a) the
+formalism gap and (b) the regularisation problem. Adding §1.6
+positions it as solving (c) the cosmological constant problem
+*by physical consequence rather than by direct construction*.
+That is structurally distinct: c is not "we computed Λ and got
+the right value" but "the problem doesn't arise because the
+unbounded pieces aren't there to begin with."
+
+This is also the bridge to the new quadrupole work (May 4
+ongoing): the same bounded geometry that cancels Λ also produces
+the quadrupole-octopole alignment as a structural projection of
+PG(2, F₃) onto the largest CMB angular scales (l=2 ↔ d_carrier=2;
+l=3 ↔ q=3). The QM→GR bridge has cosmological consequences that
+are now testable at the lowest multipoles, not just at the
+EPRL vertex amplitude.
+
 ### 1.4 §6 — strengthen the bridge to Ch 13 with the CMB Cold Spot mention
 
 §6 already discusses black hole interiors as bounded-Friedmann
@@ -244,7 +312,8 @@ The chapter is hedge-clean.
 
 | Edit class | Count | Priority |
 |---|---|---|
-| **Required** (NuFIT 5.2 → 6.1 update) | 1 | Bump before next print |
+| **Required** (NuFIT 5.2 → 6.1 update, §1) | 1 | Bump before next print |
+| **Required** (Λ-cancellation paragraph, §5) | 1 | Third class of infinity; Stu's framing |
 | **Recommended** (gap243 cross-reference in §2) | 1 | Strengthens central claim |
 | **Recommended** (truth library v2.1 cite in §8) | 1 | Brings chapter to current state |
 | **Optional** (second combinatorial constant in §2) | 1 | Folds gap243 into "first" claim |
@@ -253,9 +322,17 @@ The chapter is hedge-clean.
 | **Cosmetic** (gap117 vs gap181 disambiguation) | 1 | Reader convenience |
 | **Cosmetic** (q²/|Cell₂|/9 binding) | 1 | One-line tightening |
 | **Verification** (gap200 SHA confirmation) | 1 | Run once, update if drifted |
-| **Total** | **9** | All polish, no restructure |
+| **Total** | **10** | All polish, no restructure |
 
-Estimated edit time: 30 minutes when applied.
+Estimated edit time: 35 minutes when applied.
+
+**The Λ-cancellation addition (§5, edit 1.6) is the most
+structurally important of these.** It positions the QM→GR
+bridge as solving THREE classes of infinity (quantum UV,
+gravitational singularity, cosmological constant) by ONE
+identity, rather than two. This is the version of the bridge
+that the chain has earned by May 2026 and that the post-gap243
+audit confirms.
 
 The chapter is in great shape. None of these edits change the
 argument; they just bring the chapter to the current state of
