@@ -1824,8 +1824,22 @@ stands at 0.06σ; gap243's cell-ratio ceiling stands; gap237's
 DERIVED −150 μK stands.  What is held for review is the
 ambitious extension of §11.7 to a multi-multipole ladder.
 
-The next gap script (when it works) will redo gap245 with all
-three methodology gaps closed:
+The next iteration is **gap245b** (not gap246) — same question
+(multi-multipole triplicate test), refined methodology.  This
+follows the existing letter-suffix discipline in the chain
+(gap40 → gap40b/c/d, etc.): a gap script's number is permanent
+once committed, but iterations within that question carry letters.
+
+Per Stu (May 4 2026, this session): **"one run of a gap script
+is not the result.  The result comes after refinement testing."**
+Otherwise the chain would have thousands of scripts — one per
+iteration of every question.  We can't iterate like build numbers
+(245.1, 245.2 ...) but we DO have the letter-suffix pattern
+(gap40, gap40a, gap40b, gap40c, gap40d) for genuine refinements
+of the same question.
+
+**gap245b will close all three methodology gaps:**
+
   (a) BRT-derived baseline from `gap227_cmb_galaxy_counts.py`
       (which already matches Planck 2018 at χ²/dof = 0.06),
       not standard ΛCDM Sachs-Wolfe approximation
@@ -1834,17 +1848,19 @@ three methodology gaps closed:
       Commander) with the temporal-projection ΔT(z) explaining
       the inter-pipeline spread
 
-Per Stu (May 4 2026, this session): "we have the Planck problem
-sorted already geometrically."  The right baseline isn't out
-there in the published Planck data — it's already in our chain
-at gap227.  The gap245 first-pass used the wrong baseline; the
-correct baseline is BRT's own geometric CMB derivation.
+Per Stu (this session): **"we have the Planck problem sorted
+already geometrically."**  The right baseline isn't out there in
+the published Planck data — it's already in our chain at gap227.
+The gap245 first-pass used the wrong baseline; gap245b will use
+BRT's own geometric CMB derivation.
 
 This is the third instance of the same pattern in two days:
-  • gap241 −4.9σ → wrong region, wrong indicator → audit, fix, gap242/gap243
-  • gap244 ℓ=2 → matched at 0.06σ on the right structural prediction
-  • gap245 ℓ=4/6 "tension" → wrong baseline (ΛCDM-only, single
-    pipeline) → audit, fix in next iteration
+  • gap241 first run → audit revealed wrong region/indicator/MOND
+    → resolved in the same gap (gap241 stayed; gap242 + gap243
+    addressed the question properly)
+  • gap244 first run → right baseline → 0.06σ confirmed
+  • gap245 first run → wrong baseline (ΛCDM-only, single
+    pipeline) → gap245b will refine with gap227 baseline
 
 Each "tension" in gap245 may dissolve once the BRT-geometric
 baseline (gap227) is used in place of the standard ΛCDM
@@ -1852,6 +1868,18 @@ approximation.  The structural reading (three numbers, three
 stages of EM → matter genesis on PG(2, F₃)) is unaffected by
 the methodology gaps — the test as run cannot yet discriminate
 because the baselines are not BRT-aware.  Held PROVISIONAL.
+
+**The discipline summary (Stu, May 4 2026):**
+> "One run of a gap script is not the result.  The result comes
+> after refinement testing.  Iterations within the same question
+> carry letter suffixes (a, b, c, d ...).  We don't burn new
+> gap numbers on methodology refinements of the same question."
+
+gap245 will accumulate gap245b (and gap245c if needed) until the
+question — does the §11.7 triplicate hold across the multipole
+ladder under the BRT-correct baseline? — is settled.  Only then
+does the question's status convert from PROVISIONAL to either
+CONFIRMED or LOCALIZED.
 
 **Held for review.**  The test result is recorded; the
 interpretation is not yet decided.  What survives unconditionally:
