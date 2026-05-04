@@ -371,6 +371,108 @@ def _check_line_for_hedging(line, line_num, filename, status):
     return None
 
 
+_CLOSED_REGISTRY: dict | None = None
+
+
+def _load_closed_registry() -> dict:
+    """Read the JSON block from docs/CLOSED_PROBLEMS.md once and cache.
+
+    Returns {} if the registry is missing — this is a non-fatal soft
+    dependency; the existing hedge scan still runs."""
+    global _CLOSED_REGISTRY
+    if _CLOSED_REGISTRY is not None:
+        return _CLOSED_REGISTRY
+
+    repo_root = Path(__file__).resolve().parent.parent
+    md = repo_root / "docs" / "CLOSED_PROBLEMS.md"
+    if not md.exists():
+        _CLOSED_REGISTRY = {}
+        return _CLOSED_REGISTRY
+
+    text = md.read_text()
+    # Pull the FIRST JSON code block — the registry is canonical
+    m = re.search(r"```json\s*\n(\{[\s\S]*?\n\})\s*\n```", text)
+    if not m:
+        _CLOSED_REGISTRY = {}
+        return _CLOSED_REGISTRY
+    try:
+        _CLOSED_REGISTRY = json.loads(m.group(1))
+    except json.JSONDecodeError:
+        _CLOSED_REGISTRY = {}
+    return _CLOSED_REGISTRY
+
+
+def check_closed_problems(filepath: Path, text: str) -> list[dict]:
+    """Flag any closed-problem keyword that appears within ±300 chars
+    of an open-status word WITHOUT citing the derivation script.
+
+    Returns a list of finding dicts in the same format as hedge
+    findings. Empty list = clean."""
+    findings: list[dict] = []
+    reg = _load_closed_registry()
+    if not reg or "entries" not in reg:
+        return findings
+
+    # Self-allowlist: the registry itself describes the mainstream
+    # "open" framing so it can teach the discipline. Skip it.
+    if filepath.name == "CLOSED_PROBLEMS.md":
+        return findings
+    # Historical / archive docs may quote external sources verbatim.
+    if "/archive/" in str(filepath) or "/old/" in str(filepath):
+        return findings
+
+    open_words = reg.get("open_words", [])
+    if not open_words:
+        return findings
+
+    open_re = re.compile(
+        r"\b(" + "|".join(re.escape(w) for w in open_words) + r")\b",
+        re.IGNORECASE,
+    )
+
+    for entry in reg.get("entries", []):
+        keywords = entry.get("keywords", [])
+        derivations = entry.get("derivation_scripts", [])
+        if not keywords or not derivations:
+            continue
+        kw_re = re.compile(
+            r"\b(" + "|".join(re.escape(k) for k in keywords) + r")\b"
+        )
+        for km in kw_re.finditer(text):
+            window_lo = max(0, km.start() - 300)
+            window_hi = min(len(text), km.end() + 300)
+            window = text[window_lo:window_hi]
+            om = open_re.search(window)
+            if not om:
+                continue
+            # Open-status word found near the keyword — does the
+            # window also cite a derivation script that closes it?
+            cited = any(deriv in window for deriv in derivations)
+            if cited:
+                continue
+            # Determine line number for the finding
+            line_no = text.count("\n", 0, km.start()) + 1
+            line_text = text.splitlines()[line_no - 1] if line_no <= len(text.splitlines()) else ""
+            findings.append({
+                "file": str(filepath),
+                "line": line_no,
+                "snippet": line_text.strip()[:140],
+                "match": (
+                    f"closed-problem '{entry['name']}' framed as "
+                    f"'{om.group(1)}' near '{km.group(1)}' without "
+                    f"citing {derivations[0]}"
+                ),
+                "description": (
+                    f"closed-problem framing drift — '{entry['name']}' "
+                    f"is CLOSED ({entry.get('status', 'CLOSED')}). "
+                    f"Cite {'/'.join(derivations[:2])} to close the gap."
+                ),
+                "severity": "hard",
+                "category": "closed-problem",
+            })
+    return findings
+
+
 def scan_file(filepath, status=None, geometric_only=False):
     """Scan a single file for hedging using two-pass geometric strategy.
 
@@ -433,6 +535,18 @@ def scan_file(filepath, status=None, geometric_only=False):
                 finding["pass"] = 2
                 findings.append(finding)
                 stats["pass2_hits"] += 1
+
+    # Pass 3: CLOSED_PROBLEMS registry — flag closed-problem framings
+    # that revert to "open"/"unresolved" without citing the derivation.
+    closed_findings = check_closed_problems(filepath, text)
+    for finding in closed_findings:
+        finding["pass"] = 3
+        # Normalise file path to repo-relative form for consistency
+        try:
+            finding["file"] = str(Path(finding["file"]).relative_to(REPO))
+        except ValueError:
+            pass
+        findings.append(finding)
 
     return findings, stats
 
