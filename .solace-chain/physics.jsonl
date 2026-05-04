@@ -82,3 +82,4 @@
 {"gates":"1111","path":"gap_truth_loop.py","prev":"10af3f6b05809135f1017f387458e4dcf320c0d713dcd5484e5cedb1349578de","sha256":"07c489a1921c4d95a3aff661b36453cde20b362c45ada0bbfc1fc23ad2b92f26","ts":"2026-05-04T13:25:51+00:00"}
 {"gates":"1111","path":"docs/SOT/cold_spot_chain.md","prev":"ff857576dce0a3687edabaafc46086ee8251e03025e0af2628a051f8fa20910d","sha256":"20f6653c35bfc33b38649fa7e4a0da2530ffe6ff0f9b6b72a46bbcd4935eac48","ts":"2026-05-04T15:52:34+00:00"}
 {"gates":"1111","path":"docs/SOT/hubble_tension.md","prev":"aae8a2e4cafab7b8d85f38905a4de9c8d56ac3123cbc5f47618f4dab4e0c749c","sha256":"8259fdf36ea08b0a5427a6ffc502f8a8a9b3e18ffec2a1ed6eb12cae949d88b3","ts":"2026-05-04T15:54:26+00:00"}
+{"gates":"1111","path":"docs/SOT/sigma_8_tension.md","prev":"5f73502e5ca96ad52d27b6ccdd2d073e650dddcc67166607cf8cc1bfd7420bb7","sha256":"7a21203275c35ff12ea1e6f364869e8ca39d2b1ddd0ef963c6c3930cf0d02b09","ts":"2026-05-04T15:56:13+00:00"}
