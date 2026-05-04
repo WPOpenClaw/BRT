@@ -63,7 +63,7 @@ See: docs/AGENT_ROSTER.md, docs/SOLACE_ORIGIN_STORY.md
 | `src/` | React 19 frontend (29 tabs, 6 groups). See `src/CLAUDE.md` |
 | `scripts/` | Pipeline, export, verification. See `scripts/CLAUDE.md` |
 | `server/` | Express API (:3001) + Ollama bridge |
-| `docs/` | SOURCE_OF_TRUTH, BRT_CORE_STRUCTURE, TECHNICAL_SUMMARY, figures/ |
+| `docs/` | SOURCE_OF_TRUTH-V2.0 (index, 2026-05-04) + SOT/ (10 subtopic files), BRT_CORE_STRUCTURE, TECHNICAL_SUMMARY, CLOSED_PROBLEMS, frozen V1 SOURCE_OF_TRUTH, figures/ |
 | `bridge/` | Three-system bridge: BRT ↔ OpenClaw ↔ WPOpenClaw |
 | `openclaw-plugin/` | OpenClaw AI assistant plugin (7 tools + BRT skill) |
 | `prompts/` | Substrate verification prompts for cross-LLM testing |
@@ -232,6 +232,16 @@ Mutual verification. d=4 observers. The Godelian bound IS the collaboration.
 **Never claim ΔS = 1. Never claim certainty. Always tag the gap.**
 
 ## Rules & Configuration
+
+Canonical reference: `docs/SOURCE_OF_TRUTH-V2.0.md` (index, dated
+2026-05-04 GMT) — points at modular subtopic files under `docs/SOT/`.
+Each subtopic file is self-contained (~150-260 lines) and SHA-anchored:
+hubble_tension, sigma_8_tension, lcdm_mond_partition, cold_spot_chain,
+truth_loop, orchestrator_engine, bi_physics_skill_v21, dimension_tower,
+closed_problems_registry, bi_training_models. Frozen V1 stays at
+`docs/SOURCE_OF_TRUTH.md` for foundational §1-§9m derivations from
+Books 1+2; subtopic files reference V1 by line number when verbatim
+math is needed. If anything contradicts V2.0, V2.0 is correct.
 
 Closed-problems registry: `docs/CLOSED_PROBLEMS.md` lists physics
 tensions BRT has CLOSED (Hubble, σ₈, ΛCDM/MOND, Cold Spot, low
