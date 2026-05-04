@@ -462,62 +462,98 @@ TENSIONS: list[dict] = [
     {
         "label":   "H₀ (km/s/Mpc)",
         "match_keywords": ("H0", "H_0", "H₀", "Hubble"),
-        "anchor_a": "Planck 2018 CMB (early-universe)",
-        "value_a":  67.36,
-        "sigma_a":  0.5,
-        "anchor_b": "SH0ES 2022 local-distance ladder (late-universe)",
-        "value_b":  73.04,
-        "sigma_b":  1.04,
-        "brt":      67.29,
-        "side":     "Planck",
-        "note":     ("BRT derives 67.29 from Ω_Λ + comoving distance "
-                     "(gap102, G_NIST × 137/90); the 5σ Planck/SH0ES "
-                     "tension is the d=2 carrier-correction question "
-                     "still open."),
+        "anchor_global": "Planck 2018 CMB",
+        "value_global":  67.36,
+        "anchor_local":  "SH0ES 2022 local-distance ladder",
+        "value_local":   73.04,
+        "brt_global":    67.29,
+        "correction":    "(1 + 143/2048 × 4/3) = 1 + 9.31%",
+        "predicted_local": 67.29 * (1 + (143 / 2048) * (4 / 3)),  # ≈ 73.56
+        "status":        "CLOSED",
+        "derivation":    "gap_d2_propagation",
+        "note":          ("BRT explains the H₀ tension as a feature, not "
+                          "a contradiction. The local/global discrepancy "
+                          "= 143/2048 × 4/3 = 9.31% (nested d=4×d=7 null-"
+                          "vertex gap × d=2 carrier amplification). "
+                          "Predicted H₀_local = 67.29 × 1.0931 = 73.56, "
+                          "0.5σ from SH0ES 73.04 ± 1.04."),
     },
     {
-        "label":   "σ₈ (matter clustering)",
+        "label":   "σ₈ / S₈ (matter clustering)",
         "match_keywords": ("σ8", "sigma8", "sigma_8", "S₈", "S8"),
-        "anchor_a": "Planck 2018 CMB",
-        "value_a":  0.811,
-        "sigma_a":  0.006,
-        "anchor_b": "KiDS-1000 + DES Y3 weak lensing",
-        "value_b":  0.766,
-        "sigma_b":  0.020,
-        "brt":      0.811,
-        "side":     "Planck",
-        "note":     ("σ₈ tension ≈ √(15/16) × Planck = 9.53% "
-                     "suppression toward weak-lensing — gap_s8_tension."),
+        "anchor_global": "Planck 2018 CMB",
+        "value_global":  0.811,
+        "anchor_local":  "KiDS-1000 + DES Y3 weak lensing",
+        "value_local":   0.766,
+        "brt_global":    0.811,
+        "correction":    "× √(15/16) = 0.9683 (3.17% suppression)",
+        "predicted_local": 0.811 * (15 / 16) ** 0.5,  # ≈ 0.7855
+        "status":        "CLOSED",
+        "derivation":    "gap_s8_tension",
+        "note":          ("BRT predicts σ₈_local = σ₈_global × √(15/16) "
+                          "via the NV(d=4) variance suppression. The "
+                          "weak-lensing low value is the local projection "
+                          "of the same matter field, not a different "
+                          "clustering."),
     },
     {
-        "label":   "Cosmology framework",
+        "label":   "Cosmology framework (gravity regime)",
         "match_keywords": ("LCDM", "ΛCDM", "MOND"),
-        "anchor_a": "ΛCDM (mainstream)",
-        "value_a":  0.53,                    # BRT's ΛCDM weight
-        "sigma_a":  0.0,
-        "anchor_b": "MOND (Milgrom)",
-        "value_b":  0.47,                    # BRT's MOND weight
-        "sigma_b":  0.0,
-        "brt":      0.53,
-        "side":     "53/47 partition",
-        "note":     ("BRT is neither pure ΛCDM nor pure MOND. The "
-                     "Fe-partition (gap113/114) gives 53% ΛCDM + "
-                     "47% MOND from the same d=4 geometry — both "
-                     "frameworks are projections, and the partition "
-                     "is forced."),
+        "anchor_global": "ΛCDM (cosmological scales)",
+        "value_global":  0.53,                # 53% partition weight
+        "anchor_local":  "MOND (galactic scales)",
+        "value_local":   0.47,                # 47% partition weight
+        "brt_global":    0.53,
+        "correction":    "Fe-partition 53/47",
+        "predicted_local": 0.47,
+        "status":        "CLOSED",
+        "derivation":    "gap113 + gap114",
+        "note":          ("BRT is neither pure ΛCDM nor pure MOND. The "
+                          "Fe-partition gives 53% ΛCDM (cosmological / "
+                          "global) + 47% MOND (galactic / local) from "
+                          "the same d=4 geometry. Both frameworks are "
+                          "scale-projections of one structure; the "
+                          "partition is forced, not fitted."),
     },
 ]
+
+
+def _format_tension(query_value: object, t: dict) -> str:
+    """Render a tension finding for a query that lands in any of the
+    {global, local, brt_global, predicted_local} positions. The
+    framing is "CLOSED — BRT explains the local/global split", not
+    "OPEN — investigation needed". BRT has derived these tensions."""
+    qv = _val(query_value)
+    # Identify which slot the query is closest to
+    slots = (
+        ("global anchor",       t["anchor_global"], t["value_global"]),
+        ("local anchor",        t["anchor_local"],  t["value_local"]),
+        ("BRT global",          "BRT",              t["brt_global"]),
+        ("BRT predicted local", "BRT",              t["predicted_local"]),
+    )
+    best = min(slots, key=lambda s: abs(qv - s[2]))
+    return (
+        f"E3 TENSION [{t['status']}]: {t['label']} — local-vs-global, "
+        f"explained by BRT.\n"
+        f"        Query lands near {best[0]} ({best[1]} = {best[2]}). "
+        f"Global = {t['value_global']} ({t['anchor_global']}); "
+        f"Local = {t['value_local']} ({t['anchor_local']}).\n"
+        f"        BRT global derivation = {t['brt_global']}; "
+        f"BRT predicted local = {t['predicted_local']:.4g} "
+        f"via {t['correction']} ({t['derivation']}).\n"
+        f"        {t['note']}"
+    )
 
 
 def find_tension_for_query(query_value: object,
                            query_text: str = "",
                            tol: float = 0.10) -> dict | None:
-    """If the query lands near a tension's anchor_a, anchor_b, or
-    brt value (within `tol` relative), return the tension entry.
-    Used by passes to surface "second-anchor" findings."""
+    """If the query lands near a tension's global, local, or BRT-
+    predicted value (within `tol` relative), return the tension entry."""
     qv = _val(query_value)
     for t in TENSIONS:
-        for v in (t["value_a"], t["value_b"], t["brt"]):
+        for v in (t["value_global"], t["value_local"],
+                  t["brt_global"], t["predicted_local"]):
             if abs(v) > 0 and abs(qv - v) / abs(v) <= tol:
                 return t
     return None
@@ -800,25 +836,7 @@ def pass_existence(value) -> tuple[PassResult, list[StructureHit], list[Composit
                 f"top: {non_direct[0]}"
             )
         if tension is not None:
-            qv = _val(value)
-            # Identify which anchor the query landed near
-            near = []
-            if abs(qv - tension["value_a"]) / max(abs(tension["value_a"]), 1) <= 0.05:
-                near.append(("anchor_a", tension["anchor_a"], tension["value_a"]))
-            if abs(qv - tension["value_b"]) / max(abs(tension["value_b"]), 1) <= 0.05:
-                near.append(("anchor_b", tension["anchor_b"], tension["value_b"]))
-            if abs(qv - tension["brt"]) / max(abs(tension["brt"]), 1) <= 0.05:
-                near.append(("brt", "BRT", tension["brt"]))
-            for slot, name, val in near:
-                r.findings.append(
-                    f"E3 TENSION: {tension['label']} has two anchors. "
-                    f"Query lands near {slot}={name} ({val}). "
-                    f"BRT predicts {tension['brt']} (sides {tension['side']}). "
-                    f"Disagreeing anchor: {tension['anchor_a'] if slot != 'anchor_a' else tension['anchor_b']} "
-                    f"= {tension['value_b'] if slot == 'anchor_a' else tension['value_a']}. "
-                    f"{tension['note']}"
-                )
-                break  # one mention per tension is enough
+            r.findings.append(_format_tension(value, tension))
     elif comps:
         # No direct primitive, but the query FACTORS. Verdict PASS:
         # the target lives in the geometry as a composition.
@@ -828,15 +846,7 @@ def pass_existence(value) -> tuple[PassResult, list[StructureHit], list[Composit
         if len(comps) > 5:
             r.findings.append(f"E2 INFO: {len(comps) - 5} more composition(s)")
         if tension is not None:
-            qv = _val(value)
-            r.findings.append(
-                f"E3 TENSION: {tension['label']} has two anchors. "
-                f"Query value {qv} lies in the disagreement range "
-                f"({tension['anchor_a']}={tension['value_a']} vs "
-                f"{tension['anchor_b']}={tension['value_b']}). "
-                f"BRT predicts {tension['brt']} (sides {tension['side']}). "
-                f"{tension['note']}"
-            )
+            r.findings.append(_format_tension(value, tension))
     else:
         # Soft check: within 5% of any structure (informational)
         near = [s for s in structs
