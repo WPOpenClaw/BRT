@@ -1,0 +1,19 @@
+{
+  "filename": "gap245_multipole_triplicate_test.py.anchor.solace",
+  "chain_id": "ANCHOR-gap245_multipole_triplicate_test-20260504",
+  "hash": "6727fba108c227d2718ae9617d7a694b5b7ba740c7532a0144cbd408ec2f0f6f",
+  "timestamp": "2026-05-04T11:51:37Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap245_multipole_triplicate_test.py",
+    "CONTENT_HASH": "38b3b16828c6aebb3728e721879ea396e98a2adeabd56fc6af9337555819bc5c",
+    "FILE_SIZE": "20238",
+    "LINE_COUNT": "478",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap245_multipole_triplicate_test.py",
+    "TIMESTAMP": "2026-05-04T11:51:37Z",
+    "CHAIN ID": "ANCHOR-gap245_multipole_triplicate_test-20260504"
+  },
+  "anchored_file": "/home/user/BRT/gap245_multipole_triplicate_test.py",
+  "content_hash": "38b3b16828c6aebb3728e721879ea396e98a2adeabd56fc6af9337555819bc5c"
+}
