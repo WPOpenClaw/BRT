@@ -14,7 +14,7 @@
     "delta_EM_derived": 0.3169,
     "emergence_check": 1.99,
     "jades_density_ratio": 1.99,
-    "mass_shed_fraction": 0.4684
+    "net_redistribution": 0.4684
   },
   "structural_derivation_3_5": {
     "claim": "\u03b4_EM_max = 1/q DERIVED from PG(2,F\u2083) cell-ratio",
@@ -48,8 +48,10 @@
   },
   "sign_resolution": {
     "at_emergence": "\u03b4_EM = +0.32 (EM-overdense)",
-    "today": "\u03b4_matter = -0.30 (matter-underdense)",
-    "mechanism": "processing + bounded Hawking saturation leakage (gap201)"
+    "today": "\u03b4_matter = -0.30 (matter-underdense, our sector)",
+    "primary_mechanism": "EM-barrier matter/antimatter separation at \u03c3* (Ch 6 \u00a74-\u00a75). Half of pair production goes to CPT-mirrored sector beyond cosmological horizon, observationally inaccessible.",
+    "secondary_mechanism": "13 Gyr stellar processing + bounded Hawking saturation leakage (gap201). Slow heat-waste of the matter sector, not the dominant sign-flip mechanism.",
+    "black_hole_void_duality": "The bounce IS a black hole interior (Ch 5 + Ch 13). Voids are child bounded-oscillator interiors. Same geometry, same EM-barrier mechanism, different scale."
   },
   "chain": [
     "gap70",
