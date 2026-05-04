@@ -188,9 +188,17 @@ BRT_CLASS_FRACTION = 69 / 129               # = 0.5349 (53.49%)
 MOND_CLASS_FRACTION = 60 / 129              # = 0.4651 (46.51%)
 V_FLAT_THRESHOLD_KMS = 100.0                # gap114 partition boundary
 
-# Fe-NV enhancement in voids (gap233)
-NV4_FE_VOID = 0.3125                        # Fe-depleted effective NV
-FE_NV_ENHANCEMENT = NV4_FE_VOID / NV4       # 4.55× over standard
+# Fe-NV enhancement in voids (gap233 — two values, both BRT-derived)
+NV4_FE_VOID = 0.3125                        # Fe-depleted effective NV at d=4
+FE_NV_RAW_RATIO = NV4_FE_VOID / NV4         # = 5.00× (raw matter-NV ratio)
+
+# gap233's headline value — the COMPOUND ratio with d=7 observer:
+#   COMPOUND_STD = 1 - (1-NV4)(1-NV7) = 1 - (15/16)(127/128) = 143/2048
+#   COMPOUND_FE  = 1 - (1-NV_FE)(1-NV7) = 1 - (0.6875)(127/128)
+#   ratio = COMPOUND_FE / COMPOUND_STD = 4.55×  (gap233 line 167)
+COMPOUND_STD_NV = 1 - (1 - NV4) * (1 - NV7)
+COMPOUND_FE_NV = 1 - (1 - NV4_FE_VOID) * (1 - NV7)
+FE_NV_ENHANCEMENT = COMPOUND_FE_NV / COMPOUND_STD_NV  # ≈ 4.55× — gap233 canonical
 
 # Cosmology constants (gap102, gap174, gap78, gap81)
 H0 = 67.29
@@ -323,8 +331,15 @@ phi_void_newtonian = -(4 * np.pi / 3) * G * RHO_M * DELTA_VOID * R_VOID_M**2
 phi_over_c2_newtonian = abs(phi_void_newtonian / C_SI**2)
 tau_grav_newtonian_myr = phi_over_c2_newtonian * t_lookback * 1000
 
-# Term (2) gravitational dilation — MOND/Fe-NV CORRECTED (gap233's 4.55×)
-tau_grav_mond_myr = tau_grav_newtonian_myr * FE_NV_ENHANCEMENT
+# Term (2) gravitational dilation — MOND/Fe-NV CORRECTED
+# A/B compare: gap233 canonical (compound NV with d=7 observer) vs raw NV ratio.
+# Both come from the same Fe-NV physics; differ only by the d=7 observer
+# coupling. For an observable measurement (e.g. ISW), the compound applies;
+# for a local proper-time computation in the void interior, the raw ratio
+# applies. The A/B difference is small and irrelevant to the headline.
+tau_grav_compound_myr = tau_grav_newtonian_myr * FE_NV_ENHANCEMENT      # gap233 canonical
+tau_grav_raw_myr = tau_grav_newtonian_myr * FE_NV_RAW_RATIO             # alternative
+tau_grav_mond_myr = tau_grav_compound_myr                                # use canonical
 
 # Term (4) Θ_μν projection at z=0.22 — linear regime
 Z_KNEE = 1.0
@@ -338,9 +353,12 @@ print(f"  Term (1) cosmic age at z=0.22:     {t_at_void:.3f} Gyr")
 print(f"           cosmic age at z=0:         {t_now:.3f} Gyr")
 print(f"           lookback to z=0.22:        {t_lookback:.3f} Gyr")
 print()
-print("  Term (2) gravitational dilation in supervoid:")
-print(f"           Newtonian (naive):         {tau_grav_newtonian_myr:.2f} Myr")
-print(f"           Fe-NV corrected ({FE_NV_ENHANCEMENT:.2f}×):  {tau_grav_mond_myr:.2f} Myr")
+print("  Term (2) gravitational dilation in supervoid (A/B compare on Fe-NV):")
+print(f"           Newtonian (naive):                  {tau_grav_newtonian_myr:.3f} Myr")
+print(f"           A: gap233 compound ({FE_NV_ENHANCEMENT:.2f}×):       {tau_grav_compound_myr:.3f} Myr  ◀ CANONICAL")
+print(f"           B: raw NV ratio    ({FE_NV_RAW_RATIO:.2f}×):       {tau_grav_raw_myr:.3f} Myr")
+print(f"           A/B Δ on term (2): {abs(tau_grav_compound_myr - tau_grav_raw_myr):.3f} Myr "
+      f"(<{abs(tau_grav_compound_myr - tau_grav_raw_myr) / 1000 / 2.07 * 100:.2f}% of total Δτ)")
 print()
 print("  Term (3) ignition time difference (observationally anchored):")
 print(f"           supervoid t_ign (gap239 anchor, z=8.5): {t_at_jades_peak:.3f} Gyr")
@@ -359,10 +377,14 @@ print()
 test("Cosmic time at z=0.22 in plausible BRT-derived range",
      11.0 < t_at_void < 11.5,
      f"t(z=0.22) = {t_at_void:.3f} Gyr (Ω_m=5/16, Ω_Λ=11/16, H₀=67.29)")
-test("Term (2) MOND-corrected > Newtonian by Fe-NV factor",
+test("Term (2) MOND-corrected > Newtonian (gap233 canonical compound NV)",
      abs(tau_grav_mond_myr / tau_grav_newtonian_myr - FE_NV_ENHANCEMENT) < 0.01,
-     f"{tau_grav_mond_myr:.2f} Myr / {tau_grav_newtonian_myr:.2f} Myr = "
-     f"{FE_NV_ENHANCEMENT:.2f}× (gap233)")
+     f"{tau_grav_mond_myr:.3f} Myr / {tau_grav_newtonian_myr:.3f} Myr = "
+     f"{FE_NV_ENHANCEMENT:.2f}× (gap233 line 167)")
+test("A/B difference on term (2) is negligible vs total Δτ",
+     abs(tau_grav_compound_myr - tau_grav_raw_myr) / 1000 / 2.07 < 0.001,
+     f"{abs(tau_grav_compound_myr - tau_grav_raw_myr):.3f} Myr difference, "
+     f"<0.1% of total — Fe-NV choice does not affect headline")
 test("Δt_ignition is in the structural prediction range",
      1.5 < dt_ignition < 3.0,
      f"Δt_ign = {dt_ignition:.3f} Gyr (JADES z=8.5 → MD-SFH z=2.5)")
@@ -676,6 +698,14 @@ results = {
         "term_1_cosmic_time_at_z022_Gyr": round(t_at_void, 3),
         "term_2_grav_dilation_Newtonian_Myr": round(tau_grav_newtonian_myr, 3),
         "term_2_grav_dilation_FeNV_corrected_Myr": round(tau_grav_mond_myr, 3),
+        "term_2_AB_compare": {
+            "A_gap233_compound_NV_factor": round(FE_NV_ENHANCEMENT, 3),
+            "A_gap233_compound_Myr": round(tau_grav_compound_myr, 3),
+            "B_raw_NV_ratio_factor": round(FE_NV_RAW_RATIO, 3),
+            "B_raw_NV_ratio_Myr": round(tau_grav_raw_myr, 3),
+            "AB_difference_Myr": round(abs(tau_grav_compound_myr - tau_grav_raw_myr), 3),
+            "headline_robust": "A/B difference negligible vs term-3 Δt_ignition",
+        },
         "term_3_ignition_diff_Gyr": round(dt_ignition, 3),
         "term_4_theta_mu_nu_Myr": round(tau_theta_myr, 3),
     },
