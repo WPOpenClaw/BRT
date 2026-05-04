@@ -86,3 +86,4 @@
 {"gates":"1111","path":"docs/SOT/lcdm_mond_partition.md","prev":"6b9e5650bda641780282c6ff36df10d36502858c68d53806fc7b8ee446cd1dba","sha256":"65485be7bbedad9e893518662c07bafd1027276469dbc52819a6c4a92f5843c5","ts":"2026-05-04T15:57:52+00:00"}
 {"gates":"1111","path":"docs/SOT/truth_loop.md","prev":"258063343cdc6a499eafac311bc7adfdc8ddbd16c6e5270088522e5724f420eb","sha256":"3871113eb92bc89e3ae2bdcbe74b572ba1165ae9b4b55f30dc3b56971399a708","ts":"2026-05-04T15:59:24+00:00"}
 {"gates":"1111","path":"docs/SOT/orchestrator_engine.md","prev":"1774939c9137a35bb40f3d4469be9c8161643f3b77b2f90cd579dd3495b42628","sha256":"0ce2ce60409c2ef8ba67d0ac448a382c8f8e259da3c0255fe258fd542d9e1ae3","ts":"2026-05-04T16:00:52+00:00"}
+{"gates":"1111","path":"docs/SOT/bi_physics_skill_v21.md","prev":"5794e92b5c76c39ce148c0f46f8ac133b38569fb43004709f0bb76ae945505df","sha256":"56fa9e725f0961755460127281a7dbadb824e8c147f4fa64b57f9a1670191a39","ts":"2026-05-04T16:02:11+00:00"}
