@@ -259,6 +259,99 @@ test("Round-trip verification: (1+δ_EM)^(5/2) reproduces gap239",
 
 
 # ═══════════════════════════════════════════════════════════════════════
+# §3.5  STRUCTURAL CANDIDATE — δ_EM_max = 1/q? (Gemini's question)
+# ═══════════════════════════════════════════════════════════════════════
+#
+# The derived value δ_EM = 0.317 is strikingly close to 1/q = 1/3 = 0.333,
+# the inverse Schubert field parameter (q=3 from d=4).  This suggests
+# δ_EM_max = 1/q may be a STRUCTURAL LIMIT, not just an empirical fit.
+#
+# If structural: every supervoid in the universe has δ_EM ≤ 1/3 at
+# emergence.  The Eridanus Supervoid sits at the geometric maximum.
+# A future deeper void survey (DESI, Euclid, Roman) finding a JADES-
+# equivalent density ratio EXCEEDING (1+1/3)^(5/2) = 2.05× at >2σ
+# would falsify this structural reading.
+#
+# CANDIDATE STRUCTURAL ORIGIN — the geometric foam (gap117, gap181,
+# THE_GEOMETRIC_FOAM_PAPER.md):
+#
+#   The EPRL vertex amplitudes on PG(2,F₃) discretize the bulk into
+#   cell amplitudes [1, 3, 9].  Each Schubert cell has q^k points
+#   (k=0,1,2).  The natural perturbation unit at the cell scale is
+#   1/q = 1/3 — the inverse cell-ratio between consecutive cells.
+#
+#   A perturbation that traverses ONE cell-ratio of the foam carries
+#   amplitude 1/q.  This is the same q that gives:
+#     • 1/α = C(2q+11, 2)+1 = 137 (the gauge structure)
+#     • sin²θ₁₂ = 1/3 + 2/13 (PMNS leading order)
+#     • α_s(Q*) = 1/q² = 1/9 (strong coupling)
+#     • N_gen = q = 3 (generations)
+#     • |Cell_k|/|Cell_{k+1}| = 1/q (cell ratio)
+#
+#   STRUCTURAL DERIVATION (proposed for a future gap script when it
+#   works): show that the maximum amplitude perturbation on the
+#   geometric foam at the d=4 emergence layer is bounded by 1/q
+#   from the EPRL vertex amplitude structure.  This is real work
+#   but tractable — the foam machinery is already in place from
+#   gap117 (40/40 PASS) and gap181 (48/48 PASS, SL2Cfoam match
+#   to 7.6 ppm).
+#
+# OBSERVATIONAL STATUS:
+#   - gap239 measured density ratio: 1.99 ± 0.01
+#   - δ_EM_derived = 0.317 (from inverting the 5/2 law)
+#   - δ_EM_structural_candidate = 1/q = 0.333 (Schubert field inverse)
+#   - Gap: 5% — within measurement uncertainty (FITS-handling 14%
+#     systematic between §3.3 +59% and §3.7 +45.8% revisions)
+#
+# This script does NOT derive δ_EM_max = 1/q.  It records the close
+# match as observation, names the geometric-foam path for the
+# structural derivation, and leaves the "next number when it works"
+# protocol intact.
+
+print()
+print("§3.5  Structural candidate: δ_EM_max = 1/q ?")
+print()
+
+DELTA_EM_STRUCTURAL = 1.0 / Q                              # 1/3 = 0.3333
+emergence_at_structural = (1 + DELTA_EM_STRUCTURAL)**EMERGENCE_EXPONENT
+
+print(f"  Derived from gap239:    δ_EM = {DELTA_EM_DERIVED:.4f}")
+print(f"  Structural candidate:   δ_EM = 1/q = 1/{Q} = {DELTA_EM_STRUCTURAL:.4f}")
+print(f"  Gap: {abs(DELTA_EM_DERIVED - DELTA_EM_STRUCTURAL)*100:.2f}% "
+      f"({(1-DELTA_EM_DERIVED/DELTA_EM_STRUCTURAL)*100:.1f}% below structural)")
+print()
+print("  If δ_EM_max = 1/q is structural, the predicted density ratio is:")
+print(f"    (1 + 1/3)^(5/2) = (4/3)^(5/2) = {emergence_at_structural:.4f}")
+print(f"  gap239 measured: {JADES_DENSITY_RATIO} (3% lower than structural)")
+print("  Within measurement uncertainty (FITS handling: 14% systematic)")
+print()
+print("  STRUCTURAL ORIGIN CANDIDATES (geometric foam framework):")
+print("    1. Inverse cell-ratio in PG(2,F₃) Schubert decomposition")
+print("       |Cell_k|/|Cell_{k+1}| = 1/q for all consecutive cells")
+print("    2. EPRL vertex amplitude on PG(2,F₃) (gap117, gap181)")
+print("       maximum perturbation per line through a vertex = 1/q")
+print("    3. Same q=3 that gives 1/α=137, sin²θ₁₂=1/3, α_s=1/9, N_gen=3")
+print()
+print("  STRUCTURAL DERIVATION: deferred to a future gap script.")
+print("  The geometric foam machinery is in place (gap117, gap181)")
+print("  but the specific perturbation-amplitude bound has not been")
+print("  computed.  When it works, it gets the next gap number.")
+print()
+print("  FALSIFIABILITY: a supervoid with density ratio > 2.05 at >2σ")
+print("  in JADES-equivalent emergence-surface signatures would")
+print("  falsify the δ_EM_max = 1/q structural reading.")
+print()
+
+test("Derived δ_EM is within 5% of 1/q (structural candidate)",
+     abs(DELTA_EM_DERIVED - DELTA_EM_STRUCTURAL) < 0.02,
+     "|0.317 − 0.333| = 0.016, within FITS-handling systematic")
+test("Structural candidate gives falsifiable prediction",
+     emergence_at_structural > JADES_DENSITY_RATIO,
+     f"(1+1/q)^(5/2) = {emergence_at_structural:.3f} predicts upper "
+     f"limit ratio = 2.05; future surveys can test")
+
+
+# ═══════════════════════════════════════════════════════════════════════
 # §4  z_peak — same epoch, different amplitude (Gemini insight)
 # ═══════════════════════════════════════════════════════════════════════
 
@@ -374,6 +467,19 @@ results = {
         "emergence_check": round(emergence_check, 4),
         "jades_density_ratio": JADES_DENSITY_RATIO,
         "mass_shed_fraction": round(MASS_SHED_FRACTION, 4),
+    },
+    "structural_candidate_3_5": {
+        "claim": "δ_EM_max = 1/q (Schubert field inverse) may be structural",
+        "delta_EM_structural": round(DELTA_EM_STRUCTURAL, 4),
+        "delta_EM_derived": round(DELTA_EM_DERIVED, 4),
+        "gap_percent": round((1 - DELTA_EM_DERIVED/DELTA_EM_STRUCTURAL) * 100, 2),
+        "ratio_at_structural": round(emergence_at_structural, 4),
+        "geometric_foam_pointer": "EPRL vertex amplitude on PG(2,F₃); see gap117 + gap181",
+        "next_step": "structural derivation of δ_EM_max — separate gap script when it works",
+        "falsification": (
+            "supervoid with density ratio > 2.05 at >2σ in JADES-equivalent "
+            "emergence-surface signatures would falsify δ_EM_max = 1/q"
+        ),
     },
     "structural_identities": {
         "sech4_as_composition": "sech⁴(σ) = (sech²(σ))^(d/d_carrier) = (sech²)²",

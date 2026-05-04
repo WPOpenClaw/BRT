@@ -3,8 +3,8 @@
   "domain": "cosmology + bounded oscillator + \u03c3 evolution + dead-BH",
   "status": "DERIVED for mechanism; EXPLORATORY for \u03b4_EM\u2192\u03b4_matter mapping",
   "tests": {
-    "total": 9,
-    "passed": 9,
+    "total": 11,
+    "passed": 11,
     "failed": 0
   },
   "key_results": {
@@ -15,6 +15,16 @@
     "emergence_check": 1.99,
     "jades_density_ratio": 1.99,
     "mass_shed_fraction": 0.4684
+  },
+  "structural_candidate_3_5": {
+    "claim": "\u03b4_EM_max = 1/q (Schubert field inverse) may be structural",
+    "delta_EM_structural": 0.3333,
+    "delta_EM_derived": 0.3169,
+    "gap_percent": 4.94,
+    "ratio_at_structural": 2.0528,
+    "geometric_foam_pointer": "EPRL vertex amplitude on PG(2,F\u2083); see gap117 + gap181",
+    "next_step": "structural derivation of \u03b4_EM_max \u2014 separate gap script when it works",
+    "falsification": "supervoid with density ratio > 2.05 at >2\u03c3 in JADES-equivalent emergence-surface signatures would falsify \u03b4_EM_max = 1/q"
   },
   "structural_identities": {
     "sech4_as_composition": "sech\u2074(\u03c3) = (sech\u00b2(\u03c3))^(d/d_carrier) = (sech\u00b2)\u00b2",
