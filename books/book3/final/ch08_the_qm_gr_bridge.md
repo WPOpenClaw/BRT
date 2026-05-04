@@ -614,7 +614,36 @@ disaster; BRT identifies ZPE as the saturated bounded-oscillator
 residual at the matter/antimatter projection surface. There are
 no unbounded modes to sum. Λ, ZPE, and the EM-barrier are three
 names for one geometric object: the sech²→0 limit of the
-bounded oscillator at the emergence event.
+bounded oscillator at the d=2 projection surface.
+
+This is not a one-off. It is the canonical instance of a more
+general structural theorem of the dimension tower:
+
+> **d=2 carrier triplet theorem.** Every "three names for one
+> object" triplet in BRT has the d=2 carrier as its unifier.
+> d=4 splits into Pascal states (fails singleton); d=7 splits
+> into observer populations (fails singleton); d=11 is the
+> transient act (fails multi-faced). Only d=2 — the mediator —
+> can be one object with many faces, because it is the one
+> dimension whose job is to propagate *between* everything else.
+
+Six verified instances: ZPE/Λ/EM-barrier (this section), three
+classes of infinity (UV/curvature/Λ all dissolved by tanh/sech²,
+the d=2 oscillator family), Cold Spot triplet (ΔT/density/C₂
+all carrying d_carrier=2 explicitly, Chapter 9), photon as
+carrier (wave/particle/U(1) gauge boson, the textbook case),
+σ as rapidity (rapidity/scalar/projection, Chapter 2), and
+polarisation reconciliation (2 helicities + 1 residual = 3 d=2
+states, Chapter 12 §5). Four counter-examples (Pascal/tanh/Gödel,
+the Hubble factor 143/2048 × 4/3, the dimensional ladder
+NV(2)/NV(4)/NV(7), the four-pass tetrad E/U/N/C) are *not* one-
+object triplets and the theorem correctly excludes them.
+
+The full statement, geometric proof, and catalog are in
+[`docs/SOT/d2_carrier_triplet_theorem.md`](../docs/SOT/d2_carrier_triplet_theorem.md).
+The diagnostic value is one line: if you observe "X / Y / Z are
+the same thing" anywhere in BRT, it is the photon shell wearing
+three hats.
 
 The explicit regulator is the sech⁴ kinetic term in the BRT
 Lagrangian (Chapter 2 §3, gap85, gap88):

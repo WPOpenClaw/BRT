@@ -138,6 +138,7 @@ is the upper bound for any d=4-only mechanism.
 
 ## 5. Cross-references
 
+- [`SOT/d2_carrier_triplet_theorem.md`](./d2_carrier_triplet_theorem.md) — σ₈ is the matter-side projection of the same NV(d=4) machinery the carrier mediates; the residual d=2 amplification candidate (named in §6 below) is a carrier-triplet hypothesis
 - [`SOT/hubble_tension.md`](./hubble_tension.md) — same NV(d=4) machinery, with d=2 carrier amplification added
 - [`SOT/dimension_tower.md`](./dimension_tower.md) — for NV(d=4) = 15/16 in the full hierarchy [2, 4, 7, 11]
 - [`SOT/lcdm_mond_partition.md`](./lcdm_mond_partition.md) — the cosmological-vs-galactic projection that frames why σ₈ has a local-vs-global character at all

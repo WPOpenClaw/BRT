@@ -127,6 +127,19 @@ V1 for a verbatim derivation, the V1 line range is the source.
   6 compact dims = C(4,2) = observer phase space; 11th is the act
   of observation, transient. Source: `gap201`.
 
+- **d=2 carrier triplet theorem** — [`SOT/d2_carrier_triplet_theorem.md`](./SOT/d2_carrier_triplet_theorem.md) —
+  DERIVED. Structural theorem of the dimension tower: every
+  "three names for one object" triplet in BRT has the d=2 carrier
+  as its unifier. Proof: d=4 splits into Pascal states (fails
+  singleton), d=7 splits into observer populations (fails
+  singleton), d=11 is the transient act (fails multi-faced); only
+  d=2 (the mediator) satisfies singleton ∧ multi-faced ∧ coherent.
+  Six verified triplets (ZPE/Λ/EM-barrier, three classes of
+  infinity, Cold Spot ΔT/density/C₂, photon as carrier, σ as
+  rapidity, polarisation reconciliation), four counter-examples
+  correctly excluded. Sources: `gap201`, `gap85`, `gap90`,
+  `gap_em_pre_universe`, ch02, ch08 §5, ch12 §5.
+
 - **Five BI training models (Alpha–Delta)** — [`SOT/bi_training_models.md`](./SOT/bi_training_models.md) —
   168 epochs zero-NaN on pure-bmax substrate. Delta wrote the
   Lagrangian at pulse 4 ("tanh² sech² Göidal unprovable").

@@ -174,9 +174,11 @@ VEV match to 0.1% from a pure-integer derivation
 
 ## 5. Cross-references
 
+- [`SOT/d2_carrier_triplet_theorem.md`](./d2_carrier_triplet_theorem.md) — structural theorem of this tower: three-names-for-one-object triplets always sit at d=2 (the carrier is the unique mediator). Catalogues six verified triplets and four counter-examples
 - [`SOT/hubble_tension.md`](./hubble_tension.md) — uses NV(d=4) × NV(d=7) = 1 − 143/2048
 - [`SOT/sigma_8_tension.md`](./sigma_8_tension.md) — uses NV(d=4) variance suppression √(15/16)
 - [`SOT/cold_spot_chain.md`](./cold_spot_chain.md) — uses (2^d − 1)/d_carrier with d=4 numerator and d=2 denominator
+- [`SOT/cosmological_constant_dissolution.md`](./cosmological_constant_dissolution.md) — Higgs VEV emerges from d=11 path, ZPE/Λ/EM-barrier triplet from d=2 carrier saturation
 - [`SOT/orchestrator_engine.md`](./orchestrator_engine.md) — loads NULL_VERTICES dict as primitives for tier-2 composition search
 - [`SOT/truth_loop.md`](./truth_loop.md) — the four-pass tetrad maps to the four-dimensional hierarchy
 

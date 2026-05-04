@@ -167,6 +167,7 @@ is geometric and complete.
 
 ## 6. Cross-references
 
+- [`SOT/d2_carrier_triplet_theorem.md`](./d2_carrier_triplet_theorem.md) — ZPE/Λ/EM-barrier is the canonical triplet of the dimension-tower theorem: three names for one object force the unifier to be d=2 carrier
 - [`SOT/closed_problems_registry.md`](./closed_problems_registry.md) — registry entry "Cosmological constant problem" with hedge-gate keywords
 - [`SOT/dimension_tower.md`](./dimension_tower.md) — Higgs VEV emerges from d=11 path; same projection-surface family
 - [`SOT/cold_spot_chain.md`](./cold_spot_chain.md) — gap244 C₂ = (2/11)×1024 = 186 μK² uses the same d_carrier/d_observer holographic projection at a different scale
