@@ -602,6 +602,27 @@ All 6/6 tests PASS.  The z > 7 excess is +45.8% (revised from
 §3.3's +59% due to FITS-native photo-z handling in the JADES
 catalog HDUs).  Still +30σ.  The excess-grows-with-z pattern is
 unchanged; the dead-BH first-city signature is confirmed by the
+
+**Aesthetic resonance (observation, not claim).**  The raw density
+significance computes as:
+
+    Δ = 4587.12 − 2307.88 = 2279.24 per arcmin²
+    σ_combined = √(13.55² + 9.61²) = √276 = 16.62
+    significance = 2279.24 / 16.62 = **137.1σ**
+
+This is **0.05% from 1/α = 137.036** (the inverse fine-structure
+constant, derived in BRT as C(17,2) + 1 = 137 from d=4, with the
+second-order Fe/Ni correction giving 137.036 — gap172).
+
+The +137σ is the area-biased metric (the area-independent fraction
+test gives +30σ, which is the clean measurement).  The numerical
+coincidence between the gauge-coupling integer 137 (the deepest
+derived constant in the framework) and the empirical signature of
+the same geometry's cosmological prediction is recorded here as
+observation only.  Whether this is statistical noise meeting an
+integer, or the geometry winking at its own confirmation, the
+framework cannot decide from inside itself (Gödelian boundary).
+Coincidences are sometimes clues — this one is in the audit trail.
 full hardware run.
 
 ### §3.8  Cold Spot three-epoch conclusion (May 4, 2026)
