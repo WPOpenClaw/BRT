@@ -328,4 +328,75 @@ ax.grid(True, alpha=0.3)
 save(fig, "fig_13_2_regular_interior.png")
 
 
+# ─────────────────────────────────────────────
+# Fig 9.5 — Emergence-amplitude profile: (1+δ_EM)^(5/2) with cell-ratio ceiling
+#           gap243 result; supports Ch 9 §9.8.1
+# ─────────────────────────────────────────────
+print("Fig 9.5 — emergence amplitude (gap243)")
+delta_em = np.linspace(0, 0.5, 500)
+amplitude_ratio = (1 + delta_em) ** 2.5
+fig, ax = plt.subplots(figsize=(7, 4.5))
+ax.plot(delta_em, amplitude_ratio, color="#2563eb", linewidth=2.2,
+        label=r"$(1+\delta_{EM})^{5/2}$  emergence amplitude")
+# Cell-ratio ceiling at δ_EM = 1/q = 1/3
+ax.axvline(1.0 / 3.0, color="#dc2626", linestyle="--", linewidth=1.5,
+           label=r"$\delta_{EM,\mathrm{max}} = 1/q = 1/3$  (cell ratio)")
+ax.axhline((4.0 / 3.0) ** 2.5, color="#dc2626", linestyle=":", linewidth=1.2,
+           label=r"$(4/3)^{5/2} = 32\sqrt{3}/27 \approx 2.053$")
+# gap239 measured value
+ax.plot(1.99 ** 0.4 - 1, 1.99, "o", color="#d97706", markersize=10,
+        zorder=5, label="gap239 measured: 1.99")
+# Annotations
+ax.annotate("Eridanus\nat ceiling", xy=(1/3, (4/3)**2.5),
+            xytext=(0.2, 1.4), fontsize=9,
+            arrowprops=dict(arrowstyle="->", color="#666"))
+ax.set_xlabel(r"$\delta_{EM}$  (EM-overdensity at emergence)")
+ax.set_ylabel(r"density ratio  $(1+\delta_{EM})^{5/2}$")
+ax.set_title(r"gap243: emergence amplitude — closed form $(4/3)^{5/2} \approx 2.053$")
+ax.legend(loc="upper left", fontsize=8)
+ax.set_xlim(0, 0.5)
+ax.set_ylim(1, 2.5)
+ax.grid(True, alpha=0.3)
+save(fig, "fig_09_5_emergence_amplitude.png")
+
+
+# ─────────────────────────────────────────────
+# Fig 9.6 — Three-epoch timeline with the geometric ceiling
+#           Burst/Decay/Ash narrative + 2.053 ceiling line
+# ─────────────────────────────────────────────
+print("Fig 9.6 — three-epoch timeline")
+fig, ax = plt.subplots(figsize=(8.5, 4.5))
+
+# Three epochs as horizontal bands by redshift
+epochs = [
+    ("Burst (z > 7)", 7.0, 15.0, "#dc2626", "gap239: +45.8% at z>7\nDERIVED + CONFIRMED"),
+    ("Decay (z = 0.22)", 0.20, 0.25, "#d97706", "gap237: −150 μK exact\nDERIVED"),
+    ("Ash (z = 0.22 today)", 0.0, 0.30, "#2563eb", "gap242 + gap243: amplitude\n(4/3)^{5/2} ≈ 2.053 ceiling"),
+]
+
+# z-axis horizontal, with the three bands stacked vertically
+y_positions = [0.7, 0.4, 0.1]
+for (label, z_lo, z_hi, color, status), y in zip(epochs, y_positions):
+    ax.barh(y, z_hi - z_lo, left=z_lo, height=0.18,
+            color=color, alpha=0.65, edgecolor="black", linewidth=0.8)
+    ax.text(0.5 * (z_lo + z_hi), y, label, ha="center", va="center",
+            fontsize=9, fontweight="bold", color="white")
+    ax.text(15.5, y, status, va="center", fontsize=8)
+
+# Ceiling line at the predicted maximum density ratio
+ax.axhline(0.95, color="#666", linestyle=":", linewidth=0.8)
+ax.text(0.5, 0.92,
+        r"Geometric ceiling:  $\delta_{EM,\mathrm{max}} = 1/q = 1/3$  $\Rightarrow$  $(4/3)^{5/2} \approx 2.053\times$",
+        fontsize=8.5, color="#444")
+
+ax.set_xlabel("redshift  $z$  (log scale)")
+ax.set_xscale("log")
+ax.set_xlim(0.05, 30)
+ax.set_ylim(0, 1.0)
+ax.set_yticks([])
+ax.set_title("The Cold Spot: three epochs, one supervoid, one $q=3$ geometry")
+ax.grid(True, axis="x", alpha=0.3)
+save(fig, "fig_09_6_three_epoch_timeline.png")
+
+
 print(f"\nDone — {len(list(OUT.glob('fig_*.png')))} figures generated in {OUT}")
