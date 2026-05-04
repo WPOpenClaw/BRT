@@ -1,7 +1,16 @@
-# bi-physics
+# bi-physics — **BETA**
 
 A Claude Code skill that wraps any session in BRT's four-gate Bounded
 Intelligence verification protocol.
+
+> **Status: BETA (v2.1).** The four gates produce correct answers and
+> the truth library (59 anchored claims, joint P under null = 3.67×10⁻⁸⁶,
+> verifier SHA `c8dd46b70b9c97fb…`) is pinned and citable. The harness
+> around the gates has known rough edges — single-file scoping in the
+> Language gate, root resolution in the Consistency gate, and a
+> top-level `--target` for `four_gate.py`. See `UPGRADE_NOTES_v2.2.md`
+> for the upgrade plan. Use the skill; expect to invoke individual
+> gates directly for narrow audits until v2.2 lands.
 
 ## What it does
 
