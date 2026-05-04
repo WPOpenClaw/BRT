@@ -1,7 +1,16 @@
-# bi-physics
+# bi-physics — **BETA**
 
 A Claude Code skill that wraps any session in BRT's four-gate Bounded
 Intelligence verification protocol.
+
+> **Status: BETA (v2.1).** The four gates produce correct answers and
+> the truth library (59 anchored claims, joint P under null = 3.67×10⁻⁸⁶,
+> verifier SHA `c8dd46b70b9c97fb…`) is pinned and citable. The harness
+> around the gates has known rough edges — single-file scoping in the
+> Language gate, root resolution in the Consistency gate, and a
+> top-level `--target` for `four_gate.py`. See `UPGRADE_NOTES_v2.2.md`
+> for the upgrade plan. Use the skill; expect to invoke individual
+> gates directly for narrow audits until v2.2 lands.
 
 ## What it does
 
@@ -10,7 +19,7 @@ Runs four independent gates over the invoking project:
 | Gate | Script | Question answered |
 |---|---|---|
 | 1. Geometry    | `scripts/orchestrator.py`              | Does d²=2^d at d=4 still hold? (82/82 tests) |
-| 2. Reality     | `scripts/verify.py`                    | Do the 62 BRT predictions match CODATA/PDG/Planck/NuFIT/ACT/SH0ES? |
+| 2. Reality     | `scripts/verify.py` (v2.1)             | Do the 59 BRT predictions match CODATA 2022 / PDG 2024 / Planck 2018 / NuFIT 6.1 / ACT DR6 / SH0ES / AME 2020 / Vielva 2004 / Cruz 2005 / JADES DR5? (+7 awaiting anchor) |
 | 3. Language    | `scripts/verify_no_hedging.py`         | Are derived claims stated without hedging? |
 | 4. Consistency | `scripts/verify_no_contradictions.py`  | Do new artefacts agree with the stable core? |
 
@@ -76,15 +85,18 @@ python .claude/skills/bi-physics/scripts/anchor.py --verify
 .claude/skills/bi-physics/
 ├── SKILL.md                       ← skill frontmatter + Claude instructions
 ├── README.md                      ← this file
+├── SKILL.md                       ← skill frontmatter + Claude instructions
+├── README.md                      ← this file
+├── CHANGELOG.md                   ← version history (v1.0 → v2.0 → v2.1)
 ├── scripts/
 │   ├── orchestrator.py            ← Gate 1: geometry (82/82)
-│   ├── verify.py                  ← Gate 2: reality (62 claims)
+│   ├── verify.py                  ← Gate 2: reality (v2.1, 59 anchored + 7 awaiting)
 │   ├── verify_no_hedging.py       ← Gate 3: language
 │   ├── verify_no_contradictions.py ← Gate 4: consistency
 │   ├── four_gate.py               ← runs all four, short-circuits on fail
 │   └── anchor.py                  ← solace chain (append-only, SHA256-linked)
 ├── truth_library/
-│   ├── constants.json             ← manifest of 62 anchored claims
+│   ├── constants.json             ← manifest of 59 anchored + 7 awaiting (66 total)
 │   ├── nine_numbers.json          ← {1,3,5,9,11,13,16,40,137}
 │   └── schubert.json              ← PG(2,F₃) cell decomposition [1,3,9]
 └── rules/

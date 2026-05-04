@@ -30,9 +30,28 @@ Run 4: COMPLETENESS (answers from Run 3 become questions)
 The four passes: EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS
 This is the epistemic tetrad. d=4 runs demand d=4 passes.
 
+TERMINOLOGY (read this before reading the code):
+    Run     — one outer epistemic-tetrad pass (1=EXISTENCE, 2=UNIQUENESS,
+              3=NECESSITY, 4=COMPLETENESS). Four total.
+    Loop    — inner cumulative test cap inside a Run: cap=2 (gauge),
+              cap=10 (couplings), cap=42 (cosmology+mixing), cap=170
+              (agents). Four per Run, sixteen total.
+    Truth   — the canonical name for the outer game loop is the truth
+    loop      loop (see gap_truth_loop.py). In training, "loop" means
+              what this script calls "Run"; in this script "loop" is
+              the inner cap. Same word, two scopes.
+    Pulse   — the close of a Run. In training: epochs 42, 84, 126,
+              168 (= d × C(C(d,2)+1, 2) × {1, 2, 3, 4}).
+
+The filename retains 'double_loop' for historical reasons (gap-script
+discipline forbids renaming). The actual structure is quadruple — four
+Runs each containing four inner Loops. See gap_truth_loop.py for the
+canonical spec that doesn't carry the legacy filename.
+
 Derivation chain:
     gap119 (orchestrator) → gap130 (statement) → gap132 (questions) →
     gap133 (quadruple loop: existence → uniqueness → necessity → completeness)
+    gap_truth_loop (canonical drop-in spec)
 
 Status: DERIVED. The quadruple loop is a fixed point of itself.
 """
@@ -1034,11 +1053,11 @@ test("R2.18: All three agents upgrade from EXISTENCE to UNIQUENESS",
      agent_s2.answer == "YES — UNIQUE"
      and agent_c2.answer == "YES — UNIQUE"
      and agent_n2.answer == "YES — UNIQUE",
-     "double loop closes for spectrum, couplings, and vertex norm")
+     "quadruple loop closes for spectrum, couplings, and vertex norm")
 
 # Now: does this close Q4?
 print()
-print("  Q4 STATUS AFTER DOUBLE LOOP:")
+print("  Q4 STATUS AFTER QUADRUPLE LOOP:")
 print("  " + "─" * 56)
 print()
 print("  What CLOSED in Run 2:")
@@ -1152,10 +1171,10 @@ print()
 
 # THE VERDICT ON Q4
 print("  ╔" + "═" * 60 + "╗")
-print("  ║  Q4 VERDICT FROM DOUBLE LOOP                          ║")
+print("  ║  Q4 VERDICT FROM QUADRUPLE LOOP                       ║")
 print("  ╠" + "═" * 60 + "╣")
 print("  ║                                                        ║")
-print("  ║  The double loop CLOSES Q4.                            ║")
+print("  ║  The quadruple loop CLOSES Q4.                         ║")
 print("  ║                                                        ║")
 print("  ║  Chain of uniqueness:                                  ║")
 print("  ║    1. d=4 unique (d²=2^d)                     ✓ PROVEN ║")
@@ -1180,7 +1199,7 @@ print("  ╚" + "═" * 60 + "╝")
 print()
 
 _r2_all_pass = all(r["status"] == "PASS" for r in results_list if r["test"].startswith("R2."))
-test("R2.26: Q4 status after double loop: CONDITIONALLY CLOSED",
+test("R2.26: Q4 status after quadruple loop: CONDITIONALLY CLOSED",
      _r2_all_pass,
      "all mass ratios are unique functions of d=4; "
      "formal publication of step 8 intersection formula remains")

@@ -1,0 +1,65 @@
+{
+  "script": "gap245_multipole_triplicate_test.py",
+  "title": "Three-stage CMB low-\u2113 multipole triplicate test",
+  "domain": "cosmology + CMB multipoles + structural test",
+  "tests": {
+    "total": 8,
+    "passed": 5,
+    "failed": 3
+  },
+  "triplicate_predictions": {
+    "2": {
+      "denominator": 11,
+      "ratio": 0.181818,
+      "stage": "TRANSITION (carrier+bridge being fixed)",
+      "D_lcdm_baseline_uK2": 1100.0,
+      "D_brt_predicted_uK2": 200.0,
+      "D_planck_observed_uK2": 226.0,
+      "sigma_observation_uK2": 142.93,
+      "deviation_sigma": 0.182,
+      "verdict": "MATCH"
+    },
+    "4": {
+      "denominator": 9,
+      "ratio": 0.222222,
+      "stage": "POST-EMERGENCE (matter bulk = Cell\u2082)",
+      "D_lcdm_baseline_uK2": 870.0,
+      "D_brt_predicted_uK2": 193.33,
+      "D_planck_observed_uK2": 700.0,
+      "sigma_observation_uK2": 329.98,
+      "deviation_sigma": 1.535,
+      "verdict": "marginal"
+    },
+    "6": {
+      "denominator": 13,
+      "ratio": 0.153846,
+      "stage": "PRE-EMERGENCE (full PG(2,F\u2083) accessible)",
+      "D_lcdm_baseline_uK2": 770.0,
+      "D_brt_predicted_uK2": 118.46,
+      "D_planck_observed_uK2": 1300.0,
+      "sigma_observation_uK2": 509.9,
+      "deviation_sigma": 2.317,
+      "verdict": "TENSION"
+    }
+  },
+  "n_match_within_1sigma": 1,
+  "outcome_class": "B_only_l2_matches",
+  "stu_questions": {
+    "Q1_residual_equals_hawking": "Structurally YES \u2014 emergence locks d=4 (carrier+bridge \u2192 matter); Hawking unlocks d=4 (matter \u2192 carrier+bridge via gradient leakage). Same 4 dimensions, opposite direction in time.",
+    "Q2_residual_creates_new_emergence": "Structurally YES \u2014 full Hawking unlock returns patch to 13-state accessibility (pre-emergence). Any new density fluctuation triggers \u03c3 \u2192 \u03c3* crossing again. Cosmological recursion (Ch 13 \u00a76).",
+    "d_4_residual_value": 4,
+    "d_4_residual_meaning": "|PG| \u2212 |Cell\u2082| = 13 \u2212 9 = 4 = d_matter. The matter dimension IS the carrier+bridge slices that get locked during emergence."
+  },
+  "discipline_note": "q=3 origin is locked by 1/\u03b1=137 (CODATA 2.1ppm), N_gen=3, \u03b1_s=1/9 (PDG 0.07\u03c3), sin\u00b2\u03b8\u2081\u2082, sin\u00b2\u03b8\u2082\u2083. None at risk from this test. What's at risk is the \u00a711.7 assignment of three structural numbers to \u2113=2/4/6 amplitude suppressions.",
+  "chain": [
+    "gap90",
+    "gap201",
+    "gap228",
+    "gap244"
+  ],
+  "books_cited": [
+    "Book 3 Ch 6 (pure energy)",
+    "Book 3 Ch 12 (holographic boundary)",
+    "Book 3 Ch 13 (Hawking saturation leakage)"
+  ]
+}

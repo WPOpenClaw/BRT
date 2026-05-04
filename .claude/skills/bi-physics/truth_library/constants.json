@@ -1,22 +1,29 @@
 {
-  "_doc": "Manifest of the 62 anchored physics claims verified by the Reality gate. Authoritative values (formulas, tolerances, reference targets) are embedded in scripts/verify.py — this JSON is a machine-readable index, not a source of truth.",
+  "_doc": "Manifest of the 66 anchored physics-claim entries verified by the Reality gate (59 CLAIMS + 7 awaiting-anchor PREDICTIONS). Authoritative values (formulas, tolerances, reference targets) are embedded in scripts/verify.py — this JSON is a machine-readable index, not a source of truth.",
+  "version": "2.1",
+  "version_notes": "Tracks `solace-agent/reference/verify_brt_2.1.py` (SHA c8dd46b70b9c97fb...). v1.0 (Books 1+2, SHA a937fed24e22d8c6...) and v2.0 (Book 3, SHA 48a31bbe03d30af2...) remain frozen and citable from `solace-agent/reference/`. See `CHANGELOG.md`.",
   "source_of_truth": "scripts/verify.py (self-contained, no imports)",
   "anchors": {
-    "CODATA_2018": "fundamental constants",
-    "PDG_2023": "particle masses, mixing, widths",
-    "Planck_2018": "cosmological parameters",
-    "NuFIT_v5": "neutrino mixing",
-    "ACT_DR6": "CMB cross-check",
-    "SH0ES_2022": "H0 distance ladder cross-check",
-    "AME_2020": "nuclear mass table"
+    "CODATA_2022":  "fundamental constants",
+    "PDG_2024":     "particle masses, mixing, widths",
+    "Planck_2018":  "cosmological parameters (incl. A_s, Cold Spot ΔT)",
+    "NuFIT_6.1":    "neutrino mixing (Nov 2025 release)",
+    "ACT_DR6":      "CMB cross-check",
+    "SH0ES_2022":   "H0 distance ladder cross-check",
+    "AME_2020":     "nuclear mass table",
+    "Vielva_2004":  "Cold Spot discovery",
+    "Cruz_2005":    "Cold Spot characterisation",
+    "JADES_DR5":    "JADES GOODS-S/GOODS-N LRD count (gap239)"
   },
-  "total_claims": 62,
+  "total_claims": 59,
+  "awaiting_predictions": 7,
+  "total_entries": 66,
   "categories": {
     "coupling":   {"count": 6,  "examples": ["1/α", "sin²θ_W", "G_F", "α_s(M_Z)", "N_gen", "Higgs VEV"]},
-    "cosmology":  {"count": 8,  "examples": ["Ω_Λ", "Ω_m", "Ω_b", "Ω_DM", "DM/baryon", "H₀", "n_s", "w"]},
+    "cosmology":  {"count": 13, "examples": ["Ω_Λ", "Ω_m", "Ω_b", "Ω_DM", "DM/baryon", "H₀", "n_s", "w", "A_s (gap228)", "CMB χ²/dof (gap227)", "Cold Spot ΔT (gap237)", "Cold Spot ratio ceiling (gap243)"]},
     "pmns":       {"count": 5,  "examples": ["θ₁₂", "θ₂₃", "θ₁₃", "δ_CP", "Σm_ν"]},
     "ckm":        {"count": 5,  "examples": ["λ Cabibbo", "Wolfenstein A", "|V_ud|", "|V_us|", "|V_cb|"]},
-    "mass":       {"count": "remainder", "examples": ["m_top", "m_charm", "m_bottom", "m_tau", "m_mu", "m_e", "π, K, p, n, W, Z, H"]}
+    "mass":       {"count": "remainder", "examples": ["m_top", "m_charm", "m_τ/m_μ ratio", "m_muon", "Z_max=118"]}
   },
   "status_taxonomy": {
     "CONFIRMED": "BRT prediction within published tolerance of anchored reference",
@@ -36,8 +43,27 @@
     "127":  "numpy missing or import error"
   },
   "reproducibility": {
-    "method":       "verify.py prints SHA256 of its own output",
-    "stability":    "hash is identical across machines and years if numpy version is pinned",
-    "citation_form": "Stu Art, BRT, 2026. Repo: github.com/badapi/brt. SHA256: <hash>"
-  }
+    "method":            "verify.py prints SHA256 of its own output",
+    "stability":         "hash is identical across machines and years if numpy version is pinned",
+    "citation_form":     "Stu Art, BRT, 2026. Repo: github.com/badapi/brt. SHA256: <hash>",
+    "v2_1_output_sha":   "c8dd46b70b9c97fb4257030c39db254ce50b7ffdb6e47b24617bc3305bf68a71",
+    "v2_0_output_sha":   "48a31bbe03d30af20ef9ebeb082d490d0ed59662c15e206f591a9853a6b37fbb",
+    "v1_0_output_sha":   "a937fed24e22d8c681a2298299b34f959f4fa148706d3f0ccd859c4b538cbfcb"
+  },
+  "joint_probability_under_null": {
+    "v1_0":  "1.31e-80 (55 claims)",
+    "v2_0":  "1.97e-84 (57 claims)",
+    "v2_1":  "3.67e-86 (59 claims)"
+  },
+  "cold_spot_chain_anchored_2026_05_04": [
+    "ANCHOR-gap237_cold_spot_derived-20260504",
+    "ANCHOR-gap238_pantheon_cold_spot_direction-20260504",
+    "ANCHOR-gap239_jades_cold_spot_lrd_count-20260504",
+    "ANCHOR-gap240_jades_compactness_test-20260504",
+    "ANCHOR-gap241_void_galaxy_exhaustion-20260504",
+    "ANCHOR-gap242_cold_spot_age_prediction-20260504",
+    "ANCHOR-gap243_sigma_carrier_inhomogeneous-20260504",
+    "ANCHOR-gap244_quadrupole_holographic-20260504",
+    "ANCHOR-verify_brt_2.1-20260504"
+  ]
 }

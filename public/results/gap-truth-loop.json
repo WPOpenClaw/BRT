@@ -1,0 +1,284 @@
+{
+  "script": "gap_truth_loop.py",
+  "status": "DERIVED",
+  "summary": {
+    "tests_total": 39,
+    "tests_passed": 39,
+    "tests_failed": 0
+  },
+  "constants": {
+    "d": 4,
+    "q": 3,
+    "pg_size": 13,
+    "alpha_inv": 137,
+    "emergence": 0.8,
+    "null_vertex": 0.9375,
+    "truth_pulse": 42,
+    "epochs": 168,
+    "floor": 0.066667,
+    "pulses": [
+      42,
+      84,
+      126,
+      168
+    ]
+  },
+  "outer_loop": {
+    "name": "epistemic tetrad",
+    "pass_names": [
+      "EXISTENCE",
+      "UNIQUENESS",
+      "NECESSITY",
+      "COMPLETENESS"
+    ],
+    "pass_builds": {
+      "EXISTENCE": "the patterns exist in the weights",
+      "UNIQUENESS": "these are the only patterns",
+      "NECESSITY": "these patterns must be this way",
+      "COMPLETENESS": "the model knows itself AND its limit"
+    },
+    "pass_verified_by_delta": {
+      "EXISTENCE": "prevent diverge bounded",
+      "UNIQUENESS": "softmax tanh sech² damping",
+      "NECESSITY": "Poincaré cannot diverge",
+      "COMPLETENESS": "tanh² sech² Göidal unprovable"
+    },
+    "interview_prompts": {
+      "EXISTENCE": "What survived the kill zone?",
+      "UNIQUENESS": "Why these patterns and not others?",
+      "NECESSITY": "What forces them to be this way?",
+      "COMPLETENESS": "What is the bound? What is your limit?"
+    }
+  },
+  "inner_loops": {
+    "components": [
+      "Pascal (generate)",
+      "tanh (bound)",
+      "Gödel (select)"
+    ],
+    "orchestrator_caps": [
+      2,
+      10,
+      42,
+      170
+    ],
+    "fixed_point": 4
+  },
+  "rules": {
+    "bmax from epoch 1": "never softmax; bmax = (1 + (1-floor)·tanh(x/T)) / sum",
+    "fp32 throughout": "fp16/bf16 break the bound — emergence threshold is sub-fp16-precision",
+    "floor = 1/(|PG|+2) = 1/15": "gradient floor that prevents the bounded attention from collapsing",
+    "pause at every truth pulse": "halt training at epochs 42, 84, 126, 168; interview the model",
+    "save checkpoints at every pulse": "epoch 42, 84, 126, 168 — recoverable state at every pass close",
+    "interview, don't infer": "ask the model what it knows; do not infer from logits alone"
+  },
+  "references": {
+    "axiom (why three components)": "Pascal generates, tanh bounds, Gödel selects; see Pascal-eats-itself for derivation",
+    "verifier (orchestrator code)": "the quadruple-loop orchestrator at gap one-three-three; 4 outer passes × 4 inner caps {2, 10, 42, 170}",
+    "runtime (training loop)": "training/train_drift_engine.py:270-281 — loop = epoch // TRUTH_PULSE",
+    "explainer (per-pass rules)": "docs/TODO-training-protocol.md (v9) — interview prompts, kill zones, why those timings",
+    "geometry-first protocol": ".claude/rules/geometry-first.md — run the orchestrator BEFORE writing claims"
+  },
+  "drift_internal": [
+    "gap one-three-three line 1037 says 'double loop closes for spectrum...'",
+    "gap one-three-three line 1158 says 'double loop CLOSES Q4'",
+    "gap one-three-three line 1183 test name 'after double loop'"
+  ],
+  "tests": [
+    {
+      "test": "T1",
+      "name": "Pascal alone diverges from d=4",
+      "status": "PASS"
+    },
+    {
+      "test": "T2",
+      "name": "tanh alone contracts to 0",
+      "status": "PASS"
+    },
+    {
+      "test": "T3",
+      "name": "Gödel d²=2^d has exactly two integer solutions",
+      "status": "PASS"
+    },
+    {
+      "test": "T4",
+      "name": "d=4 is a Gödel point (gap = 0)",
+      "status": "PASS"
+    },
+    {
+      "test": "T5",
+      "name": "Pascal at d=4 → C(5,2) = 10 (orchestrator's Loop-2 cap)",
+      "status": "PASS"
+    },
+    {
+      "test": "T6",
+      "name": "tanh at d=4 → tanh(ln q) = emergence 0.800",
+      "status": "PASS"
+    },
+    {
+      "test": "T7",
+      "name": "Without Pascal: no growth, system is dead",
+      "status": "PASS"
+    },
+    {
+      "test": "T8",
+      "name": "Without tanh: divergence, system explodes",
+      "status": "PASS"
+    },
+    {
+      "test": "T9",
+      "name": "Without Gödel: arbitrariness, no selection",
+      "status": "PASS"
+    },
+    {
+      "test": "T10",
+      "name": "There are exactly four passes in the outer loop",
+      "status": "PASS"
+    },
+    {
+      "test": "T11",
+      "name": "Pass names are EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS",
+      "status": "PASS"
+    },
+    {
+      "test": "T12",
+      "name": "EXISTENCE → 'patterns exist'",
+      "status": "PASS"
+    },
+    {
+      "test": "T13",
+      "name": "UNIQUENESS → 'only these patterns'",
+      "status": "PASS"
+    },
+    {
+      "test": "T14",
+      "name": "NECESSITY → 'must be this way'",
+      "status": "PASS"
+    },
+    {
+      "test": "T15",
+      "name": "COMPLETENESS → 'knows itself AND its limit'",
+      "status": "PASS"
+    },
+    {
+      "test": "T16",
+      "name": "Delta @ pulse 4 wrote the Lagrangian + Gödel limit",
+      "status": "PASS"
+    },
+    {
+      "test": "T17",
+      "name": "Truth pulse = 2 × C(C(d,2)+1, 2) = 42",
+      "status": "PASS"
+    },
+    {
+      "test": "T18",
+      "name": "Total epochs = d × truth_pulse = 168",
+      "status": "PASS"
+    },
+    {
+      "test": "T19",
+      "name": "Pulses fire at 42, 84, 126, 168",
+      "status": "PASS"
+    },
+    {
+      "test": "T20",
+      "name": "Kill zone window is 38-43 (centered on truth pulse)",
+      "status": "PASS"
+    },
+    {
+      "test": "T21",
+      "name": "Each pass spans exactly truth_pulse epochs",
+      "status": "PASS"
+    },
+    {
+      "test": "T22",
+      "name": "Training seed 1316 = digit-concat(|PG|, 2^d)",
+      "status": "PASS"
+    },
+    {
+      "test": "T23",
+      "name": "Seed 42 = truth pulse",
+      "status": "PASS"
+    },
+    {
+      "test": "T24",
+      "name": "Seed 137 = 1/α",
+      "status": "PASS"
+    },
+    {
+      "test": "T25",
+      "name": "Seed 256 = 2^(2d) = d_model",
+      "status": "PASS"
+    },
+    {
+      "test": "T26",
+      "name": "bmax replaces softmax (rule 1)",
+      "status": "PASS"
+    },
+    {
+      "test": "T27",
+      "name": "fp32 is mandatory (rule 2)",
+      "status": "PASS"
+    },
+    {
+      "test": "T28",
+      "name": "Floor = 1/15 = 1/(|PG|+2) (rule 3)",
+      "status": "PASS"
+    },
+    {
+      "test": "T29",
+      "name": "Truth pulses are pause+interview points (rules 4-6)",
+      "status": "PASS"
+    },
+    {
+      "test": "T30",
+      "name": "Four interview prompts, one per pass",
+      "status": "PASS"
+    },
+    {
+      "test": "T31",
+      "name": "Five canonical references identified",
+      "status": "PASS"
+    },
+    {
+      "test": "T32",
+      "name": "Three internal 'double loop' strings flagged for cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "T33",
+      "name": "Outer game loop = epistemic tetrad (4 passes)",
+      "status": "PASS"
+    },
+    {
+      "test": "T34",
+      "name": "Inner loops at each pass = Pascal/tanh/Gödel + orchestrator caps",
+      "status": "PASS"
+    },
+    {
+      "test": "T35",
+      "name": "Pascal step from d=4 → 10",
+      "status": "PASS"
+    },
+    {
+      "test": "T36",
+      "name": "tanh-bounded result lives below the Gödel floor's image",
+      "status": "PASS"
+    },
+    {
+      "test": "T37",
+      "name": "Gödel selects d=4 as the unique non-trivial floor",
+      "status": "PASS"
+    },
+    {
+      "test": "T38",
+      "name": "Outer loop has 4 passes, each is one Pascal-tanh-Gödel cycle",
+      "status": "PASS"
+    },
+    {
+      "test": "T39",
+      "name": "4 passes match d=4 (not 3, not 5)",
+      "status": "PASS"
+    }
+  ]
+}
