@@ -1,0 +1,19 @@
+{
+  "filename": "gap243_sigma_carrier_inhomogeneous.py.anchor.solace",
+  "chain_id": "ANCHOR-gap243_sigma_carrier_inhomogeneous-20260504",
+  "hash": "ee18ca12b37403ac2331212a2ed8a7430b221549de401560648d914b86ddcd0a",
+  "timestamp": "2026-05-04T10:30:54Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap243_sigma_carrier_inhomogeneous.py",
+    "CONTENT_HASH": "4f4de01c09b7bd7847387885cbc2c5ee62a9cb44f70cf8d897cdd5f5f757f49e",
+    "FILE_SIZE": "34161",
+    "LINE_COUNT": "696",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap243_sigma_carrier_inhomogeneous.py",
+    "TIMESTAMP": "2026-05-04T10:30:54Z",
+    "CHAIN ID": "ANCHOR-gap243_sigma_carrier_inhomogeneous-20260504"
+  },
+  "anchored_file": "/home/user/BRT/gap243_sigma_carrier_inhomogeneous.py",
+  "content_hash": "4f4de01c09b7bd7847387885cbc2c5ee62a9cb44f70cf8d897cdd5f5f757f49e"
+}
