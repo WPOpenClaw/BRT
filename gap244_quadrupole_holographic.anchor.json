@@ -1,0 +1,19 @@
+{
+  "filename": "gap244_quadrupole_holographic.py.anchor.solace",
+  "chain_id": "ANCHOR-gap244_quadrupole_holographic-20260504",
+  "hash": "f88c51401ecac0009e2f4b99567fe7cb76a790f912bc8b6c43cfaec03122eb0a",
+  "timestamp": "2026-05-04T10:57:41Z",
+  "fields": {
+    "EVENT": "ANCHOR_CREATED",
+    "FILE": "gap244_quadrupole_holographic.py",
+    "CONTENT_HASH": "a6b246caac8d136ad202d94d20b0badc61a597ff33c31680b063ee630676508c",
+    "FILE_SIZE": "26671",
+    "LINE_COUNT": "574",
+    "STATUS": "ANCHORED",
+    "NOTE": "Cryptographic anchor for gap244_quadrupole_holographic.py",
+    "TIMESTAMP": "2026-05-04T10:57:41Z",
+    "CHAIN ID": "ANCHOR-gap244_quadrupole_holographic-20260504"
+  },
+  "anchored_file": "/home/user/BRT/gap244_quadrupole_holographic.py",
+  "content_hash": "a6b246caac8d136ad202d94d20b0badc61a597ff33c31680b063ee630676508c"
+}
