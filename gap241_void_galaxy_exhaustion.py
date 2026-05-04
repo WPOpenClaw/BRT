@@ -2,7 +2,45 @@
 """
 gap241_void_galaxy_exhaustion.py — Primitive vs Exhausted void galaxies
 
-STATUS: AWAITING DATA (needs SDSS CasJobs query result)
+╔══════════════════════════════════════════════════════════════════════╗
+║  STATUS: EXPERIMENTAL — preserved for the chain, NOT verified.       ║
+║                                                                      ║
+║  This script ran SDSS DR17 spectroscopic data through a placeholder  ║
+║  void/field classifier (bottom 20% by 5 Mpc neighbour count) and     ║
+║  found void D4000 < field D4000 at -4.9σ in 4 mass bins (ΛCDM-like   ║
+║  direction). The result is NOT a falsification of gap236's P4        ║
+║  because:                                                            ║
+║                                                                      ║
+║   (i) The SDSS spectroscopic footprint excludes the Eridanus         ║
+║       Supervoid (Dec ≈ -19°, z ≈ 0.22, outside SDSS coverage).       ║
+║       The "voids" sampled are generic SDSS underdensities at         ║
+║       z 0.02-0.15, not cosmic voids in the Cold Spot direction.      ║
+║                                                                      ║
+║   (ii) The MOND / Fe-partition correction (gap114, gap233's 4.55×    ║
+║       Fe-NV enhancement) was NOT applied. Voids are biased toward    ║
+║       gap114's BRT-class galaxies (dwarf, low-V_flat, Fe-poor).      ║
+║       Fe-poor populations have LOWER D4000 at fixed age (Bruzual-    ║
+║       Charlot metallicity correction); that effect goes against      ║
+║       the "older = higher D4000" direction and can fully cancel it.  ║
+║       D4000 alone is metallicity-confounded.                         ║
+║                                                                      ║
+║   (iii) The σ_carrier(t, ρ) saturation history for an inhomogeneous  ║
+║       region is not yet derived (gap70 has σ for cosmic mean only).  ║
+║       Ignition timing here uses observational anchors (gap239's      ║
+║       JADES z=7-9 + Madau-Dickinson SF peak), not first-principles.  ║
+║                                                                      ║
+║  This script is preserved for chain provenance and as a methodology  ║
+║  lesson. The proper unified treatment — BRT-derived structural       ║
+║  prediction + MOND/Fe corrections + multiple indicators              ║
+║  (D4000, Hδ_A, [α/Fe], V_flat) + Cold Spot data from                 ║
+║  6dFGS/2MRS/DESI Y1 — will get its own gap number when it works.     ║
+║  Per Stu (May 2026): "we continue the numbering and don't make a     ║
+║  new number until it works."                                         ║
+║                                                                      ║
+║  Companion: gap242_cold_spot_age_prediction.py (also EXPERIMENTAL).  ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+ORIGINAL DESIGN (preserved below as the experimental record):
 
 THE TEST:
   ΛCDM says void galaxies are "primitive" — young, unprocessed,
@@ -345,12 +383,19 @@ print("=" * 70)
 results = {
     "script": "gap241_void_galaxy_exhaustion.py",
     "domain": "cosmology + SDSS + Fe-partition + void galaxies",
-    "status": "EXPLORATORY",
+    "status": "EXPERIMENTAL — preserved for chain, NOT verified",
+    "experimental_caveats": [
+        "SDSS spectroscopic footprint excludes Eridanus Supervoid (Dec=-19°)",
+        "MOND/Fe-NV correction (gap233 4.55×) NOT applied",
+        "Metallicity correction to D4000 NOT applied (Fe-poor → lower D4000)",
+        "σ_carrier(t, ρ) for inhomogeneous regions NOT yet derived",
+        "Result -4.9σ in ΛCDM direction does NOT falsify gap236 P4",
+    ],
     "tests": {"total": total, "passed": passed, "failed": failed},
     "d4000_void_mean": round(mean_void, 4),
     "d4000_field_mean": round(mean_field, 4),
     "difference_sigma": round(diff_sigma, 1),
-    "brt_prediction": "void D4000 > field D4000 (exhausted, not primitive)",
+    "brt_prediction": "void D4000 > field D4000 (exhausted, not primitive) — naive, no MOND",
     "lcdm_prediction": "void D4000 < field D4000 (primitive, slow evolution)",
     "chain": ["gap237", "gap239", "gap240", "gap241"],
 }

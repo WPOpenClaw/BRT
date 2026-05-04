@@ -1,7 +1,14 @@
 {
   "script": "gap241_void_galaxy_exhaustion.py",
   "domain": "cosmology + SDSS + Fe-partition + void galaxies",
-  "status": "EXPLORATORY",
+  "status": "EXPERIMENTAL \u2014 preserved for chain, NOT verified",
+  "experimental_caveats": [
+    "SDSS spectroscopic footprint excludes Eridanus Supervoid (Dec=-19\u00b0)",
+    "MOND/Fe-NV correction (gap233 4.55\u00d7) NOT applied",
+    "Metallicity correction to D4000 NOT applied (Fe-poor \u2192 lower D4000)",
+    "\u03c3_carrier(t, \u03c1) for inhomogeneous regions NOT yet derived",
+    "Result -4.9\u03c3 in \u039bCDM direction does NOT falsify gap236 P4"
+  ],
   "tests": {
     "total": 4,
     "passed": 2,
@@ -10,7 +17,7 @@
   "d4000_void_mean": 1.5621,
   "d4000_field_mean": 1.5791,
   "difference_sigma": -4.9,
-  "brt_prediction": "void D4000 > field D4000 (exhausted, not primitive)",
+  "brt_prediction": "void D4000 > field D4000 (exhausted, not primitive) \u2014 naive, no MOND",
   "lcdm_prediction": "void D4000 < field D4000 (primitive, slow evolution)",
   "chain": [
     "gap237",

@@ -2,6 +2,48 @@
 """
 gap242_cold_spot_age_prediction.py — BRT prediction for Cold Spot stellar age
 
+╔══════════════════════════════════════════════════════════════════════╗
+║  STATUS: EXPERIMENTAL — preserved for the chain, NOT verified.       ║
+║                                                                      ║
+║  This script computed the four time-dilation terms and combined      ║
+║  them with observational anchors to predict Cold Spot stellar age    ║
+║  offset Δτ ≈ 2.07 Gyr, ΔD4000 ≈ +0.056. The prediction is INCOMPLETE ║
+║  because:                                                            ║
+║                                                                      ║
+║   (i) The MOND / Fe-partition correction is NOT included. gap114's   ║
+║       BRT/MOND partition (53/47, V_flat = 100 km/s threshold) is     ║
+║       operative at every scale including this one. Voids are biased  ║
+║       toward gap114's BRT-class galaxies (dwarf, Fe-poor), and the   ║
+║       Fe-NV enhancement from gap233 (4.55×) makes the supervoid's    ║
+║       gravitational potential MOND-corrected, not Newtonian.         ║
+║                                                                      ║
+║   (ii) The D4000 → age mapping uses Bruzual-Charlot single-burst SSP ║
+║       at SOLAR metallicity. The supervoid is ~50% Fe-depleted        ║
+║       (Pustilnik+ 2018). At sub-solar metallicity D4000 is LOWER at  ║
+║       fixed age (ΔD4000 ≈ -0.05 to -0.10). This goes against the    ║
+║       "older = higher D4000" direction and may fully cancel the      ║
+║       predicted +0.056. Net D4000 sign is INDETERMINATE.             ║
+║                                                                      ║
+║   (iii) The σ_carrier(t, ρ) saturation history for the supervoid is  ║
+║       not yet derived (gap70 has σ for cosmic mean only). Term (3)   ║
+║       ignition timing remains observationally anchored.              ║
+║                                                                      ║
+║  This script is preserved for chain provenance and as a record of    ║
+║  the prediction-only sketch before MOND was properly considered.     ║
+║  The proper unified treatment will get its own gap number when it    ║
+║  works. Per Stu (May 2026): "we continue the numbering and don't     ║
+║  make a new number until it works."                                  ║
+║                                                                      ║
+║  The cleaner test once MOND is included is NOT D4000 alone — it      ║
+║  requires age-decoupled indicators (Hδ_A, [α/Fe], V_flat distrib),   ║
+║  AND data covering the actual Cold Spot direction (Dec ≈ -19°,       ║
+║  z ≈ 0.22) from 6dFGS / 2MRS / DESI Y1 — outside SDSS coverage.      ║
+║                                                                      ║
+║  Companion: gap241_void_galaxy_exhaustion.py (also EXPERIMENTAL).    ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+ORIGINAL DESIGN (preserved below as the experimental record):
+
 STATUS: PARTIAL DERIVED — DERIVED for the structural direction (voids
 OLDER than field at z=0.22, from gap236's σ_carrier "first to cross
 σ*=ln(3)" claim); EXPLORATORY for the quantitative magnitude.
@@ -587,7 +629,15 @@ print("=" * 72)
 results = {
     "script": "gap242_cold_spot_age_prediction.py",
     "domain": "cosmology + Cold Spot + temporal mechanics + void age",
-    "status": "PARTIAL DERIVED — DERIVED for direction (gap236 P4 structural); EXPLORATORY for magnitude (observationally anchored: JADES z=7-9, MD-SFH z=2-3, BC03 D4000 slope)",
+    "status": "EXPERIMENTAL — preserved for chain, NOT verified",
+    "experimental_caveats": [
+        "MOND/Fe-NV correction (gap233 4.55×) NOT applied — supervoid is in MOND regime",
+        "D4000 metallicity correction (Fe-poor → lower D4000) NOT applied",
+        "σ_carrier(t, ρ) for supervoid NOT derived — ignition timing observationally anchored only",
+        "D4000 alone is metallicity-confounded; cleaner indicators are Hδ_A, [α/Fe], V_flat",
+        "Test data does not exist in SDSS (Cold Spot at Dec=-19° outside footprint)",
+        "Properly MOND-corrected prediction may have INDETERMINATE D4000 sign",
+    ],
     "tests": {"total": total, "passed": passed, "failed": failed},
     "supervoid_params": {
         "delta": DELTA_VOID,

@@ -1,7 +1,15 @@
 {
   "script": "gap242_cold_spot_age_prediction.py",
   "domain": "cosmology + Cold Spot + temporal mechanics + void age",
-  "status": "PARTIAL DERIVED \u2014 DERIVED for direction (gap236 P4 structural); EXPLORATORY for magnitude (observationally anchored: JADES z=7-9, MD-SFH z=2-3, BC03 D4000 slope)",
+  "status": "EXPERIMENTAL \u2014 preserved for chain, NOT verified",
+  "experimental_caveats": [
+    "MOND/Fe-NV correction (gap233 4.55\u00d7) NOT applied \u2014 supervoid is in MOND regime",
+    "D4000 metallicity correction (Fe-poor \u2192 lower D4000) NOT applied",
+    "\u03c3_carrier(t, \u03c1) for supervoid NOT derived \u2014 ignition timing observationally anchored only",
+    "D4000 alone is metallicity-confounded; cleaner indicators are H\u03b4_A, [\u03b1/Fe], V_flat",
+    "Test data does not exist in SDSS (Cold Spot at Dec=-19\u00b0 outside footprint)",
+    "Properly MOND-corrected prediction may have INDETERMINATE D4000 sign"
+  ],
   "tests": {
     "total": 16,
     "passed": 16,
