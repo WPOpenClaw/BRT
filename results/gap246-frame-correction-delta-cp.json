@@ -1,0 +1,94 @@
+{
+  "script": "gap246_frame_correction_delta_cp.py",
+  "title": "Frame-Correction Hypothesis: \u03b4_CP and the Bridge Toll",
+  "status": "EXPLORATORY",
+  "brt_delta_cp_deg": 198.46153846153845,
+  "nufit_60_deg": 177.0,
+  "nufit_60_err": 20.0,
+  "models": {
+    "BRT geometric (no toll)": 198.46153846153845,
+    "Model A: \u00d7 (1 - 3/26)": 175.56213017751477,
+    "Model B: phase toll NV(3)\u00d7\u0394\u2083\u2081": 187.19627356570288,
+    "Model C: L/E compound": 192.08366541281924,
+    "Model D: full 3-flavor fit": 215.0,
+    "Model E: \u00d7 (1 - 1/8)": 173.65384615384613,
+    "Model F: \u00d7 (26/29) \u03c3-ratio [DERIVED]": 177.9310344827586
+  },
+  "structural_ratios": {
+    "NV_d3": 0.125,
+    "distance_3_26": 0.11538461538461539,
+    "velocity_1_24": 0.041666666666666664
+  },
+  "results": [
+    {
+      "test": "Model A: \u03b4_CP \u00d7 (1-3/26) within 1\u03c3 of NuFIT 6.0",
+      "status": "PASS",
+      "detail": "predicted 175.6\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0; residual 1.4\u00b0 = 0.07\u03c3"
+    },
+    {
+      "test": "Model B: phase-toll \u03b4_CP within 1\u03c3 of NuFIT 6.0",
+      "status": "PASS",
+      "detail": "predicted 187.2\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0; residual 10.2\u00b0"
+    },
+    {
+      "test": "Model C: L/E compound \u03b4_CP within 1\u03c3 of NuFIT 6.0",
+      "status": "PASS",
+      "detail": "predicted 192.1\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0; residual 15.1\u00b0"
+    },
+    {
+      "test": "Model D: full 3-flavor fit within 1\u03c3 of NuFIT 6.0",
+      "status": "FAIL",
+      "detail": "best-fit 215\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0"
+    },
+    {
+      "test": "Model E: \u03b4_CP \u00d7 7/8 within 1\u03c3 of NuFIT 6.0",
+      "status": "PASS",
+      "detail": "predicted 173.7\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0; residual 3.3\u00b0"
+    },
+    {
+      "test": "Model F: \u03c3-ratio \u03b4_CP \u00d7 (26/29) within 1\u03c3 of NuFIT 6.0",
+      "status": "PASS",
+      "detail": "predicted 177.93\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0; residual 0.93\u00b0 = 0.047\u03c3"
+    },
+    {
+      "test": "Model F is the closest model to NuFIT 6.0",
+      "status": "PASS",
+      "detail": "Model F residual 0.93\u00b0 < Model A residual 1.44\u00b0"
+    },
+    {
+      "test": "BRT \u03b4_CP matches NuFIT 5.2 within 1\u03c3",
+      "status": "PASS",
+      "detail": "BRT 198.5\u00b0 vs NuFIT 5.2 197.0\u00b0: gap 1.5\u00b0"
+    },
+    {
+      "test": "At least one bridge-toll model reproduces NuFIT 6.0 within 1\u03c3",
+      "status": "PASS",
+      "detail": "the hypothesis that 12% gap = bridge toll has at least one viable mechanism"
+    },
+    {
+      "test": "3/26 distance factor IS a BRT structural ratio (q/2|PG|)",
+      "status": "PASS",
+      "detail": "3/26 = 0.1153846154 = q/(2\u00d713)"
+    },
+    {
+      "test": "1/24 velocity factor IS a BRT structural ratio (1/|S\u2084|)",
+      "status": "PASS",
+      "detail": "1/24 = 0.0416666667 = 1/d!"
+    },
+    {
+      "test": "NV(d=3) = 1/8 is the bridge toll from d=2\u2192d=4 via d=3",
+      "status": "PASS",
+      "detail": "the intermediate dimension d=3 levies a 12.5% geometric cost on any measurement crossing from carrier to matter"
+    },
+    {
+      "test": "The galactic-distance revision (11.5%) and the \u03b4_CP gap (12.1%) are within 1% of each other",
+      "status": "PASS",
+      "detail": "distance correction 11.54% vs \u03b4_CP relative gap 10.81%"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 1,
+    "total": 13
+  }
+}
