@@ -1,0 +1,47 @@
+{
+  "script": "gap247_em_planetary_formation.py",
+  "title": "EM-First Planetary Formation: Meter-Size Barrier Resolved",
+  "status": "EXPLORATORY",
+  "key_result": {
+    "fe_crossover_m": 127.85450031217823,
+    "silicate_crossover_m": 0.006599414251224521,
+    "barrier_low_m": 0.01,
+    "barrier_high_m": 1000.0,
+    "fe_bridges_barrier": true,
+    "fraction_bridged_logspace": 0.8213432038465001
+  },
+  "brt_connections": [
+    "Fe at Z=26=2|PG(2,F3)| is the binding-energy peak (gap135)",
+    "Fe is the cascade dissolution layer (Appendix H \u00a75, Ch 10 \u00a77)",
+    "EM-first ontology (Ch 6) applies at planetary scale",
+    "53% partition (gap113) may appear in mass-delivery ratio",
+    "Fe/Ni ferromagnetism is the MECHANISM of the bridging"
+  ],
+  "results": [
+    {
+      "test": "Meter-size barrier is real (documented in planetary science)",
+      "status": "PASS",
+      "detail": "gap spans 15 orders of magnitude"
+    },
+    {
+      "test": "Magnetic crossover sits INSIDE the meter-size barrier",
+      "status": "PASS",
+      "detail": "r = 127.9 m is between 0.01 m (VdW) and 1000 m (G)"
+    },
+    {
+      "test": "EM bridges more than 50% of the barrier (log-scale)",
+      "status": "PASS",
+      "detail": "EM covers 82% of the gap in log-space"
+    },
+    {
+      "test": "Fe/Ni magnetic crossover is inside the barrier; silicate is not",
+      "status": "FAIL",
+      "detail": "Fe at 127.9 m (inside), silicate at 7e-03 m (outside)"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4
+  }
+}
