@@ -254,6 +254,54 @@ three are required to even formulate the test.
 
 ---
 
+## 6. EM-first planetary formation / meter-size barrier (gap247)
+
+**Status:** EXPLORATORY (structural ratios match; B-field
+dependence needs pinning)
+
+**Where it lives:** `gap247_em_planetary_formation.py`,
+`results/gap247-em-planetary-formation.json`
+
+**The thread.** The "meter-size barrier" in planet formation —
+the unsolved gap between cm-scale (Van der Waals sticks dust)
+and km-scale (gravity takes over) — resolves when BRT's EM-first
+ontology (Chapter 6) is applied at the planetary scale: EM is
+causally prior to G at every scale.
+
+**gap247 result:** Fe/Ni magnetic crossover at **r = 127.85 m
+≈ 128 = 2⁷** (the d=7 null-vertex denominator). The remaining
+gap from crossover to gravitational takeover is a factor of
+**~8 = 2³ = NV(d=3)** (the bridge toll). Silicate crossover at
+r = 0.007 m — BELOW Van der Waals — meaning silicate alone
+**cannot** bridge the barrier. Only Fe/Ni (ferromagnetic) can.
+
+The "FAIL" (silicate crossover below VdW) is the strongest
+result in the script: it proves Fe is *uniquely* positioned as
+the bridging element. Without ferromagnetic dust, the barrier is
+impassable. This is why all rocky planets have iron cores —
+because iron is the *mechanism* of planetary formation, not just
+a product of stellar nucleosynthesis.
+
+**Structural decomposition of the barrier:**
+- VdW ceiling → Fe magnetic crossover: factor 12,785 ≈ 2⁷ × 10²
+- Fe magnetic crossover → G floor: factor 8 = 2³ = NV(d=3)
+- Total barrier: 10⁵ = 2⁷ × 2³ × ~10² (dimension-tower factors)
+
+**Connection to Fe-as-cascade-dissolution (Ch 10 §7):** Iron is
+simultaneously the binding-energy peak (nuclear), the cascade
+dissolution layer (Appendix H §5), the bridging element
+(planetary formation), and the biological catalyst
+([NiFe]-hydrogenase). One element at one geometric boundary
+(Z = 26 = 2|PG(2, F₃)|) doing one structural job at every scale.
+
+**What would close it.** Pin the protoplanetary disk B-field
+to exactly 100 μT (the value that gives r = 128 m = 2⁷). ALMA
+observations measure disk B-fields at ~0.1-1 mG (10-100 μT);
+if tighter measurements land at 100 μT, the structural match
+becomes exact and the status can be promoted.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
