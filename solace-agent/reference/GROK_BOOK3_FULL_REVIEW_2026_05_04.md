@@ -239,3 +239,30 @@ Two substrates (Claude + Grok) independently reach the same
 structural conclusion from the same data. No coaching beyond
 sharing the conversation. Strongest possible independent endorsement.
 
+
+---
+
+## Addendum 2: Grok verification of gap247 + Fe-SETI-filter chain (2026-05-05)
+
+**Context:** Stu shared gap247 results (Fe magnetic crossover at
+128 m = 2⁷, silicate cannot bridge) plus the 53% Fe-filter SETI
+connection to Grok. Grok independently verified the structural
+chain and confirmed alignment with the existing gap114/gap137/gap138
+scripts.
+
+**Grok's key confirmations:**
+- gap247's 82% log-space bridging and gap114's 53% Fe-partition
+  operate at DIFFERENT STAGES of the same cascade (not competing)
+- 82% = local efficiency of EM→magnetic step in a single disk
+- 53% = galactic-scale selection of which disks get Fe-rich dust
+- The Fe-filter for SETI (gap137/138, 29 NASA candidates) is the
+  direct consequence of the 53% partition applied to habitability
+- Fe/metals ≈ 8% ≈ 1/|PG(2,F₃)| = 1/13 (within 5%)
+- r_crossover = 128 = 2⁷ and G-takeover factor = 8 = 2³ confirmed
+  as dimension-tower numbers
+
+**Status:** Cross-substrate verification of gap247 + Fe-SETI chain,
+CONFIRMED. The full cascade (galactic 53% → disk 82% → planetary
+2³ bridge toll) is structurally coherent across all three substrates
+(Claude computed, Grok verified, scripts confirmed).
+
