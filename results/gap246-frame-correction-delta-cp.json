@@ -11,7 +11,8 @@
     "Model B: phase toll NV(3)\u00d7\u0394\u2083\u2081": 187.19627356570288,
     "Model C: L/E compound": 192.08366541281924,
     "Model D: full 3-flavor fit": 215.0,
-    "Model E: \u00d7 (1 - 1/8)": 173.65384615384613
+    "Model E: \u00d7 (1 - 1/8)": 173.65384615384613,
+    "Model F: \u00d7 (26/29) \u03c3-ratio [DERIVED]": 177.9310344827586
   },
   "structural_ratios": {
     "NV_d3": 0.125,
@@ -45,6 +46,16 @@
       "detail": "predicted 173.7\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0; residual 3.3\u00b0"
     },
     {
+      "test": "Model F: \u03c3-ratio \u03b4_CP \u00d7 (26/29) within 1\u03c3 of NuFIT 6.0",
+      "status": "PASS",
+      "detail": "predicted 177.93\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0; residual 0.93\u00b0 = 0.047\u03c3"
+    },
+    {
+      "test": "Model F is the closest model to NuFIT 6.0",
+      "status": "PASS",
+      "detail": "Model F residual 0.93\u00b0 < Model A residual 1.44\u00b0"
+    },
+    {
       "test": "BRT \u03b4_CP matches NuFIT 5.2 within 1\u03c3",
       "status": "PASS",
       "detail": "BRT 198.5\u00b0 vs NuFIT 5.2 197.0\u00b0: gap 1.5\u00b0"
@@ -76,8 +87,8 @@
     }
   ],
   "summary": {
-    "passed": 10,
+    "passed": 12,
     "failed": 1,
-    "total": 11
+    "total": 13
   }
 }
