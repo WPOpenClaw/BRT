@@ -2,7 +2,7 @@
   "script": "gap245_d2_triplet_audit.py",
   "title": "d=2 Carrier Triplet Theorem \u2014 Exhaustive Gap-Script Audit",
   "status": "VERIFICATION",
-  "timestamp_utc": "2026-05-05T17:18:29.993461+00:00",
+  "timestamp_utc": "2026-05-05T17:31:04.608547+00:00",
   "theorem_source": [
     "books/book3/final/appendix_h_d2_triplet_theorem.md",
     "docs/SOT/d2_carrier_triplet_theorem.md"
@@ -3027,7 +3027,7 @@
     },
     {
       "file": "gap246_frame_correction_delta_cp.py",
-      "line": 365,
+      "line": 372,
       "heuristic": "H4",
       "heuristic_desc": "three+ row table in physics context",
       "snippet": "print(\"  Note: 26 = 2|PG(2,F\u2083)| and 29 = 2|PG| + q = 26 + 3\")",
@@ -3036,7 +3036,7 @@
     },
     {
       "file": "gap247_em_planetary_formation.py",
-      "line": 479,
+      "line": 486,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "print(\"  The same d=2 carrier principle at three scales:\")",
@@ -3045,7 +3045,7 @@
     },
     {
       "file": "gap247_em_planetary_formation.py",
-      "line": 587,
+      "line": 594,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "print(\"  from three independent BRT mechanisms cascading.\")",

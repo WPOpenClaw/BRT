@@ -1,30 +1,10 @@
 {
   "script": "gap239_jades_cold_spot_lrd_count.py",
-  "domain": "cosmology + JWST + LRDs + Cold Spot",
-  "status": "EXPLORATORY",
+  "status": "AWAITING_DATA",
   "tests": {
-    "total": 3,
-    "passed": 3,
-    "failed": 0
+    "total": 1,
+    "passed": 0,
+    "failed": 1
   },
-  "goods_s": {
-    "n_total": 304366,
-    "n_lrd": 114678,
-    "density": 4587.12
-  },
-  "goods_n": {
-    "n_total": 181144,
-    "n_lrd": 57697,
-    "density": 2307.88
-  },
-  "ratio": 1.988,
-  "excess_sigma": 137.2,
-  "brt_prediction": "ratio > 1.0 (excess in CS direction)",
-  "lcdm_prediction": "ratio < 1.0 (deficit at all z)",
-  "chain": [
-    "gap236",
-    "gap237",
-    "gap238",
-    "gap239"
-  ]
+  "note": "JADES DR5 catalogs not yet downloaded. Prediction registered in gap236."
 }
