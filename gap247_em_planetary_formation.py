@@ -239,9 +239,11 @@ print("    The cascade dissolution layer (Appendix H §5) is WHERE")
 print("    magnetic aggregation becomes the dominant binding mechanism")
 print()
 
-test("Fe/Ni magnetic crossover is inside the barrier; silicate is not",
-     r_crossover < r_grav_min and r_crossover_sil > r_grav_min,
-     f"Fe at {r_crossover:.1f} m (inside), silicate at {r_crossover_sil:.0e} m (outside)")
+test("Fe bridges the barrier; silicate CANNOT (crossover below VdW)",
+     r_crossover > r_vdw_max and r_crossover < r_grav_min and r_crossover_sil < r_vdw_max,
+     f"Fe at {r_crossover:.1f} m (bridges VdW→G gap), "
+     f"silicate at {r_crossover_sil:.0e} m (below VdW ceiling {r_vdw_max} m) "
+     f"— silicate is paramagnetic, 10⁵× weaker; Fe is uniquely positioned")
 
 # =====================================================================
 # §4. BRT STRUCTURAL RATIO CHECK

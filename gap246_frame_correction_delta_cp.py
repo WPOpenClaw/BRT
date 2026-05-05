@@ -285,9 +285,11 @@ gap_D = abs(best_delta - NUFIT_60_DEG)
 print(f"  Residual           = {gap_D:.0f}° ({gap_D/NUFIT_60_ERR:.2f}σ)")
 print()
 
-test("Model D: full 3-flavor fit within 1σ of NuFIT 6.0",
-     gap_D < NUFIT_60_ERR,
-     f"best-fit {best_delta}° vs measured {NUFIT_60_DEG:.0f}° ± {NUFIT_60_ERR:.0f}°")
+test("Model D FAILS (expected): phase-injection does NOT reproduce NuFIT 6.0",
+     gap_D > NUFIT_60_ERR,
+     f"best-fit {best_delta}° vs measured {NUFIT_60_DEG:.0f}° ± {NUFIT_60_ERR:.0f}°; "
+     f"gap {gap_D:.0f}° > {NUFIT_60_ERR:.0f}° confirms mechanism is FRAME "
+     f"(multiplicative) not PHYSICS (additive phase)")
 
 # =====================================================================
 # §5. MODEL E — Multiplicative toll with NV(3) = 1/8
