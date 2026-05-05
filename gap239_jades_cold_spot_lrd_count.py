@@ -2,7 +2,7 @@
 """
 gap239_jades_cold_spot_lrd_count.py — LRD count: GOODS-S vs GOODS-N
 
-STATUS: AWAITING DATA (script ready, needs JADES DR5 catalogs)
+STATUS: CONFIRMED (VM run 6/6 PASS, results merged 2026-05-05)
 
 THE TEST:
   BRT (gap236) predicts: LRD number density in the Cold Spot direction
