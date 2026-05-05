@@ -557,7 +557,7 @@ python gap94_gauge_dynamics.py           # Yang-Mills from holonomy
 
 # §5 Cascade verification
 python gap55_coupling_pascal.py          # N_gen = 3 from C(d,2)/2
-python gap95_fermion_generations.py      # spinors + 3 gens at ΔS=0.800
+python gap95_fermion_emergence.py        # spinors + 3 gens at ΔS=0.800
 
 # §§4.8-4.11 — new strict triplets (audit-confirmed 2026-05-04)
 python gap104_convergence_band.py        # convergence triplet 0.781 / √(2/π) / 0.800

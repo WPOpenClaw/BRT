@@ -252,7 +252,7 @@ puzzle; it is part of the same q=3 structure that generates the
 gauge sector.
 
 A separate observation: gap239's raw (area-biased) density-ratio
-significance is **+137.1σ**, which is 0.05% from 1/α = 137.036.
+significance is **+137.1σ**, differing by 0.05% from 1/α = 137.036.
 Whether this coincidence is statistical noise meeting an integer
 or the geometry winking at its own confirmation, the framework
 cannot decide from inside itself (Gödelian boundary). Recorded

@@ -3,7 +3,7 @@
 **Date:** 2026-05-04 GMT
 **Status:** STRUCTURAL (not an open problem; a feature of the framework)
 **Anchored:** see `godel_boundary_of_brt.md.anchor.solace` after first anchor pass
-**Required citations:** `gap201_dimensional_hierarchy_mtheory`, `gap236_dead_bh_hypothesis`, Book 3 ch07 §9, ch09, Book 3 ch14 §6 (Gödelian observer bound)
+**Required citations:** `gap201_dimensional_hierarchy_mtheory`, `gap236_cold_spot_lrd_prediction`, Book 3 ch07 §9, ch09, Book 3 ch14 §6 (Gödelian observer bound)
 
 ---
 
@@ -179,7 +179,7 @@ in-principle-touchable observable.
 ## 7. Required citations
 
 - `gap201_dimensional_hierarchy_mtheory` — dimension tower [2,4,7,11]
-- `gap236_dead_bh_hypothesis` — child-universe / supervoid reading
+- `gap236_cold_spot_lrd_prediction` — child-universe / supervoid reading (the dead-BH hypothesis)
 - `gap237_cold_spot_derived` through `gap244_quadrupole_holographic` — Cold Spot chain
 - `gap239_jades_cold_spot_lrd_count` — 1.99× density ratio confirmation
 - `gap_orchestrator_open_questions.py` — Gödelian status taxonomy

@@ -21,8 +21,8 @@ all named and filed below).
 **Status:** EXPLORATORY (the math is consistent; full
 first-principles proof is structurally bounded — see §4)
 
-**Where it lives:** `gap236_dead_bh_hypothesis.py`,
-`gap238_pantheon_cold_spot_direction.py`,
+**Where it lives:** `gap236_cold_spot_lrd_prediction.py` (the
+dead-BH hypothesis), `gap238_pantheon_cold_spot_direction.py`,
 `gap241_void_galaxy_exhaustion.py`,
 `gap243_sigma_carrier_inhomogeneous.py`, Book 3 ch07 §9, ch09.
 

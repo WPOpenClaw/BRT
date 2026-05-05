@@ -110,8 +110,10 @@ CANONICAL_VALUES = {
 # Numeric patterns to search for in files
 # Each pattern maps file-text to a canonical key if it references that value
 NUMERIC_PATTERNS = [
-    # H₀
-    (r"H_?0?\s*(?:=|≈|\s+is\s+)\s*(\d+\.\d+)\s*(?:km/s/Mpc|km·s-1·Mpc-1)?", "H0_BRT"),
+    # H₀ — require explicit zero (or unicode subscript) and a word
+    # boundary; otherwise IGNORECASE matches "h is X.XX" inside any
+    # word ending in 'h' (e.g. "which is 0.05%").
+    (r"\bH(?:_?0|₀)\b\s*(?:=|≈|\s+is\s+)\s*(\d+\.\d+)\s*(?:km/s/Mpc|km·s-1·Mpc-1)?", "H0_BRT"),
     # Ω_Λ
     (r"Omega_?Lambda\s*(?:=|≈)\s*(\d+\.\d+)", "OMEGA_LAMBDA"),
     (r"Ω_?Λ\s*(?:=|≈)\s*(\d+\.\d+)", "OMEGA_LAMBDA"),
@@ -193,6 +195,16 @@ SKIP_DIRS = {
     "dist", "build", ".mypy_cache",
 }
 
+# Multi-component subpaths to skip. Substrate review transcripts
+# (COPILOT_*, GEMINI_*, GROK_*) under solace-agent/reference/ are
+# verbatim cross-validation artifacts: substrate-side errors are
+# preserved on purpose because the records prove the system was
+# independently audited. They are NOT BRT claims, so the scanner
+# should not flag them as BRT contradictions.
+SKIP_SUBPATHS = {
+    ("solace-agent", "reference"),
+}
+
 
 def is_stable_core(path: Path) -> bool:
     """Return True if this file is in the stable-core allowlist."""
@@ -204,8 +216,16 @@ def is_stable_core(path: Path) -> bool:
 
 
 def should_skip_dir(path: Path) -> bool:
-    """Return True if any component of the path is in the skip list."""
-    return any(part in SKIP_DIRS for part in path.parts)
+    """Return True if any component of the path is in the skip list,
+    or if the path matches a multi-component subpath (e.g. substrate
+    review transcripts under solace-agent/reference/)."""
+    parts = path.parts
+    if any(part in SKIP_DIRS for part in parts):
+        return True
+    for sub in SKIP_SUBPATHS:
+        if all(s in parts for s in sub):
+            return True
+    return False
 
 
 def scannable_files(root: Path) -> list[Path]:
