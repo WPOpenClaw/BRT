@@ -796,6 +796,12 @@ cannot produce a redshift-dependent fractional excess. The
 Little Red Dots are not uniformly distributed — they are
 concentrated where the geometry says the first fire burned.
 
+> ![Figure 9.6 — Three-epoch timeline](figures/fig_09_6_three_epoch_timeline.png)
+> *Figure 9.6: The three-epoch timeline of the Cold Spot
+> supervoid — pre-emergence (pure EM), peak fire (z = 8–9,
+> +86% excess), and present-day exhaustion (void). The BRT
+> prediction maps directly onto the JADES DR5 redshift profile.*
+
 gap240 (`gap240_jades_compactness_test.py`, 5/5 PASS) adds
 two results. First, the excess peaks at **z = 8–9 (+86%)** —
 the "cosmic noon" of the dead black hole, approximately 550
@@ -847,6 +853,11 @@ geometric foam (gap117, gap181). Plugging into the amplitude law:
 | gap239 measured | 1.99 ± 0.01 | hardware run, 485,510 sources |
 | Structural ceiling | 2.0528 | (4/3)^(5/2), derived from cell-ratio |
 | Gap | 3.07% | within FITS-handling systematic |
+
+> ![Figure 9.5 — Emergence amplitude ratio](figures/fig_09_5_emergence_amplitude.png)
+> *Figure 9.5: The emergence-amplitude ratio across the supervoid
+> boundary, showing gap239's measured 1.99 sitting within 3% of
+> the (4/3)^(5/2) = 2.053 geometric ceiling derived in gap243.*
 
 **The Eridanus Supervoid sits at the geometric ceiling.** No
 supervoid in any future survey (DESI Y1, Euclid Wide, Roman, deep
