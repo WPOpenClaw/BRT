@@ -2,13 +2,13 @@
   "script": "gap245_d2_triplet_audit.py",
   "title": "d=2 Carrier Triplet Theorem \u2014 Exhaustive Gap-Script Audit",
   "status": "VERIFICATION",
-  "timestamp_utc": "2026-05-05T17:31:04.608547+00:00",
+  "timestamp_utc": "2026-05-05T21:03:04.033752+00:00",
   "theorem_source": [
     "books/book3/final/appendix_h_d2_triplet_theorem.md",
     "docs/SOT/d2_carrier_triplet_theorem.md"
   ],
   "summary": {
-    "files_scanned": 307,
+    "files_scanned": 310,
     "raw_hits": 582,
     "unique_hits": 440,
     "catalogued": 284,
