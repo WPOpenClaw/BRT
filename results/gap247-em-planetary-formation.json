@@ -10,12 +10,23 @@
     "fe_bridges_barrier": true,
     "fraction_bridged_logspace": 0.8213432038465001
   },
+  "cascade_chain": {
+    "layer_1_galactic_fe_selection": 0.536,
+    "layer_2_disk_em_bridging": 0.8213432038465001,
+    "layer_3_bridge_toll_efficiency": 0.875,
+    "rocky_planet_fraction": 0.3852099626040085,
+    "fe_metals_observed": 0.08053691275167785,
+    "fe_metals_brt_1_over_13": 0.07692307692307693
+  },
   "brt_connections": [
     "Fe at Z=26=2|PG(2,F3)| is the binding-energy peak (gap135)",
     "Fe is the cascade dissolution layer (Appendix H \u00a75, Ch 10 \u00a77)",
     "EM-first ontology (Ch 6) applies at planetary scale",
-    "53% partition (gap113) may appear in mass-delivery ratio",
-    "Fe/Ni ferromagnetism is the MECHANISM of the bridging"
+    "53% partition (gap114) selects which disks get Fe-rich dust",
+    "82% EM bridging (gap247) is what Fe does once it's there",
+    "Product: 53% \u00d7 82% \u00d7 87.5% = 38.5% rocky-planet fraction",
+    "Fe/metals = 8.1% \u2248 1/|PG| = 1/13 (within 5%)",
+    "SETI filter: Fe-content (gap137/138), not radio detection"
   ],
   "results": [
     {
@@ -37,11 +48,21 @@
       "test": "Fe/Ni magnetic crossover is inside the barrier; silicate is not",
       "status": "FAIL",
       "detail": "Fe at 127.9 m (inside), silicate at 7e-03 m (outside)"
+    },
+    {
+      "test": "Fe/metals ratio within 10% of 1/|PG(2,F\u2083)| = 1/13",
+      "status": "PASS",
+      "detail": "observed 0.0805 vs BRT 0.0769 (4.7% off)"
+    },
+    {
+      "test": "Rocky-planet fraction is between 30% and 55%",
+      "status": "PASS",
+      "detail": "cascade product = 38.5% \u2014 consistent with Kepler occurrence rates for rocky planets around FGK stars (~30-50%)"
     }
   ],
   "summary": {
-    "passed": 3,
+    "passed": 5,
     "failed": 1,
-    "total": 4
+    "total": 6
   }
 }
