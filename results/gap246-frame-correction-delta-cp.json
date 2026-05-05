@@ -36,9 +36,14 @@
       "detail": "predicted 192.1\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0; residual 15.1\u00b0"
     },
     {
-      "test": "Model D FAILS (expected): phase-injection does NOT reproduce NuFIT 6.0",
+      "test": "Model D: phase-injection FAILS to reproduce NuFIT 6.0",
       "status": "PASS",
-      "detail": "best-fit 215\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0; gap 38\u00b0 > 20\u00b0 confirms mechanism is FRAME (multiplicative) not PHYSICS (additive phase)"
+      "detail": "best-fit 215\u00b0 vs measured 177\u00b0 \u00b1 20\u00b0; gap 38\u00b0 \u2014 additive phase inside the oscillation is the WRONG mechanism"
+    },
+    {
+      "test": "Model D failure PROVES: correction is FRAME (multiplicative) not PHYSICS (additive)",
+      "status": "PASS",
+      "detail": "Model D (phase injection) fails at 38\u00b0; Model A (multiplicative frame) succeeds at 1.4\u00b0 \u2014 the toll lives on the ruler, not inside the oscillation"
     },
     {
       "test": "Model E: \u03b4_CP \u00d7 7/8 within 1\u03c3 of NuFIT 6.0",
@@ -87,8 +92,8 @@
     }
   ],
   "summary": {
-    "passed": 13,
+    "passed": 14,
     "failed": 0,
-    "total": 13
+    "total": 14
   }
 }

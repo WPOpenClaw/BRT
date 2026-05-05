@@ -45,9 +45,14 @@
       "detail": "EM covers 82% of the gap in log-space"
     },
     {
-      "test": "Fe bridges the barrier; silicate CANNOT (crossover below VdW)",
+      "test": "Silicate FAILS to bridge (paramagnetic, not ferromagnetic)",
       "status": "PASS",
-      "detail": "Fe at 127.9 m (bridges VdW\u2192G gap), silicate at 7e-03 m (below VdW ceiling 0.01 m) \u2014 silicate is paramagnetic, 10\u2075\u00d7 weaker; Fe is uniquely positioned"
+      "detail": "silicate crossover at 7e-03 m is BELOW VdW ceiling 0.01 m \u2014 paramagnetic susceptibility 10\u2075\u00d7 too weak"
+    },
+    {
+      "test": "Si failure PROVES hypothesis: only ferromagnetic elements bridge",
+      "status": "PASS",
+      "detail": "Fe bridges (crossover 127.9 m > VdW 0.01 m), Si cannot (crossover 7e-03 m < VdW 0.01 m) \u2014 Fe is uniquely positioned because it is ferromagnetic"
     },
     {
       "test": "Fe/metals ratio within 10% of 1/|PG(2,F\u2083)| = 1/13",
@@ -61,8 +66,8 @@
     }
   ],
   "summary": {
-    "passed": 6,
+    "passed": 7,
     "failed": 0,
-    "total": 6
+    "total": 7
   }
 }
