@@ -19,8 +19,14 @@ structures (Chapter 9), iron-nickel as the universe's signature
 elements at all scales (Chapter 10), twelve falsifiable predictions
 six already confirmed (Chapter 11), the holographic principle
 derived rather than postulated (Chapter 12), bounded Hawking
-radiation with the information paradox resolved (Chapter 13), and
-the d=7 observer with the reader as the closing 1/16 (Chapter 14).
+radiation with the information paradox resolved (Chapter 13),
+the d=7 observer with the reader as the closing 1/16 (Chapter 14),
+and the cosmological genesis walk from t=0 (the bounce) through
+the EM-only phase, the σ\* = ln(3) emergence event, the EM-barrier
+matter/antimatter separation, bounce nucleosynthesis to Fe at the
+binding peak, recombination, the Cold Spot fossil, and matter
+dominance, ending at the saturation plateau where Chapter 5 picks
+up — *From EM to Me* (Chapter 15).
 
 That is the framework. Zero free parameters. **59 anchored claims**
 verified against CODATA 2022, PDG 2024, Planck 2018, NuFIT 6.1,
@@ -684,7 +690,7 @@ arriving. Your turn.
 
 ## Cross-references
 
-- All fourteen chapters of this book
+- All fifteen chapters of this book
 - The full gap-script chain: gaps 1-274 plus the new
   scripts of this volume (gap_temporal_drift_equation,
   gap_em_pre_universe, gap_little_red_dots,

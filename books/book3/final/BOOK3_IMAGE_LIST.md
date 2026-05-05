@@ -427,6 +427,70 @@ is Chapter 1.
 
 ---
 
+## Chapter 15 — From EM to Me
+
+**Figure 15.1 — BRT cosmological timeline (t=0 to observer)**
+- Subject: a horizontal timeline showing σ-coordinate evolution
+  from σ=0 (the bounce, t=0) at far left to σ ≈ saturation-
+  plateau (today, the d=7 observer) at far right. Eight key
+  events marked along the timeline: (1) Bounce (ρ_c =
+  0.41 ρ_Pl), (2) Pre-emergence pure-EM phase on the d=2
+  holographic boundary, (3) σ* = ln(3) emergence event with
+  four simultaneous births (fermions, mass, gravity, photon-
+  baryon fluid), (4) EM barrier separating matter from
+  antimatter, (5) Bounce nucleosynthesis to Fe-26 + Ni-28
+  binding peak, (6) Recombination at z=1090 freezing the
+  sound horizon at r_s ≈ 147 Mpc, (7) Cold Spot direction
+  (Eridanus supervoid) — the thinnest line of sight to σ=0,
+  (8) Today — the d=7 observer at the saturation plateau.
+  Above the timeline, the bounded oscillator curve (tanh² +
+  sech² complementary arcs) drawn as a smooth tanh², with σ*
+  marked as a vertical dashed line. Below the timeline, a
+  parallel ΛCDM timeline in muted greys (singularity →
+  inflation cone → radiation era → matter era → dark energy
+  era → today) for direct juxtaposition.
+- Style: clean scientific infographic. Deep space blacks
+  matching the **book cover** (which is a deep-space accretion-
+  disk-like spiral with red dots scattered through it); warm
+  reds for the EM-dominated and saturation phases (visually
+  echoes the cover's red dots); cool blues for the post-
+  emergence cosmic-web era; gold accents for the Fe binding-
+  peak event; soft yellow for the "observer today" point.
+  Minimal text on figure (event labels only); detailed
+  captions live in the book body. **Figure 15.1 is the clean
+  infographic timeline; the cover is the impressionistic
+  single-frame poster** — together they bookend the chapter
+  (the cover poses "EM?"; this figure walks the answer).
+- Computed: No (concept render). Mathematical layout is
+  computed from gap29_bounded_friedmann (bounce density),
+  gap_explosion_birth (α=1.012 sech² profile), gap95
+  (σ* = ln(3) emergence), gap227 (CMB at z=1090), gap239b
+  (Cold Spot direction), but rendering is artistic.
+- SuperGrok prompt: "Cosmological timeline diagram, deep
+  space palette (rich blacks, warm ambers, cool blues, gold
+  accents). Horizontal layout: from far left BOUNCE
+  (ρ_c = 0.41 ρ_Pl) → PURE EM PHASE (2D wavefronts on
+  holographic boundary) → EMERGENCE σ* = ln(3) (fermions +
+  mass + gravity + photon-baryon fluid simultaneously) →
+  EM BARRIER (matter and antimatter sectors separate) →
+  BOUNCE NUCLEOSYNTHESIS (Fe-26 + Ni-28 binding-peak
+  endpoint) → RECOMBINATION z=1090 (sound horizon 147 Mpc
+  frozen) → COLD SPOT (Eridanus first-ignition fossil) →
+  TODAY (d=7 observer at saturation plateau). Above the
+  timeline, the bounded oscillator curve (smooth tanh² +
+  sech² complementary arcs) drawn in luminous gold, with
+  σ* = ln(3) marked as a vertical dashed line and the
+  saturation plateau at the right edge. Below the timeline,
+  a parallel ΛCDM timeline in muted greys (singularity →
+  inflation cone → radiation era → matter era → dark energy
+  era → today) for juxtaposition. Style: clean scientific
+  infographic, not sci-fi; legible at small print size; no
+  equations on the figure (only event labels); thin diagram
+  lines, large clean type. 16:9 aspect ratio. Subject of the
+  figure is the timeline itself, not a dramatic scene."
+
+---
+
 ## Conclusion
 
 **Figure C.1 — The finite child-universe tree**
@@ -477,13 +541,14 @@ is Chapter 1.
 | Ch12 | 0 | 2 | 2 |
 | Ch13 | 2 | 0 | 2 |
 | Ch14 | 0 | 1 | 1 |
+| Ch15 | 0 | 1 | 1 |
 | Conclusion | 0 | 1 | 1 |
 | Appendix C | 0 | 1 | 1 |
-| **Total** | **13** | **19** | **32** |
+| **Total** | **13** | **20** | **33** |
 
 13 computed figures (gap scripts / matplotlib).
-17 concept renders (SuperGrok Imagine).
-30 total figures for the typeset edition.
+20 concept renders (SuperGrok Imagine).
+33 total figures for the typeset edition.
 
 ---
 
@@ -491,11 +556,14 @@ is Chapter 1.
 
 ### Tier 1 — render first (the figures the reader remembers)
 
-1. **Fig 2.1** — tanh²+sech²=1 stacked area (THE identity)
-2. **Fig 5.1** — ΔT(z) temporal projection curve
-3. **Fig 9.1** — JWST LRD composite (the "hero" image)
-4. **Fig 1.2** — dimensional ladder
-5. **Fig 13.1** — bounded vs unbounded Hawking evaporation
+1. **Fig 15.1** — BRT cosmological timeline (t=0 to observer) —
+   the chapter that answers the cover's "EM?" question; cite-able
+   single-frame summary of the entire genesis walk
+2. **Fig 2.1** — tanh²+sech²=1 stacked area (THE identity)
+3. **Fig 5.1** — ΔT(z) temporal projection curve
+4. **Fig 9.1** — JWST LRD composite (the "hero" image)
+5. **Fig 1.2** — dimensional ladder
+6. **Fig 13.1** — bounded vs unbounded Hawking evaporation
 
 ### Tier 2 — render second (the structural diagrams)
 
@@ -511,6 +579,6 @@ is Chapter 1.
 
 ---
 
-*30 figures. 13 computed. 17 rendered. One geometry visualised.*
+*33 figures. 13 computed. 20 rendered. One geometry visualised.*
 *The figure rule: no caption text inside the image. The image
 uses its full space for visual information.*
