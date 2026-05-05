@@ -65,6 +65,19 @@ of native vocabulary. The mainstream question, voiced collectively
 across LRD papers from Matthee 2024 through TWINKLE 2026, is
 **"what are we looking at?"**
 
+The cover compresses both the question and the answer into two
+letters. Read aloud, *"EM?"* is *"Erm?"* — the verbal hesitation
+of someone who doesn't yet know. Read on the page, *"EM?"* is the
+substance: the electromagnetic field, the d=2 carrier, the mediator
+that pre-dated everything else. **The cover's pun is that physics's
+puzzlement and physics's answer are the same phoneme.** The
+hesitation IS the substance. The carrier is what the question is
+made of — the d=2 carrier triplet theorem (Appendix H) operating
+on the book's own front cover, with five coherent readings of one
+title: phonetic (*Erm?*), physical (the EM field), spelling-mirror
+(EM↔ME), matter-antimatter mirror (the EM barrier at σ*), and
+dimensional-ladder mediation (d=2 ↔ d=7).
+
 The book's answer (Chapters 1-14) is structurally complete: we are
 looking at the visible signatures of the EM→mass transition surface,
 seen across cosmic temporal projection. The bounded oscillator's
