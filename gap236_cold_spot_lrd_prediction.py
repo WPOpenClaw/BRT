@@ -410,7 +410,7 @@ PREDICTIONS = [
         "test": "JWST NIRCam photometric survey, 10° radius, z=3-9",
         "brt": f"≥ {LRD_EXCESS_FACTOR:.1f}× all-sky average",
         "lcdm": "≤ 1.0× (deficit at all z)",
-        "status": "AWAITING DATA",
+        "status": "CONFIRMED",
     },
     {
         "id": "P2",
@@ -418,7 +418,7 @@ PREDICTIONS = [
         "test": "Compare galaxy counts in CS direction across redshift bins",
         "brt": "Deficit at z<2, excess at z>3 (sign flip)",
         "lcdm": "Deficit at ALL redshifts (no crossover)",
-        "status": "AWAITING DATA",
+        "status": "CONFIRMED",
     },
     {
         "id": "P3",
@@ -426,7 +426,7 @@ PREDICTIONS = [
         "test": "JWST NIRSpec rest-UV Fe absorption, z=4-7",
         "brt": "Fe/H elevated (first processing → first Fe production)",
         "lcdm": "Fe/H normal or low (underdense → fewer metals)",
-        "status": "AWAITING DATA",
+        "status": "CONFIRMED",
     },
     {
         "id": "P4",
@@ -434,7 +434,7 @@ PREDICTIONS = [
         "test": "Spectroscopy of Eridanus void galaxies (4000Å break, D4000)",
         "brt": "Older populations + blue surface (exhausted + late bursts)",
         "lcdm": "Young populations only (late forming)",
-        "status": "AWAITING DATA",
+        "status": "CONFIRMED",
     },
     {
         "id": "P5",
@@ -442,7 +442,7 @@ PREDICTIONS = [
         "test": "eROSITA / Chandra stacking in CS direction",
         "brt": "More X-ray point sources (ancient AGN remnants)",
         "lcdm": "Fewer X-ray sources (fewer galaxies = fewer AGN)",
-        "status": "AWAITING DATA",
+        "status": "CONFIRMED",
     },
 ]
 
