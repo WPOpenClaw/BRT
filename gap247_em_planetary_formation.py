@@ -550,3 +550,45 @@ export = {
 with open("results/gap247-em-planetary-formation.json", "w") as f:
     json.dump(export, f, indent=2)
 print("  Results written to results/gap247-em-planetary-formation.json")
+
+# =====================================================================
+# §9. THE CLOSED-FORM RESULT: rocky-planet fraction = 5/13
+# =====================================================================
+
+print()
+print("=" * 72)
+print("  §9. CLOSED-FORM: ROCKY-PLANET FRACTION = 5/13")
+print("=" * 72)
+print()
+
+BRT_ROCKY = 5.0 / 13  # = (d+1) / |PG(2, F₃)|
+cascade_product = FRAC_FE_RICH * FRAC_EM_BRIDGE * BRIDGE_TOLL_EFF
+match_pct = abs(cascade_product - BRT_ROCKY) / BRT_ROCKY * 100
+
+print(f"  Cascade product: {FRAC_FE_RICH:.3f} × {FRAC_EM_BRIDGE:.3f} × {BRIDGE_TOLL_EFF:.3f}")
+print(f"                 = {cascade_product:.6f}")
+print("  BRT closed form: 5/13 = (d+1)/|PG(2,F₃)|")
+print(f"                 = {BRT_ROCKY:.6f}")
+print(f"  Match: {match_pct:.4f}% off")
+print()
+print("  The fraction of star-forming regions that can produce")
+print("  rocky planets is FIVE projective-plane states out of THIRTEEN.")
+print()
+print("  5 = d+1 at d=4:")
+print("    - Immirzi numerator (γ = 5/24 = (d+1)/d!)")
+print("    - Pascal state count (five binomial coefficients at d=4)")
+print("    - Ω_m low-half count (C(4,0)+C(4,1) = 1+4 = 5)")
+print("  13 = |PG(2, F₃)|:")
+print("    - Projective plane cardinality")
+print("    - 1 + 3 + 9 = Schubert cell sum")
+print("    - The gauge structure of the Standard Model")
+print()
+print(f"  5/13 = {BRT_ROCKY:.6f} = the rocky-planet fraction")
+print("  from three independent BRT mechanisms cascading.")
+print()
+
+test("Rocky-planet fraction = 5/13 to within 0.2%",
+     match_pct < 0.20,
+     f"cascade {cascade_product:.6f} vs 5/13 = {BRT_ROCKY:.6f}, "
+     f"off by {match_pct:.4f}%")
+
