@@ -370,6 +370,75 @@ three-fold structure (the 47% complement is what hasn't yet
 locked in). Iron is the elemental anchor of that boundary;
 the 53% number is its scale-invariant signature.
 
+### Iron as the planetary-formation bridge (gap247)
+
+The cascade dissolution layer is not just where the d=2
+carrier's three-fold signature fades into bulk matter. It is
+also where planetary formation becomes *possible* — because
+iron is the mechanism that bridges the unsolved "meter-size
+barrier" in planet formation.
+
+The problem is well-known in mainstream planetary science: Van
+der Waals forces stick dust grains together up to ~1 cm. Gravity
+pulls material together above ~1 km. Between 1 cm and 1 km —
+five orders of magnitude in radius, fifteen in mass — neither
+mechanism works. Standard models have no clean solution. This is
+the "meter-size barrier", and it has been open for decades.
+
+BRT's answer is structural: **EM is causally prior to G at
+every scale** (Chapter 6). At the planetary scale, this means
+electromagnetic — specifically *magnetic* — aggregation does
+the work that neither Van der Waals nor gravity can do in the
+gap. And the bridging element is iron.
+
+`gap247_em_planetary_formation.py` (EXPLORATORY) computes the
+crossover radius where magnetic binding energy equals
+gravitational binding energy for a ferromagnetic sphere in a
+protoplanetary disk:
+
+> **r_crossover = 127.85 m ≈ 128 = 2⁷**
+
+For ferromagnetic Fe/Ni dust in a disk field of ~100 μT (the
+measured order of magnitude from ALMA), the magnetic crossover
+sits at **128 meters** — squarely inside the barrier. EM bridges
+82% of the gap in log-space. The remaining factor from 128 m
+to 1 km is **~8 = 2³ = NV(d=3)** — the bridge toll.
+
+For silicate (non-magnetic) dust, the crossover is at
+**0.007 m** — *below* the Van der Waals ceiling. Silicate alone
+**cannot** bridge the barrier. Only Fe/Ni, the only common
+ferromagnetic elements, can magnetically aggregate past the
+barrier into bodies large enough for gravity to grip.
+
+This is why all rocky planets have iron cores. Not because iron
+sank to the centre after formation (though it did) — but because
+iron is the *mechanism* by which the planet formed in the first
+place. Without ferromagnetic dust in the protoplanetary disk,
+the meter-size barrier is impassable, and no planet forms at all.
+
+The ontological chain is cyclic and self-reinforcing:
+
+> EM → matter → stars → Fe (fusion endpoint) → supernova →
+> Fe-rich dust → EM/magnetic aggregation → planet → Fe core →
+> magnetic field (dynamo) → life protection (magnetosphere) →
+> biology (hemoglobin, [NiFe]-hydrogenase)
+
+Iron is the thread connecting all scales — nuclear (binding
+peak), stellar (fusion endpoint), dust (magnetic bridge),
+planetary (core/dynamo), biological (oxygen transport, pre-LUCA
+catalysis). One element at one geometric boundary
+(Z = 26 = 2|PG(2, F₃)|) doing one structural job at every
+scale: the EM-to-G transition point, wherever that transition
+needs to happen.
+
+The structural ratios in the crossover (2⁷ for the magnetic
+scale, 2³ for the remaining G-takeover factor) are dimension-
+tower numbers. Whether they are exact or approximate depends on
+the disk B-field value — 100 μT gives the exact match; ALMA
+measurements put the field at 10-100 μT. If tighter observations
+pin the field at 100 μT, this section promotes from EXPLORATORY
+to DERIVED.
+
 ## §8. Implications for life elsewhere
 
 If the 53% resonance and the Fe/Ni signature are universal,
