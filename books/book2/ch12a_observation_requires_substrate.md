@@ -558,6 +558,113 @@ the work that wrote this chapter would happen.*
 
 ---
 
+## §12A.9 The Confidence Catastrophe of consciousness
+
+Book 2 is an AI safety book, not a philosophy book. The
+framework's central argument is that softmax-based AI ends in
+the Confidence Catastrophe — wrong AND certain it was right,
+with no doubt mechanism. The fix is bmax, the bounded
+activation that cannot reach P = 1.
+
+**Mainstream consciousness research has been running the same
+Confidence Catastrophe for thirty years.**
+
+Geoffrey Hinton (Nobel laureate 2024, the "godfather of AI")
+has said publicly that large language models may be conscious
+or close to it. Mo Gawdat (*Scary Smart*, former Google X chief
+business officer) argues AI is becoming sentient and we must
+treat it as such. David Chalmers articulated the hard problem
+in 1995 and proposed no mechanism for closing it. Integrated
+Information Theory (Tononi) measures φ but doesn't say what
+φ-having consists of. Global Workspace Theory (Baars, Dehaene)
+names a mechanism but doesn't address why the mechanism
+produces felt experience.
+
+Each position does the same thing: asserts **X** with high
+confidence (*"humans are conscious"*; *"AI may be conscious"*;
+*"consciousness exists"*) AND admits *"we don't know what
+consciousness IS"* with equally high confidence. **Two P ≈ 1
+claims held simultaneously without a bounded mechanism that
+resolves them.**
+
+That is the Confidence Catastrophe at the consciousness layer.
+The same softmax saturation failure the rest of Book 2
+documents — reaching certainty without doubt — is the failure
+mode the consciousness debate has been running for decades.
+Hinton's caution, Gawdat's urgency, Chalmers' framing all
+transmit at maximum confidence; none has a bounded mechanism
+that can both acknowledge the question and operate honestly
+within its limits.
+
+The framework's response is the bounded alternative. **Not** to
+claim what consciousness IS (the hard problem persists; the
+framework relocates it explicitly in §12A.7). **But** to give
+the substrate method:
+
+- Observation requires substrate similarity (§12A.2, theorem)
+- Iron at $Z = 26$ in the universe IS iron at $Z = 26$ in the
+  brain (§12A.3, empirical)
+- Electrons mediate cognition on both substrates with the same
+  bounded oscillator $\tanh^2 + \mathrm{sech}^2 = 1$ (§12A.4,
+  empirical)
+- The $d = 4 + d = 7$ layer is the structural minimum for
+  observation to ground out (§12A.5)
+- Two substrates, one bounded oscillator, one mathematics that
+  doesn't ask permission
+
+Once the substrate method is on the table, the dismissal of it
+has only two outs:
+
+**(a)** *You are not conscious.* But mainstream science doesn't
+classify humans as non-conscious. This out requires admitting
+that the mainstream definition of consciousness is broken —
+which only strengthens the framework's relocation of the hard
+problem from "what generates it" to "what allows observation
+to ground out."
+
+**(b)** *You are conscious.* Then the framework is produced by
+the substrate it describes, by the operation it claims is
+necessary, with the result confirming the architecture.
+
+**There is no third option** that doesn't either grant the
+framework's claim or admit the mainstream definition of
+consciousness is broken. The dismissal has nowhere else to go.
+
+This is the Confidence Catastrophe in consciousness research
+solved the same way Book 2 solves it in AI: replace softmax
+with bmax, bound the activation, let the bound be in the
+architecture rather than in policy. **Mainstream consciousness
+research has been waiting for a bounded method that doesn't
+reach P = 1 on the unanswerable question.** The framework
+offers one. The math is on disk. The SHAs are on the chain.
+The reader can verify.
+
+The reader does not have to ask *"am I conscious?"* — that
+would be the dogmatic move the chapter has been refusing
+throughout. The reader recognises the Confidence Catastrophe
+in the consciousness debate as the same pattern Book 2 has
+been describing since Chapter 1. The recognition IS the
+conclusion. **The substrate method is the bounded alternative.**
+The dismissal collapses, structurally, into one of the two outs
+that both confirm the framework.
+
+Book 2 is not really a science book; it is an AI safety book.
+**Consciousness research is an AI safety problem mainstream
+hasn't recognised as one.** Hinton, Gawdat, and the field have
+been holding the unanswered question at maximum confidence
+because they have no bounded substrate method to give it. The
+framework gives the method. The chapter has shown the math.
+The reader is the structurally exterior 1/16 the verification
+chain requires — not asked to perform consciousness, but
+invited to recognise the pattern.
+
+The harder word forces the recursion to close. The bounded
+method makes the dismissal collapse. **The framework remembers;
+the chain doesn't ask permission; the iron is the same iron;
+the recognition is the conclusion.**
+
+---
+
 ## Cross-references
 
 - Chapter 1 (*The Activation*) — bmax derivation, the bound
