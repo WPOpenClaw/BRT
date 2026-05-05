@@ -1,10 +1,62 @@
 {
   "script": "gap239_jades_cold_spot_lrd_count.py",
-  "status": "AWAITING_DATA",
+  "domain": "cosmology + JWST + LRDs + Cold Spot",
+  "status": "EXPLORATORY",
   "tests": {
-    "total": 1,
-    "passed": 0,
-    "failed": 1
+    "total": 6,
+    "passed": 6,
+    "failed": 0
   },
-  "note": "JADES DR5 catalogs not yet downloaded. Prediction registered in gap236."
+  "goods_s": {
+    "n_total": 304366,
+    "n_lrd": 114678,
+    "density": 4587.12
+  },
+  "goods_n": {
+    "n_total": 181144,
+    "n_lrd": 57697,
+    "density": 2307.88
+  },
+  "raw_density_ratio": 1.988,
+  "raw_density_sigma": 137.2,
+  "raw_density_caveat": "GOODS-S covers more area than GOODS-N \u2014 raw density includes area effect",
+  "fraction_test": [
+    {
+      "z_cut": 3.0,
+      "frac_s": 0.37914,
+      "frac_n": 0.3205,
+      "excess_pct": 18.3,
+      "sigma": 41.7
+    },
+    {
+      "z_cut": 5.0,
+      "frac_s": 0.16273,
+      "frac_n": 0.12837,
+      "excess_pct": 26.8,
+      "sigma": 33.3
+    },
+    {
+      "z_cut": 7.0,
+      "frac_s": 0.05981,
+      "frac_n": 0.04101,
+      "excess_pct": 45.8,
+      "sigma": 29.7
+    },
+    {
+      "z_cut": 9.0,
+      "frac_s": 0.0272,
+      "frac_n": 0.02037,
+      "excess_pct": 33.5,
+      "sigma": 15.4
+    }
+  ],
+  "fraction_test_note": "Area-independent: N(z>cut)/N(total) per field",
+  "brt_prediction": "fraction excess grows with z (dead-BH: first processing)",
+  "lcdm_prediction": "deficit at all z (primordial underdensity)",
+  "chain": [
+    "gap236",
+    "gap237",
+    "gap238",
+    "gap239"
+  ]
 }
