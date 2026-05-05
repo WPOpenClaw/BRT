@@ -571,7 +571,7 @@ confirmed:
   values in `gap239_jades_cold_spot_lrd_count.py`.
 - Cold Spot amplitude −150 μK total (BH-interior potential
   −131.2 μK at 87.4% + bridge toll −18.8 μK at 12.6%) —
-  matches `gap235_cold_spot_residual.py` and `gap237_cold_spot_derived.py`.
+  matches `gap235_residual_hunt.py` and `gap237_cold_spot_derived.py`.
 - TWINKLE 5.9σ no-variability deficit on 18 LRDs — matches
   the chapter's citation.
 - Pustilnik 2018 Eridanus iron depletion — matches the
