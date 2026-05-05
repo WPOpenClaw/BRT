@@ -1,15 +1,15 @@
 # D=2 Carrier Triplet Theorem — Exhaustive Audit (2026-05-04)
 
 **Status:** VERIFICATION
-**Generated:** 2026-05-04T20:25:01.984559+00:00
+**Generated:** 2026-05-05T17:31:04.618245+00:00
 **Theorem:** `books/book3/final/appendix_h_d2_triplet_theorem.md`
 **SOT subtopic:** `docs/SOT/d2_carrier_triplet_theorem.md`
 
 ## 1. Scope
 
-- Targets scanned: **305** (all `gap*.py` at repo root + Appendix H + SOT subtopic)
-- Total raw hits: **578** across six heuristics
-- After dedup: **436** unique hits
+- Targets scanned: **307** (all `gap*.py` at repo root + Appendix H + SOT subtopic)
+- Total raw hits: **582** across six heuristics
+- After dedup: **440** unique hits
 
 ## 2. Methodology
 
@@ -33,18 +33,18 @@ Each hit classified as:
 
 | Category | Count |
 |---|---|
-| CATALOGUED | 283 |
+| CATALOGUED | 284 |
 | CASCADE | 24 |
-| CANDIDATE | 125 |
+| CANDIDATE | 128 |
 | COUNTER | 1 |
 | NOISE (filtered) | 3 |
-| **Total unique** | **436** |
+| **Total unique** | **440** |
 
 **Falsification flag:** `FALSIF=0`
 
 **Theorem stands.** No CANDIDATE resolves to a non-d=2 unifier under the strict §3 criterion; all hits classify as CATALOGUED, CASCADE, or COUNTER per the established taxonomy.
 
-## CATALOGUED hits (283)
+## CATALOGUED hits (284)
 
 Hits matching one of the seven verified instances in Appendix H §4. Confirms the existing catalog is correctly indexed across the gap-script chain.
 
@@ -88,24 +88,25 @@ Hits matching one of the seven verified instances in Appendix H §4. Confirms th
 - **L318** (H6, self-reference doc (auto)): `the carrier's eigenstructure). Three faces of one operator. The`
 - **L319** (H2, self-reference doc (auto)): `multiplicities [1, 6, 6] sum to 13 = |PG(2, F₃)|, reflecting`
 - **L321** (H1, Gauge_triplet): `([1, 3, 9]) from a different decomposition of the same 13 points.`
-- **L323** (H5, self-reference doc (auto)): `## §5. The cascade — three-fold signature into matter`
-- **L326** (H5, self-reference doc (auto)): `The three-fold signature does not stop at the gauge groups; it`
-- **L331** (H4, self-reference doc (auto)): `| Layer | Three-fold structure | Origin |`
-- **L334** (H1, Gauge_triplet): `| Gauge | U(1) × SU(2) × SU(3) | Schubert cells [1, 3, 9] of PG(2, F₃) |`
-- **L338** (H5, self-reference doc (auto)): `| Bulk matter | macroscopic objects | three-fold signature dissolved |`
-- **L349** (H3, self-reference doc (auto)): `Strict interpretation: only the gauge layer is a "three faces of`
-- **L366** (H3, self-reference doc (auto)): `The theorem requires *one object*, *three faces*. Triplets that`
-- **L373** (H2, self-reference doc (auto)): `reference). Three engines spanning [2, 4, 11], not one object.`
-- **L380** (H3, self-reference doc (auto)): `at different dimensions, not one object with three faces. The`
-- **L394** (H5, self-reference doc (auto)): `In all four cases, the structure is *not* "one object, three`
-- **L396** (H5, self-reference doc (auto)): `non-d=2 triplet candidate fails one of the three required`
-- **L404** (H5, self-reference doc (auto)): `If you observe a phenomenon that admits three coherent names`
-- **L408** (H6, self-reference doc (auto)): `> **Three names for one thing? It's the photon shell.**`
-- **L487** (H5, self-reference doc (auto)): `# §4.2 Three classes of infinity`
-- **L489** (H5, self-reference doc (auto)): `python gap88_axiom_to_lagrangian.py      # 24 tests, three axioms → seven theorems`
-- **L491** (H5, Cold_Spot_triplet): `# §4.3 Cold Spot triplet (d_carrier = 2 in all three)`
-- **L506** (H1, Gauge_triplet): `# §4.7 Gauge triplet (Schubert cells [1, 3, 9])`
-- **L541** (H6, self-reference doc (auto)): `**Three names for one thing means the photon shell.** Always.`
+- **L328** (H5, self-reference doc (auto)): `d=3 intermediate layer. Three faces:`
+- **L371** (H5, self-reference doc (auto)): `## §5. The cascade — three-fold signature into matter`
+- **L374** (H5, self-reference doc (auto)): `The three-fold signature does not stop at the gauge groups; it`
+- **L379** (H4, self-reference doc (auto)): `| Layer | Three-fold structure | Origin |`
+- **L382** (H1, Gauge_triplet): `| Gauge | U(1) × SU(2) × SU(3) | Schubert cells [1, 3, 9] of PG(2, F₃) |`
+- **L386** (H5, self-reference doc (auto)): `| Bulk matter | macroscopic objects | three-fold signature dissolved |`
+- **L397** (H3, self-reference doc (auto)): `Strict interpretation: only the gauge layer is a "three faces of`
+- **L414** (H3, self-reference doc (auto)): `The theorem requires *one object*, *three faces*. Triplets that`
+- **L421** (H2, self-reference doc (auto)): `reference). Three engines spanning [2, 4, 11], not one object.`
+- **L428** (H3, self-reference doc (auto)): `at different dimensions, not one object with three faces. The`
+- **L442** (H5, self-reference doc (auto)): `In all four cases, the structure is *not* "one object, three`
+- **L444** (H5, self-reference doc (auto)): `non-d=2 triplet candidate fails one of the three required`
+- **L452** (H5, self-reference doc (auto)): `If you observe a phenomenon that admits three coherent names`
+- **L456** (H6, self-reference doc (auto)): `> **Three names for one thing? It's the photon shell.**`
+- **L535** (H5, self-reference doc (auto)): `# §4.2 Three classes of infinity`
+- **L537** (H5, self-reference doc (auto)): `python gap88_axiom_to_lagrangian.py      # 24 tests, three axioms → seven theorems`
+- **L539** (H5, Cold_Spot_triplet): `# §4.3 Cold Spot triplet (d_carrier = 2 in all three)`
+- **L554** (H1, Gauge_triplet): `# §4.7 Gauge triplet (Schubert cells [1, 3, 9])`
+- **L589** (H6, self-reference doc (auto)): `**Three names for one thing means the photon shell.** Always.`
 
 ### `docs/SOT/d2_carrier_triplet_theorem.md`
 
@@ -502,9 +503,9 @@ Hits showing three-fold replication into the matter sector. These exhibit the ca
 
 ### `books/book3/final/appendix_h_d2_triplet_theorem.md`
 
-- **L336** (H5, three fermion families): `| Generations | three fermion families | C(d, 2) / 2 = 3, forced by q = 3 (Chapter 3 §4, gap55) |`
-- **L341** (H3, three generations): `quark colours, through the three generations, the three-fold`
-- **L415** (H5, three Schubert cells): `as three Schubert cells of one PG(2, F₃) decomposition, the`
+- **L384** (H5, three fermion families): `| Generations | three fermion families | C(d, 2) / 2 = 3, forced by q = 3 (Chapter 3 §4, gap55) |`
+- **L389** (H3, three generations): `quark colours, through the three generations, the three-fold`
+- **L463** (H5, three Schubert cells): `as three Schubert cells of one PG(2, F₃) decomposition, the`
 
 ### `docs/SOT/d2_carrier_triplet_theorem.md`
 
@@ -554,7 +555,7 @@ Hits showing three-fold replication into the matter sector. These exhibit the ca
 - **L121** (H5, three Schubert cells): `# 3. Exactly three Schubert cells (no fourth slot)`
 - **L122** (H5, three Schubert cells): `check("exactly three Schubert cells — no fourth slot",`
 
-## CANDIDATE hits (125)
+## CANDIDATE hits (128)
 
 New three-fold structures surfaced by the heuristics that did not match a catalogued instance, cascade marker, or counter-example. Each requires human review against the strict §3 criterion to decide whether it is (a) a new instance with d=2 unifier, (b) a cascade extension, or (c) a counter-example.
 
@@ -763,6 +764,15 @@ New three-fold structures surfaced by the heuristics that did not match a catalo
 - **L12** (H5, needs human review): `§11.7 of THE_COLD_SPOT_THREE_EPOCHS.md identifies three stages of`
 - **L15** (H4, needs human review): `Stage         | σ regime    | Accessible states`
 
+### `gap246_frame_correction_delta_cp.py`
+
+- **L372** (H4, needs human review): `print("  Note: 26 = 2|PG(2,F₃)| and 29 = 2|PG| + q = 26 + 3")`
+
+### `gap247_em_planetary_formation.py`
+
+- **L486** (H5, needs human review): `print("  The same d=2 carrier principle at three scales:")`
+- **L594** (H5, needs human review): `print("  from three independent BRT mechanisms cascading.")`
+
 ### `gap28_ratio_clusters.py`
 
 - **L302** (H2, needs human review): `center = np.mean([mu_val, curie_debye, eprl])`
@@ -875,4 +885,4 @@ All CANDIDATE hits should be adjudicated in the next pass. Confirmed new strict 
 
 ---
 
-*Generated by `gap245_d2_triplet_audit.py` on 2026-05-04 20:25 UTC.*
+*Generated by `gap245_d2_triplet_audit.py` on 2026-05-05 17:31 UTC.*

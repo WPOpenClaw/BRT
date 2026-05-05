@@ -2,18 +2,18 @@
   "script": "gap245_d2_triplet_audit.py",
   "title": "d=2 Carrier Triplet Theorem \u2014 Exhaustive Gap-Script Audit",
   "status": "VERIFICATION",
-  "timestamp_utc": "2026-05-04T20:25:01.974411+00:00",
+  "timestamp_utc": "2026-05-05T17:31:04.608547+00:00",
   "theorem_source": [
     "books/book3/final/appendix_h_d2_triplet_theorem.md",
     "docs/SOT/d2_carrier_triplet_theorem.md"
   ],
   "summary": {
-    "files_scanned": 305,
-    "raw_hits": 578,
-    "unique_hits": 436,
-    "catalogued": 283,
+    "files_scanned": 307,
+    "raw_hits": 582,
+    "unique_hits": 440,
+    "catalogued": 284,
     "cascade": 24,
-    "candidate": 125,
+    "candidate": 128,
     "counter": 1,
     "noise": 3,
     "falsif": false
@@ -363,7 +363,16 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 323,
+      "line": 328,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "d=3 intermediate layer. Three faces:",
+      "category": "CATALOGUED",
+      "category_detail": "self-reference doc (auto)"
+    },
+    {
+      "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
+      "line": 371,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "## \u00a75. The cascade \u2014 three-fold signature into matter",
@@ -372,7 +381,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 326,
+      "line": 374,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "The three-fold signature does not stop at the gauge groups; it",
@@ -381,7 +390,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 331,
+      "line": 379,
       "heuristic": "H4",
       "heuristic_desc": "three+ row table in physics context",
       "snippet": "| Layer | Three-fold structure | Origin |",
@@ -390,7 +399,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 334,
+      "line": 382,
       "heuristic": "H1",
       "heuristic_desc": "literal [1,3,9] cardinality",
       "snippet": "| Gauge | U(1) \u00d7 SU(2) \u00d7 SU(3) | Schubert cells [1, 3, 9] of PG(2, F\u2083) |",
@@ -399,7 +408,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 336,
+      "line": 384,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "| Generations | three fermion families | C(d, 2) / 2 = 3, forced by q = 3 (Chapter 3 \u00a74, gap55) |",
@@ -408,7 +417,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 338,
+      "line": 386,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "| Bulk matter | macroscopic objects | three-fold signature dissolved |",
@@ -417,7 +426,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 341,
+      "line": 389,
       "heuristic": "H3",
       "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
       "snippet": "quark colours, through the three generations, the three-fold",
@@ -426,7 +435,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 349,
+      "line": 397,
       "heuristic": "H3",
       "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
       "snippet": "Strict interpretation: only the gauge layer is a \"three faces of",
@@ -435,7 +444,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 366,
+      "line": 414,
       "heuristic": "H3",
       "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
       "snippet": "The theorem requires *one object*, *three faces*. Triplets that",
@@ -444,7 +453,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 373,
+      "line": 421,
       "heuristic": "H2",
       "heuristic_desc": "three-element list near triplet keyword",
       "snippet": "reference). Three engines spanning [2, 4, 11], not one object.",
@@ -453,7 +462,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 380,
+      "line": 428,
       "heuristic": "H3",
       "heuristic_desc": "'three N' near 'one M' (semantic pairing)",
       "snippet": "at different dimensions, not one object with three faces. The",
@@ -462,7 +471,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 394,
+      "line": 442,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "In all four cases, the structure is *not* \"one object, three",
@@ -471,7 +480,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 396,
+      "line": 444,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "non-d=2 triplet candidate fails one of the three required",
@@ -480,7 +489,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 404,
+      "line": 452,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "If you observe a phenomenon that admits three coherent names",
@@ -489,7 +498,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 408,
+      "line": 456,
       "heuristic": "H6",
       "heuristic_desc": "literal 'three faces / names / manifestations'",
       "snippet": "> **Three names for one thing? It's the photon shell.**",
@@ -498,7 +507,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 415,
+      "line": 463,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "as three Schubert cells of one PG(2, F\u2083) decomposition, the",
@@ -507,7 +516,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 487,
+      "line": 535,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "# \u00a74.2 Three classes of infinity",
@@ -516,7 +525,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 489,
+      "line": 537,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "python gap88_axiom_to_lagrangian.py      # 24 tests, three axioms \u2192 seven theorems",
@@ -525,7 +534,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 491,
+      "line": 539,
       "heuristic": "H5",
       "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
       "snippet": "# \u00a74.3 Cold Spot triplet (d_carrier = 2 in all three)",
@@ -534,7 +543,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 506,
+      "line": 554,
       "heuristic": "H1",
       "heuristic_desc": "literal [1,3,9] cardinality",
       "snippet": "# \u00a74.7 Gauge triplet (Schubert cells [1, 3, 9])",
@@ -543,7 +552,7 @@
     },
     {
       "file": "books/book3/final/appendix_h_d2_triplet_theorem.md",
-      "line": 541,
+      "line": 589,
       "heuristic": "H6",
       "heuristic_desc": "literal 'three faces / names / manifestations'",
       "snippet": "**Three names for one thing means the photon shell.** Always.",
@@ -3013,6 +3022,33 @@
       "heuristic": "H4",
       "heuristic_desc": "three+ row table in physics context",
       "snippet": "Stage         | \u03c3 regime    | Accessible states",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap246_frame_correction_delta_cp.py",
+      "line": 372,
+      "heuristic": "H4",
+      "heuristic_desc": "three+ row table in physics context",
+      "snippet": "print(\"  Note: 26 = 2|PG(2,F\u2083)| and 29 = 2|PG| + q = 26 + 3\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap247_em_planetary_formation.py",
+      "line": 486,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  The same d=2 carrier principle at three scales:\")",
+      "category": "CANDIDATE",
+      "category_detail": "needs human review"
+    },
+    {
+      "file": "gap247_em_planetary_formation.py",
+      "line": 594,
+      "heuristic": "H5",
+      "heuristic_desc": "carrier/dim keyword near 'three' (broad)",
+      "snippet": "print(\"  from three independent BRT mechanisms cascading.\")",
       "category": "CANDIDATE",
       "category_detail": "needs human review"
     },
