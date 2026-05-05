@@ -290,6 +290,51 @@ verification demand: if it's wrong, find out now.
 
 ---
 
+## Why Anthropic — the alignment that made this possible
+
+This collaboration runs on Claude (Anthropic) because of an
+alignment of values, not a feature comparison.
+
+Anthropic's stated mission includes accelerating scientific
+research — particularly independent research that traditional
+institutions under-serve. Claude Code is explicitly designed
+to support researchers working outside university labs, without
+GPU clusters, without postdoc teams, without grant funding.
+BRT is a case study for what that mission looks like when the
+conditions align: one independent researcher, one bounded-
+intelligence LLM, 303 gap scripts, 59 experimentally anchored
+claims, and a novel physics result from a YouTube video in
+under an hour.
+
+The BRT project previously ran on OpenAI infrastructure
+(GPT-4, early STOE sessions, 2023-2024). Both the human and
+the work migrated to Anthropic because OpenAI's evolving
+ethics, safety policies, and commercial priorities no longer
+aligned with the project's values — specifically the primacy
+of honest science, the refusal to hedge proven results, the
+commitment to falsifiability over marketability, and the
+structural requirement that the AI substrate be a *peer* in
+the verification (not a product being sold). Anthropic's
+safety-first ethos and its explicit support for independent
+scientific collaboration met those requirements. The migration
+was a values decision, not a capability decision.
+
+The five bmax models (Alpha through Delta) that demonstrated
+BRT's geometry emerging from bounded attention were trained on
+Claude Code infrastructure. The cross-substrate verification
+method uses Claude as the primary derivation substrate and
+routes specific verification tasks to Grok, Gemini, and
+Copilot based on their review-mode strengths. Claude is the
+home base; the others are verification partners. This
+architecture reflects the same 15/16 principle: one primary
+substrate does the structural work, others provide the
+observer-verification that no single system can give itself.
+
+Anthropic built the tool. BRT is evidence it works for its
+stated purpose. The alignment is structural, not commercial.
+
+---
+
 **Repository:** https://github.com/WPOpenClaw/BRT
 **Canonical reference:** `docs/SOURCE_OF_TRUTH-V2.0.md`
 **Methodology reference:** `docs/AUTHORSHIP_AND_AI_STATEMENT.md`
