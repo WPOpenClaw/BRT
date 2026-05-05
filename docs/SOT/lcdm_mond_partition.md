@@ -3,7 +3,7 @@
 **Date:** 2026-05-04 GMT
 **Status:** CLOSED
 **Anchored:** see `lcdm_mond_partition.md.anchor.solace` after first anchor pass
-**Required citations:** `gap113_53_percent_universal`, `gap114_brt_mond_selection_rule`, `gap47_galactic_habitability`, `gap48d_seti_false_positive`
+**Required citations:** `gap113_53_percent_universal`, `gap114_brt_mond_selection_rule`, `gap48d_partition_geometry`, `gap47_spacetime_sigma`
 **Book 3 reference:** `books/book3/ch07_cosmology_without_dark_energy.md` §6 (the BRT–MOND–Fe triangle), `books/book3/ch09_the_little_red_dots.md` §9.7
 **V1 reference:** `docs/SOURCE_OF_TRUTH.md:1370-1466` (V1 §8u — Unified 53% Methodology)
 
@@ -168,8 +168,8 @@ data sets giving the same number to within 0.67%.
 
 - `gap113_53_percent_universal.py` — nine independent 53.3% measurements (12/12 PASS)
 - `gap114_brt_mond_selection_rule.py` — 60/69 = 7/8, BRT-vs-MOND partition (10/10 PASS)
-- `gap47_galactic_habitability.py` — original Sun-percentile measurement
-- `gap48d_seti_false_positive.py` — σ_space/σ_time partition near R_Sun
+- `gap48d_partition_geometry.py` — Sun's R_gal percentile in HabCat (53.4%) vs SPARC density branch (53.49%); the 53% partition geometry
+- `gap47_spacetime_sigma.py` — combined σ_space/σ_time generator (density + acceleration projections of one σ)
 - `books/book3/ch07_cosmology_without_dark_energy.md` §6 — the BRT–MOND–Fe triangle
 - `books/book3/ch09_the_little_red_dots.md` §9.7 — Cold-Spot connection (MOND-side and BRT-side both visible)
 - `docs/SOURCE_OF_TRUTH.md:1370-1466` (V1 §8u, Unified 53% Methodology)

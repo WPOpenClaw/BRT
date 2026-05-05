@@ -1827,7 +1827,7 @@ ambitious extension of §11.7 to a multi-multipole ladder.
 **The next iteration is gap245 itself, refined.**  The script
 carries its own iteration history through git — each refinement
 committed with an honest explanation in the message — until the
-question converges.  Letter suffixes (gap40a/b/c/d pattern) are
+question converges.  Letter suffixes (gap40/b/c/d pattern) are
 reserved for genuine STRUCTURAL VARIANTS of a question, not for
 methodology refinements within one variant.
 
@@ -1874,7 +1874,7 @@ because the baselines are not BRT-aware.  Held PROVISIONAL.
 > "One run of a gap script is not the result.  The result comes
 > after refinement testing.  We iterate the SAME script with
 > committed explanations until it works.  Letter suffixes are
-> for genuinely different structural variants (gap40a/b/c/d are
+> for genuinely different structural variants (gap40/b/c/d are
 > different topics under the same question), not for methodology
 > refinements of one variant.  The cut-off — when we 'can not'
 > — is the absence of decisive data, such as LiteBIRD's r

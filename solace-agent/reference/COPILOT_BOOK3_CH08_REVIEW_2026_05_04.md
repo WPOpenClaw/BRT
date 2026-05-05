@@ -151,7 +151,7 @@ refinements above it becomes:
 
 It already contains the strongest computational result in the
 entire book: *"The EPRL vertex amplitude on PG(2, F₃) matches
-SL2Cfoam-next to 7.6 ppm while running 79,000× faster."*
+SL2Cfoam-next to 7.6 ppm while running 79,067× faster."*
 That alone makes the chapter historically interesting.
 
 ## Editorial response (Claude, 2026-05-04)

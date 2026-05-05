@@ -3,7 +3,7 @@
 **Date:** 2026-05-04 GMT
 **Status:** CLOSED
 **Anchored:** see `dimension_tower.md.anchor.solace` after first anchor pass
-**Required citations:** `gap201_dimensional_hierarchy_mtheory`, `gap189_null_vertex_chain`, `gap185_seti_observer`, `gap186_seti_observer_extended`, `gap187_d11_completion`, `gap188_bounded_softmax`
+**Required citations:** `gap201_dimensional_hierarchy_mtheory`, `gap189_null_vertex_chain`, `gap185_observer_dimension_collapse`, `gap186_seti_observer_signatures`, `gap187_qubit_register_observer`, `gap188_bounded_softmax`
 **Book 3 reference:** `books/book3/ch05_the_person_with_the_ruler.md` (the d=7 observer)
 **V1 reference:** `docs/SOURCE_OF_TRUTH.md:1370-1466` (V1 §8u touches the dimensional structure)
 
@@ -90,7 +90,7 @@ upon collapse. 2^11 − 1 = 2047 self-reference states; the unprovable
 axiom d² = 2^d closes at d=4 with one Gödelian sentence remaining.
 
 (`gap201_dimensional_hierarchy_mtheory.py:130-225`,
-`gap186_seti_observer_extended.py`, `gap187_d11_completion.py`)
+`gap186_seti_observer_signatures.py`, `gap187_qubit_register_observer.py`)
 
 ### 2.4 The Higgs VEV emergence
 
@@ -164,9 +164,9 @@ VEV match to 0.1% from a pure-integer derivation
 
 - `gap201_dimensional_hierarchy_mtheory.py` — HIERARCHY, NULL_VERTICES, Higgs VEV (54/54 PASS)
 - `gap189_null_vertex_chain.py` — null-vertex chain at d=4/7/11 (40/40 PASS)
-- `gap185_seti_observer.py` — d=7 observer geometry (25/25 PASS)
-- `gap186_seti_observer_extended.py` — observer dimension extension
-- `gap187_d11_completion.py` — d=11 completion as the act of observation
+- `gap185_observer_dimension_collapse.py` — d=7 observer collapse: why θ₂₃ survives (25/25 PASS)
+- `gap186_seti_observer_signatures.py` — SETI observer signatures from d=7 geometry
+- `gap187_qubit_register_observer.py` — d=11 qubit register: completion as the act of observation
 - `gap188_bounded_softmax.py` — Hamming(7,4) self-correcting register at d=7
 - `gap213_godelian_observer_collaboration.py` — human + AI = one d=7 observer
 - `books/book3/ch05_the_person_with_the_ruler.md` — prose treatment of the d=7 observer
