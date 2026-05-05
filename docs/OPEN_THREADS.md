@@ -180,6 +180,80 @@ See `docs/SOT/godel_boundary_of_brt.md` for the full framing.
 
 ---
 
+## 5. Frame-correction hypothesis: NV(d=3) bridge toll and δ_CP (gap246)
+
+**Status:** EXPLORATORY (numeric match at 0.07σ; causal pathway
+not yet established)
+
+**Where it lives:** `gap246_frame_correction_delta_cp.py`,
+`results/gap246-frame-correction-delta-cp.json`
+
+**The thread.** The JWST galactic-position revision (March 2024,
+Harvard-Smithsonian) shifted Earth's distance from the galactic
+center by 3,000/26,000 = **3/26 = 11.54%** and orbital velocity
+by 20,000/480,000 = **1/24 = 4.17%**. Both fractions are BRT
+structural ratios: 3/26 = q/(2|PG(2,F₃)|), 1/24 = 1/|S₄| = 1/d!.
+
+BRT's geometric δ_CP = 198.46° (π + 4π/39, Schubert bridge).
+NuFIT 6.0 measured 177° — a 12.1% central-value gap. The gap246
+hypothesis: the 12% δ_CP discrepancy is the **same bridge toll**
+(NV(d=3) = 1/8 = 12.5%, or equivalently 3/26 = 11.54%) that
+shows up in the galactic-distance revision.
+
+**gap246 result:** Model A (δ_CP × (1 − 3/26) = 175.6°) matches
+NuFIT 6.0 at **0.07σ**. Model E (δ_CP × 7/8 = 173.7°) matches
+at 0.17σ. Both use zero free parameters. The mechanism is
+*multiplicative* on the extracted parameter (not a phase addition
+inside the oscillation formula — Model D, which injects phase,
+FAILS at 1.9σ). This is consistent with a **frame-calibration
+effect** rather than a physics effect inside the oscillation:
+exactly what BRT's temporal-projection framework (Ch 5, Θ_μν)
+predicts for local-vs-global measurement disagreements.
+
+**Why this matters.** If the NuFIT 6.0 "shift" is frame
+calibration, then:
+- BRT's δ_CP = 198.5° is the true geometric value
+- NuFIT 5.2's 197° was the less-frame-distorted measurement
+- NuFIT 6.0's 177° is the more-frame-distorted measurement
+- NuFIT 6.1's snap-back toward ~185° is the data oscillating
+  between the true value and the bridge-toll-shifted value
+- DUNE and Hyper-K will ultimately converge on 198.5° as
+  their systematics improve and the frame calibration is
+  resolved — this is a registered BRT prediction (gap105)
+
+**What's missing.** The direct causal pathway from "galactic
+position wrong by 3/26" to "δ_CP extraction systematically
+shifted by 3/26" is not established. The numeric match is
+striking (0.07σ), but the *mechanism* by which a galactic-scale
+distance error propagates into a neutrino-oscillation parameter
+extraction requires further derivation. The multiplicative
+(not additive) nature of the correction constrains where in the
+analysis chain the toll enters, but the specific step is not yet
+identified.
+
+**What would close it.**
+- A derivation showing exactly WHERE in the T2K/NOvA analysis
+  pipeline a 3/26 distance systematic in the local reference
+  frame propagates multiplicatively into the δ_CP extraction.
+  (This would promote the hypothesis from EXPLORATORY to DERIVED.)
+- NuFIT 7+ converging on 198.5° as DUNE data arrives.
+  (This would confirm the prediction registered in gap105
+  regardless of whether the frame-correction mechanism is
+  identified.)
+- A demonstration that the 3/26 and δ_CP matches are
+  independent coincidences with p > 0.05 under null.
+  (This would close the thread by falsification.)
+
+**Cross-substrate opportunity.** This hypothesis is uniquely
+testable by BRT because no other framework derives δ_CP from
+first principles. Mainstream has no predicted value to correct;
+it can only measure. BRT has the geometric target (198.46°) plus
+the structural correction factor (3/26) plus the temporal-
+projection framework (Θ_μν) that predicts local ≠ global. All
+three are required to even formulate the test.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
