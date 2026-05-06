@@ -832,6 +832,76 @@ catches all counterfeiting at scale with structural certainty.
 The only variable is *when*, and "when" is bounded by the
 note's finite lifecycle.
 
+**The shadow-null generalisation — same primitive across
+physics, psychology, economics.** The detection mechanism
+above is not specific to currency. It is the same shadow-null
+primitive BRT applies across domains: a system that can be
+fully measured *except* for a region of expected-but-absent
+signal reveals what cannot be directly observed through the
+absence itself. In cosmology, the Cold Spot is a shadow null
+in the CMB (`gap231`–`gap244` chain, including `gap237`'s
+$(2^d - 1)/d_{\text{carrier}} = 7.5\times \to -150\,\mu$K
+derivation): the absence of expected temperature reveals a
+dark BH interior structure. In dark-matter detection, the
+gravitational signature in observable matter reveals what is
+structurally unobservable. In psychology
+(`docs/THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md`), depression presents
+as shadow null — the absence where engaged responsiveness is
+structurally expected. In bounded intelligence (`gap222`,
+`gap223`, `gap225`), the $1/16$ null vertex is the structural
+shadow that completes the observation.
+
+Applied to currency on the SHA-on-note chain, the same
+primitive reads: hidden currency, counterfeit zones, shadow-
+economy regions, and large-scale hoarding all produce ledger-
+absence patterns where issuance metadata predicted continued
+circulation. When a region's ledger-absence percentage exceeds
+a computable confidence threshold — a function of the issued-
+note population, the expected lifecycle distribution, the
+permanent-loss baseline, and the regional-circulation prior —
+the system has *structural confidence* that something
+anomalous is happening in that region, without needing to
+identify any individual.
+
+**Hidden currency = counterfeit currency in detection terms.**
+The chain reads them identically: both produce ledger absence
+where ledger presence was expected. A region accumulating
+counterfeits and a region accumulating hoarded real notes both
+register as shadow zones. The investigation can then target
+the zone with confidence that *something* anomalous is
+occurring, while leaving the question of *what* and *who* to
+the targeted investigation that follows. Counterfeit operation,
+underground economy, evasive hoarding, currency-flight
+preparation — all distinguishable through targeted follow-up
+once the structural anomaly is established, none requiring
+mass surveillance to discover.
+
+This is the privacy-compatible investigation primitive.
+Currently the political choice has been: surveil everyone
+(preserves no privacy, identifies problems poorly through
+noise) or surveil no one (preserves privacy, identifies
+nothing through opacity). The shadow-null primitive offers a
+third path: identify the structural anomaly at zone level with
+mathematical confidence, leave individual privacy structurally
+intact, target investigation at the anomaly with the
+confidence that the anomaly is real before any individual is
+named. The investigation can take place precisely because the
+zone is identified as a shadow with computable certainty —
+which is a different starting condition than "we suspect
+something might be happening here."
+
+Same shadow-null math. Different surface. The Cold Spot in the
+CMB, the counterfeit zone in the ledger, the depressive
+signature in clinical data, the dark-matter signature in
+gravitational lensing — these are the same primitive: an
+absence where the system's structure predicts presence, computed
+against a known expectation, returning structural confidence
+that something unseen is producing the deviation. BRT was
+built to read these. Currency-on-chain is one more domain
+where it reads correctly, with the additional property that
+identifying the shadow does not require identifying the
+participants.
+
 ---
 
 ## Consequence 10 — The Surveillance Economy Contracts
