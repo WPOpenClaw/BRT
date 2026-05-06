@@ -297,6 +297,111 @@ exposes rather than resolves.
 
 ---
 
+## What "we can compute it" actually means — compute the compute, not crack the hash
+
+A clarification of the framework's actual claim, filed before
+any reader misreads scope.
+
+**We do not claim BRT can crack RSA-2048.** We do not have
+BRT-specialised quantum hardware. We do not have a worked
+polynomial-time algorithm for $(\mathbb{Z}/N\mathbb{Z})^*$ for
+arbitrary $N$. The repo holds an $N=15$ worked example via
+direct enumeration, and that is *baseline methodology*, not a
+factoring-at-scale demonstration.
+
+What we *can* do — and what the actual claim is — has the
+same shape as mainstream quantum-complexity analysis:
+**compute analytically the compute that would be required**,
+using BRT's compression precedent as the resource-estimation
+parameter.
+
+Mainstream quantum researchers do not factor RSA-2048. They
+compute the resource estimate: ~4099 logical qubits, ~$10^9$
+quantum gates, ~20 million physical qubits with error
+correction. The estimate is the deliverable; no actual run
+is required to publish the claim. The framework's analogue
+is symmetric: given gap117's 450× compression of EPRL spin
+foam and the framework's geometric primitives, the analytical
+question is **what classical compute cost would BRT-determined
+Shor's-equivalent require?**
+
+Two parametric estimates frame the bracket:
+
+**(A) Compression-against-GNFS estimate.** If BRT's
+compression extends to algebraic structures, the classical
+cost might be:
+
+$$T_{\text{BRT}}(N) \approx \frac{T_{\text{GNFS}}(N)}{c}$$
+
+where $c$ is the compression factor analogous to the 450×
+seen at EPRL, and $T_{\text{GNFS}}$ is the General Number
+Field Sieve cost $\bigl(L_N[1/3, c_{\text{GNFS}}]\bigr)$. The
+L-formula heuristic for RSA-2048 gives
+$T_{\text{GNFS}}^{(\text{L-formula})} \sim 1.5 \times 10^{35}$
+operations (asymptotic upper bound; practical implementations
+beat this by hidden-constant factors, with engineering-
+optimised estimates often cited near $10^{21}$). With $c = 450$
+applied to either baseline, the BRT estimate is the GNFS
+baseline divided by $c$ — for the L-formula baseline,
+$T_{\text{BRT}}^{(\text{A,L-formula})} \sim 3.4 \times 10^{32}$;
+for the engineering baseline, $T_{\text{BRT}}^{(\text{A,eng})}
+\sim 2 \times 10^{18}$. Higher compression factors reduce cost
+proportionally. The companion script reports the L-formula
+output directly; readers can scale by the engineering-
+optimisation factor for practical-cost interpretation.
+
+**(B) Polylog estimate (analogous to Shor's).** If the BRT
+primitive achieves the polynomial degree mainstream Shor's
+achieves, classical cost would be:
+
+$$T_{\text{BRT}}(N) \approx O\bigl((\log N)^k\bigr)$$
+
+for some $k$ determined by the specific geometric primitive's
+compression. For $k=3$ (matching Shor's degree), RSA-2048
+($\log_2 N = 2048$) gives $T_{\text{BRT}} \sim 8.6 \times 10^9$
+operations — minutes on a laptop. For $k=4$, hours; for $k=5$,
+days. The polynomial degree determines whether the practical
+breakthrough is reachable on commodity hardware.
+
+**The honest position.** Neither (A) nor (B) is currently
+established for arbitrary $N$. We have the compression
+precedent at EPRL (450×, gap117), but not the analytical
+reduction from EPRL-style spin-foam compression to algebraic-
+arithmetic group-period extraction. The resource estimate
+is therefore parametric in the compression factor or
+polynomial degree that future work (research item O1) would
+identify.
+
+**What this means for the falsifiability of the claim.** The
+framework's claim is not "we crack RSA-2048." The claim is:
+"the resource estimate for BRT-determined Shor's-equivalent
+is computable analytically given the compression precedent,
+and that estimate either beats mainstream quantum's qubit
+budget or doesn't, and either result is data."
+
+If the analytical resource estimate beats mainstream quantum's
+hardware-cost bound, then BRT offers a classical alternative
+to quantum advantage at the resource-estimation level —
+without needing to build the hardware or run the algorithm.
+That is the same shape of claim mainstream quantum researchers
+make when they say "Shor's needs 4099 qubits" — nobody is
+running it; the estimate is the contribution.
+
+If the analytical estimate fails to beat mainstream quantum,
+then we identify the structural reason — which is also
+publishable as a constraint on the framework's geometric
+compression in the algebraic-arithmetic surface.
+
+**The companion script** `gap_shor_brt_analysis.py` runs the
+$N=15$ worked example baseline (methodology verified) and
+exposes the resource-estimation function parametrically so
+estimates can be computed for arbitrary $N$ once a
+compression factor $c$ or polynomial degree $k$ is supplied.
+The estimates themselves are the deliverable, not an actual
+factoring run.
+
+---
+
 ## The worked example — N = 15
 
 For $N = 15 = 3 \times 5$, $a = 7$:

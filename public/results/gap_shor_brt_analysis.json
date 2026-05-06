@@ -1,8 +1,8 @@
 {
   "script": "gap_shor_brt_analysis.py",
   "status": "RESEARCH-DIRECTION",
-  "method": "enumeration baseline (not polynomial in log N)",
-  "timestamp_utc": "2026-05-06T21:12:49.356473+00:00",
+  "method": "enumeration baseline (not polynomial in log N) + parametric resource estimates",
+  "timestamp_utc": "2026-05-06T21:23:33.544206+00:00",
   "worked_example": {
     "N": 15,
     "a": 7,
@@ -26,6 +26,45 @@
     ],
     "verification": "PASS"
   },
+  "resource_estimates": [
+    {
+      "RSA_bit_length": 1024,
+      "mainstream_GNFS_classical_ops": "1.32e+26",
+      "mainstream_Shor_quantum_gates": 1073741824,
+      "mainstream_Shor_logical_qubits": 2051,
+      "BRT_compression_against_GNFS_ops_c450": "2.92e+23",
+      "BRT_polylog_k3_ops": 1073741824,
+      "BRT_polylog_k4_ops": 1099511627776
+    },
+    {
+      "RSA_bit_length": 2048,
+      "mainstream_GNFS_classical_ops": "1.53e+35",
+      "mainstream_Shor_quantum_gates": 8589934592,
+      "mainstream_Shor_logical_qubits": 4099,
+      "BRT_compression_against_GNFS_ops_c450": "3.41e+32",
+      "BRT_polylog_k3_ops": 8589934592,
+      "BRT_polylog_k4_ops": 17592186044416
+    },
+    {
+      "RSA_bit_length": 3072,
+      "mainstream_GNFS_classical_ops": "5.80e+41",
+      "mainstream_Shor_quantum_gates": 28991029248,
+      "mainstream_Shor_logical_qubits": 6147,
+      "BRT_compression_against_GNFS_ops_c450": "1.29e+39",
+      "BRT_polylog_k3_ops": 28991029248,
+      "BRT_polylog_k4_ops": 89060441849856
+    },
+    {
+      "RSA_bit_length": 4096,
+      "mainstream_GNFS_classical_ops": "1.29e+47",
+      "mainstream_Shor_quantum_gates": 68719476736,
+      "mainstream_Shor_logical_qubits": 8195,
+      "BRT_compression_against_GNFS_ops_c450": "2.86e+44",
+      "BRT_polylog_k3_ops": 68719476736,
+      "BRT_polylog_k4_ops": 281474976710656
+    }
+  ],
+  "compute_the_compute_clarification": "Framework cannot factor RSA-2048 (no specialised hardware, no identified polynomial-time primitive yet). What it can do, like mainstream quantum-complexity analysis, is estimate analytically the compute that would be required given the compression precedent. Both BRT estimates here are parametric: (A) compression-against-GNFS depends on whether 450x EPRL compression extends to (Z/NZ)*; (B) polylog estimate depends on identifying the BRT primitive's polynomial degree. Estimates are computable; primitive is open.",
   "open_research_items": [
     "O1: Identify BRT geometric primitive for period extraction without prior factorisation",
     "O2: Test whether gap117's 450x compression extends to (Z/NZ)* representations",
