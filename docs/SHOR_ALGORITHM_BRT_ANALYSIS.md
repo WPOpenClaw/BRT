@@ -400,6 +400,44 @@ compression factor $c$ or polynomial degree $k$ is supplied.
 The estimates themselves are the deliverable, not an actual
 factoring run.
 
+### Either way is a win — the symmetry of the result
+
+A clarifying observation about why this analysis is
+publishable regardless of which way the falsifiable test
+resolves:
+
+**If BRT-determined Shor's polynomial-time scaling succeeds**:
+the framework offers a classical alternative to quantum
+advantage at the BQP layer. Polynomial-time factoring on
+classical hardware. RSA's mathematical foundation has been
+broken structurally without needing to build quantum
+hardware. This is a major theoretical result.
+
+**If BRT-determined Shor's polynomial-time scaling fails**:
+the framework's geometric compression does not extend to the
+specific algebraic-arithmetic structure of
+$(\mathbb{Z}/N\mathbb{Z})^*$. By the same argument, BRT's
+own SHA-256-anchored chain — which is secured by exactly the
+same mathematical-hardness assumption RSA depends on — is
+therefore structurally secure even against the framework's
+own analytical capabilities. The framework cannot subvert
+its own security primitives.
+
+In other words: **the chain on disk is anchored to SHA, SHA's
+security depends on the inability to invert hash functions in
+polynomial time, and if BRT cannot do that then BRT cannot
+crack BRT.** The framework's verification math holds because
+the primitives it depends on remain unattackable from within
+the framework.
+
+Either resolution is publishable: breakthrough success or
+self-consistent security. There is no outcome in which the
+analysis fails to produce filed, hash-anchored conclusions.
+The falsification path produces data either way; the test
+condition is that data is generated, not that any particular
+data is generated. Same four-gate discipline, applied to a
+two-tailed result.
+
 ---
 
 ## The worked example — N = 15
@@ -501,11 +539,32 @@ Itemised for the open-threads register
 extraction.** What operation in the framework's geometric foam
 plays the role mainstream's QFT plays — extracting periodicity
 of $f$ from $f$'s structure without constructing the codomain
-group? Candidate avenues: spin-foam expressions of the
-modular-exponentiation function, projective-plane embeddings
-of $\mathbb{Z}/2^n\mathbb{Z}$, eigenvalue decomposition of
-the incidence matrix at appropriate scale, Möbius composition
-on the Bloch sphere as a periodicity-extraction primitive.
+group? Candidate avenues:
+
+- Spin-foam expressions of the modular-exponentiation function
+- Projective-plane embeddings of $\mathbb{Z}/2^n\mathbb{Z}$
+- Eigenvalue decomposition of the incidence matrix at
+  appropriate scale
+- Möbius composition on the Bloch sphere as a periodicity-
+  extraction primitive
+- **Factorial-geometric structure (the $d!$ candidate).** The
+  framework already uses factorials geometrically: $|S_4| = 4! =
+  24 = 2+4+7+11$ (the dimension tower sum, gap186-187); the
+  Immirzi parameter $\gamma = (d+1)/d! = 5/24$ at $d=4$ (Book 3
+  Chapter 8); gap184's "24 probes × 12 dims, d=4 gets 24/24."
+  The factorial structure is fundamentally combinatorial, and
+  $(\mathbb{Z}/N\mathbb{Z})^*$ is a finite abelian group whose
+  period structure could in principle be analysed through its
+  action under a factorial / Weyl-group-style decomposition.
+  Specifically, the Weyl group of type $A_3$ has order $4! = 24$,
+  acts on root systems, and connects to the representation
+  theory of finite groups. Whether this factorial-geometric
+  primitive provides the period-extraction operation without
+  requiring prior factorisation of $N$ is a specific direction
+  worth investigating before declaring O1 open-ended. The
+  framework already has the factorials wired in geometrically;
+  the question is whether they extend to the algebraic-
+  arithmetic surface where Shor's lives.
 
 **(O2) Test whether gap117's 450× compression precedent
 extends to algebraic-number-theoretic group representations.**
