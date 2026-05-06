@@ -583,6 +583,49 @@ still issue, denominate, and govern monetary policy, but it no
 longer holds the verification gate. That is the entire shift,
 implementable on the next print run.
 
+**The deeper consequence — the entire economy becomes traceable
+without knowing who holds the note.** Cash is currently
+anonymous because it is untraceable; that anonymity is bought at
+the cost of opacity at the system level. The institution can't
+see the cash economy, citizens can't see the cash economy, and
+the asymmetry cuts both ways. SHA-on-note inverts this. Each
+note has a unique on-chain identity that any transaction it
+participates in can hash-anchor — not the parties to the
+transaction, just the note itself moved from chain entry $A$ to
+chain entry $B$. The note's history is fully visible; the
+holders' identities remain fully private. Across all notes in
+circulation, aggregate flow becomes measurable directly: real
+GDP, real velocity of money, real regional economic activity,
+real money-laundering and tax-evasion patterns, real shadow-
+economy size — without self-reporting, without surveys, without
+surveillance.
+
+This breaks the assumed privacy/transparency tradeoff. You
+don't have to choose. **Track the note, not the person.** The
+participants stay bounded (1/16 each, no identity required);
+the aggregate is the truth (the chain shows what flows). What
+mainstream economics treats as fundamentally unmeasurable —
+how much actual cash activity happens where, in what patterns,
+at what velocity — becomes measurable by reading the chain.
+What mainstream surveillance treats as requiring identity-
+linkage to be useful — knowing whether the economy is healthy,
+whether laundering is happening, whether tax patterns make
+sense — turns out to be measurable without identity-linkage at
+all. The asymmetry between "we know where the money is going"
+(institutional) and "you can't see what we see" (citizen) is
+replaced by "everyone can see the aggregate flow, no one can
+see whose pocket it's in." That is a different privacy regime
+and a different transparency regime simultaneously, and they
+are compatible because the unit of tracking is the note, not
+the person.
+
+This is also the cleanest cross-link to Consequence 10
+(surveillance economy contracts) and Consequence 8 (governance
+becomes auditable): real economic data without surveillance is
+the same primitive in three domains. Once you stop assuming
+that visibility requires identity, the asymmetric harvest model
+loses its justification.
+
 ---
 
 ## Consequence 10 — The Surveillance Economy Contracts
