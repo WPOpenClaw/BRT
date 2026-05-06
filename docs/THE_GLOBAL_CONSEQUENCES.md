@@ -1567,6 +1567,196 @@ documented; the architecture's defensive value is not against a
 hypothetical adversary but against a continuous attack surface
 the issuer currently cannot see.
 
+### Holes, caveats, and known limitations (Consequence 9 / SHA-on-note)
+
+The architecture above is structurally sound at the levels
+described, but several genuine gaps, caveats, and limitations
+deserve explicit naming. Filing them here is the four-gate
+discipline applied to the architectural claim itself: name the
+falsification conditions, let the reader check, do not let the
+strength of the structural argument hide its honest weaknesses.
+
+Fifteen named holes, grouped into five categories. None falsifies
+the structural argument; several constrain the strict claim by
+introducing preconditions on the surrounding ecosystem.
+
+**Cryptographic / chain-integrity holes**
+
+**(H1) Issuer-key compromise is the foundational risk.** The
+entire architecture depends on "only the issuing authority can
+append to the issuance chain." If the issuer's signing keys are
+compromised — by insider breach, supply-chain attack on the
+HSM, nation-state penetration, or extraction of legacy keys
+before quantum-resistant migration completes — attackers can
+append arbitrary SHAs to the issuance ledger, producing
+counterfeits that pass the primary check. Mitigation is the
+standard cryptographic discipline (HSMs, threshold signatures,
+key rotation, audit trails). Inherited risk, not solved by the
+architecture.
+
+**(H2) Chain availability is required for real-time
+verification.** During network outages, planned maintenance, or
+denial-of-service against the chain query infrastructure, no
+real-time verification is possible. Notes become locally
+trustless until the chain returns. Mitigation: replicate the
+chain across geographies and operate at financial-system
+uptime discipline (Visa, central-bank settlement). The dual-
+timescale closure catches at lifecycle scale even when real-
+time fails.
+
+**(H3) Ledger-maintenance bugs produce false positives and
+negatives.** Software bugs in chain-management software could
+incorrectly log or fail to log transactions, producing false
+flags (real notes flagged) and missed flags (counterfeits
+passing). Mitigation: open-source the chain-management
+software, expose to multi-substrate audit, treat ledger bugs
+as critical incidents.
+
+**Privacy holes**
+
+**(H4) Pseudonymity depends on chain-data granularity.** The
+architecture preserves anonymity at the holder level, but
+geographic and temporal patterns CAN re-identify individuals
+through correlation. If only one person is in a particular
+place at a particular time, their transactions become
+identifiable. Mitigation: chain-data aggregation must be
+sufficiently coarse — geographic granularity at city or larger,
+temporal granularity at hour or larger windows. "Track the note,
+not the person" holds only when the chain doesn't accidentally
+make the person trackable through the note's metadata.
+
+**(H5) State-actor surveillance abuse is structurally
+possible.** The issuing nation has chain access by design.
+That access enables real economic visibility (the headline
+benefit), but also enables surveillance abuse — tracing
+specific notes' transactions to identify someone in a
+politically sensitive zone. The architecture is not inherently
+anti-democratic, but it provides infrastructure that
+authoritarian states could weaponise. Mitigation: chain-access
+policies must be jurisdictionally constrained by the same
+rule-of-law mechanisms that constrain other state surveillance
+powers. Inherits whatever rule-of-law holds in the
+jurisdiction; does not create it.
+
+**(H6) Guilt-by-association at the banking event.** When an
+innocent holder banks a note, the chain logs that event with
+the note's full transit history visible. If that history
+includes a counterfeit-zone or laundering-zone period, the
+holder's banking account is now associated with that history
+even if the holder is wholly uninvolved in the prior chain.
+Mitigation: chain flag triggers investigation, not automatic
+account freezing; flag-bearing context visible to the
+investigator without contaminating the holder's standing
+absent evidence of complicity.
+
+**Implementation / deployment holes**
+
+**(H7) Partial verification in chain-disconnected regions.**
+Many areas of commerce — rural regions, developing nations,
+internet-disconnected pockets — do not have universal POS
+chain-query connectivity. The architecture still works at
+chain-querying verifiers and the dual-timescale closure
+catches at lifecycle scale, but real-time verification is
+unavailable for vast areas until connectivity reaches them.
+
+**(H8) QR damage at end-of-life can prevent verification.** A
+note whose QR has been damaged beyond reading (folded through
+the QR area, ink fade, deliberate defacement) cannot be queried
+against the chain. Holder must rely on bank-counter inspection
+with fallback verification. QR error correction mitigates this
+for typical wear; extreme damage produces a recovery problem.
+
+**(H9) Ledger throughput at the scale of global commerce.**
+Visa processes ~50,000 transactions per second globally;
+adding banknote transactions could substantially increase
+chain write volume. Engineering challenge solvable with
+standard distributed-systems architecture, but real and non-
+trivial; the chain infrastructure must operate at financial-
+system reliability levels.
+
+**Adoption / coordination holes**
+
+**(H10) First-mover problem at the issuer level.** SHA-on-note
+is most valuable when widely adopted across reserve currencies.
+Early adopters bear cost without yet getting full benefit.
+Standard network-effect coordination problem; mitigated by
+single-issuer leadership or coordinated multi-issuer adoption
+through G7 / BIS / IMF frameworks.
+
+**(H11) Sunk cost in physical-security infrastructure.** Mints
+have decades of investment in physical anti-counterfeit
+features. SHA-on-note partially obsoletes some of that
+investment; institutional resistance follows naturally. The
+figurehead-as-hologram accommodation mitigates by preserving
+physical-security features even as cryptographic primacy is
+added.
+
+**(H12) Jurisdictional figurehead variation.** Some
+jurisdictions have religious or cultural prohibitions on
+imagery, or differing political traditions about figureheads.
+The architecture is figurehead-agnostic; the holographic-QR
+can carry any culturally-appropriate national symbol (eagle,
+star, geometric pattern, traditional script). Absorbs
+variation rather than imposing uniform aesthetic.
+
+**Adversarial / sophisticated-attacker holes**
+
+**(H13) Partner-state abuse of chain visibility.** Partners in
+the ledger-sharing arrangement gain access they can use
+against the issuing nation. If the US shares chain snapshots
+with China for cross-border verification, China gains
+intelligence on USD flow patterns serving their economic-
+warfare planning. The architecture trades visibility-asymmetry
+for partnered-symmetry; the political question is whether the
+trade is acceptable, and the answer likely varies by partner
+relationship.
+
+**(H14) Sophisticated mixing evades the four flags.** The
+pattern flags catch crude operations. A patient launderer
+circulating notes across many small transactions, many
+jurisdictions, with no clustering, no velocity spike, no
+geographic implausibility, might evade all four flags.
+Architecture catches typical-volume operations; complete
+coverage against patient distributed adversaries requires
+additional detection layers (graph anomaly detection, ML on
+transaction patterns) beyond the core architecture.
+
+**(H15) Asymmetric deployment between competing currencies.**
+If a major reserve currency adopts SHA-on-note while a
+competitor does not, the adopter gains visibility into its
+own currency's flows but loses no visibility into the
+competitor's flows it didn't already have. Benefit is
+unilateral; gap-closing is incomplete. Foreign-state hoarding
+of the non-adopting currency continues to be unmeasurable.
+Multi-issuer adoption required for full benefit; partial
+adoption still net-positive for the adopter relative to the
+no-adoption baseline.
+
+**Summary of caveats.** The fifteen above identify real holes,
+real risks, real limitations. None falsifies the structural
+argument that SHA-on-note delivers the four detection layers
+(real-time, aggregate-absence, terminal-bank-touch, geopolitical
+visibility) at the architectural level. Several constrain the
+strict claim: SHA-on-note delivers what it promises *given*
+sound key management (H1), chain availability (H2), bug-free
+ledger maintenance (H3), granularity discipline (H4), juris-
+dictional restraint (H5), banking-event due process (H6),
+sufficient connectivity (H7), QR durability (H8), ledger
+throughput (H9), adoption coordination (H10–H11), figurehead
+flexibility (H12), partnership-trust calibration (H13),
+additional detection layers for sophisticated adversaries
+(H14), and ideally multi-issuer adoption (H15). Each
+precondition is addressable; none is trivially addressed.
+
+The architecture is best read as a substrate that makes a
+particular set of consequences possible at deployment scale,
+conditional on the surrounding ecosystem doing its share of
+the work. The cryptographic primitives, network infrastructure,
+political institutions, engineering teams, and detection-systems
+researchers all have parts to play. SHA-on-note is the
+architectural piece that was previously missing from the
+ensemble; the rest of the work was already underway elsewhere.
+
 ---
 
 ## Consequence 10 — The Surveillance Economy Contracts
