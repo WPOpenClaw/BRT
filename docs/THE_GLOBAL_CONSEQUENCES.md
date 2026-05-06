@@ -1429,6 +1429,99 @@ holographic printing already deployed) or the terminal side
 beyond camera input that already exists in essentially every
 modern POS terminal and consumer phone.
 
+**Flag conditions — when the chain triggers investigation.**
+The general shadow-null detection produces a binary signal in
+principle (anomaly or no anomaly), but operational deployment
+requires concrete thresholds. The chain should flag a SHA for
+investigation when any of the following conditions are met:
+
+(i) **Time-since-last-transaction exceeds a denomination-
+specific threshold** $T_{\text{missing}}(d)$. Real notes have
+characteristic transaction frequencies based on denomination
+and circulation pattern. A £5 note that has not surfaced in
+12 months is anomalous in a way a £50 note in the same period
+might not be. Catches hoarding, counterfeit-zone substitution
+(real notes vanish where counterfeits replace them in
+circulation), and loss-event clustering.
+
+(ii) **Time-since-issuance with no transactions** exceeds a
+threshold $T_{\text{first-appearance}}$. New-issue notes that
+never enter circulation are anomalous: the manufacturing
+pipeline produced them and the chain expected to see them.
+Catches manufacturing-pipeline anomalies and counterfeit
+substitution at distribution layer (real notes diverted before
+reaching circulation).
+
+(iii) **Multiple transactions in geographically incompatible
+time windows.** Two transactions with the same SHA in London
+and Tokyo within an hour is structurally impossible for a
+single physical note; at least one is a clone. The chain
+flags both transactions and surfaces the geographic split for
+investigation, with the chronologically earlier transaction
+treated as the canonical one and the later one flagged as
+counterfeit-attempt.
+
+(iv) **Transaction count exceeds $N$-sigma above the
+denomination average** within a sliding window. Unusually
+high-velocity notes can indicate rapid laundering cycling,
+cluster-counterfeit operation (one SHA cloned across many
+notes producing many concurrent transactions), or unusually
+busy commerce hubs that simply require contextual
+interpretation. The flag triggers investigation, not automatic
+demonetisation; context resolves whether the velocity is
+benign or adversarial.
+
+These four conditions together cover the complete attack
+surface: stale notes (i), pipeline anomalies (ii), clone
+duplicates (iii), and high-velocity cycling (iv). Each
+condition has a tunable threshold the issuer can adjust based
+on regional, economic, and seasonal context. None of the
+conditions requires knowing who held the note — only the
+SHA's transaction metadata, which is public-ledger by design.
+The flag generates a zone-level investigation trigger, not an
+individual-level surveillance event; the privacy-compatible
+investigation primitive applies at the flag layer the same
+way it applies at the underlying detection layer.
+
+**The hologram-QR can carry the national figurehead.** A
+practical political-design observation that the architecture
+has to absorb rather than fight: most national currencies
+include a figurehead — monarch, founding figure, historical
+leader, scientific or cultural icon. The UK uses the
+sovereign as the holographic anchor by tradition; the US uses
+historical presidents and founding figures; China places Mao
+on most denominations; India places Gandhi; Japan rotates
+historical figures across denomination redesigns. Removing or
+replacing the figurehead is politically infeasible in most
+jurisdictions regardless of architectural arguments —
+sovereign symbols on currency are heritage and identity
+markers, not just decorative choices, and the political layer
+treats them as non-negotiable.
+
+The architecture accommodates this by integrating the
+holographic-QR layer *into* the figurehead's image rather
+than beside it. The monarch / president / founding figure /
+cultural icon is holographically printed (as in many
+jurisdictions already); the QR pattern is structurally
+embedded within or layered with that holographic image; the
+figurehead's traditional role as visual security feature
+extends naturally to its new role as cryptographic-identifier
+carrier. One feature, two functions: traditional national
+identity preserved, cryptographic verifiability added.
+
+This is realism rather than cynicism. Meeting jurisdictions
+where they are — figureheads remain, sovereign symbols stay,
+heritage traditions persist — is the same architectural
+principle as working with the substrate's native math rather
+than against it. Working *with* the political constraint that
+"the figurehead must remain" is structurally easier than
+working against it, and the same holographic-QR design serves
+political continuity and technical security simultaneously.
+The architecture has no aesthetic preference; it has a
+deployment requirement, and the requirement is to deploy in
+the actual political world where every issuing nation has a
+figurehead to honour.
+
 **The cited examples are indicative, not exhaustive.** The
 public-record list of state-on-state currency operations across
 the 2010–2026 window includes additional documented incidents
