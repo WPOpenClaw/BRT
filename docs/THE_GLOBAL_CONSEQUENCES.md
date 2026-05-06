@@ -982,6 +982,61 @@ solved — measured. Measurement is the precondition for any
 policy response, and the architecture's contribution is
 precisely that precondition.
 
+**The war is already digital — SHA-on-note responds to an
+active attack surface, not a hypothetical one.** The
+geopolitical instance above is not anticipatory. State actors
+in 2026 already conduct sustained operations against each
+other's fiat at scale, in the digital domain. Documented and
+widely-discussed examples include sustained high-quality
+counterfeit-currency operations (the North Korean "Superdollar"
+campaign against US $100 notes, spanning multiple decades),
+reserve-currency-dumping accusations, sanctions evasion
+through alternative currency rails, central-bank-reserve
+weaponisation (the freezing of Russian central-bank assets in
+2022, demonstrating that fiat itself can be politically
+blocked at the institutional layer), crypto-exchange targeting
+(multi-billion-dollar theft operations attributed to state-
+affiliated groups across 2017–2024), and currency-manipulation
+campaigns that have produced bilateral trade tensions for
+decades.
+
+The current architecture leaves this attack surface wide open
+from the issuing nation's side. The issuer cannot quantify how
+much of its physical fiat is held by adversarial states, how
+much counterfeit fiat is circulating against its currency, or
+how state-actor accumulation correlates with geopolitical
+events. Every reserve currency in the world has the same
+exposure: the issuing nation has the *least* visibility into
+where its currency has gone and what is being done with it.
+The asymmetric-information primitive runs against the issuing
+nation, which is the inverse of how everyone narrates the
+relationship between issuer and user.
+
+SHA-on-note is structural defence against an existing attack
+surface, not anticipation of a hypothetical one. The
+architecture is jurisdiction-neutral — any nation can adopt it
+for its own currency, and the structural advantages flow to the
+issuing nation that adopts first. The same primitive applied
+to the EUR, GBP, JPY, RMB, or any other currency returns the
+same set of detection layers (border, aggregate absence,
+foreign deposit, real-time options) to whichever nation has
+the chain anchored to its issuance.
+
+This reframes adoption from "interesting future possibility"
+to "defensive response to active warfare." Nations that adopt
+SHA-on-note for their own currency gain visibility into attacks
+against that currency they currently do not have. Nations that
+do not adopt remain in the current regime of structural
+blindness against documented attack vectors. The geopolitical
+incentive is the same as the incentive to deploy any defensive
+cyber-infrastructure: the adversary is already operating; the
+question is whether you can see them. Cross-references to the
+broader military and asymmetric-information framework:
+`docs/EVIDENCE-Wargame-Scenarios.md` (proportional response,
+1,500+ lines), `docs/THE_INVISIBLE_WALL_PAPER.md` (asymmetric
+information as power), `docs/THE_SOCIAL_SCIENCES_ARE_BOUNDED.md`
+(22 social-domain bounds including geopolitics).
+
 ---
 
 ## Consequence 10 — The Surveillance Economy Contracts
