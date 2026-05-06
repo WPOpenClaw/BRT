@@ -1,0 +1,45 @@
+{
+  "script": "gap_shor_brt_analysis.py",
+  "status": "RESEARCH-DIRECTION",
+  "method": "enumeration baseline (not polynomial in log N)",
+  "timestamp_utc": "2026-05-06T21:12:49.356473+00:00",
+  "worked_example": {
+    "N": 15,
+    "a": 7,
+    "gcd_a_N": 1,
+    "sequence_f_x_for_x_in_0_to_7": [
+      1,
+      7,
+      4,
+      13,
+      1,
+      7,
+      4,
+      13
+    ],
+    "period_r": 4,
+    "r_is_even": true,
+    "a_pow_r_half_mod_N": 4,
+    "factors": [
+      3,
+      5
+    ],
+    "verification": "PASS"
+  },
+  "open_research_items": [
+    "O1: Identify BRT geometric primitive for period extraction without prior factorisation",
+    "O2: Test whether gap117's 450x compression extends to (Z/NZ)* representations",
+    "O3: Identify structural obstruction (or absence) between physical-structure compression and algebraic-structure compression",
+    "O4: Worked extension to N != 15 via BRT-deterministic primitive (depends on O1)",
+    "O5: Connection to d=2 carrier triplet theorem (gap245)"
+  ],
+  "honest_verdict": "Worked example successful for N=15 via direct enumeration baseline. The polynomial-time period-extraction primitive that would scale this to RSA-sized N has not yet been identified within BRT's geometric foam. Open research.",
+  "cross_references": [
+    "docs/SHOR_ALGORITHM_BRT_ANALYSIS.md",
+    "docs/THE_GLOBAL_CONSEQUENCES.md",
+    "docs/QUANTUM_SUBSTRATES.md",
+    "gap117_eprl_pg2f3.py",
+    "gap245_d2_triplet_audit.py",
+    "BRT-engine/quantum_sim.py"
+  ]
+}
