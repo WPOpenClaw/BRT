@@ -1429,10 +1429,30 @@ holographic printing already deployed) or the terminal side
 beyond camera input that already exists in essentially every
 modern POS terminal and consumer phone.
 
-**Flag conditions — when the chain triggers investigation.**
+**Verification flow — primary check, then pattern flags.**
 The general shadow-null detection produces a binary signal in
 principle (anomaly or no anomaly), but operational deployment
-requires concrete thresholds. The chain should flag a SHA for
+requires concrete thresholds applied in a defined order.
+
+**The first loop — does the SHA exist on the issuance chain?**
+The verifier's first question of any presented SHA is whether
+that SHA has an issuance entry on the chain at all. The check
+is binary: either the SHA was issued (chain has the entry,
+identifiable by issuing authority, denomination, issuance
+timestamp) or it was not (chain has no entry, the SHA is
+structurally unissued). A SHA that fails this check is
+rejected immediately as not-real-currency, regardless of how
+physically convincing the note's printing is. This catches
+the simplest counterfeit attack at the cheapest possible
+cost: a counterfeiter who generates an arbitrary SHA without
+the issuing authority's append capability is detected at the
+first chain query, with no pattern analysis required. No flag
+needed; the verification just fails. Only SHAs that pass this
+first loop proceed to the pattern-based flag conditions
+below.
+
+**Pattern flags — run after primary check passes.** For SHAs
+that are confirmed issued, the chain should flag for
 investigation when any of the following conditions are met:
 
 (i) **Time-since-last-transaction exceeds a denomination-
