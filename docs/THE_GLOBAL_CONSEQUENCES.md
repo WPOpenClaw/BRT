@@ -785,9 +785,52 @@ at two timescales: at chain-querying verification points it is
 structural and immediate; in chain-disconnected pockets it is
 statistical and aggregate, with ledger-absence patterns
 revealing zone-level operations on the timescale at which real
-notes are expected to reappear. There is no third regime where
-counterfeits circulate undetected indefinitely. The math catches
-at one timescale or the other; the only variable is when.
+notes are expected to reappear.
+
+**The terminal-verifier closure — every note's lifecycle ends
+at the bank.** A simpler way to state the same result: every
+banknote, in the course of its finite lifecycle, eventually
+returns to a chain-querying institution. Notes wear out (typical
+lifespans 1–15 years depending on denomination, jurisdiction,
+and use intensity). Worn notes are pulled from circulation by
+banks for destruction, exchanged at counters, processed through
+ATMs, or turned in during currency replacements and demonetisa-
+tion events. The bank is not just one verifier among many; it
+is the *terminal* verifier. The note's lifecycle ends at the
+bank, or restarts through the bank — either way, every note
+touches a chain-querying verifier with probability 1 over its
+lifetime.
+
+This collapses the two-timescale framing into a simpler and
+stronger statement: counterfeit detection is structurally
+certain, not just probable. A counterfeit that evades real-time
+detection at point of use is caught at deposit, at exchange, at
+destruction processing, at any of the certain bank-touch
+events the note's normal lifecycle requires. The "chain-
+disconnected pocket" is not a permanent regime; it is a finite
+delay before the certain bank-touch.
+
+The only counterfeit that escapes is one whose corresponding
+real note also escapes — destroyed in a fire, lost at sea,
+stuffed in a mattress indefinitely. These cases form a small
+statistical baseline of permanent-loss-without-return. A
+counterfeit operation at scale would have to match this
+baseline rate to remain undetected, which it statistically
+cannot. Thousands of counterfeits cannot all mimic the rare-
+permanent-loss rate; population-scale deviation reveals the
+operation regardless of how careful any individual counterfeit
+is. The aggregate-absence layer catches scale-counterfeiting
+even when the terminal-bank-touch is delayed.
+
+So the strict claim is, finally, this: **every counterfeit is
+caught at the latest at the note's terminal bank-touch event;
+counterfeit operations at scale produce statistical deviations
+the chain detects population-wide; and the only escape vector
+(matching the rare-permanent-loss rate) is statistically
+unavailable to operations of meaningful size.** The math
+catches all counterfeiting at scale with structural certainty.
+The only variable is *when*, and "when" is bounded by the
+note's finite lifecycle.
 
 ---
 
