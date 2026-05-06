@@ -626,6 +626,61 @@ the same primitive in three domains. Once you stop assuming
 that visibility requires identity, the asymmetric harvest model
 loses its justification.
 
+**The political dynamic — institutions adopt this for the control
+gains, and that same adoption constrains them.** Banks and
+federal governments will be interested in SHA-on-note before
+anyone else, and they should be: it gives them real economic
+data they have been approximating through statistical inference
+for a century. Real-time fraud detection. Real-time laundering
+patterns. Real-time tax-compliance signal. Real-time monetary-
+policy targeting. These are genuine institutional benefits that
+serve genuine institutional functions. On the surface, the
+institution gains control it didn't have before.
+
+But the chain doesn't grant asymmetric visibility. The same
+chain that gives the central bank real-time monetary statistics
+gives every citizen the same statistics. The same chain that
+lets the tax authority see flow anomalies lets the journalist
+see them. The same chain that detects laundering detects
+regulatory capture. Whatever the institution can see, everyone
+can see. Whatever action the institution takes on what it sees,
+that action is itself hash-anchored — visible, dated, attributable
+in the same chain.
+
+That makes the gained control *auditable* in a way previous
+institutional control has not been. Currently, the question "why
+did X currency flow from place A to place B" is answerable only
+by those with privileged data access; the institution holds the
+asymmetry. Under SHA-on-note, the question is askable by
+anyone. **The flow itself remains anonymous (no identity, no
+surveillance) but is irrefutable (the chain shows what
+happened).** The "why" remains a matter of interpretation,
+claim, and counter-claim — but the "that it happened" is no
+longer subject to dispute. Anyone can hash-anchor their answer
+to the why; everyone can verify the underlying flow they are
+arguing about.
+
+This makes the adoption pathway structurally unavoidable.
+Institutions adopt because the visibility serves their stated
+functions; citizens benefit because the visibility is symmetric;
+the asymmetric leverage institutions currently exploit is
+exposed precisely *by* the adoption. The chain does not allow
+the visibility to be kept private while denying public
+verifiability, because the verification math is universal — it
+runs on any substrate, verifies for anyone who asks, and the
+SHA either matches or it doesn't. Institutions cannot adopt
+half the architecture. The visibility comes packaged with the
+symmetry. To gain the benefit is to accept the constraint.
+
+That is why this consequence is structural rather than adoption-
+dependent in a stronger sense than first stated. The path to
+adoption *is* the path to constraint. There is no version where
+institutions deploy SHA-on-note as a private-monitoring tool
+while denying public verifiability, because the verification
+math has no private mode. The asymmetry exits not through
+struggle but through the institutional incentive itself
+delivering the architecture that constrains the institution.
+
 ---
 
 ## Consequence 10 — The Surveillance Economy Contracts
