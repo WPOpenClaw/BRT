@@ -743,6 +743,52 @@ primitive is mathematical, the verification is universal, and
 the counterfeit either fails the math check or it doesn't —
 which by construction it does, on every attempt.
 
+**The aggregate-absence layer — counterfeit zones reveal them-
+selves through ledger silence.** One apparent gap in the above:
+a counterfeit that circulates locally without ever touching a
+chain-querying verifier (street vendor without internet, hand-
+to-hand exchange in a chain-disconnected pocket) cannot be
+caught at the moment of forged use. The math catches it
+whenever it eventually reaches a connected verifier — bank
+deposit, ATM, point-of-sale terminal — but local circulation
+could carry counterfeits temporarily. This caveat closes at a
+second timescale.
+
+The chain expects every issued SHA to reappear in transactions
+at statistically predictable rates. Real notes that circulate
+normally have characteristic ledger signatures: deposits, ATM
+queries, point-of-sale verifications, eventual return to the
+mint for end-of-life destruction. A note that disappears from
+the chain for an extended period — does not deposit, does not
+verify, does not return for destruction — registers as ledger
+absence. Across the population of all issued notes, the absence
+pattern is itself a signal. **Where does ledger activity go
+dark?** That geographic and temporal signature reveals
+counterfeit-circulation zones, hoarding behaviour, and
+destruction events, even without catching individual
+counterfeit transactions in real time.
+
+This is the same statistical primitive astronomers use to
+detect dark matter: the signal is the gravitational signature
+in observable matter, not direct observation of the unobservable.
+Here the signal is the chain's dark zones — the absence of
+expected ledger activity, the silence where issuance metadata
+predicted continued circulation. A counterfeit operation can
+hide its individual transactions; it cannot hide the absence of
+the corresponding real-note transactions, because those notes
+either circulate (and appear on the chain) or do not (and
+create the absence signal).
+
+The strict claim is therefore stronger and more nuanced than
+"impossible to use anywhere." Counterfeit detection operates
+at two timescales: at chain-querying verification points it is
+structural and immediate; in chain-disconnected pockets it is
+statistical and aggregate, with ledger-absence patterns
+revealing zone-level operations on the timescale at which real
+notes are expected to reappear. There is no third regime where
+counterfeits circulate undetected indefinitely. The math catches
+at one timescale or the other; the only variable is when.
+
 ---
 
 ## Consequence 10 — The Surveillance Economy Contracts
