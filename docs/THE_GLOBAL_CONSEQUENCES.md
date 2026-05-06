@@ -1662,6 +1662,104 @@ deployment cost scales with the merchant's exposure and
 throughput, not with a single all-or-nothing infrastructure
 decision.
 
+### Worked example — the £50 Confidence Catastrophe in UK retail
+
+A concrete illustration of how verification asymmetry distorts
+commerce even within a single jurisdiction with a stable
+currency, and how SHA-on-note dissolves the distortion:
+
+In UK retail it is common to see prominent signs reading
+**"WE DO NOT ACCEPT £50 NOTES"** above the till at markets,
+pubs, small independent stores, and increasingly mid-sized
+supermarkets. The merchant's reasoning is that they cannot
+reliably verify a £50 note, the counterfeit risk on the
+highest-denomination note is highest, and refusing the
+denomination is cheaper than risking acceptance of a forgery.
+The practice is widespread enough that the £50 has effectively
+been demoted in everyday utility — customers carry £20s and
+£10s, the £50 functions more as a storage unit than an
+exchange unit, and the highest-denomination note in the
+currency is practically refused at the point of tender across
+significant fractions of UK commerce.
+
+This is itself a Confidence Catastrophe in the Book 2 sense
+(`books/book2/`), with at least four mutually incompatible
+but simultaneously confident beliefs in play:
+
+- **Merchant belief:** "Refusal is commercially justified by
+  counterfeit risk and our inability to verify reliably."
+  Confident; influences refusal practice; ignores legal
+  position.
+- **Customer belief:** "Refusal is illegal because legal
+  tender must be accepted." Confident; widespread; legally
+  inaccurate. Legal tender in UK law applies to settlement of
+  debts already incurred, not to pre-contract retail refusal.
+- **Bank of England official position:** "In ordinary,
+  everyday transactions, the term 'legal tender' has very
+  little practical significance. A shop can choose what
+  payment it will and will not accept." Authoritative; rarely
+  read by either of the above parties.
+- **Police procedural reality:** counterfeit-currency offences
+  and legal-tender disputes are separately legislated.
+  Officers responding to a refused-note dispute would not
+  arrest the tendering customer for fraud absent independent
+  evidence of knowing counterfeit circulation, and would not
+  compel the merchant to accept under legal-tender doctrine
+  in a pre-contract retail setting.
+
+Four parties (merchant, customer, central-bank authority,
+police), four confident beliefs, none mutually consistent,
+all influencing real-world behaviour — and the practice
+persists because nobody at the moment of tender has the
+verification infrastructure to resolve the actual underlying
+question: *is this £50 note real?* The legal interpretations
+are downstream of the verification gap, not upstream of it.
+With reliable verification at the moment of tender, the
+merchant's commercial justification dissolves; the customer's
+moral grievance dissolves; the legal interpretation becomes
+moot because the dispute the interpretations resolve is no
+longer being raised.
+
+SHA-on-note resolves this directly. Once verification is
+available at any of the four merchant-deployment tiers
+(batch scanning at end of shift, UV-pen-replacement
+scanner, POS-integrated real-time scan, or camera-AI
+substrate), the £50 note can be verified in seconds for
+roughly the cost of the existing UV-pen check. The
+merchant's defensible reason for refusal — "I cannot verify
+this reliably" — disappears. The £50's utility as an
+exchange unit is restored. The customer's grievance becomes
+moot because acceptance is no longer treated as a fraud
+risk. The currency regains the unit-of-account function the
+verification asymmetry had eroded.
+
+This generalises beyond the £50 note. Any high-denomination
+note in any currency, in any jurisdiction where verification
+asymmetry has produced refusal-as-default practice, is
+subject to the same dissolution. The Eurozone €500 note's
+phased withdrawal (2019) was substantially driven by
+verification difficulty and association with high-value
+illicit transactions; the same architecture-shift would
+restore high-denomination utility by replacing physical-
+feature verification with mathematical verification at the
+chain layer. The Confidence Catastrophe at the merchant
+layer is a special case of the broader Confidence
+Catastrophe at the verification layer; bounding the
+verification, as the framework does at every other surface
+it touches, dissolves the catastrophe at this surface too.
+
+This is why the architecture connects naturally to Book 2.
+The Confidence Catastrophe is not just an AI-safety
+phenomenon — it is the general pattern of multiple parties
+holding simultaneously confident but incompatible beliefs
+about a question that the substrate cannot answer
+authoritatively. AI hallucination, asylum testimony,
+clinical-pharmacology mismatches, deepfake provenance, and
+£50-note acceptance are all the same pattern. The framework's
+response is the same in each domain: bound the substrate,
+make verification structural, let the catastrophe dissolve
+because the underlying question can now be answered.
+
 ### Holes, caveats, and known limitations (Consequence 9 / SHA-on-note)
 
 The architecture above is structurally sound at the levels
