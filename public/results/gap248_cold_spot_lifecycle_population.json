@@ -1,0 +1,122 @@
+{
+  "script": "gap248_cold_spot_lifecycle_population.py",
+  "title": "Cold Spot Population Lifecycle Test",
+  "domain": "cosmology + dead-BH dissolution + SDSS void population",
+  "status": "DERIVED for the lifecycle structure (Book 3 Ch 13 \u00a73); EXPLORATORY for the SDSS empirical correlation (partial data)",
+  "prediction_sha256": "29db084fe6a70c7eb58f01f3d3d47ee20c95263f78d8ee530cfe2e7667c4e9a1",
+  "prediction_text": "gap248 BRT Cold Spot Population Lifecycle Prediction (2026-05-06):\n\nIf cold spots are dissolution residues of dead-BH child interiors at\nvarying lifecycle stages, then in a sample of SDSS void galaxies the\npopulation structure should show:\n\n  P1: Mass-metallicity relation \u2014 galaxies with lower stellar mass have\n      systematically lower oxygen abundance (more Fe-processed-and-lost).\n\n  P2: Population-Fe shift \u2014 the void-galaxy median metallicity should be\n      below the canonical solar value (12 + log(O/H) = 8.69), reflecting\n      cumulative Fe depletion via the 53/47 BRT/MOND partition.\n\n  P3: D4000-metallicity confound \u2014 within the void sample, D4000 should\n      correlate with metallicity at fixed mass (gap241b's claim verified\n      directly on the data, not just on summary statistics).\n\n  P4: Lifecycle-endpoint stratification \u2014 the lowest-mass quartile of\n      void galaxies should show the deepest Fe depletion and the largest\n      D4000 spread (oldest + most metallicity-confounded population).\n\n  P5: Sample-scale consistency \u2014 across 100,001 void galaxies the\n      mass-metallicity correlation should reproduce the same sign and\n      similar magnitude as Tremonti 2004 (Pearson r between log_mass and\n      oh_p50 \u2265 +0.3, conservative threshold).\n\nFALSIFICATION CONDITIONS:\n  - P1 fails (no mass-metallicity correlation, |r| < 0.05): population\n    is not consistent with the standard galaxy mass-metallicity relation;\n    the data has a problem beyond BRT.\n  - P5 fails (correlation in wrong direction, r < 0): the SDSS void\n    sample is anomalously inverted; lifecycle reading does not apply.\n  - P3 reverses (D4000 falls with metallicity at fixed mass): gap241b's\n    metallicity-confounding model is broken.\n\nThese predictions are pre-registered before the script touches the data.\nThe SHA below anchors this prediction text to the chain.",
+  "tests": {
+    "total": 10,
+    "passed": 7,
+    "failed": 3
+  },
+  "results": [
+    {
+      "test": "P1.a: mass-metallicity correlation exists (|r| > 0.05)",
+      "status": "PASS",
+      "detail": "r = +0.7945"
+    },
+    {
+      "test": "P5: sign of mass-metallicity correlation is positive (Tremonti 2004)",
+      "status": "PASS",
+      "detail": "r = +0.7945 (positive expected per standard galaxy evolution; lifecycle reading consistent)"
+    },
+    {
+      "test": "P5.b: mass-metallicity strength r \u2265 +0.3 (conservative threshold)",
+      "status": "PASS",
+      "detail": "r = +0.7945; threshold 0.3 (Tremonti+2004 typical)"
+    },
+    {
+      "test": "P2: void-galaxy median metallicity is BELOW solar (Fe-depleted)",
+      "status": "FAIL",
+      "detail": "median 8.946 < solar 8.69 (shift +0.256 dex)"
+    },
+    {
+      "test": "P2.b: at least 50% of void galaxies are below solar",
+      "status": "FAIL",
+      "detail": "17.0% of 27632 galaxies below solar"
+    },
+    {
+      "test": "P3.a: D4000-metallicity correlation positive in low-mass bin (gap241b confound)",
+      "status": "PASS",
+      "detail": "r = +0.3857"
+    },
+    {
+      "test": "P3.b: D4000-metallicity correlation positive in high-mass bin",
+      "status": "PASS",
+      "detail": "r = +0.0559"
+    },
+    {
+      "test": "P3.c: D4000-metallicity correlation strength material (|r| \u2265 0.10)",
+      "status": "FAIL",
+      "detail": "|r| low = 0.3857, |r| high = 0.0559"
+    },
+    {
+      "test": "P4.a: Q1 (lowest-mass quartile) is more Fe-depleted than Q4",
+      "status": "PASS",
+      "detail": "Q1 median 8.663 vs Q4 9.070 (\u0394 = -0.407 dex)"
+    },
+    {
+      "test": "P4.b: Q1-Q4 metallicity gap \u2265 0.2 dex (material lifecycle signal)",
+      "status": "PASS",
+      "detail": "|\u0394| = 0.407 dex; threshold 0.2 dex"
+    }
+  ],
+  "population_statistics": {
+    "n_total": 100000,
+    "n_valid_oh": 27632,
+    "redshift_range": [
+      0.02000161,
+      0.1499849
+    ],
+    "median_log_mass": 9.6,
+    "median_oh_p50": 8.945833,
+    "median_D4000": 1.2525755,
+    "solar_oh_reference": 8.69,
+    "shift_below_solar_dex": 0.25583300000000087
+  },
+  "correlations": {
+    "mass_metallicity_pearson_r": 0.7944758686645866,
+    "d4000_metallicity_low_mass_r": 0.3856959967276795,
+    "d4000_metallicity_high_mass_r": 0.055899874422249696
+  },
+  "quartile_stratification": {
+    "q1_mass_threshold": 9.2,
+    "q4_mass_threshold": 9.95,
+    "q1_oh_median": 8.662904,
+    "q4_oh_median": 9.069622,
+    "delta_q1_minus_q4_dex": -0.40671800000000147
+  },
+  "summary": "NOT CONFIRMED at the partial-test level. 7/10 tests pass. Population structure does not match the lifecycle prediction in the SDSS sample \u2014 investigate before claiming the lifecycle reading scales beyond Eridanus.",
+  "data_limitations": [
+    "no per-void cold spot \u0394T (would need void catalog + Planck maps)",
+    "no H\u03b4_A age proxy (need SDSS re-pull including lick_hd_a)",
+    "no field-vs-void matched comparison at fixed mass and z"
+  ],
+  "chain": [
+    "gap113",
+    "gap114",
+    "gap231",
+    "gap236",
+    "gap237",
+    "gap241",
+    "gap241b",
+    "gap242",
+    "gap243",
+    "gap248"
+  ],
+  "books_cited": [
+    "Book 2 Ch 12A \u00a712A.3a (the clinical cascade)",
+    "Book 3 Ch 13 \u00a73 (Hawking radiation as gradient leakage; dissolution)",
+    "Book 3 Ch 6 \u00a75 (universe interior IS a black hole interior)",
+    "Book 3 Ch 13 \u00a76 (sufficiently massive black holes seed child universes)"
+  ],
+  "external_refs": [
+    "Tremonti et al. 2004, ApJ \u2014 mass-metallicity relation for SDSS galaxies",
+    "Asplund et al. 2009 \u2014 solar oxygen abundance 12+log(O/H) = 8.69",
+    "Sutter et al. 2012 \u2014 cosmic void catalog (data needed for full test)",
+    "Mackenzie et al. 2017, MNRAS 470:2328 \u2014 Eridanus void confirmation",
+    "Kov\u00e1cs et al. 2022, MNRAS 510:216 \u2014 DES void parameter extension",
+    "Pustilnik et al. 2018, MNRAS 479:3 \u2014 void galaxy iron depletion"
+  ]
+}
