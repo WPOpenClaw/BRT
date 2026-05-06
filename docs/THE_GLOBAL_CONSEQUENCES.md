@@ -1760,6 +1760,121 @@ response is the same in each domain: bound the substrate,
 make verification structural, let the catastrophe dissolve
 because the underlying question can now be answered.
 
+**The Confidence Catastrophe runs to the legal-definitional
+layer.** The four-party Catastrophe above is itself
+downstream of a deeper inconsistency: the legal system cannot
+coherently say what money *is* while simultaneously preserving
+the institutional positions it asserts. A worked reductio
+makes the contradiction explicit:
+
+If money is genuinely "tender for the settlement of debts"
+(the formal legal-tender doctrine), then any commercial
+transaction creates a debt the moment goods are exchanged,
+and money is the standardised settlement medium for that
+debt. But if a merchant can refuse money pre-contract —
+declining the offer of payment before contract formation —
+then money is also subject to mutual agreement and has no
+special status above any other medium of exchange. Both
+positions are held simultaneously by the legal system; both
+are held with institutional confidence; the two positions are
+mutually incompatible.
+
+The sheep thought experiment makes this concrete: if I bring
+a sheep to a market, leave it, then take goods of equal
+market value, have I paid a debt? Under "money is tender for
+debt" the answer points to *yes* — I have provided value for
+value, and any equivalent medium settles the debt. Under
+"money is one of many media subject to mutual agreement" the
+answer is also *yes* — the sheep is fine if both parties
+agree. Under the legal system's actual operation the answer
+is *no* — I would be charged with theft, the sheep treated as
+outside the recognised settlement media. All three
+interpretations cannot simultaneously be correct, yet all
+three are simultaneously asserted across different parts of
+the institutional structure.
+
+A sharper version: if I eat food in a store, I have removed
+goods. A debt has been incurred. The food is consumed but
+could in principle be returned (messily). That return would
+be illegal under public-hygiene law but it would *not be
+theft*, because theft requires unpaid debt and intent to
+permanently deprive. The legal system here has at least three
+overlapping categories — theft, public hygiene, contract —
+that do not mutually agree on what the underlying event is.
+The same act lands in different bins depending on which
+institutional substrate is consulted, and each institution is
+16/16 confident in its own bin assignment.
+
+This is precisely the 16/16 / 15/16 distinction the framework
+makes operational. **An institution that asserts contradictory
+positions with full confidence across its sub-domains is at
+16/16, and 16/16 is the catastrophe signature.** The legal
+system holds "money is tender for debt" and "money can be
+refused pre-contract" as both true, with full institutional
+confidence in each, and the contradiction does not register
+as a problem because each position is consulted in isolation
+by a different actor at a different moment. The 1/16 humility
+— the structural acknowledgment that not everything claimed
+with confidence can be simultaneously consistent with
+everything else claimed with confidence — is what the legal-
+definitional layer is missing, and what the framework places
+at the substrate.
+
+The deeper claim this surfaces: a legal-philosophical
+contradiction about what money *is* sits underneath the
+£50-refusal practice, the customer's belief that refusal is
+illegal, and the BoE's authoritative statement that retailers
+can refuse. The reason none of the four parties can resolve
+the surface dispute is that the question they are disputing
+("must this £50 be accepted?") has no consistent answer in
+the legal substrate they are appealing to. The substrate
+itself holds incompatible answers and consults whichever
+answer is locally convenient. That is the definitional
+Confidence Catastrophe — not just multiple parties holding
+incompatible beliefs about the question, but multiple sub-
+domains of the same institutional system holding incompatible
+answers to it.
+
+SHA-on-note does not resolve the legal-philosophical
+contradiction. The legal system's inability to coherently
+define money is a question for jurisprudence, not for
+verification architecture. What SHA-on-note does is remove
+the practical impact of the contradiction at the surface
+where it currently distorts commerce: at the moment of
+tender, when verification asymmetry forces the merchant to
+make a defensive choice that the other parties hold
+incompatible beliefs about. With verification structural,
+the surface dispute dissolves even though the underlying
+legal-philosophical contradiction may persist. The
+catastrophe at the merchant layer goes away; the catastrophe
+at the definitional layer remains an open jurisprudential
+question.
+
+This points at a structural feature of the framework as a
+whole: the architecture does not solve all 16/16 confidence
+catastrophes, but it dissolves the surface effects of them
+by replacing belief-based verification with substrate-based
+verification at the specific decision point where the
+catastrophe was producing the practical harm. The legal
+system can keep holding "money is tender" and "money is
+refusable" simultaneously — that is jurisprudence's problem.
+The £50 sign above the till comes down anyway, because the
+verification gap that the contradiction was hiding behind
+no longer exists. The Confidence Catastrophe at the legal-
+definitional layer becomes an unresolved philosophical
+inconsistency rather than a practical commerce-distorting
+force.
+
+That is what the framework's 15/16 humility is *for*. It
+does not require the institutional substrate to become
+self-consistent. It requires only that the substrate
+acknowledge it might be wrong about specific questions, and
+defer those questions to verifiable resolution at the layer
+where the substrate's answer is needed for action. The
+legal-definitional contradiction can stay unresolved upstream;
+the practical decision at the till can be settled by the
+chain query.
+
 ### Holes, caveats, and known limitations (Consequence 9 / SHA-on-note)
 
 The architecture above is structurally sound at the levels
