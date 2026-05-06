@@ -1157,6 +1157,100 @@ spending heavily on at the cryptographic layer is partially
 free at the architectural layer the framework already
 specifies.
 
+**SHA-on-note has no secret, so the cryptographic-PQC concern
+doesn't apply at the note layer.** A subtle but important
+point: when banks worry about quantum attacks on SHA-256, they
+are worrying about scenarios where the SHA is protecting a
+*secret* — a password hash, a private key, a session token.
+Cracking the SHA preimage recovers the secret and compromises
+the account. SHA-on-note has no such structure. The SHA on the
+note is a *public identifier*, not a concealment of a secret.
+There is nothing to recover. Verification asks "is this SHA on
+the issuance chain?" and "is this SHA appearing for the first
+time in this transaction?" Both are public lookups; neither
+requires the SHA to be unguessable as a secret. Quantum
+computers solving preimage faster does not help an attacker
+forge a note, because forging requires producing a SHA that is
+*on the issuance chain* — which only the issuing authority can
+append to. Speed of preimage computation does not grant write
+access to the issuance ledger. The cryptographic-PQC concern
+that motivates the banking sector's migration applies at the
+*account* layer where SHAs protect secrets; it largely does
+not apply at the *note* layer where SHAs identify physical
+artifacts.
+
+**The number space is structurally adequate.** Even after
+Grover's effective reduction to $2^{128} \approx
+3.4 \times 10^{38}$, the SHA space dwarfs any plausible note
+quantity by roughly $10^{25}$ (estimated total banknotes ever
+printed across human history is $\lesssim 10^{13}$). Running
+out of unique SHAs is not a structural concern. The only
+regime in which the number space might matter is
+hyperinflation, where note quantity scales to compensate for
+currency collapse — and at hyperinflation, counterfeiting is
+structurally pointless because the marginal value of a note
+approaches zero. Venezuelan, Weimar, and Zimbabwean precedents
+show notes used as fuel for warmth before they are used as
+units of exchange; nobody bothers counterfeiting an asset
+whose holders are burning the originals. The number space is
+adequate under all economic regimes where the architecture
+needs to function.
+
+**The current serial-number architecture has no defence against
+mass duplication.** Banks currently *can* track a note's serial
+number — they know where it was spent, when, and through which
+institutions, if they query the issuer's records. What they
+*cannot* tell is whether the note is real. A counterfeit can
+carry a copy of a real serial number. A state-actor counterfeit
+operation could produce ten million notes all bearing the same
+serial number, all physically perfect, all indistinguishable at
+the moment of acceptance. The current architecture has no
+structural defence against this; serial numbers are printed
+identifiers without cryptographic backing, and duplication is
+detectable only by slow, jurisdictional, incomplete deposit-
+pattern correlation across institutions. SHA-on-note fixes
+this at the chain layer: duplicate SHAs appear in the
+issuer's ledger the moment any cloned note is banked, and the
+terminal-verifier closure plus aggregate-absence layer
+guarantee mass-duplication detection at sovereign scale. Ten
+million notes sharing one SHA produce ten million chain
+contradictions, each of which the issuer reads in real time
+and can act on selectively.
+
+**Laundering structurally requires banking.** Cash that is
+never spent has no economic function — its value as a unit of
+account requires circulation. Cash that is spent eventually
+reaches a chain-querying verifier, either at the launderer's
+own banking step, or — if they personally avoid banking
+entirely — at the banking step of any subsequent recipient
+down the chain of commerce. The launderer can avoid banks;
+they cannot prevent the next holder from banking, or the next
+holder after that, or the holder five transactions later. The
+terminal-verifier closure applies to the *note*, not to the
+*holder*. Eventually some holder, however innocent of the
+laundering chain, banks the note. At that moment the SHA
+enters the chain and the entire transit history becomes
+visible — which jurisdictions, what gaps in chain-presence,
+what patterns of acquisition and disposal. The launderer
+cannot launder without spending, cannot spend without
+eventually triggering a bank-touch by some holder, and cannot
+prevent that bank-touch from registering. Cash laundering
+becomes structurally exposed under SHA-on-note in the same way
+counterfeit detection becomes structurally certain — at the
+latest, at the terminal bank-touch event of the note's finite
+lifecycle, even when that bank-touch is performed by an
+entirely innocent third party with no knowledge of the prior
+laundering chain.
+
+This is the structural endpoint of the SHA-on-note argument:
+laundering, counterfeiting, foreign-state hoarding, and
+shadow-economy circulation all share the same detection
+mechanism — eventual bank-touch by some holder, at which
+point the chain reads what the prior architecture could not.
+The math catches the note; the holder remains private; the
+flow is anonymous but irrefutable; the asymmetry that
+benefited adversaries against issuing nations inverts.
+
 **The cited examples are indicative, not exhaustive.** The
 public-record list of state-on-state currency operations across
 the 2010–2026 window includes additional documented incidents
