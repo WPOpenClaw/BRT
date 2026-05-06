@@ -1037,6 +1037,31 @@ broader military and asymmetric-information framework:
 information as power), `docs/THE_SOCIAL_SCIENCES_ARE_BOUNDED.md`
 (22 social-domain bounds including geopolitics).
 
+**The cited examples are indicative, not exhaustive.** The
+public-record list of state-on-state currency operations across
+the 2010–2026 window includes additional documented incidents
+across multiple domains: UK and G7-coordinated asset freezes
+(Russian central-bank reserves 2022, Afghan central-bank
+reserves 2021); SWIFT-exclusion deployments (Iran 2018, Russia
+2022); decades of US–China asset-accumulation dynamics
+including sustained Chinese holdings of US debt, US property,
+and exchange-traded US assets; sovereign-debt disputes with
+currency-system implications; formal currency-manipulator
+designations and counter-designations; RMB-internationalisation
+strategies via Belt-and-Road financing; oil-currency rebasing
+efforts (oil-yuan trades, BRICS reserve-asset proposals);
+Venezuelan Petro-style sanctions-evasion attempts; Cyprus-style
+depositor-haircut events; and continuous bilateral trade-
+tension currency exchanges that have produced sustained policy
+responses on every side. The list is fillable from any major
+geopolitical news archive without requiring classified
+information. The point is not the specific examples but their
+cumulative density: state-on-state fiat operations are not
+occasional, they are continuous; not anticipated, they are
+documented; the architecture's defensive value is not against a
+hypothetical adversary but against a continuous attack surface
+the issuer currently cannot see.
+
 ---
 
 ## Consequence 10 — The Surveillance Economy Contracts
