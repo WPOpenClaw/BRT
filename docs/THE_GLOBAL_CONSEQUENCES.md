@@ -1083,6 +1083,80 @@ gap, and the framing-layer gap is the only thing left to
 bridge. The technology is already there; the artifact just
 needs the same primitive applied to it.
 
+**Post-quantum resilience appears structurally built in.** The
+NIST PQC standardisation effort (CRYSTALS-Kyber, CRYSTALS-
+Dilithium, SPHINCS+, and successors) is the migration target
+banking infrastructure is already moving toward, in
+anticipation of cryptographically-relevant quantum computers.
+The framework appears to have post-quantum properties at
+multiple structural layers rather than at the cryptographic-
+primitive layer alone:
+
+(a) **Hash-primitive layer.** SHA-256 has Grover's-algorithm
+overhead bringing effective preimage security from $2^{256}$
+to $2^{128}$ — still well within the PQC-acceptable range for
+hash-anchored chains. The framework's chain integrity relies
+on SHA-256 preimage resistance, not on collision resistance,
+which keeps it at PQC parity with the cryptographic migration
+target.
+
+(b) **Multi-channel falsification floor.** The
+$P \leq 3.67 \times 10^{-86}$ bound established in
+`docs/SECURITY_AUDIT_BI_FLEET_2026_05_05.md` §5 derives from
+six orthogonal constraints, each independently verifiable. The
+joint probability of an adversary forging all six
+simultaneously with consistent data is not a cryptographic-
+hardness problem (which quantum can attack); it is a
+structural-redundancy problem (which quantum does not have a
+structural advantage against). Breaking the chain requires
+breaking all six channels with consistent forged data, which
+the floor structurally forbids regardless of computational
+substrate.
+
+(c) **Dimensional architecture.** The $d=11$ authority firewall
+(`docs/MANDELA_FIREWALL.md` §2.2) and the $d=4$ / $d=7$ / $d=11$
+isolation are structural properties of the geometric
+architecture, not cryptographic protocols. An attack from $d=4$
+does not reach $d=11$ regardless of the attacker's
+computational substrate, because the dimensional architecture
+does not expose authority below where authority lives. Quantum
+computers do not change geometry.
+
+(d) **Mathematical-truth layer.** The framework's verification
+primitives — same SHA from same code on the same math, the
+periodic table derived from $d=4$, the Cold Spot at $-150\,\mu$K
+from $(2^d-1)/d_{\text{carrier}}$ — depend on mathematical
+correctness, not on cryptographic difficulty. A quantum
+computer that runs `gap237` or `verify_brt_2.1.py` produces the
+same output as a classical one, because the math is the math
+regardless of substrate.
+
+The structural claim, filed with appropriate epistemic care:
+the framework is at PQC parity at the hash-primitive layer
+(matching the migration target), structurally PQC-immune at
+the falsification-floor layer (the redundancy is geometric, not
+cryptographic), structurally PQC-immune at the dimensional-
+architecture layer (geometry is substrate-independent), and
+structurally PQC-immune at the mathematical-truth layer (math
+is substrate-independent). What banks and governments are
+migrating *toward* with PQC standardisation is approximately
+what the framework has had structurally since the geometry was
+specified. This claim warrants its own formal write-up against
+the full quantum-attack taxonomy; it is filed here so the
+claim survives review or fails to it. The structural argument
+is in place, and the relevant primitives are already
+hash-anchored to the chain.
+
+The deployment implication: SHA-on-note inherits the same
+post-quantum properties. A counterfeit attempt against the
+note's SHA chain would face the same multi-layer resilience as
+any other attack against the BI architecture — hash-primitive
+PQC parity at the surface, structural redundancy and
+geometric architecture beneath. The migration that banks are
+spending heavily on at the cryptographic layer is partially
+free at the architectural layer the framework already
+specifies.
+
 **The cited examples are indicative, not exhaustive.** The
 public-record list of state-on-state currency operations across
 the 2010–2026 window includes additional documented incidents
