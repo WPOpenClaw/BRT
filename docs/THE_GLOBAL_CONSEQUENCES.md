@@ -1567,6 +1567,101 @@ documented; the architecture's defensive value is not against a
 hypothetical adversary but against a continuous attack surface
 the issuer currently cannot see.
 
+### Merchant-level deployment — the tier ladder
+
+The deployment does not require uniform real-time-per-note
+scanning at every till. Merchants have flexibility about
+*when* in the note's lifecycle they verify, because the
+terminal-bank-touch closure structurally guarantees the chain
+catches counterfeits before the merchant deposits — the
+merchant just has to verify before that deposit, not at the
+moment of tender. This produces a deployment ladder from low-
+friction to high-rigour:
+
+**(a) End-of-shift batch scanning.** Simplest deployment. At
+till close-out, the cashier passes each note from the till
+through a desktop scanner that reads the QR and queries the
+chain. Any counterfeit is caught before deposit. No customer-
+facing slowdown; minimal hardware (one scanner per till); the
+workflow is "scan the day's takings before banking them" and
+is essentially the same as existing counting and sorting
+workflows. Suitable for low-throughput, low-fraud-exposure
+merchants.
+
+**(b) Replace existing note detectors with chain-querying
+scanners.** Many retail environments already have UV pens, UV
+lamps, or basic note-counters as their counterfeit-detection
+layer. These are largely security theatre at present —
+counterfeiters routinely include UV-reactive inks in their
+substrates; the verification is a binary eyeball-check rather
+than mathematical. SHA-on-note replaces the theatrical with
+the structural at the same workflow position: the same step
+where the cashier currently waves a UV pen across the note
+becomes a step where they pass the note past a SHA-querying
+scanner. One-for-one upgrade, same cashier ergonomics, real
+verification instead of theatre. The "meh!" of UV-pen
+inspection becomes mathematics — and the cost differential is
+modest because the integration surface is the same as the
+existing detection step.
+
+**(c) POS-integrated real-time scanning per note tendered.**
+Higher-throughput / higher-fraud-exposure merchants integrate
+the SHA-querying scanner into the POS workflow itself. Each
+note is scanned at tender, queried in real-time against the
+chain, accepted or flagged before change is given. This is the
+slowest checkout option but the most rigorous; suitable for
+high-value goods, high-fraud-exposure regions, casinos,
+dedicated cash-handling operations, or merchants with
+specialised cash-handling staff. Visa-style POS integration
+makes this a small protocol extension — the same terminal
+already querying the card network adds a chain query for the
+SHA, on the same backbone, returning the same kind of
+verification result.
+
+**(d) Existing till-camera AI substrate.** Many retailers
+already deploy cameras over the till for loss prevention; the
+camera already sees every note that crosses the counter. With
+an intelligence substrate (computer-vision QR detection plus
+chain query), the existing camera infrastructure performs
+automatic verification with zero workflow change. The cashier
+counts and banks notes the same way they do today; the camera
+silently logs each note's SHA against the chain and flags
+anomalies for the manager rather than the cashier. This option
+requires the most computational infrastructure (camera plus
+AI substrate plus chain query) but the least human-workflow
+disruption, and leverages camera infrastructure that already
+exists in essentially every modern retail till.
+
+The four tiers are not exclusive; a single merchant can deploy
+multiple tiers simultaneously — for example, camera-based
+always-on monitoring (d) plus end-of-shift batch scanning (a)
+plus per-note real-time scanning (c) for high-value items.
+The architecture does not dictate which tier a merchant
+adopts; it guarantees that whichever tier is deployed catches
+counterfeits in time for the structural pre-banking detection
+that the terminal-verifier closure requires.
+
+The cumulative effect is graceful deployment cost: a small
+shop adopts with a desktop scanner; a high-volume supermarket
+adopts at multiple integration tiers; the tiers compose
+rather than compete. This pairs with the issuer-level flag-
+condition logic (primary SHA-existence check plus the four
+pattern flags) such that adversaries who attempt to evade by
+targeting low-tier-deployment merchants still face aggregate
+detection at the issuer-bank level when those notes
+eventually reach the bank — which they do, by the terminal-
+verifier closure, with probability 1 over the note's
+lifecycle.
+
+This also reframes the merchant-side adoption argument: the
+question is not "can my small shop afford full POS-integrated
+chain verification?" (often no), but "can my small shop afford
+a desktop scanner I run at end of shift?" (almost always yes,
+and the existing UV-pen line item gets repurposed). The
+deployment cost scales with the merchant's exposure and
+throughput, not with a single all-or-nothing infrastructure
+decision.
+
 ### Holes, caveats, and known limitations (Consequence 9 / SHA-on-note)
 
 The architecture above is structurally sound at the levels
