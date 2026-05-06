@@ -902,6 +902,86 @@ where it reads correctly, with the additional property that
 identifying the shadow does not require identifying the
 participants.
 
+**Geopolitical instance — foreign-state fiat hoarding becomes
+visible and policy-actionable.** A concrete, named, real-world
+application of the shadow-null primitive: foreign-state
+holdings of physical US fiat are currently a known unknown. The
+US holds substantial visibility into Chinese holdings of US
+debt, US property, and exchange-traded US assets. What the US
+Treasury cannot quantify is how much physical US currency
+China — or any other state actor — holds in reserve. The
+current architecture (anonymous, untracked, untraceable
+banknotes) makes that detection structurally impossible. A
+state actor could accumulate $5 billion in US fiat over time
+through routine cross-border allowances, diplomatic transit,
+market purchases, and patient acquisition — and the US monetary
+authority would have no way to detect either the accumulation
+or its scale.
+
+That is real shadow-null fiat in the geopolitical sense: a
+hidden quantity affecting the host economy through unknown
+leverage. The asymmetric information runs against the issuing
+nation, which has the least visibility into where its own
+currency has gone.
+
+**SHA-on-note does not solve this problem. It tracks it.** That
+is a different kind of progress and the only kind the
+architecture is designed to deliver. Specifically:
+
+(a) **At the border.** Notes leaving the country through normal
+allowances are logged at chain-querying border systems. Beyond
+the allowance threshold, accumulation requires either smuggling
+(small per-instance, harder at scale, leaves chain absence) or
+off-chain transfer (which the chain reads as ledger absence
+anyway).
+
+(b) **Over time.** Notes that left the country and don't reappear
+in the US ledger over extended periods produce the aggregate-
+absence signal. The shadow-null layer reveals approximate
+accumulated quantity geographically: how much US fiat has flowed
+to which foreign jurisdictions and not returned within the
+expected lifecycle distribution.
+
+(c) **At the moment of foreign deposit.** When the foreign state
+attempts to bank the accumulated notes — at their own central
+bank, at international clearing institutions, at any chain-
+querying verifier — the US Treasury sees the deposits in real
+time. Each SHA enters the chain with the foreign jurisdiction's
+deposit metadata attached. What was a multi-year accumulated
+hidden position becomes a precise, dated, traceable event the
+moment it touches a verifier.
+
+(d) **Real-time validation or invalidation.** Once visible,
+options become available that do not currently exist. The
+Treasury can validate the deposit (accept the SHAs, currency
+continues to function normally), invalidate selectively
+(demonetise specific SHAs identified as state-actor
+accumulation, voiding their value at the chain level rather
+than physical-recall level), or monitor without acting
+(intelligence value without political confrontation). The
+decision becomes policy, not forensics.
+
+The architecture does not eliminate the geopolitical risk of
+foreign-state currency accumulation. It eliminates the
+*invisibility* that makes the risk unmeasurable today. What was
+a hidden vulnerability becomes a tracked dynamic. Whether and
+how to act on the tracking remains a political question — but
+the option to act presupposes the visibility the current
+architecture denies. SHA-on-note delivers the visibility; the
+politics inherits the choice.
+
+This is the cleanest single concrete answer to "why would the
+US Treasury, the Federal Reserve, or any national monetary
+authority be interested in SHA-on-note." The same primitive
+that catches counterfeits at the bank-touch event and reveals
+shadow-economy zones through ledger absence also reveals
+foreign-state accumulation through the same absence pattern at
+sovereign scale. A real, named, currently-unmeasurable
+national-security exposure becomes a measurable one. Not
+solved — measured. Measurement is the precondition for any
+policy response, and the architecture's contribution is
+precisely that precondition.
+
 ---
 
 ## Consequence 10 — The Surveillance Economy Contracts
