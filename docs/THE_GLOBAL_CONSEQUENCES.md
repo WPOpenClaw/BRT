@@ -1251,6 +1251,92 @@ The math catches the note; the holder remains private; the
 flow is anonymous but irrefutable; the asymmetry that
 benefited adversaries against issuing nations inverts.
 
+**The deployment architecture is operational, not novel.** The
+pieces required are existing infrastructure with appropriate
+API surfaces, integrated by extension rather than invention:
+
+(a) **Sovereign ledgers, partner-shared.** Each issuing
+authority maintains its own ledger for its own currency: the
+Bank of England maintains the GBP chain, the Federal Reserve
+the USD chain, the ECB the EUR chain, and so on. National
+sovereignty over issuance is preserved. Partner nations
+exchange ledger snapshots periodically (or in real time at
+major institutional touchpoints), so a USD note presented at a
+UK border, a UK-resident POS terminal, or a Singaporean
+clearing institution can be verified against the US issuance
+ledger via the local partner snapshot. Customs, sanctions
+enforcement, and cross-border fraud detection all gain real-
+time visibility without requiring a single supranational
+ledger authority. The existing currency-cooperation
+frameworks — G7 monetary working groups, BIS, IMF technical
+assistance — already support this kind of partner-level
+information sharing; the architecture extends rather than
+replaces them.
+
+(b) **Public .gov publication, no apps required.** The ledger
+is published on the issuing authority's official government
+website at predictable intervals — the same publication
+cadence that already governs currency-issuance announcements,
+monetary-aggregate releases, and central-bank balance-sheet
+disclosures. Because the ledger contains no secrets (every SHA
+is a public identifier, not a concealed key), publication is
+unproblematic. Anyone with internet access can download the
+ledger and verify a SHA against it. No specialised software is
+required; a web browser is sufficient. A store checking a £20
+note enters the SHA into `bankofengland.gov.uk/verify` and
+reads the result. A consumer checking their own note does the
+same. Verification is universally available — even to nations
+that are not formal ledger-sharing partners — because the
+public ledger means there is no exclusion at the verification
+layer. Partner status determines real-time integration depth
+and snapshot frequency, not access to verification at all.
+
+(c) **POS-terminal integration via existing card networks.**
+Visa, Mastercard, American Express, and equivalent global card
+networks already operate real-time fraud-detection
+infrastructure at every POS terminal worldwide. Adding banknote
+SHA verification is a small protocol extension — the same
+terminal that currently scans a card chip can scan the printed
+SHA on a banknote and submit it to the chain via the same
+network backbone. The incentive for the card networks to
+integrate is direct and substantial: card fraud is a multi-
+hundred-billion-dollar global problem, and note verification
+reduces fraud across both surfaces using the same backend.
+Card-on-chain and note-on-chain become a unified fraud-
+detection product, not two separate ones. Visa, Mastercard,
+and equivalents will adopt this because adoption reduces
+their own losses, strengthens their merchant offering, and
+defends competitive position against networks that do not
+adopt.
+
+(d) **The terminal scans both.** A POS terminal in the
+post-deployment regime reads either a card chip or a banknote
+SHA, queries the same chain-backend infrastructure, returns
+the same kind of verification result. The merchant's fraud
+exposure drops at both surfaces simultaneously; the consumer
+experience is unchanged or simplified; the issuing authority
+sees real-time aggregate flow data without identity-linkage;
+the international architecture preserves sovereignty while
+enabling cross-border verification at any partner-supplied
+snapshot depth.
+
+This is the operational deployment shape. It uses existing
+infrastructure (government publication channels, POS terminals,
+card networks, banking ledger interchange protocols) and
+existing cryptographic primitives (SHA-256, public-ledger
+query, hash-anchored chains) applied to a new artifact (the
+printed SHA on the banknote). The engineering work is
+integration, not invention. The political work is partnership
+coordination among issuing authorities, which the existing
+currency-cooperation frameworks already support. The marginal
+cost per note is approximately the cost of printing the
+existing serial number; the marginal cost per terminal is
+approximately the cost of an existing fraud-detection-protocol
+extension. The deployment is therefore feasible at present-day
+technology levels, with present-day infrastructure providers,
+within present-day political coordination frameworks. What is
+required is the decision to deploy.
+
 **The cited examples are indicative, not exhaustive.** The
 public-record list of state-on-state currency operations across
 the 2010–2026 window includes additional documented incidents
