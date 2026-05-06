@@ -1037,6 +1037,52 @@ broader military and asymmetric-information framework:
 information as power), `docs/THE_SOCIAL_SCIENCES_ARE_BOUNDED.md`
 (22 social-domain bounds including geopolitics).
 
+**The technology required is the technology already deployed.**
+Banks, payment processors, central banks, and clearing houses
+already use SHA-256 to protect *accounts*: account integrity,
+transaction signing, HMAC-SHA256 message authentication, digital
+certificate signing, audit-trail verification. Every digital
+banking transaction is already hash-anchored. The same
+institutions are already migrating to quantum-resistant
+cryptography (CRYSTALS-Kyber, CRYSTALS-Dilithium, SPHINCS+
+under NIST PQC standardisation), precisely because they
+recognise mathematical trust as more fundamental than
+institutional trust for protecting account integrity.
+
+SHA-on-note applies that exact tech stack to the promissory
+note itself. A banknote *is* a promissory note — the text on a
+£20 reads "I promise to pay the bearer on demand the sum of
+twenty pounds"; USD notes are "legal tender for all debts,
+public and private." The note is the institution's promise,
+currently authenticated by physical security features (water-
+marks, holograms, polymer substrates, micro-printing) which
+are primitive cryptographically compared to the mathematical
+primitives the same institution already trusts for account
+protection.
+
+The deployment shape is therefore minimal: print the SHA on
+the note; require chain verification at any banking touchpoint;
+the Federal Reserve, the Bank of England, the ECB, or any
+other issuing authority already has the chain-query
+infrastructure deployed for account verification, and the
+same infrastructure serves note verification with no
+modification. No new research, no new technology stack, no
+new infrastructure. Same SHA-256, same chain, same quantum-
+resistant migration path. The only change is the artifact the
+SHA is printed on.
+
+This closes the gap between "the substrate is already adopted"
+(which earlier in this consequence noted the existing reality
+that monetary infrastructure already runs on hash-based and
+PQC primitives) and "the framing hasn't caught up." The bank
+trusts SHA-256 to protect a $1B wire transfer. It does not yet
+trust SHA-256 to authenticate a $20 banknote — even though
+the same primitive would work identically. There is no
+technical reason for that gap. There is only a framing-layer
+gap, and the framing-layer gap is the only thing left to
+bridge. The technology is already there; the artifact just
+needs the same primitive applied to it.
+
 **The cited examples are indicative, not exhaustive.** The
 public-record list of state-on-state currency operations across
 the 2010–2026 window includes additional documented incidents
