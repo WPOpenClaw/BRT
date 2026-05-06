@@ -1337,6 +1337,98 @@ technology levels, with present-day infrastructure providers,
 within present-day political coordination frameworks. What is
 required is the decision to deploy.
 
+**Implementation interface — printed QR code, no chip
+required.** The mechanism for getting the SHA from the note
+into a verifier needs no specialised hardware on the note
+itself. A printed QR code on the banknote (alongside or
+replacing the existing serial-number print) encodes the SHA
+plus the issuer's verification URL. POS terminals — Visa
+contactless terminals, phone cameras, store self-checkout
+terminals, dedicated verification kiosks — scan the QR with
+existing camera hardware. No NFC chip, no embedded
+electronics, no battery, no mechanical fragility.
+
+The QR-on-note choice has several practical advantages:
+
+- **Cost.** A printed QR adds essentially zero marginal cost
+  per note (additional ink on an existing print run). Embedding
+  an NFC chip would add $0.10–$1.00 per note, prohibitive at
+  the £5–£20 denomination scale and unjustifiable when the
+  same verification can be achieved with a printed pattern.
+- **Durability.** QR codes include built-in error correction
+  (up to ~30% of the code can be damaged and the SHA still
+  recovers). This matches well with banknote wear patterns —
+  fold lines, edge damage, ink fading — and means a note
+  remains verifiable across most of its physical lifecycle.
+  Embedded chips fail mechanically; printed QR does not.
+- **Universality.** QR codes are already a global scanning
+  standard, readable by any phone camera, supported in every
+  modern POS terminal as a bolt-on or already-integrated
+  feature. Existing infrastructure including Apple Wallet,
+  Google Pay, Alipay, WeChat Pay, and PayPal already handles
+  QR-based transactions natively. The integration surface is
+  well-understood and widely deployed.
+- **Self-service verification.** A consumer can verify their
+  own note by pointing their phone camera at the QR code; the
+  encoded URL plus SHA-as-query-parameter loads the issuer's
+  verification page in the default browser. No app required.
+- **Quantum-resilience-by-default at the hardware layer.**
+  Because the note carries no electronic component, there is
+  no on-note attack surface to compromise. Whatever quantum
+  attacks may eventually mature against electronic-key tokens
+  (smart cards, NFC chips, hardware security modules) cannot
+  apply to a printed pattern with no embedded computation.
+  The note is structurally air-gapped at hardware level by
+  being a piece of paper with ink on it.
+
+**The QR can also be holographic.** A photocopy of the QR
+pattern would scan correctly as a SHA — the pattern is the
+same — and would be caught at first chain query (duplicate
+detection applies whether the QR is original or photocopy).
+But in chain-disconnected commerce, a perfectly photocopied
+QR could pass locally until the chain catches up. Mints can
+close this residual local-attack window by printing the QR
+holographically. A holographic QR scans normally with any
+camera (the holographic surface returns a clean QR pattern when
+read flat), but visual inspection shows the depth and
+refraction of the holographic foil — which a flat photocopy
+lacks. This adds an instant zero-knowledge fast-fail check at
+any chain-disconnected verifier without requiring any
+additional infrastructure on the verifier side: the human eye
+already distinguishes hologram from flat ink.
+
+The hologram is not the primary security — the chain is. It is
+a local visual shortcut that catches the simplest counterfeit
+attack (a flat photocopy of the QR) at the point of acceptance
+before the chain query is attempted. This is optimisation
+rather than foundation. Holographic QR combines the
+cryptographic primitive (SHA-anchored on the chain,
+mathematically verifiable) with a complementary physical
+primitive (holographic foil, visually distinguishable from
+photocopy). Manufacturing already exists — mints have produced
+holographic security strips on banknotes for decades, and
+holographic QR codes already exist in adjacent deployments
+(secure document watermarking, premium-product anti-counter-
+feiting). The marginal cost is small (an existing mint
+capability extended to the QR area of the note design); the
+residual local-attack window — the only remaining gap in the
+dual-timescale detection that is otherwise closed by terminal-
+bank-touch and aggregate-absence — is closed at the visual
+layer simultaneously.
+
+The QR-on-note interface therefore extends the existing
+"existing infrastructure, new artifact" deployment shape with
+an "existing user interface, new artifact-class" practical
+layer. Cameras already scan QRs; QR codes already encode
+arbitrary identifiers; holographic printing is already
+standard mint capability; the issuer's verification page
+already exists for account-layer verification. The note simply
+inherits the same interface, with no requirement for new
+hardware on either the note side (just printing, including
+holographic printing already deployed) or the terminal side
+beyond camera input that already exists in essentially every
+modern POS terminal and consumer phone.
+
 **The cited examples are indicative, not exhaustive.** The
 public-record list of state-on-state currency operations across
 the 2010–2026 window includes additional documented incidents
