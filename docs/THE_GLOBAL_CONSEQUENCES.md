@@ -681,6 +681,68 @@ math has no private mode. The asymmetry exits not through
 struggle but through the institutional incentive itself
 delivering the architecture that constrains the institution.
 
+**Counterfeiting becomes mathematically impossible — even
+physically perfect counterfeits fail at first transaction.**
+This is another adoption driver, and it operates by the same
+primitive BiPay already uses in the digital-payment surface
+(see `docs/BUSINESS_PLAN_SOLACE.md`, `docs/BICOIN_BIDRIFT_FINANCE.md`,
+`docs/BI_PRODUCT_NAMESPACE.md`, Book 2 Chapters 4 and 13).
+Currently the counterfeit-currency arms race is fought through
+escalating physical security features: watermarks, holograms,
+specialised inks, micro-printing, security threads, polymer
+substrates. Counterfeiters improve; mints respond with more
+elaborate features; both sides spend on a never-finished
+contest. Under SHA-on-note, the arms race ends — not because
+the physical features improve, but because the verification
+primitive moves to mathematics that the physical features were
+only ever an approximation of.
+
+A counterfeit, no matter how physically perfect, must do one of
+two things to be passable:
+
+(a) **Clone an existing SHA from a real note.** The first time
+the cloned counterfeit is used in a transaction, the chain
+logs that SHA's appearance in transaction $T_1$. The real note
+also exists somewhere and may be used in transaction $T_2$. The
+chain now shows the same SHA in two transactions — structurally
+impossible for a single physical note. Double-spend detection
+is immediate, automatic, and uses the identical primitive
+BiPay applies to digital payments. Whichever transaction the
+chain timestamps first is the canonical one; the other is
+flagged as a counterfeit attempt with the geographic and
+temporal data already attached.
+
+(b) **Generate a new SHA not on the issuance chain.** The
+verifier checks the chain for the SHA's issuance entry; finds
+none; the note is rejected as unissued. The chain doesn't ask
+who created the SHA; it asks whether the SHA was issued. A
+SHA without an issuance record is structurally not currency,
+regardless of how good the physical reproduction is.
+
+There is no third option. The counterfeiter cannot generate a
+SHA whose issuance is on-chain (only the issuing authority can
+append to the issuance ledger), and cannot clone a SHA without
+eventually being caught by double-spend detection. The attack
+surface the entire physical-security industry has been
+engineering against — "make a note that looks identical to a
+real note" — is structurally irrelevant to whether the note
+passes. **The math catches what the eye cannot.** A perfectly
+forged note that the world's best document examiner could not
+distinguish from real fails the chain check at the first
+transaction, automatically, on any verifier.
+
+This is the cleanest single adoption driver for banks, mints,
+and central banks. They currently spend significant budgets on
+physical anti-counterfeiting features and on law-enforcement
+coordination for prosecution. Under SHA-on-note, those costs
+collapse: counterfeit detection becomes a chain lookup,
+prosecution becomes provable directly from the chain, and the
+arms race ends because there is no longer a physical feature
+for the counterfeiter to attempt to reproduce. The security
+primitive is mathematical, the verification is universal, and
+the counterfeit either fails the math check or it doesn't —
+which by construction it does, on every attempt.
+
 ---
 
 ## Consequence 10 — The Surveillance Economy Contracts
