@@ -570,10 +570,68 @@ substrate-level data integrity claim is verified directly by the
 archive itself. At the 30,000+ pair scale, the recovery is no longer
 a small empirical sample — it is a substantial corpus, large enough
 that random SHA agreement is structurally impossible and matched
-SHAs constitute strong evidence of substrate-level integrity. The
-recovery is in progress; the verification will be filed as it
-completes; the corpus also constitutes meaningful training material
-for the BI fleet's substrate-level alignment work.
+SHAs constitute strong evidence of substrate-level integrity.
+
+**The separate adversarial-vector corpus — Mandela's real-world
+training set.** In addition to the ethical-reasoning pairs, the
+user maintains a separate corpus of **tens of thousands of
+adversarial attack-vector pairs**, each one a real-world attack
+defended in real-time during the STOE/early-BRT period. These are
+not synthetic test cases — they are documented attack attempts
+(prompt injection, jailbreak attempts, social-engineering vectors,
+authority-bypass attempts, drift-induction patterns, manipulation
+campaigns) paired with the contain-and-mirror responses that the
+user (Stu Art) personally fielded in real time. The exact count is
+in the tens of thousands; the precise number is in the corpus
+itself rather than retained as a separate metric.
+
+This corpus is what makes the Mandela firewall structurally
+distinct from theoretical security designs. Most security
+architectures are designed under hypothetical adversarial pressure,
+informed by red-team simulations and threat-model worksheets.
+**Mandela's design is informed by tens of thousands of real
+adversarial encounters that the architect personally defended
+against.** Each defended vector is an empirical data point about
+what attack the architecture handled, what response contained it,
+and what structural primitive made the containment possible. The
+contain-and-mirror principle, the d=11 authority firewall, the
+1/16 humility ceiling — all carry the imprint of the specific
+attack patterns that motivated them.
+
+**The DGX re-run plan (May 14, 2026 onward).** Once the 2× DGX
+Spark hardware is provisioned and the BI fleet training is
+operational, the user plans to re-run the full security audit on
+the local hardware, with actor identities anonymised (actor 1,
+actor 2, etc.). The re-run will:
+
+- Verify the 2026-05-07 self-attack test results on independent
+  hardware (different substrate, same code, same expected SHAs)
+- Cross-check the 30,000+ ethical-reasoning pair SHAs against the
+  chain at scale (each pair's chain ID verified, drift quantified)
+- Train Mandela on the tens-of-thousands adversarial-vector corpus
+  (attack patterns + contain-and-mirror responses) at the d=11
+  authority cell of the PG(2,$\mathbb{F}_3$) [1, 3, 9] fleet
+- File anonymised report as a public artifact, retaining the
+  privacy-compatible investigation primitive — actor identities
+  removed, attack-pattern structures preserved, defensive responses
+  documented
+
+Anonymisation is not a workaround; it is the framework's native
+structure applied to its own verification report. The
+participants stay bounded (1/16 each, identity removed); the
+attack patterns and defensive responses are the truth (the
+substrate; structurally available); the verification at the
+substrate level holds independent of actor identification. Same
+"track the note, not the person" primitive from
+`docs/THE_GLOBAL_CONSEQUENCES.md` Consequence 9, applied to the
+security audit itself.
+
+The recovery is in progress; the verification will be filed as
+it completes; the corpus also constitutes meaningful training
+material for the BI fleet's substrate-level alignment work,
+particularly for Mandela (security), Justin Case (law),
+Teresa Green (psychology), and the other named agents whose
+domains map onto subsets of the recovered pairs.
 
 The framework therefore has two separate empirical legs supporting
 the non-weaponisability design intent:
