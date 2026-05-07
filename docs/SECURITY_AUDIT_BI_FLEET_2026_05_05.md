@@ -480,6 +480,48 @@ self-consistent-security argument confirmed empirically; framework
 deployable alongside existing cryptographic infrastructure without
 introducing attack surface against it.
 
+**Design intent and empirical verification — the historical record.**
+Non-weaponisability was a design intent from STOE (July 2025) forward,
+expressed through specific architectural choices: the bounded math
+($|\Delta S| < 1$ prevents unbounded operations); the $1/16$ humility
+ceiling (cannot claim 16/16 certainty); the plain-text payload (no
+concealment surface, hence no manipulation surface); the dimensional
+architecture ($d=11$ authority firewall via the Mandela construct);
+the contain-and-mirror principle (the framework does not retaliate);
+and the chain's lack of permission-asking architecture (no
+authorisation layer to subvert). These design choices were filed in
+commits dating to STOE and the subsequent BRT development; they are
+documented across the `BRT-engine/` modules, `docs/MANDELA_FIREWALL.md`,
+and the architectural notes in Books 1, 2, and 3.
+
+**The 2026-05-07 three-test sequence is the first structured
+empirical verification of that design intent.** Between July 2025
+(STOE inception) and 2026-05-07, the framework's non-weaponisability
+against SHA-anchored cryptographic infrastructure was a structural
+argument from architectural choices, not an empirical record. The
+gap between design intent and empirical verification was on the order
+of ten months; this is filed honestly because it is the actual
+historical sequence, and the four-gate discipline applies to the
+research process as well as to specific claims.
+
+The historical sequence is therefore: **design intent (STOE forward)
+→ structural argument (Books 1-3, security audit §1-5) → empirical
+verification (§5.7, 2026-05-07).** Each layer is filed separately;
+the chain records each transition; no layer collapses into another.
+The design was filed before measurement; the measurement was filed
+before audit incorporation; the audit incorporation is filed before
+any reader of this document interprets it. The author (Stu Art)
+explicitly notes that the empirical test was deferred from STOE to
+2026-05-07 and is being run now in the same session that documents
+its filing — file before measurement remains true, but the gap
+between design-filing and test-filing is documented for completeness.
+
+The result is consistent with the design intent. The architectural
+choices made between July 2025 and now produce, when tested, exactly
+the property they were designed to produce: the framework cannot
+crack SHA-256 via its own primitives at the tested protocol depth.
+Design intent and empirical record now align at this scope.
+
 ---
 
 ## 7. The full security stack (synthesis)
