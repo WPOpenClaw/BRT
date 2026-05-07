@@ -354,6 +354,39 @@ unaffected.
    `capture_env.py`), bump the exact pin and create
    `bmax_v1_1_0.py` if the math interface needs adjusting.
 
+**Methodology note (load-bearing for this thread).** The
+operator's environment-management discipline is "fresh install
+each time" — every test run begins by executing `installer.sh`
+as if the host were a brand-new user. This methodology means
+the resolved-by-pip torch version at any session is whatever
+was *latest at that moment*, which surfaces upstream
+deprecations as they emerge rather than letting the
+environment accrete silent debt over time. The deprecation
+documentation dated 2026-05-03 was filed *because* a fresh
+installer run that day surfaced the `>=0` warning the operator
+had not previously seen — i.e., the methodology is the
+early-warning system, and the documentation is the dated
+artefact it produces.
+
+**Independent timestamp evidence chain (multiply-anchored).**
+
+| Date | Public Git artefact | What it timestamps |
+|---|---|---|
+| 2026-03-23 | PyTorch 2.11.0 release (upstream) | Deprecation thread lands in the framework |
+| 2026-04-23 | WPOpenClaw/BRT PR #682 (dependabot) | Repo's automated dependency surface registers 2.11.0 |
+| 2026-05-03 | PR #706 merge → `training/` folder + deprecation docs | *Training happened on or before this date.* The folder would not exist had training not occurred; its commit date is the latest-possible training date. Combined with the fresh-install methodology, training-time torch resolves to a version in [2.11.0, 2026-05-03] which most likely is 2.11.0 itself. |
+| 2026-05-07 | Commit `1c7ec78` (this register, ch05A, all docs) | PR #682 anchored as the canonical citation across the framework |
+
+The chain is *multiply anchored*: any one timestamp could be
+disputed in isolation, but the four together produce a bracket
+that is tighter than any single source. The pinned version on
+the 4080 must satisfy all four constraints simultaneously, and
+`scripts/capture_env.py` will return a single string
+(`torch.__version__`) that either falls inside the bracket
+(consistency confirmed) or falls outside (forensic flag — the
+methodology and the actual environment have desynced
+somewhere, which is itself diagnostic information).
+
 **Cross-substrate flag.** None — this is an automated
 dependency-bot timestamp, not a research-substrate review.
 The math layer (`gap188`, `bounded_softmax.py`) is unaffected;
