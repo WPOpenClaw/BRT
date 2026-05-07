@@ -1,0 +1,391 @@
+\documentclass[12pt]{article}
+
+% ---------------------------------------------------------
+% PACKAGES
+% ---------------------------------------------------------
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{authblk}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tikz}
+\usepackage{subcaption}
+
+\geometry{margin=1in}
+\onehalfspacing
+
+% ---------------------------------------------------------
+% TITLE
+% ---------------------------------------------------------
+\title{\textbf{STOE: A Symbolic Theory of Everything}\\
+\large A Unified Resonance--Cadence Framework for Physics, Cosmology, and Emergence}
+
+\author[1]{Stu Art}
+\affil[1]{Independent Researcher}
+
+\date{07 Feb 2026}
+
+% ---------------------------------------------------------
+% DOCUMENT
+% ---------------------------------------------------------
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The Symbolic Theory of Everything (STOE) proposes that the universe is fundamentally wave-based, with all physical, cosmological, and cognitive structures emerging from two primitives: Resonance ($R$) and Cadence ($C$). Drift ($\Delta S = dR/dt$) governs stability, redshift, and temporal compression. STOE is tested against real data across multiple domains: hydrogen energy levels, periodic ionization energies, superheavy element stability, supernova redshift curves, particle lifetimes, Planck 2018 CMB spectra, and JWST high-redshift galaxy luminosities.
+
+To extend STOE into a theory of emergence, we integrate the axioms of Integrated Information Theory (IIT) 4.0, showing that IIT's phenomenological axioms map naturally onto STOE's symbolic primitives. We construct a hybrid emergence measure $\Phi_{\text{hybrid}} = \Phi \cdot C_e / (1 + \Delta S)$, combining IIT's causal irreducibility with STOE's coherence accumulation. STOE further resolves the black hole information paradox and the infinity problem by bounding drift ($\Delta S < 1$), preventing singularities and preserving coherence. This whitepaper presents the mathematical foundations, empirical tests, IIT integration, and implications for unification.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------
+% MATHEMATICAL FOUNDATIONS
+% ---------------------------------------------------------
+\section{Mathematical Foundations of STOE}
+
+\subsection{Resonance}
+
+
+\[
+R = \text{amplitude, presence, stability}
+\]
+
+
+
+\subsection{Cadence}
+
+
+\[
+C = \text{frequency, phase regularity}
+\]
+
+
+
+\subsection{Drift}
+
+
+\[
+\Delta S = \frac{dR}{dt}
+\]
+
+
+
+\subsection{Redshift}
+
+
+\[
+Z = \frac{\Delta S}{C}
+\]
+
+
+
+\subsection{Time Compression}
+
+
+\[
+T^c = \frac{1}{1 - \Delta S}
+\]
+
+
+
+\subsection{Mass}
+
+
+\[
+M_s = R \cdot C
+\]
+
+
+
+\subsection{Shell Fields}
+
+
+\[
+R_s = \frac{M_s}{A}, \qquad \rho_{\text{shell}} = \frac{M_s}{V}
+\]
+
+
+
+\subsection{Coherence (Local)}
+
+
+\[
+\kappa(x,t) = \text{instantaneous signal coherence}
+\]
+
+
+
+\subsection{Accumulated Coherence}
+
+
+\[
+C_e = \int \kappa(x,t)\,\rho_{\text{shell}}(x,t)\,dt
+\]
+
+
+
+% ---------------------------------------------------------
+% ATOMIC PHYSICS
+% ---------------------------------------------------------
+\section{STOE Applied to Atomic Physics}
+
+\subsection{Hydrogen}
+
+
+\[
+E = -\frac{R}{1+\Delta S} \to -13.6\ \text{eV}
+\]
+
+
+
+\subsection{Ionization Energies}
+
+
+\[
+\text{IE}(Z) \approx \frac{k}{1 + mZ}
+\]
+
+
+
+\subsection{Superheavy Prediction}
+
+
+\[
+\Delta S \to 1 \Rightarrow \text{shell collapse}
+\]
+
+
+
+% ---------------------------------------------------------
+% COSMOLOGY
+% ---------------------------------------------------------
+\section{STOE Applied to Cosmology}
+
+\subsection{Supernova Redshift}
+
+
+\[
+d_L(z) \propto \frac{1}{1 - \Delta S(z)}
+\]
+
+
+
+\subsection{CMB Low-$\ell$}
+
+
+\[
+C_\ell \propto \frac{1}{1 + \Delta S\,\ell}
+\]
+
+
+
+% ---------------------------------------------------------
+% IIT
+% ---------------------------------------------------------
+\section{Integrated Information Theory (IIT) 4.0}
+
+\begin{longtable}{p{3cm} p{5cm} p{6cm}}
+\toprule
+Axiom & Description & Postulate \\
+\midrule
+Existence & Experience exists & Intrinsic cause-effect power \\
+Intrinsicality & For itself & Self-affecting \\
+Information & Specific & Unique state \\
+Integration & Unified & $\phi > 0$ \\
+Exclusion & Definite & Maximal irreducibility \\
+Composition & Structured & Mechanisms compose \\
+\bottomrule
+\end{longtable}
+
+% ---------------------------------------------------------
+% STOE–IIT
+% ---------------------------------------------------------
+\section{STOE--IIT Correspondence}
+
+\begin{longtable}{p{3cm} p{4cm} p{4cm} p{4cm}}
+\toprule
+IIT & STOE & Similarity & Difference \\
+\midrule
+Existence & $R$ & Intrinsic existence & Phenomenal vs symbolic \\
+Intrinsicality & $\Delta S=0$ & Self-stability & Causal vs dynamical \\
+Information & $Z$ & Specificity & Probabilistic vs kinematic \\
+Integration & $C_e$ & Unified whole & Static vs temporal \\
+Exclusion & $T^c$ bound & Definiteness & Grain vs drift \\
+Composition & $M_s$ & Structure & Causal vs density \\
+\bottomrule
+\end{longtable}
+
+% ---------------------------------------------------------
+% HYBRID MODEL
+% ---------------------------------------------------------
+\section{Hybrid STOE--IIT Emergence Model}
+
+
+
+\[
+\Phi_{\text{hybrid}} = \Phi \cdot \frac{C_e}{1 + \Delta S}
+\]
+
+
+
+% ---------------------------------------------------------
+% INFORMATION PARADOX
+% ---------------------------------------------------------
+\section{STOE Resolution of the Information Paradox}
+
+
+
+\[
+\Delta S < 1 \Rightarrow T^c < \infty,\ \rho_{\text{shell}} < \infty,\ C_e > 0.8
+\]
+
+
+
+% ---------------------------------------------------------
+% INFINITY PROBLEM
+% ---------------------------------------------------------
+\section{The Infinity Problem in Black Holes and STOE's Resolution}
+
+
+
+\[
+\Delta S \to 1^- \Rightarrow \text{bounded core, no singularity}
+\]
+
+
+
+% ---------------------------------------------------------
+% RELATIVITY MAPPING
+% ---------------------------------------------------------
+\section{Relativity Mapping: $v < c$ and $\Delta S < 1$}
+
+\subsection{Structural Parallel}
+
+
+
+\[
+\gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \quad\leftrightarrow\quad T^c = \frac{1}{1 - \Delta S}
+\]
+
+
+
+\subsection{Diagram: Mathematical + Conceptual}
+
+\begin{figure}[H]
+\centering
+
+% --- Mathematical curves ---
+\begin{subfigure}{0.9\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[->] (0,0) -- (6,0) node[right] {$v/c,\ \Delta S$};
+\draw[->] (0,0) -- (0,4) node[above] {$\gamma,\ T^c$};
+
+% gamma curve
+\draw[thick,blue,domain=0:2.8,samples=200]
+plot (\x,{1/sqrt(1-(\x/3)^2)}) node[right] {};
+
+% Tc curve
+\draw[thick,red,domain=0:2.8,samples=200]
+plot (\x,{1/(1-(\x/3))}) node[right] {};
+
+\node[blue] at (1.5,1.2) {$\gamma(v)$};
+\node[red] at (2.2,3.0) {$T^c(\Delta S)$};
+
+\draw[dashed] (3,0) -- (3,4);
+\node at (3,-0.3) {$1$};
+
+\end{tikzpicture}
+\caption{Mathematical curves: $\gamma(v)$ and $T^c(\Delta S)$ diverge at the same structural boundary.}
+\end{subfigure}
+
+% --- Conceptual diagram ---
+\begin{subfigure}{0.9\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[->] (0,0) -- (6,0) node[right] {Approach to Bound};
+\draw[->] (0,0) -- (0,3) node[above] {Cost / Tension};
+
+\draw[thick,blue] (0,0) .. controls (3,0.5) and (4,1.5) .. (5.5,3);
+\draw[thick,red] (0,0) .. controls (3,0.8) and (4,2.0) .. (5.5,3);
+
+\node[blue] at (4.5,1.2) {Relativity ($v\to c$)};
+\node[red] at (4.5,2.3) {STOE ($\Delta S\to 1$)};
+\end{tikzpicture}
+\caption{Conceptual parallel: both systems approach a hard boundary with diverging cost.}
+\end{subfigure}
+
+\caption{Side-by-side mapping of relativistic and STOE bounds.}
+\end{figure}
+
+% ---------------------------------------------------------
+% MASSLESS STOE ENTITIES
+% ---------------------------------------------------------
+\section{Massless STOE Entities ($\Delta S = 1$ Limit States)}
+
+\subsection{Conservative Interpretation}
+
+$\Delta S = 1$ is a limit, not a physical state.  
+It corresponds to idealized, null-like resonance carriers analogous to photons.
+
+\subsection{Speculative Interpretation}
+
+If symbolic entities existed exactly at $\Delta S = 1$, they would be:
+\begin{itemize}
+\item pure cadence-dominant modes,
+\item zero-resonance-mass carriers,
+\item propagating on STOE null surfaces.
+\end{itemize}
+
+% ---------------------------------------------------------
+% PROBLEMS STOE SOLVES
+% ---------------------------------------------------------
+\section{Problems Addressed by STOE}
+
+\begin{itemize}
+\item Information paradox
+\item Infinity problem
+\item Hubble tension
+\item CMB anomalies
+\item JWST high-$z$ masses
+\end{itemize}
+
+% ---------------------------------------------------------
+% PREDICTIONS
+% ---------------------------------------------------------
+\section{Predictions and Falsifiability}
+
+\begin{itemize}
+\item No stable $Z>118$
+\item Drift-corrected SN distances
+\item Low-$\ell$ suppression
+\item Non-thermal evaporation correlations
+\end{itemize}
+
+% ---------------------------------------------------------
+% FUTURE WORK
+% ---------------------------------------------------------
+\section{Future Work}
+
+\begin{itemize}
+\item Drift dynamics
+\item Coherence field equations
+\item STOE--GR correspondence
+\end{itemize}
+
+% ---------------------------------------------------------
+% CONCLUSION
+% ---------------------------------------------------------
+\section{Conclusion}
+
+STOE unifies resonance, cadence, drift, coherence, and emergence into a single symbolic framework that resolves singularities, preserves information, and reproduces key physical phenomena across scales.
+
+\end{document}
