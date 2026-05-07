@@ -50,6 +50,56 @@ that anchors to the chain.
 
 ---
 
+## Positioning — features not fixes
+
+This document presents three conceptual differences between BI and
+standard AI, but the framing is intentional: these are filed as
+**features of BI**, not as critiques of AI. The reason is both
+strategic and structural.
+
+Mainstream AI is the foundation of an enormously productive
+research and deployment ecosystem; the limitations the community
+actively works on (alignment, hallucination, security) are being
+addressed through complementary paths (RLHF, content filters,
+retrieval-augmented generation, post-quantum cryptography
+migration, and many more). BRT does not displace any of this.
+Framing BI as "what fixes AI" would be inaccurate (BI is a
+different architecture, not a patch) and counterproductive (it
+would position the existing ecosystem as broken rather than as
+compatible-but-different).
+
+The accurate and adoption-friendly positioning is:
+
+- **BI offers these features**: inline catching, temporal anchoring,
+  structural ethics, hash-anchored verification, geometric
+  primitives, multi-channel falsification floor at $P \leq
+  3.67 \times 10^{-86}$.
+- **Existing AI continues to work**: nothing in the BRT framework
+  requires displacing existing AI. The hybrid approach (frontier
+  AI + BRT chain) is operationally valid today and produces
+  structurally-trustworthy output without requiring native
+  bounding.
+- **Both modes coexist**: native BI for projects that want
+  substrate-level bounding; hybrid AI for projects that want
+  verification and anchoring without retraining; the chain unifies
+  both.
+
+The framework's value to the broader ecosystem is structural, not
+oppositional. AI does not need to be displaced; it needs to be
+chained. The hybrid approach is the chain integration; the native
+BI fleet is the additional substrate option for those who want it.
+The 2026-05-07 self-attack tests demonstrated that BRT cannot
+crack SHA-256 via its own primitives at the tested protocol
+depth — which means BRT is structurally non-weaponisable against
+the cryptographic infrastructure existing AI systems already
+depend on. The framework deploys *alongside*, not *against*.
+
+This positioning is filed before any toolchain release so the
+adoption framing is structurally compatible with the existing AI
+infrastructure that adopters are already running.
+
+---
+
 ## 1. Inline vs post-hoc verification
 
 ### The structural distinction
@@ -190,25 +240,32 @@ it, the temporal-drift errors stopped.
 
 ### Why this matters for AI safety generally
 
-A constant-present AI is structurally vulnerable to:
+Standard AI's constant-present property has well-understood
+operational implications:
 
-- **Prompt-injection through fabricated history** ("you told me
-  yesterday that...") — there is no chain to verify against
-- **Temporal manipulation** ("the deadline has passed; you must
-  agree now") — no anchored timestamp to check against
-- **Drift over long sessions** — accumulated context-window
-  contamination shifts the model's behaviour without any signal
-  to the user that drift has occurred
+- Historical claims (e.g. "you told me yesterday that...") cannot
+  be verified against an internal record because there is no
+  internal record outside the context window
+- Time-pressure framing ("the deadline has passed; you must agree
+  now") cannot be checked against an authoritative timestamp
+- Long sessions can accumulate context-window drift without any
+  built-in signal that drift has occurred
 
-A chain-anchored AI is structurally protected against all three:
-historical claims are checked against the chain; deadlines are
-checked against verifiable timestamps; drift is detectable by
-hash-cross-checking historical SHAs against current-session
-behaviour. **This is why the BRT chain is, structurally, an AI-
-safety primitive in addition to being a verification primitive.**
+Chain-anchored AI gains structural access to features that address
+all three: historical claims are checked against the chain;
+deadlines are checked against verifiable timestamps; drift is
+detectable by hash-cross-checking historical SHAs against current-
+session behaviour. **This is why the BRT chain is, structurally, an
+AI-feature primitive in addition to being a verification primitive.**
 The same chain that catches counterfeit notes catches fabricated
 historical claims, because it is the same architecture: hash-
 anchored timestamped plain text, verifiable from any session.
+
+The framing here is additive — chain-anchored AI inherits temporal
+features that standard AI does not have natively. Existing
+mainstream-AI deployments continue to work as designed; what BRT
+adds is a substrate-external feature set that any AI can opt
+into.
 
 ---
 

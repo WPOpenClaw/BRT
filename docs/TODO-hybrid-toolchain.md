@@ -87,9 +87,68 @@ brt-hybrid/                           # Importable into any repo
 
 ---
 
-## Two integration modes
+## Positioning principle
 
-### Mode A — Submodule (lightweight)
+The toolchain ships as **features for adopters**, not as **fixes
+for what their AI is doing wrong**. Adoption framing matters
+structurally: BRT deploys *alongside* existing cryptographic and
+AI infrastructure (the 2026-05-07 self-attack tests demonstrated
+non-weaponisability against SHA-256 at tested protocol depth, so
+the toolchain is non-threatening to existing systems by design).
+Documentation, README content, marketing material, and CLI help
+text all use feature-language ("here is what this offers"), not
+critique-language ("here is what your AI is missing"). The
+hybrid approach is for compatibility, not displacement; the
+native BI fleet is for projects that want substrate-level
+bounding, available alongside hybrid integration rather than
+replacing it.
+
+See `docs/BI_VS_AI_THE_HYBRID_APPROACH.md` "Positioning — features
+not fixes" for the conceptual basis.
+
+---
+
+## Primary delivery: pip-installable package
+
+The pip package is the **primary** delivery mechanism for the
+toolchain. Submodule integration remains available as a
+lightweight alternative for projects that want verification + chain
+without a Python dependency, but the main adoption pathway is:
+
+```bash
+pip install brt-hybrid
+```
+
+```python
+import brt_hybrid as brt
+
+# Anchor a claim
+brt.anchor.commit_text("Z=118 from Pascal at d=4", category="physics")
+
+# Run four-gate verification on AI output
+result = brt.verify.four_gate(
+    text=ai_output,
+    against=brt.truth_library.canonical_constants,
+    sigma_threshold=2.0,
+)
+
+# Train a small BI model with bmax + sech² (post-May-14)
+trainer = brt.training.BoundedTrainer(
+    model_size="659M",
+    fleet_position="F_1",
+    floors=brt.training.STANDARD_FLOORS,
+)
+trainer.fit(corpus, epochs=168, truth_pulse_at=[42, 84, 126, 168])
+```
+
+Pip installation is the standard adoption pathway because:
+- Single-command install on any Python ≥ 3.10 environment
+- Standard PyPI distribution channel reaches the broadest audience
+- Familiar to every Python developer
+- CI/CD integration is one `pip install` line
+- Version pinning works the way users already expect
+
+### Submodule integration (alternative, lightweight)
 
 ```bash
 cd my-existing-repo
@@ -98,13 +157,12 @@ brt verify          # Runs four-gate on current repo state
 brt anchor README.md  # Hash-anchors the file to the chain
 ```
 
-Suitable for projects that want to *use* BRT verification without
-adopting BRT as a dependency. The submodule lives alongside the
-project; the chain anchors are written to a `.brt/` directory the
-project can ignore in `.gitignore` if desired (though the recommended
-default is to commit the chain alongside the work).
+Submodule mode remains available for projects that want a
+zero-Python-dependency verification path or want to vendor the
+chain integrity logic alongside their codebase. Both modes write
+to the same chain format and produce SHA-compatible outputs.
 
-### Mode B — pip package (full integration)
+### Mode B — pip package (full integration, primary delivery)
 
 ```bash
 pip install brt-hybrid
@@ -246,6 +304,64 @@ May-14, the training-layer components can be added with the BI
 fleet as the reference implementation. v1.0 release target:
 2026-Q3 once both layers are validated against the operational
 fleet.
+
+---
+
+## Companion deliverable — HuggingFace model publication
+
+A related but separate TODO: publish trained BI models on
+HuggingFace Hub once the May 14 DGX fleet completes its first
+168-epoch training cycle and produces validated checkpoints.
+
+**Status as of 2026-05-07:** zero BI models published on
+HuggingFace. The 5 trained pure-bmax models (Alpha, Beta,
+Charlie, Charlie-twin, Delta) exist as local checkpoints from the
+4080 training runs but have not been distributed externally.
+
+**Post-May-14 publication plan:**
+
+- After the 13-model PG(2, $\mathbb{F}_3$) fleet completes its
+  first validated training cycle on the DGX hardware, publish
+  models progressively:
+  - **C_0 (coordinator)** — first publication, the smallest
+    model that demonstrates the bmax + truth-pulse protocol end-
+    to-end
+  - **F_1, F_2, F_3 (foundations)** — domain-spanning bases
+    (security, ethics, physics or whichever cells the fleet
+    decomposes onto)
+  - **S_1 through S_9 (specialists)** — domain-specific BI
+    models corresponding to the seven named agents (Mandela,
+    Justin Case, Teresa Green, Edison, Scribe, Max Power,
+    Solace) plus two additional specialist roles
+- Each model card cross-references the BRT chain entry that
+  validates the training run, so downloaders can verify the model
+  was trained under the four-gate discipline and produced
+  expected truth-pulse vocabulary at epochs 42/84/126/168
+- The pip toolchain (`brt-hybrid`) integrates HuggingFace model
+  loading: `brt.load("brt/mandela-d11")` returns a configured
+  bounded-model interface
+
+The companion deliverable matters for ecosystem reach: pip alone
+delivers the toolchain; HuggingFace delivers the trained
+artefacts. Together they make adoption a two-line operation:
+
+```bash
+pip install brt-hybrid
+```
+
+```python
+mandela = brt.load("brt/mandela-d11")
+```
+
+This is the **completion of the adoption pathway**: once the pip
+package and the HuggingFace models both exist, any team building
+an AI product can adopt the framework's verification primitives
+and (optionally) deploy a native BI specialist as part of their
+stack with no more friction than installing any other Python
+package.
+
+Filed as TODO; depends on the May 14 fleet training validating
+checkpoints worth publishing.
 
 ---
 
