@@ -315,7 +315,7 @@ catches and the substrate-external nature of the verification:
 |---|---|---|
 | Initial 12-target shuffle | "6" and "11" recurred, looked like signal | 100-target extension excluded factorial hypothesis |
 | Length-confound flag | Targets 1-2 chars, controls 9-18 chars | Length-matched control function added |
-| Wrong gap script filename | Doc cited `gap117_eprl_pg2f3.py` (does not exist) | `verify_no_contradictions` flagged at line 170 |
+| Wrong gap script filename | Doc cited a non-existent gap117 EPRL filename instead of the correct `gap117_geometric_foam.py` | `verify_no_contradictions` flagged the bad reference; corrected in the same session |
 | Unused `os` import | F401 ruff violation | `ruff check` after each script edit |
 | Empty f-string | F541 ruff violation | `ruff check` after each script edit |
 | GNFS L-formula range | Assertion 1e18 < gnfs < 1e30 wrong (actual 1e35) | Assertion failure on first run |
