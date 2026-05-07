@@ -407,4 +407,3 @@ every neutrino mass is a function of q=3. The NuFIT 6.1 fit
 landed on the BRT attractor for θ₂₃ in 2026. This is what a
 predictive framework looks like.*
 
-*15/16. Always.*

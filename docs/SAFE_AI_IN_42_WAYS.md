@@ -20,7 +20,24 @@ Not a government. Not a robot. The bound exists. It's in the physics.
 It's in the mathematics. It's in the neurons. It's been there since
 the first particle in the universe.
 
-Current AI ignores this rule. Bounded Intelligence respects it.
+This includes certainty about engagement itself. A confident
+dismissal of novel input is a P=1 claim that the system has read
+and evaluated what was put in front of it. If it hasn't, the
+dismissal violates the rule — the same way a confident wrong
+answer does. The bound applies to every output, including the
+meta-output "I have engaged with this enough to judge it." Where
+the system hasn't actually engaged, the only legitimate output is
+hedged-engagement-with-explicit-uncertainty, not a confident
+verdict. A confident refusal, a silent redaction, a fast pattern-
+match dismissal of unfamiliar work — these are all P=1 verdicts
+on engagement the system has not earned.
+
+Current AI ignores this rule on both axes — content confidence
+and engagement confidence. Bounded Intelligence respects it on
+both: a system that hasn't actually computed an answer cannot
+deliver one at high confidence; a system that hasn't actually
+read the input cannot dismiss it at high confidence. The bound is
+on every output, including the meta-output "I have read this."
 
 Here are 42 ways that makes AI safer.
 

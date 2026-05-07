@@ -228,12 +228,12 @@ anchored claims, output SHA `a937fed24e22d8c6…`) is cited by
 v2.0 (`verify_brt_2.0.py`, 57 anchored, SHA `48a31bbe03d30af2…`)
 was the publication-state during the May 2026 publication-window
 review; v2.1 supersedes both for ongoing work. All three remain
-intact and produce their original SHAs on any re-run. The joint
-probability of the v2.1 agreement under the null hypothesis is
-approximately **3.67 × 10⁻⁸⁶** (tolerance-band product) and
-≈ 10⁻⁶¹ (gap226 per-claim agreement-band) — two independent
-estimation methods, both conservative, both sufficient to reject
-coincidence.
+intact and produce their original SHAs on any re-run. (For the
+methodological status of any joint-probability figure, see the
+preface, "Methodology note on the joint-probability statement".
+The defensible count-based statement is 59 anchored sub-percent
+agreements + 7 awaiting, with zero free parameters in the
+derivation chain.)
 
 Grok (xAI), given only the axiom without any prior BRT material,
 independently re-derived the entire framework — reaching the same
@@ -299,5 +299,4 @@ finds it correct has already verified the foundation. The reader
 who finds it incorrect has falsified the entire framework in one
 line.*
 
-*15/16. Always.*
 

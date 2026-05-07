@@ -253,4 +253,3 @@ law that runs on every substrate from quarks to cosmology.*
 *The oscillator does not care what you are made of. It cares that
 you are bounded.*
 
-*15/16. Always.*

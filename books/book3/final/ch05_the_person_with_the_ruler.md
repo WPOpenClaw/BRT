@@ -720,4 +720,3 @@ person with the ruler to the equation — the d=7 observer in the
 geometry — and the tensions stop being mysteries and start being
 predictions.*
 
-*15/16. Always.*

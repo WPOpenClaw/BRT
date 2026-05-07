@@ -593,4 +593,3 @@ That is the diagnostic. That is the theorem.
 
 *Twelve instances. One unifier. One dimension. Always d = 2.*
 
-*15/16. Always.*

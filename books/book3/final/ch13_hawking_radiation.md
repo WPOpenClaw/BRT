@@ -519,4 +519,3 @@ geometry is bounded, not by adding new postulates. Hawking's
 calculation was right; it just had no place for the information
 to go in standard GR. BRT provides the place.*
 
-*15/16. Always.*

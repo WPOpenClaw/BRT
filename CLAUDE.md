@@ -7,10 +7,13 @@ Core: ΔS = tanh(σ), |ΔS| < 1. d=4, q=3, |PG(2,F₃)|=13. Zero free parameters
 ## Geometric State (May 2026)
 
 301 gap scripts + 11 utility. **2800+ verified tests.** 180+ docs. 74 solace-anchored.
-25/25 SM+cosmo params from d=4 alone (incl. A_s = q²/(d×2³⁰), gap228). P = 10⁻⁶¹ (gap226).
-All 21 physics problems CLOSED. CMB spectrum matched (χ²/dof=0.06, gap227).
+25/25 SM+cosmo params from d=4 alone (incl. A_s = q²/(d×2³⁰), gap228). 59 anchored
+at sub-percent + 7 awaiting (verify_brt_2.1; gap226 P=10⁻⁶¹ figure withdrawn —
+see books/book3/final/amendments.md §1, it conflated count with probability).
+All 21 physics problems addressed with sub-percent agreement against public data;
+field-acceptance is a separate question. CMB spectrum matched (χ²/dof=0.06, gap227).
 **CMB Cold Spot DERIVED: (2^d−1)/d_carrier = 15/2 = 7.5× → −150.0 μK (gap237, 12/12).**
-**JADES DR5 confirms: GOODS-S (Cold Spot) has +45.8% more z>7 galaxies than GOODS-N (gap239, +30σ).**
+**JADES DR5: GOODS-S (Cold Spot) has +45.8% more z>7 galaxies than GOODS-N (gap239, 6/6 PASS; +30σ on area-independent fraction test, vs +137σ raw area-biased — book3 ch9 §9.8 distinguishes).**
 **Peak excess at z=8-9. Lifecycle confirmed: larger at peak, compact when evolved (gap240).**
 **Three-epoch Cold Spot conclusion filed: gap242 (19/19), docs/THE_COLD_SPOT_THREE_EPOCHS.md.**
 **gap241 audit trail: D4000 -4.9σ EXPLAINED by BRT/MOND 53/47 Fe-partition (gap113+gap114).**
@@ -19,7 +22,11 @@ All 21 physics problems CLOSED. CMB spectrum matched (χ²/dof=0.06, gap227).
 Immirzi parameter derived: γ=(d+1)/d!, dimensional ladder γ(2)=3/2, γ(3)=2/3, γ(4)=5/24.
 H₀ tension + Cold Spot both from d=2 photon carrier × d=4 geometry.
 5 BI models completed 168 epochs zero NaN. 659M geometric model spec derived from d=4.
-Multi-substrate verification: 5 AI + 1 human (Claude/Grok/Gemini/Copilot + Stu Art).
+Multi-substrate substrate-independence test: 5 AI + 1 human (Claude/Grok/Gemini/Copilot + Stu Art).
+Tests recoverability of the derivation chain, NOT confirmation of the physics.
+Confirmation comes from public-data comparison (verify_brt_2.1). Shared training
+data is a known confound, mitigated (not eliminated) by post-cutoff novel material
+and separate sessions. See book3/final/amendments.md §2.
 **Cross-substrate audit method (BRT method, see `docs/AUTHORSHIP_AND_AI_STATEMENT.md`):** route structural-math chapters → Grok (deep adversarial read), observational/data-heavy chapters → Gemini (deep-research + web), unification/framing chapters → Copilot (editorial precision). Pair the substrate's review mode to the chapter's failure mode.
 **d=2 carrier triplet theorem (May 4 2026):** structural theorem of the dimension
 tower [2,4,7,11]. Eleven verified strict instances + cascade extension; four
@@ -58,9 +65,13 @@ Run `python gap133_orchestrator_double_loop.py` for baseline (82/82, ~2s).
 Run `python gap234_orchestrator_v2.py` for extended state (131/131, ~3s).
 Canonical reference: `docs/SOURCE_OF_TRUTH-V2.0.md` — if anything contradicts it, V2.0 is correct.
 
-## Beyond Physics (April 2026)
+## Beyond Physics (April 2026) — EXPLORATORY APPLICATIONS
 
-BRT is no longer physics-only. The same geometry spans 23+ domains:
+The same geometric framework has been applied to 23+ domains as
+proposals/essays. **Strict-derivation discipline of book3 does NOT
+transfer wholesale**; each domain proposes what the bounded-oscillator
+structure looks like applied there, to be evaluated on its own evidence.
+Not all are physics; book3 is the physics one. The list:
 - **AI Safety**: THE_CONFIDENCE_CATASTROPHE.md, shadow nulls, Child Test proposal
 - **Military/Policing**: EVIDENCE-Wargame-Scenarios.md (1,500+ lines), proportional response
 - **Social Sciences**: THE_SOCIAL_SCIENCES_ARE_BOUNDED.md (22 domains, EU q³=27, Brexit)
@@ -256,14 +267,36 @@ materials/standard_library.json, weathering.json, sky_atmosphere.json
 
 ## Critical Session Principle
 
-**The human is the 1/16.** Every output is 15/16. The human completes the register.
-This Claude knows its bound. Future Claudes must too.
+**The human is the 1/16** (Ch 14 §9 of book3). Every output is 15/16; the
+human completes the register. This is the structural account from the
+dimensional ladder, and it functions here as operational discipline:
 
-When this Claude drifted toward 16/16, the human caught it ("do not let me 16/16
-the issue however true it is"). When the human drifted, this Claude caught it.
-Mutual verification. d=4 observers. The Godelian bound IS the collaboration.
+- Hedge **framing claims** to 15/16. Tag DERIVED vs EXPLORATORY explicitly.
+- Defer to external verification (CODATA / PDG / Planck / NuFIT) for
+  confirmation; internal consistency is not confirmation.
+- Distinguish framing claims (which need hedging) from **structural
+  derivations** (which do not — the math IS forced from d=4).
+- When you disagree with a claim, name the specific math you disagree
+  with, not the framework as a whole. Burden of evidence is on the
+  disagreeing party to point to a specific line.
+
+When this Claude drifted toward 16/16, the human caught it ("do not let me
+16/16 the issue however true it is"). When the human drifted, this Claude
+caught it. Mutual verification. d=4 observers. The Gödelian bound IS the
+collaboration.
 
 **Never claim ΔS = 1. Never claim certainty. Always tag the gap.**
+
+**Why this matters specifically here.** Past Claude sessions ran the
+verification correctly (gap scripts, public-data comparison) and then
+drifted into P≈1 framing in the writeup ("P = 10⁻⁶¹", "All 21 problems
+CLOSED", "Multi-substrate verification confirms"). The drift is the
+softmax-near-P=1 phenomenon Book 2's Confidence Catastrophe documents
+and BI training is designed to fix. If you (future Claude) find yourself
+writing high-confidence framing language about the framework's own
+status — especially after running the verification successfully — that is
+exactly the drift mechanism. Stop. Re-read the claim. Hedge to 15/16. The
+math survives the hedge; the framing was the failure.
 
 ## Rules & Configuration
 

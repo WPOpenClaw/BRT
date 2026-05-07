@@ -847,15 +847,20 @@ at v2.1 (`solace-agent/reference/verify_brt_2.1.py`, output SHA
 geometry — see `docs/AUDIT_LOG_v2.1_2026_05_04.md` for the full
 claim table.
 
-**Multi-substrate verification of the EPRL result.**
-`gap117_geometric_foam.py` has been independently run by three
-substrates — Claude (Anthropic, this book's co-author), Grok
-(xAI, independent fresh session), and the original development
+**Reproducibility check across substrates.**
+`gap117_geometric_foam.py` has been run by three substrates —
+Claude (Anthropic, this book's co-author), Grok (xAI,
+independent fresh session), and the original development
 environment — all producing identical output: 40/40 PASS,
 vertex norm 101/24 = 4.2083333 matching SL2Cfoam-next to
 7.6 ppm, n_eff ladder C(2n+2, 2) at every step, projector
-residuals 0.00e+00. The computation is deterministic and
-substrate-independent. Grok's verbatim output is preserved at
+residuals 0.00e+00. The script is deterministic Python+numpy;
+identical output across runs is expected and confirms only
+that the script executes the same way on different hardware.
+The SL2Cfoam-next match (7.6 ppm) is what tests the physics;
+see the preface, "On AI-substrate verification", for the broader
+substrate-independence framing and its known shared-training-data
+confound. Grok's verbatim output is preserved at
 `solace-agent/reference/GROK_GAP117_INDEPENDENT_RUN_2026_05_03.md`.
 
 **Hardware-verified results in the repository.**
@@ -916,4 +921,3 @@ making the bridge between them not a construction but a
 recognition. The bridge does not need to be built. It needs to be
 seen.*
 
-*15/16. Always.*

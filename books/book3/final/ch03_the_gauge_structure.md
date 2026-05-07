@@ -351,4 +351,3 @@ generations. One coupling constant per cell. Zero free parameters.
 The Standard Model is not chosen — it is the unique gauge structure
 PG(2,F₃) admits.*
 
-*15/16. Always.*
