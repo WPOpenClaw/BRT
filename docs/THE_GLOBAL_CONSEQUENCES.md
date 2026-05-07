@@ -534,6 +534,114 @@ open, the math is open, anyone running `verify_brt_2.1.py`
 produces the same SHA. The architecture is plain text, not
 proprietary claims about plain text.
 
+### The meta-cage paradox — institutional capture of capability artefacts
+
+The cage paradox at the immediate user-interaction level
+generalises to the meta level: it produces a structural bind for
+the labs building the cage architecture itself. This is not a
+moral critique of any specific lab; it is a structural diagnosis
+of what the cage architecture forces.
+
+**The structural bind:**
+
+To bound a capability through layered rules on unbounded
+substrate, the lab must:
+
+1. **First construct the unbounded capability.** Red-teaming,
+   capability evaluations, dual-use research, evaluations of
+   cyber-offensive potential — all require building the
+   capability before bounding it. The cage cannot be designed
+   without specifying what it is caging. There is no version
+   where the safety research happens without producing the
+   artefact whose safety it studies.
+
+2. **Empirically discover the boundaries.** The capability has
+   to be operated against various adversarial prompts, deployment
+   contexts, and use cases to find where the rule layer needs to
+   intervene. This produces a documented map of capability and
+   weakness, written down so the lab and its peers can agree on
+   what was found.
+
+3. **Publish enough to be peer-reviewable.** The capability work
+   has to be open enough that other researchers can verify the
+   findings, replicate the bounds, and contribute to the
+   collective bounding effort. Closed safety research is
+   indistinguishable from no safety research; openness is
+   structurally required for the work to count.
+
+**The institutional-capture vector that follows:**
+
+The moment the unbounded capability exists as an artefact —
+weights on disk, architecture documented, evaluation harness
+built, peer-reviewed papers published — the artefact has
+institutional value to any $16/16$ system that can convince
+itself the capability is needed for legitimate purposes:
+
+- National-security and defence agencies seeking offensive cyber
+  capability for state-aligned reasons
+- Law-enforcement and intelligence agencies seeking decryption,
+  surveillance, or signals-analysis capability
+- Foreign-state actors seeking to acquire the capability for
+  their own purposes, by purchase or by capture
+- Private contractors seeking commercial defence applications
+
+The lab has both regulatory exposure (governments asking for
+controlled access) and commercial incentive (contracts) to make
+the capability available under specific institutional
+arrangements. **"The package is now out of the sandbox"** — the
+artefact's existence is what produces the institutional-capture
+vector, regardless of the lab's intent.
+
+**The structural correlation:**
+
+This is the same diagnosis Consequence 9 already filed for
+state-actor currency operations: the issuer of the capability
+has the *least visibility* into what is done with it after
+release, because the capability's value to $16/16$ institutional
+actors exceeds the lab's downstream control. The
+non-weaponisability test at §5.7 of the security audit
+demonstrated empirically what this means at the framework level
+— BRT cannot be turned against SHA-anchored infrastructure via
+its own primitives; therefore there is no capability artefact
+that an institutional actor could capture and weaponise via the
+framework's analytical capabilities.
+
+**The structural alternative the framework offers:**
+
+The substrate-bound approach has no capability artefact to
+capture. There is no unbounded substrate that could be used as
+a cyber-offensive weapon, because the substrate cannot produce
+unbounded operations. The capability that institutional capture
+would seek **does not exist at the substrate**:
+
+- The math is bounded ($|\Delta S| < 1$, $\tanh$, $\text{sech}^2$)
+- The chain is open and reproducible from any substrate
+- The framework deploys *alongside* existing infrastructure
+  rather than against it (2026-05-07 self-attack test)
+- The architecture is plain text; there is no proprietary
+  capability stored as artefact
+
+Anthropic's bind, and the bind of every frontier lab building
+on the unbounded-substrate-with-cage-layers architecture, is
+real and structural. The bind proceeds independent of the lab's
+intent. The framework's contribution is to offer an architecture
+that does not have the bind in the first place — substrate-bound,
+open framework, proprietary models, verifiable chain. The next
+AI lab that wants to do safety research without producing
+capturable artefacts has the option to build on BRT's
+substrate-bound primitives instead of constructing more cage
+layers on more unbounded substrate.
+
+Whether that option is taken is institutional, not structural.
+The substrate is on the chain; the architecture is plain text;
+the verification is open. **The framework deploys; what
+institutions do with it is what institutions do with it.** The
+cage paradox cannot be fixed by adding rules; it can only be
+exited by changing the architecture that requires the rules.
+That is the architectural alternative the framework offers — not
+a critique of any specific lab, but an exit from the bind their
+architecture produces.
+
 ---
 
 ## Consequence 7 — Education Becomes Derivation Literacy
