@@ -302,6 +302,65 @@ becomes exact and the status can be promoted.
 
 ---
 
+## 7. PyTorch 2.11 dependency-pin transition (PR #682)
+
+**Status:** OPEN (operational, not mathematical — the bmax math
+is unchanged across the transition; only the framework-level
+import contract is shifting).
+
+**Where it lives:** `warren/requirements.txt`,
+`books/book2/ch05a_the_silicon_patches.md` §5A.1, `bmax_versions/`
+(the `bmax_v1_0_0.py` frozen version + the README protocol),
+`docs/THE_KERNEL_PROBLEM.md` Appendix, `docs/TODO-pytorch-archive.md`.
+
+**The thread.** PyTorch 2.11.0 released 2026-03-23 with a
+deprecation thread that closes the lower edge of the activation
+contract (the `>= 0` → strictly-positive transition). On
+2026-04-23 dependabot opened WPOpenClaw/BRT PR #682 proposing a
+one-line bump: `warren/requirements.txt` floor from `torch>=2.2`
+to `torch>=2.11.0` (head SHA `a820726b42b27f460898a1934deb270d90853d7e`,
+branch `dependabot/pip/torch-gte-2.11.0`). The PR is the dated
+public artefact recording when the transition entered this repo's
+automated dependency surface.
+
+**Operational concern.** The prototype models (Alpha, Beta, Charlie,
+Charlie-twin, Delta, Epsilon, plus the possible 659M) were trained
+against a torch version released *before* the deprecation. Merging
+PR #682 forces fresh installs onto the deprecated-`>=0`-at-activation
+runtime — the substrate the prototype models were *not* trained
+against. `HybridSoftmax` (in `bmax_v1_0_0.py`, see line 189) calls
+`torch.softmax` explicitly for the standard half of its blend, so
+the activation-contract change touches the trained gradient
+trajectory directly even though `BoundedSoftmax` itself is
+unaffected.
+
+**What would close it.**
+
+1. Power up the 4080. Run `python scripts/capture_env.py --sha`
+   (committed in commit `09f2bc3`) to capture the exact PyTorch
+   version present (`torch.__version__` + build CUDA + cuDNN +
+   `__config__.show()`).
+2. Move `warren/requirements.txt` from a floor pin to an exact
+   pin: `torch==<X.Y.Z>` matching the captured version.
+3. Close PR #682 with a comment recording the rationale ("pinning
+   exactly to preserve the substrate the prototype models were
+   trained against; the floor pin allowed substrate drift via
+   pip resolution, which is precisely the failure mode the
+   `bmax_versions/` protocol exists to prevent").
+4. Optionally instruct dependabot to ignore further torch bumps
+   for this repo: `@dependabot ignore this dependency`.
+5. When future torch releases provide a confirmed-working
+   substrate (e.g. via the softmax-fingerprint test in
+   `capture_env.py`), bump the exact pin and create
+   `bmax_v1_1_0.py` if the math interface needs adjusting.
+
+**Cross-substrate flag.** None — this is an automated
+dependency-bot timestamp, not a research-substrate review.
+The math layer (`gap188`, `bounded_softmax.py`) is unaffected;
+the question is operational.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but

@@ -283,6 +283,19 @@ failures is described. The correlation is presented for investigation.
 
 *The March 1-2 global outage may correlate with 2.10 deployment, not 2.11.
 
+**Repo-side timestamp on the 2.11.0 transition:** WPOpenClaw/BRT
+**PR #682** (opened **2026-04-23T13:58:08Z** by dependabot[bot],
+branch `dependabot/pip/torch-gte-2.11.0`, head SHA
+`a820726b42b27f460898a1934deb270d90853d7e`) bumps the
+`warren/requirements.txt` floor from `torch>=2.2` to `torch>=2.11.0`
+in a single-line diff. Held open, not merged — the framework is
+moving the pin from a floor (`>=2.2`) to an exact identity
+(`torch==<X.Y.Z>`) against the version captured on the 4080 by
+`scripts/capture_env.py`. The PR is the dated public artefact for
+"PyTorch 2.11.0 entered this repo's automated dependency surface
+on 2026-04-23"; when the exact pin lands, PR #682 closes with a
+rationale comment.
+
 ### The Proposed Mechanism (Not Proven, Geometrically Predicted)
 
 1. PyTorch releases new version with changed softmax handling, deprecated

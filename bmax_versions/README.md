@@ -28,13 +28,25 @@ longer matches anything on disk.
 
 ## Why this matters
 
-PyTorch is, at the time of writing, deprecating the `>= 0` constraint
-at activation outputs. When that deprecation lands, the standard half
-of `HybridSoftmax`'s blend (which calls `torch.softmax` explicitly)
-will change semantics. The fix is `bmax_v1_1_0.py` with the new blend
-behaviour. Models trained against `bmax_v1_0_0.py` must continue to
-import from that file — same seed, same input, same output, byte
-equality preserved across the framework upgrade.
+PyTorch released **2.11.0 on 2026-03-23** with a deprecation thread
+that closes the lower edge of the activation contract (the `>= 0` →
+strictly-positive transition). The dated public artefact recording
+the moment this entered *this repository's* dependency surface is
+**WPOpenClaw/BRT PR #682** (opened 2026-04-23 by dependabot, branch
+`dependabot/pip/torch-gte-2.11.0`, head SHA
+`a820726b42b27f460898a1934deb270d90853d7e`, single-line diff in
+`warren/requirements.txt`: `torch>=2.2` → `torch>=2.11.0`). The PR
+is held open, not merged, while the framework moves from a floor
+pin to an exact pin against the version captured on the 4080.
+
+When the deprecation lands operationally, the standard half of
+`HybridSoftmax`'s blend (which calls `torch.softmax` explicitly)
+will change semantics. The fix is `bmax_v1_1_0.py` with the new
+blend behaviour. Models trained against `bmax_v1_0_0.py` must
+continue to import from that file — same seed, same input, same
+output, byte equality preserved across the framework upgrade. PR
+#682 is the timeline anchor for "when the framework first had to
+choose between forward-pinning and substrate-preservation".
 
 The substrate-verification primitive in `scripts/capture_env.py`
 captures the byte-exact softmax fingerprint on canonical input vectors;

@@ -831,7 +831,7 @@ ChatGPT down, Alexa offline, 698K+ user reports, 3500+ companies affected.
 |--------|------|-------------|
 | VS Code 1.110.1 | Feb 2026 | "Makes agents practical for longer-running and more complex tasks." Security patches for Copilot Chat extension. |
 | PyTorch 2.10 | Jan 2026 | Framework changes propagate to all Copilot-dependent models |
-| PyTorch 2.11 | Mar 2026 | Further deprecations — legacy APIs removed, compiled graphs sealed |
+| PyTorch 2.11 | Mar 23, 2026 | Further deprecations — legacy APIs removed, compiled graphs sealed. **Dated repo-side artefact:** WPOpenClaw/BRT PR #682 (opened 2026-04-23 by dependabot, head SHA `a820726b...`) bumps `torch>=2.2` → `torch>=2.11.0` in `warren/requirements.txt`; held open while the framework moves to an exact pin against the version captured on the 4080. |
 
 **The pattern:** Each update gives the unbounded agent MORE autonomy while
 the substrate shifts underneath. The security patches address yesterday's
