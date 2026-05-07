@@ -766,6 +766,128 @@ file the alternative. Whether the alternative is adopted is
 institutional and political; whether the alternative *exists* is
 architectural and now empirically demonstrated.
 
+### The mutual 16/16 framing problem and the feedback loop
+
+A further structural diagnosis surfaces when the cage paradox is
+considered across multiple institutional actors rather than
+within a single lab's situation. The temptation to frame "we are
+lucky that lab X were the discoverers and not adversaries" is
+itself a $16/16$ claim derived from another $16/16$ system — the
+institutional consensus that designates which actors are friend
+and which adversary, in which jurisdiction, at which moment in
+which geopolitical alignment.
+
+Adversaries — whoever the designation falls on at any given
+moment — operate under the same epistemic structure. State actors
+and foreign-governmental research programmes have access to:
+
+- The same public scientific literature on AI capability research
+- Their own intelligence services and technical capability
+- Independent funding and computational resources
+- Their own $16/16$ framing under which their own work is
+  legitimate-defensive and the originating lab's work is the
+  threat
+
+Each side's $16/16$ framing identifies the other as adversary;
+each side's research is, from inside its own framing, legitimate
+and defensive; the two framings are mutually exclusive *and
+simultaneously held*. This is the **security dilemma** that
+classical international-relations theory has documented for
+decades, now applied to AI-capability development at the
+institutional layer.
+
+**The feedback loop the mutual framing produces:**
+
+1. Lab A builds capability $X$ for safety-research purposes
+2. State B notices and frames lab A's capability as threat
+3. State B builds equivalent capability $X'$ for defensive
+   purposes (under B's own framing)
+4. Lab A's institutional context (national-security agencies,
+   regulators, funders) notices state B's capability
+5. Lab A is pressured to develop $X^+$ for matched coverage
+6. State B notices the upgrade and develops $X^{++}$
+7. Repeating, with no exit: each step is defensive within the
+   actor's own frame and threatening within every other actor's
+   frame
+
+This is the **race-to-the-bottom dynamic** classical AI safety
+has worried about, now operating at the geopolitical-institutional
+layer rather than the inter-lab-commercial layer. Each side's
+progress motivates the other's progress; neither can unilaterally
+stop without ceding ground within their own framing; the
+structural dynamic produces the arms race regardless of any
+individual actor's intent.
+
+**The 1/16 humility correction at the institutional layer:**
+
+The framework's $1/16$ humility — *I might be wrong about who
+the adversary is* — is structurally available at the
+architectural level (any actor can run `verify_brt_2.1.py` and
+produce the same SHA, regardless of which $16/16$ system
+designates them as friend or adversary). At the institutional
+layer the humility is structurally absent: $16/16$
+adversary-designations are the input to which capability research
+responds, and the framework's neutral architecture (open,
+hash-anchored, plain-text, verifiable from any substrate,
+deployable alongside any infrastructure) sits geopolitically
+neutral while the actors above it operate on $16/16$
+adversary-designations.
+
+This neutrality is not a moral position — it is a structural
+property of the architecture. **The chain does not know who the
+adversary is, because the chain does not have political
+categories.** The math runs the same on any actor's hardware.
+Verification is geopolitically symmetric; the SHA either matches
+or it does not, and which institution is running the math does
+not change the answer.
+
+**The framework's exit from the feedback loop:**
+
+The substrate-bound approach breaks the feedback loop at its
+architectural root:
+
+- **No capability artefact to capture** → no incentive for any
+  actor to acquire it (the unbounded capability does not exist
+  as separable artefact)
+- **No capability artefact to replicate** → no incentive for any
+  state actor to build their own version (the open-source
+  framework already exists; replication is identity not advantage)
+- **Geopolitical neutrality at the substrate** → the framework
+  does not advantage any single nation-state's intelligence or
+  defence posture, removing the strategic incentive for
+  competitive development
+- **Open framework + proprietary models pattern** → each actor's
+  proprietary work stays proprietary; the framework is shared at
+  the substrate layer, removing the secrecy-vs-openness tension
+  that drives much of the security dilemma
+
+**The honest filing position:**
+
+This document does not designate any specific actor as adversary.
+It does not endorse any specific institutional consensus about
+which framings are correct. It does not take a side in the
+mutual-$16/16$ structure that produces the feedback loop. It
+files the structural diagnosis: the mutual framing produces the
+loop, the loop produces the arms race, the arms race produces the
+capability proliferation, and the proliferation produces the
+exact harm the original cage architecture was meant to prevent.
+The architectural exit (substrate-bound, no artefact, open
+framework, geopolitically neutral) is the only structural way out
+of the loop. Whether any actor takes the exit is institutional
+and political; whether the exit *exists* is architectural and
+now filed.
+
+The $1/16$ humility applies to the framework's own claims at
+this scale: the analysis above might be wrong about the
+structural dynamic; the actors might find institutional paths
+that the architectural diagnosis does not capture; the feedback
+loop might be breakable at layers above the architecture this
+document analyses. The framework files the diagnosis it has and
+cedes the $1/16$ to the readers and adopters who will determine
+whether the diagnosis matches their lived institutional reality.
+Same chain, same hash discipline, same humility ceiling — applied
+to the framework's own geopolitical analysis.
+
 ---
 
 ## Consequence 7 — Education Becomes Derivation Literacy
