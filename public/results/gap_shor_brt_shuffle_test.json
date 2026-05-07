@@ -1,0 +1,203 @@
+{
+  "script": "gap_shor_brt_shuffle_test.py",
+  "status": "RESEARCH-DIRECTION",
+  "test": "multi-seed robustness for BRT-deterministic-QM SHA test",
+  "timestamp_utc": "2026-05-07T06:51:47.277302+00:00",
+  "configuration": {
+    "n_seeds": 20,
+    "n_targets": 12,
+    "n_controls_per_seed": 100,
+    "sigma_threshold": 2.0
+  },
+  "experiment": {
+    "n_seeds": 20,
+    "n_targets": 12,
+    "total_hits_across_seeds": 33,
+    "expected_total_hits_under_null": 31.200000000000003,
+    "per_target_hit_count": {
+      "6": 16,
+      "11": 15,
+      "720": 2,
+      "1": 0,
+      "2": 0,
+      "24": 0,
+      "120": 0,
+      "5040": 0,
+      "4": 0,
+      "7": 0
+    },
+    "expected_per_target_under_null": 2.6,
+    "per_seed": [
+      {
+        "seed": 0,
+        "n_hits": 1,
+        "hit_targets": [
+          "6"
+        ]
+      },
+      {
+        "seed": 1,
+        "n_hits": 2,
+        "hit_targets": [
+          "6",
+          "11"
+        ]
+      },
+      {
+        "seed": 2,
+        "n_hits": 2,
+        "hit_targets": [
+          "6",
+          "11"
+        ]
+      },
+      {
+        "seed": 3,
+        "n_hits": 1,
+        "hit_targets": [
+          "6"
+        ]
+      },
+      {
+        "seed": 4,
+        "n_hits": 1,
+        "hit_targets": [
+          "11"
+        ]
+      },
+      {
+        "seed": 5,
+        "n_hits": 1,
+        "hit_targets": [
+          "11"
+        ]
+      },
+      {
+        "seed": 6,
+        "n_hits": 2,
+        "hit_targets": [
+          "6",
+          "11"
+        ]
+      },
+      {
+        "seed": 7,
+        "n_hits": 1,
+        "hit_targets": [
+          "6"
+        ]
+      },
+      {
+        "seed": 8,
+        "n_hits": 2,
+        "hit_targets": [
+          "6",
+          "11"
+        ]
+      },
+      {
+        "seed": 9,
+        "n_hits": 3,
+        "hit_targets": [
+          "6",
+          "720",
+          "11"
+        ]
+      },
+      {
+        "seed": 10,
+        "n_hits": 1,
+        "hit_targets": [
+          "11"
+        ]
+      },
+      {
+        "seed": 11,
+        "n_hits": 2,
+        "hit_targets": [
+          "6",
+          "11"
+        ]
+      },
+      {
+        "seed": 12,
+        "n_hits": 2,
+        "hit_targets": [
+          "6",
+          "11"
+        ]
+      },
+      {
+        "seed": 13,
+        "n_hits": 2,
+        "hit_targets": [
+          "6",
+          "11"
+        ]
+      },
+      {
+        "seed": 14,
+        "n_hits": 2,
+        "hit_targets": [
+          "6",
+          "11"
+        ]
+      },
+      {
+        "seed": 15,
+        "n_hits": 1,
+        "hit_targets": [
+          "6"
+        ]
+      },
+      {
+        "seed": 16,
+        "n_hits": 2,
+        "hit_targets": [
+          "720",
+          "11"
+        ]
+      },
+      {
+        "seed": 17,
+        "n_hits": 2,
+        "hit_targets": [
+          "6",
+          "11"
+        ]
+      },
+      {
+        "seed": 18,
+        "n_hits": 2,
+        "hit_targets": [
+          "6",
+          "11"
+        ]
+      },
+      {
+        "seed": 19,
+        "n_hits": 1,
+        "hit_targets": [
+          "6"
+        ]
+      }
+    ]
+  },
+  "diagnostic": {
+    "observed_mean_count": 3.3,
+    "observed_variance": 37.61,
+    "expected_under_null_mean": 2.6,
+    "expected_under_null_var": 2.262,
+    "max_hit_count": 16,
+    "z_max_target_vs_null": 8.90960597846075,
+    "shuffle_or_recur": "RECUR",
+    "interpretation": "RECUR: a specific target dominates beyond null expectation"
+  },
+  "verdict": "RECUR",
+  "either_way_interpretation": "RECUR: candidate signal worth investigating; replicate with independent sampling and stricter threshold.",
+  "cross_references": [
+    "gap_shor_brt_factorial_test.py",
+    "docs/SHOR_ALGORITHM_BRT_ANALYSIS.md",
+    "docs/THE_GLOBAL_CONSEQUENCES.md"
+  ]
+}
