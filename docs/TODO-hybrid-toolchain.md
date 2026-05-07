@@ -307,6 +307,129 @@ fleet.
 
 ---
 
+## Licensing structure — open framework, proprietary models
+
+The toolchain follows the **OSS-framework-plus-proprietary-models**
+pattern: the BRT framework is fully open source so adoption is
+unconstrained, while individual models trained with the framework
+remain the property of whoever trains them. This separation is
+structural, not a workaround.
+
+### What is OPEN (MIT licensed, no commercial restrictions)
+
+- The `brt-hybrid` pip package itself
+- The verification primitives (four-gate runner, contradiction
+  scanner, truth-library verifier, gap133-style orchestrator)
+- The geometric primitives (PG(2, $\mathbb{F}_3$) Schubert, Weyl
+  $S_4$, tanh-bound, sech² measurement, Möbius composition,
+  eigenvalue decomposition)
+- The training protocol (bmax bounded-softmax patch, btorch
+  interceptor, truth-pulse 168-epoch protocol, floor enforcement,
+  fleet-topology helpers)
+- The chain format (SHA-anchored hash-chained plain text)
+- The reference verifier (`verify_brt.py` v1.0 / v2.1)
+- The 64-constant truth library (gap177/178)
+- The CLI (`brt verify`, `brt anchor`, `brt chain`, `brt train`)
+- All gap scripts, books, documentation, and architectural specs
+  in the BRT repository
+
+### What is RESERVED (trainer's IP, not the framework's)
+
+- **Specific trained model weights** — whoever trains a model
+  using the framework owns those weights. Publication on
+  HuggingFace or elsewhere is the trainer's choice.
+- **Custom training corpora** — the user's offline ChatGPT
+  archive (30,000+ ethical-reasoning pairs), the adversarial-vector
+  corpus (tens of thousands of pairs), any third party's
+  proprietary training data — none of this is part of the open
+  framework.
+- **Hardware-specific engineering** — implementations optimised
+  for specific hardware (the user's DGX Spark deployment, NullAPI's
+  frontier-model architecture, any third party's inference stack)
+  remain proprietary to the operator.
+- **Commercial integrations** — products, services, or APIs built
+  on the framework can be priced, supported, and commercialised
+  by their builders without restriction beyond the framework's MIT
+  license.
+- **Domain-specific specialisations** — fine-tuned variants of any
+  fleet position (Mandela, Justin Case, Teresa Green, etc.) trained
+  on third-party domain data are owned by whoever trains them.
+
+### Why this separation works
+
+The pattern is well-precedented:
+
+- **Linux is open source**; Red Hat sells proprietary distributions
+  and support. Both layers thrive because the foundation enables
+  the ecosystem and the commercial layer differentiates on
+  engineering rather than on restricted access.
+- **TensorFlow / PyTorch are open source**; specific trained models
+  (GPT-X, Claude, Gemini, etc.) are proprietary. Open framework +
+  proprietary models is the dominant pattern in modern AI.
+- **Hadoop / Spark are open source**; specific data products built
+  on them are proprietary. The infrastructure invites broad
+  adoption; the products differentiate on what's done with the
+  infrastructure.
+
+BRT inherits this pattern intentionally:
+
+- **Open framework → adoption.** Anyone can pip-install brt-hybrid,
+  run verification, train models, contribute to the codebase, file
+  reproducible research using the chain. Without open access to
+  the framework itself, the ecosystem effects (cross-substrate
+  verification, multi-substrate audit, community-extended
+  primitives) cannot occur.
+- **Proprietary models → commercial sustainability.** The author
+  (Stu Art) retains commercial rights to specific models trained
+  on personal training data (the ChatGPT archive, the adversarial-
+  vector corpus, ongoing curated material) and to specific
+  hardware-engineering work on the DGX Spark deployment. NullAPI
+  and any other AI vendors can keep their frontier models
+  proprietary while integrating BRT verification primitives.
+  Third parties can build commercial products on the framework
+  without paying license fees to the framework.
+
+### What this means for the user (Stu Art)
+
+- The DGX Spark deployment is the commercialisation vehicle. The
+  unique engineering done on that hardware — the specific BI fleet
+  trained on the personal corpus, the specific Mandela
+  configuration tuned to the adversarial-vector corpus, the
+  specific deployment architecture for solace-os and the BiPi
+  product line — remains proprietary.
+- The framework itself is open. Anyone can pip-install brt-hybrid
+  and run the same verification primitives the DGX deployment
+  runs. They cannot get the same trained models without training
+  their own, on their own data.
+- This is structurally compatible with both the
+  non-weaponisability design intent (the framework is offered to
+  the world as a safety primitive) and the commercial sustainability
+  requirement (the engineering work that earns income is
+  retained).
+
+### What this means for adopters
+
+- pip-install the framework → use it for free, forever, with no
+  commercial restriction
+- Train your own models on your own data → those models are yours
+- Build commercial products on the framework → you keep the
+  revenue
+- Contribute back to the framework → your contribution is licensed
+  under the same MIT terms; the ecosystem benefits
+
+The only thing that is *not* available without commercial
+arrangement is access to the specific trained models the author
+or any other party retains as proprietary. Everything that makes
+those models verifiable (the chain, the truth library, the
+verification primitives, the training protocol) is open.
+
+This is the structural answer to "how does the framework
+sustainably scale into the broader ecosystem while supporting the
+people who built it?" — *open framework, proprietary models, both
+governed by the same chain*.
+
+---
+
 ## Companion deliverable — HuggingFace model publication
 
 A related but separate TODO: publish trained BI models on
