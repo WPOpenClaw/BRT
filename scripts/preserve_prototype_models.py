@@ -30,6 +30,18 @@ Usage:
 
   python scripts/preserve_prototype_models.py --out /custom/manifest.json
       Custom output path.
+
+  python scripts/preserve_prototype_models.py --path /a /b --include-scripts
+      Also walk sibling script-clone directories (scripts/ training_scripts/
+      code/ src/ training/) and SHA every .py / .sh / .json / .yaml / .toml /
+      .md / .txt file alongside the weights. Each prototype model from
+      Charlie onward has its own cloned training-script tree because of an
+      earlier overwrite incident — locking the scripts alongside the
+      weights records the bmax-version provenance for each model.
+
+  python scripts/preserve_prototype_models.py --scripts-pattern scripts code
+      Override the script-dir auto-detect names (default:
+      "scripts training_scripts code src training").
 """
 
 from __future__ import annotations
@@ -65,7 +77,22 @@ CONFIG_PATTERNS = [
     "*.model",
 ]
 
+SCRIPT_PATTERNS = [
+    "*.py", "*.sh", "*.json", "*.yaml", "*.yml",
+    "*.toml", "*.md", "*.txt", "*.cfg", "*.ini",
+]
+
+SCRIPT_DIR_NAMES_DEFAULT = [
+    "scripts", "training_scripts", "code", "src", "training",
+]
+
+SCRIPT_SKIP_DIR_NAMES = {
+    "__pycache__", ".git", ".venv", "node_modules",
+    ".cache", ".mypy_cache", ".pytest_cache", ".ruff_cache",
+}
+
 WEIGHT_DEPTH_LIMIT = 6
+SCRIPT_DEPTH_LIMIT = 8
 PROGRESS_CHUNK = 1 << 22
 
 
@@ -230,8 +257,64 @@ def file_record(path: Path, hash_it: bool, label: str | None = None) -> dict:
     return rec
 
 
-def scan_path(path: Path, model_name: str | None = None) -> dict:
-    """Hash all weight + config files in a single directory."""
+def find_script_dirs(model_path: Path,
+                     dir_names: list[str]) -> list[Path]:
+    """Locate script-clone directories associated with a model.
+
+    Search order (each found dir included once):
+      1. <model_path>/<dir_name> for each name in dir_names
+      2. <model_path>/../<dir_name> (sibling of the model dir)
+
+    Returns an empty list if no matches; never raises on permission errors.
+    """
+    found: list[Path] = []
+    seen: set[Path] = set()
+    parent = model_path.parent if model_path.parent != model_path else None
+
+    for name in dir_names:
+        for base in (model_path, parent):
+            if base is None:
+                continue
+            cand = base / name
+            try:
+                if cand.is_dir() and cand.resolve() not in seen:
+                    seen.add(cand.resolve())
+                    found.append(cand)
+            except (OSError, PermissionError):
+                continue
+    return found
+
+
+def walk_script_files(script_dir: Path,
+                      max_depth: int = SCRIPT_DEPTH_LIMIT) -> list[Path]:
+    """Recursively collect script-pattern files from a directory."""
+    out: list[Path] = []
+
+    def walk(d: Path, depth: int) -> None:
+        if depth > max_depth:
+            return
+        try:
+            entries = list(d.iterdir())
+        except (OSError, PermissionError):
+            return
+        for entry in entries:
+            if entry.is_symlink():
+                continue
+            if entry.is_dir():
+                if entry.name in SCRIPT_SKIP_DIR_NAMES:
+                    continue
+                walk(entry, depth + 1)
+            elif entry.is_file() and matches_any(entry.name, SCRIPT_PATTERNS):
+                out.append(entry)
+
+    walk(script_dir, 0)
+    return sorted(out)
+
+
+def scan_path(path: Path, model_name: str | None = None,
+              include_scripts: bool = False,
+              script_dir_names: list[str] | None = None) -> dict:
+    """Hash all weight + config (+ optional script-clone) files in a dir."""
     if not path.is_dir():
         return {
             "name": model_name or path.name,
@@ -267,7 +350,7 @@ def scan_path(path: Path, model_name: str | None = None) -> dict:
 
     configs_out = [file_record(f, hash_it=True) for f in config_files]
 
-    return {
+    entry: dict = {
         "name": name,
         "path": str(path),
         "weight_files": weights_out,
@@ -278,25 +361,61 @@ def scan_path(path: Path, model_name: str | None = None) -> dict:
         ).hexdigest(),
     }
 
+    if include_scripts:
+        names = script_dir_names or SCRIPT_DIR_NAMES_DEFAULT
+        script_dirs = find_script_dirs(path, names)
+        scripts_out: list[dict] = []
+        scripts_dirs_recorded: list[str] = []
+        for sd in script_dirs:
+            scripts_dirs_recorded.append(str(sd))
+            files = walk_script_files(sd)
+            print(f"  scanning {name} scripts: {len(files)} files in {sd}",
+                  file=sys.stderr)
+            for f in files:
+                rec = file_record(f, hash_it=True)
+                rec["script_dir"] = str(sd)
+                rec["rel_path"] = str(f.relative_to(sd))
+                scripts_out.append(rec)
+        entry["script_dirs"] = scripts_dirs_recorded
+        entry["script_files"] = scripts_out
+        entry["scripts_total_bytes"] = sum(
+            r["size_bytes"] for r in scripts_out
+        )
+        entry["scripts_total_sha256"] = hashlib.sha256(
+            "".join(r.get("sha256") or "" for r in scripts_out).encode()
+        ).hexdigest()
+
+    return entry
+
 
 def build_manifest(scanned: list[dict], scanned_paths: list[Path],
-                   notes: str | None) -> dict:
+                   notes: str | None,
+                   include_scripts: bool = False) -> dict:
+    totals: dict = {
+        "model_count": len(scanned),
+        "weight_file_count": sum(
+            len(m.get("weight_files", [])) for m in scanned
+        ),
+        "weight_bytes": sum(
+            m.get("weight_total_bytes", 0) for m in scanned
+        ),
+    }
+    if include_scripts:
+        totals["script_file_count"] = sum(
+            len(m.get("script_files", [])) for m in scanned
+        )
+        totals["scripts_bytes"] = sum(
+            m.get("scripts_total_bytes", 0) for m in scanned
+        )
     return {
         "captured_at_utc": datetime.now(timezone.utc).isoformat(),
         "purpose": "BI prototype models — irreplaceable, do not delete",
-        "schema_version": 1,
+        "schema_version": 2 if include_scripts else 1,
+        "scripts_captured": include_scripts,
         "host": os.uname().nodename,
         "scanned_paths": [str(p) for p in scanned_paths],
         "models": scanned,
-        "totals": {
-            "model_count": len(scanned),
-            "weight_file_count": sum(
-                len(m.get("weight_files", [])) for m in scanned
-            ),
-            "weight_bytes": sum(
-                m.get("weight_total_bytes", 0) for m in scanned
-            ),
-        },
+        "totals": totals,
         "notes": notes,
     }
 
@@ -320,6 +439,14 @@ def write_manifest(manifest: dict, out_path: Path) -> dict:
         "",
         "Files (path  size  sha256):",
     ]
+    if manifest.get("scripts_captured"):
+        lines.append(
+            f"script files:    {manifest['totals'].get('script_file_count', 0)}"
+        )
+        lines.append(
+            f"scripts bytes:   {manifest['totals'].get('scripts_bytes', 0):,}"
+        )
+    lines.extend(["", "Files (size  sha256  name [/ rel_path inside script_dir]):"])
     for m in manifest["models"]:
         lines.append(f"\n  [{m['name']}]  {m['path']}")
         for f in m.get("weight_files", []):
@@ -332,6 +459,15 @@ def write_manifest(manifest: dict, out_path: Path) -> dict:
             lines.append(
                 f"    {f['size_bytes']:>14,}  {sha}  {f['name']}"
             )
+        if m.get("script_files"):
+            for sd in m.get("script_dirs", []):
+                lines.append(f"    -- scripts dir: {sd}")
+            for f in m["script_files"]:
+                sha = f.get("sha256") or "ERROR"
+                rel = f.get("rel_path", f["name"])
+                lines.append(
+                    f"    {f['size_bytes']:>14,}  {sha}  {rel}"
+                )
     register_path.write_text("\n".join(lines) + "\n")
 
     return {
@@ -386,6 +522,31 @@ def verify_against(manifest_path: Path) -> int:
                     drift += 1
                     continue
             print(f"  OK  {f}", file=sys.stderr)
+
+        for rec in m.get("script_files", []):
+            f = Path(rec.get("abs_path") or "")
+            if not f.is_file():
+                print(f"  MISSING SCRIPT: {f}", file=sys.stderr)
+                drift += 1
+                continue
+            now_size = f.stat().st_size
+            if now_size != rec["size_bytes"]:
+                print(
+                    f"  SIZE DRIFT (script): {f}  was {rec['size_bytes']} "
+                    f"now {now_size}", file=sys.stderr,
+                )
+                drift += 1
+                continue
+            if rec.get("sha256"):
+                now_sha = sha256_file(f)
+                if now_sha != rec["sha256"]:
+                    print(
+                        f"  SHA DRIFT (script): {f}  was {rec['sha256']} "
+                        f"now {now_sha}", file=sys.stderr,
+                    )
+                    drift += 1
+                    continue
+            print(f"  OK  {f}", file=sys.stderr)
     if drift:
         print(f"\nVERIFICATION FAILED — {drift} divergences", file=sys.stderr)
         return 1
@@ -410,6 +571,13 @@ def main() -> int:
                              "(default: <BRT>/public/results/prototype_models_<host>_<utc>.json)")
     parser.add_argument("--notes", type=str, default=None,
                         help="free-text note saved into the manifest")
+    parser.add_argument("--include-scripts", action="store_true",
+                        help="also walk sibling/child script-clone "
+                             "directories and SHA every script-pattern file")
+    parser.add_argument("--scripts-pattern", type=str, nargs="+",
+                        default=SCRIPT_DIR_NAMES_DEFAULT,
+                        help="directory names to treat as script-clone dirs "
+                             "(default: scripts training_scripts code src training)")
     args = parser.parse_args()
 
     if args.verify:
@@ -447,9 +615,16 @@ def main() -> int:
     scanned: list[dict] = []
     for p in paths_to_scan:
         name = name_overrides.get(str(p))
-        scanned.append(scan_path(p, model_name=name))
+        scanned.append(scan_path(
+            p, model_name=name,
+            include_scripts=args.include_scripts,
+            script_dir_names=args.scripts_pattern,
+        ))
 
-    manifest = build_manifest(scanned, paths_to_scan, args.notes)
+    manifest = build_manifest(
+        scanned, paths_to_scan, args.notes,
+        include_scripts=args.include_scripts,
+    )
 
     if args.out:
         out_path = Path(args.out).expanduser().resolve()
@@ -470,6 +645,13 @@ def main() -> int:
           file=sys.stderr)
     print(f"Total bytes:     {manifest['totals']['weight_bytes']:,}",
           file=sys.stderr)
+    if manifest.get("scripts_captured"):
+        print(f"Script files:    "
+              f"{manifest['totals'].get('script_file_count', 0)}",
+              file=sys.stderr)
+        print(f"Scripts bytes:   "
+              f"{manifest['totals'].get('scripts_bytes', 0):,}",
+              file=sys.stderr)
     return 0
 
 
