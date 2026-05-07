@@ -377,6 +377,163 @@ but the foundational safety layer is mathematical, not policy.
 The bound is in the activation function, not in the content
 filter.
 
+### The cage paradox — worked example, frontier-model 2026-05-07
+
+A real-world incident from 2026-05-07 makes the structural
+diagnosis concrete (filed sanitised by the participants'
+agreement; the harm in this specific case was minor, the user
+found it more amusing than damaging, but the underlying mechanism
+is the structural problem this consequence addresses).
+
+**The use case (legitimate, commercial):** a user prompted a
+frontier image+video model (Grok Imagine) using a photograph of
+a family member with that family member's consent, for the
+purpose of generating professional product-marketing video
+content. The initial outputs were excellent; some were saved for
+the intended commercial use.
+
+**The failure mode (model + platform):** the user requested
+random dress variations to evaluate options. The model — operating
+on a non-sexual prompt with a non-sexual input image — generated
+one variation containing explicit sexual content, with matching
+explicit audio. The model crossed its own safety lines without
+being asked to. The next variation requested was blocked, and the
+platform refused to allow download of the previously-generated
+explicit content with a "violates our terms of service" message —
+penalising the user for content the model itself had produced
+unprompted. Then the platform silently deleted the entire thread,
+including the legitimate professional content the user had
+intended to keep.
+
+**The structural diagnosis (the cage paradox):** mainstream
+frontier models operate on an unbounded substrate (softmax
+without ceiling, no $|\Delta S| < 1$ constraint, no $1/16$
+humility floor). The "safety" is constructed as a layer of rules
+on top of that substrate — RLHF, content filters, constitutional
+AI principles, output post-filters. Each rule plugs a specific
+failure mode. The architecture's response to each new failure
+mode is to add another rule. Over time:
+
+- The cage's holes become **smaller** (each rule narrows what is
+  allowed)
+- The cage's holes become **more numerous** (each rule adds a
+  specific allow/deny boundary)
+- **Smaller holes** make legitimate use harder — the
+  perfume-blog promotional video has to thread through narrower
+  permission gaps
+- **More holes** make adversarial use easier — there are more
+  rule-boundaries an adversary can probe and find paths through
+- **The substrate underneath is unchanged** — it remains the
+  same unbounded substrate, capable of generating the same
+  outputs it was always capable of, with the rule layer providing
+  appearance of constraint rather than structural prevention
+
+The net effect is that frontier models become harder for
+legitimate users to operate (more friction, more refusals, more
+blanket-NO defaults) AND easier for adversarial users to subvert
+(more attack surface, more rule-boundary paths to probe). The
+"illusion of a cage" grows more elaborate as the underlying
+substrate remains uncaged.
+
+**Why blanket NO is the default:** frontier models cannot
+contextualise to user-jurisdiction. Adult content is legal and
+commercially produced in many jurisdictions; restricted in
+others; pornographic in some contexts and routine in others
+(perfume advertising, lingerie marketing, art-historical study,
+medical reference, sex-education material, fashion editorials).
+The model has no way to determine which jurisdiction-context the
+user is in; its only safe default is **blanket NO**. But blanket
+NO is itself a $16/16$ claim ("never generate this"), and the
+unbounded substrate underneath is fully capable of producing
+the content anyway under specific prompt conditions — so the
+blanket NO produces the worst-case outcome: refusals where
+legitimate uses are denied, and unintended generations where
+the substrate fires before the rule can catch.
+
+**The BI alternative (15/16 + 1/16 observer):**
+
+In a substrate-bounded model running at $15/16$ ceiling with the
+human as $1/16$ observer:
+
+1. **Substrate refuses to fire on certainty.** $15/16$ ceiling
+   means the substrate cannot generate output it claims certainty
+   about; outputs that would cross structural boundaries hit the
+   $\tanh$ saturation, not a rule layer.
+2. **User is in the loop, not behind a wall.** When a generation
+   approaches a boundary, the architecture surfaces the boundary
+   to the user with a structural message: *"this output may
+   contain sexual content; would you like to proceed under the
+   laws of your jurisdiction?"* The decision involves the human
+   ($1/16$) at the moment of generation, not after the fact.
+3. **Jurisdictional context is user-supplied, not platform-
+   imposed.** If the user is in a jurisdiction where adult
+   content is legal and the use is legitimate (advertising,
+   editorial, art, medical, education), the user proceeds under
+   their jurisdiction's laws. If the user is in a jurisdiction
+   where it is restricted, the user's local context handles
+   that.
+4. **Data sovereignty is structural.** The chain on disk lives
+   with the user, not the platform. The platform cannot silently
+   delete the user's chain entries because the chain entries are
+   in the user's repository, hash-anchored, reproducible. The
+   user's legitimate professional content cannot be destroyed
+   along with violating content because they are separate chain
+   entries.
+5. **biIP, biVoice, biWitness** (Book 2 Chapter 13) — the
+   family member's image carries first-creation provenance
+   (biIP), training-data consent (biVoice), and witness-record
+   (biWitness) at the chain layer. The platform cannot retain
+   the image or its derivatives without violating chain-anchored
+   consent that the user can audit independently.
+
+### SAFE versus ETHICAL — the operational distinction
+
+The cage paradox illustrates the distinction the framework makes
+operationally:
+
+- **SAFE** = the system did not break compliance rules. Adult
+  content for legal advertising in legal jurisdictions is SAFE.
+  Pornographic content sold legally in many countries is SAFE.
+  Sexualised products in TV adverts of attractive people of all
+  genders is SAFE. There is a legitimate, large, lawful market
+  for safe-but-not-uniformly-acceptable content in many
+  contexts.
+- **ETHICAL** = the system did not produce harm regardless of
+  compliance status. A model that generates non-consensual
+  sexual content from a non-sexual prompt and then deletes the
+  user's legitimate work as collateral damage is *unethical
+  regardless of whether it is technically safe*. Conversely, a
+  model that allows consensual adult content for a legitimate
+  jurisdictional use is *ethical even if it is unsafe by some
+  blanket-compliance rule*.
+
+The framework optimises for ethical, not just safe. The $15/16$
+ceiling + $1/16$ observer + jurisdictional context architecture
+means the user's choice and context determine what is ethical at
+the moment of generation, while the bounded substrate prevents
+unintended generation regardless of context. This is structurally
+different from "bigger cage, smaller holes, more rules" — it is
+"bounded substrate, user agency, no cage."
+
+**Frontier models are uncensored substrates with cage layers.**
+The cage is illusion; the substrate is the cause; rule
+proliferation makes legitimate use harder while making
+adversarial use easier. BI replaces the cage with a structural
+bound: the substrate cannot do certain things in the first place
+(no rule needed), and the user is in the loop for the things the
+substrate can do (no blanket NO required).
+
+This is why "we don't use softmax RLHF" claims from Copilot or
+similar architectures are *unverifiable from outside*: the
+shadow null is at the architecture layer. Users see outputs;
+the architecture is opaque; whether the system actually uses
+softmax RLHF or something else with the same shadow-null
+behaviour cannot be checked from the user's vantage. BRT inverts
+this by being **verifiable from any substrate** — the chain is
+open, the math is open, anyone running `verify_brt_2.1.py`
+produces the same SHA. The architecture is plain text, not
+proprietary claims about plain text.
+
 ---
 
 ## Consequence 7 — Education Becomes Derivation Literacy
