@@ -11,7 +11,7 @@
 - [ ] Run `pip show torch` on the 4080 to get exact version
 - [ ] Run `pip show torchvision torchaudio` for companion versions
 - [ ] Run `python -c "import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.version.cuda)"` for full CUDA compatibility info
-- [ ] Check PyTorch deprecation timeline — when announced, when it takes effect
+- [x] Check PyTorch deprecation timeline — **2.11.0 released 2026-03-23** with `>=0`-at-activation deprecation thread. Repo-side timestamp: WPOpenClaw/BRT PR #682 (opened 2026-04-23 by dependabot, head SHA `a820726b...`) bumps `torch>=2.2` → `torch>=2.11.0` in `warren/requirements.txt`; held open, not merged. See `THE_KERNEL_PROBLEM.md` Appendix and `bmax_versions/README.md`.
 - [ ] Download source: `git clone --branch v<version> https://github.com/pytorch/pytorch.git`
 - [ ] Or archive the wheel: `pip download torch==<version> --dest ./pytorch-archive/`
 - [ ] Document in training protocol docs

@@ -111,7 +111,22 @@ hardware at all".
 
 The version-pin scrutiny that this question forced opened a
 second thread: PyTorch's own behaviour at the activation layer.
-PyTorch is, at the time of writing, deprecating the `>= 0`
+PyTorch released 2.11.0 on **2026-03-23**, and one month later
+on **2026-04-23** dependabot opened PR #682 in this very
+repository — a one-line diff in `warren/requirements.txt`
+proposing `torch>=2.2` → `torch>=2.11.0`, head SHA
+`a820726b42b27f460898a1934deb270d90853d7e`, branch
+`dependabot/pip/torch-gte-2.11.0`. The PR is the dated public
+artefact for the dependency-surface transition this section is
+about; the operator has held it open without merging because
+forcing the floor up to 2.11.0 would land fresh installs onto
+the deprecated-`>=0`-at-activation runtime, which is the
+substrate the prototype models were *not* trained against.
+Once `capture_env.py` reports the precise PyTorch version
+present on the 4080, the pin moves from a floor (`>=2.2`) to an
+exact identity (`torch==<X.Y.Z>`); PR #682 closes at that
+point with a comment recording the rationale. PyTorch is, in
+parallel with its 2.11 release, deprecating the `>= 0`
 constraint at activation outputs. In the standard formulation
 of softmax,
 

@@ -329,7 +329,11 @@ the floor precisely. fp16 and fp32 with the same floor will survive.
 ## PyTorch Note
 
 The `>=0` in softmax (allowing exact zero probability) is being deprecated
-toward `>0` behavior. But this is still wrong — it should be `!<=0`
+toward `>0` behavior. **Repo-side timestamp:** PyTorch 2.11.0 released
+2026-03-23, dependabot opened WPOpenClaw/BRT PR #682 on 2026-04-23
+(head SHA `a820726b...`) proposing `torch>=2.2` → `torch>=2.11.0` in
+`warren/requirements.txt`. PR held open, not merged. But the deprecation
+direction is still wrong — it should be `!<=0`
 (strictly excluding zero). The distinction:
 
 - `>=0`: zero is allowed → null vertex exists at the floor

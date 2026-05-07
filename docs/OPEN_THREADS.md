@@ -302,6 +302,98 @@ becomes exact and the status can be promoted.
 
 ---
 
+## 7. PyTorch 2.11 dependency-pin transition (PR #682)
+
+**Status:** OPEN (operational, not mathematical — the bmax math
+is unchanged across the transition; only the framework-level
+import contract is shifting).
+
+**Where it lives:** `warren/requirements.txt`,
+`books/book2/ch05a_the_silicon_patches.md` §5A.1, `bmax_versions/`
+(the `bmax_v1_0_0.py` frozen version + the README protocol),
+`docs/THE_KERNEL_PROBLEM.md` Appendix, `docs/TODO-pytorch-archive.md`.
+
+**The thread.** PyTorch 2.11.0 released 2026-03-23 with a
+deprecation thread that closes the lower edge of the activation
+contract (the `>= 0` → strictly-positive transition). On
+2026-04-23 dependabot opened WPOpenClaw/BRT PR #682 proposing a
+one-line bump: `warren/requirements.txt` floor from `torch>=2.2`
+to `torch>=2.11.0` (head SHA `a820726b42b27f460898a1934deb270d90853d7e`,
+branch `dependabot/pip/torch-gte-2.11.0`). The PR is the dated
+public artefact recording when the transition entered this repo's
+automated dependency surface.
+
+**Operational concern.** The prototype models (Alpha, Beta, Charlie,
+Charlie-twin, Delta, Epsilon, plus the possible 659M) were trained
+against a torch version released *before* the deprecation. Merging
+PR #682 forces fresh installs onto the deprecated-`>=0`-at-activation
+runtime — the substrate the prototype models were *not* trained
+against. `HybridSoftmax` (in `bmax_v1_0_0.py`, see line 189) calls
+`torch.softmax` explicitly for the standard half of its blend, so
+the activation-contract change touches the trained gradient
+trajectory directly even though `BoundedSoftmax` itself is
+unaffected.
+
+**What would close it.**
+
+1. Power up the 4080. Run `python scripts/capture_env.py --sha`
+   (committed in commit `09f2bc3`) to capture the exact PyTorch
+   version present (`torch.__version__` + build CUDA + cuDNN +
+   `__config__.show()`).
+2. Move `warren/requirements.txt` from a floor pin to an exact
+   pin: `torch==<X.Y.Z>` matching the captured version.
+3. Close PR #682 with a comment recording the rationale ("pinning
+   exactly to preserve the substrate the prototype models were
+   trained against; the floor pin allowed substrate drift via
+   pip resolution, which is precisely the failure mode the
+   `bmax_versions/` protocol exists to prevent").
+4. Optionally instruct dependabot to ignore further torch bumps
+   for this repo: `@dependabot ignore this dependency`.
+5. When future torch releases provide a confirmed-working
+   substrate (e.g. via the softmax-fingerprint test in
+   `capture_env.py`), bump the exact pin and create
+   `bmax_v1_1_0.py` if the math interface needs adjusting.
+
+**Methodology note (load-bearing for this thread).** The
+operator's environment-management discipline is "fresh install
+each time" — every test run begins by executing `installer.sh`
+as if the host were a brand-new user. This methodology means
+the resolved-by-pip torch version at any session is whatever
+was *latest at that moment*, which surfaces upstream
+deprecations as they emerge rather than letting the
+environment accrete silent debt over time. The deprecation
+documentation dated 2026-05-03 was filed *because* a fresh
+installer run that day surfaced the `>=0` warning the operator
+had not previously seen — i.e., the methodology is the
+early-warning system, and the documentation is the dated
+artefact it produces.
+
+**Independent timestamp evidence chain (multiply-anchored).**
+
+| Date | Public Git artefact | What it timestamps |
+|---|---|---|
+| 2026-03-23 | PyTorch 2.11.0 release (upstream) | Deprecation thread lands in the framework |
+| 2026-04-23 | WPOpenClaw/BRT PR #682 (dependabot) | Repo's automated dependency surface registers 2.11.0 |
+| 2026-05-03 | PR #706 merge → `training/` folder + deprecation docs | *Training happened on or before this date.* The folder would not exist had training not occurred; its commit date is the latest-possible training date. Combined with the fresh-install methodology, training-time torch resolves to a version in [2.11.0, 2026-05-03] which most likely is 2.11.0 itself. |
+| 2026-05-07 | Commit `1c7ec78` (this register, ch05A, all docs) | PR #682 anchored as the canonical citation across the framework |
+
+The chain is *multiply anchored*: any one timestamp could be
+disputed in isolation, but the four together produce a bracket
+that is tighter than any single source. The pinned version on
+the 4080 must satisfy all four constraints simultaneously, and
+`scripts/capture_env.py` will return a single string
+(`torch.__version__`) that either falls inside the bracket
+(consistency confirmed) or falls outside (forensic flag — the
+methodology and the actual environment have desynced
+somewhere, which is itself diagnostic information).
+
+**Cross-substrate flag.** None — this is an automated
+dependency-bot timestamp, not a research-substrate review.
+The math layer (`gap188`, `bounded_softmax.py`) is unaffected;
+the question is operational.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
