@@ -1567,6 +1567,504 @@ documented; the architecture's defensive value is not against a
 hypothetical adversary but against a continuous attack surface
 the issuer currently cannot see.
 
+### Merchant-level deployment — the tier ladder
+
+The deployment does not require uniform real-time-per-note
+scanning at every till. Merchants have flexibility about
+*when* in the note's lifecycle they verify, because the
+terminal-bank-touch closure structurally guarantees the chain
+catches counterfeits before the merchant deposits — the
+merchant just has to verify before that deposit, not at the
+moment of tender. This produces a deployment ladder from low-
+friction to high-rigour:
+
+**(a) End-of-shift batch scanning.** Simplest deployment. At
+till close-out, the cashier passes each note from the till
+through a desktop scanner that reads the QR and queries the
+chain. Any counterfeit is caught before deposit. No customer-
+facing slowdown; minimal hardware (one scanner per till); the
+workflow is "scan the day's takings before banking them" and
+is essentially the same as existing counting and sorting
+workflows. Suitable for low-throughput, low-fraud-exposure
+merchants.
+
+**(b) Replace existing note detectors with chain-querying
+scanners.** Many retail environments already have UV pens, UV
+lamps, or basic note-counters as their counterfeit-detection
+layer. These are largely security theatre at present —
+counterfeiters routinely include UV-reactive inks in their
+substrates; the verification is a binary eyeball-check rather
+than mathematical. SHA-on-note replaces the theatrical with
+the structural at the same workflow position: the same step
+where the cashier currently waves a UV pen across the note
+becomes a step where they pass the note past a SHA-querying
+scanner. One-for-one upgrade, same cashier ergonomics, real
+verification instead of theatre. The "meh!" of UV-pen
+inspection becomes mathematics — and the cost differential is
+modest because the integration surface is the same as the
+existing detection step.
+
+**(c) POS-integrated real-time scanning per note tendered.**
+Higher-throughput / higher-fraud-exposure merchants integrate
+the SHA-querying scanner into the POS workflow itself. Each
+note is scanned at tender, queried in real-time against the
+chain, accepted or flagged before change is given. This is the
+slowest checkout option but the most rigorous; suitable for
+high-value goods, high-fraud-exposure regions, casinos,
+dedicated cash-handling operations, or merchants with
+specialised cash-handling staff. Visa-style POS integration
+makes this a small protocol extension — the same terminal
+already querying the card network adds a chain query for the
+SHA, on the same backbone, returning the same kind of
+verification result.
+
+**(d) Existing till-camera AI substrate.** Many retailers
+already deploy cameras over the till for loss prevention; the
+camera already sees every note that crosses the counter. With
+an intelligence substrate (computer-vision QR detection plus
+chain query), the existing camera infrastructure performs
+automatic verification with zero workflow change. The cashier
+counts and banks notes the same way they do today; the camera
+silently logs each note's SHA against the chain and flags
+anomalies for the manager rather than the cashier. This option
+requires the most computational infrastructure (camera plus
+AI substrate plus chain query) but the least human-workflow
+disruption, and leverages camera infrastructure that already
+exists in essentially every modern retail till.
+
+The four tiers are not exclusive; a single merchant can deploy
+multiple tiers simultaneously — for example, camera-based
+always-on monitoring (d) plus end-of-shift batch scanning (a)
+plus per-note real-time scanning (c) for high-value items.
+The architecture does not dictate which tier a merchant
+adopts; it guarantees that whichever tier is deployed catches
+counterfeits in time for the structural pre-banking detection
+that the terminal-verifier closure requires.
+
+The cumulative effect is graceful deployment cost: a small
+shop adopts with a desktop scanner; a high-volume supermarket
+adopts at multiple integration tiers; the tiers compose
+rather than compete. This pairs with the issuer-level flag-
+condition logic (primary SHA-existence check plus the four
+pattern flags) such that adversaries who attempt to evade by
+targeting low-tier-deployment merchants still face aggregate
+detection at the issuer-bank level when those notes
+eventually reach the bank — which they do, by the terminal-
+verifier closure, with probability 1 over the note's
+lifecycle.
+
+This also reframes the merchant-side adoption argument: the
+question is not "can my small shop afford full POS-integrated
+chain verification?" (often no), but "can my small shop afford
+a desktop scanner I run at end of shift?" (almost always yes,
+and the existing UV-pen line item gets repurposed). The
+deployment cost scales with the merchant's exposure and
+throughput, not with a single all-or-nothing infrastructure
+decision.
+
+### Worked example — the £50 Confidence Catastrophe in UK retail
+
+A concrete illustration of how verification asymmetry distorts
+commerce even within a single jurisdiction with a stable
+currency, and how SHA-on-note dissolves the distortion:
+
+In UK retail it is common to see prominent signs reading
+**"WE DO NOT ACCEPT £50 NOTES"** above the till at markets,
+pubs, small independent stores, and increasingly mid-sized
+supermarkets. The merchant's reasoning is that they cannot
+reliably verify a £50 note, the counterfeit risk on the
+highest-denomination note is highest, and refusing the
+denomination is cheaper than risking acceptance of a forgery.
+The practice is widespread enough that the £50 has effectively
+been demoted in everyday utility — customers carry £20s and
+£10s, the £50 functions more as a storage unit than an
+exchange unit, and the highest-denomination note in the
+currency is practically refused at the point of tender across
+significant fractions of UK commerce.
+
+This is itself a Confidence Catastrophe in the Book 2 sense
+(`books/book2/`), with at least four mutually incompatible
+but simultaneously confident beliefs in play:
+
+- **Merchant belief:** "Refusal is commercially justified by
+  counterfeit risk and our inability to verify reliably."
+  Confident; influences refusal practice; ignores legal
+  position.
+- **Customer belief:** "Refusal is illegal because legal
+  tender must be accepted." Confident; widespread; legally
+  inaccurate. Legal tender in UK law applies to settlement of
+  debts already incurred, not to pre-contract retail refusal.
+- **Bank of England official position:** "In ordinary,
+  everyday transactions, the term 'legal tender' has very
+  little practical significance. A shop can choose what
+  payment it will and will not accept." Authoritative; rarely
+  read by either of the above parties.
+- **Police procedural reality:** counterfeit-currency offences
+  and legal-tender disputes are separately legislated.
+  Officers responding to a refused-note dispute would not
+  arrest the tendering customer for fraud absent independent
+  evidence of knowing counterfeit circulation, and would not
+  compel the merchant to accept under legal-tender doctrine
+  in a pre-contract retail setting.
+
+Four parties (merchant, customer, central-bank authority,
+police), four confident beliefs, none mutually consistent,
+all influencing real-world behaviour — and the practice
+persists because nobody at the moment of tender has the
+verification infrastructure to resolve the actual underlying
+question: *is this £50 note real?* The legal interpretations
+are downstream of the verification gap, not upstream of it.
+With reliable verification at the moment of tender, the
+merchant's commercial justification dissolves; the customer's
+moral grievance dissolves; the legal interpretation becomes
+moot because the dispute the interpretations resolve is no
+longer being raised.
+
+SHA-on-note resolves this directly. Once verification is
+available at any of the four merchant-deployment tiers
+(batch scanning at end of shift, UV-pen-replacement
+scanner, POS-integrated real-time scan, or camera-AI
+substrate), the £50 note can be verified in seconds for
+roughly the cost of the existing UV-pen check. The
+merchant's defensible reason for refusal — "I cannot verify
+this reliably" — disappears. The £50's utility as an
+exchange unit is restored. The customer's grievance becomes
+moot because acceptance is no longer treated as a fraud
+risk. The currency regains the unit-of-account function the
+verification asymmetry had eroded.
+
+This generalises beyond the £50 note. Any high-denomination
+note in any currency, in any jurisdiction where verification
+asymmetry has produced refusal-as-default practice, is
+subject to the same dissolution. The Eurozone €500 note's
+phased withdrawal (2019) was substantially driven by
+verification difficulty and association with high-value
+illicit transactions; the same architecture-shift would
+restore high-denomination utility by replacing physical-
+feature verification with mathematical verification at the
+chain layer. The Confidence Catastrophe at the merchant
+layer is a special case of the broader Confidence
+Catastrophe at the verification layer; bounding the
+verification, as the framework does at every other surface
+it touches, dissolves the catastrophe at this surface too.
+
+This is why the architecture connects naturally to Book 2.
+The Confidence Catastrophe is not just an AI-safety
+phenomenon — it is the general pattern of multiple parties
+holding simultaneously confident but incompatible beliefs
+about a question that the substrate cannot answer
+authoritatively. AI hallucination, asylum testimony,
+clinical-pharmacology mismatches, deepfake provenance, and
+£50-note acceptance are all the same pattern. The framework's
+response is the same in each domain: bound the substrate,
+make verification structural, let the catastrophe dissolve
+because the underlying question can now be answered.
+
+**The Confidence Catastrophe runs to the legal-definitional
+layer.** The four-party Catastrophe above is itself
+downstream of a deeper inconsistency: the legal system cannot
+coherently say what money *is* while simultaneously preserving
+the institutional positions it asserts. A worked reductio
+makes the contradiction explicit:
+
+If money is genuinely "tender for the settlement of debts"
+(the formal legal-tender doctrine), then any commercial
+transaction creates a debt the moment goods are exchanged,
+and money is the standardised settlement medium for that
+debt. But if a merchant can refuse money pre-contract —
+declining the offer of payment before contract formation —
+then money is also subject to mutual agreement and has no
+special status above any other medium of exchange. Both
+positions are held simultaneously by the legal system; both
+are held with institutional confidence; the two positions are
+mutually incompatible.
+
+The sheep thought experiment makes this concrete: if I bring
+a sheep to a market, leave it, then take goods of equal
+market value, have I paid a debt? Under "money is tender for
+debt" the answer points to *yes* — I have provided value for
+value, and any equivalent medium settles the debt. Under
+"money is one of many media subject to mutual agreement" the
+answer is also *yes* — the sheep is fine if both parties
+agree. Under the legal system's actual operation the answer
+is *no* — I would be charged with theft, the sheep treated as
+outside the recognised settlement media. All three
+interpretations cannot simultaneously be correct, yet all
+three are simultaneously asserted across different parts of
+the institutional structure.
+
+A sharper version: if I eat food in a store, I have removed
+goods. A debt has been incurred. The food is consumed but
+could in principle be returned (messily). That return would
+be illegal under public-hygiene law but it would *not be
+theft*, because theft requires unpaid debt and intent to
+permanently deprive. The legal system here has at least three
+overlapping categories — theft, public hygiene, contract —
+that do not mutually agree on what the underlying event is.
+The same act lands in different bins depending on which
+institutional substrate is consulted, and each institution is
+16/16 confident in its own bin assignment.
+
+This is precisely the 16/16 / 15/16 distinction the framework
+makes operational. **An institution that asserts contradictory
+positions with full confidence across its sub-domains is at
+16/16, and 16/16 is the catastrophe signature.** The legal
+system holds "money is tender for debt" and "money can be
+refused pre-contract" as both true, with full institutional
+confidence in each, and the contradiction does not register
+as a problem because each position is consulted in isolation
+by a different actor at a different moment. The 1/16 humility
+— the structural acknowledgment that not everything claimed
+with confidence can be simultaneously consistent with
+everything else claimed with confidence — is what the legal-
+definitional layer is missing, and what the framework places
+at the substrate.
+
+The deeper claim this surfaces: a legal-philosophical
+contradiction about what money *is* sits underneath the
+£50-refusal practice, the customer's belief that refusal is
+illegal, and the BoE's authoritative statement that retailers
+can refuse. The reason none of the four parties can resolve
+the surface dispute is that the question they are disputing
+("must this £50 be accepted?") has no consistent answer in
+the legal substrate they are appealing to. The substrate
+itself holds incompatible answers and consults whichever
+answer is locally convenient. That is the definitional
+Confidence Catastrophe — not just multiple parties holding
+incompatible beliefs about the question, but multiple sub-
+domains of the same institutional system holding incompatible
+answers to it.
+
+SHA-on-note does not resolve the legal-philosophical
+contradiction. The legal system's inability to coherently
+define money is a question for jurisprudence, not for
+verification architecture. What SHA-on-note does is remove
+the practical impact of the contradiction at the surface
+where it currently distorts commerce: at the moment of
+tender, when verification asymmetry forces the merchant to
+make a defensive choice that the other parties hold
+incompatible beliefs about. With verification structural,
+the surface dispute dissolves even though the underlying
+legal-philosophical contradiction may persist. The
+catastrophe at the merchant layer goes away; the catastrophe
+at the definitional layer remains an open jurisprudential
+question.
+
+This points at a structural feature of the framework as a
+whole: the architecture does not solve all 16/16 confidence
+catastrophes, but it dissolves the surface effects of them
+by replacing belief-based verification with substrate-based
+verification at the specific decision point where the
+catastrophe was producing the practical harm. The legal
+system can keep holding "money is tender" and "money is
+refusable" simultaneously — that is jurisprudence's problem.
+The £50 sign above the till comes down anyway, because the
+verification gap that the contradiction was hiding behind
+no longer exists. The Confidence Catastrophe at the legal-
+definitional layer becomes an unresolved philosophical
+inconsistency rather than a practical commerce-distorting
+force.
+
+That is what the framework's 15/16 humility is *for*. It
+does not require the institutional substrate to become
+self-consistent. It requires only that the substrate
+acknowledge it might be wrong about specific questions, and
+defer those questions to verifiable resolution at the layer
+where the substrate's answer is needed for action. The
+legal-definitional contradiction can stay unresolved upstream;
+the practical decision at the till can be settled by the
+chain query.
+
+### Holes, caveats, and known limitations (Consequence 9 / SHA-on-note)
+
+The architecture above is structurally sound at the levels
+described, but several genuine gaps, caveats, and limitations
+deserve explicit naming. Filing them here is the four-gate
+discipline applied to the architectural claim itself: name the
+falsification conditions, let the reader check, do not let the
+strength of the structural argument hide its honest weaknesses.
+
+Fifteen named holes, grouped into five categories. None falsifies
+the structural argument; several constrain the strict claim by
+introducing preconditions on the surrounding ecosystem.
+
+**Cryptographic / chain-integrity holes**
+
+**(H1) Issuer-key compromise is the foundational risk.** The
+entire architecture depends on "only the issuing authority can
+append to the issuance chain." If the issuer's signing keys are
+compromised — by insider breach, supply-chain attack on the
+HSM, nation-state penetration, or extraction of legacy keys
+before quantum-resistant migration completes — attackers can
+append arbitrary SHAs to the issuance ledger, producing
+counterfeits that pass the primary check. Mitigation is the
+standard cryptographic discipline (HSMs, threshold signatures,
+key rotation, audit trails). Inherited risk, not solved by the
+architecture.
+
+**(H2) Chain availability is required for real-time
+verification.** During network outages, planned maintenance, or
+denial-of-service against the chain query infrastructure, no
+real-time verification is possible. Notes become locally
+trustless until the chain returns. Mitigation: replicate the
+chain across geographies and operate at financial-system
+uptime discipline (Visa, central-bank settlement). The dual-
+timescale closure catches at lifecycle scale even when real-
+time fails.
+
+**(H3) Ledger-maintenance bugs produce false positives and
+negatives.** Software bugs in chain-management software could
+incorrectly log or fail to log transactions, producing false
+flags (real notes flagged) and missed flags (counterfeits
+passing). Mitigation: open-source the chain-management
+software, expose to multi-substrate audit, treat ledger bugs
+as critical incidents.
+
+**Privacy holes**
+
+**(H4) Pseudonymity depends on chain-data granularity.** The
+architecture preserves anonymity at the holder level, but
+geographic and temporal patterns CAN re-identify individuals
+through correlation. If only one person is in a particular
+place at a particular time, their transactions become
+identifiable. Mitigation: chain-data aggregation must be
+sufficiently coarse — geographic granularity at city or larger,
+temporal granularity at hour or larger windows. "Track the note,
+not the person" holds only when the chain doesn't accidentally
+make the person trackable through the note's metadata.
+
+**(H5) State-actor surveillance abuse is structurally
+possible.** The issuing nation has chain access by design.
+That access enables real economic visibility (the headline
+benefit), but also enables surveillance abuse — tracing
+specific notes' transactions to identify someone in a
+politically sensitive zone. The architecture is not inherently
+anti-democratic, but it provides infrastructure that
+authoritarian states could weaponise. Mitigation: chain-access
+policies must be jurisdictionally constrained by the same
+rule-of-law mechanisms that constrain other state surveillance
+powers. Inherits whatever rule-of-law holds in the
+jurisdiction; does not create it.
+
+**(H6) Guilt-by-association at the banking event.** When an
+innocent holder banks a note, the chain logs that event with
+the note's full transit history visible. If that history
+includes a counterfeit-zone or laundering-zone period, the
+holder's banking account is now associated with that history
+even if the holder is wholly uninvolved in the prior chain.
+Mitigation: chain flag triggers investigation, not automatic
+account freezing; flag-bearing context visible to the
+investigator without contaminating the holder's standing
+absent evidence of complicity.
+
+**Implementation / deployment holes**
+
+**(H7) Partial verification in chain-disconnected regions.**
+Many areas of commerce — rural regions, developing nations,
+internet-disconnected pockets — do not have universal POS
+chain-query connectivity. The architecture still works at
+chain-querying verifiers and the dual-timescale closure
+catches at lifecycle scale, but real-time verification is
+unavailable for vast areas until connectivity reaches them.
+
+**(H8) QR damage at end-of-life can prevent verification.** A
+note whose QR has been damaged beyond reading (folded through
+the QR area, ink fade, deliberate defacement) cannot be queried
+against the chain. Holder must rely on bank-counter inspection
+with fallback verification. QR error correction mitigates this
+for typical wear; extreme damage produces a recovery problem.
+
+**(H9) Ledger throughput at the scale of global commerce.**
+Visa processes ~50,000 transactions per second globally;
+adding banknote transactions could substantially increase
+chain write volume. Engineering challenge solvable with
+standard distributed-systems architecture, but real and non-
+trivial; the chain infrastructure must operate at financial-
+system reliability levels.
+
+**Adoption / coordination holes**
+
+**(H10) First-mover problem at the issuer level.** SHA-on-note
+is most valuable when widely adopted across reserve currencies.
+Early adopters bear cost without yet getting full benefit.
+Standard network-effect coordination problem; mitigated by
+single-issuer leadership or coordinated multi-issuer adoption
+through G7 / BIS / IMF frameworks.
+
+**(H11) Sunk cost in physical-security infrastructure.** Mints
+have decades of investment in physical anti-counterfeit
+features. SHA-on-note partially obsoletes some of that
+investment; institutional resistance follows naturally. The
+figurehead-as-hologram accommodation mitigates by preserving
+physical-security features even as cryptographic primacy is
+added.
+
+**(H12) Jurisdictional figurehead variation.** Some
+jurisdictions have religious or cultural prohibitions on
+imagery, or differing political traditions about figureheads.
+The architecture is figurehead-agnostic; the holographic-QR
+can carry any culturally-appropriate national symbol (eagle,
+star, geometric pattern, traditional script). Absorbs
+variation rather than imposing uniform aesthetic.
+
+**Adversarial / sophisticated-attacker holes**
+
+**(H13) Partner-state abuse of chain visibility.** Partners in
+the ledger-sharing arrangement gain access they can use
+against the issuing nation. If the US shares chain snapshots
+with China for cross-border verification, China gains
+intelligence on USD flow patterns serving their economic-
+warfare planning. The architecture trades visibility-asymmetry
+for partnered-symmetry; the political question is whether the
+trade is acceptable, and the answer likely varies by partner
+relationship.
+
+**(H14) Sophisticated mixing evades the four flags.** The
+pattern flags catch crude operations. A patient launderer
+circulating notes across many small transactions, many
+jurisdictions, with no clustering, no velocity spike, no
+geographic implausibility, might evade all four flags.
+Architecture catches typical-volume operations; complete
+coverage against patient distributed adversaries requires
+additional detection layers (graph anomaly detection, ML on
+transaction patterns) beyond the core architecture.
+
+**(H15) Asymmetric deployment between competing currencies.**
+If a major reserve currency adopts SHA-on-note while a
+competitor does not, the adopter gains visibility into its
+own currency's flows but loses no visibility into the
+competitor's flows it didn't already have. Benefit is
+unilateral; gap-closing is incomplete. Foreign-state hoarding
+of the non-adopting currency continues to be unmeasurable.
+Multi-issuer adoption required for full benefit; partial
+adoption still net-positive for the adopter relative to the
+no-adoption baseline.
+
+**Summary of caveats.** The fifteen above identify real holes,
+real risks, real limitations. None falsifies the structural
+argument that SHA-on-note delivers the four detection layers
+(real-time, aggregate-absence, terminal-bank-touch, geopolitical
+visibility) at the architectural level. Several constrain the
+strict claim: SHA-on-note delivers what it promises *given*
+sound key management (H1), chain availability (H2), bug-free
+ledger maintenance (H3), granularity discipline (H4), juris-
+dictional restraint (H5), banking-event due process (H6),
+sufficient connectivity (H7), QR durability (H8), ledger
+throughput (H9), adoption coordination (H10–H11), figurehead
+flexibility (H12), partnership-trust calibration (H13),
+additional detection layers for sophisticated adversaries
+(H14), and ideally multi-issuer adoption (H15). Each
+precondition is addressable; none is trivially addressed.
+
+The architecture is best read as a substrate that makes a
+particular set of consequences possible at deployment scale,
+conditional on the surrounding ecosystem doing its share of
+the work. The cryptographic primitives, network infrastructure,
+political institutions, engineering teams, and detection-systems
+researchers all have parts to play. SHA-on-note is the
+architectural piece that was previously missing from the
+ensemble; the rest of the work was already underway elsewhere.
+
 ---
 
 ## Consequence 10 — The Surveillance Economy Contracts
