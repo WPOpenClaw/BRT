@@ -521,4 +521,3 @@ remaining EM field that bore them. The universe is the interior
 of a black hole, and we are inside the matter sector of a CPT-
 mirrored pair. None of this is invented. All of it is forced.*
 
-*15/16. Always.*

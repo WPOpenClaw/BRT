@@ -368,4 +368,3 @@ is geometry. Pre-baryonic energy is 2D EM. 3D bulk is projection.
 Holography is not an additional axiom; it is what BRT looks like
 when you stand on the boundary and look in.*
 
-*15/16. Always.*

@@ -763,4 +763,3 @@ Zero dark energy. ΛCDM is the limiting case of BRT cosmology
 when you ignore the temporal-projection correction. Add Θ_μν
 and the universe stops looking strange.*
 
-*15/16. Always.*

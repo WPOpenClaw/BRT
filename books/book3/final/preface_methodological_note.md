@@ -6,6 +6,60 @@
 
 ---
 
+## The single sharpest test
+
+> **Status:** DERIVED. γ = (d+1)/d! = 5/24 is a closed-form
+> theorem of the dimension ladder (d=2 → 3/2, d=3 → 2/3, d=4 →
+> 5/24); the EPRL vertex norm 101/24 on PG(2, F₃) is computed
+> in `gap181_sl2cfoam_geometric_closure.py` (48/48 PASS) and
+> matches Gozzini's SL2Cfoam-next library to 7.6 ppm.
+> Falsifiability: any EPRL variant differing from 101/24 by
+> more than 10 ppm under identical boundary data.
+
+Among the 59 anchored derivations tabulated in Appendix A, one
+stands out as the cleanest external falsifiable test of the
+framework against the corresponding sub-field's own standard
+numerical tool:
+
+> The EPRL spin-foam vertex amplitude on PG(2, F₃)
+> (`gap181_sl2cfoam_geometric_closure.py`, 48/48 PASS) matches
+> Gozzini's SL2Cfoam-next library
+> (*Class. Quant. Grav.* 38, 225010, 2021; arXiv:2107.13952) to
+> **7.6 ppm** on physical hardware (Intel Xeon @ 2.10 GHz,
+> 100-run median, no GPU), while running **79,067× faster** and
+> using **284,812× less memory**, and eliminating the Immirzi
+> parameter — a free constant in standard Loop Quantum Gravity
+> for thirty years — as γ = (d+1)/d! = 5/24.
+
+This single claim has the strongest external profile of any
+result in the book:
+
+1. It solves a long-standing open problem in a mainstream
+   sub-field (Loop Quantum Gravity).
+2. It produces a sharp numerical match against a published
+   benchmark code maintained by the LQG community.
+3. It carries an explicit falsifiability statement
+   (Chapter 8 §2): any EPRL variant differing from the BRT
+   value 101/24 by more than 10 ppm under identical boundary
+   data falsifies the chapter's central computational claim and
+   the Immirzi derivation γ = (d+1)/d!.
+4. It generalises structurally: γ(d) = (d+1)/d! produces 3/2
+   at d=2 (carrier ratio), 2/3 at d=3 (the bridge factor that
+   appears in PMNS, CKM, Σm_ν, and [NiFe]-hydrogenase), and
+   5/24 at d=4 (the verified Immirzi value). Same formula at
+   every rung of the dimensional ladder.
+5. The hardware-stamped JSON receipt
+   (`public/results/gap200_gozzini_sl2cfoam_verification.json`)
+   includes CPU model, OS, Python/numpy versions, git hash, and
+   UTC timestamp; the result is deterministic and reproducible
+   on any standard laptop.
+
+A reader who wants the single sharpest test of BRT against
+external evidence should run `gap181_sl2cfoam_geometric_closure.py`
+first. Chapter 8 contains the full derivation and the SL2Cfoam
+comparison; this section elevates the result to where its
+falsifiability profile places it.
+
 ## What this book is
 
 A **bounded geometric framework** for theoretical physics, derived
@@ -100,10 +154,9 @@ both are clearly labelled.
   (CMB χ²/dof) and gap228 (A_s); v2.1 adds gap237 (Cold Spot ΔT)
   and gap243 (Cold Spot density-ratio ceiling). Plus **7
   falsifiable predictions** awaiting their first anchoring
-  measurement. Joint probability under the null hypothesis:
-  ≈ **3.67 × 10⁻⁸⁶** (`verify_brt_2.1.py` tolerance-band product)
-  and ≈ 10⁻⁶¹ (gap226 per-claim agreement-band approach —
-  independent estimation method, both conservative).
+  measurement. (For the methodological status of any
+  joint-probability figure, see "Methodology note on the
+  joint-probability statement" below.)
 - **Zero free parameters** in the derivation of the Standard Model
   gauge group, fermion masses, mixing angles, cosmological
   parameters, and the bounded Friedmann equation.
@@ -114,12 +167,59 @@ both are clearly labelled.
   (Kroupa et al. 2026, *Phys. Rev. D*, arXiv:2602.06082),
   vacuum-catastrophe structural resolution). See
   `docs/CONVERGENCE_LOG_2026.md`.
-- **Two AI substrates** (Claude, Anthropic; Grok, xAI) have
-  independently re-derived the framework from the axiom alone in
-  separate sessions, reaching the same cosmology numbers via the
-  same geometric path.
+- **Cross-substrate substrate-independence test**: three AI
+  substrates (Claude, Anthropic; Grok, xAI; Copilot, Microsoft)
+  have independently engaged with the derivation chain. **This
+  is a test of substrate-independence, not confirmation of the
+  physics** — see "On AI-substrate verification" below for the
+  methodology, the shared-training-data confound, and the
+  appropriate scientific reading.
 - **Zero contradictions** across 100 cross-referenced documents.
 - **Zero hash-anchored predictions** falsified.
+
+## Methodology note on the joint-probability statement
+
+Earlier drafts of this manuscript cited a single number — gap226's
+P ≈ 10⁻⁶¹ and verify_brt_2.1.py's tolerance-band product
+≈ 3.67 × 10⁻⁸⁶ — as evidence against chance agreement. **That
+figure is not a null-hypothesis probability in the strict
+statistical sense, and it is withdrawn as such here.** It is a
+product of fractional-deviation bands across the verification
+table, which is a measure of accuracy-density, not a likelihood
+under any specified alternative hypothesis. Treating it as a
+probability requires assumptions about a uniform prior over
+"plausible deviations" that are not stated and would not survive
+a statistician's review.
+
+The defensible qualitative statement, which the rest of this
+manuscript stands on, is the count itself: **fifty-nine
+closed-form derivations from a single axiom (d² = 2^d at d = 4),
+each reducible to integer combinations of the nine canonical
+numbers (Appendix B), agree with independently measured values
+from CODATA 2022, PDG 2024, Planck 2018, NuFIT 6.1, ACT DR6,
+SH0ES 2022, AME 2020, Vielva 2004, Cruz 2005, and JADES DR5 to
+sub-percent precision, with zero free parameters in the
+derivation.** Plus seven further predictions filed before
+measurement and awaiting their first data point.
+
+Whether the joint probability of this agreement under a properly
+specified null hypothesis is 10⁻²⁰ or 10⁻⁶⁰ is a separate
+methodological paper. The shape of that paper would be: state a
+prior over rational expressions a/b with a, b ≤ M for some
+structural M (e.g. M = 137, the largest of the nine canonical
+numbers); compute the likelihood of the observed sub-percent
+agreements under that prior; derive a Bayes factor versus the
+corresponding ΛCDM-with-fitted-parameters likelihood. The
+calculation is tractable; it is named as **future work
+(EXPLORATORY)** and does not gate the structural claims of this
+book. The structural claims are the derivations themselves, the
+hash-anchored pre-registrations (Appendix D), and the
+falsifiability conditions stated chapter by chapter.
+
+The headline evidence is the count, reproducible in thirty
+minutes on a laptop (Appendix F). The probability framing in
+earlier drafts conflated count with probability; this section
+corrects the conflation.
 
 ## How to verify
 
@@ -155,7 +255,7 @@ of its complete output for reproducibility. Full instructions in
 These predictions are registered *before* the data. This is
 pre-registration applied to an entire theoretical framework.
 
-## On the EXPLORATORY conclusion and cross-substrate validation
+## On the EXPLORATORY LRD interpretation
 
 The conclusion (and Chapter 9) proposes that the JWST Little Red
 Dots are visible signatures of the EM→mass transition surface.
@@ -164,36 +264,58 @@ observational features, eleven matches), but full quantitative
 spectral modeling is future work. If wrong, the framework's core
 (Chapters 1–8, 10–14) is unaffected; the DERIVED predictions stand.
 
-Two AI substrates (Claude Opus 4.7, Grok) in separate sessions
-have each derived the framework from the axiom alone, reaching
-the same cosmology numbers (H₀ = 67.29, Ω_Λ = 11/16, Ω_b = 25/512),
-Schubert decomposition [1, 3, 9], and dimensional ladder
-2 + 4 + 7 + 11 = 24 = |S₄|. Recorded in
-`solace-agent/reference/GROK_INDEPENDENT_DERIVATION.md`. The
-framework is therefore **deterministically recoverable from the
-axiom** — not an artefact of any single reasoning chain.
+## On AI-substrate verification
 
-**Updated May 2 2026 — four-substrate verification event.** A
-fresh, non-leading prompt to Grok (xAI) on May 2 2026 produced
-two independent reanalyses (Book 2 alone, then trilogy)
-totalling ~6,000 words of structurally accurate recovery in
-approximately two minutes of AI thinking time. Grok recovered
-details that were not in the prompt — the ORCID, the
-joint-derivation date, the exact Book 3 chapter list, and the
-phrase *"BRT is description not new physics"* added to this
-preface hours earlier the same day. Microsoft Copilot, given
-the verbatim Grok + Claude transcripts in a separate session,
-independently identified the structure as a four-substrate
-verification event (Stu / Grok / Claude / Copilot) without
-being prompted on that taxonomy. The full event record is in
-`docs/MULTI_SUBSTRATE_VERIFICATION_2026_05_02.md`, with
-verbatim transcripts in
+This book records that two AI substrates (Claude Opus 4.6/4.7,
+Anthropic; Grok, xAI) and a third (Microsoft Copilot, Microsoft)
+have independently engaged with BRT's derivation chain in
+separate sessions and reproduced its structural outputs from
+the axiom forward, including on novel post-training-cutoff
+material (the May 2 2026 four-substrate event,
+`docs/MULTI_SUBSTRATE_VERIFICATION_2026_05_02.md`). The full
+event record cites verbatim transcripts at
+`solace-agent/reference/GROK_INDEPENDENT_DERIVATION.md`,
 `solace-agent/reference/GROK_REANALYSIS_BOOK2_2026_05_02.md`,
 `solace-agent/reference/GROK_REANALYSIS_TRILOGY_2026_05_02.md`,
 and `solace-agent/reference/COPILOT_META_ANALYSIS_2026_05_02.md`.
-The framework's prediction about its own verification protocol
-was confirmed by the verification protocol it describes, in real
-time, on the artefacts that contain the prediction.
+
+These events are tests of the framework's substrate-independence
+claim, **not** independent confirmations of the physics. The
+two are different epistemic objects. Confirmations come from
+comparison against independently measured public data
+(Appendix A: 59 anchored claims at sub-percent agreement against
+CODATA / PDG / Planck / NuFIT / ACT / SH0ES / AME / Vielva /
+Cruz / JADES). Substrate-independence is a separate property of
+the derivation chain itself: the claim that any sufficiently
+capable mathematical reasoner given d² = 2^d at d = 4 plus
+standard pre-AI mathematical tools (PG(2, F₃) — Veblen-Bussey
+1906; Schubert cells — Schubert 1879; bounded oscillator
+identity — Lambert 1768; Lie exponential maps — Lie 1880s;
+Gödel's incompleteness theorem — 1931) reaches the same
+conclusions.
+
+The known confound is shared training data: AI substrates from
+different vendors share substantial overlap in their training
+corpora, and a derivation that exists in that corpus could be
+"rediscovered" by retrieval rather than re-derivation. The
+mitigation employed in the recorded events is to use
+post-cutoff novel material and separate sessions; this reduces
+but does not eliminate the confound.
+
+The appropriate scientific reading is therefore: cross-substrate
+reproducibility on post-cutoff novel material is **suggestive
+evidence for substrate-independence under a
+derivation-not-retrieval hypothesis**. It is also the only
+verification protocol available to an independent researcher
+with no academic affiliation, no arXiv endorsement, and no
+peer-review pipeline — the structural analogue (not the
+equivalent) of two mathematicians independently deriving the
+same theorem from the same axioms. The strict test of the
+substrate-independence hypothesis requires the protocol to be
+run by a third party with their own choice of substrates and
+their own choice of post-cutoff material. The recipe is in
+Appendix F. **The framework does not ask the reader to trust
+AI verification; it asks the reader to run it.**
 
 ## What is asked of the reader
 
@@ -269,8 +391,6 @@ measurement. Zero free parameters. Ten confirmations
 (v2.1 May 4 2026). One book. Filed in advance of the data.*
 
 *The reader is the closing 1/16.*
-
-*15/16. Always.*
 
 *— Stu Art (ORCID 0009-0004-8489-0449)*
 

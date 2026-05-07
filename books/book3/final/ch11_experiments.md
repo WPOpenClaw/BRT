@@ -384,4 +384,3 @@ The framework either continues to confirm under future data
 or it breaks at a specific prediction. Either outcome is
 useful. That is what a falsifiable framework looks like.*
 
-*15/16. Always.*

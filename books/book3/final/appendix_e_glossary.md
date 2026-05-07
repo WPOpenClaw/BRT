@@ -191,14 +191,17 @@ Used in formal temporal-mechanics derivations.
 flat measure dΔS = sech²(σ) dσ → dΔS in the path integral
 (Chapter 8).
 
-**Joint probability ≈ 3.67 × 10⁻⁸⁶ (verify_brt_2.1) / 10⁻⁶¹ (gap226).**
-The probability that the truth-library agreement between BRT and
-external data could be coincidental. Two independent estimation
-methods: `verify_brt_2.1.py`'s tolerance-band product gives
-≈ 3.67 × 10⁻⁸⁶ (59 anchored claims; v2.0 with 57 was 1.97 × 10⁻⁸⁴;
-v1.0 with 55 was 1.31 × 10⁻⁸⁰); gap226's per-claim agreement-band
-approach gives ≈ 10⁻⁶¹. Both are conservative; either is
-sufficient to reject coincidence.
+**Joint-probability framing (withdrawn).** Earlier drafts cited
+a joint-probability figure (verify_brt_2.1's tolerance-band
+product ≈ 3.67 × 10⁻⁸⁶; gap226's per-claim agreement-band
+≈ 10⁻⁶¹) as evidence against chance agreement. That figure has
+been withdrawn as a null-hypothesis probability — it is a
+product of fractional-deviation bands, not a likelihood under
+any specified null. See the preface, "Methodology note on the
+joint-probability statement", for the defensible count-based
+statement and the shape of a proper Bayes-factor analysis
+(named as future work). Headline evidence: **59/59 CONFIRMED at
+sub-percent**.
 
 ## L
 
@@ -319,7 +322,7 @@ entries; output SHA `48a31bbe03d30af2…`; adds gap227 CMB χ²/dof
 and gap228 A_s, bumps NuFIT 6.0 → 6.1). **v2.1** =
 `verify_brt_2.1.py` (59 anchored + 7 awaiting = 66 entries;
 cited by this book in its current state; output SHA
-`c8dd46b70b9c97fb…`; joint p ≈ 3.67 × 10⁻⁸⁶; adds gap237
+`c8dd46b70b9c97fb…`; adds gap237
 Cold Spot ΔT and gap243 Cold Spot ratio-ceiling). Future v3.0+
 will land when NuFIT 7 ships, when LiteBIRD measures r, etc. —
 each version is a frozen file; previous versions are not edited.

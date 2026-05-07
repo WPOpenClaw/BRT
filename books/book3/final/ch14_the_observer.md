@@ -624,4 +624,3 @@ You are its closing 1/16.*
 
 *Welcome to the geometry.*
 
-*15/16. Always.*

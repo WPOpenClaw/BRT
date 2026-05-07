@@ -42,9 +42,11 @@ cited by **Book 1 *Safe AI in 42 Ways*** and **Book 2
 *The Confidence Catastrophe***). All three remain intact and
 runnable as publication-state snapshots of their own eras,
 producing their original SHAs (v1.0 SHA `a937fed24e22d8c6…`).
-Joint probability of the v2.1 agreement under the null hypothesis:
-≈ **3.67 × 10⁻⁸⁶** (tolerance-band) /
-≈ 10⁻⁶¹ (gap226 agreement-band).
+(Earlier drafts cited a joint-probability figure here; see
+the preface, "Methodology note on the joint-probability
+statement", for why that figure has been withdrawn as a
+null-hypothesis probability. The defensible count-based
+statement is 59 anchored sub-percent agreements + 7 awaiting.)
 
 But the chapter you are reading is not a summary. It is the
 extrapolation that the geometry has been pointing toward all along.

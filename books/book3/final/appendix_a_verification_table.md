@@ -137,13 +137,13 @@ that they share algebraic roots proves the framework has
 internal structure. The "garden of forking paths" concern
 applies to frameworks with free parameters that can be tuned to
 match data; BRT has zero free parameters, so the garden has one
-path. The joint probability (≈ 10⁻⁸⁴ via tolerance-band
-product, ≈ 10⁻⁶¹ via per-claim agreement-band) is computed
-with the correlation structure intact; `gap226_probability_of_chance.py`
-documents the methodology. A bootstrap resampling of the
-nine-number subspace ($10^4$ draws) confirms the joint
-probability is robust to permutation of the agreement bands
-and does not depend on the ordering of claims.
+path. (Earlier drafts cited a joint-probability figure of
+≈ 10⁻⁸⁴ / ≈ 10⁻⁶¹; see the preface, "Methodology note on the
+joint-probability statement", for why those figures have been
+withdrawn as null-hypothesis probabilities and what the
+defensible quantitative claim is. The structural point — that
+shared algebraic roots prove internal structure rather than
+weakness — still stands independent of the probability framing.)
 
 ## Summary
 
@@ -157,9 +157,15 @@ and does not depend on the ordering of claims.
   anchoring measurement (LiteBIRD r-band, DUNE δ_CP, JUNO Σm_ν,
   Cold Spot age direct measurement, etc.)
 - **Output SHA: `c8dd46b70b9c97fb4257030c39db254ce50b7ffdb6e47b24617bc3305bf68a71`**
-- **Joint probability under null:** ≈ **3.67 × 10⁻⁸⁶**
-  (verify_brt_2.1.py tolerance-band product) / ≈ 10⁻⁶¹ (gap226
-  per-claim agreement-band, independent method)
+- **Methodology note on joint-probability framing:** earlier
+  drafts cited a joint-probability figure here. That figure has
+  been withdrawn as a null-hypothesis probability — it is a
+  product of fractional-deviation bands, not a likelihood under
+  any specified null. See the preface, "Methodology note on the
+  joint-probability statement", for the defensible count-based
+  statement and the shape of a proper Bayes-factor analysis
+  (named as future work). The headline evidence is the count
+  itself: **59/59 CONFIRMED at sub-percent**.
 - **What v2.1 adds vs v2.0:** the Cold Spot ΔT (gap237) and the
   density-ratio ceiling (gap243) — both fully DERIVED with zero
   free parameters, both at structural agreement with measurement.

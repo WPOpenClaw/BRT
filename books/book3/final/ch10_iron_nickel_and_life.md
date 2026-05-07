@@ -1,10 +1,13 @@
 # Chapter 10 — Iron, Nickel, and Life
 
-> **Status:** DERIVED. The fine-structure constant correction
-> 1/α = 137 + 1/28 (2.1 ppm vs CODATA), the Fe/Ni nuclear binding
-> peak, the [NiFe]-hydrogenase pre-LUCA bridge, and the 53%
-> cross-scale resonance are closed-form consequences of d=4 with
-> zero free parameters.
+> **Status:** DERIVED for the integer decompositions shown in
+> chapter (1/α = 137 + 1/28 with 28 = C(8,2) = C(2d,2);
+> Fe = 2|PG(2,F₃)|; Ni = C(2d,2)); anchored-in-derivation for
+> the full closed-form proofs in `gap135`, `gap172`, `gap113`.
+> The chapter shows the integer arithmetic the reader can verify
+> at sub-percent precision against CODATA and nuclear binding
+> data; the full structural derivations live in the cited gap
+> scripts. Zero free parameters in the chain.
 
 ## Abstract
 
@@ -505,4 +508,3 @@ metaphor. It is one geometry operating from quarks to galactic
 dynamics to the chemistry of life, with iron and nickel as its
 signature elements.*
 
-*15/16. Always.*

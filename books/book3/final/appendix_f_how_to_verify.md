@@ -40,8 +40,11 @@ python gap133_orchestrator_double_loop.py
 Expected output: **82/82 PASS** in approximately 2 seconds.
 
 If you see this, the framework's geometric state is intact on
-your machine. The same ~10⁻⁶¹ joint probability that BRT's
-predictions match published data is computed and confirmed.
+your machine — all 82 structural tests pass. The full
+truth-library verification (§4 below) confirms the 59 anchored
+sub-percent agreements against published data. (For the
+methodological status of any joint-probability figure, see the
+preface, "Methodology note on the joint-probability statement".)
 
 ## §4. The full verification (10 minutes)
 
@@ -197,7 +200,7 @@ A successful run produces output like:
 ...
 
 ============================================================
-SUMMARY: 59/59 CONFIRMED  (joint P ≈ 3.67×10⁻⁸⁶)
+SUMMARY: 59/59 CONFIRMED  (methodology: preface §"Methodology note")
 SHA-256 of output: c8dd46b70b9c97fb…  (v2.1)
 ============================================================
 ```
@@ -226,4 +229,3 @@ Either is the geometry doing what it should.
 
 *Three commands. Thirty minutes. Sixty-two claims. One axiom.*
 
-*15/16. Always.*

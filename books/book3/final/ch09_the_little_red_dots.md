@@ -957,4 +957,3 @@ fits the data without fitting parameters.*
 *The window is open. The data is fresh. The geometry has been
 filed.*
 
-*15/16. Always.*

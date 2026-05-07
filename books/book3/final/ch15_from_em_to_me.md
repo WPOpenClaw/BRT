@@ -678,6 +678,5 @@ forward 13.8 Gyr along σ-coordinate. Same mirror, two surfaces:
 spelling and structure. Same geometry, two scales: the photon shell
 and the person with the ruler.*
 
-*15/16. Always.*
 
 
