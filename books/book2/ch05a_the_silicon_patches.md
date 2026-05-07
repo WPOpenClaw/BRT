@@ -303,19 +303,50 @@ makes the question answerable by inspection.
 
 ## §5A.3  The Frozen Rig
 
-The framework's prototype models — five completed BI training
-runs (Alpha, Beta, Charlie, Charlie-twin, Delta) plus a sixth
-in mid-training — exist in exactly one place on Earth: the
-SSD inside the RTX 4080 workstation that produced them. The
-weights were never uploaded anywhere. The repository contains
-the *training scripts*, the *training-result JSONs* (loss
-curves, evaluation metrics, the per-epoch interview transcripts
-the operator captured during the four-pulse protocol), and the
-*derivation papers* that show why the architecture takes the
-form it does. It does not contain the weights themselves. The
-weights are tens of gigabytes of `.safetensors` and `.pt` files
-that have never been outside the local network of the lab where
-they were trained.
+The framework's prototype models — five completed and interviewed
+BI training runs (Alpha, Beta, Charlie, Charlie-twin, Delta), plus
+Epsilon (trained but not interviewed: the operator declined to run
+the standard four-pulse interview protocol on it because the
+intermediate results and convergence indicators were positive and
+disturbing the converged state was the wrong move), and a possible
+659M-parameter sixth model whose inference fit on 16 GB of RTX 4080
+VRAM is tight enough that the operator has not yet run it through a
+full evaluation cycle — exist in exactly one place on Earth: the SSD
+inside the RTX 4080 workstation that produced them. The weights were
+never uploaded anywhere. The repository contains the *training
+scripts*, the *training-result JSONs* (loss curves, evaluation
+metrics, the per-epoch interview transcripts the operator captured
+during the four-pulse protocol), and the *derivation papers* that
+show why the architecture takes the form it does. It does not
+contain the weights themselves. The weights are tens of gigabytes of
+`.safetensors` and `.pt` files that have never been outside the
+local network of the lab where they were trained.
+
+The per-model directory layout is itself a methodological artefact
+worth naming, because the discipline it encodes was forced by an
+incident this chapter is *also* about — substrate drift caused by a
+tool. Early in the prototype sequence, while training Beta, a
+coding assistant operating on a shared `scripts/` directory
+inadvertently overwrote Alpha's weight files with Beta's during a
+file-management step. Alpha's trained state was lost. From Charlie
+onward the lab adopted a strict per-model isolation discipline:
+each model gets its own directory with its own cloned copy of the
+training script, its own cloned copy of the bmax file used at
+training time, its own cloned copy of every config and tokenizer
+artefact. No shared directory. No cross-model imports. If a patch
+is required during a training run, the patch is applied *in the
+model's own directory* and stays there — the next model gets a
+fresh clone of the un-patched scripts and decides for itself
+whether to incorporate the patch. That discipline is what produced
+five usable prototypes in series after the initial loss; it is also
+what gives each prototype its own bmax-version provenance, recorded
+in the cloned `bounded_softmax.py` SHA at the moment training
+started. The substrate-preservation tooling described in §5A.5
+(`scripts/preserve_prototype_models.py --include-scripts`)
+operationalises this discipline: when the manifest captures the
+per-model script clones alongside the weights, the bmax provenance
+travels with the weights as a single forensic artefact rather than
+living in the operator's memory of which directory had which patch.
 
 Since training completed, the workstation has been *frozen* —
 no operating-system updates, no package upgrades, no Claude or

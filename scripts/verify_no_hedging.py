@@ -134,6 +134,10 @@ SKIP_PATTERNS = [
     r"\.git/", r"node_modules/", r"\.venv/", r"dist/",
     r"__pycache__/", r"\.egg-info/", r"\.pyc$",
     r"paper/", r"prompts/",  # Papers and prompts use academic language
+    r"books/",  # Book chapters: long-form prose with EXPLORATORY/FRAMING
+                # hedging required by .claude/rules/symbolic-integrity.md
+                # (the chapter's status block tags the layer; the math
+                # is anchored to gap scripts, which are scanned).
     r"logs/",  # Audit logs contain serialized prior findings — self-eating
     r"\.solace-chain/",  # Chain records serialize arbitrary anchored text
 ]
