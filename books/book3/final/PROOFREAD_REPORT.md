@@ -1,6 +1,6 @@
 # Book Proofread Sanity Check Report
 
-**Generated:** 2026-05-08T15:28:12+00:00
+**Generated:** 2026-05-08T17:50:51+00:00
 
 **Books scanned:**
 
@@ -13,9 +13,9 @@
 | Level | Count |
 |---|---|
 | FAIL | 4 |
-| WARN | 7 |
+| WARN | 9 |
 | INFO | 7 |
-| **Total** | **18** |
+| **Total** | **20** |
 
 ## Section A — Cross-references (Chapter X §Y)
 
@@ -57,11 +57,13 @@ _No findings._
 
 ## Section F — Hedge scan (books/ override — final pass)
 
-**Status:** ! WARN  (6 findings)
+**Status:** ! WARN  (8 findings)
 
 | Level | File | Line | Issue |
 |---|---|---|---|
 | WARN | `books/book3/final/ch05_the_person_with_the_ruler.md` | 246 | speculation language in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book3/final/ch05_the_person_with_the_ruler.md` | 583 | 'appears to' (use 'is' for derived results) in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book3/final/ch05_the_person_with_the_ruler.md` | 641 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book3/final/ch09_the_little_red_dots.md` | 386 | 'perhaps' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book3/final/ch11_experiments.md` | 212 | 'appears to' (use 'is' for derived results) in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book3/final/ch13_hawking_radiation.md` | 17 | 'seems to' (use 'is') in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |

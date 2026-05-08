@@ -552,6 +552,170 @@ Three apparent anomalies, one mechanism: temporal projection
 across the dimensional null-vertex chain. The numbers come out
 of the geometry, not out of fitting.
 
+## §5.5. The unobservable predictions — temporal horizons
+
+The previous section showed the framework's three observable
+tensions emerging from the same Θ_μν correction. The same
+mechanism predicts a fourth class of phenomena that is, by
+construction, **unobservable from inside our reference frame**
+— but is nonetheless structurally forced by the geometry.
+Naming the class explicitly is part of the chapter's discipline:
+the framework predicts what cannot be seen alongside what can,
+and not naming it would leave the geometry's prediction
+incomplete.
+
+### The temporal horizon
+
+Standard cosmology gives one kind of horizon — the *spatial*
+horizon. The cosmological event horizon, the particle horizon,
+and the BH event horizon all share the same structural
+property: they are surfaces beyond which light cannot travel
+in finite time to reach the observer. They are features of
+the *light cone*.
+
+The framework adds a second kind: the **temporal horizon**.
+A temporal horizon is a surface beyond which the substrate's
+local clock-rate, set by σ-tracking
+(`gap_temporal_drift_equation`), diverges from the observer's
+local clock-rate by enough that any observation made over a
+finite duration cannot resolve the substrate's internal
+structure. Inside a strong temporal horizon, processes run at
+a rate so different from the observer's that they appear to
+the observer as either *frozen* (if the interior is dilated
+relative to the observer) or *already-completed* (if the
+interior is contracted relative to the observer).
+
+Standard GR has gravitational time dilation but no native
+mechanism for arbitrarily-large stable temporal divergence.
+The framework's Θ_μν(ΔT) makes such divergence native: the
+σ-saturation surface (Chapter 9, `gap237`) is exactly the
+configuration where a gravity well's interior sits at
+saturated σ while the exterior remains at low σ, and the
+time-rate ratio between interior and exterior is set by the
+σ-gradient itself — which can be arbitrarily large in
+principle and is so in practice for any sufficiently massive
+gravity-well equilibrium.
+
+### The spectrum of gravity-well equilibria
+
+Standard GR offers two kinds of gravitational object: stars
+(and similar pre-collapse states) treated as quasi-equilibrium
+configurations supported by some pressure mechanism, and
+black holes treated as collapse endpoints with singularities
+inside event horizons. The framework's bounded Friedmann (no
+singular collapse, bounce at finite ρ_c —
+`gap29_bounded_friedmann.py`, Chapter 7 §3) plus the
+temporal-projection field equation breaks this binary.
+Gravitational equilibria form a **spectrum**:
+
+| Class | Internal σ | Time-rate ratio | External signature |
+|---|---|---|---|
+| Stars (Sun, etc.) | low | ≈ 1 | Visible thermal emission |
+| Compact objects (NS, WD) | moderate | 1.01–1.5 | Visible, redshifted |
+| Saturation-rim (LRD-type, Ch. 9) | near-saturated | 10–10⁶ | Redshifted to invisibility, no AGN-like variability |
+| Saturation-stable equilibrium | saturated, bounce-floor | 10⁶–10²⁰ | Effectively no electromagnetic counterpart; gravitational signature only |
+| Child-universe seed (Ch. 8 §6) | post-bounce, decoupled | infinite (separated spacetime) | None — interior is its own universe |
+
+The middle of this spectrum is the row that the chapters had
+not previously named explicitly. A **saturation-stable
+gravitational equilibrium** — neither a star nor a fully formed
+child-universe — has an interior at saturated σ that hosts
+whatever structure was inside the gravitational well at the
+moment the saturation surface formed. From the exterior, the
+no-hair theorem applies (mass, charge, angular momentum are
+the only resolvable properties). From the interior, the clock
+runs at its own rate, and structure that existed at formation
+continues to evolve at that rate.
+
+If the gravity well's interior was large enough at the moment
+of saturation to host multiple stars, planetary systems, or
+even galaxies, those structures are *still there*, running at
+the interior clock rate, electromagnetically invisible to the
+exterior — redshifted past detection or "frozen" relative to
+the exterior observation duration. They are not destroyed by
+the saturation; they are placed behind a *temporal* horizon.
+
+### Outside the dodecahedron
+
+In 2003, Luminet and collaborators proposed that the
+observable universe might be a *dodecahedral space* — a finite,
+closed manifold whose boundary is identified homeomorphically,
+so that what we see at the apparent edge is what we already
+saw from the other side (Luminet et al., *Nature* 425,
+593–595, 2003). The proposal folded *space*.
+
+The framework's spectrum folds *time* instead. The
+observational consequence is similar — large regions of the
+physical universe become inaccessible to our measurements
+even though they exist in the same global spacetime — but the
+mechanism is structurally different. Folded-space cosmology
+makes regions *spatially* identified with regions we can see;
+σ-folded time makes regions *temporally* decoupled from our
+observation duration. Both are compatible; the framework
+predicts the temporal-folding even if no spatial folding
+exists.
+
+### Predictive consequences
+
+The class of unobservable saturation-stable equilibria is
+predicted to manifest in several observable-on-aggregate ways:
+
+1. **Mass without electromagnetic counterpart, beyond the
+   standard dark-matter floor.** Some fraction of the inferred
+   "dark matter" in any given gravitational system may be
+   saturation-stable equilibria of various sizes, hosting
+   internal structure that is electromagnetically invisible
+   from outside. This overlaps with the dead-BH ash-heap
+   analysis of `gap236+`. Status: EXPLORATORY for the specific
+   fraction; DERIVED for the existence of the class.
+
+2. **Gravitational lensing signatures with no visible lens.**
+   Already partially observed; usually attributed to dark
+   matter or undetected compact objects. The framework
+   predicts a population of such lenses with characteristic
+   mass ranges set by the σ-saturation surface dynamics.
+
+3. **The "missing satellites" and "too big to fail"
+   small-scale-structure tensions.** If a fraction of
+   small-scale dark-matter halos are saturation-stable
+   equilibria with interior structure decoupled in time, the
+   satellite-galaxy luminosity function is modified at the
+   small-mass end in a specific way the framework can
+   predict. Status: EXPLORATORY — the quantitative form
+   awaits a dedicated gap script.
+
+4. **Gravitational-wave signatures of saturation-rim merger
+   events.** Two saturation-stable equilibria merging would
+   produce gravitational-wave waveforms distinguishable from
+   standard BH–BH mergers, because the merger product's
+   interior σ-saturation re-evolves under the bounded
+   Friedmann rather than collapsing to a new singularity.
+   Status: EXPLORATORY — quantitative waveform predictions
+   are a forward-looking gap script target.
+
+### Falsifiability
+
+The class is **not** "literally unobservable, so the prediction
+is vacuous". Each of the four consequences above is a
+measurable signature, with the saturation-stable population
+manifesting as specific statistical, gravitational-lensing, and
+gravitational-wave anomalies. The prediction is verifiable in
+the same way Hubble's 1929 redshift–distance law was — not by
+directly observing the inferred expansion, but by observing
+the *consequences* on a population of objects.
+
+If, after sufficient gravitational-wave-detector and
+weak-lensing data accumulates, no anomaly of the predicted
+shape is found — saturation-rim merger waveforms identical to
+standard BH–BH mergers, weak-lensing signatures fully accounted
+for by visible matter and standard dark matter, small-scale
+structure consistent with pure CDM — the saturation-stable
+class is **falsified at the predictive level**. The framework's
+broader claim about σ-tracking and temporal projection
+survives, but the spectrum's middle row is empty. That is the
+cost the prediction pays for being a real prediction rather
+than a narrative.
+
 ## §6. Hubble's first paradox — already there in 1929
 
 In 1929, Edwin Hubble's distance-redshift law gave a Hubble
