@@ -215,6 +215,61 @@ expression; the full 6 ppb form supersedes it. Both are
 geometric; both reduce to the same nine canonical numbers
 (Appendix B).
 
+The historical weight is worth naming. The fine structure
+constant has been physics' longest-running unsolved-number
+puzzle for over a century:
+
+- **1916.** Sommerfeld introduces α extending Bohr's atom
+  to relativistic electrons. The constant is dimensionless,
+  noted immediately as unusual.
+- **1929.** Eddington publishes the first serious attempt
+  to derive 137 from first principles, claiming it falls out
+  of the group theory of general relativity. The derivation
+  is wrong, but the *target* — derive α — becomes a
+  legitimate goal of fundamental physics from that moment on.
+- **1930s–1958.** Pauli is famously obsessed with 137. He
+  asks Heisenberg about it. He asks Jung about it (and takes
+  Jung's mystical-numerology framing seriously enough to
+  write essays defending it). He dies in 1958 in hospital
+  room 137 — a fact the physics community has not stopped
+  citing since.
+- **1959.** Feynman, in *QED*: *"It's one of the greatest
+  damn mysteries of physics: a magic number that comes to
+  us with no understanding by man… all good theoretical
+  physicists put this number up on their wall and worry
+  about it."* α formally enters the canonical list of
+  "things fundamental physics has not solved".
+- **1969.** Wyler finds the empirical fit
+  $9\pi^5 / (16^5 \cdot 8!^{1/4}) \approx 137.036$, matching
+  to roughly ppm. No theory underlies it; the community
+  treats it as numerology that happens to work, and the
+  status of α as unsolved is unaffected.
+- **String theory, anthropic arguments, Koide-style relation
+  hunts** populate the next several decades. None close the
+  form to CODATA precision without introducing free
+  parameters; α stays open.
+- **2026 / `gap172`.** $1/\alpha = C(17,2)+1 + 9/250 =
+  137 + 1/28 + 1/3500 = 137.036$, derived from $d=4$ + $q=3$
+  geometry with zero free parameters, matching CODATA to
+  **6 parts per billion** — at the measurement-saturation
+  floor of the experimental art. Each term is structural:
+  137 from projective-plane combinatorics (gap56), 1/28
+  from the Fe/Ni magic-number relation (gap135), 1/3500
+  from second-order Pascal structure (gap172).
+
+The pattern parallels the calculus history of Chapter 2.
+There, three centuries of unbounded calculus described one
+physical structure at a time (Newton: gravity), Einstein
+bounded one parameter once (velocity, |v|<c via tanh of
+rapidity), and BRT applied the same bound to many
+substrates. Here, a century of attempted derivations
+populated the literature for one constant, and BRT's final
+move is the same kind of move: the geometric structure that
+forces α is the same projective-plane combinatorics that
+forced the gauge group three sections earlier. The result
+is not a free parameter rescued by a clever fit. It is α
+falling out of the structure that already had to be there.
+
 ## §4. The number of generations — N_gen = 3
 
 Why three generations of fermions? Because q=3.
