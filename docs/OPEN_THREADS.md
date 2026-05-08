@@ -590,6 +590,87 @@ realisations, not theorems.
 
 ---
 
+## 10. SMBH/BH antimatter-counterpart contribution to dark matter
+
+**Status:** NAMED (designed, not implemented). The hypothesis
+is filed at Chapter 7 §7.5; the gap script that would compute
+the prediction against public catalogues is the closing
+condition.
+
+**Where it lives:**
+`books/book3/final/ch07_cosmology_without_dark_energy.md`
+§7.5 (the hypothesis); future gap script
+`gap{NEXT}_smbh_antimatter_dark_mass.py` (the test).
+
+**The thread.** §7 of Chapter 7 establishes Ω_DM = 25/96 as
+a geometric effect (background mechanism). §7.5 hypothesises
+a **second**, locally-correlated contribution to dark matter
+from CPT-counterpart antimatter mass at saturation /
+near-saturation events (SMBHs, stellar BHs):
+
+- For each saturation/near-saturation event in the matter
+  sector, an equal-mass antimatter counterpart exists on
+  the other side of the EM barrier, by CPT mass conservation
+  across the bifurcation event.
+- Antimatter mass gravitates positively (ALPHA-g 2023, CERN,
+  confirmed anti-hydrogen falls down to better than 0.5%).
+- The antimatter-counterpart mass distribution therefore
+  contributes to gravitational measurements on our side
+  without an electromagnetic signature.
+- Per galaxy, the contribution is bounded above by the
+  total matter-side BH mass (the user's framing: *the
+  galaxy's mass including its BH gives the maximum amount
+  of stuff on the other side*).
+
+The hypothesis is testable against public catalogues but the
+test has not been computed.
+
+**What would close it.** A gap script —
+`gap{NEXT}_smbh_antimatter_dark_mass.py` — that:
+
+1. Loads the SMBH catalogue (NED / SIMBAD).
+2. Loads the LIGO / Virgo merger catalogue for stellar-BH
+   masses.
+3. Loads the SPARC galaxy rotation-curve sample
+   (~175 galaxies; same data already used by `gap8`).
+4. For each SPARC galaxy: predicts the CPT-counterpart
+   contribution from observed BH content.
+5. Subtracts from the rotation-curve-inferred dark-matter
+   mass.
+6. Tests whether the residual is consistent with a fixed
+   Ω_DM_geometric value across the sample.
+7. Files SHA-frozen prediction hash via `gap105`.
+8. Reports correlation strength to `public/results/`.
+
+**Falsification criterion.** If the residual after
+subtracting the predicted CPT-counterpart contribution is
+*not* fixed at Ω_DM_geometric across the SPARC sample, the
+hypothesis is falsified at the predictive level. The
+framework's geometric Ω_DM = 25/96 claim survives such
+falsification — it is independently anchored in `gap81`;
+only the additional CPT-counterpart refinement is rejected.
+
+**Robustness note.** This is filed in the framework's
+discipline of welcoming falsification because it refines
+rather than dismisses. Either outcome yields useful
+information:
+
+- *Hypothesis holds:* BRT explains the locational structure
+  of dark-matter haloes (which the pure geometric explanation
+  does not predict in detail); §7 of Chapter 7 is refined
+  rather than replaced.
+- *Hypothesis fails:* BRT's geometric Ω_DM claim is
+  unaffected; the locational structure of haloes has another
+  explanation; the falsifying correlation is itself
+  information about the recursion's dynamics.
+
+**Cross-substrate flag.** None — this is a quantitative
+prediction thread, not a substrate-review one. The math
+layer (CPT, `gap174`, `gap81`) is already proven; what is
+open is the empirical correlation against public catalogues.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
