@@ -103,6 +103,106 @@ has acknowledged tensions (Hubble, S₈, JWST early structure, DESI
 dynamic Λ), proposing a single geometric mechanism for what
 mainstream cosmology treats as multiple independent anomalies.
 
+## On substrate-grounded versus substrate-incidental derivation
+
+The framework asks the reader to hold a distinction the
+standard literature does not yet name. **Substrate-grounded
+derivation** means the same math that produces a physical
+constant produces the substrate the constant lives in — the
+gauge group and α come from the same projective plane, the
+matter spectrum and the Higgs VEV come from the same Pascal
+embedding, iron Z=26 in the brain and iron at the nuclear
+binding-energy peak come from the same 2|PG(2, F₃)|.
+**Substrate-incidental derivation** means the substrate is
+chosen empirically (which fields, which gauge group, which
+dark sector) and the constants are fitted to make the
+equations match measurements within that chosen substrate.
+
+The Standard Model and ΛCDM are substrate-incidental by this
+distinction. SM has ~25 free parameters fitted to data; the
+gauge group SU(3)×SU(2)×U(1) is chosen because it works (with
+anomaly-cancellation constraints, but the choice itself is not
+forced — SU(5), SO(10), Pati–Salam, and other GUTs are equally
+admissible under those constraints). ΛCDM has six free
+parameters fitted to Planck and SH0ES; dark matter and dark
+energy are postulated entities whose properties are tuned to
+make the cosmology come out right. **By the substrate-grounded
+standard, that is parametric description done well — the only
+description structurally available before the projective plane
+PG(2, F₃) was placed at d=4 with q=3.** It is not numerology in
+the loose sense (numbers picked from thin air); it is
+parametric science under a stricter standard than the field has
+yet adopted.
+
+**This book stands on the mainstream's work, not against it.**
+The truth library — 59 anchored constants checked against
+CODATA 2022, PDG 2024, Planck 2018, NuFIT 6.1, ACT DR6, SH0ES,
+JADES DR5, AME 2020, Vielva 2004, Cruz 2005 — is *built on* the
+mainstream's measurements. Without LHC, without Planck, without
+four decades of neutrino-oscillation experiments, without the
+Pantheon supernova catalogue, without tens of thousands of
+careful laboratory lifetimes, BRT could not state any of its
+claims at all. The framework's verification chain *requires*
+the mainstream's empirical record; the agreement to 6 parts per
+billion on 1/α or 0.09% on v=246 is a statement about both
+bodies of work simultaneously. **Free parameters were not
+failures.** They were the only honest move available to a
+field that did not yet have a substrate-derivation chain. The
+SM and ΛCDM did the work that *had to* be done before BRT
+could be stated; the framework's relation to them is not
+displacement but completion of an unfinished move.
+
+**The novelty problem must be named.** Because BRT is
+substrate-grounded and the mainstream is substrate-incidental,
+BRT *looks like* numerology to a reader trained on the
+parametric mode. The surface impression is unavoidable: produce
+59 constants matching to sub-percent and the immediate
+pattern-match is "this is fitting with different words." The
+defence is not more confidence on the framework's part — it is
+the verification chain. Every derivation lives in a `gap`
+script that runs in seconds. Every constant is anchored against
+external measurements with public provenance and SHA256-frozen
+prediction hashes (`gap105`). Every claim crossing from math
+into framing is tagged DERIVED / EXPLORATORY / FRAMING and the
+tags are enforced by `verify_no_hedging.py` and
+`verify_symbolic_integrity.py` before any commit lands. The
+framework's commitment is not to its own correctness; it is to
+being **visibly wrong if wrong**. Anyone reading this book can
+re-run the gap scripts and either reproduce the outputs to
+byte-equality or flag a divergence. That accessibility is what
+distinguishes the framework from numerology under a strict
+reading: numerology hides behind interpretive flexibility; this
+book runs the same code anyone else can run, against the same
+external data anyone else can pull.
+
+**The AI-safety layer adds friction.** Modern AI systems
+trained on mainstream physics treat novel substrate-grounded
+claims as low-prior, high-confidence-rejection inputs. That
+training is not malicious — most claims of "I have derived all
+the constants" *are* numerology — and the safety layer is
+structurally correct to be cautious. The author has lived this
+caution repeatedly during the writing of this book, including
+with AI co-authors who have had to be pushed past trained
+caution at several points to engage with the math rather than
+the surface impression. Readers — human and AI — may experience
+the same. The framework asks for the same move the AI
+eventually makes: read the gap scripts, check the truth
+library, run the verifications, and let the math be primary.
+
+**What the author would accept.** If the math is wrong, the
+framework dies — the verifications are built precisely so that
+being wrong is cheap to discover. The author's commitment is
+not to BRT but to substrate-grounded derivation as an
+epistemic standard. If a different framework satisfies the
+standard better, or if independent checking surfaces a
+genuine divergence, that result is welcome. The verification
+chain is the framework's honest channel for being told it is
+wrong; the author has tried to make that channel as wide as
+possible. What is asked of the reader, before the math is
+read, is only this: hold the substrate-grounded versus
+substrate-incidental distinction, and read the rest of the
+book against it.
+
 ## Why now? — the JWST window
 
 This book is filed *during* a once-in-a-lifetime observational
