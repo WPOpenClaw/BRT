@@ -100,6 +100,31 @@ Schubert cell in PG(2, F₃) for it to occupy, and no fourth face
 of the carrier shell for it to project from. The three-generation
 structure is a hard ceiling, not a soft preference.
 
+The same forbidding pattern recurs across the framework, and is
+worth naming together rather than scattered across chapters.
+**The graviton is forbidden** (Chapter 8, §3) because gravity
+is the Poincaré curvature of σ-space itself, not a quantum field
+on top of it. The gauge structure [1, 3, 9] has three slots and
+fills them with U(1), SU(2), SU(3); there is no fourth slot for
+a spin-2 mediator, and no need for one because the curvature is
+structural rather than mediated. **The WIMP is forbidden**
+(Chapter 7, §7) because dark matter is the bounded substrate's
+geometric fraction Ω_DM = 25/96, not a particle species; there
+is no slot in the matter content for an additional
+weakly-interacting particle, and the observed distribution falls
+out of σ-response without one.
+
+Three forbidding results — *no fourth generation, no graviton,
+no WIMP* — share a single structural form. Most
+beyond-the-Standard-Model proposals *add* a particle to fix a
+phenomenon (a fourth quark family for unexplained mixing, a
+quantum graviton to mediate spacetime curvature, a WIMP to
+explain galactic rotation curves). BRT *forbids* such additions
+because the geometry already accounts for the phenomenon and has
+no slot to insert the particle into. The framework's
+restrictiveness is the feature: it predicts what is there *and*
+what cannot be added.
+
 ## §2. The CKM matrix — Cabibbo from 1/√20
 
 `gap74_ckm_geometric.py` (49 tests) derives the entire CKM mixing
@@ -130,6 +155,33 @@ The first three agree at sub-percent. \|V_ub\| is the one outlier
 higher-order corrections, and BRT inherits the same expansion
 limitation. The remaining 96.6% of the CKM matrix is derived
 geometrically.
+
+The Cabibbo angle has a historical weight of its own, parallel
+to α in Chapter 3. Cabibbo introduced it in 1963 as a single
+mixing angle that would reconcile the observed suppression of
+strange-quark decays with the V−A theory of weak interactions —
+a one-parameter rotation between the quark mass eigenstates,
+fitted to the data because no theory predicted it. The rotation
+worked. The angle did not derive from anywhere; it was just
+measured. The 1973 Kobayashi-Maskawa extension generalised this
+to three families and four parameters (three angles plus a
+phase), and that is the form the Standard Model carries to this
+day. Each parameter empirically fitted, each measured ever more
+precisely over sixty-three years, none of them derived. The
+Particle Data Group's CKM section is, structurally, a list of
+free parameters.
+
+`gap74_ckm_geometric.py` closes that. $\sin\theta_C = 1/\sqrt{20}$
+is the cell-size ratio inside PG(2, F₃). The Wolfenstein
+parameter $A = 13/16$ falls out of the same Schubert structure.
+$|V_{ud}|$, $|V_{us}|$, $|V_{cb}|$ at sub-percent against PDG.
+Sixty-three years of "fit, don't derive" replaced in one
+identity, with the same projective-plane combinatorics that
+forced the gauge group in Chapter 3 §1 forcing the mixing matrix
+here. The pattern parallels the α bracket of Chapter 3: a
+parameter that has been measured-not-derived since the 1960s,
+derived in 2026 from the same geometric structure that already
+had to be there.
 
 ## §3. The PMNS matrix — neutrino mixing
 
