@@ -86,6 +86,21 @@ math actually says. Don't repeat the drift.
 - Run `python scripts/verify_symbolic_integrity.py` before committing
 - Run `python -m ruff check <file>` after every Python file edit
 - If SOURCE_OF_TRUTH.md contradicts anything else, SOT is correct
+- When editing files under `books/` or `docs/`, run
+  `python scripts/proofread_book.py --book <book> --quiet` before
+  committing — the script is the framework's *1/16 helper* for
+  cross-references, gap-script citations, figure callouts, math
+  delimiter balance, and hedge-language drift in DERIVED prose.
+  Examples:
+  - Edited a chapter in `books/book3/final/`:
+    `python scripts/proofread_book.py --book book3/final --quiet`
+  - Edited `books/book2/PROOFREAD_REPORT.md` itself or
+    `docs/OPEN_THREADS.md`: re-run the relevant book's report so
+    the markdown report committed alongside the change reflects
+    the post-edit state.
+  - Re-generate the committed report with `--markdown
+    books/<book>/PROOFREAD_REPORT.md` so the repo's snapshot stays
+    current with the manuscript state.
 
 ## Operational rules:
 1. Do not hedge inside derived chains. tanh is UNIQUE (up to scale; c=1 by rapidity), Poincaré is UNIQUE (proven).
