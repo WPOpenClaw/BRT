@@ -108,6 +108,50 @@ One identity. Seven domains. Eight more in the chapters ahead.
 > $\mathrm{sech}^2(\sigma)$ (gradient part). Together they fill
 > to exactly 1 at every $\sigma$. The emergence threshold
 > $\sigma^* = \ln 3$ is marked.*
+
+The historical sweep is worth naming. Calculus was invented by
+Newton (1665, fluxions) and Leibniz (1675, differential notation)
+for a single descriptive purpose: rate of change of a body under
+force. Newton applied it to **one physical structure** — gravity —
+and produced the *Principia*. For the next two centuries calculus
+remained bound to that descriptive mode: pick one phenomenon
+(electromagnetism, fluid flow, heat conduction, thermodynamics),
+write its equations, take derivatives, solve. One physical
+structure per derivation chain.
+
+Einstein bounded this calculus once, in special relativity (1905):
+no body can reach the speed of light, $|v| < c$. The bound was
+implemented by reparametrising velocity as $v/c = \tanh(\eta)$,
+where $\eta$ is rapidity. The Lorentz factor's derivative
+is $\mathrm{sech}^2$, and the identity $\tanh^2(\eta) +
+\mathrm{sech}^2(\eta) = 1$ closes the kinematics. Special
+relativity is, in this sense, the first physics in which the
+bounded oscillator identity appeared at the kernel of a
+fundamental equation — and Einstein bounded exactly one
+quantity (velocity) in exactly one regime (inertial motion).
+The same Pythagorean identity in its trigonometric form,
+$\sin^2 + \cos^2 = 1$, had described circular rotation since
+antiquity; tanh and sech² are simply the hyperbolic rotation
+that takes the bound from "between $-1$ and $1$ trigonometrically"
+to "asymptotically toward $\pm 1$ but never reaching".
+
+BRT's claim is the generalisation of this move. The bounded
+oscillator identity is not specific to relativistic motion. It
+is the Pythagorean theorem of *any* bounded process — *any*
+substrate, *any* domain. Newton applied calculus to one
+structure (gravity). Einstein bounded one parameter (velocity).
+**BRT applies the same calculus, with the same bound, to many
+structures simultaneously.** The remainder of this book is the
+case-by-case demonstration: each chapter takes one physical
+regime — gauge couplings (ch03), particle masses (ch04), the
+observer (ch05), the EM-mass transition (ch06), cosmology (ch07),
+the QM-GR bridge (ch08), high-redshift galaxies (ch09), iron and
+life (ch10), and so on — and shows the same $\tanh^2 +
+\mathrm{sech}^2 = 1$ operating with a different $\sigma$. Same
+calculus Newton invented, same bound Einstein discovered, same
+substrate-independent mathematics, applied not to one phenomenon
+in nature but to fifteen.
+
 The identity does not care which substrate it runs on because the
 mathematics does not change.
 
