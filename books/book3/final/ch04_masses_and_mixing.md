@@ -417,6 +417,77 @@ The top quark mass:
 >
 > 0.7% off — within MS-bar to pole-mass conversion ambiguity.
 
+The historical chain BRT closes here is shorter than α's but
+not less consequential.
+
+- **1964.** Brout & Englert; Higgs; Guralnik, Hagen, Kibble.
+  Three groups independently propose the spontaneous-symmetry-
+  breaking mechanism. The Higgs *field* is hypothesised; its
+  vacuum expectation value *v* is a free parameter.
+- **1967–1968.** Weinberg, then Salam, incorporate the
+  mechanism into the electroweak theory. *v* stays free.
+- **1970s–2012.** Forty-five years of expectation. The Higgs
+  boson mass is bracketed by consistency arguments at
+  $80\;\mathrm{GeV} \le m_h \le 1\;\mathrm{TeV}$, but no theory
+  fixes the value within that range. Direct-search programmes
+  at LEP and the Tevatron return null results.
+- **2012-07-04.** ATLAS and CMS at the LHC announce a 125 GeV
+  boson consistent with the Standard Model Higgs.
+  *v* = 246 GeV is measured directly rather than inferred.
+  **Still measured, not derived.**
+- **2013.** Englert and Higgs receive the Nobel Prize. Brout,
+  who had collaborated with Englert on the original 1964
+  paper, had died in 2011.
+- **2026 / `gap44` here, `gap201` / Chapter 14 §1.** The free
+  parameter ceases being free. *v* = 246 derives twice: once
+  from d=4 Pascal combinatorics (the matter-side path above),
+  once from the d=7 observer-shell NV structure
+  ($v = 2 \cdot (2^7 - 1) - 2^3 = 246$). 0.09% to PDG on both
+  paths.
+
+What distinguishes the Higgs case from the α and Cabibbo
+brackets is *what kind* of over-determination it is. Those
+derive a free parameter via one geometric path that replaces
+an empirical fit. Here BRT derives the same integer *twice*,
+and the two paths cross the d=4 / d=7 boundary: one anchored
+in the matter spectrum (the masses that have to populate the
+gauge group), one anchored in the observer's accessible-state
+count (the d=7 NV hierarchy that has to close at the right
+scale). The framework is over-determined at this point — the
+geometry gives more constraints than the Standard Model has
+free parameters to satisfy, and the constraints all converge
+on 246.
+
+The interpretive reading is FRAMING, not DERIVED, but the
+over-determination invites it explicitly. The Higgs field
+gives mass to *all* matter — including the matter the
+observer is made of. With *v* = 246 forced from the matter
+side *and* from the observer side, the natural reading is
+structural rather than coincidental: the same field that gives
+stuff its mass gives the observer the substrate it needs to
+observe with. For *v* = 246 specifically, the σ-field derives
+to exactly two endpoints — **the place** (the matter spectrum
+populating d=4) and **the observer** (the accessible-state
+count at d=7) — and observation occurs precisely because the
+two endpoints lock at a single integer. Matter and observer
+are not separate kinds of thing watching each other across a
+gap; they are two faces of the same field, locked at the same
+scale by the same vacuum expectation value. Both are required
+for observation to occur; neither can be witnessed coherently
+without the other; the locking value is 246 GeV.
+
+Operationally, this is the link from EM to mass, named
+structurally rather than narratively. Above *v* = 246 the
+photon is massless and EM is unbroken; below it, particles
+acquire mass and EM separates out as one of the three gauge
+sectors. The value that breaks the symmetry on the matter
+side closes the hierarchy on the observer side. The field
+that creates matter is the field that creates the observer
+that observes the matter, and 246 GeV is the value at which
+the two sides are required to agree. Chapter 6 develops the
+operational EM→mass transition; Chapter 14 develops the
+observer.
+
 ## §8. How to verify this chapter
 
 ```
