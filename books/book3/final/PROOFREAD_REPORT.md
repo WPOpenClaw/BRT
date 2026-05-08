@@ -1,6 +1,6 @@
 # Book Proofread Sanity Check Report
 
-**Generated:** 2026-05-08T17:50:51+00:00
+**Generated:** 2026-05-08T23:34:14+00:00
 
 **Books scanned:**
 
@@ -12,19 +12,18 @@
 
 | Level | Count |
 |---|---|
-| FAIL | 4 |
-| WARN | 9 |
+| FAIL | 3 |
+| WARN | 13 |
 | INFO | 7 |
-| **Total** | **20** |
+| **Total** | **23** |
 
 ## Section A — Cross-references (Chapter X §Y)
 
-**Status:** ✗ FAIL  (3 findings)
+**Status:** ✗ FAIL  (2 findings)
 
 | Level | File | Line | Issue |
 |---|---|---|---|
 | FAIL | `books/book3/final/ch14_the_observer.md` | 472 | Section reference 'Chapter 8 §8.5' — chapter exists but §8.5 does not (available: ['0', '1', '2', '3', '4', '5', '6', '7', '8']) |
-| FAIL | `books/book3/final/ch15_from_em_to_me.md` | 390 | Section reference 'Chapter 6 §4.5' — chapter exists but §4.5 does not (available: ['1', '2', '3', '4', '5', '6', '7']) |
 | FAIL | `books/book3/final/ch15_from_em_to_me.md` | 439 | Section reference 'Chapter 10 §7.5' — chapter exists but §7.5 does not (available: ['1', '2', '3', '4', '5', '5.5', '6', '7', '8', '9']) |
 
 ## Section B — Gap-script citations
@@ -57,13 +56,17 @@ _No findings._
 
 ## Section F — Hedge scan (books/ override — final pass)
 
-**Status:** ! WARN  (8 findings)
+**Status:** ! WARN  (12 findings)
 
 | Level | File | Line | Issue |
 |---|---|---|---|
 | WARN | `books/book3/final/ch05_the_person_with_the_ruler.md` | 246 | speculation language in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book3/final/ch05_the_person_with_the_ruler.md` | 583 | 'appears to' (use 'is' for derived results) in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book3/final/ch05_the_person_with_the_ruler.md` | 641 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book3/final/ch06_pure_energy.md` | 571 | 'possibly' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book3/final/ch06_pure_energy.md` | 572 | 'possibly' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book3/final/ch06_pure_energy.md` | 574 | 'possibly' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book3/final/ch06_pure_energy.md` | 608 | 'perhaps' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book3/final/ch09_the_little_red_dots.md` | 386 | 'perhaps' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book3/final/ch11_experiments.md` | 212 | 'appears to' (use 'is' for derived results) in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book3/final/ch13_hawking_radiation.md` | 17 | 'seems to' (use 'is') in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
@@ -84,7 +87,7 @@ _No findings._
 |---|---|---|---|
 | INFO | `books/book3/final/ch04_masses_and_mixing.md` | 166 | Historical claim for review: 1973 — Kobayashi-Maskawa |
 | INFO | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 199 | Historical claim for review: 2011 — Nobel Prize |
-| INFO | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 716 | Historical claim for review: 1617 — SNe |
+| INFO | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 855 | Historical claim for review: 1617 — SNe |
 | INFO | `books/book3/final/ch11_experiments.md` | 266 | Historical claim for review: 2026 — Cold Spot |
 | INFO | `books/book3/final/ch15_from_em_to_me.md` | 117 | Historical claim for review: 2018 — TT |
 | INFO | `books/book3/final/ch15_from_em_to_me.md` | 398 | Historical claim for review: 2018 — TT |
