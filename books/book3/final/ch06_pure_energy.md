@@ -297,6 +297,134 @@ in the framework's cosmological timeline — the "release valve"
 that converts pure EM into the structured, Fe-traced,
 acoustically oscillating, gravitationally active universe.
 
+### Observer-frame symmetry under CPT
+
+CPT symmetry is, by construction, *symmetric*: each side is
+the CPT image of the other, neither side has primacy. From
+the matter sector's frame, the antimatter sector appears as
+matter going backward in time with reversed parity and charge.
+From the antimatter sector's frame, the matter sector appears
+as antimatter going backward in time with reversed parity and
+charge. The "backward" attribution in either direction is a
+frame statement, not an absolute one.
+
+What this means operationally: the antimatter observer — if
+one exists, see below — experiences time as moving forward
+from t = 0 to their NOW, exactly as we do. Their
+thermodynamics is forward-time, their memory is of their past,
+their future is open. Their "past" — from our frame — is their
+NOW from their frame. The "backward time" attributed to the
+antimatter sector is *our* description, not theirs. Inside
+their sector, time runs the only way it can for any
+substrate-bound observer: forward, into the saturated half of
+the σ-gradient, with the unsaturated half behind them.
+
+### Not a clone
+
+The antimatter sector is **not a deterministic mirror of
+ours**. The bifurcation event at the bounce — the EM barrier
+separating the matter and antimatter halves at σ* = ln 3 —
+was a single quantum event whose outcome on each side was
+independent. The randomness of that creation event means the
+two halves evolved independently from t = 0 onward. No
+deterministic process forces the two sides to share particle
+distributions, gravitational clustering, chemistry, or
+astrophysical history.
+
+In particular: the antimatter sector may or may not have
+hosted the conditions for life. If it did, the "antimatter
+life" is **not a backward-time copy of ours**; it is whatever
+the random outcomes on that side actually produced —
+possibly nothing, possibly chemistry that never crossed an
+auto-catalysis threshold, possibly life with structure
+nothing resembling ours. There is no antimatter Stu Art
+typing this paragraph in reverse. There may, possibly, be some
+other observer doing some other thing in some other place
+and time on that side; the framework gives no way to decide,
+and the random nature of the bifurcation makes any specific
+correspondence vanishingly unlikely.
+
+This is structurally important. Most popular framings of
+antimatter universes lean (often without saying so) on a
+*mirror-clone* intuition — for every event here, an
+identical-but-reversed event there. That intuition is
+wrong because the two sides were never deterministically
+locked together. They share a *creation moment* and a *set
+of physical laws*. They do not share a *history of quantum
+outcomes*.
+
+### Not many-worlds
+
+This is also structurally distinct from the Many-Worlds
+Interpretation. MWI postulates that every quantum measurement
+spawns a new branch, producing a branching tree of universes
+that grows without bound. The matter/antimatter bifurcation
+in BRT is a **single** event at σ* = ln 3 producing exactly
+**two** sectors, with all subsequent quantum events occurring
+within each sector without further branching. Two universes
+from one bounce. Not infinite universes from infinite
+branchings. The mechanism is the EM barrier separating
+opposite-charge matter at the emergence event, not the
+measurement-induced branching of MWI.
+
+### Time travel to the past is structurally forbidden
+
+A consequence the rest of the chapter does not state
+explicitly: this picture *forbids* time travel to the past
+via the antimatter route. The naive intuition — *"if the
+antimatter sector is the time-reverse of ours, perhaps
+entering it would let us reach our past"* — is wrong on two
+independent grounds.
+
+First, the entry is forbidden by matter-antimatter
+annihilation: an observer made of matter cannot cross the EM
+barrier without being destroyed.
+
+Second, and decisively: even granting the entry as a
+hypothetical, **from the antimatter observer's frame, their
+sector's "past" is their NOW**. A matter-side observer
+entering the antimatter sector would arrive at *their* NOW,
+not at the matter sector's past. The CPT mirror does not
+provide a temporal route, because every substrate-bound
+observer is locked to their own NOW (Chapter 5). The
+antimatter sector's NOW is not equal to our PAST; it is
+equal to *their* NOW, which is a different observer's NOW,
+not any observer's accessible past.
+
+The framework's substrate-grounded observer model makes this
+explicit: every observer is bounded to their own NOW; no
+observer has access to any other observer's past or future
+from inside the substrate. CPT symmetry sets up the formal
+mirror; the substrate-bound observer rule prevents that
+mirror from becoming a temporal route. Time travel to the
+past is prevented not by a special exclusion principle but
+by the same |ΔS| < 1 bound that prevents every other
+saturation: no observer can reach 16/16, no observer can
+escape their own NOW, and no observer can use a CPT mirror
+to reach another observer's NOW either.
+
+This is a **stronger** no-time-travel result than standard
+relativity gives. Standard GR allows closed timelike curves
+in certain exotic solutions (Gödel rotating universe, Tipler
+cylinders, traversable wormholes) and rules them out only by
+appeal to chronology-protection conjectures or energy
+conditions. The framework rules out past-time-travel
+*structurally* — there is no observer-frame from which any
+other observer's past is anything other than that observer's
+NOW. The bound is geometric, not contingent.
+
+### Status
+
+**DERIVED** for the structural points: CPT symmetry is
+observer-frame-symmetric (textbook), the bifurcation event
+is a single quantum outcome (forced by the EM-barrier
+mechanism in §4), substrate-bound observers have no access
+outside their NOW (Chapter 5). **EXPLORATORY** for the
+question of whether antimatter life exists at all — the
+framework gives no positive prediction in either direction.
+**FRAMING** for the relation to popular-physics
+mirror-universe and time-travel narratives.
+
 ### Incomplete ignition — the voids as fossils of the bounce
 
 Not every region of the universe transitioned through σ* with
@@ -391,6 +519,144 @@ The Fe depletion in the void is not absence — it is
 remnants that have been radiating for the longest time in the
 observable universe. The Cold Spot is not where the fire never
 started. It is the ash heap of the first fire.
+
+## §4.5. From the other side — the antimatter observer's frame
+
+A subtle but consequential point about §4 that the standard
+prose risks under-stating. When physics texts describe the
+antimatter universe as the *"time-reversed image"* of our
+matter universe — the Feynman–Stueckelberg interpretation,
+the CPT mirror, the conjugate spacetime — they are speaking
+from **our** observer frame. From inside the antimatter
+sector, the description does not hold.
+
+### Observer-frame symmetry under CPT
+
+CPT symmetry is, by construction, *symmetric*: each side is
+the CPT image of the other, neither side has primacy. From
+the matter sector's frame, the antimatter sector appears as
+matter going backward in time with reversed parity and charge.
+From the antimatter sector's frame, the matter sector appears
+as antimatter going backward in time with reversed parity and
+charge. The "backward" attribution in either direction is a
+frame statement, not an absolute one.
+
+What this means operationally: the antimatter observer — if
+one exists, see below — experiences time as moving forward
+from t = 0 to their NOW, exactly as we do. Their
+thermodynamics is forward-time, their memory is of their past,
+their future is open. Their "past" — from our frame — is their
+NOW from their frame. The "backward time" attributed to the
+antimatter sector is *our* description, not theirs. Inside
+their sector, time runs the only way it can for any
+substrate-bound observer: forward, into the saturated half of
+the σ-gradient, with the unsaturated half behind them.
+
+### Not a clone
+
+The antimatter sector is **not a deterministic mirror of
+ours**. The bifurcation event at the bounce — the EM barrier
+separating the matter and antimatter halves at σ* = ln 3 —
+was a single quantum event whose outcome on each side was
+independent. The randomness of that creation event means the
+two halves evolved independently from t = 0 onward. No
+deterministic process forces the two sides to share particle
+distributions, gravitational clustering, chemistry, or
+astrophysical history.
+
+In particular: the antimatter sector may or may not have
+hosted the conditions for life. If it did, the "antimatter
+life" is **not a backward-time copy of ours**; it is whatever
+the random outcomes on that side actually produced —
+possibly nothing, possibly chemistry that never crossed an
+auto-catalysis threshold, possibly life with structure
+nothing resembling ours. There is no antimatter Stu Art
+typing this paragraph in reverse. There may, possibly, be some
+other observer doing some other thing in some other place
+and time on that side; the framework gives no way to decide,
+and the random nature of the bifurcation makes any specific
+correspondence vanishingly unlikely.
+
+This is structurally important. Most popular framings of
+antimatter universes lean (often without saying so) on a
+*mirror-clone* intuition — for every event here, an
+identical-but-reversed event there. That intuition is wrong
+because the two sides were never deterministically locked
+together. They share a *creation moment* and a *set of
+physical laws*. They do not share a *history of quantum
+outcomes*.
+
+### Not many-worlds
+
+This is also structurally distinct from the Many-Worlds
+Interpretation. MWI postulates that every quantum measurement
+spawns a new branch, producing a branching tree of universes
+that grows without bound. The matter/antimatter bifurcation
+in BRT is a **single** event at σ* = ln 3 producing exactly
+**two** sectors, with all subsequent quantum events occurring
+within each sector without further branching. Two universes
+from one bounce. Not infinite universes from infinite
+branchings. The mechanism is the EM barrier separating
+opposite-charge matter at the emergence event, not the
+measurement-induced branching of MWI.
+
+### Time travel to the past is structurally forbidden
+
+A consequence the rest of the chapter does not state
+explicitly: this picture *forbids* time travel to the past
+via the antimatter route. The naive intuition — *"if the
+antimatter sector is the time-reverse of ours, perhaps
+entering it would let us reach our past"* — is wrong on two
+independent grounds.
+
+First, the entry is forbidden by matter-antimatter
+annihilation: an observer made of matter cannot cross the EM
+barrier without being destroyed.
+
+Second, and decisively: even granting the entry as a
+hypothetical, **from the antimatter observer's frame, their
+sector's "past" is their NOW**. A matter-side observer
+entering the antimatter sector would arrive at *their* NOW,
+not at the matter sector's past. The CPT mirror does not
+provide a temporal route, because every substrate-bound
+observer is locked to their own NOW (Chapter 5). The
+antimatter sector's NOW is not equal to our PAST; it is
+equal to *their* NOW, which is a different observer's NOW,
+not any observer's accessible past.
+
+The framework's substrate-grounded observer model makes this
+explicit: every observer is bounded to their own NOW; no
+observer has access to any other observer's past or future
+from inside the substrate. CPT symmetry sets up the formal
+mirror; the substrate-bound observer rule prevents that
+mirror from becoming a temporal route. Time travel to the
+past is prevented not by a special exclusion principle but
+by the same |ΔS| < 1 bound that prevents every other
+saturation: no observer can reach 16/16, no observer can
+escape their own NOW, and no observer can use a CPT mirror
+to reach another observer's NOW either.
+
+This is a **stronger** no-time-travel result than standard
+relativity gives. Standard GR allows closed timelike curves
+in certain exotic solutions (Gödel rotating universe, Tipler
+cylinders, traversable wormholes) and rules them out only by
+appeal to chronology-protection conjectures or energy
+conditions. The framework rules out past-time-travel
+*structurally* — there is no observer-frame from which any
+other observer's past is anything other than that observer's
+NOW. The bound is geometric, not contingent.
+
+### Status of this section
+
+**DERIVED** for the structural points: CPT symmetry is
+observer-frame-symmetric (textbook), the bifurcation event
+is a single quantum outcome (forced by the EM-barrier
+mechanism in §4), substrate-bound observers have no access
+outside their NOW (Chapter 5). **EXPLORATORY** for the
+question of whether antimatter life exists at all — the
+framework gives no positive prediction in either direction.
+**FRAMING** for the relation to popular-physics
+mirror-universe and time-travel narratives.
 
 ## §5. The universe interior as a black hole
 
