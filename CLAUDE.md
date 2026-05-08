@@ -333,6 +333,7 @@ Detailed rules in `.claude/rules/` (path-scoped, loaded on demand):
 
     pip install numpy                                # FIRST on fresh session
     python scripts/verify_symbolic_integrity.py      # <1s — RUN BEFORE COMMITTING
+    python scripts/proofread_book.py --book book3/final --quiet  # books/docs edits — RUN BEFORE COMMITTING
     python scripts/run_pipeline.py --tier quick      # ~8s — fast subset
     python scripts/run_pipeline.py --tier light      # ~50 min (255 scripts)
     python scripts/run_pipeline.py --tier light --chunk 20 --resume  # chunked
