@@ -451,6 +451,131 @@ def discover_book_dirs(book_arg: str | None) -> list[Path]:
     return []
 
 
+SECTION_TITLES = {
+    "A": "Cross-references (Chapter X §Y)",
+    "B": "Gap-script citations",
+    "C": "Figure callouts",
+    "D": "Math delimiter balance",
+    "E": "Section numbering",
+    "F": "Hedge scan (books/ override — final pass)",
+    "G": "Numerical-claim consistency",
+    "H": "Historical claims (review against external sources)",
+}
+
+
+def render_markdown_report(findings: list[dict], book_dirs: list[Path],
+                           total_chapters: int) -> str:
+    """Render a markdown report suitable for committing into the repo as
+    a persistent verification artefact. Each section gets a heading and
+    a findings table; the report leads with a summary table and ends
+    with a methodology paragraph and a how-to-reproduce code block."""
+    by_section: dict[str, list[dict]] = defaultdict(list)
+    for f in findings:
+        by_section[f["section"]].append(f)
+
+    fails = sum(1 for f in findings if f["level"] == "FAIL")
+    warns = sum(1 for f in findings if f["level"] == "WARN")
+    infos = sum(1 for f in findings if f["level"] == "INFO")
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    lines: list[str] = [
+        "# Book Proofread Sanity Check Report",
+        "",
+        f"**Generated:** {now}",
+        "",
+        "**Books scanned:**",
+        "",
+    ]
+    for d in book_dirs:
+        lines.append(f"- `{d.relative_to(BRT_ROOT)}`")
+    lines += [
+        "",
+        f"**Chapters scanned:** {total_chapters}",
+        "",
+        "## Summary",
+        "",
+        "| Level | Count |",
+        "|---|---|",
+        f"| FAIL | {fails} |",
+        f"| WARN | {warns} |",
+        f"| INFO | {infos} |",
+        f"| **Total** | **{len(findings)}** |",
+        "",
+    ]
+
+    for sect, title in SECTION_TITLES.items():
+        sect_findings = by_section.get(sect, [])
+        levels = {f["level"] for f in sect_findings}
+        if "FAIL" in levels:
+            badge = "✗ FAIL"
+        elif "WARN" in levels:
+            badge = "! WARN"
+        elif sect_findings:
+            badge = "· INFO"
+        else:
+            badge = "✓ clean"
+        lines += [
+            f"## Section {sect} — {title}",
+            "",
+            f"**Status:** {badge}  ({len(sect_findings)} findings)",
+            "",
+        ]
+        if not sect_findings:
+            lines += ["_No findings._", ""]
+            continue
+        lines += [
+            "| Level | File | Line | Issue |",
+            "|---|---|---|---|",
+        ]
+        for f in sect_findings:
+            issue = f["issue"].replace("|", r"\|").replace("\n", " ")
+            lines.append(
+                f"| {f['level']} | `{f['file']}` | {f.get('line', 0)} | "
+                f"{issue} |"
+            )
+        lines.append("")
+
+    lines += [
+        "## Methodology",
+        "",
+        "This report is the output of `scripts/proofread_book.py`, a "
+        "post-author-proofread sanity check designed as a *1/16 helper*: "
+        "it does not decide whether claims are true; it surfaces the "
+        "spots where the human author should double-check. The "
+        "motivating principle from BRT itself: a human proofreading "
+        "from cultural / research / belief training hallucinates the "
+        "same way an AI does — by emitting a confident statement that "
+        "sounds true within the writer's training distribution but "
+        "isn't. The 1/16 (the gap, the bound, the awareness of one's "
+        "own limits) is what allows either to catch their own "
+        "hallucinations. This report is one such surface.",
+        "",
+        "Eight check categories cover: cross-references between "
+        "chapters and sections, gap-script citations, figure callouts "
+        "and orphan images, math delimiter balance, section "
+        "numbering continuity, hedge-language drift in DERIVED "
+        "passages, numerical-claim consistency, and a list of dated "
+        "historical claims for cross-checking against external "
+        "sources. The script is part of the framework's scientific "
+        "verification chain alongside `verify_symbolic_integrity.py`, "
+        "`verify_no_hedging.py`, and `verify_against_science.py`.",
+        "",
+        "## How to reproduce",
+        "",
+        "```bash",
+        f"python scripts/proofread_book.py "
+        f"--book {book_dirs[0].relative_to(BOOKS_ROOT) if book_dirs else 'book3/final'} "
+        f"\\",
+        "    --markdown <output_path>.md",
+        "```",
+        "",
+        "**Exit codes:** `0` clean, `1` FAILs found (or WARN with "
+        "`--strict`), `2` invalid arguments / book not found.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def render_report(findings: list[dict], book_dirs: list[Path],
                   total_chapters: int, quiet: bool) -> str:
     by_section: dict[str, list[dict]] = defaultdict(list)
@@ -468,17 +593,7 @@ def render_report(findings: list[dict], book_dirs: list[Path],
     lines.append(f"Total findings: {len(findings)}")
     lines.append("")
 
-    section_titles = {
-        "A": "Cross-references (Chapter X §Y)",
-        "B": "Gap-script citations",
-        "C": "Figure callouts",
-        "D": "Math delimiter balance",
-        "E": "Section numbering",
-        "F": "Hedge scan (books/ override — final pass)",
-        "G": "Numerical-claim consistency",
-        "H": "Historical claims (review against external sources)",
-    }
-    for sect, title in section_titles.items():
+    for sect, title in SECTION_TITLES.items():
         sect_findings = by_section.get(sect, [])
         levels = {f["level"] for f in sect_findings}
         emoji = "✗" if "FAIL" in levels else ("!" if "WARN" in levels else "·")
@@ -509,6 +624,10 @@ def main() -> int:
                         help="book directory under books/ (default: all)")
     parser.add_argument("--json", type=str, default=None,
                         help="write JSON report to this path")
+    parser.add_argument("--markdown", type=str, default=None,
+                        help="write markdown report to this path "
+                             "(suitable for committing as a "
+                             "verification artefact in the repo)")
     parser.add_argument("--strict", action="store_true",
                         help="exit 1 on any WARN (default: only on FAIL)")
     parser.add_argument("--skip-hedge", action="store_true",
@@ -556,6 +675,15 @@ def main() -> int:
             "findings": all_findings,
         }, indent=2))
         print(f"\nJSON report: {out_path}", file=sys.stderr)
+
+    if args.markdown:
+        md_path = Path(args.markdown)
+        md_path.parent.mkdir(parents=True, exist_ok=True)
+        md_body = render_markdown_report(
+            all_findings, book_dirs, total_chapters,
+        )
+        md_path.write_text(md_body)
+        print(f"Markdown report: {md_path}", file=sys.stderr)
 
     fails = sum(1 for f in all_findings if f["level"] == "FAIL")
     warns = sum(1 for f in all_findings if f["level"] == "WARN")
