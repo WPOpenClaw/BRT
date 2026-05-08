@@ -156,6 +156,9 @@ ALLOWLIST = [
     ("gap48e_seti_habcat_crossmatch.py", '"caveat"'),
     # verify_no_hedging.py itself (this file)
     ("verify_no_hedging.py", ""),
+    # proofread_book.py also defines hedge-pattern regexes for the
+    # final-pass hedge scan (Section F); same self-reference issue
+    ("proofread_book.py", ""),
     # Test files that test for hedging
     ("test_mstar_propagator.py", ""),
     # Note: AI_ORIGIN, NEW_SESSION_PROMPT, MULTI_AGENT_RESEARCH_OS,
@@ -460,6 +463,7 @@ def check_closed_problems(filepath: Path, text: str) -> list[dict]:
             findings.append({
                 "file": str(filepath),
                 "line": line_no,
+                "level": "ERROR",
                 "snippet": line_text.strip()[:140],
                 "match": (
                     f"closed-problem '{entry['name']}' framed as "
@@ -753,9 +757,14 @@ def main():
                 marker = "ERROR" if f["level"] == "ERROR" else "WARN "
                 pass_label = f" [pass {f.get('pass', '?')}]"
                 print(f"\n  [{marker}] {f['file']}:{f['line']}{pass_label}")
-                print(f"          Status: {f['status']}")
-                print(f"          Pattern: {f['pattern']}")
-                print(f"          Text: {f['text']}")
+                if f.get("category") == "closed-problem":
+                    print(f"          Match: {f.get('match', '')}")
+                    print(f"          Description: {f.get('description', '')}")
+                    print(f"          Snippet: {f.get('snippet', '')}")
+                else:
+                    print(f"          Status: {f.get('status', '?')}")
+                    print(f"          Pattern: {f.get('pattern', '')}")
+                    print(f"          Text: {f.get('text', '')}")
 
                 if args.fix:
                     _show_fix_suggestion(f)
