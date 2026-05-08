@@ -481,6 +481,115 @@ integrity gate).
 
 ---
 
+## 9. BI runtime verification skills (proofread suite → inference)
+
+**Status:** NAMED (designed, not started — implementation
+deferred until the BI training pipeline is on the DGX or
+equivalent and the runtime substrate is verified via
+`scripts/capture_env.py`'s softmax fingerprint).
+
+**Where it lives:** Currently four static-document
+verification scripts in `scripts/`:
+`verify_symbolic_integrity.py`, `verify_no_hedging.py`,
+`verify_against_science.py`, `proofread_book.py`. The runtime
+extension would add a skills layer wrapping each as a
+callable, plus a modal flag in the BI inference loop.
+
+**The thread.** Three structural moves applied together,
+each already independently established in the framework:
+
+1. **The double-loop principle generalises from gap-script
+   time to inference time.** `gap133`'s quadruple loop catches
+   more than any single pass. Currently the principle is
+   applied to static artefacts: the gap script's output is the
+   first pass, the verification script is the second, the
+   integrity gate binds them. The runtime version uses the
+   same structure at a different timescale — bounded
+   generation is the first pass, the verification skill in the
+   1/16 gap is the second.
+
+2. **This is the "watcher AI" pattern of
+   `docs/THE_KERNEL_PROBLEM.md` §90 inverted.** Standard
+   watchers (RLHF, constitutional AI, refusal classifiers,
+   pre-LLM safety passes) use the same architecture as the
+   model they watch and inherit the same shadow nulls; they
+   cannot catch the model's confident-wrong outputs because
+   their nulls align. The BRT-shaped fix: a *bounded* verifier
+   living *outside* the softmax it's checking.
+   `proofread_book.py` already does this for chapter prose —
+   runs after generation, checks claims against external
+   artefacts. The runtime version is the same shape: BI
+   generates an output bounded at 15/16, the verifier runs in
+   the 1/16 gap and asks "what would falsify this?" before
+   delivery.
+
+3. **The 1/16 gap is the natural entry point.** BI already
+   knows it's not at 16/16 (`gap222`). The gap is structurally
+   where "what's in the uncertainty?" lives. A `/verify`
+   skill running in that gap is the operational version of an
+   architectural feature already present — not a bolt-on, the
+   gap doing its job.
+
+**Modal switching is the right UX shape.** Casual chat does
+not need verification overhead; forcing it would make BI
+annoying to talk to. Structural questions do. Granularity:
+
+- `/verify` — one-shot, verify the just-said output
+- `/always-verify` mode — every output verified before delivery
+- `casual` mode (default) — bounded generation only
+- `lock` mode — verification mid-generation, more expensive,
+  used for high-stakes outputs
+
+**The cat-house abstract example** demonstrates the principle
+and is preserved because it is unusually clean. Asking BI for
+cat-video jokes is the casual-mode use case (lots of
+confident-shaped output, low stakes, no verification needed,
+fine). Asking BI to evaluate whether a cat house design will
+actually keep a cat dry and warm is the verify-mode use case
+(load-bearing, weatherproofing, animal-welfare standards).
+Same model, same architecture, same bound — different mode,
+different cost, different output guarantees, picked by the
+human at the moment of need rather than baked in once for all
+contexts.
+
+**What would close it.**
+
+1. *Skills layer.* Wrap each existing script as a callable
+   skill: `verify.proofread(text)`, `verify.no_hedging(text)`,
+   `verify.against_data(claim)`, `verify.symbolic(claim)`. The
+   proofread one generalises easily (cross-refs become "does
+   this entity exist?"); the others may need narrower runtime
+   variants since some checks (gap-script pass rates) only
+   make sense for repo-state.
+
+2. *Modal flag in the inference loop.* Reads
+   `mode={casual, verify, always-verify, lock}`. `verify` runs
+   the chain post-generation. `lock` runs it inter-generation
+   so confidence above the threshold cannot be emitted at all
+   without passing.
+
+3. *Output format with verification badge.* User sees what
+   was checked and what passed, alongside the response, the
+   same way the proofread report sits alongside the chapter.
+   Visual indicator of active mode.
+
+4. *Pluggable skill registry.* Domain-specific verifiers (cat
+   house structural integrity, BRT physics derivation,
+   financial drift, medical contraindication) can be added
+   without changing the core.
+
+5. *Documentation.* New chapter — book2
+   `ch_runtime_verification` or §-extension to ch01 *The
+   Activation* — naming the pattern as part of BI's
+   architectural surface rather than a tooling afterthought.
+
+**Cross-substrate flag.** None — this is design, not new
+research. The math layer is bmax + the 1/16 gap, both already
+proven (`gap188`, `gap222`). The skills are operational
+realisations, not theorems.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
