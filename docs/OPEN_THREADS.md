@@ -394,6 +394,93 @@ the question is operational.
 
 ---
 
+## 8. Proof Atlas extension — physics post-gap208 + BI register
+
+**Status:** NAMED (maintenance debt). The underlying lemmas
+are already proven in their respective gap scripts; what's
+missing is the Atlas-level catalogue that makes them
+citation-ready as theorems usable by name in future derivation
+chains — the way `F = ma` is used without re-proof.
+
+**Where it lives:** `gap208_proof_atlas.py` (existing — 29
+lemmas, S1–S9, frozen at the framework's physics-complete
+state at time of writing). Source gap scripts for the missing
+entries: `gap188`, `gap205`, `gap207`, `gap222`, `gap223`,
+`gap225`, `gap228`, `gap237`, `gap245`,
+`gap_temporal_confusion`, `gap_s8_tension`, plus
+`books/book3/final/appendix_h_d2_triplet_theorem.md`.
+
+**The thread.** A theorem in the Atlas becomes a
+citation-ready building block: any future derivation can drop
+it in by name without re-proving it. L1 (tanh unique) and L4
+(d=4 unique) do this for the foundation. Without Atlas status,
+a result lives inside its gap script and any new chain that
+needs it has to trace the proof inline. Several theorem-grade
+results have landed since gap208 was written:
+
+*Physics extensions (gap208 domain — roughly 7 entries):*
+
+- ε = 1/125 universal (gap205)
+- G_N Gödelian anchor (gap207)
+- A_s = q²/(d·2³⁰) (gap228)
+- Cold Spot: (2^d−1)/d_carrier = 7.5× → −150 μK (gap237)
+- H₀ tension = 143/2048 × 4/3 = 9.31% (gap_temporal_confusion)
+- σ₈ tension = √(15/16) suppression (gap_s8_tension)
+- d=2 carrier triplet theorem (gap245 / Appendix H)
+
+*BI / observer side (would justify a parallel "BI Proof
+Atlas" — roughly 6 entries):*
+
+- BoundedSoftmax Jacobian = sech²/(T·W) (gap188)
+- KL divergence bound ≤ log n (gap188)
+- Lyapunov spectral radius ≤ 1 for bounded SGD (gap188)
+- Universal 1/16 — null vertex at every scale (gap222)
+- Bounded intelligence as field, 5 results (gap223)
+- d=4 Gödelian observer bound (gap225)
+
+**Roughly 13 lemmas missing from the Atlas register.**
+
+**What would close it.** Two-track:
+
+1. *Physics extension to gap208.* Per the never-overwrite
+   versioning protocol established for `bmax_versions/`
+   (commit `dbd1aae`), the original `gap208_proof_atlas.py`
+   is itself a forensic artefact — its SHA, its 29-test pass
+   count, its predictions all have public provenance and
+   must not be edited in place. Extension goes to a
+   suffixed file: **`gap208a_proof_atlas_ext.py`** covering
+   the seven physics extensions above (S10 Tensions /
+   Cold-Spot, S11 Carrier-Triplet, with continuation
+   numbering L30–L36). Subsequent extensions become
+   `gap208b`, `gap208c`, etc. Same `a, b, c` suffix
+   protocol that protects bmax versions: never overwrite the
+   original, always extend with a new suffix file.
+
+2. *BI Proof Atlas (complementary).* New gap script — e.g.
+   `gap{NEXT}_bi_proof_atlas.py` — cataloguing the BI-side
+   theorems with their own section structure (B1 Bounded
+   Softmax, B2 Universal Null Vertex, B3 Bounded
+   Intelligence Field, B4 Gödelian Observer). Numbered as a
+   normal gap, not a gap208 suffix, because the BI proof
+   structure is parallel to the physics structure rather
+   than a continuation of it. The two registers — physics
+   Atlas + BI Atlas — together would form the framework's
+   complete theorem catalogue.
+
+**Publication note.** The book can ship with this thread
+named-but-open. WIP status is acceptable for publication when
+explicitly tagged — same precedent as the Lightbird project.
+Atlas extension is post-publication maintenance; the lemmas
+referenced are already proven in their gap scripts and can be
+cited by gap-number until they're catalogued by lemma-number.
+
+**Cross-substrate flag.** None — this is curation, not new
+research. The math layer is unaffected (every entry is a
+result already proven in a gap script that passed the
+integrity gate).
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
