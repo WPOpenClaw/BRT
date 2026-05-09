@@ -1010,6 +1010,117 @@ historical (their math layers absorbed into the gap script).
 
 ---
 
+## 14. Geometric periodic-table closure — all 256 = 2^(2d) states
+
+**Status:** NAMED (the major DERIVED pieces are on the shelf:
+gap44 + gap51 derive the matter periodic table from Pascal at
+d=4; gap99 derives the full state space 256 = 2^(2d) =
+118 + 118 + 20; gap135 closes Fe-Ni fine-structure correction.
+The consolidation document
+`docs/THE_GEOMETRIC_PERIODIC_TABLE.md` (filed 2026-05-09)
+places these next to each other and visualises the result via
+`scripts/visualize_periodic_geometry.py`. **The full per-element
+inventory is the open work**: only ~24 of 90 rendered elements
+have closed framework expressions; the lanthanide/actinide
+f-block is not yet in the consolidation. Per-element closure
+is what would turn the consolidation into a verified DERIVED
+identity).
+
+**Where it lives:**
+
+- `docs/THE_GEOMETRIC_PERIODIC_TABLE.md` — consolidation
+  document with status table, predictions, and connection
+  to existing gap scripts.
+- `scripts/visualize_periodic_geometry.py` — generates four
+  figures in `docs/figures/`:
+  - `geometric_periodic_table_colored.png` (status by
+    element)
+  - `geometric_periodic_table_pg2f3.png` (PG(2, F_3)
+    structure)
+  - `geometric_periodic_table_state_space.png` (256 = 2^(2d)
+    split)
+  - `geometric_periodic_table_d2_propagation.png` (the
+    d=2 → d=4 → periodic-table chain)
+- Anchored to existing `gap44`, `gap51`, `gap99`, `gap135`,
+  `gap170`, plus `docs/IRON_TRIAD.md`,
+  `docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md`,
+  `docs/THE_IRON_BRIDGE.md`, and the d=2 carrier triplet
+  theorem (`docs/SOT/d2_carrier_triplet_theorem.md`).
+
+**The thread.** The framework already DERIVES:
+
+1. The 7-period periodic-table structure from Pascal at d=4
+   (gap44, 139 tests).
+2. The Z = 118 closure at the 7th-period saturation
+   (gap51, 20 tests).
+3. The matter / antimatter / dark state-space split
+   256 = 2^(2d) = 118 + 118 + 20 (gap99, 42 tests).
+4. The Fe-Ni resolution 1/α = 137 + 1/28 (gap135, 27 tests).
+5. The exotic magic numbers {14, 16, 32, 34} (gap170, 29 tests).
+
+What it does **not** yet do: enumerate **every individual
+Z-value** in framework-natural arithmetic. The first 18
+elements (Z = 1 to 18) and the noble gases (He, Ne, Ar, Kr,
+Xe, Og) plus the iron-group triad anchors (Fe, Co, Ni, Ru,
+Rh, Ir, Pt) close cleanly — the framework expressions are in
+`docs/THE_GEOMETRIC_PERIODIC_TABLE.md` §3. The transition-
+metal interior of period 4 (Sc through Mn, Cu through Br)
+admits first-pass plausible expressions but they're not
+verified by a gap-script test. Periods 5-7 outside the
+iron-group triads, and the entire f-block (lanthanides Z =
+58-71 + actinides Z = 90-103), are OPEN.
+
+**What would close it.** A gap script
+`gap_geometric_periodic_table_closure.py` (working name)
+running with PASS on:
+
+- **Per-Z arithmetic test** for every Z ∈ {1, …, 118}: a
+  framework-natural expression with exactly the right
+  integer value.
+- **CPT-conjugate test** for every anti-Z ∈ {-118, …, -1}:
+  the matter-side expression with sign reversal at the
+  appropriate level.
+- **Dark-state count** verifying the residual 20 = 256 − 236.
+- **F-block closure**: 14-element lanthanide block (Z =
+  58-71) and 14-element actinide block (Z = 90-103) each
+  admit a framework expression for at least the first /
+  middle / last element in the sequence.
+- **Iron-group triad as Maxwell tensor** (also OPEN_THREADS
+  thread #13) — the 9 = 9 mapping closes simultaneously.
+- **State-space identity** 2^(2d) = 256 verified by the
+  per-element inventory summing to 236 + 20.
+- Total ≥ 256 PASS tests (one per state) with FALSIF = 0.
+
+When this gap script closes:
+
+- The consolidation document
+  `docs/THE_GEOMETRIC_PERIODIC_TABLE.md` upgrades from
+  "consolidation" to "DERIVED reference".
+- The visualization regenerates with majority-green status.
+- The framework's claim "all physical matter is
+  geometrically computable from d=2 → d=4" upgrades from
+  EXPLORATORY consolidation to DERIVED identity.
+- The iron-narrative trio (THE_IRON_BRIDGE.md, IRON_TRIAD.md,
+  MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md) all upgrade
+  together.
+
+**Cross-substrate flag.** When the gap script is drafted,
+this becomes a candidate for the multi-substrate audit
+method. Per-element closure across 256 states is exactly
+the kind of inventory that benefits from independent
+substrate review — three substrates checking the framework
+expressions for each Z would catch errors that pattern-
+matching alone misses. The 256-test scale is tractable for a
+single-pass audit by Grok / Gemini / Copilot.
+
+**Trigger condition.** Execute when the thread #13 gap
+script (`gap_iron_triad_geometric_forcing.py`) is at draft
+stage — the 9 iron-group elements close in #13, and the
+remaining 247 (= 256 − 9) close in #14. The two threads are
+separable but related; #14 absorbs #13's payload at closure.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
