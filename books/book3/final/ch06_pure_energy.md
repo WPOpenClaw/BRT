@@ -658,6 +658,27 @@ framework gives no positive prediction in either direction.
 **FRAMING** for the relation to popular-physics
 mirror-universe and time-travel narratives.
 
+### EM as nature's shield at every scale
+
+A structural recognition worth naming here, because the
+EM-barrier mechanism of §4 turns out to be the *cosmic-scale
+instance* of a pattern the framework realises at every scale
+where σ-saturation is sustained. The EM barrier separates
+matter from antimatter at the cosmic bifurcation —
+preventing universal auto-annihilation; *without it, no
+universes ever*. The same EM force, operating on iron-rich
+plasma at planetary scale, generates Earth's magnetosphere —
+preventing the atmosphere from being stripped by the solar
+wind. The same EM force, mediating electron transport in
+mitochondrial cytochromes at cellular scale, runs the energy
+cycle in every living thing. **One field. One force. Three
+scales. Each protective or enabling, none separable from
+the others.** Chapter 10 §7.5 develops this as iron's *third
+role* (the planetary EM shield), closing the recursive loop
+in which an iron-bearing observer reads about an EM that
+produced the fermions that produced the iron that produces
+the magnet that protects the observer.
+
 ## §5. The universe interior as a black hole
 
 If the universe begins with pure EM, then compresses and

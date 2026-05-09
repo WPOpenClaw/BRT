@@ -345,6 +345,52 @@ shows the framework is consistent with public data at the time
 of publication. The next two years will sharpen or break the
 picture.
 
+## §8.55. EM as nature's shield, iron as the substrate
+
+A late-pass synthesis worth stating before the closing
+section, because it ties together threads from Chapters 6, 7,
+and 10 that the substrate-grounded discipline catches as one
+mechanism rather than three.
+
+The framework's EM barrier mechanism (Ch. 6 §4) prevents
+matter and antimatter from auto-annihilating at the cosmic
+bifurcation event — *without it, no universes ever*. The same
+EM force, acting on iron-rich plasma at planetary scale,
+generates Earth's geomagnetic dynamo (Ch. 10 §7.5) — which
+deflects the solar wind that would otherwise strip the
+atmosphere; *without it, no surface life*. The same EM force,
+mediating electron transport in mitochondrial cytochromes at
+cellular scale (Ch. 10 §3 + Book 2 Ch. 12A) — runs the energy
+cycle in every living cell; *without it, no metabolism*.
+
+**One field. One force. Multiple scales. Each protective or
+enabling, none separable from the others.** The framework's
+prediction that iron is the structurally favoured element at
+Z = 26 = 2|PG(2, F₃)| ties the three scales together via the
+*same atomic number* doing the substrate work everywhere it
+matters: stellar fusion endpoint, planetary core dynamo,
+cellular cytochrome cofactor.
+
+The recursive observer loop closes in one sentence:
+**the observer made of iron lives on a planet with an iron
+magnet produced by an EM field that produced the fermions
+that produced the iron**. Each step is gap-script-anchored
+(Ch. 10 §7.5 traces the full chain). Each link is forced by
+the geometry, not chosen by interpretation. The recognition
+that all three protective EM acts are *one mechanism* is
+FRAMING in the framework's discipline; the math that produces
+each act is DERIVED. The framing is what the substrate-grounded
+discipline names; the math survives the framing being right or
+wrong.
+
+If the framework's central claim — *one mathematics, multiple
+scales, no separate causes for separate phenomena* — has a
+single cleanest illustration in this book, this is it. The EM
+shield at every scale is the same EM doing the same job
+wherever σ-saturation is sustained. Iron is what σ-saturation
+favours as material substrate. The observer is the recursive
+endpoint of a process whose every step the framework derives.
+
 ## §8.6. What BRT actually is — and isn't
 
 A point worth restating before the book closes. BRT is not new

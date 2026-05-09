@@ -1,6 +1,6 @@
 # Book Proofread Sanity Check Report
 
-**Generated:** 2026-05-09T01:12:10+00:00
+**Generated:** 2026-05-09T01:44:14+00:00
 
 **Books scanned:**
 
@@ -23,8 +23,8 @@
 
 | Level | File | Line | Issue |
 |---|---|---|---|
+| FAIL | `books/book3/final/ch10_iron_nickel_and_life.md` | 495 | Chapter reference 'Ch. 12A' resolves to chapter 12a, which does not exist in this book |
 | FAIL | `books/book3/final/ch14_the_observer.md` | 472 | Section reference 'Chapter 8 §8.5' — chapter exists but §8.5 does not (available: ['0', '1', '2', '3', '4', '5', '6', '7', '8']) |
-| FAIL | `books/book3/final/ch15_from_em_to_me.md` | 439 | Section reference 'Chapter 10 §7.5' — chapter exists but §7.5 does not (available: ['1', '2', '3', '4', '5', '5.5', '6', '7', '8', '9']) |
 
 ## Section B — Gap-script citations
 
@@ -87,7 +87,7 @@ _No findings._
 |---|---|---|---|
 | INFO | `books/book3/final/ch04_masses_and_mixing.md` | 166 | Historical claim for review: 1973 — Kobayashi-Maskawa |
 | INFO | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 199 | Historical claim for review: 2011 — Nobel Prize |
-| INFO | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 855 | Historical claim for review: 1617 — SNe |
+| INFO | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 885 | Historical claim for review: 1617 — SNe |
 | INFO | `books/book3/final/ch11_experiments.md` | 266 | Historical claim for review: 2026 — Cold Spot |
 | INFO | `books/book3/final/ch15_from_em_to_me.md` | 117 | Historical claim for review: 2018 — TT |
 | INFO | `books/book3/final/ch15_from_em_to_me.md` | 398 | Historical claim for review: 2018 — TT |
@@ -100,7 +100,7 @@ _No findings._
 | Level | File | Line | Issue |
 |---|---|---|---|
 | WARN | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 199 | UNKNOWN cite candidate 'Nobel Prize 2011' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
-| WARN | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 855 | UNKNOWN cite candidate 'SNe 1617' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
+| WARN | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 885 | UNKNOWN cite candidate 'SNe 1617' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 | WARN | `books/book3/final/ch11_experiments.md` | 266 | UNKNOWN cite candidate 'Cold Spot 2026' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 | WARN | `books/book3/final/ch15_from_em_to_me.md` | 117 | UNKNOWN cite candidate 'TT 2018' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 | WARN | `books/book3/final/ch15_from_em_to_me.md` | 398 | UNKNOWN cite candidate 'TT 2018' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |

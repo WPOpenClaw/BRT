@@ -376,6 +376,36 @@ The relevant events:
 - **Stellar-scale near-bifurcation** at stellar black holes.
   Each stellar BH has the same property at smaller mass scale.
 
+**What does *not* contribute** (a distinction critical for the
+predictive test): the bifurcation requires *sustained* σ*
+crossing with the EM barrier mechanism (Ch. 6 §4) operating
+*persistently*. Below that threshold, pair production does
+happen, but the pairs annihilate locally before the barrier can
+separate them — energy back into the photon budget, no permanent
+matter on either side.
+
+- **Supernovae** produce e⁺/e⁻ pairs at the high-energy core
+  moment, but the pairs are co-located in the same gravitational
+  well and annihilate within microseconds. SNe are matter-side-
+  only events: they make iron, neutrinos, photons, heavier
+  r-process elements, and a stellar BH or NS remnant — but the
+  remnant, not the explosion, is what (sometimes) crosses the
+  bifurcation threshold afterwards.
+- **Neutron stars** sit near the saturation rim but do not
+  sustain σ* crossing; no CPT counterpart accumulates.
+- **White dwarfs** are sub-saturation throughout; no contribution.
+- **NS–NS mergers that do not form a BH** do not contribute.
+  NS–NS mergers that *do* form a BH contribute as soon as the
+  merger product crosses sustained saturation.
+
+Nature's "no" to nothing-existing operates exactly here: if pair
+production *without* persistent separation could contribute to
+the antimatter sector, the cosmic pair would have annihilated at
+the bounce and no universes would persist anywhere. The EM
+barrier mechanism is the structural reason the universe exists,
+and it only operates above the saturation threshold where the
+opposite-charge separation can be sustained.
+
 The total antimatter mass on the other side, summed over all
 bifurcation events, is *bounded above* by the total matter
 mass on our side at all saturation/near-saturation
