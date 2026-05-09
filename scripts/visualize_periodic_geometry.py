@@ -68,7 +68,7 @@ ELEMENTS: list[tuple[int, str, int, int, str]] = [
     (15, "P", 3, 15, "DERIVED"), (16, "S", 3, 16, "DERIVED"),
     (17, "Cl", 3, 17, "DERIVED"), (18, "Ar", 3, 18, "DERIVED"),
     # Period 4
-    (19, "K", 4, 1, "EXPLORATORY"), (20, "Ca", 4, 2, "EXPLORATORY"),
+    (19, "K", 4, 1, "DERIVED"), (20, "Ca", 4, 2, "EXPLORATORY"),
     (21, "Sc", 4, 3, "EXPLORATORY"), (22, "Ti", 4, 4, "EXPLORATORY"),
     (23, "V", 4, 5, "EXPLORATORY"), (24, "Cr", 4, 6, "EXPLORATORY"),
     (25, "Mn", 4, 7, "EXPLORATORY"),

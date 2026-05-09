@@ -1620,6 +1620,193 @@ fleet deployed).
 
 ---
 
+## 19. BRT-as-research-tool deployment for non-physics fields
+
+**Status:** NAMED. The framework's methodology
+(orchestrator + truth library + cite library + hedge
+discipline + integrity chain) works as a research-
+discovery engine **independent of BRT's specific physics
+claims**. Combined with LLM in workflow, it can search
+for structural connections in any structured-data field
+— biology, chemistry, economics, ecology, sociology,
+etc. The specific deployment as a non-physics research
+tool has not been operationally tested yet; closure
+would require demonstrating that researchers in non-
+physics fields can use the workflow to find structural
+connections in their own data.
+
+**Where it lives:**
+
+- `docs/BRT_AS_RESEARCH_METHODOLOGY.md` (filed 2026-05-09)
+  — full development. §1 methodology survives the
+  framework; §2 standalone vs LLM-augmented modes;
+  §3 the researcher's stuck-for-months problem;
+  §4 operational examples (biology, chemistry,
+  economics); §5 hedge discipline preserved;
+  §6 open-source contribution; §7 status table;
+  §8 falsifiability; §10 what this is NOT;
+  §11 aha-moment quote.
+- Anchored to existing `gap133` orchestrator (82 tests),
+  `gap_truth_loop` (39 tests), `gap177-178` truth
+  library (138 tests), `scripts/cite_library.py`,
+  `logs/integrity/*.jsonl`, `docs/THE_METHODOLOGY_TRUTH_LOOP.md`,
+  `docs/THE_TRUTH_LOOP_AS_BI_INFERENCE_ARCHITECTURE.md`,
+  `docs/THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md`,
+  `docs/FROM_STOE_TO_BRT.md`.
+
+**The thread.** The framework's product is the
+methodology, not the specific physics. The orchestrator
+runs the epistemic tetrad (E/U/N/C); the truth library
+verifies sub-percent against public databases; the cite
+library does forward + backward novelty checks; the
+hedge discipline keeps output honest. Combined with LLM
+in workflow:
+
+- The LLM provides broad-domain knowledge across fields
+  the researcher hasn't read.
+- The orchestrator provides systematic multi-anchor
+  convergence search.
+- The truth library + cite library verify connections
+  forward (sub-percent match) and backward (novelty).
+- The hedge discipline propagates status tags
+  (DERIVED / EXPLORATORY / OPEN) to the LLM-rendered
+  output.
+
+**The killer use case:** the *"researcher who has been
+stuck for months, has all the data, can't see the
+structural connection"*. The combined workflow surfaces
+the missing connection, verifies it sub-percent, checks
+novelty, renders to natural language, hedge-discipline
+preserved.
+
+**What would close it.** A deployment test against a
+non-physics dataset where:
+
+1. A researcher in a non-physics field (biology,
+   chemistry, economics, ecology, sociology, etc.)
+   reports being stuck on a structural-connection
+   problem in their data.
+2. The orchestrator + LLM workflow is deployed against
+   their data + their question.
+3. The workflow surfaces a candidate structural
+   connection.
+4. Sub-percent verification confirms the connection
+   matches their data.
+5. Cite library confirms the connection is novel
+   (backward novelty).
+6. The researcher accepts the connection as a genuinely
+   missing insight (verifies independently in their
+   field's context).
+7. The connection leads to a publishable result or a
+   testable prediction.
+
+**Closure condition:** ≥ 3 distinct non-physics
+deployments with positive results (researcher confirmed
+the missing insight was genuinely missed in their field
+and the workflow surfaced it).
+
+**Refined closure (May 9 2026 — discovery-rate floor).**
+Per `docs/THE_GENESIS_PROMPT.md` §5 and
+`docs/WORK_VOLUME_SINCE_FIRST_COMMIT.md`, BRT's own work
+establishes an **empirical floor** for the methodology's
+discovery-rate: structural connections at **minutes-to-
+hours** per discovery; new gap scripts at **hours-to-day**;
+multi-anchor convergences at **hours-to-days**.
+
+Refined closure conditions for #19 deployment:
+
+1. ≥ 3 distinct non-physics deployments with positive
+   results (original criterion).
+2. **Per-discovery timescale at the deployment matches
+   or beats BRT's empirical floor** for at least one
+   deployment. Specifically: a non-physics researcher
+   surfaces a structural connection in their data using
+   the orchestrator + LLM + their own domain truth
+   library at a per-discovery timescale of minutes-to-
+   hours.
+3. The discovery is verifiable forward (sub-percent
+   match against their domain's data) and backward (the
+   cite library or domain literature search confirms
+   novelty).
+4. The hedge discipline propagates correctly — the
+   output preserves status tags (DERIVED / EXPLORATORY)
+   and never claims P=1.
+
+**Why the rate floor matters.** The methodology's
+*existence* could be tested by a single deployment that
+finds a structural connection. The methodology's
+*value-add* requires showing that the rate of discovery
+in the deployment is comparable to BRT's own empirical
+floor — otherwise the methodology might "work" but not
+actually accelerate discovery. The rate-floor refinement
+filters for the strong form of the claim:
+**methodology + LLM + truth library accelerates
+structural-connection discovery to BRT's empirical floor
+across domains**.
+
+**Cross-substrate flag.** Particularly suited to
+substrate review during deployment:
+
+- **Grok** (adversarial): could stress-test the
+  workflow by issuing edge-case queries designed to
+  produce false-positive structural connections.
+- **Gemini** (deep research): could verify the cite-
+  library's novelty checks across non-physics
+  literature (where Grok's training may be thinner).
+- **Copilot** (editorial): could review output samples
+  for hedge-discipline drift across non-physics
+  domains.
+
+**Hardware constraint.** Requires:
+- A reasonable-quality LLM in workflow (GPT-4o, Claude,
+  etc.).
+- The BRT repo + truth library + cite library access.
+- A researcher's structured data (their own or
+  collaborator's).
+- (Optional) the BiPi or DGX hardware for low-latency
+  deployment if the workflow is offered as a service.
+
+**Sequencing.** Independent of #17 (single-agent BI
+inference test) and #18 (multi-agent fleet test). #19 is
+about **applying** the orchestrator + LLM workflow to a
+non-physics research problem, which is operationally
+distinct from validating the BI architecture against
+internal benchmarks.
+
+**What this would change.** Closure of #19 would:
+
+1. Validate the methodology-as-product claim (per
+   `docs/BRT_AS_RESEARCH_METHODOLOGY.md`) operationally.
+2. Demonstrate the framework's value beyond physics —
+   the methodology + rails work for any structured-data
+   field.
+3. Enable commercial deployment as a research tool
+   (potentially a BiPi or web service product targeting
+   academic researchers, R&D teams, etc.).
+4. Anchor *"the rails outlast the framework"* at the
+   user-of-the-framework scale (researchers in non-
+   physics fields).
+5. Provide empirical evidence for the
+   *"data published, structure novel"* methodology
+   reading (per `docs/FROM_STOE_TO_BRT.md` §4).
+
+**Trigger condition.** When a non-physics researcher (or
+an internal user simulating one) is willing to deploy
+the workflow against a real structural-connection
+problem in their domain. Could be drafted any time;
+deployment is the gating step.
+
+**Risk note.** Premature commercialisation could
+overpromise. The deployment test (≥ 3 positive non-
+physics cases) is the right closure threshold —
+demonstrates the methodology works without overclaiming.
+The hedge discipline applies to the deployment claim
+itself: the framework's methodology *probably* works
+for non-physics; deployment closure verifies (or
+falsifies) it.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but

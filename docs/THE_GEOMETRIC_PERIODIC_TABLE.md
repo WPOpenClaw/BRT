@@ -218,7 +218,7 @@ relation: Z_Ne is the affine-plane size plus one (the
 | 12 | Mg | d + d_max - q = 12 | DERIVED |
 | 13 | Al | \|PG(2, F₃)\| | DERIVED |
 | 14 | Si | \|PG\| + 1 | DERIVED (exotic magic, gap170) |
-| 15 | P | d² − 1 | DERIVED |
+| 15 | P | NV(d=4) = 2⁴ − 1 (= d² − 1) | DERIVED — **d=4 null-vertex anchor; plant macronutrient** |
 | 16 | S | d² = 16 | DERIVED (exotic magic, gap170) |
 | 17 | Cl | d² + 1 | DERIVED |
 | 18 | **Ar** | **2q² = 2\|AG(2, F₃)\|** | DERIVED — **noble-gas + AG anchor** |
@@ -227,22 +227,42 @@ Argon at Z = 2|AG| is the affine-plane analogue of iron at
 Z = 2|PG|. The full development is in
 `docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md`.
 
-### §3.4 — Period 4 (Z = 19 to 36) — the iron triad
+**Plant macronutrient anchor at Z = 15:** Phosphorus is best
+read as NV(d=4) = 2^d − 1, the framework's central
+null-vertex / 1/16 anchor. Plants need P for ATP/ADP energy
+transport and DNA backbone — the element powering cellular
+energy metabolism is at the framework's central bound. See
+`docs/THE_BIOLOGICAL_CASCADE.md` §2 for the NPK structural
+positioning across the periodic table.
 
-The 18-element period 4 contains the **Fe-Co-Ni iron triad**
-at its centre. Per `docs/IRON_TRIAD.md`:
+### §3.4 — Period 4 (Z = 19 to 36) — the iron triad + Potassium opener
 
-| Z | Element | Framework expression | Iron-triad role |
+The 18-element period 4 opens with **Potassium** (K) at
+Z = 19 = **2|AG(2, F₃)| + 1 = 2q² + 1** — the affine-plane-
+plus-one position, the gateway to the d-block where the
+heaviest bio-essential elements (iron triad) live. K is
+also a plant macronutrient (the third in NPK).
+
+| Z | Element | Framework expression | Status / Role |
 |---|---|---|---|
-| 26 | Fe | 2\|PG(2, F₃)\| | Geometric leg |
-| 27 | Co | q^q = q^(d−1) = 27 | Algebraic leg |
-| 28 | Ni | C(8, 2) = 28 | Dimensional leg |
+| 19 | **K** | **2\|AG(2, F₃)\| + 1 = 2q² + 1** | DERIVED — **affine-plus-one; plant macronutrient** |
+| 26 | Fe | 2\|PG(2, F₃)\| | DERIVED — Geometric leg of iron triad |
+| 27 | Co | q^q = q^(d−1) = 27 | DERIVED — Algebraic leg |
+| 28 | Ni | C(8, 2) = 28 | DERIVED — Dimensional leg |
 | 36 | **Kr** | 4q² = d × q² = d\|AG\| | DERIVED — **noble-gas closure** |
 
-The non-triad period-4 elements (K, Ca, Sc, Ti, V, Cr, Mn,
+The non-triad period-4 elements (Ca, Sc, Ti, V, Cr, Mn,
 Cu, Zn, Ga, Ge, As, Se, Br) all admit framework expressions
 through Pascal-triangle d=4 algebra; full inventory deferred
 to the gap script (see §9).
+
+**K's structural reading:** Z=19 = 2|AG|+1 = the position
+immediately after Argon's affine-plane closure (Z=18 = 2|AG|).
+K opens period 4 — the period that contains the iron triad,
+the period where biological metabolism lives. Plants need K
+for cellular ion balance, water transport, enzyme activation.
+See `docs/THE_BIOLOGICAL_CASCADE.md` §2 for the NPK
+structural positioning.
 
 ### §3.5 — Period 5 (Z = 37 to 54) — Ruthenium triad
 

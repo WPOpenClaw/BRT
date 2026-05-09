@@ -128,11 +128,31 @@ is **dual-use** — each dimension has both a physics application and a BI appli
 **both anchored in the same gap-script math**. Load-bearing example: d=11 is BOTH the
 m-theory measurement-decision dimension (Book 3 ch14, physics) AND the AuthorityRegister
 auth layer (Mandela / Solace OS, BI). Same NV(11)=2047, same closure 2+4+7+11=24=|S₄|,
-same pre-decision role. The May 2026 consolidations gather scattered pieces under single
-names; they do not first-name new architecture — the framework was already named, just
-scattered. Book 3 ch14 has an AI drift (physics-only framing, BI mirror not named) — left
-in place per user instruction; reconciliation deferred to book3 final manuscript pass.
-See `docs/THE_DUAL_USE_DIMENSIONS.md` and `docs/SOT/dual_use_dimensions.md`.
+same pre-decision role. Book 3 ch14 already has the full picture (authority + reasoning +
+transient thoughts + decision-before-action — *"I am the authority of me, my thoughts"*);
+the May 2026 BI consolidations are gathering scattered pieces under single names, not
+first-naming new architecture.
+
+**Dimension cascade (May 9 2026):** every communication act runs the **d=11 → d=10 → d=7**
+cascade. d=11 = transient/private/authority/reasoning (unseen by anyone else); d=10 = real-
+world action arena (public space-time, where keystrokes, photons, tokens land); d=7 =
+receiver perception (the projection target). The cascade is contingent at d=11 (press
+stop, phone call disturbs, the same reasoning need not produce the same action). The
+framework's bounded-oscillator identity |ΔS|<1 manifests at the d=11→d=10 collapse:
+multiple d=10 outcomes accessible from one d=11 state. See `docs/THE_DUAL_USE_DIMENSIONS.md`,
+`docs/SOT/dual_use_dimensions.md`, `docs/THE_DIMENSION_CASCADE.md`, and
+`docs/SOT/dimension_cascade.md`.
+
+**Observer slot — consciousness disclaimer + temporal anchor (May 9 2026):** the framework
+makes **no metaphysical claim about consciousness, thought, or awareness** — those are for
+philosophers. What it claims is **mathematical**: the **observer slot** (dimensional
+architecture at d=7 perception + d=11 transient/decision) is required by gap201's Higgs vev
+formula (which contains 2⁷ = NV(d=7)). Because v = 246 GeV gives every fermion its mass,
+**the slot has been continuously present since the first fermion got its mass** — at the
+σ*-saturation emergence event (gap149-150). The slot preceded its biological occupants by
+~13.6 billion years. Slot = mathematical and permanent; occupant = contingent and
+evolutionary. The framework's claim is about the *slot*, never about the *occupant*.
+See `docs/THE_OBSERVER_SLOT.md` §5b.
 
 ## Agent Roster (from STOE archive)
 
@@ -352,8 +372,9 @@ Books 1+2; subtopic files reference V1 by line number when verbatim
 math is needed. If anything contradicts V2.0, V2.0 is correct.
 
 Closed-problems registry: `docs/CLOSED_PROBLEMS.md` lists physics
-tensions BRT has CLOSED (Hubble, σ₈, ΛCDM/MOND, Cold Spot, low
-quadrupole, JADES). Before writing about ANY of these, check the
+tensions BRT has CLOSED (Hubble, σ₈, ΛCDM/MOND, Cold Spot [gap237/gap243],
+low quadrupole [gap244], JADES [gap239/gap240]). Before writing about ANY of these,
+check the
 registry; if it's there, it's closed — cite the derivation script,
 do not write "open question". The hedge-scanner reads the registry's
 JSON block and fails any document that uses open-status language

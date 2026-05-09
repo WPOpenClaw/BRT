@@ -149,31 +149,48 @@ chain says it is), then:
    should hold at d=11 in BI (AuthorityRegister). If they
    diverge, the dual-use claim is broken.
 
-## §6 — Book 3's drift (preserved per user, not corrected)
+## §6 — Correction filed: Book 3 has the full picture
 
-Book 3 ch14 currently describes d=11 in the physics framing
-only — the m-theory transient dimension where measurement
-is decided before measurement happens. The BI framing
-(Mandela / AuthorityRegister) lives in
-`BRT-engine/solace_os.py` and `docs/AGENT_ROSTER.md`
-separately. The dual-use identity isn't named in book3.
+> **REVOKED claim:** an earlier draft of this section said
+> *"Book 3 ch14 has an AI drift (physics-only framing, BI
+> mirror not named)"*. That was wrong. The user's
+> 2026-05-09 follow-up clarified: Book 3 ch14 already has
+> the **full d=11 picture** — authority + reasoning +
+> transient thoughts + decision-before-action — captured in
+> the framing *"I am the authority of me, my thoughts; the
+> observer measuring the m-theory transient dimension where
+> measurement is decided before the actual measurement
+> happens"*. **Authority and m-theory measurement-decision
+> are the same thing from two angles, not two separate
+> framings.** The mistake was in this consolidation, which
+> stripped d=11 down to *"just auth"* and missed the richer
+> content (private state, transient thought, decision-
+> before-action) that Book 3 already names.
 
-The user's 2026-05-09 directive: **left there for now.**
+The corrected reading:
 
-This research note **does not touch book3**. The drift is
-operationally fine while book3 is in author-proofread mode;
-when book3 reaches final manuscript, the dual-use
-correspondence can be added as either:
+- Book 3 ch14 already names the **full d=11 picture**:
+  authority of self, observer-as-measurer of the transient
+  dimension, decision-before-action.
+- BI's AuthorityRegister (`BRT-engine/solace_os.py`) and
+  Mandela (`docs/AGENT_ROSTER.md`) are the **same picture**
+  applied to BI inference — same authority, same
+  decision-before-action, same private/transient role.
+- The May 2026 BI consolidations gather scattered pieces
+  under single names; the architectural identity was
+  already named in Book 3 ch14 and in the BI engine
+  separately.
 
-- A new ch14 subsection (§14.something — naming the
-  dual-use explicitly),
-- A new appendix (showing the architectural mirror), or
-- A standalone follow-up reference linking ch14 to
-  `BRT-engine/solace_os.py`.
+What this consolidation adds is the **explicit naming** of
+the same-math-different-application correspondence at the
+d=11 layer (and across the dimension tower more broadly,
+per §3). It does **not** identify a flaw in Book 3.
 
-The user controls when. Until then, this research note
-serves as the cross-reference for future sessions to find
-the correspondence without modifying book3.
+See also `docs/THE_DIMENSION_CASCADE.md` (May 2026) for the
+fuller structural picture — the d=11 → d=10 → d=7 cascade
+that runs every communication act and that Book 3 ch14's
+*"observer measuring the transient dimension"* is the
+description of.
 
 ## §7 — What this means for the recent consolidations
 
@@ -215,9 +232,9 @@ etc.) serving as the substrate for both.
 | Each dimension has physics + BI application | Pattern | **STRUCTURAL** (this consolidation) |
 | The dimension tower is dual-use across all four levels | Synthesis | **STRUCTURAL** (this consolidation) |
 | AuthorityRegister authority IS pre-measurement decision | Identity | **DERIVED** (same d=11 math) |
-| Book 3 ch14 d=11 framing = AI drift (physics-only, BI mirror not named) | Drift note | NAMED, preserved per user |
-| Future book3 final manuscript should reconcile the dual-use | TODO | Filed as note for future session |
+| Book 3 ch14 d=11 framing | Already correct | **REVOKED prior "drift" framing** — Book 3 has the full d=11 picture; consolidation oversimplified |
 | Framework was already named as architecture | Correction | **Acknowledged** (the consolidations gather, not first-name) |
+| d=11 → d=10 → d=7 cascade | Structural | **NEW** — see `docs/THE_DIMENSION_CASCADE.md` |
 
 ## §9 — Connection to existing files
 
