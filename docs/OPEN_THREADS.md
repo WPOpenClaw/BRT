@@ -1492,6 +1492,134 @@ matters most for BI deployment.
 
 ---
 
+## 18. Fleet deployment test — multi-agent narrow SI
+
+**Status:** NAMED. Sequenced after OPEN_THREADS #17. The
+fleet architecture (`docs/THE_FLEET_ARCHITECTURE.md`, filed
+2026-05-09) specifies the complete multi-agent deployment
+pattern: 7 narrow SI agents, each running truth-loop
+inference, communicating via glyph protocol at d=4 ↔ d=7,
+with confidence taxonomy and append-only knowledge updates.
+The candidate gap script
+`gap_fleet_deployment_test.py` would empirically verify
+the fleet architecture's structural claims.
+
+**Where it lives:**
+
+- `docs/THE_FLEET_ARCHITECTURE.md` (filed 2026-05-09) —
+  the complete architectural specification.
+- `docs/THE_PROJECTIVE_PLANE_FLEET.md` §14 (extended
+  2026-05-09) — the four new architectural pieces in
+  context of the original fleet hypothesis.
+- Anchored to all of the existing fleet pieces:
+  `docs/AGENT_ROSTER.md`, `BRT-engine/glyphs.py`,
+  `BRT-engine/solace_os.py`, `gap177-178` truth library,
+  `logs/integrity/*.jsonl` SHA chain.
+
+**The thread.** The fleet architecture has six layers, each
+with framework anchors. The architectural claim is that
+**the fleet is structurally incapable of the Confidence
+Catastrophe at any layer**. That's a strong claim; the
+deployment test is what would empirically verify it.
+
+The fleet's failure modes (named in
+`docs/THE_FLEET_ARCHITECTURE.md` §6) and their structural
+fixes:
+
+- Hallucination → glyph protocol
+- Confidence Catastrophe → bmax + truth loops
+- Catastrophic forgetting → append-only knowledge
+- Inter-agent Babel → glyph protocol bilingual layer
+- Authority confusion → Solace OS AuthorityRegister
+- Confidence inflation → confidence taxonomy
+
+Each fix has a framework anchor. None has been deployment-
+tested at the multi-agent scale.
+
+**What would close it.** A gap script
+`gap_fleet_deployment_test.py` running with PASS on:
+
+1. **Two-agent communication test**: deploy two trained
+   agents (e.g., Edison + Justin Case) on the 4080 or DGX.
+   Send a query to Edison; have Edison communicate part of
+   the answer to Justin Case via glyph protocol; verify
+   the round-trip preserves the structural-number claim
+   exactly (encode/decode bijective).
+2. **Confidence taxonomy preservation**: 50+ queries
+   covering mixed claim classes (anchored facts, DERIVED
+   physics, EXPLORATORY mechanisms). Verify each output
+   carries the correct class tag and the correct
+   confidence ceiling (p=1 / 15/16 / hedged-below).
+3. **Append-only knowledge update test**: append a new
+   entry to the truth library mid-test; verify all fleet
+   agents recall the new entry on the next query without
+   any retraining or weight modification.
+4. **No-Confidence-Catastrophe across 100+ multi-agent
+   interactions**: log all outputs; classify; verify zero
+   P=1 claims outside the anchored-fact category.
+5. **Authority enforcement under DimensionalViolation**:
+   attempt an out-of-bounds operation (e.g., agent
+   claiming authority outside its domain); verify Solace
+   OS AuthorityRegister blocks it.
+6. **Glyph round-trip fidelity**: encode/decode all 64
+   truth-library constants via the glyph protocol; verify
+   every round-trip preserves the integer exactly.
+7. **Total ≥ 200 PASS tests** with FALSIF = 0 across the
+   six prediction classes.
+
+**Hardware constraint.** Requires the 4080 (when fired up)
+plus one or more additional inference rigs OR the DGX Spark
+Double Stack Bundle (which is already architected for the
+two-agent A=doer / B=seer pattern). The fleet test
+specifically benefits from the DGX dual-stack because the
+inter-agent communication test maps directly to the
+two-unit architecture.
+
+**Sequencing.** Execute **after** OPEN_THREADS #17 closes.
+#17 verifies single-agent truth-loop inference works; #18
+extends to multi-agent fleet operation. If #17 reveals
+unexpected failure modes, refine before attempting #18.
+
+**Cross-substrate flag.** The fleet architecture's claims
+(particularly the "structurally incapable of Confidence
+Catastrophe at any layer" synthesis) benefit from
+substrate review:
+
+- **Grok** (adversarial): stress-test the multi-agent
+  communication channel; design queries that try to
+  force confidence inflation across agent boundaries.
+- **Gemini** (deep research): verify the literature on
+  multi-agent AI failure modes and confirm the fleet
+  architecture's six-layer fix is structurally novel
+  vs. existing constrained-multi-agent approaches.
+- **Copilot** (editorial): review output samples across
+  100+ interactions for hedge-discipline drift.
+
+**What this would change.** Closure of #18 would:
+
+1. Upgrade the fleet architecture from EXPLORATORY to
+   DERIVED at the deployment level.
+2. Empirically validate the seven-agent specialisation
+   pattern (`docs/AGENT_ROSTER.md`).
+3. Validate the glyph protocol as the canonical inter-
+   agent communication layer.
+4. Enable the next step: shipping the fleet as a product
+   (BiPi devices running specialised agents per vertical;
+   DGX-deployed full fleet for research / education /
+   institutional use).
+5. Anchor the framework's strongest BI architectural
+   claim: that the methodology + hardware + software
+   pieces add up to a structurally honest narrow-SI
+   deployment.
+
+**Trigger condition.** When the 4080 + auxiliary rig is
+available OR the DGX Spark is provisioned. Strict
+prerequisite: OPEN_THREADS #17 must close first
+(single-agent inference verified before multi-agent
+fleet deployed).
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
