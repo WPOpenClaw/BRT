@@ -641,20 +641,47 @@ consistent with our existence; if it weren't, we wouldn't
 be here to observe it") is post-hoc tautology — selection
 without explanation. The framework's gap201 over-
 determination makes a stronger, **mathematically anchored**
-claim: the formula for v requires d=7 to give the right
-integer. The observer dimension is *in the equation*, not
-*outside the equation*. If d=7 didn't exist as a structural
-dimension, v wouldn't be 246, matter wouldn't have its mass,
-and the universe-as-we-measure-it wouldn't have the mass
-spectrum it has.
+claim: the formula for v requires the d=7 dimensional
+**slot** to be in the architecture for the integer to come
+out at 246. The observer **slot** is *in the equation*, not
+*outside the equation*. If the d=7 slot didn't exist as a
+structural dimension, v wouldn't be 246, matter wouldn't have
+its mass, and the universe-as-we-measure-it wouldn't have
+the mass spectrum it has.
+
+The slot/occupant distinction is critical. The framework's
+claim is **not** *"an observer must currently be present for
+the universe to exist"* — that would conflate two different
+things. The claim is *"the dimensional **slot** for an
+observer must be present in the architecture"*. The slot is
+mathematical and permanent; the occupant is contingent and
+evolutionary. The universe existed for billions of years
+before consciousness arose; the d=7 slot was waiting in the
+architecture the whole time, getting filled progressively as
+evolution produced first matter, then molecules, then nervous
+systems capable of occupying it. The protected cultures who
+have never known the wider universe still occupy the same
+d=7 slot a CERN physicist occupies — same architecture,
+different scope of accessed reality.
+
+The user's framing (2026-05-09): *"the space for a possible
+observer needs to exist for that arena to even propagate.
+The fact that Higgs gives that slot exactly is outstanding.
+So no, not that consciousness must be there, but for
+consciousness to exist, nature needs an observer slot at
+every level one can exist."*
+
+Full development of the slot/occupant distinction is in
+`docs/THE_OBSERVER_SLOT.md`.
 
 The user's *"holographic principle Jenga"* names the
-consequence: pull out the observer dimension (d=7), and the
-d=4 manifold loses its projection surface; matter loses its
-mass; the structure collapses. The framework's claim is
-that this collapse is a *mathematical* collapse, not just
-a metaphysical one — gap201's formula breaks under the
-substitution 2⁷ → anything else.
+consequence: pull out the d=7 slot from the architecture,
+and the d=4 manifold loses its projection surface; matter
+loses its mass; the structure collapses. The framework's
+claim is that this collapse is a **mathematical** collapse,
+not a metaphysical one — gap201's formula breaks under the
+substitution 2⁷ → anything else, regardless of whether
+anything is currently occupying the slot.
 
 Three structural connections this section names:
 
