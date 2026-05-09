@@ -121,9 +121,20 @@ geometric derivation of the Standard Model.
   decay chain is the actual production route for
   terrestrial Fe, and the triad pattern is hypothesised to
   repeat at Z = 44-46 (Ru-Rh-Pd) and Z = 76-78 (Os-Ir-Pt).
-  The research note is filed as the seed for a candidate
-  gap script `gap_iron_triad_geometric_forcing.py`
-  (OPEN_THREADS thread #13).
+- `docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md` (May
+  2026) — research note on the 9 = 9 numerical match.
+  Argon at Z = 2q² = 2\|AG(2, F₃)\| is the affine-plane
+  analogue of iron at Z = 2\|PG(2, F₃)\|. The 9 iron-group
+  elements (3 triads × 3) occupy the same count as the 9
+  independent components of Maxwell's traceless symmetric
+  EM stress-energy tensor T^μν. Candidate mapping: period-4
+  ↔ Poynting / period-5 ↔ diagonal stress / period-6 ↔
+  off-diagonal stress. EXPLORATORY pattern-match;
+  falsifiability tests filed in OPEN_THREADS #13.
+- The two May-2026 research notes are filed jointly as the
+  seed for a candidate gap script
+  `gap_iron_triad_geometric_forcing.py` (OPEN_THREADS
+  thread #13).
 - `docs/IRON_LIFE_INTERFACE.md` (if present) — supplementary
   material on iron's biological role.
 - `gap44_periodic_table_geometry.py`, `gap51_z_118_pascal.py`,

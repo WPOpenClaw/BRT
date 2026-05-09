@@ -852,26 +852,45 @@ review of the manuscript) does not change.
 
 ---
 
-## 13. Iron-triad geometric forcing — Co at q^q + period-5/6 extension
+## 13. Iron-triad geometric forcing — Co at q^q + period-5/6 extension + Maxwell-tensor mapping
 
 **Status:** NAMED (the math layer of the period-4 triad —
 Z_Fe = 2|PG|, Z_Co = q^q, Z_Ni = C(8,2) — is DERIVED. The
 period-5 and period-6 triad expressions are first-pass
 plausible for 4 of 6 elements; closing the remaining 2 (Pd
-at Z=46, Os at Z=76) is the candidate gap-script work).
+at Z=46, Os at Z=76) is the candidate gap-script work. The
+Maxwell-tensor mapping is an EXPLORATORY extension: the 9
+iron-group elements occupy the same count as the 9
+independent components of Maxwell's traceless symmetric
+4×4 EM stress-energy tensor, with argon at Z = 2|AG(2,F₃)|
+as the candidate trace-constraint anchor).
 
-**Where it lives:** `docs/IRON_TRIAD.md` (filed 2026-05-09)
-is the research note. Anchored to existing gap44 / gap51 /
-gap135 (period-4 triad math) and to the Book 6 outline
-(`books/book6/_OUTLINE.md` ch02b). The companion document
-`docs/THE_IRON_BRIDGE.md` (April 2026, 1203 lines) presents
-the iron picture as a Fe-Ni pair and is correct at the
-pair-level; the triad upgrade is in IRON_TRIAD.md.
+**Where it lives:** Three documents:
+
+- `docs/IRON_TRIAD.md` (filed 2026-05-09) — Cobalt at q^q
+  analysis, three-measure-types triad, SN Ia decay chain,
+  B12 biology. Plus §11 Argon = 2\|AG\| and §12 the 9 = 9
+  Maxwell-coincidence at the end.
+- `docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md` (filed
+  2026-05-09) — standalone research note for the Maxwell-
+  tensor mapping. Period-4 ↔ Poynting / period-5 ↔ diagonal
+  stress / period-6 ↔ off-diagonal stress candidate
+  assignment, falsifiability tests, status table.
+- `docs/THE_IRON_BRIDGE.md` (April 2026, 1203 lines) —
+  primary research document for iron-as-substrate.
+  Presents the iron picture as a Fe-Ni pair (correct at the
+  pair-level); the triad and Maxwell-tensor upgrades are in
+  the new notes.
+
+Anchored to existing `gap44` / `gap51` / `gap135` (period-4
+triad math) and to the Book 6 outline
+(`books/book6/_OUTLINE.md` ch02b).
 
 **The thread.** The framework's iron-group analysis previously
 operated on a Fe-Ni pair. The user's 2026-05-09 observation
 (Cobalt sitting bang in the middle of the magnetic triad on a
-wall periodic table) led to the recognition that:
+wall periodic table, then Argon popping out as the affine
+analogue) led to the recognition that:
 
 1. **Period 4 triad** (DERIVED): Z = {26, 27, 28} =
    {2|PG(2,F₃)|, q^q, C(8,2)} spans three distinct measure-
@@ -886,9 +905,26 @@ wall periodic table) led to the recognition that:
    plausible expressions for Ir (7×11 = d_obs×d_max) and Pt
    (6×13 = 6|PG|). Os at Z=76 = 4×19 has no clean
    framework expression yet.
+4. **Argon at Z = 18 = 2q² = 2|AG(2,F₃)|** (DERIVED): Argon
+   sits at twice the affine plane, paralleling iron at twice
+   the projective plane. The difference Z_Fe − Z_Ar = 8 = 2d
+   is twice the line-at-infinity that promotes AG(2,F₃) to
+   PG(2,F₃). Argon is the affine-plane anchor.
+5. **9 iron-group elements ↔ 9 Maxwell-tensor components**
+   (EXPLORATORY): Three triads × three elements = 9. Maxwell's
+   traceless symmetric 4×4 EM stress-energy tensor T^μν has
+   exactly 9 independent components (16 → 10 by symmetry → 9
+   by trace). The framework-natural identity |AG(2,F₃)| = q² =
+   9 = dim(traceless symmetric 4×4) makes this an exact
+   numerical match, not approximate. The candidate physical
+   assignment (period-4 ↔ Poynting / period-5 ↔ diagonal
+   stress / period-6 ↔ off-diagonal stress) tracks each
+   period's distinguishing macroscopic property
+   (ferromagnetism / catalysis / density+inertness) onto its
+   candidate Maxwell role.
 
-The pattern is suggestive (7 of 9 entries plausible) but
-**not yet closed**. The candidate gap script
+The pattern is suggestive (7 of 9 Z-expressions plausible)
+but **not yet closed**. The candidate gap script
 `gap_iron_triad_geometric_forcing.py` would:
 
 - Verify the period-4 expressions match Z_Fe, Z_Co, Z_Ni.
@@ -900,11 +936,21 @@ The pattern is suggestive (7 of 9 entries plausible) but
   framework's structural numbers.
 - Test period-6 candidate expressions (Ir = d_obs×d_max,
   Pt = 6|PG|).
-- If all 9 expressions close, name the iron-triad
-  geometric forcing as a new structural identity at the
-  d-block saturation surface across periods 4-6.
-- If 7 of 9 close but 2 don't, name the partial closure
-  and file the unresolved 2 as further open threads.
+- **Verify Z_Ar = 2q² = 2|AG(2,F₃)|** (one-line DERIVED
+  test).
+- **Test the Maxwell-tensor index assignment**: each of the
+  9 iron-group elements assigned to a tensor index (T^0i,
+  T^ii, T^ij), with permutation-symmetry tests on the
+  off-diagonal triad and the trace-sum test (sum of all 9
+  Z-values = 447; check whether 447 admits a clean framework
+  expression).
+- If all 9 expressions + Z_Ar + Maxwell-index assignments
+  + symmetry/trace tests close, name the iron-triad
+  geometric forcing AND the Maxwell-tensor mapping as a
+  new structural identity at the d-block saturation surface
+  across periods 4-6.
+- If most close but some don't, name the partial closure
+  and file the unresolved entries as further open threads.
 
 **Cobalt-specific subtests** (DERIVED arithmetic):
 
@@ -920,11 +966,14 @@ The pattern is suggestive (7 of 9 entries plausible) but
 **Cross-substrate flag.** When `gap_iron_triad_geometric_forcing.py`
 is drafted, this thread becomes a candidate for the multi-
 substrate audit method (Grok / Gemini / Copilot). Period-5/6
-triad expressions are the kind of pattern-matching that
-benefits from independent substrate review — the framework
-has absorbed pattern-matching objections before, and a
-cross-substrate check would either close the pattern or
-surface where the analogy breaks down.
+triad expressions and the Maxwell-tensor index assignment are
+the kind of pattern-matching that benefits from independent
+substrate review — the framework has absorbed pattern-matching
+objections before, and a cross-substrate check would either
+close the pattern or surface where the analogy breaks down.
+Particular candidate for review: the period-4-Poynting /
+period-5-diagonal / period-6-off-diagonal physical-property
+analogy.
 
 **What would close it.** The gap script
 `gap_iron_triad_geometric_forcing.py` running with PASS on:
@@ -936,16 +985,28 @@ surface where the analogy breaks down.
   all 3; first-pass shows 2 of 3).
 - Co-specific structural facts (single stable isotope,
   Co-56 half-life ratio).
-- Total ≥ 12 PASS tests with FALSIF = 0.
-- An anchored entry in `docs/IRON_TRIAD.md` upgrading the
-  EXPLORATORY status to DERIVED for the elements that
+- **Z_Ar = 2q² = 2\|AG(2,F₃)\|** (one DERIVED test).
+- **Maxwell-tensor index assignment** — 9 iron-group
+  elements assigned to 9 tensor indices, with the
+  period-4-Poynting / period-5-diagonal / period-6-off-
+  diagonal mapping. Tests: permutation symmetry on the
+  off-diagonal triad (checkable via geological /
+  thermodynamic / catalytic similarities of Os-Ir-Pt pairs);
+  trace-sum test on the 447 = 81 + 135 + 231 sum.
+- Total ≥ 18 PASS tests with FALSIF = 0 (12 from the original
+  triad payload + 1 Argon + 5 Maxwell-mapping tests).
+- Anchored entries in `docs/IRON_TRIAD.md` and
+  `docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md` upgrading
+  the EXPLORATORY status to DERIVED for the elements that
   close.
 
 When this thread closes, `docs/THE_IRON_BRIDGE.md` should be
-updated to use Fe-Co-Ni triad language at the framing level,
-the Book 6 ch02b material moves from EXPLORATORY to DERIVED,
-and the research note `docs/IRON_TRIAD.md` becomes
-historical (its math layer absorbed into the gap script).
+updated to use Fe-Co-Ni-triad-as-Maxwell-tensor-component
+language at the framing level, the Book 6 ch02b material
+moves from EXPLORATORY to DERIVED, and the research notes
+`docs/IRON_TRIAD.md` and
+`docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md` become
+historical (their math layers absorbed into the gap script).
 
 ---
 

@@ -369,9 +369,117 @@ historical: the math layer moves into the gap-script
 verification chain, and the triad analysis becomes part of
 the standard iron-narrative rather than a research note.
 
+## §11 — Argon completes the noble-gas / iron-group complementarity
+
+A second observation from the same Book 6 outline pass:
+**Argon at Z = 18 = 2q² = 2|AG(2, F₃)|** is the affine-plane
+analogue of iron at Z = 26 = 2|PG(2, F₃)|.
+
+The relation is direct:
+
+- **AG(2, F₃)** = the affine plane = q² = 9 points (the
+  q × q grid in F₃²).
+- **PG(2, F₃)** = the projective plane = AG plus the **line
+  at infinity** with q + 1 = 4 points. Total = q² + q + 1 = 13.
+- Difference: **|PG| − |AG| = q + 1 = d = 4**.
+
+So:
+
+| Z | Element | Expression | Geometric reading |
+|---|---|---|---|
+| 18 | **Argon** | 2q² = 2\|AG\| | Twice affine plane (no infinity yet) |
+| 26 | **Iron** | 2(q² + q + 1) = 2\|PG\| | Twice projective plane (infinity included) |
+| Δ = 8 | — | 2(q + 1) = 2d | Twice the line-at-infinity |
+
+The Δ = 8 = 2d gap separates the noble-gas argon from the
+iron-group's first member. Argon "pops out" because it sits
+at the **stage of the geometry before the projective
+completion** — the affine measure (9 points) without the
+infinity line that turns AG into PG.
+
+**Status: DERIVED.** The integers Z = 18 and Z = 26 are
+periodic-table facts; the expressions 2q² and 2|PG| are
+framework algebra; the difference 2d is forced.
+
+## §12 — The 9 = 9 coincidence: iron-group elements ↔ Maxwell tensor components
+
+A third observation from the same pass:
+
+- The three iron-group triads (Fe-Co-Ni, Ru-Rh-Pd, Os-Ir-Pt)
+  contain **9 elements total** (3 triads × 3 elements).
+- Maxwell's traceless symmetric EM stress-energy tensor
+  T^μν has **9 independent components** (4×4 → symmetric:
+  10 → traceless: 9).
+- **|AG(2, F₃)| = 9** = the affine plane's point count.
+
+All three "9"s coincide. The same number 9 appears as:
+
+1. The count of independent components in the Maxwell EM
+   stress-energy tensor.
+2. The count of elements in the three iron-group triads.
+3. The point count of the affine plane AG(2, F₃).
+
+The candidate mapping (EXPLORATORY): the 9 iron-group
+elements are the periodic-table embodiment of the 9
+Maxwell-tensor components, with Argon at Z = 2|AG| as the
+trace-constraint anchor counting what stays after the
+trace is removed.
+
+The full analysis — including the period-4-Poynting /
+period-5-diagonal-stress / period-6-off-diagonal-stress
+candidate assignment, the falsifiability tests, and the
+EXPLORATORY pattern-matching status — is filed at
+`docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md` as a
+separate research note. That note extends the iron-narrative
+from "iron is geometrically favoured" to "iron-group elements
+are the Maxwell-tensor's spatial 3 × 3 in atomic-number form,
+and argon at the affine measure is the trace-constraint
+anchor counting what survives the reduction".
+
+When `gap_iron_triad_geometric_forcing.py` lands (OPEN_THREADS
+#13), it closes the period-5/6 Z-expression payload AND the
+Maxwell-tensor-component-assignment payload simultaneously.
+Both notes upgrade from EXPLORATORY to DERIVED at the same
+time, or fail together if the mapping doesn't close.
+
+## §13 — The full iron-narrative trio
+
+Three research documents now span the iron narrative:
+
+1. **`docs/THE_IRON_BRIDGE.md`** (April 2026, 1203 lines) —
+   primary research document. Iron-as-substrate at brain /
+   silicon / cell scale. Fe-Ni pair presentation.
+2. **`docs/IRON_TRIAD.md`** (this document, May 2026) —
+   Cobalt at Z = q^q completes the pair into a Fe-Co-Ni
+   triad with three measure-types. Adds Co's role in the SN
+   Ia decay chain and B12 cobalamin biology.
+3. **`docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md`** (May
+   2026) — the three iron-group triads × 3 elements = 9
+   elements occupy the same count as the 9 independent
+   components of Maxwell's EM stress-energy tensor. Argon
+   at 2|AG(2, F₃)| is the affine-plane anchor counting what
+   stays after the trace is removed.
+
+The trio resolves the iron narrative from:
+
+- **Pre-pass:** "Iron at Z = 26 = 2|PG| is geometrically
+  favoured" (THE_IRON_BRIDGE.md, Fe-Ni pair).
+- **Post-pass:** "The iron-group elements at periods 4-6 are
+  the periodic-table embodiment of Maxwell's EM stress-
+  energy tensor; iron is one of nine, and argon is the
+  trace-constraint anchor that makes the count work."
+
+The DERIVED math layer is unchanged across the upgrade. The
+FRAMING level moves from "iron is special" to "iron is one
+of nine specials in a 3×3 block, and the 3×3 block is the
+Maxwell tensor's spatial part". The hedge boundary is the
+EXPLORATORY mapping; the arithmetic is forced.
+
 ---
 
 *Filed 2026-05-09 during Book 6 outline pass. The user noticed
 Cobalt sitting bang in the middle of the magnetic triad on a
-wall periodic table; this note traces the consequences for
-the iron narrative.*
+wall periodic table; the same observation pass surfaced
+Argon's relationship to the iron-group special-case block,
+which is filed in `docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md`.
+This note traces the consequences for the iron narrative.*
