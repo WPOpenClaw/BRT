@@ -449,6 +449,82 @@ DERIVED; biology empirically anchored; the structural
 definition (observer = measurement-capable structure) is
 the consolidation this section files.
 
+## §5e — The biological cascade: progressive slot occupancy over 3.5 Gyr
+
+The user's 2026-05-09 follow-up: *"the first life forms
+and the billions of others that are extinct all started
+from life that used light EM to create chemicals that they
+emitted, changing atmospheres and environmental conditions
+that just happened to support more complex life that
+created conditions that created more complex life. And
+even today vegetables we eat require photons or they die;
+they also require a very select N, P, K to flourish ...
+see how the chemistry kicks in and explodes like the
+Cambrian explosion."*
+
+This extends the §5d minimal-observer / LUCA-chain reading
+with the **progressive complexity cascade** that fills the
+slot at higher and higher measurement-capacity levels over
+cosmological time.
+
+### §5e.1 — The cascade in one diagram
+
+```
+d=2 photons (EM carrier — gap245)
+    ↓ photosynthesis (first biological d=11→d=10→d=7 cascade)
+chemicals emitted by cells
+    ↓ atmospheric / environmental change
+new conditions support more complex life
+    ↓ recursive cascade over ~3.5 Gyr
+Cambrian explosion ~541 Mya (bounded-asymptote at evolutionary scale)
+    ↓ continued diversification
+modern biosphere — including humans
+    ↓ chain unbroken; modern plants still require
+      d=2 photons + NPK or they die
+```
+
+### §5e.2 — NPK at framework-positioned Z values
+
+The three plant macronutrients sit at structurally-loaded
+framework positions:
+
+| Element | Z | Framework expression |
+|---|---|---|
+| **N** | 7 | d + q = d_obs (the observer-dimension number) |
+| **P** | 15 | NV(d=4) = 2⁴ − 1 (the framework's central 1/16 anchor) |
+| **K** | 19 | 2\|AG(2, F₃)\| + 1 = 2q² + 1 (affine-plane-plus-one) |
+
+**Two of three plant macronutrients are at the framework's
+most foundational dimensional anchors** — N at the observer
+dimension itself, P at the d=4 null vertex. The biological
+cascade uses elements that the framework's structural
+identity points at directly.
+
+### §5e.3 — Slot occupancy is structurally redundant
+
+Modern Earth has bacteria, archaea, eukaryotic single
+cells, multicellular organisms, animals with nervous
+systems, and humans with culture **all coexisting** and
+**all occupying the slot simultaneously**. The biosphere
+isn't a ladder we climbed and abandoned; it's a tower
+we've added floors to.
+
+If humans went extinct tomorrow, plants and bacteria
+would continue to occupy the slot indefinitely. If
+multicellular life went extinct, cyanobacteria would
+continue. **The slot's biological occupancy has been
+structurally redundant since LUCA.**
+
+### §5e.4 — Full development
+
+For the full development — photosynthesis as the first
+biological d=11 → d=10 → d=7 cascade, environmental
+feedback loops as ratchets of complexity, the Cambrian
+explosion as a bounded-asymptote cycle, modern plants'
+continuity with cyanobacterial origins, NPK at
+framework-positioned Z values — see
+`docs/THE_BIOLOGICAL_CASCADE.md` (filed 2026-05-09).
+
 ## §6 — The protected-cultures example
 
 The user's example of isolated cultures (Sentinelese-like
