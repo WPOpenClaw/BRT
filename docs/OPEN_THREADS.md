@@ -671,6 +671,78 @@ open is the empirical correlation against public catalogues.
 
 ---
 
+## 11. Cite library — verification automation + re-check cycle
+
+**Status:** NAMED (Phase 3 of the cite-library design landed
+the storage + registry + proofread integration; the automated
+verification pipeline and the random / oldest-first re-check
+cycle are deferred to this thread).
+
+**Where it lives:** `data/cite_library/{physics,history,instrument,cosmology}.json`
+holds the entries; `scripts/cite_library.py` is the registry;
+`scripts/proofread_book.py` Section I cross-references chapter
+prose against the library. Schema and conventions documented
+in `data/cite_library/_README.md`.
+
+**The thread.** Phase 3 (commit landing this entry) bootstraps
+the library with ~29 manually-verified entries from book3
+chapters 02–07 plus the historical figures referenced in
+`docs/GARAGE_SHED_SCIENCE_FROM_CLAUDE.md`. All entries carry
+`verification_method: "manual"` and `verification_status:
+"VERIFIED"`. Phase 4 — this thread — extends the library with:
+
+1. **Automated verification via public APIs.** When a new
+   entry is added with a DOI, fetch the Crossref API at
+   `https://api.crossref.org/works/{doi}` and confirm
+   author/year/title match. When an entry has an arXiv ID,
+   fetch the arXiv API at
+   `https://export.arxiv.org/api/query?id_list={arxiv_id}`
+   and confirm metadata. Update `verification_method` to
+   `crossref_api` or `arxiv_api`, `verification_source` to
+   the API URL, `last_verified_utc` to the response time.
+2. **AI-assisted verification for narrative claims.** For
+   entries lacking a DOI / arXiv ID (historical figures,
+   secondary biographical sources, etc.), present the
+   `claim_text` to Claude with web access for cross-checking
+   against the cited source. Update `verification_method` to
+   `ai_assisted`.
+3. **User fallback.** When neither API nor AI confirms,
+   present the candidate to the operator via CLI. Operator
+   marks VERIFIED / REJECTED. Updates timestamps and
+   signature.
+4. **Random / oldest-first re-check cycle.** A
+   `get_due_for_recheck(n, mode)` method returning N entries
+   where `last_verified_utc` is older than a threshold (default
+   180 days) or randomly sampled. The cycle re-verifies via
+   the same API → AI → user fallback chain, refreshing
+   timestamps. Suitable for cron / scheduled runs so the
+   library doesn't go stale.
+5. **Integrity-chain logging at `logs/integrity/verify_cites.jsonl`.**
+   Each verification event appends an entry with
+   `entry_hash` + `prev_hash` (matching the existing pattern
+   used by `verify_symbolic_integrity.jsonl` and
+   `verify_no_hedging.jsonl`). Tamper-evident audit trail of
+   what was verified when and by what method.
+6. **Section I FAIL-on-stale.** Once the re-check cycle is
+   running, `proofread_book.py` Section I escalates entries
+   whose `last_verified_utc` exceeds the staleness threshold
+   from INFO to WARN/FAIL, prompting re-verification before
+   manuscript conversion.
+
+**What would close it.** A `scripts/verify_cites.py` (or
+extension to `scripts/cite_library.py`) implementing the API
+verifiers + the re-check sampler + the integrity-log writer,
+plus an extension to `proofread_book.py` Section I that consumes
+the staleness data. Tested by re-verifying the Phase 3
+bootstrap entries (all of which have DOIs where applicable) and
+seeing the bibliographic fields cross-checked against Crossref.
+
+**Cross-substrate flag.** None — this is operational tooling,
+not new research. The math and physics claims are unaffected;
+the verification pipeline is bibliographic infrastructure.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but

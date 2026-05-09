@@ -1,6 +1,6 @@
 # Book Proofread Sanity Check Report
 
-**Generated:** 2026-05-08T23:34:14+00:00
+**Generated:** 2026-05-09T00:12:43+00:00
 
 **Books scanned:**
 
@@ -13,9 +13,9 @@
 | Level | Count |
 |---|---|
 | FAIL | 3 |
-| WARN | 13 |
+| WARN | 19 |
 | INFO | 7 |
-| **Total** | **23** |
+| **Total** | **29** |
 
 ## Section A — Cross-references (Chapter X §Y)
 
@@ -92,6 +92,19 @@ _No findings._
 | INFO | `books/book3/final/ch15_from_em_to_me.md` | 117 | Historical claim for review: 2018 — TT |
 | INFO | `books/book3/final/ch15_from_em_to_me.md` | 398 | Historical claim for review: 2018 — TT |
 | INFO | `books/book3/final/ch15_from_em_to_me.md` | 448 | Historical claim for review: 1998 — Type Ia |
+
+## Section I — Citation library status (cite_library lookup)
+
+**Status:** ! WARN  (6 findings)
+
+| Level | File | Line | Issue |
+|---|---|---|---|
+| WARN | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 199 | UNKNOWN cite candidate 'Nobel Prize 2011' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
+| WARN | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 855 | UNKNOWN cite candidate 'SNe 1617' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
+| WARN | `books/book3/final/ch11_experiments.md` | 266 | UNKNOWN cite candidate 'Cold Spot 2026' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
+| WARN | `books/book3/final/ch15_from_em_to_me.md` | 117 | UNKNOWN cite candidate 'TT 2018' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
+| WARN | `books/book3/final/ch15_from_em_to_me.md` | 398 | UNKNOWN cite candidate 'TT 2018' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
+| WARN | `books/book3/final/ch15_from_em_to_me.md` | 448 | UNKNOWN cite candidate 'Type Ia 1998' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 
 ## Methodology
 

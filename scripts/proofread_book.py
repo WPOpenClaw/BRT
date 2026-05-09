@@ -402,6 +402,152 @@ def collect_numerical_claims(chapters: dict[str, Path]) -> list[dict]:
     return findings
 
 
+CITE_LIBRARY_DIR = BRT_ROOT / "data" / "cite_library"
+
+
+def _load_cite_library_index() -> dict[str, dict]:
+    """Build a normalised-key index of all cite-library entries.
+
+    Returns {normalised_claim_key: {cite_id, domain, status, ...}}.
+    Loads each domain JSON once; if the library directory is missing
+    or empty, returns an empty index (Section I then reports 'no
+    library' rather than failing).
+    """
+    index: dict[str, dict] = {}
+    if not CITE_LIBRARY_DIR.is_dir():
+        return index
+
+    def _norm(text: str) -> str:
+        text = text.lower()
+        for src, dst in [("—", "-"), ("–", "-"), ("−", "-")]:
+            text = text.replace(src, dst)
+        text = re.sub(r"\s+", " ", text).strip()
+        return text
+
+    for path in sorted(CITE_LIBRARY_DIR.glob("*.json")):
+        if path.name.startswith("_"):
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        domain = data.get("domain", path.stem)
+        for entry in data.get("entries", []):
+            key = entry.get("claim_key")
+            if not key:
+                continue
+            index[_norm(key)] = {
+                "domain": domain,
+                "cite_id": entry.get("cite_id", ""),
+                "status": entry.get("verification_status", "UNKNOWN"),
+                "year": entry.get("year"),
+            }
+    return index
+
+
+def check_citation_library_status(chapters: dict[str, Path]) -> list[dict]:
+    """Section I — cross-reference each (year, name) candidate cite
+    against the cite library and report VERIFIED / UNKNOWN counts.
+
+    Library lookup is by normalised claim_key; the candidate format the
+    extractor produces is "{year} — {name}" (matching the bootstrap
+    library's claim_key style). Candidate is UNKNOWN if not present;
+    VERIFIED / PENDING / FAILED if present with that status.
+    """
+    findings: list[dict] = []
+    library = _load_cite_library_index()
+
+    if not library:
+        findings.append({
+            "section": "I",
+            "level": "WARN",
+            "file": str(CITE_LIBRARY_DIR.relative_to(BRT_ROOT))
+                    if CITE_LIBRARY_DIR.exists()
+                    else "data/cite_library/",
+            "line": 0,
+            "issue": (
+                "No cite library found at data/cite_library/. "
+                "Section I cannot resolve citations until the library "
+                "is populated. See data/cite_library/_README.md."
+            ),
+        })
+        return findings
+
+    def _norm(text: str) -> str:
+        text = text.lower()
+        for src, dst in [("—", "-"), ("–", "-"), ("−", "-")]:
+            text = text.replace(src, dst)
+        text = re.sub(r"\s+", " ", text).strip()
+        return text
+
+    seen_keys: set[str] = set()
+
+    for chap_path in chapters.values():
+        text = chap_path.read_text(encoding="utf-8", errors="replace")
+        for line_no, line in enumerate(text.split("\n"), 1):
+            for m in NAMED_DATE_RE.finditer(line):
+                year = m.group(1)
+                name = m.group(2).strip()
+                try:
+                    yr = int(year)
+                except ValueError:
+                    continue
+                if yr < 1500 or yr > datetime.now().year + 5:
+                    continue
+                candidate = f"{name} {year}"
+                norm = _norm(candidate)
+                norm_dash = _norm(f"{name} - {year}")
+                norm_emdash = _norm(f"{name} — {year}")
+
+                hit = (
+                    library.get(norm)
+                    or library.get(norm_dash)
+                    or library.get(norm_emdash)
+                )
+                # Also try the library-entry style "Name YYYY — short"
+                if hit is None:
+                    for libkey, libval in library.items():
+                        if libkey.startswith(norm) or libkey.startswith(norm_dash):
+                            hit = libval
+                            break
+
+                if hit is None:
+                    key = (str(chap_path), line_no, candidate)
+                    if key in seen_keys:
+                        continue
+                    seen_keys.add(key)
+                    findings.append({
+                        "section": "I",
+                        "level": "WARN",
+                        "file": str(chap_path.relative_to(BRT_ROOT)),
+                        "line": line_no,
+                        "issue": (
+                            f"UNKNOWN cite candidate '{name} {year}' — "
+                            f"not in cite library. Consider adding to "
+                            f"data/cite_library/<domain>.json if this is "
+                            f"a real citation, or rephrase the prose if "
+                            f"it is a year reference rather than a cite."
+                        ),
+                    })
+                else:
+                    if hit["status"] == "VERIFIED":
+                        continue
+                    findings.append({
+                        "section": "I",
+                        "level": "INFO" if hit["status"] == "PENDING" else "FAIL",
+                        "file": str(chap_path.relative_to(BRT_ROOT)),
+                        "line": line_no,
+                        "issue": (
+                            f"Cite '{name} {year}' resolves to "
+                            f"{hit['cite_id']} ({hit['domain']}) but "
+                            f"verification_status is {hit['status']}; "
+                            f"verification needed before manuscript "
+                            f"conversion."
+                        ),
+                    })
+    return findings
+
+
 def collect_historical_claims(chapters: dict[str, Path]) -> list[dict]:
     """Extract '(YYYY) Person Name' or 'YYYY — Person Name' patterns for
     manual review against external sources. This does not flag errors;
@@ -460,6 +606,7 @@ SECTION_TITLES = {
     "F": "Hedge scan (books/ override — final pass)",
     "G": "Numerical-claim consistency",
     "H": "Historical claims (review against external sources)",
+    "I": "Citation library status (cite_library lookup)",
 }
 
 
@@ -634,6 +781,8 @@ def main() -> int:
                         help="skip section F (final-pass hedge scan)")
     parser.add_argument("--skip-figures", action="store_true",
                         help="skip section C (figure callout check)")
+    parser.add_argument("--skip-cites", action="store_true",
+                        help="skip section I (cite library lookup)")
     parser.add_argument("--quiet", action="store_true",
                         help="hide INFO findings (only WARN/FAIL shown)")
     args = parser.parse_args()
@@ -661,6 +810,8 @@ def main() -> int:
             all_findings.extend(hedge_scan_books_pass(chapters))
         all_findings.extend(collect_numerical_claims(chapters))
         all_findings.extend(collect_historical_claims(chapters))
+        if not args.skip_cites:
+            all_findings.extend(check_citation_library_status(chapters))
 
     report = render_report(all_findings, book_dirs, total_chapters, args.quiet)
     print(report)
