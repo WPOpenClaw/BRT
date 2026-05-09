@@ -1705,6 +1705,45 @@ deployments with positive results (researcher confirmed
 the missing insight was genuinely missed in their field
 and the workflow surfaced it).
 
+**Refined closure (May 9 2026 — discovery-rate floor).**
+Per `docs/THE_GENESIS_PROMPT.md` §5 and
+`docs/WORK_VOLUME_SINCE_FIRST_COMMIT.md`, BRT's own work
+establishes an **empirical floor** for the methodology's
+discovery-rate: structural connections at **minutes-to-
+hours** per discovery; new gap scripts at **hours-to-day**;
+multi-anchor convergences at **hours-to-days**.
+
+Refined closure conditions for #19 deployment:
+
+1. ≥ 3 distinct non-physics deployments with positive
+   results (original criterion).
+2. **Per-discovery timescale at the deployment matches
+   or beats BRT's empirical floor** for at least one
+   deployment. Specifically: a non-physics researcher
+   surfaces a structural connection in their data using
+   the orchestrator + LLM + their own domain truth
+   library at a per-discovery timescale of minutes-to-
+   hours.
+3. The discovery is verifiable forward (sub-percent
+   match against their domain's data) and backward (the
+   cite library or domain literature search confirms
+   novelty).
+4. The hedge discipline propagates correctly — the
+   output preserves status tags (DERIVED / EXPLORATORY)
+   and never claims P=1.
+
+**Why the rate floor matters.** The methodology's
+*existence* could be tested by a single deployment that
+finds a structural connection. The methodology's
+*value-add* requires showing that the rate of discovery
+in the deployment is comparable to BRT's own empirical
+floor — otherwise the methodology might "work" but not
+actually accelerate discovery. The rate-floor refinement
+filters for the strong form of the claim:
+**methodology + LLM + truth library accelerates
+structural-connection discovery to BRT's empirical floor
+across domains**.
+
 **Cross-substrate flag.** Particularly suited to
 substrate review during deployment:
 
