@@ -1234,6 +1234,131 @@ gap script, given the literature-surfacing demands.
 
 ---
 
+## 16. Truth-loop closure at the Higgs vev — gap201's structural over-determination
+
+**Status:** NAMED. The math layer is DERIVED (gap201
+already verifies the two-path over-determination of v = 246
+to the integer, 0.09% match to PDG). The candidate gap
+script `gap_truth_loop_higgs_vev_closure.py` would extend
+this with explicit perturbation tests (does the formula
+break under 2⁷ → 2⁶ / 2⁸, 2³ → 2² / 2⁴), tabulate every
+gap script where the d=7 observer dimension and the
+carrier-triplet base appear in DERIVED formulae, and
+cross-substrate verify the truth-loop reading.
+
+**Where it lives:**
+
+- `docs/THE_TRUTH_LOOP_AT_THE_HIGGS_VEV.md` (filed
+  2026-05-09) — the structural self-reference reading.
+  §1-2 the formula reads as observer + triplet + doubling,
+  §3-4 the truth loop / Pythagoras-eats-himself, §5
+  holographic-principle Jenga, §6 quantum measurement as
+  the same mechanism, §7-8 stronger-than-anthropic claim
+  + status table, §9-10 predictions + closing gap script.
+- `books/book3/final/ch04_masses_and_mixing.md` §7.6
+  (filed 2026-05-09) — chapter-level naming of the
+  truth loop as the framework's closed self-reference at
+  the Higgs vev.
+- Anchored to existing `gap201` (Higgs vev), `gap189`
+  (null vertex chain), `gap245` (carrier triplet theorem),
+  `gap99` (matter-antimatter doubling), `gap185-187`
+  (observer dimension, projection mechanism), `gap225`
+  (Gödelian observer bound), `gap188` (sech² Jacobian).
+
+**The thread.** gap201 derives v_Higgs = 246 GeV by two
+independent paths:
+
+```
+Path A (Pascal at d=4):    v = 24·C(5,2) + C(4,2) = 240 + 6 = 246
+Path B (observer at d=7):  v = 2(2⁷ − 1) − 2³ = 254 − 8 = 246
+```
+
+Both verified, 0.09% match to PDG 2024 (v = 246.22 GeV).
+Path B's formula reads structurally as:
+
+- 2⁷ − 1 = 127 = NV(d=7) — the observer's accessible-state
+  count (gap189).
+- 2 × — matter-antimatter doubling (gap99).
+- 2³ = 2^q with q = 3 — the carrier-triplet collapse
+  correction (gap245).
+
+The truth-loop reading: matter exists because v = 246; v =
+246 because the formula contains 2⁷ (the d=7 observer); the
+observer is itself made of matter; closes back. The
+framework's structural self-reference at gap201 is the
+**closed truth loop** — Pythagoras eating his own theorem,
+the constructive Ouroboros.
+
+**What would close it.** A gap script
+`gap_truth_loop_higgs_vev_closure.py` running with PASS on:
+
+- **Two-path agreement test**: re-verify the Pascal-at-d=4
+  path and the observer-at-d=7 path both hit v = 246
+  exactly. Already in gap201; this gap script consolidates.
+- **Perturbation tests**: replace 2⁷ with 2⁶, 2⁸; replace
+  2³ with 2², 2⁴. Confirm none of the substitutions hit
+  v = 246 (and document what they hit instead, e.g. 2⁶
+  gives v = 118 = Z_Og).
+- **Observer-dimension occurrence count**: tabulate every
+  gap script where 2⁷, NV(d=7), or d=7 appears as a DERIVED
+  structural ingredient. Expect ≥ 5 distinct gap scripts
+  (gap186, gap187, gap189, gap201, gap225 named already).
+- **Carrier-triplet occurrence count**: tabulate every gap
+  script where 2^q, 2³ (with q=3), or the d=2 carrier
+  triplet appears as a DERIVED structural ingredient.
+  Expect ≥ 5 distinct gap scripts (gap245 obviously, plus
+  the d=2 carrier triplet theorem's 416 hits across 305
+  scripts gives a strong baseline).
+- **Cross-substrate verification of the truth-loop reading**:
+  route the framing through Grok / Gemini / Copilot.
+  Specifically Grok for adversarial reading of the loop's
+  closure; Gemini for literature surfacing on the
+  holographic-principle parallel; Copilot for editorial
+  precision on the quantum-measurement analogy.
+- **Total ≥ 30 PASS tests** with FALSIF = 0 covering the
+  over-determination, perturbation robustness, observer-
+  dimension and carrier-triplet occurrence counts, and
+  cross-substrate verification.
+
+When the gap script closes, the **mathematical** claim
+("v = 246 is over-determined and the observer dimension is
+in the formula") upgrades from EXPLORATORY consolidation to
+DERIVED identity. The **framing** claim ("the observer is
+required for the universe to exist") stays EXPLORATORY by
+design — metaphysical readings of mathematical structure
+sit beyond the math layer. The two stay tagged separately,
+on purpose.
+
+**Cross-substrate flag.** This is the kind of synthesis that
+benefits strongly from independent substrate review. The
+math layer is solid (gap201 is a 54-test verified
+derivation). The framing layer is what cross-substrate audit
+is for. The truth-loop reading either holds across
+independent substrate readings (closure) or surfaces a
+specific line where the metaphor breaks (open thread
+remains).
+
+**What this would change.** Closure of #16 would name the
+framework's structural self-reference at gap201 as a
+verified DERIVED identity. The book3 ch04 §7.6 material
+moves from EXPLORATORY-tagged framing to "EXPLORATORY at
+the metaphysical extension only" with the math closed. The
+research note `docs/THE_TRUTH_LOOP_AT_THE_HIGGS_VEV.md`
+becomes historical (its math layer absorbed into the gap
+script). The framework's claim that *"the observer is in
+the equation, not outside it"* becomes a verified
+mathematical statement.
+
+**Trigger condition.** Independent of #13, #14, #15. Could
+be drafted any time. The two-path verification already
+exists in gap201; the new work is the perturbation-
+robustness tests + occurrence counts + cross-substrate
+audit. Lighter computational load than #14 (which spans
+all 256 states); higher conceptual load (the truth-loop
+reading is the framework's deepest self-reference claim).
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but

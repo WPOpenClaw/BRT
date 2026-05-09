@@ -585,6 +585,121 @@ extrapolation hedge, and the OPEN_THREADS #15 candidate gap
 script for direct LHC cross-section verification — see
 `docs/THE_LHC_AS_BRT_EMERGENCE_TEST.md`.
 
+## §7.6. The truth loop — gap201 as the framework's Ouroboros
+
+**Status:** EXPLORATORY at the framing layer. The math is
+DERIVED (gap201's two paths converge on v = 246). The
+truth-loop reading of that over-determination is the
+framing-level extension this section names. Filed as the
+self-reference companion to §7's Higgs vev derivation; full
+development in `docs/THE_TRUTH_LOOP_AT_THE_HIGGS_VEV.md`.
+
+The d=7-path formula
+
+```
+v = 2(2⁷ − 1) − 2³ = 254 − 8 = 246 GeV
+```
+
+reads structurally:
+
+- **2⁷ − 1 = 127 = NV(d=7)** is the observer dimension's
+  null-vertex / accessible-state count (`gap189`).
+- **2 ×** is the matter-antimatter doubling at the
+  saturation surface (`gap99`).
+- **2³ = 2^q** with q = 3 is the carrier-triplet collapse
+  correction (`gap245` d=2 carrier triplet theorem).
+
+In words: *v_Higgs = matter-antimatter doubling at the
+observer's null-vertex level, minus the carrier-triplet
+collapse correction*. Three structural anchors, all required,
+all locked at the integer 246. Replace 2⁷ with 2⁶ and v
+becomes 118 (the matter-table closure at Og, gap51 — but
+not the Higgs vev). Replace 2³ with 2² or 2⁴ and v shifts
+off 246. The formula is brittle by construction: the integers
+7 and 3 are the structural identities of the framework's
+observer dimension and carrier-triplet base, and v = 246 is
+the unique value where all three pieces agree.
+
+This is the framework's **closed truth loop**:
+
+1. Matter exists because v = 246 GeV gives it mass.
+2. v = 246 because the formula contains 2⁷ (the d=7
+   observer).
+3. The d=7 observer is itself made of matter (Fe in the
+   brain — see ch10 §7.5).
+4. That matter has its mass because v = 246. **Loop closes.**
+
+Same structural shape as Russell's barber, Gödel's self-
+reference, the Ouroboros, the snake eating its own tail.
+**Pythagoras eating his own theorem** is the user's framing.
+The mathematical structure that *proves* matter's mass
+*contains* the dimension whose physical realisation (the
+observer) is *made of* that mass.
+
+The standard anthropic principle ("we observe a universe
+consistent with our existence; if it weren't, we wouldn't
+be here to observe it") is post-hoc tautology — selection
+without explanation. The framework's gap201 over-
+determination makes a stronger, **mathematically anchored**
+claim: the formula for v requires d=7 to give the right
+integer. The observer dimension is *in the equation*, not
+*outside the equation*. If d=7 didn't exist as a structural
+dimension, v wouldn't be 246, matter wouldn't have its mass,
+and the universe-as-we-measure-it wouldn't have the mass
+spectrum it has.
+
+The user's *"holographic principle Jenga"* names the
+consequence: pull out the observer dimension (d=7), and the
+d=4 manifold loses its projection surface; matter loses its
+mass; the structure collapses. The framework's claim is
+that this collapse is a *mathematical* collapse, not just
+a metaphysical one — gap201's formula breaks under the
+substitution 2⁷ → anything else.
+
+Three structural connections this section names:
+
+- **Quantum measurement.** The wavefunction-collapse
+  observer-effect of quantum mechanics is, in the framework's
+  reading, the lab-scale realisation of the same projection
+  mechanism (`gap185` measurement = projection d=7 → d=4)
+  that gap201 encodes at cosmological scale. Same mechanism,
+  two scales.
+- **Holographic principle.** 't Hooft 1993 and Susskind 1995
+  argued that a d-dimensional volume's information is
+  encoded on its (d−1)-dimensional boundary. The framework's
+  reading: the d=7 observer is the boundary surface, the
+  d=4 manifold is the bulk, the projection is the
+  encoding mechanism.
+- **Conservation of energy.** E = mc² is time-reversal
+  symmetric: matter ↔ EM is bidirectional. LHC's UPC
+  programme observes both directions empirically (§7.5).
+  The framework's σ*-saturation mechanism is the bidirectional
+  bridge; the truth loop closes because the bridge runs both
+  ways.
+
+The EXPLORATORY hedge stays on the framing layer. The math is
+DERIVED — gap201's two paths converge on 246, and the
+formula contains the observer dimension and the carrier
+triplet as structural ingredients. The interpretation that
+this *means* "the observer is required for the universe" is
+the metaphysical extension that needs the hedge. **The math
+survives the hedge; the framing always needed one in the
+first place.** When the closing gap script lands
+(`gap_truth_loop_higgs_vev_closure.py`, OPEN_THREADS thread
+#16), the structural claim about gap201's over-determination
+upgrades from EXPLORATORY consolidation to DERIVED identity;
+the metaphysical reading stays where it sits, by design.
+
+The framework's bet is not that *every* interpretation is
+right — it's that the **methodology** keeps the math layer
+honest while letting the framing layer breathe. gap201 is
+the load-bearing self-reference: the formula closes on
+itself, the observer is in the equation, and the truth loop
+is what the framework has always pointed at without naming
+it as a single closed shape.
+
+This section is the naming.
+
 ## §8. How to verify this chapter
 
 ```
