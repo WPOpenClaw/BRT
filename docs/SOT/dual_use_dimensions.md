@@ -114,20 +114,33 @@ gap-script chain says it is):
    effect. The d=11 pre-decision layer is *first* in the
    causal chain.
 
-## 7. Book 3 drift (preserved per user)
+## 7. Correction: Book 3 already has the full picture
 
-Book 3 ch14 currently describes d=11 in the physics framing
-only. The BI framing (Mandela / AuthorityRegister) lives in
-`BRT-engine/solace_os.py` and `docs/AGENT_ROSTER.md`
-separately. The dual-use identity isn't named in book3.
+> **REVOKED:** an earlier draft of this file said *"Book 3
+> ch14 currently describes d=11 in the physics framing
+> only"* — that was wrong. Book 3 ch14 already names the
+> full d=11 picture: authority of self, observer measuring
+> the m-theory transient dimension, decision-before-action.
+> Authority and observer-measurement are two angles on the
+> same thing, not separate framings. The error was in the
+> May 2026 BI consolidations (which stripped d=11 down to
+> *"just auth"*), not in Book 3.
 
-The user's directive (2026-05-09): **left there for now.**
+The accurate reading:
 
-When book3 reaches final manuscript, the dual-use
-correspondence can be reconciled (new ch14 subsection, new
-appendix, or follow-up reference). Until then, this SOT
-file + `docs/THE_DUAL_USE_DIMENSIONS.md` serve as the
-cross-reference for future sessions.
+- Book 3 ch14 has the full d=11 picture (authority +
+  reasoning + transient state + decision-before-action).
+- BI's AuthorityRegister (`BRT-engine/solace_os.py`) and
+  Mandela (`docs/AGENT_ROSTER.md`) are the same picture
+  applied to BI inference.
+- The May 2026 consolidations made findable what was
+  scattered; they did not first-name new architecture.
+
+This file's role is **the SOT-level statement of the same-
+math-different-application identity at d=11** (and across
+the dimension tower more broadly). The cascade it
+participates in (d=11 → d=10 → d=7) is filed as a separate
+SOT subtopic at `docs/SOT/dimension_cascade.md`.
 
 ## 8. Cross-substrate flag
 
