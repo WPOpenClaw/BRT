@@ -1,4 +1,4 @@
-# Book 4 Draft Outline — The Iron Bridge
+# Book 6 Draft Outline — The Iron Bridge
 
 > **Status:** Provisional. The chapter list and order will
 > shift as the manuscript is drafted. This file is the working
@@ -37,12 +37,39 @@ atomic number at every scale.
 
 Anchored: `gap44`, `gap51`, `gap135`, ch10 §1 of book3.
 
+### ch02b — The Iron Triad: Fe at 2|PG|, Co at q^q, Ni at C(8,2)
+
+The framework's iron picture is a triad, not a pair. Fe-Co-Ni
+are the only three room-temperature ferromagnets, sitting
+at consecutive Z = 26, 27, 28. Each occupies a distinct
+measure-type:
+
+- Fe (Z=26): geometric (cell-count, 2|PG(2, F₃)|)
+- Co (Z=27): algebraic (field-volume, q^q = q^(d−1))
+- Ni (Z=28): dimensional (C(8,2) = d × d_obs / 2)
+
+The chapter develops Co at q^q in detail — its role in the
+SN Ia Ni-56 → Co-56 → Fe-56 decay chain (the actual
+production route for terrestrial Fe-56), its biological role
+as the only metal in vitamin B12 (cobalamin), and its peak
+Curie-temperature among the triad despite being numerically
+in the middle. Closes with the EXPLORATORY hypothesis that
+the triad pattern repeats at Z = 44-46 (Ru-Rh-Pd) and
+Z = 76-78 (Os-Ir-Pt), with first-pass framework expressions
+for 4 of those 6 elements.
+
+Anchored: `docs/IRON_TRIAD.md`, OPEN_THREADS thread #13
+(`gap_iron_triad_geometric_forcing.py` candidate).
+
 ### ch03 — The Nuclear Binding Peak
 
 The 7-mass-number plateau between Fe-56 and Ni-62. Why these
 specific isotopes are stable. The framework's working
 hypothesis (currently EXPLORATORY) that the plateau width
-matches the d=7 observer dimension.
+matches the d=7 observer dimension. Co-59's status as the
+only stable Co isotope (in contrast to Fe's four and Ni's
+five) is named as a candidate structural fact: "single
+stable isotope at the q^q row".
 
 Anchored: `gap44`, `gap135`, ch10 §2 of book3, OPEN_THREADS
 candidate (the 7-mass-number plateau width).
@@ -100,26 +127,32 @@ Bounded Intelligence framework.
 ### ch09 — The Recursive Observer Loop
 
 The closing chapter of the iron-as-substrate argument.
-Restates the recursive loop:
+Restates the recursive loop, in its triad-aware form:
 
 > The observer made of Fe lives on a planet with a Fe magnet
 > produced by an EM field that produced the fermions that
-> produced the Fe.
+> produced the Fe — by way of Ni-56 → Co-56 → Fe-56, the
+> Type Ia supernova decay chain, with Cobalt's 77-day
+> half-life as the temporal mediator.
 
 Each step gap-script-anchored. Each link forced by the
 geometry. The loop closes back to itself: the observer is the
 recursive endpoint of a process whose every step the
-framework derives.
+framework derives — and the production-bottleneck (Co-56) sits
+at Z = q^q, the algebraic-measure leg of the iron triad.
 
 Anchored: `gap188`, `gap44`, `gap51`, `gap135`, `gap136`,
-ch10 §7.5 of book3, conclusion §8.55 of book3.
+ch10 §7.5 of book3, conclusion §8.55 of book3,
+`docs/IRON_TRIAD.md`.
 
 ### ch10 — Implications and Predictions
 
 Falsifiable predictions specific to the iron framework:
 
 - Future SETI biosignatures should reveal life based on the
-  same Fe / Ni element pair (not Mn / Co or other).
+  same Fe-Co-Ni triad element-set (not Mn / Cu or other
+  triads). The triad's three measure-types should each be
+  represented in detected biosignature chemistry.
 - Exoplanet habitability surveys should not find surface
   life on planets without magnetospheres.
 - The 7-mass-number binding-peak plateau width should be
@@ -128,6 +161,12 @@ Falsifiable predictions specific to the iron framework:
 - Brain-monitoring (EEG + cadence, the *Brain Monitor*
   product line of Book 1) should detect the same `tanh(σ)`
   signatures bmax-trained models exhibit.
+- The iron-triad pattern should repeat at Z = 44-46
+  (Ru-Rh-Pd) and Z = 76-78 (Os-Ir-Pt) with each Z
+  expressible in framework-natural arithmetic (OPEN_THREADS
+  thread #13). 4 of 6 first-pass expressions are plausible;
+  closing Pd (Z=46) and Os (Z=76) is the candidate gap-
+  script work.
 
 ### Conclusion — From Iron to Iron
 
@@ -136,6 +175,10 @@ everywhere?* and ended with *because the geometry forces it,
 and the observer reading this is the recursive endpoint of
 that geometry's work*. Tie back to Book 3's framework, Book
 2's BI architecture, Book 1's 15/16 fraction.
+
+Per the repo's series-position-equals-directory-number
+convention (see `books/README.md`), this volume sits at
+position 6 in The 15/16 Series listing from Book 1.
 
 ## Appendices (TBD)
 
@@ -158,16 +201,16 @@ contents that updates with the writing pass.
 
 ## When to start drafting
 
-Book 4 drafting begins when:
+Book 6 drafting begins when:
 
 - Book 3 manuscript-conversion is complete.
 - The casual-reader companion for Book 3 (already drafted in
   `books/book3/final/casual_reader/`) has been routed to its
   final position (separate companion / per-chapter front box /
   standalone companion volume).
-- The OPEN_THREADS items relevant to Book 4 (especially the
+- The OPEN_THREADS items relevant to Book 6 (especially the
   7-mass-number plateau-width derivation candidate) are
   either closed with a gap script or explicitly named as
-  EXPLORATORY for Book 4 to inherit.
+  EXPLORATORY for Book 6 to inherit.
 
 The user controls the timing.

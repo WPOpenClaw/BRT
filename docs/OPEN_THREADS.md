@@ -743,6 +743,212 @@ the verification pipeline is bibliographic infrastructure.
 
 ---
 
+## 12. `books/` directory renumbering — deferred `book3/` → `book12/` move
+
+**Status:** NAMED (Phase 4A of the renumbering pass landed
+the rename `book4/` → `book6/`, the new stub directories,
+the top-level `books/README.md` convention, and the pointer
+README at `books/book1/`. Phase 4B — this thread — is the
+deferred move of the BRT/LRD manuscript from `books/book3/`
+to its correct Series-position slot at `books/book12/`).
+
+**Where it lives:** `books/book3/` currently holds the
+manuscript for *Theory of 15/16ths* (the BRT / Little Red
+Dots physics book), which sits at **position 12** of *About
+The 15/16 Series* in Book 1 (*Safe AI in 42 Ways*). Per the
+repo-wide convention recorded in `books/README.md`, this
+manuscript belongs at `books/book12/`. The deferred-move
+note lives at `books/book3/README.md`.
+
+**The thread.** Renaming `book3/` to `book12/` would
+invalidate **221+ external references** to `books/book3/`
+paths from across the repo. The references break into:
+
+- 25 `data/cite_library/*.json` `cited_by` array entries
+  (physics.json, cosmology.json, history.json,
+  instrument.json — each pointing at a chapter in
+  `books/book3/final/`).
+- 6 hardcoded paths in `gap245_d2_triplet_audit.py` (the
+  d=2 carrier triplet auditor walks book3 chapters
+  looking for triplet hits).
+- 29 paths in
+  `public/results/gap245-d2-triplet-audit.json` (the
+  audit's saved output — should be regenerated, not
+  hand-edited).
+- 100+ references in the `solace-agent/reference/`
+  cross-substrate review documents (Grok, Gemini, Copilot
+  reviews of the BRT manuscript, all citing chapter
+  filenames).
+- 2-3 references in `CLAUDE.md` (the project-instructions
+  file at repo root).
+- Assorted references across `docs/` files (SOURCE_OF_TRUTH-V2.0
+  index, the SOT subtopic files, AUTHORSHIP_AND_AI_STATEMENT,
+  etc.).
+
+The move is deferred rather than immediate because the BRT/LRD
+manuscript is in active proofread + casual-reader-companion
+drafting. Renaming mid-proofread would break every external
+cite-library entry, every cross-substrate review reference, and
+the gap245 auditor's regression baseline simultaneously.
+
+**What would close it.** A single atomic commit that does:
+
+1. `git mv books/book3 books/book12` (preserves history).
+2. Mechanical find-replace `books/book3/` → `books/book12/`
+   across the 221 references catalogued above. Use a single
+   sed pass + regenerate the gap245 JSON output (don't
+   hand-edit), so the change is repeatable.
+3. Replace the now-empty `books/book3/` slot with a stub
+   README + `amendments.md` for the position-3 working
+   title *No Ammo Wasted*, matching the pattern of the
+   other position stubs created in Phase 4A (`book4/`,
+   `book5/`, `book7/`–`book11/`, `book13/`, `book14/`).
+4. Re-run the verification chain:
+   - `python scripts/proofread_book.py --book book12/final --quiet`
+     — should pass identically (the cite-library entries are
+     re-pointed, the chapter content unchanged).
+   - `python scripts/verify_symbolic_integrity.py` — must
+     PASS.
+   - `python scripts/verify_no_hedging.py` — must remain
+     CLEAN.
+   - `python gap245_d2_triplet_audit.py` — must reproduce
+     the baseline number of triplet hits with the new
+     `books/book12/` paths.
+   - `python scripts/cite_library.py --stats` — must
+     load all four domains and report the same
+     VERIFIED counts as before the move.
+5. Update `books/README.md` table to mark `book3/` as the
+   *No Ammo Wasted* stub and `book12/` as the BRT/LRD
+   manuscript home.
+6. Update CLAUDE.md path references and any SOURCE_OF_TRUTH
+   subtopic file referencing `books/book3/`.
+7. Commit as one move with a descriptive message naming
+   the deferred-move trigger condition that fired (BRT
+   manuscript finalised).
+
+**Trigger condition.** Execute Phase 4B when **all** of the
+following are true:
+
+- The BRT/LRD manuscript proofread is complete (no in-flight
+  chapter edits expected within the next session).
+- The casual-reader companion at `books/book3/final/casual_reader/`
+  is signed off in its final position (separate companion /
+  per-chapter front box / standalone volume — the routing
+  question is itself a deferred decision).
+- The amendments register at `books/book3/final/amendments.md`
+  is the active errata register (one amendment already filed,
+  more may land before manuscript conversion).
+- No active OPEN_THREADS work targets paths under
+  `books/book3/` (so the rename doesn't conflict with
+  another deferred move).
+
+**Cross-substrate flag.** None — this is repo-organisational
+tooling, not new research. The physics and math claims are
+unaffected by the directory layout; only path strings move.
+The cross-substrate review documents at
+`solace-agent/reference/` will need their `books/book3/`
+path mentions updated, but their content (the substantive
+review of the manuscript) does not change.
+
+---
+
+## 13. Iron-triad geometric forcing — Co at q^q + period-5/6 extension
+
+**Status:** NAMED (the math layer of the period-4 triad —
+Z_Fe = 2|PG|, Z_Co = q^q, Z_Ni = C(8,2) — is DERIVED. The
+period-5 and period-6 triad expressions are first-pass
+plausible for 4 of 6 elements; closing the remaining 2 (Pd
+at Z=46, Os at Z=76) is the candidate gap-script work).
+
+**Where it lives:** `docs/IRON_TRIAD.md` (filed 2026-05-09)
+is the research note. Anchored to existing gap44 / gap51 /
+gap135 (period-4 triad math) and to the Book 6 outline
+(`books/book6/_OUTLINE.md` ch02b). The companion document
+`docs/THE_IRON_BRIDGE.md` (April 2026, 1203 lines) presents
+the iron picture as a Fe-Ni pair and is correct at the
+pair-level; the triad upgrade is in IRON_TRIAD.md.
+
+**The thread.** The framework's iron-group analysis previously
+operated on a Fe-Ni pair. The user's 2026-05-09 observation
+(Cobalt sitting bang in the middle of the magnetic triad on a
+wall periodic table) led to the recognition that:
+
+1. **Period 4 triad** (DERIVED): Z = {26, 27, 28} =
+   {2|PG(2,F₃)|, q^q, C(8,2)} spans three distinct measure-
+   types (geometric / algebraic / dimensional). The math
+   checks; the mechanism claim that this is "geometrically
+   required" is EXPLORATORY pending a closing gap script.
+2. **Period 5 triad** (Ru-Rh-Pd, Z = 44-46): first-pass
+   plausible expressions for Ru (4×11 = d×d_max) and Rh
+   (3×15 = q×(d²−1)). Pd at Z=46 = 2×23 has no clean
+   framework expression yet.
+3. **Period 6 triad** (Os-Ir-Pt, Z = 76-78): first-pass
+   plausible expressions for Ir (7×11 = d_obs×d_max) and Pt
+   (6×13 = 6|PG|). Os at Z=76 = 4×19 has no clean
+   framework expression yet.
+
+The pattern is suggestive (7 of 9 entries plausible) but
+**not yet closed**. The candidate gap script
+`gap_iron_triad_geometric_forcing.py` would:
+
+- Verify the period-4 expressions match Z_Fe, Z_Co, Z_Ni.
+- Test the period-5 candidate expressions (Ru = d×d_max,
+  Rh = q×(d²−1)) against Z_Ru = 44, Z_Rh = 45.
+- Search for clean framework expressions for Pd at Z=46
+  and Os at Z=76. Candidates: 46 = 2×|PG|+|PG|+|PG|/...,
+  46 = q²+q+(...) — needs systematic search across
+  framework's structural numbers.
+- Test period-6 candidate expressions (Ir = d_obs×d_max,
+  Pt = 6|PG|).
+- If all 9 expressions close, name the iron-triad
+  geometric forcing as a new structural identity at the
+  d-block saturation surface across periods 4-6.
+- If 7 of 9 close but 2 don't, name the partial closure
+  and file the unresolved 2 as further open threads.
+
+**Cobalt-specific subtests** (DERIVED arithmetic):
+
+- Z_Co = 27 = 3³ = q^q at q=3.
+- Z_Co = q^(d−1) at d=4 (since q = d−1 = 3).
+- Co-59 is the only stable Co isotope (in contrast to Fe's
+  4 and Ni's 5) — "single stable isotope at the q^q row" is
+  a candidate structural fact to test.
+- Co-56 → Fe-56 has T½ = 77.27 days; the half-life ratio
+  T_Co / T_Ni = 77.27 / 6.07 = 12.7 — candidate for a
+  framework expression.
+
+**Cross-substrate flag.** When `gap_iron_triad_geometric_forcing.py`
+is drafted, this thread becomes a candidate for the multi-
+substrate audit method (Grok / Gemini / Copilot). Period-5/6
+triad expressions are the kind of pattern-matching that
+benefits from independent substrate review — the framework
+has absorbed pattern-matching objections before, and a
+cross-substrate check would either close the pattern or
+surface where the analogy breaks down.
+
+**What would close it.** The gap script
+`gap_iron_triad_geometric_forcing.py` running with PASS on:
+
+- Period-4 triad math (3 expressions, 3 tests minimum).
+- Period-5 triad math (3 expressions, ideally clean for
+  all 3; first-pass shows 2 of 3).
+- Period-6 triad math (3 expressions, ideally clean for
+  all 3; first-pass shows 2 of 3).
+- Co-specific structural facts (single stable isotope,
+  Co-56 half-life ratio).
+- Total ≥ 12 PASS tests with FALSIF = 0.
+- An anchored entry in `docs/IRON_TRIAD.md` upgrading the
+  EXPLORATORY status to DERIVED for the elements that
+  close.
+
+When this thread closes, `docs/THE_IRON_BRIDGE.md` should be
+updated to use Fe-Co-Ni triad language at the framing level,
+the Book 6 ch02b material moves from EXPLORATORY to DERIVED,
+and the research note `docs/IRON_TRIAD.md` becomes
+historical (its math layer absorbed into the gap script).
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but

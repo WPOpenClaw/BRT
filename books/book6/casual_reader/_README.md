@@ -1,6 +1,6 @@
-# Casual Reader's Companion — Book 4 (placeholder)
+# Casual Reader's Companion — Book 6 (placeholder)
 
-This directory will hold the casual-reader companion to Book 4
+This directory will hold the casual-reader companion to Book 6
 (working title *The Iron Bridge*) when the manuscript is
 drafted. The companion follows the same Penrose-style
 signposting pattern established in
@@ -12,14 +12,14 @@ not read the math.
 
 ## Status
 
-**Placeholder.** Book 4 has not yet been drafted. This
+**Placeholder.** Book 6 has not yet been drafted. This
 directory exists so the companion structure is ready when
 the chapters are written. See `../README.md` and
 `../_OUTLINE.md` for the book's current status and outline.
 
 ## When this fills in
 
-The casual-reader files for Book 4 will be drafted alongside
+The casual-reader files for Book 6 will be drafted alongside
 the corresponding chapters as the manuscript is written, in
 the same way the Book 3 companion was drafted as a
 post-proofread amendment after the chapters were finalised.
