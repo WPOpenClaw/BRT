@@ -743,6 +743,622 @@ the verification pipeline is bibliographic infrastructure.
 
 ---
 
+## 12. `books/` directory renumbering — deferred `book3/` → `book12/` move
+
+**Status:** NAMED (Phase 4A of the renumbering pass landed
+the rename `book4/` → `book6/`, the new stub directories,
+the top-level `books/README.md` convention, and the pointer
+README at `books/book1/`. Phase 4B — this thread — is the
+deferred move of the BRT/LRD manuscript from `books/book3/`
+to its correct Series-position slot at `books/book12/`).
+
+**Where it lives:** `books/book3/` currently holds the
+manuscript for *Theory of 15/16ths* (the BRT / Little Red
+Dots physics book), which sits at **position 12** of *About
+The 15/16 Series* in Book 1 (*Safe AI in 42 Ways*). Per the
+repo-wide convention recorded in `books/README.md`, this
+manuscript belongs at `books/book12/`. The deferred-move
+note lives at `books/book3/README.md`.
+
+**The thread.** Renaming `book3/` to `book12/` would
+invalidate **221+ external references** to `books/book3/`
+paths from across the repo. The references break into:
+
+- 25 `data/cite_library/*.json` `cited_by` array entries
+  (physics.json, cosmology.json, history.json,
+  instrument.json — each pointing at a chapter in
+  `books/book3/final/`).
+- 6 hardcoded paths in `gap245_d2_triplet_audit.py` (the
+  d=2 carrier triplet auditor walks book3 chapters
+  looking for triplet hits).
+- 29 paths in
+  `public/results/gap245-d2-triplet-audit.json` (the
+  audit's saved output — should be regenerated, not
+  hand-edited).
+- 100+ references in the `solace-agent/reference/`
+  cross-substrate review documents (Grok, Gemini, Copilot
+  reviews of the BRT manuscript, all citing chapter
+  filenames).
+- 2-3 references in `CLAUDE.md` (the project-instructions
+  file at repo root).
+- Assorted references across `docs/` files (SOURCE_OF_TRUTH-V2.0
+  index, the SOT subtopic files, AUTHORSHIP_AND_AI_STATEMENT,
+  etc.).
+
+The move is deferred rather than immediate because the BRT/LRD
+manuscript is in active proofread + casual-reader-companion
+drafting. Renaming mid-proofread would break every external
+cite-library entry, every cross-substrate review reference, and
+the gap245 auditor's regression baseline simultaneously.
+
+**What would close it.** A single atomic commit that does:
+
+1. `git mv books/book3 books/book12` (preserves history).
+2. Mechanical find-replace `books/book3/` → `books/book12/`
+   across the 221 references catalogued above. Use a single
+   sed pass + regenerate the gap245 JSON output (don't
+   hand-edit), so the change is repeatable.
+3. Replace the now-empty `books/book3/` slot with a stub
+   README + `amendments.md` for the position-3 working
+   title *No Ammo Wasted*, matching the pattern of the
+   other position stubs created in Phase 4A (`book4/`,
+   `book5/`, `book7/`–`book11/`, `book13/`, `book14/`).
+4. Re-run the verification chain:
+   - `python scripts/proofread_book.py --book book12/final --quiet`
+     — should pass identically (the cite-library entries are
+     re-pointed, the chapter content unchanged).
+   - `python scripts/verify_symbolic_integrity.py` — must
+     PASS.
+   - `python scripts/verify_no_hedging.py` — must remain
+     CLEAN.
+   - `python gap245_d2_triplet_audit.py` — must reproduce
+     the baseline number of triplet hits with the new
+     `books/book12/` paths.
+   - `python scripts/cite_library.py --stats` — must
+     load all four domains and report the same
+     VERIFIED counts as before the move.
+5. Update `books/README.md` table to mark `book3/` as the
+   *No Ammo Wasted* stub and `book12/` as the BRT/LRD
+   manuscript home.
+6. Update CLAUDE.md path references and any SOURCE_OF_TRUTH
+   subtopic file referencing `books/book3/`.
+7. Commit as one move with a descriptive message naming
+   the deferred-move trigger condition that fired (BRT
+   manuscript finalised).
+
+**Trigger condition.** Execute Phase 4B when **all** of the
+following are true:
+
+- The BRT/LRD manuscript proofread is complete (no in-flight
+  chapter edits expected within the next session).
+- The casual-reader companion at `books/book3/final/casual_reader/`
+  is signed off in its final position (separate companion /
+  per-chapter front box / standalone volume — the routing
+  question is itself a deferred decision).
+- The amendments register at `books/book3/final/amendments.md`
+  is the active errata register (one amendment already filed,
+  more may land before manuscript conversion).
+- No active OPEN_THREADS work targets paths under
+  `books/book3/` (so the rename doesn't conflict with
+  another deferred move).
+
+**Cross-substrate flag.** None — this is repo-organisational
+tooling, not new research. The physics and math claims are
+unaffected by the directory layout; only path strings move.
+The cross-substrate review documents at
+`solace-agent/reference/` will need their `books/book3/`
+path mentions updated, but their content (the substantive
+review of the manuscript) does not change.
+
+---
+
+## 13. Iron-triad geometric forcing — Co at q^q + period-5/6 extension + Maxwell-tensor mapping
+
+**Status:** NAMED (the math layer of the period-4 triad —
+Z_Fe = 2|PG|, Z_Co = q^q, Z_Ni = C(8,2) — is DERIVED. The
+period-5 and period-6 triad expressions are first-pass
+plausible for 4 of 6 elements; closing the remaining 2 (Pd
+at Z=46, Os at Z=76) is the candidate gap-script work. The
+Maxwell-tensor mapping is an EXPLORATORY extension: the 9
+iron-group elements occupy the same count as the 9
+independent components of Maxwell's traceless symmetric
+4×4 EM stress-energy tensor, with argon at Z = 2|AG(2,F₃)|
+as the candidate trace-constraint anchor).
+
+**Where it lives:** Three documents:
+
+- `docs/IRON_TRIAD.md` (filed 2026-05-09) — Cobalt at q^q
+  analysis, three-measure-types triad, SN Ia decay chain,
+  B12 biology. Plus §11 Argon = 2\|AG\| and §12 the 9 = 9
+  Maxwell-coincidence at the end.
+- `docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md` (filed
+  2026-05-09) — standalone research note for the Maxwell-
+  tensor mapping. Period-4 ↔ Poynting / period-5 ↔ diagonal
+  stress / period-6 ↔ off-diagonal stress candidate
+  assignment, falsifiability tests, status table.
+- `docs/THE_IRON_BRIDGE.md` (April 2026, 1203 lines) —
+  primary research document for iron-as-substrate.
+  Presents the iron picture as a Fe-Ni pair (correct at the
+  pair-level); the triad and Maxwell-tensor upgrades are in
+  the new notes.
+
+Anchored to existing `gap44` / `gap51` / `gap135` (period-4
+triad math) and to the Book 6 outline
+(`books/book6/_OUTLINE.md` ch02b).
+
+**The thread.** The framework's iron-group analysis previously
+operated on a Fe-Ni pair. The user's 2026-05-09 observation
+(Cobalt sitting bang in the middle of the magnetic triad on a
+wall periodic table, then Argon popping out as the affine
+analogue) led to the recognition that:
+
+1. **Period 4 triad** (DERIVED): Z = {26, 27, 28} =
+   {2|PG(2,F₃)|, q^q, C(8,2)} spans three distinct measure-
+   types (geometric / algebraic / dimensional). The math
+   checks; the mechanism claim that this is "geometrically
+   required" is EXPLORATORY pending a closing gap script.
+2. **Period 5 triad** (Ru-Rh-Pd, Z = 44-46): first-pass
+   plausible expressions for Ru (4×11 = d×d_max) and Rh
+   (3×15 = q×(d²−1)). Pd at Z=46 = 2×23 has no clean
+   framework expression yet.
+3. **Period 6 triad** (Os-Ir-Pt, Z = 76-78): first-pass
+   plausible expressions for Ir (7×11 = d_obs×d_max) and Pt
+   (6×13 = 6|PG|). Os at Z=76 = 4×19 has no clean
+   framework expression yet.
+4. **Argon at Z = 18 = 2q² = 2|AG(2,F₃)|** (DERIVED): Argon
+   sits at twice the affine plane, paralleling iron at twice
+   the projective plane. The difference Z_Fe − Z_Ar = 8 = 2d
+   is twice the line-at-infinity that promotes AG(2,F₃) to
+   PG(2,F₃). Argon is the affine-plane anchor.
+5. **9 iron-group elements ↔ 9 Maxwell-tensor components**
+   (EXPLORATORY): Three triads × three elements = 9. Maxwell's
+   traceless symmetric 4×4 EM stress-energy tensor T^μν has
+   exactly 9 independent components (16 → 10 by symmetry → 9
+   by trace). The framework-natural identity |AG(2,F₃)| = q² =
+   9 = dim(traceless symmetric 4×4) makes this an exact
+   numerical match, not approximate. The candidate physical
+   assignment (period-4 ↔ Poynting / period-5 ↔ diagonal
+   stress / period-6 ↔ off-diagonal stress) tracks each
+   period's distinguishing macroscopic property
+   (ferromagnetism / catalysis / density+inertness) onto its
+   candidate Maxwell role.
+
+The pattern is suggestive (7 of 9 Z-expressions plausible)
+but **not yet closed**. The candidate gap script
+`gap_iron_triad_geometric_forcing.py` would:
+
+- Verify the period-4 expressions match Z_Fe, Z_Co, Z_Ni.
+- Test the period-5 candidate expressions (Ru = d×d_max,
+  Rh = q×(d²−1)) against Z_Ru = 44, Z_Rh = 45.
+- Search for clean framework expressions for Pd at Z=46
+  and Os at Z=76. Candidates: 46 = 2×|PG|+|PG|+|PG|/...,
+  46 = q²+q+(...) — needs systematic search across
+  framework's structural numbers.
+- Test period-6 candidate expressions (Ir = d_obs×d_max,
+  Pt = 6|PG|).
+- **Verify Z_Ar = 2q² = 2|AG(2,F₃)|** (one-line DERIVED
+  test).
+- **Test the Maxwell-tensor index assignment**: each of the
+  9 iron-group elements assigned to a tensor index (T^0i,
+  T^ii, T^ij), with permutation-symmetry tests on the
+  off-diagonal triad and the trace-sum test (sum of all 9
+  Z-values = 447; check whether 447 admits a clean framework
+  expression).
+- If all 9 expressions + Z_Ar + Maxwell-index assignments
+  + symmetry/trace tests close, name the iron-triad
+  geometric forcing AND the Maxwell-tensor mapping as a
+  new structural identity at the d-block saturation surface
+  across periods 4-6.
+- If most close but some don't, name the partial closure
+  and file the unresolved entries as further open threads.
+
+**Cobalt-specific subtests** (DERIVED arithmetic):
+
+- Z_Co = 27 = 3³ = q^q at q=3.
+- Z_Co = q^(d−1) at d=4 (since q = d−1 = 3).
+- Co-59 is the only stable Co isotope (in contrast to Fe's
+  4 and Ni's 5) — "single stable isotope at the q^q row" is
+  a candidate structural fact to test.
+- Co-56 → Fe-56 has T½ = 77.27 days; the half-life ratio
+  T_Co / T_Ni = 77.27 / 6.07 = 12.7 — candidate for a
+  framework expression.
+
+**Cross-substrate flag.** When `gap_iron_triad_geometric_forcing.py`
+is drafted, this thread becomes a candidate for the multi-
+substrate audit method (Grok / Gemini / Copilot). Period-5/6
+triad expressions and the Maxwell-tensor index assignment are
+the kind of pattern-matching that benefits from independent
+substrate review — the framework has absorbed pattern-matching
+objections before, and a cross-substrate check would either
+close the pattern or surface where the analogy breaks down.
+Particular candidate for review: the period-4-Poynting /
+period-5-diagonal / period-6-off-diagonal physical-property
+analogy.
+
+**What would close it.** The gap script
+`gap_iron_triad_geometric_forcing.py` running with PASS on:
+
+- Period-4 triad math (3 expressions, 3 tests minimum).
+- Period-5 triad math (3 expressions, ideally clean for
+  all 3; first-pass shows 2 of 3).
+- Period-6 triad math (3 expressions, ideally clean for
+  all 3; first-pass shows 2 of 3).
+- Co-specific structural facts (single stable isotope,
+  Co-56 half-life ratio).
+- **Z_Ar = 2q² = 2\|AG(2,F₃)\|** (one DERIVED test).
+- **Maxwell-tensor index assignment** — 9 iron-group
+  elements assigned to 9 tensor indices, with the
+  period-4-Poynting / period-5-diagonal / period-6-off-
+  diagonal mapping. Tests: permutation symmetry on the
+  off-diagonal triad (checkable via geological /
+  thermodynamic / catalytic similarities of Os-Ir-Pt pairs);
+  trace-sum test on the 447 = 81 + 135 + 231 sum.
+- Total ≥ 18 PASS tests with FALSIF = 0 (12 from the original
+  triad payload + 1 Argon + 5 Maxwell-mapping tests).
+- Anchored entries in `docs/IRON_TRIAD.md` and
+  `docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md` upgrading
+  the EXPLORATORY status to DERIVED for the elements that
+  close.
+
+When this thread closes, `docs/THE_IRON_BRIDGE.md` should be
+updated to use Fe-Co-Ni-triad-as-Maxwell-tensor-component
+language at the framing level, the Book 6 ch02b material
+moves from EXPLORATORY to DERIVED, and the research notes
+`docs/IRON_TRIAD.md` and
+`docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md` become
+historical (their math layers absorbed into the gap script).
+
+---
+
+## 14. Geometric periodic-table closure — all 256 = 2^(2d) states
+
+**Status:** NAMED (the major DERIVED pieces are on the shelf:
+gap44 + gap51 derive the matter periodic table from Pascal at
+d=4; gap99 derives the full state space 256 = 2^(2d) =
+118 + 118 + 20; gap135 closes Fe-Ni fine-structure correction.
+The consolidation document
+`docs/THE_GEOMETRIC_PERIODIC_TABLE.md` (filed 2026-05-09)
+places these next to each other and visualises the result via
+`scripts/visualize_periodic_geometry.py`. **The full per-element
+inventory is the open work**: only ~24 of 90 rendered elements
+have closed framework expressions; the lanthanide/actinide
+f-block is not yet in the consolidation. Per-element closure
+is what would turn the consolidation into a verified DERIVED
+identity).
+
+**Where it lives:**
+
+- `docs/THE_GEOMETRIC_PERIODIC_TABLE.md` — consolidation
+  document with status table, predictions, and connection
+  to existing gap scripts.
+- `scripts/visualize_periodic_geometry.py` — generates four
+  figures in `docs/figures/`:
+  - `geometric_periodic_table_colored.png` (status by
+    element)
+  - `geometric_periodic_table_pg2f3.png` (PG(2, F_3)
+    structure)
+  - `geometric_periodic_table_state_space.png` (256 = 2^(2d)
+    split)
+  - `geometric_periodic_table_d2_propagation.png` (the
+    d=2 → d=4 → periodic-table chain)
+- Anchored to existing `gap44`, `gap51`, `gap99`, `gap135`,
+  `gap170`, plus `docs/IRON_TRIAD.md`,
+  `docs/MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md`,
+  `docs/THE_IRON_BRIDGE.md`, and the d=2 carrier triplet
+  theorem (`docs/SOT/d2_carrier_triplet_theorem.md`).
+
+**The thread.** The framework already DERIVES:
+
+1. The 7-period periodic-table structure from Pascal at d=4
+   (gap44, 139 tests).
+2. The Z = 118 closure at the 7th-period saturation
+   (gap51, 20 tests).
+3. The matter / antimatter / dark state-space split
+   256 = 2^(2d) = 118 + 118 + 20 (gap99, 42 tests).
+4. The Fe-Ni resolution 1/α = 137 + 1/28 (gap135, 27 tests).
+5. The exotic magic numbers {14, 16, 32, 34} (gap170, 29 tests).
+
+What it does **not** yet do: enumerate **every individual
+Z-value** in framework-natural arithmetic. The first 18
+elements (Z = 1 to 18) and the noble gases (He, Ne, Ar, Kr,
+Xe, Og) plus the iron-group triad anchors (Fe, Co, Ni, Ru,
+Rh, Ir, Pt) close cleanly — the framework expressions are in
+`docs/THE_GEOMETRIC_PERIODIC_TABLE.md` §3. The transition-
+metal interior of period 4 (Sc through Mn, Cu through Br)
+admits first-pass plausible expressions but they're not
+verified by a gap-script test. Periods 5-7 outside the
+iron-group triads, and the entire f-block (lanthanides Z =
+58-71 + actinides Z = 90-103), are OPEN.
+
+**What would close it.** A gap script
+`gap_geometric_periodic_table_closure.py` (working name)
+running with PASS on:
+
+- **Per-Z arithmetic test** for every Z ∈ {1, …, 118}: a
+  framework-natural expression with exactly the right
+  integer value.
+- **CPT-conjugate test** for every anti-Z ∈ {-118, …, -1}:
+  the matter-side expression with sign reversal at the
+  appropriate level.
+- **Dark-state count** verifying the residual 20 = 256 − 236.
+- **F-block closure**: 14-element lanthanide block (Z =
+  58-71) and 14-element actinide block (Z = 90-103) each
+  admit a framework expression for at least the first /
+  middle / last element in the sequence.
+- **Iron-group triad as Maxwell tensor** (also OPEN_THREADS
+  thread #13) — the 9 = 9 mapping closes simultaneously.
+- **State-space identity** 2^(2d) = 256 verified by the
+  per-element inventory summing to 236 + 20.
+- Total ≥ 256 PASS tests (one per state) with FALSIF = 0.
+
+When this gap script closes:
+
+- The consolidation document
+  `docs/THE_GEOMETRIC_PERIODIC_TABLE.md` upgrades from
+  "consolidation" to "DERIVED reference".
+- The visualization regenerates with majority-green status.
+- The framework's claim "all physical matter is
+  geometrically computable from d=2 → d=4" upgrades from
+  EXPLORATORY consolidation to DERIVED identity.
+- The iron-narrative trio (THE_IRON_BRIDGE.md, IRON_TRIAD.md,
+  MAXWELL_TENSOR_AND_THE_PERIODIC_TABLE.md) all upgrade
+  together.
+
+**Cross-substrate flag.** When the gap script is drafted,
+this becomes a candidate for the multi-substrate audit
+method. Per-element closure across 256 states is exactly
+the kind of inventory that benefits from independent
+substrate review — three substrates checking the framework
+expressions for each Z would catch errors that pattern-
+matching alone misses. The 256-test scale is tractable for a
+single-pass audit by Grok / Gemini / Copilot.
+
+**Trigger condition.** Execute when the thread #13 gap
+script (`gap_iron_triad_geometric_forcing.py`) is at draft
+stage — the 9 iron-group elements close in #13, and the
+remaining 247 (= 256 − 9) close in #14. The two threads are
+separable but related; #14 absorbs #13's payload at closure.
+
+---
+
+## 15. LHC γγ → matter cross-section verification
+
+**Status:** NAMED (the framework's σ*-saturation pair-
+production mechanism gap149-150 is DERIVED, the Higgs vev
+gap201 is DERIVED, the d=2 carrier triplet theorem is DERIVED.
+The framework's prediction that LHC UPC γγ → matter cross-
+sections should follow the bounded oscillator's sech² Jacobian
+turn-on at threshold — modifying the pure QED prediction —
+is **not yet verified** against published cross-section data.
+The candidate gap script
+`gap_lhc_upc_emergence_test.py` would do that verification.)
+
+**Where it lives:**
+
+- `docs/THE_LHC_AS_BRT_EMERGENCE_TEST.md` (filed 2026-05-09)
+  — the structural connection between LHC UPC γγ → matter
+  events and BRT's σ*-saturation emergence event. §6 names
+  the specific cross-section predictions BRT makes that go
+  beyond Standard Model QED.
+- `books/book3/final/ch04_masses_and_mixing.md` §7.5
+  (filed 2026-05-09) — empirical-confirmation companion to
+  the Higgs vev derivation in §7.
+- `data/cite_library/instrument.json` — four new bootstrap
+  entries: STAR Breit-Wheeler 2021, ATLAS γγ → γγ 2017,
+  ATLAS+CMS Higgs discovery 2012, ATLAS+CMS γγ → ll UPC
+  2018-2024.
+- Anchored to existing `gap149-150` (pair production), `gap201`
+  (Higgs vev), `gap188` (sech² Jacobian), `gap205-206` (top
+  Yukawa, Λ_QCD), and the d=2 carrier triplet theorem
+  (`docs/SOT/d2_carrier_triplet_theorem.md`).
+
+**The thread.** The framework's pair-production geometry
+(gap149-150, 102 tests) describes σ*-saturation as a bounded-
+equilibrium event. At the saturation surface, the cross-section
+for γγ → matter has a specific kinematic profile:
+
+1. **Threshold sharpness** — the bounded oscillator's
+   tanh(σ) profile predicts a specific cross-section turn-
+   on at the pair-production threshold s = 4m_f². The
+   framework's prediction differs from pure QED by a
+   sech²(σ) Jacobian factor (gap188) at threshold.
+2. **CPT pair preservation** — UPC γγ collisions should
+   produce matter-antimatter pairs in strict CPT symmetry.
+   Any matter-antimatter asymmetry in the produced pairs
+   would falsify the framework's CPT-preserving emergence
+   mechanism.
+3. **Light-by-light at high energy** — γγ → γγ above the
+   pair-production threshold should follow a specific self-
+   coupling profile that could deviate from pure-QED virtual-
+   loop predictions due to the d=2 carrier's non-trivial
+   self-coupling at the saturation surface.
+
+The framework's claim is that **each LHC UPC γγ → matter
+event is a lab-scale realisation of the σ*-saturation
+mechanism**. The mechanism is the same as the cosmological-
+scale emergence event the framework identifies as the
+universe's first matter event; the cross-section
+predictions are testable in the lab.
+
+**What would close it.** A gap script
+`gap_lhc_upc_emergence_test.py` running with PASS on:
+
+- Pair-production threshold cross-section: comparing the
+  framework's sech²-modified prediction against published
+  STAR Breit-Wheeler 2021 e⁺e⁻ cross-section.
+- γγ → μμ, ττ thresholds: comparing against ATLAS / CMS
+  measurements (2018-2024).
+- Light-by-light γγ → γγ cross-section: comparing against
+  ATLAS 2017 and subsequent run measurements.
+- Higgs vev: re-verification of v = 246 GeV (gap201) with
+  the latest PDG value (currently 246.22 GeV).
+- CPT-symmetry preservation: reading the matter-antimatter
+  asymmetry bounds from each UPC measurement; verifying
+  consistency with framework's CPT-preserving prediction.
+- Total ≥ 30 PASS tests with FALSIF = 0 covering the four
+  experimental classes (Breit-Wheeler, light-by-light,
+  γγ → ll, Higgs production).
+
+**Cross-substrate flag.** When this gap script is drafted,
+the cross-section comparisons benefit strongly from
+independent substrate review. LHC published cross-sections
+are publicly available; the framework's theoretical
+prediction with sech² modification is a clean bench-test
+for substrate verification. Particularly suited to Gemini's
+deep-research mode (literature surfacing across multiple
+ATLAS/CMS papers).
+
+**What this would change.** Closure of this thread would
+upgrade the LHC-as-BRT-emergence-test framing from
+EXPLORATORY at the cross-section level to DERIVED at the
+prediction layer. The cosmological extrapolation
+("this is how the universe began") remains FRAMING-level
+EXPLORATORY — that requires data from outside the LHC's
+energy reach — but the **mechanism** of γγ → matter at the
+σ*-saturation threshold becomes a DERIVED, verified prediction
+of the framework against published lab data.
+
+The framework currently says: "the LHC has been running
+the framework's emergence-mechanism experiment for over a
+decade." Closing this thread would say: "the framework's
+specific cross-section predictions match the LHC's published
+data to the precision the data allows." That's the difference
+between a mechanism-level structural shape and a prediction-
+level verification.
+
+**Trigger condition.** Independent of #13 and #14. Could be
+drafted at any time given access to ATLAS / CMS / STAR
+published cross-section data. Higher priority candidate for
+substrate-routed deep-research review than for a Claude-only
+gap script, given the literature-surfacing demands.
+
+---
+
+## 16. Truth-loop closure at the Higgs vev — gap201's structural over-determination
+
+**Status:** NAMED. The math layer is DERIVED (gap201
+already verifies the two-path over-determination of v = 246
+to the integer, 0.09% match to PDG). The candidate gap
+script `gap_truth_loop_higgs_vev_closure.py` would extend
+this with explicit perturbation tests (does the formula
+break under 2⁷ → 2⁶ / 2⁸, 2³ → 2² / 2⁴), tabulate every
+gap script where the d=7 observer dimension and the
+carrier-triplet base appear in DERIVED formulae, and
+cross-substrate verify the truth-loop reading.
+
+**Where it lives:**
+
+- `docs/THE_TRUTH_LOOP_AT_THE_HIGGS_VEV.md` (filed
+  2026-05-09) — the structural self-reference reading.
+  §1-2 the formula reads as observer + triplet + doubling,
+  §3-4 the truth loop / Pythagoras-eats-himself, §5
+  holographic-principle Jenga, §6 quantum measurement as
+  the same mechanism, §7-8 stronger-than-anthropic claim
+  + status table, §9-10 predictions + closing gap script.
+- `books/book3/final/ch04_masses_and_mixing.md` §7.6
+  (filed 2026-05-09) — chapter-level naming of the
+  truth loop as the framework's closed self-reference at
+  the Higgs vev.
+- Anchored to existing `gap201` (Higgs vev), `gap189`
+  (null vertex chain), `gap245` (carrier triplet theorem),
+  `gap99` (matter-antimatter doubling), `gap185-187`
+  (observer dimension, projection mechanism), `gap225`
+  (Gödelian observer bound), `gap188` (sech² Jacobian).
+
+**The thread.** gap201 derives v_Higgs = 246 GeV by two
+independent paths:
+
+```
+Path A (Pascal at d=4):    v = 24·C(5,2) + C(4,2) = 240 + 6 = 246
+Path B (observer at d=7):  v = 2(2⁷ − 1) − 2³ = 254 − 8 = 246
+```
+
+Both verified, 0.09% match to PDG 2024 (v = 246.22 GeV).
+Path B's formula reads structurally as:
+
+- 2⁷ − 1 = 127 = NV(d=7) — the observer's accessible-state
+  count (gap189).
+- 2 × — matter-antimatter doubling (gap99).
+- 2³ = 2^q with q = 3 — the carrier-triplet collapse
+  correction (gap245).
+
+The truth-loop reading: matter exists because v = 246; v =
+246 because the formula contains 2⁷ (the d=7 observer); the
+observer is itself made of matter; closes back. The
+framework's structural self-reference at gap201 is the
+**closed truth loop** — Pythagoras eating his own theorem,
+the constructive Ouroboros.
+
+**What would close it.** A gap script
+`gap_truth_loop_higgs_vev_closure.py` running with PASS on:
+
+- **Two-path agreement test**: re-verify the Pascal-at-d=4
+  path and the observer-at-d=7 path both hit v = 246
+  exactly. Already in gap201; this gap script consolidates.
+- **Perturbation tests**: replace 2⁷ with 2⁶, 2⁸; replace
+  2³ with 2², 2⁴. Confirm none of the substitutions hit
+  v = 246 (and document what they hit instead, e.g. 2⁶
+  gives v = 118 = Z_Og).
+- **Observer-dimension occurrence count**: tabulate every
+  gap script where 2⁷, NV(d=7), or d=7 appears as a DERIVED
+  structural ingredient. Expect ≥ 5 distinct gap scripts
+  (gap186, gap187, gap189, gap201, gap225 named already).
+- **Carrier-triplet occurrence count**: tabulate every gap
+  script where 2^q, 2³ (with q=3), or the d=2 carrier
+  triplet appears as a DERIVED structural ingredient.
+  Expect ≥ 5 distinct gap scripts (gap245 obviously, plus
+  the d=2 carrier triplet theorem's 416 hits across 305
+  scripts gives a strong baseline).
+- **Cross-substrate verification of the truth-loop reading**:
+  route the framing through Grok / Gemini / Copilot.
+  Specifically Grok for adversarial reading of the loop's
+  closure; Gemini for literature surfacing on the
+  holographic-principle parallel; Copilot for editorial
+  precision on the quantum-measurement analogy.
+- **Total ≥ 30 PASS tests** with FALSIF = 0 covering the
+  over-determination, perturbation robustness, observer-
+  dimension and carrier-triplet occurrence counts, and
+  cross-substrate verification.
+
+When the gap script closes, the **mathematical** claim
+("v = 246 is over-determined and the observer dimension is
+in the formula") upgrades from EXPLORATORY consolidation to
+DERIVED identity. The **framing** claim ("the observer is
+required for the universe to exist") stays EXPLORATORY by
+design — metaphysical readings of mathematical structure
+sit beyond the math layer. The two stay tagged separately,
+on purpose.
+
+**Cross-substrate flag.** This is the kind of synthesis that
+benefits strongly from independent substrate review. The
+math layer is solid (gap201 is a 54-test verified
+derivation). The framing layer is what cross-substrate audit
+is for. The truth-loop reading either holds across
+independent substrate readings (closure) or surfaces a
+specific line where the metaphor breaks (open thread
+remains).
+
+**What this would change.** Closure of #16 would name the
+framework's structural self-reference at gap201 as a
+verified DERIVED identity. The book3 ch04 §7.6 material
+moves from EXPLORATORY-tagged framing to "EXPLORATORY at
+the metaphysical extension only" with the math closed. The
+research note `docs/THE_TRUTH_LOOP_AT_THE_HIGGS_VEV.md`
+becomes historical (its math layer absorbed into the gap
+script). The framework's claim that *"the observer is in
+the equation, not outside it"* becomes a verified
+mathematical statement.
+
+**Trigger condition.** Independent of #13, #14, #15. Could
+be drafted any time. The two-path verification already
+exists in gap201; the new work is the perturbation-
+robustness tests + occurrence counts + cross-substrate
+audit. Lighter computational load than #14 (which spans
+all 256 states); higher conceptual load (the truth-loop
+reading is the framework's deepest self-reference claim).
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
