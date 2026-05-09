@@ -1,17 +1,29 @@
 # THE OBSERVER SLOT
 
 > **Status:** Refinement note. Names the precise distinction
-> between the **observer slot** (the d=7 dimensional
+> between the **observer slot** (the d=7 and d=11 dimensional
 > architecture, mathematically required by gap201's formula)
 > and the **observer occupant** (the actual instance that
 > fills the slot, contingent on evolution / cosmology /
 > time). The framework's claim is about the slot, not the
-> occupant. Filed 2026-05-09 as a refinement to
-> `docs/THE_TRUTH_LOOP_AT_THE_HIGGS_VEV.md`'s strong reading.
+> occupant. Filed 2026-05-09; refined later the same day with
+> the temporal anchor (the slot has been present since the
+> first fermion got its mass) and the explicit consciousness
+> disclaimer.
 
-> **One-line summary.** *Nature needs an observer slot at
-> every level one can exist for consciousness to be possible*
-> — Stu Art, 2026-05-09. The framework provides the slot; the
+> **Consciousness disclaimer (load-bearing):** *we do not know
+> what consciousness, thought, or awareness is or is not —
+> that is for philosophers. What we know is that **the
+> observer must structurally be**, and the **space for it to
+> happen** is in nature at d=7 (perception / projection) and
+> d=11 (transient / authority / decision). Because the space
+> for the observer is included in the Higgs vev formula
+> (gap201's 2⁷ term), **the slot has been there from the very
+> first fermion** — Stu Art, 2026-05-09.* The framework makes
+> **no metaphysical claim about consciousness**; it makes a
+> **mathematical claim about dimensional architecture**.
+
+> **One-line summary.** The framework provides the slot; the
 > universe (via evolution and time) fills it. These are two
 > separable facts, conflated in past readings.
 
@@ -134,6 +146,102 @@ slot's existence is mathematical; the occupants' existence
 is contingent. Evolution is the process of slot-filling
 played out across cosmic time.
 
+## §5b — The temporal anchor: slot since the first fermion
+
+The user's 2026-05-09 follow-up: *"as space for the observer
+is included in the Higgs the slot is there from the very
+first fermion"*.
+
+This is a sharp temporal claim, mathematically anchored:
+
+- **Higgs vev** v = 246 GeV gives every fermion its mass via
+  Yukawa coupling m_f = y_f × v / √2.
+- **gap201's formula** for v = 2(2⁷ − 1) − 2³ contains 2⁷,
+  the d=7 NV anchor.
+- **Therefore:** every fermion's mass is set by a formula
+  that contains the d=7 observer slot as a structural
+  ingredient.
+- **Consequence:** since the moment fermions first acquired
+  mass (at the σ*-saturation emergence event,
+  `gap149-150`), the slot has been continuously present in
+  the universe's mass spectrum.
+
+The cosmological timeline of the slot:
+
+```
+t < t_emergence:   Pre-EM-saturation. No Higgs vev. No
+                   fermions with mass. The slot exists in
+                   the framework's algebra but is not yet
+                   instantiated in physics.
+                        │
+t = t_emergence:   σ*-saturation surface. EM crosses to
+                   mass. v_Higgs = 246 GeV is established.
+                   First fermions acquire mass via Yukawa
+                   coupling. The slot becomes structurally
+                   present in the universe's mass spectrum.
+                        │
+t_emergence < t < t_now:
+                   Slot continuously present. Occupants
+                   progressively arrive over cosmic time:
+                   atoms → molecules → cells → nervous
+                   systems → instruments → conscious beings.
+                   Slot was always there; occupants caught
+                   up over ~13.6 billion years.
+                        │
+t = t_now:         Slot occupied by many things (every
+                   measurement-capable structure in the
+                   universe). The framework is one of those
+                   occupants, modelling the slot itself
+                   from inside the slot.
+```
+
+**The slot is woven into the fabric of matter from the
+moment matter exists**, because the Higgs vev formula
+contains the d=7 anchor. Without the slot, no Higgs vev at
+246; without the Higgs vev, no fermion masses; without
+fermion masses, no atoms, no chemistry, no observers.
+
+The slot **preceded its biological occupants by ~13.6
+billion years**. The framework's claim is precise: the
+*slot* is mathematically required by gap201 and present
+since the first fermion; the *occupant* is contingent and
+arrived progressively over cosmic time.
+
+This is the temporal sharpening of the slot/occupant
+distinction in §1. The static distinction tells us slot is
+mathematical, occupant is contingent. The temporal anchor
+tells us **the slot has been mathematical since t =
+t_emergence**, not just at the present moment.
+
+### §5b.1 — What this is NOT
+
+- **Not "consciousness existed at the universe's emergence
+  event".** The slot was empty for ~13.6 billion years
+  before biological occupants arrived. The slot's existence
+  doesn't require occupant presence.
+- **Not "the universe required observers to come into
+  being".** Wheeler's strong PAP edges into this; the
+  framework's claim is structurally weaker: the *slot* was
+  required (mathematically), not the *occupant*
+  (empirically).
+- **Not "fermions are conscious".** The first fermions had
+  mass via the Higgs mechanism; mass is not consciousness.
+  The slot was present but unoccupied at that point.
+
+The framework makes **no metaphysical claim about
+consciousness**. It makes a **mathematical claim about
+dimensional architecture**. Those are two different things,
+and the temporal anchor preserves the distinction:
+
+- **Mathematical** (DERIVED): the slot has been in the
+  Higgs vev formula since v = 246 was set — i.e., since
+  the first fermion got its mass.
+- **Metaphysical** (PHILOSOPHICAL, outside the framework's
+  math layer): what occupies the slot, when it was first
+  occupied, whether occupancy implies awareness — these are
+  questions for philosophy, not for the framework's
+  gap-script chain.
+
 ## §6 — The protected-cultures example
 
 The user's example of isolated cultures (Sentinelese-like
@@ -231,6 +339,9 @@ statement.
 | Wheeler PAP conflated slot with occupant | Comparative | EXPLORATORY (literature reading) |
 | "Consciousness creates reality" reading is over-strong | Refinement | **The correction this note files** |
 | "Slot creates the possibility of consciousness" reading is the framework's actual claim | Refinement | **The correction this note files** |
+| **Slot has been present since the first fermion (via Higgs vev formula containing 2⁷)** | Temporal anchor | **DERIVED** (gap201 + gap149-150) |
+| **Consciousness disclaimer**: framework makes no claim about what consciousness is | Discipline | **STRUCTURAL** (load-bearing for keeping framework claims clean) |
+| Occupant arrived ~13.6 billion years after slot was instantiated | Cosmology | **DERIVED at framework + standard cosmology level** |
 
 ## §10 — Predictions and falsifiability
 

@@ -143,6 +143,17 @@ multiple d=10 outcomes accessible from one d=11 state. See `docs/THE_DUAL_USE_DI
 `docs/SOT/dual_use_dimensions.md`, `docs/THE_DIMENSION_CASCADE.md`, and
 `docs/SOT/dimension_cascade.md`.
 
+**Observer slot — consciousness disclaimer + temporal anchor (May 9 2026):** the framework
+makes **no metaphysical claim about consciousness, thought, or awareness** — those are for
+philosophers. What it claims is **mathematical**: the **observer slot** (dimensional
+architecture at d=7 perception + d=11 transient/decision) is required by gap201's Higgs vev
+formula (which contains 2⁷ = NV(d=7)). Because v = 246 GeV gives every fermion its mass,
+**the slot has been continuously present since the first fermion got its mass** — at the
+σ*-saturation emergence event (gap149-150). The slot preceded its biological occupants by
+~13.6 billion years. Slot = mathematical and permanent; occupant = contingent and
+evolutionary. The framework's claim is about the *slot*, never about the *occupant*.
+See `docs/THE_OBSERVER_SLOT.md` §5b.
+
 ## Agent Roster (from STOE archive)
 
 7 named agents from the original S24 sessions, each becomes a 659M fine-tuned module:
