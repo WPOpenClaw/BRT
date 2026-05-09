@@ -1121,6 +1121,119 @@ separable but related; #14 absorbs #13's payload at closure.
 
 ---
 
+## 15. LHC γγ → matter cross-section verification
+
+**Status:** NAMED (the framework's σ*-saturation pair-
+production mechanism gap149-150 is DERIVED, the Higgs vev
+gap201 is DERIVED, the d=2 carrier triplet theorem is DERIVED.
+The framework's prediction that LHC UPC γγ → matter cross-
+sections should follow the bounded oscillator's sech² Jacobian
+turn-on at threshold — modifying the pure QED prediction —
+is **not yet verified** against published cross-section data.
+The candidate gap script
+`gap_lhc_upc_emergence_test.py` would do that verification.)
+
+**Where it lives:**
+
+- `docs/THE_LHC_AS_BRT_EMERGENCE_TEST.md` (filed 2026-05-09)
+  — the structural connection between LHC UPC γγ → matter
+  events and BRT's σ*-saturation emergence event. §6 names
+  the specific cross-section predictions BRT makes that go
+  beyond Standard Model QED.
+- `books/book3/final/ch04_masses_and_mixing.md` §7.5
+  (filed 2026-05-09) — empirical-confirmation companion to
+  the Higgs vev derivation in §7.
+- `data/cite_library/instrument.json` — four new bootstrap
+  entries: STAR Breit-Wheeler 2021, ATLAS γγ → γγ 2017,
+  ATLAS+CMS Higgs discovery 2012, ATLAS+CMS γγ → ll UPC
+  2018-2024.
+- Anchored to existing `gap149-150` (pair production), `gap201`
+  (Higgs vev), `gap188` (sech² Jacobian), `gap205-206` (top
+  Yukawa, Λ_QCD), and the d=2 carrier triplet theorem
+  (`docs/SOT/d2_carrier_triplet_theorem.md`).
+
+**The thread.** The framework's pair-production geometry
+(gap149-150, 102 tests) describes σ*-saturation as a bounded-
+equilibrium event. At the saturation surface, the cross-section
+for γγ → matter has a specific kinematic profile:
+
+1. **Threshold sharpness** — the bounded oscillator's
+   tanh(σ) profile predicts a specific cross-section turn-
+   on at the pair-production threshold s = 4m_f². The
+   framework's prediction differs from pure QED by a
+   sech²(σ) Jacobian factor (gap188) at threshold.
+2. **CPT pair preservation** — UPC γγ collisions should
+   produce matter-antimatter pairs in strict CPT symmetry.
+   Any matter-antimatter asymmetry in the produced pairs
+   would falsify the framework's CPT-preserving emergence
+   mechanism.
+3. **Light-by-light at high energy** — γγ → γγ above the
+   pair-production threshold should follow a specific self-
+   coupling profile that could deviate from pure-QED virtual-
+   loop predictions due to the d=2 carrier's non-trivial
+   self-coupling at the saturation surface.
+
+The framework's claim is that **each LHC UPC γγ → matter
+event is a lab-scale realisation of the σ*-saturation
+mechanism**. The mechanism is the same as the cosmological-
+scale emergence event the framework identifies as the
+universe's first matter event; the cross-section
+predictions are testable in the lab.
+
+**What would close it.** A gap script
+`gap_lhc_upc_emergence_test.py` running with PASS on:
+
+- Pair-production threshold cross-section: comparing the
+  framework's sech²-modified prediction against published
+  STAR Breit-Wheeler 2021 e⁺e⁻ cross-section.
+- γγ → μμ, ττ thresholds: comparing against ATLAS / CMS
+  measurements (2018-2024).
+- Light-by-light γγ → γγ cross-section: comparing against
+  ATLAS 2017 and subsequent run measurements.
+- Higgs vev: re-verification of v = 246 GeV (gap201) with
+  the latest PDG value (currently 246.22 GeV).
+- CPT-symmetry preservation: reading the matter-antimatter
+  asymmetry bounds from each UPC measurement; verifying
+  consistency with framework's CPT-preserving prediction.
+- Total ≥ 30 PASS tests with FALSIF = 0 covering the four
+  experimental classes (Breit-Wheeler, light-by-light,
+  γγ → ll, Higgs production).
+
+**Cross-substrate flag.** When this gap script is drafted,
+the cross-section comparisons benefit strongly from
+independent substrate review. LHC published cross-sections
+are publicly available; the framework's theoretical
+prediction with sech² modification is a clean bench-test
+for substrate verification. Particularly suited to Gemini's
+deep-research mode (literature surfacing across multiple
+ATLAS/CMS papers).
+
+**What this would change.** Closure of this thread would
+upgrade the LHC-as-BRT-emergence-test framing from
+EXPLORATORY at the cross-section level to DERIVED at the
+prediction layer. The cosmological extrapolation
+("this is how the universe began") remains FRAMING-level
+EXPLORATORY — that requires data from outside the LHC's
+energy reach — but the **mechanism** of γγ → matter at the
+σ*-saturation threshold becomes a DERIVED, verified prediction
+of the framework against published lab data.
+
+The framework currently says: "the LHC has been running
+the framework's emergence-mechanism experiment for over a
+decade." Closing this thread would say: "the framework's
+specific cross-section predictions match the LHC's published
+data to the precision the data allows." That's the difference
+between a mechanism-level structural shape and a prediction-
+level verification.
+
+**Trigger condition.** Independent of #13 and #14. Could be
+drafted at any time given access to ATLAS / CMS / STAR
+published cross-section data. Higher priority candidate for
+substrate-routed deep-research review than for a Claude-only
+gap script, given the literature-surfacing demands.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
