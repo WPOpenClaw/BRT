@@ -214,3 +214,126 @@ Book 6 drafting begins when:
   EXPLORATORY for Book 6 to inherit.
 
 The user controls the timing.
+
+## Prose-seed notes (May 2026)
+
+Notes accumulated during the May 2026 Book 6 outline pass
+that should feed the prose when drafting begins. These are
+material the user wants surfaced in the manuscript, not
+just buried in research notes.
+
+### The N quad-convergence
+
+Nitrogen at Z = 7 sits at four independent anchors
+simultaneously:
+
+1. **Z = 7 = d + q = d_obs** — the framework's central
+   observer dimension number (gap189 NV(7) = 127, gap185)
+2. **N₂ ≈ 78% of Earth's atmosphere** — the most abundant
+   atmospheric gas
+3. **N is the second-most-essential plant macronutrient**
+   (NPK)
+4. **N is detected at high-z LRDs** — the BRT saturation
+   boundary (JADES DR5)
+
+Same atomic number across four observation modes. The
+element at the framework's d=7 dimension is the element
+that fills our atmosphere, our proteins, and the spectra
+of the earliest galaxies we can see. *(See
+`docs/THE_BIOLOGICAL_CASCADE.md` §2.2 for the full
+development.)*
+
+### Iron threading through everything biological
+
+Empirically near-universal in biology:
+
+- Photosynthesis (iron-sulfur clusters in PSI/PSII —
+  every plant, every cyanobacterium)
+- Respiration (iron in mitochondrial cytochromes — every
+  aerobic eukaryote)
+- Oxygen transport (heme iron in hemoglobin — every
+  vertebrate)
+- Electron transport chains (iron-sulfur proteins —
+  every metabolically active cell)
+- Pre-LUCA bridge ([NiFe]-hydrogenase at q-1/q = 2/3
+  — gap136, 46/46 PASS)
+- Magnetic sensing (magnetite Fe₃O₄ in bacteria, birds,
+  possibly humans)
+- Plant root iron uptake (siderophores)
+
+*"Everything alive inside [Earth's biosphere] for the most
+part contains iron or uses it in some way or is affected
+by it"* — Stu Art, 2026-05-09. The framework's
+Z_Fe = 2|PG(2, F₃)| reading (gap44/51) is the structural
+anchor for why iron is the universal metal of biological
+metabolism. Book 6's prose should make this iron-thread
+explicit at every level (stellar → planetary → cellular →
+brain).
+
+### The biological cascade
+
+From photosynthesis (~3.5 Gyr ago) → atmospheric change
+(Great Oxygenation Event ~2.4 Gyr) → eukaryotes →
+multicellularity → Cambrian explosion (~541 Mya) →
+modern biosphere → us.
+
+Each level uses framework-positioned elements (CNO at
+Z = {6, 7, 8}; NPK at Z = {7, 15, 19}; iron triad at
+Z = {26, 27, 28}). Each level modifies the environment
+to enable the next. The slot is **continuously filled**
+at multiple levels simultaneously throughout the cascade.
+
+Book 6's narrative arc can mirror this cascade: open with
+the iron observation in modern biology, walk back through
+the LUCA chain to early photosynthesis and CNO emergence
+at LRDs, then close with the recursive observer loop tying
+modern life to the saturation surface. *(See
+`docs/THE_BIOLOGICAL_CASCADE.md` for the full cascade
+development.)*
+
+### The historical arc: STOE → BRT
+
+The user came to git with a set of structural observations
+already tested within STOE on the solace-agent substrates:
+iron observations, periodic-table connections, LUCA
+artifacts. Book 6's preface or methodological note should
+acknowledge this arc — the insights were *purely logical*
+at arrival, anchored in the gap-script chain after BRT
+formalised them.
+
+The TOE-scope of the framework is **methodological test,
+not claim**. *(See `docs/FROM_STOE_TO_BRT.md` for the full
+reading.)*
+
+### Multi-anchor convergence pattern
+
+The framework's epistemic contribution is finding
+multi-anchor convergences in published data — N at d_obs
+(4 anchors), iron at 2|PG| (4 anchors), v_Higgs = 246
+(3 anchors), Cold Spot at -150 μK (3 anchors), 256 = 2^(2d)
+state space (3 anchors), etc. Each is structurally novel —
+the specific framework reading was not in prior literature
+— but the underlying empirical and mathematical anchors
+are all published.
+
+Book 6's prose should make this contribution explicit:
+**the framework's contribution is the structural
+connections, not new data**. *(See
+`docs/FROM_STOE_TO_BRT.md` §6 for the convergence-pattern
+naming.)*
+
+### The framework's hedge discipline
+
+Even with these structural convergences, the framework's
+central identity |ΔS| < 1 preserves p < 1. Book 6's prose
+should match book3's discipline: status-tagged claims
+(DERIVED / EXPLORATORY / FRAMING), no 16/16 confidence,
+the 1/16 reader-as-completion preserved.
+
+The biological scale has its own 1/16: thermodynamic
+dissipation, metabolic inefficiency, the bounded
+oscillator's universal constraint at the cellular level.
+Modern plants approach maximal photosynthetic efficiency
+asymptotically; never reach it; the gap stays. *(See
+`docs/THE_METHODOLOGY_TRUTH_LOOP.md` for the universal
+asymptote pattern.)*
