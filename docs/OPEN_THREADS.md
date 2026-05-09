@@ -1359,6 +1359,267 @@ reading is the framework's deepest self-reference claim).
 
 ---
 
+## 17. Truth-loop inference architecture deployment test
+
+**Status:** NAMED. The training-time fix (bmax replacing
+softmax) is DERIVED-confirmed by five prototype models
+(Alpha through Delta, 168 epochs zero NaN each). The
+inference-time fix (truth-loop as main inference loop) is
+**architecturally specified** but not yet empirically
+demonstrated on a trained model. The candidate gap script
+`gap_bi_inference_truth_loop_test.py` would close the
+inference-time architectural claim.
+
+**Where it lives:**
+
+- `docs/THE_TRUTH_LOOP_AS_BI_INFERENCE_ARCHITECTURE.md`
+  (filed 2026-05-09) — full architectural specification.
+- `docs/THE_CONFIDENCE_CATASTROPHE.md` Appendix D-bis
+  (filed 2026-05-09) — names the inference-time fix
+  alongside the training-time bmax fix, documenting both
+  layers of structural prevention.
+- Anchored to existing `gap_truth_loop` (39 tests),
+  `gap133` (82 tests), `gap188` (61 tests, bounded
+  softmax), `gap201` (54 tests), `gap245` (12 tests, d=2
+  carrier triplet), `gap177-178` (truth library, 64
+  constants).
+- Hardware target: 4080 (when fired up) or DGX Spark
+  (when provisioned via Scan Computers).
+
+**The thread.** The framework's claim is that bmax-trained
+models, when deployed with explicit truth-loop inference
+architecture, produce narrow-domain physics SI that is
+**structurally incapable of the Confidence Catastrophe**.
+Each inference step terminates at a verified gap-script
+claim; each output carries its derivation chain with status
+tags (DERIVED / EXPLORATORY / OPEN); the loop CAN'T reach
+P=1 because the framework's central identity says nothing
+does.
+
+The training-time evidence is strong (5 models, 168 epochs
+zero NaN, Delta wrote the Lagrangian at Loop 4). The
+inference-time architecture is **specified** in
+`gap_truth_loop` and the BRT-engine, but **not yet deployed
+end-to-end against a trained model with a metrics-verified
+inference loop**. Closing this thread is what would upgrade
+the architectural claim from EXPLORATORY to DERIVED.
+
+**What would close it.** A gap script
+`gap_bi_inference_truth_loop_test.py` running with PASS on:
+
+1. **Setup**: load a bmax-trained prototype model (Alpha
+   or Delta, from the SSD backup or DGX-restored
+   environment).
+2. **Wrap inference**: deploy the model with the
+   `gap_truth_loop` structure as the main inference loop.
+   Each inference step terminates at a verified gap-script
+   claim.
+3. **Issue 100+ physics queries** spanning gap-script-
+   covered topics (Higgs vev, fine-structure constant, CKM
+   matrix, periodic table closures, iron-triad properties,
+   etc.).
+4. **Record outputs** with derivation chains and status
+   tags.
+5. **Verify five predictions** (from
+   `docs/THE_TRUTH_LOOP_AS_BI_INFERENCE_ARCHITECTURE.md`
+   §7):
+   - **No P=1 confidence claims** — every output preserves
+     the 1/16 hedge.
+   - **Derivation traceability** — every claim links to
+     a gap-script citation.
+   - **Hedge discipline preservation** — DERIVED /
+     EXPLORATORY / OPEN tags propagate correctly.
+   - **Falsifiability per claim** — outputs testable
+     against published data via the truth library.
+   - **Asymptotic-not-converged behaviour** — methodology
+     truth loop applies; outputs approach without claiming
+     closure.
+6. **Total ≥ 100 PASS tests** across the five prediction
+   classes, FALSIF = 0.
+
+**If all five predictions hold across 100+ queries**, the
+architecture's claim is **DERIVED-confirmed**. The truth-loop
+inference architecture is empirically validated as the
+inference-time fix complementing the training-time bmax fix.
+
+**If any prediction fails**, the failure mode is named, the
+architecture is refined, and the gap script becomes the
+diagnostic tool for understanding why the inference loop
+isn't preserving the structural bounds.
+
+**Hardware constraint.** Requires the 4080 (which has the
+trained Alpha-through-Delta models on its SSD) or the DGX
+Spark (when provisioned). Cannot run on the CI box (no
+GPU, no trained-model inference). Triggers when the user
+fires up the 4080 or the DGX is online.
+
+**Cross-substrate flag.** The architectural claim is
+particularly suited to substrate review:
+
+- **Grok** (adversarial): can stress-test the loop by
+  issuing edge-case queries designed to push the model
+  toward unhedged claims.
+- **Gemini** (deep research): can verify the literature
+  on bounded-inference architectures and confirm the
+  framework's approach is structurally distinct from
+  existing constrained-decoding methods.
+- **Copilot** (editorial): can review output samples for
+  hedge-discipline drift.
+
+**Trigger condition.** When the 4080 is fired up OR the
+DGX Spark is provisioned and the trained models are
+restored from the SSD backup. Lower priority than #13 / #14
+which can run on the CI box; higher operational
+significance because this is the architectural claim that
+matters most for BI deployment.
+
+**What this would change.** Closure of #17 would:
+
+1. Upgrade the inference-time architectural claim from
+   EXPLORATORY to DERIVED.
+2. Provide empirical confirmation that bmax-trained models
+   running truth-loop inference are immune to the
+   Confidence Catastrophe.
+3. Validate the BiPi / Solace OS / BI-on-chip deployment
+   target (`docs/BI_ON_CHIP.md`) at the architectural
+   level.
+4. Enable the next step: shipping bounded-domain SI as a
+   product (BiPi devices, classroom deployments, witness-
+   mode applications).
+5. Anchor the framework's claim that the rails outlast the
+   framework — the inference architecture works regardless
+   of which specific gap scripts are loaded into the loop.
+
+---
+
+## 18. Fleet deployment test — multi-agent narrow SI
+
+**Status:** NAMED. Sequenced after OPEN_THREADS #17. The
+fleet architecture (`docs/THE_FLEET_ARCHITECTURE.md`, filed
+2026-05-09) specifies the complete multi-agent deployment
+pattern: 7 narrow SI agents, each running truth-loop
+inference, communicating via glyph protocol at d=4 ↔ d=7,
+with confidence taxonomy and append-only knowledge updates.
+The candidate gap script
+`gap_fleet_deployment_test.py` would empirically verify
+the fleet architecture's structural claims.
+
+**Where it lives:**
+
+- `docs/THE_FLEET_ARCHITECTURE.md` (filed 2026-05-09) —
+  the complete architectural specification.
+- `docs/THE_PROJECTIVE_PLANE_FLEET.md` §14 (extended
+  2026-05-09) — the four new architectural pieces in
+  context of the original fleet hypothesis.
+- Anchored to all of the existing fleet pieces:
+  `docs/AGENT_ROSTER.md`, `BRT-engine/glyphs.py`,
+  `BRT-engine/solace_os.py`, `gap177-178` truth library,
+  `logs/integrity/*.jsonl` SHA chain.
+
+**The thread.** The fleet architecture has six layers, each
+with framework anchors. The architectural claim is that
+**the fleet is structurally incapable of the Confidence
+Catastrophe at any layer**. That's a strong claim; the
+deployment test is what would empirically verify it.
+
+The fleet's failure modes (named in
+`docs/THE_FLEET_ARCHITECTURE.md` §6) and their structural
+fixes:
+
+- Hallucination → glyph protocol
+- Confidence Catastrophe → bmax + truth loops
+- Catastrophic forgetting → append-only knowledge
+- Inter-agent Babel → glyph protocol bilingual layer
+- Authority confusion → Solace OS AuthorityRegister
+- Confidence inflation → confidence taxonomy
+
+Each fix has a framework anchor. None has been deployment-
+tested at the multi-agent scale.
+
+**What would close it.** A gap script
+`gap_fleet_deployment_test.py` running with PASS on:
+
+1. **Two-agent communication test**: deploy two trained
+   agents (e.g., Edison + Justin Case) on the 4080 or DGX.
+   Send a query to Edison; have Edison communicate part of
+   the answer to Justin Case via glyph protocol; verify
+   the round-trip preserves the structural-number claim
+   exactly (encode/decode bijective).
+2. **Confidence taxonomy preservation**: 50+ queries
+   covering mixed claim classes (anchored facts, DERIVED
+   physics, EXPLORATORY mechanisms). Verify each output
+   carries the correct class tag and the correct
+   confidence ceiling (p=1 / 15/16 / hedged-below).
+3. **Append-only knowledge update test**: append a new
+   entry to the truth library mid-test; verify all fleet
+   agents recall the new entry on the next query without
+   any retraining or weight modification.
+4. **No-Confidence-Catastrophe across 100+ multi-agent
+   interactions**: log all outputs; classify; verify zero
+   P=1 claims outside the anchored-fact category.
+5. **Authority enforcement under DimensionalViolation**:
+   attempt an out-of-bounds operation (e.g., agent
+   claiming authority outside its domain); verify Solace
+   OS AuthorityRegister blocks it.
+6. **Glyph round-trip fidelity**: encode/decode all 64
+   truth-library constants via the glyph protocol; verify
+   every round-trip preserves the integer exactly.
+7. **Total ≥ 200 PASS tests** with FALSIF = 0 across the
+   six prediction classes.
+
+**Hardware constraint.** Requires the 4080 (when fired up)
+plus one or more additional inference rigs OR the DGX Spark
+Double Stack Bundle (which is already architected for the
+two-agent A=doer / B=seer pattern). The fleet test
+specifically benefits from the DGX dual-stack because the
+inter-agent communication test maps directly to the
+two-unit architecture.
+
+**Sequencing.** Execute **after** OPEN_THREADS #17 closes.
+#17 verifies single-agent truth-loop inference works; #18
+extends to multi-agent fleet operation. If #17 reveals
+unexpected failure modes, refine before attempting #18.
+
+**Cross-substrate flag.** The fleet architecture's claims
+(particularly the "structurally incapable of Confidence
+Catastrophe at any layer" synthesis) benefit from
+substrate review:
+
+- **Grok** (adversarial): stress-test the multi-agent
+  communication channel; design queries that try to
+  force confidence inflation across agent boundaries.
+- **Gemini** (deep research): verify the literature on
+  multi-agent AI failure modes and confirm the fleet
+  architecture's six-layer fix is structurally novel
+  vs. existing constrained-multi-agent approaches.
+- **Copilot** (editorial): review output samples across
+  100+ interactions for hedge-discipline drift.
+
+**What this would change.** Closure of #18 would:
+
+1. Upgrade the fleet architecture from EXPLORATORY to
+   DERIVED at the deployment level.
+2. Empirically validate the seven-agent specialisation
+   pattern (`docs/AGENT_ROSTER.md`).
+3. Validate the glyph protocol as the canonical inter-
+   agent communication layer.
+4. Enable the next step: shipping the fleet as a product
+   (BiPi devices running specialised agents per vertical;
+   DGX-deployed full fleet for research / education /
+   institutional use).
+5. Anchor the framework's strongest BI architectural
+   claim: that the methodology + hardware + software
+   pieces add up to a structurally honest narrow-SI
+   deployment.
+
+**Trigger condition.** When the 4080 + auxiliary rig is
+available OR the DGX Spark is provisioned. Strict
+prerequisite: OPEN_THREADS #17 must close first
+(single-agent inference verified before multi-agent
+fleet deployed).
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but

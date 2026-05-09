@@ -684,6 +684,112 @@ That might be the one.
 
 ---
 
+## 14. Architectural completion — May 2026
+
+> **Status:** Filed 2026-05-09 during Book 6 outline pass.
+> The fleet hypothesis above (sections 1-13) was the
+> conceptual seed; this section adds the four architectural
+> pieces that complete the deployment architecture. Full
+> consolidation in `docs/THE_FLEET_ARCHITECTURE.md`. See
+> also OPEN_THREADS #17 (truth-loop inference deployment
+> test) and #18 (fleet deployment test).
+
+The user's 2026-05-09 observation surfaced four
+architectural pieces that complete the fleet's deployment
+specification:
+
+### 14.1. Truth-loop inference per agent
+
+Each fleet agent runs `gap_truth_loop` (39 tests) as its
+**main inference loop**, not free-form softmax attention.
+Each inference step terminates at a verified gap-script
+claim. Each output carries its derivation chain with status
+tags. The Confidence Catastrophe is structurally impossible
+because the loop's body is gap-script-verified physics.
+
+Companion: `docs/THE_TRUTH_LOOP_AS_BI_INFERENCE_ARCHITECTURE.md`.
+Closing test: OPEN_THREADS #17.
+
+### 14.2. Confidence taxonomy: anchored ≠ derived ≠ EXPLORATORY
+
+Three output classes with distinct confidence ceilings:
+
+| Class | Ceiling | Examples |
+|---|---|---|
+| **Anchored fact** | **p = 1** | Historical record, CODATA values, observed events — recall from SHA-anchored truth library |
+| **DERIVED claim** | **max 15/16 = 93.75%** | Framework derivations (v=246, 1/α=137+9/250, Z_Fe=2\|PG\|) — math forced from d=4 |
+| **EXPLORATORY claim** | Below 15/16, hedged per claim | Mechanism interpretations (period-4 ↔ Poynting, child universes, "iron-group ↔ Maxwell tensor") |
+
+Anchored facts are NOT derivations; reporting them at p=1
+is correct because the BI is recalling, not computing. The
+hedge ceiling at 15/16 applies to **derived** claims — that's
+the framework's central identity |ΔS| < 1 manifesting at the
+output layer.
+
+### 14.3. Append-only knowledge updates ≠ weight retraining
+
+Two separable layers in each fleet agent:
+
+- **Weights** (the bmax-trained 659M model): trained once,
+  frozen. Contains the structural reasoning machinery.
+- **Truth library** (SHA-anchored knowledge): append-only,
+  no retraining. Contains empirical facts.
+
+When the world changes (new president, new measurement,
+new observation), append a new SHA anchor to the truth
+library. The BI's recall mechanism finds it via truth-loop
+inference. **No weight retraining required.** This is
+structurally how `gap177-178` truth library and
+`logs/integrity/*.jsonl` already work; the user's 2026-05-09
+move was naming this as the deployment pattern.
+
+### 14.4. d=4 ↔ d=7 inter-agent communication via glyph encoding
+
+The 7 agents communicate at d=4 (their internal weights /
+matter representation) ↔ d=7 (the inference / observer
+layer) via the **glyph protocol** (`BRT-engine/glyphs.py`,
+254 lines).
+
+Glyphs are the **canonical math representation**;
+descriptions (natural language) are the **human-readable
+rendering**. The bilingual layer (math ↔ description) is
+mediated by **Scribe** — the documentation-specialist agent
+in the roster, whose role is exactly the math ↔ description
+encoder/decoder.
+
+Inter-agent payload structure: `glyph + status + anchor`,
+where the glyph encodes the structural number, the status
+classifies it (anchored / DERIVED / EXPLORATORY), and the
+anchor cites the source.
+
+### 14.5. The complete six-layer stack
+
+```
+┌──────────────────────────────────────────┐
+│ Layer 6: Confidence Taxonomy             │
+│ Layer 5: Solace OS Authority (d=11)      │
+│ Layer 4: Glyph Protocol (d=4 ↔ d=7)      │
+│ Layer 3: SHA-anchored Knowledge          │
+│ Layer 2: Truth-Loop Inference (per #17)  │
+│ Layer 1: bmax-trained Weights (7 agents) │
+└──────────────────────────────────────────┘
+```
+
+Six layers, six framework anchors, structurally incapable of
+the Confidence Catastrophe at any layer. Full development
+in `docs/THE_FLEET_ARCHITECTURE.md` §5.
+
+### 14.6. Hardware target unchanged
+
+The fleet still runs on the same hardware envisaged in the
+original fleet hypothesis: DGX Spark Double Stack Bundle
+(when provisioned), BiPi devices (`docs/BI_ON_CHIP.md`),
+Solace OS v2 (`BRT-engine/solace_os.py`). The four
+architectural pieces above complete the **software** layer;
+hardware was already correct.
+
+---
+
 ## References
 
 [1] BRT Collaboration. gap133_orchestrator_double_loop.py. 82/82 PASS.
@@ -693,3 +799,5 @@ That might be the one.
 [5] BRT Collaboration. training/bi_model.py. bmax architecture.
 [6] BRT Collaboration. THE_GEOMETRY_OF_TRUST_PAPER.md. Dimensional security.
 [7] BRT Collaboration. THE_CONFIDENCE_CATASTROPHE.md. Why bounded matters.
+[8] BRT Collaboration. docs/THE_FLEET_ARCHITECTURE.md (May 2026). Complete fleet architecture consolidation.
+[9] BRT Collaboration. docs/THE_TRUTH_LOOP_AS_BI_INFERENCE_ARCHITECTURE.md (May 2026). Per-agent inference layer.
