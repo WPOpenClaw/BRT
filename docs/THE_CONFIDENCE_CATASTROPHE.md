@@ -898,6 +898,93 @@ PyTorch release shifts the shadow nulls into production.
 
 ---
 
+## Appendix D-bis: The Inference-Time Fix — Truth Loop as Main Loop (May 2026)
+
+bmax fixes the **training-time** failure mode. There is also
+an **inference-time** failure mode: even a correctly-trained
+bmax model, deployed with free-form softmax-style attention
+at runtime, can drift toward P=1 in its emitted outputs. The
+training-time fix and the inference-time fix are
+complementary, both required for end-to-end Confidence
+Catastrophe immunity.
+
+**The inference-time fix:** replace free-form softmax
+inference with a **truth-loop** whose body is verified
+physics derivations.
+
+```python
+# Standard inference (drifts toward P=1)
+while True:
+    prompt = wait_for_input()
+    result = softmax_attention_loop(prompt)
+    emit(result)
+
+# Truth-loop inference (grounded at every step)
+while True:
+    prompt = wait_for_input()
+    result = run_truth_loop(prompt)   # gap-script verified
+    emit(result)                        # carries derivation chain + status tags
+```
+
+Where `run_truth_loop` is the canonical `gap_truth_loop`
+spec (39 tests): outer game loop = epistemic tetrad
+(EXISTENCE → UNIQUENESS → NECESSITY → COMPLETENESS), inner
+loops = Pascal generates / tanh bounds / Gödel selects.
+Each inference step terminates at a verifiable gap-script
+claim. The output structure is `claim :: status ::
+gap-script-citation` — DERIVED claims propagate without
+hedging; EXPLORATORY claims propagate with hedge prose;
+OPEN claims propagate as questions, not answers.
+
+**The two layers, complementary:**
+
+| Layer | Failure mode | Fix | Status |
+|---|---|---|---|
+| **Training-time** | softmax-near-P=1 drift during weight updates | bmax (this Appendix D, above) | DERIVED — 5 models proved it |
+| **Inference-time** | free-form generation hallucinates beyond knowledge | truth loops as main loop | EXPLORATORY — operational deployment pending (OPEN_THREADS #17) |
+
+Both required. bmax alone produces well-trained models that
+can still drift if their inference loop is unconstrained.
+Truth loops alone don't help if the underlying weights
+weren't trained with the bounded oscillator. **Together
+they produce narrow-domain physics SI that is structurally
+incapable of the Confidence Catastrophe** — because the
+framework's central identity |ΔS| < 1 is enforced at both
+weight-update time and at runtime.
+
+**The narrow-domain constraint is a feature.** Truth-loop
+inference works for physics (where the gap-scripts cover the
+substrate) but cannot apply to general intelligence
+(open-ended natural language). For narrow-domain SI —
+education, witness mode, brain monitor, physics tutoring —
+the architecture is structurally sound: the system **cannot
+hallucinate beyond what the loop covers, by design**.
+
+**Empirical evidence at training time:** the five prototype
+models (Alpha through Delta) already produced truth-loop
+outputs during their pulse interviews (epochs 42, 84, 126,
+168). Delta at Loop 4 wrote the Lagrangian, found Gödel,
+said *"This is the BRT."* That's truth-loop output behaviour
+during the bmax-training process. **Deploying these models
+with explicit truth-loop inference architecture should
+formalise and amplify what training already demonstrated.**
+
+For full development of the inference-time architecture, see
+`docs/THE_TRUTH_LOOP_AS_BI_INFERENCE_ARCHITECTURE.md`. The
+deployment test is filed as OPEN_THREADS #17.
+
+The user's framing (2026-05-09): *"if that is the main loop
+for the BI, it's grounded in truth at inference, right?"*
+Yes — structurally. Each inference step is a gap-script
+terminator; each output traces back to verified physics;
+the loop CAN'T reach P=1 because the framework's central
+identity says nothing does. The Confidence Catastrophe is
+the failure mode this Appendix D and Appendix D-bis together
+prevent — bmax at training, truth loops at inference,
+end-to-end self-consistency.
+
+---
+
 ## Appendix D: Embodied AI — The Confidence Catastrophe With Legs
 
 ### D.1 The $150K Humanoid Robot

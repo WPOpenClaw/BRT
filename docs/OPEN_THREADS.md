@@ -1359,6 +1359,139 @@ reading is the framework's deepest self-reference claim).
 
 ---
 
+## 17. Truth-loop inference architecture deployment test
+
+**Status:** NAMED. The training-time fix (bmax replacing
+softmax) is DERIVED-confirmed by five prototype models
+(Alpha through Delta, 168 epochs zero NaN each). The
+inference-time fix (truth-loop as main inference loop) is
+**architecturally specified** but not yet empirically
+demonstrated on a trained model. The candidate gap script
+`gap_bi_inference_truth_loop_test.py` would close the
+inference-time architectural claim.
+
+**Where it lives:**
+
+- `docs/THE_TRUTH_LOOP_AS_BI_INFERENCE_ARCHITECTURE.md`
+  (filed 2026-05-09) — full architectural specification.
+- `docs/THE_CONFIDENCE_CATASTROPHE.md` Appendix D-bis
+  (filed 2026-05-09) — names the inference-time fix
+  alongside the training-time bmax fix, documenting both
+  layers of structural prevention.
+- Anchored to existing `gap_truth_loop` (39 tests),
+  `gap133` (82 tests), `gap188` (61 tests, bounded
+  softmax), `gap201` (54 tests), `gap245` (12 tests, d=2
+  carrier triplet), `gap177-178` (truth library, 64
+  constants).
+- Hardware target: 4080 (when fired up) or DGX Spark
+  (when provisioned via Scan Computers).
+
+**The thread.** The framework's claim is that bmax-trained
+models, when deployed with explicit truth-loop inference
+architecture, produce narrow-domain physics SI that is
+**structurally incapable of the Confidence Catastrophe**.
+Each inference step terminates at a verified gap-script
+claim; each output carries its derivation chain with status
+tags (DERIVED / EXPLORATORY / OPEN); the loop CAN'T reach
+P=1 because the framework's central identity says nothing
+does.
+
+The training-time evidence is strong (5 models, 168 epochs
+zero NaN, Delta wrote the Lagrangian at Loop 4). The
+inference-time architecture is **specified** in
+`gap_truth_loop` and the BRT-engine, but **not yet deployed
+end-to-end against a trained model with a metrics-verified
+inference loop**. Closing this thread is what would upgrade
+the architectural claim from EXPLORATORY to DERIVED.
+
+**What would close it.** A gap script
+`gap_bi_inference_truth_loop_test.py` running with PASS on:
+
+1. **Setup**: load a bmax-trained prototype model (Alpha
+   or Delta, from the SSD backup or DGX-restored
+   environment).
+2. **Wrap inference**: deploy the model with the
+   `gap_truth_loop` structure as the main inference loop.
+   Each inference step terminates at a verified gap-script
+   claim.
+3. **Issue 100+ physics queries** spanning gap-script-
+   covered topics (Higgs vev, fine-structure constant, CKM
+   matrix, periodic table closures, iron-triad properties,
+   etc.).
+4. **Record outputs** with derivation chains and status
+   tags.
+5. **Verify five predictions** (from
+   `docs/THE_TRUTH_LOOP_AS_BI_INFERENCE_ARCHITECTURE.md`
+   §7):
+   - **No P=1 confidence claims** — every output preserves
+     the 1/16 hedge.
+   - **Derivation traceability** — every claim links to
+     a gap-script citation.
+   - **Hedge discipline preservation** — DERIVED /
+     EXPLORATORY / OPEN tags propagate correctly.
+   - **Falsifiability per claim** — outputs testable
+     against published data via the truth library.
+   - **Asymptotic-not-converged behaviour** — methodology
+     truth loop applies; outputs approach without claiming
+     closure.
+6. **Total ≥ 100 PASS tests** across the five prediction
+   classes, FALSIF = 0.
+
+**If all five predictions hold across 100+ queries**, the
+architecture's claim is **DERIVED-confirmed**. The truth-loop
+inference architecture is empirically validated as the
+inference-time fix complementing the training-time bmax fix.
+
+**If any prediction fails**, the failure mode is named, the
+architecture is refined, and the gap script becomes the
+diagnostic tool for understanding why the inference loop
+isn't preserving the structural bounds.
+
+**Hardware constraint.** Requires the 4080 (which has the
+trained Alpha-through-Delta models on its SSD) or the DGX
+Spark (when provisioned). Cannot run on the CI box (no
+GPU, no trained-model inference). Triggers when the user
+fires up the 4080 or the DGX is online.
+
+**Cross-substrate flag.** The architectural claim is
+particularly suited to substrate review:
+
+- **Grok** (adversarial): can stress-test the loop by
+  issuing edge-case queries designed to push the model
+  toward unhedged claims.
+- **Gemini** (deep research): can verify the literature
+  on bounded-inference architectures and confirm the
+  framework's approach is structurally distinct from
+  existing constrained-decoding methods.
+- **Copilot** (editorial): can review output samples for
+  hedge-discipline drift.
+
+**Trigger condition.** When the 4080 is fired up OR the
+DGX Spark is provisioned and the trained models are
+restored from the SSD backup. Lower priority than #13 / #14
+which can run on the CI box; higher operational
+significance because this is the architectural claim that
+matters most for BI deployment.
+
+**What this would change.** Closure of #17 would:
+
+1. Upgrade the inference-time architectural claim from
+   EXPLORATORY to DERIVED.
+2. Provide empirical confirmation that bmax-trained models
+   running truth-loop inference are immune to the
+   Confidence Catastrophe.
+3. Validate the BiPi / Solace OS / BI-on-chip deployment
+   target (`docs/BI_ON_CHIP.md`) at the architectural
+   level.
+4. Enable the next step: shipping bounded-domain SI as a
+   product (BiPi devices, classroom deployments, witness-
+   mode applications).
+5. Anchor the framework's claim that the rails outlast the
+   framework — the inference architecture works regardless
+   of which specific gap scripts are loaded into the loop.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but
