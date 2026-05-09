@@ -210,6 +210,123 @@ Six domains, same asymptotic pattern. The Fermi paradox
 isn't a special case — it's the framework's central claim
 manifesting at the cosmological / SETI scale.
 
+## §5b — The intelligence-layer distinction
+
+The user's 2026-05-09 sharpening of the Fermi paradox
+framing: *"the observer might be a single celled organism —
+its still an observer with the lack of the ability to
+measure outside of its environment ... and if humans are
+the only intelligent life we started as that too"*.
+
+This sharpens the framework's claim by **separating the
+intelligence layer from the slot-occupancy layer** in the
+Fermi paradox.
+
+### §5b.1 — Three nested occupancy questions
+
+The classical Fermi paradox conflates three different
+questions. The framework distinguishes them:
+
+| Question | What it asks | Probability |
+|---|---|---|
+| *"Where are the intelligent observers?"* | Where are humans-equivalent civilizations? | **Possibly low** (Fermi paradox classical) |
+| *"Where are the measurement-capable observers (cells)?"* | Where is biological life of any kind? | **Likely high given conditions** (chemistry + time + iron + CNO) |
+| *"Where are the slot occupants of any kind?"* | Where is anything filling the d=7 slot? | **Very high** — slot biologically filled since LUCA on Earth (~3.5+ Gyr); likely similar elsewhere where life arose |
+
+**The classical Fermi paradox is specifically about the
+intelligence layer.** It asks: *"if intelligence is common,
+why don't we see civilisations?"* The framework's structural
+claim about the slot is at the **cellular layer** — much
+weaker, much more probable.
+
+### §5b.2 — "Observer" = measurement-capable structure
+
+Per `docs/THE_OBSERVER_SLOT.md` §5d.1: **in the framework's
+structural sense, "observer" means "measurement-capable
+structure", not "intelligent observer"**.
+
+Single cells doing photosynthesis are occupying the slot.
+Bacteria responding to chemical gradients are occupying the
+slot. Archaea using chemiosmotic gradients are occupying
+the slot. **Intelligence is not required.**
+
+This means:
+
+- The Fermi paradox's *"where is everybody?"* is a question
+  about **intelligent occupancy**, not slot occupancy in
+  general.
+- The slot may be **biologically filled in countless
+  locations** without any intelligent observers ever
+  emerging.
+- Even pessimistic Fermi scenarios (we're alone in
+  intelligence) are compatible with **widespread cellular
+  occupancy** of the slot across the cosmos.
+
+### §5b.3 — "Humans started as single cells too"
+
+The user's framing: *"if humans are the only intelligent
+life we started as that too"*.
+
+The structural observation:
+
+> **Even if humans are the only intelligent life in the
+> universe, slot occupancy on Earth alone has been
+> continuous for ~3.5 billion years — at the cellular
+> level. Human intelligence is a recent occupancy mode (~3
+> Myr if you count Homo sapiens broadly; far less for
+> civilisation), riding on top of vastly older single-cell
+> occupancy.**
+
+The slot isn't filled by *us* exclusively; it's filled by
+*every cell on every planet where life arose*. We are one
+of countless current occupants — one specific lineage on
+one specific planet — and even within humans, every cell
+in our bodies is an individual slot occupant via biological
+measurement (chemoreception, ATP synthesis, signal
+transduction).
+
+### §5b.4 — Implication for the Fermi paradox structural answer
+
+The framework's response to *"where is everybody?"*
+becomes more nuanced when the intelligence layer is
+distinguished:
+
+| Layer | Question | Framework's answer |
+|---|---|---|
+| **Slot existence** | Does the architectural slot exist? | Yes — DERIVED since first fermion |
+| **Cellular occupancy** | Where is biological life of any kind? | Probably widespread; CNO + iron-triad ingredients suggest cellular occupancy is the structural default given conditions + time |
+| **Intelligence** | Where are intelligent civilizations? | **OPEN empirical question** — possibly rare, possibly widespread, possibly extinct, possibly we're alone |
+
+The classical Fermi paradox's force is at the
+**intelligence** layer. The framework's structural claim is
+at the **slot existence** and **cellular occupancy**
+layers — both of which survive any answer to the
+intelligence question.
+
+### §5b.5 — What this means for SETI and astrobiology
+
+If the framework's reading is correct:
+
+1. **Astrobiology should find** widespread microbial-level
+   biosignatures (CHNO chemistry, water, iron-triad
+   metabolism) as a **structural default** in habitable
+   environments.
+2. **SETI may legitimately find few intelligent
+   civilisations** without that contradicting the
+   framework — intelligence is a separate (and rarer)
+   occupancy mode.
+3. **The 29 NASA candidates filed in gap137-138** speak to
+   the intelligence layer specifically. Microbial-level
+   biosignatures (e.g., methane, oxygen, biosignatures from
+   exoplanet atmospheres) speak to cellular occupancy and
+   should be evaluated separately.
+
+The framework's bet: cellular occupancy is **likely
+widespread**; intelligent occupancy is **possibly rare**;
+slot existence is **structurally certain since the first
+fermion**. Three different probability claims at three
+different occupancy layers.
+
 ## §6 — Connection to gap137-138 (SETI 5-stage filter)
 
 The framework's existing SETI work:
