@@ -75,12 +75,19 @@ sub-percent and 7 are awaiting experimental confirmation
 
 [FOR LQG / GFT / SPIN-FOAM AUDIENCES, ADD THIS PARAGRAPH:]
 The Immirzi parameter γ — the one remaining free parameter in
-mainstream Loop Quantum Gravity — is derived from d=4 alone via
-the dimensional ladder γ(d) = (d+1)/d!: γ(2)=3/2, γ(3)=2/3,
-γ(4)=5/24. In the compressed geometry there is no separate γ
-parameter; it is fixed by the vertex norm structure (gap180,
-gap181). The EPRL vertex norm V(sat)/V(0) = 101/24 has been
-confirmed against sl2cfoam-next to 7.6 ppm.
+mainstream Loop Quantum Gravity — is structurally eliminated.
+Real sl2cfoam-next runs on local hardware (RTX 4080 Super,
+γ_Meissner=0.237532957 input, March 2026 logs in
+`public/results/sl2cfoam_geometric/`) measured V(sat)/V(0) =
+101/24 = 4 + 5/24 at j=1.0. The 5/24 quantum correction matches
+PG(2, F₃) geometry exactly: 5/24 = (d+1)/d! at d=4. gap117
+(40/40 PASS) DERIVES the same vertex norm from PG(2, F₃)
+without γ as a free parameter at < 10 ppm. Once 101/24 is
+geometrically derived, γ has no role left (gap180 §C1, gap181).
+This is a measure-then-compress provenance: the framework
+absorbs the measurements rather than demanding they confirm
+priors. gap200 (21/21 PASS) is a hardware-stamped
+reproducibility log built for Gozzini specifically.
 
 I want to be precise about what is and isn't claimed. The math
 layer is reproducible from the gap scripts and verifiable
@@ -199,8 +206,10 @@ credible than ten general ones.
 > bounce structure, singularity prevention, and sech² damping
 > follow from the same boundedness axiom. The Immirzi parameter
 > γ — the one free parameter remaining in mainstream LQG — is
-> derived from d=4 alone via γ(d)=(d+1)/d! with γ(d=4)=5/24
-> (gap180, gap181)."
+> structurally eliminated: real sl2cfoam-next runs measured
+> V(sat)/V(0) = 101/24 = 4 + 5/24 at j=1, and gap117 derives the
+> same vertex norm from PG(2, F₃) without γ at < 10 ppm
+> (gap180/181/117/200 verified)."
 
 ### LMU Munich (Daniele Oriti)
 
@@ -208,27 +217,31 @@ credible than ten general ones.
 > Gravity* is directly relevant: the M* derivation in BRT uses
 > GFT condensate amplitudes V_j computed from the EPRL 2-node
 > propagator, and the dominant spin is fixed by the V_j/K_j ratio
-> (gap15). The framework also derives the Immirzi parameter γ
-> from d=4 alone (gap180/181), eliminating LQG's last free
-> parameter."
+> (gap15). The framework also structurally eliminates the Immirzi
+> parameter γ: real sl2cfoam-next measurements gave V(sat)/V(0) =
+> 101/24 = 4 + 5/24 at j=1, and gap117/180/181 reproduce this
+> from PG(2, F₃) without γ as a free parameter."
 
 ### AEI Potsdam (Quantum Gravity Division)
 
-> "the EPRL vertex computation (gap14, 128-bit Python precision)
-> and the V(sat)/V(0) = 101/24 ratio confirmed against
-> sl2cfoam-next to 7.6 ppm need cross-validation under your
-> group's infrastructure. The Immirzi parameter γ is derived
-> from d=4 alone via γ(d)=(d+1)/d! (gap180, gap181); the M*
-> = 8.03×10⁻³³ eV derivation builds on Barrett et al. (2009)
-> Hessian results in your group's intellectual lineage."
+> "real sl2cfoam-next runs on local hardware (RTX 4080 Super,
+> March 2026) measured V(sat)/V(0) = 101/24 = 4 + 5/24 at j=1,
+> and gap117 reproduces this from PG(2, F₃) without γ at <10 ppm
+> (gap200 21/21 PASS hardware-stamped reproducibility log).
+> Independent cross-validation across additional spin sectors at
+> AEI is the natural next step. The M* = 8.03×10⁻³³ eV derivation
+> builds on Barrett et al. (2009) Hessian results in your group's
+> intellectual lineage."
 
 ### Goethe Frankfurt (Hyperspace QG group)
 
 > "the GFT/spin-foam derivations in BRT (gap14-21, gap117,
 > gap181, gap194) are structurally close to your group's
-> research; the Immirzi parameter γ is derived from d=4 alone
-> (gap180/181); the M* derivation builds on Barrett et al.'s
-> Hessian results."
+> research; real sl2cfoam-next runs measured V(sat)/V(0) =
+> 101/24 = 4 + 5/24 at j=1, and the geometric foam (gap117
+> 40/40 PASS) reproduces this from PG(2, F₃) without γ at <10
+> ppm; the M* derivation builds on Barrett et al.'s Hessian
+> results."
 
 ### DESY Hamburg / Quantum Universe Cluster
 

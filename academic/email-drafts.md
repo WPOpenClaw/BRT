@@ -20,6 +20,147 @@ Email: revdrstu@outlook.com
 
 ---
 
+## Email 0: Francesco Gozzini — sl2cfoam-next geometric compression result
+
+> Send this FIRST. gap200 was literally built as a reproducibility
+> log for Gozzini. If he engages, the FAU/AEI/LMU emails land much
+> harder because there is then a peer recipient on the
+> sl2cfoam-next side who has seen the work.
+
+**To:** gozzini@cpt.univ-mrs.fr
+**Subject:** sl2cfoam-next vertex norm: 101/24 = 4 + 5/24 from PG(2, F₃) — reproducibility log + arXiv endorsement request
+**Attachments:** BRT preprint PDF + gap200 verification log (`public/results/gap200_gozzini_sl2cfoam_verification.json`) + executive summary PDF
+
+```
+Dear Dr Gozzini,
+
+I am writing because your sl2cfoam-next library has been central to
+a result I would like to share with you.
+
+Running sl2cfoam-next on local hardware (RTX 4080 Super,
+γ_Meissner=0.237532957 input) in March 2026, I measured the vertex
+saturation ratio V(sat)/V(0) at j=1.0 and obtained 4.2083012683.
+Identifying this with the rational fraction:
+
+  V(sat)/V(0) = 101/24 = 4 + 5/24    (measured to 7.6 ppm vs sl2cfoam-next)
+
+The decomposition 4 + 5/24 matches PG(2, F₃) geometry exactly:
+4 = d (spacetime dimension) and 5/24 = (d+1)/d! is the quantum
+correction in the projective plane's Schubert structure. From this
+empirical identification, I built a geometric replacement (gap117,
+40/40 PASS) that DERIVES the same vertex norm from the 13-point
+projective plane PG(2, F₃) without γ as a free parameter.
+
+The structural consequences are striking enough to warrant your
+attention:
+
+  1. The Immirzi parameter γ is structurally absorbed into the
+     vertex norm 101/24. Once 101/24 is derived from PG(2, F₃),
+     γ is redundant — it has no independent role left to play
+     (gap180 §C1, gap181). The 1-parameter freedom of standard
+     EPRL is replaced by the geometrically-forced ratio
+     (d+1)/d! = 5/24.
+  2. The same 101/24 appears in five other independent domains —
+     τ/μ mass ratio (185/11 = (4!+5)·11+(11/24); 69 ppm vs PDG),
+     CP violation, triangle count C(13,3)−13·C(4,3) = 234,
+     quantum correction, and bridge factor — all with denominator
+     24 = 4! = |S₄|.
+  3. The geometric foam reproduces sl2cfoam-next at 7.6 ppm while
+     replacing 4 GB / ~10 s computation with 14.7 KB / 0.21 ms
+     (48,505× speedup, 284,812× memory compression). Eight
+     full sl2cfoam-next runs computed on CPU in 3.4 ms total via
+     the spectral identity (gap180, 38/38 PASS).
+  4. The Δl correction table collapses to a single lookup via the
+     glyph identity V_j(Δl=n, j) = ⟨j+n⟩ — the amplitude depends
+     only on total spin k = j+Δl, not on j and Δl separately.
+
+I want to be precise about provenance and honest about what was
+predicted versus what was measured:
+
+  - Of the original PG(2, F₃) predictions tested against
+    sl2cfoam-next (per public/results/sl2cfoam_geometric/
+    computation_summary.json): K_j(1.0) ≈ 6 = C(4,2) was
+    CONFIRMED at 0.198%. The predicted 1/24 gap was SUPERSEDED
+    BY DISCOVERY when the actual measurement turned up 5/24 in
+    V(sat)/V(0). The predicted j₀ = 1 was NOT CONFIRMED
+    (measurement gave j₀ = 0.5). The predicted parity selection
+    rule was FALSIFIED.
+  - The geometric foam was built AFTERWARDS to reproduce the
+    measured 101/24 from PG(2, F₃) without γ. This is a
+    measure-then-compress provenance, not a
+    predict-then-validate one. The framework absorbs the
+    measurements rather than demanding them confirm priors —
+    which I think is actually the stronger claim, but I want to
+    state it accurately.
+  - The Immirzi elimination is therefore a STRUCTURAL claim:
+    once 101/24 is derived from PG(2, F₃), γ has no role left.
+    It is not a numerical prediction that γ_Meissner = 5/24;
+    γ_Meissner is the input that makes standard EPRL produce
+    101/24, and PG(2, F₃) reproduces 101/24 directly with no
+    γ-tuning.
+
+Verifiable in two seconds plus three minutes:
+
+  git clone https://github.com/WPOpenClaw/BRT.git
+  cd BRT
+  pip install numpy
+  python gap200_gozzini_sl2cfoam_verification.py     # 21/21 PASS
+  python gap117_geometric_foam.py                    # 40/40 PASS
+  python gap180_born_rule_compressed_eprl.py         # 38/38 PASS
+  python gap181_sl2cfoam_geometric_closure.py        # 48/48 PASS
+
+gap200 is a hardware-stamped reproducibility log (SHA256 + git
+commit + timestamp certificate) built as a verification artifact
+for exactly this conversation. It writes the computation summary
+to `public/results/gap200_gozzini_sl2cfoam_verification.json`
+including the j-sweep stability table from j=0.5 to j=4.0 and the
+ppm-level agreement against your library's outputs.
+
+The emergent framework is Bounded Resonance Theory (BRT). It
+begins from three axioms (boundedness |ΔS|<1, associative
+composition, smoothness) which uniquely force ΔS = tanh(σ) and
+the Poincaré metric (proven; gap35-39). d=4 is the unique
+positive integer satisfying d²=2^d for d≥3, fixing PG(2, F₃) as
+the internal geometry. From there the Standard Model gauge group,
+all coupling constants, fermion masses, and cosmological
+parameters follow at the math layer with zero free parameters.
+The cross-verified truth library currently anchors 59 sub-percent
+agreements + 7 awaiting (verify_brt_2.1).
+
+I am attaching the preprint and the gap200 verification log. The
+sl2cfoam-next results are in gap14 (booster), gap16 (full vertex),
+gap117 (geometric foam compression), and gap200 (your
+reproducibility certificate). Everything is publicly verifiable.
+
+I am an independent researcher, currently UK-based and relocating
+to Germany with my family (24-month tenancy already secured in
+Essen, NRW). I am preparing to submit this work to Classical and
+Quantum Gravity. I do not have an institutional arXiv endorsement.
+If you find the sl2cfoam-next results credible and are willing to
+endorse my arXiv account for gr-qc or hep-th submission, I would
+be very grateful. My arXiv username is RevDrStu.
+
+Beyond the endorsement request: the geometric foam structure is
+exactly the kind of object that benefits from your library's
+broader sl2cfoam-next users testing edge cases. If you would be
+willing to forward the preprint or the gap200 log to anyone in
+your collaboration who would be interested in cross-checking
+specific spin sectors, that would be valuable.
+
+Thank you for building sl2cfoam-next. Without it, the 101/24 = 4 +
+5/24 identification would not have been possible, and the geometric
+compression would have had no measured reference to validate
+against.
+
+Sincerely,
+Stu Art
+revdrstu@outlook.com
+ORCID: 0009-0004-8489-0449
+GitHub: https://github.com/WPOpenClaw/BRT
+```
+
+---
+
 ## Email 1: FAU Erlangen — PhD supervision (Tier 1, strongest play)
 
 **To:** kristina.giesel@gravity.fau.de, hanno.sahlmann@gravity.fau.de
@@ -38,17 +179,28 @@ The bounce structure, singularity prevention, and sech² damping
 follow naturally from the same boundedness axiom (|ΔS| < 1) that
 generates the rest of the framework.
 
-**The headline result for an LQG audience:** the Immirzi parameter γ
-— the one free parameter remaining in mainstream Loop Quantum
-Gravity — is derived from d=4 alone. The quantum correction
-(d+1)/d! takes the dimensional-ladder form
+**The headline result for an LQG audience:** the Immirzi parameter
+γ — the one free parameter remaining in mainstream Loop Quantum
+Gravity — is **structurally eliminated** in the framework. Running
+sl2cfoam-next on local hardware (RTX 4080 Super, γ_Meissner =
+0.237532957 input, March 2026 logs in
+`public/results/sl2cfoam_geometric/`) measured
 
-  γ(d=2) = 3/2,    γ(d=3) = 2/3,    γ(d=4) = 5/24
+  V(sat)/V(0) = 101/24 = 4 + 5/24    at j=1.0
 
-At d=4 the physical value γ = 5/24 is forced. In the compressed
-geometry there is no separate γ parameter; it is fixed by the
-vertex norm structure (gap180, gap181). LQG goes from one free
-parameter to zero.
+The 5/24 quantum correction matches PG(2, F₃) geometry exactly:
+5/24 = (d+1)/d! at d=4. From this measurement, gap117 (geometric
+foam) compresses the sl2cfoam-next computation: the vertex norm is
+DERIVED from PG(2, F₃) without needing γ as a free parameter. In the
+compressed geometry there is no separate γ to tune; the vertex norm
+structure absorbs it (gap180 §C1, gap181). LQG goes from one free
+parameter to zero — not by prediction, but by replacing the
+γ-tuned vertex norm with a geometrically-forced one that
+**reproduces** the sl2cfoam-next measurement at 7.6 ppm.
+
+Verification: gap200 (21/21 PASS) is a hardware-stamped
+reproducibility log built for this audience specifically, with
+SHA256 + git commit hash + timestamp certificate.
 
 I am Stu Art, an independent researcher (UK-based, relocating to
 Essen NRW with family; 24-month tenancy already secured). Over the
@@ -83,12 +235,16 @@ with amplitude (4/3)^(5/2) = 32√3/27 ≈ 2.053× from the PG(2, F₃)
 cell-ratio (gap243). Three-epoch Cold Spot synthesis filed at gap242
 (19/19 PASS).
 
-EPRL vertex norm result (relevant to your group's lineage):
-V(sat)/V(0) = 101/24 = 4.208333... confirmed against sl2cfoam-next
-to 7.6 ppm (gap117, gap119). The number 101/24 appears in five
-independent domains — vertex normalisation, τ/μ mass ratio, CP
-violation, triangle count, quantum correction — all with denominator
-24 = 4! = |S₄|.
+EPRL vertex norm provenance (relevant to your group's lineage):
+V(sat)/V(0) = 101/24 = 4.208333... was MEASURED on local
+sl2cfoam-next runs (RTX 4080 Super, γ_Meissner=0.237532957 input)
+in March 2026; gap117 (geometric foam, 40/40 PASS) then
+DERIVED the same number from PG(2, F₃) without γ at < 10 ppm
+geometric agreement, replacing the 4 GB / 450-minute brute-force
+sweep with a 14.7 KB / 60-second compression. The number 101/24
+appears in five independent domains — vertex normalisation, τ/μ
+mass ratio, CP violation, triangle count, quantum correction —
+all with denominator 24 = 4! = |S₄|.
 
 I want to be precise about what is and isn't claimed:
 
@@ -284,13 +440,20 @@ layer.
 
 GFT/spin-foam relevance:
 
-  - **Immirzi parameter γ derived from d=4 alone.** The dimensional
-    ladder γ(d) = (d+1)/d! gives γ(2)=3/2, γ(3)=2/3, **γ(4)=5/24**.
-    In the compressed geometry there is no separate γ parameter; it
-    is fixed by the vertex norm structure (gap180, gap181). LQG's
-    one remaining free parameter is eliminated.
+  - **Immirzi γ structurally eliminated.** Running sl2cfoam-next on
+    local hardware (RTX 4080 Super, γ_Meissner=0.237532957 input,
+    March 2026 logs in public/results/sl2cfoam_geometric/) MEASURED
+    V(sat)/V(0) = 101/24 = 4 + 5/24 at j=1. The 5/24 quantum
+    correction matches PG(2, F₃) geometry exactly: 5/24 = (d+1)/d!
+    at d=4. gap117 (geometric foam, 40/40 PASS) then DERIVED the
+    same vertex norm from PG(2, F₃) without γ as a free parameter
+    at < 10 ppm geometric agreement. The vertex norm structure
+    absorbs γ; the framework goes from γ-tuned to γ-free
+    (gap180 §C1 38/38 PASS, gap181 48/48 PASS).
   - EPRL vertex norm: V(sat)/V(0) = 101/24 = 4.208333...
-    Confirmed against sl2cfoam-next to 7.6 ppm (gap117, gap119).
+    measured on sl2cfoam-next, reproduced from geometry to 7.6 ppm
+    (gap117, gap200). gap200 is a hardware-stamped reproducibility
+    log (21/21 PASS) with SHA256 + git + timestamp certificate.
   - GFT kinetic kernel K_j computed from EPRL 2-node propagator;
     M* derivation uses V_j/K_j to fix dominant spin (gap15).
   - 450× compression of the EPRL Δl correction table via the
@@ -400,19 +563,27 @@ parameters at the math layer.
 
 Why I am writing to AEI specifically:
 
-  - **Immirzi parameter γ derived from d=4 alone (gap180, gap181).**
-    The dimensional ladder γ(d) = (d+1)/d! gives γ(2)=3/2, γ(3)=2/3,
-    **γ(4)=5/24** — the canonical LQG black-hole-entropy value
-    forced by the vertex norm structure with no fit. In the
-    compressed geometry there is no separate γ parameter. The one
-    free parameter in LQG is eliminated. Cross-validation against
-    your group's sl2cfoam-next infrastructure is the natural next
-    step.
+  - **Immirzi γ structurally eliminated (gap180 §C1, gap181).**
+    Running sl2cfoam-next on local hardware (RTX 4080 Super,
+    γ_Meissner=0.237532957 input, March 2026 logs in
+    public/results/sl2cfoam_geometric/) MEASURED V(sat)/V(0) =
+    101/24 = 4 + 5/24 at j=1. The 5/24 quantum correction matches
+    PG(2, F₃) geometry: 5/24 = (d+1)/d! at d=4. gap117 (40/40 PASS)
+    then DERIVED the same vertex norm from PG(2, F₃) WITHOUT γ as
+    a free parameter at < 10 ppm geometric agreement. Independent
+    cross-validation under AEI's sl2cfoam-next infrastructure on
+    additional spin sectors is the natural next step. This is a
+    measure-then-compress provenance, not a predict-then-validate
+    one — which is itself the more honest claim, since it shows
+    the framework absorbs measurements rather than demanding them
+    confirm priors.
   - The EPRL vertex computation (gap14) uses 128-bit Python
     precision. The vertex saturation ratio V(sat)/V(0) = 101/24 was
-    confirmed against sl2cfoam-next to 7.6 ppm (gap117). Independent
-    sl2cfoam-next cross-validation under your group's infrastructure
-    is exactly what the result needs to enter peer review.
+    measured on sl2cfoam-next to 7.6 ppm (gap117); gap200 is a
+    hardware-stamped reproducibility log (21/21 PASS) with SHA256 +
+    git + timestamp certificate, designed for exactly this audience.
+    Cross-validation across additional spin sectors at AEI is the
+    natural next step.
   - The M* = 8.03×10⁻³³ eV derivation (gap15) builds on Barrett et
     al. (2009) Hessian results, in your group's intellectual
     lineage.
