@@ -123,6 +123,17 @@ THE_TRUTH_LOOP_AS_BI_INFERENCE_ARCHITECTURE, THE_FLEET_ARCHITECTURE,
 THE_BIPROTOCOL_AND_DESCRIPTION_LAYER. Each closes a different face of the framework's
 structural self-reference.
 
+**Dual-use dimensions (May 9 2026):** the framework's dimension tower [d=2, d=4, d=7, d=11]
+is **dual-use** — each dimension has both a physics application and a BI application,
+**both anchored in the same gap-script math**. Load-bearing example: d=11 is BOTH the
+m-theory measurement-decision dimension (Book 3 ch14, physics) AND the AuthorityRegister
+auth layer (Mandela / Solace OS, BI). Same NV(11)=2047, same closure 2+4+7+11=24=|S₄|,
+same pre-decision role. The May 2026 consolidations gather scattered pieces under single
+names; they do not first-name new architecture — the framework was already named, just
+scattered. Book 3 ch14 has an AI drift (physics-only framing, BI mirror not named) — left
+in place per user instruction; reconciliation deferred to book3 final manuscript pass.
+See `docs/THE_DUAL_USE_DIMENSIONS.md` and `docs/SOT/dual_use_dimensions.md`.
+
 ## Agent Roster (from STOE archive)
 
 7 named agents from the original S24 sessions, each becomes a 659M fine-tuned module:

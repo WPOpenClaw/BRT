@@ -135,6 +135,14 @@ Three layers of structural security in the fleet:
 |---|---|---|
 | **Layer 1: Biprotocol (d=7 ↔ d=4)** | Glyph encoding/decoding at the boundary | Out-of-domain queries; fabricated derivations; LLM hallucination beyond geometric agent's reach |
 | **Layer 2: AuthorityRegister (d=11)** | Solace OS DimensionalViolation enforcement | Out-of-bounds operations; cross-agent authority violations |
+
+> **Dual-use note:** the d=11 AuthorityRegister is the same
+> dimensional math as Book 3 ch14's m-theory measurement-
+> decision dimension. The auth layer's "decide before
+> acting" role is structurally identical to physics's
+> "decide before measuring" role. See
+> `docs/THE_DUAL_USE_DIMENSIONS.md` for the full dual-use
+> pattern across all four framework dimensions.
 | **Layer 3: Confidence taxonomy** | Output classification (anchored / DERIVED / EXPLORATORY) | Confidence inflation; treating derivation as recall or vice versa |
 
 Each layer addresses a distinct failure mode. Together they

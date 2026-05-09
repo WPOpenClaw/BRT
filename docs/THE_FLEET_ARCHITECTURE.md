@@ -192,6 +192,9 @@ Putting all the architectural pieces together:
 │ Layer 5: Solace OS Authority                     │
 │   AuthorityRegister at d=11                      │
 │   DimensionalViolation enforcement at runtime    │
+│   [Same d=11 math as Book 3 ch14's m-theory      │
+│    measurement-decision dimension — see          │
+│    docs/THE_DUAL_USE_DIMENSIONS.md]              │
 ├──────────────────────────────────────────────────┤
 │ Layer 4: Glyph Protocol (d=4 ↔ d=7)              │
 │   BRT-engine/glyphs.py                           │
