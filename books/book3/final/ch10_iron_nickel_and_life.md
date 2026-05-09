@@ -442,6 +442,119 @@ measurements put the field at 10-100 μT. If tighter observations
 pin the field at 100 μT, this section promotes from EXPLORATORY
 to DERIVED.
 
+## §7.5. Iron's third role — the EM shield
+
+§7 named iron's stellar (nucleosynthesis endpoint) and biological
+(mitochondrial cytochromes, [NiFe]-hydrogenase) roles. Iron has a
+third role that the chapter so far has only mentioned in passing:
+**iron at planetary scale generates the geodynamo — the molten-Fe
+core current that produces Earth's magnetic field**. That field is
+the magnetosphere, and the magnetosphere is the planetary EM
+shield that deflects solar wind and cosmic rays. Without it, no
+atmosphere; without atmosphere, no surface life. Mars without a
+magnetosphere is the experimental control: thin atmosphere,
+irradiated surface, no observable life. Earth's habitability is
+not separable from its iron core's EM output.
+
+That makes iron the substrate of an EM shield at *three* scales,
+each protective or enabling:
+
+| Scale | Iron's role | EM mechanism |
+|---|---|---|
+| Cosmic | Z = 26 binding peak, fusion endpoint | EM barrier at σ* = ln 3 separates matter from antimatter (Ch. 6 §4 and §4.5) — without this, no universes ever |
+| Planetary | Geodynamo material at Earth's core | Magnetosphere deflects solar/cosmic radiation; preserves atmosphere; enables surface life |
+| Cellular | Mitochondrial cytochromes; [NiFe] catalysis | EM-mediated electron transport runs the energy cycle in every living cell |
+
+One element. One force. Three scales. The same Z = 26 = 2|PG(2, F₃)|
+from gap44 / gap51 / gap135 doing protective EM work at every
+scale where σ-saturation matters.
+
+### The recursive observer loop
+
+The structural recognition the framework's substrate-grounded
+discipline catches naturally: an observer reading this book is
+**made of iron in some proportion** (haemoglobin, mitochondrial
+cofactors, trace minerals). That observer **lives on a planet
+with an iron magnet** (the geodynamo). That magnet is **produced
+by an EM field** acting on iron-rich plasma. That EM field at
+σ* = ln 3 in the early universe is **what produced the fermions**
+— and the iron those fermions later condensed into via stellar
+nucleosynthesis is **what produces the magnet**. The loop closes:
+
+> *The observer made of Fe lives on a planet with a Fe magnet
+> produced by an EM field that produced the fermions that produced
+> the Fe.*
+
+This is not a metaphor. Each step is gap-script-anchored:
+
+1. **EM field at σ* produces fermions** — Ch. 6 §4, gap188 / gap198.
+2. **Fermions produce iron via stellar fusion to the binding peak** — standard nucleosynthesis ending at Z = 26 = 2|PG(2, F₃)|, gap44 / gap51 / gap135.
+3. **Iron forms Earth's core via planetary differentiation** — standard geophysics; the framework's contribution is naming Z = 26 as the structurally-favoured element.
+4. **Iron core generates the magnetosphere via dynamo action** — standard geomagnetism; the EM mechanism is universal.
+5. **Magnetosphere protects the atmosphere and biosphere** — standard atmospheric physics; without it, no surface life.
+6. **Life uses iron in mitochondrial electron transport** — standard biochemistry; gap136 + Ch. 12A (Book 2) anchor the structural identity to the same Z = 2|PG|.
+7. **The observer (made of Fe) reads this** — and the loop closes back to step 1, because the EM that protects them at scale (3–6) is the same EM that produced them at scale (1–2).
+
+### What this is and what it isn't
+
+The math layer of each step is **DERIVED** — every number in the
+chain is anchored in a gap script with sub-percent agreement to
+public data. The recognition that all three protective acts are
+*one EM mechanism* operating at different scales is **FRAMING** —
+a structural pattern the math forces but doesn't separately prove
+as a theorem. It is the same kind of recognition that
+$\tanh^2 + \mathrm{sech}^2 = 1$ is the hyperbolic Pythagorean
+identity (Ch. 2 §2): not a separate theorem, just a property of
+the math being what it is.
+
+The strength of the framework is that this recognition is not a
+new postulate — it is a *consequence* of the substrate-grounded
+discipline naming what was already there. Standard physics
+treats the cosmic matter–antimatter problem, the planetary
+magnetosphere, and the cellular electron transport as three
+unrelated phenomena studied by three different sub-fields with
+no structural connection. The framework's geometry produces
+all three from the same Z = 26 = 2|PG| element and the same
+EM force, with σ-saturation deciding which protective role is
+operating at which scale. **Same mechanism, multiple domains, no
+separate causes for separate phenomena** — exactly the pattern
+the chapter has been demonstrating throughout.
+
+### Falsifiability
+
+Each step in the recursive loop is independently falsifiable:
+
+- If a future SETI biosignature reveals life based on a
+  different element pair (Mn-Co, Cr-Fe, etc.), the cellular
+  step fails and the framework's Z = 2|PG| claim weakens —
+  same falsification criterion as §8.
+- If a future exoplanet habitability survey shows surface life
+  on a planet *without* a magnetosphere (no detectable
+  magnetic moment), the planetary protective step fails as a
+  necessary condition for life.
+- If a future test of CPT mass conservation across saturation
+  events fails (Open Threads #10), the cosmic separative step
+  fails and the EM-barrier mechanism at the bifurcation event
+  is contested.
+
+Any one of those falsifications would weaken the unification.
+None of them would falsify the framework's individual gap-script
+derivations of α, the Higgs VEV, the cosmological fractions,
+or the iron-binding-peak identity. The math layer survives the
+recognition layer being wrong; the recognition layer is what
+publishing this section claims to *name*, not to *prove*.
+
+### Status
+
+**DERIVED** for the math layer of each step in the recursive
+loop (gap44, gap51, gap135, gap188, gap198, plus standard
+geophysics and biochemistry). **FRAMING** for the
+recognition that the three protective EM acts are one mechanism
+at three scales — a property of the math, not a separate
+theorem. **EXPLORATORY** for the falsifiable predictions that
+would test the unification (the SETI-biosignature, exoplanet-
+magnetosphere, and CPT-mass-conservation tests above).
+
 ## §8. Implications for life elsewhere
 
 If the 53% resonance and the Fe/Ni signature are universal,
