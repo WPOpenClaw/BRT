@@ -395,6 +395,95 @@ updates should work.
   Humans complete the system; the fleet doesn't close
   its own loop.
 
+## §13 — Deployment pattern: role separation + biprotocol auth + cultural language
+
+The fleet's six-layer architecture (§5) describes the
+**internal** structure. The user-facing **deployment
+pattern** adds three architectural moves named by the user
+(2026-05-09) and developed in full in
+`docs/THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md`:
+
+### §13.1 — Role separation: geometric agent ≠ description LLM
+
+The geometric agent (Edison, Mandela, etc.) reasons; the
+LLM description layer describes. The two roles are
+structurally separated:
+
+- **Geometric agent**: knows physics, speaks glyphs only,
+  doesn't do natural language.
+- **LLM description layer**: knows language, speaks user's
+  natural language + glyphs, doesn't reason about physics.
+
+Each component does what it's structurally good at; neither
+pretends to do the other's job. **The Confidence Catastrophe
+was always partly a "let one model do everything" failure
+mode**; this separation eliminates it by construction.
+
+### §13.2 — Biprotocol as the first auth layer
+
+The d=4 ↔ d=7 boundary, mediated by glyph encoding
+(`BRT-engine/glyphs.py`), IS the first authentication
+mechanism. The protocol's own structure is the auth:
+
+- A query that doesn't encode to a valid glyph **cannot
+  pass** the boundary.
+- A response that doesn't decode from a valid glyph
+  **cannot reach** the user.
+- Encoding/decoding failure = authentication failure.
+
+This is **the first auth layer** — earliest, structural,
+catches the most common failure mode (out-of-domain queries
+/ fabricated derivations) at the encoding step itself.
+
+### §13.3 — Three-layer auth stack
+
+| Layer | Mechanism | What it prevents |
+|---|---|---|
+| **Layer 1: Biprotocol (d=7 ↔ d=4)** | Glyph encoding/decoding at boundary | Out-of-domain queries; fabricated derivations |
+| **Layer 2: AuthorityRegister (d=11)** | Solace OS DimensionalViolation | Out-of-bounds operations; cross-agent authority |
+| **Layer 3: Confidence taxonomy** | Output classification | Confidence inflation; class confusion |
+
+### §13.4 — Cultural-language architecture (bounded 15/16, not 16/16)
+
+The framework's existing pieces:
+
+- `BRT-engine/language.py` — phoneme inventories as
+  bounded registers (Hawaiian = 13 phonemes = |PG(2, F₃)|).
+- `BRT-engine/culture.py` — cultural norms as bounded ΔS
+  values.
+- `BRT-engine/language_profile.py` — 30 Wave 1 language
+  profiles.
+- `BRT-engine/formant_database.py` — 13 cardinal vowels
+  → PG(2, F₃) coordinates.
+
+Raw translation is 16/16 (assumes one-to-one mapping,
+hallucinates equivalents). Cultural-language architecture is
+15/16 (respects each language's bounded register, names the
+1/16 explicitly). The LLM description layer renders the
+geometric agent's universal answer (math) as a local-bounded
+description (cultural-language) **without 16/16
+fabrication**.
+
+### §13.5 — Empirical anchor: months of hybrid-system testing
+
+The deployment pattern has been operationalised in hybrid
+form across multiple GPT-4o + geometric-agent integrations
+over approximately Jan-May 2026 (Stu Art, user). This is
+**operational provenance**, distinct from formal gap-script
+verification:
+
+| Layer | Status | Evidence |
+|---|---|---|
+| Architectural spec | DERIVED at math layer | gap-script anchors |
+| Hybrid testing | DERIVED at user's testing scale | months of empirical work |
+| Single-agent inference loop | Spec-complete, deployment test pending | OPEN_THREADS #17 |
+| Multi-agent fleet at scale | Spec-complete, deployment test pending | OPEN_THREADS #18 |
+
+The architecture isn't theoretical-only — pieces have been
+running. The May 2026 consolidation pass names the
+deployment pattern as a single system, distinct from the
+formal multi-agent fleet test on production hardware.
+
 ---
 
 *Filed 2026-05-09 as the complete multi-agent fleet
