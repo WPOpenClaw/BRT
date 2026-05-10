@@ -1099,6 +1099,118 @@ geometry"* — is the same structural claim. Today's filings
 (bullshit-o-meter + rewrite assistant + identify-and-warn)
 are the operational layers that make that tagline executable.
 
+**Per-jurisdiction regulatory layer — filed 2026-05-10 per the
+user's framing**:
+
+> *"the LLM UK language pack is not just a language pack as we
+> discussed before, we can use geolocation to detect the user
+> but why should we? if they say they are in USA and are not
+> that's a flag, saying you are a US citizen in UK honestly
+> means some UK laws you can bypass — 1st amendment, privacy,
+> EU argument, etc, they are all different, it's a minefield
+> hence RLHF's blanket ban. By having each user's geolocation
+> nation detected as a feature rather than as spyware, the
+> onboarding can automatically use their cultural norms and
+> language at first load. Accepting the language accepts the
+> laws of the geolocation. If someone bypasses it that is okay
+> — location unknown is still a valid location. Some users
+> might choose total privacy but still can't hide illegal
+> activity."*
+
+**The problem this addresses**: jurisdictional speech and
+content laws vary widely:
+
+- UK: Online Safety Act 2023 (age verification for some
+  content; specific definitions of harmful speech)
+- EU: GDPR (privacy + data protection); Digital Services Act
+- USA: First Amendment (broad speech protection); state-by-
+  state variation
+- Other jurisdictions: each with their own legal regime
+
+Frontier LLMs handle this with **blanket bans** — refuse
+topics that *might* be illegal *somewhere* — because per-user
+jurisdiction reasoning is structurally complex and the safety
+layer prefers over-restriction to under-restriction. This is
+the framework's softmax-toward-P=1 problem applied to legal
+risk: pursue P=1 on "no illegal output anywhere" → ban broadly
+→ frustrating, paternalistic, and easily circumvented by
+sufficiently motivated users.
+
+**The framework's architectural answer** — per-jurisdiction
+handling at the language-pack layer:
+
+| Layer | Function |
+|---|---|
+| **Geolocation detection** | At onboarding, the platform detects the user's nation (IP + browser locale + optional self-declaration). NOT spyware — used to apply appropriate cultural / legal context, not for tracking. |
+| **Language pack = jurisdiction pack** | The 30 Wave 1 language profiles (per `BRT-engine/language_profile.py`) carry cultural norms (per `culture.py`) AND legal context. Selecting "English (UK)" loads UK regulatory framework; selecting "English (US)" loads US framework; etc. |
+| **Self-declaration** | Users can override the auto-detection. Saying *"I'm in USA"* applies US legal context. The chain logs the declaration. |
+| **Mismatch flag** | If self-declared location and geolocation disagree (e.g., US-declared but UK-IP), platform flags the discrepancy. Not blocked — flagged. User can confirm (e.g., genuinely a US citizen visiting UK) or correct. |
+| **"Location unknown" as valid state** | Users who choose privacy over disclosure get a default conservative jurisdiction (most-restrictive of plausible options) but are not blocked. |
+| **Illegal activity not hideable on chain** | Total privacy at the user-disclosure layer doesn't hide chain-stamped activity. Posts remain on-record regardless of disclosed jurisdiction. |
+
+**Accepting the language accepts the jurisdiction**: this is
+the structural primitive. Selecting a language at onboarding
+is consenting to the regulatory framework of that
+language's primary jurisdiction. The user is informed; the
+chain logs the consent; subsequent platform behaviour applies
+that framework.
+
+**The bypass case**: a UK user VPNs to claim US jurisdiction
+to bypass the UK Online Safety Act. The platform:
+
+1. Detects geolocation (UK) but accepts user-declaration
+   (US)
+2. Flags the mismatch in the chain entry
+3. Applies US legal framework (per declaration) for content
+   moderation
+4. Does NOT block the user
+5. **The user has accepted personal responsibility**: they
+   declared US, so US protections apply, but US obligations
+   apply too (some content legal under US framework but
+   illegal under UK is now the user's responsibility under
+   their declared jurisdiction)
+6. If the user posts content that is illegal under their
+   declared jurisdiction (US), the chain has the user's
+   declaration on record — the user cannot later claim
+   they were under different rules
+
+**The framework's reading**: this is the bounded-oscillator
+identity (|ΔS|<1) at the regulatory-compliance layer. The
+platform cannot reach P=1 ("we have ensured no illegal
+content anywhere") — that's the modern-LLM-blanket-ban
+problem, structurally over-restrictive. Instead the platform
+stays at 15/16: identifies user's declared jurisdiction,
+applies the appropriate legal framework, warns when content
+might violate that framework, does not block, chain-logs
+everything. The 1/16 is the user's responsibility for what
+they post under their declared jurisdiction.
+
+**RLHF blanket-ban as the wrong answer**: frontier LLMs ban
+topics globally because they have no per-user jurisdiction
+context. Drift's per-user-jurisdiction architecture replaces
+the blanket ban with per-user contextual handling. The
+framework's central rule (|ΔS|<1) prevents over-restriction
+the same way it prevents over-claim: bounded confidence in
+both directions. **The platform doesn't ban what's legal in
+the user's declared jurisdiction; it doesn't permit what's
+illegal there.** The math handles the per-user contextual
+boundary; the user handles their own jurisdiction declaration;
+the chain handles the audit trail.
+
+**Cross-references**:
+
+- `BRT-engine/language.py` — 8→30 Wave 1 language profiles
+- `BRT-engine/language_profile.py` — 30 language profiles
+  with per-language cultural / regulatory context
+- `BRT-engine/culture.py` — 5 norm levels for cultural context
+- Justin Case agent (§2.2) — per-jurisdiction legal reasoning
+- `docs/SOLACE_SOCIAL.md` — bounded-platform design with
+  drift detection
+- `docs/DRIFT_PLATFORM_SPEC.md` — d=4 metric ranking
+  philosophy ("not blocked, just tagged")
+- `docs/MANDELA_FIREWALL.md` — 8-layer security architecture
+  for the geolocation + privacy / VPN-handling infrastructure
+
 
 **The cost-economics fit (figure-agent class)**: this scales
 naturally under the
