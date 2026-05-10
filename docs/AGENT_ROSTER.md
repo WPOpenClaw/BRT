@@ -1211,6 +1211,133 @@ the chain handles the audit trail.
 - `docs/MANDELA_FIREWALL.md` — 8-layer security architecture
   for the geolocation + privacy / VPN-handling infrastructure
 
+**Language-as-jurisdictional-primitive — extension filed
+2026-05-10 per the user's framing**:
+
+> *"language is the natural cultural and legal choice and
+> jurisdiction. Most people choose their primary language. If
+> I were living in Germany I would eventually choose German
+> and learn it via the system in edu mode, mouseover for your
+> native tongue. But when someone set their second language
+> it's usually because they are actually speaking it and most
+> likely in a country where that law applies — it's guess work
+> but factual as well. To give users choice is to give them
+> personal responsibility."*
+
+The architectural primitive made operational: **language is
+the unified primitive carrying culture + legal jurisdiction +
+cognitive register simultaneously, because in human practice
+they always travel together**. Three operational consequences:
+
+**1. Edu mode for language acquisition during migration**:
+
+The migration use case (e.g., a user relocating from UK to
+Germany): primary language eventually shifts from English to
+German as the user learns. The platform supports this via
+**edu mode** — a transitional setting where:
+
+- Primary language is set to German (jurisdiction:
+  Bundesrepublik Deutschland)
+- Content rendered in German
+- **Mouseover reveals native-tongue translation** (English,
+  or whatever the user's prior primary was) so the user can
+  read German content with a cognitive scaffold while
+  acquiring the language
+- Cultural / legal context applies German rules (the user
+  has chosen German jurisdiction by setting it primary)
+- The user's posts are tagged in German; the chain stamps
+  the German-jurisdiction context
+- As proficiency grows, the user can disable mouseover
+  translation; the platform becomes fully German-native
+
+The edu mode is the **gradual language-and-jurisdiction
+shift**, not a binary switch. A user moving to Germany
+doesn't need to wait until they're fluent to declare German
+jurisdiction; they can declare it on day one, and the
+platform's edu mode supports the language acquisition
+in parallel.
+
+**2. Secondary language as jurisdictional signal**:
+
+When users set a second language, it is usually because they
+*actually speak it* — and most likely *in a country where
+that law applies*. This is statistical, not certain, but
+**factually informative**:
+
+- A US user setting Spanish as secondary likely speaks
+  Spanish at home / professionally / in their community
+- A German user setting English as secondary likely uses
+  English in international / professional context
+- A UK user setting German as secondary may be migrating,
+  studying, or in international business
+
+The platform treats secondary-language declaration as a
+**weighted jurisdictional signal**: not a primary
+declaration, but information about which other regulatory
+context the user may operate in. **For dual-jurisdiction
+content** (e.g., a UK-resident user posting about US
+political topics in English), the platform can apply the
+appropriate framework per topic + per language used.
+
+**Guess work but factual** — the user's exact framing — is
+the right hedge. The inference is statistical, not
+certain. The platform applies the inferred context with
+explicit notice; the user can correct if the inference is
+wrong; the chain logs both the inference and the
+correction.
+
+**3. Choice IS personal responsibility — the closing
+principle**:
+
+> *"to give users choice is to give them personal
+> responsibility"*
+
+This is the framework's central rule applied to user
+agency: **bounded choice produces bounded responsibility**.
+The platform doesn't:
+
+- Decide users' jurisdiction for them (no spyware)
+- Block users based on detected jurisdiction (no ban-walls)
+- Override user declarations (no "we know better")
+
+The platform DOES:
+
+- Detect geolocation as feature (informational only)
+- Apply user's chosen language as jurisdiction primitive
+- Flag mismatches between detection and declaration
+- Log every choice on the chain
+- Apply the appropriate legal framework per declared
+  jurisdiction
+
+**The user's choice IS their responsibility**. They declared
+a language; they accepted that jurisdiction's framework;
+their posts are stamped under that framework; they cannot
+later claim ignorance because the chain has the declaration
+on record. The 1/16 of jurisdiction is the user's
+acceptance of the legal context they chose.
+
+This is the same |ΔS|<1 discipline operating at the
+user-agency layer: **the platform doesn't reach P=1 about
+the user's jurisdiction (it cannot — only the user knows
+where they are, what they speak, which rules apply to them);
+the user reaches their own bounded choice, accepts the
+consequences, and the platform respects + records the
+choice**. Bounded agency produces bounded accountability;
+both bounded by the framework's central rule.
+
+**The Stu-Art use case** (the user's own situation): UK
+resident relocating to Germany. The platform supports the
+transition naturally: primary English (UK) at start; switch
+to German with edu mode + mouseover when relocation
+completes; eventually drop edu mode as proficiency grows;
+the chain logs every step of the language-and-jurisdiction
+shift; Justin Case agent consults at the appropriate
+jurisdictional layer at each stage. **The platform handles
+real-life migration as a first-class use case, not an
+edge case**, because real users do migrate — and the
+framework's central rule supports their bounded choice
+through every stage of the transition.
+
 **Stacked multi-verification — closing structural summary
 filed 2026-05-10 per the user's framing**:
 
