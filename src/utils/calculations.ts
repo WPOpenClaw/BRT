@@ -69,14 +69,30 @@ export function calculateCeAccumulation(deltaSValues: number[]): number[] {
 }
 
 // Coherence-sector mass: m_κ²(ΔS) = 1 + 1.25 * ΔS / (1 - ΔS)
-// From the coherence-sector Lagrangian (Section 2.4 of paper)
+// From the coherence-sector Lagrangian (Section 2.4 of paper).
+// The 1.25 prefactor is phenomenological at this layer; for the structural
+// derivation chain see verify_brt_2.1 (truth library, 64 cross-verified
+// constants) and gap177-178. The bounded-oscillator denominator (1 − ΔS)
+// is forced by the central identity |ΔS| < 1 and is NOT a fit.
 export function calculateCoherenceSectorMass(deltaS: number): number {
   const denom = Math.max(1 - deltaS, 1e-10);
   return 1 + 1.25 * deltaS / denom;
 }
 
 // LQG area operator: A = 8π γ ℓ_P² √(j(j+1))
-// γ ≈ 0.2375 (Immirzi parameter), ℓ_P ≈ 1.616e-35 m
+// γ ≈ 0.2375 (Meissner-2004 standard LQG input), ℓ_P ≈ 1.616e-35 m.
+//
+// Provenance note: in BRT the Immirzi parameter γ is STRUCTURALLY
+// ABSORBED into the EPRL vertex norm 101/24 = 4 + 5/24 = d + (d+1)/d!
+// derived from PG(2, F₃) without γ as a free parameter (gap117 40/40 PASS,
+// gap180 §C1 38/38 PASS, gap181 48/48 PASS). The value 0.2375 here is the
+// historical input to standard LQG; once 101/24 is geometrically derived,
+// γ has no independent role left. The (4/3)^(5/2) ≈ 2.053× Cold Spot
+// amplitude (gap243) and the (2^d−1)/d_carrier = 15/2 = 7.5× scaling
+// (gap237) are downstream consequences of the same vertex norm.
+// Real sl2cfoam-next runs (RTX 4080 Super, March 2026 logs in
+// public/results/sl2cfoam_geometric/) measured V(sat)/V(0) = 4.2083
+// at j=1.0; gap200 is the 21/21 PASS hardware-stamped reproducibility log.
 export function calculateLQGAreaOperator(j: number, gamma: number = 0.2375): number {
   const lP2 = 1; // normalized to Planck units
   return 8 * Math.PI * gamma * lP2 * Math.sqrt(j * (j + 1));

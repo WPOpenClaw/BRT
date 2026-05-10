@@ -14,12 +14,26 @@ export interface ParamDef {
 }
 
 // Global parameters (affect multiple tabs)
+//
+// Provenance discipline:
+//   - H0 / omegaM / omegaL: Planck 2018 PR3 best-fit values; experimental anchors,
+//     not BRT outputs. The framework's H0 = 67.29 km/s/Mpc DERIVATION is in gap102
+//     (0.1\u03C3 from Planck) \u2014 that's a separate output, not the slider default here.
+//   - alpha (0.03) / beta (0.5): PHENOMENOLOGICAL MCMC posterior medians from the
+//     Pantheon+ + DESI BAO MCMC pipeline (constrained range = 68% CI). These are
+//     fits at the bounded-drift computation layer (DeltaS = alpha*z/(1+beta*z)),
+//     NOT first-principles BRT outputs. The structural derivations
+//     (1/alpha = 137 + 9/250 from gap172, alpha_s = 0.1179 from gap173, etc.) are
+//     separate quantities \u2014 see ToeAssessmentTab + DerivationsTab for the math
+//     layer. The drift-MCMC fits are tagged here as constrained ranges so users
+//     understand they're at a different epistemic layer than the gap-script
+//     derivations.
 export const globalParamDefs: ParamDef[] = [
-  { key: 'H0', label: 'H\u2080', min: 50, max: 100, step: 0.01, default: 67.36, description: 'Hubble constant (km/s/Mpc) \u2014 Planck 2018 (Aghanim et al. 2020)' },
+  { key: 'H0', label: 'H\u2080', min: 50, max: 100, step: 0.01, default: 67.36, description: 'Hubble constant (km/s/Mpc) \u2014 Planck 2018 (Aghanim et al. 2020). BRT derivation: gap102 67.29 km/s/Mpc, 0.1\u03C3' },
   { key: 'omegaM', label: '\u03A9_m', min: 0, max: 1, step: 0.01, default: 0.3153, description: 'Matter density parameter \u2014 Planck 2018' },
-  { key: 'omegaL', label: '\u03A9_\u039B', min: 0, max: 1, step: 0.01, default: 0.6847, description: 'Dark energy density parameter \u2014 Planck 2018' },
-  { key: 'alpha', label: '\u03B1 (drift)', min: 0.001, max: 0.5, step: 0.001, default: 0.03, description: 'Drift scale \u2014 constrained by SNe Ia + H(z) data', format: (v) => v.toFixed(3), constrainedRange: { min: 0.029, max: 0.085, label: 'MCMC 68% CI' } },
-  { key: 'beta', label: '\u03B2 (drift)', min: 0.01, max: 5, step: 0.01, default: 0.5, description: 'Drift saturation \u2014 \u03B1/\u03B2 sets max \u0394S', format: (v) => v.toFixed(2), constrainedRange: { min: 0.49, max: 1.63, label: 'MCMC 68% CI' } },
+  { key: 'omegaL', label: '\u03A9_\u039B', min: 0, max: 1, step: 0.01, default: 0.6847, description: 'Dark energy density parameter \u2014 Planck 2018. BRT derivation: gap78 11/16 = 0.6875, 0.41%' },
+  { key: 'alpha', label: '\u03B1 (drift)', min: 0.001, max: 0.5, step: 0.001, default: 0.03, description: 'Drift scale \u2014 phenomenological MCMC fit (Pantheon+ + DESI BAO posterior median). 68% CI [0.029, 0.085]. NOT a gap-script derivation; bounded-drift-layer parameter only.', format: (v) => v.toFixed(3), constrainedRange: { min: 0.029, max: 0.085, label: 'MCMC 68% CI' } },
+  { key: 'beta', label: '\u03B2 (drift)', min: 0.01, max: 5, step: 0.01, default: 0.5, description: 'Drift saturation \u2014 phenomenological MCMC fit. \u03B1/\u03B2 sets max \u0394S. 68% CI [0.49, 1.63]. NOT a gap-script derivation; bounded-drift-layer parameter only.', format: (v) => v.toFixed(2), constrainedRange: { min: 0.49, max: 1.63, label: 'MCMC 68% CI' } },
 ];
 
 // Per-tab parameter definitions
