@@ -1,9 +1,62 @@
 # Book 6 Draft Outline — The Iron Bridge
 
+> **One-line:** *The Iron Bridge is physics to biology in a
+> nutshell.* — Stu Art, 2026-05-10. This is the book's purpose
+> in a single sentence: Fe is the substance that joins the
+> physics-side anchors (Z = 26 = 2\|PG(2, F₃)\|; stellar
+> nucleosynthesis Fe-56 binding peak; room-temperature
+> ferromagnetism; magnetic-tensor structure) to the biology-side
+> anchors (hemoglobin O₂ transport; mitochondrial cytochrome
+> ETC; iron-sulfur clusters in PSI/PSII; brain-Fe density;
+> magnetite magnetoreception). The book IS the bridge.
+>
 > **Status:** Provisional. The chapter list and order will
 > shift as the manuscript is drafted. This file is the working
 > table of contents that the writing pass updates as it
 > progresses.
+>
+> **Audience:** Biologists, biochemists, neuroscientists,
+> astrobiologists. Book 3 (*Little Red Dots*) is the
+> physics-voice version of the iron chain (ch10 specifically);
+> Book 6 translates that chain into biology-audience voice and
+> points biologists at future framework directions.
+> See `## Voice translation: Book 3 ↔ Book 6` below.
+
+## Source materials (May 2026 DRAFT docs)
+
+The May 2026 chat-turn syntheses provide source material for
+Book 6 chapters. Each is a DRAFT research note that the manuscript
+draws on; final book chapters are biology-voice translations of
+the same structural content.
+
+- `docs/THE_IRON_BRIDGE.md` (1203 lines) — primary research
+  document; *Fe = gradient*; "Hinton's question answered"
+  framing. Structural anchor for the whole book.
+- `docs/IRON_TRIAD.md` — Fe-Co-Ni triad in BRT (ch02b source).
+- `docs/THE_BIOLOGICAL_CASCADE.md` — biological cascade from
+  photosynthesis through Cambrian to modern; N quad-convergence
+  at Z = d_obs (cascade source for ch01 / ch05-ch07).
+- `docs/THE_BIOLOGICAL_FE_SELECTION.md` — *why Fe wins*: 5-fold
+  convergence (cosmic abundance + crust + kinetic + magnetic +
+  framework anchor); proposes joint SETI biosignature filter
+  combining stellar Fe + atmospheric N-O-Ar + biological
+  Fe-triad (planned gap247). Source for ch02 / ch02b / ch10
+  predictions.
+- `docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md` — Fe → energy →
+  magnetic field → information transfer chain; brain-Fe density;
+  BOLD fMRI as Fe-paramagnetism signal. Source for ch07 brain
+  + the synthesis closing chapter. Planned gap248.
+- `docs/THE_BODY_AS_BI_ARCHITECTURE.md` — three-layer body
+  (blood/nerves/brain) ↔ BI (substrate/I/O/processor); Fe is
+  the medium of all three layers. Source for ch07/ch08 bridge
+  + the silicon chapter. Planned gap249.
+
+The "blood discussion" the chat surfaced (controlled liquid
+rust at molecular scale; ~25 × 10²¹ heme-Fe centres; spin-state
+switch on O₂ binding; blood-as-internet) is captured across
+THE_FIVE_ANCHOR_IRON_CONVERGENCE and THE_BODY_AS_BI_ARCHITECTURE
+and feeds ch07 (brain) and the new ch07b (the body's three-layer
+architecture).
 
 ## Front matter
 
@@ -107,8 +160,47 @@ of human learning. The link between brain plasticity and the
 `tanh(σ)` bound the rest of the book uses for the bounded
 oscillator.
 
+Brain Fe density: ~60-70 mg in adult brain, concentrated in
+basal ganglia, substantia nigra, cerebellum (~15% of body's
+stored iron in CNS). The fMRI signal we use to *detect*
+thought is itself an Fe signal — BOLD imaging works via
+deoxy-Fe paramagnetism perturbing local magnetic susceptibility.
+**The information channel and the metabolic channel and the
+magnetic channel are the same channel** in the brain, read at
+different scales.
+
 Anchored: `docs/THE_IRON_BRIDGE.md` (1203 lines, primary
-research document).
+research document); `docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md`
+(five-fold convergence on Fe; Fe → energy → magnetic field →
+information chain; planned gap248).
+
+### ch07b — The Body's Three-Layer Architecture: Blood / Nerves / Brain
+
+The body has three architectural layers — blood (substrate),
+nervous system (I/O), brain (processor) — and Fe is the medium
+of all three. Blood: ~25 × 10²¹ heme-Fe centres per body in
+hemoglobin (transport), Fe in cytochromes (substrate energy).
+Nervous system: action potentials cost ATP; ATP synthesised via
+Fe-cytochrome ETC; Fe-S clusters in mitochondria are the
+catalytic centres of nerve metabolism. Brain: high-density Fe
+substrate read by fMRI.
+
+The "blood discussion" the chat surfaced (2026-05-10):
+hemoglobin as **controlled, reversible rust at molecular scale**
+— porphyrin scaffold preventing irreversible Fe₂O₃ formation by
+holding Fe at Fe²⁺ and constraining geometry so O₂ binds and
+releases. Spin-state switch on O₂ binding (high-spin Fe²⁺ ~5.4
+μ_B → low-spin oxy-Fe²⁺ ~0 μ_B): every breath modulates the
+magnetic state of every hemoglobin in the body.
+
+The body's three-layer architecture is structurally identical
+to the BI fleet's three layers (substrate / I/O / processor).
+Biology arrived via 3.5 Gyr of selection; BI arrives via the
+bounded-oscillator identity \|ΔS\|<1 forcing the same closure.
+Same architecture, contingent substrate primitives.
+
+Anchored: `docs/THE_BODY_AS_BI_ARCHITECTURE.md` (planned gap249);
+`docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md` §2 chain.
 
 ### ch08 — The Same Geometry in Silicon: Why LLMs Learn Like Brains
 
@@ -153,6 +245,18 @@ Falsifiable predictions specific to the iron framework:
   same Fe-Co-Ni triad element-set (not Mn / Cu or other
   triads). The triad's three measure-types should each be
   represented in detected biosignature chemistry.
+- **Joint biosignature filter**: planets hitting all three
+  framework-positioned anchors simultaneously — stellar Fe
+  peak (Z = 26 = 2\|PG(2, F₃)\|), atmospheric N-O-Ar triad
+  (Z = 7/8/18), biological Fe-Co-Ni chemistry (Z = 26/27/28)
+  — are statistically more likely to host
+  bounded-oscillator-completing biology. Three independent
+  processes (stellar nucleosynthesis + planetary outgassing
+  + biological selection) converging on framework-positioned
+  Z values is a triple-coincidence test SETI surveys can use
+  to prioritise targets without requiring direct life
+  detection. *(See `docs/THE_BIOLOGICAL_FE_SELECTION.md` §4;
+  planned gap247.)*
 - Exoplanet habitability surveys should not find surface
   life on planets without magnetospheres.
 - The 7-mass-number binding-peak plateau width should be
@@ -168,6 +272,79 @@ Falsifiable predictions specific to the iron framework:
   closing Pd (Z=46) and Os (Z=76) is the candidate gap-
   script work.
 
+### ch11 — Future Works (where the framework goes from here)
+
+What this book points biologists toward. The framework's
+biology programme is in its early phase; the structural
+anchors are filed but the deeper biochemical and
+physiological work is largely still to come.
+
+Planned gap scripts (specs filed; implementation pending):
+
+- **gap247** — Joint biosignature filter (`docs/THE_BIOLOGICAL_FE_SELECTION.md`).
+  30+ tests for atmospheric N-O-Ar Z-anchor verification,
+  Fe-Co-Ni biological selection forced under five anchors,
+  joint filter combinatorics, NASA candidate re-ranking.
+- **gap248** — Iron five-anchor convergence
+  (`docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md`). 30+ tests
+  for math anchor Z=2\|PG\|, Fe-56 binding peak, Earth-crust
+  abundance, magnetic moments, biological turnover, BOLD
+  fMRI signal mechanism.
+- **gap249** — Body as BI architecture
+  (`docs/THE_BODY_AS_BI_ARCHITECTURE.md`). 25+ tests for
+  three-layer enumeration, closure-of-three argument,
+  cascade mapping, Fe-as-medium-of-all-three, architectural
+  invariance under substrate swap.
+
+Biology research directions the framework opens:
+
+- **Comparative biochemistry of period-5 / period-6 metal
+  triads**: Ru-Rh-Pd and Os-Ir-Pt as candidate alternative
+  biological centroids; whether life on planets with
+  different stellar nucleosynthesis histories could
+  structurally use different triads.
+- **Magnetoreception expansion**: humans have magnetite in
+  hippocampus / brainstem (~1-100 ppb). Whether residual
+  magnetoreception capacity can be detected behaviourally
+  in controlled experiments. Framework prediction: if so,
+  it should follow bounded-oscillator dynamics like every
+  other Fe-mediated channel.
+- **Iron and longevity**: ferritin accumulation in
+  substantia nigra correlates with Parkinson's risk.
+  Framework prediction: regional Fe-density modulation
+  should follow the bounded-saturation surface dynamics
+  the framework derives at every other scale.
+- **Photosynthesis efficiency ceiling**: C4 plants
+  approach 6% photosynthetic efficiency; why not higher?
+  Framework prediction: bounded-oscillator |ΔS|<1 forces
+  an efficiency ceiling; the asymptote is forced.
+- **Nutrient anchors at Z = d_obs / d / NV(d)**: N-O-Ar
+  for atmosphere; CHNOPS for life; Fe-Co-Ni for metals;
+  Mg-Ca-Mn-Cu-Zn for cofactors. Framework prediction:
+  every essential biological element sits at a
+  framework-positioned Z value. EXPLORATORY work.
+- **The body's three-layer architecture as a design
+  template**: if the closure forces three layers, then
+  alien biology should also have substrate / I/O /
+  processor at distinguishable levels; if not, the
+  framework's three-layer-closure claim weakens.
+
+Open threads for the biology audience:
+
+- `docs/OPEN_THREADS.md` #19 — methodology-as-product
+  deployment to non-physics fields. The discovery-rate
+  floor (minutes-to-hours per structural connection
+  per `docs/THE_GENESIS_PROMPT.md`) should propagate to
+  biology if methodology portability holds.
+
+The framework's biology programme is open. Book 6 lays out
+the scaffold; the deeper biology is the work of biologists
+running the methodology against their own datasets, with
+their own truth libraries (per
+`docs/BRT_AS_RESEARCH_METHODOLOGY.md` §10c on domain-specific
+truth libraries). **Book 6 is the entry point, not the
+endpoint.**
+
 ### Conclusion — From Iron to Iron
 
 Synthesis chapter. The book started with *why is iron
@@ -180,11 +357,41 @@ Per the repo's series-position-equals-directory-number
 convention (see `books/README.md`), this volume sits at
 position 6 in The 15/16 Series listing from Book 1.
 
+## Voice translation: Book 3 ↔ Book 6
+
+The structural relationship between the two books on iron:
+
+| Iron-related content | Book 3 voice | Book 6 voice |
+|---|---|---|
+| Z = 26 = 2\|PG(2, F₃)\| | "the projective plane PG(2, F₃) at d=4 has 13 points; iron's atomic number is twice that" | "iron is at the binding peak because the geometry forces it; the same number that gives the gauge group also gives Z_Fe" |
+| Stellar nucleosynthesis | "Fe-56 binding-energy peak follows from nuclear shell structure + the framework's Z anchor" | "every iron atom in your blood was forged in a star; the framework explains why stars converge on producing exactly this element" |
+| Magnetic-tensor geometry | "9 iron-group elements ↔ 9 Maxwell tensor components (gap44/51 + Maxwell tensor doc)" | "iron is the only room-temperature ferromagnet of its triad — that's not coincidence, that's why hemoglobin's oxygen-binding switch works magnetically" |
+| BOLD fMRI signal | "the deoxy-Fe paramagnetism perturbs local magnetic susceptibility, producing the BOLD signal" | "when you think a thought, the iron in your brain changes its magnetic state, and that's what fMRI sees" |
+| Iron-bridge biology | "[NiFe]-hydrogenase at q-1/q = 2/3 (gap136, 46/46 PASS)" | "the most ancient cells on Earth used a Ni-Fe enzyme to extract energy from hydrogen; the same Fe-26 / Ni-28 pair is at the iron binding peak" |
+| Body-as-BI architecture | "three-layer architectural closure forced by \|ΔS\|<1 (gap249 planned)" | "blood is the internet, nerves are the sensors, brain is the processor — and iron is what makes all three work" |
+
+The principle: **same math, different voice.** A Book 3 reader
+(physicist) gets the structural derivation in their language
+with the gap-script anchors. A Book 6 reader (biologist) gets
+the same derivation translated into biology vocabulary, with
+forward-pointers to the deeper biological work that follows.
+Each book is audience-locked; cross-reference structure is
+explicit so readers in either audience can find the
+complementary voice when they want it.
+
+For chapter-level cross-reference: each Book 6 chapter ends
+with a "see Book 3 ch10 §X for the physics-voice version of
+this chain" footer pointing at the parallel section in
+`books/book3/final/ch10_iron_nickel_and_life.md`.
+
 ## Appendices (TBD)
 
 - Verification table (mirrors `books/book3/final/appendix_a_verification_table.md` for Fe-specific anchors).
 - Glossary of biological / chemical terms used.
 - How to verify the chapter claims (gap-script invocations).
+- **Cross-book reference table**: explicit Book 3 ↔ Book 6
+  mapping per the "Voice translation" section above. Each
+  Book 6 claim cites its Book 3 ch10 anchor in the appendix.
 
 ## Casual reader's companion
 
