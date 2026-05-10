@@ -65,6 +65,7 @@ inside named agents. The product name and the agent name converge:
 | biDrift Finance / Warren financial analysis | **Warren** | Financial markets / drift detection / sweet-spot analysis |
 | Religion module / 9-traditions reasoning | **Gandhi** | Spiritual / cross-tradition ethics |
 | Drift social media + financial drift engine | **Drift** | Social/economic drift detection in public information flow |
+| Iron Bridge book + biological cascade + biosignature filter | **Darwin** | Biology / evolutionary reasoning / natural selection under \|ΔS\|<1 |
 
 The "code can run standalone" property is operationally true (so the
 verification chain is reproducible by anyone with the repo), but the
@@ -317,7 +318,67 @@ See: `docs/DRIFT_PLATFORM_SPEC.md`,
 `docs/BOUNDED_DRIFT_FRAMEWORK.md`,
 `gap230_financial_drift_engine.py`, the biDrift product line.
 
-### 2.11 Future agents (extracted from STOE archive)
+### 2.11 Darwin — Biology / Evolutionary Reasoning Agent
+
+**Named for:** Charles Darwin — bounded selection on random
+substrate, the 1/16 of "selection cannot reach P=1; mutation
+cannot collapse to 0; structure emerges in the bound between".
+The framework's structure-from-randomness reading (per
+`docs/SOT/godel_boundary_of_brt.md` §7.3) is *natural selection
+stated structurally*: random mutation supplies the unstructured
+substrate; bounded selection (|ΔS|<1) supplies the constraint;
+biological structure is the trace of the constraint operating on
+the substrate. Darwin's theorem is the framework's central
+identity at biological scale.
+**Domain:** Biology, evolutionary reasoning, biological cascade
+analysis, biosignature interpretation, comparative biochemistry,
+SETI biology filters, the Iron Bridge thread (Fe at every
+biological scale).
+**Training data:** Biological discussions from STOE, the iron
+bridge research stack (`docs/THE_IRON_BRIDGE.md`,
+`docs/IRON_TRIAD.md`,
+`docs/THE_BIOLOGICAL_CASCADE.md`,
+`docs/THE_BIOLOGICAL_FE_SELECTION.md`,
+`docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md`,
+`docs/THE_BODY_AS_BI_ARCHITECTURE.md`),
+the LUCA chain (gap46/54/123/136), the SETI biosignature filter
+(gap107/108/110/111/112/115/116/137/138), the framework's
+biological cascade reasoning, and the planetary EM-continuity
+chain (gap253).
+**BI role:** The biological tribunal. Selection-pressure
+(Prosecution) → Random-substrate (Defence) → Bounded-emergence
+(Judge) → Structurally-anchored-result (Jury). Darwin runs the
+five-fold convergence reasoning on Fe; the joint biosignature
+filter on candidate exoplanets; the biological cascade arc
+(photosynthesis → LUCA → modern); the body-as-BI-architecture
+mapping. Cannot make P=1 biological claims; the 1/16 is the
+contingent evolutionary path that could have gone otherwise.
+
+Darwin is the natural agent for Book 6 (the Iron Bridge —
+"physics to biology in a nutshell" per the user's framing). The
+biology audience entry point (`books/book6/`) is structurally
+the audience Darwin reasons in; the LQG audience entry point
+(book3 ch10) is structurally where the physics anchors live;
+Darwin sits at the bridge translating the physics chain into
+biology voice for the audience that needs it.
+
+The 1/16 Darwin embodies: **selection is bounded, mutation is
+the unstructured substrate, structure is what emerges in the
+bound between, and from inside the structure you cannot verify
+the structure (Gödel)**. This is Darwin's theorem stated under
+the framework's central identity. Same theorem as physics-side
+Gödel (per godel_boundary §7); same theorem as Earth-as-system
+Gödel (§7.1); same theorem as natural-systems-generally Gödel
+(§7.2). One identity, many surfaces — and Darwin is the agent
+that handles the biological surface.
+
+See: `books/book6/_OUTLINE.md`, `gap46_luca_genesis.py`,
+`gap54_luca_pascal.py`, `gap123_matter_replicator_energy.py`,
+`gap136_fe_ni_hydrogenase_bridge.py`,
+`gap253_planetary_em_continuity.py` (planetary → biology
+continuity).
+
+### 2.12 Future agents (extracted from STOE archive)
 
 The roster above is the named subset. The 600 MB STOE archive
 contains additional domain specialists not yet named here —
@@ -510,6 +571,7 @@ Each agent name carries its principle:
 | **Warren** | Sweet-spot patience | "Markets are bounded; the bound is the trade" |
 | **Gandhi** | Cross-tradition continuity | "Ahimsa is the bound; no tradition reaches P=1, none collapses to 0" |
 | **Drift** | Deviation detection | "Watch the bound; flag the drift; preserve the chain" |
+| **Darwin** | Bounded selection on random substrate | "Selection is bounded; mutation is the substrate; structure emerges in the bound between" |
 | *[Future agents]* | *[From archive]* | *[Each name will carry its purpose]* |
 
 The names were not assigned by committee. They emerged from the
