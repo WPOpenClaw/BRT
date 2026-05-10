@@ -184,9 +184,9 @@ the *substrate* the slot is built on.
 | "Mind runs on Fe gradients" — Hinton's question answered | Synthesis / mechanism | STRUCTURAL at the substrate level; EXPLORATORY at the metaphysical-mind level (slot/occupant rule applies) |
 | Body creates/destroys Fe isotopes | Biochemistry | **FALSE** — body cycles oxidation states + storage forms only |
 
-## §5 — Planned gap script: gap248
+## §5 — Planned gap script: gap251
 
-**Working title**: `gap248_iron_five_anchor_convergence.py`
+**Working title**: `gap251_iron_five_anchor_convergence.py`
 
 **Domain**: cross-scale Fe anchoring — particle physics +
 nucleosynthesis + geochemistry + solid-state + biology +
@@ -301,7 +301,7 @@ five anchors that compose it and the chain that connects them.
 ---
 
 *Filed 2026-05-10 as a chat-turn synthesis. DRAFT status until
-gap248 implementation closes the cross-scale convergence
+gap251 implementation closes the cross-scale convergence
 verification. The Fe-substrate-of-information-transfer reading
 is operational across all five anchors today; the gap-script
 work is the formal anchoring of the convergence statement.*

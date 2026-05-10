@@ -79,7 +79,7 @@ SUGGESTIVE** at the synthesis level; not yet anchored as a
 forced derivation. The pattern-fit with string theory's 10d is
 real but proposing that the framework's "dark" 20 *is* the string
 10d moduli + its conjugate is an EXPLORATORY bridge that needs
-gap-script anchoring (planned: gap246 below).
+gap-script anchoring (planned: gap249 below).
 
 ## §3 — Observer-relative matter / antimatter labelling
 
@@ -140,14 +140,14 @@ observer is in" survives the bound.
 | 256 = 2^(2d) state-space closure at d=4 | Math | DERIVED (gap99, 42 tests PASS) |
 | 256 = 118 + 118 + 20 split (matter + antimatter + dark) | Math | DERIVED (gap99) |
 | 20 dark = 10 + 10 (configuration + time-backward conjugate) | Synthesis | **STRUCTURALLY SUGGESTIVE** — pattern-fits string 10d but not anchored as forced derivation |
-| Recovery of string-theory 10d as the dark moduli space | Synthesis | EXPLORATORY — pending gap246 spec below |
+| Recovery of string-theory 10d as the dark moduli space | Synthesis | EXPLORATORY — pending gap249 spec below |
 | Matter-antimatter labelling is observer-relative | Synthesis | STRUCTURALLY consistent with symmetric 118+118 + slot/occupant rule |
 | "Either side would believe they are matter" | Implication | TRUE under framework discipline (no internal primitive distinguishes the sectors) |
 | Within-slot CP violation (δ_CP, η_B) is real and measured | Empirical | DERIVED at math layer (gap122, gap174 consistent with Planck) |
 
-## §6 — Planned gap script: gap246
+## §6 — Planned gap script: gap249
 
-**Working title**: `gap246_matter_antimatter_observer_symmetry.py`
+**Working title**: `gap249_matter_antimatter_observer_symmetry.py`
 
 **Domain**: Cosmology + dimensional structure + observer
 architecture.
@@ -236,7 +236,7 @@ should pass independently of the 10 + 10 partition.
   forces it relationally) but does not solve the dynamics.
 - **Not a claim that string theory is right or wrong.** The
   pattern-fit with 10d is suggestive; the structural derivation
-  is EXPLORATORY pending gap246. If the partition fails, the
+  is EXPLORATORY pending gap249. If the partition fails, the
   string-correspondence reading falls; the matter-antimatter
   symmetry reading still holds.
 - **Not a metaphysical claim about consciousness or
@@ -257,7 +257,7 @@ should pass independently of the 10 + 10 partition.
 The structural reading: yes. The 256 = 118 + 118 + 20 closure
 already implied this; what the chat surfaced was the *naming*
 of the consequence. The 20 dark modes as candidate string-10d
-moduli is a separate suggestive bridge that gap246 is designed
+moduli is a separate suggestive bridge that gap249 is designed
 to test. The matter-antimatter observer-relative claim is the
 already-implied content the framework's symmetric split has
 always carried.
@@ -272,8 +272,8 @@ labelling is observer-relative.
 ---
 
 *Filed 2026-05-10 as a chat-turn synthesis. DRAFT status until
-gap246 implementation closes (or falsifies) the 10 + 10 = 20
+gap249 implementation closes (or falsifies) the 10 + 10 = 20
 partition reading. The matter-antimatter observer-relative
-claim survives independently of the gap246 outcome — it is
+claim survives independently of the gap249 outcome — it is
 structurally implied by the symmetric 118 + 118 split + the
 slot/occupant rule already in the framework.*

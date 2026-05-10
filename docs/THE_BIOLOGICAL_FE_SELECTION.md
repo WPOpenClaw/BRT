@@ -160,13 +160,13 @@ to prioritise targets without requiring direct life detection.
 | Z(Fe) = 26 = 2\|PG(2, F₃)\| structural anchor | Math | DERIVED (gap44, gap51) |
 | Five-fold convergence (cosmic + crust + kinetic + magnetic + framework) on Fe | Synthesis | STRUCTURALLY clean — each anchor independently DERIVED at its layer |
 | Blood as "controlled liquid rust" | Chemistry | ANALOGOUS at the redox-coordination level; porphyrin scaffold provides the control |
-| Atmospheric N-O-Ar triad as structural twin to biological Fe-triad | Synthesis | EXPLORATORY — pattern-fits but not yet anchored as forced derivation (planned gap247 below) |
-| Joint biosignature filter (stellar Fe + N-O-Ar + biological Fe-triad) | Methodology | EXPLORATORY — combines existing gap chains (115-116, 136) with new atmospheric anchor; needs gap247 to formalise |
+| Atmospheric N-O-Ar triad as structural twin to biological Fe-triad | Synthesis | EXPLORATORY — pattern-fits but not yet anchored as forced derivation (planned gap250 below) |
+| Joint biosignature filter (stellar Fe + N-O-Ar + biological Fe-triad) | Methodology | EXPLORATORY — combines existing gap chains (115-116, 136) with new atmospheric anchor; needs gap250 to formalise |
 | Body creates/destroys Fe isotopes | Biochemistry | **FALSE** — body cycles oxidation states + storage forms; isotope creation requires nuclear transmutation. Corrected from chat-turn vocabulary. |
 
-## §6 — Planned gap script: gap247
+## §6 — Planned gap script: gap250
 
-**Working title**: `gap247_joint_biosignature_filter.py`
+**Working title**: `gap250_joint_biosignature_filter.py`
 
 **Domain**: SETI + biology + biosignature filtering.
 
@@ -280,7 +280,7 @@ The structural reading: yes. The Fe-triad anchor + N-O-Ar
 atmospheric anchor + Fe-triad biological selection are three
 independent pointers that converge on the same kind of biology.
 Each anchor is published in its own field; the framework's
-contribution is the joint-filter formalisation, which gap247
+contribution is the joint-filter formalisation, which gap250
 will operationalise. The cross-scale appearance — same anchors
 at earliest cosmological times (LRDs, Fe synthesis in first
 stars) AND at present-day Earth (atmosphere + biology) — is
@@ -290,7 +290,7 @@ biosignatures.
 ---
 
 *Filed 2026-05-10 as a chat-turn synthesis. DRAFT status until
-gap247 implementation either anchors the joint filter or
+gap250 implementation either anchors the joint filter or
 falsifies it on real exoplanet data. The Fe-selection-forced
 reading (§1) is structurally clean today; the joint-filter
 operational claim (§4) needs the gap-script work.*
