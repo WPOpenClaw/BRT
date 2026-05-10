@@ -184,7 +184,56 @@ Iron differentiating into planet cores. The geomagnetic
 dynamo. The magnetosphere. Mars without one. Iron as the
 substrate Earth's habitability is built on.
 
-Anchored: book3/final ch10 §7.5, standard geophysics.
+The chapter develops the **planetary EM continuity chain** as
+the structural reason Earth has biology and Mars does not:
+
+  stellar Fe-56 binding peak
+     → Type Ia SN Ni-56 → Co-56 → Fe-56 decay (terrestrial Fe source)
+     → Earth core (~80% Fe + ~10% Ni)
+     → outer-core convective dynamo at 4000-6000 K (above both Curie points)
+     → ~25-65 μT surface field; magnetopause ~10 R_⊕
+     → Lorentz deflection of solar wind (both signs of charge)
+     → atmosphere retention (Mars without one: stripped to ~1% Earth's by ~3.7 Gyr)
+     → liquid water + biology preserved
+     → biological Fe substrate (~25×10²¹ heme-Fe per body)
+     → brain Fe density (60-70 mg) + BOLD fMRI Fe-paramagnetism
+
+Each step is a published fact in its own field; the framework's
+contribution is naming them as the same EM-substrate chain
+anchored on Z = 26 = 2|PG(2, F₃)|.
+
+The chapter also addresses the structurally important point
+that **the geodynamo runs on conductivity + convection, not
+ferromagnetism**: at outer-core temperatures (~4000-6000 K),
+both Fe (Curie 1043 K) and Ni (Curie 627 K) are above their
+Curie points and therefore paramagnetic. The dynamo
+amplifies field via Lorentz feedback in moving conducting
+liquid, not via aligned ferromagnetic domains. The framework
+anchor at Z = 2|PG(2, F₃)| is at the **electronic-structure
+level** (which gives Fe-Ni their conductivity + abundance +
+ferromagnetism at room temperature), not at the dynamo
+mechanism itself.
+
+**Holes / limitations the chapter names honestly:**
+- Geodynamo dissipation rate (~0.3-2 TW) is a literature
+  range, not first-principles derived from the framework.
+- Earth's specific Fe-Ni composition is downstream of
+  stellar nucleosynthesis history (Type Ia SN abundance) +
+  planetary differentiation, not directly forced by the
+  framework. Framework anchors *which Z* is preferred;
+  abundance + layering are downstream.
+- The "anthropic" reading (we exist where the field is
+  right) versus the "forced" reading (Z = 2|PG| forces
+  Fe-Ni cores at typical planetary masses) is not yet
+  settled in the framework.
+
+Anchored: `gap44`, `gap51`, `gap135`, `gap136`,
+`gap149-150` (EM → matter emergence), `gap253_planetary_em_continuity.py`
+(31/31 PASS, this filing — full end-to-end chain verification),
+`docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md`,
+`docs/THE_BODY_AS_BI_ARCHITECTURE.md`,
+`book3/final/ch10` §7.5, `book3/final/ch15_from_em_to_me.md`,
+standard geophysics.
 
 ### ch05 — The Pre-LUCA Bridge: [NiFe]-Hydrogenase + the genetic code
 
