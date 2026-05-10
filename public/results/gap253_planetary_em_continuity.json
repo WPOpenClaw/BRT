@@ -1,0 +1,243 @@
+{
+  "script": "gap253_planetary_em_continuity.py",
+  "domain": "cross-scale Fe + EM continuity (stellar + planetary + biological + neuroscience)",
+  "tier": "light",
+  "status": "DERIVED",
+  "tests_passed": 31,
+  "tests_failed": 0,
+  "tests_total": 31,
+  "tests": [
+    {
+      "name": "PG(2, F_3) point count",
+      "status": "PASS",
+      "detail": "PG(2, 3) has 13 points (expected 13)"
+    },
+    {
+      "name": "Z(Fe) = 2 * |PG(2, F_3)|",
+      "status": "PASS",
+      "detail": "Z(Fe) = 26 = 2 * 13 (gap44, gap51 anchor)"
+    },
+    {
+      "name": "Z(Ni) = q^3 + 1 = 28",
+      "status": "PASS",
+      "detail": "Z(Ni) = 28 = q^3 + 1 (framework-positioned at adjacent triad position)"
+    },
+    {
+      "name": "Fe-56 binding peak ~8.79 MeV/nucleon",
+      "status": "PASS",
+      "detail": "Fe-56 = 8.7903 MeV/nucleon (AME 2020)"
+    },
+    {
+      "name": "Ni-62 narrowly above Fe-56 at the binding peak",
+      "status": "PASS",
+      "detail": "Ni-62 = 8.7945; Fe-56 = 8.7903; both at the binding peak (gap135 7-mass plateau)"
+    },
+    {
+      "name": "Ni-56 half-life ~6.1 days",
+      "status": "PASS",
+      "detail": "Ni-56 (Z=28, q^3+1) \u2192 Co-56 via electron capture"
+    },
+    {
+      "name": "Co-56 half-life ~77 days",
+      "status": "PASS",
+      "detail": "Co-56 (Z=27, q^q) \u2192 Fe-56; 77-day temporal mediator"
+    },
+    {
+      "name": "Earth core ~80% Fe by mass",
+      "status": "PASS",
+      "detail": "Outer + inner core dominantly Fe (80%)"
+    },
+    {
+      "name": "Earth core ~5-10% Ni by mass",
+      "status": "PASS",
+      "detail": "Ni co-dominant with Fe (10%)"
+    },
+    {
+      "name": "Core mass fractions sum to ~1",
+      "status": "PASS",
+      "detail": "~Fe + ~Ni + ~light = 1.00"
+    },
+    {
+      "name": "Outer core T (4000-6000 K) above Fe Curie (1043 K)",
+      "status": "PASS",
+      "detail": "Outer core is paramagnetic Fe-Ni at runtime; dynamo is convective + conductive"
+    },
+    {
+      "name": "Outer core T above Ni Curie (627 K)",
+      "status": "PASS",
+      "detail": "Both Fe and Ni paramagnetic in core; ferromagnetism is irrelevant at depth"
+    },
+    {
+      "name": "Inner-core super-rotation ~0.3\u00b0/year",
+      "status": "PASS",
+      "detail": "Inner core rotates faster than mantle by ~0.3\u00b0/year (Song & Richards 1996)"
+    },
+    {
+      "name": "Surface field 25-65 \u03bcT range",
+      "status": "PASS",
+      "detail": "~25.0-65.0 \u03bcT (IGRF model)"
+    },
+    {
+      "name": "Dayside magnetopause ~10 R_Earth",
+      "status": "PASS",
+      "detail": "~10 R_\u2295 at solar wind balance"
+    },
+    {
+      "name": "Lorentz |F| identical for proton and electron at same v, B",
+      "status": "PASS",
+      "detail": "|F| = 3.20e-18 N \u2014 both signs deflected; opposite curvature directions"
+    },
+    {
+      "name": "Mars dynamo loss ~3.7 Gyr ago",
+      "status": "PASS",
+      "detail": "Mars magnetic field shut down ~3.7 Gyr ago when core froze"
+    },
+    {
+      "name": "Mars surface pressure ~1% Earth's",
+      "status": "PASS",
+      "detail": "Mars atmosphere stripped to 1% Earth's; correlation with dynamo loss"
+    },
+    {
+      "name": "Earth total heat flow ~47 TW",
+      "status": "PASS",
+      "detail": "~47.0 TW total surface heat flow (Davies & Davies 2010)"
+    },
+    {
+      "name": "Primordial + radiogenic dominant",
+      "status": "PASS",
+      "detail": "Primordial ~20.0 TW + radiogenic ~20.0 TW"
+    },
+    {
+      "name": "Dynamo dissipation ~0.3-2 TW (literature range)",
+      "status": "PASS",
+      "detail": "~0.3-2.0 TW EM dissipation in core (HOLE H1: not first-principles derived)"
+    },
+    {
+      "name": "Latent heat from inner-core crystallization ~5 TW",
+      "status": "PASS",
+      "detail": "~5.0 TW from inner-core growth (drives outer-core convection)"
+    },
+    {
+      "name": "Z anchor at Sub-atomic = 26",
+      "status": "PASS",
+      "detail": "Fe-56 nuclear binding peak"
+    },
+    {
+      "name": "Z anchor at Stellar = 26",
+      "status": "PASS",
+      "detail": "Type Ia SN Ni\u2192Co\u2192Fe decay chain (terrestrial Fe-56 source)"
+    },
+    {
+      "name": "Z anchor at Planetary = 26",
+      "status": "PASS",
+      "detail": "Earth core (~80% Fe + ~10% Ni); geodynamo"
+    },
+    {
+      "name": "Z anchor at Geophysical = 26",
+      "status": "PASS",
+      "detail": "Magnetosphere protects atmosphere from solar wind"
+    },
+    {
+      "name": "Z anchor at Biochemical = 26",
+      "status": "PASS",
+      "detail": "Hemoglobin O2 transport (~25e21 heme-Fe)"
+    },
+    {
+      "name": "Z anchor at Cellular = 26",
+      "status": "PASS",
+      "detail": "Cytochrome ETC + Fe-S clusters in PSI/PSII"
+    },
+    {
+      "name": "Z anchor at Neuroscience = 26",
+      "status": "PASS",
+      "detail": "Brain Fe density 60-70 mg; BOLD fMRI signal"
+    },
+    {
+      "name": "Cross-scale chain: 7 scales all at Z = 26",
+      "status": "PASS",
+      "detail": "Same Z, same atom, EM substrate from sub-atomic to neuroscience"
+    },
+    {
+      "name": "Falsifiability paths enumerated",
+      "status": "PASS",
+      "detail": "5 explicit falsification paths"
+    }
+  ],
+  "anchors": {
+    "Z_Fe": 26,
+    "PG_2_F3_points": 13,
+    "fe56_binding_per_nucleon_mev": 8.7903,
+    "earth_core_fe_fraction": 0.8,
+    "earth_core_ni_fraction": 0.1,
+    "outer_core_temperature_K_range": [
+      4000,
+      6000
+    ],
+    "fe_curie_K": 1043,
+    "ni_curie_K": 627,
+    "surface_field_uT_range": [
+      25.0,
+      65.0
+    ],
+    "magnetopause_dayside_R_earth": 10,
+    "mars_dynamo_loss_gyr": 3.7,
+    "mars_atmosphere_fraction_of_earth": 0.01,
+    "earth_total_heat_flow_TW": 47.0,
+    "dynamo_dissipation_TW_range": [
+      0.3,
+      2.0
+    ]
+  },
+  "scales": [
+    {
+      "scale": "Sub-atomic",
+      "fe_role": "Fe-56 nuclear binding peak",
+      "z_anchor": 26
+    },
+    {
+      "scale": "Stellar",
+      "fe_role": "Type Ia SN Ni\u2192Co\u2192Fe decay chain (terrestrial Fe-56 source)",
+      "z_anchor": 26
+    },
+    {
+      "scale": "Planetary",
+      "fe_role": "Earth core (~80% Fe + ~10% Ni); geodynamo",
+      "z_anchor": 26
+    },
+    {
+      "scale": "Geophysical",
+      "fe_role": "Magnetosphere protects atmosphere from solar wind",
+      "z_anchor": 26
+    },
+    {
+      "scale": "Biochemical",
+      "fe_role": "Hemoglobin O2 transport (~25e21 heme-Fe)",
+      "z_anchor": 26
+    },
+    {
+      "scale": "Cellular",
+      "fe_role": "Cytochrome ETC + Fe-S clusters in PSI/PSII",
+      "z_anchor": 26
+    },
+    {
+      "scale": "Neuroscience",
+      "fe_role": "Brain Fe density 60-70 mg; BOLD fMRI signal",
+      "z_anchor": 26
+    }
+  ],
+  "falsifiability_paths": [
+    "Confirm a habitable rocky planet without a magnetosphere (would weaken Earth-mars correlation)",
+    "Find biology not using Fe at all (would weaken five-anchor convergence)",
+    "Find Earth's core composition far from Fe-Ni (would falsify the Z-anchor reading)",
+    "BOLD fMRI signal independent of Fe paramagnetism (would falsify Fe-information channel)",
+    "Type Ia SN producing terrestrial Fe via non-Ni-Co route (would weaken the gap47d/49i + iron-triad chain)"
+  ],
+  "holes": [
+    "H1: Geodynamo dissipation 0.3-2 TW range, not first-principles derived",
+    "H2: Solid-core eddy contribution structurally true but quantitatively << 1 TW",
+    "H3: Earth's specific Fe-Ni composition is downstream of stellar nucleosynthesis history, not directly forced by the framework",
+    "H4: Biological Fe-substrate is for Fe specifically; most biology (C/H/O/N) has different EM role",
+    "H5: Anthropic vs forced reading of magnetic-shield \u2192 habitability not yet settled in framework"
+  ],
+  "timestamp_utc": "2026-05-10T10:30:08.363951+00:00"
+}
