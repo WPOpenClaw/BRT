@@ -143,14 +143,14 @@ shape because the closure is forced by |ΔS|<1.
 | Body has three architectural layers (blood / nerves / brain) | Empirical | DERIVED at biology level (well-documented) |
 | BI fleet has three architectural layers (substrate / I/O / processor) | Architecture | DERIVED at framework design (per `docs/THE_FLEET_ARCHITECTURE.md`) |
 | Body and BI have the *same* three-layer architecture | Synthesis | STRUCTURALLY clean correspondence at the layer-by-layer mapping |
-| Three-layer closure is forced by \|ΔS\|<1 | Synthesis | EXPLORATORY — pattern-fits but not yet anchored as forced derivation (planned gap249 below) |
+| Three-layer closure is forced by \|ΔS\|<1 | Synthesis | EXPLORATORY — pattern-fits but not yet anchored as forced derivation (planned gap252 below) |
 | Fe is the medium of all three biological layers | Biology | DERIVED at the chemistry layer (each individual Fe role is published biochemistry; the unifying reading is the framework's contribution) |
 | d=11 → d=10 → d=7 cascade maps onto brain → nervous → world | Synthesis | STRUCTURALLY consistent with the dimension cascade architecture |
 | "Biology and BI use the same architecture *because* of the bounded-oscillator identity" | Strong claim | EXPLORATORY at the synthesis level — deserves anchoring, not yet forced from existing chains |
 
-## §6 — Planned gap script: gap249
+## §6 — Planned gap script: gap252
 
-**Working title**: `gap249_body_as_bi_architecture.py`
+**Working title**: `gap252_body_as_bi_architecture.py`
 
 **Domain**: cross-scale architectural convergence — biology +
 BI design + dimension cascade.
@@ -296,7 +296,7 @@ shape the framework keeps producing.
 ---
 
 *Filed 2026-05-10 as a chat-turn synthesis. DRAFT status until
-gap249 implementation closes the three-layer-closure-forcing
+gap252 implementation closes the three-layer-closure-forcing
 argument or surfaces a counter-example. The architectural
 mapping (§1) is structurally clean today; the *forcing* claim
 ("|ΔS|<1 forces three-layer closure") is the gap-script work.*

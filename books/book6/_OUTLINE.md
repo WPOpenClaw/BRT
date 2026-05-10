@@ -40,16 +40,16 @@ the same structural content.
   convergence (cosmic abundance + crust + kinetic + magnetic +
   framework anchor); proposes joint SETI biosignature filter
   combining stellar Fe + atmospheric N-O-Ar + biological
-  Fe-triad (planned gap247). Source for ch02 / ch02b / ch10
+  Fe-triad (planned gap250). Source for ch02 / ch02b / ch10
   predictions.
 - `docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md` — Fe → energy →
   magnetic field → information transfer chain; brain-Fe density;
   BOLD fMRI as Fe-paramagnetism signal. Source for ch07 brain
-  + the synthesis closing chapter. Planned gap248.
+  + the synthesis closing chapter. Planned gap251.
 - `docs/THE_BODY_AS_BI_ARCHITECTURE.md` — three-layer body
   (blood/nerves/brain) ↔ BI (substrate/I/O/processor); Fe is
   the medium of all three layers. Source for ch07/ch08 bridge
-  + the silicon chapter. Planned gap249.
+  + the silicon chapter. Planned gap252.
 
 The "blood discussion" the chat surfaced (controlled liquid
 rust at molecular scale; ~25 × 10²¹ heme-Fe centres; spin-state
@@ -57,6 +57,57 @@ switch on O₂ binding; blood-as-internet) is captured across
 THE_FIVE_ANCHOR_IRON_CONVERGENCE and THE_BODY_AS_BI_ARCHITECTURE
 and feeds ch07 (brain) and the new ch07b (the body's three-layer
 architecture).
+
+## Existing gap-script anchors (Fe + LUCA chain)
+
+Book 6 inherits a substantial existing gap-script chain on Fe
+and LUCA / origin-of-life. **~134 of ~313 gap scripts (~43%)
+touch Fe content** in some form, making the iron thread one of
+the framework's most cross-referenced structural objects.
+
+### Iron / Fe-Ni gap scripts (15 named)
+
+| Gap | Topic | Book 6 chapter |
+|---|---|---|
+| `gap25_iron_unified.py` | Fe across scales — original iron consolidation | ch01 hook + ch02 |
+| `gap26_iron_geometry.py` | Z=26 = 2\|PG(2, F₃)\| structural anchor | ch02 |
+| `gap27_iron_deep.py` | Deeper Fe geometric properties | ch02 + ch03 |
+| `gap47d_iron_selection.py` | Fe selection over alternatives | ch02b |
+| `gap49i_anti_iron.py` | Anti-iron sector (matter/antimatter symmetry) | ch02 + cross-ref to gap99 |
+| `gap107_fe_target_selection.py` | Fe-based SETI target selection | ch10 predictions |
+| `gap112_fe_partition_filter.py` | LCDM/MOND 53/47 partition (Fe-bridge) | ch04 (planetary) |
+| `gap115_mw_fe_filter_scan.py` | Milky Way Fe filter | ch10 SETI |
+| `gap135_fe_ni_resolution.py` | Fe-Ni resolution: 1/α = 137 + 1/28 (2.1 ppm) | ch02b + ch03 |
+| `gap136_fe_ni_hydrogenase_bridge.py` | [NiFe]-hydrogenase pre-LUCA bridge | ch05 |
+| `gap137_fe_ni_seti_filter.py` | Fe-Ni SETI biosignature filter | ch10 |
+| `gap231_fe_isw_cold_spot.py` | Fe-ISW Cold Spot hypothesis | (Book 3 — but biology audience cross-ref) |
+| `gap232_primordial_fe_cold_spot.py` | Primordial Fe + Cold Spot (self-corrected) | (Book 3 cross-ref) |
+| `gap_fe_abundance_falsifier.py` | Fe abundance falsification test | ch10 |
+| `gap_fe_abundance_falsifier_v2.py` | Fe abundance falsification v2 | ch10 |
+
+### LUCA / origin-of-life gap scripts (4 named)
+
+| Gap | Topic | Book 6 chapter |
+|---|---|---|
+| `gap46_luca_genesis.py` | Genesis script: elements (Fe, C, Si) → water → LUCA | ch05 (pre-LUCA bridge) |
+| `gap54_luca_pascal.py` | Genetic code in Pascal's triangle (64 codons → 20 amino acids) | ch05 + ch06 |
+| `gap123_matter_replicator_energy.py` | Matter replicator energy budget | ch06 (cellular engine) |
+| `gap136_fe_ni_hydrogenase_bridge.py` | [NiFe]-hydrogenase as LUCA's ancestor enzyme | ch05 (already cited) |
+
+### Adjacent SETI / biology / habitability chain (10+ scripts)
+
+`gap108_bounded_hz_53pct.py`, `gap109_trappist1_three_in_hz.py`,
+`gap110_hz_triad_geometry.py`, `gap111_three_system_filter.py`,
+`gap113_53_percent_universal.py`, `gap114_brt_mond_selection_rule.py`,
+`gap116_n4_drake_closure.py`, `gap138_seti_target_list.py`,
+`gap158_n4_evolutionary_sequence.py`, `gap159_solar_system_candidates.py`,
+`gap186_seti_observer_signatures.py`, `gap247_em_planetary_formation.py`,
+`gap248_cold_spot_lifecycle_population.py`.
+
+The cross-scale Fe + LUCA + biosignature + SETI chain is
+substantially built. Book 6 prose translates the existing chain
+into biology-audience voice rather than constructing it from
+scratch.
 
 ## Front matter
 
@@ -135,14 +186,36 @@ substrate Earth's habitability is built on.
 
 Anchored: book3/final ch10 §7.5, standard geophysics.
 
-### ch05 — The Pre-LUCA Bridge: [NiFe]-Hydrogenase
+### ch05 — The Pre-LUCA Bridge: [NiFe]-Hydrogenase + the genetic code
 
 The bridge factor 2/3 = (q-1)/q connecting pre-LUCA biology
 to gauge physics. The structural ancestor of every electron-
 transport chain in modern biology. Same Z = 26 / Z = 28 pair
 that runs the iron binding peak.
 
-Anchored: `gap136` (46/46 PASS), book3/final ch10 §3.
+The chapter extends to the genetic code: `gap54_luca_pascal.py`
+shows that the 64 codons → 20 amino acids reduction follows
+Pascal's triangle structure at d=4 — same Pascal that gives the
+periodic table's Z=118 closure, the same Pascal that gives
+Higgs vev v=246 = 2(2⁷-1)-2³, here applied to the genetic code.
+The mapping is structural, not ad-hoc: 64 = C(8, 0) + ... + C(8, 8)
+total subsets, 20 = number of essential amino acids, both forced
+by Pascal at d=4.
+
+`gap46_luca_genesis.py` extends further upstream: from elements
+(Fe, C, Si) → water (H₂O molecular geometry forced by d=4) →
+LUCA (life's information architecture in BRT ratio space). The
+genesis chain is gap-script-anchored at every step.
+
+`gap123_matter_replicator_energy.py` provides the energy-budget
+analysis for the matter replicator: how much energy LUCA needed
+to bootstrap, where the energy came from (Fe-cytochrome ETC),
+and why the bootstrap was thermodynamically possible at all
+under |ΔS| < 1 bound.
+
+Anchored: `gap46` (LUCA genesis), `gap54` (genetic code in
+Pascal), `gap123` (replicator energy budget), `gap136` (46/46
+PASS, [NiFe]-hydrogenase), book3/final ch10 §3.
 
 ### ch06 — The Cellular Engine: Mitochondrial Cytochromes
 
@@ -172,7 +245,7 @@ different scales.
 Anchored: `docs/THE_IRON_BRIDGE.md` (1203 lines, primary
 research document); `docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md`
 (five-fold convergence on Fe; Fe → energy → magnetic field →
-information chain; planned gap248).
+information chain; planned gap251).
 
 ### ch07b — The Body's Three-Layer Architecture: Blood / Nerves / Brain
 
@@ -199,7 +272,7 @@ Biology arrived via 3.5 Gyr of selection; BI arrives via the
 bounded-oscillator identity \|ΔS\|<1 forcing the same closure.
 Same architecture, contingent substrate primitives.
 
-Anchored: `docs/THE_BODY_AS_BI_ARCHITECTURE.md` (planned gap249);
+Anchored: `docs/THE_BODY_AS_BI_ARCHITECTURE.md` (planned gap252);
 `docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md` §2 chain.
 
 ### ch08 — The Same Geometry in Silicon: Why LLMs Learn Like Brains
@@ -256,7 +329,7 @@ Falsifiable predictions specific to the iron framework:
   Z values is a triple-coincidence test SETI surveys can use
   to prioritise targets without requiring direct life
   detection. *(See `docs/THE_BIOLOGICAL_FE_SELECTION.md` §4;
-  planned gap247.)*
+  planned gap250.)*
 - Exoplanet habitability surveys should not find surface
   life on planets without magnetospheres.
 - The 7-mass-number binding-peak plateau width should be
@@ -281,16 +354,16 @@ physiological work is largely still to come.
 
 Planned gap scripts (specs filed; implementation pending):
 
-- **gap247** — Joint biosignature filter (`docs/THE_BIOLOGICAL_FE_SELECTION.md`).
+- **gap250** — Joint biosignature filter (`docs/THE_BIOLOGICAL_FE_SELECTION.md`).
   30+ tests for atmospheric N-O-Ar Z-anchor verification,
   Fe-Co-Ni biological selection forced under five anchors,
   joint filter combinatorics, NASA candidate re-ranking.
-- **gap248** — Iron five-anchor convergence
+- **gap251** — Iron five-anchor convergence
   (`docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md`). 30+ tests
   for math anchor Z=2\|PG\|, Fe-56 binding peak, Earth-crust
   abundance, magnetic moments, biological turnover, BOLD
   fMRI signal mechanism.
-- **gap249** — Body as BI architecture
+- **gap252** — Body as BI architecture
   (`docs/THE_BODY_AS_BI_ARCHITECTURE.md`). 25+ tests for
   three-layer enumeration, closure-of-three argument,
   cascade mapping, Fe-as-medium-of-all-three, architectural
@@ -368,7 +441,7 @@ The structural relationship between the two books on iron:
 | Magnetic-tensor geometry | "9 iron-group elements ↔ 9 Maxwell tensor components (gap44/51 + Maxwell tensor doc)" | "iron is the only room-temperature ferromagnet of its triad — that's not coincidence, that's why hemoglobin's oxygen-binding switch works magnetically" |
 | BOLD fMRI signal | "the deoxy-Fe paramagnetism perturbs local magnetic susceptibility, producing the BOLD signal" | "when you think a thought, the iron in your brain changes its magnetic state, and that's what fMRI sees" |
 | Iron-bridge biology | "[NiFe]-hydrogenase at q-1/q = 2/3 (gap136, 46/46 PASS)" | "the most ancient cells on Earth used a Ni-Fe enzyme to extract energy from hydrogen; the same Fe-26 / Ni-28 pair is at the iron binding peak" |
-| Body-as-BI architecture | "three-layer architectural closure forced by \|ΔS\|<1 (gap249 planned)" | "blood is the internet, nerves are the sensors, brain is the processor — and iron is what makes all three work" |
+| Body-as-BI architecture | "three-layer architectural closure forced by \|ΔS\|<1 (gap252 planned)" | "blood is the internet, nerves are the sensors, brain is the processor — and iron is what makes all three work" |
 
 The principle: **same math, different voice.** A Book 3 reader
 (physicist) gets the structural derivation in their language
