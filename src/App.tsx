@@ -67,6 +67,7 @@ const FeNiBridgeTab = lazy(() => import('./components/tabs/FeNiBridgeTab'));
 const PropulsionTab = lazy(() => import('./components/tabs/PropulsionTab'));
 const ColdSpotTab = lazy(() => import('./components/tabs/ColdSpotTab'));
 const BITrainingTab = lazy(() => import('./components/tabs/BITrainingTab'));
+const MethodologyTab = lazy(() => import('./components/tabs/MethodologyTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -121,6 +122,7 @@ const tabGroups = [
     label: 'Analysis',
     tabs: [
       { value: 'toe', label: 'TOE Assessment', icon: ShieldCheck },
+      { value: 'methodology', label: 'Methodology', icon: BookOpen },
       { value: 'falsification', label: 'Falsification', icon: Target },
       { value: 'hexalogy', label: 'Hexalogy', icon: Hexagon },
       { value: 'truthlibrary', label: 'Truth Library', icon: Library },
@@ -285,6 +287,7 @@ export default function App() {
                   <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
                   <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
                   <TabsContent value="toe"><ToeAssessmentTab /></TabsContent>
+                  <TabsContent value="methodology"><MethodologyTab /></TabsContent>
                   <TabsContent value="falsification"><FalsificationTab /></TabsContent>
                   <TabsContent value="hexalogy"><HexalogyTab /></TabsContent>
                   <TabsContent value="truthlibrary"><TruthLibraryTab /></TabsContent>
