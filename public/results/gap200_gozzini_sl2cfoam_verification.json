@@ -8,16 +8,16 @@
     "failed": 0
   },
   "environment": {
-    "python": "3.11.14",
-    "numpy": "2.4.3",
+    "python": "3.11.15",
+    "numpy": "2.4.4",
     "os": "Linux-6.18.5-x86_64-with-glibc2.39",
-    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
     "gpu": "none",
     "cuda": "N/A",
     "ram_gb": 15.7,
-    "git_hash": "6fe9be6dedec",
+    "git_hash": "b4a8eb7c2633",
     "script_sha256": "4e2f41edd945368c",
-    "timestamp": "2026-04-14T11:06:40Z"
+    "timestamp": "2026-05-09T19:10:53Z"
   },
   "compression_identity": {
     "completeness_residual": 3.287893668877623e-15,
@@ -37,13 +37,13 @@
     "Kj1_ppm": 1986
   },
   "runtime": {
-    "brt_median_ms": 0.126,
-    "brt_min_ms": 0.109,
-    "brt_max_ms": 0.217,
+    "brt_median_ms": 0.206,
+    "brt_min_ms": 0.153,
+    "brt_max_ms": 0.376,
     "n_runs": 100,
     "sl2cfoam_next_s": 10.0,
-    "speedup_over_next": 79067,
-    "speedup_over_original": 790673219
+    "speedup_over_next": 48505,
+    "speedup_over_original": 485047207
   },
   "compression": {
     "memory_bytes": 15080,

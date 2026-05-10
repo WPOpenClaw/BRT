@@ -3,8 +3,15 @@ import { Badge } from '../ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import { DerivationBadge } from '../ui/derivation-badge';
 
-// === Precision Results Table (March 2026) ===
-// Best results with experimental references for peer review
+// === Precision Results Table (May 2026) ===
+// Best results with experimental references for peer review.
+// Σm_ν cross-references gap204 (canonical) in addition to gap135 (Fe-Ni bridge derivation).
+// Higgs vev path: see gap201 for the d=4 Pascal + d=7 NV decomposition v = 2(2⁷−1) − 2³.
+// Joint-probability framing (e.g. P=10⁻⁶¹ / P=10⁻⁸⁰) is FORMALLY RETRACTED in
+// books/book3/final/amendments.md §1; the framework reports the count of sub-percent
+// agreements (currently 59 anchored + 7 awaiting in verify_brt_2.1, 64 cross-verified
+// constants total). All 21 fundamental physics problems are addressed sub-percent
+// WITHIN BRT — field-acceptance is a separate, longer-horizon question.
 const precisionResults = [
   { parameter: '1/\u03B1', formula: '137 + 9/250', brt: '137.036', experiment: '137.036 (CODATA 2022)', deviation: '6 ppb', script: 'gap172', ref: 'Morel et al. Nature 588 (2020)' },
   { parameter: '\u03B1_s(M_Z)', formula: '1/9 at Q*=137, 2-loop RG', brt: '0.1179', experiment: '0.1180\u00B19 (PDG 2024)', deviation: '0.07\u03C3', script: 'gap173', ref: 'PDG RPP (2024)' },
@@ -20,7 +27,7 @@ const precisionResults = [
   { parameter: '\u03B8\u2082\u2083 (PMNS)', formula: '15/26', brt: '49.42\u00B0', experiment: '49.2\u00B0 (NuFIT 6.0)', deviation: '0.46%', script: 'gap92', ref: 'Esteban et al. JHEP (2024)' },
   { parameter: '\u03B8\u2081\u2083 (PMNS)', formula: '1/\u221A45', brt: '8.57\u00B0', experiment: '8.54\u00B0 (NuFIT 6.0)', deviation: '0.39%', script: 'gap121', ref: 'Esteban et al. JHEP (2024)' },
   { parameter: '\u03B4_CP', formula: '\u03C0 + 4\u03C0/39', brt: '198.5\u00B0', experiment: '~197\u00B0 (NuFIT 6.0)', deviation: '0.74%', script: 'gap122', ref: 'Esteban et al. JHEP (2024)' },
-  { parameter: '\u03A3m_\u03BD', formula: 'Seesaw + bridge 2/3', brt: '0.062 eV', experiment: '<0.12 eV (Planck)', deviation: 'Prediction', script: 'gap135', ref: 'Planck VI (2020)' },
+  { parameter: '\u03A3m_\u03BD', formula: 'Seesaw + bridge 2/3', brt: '0.062 eV', experiment: '<0.12 eV (Planck)', deviation: 'Prediction', script: 'gap135 / gap204', ref: 'Planck VI (2020); KATRIN/DESI/Euclid' },
   { parameter: 'r', formula: 'V\u2080tanh\u00B2 inflation', brt: '0.0035\u00B10.0002', experiment: '<0.036 (BICEP/Keck)', deviation: 'Prediction', script: 'gap104', ref: 'BICEP/Keck XV (2021)' },
 ];
 

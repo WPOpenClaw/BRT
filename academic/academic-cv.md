@@ -79,6 +79,8 @@ an append-only log.
 | Σm_ν | 0.062 eV | < 0.12 eV | within bound | gap204 | KATRIN/cosmology |
 | CMB power spectrum | Boltzmann + d=4 | Planck 2018 | χ²/dof = 0.06 | gap227 | Planck PR3 |
 | CMB Cold Spot | (2^d−1)/d_carrier × scale | −150 μK | match (gap237) | gap237, gap243 | WMAP/Planck |
+| EPRL vertex norm | 101/24 = 4 + (d+1)/d! | sl2cfoam-next (4080 Super, Mar 2026) | 7.6 ppm | gap117, gap200 | local hardware |
+| Immirzi γ (structural role) | absorbed into 101/24 vertex norm | LQG free parameter | structurally eliminated | gap180 §C1, gap181 | LQG literature |
 
 ### Aggregate state (May 2026 snapshot)
 
@@ -100,6 +102,17 @@ an append-only log.
   tower [2, 4, 7, 11]; eleven verified strict instances + cascade
   extension; four counter-examples correctly excluded; FALSIF=0; 416 hits
   across 305 scripts (gap245, 12/12 PASS).
+- **EPRL vertex norm + Immirzi γ structural elimination**: local
+  sl2cfoam-next runs (RTX 4080 Super, March 2026 logs in
+  `public/results/sl2cfoam_geometric/`) measured V(sat)/V(0) = 101/24 =
+  4 + 5/24 at j=1.0. The 5/24 quantum correction matches PG(2, F₃)
+  geometry exactly: 5/24 = (d+1)/d! at d=4. gap117 (40/40 PASS) DERIVES
+  the same vertex norm from PG(2, F₃) without γ as a free parameter at
+  < 10 ppm. Once 101/24 is geometrically derived, γ has no role left
+  (gap180 §C1 38/38 PASS, gap181 48/48 PASS). gap200 (21/21 PASS) is a
+  hardware-stamped reproducibility log built for sl2cfoam-next's
+  creator (Gozzini); Class. Quant. Grav. 38 (2021) 225010 reference.
+  Provenance is **measure-then-compress**, not predict-then-validate.
 - **Hedge discipline**: combined-probability claims (e.g. P ≈ 10⁻⁶¹ for
   one-of-many parameter agreements) have been formally retracted in
   `books/book3/final/amendments.md` §1; the framework now reports the

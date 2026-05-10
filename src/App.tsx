@@ -65,6 +65,10 @@ const ToeAssessmentTab = lazy(() => import('./components/tabs/ToeAssessmentTab')
 const WarpBubbleTab = lazy(() => import('./components/tabs/WarpBubbleTab'));
 const FeNiBridgeTab = lazy(() => import('./components/tabs/FeNiBridgeTab'));
 const PropulsionTab = lazy(() => import('./components/tabs/PropulsionTab'));
+const ColdSpotTab = lazy(() => import('./components/tabs/ColdSpotTab'));
+const BITrainingTab = lazy(() => import('./components/tabs/BITrainingTab'));
+const MethodologyTab = lazy(() => import('./components/tabs/MethodologyTab'));
+const DimensionTowerTab = lazy(() => import('./components/tabs/DimensionTowerTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -78,6 +82,7 @@ const tabGroups = [
     label: 'Cosmology',
     tabs: [
       { value: 'cosmology', label: 'Cosmology', icon: Telescope },
+      { value: 'coldspot', label: 'Cold Spot', icon: CircleDot },
       { value: 'jwst', label: 'JWST', icon: Star },
     ],
   },
@@ -98,6 +103,8 @@ const tabGroups = [
       { value: 'qgp', label: 'QGP', icon: Flame },
       { value: 'baryogenesis', label: 'Baryogenesis', icon: Scale },
       { value: 'replicator', label: 'Replicator Chain', icon: Link },
+      { value: 'bitraining', label: 'BI Training', icon: Atom },
+      { value: 'dimensiontower', label: 'Dimension Tower', icon: Layers },
     ],
   },
   {
@@ -117,6 +124,7 @@ const tabGroups = [
     label: 'Analysis',
     tabs: [
       { value: 'toe', label: 'TOE Assessment', icon: ShieldCheck },
+      { value: 'methodology', label: 'Methodology', icon: BookOpen },
       { value: 'falsification', label: 'Falsification', icon: Target },
       { value: 'hexalogy', label: 'Hexalogy', icon: Hexagon },
       { value: 'truthlibrary', label: 'Truth Library', icon: Library },
@@ -268,6 +276,7 @@ export default function App() {
                 }>
                   <TabsContent value="home"><HomeTab /></TabsContent>
                   <TabsContent value="cosmology"><CosmologyTab /></TabsContent>
+                  <TabsContent value="coldspot"><ColdSpotTab /></TabsContent>
                   <TabsContent value="galaxies"><GalaxiesTab /></TabsContent>
                   <TabsContent value="clusters"><ClustersTab /></TabsContent>
                   <TabsContent value="compact"><CompactObjectsTab /></TabsContent>
@@ -280,6 +289,7 @@ export default function App() {
                   <TabsContent value="quantumsim"><QuantumSimulatorTab /></TabsContent>
                   <TabsContent value="cambrian"><CambrianSimulationTab /></TabsContent>
                   <TabsContent value="toe"><ToeAssessmentTab /></TabsContent>
+                  <TabsContent value="methodology"><MethodologyTab /></TabsContent>
                   <TabsContent value="falsification"><FalsificationTab /></TabsContent>
                   <TabsContent value="hexalogy"><HexalogyTab /></TabsContent>
                   <TabsContent value="truthlibrary"><TruthLibraryTab /></TabsContent>
@@ -293,6 +303,8 @@ export default function App() {
                   <TabsContent value="qgp"><QGPTab /></TabsContent>
                   <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
                   <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
+                  <TabsContent value="bitraining"><BITrainingTab /></TabsContent>
+                  <TabsContent value="dimensiontower"><DimensionTowerTab /></TabsContent>
                   <TabsContent value="genesis"><GenesisGeometryTab /></TabsContent>
                   <TabsContent value="warpbubble"><WarpBubbleTab /></TabsContent>
                   <TabsContent value="propulsion"><PropulsionTab /></TabsContent>

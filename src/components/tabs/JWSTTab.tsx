@@ -83,6 +83,47 @@ export default function JWSTTab() {
         </CardContent>
       </Card>
 
+      {/* JADES DR5 GOODS-S excess + lifecycle (gap239 + gap240, May 2026) */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">JADES DR5 GOODS-S excess + lifecycle</CardTitle>
+            <Badge variant="outline" className="text-emerald-400 border-emerald-500">gap239</Badge>
+            <Badge variant="outline" className="text-emerald-400 border-emerald-500">gap240</Badge>
+            <DerivationBadge status="derived" />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            JADES DR5 (May 2026): GOODS-S has <span className="font-mono text-emerald-300">+45.8% more z &gt; 7 galaxies</span> than GOODS-N
+            on the area-independent fraction test (gap239, 6/6 PASS, +30&sigma; vs +137&sigma; raw area-biased).
+            The Cold Spot region (Eridanus) sits inside GOODS-S; the excess is consistent with the BRT
+            saturation-surface mechanism producing the observed Cold Spot anomaly at the matter-emergence epoch.
+          </p>
+          <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div className="rounded border border-emerald-700/50 bg-emerald-950/30 p-3">
+              <div className="text-slate-400 mb-1">Peak excess</div>
+              <div className="font-mono text-emerald-200">z = 8&ndash;9</div>
+              <div className="text-slate-500">Largest at peak; gap240 (5/5 PASS)</div>
+            </div>
+            <div className="rounded border border-emerald-700/50 bg-emerald-950/30 p-3">
+              <div className="text-slate-400 mb-1">High-z (z &gt; 9)</div>
+              <div className="font-mono text-emerald-200">+5%</div>
+              <div className="text-slate-500">&asymp; NV(4)/(2&#8312; - 1) ratio</div>
+            </div>
+            <div className="rounded border border-emerald-700/50 bg-emerald-950/30 p-3">
+              <div className="text-slate-400 mb-1">Low-z (z &lt; 5)</div>
+              <div className="font-mono text-emerald-200">compact</div>
+              <div className="text-slate-500">Lifecycle: evolved &amp; quiescent</div>
+            </div>
+          </div>
+          <p className="text-xs text-slate-500 mt-3">
+            Eridanus &asymp; geometric ceiling: (1 + 1/q)<sup>5/2</sup> within 3% on the gap239 ratio (14/14 PASS, May 4 2026).
+            See Cold Spot tab for the &minus;150 &mu;K derivation and (4/3)<sup>5/2</sup> amplitude.
+          </p>
+        </CardContent>
+      </Card>
+
       {/* Mass Correction Factor Chart */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>

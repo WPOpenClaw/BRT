@@ -123,6 +123,10 @@ const allTabs: Record<string, () => Promise<{ default: React.ComponentType }>> =
   QuantumSimulatorTab: () => import('../QuantumSimulatorTab'),
   BioEmergenceSandboxTab: () => import('../BioEmergenceSandboxTab'),
   CambrianSimulationTab: () => import('../CambrianSimulationTab'),
+  ColdSpotTab: () => import('../ColdSpotTab'),
+  BITrainingTab: () => import('../BITrainingTab'),
+  MethodologyTab: () => import('../MethodologyTab'),
+  DimensionTowerTab: () => import('../DimensionTowerTab'),
 };
 
 // WebGL tabs require full Three.js runtime — skip in jsdom
