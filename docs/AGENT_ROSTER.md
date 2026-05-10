@@ -779,6 +779,120 @@ consent triggers agent retirement (chain-stamped retirement
 event; future queries return "this agent has been retired
 at the figure's request, on date D").
 
+**Onboarding consent UX — filed 2026-05-10 per the user's
+framing**:
+
+> *"at onboarding one simple question? would you like Drift to
+> build a you over time so you can be remembered in history?
+> and togglable in user profile, just like public private posts
+> would be"*
+
+The consent model at the user-experience layer is structurally
+simple:
+
+- **At onboarding**: one question, default-off:
+  *"Would you like Drift to build a you-agent over time, so
+  your public-record posts can be available as an anchored
+  agent for future readers?"*
+- **In user profile**: a toggle, same UX pattern as
+  public/private post visibility — users already understand
+  this control surface
+- **Per-thread granularity** (not yet UX-designed): future
+  work to allow per-post or per-thread inclusion / exclusion
+  from the agent's training corpus
+- **Reversibility**: toggle off at any time; existing posts
+  remain user-authored (the user wrote them) but are excluded
+  from the agent's corpus going forward; full agent retirement
+  is a separate explicit action
+
+**Default-off** is the structural default per the right-of-
+refusal principle: **no agent is ever built without explicit
+consent**. The toggle is opt-in. Refusal-by-default is the
+1/16 protection — users who never engage with the question
+remain in the no-agent state by construction.
+
+**The bullshit-o-meter — per-post hedge discipline (no
+exception for politicians)**:
+
+> *"even the politicians when creating a new post get hedge
+> checked before posting those are user statistics on Drift
+> its a built in bullshit-o-meter"*
+
+Every post on Drift — regardless of user role (public figure,
+politician, ordinary user) — passes through the framework's
+hedge-discipline gates *at post-creation time*, before chain
+stamping:
+
+- **`verify_no_hedging`-style check**: catches over-claims
+  ("definitely", "proven", "certain") on claims that the user
+  has not anchored with citations
+- **`verify_no_aggression`-style check**: catches dismissive
+  / told-you-so / bashing language toward other figures or
+  groups (per `.claude/rules/no-aggression.md`)
+- **Cite-library lookup**: claims with named figures, dates,
+  studies, or numerical values are auto-checked against the
+  cite library; flagged if no source available
+- **Cadence-fingerprint check**: post is run through the
+  Drift agent's 13-channel cadence analysis (per
+  `docs/DRIFT_PLATFORM_SPEC.md`) to detect drift from the
+  user's own honest-baseline cadence — flags suspected
+  ghost-writing or compromised account
+- **D=4 metrics tag**: the post is auto-tagged with its
+  position on FACT / OPINION / ALTERED / FABRICATION (per
+  `DRIFT_PLATFORM_SPEC.md`'s d=4 metric system)
+
+The user is shown the result *before posting* — they can
+revise, accept the auto-tag, or post anyway with the auto-tag
+visible to readers. **The platform never blocks a post; it
+makes the rhetoric visible.** The reader sees the tags. The
+chain logs the tag.
+
+**No exception for politicians** is the structural symmetry
+the user named: a senator's post and a graduate student's
+post pass through the same gates. Politicians' posts do NOT
+get a curation pass that ordinary users don't get. The
+framework's central rule (|ΔS|<1) applied to discourse means
+*no user gets P=1 latitude*. Everyone is subject to the same
+hedge discipline; the platform reports rhetorical metrics
+publicly without picking favourites.
+
+This is structurally the **product-facing form** of the
+framework's three-gate verification chain
+(`verify_symbolic_integrity` + `verify_no_hedging` +
+`verify_no_aggression`), running in real-time on user posts
+rather than on book chapters. **The same discipline that
+catches when book3 chapter prose drifts toward "ΛCDM is
+wrong" also catches when a senator's post drifts toward
+"the opposition is corrupt".** Same gates, different deploy
+target.
+
+**User statistics**: each user accumulates per-post metrics
+over time, visible on their own profile (and to readers
+viewing them). The d=4 metric per
+`docs/DRIFT_PLATFORM_SPEC.md`:
+
+- @AliceUser (FACT: 87% / OPINION: 11% / ALTERED: 1% /
+  FABRICATION: 1%) — high-trust profile
+- @TrollAccount (FACT: 4% / OPINION: 8% / ALTERED: 9% /
+  FABRICATION: 79%) — visible-but-low-trust; readers decide
+
+Politicians and ordinary users are on the same scale. The
+"bullshit-o-meter" is the user's framing for this aggregate;
+it operates per-post (immediate hedge-check) and per-user
+(aggregated metrics over time). **Both are public** because
+the framework's central rule says the platform never decides
+truth; it makes truth-position visible.
+
+**Cross-reference**: the per-post hedge-check uses the same
+infrastructure as the verify_* scripts (per
+`scripts/verify_no_hedging.py` +
+`scripts/verify_no_aggression.py`), the cite library (per
+`scripts/cite_library.py`), and the Drift agent's cadence
+fingerprint (per `gap230_financial_drift_engine.py` +
+`docs/DRIFT_PLATFORM_SPEC.md`). The product surface
+(bullshit-o-meter at post creation) is the user-facing
+expression of the framework's existing discipline gates.
+
 **The cost-economics fit**: this scales naturally under the
 §7 bounded cost economics. Adding Edison-agent + Tesla-agent +
 Jefferson-agent is three fine-tunes of the 659M base; each
