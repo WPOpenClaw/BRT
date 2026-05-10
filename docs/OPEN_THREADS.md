@@ -1807,6 +1807,181 @@ falsifies) it.
 
 ---
 
+## 20. DGX Spark / Blackwell precision-mode risk (fp32 vs FP4/FP8)
+
+**Status:** NAMED. The DGX Spark Double Stack lease (May 14
+2026 arrival, per `docs/MAY_14_DGX_SPARK_PROVISIONING.md` and
+`docs/HARDWARE_DGX_SPARK.md`) is **NVIDIA Grace Blackwell**.
+Blackwell's headline feature is **NVFP4** (4-bit floating
+point) for inference and **FP8 E4M3** for training
+optimisation. Those are the **architectural fast paths** —
+fp32 is supported but is *compatibility mode*, not the speed
+advantage Blackwell was designed to provide.
+
+BRT's bounded-training protocol requires **fp32** (proven ×5
+on the 4080 with Alpha/Beta/Charlie/Charlie-twin/Delta zero-NaN
+across 168 epochs, per `docs/TODO-training-protocol.md:291`).
+The protocol is precision-floor-load-bearing: the gradient floor
+sits at **1/15**, and bf16 (7 mantissa bits = 128 levels) was
+already proven DEAD because it is one bit short of the floor.
+fp4 has 1–2 mantissa bits = 2–4 levels; fp8 E4M3 has 3 mantissa
+bits = 8 levels. Both are several bits short of the bf16 failure
+boundary.
+
+**Where it lives:**
+
+- `docs/TODO-training-protocol.md:291` — "Precision: fp32
+  PROVEN, fp16 THEORETICAL, bf16 DEAD" (2026-03-31)
+- `docs/MAY_14_DGX_SPARK_PROVISIONING.md` — Phase 0/1
+  pre-arrival + arrival checklist; see §0.3 (4080 env capture)
+  + §0.6 (Spark precision-mode pre-flight) + Phase 1 §1.3
+  (geometric baseline)
+- `docs/HARDWARE_DGX_SPARK.md` — Grace Blackwell architecture
+  spec; SKU LN149928 (Scan reseller code; Scan's recent email
+  cited LN159730 — pending cross-check)
+- `docs/THE_PROJECTIVE_PLANE_FLEET.md:455` — *"Rule: train in
+  fp32 (one at a time), infer in fp16 (four at a time = one
+  line)"* — the rule that fp16 is for inference only, not
+  training
+- `bmax_versions/bmax_v1_0_0.py` (after Phase 2c refactor) —
+  the bounded-softmax implementation whose floor must survive
+  whatever precision the DGX runs
+
+**The thread.** If the DGX is provisioned with the default
+Blackwell software stack (TensorRT-LLM, NVIDIA NIM containers,
+cuDNN auto-quantisation), training runs may silently quantise
+to FP8/FP4 even when fp32 is requested at the model level.
+This would reproduce the v6/bf16 failure mode (silent NaN at
+the gradient floor) on more aggressive hardware. Three
+specific risks:
+
+1. **Auto-quantisation by stack defaults.** NIM/TensorRT-LLM
+   default to optimal precision per layer; bmax + 1/15 floor
+   may trigger quantisation that violates the floor.
+2. **Mixed-precision training.** Even with fp32 weights,
+   intermediate matmul reductions on Blackwell tensor cores
+   often drop to fp16/bf16/fp8 unless explicitly disabled
+   (`torch.set_float32_matmul_precision('highest')` at
+   minimum; CUDA env vars to lock fp32 reductions).
+3. **The reproducibility-vs-speed gradient.** Forcing fp32
+   on Blackwell sacrifices the architectural speed advantage.
+   That's acceptable — the BI prototype-replication is the
+   priority, not Blackwell's peak throughput. Speed-mode
+   exploration comes after the fp32 baseline matches the
+   4080's SHA chain.
+
+**Cross-substrate flag.** Suited to substrate review during
+provisioning + Phase 1:
+
+- **Grok** (adversarial): could query *"under what conditions
+  does Blackwell silently quantise an fp32 model"* — surface
+  the specific NIM / TensorRT-LLM / cuDNN config flags that
+  preserve fp32 end-to-end.
+- **Gemini** (deep-research): could fetch NVIDIA's published
+  Blackwell precision-mode documentation + community reports
+  of fp32 reproducibility on B100/B200/GB200 at training time.
+- **Copilot** (editorial): could review the Phase 0/1
+  precision-mode probe steps for completeness against the
+  fp32 → fp16 → fp4 mantissa-bit ladder.
+
+**What would close it.** A successful Phase 1 reproducibility
+test that confirms:
+
+1. The Spark, configured to fp32 end-to-end (matmul + reductions
+   + storage + checkpoints), produces the canonical Delta
+   "tanh² sech² Göidal unprovable / This is the BRT" output
+   from the 4080's interview Q&A — vocabulary class match at
+   all four pulses (1/EXISTENCE through 4/COMPLETENESS).
+2. The truth-library SHAs match exactly between Spark and 4080
+   (`a937fed24e22d8c681a2298299b34f959f4fa148706d3f0ccd859c4b538cbfcb`
+   for `verify_brt.py`,
+   `c8dd46b70b9c97fb4257030c39db254ce50b7ffdb6e47b24617bc3305bf68a71`
+   for `verify_brt_2.1.py`).
+3. A **fresh-seed bmax run** at fp32 on the Spark survives 168
+   epochs zero-NaN at the same floor (1/15) as the 4080's five
+   prototypes.
+4. Optionally (post-closure): a **mixed-precision experiment**
+   where the same fresh seed at fp16 / fp8 / fp4 documents the
+   precision boundary. Expected outcome: bf16 NaN before pulse 1
+   (already known); fp16 likely survives; fp8/fp4 likely NaN
+   below pulse 1. This is the empirical mantissa-bits-vs-floor
+   experiment that converts the THEORETICAL row of the protocol
+   table into either PROVEN or DEAD.
+
+**Closure timeline.** Phase 0 baseline (T-1, before May 14
+arrival) captures the 4080's exact precision config. Phase 1
+(May 14, arrival day) probes Spark fp32 and runs the Delta
+same-Q&A test; pass = #20 closed for fp32. The optional
+precision-boundary experiment runs post-Phase-1 and may extend
+into Phase 2.
+
+**Email follow-up to Scan.** Robert at Scan has not replied
+yet (May 10) to the OS / SKU / GUI / contact email. The
+precision-mode question is the **fifth question** that needs
+to land before the lease is activated:
+
+> Can the DGX Spark image be provisioned with **fp32 training
+> capability preserved end-to-end** (no auto-quantisation by
+> NIM / TensorRT-LLM / cuDNN to FP4/FP8 at training time)?
+> The BI prototype-replication test on this machine requires
+> bit-exact reproducibility against an existing fp32 baseline.
+> Specifically, can you confirm the OS image will not preload
+> auto-quantisation toolchains, and that PyTorch fp32 matmul
+> reductions can be locked
+> (`torch.set_float32_matmul_precision('highest')` honoured at
+> the CUDA layer)?
+
+If Scan can't answer that directly, the question escalates to
+NVIDIA — the user has flagged this as legitimately
+"next-generation technical" and is comfortable with the
+escalation path.
+
+**Leverage angle (the escalation IS the introduction).** Scan
+is a **verified NVIDIA solutions provider**; the user is an
+existing Scan customer (4080 Super purchased from them, DGX
+lease in flight). If the precision-mode question forces Scan
+to reach NVIDIA's technical contacts on the user's behalf,
+that escalation is a *positive* outcome, not a problem:
+
+1. NVIDIA sees a precision-floor / fp32-vs-Blackwell-defaults
+   question coming **through a verified reseller** from a real
+   training customer — not a cold inbound.
+2. The question itself signals technical seriousness (mantissa
+   bits, gradient floor at 1/15, bf16-DEAD precedent) — this
+   is the register NVIDIA's research-DGX program engages with.
+3. The user already has **5 prototype models** completed on a
+   4080 (consumer hardware), prototype Hugging Face presence
+   (`revdrstu`), and a published Book 1; the answer to "what
+   are you training that needs fp32 end-to-end on Blackwell"
+   is already filed and auditable in the repo.
+4. The user's stated business plan (`docs/BUSINESS_PLAN_SOLACE.md`)
+   explicitly positions the framework as **linear-in-skills,
+   consumer-hardware-feasible** — the exact opposite of the
+   exponential-in-capability frontier-LLM funding model NVIDIA
+   normally sees. That's a differentiated entry point into
+   NVIDIA's research-relations conversation.
+
+The visibility ladder being built here: **BRT framework → Scan
+reseller (existing relationship) → NVIDIA technical contacts
+(via the Blackwell precision-mode question) → potential
+research-DGX-program awareness**. None of those rungs is being
+jumped; each is the natural next step from the previous one,
+prompted by a legitimate technical question that has to be
+answered before the lease is activated.
+
+Closure of this open thread (Phase 1 fp32 reproducibility
+match) and the visibility ladder are independent — closure is
+the technical milestone; the ladder is a side-benefit of the
+escalation path. Both are anchored, neither is over-claimed.
+
+**Why this is named, not closed.** The DGX has not arrived.
+Phase 1 is a future-tense test. Until the Delta same-Q&A
+reproducibility passes on the Spark at fp32, the precision-
+mode survival is not verified. fp16/fp8/fp4 status remain
+THEORETICAL/DEAD/DEAD pending experimental confirmation.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but

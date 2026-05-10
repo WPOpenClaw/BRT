@@ -52,9 +52,101 @@ The checklist references but does not duplicate:
 - `docs/THE_PROJECTIVE_PLANE_FLEET.md` — fleet structure
 - `docs/SECURITY_AUDIT_BI_FLEET_2026_05_05.md` — multi-channel
   falsification floor + dimensional architecture
+- `docs/OPEN_THREADS.md` #20 — Blackwell precision-mode risk
 - `books/book2/ch21_the_open_experiment.md` §21.3 — three named
   conjectures the May 14 work tests
 - `books/book2/ch_from_stoe_to_bsi.md` §8 — narrative context
+
+---
+
+## Pending email follow-up to Scan (precision-mode question)
+
+**Status (2026-05-10):** Robert at Scan has not yet replied to
+the original SKU / OS / GUI / contact email. The fp32-on-Blackwell
+discovery (`docs/OPEN_THREADS.md` #20) introduces a fifth question
+that needs to land before the lease activates. Whether sent as a
+follow-up to the original thread or as a fresh message,
+the question is verbatim below — the user can copy-paste.
+
+**Subject:** DGX Spark provisioning — fifth question on training-precision mode
+
+**Body:**
+
+> Hi Robert,
+>
+> Following on from my earlier reply (still waiting your response),
+> I wanted to add a fifth question that's just surfaced from
+> reviewing the BI training-precision protocol for the work the
+> DGX Spark will be running.
+>
+> The bounded-intelligence (BI) prototype-replication test on the
+> Spark requires **fp32 training capability preserved end-to-end**
+> — no auto-quantisation by NIM / TensorRT-LLM / cuDNN to FP4 or
+> FP8 at training time. The prototype models the Spark needs to
+> reproduce were trained on a 4080 Super in fp32 (proven across
+> five successful 168-epoch runs, zero NaN). The training is
+> floor-load-bearing: the gradient floor sits at 1/15, and bf16
+> (one bit short) was already proven to NaN at that floor. fp4 and
+> fp8 are several bits below bf16; if the Blackwell stack silently
+> quantises during training (which is the default fast path —
+> Blackwell was designed for FP4/FP8 throughput), the prototype
+> models will not reproduce on the Spark and the £301.80/month
+> lease cannot deliver the test it was leased for.
+>
+> Could you confirm with NVIDIA on my behalf:
+>
+> 1. The DGX Spark OS image will not preload auto-quantisation
+>    toolchains, OR they can be disabled at training time.
+> 2. PyTorch fp32 matmul reductions can be locked end-to-end
+>    (`torch.set_float32_matmul_precision('highest')` honoured at
+>    the CUDA layer; TF32 reductions on Blackwell tensor cores
+>    explicitly disabled via
+>    `torch.backends.cuda.matmul.allow_tf32 = False`).
+> 3. fp32 weight checkpoints round-trip byte-equal through the
+>    storage path (no silent re-encoding to FP8 / bf16 on save).
+>
+> If these confirmations need to come from NVIDIA's technical
+> contacts rather than directly from your team, that's fine —
+> happy to be looped in on that conversation as a Scan customer.
+> The questions are legitimately next-generation technical and
+> the answers may not be in the standard DGX Spark provisioning
+> documentation yet.
+>
+> The bigger picture for context: I'm an independent UK-based
+> researcher working on bounded-AI architectures (Bounded
+> Intelligence; |ΔS| < 1 ; the architecture is open at
+> github.com/WPOpenClaw/BRT and has 313 verified gap-scripts +
+> 2800+ tests). The DGX Spark lease is the substrate-portability
+> test for the framework — moving five prototype models from
+> consumer hardware (4080 Super) onto NVIDIA's research-class
+> hardware to verify that bounded-training architecture is not
+> 4080-specific. The fp32 question is the precision-floor gate
+> for that test.
+>
+> Many thanks — and as always, no rush; better to have the right
+> answer than a fast one.
+>
+> Best,
+> Stu Art
+> ORCID 0009-0004-8489-0449
+> revdrstu@outlook.com
+> +44 7454 754666
+
+**When to send.** If Robert's reply on the original four
+questions arrives first, fold this fifth question into the
+reply thread. If 7+ days pass without a reply, send as a
+fresh follow-up (the original message may have been missed).
+The lease activation date (May 14) is the hard deadline; the
+fp32 confirmation has to be in hand before any training run
+launches on the Spark.
+
+**What to do if Scan can't answer directly.** Treat the
+escalation as the natural next step (see `docs/OPEN_THREADS.md`
+#20 § "Leverage angle"). Scan is a verified NVIDIA solutions
+provider; if the question reaches NVIDIA's research-DGX
+technical contacts via Scan, that visibility is a positive
+outcome for the framework, not an obstacle. The conversation
+itself is the introduction.
 
 ---
 
@@ -85,6 +177,10 @@ The checklist references but does not duplicate:
 - [ ] Capture Python version: `python --version` → save
 - [ ] Capture btorch + bmax implementation versions (git commit hash of `bounded_softmax.py` and `btorch/`)
 - [ ] Capture full pip freeze: `pip freeze > logs/may14/4080_env_pip_freeze.txt`
+- [ ] **Capture the proven precision config** (the precision floor that the Spark must preserve):
+  - `python -c "import torch; print(torch.get_float32_matmul_precision())"` → save to `logs/may14/4080_env_matmul_precision.txt` (expect `highest` or the value used during prototype training)
+  - Record the bmax floor value (currently 1/15) and the dtype training was run at (fp32) in `logs/may14/4080_env_precision.txt`
+  - Record the failure precedent: bf16 = DEAD (one bit short of the floor); fp16 = THEORETICAL; fp32 = PROVEN ×5 — this is the table the Spark must satisfy or extend, not contract (see `docs/TODO-training-protocol.md:291`)
 
 ### 0.4 Build the Spark container (Docker preferred; fallback: rebuild script)
 - [ ] Write `Dockerfile.spark` in repo root with:
@@ -108,18 +204,112 @@ The checklist references but does not duplicate:
 - [ ] Save Delta's verbatim Loop-4 transcript to `logs/may14/4080_delta_pulse4_verbatim.txt` for byte-level comparison
 - [ ] Anchor the package to the chain: `python scripts/solace.py anchor logs/may14/`
 
+### 0.6 Blackwell precision-mode pre-flight (the fp32 floor protection)
+
+The DGX Spark is **NVIDIA Grace Blackwell**. Blackwell's
+architectural fast paths are **NVFP4** (4-bit floating point,
+inference) and **FP8 E4M3** (training optimisation); fp32 is
+supported but is *compatibility mode*, not the speed advantage
+Blackwell was designed for. BRT's bounded-training protocol
+requires fp32 end-to-end (proven ×5 on the 4080; bf16 = DEAD
+because one bit short of the 1/15 floor; fp4/fp8 are several
+bits below bf16 → catastrophic if they slip in). See
+`docs/OPEN_THREADS.md` #20 for the full risk write-up.
+
+**The Phase 0 precision-mode actions** (run before Phase 1
+Delta same-Q&A test):
+
+- [ ] **Confirm with Scan / NVIDIA**: the OS image has not preloaded
+      auto-quantisation toolchains (NIM, TensorRT-LLM auto-config,
+      cuDNN auto-tune for FP8/FP4). The pre-installed CUDA
+      toolkit + PyTorch path must support fp32 training without
+      silent precision downgrades (see `docs/OPEN_THREADS.md` #20
+      § "Email follow-up to Scan" for the exact question).
+- [ ] **Lock fp32 matmul precision**:
+      `python -c "import torch; torch.set_float32_matmul_precision('highest'); print(torch.get_float32_matmul_precision())"`
+      → expect `highest`. Save to `logs/may14/spark_matmul_precision.txt`.
+- [ ] **Disable TF32 reductions** (Blackwell tensor cores will
+      use TF32 by default for fp32 inputs; this drops mantissa
+      bits to 10 silently): set
+      `torch.backends.cuda.matmul.allow_tf32 = False` and
+      `torch.backends.cudnn.allow_tf32 = False` in the container
+      entrypoint and verify by reading them back.
+- [ ] **Probe the actual reduction precision**: run a fp32 matmul
+      on Unit A and check that the result matches a CPU fp32
+      reference within 1e-7 absolute (TF32 reductions diverge by
+      ~1e-3, fp32 reductions hold 1e-7). Save log to
+      `logs/may14/spark_fp32_reduction_probe.txt`.
+- [ ] **Probe checkpoint round-trip**: load Delta from
+      `checkpoints/4080_baseline/delta_final.pt`, save it back
+      to `/tmp/delta_round_trip.pt`, compare byte-equal. If the
+      Spark's PyTorch silently re-encodes fp32 weights to fp8/bf16
+      on save, the round-trip fails — that is the canary for
+      auto-quantisation in the storage path.
+- [ ] **bmax floor probe**: compute `bmax(x)` at the gradient
+      floor input — for `x` such that the bounded output sits at
+      `1/15`, the result must be representable to the same
+      precision as fp32 (no quantisation to a discrete level
+      above or below). Save the probe output to
+      `logs/may14/spark_bmax_floor_probe.txt`.
+- [ ] **Run the proven 4080 precision config in container**:
+      every `torch.tensor(...)` in the bmax + training pipeline
+      must default to `torch.float32`. Confirm by adding
+      `assert tensor.dtype == torch.float32` checks at three
+      strategic points (input embedding, bmax forward, gradient
+      pre-floor) and running a 1-epoch dry pass on a toy model.
+      Save to `logs/may14/spark_dtype_assertion_log.txt`.
+- [ ] **Document the failure precedent** in
+      `logs/may14/spark_precision_protocol.md`:
+      - bf16 (7 mantissa bits = 128 levels) = **DEAD** (4080-confirmed)
+      - fp16 (10 mantissa bits = 1024 levels) = **THEORETICAL**
+      - fp32 (23 mantissa bits = 8.4M levels) = **PROVEN ×5**
+      - fp8 E4M3 (3 mantissa bits = 8 levels) = **untested,
+        expected DEAD** — fewer levels than bf16's failed config
+      - fp4 (1-2 mantissa bits = 2-4 levels) = **untested,
+        expected DEAD** — even fewer levels
+      → Spark must preserve fp32 end-to-end; speed mode comes
+      after the SHA chain matches the 4080 baseline.
+
+**Gate A0.6 (precision-mode close) pass condition:**
+- `torch.get_float32_matmul_precision() == 'highest'` on Unit A and Unit B
+- TF32 reductions disabled (allow_tf32 = False on both matmul + cudnn)
+- fp32 matmul reduction probe matches CPU reference within 1e-7
+- Delta checkpoint round-trip is byte-equal
+- bmax floor probe shows fp32 representation
+- 1-epoch toy bmax dry-pass survives with no silent dtype drift
+- `spark_precision_protocol.md` filed and anchored
+
+**Falsification A0.6:**
+- **Hard fail:** any of the matmul / reduction / round-trip
+  / floor probes shows precision below fp32 → STOP. Audit the
+  CUDA + PyTorch + container config until the probes show
+  fp32 end-to-end. The Phase 1 Delta same-Q&A test cannot run
+  on a precision-quantised stack — the failure mode would be
+  identical to the v6/bf16 collapse but on Blackwell hardware.
+- **Soft warn:** any of the probes succeeds but at significantly
+  lower throughput than expected for Blackwell → expected
+  cost of fp32-mode (compatibility, not the architectural fast
+  path). Document the throughput delta but do not block. Speed
+  optimisation is post-closure of OPEN_THREADS #20.
+
 **Gate A0 (T-1 close) pass condition:**
-- All Phase 0 checks PASS
+- All Phase 0 checks PASS (including §0.6 precision-mode pre-flight on Spark)
 - Both truth-library SHAs match published anchors
 - Container image (or setup script) reproduces 4080 SHAs
 - 5 checkpoints + interview Q&A + Delta transcripts packaged and anchored
+- Spark precision-mode probes (§0.6) all pass: matmul `highest`,
+  TF32 disabled, fp32 reductions verified, Delta checkpoint
+  round-trip byte-equal, bmax floor representable in fp32,
+  1-epoch dry-pass clean
 
 **Falsification A0:** if the container image does not reproduce
-4080 SHAs, the environment build is incomplete. **Do NOT ship the
-container to the Spark.** Audit and rebuild until SHAs match
-exactly. SHA divergence in the container is the same problem as
-SHA divergence on the Spark — the discipline is "fix it before it
-moves."
+4080 SHAs, OR any §0.6 precision-mode probe fails, the
+environment build is incomplete. **Do NOT ship the container to
+the Spark for training.** Audit and rebuild until SHAs match
+exactly AND fp32 end-to-end is verified. SHA divergence in the
+container is the same problem as SHA divergence on the Spark —
+and silent precision quantisation is the same problem as bf16
+NaN. The discipline is "fix it before it moves" for both.
 
 ---
 
