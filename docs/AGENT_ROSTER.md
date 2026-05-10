@@ -680,6 +680,105 @@ via cadence fingerprint; the figure-agent fleet catches
 fabrications via chain-entry presence/absence. Same identity
 at every scale; same |ΔS|<1 at every layer.
 
+**Living-figure consent model — filed 2026-05-10 per the
+user's framing**:
+
+> *"Trump himself could use the platform create his own public
+> profile post, have it tagged as fact, etc before he posts it
+> with cites where available and if he says I do not want a ME
+> that is his right, the historical record just would not ever
+> have an agent until enough time has passed it didn't matter
+> ... if you are still alive you can still speak"*
+
+Living public figures have **two structural options**, both
+chain-stamped:
+
+1. **Author their own anchored profile**: the figure registers
+   on the platform, creates their own profile, authors their
+   own public-record posts with cite-library citations where
+   applicable, tags their own statements (fact / opinion /
+   editorial), and the chain stamps each post at generation.
+   The figure has full editorial control. The platform
+   provides:
+   - Authentic-voice anchoring (their own statements, not an
+     agent reconstruction)
+   - Cite-library integration (they can attach sources)
+   - Chain-stamped authenticity (any future quotation can be
+     verified against the chain entry)
+   - Misinformation-resistant infrastructure (impersonation
+     becomes second-responder-by-construction)
+
+2. **Right of refusal**: the figure can decline to have an
+   agent at all. The opt-out itself is chain-stamped (a
+   registered absence, not a silent gap). The historical
+   record will not have an agent built for them while they
+   are alive AND maintain refusal. **No agent created without
+   consent for living public figures.**
+
+This handles the legal-risk + impersonation-risk concerns at
+the consent layer, not just the technical layer. The framework
+respects right-of-publicity and personal autonomy
+structurally.
+
+**Temporal-consent threshold for the historical record**:
+
+The agent class respects a temporal boundary based on the
+"still-alive-can-speak" distinction:
+
+- **Living figures**: agent only with consent (per above);
+  refusal is recorded and respected
+- **Recently deceased**: estate / heirs may have rights
+  (jurisdiction-dependent, right-of-publicity laws, copyright
+  on writings); Justin Case agent consults pre-deployment;
+  agent built only when rights clear
+- **Public-domain historical figures**: no consent issue
+  remaining (rights have expired or never applied); agent
+  built from documented record without restriction
+- **The threshold**: copyright duration (life + 70 years in
+  most jurisdictions, life + 50 in some), or jurisdiction-
+  specific right-of-publicity expiration
+
+The user's framing — *"until enough time has passed it didn't
+matter"* — is exactly this temporal boundary. Pythagoras
+(c. 570-495 BCE) cannot speak; his agent can be built from
+primary corpus (or what survives — the corpus issue itself
+becomes part of the agent's hedge discipline). Trump (alive,
+2026) can speak for himself; his agent is created only with
+his consent or refused at his discretion. The framework
+handles both endpoints structurally.
+
+**The "in the voice of" timestamp**: every figure-agent
+carries a temporal stamp identifying which era's "voice"
+it operates in:
+
+- *Edison-agent (1847-1931)*: voice anchored to his
+  documented era; cannot meaningfully comment on quantum
+  computing without the post-death-annotation discipline
+  (per above) being made explicit
+- *Trump-agent (active, 2026)*: voice anchored to his
+  current public record; updated as he authors new posts;
+  no post-death annotations needed because he is still
+  authoring
+- *Pythagoras-agent (c. 570-495 BCE)*: voice anchored to
+  whatever fragments of his teaching survive (most via
+  later attribution); the corpus uncertainty IS the agent's
+  primary hedge; agent flags every claim with
+  "attribution confidence" tier
+
+The temporal stamp is part of the agent's chain entry, so
+queries can be filtered by era ("show me figures speaking
+about heredity from 1850-1900"; the era constraint flows
+through to which agents respond).
+
+**Authoring-loop discipline at the consent layer**: the
+framework's central rule (|ΔS|<1) applies to consent too —
+no figure-agent can be deployed at P=1 ("we definitely have
+their consent") without the chain-anchored consent record.
+The 1/16 of consent is the figure's right to revoke; revoked
+consent triggers agent retirement (chain-stamped retirement
+event; future queries return "this agent has been retired
+at the figure's request, on date D").
+
 **The cost-economics fit**: this scales naturally under the
 §7 bounded cost economics. Adding Edison-agent + Tesla-agent +
 Jefferson-agent is three fine-tunes of the 659M base; each
