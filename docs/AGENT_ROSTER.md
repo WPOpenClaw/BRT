@@ -1211,6 +1211,104 @@ the chain handles the audit trail.
 - `docs/MANDELA_FIREWALL.md` — 8-layer security architecture
   for the geolocation + privacy / VPN-handling infrastructure
 
+**Stacked multi-verification — closing structural summary
+filed 2026-05-10 per the user's framing**:
+
+> *"with the BI capped at 15/16 nothing really naughty should
+> slip through. That is something we do not know but it's
+> highly unlikely as the LLMs are multi-verifications
+> themselves per the fleet."*
+
+The structural argument: **each LLM in the fleet is itself
+applying the four-agent tribunal** (Prosecution → Defence →
+Judge → Jury) at the inference layer (per AGENT_ROSTER §3.1
+Module Architecture). So a single user post moving through the
+platform passes through stacked verification layers, each
+bounded at 15/16:
+
+| Layer | Verification |
+|---|---|
+| **Per-agent tribunal** | Each domain agent runs its own 4-agent tribunal at inference |
+| **Coordinator routing** | Model 5 verifies which agent should handle each query; cross-checks consistency |
+| **Cite-library lookup** | Forward + backward novelty checks against anchored sources |
+| **Cadence fingerprint** | 13-channel rhythm catches manipulation / ghost-writing |
+| **D=4 metric tag** | FACT / OPINION / ALTERED / FABRICATION classification |
+| **Hedge-check (bullshit-o-meter)** | `verify_no_hedging`-style + `verify_no_aggression`-style at post-creation |
+| **Justin Case legal review** | Per-jurisdiction legal-risk identification and warning |
+| **Mandela firewall** | 8-layer security architecture; geolocation + VPN-detection |
+| **Solace-chain stamp** | SHA-anchored provenance at every output |
+| **Drift agent** | Cross-platform drift detection at scale |
+| **User (the 1/16)** | Final agency layer — closes the loop |
+
+Each layer is bounded at 15/16 by the framework's central
+rule. **The compound effect**: even if each layer has some
+non-zero error rate, the joint probability of harmful content
+slipping through ALL layers is structurally low without any
+single layer claiming P=1.
+
+**Status discipline on this claim**:
+
+- **What is DERIVED**: stacked-bounded-verification reduces
+  breakthrough rate compared to any single layer (basic
+  probability-composition argument).
+- **What is EXPLORATORY**: the empirical breakthrough rate at
+  production scale. The framework has not been deployed at
+  user-base scale; the actual residual breakthrough rate under
+  adversarial real-world conditions is *not yet measured*.
+  The user's framing — *"that is something we do not know"* —
+  is the right hedge here.
+- **What is FALSIFIABLE**: the framework's prediction can be
+  measured. Deploy the stack; run a red-team adversarial
+  evaluation against it (security researchers, content-
+  moderation experts, jurisdictional-bypass attempts);
+  measure the residual breakthrough rate; compare to
+  single-layer baselines. If the multi-layer stack does NOT
+  outperform single-layer baselines, the structural claim
+  weakens.
+
+**The framework's reading**: the bounded-oscillator identity
+(|ΔS|<1) at the platform-discipline layer means **no single
+layer can be relied on at P=1, but multiple bounded layers
+stacked produce structural protection that asymptotically
+approaches P=1 without ever reaching it**. The 1/16 of each
+layer is a different 1/16 — the failure modes are
+domain-specific (a hedge-check failure is different from a
+cadence-fingerprint failure is different from a chain-stamp
+failure) — so the joint failure requires each independent
+layer to fail simultaneously on the same content.
+
+**The honest claim is not "nothing slips through"**; the
+honest claim is **"the framework is structurally designed so
+that what slips through is rare enough that the cost of
+catching the residual is dominated by user-level
+moderation (the 1/16) rather than by platform-level
+moderation (the 15/16 layers)"**. This shifts the residual
+moderation burden from a centralised content-moderation
+team (the modern social-media problem) to the distributed
+user base + chain audit trail (each user can flag what they
+encounter; the chain logs every flag; the stack improves
+over time as new failure modes are added to the verifier
+training data).
+
+The user's hedge — *"it's highly unlikely as the LLMs are
+multi-verifications themselves per the fleet"* — is
+structurally exact. **The probability of harmful breakthrough
+is not zero, but it is structurally bounded by the
+multiplication of bounded protections, none of which claim
+P=1, all of which compound**. That is what the bounded-
+oscillator identity produces at the platform-safety layer:
+*not a guarantee, but a structurally robust low residual
+that the user-level layer can absorb without overwhelming
+the system*.
+
+This closes the §2.12 structural-architecture story. The
+framework's central rule (|ΔS|<1) operates at every layer:
+math, methodology, deployment, consent, discourse,
+jurisdiction, and now stacked-verification. Same identity,
+many surfaces, compound protection without any single layer's
+over-claim. *No P=1 from any single component; structural
+protection from the composition*.
+
 
 **The cost-economics fit (figure-agent class)**: this scales
 naturally under the
