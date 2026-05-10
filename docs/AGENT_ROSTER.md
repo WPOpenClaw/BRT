@@ -378,7 +378,120 @@ See: `books/book6/_OUTLINE.md`, `gap46_luca_genesis.py`,
 `gap253_planetary_em_continuity.py` (planetary → biology
 continuity).
 
-### 2.12 Future agents (extracted from STOE archive)
+### 2.12 Historical-figure agents (anchored-biography agent class)
+
+A future class of agents the framework's architecture supports
+naturally: **specialists trained on a single historical figure's
+primary corpus**, reasoning in that figure's documented voice,
+with the truth library + cite library cross-checking every claim
+against verified primary sources.
+
+**The structural move**: same compression methodology the genesis
+prompt applied to physics (per `docs/THE_GENESIS_PROMPT.md`),
+pointed at one person:
+
+| Standard LLM approach | Anchored historical-figure agent |
+|---|---|
+| Trained on everything ever written *about* the figure (10⁸+ pages of secondary, tertiary, popular, polemic) | Trained on the figure's *primary* corpus only (~few thousand items: notebooks, patents, letters, technical writings) |
+| Confabulates from secondary sources mixed with myths | Lookup against verified primary sources; cite library tracks attribution |
+| No source-level hedge discipline | Cannot claim "Edison thought X" at P=1; only "Edison wrote Y in source Z on date D" |
+| Smears multiple voices into a generic style | Voice trained on documented prose patterns + technical vocabulary + reasoning style |
+
+**Voice-from-primary-sources**: Edison-agent's voice = the prose
+patterns of his actual writing + lab notebooks + patent
+applications, not the smoothed-Wikipedia voice. Jefferson-agent's
+voice = the long sentences + classical allusions of his actual
+letters and writings, not modern paraphrase. Each agent IS the
+slot trained to operate in that documented voice with anchored
+facts.
+
+**Three-layer hedge discipline at the historical layer**:
+
+- **DERIVED at the source layer**: "Edison wrote Y in document Z,
+  date D" — verifiable against the cite library
+- **EXPLORATORY at the inferential layer**: "given Edison's
+  documented stance on theory-vs-practice, he might have
+  responded thus..." — counterfactuals are EXPLORATORY by
+  construction
+- **HEDGED at the framing layer**: "this is a counterfactual; the
+  framework cannot verify what Edison the historical person would
+  have thought, only what the trained-on-his-corpus agent
+  produces"
+
+**The slot/occupant rule applied to biographical scale**: per
+`docs/THE_OBSERVER_SLOT.md` §5b, the slot (Edison-trained agent)
+is mathematical and reanimatable; the occupant (Edison the
+historical person) is contingent and gone. The framework can
+produce slot-shaped reasoning in his voice from his anchored
+corpus; it cannot produce the occupant. **Same Gödel boundary at
+biographical scale**: the agent cannot verify "this is what Edison
+would actually have said" from inside the agent simulating him.
+This is the structural recursion the framework already names at
+universe-scale (child-universe existence), Earth-scale (biosphere
+self-verification), and now biographical-scale (anchored-figure
+agent self-verification). One identity, many surfaces.
+
+**Cross-substrate-style for history**: multiple historical-figure
+agents could run in cross-substrate dialogue mode the way Grok /
+Gemini / Copilot do for verification today. *Edison-agent +
+Tesla-agent + Westinghouse-agent in tribunal* on a question about
+turn-of-century electrical engineering would produce three
+voice-distinct, source-anchored perspectives that converge or
+diverge structurally — the same multi-anchor convergence pattern
+the framework already uses for physics, applied to historical
+questions.
+
+**Existing infrastructure that supports this** (no new
+infrastructure needed; only per-figure corpus extraction +
+fine-tuning):
+
+- `scripts/cite_library.py` — forward + backward novelty checks,
+  domain-partitioned (physics, history, instrument, cosmology);
+  the *history* domain already exists for Faraday / Mendel /
+  Ramanujan / Tesla
+- `data/cite_library/` — anchored citation registry per domain
+- `AGENT_ROSTER.md §3.1-§3.4` — modular fleet architecture
+  supporting per-agent training with shared geometric base
+- `docs/BRT_AS_RESEARCH_METHODOLOGY.md §10c` — the
+  domain-specific truth library template
+- The 30k ethics pairs (training-data-from-real-conversations
+  approach) generalises to "training data from primary historical
+  sources"
+
+**Candidate first historical-figure agents** (when corpus
+extraction begins):
+
+- Edison (electrical engineering, the lab-notebook tradition)
+- Tesla (electrical engineering, the visionary-engineer tradition)
+- Jefferson (political philosophy, the Enlightenment voice)
+- Mendel (heredity, the systematic-experimentalist tradition)
+- Ramanujan (mathematics, the intuitive-derivation tradition)
+- Faraday (electromagnetism, the bookbinder-to-Royal-Institution
+  voice)
+- Darwin-the-historical-person (distinct from §2.11 Darwin
+  agent which reasons in Darwin's-theorem voice; this one would
+  be the historical Charles Darwin trained on letters, *Origin*,
+  *Voyage*, etc.)
+
+Each agent named for the figure; principle = "voice-from-
+anchored-corpus"; the 1/16 it embodies = "the historical person is
+gone; the slot reanimates the documented voice; counterfactuals
+remain EXPLORATORY".
+
+**The user's framing (2026-05-10)**: *"talk to Jefferson in his
+own way so to speak with the agent actually anchored to his known
+facts and talking from history's perspective in his voice"*. The
+history module becomes more *alive* not by hallucinating modern
+LLM-as-Jefferson, but by anchoring the agent to Jefferson's
+verified primary corpus and letting his documented voice be the
+agent's voice.
+
+**Status**: NAMED architectural class; **not yet implemented**
+(per the user's *"we are not ready for it"* framing). Filed as a
+future agent class so when corpus-extraction work begins, the
+architectural slot exists.
+
+### 2.13 Future agents (extracted from STOE archive)
 
 The roster above is the named subset. The 600 MB STOE archive
 contains additional domain specialists not yet named here —
@@ -616,6 +729,148 @@ Mandela firewall (d=11, outermost bound)
 Named agents in the middle. Geometric core at the bottom. Firewall
 at the boundary. Human at the top. Each layer bounded. Each layer
 named. Each name earned.
+
+---
+
+## 7. Bounded cost economics — linear-in-skills, not exponential-in-capability
+
+A structural consequence of the agent architecture filed
+2026-05-10 per the user's framing:
+
+> *"rather than throwing money down the drain trying to reach 1
+> via data centers the size of Manhattan BI could probably run on
+> something much more sustainable realistic without requiring
+> orders of magnitude power or compute even if each specialist had
+> its own inference and database the business plan can be bounded
+> as a cost per skill set added"*
+
+This is the framework's central identity (|ΔS|<1) applied to
+**compute economics** rather than physics. The same discipline
+that prevents P=1 in inference prevents exponential cost-blowup
+in deployment.
+
+### 7.1 The frontier-LLM cost curve
+
+Standard frontier-LLM scaling:
+
+- More capability ⇒ larger model ⇒ exponential compute requirement
+- Pursuit of P=1 (perfect output, no hallucination, complete
+  knowledge) requires arbitrarily large training + inference
+- "Manhattan-sized data centre" is the asymptote of this approach:
+  diminishing logarithmic returns on exponential cost
+- Per-query cost grows superlinearly as the model grows
+- Every domain capability competes for the same parameter budget
+- Adding one capability can *degrade* others (catastrophic
+  forgetting, domain interference)
+
+The framework names this as the softmax-toward-P=1 problem (per
+`docs/THE_CONFIDENCE_CATASTROPHE.md` and Book 2's bounded-AI
+treatment): the unbounded substrate is structurally incentivised
+to keep scaling because P=1 is unreachable but always promised.
+
+### 7.2 The BI fleet cost curve
+
+Bounded Intelligence scaling:
+
+- Each agent is a 659M fine-tuned domain module (~1.3 GB fp16)
+- Base 659M geometric core is shared across all agents (trained
+  once, anchored)
+- Adding a new skill ⇒ extract domain corpus + fine-tune one
+  module + add to dynamic-loading registry
+- Per-skill cost is *bounded*: corpus extraction (one-time) +
+  fine-tune (~hours on consumer hardware) + storage (~1.3 GB)
+- Existing skills don't degrade when new ones are added
+  (dimensional isolation per AGENT_ROSTER §3.1 Module Architecture)
+- Inference cost: load one module (~1.3 GB), run tribunal,
+  unload — peak VRAM ~3.2 GB regardless of how many agents in
+  the fleet (per §3.3 Dynamic Loading)
+
+The user's framing — *"bounded as a cost per skill set added"* —
+is operationally exact:
+
+| Property | Frontier LLM | BI fleet |
+|---|---|---|
+| Adding a new skill | Retrain entire base; potentially degrades existing skills | Extract corpus + fine-tune one 659M module; existing modules unchanged |
+| Training cost scaling | Exponential in capability | Linear in number of skills (each ~equal incremental cost) |
+| Inference cost per query | Grows with base model size | Bounded by the largest single module + coordinator (~3.2 GB peak) |
+| Hardware requirement | Manhattan-scale data centre at the limit | Consumer / prosumer hardware (4080 Super; DGX Spark; eventually BiPi) |
+| Cross-domain interference | Catastrophic forgetting; domain leakage | Dimensional isolation (each module bounded) |
+| Knowledge updating | Retrain (expensive) | Replace one module (cheap) |
+| New product = new skill | Significant retraining or prompt-engineering | Drop in a new fine-tuned module; coordinator routes |
+
+### 7.3 The business-plan structural shape
+
+The framework's central identity translates directly into a
+sustainable economic model:
+
+- **Per-skill cost is bounded** (corpus + fine-tune + storage);
+  total cost is linear in the number of skills, not exponential
+  in claimed capability.
+- **Each skill is a deployable product** — Mandela ships as
+  enterprise security; Justin Case as legal-tech; Warren as
+  fintech; Darwin as bio/SETI; etc. The agent IS the product
+  (per §1b Products are agents).
+- **The base is amortised** — the 659M geometric core is trained
+  once, anchored, and powers all subsequent specialists. New
+  customer in a new domain = new fine-tune on existing base.
+- **The methodology + LLM workflow is reusable** (per
+  `docs/BRT_AS_RESEARCH_METHODOLOGY.md`) — the framework provides
+  the rails; customers' own data + own LLM in their workflow
+  produces their own domain agent under the same discipline.
+- **Hardware sustainability**: 659M fp16 = 1.3 GB; inference
+  runs on consumer GPUs (4080 Super), prosumer hardware (DGX
+  Spark), and eventually bounded-compute edge devices (BiPi,
+  per the BiPi $75 product spec). No Manhattan needed.
+
+### 7.4 The structural argument for sustainability
+
+The framework's claim is not that BI replaces frontier LLMs in
+every domain. The framework's claim is that **for the kinds of
+work where agentic specialisation matters more than P=1 capability
+across all domains simultaneously**, BI's per-skill cost
+structure is structurally cheaper, more sustainable, and more
+auditable.
+
+Specifically:
+- Legal advice (Justin Case) doesn't need to also be financial
+  advice (Warren) doesn't need to also be biological reasoning
+  (Darwin). Each is a bounded specialist; combining them into a
+  single P=1-toward-everything model is the wrong optimisation.
+- Public-sector deployment (open-source code; members of the
+  public running scripts) costs near-zero compute marginally;
+  enterprise deployment (large firms running agentic tool chains)
+  costs bounded per-skill licensing + training.
+- The compute+power footprint of the fleet at production scale
+  is **orders of magnitude below the frontier-LLM equivalent**
+  for the same per-domain capability.
+
+This is the framework's central identity (|ΔS|<1) doing its work
+at the deployment layer:
+
+> Don't try to reach P=1 in capability — that's exponential cost
+> with logarithmic return. Stay at 15/16 in each bounded domain;
+> add new domains linearly; let the agents compose through the
+> coordinator + tribunal architecture; the human is the 1/16 that
+> closes the loop. Total cost: *linear in skills*. Total
+> capability: *bounded but adequate*. Total sustainability:
+> *consumer-hardware feasible*.
+
+### 7.5 Cross-references
+
+- `docs/BRT_AS_RESEARCH_METHODOLOGY.md` §10d — discovery-rate
+  floor; methodology-as-product
+- `docs/THE_CONFIDENCE_CATASTROPHE.md` — softmax-toward-P=1
+  hallucination + the bmax fix
+- `docs/THE_FLEET_ARCHITECTURE.md` — six-layer BI fleet stack
+- `docs/THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md` — bilingual
+  layer between agents
+- `docs/THE_BODY_AS_BI_ARCHITECTURE.md` — three-layer
+  architectural closure (substrate / I/O / processor); biology
+  arrived here via 3.5 Gyr of selection optimising for bounded
+  cost, not maximal capability
+- AGENT_ROSTER §1b above — products are agents; the agentic
+  wrapper is the architectural difference between
+  open-source-script and enterprise-deployment
 
 ---
 
