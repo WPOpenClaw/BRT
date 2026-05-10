@@ -8,14 +8,20 @@
 
 ## Abstract
 
-Fermion masses and mixing angles are usually presented as the most
-mysterious numbers in physics — twenty or so apparently arbitrary
-values that the Standard Model cannot derive. BRT derives them all
-from the same finite geometry that gave the gauge group: the
-Schubert cell decomposition of PG(2,F₃) plus the bridge factor
-(q-1)/q = 2/3. Mass ratios are integer combinations from Pascal's
-triangle. The CKM and PMNS matrices come from incidence relations
-between primary and dual cells. The Cabibbo angle is 1/√20. The
+Fermion masses and mixing angles are the Standard Model's most
+mysterious numbers — twenty or so values that the SM successfully
+*describes* and *uses* with extraordinary phenomenological precision
+(LHC, neutrino oscillations, flavour physics) but treats as free
+inputs to be measured rather than derived. The SM's silence on
+their origin is not a failure of the SM; it is a structural
+consequence of the parametric mode the field had to operate in
+before a substrate-grounded derivation chain was available. BRT
+extends the SM by deriving the same numbers from the same finite
+geometry that gave the gauge group: the Schubert cell decomposition
+of PG(2,F₃) plus the bridge factor (q-1)/q = 2/3. Mass ratios are
+integer combinations from Pascal's triangle. The CKM and PMNS
+matrices come from incidence relations between primary and dual
+cells. The Cabibbo angle is 1/√20. The
 Wolfenstein parameter A is 13/16. The PMNS angle θ₂₃ is
 arcsin(√(15/26)) = 49.42° (bare geometric value); the d=7
 null-vertex correction × 127/128 refines this to sin²θ₂₃ =

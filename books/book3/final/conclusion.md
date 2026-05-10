@@ -432,8 +432,10 @@ the standard model is right (atomic physics, QED, electroweak
 unification, the gauge structure), BRT inherits its results
 unchanged. Where the standard model has tensions (Hubble, S₈,
 JWST early structure, DESI dynamic Λ), BRT provides a derived
-mechanism that produces those tensions as predicted features
-rather than anomalies.
+mechanism (consistent with the gap105 SHA-anchored predictions
+filed before the data) that produces those tensions as
+structural features of the geometry rather than as anomalies
+requiring new physics.
 
 This is why the framework can be entered without rejecting
 anything that has been measured. It can only be falsified by
