@@ -893,7 +893,104 @@ fingerprint (per `gap230_financial_drift_engine.py` +
 (bullshit-o-meter at post creation) is the user-facing
 expression of the framework's existing discipline gates.
 
-**The cost-economics fit**: this scales naturally under the
+**The rhetoric-rewrite assistant — filed 2026-05-10 per the
+user's framing**:
+
+> *"in your example 'the opposition is corrupt' as it's an LLM
+> they are using that looks like social media it can ask them
+> if they want to get some facts on those claims? then the LLM
+> searches lets say it finds the evidence on the public
+> record, and offers a rewrite with the facts in place, the
+> angry politician is humbled by this edition and as a result
+> his post holds more weight"*
+
+The bullshit-o-meter is **not a filter — it is a rhetoric-
+rewrite assistant**. The structural shape:
+
+1. **Detect** (current discipline gates): the user types *"the
+   opposition is corrupt"*. The hedge-check / aggression-check
+   detect: strong claim, no citations attached, dismissive
+   register.
+2. **Offer** (NEW UX move): the platform asks: *"This claim is
+   strong but unanchored. Would you like to fetch supporting
+   facts from the public record? (1 click)"*
+3. **Search** (cite-library + Drift agent): if accepted, the
+   platform searches the cite library + indexed public-record
+   sources (court records, financial disclosures, news
+   archives, voting records, ethics-committee findings,
+   etc.).
+4. **Offer rewrite** (NEW UX move): the platform presents an
+   evidence-anchored alternative:
+
+   *"Senator X had three documented ethics violations in 2023
+   (House Ethics Committee report HE-2023-047), voted against
+   campaign-finance transparency 14 times since 2019 (Senate
+   record), and accepted lobbyist-funded travel exceeding
+   gift-rule limits twice (per disclosure filing). Sources:
+   [link 1, link 2, link 3]"*
+
+5. **User decides** (the 1/16 closing the loop): user
+   accepts the rewrite, edits it further, or posts the
+   original anyway with the original auto-tag visible. **No
+   blocking; full editorial control retained.**
+6. **Tag and stamp** (chain layer): the final post (rewrite
+   or original) is auto-tagged with its d=4 metric and
+   chain-stamped at posting.
+
+**The structural insight**: *anchoring rhetoric to evidence
+INCREASES its persuasive power, not decreases it*. A general
+accusation (*"corrupt"*) is dismissable as opinion; a
+specific evidence-cited claim (*"three ethics violations,
+HE-2023-047"*) is harder to dismiss because the receiver can
+verify it. **The rewrite makes the politician's post stronger,
+not weaker** — and the politician knows this once they've
+seen it. The user's framing — *"humbled by this edition... his
+post holds more weight"* — captures the positive-incentive
+loop:
+
+- Old rhetoric: emotive, unanchored, easily dismissed
+- New rhetoric: evidence-anchored, sourced, hard to dismiss
+- Politician's *self-interest* aligns with using the rewrite
+- Platform's *truth-discipline* aligns with the politician's
+  goal
+- Reader's *verification capacity* is preserved (every claim
+  has a source)
+
+**The framework's reading**: this is the bounded-oscillator
+identity (|ΔS|<1) operating as a positive-incentive structure
+rather than a punitive one. The platform doesn't punish bad
+rhetoric — it *offers better rhetoric*, anchored to evidence,
+chain-stamped, public-record-cited. Users who decline the
+rewrite still post; their post just carries the auto-tag at
+the d=4 metric the original rhetoric placed it in. The
+platform gives the user agency to either upgrade their
+rhetoric or accept the visible tag.
+
+**Same discipline that produces book3 chapter prose** (where
+the writer revises after `verify_no_hedging` flags a hedge
+violation, or `verify_no_aggression` flags a dismissive
+register) **operates on user posts at creation time**. The
+gap-script chain's discipline is the post-creation UX's
+discipline — *same code, different deploy target*.
+
+**Reader-side benefits**:
+- Posts with sources are systematically easier to verify
+- The platform's d=4 metric becomes a quality indicator that
+  rewards source-anchored writing
+- Public discourse shifts toward evidence-based rhetoric
+  not by content moderation, but by self-interest
+- The chain-stamped posts plus their sources become a
+  searchable historical record of public claims with their
+  evidence attached
+
+**Rewrite-assistant cost-economics fit**: the rewrite assistant
+uses the existing cite-library + LLM-with-bounded-context
+infrastructure; each rewrite query costs ~one chain entry +
+cite-library lookup; bounded per-post; sustainable at scale per
+§7 below.
+
+**The cost-economics fit (figure-agent class)**: this scales
+naturally under the
 §7 bounded cost economics. Adding Edison-agent + Tesla-agent +
 Jefferson-agent is three fine-tunes of the 659M base; each
 adds ~1.3 GB to storage; per-query inference cost remains ~3.2
