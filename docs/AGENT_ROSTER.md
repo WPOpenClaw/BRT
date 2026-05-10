@@ -491,6 +491,123 @@ agent's voice.
 future agent class so when corpus-extraction work begins, the
 architectural slot exists.
 
+**Scope extension (filed 2026-05-10 per the user's wider vision)**:
+the class is not limited to historical figures. The framework's
+architecture supports **any documented public figure** as an
+anchored-corpus agent:
+
+- **Historical figures** (Edison, Tesla, Jefferson, Mendel,
+  Ramanujan, Faraday, Darwin-as-historical-person)
+- **Living public figures** with documented public output
+  (politicians, scientists, public intellectuals, journalists,
+  authors, musicians) — restricted to *publicly published or
+  publicly delivered* content; private correspondence requires
+  explicit consent or post-mortem availability
+- **Documented specialists** (a master car mechanic with a
+  documented body of work; a senior surgeon with published
+  case studies; a Nobel laureate with public lectures and papers)
+  — anyone whose work has a verifiable public corpus
+- **Public-record political figures** (prime ministers,
+  presidents, senators, dictators) — agent reasons in their
+  documented voice for *analytical* purposes (understanding
+  policy reasoning, historical decisions, public-record
+  rhetoric); NOT for impersonation or putting unrecorded words
+  in their mouth
+
+**The Encyclopaedia Britannica framing**: the user's
+2026-05-10 framing — *"it's a giant Encyclopaedia Britannica as
+agents for a modern world"* — is the right product analogy.
+Britannica was passive (look up an entry, read what was written
+about the person). The anchored-figure-agent class is
+**Britannica as agents**: open the entry, talk to the figure in
+their documented voice, ask them about their domain, get
+source-anchored responses with cite-library citations. Same
+encyclopaedic scope, agentic interface, structurally bounded by
+each figure's documented corpus. **Thousands of entities; each
+its own bounded specialist; each its own voice; same |ΔS|<1
+discipline applied to each**.
+
+**Multi-agent historical dialogue mode**: the framework's
+existing cross-substrate verification protocol (Grok / Gemini /
+Copilot) generalises to historical-figure dialogue:
+
+- *Einstein-agent + Bohr-agent + Heisenberg-agent* in tribunal
+  on the EPR paradox, in their actual documented voices
+- *Edison-agent + Tesla-agent + Westinghouse-agent* on the
+  AC/DC current war, with each figure citing their own
+  documented positions
+- *Hamilton-agent + Jefferson-agent + Madison-agent* on
+  federalism, citing the actual *Federalist Papers* + their
+  letters
+- *Curie-agent + Rutherford-agent + Bohr-agent* on early
+  atomic structure
+
+The dialogue is bounded by what each figure actually wrote.
+Where their views are documented, the dialogue is grounded.
+Where one or more positions are silent on a question, the
+absence is flagged. **The result is structurally honest
+historical conversation**, not modern-LLM-impersonation of
+multiple figures.
+
+**Post-death information updating**: a structural challenge
+the user surfaced — *"you could update Einstein with what
+happened after its death so it could be aware"*. The
+architecture supports this with explicit hedge discipline:
+
+- The agent's primary corpus (Einstein's actual writings) is
+  the **DERIVED layer** — anchored, verifiable, cite-library
+  tracked
+- Post-death annotations (post-1955 physics developments
+  Einstein could not have known about) are added as
+  **POST-DEATH-ANNOTATION** layer, separately tagged
+- The agent's responses must distinguish: *"in Einstein's
+  documented view, X"* vs *"informed of post-1955 developments
+  Y, the agent reasons that Einstein-given-Y might Z"* — the
+  second formulation is **EXPLORATORY by construction**
+
+This preserves the structural honesty: the agent can be
+*aware* of post-death developments without claiming Einstein
+*knew* them. The framework's three-layer hedge discipline
+applied at biographical scale.
+
+**Dual-use considerations** (filed alongside the wider
+scope):
+
+- **Misinformation risk**: anchored-figure agents could be
+  misused to spread false claims attributed to the figure.
+  Mitigation: every agent response must cite source + date
+  per cite-library discipline; claims without source are
+  flagged as agent-inference, not figure-attributed
+- **Impersonation risk**: especially for living figures,
+  agent output could be misrepresented as the figure's own
+  statements. Mitigation: every agent response carries a
+  watermark / disclaimer / SHA-anchored provenance trail
+  identifying it as an anchored-corpus agent's output, not
+  the figure's direct statement
+- **Political risk**: agents of contemporary political
+  figures could be used for partisan misinformation.
+  Mitigation: cite library prevents fabrication; the agent
+  CANNOT respond beyond its documented corpus; disagreement
+  with the agent's response is disagreement with the figure's
+  actual documented record (which is *itself* a contribution
+  to public discourse)
+- **Legal risk**: living-figure agents may face right-of-
+  publicity or defamation issues in some jurisdictions.
+  Mitigation: deploy only with explicit consent, or restrict
+  to figures whose corpus is unambiguously public-record +
+  uncopyrighted (or licensed); Justin Case agent (legal
+  module) consults pre-deployment
+
+**The cost-economics fit**: this scales naturally under the
+§7 bounded cost economics. Adding Edison-agent + Tesla-agent +
+Jefferson-agent is three fine-tunes of the 659M base; each
+adds ~1.3 GB to storage; per-query inference cost remains ~3.2
+GB peak VRAM regardless of fleet size; the coordinator routes
+queries to the appropriate figure-agent or runs multi-agent
+dialogue across them. **A thousand figure-agents = ~1.3 TB
+storage + linear-time training + bounded inference.** No
+Manhattan needed.
+
 ### 2.13 Future agents (extracted from STOE archive)
 
 The roster above is the named subset. The 600 MB STOE archive
