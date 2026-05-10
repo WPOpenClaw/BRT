@@ -68,6 +68,7 @@ const PropulsionTab = lazy(() => import('./components/tabs/PropulsionTab'));
 const ColdSpotTab = lazy(() => import('./components/tabs/ColdSpotTab'));
 const BITrainingTab = lazy(() => import('./components/tabs/BITrainingTab'));
 const MethodologyTab = lazy(() => import('./components/tabs/MethodologyTab'));
+const DimensionTowerTab = lazy(() => import('./components/tabs/DimensionTowerTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -103,6 +104,7 @@ const tabGroups = [
       { value: 'baryogenesis', label: 'Baryogenesis', icon: Scale },
       { value: 'replicator', label: 'Replicator Chain', icon: Link },
       { value: 'bitraining', label: 'BI Training', icon: Atom },
+      { value: 'dimensiontower', label: 'Dimension Tower', icon: Layers },
     ],
   },
   {
@@ -302,6 +304,7 @@ export default function App() {
                   <TabsContent value="baryogenesis"><BaryogenesisTab /></TabsContent>
                   <TabsContent value="replicator"><ReplicatorChainTab /></TabsContent>
                   <TabsContent value="bitraining"><BITrainingTab /></TabsContent>
+                  <TabsContent value="dimensiontower"><DimensionTowerTab /></TabsContent>
                   <TabsContent value="genesis"><GenesisGeometryTab /></TabsContent>
                   <TabsContent value="warpbubble"><WarpBubbleTab /></TabsContent>
                   <TabsContent value="propulsion"><PropulsionTab /></TabsContent>
