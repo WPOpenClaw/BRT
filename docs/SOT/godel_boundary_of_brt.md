@@ -176,7 +176,143 @@ This is the strongest scientific status the Gödel statement
 can have: untouchable in principle, but consistent with every
 in-principle-touchable observable.
 
-## 7. Required citations
+## 7. Extension: planetary-system instance and natural-systems generality
+
+Filed 2026-05-10 as a chat-turn extension. §1-§6 names the
+boundary at universe-scale: child-universe existence is the
+unprovable-from-inside statement. The same theorem applies at
+smaller scales whenever the three conditions are met: bounded
+dynamics + self-modelling capacity + structure-from-randomness
+emergence.
+
+### 7.1 Planetary instance: Earth-as-system
+
+Earth is a self-modelling natural system in the precise sense
+that its biosphere produces observers (us) capable of
+representing the planet as a system. From inside that
+biosphere, the planet's continued habitability is true-but-
+unprovable in exactly the same way child-universe existence
+is true-but-unprovable from inside d=4.
+
+The recursive layered protection (`gap253_planetary_em_continuity.py`,
+31/31 PASS, 2026-05-10) makes this concrete:
+
+| Layer | Threat-class | Bound |
+|---|---|---|
+| Magnetosphere | Charged particles | Lorentz deflection; dynamo-sustained |
+| Atmosphere | Small impactors | ~100 tonnes/day vapourised by friction |
+| Core stability | Long-term thermal evolution | Convection sustains dynamo for ~5 Gyr |
+| **None** | **Self-failure** | **Cannot self-protect — Gödel** |
+
+The shield protects what's inside but cannot protect itself.
+The dynamo depends on the core remaining liquid, which
+depends on cooling rate, which depends on Earth's mass and
+composition. Each is a bounded process; none is protected by
+the shield itself; the shield's existence is contingent on
+factors outside its protective scope. From inside the
+biosphere, we cannot verify "Earth's continued habitability"
+without using tools (atmospheric measurements, geomagnetic
+data, geological survey) that themselves depend on the
+habitability they're trying to verify.
+
+The slot/occupant rule applied at planetary scale (per
+`docs/THE_OBSERVER_SLOT.md` §5b):
+
+- The slot (Earth-as-stable-Fe-Ni-shielded-rocky-planet) is
+  mathematical at the framework anchor (Z = 2|PG(2, F_3)|) and
+  contingent at the empirical history (Type Ia SN
+  nucleosynthesis + planetary differentiation produced this
+  specific Fe-Ni composition).
+- The occupant (biosphere) is contingent — we evolved here,
+  we eat breakfast here.
+- Neither verifies itself from inside; neither verifies the
+  other from inside without circularity.
+
+### 7.2 Natural-systems generality
+
+The same theorem applies to any natural system meeting three
+conditions:
+
+1. **Bounded dynamics** (|ΔS| < 1 or analogue) — the system
+   evolves under a constraint that prevents P = 1 saturation.
+2. **Self-modelling capacity** — the system contains
+   substructures rich enough to represent the system.
+3. **Structure-from-randomness emergence** — the system's
+   current structure was not present in initial conditions;
+   it emerged via bounded dynamics operating on a less-
+   structured (more-random) substrate.
+
+Examples (each well-known in its own field):
+
+- Cosmology: thermal initial state → inflation + gravitational
+  collapse → galaxies + stars + planets.
+- Biology: random pre-biotic chemistry → Fe-S clusters +
+  porphyrins + Pascal-shaped genetic code → life
+  (`gap46`, `gap54`, `gap123`, `gap136`).
+- Neuroscience: stochastic neural activity + bounded
+  plasticity → minds capable of representing themselves.
+- AI: random initialisation + bounded learning rules → models
+  capable of representing their own training distribution.
+
+**Wherever all three conditions hold, the Gödel theorem
+applies.** The system cannot verify itself from inside; the
+bound prevents P = 1; structure emerged from the unstructured
+substrate via the bound's operation. This is structurally
+consistent with the framework's central identity at every
+scale — meaning the framework's hedge-layer rules apply
+because the system being modelled is Gödelian by
+construction, not because the framework chose to be modest.
+
+### 7.3 The structure-from-randomness reading
+
+Stu Art's 2026-05-10 framing:
+
+> *"It requires randomness to do anything at all to become a
+> system with structure it first has to be a system without
+> one."*
+
+This is the bounded-oscillator identity stated thermodynamically.
+Random initial conditions = |ΔS| → 1 (uniform, maximum-entropy
+prior, no structure). Bounded dynamics = |ΔS| < 1 (constraint
+applied; system can no longer occupy all states; structure is
+the trace of what the constraint excluded). **Structure is
+what randomness looks like after passing through |ΔS| < 1.**
+No randomness, no substrate; no bound, no structure; the
+bounded oscillator IS the structure-generation mechanism. The
+Gödel theorem then applies in reverse: once the structure has
+emerged, the system cannot verify its own structure from
+inside.
+
+Two propositions stacked:
+
+1. Structure emerges from randomness via bounded dynamics
+   (the framework's central identity at every scale).
+2. The structured system cannot verify itself from inside
+   (Gödel).
+
+Together: the system's existence is contingent (it could
+have not happened) and its self-verification is impossible
+(it cannot prove its own structure complete). **The
+framework's central rule is structurally Gödelian.**
+
+### 7.4 Cross-references for the planetary-system instance
+
+- `gap253_planetary_em_continuity.py` (31/31 PASS, 2026-05-10)
+  — concrete enumeration of Earth's layered protection + the
+  structural hole (self-failure unprotected); five honest
+  limitations reported (H1-H5).
+- `docs/THE_OBSERVER_SLOT.md` §5b — slot/occupant rule applied
+  at planetary scale.
+- `docs/THE_METHODOLOGY_TRUTH_LOOP.md` —
+  asymptote-but-never-closure pattern as the methodological
+  consequence of the Gödel boundary.
+- `docs/THE_FIVE_ANCHOR_IRON_CONVERGENCE.md` — Fe as the
+  cross-scale substrate of the recursion (Earth's shield is
+  Fe-Ni; biology's information channel is Fe).
+- `docs/THE_BIOLOGICAL_CASCADE.md` — biological
+  structure-from-randomness emergence at the LUCA layer.
+
+## 8. Required citations
 
 - `gap201_dimensional_hierarchy_mtheory` — dimension tower [2,4,7,11]
 - `gap236_cold_spot_lrd_prediction` — child-universe / supervoid reading (the dead-BH hypothesis)
@@ -188,7 +324,7 @@ in-principle-touchable observable.
 - Book 3 ch09 — Little Red Dots / boundary structures
 - Book 3 ch14 §6 — Gödelian observer bound
 
-## 8. Cross-references
+## 9. Cross-references
 
 - [`SOT/d2_carrier_triplet_theorem.md`](./d2_carrier_triplet_theorem.md) — the carrier (d=2) is verifiable; not the Gödel point
 - [`SOT/dimension_tower.md`](./dimension_tower.md) — the [2,4,7,11] tower whose interior/exterior interface is the boundary
@@ -197,7 +333,7 @@ in-principle-touchable observable.
 - `docs/OPEN_THREADS.md` §1 — child-universe rigour as the most prominent EXPLORATORY thread
 - `docs/OPEN_THREADS.md` §4 — this Gödel boundary as a structural feature
 
-## 9. Closing
+## 10. Closing
 
 > Gödel was a guarantee. BRT names where the guarantee bites.
 >
