@@ -65,6 +65,7 @@ const ToeAssessmentTab = lazy(() => import('./components/tabs/ToeAssessmentTab')
 const WarpBubbleTab = lazy(() => import('./components/tabs/WarpBubbleTab'));
 const FeNiBridgeTab = lazy(() => import('./components/tabs/FeNiBridgeTab'));
 const PropulsionTab = lazy(() => import('./components/tabs/PropulsionTab'));
+const ColdSpotTab = lazy(() => import('./components/tabs/ColdSpotTab'));
 
 // Tab groups with visual separators
 const tabGroups = [
@@ -78,6 +79,7 @@ const tabGroups = [
     label: 'Cosmology',
     tabs: [
       { value: 'cosmology', label: 'Cosmology', icon: Telescope },
+      { value: 'coldspot', label: 'Cold Spot', icon: CircleDot },
       { value: 'jwst', label: 'JWST', icon: Star },
     ],
   },
@@ -268,6 +270,7 @@ export default function App() {
                 }>
                   <TabsContent value="home"><HomeTab /></TabsContent>
                   <TabsContent value="cosmology"><CosmologyTab /></TabsContent>
+                  <TabsContent value="coldspot"><ColdSpotTab /></TabsContent>
                   <TabsContent value="galaxies"><GalaxiesTab /></TabsContent>
                   <TabsContent value="clusters"><ClustersTab /></TabsContent>
                   <TabsContent value="compact"><CompactObjectsTab /></TabsContent>
