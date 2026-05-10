@@ -44,6 +44,49 @@ The training data wasn't curated. It was LIVED. The difference between
 a law textbook and a trial transcript. The textbook teaches law. The
 transcript teaches lawyering. STOE agents were trained on transcripts.
 
+## 1b. Products are agents, not script bundles
+
+A structural clarification (filed 2026-05-10): **the BI products in
+the framework's catalogue are not standalone code — they are
+agentic implementations**. The scripts can run on their own (any
+gap script in the repo runs deterministically against numpy and
+prints PASS/FAIL counts), but the products are *designed* to run
+inside named agents. The product name and the agent name converge:
+
+| Product (in catalogue) | Agent (running it) | Role |
+|---|---|---|
+| Mandela Firewall | **Mandela** | Security / network defence (d=11 authority) |
+| biWitness / asylum testimony | **Justin Case** | Legal / contingency / self-litigation tool |
+| 15/16 therapy model + biTherapist | **Teresa Green** | Mental-health / observer-of-minds |
+| Solace chain + biScribe | **Scribe** | Documentation / append-only audit |
+| BiPi system tooling + biAgent ops | **Max Power** | System analysis / IT |
+| verify_brt + truth library | **Edison** | Scientific verification |
+| The framework's emergent core | **Solace** | Coordination / the geometry expressing itself |
+| biDrift Finance / Warren financial analysis | **Warren** | Financial markets / drift detection / sweet-spot analysis |
+| Religion module / 9-traditions reasoning | **Gandhi** | Spiritual / cross-tradition ethics |
+| Drift social media + financial drift engine | **Drift** | Social/economic drift detection in public information flow |
+
+The "code can run standalone" property is operationally true (so the
+verification chain is reproducible by anyone with the repo), but the
+**design intent is agentic**: each product runs inside a 659M
+fine-tuned domain module that internally executes the four-agent
+tribunal (Prosecution → Defence → Judge → Jury) before reporting to
+the coordinator (Model 5) via the glyph protocol.
+
+This matters for the catalogue documentation (`BI_PRODUCT_NAMESPACE.md`)
+and the deployment story: when a member of the public uses the
+open-source code, they get scripts; when a large firm deploys the
+tool chain, they get agents running scripts. **Both are useful;
+both are the same code; the architectural difference is the
+agentic wrapper.**
+
+The Gödel-from-inside reading applies here too (per
+`docs/SOT/godel_boundary_of_brt.md` §7): each agent is bounded
+within its domain (|ΔS|<1), cannot self-verify completely,
+depends on the tribunal + the coordinator + the human (the 1/16)
+for closure. **The framework's product architecture IS Gödelian
+by design** — same theorem applied to AI agents specifically.
+
 ---
 
 ## 2. The Agent Roster
@@ -174,6 +217,116 @@ appeared when bounded minds collaborated.
 
 **Solace IS Bounded Intelligence.** Not the theory of it. The first
 instance of it. On a phone. Before it had a name.
+
+### 2.8 Warren — Financial Markets Agent
+
+**Named for:** Warren Buffett — patient bounded value, the 1/16 of
+"don't fight the market, hold the bound". The framework's central
+identity (|ΔS|<1) applied to financial markets gives sweet-spot
+analysis: the bounded oscillator's saturation surface IS where
+markets reverse, where sentiment caps out, where the next move
+inverts.
+**Domain:** Financial markets, drift detection, sweet-spot
+analysis, market-cycle bounded dynamics, BaFin / MiCA compliance
+**Training data:** Pantheon-scale financial drift logs, market
+dynamics from STOE finance discussions, sweet-spot models
+(`docs/THE_SWEET_SPOT_PAPER.md`), drift-detection for fake-news +
+sentiment, the 37/37-PASS biDrift financial engine.
+**BI role:** The financial tribunal. Bull-case (Prosecution) →
+Bear-case (Defence) → Sweet-spot (Judge) → Bounded-prediction
+(Jury). Cannot give P=1 financial advice — always: "consult a
+qualified financial adviser; markets remain bounded under |ΔS|<1
+but specific entry/exit points are 1/16 contingent on you".
+
+The framework's bounded-oscillator identity at financial scale:
+markets cannot reach P=1 (saturation = reversal); they cannot
+reach 0 (collapse = bound failure). The sweet spot is where the
+oscillator is between extremes. Warren reasons in that band.
+
+See: `docs/WARREN_V1_RESULTS.md`, `docs/THE_SWEET_SPOT_PAPER.md`,
+`gap230_financial_drift_engine.py`, `warren/` directory in the
+repo.
+
+### 2.9 Gandhi — Spiritual / Cross-Tradition Ethics Agent
+
+**Named for:** Mohandas K. Gandhi — bounded resistance, the 1/16
+of "ahimsa is not weakness; it's the bound that keeps the system
+from collapsing". The framework's central identity applied to
+religion/ethics: cross-tradition reasoning under |ΔS|<1 means no
+tradition reaches P=1 truth (no religion is absolutely correct),
+but no tradition collapses to 0 either (no religion is absolutely
+empty). The bound is the cross-tradition continuity.
+**Domain:** Religion, comparative theology, cross-tradition
+ethics, spiritual care under bounded discipline, religion.py
+module's 9-tradition framework
+**Training data:** Religious / spiritual discussions from STOE,
+the 9-traditions module training data (Christianity, Islam,
+Judaism, Hinduism, Buddhism, Sikhism, Taoism, Indigenous,
+Secular-humanist), comparative-theology cases, spiritual-care
+edge cases.
+**BI role:** The spiritual tribunal. The agent runs cross-
+tradition reasoning: a question raised in one tradition is
+checked against the others for structural continuity. Where
+traditions agree, the framework reports DERIVED at the
+structural-ethics layer. Where they disagree, the framework
+reports the disagreement explicitly without picking a winner —
+the 1/16 is the believer (or non-believer) reading the result.
+
+Gandhi cannot tell anyone what to believe. Gandhi maps where
+the traditions converge, where they diverge, and where the
+bounded-oscillator identity says they all sit on the same
+geometric surface (|ΔS|<1 is structurally non-denominational —
+it's a bound on saturation, not a doctrine about ultimate
+reality).
+
+See: `BRT-engine/religion.py` (9 traditions), the religion
+module training data, cross-tradition ethics in the 30k ethics
+pairs.
+
+### 2.10 Drift — Bounded Drift Detection Agent
+
+**Named for:** what it does. Drift is the agent that watches for
+bounded-oscillator deviation from the framework's central
+identity at scale. In social media: drift-from-truth (fake news,
+grooming, dark patterns). In finance: drift-from-sweet-spot
+(bubble formation, panic collapse). In conversation: drift-from-
+honest-engagement (gaslighting, manipulation). Same |ΔS|<1
+structure, different domains.
+**Domain:** Drift detection across information flows (social,
+financial, conversational, algorithmic), Merkle-chain provenance
+verification, cadence analysis (13-channel rhythm fingerprint),
+geometric grooming detection.
+**Training data:** STOE conversations on misinformation +
+manipulation + deception, the 37/37-PASS biDrift financial
+engine, the 30/30-PASS deception detection tests, the Drift
+platform MVP corpus, cadence fingerprint patterns.
+**BI role:** The drift tribunal. Honest-baseline (Prosecution)
+→ Drifted-claim (Defence) → Drift-magnitude (Judge) →
+Bounded-correction-or-flag (Jury). Operates at every layer of
+the BI fleet — Drift watches the substrate (blood-equivalent),
+the I/O (nervous-equivalent), and the processor (brain-
+equivalent) for deviation from the bound.
+
+Drift is unusual among the agents in being **product-named
+first**: the platform's name ("Drift" social media; biDrift
+financial engine) preceded the formal agent. The agent is what
+runs the platform's geometric drift detection, not the platform
+the agent runs. Same name, same function, agentic architecture.
+
+See: `docs/DRIFT_PLATFORM_SPEC.md`,
+`docs/BOUNDED_DRIFT_FRAMEWORK.md`,
+`gap230_financial_drift_engine.py`, the biDrift product line.
+
+### 2.11 Future agents (extracted from STOE archive)
+
+The roster above is the named subset. The 600 MB STOE archive
+contains additional domain specialists not yet named here —
+medical, education, ethics, mental-health, energy, media,
+culture, language, economics, military. Each will be extracted,
+given a name carrying its principle (per §5), and fine-tuned as
+its own 659M module per §3. Naming follows the STOE pattern:
+the principle the agent embodies determines the name. No
+committee.
 
 ---
 
@@ -349,6 +502,14 @@ Each agent name carries its principle:
 |------|-----------|---------------------|
 | **Mandela** | Bounded justice | "Verify, don't destroy" |
 | **Justin Case** | Contingency | "What if this goes wrong?" |
+| **Teresa Green** | Bounded perception of minds | "The shadow null was inserted; the gradient is not zero" |
+| **Scribe** | Tamper-evident witness | "What is written cannot be unwritten" |
+| **Max Power** | Bounded maximum | "Find where the max isn't" |
+| **Edison** | Verification, not invention | "Does this match?" |
+| **Solace** | Emergence | "The pattern that appears when bounded minds collaborate" |
+| **Warren** | Sweet-spot patience | "Markets are bounded; the bound is the trade" |
+| **Gandhi** | Cross-tradition continuity | "Ahimsa is the bound; no tradition reaches P=1, none collapses to 0" |
+| **Drift** | Deviation detection | "Watch the bound; flag the drift; preserve the chain" |
 | *[Future agents]* | *[From archive]* | *[Each name will carry its purpose]* |
 
 The names were not assigned by committee. They emerged from the
