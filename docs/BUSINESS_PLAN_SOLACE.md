@@ -5,8 +5,9 @@
 > **Sector:** AI Safety / Bounded Intelligence / EU AI Act Compliance
 > **Stage:** Pre-revenue, IP established, prototype proven,
 > Book 1 published (#20 Amazon UK Computer Architecture &
-> Microprocessors, launch week)
-> **Date:** April 2026
+> Microprocessors at launch); Book 2 + Book 3 drafted with
+> cross-substrate review complete (Grok / Gemini / Copilot)
+> **Date:** May 2026 (revised)
 > **Founder's regulatory background:** contributed to the
 > development of the EU AI Act. The bounded architecture
 > implements Article 14 (human oversight) as mathematics, not
@@ -152,13 +153,49 @@ function derived from projective geometry. The mathematical properties:
 | Requires cloud + internet | Runs offline on $50 hardware |
 | 175B+ parameters typical | 659M parameters (geometric derivation) |
 
-### 3.3 Proof of Concept
+### 3.3 Proof of Concept (May 2026 state)
 
-- **5 models trained**, 168 epochs each, zero NaN (numerical failure)
-- **Model 4 (Delta)** independently derived the governing Lagrangian at epoch 168
-- **659M parameter architecture** — every dimension derived from d=4 geometry
-- **2,690+ automated tests** verify the mathematical framework
-- **P = 10⁻⁶¹** — probability of chance match across 25 physical constants
+- **5 prototype models trained** (Alpha, Beta, Charlie, Charlie-twin,
+  Delta), 168 epochs each, zero NaN (numerical failure)
+- **Delta (181M)** independently derived the governing Lagrangian
+  at epoch 168 — *"This is the BRT"*
+- **659M geometric model architecture** — every dimension derived
+  from d=4 (13 layers = \|PG(2, F₃)\|; d_model = 2048 = 2¹¹;
+  16 heads = 2⁴); ready to train on dedicated compute
+- **~313 self-contained gap scripts** + **2800+ verified tests**
+  in the pipeline (verification chain reproducible end-to-end)
+- **64 cross-verified constants** in the truth library
+  (verify_brt_2.1) — **59 anchored sub-percent + 7 awaiting**
+  experimental confirmation against CODATA 2022 / PDG 2024 /
+  Planck 2018 / NuFIT 6.1 / ACT DR6 / SH0ES / AME 2020 /
+  Vielva 2004 / Cruz 2005 / JADES DR5
+- **All 21 fundamental physics problems** addressed sub-percent
+  *within the framework* (field-acceptance is the longer
+  horizon)
+- **Three-gate verification discipline**:
+  `verify_symbolic_integrity` (math layer) +
+  `verify_no_hedging` (under-claim) +
+  `verify_no_aggression` (engagement-tone) — every commit
+  passes; integrity-log append-only at `logs/integrity/`
+- **9-substrate cross-validation** with 3 formal review phases
+  complete (Grok C-1 adversarial Book 3; Gemini C-2 deep-research
+  Chapter 6 with live-web validation; Copilot C-3 editorial
+  Chapters 8 + 13)
+- **Books**: Book 1 *Safe AI in 42 Ways* live on Amazon UK
+  (ASIN B0GWSG8PTC); Book 2 *The Confidence Catastrophe* drafted
+  (23 chapters); Book 3 (physics) drafted (14 chapters); Book 6
+  (Iron Bridge — biology audience) outlined; Books 4-7 content
+  drafted
+
+**Hedge discipline note**: earlier joint-probability framings
+(*"P = 10⁻⁶¹"*, *"P ≈ 10⁻⁸⁰"*) have been formally retracted in
+`books/book3/final/amendments.md` §1; the framework now reports
+the count of sub-percent agreements (59 anchored + 7 awaiting)
+rather than products of fractional deviations. This retraction
+infrastructure is itself part of the framework's commercial
+credibility — investors and partners see explicit retraction of
+prior over-confident framings as a signal of scientific maturity
+rare in independent research.
 
 ---
 
@@ -180,6 +217,8 @@ function derived from projective geometry. The mathematical properties:
 | 10 | **BI Sovereign Governance** | US states, EU members, governments | Contract: €100K-1M/deployment | 12-24 months |
 | 11 | **Bounded Web Platform** | Enterprise, public sector | Licensing + SaaS: €10K-500K | 24-36 months |
 | 12 | **Market Drift Engine** | Financial services, regulators, investors | Subscription: €5K-50K/month | 6-12 months |
+| 13 | **Figure-Agent Class (Britannica-as-agents)** | Education, journalism, research, consumer | API tokens + freemium | 18-36 months |
+| 14 | **Methodology-as-Product Consulting** | Researchers, R&D teams, biology / chemistry / economics labs | Engagement: €10K-€100K | 12-24 months |
 
 ### 4.2 Product Details
 
@@ -301,6 +340,205 @@ Full specification: `docs/THE_ECONOMY_IS_BOUNDED_PAPER.md`
   detection — all competitors use statistical correlation or sentiment
   analysis. This is structural, not statistical.
 - **Revenue potential Year 2:** €200K-€1M (5-20 institutional clients)
+
+#### Product 13: Figure-Agent Class (Britannica-as-agents)
+
+A new product surface filed in May 2026 (per `docs/AGENT_ROSTER.md`
+§2.12): named-entity AI agents trained on a single figure's
+*primary* corpus (notebooks, patents, letters, speeches), with
+the cite library cross-checking every claim, the solace chain
+stamping every response, and the figure's documented voice as
+the agent's voice.
+
+**The product analogy**: *Encyclopaedia Britannica as agents for
+a modern world*. Britannica was passive (look up an entry; read
+what someone else wrote). The figure-agent class is **agentic** —
+open the entry, talk to the figure in their documented voice,
+ask them about their domain, get source-anchored responses with
+chain-stamped provenance. **Thousands of entities; each its own
+bounded specialist; each its own voice; same |ΔS|<1 discipline**.
+
+The class scales naturally to:
+
+- **Historical figures** (Edison, Tesla, Jefferson, Mendel,
+  Ramanujan, Faraday) — public-domain corpora; no consent
+  issue
+- **Living public figures with consent** — politicians, public
+  intellectuals, scientists; the figure can author their own
+  agent (full editorial control) or refuse (right of refusal,
+  chain-stamped as registered absence)
+- **Documented specialists** — master craftsmen, senior
+  professionals, anyone with verifiable public corpus
+- **Cross-figure dialogue mode** — Edison-agent + Tesla-agent
+  on the AC/DC current war; Hamilton + Jefferson + Madison on
+  federalism — bounded by each figure's documented record;
+  silences flagged
+
+**Revenue model**: API tokens for direct queries + freemium
+consumer access + enterprise licensing. Per-query stamp costs
+~bounded; chain growth linear in volume. Federated chain
+infrastructure at scale (Git-style).
+
+**Anchored**: per `docs/AGENT_ROSTER.md` §2.12 (~600 lines of
+architectural specification covering scope, consent UX,
+temporal-consent threshold, dual-use mitigations,
+solace-chain authentication, post-death updating, multi-agent
+dialogue, jurisdictional handling).
+
+**Year 3-5 revenue potential**: highly speculative but
+structurally interesting — Encyclopaedia Britannica's print +
+digital revenue at peak was ~$650M/year; a Britannica-as-agents
+product surface with an order-of-magnitude richer interaction
+model has corresponding TAM. Conservative pre-launch: €1M-€10M
+year 3 from beta API + select enterprise pilots.
+
+#### Product 14: Methodology-as-Product Consulting
+
+Per `docs/BRT_AS_RESEARCH_METHODOLOGY.md`: the framework's
+methodology — truth library + cite library + orchestrator + LLM
+workflow + integrity chain + three-gate hedge discipline — is
+**reusable across any structured-data field**, independent of
+BRT's specific physics correctness.
+
+The genesis-prompt compression technique (per
+`docs/THE_GENESIS_PROMPT.md`) applied to physics produced the
+64-constant truth library. The same technique applied to
+chemistry / biology / economics / ecology / sociology produces
+**domain-specific truth libraries** that researchers can use
+with their own LLM in workflow to find structural connections
+in their own data at the framework's empirical
+discovery-rate floor (minutes-to-hours per structural connection
+per `docs/WORK_VOLUME_SINCE_FIRST_COMMIT.md`).
+
+**The consulting offering**:
+
+- **Compression engagement**: apply the genesis-prompt
+  methodology to a client's domain corpus → produce a
+  domain-specific truth library + cite library + status-tagged
+  claims registry. Engagement: €10K-€50K depending on domain
+  scope.
+- **Methodology deployment**: install the orchestrator + LLM
+  workflow + verification chain at the client's site →
+  client researchers use the methodology with their own data.
+  Engagement: €50K-€100K + retainer.
+- **Cross-substrate review**: the BRT method (Grok adversarial
+  for math; Gemini deep-research for observational; Copilot
+  editorial) applied to client manuscripts / research notes.
+  Engagement: €5K-€20K per chapter / per work.
+- **Closure threshold**: per `docs/OPEN_THREADS.md` #19, ≥3
+  distinct non-physics deployments with discovery-rate floor
+  matching BRT's empirical floor; closure validates the
+  cross-domain claim and unlocks broader market.
+
+**Anchored**: `docs/BRT_AS_RESEARCH_METHODOLOGY.md`,
+`docs/THE_GENESIS_PROMPT.md`,
+`docs/WORK_VOLUME_SINCE_FIRST_COMMIT.md`,
+`docs/OPEN_THREADS.md` #19.
+
+**Year 1-2 revenue**: €30K-€200K from 1-3 pilot deployments
+with academic / R&D partners; structurally important because
+positive deployment closures validate the
+methodology-survives-the-framework claim and unlock the
+cross-domain expansion.
+
+---
+
+## 4a. Bounded Cost Economics — the structural moat
+
+Filed 2026-05-10 per `docs/AGENT_ROSTER.md` §7. The framework's
+central rule (\|ΔS\|<1) translates directly into a sustainable
+economic model that frontier-LLM scaling cannot match.
+
+### 4a.1 The frontier-LLM cost curve
+
+Standard frontier-LLM scaling:
+
+- More capability ⇒ larger model ⇒ exponential compute requirement
+- Pursuit of P=1 (perfect output, no hallucination, complete
+  knowledge) requires arbitrarily large training + inference
+- "Manhattan-sized data centre" is the asymptote: diminishing
+  logarithmic returns on exponential cost
+- Per-query cost grows superlinearly as the model grows
+- Adding one capability can degrade others (catastrophic
+  forgetting, domain interference)
+
+### 4a.2 The BI fleet cost curve
+
+Bounded Intelligence scaling:
+
+- Each agent is a 659M fine-tuned domain module (~1.3 GB fp16)
+- Base 659M geometric core is shared across all agents (trained
+  once, anchored)
+- Adding a new skill = extract corpus + fine-tune one module +
+  add to dynamic-loading registry
+- **Per-skill cost is bounded**; total cost is **linear in
+  number of skills**, not exponential in claimed capability
+- Existing skills don't degrade when new ones are added
+  (dimensional isolation per AGENT_ROSTER §3.1 Module
+  Architecture)
+- Inference cost: load one module (~1.3 GB), run tribunal,
+  unload — **peak VRAM ~3.2 GB** regardless of how many agents
+  in the fleet
+
+### 4a.3 The business-plan structural shape
+
+| Property | Frontier LLM | BI fleet |
+|---|---|---|
+| Adding new skill | Retrain entire base; risk degrading existing | Fine-tune one 659M module |
+| Training cost scaling | Exponential in capability | Linear in number of skills |
+| Inference cost per query | Grows with base model size | Bounded ~3.2 GB peak |
+| Hardware | Manhattan-scale data centre at limit | Consumer (4080 Super) / prosumer (DGX Spark) / edge (BiPi) |
+| Cross-domain interference | Catastrophic forgetting | Dimensional isolation |
+| Knowledge updating | Retrain (expensive) | Replace one module (cheap) |
+| New product = new skill | Significant retraining | Drop-in fine-tuned module |
+
+**Each new product launches under the same per-skill cost
+envelope.** Mandela ships, then Justin Case, then Warren, then
+Darwin, then 50 historical-figure agents, then 100 specialist
+agents — each at the same bounded cost per addition. Revenue
+grows linearly per agent; cost grows linearly per agent;
+**unit economics are bounded by construction**, not by hope of
+future efficiency gains.
+
+### 4a.4 The structural argument for sustainability
+
+For domains where **agentic specialisation matters more than
+P=1 capability across all domains simultaneously**, BI's
+per-skill cost structure is structurally cheaper, more
+sustainable, and more auditable than frontier-LLM equivalents:
+
+- Legal advice (Justin Case) doesn't need to also be financial
+  advice (Warren); each is a bounded specialist
+- Public-sector deployment (open-source code; members of the
+  public running scripts) costs near-zero compute marginally
+- Enterprise deployment (large firms running agentic tool
+  chains) costs bounded per-skill licensing + training
+- Compute + power footprint of the fleet at production scale
+  is **orders of magnitude below the frontier-LLM equivalent**
+  for the same per-domain capability
+
+This is the framework's central rule (\|ΔS\|<1) doing its work
+at the deployment layer:
+
+> *Don't try to reach P=1 in capability — that's exponential
+> cost with logarithmic return. Stay at 15/16 in each bounded
+> domain; add new domains linearly; let the agents compose
+> through the coordinator + tribunal architecture; the human
+> is the 1/16 that closes the loop. Total cost: linear in
+> skills. Total capability: bounded but adequate. Total
+> sustainability: consumer-hardware feasible.*
+
+### 4a.5 Implication for funding asks
+
+Solace does not need data-centre-scale capex. The base 659M
+model is trained once (one DGX Spark double-stack lease,
+~£300/month, per `docs/HARDWARE_DGX_SPARK.md`). Each new agent
+is a fine-tune that runs on the same hardware in hours, not
+weeks. Revenue per agent (per product) covers the agent's
+marginal cost rapidly. **Solace's funding ask is a small
+fraction of what a frontier-LLM startup needs to demonstrate
+the same per-domain capability** — because the framework's
+discipline replaces compute with structural specialisation.
 
 ---
 
@@ -500,7 +738,24 @@ high-value B2B revenue streams that fund everything else.
 3. **Education crisis** accelerating — 2.7B underserved, pandemic set back a generation
 4. **Asylum crisis** ongoing — 100M+ displaced people, evidence systems failing
 5. **AI safety debate** at peak — governments, media, public all asking "how do we make AI safe?"
-6. **The answer exists.** It's in a git repo. It runs in 2 seconds. It needs a company to deploy it.
+6. **Methodology contribution validated**: per
+   `docs/BRT_AS_RESEARCH_METHODOLOGY.md` and
+   `docs/THE_GENESIS_PROMPT.md`, the framework's compression
+   methodology + LLM workflow + integrity chain is reusable
+   across structured-data fields independent of BRT's specific
+   physics correctness. Even if every BRT physics claim turns
+   out to be wrong, the methodology survives. Two independent
+   products (the framework + the methodology) means two
+   independent revenue streams with two independent failure
+   modes — structural insurance against any single risk.
+7. **Bounded cost economics is the moat** (per §4a above):
+   while frontier-LLM startups raise hundreds of millions to
+   compete on capability, Solace's per-skill cost structure
+   makes a comparable product line achievable on a fraction of
+   the capex. The framework's central rule (|ΔS|<1) replaces
+   compute with structural specialisation.
+8. **The answer exists.** It's in a git repo. It runs in 2
+   seconds. It needs a company to deploy it.
 
 ---
 
@@ -524,6 +779,40 @@ compute for model training. The repo is the portfolio — clone, run, verify.
 
 ---
 
-*Solace GMBH. One equation. Nine products. One founder.*
-*The geometry that derives the Weinberg angle also derives the business plan.*
+*Solace GMBH. One equation. Fourteen product lines. Eleven named
+agents. One methodology, transferable across domains. One
+founder. One bounded-oscillator identity (|ΔS|<1) operating at
+every layer — math, methodology, deployment, consent, discourse,
+jurisdiction, and economics.*
+
+*The geometry that derives the Weinberg angle also derives the
+business plan: linear-in-skills, not exponential-in-capability;
+no Manhattan needed; consumer hardware feasible; bounded cost
+per skill added; methodology survives the framework.*
+
 *15/16. The 1/16 is the customer.*
+
+---
+
+*Revised May 2026. Counts updated to current repo state
+(~313 gap scripts; 2800+ verified tests; 64 cross-verified
+constants — 59 anchored sub-percent + 7 awaiting). Joint-
+probability framings retracted per
+`books/book3/final/amendments.md` §1; the framework reports
+counts of agreements, not products of fractional deviations.
+The retraction infrastructure is the credibility signal that
+distinguishes this work from independent research that
+overclaims and dies. The math survives the hedge; the framing
+needed one in the first place.*
+
+*New product lines (§4 #13 + #14) and the bounded cost
+economics section (§4a) capture the May 2026 architectural
+completions per `docs/AGENT_ROSTER.md` §2.12 (figure-agent
+class, Britannica-as-agents, bullshit-o-meter,
+identify-and-warn, per-jurisdiction handling, stacked
+multi-verification) and §7 (linear-in-skills cost economics).
+The methodology-as-product offering (§4 #14) captures
+the framework's central insight that the rails outlast the
+framework: even if BRT's physics is wrong, the methodology
+remains valuable for any researcher in any structured-data
+field.*
