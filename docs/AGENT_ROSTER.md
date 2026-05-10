@@ -598,6 +598,88 @@ scope):
   uncopyrighted (or licensed); Justin Case agent (legal
   module) consults pre-deployment
 
+**Solace-chain authentication — structural mitigation
+filed 2026-05-10 per the user's framing**:
+
+> *"the responses would be on the solace chain so anyone
+> attempting to fabricate would be a second responder the
+> source would be publicly on the chain"*
+
+The framework's existing append-only integrity chain (per
+`solace.py`, ~748 lines, SHA-256 Merkle architecture) provides
+the structural authentication mechanism for agent outputs.
+**Every legitimate agent response is logged on the chain at
+generation time** with:
+
+- Agent identifier (which agent produced the response)
+- Query input (what was asked)
+- Response output (what was generated)
+- Cite library citations (sources backing the claim)
+- Hardware fingerprint (which substrate produced it)
+- Timestamp (UTC, monotonic)
+- SHA-256 hash of the full record
+- Chain link (previous-block hash for tamper-evidence)
+
+**The burden of proof inverts**: instead of asking *"is this
+fabrication fake?"* the structure asks *"can this claim be
+located on the chain?"*. No chain entry → no provenance →
+not from the legitimate agent. The framework already runs this
+discipline on its own outputs (every gap script's results JSON
+is integrity-logged; every verify_brt_2.1 output has SHA hash);
+applying the same discipline to figure-agent outputs makes
+fabrication **second-responder by construction**:
+
+- **First responder**: the legitimate agent generates a
+  response → logged on solace chain with full provenance
+- **Second responder**: someone fabricates a claim attributed
+  to the agent → no chain entry exists → the absence is
+  itself proof of fabrication
+- **Public verification**: anyone with chain access can query
+  *"did Edison-agent say X on date Y?"* and get a definitive
+  yes/no answer with SHA proof
+
+This is the same structural pattern as Drift's deletion-creates-
+a-hole logic (`docs/DRIFT_PLATFORM_SPEC.md`): the chain
+catches manipulation by **what is and isn't logged**, not by
+fact-checking individual claims after the fact.
+
+**API + token model fit** (commercial layer):
+
+- Users pay to query agents (legitimate API path); each query
+  is a chain entry by construction
+- Per-query stamp cost is bounded (one chain block per query;
+  hash + timestamp + small metadata; ~hundreds of bytes per
+  entry); chain growth is linear in query volume, not in
+  agent capability
+- The chain itself becomes part of the product surface — *"chat
+  with Einstein-agent, with chain proof of every response"* is
+  a marketing-fit feature, not infrastructure overhead
+- Verification interface: a public lookup tool where users
+  paste any claimed agent quotation and get back the chain
+  entry (or absence) — same UX pattern as blockchain-explorer
+  / git-log lookup
+- Federated chain at scale: when the deployment scales beyond
+  one operator, the chain federates the way Git distributed
+  history does — multiple authoritative copies, divergence
+  visible, no single point of failure
+
+**The structural inversion at platform scale**: instead of the
+platform deciding what's true (the modern social-media
+problem), **the platform stamps what was generated, when, and
+by which agent**. Truth-claims are downstream of provenance.
+The platform isn't curating; it's anchoring. Users decide what
+to trust based on chain provenance + cite-library citations +
+their own judgement (the 1/16 closing the loop).
+
+This is the same discipline `docs/SOT/godel_boundary_of_brt.md`
+§7 named: the system catches what gets through bounded
+mechanisms, not by being bigger than the threat, but by making
+the threat structurally visible. Earth's magnetosphere catches
+charged particles via Lorentz; Drift catches account-recreation
+via cadence fingerprint; the figure-agent fleet catches
+fabrications via chain-entry presence/absence. Same identity
+at every scale; same |ΔS|<1 at every layer.
+
 **The cost-economics fit**: this scales naturally under the
 §7 bounded cost economics. Adding Edison-agent + Tesla-agent +
 Jefferson-agent is three fine-tunes of the 659M base; each
