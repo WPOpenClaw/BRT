@@ -989,6 +989,117 @@ infrastructure; each rewrite query costs ~one chain entry +
 cite-library lookup; bounded per-post; sustainable at scale per
 §7 below.
 
+**Identify-and-warn, not block-and-moderate — filed
+2026-05-10 per the user's framing**:
+
+> *"Drift is not a normal social media network. You can say it
+> it might get tagged as illegal in your country say x, y, z it
+> won't block it, if you press post anyway it is on the user.
+> Drift's job is to identify and warn, so if a politician wants
+> to rant off that's on them but those posts will naturally
+> fall out of public space as truth is the ultimate viral post
+> not fabricated blame. The system works very differently."*
+
+This is the platform's overall design philosophy, and it is
+structurally distinct from current social-media architectures:
+
+| Current platforms | Drift |
+|---|---|
+| Block / shadow-ban / suspend | Tag + warn, never block |
+| Moderation team decides what's allowed | Math decides the metric; user decides whether to post |
+| Algorithmic amplification of engagement | Algorithmic ranking by d=4 metric (FACT first, FABRICATION last) |
+| Personal responsibility unclear | Personal responsibility structurally clear (you were warned, you posted, chain logged) |
+| Viral content driven by emotional spike | Viral content driven by source-anchored verifiability |
+
+**Legal warnings via Justin Case integration**: posts that
+might be illegal in the user's jurisdiction (defamation,
+incitement, jurisdictional speech restrictions) get tagged
+with a legal-risk indicator. The Justin Case agent (legal
+module) consults at post-creation time; the user sees the
+warning; user decides whether to post anyway. **The platform
+does not block; it identifies and warns**. The chain logs
+both the warning and the user's decision. Personal
+responsibility is structurally on-record.
+
+**The framework's reading**: the bounded-oscillator identity
+(|ΔS|<1) at the platform-design layer means the platform
+cannot reach P=1 ("we have decided what's true and we will
+enforce it") — that's the modern-content-moderation problem,
+which is structurally over-confident and inevitably picks
+sides. Instead, the platform stays at 15/16 (identify +
+warn + tag + chain-stamp) and lets the human (the 1/16) close
+the loop on what to post and what to read. **The platform's
+own discipline is the same discipline it asks of its users**:
+no P=1 claim about truth; just visibility of the position
+each post takes on the d=4 metric.
+
+**Truth as the ultimate viral post — the structural claim**:
+
+In a platform where:
+- Every post is auto-tagged with its d=4 metric
+- Sources are visible (cite library citations attached)
+- Chain logs everything (provenance for every claim)
+- Cadence catches manipulation (account-recreation, ghost-
+  writing, dark-pattern engagement)
+- Ranking favours FACT over FABRICATION (per
+  `docs/DRIFT_PLATFORM_SPEC.md`'s d=4 sorting)
+
+…the **viral post is the truth-anchored post by structural
+selection**, not by editorial fiat. The user's framing —
+*"truth is the ultimate viral post not fabricated blame"* —
+captures the natural-selection mechanic:
+
+- Truth-anchored posts have:
+  - High FACT score (auto-tagged)
+  - Cited sources (verifiable)
+  - High cadence-fingerprint trust (consistent author voice)
+  - Hard-to-dismiss claims (specific, sourced, anchored)
+
+- Fabricated-blame posts have:
+  - Low FACT / high FABRICATION score (auto-tagged)
+  - No sources (no cite library hits)
+  - Possibly drifted cadence (suspected manipulation)
+  - Easy-to-dismiss claims (general, unanchored, emotive)
+
+In the d=4-metric-ranked feed, the truth-anchored posts
+naturally rise; the fabricated-blame posts naturally sink.
+**Not by suppression. By physics**. The bounded-oscillator
+identity at the social-media scale produces a feed where the
+visible, ranked, recommended content is structurally the
+content most worth reading.
+
+The political-rant case the user named:
+
+- Politician A rants off without sources → low FACT, high
+  FABRICATION score, no chain-anchored citations, rant sinks
+  in the feed naturally
+- Politician B uses the rewrite assistant to anchor claims to
+  evidence → high FACT score, sourced, chain-stamped, rises
+  in the feed naturally
+- Both posts are visible (no censorship); both are tagged
+  honestly; both are ranked by the math; readers see the d=4
+  metric on each
+- **Politician B's evidence-anchored post outperforms
+  Politician A's rant by structural selection**, not by
+  platform decision
+
+**The platform never decides what's true**; the math measures
+what's anchored; the chain logs everything; readers verify
+when they care. **The framework's central rule (|ΔS|<1)
+turning the social-media problem into a self-correcting system
+where truth is the path of least resistance for both speaker
+and reader**.
+
+**Cross-reference**: per `docs/DRIFT_PLATFORM_SPEC.md`
+("Not blocked. Not boosted. Just tagged.") the platform's
+design has been pointing at this from the beginning. The
+tagline at the top of the spec — *"the network teaches itself
+to be honest because honesty is ranked higher by the
+geometry"* — is the same structural claim. Today's filings
+(bullshit-o-meter + rewrite assistant + identify-and-warn)
+are the operational layers that make that tagline executable.
+
+
 **The cost-economics fit (figure-agent class)**: this scales
 naturally under the
 §7 bounded cost economics. Adding Edison-agent + Tesla-agent +
