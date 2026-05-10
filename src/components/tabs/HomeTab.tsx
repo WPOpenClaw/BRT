@@ -63,6 +63,26 @@ export default function HomeTab() {
               Core Identity: &Delta;S = tanh(&sigma;), |&Delta;S| &lt; 1 &mdash; one axiom, one function, all of physics.
             </p>
           </div>
+          <div className="mt-4 rounded-lg border border-emerald-800/50 bg-emerald-950/30 p-4">
+            <p className="text-sm font-semibold text-emerald-300 mb-2">May 2026 highlights</p>
+            <ul className="text-xs text-slate-300 space-y-1 leading-relaxed list-disc pl-5">
+              <li>
+                <span className="font-semibold text-emerald-200">CMB Cold Spot DERIVED:</span> (2&#x1d48;&minus;1)/d_carrier = 15/2 &rarr; &minus;150 &mu;K (gap237, 12/12). Amplitude (4/3)&#x2075;&#x141;&sup2; = 32&radic;3/27 &asymp; 2.053&times; from PG(2, F&sub3;) cell-ratio (gap243).
+              </li>
+              <li>
+                <span className="font-semibold text-emerald-200">JADES DR5 GOODS-S:</span> +45.8% more z &gt; 7 galaxies than GOODS-N on the area-independent fraction test (+30&sigma;, gap239); peak at z=8&ndash;9; lifecycle confirmed (gap240).
+              </li>
+              <li>
+                <span className="font-semibold text-emerald-200">d=2 carrier triplet theorem:</span> structural theorem of the dimension tower [2, 4, 7, 11]; 12/12 PASS, FALSIF=0, 416 hits across 305 scripts (gap245, May 4 2026).
+              </li>
+              <li>
+                <span className="font-semibold text-emerald-200">EPRL vertex norm + Immirzi &gamma;:</span> 101/24 = 4 + 5/24 = d + (d+1)/d! reproduced from PG(2, F&sub3;) without &gamma; at &lt; 10 ppm vs sl2cfoam-next (gap117, gap200 21/21 PASS hardware-stamped reproducibility log).
+              </li>
+              <li>
+                <span className="font-semibold text-emerald-200">Methodology contribution:</span> truth library (64 cross-verified constants; 59 anchored sub-percent + 7 awaiting), orchestrator + LLM workflow, integrity chain. Reusable across structured-data fields independent of BRT&apos;s specific physics correctness.
+              </li>
+            </ul>
+          </div>
         </CardContent>
       </Card>
 

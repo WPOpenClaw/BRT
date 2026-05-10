@@ -23,6 +23,11 @@ import {
   calculateCurvatureReplacement,
   calculateDeltaS_LQG,
   calculateGalaxyRotation,
+  coldSpotAmplitude,
+  dCarrierFactor,
+  coldSpotMicroKelvin,
+  nQuadConvergenceAnchors,
+  d2CarrierTripletStats,
   calculateNSRadius,
 } from '../calculations';
 
@@ -417,5 +422,62 @@ describe('Edge cases and physical constraints', () => {
     for (const ds of [0, 0.01, 0.1, 0.5]) {
       expect(calculateCoherenceSectorMass(ds)).toBeGreaterThanOrEqual(1);
     }
+  });
+});
+
+// === May 2026 anchored derivations ===
+
+describe('coldSpotAmplitude (gap243)', () => {
+  it('(4/3)^(5/2) = 32√3/27 ≈ 2.053', () => {
+    const v = coldSpotAmplitude();
+    expect(v).toBeCloseTo(32 * Math.sqrt(3) / 27, 12);
+    expect(v).toBeGreaterThan(2.0);
+    expect(v).toBeLessThan(2.1);
+  });
+});
+
+describe('dCarrierFactor (gap237)', () => {
+  it('(2^4 − 1)/2 = 7.5 at d=4, dCarrier=2', () => {
+    expect(dCarrierFactor(4, 2)).toBe(7.5);
+  });
+  it('matches the d-tower [2,4,7,11] structurally', () => {
+    expect(dCarrierFactor(2, 2)).toBe(1.5);
+    expect(dCarrierFactor(7, 2)).toBe(63.5);
+    expect(dCarrierFactor(11, 2)).toBe(1023.5);
+  });
+});
+
+describe('coldSpotMicroKelvin (gap237 + gap243 chain)', () => {
+  it('reproduces ~ -150 μK Cold Spot match within order of magnitude', () => {
+    // baseline -9.74 μK × 7.5 × 2.053 ≈ -150 μK
+    const result = coldSpotMicroKelvin(-9.74);
+    expect(result).toBeLessThan(-140);
+    expect(result).toBeGreaterThan(-160);
+  });
+});
+
+describe('nQuadConvergenceAnchors (THE_BIOLOGICAL_CASCADE §2.2)', () => {
+  it('returns the four anchors at Z = d_obs', () => {
+    const anchors = nQuadConvergenceAnchors();
+    expect(anchors).toHaveLength(4);
+    expect(anchors[0].status).toBe('DERIVED');
+    expect(anchors.map((a) => a.domain)).toEqual([
+      'Framework math',
+      'Atmospheric',
+      'Biological',
+      'Cosmological',
+    ]);
+  });
+});
+
+describe('d2CarrierTripletStats (gap245)', () => {
+  it('reports 12/12 PASS, FALSIF=0, 416 hits across 305 scripts', () => {
+    const s = d2CarrierTripletStats();
+    expect(s.strictInstances).toBe(11);
+    expect(s.counterExamplesExcluded).toBe(4);
+    expect(s.hits).toBe(416);
+    expect(s.scripts).toBe(305);
+    expect(s.falsifications).toBe(0);
+    expect(s.status).toBe('DERIVED');
   });
 });

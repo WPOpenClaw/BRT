@@ -290,6 +290,59 @@ export default function FalsificationTab() {
         </CardContent>
       </Card>
 
+      {/* gap200 Gozzini reproducibility log (May 2026) */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3">
+            <CardTitle className="text-base">sl2cfoam-next reproducibility log</CardTitle>
+            <Badge variant="outline" className="text-emerald-400 border-emerald-500">gap200</Badge>
+            <Badge variant="outline" className="text-emerald-300 border-emerald-700">21/21 PASS</Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Hardware-stamped reproducibility log built for Francesco Gozzini (creator of sl2cfoam-next,
+            Class. Quant. Grav. 38 (2021) 225010). Real sl2cfoam-next runs on local hardware
+            (RTX 4080 Super, &gamma;_Meissner = 0.237532957 input, March 2026 logs in
+            <code className="font-mono text-xs text-slate-400"> public/results/sl2cfoam_geometric/</code>)
+            measured V(sat)/V(0) = 4.2083 at j=1.0. The geometric foam (gap117, 40/40 PASS)
+            reproduces the same vertex norm from PG(2, F&sub3;) without &gamma; as a free parameter at
+            &lt; 10 ppm geometric agreement.
+          </p>
+          <div className="mt-3 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+            <div className="rounded border border-emerald-700/50 bg-emerald-950/30 p-3">
+              <div className="text-slate-400">Vertex norm match</div>
+              <div className="font-mono text-emerald-200">7.6 ppm</div>
+              <div className="text-slate-500">vs sl2cfoam-next</div>
+            </div>
+            <div className="rounded border border-emerald-700/50 bg-emerald-950/30 p-3">
+              <div className="text-slate-400">Speedup</div>
+              <div className="font-mono text-emerald-200">48,505&times;</div>
+              <div className="text-slate-500">10 s &rarr; 0.21 ms</div>
+            </div>
+            <div className="rounded border border-emerald-700/50 bg-emerald-950/30 p-3">
+              <div className="text-slate-400">Memory compression</div>
+              <div className="font-mono text-emerald-200">284,812&times;</div>
+              <div className="text-slate-500">~4 GB &rarr; 14.7 KB</div>
+            </div>
+            <div className="rounded border border-indigo-700/50 bg-indigo-950/30 p-3">
+              <div className="text-slate-400">Free parameters</div>
+              <div className="font-mono text-indigo-200">0</div>
+              <div className="text-slate-500">vs 1 (Immirzi &gamma;)</div>
+            </div>
+          </div>
+          <p className="text-xs text-slate-500 mt-3">
+            Provenance is <span className="text-slate-300 italic">measure-then-compress</span>, not predict-then-validate.
+            Of the original PG(2, F&sub3;) predictions: K_j(1.0) &asymp; 6 was CONFIRMED at 0.198%; the predicted
+            1/24 gap was SUPERSEDED BY DISCOVERY (5/24 emerged from the sl2cfoam-next measurement);
+            j&#x2080; = 1 was NOT CONFIRMED (measured 0.5); parity selection was FALSIFIED. The geometric foam
+            absorbs these results rather than demanding they confirm priors. The Immirzi parameter &gamma; is
+            STRUCTURALLY ELIMINATED &mdash; once 101/24 is geometrically derived, &gamma; has no role left to play
+            (gap180 &sect;C1 38/38 PASS, gap181 48/48 PASS).
+          </p>
+        </CardContent>
+      </Card>
+
       {/* How to Run */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
@@ -303,6 +356,8 @@ export default function FalsificationTab() {
             <p className="text-green-400">python test_falsification.py --quick</p>
             <p className="text-slate-400 mt-3"># Full three-layer verification</p>
             <p className="text-green-400">python scripts/verify_symbolic_integrity.py</p>
+            <p className="text-slate-400 mt-3"># gap200 Gozzini reproducibility (~3s)</p>
+            <p className="text-green-400">python gap200_gozzini_sl2cfoam_verification.py</p>
           </div>
         </CardContent>
       </Card>

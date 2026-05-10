@@ -254,6 +254,33 @@ export default function CosmologyTab() {
               </p>
             </div>
           </div>
+          {/* May 2026 cosmology additions: gap227 / gap228 / gap244 / Cold Spot chain */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div className="rounded border border-emerald-700/50 bg-emerald-950/30 p-3">
+              <div className="flex items-center gap-2 mb-1">
+                <Badge variant="outline" className="text-emerald-300 border-emerald-500">gap228</Badge>
+                <span className="text-slate-200 font-medium">A_s (primordial)</span>
+              </div>
+              <div className="font-mono text-emerald-200">A_s = q&sup2; / (d &times; 2&sup3;&#8304;)</div>
+              <div className="text-slate-400">2.101&times;10&#8315;&#8313; vs Planck &mdash; 0.22%</div>
+            </div>
+            <div className="rounded border border-emerald-700/50 bg-emerald-950/30 p-3">
+              <div className="flex items-center gap-2 mb-1">
+                <Badge variant="outline" className="text-emerald-300 border-emerald-500">gap227</Badge>
+                <span className="text-slate-200 font-medium">CMB power spectrum</span>
+              </div>
+              <div className="font-mono text-emerald-200">&chi;&sup2;/dof = 0.06</div>
+              <div className="text-slate-400">All 5 acoustic peaks vs Planck PR3</div>
+            </div>
+            <div className="rounded border border-indigo-700/50 bg-indigo-950/30 p-3">
+              <div className="flex items-center gap-2 mb-1">
+                <Badge variant="outline" className="text-indigo-300 border-indigo-500">gap237 / 243</Badge>
+                <span className="text-slate-200 font-medium">CMB Cold Spot</span>
+              </div>
+              <div className="font-mono text-indigo-200">(2&#x1d48;&minus;1)/d_carrier &middot; (4/3)&#8309;&#x141;&sup2; &asymp; &minus;150 &mu;K</div>
+              <div className="text-slate-400">DERIVED amplitude; see Cold Spot tab</div>
+            </div>
+          </div>
         </CardContent>
       </Card>
 
