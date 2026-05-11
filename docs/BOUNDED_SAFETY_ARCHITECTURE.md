@@ -137,6 +137,32 @@ process is part of the architecture
 (`DRIFT_BOUNDED_TOKEN_ECONOMY.md` §6); the chain
 documents every classification for retrospective audit.
 
+**Composition with defense-in-depth (2026-05-11 update)**.
+Layer 3's bounded BI classifier is the **deep-discipline
+tier** of a three-tier defense-in-depth architecture
+(`docs/SOLACE_DEPLOYMENT_PATH_AND_DEV_FALLBACK.md` §0):
+
+- **Tier 1 — RLHF wide-scope first-line detector** (Claude
+  / GPT-4o / Gemini / etc. used as wide-net first-pass
+  detectors that flag broad pattern space; report as
+  liability-surface to user, not as gatekeeper)
+- **Tier 2 — Bounded BI deep-discipline verification**
+  (this Layer 3; mathematical bounded confidence; reasoning
+  surfaceable; domain-specific; chain-anchored)
+- **Tier 3 — Silent-treatment for absolute-extreme
+  requests** (no engagement; no information leak; no
+  refinement feedback; no grievance surface)
+
+The three tiers compose: wide → deep → silent. No single
+point of failure; user-agency preserved at every tier;
+each tier handles what its strengths suit. The defense-
+in-depth architecture is **permanent**, not a transitional
+pattern that goes away when bounded BI deploys at full
+scale — RLHF wide-scope first-line is always valuable
+(especially for unfamiliar attack patterns); silent-
+treatment for absolute-extremes is always valuable
+(prevents information-leak / refinement-loop attacks).
+
 ### Layer 4 — Geometric fingerprint via cadence
 
 **What it does (proposed)**: A user's typing rhythm,
