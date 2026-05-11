@@ -52,8 +52,11 @@ tier. The matrix:
 | **Reading / scrolling / engaging passively** | Free | Trust-panel context surfaces; no cost |
 | **Following / unfollowing** | Free | Yes |
 | **Sharing / re-sharing** | Free for honest-factual content; cost climbs with classification of shared item | Yes |
-| **Creating a new post** | Cost per classification (§2.2 table) | Yes |
-| **Long-form post** | Length factor + classification | Yes |
+| **Creating a new post (public)** | Cost per classification (§2.2 table) | Yes |
+| **Creating a new post (friends-only)** | ~0.5x public cost | Yes |
+| **Creating a new post (specific-friends)** | ~0.3x public cost | Yes |
+| **Creating a new post (private — notes, drafts, calendar, journal)** | ~0.1x public cost (chain-anchoring + classification infrastructure cost only) | Yes |
+| **Long-form post** | Length factor + classification (privacy multiplier applies) | Yes |
 | **Boost / amplification** | Cost per reach tier (§11a.1) | Yes |
 | **Direct messages** | Free between friends; classification-cost above a daily threshold per recipient | Yes (DM-level BI classification) |
 | **Marketplace engagement** (professional services, biIP filing, etc.) | 1% unified Drift transaction fee in biCoin equivalent | Yes |

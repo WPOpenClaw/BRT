@@ -490,7 +490,17 @@ The avatar's role evolves over the user's tenure on Drift:
 - **Month 6 — Conversational companion**: user talks to
   avatar conversationally — quick questions, sanity-checks,
   "how would I phrase this?", "what's my pattern on topic
-  X?". Voice interaction becomes primary.
+  X?". Voice interaction becomes primary. **Chain-as-
+  memory recall surfaces here** — the user can ask *"what
+  appointment did I have last December?"*, *"pull up my
+  song from last summer"*, *"what was the chain certificate
+  for my brand registration?"*; the avatar queries the
+  user's chain segment (private + public posts; biIP
+  entries; marketplace history; everything anchored) and
+  returns the answer. The "calendar isn't an app, it's
+  already built in" insight made operational. See
+  `docs/DRIFT_PRIVATE_POSTS_AND_PERSONAL_MEMORY.md` §6 for
+  the full memory-interface flow.
 - **Month 12 — Personal assistant**: avatar handles
   scheduling adjacent to Drift conversations, drafts
   responses for the user's approval, summarises threads,
