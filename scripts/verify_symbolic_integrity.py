@@ -256,24 +256,31 @@ check(f"Overall pass rate ({total_passed}/{total_tests} = {100*total_passed/tota
       total_passed / total_tests >= 0.95 if total_tests > 0 else False,
       "below 95% threshold")
 
-# ── 9. Hedge detection ──
-print("\n=== 9. Hedge Detection ===")
-hedge_script = REPO / "scripts" / "verify_no_hedging.py"
-if hedge_script.exists():
-    import subprocess
-    result = subprocess.run(
-        [sys.executable, str(hedge_script), "--geometric-only"],
-        capture_output=True, text=True, timeout=60,
-    )
-    hedge_errors = result.stdout.count("[ERROR]")
-    hedge_warnings = result.stdout.count("[WARN ")
-    check(f"No hedging in DERIVED scripts ({hedge_errors} errors, {hedge_warnings} warnings)",
-          hedge_errors == 0,
-          f"{hedge_errors} hedging violations found — run: python scripts/verify_no_hedging.py --fix")
-    if hedge_errors == 0 and hedge_warnings > 0:
-        print(f"  [INFO] {hedge_warnings} soft warnings (non-blocking)")
-else:
-    print("  [SKIP] verify_no_hedging.py not found")
+# ── Note on docs hedge discipline ──
+# Hedge discipline at the framing layer is a separate concern from
+# science integrity. The science gate (§1–§8 above) checks math,
+# code, derived-status flags, public/results JSONs, and test pass
+# rates — it does not depend on docs hedge state.
+#
+# Docs hedge discipline is enforced by independent scanners:
+#   - scripts/verify_no_hedging.py    (incremental + .hedge_verified state file)
+#   - scripts/verify_no_aggression.py (engagement-tone scan)
+#   - scripts/proofread_book.py       (per-book advisory; writes PROOFREAD_REPORT.md)
+#
+# Each runs separately and produces its own audit log at
+# logs/integrity/*.jsonl. Findings are treated as outstanding work
+# (virus-scanner pattern: scan, report, only re-scan on file change)
+# rather than as blocking science verification.
+#
+# Rationale: a hedging issue in a research note must not cause the
+# science verification chain to report FAILED, because anyone
+# cloning the repo to verify the science depends on this gate
+# being a science gate, not a docs gate. The two are connected
+# (both feed integrity logs) but structurally distinct.
+#
+# See .claude/rules/symbolic-integrity.md for the layer separation
+# (math / mechanism / framing) and CLAUDE.md for the project-level
+# rule that all three scanners run independently.
 
 # ── Summary ──
 print("\n" + "=" * 60)
