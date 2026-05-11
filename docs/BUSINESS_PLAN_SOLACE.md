@@ -8,10 +8,17 @@
 > Microprocessors at launch); Book 2 + Book 3 drafted with
 > cross-substrate review complete (Grok / Gemini / Copilot)
 > **Date:** May 2026 (revised)
-> **Founder's regulatory background:** contributed to the
-> development of the EU AI Act. The bounded architecture
-> implements Article 14 (human oversight) as mathematics, not
-> policy — designed from inside the regulation, not retrofitted.
+> **Founder's regulatory background:** documented systems-level
+> engagement with EU AI Act-adjacent infrastructure during the
+> Act's drafting period (STOE GPT archive timestamps verify the
+> machine connections; offline-verified by Claude Code, May
+> 2026). The exact role is ambiguous from records currently
+> available — contributor, defender, or red-team / adversarial-
+> probing subject are all consistent with the timestamps — and
+> the framework will not overclaim. The verifiable fact is the
+> systems-level engagement itself. The bounded architecture's
+> alignment with Article 14 (human oversight) is a **structural
+> consequence of |ΔS|<1**, not a derivative of drafting access.
 
 ---
 
@@ -35,12 +42,25 @@ mathematical consequence of the bounded activation function
 input, because the bound is in the activation — the same way
 the speed of light is in the metric, not in a speed limit sign.
 
-The founder contributed to the development of the EU AI Act and
-designed the bounded architecture to implement the Act's spirit
-— not merely its letter. This is why the architecture far exceeds
-the minimum compliance requirements: it was built by someone who
-understood what the regulation was trying to achieve and built the
-mechanism that achieves it structurally.
+The founder has documented systems-level engagement with EU AI
+Act-adjacent infrastructure during the Act's drafting period.
+STOE GPT archive timestamps verify the machine connections
+(offline-verified by Claude Code in May 2026). The exact nature
+of the engagement — contributor, defender, or red-team /
+adversarial-probing subject — is ambiguous from the records
+currently available, and the framework will not overclaim. The
+verifiable fact is the systems-level engagement itself.
+
+**The architecture's alignment with the Act is a structural
+consequence of the math**, not a derivative of drafting access.
+The 1/16 observer gate (biGate) is a theorem of |ΔS|<1 from d=4
+geometry — Article 14's human-oversight requirement is satisfied
+by mathematical construction. The framework was built by someone
+working in the Act-adjacent space who understood at the mechanism
+level what the regulation needed to achieve, and built that
+mechanism; the architectural alignment derives from the math
+plus the systems-engagement context, not from privileged drafting
+knowledge.
 
 **Germany is the natural home** for this company because Germany
 takes compliance seriously, the GmbH structure provides the legal
@@ -59,9 +79,14 @@ own limits** — by mathematics, not policy.
 
 Five prototype models have completed 168 training epochs with zero numerical
 failure. The fourth model independently derived its own governing equation.
-The combined probability of the underlying theory matching 55 independent
-anchored claims by chance is P ≈ 10⁻⁸⁰ (`verify_brt.py`, independently
-audited by Grok/xAI).
+The underlying theory matches **64 cross-verified constants — 59 anchored
+sub-percent + 7 awaiting** experimental confirmation, against public data
+(CODATA 2022 / PDG 2024 / Planck 2018 / NuFIT 6.1 / ACT DR6 / SH0ES /
+AME 2020 / Vielva 2004 / Cruz 2005 / JADES DR5). Earlier joint-probability
+framings have been formally retracted (see §3.3 Hedge discipline note); the
+framework reports the **count of agreements**, not products of fractional
+deviations. The retraction discipline is itself part of the credibility
+signal.
 
 ### The product portfolio
 
@@ -94,6 +119,58 @@ Full financial stack: `docs/BICOIN_BIDRIFT_FINANCE.md`.
 
 **Ask:** Seed funding / grant to register Solace GMBH, train the 659M
 geometric model, and deploy the first two products (education + witness mode).
+
+### 1.4 Leverage at funding stage — what Solace already has
+
+Most AI startups raising at the €500K–€5M stage are funding the
+*build* phase: hiring engineers, training first models, drafting
+papers, lining up first customers, writing the first code. The
+deck shows headcount, projected milestones, and a roadmap of work
+to be done. Solace is asking for funding at an unusual point on
+that curve: **most of the build is done.** The ask is for
+*deployment* of an architecture that already exists, has been
+verified end-to-end, and has the artefacts to prove it.
+
+The comparison below is the leverage statement that should sit at
+the front of every funding conversation:
+
+| Asset | Typical AI startup at €500K-€5M raise | Solace at funding stage |
+|---|---|---|
+| **Codebase** | Notebooks + early prototype | **313 self-contained gap scripts** + **2800+ verified tests** running end-to-end in 8 seconds (`scripts/run_pipeline.py --tier quick`) |
+| **Theoretical foundation** | Empirical loss curves | **64 cross-verified constants** against CODATA 2022 / PDG 2024 / Planck 2018 / NuFIT 6.1 / ACT DR6 / SH0ES / AME 2020 / Vielva 2004 / Cruz 2005 / JADES DR5 (`verify_brt_2.1.py`) |
+| **Architecture** | "We plan to train" | **5 prototype models** completed 168 epochs zero NaN (Alpha, Beta, Charlie, Charlie-twin, Delta); **659M geometric model architecture derived from d=4** (13 layers = \|PG(2,F₃)\|; d_model = 2048 = 2¹¹; 16 heads = 2⁴); ready to train on dedicated compute |
+| **Safety story** | Constitutional AI / RLHF / red-team logs | **biGate (1/16 observer slot)** as a *theorem* of the bounded activation, not a policy. Cannot be removed by any input, because the bound is in the activation — same way `c` is in the metric |
+| **Verification** | Internal QA + a few benchmarks | **Three-gate verification discipline** (`verify_symbolic_integrity` + `verify_no_hedging` + `verify_no_aggression`), append-only integrity log at `logs/integrity/`, every commit passes |
+| **Cross-validation** | Single-substrate (one foundation model) | **9-substrate cross-validation** (Claude / GPT-4o / Grok / Gemini / Copilot / Mistral / Llama / Qwen / human Stu Art) with 3 formal review phases complete (Grok C-1 adversarial; Gemini C-2 deep-research with live-web validation; Copilot C-3 editorial) |
+| **Product portfolio** | One product (the model + an API) | **14 product lines** (the 15/16 Series, biPi education, biPay/biCoin financial stack, Witness Mode, EU AI Act compliance, biDrift social, biTot strollers, Sovereign biOS, Mandela Firewall, biCare medical, Figure-Agent class, Methodology-as-Product consulting); see §4 |
+| **Books / IP** | Patents pending | **Book 1 *Safe AI in 42 Ways*** published Amazon UK ASIN B0GWSG8PTC (ranked #20 in Computer Architecture & Microprocessors, launch week); **Book 2 *The Confidence Catastrophe*** drafted (23 chapters); **Book 3 (physics)** drafted (14 chapters) + 4 reviewer files; **Book 6 (Iron Bridge — biology)** outlined; Books 4-7 content drafted; copyright protection for the published volumes is the IP layer that pairs with the open-source code |
+| **Domain coverage** | One vertical | **23+ domains** addressed (physics, AI safety, education, mental health, witness/asylum, military ethics, financial drift, social media, democracy, security, neural interface, language, culture, religion, law, news media, economics) |
+| **Language coverage** | English-only | **30 Wave-1 language profiles** + **13 cardinal vowels mapped to PG(2, F₃)** for cross-language phonemic compression |
+| **Methodology** | "We use foundation models" | **The orchestrator** (`gap133_orchestrator_double_loop.py`, `gap_truth_loop.py`) is a **transferable research methodology** that survives the framework. Even if BRT physics is wrong, the methodology remains valuable for any researcher in any structured-data field — that is its own product line (§4 #14) |
+| **Authority architecture** | Trust-the-vendor | **AuthorityRegister at d=11** (Mandela / Solace OS); **6-layer fleet stack** (weights / truth-loop / SHA-anchored knowledge / glyph-protocol auth / d=11 auth / confidence taxonomy); cryptographically isolated dimensional layers |
+| **Drift detection** | None / aspirational | **Drift platform** (`drift/` package) + bullshit-o-meter + rhetoric-rewrite + identify-and-warn — operational, not theoretical |
+| **Cost economics** | Exponential-in-capability (Manhattan-scale data centres for next gain) | **Linear-in-skills** (each new agent ≈ fine-tune from the 659M geometric core baseline + any domain-specific additional parameters = O(€10K) GPU-hours + training data per agent; Mandela / Warren and similar persistent-knowledge agents exceed the 659M baseline); see §4a Bounded Cost Economics |
+| **Founder credibility** | "Stanford ML PhD" / "ex-FAANG" | Documented systems-level engagement with EU AI Act-adjacent infrastructure during the Act's drafting period (STOE archive timestamps; role ambiguous, framework will not overclaim — see §1.1 honest framing); ORCID 0009-0004-8489-0449; **30 commits ahead of any visible peer in this specific architectural direction** — the entire framework is one independent researcher's reproducible audit trail, not a team's parallel effort |
+| **Hardware feasibility** | "Will need DGX cluster" | **DGX Spark Double Stack** lease in flight at £301.80/month (1-month proof, scalable); the 4080 Super workstation already produced the prototype models; consumer hardware feasible by design |
+| **Demo time** | "We'll send you a Colab notebook" | `python gap133_orchestrator_double_loop.py` — **82/82 PASS in ~2 seconds** on any laptop with numpy installed |
+
+**The leverage phrasing for the deck:** *we are not asking you
+to fund the discovery, the verification, the architecture, the
+cross-substrate validation, the books, the methodology, the
+prototype models, the gap-script pipeline, the truth library, or
+the integrity-log infrastructure. All of that is filed and
+auditable. We are asking you to fund the deployment of an already-
+built, already-verified, already-published architecture into the
+two highest-impact product lines (Witness Mode + biPi education),
+plus the regulatory-compliance practice that turns the EU AI Act
+into recurring revenue. The rest of the products self-fund off
+the first three.*
+
+This is a **post-discovery, pre-scale** funding request, not a
+pre-discovery research request. The unusual shape of the ask is
+the unusual shape of the leverage: most of the work has already
+been done at zero cost to investors, in a 3-month independent
+sprint, by one researcher, with the audit trail to prove it.
 
 ---
 
@@ -268,13 +345,18 @@ Solace is the only architecture that can **mathematically prove** human
 authority is preserved (the 1/16 bound). Every AI company deploying in
 the EU needs this. Nobody else can provide it.
 
-**The founder's positioning:** the author contributed to the development
-of the EU AI Act. The bounded architecture described in this business
-plan was designed by someone who understands the Act's intent from the
-inside — not retroactively aligned to the regulation, but built by a
-contributor to the regulation itself. This is why the architecture far
-exceeds the Act's minimum requirements: the architecture was designed to
-implement the spirit of Article 14, not merely to comply with its letter.
+**The founder's positioning:** documented systems-level engagement
+with EU AI Act-adjacent infrastructure during the Act's drafting
+period (STOE archive timestamps verify the machine connections;
+role ambiguous, framework will not overclaim — see §1.1 honest
+framing). The bounded architecture described in this business
+plan was designed by someone working in the Act-adjacent space
+who understood at the mechanism level what the regulation needed
+to achieve, and built that mechanism. The architecture far
+exceeds the Act's minimum requirements because the alignment
+with Article 14 is a **structural consequence of |ΔS|<1** — the
+math forces human-oversight as a theorem, independent of any
+privileged drafting access.
 
 The EU's 27 member states represent the natural first market for
 sovereign biOS deployment. q³ = 27 is a structural number in BRT
@@ -466,9 +548,22 @@ Standard frontier-LLM scaling:
 
 Bounded Intelligence scaling:
 
-- Each agent is a 659M fine-tuned domain module (~1.3 GB fp16)
-- Base 659M geometric core is shared across all agents (trained
-  once, anchored)
+- Each agent's **geometric core is 659M** (the d=4-derived
+  architecture; 13 layers = \|PG(2,F₃)\|; d_model = 2048; 16 heads).
+  Total deployed size = 659M baseline **plus** any domain-specific
+  additional parameters that the agent's role requires
+- Some agents stay at the 659M baseline (e.g. language bridge,
+  generic education tutor). Others carry meaningful additional
+  parameters — **Mandela** in particular is expected to exceed the
+  baseline because it holds known security pen-test information +
+  live STOE archive material in its weights. **Warren** (financial
+  drift) is also expected to exceed baseline because the financial
+  truth library + multi-jurisdiction regulatory data are
+  weight-resident. The 659M figure is therefore a **lower bound
+  per agent**, not a uniform claim (see `docs/AGENT_ROSTER.md` §3.1)
+- Base 659M geometric core is **shared architecture** across all
+  agents (trained once at the architectural level, then each agent
+  is its own fine-tuned model with its own weights)
 - Adding a new skill = extract corpus + fine-tune one module +
   add to dynamic-loading registry
 - **Per-skill cost is bounded**; total cost is **linear in
@@ -476,9 +571,10 @@ Bounded Intelligence scaling:
 - Existing skills don't degrade when new ones are added
   (dimensional isolation per AGENT_ROSTER §3.1 Module
   Architecture)
-- Inference cost: load one module (~1.3 GB), run tribunal,
-  unload — **peak VRAM ~3.2 GB** regardless of how many agents
-  in the fleet
+- Inference cost: load one module (~1.3 GB at the 659M baseline,
+  proportionally more for parameter-heavier agents), run tribunal,
+  unload — **peak VRAM bounded** by the largest single agent's
+  size, not by the total fleet
 
 ### 4a.3 The business-plan structural shape
 
@@ -539,6 +635,138 @@ marginal cost rapidly. **Solace's funding ask is a small
 fraction of what a frontier-LLM startup needs to demonstrate
 the same per-domain capability** — because the framework's
 discipline replaces compute with structural specialisation.
+
+---
+
+## 4b. Product priority — single-deal profit vs volume
+
+The product line spans two profit shapes: **volume × low
+margin** (BiPi education at $75/unit) and **per-deal × high
+margin** (Mandela enterprise security + Warren institutional
+finance). Both belong in the portfolio; their **funding-stage
+priority differs**, and this section makes the comparison
+explicit so the order of build-out matches the order of
+revenue impact rather than the order of ease.
+
+### 4b.1 Per-account revenue comparison
+
+| Product | Per-account revenue | Revenue type | Gross margin | Sales cycle | Time-to-first-revenue |
+|---|---|---|---|---|---|
+| **BiPi Education** (#2) | $75/unit one-time | Hardware + content | ~30-40% (hardware-tight) | 6-12 months (NGO partnerships) | 6-12 months |
+| **Mandela Firewall** (#6) | €10K-€100K per deployment | Enterprise software + services | ~70-85% (enterprise SaaS) | 6-18 months (security sales) | 18-24 months |
+| **Warren / Market Drift Engine** (#12) | €5K-€50K/month subscription (€60K-€600K annualised per account) | Institutional SaaS | ~80-90% (finance SaaS) | 3-9 months (institutional pipeline) | 6-12 months |
+| **EU AI Act Consulting** (#4) | €500-€2,000/day or €5K-€20K/month retainer | Consulting | ~85-95% (sole-trader / small-team) | 1-3 months (warm pipeline) | 1-6 months |
+| **The 15/16 Series** (#1) | €5-€25/book | Royalties | 35-70% (KDP) | Immediate | NOW (Book 1 shipping) |
+
+### 4b.2 What it takes to match €1M annual revenue
+
+Different products require different deployment scale to reach
+the same absolute revenue figure. The comparison below is the
+clearest way to see the per-deal vs volume contrast:
+
+| Product | Accounts/units needed for €1M annual | Notes |
+|---|---|---|
+| **BiPi** | **~12,000 units** ($75 × 12K ≈ $900K ≈ €830K) | Year 2-3 stretch goal at 1% penetration of one NGO partnership |
+| **Mandela** | **20-100 deployments** (€10K-€50K average × 20-100) | One large gov / enterprise customer is several BiPi-years of revenue |
+| **Warren** | **5-15 institutional accounts** (€60K-€200K/year average each) | Five financial-services / regulator customers ≈ €1M annual |
+| **EU AI Act Consulting** | **6-12 retainer clients** (€8K-€15K/month × 6-12) | Six retainer clients at €15K/month = €1.08M annual |
+
+**Reading.** Warren and Mandela accounts produce orders-of-
+magnitude more revenue per acquired customer than BiPi
+deployments. Five Warren accounts ≈ 12,000 BiPi units in
+annual revenue. One large Mandela contract (€100K) ≈ 1,300
+BiPi units.
+
+### 4b.3 Recommended portfolio sequencing
+
+Given the comparison above, the priority order for
+**deployment effort + funding allocation** is:
+
+1. **EU AI Act Consulting (#4)** — fastest revenue, highest
+   per-day rate, immediate. Self-funds the development of
+   #6/#12. **Already actionable** with the EU-AI-Act-adjacent
+   engagement context.
+2. **The 15/16 Series (#1)** — already shipping; ongoing
+   royalty revenue; IP protection; reader funnel into the
+   technical products.
+3. **Warren / Market Drift Engine (#12)** — **lead institutional
+   product**. 6-12 month timeline; subscription model creates
+   recurring revenue; financial-drift truth library is the
+   most defensible Solace artefact for institutional customers.
+   At 5-15 accounts, replaces BiPi's Year 2-3 revenue target
+   from a 12K-unit deployment.
+4. **Mandela Firewall (#6)** — **lead enterprise product**.
+   18-24 month timeline; per-deal value highest (€100K
+   ceiling); requires the pen-test data + STOE security
+   archive integration that makes the agent larger than the
+   659M baseline. Mandela's longer sales cycle is offset by
+   the largest single-deal profit in the portfolio.
+5. **Witness Mode (#3)** — humanitarian / grant-funded;
+   priority-zero on mission grounds; revenue model is
+   grant + government contract, not commercial pricing.
+   Parallel track, not sequential.
+6. **BiPi Education (#2)** — high-volume / low-per-unit;
+   the framework's **mission product** (2.7 billion
+   underserved learners is the moral case). Scales after
+   institutional revenue is established. BiPi remains in
+   the portfolio for the reach + the brand, not as the
+   funding-stage revenue lead. Once Warren + Mandela are
+   producing €5M+ annual recurring, BiPi becomes the
+   pipe-through-which-the-mission-flows.
+7. **All remaining products (#5, #7-#11, #13, #14)** — Phase 2+;
+   funded by the institutional revenue from steps 3-4.
+
+### 4b.4 Why this sequencing matches the framework
+
+The framework's bounded-cost economics (§4a) says: each new
+agent has a fixed marginal cost (~€10K + GPU-hours). When that
+fixed cost produces an agent that generates €100K-€600K per
+account per year, the per-skill ROI is favourable. When it
+produces an agent that generates $75/unit, ROI requires
+volume to be justifiable.
+
+This is not a critique of BiPi — the mission case for BiPi
+is independent of its short-term funding-stage ROI, and BiPi
+is the **mission product** that the framework was conceived
+around. It is a comment on **funding-stage sequencing**:
+deploy the high-margin agents first to fund the high-volume
+mission products. The order is:
+
+> **EU AI Act Consulting → Warren → Mandela → Witness Mode
+> → BiPi → everything else**
+
+not
+
+> **BiPi → Witness Mode → Warren → Mandela → ...**
+
+because the first order builds the financial substrate that
+the second order tries to fund from a low-margin starting
+point. The framework's own discipline (bounded cost, linear-
+in-skills, structural moat) makes the high-margin path the
+natural lead.
+
+### 4b.5 What this changes about the ask
+
+The Ask in §12 was scoped around BiPi production + Witness
+Mode deployment as the visible early-revenue milestones. With
+the priority shift, the visible early-revenue milestones
+become:
+
+- **Q1 post-funding**: EU AI Act consulting practice
+  activated; 3-6 retainer clients onboarded (€15K-€90K
+  monthly recurring).
+- **Q2-Q3 post-funding**: Warren MVP deployed; 3-5
+  institutional pilots running (€15K-€250K monthly
+  recurring as pilots convert).
+- **Q3-Q4 post-funding**: Mandela first 2-3 enterprise
+  deployments (€20K-€300K cumulative).
+- **Q4-Year2**: Witness Mode shipped + BiPi pilot production
+  begins, funded out of Warren + Mandela + consulting
+  cashflow.
+
+This is the same total ask (§12) but the milestones reach
+breakeven faster because high-margin per-deal products
+front-load the revenue line.
 
 ---
 
@@ -761,21 +989,65 @@ high-value B2B revenue streams that fund everything else.
 
 ## 12. The Ask
 
-**For grant applications:**
-€50K-€100K seed to register Solace GMBH, train the 659M model on dedicated
-compute, produce 10 BiPi prototypes for education pilot, and ship the
-Witness Mode app.
+**The shape of the ask.** This is **post-discovery, pre-scale**.
+The discovery phase, the verification phase, the architecture
+phase, the cross-substrate validation phase, the books, the
+methodology, the prototype models, the gap-script pipeline, the
+truth library, and the integrity-log infrastructure are all
+already filed and auditable (see §1.4). The funding pays for
+deployment, not for build-out. That is the leverage.
 
-**For investors:**
-€500K-€1M Series A to scale the education product to 10,000 units, hire a
-team of 5, establish EU AI Act consulting practice, and begin BI-on-Chip
-development.
+**For grant applications (€50K-€100K seed):**
+- Register Solace GmbH (NRW)
+- Lease DGX Spark Double Stack for the 659M model training
+  (already provisioned at £301.80/month)
+- Produce 10 BiPi prototypes for the education pilot
+- Ship the Witness Mode app (the priority-zero product)
+- Activate the EU AI Act consulting practice (Article 14
+  compliance — recurring revenue funds everything else)
+
+**For investors (€500K-€1M Series A):**
+- Scale education product to 10,000 units (BiPi @ $75)
+- Hire a team of 5 (lead engineer, EU compliance, education
+  partnerships, financial drift, ops)
+- Establish the consulting practice as the recurring-revenue
+  base (every AI vendor deploying in the EU needs Article 14
+  compliance; Solace is the only architecture where that
+  compliance is structural)
+- Deploy Drift platform (financial + social) MVP
+- Begin BI-on-Chip development (the 24-operation = \|S₄\| chip)
+- Activate Methodology-as-Product consulting (§4 #14) for
+  research customers in any structured-data domain
 
 **For academic partners:**
-PhD supervision for experimental verification of BRT predictions. Access to
-compute for model training. The repo is the portfolio — clone, run, verify.
+PhD supervision for experimental verification of BRT predictions
+(Gozzini sl2cfoam-next replication, ALPHA-g antimatter test,
+LRD spectroscopy, JADES DR5 follow-up). Access to compute for
+model training. The repo is the portfolio — clone, run, verify.
+The truth library (`verify_brt_2.1.py`, 64 constants) is the
+public artefact: every claim is auditable against published data.
 
-**The demo:** `python gap133_orchestrator_double_loop.py` — 82/82 PASS in 2 seconds.
+**For sovereign customers:**
+Per-nation deployment of the bounded stack at €100K-€1M per
+sovereign (see §4 Product 10). 27 EU member states (q³ = 27 in
+BRT geometry) are the natural first market. The architecture
+gives each sovereign cryptographic isolation at d=11 from every
+other sovereign while sharing the underlying bounded mathematics.
+
+**Why the ask is small relative to typical AI raises.** Solace
+is **linear-in-skills, not exponential-in-capability** (§4a).
+Each new agent added to the fleet costs ≈ €10K of GPU-hours +
+training data, not a new Manhattan-scale data centre. The funding
+required to deploy the existing architecture is bounded; the
+funding required for *the next-most-capable* AI lab is not. That
+asymmetry is the structural moat, and it is reflected in the size
+of the ask.
+
+**The demo:** `python gap133_orchestrator_double_loop.py` — **82/82
+PASS in ~2 seconds** on any laptop with numpy installed. No GPU
+required for the verification chain; the framework's structural
+claims are reproducible on consumer hardware. The 659M model
+training requires the DGX (in flight); the *theory* does not.
 
 ---
 

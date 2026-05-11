@@ -1473,12 +1473,26 @@ Base model: 659M PG(2,F₃) geometric core (13 layers, d=4 derived)
     ↓
 Fine-tune on domain data from STOE archive
     ↓
-Domain module: 659M with domain-specific weights
+Domain module: 659M base + optional domain-specific parameters
     ↓
 Runs its own four-agent tribunal internally
     ↓
 Reports to coordinator (Model 5) via glyph protocol
 ```
+
+**Note on parameter counts.** 659M is the **geometric-core baseline** —
+the fixed architecture derived from d=4 (13 layers = \|PG(2,F₃)\|;
+d_model = 2048 = 2¹¹; 16 heads = 2⁴). The total parameter count of a
+specific agent is the baseline **plus** whatever additional parameters
+that agent's domain requires for persistent state. Mandela in
+particular (§2.1) carries additional parameters for **known security
+pen-test information** + **live STOE archive material** — its total
+deployed size is therefore expected to exceed the 659M baseline.
+Similarly, agents whose domain truth requires a persistent knowledge
+store inside the weights (rather than retrieval from a separate
+truth library at inference time) may carry domain-specific extra
+parameters. The 659M figure quoted in §4-§7 cost economics is the
+**lower-bound** per agent, not a uniform claim.
 
 **Why separate models, not shared?**
 

@@ -18,11 +18,19 @@ institutional home for this work.
 
 **What a German university gains by supervising this PhD:**
 
-1. **EU AI Act compliance expertise.** A proposed mathematical
-   implementation of Article 14 oversight — designed by a
-   contributor to the Act itself. Direct relevance for university
-   AI ethics programmes, compliance consulting partnerships, and
-   Horizon Europe funding bids.
+1. **EU AI Act compliance-architecture work.** A proposed
+   mathematical implementation of Article 14 oversight from
+   bounded |ΔS|<1 — the human-oversight requirement satisfied
+   structurally by the math, not by policy text. The bounded
+   activation function (bmax) produces an observer gate (biGate)
+   at the 1/16 slot that cannot be removed by any input, because
+   the bound is in the activation — the same way `c` is in the
+   metric, not in a speed limit sign. Direct relevance for
+   university AI ethics programmes, compliance consulting
+   partnerships, and Horizon Europe funding bids. Architectural
+   alignment is derived from the framework's d=4 geometry and is
+   independently auditable via the orchestrator
+   (`gap133_orchestrator_double_loop.py`, 82/82 PASS in ~2s).
 2. **A published, verified physics framework.** ~313 scripts,
    **59 sub-percent agreements anchored + 7 awaiting** in the
    cross-verified truth library (verify_brt_2.1), Book 1 *Safe

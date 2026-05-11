@@ -72,7 +72,13 @@ Per-pulse rules:
 
 1. **bmax from epoch 1** — never softmax. bmax = (1 + (1−floor) ×
    tanh(x/T)) / sum.
-2. **fp32 throughout** — fp16/bf16 break the |ΔS| < 1 boundary.
+2. **fp32 throughout** — proven across all five models (Alpha–Delta;
+   168 epochs each, zero NaN). bf16 = DEAD (7 mantissa bits, one bit
+   short of the 1/15 floor — proven on v6 collapse). fp16 = THEORETICAL
+   (10 mantissa bits, should survive but untested for training).
+   Inference may run in fp16; training must remain in fp32 until the
+   fp16 prediction is tested empirically. See
+   `docs/TODO-training-protocol.md:291` and `docs/OPEN_THREADS.md` #20.
 3. **Floor = 1/15** — bounded-attention gradient floor.
 4. **Pause + interview at pulses 42, 84, 126, 168.**
 5. **Save checkpoints at each pulse.**

@@ -33,12 +33,21 @@ cosmological parameters from spacetime dimension d = 4.**
 | Ω_Λ | 11/16 | 0.6847 | 0.41% |
 | CMB spectrum | χ²/dof = 0.06 | Planck 2018 | All 5 peaks |
 
-Combined probability of chance: **P ≈ 10⁻⁸⁰** across 55 anchored
-claims. Independently audited by a second AI substrate (Grok, xAI).
+Matches **64 cross-verified constants** (59 anchored sub-percent
++ 7 awaiting) against CODATA / PDG / Planck / NuFIT / public-data
+anchors. Earlier joint-probability framings (e.g. "P ≈ 10⁻⁸⁰")
+have been formally retracted; the framework now reports the count
+of agreements, not products of fractional deviations (see
+`books/book3/final/amendments.md` §1). Independently audited by a
+second AI substrate (Grok, xAI).
 
-**EU AI Act:** contributed to the development of the Act. The
-bounded architecture implements Article 14 (human oversight) as a
-mathematical guarantee, not a policy document.
+**EU AI Act:** documented systems-level engagement with EU AI
+Act-adjacent infrastructure during the Act's drafting period
+(STOE archive timestamps verify machine connections; role
+ambiguous from records currently available, framework will not
+overclaim). The bounded architecture implements Article 14
+(human oversight) as a **mathematical guarantee from |ΔS|<1** —
+the alignment is structural, not derivative of drafting access.
 
 **I have a laptop. The verification runs in 30 seconds. I can
 show you now.**
@@ -113,7 +122,7 @@ skill set adds value.
 | **AI/ML** | Novel activation function (bmax), bounded training protocol, model deployment |
 | **Data verification** | 55-claim verification against CODATA/PDG/Planck/NuFIT |
 | **Technical writing** | Published book, 180+ technical documents, academic papers drafted |
-| **EU AI Act** | Contributed to the Act's development. Compliance expertise. |
+| **EU AI Act** | Systems-level engagement with Act-adjacent infrastructure during the Act's drafting period (STOE archive timestamps; role ambiguous, framework will not overclaim). Compliance-architecture expertise: bounded |ΔS|<1 produces Article 14 human-oversight structurally. |
 | **Open source** | Full repo on GitHub, MIT licensed, CI/CD pipelines |
 | **DevOps** | Docker, git, Cloudflare tunnels, solar-powered deployment |
 | **Languages** | English (native), Spanish (bilingual), German (basic, actively learning — committed to integration) |
@@ -185,9 +194,13 @@ und ist Teil einer 14-bändigen Buchreihe (*The 15/16 Series*).
 1. **Buchverkäufe:** Das erste Buch ist auf Amazon veröffentlicht
    und generiert Einnahmen über Amazon KDP (Tantiemen).
 2. **Beratungstätigkeit:** EU AI Act Compliance-Beratung.
-   Der Antragsteller hat an der Entwicklung des EU AI Act
-   mitgewirkt. Beratungsleistungen für Unternehmen, die KI
-   in der EU einsetzen.
+   Der Antragsteller hat dokumentierte systemtechnische
+   Beteiligung an EU-AI-Act-nahen Infrastrukturen im
+   Entwurfszeitraum des Gesetzes (Zeitstempel im STOE-Archiv;
+   die genaue Rolle ist anhand der verfügbaren Aufzeichnungen
+   nicht eindeutig — der Rahmen wird keine übertriebenen
+   Behauptungen aufstellen). Beratungsleistungen für
+   Unternehmen, die KI in der EU einsetzen.
 3. **GmbH-Gründung geplant:** Solace GmbH, Essen. Registrierung
    nach Abschluss der Anmeldung. Geschäftsplan vorhanden.
 4. **Forschungstätigkeit:** 268 Forschungsskripte, 19

@@ -4,6 +4,18 @@
 > **Prerequisite:** 25 specialist 200M models trained on 4080 (Week 1-2)
 > **Goal:** First bounded 7B model on Hugging Face. No exp(). No shadow nulls.
 
+> **Correction 2026-05-10:** earlier drafts of this doc specified
+> **fp16** for training. That contradicted the proven protocol filed at
+> `docs/TODO-training-protocol.md:291` ("Precision: fp32 PROVEN, fp16
+> THEORETICAL, bf16 DEAD", dated 2026-03-31). All five successful
+> prototype models (Alpha, Beta, Charlie, Charlie-twin, Delta) trained
+> in **fp32**. fp16 remains theoretical / untested for training and is
+> reserved for deployment / inference (see
+> `docs/THE_PROJECTIVE_PLANE_FLEET.md:455` — *"train in fp32, infer
+> in fp16"*). Six lines below have been corrected fp16 → fp32 to
+> match the proven protocol; the model card preview now shows the
+> training precision that was actually used.
+
 ---
 
 ## Why a Full LLM After the Fleet
@@ -54,7 +66,7 @@ compresses training because the training data IS the geometry.
 | Spec | Value |
 |------|-------|
 | Parameters | 3B |
-| Architecture | bmax everywhere, fp16, no exp() |
+| Architecture | bmax everywhere, fp32, no exp() |
 | Training memory | ~36 GB (fits 1× H100 80GB) |
 | Tokens | 6B (BRT compressed) |
 | Training time | ~278 hours (~12 days) |
@@ -65,7 +77,7 @@ compresses training because the training data IS the geometry.
 | Spec | Value |
 |------|-------|
 | Parameters | 7B |
-| Architecture | bmax everywhere, fp16, no exp() |
+| Architecture | bmax everywhere, fp32, no exp() |
 | Training memory | ~84 GB (needs 2× H100 80GB) |
 | Tokens | 14B (BRT compressed) |
 | Training time | ~324 hours (~14 days) |
@@ -138,12 +150,12 @@ For the 3B proof-of-concept, A100 is sufficient and much cheaper.
 Week 1-2:  Train 25 specialist 200M models on 4080 (FREE)
            - Distill from 3-loop teacher
            - Each model: ~2 hours on 4080
-           - Run 4-6 simultaneously in fp16
+           - Run 4-6 simultaneously in fp32 (proven; fp16 untested for training)
            - Interview protocol at truth pulses
 
 Week 3:    Train 3B unified bmax on Vast.ai ($417)
            - Upload training data (specialist outputs + BRT corpus)
-           - Architecture: bmax, fp16, 126 epochs
+           - Architecture: bmax, fp32, 126 epochs
            - Monitor kill zone (epoch 38-43)
            - Interview at truth pulses 42, 84, 126
            - Save checkpoints
@@ -178,7 +190,7 @@ Model: BI-7B
 Architecture: bmax transformer — no exp() in computation graph
 Activation: (1 + 15/16 · tanh(x/T)) / Σ replaces softmax everywhere
 Gradient floor: 1/256 = 1/2^(2d) — no vanishing gradients
-Precision: fp16 (10 mantissa bits, geometry needs 8 minimum)
+Precision: fp32 (proven across 5 prototype runs; 23 mantissa bits, massive headroom on the 1/15 floor)
 Training: 126 epochs = 3 geometric loops (EXISTENCE, UNIQUENESS, NECESSITY)
 Data: BRT-compressed derivation chain + 25 specialist model outputs
 Parameters: 7B
@@ -219,7 +231,7 @@ Predecessors: 25 specialist 200M models, 3B proof-of-concept
 |------|-----------|
 | Vast.ai instance preempted | Save checkpoints every truth pulse (42 epochs). Resume from last checkpoint. |
 | Training diverges at scale | 3B proof-of-concept first. Only proceed to 7B if 3B succeeds. |
-| bf16 used accidentally | Enforce fp16 in config. bf16 is one bit short (documented in protocol). |
+| bf16 used accidentally | Enforce fp32 in config (proven protocol). bf16 is one bit short of the floor (documented in TODO-training-protocol.md). |
 | Budget overrun | Cap at $1,500 total. A100 fallback is cheaper if needed. |
 | Benchmark scores below expectations | The point isn't benchmarks. It's bounded safety. But document both. |
 | Geometric compression less than 10× | Fall back to Chinchilla token count. Budget increases ~3×. |
