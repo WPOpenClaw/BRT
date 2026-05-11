@@ -408,6 +408,206 @@ time this becomes training data for the avatar's *next* update
 — the avatar gets better at predicting which phrasings the
 user will accept, because the chain records the pattern.
 
+## §4a. Voice-first interaction and the personal-assistant evolution
+
+The avatar described in §1-§4 is text-mode: it surfaces
+suggested phrasings in the cost-confirmation modal, the user
+reads them, accepts or rejects. That's the entry mode. Over
+months, the relationship between the user and their avatar
+deepens, and the avatar's role evolves — not as a deliberate
+feature-flip, but as the natural consequence of repeated
+useful interaction.
+
+### §4a.1 Voice as primary interaction mode
+
+When Drift adds voice (Phase 2+ of the platform; voice STT/TTS
+models per `docs/TODO-deployment-architecture.md` Models 6+7
+exist in the architecture roadmap), the avatar gains a voice
+interface. The user can speak to their avatar and the avatar
+speaks back. The text-mode intervention surface still exists,
+but voice becomes the *primary* interaction for most uses.
+
+This matters structurally. Voice interaction is:
+- **Lower-friction** — less effort than typing, especially for
+  exploratory queries ("hey, did I sound off about X earlier?")
+- **More natural for self-conversation** — talking to your
+  avatar feels more like thinking out loud than reading suggested
+  text
+- **Faster** — for short interactions the voice round-trip is
+  quicker than typing-and-reading
+- **Mobile-friendly** — works while walking, driving (passenger
+  mode), in the kitchen, on a run
+
+The avatar's voice can be:
+- **The user's own learned voice** — sampled from the user's
+  voice posts (when voice is added to Drift) or from explicit
+  voice samples the user provides. Speaking *in their own
+  voice*. The "your considered self speaking to you in your
+  voice" pattern made literal.
+- **A chosen voice** — for users who find their own voice
+  uncomfortable to listen to (a common enough experience),
+  the avatar can use a chosen voice from a library or a
+  cloned voice the user owns rights to. Same model, different
+  TTS layer.
+- **A shifted voice** — the user's own voice but pitched /
+  paced / register-shifted for clarity (older listeners; ESL
+  users; specific contexts). User-controlled.
+
+### §4a.2 Personality customization (humor, register, formality)
+
+The avatar's *output content* is calibrated to the user's
+bounded-discipline best self (§3.1). The avatar's *delivery
+register* is separately customizable. Users can tune:
+
+- **Humor**: dry / witty / earnest / no-humor — the avatar
+  uses the user's humor patterns from their posts as the
+  training base, but the dial controls how much humor surfaces
+  in interventions vs. quick-PA tasks
+- **Formality**: matches the channel — more formal for
+  business-page contexts, more casual for personal posts
+- **Directness**: how blunt the "hey buddy" interventions
+  should be (some users want hard pushback; others want
+  gentle nudges)
+- **Verbosity**: short responses vs. expansive ones
+- **Cadence**: when to interject (proactive) vs. respond-only
+  (reactive)
+
+Each setting is opt-in, persistent per-user, chain-anchored.
+Settings can be changed any time; the avatar adapts without
+re-training (these are inference-time parameters, not weight
+adjustments).
+
+### §4a.3 The personal-assistant maturity arc
+
+The avatar's role evolves over the user's tenure on Drift:
+
+- **Month 1 — Intervention tool**: avatar surfaces in cost-
+  confirmation modal at impulse moments only. User mostly
+  ignores it.
+- **Month 3 — Drafting helper**: user starts using avatar
+  proactively for drafting hard-to-phrase posts. Avatar is
+  trusted-enough-to-consult.
+- **Month 6 — Conversational companion**: user talks to
+  avatar conversationally — quick questions, sanity-checks,
+  "how would I phrase this?", "what's my pattern on topic
+  X?". Voice interaction becomes primary.
+- **Month 12 — Personal assistant**: avatar handles
+  scheduling adjacent to Drift conversations, drafts
+  responses for the user's approval, summarises threads,
+  surfaces patterns ("you've been engaging more with topic
+  Y; want me to alert you when new posts on Y appear?").
+- **Year 2+ — Embedded personal-thinking partner**: the
+  avatar is woven into the user's daily decision-making,
+  always opt-in per-interaction, always at the user's pace.
+
+The user doesn't wake up one day and decide *"I'm now using
+an AI personal assistant"* — that commitment-framing is
+exactly what makes most AI assistant products feel
+intimidating to adopt. Drift's avatar *grows into the role*
+by being repeatedly useful for one more thing at a time. The
+PA isn't a feature you turn on; it's a relationship you
+develop. The user looks back at month 12 and realises *they
+have one*, because of how much they're using it.
+
+### §4a.4 "Becomes you without noticing" — the gradual transition pattern
+
+The user's framing: *"your virtual you becomes you as a
+personal assistant without the user even noticing"*. This is
+structurally elegant for three reasons:
+
+1. **Adoption friction is zero at each step**. No moment of
+   "now I'm committing to AI assistant adoption" — each
+   incremental use is a small natural step from the previous
+   one. The user opts in to one more thing at a time.
+2. **Voice fidelity compounds**. Each interaction adds to
+   the avatar's training corpus (per §3.3 update cadence).
+   By the time the avatar is in PA mode, it has months of
+   the user's bounded-discipline output to draw on. The
+   voice match is high not because the architecture
+   demanded it but because the data accumulated to it.
+3. **The user retains agency at every step**. Each new use
+   case is opt-in via the same consent UX as the original
+   avatar opt-in (per §3.4). The user can pause the avatar,
+   roll back versions, delete it entirely. The PA is not an
+   irrevocable commitment.
+
+This is the framework's bounded discipline applied to the
+*temporal* dimension: bounded growth in the user-avatar
+relationship, where each step preserves user agency and
+demonstrates value before the next step is offered. The
+emergent PA is a side-effect of the bounded-discipline
+architecture, not a separately-designed product line.
+
+### §4a.5 Local-first execution (privacy + the BiPi pathway)
+
+Voice interaction at PA scale generates more data than text-
+only avatars (audio bandwidth >> text bandwidth). The
+framework's per-jurisdiction handling
+(`BICOIN_BIDRIFT_FINANCE.md` § Cross-border) addresses the
+regulatory side, but the privacy story is strengthened by
+**local-first execution**:
+
+- **BiPi (Product #2, $75 bounded-AI consumer device)** runs
+  the 200-500M avatar locally. Voice STT/TTS run on-device
+  (small models; per
+  `docs/TODO-deployment-architecture.md` Models 6/7 ~0.4 GB
+  each). Audio never leaves the device unless the user
+  explicitly posts a voice message to Drift.
+- **Mobile/desktop Drift clients** can run the avatar in
+  cloud mode by default with explicit option to download
+  the model to local-only-mode for users who prefer
+  zero-cloud-execution.
+- **Voice-clone protection**: the user's voice samples used
+  for avatar voice training never leave their device (BiPi
+  mode) or are encrypted in transit to a per-jurisdiction
+  inference endpoint and deleted after avatar training
+  (cloud mode). The model weights — which encode the voice
+  — are user-owned and exportable; the *training audio* is
+  destroyed after use.
+- **Voice-cloning misuse protection** (next section): the
+  avatar's voice output is chain-anchored with cryptographic
+  watermarking so that any malicious recapture-and-use of
+  the avatar's voice is detectable.
+
+The structural point: Drift's avatar architecture is the
+first widely-deployable personal assistant where the user's
+voice and voice-derived data stays on their own hardware by
+default. BiPi is the hardware that makes this possible at
+$75 BOM. The framework's pieces — bounded BI architecture +
+small fine-tuned models + BiPi consumer device + biCoin
+settlement layer — compose into a privacy-by-default PA in
+a way no current incumbent has.
+
+### §4a.6 Voice-cloning misuse protection
+
+If the avatar speaks in the user's voice, voice cloning is
+a meaningful attack surface. Mitigations:
+
+- **Cryptographic watermarking**: avatar voice outputs carry
+  an inaudible watermark per the chain entry. The
+  watermark is recoverable from any sufficiently long audio
+  sample. Anyone can verify "did this audio come from a
+  Drift avatar?" against the chain.
+- **Voice-clone detection cooperative**: Drift cooperates
+  with voice-deepfake detection initiatives (industry
+  groups, regulators) by exposing a query API: *"is this
+  voice sample a Drift avatar output?"* with chain entry
+  reference. Watermarked Drift voice → known. Cloned voice
+  without watermark → known unknown. Authentic non-Drift
+  user voice → also known unknown. The architecture supports
+  the wider deepfake-detection ecosystem.
+- **User-side detection**: the user can listen to a sample
+  and Drift queries the chain on their behalf: *"is this
+  me? If yes, when did I record it?"*
+- **Chain-anchored revocation**: if a user discovers
+  unauthorized voice use, the chain entry showing original
+  authorized use becomes legal evidence (per
+  `DRIFT_EVIDENCE_AND_RESTITUTION.md` for the chain-as-
+  evidence pattern).
+
+The avatar's voice is the user's IP; the chain authenticates
+it; misuse is detectable and provable.
+
 ## §5. Cross-user adoption — the network effect
 
 The John-impressed-by-Dave's-argument moment is structurally
