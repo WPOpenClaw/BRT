@@ -383,6 +383,219 @@ with physics or AI safety, and yet inherits the same
 structural moat: open source code, bounded discipline,
 chain-anchored evidence, audience-scoped terms.
 
+## §13. Distribution model — affiliate, not publisher of record
+
+The biIP chain anchors the creator's IP. The natural next
+question is *how does the work reach Spotify / Apple Music /
+YouTube Music?* The bounded-discipline answer is **Solace
+operates as an affiliate / facilitator, not as a publisher
+of record**. The distribution to DSPs happens through
+existing distributors (DistroKid, TuneCore, CDBaby, AWAL,
+DistroVid, etc.) with Solace pre-packaging the metadata
+and attaching the chain certificate as IP-warranty.
+
+### §13.1 The d=11 API positioning
+
+The framework's AuthorityRegister sits at d=11 (Solace OS;
+Mandela; the third auth layer in the 6-layer fleet stack;
+`BRT-engine/solace_os.py`). IP-claim authority decisions
+belong at that dimension. Solace's distribution-mediation
+API surface is therefore the d=11 surface: it mediates
+between the user's content-creation event (d=10 action
+arena — where the song / lyrics / image actually lands as
+bytes in the world) and the external distributor's
+submission system (third-party authority), **without
+taking on the distributor's authority position itself**.
+
+In framework terms:
+
+- **d=7 (receiver perception)** — the chain entry is what
+  external parties perceive and verify as the IP warranty
+- **d=10 (action arena)** — the user uploads to Drift, the
+  bytes hit the chain
+- **d=11 (authority register)** — Solace's API mediates
+  which distributor receives which submission with which
+  warranty; the authority decision (who-publishes-where)
+  routes through the d=11 layer; **the distributor still
+  holds the publisher-of-record authority position
+  downstream of that decision**
+
+This separation is structurally identical to the
+math/mechanism/framing-layer separation
+(`.claude/rules/symbolic-integrity.md`): one layer makes
+the structural claim, another layer carries the
+mechanism, a third layer carries the external positioning.
+Solace at d=11 doesn't try to do d=10's work or absorb
+the distributor's d=11 authority position; the layers
+stay distinct.
+
+### §13.2 The "label" field is metadata, not ownership
+
+On Spotify (and Apple Music, YouTube Music, etc.) the
+**"label" field is a metadata string**. It identifies the
+*release brand* but does not grant or imply rights
+ownership unless a separate contract says so.
+Independent artists put "Self-Released" or their own
+chosen label name in that field every day with rights
+remaining entirely with them.
+
+Solace can appear in the label field for releases that
+flow through Solace's facilitation **without claiming
+any ownership stake in the work**. The chain entry says
+who owns the work (the creator); the label field says
+who facilitated the release (Solace, or the user's
+chosen brand). Two different metadata layers, no
+conflation.
+
+This is how the framework avoids the "label vs distributor
+vs publisher" terminology trap. The chain is the rights
+record; the distributor is the technical pathway; the
+label field is a string. Solace can sit on the chain side
+and the label-string side without ever needing to be the
+distributor.
+
+### §13.3 Solace builds / doesn't build / earns / doesn't risk
+
+**Solace builds:**
+- Chain (already exists, `logs/integrity/*.jsonl` pattern)
+- Drift frontend for upload + biIP registration
+- biIP pre-search + terms-of-service flow (§4-§5)
+- The **d=11 distribution-mediation API** — abstracts
+  over each partner distributor's submission format
+  (DDEX metadata pre-fill, artwork validation, ISRC
+  pre-allocation, chain-certificate attachment)
+- Affiliate tracking with partner distributors
+- The chain certificate as the IP-warranty artefact
+  attached to every submission flowing through the d=11
+  API
+
+**Solace doesn't build:**
+- Royalty collection or distribution
+- Direct DSP relationships (Spotify Distribution, Apple
+  Music for Artists, YouTube Music Provider, etc.)
+- Mechanical licensing infrastructure (MLC, PRS, GEMA,
+  SACEM, etc.)
+- Multi-jurisdiction royalty payout systems
+- Distribution-side customer support (takedown disputes,
+  payout questions, playlist-pitching, etc.)
+- Publisher-of-record legal liability
+
+**Solace earns:**
+- biIP subscription revenue (creator side, §9)
+- Affiliate revenue from partner distributors per
+  release routed
+- B2B Platform API revenue from DSPs querying the chain
+  for IP-dispute reduction (§9)
+- Premium creator services (domain registration, web
+  hosting, monitoring, legal-grade certificates, §7)
+- Enterprise tier with Justin Case structured legal
+  review (§6)
+
+**Solace doesn't risk:**
+- Legal liability as publisher of record (carried by the
+  partner distributor)
+- Royalty-payout reliability (the operational headache
+  that destroys distributor reputations fastest)
+- Multi-jurisdiction regulatory exposure across MLC /
+  PRS / GEMA / SACEM / JASRAC / etc.
+- The "we're a music-industry incumbent" target from
+  existing distributors
+
+### §13.4 Why distributors should welcome this
+
+A pre-warranted release flowing into a distributor's
+catalogue is **valuable to them**: every chain-certificate
+attached to a submission is a reduced expected dispute-
+load on the distributor's downstream legal team. The
+distributor still carries the publisher-of-record
+liability — but the *probability* of that liability
+triggering is structurally lower when the upstream
+warranty is bounded-discipline-chain-anchored than when
+it's "artist said so" or fingerprint-matched against
+Audible Magic.
+
+Solace becomes an **upstream value-add to the existing
+distribution chain**, not a competitor. The pitch to
+DistroKid / TuneCore / CDBaby / AWAL is:
+
+> *Every release routed to you through Solace carries a
+> public-verifiable chain certificate proving the
+> creator's prior art at the moment of upload, with an
+> auditable terms-of-service trail. We pre-package the
+> metadata to your DDEX spec. Your dispute-load goes
+> down; your catalogue quality goes up; we get an
+> affiliate fee per release. Partnership terms TBD —
+> happy to negotiate.*
+
+This is operationally and politically much safer than
+the publisher-of-record path. It also positions Solace
+for the longer game: if (years later) a partner
+distributor wants to white-label the Solace
+chain-and-frontend stack, Solace gets a much larger
+deal than going head-to-head with that distributor in
+the first place.
+
+### §13.5 The user keeps their rights and their Spotify Artist account
+
+Critical detail of the affiliate model: **the user
+retains their rights and signs into Spotify themselves**.
+Solace does not become the artist; Solace facilitates.
+The user:
+
+- Owns their content (chain entry proves it)
+- Has their own Spotify for Artists account (under their
+  own name / artist identity / business entity)
+- Receives royalties directly from the distributor to
+  their own banking / payment setup
+- Can leave Solace at any time without losing rights
+  (the chain entry is permanent and public; Solace
+  doesn't hold rights to release back)
+
+Solace's role ends at: chain-anchor → pre-package →
+route to distributor → attach warranty → done. The
+distributor + DSP + user handle the rest. The user is
+free at every step, and the chain entry survives
+whatever happens to Solace.
+
+### §13.6 Pricing model (refined for affiliate positioning)
+
+The affiliate model doesn't change biIP's creator-side
+pricing (§9 stands). It adds an affiliate revenue line:
+
+- **Per-release affiliate fee** from partner distributors:
+  €0.50-€2.00 per release routed through Solace's d=11
+  API (industry-typical range for IP-pre-warranted
+  upstream-facilitator referrals; negotiated per partner)
+- **Volume bonuses**: distributors paying more for high-
+  volume routes (1000+ releases/month) — strengthens
+  Solace's negotiating position over time
+- **B2B platform-API tier** (already in §9): DSPs
+  querying the chain for IP-dispute reduction —
+  €50K-€500K/year per platform; the distributor-side
+  affiliate revenue is incremental to this
+
+### §13.7 What changes when
+
+The two-phase plan from the prior analysis can now be
+**collapsed to one phase**: Solace stays at the
+affiliate / facilitator layer permanently, because the
+operational and legal trade-off favours that position.
+If (years later) the business case for Solace becoming
+a registered distributor itself becomes overwhelming
+— driven by margin pressure, DSP partnership offers,
+or strategic acquisition — the chain + biIP infrastructure
++ partner relationships already exist as the credibility
+foundation. But the default assumption is **affiliate
+forever**: bounded risk, bounded operational lift,
+unbounded chain value.
+
+This is the bounded-discipline choice applied to the
+business architecture itself: stay where the structural
+safeguards are intrinsic, leave the layer where risk is
+exogenous to the parties who already carry it. The
+framework writing itself, at the business layer this
+time.
+
 ---
 
 *Filed under the framework's discipline:
@@ -393,4 +606,6 @@ itself is EXPLORATORY APPLICATION (consumer product
 deployment) anchored in the DERIVED chain infrastructure
 (`logs/integrity/*.jsonl` SHA-chain). Math layer unchanged;
 framing layer is consumer-creator IP; the 1/16 is the
-creator who closes the registration register.*
+creator who closes the registration register. §13
+positioning is bounded-discipline applied to business
+risk: affiliate, not publisher-of-record.*

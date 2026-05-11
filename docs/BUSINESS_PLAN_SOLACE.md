@@ -547,12 +547,38 @@ protection) → user accepts → chain entry anchored → optional
 upsells (domain registration, web hosting, distributor
 pre-packaging, trademark-filing assist, ongoing monitoring).
 
+**Distribution model — affiliate, not publisher of record**
+(see `docs/biIP_BOUNDED_INTELLECTUAL_PROPERTY.md` §13). For
+music releases (and analogous content types), Solace
+pre-packages the metadata and routes through existing
+distributors (DistroKid / TuneCore / CDBaby / AWAL etc.) with
+the chain certificate attached as IP-warranty. Solace does
+**not** become a registered distributor itself — that path
+carries publisher-of-record legal liability, multi-jurisdiction
+royalty-collection operations, and DSP-relationship gating that
+the affiliate position avoids. The user **retains their rights
+and signs into Spotify (or equivalent) themselves**; Solace
+facilitates. The "label" field on Spotify is metadata, not
+ownership — Solace can appear there for facilitated releases
+without claiming any stake in the work. The d=11 API surface
+(see AGENT_ROSTER + `BRT-engine/solace_os.py`) mediates between
+biIP entries and partner-distributor submission systems.
+Affiliate revenue per release routed (€0.50-€2.00 industry-
+typical) is incremental to creator-side biIP subscription
+revenue and B2B Platform API revenue from DSPs querying the
+chain.
+
 **Bounded-discipline product**: the same 15/16 / 1/16
 collaboration that makes EU AI Act Article 14 a structural
 theorem of the framework (see
 `docs/NECESSITY_DRIVEN_NOT_COMPLIANCE_DRIVEN.md`) is applied to
-consumer IP registration. The BI does the search at 15/16; the
-user is the 1/16 that closes the register on whether to
+consumer IP registration *and to the business risk position
+itself* — Solace chooses the affiliate layer because the
+structural safeguards are intrinsic there (chain + creator
+rights + partner-carried liability), the way the framework
+chooses bounded activation because the safeguards are
+intrinsic at the math layer. The BI does the search at 15/16;
+the user is the 1/16 that closes the register on whether to
 register at all; terms of service make the boundary explicit.
 Enterprise tier integrates **Justin Case** (AGENT_ROSTER §2.2,
 legal agent) for structured legal-counsel review; high-value IP
