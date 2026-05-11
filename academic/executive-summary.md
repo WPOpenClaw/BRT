@@ -160,9 +160,13 @@ and is itself part of the methodology contribution.
 
 ## Why Germany
 
-EU AI Act regulatory background; bounded architecture implements
-the spirit of Article 14 (human oversight) as a mathematical
-guarantee. Germany's compliance-first culture and the 27-nation
+Documented systems-level engagement with EU AI Act-adjacent
+infrastructure during the Act's drafting period (STOE archive
+timestamps; role ambiguous from records currently available,
+the framework will not overclaim). The bounded architecture's
+alignment with Article 14 (human oversight) is a **structural
+consequence of |ΔS|<1** — a mathematical guarantee derived from
+d=4 geometry, not from drafting access. Germany's compliance-first culture and the 27-nation
 EU sovereign deployment opportunity make a German university the
 natural institutional home. 24-month tenancy already secured in
 Essen NRW; family relocation in progress; Solace GMBH to be

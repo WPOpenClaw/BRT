@@ -658,8 +658,18 @@ training run: 672 epochs on the 4080 at ~2 days per 168 = ~8 days.
 | 13 models × 16 deep | 832 GB | 416 GB |
 | 13 models × 16 deep (fp16) | — | 416 GB ✓ fits on 500GB |
 
-**For deep training: save checkpoints in fp16.** fp32 for 13 deep-trained
-models exceeds 500 GB. fp16 fits with 84 GB spare.
+**Storage planning for deep checkpoints.** fp32 for 13 deep-trained
+models exceeds 500 GB at 16 checkpoints per model. fp16 storage halves
+the footprint to 416 GB (fits 500 GB with 84 GB spare) **but breaks
+bit-exact resume** — re-loading an fp16-saved checkpoint into an fp32
+training run does not round-trip byte-equal, which violates the
+reproducibility discipline (see `docs/MAY_14_DGX_SPARK_PROVISIONING.md`
+§0.6 Delta checkpoint round-trip probe). **Recommended path:** keep
+fp32 checkpoints for the four truth-pulse checkpoints per model
+(epochs 42, 84, 126, 168 — 4 × 13 × ~0.5 GB ≈ 26 GB total), and only
+quantise to fp16 for intermediate / non-pulse checkpoints if storage
+pressure forces it. The pulse checkpoints are the audit artefacts;
+those must remain fp32.
 
 Or: deep-train ONE model first. 64 GB fp32 for 16 checkpoints. Prove the
 concept. Then decide whether to deep-train all 13.

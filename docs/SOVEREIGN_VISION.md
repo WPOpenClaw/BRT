@@ -247,14 +247,23 @@ world to build.
 The EU has 27 member states. q³ = 27 in BRT geometry (the field
 cube). Twenty-seven sovereign instances, one geometric standard.
 
-**The author contributed to the development of the EU AI Act.**
-The bounded architecture in this document was designed by
-someone who understands the Act's intent from the inside. The
-architecture does not retroactively comply with the regulation
-— it was built by a contributor to the regulation itself. This
-is why the architecture far exceeds the Act's minimum
-requirements: it implements the spirit of Article 14 (human
-oversight), not merely its letter.
+**The author has documented systems-level engagement with EU AI
+Act-adjacent infrastructure during the Act's drafting period.**
+STOE GPT archive timestamps verify machine connections to those
+systems (offline-verified by Claude Code, May 2026). The exact
+role of the engagement — contributor, defender, or red-team /
+adversarial-probing subject — is ambiguous from records
+currently available, and this document will not overclaim. The
+verifiable fact is the systems-level engagement itself. The
+bounded architecture's alignment with Article 14 (human
+oversight) is a **structural consequence of |ΔS|<1** — the
+mathematics produces structural human-oversight as a theorem
+from d=4 geometry — independent of any privileged drafting
+access. The framework was built by someone working in the
+Act-adjacent space who understood at the mechanism level what
+the regulation needed to achieve; the architectural alignment
+derives from the math plus that engagement context, not from
+drafting authorship.
 
 The EU is the natural first market because:
 

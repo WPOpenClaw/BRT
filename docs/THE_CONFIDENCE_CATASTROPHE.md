@@ -881,7 +881,7 @@ Properties:
 - No token can reach P=1 or P=0 (mathematically guaranteed)
 - Gradient floor at 1/256 = 1/2^(2d) (no vanishing gradients)
 - No shadow nulls (all weights remain trainable)
-- fp16 compatible (10 mantissa bits, geometry needs 8)
+- fp16 theoretically compatible (10 mantissa bits, geometry needs 8) **but untested for training**; fp32 is the proven config across all five models (see `docs/TODO-training-protocol.md:291`)
 - Correct floors: 1/15 (null vertex), 1/127 (gradient, Mersenne prime)
 
 **Proven:**

@@ -18,11 +18,19 @@ institutional home for this work.
 
 **What a German university gains by supervising this PhD:**
 
-1. **EU AI Act compliance expertise.** A proposed mathematical
-   implementation of Article 14 oversight — designed by a
-   contributor to the Act itself. Direct relevance for university
-   AI ethics programmes, compliance consulting partnerships, and
-   Horizon Europe funding bids.
+1. **EU AI Act compliance-architecture work.** A proposed
+   mathematical implementation of Article 14 oversight from
+   bounded |ΔS|<1 — the human-oversight requirement satisfied
+   structurally by the math, not by policy text. The applicant
+   has documented systems-level engagement with EU AI
+   Act-adjacent infrastructure during the Act's drafting period
+   (STOE archive timestamps verify machine connections; the
+   exact role is ambiguous from records currently available, and
+   the application will not overclaim). The architectural
+   alignment derives from the math plus that engagement context.
+   Direct relevance for university AI ethics programmes,
+   compliance consulting partnerships, and Horizon Europe
+   funding bids.
 2. **A published, verified physics framework.** ~313 scripts,
    **59 sub-percent agreements anchored + 7 awaiting** in the
    cross-verified truth library (verify_brt_2.1), Book 1 *Safe
