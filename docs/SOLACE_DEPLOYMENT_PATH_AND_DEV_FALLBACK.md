@@ -182,6 +182,148 @@ choice on further reflection. Intellectual honesty
 *including being honest that something is better than you
 first thought*.
 
+### §0.6 RLHF as module caller, not module loader
+
+A critical architectural distinction the user named:
+
+> *"the trusted rlhf llm layer the user speaks via — perhaps
+> the actual language layer the module caller, not loader
+> caller"*
+
+The RLHF tier (Tier 1 from §0.1) is positioned as the
+**module caller**, not the **module loader**:
+
+- **Module caller**: receives user input, classifies the
+  request, routes it to the appropriate bounded BI module
+  (Warren for financial; Justin Case for legal; Mandela
+  for security; Teresa Green for mental health; etc.),
+  gets the response, may format for delivery
+- **Module loader (NOT this)**: would mean the RLHF model
+  loads, initialises, or controls the bounded BI modules
+  themselves
+
+The structural difference matters:
+
+| RLHF as caller (this architecture) | RLHF as loader (rejected) |
+|---|---|
+| Bounded BI modules are autonomous | Bounded BI modules controlled by RLHF |
+| RLHF routes; module decides | RLHF decides; module computes |
+| RLHF's RLHF-trained biases stop at the routing layer | RLHF's biases propagate into module decisions |
+| Module's bounded discipline preserved end-to-end | Module's discipline filtered through RLHF prior |
+
+The caller pattern lets the RLHF tier do what it's good at
+(natural-language interface; wide-pattern detection;
+request classification) without compromising what the
+bounded BI modules are good at (mathematically-bounded
+domain-specific decisions).
+
+**The user's language interface IS the RLHF layer**. When
+a user says *"Hey Drift, what's the VAT rate on
+imported services from outside the UK?"*, the RLHF layer
+parses the natural language, recognises this is a
+financial/tax question, routes it to Warren. Warren
+computes the answer under the bounded discipline. The
+answer comes back through the RLHF layer for natural-
+language delivery. Warren made the decision; RLHF
+delivered it.
+
+### §0.7 100% accuracy on anchored facts
+
+The user named another property: *"can regurgitate
+anchored facts with 100% accuracy"*.
+
+For requests that resolve to **chain-anchored facts**,
+the RLHF layer **does not generate from latent space** —
+it retrieves the anchored value directly:
+
+| Source | Retrieved verbatim |
+|---|---|
+| Truth library (`verify_brt_2.1.py`; 64 cross-verified constants) | The numerical value + source + last-verified timestamp |
+| User's own chain (their posts, notes, calendar, biIP entries, marketplace history) | The exact content + timestamp + classification |
+| Other users' public chain entries (subject to privacy permissions) | The exact content + author + timestamp |
+| Chain-anchored consent receipts (per `DRIFT_USER_AVATARS.md` §7.3) | The exact event + parameters + outcome |
+| Truth-library-equivalent domain facts (Mandela's security CVE list; Warren's tax tables; Justin Case's case-law references) | Verbatim from the anchored source |
+
+The pattern: **anchored fact retrieval is deterministic;
+generation is bounded**. The hallucination class of error
+(RLHF making up plausible-sounding facts) is **structurally
+prevented** for facts that have a chain anchor — the
+system always retrieves the anchored value rather than
+generating.
+
+For requests that don't have a chain anchor (genuinely
+open-ended generation; new content creation), the bounded
+BI modules generate under the discipline. RLHF doesn't
+generate facts; it interfaces between users and the
+anchored data layer + the bounded BI generation layer.
+
+This is one of the architecture's strongest structural
+claims: **for anchored facts, Drift cannot hallucinate
+because it doesn't generate them**.
+
+### §0.8 Real-time gating control plane
+
+The user named the final architectural piece:
+
+> *"we can turn on or turn off the gating from warn to
+> stop if we have to on any topic in real time should
+> something really bad happen"*
+
+The platform retains a **meta-control plane** for
+emergency gating adjustments. For specific topics, at
+specific times, the gate behaviour can be adjusted from
+*warn* (the default) to *stop* (refuse to engage). Use
+cases:
+
+- **Active crisis event** (terrorism attack; mass-casualty
+  event; immediate safety concern) — content related to
+  the event is briefly gated to *stop* while authorities
+  investigate; preserves user safety; prevents
+  amplification of harmful content during the
+  fast-moving information environment
+- **Major scam wave** — content matching a specific
+  active scam pattern is gated to *stop* while the
+  bounded BI fleet is recalibrated to handle it natively
+- **Catastrophic platform-misuse event** — if a specific
+  pattern is being weaponised at scale, gating can rise
+  temporarily to allow the bounded BI to catch up
+
+Constraints (the bounded discipline applied to the
+control plane itself):
+
+- **Time-bounded**: every gate adjustment has an expiration
+  timestamp; expiry returns to default. Indefinite gates
+  are not permitted.
+- **Topic-scoped**: never blanket adjustments; only specific
+  content patterns. *"All political content"* is not a
+  permitted gate target; *"content matching active-fraud
+  template X"* is.
+- **Chain-audited**: every gate adjustment is chain-anchored
+  with reason, scope, expiration, authoriser, and
+  rationale. The user can query: *"why is topic X
+  gated?"* and get the chain entry.
+- **User-notified**: when a user encounters a gated topic,
+  they see: *"Drift has temporarily increased gating on
+  this topic class due to [reason]; gate expires
+  [timestamp]; chain entry [link]"*. Transparent; not
+  silent.
+- **Reversible**: an adjustment can be reverted before
+  expiration if conditions change. Reversal is also
+  chain-anchored.
+- **Authorisation-required**: gate adjustments require
+  AuthorityRegister-d=11 authorisation (per
+  `BOUNDED_SAFETY_ARCHITECTURE.md` Layer 11; Mandela
+  authority class). Not single-person authority; requires
+  multi-stakeholder approval at the platform level.
+
+This gives the platform the ability to respond to
+genuine emergencies (where the default warn-then-let-
+post architecture is too permissive for the window
+before bounded BI catches up) without sacrificing the
+default architecture's user-agency-preservation. The
+control plane is the *exception* path, not the routine
+operation.
+
 ---
 
 ---
