@@ -169,6 +169,203 @@ This is the **bounded-discipline social-media platform**.
 The pause is what other platforms cannot deliver because
 they're stuck on binary moderation.
 
+## §4a. The equilibrium argument — why this works over time
+
+The token economy isn't just a per-post mechanism — it
+produces a **platform-wide equilibrium** as the cost
+structure becomes publicly known. The dynamics that produce
+this equilibrium are themselves the structural moat.
+
+### §4a.1 ToS transparency as the activator
+
+The token-cost mechanism is written into Drift's terms of
+service. Every user, on sign-up, acknowledges:
+
+1. Each post is bounded-BI classified before submission
+2. The token cost is set by the classification
+3. The classification reasons are surfaced to the poster
+4. Every classification is chain-anchored and auditable
+5. Bounded BI can make mistakes (15/16), appeals are
+   available
+
+The transparency is what activates the equilibrium.
+Other platforms' moderation policies are either opaque
+(*"we may suppress content that violates our guidelines"*
+— what guidelines? what suppression?) or post-hoc
+(*"your post was removed because…"* — after the fact).
+Drift's policy is **mathematically explicit at the moment
+of posting**: this post costs N tokens because of
+classification reasons P, Q, R; you can see this before
+you post.
+
+### §4a.2 The audience knows the cost
+
+Optional public token-cost labels per post (opt-in for
+top-tier users; default-on for institutional / brand /
+verified accounts; default-off for general users) make
+the cost-paid visible to the audience reading the post.
+For accounts with the label on:
+
+- A post tagged *"1 token (honest factual)"* reads as
+  routine self-expression
+- A post tagged *"40 tokens (aggressive register)"* reads
+  as *"the author paid €0.30 to say this in this way"*
+- A post tagged *"500 tokens (dangerous register)"* reads
+  as *"the author paid €4 to post this content; they
+  knew the BI surfaced multiple severe concerns"*
+
+The audience's interpretation of any given post shifts
+based on the cost-paid. Inflammatory content from someone
+who paid 40 tokens reads differently than the same content
+posted at 1 token (which would mean the BI classified it
+as honest factual — which would not happen for actually
+inflammatory content; the high cost is the signal that
+the BI flagged it).
+
+For institutional accounts the cost label is mandatory
+(news organisations, brands, verified-public-figure
+accounts) — readers should know whether the *Daily Telegraph*
+account paid 1 token or 40 tokens to post a given piece
+of commentary. Same content reads as *"factual reportage"*
+in the first case and *"editorial provocation"* in the
+second.
+
+### §4a.3 Why trolls vanish or argue with themselves
+
+When the token-cost mechanism is publicly known and the
+cost-paid is visible per post, the troll's incentive
+structure collapses:
+
+- **Goal of trolling**: provoke audience reaction
+  (engagement, anger, attention)
+- **Drift's audience**, knowing the post was paid for at
+  high cost (BI flagged aggressive / dangerous register):
+  reads it as *bought speech*, not authentic discourse
+- **Audience response**: disengages — no replies, no
+  shares, no engagement; the platform's other users
+  don't take the bait because the bait is *visibly bought*
+- **Troll's outcome**: spent €4-20 to post something that
+  reached an audience that didn't engage
+
+Two stable outcomes:
+
+1. **Trolls leave the platform**. Trolling becomes
+   economically AND socially unrewarding. The combination
+   is what other platforms haven't achieved — Twitter's
+   ban-then-unban cycle reduces engagement temporarily but
+   doesn't reduce the *incentive*; Drift's token economy
+   reduces the *incentive itself*.
+2. **Trolls stay but argue with themselves**. The trolls
+   who remain are paying premium prices to post into a
+   void. The audience already knows they're paying;
+   knowing this, the audience treats their posts as
+   noise; they may find each other (other paying trolls)
+   but their reach into the general audience is structurally
+   bounded by the audience's awareness of cost.
+
+Either outcome is the system working as designed. The
+troll's economic-and-social ROI is permanently negative;
+the platform's general audience is permanently insulated.
+
+### §4a.4 The pay-to-harm-cost inversion
+
+This is the structural inversion of every other
+platform's incentive scheme:
+
+| Other platforms | Drift |
+|---|---|
+| Pay to amplify (Twitter Blue / promoted posts / Facebook ads) — payment increases reach | Pay to post harmful content — payment doesn't increase reach, just permits posting at all |
+| Highest-paying voices have most reach | Highest-paying voices on Drift are the ones posting the most-flagged content; the audience knows it |
+| Quality content competes against paid content for visibility | Quality content costs 1-2 tokens (within free / Pro allocation); paid content is only paid because BI flagged it |
+| Wealthier users have structural advantage | Wealthier users can post anything but cannot buy audience engagement; reach is content-quality dependent |
+
+Drift makes payment a signal **of having posted content
+the BI flagged**, not of having paid for visibility. The
+incentive to pay is *inverted* — paying becomes a
+disclosure rather than an enhancement.
+
+### §4a.5 The reason for decent users to pay
+
+Reasonable users have no per-post cost pressure (their
+honest factual posts stay at 1-2 tokens within their
+allocation). But they have **structural reasons** to pay
+for subscription tiers anyway:
+
+- Higher monthly token allocation means even less pressure
+  during high-posting periods
+- Pro Plus / Enterprise tiers include the bounded
+  recommendation protocol (better drafting suggestions
+  pre-post)
+- Justifies the platform's existence (subscription
+  revenue keeps the token economy possible)
+- Joins them to a community where bounded discipline is
+  the operational norm — paying signals their endorsement
+  of the platform's structure
+- Cross-product bundling (Solace Pro Bundle from the
+  subscription review) — Drift Premium + biIP Pro +
+  Figure-Agent tokens at a discount
+
+The combination means: **trolls have decreasing reason to
+pay (no return on investment); decent users have
+increasing reason to pay (cross-product value + platform
+discipline)**. The subscription-revenue selection effect
+favours the user base that makes the platform good.
+
+### §4a.6 What this looks like over time
+
+Drift's expected trajectory under the equilibrium:
+
+- **Months 1-6**: early adoption; the token economy is
+  novel; some trolls test it; the public cost-paid labels
+  make the system's behaviour visible to all observers
+- **Months 6-18**: known-as-effective; user base
+  self-selects; ToS becomes the standard reference
+  ("at Drift, your posts have published cost"); trolls
+  who tried have moved on
+- **Months 18+**: platform-wide equilibrium; civil
+  discourse is the default not because anyone enforces
+  it but because the economics make it the dominant
+  strategy; the audience is trained to read cost-paid
+  as a signal; cross-product bundling produces
+  multi-product lock-in for the user base that values
+  bounded discipline
+
+The framework's discipline applied to social media
+produces civility-as-side-effect at platform scale, same
+shape as the discipline that produces Article 14
+human-oversight-as-side-effect at the AI architecture
+layer. **Bounded systems produce structural safeguards as
+side-effects** — the central claim of the framework,
+operationalised at the speech surface.
+
+### §4a.7 What this requires (and doesn't)
+
+What it requires:
+
+- Transparent ToS at sign-up (mandatory)
+- Public cost-paid labels (default-on for institutional
+  accounts; opt-in for general; mandatory-disclosed-on-
+  audit for all)
+- A reliable, bounded-BI classifier (the three-gate
+  scanner discipline + chain audit + appeals process)
+- Subscription / top-up payment infrastructure (biPay /
+  Stripe)
+
+What it does NOT require:
+
+- A team of human moderators making controversial
+  decisions about borderline content
+- An algorithmic suppression system that no one can
+  inspect
+- A political stance on which kinds of speech are
+  acceptable
+- Account banning as a primary tool
+
+This is the bounded-discipline platform: the math runs
+the moderation, the chain audits the math, the user is
+the 1/16 closing the register on each post. The
+equilibrium follows.
+
 ## §5. Tier-aligned token allocations
 
 Per the Solace Unified Tier Architecture
