@@ -496,6 +496,16 @@ The avatar's role evolves over the user's tenure on Drift:
   responses for the user's approval, summarises threads,
   surfaces patterns ("you've been engaging more with topic
   Y; want me to alert you when new posts on Y appear?").
+  Routes legal-shaped questions to Justin Case
+  (`AGENT_ROSTER.md` §2.2) with structured handoff;
+  routes accounting / financial questions to Warren
+  (§2.8); helps draft documents and worksheets in the
+  user's voice; helps submit prior-art entries on biIP
+  (`biIP_BOUNDED_INTELLECTUAL_PROPERTY.md`); assists with
+  community-vote participation on Drift platform
+  improvements (`DRIFT_COMMUNITY_VOTING.md`) — *"there's
+  a proposal in your interest area; want me to summarise
+  the discussion before you vote?"*.
 - **Year 2+ — Embedded personal-thinking partner**: the
   avatar is woven into the user's daily decision-making,
   always opt-in per-interaction, always at the user's pace.
