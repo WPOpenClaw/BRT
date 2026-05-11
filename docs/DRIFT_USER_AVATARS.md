@@ -505,7 +505,15 @@ The avatar's role evolves over the user's tenure on Drift:
   community-vote participation on Drift platform
   improvements (`DRIFT_COMMUNITY_VOTING.md`) — *"there's
   a proposal in your interest area; want me to summarise
-  the discussion before you vote?"*.
+  the discussion before you vote?"*. When the question
+  is too case-specific for a bounded agent (Warren /
+  Justin Case / Teresa Green / etc.), the avatar routes
+  to the **professional-services marketplace**
+  (`DRIFT_PROFESSIONAL_SERVICES_MARKETPLACE.md`) —
+  surfaces verified Drift-using professionals who are
+  online now, with chain-anchored trust metrics and %
+  confidence per match, in the user's voice with honest
+  opinion attached.
 - **Year 2+ — Embedded personal-thinking partner**: the
   avatar is woven into the user's daily decision-making,
   always opt-in per-interaction, always at the user's pace.
