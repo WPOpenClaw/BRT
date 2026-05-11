@@ -1505,6 +1505,23 @@ parameters. The 659M figure quoted in §4-§7 cost economics is the
 | All domains share same shadow nulls | Different fine-tuning = different blind spots |
 | "Jack of all trades" | Specialist at 15/16 per domain |
 
+**A new agent class: per-user avatars** (added 2026-05-11).
+In addition to the shared domain agents (Mandela, Justin Case,
+Warren, etc. — one per domain, many users), the fleet now
+supports **per-user personal avatars** — one small fine-tuned
+LM per opted-in user, trained on that user's own bounded-
+discipline posting cadence, opt-in and consent-anchored on the
+chain. The avatar represents the user's *best self* as
+evidenced by their own posts; intervenes in the user's own
+voice at impulse-moments (the canonical *"hey buddy, that's not
+like you"* register); offers alternative phrasings the user
+themselves would have written if calmer. Full architecture in
+`docs/DRIFT_USER_AVATARS.md`. The John-and-Dave canonical
+scenario captures the load-bearing case: friends with friendly
+political rivalry, online-disinhibition risk, opt-in avatar
+intervention, network-effect adoption across users, real-world
+transfer of bounded discipline to offline relationships.
+
 ### 3.2 The Modular Fleet
 
 ```

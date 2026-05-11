@@ -289,6 +289,21 @@ about to do, with the cost in view, with their words in view,
 with time to think. This is the slow-thinking interface
 built into the platform.
 
+**Per-user extension — the User Avatar pattern.** For users who
+have opted in to a personal avatar (a small fine-tuned LM
+trained on their own bounded-discipline posts), the cost-
+confirmation modal gains an additional surface: the user's
+own avatar weighs in *in the user's own voice* with a *"hey
+buddy, that's not like you"* intervention, offering specific
+alternative phrasings drawn from the user's own prior writing.
+This personalises the cognitive friction at the most intimate
+scale — the user is reminded of themselves, by themselves, in
+their own voice. Full architecture in
+`docs/DRIFT_USER_AVATARS.md`. The John-and-Dave scenario
+documented there is the canonical case: bounded-discipline
+learned through repeated intervention transfers to offline
+relationships over months of use.
+
 ### §2a.7 Why this is a safety architecture, not just UX
 
 Most social platforms treat impulse-post moderation as a
