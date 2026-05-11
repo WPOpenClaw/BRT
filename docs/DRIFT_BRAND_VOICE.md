@@ -87,6 +87,11 @@ the tagline that fits.
 | B-1 | Drift. One balance. Every service. Save 10% in biCoin. | biCoin onboarding / financial-stack pages |
 | B-2 | Drift. Pay in biCoin, save everywhere. | Cross-product attach campaigns |
 | B-3 | Drift. The conversation, the payment, the chain — all one. | Financial-stack positioning |
+| B-4 | **biCoin — the coin that grows with you.** Start saving 10% on all our products and services today. | biCoin standalone sign-up / dedicated biCoin landing page / onboarding CTA |
+| B-5 | biCoin. Earn it. Hold it. Spend it. Watch it grow. | biCoin lifecycle explainer; investor / user education |
+| B-6 | biCoin. You hold it. We hold it. We both win. | Co-holding model framing; aligned-incentive pitch (press / investor) |
+| B-7 | biCoin. Money you earn just by using Drift. | Cashback-in-biCoin onboarding; new-user explainer |
+| B-8 | biCoin. Yours forever. Use it when you want. | No-expiration framing; property-rights reassurance |
 
 ### §2.6 "Drift" name plays (the family of puns)
 
@@ -269,6 +274,42 @@ Save 10% across every Solace product when you pay in biCoin
 [ €10 → 90 biCoin ]   [ €50 → 540 biCoin (10% bonus) ]
 [ Pay with card ]    [ Pay with biCoin from another wallet ]
 ```
+
+### §3.11a biCoin standalone onboarding / landing page
+
+For the dedicated biCoin sign-up surface (users coming
+in via biCoin marketing, financial-stack campaigns,
+press) — the user-authored canonical hero copy:
+
+```
+biCoin — the coin that grows with you.
+
+Start saving 10% on all our products and services today.
+
+[ Get started here → ]
+```
+
+Supporting copy below the hero (optional, contextual):
+
+```
+Pay for any Solace product in biCoin and save 10%
+— forever. Earn biCoin as cashback on card payments.
+Hold it as long as you want; biCoin never expires.
+Gift it to friends. Spend it across the ecosystem.
+
+You hold it. We hold it. We both win.
+```
+
+The biCoin-as-thing focus (rather than "Drift's payment
+rail") matters here — this is the surface where users
+encounter biCoin first, before they encounter Drift's
+broader feature set. The "grows with you" framing
+captures the co-holding model (per
+`docs/BICOIN_BIDRIFT_FINANCE.md` § "External upside")
+without naming the technical mechanism explicitly. The
+"you hold it / we hold it / we both win" line captures
+the aligned-incentive structural property in plain
+English.
 
 ### §3.12 Boost / ad purchase flow (consent-based)
 

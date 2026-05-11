@@ -164,6 +164,26 @@ roadmap. If it works empirically, it strengthens the
 authentication layer; if it doesn't, the architecture
 survives without it (other layers carry the load).
 
+**Update (2026-05-11): the User Avatar architecture
+provides the consent + data infrastructure to make this
+layer testable**. The User Avatar pattern
+(`docs/DRIFT_USER_AVATARS.md`) is *also* the data and
+consent infrastructure for geometric-fingerprint research:
+opt-in users have explicitly consented to their bounded-
+discipline posts being used to train a model of their
+patterns; the training corpus is clean, well-labelled, and
+chain-anchored. The research path: single-user pilot (the
+framework's user runs the first study on himself) → friendly
+cohort pilot → opt-in production research → eventually
+opt-in account-security feature if validated. The forensic
+strength of typing cadence is well-established in adjacent
+fields (stylometry, forensic linguistics); the framework's
+contribution is the *consent-anchored data infrastructure*
+that makes the research ethical at scale. See
+`docs/DRIFT_USER_AVATARS.md` §3.6 for the full bridge.
+Layer 5 status remains "untested" formally — but the path
+from untested-to-tested is now scoped, ethical, and named.
+
 ### Layer 5 — Chain anchoring
 
 **What it does**: Every classification, payment, post,

@@ -351,6 +351,59 @@ Recommended convention:
   Solace's marketing-spend on biCoin adoption,
   permanently maintained for users in the ecosystem.
 
+### §7.1 Unified fee architecture across all transactions
+
+Solace's transaction fee is **deliberately uniform**: every
+Drift transaction (boost, biIP registration, professional-
+services marketplace engagement, ad spend, etc.) carries a
+**1% Solace transaction fee** in biCoin equivalent — settled
+via biPay regardless of payment method. The cross-border
+bridge fee (per `docs/BICOIN_BIDRIFT_FINANCE.md` § "Cross-
+border architecture") is a separate **0.5%** on biCoin
+currency conversions.
+
+That's the entire fee mental model. Users have **two numbers
+to remember** across the entire Solace ecosystem:
+- 1% Drift transaction fee
+- 0.5% biCoin cross-border bridge fee
+
+Plus the universal 10% biCoin discount when paying in biCoin.
+No variable per-product rates; no surprise markups; no
+per-jurisdiction price discrimination beyond what local tax /
+regulatory frameworks require.
+
+**Why uniform.** Variable per-product fees (2-5% marketplace,
+5-15% boosts, 10% IP filings) create friction at every product
+surface — users have to think about which product carries
+which fee. The unified 1% Drift rate across all transactions
+removes that friction; predictable; calmable; aligns with the
+framework's bounded-discipline aesthetic.
+
+**Cashback-in-biCoin pattern.** Every transaction generates
+biCoin credit for the user **regardless of payment method**.
+Users who pay by card still accumulate biCoin (~10% of
+transaction value as cashback credit). This is funded by the
+1% transaction fee + the 10%-discount-vs-cash margin (users
+who pay in biCoin save 10% but Solace still earns the 1%
+fee; users who pay in cash earn the 10% as biCoin credit;
+Solace's fee position is steady either way). See
+`docs/BICOIN_BIDRIFT_FINANCE.md` § "Cashback-in-biCoin" for
+the full mechanic.
+
+**Business external-payment opt-out.** Businesses with
+established payment systems (Stripe/Square/etc.) may opt to
+keep customer payment on their existing rails. They declare
+the external payment URL on their Drift business profile;
+the chain still anchors the engagement metadata; Solace
+still earns the 1% Drift fee on the matchmaking / boost
+event (priced separately, not via the customer payment).
+The customer does NOT earn biCoin cashback in this case
+(payment didn't flow through biPay), which is the structural
+incentive nudging businesses toward biPay adoption over time
+without forcing migration. See `docs/BICOIN_BIDRIFT_FINANCE.md`
+§ "Business external-payment opt-out" for the profile-URL
+declaration mechanism.
+
 ## §8. Migration plan
 
 Solace has no paying customers yet for most products.
