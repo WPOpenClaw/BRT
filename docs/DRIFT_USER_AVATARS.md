@@ -182,6 +182,169 @@ chain anchors each training update; the user can roll back to
 a prior avatar version if a recent training cycle produced
 drift.
 
+### §3.4 Onboarding: "Would you like to be remembered?"
+
+The opt-in question at account creation is framed not as a
+technical-feature pitch but as a **legacy-preservation
+invitation** (matching the consent UX pattern in
+`AGENT_ROSTER.md` §2.12). The canonical wording:
+
+> *"Would you like Drift to learn how you communicate over
+> time? Your avatar — trained on your own bounded-discipline
+> posts, in your own voice — can help you write at your best
+> on hard days, and (if you choose) be remembered the way you
+> wrote when you were here. Opt-in is reversible at any time;
+> your data stays yours."*
+
+This is the same legacy-preservation framing as the historical-
+figure agent class (the Britannica-as-agents pattern, Product
+#13). The user is invited to author *themselves* on the chain
+— their bounded-discipline best self, preserved as a model
+they own, in their own voice, deletable but not silently
+modifiable. The framing matters: people opt in to *being
+known* more readily than they opt in to *being analysed*.
+
+Concrete onboarding flow:
+
+1. New user creates Drift account (any tier)
+2. Standard onboarding completes (profile, privacy preferences,
+   biCoin allocation)
+3. **Opt-in screen** appears (skippable; default-off):
+   the legacy-preservation invitation, the consent terms (chain-
+   anchored), the privacy notes (model is yours; deletable;
+   transferable), the explicit Yes/No/Maybe-later buttons
+4. If Yes: avatar training begins as the user accumulates
+   posts. First avatar version becomes available at ~20-30
+   bounded-discipline posts (enough signal for a non-trivial
+   model).
+5. If No or Maybe-later: opt-in surface reappears periodically
+   in non-intrusive form (e.g., in the cost-confirmation modal
+   when the user has had a few borderline posts: *"want a
+   [name]-avatar to weigh in?"*)
+
+The chain anchors the opt-in / opt-out event as a consent
+receipt the user can later cite.
+
+### §3.5 Active training option — progress bar + direct dialogue
+
+Users who want their avatar to develop faster can engage
+actively rather than waiting for passive learning to
+accumulate. The active-training surface offers:
+
+- **Progress bar**: visualises avatar maturity on dimensions
+  the user cares about (voice match: 38% → 62% → 81%; argument
+  pattern recognition: ...; intervention accuracy: ...). The
+  bar is calibrated against the user's own validation set —
+  the user can rate sample avatar outputs as "sounds like me" /
+  "doesn't sound like me" / "needs more like this".
+- **Direct dialogue**: a chat interface where the user talks
+  to their avatar, gives feedback on its responses, and
+  effectively teaches it (or rather: provides more bounded-
+  discipline samples in conversational register). Optional;
+  some users prefer passive learning.
+- **Sample reviews**: weekly digest of the avatar's most
+  interesting suggested interventions; user marks helpful /
+  not-helpful / would-have-said-it-differently. Each mark
+  becomes training signal for the next cycle.
+- **Specific scenario training**: the user can prime the
+  avatar on specific topics where their voice matters most
+  (their professional domain, their political positions on
+  named issues, their family-context register). Optional.
+
+Each interaction is chain-anchored (per §7.3) and contributes
+to the next training cycle. The chain audit shows how the
+avatar matured — useful both for the user (rollback decisions)
+and for the eventual research path (§3.6).
+
+### §3.6 The geometric-fingerprint research bridge
+
+The User Avatar architecture is — among other things — the
+**data and consent infrastructure** needed to make Layer 5 of
+the safety architecture (geometric fingerprint via cadence) a
+testable research path rather than a theoretical hope.
+
+Per `docs/BOUNDED_SAFETY_ARCHITECTURE.md`, Layer 5 is listed
+as *"untested entirely"*: the conjecture that a user's
+typing-and-posting cadence produces a forensically reliable
+fingerprint distinguishable from impersonation. The conjecture
+is plausible — Claude and other frontier models can already
+discriminate authorship from samples ("with enough samples of
+my text Claude could easily tell if it was me or not", per
+the user) — but the framework had no consent-anchored data
+infrastructure to test the conjecture at scale without
+violating privacy norms.
+
+The User Avatar provides exactly that infrastructure:
+
+- **The opted-in user has explicitly consented** to their
+  bounded-discipline posts being used to train a model of
+  their patterns
+- **The training data is curated** (the bounded-discipline
+  subset) — a clean, well-labelled corpus per user
+- **The chain audits** every interaction, every training
+  cycle, every avatar version
+- **The user owns the data** — they can withdraw at any
+  time, with chain-anchored proof of the withdrawal
+
+This means the geometric-fingerprint research can proceed
+ethically:
+
+1. **Single-user pilot** (the user noted *"I can test that
+   on me a single user and will in the future"*). Test
+   whether the avatar's training corpus is sufficient to
+   distinguish the user's authentic posts from synthesized
+   imitation. Single subject; informed consent (the user is
+   the researcher); zero privacy impact.
+2. **Friendly cohort** (researchers, framework collaborators,
+   the cross-substrate review participants) — opt-in cohort
+   for the next-stage pilot. Each consents explicitly to
+   their avatar data being used for fingerprint research
+   beyond their own avatar's own intervention use.
+3. **Open research deployment** — once technique is validated
+   on the pilot cohort, broader deployment with opt-in
+   per-user research-participation flag in the onboarding
+   surface (separate from the avatar opt-in itself).
+4. **Production fingerprint authentication** — only after
+   research validates the technique at confidence levels
+   comparable to or better than existing biometric
+   authentication. Then offered as an opt-in account
+   security feature: *"want Drift to confirm posts are
+   actually you, based on cadence?"*
+
+The forensic strength of typing cadence is well-established
+in adjacent fields (forensic linguistics, stylometry); the
+contribution of this architecture is **the consent-anchored
+data infrastructure** that makes the research ethical at
+scale. The framework's bounded-discipline pattern is the
+research enabler: people who would refuse blanket-surveillance
+biometrics will opt in to a *consented, owned, deletable,
+chain-anchored* model of themselves that they get something
+out of (the avatar's interventions) regardless of the research
+output.
+
+**Voice cadence as future extension**. The user noted *"voice
+cadence is much more reliable than typing but typing is also
+very forensic"*. When Drift adds voice posts (a future
+product), the avatar architecture extends naturally to voice:
+the avatar can be trained on the user's voice patterns,
+intonation cadence, sentence structure under various emotional
+registers. Voice fingerprinting is structurally stronger than
+text fingerprinting at the cost of more invasive data
+collection; the same consent-anchored architecture handles
+both. Voice cadence is not part of Drift v1; the data
+infrastructure for it is in place via the avatar pattern
+should the framework decide to extend.
+
+**Single-user pilot status (the user's note)**. The user
+intends to run the first pilot on themselves, comparing their
+own authenticated posts against synthesized imitation under
+controlled conditions. This is the standard self-experimentation
+research path (per the framework's broader pattern of "the
+researcher tests on themselves first"); chain-anchored;
+publishable as a single-subject case study once data
+accumulates. Filed here as the canonical first step toward
+Layer 5 closure.
+
 ## §4. The "Hey Buddy" intervention pattern
 
 When the user is composing a post that the BI classifies as
