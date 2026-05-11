@@ -122,6 +122,202 @@ themselves.
   economy does not silence dissent; it taxes incitement.
   These are distinguishable in cadence.
 
+## §2a. Live typing-time classification + the explicit-consent gate
+
+The cost-confirmation modal pattern in §2.3 surfaces the cost
+**at post-time**. For the typical user this is enough — they
+see the cost, edit or accept, post. But for the **impulse case**
+(the angry user thumping the keyboard, the user about to post
+something they'll regret tomorrow), post-time confirmation is
+too late in the decision cycle. The user has already committed
+emotionally to the post by the time they click; the cost modal
+is just a final friction they bulldoze through.
+
+Drift extends the bounded discipline upstream into the typing
+itself. The classification runs **live as the user types**, and
+the cognitive feedback appears in real-time:
+
+### §2a.1 What the user sees as they type
+
+While the user is typing, a live overlay updates with each
+substantive keystroke (debounced to ~500ms to avoid flicker):
+
+- **Current classification**: honest-factual / borderline /
+  aggressive register / dangerous register (updates as the
+  text evolves)
+- **Current cost**: how many biCoins this post would cost *right
+  now* (the cost is live; user watches it climb as they get
+  more inflammatory)
+- **Reputation impact preview**: the negation to the user's
+  profile reputation score if posted in this state
+  ("posting this would drop your hedge-discipline score by N
+  points; here's the chain-anchored consequence")
+- **Inline suggestions**: bounded-BI suggestions for lower-
+  classification phrasings, surfaced in a non-intrusive
+  margin (the user can accept or ignore)
+
+The user typing in a measured, factual way sees the cost stay
+at 1-2 biCoins. The user typing in escalating anger sees the
+cost climb to 5, 10, 20, 50 biCoins as the classification
+shifts. The reputation impact preview tracks the same curve.
+The user can feel the social and economic friction of their
+own escalation **in real-time, not as a post-hoc surprise**.
+
+### §2a.2 What happens when the impulse user hits POST
+
+The angry user refuses the live suggestions, finishes typing,
+and **emotionally smashes POST** as fast as their typing rhythm.
+Most platforms would submit the post here. Drift does not.
+
+Instead, when POST is pressed on a post classified above a
+threshold (borderline / aggressive / dangerous register), the
+**explicit-consent gate** fires. The user is bounced into a
+full-screen consent overlay containing:
+
+1. **The post displayed back to them** — their words, rendered
+   the way the audience would read them. Forced self-reflection;
+   they are now looking at what they wrote from outside their
+   head.
+2. **EXPLICIT CONSENT messaging** — *"This post is classified
+   [X]. By proceeding you accept the cost (N biCoins), the
+   reputation impact, and the chain-anchored audit trail. The
+   post is non-retractable once chain-anchored."*
+3. **Linked terms of service** — the full bounded-discipline
+   ToS, click-through. Most users will not read it. The link
+   exists so they cannot later claim they were not informed.
+4. **Visible cost + reputation impact** — same data as the
+   live overlay, restated in the consent screen.
+5. **A 30-second countdown on the final POST button** — the
+   button is greyed out and shows a countdown timer
+   (`POST (30s)` → `POST (29s)` → … → `POST` ready). The user
+   cannot click POST until the countdown completes.
+
+### §2a.3 What the 30-second countdown actually does
+
+The countdown is **not a punishment**. It is **temporal
+friction** calibrated to the cognitive cycle of impulse.
+
+- **0-10 seconds**: the user is still in the emotional
+  reaction state; the limbic system is in charge; the rant
+  feels justified.
+- **10-30 seconds**: enough time for the prefrontal cortex
+  to come online; the user re-reads their own words; the
+  emotional charge subsides; they start considering whether
+  this is who they want to be.
+- **At 30 seconds**: the POST button activates. The user can
+  still post. Many of them, by this point, do not. They
+  edit, or cancel, or walk away. The angry post has been
+  paused by the math + the chain + the countdown,
+  cumulatively.
+
+The countdown is psychologically calibrated, not arbitrary.
+30 seconds is short enough that a genuinely intentional
+high-stakes post (a deliberate political statement; a hard
+truth told carefully) is only mildly inconvenienced. It is
+long enough that an impulse post gets the cognitive interrupt
+it needs.
+
+### §2a.4 What this is NOT
+
+- **Not blocking the post**. The user can absolutely still
+  post after the countdown. The architecture preserves user
+  agency; it just builds in cognitive friction for high-cost
+  posts.
+- **Not punishing**. The cost is the cost (the user accepts
+  it explicitly). The 30 seconds is the 30 seconds. No
+  additional penalty, no escalating wait times, no
+  shadow-banning.
+- **Not opaque**. Every step of the flow — live
+  classification, cost evolution, reputation impact, consent
+  overlay, countdown — is visible and chain-anchored. The
+  user always knows what's happening and why.
+- **Not infinite re-classification loop**. The post is
+  classified once when typing stops + once at POST press +
+  once at consent confirmation. The user is not stuck in
+  a cycle.
+- **Not censorship**. The system does not refuse to publish
+  any legal content. It surfaces friction proportional to
+  classification. Legal-but-aggressive content posts at high
+  cost with countdown; the user pays and waits; the post
+  lands. The chain anchors everything.
+
+### §2a.5 The structural pattern: cognitive friction as bounded discipline
+
+This is the bounded discipline applied to the **moment of
+impulse**:
+
+- Bounded mathematical classification (live BI scan)
+- Bounded economic cost (visible biCoin price as it climbs)
+- Bounded social friction (reputation impact preview)
+- Bounded temporal friction (30-second countdown)
+- Bounded cognitive friction (the post displayed back; explicit
+  consent screen)
+- Unbounded user agency (the user can still post — no gate is
+  ever a hard block)
+
+Each layer of friction is a side-effect of the bounded
+architecture, not a separately-designed censorship mechanism.
+The framework's central claim — *bounded systems produce
+structural safeguards as side-effects* — manifests at the
+impulse-post moment as: cost surfaces, reputation surfaces,
+time surfaces, the user's own words surface back to them. The
+user makes the call after seeing it all. Most often, the call
+they make is "actually, I'll edit it" or "actually, I'll not
+post that". The architecture has paused them without
+forbidding them.
+
+### §2a.6 Pattern A (BOUNDED_RECOMMENDATION_PROTOCOL) recursively applied
+
+This is the bounded recommendation protocol's Pattern A
+(agent rechecks terms before submission) taken to its
+fullest expression — recursively, in real-time, multiple
+gates layered:
+
+- **Live typing**: the agent suggests at 15/16 as the user
+  types (Pattern B step 2 applied continuously)
+- **POST press**: the agent surfaces the cost + reputation
+  + terms one more time (Pattern A: agent rechecks)
+- **Consent screen**: the agent shows the post back +
+  countdown (Pattern A pushed further — re-checking the
+  user's own confirmation)
+- **Final POST**: user is the 1/16 closing the register
+  after every gate has been honoured
+
+The user is never blocked, never censored, never
+shadow-banned. The user is consistently shown what they're
+about to do, with the cost in view, with their words in view,
+with time to think. This is the slow-thinking interface
+built into the platform.
+
+### §2a.7 Why this is a safety architecture, not just UX
+
+Most social platforms treat impulse-post moderation as a
+*reactive* problem (post lands; harm happens; takedown maybe;
+ban sometimes). Drift treats it as a *preventive*
+architectural problem — the friction is designed into the
+posting flow itself, before the harm propagates. This is:
+
+- **A safety contribution at consumer scale** — millions of
+  inflammatory posts that would have landed on other
+  platforms get reconsidered during the 30-second gate
+- **A research contribution** — the cognitive-friction-as-
+  bounded-discipline pattern is testable; success metric =
+  fraction of high-cost-flagged posts that are *not* posted
+  after the countdown vs. fraction posted; the chain audits
+  the data
+- **An AI safety pattern that generalises** — the same
+  multi-gate consent flow applies to any high-stakes AI
+  action (Mandela security audit before deploying; biIP
+  enterprise registration; Warren trade execution above
+  threshold). The pattern is "user is the 1/16; the system
+  builds cognitive friction for high-stakes actions;
+  agency is preserved; impulse is gated by design"
+
+This is the framework's bounded discipline applied at the
+human-interface boundary. The user retains complete agency.
+The architecture just makes sure the user's *considered* self,
+not their *impulse* self, is the one making the call.
+
 ## §3. What this replaces
 
 The bounded token economy replaces the binary-moderation

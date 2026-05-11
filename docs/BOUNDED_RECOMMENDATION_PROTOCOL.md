@@ -85,6 +85,24 @@ with the terms acknowledged at first acceptance); users
 who do want it get the agent's structured second-pass
 review at zero marginal cost.
 
+**Pattern A taken to its fullest expression: the
+live-classification + multi-step consent flow.** For
+high-stakes consumer surfaces (Drift posts in particular)
+Pattern A extends upstream into the typing itself —
+classification + cost + reputation impact + suggestions
+all update **live as the user types**, plus an
+explicit-consent gate with a 30-second countdown on the
+final POST button for posts flagged above threshold. The
+full architecture is documented in
+`docs/DRIFT_BOUNDED_TOKEN_ECONOMY.md` §2a (live typing-time
+classification + the explicit-consent gate). The key
+insight there: bounded discipline applied to the **moment
+of impulse** produces cognitive friction as a side-effect,
+without ever blocking the user. The user is the 1/16
+closing the register after every gate has been honoured;
+the architecture's job is to ensure their *considered*
+self, not their *impulse* self, is the one closing it.
+
 ## §3. Pattern B — Four-step bounded recommendation flow
 
 When a user asks *"how do I do X?"* / *"what should I use
