@@ -106,6 +106,166 @@ At scale:
 - Even a microscopic share of either flow funds the entire
   Solace GmbH operation and the research programme
 
+### Cross-border architecture — per-country sovereignty + biCoin as bridge
+
+The structural shape that makes biPay/biCoin lighter to
+regulate than a unified global financial institution: **per-
+country biPay instances, each compliant with their own
+jurisdiction's banking rules, with biCoin as the cross-border
+bridge that doesn't itself touch any country's banking system**.
+
+The mechanism, by worked example. Stu in the UK wants to send
+funds to a contact in Germany:
+
+1. **UK side (Stu's biPay app)** — Stu opens the UK biPay app
+   under his UK biPay banking-registered account. He has £100
+   in his biPay GBP balance (or pulls it from a linked UK bank
+   account). He chooses *"Send to Germany — €X-equivalent"*.
+   The UK biPay app converts £100 → biCoin at the on-ramp rate
+   minus Solace's 0.5% transaction fee. The biPay app records
+   this as a GBP outflow on his UK-side ledger (UK tax
+   jurisdiction sees a £100 GBP transaction; Solace's 0.5% fee
+   is the GBP-side margin).
+2. **The bridge (biCoin on chain)** — the biCoin moves on
+   biChain from Stu's UK biPay wallet address to the recipient's
+   German biPay wallet address. This transfer is:
+   - On-chain (publicly auditable; immutable; SHA-anchored)
+   - Cross-border (not a banking transaction in any single
+     jurisdiction; it's a settlement-token transfer)
+   - Jurisdictionally neutral (the biCoin itself isn't held by
+     any country; it's the bridge)
+3. **Germany side (recipient's biPay app)** — the recipient
+   opens their German biPay app under their German biPay
+   banking-registered account. They see the biCoin arrival.
+   They choose *"Convert to EUR"*. The German biPay app
+   converts biCoin → €X at the off-ramp rate. The biPay app
+   records this as an EUR inflow on the German-side ledger
+   (German tax jurisdiction sees an €X EUR transaction).
+
+**The tax outcome:**
+- Stu reports the £100 GBP outflow in the UK (his UK biPay
+  account is registered with HMRC; the ledger is auditable)
+- The recipient reports the €X EUR inflow in Germany (their
+  German biPay account is registered with the Finanzamt; the
+  ledger is auditable)
+- Neither user has to worry about the cross-border conversion
+  step from a tax perspective; that happens on biCoin, which
+  is not held in either user's tax jurisdiction
+- Solace collects 0.5% in biCoin which is converted to fiat
+  on Solace's own per-jurisdiction accounting
+
+**Why this is lighter regulation than PayPal:**
+
+PayPal operates as a unified financial institution that has to
+comply with all jurisdictions it touches simultaneously. Every
+transaction goes through PayPal's books in some jurisdiction,
+which means PayPal needs to hold money-transmitter licenses,
+banking authorisations, AML/KYC compliance, and tax-reporting
+infrastructure in every country it operates in. The
+unified-FI model is what makes PayPal heavy.
+
+biPay's per-country model means each biPay instance is a
+local entity (or local-partner-bank-integrated entity) that
+only needs to comply with its own jurisdiction's rules. The
+UK biPay needs FCA authorisation; the German biPay needs
+BaFin authorisation; the US biPay needs MSB/MTL per state.
+But **none of them need to be authorised in the *other*
+jurisdiction** because the cross-border step is biCoin, which
+is jurisdictionally neutral (a settlement token, not a
+banking transaction). Each jurisdiction taxes its own users
+according to its own rules; biCoin is the bridge that doesn't
+break the per-jurisdiction sovereignty.
+
+This is the **sovereign biOS pattern applied to financial
+settlement** (`docs/SOVEREIGN_VISION.md`). Same architectural
+move: universal underlying layer (biCoin + biChain), per-
+jurisdiction handling at the boundaries (each country's biPay
+instance under its own regulator). The structural moat is
+identical: the framework's bounded-discipline architecture
+produces the cross-jurisdiction safeguards as side-effects of
+choosing the right separation of concerns.
+
+**What this requires per jurisdiction:**
+
+- Local biPay corporate entity (or strong local banking
+  partner) registered with the jurisdiction's financial
+  regulator
+- KYC / AML infrastructure compliant with local rules
+- Local fiat on-ramp / off-ramp banking partnership
+- Local sanctions-screening
+- Tax-reporting integration with local tax authority's
+  required schemas (UK: HMRC's MTD-aligned; Germany:
+  Finanzamt-aligned; etc.)
+
+**What this does NOT require:**
+
+- A unified global financial institution
+- Banking licenses in every country biCoin reaches
+- Cross-border money-transmitter authorisations
+- Centralised compliance team handling the union of all
+  jurisdictions' rules
+- biCoin itself to be regulated as a security in any single
+  jurisdiction (it's a settlement-token utility, not a
+  security; the regulatory status is per-jurisdiction)
+
+**The expansion path:**
+
+Phase 1 — UK + Germany (founder's two operational
+jurisdictions, post-relocation). FCA authorisation +
+BaFin authorisation. Initial corridor: GBP ↔ EUR. Pilot
+users: Solace ecosystem participants paying for products in
+biCoin.
+
+Phase 2 — EU expansion via MiCA passporting from BaFin
+(automatic across 27 EU member states once the German
+authorisation is in place). Corridors: EUR ↔ all EU
+national currencies (DKK, SEK, etc.); GBP ↔ all EU.
+
+Phase 3 — US via state-by-state MSB/MTL (NY, CA first; full
+50-state coverage is 18-30 months). Corridor: USD ↔ EUR /
+GBP / etc.
+
+Phase 4 — Asia (Singapore + Hong Kong + Japan); Latin
+America; Africa. Each jurisdiction is its own regulatory
+project but the **architecture doesn't change** — only the
+local biPay instance + banking partnership is added.
+
+**Revenue at scale (Solace's 0.5% fee):**
+
+| Volume (annualised) | Fee revenue |
+|---|---|
+| €10M (early — 1000 active users at €10K/yr each) | €50K |
+| €100M (year 2-3 — 10K users + B2B early adopters) | €500K |
+| €1B (year 4-5 — 100K users + significant B2B) | €5M |
+| €10B (year 5+ — 1M users + institutional volume) | €50M |
+| €100B (long-run — meaningful global remittance share) | €500M |
+
+For comparison: Wise (formerly TransferWise) processes
+~€100B/year and earns ~£600M in fees at ~0.6% effective
+take. PayPal processes ~$1.5T at higher margins (1-3%).
+Solace's 0.5% at 1% of Wise's volume would be ~€5M/year;
+at 10% of Wise's volume ~€50M/year. The market is large
+enough that even modest share is structurally significant.
+
+### What biCoin / biPay does NOT claim
+
+- **Not a bank.** Holds no deposits; doesn't lend; doesn't
+  pay interest. biPay is a payments app + settlement-token
+  bridge; per-jurisdiction biPay instance is the regulated
+  entity.
+- **Not investment advice.** biDrift Finance produces
+  analytics, not recommendations. Users decide.
+- **Not unregulated crypto.** biCoin is positioned as a
+  utility settlement token; per-jurisdiction regulation is
+  the path; the framework does not seek to operate
+  outside the regulatory perimeter.
+- **Not a stablecoin in the algorithmic sense.** biCoin is
+  pegged at the conversion-rate layer (on-ramp / off-ramp
+  uses fiat-pegged rates) but the chain itself is not a
+  reserve-backed stablecoin. The reserve question can be
+  answered later (full reserve, fractional reserve, or
+  liquidity-pool model — each has its trade-offs).
+
 ---
 
 ## biDrift Finance — institutional analytics

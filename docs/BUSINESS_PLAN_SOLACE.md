@@ -103,7 +103,8 @@ Solace has 16+ product lines, all built on one equation:
 - **biPi** — $75 bounded education device for 2.7 billion
   underserved learners.
 - **biPay + biCoin** — chain-linked contactless payments +
-  universal settlement token. The bounded financial stack.
+  universal settlement token + **cross-border bridge with
+  per-jurisdiction sovereignty**. The bounded financial stack.
   **Pay in biCoin and save 10% across every Solace product**
   (Drift token top-ups, biIP subscriptions, Solace Pro Bundle,
   Methodology engagements, Figure-Agent token packs,
@@ -111,7 +112,18 @@ Solace has 16+ product lines, all built on one equation:
   the adoption flywheel — top up biCoin once, save on every
   Solace purchase forever; biCoin acceptance compounds across
   products until it becomes the default settlement layer.
-  See `docs/DRIFT_BOUNDED_TOKEN_ECONOMY.md` §5 for the
+  Per-jurisdiction architecture (UK biPay under FCA; German
+  biPay under BaFin; US biPay under state MSB/MTL; each tax
+  ledger lives in the user's home jurisdiction; biCoin is the
+  jurisdictionally-neutral bridge) makes the regulatory lift
+  per-country instead of unified-global, which is the
+  structural advantage over PayPal's unified-FI model.
+  Revenue: 0.5% transaction fee at scale + 10% biCoin
+  marketing discount baked into the adoption flywheel.
+  See `docs/BICOIN_BIDRIFT_FINANCE.md` § "Cross-border
+  architecture" for the worked UK→Germany example +
+  expansion phases + revenue projections, and
+  `docs/DRIFT_BOUNDED_TOKEN_ECONOMY.md` §5 for the
   reference implementation of the biCoin discount UX.
 - **biDrift Finance** — institutional drift analytics. Bloomberg
   Terminal alternative at bounded confidence.

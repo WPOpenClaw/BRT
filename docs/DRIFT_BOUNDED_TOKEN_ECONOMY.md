@@ -380,13 +380,27 @@ allocations:
 | **Enterprise (creator / org)** | 50,000 tokens + bulk pricing | €100-500/mo | Brands, newsrooms, large creators; volume rate-limited only by classifier cost, not by allocation |
 | **Platform / Sovereign** | Negotiated | Negotiated | Bulk token allocation for institutional content publishers; governance + audit reporting included |
 
+**UX integration with biCoin.** The cost surface shown to
+users says **"this post costs N biCoins"**, not "N tokens".
+Tokens are the internal unit; biCoin is what the user sees.
+The unification means the user has one balance across the
+entire Solace ecosystem (Drift posts, biIP registrations,
+Solace Pro Bundle, Methodology, Figure-Agent token packs, etc.)
+and a single mental model — *"my biCoin balance"*. New users
+opening a free account see a starter biCoin allocation
+sufficient for sustained honest posting for weeks if their
+content quality stays in the 1-2-biCoin classification band;
+not enough to spam or harass by default. See
+`docs/BICOIN_BIDRIFT_FINANCE.md` § "Cross-border architecture"
+for the broader biCoin role across the financial stack.
+
 **Top-up pricing** (for users who exceed allocation):
 
-| Pack | Price (€ / card) | Price (biCoin) | Saving via biCoin |
+| Pack | Price (€ / card) | Price (biCoin direct) | Saving via biCoin |
 |---|---|---|---|
-| 100 tokens | €1.00 | 0.90 €-equivalent biCoin | 10% |
-| 1000 tokens | €8.00 (20% volume discount) | 7.20 €-equivalent biCoin | 10% on top of volume |
-| 10000 tokens | €60.00 (40% volume discount) | 54.00 €-equivalent biCoin | 10% on top of volume |
+| 100 biCoins | €1.00 | 0.90 €-equivalent biCoin | 10% |
+| 1000 biCoins | €8.00 (20% volume discount) | 7.20 €-equivalent biCoin | 10% on top of volume |
+| 10000 biCoins | €60.00 (40% volume discount) | 54.00 €-equivalent biCoin | 10% on top of volume |
 
 **Pay in biCoin and save 10%** is the universal pattern
 across every Solace product that accepts payment. The
@@ -626,6 +640,121 @@ Concrete implementation:
    aggressive content", but "your aggressive-classified
    posts cost 4x your honest-classified posts; here's
    the cost difference if you ever want to optimise")
+
+## §11a. Consent-based advertising (user-purchased boost + opt-in/opt-out)
+
+Drift's advertising layer is structurally different from the
+algorithmic-ad-injection model used by Twitter / Facebook /
+TikTok / etc. The pattern:
+
+### §11a.1 User-purchased boost
+
+Any user can buy a **post boost** in biCoin. The boost
+increases the reach of one of the user's own posts beyond
+their organic audience (followers + algorithmic discovery)
+into the opt-in advertising audience. The post must still pass
+the bounded-BI classifier the same way an organic post does
+— a boost doesn't suspend the cost / classification protocol.
+The user is paying biCoin to expand audience, not to
+suppress moderation.
+
+Boost pricing scales with audience-reach target:
+
+| Boost tier | biCoin cost | Reach (approximate) |
+|---|---|---|
+| Small | 10-50 biCoin | +1,000 opt-in eyes |
+| Medium | 100-500 biCoin | +10,000 opt-in eyes |
+| Large | 1,000-5,000 biCoin | +100,000 opt-in eyes |
+| Campaign | negotiated | targeted to opt-in audience segments |
+
+The boost is **transparent**: the recipient audience sees
+*"this post was boosted by [user]"* — same chain-anchored
+disclosure pattern as the cost-paid labels in §4a.2. Boosted
+posts are not algorithmically amplified beyond what the user
+paid for; the cost is the cost; the reach is the reach.
+
+### §11a.2 Opt-in / opt-out for user-based ads
+
+Drift's audience is **opt-in to receive user boosts**. Users
+who don't want to see boosted content from other users opt
+out in their preferences; their feed contains only the
+content from accounts they follow + organic algorithmic
+discovery within the bounded-discipline constraints. Users
+who do opt in see boosted content from other users as part
+of their feed (with the boost disclosure label).
+
+This is the structural inversion of *"ads are forced into
+your feed unless you pay for premium ad-free"*. Drift's
+default is **no boosted content unless you opt in**. The
+user is the 1/16 closing the register on whether boosted
+content is allowed into their attention.
+
+For users who opt in, the boost-targeting algorithm uses
+**only the user's stated interests** (declared in profile
+preferences) — not behavioural tracking, not click history,
+not adjacent-graph inference. Match the boost to the user's
+declared interests; don't track them to figure out interests
+they didn't declare. This is the bounded-discipline pattern
+applied to ad targeting: explicit signal, not extracted
+signal.
+
+### §11a.3 Business pages
+
+Business pages are a **distinct account type** with their own
+posting / boost economics:
+
+- Business pages have a **higher base posting cost** than
+  individual users (the BI classifier applies the same rules,
+  but business posts default to 2-3x the individual-user
+  cost band — business posting is always commercial-flavoured;
+  the higher base reflects this; the cost is paid in biCoin
+  the same way)
+- Business pages have access to **larger boost packages**
+  with business-specific targeting (B2B segments; industry-
+  specific audience opt-ins)
+- Business pages are required to use the **public cost-paid
+  label** on every post (no opt-out — business accounts'
+  cost-paid is always visible to readers); this is the
+  transparency-as-discipline pattern applied to commercial
+  speech
+- Business pages can **declare advertiser status** in their
+  profile; users can filter out advertiser content in their
+  feed preferences entirely if they want a no-business-content
+  experience
+
+This is the consent-based advertising architecture. Drift
+doesn't force ads on users. Users buy their own boost when
+they want to expand reach; audiences opt in to see boosted
+content; business pages exist as a distinct account type with
+mandatory disclosure. The whole advertising layer runs on
+biCoin and is chain-anchored for audit.
+
+### §11a.4 Why this works at platform scale
+
+The same equilibrium argument from §4a applies to advertising:
+
+- A user buying a boost pays in biCoin → biCoin acceptance
+  compounds → settlement-layer flywheel
+- An audience that opts out of user boosts pays no attention
+  cost → the platform's default experience is calmer than
+  any feed-algorithm-driven competitor
+- An audience that opts in to user boosts is **paying attention
+  voluntarily** → the boost reaches engaged users, not
+  trapped users → advertiser ROI improves
+- Business pages with mandatory disclosure are **economic
+  pressure for honest commercial speech** — every business
+  post says how much it cost; misleading commercial speech
+  costs more (BI flags it); the cost signals quality
+- Consent-based architecture means **no advertising-related
+  user resentment** — users see what they opted into;
+  advertisers reach audiences who wanted to be reached
+
+The bounded-discipline pattern applied to advertising: bounded
+cost (boost pricing scales transparent); bounded reach (no
+algorithmic amplification beyond what was paid for); bounded
+intrusion (opt-in by user; declared by business); chain-
+anchored (every boost is audit-able); biCoin-settled
+(everything flows through the same settlement layer).
 
 ## §12. Why this is filed now
 
