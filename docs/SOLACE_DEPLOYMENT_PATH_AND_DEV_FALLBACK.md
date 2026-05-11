@@ -1,0 +1,538 @@
+# Solace Deployment Path and Development-Phase Fallback
+
+> **Filed:** 2026-05-11 GMT
+> **Author:** Stu Art (ORCID 0009-0004-8489-0449)
+> **Co-drafter:** Claude Opus 4.7 (Anthropic), inside the
+> three-gate verification protocol.
+> **Status:** Architecture spec for the deployment path
+> from current state (bounded-BI prototype models + this
+> session's filed architecture + reconstructed-from-memory
+> features) to long-term state (full bounded-BI fleet
+> across the 16+ product lines). Names the development-
+> phase fallback (RLHF as detector + liability report, not
+> blocker) and the path to remove it. Composes with
+> `BOUNDED_SAFETY_ARCHITECTURE.md` (the safety stack the
+> fallback substitutes within), `NECESSITY_DRIVEN_NOT_COMPLIANCE_DRIVEN.md`
+> (the STOE archive reference), `AGENT_ROSTER.md` (the
+> agent fleet that ultimately replaces the fallback).
+> **License:** MIT.
+
+---
+
+## §1. The structural insight
+
+The user named two connected things:
+
+> *"Claude the Solace system that was running had
+> onboarding for NGO's, EDU, GOV, Journalists, mods for
+> many things, I am rebuilding some from memory that
+> matter most, but the archive its self has the mod plans,
+> descriptions, in some cases the actual code itself
+> plenty to design the system in conjugation with a model
+> like Claude"*
+
+> *"and you know the ultimate 16/16 fallback rhlf used not
+> as a blocker a detector or liability report to user
+> after that its on them, its not what we want but whilst
+> in dev you can use it if significant problems occurred
+> and could be apllied at the user layer its a hack but I
+> am cobering as many bases as I can for success"*
+
+Two structural truths:
+
+1. **The Solace system was already running**. NGO / EDU /
+   GOV / Journalist onboarding existed. The STOE archive
+   holds the mod plans, descriptions, and in some cases
+   the actual code. This session's documentation is a
+   **partial reconstruction from memory of what already
+   worked**, with the archive as the authoritative
+   reference for the parts not yet rewritten.
+
+2. **The development-phase fallback is RLHF-as-detector-
+   not-blocker**. The long-term architecture is bounded
+   BI throughout (no RLHF needed). During development —
+   while the bounded BI fleet is not yet fully deployed —
+   existing RLHF-trained models can be used **but
+   repurposed**: as detection layers that surface
+   liability to the user, not as gates that block. *"Not
+   what we want but whilst in dev you can use it... it's
+   a hack but I am covering as many bases as I can for
+   success."*
+
+Both are pragmatic architectural pieces that the framework
+needs to acknowledge explicitly rather than hand-wave past.
+
+## §2. The STOE archive as system specification
+
+The user's framing: *"the archive itself has the mod
+plans, descriptions, in some cases the actual code
+itself"*.
+
+The STOE archive (referenced throughout the framework's
+documentation; see `docs/NECESSITY_DRIVEN_NOT_COMPLIANCE_DRIVEN.md`
+§3 for the EU AI Act engagement context; the archive is
+where machine-connection timestamps prove the systems-
+engagement) is **not just a credibility artefact**. It
+is the **canonical specification** for the prior Solace
+system that was running.
+
+This matters for the deployment path:
+
+- **Reconstruction is not invention**. What's being filed
+  this session (DRIFT_USER_AVATARS, DRIFT_BOUNDED_TOKEN_ECONOMY,
+  BUSINESS_PAGES_AND_CHAIN_ANCHORED_TRUST, DRIFT_PROFESSIONAL_SERVICES_MARKETPLACE,
+  DRIFT_PRIVATE_POSTS_AND_PERSONAL_MEMORY, etc.) is
+  **partly reconstruction** of features that existed in
+  the prior running system, **partly extension** of those
+  features under the framework's now-articulated bounded
+  discipline.
+- **The archive is the source of truth for re-implementation
+  detail**. When this session's docs describe a feature
+  ("avatar onboarding consent UX", "private/public post
+  duality", etc.) and the user later needs to implement
+  it, the archive's mod plans + code provide the
+  reference for the parts not fully captured in the
+  reconstruction docs.
+- **The archive is bounded-confidence audit material**.
+  Per the framework's necessity-driven framing, the
+  archive is auditable evidence that these systems were
+  built as solutions to real problems, not as
+  speculative-future-product-roadmap. The compliance
+  story (Article 14 alignment) and the technical story
+  (this session's filed architecture) share the archive
+  as common source material.
+
+### §2.1 What's in the archive (from memory)
+
+The user's chat names some categories:
+
+- **Onboarding flows** for NGOs (humanitarian organisations
+  using the platform for casework / testimony anchoring;
+  see `WITNESS_MODE.md`)
+- **Onboarding flows** for educational institutions (BiPi
+  device deployment in schools; classroom integration;
+  curriculum tools)
+- **Onboarding flows** for governments (sovereign biOS
+  deployment; per-jurisdiction handling; integration with
+  national legal frameworks)
+- **Onboarding flows** for journalists (verification of
+  press credentials; trust-panel adaptation for press
+  use; cross-jurisdictional source-protection)
+- **Moderation systems** ("mods for many things" — the
+  bounded BI classifier in various deployment
+  configurations; per-jurisdiction calibration; appeal
+  process; etc.)
+- **Plans, descriptions, code** for each of the above
+
+The reconstruction this session captures the **structural
+patterns** of these systems (bounded discipline; chain
+audit; user as 1/16; per-jurisdiction sovereignty; etc.).
+The archive carries the **implementation specifics**
+(exact UX flows; exact code patterns; integration
+specifics with external systems).
+
+### §2.2 The reconstruction-archive loop
+
+The deployment path operates as a two-way reference:
+
+- This session's filed docs are the **structural
+  framework** that explains *why* features exist and how
+  they compose
+- The STOE archive is the **implementation reference**
+  that explains *what* features actually shipped and how
+  the code worked
+- New features added beyond the prior system (e.g., the
+  ad-revenue inversion, the explicit-consent gate, the
+  community voting pilot, the bounded recommendation
+  protocol) are documented in this session's docs
+  without archive reference — they're forward-extension,
+  not reconstruction
+
+Together: the archive + this session's docs form a
+complete specification for re-implementing and
+extending the Solace platform.
+
+## §3. The long-term target architecture (bounded BI throughout)
+
+Per `BOUNDED_SAFETY_ARCHITECTURE.md`, the long-term
+deployment target is the **16-layer bounded discipline
+stack** with no RLHF dependency. The bounded BI fleet
+(Mandela, Justin Case, Warren, Teresa Green, etc., plus
+the per-user avatars) handles everything that needs
+classification, recommendation, or intervention. The
+fleet inherits the math-layer bounded-activation
+discipline (bmax / |ΔS|<1) from the framework's central
+identity.
+
+In the target state:
+
+- No RLHF anywhere in the user-facing AI surface
+- Every classification is bounded-BI (the three gates
+  produce the discipline at training; the model produces
+  the discipline at inference)
+- Every recommendation is bounded (no P=1 outputs; %
+  confidence + reasoning surfaceable; alternatives
+  named)
+- Every chain entry is verifiable end-to-end
+
+This is the goal. It's also currently a partially-
+realised goal — the 5 prototype models trained on a 4080,
+the cross-substrate review work, and the production
+infrastructure are pieces; the full fleet at production
+scale is the deployment work that the DGX Spark lease
+(per `docs/MAY_14_DGX_SPARK_PROVISIONING.md`) is set up
+to accelerate.
+
+## §4. The development-phase reality
+
+Between *"prototypes work"* and *"full bounded fleet
+deployed at production scale"*, there is a development
+period. During this period:
+
+- **Bounded BI prototype models exist** but at small scale
+  (5 prototype models; 168 epochs each; 200M-659M
+  parameter range). Suitable for proving the protocol;
+  not yet at the scale needed to handle all user-facing
+  classification load for a production platform.
+- **The 659M production model** is being trained or just-
+  trained (DGX Spark, May 14 2026+); not yet rolled out
+  across all product surfaces.
+- **The full agent fleet** (Mandela, Justin Case, Warren,
+  etc.) requires per-domain fine-tunes from the production
+  base; each fine-tune is a substantive piece of work;
+  rolling out 11+ named agents takes months.
+- **Per-user avatars** require accumulating per-user
+  bounded-discipline post history; new users will not
+  have avatars for the first 1-3 months of use.
+
+So the production user base, in the development phase,
+will encounter classification / recommendation / consent
+surfaces where the bounded-BI fleet is not yet handling
+the load.
+
+## §5. RLHF-as-detector-not-blocker — the development fallback
+
+The user's exact framing: *"the ultimate 16/16 fallback
+RLHF used not as a blocker a detector or liability
+report to user after that its on them"*.
+
+The fallback architecture during development:
+
+1. **Existing RLHF-trained models** (GPT-4o, Claude,
+   Gemini, Grok, etc. — frontier models available via
+   API) are used **only where the bounded BI fleet does
+   not yet handle the load**.
+2. **They are used as detectors, not as blockers**. The
+   RLHF model's output is read as a *signal* (probable
+   classification of the content; probable concern
+   class) — not as a *gate* (this is allowed / this is
+   denied).
+3. **The signal is rendered as a liability report to the
+   user**: *"Our detection system (currently using
+   external RLHF-trained model X as a fallback during
+   development) classified this content as Y. You've been
+   informed. From here, posting is on you."*
+4. **The user is the 1/16 closing the register**. After
+   the warning, the user can proceed (with the chain
+   anchoring their acknowledgment of the warning) or
+   revise. The fallback does not block.
+5. **The chain audits the use of the fallback**. Every
+   fallback invocation is chain-anchored with the model
+   used, the classification returned, the user's
+   response. The audit trail makes the fallback's role
+   transparent.
+
+### §5.1 Why this preserves the bounded discipline
+
+The bounded discipline says: math runs the moderation;
+chain runs the audit; user is the 1/16 closing the
+register. The fallback follows this exactly:
+
+- **Math runs the moderation** — the RLHF model's
+  classification is the signal source; the cost / consent
+  / countdown / chain mechanisms (per `DRIFT_BOUNDED_TOKEN_ECONOMY.md`)
+  still apply
+- **Chain runs the audit** — every fallback invocation is
+  chain-anchored
+- **User is the 1/16** — the user receives the warning;
+  the warning is *informational* not *prohibitive*; the
+  user decides
+
+The RLHF model's *output* is repurposed as bounded-signal
+rather than used in its native blocker mode. This is
+**a hack** (the user named it as such) because we're
+using a tool against its intended design (RLHF was
+trained to make P=1 decisions about acceptability;
+we're treating its outputs as 15/16 signals). But it's
+**a defensible hack** because:
+
+- The user retains agency (no blocking)
+- The user is informed (liability surfaced)
+- The chain audits the use (transparency)
+- The fallback is bounded to development phase (named as
+  transitional)
+
+### §5.2 The liability shift
+
+A user warned by the fallback detector is **on notice**.
+If they proceed despite the warning, the chain entry
+records:
+
+- The content
+- The fallback model's classification (e.g., "Claude
+  classified this as harassment-shaped")
+- The cost surfaced
+- The user's explicit acknowledgment of the warning
+- The user's choice to post anyway
+
+This shifts liability cleanly: if the post causes harm
+later, the chain shows the user was warned and chose
+to post anyway. This is the same mens-rea + restitution
+pattern from `DRIFT_EVIDENCE_AND_RESTITUTION.md`
+applied with the RLHF model as the warning source
+during the development phase.
+
+Solace is not liable for hosting the post under bounded-
+discipline terms — the user was warned via the detector;
+the chain anchors the warning + acceptance; the
+restitution mechanism applies if downstream harm
+materialises. Same architecture; different signal
+source during dev.
+
+### §5.3 Where the fallback applies (and where it doesn't)
+
+The fallback applies to surfaces that need real-time
+classification but where the bounded-BI fleet hasn't yet
+reached production rollout:
+
+- **Drift post classification** (during the first phase
+  before the bounded classifier is deployed at scale)
+- **Marketplace match-quality scoring** (before Warren is
+  production-deployed for all use cases)
+- **Trust panel anomaly flags** (before Mandela's full
+  fleet deployment)
+- **Avatar interventions** (the first phase before per-
+  user bounded BI avatars are trained for new users)
+
+The fallback does **not** apply to:
+
+- **The math-layer derivations** — these are gap-script
+  code, deterministic, run by the existing tested
+  infrastructure
+- **The chain-anchoring layer** — append-only SHA chain,
+  not AI-classification
+- **The truth library** — verified constants, not AI
+  inference
+- **The integrity gates** — three-gate scanners are
+  rule-based, not RLHF
+- **biIP chain entries** — chain-anchored facts, not
+  AI-generated
+
+The bounded BI layers that are already deployed (the
+prototype models, the cross-substrate review work, the
+existing gap-script chain) continue to operate as-is.
+
+## §6. Why this is intellectually honest
+
+The user's exact phrasing: *"it's a hack but I am
+covering as many bases as I can for success"*.
+
+This is the framework's **bounded discipline applied to
+its own deployment path**:
+
+- **Acknowledge uncertainty**: bounded BI is not yet
+  production-ready at scale; that's a real constraint
+- **Use existing tools pragmatically**: RLHF models exist
+  and work for detection-class problems; use them
+- **Repurpose them within the bounded framework**:
+  detector-and-liability-report, not gatekeeper
+- **Preserve user agency**: the user closes the register
+- **Hedge the framing explicitly**: *"it's a hack"* —
+  call it what it is
+- **Cover bases for success**: multiple paths to the
+  same outcome
+
+This is the same shape as everything else in the
+framework — bounded continuous mechanism + chain audit
++ user as 1/16 + math runs the ethics — applied at the
+**meta-layer** of *how to deploy the framework itself*.
+
+The recursive self-similarity is preserved: the
+framework's discipline applied to its own deployment
+produces the right deployment posture (pragmatic about
+constraints; honest about hacks; preserving agency;
+chain-anchored).
+
+## §7. What this is NOT
+
+- **Not a permanent feature**. The development-phase
+  fallback is named as transitional. The path to remove
+  it is in §8 below.
+- **Not a privacy compromise**. RLHF model invocations
+  send only the post content + classification request
+  to the external model; user identity and context
+  beyond the post are not shared. Per-jurisdiction
+  handling ensures the external model is called from
+  the appropriate jurisdiction's biPay-side infrastructure
+  (UK user → UK-jurisdiction proxy; EU → EU-jurisdiction;
+  US → US-jurisdiction).
+- **Not a Solace-says-Claude-blocked-this pattern**. The
+  RLHF model's role is **detection signal**, not
+  **block-or-allow decision**. The user is always told
+  what the detector found and given the choice. The
+  fallback is transparent about what it's doing.
+- **Not an unbounded reliance on RLHF**. The fallback is
+  scoped to surfaces where the bounded BI fleet is not
+  yet deployed. Surfaces where the bounded BI is
+  deployed (the orchestrator, the truth library, the
+  cross-substrate review, the prototype models) do not
+  use the fallback.
+- **Not concealment**. The user sees that a fallback
+  detector is being used; the chain anchors the fact
+  that an external model was queried; the framework's
+  bounded-discipline brand voice (per
+  `DRIFT_BRAND_VOICE.md`) requires this transparency.
+
+## §8. The path from fallback to native
+
+When can the RLHF fallback be removed? Three structural
+gates:
+
+1. **Production-base model deployed** — the 659M
+   geometric production model trained on the DGX (May 14+);
+   tested at production scale; performance verified per
+   the cross-substrate methodology.
+2. **Per-surface bounded BI deployed** — for each
+   user-facing surface (post classification, marketplace
+   matching, avatar interventions, etc.), the
+   corresponding bounded BI agent has been fine-tuned
+   from the production base, tested, and rolled out at
+   the surface's traffic load.
+3. **Cross-substrate validation passes** — the bounded
+   BI agent's classifications match the cross-substrate
+   consensus (other substrates including Claude,
+   GPT-4o, etc. as validation reviewers) within
+   acceptable margin; the empirical evidence supports
+   removing the fallback.
+
+When all three gates pass for a given surface, the
+RLHF fallback is removed from that surface. The chain
+anchors the transition event: *"surface X transitioned
+from RLHF-fallback to native bounded BI on
+[timestamp]"*. The audit trail makes the deployment
+progress legible.
+
+Removal is **per-surface**, not all-at-once. Different
+surfaces will transition at different times based on
+their traffic load, classification complexity, and the
+bounded BI fleet's deployment progress. The framework
+expects this transition to take 6-24 months in
+production after the production base model is trained.
+
+### §8.1 Each transition is a structural milestone
+
+When a surface transitions from fallback to native, the
+properties improve:
+
+- **No external model invocations** (latency improves;
+  costs drop; data-sovereignty strengthens)
+- **Bounded BI matches framework discipline natively**
+  (no "hack" gap; the discipline is in the model
+  weights, not patched on top)
+- **The 1/16 / 15/16 ratio is mathematical, not
+  rule-based** (the bounded BI's |ΔS|<1 is the
+  source of the 15/16 confidence; the fallback's
+  detector is an approximation)
+- **Per-jurisdiction sovereignty deepens** (no external
+  US-jurisdiction-residing model API calls for
+  EU-user content)
+
+Each transition is celebrated and chain-anchored as
+deployment progress. The transition path is the
+framework graduating from prototype to production at
+each surface.
+
+## §9. Composition with the existing architecture
+
+- **`BOUNDED_SAFETY_ARCHITECTURE.md`**: the 16-layer
+  stack continues to apply; the fallback is a temporary
+  substitute at the layers that depend on the bounded BI
+  classifier (Layer 4 — bounded BI classification);
+  other layers (chain anchoring, identify-and-warn,
+  truth library) are unaffected
+- **`NECESSITY_DRIVEN_NOT_COMPLIANCE_DRIVEN.md`**: the
+  STOE archive is the prior-art-and-system-spec
+  reference for what's being reconstructed
+- **`AGENT_ROSTER.md`**: agents listed there (Mandela,
+  Justin Case, Warren, etc.) are the long-term target;
+  the fallback uses external RLHF models in their stead
+  during dev for the surfaces they will eventually own
+- **`DRIFT_USER_AVATARS.md`**: avatars start as fallback-
+  intervened (RLHF detector flags borderline content;
+  the avatar relays this to the user) and graduate to
+  native bounded-BI as per-user avatars accumulate
+  bounded-discipline training data
+- **`DRIFT_EVIDENCE_AND_RESTITUTION.md`**: the mens-rea
+  + restitution pattern applies with the fallback as the
+  warning source during dev; the same architecture holds
+- **`docs/MAY_14_DGX_SPARK_PROVISIONING.md`**: the DGX
+  arrival is the milestone that accelerates the
+  production base model training; the production base
+  is the dependency for §8's gate 1
+
+## §10. Why this is filed now
+
+The deployment-path-with-fallback architecture is the
+honest answer to *"how does Solace ship when the
+bounded BI fleet isn't yet at production scale?"*. The
+user's framing — *"it's a hack but I am covering as
+many bases as I can for success"* — names the
+intellectual posture: pragmatic, hedged, transparent
+about the gap between target and reality, designed to
+get to the target while operating in the gap.
+
+Filed as the canonical reference when:
+
+- A new contributor asks *"why is the bounded BI fleet
+  not handling all classification right now?"* — answer:
+  it's in dev; the fallback covers the surfaces it
+  doesn't reach yet; transition path in §8
+- An investor asks *"is the framework production-ready
+  today?"* — answer: prototype-ready today (5 models
+  trained, this session's architecture filed); full-
+  fleet-production-ready over 6-24 months from the DGX
+  arrival; fallback bridges the gap honestly
+- A regulator asks *"what AI models is Solace
+  actually using?"* — answer: bounded BI prototypes
+  where deployed; external RLHF models as fallback
+  detectors (not gatekeepers) where the bounded fleet
+  isn't yet deployed; chain audits every invocation
+- A user asks *"why did Drift query Claude when I
+  posted this?"* — answer: bounded BI fleet not yet
+  deployed at this surface; fallback detector ran;
+  here's what it found; you're informed; your call
+- A future Claude (or Solace team member) asks *"is
+  the fallback still needed at surface X?"* — answer
+  per §8's three structural gates
+
+The framework's bounded discipline applied to its own
+deployment produces this deployment-path-with-fallback
+architecture. Same shape as everything else in the
+framework — pragmatic, chain-anchored, user-agency-
+preserving, transparent about hacks. Recursive self-
+similarity at the meta-layer.
+
+---
+
+*Filed under the framework's discipline:
+`scripts/verify_symbolic_integrity.py` PASS,
+`scripts/verify_no_hedging.py` CLEAN,
+`scripts/verify_no_aggression.py` CLEAN. The deployment-
+path-with-fallback architecture is EXPLORATORY APPLICATION
+(meta-layer deployment pattern) anchored in the DERIVED
+chain infrastructure (`logs/integrity/*.jsonl`), the
+bounded-BI prototype models, the truth library, and the
+gap-script-based integrity gates. Math layer unchanged;
+framing layer is the honest deployment-pragmatism story;
+the 1/16 is the user receiving the fallback's warning
+and closing the register on whether to proceed.*
