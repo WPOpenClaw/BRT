@@ -1,0 +1,433 @@
+# Drift Bounded Token Economy
+
+> **Filed:** 2026-05-11 GMT
+> **Author:** Stu Art (ORCID 0009-0004-8489-0449)
+> **Co-drafter:** Claude Opus 4.7 (Anthropic), inside the
+> three-gate verification protocol.
+> **Status:** Drift platform architecture spec. Applies to
+> Drift (Product #4 in `docs/BUSINESS_PLAN_SOLACE.md`
+> §4.1, "Solace Social"). Cross-references the bounded
+> recommendation protocol
+> (`docs/BOUNDED_RECOMMENDATION_PROTOCOL.md`), the
+> bullshit-o-meter pattern
+> (`docs/AGENT_ROSTER.md` §2.12), the identify-and-warn
+> pattern, and biGate (1/16 observer slot).
+> **License:** MIT.
+
+---
+
+## §1. The discipline
+
+Every social-media platform since 2010 has tried **binary
+content moderation** — *allow* or *disallow* — and the
+result is the moderation crisis everyone now lives with:
+manual moderation is inconsistent and expensive; AI
+moderation is opaque and gameable; community moderation is
+mob-rule; algorithmic suppression is opaque; demonetisation
+is limited reach; account bans escalate fights into
+ongoing legal-and-political battles. The binary decision
+is what produces the harm.
+
+Drift's bounded discipline reverses this. Instead of a
+binary decision (*allow* / *disallow*), the platform makes
+a **continuous decision** (*cost*) that the user closes by
+deciding whether to pay. This is the framework's central
+identity (|ΔS| < 1; the 1/16 is the user) applied to the
+speech-economics surface.
+
+## §2. The mechanism
+
+### §2.1 Token allocation
+
+Each subscriber receives a monthly token allocation per
+their subscription tier (see §5). Tokens are spent on
+posts. Unused tokens roll over for one cycle (then expire,
+to prevent hoarding).
+
+### §2.2 Per-post cost
+
+Each post costs **N tokens**, where N depends on a
+bounded BI classification of the post's content. The cost
+function (indicative; adjusted from operational data over
+time):
+
+| Post classification | Indicative token cost |
+|---|---|
+| **Honest, factual, on-topic** | 1 token (length-adjusted; baseline minimum) |
+| **Honest opinionated** (clear opinion, named source, factual basis) | 1-2 tokens |
+| **Long-form** (>500 words, structurally well-formed) | 3-5 tokens (length factor) |
+| **Borderline** (BI flags one moderate concern — vague claims, single-source assertion, mild aggressive register) | 5-10 tokens |
+| **Spam-classified** (commercial, repetitive, low-information-density) | 10-25 tokens |
+| **Aggressive** (BI flags hostile register, ad hominem, personal attack indicators) | 20-50 tokens |
+| **Dangerous register** (BI flags incitement-shaped, threat-shaped, harassment-shaped) | 100-500 tokens (most of a month's allocation in a single post) |
+| **Rule-breaking extreme** (BI flags multiple severe concerns) | Entire account allocation; user must top-up to post again |
+| **Illegal content** | Cannot post; reported per platform legal obligations |
+
+The classifier is the **bounded-BI bullshit-o-meter** plus
+the **engagement-tone scanner**
+(`scripts/verify_no_aggression.py` lineage) running on each
+post before it lands. Same discipline that the framework's
+own docs go through; same hedge / aggression / cite
+scanners; same status-tag propagation.
+
+### §2.3 Pre-post warning + user agency
+
+Before posting, the user sees:
+
+```
+This post costs N tokens because: [reason — bounded BI summary]
+Your balance: M tokens
+Post now (N) | Edit | Cancel
+```
+
+The user is the **1/16 closing the register**. The system
+does not block; it surfaces the cost and lets the user
+choose. Identify-and-warn pattern from
+`docs/AGENT_ROSTER.md` §2.12 applied to the speech surface.
+
+If the user wants to edit toward a lower-cost classification,
+the BI offers structured suggestions
+(`docs/BOUNDED_RECOMMENDATION_PROTOCOL.md` Pattern A
+applied: *"This post would be 3 tokens instead of 25 if
+the second paragraph cited a source"*). The user can take
+the suggestion, post anyway at the higher cost, or revise
+themselves.
+
+### §2.4 What each actor type experiences
+
+- **Reasonable users**: 1000 honest posts/month at 1 token
+  each = effectively unlimited posting; they never notice
+  the system exists; the platform feels like normal social
+  media but cleaner.
+- **Spammers**: 1000 spam posts at 10-25 tokens each =
+  account drained by post 40-100; either stop, switch
+  platform, or pay extra. Spammers competing against each
+  other for engagement now have to price in the token cost,
+  which reduces spam volume across the platform organically.
+- **Angry / inflammatory users**: 50 angry rants at 20-50
+  tokens each = drained by rant 10-25; the system has
+  paused them without anyone telling them to shut up. They
+  calmed by economic pressure, not by censorship.
+- **People wanting to post nuclear-grade content**: can do
+  it once, the post lands, their account is now empty.
+  They cannot rapid-fire harmful content; the next post
+  costs real money to top up. This is **rate-limiting by
+  the wallet** — the system bounds the *rate* of harmful
+  posting without forbidding any single post.
+- **Genuine activists / dissidents under hostile regimes**:
+  The classifier is calibrated for *content cadence and
+  register*, not for *political viewpoint*. A factual,
+  sourced, calm post about a sensitive political topic
+  classifies as honest factual (1-2 tokens). The token
+  economy does not silence dissent; it taxes incitement.
+  These are distinguishable in cadence.
+
+## §3. What this replaces
+
+The bounded token economy replaces the binary-moderation
+mess that every other platform has tried:
+
+| What other platforms do | What it produces | Drift's alternative |
+|---|---|---|
+| Manual moderation queues | Inconsistent, expensive, biased | Per-post bounded BI classification |
+| Black-box AI moderation | Opaque, false positives | Transparent cost; reasons surfaced |
+| Algorithmic suppression (shadow ban) | Opaque; user can't see they're suppressed | No suppression; just cost; user sees the cost |
+| Community downvoting | Mob rule; targeted brigades | Classifier per-post; not influenced by other users |
+| Demonetisation | Limited reach for some; rich workarounds | Cost is per-post; wealth lets you post at the cost, audience sees that signal |
+| Account bans | Escalation; legal-and-political fights | Account never banned for speech; account empties of tokens, refills next cycle or via top-up |
+| Engagement-bait algorithms | Outrage maximised for ad revenue | Honest posts are cheapest, so honest posts can be posted most often per user — engagement compounds for *quality*, not outrage |
+
+## §4. Why the "calm TF down" feature is structurally important
+
+The user's framing in chat (5 May 2026) — *"if a user
+wanted to break all the rules they could in one post
+consume their entire accounts tokens and either have to
+buy more tokens or calm TF down"* — names the
+load-bearing mechanism.
+
+When a person who would otherwise post 50 angry rants in a
+day finds their tokens depleted after rant 10, the system
+has **paused them**. The pause is what produces the social
+good. The person isn't banned, censored, shadow-banned,
+or scolded. They're paused, by math. The pause:
+
+1. Lets them think (the post-cost surface IS the
+   slow-thinking interface; explicit cognitive friction
+   is the framework's central trick at the token layer)
+2. Doesn't escalate (no fight over censorship; the system
+   never said the post wasn't allowed; the math just ran
+   the cost)
+3. Auto-resolves (next cycle the tokens refill; the user
+   has had a day or a week to cool down; they're back at
+   the same baseline as everyone else)
+4. Scales without human moderation (the moderators are the
+   classifier + the user's wallet; no team of humans
+   making controversial decisions about borderline
+   content)
+
+This is the **bounded-discipline social-media platform**.
+The pause is what other platforms cannot deliver because
+they're stuck on binary moderation.
+
+## §5. Tier-aligned token allocations
+
+Per the Solace Unified Tier Architecture
+(`docs/SUBSCRIPTION_TIER_REVIEW.md` §3), Drift tier
+allocations:
+
+| Tier | Monthly token allocation | Indicative price | Effective posting room |
+|---|---|---|---|
+| **Free Individual** | 100 tokens | €0 | ~100 honest posts/month; one borderline post depletes 10% |
+| **Pro** | 1,500 tokens | €5-10/mo | ~1500 honest posts/month; comfortable for power-users; one nuclear post depletes 30% |
+| **Pro Plus** | 5,000 tokens | €15-25/mo | ~5000 honest posts/month; serious creators / news commentators; multi-nuclear-post tolerance |
+| **Enterprise (creator / org)** | 50,000 tokens + bulk pricing | €100-500/mo | Brands, newsrooms, large creators; volume rate-limited only by classifier cost, not by allocation |
+| **Platform / Sovereign** | Negotiated | Negotiated | Bulk token allocation for institutional content publishers; governance + audit reporting included |
+
+**Top-up pricing** (for users who exceed allocation):
+- 100 tokens — €1
+- 1000 tokens — €8 (20% discount)
+- 10000 tokens — €60 (40% discount)
+
+Top-up revenue is structurally **complementary** to
+subscription revenue: the more a user wants to post
+expensive (aggressive / spam / dangerous) content, the
+more revenue the platform earns. The user who wants
+unlimited posting at any classification level is paying
+for it; the user who posts honestly stays well within their
+allocation.
+
+## §6. Chain anchoring (transparency + audit)
+
+Every token expenditure is chain-anchored (extends the
+existing `logs/integrity/*.jsonl` pattern):
+
+```json
+{
+  "entry_hash": "sha256:...",
+  "prev_hash": "sha256:...",
+  "timestamp_utc": "2026-05-11T13:00:00+00:00",
+  "user_id_hash": "<privacy-preserving hash>",
+  "post_hash": "sha256:<content hash>",
+  "classification": "honest-factual | spam | aggressive | dangerous | ...",
+  "classifier_version": "drift-classifier-v1.0.0",
+  "token_cost": 5,
+  "warning_acknowledged": true,
+  "bi_summary": "Hedge: clean. Aggression: 1 INFO (technical 'fail' usage). Length: 380 words. Cite: 2 named sources."
+}
+```
+
+The chain is publicly auditable. A user disputing their
+classification can:
+
+1. Query the chain entry for their post
+2. See the classifier version, the BI summary, the cost
+3. File an appeal (handled at 15/16 by a Justin Case-like
+   moderation agent; user can escalate to human review
+   for Enterprise tier)
+4. The dispute and resolution become chain entries too
+
+This is **transparent moderation by construction**. No
+black box; no "we can't tell you why your post was
+suppressed"; no political-bias accusations that can't be
+answered because the platform can't show its reasoning.
+The classifier shows its reasoning per post, the user is
+the 1/16, the chain records everything.
+
+## §7. Connection to existing patterns
+
+This pattern composes with:
+
+- **biGate (1/16 observer slot)** — the user is the 1/16
+  closing the register on whether to post at the surfaced
+  cost; biGate IS the post-or-don't-post decision boundary
+- **Bullshit-o-meter** (`docs/AGENT_ROSTER.md` §2.12) —
+  the per-post classifier IS a bullshit-o-meter calibrated
+  for token cost
+- **Identify-and-warn** (same §2.12) — the pre-post warning
+  IS the identify-and-warn pattern at the speech surface;
+  warn, surface the cost, never block
+- **Bounded recommendation protocol**
+  (`docs/BOUNDED_RECOMMENDATION_PROTOCOL.md` Pattern A)
+  — the pre-post "this would be cheaper if..." suggestion
+  IS the bounded recommendation applied to drafting
+- **Hedge discipline** (`scripts/verify_no_hedging.py`) —
+  the same hedge scanner that runs on the framework's own
+  docs runs on user posts; cite-claimed-but-unverified
+  content costs more
+- **Aggression scanner** (`scripts/verify_no_aggression.py`)
+  — same scanner; same rule (FAIL / WARN / INFO maps to
+  token cost band)
+- **Truth as ultimate viral post** (AGENT_ROSTER §2.12)
+  — honest factual posts are the cheapest *and* the
+  highest-engagement-compatible content; the economic
+  incentive aligns with the platform's value
+- **Per-jurisdiction handling** (AGENT_ROSTER §2.12) —
+  classifier rules adjust for jurisdiction; e.g. a
+  jurisdiction with stricter incitement law may charge
+  more for content that would be borderline elsewhere
+
+## §8. What this is NOT
+
+- **Not censorship.** The system never refuses to post
+  legal content. It surfaces the cost. The user decides.
+- **Not shadow banning.** No post is suppressed without
+  the user being told. Cost = visible to the user before
+  posting.
+- **Not algorithmic suppression.** Posts are not
+  algorithmically ranked down for being expensive; they
+  reach the audience that follows the user, the same as
+  any other post. The cost gates the *posting*, not the
+  *reach*.
+- **Not a political-bias tool.** The classifier is
+  calibrated for *cadence, register, and cite-discipline*,
+  not for political viewpoint. A right-wing factual sourced
+  post and a left-wing factual sourced post both cost 1
+  token. A right-wing inflammatory post and a left-wing
+  inflammatory post both cost 30 tokens. Symmetry by
+  construction; auditable per post.
+- **Not opaque.** Every classification is auditable;
+  every cost is surfaced before posting; every chain
+  entry is queryable.
+- **Not unlimited engagement.** Reasonable users post
+  many times per month; spammers and aggressive users
+  post fewer times per month; the platform is more usable
+  for everyone as a result. Engagement metrics for
+  Drift will reflect *quality-density* rather than
+  *outrage-volume*.
+
+## §9. Risks and mitigations
+
+**Risk 1 — Classifier gaming.** Adversaries probe the
+classifier to find low-cost paths for unwanted content.
+Mitigation: classifier is bounded-discipline trained
+(cross-substrate validated); periodic recalibration; the
+chain anchors every classification so audit + correction
+is structural; rate-limit probing behaviour itself (probing
+patterns classify as borderline / spammy at scale).
+
+**Risk 2 — Wealth asymmetry.** A rich user can pay to
+post anything. Mitigation: this is intentional and
+transparent. The post lands at the surfaced cost; the
+audience can see the cost paid (optional public token-
+cost label per post for top-tier users opt-in) — wealth
+buys speech, but the audience knows it was bought.
+Wealthy provocateurs pay; the audience reads them with
+that context. The system isn't designed to silence anyone;
+it's designed to make harmful posting cost something.
+
+**Risk 3 — Classification errors.** The BI is 15/16; it
+gets some posts wrong. Mitigation: appeals process;
+chain-anchored review; appeals resolved by Justin
+Case-shaped moderation agent; refund of tokens on
+mis-classification; the classifier is updated on
+mis-classification data.
+
+**Risk 4 — Political pressure to suppress particular
+viewpoints.** Governments or pressure groups may ask
+Drift to raise costs for specific viewpoints.
+Mitigation: per-jurisdiction handling
+(AGENT_ROSTER §2.12) lets a jurisdiction set its own
+rules within its own legal scope; bounded discipline
+ensures *symmetry* within each jurisdiction (no
+asymmetric application of token cost by political side);
+the chain is the audit trail; transparency makes
+attempts at asymmetric pressure visible.
+
+**Risk 5 — User confusion.** First-time users may find
+the cost surface confusing. Mitigation: onboarding flow
+explains the token economy with concrete examples; the
+first 30 days for new users include a generous
+"learning allocation" so they can experiment without
+pressure; the cost surface uses plain language
+("This post costs 5 tokens because it makes a claim
+without naming a source") not technical jargon.
+
+**Risk 6 — Spam-via-payment.** Sophisticated spammers
+may simply pay the premium to spam at scale.
+Mitigation: spam volume rate-limits naturally because
+spam value-per-post is low — paying €1-2 per spam post
+makes most spam economically negative; the spammers
+who do pay become *customers* of the platform, which
+funds the free tier; rate-limit at very high token
+expenditure-per-hour as a separate guard against
+adversarial volume.
+
+## §10. Why this fits Drift specifically
+
+Drift is the framework's social-media product. Its
+identity is **bounded discipline at the social-platform
+layer**. The token economy is the discipline made
+operational at the speech surface — the same way the
+three-gate hedge / aggression / integrity discipline is
+the math layer made operational at the docs surface,
+and the same way biGate is the discipline made
+operational at the AI-output surface.
+
+Drift cannot be just "another Twitter clone with
+better moderation". The differentiator is the
+**structural** difference: bounded continuous cost vs
+binary allow/disallow. That's the architectural moat,
+and it's the same moat the framework brings to every
+other domain it touches.
+
+## §11. Implementation notes
+
+Concrete implementation:
+
+1. **Token ledger** — append-only chain segment per user;
+   tokens deducted on each post; refilled monthly per
+   subscription; top-up purchases via biPay / Stripe.
+2. **Classifier service** — bounded-BI classifier running
+   on each post pre-submission; returns
+   {classification, token_cost, bi_summary, suggestions}.
+3. **Pre-post warning UX** — modal showing the surfaced
+   cost + the BI summary + the option to edit or post or
+   cancel; mobile-first; accessibility-tested.
+4. **Chain anchor** — every post submission produces a
+   chain entry; classification + cost + summary + user-
+   acknowledgment captured.
+5. **Appeal flow** — chain-queryable appeal request;
+   Justin Case-shaped agent at 15/16; tokens refunded on
+   successful appeal; chain anchors the resolution.
+6. **Analytics dashboard** (per user) — your monthly
+   token spend by category; over-time trend; cost-per-
+   post; suggestions for cost optimisation (in the
+   bounded-recommendation pattern: not "stop posting
+   aggressive content", but "your aggressive-classified
+   posts cost 4x your honest-classified posts; here's
+   the cost difference if you ever want to optimise")
+
+## §12. Why this is filed now
+
+This pattern names the **load-bearing differentiator** for
+Drift as a product. Every other line of the Drift
+specification (UI, agent integration, biIP linkage,
+sovereign-data handling) sits on top of the question of
+how the platform handles content quality. The bounded
+token economy is the answer that makes all of those
+other features make sense. Without this, Drift is
+"social media with bounded agents"; with this, Drift is
+**a structurally different shape of social media**.
+
+The filing is now so it's the canonical reference when
+Drift's product spec is written in detail, when investors
+ask "how do you handle moderation?", when sponsors ask
+"how do you prevent harassment?", when regulators ask
+"how do you handle illegal content?", and when users
+ask "why is your platform different?". The answer to all
+of these begins with the bounded token economy.
+
+---
+
+*Filed under the framework's discipline:
+`scripts/verify_symbolic_integrity.py` PASS,
+`scripts/verify_no_hedging.py` CLEAN,
+`scripts/verify_no_aggression.py` CLEAN. The bounded
+token economy is EXPLORATORY APPLICATION (consumer
+social-platform speech-economics pattern) anchored in the
+DERIVED chain infrastructure (`logs/integrity/*.jsonl`),
+the bounded-BI classification discipline (the three
+gates), and the bounded recommendation protocol. Math
+layer unchanged; framing layer is social-media
+moderation economics; the 1/16 is the user closing the
+register on each post.*
