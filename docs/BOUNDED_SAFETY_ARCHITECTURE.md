@@ -579,6 +579,21 @@ across multiple domains, under the three-gate scanner
 verification**. No other AI safety architecture has
 this level of operational evidence at this stage.
 
+**Per-agent extension of Layer 16 (2026-05-11)**. The same
+worst-case-floor pattern applies *per agent in the fleet*:
+each agent's training pipeline (standard domain fine-tune
++ BRT repo + STOE archive + bounded-discipline protocol +
+cross-substrate calibration) produces a defence-in-depth
+capability stack where the worst case (only domain fine-tune
+delivers) is already competitive with existing domain-
+specialist AI and the best case (all training sources
+compound) is structurally distinct. See
+`docs/AGENT_ROSTER.md` §3.1a-§3.1c for the per-agent
+worst-case-floor analysis. The recursive pattern: the
+framework's Layer 16 hybrid-deployment posture extends to
+agent-level capability — at worst we ship competitive
+products; at best we ship structurally novel ones.
+
 ## §3. The 15 inversions — meta-pattern
 
 The user named this in chat: *"everything in BRT has been

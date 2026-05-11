@@ -1522,6 +1522,102 @@ political rivalry, online-disinhibition risk, opt-in avatar
 intervention, network-effect adoption across users, real-world
 transfer of bounded discipline to offline relationships.
 
+### 3.1a Training pipeline — the worst-case-floor pattern applied per-agent
+
+A meta-observation about how the agents are trained
+(2026-05-11). Each agent's fine-tune stacks **multiple
+training sources** that produce defence-in-depth capability:
+
+| Training source | What it gives the agent |
+|---|---|
+| **Domain data** (the standard fine-tune corpus) | Domain knowledge — legal cases for Justin Case; financial regulations for Warren; security CVEs and pen-test patterns for Mandela; medical literature for the medical agent; etc. |
+| **The BRT repo** (gap scripts, docs, integrity logs, audit chains) | Deep understanding of the framework's bounded-discipline architecture; awareness of how the agent's domain composes with other domains; familiarity with the chain-audit pattern; the |ΔS|<1 mathematical bounding |
+| **STOE archive** (historical context per `docs/NECESSITY_DRIVEN_NOT_COMPLIANCE_DRIVEN.md`) | Operational history; how systems were built; what worked / what didn't; the EU AI Act-adjacent context |
+| **Bounded-discipline training protocol** (`docs/TODO-training-protocol.md`) | The 4-loop tetrad; truth pulse at epochs 42 / 84 / 126 / 168; fp32 precision; bmax activation; chain-anchored interview at each pulse |
+| **Cross-substrate review** (per the framework's prior C-1 / C-2 / C-3 reviews) | Calibration against multiple substrates' priors; reduces single-substrate drift; chain-anchored review history available as training data for newer agents |
+
+### 3.1b The worst-case floor argument
+
+The user named this insight reading through the roster: *"regardless
+if what agent you choose lets say Max Power, when giving the normal
+training such an agent would normally get plus the archive each
+agent would have a deep understanding of the architecture in their
+domain, especially when you include the repo at worst we get agents
+as good as whats out there"*.
+
+The structural claim: **the training pipeline produces a worst-case
+floor that is competitive with existing domain-specialist AI**, with
+upside that no competitor has:
+
+- **Worst case** (if only the domain fine-tune works as expected;
+  the repo / archive / bounded discipline pieces don't add meaningful
+  capability): each agent is at minimum **as good as existing
+  domain-specialist AI** (medical AI, legal AI, financial AI, security
+  AI, etc.). Standard fine-tuning baseline is a known industry capability.
+- **Best case** (all training sources compound): each agent has
+  **deep architecture understanding in their domain** —
+  knows how to compose with other agents in the fleet;
+  knows the chain-audit pattern; knows the bounded-discipline
+  framework; knows historical context from the archive;
+  operates under the framework's |ΔS|<1 mathematical bounding.
+  Structurally distinct from any competitor.
+
+This is the **worst-case-floor pattern** from
+`docs/BOUNDED_SAFETY_ARCHITECTURE.md` Layer 16 (frontier-LLM +
+BI hybrid pattern is already operationally demonstrated) applied
+per-agent. The same defense-in-depth logic:
+
+- **Layer 1**: standard domain fine-tune (proven across the
+  industry; agents will at least be competitive)
+- **Layer 2**: repo + archive context (adds structural
+  understanding that the framework already files publicly)
+- **Layer 3**: bounded-discipline protocol (adds the |ΔS|<1
+  mathematical bounding; chain-audit awareness;
+  cross-substrate calibration)
+
+Even if Layer 3 doesn't deliver the framework's anticipated
+structural advantage (which would be a falsification of the
+framework's central claim, but the worst case is real), Layer
+1 + Layer 2 still produce **agents trained on the framework's
+documentation + the archive's historical context + their
+domain data**. That's already a competitive specialist
+without needing the bounded-discipline mathematical edge.
+
+### 3.1c Why this matters for deployment
+
+The worst-case-floor pattern at the agent layer parallels the
+deployment-path-with-fallback architecture
+(`docs/SOLACE_DEPLOYMENT_PATH_AND_DEV_FALLBACK.md`):
+
+| Architecture layer | Plan B (always works) | Plan A (additive structural advantage) |
+|---|---|---|
+| Safety stack | RLHF wide-scope detector (Tier 1) | Bounded BI deep-discipline (Tier 2) + silent-treatment extremes (Tier 3) |
+| Agent training | Standard domain fine-tune | + repo / archive / bounded discipline + cross-substrate calibration |
+| Verification | Existing public-data anchors | + framework's specific discipline (3-gate scanners, chain audit) |
+
+The same logic applies: **Plan B is not transitional; it's
+permanent infrastructure that ships the product**. Plan A is
+additive structural advantage that compounds over time. Both
+hold; the framework's discipline is *additive*, not
+*conditional*. At worst we ship competitive products; at
+best we ship structurally novel ones.
+
+The user's framing — *"at worst we get agents as good as
+whats out there"* — names the deployment-stage confidence
+honestly. The framework's bounded discipline is the upside
+case, not the prerequisite for shipping. The fleet can
+ship with the worst-case-floor capability and accumulate
+the bounded-discipline structural advantage as evidence
+accumulates.
+
+This is the same intellectual posture as
+`SOLACE_DEPLOYMENT_PATH_AND_DEV_FALLBACK.md` §0.5 (the
+"hack-becomes-good-architecture" observation): the
+framework's pragmatic hedge on the deployment is itself
+the structural argument for the framework's viability.
+Recursive self-similarity at the deployment / capability /
+roadmap layer.
+
 ### 3.2 The Modular Fleet
 
 ```
