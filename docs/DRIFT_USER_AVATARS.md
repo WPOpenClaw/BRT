@@ -608,6 +608,127 @@ a meaningful attack surface. Mitigations:
 The avatar's voice is the user's IP; the chain authenticates
 it; misuse is detectable and provable.
 
+### §4a.7 Cross-user PA interactions — the "Hey Dave" worked example
+
+When the avatar is in PA mode (Month 6+ of the maturity arc),
+the user's queries routinely cross into the friends-graph.
+Privacy preservation here is structural, not bolted on — each
+user's profile data lives behind their own privacy settings;
+the avatar acts on behalf of its user *within that user's
+permissions*, not as a privacy-piercing tool.
+
+A worked example (the user's framing in chat):
+
+> Dave (to his avatar): *"Hey Dave, what's John's phone
+> number?"*
+>
+> Avatar: *"One sec Dave. John has it listed on his profile
+> for friends only ;) — it's [number]."*
+
+What's happening structurally:
+
+1. **The avatar uses Dave's own name** — *"One sec Dave"*. The
+   user-talking-to-themselves pattern in literal form. The
+   wink ";)" captures Dave's own casual register, learned
+   from his bounded-discipline post corpus (§4a.2 personality
+   customization made operational).
+2. **The friends-graph is queried subject to John's privacy
+   settings** — John has marked his phone number
+   *friends-only-visible*. Dave is in John's friends list. The
+   number is therefore retrievable by Dave's avatar acting on
+   Dave's behalf. If Dave were not in John's friends, the
+   avatar would say *"John has his number set friends-only and
+   you're not in his friends list; want me to ask if he'd
+   share?"*.
+3. **The privacy gate is structural** — Drift profile data
+   has per-field privacy settings (public / friends-only /
+   specific-friends / private). The avatar respects them by
+   construction; it does not have a privileged path that
+   bypasses user privacy.
+4. **The avatar does not phone John on Dave's behalf without
+   confirmation** — it surfaces the number; Dave decides
+   whether to call.
+
+Async messaging when target is offline:
+
+> Dave: *"Hey, call Dave."*
+> (referring to another user named Dave; the avatar
+> disambiguates from context or asks)
+>
+> Avatar: *"Dave is offline right now. I'll leave him a
+> message to call you. Anything specific, or should I say
+> call?"*
+
+Three patterns operating here:
+
+1. **Async cross-avatar messaging**: Dave's avatar can leave
+   a message in other-Dave's notification queue (or
+   directly with other-Dave's avatar if other-Dave has opted
+   in to cross-avatar comms). The message is chain-anchored.
+   Other-Dave gets it when he comes online.
+2. **Default-with-confirmation pattern**: avatar suggests the
+   most likely action (*"or should I say call?"*) but doesn't
+   commit. User confirms or specifies. This is Pattern A
+   (BOUNDED_RECOMMENDATION_PROTOCOL agent rechecks terms)
+   recursively applied to the PA register.
+3. **User's casual register preserved**: *"I'll leave him a
+   message to call you"* — natural conversational tone,
+   learned from Dave's own posting cadence. Not
+   business-formal, not robotic-helper, just Dave-talking-to-
+   Dave register.
+
+### §4a.7.1 Why the privacy architecture works here
+
+The avatar's privacy preservation across users is structural
+because:
+
+- **Each user owns their profile data**: per `BUSINESS_PAGES_AND_CHAIN_ANCHORED_TRUST.md`,
+  profile fields have user-controlled privacy settings.
+- **The avatar acts under user identity**: Dave's avatar has
+  exactly Dave's permissions, no more, no less.
+- **The friends-graph is the access-control layer**: John's
+  *friends-only* fields are visible to Dave's avatar because
+  Dave is in John's friends; visible to Mary's avatar only if
+  Mary is also in John's friends.
+- **The chain audits every cross-user query**: if Dave's
+  avatar queries John's profile, that query is chain-anchored
+  (privacy-preserving: user_id_hash + field_class +
+  privacy_gate_passed/not). John can see who's queried his
+  data in his audit log.
+- **Consent at the field level, not the user level**: John
+  controls per-field who sees what. Phone number to friends;
+  political views to specific-friends; address to private.
+  The avatar respects this granularity.
+
+This is the structural-trust architecture (per
+`BUSINESS_PAGES_AND_CHAIN_ANCHORED_TRUST.md`) applied to PA
+interactions: trust is configured per field per user; avatars
+operate within that configuration; the chain audits. No
+piercing-privacy fast paths; no surveillance-mode override;
+no platform-level access to user data the user hasn't opted
+to share.
+
+### §4a.7.2 The compositional pattern
+
+The "Hey Dave" example shows the avatar acting as:
+
+- **Per-user PA** (the avatar is Dave's, not the platform's)
+- **Privacy-respecting query agent** (queries other users'
+  data only within their privacy permissions)
+- **Async messaging coordinator** (handles offline-target
+  cases)
+- **Default-suggesting helper** (proposes likely actions,
+  always confirms before committing)
+- **Voice-fidelity preserved** (uses Dave's casual register;
+  the wink ";)" comes from Dave's own posting style)
+
+All five roles compose without contradiction because they
+inherit the framework's bounded discipline. The PA is not
+something added to Drift; it's something that emerges from
+the existing infrastructure (chain + privacy settings +
+avatar + voice + biCoin + agent fleet) when those pieces are
+wired together at the user-level.
+
 ## §5. Cross-user adoption — the network effect
 
 The John-impressed-by-Dave's-argument moment is structurally
