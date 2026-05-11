@@ -121,6 +121,25 @@ the tagline that fits.
 | X-4 | Drift. Bad actors fund the platform. They just look bad doing it. | Bolder / for press; full-cycle framing |
 | X-5 | Drift. The good ads earn attention. The bad ones earn warnings. Either way, we earn biCoin. | Investor deck; structural-economics framing |
 
+### §2.9 Evidence + restitution angle (the killer-punchline tier)
+
+For the *"what about the rich determined bad actor?"*
+question that every investor / regulator / sponsor /
+serious audience asks at minute three. The chain-anchored
+mens rea + biCoin-as-restitution architecture
+(`docs/DRIFT_EVIDENCE_AND_RESTITUTION.md`) makes these
+taglines structurally true, not marketing-flavoured:
+
+| # | Tagline | Use when |
+|---|---|---|
+| E-1 | Drift. Where "I didn't know" isn't a defence. | Regulator / press / serious investor |
+| E-2 | Drift. The chain remembers. | Bolder / minimalist; t-shirt-sized |
+| E-3 | Drift. Mr Rich and Angry pays. Then he goes to court. Then his money goes to the victim. | Press / launch event / sponsor pitch — the full narrative arc |
+| E-4 | Drift. Buy the bullet, own the consequences. | Bolder / for press; the consent-as-evidence framing |
+| E-5 | Drift. We charged him $5000 to break the law. Then we gave it back to the victim. | Cinematic; eleven-word version of the full architecture |
+| E-6 | Drift. An evidence layer for legal recourse. Not a content moderator pretending to make decisions it can't. | Regulator / institutional / sponsor |
+| E-7 | Drift. The platform that doesn't have to choose between revenue and ethics. | Investor deck — economic alignment framing |
+
 ## §3. Microcopy library — by UX moment
 
 ### §3.1 Homepage hero

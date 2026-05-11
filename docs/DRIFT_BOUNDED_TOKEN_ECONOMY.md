@@ -169,6 +169,22 @@ This is the **bounded-discipline social-media platform**.
 The pause is what other platforms cannot deliver because
 they're stuck on binary moderation.
 
+**For the atypical case — the user with money who doesn't
+care about the cost gate** — see
+`docs/DRIFT_EVIDENCE_AND_RESTITUTION.md`. Short version:
+Mr Rich and Angry pays the $5000-equivalent biCoin
+classification surfaces; every step of the cost-confirmation
+modal flow is chain-anchored (post content + BI
+classification + classification reasons + cost surfaced +
+user acknowledgment + payment + submission); the chain
+entries are documented mens rea in the legal sense; the
+biCoin Solace holds becomes available for court-ordered
+restitution to the victim. The chain doesn't moderate the
+content; it provides the evidence that lets courts hold the
+defendant accountable and lets victims be made whole. Drift
+becomes an **evidence layer that supports legal recourse**,
+not a content moderator making controversial decisions.
+
 ## §4a. The equilibrium argument — why this works over time
 
 The token economy isn't just a per-post mechanism — it
