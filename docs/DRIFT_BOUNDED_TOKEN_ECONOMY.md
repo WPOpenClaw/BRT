@@ -673,6 +673,43 @@ disclosure pattern as the cost-paid labels in §4a.2. Boosted
 posts are not algorithmically amplified beyond what the user
 paid for; the cost is the cost; the reach is the reach.
 
+**Critical structural property: the trust panel travels with
+the boost.** For business-page posts, the boost surfaces the
+business page (with full trust panel) one click from the
+boosted post; for individual-account posts, the user's
+posting history and BI classification distribution are
+accessible the same way. The audience reads boosted content
+**with the trust signal attached**. This means:
+
+- A good actor with strong trust metrics boosts → amplified
+  good signal → conversion works as intended
+- A bad actor with weak trust metrics boosts → amplified
+  bad signal → audience sees the warning, ignores or
+  reports; the bad actor has paid Solace to broadcast
+  their own badness
+
+Either case generates Solace biCoin revenue. The full
+analysis of why this is the **bounded-discipline answer to
+the surveillance-capitalism ad-revenue ethics problem** is
+in `docs/BUSINESS_PAGES_AND_CHAIN_ANCHORED_TRUST.md` §8a
+(*"The ad-revenue inversion — bad actors fund the
+platform"*). Short version: Drift can accept ad spending
+from anyone without moral compromise because the audience-
+side filter is automatic; the chain handles the ethics; the
+math runs the ad-acceptance decision; the platform earns
+revenue regardless of advertiser quality while the audience
+remains protected by the chain-anchored trust signal that
+travels with every boost.
+
+This is the architectural reason ads on Drift are
+**incremental revenue rather than central revenue**. The
+primary revenue is biCoin flywheel + subscriptions +
+cross-product attach (see `docs/BICOIN_BIDRIFT_FINANCE.md` §
+*"Cross-border architecture"* + `docs/SUBSCRIPTION_TIER_REVIEW.md`).
+Ad boost revenue adds to that without rewriting the ethics
+calculus or forcing the platform into the surveillance-
+capitalism engagement-bait trap.
+
 ### §11a.2 Opt-in / opt-out for user-based ads
 
 Drift's audience is **opt-in to receive user boosts**. Users

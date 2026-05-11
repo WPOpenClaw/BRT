@@ -427,6 +427,148 @@ this: the trust architecture is the primary value; ads are an
 optional capability; revenue comes from biCoin flywheel +
 subscriptions + cross-product attach.
 
+## §8a. The ad-revenue inversion — bad actors fund the platform
+
+Drift's advertising architecture is **fully internal**: every
+ad is a user-paid boost in biCoin. There is no external
+advertiser network, no media buyers, no programmatic ad
+exchange. Boost economics live entirely within the bounded
+token economy.
+
+Combined with the chain-anchored trust panel, the boost
+mechanism produces a structural inversion of the standard
+ad-revenue ethics problem.
+
+### §8a.1 The current internet's ad-revenue problem
+
+The pattern every major platform has settled into:
+
+- Bad actor (scam business, misinformation outlet, predatory
+  service) pays the platform for ad placement
+- Platform serves the ad to users; users have no structural
+  way to verify the advertiser
+- Some users are harmed (scams, misinformation, fake
+  products); the platform externalises that harm
+- The platform internalises the revenue
+- The platform faces a binary: accept ad revenue from bad
+  actors (harm users) or refuse it (lose revenue + face
+  "censorship" accusations from the refused parties)
+- The structural pressure leans toward accepting the revenue;
+  the result is the current state of internet advertising
+
+### §8a.2 What Drift does instead
+
+When a Drift business pays biCoin to boost a post:
+
+1. The boost surfaces the business's post to opt-in audiences
+2. The business page (with full trust panel) is **one click
+   away** from the boosted post — visible to anyone who
+   engages with it
+3. Trust-panel metrics — verified or unverified, chain-
+   anchored testimonials or none, BI classification of
+   prior posts, trade verifications present or absent —
+   travel with the boost
+4. The audience reads the boosted post **with the trust
+   signal attached**
+
+The structural consequence:
+
+- A small plumber (Adam, §4 worked example) with 30
+  chain-anchored five-star testimonials, verified Gas Safe
+  Register, verified Companies House registration, clean
+  posting history — boosts his post → the boost amplifies
+  the **good** trust signal → audiences engage, conversion
+  works, the boost was a good investment
+- A bad business with no verifications, 2-star average,
+  flagged posting history, missing trade licences — boosts
+  their post → the boost amplifies the **bad** trust signal
+  → audiences see the warning, ignore / distrust / report;
+  the bad business has paid Solace to broadcast its own
+  badness
+
+Either way, **the boost has amplified what was already
+there**. The platform didn't have to make a moral judgement
+about whether to accept the bad business's money; the chain
+made the audience-side filter automatic.
+
+### §8a.3 The economic alignment
+
+The user named this clearly in chat:
+
+> *"bad business can not pay their way out by overunning a
+> platform with ads, neither can bad actors, either way we
+> make cash for them trying too"*
+
+The economic outcomes:
+
+- **Bad actor pays Solace, gets amplified-bad-signal** —
+  the bad actor either learns the lesson and fixes their
+  trust metrics first (structural pressure toward good
+  behaviour) or keeps paying to advertise their badness
+  (revenue for Solace, warning for the audience)
+- **Good actor pays Solace, gets amplified-good-signal** —
+  the good actor's boost works as intended; everyone is
+  served; revenue is earned cleanly
+- **Audience is protected in both cases** — because the
+  trust panel surfaces with the boost; no platform-side
+  moral filter required
+- **Solace earns biCoin regardless** — bad actors trying
+  to overrun the platform fund the platform; the
+  free-creator tier is subsidised by the bad actors
+  paying to advertise their badness
+
+This is the **bounded-discipline answer to the surveillance-
+capitalism ad model**. Most platforms face a binary moral
+choice (accept bad-actor revenue and harm users; or refuse
+and lose revenue). Drift faces no such binary because the
+chain handles the audience-side protection automatically.
+The platform can accept ad spending from anyone without
+moral compromise, censorship accusations, manual-moderation
+overhead, or risk-of-harm liability — because the audience
+always sees the trust signal that travels with the boost.
+
+### §8a.4 Why this matters for the platform's economics
+
+This shifts the structural shape of Drift's ad revenue:
+
+- **Ad revenue is incremental, not central** — the biCoin
+  flywheel, subscriptions, and cross-product attach are
+  the primary revenue lines; ad boost is an optional
+  capability that adds revenue without rewriting the
+  ethics calculus
+- **Bad-actor ad spend is harmless** — they can spend as
+  much biCoin as they like; the more they spend, the more
+  prominently their bad trust panel is amplified
+- **Good-actor ad spend earns audience attention** — boost
+  works as intended because the trust signal is positive;
+  the boost-to-conversion economics actually function for
+  legitimate advertisers
+- **No advertiser-vetting team needed** — Drift doesn't
+  have to manually decide which advertisers are "good
+  enough"; the chain does the vetting on the audience
+  side
+- **No external advertiser dependency** — Drift's
+  revenue is structurally independent of Google /
+  Facebook / TikTok advertiser pipelines; everything is
+  biCoin-internal; no external lock-in
+
+### §8a.5 The math runs the ethics
+
+The framework's central claim — *bounded systems produce
+structural safeguards as side-effects* — applies here
+literally. The chain anchors the trust panel; the trust
+panel surfaces with the boost; the audience reads with
+context; bad-actor money becomes platform revenue without
+becoming user harm; good-actor money becomes user value.
+
+No human moderator decides which ad to accept. No
+algorithmic moderation queue. No "advertiser quality team"
+hand-vetting accounts. The math runs the ethics, the chain
+runs the audit, the audience closes the register. The
+framework's discipline composed into a clean advertising
+architecture without any of the ethical compromises every
+other platform has had to accept.
+
 ## §9. Composition with the framework's existing patterns
 
 This pattern composes naturally with:

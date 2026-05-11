@@ -111,6 +111,16 @@ the tagline that fits.
 | A-4 | Drift. Social without the catastrophe. | Direct contrast |
 | A-5 | Drift. The conversation, without the engagement-bait. | Anti-algorithm framing |
 
+### §2.8 Ad-revenue inversion angle (the structural moat made marketable)
+
+| # | Tagline | Use when |
+|---|---|---|
+| X-1 | Drift. Where bad ads pay to advertise their badness. | Press / launch / bolder voice |
+| X-2 | Drift. We make money either way. The chain runs the ethics. | Investor / partner / serious audience |
+| X-3 | Drift. We don't filter the ads. The trust panel does. | Anti-surveillance-capitalism positioning |
+| X-4 | Drift. Bad actors fund the platform. They just look bad doing it. | Bolder / for press; full-cycle framing |
+| X-5 | Drift. The good ads earn attention. The bad ones earn warnings. Either way, we earn biCoin. | Investor deck; structural-economics framing |
+
 ## §3. Microcopy library — by UX moment
 
 ### §3.1 Homepage hero
