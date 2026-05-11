@@ -103,7 +103,28 @@ Solace has 16+ product lines, all built on one equation:
 - **biPi** — $75 bounded education device for 2.7 billion
   underserved learners.
 - **biPay + biCoin** — chain-linked contactless payments +
-  universal settlement token. The bounded financial stack.
+  universal settlement token + **cross-border bridge with
+  per-jurisdiction sovereignty**. The bounded financial stack.
+  **Pay in biCoin and save 10% across every Solace product**
+  (Drift token top-ups, biIP subscriptions, Solace Pro Bundle,
+  Methodology engagements, Figure-Agent token packs,
+  Enterprise tiers, etc.). The cross-product 10% discount is
+  the adoption flywheel — top up biCoin once, save on every
+  Solace purchase forever; biCoin acceptance compounds across
+  products until it becomes the default settlement layer.
+  Per-jurisdiction architecture (UK biPay under FCA; German
+  biPay under BaFin; US biPay under state MSB/MTL; each tax
+  ledger lives in the user's home jurisdiction; biCoin is the
+  jurisdictionally-neutral bridge) makes the regulatory lift
+  per-country instead of unified-global, which is the
+  structural advantage over PayPal's unified-FI model.
+  Revenue: 0.5% transaction fee at scale + 10% biCoin
+  marketing discount baked into the adoption flywheel.
+  See `docs/BICOIN_BIDRIFT_FINANCE.md` § "Cross-border
+  architecture" for the worked UK→Germany example +
+  expansion phases + revenue projections, and
+  `docs/DRIFT_BOUNDED_TOKEN_ECONOMY.md` §5 for the
+  reference implementation of the biCoin discount UX.
 - **biDrift Finance** — institutional drift analytics. Bloomberg
   Terminal alternative at bounded confidence.
 - **biTot / TotTech** — premium smart electric strollers for
@@ -296,6 +317,7 @@ rare in independent research.
 | 12 | **Market Drift Engine** | Financial services, regulators, investors | Subscription: €5K-50K/month | 6-12 months |
 | 13 | **Figure-Agent Class (Britannica-as-agents)** | Education, journalism, research, consumer | API tokens + freemium | 18-36 months |
 | 14 | **Methodology-as-Product Consulting** | Researchers, R&D teams, biology / chemistry / economics labs | Engagement: €10K-€100K | 12-24 months |
+| 15 | **biIP — Bounded Intellectual Property** | Creators, streaming platforms, publishers, brand managers | Free for creators; €5-50/mo Pro; €500-5K/mo Enterprise; €50K-500K/yr Platform API | 3-9 months |
 
 ### 4.2 Product Details
 
@@ -523,6 +545,109 @@ positive deployment closures validate the
 methodology-survives-the-framework claim and unlock the
 cross-domain expansion.
 
+#### Product 15: biIP — Bounded Intellectual Property
+
+Full specification: `docs/biIP_BOUNDED_INTELLECTUAL_PROPERTY.md`.
+
+A bounded-discipline prior-art registration service for creators,
+running on Drift, anchored to the solace chain. No other
+social-media network offers prior-art registration as a native
+service. Creators currently have two options: formal IP filing
+(slow, expensive, often inaccessible) or hope nothing gets
+scraped. biIP solves the **prior-art evidence** problem at the
+moment of creation, at near-zero cost to individual creators,
+with the chain providing tamper-evident proof that survives any
+single platform's policy changes.
+
+**Workflow**: user creates content → BI runs pre-registration
+search across public IP / domain / company / catalogue
+registries → surfaces collisions or risks with bounded hedging
+(15/16; "BI can make mistakes") + suggestions if collision found
+→ terms of service explicitly acknowledge the BI limit (mutual
+protection) → user accepts → chain entry anchored → optional
+upsells (domain registration, web hosting, distributor
+pre-packaging, trademark-filing assist, ongoing monitoring).
+
+**Distribution model — affiliate, not publisher of record**
+(see `docs/biIP_BOUNDED_INTELLECTUAL_PROPERTY.md` §13). For
+music releases (and analogous content types), Solace
+pre-packages the metadata and routes through existing
+distributors (DistroKid / TuneCore / CDBaby / AWAL etc.) with
+the chain certificate attached as IP-warranty. Solace does
+**not** become a registered distributor itself — that path
+carries publisher-of-record legal liability, multi-jurisdiction
+royalty-collection operations, and DSP-relationship gating that
+the affiliate position avoids. The user **retains their rights
+and signs into Spotify (or equivalent) themselves**; Solace
+facilitates. The "label" field on Spotify is metadata, not
+ownership — Solace can appear there for facilitated releases
+without claiming any stake in the work. The d=11 API surface
+(see AGENT_ROSTER + `BRT-engine/solace_os.py`) mediates between
+biIP entries and partner-distributor submission systems.
+Affiliate revenue per release routed (€0.50-€2.00 industry-
+typical) is incremental to creator-side biIP subscription
+revenue and B2B Platform API revenue from DSPs querying the
+chain.
+
+**Bounded-discipline product**: the same 15/16 / 1/16
+collaboration that makes EU AI Act Article 14 a structural
+theorem of the framework (see
+`docs/NECESSITY_DRIVEN_NOT_COMPLIANCE_DRIVEN.md`) is applied to
+consumer IP registration *and to the business risk position
+itself* — Solace chooses the affiliate layer because the
+structural safeguards are intrinsic there (chain + creator
+rights + partner-carried liability), the way the framework
+chooses bounded activation because the safeguards are
+intrinsic at the math layer. The BI does the search at 15/16;
+the user is the 1/16 that closes the register on whether to
+register at all; terms of service make the boundary explicit.
+Enterprise tier integrates **Justin Case** (AGENT_ROSTER §2.2,
+legal agent) for structured legal-counsel review; high-value IP
+claims gate on external-counsel consultation.
+
+**Network effects** drive the economics: creator-side free,
+platform-side paid. Free creators drive volume → volume drives
+the chain's value as the *de-facto prior-art registry* →
+streaming/publishing/distribution platforms subscribe to the
+chain API to reduce IP-dispute load → platform revenue funds
+the free creator tier. Same network-effects shape as the
+broader Drift platform; same bounded-cost shape as §4a.
+
+**Pricing**:
+- Free Individual — €0 (unlimited self-anchoring; Solace-chain-only BI search; basic profile portfolio)
+- Pro Creator — €5-15/mo (full external-registry BI search; collision suggestions; weekly monitoring; streaming-distributor integration)
+- Pro Plus — €20-50/mo (everything in Pro + unlimited monitored works; trademark-filing assist; legal-grade certificates; bundled domain registration)
+- Enterprise — €500-5K/mo per brand or catalogue (Justin Case structured review; pre-registration legal-counsel coordination; expert-witness pre-arrangement; SLA)
+- B2B Platform API — €50K-€500K/yr (streaming / publishing platforms subscribe to query the chain for IP-dispute reduction)
+- Sovereign / Catalogue — €100K-€1M/yr (major labels, publishers, government catalogue managers; per-jurisdiction integration; multi-language; dedicated security audit)
+
+**Timeline**: 3-9 months to MVP because the chain infrastructure
+exists (`logs/integrity/*.jsonl` + `scripts/solace.py anchor`).
+The remaining work is: extend `solace.py` with a
+`register-content` subcommand (small); build the Drift UI for
+biIP registration (medium); integrate external registry APIs
+(USPTO, EUIPO, domain registrars, Spotify catalog, etc. —
+medium-to-large depending on scope); build the platform-side
+query API (small once the chain is exposed).
+
+**What biIP is NOT** (explicit guardrails — see spec §11):
+- Not an NFT, not a token, not a scarcity vehicle
+- Not legal advice (even at enterprise tier; Justin Case is
+  bounded at 15/16; human counsel decides)
+- Not 100% accurate (BI search bounded by registries integrated;
+  collisions in unindexed sources possible)
+- Not jurisdictionally comprehensive at MVP (EU/US/UK first;
+  expansion staged)
+- Not a replacement for formal copyright filing (biIP
+  establishes prior-art evidence; formal filing remains the path
+  to statutory protection)
+
+**Year 1-2 revenue**: €0-€50K creator-side (free tier dominates
+by design); €50K-€500K B2B platform-API pilots (1-3 streaming /
+publishing customers); €30K-€500K enterprise creators (brand
+launches, label-grade music releases, indie publishers); total
+~€100K-€1M+ Year 1 depending on B2B pipeline speed.
+
 ---
 
 ## 4a. Bounded Cost Economics — the structural moat
@@ -656,6 +781,7 @@ revenue impact rather than the order of ease.
 | **Mandela Firewall** (#6) | €10K-€100K per deployment | Enterprise software + services | ~70-85% (enterprise SaaS) | 6-18 months (security sales) | 18-24 months |
 | **Warren / Market Drift Engine** (#12) | €5K-€50K/month subscription (€60K-€600K annualised per account) | Institutional SaaS | ~80-90% (finance SaaS) | 3-9 months (institutional pipeline) | 6-12 months |
 | **EU AI Act Consulting** (#4) | €500-€2,000/day or €5K-€20K/month retainer | Consulting | ~85-95% (sole-trader / small-team) | 1-3 months (warm pipeline) | 1-6 months |
+| **biIP** (#15) | Free creators + €5-50/mo Pro + €500-5K/mo Enterprise + €50K-500K/yr Platform API | Freemium + SaaS + B2B API | ~85-95% (chain marginal cost sub-cent per anchor) | 1-3 months (creator); 3-9 months (B2B platform) | 3-9 months |
 | **The 15/16 Series** (#1) | €5-€25/book | Royalties | 35-70% (KDP) | Immediate | NOW (Book 1 shipping) |
 
 ### 4b.2 What it takes to match €1M annual revenue
@@ -670,6 +796,7 @@ clearest way to see the per-deal vs volume contrast:
 | **Mandela** | **20-100 deployments** (€10K-€50K average × 20-100) | One large gov / enterprise customer is several BiPi-years of revenue |
 | **Warren** | **5-15 institutional accounts** (€60K-€200K/year average each) | Five financial-services / regulator customers ≈ €1M annual |
 | **EU AI Act Consulting** | **6-12 retainer clients** (€8K-€15K/month × 6-12) | Six retainer clients at €15K/month = €1.08M annual |
+| **biIP** | **2-5 B2B Platform API customers** OR **20-50 Enterprise creator/catalogue accounts** OR mixed | One large streaming-platform integration at €500K/year + creator volume drives chain network effects; the platform-API tier is the revenue lead |
 
 **Reading.** Warren and Mandela accounts produce orders-of-
 magnitude more revenue per acquired customer than BiPi
@@ -684,37 +811,48 @@ Given the comparison above, the priority order for
 
 1. **EU AI Act Consulting (#4)** — fastest revenue, highest
    per-day rate, immediate. Self-funds the development of
-   #6/#12. **Already actionable** with the EU-AI-Act-adjacent
+   #6/#12/#15. **Already actionable** with the EU-AI-Act-adjacent
    engagement context.
 2. **The 15/16 Series (#1)** — already shipping; ongoing
    royalty revenue; IP protection; reader funnel into the
    technical products.
-3. **Warren / Market Drift Engine (#12)** — **lead institutional
+3. **biIP (#15)** — **fast-MVP network-effect product**.
+   3-9 month timeline because the chain infrastructure
+   exists; creator-side free tier drives volume; one
+   streaming-platform API customer at €500K/year is a
+   single-deal Warren-equivalent. The chain marginal cost
+   per anchored work is sub-cent; the bounded-discipline
+   terms-of-service is the legal harness. biIP also acts
+   as **demonstration product** — the bounded architecture
+   working in a consumer-IP domain that has nothing to do
+   with physics or AI safety, inheriting the same
+   structural moat.
+4. **Warren / Market Drift Engine (#12)** — **lead institutional
    product**. 6-12 month timeline; subscription model creates
    recurring revenue; financial-drift truth library is the
    most defensible Solace artefact for institutional customers.
    At 5-15 accounts, replaces BiPi's Year 2-3 revenue target
    from a 12K-unit deployment.
-4. **Mandela Firewall (#6)** — **lead enterprise product**.
+5. **Mandela Firewall (#6)** — **lead enterprise product**.
    18-24 month timeline; per-deal value highest (€100K
    ceiling); requires the pen-test data + STOE security
    archive integration that makes the agent larger than the
    659M baseline. Mandela's longer sales cycle is offset by
    the largest single-deal profit in the portfolio.
-5. **Witness Mode (#3)** — humanitarian / grant-funded;
+6. **Witness Mode (#3)** — humanitarian / grant-funded;
    priority-zero on mission grounds; revenue model is
    grant + government contract, not commercial pricing.
    Parallel track, not sequential.
-6. **BiPi Education (#2)** — high-volume / low-per-unit;
+7. **BiPi Education (#2)** — high-volume / low-per-unit;
    the framework's **mission product** (2.7 billion
    underserved learners is the moral case). Scales after
    institutional revenue is established. BiPi remains in
    the portfolio for the reach + the brand, not as the
-   funding-stage revenue lead. Once Warren + Mandela are
-   producing €5M+ annual recurring, BiPi becomes the
+   funding-stage revenue lead. Once Warren + Mandela + biIP
+   are producing €5M+ annual recurring, BiPi becomes the
    pipe-through-which-the-mission-flows.
-7. **All remaining products (#5, #7-#11, #13, #14)** — Phase 2+;
-   funded by the institutional revenue from steps 3-4.
+8. **All remaining products (#5, #7-#11, #13, #14)** — Phase 2+;
+   funded by the institutional revenue from steps 3-5.
 
 ### 4b.4 Why this sequencing matches the framework
 
