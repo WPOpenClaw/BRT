@@ -335,6 +335,21 @@ Recommended convention:
   €-equivalents in parentheses for non-€ products. *E.g.*
   *BiPi: $75 (~€69)*; *Brain Monitor: $315 (~€291)*; *DGX
   Spark lease: £301.80/mo (~€352)*.
+- **biCoin as payment-rail discount**: every Solace
+  product accepts biCoin alongside its primary currency
+  rail (€ / $ / £) with a **standard 10% discount when
+  paid in biCoin**. The discount is uniform across
+  products (Drift token top-ups, biIP subscriptions,
+  Solace Pro Bundle, Methodology engagements, Figure-Agent
+  token packs, Enterprise tiers — all the same 10%). This
+  is the cross-product adoption flywheel: users acquire
+  biCoin once, then save on every subsequent purchase;
+  biCoin acceptance compounds across products until it
+  becomes the default settlement layer for the ecosystem.
+  See `docs/DRIFT_BOUNDED_TOKEN_ECONOMY.md` §5 for the
+  reference UX implementation; the 10% discount is
+  Solace's marketing-spend on biCoin adoption,
+  permanently maintained for users in the ecosystem.
 
 ## §8. Migration plan
 

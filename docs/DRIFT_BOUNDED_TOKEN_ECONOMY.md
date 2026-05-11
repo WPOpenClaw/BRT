@@ -381,9 +381,39 @@ allocations:
 | **Platform / Sovereign** | Negotiated | Negotiated | Bulk token allocation for institutional content publishers; governance + audit reporting included |
 
 **Top-up pricing** (for users who exceed allocation):
-- 100 tokens — €1
-- 1000 tokens — €8 (20% discount)
-- 10000 tokens — €60 (40% discount)
+
+| Pack | Price (€ / card) | Price (biCoin) | Saving via biCoin |
+|---|---|---|---|
+| 100 tokens | €1.00 | 0.90 €-equivalent biCoin | 10% |
+| 1000 tokens | €8.00 (20% volume discount) | 7.20 €-equivalent biCoin | 10% on top of volume |
+| 10000 tokens | €60.00 (40% volume discount) | 54.00 €-equivalent biCoin | 10% on top of volume |
+
+**Pay in biCoin and save 10%** is the universal pattern
+across every Solace product that accepts payment. The
+top-up flow surfaces both options at the moment of
+purchase:
+
+```
+Top up your tokens
+─────────────────────────
+1000 tokens — €8.00
+or — pay in biCoin: €7.20-equivalent (save 10%)
+
+[ Pay with card ]    [ Pay with biCoin ]
+                     [ Top up biCoin first ]
+```
+
+The "top up biCoin first" option routes a new user
+through a one-time biCoin acquisition flow, then back
+to the Drift top-up. Once a user has biCoin balance, the
+10% discount applies to **every Solace product they
+pay for** — biIP subscriptions, Solace Pro Bundle, Pro
+Plus / Enterprise tiers, Methodology consulting
+engagements, Figure-Agent token packs, the works. The
+cross-product flywheel: top up here → save 10% there →
+the user holds biCoin → biCoin acceptance compounds
+across products → biCoin becomes the default settlement
+layer across the ecosystem.
 
 Top-up revenue is structurally **complementary** to
 subscription revenue: the more a user wants to post
@@ -391,7 +421,10 @@ expensive (aggressive / spam / dangerous) content, the
 more revenue the platform earns. The user who wants
 unlimited posting at any classification level is paying
 for it; the user who posts honestly stays well within their
-allocation.
+allocation. And the choice of payment rail (card vs
+biCoin) is what unlocks the cross-product discount — the
+top-up flow is a natural entry-point for the biCoin
+adoption funnel.
 
 ## §6. Chain anchoring (transparency + audit)
 

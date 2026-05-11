@@ -104,6 +104,15 @@ Solace has 16+ product lines, all built on one equation:
   underserved learners.
 - **biPay + biCoin** — chain-linked contactless payments +
   universal settlement token. The bounded financial stack.
+  **Pay in biCoin and save 10% across every Solace product**
+  (Drift token top-ups, biIP subscriptions, Solace Pro Bundle,
+  Methodology engagements, Figure-Agent token packs,
+  Enterprise tiers, etc.). The cross-product 10% discount is
+  the adoption flywheel — top up biCoin once, save on every
+  Solace purchase forever; biCoin acceptance compounds across
+  products until it becomes the default settlement layer.
+  See `docs/DRIFT_BOUNDED_TOKEN_ECONOMY.md` §5 for the
+  reference implementation of the biCoin discount UX.
 - **biDrift Finance** — institutional drift analytics. Bloomberg
   Terminal alternative at bounded confidence.
 - **biTot / TotTech** — premium smart electric strollers for
