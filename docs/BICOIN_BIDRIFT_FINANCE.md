@@ -266,6 +266,156 @@ enough that even modest share is structurally significant.
   answered later (full reserve, fractional reserve, or
   liquidity-pool model — each has its trade-offs).
 
+### Unified fee architecture — one rate across the platform
+
+Solace's fee structure is **deliberately uniform** across the
+Drift / biIP / biPay / Solace Pro Bundle / professional-
+services marketplace / etc. The user has exactly **two
+numbers to remember** for the entire ecosystem:
+
+- **1% transaction fee** on every Drift transaction (boost,
+  biIP registration, professional-services connection,
+  marketplace engagement, etc.)
+- **0.5% cross-border bridge fee** on biCoin currency
+  conversions (per-jurisdiction biPay on-ramp / off-ramp
+  spread; see "Cross-border architecture" above)
+- **10% biCoin discount** when paid in biCoin (universal
+  across products; see business plan §1.3)
+
+That's the entire fee mental model. No variable rates per
+product, no surprise markups, no per-jurisdiction price
+discrimination beyond what local tax / regulatory frameworks
+require.
+
+**Why uniform rather than variable.** Variable per-product
+fees (2-5% marketplace, 5-15% boosts, 10% IP filings) create
+friction at every product surface — users have to think about
+which product carries which fee. The unified 1% Drift rate
+across all transactions removes that friction. Predictable;
+calm; aligns with the framework's bounded-discipline aesthetic
+(*"two numbers, predictable everywhere"*).
+
+### Cashback-in-biCoin — every transaction generates biCoin
+
+The unified-fee architecture composes with the universal-
+biCoin-discount in a specific way: **every transaction
+generates biCoin credit for the user, regardless of payment
+method**.
+
+Mechanism:
+
+1. User pays for any Solace product (Drift boost, biIP
+   registration, professional services, etc.) at the listed
+   fiat price (in their local currency via biPay)
+2. biPay processes the card payment as normal (per the
+   per-jurisdiction handling)
+3. **biPay also logs the transaction on biChain** and issues
+   **biCoin credit equivalent to ~10% of the transaction
+   value** to the user's biCoin balance
+4. User's biCoin balance grows; they can:
+   - Cash out (convert biCoin back to fiat at the off-ramp,
+     minus the 0.5% bridge fee)
+   - Leave it in (most users will leave at least some in,
+     because of the 10% discount on future Solace purchases)
+   - Spend it on the next Solace product at the 10%
+     discount
+
+This is **cashback-in-biCoin**, structurally identical to
+credit-card cashback but settled on the framework's own
+chain and earning ecosystem credits rather than airline miles
+or generic rewards.
+
+**The flywheel intensifies**:
+
+- Users who pay in cash still accumulate biCoin balances
+- biCoin balances become useful (10% discount across the
+  ecosystem)
+- Users keep some biCoin in to maintain the discount option
+- Held biCoin becomes a store of value — and the more held
+  in user balances, the more stable biCoin becomes as a
+  currency
+- *"trust builds when users leave it in"* (per the user's
+  framing) — biCoin's stability emerges from the user-base's
+  collective decision to retain balances
+- More biCoin in circulation → more biCoin spent on Solace
+  products → more transactions → more biCoin earned →
+  compound
+
+The 10% cashback is funded structurally by:
+- The 1% transaction fee Solace earns (high-volume product
+  ecosystem; small per-transaction amount)
+- The discount-vs-no-discount margin (users who pay in
+  biCoin save 10% but Solace still collects the same 1%
+  transaction fee; users who pay in cash earn 10% biCoin
+  credit but pay full price; either way Solace's transaction
+  fee is steady)
+- Compound growth via the cross-product flywheel (each
+  biCoin spent on a new Solace product earns Solace another
+  1%; users with high biCoin balances spend more across the
+  ecosystem)
+- Per-jurisdiction bridge fees on biCoin conversion (0.5% on
+  every cross-border bridge)
+
+### Business external-payment opt-out (profile declaration)
+
+Some businesses already have established payment systems
+(Stripe / Square / their own merchant processor). They may
+prefer to keep payment processing on their existing rails
+rather than migrate to biPay.
+
+The framework supports this opt-out cleanly:
+
+1. The business declares an **external payment URL** on
+   their Drift business profile (per `BUSINESS_PAGES_AND_CHAIN_ANCHORED_TRUST.md`
+   §5 trust-panel architecture). The URL must be:
+   - The business's verifiable payment endpoint
+   - Cross-checked against the business's declared domain
+     (DNS-anchored proof of ownership)
+   - Chain-anchored as part of the business's profile
+     verification stack
+2. When a customer engages, the consent gate offers two
+   payment options:
+   - *"Pay via Drift biPay"* (default; routes through the
+     per-jurisdiction biPay instance; user earns biCoin
+     cashback)
+   - *"Pay via [Business Name]'s system"* (links to the
+     declared payment URL; user pays directly to the
+     business via Stripe/etc.; **user does NOT earn biCoin
+     cashback** because the transaction didn't go through
+     biPay)
+3. The chain still records the **transaction intent** even
+   for external payments — the business reports the
+   completion via webhook back to Drift; the chain anchors
+   the engagement metadata; the audit trail exists for
+   dispute resolution even though Solace didn't process
+   the payment
+4. Solace still earns the 1% Drift transaction fee on the
+   matchmaking / boost / engagement event (priced as a
+   separate biCoin charge to the business; settled
+   separately from the customer payment)
+
+The trade-off for businesses choosing external payment:
+
+| Option | Pros | Cons |
+|---|---|---|
+| **biPay (default)** | Customer earns biCoin cashback (better customer experience); seamless settlement; one platform for everything | Migration of payment infrastructure for businesses with established Stripe/etc. setup |
+| **External payment URL** | Keep existing payment infrastructure; lower migration friction | Customer does NOT earn biCoin cashback (worse customer experience); two systems to manage; less ecosystem lock-in |
+
+Most businesses will eventually migrate to biPay as the
+cashback-driven customer preference makes biPay-accepting
+businesses preferred. The opt-out exists as a transition path
+for businesses that need it; not as a permanent dual-track
+architecture.
+
+**The profile URL declaration is the hard constraint.**
+Businesses cannot run external payments invisibly; the chain
+must show what payment system the customer was directed to,
+when, with what URL. Misrepresentation here (e.g., declaring
+Stripe but processing via a different actually-not-disclosed
+system) is a chain-anchored false statement subject to the
+mens-rea + restitution architecture in
+`DRIFT_EVIDENCE_AND_RESTITUTION.md`.
+
 ---
 
 ## biDrift Finance — institutional analytics

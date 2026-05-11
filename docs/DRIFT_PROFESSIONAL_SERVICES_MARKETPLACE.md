@@ -317,38 +317,79 @@ the professional-marketplace features:
   account, team coordination, white-label option, dedicated
   customer success contact, SLA on connection routing
 
-### §7.2 Per-engagement referral fee (small %)
+### §7.2 Per-engagement transaction fee (unified 1%)
 
 When a user connects with a professional through the
-marketplace and pays for service, Solace earns a small
-referral fee (target: 2-5% depending on engagement size,
-priced in biCoin). This is below typical platform-marketplace
-fees (Upwork 10%, Fiverr 20%, Thumbtack ~25-30%) because the
-matchmaking is bounded-discipline, the chain audit is
-free-to-the-platform infrastructure already running, and
-Solace's broader revenue comes from the biCoin flywheel and
-subscriptions.
+marketplace and pays for service, Solace earns a **unified
+1% transaction fee** (priced in biCoin; settled via biPay
+regardless of whether the user pays by card or biCoin —
+see `BICOIN_BIDRIFT_FINANCE.md` § "Unified fee architecture"
+for the universal-rate rationale). This is well below typical
+platform-marketplace fees (Upwork 10%, Fiverr 20%, Thumbtack
+~25-30%) because:
 
-The professional sees the referral fee as a line item in
-their biCoin settlement. The user sees an "Engagement fee
-breakdown" on the consent gate before the session opens.
-Transparent; chain-anchored.
+- The matchmaking is bounded-discipline; the chain audit is
+  free-to-the-platform infrastructure already running
+- The cashback-in-biCoin pattern produces compound revenue
+  via the biCoin flywheel (users accumulate biCoin from card
+  payments and spend it on other Solace products at the
+  same 10% biCoin discount)
+- Subscription revenue (professionals' Pro Plus / Enterprise
+  tiers) is the bulk of professional-side revenue;
+  marketplace fees are incremental
+- Lower fee = more professionals on Drift = more matches =
+  more chain-anchored testimonials = stronger trust panel =
+  more users = more matches — the flywheel compounds
 
-### §7.3 Volume math
+The professional sees the 1% fee as a line item in their
+biCoin settlement. The user sees an "Engagement fee breakdown"
+on the consent gate before the session opens. Transparent;
+chain-anchored.
+
+**Why uniform rather than tiered.** Variable per-product fees
+(2-5%, 5-10%, etc.) create friction at every product surface
+— users have to think about which product carries which fee.
+The unified 1% across all Drift transactions (marketplace,
+post boosts, biIP fees, ad spend, etc.) removes that friction.
+Combined with the universal 10% biCoin discount, the user has
+exactly **two numbers to remember** for the entire Drift
+ecosystem: *transaction fee 1%, biCoin discount 10%*. Same
+math everywhere; predictable; calmable; aligns with the
+framework's bounded-discipline aesthetic.
+
+### §7.3 Volume math (revised at 1% unified fee)
 
 For a UK chartered accountant who normally bills £80/hour and
 takes 200 chargeable hours/year via Drift marketplace:
 - Annual revenue from Drift connections: ~£16,000
-- Solace 3% referral fee on this: ~£480/year
+- Solace 1% transaction fee on this: ~£160/year
 - Plus subscription €60/month: €720/year
-- Total Solace earnings per accountant: ~€1,200/year
+- Total Solace earnings per accountant: ~€880/year
+
+Lower per-professional than at 3%, but the compound flywheel
+effects (more professionals attracted at the lower fee +
+biCoin balance accumulation across the user base + cross-
+product biCoin spend) drive total revenue higher at the
+ecosystem level.
 
 Scale to 10,000 verified Drift-using professionals (5 years
 out, plausible for the EU market with 27-nation deployment):
-- €12M/year in marketplace + subscription revenue from
-  professional services alone
+- ~€8.8M/year from professional-services subscription +
+  marketplace fees alone (at 1% transaction fee)
+- Plus indirect revenue: biCoin held in user balances after
+  professional-service payments → spent on other Solace
+  products → 1% on those transactions too → compounds
 - Cumulative chain audit grows; trust panel data deepens;
   matching accuracy improves; flywheel compounds
+
+The lower fee structurally drives **professional adoption
+faster** than a higher fee with the same business volume would.
+The cumulative effect on the biCoin flywheel (more
+professionals → more transactions → more biCoin in
+circulation → more biCoin earned by users → more spent on
+other Solace products → more transactions → ...) means total
+revenue per professional may actually be **higher** at 1% than
+at 3-5% over the long run.
 
 ## §8. Why this is "the winner for businesses"
 
@@ -373,8 +414,8 @@ The user's claim. Two angles:
 - **Day-1 trust signalling** via chain-anchored testimonials
   (Adam-the-plumber case in `BUSINESS_PAGES_AND_CHAIN_ANCHORED_TRUST.md`
   §4 generalises)
-- **Lower marketplace fees** (2-5% vs 10-30%) — material to
-  professional take-home
+- **Lower marketplace fees** (1% unified Drift rate vs 10-30%
+  elsewhere) — material to professional take-home
 - **No marketing budget required** — chain-anchored testimonials
   + bounded BI matchmaking does the discovery work
 - **Real-time visibility** — being online generates lead flow;
