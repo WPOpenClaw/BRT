@@ -391,6 +391,22 @@ epoch 168**. This is the stronger test: it confirms the geometry
 recovers from random init on the Spark substrate, not just that
 trained weights transfer cleanly.
 
+**This is also the canonical fp32-validation pattern on new
+hardware**. Phase 1 (inference on Delta) tests that fp32 is
+preserved through *model load + inference*; Phase 2 (training
+a Delta-seed-2 from random init) tests that fp32 is preserved
+through *gradient computation + matmul reductions + the 1/15
+floor*. Together they validate Blackwell's behaviour against
+the bf16 / FP4 / FP8 silent-quantisation risks named in
+`docs/OPEN_THREADS.md` #20 and
+`docs/SOLACE_DEPLOYMENT_PATH_AND_DEV_FALLBACK.md` §0. The
+pattern is hardware-agnostic — applies to DGX Spark in May
+2026 and any future hardware Solace deploys to. See
+`docs/SOLACE_LESS_CODE_SAME_FUNCTIONALITY.md` §3 for the
+strategic framing: validate fp32 via Delta-canonical-seed
+on every new machine before scaling the production
+workload.
+
 ### 2.1 Configure fresh-seed training
 - [ ] Same architecture as Delta: 13 layers, ~181M parameters
 - [ ] Same training data as the 4080 (packaged in §0.5)
