@@ -722,6 +722,23 @@ posting / boost economics:
   feed preferences entirely if they want a no-business-content
   experience
 
+**The full business-page trust architecture is filed
+separately in
+`docs/BUSINESS_PAGES_AND_CHAIN_ANCHORED_TRUST.md`** — that
+doc covers the trust-panel metrics (identity / authority /
+track-record / operational / Solace-discipline), the
+chain-anchored testimonial mechanism (real-user-verified
+testimonials that break the small-business cold-start
+trust problem), the worked plumber example, and why this
+is structurally different from TrustPilot / Yelp /
+Google. Ads on business pages are a secondary capability;
+trust signalling is the primary value of the business-page
+architecture. Drift inverts the standard
+ads-as-primary-revenue model — chain-anchored trust is
+more valuable than algorithmic amplification, and the
+revenue comes from biCoin flywheel + subscriptions +
+cross-product attach, not from ad placement.
+
 This is the consent-based advertising architecture. Drift
 doesn't force ads on users. Users buy their own boost when
 they want to expand reach; audiences opt in to see boosted
