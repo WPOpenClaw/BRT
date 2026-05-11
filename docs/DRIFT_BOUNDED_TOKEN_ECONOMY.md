@@ -37,12 +37,85 @@ speech-economics surface.
 
 ## §2. The mechanism
 
+### §2.0 Action-cost matrix — what's free vs what costs biCoin
+
+Not every Drift action costs biCoin. The cost economy applies
+specifically to **content creation and amplification** (where
+the bounded-BI classification is the meaningful gate);
+ordinary engagement actions are **free** even on the free
+tier. The matrix:
+
+| Action class | biCoin cost | Bounded-BI gates apply? |
+|---|---|---|
+| **Liking** posts | Free | Yes (classifier flags abuse patterns; rate-limited on extreme volume) |
+| **Commenting** on posts (short reactions) | Free | Yes (same bounded-BI as posting; same cost applies if classification escalates) |
+| **Reading / scrolling / engaging passively** | Free | Trust-panel context surfaces; no cost |
+| **Following / unfollowing** | Free | Yes |
+| **Sharing / re-sharing** | Free for honest-factual content; cost climbs with classification of shared item | Yes |
+| **Creating a new post** | Cost per classification (§2.2 table) | Yes |
+| **Long-form post** | Length factor + classification | Yes |
+| **Boost / amplification** | Cost per reach tier (§11a.1) | Yes |
+| **Direct messages** | Free between friends; classification-cost above a daily threshold per recipient | Yes (DM-level BI classification) |
+| **Marketplace engagement** (professional services, biIP filing, etc.) | 1% unified Drift transaction fee in biCoin equivalent | Yes |
+| **Boost ad to general audience** | Boost-tier cost | Yes |
+
+The structural principle: **passive and reactive actions
+remain free** so users can engage on Drift the way they
+engage on any social platform without thinking about cost.
+The cost economy applies to **active content production and
+commercial transactions** — the places where the bounded
+discipline has its highest leverage.
+
+Free actions still pass through the bounded-BI classifier
+(rate limits on extreme volume; abuse-pattern detection;
+classification flags), they just don't charge biCoin for
+passing. The classifier is the friction; cost is the
+amplifier of that friction when content production is at
+stake.
+
+### §2.0a Free tier persistence — free users keep their free benefits when they pay
+
+A user on the free tier upgrades to Pro / Pro Plus /
+Enterprise. **They keep their free-tier benefits** in
+addition to their paid benefits. The paid tiers add capacity
+and features; they do not replace the free tier or restrict
+it.
+
+This matters structurally for adoption: users don't have to
+worry that paying loses them anything. They worry only about
+gaining things. Each tier is additive over the one below it.
+
+Free tier examples preserved at every paid tier:
+- Free likes / comments / sharing / following (paid tiers
+  don't add limits to these)
+- Free DMs between friends below the daily classification
+  threshold
+- Free use of the avatar's intervention surface
+- Free access to chain-anchored testimonials reading
+- Free use of the bounded recommendation protocol
+  (recommendations including competitors are honest at
+  every tier)
+
+What paid tiers add:
+- Higher biCoin allocation per month
+- Higher post / boost limits before allocation depletes
+- Access to specific premium features (avatar active
+  training, business-page advanced trust panels, biIP Pro
+  Plus monitoring, etc.)
+- SLA, customer success contact, priority support (at
+  Enterprise + Sovereign tiers)
+
+The paid tier is **expansion**, not **replacement**. The
+free tier remains a real product for the users who choose
+it; the paid tier is a *more* of it option.
+
 ### §2.1 Token allocation
 
 Each subscriber receives a monthly token allocation per
 their subscription tier (see §5). Tokens are spent on
-posts. Unused tokens roll over for one cycle (then expire,
-to prevent hoarding).
+**paid actions only** (posts, boosts, transactions); free
+actions don't deplete the allocation. Unused tokens roll
+over for one cycle (then expire, to prevent hoarding).
 
 ### §2.2 Per-post cost
 

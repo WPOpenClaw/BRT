@@ -416,6 +416,154 @@ system) is a chain-anchored false statement subject to the
 mens-rea + restitution architecture in
 `DRIFT_EVIDENCE_AND_RESTITUTION.md`.
 
+### Utility-first design: value emerges from use, not speculation
+
+The framework's biCoin design is **explicitly utility-first**.
+The user's framing: *"its value is only when used"* — biCoin's
+value is anchored in what users can do with it inside the
+Solace ecosystem (10% discount on every product; payment
+across the ecosystem; cashback on every transaction), not in
+speculative price discovery.
+
+Two consequences of this design choice:
+
+1. **biCoin is not pitched as an investment vehicle**. There
+   is no roadmap that says *"price will go up because of
+   reasons"*. There is a roadmap that says *"more services
+   will accept biCoin; more users will hold biCoin balances
+   because of the discount; aggregate utility grows; the
+   value follows*". The framework refuses the speculation-
+   first framing structurally.
+
+2. **External crypto-market value emerges as a side-effect**.
+   As biCoin's utility within the ecosystem grows, external
+   crypto markets will reflect that utility. The user named
+   this: *"eventually it would hold value in the crypto
+   market place"*. The framework does not target external
+   market cap; it targets utility; external recognition
+   follows.
+
+### Market cap growth — the compound mechanism
+
+The user's framing: *"as users get 10% off products by paying
+cash to coins for their subscriptions the market cap and
+spend increases over time"*. The mechanism, made explicit:
+
+1. **Users pay cash for subscriptions** (Pro / Pro Plus /
+   Enterprise; €5-30/month range mostly)
+2. **A portion of that cash is converted to biCoin** at the
+   subscription onboarding — allocation per tier (Free 100,
+   Pro 1500, Pro Plus 5000, Enterprise 50K+ biCoin/month)
+3. **Users earn additional biCoin** via the cashback-in-biCoin
+   mechanism on every card transaction (~10% of transaction
+   value)
+4. **Users hold biCoin balances** to maintain access to the
+   10% discount on future Solace product purchases
+5. **biCoin circulates** between users (gifting, marketplace
+   transactions, paying for boosts, paying for professional
+   services, paying for biIP fees, etc.)
+6. **Aggregate biCoin in circulation = total platform spend
+   captured in biCoin** — this is the structural market cap
+
+The compound mechanism: as adoption grows, **(a)** more
+cash-to-biCoin conversions happen at the subscription layer,
+**(b)** more cashback issuance happens at the card-payment
+layer, **(c)** more biCoin gets spent on more Solace
+services, **(d)** more biCoin gets gifted between users.
+Each transaction increases either the float (biCoin in
+circulation) or the velocity (biCoin changing hands). Both
+contribute to market cap.
+
+Approximate scaling estimates (illustrative):
+
+| Year | Users | Avg. monthly biCoin spend per user | Total in circulation | Implied market cap |
+|---|---|---|---|---|
+| 1 (pilot) | 10K | ~30 biCoin | ~3M biCoin | ~€300K |
+| 2 (early growth) | 100K | ~100 biCoin | ~120M biCoin | ~€12M |
+| 3 (network effects) | 1M | ~200 biCoin | ~2.4B biCoin | ~€240M |
+| 5 (mature platform) | 10M | ~500 biCoin | ~60B biCoin | ~€6B |
+| 7+ (broad acceptance) | 50M+ | ~1000 biCoin | ~600B biCoin | ~€60B+ |
+
+These are illustrative; the actual numbers depend on
+adoption curve, average transaction size, retention rate,
+and external crypto-market recognition. The structural
+point: **the market cap is anchored in actual platform
+spend**, not in speculation about future utility.
+
+For comparison: Ethereum's market cap has historically been
+mostly speculative (price set by trader sentiment, not by
+fee revenue × usage). USDC's market cap is anchored in fiat
+reserves. biCoin's market cap would be anchored in
+**realised ecosystem utility** — closer to a loyalty-program
+points system with crypto-token tradability than to either
+pure-speculation tokens or fiat-pegged stablecoins. The
+framework's bounded discipline produces this anchored
+valuation as a side-effect of the design choices, not as a
+separately-engineered economic property.
+
+### Gifting biCoin — peer transfer as a first-class use case
+
+biCoin is **transferable between users** via a first-class
+gifting action. The user noted this in chat: cashback can be
+used to *"upgrade or pay for other services or gift it to a
+friend"*.
+
+Mechanic:
+
+1. User A wants to gift biCoin to User B
+2. User A opens the gift surface (in their wallet); selects
+   recipient; selects amount; optionally adds a note
+3. Transaction is chain-anchored (sender_id_hash,
+   recipient_id_hash, amount, optional note, timestamp)
+4. User B receives notification; biCoin lands in their
+   balance immediately; can be spent on Solace products
+   normally
+5. Solace earns the **standard 1% transaction fee** on the
+   gift (paid by the sender) — same as any other Drift
+   transaction, no special gift-rate, no surprise markup
+   (consistent with the unified-fee architecture)
+
+Why gifting matters structurally:
+
+- **Network effects compound**: a user who receives biCoin
+  becomes a biCoin spender who otherwise might not have been
+- **Cross-user adoption pathway**: friends introduce friends
+  to biCoin via gifts; lowest-friction onboarding path
+- **biCoin holds value socially**: the gift carries meaning
+  ("here's something useful in our shared ecosystem"), not
+  just monetary
+- **Velocity increases**: gifted biCoin gets spent (recipients
+  rarely hoard small gifts); velocity is part of market cap
+
+The gift is structurally identical to any other biCoin
+transaction (same chain entry shape, same 1% fee, same
+bounded-discipline gates). It just appears in a different UX
+surface to make the social-transfer use case natural.
+
+### What the market-cap-growth claim is NOT
+
+- **Not a price-prediction**. The framework refuses to
+  predict biCoin price. The structural argument is that
+  *aggregate utility grows*; external markets will value
+  that utility *somehow*; the framework does not stake a
+  position on the specific valuation multiplier.
+- **Not a guarantee**. Adoption could stall; competitors
+  could replicate the architecture; regulatory action could
+  constrain the model. The market-cap growth scenario is
+  *plausible based on the design choices*, not *promised*.
+- **Not a reason to buy biCoin speculatively**. biCoin is
+  for using inside the Solace ecosystem. Speculative
+  trading is not the intended use case. The framework will
+  not promote external-exchange listings of biCoin as
+  primary marketing.
+- **Not a substitute for fiat**. biCoin doesn't compete with
+  GBP / EUR / USD in everyday transactions outside the
+  Solace ecosystem. It's a service-economy token; that's
+  its scope.
+- **Not a stablecoin claim**. biCoin's value is anchored in
+  utility, not in fiat reserves. Its price will vary; the
+  framework doesn't peg it.
+
 ---
 
 ## biDrift Finance — institutional analytics
