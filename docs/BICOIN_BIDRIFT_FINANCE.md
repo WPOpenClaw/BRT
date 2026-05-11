@@ -564,6 +564,211 @@ surface to make the social-transfer use case natural.
   utility, not in fiat reserves. Its price will vary; the
   framework doesn't peg it.
 
+### No expiration — biCoin as user property
+
+The user's principle: *"if they are to be money as such, we
+can not delete peoples biCoin"*. biCoin does not expire. Once
+earned (via subscription allocation, cashback, gift, or any
+other path) it remains in the user's wallet until they spend
+it, gift it, or convert it to fiat.
+
+**Why no expiration**:
+
+1. **Property-rights principle**: if biCoin is to function as
+   money in the user's hands, the framework cannot retroactively
+   confiscate it. Expiring tokens are not money; they are
+   coupons that look like money. The framework is explicit
+   about the distinction.
+2. **No two-currency confusion**: an expiring "platform token"
+   and a non-expiring "biCoin" would be two currencies in the
+   user's mental model. The framework rejects this complexity.
+   There is one biCoin; it doesn't expire; it works the same
+   way for everyone.
+3. **Banking-like behaviour is supported**: users can hold
+   biCoin balances over time — *"people should be able to
+   bank"* per the user. Holding biCoin is a legitimate
+   behaviour, not something the framework penalises.
+4. **The 10% discount still works**: users with biCoin
+   balances can use them on Solace subscriptions for the
+   10% discount (per the cashback-in-biCoin mechanism)
+   regardless of how long they've held the biCoin. The
+   utility-anchor is permanent.
+
+### Trust-based limits — anti-abuse without expiration
+
+The user named the concern: *"that means they could
+technically bank and abuse"*. If users can hold unlimited
+biCoin indefinitely, can they game the system? Buy at one
+price, sell at another? Manipulate market cap?
+
+The framework's answer is **trust-based limits** rather than
+expiration. Same shape as PayPal's account-trust system, but
+chain-anchored and graduated rather than binary:
+
+- **High-trust accounts** (long Drift history; clean
+  bounded-BI classification; chain-anchored testimonials
+  on their profile; consistent posting cadence): can send,
+  receive, hold larger biCoin balances and execute larger
+  single transactions
+- **Newer accounts** (recently created; lower trust score
+  computed from chain activity): start with lower per-action
+  and per-balance limits; limits grow as the account
+  accumulates positive activity
+- **Misbehaving accounts** (flagged by the bounded-BI
+  classifier for repeated aggressive register; failed
+  appeals; chain-anchored disputes resolved against them):
+  see their *future-action* limits reduced. Their existing
+  balance is theirs (property rights respected); but their
+  capacity to send / receive / accumulate further biCoin is
+  constrained.
+
+The structural rule: **bad behaviour reduces future capacity,
+never confiscates past holdings**. Users always own what they
+have earned; misbehaviour just slows their ability to earn
+more. This is what makes biCoin "money" rather than "tokens"
+in the legal-and-economic sense.
+
+### Acknowledged unfinished — trust-based limit design is in-progress
+
+The user named the open design question: *"we can iron those
+out I am sure but saving biCoin is something we need to think
+about and discuss"*. The trust-based-limit specification is
+unfinished in this document. Future refinements needed:
+
+- Specific trust-score calculation (which chain signals
+  contribute; what weights)
+- Per-tier limits at each trust class (free / Pro / Pro Plus /
+  Enterprise × low / medium / high trust)
+- The transition function — how trust score changes over time
+  based on behaviour
+- Edge cases: account compromised (theft); legal disputes
+  (frozen balances pending court order); legitimate large
+  transactions (institutional users)
+- Appeal process for users who think their trust score is
+  wrong
+
+Filed here as an OPEN_THREADS-class concern; trust-limit
+design closes when the operational specification is anchored
+in an independent doc.
+
+### Platform pricing — fiat-equivalent anchor; biCoin count floats
+
+Solace products are priced in **fiat-equivalent terms** —
+the anchor is the underlying cost-of-service in euros (or
+the user's local currency via per-jurisdiction biPay), not
+the biCoin count. The biCoin count needed to pay is computed
+at transaction time based on biCoin's current external
+market value, with the 10% biCoin-payment discount applied.
+
+Worked example:
+
+- Pro subscription fiat price: €10/month
+- biCoin payment price (10% discount): €9 fiat-equivalent
+- If biCoin = €1 currently: user pays 9 biCoin
+- If biCoin appreciates to €5: user pays 1.8 biCoin
+- If biCoin depreciates to €0.20: user pays 45 biCoin
+
+The fiat-equivalent stays at €9 (with the 10% discount); the
+biCoin count adjusts to reflect current biCoin market price.
+
+**Why this is the right anchor**:
+
+The user named the structural point: *"if the value of the
+coin rises they pay us less of them for the services they
+are happy we are happy as we would hold much of it"*.
+
+- **Users with biCoin balances benefit from appreciation**:
+  if biCoin doubles in external value, their balance now
+  buys twice as much in fiat-equivalent terms. They pay
+  half as many biCoin for the same Solace service. Their
+  effective purchasing power has grown.
+- **Solace's biCoin reserves also benefit**: Solace earns
+  biCoin via the 1% transaction fee + 0.5% bridge fee +
+  cashback-funded margin. Solace holds biCoin in reserves;
+  when biCoin appreciates, Solace's reserves are worth more
+  in fiat-equivalent terms.
+- **Aligned incentives**: both users AND Solace benefit
+  from biCoin appreciation. The price-floats-with-value
+  design makes the user-vs-platform relationship aligned
+  rather than zero-sum. When biCoin grows, everyone in
+  the ecosystem wins together.
+
+Price adjustments in the **fiat-equivalent anchor** happen
+only when underlying costs change:
+- Inflation in fiat operating expenses (server hosting,
+  legal compliance, customer support)
+- Material changes in regulatory cost
+- Major infrastructure changes (e.g., a new compute layer)
+
+Each anchor-price adjustment is chain-anchored and
+announced; users see the change before it takes effect and
+know what's driving it (transparent reasoning surfaced).
+
+The structural consequence: **users holding biCoin know
+that biCoin appreciation makes their balance more valuable
+for both Solace use AND external sale**. Both paths
+preserve or grow the user's purchasing power.
+
+### External upside accrues to users (and to Solace) — no clawback
+
+The user named this: *"if the coin was worth some value in
+excess thats a result for all of our users who hold it"*. If
+biCoin's external market price rises above its internal
+utility-anchor, **the upside accrues to whoever holds biCoin
+— users and Solace alike — without Solace claiming windfalls
+from users**.
+
+The structural rules:
+
+- Solace does NOT retroactively reprice user balances —
+  biCoin earned at one external price stays in the user's
+  wallet; if external price rises, the user benefits
+- Solace does NOT confiscate "excess value" from users
+- Solace does NOT issue new biCoin to dilute users' holdings
+  to capture upside for itself (no inflationary issuance
+  beyond the structurally-defined cashback / allocation /
+  bridge-fee flows)
+- Solace's biCoin reserves grow naturally via transaction
+  fees + bridge fees + cashback-funded margin — Solace
+  benefits from external appreciation symmetrically with
+  users, through holding what it earns
+
+If a user earned biCoin at external price 1.00 €-equivalent
+and the external market later values biCoin at 5.00
+€-equivalent, that user can:
+- Spend it on Solace products at the new lower biCoin-count
+  (their 100-biCoin balance was worth €100 in services, now
+  worth €500 in services, same balance)
+- Sell it on external markets at 5.00 €-equivalent and
+  capture the upside as fiat
+- Hold it (the bet is that internal utility grows AND
+  external recognition grows further)
+
+Solace at the same time:
+- Sees its own biCoin reserves (earned via fees) appreciate
+  identically
+- Continues earning the same 1% transaction fee +
+  subscription tiers + cross-border bridge fee — fixed flows
+  that don't change based on external biCoin price (the
+  fees are structural percentages, not absolute biCoin
+  amounts)
+- Benefits from the same external appreciation that benefits
+  users
+
+This is the bounded discipline applied at the property-rights
+layer: the framework doesn't claim windfalls from users.
+Instead, **Solace and users are co-holders of biCoin who both
+benefit from ecosystem success together**. The framework's
+revenue comes from the structural fees, which are anchored in
+the platform's own activity. The framework's *upside* comes
+from holding biCoin alongside users.
+
+The user's framing makes the principle explicit: any external
+market premium *"thats a result for all of our users who
+hold it"* and *"we would hold much of it"* — co-holding;
+aligned upside; no zero-sum dynamics between platform and
+user; everyone happy together if biCoin grows.
+
 ---
 
 ## biDrift Finance — institutional analytics

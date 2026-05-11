@@ -114,8 +114,12 @@ it; the paid tier is a *more* of it option.
 Each subscriber receives a monthly token allocation per
 their subscription tier (see §5). Tokens are spent on
 **paid actions only** (posts, boosts, transactions); free
-actions don't deplete the allocation. Unused tokens roll
-over for one cycle (then expire, to prevent hoarding).
+actions don't deplete the allocation. **Unused biCoin
+rolls over indefinitely — biCoin does not expire**. See
+`docs/BICOIN_BIDRIFT_FINANCE.md` § "No expiration —
+biCoin as user property" for the property-rights principle
+and the trust-based anti-abuse mechanism that replaces
+expiration.
 
 ### §2.2 Per-post cost
 
