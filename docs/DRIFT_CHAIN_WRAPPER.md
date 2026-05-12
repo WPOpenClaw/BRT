@@ -338,6 +338,14 @@ The pattern that gets flagged is the one that uses
 retraction *as a tool for escape*, not the one that uses it
 *as a tool for accountability*.
 
+→ See `docs/DRIFT_RETRACT_AND_CORRECT.md` for the operational
+extension of this section: the link-retraction-to-correction
+feature (bidirectional chain reference, proactive LLM
+suggestion at retract moment, `corrections_filed_self` as
+positive trust signal in the wrapper aggregate). That doc
+operationalises the qualitative markers in this table into
+concrete quantitative wrapper fields and a Drift UX flow.
+
 ---
 
 ## §8. Mandela / d=11 security layer integration
