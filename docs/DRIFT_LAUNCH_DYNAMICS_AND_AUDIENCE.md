@@ -590,6 +590,14 @@ AI Act, US state-level legislation).
 - Per-jurisdiction handling architecture (per
   `BICOIN_BIDRIFT_FINANCE.md` and
   `DRIFT_RETRACT_NOT_DELETE.md`)
+- International-law anchor (per
+  `BI_SOVEREIGN_COLONIES.md`) — bounds come from
+  democratic consensus of nations (UNESCO, ECHR, UDHR,
+  + regional instruments) rather than platform fiat.
+  The framework cites international law; it does not
+  invent constraints. This makes regulatory conversations
+  structurally easier: the platform is already aligned
+  with the democratic anchors regulators reference
 - Legal team (Justin Case + per-jurisdiction counsel)
   reviews launch materials pre-press
 - Bounded discipline is the *strongest* compliance
