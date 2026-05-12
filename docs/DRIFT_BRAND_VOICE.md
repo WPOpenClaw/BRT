@@ -164,6 +164,8 @@ layered over unbounded AI. See
 | I-3 | Drift. Safety from the math, not from policy. | Regulator / safety-research audience |
 | I-4 | Drift. The platform AI was supposed to be — built that way from day one. | Bolder / for press; positions against the broken AI-as-feature pattern |
 | I-5 | Drift. Subtly changing how you use the net. One bounded interaction at a time. | Long-term-impact framing; for sponsor / investor strategic conversations |
+| I-6 | Mainstream chases P=1. Drift caps at 93%. The math doesn't care what we aim for; it absolutely cares what we ship. | Press / regulator / scientist; the bounded-vs-unbounded epistemological framing |
+| I-7 | The framework's path is "train the model"; matching it is "rebuild everything from the activation function up". | Engineering candidate / technical-investor audience; the asymmetric-starting-points framing |
 
 
 ## §3. Microcopy library — by UX moment
