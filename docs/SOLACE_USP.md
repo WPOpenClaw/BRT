@@ -765,6 +765,60 @@ core infrastructure** to match. Solace's structural moat
 is the **cost of incumbents matching it** — which is
 their entire architectural debt.
 
+### §14.1 The single-sentence summary — built-in vs bolted-on
+
+The user's framing (2026-05-12): *"Mainstream added AI
+after the fact. Drift has BI built in."*
+
+That sentence is the entire §14 collapsed into eight
+words. The whole list above is symptomatic of one
+underlying architectural choice:
+
+- **Mainstream platforms** built without AI. AI got
+  added as features (moderation; recommendation;
+  ads; chatbots). Every feature retrofits onto the
+  pre-existing non-AI architecture. Every safety
+  property is policy + post-hoc enforcement layered
+  over unbounded AI.
+- **Drift** has bounded intelligence (|ΔS|<1; three
+  gates; chain audit; user as 1/16) **built into
+  every interaction surface from the start**. Safety
+  properties emerge structurally from the math, not
+  from policy.
+
+To match each item in the §14 list, an incumbent would
+have to *rebuild on bounded intelligence* — not add
+another feature, but redesign the architecture from
+the activation function up. That's an entire-codebase
+project; that's why the moat compounds with time;
+every additional architectural commitment they make to
+their existing unbounded-AI substrate increases the
+switching cost.
+
+The framework's **subtle-change-over-time strategic
+posture** (per `docs/BIBROWSER_NETWORK_ENTRY_POINT.md`
+§5 format-war framing): even at minority market share,
+Drift's bounded-discipline architecture propagates
+through user expectations. Users who use Drift get
+used to chain audit; cost-graduated moderation;
+LLM-in-every-interaction; the trust panel; inline
+onboarding; per-jurisdiction privacy. Over a few years
+these expectations cross-pollinate; mainstream
+platforms feel pressure to match; the framework's
+discipline becomes the industry baseline whether
+Solace dominates adoption or not.
+
+The user's framing: *"this platform has significant
+potential to subtly change the way users use the net"*.
+The subtle-change happens at user-expectation level;
+the bounded-discipline architecture is the source;
+the framework's first-mover advantage is in being the
+**reference implementation** of the pattern.
+
+See `docs/DRIFT_BRAND_VOICE.md` §2.10 (the built-in-vs-
+bolted-on tagline tier) for the marketing
+articulation of this point.
+
 ## §15. The single-sentence pitch for each audience
 
 **For investors**: *Solace ships competitive AI products at
