@@ -765,6 +765,277 @@ core infrastructure** to match. Solace's structural moat
 is the **cost of incumbents matching it** — which is
 their entire architectural debt.
 
+### §14.1 The single-sentence summary — built-in vs bolted-on
+
+The user's framing (2026-05-12): *"Mainstream added AI
+after the fact. Drift has BI built in."*
+
+That sentence is the entire §14 collapsed into eight
+words. The whole list above is symptomatic of one
+underlying architectural choice:
+
+- **Mainstream platforms** built without AI. AI got
+  added as features (moderation; recommendation;
+  ads; chatbots). Every feature retrofits onto the
+  pre-existing non-AI architecture. Every safety
+  property is policy + post-hoc enforcement layered
+  over unbounded AI.
+- **Drift** has bounded intelligence (|ΔS|<1; three
+  gates; chain audit; user as 1/16) **built into
+  every interaction surface from the start**. Safety
+  properties emerge structurally from the math, not
+  from policy.
+
+To match each item in the §14 list, an incumbent would
+have to *rebuild on bounded intelligence* — not add
+another feature, but redesign the architecture from
+the activation function up. That's an entire-codebase
+project; that's why the moat compounds with time;
+every additional architectural commitment they make to
+their existing unbounded-AI substrate increases the
+switching cost.
+
+The framework's **subtle-change-over-time strategic
+posture** (per `docs/BIBROWSER_NETWORK_ENTRY_POINT.md`
+§5 format-war framing): even at minority market share,
+Drift's bounded-discipline architecture propagates
+through user expectations. Users who use Drift get
+used to chain audit; cost-graduated moderation;
+LLM-in-every-interaction; the trust panel; inline
+onboarding; per-jurisdiction privacy. Over a few years
+these expectations cross-pollinate; mainstream
+platforms feel pressure to match; the framework's
+discipline becomes the industry baseline whether
+Solace dominates adoption or not.
+
+The user's framing: *"this platform has significant
+potential to subtly change the way users use the net"*.
+The subtle-change happens at user-expectation level;
+the bounded-discipline architecture is the source;
+the framework's first-mover advantage is in being the
+**reference implementation** of the pattern.
+
+See `docs/DRIFT_BRAND_VOICE.md` §2.10 (the built-in-vs-
+bolted-on tagline tier) for the marketing
+articulation of this point.
+
+### §14.2 The agenda asymmetry — "they can't AND they don't want to"
+
+The user named the second-order point (2026-05-12):
+
+> *"as we did the analysis of just one ai researcher or
+> team trying to figure this repo out, when all they
+> need to do is train the model as the architecture is
+> tested albeit prototype, mainstream social media and
+> ai would have to start again from scratch or adapt
+> hybrid finetuning that would not be as good as the
+> Bi geometric counterparts... that is not their
+> agenda, there agenda is p=1 Bi will achieve .99 with
+> hedging at 93% mathematically bounded and no other
+> architecture has that capability of expansion with
+> their current pipelines"*
+
+The structural moat is reinforced by **agenda mismatch**.
+It's not just "incumbents would need to rebuild to
+match"; it's "they don't want to match because matching
+means abandoning their current agenda".
+
+### §14.2.1 The two divergent agendas
+
+**Mainstream AI's agenda — P=1**:
+- Reach maximum capability / minimum hedging
+- Scaling laws say bigger model + more compute + more
+  data → higher performance approaching some ceiling
+- The race is for the ceiling; the framing is
+  "approaching AGI"; hedging is treated as a
+  *limitation to be overcome*, not a feature
+- RLHF + constitutional AI + safety policies are
+  added to control unbounded outputs after the fact
+- The agenda's incentive: claim P=1 confidence where
+  possible; treat the model's uncertainty as a
+  marketing weakness
+- Investor expectation: linear progression toward
+  capability frontier; safety as compliance overhead
+
+**Framework's agenda — bounded 15/16 with mathematical hedging**:
+- The architecture *cannot* claim P=1 (|ΔS|<1 by
+  construction; biGate; 15/16 ceiling)
+- The classifier may be highly confident internally
+  (0.99 on anchored facts); user-facing claims are
+  bounded at the 15/16 ≈ 93% ceiling
+- Hedging is not a *bug*; it's the *feature*
+- The math runs the moderation; the chain runs the
+  audit; the user is the 1/16
+- Safety properties emerge structurally from the
+  bounded discipline; not as bolt-on policy
+- Investor expectation: bounded products + auditable
+  trust + structural moat; not race-for-the-ceiling
+
+The two agendas point in opposite directions on the
+confidence axis. Mainstream is racing toward P=1;
+Solace is *structurally bounded away from P=1*.
+Convergence requires one side to fundamentally
+reconsider its agenda — and the incumbent side has
+much more sunk cost in the P=1 agenda (investor
+expectations; multi-year roadmaps; team incentives;
+external competitive positioning) than the framework
+has in the bounded discipline.
+
+### §14.2.2 Why mainstream wouldn't adopt the framework's discipline even if they could
+
+Three structural reasons:
+
+1. **The P=1 agenda is the *current* marketing position**.
+   "Our AI is the most capable" / "Our model is the
+   best at task X" / "Our system is approaching human-
+   level performance". Adopting bounded discipline
+   would require *acknowledging that those claims were
+   structurally unsupportable*. The pivot would be
+   admitting prior overclaim. Most incumbents won't
+   make that admission voluntarily.
+
+2. **The scaling-laws-believers paradigm**. The
+   industry's prevailing view (across OpenAI / Anthropic
+   / Google / Meta / etc.) is that scaling produces
+   capability. The framework's bounded discipline is a
+   *different paradigm* — capability is bounded by
+   construction; safety emerges from the bound; the
+   scaling story doesn't apply the same way. Adopting
+   the framework's discipline would mean *changing the
+   paradigm*, which most incumbents won't do because
+   their organisational identity is built around the
+   scaling paradigm.
+
+3. **Investor expectations**. Mainstream AI investors
+   have been pitched on AGI-approach narratives;
+   capability-frontier-races; revenue-from-leading-
+   capability. Bounded discipline doesn't fit that
+   narrative; it's a different commercial story
+   (auditable trust; structural safety; per-jurisdiction
+   sovereignty; etc.). Pivoting investor narratives
+   mid-stream is hard; most won't try.
+
+So even setting aside the technical cost of rebuilding
+(per §14 structural moat), there's an *organisational*
++ *cultural* + *narrative* cost that makes adoption
+prohibitively unattractive for incumbents. The
+framework's moat is reinforced.
+
+### §14.2.3 The asymmetric starting points
+
+The user named this clearly: *"all they need to do is
+train the model as the architecture is tested albeit
+prototype"*.
+
+**Framework's path**: 
+- Architecture documented across 43+ docs filed this
+  session
+- 5 prototype models tested (168 epochs zero NaN)
+- Training protocol published (per
+  `docs/TODO-training-protocol.md`)
+- Repo is open source on badapi.org
+- Recipe is followable: get a DGX (or similar);
+  validate fp32 (per `MAY_14_DGX_SPARK_PROVISIONING.md`
+  Delta-canonical-seed pattern); train Delta-seed-2;
+  scale to 659M; fine-tune the agent fleet from the
+  production base; deploy
+- The hard work (architectural derivation; math
+  validation; protocol design) is done; what remains
+  is *execution*
+
+**Incumbents' path** (if they wanted to match):
+- Would need to derive the bounded discipline
+  themselves (the framework didn't publish the
+  derivation chain in any usable-by-incumbents form;
+  the framework is the integrated execution, not a
+  spec)
+- Would need to rebuild the architecture from the
+  activation function up (not a feature swap; a full
+  redesign)
+- Would need to migrate their training infrastructure
+  (RLHF pipelines → bounded-BI pipelines)
+- Would need to retrain their teams on the new
+  paradigm
+- Would need to manage the investor narrative
+  transition
+- Would need to do all of this **while continuing to
+  ship competitive products** because incumbent product
+  expectations don't pause for rebuild
+
+The asymmetry is severe. The framework has the easier
+path. The asymmetry compounds with time as the
+framework accumulates operational evidence (per Layer
+16 of `BOUNDED_SAFETY_ARCHITECTURE.md`) and the
+incumbents accumulate more architectural commitment to
+the unbounded paradigm.
+
+### §14.2.4 The BSI expansion-capability moat
+
+Per `AGENT_ROSTER.md` §3.1: the agent fleet pattern
+(narrow domain agents fine-tuned from a 659M base; the
+dynamic-loading mechanism; per-agent specialisation) is
+native to the framework's architecture. Mainstream
+incumbents cannot add this on their existing pipelines
+without:
+- Rebuilding on bounded BI (per §14 + §14.1)
+- Migrating their training infrastructure to support
+  per-domain fine-tunes that compose structurally
+- Building the dynamic-loading mechanism (essentially
+  a service-registry + agent-routing layer integrated
+  with the model-serving stack)
+- Managing the cross-agent context-handoff problem
+  (which the framework solves via the chain + the
+  module-caller-not-loader pattern per
+  `SOLACE_DEPLOYMENT_PATH_AND_DEV_FALLBACK.md` §0.6)
+
+The user's framing: *"narrow BSI subject specific
+domain agents on top and the dynamic loading mechanisms
+are just on the table for mainstream ai without a
+complete rebuild"*. Right — the **expansion capability
+itself is a moat**. The framework can add new domain
+agents (medical; aerospace; legal; etc.) at marginal
+cost; incumbents cannot match this without rebuilding.
+The framework's product surface grows over time;
+incumbents' surface stays fixed at what their existing
+architecture can support.
+
+### §14.2.5 The 0.99-internal-confidence vs 93%-user-facing pattern
+
+The user's specific number framing: *"Bi will achieve
+.99 with hedging at 93% mathematically bounded"*.
+
+The pattern: the classifier may be highly confident
+*internally* (0.99 confidence on an anchored fact) but
+user-facing claims are *bounded at 15/16 ≈ 93.75% (≈
+93%)*. The discipline:
+
+- The classifier produces a confidence score; for
+  anchored facts this approaches 1.0 (chain-verified
+  data)
+- The user-facing claim is capped at 15/16 by
+  construction (|ΔS|<1; biGate)
+- "Hedging at 93%" means even when the math knows the
+  answer to 0.99 confidence, the user sees claims like
+  "I'm 93% confident this is the case" rather than
+  "this is certainly the case"
+- The 1/16 (≈7%) gap is the **user's irreducible
+  agency** — the user closes the register; the system
+  surfaces high confidence but never claims P=1
+
+This is structurally different from mainstream AI's
+P=1 ambition. Mainstream wants to deliver the 0.99
+internal as 0.99+ user-facing claims; the framework
+caps at 93% **by construction, not by policy**. The
+result is honesty about uncertainty even when the
+math is highly confident.
+
+For audiences who care about epistemological discipline
+(scientists; regulators; legal; high-stakes-decision
+contexts), the framework's bounded 93% is structurally
+more trustworthy than any P=1 claim. The math runs
+the discipline; the user receives honest hedging; the
+chain audits the entire flow.
+
 ## §15. The single-sentence pitch for each audience
 
 **For investors**: *Solace ships competitive AI products at
