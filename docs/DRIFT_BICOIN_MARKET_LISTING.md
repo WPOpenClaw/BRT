@@ -225,13 +225,17 @@ The structural floor that makes biCoin durable:
 
 When user buys biCoin:
 - User pays $X cash
-- Receives N biCoin
-- N biCoin face value in services = $(X + margin)
-- Margin > 0 (user gets MORE service value than cash paid)
+- Receives N biCoin (with 10% bonus for cash purchase)
+- N biCoin face value in services = ~$(X + margin) where margin = ~10%
+- User is always "ahead" in service-value vs cash-paid (typical case)
 
 Example:
-- Pay $10 cash → receive 120 biCoin (face value $12 in services)
-- $2 margin (20%); user always "ahead" in service value
+- Pay $10 cash → receive 110 biCoin (10% bonus)
+- Each biCoin = $0.10 face value in services
+- Total face value: $11 in services
+- $1 margin (10%); user is "ahead" by 10% in service value
+
+This matches the 10% biCoin discount per `DRIFT_BOUNDED_TOKEN_ECONOMY.md`.
 
 ### §5.2 The structural floor
 
@@ -269,7 +273,24 @@ Structural safeguard: no biCoin released to public
 exchanges until market cap > services-received-value
 threshold.
 
-### §6.1 The gate logic
+### §6.1 Operational phases (internal-only vs market-listed)
+
+The biCoin economy operates in distinct phases with
+distinct regulatory profiles:
+
+| Phase | Status | Activity | Regulatory profile |
+|---|---|---|---|
+| **Phase 0: Internal-only** | Pre-public-launch | biCoin used as platform discount + interaction; no external trading; no cashout | Minimal — equivalent to platform with internal credits |
+| **Phase 1: Initial listing** | Limited DEX presence | Small-scale public trading begins; cashout selectively enabled | Crypto-asset registration begins per jurisdiction |
+| **Phase 2: Growth** | Multi-exchange | Wider listings; bonded gateway selectively opens | Full per-jurisdiction crypto-asset compliance |
+| **Phase 3: Maturity** | Major CEXs | Full liquidity; major exchange listings (Binance, Coinbase, Kraken, etc.) | Full regulatory regime |
+
+The phase distinction matters because:
+- Phase 0 has minimal regulatory burden (no fiat conversion happening)
+- Phase 1+ triggers per-jurisdiction crypto-asset rules
+- Each phase transition needs explicit governance decision
+
+### §6.2 The gate logic
 
 ```
 if total_market_cap_biCoin > total_value_of_services_received_by_users:
@@ -278,16 +299,25 @@ else:
     external_release_allowed = False  # protect in-system users first
 ```
 
-### §6.2 Operationally
+### §6.3 Gate trigger mechanism
 
-| Phase | Status | What's allowed |
-|---|---|---|
-| Bootstrap | Cap < services value | Internal transfers only; no public exchange listing |
-| Pre-listing | Cap approaches services value | Limited DEX listing for price discovery; small caps |
-| Listing-ready | Cap > services value | Full public exchange listing; bonded gateway opens |
-| Mature | Cap >> services value | Full open market; standard CEX listings |
+Phase transitions require **multi-sig governance
+decision** with time-lock for community review:
 
-### §6.3 Why this matters
+- Decision proposed: founders + advisors propose phase transition
+- Multi-sig approval: 4-of-5 signatures required (treasury multi-sig)
+- Time-lock: 72-hour delay before execution (community review window)
+- Community veto possible during time-lock (sufficient community-token vote)
+- Audit: every transition recorded as wrapper event; chain-anchored
+- External communication: announcement on chain + Drift channels
+
+This makes the gate trigger:
+- **Explicit**: not algorithmic / opaque
+- **Auditable**: chain-anchored decision
+- **Reversible**: time-lock allows community correction
+- **Resistant to single-actor decisions**: multi-sig requires consensus
+
+### §6.4 Why this matters
 
 If biCoin is publicly traded before market cap matches
 services value:
@@ -424,11 +454,11 @@ Everything else handled by the exchange they already use.
 ### §8.6 Why this is structurally elegant
 
 By leveraging exchanges, Drift:
-- **Stays as utility-token platform** (not money services business)
-- **Avoids per-jurisdiction banking compliance** (exchanges have it)
+- **Reduces regulatory burden significantly** (vs operating own banking infrastructure)
+- **Avoids per-jurisdiction banking compliance for fiat handling** (exchanges have it)
 - **Avoids customer-fund custody complications**
 - **Uses already-regulated infrastructure** (regulators trust the exchanges)
-- **Reduces compliance cost** (no in-house compliance team needed for fiat)
+- **Reduces compliance cost** (no in-house compliance team needed for fiat conversion)
 - **Provides better user experience** (exchanges have polished UX for fiat)
 - **Per-jurisdiction handling automatic** (exchange operates per its jurisdiction)
 
@@ -440,29 +470,85 @@ This is structurally similar to how:
 - **Twitch**: pays through Tipalti, not as a bank
 
 These platforms offload financial intermediation to
-specialized regulated entities. Drift does the same with
+specialised regulated entities. Drift does the same with
 crypto exchanges. The architectural pattern is proven.
 
-### §8.7 Regulatory implications
+### §8.7 Regulatory implications (phase-dependent)
 
-By offloading fiat handling, Drift's regulatory burden
-shifts to:
+The regulatory profile differs significantly between
+phases:
 
-- **Crypto-asset listing requirements** (per-jurisdiction; manageable)
-- **Token-issuance requirements** (per-jurisdiction; manageable)
-- **Smart contract security** (audit + multi-sig)
-- **AML at the protocol level** (suspicious-pattern detection in chain audit)
-- **Tax info for in-system gains** (provide users with cost-basis info)
+#### §8.7.1 Phase 0 — Internal-only operation (pre-public-launch)
 
-Drift does NOT need:
-- Money services business (MSB) registration in US
-- Payment institution license in EU
-- Banking license in any jurisdiction
-- Money transmitter license in US states
-- Per-jurisdiction banking compliance
+When biCoin is used internally only (no external cashout
+enabled, no public exchange listing):
 
-This is the structural minimization of regulatory burden
-while maintaining full functionality.
+- biCoin functions as platform discount / interaction medium
+- No fiat conversion is happening
+- No external trading
+- Regulatory burden is minimal
+- Equivalent to operating any platform with internal credits
+
+This phase has the lowest regulatory burden. The platform
+handles its own bank account (which is regulated through
+standard banking). The biCoin internal usage is platform
+operation, not financial intermediation.
+
+#### §8.7.2 Phase 1+ — Market-listed and cashout-enabled
+
+Once biCoin is publicly listed and cashout to fiat is
+possible:
+
+- Per-jurisdiction crypto-asset registration may apply
+- The exchange-mediated cashout offloads MOST fiat-banking compliance to exchanges
+- BUT some digital-asset-business registration may still apply per jurisdiction
+- Per `BI_REGULATORY_NATIVE.md`, per-jurisdiction legal review (Justin Case) confirms specific obligations
+- The framework's compliance burden is *significantly reduced* by exchange-mediated cashout, but not necessarily zero
+
+The exact regulatory profile per jurisdiction will be
+determined by:
+- Per-jurisdiction crypto-asset law (MiCA in EU, FCA in UK, SEC/CFTC in US, etc.)
+- Per-jurisdiction MSB / payment-services rules
+- Per-jurisdiction digital-asset-business rules
+- Justin Case legal-team review per jurisdiction
+
+What Drift typically does NOT need (compared to operating
+its own fiat-handling infrastructure):
+- US state-level money transmitter licenses for fiat conversion
+- EU full payment-institution license
+- Banking license (in any jurisdiction)
+- Direct customer-fund custody (in fiat)
+- Per-jurisdiction sanctions screening for fiat transactions
+
+What Drift may STILL need (depending on jurisdiction):
+- Crypto-asset issuer registration
+- Digital-asset-business registration
+- Tax reporting infrastructure (for biCoin-denominated transactions)
+- AML at the protocol level (suspicious-pattern detection in chain audit)
+- KYC for direct-from-platform purchases above threshold
+
+### §8.8 What Drift does NOT do (the simplification)
+
+When using exchange-mediated cashout (Phase 1+):
+
+- **No KYC at cashout**: exchange already KYC'd the user
+- **No AML compliance for fiat**: exchange handles per their regulator
+- **No banking relationships for users**: exchanges have these
+- **No fiat conversion**: exchange handles
+- **No money-transmitter licensing for fiat**: not transmitting fiat
+- **No direct sanctions screening for fiat exit**: exchange handles per their jurisdiction
+- **No 1099 / tax-form issuance for fiat conversion**: exchange issues
+
+### §8.9 What Drift DOES do
+
+- Hold user's biCoin internally (chain-anchored)
+- Verify user has provided valid wallet address
+- Execute on-chain transfer to that wallet
+- Charge 0.5% biCoin bridge fee for the transfer
+- Record wrapper event for audit
+- Per-jurisdiction handling (some jurisdictions may restrict which exchanges)
+- Comply with crypto-asset issuance rules per jurisdiction
+- Tax info for in-system gains (provide users with cost-basis info for their own tax filings)
 
 ### §8.8 Per-jurisdiction restrictions
 
@@ -528,21 +614,89 @@ Same pattern for all achievement-issued biCoin:
 
 This keeps user value stable as market dynamics shift.
 
+### §10.5 Internal utility value tracking
+
+Beyond external market price, the platform maintains an
+**Internal Utility Value Index (IUVI)** that tracks
+biCoin's actual value-in-use, independent of (and
+complementary to) external market price.
+
+#### Calculation methodology
+
+```
+IUVI(t) = (
+  total_USD_value_of_services_consumed_in_period(t)
+  / total_biCoin_circulated_in_period(t)
+)
+```
+
+Where:
+- `total_USD_value_of_services_consumed`: sum of USD-equivalent prices of all services consumed in period (with the 10% biCoin discount applied)
+- `total_biCoin_circulated`: sum of biCoin units used in transactions in period
+- Period: typically 30-day rolling window
+- Calculated daily from chain audit data
+
+This produces a USD-per-biCoin "fundamental value" based
+on actual usage, not external speculation.
+
+#### Why this matters
+
+Pre-public-listing (Phase 0):
+- IUVI provides price discovery without external market
+- Establishes baseline value (anti-manipulation reference)
+- Provides data for the external-issuance gate decision (per §6)
+- Gives users transparent value information
+
+Post-public-listing (Phase 1+):
+- IUVI compared to external market price
+- If external price diverges significantly from IUVI:
+  - External > IUVI substantially: market may be speculating beyond fundamentals
+  - External < IUVI substantially: market may be undervaluing utility (opportunity for in-system users)
+- IUVI serves as fundamental-value anchor for analysis
+
+This is similar to how some assets have intrinsic-value
+calculations:
+- Bitcoin's stock-to-flow model
+- Equity's book value vs market value
+- Real estate's income capitalization vs comparable sales
+
+#### Publication
+
+The IUVI is:
+- Calculated daily from chain audit data
+- Published transparently on Drift's site (not hidden)
+- Chain-anchored (auditable)
+- Available via API for external aggregators (CoinMarketCap, CoinGecko, etc. could publish IUVI alongside market price)
+- Cited per-jurisdiction by Justin Case for regulatory context
+
+#### Limitations (honest hedge)
+
+- IUVI is one perspective on value, not THE value
+- External market price reflects different signals (speculation, liquidity, sentiment)
+- Both have legitimate roles
+- Users should consider both when making decisions
+- Neither is a guarantee of future value
+
+The IUVI provides a **utility-grounded reference** that
+external markets may converge to, diverge from, or
+discount entirely. The framework presents it transparently
+without claiming it's the "true" price.
+
 ---
 
 ## §11. The user-incentive structure
 
-User who paid $10 cash for 100 biCoin (face value $12 in
-services):
+User who paid $10 cash for 110 biCoin (face value $11 in
+services; 10% bonus from cash purchase):
 
-| Market cap | External sell value (100 coins) | Use internally (services value) | Rational choice |
+| Market cap | External sell value (110 coins) | Use internally (services value) | Rational choice |
 |---|---|---|---|
-| $0.001/coin | $0.10 | $12 | Keep using internally |
-| $0.01/coin | $1 | $12 | Keep using internally |
-| $0.10/coin | $10 | $12 | Keep using internally |
-| $0.12/coin | $12 | $12 | Indifferent |
-| $0.20/coin | $20 | $12 | Sell externally |
-| $1.00/coin | $100 | $12 | Sell externally |
+| $0.001/coin | $0.11 | $11 | Keep using internally |
+| $0.01/coin | $1.10 | $11 | Keep using internally |
+| $0.10/coin | $11 | $11 | Indifferent (equal) |
+| $0.11/coin | $12.10 | $11 | Slight edge externally |
+| $0.20/coin | $22 | $11 | Sell externally |
+| $1.00/coin | $110 | $11 | Sell externally |
 
 When user sells externally: external market pays the
 user (via exchange wallet → exchange trade → fiat). Platform
@@ -552,6 +706,27 @@ gateway transfer.
 The platform benefits when biCoin appreciates (transaction
 fees on higher-value transfers); users benefit (cash out
 at higher prices); ecosystem grows (positive sum).
+
+**Per-held-biCoin structural floor: $0.10 (internal-use
+value).** Each held biCoin maintains this floor regardless
+of how much biCoin the user has previously consumed. The
+"bonus" is applied at purchase (extra biCoin given); it
+doesn't deplete with use.
+
+**Edge cases (individual choice, not structural failure):**
+
+Some users sell biCoin below the $0.10 internal-use floor
+in specific situations:
+- Urgent cash needs (life events, emergencies)
+- Exiting the platform (no longer using Drift services)
+- Converting to other cryptocurrency for portfolio reasons
+- Arbitrage opportunities (selling at one exchange, buying at another)
+
+These are legitimate individual choices, not structural
+failures. The framework doesn't prevent them; users have
+agency. The structural floor describes the *typical
+rational behavior* for users actively using the platform,
+not a guarantee that all users will sell only above floor.
 
 ---
 
