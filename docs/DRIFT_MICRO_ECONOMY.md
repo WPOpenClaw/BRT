@@ -85,12 +85,18 @@ Includes:
 
 ### §2.2 Subscription tier pricing
 
-| Tier | Monthly cost | Service cost | Gross margin | biCoin allocation |
-|---|---|---|---|---|
-| Free | £0 | ~£1 | -£1 (cross-subsidised) | 0 baseline; ~50 biCoin via achievements (first week) |
-| Standard | £5 | ~£1 | £4 (80% margin) | 500 biCoin/month (50,000 biCent) |
-| Premium | £15 | ~£1.50 | £13.50 (90% margin) | 2,000 biCoin/month (200,000 biCent) |
-| Pro | £50 | ~£2.50 | £47.50 (95% margin) | 10,000 biCoin/month + cashout privileges |
+| Tier | Monthly cost | Service cost | Gross margin | biCoin allocation (Path A: card) | biCoin allocation (Path B: biCoin) |
+|---|---|---|---|---|---|
+| Free | £0 | ~£1 | -£1 (cross-subsidised) | 0 baseline; ~50 biCoin via achievements (first week) | n/a |
+| Standard | £5 | ~£1 | £4 (80% margin) | 50 biCoin/month | 60 biCoin/month (+20% biCoin via 10% purchase bonus + 10% subscription discount) |
+| Premium | £15 | ~£1.50 | £13.50 (90% margin) | 150 biCoin/month | 180 biCoin/month |
+| Pro | £50 | ~£2.50 | £47.50 (95% margin) | 500 biCoin/month + cashout privileges | 600 biCoin/month + cashout privileges |
+
+Two payment paths per `DRIFT_USER_FACING_SIMPLIFICATION.md` §4:
+- **Path A**: pay subscription directly via card; receive standard biCoin allocation
+- **Path B**: buy biCoin first (10% bonus), pay subscription in biCoin (10% discount); receive +20% biCoin allocation
+
+Path B incentivises biCoin engagement (the verb-not-noun pattern per `DRIFT_ACHIEVEMENTS_AND_REWARDS.md` §3).
 
 The Standard tier at £5 against £1 cost gives 5x markup
 (80% gross margin) — healthy SaaS economics.
