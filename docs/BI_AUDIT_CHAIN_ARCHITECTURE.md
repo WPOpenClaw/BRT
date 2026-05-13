@@ -279,6 +279,150 @@ two-chain design holds both.
 
 ---
 
+## Post-incident response — the open-source advantage
+
+The sections above cover *during-incident* record-keeping (every
+wrapper invocation chain-anchored) and *internal-miss improvement*
+(filters updated when the audit flags a miss). This section covers
+the third response surface: **post-incident response when an
+architectural flaw is discovered externally** — a security
+researcher reports a vulnerability, an audit finds a design gap, a
+regulator asks how a class of failure is handled.
+
+For this class of incident, the platform's **open-source-plus-audit
+combination** provides a 4-stage forensic visibility that closed-
+source platforms structurally cannot match:
+
+| Stage | What's visible | Where it lives |
+|---|---|---|
+| 1. Incident occurs | Chain entries with bug-pattern signature | Public audit chain |
+| 2. Diagnosis | Issue analysis + reproduction | Public GitHub issues + commit discussion |
+| 3. Fix lands | Code diff, commit hash, wrapper-version bump | Public Git history |
+| 4. Post-fix verification | New chain entries; old bug-pattern absent | Public audit chain (continues) |
+
+A reviewer — regulator, journalist, prospective customer, security
+researcher — can independently trace any incident end-to-end
+without platform cooperation at any step.
+
+### Structural comparison
+
+Factual pattern description, not value judgment:
+
+| Closed-source incident pattern | Open-source + audited incident pattern |
+|---|---|
+| Internal triage; timeline opaque externally | Triage visible in public issue tracker from minute one |
+| Press cycle outpaces the fix | Fix appears in public commit history while press is still writing |
+| "Trust us, we patched it" — verification impossible by outside reviewer | Audit chain shows pre- and post-fix state; verification by any reviewer |
+| Reputation degrades during the disclosure gap | Reputation can *enhance* during the transparent fix cycle |
+
+### Historical precedents
+
+The open-source + transparent-fix pattern has played out at scale:
+
+- **Heartbleed (OpenSSL, 2014)** — vulnerability disclosed, fix
+  patched in days, community-wide audit + hardening followed; the
+  project emerged with stronger trust than before.
+- **Log4Shell (Log4j, 2021)** — critical vulnerability with rapid
+  public iteration on fixes, cross-vendor coordination visible in
+  commit logs, ecosystem-wide improvement followed.
+- **Shellshock (Bash, 2014)** — fixed in ~24 hours with public
+  visibility throughout the response.
+
+The shape: **incident → public fix → reputation enhancement.** The
+structural difference between closed and open responses is the
+*visibility of the fix*, not the skill or speed of the fixers.
+
+### The composite answer
+
+Combined with the audit chain, the platform gains a property
+mainstream platforms cannot offer: **incident → fix → post-fix
+verification, all in public, all auditable.** When a regulator asks
+*"what happened, what did you do, how do we know it worked?"*, the
+answer is three public artifacts:
+
+1. The chain segment recording the incident (with hashes and
+   wrapper version).
+2. The commit fixing it (with code diff and message).
+3. The chain segment recording post-fix operation (showing the bug
+   pattern absent).
+
+This compares to closed-source response of three internal-only
+reports + an NDA, which is structurally weaker for compliance,
+investor diligence, and public trust.
+
+### Honest hedges
+
+The open-source-response advantage is real but conditional. Naming
+the conditions explicitly:
+
+- **The advantage requires an active community + responsive
+  maintainers.** A neglected open-source project gets *slower*
+  incident response than a well-staffed closed one. This advantage
+  scales with community health, not just with code being open.
+  Current community state of the BRT repo is alpha (single-digit
+  stars, primarily the maintainer); the architecture is **prepared
+  for community growth**, the advantage activates as the community
+  grows.
+
+- **Some flaws require coordinated disclosure** before public fix
+  (CVE embargo). Even open-source projects handle these with a
+  private window before the fix lands publicly. The chain captures
+  the public response; the embargo window is a separate process
+  managed under standard responsible-disclosure norms.
+
+- ***"Faster than mainstream"*** depends on the specific flaw and
+  the response capacity. True for most cases at scale; not
+  automatic. Worth claiming as a structural advantage with the
+  conditional explicit.
+
+- **The press cycle is not entirely controllable.** Reputation
+  enhancement requires the fix to be (a) correct, (b) visible, and
+  (c) communicated. Just landing a commit isn't enough; a clear
+  *"here's what happened, here's the commit, here's the chain
+  evidence"* public statement is part of the discipline. The audit
+  chain provides the substrate; communication is a separate
+  practice.
+
+- **The advantage compounds with launch traction**, but is not
+  contingent on launch traction being already-achieved. The
+  architectural property exists today; its visibility benefit scales
+  with community size. At alpha-stage the property is *available*;
+  at growth-stage it becomes *load-bearing*.
+
+### Why this composes with the launch plan
+
+The substantive position the platform takes — *"do BI right and
+transparently, with audit chains in public, open-source code, and
+an explicit improvement loop"* — is structurally unusual enough to
+be **talk-worthy** for technically-engaged readers (AI safety
+researchers, OSS contributors, regulatory officials, AI influencers
+working on LLM creation). The launch plan's traction strategy
+benefits from this advantage by reinforcement, not just by
+marketing:
+
+- AI influencers covering LLM creation surface the platform because
+  the audit + open-source combination is structurally distinct from
+  what they normally see.
+- Regulatory officials surface the platform because the chain
+  architecture answers EU AI Act Article 12 + post-market
+  monitoring (Article 72) in a verifiable way.
+- Security researchers surface the platform because the open-source
+  + audited combination is rare in commercial AI infrastructure;
+  the platform becomes a test case for the pattern.
+- Mittelstand-aligned business audiences surface the platform
+  because the transparency posture is structurally aligned with
+  the long-term-trust register that Mittelstand business culture
+  values.
+
+None of these are guaranteed audiences, but each is a structurally-
+aligned audience the platform's architecture is designed for. The
+advantage is the same shape across all of them: **architectural
+honesty + verifiable transparency** is the unique value proposition
+that does not require a marketing claim of perfection to be
+credible.
+
+---
+
 ## Implementation considerations for spec phase
 
 | Concern | Mitigation |
