@@ -231,6 +231,135 @@ understanding**; **BRT-Historical preserves the journey**.
 - Presents tighter argument
 - Each doc says what it's for in current voice
 
+### §4.1.3 Discovery vs verification stack — the gift to peer review
+
+The framework's verification environment is structurally
+*simpler* than its discovery environment. This is the
+gift to peer review.
+
+**Discovery stack (heavy — what the framework needed to BE discovered):**
+
+- Python 3.13
+- Julia 1.11.5 (glibc 2.41 compatibility)
+- sl2cfoam-next (spin foam library)
+- CUDA / cuDNN (GPU acceleration)
+- PyTorch (BI training)
+- HuggingFace, btorch, transformers, many other dependencies
+- Total install: ~30-60 minutes via current `installer.sh`
+- Hardware: significant (CUDA-compatible GPU helpful)
+
+This is the environment that *discovered* BRT. It belongs
+in BRT-Historical.
+
+**Verification stack (light — what a physicist needs to CHECK the framework):**
+
+- Python 3.10+
+- numpy
+- Total install: ~30 seconds (`pip install numpy`)
+- Hardware: any laptop
+
+Verification commands:
+
+```bash
+# Run the truth library against public data
+pip install numpy
+python solace-agent/reference/verify_brt_2.1.py
+# Expected: 59/59 CONFIRMED; SHA c8dd46b70b9c97fb...
+
+# Or the gap-script orchestrator (quick tier)
+python scripts/run_pipeline.py --tier quick
+# Expected: ~12s, 117 fast scripts pass
+
+# Or the full integrity gate
+python scripts/verify_symbolic_integrity.py
+# Expected: SYMBOLIC INTEGRITY: PASSED (1013/1013)
+```
+
+That is it. No Julia. No sl2cfoam. No CUDA. No PyTorch.
+
+**Why this structural simplicity matters:**
+
+This is a hallmark of good physics:
+
+- Newton's gravity: complex to discover (calculus +
+  observations); simple to verify (algebra)
+- Maxwell's equations: complex to derive; simple to test
+  (basic measurements)
+- General relativity: complex to formulate; can be
+  verified with eclipse observations + radio waves
+- BRT: complex to discover (spin foam computation,
+  sl2cfoam, Gozzini, etc.); simple to verify (numpy +
+  chain-anchored values)
+
+The framework's verification is structurally simpler than
+its discovery because **the math, once known, requires
+only arithmetic**. This is what falsifiable physics should
+look like.
+
+**The Gozzini context (the trust-crossing moment):**
+
+The Gozzini benchmark (gap199 / gap200) was when:
+
+- BRT's d=4 geometric prediction (320 bits → 4113 bits compressed EPRL vertex norm)
+- Was verified against sl2cfoam-next (the reference spin foam implementation)
+- The geometric closure was at ppm precision
+- This was the "physics validates the geometry" moment
+
+After Gozzini:
+
+- The spin foam derivations were trusted
+- Verification could move from "let me compute the spin foam to check" to "let me check the chain-anchored predictions against public data"
+- The reference implementation existed; the framework's predictions matched it
+- Subsequent verification does not need to re-derive the spin foam — it just checks predictions against public data
+
+**Why excluding the heavy stack from new BRT matters:**
+
+1. **Academic accessibility**: any physicist with Python can verify. No barrier-to-entry. No GPU required.
+2. **Cleaner verification story**: "to verify BRT, install numpy" vs "to verify BRT, install 30+ dependencies"
+3. **Falsifiability is easier**: more researchers can verify (and potentially falsify) the framework
+4. **Lower trust requirement**: simple verification means less dependency on complex tools that themselves need verifying
+5. **Discovery stays in Historical**: BRT-Historical preserves the full discovery environment for anyone who wants to re-trace the framework's development
+
+**The structural beauty:**
+
+A physicist anywhere in the world can verify BRT with two
+commands. Compare to mainstream physics replication, which
+often requires:
+
+- Specific OS versions
+- Compiled libraries (CERN ROOT, GEANT4, etc.)
+- Hours of dependency installation
+- Sometimes specific hardware
+
+BRT's verification: `pip install numpy` + run the script.
+This is unusual in physics — most theoretical frameworks
+require substantial infrastructure to verify. BRT's
+chain-anchored numerical approach means the verification
+is essentially "run arithmetic against public data."
+
+**That structural simplicity IS the framework's gift to
+peer review.** The framework was discovered with complex
+tools; it can be verified with simple ones.
+
+**Updated new BRT install section (for new README):**
+
+```bash
+# Install (one line)
+pip install numpy
+
+# Verify the framework against public data (one command)
+python solace-agent/reference/verify_brt_2.1.py
+# 59/59 confirmed; SHA c8dd46b70b9c97fb...
+
+# Or verify the full integrity gate
+python scripts/verify_symbolic_integrity.py
+# 1013/1013 PASS
+```
+
+This is what new BRT's README leads with. The complexity
+is in the chain (historical); the verification surface is
+in numpy (current).
+
 **Estimated volume in new BRT**: ~5,000-10,000 files
 (most are gap scripts + supporting). Manageable for
 academic browsing.
@@ -710,6 +839,13 @@ work.
   Cross-substrate evidence NOT included (belongs with
   platform; could weaken academic argument if mixed with
   physics).
+- **Not the same install footprint**. New BRT requires
+  only `pip install numpy` for verification. The full
+  discovery environment (Julia + sl2cfoam-next + CUDA +
+  PyTorch + HuggingFace + many dependencies) stays in
+  BRT-Historical. The framework's verification is
+  structurally simpler than its discovery — that
+  simplicity is the gift to peer review.
 - **Not loss of provenance**. Chain audit (logs/integrity)
   preserves SHA + timestamps regardless of which repo
   files live in. Git commits change; chain entries
