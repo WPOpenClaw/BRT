@@ -1,0 +1,696 @@
+# Repo Separation Plan (BRT / BRT-Historical / badapi / nullapi)
+
+> **Filed:** 2026-05-13 GMT
+> **Author:** Stu Art (ORCID 0009-0004-8489-0449)
+> **Co-drafter:** Claude Opus 4.7 (Anthropic), inside the
+> three-gate verification protocol.
+> **Status:** Operational migration plan. Names the
+> four-home architecture for separating the current
+> `WPOpenClaw/BRT` repo into audience-aligned
+> destinations: **BRT** (physics, public, academic
+> audience), **BRT-Historical** (full archive, private,
+> internal team), **badapi.org** (open-source BI
+> architecture, community), **nullapi.ai** (commercial
+> Drift product + biCoin economics + investor / regulator
+> face). Priority: BRT move + verify (1013/1013 tests
+> must still pass); subsequent splits follow. Provenance
+> preserved via chain audit logs (SHA + timestamps survive
+> repo migration; git commits are new but chain entries
+> are persistent records). Composes with all session-filed
+> Drift / BI architecture docs (which will move to badapi
+> or nullapi as mapped). Migration enables: Drift launch
+> with polished public face; physicist-friendly BRT repo;
+> open-source community engagement via badapi; commercial
+> face via nullapi; academic-paper preparation for arXiv.
+> **License:** MIT.
+
+---
+
+## §1. The structural insight
+
+The current `WPOpenClaw/BRT` repo has accumulated
+content for multiple audiences in one location:
+
+- Pure physics (gap scripts, derivations, verification)
+- BI architecture (BRT-engine modules, bounded discipline)
+- Drift platform spec (~40+ docs filed in this session
+  alone)
+- Economic architecture (biCoin, biIP, biPay)
+- Books (book2, book3 manuscripts)
+- Cross-substrate verification records
+- nullapi commercial face
+- bridge/ between systems
+
+For a physicist visiting `WPOpenClaw/BRT` expecting clean
+physics derivations, the platform/business content
+dominates by volume. For a commercial customer evaluating
+Drift, the physics dominates. For a community contributor
+exploring BI architecture, the mixed signal makes
+navigation hard.
+
+**The structural fix**: separate by audience. Each
+audience gets its own home with content optimised for
+their needs. The provenance chain spans all four homes.
+
+---
+
+## §2. Current state (one repo, mixed audiences)
+
+| Content category | Approximate volume | Audience |
+|---|---|---|
+| Gap scripts (gap1-300+) | 300+ files | Physicists |
+| Truth library (gap177, verify_brt_2.1) | Multiple files | Physicists, regulators |
+| Books (book2, book3) | Multi-chapter manuscripts | Physicists, philosophers |
+| `docs/SOURCE_OF_TRUTH*.md` + `docs/SOT/` | ~15 files | Physicists |
+| Drift architecture docs | ~25 docs | Open-source community, commercial |
+| BI commercial / economic docs | ~15 docs | Investors, regulators, commercial |
+| BICOIN_BIDRIFT_FINANCE.md | 1 large doc | Investors, regulators |
+| `BRT-engine/` (BI engine) | Code | Open-source community |
+| `nullapi/` subdirectory | Code + docs | Commercial face |
+| `bridge/` | Cross-system code | Internal / advanced users |
+| `prompts/` | Substrate verification | Open-source community |
+| `src/` (React frontend) | Code | Commercial face |
+| `server/` (Express API) | Code | Commercial face |
+| Cross-substrate reviews | Multiple | Physicists, regulators |
+| Chain audit logs | `logs/integrity/*.jsonl` | All audiences |
+| Verification scripts | Multiple | Physicists |
+
+The mixed structure makes it harder for any single
+audience to find what they need.
+
+---
+
+## §3. The four-home architecture
+
+| Repo / site | URL | Audience | Visibility |
+|---|---|---|---|
+| **BRT (new)** | github.com/WPOpenClaw/BRT | Physicists, academic reviewers, peer reviewers | Public |
+| **BRT-Historical** | github.com/WPOpenClaw/BRT-Historical | Internal team, access-on-request | Private |
+| **badapi** | github.com/badapi + badapi.org | Open-source community, BI architects, contributors | Public |
+| **nullapi** | github.com/nullapi + nullapi.ai | Commercial customers, investors, regulators, Drift users | Public |
+
+Each home has its own GitHub account using domain emails
+(per user's plan).
+
+### §3.1 New BRT (physics-focused, public)
+
+Purpose: clean physics framework presentation for
+academic + peer review audience.
+
+Contents: only physics-relevant material. Drift /
+commercial / business content excluded. The repo
+becomes navigable by physicists in minutes.
+
+### §3.2 BRT-Historical (full archive, private)
+
+Purpose: preserve the complete audit trail of the
+framework's evolution. Every doc, every commit, every
+chain entry that has accumulated since project start.
+
+Access: internal team default; access-on-request for
+researchers / regulators / journalists who need the full
+context. The current public BRT repo becomes this.
+
+### §3.3 badapi (open-source community, public)
+
+Purpose: home for the BI architecture as open-source
+project. Community contribution; governance; technical
+deep-dives.
+
+Contents: BI architectural docs, BRT-engine, bridge,
+prompts, substrate verification.
+
+### §3.4 nullapi (commercial face, public)
+
+Purpose: commercial Drift platform; biCoin economics;
+investor / regulator engagement; live product.
+
+Contents: Drift product docs, biCoin economics, market
+listing strategy, user-facing simplification, nullapi
+infrastructure, React frontend, Express API.
+
+---
+
+## §4. What goes where (detailed mapping)
+
+### §4.1 → BRT (new, physics)
+
+**Code:**
+- All gap scripts (`gap*.py`) — root directory, ~300+
+  files
+- Truth library: `gap177_truth_library.py`, `gap177_reanchor_truth_library.py`
+- Pipeline: `scripts/run_pipeline.py`, `scripts/export_results.py`, `scripts/verify_data.py`
+- Verification: `scripts/verify_symbolic_integrity.py`, `scripts/verify_no_hedging.py`, `scripts/verify_no_aggression.py`, `scripts/proofread_book.py`
+- Solace anchor: `scripts/solace.py`, `solace-agent/reference/verify_brt_*.py`
+
+**Books:**
+- `books/book2/` (full)
+- `books/book3/` (full)
+- `books/book6/` (Iron Bridge stub if relevant)
+- `books/Safe AI in 42 Ways.{docx,pdf,txt}` + translations
+- `books/README.md`
+
+**Documentation:**
+- `docs/SOURCE_OF_TRUTH-V2.0.md`
+- `docs/SOURCE_OF_TRUTH.md` (frozen V1)
+- `docs/SOT/*.md` (subtopic files)
+- `docs/TECHNICAL_SUMMARY.md`
+- `docs/CLOSED_PROBLEMS.md`
+- `docs/BRT_CORE_STRUCTURE.md`
+- `docs/HARDWARE.md`
+- `docs/HARDWARE_DGX_SPARK.md`
+- `docs/MAY_14_DGX_SPARK_PROVISIONING.md`
+- `docs/figures/`
+- Other physics-foundational docs
+
+**Verification artifacts:**
+- `public/results/` (canonical verification outputs)
+- `public/results/verify_brt_2_1_run_*.txt`
+- `logs/integrity/*.jsonl` (chain audit; preserves SHA + timestamps)
+
+**Cross-substrate verification:**
+- `solace-agent/reference/GROK_BOOK3_FULL_REVIEW_*.md`
+- `solace-agent/reference/GEMINI_BOOK3_CH06_REVIEW_*.md`
+- `solace-agent/reference/COPILOT_BOOK3_CH08_REVIEW_*.md`
+- `solace-agent/reference/COPILOT_BOOK3_CH13_REVIEW_*.md`
+
+**Configuration:**
+- `LICENSE`
+- `CLAUDE.md` (rewritten for physics-focused audience)
+- `.claude/rules/symbolic-integrity.md`
+- `.claude/rules/python-style.md`
+- `.claude/rules/gap-scripts.md`
+- `.claude/rules/geometry-first.md`
+- `.claude/rules/token-limits.md`
+- `.claude/rules/environment.md`
+
+**Estimated volume in new BRT**: ~5,000-10,000 files
+(most are gap scripts + supporting). Manageable for
+academic browsing.
+
+### §4.2 → badapi (open-source BI architecture)
+
+**Drift architecture docs (~25):**
+- DRIFT_RETRACT_NOT_DELETE.md
+- DRIFT_CHAIN_WRAPPER.md
+- DRIFT_RETRACT_AND_CORRECT.md
+- DRIFT_LAUNCH_DYNAMICS_AND_AUDIENCE.md
+- DRIFT_TALKING_VS_PLANNING.md
+- DRIFT_DIALECT_PACKS.md
+- DRIFT_ACHIEVEMENTS_AND_REWARDS.md
+- DRIFT_ARTIST_MARKETPLACE.md
+- DRIFT_BOUNDED_TOKEN_ECONOMY.md (architecture portion)
+- DRIFT_BRAND_VOICE.md
+- DRIFT_LLM_EVERYWHERE.md
+- DRIFT_VOICE_EXPERIMENT.md
+- DRIFT_PRIVATE_POSTS_AND_PERSONAL_MEMORY.md
+- DRIFT_EVIDENCE_AND_RESTITUTION.md
+- (etc.)
+
+**BI architectural docs (~10):**
+- BI_SOVEREIGN_COLONIES.md
+- BI_HONEST_RLHF.md
+- BI_KNOWS_ITS_BOUNDS_AND_YOURS.md
+- BI_MATH_BEFORE_ENGINEERING.md
+- BI_REGULATORY_NATIVE.md
+- BI_ANTHROPIC_FIRST_MOVER.md
+- BI_BEFORE_VS_NOW.md
+- (etc.)
+
+**Architecture overview docs:**
+- BRAND_ARCHITECTURE_NULLAPI_BADAPI_SOLACE.md
+- SOLACE_USP.md
+- SOLACE_DEPLOYMENT_PATH_AND_DEV_FALLBACK.md
+- SOLACE_LESS_CODE_SAME_FUNCTIONALITY.md
+
+**Code:**
+- `BRT-engine/` (full BI engine source)
+- `bridge/` (cross-system bridge)
+- `prompts/` (substrate verification prompts)
+- `openclaw-plugin/`
+
+**Configuration:**
+- `LICENSE`
+- `CLAUDE.md` (BI-focused)
+- Community contribution guidelines (new)
+
+### §4.3 → nullapi (commercial Drift face)
+
+**Commercial / financial docs:**
+- BICOIN_BIDRIFT_FINANCE.md (with UK voucher VAT section)
+- DRIFT_MICRO_ECONOMY.md
+- DRIFT_BICOIN_MARKET_LISTING.md
+- DRIFT_USER_FACING_SIMPLIFICATION.md
+- BI_TOKEN_COST_ECONOMICS.md
+- BI_COMPLIANCE_MODELS.md
+
+**Code:**
+- `nullapi/` subdirectory (full)
+- `src/` (React frontend; Drift Explorer)
+- `server/` (Express API + Ollama bridge)
+
+**Investor / regulator materials:**
+- Business plan
+- Sovereign vision
+- Three-one-pagers
+- Sponsor outreach materials
+- Pitch decks
+
+**Configuration:**
+- `LICENSE`
+- `CLAUDE.md` (commercial-focused)
+- Production deployment configs
+
+### §4.4 → BRT-Historical (full archive, private)
+
+Everything in current `WPOpenClaw/BRT` becomes
+BRT-Historical. The current repo is renamed; access
+becomes private; preserved as historical archive.
+
+The full audit trail remains intact; nothing deleted;
+everything available on request to legitimate
+researchers / regulators / journalists.
+
+---
+
+## §5. Provenance preservation (chain audit analysis)
+
+The critical concern: ensure the chain-anchored
+provenance survives repo migration.
+
+### §5.1 What is preserved
+
+The chain audit (`logs/integrity/*.jsonl`) is the
+canonical record of provenance:
+
+- Entry SHAs (`entry_hash`)
+- Previous entry SHAs (`prev_hash` chain linkage)
+- Timestamps (UTC)
+- Run details (script names, pass counts, etc.)
+- Git HEAD commits at run time
+
+These entries persist regardless of which git repo they
+live in. Copy the integrity log files; the chain entries
+themselves stay valid.
+
+### §5.2 What changes
+
+- Git commit history: new in each new repo (necessary;
+  cannot transplant commit history across orgs)
+- File modification times: reset on new commit
+- File line numbers: may shift if files are reorganised
+
+### §5.3 Why this works
+
+The chain-anchored audit is structurally separable from
+git. Git provides one form of provenance (commit
+history); chain provides another (cryptographic anchor
+chain). Both are valid; chain is the canonical record
+because it's tamper-evident.
+
+When a researcher / regulator wants to verify a claim
+(e.g., "did verify_brt_2.1.py pass 59/59 against public
+data on date X?"), they:
+1. Look up the chain entry for that date
+2. SHA matches the canonical (`c8dd46b70b9c97fb…`)
+3. Verification confirmed
+
+The git commit history shows when the file was *added
+to the new repo*; the chain entry shows when the
+*verification actually ran*. The chain is the truth
+record.
+
+### §5.4 Verification post-migration
+
+After migration, verify:
+
+```bash
+python scripts/verify_symbolic_integrity.py
+# Expected: SYMBOLIC INTEGRITY: PASSED with 1013/1013 tests
+```
+
+If pass, the chain integrity is preserved. If fail, the
+migration introduced an issue (likely a path reference
+or missing file).
+
+---
+
+## §6. Migration logistics (step-by-step)
+
+### Step 1: Pre-migration backup
+
+```bash
+git clone https://github.com/WPOpenClaw/BRT.git /backup/BRT-pre-migration
+git -C /backup/BRT-pre-migration log --all --oneline > /backup/BRT-commit-history.log
+```
+
+Full backup before any modifications.
+
+### Step 2: Rename current BRT to BRT-Historical (private)
+
+In GitHub:
+1. Settings → Rename repository: `BRT` → `BRT-Historical`
+2. Settings → Change visibility: Public → Private
+3. README updated: "Historical archive of BRT framework development. New BRT physics framework at github.com/WPOpenClaw/BRT (clean physics-focused). For full archive access, contact stu.art@nullapi.ai"
+
+### Step 3: Create new empty BRT repo
+
+```bash
+# In GitHub, create new repo: WPOpenClaw/BRT (public, empty)
+git clone https://github.com/WPOpenClaw/BRT.git /new/BRT
+cd /new/BRT
+```
+
+### Step 4: Copy physics-relevant files from BRT-Historical
+
+```bash
+# Identify files (per §4.1 mapping)
+# Copy to new BRT preserving paths
+# Suggested approach: explicit allowlist + verification
+```
+
+Approach options:
+- Manual: copy each directory / category explicitly (slow but auditable)
+- Scripted: write a migration script that allowlists physics-relevant patterns
+- Hybrid: scripted with manual review before commit
+
+Recommended: scripted with manual review.
+
+### Step 5: Update CLAUDE.md for physics-focused audience
+
+Rewrite the project-level CLAUDE.md to focus on physics:
+- Geometric framework derivations
+- Gap script structure
+- Verification chain
+- Truth library
+- Cross-substrate verification
+- Books context (physics relevance)
+
+Remove references to Drift / commercial / business
+content (those move to badapi / nullapi).
+
+### Step 6: Initial commit + chain integrity verification
+
+```bash
+cd /new/BRT
+git add .
+git commit -m "Initial commit: BRT physics framework migrated from BRT-Historical"
+python scripts/verify_symbolic_integrity.py
+# Verify: 1013/1013 tests PASS
+```
+
+If integrity verification fails, investigate the
+discrepancy + fix before pushing.
+
+### Step 7: Push to GitHub
+
+```bash
+git push -u origin main
+```
+
+### Step 8: Create badapi repo + populate
+
+Similar process for badapi:
+1. Create `github.com/badapi/badapi` (or appropriate path)
+2. Copy DRIFT_*, BI_* (architectural), BRT-engine/, bridge/, prompts/, openclaw-plugin/
+3. Update CLAUDE.md for BI architecture audience
+4. Push
+
+### Step 9: Create nullapi repo + populate
+
+Similar process for nullapi:
+1. Create `github.com/nullapi/nullapi` (or appropriate path)
+2. Copy commercial docs, nullapi/, src/, server/
+3. Update CLAUDE.md for commercial audience
+4. Push
+
+### Step 10: Update cross-references
+
+Across all four repos, update references to other docs:
+- "see DRIFT_X.md" → "see badapi: DRIFT_X.md" (or appropriate)
+- "verify_brt_2.1.py at solace-agent/reference" → "see BRT: solace-agent/reference"
+
+Cross-references should resolve correctly after migration.
+
+### Step 11: Public communication
+
+Announcement (when live):
+- Blog post on badapi.org: "Repo restructure complete: BRT physics-focused; BI architecture at badapi; commercial Drift at nullapi"
+- Stu's professional outreach: "BRT now clean physics; full archive available on request"
+- Investor materials: reference nullapi.ai
+- Academic outreach: reference github.com/WPOpenClaw/BRT
+
+### Step 12: Verify each repo independently
+
+For each new repo:
+- Verify chain integrity (BRT)
+- Verify documentation builds (badapi)
+- Verify production deployment (nullapi)
+- Cross-check references
+
+---
+
+## §7. arXiv preparation (final papers compiled)
+
+The user notes papers can be rewritten as finals and
+compiled ready for arXiv submission.
+
+This is a separate workstream that benefits from the
+clean BRT repo structure:
+
+### §7.1 Paper compilation pipeline
+
+For each paper:
+1. Identify the key derivations (gap scripts)
+2. Compile the theoretical framework into LaTeX
+3. Reference verification chain (chain-anchored citations)
+4. Prepare figures from `public/results/`
+5. arXiv-format compilation
+6. Submission
+
+### §7.2 Candidate papers
+
+The framework supports multiple papers:
+
+- **The d=4 framework paper**: foundational; geometry → physics
+- **The bounded discipline paper**: alignment + cross-substrate verification
+- **The truth library paper**: 64 cross-verified constants
+- **The cosmological framework paper**: Hubble + S₈ + Cold Spot + JADES
+- **The BI architecture paper**: chain audit + bounded discipline + sovereign colonies
+- **The d=2 carrier triplet theorem paper**: D2_CARRIER_TRIPLET_THEOREM_PAPER (already drafted)
+
+### §7.3 arXiv submission preparation
+
+Each paper:
+- Self-contained PDF (compiled from LaTeX)
+- Reference list (chain-anchored verifications)
+- Source code repo reference (BRT)
+- Submission to arxiv.org with appropriate category (e.g., physics.gen-ph, cs.AI, etc.)
+
+The clean BRT repo makes academic submission cleaner —
+reviewers can navigate the structure and inspect the
+verification scripts.
+
+---
+
+## §8. Order of operations (priority)
+
+Per user direction, **BRT move + verify is the priority**.
+
+| Priority | Task | Estimated effort | Dependency |
+|---|---|---|---|
+| 1 | Pre-migration backup | 30 min | none |
+| 2 | Rename current BRT → BRT-Historical | 5 min | (1) |
+| 3 | Create new empty BRT repo | 5 min | (2) |
+| 4 | Identify + copy physics files | 4-8 hours | (3) |
+| 5 | Update CLAUDE.md for new BRT | 1 hour | (4) |
+| 6 | Initial commit + integrity verify | 1 hour | (5) |
+| 7 | Push to GitHub | 5 min | (6) |
+| 8 | Create badapi repo | 30 min | (7) |
+| 9 | Copy + populate badapi | 4-8 hours | (8) |
+| 10 | Create nullapi repo | 30 min | (9) |
+| 11 | Copy + populate nullapi | 4-8 hours | (10) |
+| 12 | Update cross-references | 2-4 hours | (11) |
+| 13 | Public communication | 1 hour | (12) |
+
+Total: ~30-50 hours of work, spread over multiple
+sessions. Could be parallelised somewhat.
+
+The user notes: "luckily all gaps are in one folder so
+it will be simpler" — confirmed; gap scripts are at
+root directory. Migration is bulk-copy of `gap*.py` to
+new repo root.
+
+---
+
+## §9. Composition with other docs
+
+This migration plan composes with the broader architecture:
+
+| Doc | How migration plan composes |
+|---|---|
+| All session-filed Drift / BI docs | Migrate to badapi or nullapi per §4 mapping |
+| BICOIN_BIDRIFT_FINANCE.md | Migrate to nullapi (commercial financial face) |
+| BI_TOKEN_COST_ECONOMICS.md | Migrate to nullapi (investor materials) |
+| Books book2 / book3 | Stay in BRT (physics manuscripts) |
+| `docs/SOURCE_OF_TRUTH*.md` | Stay in BRT (canonical reference) |
+| `logs/integrity/*.jsonl` | Stay in BRT (chain audit; SHA + timestamps preserved) |
+| `solace-agent/reference/verify_brt_*.py` | Stay in BRT (verification scripts) |
+| `solace-agent/reference/cross-substrate reviews` | Stay in BRT (academic verification) |
+| `BRT-engine/` | Migrate to badapi (BI architecture) |
+| `nullapi/` + `src/` + `server/` | Migrate to nullapi (commercial code) |
+| `bridge/` + `prompts/` | Migrate to badapi (open-source community) |
+
+---
+
+## §10. Risks and mitigations
+
+### Risk: chain integrity verification fails post-migration
+
+If `verify_symbolic_integrity.py` doesn't pass 1013/1013
+after migration, something is broken (path reference,
+missing file, stale state).
+
+**Mitigations:**
+- Pre-migration backup (Step 1) allows rollback
+- Verify in incremental commits (catch issues early)
+- Migration script with explicit allowlist (auditable)
+- Manual review before pushing
+- Can iterate fixes before public push
+
+### Risk: cross-references broken after migration
+
+Doc A references Doc B; both move to different repos;
+reference becomes broken.
+
+**Mitigations:**
+- Step 10 (update cross-references) handles this
+- Use grep + scripted replacement for systematic updates
+- Test rendered docs (markdown links resolve)
+- Public communication notes the new URLs
+
+### Risk: external links to current BRT URLs break
+
+External docs / papers / blog posts may link to current
+`github.com/WPOpenClaw/BRT/...` URLs.
+
+**Mitigations:**
+- BRT-Historical preserves the original URLs (just
+  goes private; old URLs still resolve to that org)
+- Public communication includes redirect guidance
+- New BRT inherits the URL `github.com/WPOpenClaw/BRT`
+  (so root URL still works); old paths within may not
+- Can leave a placeholder README in BRT-Historical with
+  navigation guidance
+
+### Risk: discovery friction (which repo is the "real" one?)
+
+Visitors land on BRT and don't realise badapi /
+nullapi exist; or vice versa.
+
+**Mitigations:**
+- Each repo's README references the others
+- Cross-linking in landing pages
+- Consistent branding (BRT physics + badapi BI + nullapi commercial)
+- Single entry point (e.g., nullapi.ai or stuart.dev) that
+  links to all four
+
+### Risk: contributor confusion (which repo to PR to?)
+
+Open-source contributors may not know where to PR.
+
+**Mitigations:**
+- Contribution guidelines per repo (CONTRIBUTING.md)
+- Clear repo READMEs
+- Issue templates per repo
+- Friendly redirect if PR'd to wrong repo
+
+### Risk: search engine + indexing disruption
+
+Google Scholar / GitHub search results may need time to
+re-index.
+
+**Mitigations:**
+- Patience (typically 2-6 weeks)
+- Submit sitemap updates where applicable
+- Active outreach to academic citations
+- Cross-reference in publications
+
+### Risk: timing collision with launch / DGX provisioning
+
+Migration during launch prep could distract from launch
+work.
+
+**Mitigations:**
+- Phase migration: BRT first (physics audience clarity);
+  badapi + nullapi can come post-launch
+- Pre-launch: focus on operational deployment; migration
+  can happen alongside or after
+- The chain provenance survives regardless of timing
+
+---
+
+## §11. What this is NOT
+
+- **Not deletion of any content**. Everything in current
+  BRT is preserved (in BRT-Historical). Migration is
+  reorganisation, not removal.
+- **Not loss of provenance**. Chain audit (logs/integrity)
+  preserves SHA + timestamps regardless of which repo
+  files live in. Git commits change; chain entries
+  persist.
+- **Not abandonment of public access**. Three of the
+  four repos remain public (BRT, badapi, nullapi).
+  Only BRT-Historical becomes private (with access on
+  request).
+- **Not a permanent commitment to four repos**. If
+  scaling requires more granular split (e.g., separate
+  biCoin from rest of nullapi), can be done later.
+  Architecture is extensible.
+- **Not a name change for any framework component**.
+  BRT remains BRT; biCoin remains biCoin; Drift remains
+  Drift. Only repo organisation changes.
+- **Not a change to licensing**. MIT throughout (per
+  current LICENSE). Each repo keeps MIT or appropriate
+  for its content.
+- **Not a change to chain integrity rules**. The
+  three-gate verification protocol (symbolic + hedge +
+  aggression) continues to operate per repo. Chain
+  audit history is preserved.
+
+---
+
+## §12. Why filed now
+
+The repo separation aligns content with audience and
+prepares the framework for:
+
+- **Drift launch**: clean nullapi.ai face for users +
+  investors + regulators
+- **Open-source community**: badapi.org for contributor
+  engagement
+- **Academic engagement**: focused BRT for physicists +
+  peer reviewers
+- **Internal operations**: BRT-Historical preserves
+  full archive for reference
+
+Filing now lets:
+- The migration plan be referenced operationally when
+  execution begins
+- Decision points be locked in (which content goes
+  where)
+- Risks be acknowledged ahead of execution
+- Stakeholders (when consulted) see the plan in advance
+
+The user's directive: "the priority will be the BRT
+move and verify; luckily all gaps are in one folder so
+it will be simpler; papers etc can be rewritten as
+finals and compiled ready for arXiv".
+
+The plan honors this priority. BRT move first; verify
+1013/1013 still passes; subsequent migrations follow
+in their own time.
+
+---
+
+**End of doc.**
