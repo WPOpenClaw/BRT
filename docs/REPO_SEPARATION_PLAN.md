@@ -133,56 +133,103 @@ infrastructure, React frontend, Express API.
 
 ## §4. What goes where (detailed mapping)
 
-### §4.1 → BRT (new, physics)
+### §4.1 → BRT (new, physics — minimal essentials only)
 
-**Code:**
+**Principle**: rewrite rather than copy. Read historical
+docs as reference; write NEW headline docs for new BRT.
+Cleaner physics-focused presentation; no legacy debt.
+
+**Code (copied verbatim):**
 - All gap scripts (`gap*.py`) — root directory, ~300+
   files
 - Truth library: `gap177_truth_library.py`, `gap177_reanchor_truth_library.py`
 - Pipeline: `scripts/run_pipeline.py`, `scripts/export_results.py`, `scripts/verify_data.py`
 - Verification: `scripts/verify_symbolic_integrity.py`, `scripts/verify_no_hedging.py`, `scripts/verify_no_aggression.py`, `scripts/proofread_book.py`
-- Solace anchor: `scripts/solace.py`, `solace-agent/reference/verify_brt_*.py`
+- Truth library script: `solace-agent/reference/verify_brt_2.1.py`
 
-**Books:**
-- `books/book2/` (full)
-- `books/book3/` (full)
-- `books/book6/` (Iron Bridge stub if relevant)
-- `books/Safe AI in 42 Ways.{docx,pdf,txt}` + translations
-- `books/README.md`
-
-**Documentation:**
-- `docs/SOURCE_OF_TRUTH-V2.0.md`
-- `docs/SOURCE_OF_TRUTH.md` (frozen V1)
-- `docs/SOT/*.md` (subtopic files)
-- `docs/TECHNICAL_SUMMARY.md`
-- `docs/CLOSED_PROBLEMS.md`
-- `docs/BRT_CORE_STRUCTURE.md`
-- `docs/HARDWARE.md`
-- `docs/HARDWARE_DGX_SPARK.md`
-- `docs/MAY_14_DGX_SPARK_PROVISIONING.md`
-- `docs/figures/`
-- Other physics-foundational docs
-
-**Verification artifacts:**
+**Verification artifacts (copied verbatim):**
 - `public/results/` (canonical verification outputs)
 - `public/results/verify_brt_2_1_run_*.txt`
 - `logs/integrity/*.jsonl` (chain audit; preserves SHA + timestamps)
 
-**Cross-substrate verification:**
-- `solace-agent/reference/GROK_BOOK3_FULL_REVIEW_*.md`
-- `solace-agent/reference/GEMINI_BOOK3_CH06_REVIEW_*.md`
-- `solace-agent/reference/COPILOT_BOOK3_CH08_REVIEW_*.md`
-- `solace-agent/reference/COPILOT_BOOK3_CH13_REVIEW_*.md`
-
-**Configuration:**
+**Configuration (mostly copied):**
 - `LICENSE`
-- `CLAUDE.md` (rewritten for physics-focused audience)
 - `.claude/rules/symbolic-integrity.md`
 - `.claude/rules/python-style.md`
 - `.claude/rules/gap-scripts.md`
 - `.claude/rules/geometry-first.md`
 - `.claude/rules/token-limits.md`
 - `.claude/rules/environment.md`
+
+**Headline docs (REWRITTEN from historical reference):**
+- New `README.md` (physics-focused; rewritten for academic audience)
+- New `CLAUDE.md` (physics-focused; rewritten)
+- New `SOURCE_OF_TRUTH.md` (rewritten from historical V2.0; clean)
+- New `docs/TECHNICAL_SUMMARY.md` (rewritten if needed)
+- New `docs/CLOSED_PROBLEMS.md` (rewritten if needed)
+
+**Estimated volume in new BRT**: ~500-1,000 files
+(mostly gap scripts + verification + chain audit).
+Significantly smaller than current ~5,000+ in BRT-Historical.
+
+### §4.1.1 What is EXCLUDED from new BRT (stays in BRT-Historical)
+
+**Books** (published on Amazon; drafts stay historical):
+- `books/book2/` (drafts preserved historically; published commercially)
+- `books/book3/` (drafts preserved historically; published commercially)
+- `books/Safe AI in 42 Ways.{docx,pdf,txt}` + translations (published)
+- `books/book6/` stubs
+
+**Cross-substrate evidence** (weakens physics argument; belongs with platform):
+- `solace-agent/reference/GROK_BOOK3_FULL_REVIEW_*.md`
+- `solace-agent/reference/GEMINI_BOOK3_CH06_REVIEW_*.md`
+- `solace-agent/reference/COPILOT_BOOK3_CH08_REVIEW_*.md`
+- `solace-agent/reference/COPILOT_BOOK3_CH13_REVIEW_*.md`
+
+These migrate to **badapi** (platform evidence; methodology
+validation), NOT to new BRT.
+
+**SOT subtopic files** (may be rewritten as needed):
+- `docs/SOT/*.md` — read for reference; rewrite into new
+  SOURCE_OF_TRUTH.md as needed; don't copy verbatim
+
+**Older drafts of physics docs** (read for reference,
+write new):
+- Various session-filed docs containing mixed audience content
+- Documents with stale framing or out-of-context references
+- Drafts superseded by current understanding
+
+The principle: **new BRT presents the current best
+understanding**; **BRT-Historical preserves the journey**.
+
+### §4.1.2 Why this exclusion improves academic credibility
+
+**Books separate from physics repo**:
+- Amazon distribution serves readership
+- BRT-Historical preserves provenance
+- New BRT focuses on derivation + verification (the
+  scientific argument)
+- Academic reviewers see clean physics, not mixed-format
+  manuscripts
+
+**Cross-substrate evidence separate from physics**:
+- In physics academia, math + public-data verification IS
+  the argument
+- Cross-substrate AI agreement reads as "interesting but
+  not physics" to many reviewers
+- Mixing them invites critique: "this isn't physics, it's
+  AI consensus"
+- Strong physics argument: "here are the equations;
+  verify against public data; SHA matches canonical"
+- Save cross-substrate evidence for badapi (methodology /
+  BI architecture context — where it belongs)
+
+**Rewritten docs rather than verbatim copies**:
+- Sharpens physics narrative
+- Removes legacy framing
+- Drops mid-research / exploratory / superseded content
+- Presents tighter argument
+- Each doc says what it's for in current voice
 
 **Estimated volume in new BRT**: ~5,000-10,000 files
 (most are gap scripts + supporting). Manageable for
@@ -364,30 +411,36 @@ cd /new/BRT
 ### Step 4: Copy physics-relevant files from BRT-Historical
 
 ```bash
-# Identify files (per §4.1 mapping)
-# Copy to new BRT preserving paths
-# Suggested approach: explicit allowlist + verification
+# Identify files (per §4.1 mapping; minimal essentials only)
+# Copy CODE + VERIFICATION ARTIFACTS verbatim
+# Do NOT copy: books (Amazon), cross-substrate reviews (badapi), older drafts
 ```
 
-Approach options:
-- Manual: copy each directory / category explicitly (slow but auditable)
-- Scripted: write a migration script that allowlists physics-relevant patterns
-- Hybrid: scripted with manual review before commit
+Files copied verbatim:
+- All gap scripts (`gap*.py`)
+- Verification scripts (`scripts/verify_*.py` etc.)
+- Truth library script (`solace-agent/reference/verify_brt_2.1.py`)
+- Verification artifacts (`public/results/`)
+- Chain audit (`logs/integrity/*.jsonl`)
+- `.claude/rules/` (physics-relevant subset)
+- LICENSE
 
-Recommended: scripted with manual review.
+Suggested approach: scripted with manual review.
 
-### Step 5: Update CLAUDE.md for physics-focused audience
+### Step 5: Write NEW headline docs (not copied)
 
-Rewrite the project-level CLAUDE.md to focus on physics:
-- Geometric framework derivations
-- Gap script structure
-- Verification chain
-- Truth library
-- Cross-substrate verification
-- Books context (physics relevance)
+Per the rewriting principle (§4.1):
 
-Remove references to Drift / commercial / business
-content (those move to badapi / nullapi).
+Read historical reference; write NEW:
+- `README.md` (physics-focused; academic audience)
+- `CLAUDE.md` (physics-focused; for AI co-drafters working in new BRT)
+- `SOURCE_OF_TRUTH.md` (clean rewrite from historical V2.0)
+- `docs/TECHNICAL_SUMMARY.md` (if needed)
+- `docs/CLOSED_PROBLEMS.md` (if needed)
+
+Each new doc presents the framework's *current best
+understanding*, not historical accumulation. Sharper,
+focused, audit-trail-clean.
 
 ### Step 6: Initial commit + chain integrity verification
 
@@ -502,9 +555,9 @@ Per user direction, **BRT move + verify is the priority**.
 | 1 | Pre-migration backup | 30 min | none |
 | 2 | Rename current BRT → BRT-Historical | 5 min | (1) |
 | 3 | Create new empty BRT repo | 5 min | (2) |
-| 4 | Identify + copy physics files | 4-8 hours | (3) |
-| 5 | Update CLAUDE.md for new BRT | 1 hour | (4) |
-| 6 | Initial commit + integrity verify | 1 hour | (5) |
+| 4 | Copy minimal essentials (gap scripts + verify + chain audit + config) | 1-2 hours | (3) |
+| 5 | Write NEW headline docs (README + CLAUDE + SOURCE_OF_TRUTH) | 1-2 hours | (4) |
+| 6 | Initial commit + integrity verify (1013/1013 must pass) | 1 hour | (5) |
 | 7 | Push to GitHub | 5 min | (6) |
 | 8 | Create badapi repo | 30 min | (7) |
 | 9 | Copy + populate badapi | 4-8 hours | (8) |
@@ -513,13 +566,27 @@ Per user direction, **BRT move + verify is the priority**.
 | 12 | Update cross-references | 2-4 hours | (11) |
 | 13 | Public communication | 1 hour | (12) |
 
-Total: ~30-50 hours of work, spread over multiple
-sessions. Could be parallelised somewhat.
+**BRT migration total: ~3-6 hours** (significantly
+reduced from earlier estimate; rewriting approach +
+exclusion of books + cross-substrate evidence).
+
+Total across all phases: ~25-40 hours of work, spread
+over multiple sessions. Could be parallelised somewhat.
 
 The user notes: "luckily all gaps are in one folder so
 it will be simpler" — confirmed; gap scripts are at
 root directory. Migration is bulk-copy of `gap*.py` to
 new repo root.
+
+**The rewriting principle reduces BRT effort:**
+
+- Copying historical docs verbatim would have included
+  legacy framing + mixed audience content
+- Rewriting headline docs from scratch (using historical
+  as reference) produces cleaner physics-focused output
+- The rewriting takes 1-2 hours but saves ongoing
+  maintenance friction
+- BRT-Historical preserves the original drafts
 
 ---
 
@@ -635,6 +702,14 @@ work.
 - **Not deletion of any content**. Everything in current
   BRT is preserved (in BRT-Historical). Migration is
   reorganisation, not removal.
+- **Not a verbatim copy**. Headline docs (README, CLAUDE,
+  SOURCE_OF_TRUTH) are REWRITTEN for new BRT using
+  historical as reference. Cleaner final docs; less legacy
+  debt; sharper physics focus. Books NOT included
+  (published on Amazon; drafts stay historical).
+  Cross-substrate evidence NOT included (belongs with
+  platform; could weaken academic argument if mixed with
+  physics).
 - **Not loss of provenance**. Chain audit (logs/integrity)
   preserves SHA + timestamps regardless of which repo
   files live in. Git commits change; chain entries
