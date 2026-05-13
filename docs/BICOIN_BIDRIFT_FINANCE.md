@@ -875,6 +875,180 @@ not the engineering timeline. The engineering is done.
 
 ---
 
+## UK voucher VAT + corporate tax treatment (insight, not advice)
+
+This section provides operational *insight* into how
+biCoin can be structured for tax efficiency in the UK
+context. **It is not tax advice.** Specific tax treatment
+must be confirmed by qualified UK tax counsel + accountant
++ HMRC engagement where warranted. The framework's
+positioning gives accountant + tax advisor the structural
+direction; specific accounting practice is their domain.
+
+The framework's tax efficiency hedge: documenting the
+intended structure now (so accountants and HMRC have a
+clear reference) is enough to make a launch-day plan.
+
+### UK VAT treatment — biCoin as multi-purpose voucher
+
+Per HMRC's voucher VAT guidance (UK VAT Act 1994 + Finance
+Act 2019 multi-purpose voucher provisions):
+
+| Voucher type | When VAT is charged |
+|---|---|
+| **Single-purpose voucher** (one specific service / good identified at issuance) | VAT charged at issuance |
+| **Multi-purpose voucher** (variable services / goods at redemption) | VAT charged at redemption |
+
+biCoin qualifies as **multi-purpose voucher** because it
+can be used for many different services within Drift:
+- Likes / gifts to various recipients
+- Subscription tier (any tier)
+- Gift pack purchases (various pack categories)
+- Voice TTS generation
+- Custom transactions
+- Per-jurisdiction tax-handling charges
+- Cross-substrate verification fees
+- (Many other uses across the ecosystem)
+
+**Implication:** when user pays £X cash for biCoin, no
+VAT is owed at that moment. VAT is owed only when biCoin
+is used for a specific service.
+
+This has structural advantages for the platform:
+
+1. **Cash flow**: platform retains full £X cash; VAT not owed until later
+2. **Float**: working capital benefit (potentially significant at scale)
+3. **Tax-efficient discount design**: discounts at biCoin redemption reduce VAT-able supply (vs straight cash discount)
+4. **Per-jurisdiction adaptation**: same multi-purpose voucher pattern applies in EU under EU VAT Directive 2016/1065 (multi-purpose voucher rules harmonised across EU)
+
+### The 10% biCoin discount — VAT impact
+
+Per `DRIFT_USER_FACING_SIMPLIFICATION.md` §4, users paying
+subscriptions in biCoin get a 10% discount.
+
+Path A (card payment) for £5 Standard subscription:
+- Customer pays £5 (VAT-inclusive)
+- VAT (20%): £5 / 1.2 × 0.2 = £0.83
+- Platform retains: £4.17 ex-VAT
+
+Path B (biCoin payment) for £5 Standard subscription:
+- Customer paid £5 cash for 55 biCoin earlier (no immediate VAT — multi-purpose voucher at issuance)
+- Subscription costs 45 biCoin (10% biCoin discount)
+- Subscription value at redemption: £4.50
+- VAT on £4.50: £4.50 / 1.2 × 0.2 = £0.75
+- Platform retains: £3.75 ex-VAT (from this transaction's redemption)
+- 10 biCoin remaining held by user; future redemption will trigger VAT later
+
+But platform got £5 cash either way. The key difference:
+- Path A: VAT remitted on £5 (£0.83)
+- Path B: VAT remitted on £4.50 immediate + variable on remaining 10 biCoin (eventually)
+
+**VAT timing benefit (Path B vs Path A): £0.08 per Standard
+subscription** in immediate VAT obligation reduction.
+
+### The 10% biCoin purchase bonus — corporate tax deduction
+
+When customer pays £5 cash and receives 55 biCoin (10%
+bonus), the 5 extra biCoin (face value £0.50) is:
+
+- Cost to platform to issue: ~£0 (biCoin minting is free)
+- Accounting characterisation: **promotional / engagement marketing expense** (per UK GAAP / IFRS standards)
+- Corporate tax treatment: **deductible business expense**
+- UK Corporation Tax rate: 19% (small profits; companies with profits ≤ £50K) or 25% (profits > £250K, with marginal relief between)
+
+**Deduction value**: £0.50 deduction × 25% = £0.125 corporate
+tax saving per Standard subscription (at 25% tax band).
+
+### Combined tax efficiency per Path B subscription
+
+| Tier | Subscription value | VAT timing benefit | Corp tax deduction value (at 25%) | Total tax efficiency |
+|---|---|---|---|---|
+| Standard (£5) | £4.50 | £0.08 | £0.125 | ~£0.20 |
+| Premium (£15) | £13.50 | £0.25 | £0.375 | ~£0.63 |
+| Pro (£50) | £45 | £0.83 | £1.25 | ~£2.08 |
+
+Annualised:
+- Standard: ~£2.40/year tax efficiency per subscriber
+- Premium: ~£7.50/year tax efficiency per subscriber
+- Pro: ~£25/year tax efficiency per subscriber
+
+### Why "the company can use biCoin legally with least point of resistance on launch day"
+
+The structural tax positioning gives the platform
+launch-day advantages:
+
+1. **Multi-purpose voucher VAT treatment** is well-established in HMRC / EU VAT framework (no novel argument required)
+2. **Corporate tax deduction for promotional expense** is standard UK GAAP / IFRS
+3. **No "new tax structure" required** — the framework operates within existing UK tax law
+4. **HMRC clearance available** if pre-approval is wanted (Statutory Clearance + Non-Statutory Clearance routes)
+5. **Accountant-friendly** — standard accounting categories apply
+6. **No tax-shelter or aggressive tax-planning** — the 20% effective discount is real value to users; the platform absorbs the cost; tax treatment follows substance
+
+This is not aggressive tax planning; it's standard
+treatment of standard transactions structured in a
+tax-efficient way. UK tax authorities are familiar with
+all the components.
+
+### Per-jurisdiction extension framework
+
+The UK pattern extends to other jurisdictions with
+appropriate adaptation:
+
+| Region | Voucher equivalent | Sales tax / VAT | Corp tax characterisation |
+|---|---|---|---|
+| **EU (general)** | Multi-purpose voucher (Directive 2016/1065 — same as UK) | Per-member-state VAT (15-27%) | Per-member-state corp tax (9-32%) |
+| **US** | Gift cards / digital wallets — varies by state | State-level sales tax (0-10%); no federal VAT | Federal 21% + state-level (varies) |
+| **Canada** | Gift cards (CRA guidance) | GST 5% + provincial sales tax | Federal 15% + provincial |
+| **Australia** | GST-free vouchers (with conditions) | GST 10% | Corporate 25-30% |
+| **Singapore** | Vouchers (IRAS guidance) | GST 9% | Corporate 17% |
+| **Japan** | Prepaid payment instruments (JFSA) | Consumption tax 10% | Corporate 23% |
+| **India** | Vouchers (GST guidance) | GST varies by service | Corporate 25-30% |
+
+Each jurisdiction has its own voucher VAT rules + corporate
+tax treatment. The framework's per-jurisdiction handling
+(via Justin Case legal routing + per-jurisdiction
+accountant network) confirms specific treatment per
+region.
+
+### Honest hedges (insight, not advice)
+
+1. **Voucher classification depends on precise structure**: HMRC may scrutinise specific token issuance / redemption mechanics. The multi-purpose voucher classification depends on the platform's clear documentation that biCoin can be used for multiple distinct services. Not a single-service voucher.
+
+2. **Corporate tax deduction depends on legitimate business purpose**: the discount must be for legitimate business reasons (engagement, retention, network growth) — the framework's positioning supports this, but accountant must confirm specific treatment.
+
+3. **Per-jurisdiction tax rates change over time**: UK VAT (currently 20%) and corp tax (19-25%) rates evolve. The framework's tax positioning adapts; specific calculations need updating.
+
+4. **Cross-jurisdiction users complicate the analysis**: a Spanish user buying biCoin from UK-based Drift triggers different VAT (place of supply) rules. Per-jurisdiction handling addresses this; specific treatment needs accountant confirmation.
+
+5. **HMRC engagement may be valuable**: complex multi-jurisdiction tax structures sometimes benefit from HMRC clearance (Statutory or Non-Statutory). Conservative tax positioning (clear documentation, accountant-verified treatment) reduces audit risk.
+
+6. **Crypto-asset classification can override voucher classification**: if biCoin is classified as crypto-asset (rather than multi-purpose voucher) by HMRC or per-jurisdiction equivalent, different VAT + corporate tax rules apply. The framework's user-facing simplification (per `DRIFT_USER_FACING_SIMPLIFICATION.md`) supports voucher classification, but specific HMRC / per-jurisdiction guidance needs review.
+
+7. **Phase 0 vs Phase 1+ may have different tax treatment**: Phase 0 (internal-only biCoin, no public exchange listing) fits multi-purpose voucher pattern straightforwardly. Phase 1+ (market-listed biCoin) may shift the classification; per-jurisdiction tax review needed at phase transition.
+
+### Why this section is filed now
+
+The launch-day-friendly tax positioning needs to be:
+- **Documented** in detail (so accountants + HMRC can engage with it)
+- **Hedged appropriately** (insight, not advice)
+- **Per-jurisdiction-extensible** (UK is the first jurisdiction; others follow)
+- **Accountant-friendly** (standard categories; familiar treatment)
+
+Filing this section gives the framework a structural
+reference for tax engagement during pre-launch (GmbH
+registration + BaFin licensing + accountant engagement).
+The actual tax treatment is the accountant's domain;
+this doc names the *direction* of tax planning so the
+accountant + lawyer can refine the *implementation*.
+
+The user's framing — *"hedging the right direction is
+usually enough to make a plan"* — is the structural
+discipline. The framework provides direction; specialists
+provide implementation; HMRC engagement provides
+authoritative confirmation where needed.
+
+---
+
 ## The invitation (same framing as Chapter 21)
 
 The architecture for bounded finance is described in this
