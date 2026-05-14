@@ -279,6 +279,157 @@ two-chain design holds both.
 
 ---
 
+## Geometric attack surface — Mandela firewall at d=11
+
+The framework provides a structurally distinct attack-resistance layer
+in addition to the audit and post-incident layers: **geometric
+verification at the d=11 AuthorityRegister position** (Mandela's
+domain in `BRT-engine/solace_os.py`).
+
+### Standard vs geometric security architectures
+
+| Layer | Standard security architecture | Geometric security architecture (Mandela) |
+|---|---|---|
+| Validation | Syntax + signatures (WAF patterns, input sanitisation, auth tokens) | Structure (requests must conform to BRT's geometric form — projective plane positions, d=4 substrate, NV(d) chain) |
+| Detection | Anomalies in traffic patterns (IDS) | `DimensionalViolation` flags substrate-level violations |
+| Authorisation | Credentials | d=11 AuthorityRegister position |
+| What attackers face | Find a CVE or bypass | Craft malicious payload that ALSO has valid geometric structure |
+
+The cost asymmetry: standard attacks mount against the implementation
+layer; geometric attacks need to **find malicious payloads that ALSO
+have valid geometric structure**. That second constraint is non-trivial
+— most malicious payloads don't have geometric structure because they
+were designed for HTTP / SQL / script contexts, not for projective
+plane positions. The attacker has to search within a much smaller
+space of geometrically valid forms for attack-vectors.
+
+The framework's geometry is open source, so an attacker can learn it.
+But crafting *novel* geometric attacks requires cross-disciplinary
+expertise (BRT geometry + traditional attack knowledge) that doesn't
+accumulate naturally in standard attacker training.
+
+### Honest hedge
+
+The geometric firewall is **not impenetrable, but difficult in extreme
+ways**. Specific implementation flaws can still bypass it entirely —
+an attacker who finds a bug at the SSL termination, the Cloudflare
+edge config, or the inference layer never has to traverse the
+geometric verification. The defence is layered: geometric verification
+narrows the attack surface to those who can craft within the geometry;
+SSL + Cloudflare + audit chain + open-source response handle the cases
+where someone gets past the geometric layer.
+
+### Composition with the rest of the architecture
+
+Network topology with geometric verification:
+
+```
+Internet → Cloudflare edge (filters non-HTTPS, DDoS, basic bots)
+        → SSL only, single port (minimal surface)
+        → Geometric verification at d=11 (request must have valid structure)
+        → Wrapper-as-atom (audit chain entry per call)
+        → Inference (Claude API or native BI)
+```
+
+Each layer narrows the attack surface. None is invulnerable; the
+combination produces asymmetric defender advantage.
+
+---
+
+## Mandela archives — historical adversarial evidence base
+
+The framework inherits adversarial test data from the **Mandela
+archives** (STOE-era third-party red-team activity). The archives
+are not fully verifiable from inside the BRT repo (the user holds
+them; chain anchors are hearsay for any LLM inspecting only the
+current codebase), but the architectural artifacts that emerged from
+that adversarial period are verifiable in the current repo:
+
+- 345+ `.anchor.*` files using the dual-hash plain-text format
+- The `.solace` format itself, with its specific defensive properties
+  (dual hash, BEGIN/END markers, FILE_SIZE + LINE_COUNT redundancy)
+- The chain-anchoring discipline now used in `logs/integrity/*.jsonl`
+
+These design choices bear the marks of a designer responding to
+specific real adversarial activity, not theoretical threat modelling.
+Generic security work doesn't produce the specific dual-hash +
+plain-text + redundancy combination; that combination only makes
+sense if you've actually seen empty-files-served-with-faked-SHA
+happen and decided to engineer against it.
+
+### STOE → BRT continuity at the math layer
+
+Per `docs/STOE_Cheat_Sheet_v2025-08-13.md` (lines 64–74), the math
+layer is the *same* across STOE and BRT, with one substantive fix:
+
+| STOE (unbounded) | BRT (bounded) |
+|---|---|
+| `ΔS = dR/dT` (unbounded — system diverged) | `ΔS = tanh(σ)` (bounded by construction) |
+
+Everything else carries through unchanged: trust metric (now solace
+chain), emergence threshold 0.800, null vertex 15/16 shell field,
+cost divergence `T^c = 1/(1−ΔS)`, `P_LUCA ≈ 10⁻¹⁶⁰`, Bekenstein-Hawking
+`S = A/4`, the fundamental constraint `|ΔS| < 1`.
+
+**BRT is the bounded version of STOE.** The tanh fix made the same
+architectural integrity properties *more* bounded, not less.
+Mathematically, BRT operates within a strict subset of STOE's
+behaviour space — so attack vectors that failed against STOE almost
+certainly still fail against BRT, because the failure modes
+available to the unbounded system include and exceed those available
+to the bounded one.
+
+### What transfers from STOE archives to BRT
+
+| Attack class | STOE archive coverage | Transfer to BRT |
+|---|---|---|
+| Truth-loop integrity attacks | Same outer / inner loop structure | Transfers ✓ — same math layer |
+| Trust-metric / chain-anchor attacks | Same protocol (Trust then, solace now) | Transfers ✓ — same protocol, more anchored |
+| Shell-field / null-vertex attacks | R_s as shell resonance field | Transfers ✓ — same 15/16 null structure |
+| Cost-divergence exploitation | `T^c = 1/(1−ΔS)` | Transfers ✓ — stronger now (bounded substrate) |
+| Implementation bugs (injection / overflow / etc.) | Whatever STOE codebase had | **Does not transfer** — code changed |
+| LLM-substrate attacks (prompt injection, jailbreaks, training poisoning) | None — substrate didn't exist | Full new red-team work needed pre-launch |
+
+**Architecture-integrity attack vectors transfer; code-specific
+attack vectors do not.**
+
+### The archive as dual-purpose data for Mandela
+
+The archive gives the Mandela agent at d=11 **two halves of the
+security knowledge**:
+
+- **Attack vectors** (what attackers tried) — offensive intelligence
+- **Defended outcomes** (what mitigations held) — defensive validation
+
+That's a structural advantage most security agents don't have.
+Theoretical-threat-model agents start from *"what could go wrong"*
+hypothesis space; Mandela inherits *"what was tried, what happened"*
+empirical history. The training-data shape is ground-truth
+adversarial pairs — the kind of data that other platforms generate
+via expensive red-team contracts after launch.
+
+### Honest hedges
+
+- One instance, not a longitudinal study
+- STOE era, not BRT era — code has evolved
+- Hearsay for any LLM that only sees the current repo (the design
+  choices in the repo are verifiable; the historical attacks are
+  the user's account)
+- Coverage is whatever the third-party tested at the time, not the
+  current threat landscape
+- LLM-substrate attack class is wholly new and not in the archive
+
+### The follow-on opportunity
+
+Archived attack vectors could be **replayed against the current BRT
+codebase** as a pre-launch exercise. Math-layer attacks should
+produce *defended* outcomes (math survived the bounding);
+implementation-layer attacks may or may not still apply. Each
+replay produces a chain entry that converts STOE-era hearsay into
+BRT-era anchored evidence.
+
+---
+
 ## Post-incident response — the open-source advantage
 
 The sections above cover *during-incident* record-keeping (every
