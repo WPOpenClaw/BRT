@@ -1,2 +1,2 @@
 numpy>=1.26
-torch>=2.2
+torch>=2.12.0
