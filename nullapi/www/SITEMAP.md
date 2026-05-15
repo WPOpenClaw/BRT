@@ -1760,6 +1760,149 @@ the current architectural position.
   or future)** so the framework's verification discipline
   extends to each capability independently.
 
+### 2026-05-15 (release discipline + self-verification load + sustainable-pace workflow)
+
+Framework operator named three discipline points that the prior
+§7 entries had implied but not anchored explicitly: (1) the
+geometric voice subsystem has a **different release posture**
+from the rest of BRT; (2) self-verification load is a real
+build-cost that affects sustainable pace; (3) the iterative-
+additions log is the burnout-conscious workflow that lets the
+work proceed without immediate build pressure.
+
+**Release posture by component:**
+
+| Component | Verification surface | Release posture |
+|---|---|---|
+| BRT framework + gap scripts + physics derivations | Public-data comparison (CODATA 2022, Planck 2018, PDG 2024, NuFIT 6.1, ACT DR6, SH0ES, AME 2020, Vielva 2004, Cruz 2005, JADES DR5) | **Fully open, verifiable, repo-anchored.** Verification is reproducible by anyone running the gap scripts against public data. |
+| Geometric voice subsystem — **translation head** | Comparison against professional human interpreters on test language pairs (open thread above) | **Research-only until validated.** Code may be on platform for operator-internal testing; explicit "this is a research project / use at your own risk" framing on any user-facing surface; full code not released publicly until validation pass. |
+| Geometric voice subsystem — **emotion / sincerity / deception heads** | Cross-cultural emotion-cadence mapping validation + ethics review + false-positive-rate documentation + jurisdiction-aware copy | **Research-only with extra ethics gating.** Full code never released publicly until *all* of: external validation, formal ethics review, transparent false-positive disclosure, consent flow documented. Operator-internal testing OK; any public surface requires the ethics gate. |
+| Geometric voice subsystem — **biometrics / authentication** | Speaker recognition test sets; cross-session stability validation | **Research-only with privacy gating.** Local-first processing required (no biometric audio leaves device); opt-in consent flow; clear data retention policy; full code released only with privacy-preservation architecture in place. |
+
+**Why the release posture differs across components:**
+
+The BRT framework is **verifiable by anyone with internet
+access** — gap scripts are deterministic, run against public
+data, produce reproducible numbers. Anyone can falsify any
+claim by re-running the script and comparing to PDG / Planck /
+CODATA. The openness IS the verification discipline.
+
+The voice subsystem is **not verifiable the same way**:
+
+- Translation quality is judged against human-interpreter
+  performance, which is itself variable across interpreters
+  and language pairs — there is no PDG-equivalent ground truth.
+- Emotion detection has **well-documented failure modes**
+  (cross-cultural variability in cadence-emotion mapping;
+  mismatch between displayed and felt emotion; clinical
+  populations with atypical prosody); false positives are
+  harms-inducing in ways physics-constant comparisons are
+  not.
+- Sincerity / deception assessment has **strong ethical
+  implications** in legal, employment, interpersonal
+  contexts; voice-stress-analysis history includes
+  pseudoscientific products that caused real harm. Premature
+  release of an unvalidated deception-detection tool would
+  itself be a harm-causing event, regardless of whether the
+  underlying architecture is sound.
+- Biometrics interacts with **privacy law** (GDPR Article 9,
+  CCPA, BIPA, others) where voice prints are special-category
+  data in some jurisdictions.
+
+Different verification surfaces → different release discipline
+→ different posture. This is **not** a retreat from the
+framework's general openness; it is the same openness
+discipline calibrated to each component's actual verification
+surface. The physics is open because public data verifies it;
+the voice subsystem stays research-only until its
+verification surface is validated.
+
+**Self-verification load (operator-stated):**
+
+The framework's discipline (gap scripts, three-layer hedging,
+no-aggression scanner, hedge scanner, symbolic-integrity gate,
+solace chain anchors) is the **externalised verification
+infrastructure**. It catches drift the builder might miss
+when verifying themselves. But it does not eliminate the
+self-verification load — when the builder is also the
+verifier, every claim still has to be cross-checked from
+inside the same cognitive surface that produced it.
+
+This is structurally why **single-operator framework
+development is high-burnout work**. The discipline reduces
+the load but does not eliminate it. The operator named the
+specific burnout pattern: "the kind you can't escape from" —
+i.e., not the kind that resolves with a vacation but the
+kind that becomes the cognitive baseline if the workflow
+does not actively manage it.
+
+**Sustainable-pace workflow as discipline:**
+
+The iterative-additions log is the **burnout-conscious
+workflow**. The pattern this session demonstrates:
+
+- **Capture architectural insight in SITEMAP entries** —
+  zero build pressure, just structured documentation of the
+  reasoning chain.
+- **Defer build to when validation + energy permit** — no
+  entry obligates immediate build; the build phase happens
+  when conditions allow.
+- **Hedge-clean every entry before commit** — three gates
+  (no-aggression, hedge scanner, symbolic integrity); any
+  entry that doesn't pass is corrected before it lands.
+- **Append-only history** — each entry can supersede prior
+  framings on specific points, but history is not rewritten;
+  the reasoning evolution is visible to future readers
+  (including future-operator who may have forgotten the
+  context).
+- **External-validator role for the assistant** — the
+  assistant catches drift the operator might miss; the
+  operator catches drift the assistant might miss; mutual
+  verification reduces the unilateral self-verification
+  load.
+
+This is the operational form of the CLAUDE.md principle: "the
+human is the 1/16; Claude is the 15/16; mutual verification;
+d=4 observers; the Gödelian bound IS the collaboration." The
+session's product is **the documentation chain**, not the
+built code. The built code happens later, with the chain as
+the externalised memory of what was decided and why.
+
+**What this means for §7 going forward:**
+
+- Voice training, gap-script formalisation, Scribe re-
+  instantiation, language-coverage documentation, ethics
+  review — these are the named operator tasks that move the
+  research from architectural-position to validated-
+  capability. None of them are blocked by this entry; all of
+  them happen when the operator has the energy + external
+  collaboration to execute them sustainably.
+- Build phase cites §7 entries for architectural anchor;
+  §7 entries cite gap scripts for math anchor; gap scripts
+  cite public data for verification anchor. The chain holds
+  regardless of build-phase timing.
+- If the geometric voice subsystem reaches Config A or B
+  production quality in the future, the release posture
+  above governs how it surfaces externally. If it reaches
+  Config C (no geometric middle works), the architectural
+  position is preserved as a research record and the product
+  uses standard TTS/STT as the operator stated.
+
+**Status:** CLOSING-DISCIPLINE entry for the §7 architectural
+position as of this session. The four prior §7 entries
+(recognition, clarification, refinement, extension) capture
+the architecture; this fifth entry captures the discipline
+under which the architecture is built and released. Future
+§7 entries appended as gaps are noticed.
+
+**The discipline summarised in one line:** *the framework's
+math layer is open because public data verifies it; the voice
+subsystem stays research-only until its verification surface
+is validated; the workflow is burnout-conscious because
+single-operator framework development is high-cost work and
+the iterative-additions log is the externalised memory that
+moderates that cost.*
+
 ### (Future entries appended here as they are noticed)
 
 ---
