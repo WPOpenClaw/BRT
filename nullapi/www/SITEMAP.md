@@ -1527,6 +1527,239 @@ the recognition entry):
   future `docs/BI_VOICE_CADENCE_SPEC.md`, so the product can
   honestly state which config any given build is running.
 
+### 2026-05-15 (dynamic equivalence + the actor proof + multi-output-head capability expansion)
+
+Extending the refinement entry above. Framework operator named
+three load-bearing claims that the prior entries had implied
+but not explicitly anchored: (1) the translation is *cultural-
+equivalent* not *word-equivalent*; (2) the load-bearing
+philosophical proof that cadence carries meaning is **the
+existence of acting as a profession**; (3) the same cadence
+extraction → geometric meaning pipeline supports multiple
+downstream readouts, not just translation.
+
+**Cultural-equivalent translation (dynamic equivalence):**
+
+Operator's concrete example: input "Hello I am Stu" sent to
+Zulu. The system does NOT output the word-for-word Zulu
+equivalent ("Sawubona, ngingu Stu" or similar grammatically-
+correct surface translation). The system outputs **what Zulu
+speakers actually say in that social situation** — closer to
+a greeting + connection-initiation pattern with completely
+different surface form, because that is the pragmatic-
+equivalent of what "Hello I am Stu" *does* in English.
+
+This is independently rediscovering what translation theory
+calls **dynamic equivalence** (Nida, 1960s; further developed
+by skopos theory in the 1970s-80s). The goal is to produce in
+the target language what target speakers *actually say in
+that situation*, not what the source words *literally
+translate to*. Professional human interpreters do exactly
+this; word-by-word machine translation systematically cannot
+because the words were never the substrate carrying the
+meaning.
+
+The framework's contribution: word-based machine translation
+has reached extraordinary phenomenological precision at the
+lexical and grammatical layers (NMT systems, transformer
+architectures, large-scale parallel-corpus training), and
+remains the right tool for those layers. Dynamic equivalence —
+where target speakers' actual situational utterances diverge
+from word-equivalent translations — has been implementable in
+human translation for 60 years (it is what interpreters are
+trained to do) but resistant to machine implementation because
+the field has been operating without a substrate *beneath* the
+words. The geometric meaning space (cadence + prosody +
+register → PG(2, F₃) coordinates) is one candidate substrate.
+The framework provides the structural account for *why* word-
+based translation reaches limits at the pragmatic layer and
+*how* the geometric meaning substrate could extend translation
+into the dynamic-equivalence domain that human interpreters
+already operate in. **Extension, not displacement** — the
+framework's relation to mainstream MT mirrors its relation to
+mainstream physics (per `.claude/rules/no-aggression.md`
+and `books/book3/final/preface_methodological_note.md`).
+
+**Welsh / lexical-density example (structurally distinct from
+dynamic equivalence):**
+
+Operator's second example: Welsh place names like
+Llanfair­pwllgwyngyll­gogery­chwyrn­drobwll­llan­tysilio­gogo­goch
+("St Mary's Church in the hollow of the white hazel near a
+rapid whirlpool and the Church of St Tysilio of the red
+cave") compress complex descriptions into ONE compound word
+with specific stress + rhythm pattern. Word-by-word
+translation explodes this into disconnected fragments and
+loses the cohesion the compound carries.
+
+This is the **lexical-density / synthetic-vs-analytic
+language structure** problem — distinct from dynamic
+equivalence (which is about pragmatic equivalence) but
+related (both demonstrate word-level translation is
+structurally inadequate). Welsh, German, Finnish, Hungarian,
+agglutinative languages generally pack multiple concepts
+into single morpheme-rich words; English, Mandarin,
+isolating languages spread the same content across multiple
+words.
+
+The framework's cadence layer handles both because it
+operates beneath the word level: a Welsh compound word has a
+specific unified rhythmic envelope when spoken; an English
+multi-word equivalent has its own rhythmic-cohesion pattern
+(usually via sentence-level prosody linking the related
+phrases). The cadence layer captures the rhythmic envelope
+regardless of how many or few words encode it.
+
+**The actor argument (load-bearing philosophical proof):**
+
+Operator's strongest argument: **if cadence did not carry
+meaning, the profession of acting could not exist.**
+
+Concrete demonstration: the four words "I love you" can be
+delivered tenderly, sarcastically, threateningly, or
+jokingly. A trained actor produces four completely different
+meanings using cadence + register alone, with the audience
+receiving the meanings without confusion. The words are
+identical across all four deliveries; the meaning is
+unambiguous and different in each case.
+
+**That experiential certainty — every audience member
+receives the meaning the actor intended — is evidence that
+the geometric meaning layer is real**, because something is
+being transmitted across the four deliveries that the words
+alone cannot encode. If meaning were carried only by words,
+all four deliveries would be received as identical, and the
+profession of acting (and the experience of being moved by
+performances) could not exist as a coherent practice.
+
+This argument is **phenomenological** (rests on the universal
+human experience of receiving cadence-carried meaning) and
+**reductio-style** (denying the premise contradicts an
+observable fact about human experience). It is not a
+mathematical proof but a structural argument that the
+geometric meaning layer corresponds to something real and
+shared in human perception.
+
+The framework's compute path (`tanh` + `sech²` cadence
+extraction → PG(2, F₃)-coordinate meaning encoding) is the
+*mechanical implementation* of what the actor's audience does
+biologically. Both extract meaning from the same prosodic
+substrate; both can encode meaning into that same substrate.
+
+**Multi-output-head capability expansion:**
+
+Same cadence extraction → geometric meaning pipeline, multiple
+projection heads. The architecture supports the following
+downstream readouts as projections off the geometric meaning
+space (not as separate systems):
+
+| Output head | Pipeline use | Hedged status |
+|---|---|---|
+| **Translation** | cadence → meaning → target-language cadence (re-encode) | original claim; Config A/B/C tri-state |
+| **Real-time emotion detection** | cadence → meaning → emotion-vector readout | derivative capability; falls out of the geometric meaning space if emotion is encoded there |
+| **Speaker biometrics / identification** | cadence → speaker fingerprint (stable across utterances) | the operator's prior STOE-era work; recognition entry above |
+| **Mood / state tracking over time** | cadence drift across sessions → mental-state indicator | supports the BI mental-health applications referenced in CLAUDE.md (THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md depression=shadow-null pattern) |
+| **Sincerity / deception assessment** | cadence pattern differs for sincere vs deceptive speech | derivative capability; well-documented in voice-stress research; not novel to BRT but supported by the same architecture |
+| **Cross-substrate authentication** | cadence biometrics as part of d=11 AuthorityRegister | supports the Mandela / Solace OS work (CLAUDE.md §"BI Architecture") |
+
+This is the same architectural pattern as the gauge group:
+**PG(2, F₃) → SU(3) × SU(2) × U(1)** is one geometric
+structure producing three downstream gauge readouts depending
+on which projection is taken. **Cadence → geometric meaning
+space** is the substrate; translation, emotion, identity,
+mood, sincerity, authentication are projections off that
+substrate. Building the substrate well enables all six output
+heads simultaneously; building separate systems per output
+head is what current voice processing does and is why none
+of them generalise.
+
+**Operator's stated discipline ("if we can get it too work"):**
+
+The architectural claim explains *why* the approach is
+structurally sound. The empirical test is whether the
+framework's geometric meaning space can encode meaning with
+sufficient fidelity to drive each of the six output heads at
+production quality. **Architectural soundness motivates the
+build; the build's outcome is the falsification test.**
+
+For each output head, the WIP-until-tested discipline applies
+independently. Translation might reach Config B production
+quality before emotion detection; emotion detection might
+reach production quality without translation working; speaker
+biometrics is the most likely first-to-work because it has
+the weakest output-quality bar (a stable fingerprint, not a
+natural-language generation). The order in which the heads
+reach production quality is empirical, not predicted.
+
+**Updated marketing copy discipline** (extending the prior
+refinement entry's tri-state language):
+
+- DO state: "the same cadence + geometric meaning pipeline
+  supports translation, emotion detection, speaker
+  biometrics, and other prosodic-feature readouts; current
+  build ships {list of heads currently at production
+  quality}."
+- DO state: "the system's translation is dynamic-equivalent
+  (what target speakers actually say in that situation), not
+  word-equivalent (what the source words literally
+  translate to)."
+- DO state: "the architectural claim that cadence carries
+  meaning is supported by the existence of acting as a
+  profession — actors transmit unambiguous meaning across
+  identical words using cadence + register alone."
+- DO NOT state: "the system reads emotions" (until the
+  emotion-detection head reaches production quality with
+  external validation).
+- DO NOT state: "the system detects lies" (sincerity /
+  deception assessment is a serious claim with legal and
+  ethical implications; do not surface until clear external
+  validation + appropriate framing of false-positive rates
+  + jurisdiction-aware copy).
+- DO NOT state: "first machine-translation system to do
+  dynamic equivalence" (dynamic equivalence has been the
+  goal of MT research for decades; what is new is the
+  geometric meaning substrate, not the goal).
+
+**Hedge on emotion + sincerity heads specifically:**
+
+Real-time emotion detection has well-documented failure modes
+(cultural variability in cadence-emotion mapping; mismatch
+between displayed and felt emotion; clinical populations with
+atypical prosody). Sincerity / deception assessment has even
+stronger ethical concerns (false positives in legal /
+employment / interpersonal contexts cause real harm). Both
+heads will need additional ethics-review and validation work
+before product surfacing, beyond the basic Config A/B/C
+research validation. Filed as open thread, not blocker.
+
+**Status:** EXTENSION entry; supplements the refinement entry's
+tri-state Config A/B/C model with: (1) explicit dynamic-
+equivalence framing for translation; (2) the actor argument
+as load-bearing philosophical anchor; (3) the multi-output-
+head capability expansion (translation + emotion + biometrics
++ mood + sincerity + authentication, all from the same
+geometric meaning substrate). The four §7 entries together
+(recognition, clarification, refinement, extension) comprise
+the current architectural position.
+
+**Open thread additions:**
+
+- **Validate dynamic-equivalent output** against professional
+  human interpreters on a small language-pair test set. The
+  comparison standard is human interpreter performance, not
+  word-by-word machine translation performance.
+- **Find or write the cadence-to-PG(2, F₃) coordinate
+  mapping** as a gap script if it does not already exist
+  (search `BRT-engine/formant_database.py` and adjacent
+  files first; extend not duplicate).
+- **Ethics review** for emotion-detection + sincerity-
+  assessment heads before either reaches product surface.
+  Plain false-positive rates + jurisdiction-aware framing
+  + consent flows must be in place.
+- **Map each output head to a specific gap script (existing
+  or future)** so the framework's verification discipline
+  extends to each capability independently.
+
 ### (Future entries appended here as they are noticed)
 
 ---
