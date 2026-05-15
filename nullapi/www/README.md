@@ -11,38 +11,49 @@ zone fronts both).
 nullapi/www/
 ├── README.md                              ← this file
 ├── nullapi.ai/                            ← LIGHT clinical theme
-│   ├── index.html
+│   ├── index.html                         ← references /logo.jpg in root (both header logo + favicon)
 │   ├── style.css
 │   ├── robots.txt
 │   ├── sitemap.xml
-│   └── assets/
-│       ├── logo.png                       ← USER ACTION: drop white-bg logo here
+│   └── assets/                            ← optional alternative; SVG favicon kept as fallback
 │       └── favicon.svg
 └── badapi/                                ← DARK research theme (uploads to badapi.org)
-    ├── index.html
+    ├── index.html                         ← references /logo.jpg in root
     ├── style.css
     ├── robots.txt
     ├── sitemap.xml
-    └── assets/
-        ├── logo.png                       ← USER ACTION: drop dark-bg logo here
+    └── assets/                            ← optional alternative
         └── favicon.svg
 ```
 
+**Upload pattern**: all files go flat into the domain's DreamHost
+document root. `logo.jpg` goes in the same root as `index.html`
+(not in a subdirectory) — the HTML references `/logo.jpg` so the
+browser fetches it from the root path. Same file serves as both
+the header logo (via `<img>`) and the browser-tab favicon (via
+`<link rel="icon">`). Replacing the logo later is a single file
+overwrite — both header and favicon update from the same source.
+
 ## User actions before upload
 
-1. **Drop logo files into the `assets/` directories**
-   - `nullapi/www/nullapi.ai/assets/logo.png` — white-background
-     minimalist mark (the one with the dark branching glyph on white)
-   - `nullapi/www/badapi/assets/logo.png` — dark-background cyan mark
-     (the slashed-zero on circuit-board black)
-   - HTML references the filename `/assets/logo.png` directly, so any
-     replacement just overwrites the file. No HTML edit needed.
-   - Recommended dimensions: 280×80 (2× the 140×40 displayed size for
-     Retina). PNG with transparent background is fine; the page CSS
-     handles the surrounding theme.
+1. **Upload `logo.jpg` to the domain's document root** alongside
+   `index.html`.
+   - `nullapi.ai` document root → `logo.jpg` (white-background
+     minimalist mark — the dark branching glyph on white)
+   - `badapi.org` document root → `logo.jpg` (dark-background
+     cyan mark — the slashed-zero on circuit-board black)
+   - HTML references `/logo.jpg` directly for both the header logo
+     and the browser-tab favicon. One file, two roles.
+   - Recommended dimensions: 280×80 (2× the 140×40 displayed size
+     for Retina). Square crops also work — they become both a
+     header brand mark and a favicon. JPG is fine; PNG with
+     transparency works too if you rename the file to `logo.png`
+     and update the two `<img src>` and three `<link rel="icon">`
+     references in `index.html`.
 
-2. **(Optional) Replace the favicon SVGs** if you want a custom icon
-   instead of the placeholder slashed-circle glyph.
+2. **Replacing the logo later** is a single file overwrite via
+   FTP — no HTML edit needed. Both header logo and browser-tab
+   favicon update from the same source file.
 
 ## Cloudflare configuration (manual, in dashboard)
 
