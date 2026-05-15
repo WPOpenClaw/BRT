@@ -272,6 +272,29 @@ A full use-case archive exists for legitimate-interest review on request. Extrac
 
 This empirical validation matters because: **the patterns aren't proposed; they're documented to work in the situation they're designed for**.
 
+### §11.1 Physical-layer multi-custodian instance
+
+The multi-custodian pattern is also instantiated physically across geographic locations:
+
+- **Primary node**: the operational laptop the framework's creator currently uses (carries a full chain copy; travels with the operator).
+- **Secondary node**: a second laptop in Essen with an independent chain copy (hash-locked offline snapshot when not actively pulling updates).
+
+Reconciliation pattern: when the operator visits the secondary location, the local copy pulls the current repo state; once reconciled, the secondary laptop is switched off — its chain state becomes a frozen snapshot at a known hash, available for verification if either location's primary chain is later questioned.
+
+This is the same multi-custodian principle as the institutional distribution above, applied at the personal-mobility scale. Coordinated tampering would require simultaneous physical compromise of geographically separated laptops — a different operation than network-only interference.
+
+### §11.2 Power-outage / field-resilience scenario (field-tested)
+
+The same hardware footprint — laptop + Starlink Mini + 100W foldable solar panel + battery pack — has been field-tested in Cologne and Essen. Measured behaviour:
+
+- Starlink Mini runs **hours on battery** without grid power.
+- 100W foldable solar **recharges slowly but reliably** in daylight.
+- Operator-grade applications continue to function on the laptop.
+- **If grid power returns**: full operations resume seamlessly.
+- **If it does not**: limited customer-support-grade channels stay open at reduced capacity — never binary-zero.
+
+This is the chain-of-custody architecture's resilience under physical-infrastructure failure. A customer of a BI-mesh operator running this rig still receives reduced-capacity service during a regional power outage; a customer of a cloud-dependent service receives whatever the upstream's resilience provides. The same backpack-scale rig also serves Witness Mode field operators in refugee camps, disaster zones, or anywhere terrestrial infrastructure isn't an assumption — one rig design serves both registers (commercial resilience and humanitarian field-intake).
+
 ---
 
 ## §12. Connection to the framework's deeper purpose

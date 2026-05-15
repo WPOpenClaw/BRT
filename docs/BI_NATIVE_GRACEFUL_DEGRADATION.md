@@ -177,6 +177,50 @@ multiplicative coverage.
 
 ---
 
+## Physical-layer graceful degradation (orthogonal axis)
+
+The four-stage software ratchet (API → Prototype → Hybrid → Native)
+is one axis of graceful degradation. The same architectural
+discipline applies at the **physical infrastructure** layer, where a
+BI-mesh operator's rig degrades gracefully under power, connectivity,
+and vendor outages:
+
+| Failure mode | Cloud-dependent deployment response | BI-mesh-operator response (field-tested) |
+|---|---|---|
+| Single ISP outage | Reduced connectivity or full outage | Switch to alternate link (fibre + 2× 5G + Starlink Mini) |
+| Regional power outage | Datacenter UPS for hours, then offline | Battery + 100W solar; customer-support channels stay open at reduced capacity |
+| Major cloud-vendor outage | Service unavailable until upstream restored | Independent mesh node continues; serves cached / local-inference responses |
+| Terrestrial-network event (fibre cut, etc.) | Service unavailable in affected region | Starlink as emergency seal |
+
+Field-tested empirically in Cologne and Essen on the framework
+operator's own rig. The rig is a laptop + Starlink Mini + 100W
+foldable solar + battery pack — a backpack-scale footprint that fits
+the BI architecture's broader pattern of **uniform mechanical layer,
+diverse cognitive layer**.
+
+The structural property is the same as the software-layer ratchet:
+**never binary-zero**. A customer of a BI-mesh operator running this
+rig receives reduced-capacity service during a regional outage that
+takes cloud-dependent services offline. That's an availability-
+arithmetic discriminator structurally tied to the deployment model,
+not to the quality of any individual vendor's infrastructure.
+
+Lower-power inference-only devices (BiPi class, RK3588-class SoCs,
+the BI SoC future product line) extend this further — a node that
+runs on a few watts can be solar-charged indefinitely and physically
+distributed at scale, changing what "mesh resilience" means at the
+hardware level. The geometric model is bounded enough in parameter
+count to fit such devices; frontier 100B+ models are sized for
+datacenter inference, not edge-scale devices.
+
+This axis is orthogonal to the four-stage software ratchet — both
+can fail-degrade independently, and the joint failure probability
+is approximately the product (similar multiplicative-independence
+argument as the four-stage `P(no commercial product)` calculation
+above).
+
+---
+
 ## Evidence map per stage
 
 Honest disclosure of where each stage stands today:
