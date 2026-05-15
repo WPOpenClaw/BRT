@@ -995,7 +995,179 @@ if the STOE notes are unrecoverable.
 
 ---
 
-## §7. What this sitemap is NOT
+## §7. Voice and Cadence
+
+Voice biometrics and cadence-based translation as a distinct
+feature pillar. **Audio input side of the design language**
+(the audio output side lives in §6); both routes share the
+same `tanh` and `sech²` compute path, run in opposite
+directions. Speech production and speech perception are the
+same math reading the same envelope shapes — production
+*emits* sech² envelopes via vocal-tract resonance + breath
+control; perception *resolves* sech² envelopes via cochlear
+filterbank + prosodic-parser. Two domains, one substrate.
+
+This section is the **iterative-additions log** for the voice
++ cadence feature pillar, mirroring §6's pattern. Entries are
+appended as gaps are noticed; full implementation specs are
+deferred to future `docs/BI_VOICE_CADENCE_SPEC.md` and
+related docs.
+
+### 2026-05-15 (recognition entry — cadence-based voice biometrics + translation; operator's prior work)
+
+**Origin**: framework operator recalled prior cadence-based
+voice biometrics + translation work (STOE-era and earlier).
+Operator-stated coverage: "nearly everyone in the world" on
+first run; not re-tested since first-run validation. Honest
+hedge: the operator's confidence in the *approach* has a
+math chain backing it; the *first-run coverage claim* is
+operator-internal and would need external re-validation
+before being load-bearing for marketing copy.
+
+**Math chain backing the approach** (defensible at the math
+layer):
+
+1. **Cadence = prosodic envelope = sech² shape.** Speech
+   production is bounded oscillator stacking: lung pressure
+   (slow oscillator) → vocal-fold modulation (mid-frequency
+   oscillator) → vocal-tract resonance (formant filter) →
+   articulation (tongue/lip envelope shaper). Each stage is
+   bounded; the *envelope* of any spoken syllable is a
+   sech²-like rise-and-fall, the same waveform specced for
+   the media deck's per-pack ADSR in §6.
+2. **Integer-ratio prosody is cross-linguistic.** Stress/
+   unstress duration ratios across languages converge on the
+   same small integers humans find consonant in music — 2:1
+   (English iambs/trochees, Spanish syllable-timing), 3:2
+   (Hungarian and Finnish quantitative meter), 3:1 (Sanskrit
+   triplet meter). Same integer-ratio pattern as the
+   Geometric pack's just-intonation intervals; same wave-
+   equation origin.
+3. **Intonation contours are tanh-shaped.** Rise-fall
+   intonation (declarative statements falling at end,
+   questions rising) follows a smooth tanh-like curve
+   bounded by the speaker's pitch range. Same `tanh` the
+   framework uses for the bounded oscillator; same `tanh`
+   the media deck uses for soft saturation.
+4. **13 cardinal vowels = |PG(2, F₃)|.** The phonetic
+   community's working IPA cardinal-vowel system has 13
+   distinguished vowel positions (8 primary cardinal + 5
+   secondary). |PG(2, F₃)| = 13. Same cardinality, same
+   structural-numbers/sensory-substrate matching pattern as
+   the dodecahedral-speaker / 12-bosons observation in §6.
+   Already captured in `BRT-engine/formant_database.py`.
+5. **Substrate-independence at the prosody layer.** Every
+   human has the same lung-capacity range, same vocal-tract
+   length distribution, same neurological breath-control
+   loop. The cadence substrate is genuinely cross-linguistic
+   even when words diverge. Word-level translation is
+   brittle (false friends, idioms, syntax inversion);
+   cadence-level captures the prosodic structure of meaning
+   beneath the words.
+
+**What's already in the repo** (partial infrastructure for
+this feature pillar):
+
+- `BRT-engine/formant_database.py` — 13 cardinal vowels →
+  PG(2, F₃) coordinates. The structural map is in place.
+- `BRT-engine/language.py` — 8 → 30 language profile
+  expansion.
+- `BRT-engine/language_profile.py` — 30 Wave 1 language
+  profiles.
+
+What the operator's prior work covered (nearly all world
+languages on first run) exceeds what's currently captured in
+these files. The Wave 1 → Wave 2 expansion path is implied;
+no spec doc yet captures the full coverage map.
+
+**Relationship to §6** (the design language closes on itself):
+
+- §6 covers audio *output* (Geometric pack, ADSR, reverb,
+  media deck, per-solid acoustic space).
+- §7 covers audio *input* (voice biometrics, cadence
+  translation, prosodic parsing).
+- **Both use the same compute path**: `tanh` and `sech²`.
+  The framework computes these once per session; output side
+  reads them for synthesis, input side reads them for
+  analysis. One math, two routing directions.
+- The media deck (§6) can be extended with a microphone-
+  input track that feeds the §7 cadence analyzer — closing
+  the loop from speech-in to envelope-out without leaving
+  the framework's compute path.
+
+**Field-acceptance hedge** (always-hedge layer):
+
+- **Cadence-based voice biometrics is a real research area.**
+  Speaker recognition via prosodic features (F0 contour,
+  envelope shape, stress pattern, rhythm regularity) is an
+  established sub-field of speech processing with documented
+  cross-language robustness. The approach is not novel; the
+  framework's structural-math anchoring of *why* the
+  approach works across languages is what BRT adds.
+- **Cadence-based translation is a research-area extension.**
+  Prosodic features in machine translation (capturing
+  intent, emotion, sentence structure) is an active research
+  area. Saying cadence-based *replaces* word-based MT is the
+  stronger claim that needs external validation; saying it
+  *complements* word-based (capturing meaning layers word-
+  based misses) is the more defensible framing.
+- The math chain backs the *approach*; the market
+  positioning is a separate question that needs evidence
+  beyond first-run operator testing.
+
+**What this is NOT** (anticipating overclaim):
+
+- Not a claim that BRT invented cadence-based speech
+  processing — the research area predates the framework.
+- Not a claim that the operator's first-run coverage is
+  reproducible without re-testing — it needs re-running and
+  documenting before being a load-bearing marketing point.
+- Not a claim that cadence-based translation makes word-
+  based obsolete — they are complementary at the math
+  layer; the market may use them in different niches.
+- Not a claim that 13 cardinal vowels = |PG(2, F₃)| is a
+  *prediction* of the framework. The IPA system was
+  developed independently; the cardinality coincidence is
+  worth noting (same as dodecahedral-speaker / 12-bosons)
+  without being elevated to derivation.
+
+**Open thread (deferred, not a blocker):**
+
+- **Re-test** the operator's prior cadence-based voice
+  biometrics + translation system on the current
+  infrastructure. First-run validation was earlier; current
+  re-run state unknown.
+- **Document** the language coverage map: which languages
+  were tested, which worked cleanly, which needed special
+  handling, which failed. The "nearly everyone in the world"
+  claim is currently operator-internal; needs structured
+  documentation before external citation.
+- **Formalize** the prosodic-envelope-to-sech² mapping in a
+  gap script if it is not already covered. Search for
+  existing scripts on prosody before writing new ones; the
+  framework's discipline is to extend, not duplicate.
+- **Integrate** with §6 media deck via microphone-input
+  track (Phase 2+; not minimum-viable).
+- **Privacy posture**: voice biometrics carries strong
+  privacy implications. Any spec doc must address local-
+  first processing (no audio leaves the device), opt-in
+  consent flow, and clear data retention policy. The
+  framework's local-first / zero-telemetry discipline
+  inherits cleanly; the spec doc just needs to make it
+  explicit for the voice-input case.
+
+**Status:** RECOGNITION entry (prior operator work; not new
+claim). Future entries appended as gaps are noticed.
+Implementation specification deferred to future
+`docs/BI_VOICE_CADENCE_SPEC.md`. Re-test + document the
+prior work before any external citation of the coverage
+claim.
+
+### (Future entries appended here as they are noticed)
+
+---
+
+## §8. What this sitemap is NOT
 
 - **Not a build commitment** — the page tree is the planning
   artefact; pages can be added, removed, restructured before
@@ -1017,7 +1189,7 @@ if the STOE notes are unrecoverable.
 
 ---
 
-## §8. Status
+## §9. Status
 
 PLANNING. v1 single-page sites at both domains are LIVE as of
 2026-05-15. Page-tree + copy-source map filed; iterative-additions
