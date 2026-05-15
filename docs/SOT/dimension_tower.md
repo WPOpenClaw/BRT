@@ -142,6 +142,20 @@ we measure.
 
 (`gap201_dimensional_hierarchy_mtheory.py:360-379`)
 
+### 2.7 The d² = 2ᵈ uniqueness — analytical proof (external) + Gödelian framing (internal)
+
+The identity `d² = 2ᵈ` has exactly two positive-integer solutions: `d = 2` (trivial) and `d = 4` (non-trivial). The framework treats this as foundational (gap133 the Gödelian boundary, gap184 empirical confirmation across 24 probes × 12 dimensions). Two separate proofs apply at different layers:
+
+**(a) Analytical proof — from outside the structure (elementary calculus).** Define `f(d) = 2^d − d²` on `d ∈ ℝ`. Then `f(2) = 0` and `f(4) = 0` (the two integer roots); `f(3) = −1` (the +1 excess that BRT links to QCD colour); `f(5) = 7 > 0`; and `f'(d) = 2^d · ln 2 − 2d > 0` for `d ≥ 5` (since `2^5 · ln 2 ≈ 22 > 10 = 2·5`). By monotonicity from `d=5` onward, `f(d) > 0` for all `d ≥ 5` with the gap growing exponentially. **No positive-integer solution beyond `d=2, d=4` can exist** — the claim is exhaustive, not merely empirically tested up to some d.
+
+**(b) Gödelian framing — from inside the structure (gap133).** The identity `d² = 2^d` is unprovable *from within* d=4 itself, by Gödelian incompleteness applied to the structure. The orchestrator establishes the boundary; the stress test (gap184) provides external empirical confirmation across 24 probes × 12 dimensions, with d=4 scoring 24/24 and the runner-up (d=2) scoring 2/24.
+
+The two proofs are complementary: the identity holds (provably, externally, via elementary calculus on ℝ) **and** its holding cannot be derived self-referentially from inside d=4 (provably, internally, via Gödelian incompleteness). Neither contradicts the other; they cover different proof layers.
+
+**External attribution.** The analytical proof was anchored in the SoT after the 2026-05-15 cross-substrate peer review by Grok (xAI) surfaced it cleanly. The result is standard mathematics; what's new is its explicit anchoring in the SoT alongside the Gödelian framing the framework has always used. Review file: `solace-agent/reference/GROK_DIMENSION_TOWER_REVIEW_2026_05_15.md`.
+
+---
+
 ## 3. Predicted vs measured
 
 | Observable | BRT prediction | Measurement | Source |
