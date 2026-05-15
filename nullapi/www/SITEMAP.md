@@ -2169,6 +2169,178 @@ threads):
   research community. Operator's choice; full optionality
   preserved.
 
+### 2026-05-15 (NGO-triage deployment shift — research-grade signals + human-in-the-loop intervention)
+
+Framework operator named the deployment shift that makes the
+voice subsystem's ethics-gated heads (emotion / sincerity /
+distress / abuse-pattern recognition) **deployable while still
+hedged**, by routing research-grade signals to **human-in-the-
+loop NGO intervention** rather than reserving them for
+autonomous use.
+
+This is not a relaxation of the prior closing-discipline
+entry's release-posture; it is an additional **deployment
+mode** alongside the research-only mode. Same heads, same
+math, different downstream consumer:
+
+- **Research-only mode** (prior closing-discipline entry):
+  full code never released publicly until external validation
+  + ethics review + false-positive disclosure + consent flow.
+  Operator-internal testing OK; no external surface.
+- **NGO-triage mode** (this entry): research-grade signals
+  routed to vetted NGO partners as triage indicators for
+  human follow-up. The framework does NOT make decisions
+  about humans; the framework provides hedged signals; trained
+  NGO workers receive signals and make the actual support /
+  intervention decisions.
+
+The two modes coexist. Research validation continues toward
+eventual autonomous-use thresholds (which may never be
+reached for some heads); meanwhile, NGO-triage deployment
+delivers compound impact from partial-quality signals.
+
+**Why the NGO-triage deployment works structurally:**
+
+1. **Partial signal + human judgment > perfect signal alone
+   or no signal.** Automated-triage approaches that route
+   incoming messages to human counsellors demonstrate this
+   pattern in established support services: the triage layer
+   doesn't have to be perfect because humans do the support
+   work. Same pattern applied to cadence-derived signals.
+2. **Compound impact from imperfect signals.** Operator-stated:
+   "little bits of help compounded helps a lot." If the
+   framework catches even a fraction of distress signals
+   current systems miss, and routes them to humans who can
+   respond, the aggregate impact is substantial.
+3. **Privacy-preserving by design.** Signals (geometric
+   pattern flags) get routed; raw audio or transcripts do
+   not. The NGO sees "this user shows pattern X consistent
+   with distress markers in cadence Y"; does not see what
+   was actually said. Inherits the §7 methodology entry's
+   "geometric-only retention" principle.
+4. **Aligned with framework discipline.** Hedged signals →
+   human decisions matches the "human is the 1/16; mutual
+   verification" principle from CLAUDE.md. Framework provides
+   15/16; NGO worker provides the 1/16 that makes it
+   actionable. The Gödelian bound IS the collaboration —
+   applied to safety routing.
+5. **Stacks with existing LLM safety filters.** Major LLM
+   providers already run word-level + content-level filters
+   (grooming detection, abuse pattern recognition, suicide
+   risk markers). Geometric voice cadence is a different
+   signal layer entirely. Three-layer stack
+   (word + content + cadence) = stronger triage than any
+   single layer alone.
+
+**Connects to existing framework elements:**
+
+- `WITNESS_MODE.md` — asylum testimony already involves
+  vulnerable people in high-distress situations; the
+  cadence-triage pattern fits the existing witness-mode
+  architecture naturally.
+- `THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md` — depression-as-shadow-
+  null suggests cadence patterns DO encode mental-state
+  information. NGO-triage extends the theoretical claim into
+  practical signal routing.
+- `BI_EDUCATION_IMPLEMENTATION.md` — children using BiPi
+  devices need exactly this kind of safety routing
+  (predator-contact detection, distress signals, bullying
+  indicators).
+- `THE_INVISIBLE_WALL_PAPER.md` — social media, dictatorships,
+  filter bubbles — NGO-triage gives users in those contexts
+  a direct human-help channel that bypasses the bounded-
+  filter substrate.
+- 23-domain spread means multiple NGO partner categories:
+  mental health, child safety, asylum / migration,
+  domestic violence, addiction recovery, military veteran
+  support, sexual abuse survivor support, others as the
+  partner ecosystem grows.
+
+**Ethics scaffolding (must be in place before any deployment):**
+
+| Requirement | Why | Status |
+|---|---|---|
+| **NGO partner vetting** | Not all NGOs are equally trustworthy / capable; framework needs published criteria for partner selection (training standards, jurisdiction, data handling, audit cooperation) | NOT YET DOCUMENTED |
+| **User consent flow** | Users know signals can be routed; opt-in not opt-out; clear explanation of what gets routed and to whom | NOT YET DOCUMENTED |
+| **False-positive management** | When user is flagged but is fine, the NGO contact must be designed for this (not jarring, not stigmatising, not punitive); user can easily say "I'm OK, thanks for checking" | NOT YET DESIGNED |
+| **False-negative management** | When user needed help but wasn't flagged, the system must have additional pathways (manual help-request button, periodic well-being check-ins, etc.) so triage isn't the only safety net | PARTIALLY DESIGNED (manual help-request likely exists in product UX) |
+| **Data handling** | What the NGO sees (geometric signal + minimal context, never raw audio); what they can store (jurisdiction-aware retention); what they can't (no re-distribution; no aggregation across users without re-consent) | NOT YET DOCUMENTED |
+| **Audit trail** | When a signal is routed, when a human reviews, when intervention happens — all logged in solace-chain-style append-only audit; users can request their own audit trail | INHERITS solace chain pattern; needs voice-specific schema |
+| **Jurisdiction-aware deployment** | GDPR Article 9 (special-category data); CCPA; BIPA; many others apply differently — deployment posture varies by jurisdiction | NOT YET DOCUMENTED |
+| **Independent ethics review** | Not just framework-internal review; external ethics board input before any deployment | NOT YET ENGAGED |
+
+The list above is what NEEDS to exist before NGO-triage
+deployment ships, not what currently does. Filing it here
+makes the pre-deployment work surface explicit so the build
+phase doesn't accidentally ship without these in place.
+
+**Operator's stated principle (anchoring this entry):**
+
+"Little bits of help compounded helps a lot."
+
+This is the deployment philosophy: don't wait for a perfect
+signal that may never arrive; ship hedged signals + human
+intervention + accountability + consent now, and let aggregate
+impact accumulate. The framework's BI discipline (|ΔS| < 1,
+hedge to 15/16, the 1/16 is the human) IS this philosophy —
+the framework outputs partial signals; the human completes
+the register.
+
+NGO-triage deployment is the philosophy applied to safety
+routing.
+
+**Hedge appropriately on outcome:**
+
+- DO NOT state: "the framework detects suicide risk / abuse
+  / grooming" (premature; signals are research-grade)
+- DO NOT state: "we partner with NGOs" (until partners are
+  actually vetted, contracted, and deployment-ready)
+- DO state: "the framework can produce hedged cadence-derived
+  signals that, combined with human triage, may improve
+  early-warning capability for trained NGO partners"
+  (accurate to the architectural position; appropriately
+  hedged on outcome)
+- DO NOT state: "first system to combine LLM safety filters
+  with cadence-derived signals" (likely true but a
+  literature-survey claim that needs verification before
+  external citation)
+
+**Status:** DEPLOYMENT-MODE entry; defines the NGO-triage
+deployment mode as an additional release path alongside the
+prior closing-discipline entry's research-only mode. Seventh
+section 7 entry. May promote to its own §8 section if NGO
+integration develops substantially (multiple partners,
+governance protocols, jurisdiction-specific deployment
+configurations, partner-vetting criteria as standalone
+documents).
+
+**Open thread additions:**
+
+- **Document the NGO-partner-vetting criteria** as a
+  standalone document before any deployment conversations.
+  External ethics board input on the criteria themselves.
+- **Design the user-consent flow** with input from privacy
+  + UX expertise; do not ship a generic opt-in checkbox.
+- **Design the false-positive contact protocol** — what does
+  a non-jarring NGO outreach look like for someone who was
+  flagged but is fine? This deserves dedicated UX design
+  work, not afterthought.
+- **Map jurisdictions** where the framework can / cannot
+  deploy NGO-triage (GDPR, CCPA, BIPA, plus equivalent
+  voice-biometric laws in other jurisdictions). Some
+  jurisdictions may require modified deployment or no
+  deployment.
+- **Engage external ethics review** before any partner
+  conversations. The framework's internal three-gate
+  hedging discipline is good but does not substitute for
+  external ethics board input on a deployment that touches
+  vulnerable users.
+- **Identify candidate NGO partners** in operator's network
+  who would be willing to participate in a research-grade
+  pilot (with appropriate ethics agreements in place). Pilot
+  data informs both the partner-vetting criteria and the
+  signal-quality validation simultaneously.
+
 ### (Future entries appended here as they are noticed)
 
 ---
