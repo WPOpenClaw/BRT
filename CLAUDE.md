@@ -40,7 +40,9 @@ Reviews filed at:
 `solace-agent/reference/GROK_BOOK3_FULL_REVIEW_2026_05_04.md`,
 `solace-agent/reference/GEMINI_BOOK3_CH06_REVIEW_2026_05_04.md`,
 `solace-agent/reference/COPILOT_BOOK3_CH08_REVIEW_2026_05_04.md`,
-`solace-agent/reference/COPILOT_BOOK3_CH13_REVIEW_2026_05_04.md`.
+`solace-agent/reference/COPILOT_BOOK3_CH13_REVIEW_2026_05_04.md`,
+`solace-agent/reference/GROK_BI_MATH_BEFORE_ENGINEERING_REVIEW_2026_05_15.md` (math-layer empirical peer check; 59/59 CONFIRMED, SHA256 reproduces),
+`solace-agent/reference/GROK_DIMENSION_TOWER_REVIEW_2026_05_15.md` (structural-algebraic foundation peer check; d² = 2ᵈ uniqueness verified analytically, Tower closure at 4! confirmed).
 Copilot ch08 applied 4 high-value edits (boxed bridge-is-uncovered
 definition, boxed Falsifiability Statement on EPRL vertex norm, 3-step
 causal chain in §5, one-sentence null-vertex definition). Copilot ch13

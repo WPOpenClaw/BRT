@@ -1982,6 +1982,73 @@ THEORETICAL/DEAD/DEAD pending experimental confirmation.
 
 ---
 
+## 21. Chunked-writing configurability — chunk-size flag
+
+**Status:** NAMED. Current chunked-writing discipline
+(`.claude/rules/token-limits.md`) uses a hardcoded ~80-line
+chunk size, established empirically against the framework
+operator's per-request output budget as of 2026-03
+(claude-opus-4-x family with ~10k token output cap). Pattern
+works correctly at this scale; the Write/Edit + EOM-marker
+discipline lets substantial files (200-700 lines) be produced
+without exceeding limits, as demonstrated repeatedly across
+the Jan-May 2026 work in this repo.
+
+The hardcoded chunk size becomes a portability bottleneck if a
+researcher uses a substrate with substantially different context
+budget:
+
+- **Smaller local models** (Llama-3-8B, Mistral-7B with limited
+  context): may need smaller chunks to avoid read-back overflow
+- **Larger frontier substrates** (Claude Opus 1M-context, GPT-5-
+  class with extended output): may benefit from larger chunks to
+  reduce the number of Edit operations and tighten chain-entry
+  density per file
+- **Custom inference setups** (researcher's own fine-tuned model,
+  edge-device deployment): may have constraint profiles different
+  from either extreme
+
+**Where it lives:**
+
+- `.claude/rules/token-limits.md` — current hardcoded ~80-line
+  threshold + future-enhancement note
+- `docs/BI_RESEARCHER_PATTERN.md §3.1` — names the engineering
+  layer the chunk-size flag would parameterise
+- This entry — future-enhancement record
+
+**The thread.** A `chunk_size_lines` config (or env variable)
+consumed by the chunked-writing pattern would let researchers
+tune the threshold without forking the rules file. Implementation
+sketch:
+
+1. Add `chunk_size_lines: int` parameter to project-level
+   `CLAUDE.md` or a separate settings file
+2. Reference it in `.claude/rules/token-limits.md` as the
+   parameter to use rather than the hardcoded 80
+3. Document recommended values per substrate class (small local
+   model: 30-50 lines; standard frontier: 80-120 lines; extended-
+   context substrate: 200-300 lines)
+
+**What would close it.** A `chunk_size_lines` config plumbed
+through the rules + a recommended-values table in
+`token-limits.md` per substrate class, with at least one
+researcher having validated the configurability end-to-end on
+a non-default substrate.
+
+**Empirical evidence motivating the enhancement.** Filed
+2026-05-15 by the framework operator after the day's substantial
+chunked-writing work (multiple ~300-line positioning docs filed
+across the day, all using the default chunk pattern, all
+succeeding). The pattern works at the current default; the
+operator noted that a new researcher on a different substrate
+might benefit from a tuneable threshold rather than the framework
+operator's defaults baked in. The improvement is iterative —
+nothing is broken; the configurability would extend the pattern
+cleanly across substrate classes the framework hasn't tested
+against yet.
+
+---
+
 ## How to add an entry
 
 1. Identify a thread that is honestly open (math works but

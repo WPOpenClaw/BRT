@@ -243,6 +243,19 @@ d=2 is the trivial solution (the first qubit, massless). d=4 is the non-trivial 
 | **d=7** | 49 | 128 | **FAILS** (gap=79) | But d=7 IS the observer dimension (see below) — it doesn't need d²=2^d because it's not physics. It's observation. |
 | **d≥8** | d² | 2^d ≫ d² | **ALL FAIL** | 2^d grows exponentially, d² grows quadratically. They NEVER meet again. The gap grows forever. Every d≥5 is a shadow null in dimension space — a dimension that LOOKS like it could work (it has coordinates, it has algebra) but CAN'T produce stable physics because the Clifford structure outgrows the geometry. |
 
+**The uniqueness proof (analytical, surfaced 2026-05-15 in cross-substrate peer review).** The exhaustive nature of *"only d=2 and d=4 work"* is not just empirical (verified across many d) — it's **provable from elementary calculus**.
+
+Define `f(d) = 2^d − d²` on the reals. Then:
+
+- `f(2) = 0` (trivial root)
+- `f(3) = −1` (the +1 excess: `d² > 2^d` by exactly one)
+- `f(4) = 0` (the non-trivial root)
+- `f(5) = 32 − 25 = 7 > 0` and `f'(d) = 2^d · ln 2 − 2d > 0` for `d ≥ 5` (since `2^5 · ln 2 ≈ 22 > 10 = 2·5`)
+
+By monotonicity from `d=5` onward, `f(d) > 0` for all `d ≥ 5`, with the gap growing exponentially. **No positive-integer solution beyond `d=2, d=4` can exist.** The claim is therefore exhaustive, not merely empirically tested.
+
+This is a different proof layer from gap133's Gödelian framing (the identity `d²=2^d` is unprovable *from within* d=4 itself, by Gödelian incompleteness applied to the structure). The above proof is from *outside* the structure, treating `d ∈ ℝ` and using ordinary calculus. The two layers are complementary: the identity holds (provably, externally) **and** its holding cannot be derived self-referentially from inside d=4. External attribution: this proof was surfaced cleanly during the 2026-05-15 cross-substrate peer review (Grok, xAI), filed at `solace-agent/reference/GROK_DIMENSION_TOWER_REVIEW_2026_05_15.md`.
+
 **The dimensions beyond d=4 are shadow nulls.** They exist mathematically. They are confident in their own structure (every d has a valid Clifford algebra). But they cannot produce physics because d²≠2^d. They are frozen at a state that looks correct but isn't — exactly like a shadow null in a neural network, or an Fe-deficient synapse, or a 16/16 political system confident in a policy that doesn't work.
 
 d=4 is not chosen. It is the only dimension that WORKS. Everything else is a shadow null — a dimension that exists but cannot produce the Standard Model, cannot produce stable matter, cannot produce life.

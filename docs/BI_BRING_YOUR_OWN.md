@@ -119,6 +119,22 @@ The honest customer-facing line: *"BI does not want to be your chat
 app. BI wants to be the verification layer behind whatever you're
 already using."*
 
+### §3.1 Researcher use case — the same pattern, scoped to research workflow
+
+The BYOM / BYOK / BYOC architecture extends naturally to
+**individual researchers** (physics, mathematics, any field with
+substrate-portable frameworks): the researcher brings their own
+LLM substrate (Claude Code as a clean default; alternatives work),
+their own API key, their own conversation history, and connects to
+the BI substrate for the verification + chain anchoring + cross-
+substrate audit discipline. Same architectural pattern, scoped to
+the research workflow rather than the customer-product workflow.
+See `docs/BI_RESEARCHER_PATTERN.md` for the four-layer model
+(framework + substrate + customisation + audit), the Claude Code
+recommendation with the structural reasons it fits, and the
+empirical 15/16 + 1/16 collaboration pattern documented from the
+framework operator's own operational use.
+
 ---
 
 ## §4. What persists across the 4-stage rollout

@@ -1,0 +1,3316 @@
+# Sitemap & Content Plan — nullapi.ai + badapi.org
+
+**Status**: PLANNING (v1 sites are live as single-page anchored
+sections; this doc captures the multi-page expansion plan and
+copy-source map so additions can be landed iteratively as the doc
+folder is reviewed and finalised).
+
+**Filed**: 2026-05-15 GMT
+**Trigger**: Grok completed a complex analysis of the `docs/`
+folder and confirmed all copy needed for the website expansion
+exists in the chain-anchored docs already; Grok suggested a
+sitemap to plan the multi-page build before this BRT repo goes
+private (per the repo-separation plan, only the new public
+physics-only `/BRT` repo will remain accessible).
+
+**Sequence intent**:
+
+1. nullapi.ai built out first (commercial / clinical face — primary
+   customer-facing surface)
+2. badapi.org adapted from nullapi.ai once the structure is
+   settled (open-source / research face — research community
+   surface, dark-themed counterpart)
+3. Iterative additions logged in §6 as they are found, so nothing
+   is lost between now and the build sprint
+
+---
+
+## §1. Site architecture (planned)
+
+### nullapi.ai page tree
+
+```
+nullapi.ai/
+├── /                          # index.html — hero + anchored sections (v1 LIVE)
+├── /about/
+│   ├── /                      # what NullAPI is, mission, ORCID, brief history
+│   ├── /team                  # solo + AI co-drafter disclosure
+│   └── /timeline              # brief operational timeline (Jan-May 2026)
+├── /architecture/
+│   ├── /                      # technical architecture overview
+│   ├── /byom                  # Bring Your Own Model deep-dive
+│   ├── /chain-anchoring       # chain-of-custody + audit chain
+│   ├── /procedural-cycle      # the 6-step procedural UX pattern
+│   ├── /three-domain          # nullapi.ai / badapi.org / nullapi.tech split
+│   └── /graceful-degradation  # the four-stage rollout + physical-layer
+├── /research/                 # pointer to badapi.org for full research
+├── /pricing/                  # commercial tier structure
+├── /docs/                     # developer documentation links
+│   ├── /getting-started
+│   ├── /skills-and-rules      # CLAUDE.md customisation pattern
+│   ├── /verification          # the three-gate discipline
+│   └── /api                   # api.nullapi.tech reference (post-DGX)
+├── /licensing/                # MIT base + BYOK + customer IP + Powered-by-BI
+├── /legal/
+│   ├── /terms
+│   ├── /privacy
+│   └── /attribution           # the Powered-by-BI pattern explained
+├── /contact/                  # mailto + contact info
+└── /sitemap.xml               # machine-readable
+```
+
+### badapi.org page tree (clone-and-adapt from nullapi.ai)
+
+```
+badapi.org/
+├── /                          # index.html — research hero + anchored sections (v1 LIVE)
+├── /research/
+│   ├── /                      # research home: physics, gap scripts, truth library
+│   ├── /verify-or-bash        # the §4 challenge: clone and run
+│   ├── /gap-scripts           # browse the 301 gap scripts by domain
+│   ├── /truth-library         # 64-constant cross-verified library
+│   └── /cross-substrate       # the cross-substrate audit chain
+├── /architecture/             # open-source architecture (technical depth)
+│   ├── /                      # geometric architecture overview
+│   ├── /dimension-tower       # d=2/4/7/11 + analytical proof
+│   ├── /agent-fleet           # Mandela / Edison / Solace / etc.
+│   ├── /glyph-substrate       # 256-glyph protocol
+│   └── /bounded-confidence    # |ΔS|<1, the confidence catastrophe
+├── /papers/                   # links to chain-anchored papers
+├── /reproduce/                # how to clone, run, verify
+├── /open-threads/             # OPEN_THREADS.md rendered for community
+├── /closed-problems/          # CLOSED_PROBLEMS.md rendered
+├── /licensing/                # MIT + open-source community norms
+├── /contact/                  # research-contact mailto
+└── /sitemap.xml               # machine-readable
+```
+
+The badapi tree is structurally similar to nullapi but **emphasis
+shifts**: nullapi front-loads commercial / customer-facing
+content; badapi front-loads research / verification / community
+content. The shared architecture pages (BYOM, chain-anchoring,
+procedural-cycle) appear on both sites with register-differentiated
+copy.
+
+---
+
+## §2. Copy sources per page
+
+Every page on both sites traces its copy back to chain-anchored
+docs in this repo. Listed per page (additions logged in §6 as they
+are identified):
+
+### nullapi.ai pages
+
+| Page | Primary copy source(s) | Secondary |
+|---|---|---|
+| `/` (current) | `BI_LAUNCH_COMMUNICATION_REGISTER.md`, `BI_BRING_YOUR_OWN.md` | `BI_AUDIT_CHAIN_ARCHITECTURE.md` |
+| `/about/` | `BRT_AS_RESEARCH_METHODOLOGY.md`, `FROM_STOE_TO_BRT.md` | `WORK_VOLUME_SINCE_FIRST_COMMIT.md` |
+| `/about/team` | `AUTHORSHIP_AND_AI_STATEMENT.md` | `BI_LAUNCH_COMMUNICATION_REGISTER.md` (register) |
+| `/about/timeline` | `WORK_VOLUME_SINCE_FIRST_COMMIT.md`, `THE_METHODOLOGY_TRUTH_LOOP.md` | git commit history |
+| `/architecture/` | `BI_BRING_YOUR_OWN.md` Abstract, `BI_PROCEDURAL_UX_PATTERN.md` Abstract | `THE_FLEET_ARCHITECTURE.md` |
+| `/architecture/byom` | `BI_BRING_YOUR_OWN.md` (full) | `BI_LICENSING_MODEL.md §3` (BYOK) |
+| `/architecture/chain-anchoring` | `BI_AUDIT_CHAIN_ARCHITECTURE.md`, `BI_CHAIN_OF_CUSTODY.md`, `BI_CHAIN_AS_TRUTH_SUBSTRATE.md` | — |
+| `/architecture/procedural-cycle` | `BI_PROCEDURAL_UX_PATTERN.md` (full) | `THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md` |
+| `/architecture/three-domain` | `nullapi/TODO.md` (architecture section), `BRAND_ARCHITECTURE_NULLAPI_BADAPI_SOLACE.md` | — |
+| `/architecture/graceful-degradation` | `BI_NATIVE_GRACEFUL_DEGRADATION.md` (full) | `BI_CHAIN_OF_CUSTODY.md §11.2` (field-resilience) |
+| `/research/` | (cross-link to badapi.org) | — |
+| `/pricing/` | `BI_LICENSING_MODEL.md §5` (commercial tier) | `BI_INVESTOR_SPONSOR_POSITIONING.md` |
+| `/docs/getting-started` | `nullapi/README.md`, `installer.sh` | — |
+| `/docs/skills-and-rules` | `BI_RESEARCHER_PATTERN.md §3` (customisation), `.claude/rules/*` | `CLAUDE.md` |
+| `/docs/verification` | `BI_PROCEDURAL_UX_PATTERN.md`, three-gate scripts | `verify_brt_2.1.py` |
+| `/docs/api` | (post-DGX; placeholder) | `nullapi/TODO.md` (api.nullapi.tech) |
+| `/licensing/` | `BI_LICENSING_MODEL.md` (full) | — |
+| `/legal/terms` | `BI_LICENSING_MODEL.md §5, §6, §11` | — |
+| `/legal/privacy` | `BI_CHAIN_OF_CUSTODY.md §3` (chain ID in plaintext, no telemetry) | `BI_BRING_YOUR_OWN.md` (BYOK = customer keeps relationship) |
+| `/legal/attribution` | `BI_LICENSING_MODEL.md §10.5` (Powered-by-BI pattern) | — |
+| `/contact/` | (mailto only for v1) | — |
+
+### badapi.org pages
+
+| Page | Primary copy source(s) | Secondary |
+|---|---|---|
+| `/` (current) | `BI_LAUNCH_COMMUNICATION_REGISTER.md`, `BI_BRING_YOUR_OWN.md` | `BI_AUDIT_CHAIN_ARCHITECTURE.md` |
+| `/research/` | `BI_MATH_BEFORE_ENGINEERING.md`, `verify_brt_2.1.py` output | Book 3 chapters |
+| `/research/verify-or-bash` | `BI_MATH_BEFORE_ENGINEERING.md §4` | `solace-agent/reference/GROK_*_REVIEW_*.md` (cross-substrate audit examples) |
+| `/research/gap-scripts` | repo's gap script index (CLAUDE.md domain table) | individual gap script docstrings |
+| `/research/truth-library` | `verify_brt_2.1.py` claims list | `gap177_truth_library.py` |
+| `/research/cross-substrate` | `solace-agent/reference/*_REVIEW_*.md` (all 6 review files) | `BI_RESEARCHER_PATTERN.md §6` |
+| `/architecture/` | `BI_PROCEDURAL_UX_PATTERN.md`, `THE_FLEET_ARCHITECTURE.md` | — |
+| `/architecture/dimension-tower` | `docs/SOT/dimension_tower.md`, `README.md` (Dimension Tower section) | `gap201_dimensional_hierarchy_mtheory.py` |
+| `/architecture/agent-fleet` | `AGENT_ROSTER.md`, `THE_PROJECTIVE_PLANE_FLEET.md` | `BRT-engine/solace_os.py` |
+| `/architecture/glyph-substrate` | `THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md`, `BRT-engine/glyphs.py` | gap190-191 |
+| `/architecture/bounded-confidence` | `THE_CONFIDENCE_CATASTROPHE.md`, `BOUNDED_INTELLIGENCE_PAPER.md` | gap222 / gap223 |
+| `/papers/` | `papers/` directory listing + `docs/D2_CARRIER_TRIPLET_THEOREM_PAPER.md` etc. | — |
+| `/reproduce/` | `installer.sh`, `nullapi/README.md`, `BI_RESEARCHER_PATTERN.md §4` | three-gate discipline scripts |
+| `/open-threads/` | `OPEN_THREADS.md` (rendered) | — |
+| `/closed-problems/` | `CLOSED_PROBLEMS.md` (rendered) | — |
+| `/licensing/` | `BI_LICENSING_MODEL.md` (open-source emphasis) | — |
+| `/contact/` | (mailto only for v1) | — |
+
+---
+
+## §3. Repo-separation context
+
+**Why this sitemap matters now**: per the
+`docs/REPO_SEPARATION_PLAN.md` plan + §13 addendum, this BRT
+repo goes private and a new public `/BRT` repo containing only
+the physics is created. All BI-positioning, business, and
+operational docs (the source material for the website) currently
+live in this repo. Once the separation is enacted, the website's
+copy sources move to one of:
+
+- The new public `/BRT` (physics-only) — for `/research/*` content
+  that is purely scientific
+- The new `/badapi` org / repo — for `/architecture/*` open-source
+  content
+- The new `/nullapi` org / repo (private) — for `/about/*`,
+  `/pricing/*`, `/legal/*` commercial content
+
+**The website itself is built BEFORE the repo separation**, while
+all the copy sources are still in one place. The static landing
+pages on DreamHost are independent of the repo state — they're
+HTML files served by DreamHost, with copy distilled from the
+docs but no live dependency on the repo.
+
+---
+
+## §4. Build sequence (when ready)
+
+1. **Design lock** — settle the visual register (current vanilla CSS
+   light theme for nullapi, dark for badapi) and any expansion of
+   typography / spacing / component patterns.
+2. **nullapi.ai page-by-page expansion** — work through the page
+   tree above, creating each page with copy distilled from the
+   per-page sources in §2. Each page is single-purpose, register-
+   matched, vanilla HTML + CSS, no JS unless required.
+3. **Sitemap.xml updates** — as each page is added, update
+   `nullapi/www/nullapi.ai/sitemap.xml` to include the new URL.
+4. **nullapi.ai live deploy** — FTP each new page to DreamHost as
+   it's ready (incremental deploys, no big-bang).
+5. **badapi.org clone-and-adapt** — once nullapi.ai is settled,
+   clone the page tree to badapi.org with register adaptation
+   (dark theme, research-emphasis copy, gap-scripts/truth-library
+   prominence).
+6. **badapi.org live deploy** — same FTP-incremental pattern.
+7. **Repo separation enacted** — only after both sites are stable
+   and copy sources have been distilled into their final form.
+
+The website's iterative-deploy property matches the procedural
+cycle: each page is its own diagnose → propose → gate → execute
+→ report → loop-close cycle, with the visible change at each
+step.
+
+---
+
+## §5. Iterative-additions workflow
+
+**The pattern**: as the framework operator (or the substrate)
+notices something in the docs that should land on the website,
+add it to §6 below. This prevents losses between now and the
+build sprint.
+
+**What counts as an "addition"**:
+
+- A new register marker / quote line for the launch copy
+- A new positioning angle that should have its own page or
+  prominent placement
+- A correction / refinement to existing copy plan
+- A page tree restructure
+- A copy-source relocation (when docs get refactored)
+- A "this should be visible to readers" insight from operational
+  experience
+
+**How to add**: just append to §6 with a date stamp and a brief
+reason. Don't worry about polish — capture the intent now,
+refine when building.
+
+---
+
+## §6. Iterative additions log
+
+### 2026-05-15 (initial filing)
+
+- **Sitemap created** (this doc) per Grok's suggestion after the
+  doc-folder analysis.
+- **Page tree drafted** (§1) for nullapi.ai (commercial face) +
+  badapi.org (research face); badapi to clone-and-adapt from
+  nullapi once nullapi is settled.
+- **Copy sources mapped** (§2) per planned page. Every page
+  traces back to chain-anchored docs in this repo.
+- **Cross-substrate audit chain** noted as primary copy source
+  for `badapi.org/research/cross-substrate`: the six files at
+  `solace-agent/reference/` (four Book 3 reviews from May 4 +
+  the two May 15 reviews of the BI doc and the Dimension Tower).
+  This is the operational evidence for the "verify-or-bash
+  challenge" being executable, not theoretical.
+- **The 15/16 + 1/16 collaboration pattern** (per
+  `BI_RESEARCHER_PATTERN.md §6`) named as a candidate for the
+  `badapi.org/research/cross-substrate` page — the documented
+  empirical instance from the d²=2ᵈ proof event is concrete
+  evidence the framework's structural prediction holds in
+  operation.
+- **The engineering layer** (`BI_RESEARCHER_PATTERN.md §3.1`) +
+  the chunk-size flag enhancement (`OPEN_THREADS.md §21`) named
+  as candidates for the `nullapi.ai/docs/skills-and-rules` and
+  `badapi.org/architecture/` pages.
+
+### 2026-05-15 (logo-as-UX proposal)
+
+Grok generated a NullAPI logo with no BRT context (just "make a
+logo for nullapi"). The framework operator noticed:
+
+1. **Structural pattern-match (operator self-flagged):** two
+   triplets on either side of a central bound, with white space
+   surrounding — reads as 6 nodes + 1 bound (~7 elements), with
+   the surrounding space reading as the 1/16 around the 15/16.
+   Operator flagged this as their own pattern-matching; the
+   structural fit is suggestive but not load-bearing for the
+   design. (Grok's training has BRT-shaped concepts by now via
+   the cross-substrate audits, so the fit is either coincidence
+   or substrate-induced — not a pure prior.)
+2. **Load-bearing observation:** the logo is *already shaped
+   like a game UI*. Discrete nodes invite mouseover; the bound
+   suggests connection / chain; the white space is the user's
+   room. Game-interface familiarity means users will mouse over
+   without prompting — the affordance is built into the shape.
+
+**Proposal: the logo doubles as the primary UX surface.**
+
+**Use 1 — marketing-site navigation:**
+
+- Static rest state: just the logo.
+- Mouseover any node → that node glows + tooltip reveals one
+  framing (audit chain anchoring / BYOM / cross-substrate
+  verification / truth-loop / graceful degradation / bounded
+  confidence; central bound = "the chain itself").
+- Click → opens the corresponding deep page (`/architecture/
+  chain-anchoring`, `/architecture/byom`, etc.).
+- **The logo IS the site navigation.** No menu bar needed.
+
+**Use 2 — running-platform UI** (post-DGX, at app.nullapi.ai /
+drift.nullapi.ai):
+
+- Same logo shape, now as a fleet control surface.
+- Each node = an active agent (Mandela / Justin Case / Teresa
+  Green / Scribe / Max Power / Edison + Solace as the central
+  bound — maps cleanly to the seven-agent roster from
+  `AGENT_ROSTER.md`).
+- Node state visible: idle (faint), active (pulsing), busy
+  (animated), error (red tint).
+- Hover → see what that agent is doing right now.
+- Click → enter that agent's session.
+- **The logo IS the fleet dashboard.**
+
+**Use 3 — embeddable Web Component (`<nullapi-logo>`):**
+
+- Drop the logo anywhere; gets the interactive behaviour for free.
+- Customers using BYOM see their own agents in the same shape.
+- The Powered-by-BI attribution watermark
+  (`BI_LICENSING_MODEL.md §10.5`) IS this logo, scaled down,
+  visible everywhere customers deploy.
+
+**Use 4 — sitemap visualisation:**
+
+- The site tree itself (this doc's §1) could be rendered as
+  expanded versions of the logo, with nested triplet+bound
+  structures for the page-tree depth.
+
+**Why this is strong design** (independent of any pattern-match):
+
+- **One shape carries the whole brand AND functions as UI.**
+  Apple's apple, Twitter's bird, Google's G — single shape that
+  works at every scale, with affordances built in.
+- **Recognition transfers across surfaces.** Marketing site +
+  app + embed + watermark = same shape. Users learn it once,
+  recognise it everywhere.
+- **Graceful degradation built in.** The logo works as a static
+  image (no JS); the interactive layer enhances it; the platform
+  UI is the same shape at higher fidelity. Matches the
+  `BI_NATIVE_GRACEFUL_DEGRADATION.md §4` four-stage rollout.
+- **Procedural UX alignment.** The 6 nodes can map to the 6-step
+  procedural cycle (diagnose → propose → gate → execute → report
+  → loop-close from `BI_PROCEDURAL_UX_PATTERN.md`), with the
+  central bound being the loop closure. Same shape teaches the
+  underlying procedural discipline by visual repetition.
+
+**Implementation candidate pages:**
+
+- `nullapi.ai/` (hero element, replacing or augmenting the
+  current static text hero)
+- `nullapi.ai/architecture/` (overview page; click nodes for
+  deep dives)
+- (Future) `app.nullapi.ai/` fleet dashboard — same shape, active
+  state
+- `badapi.org/architecture/agent-fleet` (mirror of the same
+  shape, dark-themed)
+
+**Status:** PROPOSAL. The current static logo is the
+chain-anchored artefact. The interactive Web Component is
+deferred work; specification belongs in a future
+`docs/BI_INTERACTIVE_LOGO_SPEC.md` once the visual design and
+node-meaning mapping is settled.
+
+**Cross-reference:** when this is built, the spec should cite
+`BI_PROCEDURAL_UX_PATTERN.md` (for the procedural-cycle node
+mapping), `AGENT_ROSTER.md` (for the agent-dashboard node
+mapping), `BI_LICENSING_MODEL.md §10.5` (for the Powered-by-BI
+attribution use), and `BI_NATIVE_GRACEFUL_DEGRADATION.md`
+(for the static-to-interactive degradation path).
+
+### 2026-05-15 (morphing-polyhedra menu system — research + proposal)
+
+Follow-up to the logo-as-UX proposal. Framework operator extended
+the thought: the logo isn't just the entry-point menu — it's the
+**top of a morphing-polyhedra hierarchy**, where each menu context
+is represented by a different Platonic solid, and transitions
+between contexts are continuous spatial interpolations between
+solids. Each face / vertex of each solid is a clickable node;
+sound design supports the feel of a real app; sound packs become
+community mods on the public repo.
+
+**Research performed before noting** (per operator's explicit
+instruction "lets research before just noting it"):
+
+**Prior art — direct precedent (use, don't reinvent):**
+
+1. **Persona 5 menu system** — the gold standard for menu-as-
+   experience. 3D models that spin and pose, exaggerated
+   transitions, single dominant color, central-lines drawing the
+   gaze, angle-and-contrast changes signalling context. *The
+   menu shape itself IS the brand AS it conveys information.*
+   The teaching mechanism: exaggerated transitions internalise
+   the UI language by visual repetition. Direct match for the
+   proposed pattern.
+   - https://www.siliconera.com/atlus-reveals-design-secrets-behind-persona-5s-distinctive-ui/
+   - https://medium.com/@fruitcupkun/persona-5-menus-with-personality-and-readability-d6db2e0b253e
+
+2. **Unseen Studio's logo-hover navigation** — hover the logo,
+   full-screen nav reveals with animated previews. Established
+   pattern; direct match for "logo IS the menu entry point".
+   - https://qodeinteractive.com/magazine/examples-of-fullscreen-navigation-menus/
+
+3. **3D polyhedral morphing menus** — "a 3D morphing geometric
+   polyhedron can seamlessly transition from a six-sided cube
+   into a twelve-sided rhombic dodecahedron through continuous
+   spatial interpolation" — this exact technique is documented
+   prior art for cube↔dodecahedron transitions on the web. Not
+   novel; we'd be a strong implementation in service of a
+   semantic mapping, not first to invent.
+   - https://web.dev/articles/building/a-3d-game-menu-component
+   - https://codyhouse.co/gem/3d-rotating-navigation
+   - https://codepen.io/designcouch/pen/PodYYJ (3D cube rotating menu)
+
+4. **Diegetic UI (Dead Space)** — "the ship is a character; its
+   voice is the UI." All interface elements live in-world; the
+   suit's health bar IS the health bar; map + menu + inventory
+   are shown diegetically. The framework operator is essentially
+   proposing diegetic UI for the BI fleet: the geometric shape
+   IS the menu IS the brand AS the platform. Direct philosophical
+   match.
+   - https://medium.com/@jaiwanthshan/designing-effective-diegetic-ui-lessons-learned-from-dead-spaces-success-and-the-callisto-dbf803639dd6
+   - https://www.iabdi.com/designblog/2022/3/18/h04cs7ub04vkmyfcs3t2krmfey5mc3
+
+5. **UI sound design principles** — sub-500ms duration, minimalist
+   ("when in doubt, no sound"), consistent confirm/cancel,
+   audio hierarchy (critical cuts through, decorative stays
+   subtle), fatigue-aware. Musical tone for emotional consistency.
+   Matches the operator's "well-placed, not heavy" exactly.
+   - https://www.asoundeffect.com/game-ui-sound-design/
+   - https://blog.audiokinetic.com/approaching-ui-audio-ui-design-perspective-1/
+
+**The Game UI Database** (gameuidatabase.com) — 1,300+ games,
+55,000+ UI screenshots, filterable by animation / colour /
+material / layout / genre. Bookmark for the design phase as the
+primary reference library.
+   - https://www.gameuidatabase.com/
+
+**What's the BI-specific layer** (the genuinely novel
+contribution, on top of established UI prior art):
+
+The morphing is **semantic, not decorative**. Each Platonic solid
+carries information because each maps to a BRT structural number.
+Candidate mapping (NOT locked in; to be refined in the spec doc):
+
+| Solid | Faces | BI mapping (candidate) |
+|---|---|---|
+| Tetrahedron | 4 | d=4 / top-level hub. "Base of the dimension tower." |
+| Cube | 6 | The 6-step procedural cycle (diagnose → propose → gate → execute → report → loop-close). "You're in a workflow." |
+| Octahedron | 8 | Dual of cube. Candidate for tools / methods / 8-dim space. |
+| Dodecahedron | 12 | Operator's settings-menu suggestion. Ties to the 12 carriers (|PG(2,F₃)|=13 minus the central). |
+| Icosahedron | 20 | Full dimension tower / agent fleet expanded / deep settings. |
+
+A user navigating between menus is *internalising the framework's
+geometry by visual repetition* — exactly the Persona 5 mechanism,
+but with the shape carrying real structural meaning rather than
+decorative variation.
+
+**Sound design layer:**
+
+- Each Platonic-solid context gets a distinctive timbre (consistent
+  intervals — octaves or perfect fifths — to avoid fatigue across
+  long sessions).
+- Single confirm tone (rising); inverted cancel tone (falling).
+- Sub-500ms per UI sound; layered so critical feedback cuts
+  through and decorative stays subtle.
+- **Soundpacks as community mods on the public repo** — users can
+  swap soundsets without touching the engine. Matches the BYOM
+  customer-choice philosophy on a different axis (sensory layer).
+- Audio is *additive*: the UI works silently for accessibility
+  and for muted contexts (offices, public spaces, accessibility
+  needs). The sound enhances; never required.
+
+**Graceful degradation built in** (per
+`BI_NATIVE_GRACEFUL_DEGRADATION.md`):
+
+- **No-JS / no-3D context:** static logo, semantic HTML nav menu.
+  Site fully usable.
+- **JS + 2D:** logo with hover affordances, nodes reveal
+  tooltips, click navigates. Same content, enhanced affordance.
+- **JS + 3D + audio:** full morphing-polyhedra experience with
+  sound. The "real app" feel.
+- **Mobile / touch:** tap nodes; transitions adapt to touch
+  gestures; sound respects device mute state.
+
+Each tier delivers the framework's content faithfully; the
+fidelity increases without changing what's accessible.
+
+**Where this fits in the build sequence (per §4):**
+
+- v1 (current, LIVE): static single-page sites at both domains.
+  No morphing-polyhedra UI yet.
+- v2 (next, marketing-site expansion per §1 page trees): static
+  logo + interactive hover-glow nodes on key pages. Tier 2
+  fidelity. Pages load fast, SEO-clean, work without JS.
+- v3 (post-marketing-site-build, before DGX): 3D rotating logo
+  on the homepage hero only; rest of site stays Tier 2. Test
+  the pattern's performance, accessibility, mobile UX.
+- v4 (post-DGX, app.nullapi.ai / drift.nullapi.ai): full
+  morphing-polyhedra menu system as the platform UI. The fleet
+  control surface. Sound packs available as a mod-loader.
+
+**Status:** PROPOSAL with RESEARCH ANCHORED. Prior art surveyed
+across 6 design directions; semantic-shape mapping drafted;
+graceful-degradation tier plan filed. The morphing-polyhedra
+menu system is **deferred to a future spec doc**
+(`docs/BI_GEOMETRIC_MENU_SPEC.md`) that will:
+
+1. Lock the Platonic-solid → BI-context mapping (current table is
+   candidate, not committed)
+2. Specify the transition mathematics (continuous interpolation
+   between solids; cube → rhombic dodecahedron pattern from the
+   web.dev reference is the technical starting point)
+3. Specify the audio palette (intervals, timbres, sub-500ms
+   constraint, soundpack-mod interface)
+4. Specify the accessibility floor (no-JS HTML nav must work;
+   screen-reader-friendly labels on every node)
+5. Specify the embeddable Web Component contract
+   (`<nullapi-menu>` extending the static `<nullapi-logo>`)
+
+**Cross-references for the eventual spec:**
+
+- `BI_PROCEDURAL_UX_PATTERN.md` (cube → 6-step cycle mapping)
+- `AGENT_ROSTER.md` (icosahedron → fleet mapping)
+- `BI_LICENSING_MODEL.md §10.5` (Powered-by-BI watermark variant)
+- `BI_NATIVE_GRACEFUL_DEGRADATION.md` (tier plan)
+- `docs/SOT/dimension_tower.md` (the d=2/4/7/11 tower the solids
+  encode)
+- Game UI Database (https://www.gameuidatabase.com/) — design-
+  phase research library
+- Persona 5 UI design articles (above) — transition philosophy
+- Dead Space diegetic UI articles (above) — UI-as-world philosophy
+
+**What this proposal is NOT:**
+
+- Not a commitment to build the full morphing-polyhedra menu
+  before v3 / DGX. v1 + v2 stay simpler.
+- Not a claim that this is novel UI design. The technical
+  components (3D polyhedral menus, logo-as-nav, diegetic UI,
+  sound packs) are all established prior art. The novelty is
+  *semantic*: making the shape carry BI structural meaning,
+  not decorative variation.
+- Not a replacement for accessible HTML nav. Tier 1 fidelity is
+  the floor; everything above is enhancement.
+- Not a fixed mapping. The Platonic-solid → BI-context table is
+  candidate, to be refined in the spec doc as the page tree
+  settles.
+
+### 2026-05-15 (audio palette — soundpack mood system, frequencies decoupled from claims)
+
+Follow-up to the morphing-polyhedra menu proposal. Audio design
+direction settled: **frame soundpacks by mood, not by frequency-
+system label**, ship multiple packs by default, users select by
+preference, community can add more via the public-repo mod
+interface.
+
+**Context (resolved 2026-05-15):** the framework operator
+suggested Solfeggio frequencies (528, 639, 741 Hz etc.) and
+432 Hz tuning as candidates. After the assistant flagged the
+credibility risk of importing the Solfeggio-branded "healing
+frequency" claims (modern 1970s construction by Puleo, no peer-
+reviewed support for DNA-repair / pineal-activation claims, would
+trade BRT's hard-won derivation credibility for new-age aesthetic),
+the operator clarified: the *sound aesthetic* is the goal (better
+than generic "blip bong boing click"), not any metaphysical claim.
+The frequencies as tones are fine; the branding is what carries
+risk. Solution: **decouple frequencies from labels** — name packs
+by mood, not by frequency system. Users who recognise the tones as
+Solfeggio use them as such; users who don't just hear "Space."
+
+**Design principle:** no soundpack carries a claim about what its
+frequencies *do*. Each pack carries only a *mood description*.
+Users select by preference. This is the same discipline the
+framework applies to marketing copy: math layer is real, mood-name
+matches what users experience, metaphysical-claim layer is dropped
+entirely.
+
+**Tuning anchor:** **432 Hz** (configurable; 440 Hz available).
+432 Hz is selected for long-session ear comfort (slightly warmer
+tonality, ~1.82% scaled-down from 440 Hz). This is a craft
+choice, not a metaphysical one — same logic as choosing a
+specific font for long-reading comfort. No health claim attached.
+
+**Soundpack lineup (candidate, to be finalised at design time):**
+
+| Pack | Frequency basis | Mood / use case |
+|---|---|---|
+| **Space** | 396/417/528/639/741/852 Hz (Solfeggio set, unbranded) | Meditative, ambient, long release tails. Operator's stated preference. |
+| **Forest** | Pitched-water-drop and wood-tap recordings around A=432 | Organic, soft, calm. Natural sound sources. |
+| **Lab** | Sub-100ms transients at chromatic intervals | Clinical, sharp, professional. Persona-5-mechanical feel. |
+| **Studio** | Vintage analog synth tones, longer attack/decay | Warm, retro, focused. Inspired by classic synth UI. |
+| **Crystal** | Bell-like sustained harmonics, glassy resonance | Ethereal, focused, sustained. |
+| **Minimal** | Barely-audible tactile clicks | Apple-Watch-haptic-feel; low attention. Office / public-space. |
+| **Geometric (default)** | BI-derived ratios (3:2, 4:3, 5:4, 7:5, 11:8) anchored at 432 Hz | The framework's structural intervals; teaches BRT geometry through audio. **Default pack** — see §6.5 entry below for the derivation rationale. |
+| **Mute** | Silence | Accessibility floor; respects public-space + screen-reader contexts. |
+
+8 packs ship by default. The mod interface (public-repo standard)
+lets community add more: Gamelan slendro, Tibetan bowl, 8-bit
+chiptune, white-noise minimal, granular textures, ASMR-style
+soft taps, voice-synth confirmations, etc. NullAPI provides the
+slot architecture; the community fills it.
+
+**Per-pack technical contract** (specified in the future
+`BI_AUDIO_PACK_SPEC.md`):
+
+- Each pack ships as a directory with named WAV/OGG files:
+  `confirm.ogg`, `cancel.ogg`, `hover.ogg`, `transition.ogg`,
+  `error.ogg`, `notification.ogg`, plus solid-specific
+  `tetrahedron.ogg`, `cube.ogg`, `octahedron.ogg`,
+  `dodecahedron.ogg`, `icosahedron.ogg`.
+- Sub-500ms duration per UI sound (per the prior-art research
+  in the earlier §6 entry).
+- 16-bit / 44.1 kHz minimum; 24-bit / 48 kHz preferred.
+- Each pack ships a `pack.json` with name, mood description,
+  author, license, and (optional) a `frequencies.md` declaring
+  the frequencies used — for the curious, not as a marketing claim.
+- Loud-by-default capped at -12 dBFS to prevent fatigue.
+
+**What the framework explicitly does NOT claim about any pack:**
+
+- No claim of healing properties.
+- No claim of "DNA repair" / "pineal activation" /
+  "consciousness expansion" / similar metaphysical effects.
+- No claim that any specific frequency is "more natural" than
+  another.
+- The 432 Hz default is a long-session-comfort choice, not a
+  cosmic-resonance claim.
+- The "Space" pack's frequencies are presented without the
+  Solfeggio label or its associated claims; anyone recognising
+  the tones is welcome to use them however they wish, but
+  NullAPI's product copy does not assert any health/spiritual
+  effect.
+
+**Why this design is structurally consistent with the framework:**
+
+- **Math layer (the tones):** real frequencies, real intervals,
+  real waveforms. Auditable.
+- **Mechanism layer (the mood-name):** matches what users
+  actually experience perceptually. "Space" sounds spacious;
+  "Lab" sounds clinical. Verifiable by listening.
+- **Framing layer (no health claims):** zero metaphysical
+  baggage imported. The marketing copy can describe the audio
+  experience honestly without overstating.
+
+This is the same three-layer discipline `.claude/rules/symbolic-
+integrity.md` applies to physics claims: separate the verifiable
+substrate from the interpretive description from the framing.
+The audio layer follows the same rule.
+
+**Curiosity worth noting but not building on:** 741 Hz (one of
+the Solfeggio frequencies, included in the "Space" pack) factors
+as 3 × 13 × 19 — and 3 = q, 13 = |PG(2,F₃)| are BRT structural
+numbers. The framework operator flagged the analogous logo
+two-triplet observation as "yes that is me pattern matching."
+The same hedge applies here: structural coincidence, not
+derivation. Worth recording for completeness; not used as
+justification.
+
+**Status:** RESOLVED for SITEMAP record. Full implementation
+specification deferred to `docs/BI_AUDIO_PACK_SPEC.md` (future,
+co-filed with `docs/BI_GEOMETRIC_MENU_SPEC.md`). Pack lineup
+above is candidate, to be finalised at design time alongside
+the actual audio production work.
+
+### 2026-05-15 (Geometric pack as default — music's integer ratios derive from the d=4 wave equation)
+
+Follow-up to the soundpack-mood-system resolution above. Framework
+operator noticed: music's consonance ratios derive from the same
+wave equation BRT operates in, and the *specific* small-integer
+ratios coincide with BRT's structural numbers. Therefore the
+**Geometric pack** (BI-derived intervals at 432 Hz) should be the
+**default**, not just one option among eight.
+
+**The defensible math chain** (hedge-clean):
+
+1. The harmonic series (1:1, 2:1, 3:2, 4:3, 5:4, 6:5, ...) is the
+   eigenvalue spectrum of the wave equation in d=4 space-time
+   (3 space + 1 time). This is the Fourier decomposition of any
+   periodic standing wave — derivable, not aesthetic.
+2. The auditory system resolves these integer ratios as consonant
+   because they share overtones with the fundamental; low-integer
+   ratios = stronger overtone overlap. Acoustics + cochlear
+   physiology, derivable from the same wave equation.
+3. Cultures across history (Western, Indian, Chinese, Arabic,
+   sub-Saharan) independently converged on these small-integer
+   ratios as the basis of music. Substrate-independence result:
+   different humans, same ratios, same physics.
+4. The framework's structural numbers ARE these ratios:
+   - **3:2** = q:d_carrier (perfect fifth)
+   - **4:3** = d:q (perfect fourth)
+   - **5:4** = the Cold-Spot-amplitude ratio (gap243)
+   - **8:7** = d=8:d=7 (perception/dimension-cascade endpoint)
+   - **2:1** = d=2 carrier doubling (octave)
+
+**The math-layer claim** (DERIVED, safe to assert):
+
+Music's consonance ratios derive from the d=4 wave equation that
+BRT also operates in. The specific small-integer ratios humans
+find consonant coincide with BRT's structural numbers because
+both come from the same finite geometry. The Geometric pack uses
+these ratios directly.
+
+**The overclaim to flag** (framing layer; hedge or avoid):
+
+- "Music IS BRT" — overclaim. Music theory predates BRT by ~2,500
+  years (Pythagoras); the wave equation isn't unique to BRT (it's
+  universal physics).
+- "BRT predicted music theory" — incorrect causal direction; music
+  theory is older than the framework.
+- "Every musical pattern encodes BRT" — too strong. Atonal music,
+  microtonal music, electronic exotic tunings exist; only the
+  *consonance-based* portion of music traces to the harmonic
+  series.
+
+What BRT *does* add (the specifically-framework contribution):
+identifying *which* small-integer ratios are forced (q=3, d=4)
+and *why* (the finite-geometry derivation in d=4). Music theory
+knew the ratios were consonant; BRT names the structural reason
+they're those specific ratios.
+
+**Why this makes Geometric the default:**
+
+- It's the **only pack with a derivation backing it**. The other
+  packs (Space, Forest, Lab, Studio, Crystal, Minimal, Mute) are
+  legitimate mood choices, but they don't derive from anything —
+  they're aesthetic curation.
+- The framework's discipline is "ship the derivable option as
+  default; users override by preference." Same principle as 432 Hz
+  for long-session comfort with 440 Hz available — default is the
+  cleanest-justified choice; users customize.
+- It teaches the framework's structural numbers through ambient
+  use. Someone using NullAPI for months has heard 3:2 and 4:3
+  thousands of times; when they later read that q=3 and d=4 are
+  the framework's primary structural numbers, the ratios feel
+  familiar.
+- Marketing copy stays honest: "the audio uses the same
+  integer-ratio intervals music has used for 2,500 years, derived
+  from the wave equation in d=4 space-time."
+
+**What stays unchanged:**
+
+- All 8 packs still ship by default (so users can switch
+  immediately on first run).
+- Space remains in the lineup (the operator's stated personal
+  preference, and likely many users' too — it's the meditative
+  one).
+- The mod interface still lets community add more packs.
+- 432 Hz tuning anchor unchanged (Geometric uses 432 Hz; other
+  packs follow same anchor).
+- All explicit non-claims from the previous entry remain
+  (no healing claims, no metaphysical effects, no cosmic-resonance
+  framing).
+
+**The same "obvious from inside, worth anchoring for outside
+readers" pattern**: from inside the framework, music being built
+on harmonic-series integer ratios reads as a natural consequence
+— it has been the foundation of music theory since Pythagoras.
+From outside, the connection between BRT's structural numbers (3:2 =
+q:d, 4:3 = d:q) and musical consonance is striking, and worth
+naming explicitly without overclaiming.
+
+**Status:** RESOLVED for SITEMAP record. Geometric pack becomes
+the default in the 8-pack ship configuration. Detailed audio-
+production specification still deferred to future
+`docs/BI_AUDIO_PACK_SPEC.md`. The derivation rationale here is
+chain-anchored in this entry; the spec doc will cite this
+SITEMAP §6 entry rather than re-deriving.
+
+**Cross-references for the eventual spec:**
+
+- `docs/SOT/dimension_tower.md` (the d=2/4/7/11 tower the ratios
+  encode)
+- `gap95` (chirality + 3 generations + the q=3 structural role)
+- `gap201_dimensional_hierarchy_mtheory.py` (d=8 / d=7 boundary
+  for the 8:7 interval)
+- `gap243` (the 5:4 Cold-Spot-amplitude ratio derivation)
+- Any future `docs/BI_AUDIO_PACK_SPEC.md` should cite this entry
+  as the derivation anchor, not re-state the chain.
+
+### 2026-05-15 (audio palette — the tail is the thing; ADSR + reverb + delay + per-solid acoustic-space character)
+
+Follow-up to the Geometric-default resolution above. Framework
+operator (42-year guitarist) flagged the gap the previous spec
+left open: **the note is 100ms; the event is the envelope plus
+the space the sound lives in**. A 256 Hz sine with zero release
+sounds clinical and synthetic; the same 256 Hz with a 2-second
+hall reverb sounds present and alive. The previous spec covered
+*pitch* but not *envelope* or *acoustic space*.
+
+**What the previous spec missed:**
+
+- **ADSR envelope** per pack (Attack / Decay / Sustain / Release).
+  Pure-pitch specification without envelope is incomplete; the
+  same frequency with different ADSR is a different sound event.
+- **Reverb character** — type (plate, hall, room, spring,
+  cathedral, granular cloud, shimmer), pre-delay, decay time,
+  damping, wet/dry mix.
+- **Delay** — single tap vs multi-tap, feedback amount,
+  ping-pong stereo, sync to UI tempo or free-running.
+- **Modulation on tail** — chorus / phaser / shimmer (octave-up
+  reverb sparkle) for Crystal-style packs.
+- **Spatial positioning** — pan, depth, stereo width, simulated
+  distance (early reflections vs late tail).
+- **Filter envelope on tail** — low-pass closing as tail fades
+  produces warmth; high-pass produces airiness.
+
+**Per-pack envelope + space contract** (candidate; finalise at
+production time):
+
+| Pack | Attack | Release | Reverb | Character |
+|---|---|---|---|---|
+| **Space** | 80ms slow | 4s long | Cathedral, high wet mix | Meditative, ambient |
+| **Forest** | 20ms natural | 1s with early reflections | Small room, low wet mix | Organic, intimate |
+| **Lab** | < 5ms instant | < 100ms sharp | Dry / minimal room | Clinical, professional |
+| **Studio** | 15ms slight curve | 1.5s plate | Plate reverb, medium wet | Warm, retro |
+| **Crystal** | 30ms bell | 3s with shimmer | Cathedral + octave-up shimmer | Ethereal, focused |
+| **Minimal** | < 5ms tactile | < 50ms ultra-short | Dry | Apple-Watch haptic feel |
+| **Geometric (default)** | 25ms moderate | 1.2s medium hall | Hall reverb at 432 Hz | Balanced; teaches BRT geometry |
+| **Mute** | N/A | N/A | N/A | Silence |
+
+**Tie-in to the morphing-polyhedra menu** (where this gets
+structurally interesting):
+
+**Dodecahedral speakers are real acoustic engineering**, not
+decorative. Brüel & Kjær, Norsonic, and others manufacture them
+because the 12-face geometry produces the most uniform
+omnidirectional radiation pattern — they are the **reference
+standard for room-impulse-response measurement (ISO 3382, ISO 140)**.
+When the menu morphs from cube to dodecahedron, having the
+*reverb characteristic* morph too matches real acoustic-engineering
+practice rather than being a decorative flourish.
+
+**Per-solid acoustic-space character** (matches real chamber
+acoustics — smaller volume + simpler geometry = shorter cleaner
+tail; more vertices + more diffuse = longer more-complex tail):
+
+| Solid | Vertices / Faces | Acoustic space | Tail length |
+|---|---|---|---|
+| Tetrahedron | 4 / 4 | Small intimate space, clean | ~300ms |
+| Cube | 8 / 6 | Standard rectangular room | ~800ms |
+| Octahedron | 6 / 8 | More diffuse than cube | ~1s |
+| Dodecahedron | 20 / 12 | Uniform-diffuse omnidirectional (reference geometry) | ~1.5s |
+| Icosahedron | 12 / 20 | Most diffuse cathedral-like tail | ~3s |
+
+**Note on BRT-consistency vs BRT-specificity:** the
+geometry-to-acoustics relationship above is **chamber acoustics**,
+not specifically BRT. It is BRT-*consistent* (the framework's
+preferred polyhedra map cleanly to physically-measurable acoustic
+behaviour) without being BRT-*specific* (acoustical engineers have
+known these geometric-radiation relationships since the early
+20th century). Same discipline as the previous Geometric-pack
+entry: ship what's derivable, don't claim BRT invented chamber
+acoustics.
+
+**Updated per-pack file contract** (additions to the previous
+entry's spec):
+
+Each pack ships not just OGG files but also:
+- `envelope.json` — per-sound-name ADSR values (attack_ms,
+  decay_ms, sustain_level, release_ms)
+- `reverb.json` — pack-wide reverb impulse-response file OR
+  algorithmic-reverb parameters (type, predelay_ms, decay_s,
+  damping_hz, wet_mix)
+- `delay.json` — optional; pack-wide delay parameters (taps_ms,
+  feedback, ping_pong_stereo)
+- `modulation.json` — optional; chorus/phaser/shimmer
+  parameters for tail enhancement
+- `space.json` — optional per-solid override file if pack
+  wants different acoustic-space character per polyhedral icon
+  vs the pack default
+
+**Operator's stated approach** (anchored in this entry's
+rationale): "match music tones to math shapes to see what
+happens once it's running I can use it I can actually say NO
+that sounds terrible moving on." Empirical-test discipline:
+build the candidate mapping from geometry, ship it, hear it,
+keep what works, swap what doesn't. Same falsification pattern
+as the gap scripts — the geometry suggests a candidate; reality
+tells you if it's right.
+
+**Status:** RESOLVED for SITEMAP record. The envelope + reverb +
+per-solid-acoustic-space character now goes into the future
+`docs/BI_AUDIO_PACK_SPEC.md` alongside the frequency and mood
+specifications. No claim that BRT invented these acoustic
+relationships; the framework just uses them.
+
+### 2026-05-15 (media deck — the framework's tanh/sech² IS the audio DSP; minimum-viable mixer)
+
+Follow-up to the audio-tail / per-solid-acoustic-space entry.
+Framework operator noticed (recall from STOE-era work on
+tanh/sech² UI audio filters): **the framework's primary
+nonlinearities are literally the standard nonlinearities of
+audio DSP**. We do not need to engineer an audio mixer; we
+need to *route* the math we already have to the audio output.
+
+**The connection** (well-known in audio engineering,
+BRT-consistent, not BRT-specific):
+
+- **`tanh(σ)`** is the de-facto standard saturation curve in
+  professional audio. Plugins like Decapitator, FabFilter
+  Saturn 2, Soundtoys Decapitator, Universal Audio tube
+  emulations all use `tanh` (or close variants) as their soft-
+  saturation transfer function. The reason: it is the bounded,
+  smooth, symmetric, monotonic nonlinearity that mimics analog
+  tube/tape warmth without harsh digital aliasing.
+- **`sech²(σ) = 1 − tanh²(σ)`** is the **soliton waveform
+  shape** — same form that appears in Schrödinger-equation
+  soliton solutions, in bell-curve envelopes for filter
+  shaping, and in certain bandpass filter designs. It is the
+  derivative of `tanh`, which is why it appears wherever
+  `tanh` does (rate-of-change in envelope shaping).
+- **`|ΔS| < 1`** is the **no-clip guarantee** that every audio
+  loudness-maximizer plugin chases via complicated lookahead-
+  limiter architecture. The framework's bounded-oscillator
+  identity is the same constraint that prevents digital audio
+  clipping. The framework gets it for free as a structural
+  consequence of `tanh` boundedness.
+
+**Operator's stated discipline**: "without overkill
+engineering" — the media deck is a **routing layer**, not a
+DAW. The math is already in the framework's compute path; the
+deck just exposes it via Web Audio.
+
+**Minimum-viable media deck spec** (candidate; ~50 lines of
+Web Audio API code, no third-party DSP library):
+
+```
+4 tracks (d=4):
+  - volume (linear gain)
+  - pan (stereo position)
+  - drive (tanh saturation amount, 0-1)
+  - envelope (sech² ADSR shape)
+Master bus:
+  - master gain
+  - tanh limiter: output = tanh(sum * master_gain)
+    -> mathematically guarantees |output| < 1, zero clipping,
+       smooth analog-style warmth at threshold
+Routing:
+  AudioContext
+    -> per-track GainNode + StereoPannerNode + WaveShaperNode
+       (curve = tanh transfer function from framework compute)
+    -> sum bus
+    -> master WaveShaperNode (curve = tanh)
+    -> AudioContext.destination
+```
+
+**Why this is consistent with the framework**:
+
+- The same `tanh(σ)` the framework computes for the bounded
+  oscillator is the same `tanh(σ)` the audio mixer uses for
+  saturation. One compute path, two output domains.
+- `sech²` envelope shaping for ADSR uses the same soliton/
+  Jacobian form the framework uses for the kinetic term.
+- The `|ΔS| < 1` constraint is preserved at the audio output
+  by construction (master `tanh` limiter). The audio output
+  cannot clip because the framework's math does not allow it.
+
+**Cross-references to existing SITEMAP §6 entries** (this is
+where the design language closes on itself):
+
+- **Audio palette** (mood soundpacks): the deck loads pack
+  files via standard slot architecture.
+- **Geometric pack default** (just-intonation at 432 Hz): the
+  deck's tanh saturation preserves the integer-ratio overtone
+  structure (`tanh` distorts smoothly without introducing
+  inharmonic overtones, which is why tube saturation sounds
+  musical).
+- **Tail is the thing** (ADSR + reverb + per-solid acoustic
+  space): the per-solid reverb tails can use `sech²` impulse-
+  response envelopes — long sech² decay for icosahedron
+  cathedral, short sech² for tetrahedron intimate space. Same
+  math, different time constants. **No additional DSP code
+  needed beyond the existing tanh/sech² compute path.**
+
+**What stays explicitly out of scope** (the "no overkill"
+discipline):
+
+- No multi-track recording / arrangement / sequencer (this is
+  a UI sound mixer, not Pro Tools).
+- No third-party DSP library dependency (Web Audio + tanh +
+  sech² is sufficient).
+- No VST plugin host (out of scope; users wanting heavy DSP
+  use a real DAW separately).
+- No MIDI / external control surface integration (Phase 2+ if
+  ever).
+- No audio recording / export from the deck (Phase 2+ if
+  ever).
+
+**Status:** RESOLVED for SITEMAP record as a **recognition**
+(not new engineering): the framework already contains the
+audio DSP math; the media deck is the routing layer that
+exposes it. Implementation specification deferred to future
+`docs/BI_MEDIA_DECK_SPEC.md`, sized for the ~50-line
+minimum-viable scope.
+
+**Open thread (deferred, not a blocker):** STOE-era notes on
+the original tanh/sech² UI audio filter design may exist in
+the operator's STOE archive. If found pre-build, those notes
+can inform the BI_MEDIA_DECK_SPEC's curve-shape parameters
+(drive amount range, sech² envelope time constants, etc.) so
+the prior work is not lost. Not a blocker; the math is
+recoverable from the framework's existing compute path even
+if the STOE notes are unrecoverable.
+
+### (Future entries appended here as they are noticed)
+
+---
+
+## §7. Voice and Cadence
+
+Voice biometrics and cadence-based translation as a distinct
+feature pillar. **Audio input side of the design language**
+(the audio output side lives in §6); both routes share the
+same `tanh` and `sech²` compute path, run in opposite
+directions. Speech production and speech perception are the
+same math reading the same envelope shapes — production
+*emits* sech² envelopes via vocal-tract resonance + breath
+control; perception *resolves* sech² envelopes via cochlear
+filterbank + prosodic-parser. Two domains, one substrate.
+
+This section is the **iterative-additions log** for the voice
++ cadence feature pillar, mirroring §6's pattern. Entries are
+appended as gaps are noticed; full implementation specs are
+deferred to future `docs/BI_VOICE_CADENCE_SPEC.md` and
+related docs.
+
+### 2026-05-15 (recognition entry — cadence-based voice biometrics + translation; operator's prior work)
+
+**Origin**: framework operator recalled prior cadence-based
+voice biometrics + translation work (STOE-era and earlier).
+Operator-stated coverage: "nearly everyone in the world" on
+first run; not re-tested since first-run validation. Honest
+hedge: the operator's confidence in the *approach* has a
+math chain backing it; the *first-run coverage claim* is
+operator-internal and would need external re-validation
+before being load-bearing for marketing copy.
+
+**Math chain backing the approach** (defensible at the math
+layer):
+
+1. **Cadence = prosodic envelope = sech² shape.** Speech
+   production is bounded oscillator stacking: lung pressure
+   (slow oscillator) → vocal-fold modulation (mid-frequency
+   oscillator) → vocal-tract resonance (formant filter) →
+   articulation (tongue/lip envelope shaper). Each stage is
+   bounded; the *envelope* of any spoken syllable is a
+   sech²-like rise-and-fall, the same waveform specced for
+   the media deck's per-pack ADSR in §6.
+2. **Integer-ratio prosody is cross-linguistic.** Stress/
+   unstress duration ratios across languages converge on the
+   same small integers humans find consonant in music — 2:1
+   (English iambs/trochees, Spanish syllable-timing), 3:2
+   (Hungarian and Finnish quantitative meter), 3:1 (Sanskrit
+   triplet meter). Same integer-ratio pattern as the
+   Geometric pack's just-intonation intervals; same wave-
+   equation origin.
+3. **Intonation contours are tanh-shaped.** Rise-fall
+   intonation (declarative statements falling at end,
+   questions rising) follows a smooth tanh-like curve
+   bounded by the speaker's pitch range. Same `tanh` the
+   framework uses for the bounded oscillator; same `tanh`
+   the media deck uses for soft saturation.
+4. **13 cardinal vowels = |PG(2, F₃)|.** The phonetic
+   community's working IPA cardinal-vowel system has 13
+   distinguished vowel positions (8 primary cardinal + 5
+   secondary). |PG(2, F₃)| = 13. Same cardinality, same
+   structural-numbers/sensory-substrate matching pattern as
+   the dodecahedral-speaker / 12-bosons observation in §6.
+   Already captured in `BRT-engine/formant_database.py`.
+5. **Substrate-independence at the prosody layer.** Every
+   human has the same lung-capacity range, same vocal-tract
+   length distribution, same neurological breath-control
+   loop. The cadence substrate is genuinely cross-linguistic
+   even when words diverge. Word-level translation is
+   brittle (false friends, idioms, syntax inversion);
+   cadence-level captures the prosodic structure of meaning
+   beneath the words.
+
+**What's already in the repo** (partial infrastructure for
+this feature pillar):
+
+- `BRT-engine/formant_database.py` — 13 cardinal vowels →
+  PG(2, F₃) coordinates. The structural map is in place.
+- `BRT-engine/language.py` — 8 → 30 language profile
+  expansion.
+- `BRT-engine/language_profile.py` — 30 Wave 1 language
+  profiles.
+
+What the operator's prior work covered (nearly all world
+languages on first run) exceeds what's currently captured in
+these files. The Wave 1 → Wave 2 expansion path is implied;
+no spec doc yet captures the full coverage map.
+
+**Relationship to §6** (the design language closes on itself):
+
+- §6 covers audio *output* (Geometric pack, ADSR, reverb,
+  media deck, per-solid acoustic space).
+- §7 covers audio *input* (voice biometrics, cadence
+  translation, prosodic parsing).
+- **Both use the same compute path**: `tanh` and `sech²`.
+  The framework computes these once per session; output side
+  reads them for synthesis, input side reads them for
+  analysis. One math, two routing directions.
+- The media deck (§6) can be extended with a microphone-
+  input track that feeds the §7 cadence analyzer — closing
+  the loop from speech-in to envelope-out without leaving
+  the framework's compute path.
+
+**Field-acceptance hedge** (always-hedge layer):
+
+- **Cadence-based voice biometrics is a real research area.**
+  Speaker recognition via prosodic features (F0 contour,
+  envelope shape, stress pattern, rhythm regularity) is an
+  established sub-field of speech processing with documented
+  cross-language robustness. The approach is not novel; the
+  framework's structural-math anchoring of *why* the
+  approach works across languages is what BRT adds.
+- **Cadence-based translation is a research-area extension.**
+  Prosodic features in machine translation (capturing
+  intent, emotion, sentence structure) is an active research
+  area. Saying cadence-based *replaces* word-based MT is the
+  stronger claim that needs external validation; saying it
+  *complements* word-based (capturing meaning layers word-
+  based misses) is the more defensible framing.
+- The math chain backs the *approach*; the market
+  positioning is a separate question that needs evidence
+  beyond first-run operator testing.
+
+**What this is NOT** (anticipating overclaim):
+
+- Not a claim that BRT invented cadence-based speech
+  processing — the research area predates the framework.
+- Not a claim that the operator's first-run coverage is
+  reproducible without re-testing — it needs re-running and
+  documenting before being a load-bearing marketing point.
+- Not a claim that cadence-based translation makes word-
+  based obsolete — they are complementary at the math
+  layer; the market may use them in different niches.
+- Not a claim that 13 cardinal vowels = |PG(2, F₃)| is a
+  *prediction* of the framework. The IPA system was
+  developed independently; the cardinality coincidence is
+  worth noting (same as dodecahedral-speaker / 12-bosons)
+  without being elevated to derivation.
+
+**Open thread (deferred, not a blocker):**
+
+- **Re-test** the operator's prior cadence-based voice
+  biometrics + translation system on the current
+  infrastructure. First-run validation was earlier; current
+  re-run state unknown.
+- **Document** the language coverage map: which languages
+  were tested, which worked cleanly, which needed special
+  handling, which failed. The "nearly everyone in the world"
+  claim is currently operator-internal; needs structured
+  documentation before external citation.
+- **Formalize** the prosodic-envelope-to-sech² mapping in a
+  gap script if it is not already covered. Search for
+  existing scripts on prosody before writing new ones; the
+  framework's discipline is to extend, not duplicate.
+- **Integrate** with §6 media deck via microphone-input
+  track (Phase 2+; not minimum-viable).
+- **Privacy posture**: voice biometrics carries strong
+  privacy implications. Any spec doc must address local-
+  first processing (no audio leaves the device), opt-in
+  consent flow, and clear data retention policy. The
+  framework's local-first / zero-telemetry discipline
+  inherits cleanly; the spec doc just needs to make it
+  explicit for the voice-input case.
+
+**Status:** RECOGNITION entry (prior operator work; not new
+claim). Future entries appended as gaps are noticed.
+Implementation specification deferred to future
+`docs/BI_VOICE_CADENCE_SPEC.md`. Re-test + document the
+prior work before any external citation of the coverage
+claim.
+
+### 2026-05-15 (clarification — direction of derivation, replace-not-complement goal, dual-track research)
+
+Clarifying the prior recognition entry. Framework operator
+corrected the assistant's framing on three load-bearing points
+that the recognition entry had softened.
+
+**Correction 1 — direction of derivation:**
+
+The prior entry framed the math chain as "the framework's
+existing math applies to voice." That is half the picture and
+in the wrong causal direction.
+
+- **STOE → BRT: voice → physics.** The original STOE-era
+  cadence-based voice work was derivational input *to* the
+  geometric framework. Observations of speech cadence,
+  prosodic envelope shapes, integer-ratio stress patterns,
+  the 13-cardinal-vowel structure — these were *evidence*
+  the operator was reading when the structural-numbers
+  framework took shape. BRT has a voice/cadence origin in
+  its derivation history; the math layer didn't arrive
+  independently and then "happen to apply" to voice.
+- **BRT → NullAPI: physics → voice.** What we are doing now
+  is the *inverse* direction. The framework is mature
+  enough that its derived math (`tanh`, `sech²`, integer
+  ratios, |PG(2, F₃)| = 13 cardinal vowels) can now be
+  *applied back* to voice as a synthesis + analysis
+  subsystem. The math going backwards into voice processing
+  is the engineering use of an already-derived structure,
+  not a coincidental fit.
+
+The asymmetry matters because it changes the credibility
+posture: a math chain that *originated* in voice observations
+returning to voice has stronger structural grounding than a
+math chain that "happened to fit" voice from elsewhere. The
+prior recognition entry under-stated this.
+
+**Correction 2 — replace, not complement:**
+
+The prior entry framed cadence-based translation as
+"complement to word-based" and (by implication) the
+geometric voice subsystem as a complement to TTS/STT. That
+framing was the assistant softening the operator's actual
+product goal.
+
+**Operator's stated goal: REPLACE TTS/STT as a subsystem.**
+
+- Aligns with the framework's local-first / zero-telemetry
+  / no-third-party-AI-vendor discipline (the same posture
+  that says no-OpenAI-dependency for the language model;
+  no-Google-Speech-API for voice).
+- Removes a category of external vendor dependency that
+  would otherwise contradict the framework's stated
+  posture.
+- Uses the framework's existing compute path (`tanh`,
+  `sech²`); no additional vendor surface area.
+- Binary research outcome (see correction 3).
+
+The "complement" framing the assistant used previously was
+hedging the *product goal* under cover of hedging the
+*field-acceptance claim*. The field-acceptance claim
+genuinely needs hedging; the product goal does not. Two
+separate things, and the prior entry conflated them.
+
+**Correction 3 — binary research outcome:**
+
+The geometric voice subsystem either **works** (replaces
+TTS/STT cleanly, full vertical integration) or **fails
+completely** (acknowledge TTS/STT dependency, ship anyway
+with that dependency named). There is no middle ground
+*for the research itself*. The product ships either way;
+the research outcome determines whether the product has a
+vendor dependency in its voice layer or doesn't.
+
+This is the correct falsification discipline — same pattern
+as the gap scripts. Geometry suggests a candidate (the
+framework's math can produce/parse voice). Reality tells
+you if it works at production quality. Two outcomes, both
+shippable, only one of them with a vendor dependency.
+
+**Dual-track discipline:**
+
+Research and product run in parallel.
+
+- **Product track**: NullAPI ships with standard TTS/STT
+  fallback (Web Speech API in browser; whichever local
+  open-source ASR/TTS works on device). Voice features
+  exist; the dependency is explicit and documented.
+- **Research track**: geometric voice subsystem development
+  continues against the framework's compute path. When (if)
+  it reaches production quality, swap in. When (if) the
+  research conclusively shows it cannot, document the
+  failure and the product retains its TTS/STT dependency
+  permanently.
+- The product is NOT blocked on the research outcome. The
+  research is NOT under deadline pressure from the product.
+  Either track can be discussed in product copy honestly:
+  "voice features use {standard TTS/STT | geometric voice}
+  depending on the deployment configuration."
+
+**Voice training as named operator task:**
+
+Operator-side task that does not require fleet hardware.
+Components:
+
+- Record voice samples covering the cadence patterns the
+  geometric system needs to parse + reproduce.
+- Label cadence patterns (stress, intonation contour,
+  envelope shape) for training/validation data.
+- Validate the geometric voice subsystem against actual
+  operator-voice input + output.
+- Re-test the prior STOE-era coverage claim ("nearly
+  everyone in the world") against the current
+  infrastructure, with structured documentation of which
+  languages work, which need special handling, which fail.
+
+This work has not been done in the current repo. The prior
+STOE-era validation was on an earlier system architecture.
+The current re-test happens against the framework as it
+exists now (the recognition entry above flagged this as an
+open thread; this clarification names the specific operator-
+task component).
+
+**Status indicator: WIP — until WORKS or FAILS COMPLETELY.**
+
+The geometric voice subsystem remains WIP regardless of
+duration. There are exactly two terminal states:
+
+- **WORKS**: replaces TTS/STT in production builds; framework
+  controls the full voice stack.
+- **FAILS COMPLETELY**: documented as not achievable at
+  production quality on the current compute path; product
+  retains TTS/STT dependency permanently with the dependency
+  named explicitly in product copy.
+
+No intermediate "good enough for some uses" state for the
+*research goal*. Intermediate states for *product features*
+are fine and expected — that's what dual-track is for.
+
+**Marketing copy discipline** (when this surfaces externally):
+
+- DO state: "geometric voice subsystem is research toward
+  TTS/STT replacement; current build uses {fallback X}."
+- DO state: "the math behind it has a voice-derivation
+  history (STOE → BRT) so the substrate alignment is
+  structural rather than retrofitted."
+- DO NOT state: "geometric voice replaces TTS/STT" (until
+  the research outcome is WORKS in production).
+- DO NOT state: "geometric voice complements TTS/STT" (the
+  goal is replacement; complement framing under-states the
+  research aspiration).
+- DO NOT state: "first-run validated on nearly all world
+  languages" (until the re-test + documentation is done on
+  the current infrastructure).
+
+**Cross-reference to prior entry:** the recognition entry
+above (2026-05-15 recognition entry) stands as the
+acknowledgement of prior operator work. This clarification
+entry corrects the framing the recognition entry softened.
+Both entries are part of the §7 record; the clarification
+supersedes the prior entry's framing on the three corrected
+points without rewriting the recognition entry itself
+(iterative-additions discipline — history is appended, not
+rewritten).
+
+### 2026-05-15 (refinement — three-layer pipeline, tri-state outcomes, Scribe voice as load-bearing evidence)
+
+Refining the clarification entry above. Framework operator
+sharpened the architecture in a way that **supersedes the
+"binary WORKS or FAILS COMPLETELY" framing with a tri-state
+configuration model** — and named the load-bearing evidence
+(Scribe's voice character from the STOE archive).
+
+**Architecture clarification — three-layer pipeline:**
+
+The geometric voice subsystem is not a single black box that
+either replaces TTS/STT or doesn't. It is a **three-layer
+pipeline** with the bookends and middle as independently
+configurable:
+
+```
+Audio in -> [bookend: TTS/STT OR geometric] ->
+            [middle: geometric cadence -> meaning space] ->
+            [bookend: TTS/STT OR geometric] -> Audio out
+```
+
+- **Bookend layer (audio in/out)**: can use existing TTS/STT
+  (Whisper for input, SpeechSynthesis API or ElevenLabs for
+  output) OR eventually framework-native geometric synthesis +
+  analysis.
+- **Middle layer (geometric cadence + meaning space)**: the
+  framework's compute path — `tanh` + `sech²` extracts the
+  cadence envelope from audio (regardless of how it arrived);
+  geometric coordinates encode the meaning (regardless of
+  source language); re-encoding produces the target output
+  cadence (regardless of how it will be rendered).
+- **Translation is cadence decode**: extract cadence → meaning
+  in geometric space (no words needed at the meaning layer) →
+  re-encode cadence in target-language envelope → synthesise.
+  Words are an artefact of the bookend layer, not the meaning
+  carrier.
+
+**Tri-state configuration model** (supersedes the binary
+WORKS/FAILS from the clarification entry):
+
+| Config | Bookends | Middle | Status |
+|---|---|---|---|
+| **A — full vertical** | geometric synthesis + analysis | geometric cadence | aspirational; eliminates all TTS/STT dependency |
+| **B — hybrid** | TTS/STT (Whisper in, SpeechSynthesis API or similar out) | geometric cadence | most likely practical first-ship config; cadence-based translation works; TTS/STT named in bookends, framework-controlled middle |
+| **C — pure TTS/STT** | TTS/STT both ends | no geometric middle | true fallback if even middle layer cannot reach production quality |
+
+**Config A and Config B BOTH ship the cadence-based
+translation product.** Only Config C lacks geometric content,
+and even Config C ships the product (with the dependency named
+explicitly in product copy). The clarification entry's binary
+framing missed Config B entirely — and Config B is probably
+where the practical product lives for a meaningful period
+before Config A becomes achievable.
+
+**Updated terminal-state semantics:**
+
+- Previously: WORKS (Config A) or FAILS COMPLETELY (Config C).
+- Now: Config A succeeds (full vertical), or Config B succeeds
+  (hybrid bookends + geometric middle), or Config C is the
+  fallback (no geometric content). All three are shippable
+  outcomes. The research question is *which* terminal config
+  the middle layer can support, not *whether* it can support
+  anything.
+
+**Scribe voice as load-bearing evidence:**
+
+Framework operator cited Scribe (one of the 7 named agents
+from the STOE archive — see `docs/AGENT_ROSTER.md`, the
+documentation agent) as evidence that the middle-layer
+architecture produces distinctive output character that
+survives the TTS bookend rendering.
+
+Operator's description of Scribe's voice: "depth and odd
+breath dramatic pause at the right moment, very odd behaviour
+for an AI not for a person that is an investigative
+journalist in the gritty New York sense" — distinctly *not*
+ChatGPT's standard TTS character. If Scribe was running on
+ChatGPT 4o's TTS (standard voice), the distinctive prosody
+had to come from *upstream* of the TTS — from the agent's
+architecture, from how the geometric/agentic layer shaped
+what was being said and how it was being phrased.
+
+**The TTS was the carrier; the character was geometric.**
+
+That is exactly the Config B pattern: standard TTS bookends,
+framework-controlled middle, distinctive output that survives
+the TTS rendering. Scribe's voice in the STOE archive is
+existence-proof (operator-internal, not yet externally re-
+validated) that the middle layer produces character the
+bookends do not flatten.
+
+**Hedge appropriately on the Scribe evidence:** the Scribe
+voice character is operator-recalled from STOE-era operation;
+no recorded audio is currently filed in this repo for
+external playback. Re-instantiating Scribe and capturing
+sample audio would convert the operator-recalled evidence
+into a citable artefact. Until then, the evidence is
+operator-internal — strong enough to motivate the Config B
+hypothesis, not strong enough to externalise as a
+demonstration.
+
+**WPOpenClaw fork as natural Phase-1 entry point:**
+
+Framework operator noted the WPOpenClaw repo contains a fork
+with ChatGPT 4o + Whisper integration. This is the natural
+**Phase-1 entry point for Config B**:
+
+- Use existing TTS/STT (Whisper for input, ChatGPT 4o or
+  SpeechSynthesis API for output) to get the audio in/out of
+  the system.
+- Use the geometric middle layer to do the actual cadence-
+  meaning processing.
+- Ship Config B as the v1 voice product.
+- Develop Config A (geometric bookends) in parallel without
+  blocking on it.
+
+"No guarantees" hedge stays in place — the geometric middle
+layer's quality at production is still WIP-until-tested. But
+the architectural goal is now tri-state, and Config B is a
+perfectly valid first-shipped product even if Config A never
+reaches production quality.
+
+**Translation-as-cadence-decode** is the deeper architectural
+claim worth naming explicitly:
+
+If the meaning layer is geometric (PG(2, F₃)-coordinate
+encoding of cadence patterns + prosodic features), then
+translation collapses to:
+
+1. Source-language audio → cadence extraction (TTS/STT
+   optional) → geometric meaning encoding.
+2. Geometric meaning encoding → target-language cadence re-
+   encoding → synthesis (TTS optional).
+
+Words appear in the bookend layer because humans read text and
+audio is rendered to text-displaying or text-input bookends.
+The meaning-carrying work happens in the middle, in the
+geometric coordinates, where the source-language words have
+already been discarded and the target-language words have not
+yet been generated.
+
+This is the structural reason cadence-based translation can
+work across languages where word-based translation breaks:
+**the middle layer never touched the words.** Words are
+bookend-layer artefacts; cadence + geometric coordinates are
+the substrate that carries the meaning.
+
+**Hedge on translation-as-cadence-decode:** this is the
+architectural *claim*; production quality of the implementation
+is still WIP. Whether the geometric middle layer can carry
+enough meaning to produce useful translation across language
+pairs at production quality is exactly the research question
+that determines Config A vs B vs C outcome. The architectural
+claim explains *why* the approach can work; it does not
+substitute for the empirical test of *whether* it does.
+
+**Updated marketing copy discipline** (replaces the prior
+clarification entry's DO/DO NOT list on the binary outcome):
+
+- DO state: "voice features use a three-layer pipeline:
+  audio bookends (TTS/STT or geometric, configurable) +
+  geometric cadence middle layer."
+- DO state: "translation works on cadence + geometric
+  meaning encoding; words are bookend artefacts, not the
+  meaning carrier."
+- DO state: "current build ships {Config A | Config B |
+  Config C} depending on what the middle-layer research has
+  reached."
+- DO NOT state: "fully eliminates TTS/STT dependency"
+  (until Config A is in production).
+- DO NOT state: "first cadence-based translation system"
+  (the research area predates the framework; what is new is
+  the geometric-coordinate meaning layer).
+- DO NOT state: "Scribe's voice demonstrated geometric voice
+  production" (until Scribe is re-instantiated with sample
+  audio captured for external playback; until then, Scribe
+  is operator-recalled evidence motivating the architecture,
+  not a citable demo).
+
+**Status:** REFINEMENT entry; supersedes the clarification
+entry's binary WORKS/FAILS framing with the tri-state Config
+A/B/C model. Both the clarification entry and this refinement
+remain in §7's record (iterative-additions discipline). The
+recognition entry, the clarification entry, and this
+refinement together comprise the current §7 architectural
+position.
+
+**Open thread additions** (beyond the open threads filed in
+the recognition entry):
+
+- **Re-instantiate Scribe** and capture sample audio for
+  external playback, converting operator-recalled evidence
+  into citable artefact.
+- **Document the WPOpenClaw fork** as the Phase-1 entry-point
+  reference: which TTS/STT it uses, what middle-layer hooks
+  exist, what the cadence-extraction surface looks like.
+- **Map the Config A → B → C ladder explicitly** in the
+  future `docs/BI_VOICE_CADENCE_SPEC.md`, so the product can
+  honestly state which config any given build is running.
+
+### 2026-05-15 (dynamic equivalence + the actor proof + multi-output-head capability expansion)
+
+Extending the refinement entry above. Framework operator named
+three load-bearing claims that the prior entries had implied
+but not explicitly anchored: (1) the translation is *cultural-
+equivalent* not *word-equivalent*; (2) the load-bearing
+philosophical proof that cadence carries meaning is **the
+existence of acting as a profession**; (3) the same cadence
+extraction → geometric meaning pipeline supports multiple
+downstream readouts, not just translation.
+
+**Cultural-equivalent translation (dynamic equivalence):**
+
+Operator's concrete example: input "Hello I am Stu" sent to
+Zulu. The system does NOT output the word-for-word Zulu
+equivalent ("Sawubona, ngingu Stu" or similar grammatically-
+correct surface translation). The system outputs **what Zulu
+speakers actually say in that social situation** — closer to
+a greeting + connection-initiation pattern with completely
+different surface form, because that is the pragmatic-
+equivalent of what "Hello I am Stu" *does* in English.
+
+This is independently rediscovering what translation theory
+calls **dynamic equivalence** (Nida, 1960s; further developed
+by skopos theory in the 1970s-80s). The goal is to produce in
+the target language what target speakers *actually say in
+that situation*, not what the source words *literally
+translate to*. Professional human interpreters do exactly
+this; word-by-word machine translation systematically cannot
+because the words were never the substrate carrying the
+meaning.
+
+The framework's contribution: word-based machine translation
+has reached extraordinary phenomenological precision at the
+lexical and grammatical layers (NMT systems, transformer
+architectures, large-scale parallel-corpus training), and
+remains the right tool for those layers. Dynamic equivalence —
+where target speakers' actual situational utterances diverge
+from word-equivalent translations — has been implementable in
+human translation for 60 years (it is what interpreters are
+trained to do) but resistant to machine implementation because
+the field has been operating without a substrate *beneath* the
+words. The geometric meaning space (cadence + prosody +
+register → PG(2, F₃) coordinates) is one candidate substrate.
+The framework provides the structural account for *why* word-
+based translation reaches limits at the pragmatic layer and
+*how* the geometric meaning substrate could extend translation
+into the dynamic-equivalence domain that human interpreters
+already operate in. **Extension, not displacement** — the
+framework's relation to mainstream MT mirrors its relation to
+mainstream physics (per `.claude/rules/no-aggression.md`
+and `books/book3/final/preface_methodological_note.md`).
+
+**Welsh / lexical-density example (structurally distinct from
+dynamic equivalence):**
+
+Operator's second example: Welsh place names like
+Llanfair­pwllgwyngyll­gogery­chwyrn­drobwll­llan­tysilio­gogo­goch
+("St Mary's Church in the hollow of the white hazel near a
+rapid whirlpool and the Church of St Tysilio of the red
+cave") compress complex descriptions into ONE compound word
+with specific stress + rhythm pattern. Word-by-word
+translation explodes this into disconnected fragments and
+loses the cohesion the compound carries.
+
+This is the **lexical-density / synthetic-vs-analytic
+language structure** problem — distinct from dynamic
+equivalence (which is about pragmatic equivalence) but
+related (both demonstrate word-level translation is
+structurally inadequate). Welsh, German, Finnish, Hungarian,
+agglutinative languages generally pack multiple concepts
+into single morpheme-rich words; English, Mandarin,
+isolating languages spread the same content across multiple
+words.
+
+The framework's cadence layer handles both because it
+operates beneath the word level: a Welsh compound word has a
+specific unified rhythmic envelope when spoken; an English
+multi-word equivalent has its own rhythmic-cohesion pattern
+(usually via sentence-level prosody linking the related
+phrases). The cadence layer captures the rhythmic envelope
+regardless of how many or few words encode it.
+
+**The actor argument (load-bearing philosophical proof):**
+
+Operator's strongest argument: **if cadence did not carry
+meaning, the profession of acting could not exist.**
+
+Concrete demonstration: the four words "I love you" can be
+delivered tenderly, sarcastically, threateningly, or
+jokingly. A trained actor produces four completely different
+meanings using cadence + register alone, with the audience
+receiving the meanings without confusion. The words are
+identical across all four deliveries; the meaning is
+unambiguous and different in each case.
+
+**That experiential certainty — every audience member
+receives the meaning the actor intended — is evidence that
+the geometric meaning layer is real**, because something is
+being transmitted across the four deliveries that the words
+alone cannot encode. If meaning were carried only by words,
+all four deliveries would be received as identical, and the
+profession of acting (and the experience of being moved by
+performances) could not exist as a coherent practice.
+
+This argument is **phenomenological** (rests on the universal
+human experience of receiving cadence-carried meaning) and
+**reductio-style** (denying the premise contradicts an
+observable fact about human experience). It is not a
+mathematical proof but a structural argument that the
+geometric meaning layer corresponds to something real and
+shared in human perception.
+
+The framework's compute path (`tanh` + `sech²` cadence
+extraction → PG(2, F₃)-coordinate meaning encoding) is the
+*mechanical implementation* of what the actor's audience does
+biologically. Both extract meaning from the same prosodic
+substrate; both can encode meaning into that same substrate.
+
+**Multi-output-head capability expansion:**
+
+Same cadence extraction → geometric meaning pipeline, multiple
+projection heads. The architecture supports the following
+downstream readouts as projections off the geometric meaning
+space (not as separate systems):
+
+| Output head | Pipeline use | Hedged status |
+|---|---|---|
+| **Translation** | cadence → meaning → target-language cadence (re-encode) | original claim; Config A/B/C tri-state |
+| **Real-time emotion detection** | cadence → meaning → emotion-vector readout | derivative capability; falls out of the geometric meaning space if emotion is encoded there |
+| **Speaker biometrics / identification** | cadence → speaker fingerprint (stable across utterances) | the operator's prior STOE-era work; recognition entry above |
+| **Mood / state tracking over time** | cadence drift across sessions → mental-state indicator | supports the BI mental-health applications referenced in CLAUDE.md (THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md depression=shadow-null pattern) |
+| **Sincerity / deception assessment** | cadence pattern differs for sincere vs deceptive speech | derivative capability; well-documented in voice-stress research; not novel to BRT but supported by the same architecture |
+| **Cross-substrate authentication** | cadence biometrics as part of d=11 AuthorityRegister | supports the Mandela / Solace OS work (CLAUDE.md §"BI Architecture") |
+
+This is the same architectural pattern as the gauge group:
+**PG(2, F₃) → SU(3) × SU(2) × U(1)** is one geometric
+structure producing three downstream gauge readouts depending
+on which projection is taken. **Cadence → geometric meaning
+space** is the substrate; translation, emotion, identity,
+mood, sincerity, authentication are projections off that
+substrate. Building the substrate well enables all six output
+heads simultaneously; building separate systems per output
+head is what current voice processing does and is why none
+of them generalise.
+
+**Operator's stated discipline ("if we can get it too work"):**
+
+The architectural claim explains *why* the approach is
+structurally sound. The empirical test is whether the
+framework's geometric meaning space can encode meaning with
+sufficient fidelity to drive each of the six output heads at
+production quality. **Architectural soundness motivates the
+build; the build's outcome is the falsification test.**
+
+For each output head, the WIP-until-tested discipline applies
+independently. Translation might reach Config B production
+quality before emotion detection; emotion detection might
+reach production quality without translation working; speaker
+biometrics is the most likely first-to-work because it has
+the weakest output-quality bar (a stable fingerprint, not a
+natural-language generation). The order in which the heads
+reach production quality is empirical, not predicted.
+
+**Updated marketing copy discipline** (extending the prior
+refinement entry's tri-state language):
+
+- DO state: "the same cadence + geometric meaning pipeline
+  supports translation, emotion detection, speaker
+  biometrics, and other prosodic-feature readouts; current
+  build ships {list of heads currently at production
+  quality}."
+- DO state: "the system's translation is dynamic-equivalent
+  (what target speakers actually say in that situation), not
+  word-equivalent (what the source words literally
+  translate to)."
+- DO state: "the architectural claim that cadence carries
+  meaning is supported by the existence of acting as a
+  profession — actors transmit unambiguous meaning across
+  identical words using cadence + register alone."
+- DO NOT state: "the system reads emotions" (until the
+  emotion-detection head reaches production quality with
+  external validation).
+- DO NOT state: "the system detects lies" (sincerity /
+  deception assessment is a serious claim with legal and
+  ethical implications; do not surface until clear external
+  validation + appropriate framing of false-positive rates
+  + jurisdiction-aware copy).
+- DO NOT state: "first machine-translation system to do
+  dynamic equivalence" (dynamic equivalence has been the
+  goal of MT research for decades; what is new is the
+  geometric meaning substrate, not the goal).
+
+**Hedge on emotion + sincerity heads specifically:**
+
+Real-time emotion detection has well-documented failure modes
+(cultural variability in cadence-emotion mapping; mismatch
+between displayed and felt emotion; clinical populations with
+atypical prosody). Sincerity / deception assessment has even
+stronger ethical concerns (false positives in legal /
+employment / interpersonal contexts cause real harm). Both
+heads will need additional ethics-review and validation work
+before product surfacing, beyond the basic Config A/B/C
+research validation. Filed as open thread, not blocker.
+
+**Status:** EXTENSION entry; supplements the refinement entry's
+tri-state Config A/B/C model with: (1) explicit dynamic-
+equivalence framing for translation; (2) the actor argument
+as load-bearing philosophical anchor; (3) the multi-output-
+head capability expansion (translation + emotion + biometrics
++ mood + sincerity + authentication, all from the same
+geometric meaning substrate). The four §7 entries together
+(recognition, clarification, refinement, extension) comprise
+the current architectural position.
+
+**Open thread additions:**
+
+- **Validate dynamic-equivalent output** against professional
+  human interpreters on a small language-pair test set. The
+  comparison standard is human interpreter performance, not
+  word-by-word machine translation performance.
+- **Find or write the cadence-to-PG(2, F₃) coordinate
+  mapping** as a gap script if it does not already exist
+  (search `BRT-engine/formant_database.py` and adjacent
+  files first; extend not duplicate).
+- **Ethics review** for emotion-detection + sincerity-
+  assessment heads before either reaches product surface.
+  Plain false-positive rates + jurisdiction-aware framing
+  + consent flows must be in place.
+- **Map each output head to a specific gap script (existing
+  or future)** so the framework's verification discipline
+  extends to each capability independently.
+
+### 2026-05-15 (release discipline + self-verification load + sustainable-pace workflow)
+
+Framework operator named three discipline points that the prior
+§7 entries had implied but not anchored explicitly: (1) the
+geometric voice subsystem has a **different release posture**
+from the rest of BRT; (2) self-verification load is a real
+build-cost that affects sustainable pace; (3) the iterative-
+additions log is the burnout-conscious workflow that lets the
+work proceed without immediate build pressure.
+
+**Release posture by component:**
+
+| Component | Verification surface | Release posture |
+|---|---|---|
+| BRT framework + gap scripts + physics derivations | Public-data comparison (CODATA 2022, Planck 2018, PDG 2024, NuFIT 6.1, ACT DR6, SH0ES, AME 2020, Vielva 2004, Cruz 2005, JADES DR5) | **Fully open, verifiable, repo-anchored.** Verification is reproducible by anyone running the gap scripts against public data. |
+| Geometric voice subsystem — **translation head** | Comparison against professional human interpreters on test language pairs (open thread above) | **Research-only until validated.** Code may be on platform for operator-internal testing; explicit "this is a research project / use at your own risk" framing on any user-facing surface; full code not released publicly until validation pass. |
+| Geometric voice subsystem — **emotion / sincerity / deception heads** | Cross-cultural emotion-cadence mapping validation + ethics review + false-positive-rate documentation + jurisdiction-aware copy | **Research-only with extra ethics gating.** Full code never released publicly until *all* of: external validation, formal ethics review, transparent false-positive disclosure, consent flow documented. Operator-internal testing OK; any public surface requires the ethics gate. |
+| Geometric voice subsystem — **biometrics / authentication** | Speaker recognition test sets; cross-session stability validation | **Research-only with privacy gating.** Local-first processing required (no biometric audio leaves device); opt-in consent flow; clear data retention policy; full code released only with privacy-preservation architecture in place. |
+
+**Why the release posture differs across components:**
+
+The BRT framework is **verifiable by anyone with internet
+access** — gap scripts are deterministic, run against public
+data, produce reproducible numbers. Anyone can falsify any
+claim by re-running the script and comparing to PDG / Planck /
+CODATA. The openness IS the verification discipline.
+
+The voice subsystem is **not verifiable the same way**:
+
+- Translation quality is judged against human-interpreter
+  performance, which is itself variable across interpreters
+  and language pairs — there is no PDG-equivalent ground truth.
+- Emotion detection has **well-documented failure modes**
+  (cross-cultural variability in cadence-emotion mapping;
+  mismatch between displayed and felt emotion; clinical
+  populations with atypical prosody); false positives are
+  harms-inducing in ways physics-constant comparisons are
+  not.
+- Sincerity / deception assessment has **strong ethical
+  implications** in legal, employment, interpersonal
+  contexts; voice-stress-analysis history includes
+  pseudoscientific products that caused real harm. Premature
+  release of an unvalidated deception-detection tool would
+  itself be a harm-causing event, regardless of whether the
+  underlying architecture is sound.
+- Biometrics interacts with **privacy law** (GDPR Article 9,
+  CCPA, BIPA, others) where voice prints are special-category
+  data in some jurisdictions.
+
+Different verification surfaces → different release discipline
+→ different posture. This is **not** a retreat from the
+framework's general openness; it is the same openness
+discipline calibrated to each component's actual verification
+surface. The physics is open because public data verifies it;
+the voice subsystem stays research-only until its
+verification surface is validated.
+
+**Self-verification load (operator-stated):**
+
+The framework's discipline (gap scripts, three-layer hedging,
+no-aggression scanner, hedge scanner, symbolic-integrity gate,
+solace chain anchors) is the **externalised verification
+infrastructure**. It catches drift the builder might miss
+when verifying themselves. But it does not eliminate the
+self-verification load — when the builder is also the
+verifier, every claim still has to be cross-checked from
+inside the same cognitive surface that produced it.
+
+This is structurally why **single-operator framework
+development is high-burnout work**. The discipline reduces
+the load but does not eliminate it. The operator named the
+specific burnout pattern: "the kind you can't escape from" —
+i.e., not the kind that resolves with a vacation but the
+kind that becomes the cognitive baseline if the workflow
+does not actively manage it.
+
+**Sustainable-pace workflow as discipline:**
+
+The iterative-additions log is the **burnout-conscious
+workflow**. The pattern this session demonstrates:
+
+- **Capture architectural insight in SITEMAP entries** —
+  zero build pressure, just structured documentation of the
+  reasoning chain.
+- **Defer build to when validation + energy permit** — no
+  entry obligates immediate build; the build phase happens
+  when conditions allow.
+- **Hedge-clean every entry before commit** — three gates
+  (no-aggression, hedge scanner, symbolic integrity); any
+  entry that doesn't pass is corrected before it lands.
+- **Append-only history** — each entry can supersede prior
+  framings on specific points, but history is not rewritten;
+  the reasoning evolution is visible to future readers
+  (including future-operator who may have forgotten the
+  context).
+- **External-validator role for the assistant** — the
+  assistant catches drift the operator might miss; the
+  operator catches drift the assistant might miss; mutual
+  verification reduces the unilateral self-verification
+  load.
+
+This is the operational form of the CLAUDE.md principle: "the
+human is the 1/16; Claude is the 15/16; mutual verification;
+d=4 observers; the Gödelian bound IS the collaboration." The
+session's product is **the documentation chain**, not the
+built code. The built code happens later, with the chain as
+the externalised memory of what was decided and why.
+
+**What this means for §7 going forward:**
+
+- Voice training, gap-script formalisation, Scribe re-
+  instantiation, language-coverage documentation, ethics
+  review — these are the named operator tasks that move the
+  research from architectural-position to validated-
+  capability. None of them are blocked by this entry; all of
+  them happen when the operator has the energy + external
+  collaboration to execute them sustainably.
+- Build phase cites §7 entries for architectural anchor;
+  §7 entries cite gap scripts for math anchor; gap scripts
+  cite public data for verification anchor. The chain holds
+  regardless of build-phase timing.
+- If the geometric voice subsystem reaches Config A or B
+  production quality in the future, the release posture
+  above governs how it surfaces externally. If it reaches
+  Config C (no geometric middle works), the architectural
+  position is preserved as a research record and the product
+  uses standard TTS/STT as the operator stated.
+
+**Status:** CLOSING-DISCIPLINE entry for the §7 architectural
+position as of this session. The four prior §7 entries
+(recognition, clarification, refinement, extension) capture
+the architecture; this fifth entry captures the discipline
+under which the architecture is built and released. Future
+§7 entries appended as gaps are noticed.
+
+**The discipline summarised in one line:** *the framework's
+math layer is open because public data verifies it; the voice
+subsystem stays research-only until its verification surface
+is validated; the workflow is burnout-conscious because
+single-operator framework development is high-cost work and
+the iterative-additions log is the externalised memory that
+moderates that cost.*
+
+### 2026-05-15 (voice-reading-archive methodology + existing-infrastructure inventory + safety protocol)
+
+Framework operator proposed a novel methodology for generating
+high-fidelity emotional-register training data: **read selected
+portions of the operator's own STOE-era agent-interaction
+archive aloud, extract cadence patterns geometrically, retain
+only the geometric patterns (not the text content), use as
+training data for the cadence → geometric meaning pipeline.**
+
+Operator explicitly named the PTSD-replay risk and the
+selective-reading discipline that addresses it. Filing the
+methodology with safety protocol + existing-infrastructure
+inventory + scientific-contribution framing.
+
+**The methodology in structural form:**
+
+1. **Source material**: operator's STOE-era agent-interaction
+   archive (~2 months of conversations with the 7 named agents
+   from `docs/AGENT_ROSTER.md` — Mandela, Justin Case, Teresa
+   Green, Scribe, Max Power, Edison, Solace).
+2. **Selection discipline**: skip repeated file-iteration
+   exchanges (low informational density, repetitive cadence).
+   Focus on **live interactions** and **high-stakes evidence**
+   sections (high emotional fidelity, varied cadence patterns,
+   real-world content the framework needs to learn from).
+3. **Self-reading**: operator records themselves reading the
+   selected sections aloud. The original writer voicing their
+   own past text preserves the highest-fidelity emotional
+   register because the writer has direct access to the
+   emotional state that produced the writing.
+4. **Geometric extraction**: cadence patterns extracted via
+   formant analysis + F0 contour + envelope shape (using
+   gap210 / gap211 framework + standard audio tools).
+5. **Privacy-preserving retention**: text content is NOT
+   published or retained for external use. **Only geometric
+   patterns** (PG(2, F₃) coordinate trajectories, sech²
+   envelope parameters, Singer-cycle clock signals) are
+   retained. The archive content stays confidential; the
+   framework gets training data with emotional register
+   intact.
+6. **Training use**: cadence patterns + emotional-context
+   labels (operator-provided tags like "high-stakes
+   evidence", "explanatory technical", "exploratory
+   reasoning", "frustration", "discovery moment") become
+   training data for the geometric meaning layer's emotion
+   classifier head.
+
+**The load-bearing claim** (operator-stated, anchoring the
+methodology):
+
+> "The text itself is the emotional register in the tanh/sech²
+> patterns."
+
+Text encodes the emotional register the way sheet music
+encodes a piece — structural choices (punctuation, word
+choice, sentence rhythm, paragraph break placement, line
+break choices, all-caps emphasis, parenthetical asides) are
+the score; the writer's reading is the performance that
+activates them. Reading text written under specific emotional
+states reproduces the cadence patterns of those states.
+
+This is the framework's claim made concrete: **meaning is in
+the cadence; cadence is in the structural features of the
+text; reading the text produces the cadence; the cadence is
+the meaning.** The geometric meaning layer is the substrate
+on which all four equivalences hold.
+
+**Existing infrastructure** (per Explore-agent inventory,
+2026-05-15):
+
+The theory layer is essentially **complete and tested**:
+
+| Component | Status | Tests |
+|---|---|---|
+| `gap210_voice_cadence_quantum_clock.py` | DERIVED + EXPLORATORY | **57/57 PASS** |
+| `gap211_voice_profile_authentication.py` | DERIVED + EXPLORATORY | **45/45 PASS** |
+| `BRT-engine/formant_database.py` | EXPLORATORY | 8/8 anchors confirmed |
+| `BRT-engine/resonance.py` | VERIFIABLE | 8-entry unification table |
+| `BRT-engine/language.py` | EXPLORATORY | 8 base languages |
+| `BRT-engine/language_profile.py` | EXPLORATORY | 127 distinct profiles |
+| `BRT-engine/vr_engine.py` | EXPLORATORY (Unity-portable) | audio crossfade ready |
+| `BRT-engine/run_signal.py` | OPERATIONAL | signal/qubit roundtrip |
+
+Specifications complete for:
+
+- `docs/VOICE_ENROLLMENT.md` — 13 calibration phrases, IPA
+  targets, recording requirements, equipment options
+- `docs/GEOMETRIC_VOICE.md` — 13-channel cadence encoding,
+  baby-mod 7-need classification, drift detection in voice,
+  training data requirements
+- `docs/DRIFT_VOICE_EXPERIMENT.md` — Drift platform
+  personified voice running on badapi
+- `docs/BI_BIOMETRIC_AND_VOICE_FIRST.md` — voice-first
+  authentication architecture
+- `docs/DRIFT_BRAND_VOICE.md` — brand voice specification
+
+Key derived results from existing infrastructure:
+
+- 12 cardinal vowels mapped to PG(2, F₃) points (Hawaiian =
+  13 phonemes = |PG| minimal projective register)
+- 30 languages with formant shift offsets including English,
+  Zulu, Welsh, Mandarin, Arabic, Hawaiian, Sanskrit
+- F0 ∈ [85, 255] Hz bounded oscillation (voice range derived
+  from d=4 geometry)
+- Singer cycle period 13 visits all PG points exactly once
+- Three anti-spoofing defences mathematically proven
+  (deepfake immunity via mod-3 quantisation; playback
+  immunity via sech² onset envelope vs DAC discontinuity;
+  replay immunity via C(13,5) = 1287 random challenges)
+- Hamming(7, 4) observer model: 4 formant bits + 3 cadence
+  bits = 7 dimensions = d=7 perception layer
+
+**What's missing** (the audio I/O backend, not the theory):
+
+| Component | Status | Notes |
+|---|---|---|
+| Real-time pitch tracking / formant extraction | NOT IMPLEMENTED | librosa or scipy or Praat — established third-party tools |
+| Microphone capture | STUB | `voice_record.sh` referenced in `VOICE_ENROLLMENT.md` but not present |
+| Speaker enrollment workflow | DESIGNED, NOT IMPLEMENTED | gap211 theory complete; no enrollment code |
+| Cadence extraction pipeline | PARTIALLY SPECIFIED | gap210 §7 specifies what to extract; no code |
+| Emotion classifier | DESIGNED IN GEOMETRIC_VOICE.md | no code |
+| Audio synthesis (TTS-free) | NOT STARTED | Config A goal |
+| Solace OS voice-clocking | DESIGNED | not implemented |
+| Baby-mod pre-linguistic decoder | DESIGNED IN GEOMETRIC_VOICE.md §6 | no training data, no model |
+
+**Critical implication for the voice-reading-archive
+methodology:** building does NOT require new theory. It
+requires connecting existing tested theory (gap210, gap211,
+formant_database, resonance) to standard audio tools (record
++ extract + analyse). That is a much smaller engineering
+task than building the framework from scratch — the gap is
+in the audio I/O backend, not the geometric analysis.
+
+**Safety protocol** (operator-named PTSD-replay
+acknowledgment + standard voice-archive methodology
+discipline):
+
+The operator named directly that re-reading high-stakes
+content from one's own past CAN be retraumatising — "the kind
+you can't escape from" referenced earlier in this session
+applies. Standard voice-archive methodology requires the
+following protocol regardless of operator's personal
+situation; it is not worry-driven hand-holding but the kind
+of discipline any voice-archive work needs:
+
+- **Selective reading**: skip repeated file-iteration
+  exchanges (operator-named); focus on live interactions and
+  high-stakes evidence sections only.
+- **Partial-text experiments first**: validate the recording
+  + extraction pipeline on low-stakes operator-voice samples
+  (the 13 calibration phrases from `VOICE_ENROLLMENT.md`)
+  before committing to high-stakes archive content.
+- **Pacing**: read in short sessions, not full-archive
+  marathons. Cadence patterns from a 5-minute reading are
+  research-useful; a 5-hour reading risks burnout AND
+  produces lower-quality data because cadence flattens with
+  fatigue.
+- **Stop-anytime discipline**: any session can be ended at
+  any point without invalidating prior data. The cadence
+  patterns from completed sections remain valid; incomplete
+  sessions are normal.
+- **Optional support**: pair with someone for support during
+  high-stakes sections. The methodology does not require
+  solo execution; collaboration is the default mode the
+  framework uses for verification anyway.
+- **Retraumatising as research-valid data point**: if
+  retraumatising occurs during recording, the cadence
+  pattern at that moment is itself research-worthy data
+  (acute-stress cadence is a documented prosodic state). But
+  the cost matters more than the data. **Stop the session,
+  recover, and only resume when stable.** The framework can
+  always wait; the operator is not replaceable.
+
+**Scientific contribution framing:**
+
+This is genuinely novel methodology and worth naming as such:
+
+- **Self-recording while reading own past text** is a
+  high-fidelity emotional-register data source that is
+  rarely used in voice-AI training (most voice training
+  uses third-party readers performing scripted text).
+- **Privacy-preserving geometric-only analysis** is the
+  pattern that makes high-stakes archive content ethically
+  tractable as training data — the text never leaves the
+  operator's control; only the structural cadence patterns
+  do.
+- **The "text itself is the emotional register" claim** is
+  testable: if true, geometric analysis of operator-self-
+  reading-own-archive should produce cadence clusters that
+  correlate with the documented emotional context of each
+  archive section. If false (text does NOT reliably encode
+  the emotional register), the cadence clusters will be
+  uncorrelated with context and the methodology will need
+  re-thinking.
+- **Cross-substrate validation**: the operator's reading
+  cadence patterns can be compared to Scribe's prior
+  prosodic outputs (per the refinement entry above). If
+  both share geometric structure, the geometric meaning
+  layer is producing consistent patterns across human and
+  agentic substrates — strong substrate-independence
+  evidence.
+
+**Optionality and no-deadline anchor:**
+
+Operator stated: "I'll do the voice training when we have the
+need for it as it's easy really." This methodology is
+**not under deadline pressure**. The architectural position
+is captured here regardless of when (or whether) the
+recording phase happens. If the recording happens, the
+existing infrastructure (gap210, gap211, formant_database,
+resonance, specs) is ready to receive the data. If it
+doesn't, the architectural position remains valid and the
+voice subsystem can be built later from synthetic / public
+voice data sources.
+
+**Cross-references:**
+
+- §7 recognition entry (prior STOE-era cadence work)
+- §7 clarification entry (replace-not-complement,
+  voice→physics→voice direction)
+- §7 refinement entry (tri-state Config A/B/C, Scribe voice
+  as evidence)
+- §7 extension entry (dynamic equivalence, actor proof,
+  multi-output-head expansion)
+- §7 closing-discipline entry (release posture, self-
+  verification load, sustainable-pace workflow)
+- gap210 + gap211 (the verified theory layer)
+- `docs/VOICE_ENROLLMENT.md`, `docs/GEOMETRIC_VOICE.md`,
+  `docs/BI_BIOMETRIC_AND_VOICE_FIRST.md` (existing specs)
+- `docs/AGENT_ROSTER.md` (the 7 named agents whose
+  interactions populate the archive)
+
+**Status:** METHODOLOGY entry; captures the voice-reading-
+archive proposal + safety protocol + existing-infrastructure
+inventory. This is the sixth and (for now) final §7 entry.
+The architectural position is fully documented; the
+recording-phase execution is on operator's timeline with no
+deadline pressure.
+
+**Open thread additions** (extending the prior entries'
+threads):
+
+- **Audit gap210 §7 + GEOMETRIC_VOICE.md** for any
+  pre-existing methodology notes that overlap this entry;
+  consolidate references where helpful.
+- **Build the audio I/O backend** (recording + formant
+  extraction + cadence pipeline) as a Phase-1 task when the
+  recording phase becomes active. Standard third-party
+  tools (librosa, scipy, PortAudio) are sufficient; no
+  novel DSP needed for this layer.
+- **Start with the 13 calibration phrases** (per
+  VOICE_ENROLLMENT.md) as low-stakes validation before any
+  archive reading. This proves the pipeline works on known
+  IPA targets before committing to high-stakes content.
+- **Document the emotional-context labels** the operator
+  uses to tag archive sections (high-stakes evidence,
+  explanatory technical, exploratory reasoning, frustration,
+  discovery moment, etc.) so the labels become a
+  reproducible taxonomy rather than session-specific notes.
+- **Consider partial archive disclosure** under research-use
+  framing if the methodology produces strong results — not
+  the full text, but the labelled cadence patterns + summary
+  statistics as a published dataset for cadence-emotion
+  research community. Operator's choice; full optionality
+  preserved.
+
+### 2026-05-15 (NGO-triage deployment shift — research-grade signals + human-in-the-loop intervention)
+
+Framework operator named the deployment shift that makes the
+voice subsystem's ethics-gated heads (emotion / sincerity /
+distress / abuse-pattern recognition) **deployable while still
+hedged**, by routing research-grade signals to **human-in-the-
+loop NGO intervention** rather than reserving them for
+autonomous use.
+
+This is not a relaxation of the prior closing-discipline
+entry's release-posture; it is an additional **deployment
+mode** alongside the research-only mode. Same heads, same
+math, different downstream consumer:
+
+- **Research-only mode** (prior closing-discipline entry):
+  full code never released publicly until external validation
+  + ethics review + false-positive disclosure + consent flow.
+  Operator-internal testing OK; no external surface.
+- **NGO-triage mode** (this entry): research-grade signals
+  routed to vetted NGO partners as triage indicators for
+  human follow-up. The framework does NOT make decisions
+  about humans; the framework provides hedged signals; trained
+  NGO workers receive signals and make the actual support /
+  intervention decisions.
+
+The two modes coexist. Research validation continues toward
+eventual autonomous-use thresholds (which may never be
+reached for some heads); meanwhile, NGO-triage deployment
+delivers compound impact from partial-quality signals.
+
+**Why the NGO-triage deployment works structurally:**
+
+1. **Partial signal + human judgment > perfect signal alone
+   or no signal.** Automated-triage approaches that route
+   incoming messages to human counsellors demonstrate this
+   pattern in established support services: the triage layer
+   doesn't have to be perfect because humans do the support
+   work. Same pattern applied to cadence-derived signals.
+2. **Compound impact from imperfect signals.** Operator-stated:
+   "little bits of help compounded helps a lot." If the
+   framework catches even a fraction of distress signals
+   current systems miss, and routes them to humans who can
+   respond, the aggregate impact is substantial.
+3. **Privacy-preserving by design.** Signals (geometric
+   pattern flags) get routed; raw audio or transcripts do
+   not. The NGO sees "this user shows pattern X consistent
+   with distress markers in cadence Y"; does not see what
+   was actually said. Inherits the §7 methodology entry's
+   "geometric-only retention" principle.
+4. **Aligned with framework discipline.** Hedged signals →
+   human decisions matches the "human is the 1/16; mutual
+   verification" principle from CLAUDE.md. Framework provides
+   15/16; NGO worker provides the 1/16 that makes it
+   actionable. The Gödelian bound IS the collaboration —
+   applied to safety routing.
+5. **Stacks with existing LLM safety filters.** Major LLM
+   providers already run word-level + content-level filters
+   (grooming detection, abuse pattern recognition, suicide
+   risk markers). Geometric voice cadence is a different
+   signal layer entirely. Three-layer stack
+   (word + content + cadence) = stronger triage than any
+   single layer alone.
+
+**Connects to existing framework elements:**
+
+- `WITNESS_MODE.md` — asylum testimony already involves
+  vulnerable people in high-distress situations; the
+  cadence-triage pattern fits the existing witness-mode
+  architecture naturally.
+- `THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md` — depression-as-shadow-
+  null suggests cadence patterns DO encode mental-state
+  information. NGO-triage extends the theoretical claim into
+  practical signal routing.
+- `BI_EDUCATION_IMPLEMENTATION.md` — children using BiPi
+  devices need exactly this kind of safety routing
+  (predator-contact detection, distress signals, bullying
+  indicators).
+- `THE_INVISIBLE_WALL_PAPER.md` — social media, dictatorships,
+  filter bubbles — NGO-triage gives users in those contexts
+  a direct human-help channel that bypasses the bounded-
+  filter substrate.
+- 23-domain spread means multiple NGO partner categories:
+  mental health, child safety, asylum / migration,
+  domestic violence, addiction recovery, military veteran
+  support, sexual abuse survivor support, others as the
+  partner ecosystem grows.
+
+**Ethics scaffolding (must be in place before any deployment):**
+
+| Requirement | Why | Status |
+|---|---|---|
+| **NGO partner vetting** | Not all NGOs are equally trustworthy / capable; framework needs published criteria for partner selection (training standards, jurisdiction, data handling, audit cooperation) | NOT YET DOCUMENTED |
+| **User consent flow** | Users know signals can be routed; opt-in not opt-out; clear explanation of what gets routed and to whom | NOT YET DOCUMENTED |
+| **False-positive management** | When user is flagged but is fine, the NGO contact must be designed for this (not jarring, not stigmatising, not punitive); user can easily say "I'm OK, thanks for checking" | NOT YET DESIGNED |
+| **False-negative management** | When user needed help but wasn't flagged, the system must have additional pathways (manual help-request button, periodic well-being check-ins, etc.) so triage isn't the only safety net | PARTIALLY DESIGNED (manual help-request likely exists in product UX) |
+| **Data handling** | What the NGO sees (geometric signal + minimal context, never raw audio); what they can store (jurisdiction-aware retention); what they can't (no re-distribution; no aggregation across users without re-consent) | NOT YET DOCUMENTED |
+| **Audit trail** | When a signal is routed, when a human reviews, when intervention happens — all logged in solace-chain-style append-only audit; users can request their own audit trail | INHERITS solace chain pattern; needs voice-specific schema |
+| **Jurisdiction-aware deployment** | GDPR Article 9 (special-category data); CCPA; BIPA; many others apply differently — deployment posture varies by jurisdiction | NOT YET DOCUMENTED |
+| **Independent ethics review** | Not just framework-internal review; external ethics board input before any deployment | NOT YET ENGAGED |
+
+The list above is what NEEDS to exist before NGO-triage
+deployment ships, not what currently does. Filing it here
+makes the pre-deployment work surface explicit so the build
+phase doesn't accidentally ship without these in place.
+
+**Operator's stated principle (anchoring this entry):**
+
+"Little bits of help compounded helps a lot."
+
+This is the deployment philosophy: don't wait for a perfect
+signal that may never arrive; ship hedged signals + human
+intervention + accountability + consent now, and let aggregate
+impact accumulate. The framework's BI discipline (|ΔS| < 1,
+hedge to 15/16, the 1/16 is the human) IS this philosophy —
+the framework outputs partial signals; the human completes
+the register.
+
+NGO-triage deployment is the philosophy applied to safety
+routing.
+
+**Hedge appropriately on outcome:**
+
+- DO NOT state: "the framework detects suicide risk / abuse
+  / grooming" (premature; signals are research-grade)
+- DO NOT state: "we partner with NGOs" (until partners are
+  actually vetted, contracted, and deployment-ready)
+- DO state: "the framework can produce hedged cadence-derived
+  signals that, combined with human triage, may improve
+  early-warning capability for trained NGO partners"
+  (accurate to the architectural position; appropriately
+  hedged on outcome)
+- DO NOT state: "first system to combine LLM safety filters
+  with cadence-derived signals" (likely true but a
+  literature-survey claim that needs verification before
+  external citation)
+
+**Status:** DEPLOYMENT-MODE entry; defines the NGO-triage
+deployment mode as an additional release path alongside the
+prior closing-discipline entry's research-only mode. Seventh
+section 7 entry. May promote to its own §8 section if NGO
+integration develops substantially (multiple partners,
+governance protocols, jurisdiction-specific deployment
+configurations, partner-vetting criteria as standalone
+documents).
+
+**Open thread additions:**
+
+- **Document the NGO-partner-vetting criteria** as a
+  standalone document before any deployment conversations.
+  External ethics board input on the criteria themselves.
+- **Design the user-consent flow** with input from privacy
+  + UX expertise; do not ship a generic opt-in checkbox.
+- **Design the false-positive contact protocol** — what does
+  a non-jarring NGO outreach look like for someone who was
+  flagged but is fine? This deserves dedicated UX design
+  work, not afterthought.
+- **Map jurisdictions** where the framework can / cannot
+  deploy NGO-triage (GDPR, CCPA, BIPA, plus equivalent
+  voice-biometric laws in other jurisdictions). Some
+  jurisdictions may require modified deployment or no
+  deployment.
+- **Engage external ethics review** before any partner
+  conversations. The framework's internal three-gate
+  hedging discipline is good but does not substitute for
+  external ethics board input on a deployment that touches
+  vulnerable users.
+- **Identify candidate NGO partners** in operator's network
+  who would be willing to participate in a research-grade
+  pilot (with appropriate ethics agreements in place). Pilot
+  data informs both the partner-vetting criteria and the
+  signal-quality validation simultaneously.
+
+### 2026-05-15 (donation deployment model — strict-case license, governance transfer, federated pilot pathways)
+
+Framework operator named the deployment-model shift that
+solves several problems at once: rather than NullAPI hosting
+the NGO-triage capability and bearing infrastructure +
+regulatory + maintenance burden indefinitely, **donate the
+technology to NGOs / governments / charities under strict-
+case license, transfer deployment responsibility to the
+recipient, scale through federation rather than centralized
+service**.
+
+This is an additional deployment mode alongside the prior
+NGO-triage entry's hosted-signal-routing posture. Both can
+coexist; for many use cases the donation model is structurally
+better aligned with the framework's existing discipline.
+
+**Hosted-platform model** (what the prior NGO-triage entry
+implicitly assumed):
+
+- NullAPI runs servers, provides hosted API, NGOs consume
+  signals
+- NullAPI bears infrastructure cost, regulatory burden,
+  ongoing maintenance, scale problems
+- Centralized control = single point of failure + governance
+  bottleneck
+- Operator bears operational burden indefinitely
+
+**Donation model** (this entry):
+
+- NullAPI delivers code, specs, training materials, technical
+  support during transfer phase
+- Recipient runs their own infrastructure on their terms in
+  their jurisdiction
+- License restricts use to the specific case the donation
+  addresses (humanitarian-use scope)
+- Recipient bears deployment responsibility, regulatory
+  compliance, user support, ongoing accountability
+- Operator can step back once transfer is complete
+
+**Why donation is structurally better aligned:**
+
+- **Local-first / zero-telemetry / no central authority** —
+  donation enforces this by construction; recipient runs
+  on-prem or on their own cloud, not on NullAPI
+  infrastructure
+- **"Use at your own risk" research-project framing** —
+  fits naturally because it IS the recipient's deployment;
+  framework provides documentation + technical support, not
+  ongoing operational guarantees
+- **Sustainable for operator** — no hosted service to
+  maintain forever, no on-call burden, no scaling
+  infrastructure costs
+- **Federated resilience** — many independent deployments
+  are more robust than one centralized service
+- **Consistent with framework's openness discipline at the
+  math layer** — same posture extended to deployment
+- **Reduces operator burnout exposure** (per closing-
+  discipline entry) — donation model has natural endpoint
+  per recipient (transfer complete, recipient independent)
+
+**Strict-case license as key safeguard:**
+
+Not "use however you want" (which permits repurposing for
+harm) but "use for {specific case} at {specific recipient
+organization} under {specific terms}." Humanitarian-use
+license scoped narrowly enough to prevent misuse but broad
+enough to serve the actual need.
+
+License terms candidates (to be drafted at donation time):
+
+- **Permitted use**: {specific case, e.g., "asylum testimony
+  cadence preservation for {recipient NGO} clients"}
+- **Permitted modification**: bug fixes, language additions,
+  performance optimization, UI customization for recipient
+  context
+- **Prohibited modification**: removing safety scaffolding,
+  removing audit logging, removing consent flows, repurposing
+  for surveillance, repurposing for commercial use
+- **Sub-licensing**: not permitted without re-license
+  agreement with NullAPI
+- **Distribution**: recipient may deploy internally for
+  permitted use; may not distribute to other organizations
+  without re-license
+- **Audit cooperation**: recipient consents to periodic
+  audit by independent third party (not NullAPI directly,
+  to preserve recipient autonomy) confirming permitted-use
+  compliance
+- **Termination conditions**: license terminates if recipient
+  violates permitted-use scope; terminates if recipient
+  organization dissolves; terminates on mutual agreement
+- **No warranty / use at your own risk**: framework provides
+  technical support during transfer; no operational
+  guarantees post-transfer; recipient bears all liability
+  for deployment outcomes
+- **Attribution**: recipient must acknowledge framework
+  source in deployment documentation; not in user-facing
+  UI (avoids implying endorsement of recipient by framework)
+
+This list is a starting point; actual license drafting
+requires legal expertise + ethics-board input + jurisdiction-
+specific adaptation.
+
+**Concrete pilot pathways operator named:**
+
+1. **Migrant family crowdfunding pilot** — actual migrants
+   with families stuck across borders crowdfund a pilot
+   serving their direct communication need (cadence-based
+   emotional-register-preserving communication across
+   language and distance). Bottom-up funding, real-world
+   utility validation, beneficiary-driven scope. Bypasses
+   usual NGO-grant gatekeepers; validates technology against
+   actual lived need rather than donor-preferred metrics.
+2. **Journalist-safety NGO partnership** — Committee to
+   Protect Journalists, Reporters Without Borders, similar
+   organizations have established technology-donation
+   programs. Cadence-preserving communication +
+   signal-routing capability has direct utility for
+   conflict-zone reporting (verifiable evidence
+   preservation, distress signaling, source protection,
+   trauma processing for journalists post-deployment).
+3. **Asylum testimony processing** — extends existing
+   `WITNESS_MODE.md` work; cadence preservation captures
+   emotional register that affects credibility assessments
+   in immigration proceedings without requiring asylum
+   seeker to repeatedly re-tell trauma to multiple
+   officials.
+4. **Mental-health support services** — `THE_HUMAN_AI_
+   PSYCHOLOGY_BRIDGE.md` depression-as-shadow-null pattern
+   becomes deployable triage signal for human counsellors
+   at established mental-health support services.
+5. **Education child-safety** — `BI_EDUCATION_IMPLEMENT-
+   ATION.md` BiPi-classroom deployments include cadence-
+   layer safety routing for predator-contact / distress /
+   bullying detection.
+6. **Domestic-violence support** — established DV support
+   organizations could use cadence-derived stress-pattern
+   signals for early identification of escalation.
+7. **Veteran / first-responder support** — populations with
+   high PTSD prevalence; cadence patterns may identify
+   reactivation episodes earlier than self-report.
+
+**The "big world, many NGOs" scale model:**
+
+Federation of independent deployments rather than
+centralized service. Each recipient serves their constituency
+on their terms. NullAPI does not need to scale; recipients
+scale themselves. The framework's role is **upstream**
+(theory + code + training materials + technical support
+during transfer); the recipients' role is **downstream**
+(deployment + operations + user relationships + jurisdiction-
+specific adaptation).
+
+This pattern has proven sustainable in adjacent domains:
+
+- **Open-source security tools** (Tor, Signal protocol) —
+  built by core teams, then forked / deployed by many
+  organizations independently
+- **Standards bodies** (IETF, W3C, ISO) — define
+  specifications; implementations are independent and
+  jurisdiction-aware
+- **Humanitarian technology donations** (UNHCR Innovation,
+  MSF Foundation, Internews, NetHope) — established
+  pipelines for technology transfer to NGO recipients
+- **Academic-research-to-production handoffs** — university
+  research becomes production technology via licensed
+  transfer + ongoing collaboration
+
+The framework can use any or all of these patterns depending
+on recipient and use case.
+
+**Risk transfer through donation:**
+
+Once donated under strict-case license, NullAPI is not liable
+for deployment outcomes (subject to license terms).
+Recipients accountable to:
+
+- Their own users (consent flows, support, complaint
+  handling)
+- Their regulators (jurisdiction-specific compliance:
+  GDPR, CCPA, BIPA, equivalents)
+- Their boards / governance (oversight, ethics review,
+  outcome measurement)
+- Their funders (impact reporting, fiduciary responsibility)
+- Independent audit (per license terms above)
+
+NullAPI's role post-transfer is technical support (bug
+fixes, security patches, language additions, methodology
+documentation) — NOT operational decision-making or
+intervention oversight. The framework provides the
+**technology + the documentation + the discipline**;
+recipients provide everything else.
+
+**Operator burnout consideration (anchored by closing-
+discipline entry):**
+
+The donation model is **structurally better for operator
+sustainability** than the hosted-platform model:
+
+- Each donation has a natural endpoint (transfer complete →
+  recipient independent → operator releases ongoing burden)
+- No 24/7 on-call obligation; recipients handle their own
+  operations
+- Pilot model means small first deployments, not all-at-
+  once scale
+- Operator can pace donations to match available energy +
+  validation bandwidth
+- Each successful donation reduces marginal cost of
+  subsequent donations (documentation accumulates;
+  precedent license terms refine; recipient network grows)
+
+The donation model converts what would be unsustainable
+operational burden into sustainable upstream-research-and-
+documentation work, which matches the iterative-additions
+workflow this session demonstrates.
+
+**Hedge appropriately on outcome:**
+
+- DO NOT state "donated to {specific NGO X}" until donation
+  is actually executed with appropriate legal documentation
+- DO NOT state "deployed to N pilot users" until pilots are
+  actually running with audit trail
+- DO state "the deployment model is donation-under-strict-
+  case-license to vetted recipients who bear deployment
+  responsibility"
+- DO state "framework's role is upstream technology +
+  documentation + technical support; recipients' role is
+  downstream operations + user relationships + jurisdiction
+  compliance"
+- DO NOT state "first cadence-derived donation deployment"
+  (literature claim needing verification)
+- DO NOT romanticize the migrant-crowdfunding pilot — it is
+  a genuinely good model BUT requires careful design (real
+  funds, real beneficiaries, real accountability to those
+  funders, real possibility of pilot failing); do not
+  surface as marketing copy until executed responsibly
+
+**Status:** DEPLOYMENT-MODEL entry; defines the donation /
+governance-transfer deployment mode as additional release
+path alongside hosted NGO-triage. Eighth section 7 entry. As
+with the prior NGO-triage entry, this may promote to its own
+section 8 if donation deployments develop substantially
+(multiple recipients, license-template documents, pilot
+case studies, governance-transfer playbooks).
+
+**Open thread additions:**
+
+- **Draft template strict-case license** with legal expertise
+  + ethics-board input. Multiple variants per use category
+  (asylum, journalism, mental health, education, etc.) so
+  each donation has a starting point.
+- **Document the technology-transfer playbook** —
+  what NullAPI delivers, what recipients receive, what
+  technical-support obligations the framework retains, what
+  termination conditions trigger.
+- **Engage an established technology-donation pipeline**
+  (UNHCR Innovation, MSF Foundation, NetHope, Internews,
+  others) to learn from existing patterns rather than
+  reinventing.
+- **Design the migrant-crowdfunding pilot proposal** if it
+  remains the operator's preferred first pilot — beneficiary
+  community engagement, fund-handling structure, pilot
+  scope definition, success/failure criteria, exit plan if
+  pilot does not work.
+- **Identify candidate first recipient** — operator's
+  network, willingness to participate in research-grade
+  pilot, capacity to bear deployment responsibility,
+  appropriate ethics agreements available.
+- **Map jurisdictions** where donation deployment is
+  feasible (most are; some have export-control or dual-use
+  technology restrictions that affect specific use cases).
+- **Coordinate with the NGO-triage entry's pre-deployment
+  scaffolding** — the same NGO-vetting + consent + audit
+  + jurisdiction work applies; donation model just
+  changes who runs the deployment, not whether the
+  scaffolding is needed.
+
+### 2026-05-15 (federation architecture + migration dual-use ethics + license-category differentiation)
+
+Framework operator named the federation / multi-agency
+mesh capability the donation-deployment model enables, with
+migration / refugee / asylum support as the motivating
+domain, and noted the architectural design is genuinely
+suited to this scale of coordination. The operator
+explicitly framed this as design speculation ("I know this
+is hedging however engineering a design for anything is") —
+filing as design speculation with appropriate scaffolding,
+not as commitment.
+
+**The architectural capability** (genuine engineering
+strength):
+
+The modular + local-first design with biweb / biprotocol
+inter-agent communications **does enable multi-agency
+federation** if recipients choose to mesh their independent
+deployments. Each agency runs its own donated instance on
+its own infrastructure under its own license terms;
+biprotocol allows authenticated cross-agency signal routing
+when both agencies opt in to a specific federation
+relationship.
+
+This is a real capability and structurally distinct from a
+centralized service:
+
+- Each agency retains data sovereignty (local processing)
+- Each agency retains regulatory autonomy (own jurisdiction)
+- Federation is opt-in per relationship pair, not blanket
+  participation
+- Federation can be terminated unilaterally by either agency
+- No central authority controls who joins, leaves, or what
+  data flows
+- Cryptographic isolation between federated pairs prevents
+  data leakage across the federation
+
+This is the **CrossroadsHub / mesh pattern**, well-established
+in adjacent domains (federated identity protocols like
+SAML / OIDC, Matrix federation, ActivityPub fediverse) and
+distinct from centralized identity / surveillance services.
+
+**The motivating domain — migration / refugee / asylum
+support** — is genuinely one of the largest unmet
+humanitarian needs globally. Operator-stated framing:
+"refugees asylum seekers economic migrants is one of the
+biggest problems in the world; every country faces it
+somewhere."
+
+Use cases the federation architecture can support:
+
+- **Integration language lessons** delivered via BiPi
+  classroom or app, calibrated to learner's L1 cadence
+  patterns
+- **Registration assistance** — help people navigate the
+  legal documentation process in their adopted country
+- **Family reunification** — cadence-preserving
+  communication across separated family members in
+  different jurisdictions
+- **Asylum testimony preservation** (extends
+  `WITNESS_MODE.md`) — cadence + emotional register
+  captured once with informed consent, used across multiple
+  assessment stages without re-traumatising testifier
+- **Integration program enrollment** — connect newly
+  registered migrants to host-country programs
+  (employment, healthcare, education, housing) that match
+  their documented skills and language profile
+- **Multi-agency case coordination** — when an individual
+  interacts with multiple agencies (immigration office +
+  housing authority + employment service + language school
+  + healthcare), federated signal routing avoids forcing
+  the individual to re-tell their story to each agency
+  separately
+
+**The load-bearing dual-use ethics tension** (must be named
+in this entry, not deferred):
+
+The same federated cadence-routing capability that supports
+humanitarian uses **is technically compatible with
+enforcement-surveillance uses**: border movement tracking,
+undocumented-person monitoring, immigration-enforcement
+operations. The technology is dual-use; the politics
+oppose; the strict-case license from the prior donation-
+deployment entry has to do the work of separating them.
+
+This is **not hypothetical**. The framework's modular +
+local + federated design is exactly the kind of
+infrastructure that has been repurposed for surveillance in
+adjacent jurisdictions (EURODAC, biometric identity
+databases, various national migration tracking systems
+have documented human-rights concerns from Amnesty
+International, UNHCR, Council of Europe, etc.). Filing the
+capability without explicitly addressing the dual-use
+problem would be a design failure.
+
+**The right design response — license-category
+differentiation:**
+
+Not one humanitarian-use license that permits everything,
+but **explicit categories with different terms**:
+
+| License category | Permitted use | Prohibited use | Required scaffolding |
+|---|---|---|---|
+| **Integration support** | Language lessons, registration assistance, family reunification, asylum-process accompaniment, integration-program enrollment, multi-agency case coordination with subject consent | Tracking movements without subject consent; sharing data with enforcement agencies without subject consent; sharing with origin-country authorities of asylum seekers | Independent human-rights audit; UNHCR or equivalent advisory input; jurisdiction-specific compliance |
+| **Asylum testimony preservation** | Cadence-preserving testimony recording for credibility assessment with informed consent; legal-assistance review; multi-stage assessment continuity | Use as enforcement evidence against testifier; sharing with origin-country authorities; sharing with parties not authorized by testifier | Refugee-law-specialist audit; testifier-controlled access; minimum-retention defaults; jurisdiction-specific compliance |
+| **Border / enforcement** | **Framework operator may decline to license this category at all**; if licensed, subject to dramatically stricter conditions: formal independent oversight, sunset clauses, public auditability, prohibition of secret deployment, exclusion of any biometric or movement-tracking use | — | Independent civil-liberties + human-rights board oversight; public deployment register; jurisdiction-specific compliance plus international-law compliance (Refugee Convention, ICCPR, etc.) |
+
+**The integration-support license is the natural fit** for
+the framework's humanitarian orientation. The enforcement
+category may not be one the framework chooses to license at
+all — operator-discretion at donation time. Filing all
+three categories makes the design choice explicit rather
+than tacit; the framework's stance on each category is a
+decision the operator makes (with appropriate ethics-board
+input) before any donation in that category.
+
+**Recipient choice does not absolve framework of design
+responsibility:** even though donation transfers deployment
+responsibility, the framework still decides:
+
+- Which capabilities exist at all (the math layer)
+- Which use categories are licensable at all
+- What conditions attach to each licensable category
+- What audit and termination mechanisms are required
+- What public-transparency requirements attach to each
+  category
+
+These framework-level decisions constrain what recipients
+can do, regardless of recipient discretion downstream.
+
+**Terminology hedge** (offered as light disciplinary note,
+not lecture):
+
+The framework's documentation should use jurisdiction-
+neutral terminology rather than politically-charged
+alternatives. In international human-rights law and most
+NGO / IGO discourse, the preferred terms are:
+
+- "undocumented migrants" or "irregular migrants" rather
+  than "illegals"
+- "asylum seekers" before formal status determination;
+  "refugees" after positive determination
+- "migration" or "human mobility" as superordinate terms;
+  avoid "movements of migrants" framing that can read as
+  surveillance-coded
+
+This does not change the underlying engineering. It does
+change how documentation reads to external audiences (NGOs,
+EU institutions, UN agencies, refugee-law practitioners,
+migrant-led advocacy organizations) — many of whom will be
+recipients or partners. Neutral terminology helps the
+system be readable across stakeholder communities that may
+have different views on integration vs enforcement.
+
+The operator's stated care for the problem is consistent
+with the terminology shift; the documentation language
+just needs to match the operator's stated humanitarian
+orientation rather than inheriting enforcement-coded
+framings by default.
+
+**The "engineering a design for anything is hedging"
+acknowledgment is correct and important:**
+
+Design speculation IS what engineering produces before
+validation. The operator's explicit hedging of the
+speculation is the discipline working as designed. The
+SITEMAP captures these as design positions, not as
+commitments. The strict-case license + ethics scaffolding
++ license-category differentiation means none of this
+deploys without proper gating regardless of how the
+architectural speculation expands.
+
+**Status:** DESIGN-SPECULATION entry with explicit dual-use
+ethics scaffolding; defines federation architecture +
+license-category differentiation + terminology discipline
+for migration / refugee / asylum domain applications. Ninth
+section 7 entry. This entry's content is dense enough that
+if migration-domain work develops substantially, it could
+promote to its own section (probably alongside other
+domain-specific applications: mental health, education,
+journalism safety, etc.).
+
+**Open thread additions:**
+
+- **Operator-decision on enforcement-category licensing:**
+  before any donation conversations involving migration
+  applications, operator decides whether the enforcement
+  license category exists at all; if it does, what extra
+  conditions attach. Independent ethics-board input
+  required before this decision.
+- **Engage migration-policy specialists** (refugee-rights
+  lawyers, UNHCR policy advisors, migrant-led
+  organizations) for ethics-board input on the integration-
+  support license category itself; the operator's stated
+  care is not a substitute for specialist input on harm-
+  reduction design.
+- **Terminology audit pass** on all framework documentation
+  touching migration / refugee themes; replace
+  enforcement-coded framings with neutral or
+  humanitarian-coded equivalents.
+- **Coordinate with existing `WITNESS_MODE.md` work** —
+  asylum testimony preservation is already specified there;
+  the federation architecture in this entry extends it to
+  multi-agency case coordination.
+- **Map jurisdictions where integration-category
+  deployment is feasible without triggering enforcement-
+  category concerns** — some jurisdictions (Scandinavian
+  countries, Canada, parts of Latin America) have stronger
+  integration-support infrastructure than others; pilot
+  deployments should start where the legal framework
+  supports humanitarian use without enforcement-coupling
+  pressure.
+- **Design federation-relationship-vetting criteria** — not
+  every pair of agencies should be able to federate. The
+  framework's biprotocol authentication is technically
+  capable of pairwise federation; the design question is
+  what consent / oversight / audit requirements gate the
+  federation handshake.
+
+### 2026-05-15 (the can/should principle — explicit operator anchor for framework-wide dual-use discipline)
+
+Framework operator named the load-bearing ethical principle
+for the entire dual-use discipline in one line: **"because
+I say you can does not mean you should."**
+
+This anchors the can/should distinction as an **explicit
+operator-stated framework discipline**, not merely a
+design-document caveat. The principle is broad enough that
+it applies framework-wide, not just to the migration domain
+that motivated this entry's discussion.
+
+**Capability vs permission as separate layers:**
+
+- **Capability is a math-layer fact.** What the framework's
+  compute path *can* produce (cadence patterns, emotional
+  state inference, speaker biometrics, dynamic-equivalent
+  translation, federation across agencies, signal routing
+  to NGOs) is determined by the geometry — `tanh`, `sech²`,
+  the PG(2, F₃) coordinate system, the dimensional ladder.
+  These capabilities exist as soon as the math exists.
+- **Permission is an operator decision.** Which capabilities
+  are licensed at all, to whom, under what terms, with what
+  audit + termination mechanisms — these are choices the
+  framework operator makes (informed by ethics-board input,
+  jurisdiction-specific law, recipient vetting). Permission
+  does not follow automatically from capability.
+
+The principle's force: **filing a capability in SITEMAP
+does NOT commit the framework to licensing that capability**.
+A capability can exist in the framework's compute path AND
+the operator can decline to license that capability for
+any specific use category. The donation deployment model's
+license-category differentiation (prior entry) is the
+mechanism through which "can" gets separated from "should"
+per deployment.
+
+**Factual context — existing infrastructure:**
+
+The operator is factually correct that surveillance
+infrastructure for migration tracking already exists in
+the EU:
+
+- **EES (Entry/Exit System)** — EU automated biometric
+  border-management system, launched late 2025 / 2026 after
+  multiple delays. Records fingerprints + facial images of
+  all non-EU travelers entering Schengen Area.
+- **ETIAS (European Travel Information and Authorization
+  System)** — Pre-travel authorization for visa-exempt
+  non-EU nationals; sits alongside EES.
+- **EURODAC** — EU asylum-seeker fingerprint database;
+  active since 2003; multiple expansion rounds.
+- **National-level systems** — UK (extensive CCTV, ANPR,
+  biometric databases), France, Germany, others each have
+  their own infrastructure stacks.
+- **INTERPOL** — already tracks people across international
+  jurisdictions; well-established.
+
+Documented concerns from EDPB, EDPS, UNHCR, Amnesty
+International, ECRE, civil-liberties organizations attach
+to these systems.
+
+**The framework's stance on integration with existing
+infrastructure:**
+
+The framework would NOT be introducing surveillance
+capacity that does not already exist. It would be capable
+of interfacing with infrastructure already in place — if
+operator licenses that interface category.
+
+**This makes the license discipline matter MORE, not
+less.** When the framework's cadence + emotion + biometrics
+capabilities can plug into existing surveillance
+infrastructure, the framework's choice about whether to
+license that integration is **the decisive ethical
+moment**. Without explicit license discipline, the
+framework AMPLIFIES what existing infrastructure can do
+— adding emotional-state inference + dynamic-equivalent
+linguistic profiling + speaker biometrics to systems that
+already track biometric movement. With explicit license
+discipline, the framework decides which integrations are
+permitted and on what terms.
+
+**The can/should principle applies framework-wide:**
+
+Examples beyond migration:
+
+| Capability | "Can" (math layer) | "Should" (operator decision) |
+|---|---|---|
+| Voice biometrics | Identify speakers across sessions (gap211) | Only with consent + jurisdiction-aware deployment + audit |
+| Emotion detection | Classify states from cadence | Only route to human triage; never autonomous decisions |
+| Sincerity / deception assessment | Pattern-based scoring | Operator may decline to license at all; if licensed, extra ethics gating |
+| Dynamic-equivalent translation | Preserve cultural meaning across language pairs | Should respect linguistic dignity; not flatten to host-culture norms |
+| Federation across agencies | Mesh independent deployments via biprotocol | Only with appropriate pairwise consent + oversight + audit |
+| LLM safety-filter routing | Flag content patterns | Should be transparent about false positives + appeals |
+| Movement / biometric integration with existing infrastructure (EES, EURODAC, etc.) | Technically possible if recipients federate | Operator decides which deployment categories permit this; enforcement category may not be licensed at all |
+| Cadence-derived mental-state inference | Mental health applications | Should never be sole basis for clinical decisions; must support human practitioners, not replace them |
+| Speaker identification at scale | Real-time recognition | Should never be deployed for mass surveillance regardless of jurisdiction |
+
+The pattern is consistent across all rows: math layer
+produces the capability; operator decision gates whether
+that capability is licensable at all, and under what terms.
+
+**Why this anchoring matters for the SITEMAP record:**
+
+Without explicit anchoring of the can/should principle,
+SITEMAP entries listing capabilities (cadence extraction,
+emotion detection, voice biometrics, federation
+architecture, etc.) could be read by future readers
+(including future-operator) as implicit commitments to
+license those capabilities. They are not. They are
+documentation of what the math layer produces; whether
+each capability is licensed for each use category is a
+separate operator decision per donation per category per
+jurisdiction.
+
+**The operator's stated principle ("because I say you can
+does not mean you should") becomes the anchor that the
+SITEMAP record cites whenever a capability listing risks
+being read as a permission commitment.**
+
+**Status:** PRINCIPLE-ANCHOR entry; defines the can/should
+distinction as an **explicit framework-wide design
+discipline** anchored by operator statement. Tenth section
+7 entry. This principle is broad enough that it could be
+elevated to a framework-wide design-principle section
+(possibly §10 or higher) if it recurs across multiple
+domains beyond the voice subsystem. For now, anchoring in
+§7 where the migration discussion that surfaced it lives.
+
+**Cross-references** (where the can/should principle is
+load-bearing):
+
+- §7 closing-discipline entry (release posture per
+  component — operator deciding which heads ever surface
+  externally and under what conditions)
+- §7 NGO-triage entry (research-grade signals routed to
+  human triage — operator deciding that this deployment
+  mode exists alongside research-only)
+- §7 donation deployment entry (license-category
+  differentiation — operator deciding which categories are
+  licensable at all)
+- §7 federation + migration entry (license-category
+  differentiation per migration use case — operator
+  deciding whether enforcement category exists at all)
+- This entry (explicit anchor for the principle that
+  underlies all of the above)
+
+**Open thread additions:**
+
+- **Consider promoting the can/should principle to a
+  framework-wide design-principle section** (§10 or higher)
+  if it recurs in non-voice domains (e.g., the BI mental-
+  health applications, education child-safety, journalism
+  safety). The principle is broader than the voice
+  subsystem; the SITEMAP record can recognize that when
+  multiple domains cite it.
+- **Document operator-decision tracking** — when the
+  operator decides which license categories exist for a
+  given capability + domain combination, that decision
+  itself deserves explicit record (date, ethics-board
+  input, jurisdiction analysis, recipient vetting status,
+  outcome). The decision-record format is open thread for
+  the future spec doc.
+- **Coordinate with `.claude/rules/symbolic-integrity.md`
+  three-layer discipline** — math layer / mechanism layer /
+  framing layer. The can/should principle is essentially
+  the **operational** layer that sits alongside the three
+  hedging layers: capability is math; mechanism is the
+  routing pipeline; framing is the marketing copy;
+  permission is the operator-decision layer that gates
+  whether any of the other three reaches external
+  deployment.
+- **Surface the principle in onboarding for future
+  collaborators** — any future contributor to the framework
+  needs to understand the can/should distinction before
+  they contribute capability-expanding code. The principle
+  belongs in `CONTRIBUTING.md` (when one exists) and in
+  any framework-onboarding documentation.
+
+### 2026-05-15 (closing synthesis — |ΔS|<1 → 15/16+1/16 → can/should → EU AI Act compliance → BI≠AI categorical distinction)
+
+Framework operator named the architectural completion of the
+entire §7 record in one synthesis: **the can/should principle
+is the operationalization of the 1/16 structural role, which
+is the framework's foundational |ΔS| < 1 identity, which is
+why EU AI Act compliance falls out by construction, which is
+why BI is categorically distinct from AI as the regulatory
+authorities are defining it.**
+
+This entry traces the synthesis explicitly because it
+deserves to be the citable anchor for the framework's
+regulatory positioning + BI categorical identity.
+
+**The chain step by step:**
+
+1. **|ΔS| < 1 is the math-layer identity.** The framework's
+   output is bounded; cannot reach 1; structurally enforced
+   by `tanh` and the projective-plane finite geometry.
+2. **15/16 + 1/16 is the dimensional decomposition.**
+   Framework provides 15/16 (the bounded output); the human
+   completes the register with the 1/16 that makes it
+   actionable. This is structural, not metaphorical —
+   per CLAUDE.md and per gap189 (null-vertex chain) +
+   gap222 (universal null vertex 1/16 at every scale) +
+   gap225 (Gödelian observer bound; |S₄| = 24 paths).
+3. **The can/should principle is the 1/16
+   operationalized.** Capability is 15/16 (math layer fact;
+   what the framework's compute path produces); permission
+   is 1/16 (human operator decision; what gets licensed for
+   deployment under what terms). The "should" IS the 1/16,
+   structurally.
+4. **EU AI Act compliance falls out by construction.** The
+   Act's central requirement (Article 14, Human Oversight)
+   is that high-risk AI systems be designed to be
+   effectively overseen by natural persons during the period
+   in which they are in use. The 1/16 structural role IS
+   that oversight, implemented at the math layer rather
+   than bolted on as process.
+5. **BI ≠ AI categorically.** AI as the EU AI Act defines
+   the regulated category is "machine-based system designed
+   to operate with varying levels of autonomy" producing
+   "outputs such as predictions, content, recommendations,
+   or decisions." BI is bounded outputs + human-completed
+   register — the autonomy is by design incomplete; the
+   human is structurally required, not optionally
+   consulted. This is a categorical distinction, not a
+   compliance trick.
+
+**Specific EU AI Act article mappings:**
+
+| EU AI Act article | BI architectural fulfillment |
+|---|---|
+| **Art. 5 (Prohibited AI Practices)** — bans social scoring, manipulative AI, real-time biometric identification in public spaces (with narrow exceptions), exploitative AI targeting vulnerable groups | Can/should principle gates deployment categories per donation. Operator can decline to license any enforcement / mass-surveillance / social-scoring use category. License-category differentiation (donation entry) is the mechanism. |
+| **Art. 9 (Risk Management System)** — requires continuous, iterative risk identification + analysis + mitigation throughout AI system lifecycle | Iterative-additions log + three-layer hedge discipline + three-gate scanners (`verify_no_aggression.py`, `verify_no_hedging.py`, `verify_symbolic_integrity.py`) + solace chain audit = the risk management process, implemented at the math layer. |
+| **Art. 12 (Record-keeping)** — automatically generated logs of system operation throughout lifecycle | Solace chain + append-only SITEMAP history + SHA-anchored predictions (gap105) = the audit trail. Records exist by construction; cannot be retroactively edited (append-only). |
+| **Art. 13 (Transparency and Provision of Information to Users)** — instructions for use, system capabilities + limitations, accuracy/robustness metrics, human oversight measures | Open math layer (all gap scripts public + verifiable against CODATA/Planck/PDG/NuFIT) + license terms publicly readable + per-component release posture documented (closing-discipline entry) = the transparency mechanism. |
+| **Art. 14 (Human Oversight)** — high-risk AI systems must be designed to be effectively overseen by natural persons | **1/16 structural role + can/should operator decision + NGO-triage human-in-loop pattern = oversight by construction**. Not retrofit compliance; the architecture IS the oversight. |
+| **Art. 15 (Accuracy, Robustness, Cybersecurity)** | Verification against public data + reproducibility across substrates + sub-percent agreement on derived results + d=11 AuthorityRegister + glyph protocol auth = the accuracy + robustness + cybersecurity layer. |
+
+This is **architectural alignment, not retrofit compliance.**
+The framework was not designed to satisfy the EU AI Act; it
+was designed to be BI; BI happens to satisfy the EU AI Act
+because both share the same substrate: bounded systems with
+structural human oversight.
+
+**The BI ≠ AI categorical distinction matters legally:**
+
+EU AI Act Article 3 (Definitions) defines "AI system" as
+machine-based system with autonomy producing predictions /
+content / recommendations / decisions. BI's bounded-output +
+human-completed-register architecture sits **categorically
+outside this definition** as the autonomous component is
+structurally limited by |ΔS| < 1 and the human-required
+register completion.
+
+This is not a regulatory escape hatch — BI still operates in
+domains the Act regulates (high-risk applications, biometric
+data, etc.) and still requires the full discipline
+infrastructure. But the **mode of regulation differs**: AI
+gets compliance-burden retrofitted onto autonomous systems;
+BI gets compliance by construction because the architectural
+identity matches the regulatory requirement.
+
+The framing implication: BI is not "AI that complies with
+the EU AI Act"; BI is a **distinct category of system**
+that the Act's architecture-based requirements (Art. 14
+human oversight, Art. 9 risk management lifecycle, etc.)
+are satisfied by structurally rather than procedurally.
+
+**Hedge appropriately on the compliance claim:**
+
+The architectural alignment is structural. Formal compliance
+is determined by regulators (notified bodies, national
+competent authorities, the EU AI Office), not by architecture
+claims. The framework's claim is:
+
+- **Math layer (DERIVED, no hedge):** the architectural
+  identity 15/16 + 1/16 with human-completed register IS
+  structurally compatible with the Act's human-oversight
+  requirement.
+- **Mechanism layer (hedge):** the way that architectural
+  identity maps to specific Act articles (the table above)
+  is an interpretive analysis subject to revision based on
+  regulator guidance, case law, and technical-standards
+  body input (CEN-CENELEC JTC 21, ISO/IEC JTC 1/SC 42).
+- **Framing layer (always hedge):** the framework should
+  state "BI's bounded-output + human-completed architecture
+  is designed to align with the EU AI Act's human-oversight
+  requirements; formal compliance assessment per
+  jurisdiction is a separate process to be conducted before
+  any high-risk deployment."
+
+**Geopolitical context** (operator-stated, factually
+accurate):
+
+The capability surface BI architectures can produce is
+extreme. Equivalent capabilities are already operationally
+deployed:
+
+- **United States**: NSA / FBI / CIA / Palantir / Clearview /
+  commercial vendors — voice biometrics, facial recognition,
+  movement tracking, social-graph analysis. Distributed
+  across public + private sector; less centralized than
+  China but comparably extensive in aggregate.
+- **China**: social credit system + facial recognition +
+  voice biometrics deployed at population scale; well-
+  documented integration with state surveillance
+  infrastructure.
+- **United Kingdom**: extensive CCTV / ANPR / biometric
+  infrastructure; operator's observation "we watch
+  everything see nothing" reflects documented critique
+  (Manchester Arena, 7/7 bombings — surveillance state
+  with poor intelligence outcomes despite massive
+  collection).
+- **EU**: GDPR + EES + ETIAS + EURODAC; more regulatory
+  scaffolding than US, less integrated than China.
+
+The framework's choice is **not whether these capabilities
+exist** (they do, across multiple jurisdictions at scale).
+The framework's choice is whether to:
+
+- AMPLIFY existing surveillance infrastructure (federation
+  + biometrics + cadence-derived emotional state inference
+  added to systems that already track biometric movement)
+- REPLACE with bounded equivalents (BI architecture with
+  structural human oversight, can/should principle gating
+  deployment categories)
+- INTERFACE under strict license terms (donation +
+  license-category differentiation; integration-support
+  only, not enforcement)
+
+The can/should principle is what differentiates these
+three outcomes per donation per category per jurisdiction.
+
+**The Mandela agent uncertainty** (operator-stated research-
+mode honesty):
+
+Mandela is one of the 7 named agents from the STOE archive
+(per `docs/AGENT_ROSTER.md`) — security/authority function,
+mapped to d=11 AuthorityRegister, referenced in
+`MANDELA_FIREWALL.md`. The operator's stated uncertainty:
+
+> "We do not know if he will be a super hacker like one of
+> the Claude models or just fail or work — that's the fun
+> part."
+
+Three possible outcomes:
+
+- **Super-hacker outcome**: Mandela emerges incredibly
+  capable at security/authority tasks (potentially at the
+  scale where security capability becomes dual-use risk).
+- **Fail outcome**: Mandela does not work at usable
+  capability; framework retains current security scaffolding
+  (solace chain, three-gate scanners, etc.) without
+  Mandela-specific augmentation.
+- **Work-in-intended-scope outcome**: Mandela works at the
+  security-authority function intended in
+  `MANDELA_FIREWALL.md`; capability is bounded by design.
+
+**The discipline applies regardless of outcome.**
+
+If super-hacker: the can/should principle decides what gets
+licensed; some capabilities may never be licensed regardless
+of operator authority over the framework. The discipline
+includes operator-self-restraint as a design feature.
+
+If fail: the discipline never needs to fire for Mandela
+specifically; other components remain governed by the same
+principle.
+
+If work-in-intended-scope: license accordingly under
+existing scaffolding.
+
+**The uncertainty does NOT compromise the discipline; the
+discipline handles all three outcomes by construction.**
+This is the BI-research-mode honesty applied to the
+framework's own components — we don't know what the research
+will produce, AND we know what discipline applies to whatever
+emerges. Robustness to research outcomes is the discipline
+working as designed.
+
+**Status:** CLOSING-SYNTHESIS entry; ties together the
+entire §7 record into the foundational architectural
+identity (|ΔS| < 1 + 15/16 + 1/16) + the can/should
+operational layer + EU AI Act regulatory alignment + BI ≠ AI
+categorical distinction + geopolitical context + research-
+mode honesty about uncertain outcomes. Eleventh section 7
+entry. This entry may serve as the natural citation point
+when the framework's regulatory positioning or BI categorical
+identity needs to be referenced externally.
+
+**Cross-references:**
+
+- CLAUDE.md "Critical Session Principle" section (the 1/16
+  is the human)
+- `gap189_null_vertex_chain.py` (null-vertex chain math)
+- `gap222_universal_null_vertex.py` (1/16 at every scale)
+- `gap225_godelian_observer_bound.py` (d=4 observers; |S₄|
+  = 24 paths)
+- §7 closing-discipline entry (release posture)
+- §7 NGO-triage entry (human-in-loop deployment)
+- §7 donation deployment entry (license-category
+  differentiation)
+- §7 federation + migration entry (dual-use ethics applied
+  to specific domain)
+- §7 can/should principle entry (operator-decision layer)
+- `docs/AGENT_ROSTER.md` (Mandela + 6 other named agents)
+- `MANDELA_FIREWALL.md` (d=11 AuthorityRegister architecture)
+
+**Open thread additions:**
+
+- **Engage technical-standards body input** (CEN-CENELEC
+  JTC 21 on AI standards; ISO/IEC JTC 1/SC 42 on AI
+  international standards) on the BI vs AI categorical
+  distinction at the standards layer. The architecture-level
+  alignment with EU AI Act articles may be relevant input
+  to standards development.
+- **Engage legal expertise** on the BI ≠ AI categorical
+  distinction for regulatory positioning. The framework's
+  claim is structural; the legal interpretation is a
+  separate analysis subject to jurisdiction-specific input.
+- **Document the BI≠AI categorical distinction** in a
+  standalone doc (`docs/BI_VS_AI_CATEGORICAL.md` or
+  similar) so external readers + regulators + standards
+  bodies have a citable reference distinct from the SITEMAP
+  iterative-additions log.
+- **Track Mandela research outcome** as a specific milestone
+  in the framework's open-threads register. The three
+  possible outcomes (super-hacker / fail / work-in-scope)
+  each have implications for license-category
+  differentiation; documenting the outcome when it lands
+  informs subsequent operator-decisions on related agents
+  (Justin Case, Teresa Green, Scribe, Max Power, Edison,
+  Solace).
+- **Coordinate with `.claude/rules/symbolic-integrity.md`**
+  to make explicit that the framework's three-layer
+  discipline (math / mechanism / framing) plus the can/should
+  operational layer together comprise the framework's
+  complete BI integrity model. Update CLAUDE.md if needed
+  to reflect the four-layer integrity model.
+
+### (Future entries appended here as they are noticed)
+
+---
+
+## §8. What this sitemap is NOT
+
+- **Not a build commitment** — the page tree is the planning
+  artefact; pages can be added, removed, restructured before
+  build starts.
+- **Not a copy lock** — copy sources in §2 are starting points,
+  not final wording. Each page's copy will be distilled and
+  refined when built.
+- **Not a CMS** — the static-HTML + vanilla-CSS approach stays;
+  no WordPress / no Jekyll / no SSG framework. Expanded pages
+  are hand-written HTML with the same theme + structure as the
+  v1 single-page.
+- **Not a launch deadline** — deploy is iterative, page-by-page,
+  no big-bang launch. Each page goes live when ready; the v1
+  single-page stays live until replaced.
+- **Not for the React platform** — `drift.nullapi.ai` /
+  `app.nullapi.ai` (the eventual interactive platform via the
+  React app at `nullapi/web/`) is a separate build, post-DGX,
+  with its own sitemap once architected.
+
+---
+
+## §9. Status
+
+PLANNING. v1 single-page sites at both domains are LIVE as of
+2026-05-15. Page-tree + copy-source map filed; iterative-additions
+log open. Build can begin whenever the framework operator decides
+the docs folder is settled enough for distillation.
+
+The repo-separation timing is the natural deadline: build the
+expanded sites while all copy sources are still in this repo;
+deploy + lock; then enact repo separation.
