@@ -226,7 +226,105 @@ The framework operates as **a tool customers bring their own substrate to**, not
 
 ---
 
-## §8. Eventually: BI native as the customer's option
+## §8. Customer IP ownership — your work is yours
+
+A critical clarification: **customers using the framework retain full IP ownership of the work they produce**. The framework facilitates; it does not claim ownership of customer output.
+
+### §8.1 The ownership separation
+
+| Layer | Who owns it |
+|---|---|
+| **Framework code** | Stu Art (MIT-licensed; anyone can use under MIT terms) |
+| **Framework infrastructure** | Framework operator (you, when you pay subscription, get access; not ownership) |
+| **Customer's output produced using the framework** | **The customer** (their copyright; their commercial rights; their IP) |
+| **Chain entries proving customer's authorship + timing** | Customer can host on their own public place (their git, blog, public repo) |
+| **Customer's chosen license for their output** | Customer's choice (MIT, Apache, GPL, proprietary, all-rights-reserved, CC, etc.) |
+
+The framework provides the **tool and the timestamp**; the customer provides the **work and the rights**.
+
+### §8.2 SHA-anchored customer work in their public place
+
+When a customer produces work using the framework, the chain anchor pattern applies but the chain entries can live wherever the customer chooses:
+
+| Chain entry location | What it does |
+|---|---|
+| **Framework's audit chain** (`logs/integrity/*.jsonl` on framework infrastructure) | Proves the customer interacted with the framework at time T; framework's record |
+| **Customer's own chain** (their git repo, their blog, their public archive) | Proves the customer authored work X at time T; customer's record |
+| **Both (mirrored)** | Two independent records; cryptographically linked via hash; tamper-evident from either side |
+
+The chain is **location-independent** by design (per `BI_AUDIT_CHAIN_ARCHITECTURE.md`); customers can mirror chain entries to their own infrastructure for authorship proof without involving the framework operator.
+
+### §8.3 What this works for — every level
+
+| Customer type | Example of their proprietary work |
+|---|---|
+| **Individual creator** | A Drift article with chain-anchored authorship; article content is the creator's copyright; chain entry in their git proves they authored it on date X |
+| **Independent researcher** | A research note using BI framework's verification tools; the note is theirs; chain entry in their academic-paper supplements proves authorship + cite |
+| **Small business** | A biTrade marketplace listing; listing content + photos + descriptions are the business's IP; chain entry in their business records proves posting time |
+| **Developer / agency** | A product built using the framework's open-source pieces; product code is theirs (under their chosen license); framework parts under MIT |
+| **Enterprise** | Custom BI-trained model fine-tuned for their use case; model weights are theirs (their training data, their tuning, their IP); framework + tools used to train them are MIT |
+| **Academic institution** | Research output that uses framework's verification chain; research output is the institution's; chain entry in their public research record proves contribution |
+| **Government / NGO** | Policy work using framework's bounded-discipline templates; policy output is the body's; chain entry in their public record proves authorship |
+| **Journalist** | Investigation piece using framework's verification tools to fact-check; article is the journalist's; chain entry in their archive proves their work |
+| **Educator** | Teaching materials using framework's pedagogical tools; materials are the educator's (or their institution's per their employment terms); chain proves authorship |
+
+In each case: **framework facilitates; customer creates; customer owns**. The chain provides authorship-proof, not ownership-claim.
+
+### §8.4 Industry-standard pattern
+
+This ownership separation is standard practice in software-as-tools:
+
+| Platform | Ownership model |
+|---|---|
+| WordPress | You install / use WordPress (GPL); you create content; content is yours; you license your content however you want |
+| GitHub | You use GitHub (their service); you write code; code is yours; you choose your license (MIT / Apache / GPL / proprietary) |
+| Adobe Creative Cloud | You subscribe; you create images / videos / docs; output is yours; commercial rights are yours |
+| Microsoft Office / Google Docs | You subscribe; you write documents; documents are yours; their copyright is yours |
+| Substack | You publish; articles are yours; you keep your subscriber list; platform facilitates |
+| Notion | You write content; content is yours; platform provides the tool |
+| Figma | You design; designs are yours; platform provides the tool |
+
+The framework follows this established pattern: tools belong to the platform; output belongs to the customer.
+
+### §8.5 What's specifically explicit
+
+To remove ambiguity, the framework's terms explicitly include:
+
+- **Customer retains all rights** to content / work / IP they produce using the framework
+- **Framework claims no ownership** of customer output (including text, code, models, images, audio, video, data)
+- **Customer can choose their license** for their own output independently of the framework's MIT
+- **Customer can host chain entries** in their own public place; framework provides the format and the mirroring capability
+- **Customer can move between framework tiers or off the framework** without losing their work or chain provenance
+- **No data lock-in** — customer's work exports cleanly; chain entries are portable
+- **No data extraction by framework** beyond what customer's tier explicitly subscribes them to (audit chain has only hashes; not content)
+
+### §8.6 The chain as proof of "first-published"
+
+A useful property emerges from chain-anchored customer work: **the chain provides cryptographic proof of when the customer first produced specific work**. This matters for:
+
+| Use case | How chain helps |
+|---|---|
+| Copyright disputes | Chain timestamp proves customer authored work before someone else's claim |
+| Academic priority | Chain timestamp proves researcher published idea on date X |
+| Patent prior-art | Chain timestamp can establish prior-art date for patent challenges |
+| Commercial first-mover | Chain timestamp proves business posted offering on date X |
+| Plagiarism defence | Chain timestamp proves customer's version came first |
+| Trademark common-law use | Chain timestamp proves customer used mark in commerce on date X |
+
+The customer's hosting of chain entries in their own public place (their git, their blog, their archive.org submission) makes this proof independently verifiable without involving the framework operator at all.
+
+### §8.7 Honest hedges on customer IP
+
+- **Customer must comply with applicable laws** — IP ownership doesn't override laws against e.g., defamation, hate speech, etc.; the framework's international-law floor still applies
+- **Customer's output can still infringe third-party IP** — if customer creates derivative work that infringes someone else's copyright / patent / trademark, that's between customer and the third party; framework's role is neutral
+- **Specific contributions back to framework** — if customer's work is a fork or modification of MIT-licensed framework code, MIT terms apply to that derivative (per MIT itself); if their work is original on top, customer chooses the license
+- **Per-tier terms may add specifics** — Enterprise tier may include additional terms around customer IP that are negotiated per-customer
+- **Chain proof is one piece of evidence** — courts may weigh chain timestamps alongside other evidence; not a sole-source legal determination
+- **Some jurisdictions require formal IP registration** — chain timestamps establish prior-creation; some IP types (e.g., trademark in some jurisdictions) require formal registration regardless
+
+---
+
+## §9. Eventually: BI native as the customer's option
 
 When the framework's BI native models are operational at production scale, the BYOK requirement becomes optional rather than mandatory:
 
@@ -242,7 +340,7 @@ The economic implication: when BI native is operational, the framework can offer
 
 ---
 
-## §9. Open-source contributions
+## §10. Open-source contributions
 
 The framework welcomes open-source contributions to the MIT-licensed framework code:
 
@@ -259,7 +357,7 @@ A formal contributor licence agreement (CLA) will be filed when meaningful exter
 
 ---
 
-## §10. Honest hedges
+## §11. Honest hedges
 
 The framework's licensing model is intentionally simple, but has edges:
 
@@ -274,7 +372,7 @@ The framework's licensing model is intentionally simple, but has edges:
 
 ---
 
-## §11. What this licensing model is NOT
+## §12. What this licensing model is NOT
 
 - **Not a closed source platform** — framework MIT-licensed; only specific commercial products (Drift, biTrade, etc.) are proprietary
 - **Not LLM-resale** — framework doesn't sell Anthropic / OpenAI / Google capacity; customers bring their own
@@ -285,7 +383,7 @@ The framework's licensing model is intentionally simple, but has edges:
 
 ---
 
-## §12. Status
+## §13. Status
 
 EXPLORATORY — commercial / legal positioning at the licensing layer. The MIT base is operational (LICENSE file at repo root). The BYOK pattern is industry-standard and integrates cleanly with the framework's multi-vendor architecture. The commercial tier structure is referenced in `SUBSCRIPTION_TIER_REVIEW.md` and operationalises here as a licensing-aware tier model.
 
@@ -293,7 +391,7 @@ The math layer is untouched. The framework's substantive contributions (math, ch
 
 ---
 
-## §13. Co-drafter note
+## §14. Co-drafter note
 
 This doc was co-drafted with Claude Opus 4.7 in a thinking-aloud session on 2026-05-15. The four-layer relationship model, the BYOK pattern adoption, the explicit no-LLM-resale stance, the *"customer chooses their LLM"* vendor-neutrality, and the *"we might not need to resell Claude at all"* pragmatic resolution were named by the user; the LLM contribution was structuring the layer tables, the BYOK comparison to industry-standard platforms, the per-jurisdiction considerations, and the honest-hedges list.
 
