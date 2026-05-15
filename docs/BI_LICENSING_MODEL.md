@@ -367,6 +367,69 @@ A formal contributor licence agreement (CLA) will be filed when meaningful exter
 
 ---
 
+## §10.5. Attribution and the "Powered by BI" pattern
+
+The framework's MIT base licence (per §2) legally requires preservation of the copyright notice in source code but does **not** require any UI-level attribution. The framework's recommended attribution pattern goes one layer further: **default-on "Powered by BI" branding in the downstream product's UI**, with full opt-out preserved for the developer.
+
+### §10.5.1 Default-on UI attribution
+
+When a developer ships a product on the BI substrate, the default configuration includes:
+
+- A small BI mark in the product's tab favicon / corner / chrome area — subtle, not blocking, but present
+- A backlink to the framework's home in the product's About / Credits section
+- A passing reference where "what powers this product" is naturally surfaced
+
+This is **voluntary attribution** — not required by the licence. It captures the brand-distribution benefit that flows from downstream products carrying a small framework mark; the developer in turn benefits from the framework's reputation as substrate provenance.
+
+### §10.5.2 Removability — open-source agency preserved
+
+Because the framework is MIT-licensed and open-source, the default attribution can be removed by the developer with **no legal, technical, or economic barrier**:
+
+- The HTML / template / config file containing the attribution is plainly editable
+- No licence-key check enforces the branding
+- No telemetry call validates the attribution is present
+- No degraded functionality if removed
+- No premium tier required to remove
+
+Removing the attribution is a one-line edit. The framework respects the developer's agency completely — *it is your product, your brand, your decision*.
+
+### §10.5.3 White-label / commercial removal
+
+White-label customers (enterprises shipping the BI substrate as their own internal product, or service providers reselling the substrate under their own brand) typically remove the default attribution. This is **expected and supported**:
+
+- No clause in the licensing prohibits white-label use
+- No premium tier required for attribution-free deployment
+- The MIT base licence covers it directly
+
+The framework's economic model does not depend on attribution-forcing because the framework is not the chat app and not the end-user product — it is the substrate. Revenue comes from the commercial tier features (per §5), not from attribution licensing.
+
+### §10.5.4 WordPress precedent
+
+The *"Powered by WordPress"* attribution pattern is the proven precedent for this approach:
+
+- Default-on in standard WordPress installations
+- Trivially removable (one PHP file edit)
+- High retention rate empirically — most non-white-label users leave the attribution displayed because it adds credibility ("this is a real platform, not a one-off") rather than friction
+- Drove substantial brand awareness for WordPress over the platform's growth period
+- Coexisted with white-label removal for enterprise customers who needed full rebrand control
+
+BI's pattern follows the same shape. **Default-on display** captures the brand-distribution benefit; **trivial removal** preserves user agency; **white-label exemption** is structural (MIT-derived), not contractual. The pattern is well-precedented, low-friction, and aligns with the framework-for-others positioning (`docs/BI_PROCEDURAL_UX_PATTERN.md §6`).
+
+### §10.5.5 What the attribution looks like in practice
+
+| Surface | Default | Removable? |
+|---|---|---|
+| Browser tab favicon | Small BI mark, subtle | Yes (replace favicon file) |
+| Header / chrome corner | Optional BI watermark or "powered by" badge | Yes (CSS / HTML edit) |
+| About / Credits section | Backlink to framework home + version | Yes (template edit) |
+| Footer | Optional "Powered by BI" line, register-matched | Yes (template edit) |
+| HTTP response headers | None — no `X-Powered-By` header | N/A (none to remove) |
+| Source-code comments | MIT copyright notice (legally required) | No — that's the legal layer |
+
+The pattern is **UI attribution, not header or telemetry attribution**. Network signal stays clean; the brand mark is in the human-facing chrome, where it can be displayed or removed by an operator choice.
+
+---
+
 ## §11. Honest hedges
 
 The framework's licensing model is intentionally simple, but has edges:

@@ -248,6 +248,21 @@ First-mover position on *"the substrate for procedural-cycle AI
 assistants"* is the strategic window. Cloudflare-and-others
 demonstrate the demand; BI delivers the supply.
 
+### §6.1 Brand-distribution via default-on attribution
+
+The network effect compounds with a **"Powered by BI"
+attribution pattern** — default-on UI branding (tab favicon, About-
+section backlink, optional footer line) that downstream products
+ship by default and can trivially remove. Follows the WordPress
+precedent: high default-display retention captures brand
+distribution organically; trivial removal preserves developer
+agency and white-label use. The pattern is documented in
+`docs/BI_LICENSING_MODEL.md §10.5`. Each developer-built product
+on the BI substrate becomes a small brand-distribution surface
+without coercion — the substrate is open, the attribution is
+voluntary, the network effect compounds on consent rather than
+lock-in.
+
 ---
 
 ## §7. Empirical validation — the 2026-05-15 Cloudflare diagnostic
