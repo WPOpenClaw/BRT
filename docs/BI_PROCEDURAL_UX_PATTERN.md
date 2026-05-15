@@ -263,6 +263,25 @@ without coercion — the substrate is open, the attribution is
 voluntary, the network effect compounds on consent rather than
 lock-in.
 
+### §6.2 Researcher use case — procedural cycle scoped to research workflow
+
+The procedural-cycle pattern applies cleanly to individual
+researcher workflow as well as to AI-assistant UX for end users:
+*diagnose* (read framework state, identify open question),
+*propose* (enumerate derivation paths or verification approaches),
+*gate* (explicit confirmation before chain-anchored claims are
+committed), *execute* (run the derivation / verification),
+*report* (tabular receipt of what was checked + against what
+sources), *loop-close* (explicit review of the result before
+moving to the next iteration). The substrate is the researcher's
+LLM (Claude Code as a clean default; alternatives work); the
+gating is the framework's own three-gate verification chain at
+commit boundaries; the audit chain is the chain-anchored
+`logs/integrity/*.jsonl` record. See
+`docs/BI_RESEARCHER_PATTERN.md` for the full four-layer model
+(framework + substrate + customisation + audit) and the empirical
+15/16 + 1/16 collaboration pattern documented from operational use.
+
 ---
 
 ## §7. Empirical validation — the 2026-05-15 Cloudflare diagnostic
