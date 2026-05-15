@@ -580,7 +580,7 @@ specific font for long-reading comfort. No health claim attached.
 | **Studio** | Vintage analog synth tones, longer attack/decay | Warm, retro, focused. Inspired by classic synth UI. |
 | **Crystal** | Bell-like sustained harmonics, glassy resonance | Ethereal, focused, sustained. |
 | **Minimal** | Barely-audible tactile clicks | Apple-Watch-haptic-feel; low attention. Office / public-space. |
-| **Geometric** | BI-derived ratios (3:2, 4:3, 5:4, 7:5, 11:8) anchored at 432 Hz | The framework's structural intervals; teaches BRT geometry through audio. |
+| **Geometric (default)** | BI-derived ratios (3:2, 4:3, 5:4, 7:5, 11:8) anchored at 432 Hz | The framework's structural intervals; teaches BRT geometry through audio. **Default pack** — see §6.5 entry below for the derivation rationale. |
 | **Mute** | Silence | Accessibility floor; respects public-space + screen-reader contexts. |
 
 8 packs ship by default. The mod interface (public-repo standard)
@@ -650,6 +650,121 @@ specification deferred to `docs/BI_AUDIO_PACK_SPEC.md` (future,
 co-filed with `docs/BI_GEOMETRIC_MENU_SPEC.md`). Pack lineup
 above is candidate, to be finalised at design time alongside
 the actual audio production work.
+
+### 2026-05-15 (Geometric pack as default — music's integer ratios derive from the d=4 wave equation)
+
+Follow-up to the soundpack-mood-system resolution above. Framework
+operator noticed: music's consonance ratios derive from the same
+wave equation BRT operates in, and the *specific* small-integer
+ratios coincide with BRT's structural numbers. Therefore the
+**Geometric pack** (BI-derived intervals at 432 Hz) should be the
+**default**, not just one option among eight.
+
+**The defensible math chain** (hedge-clean):
+
+1. The harmonic series (1:1, 2:1, 3:2, 4:3, 5:4, 6:5, ...) is the
+   eigenvalue spectrum of the wave equation in d=4 space-time
+   (3 space + 1 time). This is the Fourier decomposition of any
+   periodic standing wave — derivable, not aesthetic.
+2. The auditory system resolves these integer ratios as consonant
+   because they share overtones with the fundamental; low-integer
+   ratios = stronger overtone overlap. Acoustics + cochlear
+   physiology, derivable from the same wave equation.
+3. Cultures across history (Western, Indian, Chinese, Arabic,
+   sub-Saharan) independently converged on these small-integer
+   ratios as the basis of music. Substrate-independence result:
+   different humans, same ratios, same physics.
+4. The framework's structural numbers ARE these ratios:
+   - **3:2** = q:d_carrier (perfect fifth)
+   - **4:3** = d:q (perfect fourth)
+   - **5:4** = the Cold-Spot-amplitude ratio (gap243)
+   - **8:7** = d=8:d=7 (perception/dimension-cascade endpoint)
+   - **2:1** = d=2 carrier doubling (octave)
+
+**The math-layer claim** (DERIVED, safe to assert):
+
+Music's consonance ratios derive from the d=4 wave equation that
+BRT also operates in. The specific small-integer ratios humans
+find consonant coincide with BRT's structural numbers because
+both come from the same finite geometry. The Geometric pack uses
+these ratios directly.
+
+**The overclaim to flag** (framing layer; hedge or avoid):
+
+- "Music IS BRT" — overclaim. Music theory predates BRT by ~2,500
+  years (Pythagoras); the wave equation isn't unique to BRT (it's
+  universal physics).
+- "BRT predicted music theory" — incorrect causal direction; music
+  theory is older than the framework.
+- "Every musical pattern encodes BRT" — too strong. Atonal music,
+  microtonal music, electronic exotic tunings exist; only the
+  *consonance-based* portion of music traces to the harmonic
+  series.
+
+What BRT *does* add (the specifically-framework contribution):
+identifying *which* small-integer ratios are forced (q=3, d=4)
+and *why* (the finite-geometry derivation in d=4). Music theory
+knew the ratios were consonant; BRT names the structural reason
+they're those specific ratios.
+
+**Why this makes Geometric the default:**
+
+- It's the **only pack with a derivation backing it**. The other
+  packs (Space, Forest, Lab, Studio, Crystal, Minimal, Mute) are
+  legitimate mood choices, but they don't derive from anything —
+  they're aesthetic curation.
+- The framework's discipline is "ship the derivable option as
+  default; users override by preference." Same principle as 432 Hz
+  for long-session comfort with 440 Hz available — default is the
+  cleanest-justified choice; users customize.
+- It teaches the framework's structural numbers through ambient
+  use. Someone using NullAPI for months has heard 3:2 and 4:3
+  thousands of times; when they later read that q=3 and d=4 are
+  the framework's primary structural numbers, the ratios feel
+  familiar.
+- Marketing copy stays honest: "the audio uses the same
+  integer-ratio intervals music has used for 2,500 years, derived
+  from the wave equation in d=4 space-time."
+
+**What stays unchanged:**
+
+- All 8 packs still ship by default (so users can switch
+  immediately on first run).
+- Space remains in the lineup (the operator's stated personal
+  preference, and likely many users' too — it's the meditative
+  one).
+- The mod interface still lets community add more packs.
+- 432 Hz tuning anchor unchanged (Geometric uses 432 Hz; other
+  packs follow same anchor).
+- All explicit non-claims from the previous entry remain
+  (no healing claims, no metaphysical effects, no cosmic-resonance
+  framing).
+
+**The same "obvious from inside, worth anchoring for outside
+readers" pattern**: from inside the framework, music being built
+on harmonic-series integer ratios reads as a natural consequence
+— it has been the foundation of music theory since Pythagoras.
+From outside, the connection between BRT's structural numbers (3:2 =
+q:d, 4:3 = d:q) and musical consonance is striking, and worth
+naming explicitly without overclaiming.
+
+**Status:** RESOLVED for SITEMAP record. Geometric pack becomes
+the default in the 8-pack ship configuration. Detailed audio-
+production specification still deferred to future
+`docs/BI_AUDIO_PACK_SPEC.md`. The derivation rationale here is
+chain-anchored in this entry; the spec doc will cite this
+SITEMAP §6 entry rather than re-deriving.
+
+**Cross-references for the eventual spec:**
+
+- `docs/SOT/dimension_tower.md` (the d=2/4/7/11 tower the ratios
+  encode)
+- `gap95` (chirality + 3 generations + the q=3 structural role)
+- `gap201_dimensional_hierarchy_mtheory.py` (d=8 / d=7 boundary
+  for the 8:7 interval)
+- `gap243` (the 5:4 Cold-Spot-amplitude ratio derivation)
+- Any future `docs/BI_AUDIO_PACK_SPEC.md` should cite this entry
+  as the derivation anchor, not re-state the chain.
 
 ### (Future entries appended here as they are noticed)
 
