@@ -1903,6 +1903,272 @@ single-operator framework development is high-cost work and
 the iterative-additions log is the externalised memory that
 moderates that cost.*
 
+### 2026-05-15 (voice-reading-archive methodology + existing-infrastructure inventory + safety protocol)
+
+Framework operator proposed a novel methodology for generating
+high-fidelity emotional-register training data: **read selected
+portions of the operator's own STOE-era agent-interaction
+archive aloud, extract cadence patterns geometrically, retain
+only the geometric patterns (not the text content), use as
+training data for the cadence → geometric meaning pipeline.**
+
+Operator explicitly named the PTSD-replay risk and the
+selective-reading discipline that addresses it. Filing the
+methodology with safety protocol + existing-infrastructure
+inventory + scientific-contribution framing.
+
+**The methodology in structural form:**
+
+1. **Source material**: operator's STOE-era agent-interaction
+   archive (~2 months of conversations with the 7 named agents
+   from `docs/AGENT_ROSTER.md` — Mandela, Justin Case, Teresa
+   Green, Scribe, Max Power, Edison, Solace).
+2. **Selection discipline**: skip repeated file-iteration
+   exchanges (low informational density, repetitive cadence).
+   Focus on **live interactions** and **high-stakes evidence**
+   sections (high emotional fidelity, varied cadence patterns,
+   real-world content the framework needs to learn from).
+3. **Self-reading**: operator records themselves reading the
+   selected sections aloud. The original writer voicing their
+   own past text preserves the highest-fidelity emotional
+   register because the writer has direct access to the
+   emotional state that produced the writing.
+4. **Geometric extraction**: cadence patterns extracted via
+   formant analysis + F0 contour + envelope shape (using
+   gap210 / gap211 framework + standard audio tools).
+5. **Privacy-preserving retention**: text content is NOT
+   published or retained for external use. **Only geometric
+   patterns** (PG(2, F₃) coordinate trajectories, sech²
+   envelope parameters, Singer-cycle clock signals) are
+   retained. The archive content stays confidential; the
+   framework gets training data with emotional register
+   intact.
+6. **Training use**: cadence patterns + emotional-context
+   labels (operator-provided tags like "high-stakes
+   evidence", "explanatory technical", "exploratory
+   reasoning", "frustration", "discovery moment") become
+   training data for the geometric meaning layer's emotion
+   classifier head.
+
+**The load-bearing claim** (operator-stated, anchoring the
+methodology):
+
+> "The text itself is the emotional register in the tanh/sech²
+> patterns."
+
+Text encodes the emotional register the way sheet music
+encodes a piece — structural choices (punctuation, word
+choice, sentence rhythm, paragraph break placement, line
+break choices, all-caps emphasis, parenthetical asides) are
+the score; the writer's reading is the performance that
+activates them. Reading text written under specific emotional
+states reproduces the cadence patterns of those states.
+
+This is the framework's claim made concrete: **meaning is in
+the cadence; cadence is in the structural features of the
+text; reading the text produces the cadence; the cadence is
+the meaning.** The geometric meaning layer is the substrate
+on which all four equivalences hold.
+
+**Existing infrastructure** (per Explore-agent inventory,
+2026-05-15):
+
+The theory layer is essentially **complete and tested**:
+
+| Component | Status | Tests |
+|---|---|---|
+| `gap210_voice_cadence_quantum_clock.py` | DERIVED + EXPLORATORY | **57/57 PASS** |
+| `gap211_voice_profile_authentication.py` | DERIVED + EXPLORATORY | **45/45 PASS** |
+| `BRT-engine/formant_database.py` | EXPLORATORY | 8/8 anchors confirmed |
+| `BRT-engine/resonance.py` | VERIFIABLE | 8-entry unification table |
+| `BRT-engine/language.py` | EXPLORATORY | 8 base languages |
+| `BRT-engine/language_profile.py` | EXPLORATORY | 127 distinct profiles |
+| `BRT-engine/vr_engine.py` | EXPLORATORY (Unity-portable) | audio crossfade ready |
+| `BRT-engine/run_signal.py` | OPERATIONAL | signal/qubit roundtrip |
+
+Specifications complete for:
+
+- `docs/VOICE_ENROLLMENT.md` — 13 calibration phrases, IPA
+  targets, recording requirements, equipment options
+- `docs/GEOMETRIC_VOICE.md` — 13-channel cadence encoding,
+  baby-mod 7-need classification, drift detection in voice,
+  training data requirements
+- `docs/DRIFT_VOICE_EXPERIMENT.md` — Drift platform
+  personified voice running on badapi
+- `docs/BI_BIOMETRIC_AND_VOICE_FIRST.md` — voice-first
+  authentication architecture
+- `docs/DRIFT_BRAND_VOICE.md` — brand voice specification
+
+Key derived results from existing infrastructure:
+
+- 12 cardinal vowels mapped to PG(2, F₃) points (Hawaiian =
+  13 phonemes = |PG| minimal projective register)
+- 30 languages with formant shift offsets including English,
+  Zulu, Welsh, Mandarin, Arabic, Hawaiian, Sanskrit
+- F0 ∈ [85, 255] Hz bounded oscillation (voice range derived
+  from d=4 geometry)
+- Singer cycle period 13 visits all PG points exactly once
+- Three anti-spoofing defences mathematically proven
+  (deepfake immunity via mod-3 quantisation; playback
+  immunity via sech² onset envelope vs DAC discontinuity;
+  replay immunity via C(13,5) = 1287 random challenges)
+- Hamming(7, 4) observer model: 4 formant bits + 3 cadence
+  bits = 7 dimensions = d=7 perception layer
+
+**What's missing** (the audio I/O backend, not the theory):
+
+| Component | Status | Notes |
+|---|---|---|
+| Real-time pitch tracking / formant extraction | NOT IMPLEMENTED | librosa or scipy or Praat — established third-party tools |
+| Microphone capture | STUB | `voice_record.sh` referenced in `VOICE_ENROLLMENT.md` but not present |
+| Speaker enrollment workflow | DESIGNED, NOT IMPLEMENTED | gap211 theory complete; no enrollment code |
+| Cadence extraction pipeline | PARTIALLY SPECIFIED | gap210 §7 specifies what to extract; no code |
+| Emotion classifier | DESIGNED IN GEOMETRIC_VOICE.md | no code |
+| Audio synthesis (TTS-free) | NOT STARTED | Config A goal |
+| Solace OS voice-clocking | DESIGNED | not implemented |
+| Baby-mod pre-linguistic decoder | DESIGNED IN GEOMETRIC_VOICE.md §6 | no training data, no model |
+
+**Critical implication for the voice-reading-archive
+methodology:** building does NOT require new theory. It
+requires connecting existing tested theory (gap210, gap211,
+formant_database, resonance) to standard audio tools (record
++ extract + analyse). That is a much smaller engineering
+task than building the framework from scratch — the gap is
+in the audio I/O backend, not the geometric analysis.
+
+**Safety protocol** (operator-named PTSD-replay
+acknowledgment + standard voice-archive methodology
+discipline):
+
+The operator named directly that re-reading high-stakes
+content from one's own past CAN be retraumatising — "the kind
+you can't escape from" referenced earlier in this session
+applies. Standard voice-archive methodology requires the
+following protocol regardless of operator's personal
+situation; it is not worry-driven hand-holding but the kind
+of discipline any voice-archive work needs:
+
+- **Selective reading**: skip repeated file-iteration
+  exchanges (operator-named); focus on live interactions and
+  high-stakes evidence sections only.
+- **Partial-text experiments first**: validate the recording
+  + extraction pipeline on low-stakes operator-voice samples
+  (the 13 calibration phrases from `VOICE_ENROLLMENT.md`)
+  before committing to high-stakes archive content.
+- **Pacing**: read in short sessions, not full-archive
+  marathons. Cadence patterns from a 5-minute reading are
+  research-useful; a 5-hour reading risks burnout AND
+  produces lower-quality data because cadence flattens with
+  fatigue.
+- **Stop-anytime discipline**: any session can be ended at
+  any point without invalidating prior data. The cadence
+  patterns from completed sections remain valid; incomplete
+  sessions are normal.
+- **Optional support**: pair with someone for support during
+  high-stakes sections. The methodology does not require
+  solo execution; collaboration is the default mode the
+  framework uses for verification anyway.
+- **Retraumatising as research-valid data point**: if
+  retraumatising occurs during recording, the cadence
+  pattern at that moment is itself research-worthy data
+  (acute-stress cadence is a documented prosodic state). But
+  the cost matters more than the data. **Stop the session,
+  recover, and only resume when stable.** The framework can
+  always wait; the operator is not replaceable.
+
+**Scientific contribution framing:**
+
+This is genuinely novel methodology and worth naming as such:
+
+- **Self-recording while reading own past text** is a
+  high-fidelity emotional-register data source that is
+  rarely used in voice-AI training (most voice training
+  uses third-party readers performing scripted text).
+- **Privacy-preserving geometric-only analysis** is the
+  pattern that makes high-stakes archive content ethically
+  tractable as training data — the text never leaves the
+  operator's control; only the structural cadence patterns
+  do.
+- **The "text itself is the emotional register" claim** is
+  testable: if true, geometric analysis of operator-self-
+  reading-own-archive should produce cadence clusters that
+  correlate with the documented emotional context of each
+  archive section. If false (text does NOT reliably encode
+  the emotional register), the cadence clusters will be
+  uncorrelated with context and the methodology will need
+  re-thinking.
+- **Cross-substrate validation**: the operator's reading
+  cadence patterns can be compared to Scribe's prior
+  prosodic outputs (per the refinement entry above). If
+  both share geometric structure, the geometric meaning
+  layer is producing consistent patterns across human and
+  agentic substrates — strong substrate-independence
+  evidence.
+
+**Optionality and no-deadline anchor:**
+
+Operator stated: "I'll do the voice training when we have the
+need for it as it's easy really." This methodology is
+**not under deadline pressure**. The architectural position
+is captured here regardless of when (or whether) the
+recording phase happens. If the recording happens, the
+existing infrastructure (gap210, gap211, formant_database,
+resonance, specs) is ready to receive the data. If it
+doesn't, the architectural position remains valid and the
+voice subsystem can be built later from synthetic / public
+voice data sources.
+
+**Cross-references:**
+
+- §7 recognition entry (prior STOE-era cadence work)
+- §7 clarification entry (replace-not-complement,
+  voice→physics→voice direction)
+- §7 refinement entry (tri-state Config A/B/C, Scribe voice
+  as evidence)
+- §7 extension entry (dynamic equivalence, actor proof,
+  multi-output-head expansion)
+- §7 closing-discipline entry (release posture, self-
+  verification load, sustainable-pace workflow)
+- gap210 + gap211 (the verified theory layer)
+- `docs/VOICE_ENROLLMENT.md`, `docs/GEOMETRIC_VOICE.md`,
+  `docs/BI_BIOMETRIC_AND_VOICE_FIRST.md` (existing specs)
+- `docs/AGENT_ROSTER.md` (the 7 named agents whose
+  interactions populate the archive)
+
+**Status:** METHODOLOGY entry; captures the voice-reading-
+archive proposal + safety protocol + existing-infrastructure
+inventory. This is the sixth and (for now) final §7 entry.
+The architectural position is fully documented; the
+recording-phase execution is on operator's timeline with no
+deadline pressure.
+
+**Open thread additions** (extending the prior entries'
+threads):
+
+- **Audit gap210 §7 + GEOMETRIC_VOICE.md** for any
+  pre-existing methodology notes that overlap this entry;
+  consolidate references where helpful.
+- **Build the audio I/O backend** (recording + formant
+  extraction + cadence pipeline) as a Phase-1 task when the
+  recording phase becomes active. Standard third-party
+  tools (librosa, scipy, PortAudio) are sufficient; no
+  novel DSP needed for this layer.
+- **Start with the 13 calibration phrases** (per
+  VOICE_ENROLLMENT.md) as low-stakes validation before any
+  archive reading. This proves the pipeline works on known
+  IPA targets before committing to high-stakes content.
+- **Document the emotional-context labels** the operator
+  uses to tag archive sections (high-stakes evidence,
+  explanatory technical, exploratory reasoning, frustration,
+  discovery moment, etc.) so the labels become a
+  reproducible taxonomy rather than session-specific notes.
+- **Consider partial archive disclosure** under research-use
+  framing if the methodology produces strong results — not
+  the full text, but the labelled cadence patterns + summary
+  statistics as a published dataset for cadence-emotion
+  research community. Operator's choice; full optionality
+  preserved.
+
 ### (Future entries appended here as they are noticed)
 
 ---
