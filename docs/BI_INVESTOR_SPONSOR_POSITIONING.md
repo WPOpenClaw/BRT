@@ -85,6 +85,13 @@ What investors get for that:
 - **Identified distribution gap to fund**: outreach, visibility,
   enterprise integration, early-customer incentives — all bounded
   work with known practices.
+- **De-risked customer-acquisition position**: BYOM / BYOK / BYOC
+  is architectural (see `docs/BI_BRING_YOUR_OWN.md`). Customers
+  keep their existing LLM provider relationships; BI is the
+  verification layer behind whatever they already use. That is a
+  far lower friction request than "replace your current AI
+  provider," and the cost structure does not require subsidising
+  frontier-model inference to compete.
 
 The asymmetry: most venture portfolios are full of strong-pitch /
 weak-tech or strong-tech / weak-market companies. A strong-tech +

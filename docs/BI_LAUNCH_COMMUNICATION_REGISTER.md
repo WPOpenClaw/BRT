@@ -136,6 +136,8 @@ From the session, lines that exemplify the register and could land in launch cop
 - *"We don't take privacy seriously — it's private"* (paradoxical pun that lands because privacy belongs to the user)
 - *"Heavy on substance, light on hype"* (register self-description)
 - *"The structure speaks for itself"* (faith in the work, not the marketing)
+- *"We don't want to be your chat app — we want to be the verification layer behind whatever you're using"* (BYOM-as-architecture positioning; see `docs/BI_BRING_YOUR_OWN.md`)
+- *"Bring whichever model you prefer. The architecture was always built to permit it."* (BYOM-as-property, not feature gap)
 
 Each of these is true, compressed, framework-discipline-consistent, and audience-aligned with the British / Mittelstand register.
 
