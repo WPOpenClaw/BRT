@@ -2617,6 +2617,225 @@ case studies, governance-transfer playbooks).
   changes who runs the deployment, not whether the
   scaffolding is needed.
 
+### 2026-05-15 (federation architecture + migration dual-use ethics + license-category differentiation)
+
+Framework operator named the federation / multi-agency
+mesh capability the donation-deployment model enables, with
+migration / refugee / asylum support as the motivating
+domain, and noted the architectural design is genuinely
+suited to this scale of coordination. The operator
+explicitly framed this as design speculation ("I know this
+is hedging however engineering a design for anything is") —
+filing as design speculation with appropriate scaffolding,
+not as commitment.
+
+**The architectural capability** (genuine engineering
+strength):
+
+The modular + local-first design with biweb / biprotocol
+inter-agent communications **does enable multi-agency
+federation** if recipients choose to mesh their independent
+deployments. Each agency runs its own donated instance on
+its own infrastructure under its own license terms;
+biprotocol allows authenticated cross-agency signal routing
+when both agencies opt in to a specific federation
+relationship.
+
+This is a real capability and structurally distinct from a
+centralized service:
+
+- Each agency retains data sovereignty (local processing)
+- Each agency retains regulatory autonomy (own jurisdiction)
+- Federation is opt-in per relationship pair, not blanket
+  participation
+- Federation can be terminated unilaterally by either agency
+- No central authority controls who joins, leaves, or what
+  data flows
+- Cryptographic isolation between federated pairs prevents
+  data leakage across the federation
+
+This is the **CrossroadsHub / mesh pattern**, well-established
+in adjacent domains (federated identity protocols like
+SAML / OIDC, Matrix federation, ActivityPub fediverse) and
+distinct from centralized identity / surveillance services.
+
+**The motivating domain — migration / refugee / asylum
+support** — is genuinely one of the largest unmet
+humanitarian needs globally. Operator-stated framing:
+"refugees asylum seekers economic migrants is one of the
+biggest problems in the world; every country faces it
+somewhere."
+
+Use cases the federation architecture can support:
+
+- **Integration language lessons** delivered via BiPi
+  classroom or app, calibrated to learner's L1 cadence
+  patterns
+- **Registration assistance** — help people navigate the
+  legal documentation process in their adopted country
+- **Family reunification** — cadence-preserving
+  communication across separated family members in
+  different jurisdictions
+- **Asylum testimony preservation** (extends
+  `WITNESS_MODE.md`) — cadence + emotional register
+  captured once with informed consent, used across multiple
+  assessment stages without re-traumatising testifier
+- **Integration program enrollment** — connect newly
+  registered migrants to host-country programs
+  (employment, healthcare, education, housing) that match
+  their documented skills and language profile
+- **Multi-agency case coordination** — when an individual
+  interacts with multiple agencies (immigration office +
+  housing authority + employment service + language school
+  + healthcare), federated signal routing avoids forcing
+  the individual to re-tell their story to each agency
+  separately
+
+**The load-bearing dual-use ethics tension** (must be named
+in this entry, not deferred):
+
+The same federated cadence-routing capability that supports
+humanitarian uses **is technically compatible with
+enforcement-surveillance uses**: border movement tracking,
+undocumented-person monitoring, immigration-enforcement
+operations. The technology is dual-use; the politics
+oppose; the strict-case license from the prior donation-
+deployment entry has to do the work of separating them.
+
+This is **not hypothetical**. The framework's modular +
+local + federated design is exactly the kind of
+infrastructure that has been repurposed for surveillance in
+adjacent jurisdictions (EURODAC, biometric identity
+databases, various national migration tracking systems
+have documented human-rights concerns from Amnesty
+International, UNHCR, Council of Europe, etc.). Filing the
+capability without explicitly addressing the dual-use
+problem would be a design failure.
+
+**The right design response — license-category
+differentiation:**
+
+Not one humanitarian-use license that permits everything,
+but **explicit categories with different terms**:
+
+| License category | Permitted use | Prohibited use | Required scaffolding |
+|---|---|---|---|
+| **Integration support** | Language lessons, registration assistance, family reunification, asylum-process accompaniment, integration-program enrollment, multi-agency case coordination with subject consent | Tracking movements without subject consent; sharing data with enforcement agencies without subject consent; sharing with origin-country authorities of asylum seekers | Independent human-rights audit; UNHCR or equivalent advisory input; jurisdiction-specific compliance |
+| **Asylum testimony preservation** | Cadence-preserving testimony recording for credibility assessment with informed consent; legal-assistance review; multi-stage assessment continuity | Use as enforcement evidence against testifier; sharing with origin-country authorities; sharing with parties not authorized by testifier | Refugee-law-specialist audit; testifier-controlled access; minimum-retention defaults; jurisdiction-specific compliance |
+| **Border / enforcement** | **Framework operator may decline to license this category at all**; if licensed, subject to dramatically stricter conditions: formal independent oversight, sunset clauses, public auditability, prohibition of secret deployment, exclusion of any biometric or movement-tracking use | — | Independent civil-liberties + human-rights board oversight; public deployment register; jurisdiction-specific compliance plus international-law compliance (Refugee Convention, ICCPR, etc.) |
+
+**The integration-support license is the natural fit** for
+the framework's humanitarian orientation. The enforcement
+category may not be one the framework chooses to license at
+all — operator-discretion at donation time. Filing all
+three categories makes the design choice explicit rather
+than tacit; the framework's stance on each category is a
+decision the operator makes (with appropriate ethics-board
+input) before any donation in that category.
+
+**Recipient choice does not absolve framework of design
+responsibility:** even though donation transfers deployment
+responsibility, the framework still decides:
+
+- Which capabilities exist at all (the math layer)
+- Which use categories are licensable at all
+- What conditions attach to each licensable category
+- What audit and termination mechanisms are required
+- What public-transparency requirements attach to each
+  category
+
+These framework-level decisions constrain what recipients
+can do, regardless of recipient discretion downstream.
+
+**Terminology hedge** (offered as light disciplinary note,
+not lecture):
+
+The framework's documentation should use jurisdiction-
+neutral terminology rather than politically-charged
+alternatives. In international human-rights law and most
+NGO / IGO discourse, the preferred terms are:
+
+- "undocumented migrants" or "irregular migrants" rather
+  than "illegals"
+- "asylum seekers" before formal status determination;
+  "refugees" after positive determination
+- "migration" or "human mobility" as superordinate terms;
+  avoid "movements of migrants" framing that can read as
+  surveillance-coded
+
+This does not change the underlying engineering. It does
+change how documentation reads to external audiences (NGOs,
+EU institutions, UN agencies, refugee-law practitioners,
+migrant-led advocacy organizations) — many of whom will be
+recipients or partners. Neutral terminology helps the
+system be readable across stakeholder communities that may
+have different views on integration vs enforcement.
+
+The operator's stated care for the problem is consistent
+with the terminology shift; the documentation language
+just needs to match the operator's stated humanitarian
+orientation rather than inheriting enforcement-coded
+framings by default.
+
+**The "engineering a design for anything is hedging"
+acknowledgment is correct and important:**
+
+Design speculation IS what engineering produces before
+validation. The operator's explicit hedging of the
+speculation is the discipline working as designed. The
+SITEMAP captures these as design positions, not as
+commitments. The strict-case license + ethics scaffolding
++ license-category differentiation means none of this
+deploys without proper gating regardless of how the
+architectural speculation expands.
+
+**Status:** DESIGN-SPECULATION entry with explicit dual-use
+ethics scaffolding; defines federation architecture +
+license-category differentiation + terminology discipline
+for migration / refugee / asylum domain applications. Ninth
+section 7 entry. This entry's content is dense enough that
+if migration-domain work develops substantially, it could
+promote to its own section (probably alongside other
+domain-specific applications: mental health, education,
+journalism safety, etc.).
+
+**Open thread additions:**
+
+- **Operator-decision on enforcement-category licensing:**
+  before any donation conversations involving migration
+  applications, operator decides whether the enforcement
+  license category exists at all; if it does, what extra
+  conditions attach. Independent ethics-board input
+  required before this decision.
+- **Engage migration-policy specialists** (refugee-rights
+  lawyers, UNHCR policy advisors, migrant-led
+  organizations) for ethics-board input on the integration-
+  support license category itself; the operator's stated
+  care is not a substitute for specialist input on harm-
+  reduction design.
+- **Terminology audit pass** on all framework documentation
+  touching migration / refugee themes; replace
+  enforcement-coded framings with neutral or
+  humanitarian-coded equivalents.
+- **Coordinate with existing `WITNESS_MODE.md` work** —
+  asylum testimony preservation is already specified there;
+  the federation architecture in this entry extends it to
+  multi-agency case coordination.
+- **Map jurisdictions where integration-category
+  deployment is feasible without triggering enforcement-
+  category concerns** — some jurisdictions (Scandinavian
+  countries, Canada, parts of Latin America) have stronger
+  integration-support infrastructure than others; pilot
+  deployments should start where the legal framework
+  supports humanitarian use without enforcement-coupling
+  pressure.
+- **Design federation-relationship-vetting criteria** — not
+  every pair of agencies should be able to federate. The
+  framework's biprotocol authentication is technically
+  capable of pairwise federation; the design question is
+  what consent / oversight / audit requirements gate the
+  federation handshake.
+
 ### (Future entries appended here as they are noticed)
 
 ---
