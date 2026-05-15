@@ -255,6 +255,109 @@ refine when building.
   as candidates for the `nullapi.ai/docs/skills-and-rules` and
   `badapi.org/architecture/` pages.
 
+### 2026-05-15 (logo-as-UX proposal)
+
+Grok generated a NullAPI logo with no BRT context (just "make a
+logo for nullapi"). The framework operator noticed:
+
+1. **Structural pattern-match (operator self-flagged):** two
+   triplets on either side of a central bound, with white space
+   surrounding — reads as 6 nodes + 1 bound (~7 elements), with
+   the surrounding space reading as the 1/16 around the 15/16.
+   Operator flagged this as their own pattern-matching; the
+   structural fit is suggestive but not load-bearing for the
+   design. (Grok's training has BRT-shaped concepts by now via
+   the cross-substrate audits, so the fit is either coincidence
+   or substrate-induced — not a pure prior.)
+2. **Load-bearing observation:** the logo is *already shaped
+   like a game UI*. Discrete nodes invite mouseover; the bound
+   suggests connection / chain; the white space is the user's
+   room. Game-interface familiarity means users will mouse over
+   without prompting — the affordance is built into the shape.
+
+**Proposal: the logo doubles as the primary UX surface.**
+
+**Use 1 — marketing-site navigation:**
+
+- Static rest state: just the logo.
+- Mouseover any node → that node glows + tooltip reveals one
+  framing (audit chain anchoring / BYOM / cross-substrate
+  verification / truth-loop / graceful degradation / bounded
+  confidence; central bound = "the chain itself").
+- Click → opens the corresponding deep page (`/architecture/
+  chain-anchoring`, `/architecture/byom`, etc.).
+- **The logo IS the site navigation.** No menu bar needed.
+
+**Use 2 — running-platform UI** (post-DGX, at app.nullapi.ai /
+drift.nullapi.ai):
+
+- Same logo shape, now as a fleet control surface.
+- Each node = an active agent (Mandela / Justin Case / Teresa
+  Green / Scribe / Max Power / Edison + Solace as the central
+  bound — maps cleanly to the seven-agent roster from
+  `AGENT_ROSTER.md`).
+- Node state visible: idle (faint), active (pulsing), busy
+  (animated), error (red tint).
+- Hover → see what that agent is doing right now.
+- Click → enter that agent's session.
+- **The logo IS the fleet dashboard.**
+
+**Use 3 — embeddable Web Component (`<nullapi-logo>`):**
+
+- Drop the logo anywhere; gets the interactive behaviour for free.
+- Customers using BYOM see their own agents in the same shape.
+- The Powered-by-BI attribution watermark
+  (`BI_LICENSING_MODEL.md §10.5`) IS this logo, scaled down,
+  visible everywhere customers deploy.
+
+**Use 4 — sitemap visualisation:**
+
+- The site tree itself (this doc's §1) could be rendered as
+  expanded versions of the logo, with nested triplet+bound
+  structures for the page-tree depth.
+
+**Why this is strong design** (independent of any pattern-match):
+
+- **One shape carries the whole brand AND functions as UI.**
+  Apple's apple, Twitter's bird, Google's G — single shape that
+  works at every scale, with affordances built in.
+- **Recognition transfers across surfaces.** Marketing site +
+  app + embed + watermark = same shape. Users learn it once,
+  recognise it everywhere.
+- **Graceful degradation built in.** The logo works as a static
+  image (no JS); the interactive layer enhances it; the platform
+  UI is the same shape at higher fidelity. Matches the
+  `BI_NATIVE_GRACEFUL_DEGRADATION.md §4` four-stage rollout.
+- **Procedural UX alignment.** The 6 nodes can map to the 6-step
+  procedural cycle (diagnose → propose → gate → execute → report
+  → loop-close from `BI_PROCEDURAL_UX_PATTERN.md`), with the
+  central bound being the loop closure. Same shape teaches the
+  underlying procedural discipline by visual repetition.
+
+**Implementation candidate pages:**
+
+- `nullapi.ai/` (hero element, replacing or augmenting the
+  current static text hero)
+- `nullapi.ai/architecture/` (overview page; click nodes for
+  deep dives)
+- (Future) `app.nullapi.ai/` fleet dashboard — same shape, active
+  state
+- `badapi.org/architecture/agent-fleet` (mirror of the same
+  shape, dark-themed)
+
+**Status:** PROPOSAL. The current static logo is the
+chain-anchored artefact. The interactive Web Component is
+deferred work; specification belongs in a future
+`docs/BI_INTERACTIVE_LOGO_SPEC.md` once the visual design and
+node-meaning mapping is settled.
+
+**Cross-reference:** when this is built, the spec should cite
+`BI_PROCEDURAL_UX_PATTERN.md` (for the procedural-cycle node
+mapping), `AGENT_ROSTER.md` (for the agent-dashboard node
+mapping), `BI_LICENSING_MODEL.md §10.5` (for the Powered-by-BI
+attribution use), and `BI_NATIVE_GRACEFUL_DEGRADATION.md`
+(for the static-to-interactive degradation path).
+
 ### (Future entries appended here as they are noticed)
 
 ---
