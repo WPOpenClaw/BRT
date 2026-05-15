@@ -1,0 +1,293 @@
+# Sitemap & Content Plan — nullapi.ai + badapi.org
+
+**Status**: PLANNING (v1 sites are live as single-page anchored
+sections; this doc captures the multi-page expansion plan and
+copy-source map so additions can be landed iteratively as the doc
+folder is reviewed and finalised).
+
+**Filed**: 2026-05-15 GMT
+**Trigger**: Grok completed a complex analysis of the `docs/`
+folder and confirmed all copy needed for the website expansion
+exists in the chain-anchored docs already; Grok suggested a
+sitemap to plan the multi-page build before this BRT repo goes
+private (per the repo-separation plan, only the new public
+physics-only `/BRT` repo will remain accessible).
+
+**Sequence intent**:
+
+1. nullapi.ai built out first (commercial / clinical face — primary
+   customer-facing surface)
+2. badapi.org adapted from nullapi.ai once the structure is
+   settled (open-source / research face — research community
+   surface, dark-themed counterpart)
+3. Iterative additions logged in §6 as they are found, so nothing
+   is lost between now and the build sprint
+
+---
+
+## §1. Site architecture (planned)
+
+### nullapi.ai page tree
+
+```
+nullapi.ai/
+├── /                          # index.html — hero + anchored sections (v1 LIVE)
+├── /about/
+│   ├── /                      # what NullAPI is, mission, ORCID, brief history
+│   ├── /team                  # solo + AI co-drafter disclosure
+│   └── /timeline              # brief operational timeline (Jan-May 2026)
+├── /architecture/
+│   ├── /                      # technical architecture overview
+│   ├── /byom                  # Bring Your Own Model deep-dive
+│   ├── /chain-anchoring       # chain-of-custody + audit chain
+│   ├── /procedural-cycle      # the 6-step procedural UX pattern
+│   ├── /three-domain          # nullapi.ai / badapi.org / nullapi.tech split
+│   └── /graceful-degradation  # the four-stage rollout + physical-layer
+├── /research/                 # pointer to badapi.org for full research
+├── /pricing/                  # commercial tier structure
+├── /docs/                     # developer documentation links
+│   ├── /getting-started
+│   ├── /skills-and-rules      # CLAUDE.md customisation pattern
+│   ├── /verification          # the three-gate discipline
+│   └── /api                   # api.nullapi.tech reference (post-DGX)
+├── /licensing/                # MIT base + BYOK + customer IP + Powered-by-BI
+├── /legal/
+│   ├── /terms
+│   ├── /privacy
+│   └── /attribution           # the Powered-by-BI pattern explained
+├── /contact/                  # mailto + contact info
+└── /sitemap.xml               # machine-readable
+```
+
+### badapi.org page tree (clone-and-adapt from nullapi.ai)
+
+```
+badapi.org/
+├── /                          # index.html — research hero + anchored sections (v1 LIVE)
+├── /research/
+│   ├── /                      # research home: physics, gap scripts, truth library
+│   ├── /verify-or-bash        # the §4 challenge: clone and run
+│   ├── /gap-scripts           # browse the 301 gap scripts by domain
+│   ├── /truth-library         # 64-constant cross-verified library
+│   └── /cross-substrate       # the cross-substrate audit chain
+├── /architecture/             # open-source architecture (technical depth)
+│   ├── /                      # geometric architecture overview
+│   ├── /dimension-tower       # d=2/4/7/11 + analytical proof
+│   ├── /agent-fleet           # Mandela / Edison / Solace / etc.
+│   ├── /glyph-substrate       # 256-glyph protocol
+│   └── /bounded-confidence    # |ΔS|<1, the confidence catastrophe
+├── /papers/                   # links to chain-anchored papers
+├── /reproduce/                # how to clone, run, verify
+├── /open-threads/             # OPEN_THREADS.md rendered for community
+├── /closed-problems/          # CLOSED_PROBLEMS.md rendered
+├── /licensing/                # MIT + open-source community norms
+├── /contact/                  # research-contact mailto
+└── /sitemap.xml               # machine-readable
+```
+
+The badapi tree is structurally similar to nullapi but **emphasis
+shifts**: nullapi front-loads commercial / customer-facing
+content; badapi front-loads research / verification / community
+content. The shared architecture pages (BYOM, chain-anchoring,
+procedural-cycle) appear on both sites with register-differentiated
+copy.
+
+---
+
+## §2. Copy sources per page
+
+Every page on both sites traces its copy back to chain-anchored
+docs in this repo. Listed per page (additions logged in §6 as they
+are identified):
+
+### nullapi.ai pages
+
+| Page | Primary copy source(s) | Secondary |
+|---|---|---|
+| `/` (current) | `BI_LAUNCH_COMMUNICATION_REGISTER.md`, `BI_BRING_YOUR_OWN.md` | `BI_AUDIT_CHAIN_ARCHITECTURE.md` |
+| `/about/` | `BRT_AS_RESEARCH_METHODOLOGY.md`, `FROM_STOE_TO_BRT.md` | `WORK_VOLUME_SINCE_FIRST_COMMIT.md` |
+| `/about/team` | `AUTHORSHIP_AND_AI_STATEMENT.md` | `BI_LAUNCH_COMMUNICATION_REGISTER.md` (register) |
+| `/about/timeline` | `WORK_VOLUME_SINCE_FIRST_COMMIT.md`, `THE_METHODOLOGY_TRUTH_LOOP.md` | git commit history |
+| `/architecture/` | `BI_BRING_YOUR_OWN.md` Abstract, `BI_PROCEDURAL_UX_PATTERN.md` Abstract | `THE_FLEET_ARCHITECTURE.md` |
+| `/architecture/byom` | `BI_BRING_YOUR_OWN.md` (full) | `BI_LICENSING_MODEL.md §3` (BYOK) |
+| `/architecture/chain-anchoring` | `BI_AUDIT_CHAIN_ARCHITECTURE.md`, `BI_CHAIN_OF_CUSTODY.md`, `BI_CHAIN_AS_TRUTH_SUBSTRATE.md` | — |
+| `/architecture/procedural-cycle` | `BI_PROCEDURAL_UX_PATTERN.md` (full) | `THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md` |
+| `/architecture/three-domain` | `nullapi/TODO.md` (architecture section), `BRAND_ARCHITECTURE_NULLAPI_BADAPI_SOLACE.md` | — |
+| `/architecture/graceful-degradation` | `BI_NATIVE_GRACEFUL_DEGRADATION.md` (full) | `BI_CHAIN_OF_CUSTODY.md §11.2` (field-resilience) |
+| `/research/` | (cross-link to badapi.org) | — |
+| `/pricing/` | `BI_LICENSING_MODEL.md §5` (commercial tier) | `BI_INVESTOR_SPONSOR_POSITIONING.md` |
+| `/docs/getting-started` | `nullapi/README.md`, `installer.sh` | — |
+| `/docs/skills-and-rules` | `BI_RESEARCHER_PATTERN.md §3` (customisation), `.claude/rules/*` | `CLAUDE.md` |
+| `/docs/verification` | `BI_PROCEDURAL_UX_PATTERN.md`, three-gate scripts | `verify_brt_2.1.py` |
+| `/docs/api` | (post-DGX; placeholder) | `nullapi/TODO.md` (api.nullapi.tech) |
+| `/licensing/` | `BI_LICENSING_MODEL.md` (full) | — |
+| `/legal/terms` | `BI_LICENSING_MODEL.md §5, §6, §11` | — |
+| `/legal/privacy` | `BI_CHAIN_OF_CUSTODY.md §3` (chain ID in plaintext, no telemetry) | `BI_BRING_YOUR_OWN.md` (BYOK = customer keeps relationship) |
+| `/legal/attribution` | `BI_LICENSING_MODEL.md §10.5` (Powered-by-BI pattern) | — |
+| `/contact/` | (mailto only for v1) | — |
+
+### badapi.org pages
+
+| Page | Primary copy source(s) | Secondary |
+|---|---|---|
+| `/` (current) | `BI_LAUNCH_COMMUNICATION_REGISTER.md`, `BI_BRING_YOUR_OWN.md` | `BI_AUDIT_CHAIN_ARCHITECTURE.md` |
+| `/research/` | `BI_MATH_BEFORE_ENGINEERING.md`, `verify_brt_2.1.py` output | Book 3 chapters |
+| `/research/verify-or-bash` | `BI_MATH_BEFORE_ENGINEERING.md §4` | `solace-agent/reference/GROK_*_REVIEW_*.md` (cross-substrate audit examples) |
+| `/research/gap-scripts` | repo's gap script index (CLAUDE.md domain table) | individual gap script docstrings |
+| `/research/truth-library` | `verify_brt_2.1.py` claims list | `gap177_truth_library.py` |
+| `/research/cross-substrate` | `solace-agent/reference/*_REVIEW_*.md` (all 6 review files) | `BI_RESEARCHER_PATTERN.md §6` |
+| `/architecture/` | `BI_PROCEDURAL_UX_PATTERN.md`, `THE_FLEET_ARCHITECTURE.md` | — |
+| `/architecture/dimension-tower` | `docs/SOT/dimension_tower.md`, `README.md` (Dimension Tower section) | `gap201_dimensional_hierarchy_mtheory.py` |
+| `/architecture/agent-fleet` | `AGENT_ROSTER.md`, `THE_PROJECTIVE_PLANE_FLEET.md` | `BRT-engine/solace_os.py` |
+| `/architecture/glyph-substrate` | `THE_BIPROTOCOL_AND_DESCRIPTION_LAYER.md`, `BRT-engine/glyphs.py` | gap190-191 |
+| `/architecture/bounded-confidence` | `THE_CONFIDENCE_CATASTROPHE.md`, `BOUNDED_INTELLIGENCE_PAPER.md` | gap222 / gap223 |
+| `/papers/` | `papers/` directory listing + `docs/D2_CARRIER_TRIPLET_THEOREM_PAPER.md` etc. | — |
+| `/reproduce/` | `installer.sh`, `nullapi/README.md`, `BI_RESEARCHER_PATTERN.md §4` | three-gate discipline scripts |
+| `/open-threads/` | `OPEN_THREADS.md` (rendered) | — |
+| `/closed-problems/` | `CLOSED_PROBLEMS.md` (rendered) | — |
+| `/licensing/` | `BI_LICENSING_MODEL.md` (open-source emphasis) | — |
+| `/contact/` | (mailto only for v1) | — |
+
+---
+
+## §3. Repo-separation context
+
+**Why this sitemap matters now**: per the
+`docs/REPO_SEPARATION_PLAN.md` plan + §13 addendum, this BRT
+repo goes private and a new public `/BRT` repo containing only
+the physics is created. All BI-positioning, business, and
+operational docs (the source material for the website) currently
+live in this repo. Once the separation is enacted, the website's
+copy sources move to one of:
+
+- The new public `/BRT` (physics-only) — for `/research/*` content
+  that is purely scientific
+- The new `/badapi` org / repo — for `/architecture/*` open-source
+  content
+- The new `/nullapi` org / repo (private) — for `/about/*`,
+  `/pricing/*`, `/legal/*` commercial content
+
+**The website itself is built BEFORE the repo separation**, while
+all the copy sources are still in one place. The static landing
+pages on DreamHost are independent of the repo state — they're
+HTML files served by DreamHost, with copy distilled from the
+docs but no live dependency on the repo.
+
+---
+
+## §4. Build sequence (when ready)
+
+1. **Design lock** — settle the visual register (current vanilla CSS
+   light theme for nullapi, dark for badapi) and any expansion of
+   typography / spacing / component patterns.
+2. **nullapi.ai page-by-page expansion** — work through the page
+   tree above, creating each page with copy distilled from the
+   per-page sources in §2. Each page is single-purpose, register-
+   matched, vanilla HTML + CSS, no JS unless required.
+3. **Sitemap.xml updates** — as each page is added, update
+   `nullapi/www/nullapi.ai/sitemap.xml` to include the new URL.
+4. **nullapi.ai live deploy** — FTP each new page to DreamHost as
+   it's ready (incremental deploys, no big-bang).
+5. **badapi.org clone-and-adapt** — once nullapi.ai is settled,
+   clone the page tree to badapi.org with register adaptation
+   (dark theme, research-emphasis copy, gap-scripts/truth-library
+   prominence).
+6. **badapi.org live deploy** — same FTP-incremental pattern.
+7. **Repo separation enacted** — only after both sites are stable
+   and copy sources have been distilled into their final form.
+
+The website's iterative-deploy property matches the procedural
+cycle: each page is its own diagnose → propose → gate → execute
+→ report → loop-close cycle, with the visible change at each
+step.
+
+---
+
+## §5. Iterative-additions workflow
+
+**The pattern**: as the framework operator (or the substrate)
+notices something in the docs that should land on the website,
+add it to §6 below. This prevents losses between now and the
+build sprint.
+
+**What counts as an "addition"**:
+
+- A new register marker / quote line for the launch copy
+- A new positioning angle that should have its own page or
+  prominent placement
+- A correction / refinement to existing copy plan
+- A page tree restructure
+- A copy-source relocation (when docs get refactored)
+- A "this should be visible to readers" insight from operational
+  experience
+
+**How to add**: just append to §6 with a date stamp and a brief
+reason. Don't worry about polish — capture the intent now,
+refine when building.
+
+---
+
+## §6. Iterative additions log
+
+### 2026-05-15 (initial filing)
+
+- **Sitemap created** (this doc) per Grok's suggestion after the
+  doc-folder analysis.
+- **Page tree drafted** (§1) for nullapi.ai (commercial face) +
+  badapi.org (research face); badapi to clone-and-adapt from
+  nullapi once nullapi is settled.
+- **Copy sources mapped** (§2) per planned page. Every page
+  traces back to chain-anchored docs in this repo.
+- **Cross-substrate audit chain** noted as primary copy source
+  for `badapi.org/research/cross-substrate`: the six files at
+  `solace-agent/reference/` (four Book 3 reviews from May 4 +
+  the two May 15 reviews of the BI doc and the Dimension Tower).
+  This is the operational evidence for the "verify-or-bash
+  challenge" being executable, not theoretical.
+- **The 15/16 + 1/16 collaboration pattern** (per
+  `BI_RESEARCHER_PATTERN.md §6`) named as a candidate for the
+  `badapi.org/research/cross-substrate` page — the documented
+  empirical instance from the d²=2ᵈ proof event is concrete
+  evidence the framework's structural prediction holds in
+  operation.
+- **The engineering layer** (`BI_RESEARCHER_PATTERN.md §3.1`) +
+  the chunk-size flag enhancement (`OPEN_THREADS.md §21`) named
+  as candidates for the `nullapi.ai/docs/skills-and-rules` and
+  `badapi.org/architecture/` pages.
+
+### (Future entries appended here as they are noticed)
+
+---
+
+## §7. What this sitemap is NOT
+
+- **Not a build commitment** — the page tree is the planning
+  artefact; pages can be added, removed, restructured before
+  build starts.
+- **Not a copy lock** — copy sources in §2 are starting points,
+  not final wording. Each page's copy will be distilled and
+  refined when built.
+- **Not a CMS** — the static-HTML + vanilla-CSS approach stays;
+  no WordPress / no Jekyll / no SSG framework. Expanded pages
+  are hand-written HTML with the same theme + structure as the
+  v1 single-page.
+- **Not a launch deadline** — deploy is iterative, page-by-page,
+  no big-bang launch. Each page goes live when ready; the v1
+  single-page stays live until replaced.
+- **Not for the React platform** — `drift.nullapi.ai` /
+  `app.nullapi.ai` (the eventual interactive platform via the
+  React app at `nullapi/web/`) is a separate build, post-DGX,
+  with its own sitemap once architected.
+
+---
+
+## §8. Status
+
+PLANNING. v1 single-page sites at both domains are LIVE as of
+2026-05-15. Page-tree + copy-source map filed; iterative-additions
+log open. Build can begin whenever the framework operator decides
+the docs folder is settled enough for distillation.
+
+The repo-separation timing is the natural deadline: build the
+expanded sites while all copy sources are still in this repo;
+deploy + lock; then enact repo separation.
