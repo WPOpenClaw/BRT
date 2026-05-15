@@ -766,6 +766,113 @@ SITEMAP §6 entry rather than re-deriving.
 - Any future `docs/BI_AUDIO_PACK_SPEC.md` should cite this entry
   as the derivation anchor, not re-state the chain.
 
+### 2026-05-15 (audio palette — the tail is the thing; ADSR + reverb + delay + per-solid acoustic-space character)
+
+Follow-up to the Geometric-default resolution above. Framework
+operator (42-year guitarist) flagged the gap the previous spec
+left open: **the note is 100ms; the event is the envelope plus
+the space the sound lives in**. A 256 Hz sine with zero release
+sounds clinical and synthetic; the same 256 Hz with a 2-second
+hall reverb sounds present and alive. The previous spec covered
+*pitch* but not *envelope* or *acoustic space*.
+
+**What the previous spec missed:**
+
+- **ADSR envelope** per pack (Attack / Decay / Sustain / Release).
+  Pure-pitch specification without envelope is incomplete; the
+  same frequency with different ADSR is a different sound event.
+- **Reverb character** — type (plate, hall, room, spring,
+  cathedral, granular cloud, shimmer), pre-delay, decay time,
+  damping, wet/dry mix.
+- **Delay** — single tap vs multi-tap, feedback amount,
+  ping-pong stereo, sync to UI tempo or free-running.
+- **Modulation on tail** — chorus / phaser / shimmer (octave-up
+  reverb sparkle) for Crystal-style packs.
+- **Spatial positioning** — pan, depth, stereo width, simulated
+  distance (early reflections vs late tail).
+- **Filter envelope on tail** — low-pass closing as tail fades
+  produces warmth; high-pass produces airiness.
+
+**Per-pack envelope + space contract** (candidate; finalise at
+production time):
+
+| Pack | Attack | Release | Reverb | Character |
+|---|---|---|---|---|
+| **Space** | 80ms slow | 4s long | Cathedral, high wet mix | Meditative, ambient |
+| **Forest** | 20ms natural | 1s with early reflections | Small room, low wet mix | Organic, intimate |
+| **Lab** | < 5ms instant | < 100ms sharp | Dry / minimal room | Clinical, professional |
+| **Studio** | 15ms slight curve | 1.5s plate | Plate reverb, medium wet | Warm, retro |
+| **Crystal** | 30ms bell | 3s with shimmer | Cathedral + octave-up shimmer | Ethereal, focused |
+| **Minimal** | < 5ms tactile | < 50ms ultra-short | Dry | Apple-Watch haptic feel |
+| **Geometric (default)** | 25ms moderate | 1.2s medium hall | Hall reverb at 432 Hz | Balanced; teaches BRT geometry |
+| **Mute** | N/A | N/A | N/A | Silence |
+
+**Tie-in to the morphing-polyhedra menu** (where this gets
+structurally interesting):
+
+**Dodecahedral speakers are real acoustic engineering**, not
+decorative. Brüel & Kjær, Norsonic, and others manufacture them
+because the 12-face geometry produces the most uniform
+omnidirectional radiation pattern — they are the **reference
+standard for room-impulse-response measurement (ISO 3382, ISO 140)**.
+When the menu morphs from cube to dodecahedron, having the
+*reverb characteristic* morph too matches real acoustic-engineering
+practice rather than being a decorative flourish.
+
+**Per-solid acoustic-space character** (matches real chamber
+acoustics — smaller volume + simpler geometry = shorter cleaner
+tail; more vertices + more diffuse = longer more-complex tail):
+
+| Solid | Vertices / Faces | Acoustic space | Tail length |
+|---|---|---|---|
+| Tetrahedron | 4 / 4 | Small intimate space, clean | ~300ms |
+| Cube | 8 / 6 | Standard rectangular room | ~800ms |
+| Octahedron | 6 / 8 | More diffuse than cube | ~1s |
+| Dodecahedron | 20 / 12 | Uniform-diffuse omnidirectional (reference geometry) | ~1.5s |
+| Icosahedron | 12 / 20 | Most diffuse cathedral-like tail | ~3s |
+
+**Note on BRT-consistency vs BRT-specificity:** the
+geometry-to-acoustics relationship above is **chamber acoustics**,
+not specifically BRT. It is BRT-*consistent* (the framework's
+preferred polyhedra map cleanly to physically-measurable acoustic
+behaviour) without being BRT-*specific* (acoustical engineers have
+known these geometric-radiation relationships since the early
+20th century). Same discipline as the previous Geometric-pack
+entry: ship what's derivable, don't claim BRT invented chamber
+acoustics.
+
+**Updated per-pack file contract** (additions to the previous
+entry's spec):
+
+Each pack ships not just OGG files but also:
+- `envelope.json` — per-sound-name ADSR values (attack_ms,
+  decay_ms, sustain_level, release_ms)
+- `reverb.json` — pack-wide reverb impulse-response file OR
+  algorithmic-reverb parameters (type, predelay_ms, decay_s,
+  damping_hz, wet_mix)
+- `delay.json` — optional; pack-wide delay parameters (taps_ms,
+  feedback, ping_pong_stereo)
+- `modulation.json` — optional; chorus/phaser/shimmer
+  parameters for tail enhancement
+- `space.json` — optional per-solid override file if pack
+  wants different acoustic-space character per polyhedral icon
+  vs the pack default
+
+**Operator's stated approach** (anchored in this entry's
+rationale): "match music tones to math shapes to see what
+happens once it's running I can use it I can actually say NO
+that sounds terrible moving on." Empirical-test discipline:
+build the candidate mapping from geometry, ship it, hear it,
+keep what works, swap what doesn't. Same falsification pattern
+as the gap scripts — the geometry suggests a candidate; reality
+tells you if it's right.
+
+**Status:** RESOLVED for SITEMAP record. The envelope + reverb +
+per-solid-acoustic-space character now goes into the future
+`docs/BI_AUDIO_PACK_SPEC.md` alongside the frequency and mood
+specifications. No claim that BRT invented these acoustic
+relationships; the framework just uses them.
+
 ### (Future entries appended here as they are noticed)
 
 ---
