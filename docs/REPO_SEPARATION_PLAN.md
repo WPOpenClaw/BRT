@@ -904,4 +904,218 @@ in their own time.
 
 ---
 
+## §13. Operational addendum (2026-05-15)
+
+Added after extended strategy discussion consolidating the
+operational reasoning for migration timing and risk profile.
+
+### §13.1 Natural-timing convergence
+
+Several operational events cluster in roughly the same
+window:
+
+| Event | Timing trigger |
+|---|---|
+| DGX provisioning (or Plan B hardware) | Awaiting Liam at Scan Computers; days away |
+| Production training begins | After hardware setup |
+| Website setup needed | nullapi.ai + badapi.org domains, hosting |
+| GitHub org creation | badapi org + nullapi org (separate from WPOpenClaw) |
+| Domain email setup | revdrstu@badapi.org, etc. per the original plan |
+| Migration execution | Aligns with all of the above |
+
+These all converge in the same operational window. **Doing
+the migration alongside the other launch infrastructure
+makes operational sense; doing it separately creates more
+work**. The natural inflection point is the hardware-and-
+launch readiness window.
+
+### §13.2 Drafts → consolidated published documents
+
+The current repo holds approximately 17+ session-filed docs
+(this session) plus ~150+ accumulated docs from prior work,
+~300 gap scripts, books, frontend, etc. After migration:
+
+| Current state | Post-migration |
+|---|---|
+| Hundreds of draft / working docs accumulating | Consolidated into key published docs (vision, terms, ethics, architecture overview) on websites |
+| Mixed audiences see mixed signal | Each audience sees clean targeted content |
+| Drafts visible to everyone with repo access | Drafts not surfaced publicly; published material is the public face |
+| Repo IS the primary surface | Website is primary surface; repo is for those who specifically want code |
+| Provenance via repo history | Provenance via chain + SHA anchors (location-independent) |
+
+**Drafts disappearing from public view when going commercial
+is standard practice**. Pre-commercial open exploration is
+appropriate when no commercial face exists; commercial
+launch warrants a clean public surface; the work doesn't
+disappear — it consolidates and moves to appropriate
+audiences. Drafts continue to exist (in BRT-Historical and
+in chain) for anyone with legitimate need; they're just not
+the public face.
+
+### §13.3 Chain transferability operational confirmation
+
+| Element | Transferable? | How |
+|---|---|---|
+| SHA anchors | Yes | Hash references work across repo boundaries |
+| Chain prev-hash linkage | Yes | Chain integrity preserved by hash linkage, not by location |
+| `.solace` files | Yes | Plain-text portable; same hash verifies regardless of location |
+| Audit logs | Yes | `logs/integrity/*.jsonl` can be mirrored anywhere |
+| Cryptographic provenance | Yes | The math doesn't care about repository host |
+
+**Anyone who wants to verify the work can verify it from
+any copy that preserves the chain**. Migration doesn't
+break the chain; the chain is location-independent by
+design.
+
+Practical implications:
+- New repos start with the chain entries that should be
+  there for their audience (BRT keeps physics chain; badapi
+  gets BI architecture chain; nullapi gets commercial-layer
+  chain; BRT-Historical keeps everything)
+- Each repo's chain remains independently verifiable
+- Cross-repo references work via SHA anchors
+- Mirrors / forks / Wayback snapshots all preserve the
+  cryptographic provenance
+
+### §13.4 Migration-risk assessment
+
+Current external uptake of `WPOpenClaw/BRT` (as of
+2026-05-15):
+
+| Metric | Count |
+|---|---|
+| GitHub stars | 3 |
+| Of which is the maintainer | 1 |
+| Of which is a WPOpenClaw WordPress follower | 1 |
+| Of which is a personal connection | 1 |
+| Forks | 0 |
+| Direct downloads / clones | Negligible |
+| Active external contributors | 0 |
+| Open pull requests | 0 |
+| Open external issues | 0 |
+
+**The framework has substantive work but minimal external
+visibility**. This is migration-favourable:
+
+| Risk dimension | Current state | After migration |
+|---|---|---|
+| User disruption | Effectively zero | None |
+| Fork displacement | Zero | None |
+| Download impact | Zero | None |
+| External notice | Negligible | Negligible |
+| Provenance preservation | Chain anchors everything | Chain still anchors everything |
+| Legal continuity | MIT license preserved | MIT license preserved |
+
+The migration risk is genuinely tiny because the framework
+hasn't had external uptake yet. **This is actually
+advantageous for the migration: do it before there's anyone
+to disrupt**. Once nullapi launches and users arrive,
+migration would be harder; doing it pre-launch is the right
+window.
+
+### §13.5 Historical preservation (Wayback Machine, MIT, prior copies)
+
+Pre-migration state preservation:
+
+| Preservation mechanism | What it preserves | Access |
+|---|---|---|
+| Wayback Machine snapshots | Public repo state at various points | Read-only, public, archive.org |
+| BRT-Historical repo | Full archive of pre-migration repo | Private; access on request |
+| Personal copies / clones | Whatever any user (none currently active) downloaded | Per user's local control |
+| Chain anchors | Cryptographic provenance | Verifiable from any copy |
+| MIT license | Legal continuity | Anyone can use prior work under MIT terms |
+
+After migration:
+- Wayback's snapshot preserves the historical public-repo state (read-only access for anyone who wants it)
+- Personal copies anyone made remain under MIT (legitimate prior use)
+- The chain in new repos cryptographically supersedes the historical version
+- BRT-Historical preserves the complete pre-migration archive privately
+- New work happens in appropriate new repos
+
+No one loses access to anything they had; the public face becomes appropriate; the framework's continuity is preserved via the chain.
+
+### §13.6 The "noone knows yet" window
+
+Migration risks compound with external attention. The current state:
+
+- Pre-attention (no audience to disrupt)
+- Pre-fork (no derivative works to coordinate)
+- Pre-customer (no commercial relationships to honour)
+- Pre-press (no public narrative to manage)
+
+**The migration timing window is maximally permissive**.
+Doing it now costs almost nothing; doing it after launch
+costs significantly more in user trust + URL preservation
++ redirect management + community-coordination overhead.
+
+This window will close as nullapi launches and users
+arrive. Migration should happen *before* that, ideally
+alongside the other launch infrastructure setup.
+
+### §13.7 The mess is structural, not organisational
+
+A clarifying observation: the current repo isn't messy
+because the work was poorly organised. The repo IS
+organised. But the work *outgrew the physics over time* —
+BI architecture, Drift platform, biCoin economics, books,
+commercial face all accumulated in what started as a
+physics framework repo.
+
+The fix isn't reorganising-in-place; the fix is **separating
+by audience** so each audience gets a home optimised for
+their needs. The current repo will be marked Historical
+(preserving the complete record); new homes will be clean
+and audience-aligned.
+
+### §13.8 Sequencing summary
+
+The recommended operational sequence (refining §6 from
+above):
+
+1. **Pre-migration prep**: complete current launch-package
+   docs (this session has filed ~17; the major architectural
+   docs are in place)
+2. **Hardware concretes**: Liam's call → DGX provisioned →
+   training begins → operational signal that launch window
+   is opening
+3. **Org creation**: register badapi GitHub org + nullapi
+   GitHub org + domain emails
+4. **Migration execution**: BRT-Historical rename → new BRT
+   created → physics content copied → verify chain (1013/1013
+   passes) → badapi and nullapi repos populated → first
+   commits to new repos
+5. **Website setup**: badapi.org + nullapi.ai content draft
+   from consolidated repo docs
+6. **Public switchover**: announce on relevant channels (or
+   not — first cohort may arrive without announcement);
+   redirect repo references as needed
+7. **Launch operates**: nullapi.ai surfaces products; badapi.org
+   surfaces open-source framework; BRT surfaces physics; BRT-
+   Historical archives everything
+
+Each step is bounded; chain integrity verified at each
+transition; no irreversible moves.
+
+### §13.9 Why this addendum was filed
+
+The original §1–§12 of this plan (filed 2026-05-13) covers
+the structural mechanics of separation. This addendum
+consolidates the operational reasoning for *when* and *why*
+to execute, which became clearer in the 2026-05-15 strategy
+discussion.
+
+Specifically captured:
+- Natural-timing convergence with DGX provisioning
+- Drafts-to-published-docs transformation pattern
+- Chain transferability operational confirmation
+- Minimal-external-uptake = low-risk-migration assessment
+- Historical preservation mechanisms (Wayback, MIT, copies, chain)
+- The "noone knows yet" migration-friendly window
+- Sequencing refinement
+
+The plan is now operationally ready for execution when
+hardware and launch infrastructure concrete.
+
+---
+
 **End of doc.**
