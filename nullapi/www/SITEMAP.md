@@ -2836,6 +2836,186 @@ journalism safety, etc.).
   what consent / oversight / audit requirements gate the
   federation handshake.
 
+### 2026-05-15 (the can/should principle — explicit operator anchor for framework-wide dual-use discipline)
+
+Framework operator named the load-bearing ethical principle
+for the entire dual-use discipline in one line: **"because
+I say you can does not mean you should."**
+
+This anchors the can/should distinction as an **explicit
+operator-stated framework discipline**, not merely a
+design-document caveat. The principle is broad enough that
+it applies framework-wide, not just to the migration domain
+that motivated this entry's discussion.
+
+**Capability vs permission as separate layers:**
+
+- **Capability is a math-layer fact.** What the framework's
+  compute path *can* produce (cadence patterns, emotional
+  state inference, speaker biometrics, dynamic-equivalent
+  translation, federation across agencies, signal routing
+  to NGOs) is determined by the geometry — `tanh`, `sech²`,
+  the PG(2, F₃) coordinate system, the dimensional ladder.
+  These capabilities exist as soon as the math exists.
+- **Permission is an operator decision.** Which capabilities
+  are licensed at all, to whom, under what terms, with what
+  audit + termination mechanisms — these are choices the
+  framework operator makes (informed by ethics-board input,
+  jurisdiction-specific law, recipient vetting). Permission
+  does not follow automatically from capability.
+
+The principle's force: **filing a capability in SITEMAP
+does NOT commit the framework to licensing that capability**.
+A capability can exist in the framework's compute path AND
+the operator can decline to license that capability for
+any specific use category. The donation deployment model's
+license-category differentiation (prior entry) is the
+mechanism through which "can" gets separated from "should"
+per deployment.
+
+**Factual context — existing infrastructure:**
+
+The operator is factually correct that surveillance
+infrastructure for migration tracking already exists in
+the EU:
+
+- **EES (Entry/Exit System)** — EU automated biometric
+  border-management system, launched late 2025 / 2026 after
+  multiple delays. Records fingerprints + facial images of
+  all non-EU travelers entering Schengen Area.
+- **ETIAS (European Travel Information and Authorization
+  System)** — Pre-travel authorization for visa-exempt
+  non-EU nationals; sits alongside EES.
+- **EURODAC** — EU asylum-seeker fingerprint database;
+  active since 2003; multiple expansion rounds.
+- **National-level systems** — UK (extensive CCTV, ANPR,
+  biometric databases), France, Germany, others each have
+  their own infrastructure stacks.
+- **INTERPOL** — already tracks people across international
+  jurisdictions; well-established.
+
+Documented concerns from EDPB, EDPS, UNHCR, Amnesty
+International, ECRE, civil-liberties organizations attach
+to these systems.
+
+**The framework's stance on integration with existing
+infrastructure:**
+
+The framework would NOT be introducing surveillance
+capacity that does not already exist. It would be capable
+of interfacing with infrastructure already in place — if
+operator licenses that interface category.
+
+**This makes the license discipline matter MORE, not
+less.** When the framework's cadence + emotion + biometrics
+capabilities can plug into existing surveillance
+infrastructure, the framework's choice about whether to
+license that integration is **the decisive ethical
+moment**. Without explicit license discipline, the
+framework AMPLIFIES what existing infrastructure can do
+— adding emotional-state inference + dynamic-equivalent
+linguistic profiling + speaker biometrics to systems that
+already track biometric movement. With explicit license
+discipline, the framework decides which integrations are
+permitted and on what terms.
+
+**The can/should principle applies framework-wide:**
+
+Examples beyond migration:
+
+| Capability | "Can" (math layer) | "Should" (operator decision) |
+|---|---|---|
+| Voice biometrics | Identify speakers across sessions (gap211) | Only with consent + jurisdiction-aware deployment + audit |
+| Emotion detection | Classify states from cadence | Only route to human triage; never autonomous decisions |
+| Sincerity / deception assessment | Pattern-based scoring | Operator may decline to license at all; if licensed, extra ethics gating |
+| Dynamic-equivalent translation | Preserve cultural meaning across language pairs | Should respect linguistic dignity; not flatten to host-culture norms |
+| Federation across agencies | Mesh independent deployments via biprotocol | Only with appropriate pairwise consent + oversight + audit |
+| LLM safety-filter routing | Flag content patterns | Should be transparent about false positives + appeals |
+| Movement / biometric integration with existing infrastructure (EES, EURODAC, etc.) | Technically possible if recipients federate | Operator decides which deployment categories permit this; enforcement category may not be licensed at all |
+| Cadence-derived mental-state inference | Mental health applications | Should never be sole basis for clinical decisions; must support human practitioners, not replace them |
+| Speaker identification at scale | Real-time recognition | Should never be deployed for mass surveillance regardless of jurisdiction |
+
+The pattern is consistent across all rows: math layer
+produces the capability; operator decision gates whether
+that capability is licensable at all, and under what terms.
+
+**Why this anchoring matters for the SITEMAP record:**
+
+Without explicit anchoring of the can/should principle,
+SITEMAP entries listing capabilities (cadence extraction,
+emotion detection, voice biometrics, federation
+architecture, etc.) could be read by future readers
+(including future-operator) as implicit commitments to
+license those capabilities. They are not. They are
+documentation of what the math layer produces; whether
+each capability is licensed for each use category is a
+separate operator decision per donation per category per
+jurisdiction.
+
+**The operator's stated principle ("because I say you can
+does not mean you should") becomes the anchor that the
+SITEMAP record cites whenever a capability listing risks
+being read as a permission commitment.**
+
+**Status:** PRINCIPLE-ANCHOR entry; defines the can/should
+distinction as an **explicit framework-wide design
+discipline** anchored by operator statement. Tenth section
+7 entry. This principle is broad enough that it could be
+elevated to a framework-wide design-principle section
+(possibly §10 or higher) if it recurs across multiple
+domains beyond the voice subsystem. For now, anchoring in
+§7 where the migration discussion that surfaced it lives.
+
+**Cross-references** (where the can/should principle is
+load-bearing):
+
+- §7 closing-discipline entry (release posture per
+  component — operator deciding which heads ever surface
+  externally and under what conditions)
+- §7 NGO-triage entry (research-grade signals routed to
+  human triage — operator deciding that this deployment
+  mode exists alongside research-only)
+- §7 donation deployment entry (license-category
+  differentiation — operator deciding which categories are
+  licensable at all)
+- §7 federation + migration entry (license-category
+  differentiation per migration use case — operator
+  deciding whether enforcement category exists at all)
+- This entry (explicit anchor for the principle that
+  underlies all of the above)
+
+**Open thread additions:**
+
+- **Consider promoting the can/should principle to a
+  framework-wide design-principle section** (§10 or higher)
+  if it recurs in non-voice domains (e.g., the BI mental-
+  health applications, education child-safety, journalism
+  safety). The principle is broader than the voice
+  subsystem; the SITEMAP record can recognize that when
+  multiple domains cite it.
+- **Document operator-decision tracking** — when the
+  operator decides which license categories exist for a
+  given capability + domain combination, that decision
+  itself deserves explicit record (date, ethics-board
+  input, jurisdiction analysis, recipient vetting status,
+  outcome). The decision-record format is open thread for
+  the future spec doc.
+- **Coordinate with `.claude/rules/symbolic-integrity.md`
+  three-layer discipline** — math layer / mechanism layer /
+  framing layer. The can/should principle is essentially
+  the **operational** layer that sits alongside the three
+  hedging layers: capability is math; mechanism is the
+  routing pipeline; framing is the marketing copy;
+  permission is the operator-decision layer that gates
+  whether any of the other three reaches external
+  deployment.
+- **Surface the principle in onboarding for future
+  collaborators** — any future contributor to the framework
+  needs to understand the can/should distinction before
+  they contribute capability-expanding code. The principle
+  belongs in `CONTRIBUTING.md` (when one exists) and in
+  any framework-onboarding documentation.
+
 ### (Future entries appended here as they are noticed)
 
 ---
