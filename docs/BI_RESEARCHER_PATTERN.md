@@ -134,6 +134,63 @@ enforces it without re-prompting on every interaction)**. Skipping
 the customisation layer means re-paying the discipline cost on every
 session.
 
+### §3.1 The engineering layer beneath the customisation layer — invisible until you need it
+
+The customisation layer (rules + skills + conventions) is the
+researcher-visible discipline. Beneath it sits an **engineering
+layer** that handles operational constraints — token limits,
+timeout limits, chunked file operations, audit-log chain
+integrity, pre-commit gating — without which the customisation
+layer would not scale to substantial framework work.
+
+Concrete examples from this repo:
+
+- **Chunked writing pattern** (`.claude/rules/token-limits.md`) —
+  files larger than ~80 lines are written in chunks, each chunk
+  ending with a unique marker (`# === END ===`), with subsequent
+  chunks appended via Edit operations that replace the marker.
+  Lets the substrate produce 300-700 line gap scripts and
+  positioning docs without exceeding per-request output limits.
+- **Pipeline chunking** (`scripts/run_pipeline.py --chunk N --resume`)
+  — runs N scripts at a time, auto-resumes from last-completed,
+  prevents timeout failures on long pipelines.
+- **Three-gate verification at commit boundary**
+  (`verify_symbolic_integrity`, `verify_no_hedging`,
+  `verify_no_aggression`) — runs in seconds, gates commits without
+  requiring a full multi-hour pipeline re-run.
+- **Audit-log chain integrity** (`logs/integrity/*.jsonl` with
+  `prev_hash` linkage) — each run appends a single entry with
+  cryptographic linkage to the previous; the chain is
+  tamper-evident without requiring a blockchain or external
+  service.
+
+**The "invisible until you need it" property**: a new researcher
+adopting the pattern on a small project will likely never hit
+these bottlenecks. Their docs are short, their pipelines are
+quick, their audit trail is shallow. The engineering is therefore
+invisible — the customisation layer feels like all there is. As
+the project grows (more docs, more scripts, longer pipelines, more
+cross-substrate audits), the engineering layer becomes
+load-bearing in the background; without it, the substrate would
+start producing partial writes, truncated outputs, incomplete chain
+entries.
+
+**Future enhancement — chunk-size configurability** (filed
+`docs/OPEN_THREADS.md §21`): the chunked-writing threshold is
+currently a hardcoded ~80 lines based on the framework operator's
+per-request token budget. A flag (or settings entry) that lets
+researchers tune the chunk size up or down would extend the
+pattern cleanly across substrates with different context-window
+budgets (smaller local models needing smaller chunks; extended-
+context frontier models benefiting from larger chunks). The
+current pattern works at the default; the flag is iterative
+improvement, not a fix.
+
+The structural lesson: the customisation layer's discipline is
+what the researcher anchors; the engineering layer is what makes
+it operational at scale. Both matter; the engineering is more
+visible in retrospect than in setup.
+
 ---
 
 ## §4. The accelerated-research + verification pattern in practice

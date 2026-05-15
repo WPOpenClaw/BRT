@@ -69,3 +69,23 @@ This is academic research, not a website. The trust chain matters:
 5. Pipeline pass rates — 2415+ tests across 191 scripts
 
 Never skip verification. Never hedge proven results. Never break the chain.
+
+## Future enhancement — chunk-size configurability (not yet implemented)
+
+The ~80-line chunk threshold above is calibrated against the
+framework operator's per-request output budget as of 2026-03
+(claude-opus-4-x family, ~10k token output cap). A future
+enhancement would parameterise the threshold via a config entry
+(e.g., `chunk_size_lines` in `CLAUDE.md` or a settings file) so
+that researchers using substrates with different context-window
+budgets can tune up or down:
+
+- **Smaller local models** (Llama-3-8B, Mistral-7B): smaller chunks
+  to avoid read-back overflow
+- **Standard frontier substrates**: ~80-line default
+- **Extended-context substrates** (1M-token windows, etc.): larger
+  chunks to reduce the number of Edit operations
+
+Filed at `docs/OPEN_THREADS.md §21`. Current default works; the
+configurability is iterative improvement for cross-substrate
+portability, not a fix.
