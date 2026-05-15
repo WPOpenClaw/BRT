@@ -1163,6 +1163,170 @@ Implementation specification deferred to future
 prior work before any external citation of the coverage
 claim.
 
+### 2026-05-15 (clarification — direction of derivation, replace-not-complement goal, dual-track research)
+
+Clarifying the prior recognition entry. Framework operator
+corrected the assistant's framing on three load-bearing points
+that the recognition entry had softened.
+
+**Correction 1 — direction of derivation:**
+
+The prior entry framed the math chain as "the framework's
+existing math applies to voice." That is half the picture and
+in the wrong causal direction.
+
+- **STOE → BRT: voice → physics.** The original STOE-era
+  cadence-based voice work was derivational input *to* the
+  geometric framework. Observations of speech cadence,
+  prosodic envelope shapes, integer-ratio stress patterns,
+  the 13-cardinal-vowel structure — these were *evidence*
+  the operator was reading when the structural-numbers
+  framework took shape. BRT has a voice/cadence origin in
+  its derivation history; the math layer didn't arrive
+  independently and then "happen to apply" to voice.
+- **BRT → NullAPI: physics → voice.** What we are doing now
+  is the *inverse* direction. The framework is mature
+  enough that its derived math (`tanh`, `sech²`, integer
+  ratios, |PG(2, F₃)| = 13 cardinal vowels) can now be
+  *applied back* to voice as a synthesis + analysis
+  subsystem. The math going backwards into voice processing
+  is the engineering use of an already-derived structure,
+  not a coincidental fit.
+
+The asymmetry matters because it changes the credibility
+posture: a math chain that *originated* in voice observations
+returning to voice has stronger structural grounding than a
+math chain that "happened to fit" voice from elsewhere. The
+prior recognition entry under-stated this.
+
+**Correction 2 — replace, not complement:**
+
+The prior entry framed cadence-based translation as
+"complement to word-based" and (by implication) the
+geometric voice subsystem as a complement to TTS/STT. That
+framing was the assistant softening the operator's actual
+product goal.
+
+**Operator's stated goal: REPLACE TTS/STT as a subsystem.**
+
+- Aligns with the framework's local-first / zero-telemetry
+  / no-third-party-AI-vendor discipline (the same posture
+  that says no-OpenAI-dependency for the language model;
+  no-Google-Speech-API for voice).
+- Removes a category of external vendor dependency that
+  would otherwise contradict the framework's stated
+  posture.
+- Uses the framework's existing compute path (`tanh`,
+  `sech²`); no additional vendor surface area.
+- Binary research outcome (see correction 3).
+
+The "complement" framing the assistant used previously was
+hedging the *product goal* under cover of hedging the
+*field-acceptance claim*. The field-acceptance claim
+genuinely needs hedging; the product goal does not. Two
+separate things, and the prior entry conflated them.
+
+**Correction 3 — binary research outcome:**
+
+The geometric voice subsystem either **works** (replaces
+TTS/STT cleanly, full vertical integration) or **fails
+completely** (acknowledge TTS/STT dependency, ship anyway
+with that dependency named). There is no middle ground
+*for the research itself*. The product ships either way;
+the research outcome determines whether the product has a
+vendor dependency in its voice layer or doesn't.
+
+This is the correct falsification discipline — same pattern
+as the gap scripts. Geometry suggests a candidate (the
+framework's math can produce/parse voice). Reality tells
+you if it works at production quality. Two outcomes, both
+shippable, only one of them with a vendor dependency.
+
+**Dual-track discipline:**
+
+Research and product run in parallel.
+
+- **Product track**: NullAPI ships with standard TTS/STT
+  fallback (Web Speech API in browser; whichever local
+  open-source ASR/TTS works on device). Voice features
+  exist; the dependency is explicit and documented.
+- **Research track**: geometric voice subsystem development
+  continues against the framework's compute path. When (if)
+  it reaches production quality, swap in. When (if) the
+  research conclusively shows it cannot, document the
+  failure and the product retains its TTS/STT dependency
+  permanently.
+- The product is NOT blocked on the research outcome. The
+  research is NOT under deadline pressure from the product.
+  Either track can be discussed in product copy honestly:
+  "voice features use {standard TTS/STT | geometric voice}
+  depending on the deployment configuration."
+
+**Voice training as named operator task:**
+
+Operator-side task that does not require fleet hardware.
+Components:
+
+- Record voice samples covering the cadence patterns the
+  geometric system needs to parse + reproduce.
+- Label cadence patterns (stress, intonation contour,
+  envelope shape) for training/validation data.
+- Validate the geometric voice subsystem against actual
+  operator-voice input + output.
+- Re-test the prior STOE-era coverage claim ("nearly
+  everyone in the world") against the current
+  infrastructure, with structured documentation of which
+  languages work, which need special handling, which fail.
+
+This work has not been done in the current repo. The prior
+STOE-era validation was on an earlier system architecture.
+The current re-test happens against the framework as it
+exists now (the recognition entry above flagged this as an
+open thread; this clarification names the specific operator-
+task component).
+
+**Status indicator: WIP — until WORKS or FAILS COMPLETELY.**
+
+The geometric voice subsystem remains WIP regardless of
+duration. There are exactly two terminal states:
+
+- **WORKS**: replaces TTS/STT in production builds; framework
+  controls the full voice stack.
+- **FAILS COMPLETELY**: documented as not achievable at
+  production quality on the current compute path; product
+  retains TTS/STT dependency permanently with the dependency
+  named explicitly in product copy.
+
+No intermediate "good enough for some uses" state for the
+*research goal*. Intermediate states for *product features*
+are fine and expected — that's what dual-track is for.
+
+**Marketing copy discipline** (when this surfaces externally):
+
+- DO state: "geometric voice subsystem is research toward
+  TTS/STT replacement; current build uses {fallback X}."
+- DO state: "the math behind it has a voice-derivation
+  history (STOE → BRT) so the substrate alignment is
+  structural rather than retrofitted."
+- DO NOT state: "geometric voice replaces TTS/STT" (until
+  the research outcome is WORKS in production).
+- DO NOT state: "geometric voice complements TTS/STT" (the
+  goal is replacement; complement framing under-states the
+  research aspiration).
+- DO NOT state: "first-run validated on nearly all world
+  languages" (until the re-test + documentation is done on
+  the current infrastructure).
+
+**Cross-reference to prior entry:** the recognition entry
+above (2026-05-15 recognition entry) stands as the
+acknowledgement of prior operator work. This clarification
+entry corrects the framing the recognition entry softened.
+Both entries are part of the §7 record; the clarification
+supersedes the prior entry's framing on the three corrected
+points without rewriting the recognition entry itself
+(iterative-additions discipline — history is appended, not
+rewritten).
+
 ### (Future entries appended here as they are noticed)
 
 ---
