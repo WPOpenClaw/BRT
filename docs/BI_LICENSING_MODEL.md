@@ -1,0 +1,304 @@
+# BI Licensing Model — Framework, BYOK, Commercial Tiers
+
+**Status:** EXPLORATORY (commercial / legal positioning; framing-layer artifact, not a math claim)
+**Date:** 2026-05-15
+**Slot:** the licensing model for the BI framework — how the MIT-licensed framework interacts with customer LLM accounts (bring-your-own-key), commercial subscription tiers, and the explicit no-LLM-resale posture.
+
+**See also:** `/LICENSE` (MIT license file at repo root),
+`docs/SUBSCRIPTION_TIER_REVIEW.md` (cross-product pricing tier review),
+`docs/BI_BOUNDED_SAFETY_ARCHITECTURE.md` (three-tier open / proprietary / private architecture),
+`docs/BI_FLEET_MODEL_SIZING.md` (multi-vendor LLM strategy),
+`docs/BICOIN_BIDRIFT_FINANCE.md` (financial structure),
+`docs/REPO_SEPARATION_PLAN.md` (BRT / badapi / nullapi org structure).
+
+---
+
+## Abstract
+
+The BI framework's licensing model separates concerns cleanly across four customer-relationship layers, allowing the framework to operate commercially without reselling LLM access from any specific provider. The framework code is MIT-licensed; commercial tiers monetise the framework's value-add features and infrastructure; LLM access is **bring-your-own-key (BYOK)** from each customer's chosen provider; and the *"resell Claude"* (or any other LLM) question is sidestepped entirely by not needing to.
+
+This model:
+- Avoids vendor-lock-in for customers (use any LLM)
+- Avoids resale licensing ambiguity for the framework (we sell framework, not LLM access)
+- Aligns with industry-standard BYOK pattern (VS Code, Cursor, Continue.dev, LangChain, etc.)
+- Composes with the framework's broader vendor-neutrality
+- Eventually transitions to optional BI-native when the framework's own models are operational
+
+---
+
+## §1. The four-layer customer-relationship model
+
+The framework's commercial operation has four distinct relationships:
+
+| Layer | Who relates to whom | What's covered |
+|---|---|---|
+| **A. Developer with LLM provider** | The framework's developers (currently solo: Stu Art) with Anthropic (Claude Code Pro Max 20x) | Professional use for in-house development; produces work that may be commercial; does NOT resell Claude |
+| **B. Framework code** | Framework MIT-licensed by Stu Art | Open source; anyone can use, fork, modify, sell derivative works; standard MIT permissions |
+| **C. Customer with their LLM provider** | Framework's customers with their chosen LLM provider (Anthropic / OpenAI / Google / open-source via Together / Mistral / etc.) | Customer's own API key; their account; their billing; their provider's terms |
+| **D. Customer with the framework** | Framework's customers subscribe to commercial tier | Pays for framework features, infrastructure, support, value-add capabilities; brings own LLM key |
+
+Each layer is independent. No layer requires the framework to resell LLM capacity, intermediate billing, or absorb LLM provider terms for the customer.
+
+---
+
+## §2. MIT base license — what's open
+
+The framework's open-source core is licensed under MIT (per `/LICENSE`):
+
+> Copyright (c) 2024-2026 Stu Art (ORCID: 0009-0004-8489-0449)
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so...
+
+MIT is the permissive choice — chosen deliberately because:
+
+- **Maximum adoption** — no friction for academic, commercial, or hybrid use
+- **No commercial restriction** — anyone can use the framework for commercial purposes including selling derivative works
+- **No copyleft** — derivatives don't need to be open-source (allows proprietary product layer)
+- **Patent-grant clarity** — MIT does not include explicit patent grants (consider Apache 2.0 if patent grants matter for specific use cases)
+- **Industry-standard** — most permissively-licensed tools use MIT or Apache 2.0
+
+What's covered by the MIT license:
+
+| Component | License coverage |
+|---|---|
+| Gap scripts (gap1-300+) | MIT |
+| Truth library (gap177/178) | MIT |
+| Verification scripts | MIT |
+| Chain anchoring infrastructure | MIT |
+| .solace format specification | MIT |
+| BRT-engine modules | MIT |
+| Reference implementations | MIT |
+| Tools used to build products | MIT |
+| Documentation | MIT |
+| Framework-level UI components | MIT |
+
+What's not covered by MIT (commercial / proprietary layer):
+
+| Component | Status |
+|---|---|
+| Specific commercial products (Drift, biTrade, etc.) | Proprietary (per three-tier architecture, `BI_BOUNDED_SAFETY_ARCHITECTURE.md`) |
+| Optimised versions of framework code | Proprietary |
+| Customer-facing UX details for commercial products | Proprietary |
+| Specific training datasets / fine-tuned models | Proprietary |
+| Specific business logic for commercial products | Proprietary |
+
+The line: **framework + tools = open**; **specific commercial product implementations = proprietary**. Same pattern as Linux (kernel open; distributions proprietary), PostgreSQL (database open; enterprise features proprietary), etc.
+
+---
+
+## §3. Bring-your-own-key (BYOK) — the LLM access pattern
+
+The framework operates as **vendor-neutral** at the LLM layer. Customers bring their own LLM access.
+
+### §3.1 Why BYOK
+
+| Reason | Effect |
+|---|---|
+| **No LLM resale licensing ambiguity** | Framework doesn't sell Anthropic / OpenAI / Google capacity; sidesteps resale terms |
+| **Customer chooses their LLM** | No vendor lock-in; customer agency preserved |
+| **Customer pays LLM provider directly** | Framework doesn't bear LLM costs; transparent billing |
+| **Compliance / privacy at customer's provider** | Customer's chosen terms apply; framework doesn't intermediate sensitive data |
+| **Framework value clear** | Framework charges for framework features, not for LLM resale margin |
+| **Vendor failover natural** | If customer's LLM provider has issues, customer swaps providers themselves |
+
+### §3.2 Industry-standard pattern
+
+BYOK is the standard pattern for AI development tools and integrations:
+
+| Platform | BYOK approach |
+|---|---|
+| VS Code | Bring GitHub Copilot / OpenAI / Anthropic / etc. credentials |
+| Cursor | Bring API keys for various providers |
+| Continue.dev | BYOK for OpenAI, Anthropic, Ollama, local models |
+| LangChain / LlamaIndex | BYOK for whatever LLM the app uses |
+| OpenWebUI | BYOK for any OpenAI-compatible API |
+| Most enterprise AI integrations | OAuth or API token from customer's account |
+
+The framework follows this pattern; nothing novel in the BYOK choice itself, which is good — established legal / compliance practice across the industry.
+
+### §3.3 Supported LLM providers (at launch)
+
+The framework's vendor-neutral architecture supports:
+
+| Provider | Use case |
+|---|---|
+| **Anthropic Claude** | Frontier reasoning; long context; safety discipline |
+| **OpenAI GPT** | Frontier reasoning; tool use; broad capability |
+| **Google Gemini** | Long context; multi-modal |
+| **Mistral** | Open-source frontier; European compliance |
+| **Llama (Meta) via Together / Replicate / etc.** | Open-source frontier; on-premises option |
+| **Qwen (Alibaba) via various hosts** | Open-source frontier; multi-lingual strength |
+| **DeepSeek** | Open-source frontier; reasoning-optimised |
+| **Local models via Ollama / vLLM / etc.** | On-premises; full control; no API cost |
+| **BI native (eventually)** | Framework's own bounded-substrate models when operational |
+
+Customers configure their preferred provider(s) via UI; multiple providers can be configured simultaneously for failover.
+
+### §3.4 OAuth where supported
+
+Where providers offer OAuth (cleaner than raw API key management), the framework prefers OAuth:
+
+- OAuth tokens auto-rotate
+- Permissions are scoped
+- Revocation is provider-managed
+- Customer doesn't expose raw API keys to framework
+
+Where OAuth is unavailable, raw API keys are accepted with appropriate encryption-at-rest on customer device or framework infrastructure per customer's choice.
+
+---
+
+## §4. The "we don't resell Claude" stance — explicit
+
+The framework explicitly does **not**:
+
+| What we don't do | Why |
+|---|---|
+| Sell Claude API access to customers | That would require an Anthropic resale agreement which Pro Max 20x doesn't include |
+| Intermediate billing for Claude API | Avoids resale licensing ambiguity |
+| Operate as a multi-tenant Claude proxy | Per-user-account framing keeps each customer's relationship direct |
+| Resell OpenAI / Google / any other LLM | Same principle applied universally |
+| Embed Claude / GPT capacity in product pricing | Framework pricing covers framework value-add; LLM cost stays with customer |
+
+What we **do**:
+
+| What we do | Scope |
+|---|---|
+| Use Anthropic Pro Max 20x for our own in-house development | Standard professional subscription use; produces work product (framework code, documentation, models) which is sold under MIT or commercial terms |
+| Integrate with customer's chosen LLM via their API key / OAuth | BYOK pattern; customer's account; customer's terms |
+| Charge customers for framework features and infrastructure | Pricing tier covers framework value, not LLM resale |
+| Eventually offer BI native option | When framework's own LLM is operational, customer can pick "use framework's BI native" instead of external |
+
+This stance:
+- Stays within Anthropic Pro Max 20x terms (professional use)
+- Avoids the resale-without-enterprise-agreement question
+- Preserves customer agency on LLM choice
+- Sidesteps legal ambiguity entirely
+
+---
+
+## §5. Commercial tier structure
+
+Subscription tiers monetise framework value-add features. The detailed tier pricing is in `docs/SUBSCRIPTION_TIER_REVIEW.md`; this section gives the licensing structure:
+
+| Tier | What's included | LLM access |
+|---|---|---|
+| **Free** | Open-source framework (no subscription required); reference implementations; documentation | None bundled; customer can configure BYOK or use local model |
+| **Standard** | Framework + standard features + community support | BYOK |
+| **Premium** | Framework + advanced features + priority support + chain-anchored audit + Q&A allowances | BYOK |
+| **Pro** | Framework + all features + Pro audit + Pro compliance + Pro analytics + biCoin integration + biTrade premium | BYOK |
+| **Enterprise** | Pro + SSO + RBAC + Custom training + Compliance certifications + Dedicated support + SLA | BYOK with bulk-API discounts where framework has commercial agreement with LLM provider |
+
+The framework's pricing covers the framework. LLM access is the customer's separate cost.
+
+---
+
+## §6. Per-jurisdiction legal considerations
+
+The framework operates across multiple jurisdictions; licensing has per-jurisdiction implications:
+
+| Jurisdiction | Consideration |
+|---|---|
+| **UK** | MIT license recognised; commercial use unrestricted; consumer protection applies to retail tier |
+| **EU** | MIT recognised; GDPR applies to customer data handling; EU AI Act compliance for high-risk use cases |
+| **Germany** | Mittelstand-aligned register; transparent licensing; compliance with German consumer / commercial law |
+| **US** | MIT recognised; state-by-state consumer protection varies; export controls if BI native trained models exported |
+| **APAC (various)** | Per-country recognition of MIT; data residency / sovereignty laws apply per jurisdiction |
+| **Federation model** | Per-jurisdiction wrappers can have additional terms layered on MIT base (e.g., region-specific compliance certifications) |
+
+The federation pattern (per `BI_BOUNDED_SAFETY_ARCHITECTURE.md`) means each jurisdictional instance can layer additional terms on top of the MIT-licensed framework for local compliance, without affecting the framework's universal MIT base.
+
+---
+
+## §7. Customer access policy for framework infrastructure
+
+When customers use the framework via subscription:
+
+| Access | What it allows |
+|---|---|
+| **Framework code** | Customer can read, modify, fork (MIT terms) |
+| **Customer's LLM access** | Via customer's BYOK; framework relays calls; framework doesn't intercept content (except for what the customer's tier explicitly requests) |
+| **Customer data** | Stays on customer's chosen substrate per framework's data-minimisation principle |
+| **Audit chain** | Customer's interactions logged to chain with hashes (per `BI_AUDIT_CHAIN_ARCHITECTURE.md`); customer can verify; framework doesn't retain content beyond chain hashes |
+| **Framework infrastructure** | Customer pays subscription for access; SLA per tier |
+| **Cross-customer data** | None — federation pattern keeps customer instances separate |
+
+The framework operates as **a tool customers bring their own substrate to**, not as a platform that aggregates customer data. Same shape as the framework's broader privacy posture.
+
+---
+
+## §8. Eventually: BI native as the customer's option
+
+When the framework's BI native models are operational at production scale, the BYOK requirement becomes optional rather than mandatory:
+
+| Stage | Customer LLM option |
+|---|---|
+| **Now (2026)** | BYOK required (framework doesn't have its own production LLM) |
+| **BI native operational** | Customer can pick BYOK OR use framework's BI native option |
+| **BI native sufficient** | Customer can choose to operate entirely on framework's BI native, no BYOK required |
+
+This is the graceful-degradation pattern (per `BI_NATIVE_GRACEFUL_DEGRADATION.md`) applied at the customer-LLM-choice layer. BYOK is the bridge; BI native is the eventual destination for customers who want full framework integration.
+
+The economic implication: when BI native is operational, the framework can offer a tier that includes BI native LLM access (no separate LLM bill for customer); this potentially undercuts BYOK pricing depending on framework's BI native operating cost.
+
+---
+
+## §9. Open-source contributions
+
+The framework welcomes open-source contributions to the MIT-licensed framework code:
+
+| Contribution type | How it works |
+|---|---|
+| **Bug fixes** | Standard PR process; merged into MIT-licensed framework |
+| **Feature additions** | Discussion via issues; PR process; contributor licence agreement (CLA) may be required |
+| **Translations / localisation** | Welcome; community-driven; per-jurisdiction wrappers may use them |
+| **Verification scripts** | Welcome; must pass three-gate verification |
+| **Documentation** | Welcome; co-drafter notes preferred where AI-assisted |
+| **New gap scripts (physics)** | Per BRT contribution process; chain-anchored after review |
+
+A formal contributor licence agreement (CLA) will be filed when meaningful external contribution activity begins; deferred until needed.
+
+---
+
+## §10. Honest hedges
+
+The framework's licensing model is intentionally simple, but has edges:
+
+- **BYOK can confuse mass-market users** — sophisticated users handle API keys; mass-market users may want a managed-LLM tier. Future tier addition possible; requires commercial LLM-provider agreement.
+- **Per-LLM-provider terms vary** — some providers have restrictions on certain integrations; framework's integration with each provider needs per-provider compliance check.
+- **MIT doesn't include patent grants** — Apache 2.0 has explicit patent grant; consider for components where patent issues might matter (potentially the geometric verification at d=11 or .solace format if those have novel-inventive-step claims).
+- **CLA timing** — currently no formal CLA; standard inbound=outbound MIT works for casual contributions; formalise CLA when external contributors arrive.
+- **License drift risk** — over time, the line between "framework" and "proprietary product" can move; explicit boundary documentation prevents this; review annually.
+- **Per-jurisdiction implementation** — MIT is widely recognised but specific licensing terms in some jurisdictions (e.g., German *AGB* / consumer terms) may require additional documentation; per-jurisdiction legal review before launch in each market.
+- **Sublicensing implications** — MIT allows sublicensing; if commercial customers want to sublicense framework parts to their customers, that's allowed but needs clarification in commercial contracts.
+- **OAuth provider variation** — not all LLM providers offer OAuth; raw-API-key fallback is the practical reality for now.
+
+---
+
+## §11. What this licensing model is NOT
+
+- **Not a closed source platform** — framework MIT-licensed; only specific commercial products (Drift, biTrade, etc.) are proprietary
+- **Not LLM-resale** — framework doesn't sell Anthropic / OpenAI / Google capacity; customers bring their own
+- **Not vendor-lock-in** — customers can swap LLM providers; the framework operates with whichever they choose
+- **Not a multi-tenant Claude proxy** — each customer's relationship with their LLM provider is direct
+- **Not a guarantee of compliance** — MIT is the legal substrate; per-jurisdiction compliance for specific deployments still requires per-deployment review
+- **Not opposed to commercial relationships with LLM providers** — if framework grows to enterprise scale, partnerships with LLM providers (bulk pricing for managed-LLM tier customers) are entirely possible; just not required at current scale
+
+---
+
+## §12. Status
+
+EXPLORATORY — commercial / legal positioning at the licensing layer. The MIT base is operational (LICENSE file at repo root). The BYOK pattern is industry-standard and integrates cleanly with the framework's multi-vendor architecture. The commercial tier structure is referenced in `SUBSCRIPTION_TIER_REVIEW.md` and operationalises here as a licensing-aware tier model.
+
+The math layer is untouched. The framework's substantive contributions (math, chain, verification, bounded discipline, federation) are MIT-licensed and available to anyone; commercial value flows through framework-features-and-infrastructure subscription tiers; LLM access stays in the customer's relationship with their LLM provider.
+
+---
+
+## §13. Co-drafter note
+
+This doc was co-drafted with Claude Opus 4.7 in a thinking-aloud session on 2026-05-15. The four-layer relationship model, the BYOK pattern adoption, the explicit no-LLM-resale stance, the *"customer chooses their LLM"* vendor-neutrality, and the *"we might not need to resell Claude at all"* pragmatic resolution were named by the user; the LLM contribution was structuring the layer tables, the BYOK comparison to industry-standard platforms, the per-jurisdiction considerations, and the honest-hedges list.
+
+The structural realisation captured here: **the framework's value isn't in reselling LLM access; it's in the framework itself**. Vendor-neutrality is structurally already the framework's design (chain anchoring works with any LLM; bounded discipline works with any LLM; federation works with any LLM); the licensing layer just makes this explicit at the customer-relationship level.
+
+Per `.claude/rules/symbolic-integrity.md` and `.claude/rules/no-aggression.md`: legal / commercial positioning artifact; specific legal claims are framed as the framework's stance rather than as absolute legal interpretation (per-jurisdiction legal review still required for specific deployment questions). LLM co-drafting disclosed per `docs/AUTHORSHIP_AND_AI_STATEMENT.md`; substantive direction (the BYOK adoption, the no-resell stance, the four-layer model) is the user's.
+
+Per `docs/BI_LAUNCH_COMMUNICATION_REGISTER.md`: register is structural-honest; describes what the framework does and doesn't do; hedges are explicit; no marketing-grade over-claim.
