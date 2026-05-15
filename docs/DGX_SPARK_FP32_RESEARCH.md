@@ -1,11 +1,26 @@
 # DGX Spark FP32 Precision Research — Plan B Decision Support
 
-**Status:** RESEARCH (operational decision-support doc; framing-layer artifact, not a math claim)
+**Status:** ACTIVE — supersedes the pre-research DGX Spark planning docs
+(`HARDWARE_DGX_SPARK.md` and `MAY_14_DGX_SPARK_PROVISIONING.md` both
+carry SUPERSEDED banners pointing here as of 2026-05-15).
+**Layer:** framing / operational decision support (not a math-layer claim).
 **Date:** 2026-05-15
-**Slot:** research report supporting the upcoming Scan Computers call. Concrete precision performance numbers for DGX Spark vs current RTX 4080 vs Plan B alternatives, with strategic implications for the bounded-softmax (BI) training workload.
+**Slot:** research report supporting the Scan Computers call. Concrete precision performance numbers for DGX Spark vs current RTX 4080 vs Plan B alternatives, with strategic implications for the bounded-softmax (BI) training workload.
 
-**See also:** `docs/HARDWARE_DGX_SPARK.md` (original provisioning context),
-`docs/MAY_14_DGX_SPARK_PROVISIONING.md` (operational checklist),
+**Decision (recorded 2026-05-15):** the DGX Spark double-stack lease
+is being declined in favour of Plan B hardware (most likely a 2× RTX
+4090 build, capex ~£3,600, ≈165 TFLOPS FP32, 48 GB total VRAM).
+Scan Computers remains the likely vendor for the Plan B hardware
+given the existing relationship. The specific Plan B SKU will be
+confirmed on the next Scan call; a new active hardware spec doc will
+be filed once that call lands. Until then, this research doc is the
+canonical hardware-decision record.
+
+**See also:** `docs/HARDWARE_DGX_SPARK.md` (SUPERSEDED — historical
+planning record, pre-research),
+`docs/MAY_14_DGX_SPARK_PROVISIONING.md` (SUPERSEDED — checklist
+methodology preserved as template; specific commands assume DGX
+Spark substrate and need re-targeting to Plan B hardware),
 `docs/HARDWARE.md` (current 4080 rig specs),
 `docs/DEPLOYMENT.md` (CUDA / driver requirements).
 

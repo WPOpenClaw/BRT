@@ -1,16 +1,49 @@
-# May 14 2026: DGX Spark Provisioning Checklist (v2)
+# May 14 2026: DGX Spark Provisioning Checklist (v2) — SUPERSEDED
 
-> **Filed:** 2026-05-05 (T-9 days from arrival)
+> **⚠️ SUPERSEDED — 2026-05-15**
+>
+> FP32 precision research filed in
+> [`DGX_SPARK_FP32_RESEARCH.md`](DGX_SPARK_FP32_RESEARCH.md) shifts
+> the hardware decision away from the DGX Spark. The Spark's FP32
+> performance (31 TFLOPS) is below the existing RTX 4080
+> (48.74 TFLOPS FP32) and substantially below Plan B alternatives
+> (2× RTX 4090 ≈ 165 TFLOPS FP32 for ~£3,600 capex). The BRT
+> bounded-softmax training protocol requires FP32 stability;
+> FP4/FP8 inference acceleration does not help.
+>
+> **This checklist is preserved as a methodology template.** The
+> reproducibility-first ordering, the four-gate verification
+> discipline, the chain-anchored expected outputs, and the
+> falsification-condition pattern remain valid provisioning
+> methodology. They will be re-targeted at the Plan B hardware
+> (likely a 2× RTX 4090 build) when that hardware is ordered and
+> the new provisioning checklist is filed.
+>
+> The specific commands and verification steps below assume the
+> DGX Spark substrate (ARM Grace-Blackwell, Ubuntu 24.04+, etc.).
+> When Plan B hardware lands (likely x86_64 / RTX 4090 / Ubuntu
+> 25.04), the steps need re-targeting: glibc / CUDA-toolkit /
+> driver version pinning will differ; the four-gate verification
+> shape stays.
+>
+> See [`DGX_SPARK_FP32_RESEARCH.md`](DGX_SPARK_FP32_RESEARCH.md)
+> for the research that triggered the decision shift.
+
+---
+
+> **Filed:** 2026-05-05 (originally T-9 days from anticipated DGX arrival)
 > **Revised:** 2026-05-05 (v2 — reproducibility-first ordering)
 > **Author:** Stu Art (ORCID 0009-0004-8489-0449)
 > **Co-drafter:** Claude Opus 4.7 (Anthropic), inside the
 > four-gate verification protocol.
 > **License:** MIT.
-> **Status:** OPERATIONAL CHECKLIST. Pre-registered before
-> hardware arrival. Each gate has hash-anchored expected outputs
-> and named falsification conditions. The discipline is the same
-> "file before measurement" discipline the physics predictions
-> follow (Book 2 Chapter 16, Book 3 Chapter 11).
+> **Status (historical):** Pre-research operational checklist for
+> the DGX Spark substrate. Methodology valid; specific commands
+> need re-targeting to Plan B hardware when ordered. Each gate
+> has hash-anchored expected outputs and named falsification
+> conditions. The discipline is the same "file before measurement"
+> discipline the physics predictions follow (Book 2 Chapter 16,
+> Book 3 Chapter 11).
 
 This document is the day-by-day operational plan for provisioning
 2× NVIDIA DGX Spark units arriving on May 14 2026 and using them

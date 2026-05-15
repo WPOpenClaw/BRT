@@ -1,8 +1,36 @@
-# Hardware Plan: NVIDIA DGX Spark Double Stack
+# Hardware Plan: NVIDIA DGX Spark Double Stack (SUPERSEDED)
 
-> **Status:** ACTIVE — £301.80/month ex-VAT lease from Scan (retail ~£8k; use-access extended April 2026; first payment on payday)
-> **Supplier:** Scan.co.uk (existing relationship, bought 4080 from them)
-> **Product:** NVIDIA DGX Spark Double Stack Bundle (2× DGX Spark)
+> **⚠️ SUPERSEDED — 2026-05-15**
+>
+> FP32 precision research filed in
+> [`DGX_SPARK_FP32_RESEARCH.md`](DGX_SPARK_FP32_RESEARCH.md) finds
+> the DGX Spark is **not the right hardware for the BI training
+> workload**. The DGX Spark is architected for FP4 / FP8 inference
+> (1 PFLOP headline at FP4 with sparsity); it delivers only
+> **31 TFLOPS at FP32**. The BRT bounded-softmax training protocol
+> requires FP32 stability (168 epochs, 4-loop tetrad, fp32, floors
+> 1/15). At the precision the workload actually needs, the existing
+> RTX 4080 (48.74 TFLOPS FP32) outperforms the DGX Spark, and Plan B
+> alternatives (2× RTX 4090 ≈ 165 TFLOPS FP32 for ~£3,600 capex)
+> are substantially better architectural matches for FP32 training.
+>
+> **This doc is preserved as historical context** — it documents the
+> framework's hardware-decision reasoning *before* the FP32 research
+> surfaced. The "Why DGX Spark Wins" framing below was based on the
+> marketing-tier numbers (TOPS at FP4 with sparsity), not on the
+> precision tier the workload actually requires. The hardware
+> decision shifts to Plan B; the new active hardware plan will be
+> filed separately when the Plan B choice is locked in post-Scan
+> call.
+>
+> See [`DGX_SPARK_FP32_RESEARCH.md`](DGX_SPARK_FP32_RESEARCH.md) for
+> the supporting research and Plan B comparison.
+
+---
+
+> **Status (historical):** Pre-research planning. £301.80/month ex-VAT lease quoted by Scan; first payment on payday — decision now under revision per the FP32 finding.
+> **Supplier:** Scan.co.uk (existing relationship, bought 4080 from them — likely still the vendor for Plan B hardware)
+> **Product (pre-research):** NVIDIA DGX Spark Double Stack Bundle (2× DGX Spark)
 > **Scan code:** LN149928
 
 ---
