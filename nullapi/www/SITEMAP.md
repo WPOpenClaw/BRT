@@ -873,6 +873,124 @@ per-solid-acoustic-space character now goes into the future
 specifications. No claim that BRT invented these acoustic
 relationships; the framework just uses them.
 
+### 2026-05-15 (media deck — the framework's tanh/sech² IS the audio DSP; minimum-viable mixer)
+
+Follow-up to the audio-tail / per-solid-acoustic-space entry.
+Framework operator noticed (recall from STOE-era work on
+tanh/sech² UI audio filters): **the framework's primary
+nonlinearities are literally the standard nonlinearities of
+audio DSP**. We do not need to engineer an audio mixer; we
+need to *route* the math we already have to the audio output.
+
+**The connection** (well-known in audio engineering,
+BRT-consistent, not BRT-specific):
+
+- **`tanh(σ)`** is the de-facto standard saturation curve in
+  professional audio. Plugins like Decapitator, FabFilter
+  Saturn 2, Soundtoys Decapitator, Universal Audio tube
+  emulations all use `tanh` (or close variants) as their soft-
+  saturation transfer function. The reason: it is the bounded,
+  smooth, symmetric, monotonic nonlinearity that mimics analog
+  tube/tape warmth without harsh digital aliasing.
+- **`sech²(σ) = 1 − tanh²(σ)`** is the **soliton waveform
+  shape** — same form that appears in Schrödinger-equation
+  soliton solutions, in bell-curve envelopes for filter
+  shaping, and in certain bandpass filter designs. It is the
+  derivative of `tanh`, which is why it appears wherever
+  `tanh` does (rate-of-change in envelope shaping).
+- **`|ΔS| < 1`** is the **no-clip guarantee** that every audio
+  loudness-maximizer plugin chases via complicated lookahead-
+  limiter architecture. The framework's bounded-oscillator
+  identity is the same constraint that prevents digital audio
+  clipping. The framework gets it for free as a structural
+  consequence of `tanh` boundedness.
+
+**Operator's stated discipline**: "without overkill
+engineering" — the media deck is a **routing layer**, not a
+DAW. The math is already in the framework's compute path; the
+deck just exposes it via Web Audio.
+
+**Minimum-viable media deck spec** (candidate; ~50 lines of
+Web Audio API code, no third-party DSP library):
+
+```
+4 tracks (d=4):
+  - volume (linear gain)
+  - pan (stereo position)
+  - drive (tanh saturation amount, 0-1)
+  - envelope (sech² ADSR shape)
+Master bus:
+  - master gain
+  - tanh limiter: output = tanh(sum * master_gain)
+    -> mathematically guarantees |output| < 1, zero clipping,
+       smooth analog-style warmth at threshold
+Routing:
+  AudioContext
+    -> per-track GainNode + StereoPannerNode + WaveShaperNode
+       (curve = tanh transfer function from framework compute)
+    -> sum bus
+    -> master WaveShaperNode (curve = tanh)
+    -> AudioContext.destination
+```
+
+**Why this is consistent with the framework**:
+
+- The same `tanh(σ)` the framework computes for the bounded
+  oscillator is the same `tanh(σ)` the audio mixer uses for
+  saturation. One compute path, two output domains.
+- `sech²` envelope shaping for ADSR uses the same soliton/
+  Jacobian form the framework uses for the kinetic term.
+- The `|ΔS| < 1` constraint is preserved at the audio output
+  by construction (master `tanh` limiter). The audio output
+  cannot clip because the framework's math does not allow it.
+
+**Cross-references to existing SITEMAP §6 entries** (this is
+where the design language closes on itself):
+
+- **Audio palette** (mood soundpacks): the deck loads pack
+  files via standard slot architecture.
+- **Geometric pack default** (just-intonation at 432 Hz): the
+  deck's tanh saturation preserves the integer-ratio overtone
+  structure (`tanh` distorts smoothly without introducing
+  inharmonic overtones, which is why tube saturation sounds
+  musical).
+- **Tail is the thing** (ADSR + reverb + per-solid acoustic
+  space): the per-solid reverb tails can use `sech²` impulse-
+  response envelopes — long sech² decay for icosahedron
+  cathedral, short sech² for tetrahedron intimate space. Same
+  math, different time constants. **No additional DSP code
+  needed beyond the existing tanh/sech² compute path.**
+
+**What stays explicitly out of scope** (the "no overkill"
+discipline):
+
+- No multi-track recording / arrangement / sequencer (this is
+  a UI sound mixer, not Pro Tools).
+- No third-party DSP library dependency (Web Audio + tanh +
+  sech² is sufficient).
+- No VST plugin host (out of scope; users wanting heavy DSP
+  use a real DAW separately).
+- No MIDI / external control surface integration (Phase 2+ if
+  ever).
+- No audio recording / export from the deck (Phase 2+ if
+  ever).
+
+**Status:** RESOLVED for SITEMAP record as a **recognition**
+(not new engineering): the framework already contains the
+audio DSP math; the media deck is the routing layer that
+exposes it. Implementation specification deferred to future
+`docs/BI_MEDIA_DECK_SPEC.md`, sized for the ~50-line
+minimum-viable scope.
+
+**Open thread (deferred, not a blocker):** STOE-era notes on
+the original tanh/sech² UI audio filter design may exist in
+the operator's STOE archive. If found pre-build, those notes
+can inform the BI_MEDIA_DECK_SPEC's curve-shape parameters
+(drive amount range, sech² envelope time constants, etc.) so
+the prior work is not lost. Not a blocker; the math is
+recoverable from the framework's existing compute path even
+if the STOE notes are unrecoverable.
+
 ### (Future entries appended here as they are noticed)
 
 ---
