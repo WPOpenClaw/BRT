@@ -535,6 +535,122 @@ menu system is **deferred to a future spec doc**
   candidate, to be refined in the spec doc as the page tree
   settles.
 
+### 2026-05-15 (audio palette — soundpack mood system, frequencies decoupled from claims)
+
+Follow-up to the morphing-polyhedra menu proposal. Audio design
+direction settled: **frame soundpacks by mood, not by frequency-
+system label**, ship multiple packs by default, users select by
+preference, community can add more via the public-repo mod
+interface.
+
+**Context (resolved 2026-05-15):** the framework operator
+suggested Solfeggio frequencies (528, 639, 741 Hz etc.) and
+432 Hz tuning as candidates. After the assistant flagged the
+credibility risk of importing the Solfeggio-branded "healing
+frequency" claims (modern 1970s construction by Puleo, no peer-
+reviewed support for DNA-repair / pineal-activation claims, would
+trade BRT's hard-won derivation credibility for new-age aesthetic),
+the operator clarified: the *sound aesthetic* is the goal (better
+than generic "blip bong boing click"), not any metaphysical claim.
+The frequencies as tones are fine; the branding is what carries
+risk. Solution: **decouple frequencies from labels** — name packs
+by mood, not by frequency system. Users who recognise the tones as
+Solfeggio use them as such; users who don't just hear "Space."
+
+**Design principle:** no soundpack carries a claim about what its
+frequencies *do*. Each pack carries only a *mood description*.
+Users select by preference. This is the same discipline the
+framework applies to marketing copy: math layer is real, mood-name
+matches what users experience, metaphysical-claim layer is dropped
+entirely.
+
+**Tuning anchor:** **432 Hz** (configurable; 440 Hz available).
+432 Hz is selected for long-session ear comfort (slightly warmer
+tonality, ~1.82% scaled-down from 440 Hz). This is a craft
+choice, not a metaphysical one — same logic as choosing a
+specific font for long-reading comfort. No health claim attached.
+
+**Soundpack lineup (candidate, to be finalised at design time):**
+
+| Pack | Frequency basis | Mood / use case |
+|---|---|---|
+| **Space** | 396/417/528/639/741/852 Hz (Solfeggio set, unbranded) | Meditative, ambient, long release tails. Operator's stated preference. |
+| **Forest** | Pitched-water-drop and wood-tap recordings around A=432 | Organic, soft, calm. Natural sound sources. |
+| **Lab** | Sub-100ms transients at chromatic intervals | Clinical, sharp, professional. Persona-5-mechanical feel. |
+| **Studio** | Vintage analog synth tones, longer attack/decay | Warm, retro, focused. Inspired by classic synth UI. |
+| **Crystal** | Bell-like sustained harmonics, glassy resonance | Ethereal, focused, sustained. |
+| **Minimal** | Barely-audible tactile clicks | Apple-Watch-haptic-feel; low attention. Office / public-space. |
+| **Geometric** | BI-derived ratios (3:2, 4:3, 5:4, 7:5, 11:8) anchored at 432 Hz | The framework's structural intervals; teaches BRT geometry through audio. |
+| **Mute** | Silence | Accessibility floor; respects public-space + screen-reader contexts. |
+
+8 packs ship by default. The mod interface (public-repo standard)
+lets community add more: Gamelan slendro, Tibetan bowl, 8-bit
+chiptune, white-noise minimal, granular textures, ASMR-style
+soft taps, voice-synth confirmations, etc. NullAPI provides the
+slot architecture; the community fills it.
+
+**Per-pack technical contract** (specified in the future
+`BI_AUDIO_PACK_SPEC.md`):
+
+- Each pack ships as a directory with named WAV/OGG files:
+  `confirm.ogg`, `cancel.ogg`, `hover.ogg`, `transition.ogg`,
+  `error.ogg`, `notification.ogg`, plus solid-specific
+  `tetrahedron.ogg`, `cube.ogg`, `octahedron.ogg`,
+  `dodecahedron.ogg`, `icosahedron.ogg`.
+- Sub-500ms duration per UI sound (per the prior-art research
+  in the earlier §6 entry).
+- 16-bit / 44.1 kHz minimum; 24-bit / 48 kHz preferred.
+- Each pack ships a `pack.json` with name, mood description,
+  author, license, and (optional) a `frequencies.md` declaring
+  the frequencies used — for the curious, not as a marketing claim.
+- Loud-by-default capped at -12 dBFS to prevent fatigue.
+
+**What the framework explicitly does NOT claim about any pack:**
+
+- No claim of healing properties.
+- No claim of "DNA repair" / "pineal activation" /
+  "consciousness expansion" / similar metaphysical effects.
+- No claim that any specific frequency is "more natural" than
+  another.
+- The 432 Hz default is a long-session-comfort choice, not a
+  cosmic-resonance claim.
+- The "Space" pack's frequencies are presented without the
+  Solfeggio label or its associated claims; anyone recognising
+  the tones is welcome to use them however they wish, but
+  NullAPI's product copy does not assert any health/spiritual
+  effect.
+
+**Why this design is structurally consistent with the framework:**
+
+- **Math layer (the tones):** real frequencies, real intervals,
+  real waveforms. Auditable.
+- **Mechanism layer (the mood-name):** matches what users
+  actually experience perceptually. "Space" sounds spacious;
+  "Lab" sounds clinical. Verifiable by listening.
+- **Framing layer (no health claims):** zero metaphysical
+  baggage imported. The marketing copy can describe the audio
+  experience honestly without overstating.
+
+This is the same three-layer discipline `.claude/rules/symbolic-
+integrity.md` applies to physics claims: separate the verifiable
+substrate from the interpretive description from the framing.
+The audio layer follows the same rule.
+
+**Curiosity worth noting but not building on:** 741 Hz (one of
+the Solfeggio frequencies, included in the "Space" pack) factors
+as 3 × 13 × 19 — and 3 = q, 13 = |PG(2,F₃)| are BRT structural
+numbers. The framework operator flagged the analogous logo
+two-triplet observation as "yes that is me pattern matching."
+The same hedge applies here: structural coincidence, not
+derivation. Worth recording for completeness; not used as
+justification.
+
+**Status:** RESOLVED for SITEMAP record. Full implementation
+specification deferred to `docs/BI_AUDIO_PACK_SPEC.md` (future,
+co-filed with `docs/BI_GEOMETRIC_MENU_SPEC.md`). Pack lineup
+above is candidate, to be finalised at design time alongside
+the actual audio production work.
+
 ### (Future entries appended here as they are noticed)
 
 ---
