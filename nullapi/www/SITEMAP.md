@@ -2341,6 +2341,282 @@ documents).
   data informs both the partner-vetting criteria and the
   signal-quality validation simultaneously.
 
+### 2026-05-15 (donation deployment model — strict-case license, governance transfer, federated pilot pathways)
+
+Framework operator named the deployment-model shift that
+solves several problems at once: rather than NullAPI hosting
+the NGO-triage capability and bearing infrastructure +
+regulatory + maintenance burden indefinitely, **donate the
+technology to NGOs / governments / charities under strict-
+case license, transfer deployment responsibility to the
+recipient, scale through federation rather than centralized
+service**.
+
+This is an additional deployment mode alongside the prior
+NGO-triage entry's hosted-signal-routing posture. Both can
+coexist; for many use cases the donation model is structurally
+better aligned with the framework's existing discipline.
+
+**Hosted-platform model** (what the prior NGO-triage entry
+implicitly assumed):
+
+- NullAPI runs servers, provides hosted API, NGOs consume
+  signals
+- NullAPI bears infrastructure cost, regulatory burden,
+  ongoing maintenance, scale problems
+- Centralized control = single point of failure + governance
+  bottleneck
+- Operator bears operational burden indefinitely
+
+**Donation model** (this entry):
+
+- NullAPI delivers code, specs, training materials, technical
+  support during transfer phase
+- Recipient runs their own infrastructure on their terms in
+  their jurisdiction
+- License restricts use to the specific case the donation
+  addresses (humanitarian-use scope)
+- Recipient bears deployment responsibility, regulatory
+  compliance, user support, ongoing accountability
+- Operator can step back once transfer is complete
+
+**Why donation is structurally better aligned:**
+
+- **Local-first / zero-telemetry / no central authority** —
+  donation enforces this by construction; recipient runs
+  on-prem or on their own cloud, not on NullAPI
+  infrastructure
+- **"Use at your own risk" research-project framing** —
+  fits naturally because it IS the recipient's deployment;
+  framework provides documentation + technical support, not
+  ongoing operational guarantees
+- **Sustainable for operator** — no hosted service to
+  maintain forever, no on-call burden, no scaling
+  infrastructure costs
+- **Federated resilience** — many independent deployments
+  are more robust than one centralized service
+- **Consistent with framework's openness discipline at the
+  math layer** — same posture extended to deployment
+- **Reduces operator burnout exposure** (per closing-
+  discipline entry) — donation model has natural endpoint
+  per recipient (transfer complete, recipient independent)
+
+**Strict-case license as key safeguard:**
+
+Not "use however you want" (which permits repurposing for
+harm) but "use for {specific case} at {specific recipient
+organization} under {specific terms}." Humanitarian-use
+license scoped narrowly enough to prevent misuse but broad
+enough to serve the actual need.
+
+License terms candidates (to be drafted at donation time):
+
+- **Permitted use**: {specific case, e.g., "asylum testimony
+  cadence preservation for {recipient NGO} clients"}
+- **Permitted modification**: bug fixes, language additions,
+  performance optimization, UI customization for recipient
+  context
+- **Prohibited modification**: removing safety scaffolding,
+  removing audit logging, removing consent flows, repurposing
+  for surveillance, repurposing for commercial use
+- **Sub-licensing**: not permitted without re-license
+  agreement with NullAPI
+- **Distribution**: recipient may deploy internally for
+  permitted use; may not distribute to other organizations
+  without re-license
+- **Audit cooperation**: recipient consents to periodic
+  audit by independent third party (not NullAPI directly,
+  to preserve recipient autonomy) confirming permitted-use
+  compliance
+- **Termination conditions**: license terminates if recipient
+  violates permitted-use scope; terminates if recipient
+  organization dissolves; terminates on mutual agreement
+- **No warranty / use at your own risk**: framework provides
+  technical support during transfer; no operational
+  guarantees post-transfer; recipient bears all liability
+  for deployment outcomes
+- **Attribution**: recipient must acknowledge framework
+  source in deployment documentation; not in user-facing
+  UI (avoids implying endorsement of recipient by framework)
+
+This list is a starting point; actual license drafting
+requires legal expertise + ethics-board input + jurisdiction-
+specific adaptation.
+
+**Concrete pilot pathways operator named:**
+
+1. **Migrant family crowdfunding pilot** — actual migrants
+   with families stuck across borders crowdfund a pilot
+   serving their direct communication need (cadence-based
+   emotional-register-preserving communication across
+   language and distance). Bottom-up funding, real-world
+   utility validation, beneficiary-driven scope. Bypasses
+   usual NGO-grant gatekeepers; validates technology against
+   actual lived need rather than donor-preferred metrics.
+2. **Journalist-safety NGO partnership** — Committee to
+   Protect Journalists, Reporters Without Borders, similar
+   organizations have established technology-donation
+   programs. Cadence-preserving communication +
+   signal-routing capability has direct utility for
+   conflict-zone reporting (verifiable evidence
+   preservation, distress signaling, source protection,
+   trauma processing for journalists post-deployment).
+3. **Asylum testimony processing** — extends existing
+   `WITNESS_MODE.md` work; cadence preservation captures
+   emotional register that affects credibility assessments
+   in immigration proceedings without requiring asylum
+   seeker to repeatedly re-tell trauma to multiple
+   officials.
+4. **Mental-health support services** — `THE_HUMAN_AI_
+   PSYCHOLOGY_BRIDGE.md` depression-as-shadow-null pattern
+   becomes deployable triage signal for human counsellors
+   at established mental-health support services.
+5. **Education child-safety** — `BI_EDUCATION_IMPLEMENT-
+   ATION.md` BiPi-classroom deployments include cadence-
+   layer safety routing for predator-contact / distress /
+   bullying detection.
+6. **Domestic-violence support** — established DV support
+   organizations could use cadence-derived stress-pattern
+   signals for early identification of escalation.
+7. **Veteran / first-responder support** — populations with
+   high PTSD prevalence; cadence patterns may identify
+   reactivation episodes earlier than self-report.
+
+**The "big world, many NGOs" scale model:**
+
+Federation of independent deployments rather than
+centralized service. Each recipient serves their constituency
+on their terms. NullAPI does not need to scale; recipients
+scale themselves. The framework's role is **upstream**
+(theory + code + training materials + technical support
+during transfer); the recipients' role is **downstream**
+(deployment + operations + user relationships + jurisdiction-
+specific adaptation).
+
+This pattern has proven sustainable in adjacent domains:
+
+- **Open-source security tools** (Tor, Signal protocol) —
+  built by core teams, then forked / deployed by many
+  organizations independently
+- **Standards bodies** (IETF, W3C, ISO) — define
+  specifications; implementations are independent and
+  jurisdiction-aware
+- **Humanitarian technology donations** (UNHCR Innovation,
+  MSF Foundation, Internews, NetHope) — established
+  pipelines for technology transfer to NGO recipients
+- **Academic-research-to-production handoffs** — university
+  research becomes production technology via licensed
+  transfer + ongoing collaboration
+
+The framework can use any or all of these patterns depending
+on recipient and use case.
+
+**Risk transfer through donation:**
+
+Once donated under strict-case license, NullAPI is not liable
+for deployment outcomes (subject to license terms).
+Recipients accountable to:
+
+- Their own users (consent flows, support, complaint
+  handling)
+- Their regulators (jurisdiction-specific compliance:
+  GDPR, CCPA, BIPA, equivalents)
+- Their boards / governance (oversight, ethics review,
+  outcome measurement)
+- Their funders (impact reporting, fiduciary responsibility)
+- Independent audit (per license terms above)
+
+NullAPI's role post-transfer is technical support (bug
+fixes, security patches, language additions, methodology
+documentation) — NOT operational decision-making or
+intervention oversight. The framework provides the
+**technology + the documentation + the discipline**;
+recipients provide everything else.
+
+**Operator burnout consideration (anchored by closing-
+discipline entry):**
+
+The donation model is **structurally better for operator
+sustainability** than the hosted-platform model:
+
+- Each donation has a natural endpoint (transfer complete →
+  recipient independent → operator releases ongoing burden)
+- No 24/7 on-call obligation; recipients handle their own
+  operations
+- Pilot model means small first deployments, not all-at-
+  once scale
+- Operator can pace donations to match available energy +
+  validation bandwidth
+- Each successful donation reduces marginal cost of
+  subsequent donations (documentation accumulates;
+  precedent license terms refine; recipient network grows)
+
+The donation model converts what would be unsustainable
+operational burden into sustainable upstream-research-and-
+documentation work, which matches the iterative-additions
+workflow this session demonstrates.
+
+**Hedge appropriately on outcome:**
+
+- DO NOT state "donated to {specific NGO X}" until donation
+  is actually executed with appropriate legal documentation
+- DO NOT state "deployed to N pilot users" until pilots are
+  actually running with audit trail
+- DO state "the deployment model is donation-under-strict-
+  case-license to vetted recipients who bear deployment
+  responsibility"
+- DO state "framework's role is upstream technology +
+  documentation + technical support; recipients' role is
+  downstream operations + user relationships + jurisdiction
+  compliance"
+- DO NOT state "first cadence-derived donation deployment"
+  (literature claim needing verification)
+- DO NOT romanticize the migrant-crowdfunding pilot — it is
+  a genuinely good model BUT requires careful design (real
+  funds, real beneficiaries, real accountability to those
+  funders, real possibility of pilot failing); do not
+  surface as marketing copy until executed responsibly
+
+**Status:** DEPLOYMENT-MODEL entry; defines the donation /
+governance-transfer deployment mode as additional release
+path alongside hosted NGO-triage. Eighth section 7 entry. As
+with the prior NGO-triage entry, this may promote to its own
+section 8 if donation deployments develop substantially
+(multiple recipients, license-template documents, pilot
+case studies, governance-transfer playbooks).
+
+**Open thread additions:**
+
+- **Draft template strict-case license** with legal expertise
+  + ethics-board input. Multiple variants per use category
+  (asylum, journalism, mental health, education, etc.) so
+  each donation has a starting point.
+- **Document the technology-transfer playbook** —
+  what NullAPI delivers, what recipients receive, what
+  technical-support obligations the framework retains, what
+  termination conditions trigger.
+- **Engage an established technology-donation pipeline**
+  (UNHCR Innovation, MSF Foundation, NetHope, Internews,
+  others) to learn from existing patterns rather than
+  reinventing.
+- **Design the migrant-crowdfunding pilot proposal** if it
+  remains the operator's preferred first pilot — beneficiary
+  community engagement, fund-handling structure, pilot
+  scope definition, success/failure criteria, exit plan if
+  pilot does not work.
+- **Identify candidate first recipient** — operator's
+  network, willingness to participate in research-grade
+  pilot, capacity to bear deployment responsibility,
+  appropriate ethics agreements available.
+- **Map jurisdictions** where donation deployment is
+  feasible (most are; some have export-control or dual-use
+  technology restrictions that affect specific use cases).
+- **Coordinate with the NGO-triage entry's pre-deployment
+  scaffolding** — the same NGO-vetting + consent + audit
+  + jurisdiction work applies; donation model just
+  changes who runs the deployment, not whether the
+  scaffolding is needed.
+
 ### (Future entries appended here as they are noticed)
 
 ---
