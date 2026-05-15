@@ -145,6 +145,16 @@ Where providers offer OAuth (cleaner than raw API key management), the framework
 
 Where OAuth is unavailable, raw API keys are accepted with appropriate encryption-at-rest on customer device or framework infrastructure per customer's choice.
 
+### §3.5 BYOM — bring your own model (architectural property)
+
+BYOK pairs with **BYOM** (bring your own model) and **BYOC** (bring your own conversation history) as the three "Bring Your Own" axes. The customer brings whichever LLM they prefer (Claude / GPT / Gemini / Llama / a local model), brings the API key for that provider's relationship, and can import their existing conversation history. The geometric agent fleet sits behind whatever the customer chooses — the conversationalist is the renderer-and-parser at a clean architectural seam; the geometric agents are the reasoners.
+
+Crucially, BYOM is **not a transitional feature**: it persists across all four stages of the `BI_NATIVE_GRACEFUL_DEGRADATION.md` rollout, including Stage 4 when a dedicated BI-native conversationalist exists. Customers can use the native model, their existing frontier, or mix per task. The architecture was always built to permit this.
+
+The structural reason: the 256-glyph substrate (2^(2d) at d=4, byte-aligned, Unicode-renderable) makes the conversationalist swappable by design. Any model that learns the codec can participate. The geometric backend doesn't care which conversationalist is decoding glyphs for the user.
+
+Full positioning: see `docs/BI_BRING_YOUR_OWN.md`.
+
 ---
 
 ## §4. The "we don't resell Claude" stance — explicit

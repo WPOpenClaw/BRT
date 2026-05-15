@@ -175,6 +175,15 @@ multiplicative coverage.
    and didn't deliver" credibility failure that breaks single-bet
    companies.
 
+6. **BYOM persists across all four stages.** Bring-your-own-model
+   is architectural, not transitional. The customer's choice of
+   conversationalist (Claude / GPT / Gemini / Llama / future BI-
+   native model) is a parameter at every stage, including Stage 4
+   when the BI-native conversationalist is available. The geometric
+   agent fleet sits behind whatever the customer chooses; the
+   conversationalist is the swappable layer. See
+   `docs/BI_BRING_YOUR_OWN.md` for the full positioning.
+
 ---
 
 ## Physical-layer graceful degradation (orthogonal axis)
