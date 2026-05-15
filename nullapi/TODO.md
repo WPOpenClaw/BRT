@@ -63,10 +63,28 @@ Blockers for "nullapi.ai live":
     └──────────────────────┘
 ```
 
-- **nullapi.ai** = the DreamHost shell (everything that serves HTML).
-- **api.nullapi.ai** (or **nullapi.ai/api/\***) = Cloudflare-fronted
-  Tunnel to the Scan DGX FastAPI. No direct route from the internet
-  to the DGX box; all traffic enters via Cloudflare edge.
+- **nullapi.ai** = the DreamHost shell for the commercial / marketing
+  face (clinical light theme, customer-facing register; live as of
+  2026-05-15).
+- **badapi.org** = the DreamHost shell for the open-source / research
+  face (dark theme, developer-facing register; live as of 2026-05-15).
+- **nullapi.tech** = the operational / API / hardware apex (machine-
+  facing register; reserved for the Cloudflare-fronted Tunnel to the
+  Scan DGX). Optional landing at `nullapi.tech` root can serve
+  developer docs / status page later.
+- **api.nullapi.tech** = Cloudflare-fronted Tunnel to the Scan DGX
+  FastAPI. No direct route from the internet to the DGX box; all
+  traffic enters via Cloudflare edge. **Mandela (the geometric
+  firewall) sits at this ingress** — the only apex where machine-
+  attack surface lands.
+
+**Three-domain pattern** (commercial / open-source / operational):
+each apex has its own audience, its own attack surface, its own
+failure mode isolated from the others. A security incident on
+`api.nullapi.tech` doesn't taint the `nullapi.ai` brand or take
+down `badapi.org`'s open-source presence. Matches mature platform
+precedent (AWS / Cloudflare / Stripe all separate marketing / UI /
+API by domain).
 
 ### Security posture
 
@@ -78,7 +96,7 @@ Blockers for "nullapi.ai live":
 | Cloudflare WAF         | Managed ruleset + custom rules (block `.env`, `/admin`, bot-score < 30) | Cheap defence in depth |
 | Cloudflare rate limit  | 60 req/min per IP to `/api/*`; 5 login/min             | Bounded intake, BI shape applied to traffic |
 | API auth               | Bearer token for subscription endpoints; public endpoints rate-limited anonymously | Subscription model for Warren + bi-physics |
-| CORS                   | Only `https://nullapi.ai` and explicit paying-client origins | No third-party JS calling the API |
+| CORS                   | Only `https://nullapi.ai` (+ `https://badapi.org`, `https://nullapi.tech` if surfacing API demos) and explicit paying-client origins | No third-party JS calling the API; explicit cross-apex allow-list |
 | Audit                  | Every `/api/ask` → solace chain entry via `bi-physics/scripts/anchor.py` | Tamper-evident record per prediction |
 
 ### DDoS capacity (why this is enough for v1)
@@ -97,21 +115,25 @@ Never: the DGX is compromised.
 
 ### Implementation checklist
 
-- [ ] Add `nullapi.ai` and `api.nullapi.ai` to the Cloudflare zone
-- [ ] Enable "Full (Strict)" TLS mode on the zone
+- [x] Add `nullapi.ai` to the Cloudflare zone (done 2026-05-15)
+- [x] Add `badapi.org` to the Cloudflare zone (done 2026-05-15)
+- [ ] Add `nullapi.tech` and `api.nullapi.tech` to the Cloudflare zone
+- [ ] Enable "Full (Strict)" TLS mode on each zone
 - [ ] Install `cloudflared` on the Scan DGX, create a named tunnel
       (`cloudflared tunnel create nullapi-bi`), authenticate, run as
       systemd unit
-- [ ] Route `api.nullapi.ai` → the tunnel → `localhost:8000` (FastAPI)
+- [ ] Route `api.nullapi.tech` → the tunnel → `localhost:8000` (FastAPI)
 - [ ] Set Scan DGX firewall to DROP all inbound; allow outbound 443 only
 - [ ] Lock DreamHost firewall: inbound 80 (redirect), 443 only
-- [ ] Deploy static HTML shell to DreamHost via FTP
+- [x] Deploy static HTML shell to DreamHost via FTP (nullapi.ai +
+      badapi.org both live 2026-05-15)
 - [ ] Configure Cloudflare WAF managed ruleset + custom bot rule
 - [ ] Configure rate limit: 60 req/min per IP on `/api/*`
-- [ ] Configure CORS: allow `https://nullapi.ai` only
+- [ ] Configure CORS: allow `https://nullapi.ai`, `https://badapi.org`,
+      `https://nullapi.tech` (and explicit paying-client origins)
 - [ ] Wire `bi-physics/scripts/anchor.py` into the FastAPI middleware
       so every request writes one chain entry
-- [ ] Smoke test: `curl https://api.nullapi.ai/health` returns JSON,
+- [ ] Smoke test: `curl https://api.nullapi.tech/health` returns JSON,
       no inbound port open on DGX (verify with `ss -tln` on DGX)
 
 ### Future expansion (not v1)
