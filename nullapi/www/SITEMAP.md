@@ -358,6 +358,183 @@ mapping), `BI_LICENSING_MODEL.md §10.5` (for the Powered-by-BI
 attribution use), and `BI_NATIVE_GRACEFUL_DEGRADATION.md`
 (for the static-to-interactive degradation path).
 
+### 2026-05-15 (morphing-polyhedra menu system — research + proposal)
+
+Follow-up to the logo-as-UX proposal. Framework operator extended
+the thought: the logo isn't just the entry-point menu — it's the
+**top of a morphing-polyhedra hierarchy**, where each menu context
+is represented by a different Platonic solid, and transitions
+between contexts are continuous spatial interpolations between
+solids. Each face / vertex of each solid is a clickable node;
+sound design supports the feel of a real app; sound packs become
+community mods on the public repo.
+
+**Research performed before noting** (per operator's explicit
+instruction "lets research before just noting it"):
+
+**Prior art — direct precedent (use, don't reinvent):**
+
+1. **Persona 5 menu system** — the gold standard for menu-as-
+   experience. 3D models that spin and pose, exaggerated
+   transitions, single dominant color, central-lines drawing the
+   gaze, angle-and-contrast changes signalling context. *The
+   menu shape itself IS the brand AS it conveys information.*
+   The teaching mechanism: exaggerated transitions internalise
+   the UI language by visual repetition. Direct match for the
+   proposed pattern.
+   - https://www.siliconera.com/atlus-reveals-design-secrets-behind-persona-5s-distinctive-ui/
+   - https://medium.com/@fruitcupkun/persona-5-menus-with-personality-and-readability-d6db2e0b253e
+
+2. **Unseen Studio's logo-hover navigation** — hover the logo,
+   full-screen nav reveals with animated previews. Established
+   pattern; direct match for "logo IS the menu entry point".
+   - https://qodeinteractive.com/magazine/examples-of-fullscreen-navigation-menus/
+
+3. **3D polyhedral morphing menus** — "a 3D morphing geometric
+   polyhedron can seamlessly transition from a six-sided cube
+   into a twelve-sided rhombic dodecahedron through continuous
+   spatial interpolation" — this exact technique is documented
+   prior art for cube↔dodecahedron transitions on the web. Not
+   novel; we'd be a strong implementation in service of a
+   semantic mapping, not first to invent.
+   - https://web.dev/articles/building/a-3d-game-menu-component
+   - https://codyhouse.co/gem/3d-rotating-navigation
+   - https://codepen.io/designcouch/pen/PodYYJ (3D cube rotating menu)
+
+4. **Diegetic UI (Dead Space)** — "the ship is a character; its
+   voice is the UI." All interface elements live in-world; the
+   suit's health bar IS the health bar; map + menu + inventory
+   are shown diegetically. The framework operator is essentially
+   proposing diegetic UI for the BI fleet: the geometric shape
+   IS the menu IS the brand AS the platform. Direct philosophical
+   match.
+   - https://medium.com/@jaiwanthshan/designing-effective-diegetic-ui-lessons-learned-from-dead-spaces-success-and-the-callisto-dbf803639dd6
+   - https://www.iabdi.com/designblog/2022/3/18/h04cs7ub04vkmyfcs3t2krmfey5mc3
+
+5. **UI sound design principles** — sub-500ms duration, minimalist
+   ("when in doubt, no sound"), consistent confirm/cancel,
+   audio hierarchy (critical cuts through, decorative stays
+   subtle), fatigue-aware. Musical tone for emotional consistency.
+   Matches the operator's "well-placed, not heavy" exactly.
+   - https://www.asoundeffect.com/game-ui-sound-design/
+   - https://blog.audiokinetic.com/approaching-ui-audio-ui-design-perspective-1/
+
+**The Game UI Database** (gameuidatabase.com) — 1,300+ games,
+55,000+ UI screenshots, filterable by animation / colour /
+material / layout / genre. Bookmark for the design phase as the
+primary reference library.
+   - https://www.gameuidatabase.com/
+
+**What's the BI-specific layer** (the genuinely novel
+contribution, on top of established UI prior art):
+
+The morphing is **semantic, not decorative**. Each Platonic solid
+carries information because each maps to a BRT structural number.
+Candidate mapping (NOT locked in; to be refined in the spec doc):
+
+| Solid | Faces | BI mapping (candidate) |
+|---|---|---|
+| Tetrahedron | 4 | d=4 / top-level hub. "Base of the dimension tower." |
+| Cube | 6 | The 6-step procedural cycle (diagnose → propose → gate → execute → report → loop-close). "You're in a workflow." |
+| Octahedron | 8 | Dual of cube. Candidate for tools / methods / 8-dim space. |
+| Dodecahedron | 12 | Operator's settings-menu suggestion. Ties to the 12 carriers (|PG(2,F₃)|=13 minus the central). |
+| Icosahedron | 20 | Full dimension tower / agent fleet expanded / deep settings. |
+
+A user navigating between menus is *internalising the framework's
+geometry by visual repetition* — exactly the Persona 5 mechanism,
+but with the shape carrying real structural meaning rather than
+decorative variation.
+
+**Sound design layer:**
+
+- Each Platonic-solid context gets a distinctive timbre (consistent
+  intervals — octaves or perfect fifths — to avoid fatigue across
+  long sessions).
+- Single confirm tone (rising); inverted cancel tone (falling).
+- Sub-500ms per UI sound; layered so critical feedback cuts
+  through and decorative stays subtle.
+- **Soundpacks as community mods on the public repo** — users can
+  swap soundsets without touching the engine. Matches the BYOM
+  customer-choice philosophy on a different axis (sensory layer).
+- Audio is *additive*: the UI works silently for accessibility
+  and for muted contexts (offices, public spaces, accessibility
+  needs). The sound enhances; never required.
+
+**Graceful degradation built in** (per
+`BI_NATIVE_GRACEFUL_DEGRADATION.md`):
+
+- **No-JS / no-3D context:** static logo, semantic HTML nav menu.
+  Site fully usable.
+- **JS + 2D:** logo with hover affordances, nodes reveal
+  tooltips, click navigates. Same content, enhanced affordance.
+- **JS + 3D + audio:** full morphing-polyhedra experience with
+  sound. The "real app" feel.
+- **Mobile / touch:** tap nodes; transitions adapt to touch
+  gestures; sound respects device mute state.
+
+Each tier delivers the framework's content faithfully; the
+fidelity increases without changing what's accessible.
+
+**Where this fits in the build sequence (per §4):**
+
+- v1 (current, LIVE): static single-page sites at both domains.
+  No morphing-polyhedra UI yet.
+- v2 (next, marketing-site expansion per §1 page trees): static
+  logo + interactive hover-glow nodes on key pages. Tier 2
+  fidelity. Pages load fast, SEO-clean, work without JS.
+- v3 (post-marketing-site-build, before DGX): 3D rotating logo
+  on the homepage hero only; rest of site stays Tier 2. Test
+  the pattern's performance, accessibility, mobile UX.
+- v4 (post-DGX, app.nullapi.ai / drift.nullapi.ai): full
+  morphing-polyhedra menu system as the platform UI. The fleet
+  control surface. Sound packs available as a mod-loader.
+
+**Status:** PROPOSAL with RESEARCH ANCHORED. Prior art surveyed
+across 6 design directions; semantic-shape mapping drafted;
+graceful-degradation tier plan filed. The morphing-polyhedra
+menu system is **deferred to a future spec doc**
+(`docs/BI_GEOMETRIC_MENU_SPEC.md`) that will:
+
+1. Lock the Platonic-solid → BI-context mapping (current table is
+   candidate, not committed)
+2. Specify the transition mathematics (continuous interpolation
+   between solids; cube → rhombic dodecahedron pattern from the
+   web.dev reference is the technical starting point)
+3. Specify the audio palette (intervals, timbres, sub-500ms
+   constraint, soundpack-mod interface)
+4. Specify the accessibility floor (no-JS HTML nav must work;
+   screen-reader-friendly labels on every node)
+5. Specify the embeddable Web Component contract
+   (`<nullapi-menu>` extending the static `<nullapi-logo>`)
+
+**Cross-references for the eventual spec:**
+
+- `BI_PROCEDURAL_UX_PATTERN.md` (cube → 6-step cycle mapping)
+- `AGENT_ROSTER.md` (icosahedron → fleet mapping)
+- `BI_LICENSING_MODEL.md §10.5` (Powered-by-BI watermark variant)
+- `BI_NATIVE_GRACEFUL_DEGRADATION.md` (tier plan)
+- `docs/SOT/dimension_tower.md` (the d=2/4/7/11 tower the solids
+  encode)
+- Game UI Database (https://www.gameuidatabase.com/) — design-
+  phase research library
+- Persona 5 UI design articles (above) — transition philosophy
+- Dead Space diegetic UI articles (above) — UI-as-world philosophy
+
+**What this proposal is NOT:**
+
+- Not a commitment to build the full morphing-polyhedra menu
+  before v3 / DGX. v1 + v2 stay simpler.
+- Not a claim that this is novel UI design. The technical
+  components (3D polyhedral menus, logo-as-nav, diegetic UI,
+  sound packs) are all established prior art. The novelty is
+  *semantic*: making the shape carry BI structural meaning,
+  not decorative variation.
+- Not a replacement for accessible HTML nav. Tier 1 fidelity is
+  the floor; everything above is enhancement.
+- Not a fixed mapping. The Platonic-solid → BI-context table is
+  candidate, to be refined in the spec doc as the page tree
+  settles.
+
 ### (Future entries appended here as they are noticed)
 
 ---
