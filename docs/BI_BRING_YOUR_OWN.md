@@ -179,6 +179,23 @@ asking them to add a verification layer behind what they already use.
 That is a far lower friction request than "replace your current AI
 provider."
 
+### §5.1 Extension — framework for others, not just for ourselves
+
+The positioning extends one layer further when applied to developers
+building their own AI assistants on top of BI: **we don't want to be
+your AI assistant either; we want to be the framework behind
+whichever AI assistant you ship**. The geometric agent fleet template,
+the 256-glyph substrate, the chain anchoring, the gating discipline,
+the bi-physics-style verification-function pattern — all shippable as
+substrate components developers can build on without reinventing the
+verification + chain layer from scratch. Live commercial examples
+(e.g. Cloudflare's AI assistant) are now training users to expect
+procedural-cycle UX with chain-anchored audit; BI provides the
+framework behind that expectation rather than competing as another
+end-user product. See `docs/BI_PROCEDURAL_UX_PATTERN.md` for the
+6-step canonical cycle and the framework-for-others substrate
+mapping.
+
 ---
 
 ## §6. Connection to the architecture

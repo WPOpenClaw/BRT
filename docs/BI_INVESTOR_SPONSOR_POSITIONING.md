@@ -92,6 +92,21 @@ What investors get for that:
   far lower friction request than "replace your current AI
   provider," and the cost structure does not require subsidising
   frontier-model inference to compete.
+- **Market-expectation alignment + framework-for-others position**:
+  live commercial AI products (Cloudflare's AI assistant observed
+  2026-05-15) are now training user expectations toward the
+  procedural-cycle UX pattern (diagnose → propose → gate →
+  execute → tabular receipt → loop-close). BI's substrate
+  (geometric agent fleet, 256-glyph protocol, chain anchoring,
+  gating discipline, bi-physics-style verification function) is
+  the framework that lets developers deliver this UX safely
+  without rebuilding the verification + chain layer themselves.
+  Positions BI not as another AI assistant but as the framework
+  behind whichever AI assistant the developer ships. See
+  `docs/BI_PROCEDURAL_UX_PATTERN.md` for the canonical 6-step
+  cycle and the substrate mapping. First-mover position on the
+  *"substrate for procedural-cycle AI assistants"* is the
+  strategic window.
 
 The asymmetry: most venture portfolios are full of strong-pitch /
 weak-tech or strong-tech / weak-market companies. A strong-tech +

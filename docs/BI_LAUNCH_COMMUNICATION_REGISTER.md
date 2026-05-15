@@ -138,6 +138,10 @@ From the session, lines that exemplify the register and could land in launch cop
 - *"The structure speaks for itself"* (faith in the work, not the marketing)
 - *"We don't want to be your chat app — we want to be the verification layer behind whatever you're using"* (BYOM-as-architecture positioning; see `docs/BI_BRING_YOUR_OWN.md`)
 - *"Bring whichever model you prefer. The architecture was always built to permit it."* (BYOM-as-property, not feature gap)
+- *"One function. One call. One receipt."* (procedural-cycle UX shape; see `docs/BI_PROCEDURAL_UX_PATTERN.md`)
+- *"Old-school procedural calls, new-school audit anchoring."* (procedural-cycle + chain-anchor combination)
+- *"Destructive operations need a heartbeat between intent and execution."* (gating discipline marker)
+- *"We don't want to be your AI assistant either — we want to be the framework behind whichever AI assistant you ship."* (framework-for-others positioning)
 
 Each of these is true, compressed, framework-discipline-consistent, and audience-aligned with the British / Mittelstand register.
 
