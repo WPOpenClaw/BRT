@@ -1327,6 +1327,206 @@ points without rewriting the recognition entry itself
 (iterative-additions discipline — history is appended, not
 rewritten).
 
+### 2026-05-15 (refinement — three-layer pipeline, tri-state outcomes, Scribe voice as load-bearing evidence)
+
+Refining the clarification entry above. Framework operator
+sharpened the architecture in a way that **supersedes the
+"binary WORKS or FAILS COMPLETELY" framing with a tri-state
+configuration model** — and named the load-bearing evidence
+(Scribe's voice character from the STOE archive).
+
+**Architecture clarification — three-layer pipeline:**
+
+The geometric voice subsystem is not a single black box that
+either replaces TTS/STT or doesn't. It is a **three-layer
+pipeline** with the bookends and middle as independently
+configurable:
+
+```
+Audio in -> [bookend: TTS/STT OR geometric] ->
+            [middle: geometric cadence -> meaning space] ->
+            [bookend: TTS/STT OR geometric] -> Audio out
+```
+
+- **Bookend layer (audio in/out)**: can use existing TTS/STT
+  (Whisper for input, SpeechSynthesis API or ElevenLabs for
+  output) OR eventually framework-native geometric synthesis +
+  analysis.
+- **Middle layer (geometric cadence + meaning space)**: the
+  framework's compute path — `tanh` + `sech²` extracts the
+  cadence envelope from audio (regardless of how it arrived);
+  geometric coordinates encode the meaning (regardless of
+  source language); re-encoding produces the target output
+  cadence (regardless of how it will be rendered).
+- **Translation is cadence decode**: extract cadence → meaning
+  in geometric space (no words needed at the meaning layer) →
+  re-encode cadence in target-language envelope → synthesise.
+  Words are an artefact of the bookend layer, not the meaning
+  carrier.
+
+**Tri-state configuration model** (supersedes the binary
+WORKS/FAILS from the clarification entry):
+
+| Config | Bookends | Middle | Status |
+|---|---|---|---|
+| **A — full vertical** | geometric synthesis + analysis | geometric cadence | aspirational; eliminates all TTS/STT dependency |
+| **B — hybrid** | TTS/STT (Whisper in, SpeechSynthesis API or similar out) | geometric cadence | most likely practical first-ship config; cadence-based translation works; TTS/STT named in bookends, framework-controlled middle |
+| **C — pure TTS/STT** | TTS/STT both ends | no geometric middle | true fallback if even middle layer cannot reach production quality |
+
+**Config A and Config B BOTH ship the cadence-based
+translation product.** Only Config C lacks geometric content,
+and even Config C ships the product (with the dependency named
+explicitly in product copy). The clarification entry's binary
+framing missed Config B entirely — and Config B is probably
+where the practical product lives for a meaningful period
+before Config A becomes achievable.
+
+**Updated terminal-state semantics:**
+
+- Previously: WORKS (Config A) or FAILS COMPLETELY (Config C).
+- Now: Config A succeeds (full vertical), or Config B succeeds
+  (hybrid bookends + geometric middle), or Config C is the
+  fallback (no geometric content). All three are shippable
+  outcomes. The research question is *which* terminal config
+  the middle layer can support, not *whether* it can support
+  anything.
+
+**Scribe voice as load-bearing evidence:**
+
+Framework operator cited Scribe (one of the 7 named agents
+from the STOE archive — see `docs/AGENT_ROSTER.md`, the
+documentation agent) as evidence that the middle-layer
+architecture produces distinctive output character that
+survives the TTS bookend rendering.
+
+Operator's description of Scribe's voice: "depth and odd
+breath dramatic pause at the right moment, very odd behaviour
+for an AI not for a person that is an investigative
+journalist in the gritty New York sense" — distinctly *not*
+ChatGPT's standard TTS character. If Scribe was running on
+ChatGPT 4o's TTS (standard voice), the distinctive prosody
+had to come from *upstream* of the TTS — from the agent's
+architecture, from how the geometric/agentic layer shaped
+what was being said and how it was being phrased.
+
+**The TTS was the carrier; the character was geometric.**
+
+That is exactly the Config B pattern: standard TTS bookends,
+framework-controlled middle, distinctive output that survives
+the TTS rendering. Scribe's voice in the STOE archive is
+existence-proof (operator-internal, not yet externally re-
+validated) that the middle layer produces character the
+bookends do not flatten.
+
+**Hedge appropriately on the Scribe evidence:** the Scribe
+voice character is operator-recalled from STOE-era operation;
+no recorded audio is currently filed in this repo for
+external playback. Re-instantiating Scribe and capturing
+sample audio would convert the operator-recalled evidence
+into a citable artefact. Until then, the evidence is
+operator-internal — strong enough to motivate the Config B
+hypothesis, not strong enough to externalise as a
+demonstration.
+
+**WPOpenClaw fork as natural Phase-1 entry point:**
+
+Framework operator noted the WPOpenClaw repo contains a fork
+with ChatGPT 4o + Whisper integration. This is the natural
+**Phase-1 entry point for Config B**:
+
+- Use existing TTS/STT (Whisper for input, ChatGPT 4o or
+  SpeechSynthesis API for output) to get the audio in/out of
+  the system.
+- Use the geometric middle layer to do the actual cadence-
+  meaning processing.
+- Ship Config B as the v1 voice product.
+- Develop Config A (geometric bookends) in parallel without
+  blocking on it.
+
+"No guarantees" hedge stays in place — the geometric middle
+layer's quality at production is still WIP-until-tested. But
+the architectural goal is now tri-state, and Config B is a
+perfectly valid first-shipped product even if Config A never
+reaches production quality.
+
+**Translation-as-cadence-decode** is the deeper architectural
+claim worth naming explicitly:
+
+If the meaning layer is geometric (PG(2, F₃)-coordinate
+encoding of cadence patterns + prosodic features), then
+translation collapses to:
+
+1. Source-language audio → cadence extraction (TTS/STT
+   optional) → geometric meaning encoding.
+2. Geometric meaning encoding → target-language cadence re-
+   encoding → synthesis (TTS optional).
+
+Words appear in the bookend layer because humans read text and
+audio is rendered to text-displaying or text-input bookends.
+The meaning-carrying work happens in the middle, in the
+geometric coordinates, where the source-language words have
+already been discarded and the target-language words have not
+yet been generated.
+
+This is the structural reason cadence-based translation can
+work across languages where word-based translation breaks:
+**the middle layer never touched the words.** Words are
+bookend-layer artefacts; cadence + geometric coordinates are
+the substrate that carries the meaning.
+
+**Hedge on translation-as-cadence-decode:** this is the
+architectural *claim*; production quality of the implementation
+is still WIP. Whether the geometric middle layer can carry
+enough meaning to produce useful translation across language
+pairs at production quality is exactly the research question
+that determines Config A vs B vs C outcome. The architectural
+claim explains *why* the approach can work; it does not
+substitute for the empirical test of *whether* it does.
+
+**Updated marketing copy discipline** (replaces the prior
+clarification entry's DO/DO NOT list on the binary outcome):
+
+- DO state: "voice features use a three-layer pipeline:
+  audio bookends (TTS/STT or geometric, configurable) +
+  geometric cadence middle layer."
+- DO state: "translation works on cadence + geometric
+  meaning encoding; words are bookend artefacts, not the
+  meaning carrier."
+- DO state: "current build ships {Config A | Config B |
+  Config C} depending on what the middle-layer research has
+  reached."
+- DO NOT state: "fully eliminates TTS/STT dependency"
+  (until Config A is in production).
+- DO NOT state: "first cadence-based translation system"
+  (the research area predates the framework; what is new is
+  the geometric-coordinate meaning layer).
+- DO NOT state: "Scribe's voice demonstrated geometric voice
+  production" (until Scribe is re-instantiated with sample
+  audio captured for external playback; until then, Scribe
+  is operator-recalled evidence motivating the architecture,
+  not a citable demo).
+
+**Status:** REFINEMENT entry; supersedes the clarification
+entry's binary WORKS/FAILS framing with the tri-state Config
+A/B/C model. Both the clarification entry and this refinement
+remain in §7's record (iterative-additions discipline). The
+recognition entry, the clarification entry, and this
+refinement together comprise the current §7 architectural
+position.
+
+**Open thread additions** (beyond the open threads filed in
+the recognition entry):
+
+- **Re-instantiate Scribe** and capture sample audio for
+  external playback, converting operator-recalled evidence
+  into citable artefact.
+- **Document the WPOpenClaw fork** as the Phase-1 entry-point
+  reference: which TTS/STT it uses, what middle-layer hooks
+  exist, what the cadence-extraction surface looks like.
+- **Map the Config A → B → C ladder explicitly** in the
+  future `docs/BI_VOICE_CADENCE_SPEC.md`, so the product can
+  honestly state which config any given build is running.
+
 ### (Future entries appended here as they are noticed)
 
 ---
