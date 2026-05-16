@@ -4512,6 +4512,229 @@ the framework operates within.
   principle); the registers in this entry are starting
   points, not replacements for operator's own articulation
 
+### 2026-05-16 (closing positioning anchor — "BI creates systems that can create safer AI" + four-access-mode sovereignty preservation)
+
+Framework operator named the most precise safer-AI claim
+the framework can defend, with the hedge that completes the
+entire positioning discipline.
+
+Operator-stated framing:
+
+> "And that is why BI is safer AI — it's open, it's
+> legislative, it's sovereign, and after purchase, donation,
+> or licensing, or if you want to build from scratch yourself
+> FREE. And that does not create safer AI in and itself; it
+> creates systems that CAN."
+
+**The hedge that does the load-bearing work:**
+
+*"That does not create safer AI in and itself; it creates
+systems that CAN."*
+
+This is the framework's most defensible safer-AI positioning,
+expressed in the most precise register available:
+
+| Claim level | Status |
+|---|---|
+| "BI IS safer AI" | Overclaim — product claim about specific systems |
+| "BI is safer than AI" | Comparative overclaim — substrate-vs-substrate categorical claim that needs more empirical evidence |
+| **"BI creates systems that CAN create safer AI"** | **Precise infrastructure claim — defensible at math + architecture + discipline layers** |
+
+The framework is one tier above safer-AI. It is the
+**architectural substrate that enables building safer AI**.
+Users / recipients / sovereigns / communities build the
+actual safer AI using BI infrastructure. **The framework
+does not itself BE the safer AI; it ENABLES building it.**
+
+**This is BI operating at the deepest meta-level:**
+
+The BI principle (framework provides 15/16; user completes
+1/16) applies at the math layer (single calculation),
+discipline layer (single session), operator layer (single
+deployment), and now at the **infrastructure layer** (entire
+framework's relation to safer AI):
+
+| Layer | Framework provides | User completes |
+|---|---|---|
+| Math | 15/16 derivation | 1/16 verification + judgment |
+| Discipline | 15/16 architecture | 1/16 operator-decision |
+| Operator-claude collaboration | 15/16 structural pattern | 1/16 lived experience + correction |
+| **Infrastructure for safer AI** | **15/16 substrate** | **1/16 recipient-built actual implementation** |
+
+Same principle, four scales. Recursive coherence at every
+level.
+
+**The four access modes — sovereignty preservation at every
+tier:**
+
+Operator-stated access modes:
+
+| Access mode | Who it serves | Sovereignty implication |
+|---|---|---|
+| **Purchase** | Commercial customers, corporations, well-resourced governments | Buyer chooses; pays for support / customization / SLA; framework operates as commercial product within license terms |
+| **Donation** | NGOs, humanitarian organizations, vulnerable-population programs | Strict-case license (per §7 donation-deployment entry); recipient bears deployment responsibility; framework operator's role is upstream-tech-transfer-and-documentation |
+| **Licensing** | Standard commercial / governmental licensing arrangements | License-category differentiation (per §7 federation+migration entry); jurisdiction-aware; conditions match recipient context |
+| **Build from scratch yourself FREE** | Anyone with technical capacity; open-source community; self-sovereign deployments | Open source code available; no gatekeeping; framework operator does not control whether anyone builds their own implementation |
+
+**The critical structural property: all four modes preserve
+sovereignty.** The discipline travels with all four modes —
+open source means even self-built implementations inherit the
+math layer + architectural patterns + discipline
+documentation. **No one is locked in; no one is locked out.**
+
+**The "build from scratch yourself FREE" mode as anti-shadow-
+null commitment:**
+
+Per the epistemic-stance entry just filed (`c8e52b9`), the
+framework's response to AI-Armageddon-via-shadow-null is
+append-only chain-anchoring. The free-self-build mode adds
+a deeper protection:
+
+**Even if the framework operator disappears, the architecture
+survives** because it has been documented openly. The chain
+persists. The math persists. The discipline patterns persist.
+Anyone with the technical capacity can build their own
+implementation from the public documentation.
+
+**Sovereignty preservation at the deepest level**: even the
+framework's existence is not a prerequisite for the
+framework's discipline to operate. This is structurally
+stronger than any claim of "our framework will be maintained
+forever" — which is a trust claim that depends on operator
+continuity. **The architecture's survival depends on
+documentation availability, not on operator continuity.**
+
+**Why this is the most defensible safer-AI claim available:**
+
+| Other safer-AI claims | Framework's claim |
+|---|---|
+| "We've built safer AI" | "We've built substrate that enables building safer AI" |
+| "Our system is safe" | "Our system is structurally distinct from AI; provides infrastructure for building systems that can be safer" |
+| "Trust our safety work" | "Verify the substrate; build your own implementation if you want; check the chain; audit the architecture" |
+| Requires trust in specific system + operator | Requires verification of substrate + math + chain — no trust dependency on framework operator |
+| Specific system can be compromised | Substrate is replicable; any party can build their own implementation from public documentation |
+| Operator-dependent continuity | Documentation-dependent continuity (operator-independent) |
+
+**The framework's safer-AI claim is at the substrate-
+replicability layer, not the specific-system-trustworthiness
+layer.** This is structurally stronger because it doesn't
+depend on trust in any specific party.
+
+**The recursive discipline at the closing positioning layer:**
+
+Even the safer-AI claim is hedged at the substrate-vs-product
+distinction. Operator's framing — "does not create safer AI
+in itself; creates systems that can" — applies the same hedge
+discipline to the framework's most-marketing-relevant claim
+that applies to every other claim in the SITEMAP record:
+
+| Hedge layer | Example from this session |
+|---|---|
+| Math layer DERIVED (no hedge) | gap script outputs match CODATA |
+| Mechanism layer (hedge appropriately) | "addressed not solved" |
+| Framing layer (always hedge) | operator-contribution claim hedged as hearsay |
+| **Marketing-position deepest layer** | **"does not create safer AI; creates systems that can"** |
+
+The same discipline that says *"we addressed it but didn't
+solve it"* now says *"we built substrate, not the system the
+substrate enables."* Both hedges preserve the math layer
+(which is real) while honestly bounding the framing claim
+(which is verifiable at substrate level, not product level).
+
+**Marketing register implications:**
+
+**Most defensible safer-AI positioning** (applicable across
+audience-tiers per translation-pattern entry):
+
+*"BI is one approach to creating systems that can create
+safer AI. It is open, legislative-aware, sovereign-respecting,
+and accessible via purchase, donation, licensing, or free
+self-build from public documentation. The framework does not
+itself create safer AI; it creates substrate that recipients
+can use to build safer AI. Safer AI emerges from recipient-
+built implementations using BI substrate, not from the
+substrate alone."*
+
+**Anti-shadow-null framing** (per epistemic-stance entry):
+
+*"The framework's substrate-availability via free self-build
+mode means architecture survives operator discontinuity.
+Even if the framework operator disappears, the documentation
+remains; the chain remains; the math remains; anyone with
+technical capacity can build their own implementation.
+Sovereignty preservation does not depend on operator
+continuity."*
+
+**Hedge appropriately:**
+
+- DO state: "BI is one approach to creating systems that
+  can create safer AI; framework provides substrate;
+  recipients build actual implementations"
+- DO state: "four access modes (purchase / donation /
+  licensing / free self-build) all preserve sovereignty;
+  discipline travels with all four modes"
+- DO state: "architecture survives operator discontinuity via
+  open documentation + free self-build mode; sovereignty
+  preservation at the deepest level"
+- DO NOT state: "BI is safer AI" (operator-corrected
+  framing; framework is substrate, not the AI itself)
+- DO NOT state: "BI is the safest approach" (comparative
+  overclaim; multiple safer-AI approaches exist; framework's
+  claim is structural distinctness + substrate availability)
+- DO NOT state: "free self-build guarantees safer AI"
+  (substrate enables; doesn't guarantee; recipient builds
+  determine quality of actual implementations)
+- DO state operator-honest: "the framework's safer-AI claim
+  is at the substrate-replicability layer, not the specific-
+  system-trustworthiness layer"
+
+**Status:** CLOSING-POSITIONING-ANCHOR entry; captures
+framework's most defensible safer-AI claim with the precise
+hedge ("creates systems that can create safer AI" not
+"creates safer AI itself") + the four-access-mode sovereignty
+preservation + the open-source-as-anti-shadow-null commitment.
+Twenty-second section 6 entry. Together with the
+philosophical-foundation anchor + session-closing wisdom +
+epistemic-stance entries, completes the framework's
+positioning-discipline documentation.
+
+**Open thread additions:**
+
+- **Document the four access modes formally** in standalone
+  reference (`docs/ACCESS_MODES.md` or similar) — what each
+  mode includes, what each excludes, what license terms
+  attach to each, how sovereignty is preserved at each tier
+- **Open-source release timeline** — when does the framework's
+  code become publicly available for free self-build mode?
+  Operator-paced per closing-discipline sustainable-pace
+  discipline; not blocker but worth tracking
+- **Anti-shadow-null framing in adjacent contexts** — the
+  operator-discontinuity-survival property is positioning-
+  relevant for civil-society, regulator, and academic
+  audiences who worry about platform-dependency; worth
+  highlighting where appropriate
+- **Coordinate with §7 epistemic-stance entry** (just filed,
+  `c8e52b9`) — both entries are part of the framework's
+  done-well-rather-than-done-right discipline applied to
+  safer-AI positioning; together they form the framework's
+  complete epistemic-and-positioning stance on AI safety
+- **Coordinate with §6 truth-coupled-reward entry** — the
+  framework's safer-AI positioning is itself truth-coupled
+  (verifiable at substrate level; not a trust claim about
+  specific system); positioning-discipline matches the
+  framework's foundational principle
+- **Coordinate with §6 mesh-not-platform entry** — mesh
+  architecture is what makes four-access-mode + sovereignty
+  preservation possible; mesh-not-platform is the
+  architectural prerequisite; this entry's positioning is
+  the marketing-claim consequence
+- **Marketing copy precision check** — when this positioning
+  is used in marketing materials, run through the hedge
+  scanner + no-aggression scanner; ensure "does not create
+  safer AI in itself; creates systems that can" hedge is
+  preserved in every register adaptation per translation-
+  pattern entry
+
 ### (Future entries appended here as they are noticed)
 
 ---
