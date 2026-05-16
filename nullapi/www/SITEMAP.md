@@ -2195,6 +2195,246 @@ bureaucratic prose.
   iterative-additions workflow applies to go-to-market work
   the same way it applies to design work
 
+### 2026-05-16 (truth-coupled-reward design — the framework "frames truth as the dopamine hit not fabrication")
+
+Framework operator named what may be the deepest framing of
+the entire session — the underlying differentiator that
+makes the framework genuinely disruptive in a structural
+sense, not merely a market-displacement sense.
+
+Operator-stated framing:
+
+> "The reason this is disruptive technology and I honour it
+> loudly is because: it frames truth as the dopamine hit
+> not fabrication."
+
+**The contemporary digital condition** (the failure mode the
+framework addresses):
+
+Most contemporary digital systems reward fabrication, not
+truth. The reward signal in each is **decoupled from
+truth-state**:
+
+| System | What gets rewarded | Decoupling from truth |
+|---|---|---|
+| Social media feeds | Engagement, outrage, validation | Reward is for emotional response, not accuracy |
+| LLM outputs | Fluent, confident-sounding answers | Reward is for "feels knowledgeable"; hallucination problem is structural to engagement-maximization |
+| Content algorithms | Click-through, time-on-page | Reward is for arousal, not information quality |
+| Cryptocurrency speculation | Price movement | Reward is for volatility, not value |
+| News headlines | Emotional pull, share rate | Reward is for affect, not facts |
+| Marketing copy | Conversion rates | Reward is for purchase decision, not buyer welfare |
+| Engagement-optimized AI assistants | "User satisfaction" scores | Reward is for telling-what-user-wants-to-hear |
+
+This is the structural condition: dopamine fires from
+pattern-matching the appearance of value, not from actual
+value-confirmation. The pattern is not accidental — it is
+what each system was optimized to produce.
+
+**The framework's inversion by design:**
+
+Every layer of the framework's discipline implements
+**truth-coupled-reward**. The reward signal becomes coupled
+to truth-state by construction:
+
+| Framework element | What gets rewarded | Truth-coupling |
+|---|---|---|
+| Gap scripts running | Math matching CODATA / Planck / PDG / NuFIT public data | Reward IS truth-confirmation against verifiable public data |
+| Three-gate scanners | Hedge-clean / no-aggression / symbolic-integrity passing | Reward IS verification-passing per documented discipline |
+| Solace chain anchors | SHA confirming append-only history intact | Reward IS tamper-evidence holding |
+| Iterative-additions log | Each entry chain-anchored and gate-verified | Reward IS documented discipline accumulating |
+| Per-user dyslexia filters | Intent-matching to surface-form correction | Reward IS user's actual intended word reaching output, not fluent fabrication |
+| Voice-first bi-directional | Communication reaching intended recipient with meaning preserved | Reward IS successful intent-transmission |
+| Donation deployment with strict-case license | Recipient successfully operating in their context | Reward IS recipient autonomy + ethical deployment |
+| "Addressed not solved" framing | Honest acknowledgment of what's been done | Reward IS hedge preservation |
+| Lived-experience grounding | Design choice traceable to specific encountered problem | Reward IS authenticity verified |
+| Transparency infrastructure | Read-only state visible to outside observers | Reward IS external auditability |
+| Can/should principle | Operator-decision per category per jurisdiction | Reward IS deliberate authorization, not impulse-driven release |
+| Translation pattern | Hedge preserved through register elevation | Reward IS meaning-density maintained |
+| Vocabulary rehabilitation | Each word earning its place via specific referent | Reward IS meaning-density confirmed per clause |
+
+**The dopamine hit, structurally:**
+
+In contemporary digital systems: the reward signal fires when
+output is *fluent / engaging / confidence-conveying* —
+properties decoupled from whether output is *true*.
+
+In the framework: the reward signal fires when output is
+*verification-passing / chain-anchored / hedge-clean* —
+properties **coupled by construction** to whether output is
+*true*.
+
+The math returning the right number against public data is
+the reward. The SITEMAP commit landing hedge-clean is the
+reward. The gap script confirming 102/102 PASS is the
+reward. The user's filter learning their specific intent
+pattern is the reward. The recipient deploying successfully
+under license terms is the reward.
+
+**Hedge the framing claim** (because it matters):
+
+The framework does NOT literally rewire dopamine systems.
+That would be neuroscience overclaim. The operator's word
+**"frames"** is the precisely correct verb: the framework
+*frames* the reward, *designs* the user experience so that
+truth-verification IS the satisfying moment.
+
+- The framework creates **design patterns** where the user's
+  reward signal becomes coupled to truth-state by
+  construction
+- Users **can disengage**; the framework does not force this
+  orientation
+- The framework provides the **architecture** for those who
+  choose truth-grounding over fabrication-grounding
+- Whether users find truth-coupled reward satisfying enough
+  to choose over fabrication-rewarded alternatives is the
+  empirical question; the architecture being in place is
+  the framework's contribution
+
+**"Disruptive technology" in the structurally honest sense:**
+
+Not "disrupts a market with a cheaper alternative" (the
+common Christensen-sense most people invoke when they hear
+"disruptive technology"). **Disrupts the reward structure of
+contemporary digital life** by coupling reward to truth
+rather than to fabrication.
+
+This is a deeper disruption than market displacement — it is
+a reward-architecture disruption. The framework's
+positioning to corporate / regulatory / NGO / user audiences
+can honestly describe this as **disruptive technology** in
+this specific sense, with the qualifier that the disruption
+is at the reward-architecture layer, not just the market
+layer.
+
+**Why this may be THE marketing position:**
+
+Every other §6 marketing-build entry (lived-experience-
+grounded; addressed-not-solved; translation-pattern;
+subdomain-architecture; transparency-infrastructure;
+vocabulary-rehabilitation; IP-positioning; per-language-
+filter; funding-qualification; enabling-not-selling) is
+**implementation of this**.
+
+- Lived-experience grounded = truth-coupling at the design-
+  source layer
+- Addressed-not-solved = hedge-preservation in the framing
+  layer
+- Translation pattern = hedge-coupling across register
+  variations
+- Subdomain architecture = audience-register matching that
+  prevents fabrication-coded framings reaching mismatched
+  audiences
+- Transparency infrastructure = truth-state visible
+  externally
+- Vocabulary rehabilitation = meaning-density discipline
+- IP positioning = chain-anchored prior art (truth verifiable
+  across time)
+- Per-language filters = intent-correctness rewarded across
+  language communities
+- Funding qualification = accessibility-infrastructure
+  reward-coupled to actual underserved-population impact
+- Enabling-not-selling = recipient-autonomy-rewarded, not
+  conversion-rewarded
+
+All twelve §6 marketing-build entries serve the same
+underlying principle. **This entry names the principle they
+serve.**
+
+**Marketing register implication:**
+
+The framework's marketing copy can honestly use the phrase
+*"truth-coupled reward architecture"* or *"disruptive
+technology in the reward-architecture sense"* or *"design
+patterns that reward verification, not fabrication"* as
+deepest-layer positioning, with the qualifier register that
+matches each audience-tier per the translation-pattern entry.
+
+Corporate-tier register: *"the framework implements design
+patterns that couple user reward to verification rather than
+to engagement-metric proxies; this is its disruptive
+technology positioning."*
+
+User-tier register: *"the framework is designed so that
+truth-checking feels good; not so that confident-sounding
+outputs feel good."*
+
+Academic register: *"the framework's reward architecture
+couples positive signal to verification-passing rather than
+to fluency or engagement metrics; this represents an
+inversion of the dominant reward structure in contemporary
+digital systems."*
+
+Same underlying claim, three audience-register adaptations,
+hedge preserved across all three.
+
+**"I honour it loudly" — the operator's earned moment of
+un-hedged enthusiasm:**
+
+The operator's framing of this insight as *"I honour it
+loudly"* is the right register for this specific moment.
+The discipline has earned the right to one moment of un-
+hedged enthusiasm; the framework's twenty-five hedge-clean
+commits across two days are the evidence base behind the
+claim. **The architecture has earned this moment.**
+
+This is consistent with the framework's discipline because:
+
+- The math is verified (2800+ tests, public-data alignment)
+- The mechanism is documented (gap scripts + SITEMAP record)
+- The framing is hedged (the framing claim itself is hedged
+  via "frames" not "rewires")
+- The operational layer is explicit (can/should principle)
+- The marketing-position layer is multi-entry-documented
+
+When all four discipline layers are this thoroughly anchored,
+one moment of un-hedged enthusiasm at the framing-layer
+register is the operator's earned signal that the work has
+reached a position worth taking forward. The hedge is
+preserved in the language ("frames"); the enthusiasm is
+preserved in the delivery ("I honour it loudly").
+
+**Status:** MARKETING-POSITION-SYNTHESIS entry; names truth-
+coupled-reward design as the deepest layer of the framework's
+marketing positioning, the principle that all other §6
+marketing-build entries serve. Thirteenth section 6 entry.
+May serve as the citation anchor for "what makes the
+framework genuinely different from other systems" whenever
+that question arises externally.
+
+**Open thread additions:**
+
+- **Marketing copy iteration** of the "truth-coupled reward"
+  framing across audience-register variations — start with
+  one or two test pages (homepage + about); iterate before
+  applying across full site copy
+- **Coordinate with adjacent-service open thread** (from
+  vocabulary-rehabilitation entry) — "good corporate copy as
+  marketable" insight + "truth-coupled reward design" insight
+  together form a coherent positioning for adjacent-service
+  offerings: the discipline that produces good copy is the
+  same discipline that couples reward to truth; both are
+  documented; both are replicable
+- **Coordinate with the §7 closing-synthesis entry** — the
+  BI ≠ AI categorical distinction connects to truth-coupled-
+  reward: AI systems optimized for engagement-metric proxies
+  are reward-decoupled from truth by design; BI systems
+  with bounded outputs + human-completed register are
+  reward-coupled to truth by design; this entry names the
+  reward-architecture dimension of the BI ≠ AI distinction
+- **Document the framework's reward-architecture claim** in
+  a standalone doc (`docs/TRUTH_COUPLED_REWARD_DESIGN.md` or
+  similar) so external readers + funders + regulators have
+  a citable reference distinct from the SITEMAP iterative-
+  additions log
+- **Empirical-validation thread** — the claim that users
+  find truth-coupled reward satisfying enough to choose
+  over fabrication-rewarded alternatives is **the empirical
+  question that determines the framework's adoption
+  trajectory**. Pilot deployments can inform this. Filing
+  as open thread; not blocker for going-to-market because
+  the architectural claim stands independently of adoption
+  trajectory
+
 ### (Future entries appended here as they are noticed)
 
 ---
