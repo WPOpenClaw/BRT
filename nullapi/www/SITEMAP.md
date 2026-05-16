@@ -1735,6 +1735,214 @@ subdomains).
   corporate-tier sites; reaffirm or refine at build-phase
   start
 
+### 2026-05-16 (vocabulary rehabilitation refinement — meaning-density not avoidance; good corporate copy as itself marketable)
+
+Framework operator named two sharpenings of the translation-
+pattern entry that change the marketing-build discipline
+materially:
+
+1. **The vocabulary itself is not banned; meaning-density
+   is the test.** "Ecosystem", "synergies", "stakeholders",
+   "framework", "innovation" — these are real words with
+   real referents that have been worn smooth through
+   overuse without grounding. The discipline is not
+   avoidance; it is **rehabilitation by precise use**.
+2. **Good corporate copy that works is itself marketable.**
+   Most corporate copy is bad. Producing copy that is
+   simultaneously professional, honest, and meaning-dense
+   is rare enough to constitute a differentiator. The
+   discipline that produces it is documented; it is
+   replicable; it could itself become an adjacent service.
+
+**Decision 1 — Vocabulary rehabilitation, not avoidance:**
+
+Operator-stated translation example:
+
+> "synergies between stakeholders across ecosystems" →
+> "enables cooperative sovereign deployment globally"
+
+The original phrase IS trying to convey something real:
+multi-party participation, contextual operation, mutual
+recognition of operating environment. The intent is valid;
+the words have lost meaning-density through repetition
+without grounding. The translation captures the underlying
+intent in language that "says what it does on the tin."
+
+Operator's nuanced observation: "ecosystem is the right
+word in some senses, I see why they pitch it that way;
+synergies is a good word too" — these words are not the
+problem; **use without specific referent** is the problem.
+
+**Good use vs bad use of the same vocabulary:**
+
+| Word | Good use (meaning-dense, specific referents) | Bad use (parody, abstract gestures) |
+|---|---|---|
+| **Ecosystem** | "The framework operates within the existing biometric-identity ecosystem of EU member states (EES, ETIAS, EURODAC, national systems)" | "Building a holistic ecosystem of stakeholder engagement" |
+| **Synergies** | "Donation deployment produces operational synergies — reduced infrastructure burden for recipients, reduced ongoing maintenance for operator" | "Driving stakeholder synergies through innovative frameworks" |
+| **Stakeholders** | "Stakeholders include: sovereign regulators (EU AI Office, UK ICO), donor institutions (UNHCR Innovation), recipient NGOs, end users" | "Engaging multi-stakeholder governance frameworks" |
+| **Framework** | "The framework's geometric primitives (gap210, gap211) produce specific cadence-extraction capabilities" | "An innovative framework for adaptive solution delivery" |
+| **Innovation** | "The voice-first bi-directional protocol is a specific innovation addressing the dyslexia return-channel gap" | "Innovation-driven solutions for transformative impact" |
+| **Governance** | "The can/should principle constitutes the framework's governance model — operator decision per deployment category per jurisdiction" | "Holistic governance ecosystems for sustainable stewardship" |
+| **Strategic** | "Strategic deployment priorities are: integration-support license category, asylum-testimony preservation, mental-health NGO triage" | "Strategic alignment for synergistic value creation" |
+| **Capability** | "The framework's cadence-extraction capability produces: speaker identification, emotion classification, dynamic-equivalent translation" | "Capability development through capacity-building initiatives" |
+| **Sustainable** | "The donation deployment model is sustainable for the operator because each donation has a natural endpoint (transfer complete; recipient independent)" | "Sustainable solutions for sustainable outcomes" |
+| **Impact** | "Aggregate impact from NGO-triage deployment: hedged signals routed to vetted partners; partial-quality signals compound when consistently triaged" | "Impact-driven transformative change" |
+
+**The rehabilitation principle, articulated:**
+
+- **Specific referents make the word work**: "ecosystem of
+  EU member states" lists actual states; "synergies —
+  reduced infrastructure burden" specifies the actual
+  synergy; "stakeholders include EU AI Office" names
+  actual stakeholders
+- **Abstract gestures kill the word**: "ecosystem of
+  stakeholder engagement" lists nothing; "stakeholder
+  synergies through innovative frameworks" specifies
+  nothing; "multi-stakeholder governance" names nothing
+- **The meaning-density test**: if you removed the
+  clause containing the word, would reader comprehension
+  change? If yes, the clause encodes information. If no,
+  the clause is parody.
+
+This refines the translation-pattern entry's vocabulary
+guidance: the previous entry listed "synergies between
+stakeholders across ecosystems" as UN-style nonsense to
+avoid. **The vocabulary list was not the right framing.**
+The clause is parody because of the specific abstract-
+gesture composition, not because the words themselves are
+banned. Each word can be rehabilitated by precise
+referenced use.
+
+**Decision 2 — Good corporate copy as itself marketable:**
+
+Operator-stated insight: "when we produce good corporate
+copy, that works, that in of itself is marketable."
+
+The observation is sharp because it names a market
+condition:
+
+- **Most corporate copy is bad**: vague, parody-of-itself,
+  filled with vocabulary worn smooth from overuse without
+  specific referents, fails the meaning-density test
+- **Good corporate copy is rare**: requires simultaneous
+  professional register + honest hedge preservation +
+  meaning-density + audience-appropriate framing
+- **Production of good corporate copy is therefore
+  differentiated**: organizations that consistently produce
+  copy meeting all four criteria are uncommon; the
+  framework's documented discipline makes this consistent
+  production replicable
+- **The discipline is documented**: the SITEMAP record
+  shows the discipline working across 23+ entries; the
+  translation pattern entry shows the explicit rules; the
+  three-gate scanners enforce the discipline mechanically
+
+**Adjacent-service positioning (open thread):**
+
+The framework's communication discipline could itself
+become a deliverable — a secondary service offering distinct
+from the primary product:
+
+- **Corporate communication consulting**: applying the
+  translation pattern + hedge preservation + meaning-
+  density discipline to client organizations' marketing /
+  regulatory / partnership communications
+- **Regulatory-affairs writing services**: drafting
+  international-law / regulatory-affairs documents that
+  meet vocabulary-precision standards without UN-style
+  parody
+- **Technical-to-public translation**: scientific /
+  technical / engineering organizations whose internal
+  honest language needs corporate-professional register
+  translation for external audiences — universities,
+  research institutes, technology startups, deep-tech
+  companies
+- **Standards-body collaboration**: contributing to
+  CEN-CENELEC JTC 21, ISO/IEC JTC 1/SC 42, similar
+  bodies developing AI / accessibility / regulatory
+  standards where vocabulary-precision matters
+
+This is **not the primary product**; the framework is the
+primary product. But the communication discipline that
+produces the framework's documentation is a credible
+adjacent offering for the corporate-tier audience that
+encounters the framework's copy and recognises the quality
+difference.
+
+**Hedge appropriately on adjacent-service positioning:**
+
+- DO state operator-honest: "the framework's documented
+  communication discipline is potentially adjacent-service
+  applicable; this is open thread, not current offering"
+- DO NOT state: "we offer corporate communication
+  consulting" (until adjacent service is actually
+  established with appropriate operator capacity +
+  delivery model + pricing structure)
+- DO NOT state: "first organization to apply this kind of
+  discipline" (literature claim; specific service offerings
+  exist in corporate-affairs consulting; framework's
+  contribution would be the documented hedge-preservation +
+  meaning-density + audience-register matrix, not the
+  consulting concept itself)
+- DO state: "if adjacent service launched, it would inherit
+  the framework's discipline architecture: math layer +
+  mechanism layer + framing layer + operational layer +
+  marketing-position layer + translation-pattern layer +
+  subdomain-architecture layer + transparency layer; same
+  rules applied across both primary product and adjacent
+  service"
+
+**The meta-recursion worth noting:**
+
+This entry itself is an instance of the principle it
+documents. The clause "the framework's documented
+communication discipline is potentially adjacent-service
+applicable" uses "framework" with specific referent (the
+SITEMAP record + scanners + translation pattern),
+"discipline" with specific referent (the four-layer
+integrity model), and "adjacent-service applicable" with
+specific meaning (could be a service offering distinct
+from primary product). Each word earns its place; no
+clause is parody-of-itself. **The entry demonstrates the
+rule by being written under it.**
+
+**Status:** REFINEMENT entry; sharpens the translation-
+pattern entry's vocabulary guidance (rehabilitation not
+avoidance) and adds the "good corporate copy itself is
+marketable" insight with adjacent-service open thread.
+Eleventh section 6 entry.
+
+**Open thread additions:**
+
+- **Update the translation-pattern entry's vocabulary
+  table** to reflect rehabilitation-not-avoidance — the
+  prior entry's framing of "UN-style nonsense to avoid"
+  was the wrong target; the target is parody-of-itself
+  clauses, not specific words
+- **Develop a "vocabulary rehabilitation checklist"** for
+  marketing-build review — for each potentially-parody
+  word in a draft (ecosystem, synergies, stakeholders,
+  framework, governance, strategic, capability,
+  sustainable, impact, innovation, transformative, etc.),
+  check whether the surrounding clause has specific
+  referents; rewrite if not
+- **Document the four criteria for "good corporate copy"**:
+  professional register + honest hedge preservation +
+  meaning-density + audience-appropriate framing. These
+  can become a public-facing methodology document if
+  adjacent-service positioning is pursued
+- **Adjacent-service feasibility study** — would the
+  operator have capacity to deliver corporate communication
+  consulting alongside primary framework work? Burnout
+  consideration applies (per closing-discipline entry);
+  capacity-bounded operator-decision required before
+  any external offering
+- **Coordinate with translation-pattern entry** — the
+  rehabilitation refinement informs how the audience-
+  register mapping is applied; the translation pattern is
+  not "avoid these words" but "use these words with
+  specific referents per audience-register expectation"
+
 ### (Future entries appended here as they are noticed)
 
 ---
