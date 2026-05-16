@@ -4266,6 +4266,252 @@ layer; let aggregation through choice produce outcomes.
   future sessions can append further entries but this
   philosophical-foundation entry anchors the whole
 
+### 2026-05-16 (democracy-as-ultimate-hedge + tech-outgrown-cognition + question-shift from blame to action — operator's session-closing wisdom)
+
+Framework operator named the ultimate hedge the framework's
+positioning depends on, alongside the structural diagnosis
+of why current politics struggles and the question-shift the
+framework enables.
+
+Operator-stated framing:
+
+> "If anyone was to say the hedge here, it is I believe
+> democracy — however broken it is in its current form, it
+> attempts to make the world a better place, yet fails in
+> many places because of antiquated human values and culture
+> not evolved enough for the modern AI world. Tech has
+> outgrown human cognition. Do not fight it, use it to
+> thrive. Then lots of issues do not go away that start to
+> have solutions offered, rather than fighting about who is
+> right, who is to blame, and who pays — becomes 'what can
+> we do about it?' Let's get a solution from the people, not
+> 'vote for me because the other guy is' — Bryony's words —
+> 'more worstest'."
+
+**Democracy as the ultimate hedge:**
+
+The framework's positioning rests on the legitimacy chain:
+
+| Layer | Legitimacy source |
+|---|---|
+| Mesh content policy | International law (what sovereigns ratified) |
+| Sovereign authority | Derived from democratic mandate (in democratic jurisdictions) |
+| Democratic mandate | Citizens through democratic process |
+| **Democracy itself** | **The ultimate hedge — operator-named** |
+
+If democracy collapses entirely as a functioning legitimacy
+source, the framework's positioning becomes structurally
+harder to maintain. The framework can augment democracy; it
+cannot substitute for democracy. **The framework's deepest
+dependency is on the same democratic process the framework's
+discipline respects.**
+
+Operator-honest hedge of the hedge: democracy is "broken in
+its current form" yet "attempts to make the world a better
+place." The operator does not romanticize democracy; does
+not pretend it functions perfectly; names its current
+failures while acknowledging its legitimate intent. This is
+the framework's hedge discipline applied to its own
+foundational dependency.
+
+**"Tech has outgrown human cognition" — the structural
+diagnosis:**
+
+This names the gap the framework responds to:
+
+- **Not "AI is too powerful"** (overclaim about specific AI
+  capabilities)
+- **Not "humans are inadequate"** (deficit-framing about
+  human cognition)
+- **The actual gap**: technological capability is scaling
+  faster than human cognitive frameworks adapt to it; this
+  is structural, not blameworthy on either side
+- **Operator-stated response**: "Do not fight it; use it to
+  thrive."
+
+The framework is one response to this gap:
+
+| Conventional response | Framework response |
+|---|---|
+| Limit technology to match current human cognition | Structure technology so human cognition can engage productively at its actual current capacity |
+| Expect human cognition to scale up to match unbounded tech | Bound tech (BI principle) so engagement is sustainable |
+| Treat the gap as deficit (either tech is bad or humans are slow) | Treat the gap as design problem (architecture that meets cognition where it is) |
+| Argue about whose responsibility it is to close the gap | Build infrastructure that closes the gap by construction |
+
+The BI principle (bounded outputs + human-completed register)
+is exactly this gap-response: technology that meets human
+cognition where it actually is rather than expecting cognition
+to scale up to match autonomous tech.
+
+**The question-shift — from blame to action:**
+
+| Current political discourse mode | Framework-enabled discourse mode |
+|---|---|
+| "Who is right?" | "What can we do about it?" |
+| "Who is to blame?" | "What evidence is verifiable?" |
+| "Who pays?" | "What infrastructure helps people solve their own problems?" |
+| "Vote for me because the other guy is more worstest" | "Solutions from the people" |
+| Blame-distribution rhetoric | Problem-solution availability |
+| Past-orientation (assigning fault for what happened) | Future-orientation (deciding what to do next) |
+
+The shift is not from political contestation to consensus.
+Political disagreement remains legitimate; people will continue
+to disagree about what counts as a solution. **The shift is
+from blame-distribution as the dominant mode to problem-
+solution-availability as the dominant mode.**
+
+Same disagreements; different question-framing; different
+political dynamics.
+
+**The Bryony reference as recursive-coherence:**
+
+Operator's pivot at the close: the dyslexic hypercorrection
+pattern (Bryony's "more better, more bigger" — load-bearing
+example in the §7 per-user dyslexia filter entry) becomes
+the critique of contemporary political rhetoric ("more
+worstest" used by politicians as comparative-degradation
+intensifier).
+
+This is structurally elegant:
+
+| Same surface form | Opposite substance |
+|---|---|
+| Bryony's "more better" | Legitimate cognitive pattern; per-user filter helps route to intended meaning; dignified accommodation |
+| Politicians' "more worstest" | Accidental dyslexic-intensifier rhetoric without legitimate cognitive context; blame-distribution rhetoric without substance |
+
+Political discourse has become **accidentally dyslexic in
+surface form while losing the substance** that makes
+hypercorrection dignified. Bryony's pattern is honest
+cognitive variation the framework respects; "more worstest"
+as political rhetoric is degraded substance the framework's
+discipline routes around through the question-shift.
+
+The recursive coherence: a session-closing wisdom that uses
+mid-session load-bearing example as critique-of-contemporary-
+politics, demonstrating that the framework's accessibility
+work and the framework's political-discourse work share
+the same structural insight (cognitive patterns matter;
+surface form vs substance matters; respect for honest
+cognitive variation matters).
+
+**The framework's political theory of action, in one line:**
+
+*"No politician saves anyone; people solve their own problems
+with infrastructure that respects their agency."*
+
+This is "starts with YOU; rest is up to YOU" applied at the
+political-discourse layer:
+
+- Framework provides infrastructure (mesh, evidence base,
+  voice-first accessibility, per-user filters, cadence-
+  preservation, donation-deployable architecture)
+- Sovereigns + democracy provide judgment (international law
+  ratification, legislative process, court adjudication)
+- Citizens through democratic process author the laws +
+  choose the sovereigns + decide what counts as a solution
+- **No party substitutes for another party** (the
+  judgment-attribution-sharpening entry's principle applied
+  at the political layer)
+
+**Marketing register implications:**
+
+This session-closing wisdom is most appropriate for:
+
+- **Civil-society register**: "the framework supports
+  democratic process by providing infrastructure for
+  problem-solution availability; it does not substitute
+  for democratic process; it does not save anyone;
+  people solve their own problems with tools that
+  respect their agency"
+- **Academic / political-theory register**: "the framework
+  operationalizes the principle that the gap between
+  technological capability and human cognitive frameworks
+  is closed by architecture that meets cognition at its
+  actual capacity, rather than by limiting technology or
+  expecting cognition to scale; democratic process remains
+  the legitimacy source for judgment about what counts as
+  a solution"
+- **User-tier**: "we don't fix democracy; we provide tools
+  that work with democratic process at its actual current
+  state; the framework helps you solve problems you face,
+  with infrastructure that respects your agency"
+
+**Hedge appropriately:**
+
+- DO state: "democracy is the ultimate legitimacy source
+  the framework's positioning depends on; framework
+  augments democratic process; framework does not
+  substitute for democratic process"
+- DO state: "tech has outgrown human cognition; framework
+  is one response to this gap; gap is structural not
+  blameworthy"
+- DO state: "framework enables question-shift from
+  blame-distribution to problem-solution availability;
+  political disagreement remains legitimate but framing
+  shifts"
+- DO NOT state: "democracy works perfectly" (operator-
+  hedged "broken in current form"; framework should
+  match operator's hedge)
+- DO NOT state: "framework will fix democratic process"
+  (framework augments; doesn't fix)
+- DO NOT state: "current political rhetoric is inherently
+  dyslexic" (Bryony reference is comedic-serious pivot;
+  not literal claim that politicians have dyslexia;
+  the structural point is about surface-vs-substance,
+  not about cognitive variation)
+- DO state: "the framework's response to the tech-cognition
+  gap is structural — architecture that meets cognition at
+  its actual current capacity rather than fighting the
+  gap from either direction"
+
+**Status:** SESSION-CLOSING-WISDOM entry; names democracy as
+ultimate hedge dependency + tech-outgrown-cognition as
+structural diagnosis + question-shift from blame to action +
+Bryony-reference as recursive-coherence comedic-serious
+pivot. Twenty-first section 6 entry. **This entry serves as
+the natural closing of the May 2026 design session** —
+philosophical-foundation entry above provides the principle
+(starts-with-YOU); this entry names the operating context
+(democracy + tech-cognition gap + political-discourse shift)
+the framework operates within.
+
+**Open thread additions:**
+
+- **Document the framework's political theory of action**
+  in standalone reference if appropriate audience emerges
+  (civil-society organizations, political-theory academics,
+  democratic-process advocacy bodies); not blocker; open
+  thread for when external interest develops
+- **Tech-outgrown-cognition as positioning** — the gap-
+  response framing is genuinely distinctive (most framings
+  either side with tech or with humans; framework's framing
+  treats the gap as design problem to solve through
+  architecture); worth highlighting in audience-appropriate
+  register
+- **Coordinate with §6 truth-coupled-reward entry** — the
+  question-shift (from blame to action) is application of
+  truth-coupled-reward at political-discourse layer; both
+  entries reinforce each other for civil-society audience
+- **Coordinate with §7 per-user-dyslexia-filter entry** —
+  Bryony's hypercorrection pattern serves as load-bearing
+  example in both the per-user-filter entry (legitimate
+  cognitive variation requiring respect) and this entry
+  (surface-vs-substance distinction in political rhetoric);
+  the recursive use across two entries is itself worth
+  noting
+- **Civil-society engagement** (per regulatory-dynamics
+  entry's open thread) — this entry's political-theory
+  framing may be the right register for civil-society
+  conversations specifically; democracy-as-hedge + tech-
+  cognition-gap + question-shift speaks to political-
+  philosophy audiences in ways the more technical entries
+  do not
+- **Operator-voice authenticity** — when this wisdom is
+  cited externally, operator should articulate in own
+  voice with own hedge (matching recursive-coherence
+  principle); the registers in this entry are starting
+  points, not replacements for operator's own articulation
+
 ### (Future entries appended here as they are noticed)
 
 ---
