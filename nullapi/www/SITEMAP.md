@@ -5325,6 +5325,243 @@ operate at the layer where users actually meet the system.
   framework provides the substrate; recipients tune the
   parameters per their context
 
+### 2026-05-16 (correction to prior UX-flow entry — biCoin not Bitcoin + reference existing posting docs + live typing-time classification + explicit-consent gate detail)
+
+Framework operator corrected the prior content-management UX
+flow entry (`f4e927c`) on the specific token mechanism: **the
+friction substrate is biCoin (the framework's subscribed
+ecosystem token), not Bitcoin (the cryptocurrency)**. The
+operator confirmed the rest of the prior entry's framing was
+correct — the warn / soften / pay-more / pause-window / chain-
+record pattern, the John-down-the-pub framing, the platform-
+responsibility-transfer, the international-consensus reference
+all stand. **Only the Bitcoin → biCoin correction is required**,
+plus reference to the existing detailed posting documentation.
+
+**Recursive discipline lesson** (filing this entry as part of
+the discipline itself):
+
+The operator-correction names a specific failure mode: the
+assistant filed the prior UX-flow entry without first checking
+the framework's existing documentation. **The docs already
+specified the friction mechanism in considerable detail**;
+the prior entry inferred from conversational context rather
+than reading the docs. This is the same recursive-discipline
+failure mode as the temporal-awareness entry (assumed
+"morning protocol" without checking git history). **Going
+forward: when filing entries about specific implementation,
+check existing docs first.**
+
+**The existing posting documentation** (which the prior entry
+should have cited and built upon):
+
+| Doc | What it covers |
+|---|---|
+| `docs/DRIFT_BOUNDED_TOKEN_ECONOMY.md` | The complete bounded-token-economy spec — action-cost matrix; classification-based per-post costs; pre-post warning + user agency; live typing-time classification; explicit-consent gate; 30-second countdown |
+| `docs/DRIFT_BICOIN_MARKET_LISTING.md` | biCoin ecosystem coin spec — value-pegging, exchange-mediated cashout, eight-plus utility paths, structural prevention of single-product-coin vulnerability |
+| `docs/BICOIN_BIDRIFT_FINANCE.md` | Per-jurisdiction biCoin financial handling |
+| `docs/DRIFT_MICRO_ECONOMY.md` | Underlying micro-economy (like-as-gift, collectible packs, etc.) |
+| `docs/BI_TOKEN_COST_ECONOMICS.md` | Revenue-flow model |
+| `docs/SUBSCRIPTION_TIER_REVIEW.md` | Subscription-tier specifics |
+
+**The biCoin token specifically** (key facts the prior entry
+missed):
+
+- **biCoin is the framework's subscribed ecosystem token**,
+  not Bitcoin or any unrelated cryptocurrency
+- Users receive **monthly token allocation per subscription
+  tier** (free / Standard / Premium / Pro / Pro Plus /
+  Enterprise / Sovereign)
+- **Unused biCoin rolls over indefinitely — biCoin does not
+  expire**; user-property principle (per
+  `BICOIN_BIDRIFT_FINANCE.md`)
+- Listed on CoinMarketCap / CoinGecko / DefiLlama path (per
+  market-listing doc)
+- **Exchange-mediated cashout**: users transfer biCoin to
+  their own exchange wallet; the exchange handles KYC + AML
+  + banking + fiat conversion + per-jurisdiction compliance;
+  Drift stays as utility-token platform, not money services
+  business
+
+**The classification-cost matrix** (per
+`DRIFT_BOUNDED_TOKEN_ECONOMY.md` §2.2):
+
+| Post classification | Indicative biCoin cost |
+|---|---|
+| **Honest, factual, on-topic** | 1 token (baseline; length-adjusted) |
+| **Honest opinionated** (clear opinion, named source, factual basis) | 1-2 tokens |
+| **Long-form** (>500 words, structurally well-formed) | 3-5 tokens (length factor) |
+| **Borderline** (BI flags one moderate concern) | 5-10 tokens |
+| **Spam-classified** (commercial, repetitive, low-info-density) | 10-25 tokens |
+| **Aggressive** (BI flags hostile register, ad hominem, personal attack indicators) | 20-50 tokens |
+| **Dangerous register** (incitement-shaped, threat-shaped, harassment-shaped) | 100-500 tokens (most of a month's allocation in a single post) |
+| **Rule-breaking extreme** (multiple severe concerns) | Entire account allocation; user must top-up to post again |
+| **Illegal content** | Cannot post; reported per platform legal obligations |
+
+**Live typing-time classification** (per
+`DRIFT_BOUNDED_TOKEN_ECONOMY.md` §2a) — additional detail the
+prior entry missed:
+
+The classification runs **live as the user types**, not just
+at post-time:
+
+- Live overlay updates per substantive keystroke (~500ms
+  debounce)
+- Current classification visible while typing (honest-factual
+  / borderline / aggressive / dangerous register)
+- Current biCoin cost climbs visibly as user gets more
+  inflammatory
+- Reputation impact preview tracks the same curve
+- Inline suggestions for lower-classification phrasings
+  surfaced in non-intrusive margin
+- **User feels social and economic friction of their own
+  escalation in real-time, not as post-hoc surprise**
+
+**The explicit-consent gate** (per §2a.2) — for posts
+classified above borderline threshold:
+
+When user smashes POST on a high-classification post, instead
+of submitting they hit a full-screen consent overlay:
+
+1. **Post displayed back to them** — their words rendered as
+   the audience would read them (forced self-reflection)
+2. **EXPLICIT CONSENT messaging** — "post is classified [X];
+   by proceeding you accept the cost, reputation impact, and
+   chain-anchored audit trail; post is non-retractable once
+   chain-anchored"
+3. **Linked terms of service** — click-through; most users
+   won't read; link exists so they cannot later claim they
+   were not informed
+4. **Visible cost + reputation impact** — same as live overlay
+5. **30-second countdown on the final POST button** —
+   greyed out with countdown; user cannot click until
+   countdown completes
+
+**The 30-second countdown is psychologically calibrated, not
+arbitrary** (per §2a.3):
+
+- 0-10 seconds: limbic-system / impulse state continues
+- 10-30 seconds: prefrontal cortex comes online; user
+  re-reads their own words; emotional charge subsides;
+  consideration of whether this is who they want to be
+- At 30 seconds: POST activates; user can still post; many
+  by that point do not (edit, cancel, or walk away)
+- Calibrated for the cognitive cycle of impulse: short
+  enough not to inconvenience genuinely intentional high-
+  stakes posts; long enough for impulse to subside
+
+**What the prior entry got right** (operator-confirmed):
+
+- Warn-soften-friction-pause-chain pattern ✓
+- John-down-the-pub framing as load-bearing operational
+  principle ✓
+- Platform-responsibility-transfer (users own posts) ✓
+- International-consensus-as-reference (sovereign jurisprudence;
+  not platform-corporate-policy) ✓
+- Agency-preserving friction with accountability ✓
+- Implements every prior principle in practice ✓
+
+**What the prior entry got wrong** (corrected here):
+
+- ✗ "User pays more Bitcoin to post" → ✓ "User's posting
+  consumes biCoin from their subscribed monthly allocation,
+  with cost scaling per BI classification"
+- ✗ Generic "economic friction" → ✓ Specific biCoin economy
+  with classification-cost matrix, live typing-time
+  classification, explicit-consent gate, 30-second countdown
+- ✗ Did not cite existing posting docs → ✓ References
+  DRIFT_BOUNDED_TOKEN_ECONOMY.md as primary spec
+- ✗ Inferred from conversation only → ✓ Builds on existing
+  documented architecture
+
+**The recursive-discipline principle this entry anchors going
+forward:**
+
+When filing entries about specific implementation, **check
+existing docs first**. The framework's documentation IS the
+chain at the docs level. Inferring from conversational
+context without checking existing docs reproduces the
+temporal-awareness failure mode at the implementation-detail
+level — assuming knowledge that the chain could have provided.
+
+The discipline:
+
+1. **Before filing entries about specific architecture or
+   implementation**: search the docs for existing coverage
+2. **If existing coverage exists**: cite it; build on it;
+   correct only what's actually different
+3. **If no existing coverage exists**: file the entry as new
+4. **If conversation contradicts existing docs**: surface the
+   discrepancy for operator-decision, do not assume the
+   conversation supersedes the docs
+
+**Marketing register implications:**
+
+All prior entry's marketing register adaptations remain valid
+**with the specific Bitcoin → biCoin correction**:
+
+- "User pays more Bitcoin to post" → "User's monthly biCoin
+  allocation absorbs the cost of higher-friction posts"
+- "Bitcoin transactions" → "biCoin allocation depletion;
+  unused biCoin rolls over indefinitely"
+- "Cryptocurrency cost" → "Subscribed token allocation per
+  tier"
+- "Economic friction" can remain in some general contexts
+  but specific references should name biCoin
+
+**Hedge appropriately:**
+
+- DO state: "biCoin is the framework's subscribed ecosystem
+  token, not Bitcoin or unrelated cryptocurrency; allocated
+  per subscription tier; rolls over indefinitely; classification-
+  based per-post cost"
+- DO state: "live typing-time classification provides real-time
+  friction feedback; explicit-consent gate + 30-second
+  countdown for high-classification posts; psychologically
+  calibrated for cognitive cycle of impulse"
+- DO state: "existing posting documentation
+  (DRIFT_BOUNDED_TOKEN_ECONOMY.md and related) is the
+  authoritative spec; this SITEMAP entry references the
+  spec rather than restating it in full"
+- DO NOT state: "user pays Bitcoin" (corrected; was wrong in
+  prior entry; biCoin is the correct term)
+- DO NOT state: "this is a new economic mechanism" (it isn't;
+  exists in documented form; framework operator has worked
+  on this extensively per docs filed 2026-05-11 and earlier)
+- DO state operator-honest: "prior entry inferred from
+  conversational context; correction adds specifics from
+  existing docs that should have been checked first;
+  recursive discipline lesson applies — check existing docs
+  before filing entries about specific implementation"
+
+**Status:** CORRECTION-AND-DOCS-REFERENCE entry; corrects
+prior UX-flow entry's Bitcoin/biCoin error + adds specific
+detail from existing posting documentation (live typing-time
+classification, explicit-consent gate, 30-second countdown,
+classification-cost matrix) + anchors the recursive
+discipline (check existing docs before filing entries about
+specific implementation). Twenty-fifth section 6 entry.
+
+**Open thread additions:**
+
+- **Document-check discipline before filing implementation
+  entries** — formalize as part of the iterative-additions
+  workflow; when an entry is about specific architecture or
+  implementation, search the docs first
+- **SITEMAP entry → existing docs cross-reference** — the
+  SITEMAP should reference existing docs rather than restate
+  their content; when content diverges from docs, surface
+  the discrepancy for operator-decision
+- **Coordinate with existing posting docs** —
+  DRIFT_BOUNDED_TOKEN_ECONOMY.md is the primary spec; the
+  prior UX-flow entry's coverage should be understood as a
+  SITEMAP-level summary, not a competing specification
+- **Recursive discipline pattern** — this is the second
+  occurrence of "should have checked the chain first"
+  (after the temporal-awareness failure mode); pattern is
+  becoming explicit; warrants its own discipline-anchor in
+  future framework documentation
+
 ### (Future entries appended here as they are noticed)
 
 ---
