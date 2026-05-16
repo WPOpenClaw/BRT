@@ -1310,6 +1310,158 @@ source map at next site-build pass.
   Bryony's explicit consent for public attribution
   separate from operator's own consent
 
+### 2026-05-16 (translation pattern — honest-hedge internal register to corporate-professional website register without losing meaning)
+
+Framework operator named the translation pattern that solves
+the founder-communication problem most projects fail at:
+**how to elevate from internal honest-hedge language
+(SITEMAP register) to corporate-professional register
+(website / external-facing copy) without losing the
+underlying honesty.**
+
+Operator-demonstrated translation pattern:
+
+| Internal honest-hedge (SITEMAP register) | Corporate-professional (website register) |
+|---|---|
+| "this is a hedge bet" | "cutting-edge research" |
+| "addressed not solved" | "addresses significant global issues with solutions adaptable to local legislative frameworks, communities, and sovereigns within their own instruments" |
+
+Both translations **preserve the hedge** while elevating
+register. "Cutting-edge research" still implies WIP /
+unproven / under investigation; it does not say "production-
+ready" or "validated". "Adaptable to local legislative
+frameworks, communities, and sovereigns within their own
+instruments" is recognizably the donation-deployment +
+can/should + license-category-differentiation architecture,
+translated into international-relations vocabulary that
+recipients read as respecting their autonomy.
+
+**The translation pattern extended:**
+
+| Internal SITEMAP register | Corporate-professional translation |
+|---|---|
+| "outside our network; it's a gift if anything" | "delivered to recipients with full deployment autonomy under appropriate licensing arrangements" |
+| "because I say you can does not mean you should" | "capability is provisioned subject to operator-curated permission frameworks; deployment decisions remain with appropriately authorized parties" |
+| "no guarantees" | "research-grade implementation; production deployment subject to validation pathways appropriate to recipient context" |
+| "WIP until works or fails completely" | "active research-and-development pipeline; outcomes determined by empirical validation in deployment context" |
+| "operator-internal testing OK; public release with proper gating" | "internal validation phase; public-facing surface subject to ethics-review and regulatory-compliance gating per jurisdiction" |
+| "voice first, not only voice" | "voice-first multi-modal accessibility architecture; secondary input modes preserved for user-preference and contextual appropriateness" |
+| "little bits of help compounded helps a lot" | "incremental capability delivery; aggregate impact through distributed deployment" |
+| "the math is forced" | "the framework's analytical results derive directly from its geometric primitives" |
+| "the human is the 1/16" | "structural human oversight is a foundational architectural principle, not a procedural addition" |
+| "preserves user choice across cognitive variations" | "preserves accessibility across user-preference and cognitive-load variations" |
+| "the chain IS the proof" | "the documented design record provides verifiable evidence base for capability claims" |
+| "this is a hedge bet however" | "this represents speculative architecture under active development" |
+| "design speculation IS what engineering produces" | "iterative architectural development is foundational to robust engineering practice" |
+| "every choice comes from lived experience" | "design decisions are grounded in documented operational context" |
+| "the framework absorbs writing-output friction" | "the framework's interface architecture is designed to accommodate diverse cognitive-load profiles" |
+
+**The principle (load-bearing for marketing-build phase):**
+
+- **Preserve the hedge** — never let translation accidentally
+  convert "addresses" to "solves", "research" to "validated",
+  "may" to "will", "should" to "must", "design speculation"
+  to "specification"
+- **Elevate the register** — diplomatic-professional
+  vocabulary that respects recipients (sovereigns,
+  communities, regulatory bodies, NGOs, standards bodies,
+  corporate partners) without condescension
+- **Match the audience's reading conventions** — corporate
+  / governmental / multilateral readers expect specific
+  register markers; meeting them is professional courtesy
+  not capitulation
+- **Use precise technical vocabulary** — "instruments" in
+  international-relations sense; "validation pathways" in
+  regulatory-affairs sense; "ethics-review and regulatory-
+  compliance gating" in compliance sense; "deployment
+  context" in operations sense
+- **Preserve modularity / sovereignty implications** —
+  "adaptable to local", "per jurisdiction", "in recipient
+  context", "appropriate to recipient operational profile",
+  "within their own instruments"
+
+**Common failure modes this pattern avoids:**
+
+| Failure mode | What goes wrong | Translation pattern avoids it by |
+|---|---|---|
+| **Too internal** (technical jargon, no polish) | Communicates value only to insiders; alienates corporate / governmental / NGO audiences who could be deployment partners | Elevates register without abandoning meaning |
+| **Too corporate** (buzzword soup, no substance) | Loses the underlying honesty; reads as marketing-only; fails the BI discipline; erodes trust on inspection | Preserves every hedge in elevated language |
+| **Inconsistent register** (some hedges polished, some lost) | Audience can't tell what's real vs marketing; trust erodes; the polished-bits look like deception | Systematic translation — same rules apply everywhere |
+| **Over-translation** (every phrase made elaborate) | Substance gets buried in vocabulary; readers tune out | Translate only what needs corporate register; SITEMAP stays internal-honest |
+| **Under-translation** (formality only, no register lift) | Sounds like a technical document with formal grammar, not corporate communication | Vocabulary lift + sentence-structure lift + audience-appropriate framing together |
+| **Soulless translation** (loses operator voice entirely) | Reads as written by committee; loses authenticity claim from marketing-position entry | Preserve hedge-honesty as the operator-voice signature; corporate register is the form, hedge-honesty is the content |
+
+**Audience-register mapping** (when to use which register):
+
+| Audience | Register |
+|---|---|
+| Internal SITEMAP record | Honest-hedge raw register (operator-direct language preserved; "deufalt" / "invegative" examples kept literal) |
+| Internal developer documentation (CLAUDE.md, etc.) | Honest-hedge technical register (clear operational guidance; technical precision; less diplomatic vocabulary) |
+| Public-facing website (homepage, about, product pages) | Corporate-professional register (elevated diplomatic vocabulary; hedge preservation; concrete examples lightly translated) |
+| NGO / partner-facing documentation | Corporate-professional with humanitarian-specific vocabulary (UNHCR-style; refugee-rights vocabulary; integration-support framing) |
+| Regulatory / standards-body communications | Corporate-professional with regulatory-affairs vocabulary (compliance language; jurisdiction-specific; standards-citation precise) |
+| Academic / research-paper communications | Academic register (precise technical vocabulary; citation discipline; hedge language matches academic norms — "suggests", "indicates", "consistent with") |
+| Marketing copy (campaigns, social media, etc.) | Corporate-professional in shorter forms (taglines, summaries; hedge preservation in compressed language) |
+
+The translation pattern stays the same; the register-target
+varies by audience. **One framework, multiple register
+adaptations; the underlying honesty is invariant.**
+
+**Build-phase implications:**
+
+When the site-build phase reaches copy translation:
+
+1. **Start from SITEMAP entries**, not from blank page —
+   the entry's content is the source of truth
+2. **Identify which hedges are load-bearing** (most are;
+   verify per claim before relaxing any)
+3. **Apply the translation pattern** systematically per
+   audience-register mapping above
+4. **Three-gate-verify the translated output** — the
+   hedge-scanner + no-aggression-scanner + symbolic-
+   integrity scanners should still pass on the translated
+   marketing copy, not just the internal SITEMAP register
+5. **Operator-review every translation** before publication
+   — translation can drift toward overclaim if reviewed
+   only by translator without operator-eye on the result
+
+**Status:** TRANSLATION-PATTERN entry; captures the
+internal-to-corporate register-translation discipline as
+explicit marketing-build pattern. Ninth section 6 entry.
+Complements §6 marketing-position entry (the WHAT) with
+the HOW for translation work in the eventual site-build.
+
+**Open thread additions:**
+
+- **Build the translation-pattern table** incrementally as
+  more SITEMAP entries are translated for build; the table
+  above is illustrative starting set; production translation
+  work expands it
+- **Three-gate-scanner against translated marketing copy**:
+  the scanners are currently configured for internal docs;
+  may need adjustment / additions for marketing-register-
+  specific drift patterns (e.g., "industry-leading" should
+  be flagged even in corporate register because it's
+  overclaim under the framework's discipline)
+- **Operator-review checklist for translated copy** — what
+  the operator should look for when reviewing translations
+  before publication (hedge preservation; voice consistency;
+  diplomatic-vocabulary appropriateness; audience-register
+  match)
+- **Coordinate with §6 marketing-position entry** — the
+  marketing position (lived-experience-grounded; addressed-
+  not-solved) is the WHAT; this translation pattern is the
+  HOW; both inform the eventual page-by-page copy work
+- **Coordinate with §2 copy-source map** — each page's
+  copy-source citation should now also include
+  "target-audience register" and "translation pass
+  required" markers so build-phase work has clear scope
+  per page
+- **Audience-register style guide** documenting the
+  vocabulary lifts, sentence-structure conventions, and
+  hedge-preservation rules per audience-register category.
+  Open thread for marketing-build pre-work.
+
 ### (Future entries appended here as they are noticed)
 
 ---
