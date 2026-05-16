@@ -3177,6 +3177,308 @@ applied recursively to operator narrative itself.
   include this verification path as a primary public-facing
   feature
 
+### 2026-05-16 (chainID anonymisation + warrant-linkable evidence + framework as truth-preserving judgment-neutral evidence base — the deepest legal-architecture principle)
+
+Framework operator named the deepest legal-architecture
+principle the framework operates under, completing the
+strategic-positioning discipline started in the regulatory-
+dynamics + structural-defense + temporal-priority entries
+above:
+
+**"We do not judge anything other than truth itself."**
+
+This entry anchors how chainID-based anonymisation + warrant-
+linkable evidence + judgment-neutrality combine to position
+the framework as **truth-preserving neutral evidence base**
+for legal, regulatory, and dispute-resolution contexts.
+
+**Operator-stated framing:**
+
+> "If I am ever over the table with regulators in a good or
+> bad situation, I can honestly say here is my archive —
+> decide. Until then it's used as proof of prior works to
+> [the framework] if required. Sometimes it actually is.
+>
+> Anyone who questions the WHY is it ethical? WHY is it
+> accessible? WHY does it comply? Not HOW — WHY?
+>
+> When a system appears to comply or could do with sovereign
+> authority, the question changes — and that is when the
+> archive is its most valuable: evidence of operation, plus
+> evidence of WHY, plus public audit chains anonymised via
+> their actual chainID. The post or the message — that is
+> inside some user's account. Warrants can force entry,
+> seize the devices, look at them, see the chainID, do the
+> same for victim, infringer, corrupt politician — we do
+> not judge anything other than truth itself."
+
+**The HOW vs WHY question shift:**
+
+When a system's compliance becomes credible (architecturally
+or empirically), the question regulators / courts / standards
+bodies ask shifts from technical to legitimacy:
+
+| Question type | What it's asking | Who answers it |
+|---|---|---|
+| **HOW does it work?** | Technical architecture | Framework (gap scripts, math, scanners, documented design) |
+| **WHY is it ethical?** | Legitimacy + authorization for capabilities | Operator-decision per can/should principle + license-category framework |
+| **WHY is it accessible?** | Recipient-side autonomy + jurisdictional appropriateness | Recipient + jurisdiction + due process |
+| **WHY does it comply?** | Sovereign authority recognition of the alignment | Regulator + standards body + court |
+
+The HOW question is answered by repository contents
+(architecture is documented; math is verifiable). The WHY
+questions are answered by the framework's discipline + the
+operator's record + due process + sovereign authority. The
+framework provides evidence for the WHY questions; it does
+not pre-empt the judgments those questions invite.
+
+**ChainID architecture — bridge between anonymisation and
+due process:**
+
+The framework's chainID-based anonymisation pattern enables
+**legitimate due process without violating default privacy**:
+
+| State | Access to chainID-to-account linking | Mechanism |
+|---|---|---|
+| **Default state** | None — chainID is anonymous; user-specific content stays in user's per-user chain; framework cannot see content; bystanders cannot see content | Privacy-preserving learning architecture (per §7 dyslexia-filter entry); local-first deployment; anonymised audit pattern (per §6 TOS-vs-cryptographic-evidence entry) |
+| **Warrant state** | Lawful authority (court order, warrant, statutory production order per jurisdiction) can compel chainID-to-account linking | Standard legal process per jurisdiction; chain itself is intact and externally verifiable; link established through due process only |
+| **Symmetric application** | Same procedure applies to all parties — victim's chain (when victim seeks remedy); accused/infringer's chain (when accused seeks defense); third-party witness chain; corrupt actor's chain (when investigation warranted) | ChainID architecture is **neutral with respect to who is being investigated** |
+
+This is **genuinely different from current platforms**:
+
+- Current platforms make content-moderation decisions
+  internally (private judgment; often opaque; often
+  inconsistent)
+- Framework preserves verifiable truth and stays neutral
+  about who is right
+- Legal authority (courts, regulators, statutory bodies)
+  does the judging via due process
+- Same chainID architecture serves all parties equally —
+  no asymmetric access; no favoured-party assumption
+
+**"We do not judge anything other than truth itself" — the
+operational role-boundary statement:**
+
+The framework's discipline applied at the user-judgment
+layer:
+
+| What the framework DOES | What the framework DOES NOT do |
+|---|---|
+| Preserve truth (cryptographic verification, append-only chains, math layer reproducibility) | Judge users (no content moderation in platform-judgment sense) |
+| Make truth verifiable (read-only audit surface, anonymised meta-evidence, warrant-linkable chainIDs) | Pre-decide outcomes (chains exist; due process decides what they mean) |
+| Provide neutral access for legal process (same procedure for victim and accused) | Take sides between disputing parties (victim's chain and infringer's chain both available to lawful process) |
+| Apply discipline to its own claims (truth-coupled-reward; hedge-preservation) | Apply discipline to user judgments (users decide what's true for themselves; framework only confirms what was stored) |
+| Resist arbitrary access to user content (privacy by construction) | Resist lawful access via due process (warrants compel chainID linking through legitimate legal process) |
+
+**Truth-coupled-reward + neutrality-toward-judgment = the
+BI legal-architecture principle:**
+
+The framework rewards verification (truth-coupling) while
+refusing to substitute for judgment (neutrality). **Both
+halves are required; either one alone fails:**
+
+- **Truth-coupling without neutrality** → framework starts
+  making judgments about users → becomes another platform
+  with content moderation → loses the
+  judgment-neutrality advantage that distinguishes it from
+  social media platforms
+- **Neutrality without truth-coupling** → framework provides
+  whatever evidence is asked for, no verification → becomes
+  unreliable as evidence → loses the truth-preservation
+  advantage that distinguishes it from arbitrary
+  databases
+
+The framework's architectural position is **truth-preserving
+AND judgment-neutral simultaneously**. This is what allows it
+to serve as evidence base for:
+
+- Courts (criminal, civil, administrative)
+- Regulators (data protection, AI safety, financial,
+  health, communications)
+- Standards bodies (compliance auditing)
+- Ordinary disputes between users (without invoking
+  state authority)
+- Internal organizational disputes (HR, contractual,
+  partnership disputes)
+
+**Same architecture; all parties; due process governs
+escalation.**
+
+**The BI principle applied to legal/regulatory architecture:**
+
+| Framework provides (15/16) | Legal authority provides (1/16) |
+|---|---|
+| Cryptographic truth preservation | Judgment about what the truth means |
+| Anonymised audit trail | Decision to invoke warrant / production order |
+| ChainID infrastructure | Due process for chainID-to-account linking |
+| Verifiable evidence base | Application of law to the evidence |
+| Neutral access for all parties | Adversarial process to test the evidence |
+| Documented operator-decisions per can/should | Determination of operator-liability or non-liability |
+| Documented license-category for each deployment | Determination of recipient-liability per category |
+
+The framework augments legal authority; **it does not
+replace legal authority**. Courts and regulators retain
+their function; the framework provides better evidence for
+them to function with.
+
+**Archive-as-prior-art-proof posture** (completes the
+temporal-priority entry's operator-narrative discipline):
+
+The operator's private archive is analogous to chainID
+architecture at the operator-disclosure level:
+
+- **Default state**: archive is eyes-only; used for
+  operator's own reasoning + prior-art proof to trusted
+  parties as required
+- **Regulator state**: when over the table with regulators,
+  *"here is my archive — decide"*
+- **Operator stays neutral on what the archive should
+  mean**; lets regulators apply their judgment
+
+Same neutrality pattern as chainID-to-user-content: archive
+exists, can be presented, framework operator does not pre-
+empt the judgment about what it shows. Regulators apply
+their judgment; operator preserves the evidence.
+
+**This is the framework's discipline applied recursively at
+every layer:**
+
+| Layer | What is preserved | Who judges what it means |
+|---|---|---|
+| **Math layer** | Gap script outputs against public data | Science decides what alignment with CODATA / Planck / PDG / NuFIT means |
+| **Mechanism layer** | Architecture documented in repo | Engineering decides whether documented architecture is sound |
+| **User layer** | ChainID-anonymised chains | Due process decides who is right when disputes arise |
+| **Operator layer** | Private archive | Regulators decide what archive shows when invoked |
+| **Marketing layer** | Public claims (hedged per discipline) | Audience decides whether to engage |
+
+**The framework rewards verification at every layer; the
+framework refuses to substitute for judgment at every
+layer**. Same principle, recursively applied.
+
+**Connection to existing entries:**
+
+- §6 truth-coupled-reward entry — names the principle this
+  entry applies to legal architecture
+- §6 regulatory-dynamics entry — describes external
+  positioning; this entry describes internal role-boundary
+  that makes external positioning credible
+- §6 TOS-vs-cryptographic-evidence entry — describes the
+  evidence-based defense capability; this entry describes
+  the judgment-neutrality that makes the evidence
+  trustworthy
+- §6 temporal-priority entry — describes recursive
+  discipline applied to operator narrative; this entry
+  describes recursive discipline applied at every layer
+- §7 closing-synthesis entry — EU AI Act Article 14 human
+  oversight is exactly the "framework provides 15/16; legal
+  authority provides 1/16" pattern; the architectural
+  alignment is consequence of judgment-neutrality
+- §7 NGO-triage entry — human-in-loop pattern is the same
+  truth-coupled + judgment-neutral principle applied at the
+  safety-routing layer
+- §7 donation-deployment entry — recipient-bears-deployment-
+  responsibility is judgment-neutral by construction; the
+  framework provides; recipient + their jurisdiction decide
+
+**Marketing register implications:**
+
+**Corporate-tier**: *"The framework operates as truth-
+preserving judgment-neutral evidence base. ChainID-based
+anonymisation preserves default privacy; lawful authority can
+compel chainID-to-account linking through due process. The
+framework augments legal authority by providing verifiable
+evidence; it does not replace legal authority."*
+
+**Regulator-facing**: *"The framework's design provides the
+evidence structure courts and regulators need (cryptographic
+audit; anonymised meta-evidence; warrant-linkable chainIDs)
+without pre-empting the judgments those authorities are
+empowered to make. Same chain architecture serves all
+parties — victim, accused, witness — equally under due
+process."*
+
+**User-tier**: *"Your content stays yours. If something
+goes wrong, lawful process can examine the chain — yours
+and the other party's — through proper warrants. The
+framework doesn't take sides; it preserves what happened
+and lets due process decide."*
+
+**Academic / research-paper register**: *"The framework's
+operational principle is truth-preserving + judgment-neutral
+simultaneously. ChainID anonymisation provides default
+privacy; warrant-linkable architecture enables due-process
+escalation. This positions the framework as evidence base
+for legal/regulatory contexts without participating in the
+content-moderation function that contemporary platforms
+perform."*
+
+**Hedge appropriately:**
+
+- DO state: "framework operates as truth-preserving
+  judgment-neutral evidence base; chainID architecture
+  enables anonymisation + warrant-linkable due process"
+- DO state: "framework augments legal authority; does not
+  replace legal authority"
+- DO state: "we do not judge anything other than truth
+  itself" (operator-stated; matches discipline)
+- DO NOT state: "framework eliminates need for courts /
+  regulators" (overclaim; framework provides evidence base;
+  courts/regulators retain their function)
+- DO NOT state: "complete privacy" (privacy is preserved
+  by default; warrant-linkable through due process; this
+  is more honest framing than absolute-privacy claim)
+- DO NOT state: "perfect neutrality" (no system is perfectly
+  neutral; framework is architecturally neutral by design;
+  operator-decisions exist at the can/should layer; these
+  are themselves judgment-bearing decisions about which
+  capabilities exist)
+
+**Status:** LEGAL-ARCHITECTURE-PRINCIPLE entry; names the
+chainID anonymisation + warrant-linkable evidence +
+judgment-neutrality combination as the framework's deepest
+legal-architecture principle. Seventeenth section 6 entry.
+Together with the regulatory-dynamics + structural-defense +
+temporal-priority + truth-coupled-reward entries, this
+completes the strategic-positioning discipline for legal /
+regulatory / dispute-resolution contexts.
+
+**Open thread additions:**
+
+- **Document the chainID architecture** in standalone
+  technical reference (`docs/CHAINID_ARCHITECTURE.md` or
+  similar) — cryptographic detail; warrant-linking protocol;
+  anonymisation guarantees; per-jurisdiction adaptation;
+  due-process compatibility
+- **Engage legal expertise** on warrant-linking protocol
+  design per jurisdiction — UK Investigatory Powers Act;
+  EU eEvidence Regulation; US Stored Communications Act +
+  CLOUD Act; equivalent international provisions
+- **Engage civil-society organisations** on the privacy +
+  due-process design — EFF, Privacy International, EDRi,
+  similar bodies have relevant expertise on warrant-
+  linking architectures that respect both privacy and due
+  process
+- **Document the role-boundary explicitly** — what the
+  framework does NOT do (content moderation; pre-judging
+  outcomes; taking sides); this is as important as
+  documenting what it does; operator's "we do not judge
+  anything other than truth itself" framing is the
+  anchor citation
+- **Coordinate with §7 NGO-triage entry** — the human-in-
+  loop pattern there is an instance of this judgment-
+  neutrality principle; the NGO worker provides judgment,
+  framework provides evidence; same architecture
+- **Coordinate with §6 IP-positioning entry** — same chain
+  architecture serves THREE legal-defense applications
+  (prior-art / audit / civil-liability evidence) AND a
+  FOURTH (warrant-linkable evidence for criminal / regulatory
+  / civil disputes); one substrate, four legal applications
+- **Empirical-validation thread** — pilot deployments with
+  recipient organisations should test the chainID + warrant-
+  linking workflow in cooperation with their jurisdiction's
+  legal authority; not blocker; open thread for when
+  deployment phase begins
+
 ### (Future entries appended here as they are noticed)
 
 ---
