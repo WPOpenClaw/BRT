@@ -3479,6 +3479,226 @@ regulatory / dispute-resolution contexts.
   legal authority; not blocker; open thread for when
   deployment phase begins
 
+### 2026-05-16 (judgment-attribution sharpening — sovereigns and democracy, not the framework)
+
+Framework operator named the precise sharpening of the
+judgment-neutrality principle filed in the entry above:
+**judgment is not by us (the framework) — it is by sovereigns
+and democracy.**
+
+Operator-stated framing:
+
+> "And that is not judged by us, it's by the sovereigns and
+> democracy."
+
+The prior entry located judgment authority at "legal
+authority (courts, regulators, statutory bodies)." This entry
+sharpens further by locating it at the **source of legal
+authority's own legitimacy**:
+
+| Authority layer | What it provides | Legitimacy source |
+|---|---|---|
+| **Democracy** | Citizens through democratic process — popular sovereignty; electoral accountability; constitutional consent | The foundational legitimacy of governance |
+| **Sovereigns** | State authority operating under rule of law; constitutional structures; legitimate political authority | Derived from democratic consent (or, in non-democratic systems, from whatever legitimacy structure applies in the relevant jurisdiction) |
+| **Legal authority** (courts, regulators, statutory bodies) | Application of law to specific cases via due process | Derived from sovereign authority operating under democratic mandate |
+| **Framework** | Truth-preserving judgment-neutral evidence base | Augments the above; does NOT substitute for them |
+
+**Why this sharpening matters:**
+
+The prior entry could be read as locating judgment at the
+technical / legal-process layer (courts apply law to evidence).
+This sharpening locates it at the **political-philosophy
+layer** — judgment authority belongs to the people through
+democratic process, and to the states they have legitimated.
+The framework provides evidence to courts; courts derive
+their authority from sovereigns; sovereigns derive their
+authority from democratic mandate.
+
+**This matters for distinguishing the framework from
+platform-level content moderation:**
+
+| Actor | What they do with user content | Legitimacy basis |
+|---|---|---|
+| Citizens (through democratic process) | Establish laws governing speech, conduct, privacy | Democratic mandate |
+| Sovereigns (states under rule of law) | Codify laws into statutory frameworks | Constitutional + democratic legitimacy |
+| Legal authority (courts, regulators) | Apply law to specific cases via due process | Derived from sovereign authority |
+| **Framework** | **Preserve truth-verifiable evidence; do not judge** | Augments legal authority |
+| **Big Tech platforms (status quo)** | Make content moderation decisions internally | Private corporate authority — NOT democratic, NOT sovereign |
+
+**The platform-level content moderation problem stated
+plainly:** Big Tech platforms (Twitter/X, Meta, Google,
+TikTok, etc.) make judgments about user content based on
+**private corporate authority** — not derived from democratic
+process; not under sovereign authority; not subject to due
+process. The judgments are made by employees, algorithms,
+and policy teams whose legitimacy derives from corporate
+ownership, not democratic mandate.
+
+This is a **legitimacy problem**, not just an operational
+problem. Even if a platform's specific content-moderation
+decisions are "correct" by some standard, the *authority to
+make those decisions* doesn't come from a democratically-
+legitimate source. This is what makes content moderation
+controversial across the political spectrum: from one side,
+"platforms over-moderate"; from another side, "platforms
+under-moderate"; from a structural standpoint, **the
+platforms shouldn't be the moderators in the first place** —
+that judgment authority belongs to sovereigns acting under
+democratic mandate, not private companies acting under
+corporate authority.
+
+**The framework's structural alternative:**
+
+The framework does not exercise judgment authority over user
+content. It provides:
+
+- Truth-preserving infrastructure (cryptographic chains;
+  append-only history; verification gates)
+- Anonymisation by default (chainID architecture; per-user
+  chains stay per-user)
+- Warrant-linkable evidence (lawful authority can compel
+  chainID-to-account linking through due process)
+- Documented role-boundary (per the entry above: framework
+  preserves truth; does not judge users)
+
+When judgment is required, the framework routes the question
+upward to the appropriate authority:
+
+| Judgment type | Routed to | Why |
+|---|---|---|
+| What user content means in a dispute | Court via due process | Courts have democratic-mandate-derived authority |
+| What capabilities should exist at all | Operator per can/should + ethics review + sovereign regulatory requirements | Operator-decision under regulatory framework |
+| What licenses are appropriate for a recipient | Operator per license-category + recipient context + jurisdiction | Operator + recipient + sovereign |
+| What deployment is acceptable in a jurisdiction | Recipient + that jurisdiction's regulators | Sovereign authority over jurisdiction |
+| What laws should govern AI / digital systems | Citizens through democratic process | Democratic mandate is foundational |
+
+**Every judgment routes to a legitimate authority. The
+framework provides evidence at every layer; the framework
+exercises judgment at no layer that belongs to others.**
+
+**Marketing register implications:**
+
+**Corporate-tier**: *"The framework operates as truth-
+preserving evidence infrastructure. Judgment authority is
+located at sovereign and democratic levels appropriate to
+each question; the framework does not substitute for those
+authorities. This is structurally distinct from platform-
+level content moderation by private corporate authority."*
+
+**Regulator-facing**: *"The framework's role-boundary places
+judgment authority where democratic legitimacy locates it —
+with sovereigns, courts, regulators acting under their
+mandates. The framework augments these authorities by
+providing evidence base; it does not substitute for them.
+This positions the framework as compatible with regulatory
+oversight rather than competing with it."*
+
+**Civil-society / digital-rights-facing**: *"The framework
+does not make content moderation decisions. It preserves
+truth-verifiable evidence and lets citizens, sovereigns,
+and courts decide. The judgment authority stays where
+democratic legitimacy places it — not with the framework,
+and not with private platform operators."*
+
+**User-tier**: *"We don't judge your content. Your country's
+laws, your courts, and the democratic process decide what's
+appropriate in your jurisdiction. We preserve what happened
+so those legitimate authorities have evidence to work with."*
+
+**Academic / political-philosophy register**: *"The framework
+implements a principle of judgment-authority routing —
+preserving evidence at the architectural layer while routing
+judgment to the appropriate legitimate authority: democratic
+process for foundational law; sovereign authority for
+codification; legal authority (courts, regulators) for
+application; framework for evidence preservation. The
+framework does not substitute private corporate authority
+for democratic legitimacy in any of these functions."*
+
+**Hedge appropriately:**
+
+- DO state: "the framework does not substitute for sovereign
+  or democratic authority; judgment authority stays where
+  democratic legitimacy locates it"
+- DO state: "structurally distinct from platform-level
+  content moderation; framework preserves evidence rather
+  than exercising private corporate authority over user
+  content"
+- DO NOT state: "the framework supports any particular
+  political system" (over-specific; the framework's
+  judgment-routing applies across jurisdictions with
+  different democratic / sovereign structures)
+- DO NOT state: "the framework opposes content moderation"
+  (operator framing should be about role-boundary, not
+  opposition to specific practices in other systems)
+- DO NOT state: "perfect neutrality across political systems"
+  (the framework operates within whatever legitimate
+  political structure the jurisdiction has; jurisdictions
+  vary; framework adapts to jurisdiction per license-
+  category and donation-deployment discipline)
+
+**The political-philosophy register matters because this
+question is genuinely contested:**
+
+Content moderation, AI governance, platform authority — these
+are live political-philosophical questions. The framework's
+positioning should:
+
+- Avoid taking partisan political positions
+- Anchor in widely-shared democratic principles (rule of law;
+  due process; legitimate political authority; popular
+  sovereignty)
+- Stay distinct from specific political ideologies
+- Match the audience-tier register per the translation-pattern
+  entry — corporate, regulator, civil-society, user, academic
+  registers all have appropriate framings
+
+**Status:** JUDGMENT-ATTRIBUTION-SHARPENING entry; locates
+judgment authority at sovereign + democratic levels (the
+source of legal-authority's own legitimacy), distinguishes
+framework from platform-level content moderation by private
+corporate authority. Eighteenth section 6 entry. Completes
+the strategic-positioning discipline by locating the
+framework's role-boundary against the correct reference
+points (democratic legitimacy + sovereign authority + legal
+process).
+
+**Open thread additions:**
+
+- **Document the framework's political-philosophy register**
+  in standalone reference (e.g., `docs/JUDGMENT_ATTRIBUTION_
+  PRINCIPLE.md`) — political-philosophy framing; comparison
+  with platform-level content moderation; cross-jurisdictional
+  adaptation; civil-society audience register
+- **Engage civil-society organisations on the framework's
+  role-boundary positioning** — EFF, Privacy International,
+  Open Rights Group, EDRi have positions on platform
+  authority + content moderation; framework's structural
+  alternative deserves engagement with their existing
+  analytical frameworks
+- **Cross-jurisdictional adaptation thread** — democratic
+  structures vary across jurisdictions (parliamentary vs
+  presidential vs hybrid; common law vs civil law vs mixed;
+  federal vs unitary); framework's judgment-routing must
+  adapt per jurisdiction; per-jurisdiction license-category
+  + deployment-framework should account for this
+- **Coordinate with §6 regulatory-dynamics entry** — the
+  framework's regulatory positioning depends on locating
+  judgment authority at sovereign + democratic levels;
+  regulators will recognise this as the correct posture
+  because it respects their authority rather than competing
+  with it
+- **Coordinate with §7 donation-deployment entry** — the
+  donation model + strict-case license already routes
+  deployment-judgment to recipient + jurisdiction; this
+  entry's principle reinforces that routing
+- **Operator-readable rationale** — when this principle is
+  cited externally, operator should be prepared to articulate
+  it in their own register (the corporate / academic /
+  civil-society registers above are starting points; operator
+  voice should be authentic per the marketing-position
+  entry's lived-experience-grounding discipline)
+
 ### (Future entries appended here as they are noticed)
 
 ---
