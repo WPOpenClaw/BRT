@@ -1,0 +1,16 @@
+# nullapi.ai — Security Disclosure
+#
+# This file follows RFC 9116 (https://www.rfc-editor.org/rfc/rfc9116).
+# Last updated: 2026-05-16
+#
+# If you have found a security issue affecting nullapi.ai or its
+# infrastructure, please contact us via the channels below before
+# public disclosure. We support coordinated disclosure and will
+# work with researchers on reasonable timelines.
+
+Contact: mailto:security@nullapi.ai
+Contact: https://nullapi.ai/security/report
+Expires: 2027-05-16T00:00:00Z
+Canonical: https://nullapi.ai/.well-known/security.txt
+Preferred-Languages: en
+Policy: https://nullapi.ai/security/vulnerability-disclosure

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a Security Issue — nullapi.ai</title>
+  <meta name="description" content="Report a security issue affecting nullapi.ai. Email or form-based intake; coordinated disclosure preferred.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/jpeg" href="/logo.jpg">
+  <link rel="shortcut icon" type="image/jpeg" href="/logo.jpg">
+  <link rel="apple-touch-icon" href="/logo.jpg">
+  <link rel="canonical" href="https://nullapi.ai/security/report">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="nullapi.ai home">
+        <img src="/logo.jpg" alt="nullapi.ai" class="brand-logo" width="140" height="40">
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#what">What this is</a>
+        <a href="/#byom">How it works</a>
+        <a href="/#hedges">Honest hedges</a>
+        <a href="https://badapi.org/" rel="external">badapi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section-light" aria-labelledby="page-heading">
+      <div class="container content-column">
+        <h1 id="page-heading">Report a Security Issue</h1>
+        <p class="anchor-line">
+          Coordinated disclosure preferred. Good-faith research not pursued.
+          Please read the
+          <a href="/security/vulnerability-disclosure">disclosure policy</a>
+          before reporting.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="email-heading">
+      <div class="container content-column">
+        <h2 id="email-heading">Email (recommended)</h2>
+        <p>
+          The fastest channel is email. Use the link below; the subject
+          line is pre-filled to help us triage.
+        </p>
+        <p>
+          <a href="mailto:security@nullapi.ai?subject=Security%20Issue%20Report%20-%20nullapi.ai&amp;body=Type%20of%20issue%3A%0A%0AURL%2Fcomponent%20affected%3A%0A%0ASteps%20to%20reproduce%3A%0A1.%20%0A2.%20%0A3.%20%0A%0AExpected%20vs%20observed%3A%0A%0APotential%20impact%3A%0A%0AYour%20contact%20%28for%20follow-up%29%3A%0A%0AAttachments%3A%20%28please%20note%20screenshots%20or%20PoC%20files%29">
+            security@nullapi.ai →
+          </a>
+        </p>
+        <p>
+          If your email client does not open from the link, please send
+          to <code>security@nullapi.ai</code> with as much of the
+          following structure as you can provide:
+        </p>
+        <ul>
+          <li>Type of issue (XSS, injection, auth bypass, info disclosure, etc.)</li>
+          <li>URL or component affected</li>
+          <li>Steps to reproduce</li>
+          <li>Expected vs observed behaviour</li>
+          <li>Potential impact assessment</li>
+          <li>Your contact details (optional; anonymous reports accepted)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-light" aria-labelledby="form-heading">
+      <div class="container content-column">
+        <h2 id="form-heading">Web form (alternative)</h2>
+        <p>
+          A form-based intake will be available here when our backend
+          intake infrastructure is deployed. Until then, email is the
+          working channel.
+        </p>
+        <p class="anchor-line">
+          Hedge: this page intentionally does not host a form that
+          submits to a third-party service. We are setting up our
+          own intake to keep researcher contact information under
+          our discipline. If form-based reporting is necessary for
+          you, please email and indicate that; we will work out a
+          channel.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="encryption-heading">
+      <div class="container content-column">
+        <h2 id="encryption-heading">Encryption</h2>
+        <p>
+          We do not currently publish a PGP key. If you need to send
+          encrypted information, please email us first to arrange a
+          secure channel. We will respond with an agreed approach
+          (PGP, Signal, or similar) on a per-report basis.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-light" aria-labelledby="acknowledge-heading">
+      <div class="container content-column">
+        <h2 id="acknowledge-heading">What happens after you send</h2>
+        <ol class="pillars" style="grid-template-columns:1fr;">
+          <li>
+            <h3>Acknowledgement</h3>
+            <p>
+              We aim to acknowledge receipt within 7 business days.
+              If you do not hear from us in that window, please send
+              a follow-up — your original message may have been lost
+              to a spam filter.
+            </p>
+          </li>
+          <li>
+            <h3>Triage</h3>
+            <p>
+              We assess severity, scope, and reproducibility. We may
+              ask follow-up questions. Our severity assessment may
+              differ from yours; we will explain our reasoning.
+            </p>
+          </li>
+          <li>
+            <h3>Remediation</h3>
+            <p>
+              We work on a fix. Timeline depends on severity,
+              complexity, and current capacity. We will communicate
+              what we know as we know it.
+            </p>
+          </li>
+          <li>
+            <h3>Coordinated disclosure</h3>
+            <p>
+              Default 90-day window from acknowledgement, or upon
+              fix deployment, whichever comes first. See the
+              <a href="/security/vulnerability-disclosure#coordinated-heading">disclosure policy</a>
+              for details.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="not-security-heading">
+      <div class="container content-column">
+        <h2 id="not-security-heading">Not a security issue?</h2>
+        <p>
+          For non-security issues (bugs, feature requests, general
+          questions about the framework), please use the
+          <a href="https://badapi.org/" rel="external">badapi.org</a>
+          open-source repository's issue tracker rather than this
+          security channel. Security intake is intentionally narrow
+          so urgent reports are not buried.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-line">
+        nullapi.ai — the verification layer behind whatever you're using.
+      </p>
+      <p class="footer-meta">
+        Sister project: <a href="https://badapi.org/" rel="external">badapi.org</a> (open-source / research). &nbsp;·&nbsp;
+        ORCID <a href="https://orcid.org/0009-0004-8489-0449" rel="external">0009-0004-8489-0449</a>.
+      </p>
+      <p class="footer-meta">
+        Powered by <a href="https://badapi.org/" rel="external">BI</a> — open source, removable, voluntary attribution.
+      </p>
+      <p class="footer-meta footer-fineprint">
+        © 2026 NullAPI. Built with discipline, hedged where the framing layer needs it.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
