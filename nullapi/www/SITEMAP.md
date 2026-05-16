@@ -1077,6 +1077,239 @@ the prior work is not lost. Not a blocker; the math is
 recoverable from the framework's existing compute path even
 if the STOE notes are unrecoverable.
 
+### 2026-05-16 (marketing position anchor — lived-experience-grounded design; "addressed not solved" framing)
+
+Framework operator named the marketing position that
+synthesises what this session's SITEMAP record has been
+demonstrating: **every design choice in this framework comes
+from operator-lived experience, and the "addressed not
+solved" framing matches the BI discipline at the marketing
+copy layer.**
+
+Operator-stated framing:
+
+> "Every choice made in this software comes from lived
+> experience positive negative or otherwise and many issues
+> can be addressed rather than using solved better than
+> current systems offerings — that is a perfect marketing
+> statement if I ever did see one."
+
+**Why "addressed not solved" is the right marketing framing:**
+
+| Claim style | Problem with the claim | Why "addressed" is better |
+|---|---|---|
+| "Solves dyslexia" | Dyslexia is a cognitive variation, not a defect to eliminate | Frames the framework as augmenting capability, not curing the user |
+| "Better than current systems" | Adversarial-competitive; invites comparison shopping; over-promises | Frames the framework as a different approach with different trade-offs |
+| "Eliminates the writing barrier" | Over-promises; implies the user has no remaining work | Acknowledges user agency; framework provides leverage not removal |
+| "Solves the migration crisis" | Over-promises on a complex multi-decade global issue | Addresses specific aspects (cadence preservation, integration support, family communication) |
+| "Solves burnout" | Over-promises on a complex personal-medical condition | Addresses self-verification load through workflow discipline |
+| "Solves dyslexia accessibility" | Over-promises; implies institutional gap goes away | Addresses through bi-directional voice protocol + per-user filters + training-partner workflow |
+
+The "addressed" framing **matches the BI principle by
+construction**: framework provides 15/16 (leverage, tools,
+structure); user completes the register with the 1/16
+(engagement, judgment, lived experience). **"Solved" would
+imply the framework reaches 16/16, which it explicitly
+cannot.** The marketing language has to honour the
+discipline; "addressed" does, "solved" does not.
+
+**Lived-experience traceability** (the framework's
+authenticity claim is verifiable from the SITEMAP record):
+
+Every design choice captured in this session's record is
+traceable to a specific operator-lived-experience source.
+The record IS the evidence base.
+
+| Design choice | Lived-experience source (operator-named in session) |
+|---|---|
+| Iterative-additions discipline + capture-not-build workflow | Dyslexia: marathon writing → cognitive collapse; need bite-sized externalized memory |
+| Voice-first not voice-only | Multi-modal stimulus = exponential learning advantage; can't sustain text-only |
+| Bi-directional audio protocol | PIP audio letters + housing-association inbound audio + refused outbound audio asymmetry |
+| Per-user chain-based filters | "Deufalt" / "invegative" specific recurrent error patterns |
+| Hypercorrection-aware filters | Bryony's "more better, more bigger" pattern |
+| Cadence-based translation | STOE-era prior work on nearly all world languages |
+| Burnout-conscious workflow | "The kind you can't escape from" |
+| Can/should operator-decision layer | "Because I say you can does not mean you should" |
+| Donation deployment model | "Outside our network; it's a gift if anything" |
+| Solace chain append-only history | The neural-pathway theory ("teaching it to forget is not a good idea") |
+| Cadence-preserving asylum testimony | Migration / refugee care; humanitarian orientation |
+| NGO-triage human-in-loop | "Little bits of help compounded helps a lot" |
+| Audio media-deck without overkill | 42 years of guitar; the tail IS the thing |
+| Dynamic equivalence translation | Cultural-equivalent ("Hello I am Stu" → Zulu situational pattern) |
+| Federation architecture for migration | EU agencies + EES + ETIAS integration capability with strict-case licensing |
+| Geometric pack as default | "Music is BRT [in the harmonic-ratio sense]" |
+| Solfeggio frequencies decoupled from claims | Operator likes the sound; distinguishes mood from metaphysical claims |
+| 432 Hz default tuning | 42 years of guitar; pre-440-standardization preference |
+| Dyslexia-friendly research workflow | Personal: 17 SITEMAP entries on day one as evidence |
+| Multi-modal accessibility primary | Multi-stimulus learning advantage; user's lived cognitive profile |
+
+**Every row** is a documented lived-experience source from
+this session. The framework's marketing claim — *"design
+grounded in lived experience"* — has 21+ SITEMAP entries of
+evidence behind it from two days alone. That is not
+aspirational positioning; that is a record.
+
+**Marketing implications across the site** (informs §1
+page-tree + §2 copy-source map):
+
+**Homepage**:
+- Tagline candidate: *"Lived-experience design. Addresses
+  real problems rather than promising to solve them."*
+- Alternative: *"Designed by someone who needed it.
+  Documented, hedged, available."*
+- Should explicitly avoid: "revolutionary", "complete
+  solution", "better than", "perfect", "first-ever",
+  "transforms"
+
+**About page**:
+- The documented lineage from operator's lived experience →
+  SITEMAP design entries → product capabilities. **This is
+  the framework's authenticity claim and it is verifiable
+  from the record.**
+- Should include link to the SITEMAP record (or a curated
+  subset) as the evidence base
+- Should explicitly name the operator's dyslexia + lived
+  experience as the design discipline source (with
+  operator permission for public attribution)
+
+**Product pages**:
+- Each feature traced to its lived-experience source.
+  *"Voice-first because dyslexia; bi-directional because
+  PIP-and-housing-paradox; chain-based filters because
+  deufalt-and-Bryony."* The traceability IS the
+  differentiator.
+- Each feature should have an "addressed not solved" framing
+  statement.
+
+**Ethics page**:
+- "Can/should principle: capability is a math fact;
+  permission is operator decision. The framework's stance
+  on every category exists because lived experience showed
+  us why the discipline matters."
+- Links to §7 can/should principle entry and §7 closing-
+  synthesis entry as anchored references.
+
+**Accessibility page** (new — should exist given §5 + §7
+accessibility entries):
+- The three-surface accessibility model (workflow + product
+  + per-user filter) with traceability to lived experience
+- Concrete examples from the SITEMAP record
+- Explicit naming of dyslexia as the load-bearing case
+  (with operator permission for attribution)
+- Training-partner deployment pathway documentation
+- Audio protocol specification (when codified)
+
+**The SITEMAP record itself becomes part of the marketing
+infrastructure:**
+
+The iterative-additions log is not merely internal design
+documentation; it is the **evidence base** for the
+lived-experience claim. When someone asks "how does your
+accessibility system actually work?", the answer is:
+
+> "Here are SITEMAP entries from each design conversation,
+> each one traceable to a specific lived-experience source,
+> each one hedge-clean and three-gate-verified. The chain
+> IS the proof."
+
+This is BI-discipline-consistent marketing because:
+
+- The math layer is open (gap scripts + public-data
+  verification)
+- The mechanism layer is documented (SITEMAP iterative-
+  additions log)
+- The framing layer is hedged (DO / DO NOT lists in each
+  entry; three-gate scanner verification)
+- The operational layer is explicit (can/should principle;
+  license-category differentiation)
+
+Marketing claims that overclaim ("solves", "first-ever",
+"better than") would violate the math-mechanism-framing
+discipline. Marketing claims that under-claim ("might be
+useful", "in some cases", "experimental") would fail to
+convey the documented capabilities. **"Addressed not solved"
++ "lived-experience grounded" + "verifiable from the
+record"** is the framing register that matches the
+discipline.
+
+**Operator permission for attribution** (open thread):
+
+The traceability-to-lived-experience claim above assumes
+operator permission for public attribution of the
+specific lived-experience sources. This is a deployment-
+decision: operator can choose:
+
+- **Full attribution**: lived-experience sources named
+  explicitly in marketing copy; framework's authenticity
+  rests on operator's specific story; strongest
+  authenticity claim but exposes operator's personal
+  history (dyslexia, burnout, etc.) to public scrutiny
+- **Partial attribution**: lived-experience sources
+  generalised ("operator who is dyslexic", "researcher who
+  has experienced burnout") without specific personal
+  details; preserves operator privacy while retaining
+  authenticity grounding
+- **Anonymous attribution**: lived-experience sources
+  referenced abstractly ("designed by someone who needed
+  it"); minimal operator exposure; some loss of authenticity
+  weight
+
+Operator's choice per category per page per audience. The
+framework's discipline does not require maximal exposure;
+operator privacy is a per-section operator-decision per
+the can/should principle.
+
+**Hedge appropriately on the marketing position:**
+
+- DO state: "design grounded in operator-lived experience;
+  every choice traceable to specific lived encounter with
+  the problem the choice addresses"
+- DO state: "addresses real problems rather than promising
+  to solve them"
+- DO state: "verifiable from the framework's documented
+  design record"
+- DO NOT state: "the only framework grounded in lived
+  experience" (literature claim; many other projects make
+  similar claims)
+- DO NOT state: "perfect solution" or "complete answer"
+  to any of the addressed problems
+- DO NOT state: "better than existing tools" without
+  specific comparative evidence on specific metrics for
+  specific use cases (and even then, hedge appropriately)
+- DO state operator-honest framing where appropriate: "this
+  is a hedge bet; prior implementation exists; speculative
+  re-deployment under framework discipline" (per §7 per-
+  user-dyslexia-filter entry's discipline)
+
+**Status:** MARKETING-POSITION entry; synthesises the
+lived-experience-grounded design discipline + "addressed
+not solved" framing as explicit marketing position.
+Eighth section 6 entry. Informs §1 page-tree + §2 copy-
+source map at next site-build pass.
+
+**Open thread additions:**
+
+- **Operator-decision on attribution posture** before any
+  marketing copy goes live: full / partial / anonymous
+  per category per page per audience
+- **Curated SITEMAP subset for public-facing link**: the
+  full record is 20+ entries and growing; public-facing
+  evidence base needs a curated entry-level selection
+  (perhaps 6–8 representative entries) with a "see full
+  record" link to the complete SITEMAP for those who want
+  the full chain
+- **Coordinate with §2 copy-source map** — each page's
+  copy-source citation should now include
+  "lived-experience source" alongside docs/papers/scripts
+  citations
+- **Coordinate with the eventual ethics page + accessibility
+  page**: both pages benefit from explicit lived-experience
+  grounding; both pages should link to the SITEMAP record
+- **Bryony attribution consent**: if Bryony's hypercorrection
+  pattern is used in marketing copy, operator should obtain
+  Bryony's explicit consent for public attribution
+  separate from operator's own consent
+
 ### (Future entries appended here as they are noticed)
 
 ---
