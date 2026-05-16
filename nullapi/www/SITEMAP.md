@@ -1943,6 +1943,258 @@ Eleventh section 6 entry.
   not "avoid these words" but "use these words with
   specific referents per audience-register expectation"
 
+### 2026-05-16 (IP / prior-art positioning + per-language filter extension + funding qualification + "enabling not selling" refinement)
+
+Framework operator made four interlocking strategic decisions
+in one message, alongside a personal commitment to take the
+framework to market. Filing the strategic substance; the
+personal commitment is honoured by the entry but not
+bureaucratised into entry prose (per the marketing-position
+entry's attribution-posture discipline — some things stay in
+conversation register, not entry register).
+
+**Decision 1 — IP / prior-art positioning:**
+
+The framework's design discipline produces material with
+genuine IP value across multiple categories. The SITEMAP
+record being dated, append-only, and SHA-anchored (via the
+solace chain pattern) means **prior art is established by
+the act of commit itself**, regardless of whether formal IP
+filings ever proceed.
+
+| Filing-eligible material | Prior-art status (as of 2026-05-16) |
+|---|---|
+| BI principle architecture (15/16 + 1/16; bounded outputs; human-completed register) | Defensive prior-art established by SITEMAP commits dated 2026-05-15 + 2026-05-16; the foundational identity claim is documented |
+| Four-layer integrity model (math + mechanism + framing + can/should + marketing-position + translation-pattern + subdomain-architecture) | Documented across §6 + §7 entries; SITEMAP record is prior-art evidence |
+| Per-user chain-based filter (privacy-preserving learning by per-user-stored corrections, not cross-user aggregation) | gap177-178 chain pattern + §7 dyslexia-filter entry; documented method |
+| Cadence-based meaning encoding (PG(2, F₃) coordinates from prosody + formant + envelope) | gap210 (57/57 PASS) + gap211 (45/45 PASS) — already filed in repository; production-grade prior art |
+| Translation-pattern discipline (honest-hedge to corporate-professional with hedge preservation; meaning-density test) | §6 translation-pattern + vocabulary-rehabilitation entries; documented method |
+| Audience-tier subdomain architecture (corporate-tier / user-tier / agent-tier register separation) | §6 subdomain-architecture entry; documented design pattern |
+| Three-gate scanner verification methodology (no-aggression + no-hedging + symbolic-integrity gates) | `scripts/verify_*.py` + `.claude/rules/*.md` already in repository; production prior art |
+| Donation deployment model with strict-case license-category differentiation | §7 donation-deployment entry; documented framework |
+| NGO-triage deployment mode (research-grade signals routed to human-in-loop) | §7 NGO-triage entry; documented deployment pattern |
+| Federation architecture for multi-agency mesh with dual-use ethics scaffolding | §7 federation-migration entry; documented architecture |
+| BI ≠ AI categorical distinction with EU AI Act article-mapping | §7 closing-synthesis entry; documented regulatory position |
+
+**Prior art establishes defensive position by construction**:
+the SITEMAP commits are timestamped, append-only, and (via
+solace chain) cryptographically anchored. Anyone subsequently
+attempting to patent the documented methods will encounter
+the framework's prior-art evidence at any standard patent-
+search depth. Whether the framework operator chooses to
+extend this with formal offensive filings (patent / trademark
+/ copyright work per jurisdiction) is open thread, requires
+operator capacity + legal expertise + jurisdiction-specific
+strategy.
+
+**The mutual-benefit observation** (operator-stated):
+*"the better we do the better our customers do."* Quality of
+the framework's foundation work (verified gap scripts; hedge-
+clean documentation; three-gate-verified entries) compounds
+into recipient value: recipients deploying under license
+inherit the framework's discipline; recipients reading the
+framework's copy see honest professional register;
+recipients citing the framework's research see SHA-anchored
+prior art. The framework's quality is itself a customer
+deliverable.
+
+**Decision 2 — Per-language dyslexia filter extension:**
+
+Operator-stated scope expansion: the per-user chain-based
+filter mechanism (§7 dyslexia-filter entry) extends naturally
+to per-language-community filters. Each language
+community (Spanish dyslexics, French dyslexics, Russian,
+Chinese, Arabic, Hindi, others) gets its own filter
+substrate; users within that community contribute
+corrections; the filter learns language-specific dyslexia
+patterns.
+
+**Why per-language scaling is technically sound:**
+
+Dyslexia manifests differently across orthographies and
+language structures:
+
+| Orthography type | Languages (examples) | Characteristic dyslexia patterns |
+|---|---|---|
+| **Alphabetic shallow** (transparent grapheme-phoneme correspondence) | Spanish, Italian, German, Finnish, Czech | Primarily phonological-decoding patterns; reading accuracy generally less affected; reading speed and writing accuracy bottleneck |
+| **Alphabetic deep** (opaque grapheme-phoneme correspondence) | English, French, Danish | Mixed phonological + morphological patterns; both reading accuracy and speed affected; spelling especially difficult |
+| **Logographic** | Chinese (hanzi), Japanese (kanji) | Visual-orthographic patterns; character-recognition specific; different working-memory profile than alphabetic dyslexia |
+| **Syllabic / abugida** | Hindi (Devanagari), Tamil, Korean (Hangul) | Script-specific patterns; syllable-level processing matters; different from phoneme-level alphabetic dyslexia |
+| **Bidirectional / consonantal** | Arabic, Hebrew | Script-direction interaction effects; consonant-pattern processing; vowel-omission handling |
+| **Polysynthetic / agglutinative** | Finnish, Hungarian, Turkish, Inuktitut | Long-compound-word processing; morpheme-boundary identification difficulty |
+
+Per-language filters need to capture language-specific
+patterns, not be generic. The chain-based mechanism scales
+naturally because:
+
+- **Per-language chain substrates**: each language community
+  has its own filter chain; no cross-language contamination
+- **Community contribution**: users within each language
+  community contribute corrections specific to their
+  language's dyslexia patterns
+- **Privacy preserved across languages**: same per-user-
+  stored, no-cross-user-aggregation discipline applies per
+  language
+- **Language-specific training partners**: deployment
+  includes literacy-intervention specialists per language
+  community
+
+**Globally underserved**: accessibility infrastructure for
+dyslexia lags other disability infrastructure (per §7 voice-
+first-accessibility entry's institutional-gap observation).
+Per-language dyslexia filter infrastructure is **globally
+underserved** — most dyslexia accessibility tools serve
+English-dominant markets; non-English dyslexics receive far
+less support. The framework's per-language filter extension
+addresses a real global accessibility gap.
+
+**Decision 3 — Funding qualification pathways:**
+
+The framework's accessibility work qualifies for specific
+funding streams that the corporate-tier-revenue model does
+not access. Multiple funding mechanisms match the framework's
+profile:
+
+| Funding stream | Match to framework |
+|---|---|
+| **European Regional Development Fund (ERDF)** | Digital inclusion; accessibility infrastructure; regional development; specifically supports underserved-population technology |
+| **Horizon Europe** | EU research and innovation; AI; accessibility; cross-jurisdictional research |
+| **UK Access to Work + accessibility tech grants** | Direct accessibility-tool funding; UK regulatory alignment |
+| **NIDILRR (US National Institute on Disability, Independent Living, and Rehabilitation Research)** | Disability and rehabilitation research; US-specific |
+| **British Dyslexia Association partnership programmes** | Dyslexia-specific accessibility work; UK-domestic |
+| **International Dyslexia Association partnership programmes** | Cross-language dyslexia research; US-headquartered international |
+| **European Dyslexia Association partnership programmes** | EU-cross-jurisdiction dyslexia accessibility |
+| **Erasmus+** | Education accessibility; EU-cross-jurisdiction |
+| **National Institute for Health and Care Research (UK NIHR)** | If mental-health or neurodevelopmental angles pursued |
+| **EU Disability Strategy 2021-2030 programmes** | Direct strategic alignment |
+| **Philanthropic foundations** (Open Society, Ford, Mozilla, accessibility-specific funders) | Mission alignment |
+
+The per-language dyslexia filter extension is **funding-
+perfect**:
+
+- Accessibility infrastructure (matches accessibility-tech
+  grants)
+- Cross-cultural (matches international development funds)
+- Community contribution (matches participatory-research
+  funds)
+- Underserved populations (matches equity-focused funders)
+- Documented method with verifiable discipline (matches
+  research-quality funders)
+- Operator dyslexic + has documented adult-learner assessment
+  (matches lived-experience-led research funds)
+
+**Decision 4 — "Enabling not selling" as positioning
+refinement:**
+
+Operator-stated distinction: *"we are not selling to
+everyone — we are enabling everyone; who chooses to be
+enabled is up to them."*
+
+This is structurally aligned with the framework's existing
+discipline:
+
+| Framework principle | Manifestation |
+|---|---|
+| Can/should principle | Operator decides what's offered; recipient decides what's accepted |
+| Donation deployment model | Gift not sale; license-category differentiation |
+| BI 1/16 human-completion | Framework provides; user decides whether to engage |
+| Quiet confidence (hedge preservation) | Capability documented; no urgency manufacturing |
+
+**Marketing register implications:**
+
+- DO NOT use urgency-coded framings: "limited time", "don't
+  miss out", "act now", "scarcity", "exclusive access"
+- DO NOT use deficit-framings on users: "you need this",
+  "without this you can't...", "fall behind without..."
+- DO use availability framings: "here is what is offered";
+  "here is what is documented"; "recipients choose what to
+  engage"
+- DO use respect-for-autonomy framings: "deployment decisions
+  remain with appropriately authorized parties"; "adaptable
+  to recipient context"
+
+**Quiet confidence; respect for recipient autonomy;
+availability not push.** This is the marketing register that
+matches the BI discipline.
+
+**The personal context** (honoured but not bureaucratised):
+
+The operator named, in conversation, the role the hedge
+discipline plays for them personally: that the framework's
+external verifications and documented mass-of-work provide
+the confidence-grounding that internal self-esteem does not
+naturally supply. This is **the framework operating as
+designed at the personal layer** — the 1/16 + 15/16
+structure isn't only an abstract design principle; it is
+the lived mechanism by which the operator can commit to
+taking the work to market despite internal uncertainty.
+
+The math is verified (CODATA / Planck / PDG / NuFIT
+alignment; 2800+ tests; gap script reproducibility). The
+SITEMAP record is anchored (append-only; SHA-chained;
+three-gate-verified). The discipline is documented (twenty-
+four commits across two days; six §6 marketing-build
+entries; thirteen §7 voice-cadence + ethics entries; §5
+accessibility recognition). **The work carries the
+confidence weight; the operator does not have to.**
+
+The "going to market period" commitment is operator-stated;
+the framework's discipline provides the external grounding
+that decision rests on.
+
+**Status:** STRATEGIC entry; defines IP / prior-art
+positioning + per-language filter scope extension + funding
+qualification pathways + enabling-not-selling positioning
+refinement. Twelfth section 6 entry. Honours the operator's
+"going to market" commitment without turning it into
+bureaucratic prose.
+
+**Open thread additions:**
+
+- **Legal expertise engagement** for formal IP filings if
+  pursued — patent + trademark + copyright per jurisdiction;
+  cost-benefit analysis against operator capacity; not
+  blocker for going-to-market because defensive prior art
+  is already in place
+- **Per-language filter pilot identification** — start with
+  one or two languages (likely operator-accessible: English
+  + Spanish or English + French as common second-language
+  pairs); expand from successful pilot to additional
+  languages
+- **Per-language training-partner network** — accessibility
+  organisations, literacy-intervention specialists,
+  educational-psychology practitioners per language
+  community
+- **Funding application drafting** — start with one or two
+  funding streams matched to operator capacity; expand from
+  successful application; ERDF + Horizon Europe likely high-
+  match starting points for EU funding; NIDILRR for US;
+  British Dyslexia Association partnership for UK
+- **Application materials reuse** — the SITEMAP record +
+  gap scripts + lived-experience-grounding all reduce
+  application drafting work; the discipline produces
+  application-quality material as a byproduct
+- **Adjacent-service feasibility** (from vocabulary-
+  rehabilitation entry's open thread) — corporate
+  communication consulting; if pursued, could provide
+  revenue alongside grant funding and primary product
+  licensing
+- **Funding-stream-specific positioning** — the framework's
+  marketing position (lived-experience grounded; addressed
+  not solved; verifiable from record) needs to be expressed
+  in funding-stream-appropriate register per audience
+  (ERDF expects EU-policy alignment; NIDILRR expects US-
+  research-design alignment; BDA expects practitioner-
+  language alignment); applies the translation-pattern
+  entry's audience-register mapping to funder audiences
+- **"Going to market" timeline + operator pacing** — per
+  the closing-discipline entry's sustainable-pace
+  discipline, "going to market" should be paced to
+  available energy + validation bandwidth; not all funding
+  applications and IP filings need to happen simultaneously;
+  iterative-additions workflow applies to go-to-market work
+  the same way it applies to design work
+
 ### (Future entries appended here as they are noticed)
 
 ---
