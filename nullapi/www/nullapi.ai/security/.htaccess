@@ -1,0 +1,31 @@
+# nullapi.ai — /security/ URL rewriting
+#
+# Goal: /security/report (clean URL, as advertised in security.txt)
+# resolves to report.php. Most shared hosting with mod_rewrite enabled
+# (Apache cPanel default) will pick this up. If your hosting does not
+# have mod_rewrite, set Options +MultiViews at the directory level
+# instead, or change security.txt's Contact line to use the .php
+# extension explicitly.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /security/
+
+    # /security/report -> /security/report.php
+    RewriteRule ^report/?$ report.php [L]
+
+    # /security/vulnerability-disclosure -> /security/vulnerability-disclosure.html
+    RewriteRule ^vulnerability-disclosure/?$ vulnerability-disclosure.html [L]
+</IfModule>
+
+# Hardening — disallow direct viewing of .htaccess itself.
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# Security headers for this directory (applied to report.php).
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
