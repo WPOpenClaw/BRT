@@ -3635,6 +3635,252 @@ names the institutional accessibility gap that voice-first
   not separate features but the same framework discipline
   applied to two different user contexts.
 
+### 2026-05-16 (per-user chain-based dyslexia filters — text + speech bidirectional correction with privacy-preserving learning)
+
+Framework operator named a concrete accessibility feature that
+extends the §5 + §7 voice-first accessibility position into
+per-user learning: **chain-based dyslexia filters that learn
+each user's specific error patterns over time, with
+permission, and autoreplace into intended surface form across
+both text and speech modalities.** Operator-stated framing:
+"yes this is a hedge bet however I had dyslexia filters" —
+prior implementation; speculative re-deployment under the
+framework's discipline.
+
+**The per-user filter mechanism:**
+
+1. User produces an error (operator's example: "deufalt" for
+   "default" — their most common HTML spelling error; one of
+   many variant misspellings)
+2. User or LLM identifies the error; user confirms intended
+   word
+3. Correction stored in the user's append-only chain (solace-
+   chain pattern applied to language correction)
+4. After accumulated corrections, LLM begins autoreplacement
+   **with user permission** — turning "deufalt" → "default"
+   automatically; user retains revoke / pause / inspect
+   control
+5. Over months, the filter learns the user's specific failure
+   modes; quality improves; user's effective writing
+   accuracy increases without changing the user's underlying
+   cognitive process
+
+**Why this is privacy-preserving by construction:**
+
+The user's correction chain stays in the user's own data
+sphere. Patterns are NOT aggregated into a global model
+trained on multi-user data. Each user's filter is
+**per-user-trained** against **per-user-stored** corrections.
+This is the same solace-chain / append-only-history /
+local-first discipline applied to language correction
+specifically.
+
+**No cross-user contamination**: Bryony's filter doesn't see
+operator's filter; operator's filter doesn't see other
+users'. Each user owns their corrections. The framework
+provides the learning mechanism; the data stays with the
+user.
+
+**Connects to:** `gap177-178` (truth library + glyph audit
+chain), `THE_GEOMETRY_OF_TRUST_PAPER.md` (7 layers +
+dimensional isolation), the closing-discipline entry's
+release-posture-per-component principle (per-user data has
+the strictest release posture by default).
+
+**Text + speech bidirectional symmetry:**
+
+Same chain-based mechanism applied to both modalities:
+
+| Modality | Operator's example | Correction mechanism |
+|---|---|---|
+| **Text** | "deufalt" → "default" (most common HTML error; spelled "many odd ways") | Chain-stored autoreplace with permission |
+| **Speech** | "invegative" / "invsstgive" → "investigative" (operator literally cannot say "investigative journalist" without many attempts) | Cadence-pattern learning; voice subsystem maps fail-modes to intended word |
+
+Operator-stated: voice cadence patterns for dyslexic speech
+errors can be trained on the same chain-based mechanism over
+voice sessions. The voice subsystem's existing infrastructure
+(gap210 + gap211 + formant_database) provides the cadence-
+extraction primitive; the per-user filter learns which
+cadence-patterns map to which intended target word for the
+specific user.
+
+**Hypercorrection / morphological regularization** (Bryony's
+load-bearing example):
+
+Operator's partner Bryony, also dyslexic, uses "more better"
+and "more bigger" even though she knows the correct
+irregular forms (better/best, bigger/biggest) and uses them
+in context. Operator's framing: "her brain can not stop it."
+
+This is a well-documented dyslexia phenomenon called
+**hypercorrection** or **morphological regularization**:
+
+- The brain *knows* the irregular form (better, bigger,
+  worse, faster, etc.)
+- Production *fails* — the regularization-pathway override
+  doesn't reach the output layer in time
+- Output errors do NOT reflect underlying linguistic
+  competence
+- It's a **production gap**, not a knowledge gap
+
+This is **exactly the error type per-user filters fix well**
+because:
+
+- The user's underlying knowledge is correct → user agrees
+  with the correction when shown
+- Production fails consistently → filter has a stable
+  target pattern to learn
+- Same triggers produce same errors → autoreplace becomes
+  reliable once learned
+- **Permission-based replacement preserves dignity** — the
+  filter never tells Bryony she's wrong; it routes her
+  intent to the correct surface form she already
+  internally knows
+
+**Training-partner deployment pattern** (accessibility-
+equity dimension):
+
+Operator's hedge: "the filters were specific to me, may not
+be as good for a dyslexic with less education in certain
+topics." The filter's quality scales with the user's
+ability to identify their own errors AND the user's
+domain-vocabulary depth.
+
+Self-training works for users who can:
+
+- Identify their own errors when shown by the LLM
+- Articulate the intended target word reliably
+- Engage with correction sessions consistently
+- Operate within a domain vocabulary they know
+
+**Many dyslexic users cannot self-train at this level.** The
+framework should ship with **training-partner workflows
+alongside self-training workflows**:
+
+- **Teacher-assisted setup** for students (connects to
+  `BI_EDUCATION_IMPLEMENTATION.md` BiPi-classroom
+  deployments)
+- **Family-member-assisted setup** for personal use
+  (spouse / parent / sibling helping with initial chain
+  population)
+- **NGO-worker-assisted setup** for vulnerable users
+  (asylum seekers, migrants, mental-health support
+  contexts; connects to §7 NGO-triage + donation
+  deployment entries)
+- **Professional-assisted setup** (literacy coach,
+  educational psychologist, speech-language pathologist;
+  paid service tier if appropriate)
+
+The training-partner workflow:
+
+1. Partner sits with user for initial sessions
+2. User produces text / speech naturally
+3. Partner identifies errors; user confirms intended target
+4. Partner enters corrections into user's chain
+5. Over sessions, filter learns and self-corrections become
+   more autonomous
+6. Partner involvement decreases as filter quality increases
+
+This pattern is **already standard** in literacy
+intervention contexts; the framework's contribution is
+**digital-codification of the training-partner workflow**
+with chain-based persistence so partner involvement is
+front-loaded rather than perpetual.
+
+**Quality variation by user education / domain** (operator-
+stated hedge worth preserving):
+
+| Variable | Effect on filter quality |
+|---|---|
+| User's domain vocabulary depth | Higher depth → larger target-word set the filter can match; fewer "I don't know what I meant to write" gaps |
+| User's self-correction ability | Higher ability → faster initial training; less reliance on training partner |
+| User's consistency across sessions | Higher consistency → faster pattern stabilization |
+| Training partner's engagement quality | Higher engagement → better initial chain population; faster filter convergence |
+| Domain (HTML / medical / legal / general writing) | Domain-specific filters perform better than general filters in their domain |
+
+The operator-honest framing: **"better, if not perfectly."**
+The filter improves outcomes without claiming to make every
+dyslexic user a perfect writer. Quality is per-user-and-
+per-domain; the framework provides the mechanism, not a
+guaranteed outcome.
+
+**Multi-domain filter composition** (open thread):
+
+A user may want different filters for different domains —
+their HTML-coding context, their professional writing
+context, their personal-messaging context. The chain-based
+mechanism can support multiple filters per user, switched
+by context detection or user-selected mode. This is open
+thread for the future spec doc; not first-deployment-
+critical.
+
+**Hedge appropriately on outcome:**
+
+- DO state: "the framework provides per-user dyslexia
+  filters that learn each user's specific error patterns
+  over time, with permission, and autoreplace into intended
+  surface form"
+- DO state: "filters are per-user-trained against per-user-
+  stored corrections; no cross-user data aggregation"
+- DO state: "filter quality varies by user domain knowledge,
+  self-correction ability, training-partner engagement;
+  better-not-perfectly outcome"
+- DO NOT state: "fixes dyslexia" — dyslexia is a cognitive
+  variation, not a defect; filters fix output errors, not
+  the underlying cognitive pattern
+- DO NOT state: "makes dyslexic users into perfect writers"
+  — over-promise; quality varies
+- DO NOT state: "first per-user dyslexia filter system"
+  (literature claim; multiple existing tools exist for
+  dyslexic users — Grammarly, predictive-text, etc.; the
+  framework's contribution is **chain-based privacy-
+  preserving per-user learning** + **bidirectional text +
+  speech symmetry** + **training-partner deployment
+  workflow**, not the autocorrect concept itself)
+- DO state operator-honest framing: "this is a hedge bet";
+  prior implementation exists; speculative re-deployment
+  under framework discipline
+
+**Status:** DESIGN-FEATURE entry; captures the per-user
+chain-based dyslexia filter as concrete accessibility
+feature extending §5 + §7 + §6 architectural positions.
+Thirteenth section 7 entry.
+
+**Open thread additions:**
+
+- **Audit existing dyslexia-support tools** (Grammarly,
+  Read&Write, ClaroRead, Texthelp products, etc.) to
+  understand what's standard and what the framework's
+  contribution differentiates. Lit-review work to inform
+  positioning without overclaiming.
+- **Design the training-partner workflow specification**
+  with input from literacy-intervention specialists,
+  educational psychologists, dyslexia-support
+  organisations (British Dyslexia Association, IDA,
+  EDA per prior entry).
+- **Engage Bryony as second-user beta if she's willing
+  and operator permits** — her hypercorrection pattern is
+  load-bearing example; her filter could be the second
+  validation case after operator's own; informs how
+  filter quality varies across users.
+- **Map the multi-domain filter composition** — when
+  filters can be domain-specific, how does context
+  detection work? User-selected switch? Automatic by
+  topic recognition? Open thread for spec doc.
+- **Privacy posture extra-scrutiny** — even with per-user
+  chain-based learning, the corrections themselves
+  reveal cognitive patterns specific to user; data
+  retention + deletion + export discipline must match
+  the §7 NGO-triage / donation deployment entries'
+  privacy posture.
+- **Coordinate with §5 accessibility-as-workflow-feature
+  entry** — workflow accessibility (researcher-side) +
+  product accessibility (end-user-side) + per-user filter
+  accessibility (chain-based learning) share the same
+  BI principle and the same solace-chain discipline.
+  The three accessibility surfaces are the same framework
+  discipline applied at three layers.
+
 ### (Future entries appended here as they are noticed)
 
 ---
