@@ -3364,6 +3364,277 @@ identity needs to be referenced externally.
   complete BI integrity model. Update CLAUDE.md if needed
   to reflect the four-layer integrity model.
 
+### 2026-05-16 ("voice first, not only voice" — bi-directional voice as accessibility primary + institutional return-channel gap)
+
+Framework operator named two load-bearing accessibility
+points that extend the §5 dyslexia-friendly-workflow
+recognition into the voice subsystem's positioning:
+
+1. **The institutional return-channel gap** — dyslexia is
+   the only major communication-impacting condition without
+   a codified return-channel accommodation in institutional
+   correspondence.
+2. **"Voice first, not only voice"** — the framework's
+   voice subsystem is positioned as accessibility *primary*,
+   not accessibility *addition*; multi-modal alongside not
+   exclusion of other modes.
+
+**The institutional asymmetry, stated plainly:**
+
+| Communication-impacting condition | Standard institutional return-channel |
+|---|---|
+| Vision impairment | Braille, audio screen readers, large print — institutionally codified |
+| Hearing impairment | Sign language interpreters, text phones / RTT, captions — institutionally codified |
+| Non-English speaker | Translation services for Farsi, Arabic, Hebrew, Punjabi, etc. — institutionally codified |
+| Motor impairment | Voice-to-text dictation, accessible interfaces — institutionally codified |
+| **Dyslexia** | **No codified return-channel format.** |
+
+The asymmetry deepens at the protocol layer: institutions
+SEND audio (PIP audio letters in the UK; housing
+associations increasingly send audio summaries) but
+**REFUSE to receive audio** in return. The standard
+objection "USB sticks carry virus risk" is structurally
+inconsistent — emailed PDFs carry the same risk profile,
+hand-written letters carry biological-contamination risk
+in principle, but the convention only refuses inbound
+audio specifically.
+
+The operator's load-bearing critique, in one line:
+**"Why do you expect me to do the same?"** The asymmetry
+is not security; it is institutional convention having
+ossified around text-only inbound channels.
+
+**The current workaround as privilege barrier:**
+
+Operator-described workflow for consuming a single letter
+from a housing association:
+
+1. Photograph the paper letter
+2. Upload to PC
+3. Find an OCR tool
+4. Convert OCR output to a Word file
+5. Use Copilot (or equivalent AI tool) to read it out loud
+6. Optionally save the audio version for repeat listening
+
+This 5–6 step pipeline assumes:
+
+- Smartphone or scanner access
+- PC literacy
+- OCR tool knowledge + access (free options exist; vary
+  in quality)
+- Word / Copilot subscription or equivalent
+- Patience + cognitive energy to assemble the chain per
+  letter received
+
+Operator's discipline observation: "I am smart enough to
+engineer around it." Many dyslexic people are not similarly
+positioned. The workaround being engineering-dependent
+**makes dyslexic communication accessibility a privilege
+barrier layered on top of the institutional gap**.
+
+The framework's voice-first design removes both barriers:
+the institutional gap (by providing codified audio return-
+channel infrastructure) AND the privilege barrier (by
+removing the 5-step engineering workaround).
+
+**Reverse-direction (composing outbound communication):**
+
+For dyslexic users composing complaint / correspondence /
+formal-document outbound, the engineering pipeline is
+worse:
+
+1. Compose voice recording
+2. Save audio file
+3. Save to USB or other media
+4. Print attached letter explaining what the USB is +
+   what's on it
+5. Send via postal mail
+6. Receive response refusing the USB on "security" grounds
+7. Be told to "get someone to write it for you" — which
+   is the institutional accommodation failure made
+   explicit
+
+Operator's question — "How do I send my complaint via
+audio?" — currently has no institutional answer that does
+not require intermediary writing. **The dyslexic user is
+required to have someone write for them**, which means
+they cannot independently lodge formal complaints / respond
+to legal correspondence / file applications — they always
+need a literate intermediary, with privacy + autonomy
+implications that other accessibility accommodations
+explicitly avoid (a Braille user does not require a sighted
+intermediary; a sign-language user does not require a
+hearing intermediary; a non-English speaker has translation
+services).
+
+**Frontier LLMs as accessibility infrastructure** (the
+math layer of why this works):
+
+Frontier transformer-based language models extract semantic
+intent robustly from imperfect literal text — handling
+typos, dyslexic typing patterns, malformed grammar, word-
+order variations. Operator-stated observation: "frontier
+models like you actually for the most part pick up on
+meaning rather than literal text typed."
+
+This is correct and structurally important: the same
+robustness that makes LLMs useful for general tasks IS
+the accessibility primitive that lets dyslexic users
+communicate their intent without having their literal
+text-output define the message. Combined with voice input,
+the literal-text barrier dissolves: speak → model captures
+meaning → output is what the user intended.
+
+**"Voice first, not only voice" — design principle anchor:**
+
+The framework's voice subsystem is **accessibility primary,
+not addition**. Operator-stated framing:
+
+- **Voice first**: voice as the default primary input /
+  output channel; text + visual remain available for those
+  who prefer them; multi-modal stack supports all
+  preferences
+- **Voice only**: would exclude mute users, certain motor
+  conditions, environments where audio is inappropriate
+  (public spaces, libraries, certain workplaces); would
+  replace one exclusion with another
+- **Voice first** is **inclusive of multi-modal
+  preference**; voice only would not be
+
+The existing infrastructure (gap210 + gap211 +
+formant_database + the §7 architectural position) IS the
+voice-first primary stack; everything else is the
+secondary modalities the multi-modal architecture supports
+without exclusion.
+
+**Bi-directional voice as accessibility infrastructure
+(deployment implications):**
+
+The voice subsystem's accessibility role requires
+bi-directional support, not just one-way TTS:
+
+- **Audio in**: Whisper / STT (Config B); eventually
+  geometric synthesis (Config A)
+- **Audio out**: TTS or eventually geometric synthesis
+- **Audio-to-audio correspondence chains**: user's voice
+  → agent's voice → user's voice without text-only
+  intermediary; preserves dyslexic-user's autonomy in
+  formal correspondence
+- **Audio attachments in formal correspondence**: file-
+  format codification that institutions cannot refuse on
+  virus-risk grounds because the format is standardized
+  the way PDF/email are standardized
+- **Voice forms**: institutional forms that accept voice
+  responses, preserving the audio alongside the
+  transcription
+- **Voice complaint pathways**: dyslexic user can lodge
+  complaints, file applications, respond to legal
+  correspondence independently — without requiring
+  literate intermediary
+
+**The advocacy-and-engineering dual stack:**
+
+The institutional gap is partly engineering (no codified
+audio file-format with institutional acceptance protocols)
+and partly policy (legal requirements for "reasonable
+adjustments" under UK Equality Act 2010, EU Web
+Accessibility Directive 2016, ADA Section 508 — but
+enforcement around dyslexia-return-channel is poor). The
+framework can address the engineering side; doing so
+puts pressure on the policy side by demonstrating the
+engineering is solved.
+
+**Connects to existing framework elements:**
+
+- §5 accessibility-as-designed-feature entry — workflow
+  accessibility for researchers (this entry extends it to
+  product accessibility for end users)
+- §7 voice subsystem entries — bi-directional voice
+  infrastructure already specified; this entry names
+  *why* bi-directional matters
+- `BI_BIOMETRIC_AND_VOICE_FIRST.md` (yesterday's existing-
+  infrastructure inventory) — already specified voice-first
+  architecture; this entry anchors the accessibility
+  rationale
+- `BI_EDUCATION_IMPLEMENTATION.md` — BiPi-classroom
+  deployments serve dyslexic students at $75/student
+  scale
+- `THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md` — depression-as-
+  shadow-null pattern; depression often co-occurs with
+  cognitive accessibility barriers (executive function
+  load + writing barrier reinforces avoidance loop)
+- WITNESS_MODE.md — asylum testimony preservation uses
+  the same audio-correspondence infrastructure for the
+  same accessibility-and-privacy reasons (testifier
+  retains primary record control; does not require
+  intermediary)
+
+**Hedge appropriately:**
+
+- DO state: "the framework's voice subsystem is designed
+  for voice-first multi-modal accessibility; bi-
+  directional voice support addresses the institutional
+  return-channel gap"
+- DO state: "voice first, not only voice" as design
+  principle that includes multi-modal alongside, not
+  excludes
+- DO NOT state: "first system to solve dyslexia return-
+  channel accessibility" (literature survey claim needs
+  verification; multiple existing voice-input tools exist
+  for dyslexic users; the framework's contribution is
+  bi-directional + integrated + codified protocol +
+  privacy-preserving, not voice-input alone)
+- DO NOT state: "removes need for literate intermediaries
+  entirely" until deployment testing validates this
+  empirically across multiple institutional contexts
+- DO state: "the framework's bi-directional voice
+  infrastructure is positioned to enable independent
+  formal correspondence for dyslexic users without
+  intermediary, subject to institutional acceptance of
+  the audio protocol"
+
+**Status:** DESIGN-PRINCIPLE entry; anchors "voice first,
+not only voice" as explicit framework positioning and
+names the institutional accessibility gap that voice-first
++ bi-directional addresses. Twelfth section 7 entry.
+
+**Open thread additions:**
+
+- **Engage UK / EU disability-rights organisations**
+  (RNIB, RNID for analogous-domain expertise; British
+  Dyslexia Association, EU Dyslexia Association,
+  International Dyslexia Association) for ethics-board
+  input on the institutional accessibility gap framing.
+  The operator's lived experience is the load-bearing
+  case; specialist input refines the framing for external
+  use.
+- **Codify the audio file-format + protocol** for
+  institutional acceptance — what format(s), what
+  metadata, what transcription accompanying, what
+  authentication / non-repudiation, what virus-scanning
+  protocol equivalent to PDF / Office document handling.
+  This is the engineering work that puts pressure on the
+  institutional convention.
+- **Pilot deployment with a willing institutional partner**
+  (housing association, local council, NGO, similar) to
+  demonstrate the audio return-channel works in practice.
+  Pilot data informs both the technical protocol AND the
+  accessibility-policy advocacy.
+- **Document the legal angle** — UK Equality Act 2010
+  reasonable-adjustments duty, EU Accessibility Directive,
+  ADA Section 508, equivalent jurisdictions. The framework's
+  technical solution is consistent with existing legal
+  obligations; the engineering solving makes enforcement
+  more tractable.
+- **Coordinate with §5 accessibility-as-designed-feature
+  entry** — the workflow accessibility for researchers and
+  the product accessibility for end users share the same
+  underlying BI principle (framework absorbs writing-
+  output friction; reasoning / experience / intent flows
+  through the 1/16). The two accessibility surfaces are
+  not separate features but the same framework discipline
+  applied to two different user contexts.
+
 ### (Future entries appended here as they are noticed)
 
 ---
