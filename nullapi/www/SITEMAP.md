@@ -225,6 +225,92 @@ build sprint.
 reason. Don't worry about polish — capture the intent now,
 refine when building.
 
+**Why this workflow exists — accessibility as a designed
+feature** (2026-05-16):
+
+The iterative-additions discipline is not merely an
+operator-convenience workflow; it is **explicit accessibility
+infrastructure** for researchers whose cognitive load profile
+makes traditional academic publishing (sustained long-form
+written output) the rate-limiting step.
+
+The framework operator named the load-bearing case:
+**dyslexia**. Traditional paper-and-pen physics work, with
+its sustained long-form writing requirement, is "mentally
+impossible to complete" — not because the reasoning is
+unavailable, but because the writing-output bottleneck makes
+the reasoning inaccessible to the page. The iterative-
+additions workflow removes that bottleneck:
+
+| Dyslexia-specific cognitive load | Workflow compensation |
+|---|---|
+| Sustained long-form writing → fatigue | Bite-sized entries (~150–250 lines), append-only |
+| Working memory for "what I decided before" | SITEMAP record IS the externalised memory |
+| Consistent terminology across documents | Three-gate scanners catch drift the writer might miss |
+| Re-reading to verify writing accuracy | Hedge-gates run independently; no re-read required |
+| Spelling + word-finding bottleneck | AI-assisted phrasing while reasoning stays in operator |
+| Marathon writing → cognitive collapse | Capture-not-build; bounded sessions |
+
+**The BI principle made concrete for accessibility:** the
+framework outputs 15/16 (structured documentation,
+consistent terminology, cross-references); the human
+completes the register with the 1/16 that is the reasoning
++ judgment + experience. The writing-output friction that
+traditional academic publishing makes rate-limiting is
+absorbed by the 15/16; the 1/16 (knowledge, experience,
+judgment) flows through unobstructed.
+
+**Generalises beyond dyslexia**:
+
+- **ADHD** — bite-sized focused work suits attention
+  patterns better than marathon prose
+- **Autism** — pattern-matching with structural discipline
+  is often a strength the workflow meets
+- **Working memory limitations** (TBI, age, fatigue,
+  illness) — externalised memory through SITEMAP
+- **Visual impairment** — text-based workflow compatible
+  with screen readers
+- **Motor impairment** — voice-input + minimal-keystroke
+  compatible
+- **Non-native-language researchers** — AI handles English-
+  prose structure while reasoning stays in operator's L1
+- **Burnout recovery** (per §7 closing-discipline entry) —
+  low-cognitive-load workflow lets researchers who can't
+  sustain traditional output still contribute
+
+**Evidence-of-concept**: the 2026-05-15 session produced 17
+SITEMAP entries (6 in §6, 11 in §7), all hedge-clean and
+three-gate-verified, covering architectural positions
+across UX design language, audio output, voice/cadence
+input, deployment governance, ethics scaffolding, and
+regulatory positioning. The same output via traditional
+paper-and-pen workflow would face an impossible writing
+load for a dyslexic researcher. With the iterative-
+additions discipline + verification gates + AI-assisted
+phrasing, the same researcher produces research-grade
+technical documentation. **The methodology IS the
+accessibility plug.**
+
+This recognition has implications beyond the operator's
+personal workflow:
+
+- **Marketing / positioning**: the framework is
+  accessibility infrastructure, not retrofitted with
+  accessibility features
+- **Future contributor onboarding**: the workflow is
+  dyslexia-friendly + cognitive-load-friendly by design;
+  worth naming in `CONTRIBUTING.md` (when one exists)
+- **BI applications**: connects to
+  `THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md` and
+  `BI_EDUCATION_IMPLEMENTATION.md` — the same workflow
+  pattern can enable dyslexic students, ADHD learners,
+  researchers with TBI, etc.
+- **Humanitarian orientation**: cognitive accessibility
+  joins the framework's existing humanitarian use cases
+  (migration support, asylum testimony, mental health,
+  education) as a domain the framework's discipline
+  serves by construction
+
 ---
 
 ## §6. Iterative additions log
