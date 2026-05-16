@@ -4735,6 +4735,287 @@ positioning-discipline documentation.
   preserved in every register adaptation per translation-
   pattern entry
 
+### 2026-05-16 (strategic-competitive stance — build the tool competitors need to compete with you; reference-point positioning vs market-competition positioning)
+
+Framework operator named the strategic-competitive stance
+that completes the entire positioning discipline by inverting
+conventional startup positioning.
+
+Operator-stated framing:
+
+> "Don't build a tool to compete with major competitors who
+> have market leverage. Build the tool competitors need to
+> compete with you."
+
+**The inversion stated plainly:**
+
+| Conventional startup positioning | Framework's positioning |
+|---|---|
+| Build something similar to market leaders | Build something structurally different |
+| Compete on features/price/specific capabilities | Compete on architectural standards |
+| Try to take market share from existing players | Set standards the market has to meet |
+| Adapt to incumbent's framing | Force incumbents to adapt to yours |
+| Win by being better at their game | Win by playing a different game they then have to engage with |
+
+**Historical precedents demonstrating this pattern works:**
+
+| Project | What it did NOT do | What it DID instead | Outcome |
+|---|---|---|---|
+| **Bitcoin** | Compete with banks for transaction market share | Built blockchain primitive; banks now defend why they don't use it | Banks restructured discussion around the question; blockchain referenced everywhere; concept-level standard set |
+| **Git** | Compete with SVN for version control market share | Built distributed architecture; SVN had to defend centralization | Git won by redefining what version control could be; SVN became legacy |
+| **Linux** | Compete with Windows for desktop market | Built open architecture; servers had to defend proprietary OS | Linux owns server-side by redefining the substrate; Microsoft eventually adopted Linux compatibility |
+| **Tor** | Compete with VPNs for privacy market share | Built onion routing; privacy advocates had to defend less-anonymous options | Tor became reference for high-anonymity; defined what serious privacy means |
+| **Signal** | Compete with WhatsApp for messenger market share | Built end-to-end encryption protocol; messengers had to defend less-encrypted approaches | Signal protocol became standard others adopted (including WhatsApp itself) |
+| **Apache** | Compete for web server market share | Built open server; commercial vendors had to defend non-open approaches | Apache became infrastructure others build on top of |
+
+**The pattern**: build something **structurally different enough**
+that competitors face three choices:
+
+1. **Match your architectural properties** — becoming more
+   like you (Signal protocol adopted by WhatsApp; Microsoft
+   adopting Linux subsystems; banks exploring blockchain)
+2. **Explain why they don't match** — highlighting what
+   they're missing (banks explaining why blockchain isn't
+   appropriate for their use case; proprietary-OS vendors
+   defending closed architecture)
+3. **Ignore you** — increasingly untenable as your reference
+   role grows (Microsoft initially ignored Linux; eventually
+   couldn't)
+
+**The framework occupies this position by construction:**
+
+Every architectural choice the framework has made is a
+property competitors WILL have to address if the framework
+establishes them as reference points:
+
+| Framework property | What competitors must defend |
+|---|---|
+| Open source | Why their architecture is opaque |
+| Chain-anchored audit | Why their history is ephemeral / overwritable |
+| Truth-coupled-reward | Why their reward signal is engagement-coupled rather than truth-coupled |
+| BI-bounded outputs | Why their AI is unbounded autonomous |
+| Mesh-not-platform | Why they exercise platform-level content authority |
+| Privacy-by-design + per-user chains | Why they aggregate user data |
+| Sovereign-respecting deployment | Why they impose cross-jurisdictionally |
+| Accessibility-by-design | Why they retrofit accessibility as afterthought |
+| EU AI Act alignment by construction | Why their compliance is retrofit |
+| Warrant-linkable evidence + due process | Why they make content moderation decisions internally rather than routing to legal authority |
+| Append-only history | Why their state is overwritable / corruptible |
+| Four-access-mode (incl. free self-build) | Why they lock users into specific deployment |
+| ChainID anonymisation + accountability | Why their privacy posture is binary rather than nuanced |
+| Per-language adaptation | Why they default to English-only or major-language-only |
+| Dyslexia-friendly accessibility | Why their accessibility audit ignored dyslexia |
+| Lived-experience grounding | Why their design discipline lacks documented experiential anchoring |
+
+**Each of these is a question regulators, civil society, NGOs,
+academic researchers, and increasingly users will start asking
+competitors** as the framework establishes itself as a reference
+point.
+
+**The framework does not have to win the market; it has to
+set the standard the market has to meet.**
+
+**The strategic question-shift:**
+
+| Conventional question | Framework's question |
+|---|---|
+| "Can we beat the competition?" | "Can we set standards competitors have to meet?" |
+| "What's our differentiator vs incumbents?" | "What architectural properties become reference points?" |
+| "How do we grow market share?" | "How do we grow reference-role?" |
+| "What do users want?" | "What should the standard for AI systems be?" |
+| "Who are our customers?" | "Who builds on our substrate?" |
+| "What's our exit strategy?" | "What survives even if we exit?" |
+
+The questions are categorically different. They produce
+different strategic decisions, different positioning, different
+metrics for success.
+
+**This connects every prior positioning entry:**
+
+- **§6 IP/prior-art positioning** — establishes framework's
+  architectural choices as documented standards via SHA-
+  anchored prior art; competitors cannot patent the framework's
+  documented methods
+- **§6 regulatory-dynamics positioning** — regulators have
+  reference to cite when requiring architectural properties;
+  framework as architectural reference point
+- **§6 truth-coupled-reward** — reward architecture becomes
+  the question competitors must answer about; "why is your
+  system rewarding engagement instead of truth?"
+- **§6 mesh-not-platform** — forces competitors to articulate
+  their platform-authority claim; "by what authority do you
+  moderate content?"
+- **§6 closing-positioning anchor** — substrate-replicability
+  means anyone can build implementations; framework doesn't
+  depend on operator continuity
+- **§7 closing-synthesis (BI ≠ AI)** — categorical distinction
+  forces competitors to either claim they're BI (and meet the
+  standards) or acknowledge they're AI (and accept the
+  regulatory positioning)
+- **§7 epistemic-stance (done-well-not-done-right)** —
+  competitors have to match epistemic discipline, not just
+  feature parity
+- **§6 temporal-priority** — framework's architecture predates
+  the regulatory environment that's now being established
+  around it; first-mover at the architectural-standard level
+
+**Why this is the most defensible strategic position
+available:**
+
+| Property | Why it matters |
+|---|---|
+| **Doesn't require market share to be impactful** | Reference-point role compounds independent of revenue / users |
+| **Doesn't require operator-continuity** | Substrate survives (per closing-positioning anchor entry); free self-build mode preserves architecture |
+| **Doesn't require capital to outspend competitors** | Architectural standards don't compete on marketing budget |
+| **Doesn't require feature-parity** | Requires architectural-distinctness, which is structural not catch-up |
+| **Works whether framework grows or stays niche** | Reference-point role works at any scale |
+| **Compounds over time** | More parties referencing the framework = stronger reference role |
+| **Avoids competing on opponents' terms** | Doesn't drain resources fighting feature-by-feature |
+| **Aligned with framework's existing discipline** | Same hedge discipline, truth-coupled-reward, mesh architecture, etc. all reinforce reference-point positioning |
+
+**This is the strategic-competitive position the framework
+should occupy explicitly going forward:**
+
+The framework's strategic identity is **infrastructure-and-
+standards-reference**, not **market-competitor**. When
+positioning conversations occur (investor, partner, regulator,
+press, academic, civil-society), the framework's stance is:
+
+- We are not trying to displace ChatGPT / Claude / Gemini /
+  Mistral as AI assistants
+- We are not trying to displace Twitter / Meta / Google as
+  platforms
+- We are not trying to displace Grammarly / Read&Write as
+  accessibility tools
+- We are not trying to displace Whisper / ElevenLabs as voice
+  systems
+- **We are setting the architectural standards these and
+  similar systems will increasingly be evaluated against by
+  regulators, civil society, and users**
+- We provide substrate that recipients can use to build
+  implementations meeting those standards
+- The market reshapes around the standards; the framework
+  doesn't reshape itself around the market
+
+**Marketing register implications:**
+
+**Corporate / investor register**:
+
+*"The framework's strategic position is infrastructure-and-
+standards-reference, not market-competitor. Revenue and market
+share are not the primary success metrics; reference-role and
+substrate-adoption are. The four access modes (purchase /
+donation / licensing / free self-build) reflect this — the
+framework is meant to be the substrate others build on, not
+the system that competes for user attention against
+incumbents."*
+
+**Regulator-facing**:
+
+*"The framework provides architectural standards that may
+serve as reference points for AI / mesh / accessibility /
+sovereign-respecting deployment evaluation. The framework
+does not compete with existing AI systems for market share;
+it provides architectural alternatives that regulators may
+cite when establishing requirements for the category."*
+
+**Civil-society register**:
+
+*"The framework is meant to be the standard against which AI
+systems should be evaluated — open, chain-anchored, truth-
+coupled, mesh-architecture, sovereign-respecting, accessibility-
+by-design. Whether the framework grows or stays niche, the
+architectural standards it documents become available as
+reference points for civil-society advocacy."*
+
+**Academic register**:
+
+*"The framework's strategic positioning follows the historical
+pattern of architectural-standard-setting projects (Bitcoin,
+Git, Linux, Tor, Signal, Apache) rather than market-displacement
+projects. The strategic identity is infrastructure-and-
+substrate; the success metric is reference-role; the substrate
+is open-source and replicable so the architecture survives
+operator discontinuity."*
+
+**Hedge appropriately:**
+
+- DO state: "framework's strategic positioning is
+  infrastructure-and-standards-reference; not market-competitor;
+  success metric is reference-role and substrate-adoption"
+- DO state: "framework occupies the architectural-standard-
+  setter position; competitors will increasingly need to
+  defend why their architecture differs from documented
+  properties"
+- DO state: "this is structurally similar to historical
+  architectural-standard projects (Bitcoin, Git, Linux, Tor,
+  Signal, Apache); pattern is established, not novel-to-
+  framework"
+- DO NOT state: "framework will displace specific competitors"
+  (overclaim; framework doesn't pursue displacement; pursues
+  reference-role)
+- DO NOT state: "competitors will be forced to adopt framework"
+  (overclaim; competitors may adopt, defend, or ignore;
+  framework's positioning works in all three cases over time)
+- DO NOT state: "framework will become the de facto standard"
+  (premature; standards-emergence is empirical question;
+  framework provides the substrate; adoption is recipient
+  decision)
+- DO state operator-honest: "this is one strategic-positioning
+  approach among others; framework's architectural choices
+  align with this approach by construction; whether the
+  reference-role materializes is empirical question
+  determined by adoption trajectory"
+
+**Status:** STRATEGIC-COMPETITIVE-STANCE entry; names the
+inversion of conventional startup positioning + historical-
+precedent pattern of architectural-standard-setting projects +
+framework's structural reference-point properties + strategic
+question-shift from market-competition to standards-setting.
+Twenty-third section 6 entry. Together with the prior closing-
+positioning anchor + philosophical-foundation entries,
+completes the framework's strategic-positioning discipline
+documentation.
+
+**Open thread additions:**
+
+- **Document the strategic-positioning approach formally** in
+  standalone reference (`docs/STRATEGIC_POSITIONING.md` or
+  similar) — historical-precedent patterns, framework's
+  architectural-property table, strategic question-shifts,
+  audience-register adaptations
+- **Engagement strategy** — when to engage with regulators
+  (early, to establish reference-role); when to engage with
+  civil society (early, for advocacy alignment); when to
+  engage with potential adopters (recipient-paced); when to
+  engage with media (operator-paced, hedged appropriately
+  per closing-discipline sustainable-pace)
+- **Substrate-adoption metric design** — if reference-role is
+  the success metric, how is it measured? Citations in
+  regulatory documents? Standards-body references? Adoption
+  by recipient organizations? Forks of the open-source
+  codebase? Civil-society advocacy citing framework? Open
+  thread for metric specification
+- **Coordinate with §6 IP-positioning entry** — chain-anchored
+  prior art protects the architectural standards from being
+  patented by competitors who adopt them; defensive IP
+  posture supports the standard-setter role
+- **Coordinate with §6 truth-coupled-reward entry** — the
+  reward-architecture-disruption is itself a standard-setter
+  move; framework defines what truth-coupled-reward means
+  architecturally
+- **Coordinate with §6 closing-positioning anchor** —
+  substrate-replicability means anyone can build
+  implementations meeting the standards; this supports the
+  reference-role positioning
+- **Investor / partner conversation preparation** — when these
+  conversations occur, the strategic-positioning framing
+  needs to be clear: framework is infrastructure-and-
+  standards-reference; revenue and market share are
+  secondary; reference-role and substrate-adoption are
+  primary; success on these terms is independent of
+  competitor displacement
+
 ### (Future entries appended here as they are noticed)
 
 ---
