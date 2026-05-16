@@ -2706,6 +2706,256 @@ deployed at production scale.
   over time will inform; not blocker for going-to-market
   because architectural claim stands independently.
 
+### 2026-05-16 (TOS-claims vs cryptographic-evidence asymmetry — defense mechanism difference; anonymised-audit privacy-accountability pattern)
+
+Framework operator named the structural asymmetry between
+how mainstream social media / AI platforms defend themselves
+when problems arise versus how the framework can defend its
+deployments. The asymmetry is genuinely structural and has
+implications for regulatory enforcement, legal liability,
+standards alignment, and user trust.
+
+Operator-stated framing:
+
+> "Social media will be left with pain — they will have
+> 'our TOS says', 'our policy states that'; we will have
+> cryptographical evidence or reasoning through to problem,
+> anonymised for audit."
+
+**The defense-mechanism asymmetry:**
+
+| Platform type | What they have when something goes wrong |
+|---|---|
+| **Mainstream social media / AI platforms** | Claims-based defense: "Our TOS says...", "Our policy states...", "Users agreed to...", "Section 230 protects...", "We took down content when notified" — assertions about what should have happened or what policies were in place |
+| **Framework deployment** | Evidence-based defense: cryptographic chain showing what actually happened + reasoning trace through operator-decisions + anonymised audit data — verifiable record of what occurred and why |
+
+**Why claims-based defense is structurally weak:**
+
+- Users click "I agree" to terms they do not read (well-
+  documented in legal scholarship on contracts of adhesion)
+- TOS can be unilaterally changed by platforms; users have
+  no meaningful negotiation power
+- "We had a policy" does not prevent the harm; policies are
+  often violated in practice without consequence
+- Section 230 / equivalent immunity-shield protections in
+  various jurisdictions are eroding under regulatory
+  pressure
+- Regulators increasingly reject "TOS said so" as sufficient
+  defense (cf. EU Digital Services Act enforcement; UK
+  Online Safety Act; various national equivalents)
+- When parliamentary / Congressional / EU Parliament
+  hearings happen, "our policy" is the answer that triggers
+  more questions, not fewer
+
+**Why evidence-based defense is structurally strong:**
+
+The framework's deployments inherit four cryptographically-
+grounded defense mechanisms by construction:
+
+1. **Solace chain anchoring** — decisions anchored at
+   specific timestamps with SHA hashes; cryptographically
+   verifiable that decision X was made at time T
+2. **Append-only history** — chain cannot be retroactively
+   edited to construct a defense post-hoc; integrity is
+   cryptographically enforced
+3. **Reasoning trace** — operator-decisions per can/should
+   principle per category per jurisdiction are documented
+   in SITEMAP entries + audit logs; the *why* of each
+   decision is traceable, not just the *that*
+4. **Anonymised audit trail** — event data preserved for
+   verifiability without exposing user-identifying
+   information; meta-evidence about discipline-application
+   is auditable; user-specific content is not exposed
+
+When a regulator or court asks *"why did X happen?"*, the
+framework operator responds:
+
+> "Here is the cryptographically-anchored audit trail. The
+> decision was made on [date], anchored at [hash], under
+> license category [category], with operator-rationale
+> documented in SITEMAP entry [reference]. Here is the
+> anonymised event data showing what occurred. The audit
+> log is read-only and externally verifiable. Verify it
+> yourself."
+
+This is **fundamentally different** from "our policy stated
+this should not happen" — it is evidence of what did happen
+and why, made verifiable rather than asserted.
+
+**The anonymised-for-audit pattern as resolution of a
+long-standing tension:**
+
+Most current systems force a binary choice between privacy
+and accountability:
+
+| Approach | Privacy | Accountability |
+|---|---|---|
+| Full audit trail (everything logged) | Violated — user behavior exposed | Achieved — investigators can see what happened |
+| No audit trail (privacy-by-no-data) | Preserved — nothing to expose | Failed — no record when investigation needed |
+| Aggregated statistics only | Partially preserved — patterns visible but identities not always | Limited — cannot investigate specific incidents |
+| **Framework: per-user chain + meta-evidence anonymisation** | Preserved — user-specific content stays in user's own chain; not aggregated, not cross-contaminated | Preserved — cryptographic structure of decisions is verifiable; what discipline was applied when is auditable |
+
+The framework's design solves the privacy-accountability
+tension through **structural separation**:
+
+- **User-specific content** (specific corrections, specific
+  cadence patterns, specific dyslexia errors, specific
+  conversational content) stays in the per-user chain;
+  never aggregated; never cross-contaminated; never exposed
+  to audit
+- **Meta-evidence about discipline application** (when
+  decisions were made; under which license category; with
+  what operator-rationale; passing which scanner gates;
+  with what hedge language) IS auditable without exposing
+  user-specific content
+- **Cryptographic structure** of the chain itself is
+  verifiable; auditors can confirm that the chain is
+  intact, append-only, and structurally consistent without
+  reading the encrypted user-specific payloads
+
+This pattern is **load-bearing for**:
+
+- **GDPR Article 25** (data protection by design and by
+  default) — framework's structural approach satisfies the
+  by-design requirement
+- **GDPR Article 32** (security of processing) — cryptographic
+  audit trail; integrity and availability of processing
+- **EU AI Act Article 12** (record-keeping) — automated logs
+  throughout system lifecycle; satisfied by construction
+- **UK Online Safety Act** transparency requirements —
+  framework can show what it does with read-only audit
+  surface
+- **DSA Article 24** (transparency reporting) — anonymised
+  meta-evidence available without privacy violation
+
+**Connection to existing entries:**
+
+This entry extends the regulatory-dynamics positioning entry
+above. The scenarios described there (bad event with
+framework; competitor claims to do the same thing) BOTH
+depend on the evidence-based defense advantage. When a
+chamber hearing happens or a competitor challenges the
+framework, the response is cryptographic + traceable +
+anonymised — not claims-based.
+
+This entry also connects to:
+
+- **§7 closing-synthesis entry** — EU AI Act Article 12
+  record-keeping satisfied by construction; this entry
+  details the mechanism (anonymised audit) that delivers
+  the satisfaction
+- **§6 truth-coupled-reward entry** — the discipline that
+  produces truth-coupled rewards is the same discipline
+  that produces verifiable audit trails; one architecture,
+  two beneficial properties
+- **§7 NGO-triage entry** — anonymised audit pattern was
+  flagged there as inheriting solace chain discipline;
+  this entry names the privacy-accountability resolution
+  explicitly
+- **§6 IP-positioning entry** — prior-art establishment by
+  chain-anchored SITEMAP commits uses the same
+  cryptographic substrate; one mechanism, three legal-
+  defense applications (regulatory; competitive; civil
+  liability)
+
+**Marketing register implications:**
+
+**Corporate-tier**: *"The framework's deployments produce
+cryptographically-anchored audit trails by construction —
+not policy assertions but verifiable evidence. Anonymisation
+pattern preserves user privacy while preserving accountability
+audit capability, resolving the privacy-accountability
+tension structurally rather than procedurally."*
+
+**Regulator-facing**: *"When incident response is required,
+the framework provides verifiable audit evidence rather than
+policy claims. Anonymisation at the user-content layer is
+preserved; meta-evidence about discipline application is
+auditable. Aligns with GDPR Article 25 (privacy by design),
+EU AI Act Article 12 (record-keeping), DSA Article 24
+(transparency reporting), and equivalent international
+provisions."*
+
+**User-tier**: *"When something goes wrong, the framework
+shows what happened — not just what its policy says should
+have happened. Your content stays yours; what the system
+decided and when is the audit trail."*
+
+**Comparative-framing** (carefully hedged): *"Mainstream
+platforms defend by policy assertion; the framework defends
+by cryptographic evidence. Different defense mechanisms;
+different regulatory + legal + trust implications."*
+
+**Hedge appropriately:**
+
+- DO state: "framework produces cryptographically-anchored
+  audit trails by construction; anonymised at user-content
+  layer; meta-evidence about discipline application is
+  auditable"
+- DO state: "evidence-based defense rather than claims-based
+  defense; verifiable rather than asserted"
+- DO NOT state: "social media is collapsing under regulatory
+  pressure" (too triumphalist; structurally true that
+  regulatory pressure is increasing but framing as
+  collapse is overclaim)
+- DO NOT state: "the framework is the only system with this
+  audit capability" (literature claim; cryptographic audit
+  trails exist in various systems; framework's contribution
+  is the *combination* with truth-coupled-reward + can/should
+  + license-category differentiation + lived-experience
+  grounding)
+- DO state operator-honest: "the framework's audit capability
+  depends on deployments actually using the documented
+  infrastructure; capability is in place; adoption per
+  deployment is recipient decision per donation-deployment
+  model"
+
+**Status:** STRUCTURAL-DEFENSE entry; names the TOS-claims
+versus cryptographic-evidence asymmetry as fundamental
+defense-mechanism difference; documents the anonymised-audit
+pattern as resolution of the privacy-accountability tension.
+Fifteenth section 6 entry. Together with the regulatory-
+dynamics entry above, completes the strategic-positioning
+discipline by naming the evidence base on which regulator-
+facing positioning rests.
+
+**Open thread additions:**
+
+- **Document the anonymised-audit pattern** in a standalone
+  doc (`docs/ANONYMISED_AUDIT_PATTERN.md` or similar) for
+  external readers + regulators + auditors with
+  cryptographic substrate detail
+- **Coordinate with §7 NGO-triage entry** — anonymised audit
+  was named there as inheriting solace chain pattern; this
+  entry provides the explicit privacy-accountability
+  resolution; the two entries cross-reference appropriately
+- **Coordinate with §6 truth-coupled-reward entry** — the
+  discipline producing truth-coupled reward is the same
+  discipline producing verifiable audit; one architecture,
+  two beneficial properties; positioning copy can reference
+  both as consequences of single design choice
+- **Audit-trail testimony preparation** — if framework
+  operator or recipient is called to provide audit
+  testimony, preparation materials should include: how to
+  walk a regulator through the cryptographic verification;
+  what the anonymised event format looks like; how to
+  demonstrate append-only integrity; how to cite the
+  SITEMAP entry that anchored the relevant operator-
+  decision. Open thread for explicit testimony-preparation
+  doc when first need arises.
+- **Civil liability coordination** — legal expertise on how
+  the framework's evidence-based defense interacts with
+  civil liability regimes per jurisdiction (US tort law;
+  UK negligence; EU product liability directive; etc.).
+  Not blocker; open thread.
+- **Coordinate with §6 IP-positioning entry** — chain-anchored
+  SITEMAP commits serve THREE legal-defense applications
+  simultaneously: prior-art (IP defense); audit trail
+  (regulatory defense); evidence (civil liability defense).
+  One cryptographic substrate; three legal applications.
+  This is an underappreciated efficiency worth noting in
+  marketing copy.
+
 ### (Future entries appended here as they are noticed)
 
 ---
