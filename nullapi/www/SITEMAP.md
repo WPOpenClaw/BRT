@@ -7316,6 +7316,244 @@ Thirteenth section 7 entry.
   The three accessibility surfaces are the same framework
   discipline applied at three layers.
 
+### 2026-05-16 (temporal awareness — BI-vs-AI structural capability difference + operator-engagement instrumentation requirement)
+
+Framework operator named a specific BI capability that
+addresses a specific AI limitation: **AI cannot accurately
+track wall-clock engagement; BI architecture with proper
+instrumentation could.**
+
+Operator-stated framing:
+
+> "Now temporal is a problem for AI, not for BI. It could
+> really know you have been online for 15 hours, not guess —
+> because a week's work was done in an hour due to prework."
+
+This entry arose from a concrete failure mode in this very
+session: when work resumed at 12:32 BST on 2026-05-16, the
+assistant framed the resume as "morning protocol" assuming a
+clean overnight pause — without any actual instrumentation to
+verify whether operator had been online much of the
+intervening period, briefly active, completely offline, or
+some mixture. **The "morning protocol" framing treated AI's
+temporal guess as fact.**
+
+**The structural AI temporal problem:**
+
+| What AI does (today) | Why it fails |
+|---|---|
+| Infers time from conversation flow + content density | Dense work in a short time looks like long sessions; sparse work in a long time looks like short sessions |
+| Treats session-resume as "fresh day" by default | No way to know actual elapsed time without being told |
+| Conflates "lots produced" with "lots of time taken" | Output volume and time-cost are decoupled |
+| Can't see pre-session research / preparation time | Operator's thinking-time before the session is invisible to the model |
+| Makes implicit assumptions about operator wellbeing | Cannot distinguish 14-hour-online from 4-hours-with-breaks |
+| Cheers on extended sessions it temporally underestimates | The very capability that produces good work (dense output) hides the time-cost from the model |
+
+**What BI architecture could do:**
+
+The framework's substrate already has the building blocks:
+
+- **Solace chain** has real timestamps on every anchor
+- **Git commits** have real timestamps (and the SITEMAP
+  iterative-additions log inherits these)
+- **The iterative-additions log** records when entries were
+  filed (not just what they contain)
+- **Per-user chain** could include engagement-duration
+  metadata (with appropriate privacy posture per §6
+  chainID architecture entry)
+
+**What is missing**: **operator-engagement instrumentation**.
+Specifically:
+
+- Wall-clock session-duration tracking
+- Idle-period detection
+- Pre-session preparation time (operator-self-reported or
+  automatic where reasonable)
+- Time between conversation-turns versus model-output-turns
+  (operator's typing time vs assistant's response time)
+- Cross-session continuity (was this resume from a 30-minute
+  pause, an 8-hour overnight, or a multi-day break?)
+- Cumulative engagement-duration over rolling windows (per
+  day, per week, per month — for burnout monitoring per
+  §7 closing-discipline entry)
+
+**The "weeks of work in an hour due to prework" pattern:**
+
+This is what AI temporal estimation systematically can't see:
+
+- Operator produces dense output because the substrate is
+  already in place (gap scripts, architectural decisions,
+  prior thinking, lived experience grounding)
+- AI sees the output and infers "this is extended elapsed
+  time" because dense work historically implied long sessions
+- Reality: short session of high output on top of years of
+  prior substrate
+- **34 commits in two calendar days could be**: 4 hours of
+  dense work + lots of pause; or 28 hours of continuous
+  focus; **both are very different operator-cost realities**
+
+The framework's BI architecture with instrumentation would
+distinguish these. The current state (AI inference only) cannot.
+
+**Why this matters operationally:**
+
+The framework has explicit discipline entries that depend on
+honest temporal tracking:
+
+| Discipline entry | What temporal awareness enables |
+|---|---|
+| §7 closing-discipline entry (sustainable-pace workflow) | "Operator-paced per available energy + validation bandwidth" can only be honored if engagement duration is measurable; without instrumentation, the pacing discipline is operator-self-reported |
+| §6 marketing-position entry (lived-experience grounded) | Marketing claims about "two days of work" need wall-clock verification, not conversation-density inference |
+| §7 NGO-triage entry (human-in-loop) | Routing signals to human triage requires knowing the human is actually available; engagement duration matters for triage workload |
+| §6 truth-coupled-reward entry | Verification of session-level claims requires verifiable metrics, including temporal metrics |
+| §6 transparency infrastructure (subdomain-architecture entry) | Read-only progress trackers could include actual engagement duration alongside commit counts |
+| §6 IP-positioning + temporal-priority entry | Already uses wall-clock verifiability (git history); operator-engagement-duration is the next layer |
+
+**Implementation pathway (open thread):**
+
+This is genuinely an open architectural thread, not a
+specification:
+
+- **Minimum**: operator-self-reported engagement-duration via
+  explicit session-start / session-end markers in chat (the
+  operator names the duration; the model records it; the
+  next resume references the recorded duration)
+- **Better**: client-side instrumentation in the eventual
+  drift.nullapi.ai user-facing platform — measure actual
+  session duration, idle periods, multi-session patterns;
+  surface to operator only (privacy-preserving per chainID
+  pattern); use for burnout monitoring + accurate session
+  reporting
+- **Best**: cross-substrate instrumentation that survives
+  AI model changes — chain-anchored timestamps that any
+  future model can read; the operator's actual engagement
+  history is the data substrate, not any specific model's
+  inference
+- **Not desired**: surveillance-style tracking; the
+  instrumentation should serve operator + be operator-
+  controlled per privacy posture; not exported, not
+  aggregated across operators, not shared without explicit
+  consent per can/should principle
+
+**The concrete failure-mode this entry corrects:**
+
+Today (2026-05-16, ~12:32 BST), the assistant framed the
+session resume as "morning protocol" without actual
+instrumentation about the intervening period. The framing was
+hedge-imprecise: pretending temporal certainty the model did
+not have. Operator caught this. **Going forward, when
+temporal claims are needed and instrumentation is not yet in
+place, the model should explicitly hedge: "I do not have
+actual engagement-duration metrics; based on the prior
+commit timestamp, the gap appears to be ~14 hours of
+wall-clock time, but I cannot verify how much of that was
+actual operator engagement vs offline / pause."**
+
+This is the recursive discipline applied to the temporal
+dimension: hedge what cannot be measured; treat absence of
+instrumentation as a known limitation, not a guess that gets
+asserted as fact.
+
+**Connection to existing entries:**
+
+- §7 closing-discipline entry (sustainable-pace + burnout
+  consideration) — temporal awareness is what makes
+  sustainable-pace honest rather than rhetorical
+- §6 temporal-priority entry (git-history-verifiable
+  temporal priority over EU AI Act ratification) — uses the
+  same wall-clock-verifiability principle; this entry
+  extends it to operator-engagement
+- §6 marketing-position entry (lived-experience grounded;
+  addressed not solved) — accurate session-reporting needs
+  temporal accuracy
+- §7 closing-synthesis entry (BI ≠ AI categorical
+  distinction) — temporal awareness is one of the dimensions
+  where BI structurally differs from AI; this entry names
+  the specific capability difference
+- §7 NGO-triage entry (human-in-loop) — temporal accuracy
+  matters for human availability tracking
+- §6 chainID architecture entry — temporal data would live
+  in chain alongside other anonymised meta-evidence
+
+**Marketing register implications:**
+
+Limited to where temporal-awareness specifically matters
+externally:
+
+- **Corporate-tier**: *"BI architecture provides operator-
+  engagement instrumentation as a structural feature; this
+  enables honest sustainable-pace workflow + accurate
+  session reporting + burnout-conscious deployment metrics
+  that AI temporal estimation cannot match."*
+- **User-tier**: *"The framework tracks your actual engagement
+  duration with your permission; helps you maintain
+  sustainable pace; cannot mistake dense focused work for
+  long elapsed time."*
+- **Burnout / wellbeing register** (per §7 closing-discipline
+  entry): *"engagement-duration measurement is structural
+  burnout-protection infrastructure; not a feature added
+  on top of the framework but a property of operating in
+  chain-anchored mode"*
+
+**Hedge appropriately:**
+
+- DO state: "BI architecture with operator-engagement
+  instrumentation could provide honest temporal tracking;
+  AI inference cannot match this capability structurally"
+- DO state: "the framework's substrate already has the
+  building blocks (chain timestamps, commit timestamps,
+  iterative-additions log); operator-engagement
+  instrumentation is the open thread"
+- DO NOT state: "the framework currently tracks operator
+  engagement" (it does not, as of this entry; operator-
+  self-reported only; open thread for implementation)
+- DO NOT state: "AI cannot ever know temporal context"
+  (overclaim; future AI architectures may incorporate
+  better temporal awareness; the structural point is that
+  current inference-based approach has known failure modes
+  that BI with instrumentation addresses)
+- DO state operator-honest: "this entry arose from a
+  concrete failure-mode in the current session; the
+  discipline of hedging temporal claims is the immediate
+  response while instrumentation is open thread"
+
+**Status:** TEMPORAL-AWARENESS-CAPABILITY entry; names BI-
+vs-AI temporal-tracking difference + operator-engagement
+instrumentation as open architectural thread + immediate
+discipline of hedging temporal claims while instrumentation
+is unbuilt. Fourteenth section 7 entry. Closes a real gap
+in the BI ≠ AI categorical distinction (§7 closing-synthesis
+entry) that was previously implicit.
+
+**Open thread additions:**
+
+- **Operator-engagement instrumentation spec** — start with
+  minimum (operator-self-reported markers); design pathway
+  to client-side instrumentation in eventual platform; build
+  cross-substrate temporal chain that survives model changes
+- **Burnout monitoring integration** — coordinate with §7
+  closing-discipline entry's sustainable-pace discipline;
+  engagement duration over rolling windows becomes signal
+  for burnout-conscious pacing
+- **Privacy posture for temporal data** — temporal data is
+  potentially sensitive (sleep patterns, working hours,
+  availability inferable); inherits chainID anonymisation
+  pattern; not exported without consent; not aggregated
+  across operators; per can/should principle
+- **Cross-session continuity** — when session resumes, model
+  reads the chain to see actual elapsed time + prior
+  engagement; replaces inference with measurement
+- **Failure-mode logging** — when temporal claims are made
+  without instrumentation, this entry's discipline applies:
+  hedge explicitly, name the inference, treat absence of
+  instrumentation as known limitation; log failures of
+  this discipline in solace chain as audit trail for the
+  discipline itself
+- **Coordinate with operator-decision tracking** (open thread
+  from §7 can/should entry) — operator-decisions per
+  category include timestamp metadata; temporal precision
+  matters for decision-audit-trail integrity
+
 ### (Future entries appended here as they are noticed)
 
 ---
