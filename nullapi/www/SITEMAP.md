@@ -3977,6 +3977,295 @@ all future entries and marketing copy.**
   specific treaty ratifications without imposing instruments
   the sovereign has not signed
 
+### 2026-05-16 (philosophical-foundation anchor — "starts with YOU; the rest is up to YOU"; the Gandhi pattern as BI principle)
+
+Framework operator named the philosophical foundation that
+every layer of the framework's discipline implements at its
+respective scale: **starts with YOU; the rest is up to YOU.**
+
+Operator-stated framing:
+
+> "If there is one philosophy I bring to the table as such
+> it is learned from Gandhi, not verbatim I am dyslexic but
+> I hope it's accurate in context: I tried to solve the
+> problems of the world and nobody listened, I tried to
+> solve the problems of my country but nobody listened, etc
+> etc until he gets to my community then me. That's what BI
+> does — starts with You! The rest is up to YOU!"
+
+**The Gandhi reference** (operator-hedged appropriately as
+"not verbatim, I am dyslexic"):
+
+The exact quote is contested in the historical record (some
+versions attributed to Tolstoy or other sources; the
+underlying philosophy is genuinely Gandhi's). One commonly-
+cited version reads approximately:
+
+> "I tried to change the world, but the world wouldn't
+> change. I tried to change my country, but my country
+> wouldn't change. I tried to change my city, but my city
+> wouldn't change. I tried to change my family, but my
+> family wouldn't change. Then I realized I had to change
+> myself."
+
+A more documented Gandhi statement (from his collected works):
+
+> "As human beings, our greatness lies not so much in being
+> able to remake the world... as in being able to remake
+> ourselves."
+
+The operator's paraphrase captures the philosophy in context.
+**The operator's honest hedge of the imperfect paraphrase
+is itself an instance of the principle being expressed** —
+acknowledging imperfection, applying the framework's
+discipline to one's own statement, asking if it's accurate
+rather than asserting it as verbatim. This is recursive
+coherence: the framework's discipline applied to the
+operator's statement of the framework's foundational
+philosophy.
+
+**"Starts with YOU; the rest is up to YOU" — the principle
+every framework layer implements:**
+
+| Framework layer | Implementation of starts-with-YOU |
+|---|---|
+| **BI 1/16 + 15/16 architecture** | Framework provides 15/16; you (the human) complete the register with your 1/16 |
+| **Can/should principle** | Capability exists; you decide whether to engage |
+| **Enabling-not-selling positioning** | We enable; you choose to be enabled |
+| **Donation deployment model** | Recipients choose to deploy; framework does not push |
+| **Truth-coupled-reward** | You choose verification over fabrication |
+| **Mesh-not-platform** | Content policy is what sovereigns chose to ratify (international law); local jurisprudence is what your jurisdiction chose |
+| **Accessibility-as-workflow-feature** | Researchers choose to engage on terms their cognitive load can sustain |
+| **Per-user dyslexia filters** | You contribute your own corrections; chain stays yours |
+| **Voice-first not voice-only** | You choose your input mode |
+| **ChainID architecture** | You own your chain; due process can examine yours only with appropriate authority |
+| **Open source mesh** | You can verify the code yourself; you can deploy your own node; you can fork if you disagree |
+| **Operator's hedge discipline** | Operator chose to apply same discipline to themselves that they apply to the framework |
+| **Lived-experience grounding** | Operator's own engagement with problems was the starting point; everything else accumulated from that |
+| **Sustainable-pace workflow** | Operator paces engagement to operator's own capacity; framework adapts to operator |
+| **NGO-triage human-in-loop** | Trained human at NGO chooses how to respond to each routed signal |
+| **License-category differentiation** | Each license category is operator-decision about what to offer to whom |
+| **Funding qualification matching** | Operator chooses which funding streams to pursue, which match capacity |
+| **Adjacent-service positioning** | Operator chooses whether to launch adjacent services per capacity + interest |
+
+**Every architectural choice across the 33+ SITEMAP commits
+this session is implementation of starts-with-YOU at its
+respective scale.**
+
+**The Gandhi pattern applied to system design:**
+
+The pattern Gandhi articulated is:
+
+1. **Cannot fix the world top-down** — global problems do
+   not yield to global solutions imposed from outside
+2. **Cannot fix the country top-down** — same dynamic at
+   national scale
+3. **Cannot fix the community top-down** — even community-
+   scale doesn't yield to imposed solutions
+4. **Must start with self** — the only locus of agency that
+   reliably produces change is the individual choosing
+5. **Aggregation through individual choice** — many
+   individuals making compatible choices produces collective
+   change without imposition
+6. **The choice itself is the empowerment** — agency is
+   what changes, not just outcomes
+
+**Applied to system design:**
+
+The framework does not try to fix global content moderation,
+global AI safety, global accessibility, or global truth-vs-
+fabrication problems through top-down solutions imposed on
+everyone. Instead:
+
+- **Builds something any individual can engage with** — the
+  framework is local-first, open source, per-user-controlled
+- **Starts where each user is** — the user's specific
+  cognitive load profile (dyslexia, ADHD, working memory
+  variation, language community), the user's specific
+  context (their jurisdiction, their needs, their
+  capacity)
+- **Lets aggregation through individual choice produce
+  systemic change** — many users choosing truth-coupled-
+  reward systems over fabrication-rewarded systems produces
+  the reward-architecture disruption named in the truth-
+  coupled-reward entry
+- **No central force** — no central authority over content,
+  no central deployment, no central operator-deployment;
+  per-jurisdiction, per-recipient, per-user
+- **The choice itself is the empowerment** — providing
+  per-user filters, per-language adaptation, per-jurisdiction
+  deployment, per-recipient license-category is what
+  empowers users; outcomes follow from empowerment, not
+  the other way round
+
+**Why this is structurally why the framework works:**
+
+The framework's discipline (truth-coupled-reward + judgment-
+neutrality + mesh-architecture + open-source + can/should
++ donation-deployment + per-user-chain-based-learning + voice-
+first-accessibility + lived-experience-grounding + hedge-
+preservation + audience-tier-translation + read-only-
+transparency + chainID-anonymisation + warrant-linkable-
+evidence + EU-AI-Act-aligned-by-construction + per-language-
+filter-extensibility) is **not arbitrary architectural
+choices**. It is the systematic application of starts-with-
+YOU to every layer of how the system operates.
+
+When the operator says "the rest is up to YOU," they are
+naming the framework's role-boundary correctly: framework
+provides architecture; user provides agency; aggregation
+produces outcomes; **no party can be substituted for any
+other party in this chain**.
+
+**The operator's dyslexia acknowledgment as recursive
+coherence:**
+
+Operator's framing: *"not verbatim I am dyslexic, but I
+hope it's accurate in context."*
+
+This is the framework's own discipline applied to the
+operator's statement of the framework's foundational
+philosophy:
+
+- **Operator hedges the paraphrase appropriately** (matches
+  the hedge discipline)
+- **Operator names the cognitive context honestly**
+  (matches the lived-experience-grounding discipline)
+- **Operator asks if the rendering is accurate in context**
+  rather than asserting verbatim status (matches the truth-
+  coupled-reward principle — accuracy is the reward, not
+  fluency of memory)
+- **Operator allows external assessment of the rendering**
+  (matches the recursive-discipline principle — applies
+  framework's discipline to self)
+
+This is **recursive coherence**: the foundational philosophy
+is stated using the same discipline the philosophy generates.
+The framework's principles apply to the operator's articulation
+of the framework's principles. **At every layer, the discipline
+holds.**
+
+**Marketing register implications:**
+
+**Corporate-tier**: *"The framework's foundational principle:
+start with the individual; provide architecture that
+preserves user agency; let aggregation through choice produce
+outcomes. This is structurally why the framework's discipline
+(truth-coupled-reward, mesh-architecture, judgment-neutrality)
+is internally consistent — every layer applies the same
+principle to its own scale."*
+
+**Civil-society-facing**: *"The framework was designed on a
+philosophy widely associated with Gandhi: change begins with
+the individual; build what any person can engage with; let
+many individual choices produce systemic change without
+imposed solutions. The framework's per-user, per-language,
+per-jurisdiction, per-recipient architecture implements this
+philosophy at every layer."*
+
+**User-tier**: *"This system starts with you. We provide the
+architecture; you decide whether to engage; you choose your
+own pace, your own language, your own filters. We don't
+change you; we make it easier for you to be more fully
+yourself. The rest is up to you."*
+
+**Academic / political-philosophy register**: *"The framework
+operationalizes the principle that systemic change is
+properly the aggregate effect of individual choices made
+under conditions that preserve agency, rather than the
+outcome of top-down imposition. Every layer of architectural
+discipline (capability provision without judgment;
+verification without coercion; deployment without push)
+applies this principle at its own scale."*
+
+**Hedge appropriately:**
+
+- DO state: "the framework is designed on a starts-with-the-
+  individual philosophy associated with Gandhi (paraphrased
+  appropriately)"
+- DO state: "every layer of the framework's discipline
+  implements this philosophy at its own scale; the recursive
+  coherence is structural, not accidental"
+- DO state: "starts with you; the rest is up to you"
+  (operator-stated; matches discipline at the marketing-
+  copy layer)
+- DO NOT state: "Gandhi designed AI systems" or any
+  anachronistic attribution
+- DO NOT state: "the only framework based on this philosophy"
+  (other systems use similar individualist-empowerment
+  principles; framework's contribution is the *systematic
+  application* across architecture + discipline + deployment
+  + marketing, not the philosophy itself)
+- DO NOT state: "philosophy verbatim from Gandhi" (operator-
+  hedged appropriately as "not verbatim I am dyslexic";
+  external attribution should match operator's hedge)
+
+**This entry as session closing-anchor:**
+
+This is the eleventh hour of two days of intensive design
+work. The session produced 33+ SITEMAP commits across §5, §6,
+§7 covering architecture, discipline, ethics, regulatory
+positioning, marketing-build, accessibility, deployment
+models, and now philosophical foundation. **Every entry can
+be understood as implementation of "starts with YOU; the
+rest is up to YOU" at its respective scale.**
+
+The operator's closing statement names this explicitly. The
+framework's discipline is internally consistent because it
+all reduces to one principle: agency is preserved at every
+layer; outcomes follow from choices; no party substitutes
+for any other party.
+
+When the framework goes to market, this is what it offers:
+not a solution imposed on users, but architecture that
+empowers users to be more fully themselves under conditions
+that preserve agency. Whether that approach scales is the
+empirical question; the architectural commitment is in
+place.
+
+**Status:** PHILOSOPHICAL-FOUNDATION-ANCHOR entry; names the
+operator-stated Gandhi-philosophy paraphrase as the principle
+every framework layer implements. Twentieth section 6 entry.
+May serve as the citable foundation when external audiences
+ask "what is the framework's underlying philosophy?" — answer
+is: starts with the individual; preserves agency at every
+layer; let aggregation through choice produce outcomes.
+
+**Open thread additions:**
+
+- **Document the philosophical foundation** in standalone
+  reference (`docs/PHILOSOPHICAL_FOUNDATION.md` or similar)
+  — Gandhi attribution with appropriate hedge; framework
+  layer-by-layer mapping; comparison with top-down system
+  design philosophies; civil-society register version
+- **Operator-readable rationale for external citation** —
+  when this principle is cited externally, operator should
+  articulate in own voice with own hedge (matching the
+  recursive-coherence pattern this entry names); the
+  marketing register versions in this entry are starting
+  points
+- **Coordinate with §6 lived-experience-grounding entry** —
+  lived experience starts with the operator's own life;
+  framework grew from operator-engagement with operator's
+  own problems first; aggregation extended from there to
+  broader applications
+- **Coordinate with §6 marketing-position entry** — "starts
+  with YOU; rest is up to YOU" is the most concise version
+  of "addressed not solved + lived-experience grounded +
+  enabling not selling"; can serve as compressed marketing
+  position for short forms (taglines, summaries, social
+  media)
+- **Recursive-coherence as quality signal** — the framework's
+  discipline applies to its own articulation; this is itself
+  a quality signal for serious audiences; documenting this
+  pattern (philosophy → architecture → discipline → marketing
+  → operator-narrative all consistent) is worth doing
+  explicitly for academic / standards-body audiences
+- **Session-closing anchor** — this entry may serve as the
+  natural closing-anchor for the May 2026 design session;
+  future sessions can append further entries but this
+  philosophical-foundation entry anchors the whole
+
 ### (Future entries appended here as they are noticed)
 
 ---
