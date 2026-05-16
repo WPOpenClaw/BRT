@@ -4,11 +4,15 @@
 # Last updated: 2026-05-16
 #
 # If you have found a security issue affecting nullapi.ai or its
-# infrastructure, please contact us via the channels below before
+# infrastructure, please contact us via the form below before
 # public disclosure. We support coordinated disclosure and will
 # work with researchers on reasonable timelines.
+#
+# Contact is form-based by design: the form routes server-side to
+# our security team without exposing a harvestable email address.
+# If you require an alternative channel (PGP, Signal, etc.), please
+# use the form to request one.
 
-Contact: mailto:security@nullapi.ai
 Contact: https://nullapi.ai/security/report
 Expires: 2027-05-16T00:00:00Z
 Canonical: https://nullapi.ai/.well-known/security.txt
