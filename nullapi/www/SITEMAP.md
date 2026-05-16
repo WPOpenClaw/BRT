@@ -1462,6 +1462,279 @@ the HOW for translation work in the eventual site-build.
   hedge-preservation rules per audience-register category.
   Open thread for marketing-build pre-work.
 
+### 2026-05-16 (corporate-tier vocabulary anchor + audience-tier subdomain architecture + read-only transparency infrastructure)
+
+Framework operator made four interlocking architectural
+decisions about how the framework's design discipline reaches
+external audiences:
+
+1. **International-law / regulatory-affairs vocabulary** as
+   the corporate-tier anchor (instruments, sovereign
+   authority, compliance gates, validation pathways).
+2. **"Don't go full UN"** balance principle — precise
+   technical vocabulary mapped to real concepts; avoid
+   vocabulary that is elaborate without function.
+3. **Audience-tier subdomain architecture** — corporate-
+   tier on `nullapi.ai` / `badapi.org`; user-tier on
+   `drift.nullapi.ai`; per-agent specialty on
+   `<agent>.nullapi.ai`.
+4. **Read-only real-time progress trackers + changelogs**
+   in About sections of each site as transparency
+   infrastructure.
+
+**Decision 1 — International-law vocabulary as corporate
+anchor:**
+
+Operator framing: "if we are to anchor in international
+law, NGOs, EU AI Act, our prose and marketing, corporate
+identity must match their wording — instruments, sovereign
+authority, compliance gates, etc."
+
+These are not decorative terms; they are precise technical
+vocabulary from international law, regulatory affairs, and
+standards bodies, with concrete real-world referents:
+
+| Vocabulary term | Real-world referent |
+|---|---|
+| **Instruments** | Treaties, conventions, regulatory frameworks, statutory instruments — the legal documents recipient jurisdictions operate under |
+| **Sovereign authority** | Jurisdictional autonomy of recipient state / agency / organization; recognition that deployment decisions belong to the recipient, not the framework operator |
+| **Compliance gates** | Regulatory checkpoints, ethics review stages, validation pathways that gate deployment — actual structures in regulated industries |
+| **Validation pathways** | Specific regulatory / standards / certification routes a recipient must complete before deployment in their jurisdiction |
+| **Deployment frameworks** | Recipient-side operational structures for moving from license to production use |
+| **Recipient context** | The specific operational + regulatory + cultural environment in which a recipient deploys |
+| **Per jurisdiction** | Recognition that legal / regulatory / cultural variation requires per-jurisdiction adaptation |
+| **Within their own instruments** | Recipients deploy under their existing legal frameworks; framework adapts to theirs, not vice versa |
+
+These map directly to the framework's existing positions
+(donation deployment + can/should + license-category
+differentiation + federation architecture). The vocabulary
+makes the architecture readable to corporate / governmental
+/ multilateral audiences as **structurally serious**, not
+as marketing-only.
+
+**Decision 2 — The "don't go full UN" balance:**
+
+Operator-stated discipline: "the UN is full on nonsensical
+wording — we do not want to go that far."
+
+This names a real failure mode: corporate / international /
+multilateral writing can degenerate into vocabulary-for-
+vocabulary's-sake, where every sentence is six clauses of
+nesting and meaning disappears. Examples of UN-style
+nonsense to avoid:
+
+- "Synergies between stakeholders across diverse ecosystems"
+  → means nothing
+- "Leveraging cross-sectoral platforms to operationalize
+  best practices" → means nothing
+- "Multi-stakeholder governance frameworks for adaptive
+  capacity building" → means nothing
+- "Holistic approaches to sustainable development through
+  integrated solutions" → means nothing
+
+The translation pattern's discipline:
+
+- **Use precise technical vocabulary that maps to real
+  concepts** ("instruments" = treaties / conventions /
+  statutory instruments; "compliance gates" = regulatory
+  checkpoints; "validation pathways" = certification routes)
+- **Avoid vocabulary that is elaborate without function**
+  (synergies, leveraging, ecosystems-as-cliché, holistic-
+  as-handwave, "best practices" without specifying which)
+- **Meaning-density is the test**: every clause should
+  encode information that materially affects how a serious
+  reader understands the claim
+
+The line between "international-professional register" and
+"UN-style nonsense" is **meaning density**, not formality.
+
+**Decision 3 — Audience-tier subdomain architecture:**
+
+The framework's deployment touches three distinct audience
+tiers with different vocabulary expectations + different
+voice + different content focus. Subdomain architecture
+prevents register-mismatch:
+
+| Audience tier | Vocabulary register | Subdomain | Voice |
+|---|---|---|---|
+| **Corporate-tier**: sovereigns, MNCs, international institutions, regulatory bodies, standards bodies, NGO governance | International-law / regulatory-affairs vocabulary | `nullapi.ai`, `badapi.org` | Corporate-professional; treaty-language register |
+| **User-tier**: individuals, dyslexic users, accessibility-priority users, real-world end users | Drift brand voice — accessible, multi-modal, honest-direct | `drift.nullapi.ai` (possibly `drift.badapi.org`) | Per `docs/DRIFT_BRAND_VOICE.md` — operator-direct, accessible, multi-modal |
+| **Agent-tier**: per-agent specialty surface | Each agent's specific voice / persona | `mandela.nullapi.ai`, `justincase.nullapi.ai`, `teresagreen.nullapi.ai`, `scribe.nullapi.ai`, `maxpower.nullapi.ai`, `edison.nullapi.ai`, `solace.nullapi.ai` | Per-agent — Scribe is gritty NYC journalist; Mandela is security/authority register; etc. (per `docs/AGENT_ROSTER.md`) |
+
+Subdomain count (planning):
+
+- Main corporate: `nullapi.ai`, `badapi.org` (2)
+- User-tier: `drift.nullapi.ai` (possibly `drift.badapi.org`) (1–2)
+- Per-agent: 7 named agents = 7 subdomains
+- **Total**: ~10 subdomains in the production architecture
+
+The subdomain architecture means **no register-mismatch
+problem**:
+
+- A government regulator visiting `nullapi.ai` does not
+  see consumer-friendly Drift voice; they see corporate-
+  professional treaty-vocabulary register matching their
+  reading expectations
+- A dyslexic user visiting `drift.nullapi.ai` does not see
+  UN-treaty vocabulary; they see Drift's accessible,
+  voice-first, multi-modal interface
+- An agent-specialty user (someone wanting Teresa Green's
+  psychology angle, or Mandela's security architecture)
+  gets that specific agent's voice on their dedicated
+  subdomain — appropriate to that agent's specialty
+
+**Implications for §1 page-tree** (the initial filing did
+not account for subdomain architecture):
+
+The original §1 page-tree planning for `nullapi.ai` and
+`badapi.org` was for the corporate-tier sites. The
+subdomain architecture EXPANDS the site count without
+invalidating the original page-tree:
+
+- `nullapi.ai` page-tree (§1) — corporate-tier; remains
+  as planned
+- `badapi.org` page-tree (§1) — corporate-tier; remains
+  as planned
+- `drift.nullapi.ai` — separate page-tree to be planned
+  (user-tier; Drift brand voice; voice-first multi-modal)
+- 7 agent subdomains — each gets its own page-tree to be
+  planned (per-agent voice + specialty content)
+
+The original §1 stays valid for the corporate-tier sites;
+new page-tree planning is required for the user-tier and
+agent-tier subdomains. Open thread.
+
+**Decision 4 — Read-only real-time progress trackers +
+changelogs:**
+
+Each site's About section gets a **live transparency
+infrastructure** that displays the framework's current
+discipline state — read-only (no edit, no comment, no
+submission accepted from visitors).
+
+Content displayed:
+
+- **Recent SITEMAP commits** with hedge-clean / three-gate-
+  verified status markers
+- **Gap script test status** — current pass count out of
+  total (2800+ verified tests per CLAUDE.md)
+- **Three-gate scanner status** — live pass / fail on the
+  current state (engagement-tone scanner, hedge scanner,
+  symbolic integrity scanner)
+- **Solace chain anchors** — tamper-evident verification
+  status; latest anchor hash
+- **Open thread status** — what is still in progress;
+  what has been resolved; what is waiting on validation
+- **Per-component release posture** — current status of
+  each component (research-only / NGO-triage / donation /
+  etc.)
+- **Recent operator-decisions** (for can/should principle
+  decisions per category) — with appropriate redaction
+  for confidential donor / partner / recipient information
+
+The transparency infrastructure makes the framework's
+discipline **visible from the outside**:
+
+- A visiting regulator sees: "the framework's claims are
+  gate-verified; here is the current state"
+- A partner organization sees: "the deployment posture per
+  category is documented; here is where it stands today"
+- An academic researcher sees: "the design choices are
+  traceable to specific commits in the iterative-additions
+  log; here is the audit trail"
+- A user-tier visitor sees: "the framework reports its own
+  state; nothing is hidden behind marketing"
+
+**The transparency infrastructure IS the marketing
+infrastructure** — the SITEMAP record made publicly
+queryable, but read-only and curated, not the full raw
+internal record exposed verbatim.
+
+**Curation for public-facing transparency** (open thread):
+
+The full SITEMAP record contains operator-personal context
+(dyslexia, burnout, partner Bryony, specific lived-
+experience examples) that needs operator-decision per the
+attribution-posture open thread from the marketing-position
+entry. The public-facing progress tracker should display:
+
+- **Always**: technical state (test counts, gate status,
+  release posture per component)
+- **Operator-discretion**: lived-experience attribution
+  (full / partial / anonymous per category per page per
+  audience)
+- **Operator-redacted**: confidential donor / partner /
+  recipient information (NGO partnership details before
+  partner permission to publish, etc.)
+- **Cross-jurisdiction-aware**: some operator-decisions
+  may need to be visible only to specific audiences (e.g.,
+  a regulator under one jurisdiction may need access to
+  details a general public audience does not)
+
+**Connection to existing §6 entries:**
+
+- §6 marketing-position entry — provides the WHAT (lived-
+  experience grounded; addressed not solved)
+- §6 translation-pattern entry — provides the HOW for
+  register translation (internal honest-hedge → corporate-
+  professional)
+- §6 this entry — provides the WHERE (subdomain
+  architecture per audience-tier) and the EVIDENCE
+  INFRASTRUCTURE (read-only transparency)
+
+Three entries together comprise the marketing-build
+discipline: WHAT to say, HOW to say it, WHERE to say it
+to whom, and HOW TO PROVE IT live on the site.
+
+**Status:** ARCHITECTURE entry; defines corporate-tier
+vocabulary anchor + don't-go-full-UN balance + audience-
+tier subdomain architecture + read-only transparency
+infrastructure. Tenth section 6 entry. May require §1
+page-tree expansion when build phase begins (new page-
+trees needed for `drift.nullapi.ai` and per-agent
+subdomains).
+
+**Open thread additions:**
+
+- **Page-tree planning** for `drift.nullapi.ai` (user-
+  tier; Drift brand voice; voice-first multi-modal;
+  per `docs/DRIFT_BRAND_VOICE.md`)
+- **Page-tree planning** for each of the 7 agent
+  subdomains (per `docs/AGENT_ROSTER.md`); each agent's
+  subdomain reflects that agent's specific voice and
+  specialty
+- **Transparency infrastructure technical spec** — how
+  the read-only progress tracker actually pulls data from
+  SITEMAP commits + gap-script test runs + scanner status
+  + solace chain. Static-HTML + periodic-update? Server-
+  side rendering with cache? Open thread for technical
+  implementation when build phase begins.
+- **Curation rules for public-facing transparency** —
+  formal criteria for what gets displayed always vs.
+  operator-discretion vs. redacted; aligned with
+  attribution-posture decisions from marketing-position
+  entry
+- **Cross-subdomain visual + brand consistency** — each
+  audience-tier has its own voice, but visual identity
+  should signal "same framework, different audience" —
+  shared design language without register-mismatch on
+  vocabulary
+- **Sovereign-authority navigation** — corporate-tier
+  visitors from specific jurisdictions may need
+  jurisdiction-specific pages (UK-specific deployment
+  conditions; EU-specific compliance pathways; US-
+  specific regulatory references); page-tree expansion
+  to support this without forcing one-size-fits-all
+- **Coordinate with §6 translation-pattern entry** — the
+  audience-register mapping table from that entry directly
+  informs which subdomain uses which vocabulary; the two
+  entries together define the complete register-to-
+  subdomain mapping
+- **Coordinate with §1 corporate-tier page-tree** — the
+  original page-tree planning remains valid for
+  corporate-tier sites; reaffirm or refine at build-phase
+  start
+
 ### (Future entries appended here as they are noticed)
 
 ---
