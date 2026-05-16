@@ -5562,6 +5562,193 @@ specific implementation). Twenty-fifth section 6 entry.
   becoming explicit; warrants its own discipline-anchor in
   future framework documentation
 
+### 2026-05-16 ("say without saying" — psychology-science-informed gate UX; Cloudflare-agent-gate comparison; structural friction over explicit instruction)
+
+Framework operator named the load-bearing UX principle behind
+the 30-second countdown + explicit-consent gate already
+documented in `DRIFT_BOUNDED_TOKEN_ECONOMY.md` §2a.3:
+**"say without saying."**
+
+Operator-stated framing:
+
+> "Yes — the gate on Cloudflare's agent is good. Ours uses
+> psychology science to say without saying it to the user:
+> 'here is space to calm TF down.'"
+
+This entry follows the recursive-discipline lesson from the
+prior correction entry (`4fdab12`) — checking existing docs
+first. The 30-second countdown's psychological calibration is
+already documented:
+
+> *"The countdown is not a punishment. It is temporal friction
+> calibrated to the cognitive cycle of impulse.*
+> *0-10 seconds: the user is still in the emotional reaction
+> state; the limbic system is in charge; the rant feels
+> justified.*
+> *10-30 seconds: enough time for the prefrontal cortex to
+> come online; the user re-reads their own words; the
+> emotional charge subsides; they start considering whether
+> this is who they want to be.*
+> *At 30 seconds: the POST button activates. The user can
+> still post."*
+> — `docs/DRIFT_BOUNDED_TOKEN_ECONOMY.md` §2a.3
+
+This entry adds the **"say without saying" framing** as the
+named UX principle the existing doc operationalizes, plus the
+Cloudflare-agent-gate comparison as positive reference for
+similar discipline at a different layer.
+
+**"Say without saying" — the principle in operational form:**
+
+| What explicit-instruction approaches do | What the framework's gate does |
+|---|---|
+| "You're being aggressive — calm down" (patronizing; activates reactance) | 30-second countdown; no emotional language |
+| "Rethink this post" (Twitter-style explicit prompt) | Post displayed back (forced self-reflection without instruction) |
+| "This content may violate our policies" (judgmental) | Visible cost + reputation impact (factual, not judgmental) |
+| "Take a moment" (still telling user what to do) | Just gives the moment; lets user use it however they want |
+| System diagnoses emotional state | System provides structural space; user diagnoses themselves if they choose |
+| Tells user what they "should" do | Surfaces consequences; user decides what they should do |
+
+**The Cloudflare comparison — positive reference for similar
+discipline at a different layer:**
+
+Cloudflare's agent / challenge gates (bot detection, proof-
+of-personhood, CAPTCHA-style verification) operate by the same
+"structural friction over explicit accusation" principle:
+
+| Mechanism | Cloudflare gate | Framework gate |
+|---|---|---|
+| **What it doesn't say** | "We think you might be a bot" | "You're being aggressive / harmful" |
+| **What it does** | Friction that bots fail at and humans complete easily | Friction calibrated to limbic / prefrontal cycle that impulse posts fail at and intentional posts complete |
+| **Discipline** | Friction speaks for itself; system doesn't lecture | Friction speaks for itself; system doesn't lecture |
+| **Layer of operation** | Bot detection / proof-of-personhood (machine vs human distinction) | Impulse management / cognitive-cycle calibration (emotional state distinction) |
+
+Different mechanisms, same discipline. The Cloudflare gate
+is operator-named as **good** — a positive reference for
+"structural friction without explicit accusation" done well at
+a different layer. The framework's gate applies the same
+discipline at the impulse-management layer.
+
+**The psychology science the gate operationalizes** (not
+BRT-specific; general established psychology):
+
+| Principle | What it says | How the gate uses it |
+|---|---|---|
+| **Psychological reactance** (Brehm 1966 and substantial replication) | When told to do something (especially something emotionally loaded), people often do the opposite. "Calm down" can escalate. | The gate avoids the trigger by not telling. No "calm down" / "rethink" / "be careful" instructions. |
+| **Limbic / prefrontal timing** | Amygdala-driven emotional response is immediate (sub-second); prefrontal-cortex regulation takes 10-30+ seconds to engage in many emotional contexts. | The 30-second countdown is calibrated to that timing window. |
+| **Self-determination theory** (Deci & Ryan) | Autonomous regulation produces better outcomes than imposed regulation. | User remains agent of own choice; framework provides space, user uses it or doesn't. |
+| **Forced self-reflection via own-words mirror** | Displaying user's post back to them activates self-recognition. | Post displayed back as the audience would read it — without instruction, just rendering. |
+
+The science is established; the framework's contribution is
+operationalizing it at the post-button-press interaction
+layer with no explicit emotional-state framing.
+
+**How this implements the framework's broader principles at
+the impulse-management UX layer:**
+
+| Framework principle | How the gate implements it |
+|---|---|
+| **Judgment-neutrality** ("we do not judge anything other than truth itself") | System doesn't judge user's emotional state; provides space; user makes the call |
+| **Starts-with-YOU** | User remains agent of own choice; framework provides conditions; user uses or doesn't |
+| **Mesh-not-platform** | No editorial judgment about content; structural friction without lecture |
+| **Can/should principle** | User CAN post; SHOULD they? framework doesn't pre-decide; user decides during the 30 seconds |
+| **Truth-coupled-reward** | Reward signal (post-without-friction) couples to truth-coupled output; fabrication-aligned escalation costs more |
+| **Hedge preservation** | Warnings hedged ("post is classified X; may have consequences"); never assertive about user state |
+
+**The recursive coherence**: the discipline operates at the
+impulse-management UX layer with the same character as every
+other layer. **Say-without-saying is judgment-neutrality at
+the millisecond timescale of post-button interaction.**
+
+**Marketing register implications:**
+
+The "say without saying" framing matters for marketing copy
+about the gate specifically:
+
+- DO state: "the gate is psychology-informed; doesn't instruct
+  users emotionally; provides structural space calibrated to
+  the cognitive cycle of impulse"
+- DO state: "calibration is based on established psychology
+  (reactance, limbic / prefrontal timing, self-determination,
+  self-reflection); not BRT-specific science but BRT-
+  operationalized at the post-button interaction layer"
+- DO state: "similar discipline to Cloudflare's agent / bot-
+  detection gates — friction over explicit accusation, at a
+  different layer of system operation"
+- DO NOT state: "the gate calms users down" (this would be
+  the framework saying the thing it specifically doesn't
+  say; user-tier copy should be about the user's choice,
+  not the system's effect on them)
+- DO NOT state: "users will think more clearly" (overclaim;
+  some will, some won't; the gate provides space, not
+  guaranteed outcome)
+- DO NOT state: "the gate cures aggression" (overclaim; gate
+  applies friction; aggression as a phenomenon has many
+  causes the gate doesn't address)
+- DO state operator-honest: "the gate operationalizes
+  established psychology at the post-button layer; effective
+  reduction of impulse-driven posting is empirical question
+  to be tested in deployment; calibration parameters
+  (30-second countdown, classification thresholds) may
+  require tuning per recipient context"
+
+**Hedge appropriately:**
+
+The psychology-science claims should be tied to specific
+established research where possible:
+
+- Reactance: Brehm 1966; many replications; standard social
+  psychology
+- Limbic / prefrontal timing: well-documented in cognitive
+  neuroscience (e.g., Davidson & Begley *The Emotional Life
+  of Your Brain*; many others)
+- Self-determination theory: Deci & Ryan, extensive
+  literature
+- Self-reflection via mirror: forced-self-confrontation
+  research (Duval & Wicklund 1972; many extensions)
+
+The framework cites these standard sources; doesn't claim to
+have invented the psychology; claims operational application
+at the post-button layer.
+
+**Status:** UX-PRINCIPLE-REFINEMENT entry; names "say without
+saying" as load-bearing UX principle behind the 30-second
+countdown + explicit-consent gate documented in
+`DRIFT_BOUNDED_TOKEN_ECONOMY.md` §2a.3; references Cloudflare-
+agent-gate comparison as positive reference for similar
+discipline at different layer; documents the established
+psychology science the gate operationalizes; connects to
+broader framework principles at impulse-management UX layer.
+Twenty-sixth section 6 entry.
+
+**Open thread additions:**
+
+- **Coordinate with `DRIFT_BOUNDED_TOKEN_ECONOMY.md` §2a.3** —
+  this entry references the existing doc as authoritative;
+  if the existing doc benefits from naming the "say without
+  saying" principle explicitly, that's an operator-decision
+  to update the existing doc
+- **Coordinate with Cloudflare engagement** — if framework
+  ever engages with Cloudflare directly (technical reference,
+  partnership conversation), the positive-reference framing
+  for their gate-discipline is operator-stated and
+  appropriate
+- **Psychology research citation discipline** — when this
+  principle surfaces in external marketing materials, citations
+  to established psychology research (Brehm, Deci & Ryan,
+  Duval & Wicklund) should be precise; framework operationalizes
+  established research, doesn't claim novel psychology
+- **Per-recipient gate calibration** — the 30-second countdown
+  and classification thresholds may need tuning per recipient
+  deployment context; the psychology principle is universal;
+  the specific parameters may not be; recipient-paced
+  calibration per deployment
+- **Coordinate with §7 NGO-triage entry** — the same "say
+  without saying" principle could apply at the triage layer
+  (human-NGO-worker contact with flagged users); contact
+  shouldn't be patronizing; structural friction over explicit
+  emotional accusation; open thread for triage-contact UX
+
 ### (Future entries appended here as they are noticed)
 
 ---
