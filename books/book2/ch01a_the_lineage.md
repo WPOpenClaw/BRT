@@ -453,7 +453,155 @@ but is going to the wrong place*. The player may not notice the
 failure; the NPC will eventually arrive. The shadow null is no
 longer drawn on screen; it is implicit in the graph topology.
 
-### §1a.1.6  FEAR (Monolith, 2005): Goal-Oriented Action Planning
+### §1a.1.6  World of Warcraft (Blizzard, 2004): the time-dimension shadow null
+
+Every entry in this lineage so far has located the shadow null in
+**space**. Pac-Man's ghost-house is a drawn region. A\*'s
+disconnected NavMesh components are unreachable areas. FEAR's
+unreachable goal states are an abstract spatial graph. Half-Life's
+multi-agent flanking failures are geometry the squad cannot
+co-occupy. The visibility-of-the-shadow conversation through the
+chapter has been entirely about *where the AI can't go*.
+
+World of Warcraft (closed beta mid-2004, US launch
+2004-11-23, EU 2005-02-11; subscriber base over eleven million by
+2008) introduced a deployed shadow null in the **time dimension**.
+The AI's internal state could persist past the user's verification
+horizon — the player could leave the encounter physically, run
+across continents, log out, log back in — and the AI's hostile
+state would still be active. The visibility property the entire
+deployed lineage had relied on (the player can *see* where the
+AI's limit is) breaks for the first time on a mass-user scale.
+
+**The technical mechanism.** Default mob AI in WoW combined a
+small FSM (passive → suspicious → combat) with server-side
+A\*-variant pathfinding and a per-mob-class ability rotation.
+The novel piece for this chapter is **aggro persistence** — how
+the mob's combat state was retained when the player moved away.
+Each mob had an **aggro radius** (the distance at which the FSM
+ticked from passive to suspicious) and a **leash range** (the
+distance from spawn beyond which the mob would *reset*: return
+to spawn, drop combat state, fully regenerate health). Players
+learned to "kite to the leash" — pull a mob to the boundary, then
+break off — as a standard manoeuvre. The leash boundary is a
+conventional spatial shadow null: the region the mob cannot
+operate in, visible after a few empirical tests.
+
+**In closed beta and through early Vanilla, the leash was much
+weaker or absent.** The phenomenon the operator remembers, and
+that the WoW beta community widely reported: certain mobs would
+pursue across the entire continent. A player who fled across a
+zone boundary, returned to a city, dismounted, sat down, logged
+out, and logged back in later might still find the mob's
+hostile state active and the encounter resumable. The shadow
+null was no longer *the region the mob cannot reach*, because
+there was no such region in the relevant beta build; it was
+**the persistence of the mob's combat state in the player's
+absence**. The user's mental model was *I escaped; the encounter
+is over*. The system's actual state was *the encounter remains
+open until something the user cannot observe causes it to
+close*.
+
+This is the deployed lineage's first mass-user encounter with a
+**time-dimension shadow null**. The spatial shadow nulls of
+Pac-Man, A\*, FEAR are visible by inspection — the player can see
+the bounded region from outside. The time-dimension shadow null
+is invisible by construction — the player cannot watch the
+persistence, only experience its consequences when the AI
+re-engages.
+
+**Blizzard toned this down across early 1.x patches** for the
+open-world content. Leash ranges were tightened; combat-state
+timeouts were introduced; the "chase across continents" behaviour
+was largely engineered out of casual zones by mid-2005. The
+**open-world example** the chapter cites is **Stitches the
+Patchwerk Abomination** — the patrolling elite that wandered
+the Duskwood road, encountered low-level players in adjacent
+zones, and produced the canonical lower-level-zone-wipe
+phenomenon. Stitches survived past the leash tightening because
+his patrol path was a design feature, not an aggro-persistence
+artefact; he wandered intentionally and caught players who didn't
+know to clear the road.
+
+**But the time-dimension shadow null survived as a deliberate
+design tool in high-end raid instances.** Vanilla 40-player raid
+bosses — Onyxia in Dustwallow Marsh, Ragnaros at the end of
+Molten Core, C'Thun in the Temple of Ahn'Qiraj, the late-Vanilla
+Naxxramas encounters — had **absent or near-absent leashes within
+the encounter**. Once the raid engaged the boss, the boss did not
+reset until either the raid killed it or the raid wiped
+completely. "Kite to the leash and recover" was not an available
+escape route. The encounter had two terminal states: kill or
+wipe. This was the difficulty identity of Vanilla raiding, and
+the design layer kept the mechanic *because it produced the
+property the design layer wanted* — encounters with no exit,
+where the only resolutions were the resolutions the encounter
+was designed around.
+
+This is the deployed lineage's first clear case of a shadow null
+being **kept deliberately as a design feature** in some
+deployment contexts while being removed from others. The design
+layer had become aware of the property and decided about it
+contextually. Open-world casual content got the time-dimension
+shadow null removed; high-end coordinated content got it kept.
+The same mechanic was unsafe in one surface and load-bearing in
+another.
+
+**The leash terminology.** *Leash*, *leash range*, *reset*,
+*evade*, *de-aggro*, *aggro radius*, *aggro table*, *threat list*
+— these terms entered the field via WoW and spread from MMO
+design into the broader game-AI vocabulary. Modern Unity and
+Unreal middleware still uses *leash* as a first-class concept in
+persistent-NPC design. The vocabulary itself is a deployment-
+lineage artefact: when the time-dimension shadow null became a
+practical problem at scale, the deployed lineage needed names
+for it, and those names are now permanent.
+
+**Where the visibility lives in WoW.** The shadow null's
+visibility in WoW is **dynamic, social, and out-of-band**.
+Players learned mob behaviour by playing, by talking to other
+players, by reading guides on Thottbot and Allakhazam, by
+posting wipes to the forums. The visibility was not in the
+game's render; it was in the **collective practice of the
+playerbase across deployment time**. Speedrunners learned spatial
+shadow nulls by exhaustive solo play; raid leaders learned
+time-dimension shadow nulls by coordinating forty people across
+dozens of attempts and aggregating the observations.
+
+This is structurally what the modern AI-safety community has
+been doing with frontier LLMs since GPT-3: discovering the
+behaviour of a deployed system through coordinated multi-user
+probing, posting findings, building a collective map of the
+system's limits. The community-driven visibility pattern that
+emerged in WoW raid forums is the deployed lineage's first
+prototype of the **red-team / responsible-disclosure** culture
+that LLM alignment work has been building since 2022. Same
+shape; different surface.
+
+**The modern LLM analogue.** Session persistence, long-context
+behaviour, system-prompt memory, cross-session retention, and
+the various forms of agentic-tool state in 2024-era systems
+produce a time-dimension shadow null with WoW's exact shape:
+the user thinks the conversation has the state the visible chat
+history reflects; the system has additional persisted state the
+user cannot directly inspect. The "the model is holding context
+I don't think it's holding" failure mode is WoW's "the mob is
+still aggro'd even though I'm in another zone" mode in a
+different surface. The lineage learned this in 2004 with a
+contained social cost (a raid wipes, the player respawns at the
+graveyard). The LLM deployment community is learning it now with
+consequences that scale with the deployment surface.
+
+**The lineage moment WoW marks** is therefore not "AI got more
+capable" — it is **the shadow null acquired a second dimension**.
+Through 1980-2003 the shadow null was a spatial object. After
+2004, the deployed lineage had to track shadow nulls in both
+space and time, and the visibility property of the shadow had
+to be evaluated separately for each. The transformer LLM
+endpoint (§1a.1.10) inherits both dimensions and pushes the
+visibility of each toward zero.
+
+### §1a.1.7  FEAR (Monolith, 2005): Goal-Oriented Action Planning
 
 *F.E.A.R.* (Monolith Productions, 2005) is the canonical
 "smart AI" moment in the deployed lineage. The replica soldiers
@@ -509,7 +657,7 @@ is, in hindsight, an early form of the **chain-of-thought**
 prompting later used to make LLM reasoning more visible. FEAR
 was doing it twenty years earlier, by hand, in voice acting.
 
-### §1a.1.7  Halo and the Call of Duty era (2001-2013)
+### §1a.1.8  Halo and the Call of Duty era (2001-2013)
 
 Bungie's *Halo* (2001) and the Infinity Ward / Treyarch *Call
 of Duty* series (2003 onwards, with the modern-warfare reboot
@@ -554,7 +702,7 @@ empirically — the COD speedrunning community in particular has
 extensive documentation of AI edge cases — but the default
 player did not surface it.
 
-### §1a.1.8  Alien: Isolation (Creative Assembly, 2014): the xenomorph
+### §1a.1.9  Alien: Isolation (Creative Assembly, 2014): the xenomorph
 
 A late and unusual deployment: *Alien: Isolation* (2014) gave
 the player a single adversary, the xenomorph, with a two-tier
@@ -594,7 +742,7 @@ to them* — is the same phenomenology GPT-class users report
 about ChatGPT's session memory. Same recognition. Different
 substrate.
 
-### §1a.1.9  Transformer LLMs and the disappearance of the shadow
+### §1a.1.10  Transformer LLMs and the disappearance of the shadow
 
 By 2017, the transformer architecture (Vaswani et al., *Attention
 Is All You Need*) had been published. By 2018, GPT and BERT
@@ -636,14 +784,15 @@ This is the deployed lineage's endpoint, as of writing. The
 chapter does not argue this endpoint was inevitable. It argues
 the trajectory was visible from earlier in the lineage —
 visibility dropped a step at each transition from Pac-Man to
-Goldeneye, from Goldeneye to Half-Life, from Half-Life to FEAR,
+Goldeneye, from Goldeneye to Half-Life, from Half-Life to WoW
+(where it also gained a second dimension), from WoW to FEAR,
 from FEAR to behaviour-tree-COD, from behaviour-tree-COD to
 transformer — and that nothing in the trajectory required the
 endpoint to be invisible. The endpoint is invisible because no
 architectural decision was made to keep it visible. The bmax
 proposal in Chapter 1 is one such decision, made retroactively.
 
-### §1a.1.10  Summary of the deployed lineage
+### §1a.1.11  Summary of the deployed lineage
 
 A compressed view of the section:
 
@@ -654,6 +803,7 @@ A compressed view of the section:
 | Goldeneye 007 alertness | 1997 | FSM + detection cones | Cone complement + patrol off-route | High (explorable by player) |
 | Half-Life Marines | 1998 | FSM + squad coord | Multi-agent flanking failures | Conditional on player probing |
 | A\* / NavMesh | mid-1990s-2010s | Graph search | Disconnected NavMesh components | Medium (stuck NPCs) |
+| WoW aggro persistence | 2004 (beta + Vanilla raids) | FSM + leash range + persistent combat state | **Time dimension** — encounter state past user's verification horizon | Out-of-band (collective player practice) |
 | FEAR GOAP | 2005 | State-space planning | Unreachable goal states | Medium (narrated via voice-over) |
 | Halo / COD behaviour trees | 2001-2013 | BT + scripted sets | Action leaves not in the tree | Low (requires exhaustive play) |
 | Alien: Isolation director | 2014 | BT + adaptive director | Unsearched local regions | Dynamic (changes through session) |

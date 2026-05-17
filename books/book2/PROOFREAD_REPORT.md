@@ -1,6 +1,6 @@
 # Book Proofread Sanity Check Report
 
-**Generated:** 2026-05-17T13:21:40+00:00
+**Generated:** 2026-05-17T14:16:24+00:00
 
 **Books scanned:**
 
@@ -13,9 +13,9 @@
 | Level | Count |
 |---|---|
 | FAIL | 0 |
-| WARN | 79 |
+| WARN | 80 |
 | INFO | 12 |
-| **Total** | **91** |
+| **Total** | **92** |
 
 ## Section A — Cross-references (Chapter X §Y)
 
@@ -73,15 +73,16 @@ _No findings._
 
 ## Section F — Hedge scan (books/ override — final pass)
 
-**Status:** ! WARN  (45 findings)
+**Status:** ! WARN  (46 findings)
 
 | Level | File | Line | Issue |
 |---|---|---|---|
 | WARN | `books/book2/ch01_the_activation.md` | 146 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book2/ch01_the_activation.md` | 211 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
-| WARN | `books/book2/ch01a_the_lineage.md` | 1102 | 'perhaps' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
-| WARN | `books/book2/ch01a_the_lineage.md` | 1266 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
-| WARN | `books/book2/ch01a_the_lineage.md` | 1290 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book2/ch01a_the_lineage.md` | 495 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book2/ch01a_the_lineage.md` | 1252 | 'perhaps' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book2/ch01a_the_lineage.md` | 1416 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book2/ch01a_the_lineage.md` | 1440 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book2/ch03_the_safety_filter.md` | 109 | speculation language in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book2/ch04_the_firewall.md` | 452 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book2/ch05_the_hardware.md` | 3 | speculation language in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
@@ -138,7 +139,7 @@ _No findings._
 | INFO | `books/book2/ch01_the_activation.md` | 20 | Historical claim for review: 2025 — STOE |
 | INFO | `books/book2/ch01_the_activation.md` | 45 | Historical claim for review: 2026 — Five |
 | INFO | `books/book2/ch01a_the_lineage.md` | 387 | Historical claim for review: 1968 — Stanford Research Institute |
-| INFO | `books/book2/ch01a_the_lineage.md` | 882 | Historical claim for review: 2024 — GPT |
+| INFO | `books/book2/ch01a_the_lineage.md` | 1032 | Historical claim for review: 2024 — GPT |
 | INFO | `books/book2/ch02_the_hallucination.md` | 530 | Historical claim for review: 2023 — Labb |
 | INFO | `books/book2/ch02_the_hallucination.md` | 587 | Historical claim for review: 2026 — DESI DR |
 | INFO | `books/book2/ch02_the_hallucination.md` | 679 | Historical claim for review: 2026 — JWST |
@@ -157,7 +158,7 @@ _No findings._
 | WARN | `books/book2/ch01_the_activation.md` | 20 | UNKNOWN cite candidate 'STOE 2025' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 | WARN | `books/book2/ch01_the_activation.md` | 45 | UNKNOWN cite candidate 'Five 2026' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 | WARN | `books/book2/ch01a_the_lineage.md` | 387 | UNKNOWN cite candidate 'Stanford Research Institute 1968' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
-| WARN | `books/book2/ch01a_the_lineage.md` | 882 | UNKNOWN cite candidate 'GPT 2024' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
+| WARN | `books/book2/ch01a_the_lineage.md` | 1032 | UNKNOWN cite candidate 'GPT 2024' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 | WARN | `books/book2/ch02_the_hallucination.md` | 530 | UNKNOWN cite candidate 'Labb 2023' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 | WARN | `books/book2/ch02_the_hallucination.md` | 587 | UNKNOWN cite candidate 'DESI DR 2026' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 | WARN | `books/book2/ch02_the_hallucination.md` | 679 | UNKNOWN cite candidate 'JWST 2026' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
