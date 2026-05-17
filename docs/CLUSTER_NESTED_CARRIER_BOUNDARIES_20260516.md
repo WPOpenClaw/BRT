@@ -25,19 +25,25 @@ The cluster of five candidates below is what BRT extension into this territory c
 
 ## The unifying structural pattern (EXPLORATORY)
 
-At each level in the dimension tower, the framework would predict:
+At each level in the dimension tower, the framework would (speculatively) predict:
 
 1. **A gravitational potential well** (set by total system mass), extending far beyond the practical system boundary
 2. **An EM (d=2 carrier) domain** (set by the system's electromagnetic field + plasma + radiation), marking the practical sphere of influence
 3. **A carrier-handoff boundary** where the local system's d=2 carrier cedes dominance to the next-level system's carrier
-4. **A carrier amplification factor at the handoff** — anchored at **4/3 only at the cosmological scale** (per `gap_d2_propagation`); specific values at smaller scales are exploratory until derived
-5. **A corresponding time-dilation effect** from the carrier coupling, since photons mediate clock comparisons (atomic-clock signals ARE photons)
+4. **Some carrier coupling effect at the handoff** — EXPLORATORY at every scale (see revised hedge below)
+5. **A possible time-dilation effect** from the carrier coupling, since photons mediate clock comparisons (atomic-clock signals ARE photons)
 
-### Important hedges (avoiding the over-application trap)
+### Important hedges (REVISED 2026-05-17 after vigorous re-check)
 
-- **4/3 is the cosmological-vs-local amplification specifically.** It does NOT mean every level boundary has factor 4/3. Each level has its own factor; what's universal is the *pattern* (carrier handoff with bounded amplification), not the *value*.
+- **The 4/3 in `gap_d2_propagation` is NOT a "carrier amplification at a boundary."** Vigorous re-reading of the script (line 67) shows: `amplification = 1 + (1/3) × 1 = 4/3`, where `1/3` is **the photon's intrinsic share of the 3 accessible d=2 states** (the photon occupies 1 of |01⟩, |10⟩, |11⟩). It's a **state-occupation factor for the SH0ES distance-ladder H₀ tension specifically**, NOT a per-boundary multiplier that could generalise to other handoffs. The earlier framing in this doc ("4/3 anchored at the cosmological scale; specific values at smaller scales are exploratory") implied 4/3 is one instance of a generalisable pattern — that implication was over-extension. Withdrawn.
+
+- **What the framework actually anchors**: gap_d2_propagation derives 4/3 for the photon's state-occupation effect on the H₀ tension, and derives 3 for the neutrino flavour-sum effect on the σ₈ tension. **These are two specific physics situations, not two examples of a generalisable boundary-handoff law.** The cluster's "carrier coupling at every level boundary" pattern is itself speculative — built by analogy from these two anchored cases, not anchored as a generalisation.
+
 - **53% is the ΛCDM/MOND partition specifically** (`gap113`). It does NOT mean every partition is 53/47. Each measurement family has its own partition structure.
-- **The dimension-tower-to-physical-scale mapping is itself a candidate**, not a filed claim. Whether solar→d=4, galactic→d=7, Local-Group→d=11 holds rigorously requires derivation.
+
+- **The dimension-tower-to-physical-scale mapping is itself a candidate** (Candidate 3 below), not a filed claim. Whether solar→d=4, galactic→d=7, Local-Group→d=11 holds rigorously requires derivation.
+
+- **The cluster's unifying pattern is more speculative than originally tagged.** Most of the cluster (candidates 2-5) survives because it rests on other anchored primitives (bounded composition `gap96`, sech² `gap127-129`/`gap149-150`/`gap175-176`, dimension-tower structure `gap186-187`/`gap201`). But the specific claim "carrier amplification with predictable factor at every boundary" is NOT anchored by gap_d2_propagation — that was extrapolation. The pattern may still hold; the framework just hasn't derived it.
 
 ### Tentative tower mapping (EXPLORATORY, Candidate 3 below)
 
@@ -57,9 +63,9 @@ Whether this mapping is FORCED by the math or merely consistent with available e
 
 **Source observation:** JWST mapping confirmed a ~3,300 ly structure (per Agent A1 literature verification — video misreported as 2,000 ly) extending from the Sagittarius arm toward our position, containing material flowing between major spiral arms. **Mainstream has no theoretical mechanism for this inter-arm material flow.** Standard theory predicts gas stays confined within spiral arms.
 
-**BRT extension candidate:**
-- Inter-arm material flow follows a **sech² profile** (the unique bounded-equilibrium derivative profile that drops smoothly to zero at the boundaries)
-- The flow amplitude across the inter-arm gap involves a carrier-amplification factor at the arm-arm boundary (not 4/3 — value EXPLORATORY at this scale)
+**BRT extension candidate** (REVISED 2026-05-17):
+- Inter-arm material flow follows a **sech² profile** (the unique bounded-equilibrium derivative profile that drops smoothly to zero at the boundaries) — this part is anchored to the framework's sech² primitives at multiple scales
+- The flow amplitude is a separate question requiring its own derivation; an earlier draft of this candidate cited "4/3 d=2 carrier amplification" as the amplitude, but vigorous re-check shows the 4/3 in gap_d2_propagation is the photon's intrinsic state-occupation factor for the SH0ES H₀ tension specifically, NOT a generalisable boundary amplitude. That claim was over-extension; withdrawn here.
 - The flow direction matches the d=2 carrier topology of the galactic magnetic field at that location
 
 **Existing anchors that would compose into a derivation:**
@@ -188,28 +194,26 @@ Spectroscopic surveys (existing: SDSS, APOGEE; upcoming: 4MOST, DESI) of metal-r
 - Hydrodynamic, NOT gravitational (Sun's gravity extends to ~1 parsec)
 - Voyager 1 crossed in August 2012; Voyager 2 in November 2018
 
-**BRT extension candidate:**
-- The heliopause IS the boundary of the **Sun's d=2 carrier domain** — the practical sphere of solar EM influence
-- Crossing this boundary involves carrier handoff (from solar-dominated d=2 carrier inside to galactic-dominated d=2 carrier outside)
-- A carrier-amplification factor exists at the handoff — NOT 4/3 (that's the cosmological-vs-local value); a different factor derived from solar-vs-galactic d=2 mismatch
-- The amplification produces a small but measurable time-rate effect on signals crossing the boundary
+**BRT extension candidate** (REVISED 2026-05-17):
+- The heliopause IS the boundary of the **Sun's d=2 carrier domain** — the practical sphere of solar EM influence (this part is anchored to the d=2 carrier triplet theorem)
+- Crossing this boundary involves carrier handoff (from solar-dominated d=2 carrier inside to galactic-dominated d=2 carrier outside) — this part is also reasonable
+- **Earlier draft claimed**: "a carrier-amplification factor exists at the handoff — NOT 4/3 (that's the cosmological-vs-local value); a different factor derived from solar-vs-galactic d=2 mismatch."
+- **Vigorous re-check 2026-05-17**: the 4/3 in gap_d2_propagation is NOT "the cosmological-vs-local value" of a "carrier amplification at handoff." It is the photon's intrinsic d=2 state-occupation factor (1 + 1/3, photon-shares-1-of-3-accessible-d=2-states) for the SH0ES distance-ladder H₀ tension specifically. There is no anchored "carrier amplification at handoff" concept in the framework; the earlier framing extrapolated incorrectly.
 
-**Existing anchors:**
-- `gap_d2_propagation`: 4/3 d=2 carrier amplification (the cosmological-scale anchor — the methodology, not the value)
+**Honest re-framing of the heliopause candidate**: the framework anchors that photons exist in a d=2 carrier triplet and that the solar+galactic systems each have their own EM domain. Whether ANY carrier-coupling effect manifests at the heliopause boundary (and what its magnitude would be) is **a deeper open question than originally framed**. The framework hasn't filed the relevant math.
+
+**Existing anchors that touch this territory** (but don't close it):
+- `gap_d2_propagation`: derives 4/3 for photon state-occupation effect on H₀ tension (specific to that physics, not generalisable to heliopause crossings)
 - `docs/SOT/d2_carrier_triplet_theorem.md`: the d=2 carrier triplet structural theorem
-- `gap94 (32 tests)`: F_μν from holonomy; Yang-Mills = tanh²(H) (the EM-as-bounded-field anchor)
+- `gap94 (32 tests)`: F_μν from holonomy; Yang-Mills = tanh²(H) (EM as bounded field)
 - `gap101 (39 tests)`: Feynman rules from incidence spectral decomp; UV finite
 
-**What a gap script would derive:**
-The solar-scale carrier-amplification factor at the heliopause. NOT 4/3. The value would depend on:
-- Solar EM emission (luminosity, magnetic field strength)
-- Galactic EM background (interstellar magnetic field, cosmic-ray density)
-- The d=2 carrier mismatch parameter at the boundary
+**What a gap script would need to derive** (more uncertain than earlier framing suggested):
+1. Whether photon state-occupation differs at the heliopause boundary vs interplanetary space (if the d=2 state structure is universal — which the triplet theorem suggests — then it doesn't differ, and there's no analogous effect)
+2. If it doesn't differ: there may be NO direct analog of the H₀-tension 4/3 effect at the heliopause; the candidate as originally framed may need to be retired
+3. If some OTHER carrier-coupling effect exists: the framework would need to identify and derive it
 
-The factor is likely small (much smaller than the cosmological 4/3) because the solar/galactic EM mismatch is much smaller than the CMB-era/local-era mismatch. But it's non-zero.
-
-**Falsifiable prediction:**
-Voyager 1 and Voyager 2 tracking data should show a tiny but measurable anomaly in clock rate (or signal timing) coincident with the heliopause crossing. The anomaly would be on the order of (carrier-amplification factor - 1) × dominant clock contribution.
+**Falsifiable prediction** (status downgraded): if a carrier-coupling effect at the heliopause exists AT ALL, Voyager 1 and Voyager 2 tracking data should show a tiny anomaly. **But the framework may also predict NO effect at the heliopause** — the carrier triplet structure being universal means a single boundary crossing doesn't necessarily produce an analog of the H₀ effect. Either outcome is consistent with the framework; specifying which requires the missing derivation.
 
 If the predicted factor is, say, 1.001, that's a 10⁻³ time-rate change at the boundary crossing — within reach of Deep Space Network precision tracking. Not aware of such an analysis having been done in the literature; the existing Voyager anomalies (Pioneer-style) have been explained by thermal radiation.
 
