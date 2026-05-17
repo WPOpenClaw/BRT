@@ -164,8 +164,84 @@ These can be staged so the operator's first Claude Design session has a clear st
 - Third-party reviews: AI For Developers, Mejba Ahmed, Anima blog, Bootcamp Medium (Xinran Ma), various May 2026 walkthroughs
 - Verified 2026-05-17 via web search from this Claude Code session
 
+## Copilot verified findings (2026-05-17 deep-research pass)
+
+Operator ran the verification prompt (see session log 2026-05-17) through Copilot's deep-research mode. Results below; **uncertain** items flag what needs hands-on verification during operator's first Claude Design session.
+
+### Output format + IP
+
+- **A1 (export format)**: standalone HTML/CSS/JS by default; React/Tailwind available via Claude Code handoff. Default standalone export is vanilla HTML/CSS — matches the framework's discipline.
+- **A2 (IP ownership)**: depends on contract tier. **Commercial Terms** (Team/Enterprise) grant customers ownership of outputs + copyright indemnity. **Consumer ToS** (Pro/Max default) is different — operator should confirm in account settings.
+- **A3 (attribution)**: no documented mandatory embedded attribution in exports. **Uncertain** if any hidden metadata is added — worth inspecting an actual export's HTML head.
+- **A4 (IP on resembling commercial designs)**: standard copyright law applies; Anthropic's Commercial Terms include indemnification, but underlying third-party licenses (Figma templates, MUI) are separate concerns. Legal review recommended if commercial deployment.
+
+### Privacy + data flow
+
+- **B1 (codebase upload)**: Claude Design reads codebase/design files to build the design system. **Uncertain** whether only tokens/metadata are uploaded vs full files in every flow. Hands-on verification needed.
+- **B2 (web capture)**: page HTML/CSS goes into Anthropic systems. **Consumer accounts may use data for training IF you opt in** — defaults vary; check Privacy Settings.
+- **B3 (retention)** — **load-bearing for the operator's decision**:
+  - Consumer default: **30 days**
+  - If opt-in to model improvement: up to **5 years**
+  - Enterprise/Commercial: different retention + Zero Data Retention (ZDR) options
+- **B4 (third parties)**: export to Canva passes data through Canva's servers.
+- **B5 (GDPR for UK-based operator)**: Anthropic provides DPAs, SCCs, EU residency, ZDR for enterprise. **For production with personal data, Commercial/Enterprise + DPA is recommended.**
+
+### Quota + pricing
+
+- **C1 (quota meaning)**: per-user weekly allowance measuring Claude Design usage (token/operation consumption). The 0% / 3% etc. percentages reflect remaining allowance, not project/export count.
+- **C2 (refill cadence)**: weekly reset confirmed, every 7 days.
+- **C3 (GA + long-term billing)**: no published GA timeline. **Uncertain** whether Claude Design becomes separately billed post-research-preview.
+
+### Terms of service for commercial use
+
+- **D1 (commercial use permitted)**: Commercial Terms permit it + include ownership + indemnity. Consumer ToS differs.
+- **D2 (separate Claude Design ToS)**: none. Claude Design is governed by existing Anthropic product terms (Consumer or Commercial) plus Help Center guidance.
+- **D3 (SLA)**: none published for research preview. Standard practice: research previews carry no uptime SLA.
+- **D4 (Pro/Max sufficient for commercial?)**: Pro/Max gives ACCESS to the research preview, but **for enterprise-grade legal protections (DPA, indemnity, ZDR), Team/Enterprise or a Commercial agreement is likely needed**.
+
+### Practical capabilities — partially documented
+
+- **E1 (export structure)**: standalone HTML/CSS/JS bundle confirmed. Exact file splitting (single CSS file vs per-component, etc.) **uncertain pending direct inspection** of an export.
+- **E2 (web capture depth)**: documented but limits not specified publicly.
+- **E3 (image generation)**: image uploads supported. Whether tool **generates** images vs only handles uploads is **uncertain** — operator's Grok-based image workflow covers this gap regardless.
+- **E4 (animations)**: CSS animations supported. Complex JS libraries (GSAP/Three.js) not auto-generated as production code — **uncertain** for full JS export.
+- **E5 (PPTX + Canva exports)**: PPTX export exists. Preservation of complex animations + handoff bundle metadata in Canva export **uncertain**.
+
+### Research-preview implications
+
+- **F1 (GA date)**: no announced date.
+- **F2 (export validity post-GA)**: exports operator downloads remain theirs. Future compatibility **uncertain** — recommendation: **always export + store canonical copies locally** in the repo.
+- **F3 (design system export)**: no documented "export design system" feature. **Uncertain** whether the design system itself is portable; reset risk if Claude Design changes.
+
+### Operator action items surfaced by Copilot's findings
+
+Before first commercial-deployment use, operator should:
+
+1. **Check account tier**: Pro/Max is consumer-tier with 30-day default retention. For public-facing nullapi.ai/badapi.org commercial work, **Team/Enterprise upgrade considerations**:
+   - Pro: probably sufficient for first prototyping (sites are public anyway)
+   - Team/Enterprise: needed for DPA, indemnity, ZDR if processing personal data
+   - Decision point: are nullapi.ai/badapi.org public-facing static landing sites (Pro likely fine) or will they handle user data (Team/Enterprise warranted)?
+2. **Privacy Settings audit**: visit Claude account settings, check whether "model improvement / training data" is opted-in or opted-out. Default behaviour varies; documented uncertainty resolves by direct inspection.
+3. **Run a test project**: small experimental design first to inspect the export bundle structure, check for embedded metadata, verify the HTML/CSS quality matches the framework's discipline. Better to discover format quirks on a throwaway prototype than on a load-bearing page.
+4. **If processing personal data ever**: request Anthropic's DPA + ZDR + indemnity language in writing before deploying.
+
+### Citations from Copilot's research
+
+- Claude Design launch announcement: `anthropic.com/news/claude-design-anthropic-labs`
+- Get started docs: `support.claude.com/en/articles/14604416-get-started-with-claude-design`
+- Subscription usage pricing: `support.claude.com/en/articles/14667344-claude-design-subscription-usage-and-pricing`
+- Commercial Terms / indemnity: `anthropic.com/news/expanded-legal-protections-api-improvements`
+- Privacy / training data: `privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training`
+- GDPR compliance: `claudereadiness.com/blog/claude-gdpr-compliance/`
+- Trust portal: `trust.anthropic.com/`
+- Claude Code legal: `code.claude.com/docs/en/legal-and-compliance`
+
+---
+
 ## Status
 
 REFERENCE doc filed at `docs/CLAUDE_DESIGN_INTEGRATION.md`. Update as features evolve or as operator's experience with Claude Design produces lessons worth filing.
+
+**2026-05-17 update**: Copilot deep-research pass complete; verified findings integrated above. Three companion prep docs filed at `nullapi/www/` (DESIGN_SYSTEM_BRIEFING.md, PAGES_ROADMAP.md, BASELINE_AUDIT_20260517.md) to support the first Claude Design session.
 
 Per framework discipline: this is an operational / workflow doc, not a derivation. Math layer unaffected. Conventions per `.claude/rules/symbolic-integrity.md` three-layer discipline observed (no over-claims about Claude Design's capabilities; hedged where source documentation is thin; research-preview status flagged explicitly).
