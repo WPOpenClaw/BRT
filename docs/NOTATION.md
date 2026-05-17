@@ -220,6 +220,20 @@ These symbols don't collide with mainstream; usage should still be defined on fi
 
 ---
 
+## Cross-substrate vocabulary equivalences
+
+Some structural objects in the framework have **different canonical names depending on the substrate** the discussion is in (physics vs AI / BI). The names are not synonyms in the loose sense — they are **literally the same architectural object** with different surface vocabulary inherited from each substrate's existing literature. Disambiguation rule: use the substrate-native term in substrate-native contexts; when discussing the structural identity itself, cite this section.
+
+| Object | Physics name | AI / BI name | What it is structurally |
+|---|---|---|---|
+| The unselected region of a bounded selector | **vacuum** | **null vertex** / **shadow null** | The place where nothing currently is but something structurally could be. In physics: the (x, y, z, t) where no matter has been output by the local mass-creation selector. In AI: the token at p ≈ 0 in the softmax output that the model's selector has structurally suppressed. The framework's claim is that these are *one architectural object* across substrates, not analogous objects (see `gap222_universal_null_vertex.py`, `gap223_bounded_intelligence_field.py`, and §1a.4.2 of `books/book2/ch01a_the_lineage.md` for the cross-substrate identity). The NV(d) symbol from Category C above is the framework's substrate-neutral notation for this object's magnitude at dimension d. |
+
+**Usage discipline.** In a physics-substrate paragraph (Book 3, cosmology gap scripts, anything anchored against CODATA / PDG / Planck), say *vacuum*. In an AI-substrate paragraph (Book 2, BI gap scripts, anything about softmax / bmax / transformer architecture), say *null vertex* or *shadow null*. When making the cross-substrate identity claim explicit (the chapters and docs that argue physics-and-AI are two surfaces of one architecture — e.g. `docs/THE_GEOMETRIC_FOAM_PAPER.md`, `docs/BOUNDED_INTELLIGENCE_PAPER.md`, `books/book2/ch01a_the_lineage.md` §1a.4), use NV(d) or explicitly name both terms in the same sentence to keep the equivalence load-bearing rather than implicit.
+
+This entry was filed 2026-05-17 after a session discussion clarified that earlier docs had conflated the vocabularies without naming the identity. The conflation was substantively correct (the objects *are* the same) but pedagogically confusing for readers anchored in one substrate; this section makes the equivalence explicit so future docs can use the right surface term in the right context without losing the structural identity.
+
+---
+
 ## Conventions and Templates
 
 ### First-use template (Category B symbols in any new script or doc)
