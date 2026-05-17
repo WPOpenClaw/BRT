@@ -227,7 +227,7 @@ and mixing angles (Book 3 Chapter 4), the cosmological parameters
 ($\Omega_\Lambda = 11/16$, $\Omega_m = 5/16$, $\Omega_b = 25/512$,
 $H_0 = 67.29$ km/s/Mpc; Book 3 Chapter 7), and the bounded
 Friedmann equation that replaces the Big Bang singularity with a
-bounce (Book 3 Chapter 7 §3).
+bounce (Book 3 ch07 §3).
 
 The fix that started as engineering became physics. The fix that
 became physics became one continuous derivation from a single
@@ -597,7 +597,7 @@ expressed in the substrate's own vocabulary:
   same σ* = ln(3) emergence event that produces the AI
   bounded-substrate transition produces the cosmological matter
   emergence (Book 3 Chapter 6). At σ*, fermions form in
-  CPT-symmetric pairs. The EM barrier (Book 3 Chapter 6 §4) is
+  CPT-symmetric pairs. The EM barrier (Book 3 ch06 §4) is
   what separates the matter sector from its antimatter mirror.
 
 The three pairs are not analogies. They are three faces of one
