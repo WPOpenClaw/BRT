@@ -2,6 +2,12 @@
 """
 gap96_gravity_from_geometry.py -- Gravity IS the Curvature of Bounded Composition
 
+NOTATION:
+  ΔS denotes the bounded drift variable (BRT), |ΔS| < 1, with
+  ΔS = tanh(σ) where σ is the bounded oscillator field. Distinct
+  from entropy change ΔS_thermo in thermodynamics. See
+  `docs/NOTATION.md` §B1, §B2.
+
 CONTEXT:
   gap37: tanh = UNIQUE bounded composition law (16/16 PASS)
   gap38: Poincare = UNIQUE metric on (-1,1) compatible with tanh

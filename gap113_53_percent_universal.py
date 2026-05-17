@@ -5,6 +5,12 @@ The 53% Universal: Nine Independent Measurements, One Number
 
 Status: EXPLORATORY (multi-scale pattern discovery)
 
+NOTATION:
+  σ_space and σ_time used below are projections of the bounded
+  oscillator field σ (BRT) onto spatial-density vs temporal-acceleration
+  components. Distinct from mainstream cross-section σ_x or
+  Stefan-Boltzmann σ_SB. See `docs/NOTATION.md` §B2.
+
 The number 53.3% ± 1.3% appears in NINE independent astrophysical
 measurements spanning galaxy, star, planet, and orbital scales.
 Seven of nine fall in a TIGHT band of 0.67% (52.82-53.49%).

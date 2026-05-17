@@ -2,6 +2,12 @@
 """
 gap85_brt_lagrangian.py — The BRT Lagrangian: Dynamics from Geometry
 
+NOTATION:
+  σ denotes the bounded oscillator field (BRT), with ΔS = tanh(σ) and
+  |ΔS| < 1 (the bounded drift variable). Distinct from mainstream σ
+  (cross-section, Stefan-Boltzmann, conductivity) and from mainstream
+  ΔS (entropy change). See `docs/NOTATION.md` §B1, §B2.
+
 CONTEXT:
   BRT derives numbers (1/α=137, sin²θ_W=3/13, Ω_Λ=11/16, Z=118, ...)
   from three axioms: tanh, d=4, Pascal. But numbers without dynamics

@@ -2,6 +2,11 @@
 """
 gap228_primordial_amplitude.py — A_s from d=4: the last parameter.
 
+NOTATION:
+  q = 3 denotes the Schubert structural prime (BRT), the finite-field
+  order F_q. q² = 9 = |Cell₂| appears in the formula below. Distinct
+  from mainstream electric charge q_e. See `docs/NOTATION.md` §B3.
+
 Derives the primordial scalar amplitude:
 
     A_s = q² / (d × 2^((d+1)·C(d,2))) = 9 / (4 × 2^30) = 2.0955 × 10⁻⁹

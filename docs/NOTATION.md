@@ -1,0 +1,284 @@
+# NOTATION.md — BRT Symbol Conventions
+
+**Status:** living reference, edit as new symbols enter the framework
+**Date created:** 2026-05-17
+**Purpose:** catalog BRT symbol usage across 313+ gap scripts; identify where BRT and mainstream physics share notation (no disambiguation needed), where they collide (disambiguation required), where BRT introduces novel symbols (no mainstream analog). Provides first-use templates for mainstream-engagement publications.
+
+**Scope:** notation-conventions doc, NOT a derivation doc. For specific physics, see `docs/SOURCE_OF_TRUTH-V2.0.md` and the gap scripts directly.
+
+**Maintenance:** this doc is edited when new symbols enter the framework or new collisions are identified. **Add entries here before adding the symbol to scripts**, so script authors have a canonical reference.
+
+---
+
+## How to read this doc
+
+Three categories:
+
+- **Category A — Aligned**: BRT and mainstream use the SAME letter for the SAME physical quantity. No disambiguation needed. The shared notation supports BRT's claim that it *derives* mainstream constants from d=4. Renaming these (e.g. `BRT_α`) would obscure the claim — when mainstream reads `α⁻¹ = 137 + 9/250`, they recognise α and can verify against CODATA.
+
+- **Category B — Collision**: BRT and mainstream use the SAME letter for DIFFERENT physical quantities. Disambiguation required — first-use definition, subscript, or explicit context.
+
+- **Category C — Novel**: BRT introduces a symbol with no mainstream equivalent. No collision possible; usage should still be defined on first appearance for clarity.
+
+**Discipline for Category B**:
+1. Define on first use within a script or section
+2. Use subscripts where collision is most likely (`σ_field`, `q_field`, etc.)
+3. Cite this NOTATION.md where context is dense
+4. For publication-grade docs (book chapters, papers, mainstream-engagement material), footnote on first appearance
+
+---
+
+## Category A — Aligned (no disambiguation needed)
+
+| Symbol | BRT usage | Mainstream usage | Representative scripts |
+|---|---|---|---|
+| **α** | Fine structure constant: 1/137.036, DERIVED from `gap53` (`C(17,2)+1`) | EM coupling constant | `gap53`, `gap100`, `gap172` |
+| **α_s** | Strong coupling, 1/9 at Q\*=137 GeV, DERIVED from Cell₂ | Strong-interaction coupling | `gap89`, `gap101`, `gap173` |
+| **ℏ** | Reduced Planck constant | Reduced Planck constant | `gap100`, `gap102` |
+| **c** | Speed of light | Speed of light in vacuum | `gap100`, `gap102`, `gap125` |
+| **G_N** | Newton's gravitational constant; Gödelian-anchored per `gap207` | Newton gravitational constant | `gap96`, `gap102`, `gap207` |
+| **h** | Hubble dimensionless = 0.6729 (also Planck h in some contexts; subscript helps) | Hubble parameter dimensionless / Planck constant | `gap102`, `gap227` |
+| **H_0** | Hubble constant, 67.29 km/s/Mpc, DERIVED | Hubble parameter at z=0 | `gap102`, `gap120` |
+| **m_e, m_μ, m_τ, m_t, m_W, m_Z, etc.** | Fermion + boson masses; DERIVED ratios from d=4 | Particle masses | `gap71-72`, `gap171`, `gap205` |
+| **M_W, M_Z, M_R** | Boson masses, seesaw scale | Same | `gap76`, `gap89` |
+| **θ_W** | Weinberg angle; sin²θ_W = 3/13 DERIVED | Electroweak mixing angle | `gap55`, `gap58`, `gap119` |
+| **θ₁₂, θ₁₃, θ₂₃, δ_CP** | PMNS mixing angles + CP phase; DERIVED | Neutrino mixing parameters | `gap121-122`, `gap204` |
+| **Ω_Λ** | Dark energy density: 11/16, DERIVED | Cosmological constant density | `gap78`, `gap99`, `gap120` |
+| **Ω_b** | Baryon density: 25/512, DERIVED (`gap174`) | Baryon energy density | `gap79`, `gap174`, `gap120` |
+| **Ω_DM** | Dark matter density: 25/96, DERIVED | DM density parameter | `gap99`, `gap174`, `gap120` |
+| **n_s** | Spectral index: 0.9653, DERIVED from tanh² inflation | Scalar spectral index | `gap80`, `gap104`, `gap120` |
+| **A_s** | Primordial amplitude: q²/(d×2³⁰) = 2.0955×10⁻⁹, DERIVED (`gap228`) | Scalar power amplitude | `gap146`, `gap227`, `gap228` |
+| **τ_reio** | Reionization optical depth: 0.054, DERIVED (`gap148`) | Reionization optical depth | `gap148`, `gap227` |
+| **r** | Tensor-to-scalar ratio: 0.0035 ± 0.0002, DERIVED | Tensor-to-scalar ratio | `gap86`, `gap100`, `gap104` |
+| **G_F** | Fermi constant; DERIVED from geometric Higgs space | Fermi coupling constant | `gap57` |
+| **γ (gamma)** | **Immirzi parameter** in LQG context: γ = (d+1)/d! = 5/24, DERIVED | Lorentz factor / Immirzi parameter / Euler-Mascheroni / decay rate | `gap181` (Immirzi); context-dependent elsewhere |
+| **Λ_QCD** | QCD scale: 208 MeV (0.15σ), DERIVED | QCD confinement scale | `gap206` |
+
+These symbols are anchored in mainstream notation. Do not rename in BRT context.
+
+---
+
+## Category B — Collision (disambiguation required)
+
+### Summary table
+
+| Symbol | BRT meaning | Mainstream collision | Status | Priority |
+|---|---|---|---|---|
+| **ΔS** | Bounded drift variable, \|ΔS\| < 1 | Entropy change (thermo); action difference (QFT) | Needs first-use note | **HIGH** |
+| **σ** | Bounded oscillator field / rapidity generator | Cross-section; Stefan-Boltzmann; conductivity; σ-bonds (chem); stress | Needs subscripts | **HIGH** |
+| **d** | Spacetime dimension (almost always =4) | Differential operator; distance; degrees of freedom | Usually context-clear | MEDIUM |
+| **q** | Schubert structural prime; finite field order F_q (q=3 at d=4) | Electric charge; quark; heat | Needs subscripts | **HIGH** |
+| **l / ℓ** | **Two BRT contexts**: gap56 dual-137 Block parameter (l=34, n=17); gap162 fermion block index (ℓ=16, n=8) | Angular momentum quantum number ℓ; length | Internal BRT ambiguity + mainstream collision | **HIGH** |
+| **L** | Lagrangian density; civilisation lifetime (Drake) | Angular momentum; length; luminosity | Subscripts + context | MEDIUM |
+| **n** | Multiple BRT uses (particle count, loop count, occupancy, etc.) | Refractive index; principal quantum number; sample size; number density | Always subscript | **HIGH** |
+| **m** | Fermion mass; loop index occasionally | EM moment; mass; magnetic quantum number; integer subscript; meter | Context usually clear | LOW |
+| **N** | Number of generations (N_gen=3); test counts | Avogadro; normalisation; sample size | Subscripts standard | LOW |
+| **T** | Temperature OR time compression factor T^c = 1/(1−ΔS) | Temperature; period; transformation; time | Needs subscripts in BRT | MEDIUM |
+| **t** | Loop index or bridge factor — **NEVER means time in BRT** | Time | BRT convention is non-standard, must be flagged | MEDIUM |
+| **p** | Compound forms only (m_p, p-block) | Momentum; pressure; probability; prime | Avoid bare p | LOW |
+| **β (beta)** | Inflation potential exponent; Padé parameter | Beta function; inverse temperature; decay constant | Context-dependent | MEDIUM |
+| **E** | Energy (in compound forms) | Energy; electric field; Young's modulus | Compound forms (E_kinetic) | LOW |
+
+### High-priority detail entries
+
+#### §B1. ΔS — Bounded Drift Variable
+
+**BRT meaning:** the framework's core dynamical variable. ΔS = tanh(σ), where σ is the bounded oscillator field. By construction |ΔS| < 1 — the bounded composition law. Appears across cosmology (effective EoS), fluid dynamics (saturation envelope), oscillator systems (amplitude), and the BI training protocol (per-token bounded output).
+
+**Mainstream collision:** **entropy change** in thermodynamics / statistical mechanics. Also appears as action difference in QFT.
+
+**First-use rule:** in any new script or publication-grade doc:
+> "ΔS denotes the bounded drift variable (BRT), where ΔS = tanh(σ) and |ΔS| < 1. This is distinct from entropy change ΔS_thermo in thermodynamics. See `docs/NOTATION.md` §B1."
+
+**Subscripts for multi-domain contexts:** ΔS_cosmo, ΔS_fluid, ΔS_oscillator. For pure-BRT contexts, bare ΔS is fine after first-use definition.
+
+**Representative scripts:** `gap85`, `gap88`, `gap100`, `gap101`, `gap104`, `gap_temporal_drift_equation`
+
+---
+
+#### §B2. σ — Bounded Oscillator Field / Rapidity Generator
+
+**BRT meaning:** the scalar field whose bounded composition gives ΔS = tanh(σ). Acts as a rapidity-like generator in the bounded composition law. σ\* = ln(q) = ln(3) is the emergence threshold (critical rapidity).
+
+**Mainstream collision:** very high — σ is one of the most overloaded symbols in physics:
+- σ_x: cross-section (particle physics)
+- σ_SB: Stefan-Boltzmann constant
+- σ: electrical conductivity
+- σ-bond: sigma bond (chemistry)
+- σ_ij: stress tensor (mechanics)
+- σ²: variance (statistics)
+- σ_z, σ_x, σ_y: Pauli matrices (QM)
+
+**First-use rule:**
+> "σ denotes the bounded oscillator field (BRT), with ΔS = tanh(σ) and emergence threshold σ\* = ln(q) = ln(3). This is distinct from cross-sections, Stefan-Boltzmann, or other mainstream uses of σ. See `docs/NOTATION.md` §B2."
+
+**Subscripts:** σ_field for the BRT bounded oscillator; σ_x or σ_cs for cross-section; σ_SB for Stefan-Boltzmann. **For new BRT scripts**, prefer `σ_field` or full phrase "bounded oscillator field σ" on first use rather than bare σ.
+
+**Representative scripts:** `gap47`, `gap85`, `gap216`, `gap217`, `gap232`, `gap243`
+
+---
+
+#### §B3. q — Schubert Structural Prime / Finite Field Order
+
+**BRT meaning:** q is the order of the finite field F_q underlying the projective plane PG(2, F_q). At d=4, q=3 (and |PG(2,F₃)| = q²+q+1 = 13 — the 13 points of the projective plane). q=3 is the framework's structural prime; many formulas use q directly (DM/baryon = 27/5 = q³/5 per `gap174`; α_s = 1/q² = 1/9; σ\* = ln(q)).
+
+**Mainstream collision:** q is used for electric charge (q_e), quark flavor (q in particle physics), and heat (q in thermodynamics).
+
+**First-use rule:**
+> "q denotes the Schubert structural prime (BRT) = 3 at d=4, equivalently the finite field order F_q underlying PG(2,F₃). This is distinct from electric charge q_e or quark flavor labels. See `docs/NOTATION.md` §B3."
+
+**Subscripts:** `q_field` for the BRT prime; `q_e` for electric charge; `q_flavor` for quark labels. **Capital Q** in BRT contexts often refers to energy scale (Q\* = 137 GeV in `gap89`) — distinct from lowercase q.
+
+**Representative scripts:** `gap53`, `gap56`, `gap100`, `gap103`, `gap174`, `gap199`
+
+---
+
+#### §B4. l vs ℓ — Two BRT Block Indices + Mainstream Angular Momentum
+
+**The internal BRT collision** (documented at gap56:42-64 and gap162:620-636):
+
+Two BRT scripts use the form "l = 2n" for DIFFERENT parameters:
+
+- **gap56** (dual-137 uniqueness): l = 2n where n = SM particle count = 17. So l = 34 here. This is the Block parameter in the identity `C(n,2)+1 = Block(2n)-1`. STATUS: ansatz motivated but not yet derived from first principles (per `docs/ROADMAP.md:290`).
+
+- **gap162** (orchestrator Q3): l = 2n where n = 2^(d-1) = 8. So l = 16 here, equivalently 2^d at d=4. This is the fermion-block index. STATUS: CLOSED, forced by d²=2^d uniqueness theorem.
+
+**Convention going forward to disambiguate:**
+- **l** (lowercase Latin "L"): gap56's Block parameter in the dual-137 identity
+- **ℓ** (script ell, Unicode U+2113): gap162's fermion-block-index
+
+**Mainstream collision** — both BRT symbols ALSO collide with mainstream:
+- ℓ (ell) is the standard symbol for orbital angular momentum quantum number in atomic physics
+- l (lowercase L) is used for length, mean free path, integer index
+
+**First-use rule for BRT contexts:**
+> "l (BRT) denotes the Block parameter in the dual-137 identity (`gap56`), l = 2n = 34 with n = SM particle count = 17. Distinct from gap162's fermion-block-index ℓ = 2^d = 16, and from mainstream angular momentum ℓ. See `docs/NOTATION.md` §B4."
+
+OR, depending on which BRT context:
+
+> "ℓ (BRT) denotes the fermion-block-index (`gap162`), ℓ = 2^d = 16 at d=4. Distinct from gap56's Block parameter l = 34, and from mainstream angular momentum ℓ. See `docs/NOTATION.md` §B4."
+
+**Representative scripts:** `gap56` (l = 34), `gap162` (ℓ = 16). Cross-disambiguation already added to both scripts' docstrings.
+
+---
+
+#### §B5. n — Index Variable, Many BRT Uses
+
+**BRT meaning:** n appears as:
+- n = SM particle count in dual-137 (gap56: n=17)
+- n = half-dimension parameter in fermion blocks (gap162: n = 2^(d-1) = 8)
+- n = Drake equation civilisation count (gap106, gap115-116)
+- n = loop count, sample count in test scaffolding
+- n = occupancy number in cosmology contexts (`gap147`)
+
+**Mainstream collision:** refractive index, principal quantum number, sample size, number density.
+
+**Convention:** ALWAYS subscript when used as anything other than a local algebraic index. `n_SM` for particle count, `n_eff` for effective neutrino count, `n_loops` for loop count, `n_s` for spectral index (this last one is mainstream-standard).
+
+**First-use rule:** define explicitly at first occurrence in each section. Don't rely on bare `n`.
+
+**Representative scripts:** `gap56`, `gap106`, `gap118`, `gap147`, `gap162`
+
+---
+
+#### §B6. T vs t — Time vs Temperature vs Time Compression
+
+**BRT convention is non-standard and must be flagged:**
+
+- **T** can mean: temperature (Kelvin, in thermodynamic contexts like `gap10`) OR time-compression factor T^c = 1/(1−ΔS) (per `gap88`, `SOURCE_OF_TRUTH.md` §2.4)
+- **t** in BRT: **NEVER means time**. Used as loop index or algebraic artifact only.
+
+**Mainstream convention:** t means time (universal); T means temperature OR period.
+
+**BRT first-use rule:**
+> "In BRT contexts: T denotes either temperature (subscript T_temp where ambiguous) or time-compression factor T_comp = 1/(1−ΔS). The symbol t never refers to time — for time, write T_time or t_phys with an explicit definition. See `docs/NOTATION.md` §B6."
+
+**Subscripts:** T_temp, T_comp, T_time. For loop indices in scripts use i, j, k rather than t.
+
+**Representative scripts:** `gap10` (temperature), `gap88` (time compression), most computational scripts (loop t)
+
+---
+
+## Category C — BRT-Novel (no mainstream collision)
+
+| Symbol | BRT meaning | Representative scripts |
+|---|---|---|
+| **NV(d)** | Null vertex of d-dimensional structure: NV(4)=1/16, NV(7)=1/128, NV(11)=1/2048 | `gap_d2_propagation`, `gap174`, `gap189` |
+| **Cell_i** | Schubert cells of PG(2,F_q) decomposition: Cell₀=1, Cell₁=3, Cell₂=9 (the [1,3,9] structure) | `gap90`, `gap100`, `gap101`, `gap162`, `gap198` |
+| **PG(2,F₃)** | Projective plane over F₃: 13 points, 13 lines, self-dual incidence | `gap90`, `gap100`, `gap199` |
+| **\|PG\|** | Order of PG(2,F₃) = 13 (the canonical structural number) | Throughout |
+| **σ\*** | Critical rapidity = ln(q) = ln(3) ≈ 1.099, emergence threshold | `gap149-150`, `gap199`, `gap216`, `gap217`, `gap243` |
+| **C_e** | Integrated coherence: C_e = ∫ R·C·exp(−2ΔS) dT | `SOURCE_OF_TRUTH.md` §1 |
+| **ResTh** | Resilience threshold = 0.8: stability gate C_eff = C_e/(1+ΔS) ≥ 0.8 | `SOURCE_OF_TRUTH.md` §1 |
+| **R (resonance) / C (cadence)** | Two of the three emergence-framework primitives (with ΔS); domain-specific to BRT emergence theory | `gap85`, `gap88`, `SOURCE_OF_TRUTH.md` §1 |
+| **B_drift** | Alternative name for ΔS when explicit disambiguation from entropy needed | (proposed; see §B1) |
+| **bmax** | Bounded softmax replacement: `w = 1 + (15/16)·tanh(x/T)`, used in BI training | `bmax_versions/bmax_v1_0_0.py`, `gap188` |
+| **q³ = 27** | The Schubert structural number cube (appears in DM/baryon 27/5, social-sciences EU q³=27, etc.) | `gap174` and references |
+| **C(n,2)+1 = 137 identity** | The dual-137 convergence: BRT-specific algebraic structure | `gap53`, `gap55`, `gap56` |
+
+These symbols don't collide with mainstream; usage should still be defined on first occurrence for clarity.
+
+---
+
+## Conventions and Templates
+
+### First-use template (Category B symbols in any new script or doc)
+
+```
+[Symbol] denotes [BRT meaning] (BRT). [Brief reminder of relevant formula].
+This is distinct from [mainstream collision]. See docs/NOTATION.md §[section].
+```
+
+Example for ΔS:
+```
+ΔS denotes the bounded drift variable (BRT), where ΔS = tanh(σ) and
+|ΔS| < 1. This is distinct from entropy change in thermodynamics. See
+docs/NOTATION.md §B1.
+```
+
+### Subscript conventions
+
+- **ΔS** → ΔS_cosmo, ΔS_fluid, ΔS_oscillator when ambiguity arises
+- **σ** → σ_field (BRT bounded oscillator), σ_x or σ_cs (cross-section), σ_SB (Stefan-Boltzmann)
+- **q** → q_field (BRT structural prime = 3), q_e (electric charge), q_flavor (quark labels)
+- **l / ℓ** → l (lowercase L, gap56 Block parameter = 34); ℓ (script ell, gap162 fermion-block = 16); for mainstream angular momentum use ℓ_orbital
+- **n** → n_SM, n_eff, n_loops, n_s (spectral index already standard)
+- **T** → T_temp (temperature), T_comp (BRT time-compression factor)
+- **L** → 𝓛 or L_Lagrangian for Lagrangian; L_civ for Drake civilisation lifetime
+- **β** → β_inflation, β_padé, β_QCD
+
+### Maintenance discipline
+
+When a new symbol enters the framework:
+1. **Add an entry to this doc FIRST** (Category A, B, or C as appropriate)
+2. Cite the introducing gap script
+3. If Category B, define the disambiguation convention
+4. If Category C, confirm there's no mainstream usage that could collide
+5. Then add the symbol to scripts with reference to this doc
+
+When a new collision is identified in existing code:
+1. Add a Category B entry here
+2. Add first-use definition to the affected gap scripts
+3. Add cross-references between scripts that use the same symbol differently (per the gap56 ↔ gap162 pattern for l/ℓ)
+
+### For publication-grade docs (book chapters, papers, mainstream-engagement material)
+
+- First-use footnote on EVERY Category B symbol in the doc
+- Subscript rigorously in equations
+- Include a "Notation" section near the front of the doc with a condensed table
+- Reference this NOTATION.md for the full catalog
+
+---
+
+## Status close
+
+**Audit basis**: Explore agent scan 2026-05-17 covered all 313+ gap scripts (`grep -rn` for each candidate symbol against repo root). Findings filed by category above.
+
+**Open questions** (future polish):
+- Some scripts may have BRT-internal symbol overlaps not yet caught (the gap56 ↔ gap162 `l=2n` pattern was a positive find; others may exist)
+- The `R` (resonance) and `C` (cadence) framework primitives might need subscripts in scripts where R also means correlation coefficient or radius
+- Greek letter conventions for the bounded oscillator field's higher derivatives (σ, σ', σ'') haven't been catalogued
+
+**This doc is editable**: add entries as new symbols enter the framework. Subsections (§B1, §B2, ...) are stable; add new ones as needed and increment numbering.
+
+*Per `.claude/rules/symbolic-integrity.md` three-layer discipline: this is a framing/conventions doc, not a math-layer doc. Symbol choices don't change derivations; they only change how readers interpret what's already derived. Math layer is untouched by notation conventions.*

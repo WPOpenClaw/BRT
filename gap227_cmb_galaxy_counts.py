@@ -266,7 +266,7 @@ cosmo_plk.empty()
 # JSON export
 output = {
     "script": "gap227_cmb_galaxy_counts.py",
-    "status": "DERIVED (shape) + STANDARD (amplitude)",
+    "status": "DERIVED (all 7 parameters from d=4 — A_s via gap228, τ_reio via gap148)",
     "d": D,
     "q": Q,
     "PG": PG,

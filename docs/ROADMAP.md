@@ -287,7 +287,7 @@ It is intentionally modular so contributors can pick up any component.
 - [x] Weinberg angle sin²θ_W = 3/13 via PG(2,F₃) (gap58, 27/27 PASS)
 - [x] Mass ratios from d=4 projective geometry (gap59, 42/42 PASS — exploratory)
 - [ ] Radiative correction mechanism for residuals
-- [ ] Derive l=2n ansatz from first principles
+- [ ] Derive l=2n ansatz from first principles (the dual-137 Block parameter in `gap56`, where n = SM particle count = 17 and l = 2n = 34; distinct from `gap162`'s fermion-block-index l = 2^d = 16 which IS derived from d² = 2^d at d=4)
 
 # 13. Self-Feeding Universe --- DONE (March 2026)
 
