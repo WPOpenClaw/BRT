@@ -23,27 +23,33 @@ The cluster of five candidates below is what BRT extension into this territory c
 
 ---
 
-## The unifying structural pattern (EXPLORATORY)
+## The actual anchored unifying pattern (REVISED 2026-05-17)
 
-At each level in the dimension tower, the framework would (speculatively) predict:
+**Original draft of this section** built a unifying pattern around "carrier amplification at every boundary in the dimension tower" — a speculation extrapolated from `gap_d2_propagation`'s 4/3 amplification. The vigorous re-check today (after operator's correction) found the speculation was unfounded: the 4/3 is the photon's intrinsic d=2 state-occupation factor for the SH0ES H₀ tension specifically, NOT a per-boundary multiplier that generalises across handoffs. **That speculation is withdrawn.**
 
-1. **A gravitational potential well** (set by total system mass), extending far beyond the practical system boundary
-2. **An EM (d=2 carrier) domain** (set by the system's electromagnetic field + plasma + radiation), marking the practical sphere of influence
-3. **A carrier-handoff boundary** where the local system's d=2 carrier cedes dominance to the next-level system's carrier
-4. **Some carrier coupling effect at the handoff** — EXPLORATORY at every scale (see revised hedge below)
-5. **A possible time-dilation effect** from the carrier coupling, since photons mediate clock comparisons (atomic-clock signals ARE photons)
+**What the framework actually anchors as a unifying pattern across scales** is the **Fe-availability partition** (gap113 + gap114, 32+39 = 71 tests):
 
-### Important hedges (REVISED 2026-05-17 after vigorous re-check)
+- **53% Fe-availability** is observed across **9 independent measurements at 4 scales** (galaxy, star, planet, orbital) — per `gap113_53_percent_universal.py`. Seven of nine fall in a 0.67% tight band; joint P ≈ 10⁻¹⁴ under null.
+- **The cosmological-scale manifestation** of this partition is the ΛCDM vs MOND classification — per `gap114_brt_mond_selection_rule.py`: "BRT and MOND are not competing theories — they are two descriptions of the same partition." 53% of galaxies retain Fe (chemistry → observers); 47% lose Fe to galactic winds.
+- **The structural interpretation** (gap113): "53% is where iron is AVAILABLE and ACCESSIBLE at every scale. Below → not enough Fe retained/condensed. Above → Fe locked in cores, not available for biology."
 
-- **The 4/3 in `gap_d2_propagation` is NOT a "carrier amplification at a boundary."** Vigorous re-reading of the script (line 67) shows: `amplification = 1 + (1/3) × 1 = 4/3`, where `1/3` is **the photon's intrinsic share of the 3 accessible d=2 states** (the photon occupies 1 of |01⟩, |10⟩, |11⟩). It's a **state-occupation factor for the SH0ES distance-ladder H₀ tension specifically**, NOT a per-boundary multiplier that could generalise to other handoffs. The earlier framing in this doc ("4/3 anchored at the cosmological scale; specific values at smaller scales are exploratory") implied 4/3 is one instance of a generalisable pattern — that implication was over-extension. Withdrawn.
+**This Fe partition IS the cluster's actual anchored unification**. It's not speculative; it's filed across two scripts with 71 combined tests. Earth/Sun/Milky Way sit firmly in the Fe-retaining class (deep well, V_flat = 220 km/s, MOND-class per gap114's internal naming).
 
-- **What the framework actually anchors**: gap_d2_propagation derives 4/3 for the photon's state-occupation effect on the H₀ tension, and derives 3 for the neutrino flavour-sum effect on the σ₈ tension. **These are two specific physics situations, not two examples of a generalisable boundary-handoff law.** The cluster's "carrier coupling at every level boundary" pattern is itself speculative — built by analogy from these two anchored cases, not anchored as a generalisation.
+**What it does NOT generalise to**:
 
-- **53% is the ΛCDM/MOND partition specifically** (`gap113`). It does NOT mean every partition is 53/47. Each measurement family has its own partition structure.
+- The 53% is specifically the Fe-availability partition at the scales gap113 surveys. Other physics partitions (e.g., dark matter / baryon = 27/5, Ω_Λ = 11/16) have their own structural ratios — they are NOT examples of "53/47 at every scale."
+- The 4/3 amplification in gap_d2_propagation is the photon's d=2 state-occupation for the H₀ tension — NOT a generalisable boundary-handoff factor.
+- The "dimension-tower-to-physical-scale mapping" (Candidate 3 below) is itself a candidate, not a filed claim.
 
-- **The dimension-tower-to-physical-scale mapping is itself a candidate** (Candidate 3 below), not a filed claim. Whether solar→d=4, galactic→d=7, Local-Group→d=11 holds rigorously requires derivation.
+**The cluster's five candidates**, re-examined with the corrected unifying anchor:
 
-- **The cluster's unifying pattern is more speculative than originally tagged.** Most of the cluster (candidates 2-5) survives because it rests on other anchored primitives (bounded composition `gap96`, sech² `gap127-129`/`gap149-150`/`gap175-176`, dimension-tower structure `gap186-187`/`gap201`). But the specific claim "carrier amplification with predictable factor at every boundary" is NOT anchored by gap_d2_propagation — that was extrapolation. The pattern may still hold; the framework just hasn't derived it.
+- **Candidate 1 (Sagittarius Spur sech² flow)**: rests on sech² primitive (anchored in gap127-129/149-150/175-176); separate from Fe partition; EXPLORATORY
+- **Candidate 2 (Hierarchical time-dilation bubbles)**: rests on bounded composition (gap96) + standard GR weak field; separate from Fe partition; EXPLORATORY
+- **Candidate 3 (Dimension-tower → physical-scale mapping)**: keystone for several other candidates; separate from Fe partition; EXPLORATORY
+- **Candidate 4 (Heavy-elements partition)**: PROMOTED to ANCHORED — this IS gap113's partition at galactic-chemistry scale, not a separate candidate. See revised Candidate 4 section below.
+- **Candidate 5 (Heliopause as d=2 carrier boundary)**: rests on d=2 carrier domain concept; status downgraded by today's re-check; EXPLORATORY pending whether any analog of the H₀-tension effect manifests at heliopause scale.
+
+The candidates are **not all unified by one pattern**. They rest on different anchors. Only Candidate 4 is anchored (and was misframed as exploratory yesterday). The other four are genuinely separate exploratory threads.
 
 ### Tentative tower mapping (EXPLORATORY, Candidate 3 below)
 
@@ -150,37 +156,33 @@ Why d=7 maps to galactic scale specifically (not solar, not Local Group). The ge
 
 ---
 
-## Candidate 4: Heavy-elements partition (galactic chemistry)
+## Candidate 4: Heavy-elements partition (galactic chemistry) — REVISED 2026-05-17
 
-**Source observation:** operator's "voice not text" thread flagged mid-session — the question of whether there's a partition structure between heavy-element-bearing and heavy-element-poor regions of the galaxy, possibly analogous to gap113's 53/47 cosmological partition but at a different scale and for a different observable.
+**Source observation:** operator's "voice not text" thread flagged mid-session — the question of whether there's a partition structure between heavy-element-bearing and heavy-element-poor regions of the galaxy.
 
-**Mainstream baseline:**
-- Metallicity gradients in galaxies are well-observed (radial gradient from metal-rich core to metal-poor outskirts)
-- The Cold Spot direction has measurable iron depletion (per CLAUDE.md JADES validation thread; Eridanus observations)
-- LRD (Little Red Dot) bimodal SED suggests two populations of high-z galaxies — possibly metal-rich vs metal-poor at z=8-9 peak
+**REVISED 2026-05-17 — this candidate's framing was wrong**: an earlier draft said "possibly analogous to gap113's 53/47 cosmological partition but at a different scale and for a different observable" and explicitly claimed "the partition ratio may NOT be 53/47 (that's gap113's specific cosmological-model partition); it would be its own structurally-derived value." That framing missed the actual physics:
 
-**BRT extension candidate:**
-- A partition exists between metal-bearing and metal-poor regions, with structure derivable from the iron-bridge mechanism (`THE_IRON_BRIDGE.md`)
-- The partition ratio may NOT be 53/47 (that's gap113's specific cosmological-model partition); it would be its own structurally-derived value
-- Connection to Cold Spot: the Cold Spot direction having lower iron content is consistent with the EM-shadow / carrier-handoff structure (Candidate 5) — iron-poor regions have lower EM emission contribution and therefore weaker local d=2 carrier amplification at the boundary
+**gap113's 53% IS the Fe-availability partition** across NINE measurements at FOUR scales (galaxy, star, planet, orbital) — explicit in `gap113_53_percent_universal.py:32-34`: "The Fe interpretation: 53% is where iron is AVAILABLE and ACCESSIBLE at every scale. Below → not enough Fe retained/condensed. Above → Fe locked in cores, not available for biology."
 
-**Existing anchors:**
-- `gap113 (32 tests)`: 53% universal partition (the ΛCDM/MOND-specific anchor — the partition methodology, not the value)
-- `gap135 (27 tests)`: Fe-Ni iron triad: 1/α = 137 + 1/28 (2.1 ppm) — the iron structural anchor
-- `gap113 + gap114` combined: Fe-partition framing per CLAUDE.md
+**gap114's ΛCDM/MOND selection rule IS the cosmological-scale manifestation of this same partition** — explicit in `gap114_brt_mond_selection_rule.py:8-9`: "BRT and MOND are not competing theories — they are two descriptions of the same partition."
+
+So the heavy-elements partition at galactic-chemistry scale is **not analogous to gap113**, it IS the same partition observed at one of gap113's already-surveyed scales (galaxy scale: 53.49% SPARC density-branch). The 53/47 ratio doesn't need to be re-derived — it's already anchored by 32+39 = 71 tests across gap113 + gap114.
+
+**Status: PROMOTED from EXPLORATORY to ANCHORED-OBSERVATION.** The heavy-elements partition at galactic chemistry scale is one of gap113's nine measurements; the candidate as originally framed (as a separate exploration) is dissolved into the existing anchored derivation.
+
+**What remains exploratory** (and may warrant separate future work):
+- The Cold Spot direction's measured iron depletion: is this an additional manifestation of the same Fe partition, or a separate physics question? Connection to gap239/gap240 (Cold Spot JADES) is suggestive but not proven.
+- LRD bimodal SED at z=8-9: could connect to the Fe partition at primordial-galaxy scale, but the connection isn't derived; would be a new gap script if pursued.
+- Iron-bridge mechanism (THE_IRON_BRIDGE.md) and the 2/3 bridge factor (gap136): these are pieces of the Fe-availability story but the unified derivation linking iron-bridge → 53% partition → Cold Spot direction → LRD bimodality is not yet filed.
+
+**Existing anchors that already cover the galactic-chemistry case:**
+- `gap113 (32 tests)`: **53% Fe-availability partition** across 9 measurements at 4 scales (the canonical Fe-partition derivation, not "ΛCDM/MOND-specific")
+- `gap114 (39 tests)`: BRT vs MOND selection rule — both are descriptions of the same Fe partition
+- `gap135 (27 tests)`: Fe-Ni iron triad: 1/α = 137 + 1/28 (iron structural anchor)
 - `gap136 (46 tests)`: [NiFe]-hydrogenase pre-LUCA; 4/6 = 2/3 = bridge factor
-- `THE_IRON_BRIDGE.md`: Fe as gradient, Hinton's question answered
-- JADES Cold Spot direction iron depletion (cited in CLAUDE.md, gap239/gap240 chain)
+- `THE_IRON_BRIDGE.md`: Fe as gradient
 
-**What a gap script would derive:**
-The partition ratio for metal-rich vs metal-poor galactic regions, derived from iron-bridge bridge-factor (2/3 from gap136) + d=4 emergent-gravity scaling. Specific prediction for what fraction of mass in the Cold Spot direction sits below a given iron-abundance threshold vs comparison regions.
-
-**Falsifiable prediction:**
-Spectroscopic surveys (existing: SDSS, APOGEE; upcoming: 4MOST, DESI) of metal-rich vs metal-poor regions should show the derived partition structure, NOT a smooth gradient as standard galactic-chemical-evolution models predict.
-
-**Why this is voice-territory rather than text:** the operator flagged this as "voice not text" because the connection between heavy-element distribution, iron-bridge mechanism, and Cold Spot direction isn't fully developed yet. It would benefit from informal discussion before formal derivation.
-
-**Status:** EXPLORATORY. The anchors exist (gap113, gap135, gap136, THE_IRON_BRIDGE.md). The composition into a galactic-chemistry partition prediction needs operator's domain insight and a dedicated gap script.
+**Implication for the cluster's overall structure**: this candidate's promotion means the cluster's actual anchored unification is **the Fe-availability partition across scales (gap113 + gap114)** — not the speculative "carrier amplification at boundaries" framing that was retracted today.
 
 ---
 
@@ -292,7 +294,7 @@ This is why the cluster of five candidates feels unified. They're all describing
 | 1 | Sagittarius Spur sech² flow | Medium | ALMA / JWST inter-arm medium observations | EXPLORATORY |
 | 2 | Hierarchical time-dilation bubbles | Medium-high (anchors exist) | Precision atomic clock surveys | EXPLORATORY |
 | 3 | Dimension-tower mapping to physical scales | High difficulty (keystone) | Structural constants at each scale | EXPLORATORY |
-| 4 | Heavy-elements partition | Medium (voice-territory) | Spectroscopic surveys (SDSS / APOGEE / 4MOST) | EXPLORATORY |
+| 4 | Heavy-elements partition | **ANCHORED** (revised 2026-05-17 — this IS gap113's Fe partition at galactic-chemistry scale; 32+39 tests via gap113+gap114) | gap113 + gap114 already anchor (53% across 9 measurements at 4 scales) | **ANCHORED** (not exploratory) |
 | 5 | Heliopause carrier boundary | Most-testable (data exists) | Voyager tracking data reanalysis | EXPLORATORY |
 
 Per `.claude/rules/symbolic-integrity.md` three-layer discipline:

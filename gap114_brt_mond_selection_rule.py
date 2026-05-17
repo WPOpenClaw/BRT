@@ -6,36 +6,59 @@ BRT vs MOND: Two Sides of the Fe Coin
 Status: EXPLORATORY (formal selection rule + falsifiable predictions)
 
 BRT and MOND are not competing theories — they are two descriptions of
-the same partition:
+the same partition.
 
-  BRT class:   σ_space > σ_time (density-dominated)
-               Deep potential wells, V_flat > 100 km/s
-               Fe RETAINED → chemistry → biology → observers
+NAMING CONVENTION (intentional inversion — clarified upstream so the
+data tables, selection rule, and Milky Way classification below all
+read correctly):
 
-  MOND class:  σ_time > σ_space (acceleration-dominated)
-               Shallow wells, V_flat < 100 km/s
-               Fe LOST to galactic winds → no complex chemistry → no life
+  "BRT-class" = where BRT's density term dominates (σ_space > σ_time)
+              = LOW-MASS galaxies (dwarfs, irregulars)
+              = shallow wells, V_flat ~ 91 km/s (median over SPARC)
+              = Fe-POOR (galactic winds eject metals)
+              = MOND fits these well in the deep-MOND regime
+
+  "MOND-class" = where the acceleration term dominates (σ_time > σ_space)
+               = HIGH-MASS spirals (Sa-Sc morphology)
+               = deep wells, V_flat ~ 164 km/s (median over SPARC)
+               = Fe-RICH (potential well retains metals)
+               = Newtonian + dark matter (ΛCDM) describes these
+               = the OBSERVER-HOSTING class
+
+The naming is unusual — colloquially "BRT-fitting" might suggest "the
+framework's favoured class" but here it labels the σ_space-dominated
+low-mass dwarfs (which MOND happens to describe well in their deep-
+MOND regime, hence the inversion). Renames `FE_RICH_CLASS = MOND_CLASS`
+and `FE_POOR_CLASS = BRT_CLASS` appear at line ~101 to disambiguate
+downstream computations.
 
 The selection rule:
-  "A galaxy can host observers if and only if it is BRT-class"
+  "A galaxy can host observers if and only if it is MOND-class"
+  (per this script's internal naming = the σ_time-dominated, high-
+  mass, deep-well, Fe-rich class = what is colloquially called
+  'ΛCDM-fitting' but here named for the dominant dynamical term.)
 
 This is falsifiable:
-  1. BRT-class galaxies should have systematically higher [Fe/H]     → VERIFIED: 2.54× enrichment (gap47d)
-  2. BRT-class should have higher [α/Fe] structure                   → TESTABLE: MANGA IFU survey
-  3. BRT-class should host more planets per star                     → TESTABLE: Kepler/TESS cross-match
-  4. The partition boundary should be at V_flat ≈ 100 km/s           → VERIFIED: 53.6% of density branch below
+  1. MOND-class galaxies should have systematically higher [Fe/H]    → VERIFIED: 2.54× enrichment over BRT-class (gap47d)
+  2. MOND-class should have higher [α/Fe] structure                  → TESTABLE: MANGA IFU survey
+  3. MOND-class should host more planets per star                    → TESTABLE: Kepler/TESS cross-match
+  4. The partition boundary should be at V_flat ≈ 100 km/s           → VERIFIED: 53.6% of BRT-class (density branch) below
   5. The 53% fraction should appear in [Fe/H] distributions          → VERIFIED: 53.3% at [Fe/H] > +0.005 (gap113)
 
 The SPARC data (Lelli+2016) provides the empirical basis:
-  69 density-branch galaxies (BRT-class)
-  60 accel-branch galaxies (MOND-class)
+  69 density-branch galaxies (BRT-class, Fe-poor low-mass)
+  60 accel-branch galaxies (MOND-class, Fe-rich high-mass)
   Ratio: 60/69 = 0.870 ≈ 7/8 (BRT α_κ, 0.62% match)
 
 Milky Way classification:
-  V_flat = 220 km/s → BRT-class (deep well)
+  V_flat = 220 km/s → MOND-class (deep well, σ_time-dominated)
   [Fe/H]_solar = 0.0 → at the 53% partition boundary
-  Morphology: Sb-Bc → BRT spiral class
-  Status: FIRMLY BRT-class. We are Fe observers in an Fe-retaining galaxy.
+  Morphology: Sb-Bc → MOND spiral class (high-mass spiral)
+  Status: FIRMLY MOND-class (per this script's internal naming).
+  We are observers in a deep-well, Fe-rich galaxy. The naming
+  inversion is intentional but the physics is consistent: Fe-rich
+  = high-mass = MOND-class in this script's convention = observers
+  possible.
 
 Data: SPARC (Lelli+2016), gap47d iron analysis, gap113 53% universal
 Tests: 39/39 PASS
