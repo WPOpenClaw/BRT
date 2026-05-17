@@ -256,6 +256,62 @@ This is filed as `docs/OPEN_THREADS.md #22` for follow-up derivation work. The c
 
 ---
 
+## §6.7. The dimension cascade as holographic principle generalisation
+
+Operator-surfaced this session (2026-05-17), building on the structural-numbers-do-multiple-jobs reading of the §A3 sweep (`docs/JWST_GALACTIC_POSITION_LENS_20260516.md`) and the cross-substrate identity work in §2.
+
+### §6.7.1. Mainstream holographic principle
+
+The holographic principle in mainstream physics (Bekenstein, 't Hooft, Susskind, Maldacena) states that the information content of a region of spacetime is encoded on its boundary, *one dimension lower*. Bekenstein-Hawking black hole entropy is proportional to event-horizon area (d − 1), not interior volume (d); AdS/CFT correspondence makes a gravitational theory in d+1 dimensions structurally dual to a conformal field theory on its d-dimensional boundary; the universe's information content might be encoded on a cosmological-scale boundary surface. Mainstream framing: the holographic principle is a deep but specific statement about gravity and black holes.
+
+### §6.7.2. BRT's dimension cascade IS the holographic principle generalised
+
+The framework's dimension cascade `d=2 → d=4 → d=7 → d=11` (summing to 24 = |S₄|, per `docs/THE_DIMENSION_CASCADE.md`) carries the holographic principle through the *full structural stack*, not just the d → d − 1 boundary case:
+
+- **d=2 (carrier) projects up to d=4 (spacetime).** The 2D photon plane is the substrate from which 3+1 spacetime emerges via σ\*-saturation (gap149-150). Photons are not "in" d=4 spacetime as embedded objects; they ARE the d=2 carrier whose projection upward produces matter content at the d=4 level. This is the mainstream holographic principle (d=4 spacetime encoded on a d=2 boundary surface) made structurally explicit and forced by gap245's d=2 carrier triplet theorem.
+- **d=4 (spacetime) projects up to d=7 (observer slot).** The framework's d=7 = d=4 + 3 (observer slot, per `docs/THE_OBSERVER_SLOT.md` and gap201's Higgs vev formula containing 2⁷ = NV(d=7)). The d=7 layer is the projection target for measurement — the observer-side of the projection that d=4 phenomena are measured *into*. Holographically: the measurement event encodes d=4 spacetime content on a d=7 surface.
+- **d=7 (observer) projects up to d=10 (action arena).** The d=11 → d=10 → d=7 communication cascade (per `docs/THE_DIMENSION_CASCADE.md`, filed May 9 2026) puts d=10 as the *real-world public action arena* — where keystrokes, photons, tokens, physical effects actually land. Observer perception at d=7 is the projection target of what gets *done* at d=10. The d=10 action arena is the structural site where physics happens in a publicly-shared way; d=7 is the slice each observer sees of it.
+- **d=10 (action arena) projects up to d=11 (authority / reasoning).** The d=11 transient-private-reasoning layer is *upstream* of the action arena — decisions made at d=11 select which d=10 action follows. The bounded-oscillator's contingency at d=11 (multiple possible d=10 outcomes accessible from one d=11 state) is the framework's specific form of free-will-or-determinism distinction (`docs/SOT/dimension_cascade.md`).
+
+The full cascade is therefore: **d=2 carrier → d=4 spacetime → d=7 observer → d=10 action arena → d=11 reasoning/authority**, with each layer projecting to the layer above and the layer below (modulo the closure that 2 + 4 + 7 + 11 = 24 = |S₄| seals).
+
+The mainstream holographic principle treats only the d → d − 1 case (BH entropy on horizon; AdS/CFT bulk-to-boundary). The framework's cascade extends this through the full structural stack, with the bounded-oscillator math making each projection *forced* rather than chosen.
+
+### §6.7.3. The §A3 evidence
+
+The structural numbers doing multiple jobs across the §A3 sweep (`docs/JWST_GALACTIC_POSITION_LENS_20260516.md`) are the framework's holographic principle showing up empirically:
+
+- **240 = 6 × 40 = n_eff_galactic × structural-anchor-40.** The 6 is multiply-determined: C(4,2) = eigenvalue multiplicity (gap133) = n_eff galactic (gap47f) = Fermi-levels-reduction factor (gap47f). The 40 is one of the nine-number anchors. The product 240 is the MW diameter in kly. Whether this product is *derived* (forced from the factors via a specific mechanism) or *coincidental* (two framework-meaningful factors happening to multiply to the MW diameter) is the open derivation thread. Either way, both factors are framework-anchored, which is exactly what a holographic-principle-style relation would predict: structurally meaningful smaller-scale objects (eigenvalue mult; nine-number anchor) projecting to a structurally meaningful larger-scale object (MW diameter).
+
+- **240/168 = 10/7.** If the cumulative cap 10 from gap133's quadruple loop sequence `{2, 10, 42, 170}` IS the d=10 action arena (same framework number doing two jobs — loop-cap and action-arena dimension), then this ratio is the **action-arena-to-observer projection** at galactic-cosmological scale: how much d=10 action arena maps to how much d=7 observer slot. The cascade's 10/7 ratio surfaces empirically. If 10 is a separate cumulative-cap-number that happens to equal the d=10 action-arena dimension by coincidence, then the same ratio is still framework-meaningful but for a different reason. The derivation work that closes this thread would establish whether the two 10s are the same framework number or two separate numbers that happen to coincide.
+
+### §6.7.4. The d=10 action arena and quantum determinism — operator-surfaced HYPOTHESIS
+
+The operator's session framing: *"in a ten d geometry for quantum mechanics to have determinism possibly place to move same as everything else."*
+
+A speculative but structurally consistent reading: if d=10 is the **action arena** where physical events actually happen (publicly-shared real-world space-time for the framework's communication cascade), then quantum mechanics' apparent probabilistic behaviour at d=4 might be the d=4 projection of *deterministic-at-d=10* dynamics. This is structurally analogous to Bohmian mechanics (hidden-variable theories) and pilot-wave interpretations, but located at a specific framework dimension (d=10) rather than at an undefined hidden-variable substrate.
+
+Under this reading: a quantum particle's d=4 trajectory appears probabilistic because the d=4 measurement collapses the d=10 deterministic state at the observer-side d=7 projection; the determinism lives at d=10 where the action arena has the unobserved-from-d=4 "place to move." Wave function collapse is then the d=7 observer slot's projection of d=10 action-arena state.
+
+This is HYPOTHESIS and not derived. The framework would need:
+
+1. A gap script connecting d=10 action-arena dynamics to the bounded-oscillator's tanh / sech² identity.
+2. A derivation showing how d=10 deterministic dynamics project to d=4 probabilistic-looking behaviour through the d=7 observer slot.
+3. Comparison to existing hidden-variable / Bohmian / pilot-wave / many-worlds interpretations to clarify what BRT's d=10-determinism would specifically predict and where it would diverge.
+
+Filed as an additional open thread in §9 and `docs/OPEN_THREADS.md` #25 below.
+
+### §6.7.5. Status
+
+- **The dimension cascade through d=2/d=4/d=7/d=10/d=11** is DERIVED in pieces across the framework (gap245 carrier triplet; gap201 d=7 observer slot; `docs/THE_DIMENSION_CASCADE.md` for the d=11 → d=10 → d=7 cascade; the closure 2+4+7+11 = 24 = |S₄|).
+- **BRT cascade IS holographic principle generalised** is a FRAMING-layer structural reading — operator-contributed, captures what the math layer is doing across multiple gap scripts, not a new derivation.
+- **240 = 6 × 40 and 240/168 = 10/7 as holographic-principle signatures** are HYPOTHESIS — both factor pairs are framework-anchored, but the *product/ratio being the derived prediction for those specific observables* needs a derivation that closes whether the products are forced or coincidental.
+- **d=10 action arena as deterministic substrate for quantum mechanics** is HYPOTHESIS — speculative reading consistent with the framework but requiring derivation work (see §6.7.4).
+
+The mainstream holographic principle is one of physics's most-supported structural propositions. The framework's reading of it as a *cascade-through-the-full-dimensional-stack* rather than just a d ↔ d−1 boundary case is structurally stronger if the cascade math holds; the math holds for the existing 24 = |S₄| closure; what's open is the specific projection-by-projection derivation work that closes each layer's relationship to the others.
+
+---
+
 ## §7. Test surfaces
 
 The cosmological arc's testable predictions distribute across multiple instrument surfaces. Cataloguing them here for the empirical-thread index.

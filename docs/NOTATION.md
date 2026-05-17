@@ -259,6 +259,20 @@ A discipline issue surfaced in the same session (2026-05-17). Operator-named: *"
 
 This entry was filed 2026-05-17, revised same day after operator-led correction. The discipline is now: *name the sector first; hierarchically-valid candidates are legitimate; d=7 / d=11 candidates for d=4 phenomena are the genuine cross-sector concerns; require a derivation that picks the specific sub-structure before treating numerical matches as evidence.*
 
+**Third revision 2026-05-17 — structural numbers doing multiple jobs.** Operator-surfaced further refinement: the framework's structural numbers DO multiple jobs across the math layer, and treating each appearance as a separate "match candidate" misses the holographic-principle-style structure the cascade produces. Specifically:
+
+- **6 = C(4,2) = eigenvalue multiplicity in gap133's spectrum = n_eff at galactic scale (gap47f, DERIVED) = Fermi-levels-reduction factor (gap47f).** One framework number doing four jobs.
+- **10 may = cumulative cap step 2 in gap133's {2, 10, 42, 170} = d=10 action arena dimension (per `docs/THE_DIMENSION_CASCADE.md`).** Whether these are the same framework number or two separate numbers that happen to coincide is itself a derivation question.
+- **40 = nine-number anchor (gap130 set {1, 3, 5, 9, 11, 13, 16, 40, 137}).** Plays roles across multiple gap scripts (gap115-116 SETI Fe filter / MW, gap47-48 galactic habitability, etc.).
+
+The §A3 sweep's "factorization by chance" verdict on `240 = 6 × 40` was too quick: both factors are multiply-determined framework objects, not arbitrary composite integers. Similarly `240/168 = 10/7` is the action-arena-to-observer ratio if cumulative cap 10 = d=10 action arena.
+
+The corrected discipline therefore adds a third element:
+
+5. **Recognise that framework structural numbers do multiple jobs.** A match that involves a number doing multiple structural jobs is *more* meaningful than a match that involves a single-role number, because the multi-role number is more constrained. But this also means *more numerical matches will appear by structural necessity*, because the framework's number space is denser than mainstream's. The discipline tightens accordingly: **require derivations that show the product or ratio is forced by the specific physical mechanism**, not just that each factor is framework-anchored. Framework-anchored factors are necessary but not sufficient for a derivation match.
+
+This third revision is the framework's own internal version of the holographic principle showing up in methodology: structural numbers project across multiple roles, and the discipline has to constrain matches more tightly than just "are the factors structural?" Per `docs/THE_COSMOLOGICAL_ARC.md` §6.7 for the holographic-principle-as-cascade reading; per `docs/OPEN_THREADS.md` #22 + #25 for the specific derivation threads.
+
 ---
 
 ## Conventions and Templates

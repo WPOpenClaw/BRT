@@ -480,11 +480,17 @@ Three items. All refinements, not missing physics.
    Replaces the earlier `137 + 1/28` (2.1 ppm) framing; the 9/250 form is
    exact in the framework's derivation and accurate to 6 ppb empirically.
 
-3. **n_eff scale dependence** — n_eff = 6 at galactic, ~15 at cosmological.
-   Needs sl2cfoam-next numerics. Computational, not conceptual.
-   Status as of May 2026: still open; gap199/200 closed the EPRL vertex
-   sl2cfoam-next cross-validation, so the computational substrate now exists
-   for n_eff scale-dependence derivation.
+3. **n_eff scale dependence — PARTIALLY CLOSED** (operator-surfaced clarification 2026-05-17).
+   The **galactic value n_eff = 6 IS derived** via gap47f (C(4,2) reduction
+   from 4 Fermi geometric levels; combinatorial at d=4, exact). The 6
+   is also the eigenvalue multiplicity in gap133's [4, ±√3] spectrum
+   (multiplicities [1, 6, 6]) — one framework number doing multiple
+   jobs across the math layer. What remains open is the
+   **scale-dependent running** from n_eff = 6 at galactic to ~15 at
+   cosmological. The galactic-value derivation closed March 2026; the
+   scale-running needs sl2cfoam-next numerics — now feasible since
+   gap199/200 closed the sl2cfoam-next cross-validation (May 2026).
+   Computational task, not conceptual.
 
 ---
 
@@ -694,6 +700,7 @@ The canonical list of named open research questions is in
 | 22 | **Galactic-formation emergence + Sgr A\* steady-state hypothesis** | **NAMED (May 2026)** |
 | 23 | **NANOGrav residual analysis through BRT lens** | **NAMED (May 2026)** |
 | 24 | **Voyager 1/2 2020+ magnetic anomaly structural fit** | **NAMED (May 2026)** |
+| 25 | **d=10 action arena and quantum determinism (holographic-cascade hypothesis)** | **NAMED (May 2026)** |
 
 Refer to `docs/OPEN_THREADS.md` for the full text of each entry
 (status, what would close it, cross-references, current

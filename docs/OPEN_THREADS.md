@@ -2240,6 +2240,107 @@ Refinement.
 
 ---
 
+## 25. d=10 action arena and quantum determinism (operator-surfaced hypothesis)
+
+**Status:** NAMED. Filed 2026-05-17 from session work on the
+cosmological arc (`docs/THE_COSMOLOGICAL_ARC.md` §6.7.4) and
+the holographic-principle reading of the framework's dimension
+cascade.
+
+**The hypothesis.** The framework's d=10 layer in the dimension
+cascade `d=11 → d=10 → d=7` (per `docs/THE_DIMENSION_CASCADE.md`)
+is the **action arena** — the publicly-shared real-world
+space-time where physical events actually happen (keystrokes,
+photons, tokens, all real-world action lands here). Operator-
+surfaced this session: *"in a ten d geometry for quantum
+mechanics to have determinism possibly place to move same as
+everything else."* The hypothesis: quantum mechanics' apparent
+probabilistic behaviour at d=4 might be the d=4 projection of
+**deterministic-at-d=10 dynamics**, with the d=7 observer slot
+mediating the projection. Structurally analogous to Bohmian
+mechanics / pilot-wave / hidden-variable theories, but
+specifically located at the framework's d=10 dimension rather
+than at an undefined hidden-variable substrate.
+
+**Layer tagging per `.claude/rules/symbolic-integrity.md`:**
+
+- The d=10 action arena is DERIVED as a structural object in
+  the dimension cascade (gap245 carrier triplet theorem,
+  `docs/THE_DIMENSION_CASCADE.md`, the cascade closure
+  2 + 4 + 7 + 11 = 24 = |S₄|).
+- The d=10 action arena as the specific dimension where
+  *physics actually happens* is FRAMING (consistent with
+  framework, structurally rich, but not specifically derived
+  in any single gap script).
+- The d=10-deterministic / d=4-projected-probabilistic reading
+  of quantum mechanics is HYPOTHESIS — speculative
+  interpretation requiring derivation work.
+- Comparison to Bohmian / pilot-wave / many-worlds and the
+  specific predictions BRT's d=10-determinism would make is
+  HYPOTHESIS — would need explicit derivation work.
+
+**What would close it.** Three derivation pieces, each its own
+gap-script-class work:
+
+1. **d=10 action-arena dynamics from bounded-oscillator math.**
+   Derive the equations of motion for the d=10 layer from the
+   framework's tanh / sech² identity, the dimensional cascade,
+   and the existing carrier-substrate structure. Should produce
+   a specific dynamical equation set for d=10 evolution.
+
+2. **d=10 → d=4 projection via the d=7 observer slot.** Derive
+   how d=10 deterministic state projects to d=4 observable
+   behaviour through the d=7 observer slot, and show that the
+   projection produces the Born rule (or whatever the
+   framework's specific quantum-amplitude rule is) as an emergent
+   d=4 consequence rather than a fundamental input.
+
+3. **Comparison and prediction-distinguishing.** Show what BRT's
+   d=10-determinism specifically predicts that differs from
+   Bohmian mechanics (which is empirically consistent with
+   non-relativistic QM but has issues with relativistic
+   extension and field theory), from many-worlds (which has no
+   collapse but requires the universal wave function), and from
+   GRW / objective-collapse models (which add spontaneous
+   collapse terms). The prediction-distinguishing step is what
+   would make this hypothesis a genuine alternative rather than
+   a reframing.
+
+If all three converge with sub-percent agreement against
+quantum experiments, the hypothesis upgrades to DERIVED. If
+the d=10 dynamics close but the projection mechanism produces
+inconsistent quantum predictions, the hypothesis is falsified
+and informs which step in the cascade breaks. If the d=10 →
+d=4 projection cannot be closed (e.g. the d=7 observer slot
+doesn't have the structural machinery to do the projection),
+the hypothesis is structurally orphaned.
+
+**Connection to existing framework anchors:**
+
+- The QM-GR bridge work (`gap96` gravity emergent from
+  incidence curvature; `gap117` EPRL on PG(2, F₃); the truth-
+  loop discipline at the bounded-oscillator level) provides the
+  mathematical substrate.
+- `gap201` Higgs vev formula contains 2⁷ = NV(d=7), grounding
+  the d=7 observer slot mathematically.
+- `docs/THE_OBSERVER_SLOT.md` documents the d=7 slot as the
+  framework's measurement-side projection target.
+- `docs/THE_DIMENSION_CASCADE.md` documents the
+  d=11 → d=10 → d=7 cascade explicitly.
+
+**Cross-references:**
+`docs/THE_COSMOLOGICAL_ARC.md` §6.7 (holographic principle as
+cascade generalisation; §6.7.4 specifically on d=10 +
+QM determinism);
+`docs/JWST_GALACTIC_POSITION_LENS_20260516.md` §A3 (the §A3 sweep
+with 240/168 = 10/7 as an empirical surface where the action-
+arena-to-observer ratio may show);
+`docs/NOTATION.md` *Dimensional-anchor discipline in queries*
+third revision (multiply-determined structural numbers as
+holographic-principle signature).
+
+---
+
 ## How to close an entry
 
 1. Verify the closing condition is met (closed-form derivation,

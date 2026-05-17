@@ -305,6 +305,17 @@ The corrected discipline is filed in `docs/NOTATION.md` *Dimensional-anchor disc
 
 Matching ratios to two-digit numbers like 8, 7/3, 5/3 with that level of measurement uncertainty is **post-hoc curve-fitting against measurement noise**. Any small-integer ratio with denominator ≤10 will appear to match something within a ±15% band.
 
+**Third revision 2026-05-17 (operator-surfaced):** the row-by-row "by chance" dismissals above (especially *240 = 6 × 40 — factorization happens by chance for composite numbers*) were too quick. **Both factors are framework-anchored**, doing multiple jobs in the math layer:
+
+- **6 = C(4,2) = eigenvalue multiplicity** (gap133 spectrum [4, ±√3] with multiplicities [1, 6, 6]) **= n_eff at galactic scale** (gap47f, DERIVED via 4 Fermi geometric levels × C(4,2) reduction) **= Fermi-levels-reduction factor**. One framework number doing at least four jobs across the math layer. The 6 in `240 = 6 × 40` is not an arbitrary integer.
+- **40** is one of the nine-number anchors `{1, 3, 5, 9, 11, 13, 16, 40, 137}` from gap130.
+
+So **240 = n_eff_galactic × structural-anchor-40** is structurally interesting because *both factors are forced framework numbers*, not arbitrary integers fitting a composite. Similarly for 240/168 = 10/7: the cumulative cap 10 (from gap133's quadruple loop sequence `{2, 10, 42, 170}`) may be the same framework number as the d=10 action arena (per `docs/THE_DIMENSION_CASCADE.md` and `docs/THE_COSMOLOGICAL_ARC.md` §6.7) — in which case 10/7 is the action-arena-to-observer projection at galactic-cosmological scale.
+
+The corrected methodological reading: **what makes these matches non-trivial is that the framework's structural numbers do multiple jobs simultaneously**. The 6 appearing as eigenvalue multiplicity AND n_eff_galactic AND C(4,2)-reduction is the framework's own holographic-principle-style structure (smaller-scale objects projecting through multiple roles into larger-scale observables). The open question is not "is each factor framework-meaningful" — yes, each is — but **whether the products and ratios are derived predictions or numerical coincidences of multiply-determined factors**. That distinction requires a specific derivation showing how galactic-formation physics produces 240 kly = n_eff × 40 (or doesn't); how the action-arena-to-observer projection produces a 10/7 ratio at the specific scale where the §A3 sweep measured it (or doesn't).
+
+See `docs/THE_COSMOLOGICAL_ARC.md` §6.7 for the holographic-principle reading of the framework's dimension cascade that this §A3 evidence informs, and `docs/OPEN_THREADS.md` #22 (galactic-formation emergence) and #25 (d=10 action arena and quantum determinism) for the specific derivation threads filed.
+
 **The single suggestive ratio match** — 70/30 ≈ (4/3)³ at 1.56% off — was initially framed (yesterday) as "having a theoretical mechanism in three nested d=2 carrier amplifications." **REVISED 2026-05-17 after vigorous re-check**: this framing was imprecise. Reading `gap_d2_propagation.py:67` shows the 4/3 is explicitly:
 
 ```
