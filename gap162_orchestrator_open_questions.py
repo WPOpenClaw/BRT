@@ -622,6 +622,16 @@ Resolution for each:
       C(2^d + 1, 2) + 1 = C(17,2) + 1 = 137. Zero freedom.
       STATUS: CLOSED. l = 2^d is not a choice, it's d=4.
 
+      NOTE on symbol overlap with gap56: this Q3 refers to the
+      fermion-block-index l = 16 (= 2n where n = 2^(d-1) = 8),
+      which IS closed by d² = 2^d. gap56's "l = 2n ansatz" is a
+      DIFFERENT l: the Block(2n) parameter in the dual-137 identity
+      (l = 2 × 17 = 34, with n = SM particle count). Both share the
+      form "l = 2n" but refer to different parameters with different
+      n values. The "ansatz is motivated but not derived" status
+      that docs/ROADMAP.md mentions refers to gap56's Block(2n)
+      parameterisation, NOT this Q3's fermion-block-index closure.
+
   Q4 (Hierarchy factor): f(z) = (2/5)² = (2/(d+1))² = 0.16.
       The hierarchy 10^60 with exponent C(5,2)×C(4,2) needs one O(1)
       factor. That factor is (2/(d+1))² from the Schubert normalization.

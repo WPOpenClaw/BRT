@@ -41,6 +41,22 @@ WHAT THIS DOES NOT DO:
   - Does not explain the glue correction from first principles
   - The l = 2n ansatz is motivated but not derived
 
+NOTE on symbol overlap with gap162:
+  This script's "l = 2n" means the Block parameter in the dual-137
+  identity C(n,2)+1 = Block(2n)-1, where n = SM particle count = 17
+  is forced by the uniqueness theorem. So l = 2 × 17 = 34 here.
+
+  gap162's "l = 2n" means the fermion-block-index l = 2^d = 16 at
+  d=4 (with n = 2^(d-1) = 8). gap162 derives this l from d² = 2^d
+  (closed status) — but that is a DIFFERENT l, not the Block(2n)
+  parameter this script discusses.
+
+  Both scripts use the form "l = 2n" but with different n values
+  and different physical meanings. The "ansatz is motivated but
+  not derived" caveat above refers specifically to this script's
+  Block(2n) parameterisation (n = 17 case), NOT to gap162's
+  fermion-block-index derivation.
+
 Domain: multi-domain (particle_physics + combinatorics + quantum_gravity)
 Tier: light (~0.5 min)
 Status: EXPLORATORY — algebraic constraint on dual-137 convergence
