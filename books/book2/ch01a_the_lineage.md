@@ -513,15 +513,85 @@ re-engages.
 **Blizzard toned this down across early 1.x patches** for the
 open-world content. Leash ranges were tightened; combat-state
 timeouts were introduced; the "chase across continents" behaviour
-was largely engineered out of casual zones by mid-2005. The
-**open-world example** the chapter cites is **Stitches the
-Patchwerk Abomination** — the patrolling elite that wandered
-the Duskwood road, encountered low-level players in adjacent
-zones, and produced the canonical lower-level-zone-wipe
-phenomenon. Stitches survived past the leash tightening because
-his patrol path was a design feature, not an aggro-persistence
-artefact; he wandered intentionally and caught players who didn't
-know to clear the road.
+was largely engineered out of casual zones by mid-2005. But the
+mechanic survived in specific named-mob encounters where the
+design layer wanted the property, and the **canonical open-world
+example the chapter cites is Hogger** — the level 11 elite gnoll
+leader who held a small encampment in Elwynn Forest. Hogger was
+the first Alliance-side mob who punched above his apparent level,
+and his aggro behaviour in early Vanilla was the lived experience
+of an entire generation of starting players.
+
+A representative encounter, contributed by the chapter's lead
+author from his own early-Vanilla session record (logged
+empirically rather than from documentation; preserved here as
+the framing-layer story the structural claim above is anchored
+in):
+
+> A father-son two-player attempt on Hogger's camp. Both players
+> were experienced and twinked — geared above the level the
+> content was designed for — and should not have been at risk on
+> a level 11 elite. The fight went badly anyway: Hogger's
+> spawning gnoll minions chained pulls in ways the encounter
+> didn't telegraph, and after several attempts the players broke
+> off and retreated. They took the river south out of Hogger's
+> encampment, with hostile state still active on the patrolling
+> minions. They ran up toward the Stormwind gate, then south
+> down the road to Goldshire — the village inn that every new
+> Alliance character knew as the safe-zone respawn point. They
+> reached the Goldshire inn, hung up their boots, and stepped
+> away for a real-world bio break and to make sandwiches.
+>
+> WoW players know not to do this without one eye or one ear on
+> the game (PvP servers in early Vanilla were not forgiving of
+> AFK), but the inn was an indoor safe zone, the city guards
+> were nearby, and Hogger's encampment was a long way back up
+> the road. The session was minimised; the kitchen was the
+> active focus.
+>
+> The first thing the players heard from the next room was the
+> WoW character-death sound effect. Both of them. Twice.
+>
+> They returned to the screen to find Hogger himself standing
+> on top of both player corpses inside the Goldshire inn, with a
+> small crowd of other players around the bodies, /lol-ing in
+> chat at the spectacle. Hogger had pursued the players from his
+> encampment in Elwynn Forest, up past the outskirts of
+> Stormwind, down the south road, into Goldshire, and through
+> the inn doorway — across the entire breadth of the starting
+> zone and out of his nominal patrol radius — and held aggro the
+> whole time, including across the players' AFK window. The
+> guards did not engage him on the way; the inn's indoor
+> "safe zone" status did not bind him; the city's proximity did
+> not deter him. He simply walked across a continent and
+> killed the targets that had walked away from him.
+
+The structural reading of this story is the chapter's load-bearing
+one for §1a.1.6. The players' mental model of the encounter, at
+the moment they retreated, was *we have escaped; the encounter is
+over*. The system's actual state was *Hogger's hostile combat
+state is still active; the leash has not engaged; we are
+walking*. The shadow null was not the region Hogger couldn't
+reach (in this build, the relevant region was empty); it was
+the persistence of his state across the players' verification
+horizon. Neither player could see, from the inn floor, that the
+encounter was still open. The encounter announced its still-open
+status by killing them.
+
+This is exactly the shape the modern LLM session-persistence
+failure mode takes — and the AFK-with-sandwiches structural
+analogue to *the model is still holding context I don't think
+it's holding* is close enough to be uncomfortable. Decades
+apart; same shadow.
+
+(Subsequent patches engineered this particular Hogger behaviour
+out. The leash was tightened, indoor safe zones gained reliable
+mob-exclusion, city guards became more aggressive against
+hostile mobs that wandered too close to player infrastructure.
+The structural lesson Hogger taught — *the time-dimension
+shadow null is real and operates at deployment scale* — outlived
+the specific patch fixes; the lineage just became more careful
+about where the mechanic was deliberately kept.)
 
 **But the time-dimension shadow null survived as a deliberate
 design tool in high-end raid instances.** Vanilla 40-player raid
