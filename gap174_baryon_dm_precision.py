@@ -5,6 +5,12 @@ gap174_baryon_dm_precision.py
 BARYON AND DARK MATTER PRECISION: NULL VERTEX EXCLUSION
 ========================================================
 
+NOTATION:
+  q = 3 denotes the Schubert structural prime (BRT), the finite-field
+  order F_q underlying PG(2,F_q). q² = 9 = |Cell₂|; q³ = 27 = |largest
+  Schubert cell|. Distinct from mainstream electric charge q_e.
+  See `docs/NOTATION.md` §B3.
+
 BRT derives Ω_b = 5/96 and DM/baryon = 5 from d=4 Pascal combinatorics.
 These BARE predictions are 5.6% and 7.4% off Planck 2018, respectively —
 the largest remaining tensions in the truth library (gap134).

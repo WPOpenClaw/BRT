@@ -5,6 +5,13 @@ BRT vs MOND: Two Sides of the Fe Coin
 
 Status: EXPLORATORY (formal selection rule + falsifiable predictions)
 
+NOTATION:
+  σ_space and σ_time are projections of the bounded oscillator field σ
+  (BRT) onto spatial-density vs temporal-acceleration components.
+  Distinct from mainstream cross-section σ_x or Stefan-Boltzmann σ_SB.
+  See `docs/NOTATION.md` §B2. (See also the NAMING CONVENTION block
+  below clarifying the BRT-class / MOND-class naming inversion.)
+
 BRT and MOND are not competing theories — they are two descriptions of
 the same partition.
 

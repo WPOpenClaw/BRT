@@ -5,6 +5,13 @@ gap133_orchestrator_double_loop.py
 THE ORCHESTRATOR EATS ITSELF: QUADRUPLE PASCAL LOOP
 ====================================================
 
+NOTATION:
+  σ_μ and σ_k used in the Pieri rule context (algebraic geometry,
+  Grassmannian multiplication) are Schubert cycles, NOT the BRT
+  bounded oscillator field σ. SIGMA_STAR = σ* = ln(q) = ln(3) ≈ 1.099
+  is the emergence threshold (BRT critical rapidity). Distinct from
+  mainstream cross-section σ_x. See `docs/NOTATION.md` §B2.
+
 Four runs = d = 4. Each run feeds agent answers as next run's questions.
 
 Run 1: EXISTENCE (standard orchestrator)

@@ -2,6 +2,12 @@
 """
 gap88_axiom_to_lagrangian.py -- Explicit Axiom-to-Lagrangian Derivation Chain
 
+NOTATION:
+  DeltaS (= ΔS) denotes the bounded drift variable (BRT), |ΔS| < 1.
+  Sigma (= σ) denotes the bounded oscillator field, with DeltaS = tanh(sigma).
+  Distinct from mainstream entropy change and from cross-section sigma.
+  See `docs/NOTATION.md` §B1, §B2.
+
 CONTEXT:
   gap37: tanh = UNIQUE bounded composition law (16/16 PASS)
   gap38: Poincare = UNIQUE metric on (-1,1) compatible with tanh
