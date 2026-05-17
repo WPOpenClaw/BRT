@@ -881,9 +881,15 @@ with the boundary at V_flat ≈ 100 km/s.
 
 ### 6.3  Why this is operative at the cosmological scale
 
-The 53% threshold appears at *every* scale where BRT's bounded
-oscillator's saturation determines a partition.  At the
-cosmological scale (Book 3 Ch 7, `THE_53_PERCENT_RESONANCE.md`):
+The 53% saturation threshold appears at *every* scale where BRT's bounded
+oscillator's saturation determines a partition (per gap113: nine
+measurements at four scales sit in a 0.67% band around the threshold).
+This is the **Fe-availability saturation threshold** (gap113:32-34:
+"53% is where iron is AVAILABLE and ACCESSIBLE at every scale"), not a
+generic cosmological-model partition ratio that would apply to arbitrary
+other measurements — every measurement family has its own partition
+structure or none at all.  At the cosmological scale (Book 3 Ch 7,
+`THE_53_PERCENT_RESONANCE.md`):
 
 > Below 53% (drift-dominated, sub-saturation): early universe,
 > high density, drift smoothing; warm-DM-like on large scales.
