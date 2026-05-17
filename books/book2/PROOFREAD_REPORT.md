@@ -1,55 +1,27 @@
 # Book Proofread Sanity Check Report
 
-**Generated:** 2026-05-17T13:07:00+00:00
+**Generated:** 2026-05-17T13:21:40+00:00
 
 **Books scanned:**
 
 - `books/book2`
 
-**Chapters scanned:** 24
+**Chapters scanned:** 27
 
 ## Summary
 
 | Level | Count |
 |---|---|
-| FAIL | 27 |
-| WARN | 76 |
-| INFO | 10 |
-| **Total** | **113** |
+| FAIL | 0 |
+| WARN | 79 |
+| INFO | 12 |
+| **Total** | **91** |
 
 ## Section A — Cross-references (Chapter X §Y)
 
-**Status:** ✗ FAIL  (27 findings)
+**Status:** ✓ clean  (0 findings)
 
-| Level | File | Line | Issue |
-|---|---|---|---|
-| FAIL | `books/book2/ch09_the_observer_ai.md` | 3 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch09_the_observer_ai.md` | 35 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch09_the_observer_ai.md` | 372 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch10_the_five_substrates.md` | 306 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch10_the_five_substrates.md` | 626 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch12_the_therapy_gap.md` | 54 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch12_the_therapy_gap.md` | 457 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch12a_observation_requires_substrate.md` | 662 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch12a_observation_requires_substrate.md` | 936 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch12a_observation_requires_substrate.md` | 939 | Chapter reference 'Chapter 23' resolves to chapter 23, which does not exist in this book |
-| FAIL | `books/book2/ch12a_observation_requires_substrate.md` | 941 | Chapter reference 'Chapter 24' resolves to chapter 24, which does not exist in this book |
-| FAIL | `books/book2/ch14_the_fleet.md` | 306 | Chapter reference 'Chapter 23' resolves to chapter 23, which does not exist in this book |
-| FAIL | `books/book2/ch14_the_fleet.md` | 368 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch14_the_fleet.md` | 369 | Chapter reference 'Chapter 23' resolves to chapter 23, which does not exist in this book |
-| FAIL | `books/book2/ch14_the_fleet.md` | 414 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch14_the_fleet.md` | 415 | Chapter reference 'Chapter 23' resolves to chapter 23, which does not exist in this book |
-| FAIL | `books/book2/ch17_the_geometric_foam.md` | 321 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch17_the_geometric_foam.md` | 397 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch19_the_general_intelligence.md` | 102 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch19_the_general_intelligence.md` | 149 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch19_the_general_intelligence.md` | 287 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch19_the_general_intelligence.md` | 422 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch20_the_superintelligence.md` | 398 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch21_the_open_experiment.md` | 633 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch21_the_open_experiment.md` | 634 | Chapter reference 'Chapter 23' resolves to chapter 23, which does not exist in this book |
-| FAIL | `books/book2/ch21_the_open_experiment.md` | 659 | Chapter reference 'Chapter 22' resolves to chapter 22, which does not exist in this book |
-| FAIL | `books/book2/ch21_the_open_experiment.md` | 659 | Chapter reference 'Chapter 23' resolves to chapter 23, which does not exist in this book |
+_No findings._
 
 ## Section B — Gap-script citations
 
@@ -101,7 +73,7 @@ _No findings._
 
 ## Section F — Hedge scan (books/ override — final pass)
 
-**Status:** ! WARN  (44 findings)
+**Status:** ! WARN  (45 findings)
 
 | Level | File | Line | Issue |
 |---|---|---|---|
@@ -149,6 +121,7 @@ _No findings._
 | WARN | `books/book2/ch19_the_general_intelligence.md` | 323 | speculation language in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book2/ch20_the_superintelligence.md` | 325 | speculation language in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 | WARN | `books/book2/ch21_the_open_experiment.md` | 461 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
+| WARN | `books/book2/ch23_the_hybrid_observer.md` | 552 | hedging word 'might' in chapter prose — review whether the surrounding claim is DERIVED (hedge should be removed) or EXPLORATORY/FRAMING (hedge is legitimate but should be tagged explicitly) |
 
 ## Section G — Numerical-claim consistency
 
@@ -158,7 +131,7 @@ _No findings._
 
 ## Section H — Historical claims (review against external sources)
 
-**Status:** · INFO  (10 findings)
+**Status:** · INFO  (12 findings)
 
 | Level | File | Line | Issue |
 |---|---|---|---|
@@ -172,10 +145,12 @@ _No findings._
 | INFO | `books/book2/ch02_the_hallucination.md` | 960 | Historical claim for review: 2019 — Kavli Institute |
 | INFO | `books/book2/ch02_the_hallucination.md` | 1003 | Historical claim for review: 2024 — Chworowski |
 | INFO | `books/book2/ch05_the_hardware.md` | 12 | Historical claim for review: 2018 — Spectre |
+| INFO | `books/book2/ch24_from_stoe_to_bsi.md` | 206 | Historical claim for review: 2025 — February |
+| INFO | `books/book2/ch24_from_stoe_to_bsi.md` | 358 | Historical claim for review: 2026 — Grok |
 
 ## Section I — Citation library status (cite_library lookup)
 
-**Status:** ! WARN  (10 findings)
+**Status:** ! WARN  (12 findings)
 
 | Level | File | Line | Issue |
 |---|---|---|---|
@@ -189,6 +164,8 @@ _No findings._
 | WARN | `books/book2/ch02_the_hallucination.md` | 960 | UNKNOWN cite candidate 'Kavli Institute 2019' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 | WARN | `books/book2/ch02_the_hallucination.md` | 1003 | UNKNOWN cite candidate 'Chworowski 2024' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 | WARN | `books/book2/ch05_the_hardware.md` | 12 | UNKNOWN cite candidate 'Spectre 2018' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
+| WARN | `books/book2/ch24_from_stoe_to_bsi.md` | 206 | UNKNOWN cite candidate 'February 2025' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
+| WARN | `books/book2/ch24_from_stoe_to_bsi.md` | 358 | UNKNOWN cite candidate 'Grok 2026' — not in cite library. Consider adding to data/cite_library/<domain>.json if this is a real citation, or rephrase the prose if it is a year reference rather than a cite. |
 
 ## Methodology
 
