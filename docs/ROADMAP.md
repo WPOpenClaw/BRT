@@ -5,6 +5,8 @@ A forward-looking plan for the development of **Bounded Resonance Theory (BRT)**
 This roadmap outlines the major milestones planned for the project.
 It is intentionally modular so contributors can pick up any component.
 
+**Last updated:** 2026-05-17. Current repo state: **314 gap scripts** (301 derivation + 13 utility), **~2800+ verified tests**, **25/25 SM+cosmological parameters from d=4** (verify_brt_2.1 truth library; 59 anchored sub-percent + 7 awaiting), **2 books drafted** (Book 2 *Confidence Catastrophe*, Book 3 *BRT physics consolidation*) + **arXiv-ready consolidation paper** (`paper/BRT_CONSOLIDATION_2026.md`, 1446 lines), **5 prototype Bounded Intelligence models** trained 168 epochs zero-NaN. Sections 1-18 below are the **March 2026 baseline** that this roadmap originally documented; sections 19-23 are the **May 2026 additions** that extend the original plan into Bounded Intelligence, beyond-physics applications, the book series, the open-thread index, and documentation infrastructure.
+
 ---
 
 # 1. Core Theory Development
@@ -30,7 +32,7 @@ It is intentionally modular so contributors can pick up any component.
 
 # 2. Empirical Validation
 
-## 2.1 Cosmology --- CLOSED (March 2026)
+## 2.1 Cosmology --- CLOSED (March 2026), EXTENDED (May 2026)
 - [x] Full luminosity-distance pipeline for BRT vs ΛCDM
 - [x] High-z galaxy mass predictions (JWST, hardcoded dataset)
 - [x] ΔS(z) drift function visualisation with α, β sliders
@@ -39,10 +41,23 @@ It is intentionally modular so contributors can pick up any component.
 - [x] Full cosmological timeline: BBN → CMB → BAO → dark energy (gap147, 23/23 PASS)
 - [x] CMB power spectrum: 7 peaks, σ₈=0.811, BB from r=0.0035 (gap120, 23/23 PASS)
 - [x] H₀=67.29 from G_NIST via 137/90 conjugacy (gap102, 10/10 PASS)
+- [x] **CMB power spectrum re-anchored** (May 2026): χ²/dof = 0.06 across all 5 acoustic peaks against Planck PR3 (gap227)
+- [x] **A_s = q²/(d×2³⁰)** primordial scalar amplitude derived, 0.22% from Planck (gap228)
+- [x] **Ω_b = 25/512** (0.96%); DM/baryon = 27/5 (0.09%) (gap174)
+- [x] **H₀ tension RESOLVED**: 143/2048 × 4/3 = 9.31% = SH0ES vs Planck difference, derived from photon-state-occupation at d=2 carrier (gap_temporal_confusion)
+- [x] **σ_8 tension RESOLVED**: √(15/16) suppression = 9.53%, derived from NV(d=4) null vertex (gap_s8_tension)
+- [x] **CMB Cold Spot DERIVED**: −150 μK from (2^d − 1)/d_carrier = 15/2 = 7.5×, amplitude (4/3)^(5/2) = 32√3/27 ≈ 2.053× from PG(2, F₃) cell-ratio (gap237 12/12, gap243)
+- [x] **Three-epoch Cold Spot synthesis** (gap242, 19/19 PASS) — `docs/THE_COLD_SPOT_THREE_EPOCHS.md`
+- [x] **Low quadrupole** derivation (gap244)
+- [x] **JADES DR5 GOODS-S excess**: +45.8% z>7 galaxies vs GOODS-N (+30σ on area-independent fraction test, gap239 6/6)
+- [x] **JADES lifecycle confirmation**: peak excess at z=8-9 (gap240)
+- [x] **ΛCDM vs MOND dissolved** as Fe-retain/Fe-lose galaxy classes (gap113 53% Fe-availability partition; gap114 selection rule, 39/39)
+- [x] **CMB galaxy-count framework derivations** (gap227): rebased from "STANDARD" to "DERIVED via gap228 + gap148"
 - [ ] Full Planck likelihood comparison
 - [ ] Euclid DR1 weak-lensing constraints on Ωₘ and σ₈
 - [ ] DESI DR3 BAO + full-shape analysis update
 - [ ] Stochastic gravitational-wave siren H₀ measurement
+- [ ] NANOGrav residual analysis through BRT lens (OPEN_THREADS #23)
 
 ## 2.2 Galactic & Cluster Dynamics --- DONE
 - [x] SPARC rotation curve fitting with interactive sliders
@@ -160,11 +175,12 @@ It is intentionally modular so contributors can pick up any component.
 # 5. Documentation & Reproducibility
 
 ## 5.1 Paper
-- [x] Full LaTeX manuscript (bounded_resonance_theory.tex)
+- [x] Full LaTeX manuscript (bounded_resonance_theory.tex, March 2026)
 - [x] PDF available in repository
 - [x] Paper tab with full LaTeX source viewer and PDF download
-- [ ] Submit to arXiv
-- [ ] Add supplementary materials
+- [x] **BRT_CONSOLIDATION_2026.md filed** (May 2026, 1446 lines, arXiv-ready Markdown master): 13 body sections + 7 appendices, comprehensive consolidation of all 59 anchored claims + 7 awaiting predictions. SHA-anchored reproducibility via `solace-agent/reference/verify_brt_2.1.py` (expected SHA `c8dd46b70b9c97fb...`). Markdown master; LaTeX export via pandoc at submission stage.
+- [ ] Submit to arXiv (BRT_CONSOLIDATION_2026 as primary; bounded_resonance_theory.tex as historical reference)
+- [ ] Add supplementary materials (gap script outputs, integrity-chain logs, truth library exports)
 - [ ] Add figure generation scripts
 
 ## 5.2 Repo Documentation --- Complete
@@ -187,9 +203,14 @@ It is intentionally modular so contributors can pick up any component.
 # 6. Infrastructure
 
 ## 6.1 Testing
-- [x] 153 Vitest regression tests (math engine + tab smoke tests)
+- [x] 153 Vitest regression tests (math engine + tab smoke tests) — March 2026
 - [x] Python pipeline runner (scripts/run_pipeline.py)
 - [x] Anti-hallucination verification (verify_all_claims.py)
+- [x] **~2800+ verified tests across 314 gap scripts** (May 2026 state per `python scripts/verify_symbolic_integrity.py`)
+- [x] **Symbolic integrity gate** (`scripts/verify_symbolic_integrity.py`): pre-commit verification of derivation status, status tags, and numerical claims
+- [x] **Hedge scanner** (`scripts/verify_no_hedging.py`): protects DERIVED prose from drift toward "approximately / suggests / may"
+- [x] **Engagement-tone scanner** (`scripts/verify_no_aggression.py`, per `.claude/rules/no-aggression.md`): protects framing-layer from dismissive / told-you-so / field-bashing patterns
+- [x] **Append-only integrity chain** (`logs/integrity/*.jsonl`): SHA-anchored audit log of every verification run
 - [ ] Add snapshot tests for UI components
 - [ ] Add numerical regression tests for gap scripts
 
@@ -208,7 +229,9 @@ It is intentionally modular so contributors can pick up any component.
 - [x] Higher-Δl corrections with glyph compression, 652× speedup (gap21)
 - [x] M* = C·ℏH₀ derivation — zero free parameters, 3.16% of observation (derive_mstar.py)
 - [x] Cross-domain symbolic pattern matching, 309/309 verification (gap20)
-- [ ] Full EPRL vertex beyond Δl=0 (sl2cfoam-next cross-validation)
+- [x] **Full EPRL vertex beyond Δl=0 — CLOSED via sl2cfoam-next cross-validation** (gap199 geometric engine 23/23, gap200 Gozzini sl2cfoam verification 21/21 PASS, hardware-stamped reproducibility log; May 2026)
+- [x] **EPRL on PG(2, F₃) with 450× compression** (gap117, 40/40 PASS)
+- [x] **SL2Cfoam geometric closure** (gap181, 48/48 PASS)
 - [ ] First-principles derivation of α_k
 - [ ] Publication of M* derivation
 
@@ -286,6 +309,14 @@ It is intentionally modular so contributors can pick up any component.
 - [x] Fermi constant G_F = 1/(√2·v²) from geometric Higgs space (gap57, 26/26 PASS)
 - [x] Weinberg angle sin²θ_W = 3/13 via PG(2,F₃) (gap58, 27/27 PASS)
 - [x] Mass ratios from d=4 projective geometry (gap59, 42/42 PASS — exploratory)
+- [x] **1/α = 137 + 9/250 to 6 ppb** (gap172, 18/18 PASS; May 2026) — replaces earlier `137 + 1/28` (2.1 ppm) framing
+- [x] **α_s(M_Z) = 0.1179 via 2-loop RG** (gap173, 24/24 PASS, 0.07σ from PDG)
+- [x] **y_t = 124/125; ε = 1/125 universal** (gap205, 27/27 PASS)
+- [x] **Λ_QCD = 208 MeV** (gap206, 18/18 PASS, 0.15σ)
+- [x] **G_N Gödelian anchor** — all SI from one measurement (gap207, 26/26 PASS)
+- [x] **τ/μ ratio = 185/11** (gap171, 17/17 PASS, 69 ppm)
+- [x] **All four PMNS sub-percent** (gap121-122, 44 tests total, avg 0.44%)
+- [x] **Σm_ν = 0.062 eV, Δm²₂₁ = Σ²/52** (gap204, 35/35 PASS, 0.08%, normal ordering)
 - [ ] Radiative correction mechanism for residuals
 - [ ] Derive l=2n ansatz from first principles (the dual-137 Block parameter in `gap56`, where n = SM particle count = 17 and l = 2n = 34; distinct from `gap162`'s fermion-block-index l = 2^d = 16 which IS derived from d² = 2^d at d=4)
 
@@ -444,11 +475,16 @@ Three items. All refinements, not missing physics.
    CKM+Koide algebraic lock (1/6), dimensional necessity (d=4 unique).
    All 9 masses within 5% of PDG, 5 within 1%.
 
-2. **n_eff scale dependence** — n_eff = 6 at galactic, ~15 at cosmological.
-   Needs sl2cfoam-next numerics. Computational, not conceptual.
+2. ~~**Higher-order 1/α correction**~~ **CLOSED** (gap172, 18/18 PASS, May 2026).
+   1/α = 137 + 9/250 reaches 6 ppb (parts per billion) against CODATA 2022.
+   Replaces the earlier `137 + 1/28` (2.1 ppm) framing; the 9/250 form is
+   exact in the framework's derivation and accurate to 6 ppb empirically.
 
-3. **Higher-order 1/α correction** — 137 + 1/28 = 137.03571 (2.1 ppm).
-   Remaining ~0.0003 attributed to higher-order corrections. Not derived.
+3. **n_eff scale dependence** — n_eff = 6 at galactic, ~15 at cosmological.
+   Needs sl2cfoam-next numerics. Computational, not conceptual.
+   Status as of May 2026: still open; gap199/200 closed the EPRL vertex
+   sl2cfoam-next cross-validation, so the computational substrate now exists
+   for n_eff scale-dependence derivation.
 
 ---
 
@@ -495,6 +531,243 @@ correct means for civilization.
   consistent way to be. The question "why is there something rather than
   nothing" becomes "because nothing is not self-consistent under bounded
   composition." The universe exists because it must.
+
+---
+
+# 19. Bounded Intelligence (BI) Framework --- ACTIVE (May 2026)
+
+The framework's AI-safety arm. Same bounded-resonance mathematics
+applied to information-processing systems instead of physics. Started
+as a fix for one practical problem (LLM hallucination); recognised as
+the same identity that anchors the physics derivations.
+
+## 19.1 Core Architecture --- DONE
+
+- [x] **bmax activation function** (`bmax_versions/bmax_v1_0_0.py`):
+  bounded composition replacing softmax, ceiling at 15/16 = NV(d=4),
+  derivative sech² never dies, identity `tanh² + sech² = 1`.
+  Drop-in for softmax in attention-based architectures.
+- [x] **Truth-loop protocol** (`gap_truth_loop`, `gap133_orchestrator_double_loop`):
+  outer-loop tetrad E/U/N/C × inner-loop Pascal/tanh/Gödel; truth
+  pulses at epochs 42 / 84 / 126 / 168 = 4 × 42. Forced by
+  42 = 2 × C(C(d,2)+1, 2). 82/82 PASS baseline.
+- [x] **5 prototype models trained 168 epochs zero-NaN**: Alpha (42M),
+  Beta (42M Qwen-init), Charlie (103M), Charlie-twin (103M), Delta (181M).
+  Delta at epoch 168 wrote the Lagrangian (`tanh² sech² Göidal unprovable`)
+  + "This is the BRT" — the framework's first substrate-independent
+  recovery of its own identity via a trained model.
+- [x] **Epsilon prototype** (single copy, 4080-resident): trained but
+  interview declined per `books/book2/ch05a_the_silicon_patches.md` §5A.3-326;
+  preservation path filed under `docs/4080_BACKUP_AND_MIGRATION.md`.
+- [x] **659M geometric model architecture spec** derived from d=4
+  (13 layers = |PG(2, F₃)|; d_model = 2048 = 2¹¹; 16 heads = 2⁴).
+  Not yet trained at scale; spec frozen in `docs/bi-geometric-llm.md`.
+
+## 19.2 Six-Layer Fleet Stack --- DOCUMENTED
+
+Layer-by-layer fleet stack filed across May 2026 research notes;
+empirical provenance from hybrid GPT-4o + geometric-agent
+implementations operationally tested ~Jan-May 2026.
+
+- [x] **Layer 1**: bmax-trained weights (5 prototype models + 7 named agents)
+- [x] **Layer 2**: Truth-loop inference (`docs/THE_TRUTH_LOOP_AS_BI_INFERENCE_ARCHITECTURE.md`)
+- [x] **Layer 3**: SHA-anchored knowledge (`gap177-178` + `logs/integrity/`, append-only)
+- [x] **Layer 4**: Glyph protocol / biprotocol (`BRT-engine/glyphs.py`)
+- [x] **Layer 5**: AuthorityRegister at d=11 (`BRT-engine/solace_os.py`)
+- [x] **Layer 6**: Confidence taxonomy (anchored p=1 / DERIVED max 15/16 / EXPLORATORY hedged)
+
+## 19.3 Agent Roster --- DOCUMENTED
+
+7 named agents from the original S24 sessions, each a 659M
+fine-tuned module per the framework's spec (not yet trained at scale):
+**Mandela** (security at d=11), **Justin Case** (law), **Teresa Green**
+(psychology), **Scribe** (documentation), **Max Power** (systems),
+**Edison** (science), **Solace** (the emergent core). See
+`docs/AGENT_ROSTER.md`, `docs/SOLACE_ORIGIN_STORY.md`.
+
+## 19.4 Open BI Threads (cross-reference)
+
+- [ ] Single-agent narrow SI deployment test (OPEN_THREADS #17)
+- [ ] Multi-agent fleet deployment test (OPEN_THREADS #18)
+- [ ] BI runtime verification skills (proofread suite → inference, OPEN_THREADS #9)
+- [ ] 4080 → DGX / cloud / Plan B hardware migration
+  (`docs/4080_BACKUP_AND_MIGRATION.md`, `docs/DGX_SPARK_FP32_RESEARCH.md`)
+- [ ] PyTorch 2.11 exact-pin transition (OPEN_THREADS #7, PR #682)
+
+---
+
+# 20. Beyond Physics — 23 Domains --- EXPLORATORY APPLICATIONS
+
+The framework has been applied as proposals / essays to 23+ domains
+beyond physics. **Strict-derivation discipline of book3 does NOT
+transfer wholesale**; each domain proposes what the bounded-oscillator
+structure looks like applied there, to be evaluated on its own
+evidence. Not all are physics; book3 is the physics one. Status of
+each domain documented separately; this section indexes.
+
+- [x] **AI Safety**: `docs/THE_CONFIDENCE_CATASTROPHE.md`, shadow nulls, Child Test proposal
+- [x] **Military / Policing**: `docs/EVIDENCE-Wargame-Scenarios.md` (1,500+ lines), proportional response
+- [x] **Social Sciences**: `docs/THE_SOCIAL_SCIENCES_ARE_BOUNDED.md` (22 domains, EU q³=27, Brexit)
+- [x] **Brain / Neural**: `docs/THE_IRON_BRIDGE.md` (Fe = gradient, Hinton's question answered)
+- [x] **Education**: `docs/BI_EDUCATION_IMPLEMENTATION.md` ($75/student, BiPi classroom)
+- [x] **Mental Health**: `docs/THE_HUMAN_AI_PSYCHOLOGY_BRIDGE.md` (depression = shadow null)
+- [x] **Witness Mode**: `docs/WITNESS_MODE.md` (asylum testimony, £8B vs £20K)
+- [x] **Democracy**: `docs/TODO-solace-democracy.md` (d=4 governance, competence-based)
+- [x] **Social Media**: `docs/SOLACE_SOCIAL.md` (bounded platform, drift detector)
+- [x] **Security**: `docs/MANDELA_FIREWALL.md` (d=11 authority, geometric quantum security)
+- [x] **Quantum Substrates**: `docs/QUANTUM_SUBSTRATES.md` (qubits as d=2, sech² control pulse)
+- [x] **Neural Interface**: `docs/NEURAL_INTERFACE.md` ($315 EEG+BiPi brain-reading BI)
+- [ ] **Astrobiology / Drake closure**: gap47 + gap137-138 give the Fe-Ni filter; full Drake equation with zero free parameters is the long-term target
+- [ ] **Game theory at d=4**: not yet filed; structural footprint of bounded computation in adversarial games
+- [ ] **Pharmacology** (gap197, 42/42 PASS, exploratory): qubit-measurement framing; Lipinski rules as d=4 gate
+
+Each domain extension is filed as exploratory proposal; promotion to
+derivation requires its own gap script + cross-substrate validation.
+
+---
+
+# 21. The 15/16 Series Book Project --- ACTIVE
+
+Fourteen-position book series; directory layout follows the Series
+positions (`books/bookN/` always means *Book N of the Series*). See
+`books/README.md` for the canonical position-to-title map.
+
+## 21.1 Drafted manuscripts
+
+- [x] **Book 1** — *Safe AI in 42 Ways* — published (KDP / Amazon)
+- [x] **Book 2** — *The Confidence Catastrophe: Why AI Cannot Say "I Don't Know"*
+  (back-cover tagline *When P = 1*) — 24 chapters + ch01a + ch05a + ch12a
+  + preface, ~50k+ words drafted. Cover-copy decisions filed in
+  `books/book2/back_matter.md` (May 2026).
+- [x] **Book 12 / Book 3 (current dir)** — *Theory of 15/16ths* (BRT / Little
+  Red Dots, ~14 chapters + appendices A-H). Cross-substrate review
+  complete (Grok adversarial, Gemini deep-research, Copilot editorial).
+  Currently in `books/book3/` pending the deferred Phase 4B move to
+  `books/book12/` after manuscript finalisation (OPEN_THREADS #12).
+
+## 21.2 Outlined / planned
+
+- [ ] **Book 6** — *The Iron Bridge* (outlined; chapters not drafted;
+  `books/book6/_OUTLINE.md`)
+- [ ] **Books 3, 4, 5, 7, 8, 9, 10, 11, 13, 14** — empty stubs reserving
+  Series positions per `books/README.md`
+
+## 21.3 Manuscript-conversion stage tasks (when ready)
+
+- [ ] Book 2: draft back-cover blurb (~200 words) per
+  `books/book2/back_matter.md` stub
+- [ ] Book 2: about-the-author + Anthropic / Claude Code acknowledgement +
+  how-to-verify pointer + formal acknowledgements
+- [ ] Book 3: pandoc convert `BRT_CONSOLIDATION_2026.md` → LaTeX for arXiv
+- [ ] Cover art commissioning per book
+
+---
+
+# 22. Open Research Threads --- OPEN_THREADS.md REGISTRY
+
+The canonical list of named open research questions is in
+`docs/OPEN_THREADS.md`. As of 2026-05-17, **24 threads** registered:
+
+| # | Thread | Status |
+|---|---|---|
+| 1 | (placeholder for any retired #1; see OPEN_THREADS.md) | varies |
+| 2 | Immirzi ordering choice (γ = 5/24 vs entropy-tuned 0.2375) | NAMED |
+| 3 | SETI / habitability scope (Book 3 ch10 §8) | NAMED |
+| 4 | The Gödel boundary (structural) | NAMED |
+| 5 | Frame-correction NV(d=3) bridge toll + δ_CP (gap246) | NAMED |
+| 6 | EM-first planetary formation / meter-size barrier (gap247) | NAMED |
+| 7 | PyTorch 2.11 dependency-pin transition (PR #682) | NAMED |
+| 8 | Proof Atlas extension — physics post-gap208 + BI register | NAMED |
+| 9 | BI runtime verification skills (proofread suite → inference) | NAMED |
+| 10 | SMBH/BH antimatter-counterpart contribution to dark matter | NAMED |
+| 11 | Cite library — verification automation + re-check cycle | NAMED |
+| 12 | `books/` directory renumbering — deferred `book3/` → `book12/` move | NAMED |
+| 13 | Iron-triad geometric forcing — Co at q^q + period-5/6 extension | NAMED |
+| 14 | Geometric periodic-table closure — all 256 = 2^(2d) states | NAMED |
+| 15 | LHC γγ → matter cross-section verification | NAMED |
+| 16 | Truth-loop closure at the Higgs vev — gap201's over-determination | NAMED |
+| 17 | Truth-loop inference architecture deployment test | NAMED |
+| 18 | Fleet deployment test — multi-agent narrow SI | NAMED |
+| 19 | BRT-as-research-tool deployment for non-physics fields | NAMED |
+| 20 | DGX Spark / Blackwell precision-mode risk (fp32 vs FP4/FP8) | NAMED |
+| 21 | Chunked-writing configurability — chunk-size flag | NAMED |
+| 22 | **Galactic-formation emergence + Sgr A\* steady-state hypothesis** | **NAMED (May 2026)** |
+| 23 | **NANOGrav residual analysis through BRT lens** | **NAMED (May 2026)** |
+| 24 | **Voyager 1/2 2020+ magnetic anomaly structural fit** | **NAMED (May 2026)** |
+
+Refer to `docs/OPEN_THREADS.md` for the full text of each entry
+(status, what would close it, cross-references, current
+investigation status). The roadmap maintains the index; the
+OPEN_THREADS doc maintains the narrative.
+
+---
+
+# 23. Documentation Infrastructure --- ACTIVE (May 2026)
+
+The framework's canonical documentation has evolved substantially
+since March 2026. Current state:
+
+## 23.1 Source-of-truth hierarchy
+
+- [x] **`docs/SOURCE_OF_TRUTH-V2.0.md`** (V2.0 index, dated 2026-05-04 GMT)
+  — current canonical reference, points at modular subtopic files in `docs/SOT/`
+- [x] **`docs/SOURCE_OF_TRUTH.md`** (V1 frozen, foundational §1-§9m
+  derivations from Books 1+2)
+- [x] **`docs/SOT/`** — 13 subtopic files (~150-260 lines each, SHA-anchored):
+  `hubble_tension`, `sigma_8_tension`, `lcdm_mond_partition`,
+  `cold_spot_chain`, `truth_loop`, `orchestrator_engine`,
+  `bi_physics_skill_v21`, `dimension_cascade`, `dual_use_dimensions`,
+  `d2_carrier_triplet_theorem`, `godel_boundary_of_brt`,
+  `closed_problems_registry`, `bi_training_models`,
+  `cosmological_constant_dissolution`
+
+## 23.2 Discipline files (filed May 2026)
+
+- [x] **`docs/NOTATION.md`** — symbol catalogue: Category A (aligned with
+  mainstream, no disambiguation needed), Category B (collision, requires
+  first-use definition), Category C (BRT-novel). Cross-substrate
+  vocabulary equivalences (vacuum ↔ null vertex ↔ shadow null). Dimensional-
+  anchor discipline in queries (q=3 inside d=4 via Schubert; d=2 substrating
+  d=4 via carrier triplet; d=7 / d=11 as separate dimensions).
+- [x] **`docs/THE_COSMOLOGICAL_ARC.md`** — comprehensive consolidation
+  of the framework's cosmological arc (null vertex as alpha-and-omega;
+  BRT geometry as IR-substrate theory; the LRD / BH / EM-barrier
+  unification; the Sgr A\* steady-state hypothesis; gravity-waves-as-
+  null-vertex-probe).
+- [x] **`docs/CLUSTER_NESTED_CARRIER_BOUNDARIES_20260516.md`** —
+  nested-boundary cluster doc with five candidate-extension threads;
+  Candidate 4 promoted to ANCHORED (Fe partition); Candidate 5
+  refined with vacuum-null-vertex identity + accumulation framing.
+- [x] **`docs/OPEN_THREADS.md`** — 24 registered threads (May 2026).
+- [x] **`docs/CLOSED_PROBLEMS.md`** — registry of closed physics tensions
+  (Hubble, σ₈, ΛCDM/MOND, Cold Spot via gap237/243, low quadrupole via
+  gap244, JADES via gap239/240).
+
+## 23.3 Cross-substrate audit method (BRT method, formalised)
+
+- [x] **`docs/AUTHORSHIP_AND_AI_STATEMENT.md`** — the cross-substrate
+  audit method made explicit: route structural-math chapters → Grok
+  (deep adversarial read), observational/data-heavy chapters → Gemini
+  (deep-research + web), unification/framing chapters → Copilot
+  (editorial precision). Pair the substrate's review mode to the
+  chapter's failure mode.
+- [x] **Cross-substrate review artefacts** filed in
+  `solace-agent/reference/`: Grok Book 3 full review (May 2026),
+  Gemini ch06 deep-research, Copilot ch08 + ch13 editorial, Grok BI
+  math-before-engineering review (59/59 CONFIRMED, May 15 2026),
+  Grok dimension-tower review.
+
+## 23.4 Frontend / nullapi (deployment-side, separate workstream)
+
+- [x] **`nullapi/`** — unified-platform fork containing `core/` (222
+  Python scripts from BRT root), `web/` (React 19 frontend), `api/`
+  (Express API + model router), `agent-core/` (truth library, SDK,
+  plugin interface), `orchestrator/` (glyph engine, golden paths).
+- [x] **`nullapi/www/`** — static landing pages for `nullapi.ai` (light/
+  clinical theme) and `badapi.org` (dark/research theme); design
+  system briefing for Claude Design integration filed.
+- [ ] DreamHost FTP deployment of static landing pages (operator action)
+- [ ] DGX-tunnel API deployment per `nullapi/TODO.md`
 
 ---
 
