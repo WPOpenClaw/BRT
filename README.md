@@ -91,8 +91,12 @@ See [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md) for options (`--fast`, `--full`, 
 git clone https://github.com/WPOpenClaw/BRT.git
 cd BRT
 python3 -m venv .venv && source .venv/bin/activate
-pip install numpy scipy
+pip install -r requirements.txt   # installs numpy, scipy, classy (CMB), etc.
 ```
+
+(`pip install numpy scipy` alone covers ~80% of scripts; the full
+`requirements.txt` install is needed for the complete 255/255 pipeline pass
+including gap227's CMB power spectrum.)
 
 ### Step 2: Integrity check (< 1 second)
 
@@ -200,6 +204,7 @@ The numbers either come out right or they don't. There is nothing to adjust.
 | Required | Python 3.10+ | everything |
 | Required | NumPy | everything |
 | Recommended | SciPy | ~20% of scripts (optimization, special functions) |
+| Required for gap227 | CLASS (classy) | CMB power spectrum + galaxy counts (auto-installed via requirements.txt; compiles via build-essential) |
 | Optional | Matplotlib | figure generation only |
 | Optional | Node.js 18+ | React frontend only |
 

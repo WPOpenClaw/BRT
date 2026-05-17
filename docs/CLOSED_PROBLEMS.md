@@ -102,13 +102,30 @@ Required citation: `gap_s8_tension`.
 but fails on small scales; MOND fits galaxies but fails on clusters.
 No consensus on a unified framework."
 **BRT closure:** Both frameworks are scale-projections of one d=4
-geometry. The Fe-partition gives 53% ΛCDM (cosmological / global) +
-47% MOND (galactic / local) from the same iron-shell decomposition
-that separates global from local at every scale BRT touches.
+geometry. **The 53% is specifically the Fe-availability partition**
+(gap113): across 9 independent measurements at 4 scales (galaxy, star,
+planet, orbital), 53% sits on the Fe-retaining side and 47% on the
+Fe-losing side, with joint p ≈ 10⁻¹⁴ under null. ΛCDM and MOND are
+**not competing theories** (per gap114: "BRT and MOND are not competing
+theories — they are two descriptions of the same partition"); they
+describe two classes of galaxies differentiated by Fe retention:
+53% retain Fe → chemistry → observers; 47% lose Fe to galactic winds →
+no complex chemistry. The ΛCDM/MOND choice IS the cosmological-scale
+manifestation of this Fe partition, not a separate cosmological-model
+selection criterion.
 
-Predicted: 53/47 partition is GEOMETRIC, not fitted.
-Verified: 9 measurements across 5 scales sit in a 0.67% band around
+Predicted: 53/47 partition is GEOMETRIC and Fe-availability anchored,
+not fitted.
+Verified: 9 measurements across 4 scales sit in a 0.67% band around
 the 53/47 split, joint p ≈ 10⁻¹⁴ under null.
+
+**Caveat on extension**: the 53% reflects Fe-availability and Fe-
+retention physics at the specific scales gap113 surveys (galaxy
+classifications, stellar populations, planet hosts, orbital periods).
+It does NOT generalise to a "53% cosmological-model partition" that
+applies to arbitrary other measurements — every measurement family has
+its own partition structure or none at all. Treat 53/47 as a specific
+finding about Fe availability, not as a universal model-selection ratio.
 
 Required citations: `gap113`, `gap114`.
 
