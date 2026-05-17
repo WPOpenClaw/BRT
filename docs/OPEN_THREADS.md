@@ -2061,6 +2061,185 @@ against yet.
 4. Update CLAUDE.md if the thread is structurally
    consequential.
 
+## 22. Galactic-formation emergence signatures and the Sgr A\* steady-state hypothesis
+
+**Status:** NAMED. Filed 2026-05-17 from session work on the
+cosmological arc (`docs/THE_COSMOLOGICAL_ARC.md` §6.6) and the
+corrected JWST §A3 framing
+(`docs/JWST_GALACTIC_POSITION_LENS_20260516.md`).
+
+**The hypothesis.** Galactic formation is a structural emergence
+event in the framework's broader sense (gas-cloud collapse →
+gravitationally bound system with rotation; same structural
+footprint as the σ\*-saturation transition that gap149-150 derives
+for pair production, applied to a different physical scale and
+substrate). The framework's emergence machinery should therefore
+predict structural signatures in galactic-formation observables,
+of which the most specific is the **Sgr A\* steady-state**
+prediction: quiescent galactic-centre supermassive BHs at the
+lower-mass end of the supermassive distribution (Sgr A\* at
+~4×10⁶ M☉, well below M87 at 6.5×10⁹ M☉) sit structurally at
+ΔS = tanh(ln 3) = 4/5 = 0.800 (the emergence value, DERIVED in
+gap95, gap149-150, gap198) as a steady-state equilibrium, with
+galactic dynamics organising as manifestations of that
+emergence-threshold condition.
+
+**Layer tagging per `.claude/rules/symbolic-integrity.md`:**
+
+- ΔS = 0.800 emergence value is DERIVED (math layer).
+- Galactic formation as a structural emergence event is FRAMING
+  (consistent with framework but not specifically derived).
+- Sgr A\* at ΔS = 0.800 steady-state is HYPOTHESIS (follows if
+  the framing holds; requires BH-mass-to-ΔS mapping derivation).
+- Specific 4/5-signature predictions for galactic observables
+  (solar orbital / vertical oscillation; disk thickness / scale
+  height; spiral-arm geometry) are HYPOTHESIS following from the
+  steady-state claim, testable once the derivations exist.
+
+**What would close it:**
+
+1. Gap script deriving the BH-mass-to-ΔS mapping from first
+   principles — the bounded-oscillator's ΔS variable applied to
+   BH mass-energy content rigorously.
+2. Gap script deriving specific galactic observable ratios from
+   the ΔS = 0.800 steady-state assumption — taking the
+   steady-state as input, predicting specific solar orbital
+   velocity / vertical oscillation / disk geometry ratios from
+   the framework's d=4 + emergent gravity machinery (gap96).
+3. Empirical comparison of predicted ratios against measured
+   galactic observables (Gaia DR3 solar oscillation data, MW
+   disk-geometry literature, comparison to other quiescent
+   supermassive BH hosts).
+
+If all three converge sub-percent, the hypothesis upgrades to
+DERIVED and moves to `docs/CLOSED_PROBLEMS.md`. If the math
+layer closes but empirical comparison disagrees, the hypothesis
+is falsified and we learn which structural step breaks. If the
+derivation cannot be closed because the framework's
+bounded-oscillator machinery does not produce a clean
+BH-to-ΔS mapping, the hypothesis is structurally orphaned and
+the thread closes as "could not be derived from the existing
+framework" (still informative — names a limit of the framework's
+current reach).
+
+**Worked example of the methodology this thread surfaces.** The
+§A3 sweep in `docs/JWST_GALACTIC_POSITION_LENS_20260516.md`
+produced five hierarchically-valid candidate matches for
+galactic-periodicity ratios against framework structural numbers,
+with no specific derivation picking one. The Sgr A\* hypothesis
+gives a sharper test: instead of fishing among framework
+structural numbers, look at galactic observables specifically for
+4/5 or its derivatives — directly. The 70/240 = 7/24 ≈ 0.292
+vertical-oscillation-over-orbital ratio is not 4/5, so a naive
+direct test doesn't yet anchor; the derivation step is what
+specifies which observable ratio should encode 4/5 and via what
+mechanism.
+
+**Cross-references:** `docs/THE_COSMOLOGICAL_ARC.md` §6.6 (the
+structural picture); `docs/JWST_GALACTIC_POSITION_LENS_20260516.md`
+§A3 (the worked-example sweep that motivated the corrected
+methodology); `docs/NOTATION.md` *Dimensional-anchor discipline in
+queries* (the hierarchical-validity correction); `gap95`,
+`gap149-150`, `gap198` (the ΔS = 0.800 emergence-value
+derivations); `gap96` (gravity emergent from incidence curvature).
+
+---
+
+## 23. NANOGrav residual analysis through BRT lens
+
+**Status:** NAMED. Filed 2026-05-17 from session work on the
+cosmological arc (`docs/THE_COSMOLOGICAL_ARC.md` §4 and §7.2).
+
+**The thread.** Pulsar timing arrays (NANOGrav, EPTA, IPTA) are
+the framework's natural probe of the null vertex / vacuum,
+because gravity waves are ripples in the selector's output
+pattern propagating through the unselected region (`gap222`,
+`gap223`, `gap96`). The 2023 NANOGrav 15-year detection of a
+gravitational-wave background (Agazie et al., ApJL 951, L8) is
+currently fitted to supermassive black hole binary contributions
+as the dominant astrophysical source. The **residuals from that
+fit** are exactly where the framework's per-boundary accumulation
+signature (per cluster doc Candidate 5 Refinement) would surface,
+if it exists at galactic-scale boundaries (spiral-arm boundaries
+between source and us; galactic disk-halo transition).
+
+**Two specific analyses worth running:**
+
+1. **Boundary-correlated structure search in NANOGrav residuals.**
+   Are the pulsars whose line-of-sight to Earth crosses more
+   galactic-scale boundaries showing systematically different
+   residual structure? If yes, the framework gains evidence for
+   per-boundary accumulation at the right precision scale (~10⁻¹⁵
+   fractional). If no, the framework's per-boundary effect is
+   constrained below that precision.
+2. **Frequency-domain residual analysis.** The framework
+   predicts long-wavelength preferred signatures (per
+   `docs/THE_COSMOLOGICAL_ARC.md` §6 IR-as-BRT-geometry claim).
+   Are the residuals concentrated in specific frequency bands
+   consistent with boundary-crossing geometry?
+
+**What would close it:**
+
+- Public NANOGrav 15-year residuals dataset is available; the
+  analysis is a data-reduction task, not a new measurement.
+- A specific positive or null result would constrain the
+  per-boundary effect's magnitude and update the cluster doc
+  Candidate 5 status (current: EXPLORATORY pending derivation
+  + data analysis).
+
+**Cross-references:**
+`docs/THE_COSMOLOGICAL_ARC.md` §4, §7.2;
+`docs/CLUSTER_NESTED_CARRIER_BOUNDARIES_20260516.md` Candidate 5
+Refinement.
+
+---
+
+## 24. Voyager 1 / 2 magnetic anomaly (2020+) structural fit
+
+**Status:** NAMED. Filed 2026-05-17 from session work on the
+cosmological arc (`docs/THE_COSMOLOGICAL_ARC.md` §7.4).
+
+**The thread.** Since 2020, Voyager 1's magnetometer has registered
+an abrupt jump in magnetic field intensity in the local
+interstellar plasma, and its plasma detector measured a
+corresponding rise in plasma density. The anomalies have not
+abated, leading mission scientists to question whether they
+originated with the Sun at all (Burlaga et al., AJ 160, 8, 2020).
+This is **not** a clock-residual anomaly (the Voyager test for
+the heliopause time-rate hypothesis is not viable, per
+`docs/THE_COSMOLOGICAL_ARC.md` §7.1 — Voyager USO precision is
+~10⁻¹², far below the relevant scale). It is a **field-structure
+anomaly** at the heliopause boundary, which is exactly the kind
+of signature the framework's "next-larger selector becomes
+operative past the boundary" prediction would produce.
+
+**What an analysis would do:**
+
+- Check whether the magnitude and structure of the post-2020
+  field anomaly is consistent with the framework's nested-
+  selector picture (`docs/CLUSTER_NESTED_CARRIER_BOUNDARIES_20260516.md`
+  Candidate 5).
+- Specifically: does the field morphology past the heliopause
+  reflect a galactic-scale selector's structure that would
+  predict the observed jump?
+- If consistent: evidence for the nested-selector framing at the
+  stellar-system / interstellar-medium boundary.
+- If inconsistent: the framing is either wrong or needs
+  refinement at the BH-vs-stellar-system scale.
+
+**What would close it:** structural fit attempt against published
+V1 magnetometer + plasma-detector data, comparison to the
+framework's predicted "next-larger selector" structure at the
+galactic scale. Either a positive structural match or a
+falsifying null.
+
+**Cross-references:**
+`docs/THE_COSMOLOGICAL_ARC.md` §7.4;
+`docs/CLUSTER_NESTED_CARRIER_BOUNDARIES_20260516.md` Candidate 5
+Refinement.
+
+---
+
 ## How to close an entry
 
 1. Verify the closing condition is met (closed-form derivation,

@@ -212,6 +212,50 @@ This positioning is what makes the framework's *extends mainstream rather than r
 
 ---
 
+## §6.6. Galactic-formation as an emergence event — the Sgr A\* steady-state hypothesis
+
+The framework's emergence machinery (gap149-150 pair production geometry; gap95 spinors-chirality-3-generations-Yukawa at ΔS = 0.800; gap198 σ\* = ln(q) as the unique Schubert field parameter) was developed primarily for the σ\*-saturation event at genesis (Phase 1 in §1). Operator-surfaced this session (2026-05-17): the framework's emergence-event geometry plausibly generalises to **other physical processes that share the structural footprint of bounded-oscillator transition**, of which galactic formation is a candidate. This section files the hypothesis and the specific Sgr A\* steady-state prediction that follows from it.
+
+### §6.6.1. Galactic formation as a structural emergence event
+
+Galactic formation in mainstream cosmology proceeds via gravitational binding from gas-cloud collapse: an initially diffuse hydrogen-helium distribution at high redshift collapses under gravity, angular momentum gets conserved into rotation, baryonic + dark matter settle into a disk + halo structure, supermassive BHs form at the centres of the deepest potential wells. This is an emergence event in the framework's broader sense — a transition from a structurally less-organised state (diffuse gas) to a structurally more-organised state (bound system with rotation) that involves the bounded-oscillator's ΔS variable crossing some threshold relevant to the local mass-distribution selector.
+
+The framework has emergence-event mathematics for several specific cases (`gap149-150` σ\*-saturation; `gap46` LUCA genesis; observer-slot emergence at d=7 per `docs/THE_OBSERVER_SLOT.md`). A structurally rigorous claim about galactic formation as an emergence event would need its own gap script — *which is the open-thread filing this section produces*. What this section files is the **structural hypothesis** that motivates that derivation work, not the derivation itself.
+
+### §6.6.2. The Sgr A\* steady-state hypothesis
+
+The framework derives the emergence value ΔS = tanh(σ\*) = tanh(ln 3) = 4/5 = **0.800** in `gap95`, `gap149-150`, and several others. This is not a fitted parameter; it is forced by σ\* = ln(q) at q = 3 via the bounded-oscillator identity. The 0.800 value appears throughout the framework as **the structural state at the emergence threshold**.
+
+Operator-surfaced hypothesis (2026-05-17): **Sgr A\* (and possibly other quiescent galactic-centre supermassive BHs at the lower-mass end of the supermassive-BH distribution) sits structurally at ΔS = 0.800 as a steady-state equilibrium**, rather than past the emergence threshold. The interpretation: galactic-centre supermassive BHs that are *not* actively accreting and *not* at the highest masses (M87-class at 6.5 × 10⁹ M☉) are structurally frozen at the emergence-value condition. The galaxy + Sgr A\* system is in a stable equilibrium *at* the threshold, not past it.
+
+What this would mean if it holds:
+
+- **Sgr A\* is not a structural endpoint** (collapsed object past the emergence transition) **but a structural marker** (frozen emergence-value object at the threshold). Its mass (~4 × 10⁶ M☉) sits at the lower end of the supermassive-BH distribution, consistent with the framework's emergence-threshold-as-equilibrium reading.
+- **Galactic dynamics are manifestations of the ΔS = 0.800 steady-state** structurally. The rotation curve, vertical oscillation period, spiral-arm structure, mass-extinction periodicity hypothesised in some literature — all of these are the observable consequences of the galaxy organising around a BH that sits at the emergence threshold.
+- **The specific structural signature to look for in galactic observables is 4/5 or its derivatives** — directly, not via the indirect q=3 / d=2 / anchor matches the §A3 sweep in `docs/JWST_GALACTIC_POSITION_LENS_20260516.md` produced. Candidate observables: solar orbital velocity ÷ vertical-oscillation velocity; disk thickness ÷ scale height; spiral-arm spacing ÷ disk radius; vertical-oscillation period ÷ orbital period (this is the 70/240 ≈ 0.29 ratio, which doesn't obviously encode 4/5 — so the test is not trivial, and may yet falsify the hypothesis).
+- **Heavier supermassive BHs (M87-class) would sit past ΔS = 0.800**, in the active-emergence-event aftermath rather than at the threshold. Their host galaxies should show different structural signatures than Sgr A\*-class hosts.
+
+### §6.6.3. Status — what is HYPOTHESIS, what would close it
+
+The component claims of the Sgr A\* steady-state hypothesis tag at different layers per `.claude/rules/symbolic-integrity.md`:
+
+- **The emergence value ΔS = 0.800 = 4/5 = tanh(ln 3)** is DERIVED (gap95, gap149-150, gap198).
+- **Galactic formation as a structural emergence event in the framework's sense** is FRAMING — consistent with the framework's bounded-oscillator machinery but not specifically derived in any filed gap script.
+- **Sgr A\* sitting at ΔS = 0.800 as a steady state** is HYPOTHESIS — follows from the previous two if both hold, but requires a derivation that maps BH mass + accretion state to ΔS value rigorously.
+- **The specific 4/5-signature predictions for galactic observables** are HYPOTHESIS following from the steady-state claim — testable but require both the BH-mass-to-ΔS mapping and the derivation that takes ΔS = 0.800 as an input and produces specific predicted ratios for solar orbital velocity, disk geometry, etc.
+
+What would close the hypothesis:
+
+1. **A gap script deriving the BH-mass-to-ΔS mapping from first principles** (the bounded-oscillator's ΔS variable applied to BH mass-energy content rigorously).
+2. **A gap script deriving specific galactic observable ratios from the ΔS = 0.800 steady-state assumption** (taking the steady-state as input, predicting specific solar orbital velocity / vertical oscillation / disk geometry ratios from the framework's d=4 + emergent gravity machinery).
+3. **Empirical comparison** of predicted ratios against measured galactic observables (Gaia DR3 solar oscillation data, MW disk-geometry literature, comparison to other quiescent supermassive BH hosts).
+
+If all three converge with sub-percent agreement, the hypothesis upgrades to DERIVED. If the math layer is closed but the empirical comparison disagrees, the hypothesis is falsified and we learn something about which step in the structural chain breaks. If the derivation cannot be closed because the framework's bounded-oscillator machinery does not produce a clean BH-to-ΔS mapping, the hypothesis is structurally orphaned and the open thread closes as "could not be derived from the existing framework."
+
+This is filed as `docs/OPEN_THREADS.md #22` for follow-up derivation work. The current section captures the structural picture; the gap-script derivations are the work the open thread is asking for.
+
+---
+
 ## §7. Test surfaces
 
 The cosmological arc's testable predictions distribute across multiple instrument surfaces. Cataloguing them here for the empirical-thread index.
