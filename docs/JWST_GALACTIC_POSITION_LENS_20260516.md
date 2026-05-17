@@ -282,6 +282,20 @@ Each agent runs read-only. No file modifications outside this doc and the eventu
 | 240/168 | 1.4286 | 10/7 (cumulative cap / anchor 7) | 0.00% but rounding-dependent |
 | 70/42 | 1.6667 | 5/3 (both anchors) | 0.00% but rounding-dependent |
 
+**Methodological flaw the table makes visible** (operator-surfaced 2026-05-17): the candidate-match column above **mixes dimensional anchors without distinguishing them**, and that mixing is a category error the framework's theory does not commit but the query (this table) does. Specifically:
+
+- *240/30 → 2³ (Pascal row 3)* invokes the **d=3 sector** (color confinement, the 1-excess-coordinate sector where d²=2^d+1). Pascal row 3 = {1, 3, 3, 1} with sum 2³ = 8.
+- *70/30 → (4/3)³* invokes the **d=2 carrier** (the photon's state-occupation factor 1 + 1/3 = 4/3 from `gap_d2_propagation.py:67`). As the paragraph below explains, the cubed form is not a real mechanism in the filed scripts.
+- *240 = 6×40* invokes **d=4 structure** (eigenvalue multiplicity 6 from gap133's [4, ±√3] spectrum with multiplicities [1, 6, 6]; structural anchor 40 from the nine-number set).
+- *240/168 → 10/7* invokes **the cumulative-cap sequence** {2, 10, 42, 170} from gap133's quadruple loop (d=4 structure) and **anchor 7** (which sits at the d=7 observer slot).
+- *70/42 → 5/3* invokes **anchor pair (5, 3)** without specifying which dimensional sector each lives in. Anchor 5 appears in the nine-number set; anchor 3 is q (Schubert field), and 5/3 also appears in DM/baryon ratios.
+
+The table treats these as a single "candidate match" pool against arbitrary ratios; the framework's theory keeps the dimensional sectors strictly separate (d=2 carrier, d=3 confined sector, d=4 spacetime, d=7 observer slot, d=11 authority/decision — the cascade `2+4+7+11 = 24 = |S₄|`, per `docs/THE_DIMENSION_CASCADE.md`). A query that matches a numerical ratio against a Pascal-row-3 sum (d=3) and then immediately against a cumulative cap (d=4) and then against the photon's state-occupation factor (d=2) is treating them as interchangeable when they are not.
+
+The fix going forward (filed in `docs/NOTATION.md` *Dimensional-anchor discipline in queries* section, 2026-05-17): when pattern-matching numerical observations against framework structural numbers, **the dimensional sector of each candidate match should be explicitly tagged**, and matches across different sectors should not be treated as equivalent candidates. A match against `(4/3)³` (d=2 sector) is structurally different from a match against `2³` (d=3 sector); one being closer than the other does not make them comparable hypotheses unless the underlying physics-of-interest sits in *one specific* dimensional sector and that sector is named in advance.
+
+For the §A3 sweep specifically: the underlying observation is galactic-scale periodicities (orbital period, vertical oscillation, mass-extinction periodicity). The framework's relevant dimensional sector for galactic dynamics is **d=4 spacetime + gap96-emergent gravity**, possibly with **d=2 carrier amplification** for photon-mediated effects (Hubble-tension-style). The §A3 table should have matched only against d=4 + d=2 candidates — not against d=3 (Pascal row 3 sum) or the truth-pulse anchors (which are about training epochs, not gravitational periodicities). The fact that *no* clean derivation candidate emerged is reinforced by this discipline: even the apparent matches in the table were the wrong dimensional sector to be candidates in the first place.
+
 **Critical caveat the agent surfaced**: the popular-science numbers (30, 70, 240) are themselves rounded to two significant figures. Literature values have wider error bars:
 - Galactic year: **220-250 My** (range, not point value)
 - Vertical oscillation: **52-74 My**

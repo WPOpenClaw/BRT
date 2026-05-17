@@ -234,6 +234,26 @@ This entry was filed 2026-05-17 after a session discussion clarified that earlie
 
 ---
 
+## Dimensional-anchor discipline in queries
+
+A separate discipline issue surfaced in the same session (2026-05-17). Operator-named: *"we are mixing our d=2 and d=4 not in the theory in our queries sometimes."*
+
+**The theory is dimensionally clean.** The framework's dimension tower `d=2 → d=4 → d=7 → d=11` (summing to `24 = |S₄|`, per `docs/THE_DIMENSION_CASCADE.md`) assigns specific structural roles to each dimension: d=2 is the photon carrier, d=3 is the color-confinement sector (with 1 excess coordinate from `d² = 2^d + 1`), d=4 is the bounded-oscillator spacetime, d=7 is the observer slot, d=11 is the authority/decision dimension. The theory keeps these sectors strictly separate; mixing them in a derivation would be a category error.
+
+**Queries, however, sometimes drift.** When pattern-matching observed numerical ratios against the framework's structural numbers `{1, 3, 5, 9, 11, 13, 16, 40, 137}`, against Pascal-row sums `2^d`, against cumulative caps `{2, 10, 42, 170}` from gap133's quadruple loop, against the photon's d=2 state-occupation factor 4/3, or against the d=11 / d=7 / d=4 cascade products, it is easy to treat the matches as comparable hypotheses when they invoke different dimensional sectors. They are not comparable. A match against `(4/3)³` (d=2 carrier physics) and a match against `2³ = 8` (d=3 sector Pascal sum) are structurally different *hypothesis types*, not two candidate solutions to one problem.
+
+**The discipline.** When pattern-matching observations against framework structural numbers:
+
+1. **Name the dimensional sector** of the observation first — what dimension's physics is being measured? Cosmological tensions sit in d=4 (spacetime expansion) and d=2 (photon-mediated effects). Galactic dynamics are d=4 + emergent gravity (gap96). Particle physics is d=4 with gauge structure from PG(2, F₃) (gap90). The observer slot is d=7 (gap201). Authority / decision is d=11 (`books/book3/final/ch14`).
+2. **Match only against candidates from the same sector** (or sectors where the cross-dimensional relation is itself derived — e.g. 2 + 4 + 7 + 11 = 24 is a derived cross-sector identity, not a mixing).
+3. **Do not treat a match against a Pascal row sum (d-specific structure) as equivalent to a match against a cumulative cap (d=4 outer loop) or a match against the photon state-occupation factor (d=2 carrier)** — these are different sectors and should compete only against sector-mates.
+
+**The §A3 sweep in `docs/JWST_GALACTIC_POSITION_LENS_20260516.md` is the worked example** of this discipline failure: the candidate-match column there matched galactic-periodicity ratios against d=2 (4/3 photon factor), d=3 (Pascal row 3 sum), d=4 (cumulative caps, eigenvalue multiplicities, structural anchors), and the truth-pulse training-epoch anchors as if they were one candidate pool. The fix is to constrain such queries to the dimensional sector of the underlying physics (galactic dynamics → d=4 plus possibly d=2 photon-mediated effects only); other sectors are not legitimate candidates for *that* class of observation.
+
+This entry was filed 2026-05-17 to make the discipline explicit so the §A3 failure mode is not repeated in future periodicity sweeps, structural-pattern hunts, or observation-to-derivation matching exercises.
+
+---
+
 ## Conventions and Templates
 
 ### First-use template (Category B symbols in any new script or doc)
