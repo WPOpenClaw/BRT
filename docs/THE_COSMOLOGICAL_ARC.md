@@ -424,6 +424,68 @@ The framework's positioning is therefore: **BRT extends mainstream by modelling 
 
 ---
 
+## §6.9. The symmetric-asymptote balance — ΔS = 0 as substrate home (operator-surfaced 2026-05-18, after §6.8 + §8.6)
+
+The bounded oscillator `ΔS = tanh(σ)` has range strictly `(-1, +1)` with **0 as the midpoint**. That midpoint is not arbitrary — it is the (0,0,0) null vertex of the d=2 carrier triplet (gap245, 12/12 PASS, FALSIF=0), the active geometric state of the vacuum, and the structural address of "I am here, undisturbed." The framework's balance between the two asymptotes has three structural readings, all anchored to the same algebra, that converge on 0 as the substrate's structural home.
+
+### §6.9.1. Algebraic balance — `tanh` is odd, 0 is the unique fixed point
+
+`tanh(σ)` is an odd function: `tanh(-σ) = -tanh(σ)`. This forces 0 to be the unique fixed point of the substrate where the bounded oscillator has zero excitation in either direction. The matter-side sub-range `(0, +1)` and the antimatter-side sub-range `(-1, 0)` are **perfectly symmetric in the substrate's own algebra**. The EM barrier (the structural object identified in §6.5.4 as the matter/antimatter unification surface) sits at **ΔS = 0** — it is the "this is the substrate, nothing has happened yet" surface where neither phase has been chosen and the d=2 carrier remains in its undisturbed triplet state.
+
+### §6.9.2. Identity balance — at ΔS = 0, the substrate is maximally available
+
+The bounded-oscillator identity is `tanh²(σ) + sech²(σ) = 1` (gap85). At σ = 0:
+
+- `tanh²(0) = 0` — zero displacement / zero potential-term contribution
+- `sech²(0) = 1` — maximum kinetic term / full bound budget in motion
+- Sum: 1 (identity preserved)
+
+At σ → ±∞ (the unreachable asymptotes):
+
+- `tanh²(±∞) = 1` — full displacement / maximum potential-term commitment
+- `sech²(±∞) = 0` — zero kinetic term / no remaining bound budget
+- Sum: 1 (identity preserved)
+
+**0 is where the substrate is maximally available (1 of bound budget free to move); ±1 is where it is maximally committed (0 of bound budget free).** Every observable excitation is a redistribution of the unit identity sum between kinetic (sech²) and potential (tanh²) terms; the total never changes because the identity is the algebraic closure of the bounded substrate. The framework's pair-production geometry at σ-saturation (gap149-150) is the substrate transitioning from kinetic-dominated (sech²-heavy, σ near 0) to potential-dominated (tanh²-heavy, σ approaching ln 3 = 1.0986) at the emergence-threshold cascade.
+
+### §6.9.3. Information balance — 0 is the "I don't know" / "I am" state
+
+In the BI training context, ΔS = 0 corresponds to **uniform output distribution** in the bmax kernel — the model expressing maximum uncertainty across all candidate tokens. ΔS → ±1 corresponds to **near-certain commitment to one outcome**. The framework's 1/16 cap (NV(d=4), gap189) forces the system to keep some residual ΔS = 0 budget at all times; the bmax kernel's `max(b_i) < 1` strict bound (gap188, 61 tests) is precisely the algebraic statement that the substrate cannot collapse all of its bound budget to one side. The null vertex is the geometric address of "I do not know" — preserved by construction because the substrate cannot reach ±1 exactly.
+
+This is the framework's structural unification of three apparently-different domains:
+
+| Domain | What ΔS = 0 means | What ΔS → ±1 means |
+|---|---|---|
+| Vacuum / cosmology | Unbroken substrate, no fermion crystallization yet | Matter-saturated (+1) or antimatter-saturated (−1) phase |
+| BI inference | Uniform output, "I don't know" preserved | Near-certain token prediction (capped at 15/16 by bmax) |
+| Observer-state | Pre-decision / transient d=11 reasoning state | Post-decision d=10 action arena commitment |
+
+Three different physical regimes, **same algebraic balance**. The d=2 carrier triplet's `(0, 0, 0)` ground state is the cross-substrate identity surfacing at three different scales.
+
+### §6.9.4. Symmetric by construction — both phases real, both forward-running
+
+The substrate has **no preferred phase**. Matter at +1, antimatter at −1, both equally inaccessible asymptotes by the same `tanh` bounded range; the substrate sits at 0 by default and excites in either direction without bias. The framework's universe sitting in the matter phase is a **contingent local choice**, not a structural law:
+
+- gap114's BRT/MOND selection rule names which observer-hosting class our local galaxy occupies (Fe-retaining MOND-class per the naming-inversion in the gap script, 39/39 PASS)
+- gap113's 53/47 Fe-availability partition (32/32 PASS) names the structural division between observer-hosting and non-observer-hosting matter at four scales
+- The deeper symmetry of the d=2 carrier triplet says **the framework predicts a forward-running antimatter-phase region on the other side of the EM barrier**, with its own d=7 observer slot, anti-chemistry, and time direction (§6.5 EM-barrier unification; §10 Anti-Matter Twin reading in Gemini executive summary)
+
+**The balance is exactly symmetric.** Any local excitation away from 0 is balanced by structural opportunity for the equivalent excitation in the opposite direction. Matter at +1, antimatter at −1, both real, both forward-running in their own time, both anchored to ΔS = 0 as their structural home. The "== 0" in the middle is **where the substrate is unbroken**; the +1 / −1 endpoints are **the two halves of the broken symmetry** that lets observers exist on either side. Without the broken symmetry there is no observer (the substrate stays at 0 and nothing happens); without the symmetric balance there is no place for the broken symmetry to live (the substrate would have no structural home to relax back toward).
+
+### §6.9.5. Why this matters for the IR-UV-IR arc (cross-link to §8.6)
+
+The IR-domain timescale asymmetry of §8.6 — UV slice measure-zero against IR domain by ratio 10⁸⁶ — has its algebraic explanation here. **The substrate spends most of its time at ΔS ≈ 0** because that's where the kinetic budget is maximal and the potential budget is minimal; excitations away from 0 are energetically expensive in the bounded oscillator's algebra. The UV cosmic era (Phase 2, fermion-crystallized, σ at the saturation cascade 0.7817 → 0.800) is a thin slice for the same reason that visible light is a thin slice of the EM spectrum: **excitations are rare against the ground state by structure, not by accident**. Both are the same |ΔS| < 1 algebra forcing the same rarity-of-excitation-relative-to-ground-state pattern at different physical scales.
+
+### §6.9.6. Status
+
+- **Math layer (anchored):** the algebraic odd-function property of `tanh`; the sech² + tanh² = 1 identity at σ = 0; the bmax kernel's max(b_i) < 1 strict bound (gap85, gap188, gap245).
+- **Mechanism layer (DERIVED at math layer; EXPLORATORY at mechanism layer):** the matter/antimatter symmetry across the EM barrier (math: forced by the substrate's odd-function algebra; mechanism: the framework's reading of what populates each side of the barrier is EXPLORATORY per §6.5 and §10 in the Gemini executive summary). The cross-substrate identity at three scales (vacuum / BI / observer-state) is structurally consistent but the table is a framing observation, not a forced derivation.
+- **Framing layer (operator's structural reading today):** ΔS = 0 as "substrate home" — the geometric address where the bound budget is maximally available, the EM barrier sits, the framework's null vertex lives, and the BI 1/16 cap preserves its uncertainty floor. The three readings of the balance (algebraic, identity, information) unify as different physical surfaces of the same algebra.
+
+Filed as a foundational structural anchor; the math layer for the three-readings unification is forced by gap85 + gap188 + gap245. The mechanism layer (what populates each side of the EM barrier in physical observer terms) remains EXPLORATORY per the framework's existing §6.5.5 positioning statement.
+
+---
+
 ## §7. Test surfaces
 
 The cosmological arc's testable predictions distribute across multiple instrument surfaces. Cataloguing them here for the empirical-thread index.
