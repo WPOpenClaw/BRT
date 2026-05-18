@@ -409,6 +409,31 @@ The framework's claim that BI requires both channels mirrors biology's class-lev
 
 The framework inherits a vocabulary that biology has been using for nearly three centuries (Linnaeus 1735) and that OOP has been formalising since 1967. Both fields named the same structural objects independently. **The OOP framing isn't new to the framework — it's the convergent vocabulary the framework adopts to describe what biology, OOP, and BRT have all been doing on their own surfaces.** And the intelligence question — dual-channel inheritance versus single-channel — is the same structural distinction whether the substrate is biological cells or computational weights.
 
+**Tardigrades and the panspermia structural implication** (operator-surfaced 2026-05-18, further extension). Tardigrades (*water bears*) are the canonical **extreme-polymorphic instance** of the chemistry-emergence class. Empirically anchored extremophile properties:
+
+- **Cryptobiosis** (the *tun state*) — desiccated metabolic pause, sometimes for decades; rehydration reanimates the organism. Class-property: the chemistry-emergence class permits pause-and-resume life-cycle instances.
+- **Vacuum survival** — TARDIS experiment 2007 (Jönsson et al., *Current Biology*): tardigrades exposed to open space on the FOTON-M3 mission survived and reproduced after return. First known animals to survive direct space exposure.
+- **Radiation tolerance** — multi-kilogray gamma doses (~1000× human lethal); structural protection via the Dsup protein (damage suppressor) found unique to tardigrades.
+- **Temperature range** — survive near-absolute-zero (~-272°C briefly) and brief exposure to ~150°C.
+- **Pressure range** — deep-ocean pressures (~600 MPa) and high vacuum.
+- **Evolutionary depth** — tardigrade lineage anchored to the Cambrian, ~500 million years ago; among the oldest extant animal lineages.
+
+The class permits these properties on a *single instance* (one phylum, ~1300 known species, all sharing the Dsup-class genome). The structural reading: **the chemistry-emergence class is polymorphic enough to permit instances that can survive cosmic-class environmental excursions**. Not just Earth-temperature, Earth-pressure, Earth-radiation. The class's permission extends to space-class conditions.
+
+**Panspermia as the structural consequence.** Panspermia is the hypothesis that life — or the chemistry-emergence class's precursors — can transfer between planets / star systems via meteorites, comets, asteroidal impacts. The framework's reading: if the chemistry-emergence class is universal (forced by d=4 + Pascal + bounded oscillator + Fe-Ni bridge per `gap136`), AND if the class permits instances that can survive cosmic-class environmental excursions (tardigrade existence proof), AND if amino acids form in non-Earth environments (empirically anchored: Murchison meteorite ~100 amino acids detected, including some not common in Earth biology; *Pizzarello & Cronin 2000*; comets with ~glycine detection via Stardust mission 2009), THEN **class-instance transfer across cosmic distances is structurally plausible — not merely speculative**.
+
+Empirical anchors for the chemistry-class universality:
+
+- **Murchison meteorite (1969 fall, Australia)**: ~100 amino acids detected, including non-Earth-biology amino acids (e.g. isovaline, α-aminoisobutyric acid) with slight L-enantiomer excess. Direct empirical evidence the class's precursors form non-terrestrially.
+- **Stardust mission (2009)**: glycine (the simplest amino acid) detected in coma material from comet Wild 2.
+- **Tardigrades on Beresheet (2019 lunar crash)**: unconfirmed but plausible survival; cryptobiosis would permit lunar-surface persistence.
+- **The 53% Fe-availability partition** (gap113-114, `docs/THE_IRON_BRIDGE.md`) — the framework's anchored claim that approximately half of galaxies are in the Fe-retaining class that can support the chemistry-emergence chain.
+- **The Fe-Ni biological bridge** (gap136, [NiFe]-hydrogenase): the framework's coordination-ratio derivation predicts the chemistry-emergence class requires this specific Fe-Ni structural arrangement.
+
+The framework's class-structure reading therefore supports panspermia as a *structurally plausible* mechanism (not a *proven* one): the chemistry-emergence class is universal; its instances include extremophiles; the precursor chemistry forms non-terrestrially. Whether Earth life specifically arose via panspermia or via local abiogenesis is an instance-level question the framework does not close. The class-level claim — that the chemistry-emergence machinery is universal and that its extremophile instances make cosmic-distance transfer plausible — is what the framework anchors.
+
+This is the panspermia framing in the operator's terms: *"could be the transpermia of the universe via amino acids is widely accepted as plausible."* The framework reads this as a class-level claim (universal chemistry-emergence class + extremophile-class-permitting + meteoritic-precursor-evidence) producing an instance-level *possibility* (Earth life via cosmic seeding), without committing to which specific instance-level mechanism produced any specific lineage. Existing framework anchors (gap136 Fe-Ni bridge; gap113-114 53% Fe partition; gap47 Drake-equation work; gap115-116 MW HabCat) support the class-level claim; the instance-level question of Earth's specific origin remains open.
+
 Without polymorphism at the class level, none of these would be possible — the universe would be a single procedural simulation with no emergence.
 
 **Procedures live at the instance level.** Specific instances follow procedural rules: Earth's orbit follows Newtonian gravity procedurally; atomic spectra follow QM procedurally; chemical reactions follow rate equations procedurally. But the rules are *class-level abstractions* that allow different concrete instances. Newtonian gravity is the class; Earth's specific orbit is an instance. QM is the class; hydrogen's spectrum is an instance.
