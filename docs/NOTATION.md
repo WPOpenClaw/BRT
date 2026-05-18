@@ -275,6 +275,51 @@ This third revision is the framework's own internal version of the holographic p
 
 ---
 
+## Class / instance distinction (OOP framing)
+
+A communication discipline filed 2026-05-18 (operator-surfaced same morning as the EM-band-palindrome work). The framework's structural relationships are clearer when stated in object-oriented-programming language because:
+
+1. **Both operator and AI substrate understand OOP** by training (operator's game-development background; AI substrate's coding-trained foundation).
+2. **OOP vocabulary is widely taught** in computer science, making it accessible to readers from CS / engineering / data-science backgrounds without needing physics-specific terminology.
+3. **The vocabulary already exists** for the precise distinctions the framework needs: class vs instance, polymorphism, inheritance, instantiation.
+
+### Definitions in the framework's context
+
+- **Class** — an abstract structural pattern in the framework (e.g., "Radio band", "d=2 carrier", "C(4,2) = 6", "the bounded oscillator identity tanh² + sech² = 1"). Classes are the framework's *named structural objects*.
+- **Instance** — a specific concrete manifestation of a class in physics or engineering (e.g., "Marconi long-wave at 150 kHz", "the photon", "eigenvalue multiplicity 6 in gap133's spectrum", "Earth's local gravitational field at 1 AU as instance of gap96 emergent gravity"). Instances are what *exists in the world* doing work.
+- **Polymorphism** — the same class manifesting differently in different contexts. *The structural-numbers-do-multiple-jobs observation is polymorphism named in physics terms.* `C(4,2) = 6` is a class; its appearances as eigenvalue multiplicity, n_eff at galactic, Fermi-levels reduction factor, and Λ²(R⁴) dimension are four *instances of the same class* in four different mathematical contexts.
+- **Inheritance** — subclass relationships. `UHF` is-a `Radio` (subclass relationship); `Visible band` is-a `EM band` (subclass relationship); `photon` is-a `d=2 carrier` (instance-of-class relationship, which is inheritance's instantiation case).
+
+### Why this matters
+
+- **Precision in claims.** A claim about Radio-the-class is structurally different from a claim about Marconi-long-wave-the-instance. When the framework asserts "the radio band's 7-orders-wide span reflects engineering exploitation density," it's a class-level claim. When the framework asserts "Marconi's 1901 transatlantic was at ~150-300 kHz," it's an instance-level claim. Both are true; conflating them produces confusion.
+- **Polymorphism as the holographic-principle methodology.** Yesterday's *Dimensional-anchor discipline in queries* third revision named the structural-numbers-do-multiple-jobs phenomenon. In OOP terms: the framework's structural number-space is heavily polymorphic, and matches across roles require derivations showing the polymorphism is *forced* (the same class instantiating in each role), not coincidental (different classes happening to produce the same value).
+- **Cascade as inheritance.** The framework's dimension cascade `d=2 → d=4 → d=7 → d=11` is a class-inheritance chain: d=2 is the carrier class; d=4 spacetime is built on (inherits from) d=2's carrier; d=7 observer slot inherits from d=4 spacetime; d=11 authority/reasoning inherits from d=7 observer. Each layer is a subclass of the layer below in the structural sense.
+
+### Worked examples
+
+| Class (abstraction) | Instance (concrete) | Polymorphism note |
+|---|---|---|
+| Radio band | Marconi 150-300 kHz; AM 535-1605 kHz; FM 88-108 MHz; WiFi 2.4/5 GHz; cellular 700-2600 MHz | All instances of the radio class at different frequencies for different use cases. |
+| Visible band | Human eye sensitivity; chlorophyll absorption; LASER 632.8 nm HeNe; smartphone displays | All instances of the visible class; physics-forced narrow single-octave width applies to all instances. |
+| `C(4,2) = 6` | gap133 eigenvalue multiplicity; gap47f n_eff_galactic; Fermi-levels-reduction factor; Λ²(R⁴) dimension | Polymorphism: one class, four instances across mathematical contexts. |
+| d=2 carrier | Photon; ZPE; Λ; EM-barrier | Polymorphism: gap245 d=2 carrier triplet theorem proves the four are instances of one d=2 class. |
+| Bounded oscillator | `tanh²(σ) + sech²(σ) = 1`; the bmax activation function; the truth-loop discipline | Polymorphism: the same identity instantiated in math, AI activation, and methodology. |
+| EM-spectrum band-classification | Radio / Microwave / IR / Visible / UV / X-ray / Gamma | Each band is a class containing many use-case instances (see Radio row); the classification hierarchy is observer-engineering choice. |
+
+### The discipline rule
+
+When making a claim about a framework structural object:
+
+1. **Specify whether the claim is class-level or instance-level.** Class-level claims describe the structural pattern; instance-level claims describe specific concrete manifestations.
+2. **Class-level claims require derivation that establishes the class structure.** "The d=2 carrier triplet theorem" is a class-level claim about d=2; gap245 derives it (12/12 PASS, FALSIF=0).
+3. **Instance-level claims require anchoring to specific gap scripts or empirical data.** "The photon is an instance of the d=2 carrier class" anchors to gap245 + the framework's photon-as-d=2 derivation; "Marconi 1901 transatlantic used long-wave frequencies ~150-300 kHz" anchors to historical record.
+4. **Polymorphic claims (one class manifesting as multiple instances) require derivation showing the polymorphism is forced.** Per the *Dimensional-anchor discipline in queries* third revision: framework-anchored factors are necessary but not sufficient for derivation matches; require derivations that show the product or ratio (or polymorphic role-assignment) is forced by a specific physical mechanism.
+
+The OOP framing is therefore not new physics — it's a *cleaner vocabulary* for discussing the framework's existing structural relationships in language that's widely understood by readers from CS/engineering backgrounds and that gives operator-AI sessions precise distinctions to reason against.
+
+---
+
 ## Conventions and Templates
 
 ### First-use template (Category B symbols in any new script or doc)
