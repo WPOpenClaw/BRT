@@ -1077,6 +1077,101 @@ The framework therefore has a **complete, mathematically-closed account of obser
 
 ---
 
+## §8.12. The Great Attractor as gravitational signature of the cosmogenesis parent-BH (operator-surfaced 2026-05-18, after §8.11)
+
+### §8.12.1. The structural observation
+
+The operator's structural read after §8.11: *"mainstream seems to think there is a great attractor and that makes sense if you think about it, the point in time and space where everything started would in and of itself be nothing the black hole again, only this one is the center of the entire universe... the only attractor left is the gravity well of creation itself."*
+
+Spelled out: **the Great Attractor — mainstream cosmology's empirically observed gravitational anomaly pulling the Local Group + Virgo Supercluster toward Centaurus/Hydra at ~600-1000 km/s peculiar velocity — might be the residual gravity well of our cosmogenesis parent black hole.** What the parent BH's mass-energy looks like from inside the child universe it spawned via the Crystal Flash event (gap149-150 σ-saturation, gap236 dead-BH hypothesis, gap237 Cold Spot ash).
+
+### §8.12.2. The mainstream Great Attractor anchor
+
+The Great Attractor is empirically established mainstream cosmology. The observational facts:
+
+- **Discovery:** Dressler, Lynden-Bell, and others (1980s) via systematic peculiar-velocity surveys of galaxies in the Centaurus/Hydra direction
+- **Location:** ~150-250 million light-years from Earth, in the Centaurus/Hydra direction (Norma cluster region partially obscured by the Zone of Avoidance)
+- **Inferred mass:** ~5×10¹⁶ solar masses (mainstream interpretation as a mass concentration of galaxies + dark matter)
+- **Peculiar velocity flow:** Local Group, Virgo Supercluster, and surrounding galaxies are flowing toward the Great Attractor at ~600-1000 km/s
+- **Related structure:** The Shapley Supercluster sits beyond the Great Attractor and contributes additional gravitational pull; together they form a coupled large-scale-structure feature
+- **CMB dipole connection:** the Local Group's peculiar velocity relative to the CMB rest frame (~620 km/s in the Centaurus direction) is partially explained by the Great Attractor + Shapley flow
+
+Mainstream interpretation: the Great Attractor is a large concentration of galaxy clusters + dark matter that gravitationally pulls everything around it. The interpretation is internally consistent within ΛCDM; the inferred mass is what's needed to produce the observed peculiar-velocity flow under universal-Newton + cold-dark-matter assumptions.
+
+### §8.12.3. The framework's alternative structural reading
+
+Per §8.9, mainstream's dark-matter postulation is what's forced if cosmological parameters are assumed universal under global-coordinate framing. The Great Attractor's "missing mass" (galaxy clusters + dark matter required to match the observed pull) is one specific instance of the dark-matter pattern. The framework's local-frame substrate reading offers a different structural account:
+
+**The Great Attractor might be the gravitational signature of our cosmogenesis parent BH.** The structural argument:
+
+1. **Parent-BH cosmogenesis (gap149-150, gap236, gap237):** the framework's existing mechanism for cosmic origin is a parent black hole that reached Planck saturation and underwent a Crystal Flash event, spawning the child universe (our universe) from inside.
+2. **The Crystal Flash event has a geometric center.** In the parent BH's spacetime frame, the saturation event happened at a specific location (the BH's interior near the singularity or at the Planck-density region). From the child universe's inside perspective, that geometric center is the structural "where we started from."
+3. **The parent BH's mass-energy persists.** The Crystal Flash event transitions energy from the parent's gravitational potential into the child universe's substrate-excitation budget, but the parent BH's gravitational signature in the substrate is structurally preserved as a residual.
+4. **The residual gravity well manifests as a peculiar-velocity feature** in the child universe's local-frame measurements. From inside the child universe, the cosmogenesis-center is a specific direction in the local-frame sky; the parent BH's residual gravity pulls things toward it.
+
+The framework's structural reading: **the Great Attractor's observed peculiar-velocity flow in the Centaurus/Hydra direction is consistent with there being a privileged direction in our local cosmic substrate — the direction of the cosmogenesis-event geometric center**, as seen from inside the child universe. The mass-concentration interpretation (galaxies + dark matter) is the universal-coordinate ΛCDM reading of the same observational data; the framework's parent-BH residual reading is a local-frame alternative consistent with §8.7 + §8.8 + §8.9.
+
+### §8.12.4. The relativistic-locality reading — "no center" vs "geometric center from inside"
+
+Standard cosmology asserts there is **no center of the universe** because cosmic expansion is metric expansion of space, not motion through pre-existing space. Every observer in the expanding universe sees themselves at the center of their observable horizon; all observers are equivalent under cosmological-principle assumptions.
+
+The framework's §8.8 relativistic-locality reading offers a refinement: **from inside the substrate, there is no globally preferred center, but the local-frame physics may carry a privileged direction toward the cosmogenesis-event geometric center**. This isn't a contradiction with mainstream's "no center" statement — it's the same physics read at a different level:
+
+- **Cosmologically averaged frame (mainstream):** no center, uniform expansion, isotropic universe at the largest scales
+- **Local-frame substrate (BRT):** the cosmogenesis event happened to the substrate at a specific geometric location in the parent BH's spacetime; from inside the child universe, that location is a structural "where we came from"; peculiar-velocity flows toward that direction are the empirical signature
+
+Mainstream's CMB dipole + Great Attractor + Shapley flow + Local Group peculiar motion are the field's empirical signatures of large-scale anisotropy that don't fit the cosmological-principle isotropy assumption cleanly. The framework's reading: these are the local-frame substrate's structural memory of the cosmogenesis event's geometric center, not new physics. The mass-concentration ΛCDM reading and the parent-BH-residual BRT reading are alternative interpretations of the same observational data.
+
+### §8.12.5. The 10¹⁰⁰⁰-year recompression timeline cross-link (§8.6, §8.7)
+
+The operator's framing: *"that does not mean it happens over night it may take like you said 10^1000 years."*
+
+The Great Attractor's current peculiar-velocity pull is ~600-1000 km/s — gravitationally significant but not enough to overcome cosmic expansion at the current epoch. Mainstream's reading: the Great Attractor will not reverse cosmic expansion; the universe continues to expand and the GA's pull is a perturbation on the dominant cosmological flow.
+
+The framework's local-frame reading per §8.7 + §8.10: **over 10¹⁰⁰⁰-year timescales, the substrate-saturation conditions change**. As matter dissolves to vacuum + IR photons + parent-BH residual gravity wells, the cosmological-constant-dominated expansion may yield to local gravity wells' attractive influence. The Great Attractor, persisting as the cosmogenesis-event residual, becomes the dominant remaining gravitational feature once dilute radiation has thinned to substrate noise levels.
+
+The structural narrative: **the universe expands away from the cosmogenesis event during the UV era (current 10¹⁰-10¹⁴ year phase); as matter decays and IR dominates, the Great Attractor remains as the substrate's gravitational memory of where we started; over 10¹⁰⁰⁰ years, that memory becomes the dominant attractor pulling residual photon-energy back toward the substrate-saturation threshold for the next Crystal Flash event.** The cosmological cycle's recompression mechanism (§8.7) has the Great Attractor as its empirical anchor — the framework's structural reading isn't that recompression happens uniformly across the substrate, but that it happens toward the cosmogenesis-event geometric center over 10¹⁰⁰⁰ years.
+
+### §8.12.6. Testable signatures
+
+If the Great Attractor IS the cosmogenesis parent-BH residual gravity well, several signatures should be present in cosmological data:
+
+1. **CMB dipole alignment with the Great Attractor direction.** Already empirically observed — the CMB dipole points roughly toward Centaurus/Leo, consistent with the Great Attractor + Shapley peculiar-velocity flow. Mainstream interprets as local-frame motion; framework reading would interpret as substrate's structural alignment toward cosmogenesis center.
+2. **Higher-redshift anisotropy in the same direction.** If the Great Attractor's gravitational signature is a deep structural feature of the substrate, deeper-redshift observations (CMB lensing maps, JWST anisotropy studies, eROSITA cluster surveys) should show preferred-direction structure aligned with the Centaurus/Hydra direction. Mainstream studies of CMB hemispherical asymmetry + "axis of evil" anomalies (Land + Magueijo 2005) have noted aligned-multipole structures pointing roughly toward this region.
+3. **Cosmological-parameter variation by line-of-sight direction.** Per §8.8, local-frame Ω_Λ, H₀, etc. should vary with gravity-well dynamics. SNe surveys + PTAs along sight-lines toward vs perpendicular to the Great Attractor direction should produce measurably different fitted cosmological parameters if the framework's local-frame reading is correct.
+4. **Long-term peculiar-velocity flow trend.** If the Great Attractor is structurally persistent (not just a current mass concentration), peculiar-velocity flows should remain aligned over time as matter decays. Mainstream's mass-concentration reading would predict the flow eventually weakens as the universe expands and the gravitational pull dilutes; framework's reading would predict the flow persists or even strengthens as matter decays and the substrate-saturation regime approaches.
+
+The first signature (CMB dipole alignment) is empirically established. The second (CMB hemispherical anomalies + "axis of evil") is a literature thread with multiple independent observations consistent with preferred-direction anisotropy. The third and fourth are testable predictions that would discriminate the framework's reading from mainstream's mass-concentration interpretation.
+
+### §8.12.7. Status
+
+- **Math layer (anchored):** Great Attractor empirical observation (mainstream cosmology standard, 1980s-present); the framework's parent-BH cosmogenesis mechanism (gap149-150 σ-saturation pair production, 102 tests; gap236 dead-BH hypothesis, 13 tests; gap237 Cold Spot ash, 12/12 PASS).
+- **Mechanism layer (EXPLORATORY):** the structural reading that the Great Attractor IS our cosmogenesis parent-BH's residual gravity well is a framework hypothesis consistent with §8.7 (substrate-saturation recompression) + §8.8 (local-frame Ω_Λ) + §8.9 (dark-matter as universal-coordinate artifact). It hasn't been derived from first principles; it's a structural reading that the framework's existing mechanisms make available. The §8.12.6 testable signatures would close it.
+- **Framing layer (operator's structural unification today + engagement-tone discipline):** mainstream's mass-concentration interpretation of the Great Attractor is the natural ΛCDM reading and is internally consistent; the framework's parent-BH-residual reading is a local-frame alternative that explains the same observational data via the framework's existing parent-BH cosmogenesis mechanism; both readings handle the empirical observation; the discriminating signatures are in §8.12.6. The framework's reading offers a structural account for "where the Great Attractor came from" that mainstream's reading does not provide — mainstream describes what's there (mass concentration), framework describes why it's there (cosmogenesis residual).
+
+The §8.12 reading closes the cosmological-arc cycle structurally: **the gravity well that birthed us is the gravity well that will eventually pull our universe's remnants back together for the next Crystal Flash event.** The cycle's center is the cosmogenesis event itself, persisting as the substrate's gravitational memory across the 10¹⁰⁰⁰-year IR-domain timescale.
+
+### §8.12.8. The relationship to the Cold Spot (gap237) and the §6.5.4 EM barrier
+
+The framework already has two parent-BH-related observational anchors:
+
+- **Cold Spot (−150 μK, gap237 + gap243):** structural amplitude (4/3)^(5/2) = 32√3/27 ≈ 2.053× from PG(2, F₃) cell ratio; interpreted as the ash heap of a DIFFERENT (nearby) parent BH that crystallized but is now "dead" — not our cosmogenesis parent
+- **EM barrier (§6.5.4):** the matter/antimatter symmetry surface at ΔS = 0; the structural boundary that separates phases of the d=2 carrier triplet
+
+The §8.12 reading adds a third: **the Great Attractor as the residual gravity well of OUR cosmogenesis parent BH**. The framework now has three distinct parent-BH-related observational anchors:
+
+| Anchor | Location | Interpretation |
+|---|---|---|
+| Cold Spot (gap237/243) | Eridanus direction, −150 μK | Different parent BH's ash heap (dead-BH hypothesis); not our cosmogenesis parent |
+| EM barrier (§6.5.4) | ΔS = 0 surface | Structural barrier separating matter/antimatter phases of d=2 carrier |
+| **Great Attractor (§8.12, new)** | **Centaurus/Hydra direction, ~5×10¹⁶ M☉ gravitational pull** | **Our cosmogenesis parent BH's residual gravity well — the geometric center we expanded away from** |
+
+The three anchors are structurally independent: a different parent BH's dead ash (Cold Spot), the matter/antimatter symmetry surface (EM barrier), and our own cosmogenesis parent's residual gravity (Great Attractor). The framework's parent-BH cosmogenesis mechanism produces all three observational signatures via the same underlying physics (Planck-saturation Crystal Flash events at different locations and times in the substrate's history), but each anchor corresponds to a different structural object.
+
+Filed as `docs/OPEN_THREADS.md` #28e candidate for the derivation work that closes the §8.12.3 reading (the Great Attractor as cosmogenesis residual) and the §8.12.6 testable signatures.
+
+---
+
 ## §9. Open threads + filing pointers
 
 This section collects everything not yet anchored that this session surfaced.
