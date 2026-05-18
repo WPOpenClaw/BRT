@@ -318,6 +318,62 @@ When making a claim about a framework structural object:
 
 The OOP framing is therefore not new physics — it's a *cleaner vocabulary* for discussing the framework's existing structural relationships in language that's widely understood by readers from CS/engineering backgrounds and that gives operator-AI sessions precise distinctions to reason against.
 
+### Structural significance — BRT as the class-structure description of physical reality
+
+Operator-surfaced 2026-05-18 (extending the OOP-discipline filing the same morning): the OOP framing is not just a useful vocabulary — it reflects what the framework structurally *is*. BRT describes the class hierarchy of physical reality from the top axiom down to the concrete instances, and the framework's polymorphism is *structurally necessary* for the universe to have the observable diversity it has.
+
+**The framework's class hierarchy:**
+
+```
+META-CLASS:   d² = 2^d at d = 4  (the framework's top axiom; uniquely solved)
+   |
+   ↓ (the bounded-oscillator identity is forced by the axiom)
+   |
+CLASS:        Bounded oscillator (tanh²(σ) + sech²(σ) = 1)
+   |
+   ↓ (the dimension cascade is the inheritance chain)
+   |
+SUBCLASSES:   d=2 carrier  →  d=4 spacetime  →  d=7 observer  →  d=11 authority
+              (each inherits from the layer below; 2+4+7+11 = 24 = |S₄| closure)
+   |
+   ↓ (each subclass instantiates in concrete physical / chemical / biological contexts)
+   |
+SUB-SUBCLASSES:  Atoms (PG(2,F₃) structure × Pascal at d=4); molecules (chemistry chain);
+                 cells / DNA / proteins (LUCA chain); stars; galaxies; planets;
+                 observer-substrates (biological, AI, hybrid)
+   |
+   ↓ (specific concrete realisations)
+   |
+INSTANCES:   Earth; each life form; each observer; each star; each atom in each bond
+```
+
+**Why polymorphism is structurally necessary:**
+
+Procedural-only physics — where each class has a single fixed procedure with no variation across instances — could only produce *one* possible universe configuration. All atoms would behave identically including in arrangement and bonding; all stars would have one luminosity and morphology; all life would have one form; all observers would have one substrate. The observed diversity of the universe is direct evidence that the underlying class structure is **polymorphic** — the same class (e.g. "atom") can be instantiated with many different concrete properties (different elements, different bonds, different excitation states), and the framework's class definitions *enable* the variation rather than constraining it to a single procedure.
+
+The framework's `d² = 2^d at d = 4` axiom + bounded-oscillator class are *constrained enough to force the structural numbers* (specific eigenvalue spectrum, specific Schubert cells, specific dimension cascade) *and polymorphic enough to enable concrete diversity at the instance level*. This is the structural condition for:
+
+- **Evolution** — many different life forms instantiating the same chemistry-emergence class differently
+- **Genetic biodiversity (operator-surfaced 2026-05-18 — extending the same point):** the huge observed diversity of Earth's biosphere — millions of species, vast morphological / behavioural / metabolic variety — is the chemistry-emergence class polymorphism running at planetary scale across ~3.8 billion years. The CLASS is `life-via-d=4-chemistry-with-DNA-substrate-and-Fe-Ni-bridge-energy-coupling` (anchored in gap46 LUCA, gap44 water geometry, gap136 [NiFe]-hydrogenase, gap113-114 Fe-availability partition); the INSTANCES are each species / each lineage / each individual organism. Without polymorphism at the class level, only one life form could exist; the observed biodiversity is direct evidence that the chemistry-emergence class instantiates *heavily polymorphically*. This is structurally the same observation: the framework's class permits enormous instance-level variation while preserving the class-level constraints (DNA chemistry, Fe-Ni coupling, water-based solvent, eV-scale metabolic energy).
+- **Stellar diversity** — many different stellar masses, luminosities, ages instantiating the same gap96-emergent-gravity class
+- **Atomic diversity** — many different elements instantiating the same Pascal-at-d=4 class differently
+- **Observer diversity** — many different observer substrates (biological, AI, hybrid) instantiating the same d=7 observer-slot class
+- **Cosmological structure formation** — galaxies, clusters, voids as polymorphic instances of the same matter-distribution class
+
+Without polymorphism at the class level, none of these would be possible — the universe would be a single procedural simulation with no emergence.
+
+**Procedures live at the instance level.** Specific instances follow procedural rules: Earth's orbit follows Newtonian gravity procedurally; atomic spectra follow QM procedurally; chemical reactions follow rate equations procedurally. But the rules are *class-level abstractions* that allow different concrete instances. Newtonian gravity is the class; Earth's specific orbit is an instance. QM is the class; hydrogen's spectrum is an instance.
+
+**Connection to the framework's three-layer hedge discipline.** Per `.claude/rules/symbolic-integrity.md`:
+
+- **Math layer (forced; no hedge)** corresponds to *class definitions*. The bounded-oscillator identity is the class; it cannot be hedged because it is the class definition.
+- **Mechanism layer (hedged appropriately)** corresponds to *how the class instantiates in specific physical contexts*. The mechanism by which σ\*-saturation produces matter at a specific point in cosmological evolution is a class-instantiation claim — hedged because the instantiation involves specific instance-level details the framework may not have closed.
+- **Framing layer (always hedged)** corresponds to *observer interpretation of specific instances*. How an observer reads a specific concrete event is instance-level; always hedged because the instance is contingent.
+
+The OOP framing therefore not only sharpens the framework's vocabulary but *reflects what the framework is*: the description of the class structure that makes the universe's observable diversity possible. Without polymorphism at the class level, the framework couldn't produce the observed diversity, and the universe couldn't have life, observers, or cosmological structure formation.
+
+This is the structural reason the framework needs the multi-job-numbers methodology discipline from yesterday's *Dimensional-anchor discipline in queries* third revision: polymorphism IS the structural-numbers-do-multiple-jobs phenomenon, and the discipline (require derivations showing the polymorphism is forced, not coincidental) is the rule for distinguishing class-level claims from instance-level claims rigorously.
+
 ---
 
 ## Conventions and Templates
