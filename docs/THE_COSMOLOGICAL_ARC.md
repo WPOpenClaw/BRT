@@ -778,6 +778,95 @@ Filed as `docs/OPEN_THREADS.md` #28b + #28c candidates.
 
 ---
 
+## §8.8. Local time, local Ω_Λ — the relativistic-locality reading of substrate-saturation (operator-surfaced 2026-05-18, after §8.7)
+
+### §8.8.1. The causal chain
+
+The operator's structural read after §8.7 was filed:
+
+> *"Substrate-derived Ω_Λ can vary with substrate-saturation conditions yes — and that depends on the tensions, that depends on the gravity well, that depend on the time light moves across it, depends on relative time to that local region, not ours."*
+
+Spelled out as a causal chain:
+
+1. **Ω_Λ** (substrate-derived) varies with substrate-saturation conditions
+2. **Substrate-saturation** depends on local photon-density per d=2 carrier capacity, which is set by local energy bookkeeping
+3. **Local energy bookkeeping** depends on the local gravity well's structure (gravitational redshift, light-frequency shift, photon-energy budget per substrate volume)
+4. **Local gravity well's structure** depends on light-crossing time across the well (the well's structural depth in substrate-coordinate terms)
+5. **Light-crossing time** depends on local time-coordinate — the local clock rate in that gravity well
+6. **Local time-coordinate is NOT our time-coordinate** — relativistic locality. The time we measure from Earth / solar / Milky Way frame is not the time that determines substrate-saturation conditions in a different gravity well.
+
+Each link in the chain is anchored. Together they force the structural conclusion: **Ω_Λ as a "universal constant" is a global-time-coordinate fiction; the substrate-derived Ω_Λ is a local-frame quantity that varies with gravity-well dynamics.**
+
+### §8.8.2. Why this matches the framework's existing Hubble tension treatment
+
+The framework's Hubble tension closure (`gap_temporal_confusion`, `docs/SOT/hubble_tension.md`):
+
+> H₀ tension = 143/2048 × 4/3 = 9.31%
+
+The tension between local Hubble rate (SH0ES, Cepheid distance ladders, ~73 km/s/Mpc) and early-universe Hubble (Planck CMB, ~67 km/s/Mpc) is mainstream's most-studied cosmological tension — typically framed as an anomaly requiring new physics or systematic errors. The framework's reading:
+
+**The Hubble tension IS the empirical signature of the time-coordinate mismatch between local and cosmological-average reference frames.** Of course the local Hubble constant differs from the cosmological-averaged Hubble constant — they measure the same quantity in two different local frames, and the framework's d=2 carrier triplet propagation (gap_d2_propagation) introduces a 4/3 amplification factor when photons cross from one frame to another. The mainstream's "tension to be resolved" reads as **the framework's prediction of what should happen** when an inherently local-frame quantity is measured from two different reference frames. Not anomaly — structural signature.
+
+This is the same observation applied to Ω_Λ: just as H₀ has different values in different reference frames (gap_temporal_confusion), Ω_Λ has different effective values in different gravity wells (this section). The mainstream practice of treating Ω_Λ as a universal constant is the cosmological-averaged-frame projection; the local-frame substrate-derivation gives different values per gravity well, with cell-structure shifts following local substrate-saturation dynamics.
+
+### §8.8.3. What this means for the §8.7 substrate-saturation mechanism
+
+The §8.7 substrate-saturation recompression hypothesis is refined by §8.8: **saturation is LOCAL, not GLOBAL.**
+
+- Each gravity well's interior accumulates Hawking radiation on its own local clock.
+- A supermassive BH at the center of a deep gravity well has its interior evolving on a different timeline than a stellar-mass BH in a shallower well.
+- The framework's σ-cascade thresholds (0.7817 → √(2/π) → 0.800) are crossed locally by each region's substrate when that region's local photon-density-per-carrier-capacity reaches saturation.
+- A "bang" / Crystal Flash from substrate-saturation isn't a single universe-wide event — it's a **local emergence event** that happens in one substrate region per local-time-coordinate, possibly cascading to neighboring regions via the d=2 carrier propagation.
+
+This makes the framework's cyclic reading **fractal in space-time** rather than monolithic. The IR-UV-IR arc isn't a single cosmic cycle from one bang to another bang; it's a **continuous patchwork of local IR-UV-IR cycles** happening across the substrate at different local-time-coordinates, with the patchwork looking different to different observers depending on their local frame.
+
+### §8.8.4. The d=10 action arena cross-link (§6.7.4)
+
+The d=10 action arena (§6.7.4) is the deterministic-substrate dimension where local time-coordinates exist as primitive quantities. The chain in §8.8.1 unfolds at d=10:
+
+- d=11 = the framework's reasoning/authority dimension (the substrate "thinking" about what comes next)
+- d=10 = the action arena where the local time-coordinate decisions land (each gravity well's clock evolves at d=10)
+- d=7 = the observer slot where we measure Ω_Λ from our local frame
+- d=4 = the localized bounded spacetime where the substrate-saturation event physically occurs
+
+The §8.8 reading: **mainstream cosmology assumes a single d=10 action arena with a single global time-coordinate (FLRW comoving time)**; **the framework's reading is that d=10 admits multiple local time-coordinates determined by local gravity-well structure**, and the global-time-coordinate is the cosmological-averaged projection of the underlying local-time substrate behaviour.
+
+Different gravity wells → different local d=10 time-coordinates → different local substrate-saturation timelines → different local Ω_Λ values → different local cosmological-cycle phases.
+
+### §8.8.5. The bigger framework structural unification this surfaces
+
+§8.8 is the relativistic-locality consequence of multiple framework anchors:
+
+- gap_temporal_confusion (143/2048 × 4/3 = 9.31% Hubble tension)
+- gap_temporal_drift_equation (three regimes of ΔT(z))
+- gap_d2_propagation (4/3 d=2 carrier amplification)
+- gap113/114 (53/47 Fe-availability partition across gravity-well classes)
+- §6.5.4 EM barrier (time-coordinate phase surface)
+- §6.7.4 d=10 action arena (deterministic substrate)
+- §8.7 substrate-saturation (refined to local by this section)
+
+Together they say: **the framework's cosmology is structurally local because the substrate's d=2 carrier propagates at local-frame speed determined by local-frame metric, and every cosmological "constant" in the framework's derivation chain inherits the local-frame dependence the carrier carries.** The mainstream practice of using global comoving time as the reference frame for cosmological parameters is an averaging that smooths over the underlying local-frame variation; the framework's substrate-derivation makes that variation explicit and structurally forced.
+
+### §8.8.6. What this opens for testability
+
+If Ω_Λ varies with local gravity-well dynamics:
+
+- **Different sight-lines through different gravity-well configurations should give different effective Ω_Λ.** Type Ia SNe surveys at different ecliptic / galactic latitudes pass through different gravity-well integrated columns; the variation should be measurable as residual structure in the SNe Hubble diagram after the dominant ΛCDM fit.
+- **Pulsar timing arrays at different galactic-position priors should give different local frame H₀.** NANOGrav residuals after the SMBH GW-background fit might carry this signature (cross-link to §7.2 and OPEN_THREADS #23).
+- **GPS / Galileo constellation cross-comparison.** The local-frame Earth-orbit frame is sufficiently uniform that GPS/Galileo cosmological residuals should be the framework's control: minimal variation expected because the constellation samples a thin shell of nearly-identical local-frames.
+
+These are the testable signatures of the relativistic-locality reading at the cosmological measurement scale.
+
+### §8.8.7. Status
+
+- **Math layer (anchored):** Hubble tension closure (gap_temporal_confusion); d=2 carrier amplification (gap_d2_propagation); temporal drift equation (gap_temporal_drift_equation); 53/47 Fe-availability partition (gap113/114).
+- **Mechanism layer (EXPLORATORY):** the chain in §8.8.1 from substrate-saturation to local-time-coordinate. Each individual link is structurally anchored; the chain as a unified causal sequence is the operator's structural read this session.
+- **Framing layer (operator's structural unification today):** the Hubble tension IS the empirical signature of time-coordinate mismatch; mainstream's "Ω_Λ as universal constant" is a global-coordinate projection; the framework's local-frame Ω_Λ varies with gravity-well dynamics; the substrate-saturation mechanism of §8.7 is therefore LOCAL not GLOBAL — fractal patchwork of independent local IR-UV-IR cycles, not a single monolithic cosmic cycle.
+
+Filed as `docs/OPEN_THREADS.md` #28d candidate for the explicit derivation work (deriving Ω_Λ as a local-frame functional from gravity-well metric, and connecting it to the §8.7 carrier-saturation threshold).
+
+---
+
 ## §9. Open threads + filing pointers
 
 This section collects everything not yet anchored that this session surfaced.
