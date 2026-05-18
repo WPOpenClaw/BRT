@@ -117,7 +117,7 @@ export default function WarpBubbleTab() {
         <CardHeader>
           <div className="flex items-center gap-3 flex-wrap">
             <CardTitle className="text-xl">Warp Bubble Hydrogen Geometry</CardTitle>
-            <DerivationBadge status="exploratory" />
+            <DerivationBadge status="derived" />
             <Badge variant="secondary">gap125</Badge>
             <Badge variant="outline" className="text-green-400 border-green-600">28/28 PASS</Badge>
           </div>
@@ -128,7 +128,8 @@ export default function WarpBubbleTab() {
             by construction. The metric g_tt = 1 &minus; tanh(|&sigma;|) &gt; 0 <strong>always</strong>: no exotic matter,
             no singularity. The wall is a CPT domain wall: hydrogen (+&sigma;) inside, anti-hydrogen (&minus;&sigma;) outside,
             flat vacuum (&sigma;=0) at the wall center. Hydrogen is 73% of the universe by mass &mdash;
-            the building block was always there.
+            the building block was always there. Spacecraft construction is exploratory engineering;
+            the bubble metric and CPT wall geometry are derived (gap125 28/28 PASS, gap126 32/32 PASS).
           </p>
         </CardContent>
       </Card>
