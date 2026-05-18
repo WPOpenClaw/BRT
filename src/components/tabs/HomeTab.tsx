@@ -21,7 +21,7 @@ const modelStatus = [
   { domain: 'CMB power spectrum', formula: 'r_s=143.7 Mpc (0.5%), 7 peaks (0.3–2.5%)', status: 'derived' as const },
   { domain: 'BBN', formula: 'Y_p=0.249 (0.9σ), D/H=2.56e-5 (1.2σ)', status: 'derived' as const },
   { domain: 'Reionization', formula: 'τ=0.054 (exact Planck), Halofit P(k)', status: 'derived' as const },
-  { domain: 'Fe-Ni bridge', formula: '1/α=137+1/28 (2.1 ppm); Σm_ν=0.062 eV', status: 'derived' as const },
+  { domain: 'Fe-Ni bridge', formula: '1/α=137+9/250 (6 ppb); Σm_ν=0.062 eV', status: 'derived' as const },
   { domain: 'Chemistry', formula: 'C valence=d=4, sp³=109.47°, benzene=C(4,2) π-electrons', status: 'derived' as const },
   { domain: 'Genetic code', formula: '64=d³ codons → 20=2·C(5,2) amino acids', status: 'derived' as const },
   { domain: 'Matter replicator chain', formula: '9 stages: Planck → LUCA, each gap-anchored', status: 'derived' as const },
