@@ -252,6 +252,9 @@ export default function CosmologyTab() {
               <p className="text-xs text-slate-500 mt-2">
                 &Omega;_&Lambda; = (6+4+1)/16 = 11/16 &nbsp;|&nbsp; &Omega;_m = (1+4)/16 = 5/16 &nbsp;|&nbsp; &Omega;_b from null vertex 15/16 (gap174)
               </p>
+              <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                <span className="text-emerald-300 font-semibold">May 18 framing:</span> Flat universe = bounded-substrate&apos;s default condition. Pascal cell-counting at d=4 forces &Sigma; = 1 by construction; flatness is not a fine-tuning problem in BRT. Modified Einstein <span className="font-mono">G_&mu;&nu; = 8&pi;G&middot;T_&mu;&nu; + &Theta;_&mu;&nu;</span> where &Theta;_&mu;&nu; vanishes at both cosmological bookends (pre-&sigma;* + heat-death asymptote), turns on at &sigma;*-saturation (gap149-150). Cosmological arc filing: <span className="font-mono">docs/THE_COSMOLOGICAL_ARC.md</span> &sect;6.8.
+              </p>
             </div>
           </div>
           {/* May 2026 cosmology additions: gap227 / gap228 / gap244 / Cold Spot chain */}

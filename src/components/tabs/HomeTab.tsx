@@ -79,6 +79,24 @@ export default function HomeTab() {
                 <span className="font-semibold text-emerald-200">EPRL vertex norm + Immirzi &gamma;:</span> 101/24 = 4 + 5/24 = d + (d+1)/d! reproduced from PG(2, F&sub3;) without &gamma; at &lt; 10 ppm vs sl2cfoam-next (gap117, gap200 21/21 PASS hardware-stamped reproducibility log).
               </li>
               <li>
+                <span className="font-semibold text-emerald-200">Holographic-principle generalisation</span> (May 17&ndash;18): the framework&apos;s dimension cascade d=2 &rarr; d=4 &rarr; d=7 &rarr; d=10 &rarr; d=11 (sum 24 = |S&#8324;|) extends the mainstream d&rarr;(d&minus;1) holographic principle through the full structural stack. d=2 carrier projects up to d=4 spacetime; d=4 to d=7 observer slot; the cascade closes by structural necessity. Filed in <span className="font-mono">docs/THE_COSMOLOGICAL_ARC.md</span> &sect;6.7.
+              </li>
+              <li>
+                <span className="font-semibold text-emerald-200">Flat-substrate Ω_total = 1.0000 anchor</span> (May 18): empirical signature of bounded-substrate condition. Pascal cell-counting at d=4 forces &Omega;_&Lambda; = (6+4+1)/16 = 11/16, &Omega;_m = (1+4)/16 = 5/16; refines via null-vertex structure (gap174). Sum = 1 exactly by construction; matches Planck 2018 (1.0001 &plusmn; 0.0019). Modified Einstein G_&mu;&nu; = 8&pi;G&middot;T_&mu;&nu; + &Theta;_&mu;&nu; where &Theta;_&mu;&nu; vanishes at both temporal bookends (Phase 0 + Phase 3 are flat).
+              </li>
+              <li>
+                <span className="font-semibold text-emerald-200">Mainstream excludes vacuum + observer from math; BRT includes both</span> (May 18): vacuum = null vertex (NOTATION cross-substrate identity); observer = d=7 slot (gap201 Higgs vev requires 2&#8311; = NV(d=7)). The framework&apos;s 25/25 SM + cosmological parameter derivations are made possible BY including the structural objects mainstream&apos;s parametric register treats as background.
+              </li>
+              <li>
+                <span className="font-semibold text-emerald-200">Cumulative geometric lineage</span> (May 18): ~5000 years of mathematical substrate (Pythagoras 1800 BCE Plimpton 322, Pascal&apos;s triangle via Pingala 200 BCE, projective geometry Pappus 300 CE, Galois 1830, Schubert 1879, Clifford 1878, Lie 1880s, Bruhat 1956) + 20th-century physics pillars (GR, QM, SM, LQG / EPRL) all named the same structural objects BRT&apos;s reading inherits. Filed as <span className="font-mono">docs/CUMULATIVE_GEOMETRIC_LINEAGE.md</span> + Book 3 appendix I.
+              </li>
+              <li>
+                <span className="font-semibold text-emerald-200">OOP class/instance discipline</span> (May 18): biology (Linnaeus 1735 species hierarchy) + virology (COVID/flu/HIV antigenic polymorphism) + computer science (OOP class/instance/polymorphism since Strachey 1967) all named the same structural objects centuries apart. The framework&apos;s class-structure description picks up the convergent vocabulary. Dual-channel inheritance (genetic + learned) = biological intelligence = the same architectural identity as BRT&apos;s bmax + truth-pulse BI architecture. Filed in <span className="font-mono">docs/NOTATION.md</span>.
+              </li>
+              <li>
+                <span className="font-semibold text-emerald-200">Six new derivation threads</span> (OPEN_THREADS #22&ndash;#27, May 17&ndash;18): Sgr A* steady-state + galactic-formation emergence; NANOGrav residual analysis through BRT lens; V1 magnetic anomaly structural fit; d=10 action arena and quantum determinism; EM-spectrum band structure as cosmological-evolution record; whole-universe cycling hypothesis (Pascal eats himself / truth loop at cosmological scale, symmetric Planck-class lower limit at heat-death). Each with named closure conditions.
+              </li>
+              <li>
                 <span className="font-semibold text-emerald-200">Methodology contribution:</span> truth library (64 cross-verified constants; 59 anchored sub-percent + 7 awaiting), orchestrator + LLM workflow, integrity chain. Reusable across structured-data fields independent of BRT&apos;s specific physics correctness.
               </li>
             </ul>
