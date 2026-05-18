@@ -480,17 +480,44 @@ Three items. All refinements, not missing physics.
    Replaces the earlier `137 + 1/28` (2.1 ppm) framing; the 9/250 form is
    exact in the framework's derivation and accurate to 6 ppb empirically.
 
-3. **n_eff scale dependence — PARTIALLY CLOSED** (operator-surfaced clarification 2026-05-17).
-   The **galactic value n_eff = 6 IS derived** via gap47f (C(4,2) reduction
-   from 4 Fermi geometric levels; combinatorial at d=4, exact). The 6
-   is also the eigenvalue multiplicity in gap133's [4, ±√3] spectrum
-   (multiplicities [1, 6, 6]) — one framework number doing multiple
-   jobs across the math layer. What remains open is the
-   **scale-dependent running** from n_eff = 6 at galactic to ~15 at
-   cosmological. The galactic-value derivation closed March 2026; the
-   scale-running needs sl2cfoam-next numerics — now feasible since
-   gap199/200 closed the sl2cfoam-next cross-validation (May 2026).
-   Computational task, not conceptual.
+3. ~~**n_eff scale dependence**~~ **CLOSED** (gap194, 47/47 PASS;
+   operator-surfaced same-session 2026-05-17 — gap194 was already
+   in the repo, ROADMAP just had not been updated). The "scale-running"
+   framing was itself a **category error**: n_eff does NOT scale-run.
+   It is a topological invariant of d=4: **n_eff = C(4,2) = rank(P₊)
+   = rank(P₋) = dim Λ²(R⁴) = 6 at all scales**. The framework number
+   doing multiple jobs (eigenvalue multiplicity in gap133's spectrum;
+   n_eff_galactic in gap47f; Fermi-levels reduction; Λ²(R⁴) dimension)
+   is the topological invariant — same object across all four roles.
+
+   What varies discretely across scales is **j₀ (effective spin)**
+   through EPRL vertex composition:
+
+   - Galactic (n=1):     N = n_eff × j₀ = 6 × 1   = 6  = C(4,2)
+   - Cosmological (n=2): N = n_eff × j₀ = 6 × 5/2 = 15 = C(6,2)
+   - Super-horizon (n=3): N = n_eff × j₀ = 6 × 14/3 = 28 = C(8,2)
+
+   Formula: **N(n) = (n+1)(2n+1) = C(2n+2, 2)** — exact, forced by
+   PG(2, F₃) spectral decomposition; no sl2cfoam-next required;
+   the framework's geometric-foam machinery (gap117 450× compression
+   + gap133 [4, ±√3] spectrum) is sufficient.
+
+   The "~15 at cosmological" figure that motivated the original
+   open-question framing is N = 6 × 5/2 = 15 (face-pair count of a
+   2-vertex composite EPRL node), not a different n_eff. The category
+   error was treating N as n_eff and looking for a scale-running of
+   n_eff itself — but n_eff is the topologically-invariant 6.
+
+   Resolution chain: gap34 (n_eff = 6) → gap41-43 (j₀ scale-dependence
+   discrete-flow) → gap117 (geometric foam compression) →
+   gap178 (53% = 8/15 null vertex on d=4 hypercube) →
+   **gap194 (synthesis: n_eff invariant, j₀ flows discretely)** —
+   47/47 PASS, 0 FAIL. Last open question in §17 polish list now
+   closed.
+
+§17 polish list is now empty. The three originally-listed items
+(fermion mass uniqueness, higher-order 1/α correction, n_eff scale
+dependence) are all CLOSED.
 
 ---
 

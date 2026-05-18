@@ -235,6 +235,53 @@ calculation; the dissolution is geometric.
 Required citations: `gap78`, `gap_em_pre_universe`, `gap85`,
 `gap88`, ch08 §5, ch06 §4-§5.
 
+### n_eff scale dependence — the "6 at galactic, ~15 at cosmological" framing
+
+**Status:** CLOSED (gap194, 47/47 PASS).
+
+**Mainstream framing:** the effective number of dynamical degrees
+of freedom in cosmological geometry appears to vary across scales —
+~6 at galactic, ~15 at cosmological. The framing in the BRT
+roadmap originally called this "scale-running of n_eff" and tagged
+it as needing sl2cfoam-next numerics to compute. Filed as the last
+remaining mathematical-polish item in `docs/ROADMAP.md` §17.
+
+**BRT's closure (the framing itself was a category error):**
+
+`n_eff` does NOT scale-run. It is a topological invariant of d=4:
+
+```
+n_eff = C(4, 2) = rank(P₊) = rank(P₋) = dim Λ²(R⁴) = 6
+       (at every scale)
+```
+
+The same number doing four jobs across the math layer (eigenvalue
+multiplicity in gap133's [4, ±√3] spectrum; n_eff_galactic in gap47f;
+Fermi-levels reduction factor; antisymmetric-2-form dimension). One
+topological invariant; scale-invariant by construction.
+
+**What does vary discretely across scales** is *j₀* (effective spin)
+through EPRL vertex composition:
+
+| Scale | n | j₀ | N = n_eff × j₀ |
+|---|---|---|---|
+| Galactic | 1 | 1 | 6 × 1 = 6 = C(4,2) |
+| Cosmological | 2 | 5/2 | 6 × 5/2 = 15 = C(6,2) |
+| Super-horizon | 3 | 14/3 | 6 × 14/3 = 28 = C(8,2) |
+
+Closed-form: **N(n) = (n+1)(2n+1) = C(2n+2, 2)**. Pure combinatorics
+from the PG(2, F₃) spectral decomposition (gap117 450× compression),
+exact at every n; no sl2cfoam-next numerics required.
+
+The "~15 at cosmological" figure is the face-pair count of a 2-vertex
+composite EPRL node (N = 15), NOT a different n_eff. The original
+roadmap framing treated N as n_eff and looked for a scale-running of
+n_eff; the category error was conflating the two.
+
+Required citations: `gap34` (n_eff = 6), `gap41-43` (j₀ discrete
+scale flow), `gap117` (geometric foam compression), `gap178` (53% =
+8/15 null vertex on d=4 hypercube), `gap194` (synthesis, 47/47 PASS).
+
 ## Machine-readable registry
 
 The block below is the source of truth for the
