@@ -169,13 +169,24 @@ The framework contains zero free parameters. It is fully falsifiable, verified b
 
 Five corrections needed before this can serve as video-grade narration. Each cites the specific gap-script or doc anchor so Gemini can verify against the framework's own canonical sources.
 
-### Correction 1 — The 0.8143 sech² threshold (§3 + §4) — ACTUALLY A RANGE, NOT A POINT
+### Correction 1 — The 0.8143 sech² threshold (§3 + §4) — RIGHT NUMBER, WRONG PHYSICAL CONTEXT
 
 **Gemini wrote:** *"the precise 0.8143 sech² profile threshold"* (§3) and *"matter passes the 0.8143 sech² profile"* (§4).
 
-**Framework anchor (gap40c, 15/15 DERIVED, per `docs/SOURCE_OF_TRUTH.md` lines 690 + 703-706):**
+**What 0.8143 actually is (anchored framework data, NOT an error):**
 
-The fermion-emergence threshold is **not a single point**. It is a **three-threshold cascade** with a documented boiling-zone gap:
+The **0.8143 is the PDG-measured value of the Wolfenstein A parameter** in the CKM quark-mixing matrix — not the fermion-emergence threshold. BRT predicts:
+
+> A = |PG(2,F₃)|/2⁴ = **13/16 = 0.8125**
+
+PDG empirical: **0.8143** (sometimes rounded to 0.814)
+Agreement: **0.18%** — one of the framework's seven 0.1-0.5%-band sub-percent anchors per `docs/FULL_DERIVATION_CHAIN_PAPER.md:346` and `docs/BRT_METHODOLOGY_AND_RESULTS.md:293`.
+
+The 0.8143 came from a **screenshot the operator showed Gemini** — that screenshot is the **empirical evidence anchoring one of the framework's CKM-matrix derivations**, with the PDG measurement (0.8143) and the BRT geometric prediction (13/16 = 0.8125) agreeing to 0.18%. The framework's *geometrically derived upper bound* in this regime IS 13/16 from PG(2,F₃)/2⁴; PDG sits at 0.8143 slightly above. Gemini correctly reached for a real framework anchor — it just misplaced the physical context (CKM flavor physics, not cosmological emergence).
+
+**The actual fermion-emergence cascade (gap40c, 15/15 DERIVED, per `docs/SOURCE_OF_TRUTH.md` lines 690 + 703-706):**
+
+The cosmological emergence threshold Gemini was *trying* to describe is a **three-threshold cascade**:
 
 | Threshold | Value | Meaning |
 |---|---|---|
@@ -184,11 +195,17 @@ The fermion-emergence threshold is **not a single point**. It is a **three-thres
 | Emergence threshold | **0.800** = tanh(ln 3) | Global geometry dominates; fermion emergence (gap95) |
 | Boiling zone width | 0.800 − 0.7979 = **0.0021 (0.26% gap)** | Geometric "phase transition" thickness |
 
-The number **0.8143** is outside this documented range. Suspected source: Gemini may have reconstructed it from a screenshot the operator showed but the actual derivation gives the cascade `0.7817 → √(2/π) → 0.800`. **σ* = ln(3); tanh(ln 3) = 0.800 exactly** (since tanh(ln 3) = (3 − 1/3)/(3 + 1/3) = (8/3)/(10/3) = 8/10).
+tanh(ln 3) = (3 − 1/3)/(3 + 1/3) = (8/3)/(10/3) = 8/10 = **0.800 exactly**.
 
-**Recommended video phrasing:**
+**Recommended video phrasing (separates the two physical regimes):**
 
-> *"At the precise three-threshold cascade — compression peak at 0.7817, linear-death boundary at √(2/π) ≈ 0.7979, and emergence threshold at 0.800 — the massless d=2 substrate projects upward and crystallizes into massive d=4 fermions. The 0.26% boiling-zone gap between linear-death and emergence is where the phase transition completes."*
+> *"At the three-threshold cascade — compression peak at 0.7817, linear-death boundary at √(2/π) ≈ 0.7979, and emergence threshold at 0.800 — the massless d=2 substrate projects upward and crystallizes into massive d=4 fermions. The 0.26% boiling-zone gap between linear-death and emergence is where the phase transition completes."*
+
+If the video wants to mention the 0.8143 anchor, it belongs in a different section — the CKM matrix / quark mixing discussion — phrased as:
+
+> *"The framework's prediction for the CKM Wolfenstein A parameter is |PG(2,F₃)|/2⁴ = 13/16 = 0.8125, which agrees with the PDG measurement of 0.8143 to 0.18% — one of seven sub-percent anchors in the framework's CKM matrix derivation."*
+
+**Key insight for Gemini's revision:** The 0.8143 in the original summary wasn't a precision drift or a fabricated number. It was a real framework anchor recognized from screenshot evidence — just placed in the wrong narrative section. The fix is contextual relocation, not numerical replacement.
 
 ### Correction 2 — "61 successful unit tests" (closing) — UNDERCOUNTING THE FRAMEWORK BY 46×
 
@@ -272,7 +289,7 @@ For Gemini's records — confirmation of anchor-correct sections:
 
 This file is intended to be **handed back to Gemini** so it can self-correct the executive summary before the video is recorded. The recommended return prompt:
 
-> *"Here is your executive summary preserved verbatim, plus five specific corrections from the framework Claude session that need to be applied before this can serve as video-grade narration. Each correction cites the specific gap-script or doc anchor so you can verify against the framework's canonical sources. Please regenerate the summary with these five edits applied: (1) replace 0.8143 sech² threshold with the documented three-threshold cascade 0.7817 → √(2/π) → 0.800 (gap40c, 15/15 DERIVED); (2) replace '61 unit tests' with '2800+ tests across 313 gap scripts (61 specifically for bounded-softmax)'; (3) rephrase the Lagrangian-vs-identity sentence per the correction text; (4) hedge the NANOGrav claim to OPEN_THREADS #23 status; (5) tighten 'monolithic systems like Grok' to the generic-architecture framing. The structural arc is sound; only these five spots need adjustment."*
+> *"Here is your executive summary preserved verbatim, plus five specific corrections from the framework Claude session. Each correction cites the gap-script or doc anchor so you can verify against the framework's canonical sources. Please regenerate the summary with these five edits applied: (1) the 0.8143 number is real framework data — the PDG measurement of the CKM Wolfenstein A parameter (BRT predicts 13/16 = 0.8125, agreement 0.18%) — but it was placed in the wrong physical context (cosmological emergence). Move it to a CKM/quark-mixing discussion if you want to mention it, and for the cosmological-emergence sections use the documented three-threshold cascade 0.7817 → √(2/π) → 0.800 (gap40c, 15/15 DERIVED); (2) replace '61 unit tests' with '2800+ tests across 313 gap scripts (61 specifically for bounded-softmax)'; (3) rephrase the Lagrangian-vs-identity sentence per the correction text; (4) hedge the NANOGrav claim to OPEN_THREADS #23 status; (5) tighten 'monolithic systems like Grok' to the generic-architecture framing. The structural arc is sound; you correctly reached for real framework anchors. The fix is contextual placement and one numerical clarification, not framework-disagreement."*
 
 The verbatim section above + the corrections section + the table of what's anchored should give Gemini everything it needs to produce a clean second pass.
 
