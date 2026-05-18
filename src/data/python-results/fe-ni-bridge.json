@@ -139,11 +139,11 @@
   },
   "alpha_correction": {
     "old_value": 137,
-    "corrected_value": 137.03571428571428,
+    "corrected_value": 137.036,
     "experimental": 137.035999177,
-    "correction_term": "1/C(2d,2) = 1/28",
+    "correction_term": "9/250 = 1/28 + 1/3500 (gap172)",
     "old_error_ppm": 262.7,
-    "new_error_ppm": 2.1,
-    "improvement_factor": 126
+    "new_error_ppm": 0.006,
+    "improvement_factor": 350
   }
 }

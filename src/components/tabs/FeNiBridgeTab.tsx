@@ -120,9 +120,11 @@ export default function FeNiBridgeTab() {
       {/* 1/α Correction */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
-          <CardTitle className="text-lg text-indigo-300">1/α = 137 + 1/28 = 137.03571</CardTitle>
+          <CardTitle className="text-lg text-indigo-300">1/α = 137 + 9/250 = 137.036 (gap172, 6 ppb)</CardTitle>
           <p className="text-xs text-slate-500">
-            Nickel correction: C(2d,2) = C(8,2) = 28 = Z(Ni) = magic number
+            First-order: 1/C(2d,2) = 1/28 = Z(Ni)/magic. Second-order: 1/28 + 1/3500 = 9/250
+            with expansion parameter 1/N&sup3;_Sakharov = 1/125 (gap172, 18/18 PASS).
+            Supersedes the integer-137 framing at 350&times; — the headline closure (May 2026).
           </p>
         </CardHeader>
         <CardContent>
