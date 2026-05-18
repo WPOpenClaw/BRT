@@ -272,13 +272,15 @@ def generate_scripts_claude_md():
 
 def generate_src_claude_md():
     tab_groups = extract_tab_groups(os.path.join(REPO_ROOT, "src", "App.tsx"))
+    total_tabs = sum(len(tabs) for _group, tabs in tab_groups)
+    total_groups = len(tab_groups)
 
     lines = [
         MARKER,
         "# src/ -- React Frontend",
         "",
         "React 19 + Vite 6 + TypeScript 5.8 + Tailwind v4.",
-        "21 interactive tabs in 6 groups, lazy-loaded.",
+        f"{total_tabs} interactive tabs in {total_groups} groups, lazy-loaded.",
         "",
         "## Tab Groups",
         "",

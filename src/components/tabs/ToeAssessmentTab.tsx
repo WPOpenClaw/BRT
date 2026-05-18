@@ -127,13 +127,13 @@ const comparison = [
 ];
 
 const verificationMetrics = [
-  { metric: 'Total gap scripts', value: '243' },
-  { metric: 'Total PASS assertions', value: '2468+' },
-  { metric: 'Truth library audit', value: '56/0/0/0/8' },
-  { metric: 'Anchored constants', value: '470+' },
-  { metric: 'Drift-zero checks', value: '309 across 26 domains' },
+  { metric: 'Total gap scripts', value: '314' },
+  { metric: 'Total PASS assertions', value: '2800+' },
+  { metric: 'Truth library v2.1', value: '59 anchored sub-percent + 7 awaiting' },
+  { metric: 'Anchored constants', value: '64 cross-verified' },
+  { metric: 'Drift-zero checks', value: '309+ across 26+ domains' },
   { metric: 'Verification substrates', value: '13' },
-  { metric: 'Cross-LLM verified', value: 'Claude + Grok + Copilot' },
+  { metric: 'Cross-substrate audit', value: 'Claude + Grok + Gemini + Copilot' },
   { metric: 'Symbolic integrity', value: 'SHA256 chains verified' },
 ];
 
@@ -440,7 +440,7 @@ export default function ToeAssessmentTab() {
         <CardContent className="py-4">
           <p className="text-xs text-slate-500">
             Full assessment: <code className="text-slate-400">docs/TOE_ASSESSMENT.md</code> &mdash;
-            Computation-verified 2026-03-23. Pipeline: 243 scripts, 2468+ PASS. All solace chains valid.
+            Computation-verified 2026-05-18. Pipeline: 314 scripts, 2800+ PASS. All solace chains valid.
           </p>
         </CardContent>
       </Card>
