@@ -273,7 +273,7 @@ export default function HomeTab() {
 
       {/* Awaiting Data & Open Items */}
       <div>
-        <h2 className="text-lg font-semibold text-slate-200 mb-4">Awaiting Data &amp; Open Items</h2>
+        <h2 className="text-lg font-semibold text-slate-200 mb-4">Verification Status &amp; Awaiting Data</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-r from-rose-600/5 to-pink-600/5 group-hover:from-rose-600/10 group-hover:to-pink-600/10 transition-colors" />
@@ -296,41 +296,47 @@ export default function HomeTab() {
           </Card>
 
           <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-r from-amber-600/5 to-orange-600/5 group-hover:from-amber-600/10 group-hover:to-orange-600/10 transition-colors" />
+            <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 to-teal-600/5 group-hover:from-emerald-600/10 group-hover:to-teal-600/10 transition-colors" />
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <FlaskConical size={18} className="text-amber-400" />
+                  <FlaskConical size={18} className="text-emerald-400" />
                   <CardTitle className="text-sm">Fermion Mass Uniqueness</CardTitle>
                 </div>
-                <Badge variant="outline" className="text-amber-400 border-amber-600">Open</Badge>
+                <Badge variant="outline" className="text-emerald-400 border-emerald-600">Closed</Badge>
               </div>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                gap72 derives all 9 SM fermion masses from Schubert filtration at zero free
-                parameters. Bruhat order on S&#8324; forces the assignment (gap100). Formal
-                no-go theorem proving uniqueness of filtration weights still needed.
+                Closed May 2026. Three independent proofs converge: exhaustive search (gap193, 31/31 PASS &mdash;
+                1/48 survives), CKM+Koide algebraic lock (1/6), and dimensional necessity (gap198, 53/53 PASS &mdash;
+                Schubert assignment unique at q=3; Casimir + Hodge monotonicity + Todd class eliminates 23/24 permutations).
+                gap72 derives all 9 SM fermion masses from Schubert filtration; Bruhat order on S&#8324; forces the
+                assignment (gap100); uniqueness is proven, not assumed.
               </p>
             </CardContent>
           </Card>
 
           <Card className="bg-slate-900 border-slate-700 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/5 to-purple-600/5 group-hover:from-indigo-600/10 group-hover:to-purple-600/10 transition-colors" />
+            <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/5 to-teal-600/5 group-hover:from-emerald-600/10 group-hover:to-teal-600/10 transition-colors" />
             <CardHeader className="relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <AudioWaveform size={18} className="text-indigo-400" />
+                  <AudioWaveform size={18} className="text-emerald-400" />
                   <CardTitle className="text-sm">n_eff Scale Dependence</CardTitle>
                 </div>
-                <Badge variant="outline" className="text-indigo-400 border-indigo-600">Open</Badge>
+                <Badge variant="outline" className="text-emerald-400 border-emerald-600">Closed</Badge>
               </div>
             </CardHeader>
             <CardContent className="relative">
               <p className="text-xs text-slate-400">
-                n_eff = C(4,2) = 6 at galactic scale, ~15 at cosmological. The transition
-                between regimes requires sl2cfoam-next numerical verification on dedicated
-                hardware. EPRL geometric foam (gap117) provides the framework.
+                Closed May 2026 via gap194 (47/47 PASS). The "scale-running" framing was a category error &mdash;
+                n_eff does NOT scale-run. It is a topological invariant of d=4: n_eff = C(4,2) = rank(P&#8330;) =
+                dim &Lambda;&sup2;(R&#8308;) = 6 at all scales. What varies discretely is j&#8320; (effective spin)
+                via EPRL vertex composition: N(n) = (n+1)(2n+1) = C(2n+2, 2). Galactic n=1 &rArr; N = 6&times;1 = 6;
+                cosmological n=2 &rArr; N = 6&times;5/2 = 15. The "&sim;15 at cosmological" figure is N, not a different
+                n_eff. PG(2, F&#8323;) spectral decomposition replaces sl2cfoam-next at 450&times; compression (gap117);
+                no dedicated hardware needed.
               </p>
             </CardContent>
           </Card>

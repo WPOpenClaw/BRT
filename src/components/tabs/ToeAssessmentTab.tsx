@@ -398,7 +398,7 @@ export default function ToeAssessmentTab() {
         </CardHeader>
         <CardContent className="space-y-3">
           {[
-            { title: 'Merkle-chained truth library', desc: '470+ constants anchored to NIST/CODATA/AME/Planck, SHA256-linked via .solace chains. Tamper-evident.' },
+            { title: 'Merkle-chained truth library', desc: '64 cross-verified constants anchored to NIST/CODATA/AME/Planck/PDG/NuFIT (verify_brt_2.1: 59 anchored sub-percent + 7 awaiting predictions), SHA256-linked via .solace chains. Tamper-evident.' },
             { title: 'Glyph-based geometric verification', desc: 'Derived results encoded as glyphs. Agents reconstruct from axioms. Binary match/no-match \u2014 no partial credit.' },
             { title: 'Multi-substrate convergence', desc: '12 independent verification substrates must agree. A single dissenting substrate flags the result.' },
             { title: 'Liberian orchestrator model', desc: 'Read-only Merkle glyphs + query agents + geometric match. Any theory can be loaded into this architecture.' },
