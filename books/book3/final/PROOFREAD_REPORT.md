@@ -1,6 +1,6 @@
 # Book Proofread Sanity Check Report
 
-**Generated:** 2026-05-09T12:03:58+00:00
+**Generated:** 2026-05-18T08:53:50+00:00
 
 **Books scanned:**
 
@@ -85,7 +85,7 @@ _No findings._
 
 | Level | File | Line | Issue |
 |---|---|---|---|
-| INFO | `books/book3/final/ch04_masses_and_mixing.md` | 166 | Historical claim for review: 1973 — Kobayashi-Maskawa |
+| INFO | `books/book3/final/ch04_masses_and_mixing.md` | 172 | Historical claim for review: 1973 — Kobayashi-Maskawa |
 | INFO | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 199 | Historical claim for review: 2011 — Nobel Prize |
 | INFO | `books/book3/final/ch07_cosmology_without_dark_energy.md` | 885 | Historical claim for review: 1617 — SNe |
 | INFO | `books/book3/final/ch11_experiments.md` | 266 | Historical claim for review: 2026 — Cold Spot |

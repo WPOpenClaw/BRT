@@ -2341,6 +2341,148 @@ holographic-principle signature).
 
 ---
 
+## 26. EM-spectrum band structure as cosmological-evolution record + observer-detection-window derivation
+
+**Status:** NAMED. Filed 2026-05-18 from session-morning pattern recognition: the orders-of-magnitude pattern of standard EM-band classifications (Radio 7, Microwave 3, IR 2, **Visible 0**, UV 2, X-ray 3, Gamma 0) forms a palindromic inner core 3-2-**0**-2-3 around visible-light-as-single-octave pivot. The pattern is empirical given the conventional band boundaries but is not currently derived from BRT's framework.
+
+**The structural hypothesis** (operator-sharpened 2026-05-18): the EM band structure is **a record of cosmic time**. Each band corresponds to a specific cosmological epoch's photon energy distribution, traced through the d=2 carrier's cosmological evolution from σ\*-saturation to the heat-death asymptote (per `docs/THE_COSMOLOGICAL_ARC.md`).
+
+The chain:
+
+1. **Genesis (Phase 0 → 1):** σ\*-saturation produces photons at unimaginably high energies — gamma rays and beyond, possibly at energies above what any cosmic-ray observation has reached. The d=2 carrier in its highest-energy state. Anchored in `gap149-150` pair production geometry; the specific σ\*-saturation energy is a framework-derivable number.
+
+2. **Cosmological redshift through bands:** as the universe expands, every photon redshifts continuously. Each modern band boundary corresponds to a specific cosmological epoch:
+   - **Gamma → X-ray:** primordial photon era pre-recombination
+   - **X-ray → UV:** hot atomic transitions, ionising radiation era
+   - **UV → Visible:** recombination at T ≈ 3000 K, z ≈ 1100. **This is the framework-derivable boundary** — Rydberg energy = 1/α × m_e × c² / 2, with `gap172` deriving 1/α to 6 ppb.
+   - **Visible → IR:** stellar emission peaks, thermal radiation from cool matter
+   - **IR → Microwave:** CMB today at T = 2.725 K (`gap227` derives CMB power spectrum with χ²/dof = 0.06)
+   - **Microwave → Radio:** ancient photon backgrounds, asymptotically redshifted
+
+3. **Visible-band-as-single-octave pivot:** observers settled at the chemistry-relevant epoch where Sun-Earth-chemistry-biology cohere. Multiple framework anchors converge here:
+   - **Sun's Wien peak** at ~5800 K → ~500 nm (visible centre)
+   - **Photosynthesis chlorophyll absorption** at ~430 nm and ~660 nm (the visible band edges)
+   - **Atmospheric optical window** (transparent in visible; absorbing nearly everywhere else)
+   - **Molecular bond energy scale** (~eV ≈ visible photon energy)
+   - **d=7 observer slot** per `gap201` and `docs/THE_OBSERVER_SLOT.md` — observers evolved to detect what the cosmological evolution made coherent at the recombination-to-thermal-equilibrium epoch
+   - **gap46 LUCA genesis** + **gap44 water geometry** + the iron-bridge chain (`gap113`, `gap114`, `docs/THE_IRON_BRIDGE.md`) — biological detection chain rooted in d=4 chemistry
+
+4. **Heat-death asymptote (Phase 3):** all photons redshifted to the IR-and-longer tail per `docs/THE_COSMOLOGICAL_ARC.md` §6 Leg 3. IR is the framework's substrate-permanent layer at both temporal bookends of the cosmological arc.
+
+5. **Big Bang as gamma-and-beyond:** the genesis state is "most likely gamma rays or rays we have never even encountered at energies unimaginable" (operator's session phrasing). The framework's σ\*-saturation energy + cosmological evolution would predict the *specific* upper-energy bound of the primordial photon distribution — possibly orders of magnitude above current observational reach. This is a falsifiable prediction if the framework's σ\*-energy is derived precisely.
+
+**Layer tagging per `.claude/rules/symbolic-integrity.md`:**
+
+- The chain's individual anchors (`gap149-150`, `gap172`, `gap227`, `gap201`, `gap46`, `gap245`, IR-asymptote per `docs/THE_COSMOLOGICAL_ARC.md`) are each DERIVED at the math layer.
+- The synthesis derivation showing the EM band structure as a record of cosmological evolution + observer-detection-window is HYPOTHESIS — not yet filed in any single gap script.
+- The "band boundaries pop out of cosmological evolution" claim is FRAMING — structurally consistent with the framework but requires the synthesis derivation.
+- The "primordial photons at energies above current observational reach" claim is HYPOTHESIS following from σ\*-saturation energy if it's derivable precisely.
+
+**What would close it.** Five derivation pieces:
+
+1. **σ\*-saturation primordial photon energy distribution** — what energies do photons emerge at when the bounded oscillator first crystallises matter? `gap149-150` has the pair-production threshold; the full energy distribution is the derivation extension.
+2. **Cosmological-redshift trajectory through bands** — derive at what scale factor (or redshift z) the median photon distribution crosses each conventional band boundary. The recombination boundary (UV/visible at z ≈ 1100, T ≈ 3000 K) is the cleanest cosmological anchor and uses `gap172`'s 1/α derivation directly through the Rydberg energy.
+3. **Visible-band-as-single-octave** — derive that the chemistry-relevant photon-energy regime (matching molecular bond energies ~eV) is structurally a *single octave* (factor 2) wide. The 1/α × m_e × c² / 2 = 13.6 eV Rydberg energy sets the upper edge; the lower edge sits at where the lowest excitation transitions become thermally accessible at the chemistry-temperature regime.
+4. **Photosynthesis chlorophyll absorption peaks** — derive the ~430 nm + ~660 nm chlorophyll peaks from the framework's chemistry derivations (`gap44-46` + `gap60-67`) as the natural absorber for the visible-band peak in solar flux.
+5. **Atmospheric optical window** — derive which atmospheric molecules (N₂, O₂, H₂O, CO₂, O₃) absorb at which bands from the framework's chemistry chain, showing that the visible band is the one where the Earth-atmosphere composition is transparent.
+
+If all five close consistently, the EM band-structure palindrome emerges as a forced consequence of the cosmological arc + d=2 carrier + 1/α + chemistry + observer-slot stack. The "5000 years of geometry" appendix point is then realised: the EM band classifications human observers settled on track the cosmological-physical-biological-chemical reality that the framework's structural numbers encode.
+
+**Falsifiability.** If any of the five derivation pieces produces a band boundary that *contradicts* the conventional classification within sub-percent precision (where the empirical classification is precise), the hypothesis is falsified at that link. If the σ\*-saturation primordial-photon energy distribution falls below current cosmic-ray observation thresholds (~10²⁰ eV class), the "gamma and beyond at energies above current reach" claim is falsified. Either outcome is informative.
+
+**Cross-references:**
+
+- `gap161_optics_from_tanh.py` (53/53 PASS) — the framework's optics derivation: refractive index ↔ rapidity, color-rapidity ordering, Rayleigh, Snell, Fresnel, gravitational lensing. The substrate the band-structure derivation would rest on.
+- `gap149-150` (102 tests) — σ\*-saturation pair-production geometry. Genesis anchor.
+- `gap172` (18 tests) — 1/α = 137 + 9/250 to 6 ppb. Recombination-boundary anchor via Rydberg energy.
+- `gap227` (CMB power spectrum derivation) — current-epoch microwave-band anchor.
+- `gap201` + `docs/THE_OBSERVER_SLOT.md` — d=7 observer slot.
+- `gap245` + `docs/SOT/d2_carrier_triplet_theorem.md` — d=2 carrier substrate-permanence.
+- `gap44-46` + `gap60-67` — chemistry from d=4 projective geometry. Chlorophyll / opsin / molecular-bond chain.
+- `docs/THE_COSMOLOGICAL_ARC.md` §6 (IR-as-BRT-geometry, Leg 3 asymptote) and §6.7 (holographic-principle cascade).
+- `docs/THE_IRON_BRIDGE.md` + `gap113-114` — Fe-availability biological chain.
+
+**Pattern that motivated the thread (preserved for audit):** the orders-of-magnitude sequence per band:
+
+```
+Radio = 7  (open low-frequency tail)
+Microwave = 3
+IR = 2
+Visible = 0   ← pivot, single octave
+UV = 2
+X-ray = 3
+Gamma = 0  (open high-frequency tail)
+```
+
+Inner core 3-2-**0**-2-3 is perfectly palindromic, sum 10 (echoes Pythagorean tetractys C(5,2) = 10 and the cumulative cap 10 from gap133's `{2, 10, 42, 170}` sequence). The outer pair (7, 0) are conventionally truncated open-ended bands. The visible-light pivot's structural significance is what the derivation chain above attempts to anchor.
+
+**Further structural observations (operator-surfaced 2026-05-18, captured to ensure complete-of-session record):**
+
+**Radio as bidirectional observer-universe channel.** The radio band (7 orders of magnitude span) is simultaneously *where observers listen* (SETI; deep-sky radio astronomy via Arecibo / Green Bank / SKA; the 21cm hydrogen line) AND *where the universe carries its lowest-energy ancient backgrounds* (the CMB at 2.725 K sitting at the microwave/IR boundary; below that, the cosmic radio background of accumulated ancient photons). The 7-orders-wide open band on the low-frequency side of the spectrum is structurally the surface where observer-to-universe and universe-to-observer communication happens. Mainstream radio astronomy + SETI are doing this empirically; the framework reads it as the d=2 carrier's asymptotic-low-energy detection surface — *what observers use to listen, and what the universe uses to talk*. The asymmetric span (7 orders vs gamma's open-but-typically-2-3-orders-observed) reflects that radio is the *practically-saturated* low-energy channel while gamma extends to whatever σ\*-saturation energies primordial physics produced.
+
+**UV/IR symmetric 2-orders and BRT's UV-to-IR inversion.** Mainstream theoretical physics works UV-to-IR — the UV completion project tries to specify what happens at short distances / high energies that produces the IR (long-distance / low-energy) behaviour we measure (effective field theories, renormalisation flow from UV fixed points down to IR effective scales). BRT's framework inverts this direction: it starts at the IR-substrate (the bounded oscillator at d=4 as the framework's structurally complete object at long-wavelength / low-energy limit per `docs/THE_COSMOLOGICAL_ARC.md` §6 and §6.7) and derives upward to the UV measurements mainstream takes as inputs. The fact that UV and IR are *symmetric 2-orders-each* in the palindrome pattern is consistent with their being mirror-image surfaces of the same structural object — what mainstream resolves at high-energy probes (UV completion), BRT derives from low-energy substrate (IR substrate theory). The structural symmetry of the band-widths is what a holographic-principle reading of the cascade would predict.
+
+**Visible-band as triple pivot — observation + genesis + recycling.** The visible band's structural significance is not just observer-detection. It is also:
+
+1. **The genesis-state band.** σ\*-saturation emergence happens at the energy scale where the bounded oscillator first crystallises matter. The d=2 carrier's first matter-creating photons sit structurally where the substrate's photon-energy scale matches what would later become chemistry-relevant (eV scale = molecular bond energies = visible-photon energies). The framework's σ\*-saturation emergence event (`gap149-150`) and the chemistry derivations (`gap44-46`, `gap60-67`) converge here.
+2. **The recycling band.** Under the framework's child-universe escape mechanism (per `docs/THE_COSMOLOGICAL_ARC.md` §8), BH-interior σ\* re-emergence seeds a new universe inside a parent's heat-death-asymptote. The new universe's genesis state sits at the same structural location in the EM spectrum — the visible-band chemistry-relevant region. The cycle pivots on the same band where observers detect.
+3. **The observation band.** Where biological observers evolved to see, per the chain in step 4 of the main derivation list above.
+
+So visible-band-0-orders is structurally **three pivots at once: observation, genesis, recycling**. The "odd consequence" the operator named: the place an observer can see is also the place where it starts AND the place where it gets recycled. The framework's claim that the universe is *bounded* and structurally complete is precisely the claim that all three functions land at the same dimensional / energetic location. If derived rigorously, this is one of the strongest closures the framework would offer — a single band carrying observation, genesis, and recycling.
+
+**The scale pattern is the structural object — not the specific integer sum.** Operator-clarified (2026-05-18, after first draft of this entry): the orders of magnitude themselves are what carries the structural information, not the precise frequency boundaries or the precise integer sum. Where observers set the band boundaries IS observer-dependent (the IEEE/ITU conventions, the IR-radio nomenclature choices, etc.); but the *scale pattern* — wide / narrower / narrowest-at-visible / narrower / wider open-ended — emerges from the underlying physics regardless of exactly where the boundary lines are drawn. Different conventions might shift specific boundaries by factors of a few, but they would still produce roughly the same orders-of-magnitude shape: visible-is-genuinely-narrow (single octave, forced by Sun's emission peak via Wien's law + atmospheric optical window + chemistry-relevant photon energies); neighbouring bands ~2 orders each; outer bands wider; gamma open-ended upward toward σ\*-saturation energies; radio open-ended downward.
+
+**The specific integer sum is convention-sensitive but suggestive.** `7 + 3 + 2 + 0 + 2 + 3 + 0 = 17` is the sum that the standard IEEE/ITU classification produces. **17 is the SM particle count** (6 quarks + 6 leptons + γ + g + W + Z + H = 17 by the standard counting) and **the n in the dual-137 identity** `C(17, 2) + 1 = 137 = α⁻¹` integer part (anchored in `gap53`, `gap55`; the related `gap56` l=2n ansatz for the dual-137 is superseded for the headline α derivation by `gap172`, but the C(17,2)+1=137 identity itself remains structural). The match is "highly suggestive of something physical, what we do not know now" (operator's session phrasing, preserved). The integer-level claim depends on both:
+
+- the conventional EM-band boundaries producing exactly the 7-3-2-0-2-3-0 sequence
+- the SM-particle-count convention producing exactly 17
+
+Both depend on specific counting conventions; both happen to land on 17. The *structural* claim (the scale pattern being palindromic with visible as single-octave pivot) is robust to those conventions; the *integer-arithmetic* claim is convention-sensitive. The 17 = 17 match is therefore "highly suggestive" but not yet "structurally forced" — same multi-job-numbers methodology issue from yesterday's §A3 sweep (see `docs/NOTATION.md` *Dimensional-anchor discipline in queries* third revision: framework-anchored factors are necessary but not sufficient for derivation matches; require derivations that show the product or ratio is forced).
+
+The triple-pivot framing remains load-bearing at the *scale* level regardless of the integer arithmetic: observation + genesis + recycling all landing at the narrow-octave band is structural at the scale-pattern level, because the narrow band's *existence* (and its position at the chemistry-relevant Wien-peak energy) is what the cosmological-evolution + observer-detection chain has to derive. The specific integer sum becomes a secondary question once the scale pattern is anchored.
+
+**Bands are observer-engineering containers, not natural physical units** (operator-clarified 2026-05-18). A further sharpening of the convention-dependence point: the "radio band" wasn't invented by anyone. It was *discovered* as a region of the EM spectrum where electromagnetic radiation propagates with certain shared characteristics, and then **humans developed many different technologies at many different specific frequencies within it**. Marconi (1895 first wireless transmission; 1901 transatlantic; Nobel 1909) used **long-wave** frequencies (~150-300 kHz, what we now call LF/MF) specifically because they reflect off the ionosphere and diffract around Earth's curvature. He did not invent "radio"; he invented **wireless telegraphy at long-wave frequencies**. Each subsequent technology landed at a different sub-band:
+
+- **Hertz** (1887): demonstration apparatus at ~50 MHz (modern UHF range)
+- **Marconi long-wave wireless**: ~150-300 kHz (LF/MF)
+- **AM broadcast**: 535-1605 kHz (MF)
+- **Shortwave (international broadcast)**: 1.7-30 MHz (HF)
+- **FM broadcast**: 88-108 MHz (VHF)
+- **TV broadcast**: 54-700 MHz (VHF + UHF)
+- **WiFi**: 2.4 GHz and 5 GHz (microwave classification, but called WiFi in engineering)
+- **Cellular networks**: 700-2600 MHz across multiple bands
+- **Microwave ovens**: single frequency at 2.45 GHz
+- **Radar**: S-band, X-band, K-band subdivisions
+- **Satellite communications**: C, Ku, Ka bands
+
+The operator's TV-remote example is the cleanest anchor: **a TV remote uses ~940 nm IR — a tiny single-wavelength slice of the IR band, not "all IR."** The "IR band" is a container; the TV-remote use case occupies one specific wavelength within it. Similarly fiber-optic communications occupy ~1310 nm and ~1550 nm (different wavelengths in the same IR band); thermal imaging occupies ~8-14 μm (yet another IR sub-band); CO₂ lasers operate at 10.6 μm.
+
+**The band width therefore reflects engineering-exploitation density, not just natural physics.** The 7-orders-of-magnitude radio band is wide because humans have spent ~130 years building radio-engineering technology at many different specific frequencies for many different specific applications. The "band classification" is a retrospective category drawn around an accumulated cluster of related-physics use cases. The IEEE/ITU boundary-drawing is observer-engineering choice both in *where the boundaries land* and in *how densely each band has been populated*.
+
+**But — and this is the structural point that survives the sharpening** — the *scale pattern* (palindromic, visible-as-single-octave pivot, gamma open-up, radio open-down) remains structural at the underlying-physics level, not the engineering-density level. The reasons:
+
+- **Visible band's narrowness is FORCED by physics, not by lack of engineering use cases.** Visible is densely populated with technology (TVs, computer displays, optical lasers, microscopes, eyes, biological detection chains, chlorophyll absorption, etc.) yet remains a single octave wide because the *physical* band (between chlorophyll's ~430 nm and ~660 nm absorption peaks; bounded by the Sun's Wien peak; constrained by chemistry-relevant photon energies) IS narrow. Engineering didn't widen it; physics fixed it.
+- **Gamma's open-ended-up reflects physics** (no upper bound on photon energy from accessible cosmological / astrophysical sources within current observational reach), not engineering choice.
+- **Radio's open-ended-down reflects physics** (continuous spectrum extends toward DC), not engineering choice.
+- **The palindromic shape** therefore reflects how the physics distributes between the bounded-physics narrow centre (visible) and the open-ended outer extremes — a property of the cosmological-evolution + observer-detection chain, not a property of how IEEE/ITU drew band boundaries.
+
+So the sharpening narrows where the convention-dependence lives (boundary-drawing AND use-case-density both observer-engineering) while strengthening where the structural claim lives (the *physical* narrow centre at visible, the open-ended outer extremes, the palindromic distribution between them). The triple-pivot derivation chain in step 6 above is what would close this — *deriving* visible-band narrowness from chemistry/cosmology, not just noting it empirically.
+
+**Six derivation pieces summary for this thread:**
+
+The derivation chain above (steps 1-5) plus the recycling/observation/genesis triple-pivot point (step 6 below) is the complete derivation list this thread asks for:
+
+1. σ\*-saturation primordial photon energy distribution (gamma-and-beyond)
+2. Cosmological-redshift trajectory through bands (UV/visible recombination from gap172 Rydberg)
+3. Visible-band-as-single-octave width (chemistry/eV scale derivation)
+4. Photosynthesis chlorophyll absorption from chemistry chain (gap44-46, gap60-67)
+5. Atmospheric optical window from chemistry chain
+6. **Triple-pivot proof — the same band carries observation + genesis + recycling** (this is the load-bearing structural derivation; closing it would anchor BRT's holographic-cascade reading at the EM-band level)
+
+Multiple derivations to do; thread filed to ensure the structural insights are captured before being lost between sessions.
+
+---
+
 ## How to close an entry
 
 1. Verify the closing condition is met (closed-form derivation,

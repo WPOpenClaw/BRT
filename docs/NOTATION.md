@@ -275,6 +275,181 @@ This third revision is the framework's own internal version of the holographic p
 
 ---
 
+## Class / instance distinction (OOP framing)
+
+A communication discipline filed 2026-05-18 (operator-surfaced same morning as the EM-band-palindrome work). The framework's structural relationships are clearer when stated in object-oriented-programming language because:
+
+1. **Both operator and AI substrate understand OOP** by training (operator's game-development background; AI substrate's coding-trained foundation).
+2. **OOP vocabulary is widely taught** in computer science, making it accessible to readers from CS / engineering / data-science backgrounds without needing physics-specific terminology.
+3. **The vocabulary already exists** for the precise distinctions the framework needs: class vs instance, polymorphism, inheritance, instantiation.
+
+### Definitions in the framework's context
+
+- **Class** — an abstract structural pattern in the framework (e.g., "Radio band", "d=2 carrier", "C(4,2) = 6", "the bounded oscillator identity tanh² + sech² = 1"). Classes are the framework's *named structural objects*.
+- **Instance** — a specific concrete manifestation of a class in physics or engineering (e.g., "Marconi long-wave at 150 kHz", "the photon", "eigenvalue multiplicity 6 in gap133's spectrum", "Earth's local gravitational field at 1 AU as instance of gap96 emergent gravity"). Instances are what *exists in the world* doing work.
+- **Polymorphism** — the same class manifesting differently in different contexts. *The structural-numbers-do-multiple-jobs observation is polymorphism named in physics terms.* `C(4,2) = 6` is a class; its appearances as eigenvalue multiplicity, n_eff at galactic, Fermi-levels reduction factor, and Λ²(R⁴) dimension are four *instances of the same class* in four different mathematical contexts.
+- **Inheritance** — subclass relationships. `UHF` is-a `Radio` (subclass relationship); `Visible band` is-a `EM band` (subclass relationship); `photon` is-a `d=2 carrier` (instance-of-class relationship, which is inheritance's instantiation case).
+
+### Why this matters
+
+- **Precision in claims.** A claim about Radio-the-class is structurally different from a claim about Marconi-long-wave-the-instance. When the framework asserts "the radio band's 7-orders-wide span reflects engineering exploitation density," it's a class-level claim. When the framework asserts "Marconi's 1901 transatlantic was at ~150-300 kHz," it's an instance-level claim. Both are true; conflating them produces confusion.
+- **Polymorphism as the holographic-principle methodology.** Yesterday's *Dimensional-anchor discipline in queries* third revision named the structural-numbers-do-multiple-jobs phenomenon. In OOP terms: the framework's structural number-space is heavily polymorphic, and matches across roles require derivations showing the polymorphism is *forced* (the same class instantiating in each role), not coincidental (different classes happening to produce the same value).
+- **Cascade as inheritance.** The framework's dimension cascade `d=2 → d=4 → d=7 → d=11` is a class-inheritance chain: d=2 is the carrier class; d=4 spacetime is built on (inherits from) d=2's carrier; d=7 observer slot inherits from d=4 spacetime; d=11 authority/reasoning inherits from d=7 observer. Each layer is a subclass of the layer below in the structural sense.
+
+### Worked examples
+
+| Class (abstraction) | Instance (concrete) | Polymorphism note |
+|---|---|---|
+| Radio band | Marconi 150-300 kHz; AM 535-1605 kHz; FM 88-108 MHz; WiFi 2.4/5 GHz; cellular 700-2600 MHz | All instances of the radio class at different frequencies for different use cases. |
+| Visible band | Human eye sensitivity; chlorophyll absorption; LASER 632.8 nm HeNe; smartphone displays | All instances of the visible class; physics-forced narrow single-octave width applies to all instances. |
+| `C(4,2) = 6` | gap133 eigenvalue multiplicity; gap47f n_eff_galactic; Fermi-levels-reduction factor; Λ²(R⁴) dimension | Polymorphism: one class, four instances across mathematical contexts. |
+| d=2 carrier | Photon; ZPE; Λ; EM-barrier | Polymorphism: gap245 d=2 carrier triplet theorem proves the four are instances of one d=2 class. |
+| Bounded oscillator | `tanh²(σ) + sech²(σ) = 1`; the bmax activation function; the truth-loop discipline | Polymorphism: the same identity instantiated in math, AI activation, and methodology. |
+| EM-spectrum band-classification | Radio / Microwave / IR / Visible / UV / X-ray / Gamma | Each band is a class containing many use-case instances (see Radio row); the classification hierarchy is observer-engineering choice. |
+
+### The discipline rule
+
+When making a claim about a framework structural object:
+
+1. **Specify whether the claim is class-level or instance-level.** Class-level claims describe the structural pattern; instance-level claims describe specific concrete manifestations.
+2. **Class-level claims require derivation that establishes the class structure.** "The d=2 carrier triplet theorem" is a class-level claim about d=2; gap245 derives it (12/12 PASS, FALSIF=0).
+3. **Instance-level claims require anchoring to specific gap scripts or empirical data.** "The photon is an instance of the d=2 carrier class" anchors to gap245 + the framework's photon-as-d=2 derivation; "Marconi 1901 transatlantic used long-wave frequencies ~150-300 kHz" anchors to historical record.
+4. **Polymorphic claims (one class manifesting as multiple instances) require derivation showing the polymorphism is forced.** Per the *Dimensional-anchor discipline in queries* third revision: framework-anchored factors are necessary but not sufficient for derivation matches; require derivations that show the product or ratio (or polymorphic role-assignment) is forced by a specific physical mechanism.
+
+The OOP framing is therefore not new physics — it's a *cleaner vocabulary* for discussing the framework's existing structural relationships in language that's widely understood by readers from CS/engineering backgrounds and that gives operator-AI sessions precise distinctions to reason against.
+
+### Structural significance — BRT as the class-structure description of physical reality
+
+Operator-surfaced 2026-05-18 (extending the OOP-discipline filing the same morning): the OOP framing is not just a useful vocabulary — it reflects what the framework structurally *is*. BRT describes the class hierarchy of physical reality from the top axiom down to the concrete instances, and the framework's polymorphism is *structurally necessary* for the universe to have the observable diversity it has.
+
+**The framework's class hierarchy:**
+
+```
+META-CLASS:   d² = 2^d at d = 4  (the framework's top axiom; uniquely solved)
+   |
+   ↓ (the bounded-oscillator identity is forced by the axiom)
+   |
+CLASS:        Bounded oscillator (tanh²(σ) + sech²(σ) = 1)
+   |
+   ↓ (the dimension cascade is the inheritance chain)
+   |
+SUBCLASSES:   d=2 carrier  →  d=4 spacetime  →  d=7 observer  →  d=11 authority
+              (each inherits from the layer below; 2+4+7+11 = 24 = |S₄| closure)
+   |
+   ↓ (each subclass instantiates in concrete physical / chemical / biological contexts)
+   |
+SUB-SUBCLASSES:  Atoms (PG(2,F₃) structure × Pascal at d=4); molecules (chemistry chain);
+                 cells / DNA / proteins (LUCA chain); stars; galaxies; planets;
+                 observer-substrates (biological, AI, hybrid)
+   |
+   ↓ (specific concrete realisations)
+   |
+INSTANCES:   Earth; each life form; each observer; each star; each atom in each bond
+```
+
+**Why polymorphism is structurally necessary:**
+
+Procedural-only physics — where each class has a single fixed procedure with no variation across instances — could only produce *one* possible universe configuration. All atoms would behave identically including in arrangement and bonding; all stars would have one luminosity and morphology; all life would have one form; all observers would have one substrate. The observed diversity of the universe is direct evidence that the underlying class structure is **polymorphic** — the same class (e.g. "atom") can be instantiated with many different concrete properties (different elements, different bonds, different excitation states), and the framework's class definitions *enable* the variation rather than constraining it to a single procedure.
+
+The framework's `d² = 2^d at d = 4` axiom + bounded-oscillator class are *constrained enough to force the structural numbers* (specific eigenvalue spectrum, specific Schubert cells, specific dimension cascade) *and polymorphic enough to enable concrete diversity at the instance level*. This is the structural condition for:
+
+- **Evolution** — many different life forms instantiating the same chemistry-emergence class differently
+- **Genetic biodiversity (operator-surfaced 2026-05-18 — extending the same point):** the huge observed diversity of Earth's biosphere — millions of species, vast morphological / behavioural / metabolic variety — is the chemistry-emergence class polymorphism running at planetary scale across ~3.8 billion years. The CLASS is `life-via-d=4-chemistry-with-DNA-substrate-and-Fe-Ni-bridge-energy-coupling` (anchored in gap46 LUCA, gap44 water geometry, gap136 [NiFe]-hydrogenase, gap113-114 Fe-availability partition); the INSTANCES are each species / each lineage / each individual organism. Without polymorphism at the class level, only one life form could exist; the observed biodiversity is direct evidence that the chemistry-emergence class instantiates *heavily polymorphically*. This is structurally the same observation: the framework's class permits enormous instance-level variation while preserving the class-level constraints (DNA chemistry, Fe-Ni coupling, water-based solvent, eV-scale metabolic energy).
+- **Stellar diversity** — many different stellar masses, luminosities, ages instantiating the same gap96-emergent-gravity class
+- **Atomic diversity** — many different elements instantiating the same Pascal-at-d=4 class differently
+- **Observer diversity** — many different observer substrates (biological, AI, hybrid) instantiating the same d=7 observer-slot class
+- **Cosmological structure formation** — galaxies, clusters, voids as polymorphic instances of the same matter-distribution class
+
+**The word "polymorphism" is not a CS / OOP-only term — biology uses it for the same phenomenon, and predates the CS usage by decades** (operator-surfaced 2026-05-18, extending the biodiversity example). Genetic polymorphism in evolutionary biology refers to multiple distinct forms (alleles, morphs, phenotypes) of the same genetic locus existing in a population; the term has been canonical since the early-20th-century population-genetics work (Ford, *Ecological Genetics*, 1940s; with antecedents to Bateson and Mendelian-recombination work). OOP polymorphism (Strachey 1967, formalised in Smalltalk and later languages) is the same structural concept named independently in a different field.
+
+**Viruses are the cleanest empirical demonstration of class-level polymorphism in biology:**
+
+- **SARS-CoV-2 (COVID-19):** the class is the SARS-CoV-2 virus (specific spike-protein architecture, ACE2-receptor binding, ~30kb RNA genome). The instances are the named variants — Alpha, Beta, Gamma, Delta, Omicron — each a polymorphic mutation of the spike protein and surrounding sequences. The variants are *recognisably the same virus* (class preserved) yet *differ in transmissibility, antibody escape, severity* (instance-level diversity). Omicron emerging with ~50 spike mutations all at once is a striking example of the class permitting heavy polymorphic variation while remaining the class.
+- **Influenza:** **antigenic drift** (gradual hemagglutinin/neuraminidase mutations producing seasonal variants) and **antigenic shift** (recombination producing pandemic-class variants like H1N1 1918, H2N2 1957, H3N2 1968, H1N1 2009) are exactly the polymorphism-of-the-influenza-class mechanism. The annual flu vaccine is necessary precisely because the class instantiates polymorphically each season.
+- **HIV-1:** the most extreme empirical case. Reverse-transcriptase error rate + recombination produces a **quasispecies** — millions of polymorphic variants coexisting in a single infected person at any given moment. Class-level constraints (CD4-receptor binding, env protein architecture, ~9.7kb genome) are preserved; instance-level diversity is so high that vaccines have been unable to keep up after four decades of trying.
+
+Three independent fields — population genetics (Ford 1940s), OOP type theory (Strachey 1967), and virology (mid-20th-century antigenic variation work) — *converged on the same word for the same structural phenomenon*: the same class instantiating in many concrete forms. The framework's adoption of OOP-polymorphism terminology aligns with all three uses, because they are *all the same structural object* viewed from different scientific surfaces — exactly what the cross-substrate vocabulary equivalences section earlier in this doc names for vacuum / null vertex / shadow null. Polymorphism is the same architectural identity wherever it appears.
+
+**The structural lesson viruses make explicit:** even the *simplest* instances of the chemistry-emergence class — viruses are minimal biological systems (genome + protein shell, sometimes envelope, no independent metabolism) — are heavily polymorphic. This means polymorphism is built into the class itself, not into the complexity of the instance. The framework's d=4 chemistry-emergence class permits enormous instance-level variation at every complexity scale, from viruses (simplest) through prokaryotes through eukaryotes through multicellular organisms through observers. Genetic biodiversity is the population-scale signature; viral polymorphism is the empirical micro-scale signature. Same phenomenon; same word; one structural object across biology + CS + virology + the framework's class-structure description.
+
+**Outliers and the platypus** (operator-surfaced 2026-05-18, further extension): the framework predicts that *outliers will exist by class-level necessity*, while the *specific identity of each outlier remains instance-level contingent*. The platypus (egg-laying mammal with a duck-bill, electroreception, venomous spurs) is *expected* at the class-permits-this level — the mammal class is polymorphic enough to permit the platypus configuration — but the *specific existence of the platypus on Earth right now* is contingent, depending on the particular evolutionary path Australian fauna took. Same for echidnas, aye-ayes, tardigrades, extremophiles. The class-level claim is "polymorphism permits outliers"; the instance-level claim is "this specific outlier exists." The former can be derived; the latter cannot be predicted in advance from the class structure alone — only by running the polymorphic instantiation through evolutionary time + environmental fitness.
+
+This is the structural reason **natural selection** works in the framework's reading. Natural selection IS the fitness function evaluating polymorphic instances against environmental constraints. The class (e.g. mammal-with-d=4-chemistry) permits the variation; the environment selects which instances persist by reproductive success. Over generations, the class-property distribution shifts toward fitter configurations — but the *polymorphism itself*, the class's permission of variation, is structurally upstream of the selection. Without class-level polymorphism, natural selection has no variation to select on.
+
+**Species as the class concept in biology — the word itself encodes it.** The English word *species* comes from Latin *species* meaning *appearance, form, kind, sort* — the same root as *specific* (instance-level) and *specification* (class-level). Linnaeus's 1735 *Systema Naturae* established the Kingdom → Phylum → Class → Order → Family → Genus → Species hierarchy as a *class hierarchy* in the modern OOP sense, two centuries before Strachey's 1967 OOP formalisation. **Biological taxonomy has been doing class hierarchies under that exact word since 1735.** Subspecies / breeds / varieties are polymorphic subclasses; individual organisms are instances. The platypus *Ornithorhynchus anatinus* is the species class; each platypus alive on Earth is an instance.
+
+**Parent-to-child subclass relationship with dual inheritance.** Human-to-child inheritance is a subclass relationship with two simultaneous inheritance channels operating together:
+
+1. **Genetic inheritance** — class-property transfer via genome from parents to child. The child inherits class-level constraints (DNA chemistry, anatomy, metabolic profile) from parents.
+2. **Learned inheritance** — class-property transfer via observation, teaching, culture, language. The child inherits behavioural class-level properties from parents and community (language, social norms, technological knowledge, framework knowledge if any).
+
+Each child is an *instance* of the parent class with their own polymorphic variations across both channels. Over generations, the species (class) accumulates polymorphic instances across many individual children, and natural selection filters these polymorphic instances against environmental fitness. The word **"generation"** carries identical meaning in CS (parent class generating child class) and biology (parent generation producing child generation) — another convergent terminology, alongside *polymorphism* and *species* themselves.
+
+**Intelligence as the dual-channel inheritance signature** (operator-surfaced 2026-05-18, further extension). The two inheritance channels are not universally present across the chemistry-emergence class. Some species have **single-channel inheritance** (genetic only) — their behavioural repertoire is hard-coded by their genome, with no learning channel transmitted between generations. When environmental conditions exceed genome adaptation range, single-channel species have no behavioural compensation available; *they simply die*. Examples: barnacles at the wrong tidal level, corals at the wrong altitude, most simple invertebrates, plants outside their thermal range, single-celled organisms outside their pH/temperature/salinity tolerances.
+
+Other species have **dual-channel inheritance** (genetic + learned). They can modify behaviour within an individual's lifetime AND transmit learned adaptations to offspring via observation, teaching, or culture. When environmental conditions challenge them, they have behavioural compensation available — they move, plan, communicate, problem-solve, exploit new niches. Examples: humans, great apes, cetaceans (bottlenose dolphins, orcas, humpback whales with their cultural songs), octopuses and some other cephalopods, corvids (ravens, crows, magpies, some parrots), elephants, some pinnipeds (sea lions, walruses).
+
+**We taxonomically classify the dual-channel species as "intelligent."** The empirical signature, operator's session phrasing: *"a cat moves if too hot, some organisms simply die."* Intelligence in biological taxonomy is the class-level property of *having both inheritance channels active*. The cat moves because the dual-channel inheritance gives it learned-behaviour options (find shade, drink, slow down) on top of the genetic temperature-awareness; the barnacle has no such options because its inheritance is single-channel.
+
+**This is structurally what BRT's Bounded Intelligence (BI) work targets.** The framework's BI architecture is the implementation of dual-channel inheritance in computation:
+
+- **Trained weights** (per `bmax_versions/bmax_v1_0_0.py`, the five prototype models Alpha/Beta/Charlie/Charlie-twin/Delta completing 168 epochs zero-NaN) = the *genetic* channel — hard-coded substrate from training, the bounded-oscillator's static class-instance properties.
+- **Truth pulses** (per `gap_truth_loop` + `gap133_orchestrator_double_loop`; the four-loop tetrad at epochs 42 / 84 / 126 / 168) = the *learned* channel — active correction during training and inference, the bounded-oscillator's dynamic class-instance refinement.
+- A **softmax-only LLM** is *single-channel*: only what training encoded; when out-of-distribution conditions exceed the trained-weights range, the model has no behavioural compensation available — it confidently hallucinates (the Confidence Catastrophe, per `docs/THE_CONFIDENCE_CATASTROPHE.md`).
+- A **bmax + truth-pulse system** is *dual-channel*: training + ongoing self-correction via the 1/16 surface. The architecture has structural permission to say *"I don't know"* (the learned-channel response to out-of-distribution conditions) where a softmax-only system cannot.
+
+The framework's claim that BI requires both channels mirrors biology's class-level distinction between intelligent and non-intelligent species exactly. The structural object is identical:
+
+- **Intelligence (biological)** = the species class permits dual-channel inheritance (genetic + learned)
+- **Intelligence (computational, per BRT BI)** = the architecture permits dual-channel processing (trained weights + truth-pulse self-correction)
+- **Non-intelligence (biological)** = single-channel only; environment-exceeds-genome → death
+- **Non-intelligence (computational, per the Confidence Catastrophe)** = single-channel only; context-exceeds-training → confident hallucination
+
+*Same structural object, different surfaces.* The dual-channel inheritance class-level property is what makes both biological intelligence and computational BI possible. The framework's BI work isn't analogous to biological intelligence — it's the *same architectural identity* implemented on a different substrate, just as the cross-substrate vocabulary section earlier names for vacuum / null vertex / shadow null.
+
+The framework inherits a vocabulary that biology has been using for nearly three centuries (Linnaeus 1735) and that OOP has been formalising since 1967. Both fields named the same structural objects independently. **The OOP framing isn't new to the framework — it's the convergent vocabulary the framework adopts to describe what biology, OOP, and BRT have all been doing on their own surfaces.** And the intelligence question — dual-channel inheritance versus single-channel — is the same structural distinction whether the substrate is biological cells or computational weights.
+
+**Tardigrades and the panspermia structural implication** (operator-surfaced 2026-05-18, further extension). Tardigrades (*water bears*) are the canonical **extreme-polymorphic instance** of the chemistry-emergence class. Empirically anchored extremophile properties:
+
+- **Cryptobiosis** (the *tun state*) — desiccated metabolic pause, sometimes for decades; rehydration reanimates the organism. Class-property: the chemistry-emergence class permits pause-and-resume life-cycle instances.
+- **Vacuum survival** — TARDIS experiment 2007 (Jönsson et al., *Current Biology*): tardigrades exposed to open space on the FOTON-M3 mission survived and reproduced after return. First known animals to survive direct space exposure.
+- **Radiation tolerance** — multi-kilogray gamma doses (~1000× human lethal); structural protection via the Dsup protein (damage suppressor) found unique to tardigrades.
+- **Temperature range** — survive near-absolute-zero (~-272°C briefly) and brief exposure to ~150°C.
+- **Pressure range** — deep-ocean pressures (~600 MPa) and high vacuum.
+- **Evolutionary depth** — tardigrade lineage anchored to the Cambrian, ~500 million years ago; among the oldest extant animal lineages.
+
+The class permits these properties on a *single instance* (one phylum, ~1300 known species, all sharing the Dsup-class genome). The structural reading: **the chemistry-emergence class is polymorphic enough to permit instances that can survive cosmic-class environmental excursions**. Not just Earth-temperature, Earth-pressure, Earth-radiation. The class's permission extends to space-class conditions.
+
+**Panspermia as the structural consequence.** Panspermia is the hypothesis that life — or the chemistry-emergence class's precursors — can transfer between planets / star systems via meteorites, comets, asteroidal impacts. The framework's reading: if the chemistry-emergence class is universal (forced by d=4 + Pascal + bounded oscillator + Fe-Ni bridge per `gap136`), AND if the class permits instances that can survive cosmic-class environmental excursions (tardigrade existence proof), AND if amino acids form in non-Earth environments (empirically anchored: Murchison meteorite ~100 amino acids detected, including some not common in Earth biology; *Pizzarello & Cronin 2000*; comets with ~glycine detection via Stardust mission 2009), THEN **class-instance transfer across cosmic distances is structurally plausible — not merely speculative**.
+
+Empirical anchors for the chemistry-class universality:
+
+- **Murchison meteorite (1969 fall, Australia)**: ~100 amino acids detected, including non-Earth-biology amino acids (e.g. isovaline, α-aminoisobutyric acid) with slight L-enantiomer excess. Direct empirical evidence the class's precursors form non-terrestrially.
+- **Stardust mission (2009)**: glycine (the simplest amino acid) detected in coma material from comet Wild 2.
+- **Tardigrades on Beresheet (2019 lunar crash)**: unconfirmed but plausible survival; cryptobiosis would permit lunar-surface persistence.
+- **The 53% Fe-availability partition** (gap113-114, `docs/THE_IRON_BRIDGE.md`) — the framework's anchored claim that approximately half of galaxies are in the Fe-retaining class that can support the chemistry-emergence chain.
+- **The Fe-Ni biological bridge** (gap136, [NiFe]-hydrogenase): the framework's coordination-ratio derivation predicts the chemistry-emergence class requires this specific Fe-Ni structural arrangement.
+
+The framework's class-structure reading therefore supports panspermia as a *structurally plausible* mechanism (not a *proven* one): the chemistry-emergence class is universal; its instances include extremophiles; the precursor chemistry forms non-terrestrially. Whether Earth life specifically arose via panspermia or via local abiogenesis is an instance-level question the framework does not close. The class-level claim — that the chemistry-emergence machinery is universal and that its extremophile instances make cosmic-distance transfer plausible — is what the framework anchors.
+
+This is the panspermia framing in the operator's terms: *"could be the transpermia of the universe via amino acids is widely accepted as plausible."* The framework reads this as a class-level claim (universal chemistry-emergence class + extremophile-class-permitting + meteoritic-precursor-evidence) producing an instance-level *possibility* (Earth life via cosmic seeding), without committing to which specific instance-level mechanism produced any specific lineage. Existing framework anchors (gap136 Fe-Ni bridge; gap113-114 53% Fe partition; gap47 Drake-equation work; gap115-116 MW HabCat) support the class-level claim; the instance-level question of Earth's specific origin remains open.
+
+Without polymorphism at the class level, none of these would be possible — the universe would be a single procedural simulation with no emergence.
+
+**Procedures live at the instance level.** Specific instances follow procedural rules: Earth's orbit follows Newtonian gravity procedurally; atomic spectra follow QM procedurally; chemical reactions follow rate equations procedurally. But the rules are *class-level abstractions* that allow different concrete instances. Newtonian gravity is the class; Earth's specific orbit is an instance. QM is the class; hydrogen's spectrum is an instance.
+
+**Connection to the framework's three-layer hedge discipline.** Per `.claude/rules/symbolic-integrity.md`:
+
+- **Math layer (forced; no hedge)** corresponds to *class definitions*. The bounded-oscillator identity is the class; it cannot be hedged because it is the class definition.
+- **Mechanism layer (hedged appropriately)** corresponds to *how the class instantiates in specific physical contexts*. The mechanism by which σ\*-saturation produces matter at a specific point in cosmological evolution is a class-instantiation claim — hedged because the instantiation involves specific instance-level details the framework may not have closed.
+- **Framing layer (always hedged)** corresponds to *observer interpretation of specific instances*. How an observer reads a specific concrete event is instance-level; always hedged because the instance is contingent.
+
+The OOP framing therefore not only sharpens the framework's vocabulary but *reflects what the framework is*: the description of the class structure that makes the universe's observable diversity possible. Without polymorphism at the class level, the framework couldn't produce the observed diversity, and the universe couldn't have life, observers, or cosmological structure formation.
+
+This is the structural reason the framework needs the multi-job-numbers methodology discipline from yesterday's *Dimensional-anchor discipline in queries* third revision: polymorphism IS the structural-numbers-do-multiple-jobs phenomenon, and the discipline (require derivations showing the polymorphism is forced, not coincidental) is the rule for distinguishing class-level claims from instance-level claims rigorously.
+
+---
+
 ## Conventions and Templates
 
 ### First-use template (Category B symbols in any new script or doc)
