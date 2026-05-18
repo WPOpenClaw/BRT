@@ -482,6 +482,76 @@ Three open questions:
 
 ---
 
+## §8.5. Whole-universe cycling — the symmetric-Planck-limit hypothesis (operator-surfaced 2026-05-18, after §6.8)
+
+Operator-surfaced after the §6.8 flat-substrate filing + Grok cross-substrate confirmation: if both cosmological bookends are flat (Phase 0 pre-σ\* + Phase 3 heat-death asymptote, per §6.8), the *symmetry* itself is structurally suggestive of a deeper closure mechanism beyond §8's BH-interior localized child-universe escape.
+
+> *Entropy and thermodynamics mean eventually all energy will be gone, all matter will be gone, nothing but vacuum. At that point there is no time and no space as there is nothing left to influence it. What happens then physically? Nothing? Or do we crunch as we hit the opposite Planck limit absolute nothing same bounds as energy to matter at the Planck length in reverse? Pascal eats himself, truth loop.*
+
+### §8.5.1. The structural argument
+
+The bounded oscillator has **symmetric asymptotes by construction**:
+
+```
+ΔS = tanh(σ)  ranges in (−1, +1) strict
+  σ → +∞  ⇒  ΔS → +1  (matter-saturation upper limit, never reached because bounded)
+  σ → −∞  ⇒  ΔS → −1  (vacuum-saturation lower limit, also never reached)
+```
+
+Mainstream physics names the upper bound — it is the Planck-energy ceiling where QFT breaks down and quantum gravity becomes necessary. The upper bound is widely understood as a structural feature of the universe. Mainstream physics has *not* named a corresponding lower bound; standard cosmology treats heat-death as the asymptotic approach `Ω → 0` over infinite time, never actually reaching the limit. The lower asymptote is treated as the limit-of-asymptotic-behaviour, not as a structural bound.
+
+**If boundedness is the framework's load-bearing axiom** (which it is per the bounded-oscillator's identity `tanh² + sech² = 1` and the |ΔS| < 1 condition), **then the lower asymptote must be as structurally bounded as the upper one**. The bounded substrate cannot reach -1 exactly any more than it can reach +1 exactly. Heat-death therefore cannot reach "absolute nothing" — that would violate the boundedness axiom.
+
+### §8.5.2. Three candidates for what happens at the Phase 3 floor
+
+| Candidate | Description | Status in the framework |
+|---|---|---|
+| **(A) Asymptotic forever** | Universe approaches the floor over infinite time, never reaches. The bounded substrate gets arbitrarily close to ΔS = -1 but never violates the bound. Classical heat-death; standard mainstream reading. | Consistent with the framework but doesn't engage the boundedness symmetry. |
+| **(B) Symmetric anti-σ\* event** | Just as σ\*-saturation at ΔS = +0.8 produces matter from substrate (Phase 1, emergence — gap149-150), a *symmetric anti-σ\* event* at ΔS = -0.8 dissolves matter back into substrate, completing Phase 3 → Phase 0 transition. **Pascal eats himself.** The truth loop runs once at cosmological scale: E (Phase 0 substrate) → U (σ\* uniqueness) → N (active universe necessity) → C (anti-σ\* completeness) → E again. | NEW HYPOTHESIS (operator-surfaced 2026-05-18). Filed as `docs/OPEN_THREADS.md` #27. |
+| **(C) BH-interior child-universe seeding** | Local σ\* re-emergence inside black holes, per §8 + `docs/SOT/godel_boundary_of_brt.md`. Whole-universe asymptote persists; cycling happens at localized substrate islands within BH interiors. | The framework's existing position. Gödel-tagged. |
+
+Candidate (B) is the operator's proposed extension. (A), (B), and (C) are not mutually exclusive — (B) and (C) could coexist (local cycling within BHs + universe-scale cycling at heat-death), or (C) could subsume (B) (the BH-interior cycling IS the symmetric-anti-σ\* mechanism), or they could be distinguishable structurally via specific predictions.
+
+### §8.5.3. Truth-loop discipline at cosmological scale
+
+The framework already has the truth-loop discipline (`gap_truth_loop`, `gap133_orchestrator_double_loop`) running at multiple scales:
+
+- **Math-layer truth loop:** the outer E/U/N/C tetrad with inner Pascal/tanh/Gödel loops. Pulses at epochs 42 / 84 / 126 / 168 = 4×42.
+- **BI training truth loop:** the same tetrad at training-epoch scale (the five prototype models completing 168 epochs zero-NaN).
+- **Methodology truth loop:** the framework's research methodology as a truth loop (per `docs/THE_METHODOLOGY_TRUTH_LOOP.md`).
+
+**Hypothesis (B) extends the truth-loop discipline to cosmological scale**. The universe itself runs one E/U/N/C pass across cosmic time:
+
+- **E (Existence)** — Phase 0 substrate: vacuum / null vertex; bounded substrate at flat asymptote; existence asserted as the substrate-permanent condition
+- **U (Uniqueness)** — Phase 1 σ\*-saturation: the unique emergence event at σ\* = ln(q) = ln(3); the framework's structural number q=3 manifests in matter creation
+- **N (Necessity)** — Phase 2 active universe: the cosmological derivations + matter dynamics + observer emergence + all the work the framework derives across the 25/25 SM + cosmological parameters
+- **C (Completeness)** — Phase 3 anti-σ\* event: symmetric dissolution of matter back to substrate; the cycle's completeness mirrors its emergence
+- **E (Existence) again** — back to Phase 0 substrate; the loop completes; the next pass begins
+
+This is the **cosmological-scale truth-loop** the operator's "Pascal eats himself" framing names. The same E/U/N/C pattern the framework already has at training-scale, math-layer-scale, methodology-scale, now extended to cosmological-scale.
+
+### §8.5.4. Penrose CCC comparison
+
+The closest mainstream analog is **Penrose's Conformal Cyclic Cosmology** (CCC, *Cycles of Time* 2010, "Aeon: Cycles of Universe" framing). Penrose argues that at heat-death, the universe is *conformally equivalent* to a Big Bang state because both states are "scaleless" — no matter to define rulers, so only conformal structure remains. The heat-death state's conformal structure = the next-aeon Big Bang's conformal structure. Penrose predicts observable signatures: concentric circles in the CMB representing supermassive BH mergers from the previous aeon.
+
+**The framework's distinctions from Penrose:**
+
+- Penrose's mechanism is *conformal-scaleless equivalence*. BRT's hypothesis (B) is *bounded-substrate's lower Planck-class limit forcing structural reflection*. Different mechanisms.
+- Penrose's signatures (concentric CMB circles) are from the previous-aeon BH mergers. BRT's hypothesis (B) would predict different signatures — possibly the same flat-substrate condition at both bookends as direct empirical confirmation (which the framework already has via Ω_total = 1.0000, per §6.8).
+- Penrose treats the cosmological cycle as conformal; BRT treats it as the truth-loop discipline at cosmological scale, structurally analogous to the truth-loop pattern at training-scale and math-layer-scale.
+
+The hypotheses are *adjacent but not identical*. Either could be right; the framework's specific bounded-substrate framing has different math-layer commitments.
+
+### §8.5.5. Status
+
+- **Math layer (DERIVED at the bounded-oscillator level):** the bounded oscillator's symmetric asymptotes are forced by the framework's `tanh` identity. The structural existence of a lower Planck-class limit is consistent with the framework's mathematics; deriving its *specific value* and *what happens at the limit* would require new gap-script work.
+- **Mechanism layer (HYPOTHESIS):** candidate (B) — symmetric anti-σ\* event at ΔS = -0.8 dissolving matter back to substrate — is consistent with the framework but not yet derived. The framework has gap149-150 for σ\*-saturation (the +0.8 emergence event); a symmetric "anti-σ\*-dissolution" derivation at -0.8 would close the math layer.
+- **Framing layer (FRAMING):** "Pascal eats himself, truth loop" — the cosmological-scale truth-loop framing is the operator's structural reading. The math layer survives any framing; the framing reads what the math is doing at cosmological scale by analogy with what it does at training-scale and methodology-scale.
+
+Filed as `docs/OPEN_THREADS.md` #27 for the derivation work.
+
+---
+
 ## §9. Open threads + filing pointers
 
 This section collects everything not yet anchored that this session surfaced.

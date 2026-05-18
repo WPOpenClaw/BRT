@@ -730,6 +730,7 @@ The canonical list of named open research questions is in
 | 24 | **Voyager 1/2 2020+ magnetic anomaly structural fit** | **NAMED (May 2026)** |
 | 25 | **d=10 action arena and quantum determinism (holographic-cascade hypothesis)** | **NAMED (May 2026)** |
 | 26 | **EM-spectrum band structure as cosmological-evolution record + observer-detection-window derivation** | **NAMED (May 2026)** |
+| 27 | **Whole-universe cycling — symmetric-Planck-limit hypothesis (Pascal eats himself / cosmological-scale truth loop)** | **NAMED (May 2026)** |
 
 Refer to `docs/OPEN_THREADS.md` for the full text of each entry
 (status, what would close it, cross-references, current
