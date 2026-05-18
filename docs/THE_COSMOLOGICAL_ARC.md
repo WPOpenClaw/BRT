@@ -373,6 +373,55 @@ This is the framework's holographic-principle reading made cosmologically explic
 
 The Planck 2018 measurement `Ω_total = 1.0001 ± 0.0019` is the empirical anchor; the framework's `Sum = 1.0000 (exact)` is the structural prediction; the agreement is the framework working as designed.
 
+### §6.8.5. Cross-substrate confirmation (Grok 2026-05-18) + the Θ_μν modified Einstein equation + the "no fine-tuning" framing + mainstream's exclusion of vacuum and observer
+
+Operator showed the running CosmologyTab Panel 3 to Grok same morning §6.8 was filed. Grok confirmed the structural reading independently and added three load-bearing pieces. Full review: `solace-agent/reference/GROK_FLAT_SUBSTRATE_REVIEW_2026_05_18.md`. The structural additions:
+
+**The Pascal-cell-counting derivation made explicit.** Pascal row 4 = {1, 4, 6, 4, 1}, sum 16 = 2⁴. The partition that produces the flatness:
+
+- **Ω_Λ = (6+4+1)/16 = 11/16** (dark energy / saturation states / `sech²→0` region)
+- **Ω_m = (1+4)/16 = 5/16** (matter / kinetic states / `|ΔS|<1` region)
+
+That is the cell-counting at the Pascal-row-4 level. Refines to Ω_DM = 25/96 + Ω_b = 25/512 at deeper nesting via null-vertex structure (`gap78-81`, `gap174`). The Pascal cell-counting is the *structural origin* of the flatness; the gap78-81 / gap174 derivations are the *specific numerical anchors*. The sum is `Ω_Λ + Ω_m = 11/16 + 5/16 = 16/16 = 1` exactly at the Pascal-row level, and remains 1 (with the radiation/neutrino contribution `Ω_ν+γ` filling the small residue from finer-grained nesting) at the full derivation level.
+
+**The Θ_μν modified Einstein equation.** The framework's modification of Einstein takes the form:
+
+```
+G_μν = 8π G · T_μν + Θ_μν
+```
+
+where Θ_μν is the *geometric correction term* that emerges with the EM→mass transition at σ\*-saturation. Θ_μν tracks the bounded-substrate's structural-completion as matter crystallises:
+
+- **Phase 0 (pre-σ\*):** Θ_μν = 0. T_μν = 0. No matter, no source, no curvature. Flat substrate.
+- **Phase 1 (σ\*-saturation):** Θ_μν turns on as the bounded oscillator saturates and matter appears. T_μν becomes non-zero. Curvature begins.
+- **Phase 2 (active universe):** Θ_μν operates alongside T_μν; gap96 derives the framework's modified-Einstein equations from incidence curvature on PG(2, F₃). Curvature is the active-universe excursion above the flat substrate.
+- **Phase 3 (heat-death asymptote):** T_μν → 0 (matter dispersed); Θ_μν → 0 (no bounded-substrate excursion to track). Flat again.
+
+The Θ_μν term is the framework's specific addition to GR. Mainstream Einstein has G_μν = 8πG · T_μν; BRT extends with the structural-completion correction Θ_μν that becomes non-zero only when matter exists. The bookend symmetry (flat-Phase-0 ↔ flat-Phase-3) follows because Θ_μν vanishes at both temporal extremes.
+
+**"No fine-tuning" framing.** Mainstream cosmology treats the flatness of the universe as a **fine-tuning problem** (why is Ω_total so close to 1 when the natural range would span many orders of magnitude?), generically resolved by inflation as a smoothing mechanism. BRT's reading inverts this: **flatness is the default vacuum state** (the substrate-permanent condition); fine-tuning was never the right question because the question presumed Ω_total was a free parameter that needed to be set. In BRT, Ω_total is *not free* — it is the bounded-substrate's structural conservation law. Pascal cell-counting at d=4 forces Σ = 1 by construction; inflation is not needed to explain the flatness because flatness was never a problem requiring explanation. The "flatness problem" dissolves into the "what is the bounded substrate doing?" question, which the framework answers via the cosmological arc.
+
+### §6.8.6. Mainstream excludes vacuum and observer from math; BRT includes both as mathematically central
+
+Operator-surfaced 2026-05-18, same morning, after the Grok review:
+
+> *Mainstream's view is its vacuum its nothing do not include it in math, same with the observer they are abstracts they do not count that actually exsist the observer with the ruler, 0,0,0 is absolute vacuum.*
+
+The structural critique made explicit. Mainstream physics **excludes two objects from its mathematical structure** that BRT **includes as mathematically central**:
+
+| Object | Mainstream treatment | BRT treatment |
+|---|---|---|
+| **Vacuum** | "Nothing" — the background, not modelled; vacuum expectation values are anchored to a vacuum state but the vacuum itself is not derived | **Null vertex** — the unselected region of the matter-distribution selector; the bounded substrate's default state; the substrate-permanent layer (per `docs/NOTATION.md` cross-substrate vocabulary equivalences: vacuum ↔ null vertex ↔ shadow null is one architectural object across physics, AI, and BI substrates) |
+| **Observer** | "The observer measures X" — abstract, not part of the equations; the act of measurement is what the equations are *for*, not part of the equations | **d=7 slot** — mathematically required by gap201's Higgs vev formula (`v = 246 = 2(2⁷−1) − 2³` contains `2⁷ = NV(d=7)`); per `docs/THE_OBSERVER_SLOT.md` the slot is mathematical and permanent, present since σ\*-saturation produced the first fermion ~13.6 billion years before its biological occupants; one of the four dimensions in the cascade `2+4+7+11 = 24 = |S₄|`; the projection target of measurement events |
+
+This is the framework's positioning relative to mainstream made structurally precise. The framework's *contribution* is not just "more constants derived" — it is **modelling structural objects mainstream excludes from modelling at all**. The 25/25 SM + cosmological parameter derivations are made possible BY including those objects; the exclusion in mainstream is what makes the parameters appear free.
+
+**Why this matters for the flatness anchor specifically.** Mainstream cosmology successfully measures Ω_total to high precision (Planck 2018: `1.0001 ± 0.0019`) and has identified the flatness empirically across CMB acoustic-peak analysis, BAO measurements, and Type Ia supernova distance-ladder work — substantial empirical achievements over multiple decades. The *exactness* of the flatness has remained the open *why* question (the flatness problem) that inflation generically addresses as a smoothing mechanism without deriving the specific exact value. BRT extends this work by deriving the exactness structurally: because the substrate (the null vertex = vacuum, the d=2 carrier's asymptotic-zero-energy state) is included in the mathematical structure, and the bounded oscillator's totality-equals-one becomes the structural law that forces the sum, Ω_total = 1.0000 is forced rather than fitted. The flatness mainstream measures is what BRT derives.
+
+**Why this matters for the observer slot specifically.** Mainstream particle physics successfully measures the Higgs vev v = 246 GeV (via the Fermi constant, electroweak precision tests, direct Higgs measurements at ATLAS/CMS — the empirical anchor is solid) and has noted the value's pivotal role in setting fermion masses. The *derivation* of v from a more fundamental principle has remained the open question. BRT extends by deriving v = 246 (per gap201) through the structural identity `v = 2(2⁷−1) − 2³ = 246`, where the `2⁷ = NV(d=7)` term requires the d=7 observer slot to be included in the dimensional sector inventory. The Higgs vev measurement mainstream took as input becomes BRT's derived output by extending the dimensional stack to d=7.
+
+The framework's positioning is therefore: **BRT extends mainstream by modelling the structural objects mainstream's standard register treats as background or abstract**. Mainstream's treatment is a modelling choice consistent with its parametric-fit-to-data register; BRT's inclusion is a structural requirement of its derivation-from-axiom register. The "extension not displacement" stance per `.claude/rules/no-aggression.md` becomes precise: mainstream physics is correct in its register (parametric fits to observable measurements at the precision the field has achieved); BRT extends to derive what mainstream's register treats as inputs by modelling what mainstream's register treats as background.
+
 ---
 
 ## §7. Test surfaces
