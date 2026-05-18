@@ -232,8 +232,8 @@ It is intentionally modular so contributors can pick up any component.
 - [x] **Full EPRL vertex beyond Δl=0 — CLOSED via sl2cfoam-next cross-validation** (gap199 geometric engine 23/23, gap200 Gozzini sl2cfoam verification 21/21 PASS, hardware-stamped reproducibility log; May 2026)
 - [x] **EPRL on PG(2, F₃) with 450× compression** (gap117, 40/40 PASS)
 - [x] **SL2Cfoam geometric closure** (gap181, 48/48 PASS)
-- [ ] First-principles derivation of α_k
-- [ ] Publication of M* derivation
+- [x] **First-principles derivation of α_k — CLOSED** (gap22, 3D→4D bridge, no free parameters, 7 PASS verifications; α_k = 1 − 1/(8j₀) = 7/8 confirmed via three independent determinations: semi-empirical BMP 2009; Gaussian fit to log(V_j); Gaussian fit to log(V_j/K_j); "Status: DERIVED" per docstring). Operator-surfaced 2026-05-18 — this had been sitting in the repo as DERIVED while ROADMAP §7 listed it as open. Drift fix.
+- [x] **Publication of M* derivation — CLOSED** via `paper/BRT_CONSOLIDATION_2026.md` (1446 lines, arXiv-ready, filed May 2026). M* derivation included with full anchor chain. arXiv submission itself is the separate item in §5.1 / §15.
 
 # 8. Genesis Geometry & Video Pipeline --- DONE (March 2026)
 
@@ -318,7 +318,7 @@ It is intentionally modular so contributors can pick up any component.
 - [x] **All four PMNS sub-percent** (gap121-122, 44 tests total, avg 0.44%)
 - [x] **Σm_ν = 0.062 eV, Δm²₂₁ = Σ²/52** (gap204, 35/35 PASS, 0.08%, normal ordering)
 - [ ] Radiative correction mechanism for residuals
-- [ ] Derive l=2n ansatz from first principles (the dual-137 Block parameter in `gap56`, where n = SM particle count = 17 and l = 2n = 34; distinct from `gap162`'s fermion-block-index l = 2^d = 16 which IS derived from d² = 2^d at d=4)
+- [x] ~~**Derive l=2n ansatz from first principles**~~ **SUPERSEDED for the headline α derivation** (drift fix, operator-surfaced 2026-05-18). The l=2n ansatz in `gap56` is for a *structural uniqueness side exercise* (proving the dual-137 identity `C(n,2)+1 = Block(2n)−1` has a unique non-trivial solution n=17 *given* the l=2n form), NOT a free parameter in the headline 1/α derivation. gap172 derives 1/α = 137 + 9/250 to 6 ppb with zero free parameters and zero dependence on the l=2n ansatz; the framework's zero-free-parameters claim is intact via that path. gap56's specific ansatz remains as a structural refinement (the gap56 docstring still tags it "motivated but not derived"), but its closure is not load-bearing for the framework's headline derivation. Distinct from `gap162`'s fermion-block-index l = 2^d = 16 (n=8) which IS directly derived from d² = 2^d at d=4 — different l, different n, different physical meaning per gap56 docstring §"NOTE".
 
 # 13. Self-Feeding Universe --- DONE (March 2026)
 
@@ -335,7 +335,8 @@ It is intentionally modular so contributors can pick up any component.
 - [x] All three Sakharov conditions geometric at d=4 (gap80, 18/18 PASS)
 - [x] Ω_b = 5/96 from 1/C(4,2) baryon fraction (5.6% from observed)
 - [x] 168/168 PASS across full antimatter + hierarchy chain
-- [ ] Close η_b 12% discrepancy (EWBG mechanism refinement)
+- [x] **η_b primary derivation DERIVED via Ω_b = 5/96 path** (gap80, 18/18 PASS): η = 6.473 × 10⁻¹⁰ at **5.8% from observed** (NOT 12% as earlier ROADMAP wording said — drift fix 2026-05-18). Status DERIVED per gap80's claim table. What IS open: the EWBG-formula alternative path (currently 2.343 × 10⁻²⁸ in gap80, EXPLORATORY) requiring electroweak-baryogenesis mechanism refinement to bring it into agreement with the primary Ω_b path.
+- [ ] EWBG mechanism refinement — the alternative-path derivation (the EXPLORATORY η_b in gap80) needs the mechanism work to converge with the primary Ω_b path
 - [ ] Verify BH antimatter accumulation rate against galactic BH census
 
 # 15. Publication & Release --- DONE (March 2026)
