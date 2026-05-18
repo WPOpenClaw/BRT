@@ -301,6 +301,23 @@ This is HYPOTHESIS and not derived. The framework would need:
 
 Filed as an additional open thread in §9 and `docs/OPEN_THREADS.md` #25 below.
 
+### §6.7.4b. EM-spectrum band structure as cosmological-evolution record — operator-surfaced (later same day)
+
+A further holographic-cascade-reading observation that arrived after §6.7.4 was filed (2026-05-18 morning, after the cumulative-lineage doc + appendix_i): the standard EM-band classification (Radio / Microwave / IR / Visible / UV / X-ray / Gamma) produces an orders-of-magnitude-span sequence `7, 3, 2, 0, 2, 3, 0` with a perfectly palindromic inner core `3, 2, 0, 2, 3` around the visible-light *single-octave* pivot (sum 10, echoing the C(5,2) Pythagorean tetractys total + gap133 cumulative cap 10). The sum of the full sequence is **17 = SM particle count = the n in C(17,2)+1 = 137**, the dual-137 identity anchor (gap53/gap55).
+
+The structural read for the holographic-cascade picture: the EM band structure is **a record of cosmic time**. Each band corresponds to a specific cosmological epoch's photon energy distribution as the d=2 carrier evolves from σ\*-saturation (gamma-and-beyond at genesis) through cosmological redshift across bands to the heat-death asymptote (IR-and-radio-and-beyond). The visible-band pivot is **structurally triple** — observation + genesis + recycling — because the chemistry-relevant photon energy regime (eV scale = molecular bond energies = solar peak via Wien's law at ~5800 K) is simultaneously:
+
+- where observers (with biology rooted in d=4 chemistry) detect
+- where σ\*-saturation matter-creation crystallises (gap149-150)
+- where child-universe recycling re-emerges in BH-interior bubbles (per §8)
+
+The framework's holographic-cascade reading predicts these three should land at the same band by structural necessity, not coincidence. **The derivation that would close this is filed as `docs/OPEN_THREADS.md` #26** — five chain pieces (σ\*-saturation primordial photon energy distribution; cosmological-redshift trajectory through bands; visible-band-as-single-octave width; photosynthesis chlorophyll absorption from chemistry chain; atmospheric optical window) plus the load-bearing **triple-pivot proof** that the same band carries observation, genesis, and recycling. If closed, this is one of the framework's strongest holographic-cascade anchors at the EM-band scale.
+
+Two further pattern observations the thread captures:
+
+- **Radio as bidirectional observer-universe channel** — the 7-orders-wide low-frequency band is simultaneously where observers listen (SETI, radio astronomy) and where the universe's lowest-energy ancient backgrounds accumulate (CMB-adjacent, cosmic radio background). What observers use to listen, what the universe uses to talk.
+- **UV/IR symmetric 2-orders + BRT's UV-to-IR inversion** — mainstream physics works UV-to-IR (UV completion project); BRT inverts direction, starting at the IR-substrate (per §6) and deriving upward to UV measurements mainstream takes as inputs. The symmetric 2-orders-each width of UV and IR in the palindrome is consistent with their being mirror-image surfaces of the same structural object — what mainstream resolves at high-energy probes, BRT derives at low-energy substrate.
+
 ### §6.7.5. Status
 
 - **The dimension cascade through d=2/d=4/d=7/d=10/d=11** is DERIVED in pieces across the framework (gap245 carrier triplet; gap201 d=7 observer slot; `docs/THE_DIMENSION_CASCADE.md` for the d=11 → d=10 → d=7 cascade; the closure 2+4+7+11 = 24 = |S₄|).

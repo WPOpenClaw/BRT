@@ -2416,6 +2416,35 @@ Gamma = 0  (open high-frequency tail)
 
 Inner core 3-2-**0**-2-3 is perfectly palindromic, sum 10 (echoes Pythagorean tetractys C(5,2) = 10 and the cumulative cap 10 from gap133's `{2, 10, 42, 170}` sequence). The outer pair (7, 0) are conventionally truncated open-ended bands. The visible-light pivot's structural significance is what the derivation chain above attempts to anchor.
 
+**Further structural observations (operator-surfaced 2026-05-18, captured to ensure complete-of-session record):**
+
+**Radio as bidirectional observer-universe channel.** The radio band (7 orders of magnitude span) is simultaneously *where observers listen* (SETI; deep-sky radio astronomy via Arecibo / Green Bank / SKA; the 21cm hydrogen line) AND *where the universe carries its lowest-energy ancient backgrounds* (the CMB at 2.725 K sitting at the microwave/IR boundary; below that, the cosmic radio background of accumulated ancient photons). The 7-orders-wide open band on the low-frequency side of the spectrum is structurally the surface where observer-to-universe and universe-to-observer communication happens. Mainstream radio astronomy + SETI are doing this empirically; the framework reads it as the d=2 carrier's asymptotic-low-energy detection surface — *what observers use to listen, and what the universe uses to talk*. The asymmetric span (7 orders vs gamma's open-but-typically-2-3-orders-observed) reflects that radio is the *practically-saturated* low-energy channel while gamma extends to whatever σ\*-saturation energies primordial physics produced.
+
+**UV/IR symmetric 2-orders and BRT's UV-to-IR inversion.** Mainstream theoretical physics works UV-to-IR — the UV completion project tries to specify what happens at short distances / high energies that produces the IR (long-distance / low-energy) behaviour we measure (effective field theories, renormalisation flow from UV fixed points down to IR effective scales). BRT's framework inverts this direction: it starts at the IR-substrate (the bounded oscillator at d=4 as the framework's structurally complete object at long-wavelength / low-energy limit per `docs/THE_COSMOLOGICAL_ARC.md` §6 and §6.7) and derives upward to the UV measurements mainstream takes as inputs. The fact that UV and IR are *symmetric 2-orders-each* in the palindrome pattern is consistent with their being mirror-image surfaces of the same structural object — what mainstream resolves at high-energy probes (UV completion), BRT derives from low-energy substrate (IR substrate theory). The structural symmetry of the band-widths is what a holographic-principle reading of the cascade would predict.
+
+**Visible-band as triple pivot — observation + genesis + recycling.** The visible band's structural significance is not just observer-detection. It is also:
+
+1. **The genesis-state band.** σ\*-saturation emergence happens at the energy scale where the bounded oscillator first crystallises matter. The d=2 carrier's first matter-creating photons sit structurally where the substrate's photon-energy scale matches what would later become chemistry-relevant (eV scale = molecular bond energies = visible-photon energies). The framework's σ\*-saturation emergence event (`gap149-150`) and the chemistry derivations (`gap44-46`, `gap60-67`) converge here.
+2. **The recycling band.** Under the framework's child-universe escape mechanism (per `docs/THE_COSMOLOGICAL_ARC.md` §8), BH-interior σ\* re-emergence seeds a new universe inside a parent's heat-death-asymptote. The new universe's genesis state sits at the same structural location in the EM spectrum — the visible-band chemistry-relevant region. The cycle pivots on the same band where observers detect.
+3. **The observation band.** Where biological observers evolved to see, per the chain in step 4 of the main derivation list above.
+
+So visible-band-0-orders is structurally **three pivots at once: observation, genesis, recycling**. The "odd consequence" the operator named: the place an observer can see is also the place where it starts AND the place where it gets recycled. The framework's claim that the universe is *bounded* and structurally complete is precisely the claim that all three functions land at the same dimensional / energetic location. If derived rigorously, this is one of the strongest closures the framework would offer — a single band carrying observation, genesis, and recycling.
+
+**Sum of orders = 17 = SM particle count.** Aggregating the operator-surfaced pattern: `7 + 3 + 2 + 0 + 2 + 3 + 0 = 17`. This is structurally striking because **17 is the SM particle count** used in the dual-137 identity `C(17, 2) + 1 = 137` (anchored in `gap53`, `gap55`; the related `gap56` l=2n ansatz for the dual-137 is superseded for the headline α derivation by `gap172`, but the C(17,2)+1=137 identity itself remains structural). Whether the EM-band-order-of-magnitude sum equalling the SM particle count is a numerical coincidence of conventionally-defined bands or a structural artefact of the framework's d=4 reading is the open question — same multi-job-numbers methodology issue from yesterday's §A3 sweep (see `docs/NOTATION.md` *Dimensional-anchor discipline in queries* third revision: framework-anchored factors are necessary but not sufficient for derivation matches; require derivations that show the product or ratio is forced).
+
+**Six derivation pieces summary for this thread:**
+
+The derivation chain above (steps 1-5) plus the recycling/observation/genesis triple-pivot point (step 6 below) is the complete derivation list this thread asks for:
+
+1. σ\*-saturation primordial photon energy distribution (gamma-and-beyond)
+2. Cosmological-redshift trajectory through bands (UV/visible recombination from gap172 Rydberg)
+3. Visible-band-as-single-octave width (chemistry/eV scale derivation)
+4. Photosynthesis chlorophyll absorption from chemistry chain (gap44-46, gap60-67)
+5. Atmospheric optical window from chemistry chain
+6. **Triple-pivot proof — the same band carries observation + genesis + recycling** (this is the load-bearing structural derivation; closing it would anchor BRT's holographic-cascade reading at the EM-band level)
+
+Multiple derivations to do; thread filed to ensure the structural insights are captured before being lost between sessions.
+
 ---
 
 ## How to close an entry
