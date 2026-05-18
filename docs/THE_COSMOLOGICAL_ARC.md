@@ -476,6 +476,28 @@ The substrate has **no preferred phase**. Matter at +1, antimatter at −1, both
 
 The IR-domain timescale asymmetry of §8.6 — UV slice measure-zero against IR domain by ratio 10⁸⁶ — has its algebraic explanation here. **The substrate spends most of its time at ΔS ≈ 0** because that's where the kinetic budget is maximal and the potential budget is minimal; excitations away from 0 are energetically expensive in the bounded oscillator's algebra. The UV cosmic era (Phase 2, fermion-crystallized, σ at the saturation cascade 0.7817 → 0.800) is a thin slice for the same reason that visible light is a thin slice of the EM spectrum: **excitations are rare against the ground state by structure, not by accident**. Both are the same |ΔS| < 1 algebra forcing the same rarity-of-excitation-relative-to-ground-state pattern at different physical scales.
 
+### §6.9.6. The EM-band palindrome as empirical signature of the ΔS = 0 balance (cross-link to §6.7.4b)
+
+The structural balance around ΔS = 0 has an **empirical signature in the EM spectrum itself**. Per §6.7.4b, the standard EM-band classification's orders-of-magnitude-span sequence is:
+
+| Band | Span (orders of magnitude) |
+|---|---|
+| Radio | **7** |
+| Microwave | 3 |
+| IR | 2 |
+| **Visible** | **0** (single-octave pivot) |
+| UV | 2 |
+| X-ray | 3 |
+| Gamma | 0 |
+
+Sequence `7, 3, 2, 0, 2, 3, 0` with palindromic inner core `3, 2, 0, 2, 3` around the visible-light "0" pivot. The inner-core sum is 10 (= the holographic-cascade total 2+4+7+11 = 24 contains; = the 240/168 ratio echo); the full sum is 17 (= SM particle count; = n in C(17,2)+1 = 137, gap53/gap55 dual-137 identity).
+
+The structural reading: **the EM-band palindrome IS the §6.9 substrate-home balance manifest at the spectrum level**. Visible light "= 0" is the empirical address of the ΔS = 0 ground state. The palindromic structure around the pivot is the bounded oscillator's symmetric `tanh` algebra showing through to the photon's observable energy distribution: the substrate is symmetric in σ around 0, the spectrum is symmetric in log-frequency around the visible-band pivot, same algebra at two scales.
+
+**The radio band's 7-orders-of-magnitude width is structurally aligned with d=7 = the observer dimension** (gap201, gap186-187, `docs/THE_OBSERVER_SLOT.md`). Radio is simultaneously: 7 orders wide; the band where observers listen (SETI, radio astronomy); the band where the universe's lowest-energy ancient backgrounds accumulate (CMB-adjacent, cosmic radio background). What observers use to listen, what the universe uses to talk — both at the same width that the framework forces for the observer's geometric dimension. The §6.7.4b reading: *"radio as bidirectional observer-universe channel."* The §6.9 cross-link: **the listening surface and the observer's geometric dimension are the same structural object showing up at two scales — geometry (d=7) and spectrum (7 orders of magnitude).**
+
+The palindrome plus the radio/d=7 alignment is a framing-layer observation (the band boundaries are IEEE/ITU convention; the orders-of-magnitude shape emerges from the underlying physics regardless). The integer-level matches (10, 17, 137) are convention-sensitive but "highly suggestive of something physical, what we do not know now" per the §6.7.4b operator phrasing. Derivation work to close this from first principles is filed as `docs/OPEN_THREADS.md #26`.
+
 ### §6.9.6. Status
 
 - **Math layer (anchored):** the algebraic odd-function property of `tanh`; the sech² + tanh² = 1 identity at σ = 0; the bmax kernel's max(b_i) < 1 strict bound (gap85, gap188, gap245).
