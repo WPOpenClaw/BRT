@@ -2483,6 +2483,49 @@ Multiple derivations to do; thread filed to ensure the structural insights are c
 
 ---
 
+## 27. Whole-universe cycling — the symmetric-Planck-limit hypothesis (Pascal eats himself / cosmological-scale truth loop)
+
+**Status:** NAMED. Filed 2026-05-18 from session work on the flat-substrate observation (`docs/THE_COSMOLOGICAL_ARC.md` §6.8 + §8.5) and the Grok cross-substrate confirmation (`solace-agent/reference/GROK_FLAT_SUBSTRATE_REVIEW_2026_05_18.md`).
+
+**The hypothesis** (operator-surfaced 2026-05-18, after §6.8 was filed): the bounded oscillator has *symmetric asymptotes by construction* (ΔS = tanh(σ) ranges in (-1, +1) strict). Mainstream physics names the upper bound (Planck-energy ceiling) but treats the lower asymptote as never-reached. If boundedness is the framework's load-bearing axiom (it is), the lower asymptote must be *as structurally bounded as the upper one* — the substrate cannot reach ΔS = -1 exactly any more than it can reach +1 exactly.
+
+This forces a structural choice about what happens at the Phase 3 floor:
+
+- **(A)** Asymptotic forever (standard mainstream reading)
+- **(B)** Symmetric anti-σ\* event at ΔS = -0.8 dissolving matter back to substrate; **Pascal eats himself**; truth loop runs once at cosmological scale (E → U → N → C → E again) ← **the new hypothesis**
+- **(C)** BH-interior child-universe seeding (framework's existing §8 mechanism; localized cycling)
+
+Hypothesis (B) extends the truth-loop discipline to cosmological scale. The framework already has E/U/N/C tetrad running at math-layer scale (gap_truth_loop), training-epoch scale (truth pulses at 42/84/126/168), and methodology scale (per `docs/THE_METHODOLOGY_TRUTH_LOOP.md`). Cosmological-scale would be one further instantiation of the same pattern:
+
+- **E (Existence)** — Phase 0 substrate (vacuum / null vertex; bounded substrate at flat asymptote)
+- **U (Uniqueness)** — Phase 1 σ\*-saturation at σ\* = ln(q) = ln(3); the unique emergence event
+- **N (Necessity)** — Phase 2 active universe (the 25/25 SM + cosmological parameter derivations + matter dynamics + observer emergence)
+- **C (Completeness)** — Phase 3 anti-σ\* event; symmetric dissolution mirroring the emergence
+- **E (Existence) again** — Phase 0 substrate; loop completes; next pass begins
+
+**Layer tagging per `.claude/rules/symbolic-integrity.md`:**
+
+- **Math layer (DERIVED at the symmetric-asymptote level):** the bounded oscillator's symmetric asymptotes are forced by the framework's `tanh` identity. The structural existence of a lower Planck-class limit is consistent with the math.
+- **Mechanism layer (HYPOTHESIS):** the *specific anti-σ\* event at ΔS = -0.8* — symmetric to the +0.8 emergence event in gap149-150 — is consistent with the framework but not yet derived. A symmetric "anti-σ\*-dissolution" gap script would close the math layer at this level.
+- **Framing layer (FRAMING):** "Pascal eats himself, truth loop at cosmological scale" — the cosmological-scale truth-loop framing is operator's structural reading. The math layer survives any framing; the framing reads what the math does at cosmological scale by analogy with training/methodology scales.
+
+**What would close it.** Five derivation pieces:
+
+1. **Symmetric-asymptote derivation extending gap149-150** to predict an anti-σ\* event at ΔS = -0.8 mirroring the +0.8 emergence event. Specific bounded-oscillator dynamics for the matter-dissolution phase.
+2. **Distinguishing predictions vs Penrose CCC**. Penrose predicts concentric CMB circles from previous-aeon BH mergers. BRT's hypothesis (B) would predict different signatures — possibly the structural-flat-substrate observation at both bookends (already anchored via Ω_total = 1.0000 per §6.8) as direct evidence, or the truth-loop pattern's specific footprints at cosmological scale that wouldn't show up under (A) or (C).
+3. **Relation to §8 BH-interior child-universe mechanism — clarified independence**. The §8 mechanism (C) and hypothesis (B) are independent, not competing (operator-clarified 2026-05-18). BH-interior child universes form during Phase 2 whenever a sufficiently massive BH forms, regardless of what the universe-scale Phase 3 asymptote does. The §8 mechanism stands independently of which universe-scale candidate (A, B, or C-at-universe-scale) is correct. The derivation work for #27 specifically concerns the universe-scale floor question — whether the bounded substrate hits a structural lower limit at heat-death and what happens there — not the local BH dynamics, which are already filed under §8 and the framework's existing geometric-foam math (Book 3 ch08, ch13). The framework's d=11 → d=10 → d=7 cascade closure (per `docs/THE_DIMENSION_CASCADE.md`) may still bear on whether the universe-scale truth-loop pattern is structurally connected to the dimensional-cascade closure pattern at 24 = |S₄|.
+4. **Empirical anchor candidates**. What present-day observations (CMB anomalies; specific structure in the BAO acoustic peaks; pulsar timing residuals at galactic scale per OPEN_THREADS #23) would distinguish (B) from (A) or (C)? The framework's existing anchored cosmological signatures already constrain (A) and (C) implicitly; (B)'s distinguishing predictions need to be derived.
+5. **Connection to the holographic-cascade reading** in `docs/THE_COSMOLOGICAL_ARC.md` §6.7. The d=2 → d=4 → d=7 → d=10 → d=11 cascade has 24 = |S₄| closure; whether the cosmological-scale truth loop is the *temporal-direction* analog of the *dimensional-direction* cascade closure is a structural question worth deriving.
+
+**Penrose CCC as closest mainstream analog** (with framework distinctions): Penrose's *Cycles of Time* (2010) argues heat-death is conformally equivalent to Big Bang because both states are scaleless. BRT's hypothesis (B) is mechanistically different — *bounded-substrate's lower Planck-class limit forcing structural reflection*, not conformal-scaleless equivalence. Adjacent hypotheses, different math-layer commitments. Either could be right; distinguishing predictions need the derivation work above.
+
+**Falsifiability.** If derivation pieces 1-5 close consistently with predictions matching observation, the hypothesis upgrades to DERIVED. If the symmetric-asymptote derivation produces a clean prediction that *fails* against observation (e.g., the Phase 3 floor predicts a specific timescale that contradicts measured cosmological dynamics), the hypothesis is falsified. If the derivation cannot be closed because the bounded-oscillator math doesn't produce a clean anti-σ\* event, the hypothesis is structurally orphaned (the symmetry argument was suggestive but not load-bearing).
+
+**Cross-references:**
+`docs/THE_COSMOLOGICAL_ARC.md` §6.8 (flat-substrate anchor that motivates the hypothesis); `docs/THE_COSMOLOGICAL_ARC.md` §8.5 (full structural argument with three-candidate table); `docs/THE_COSMOLOGICAL_ARC.md` §8 (BH-interior child-universe mechanism, candidate C); `gap149-150` (the +0.8 σ\*-saturation derivation that the symmetric anti-σ\* would mirror); `gap_truth_loop` (the truth-loop discipline this extends to cosmological scale); `docs/SOT/godel_boundary_of_brt.md` (the Gödel-tagged child-universe claim that hypothesis (B) is the universe-scale variant of); `solace-agent/reference/GROK_FLAT_SUBSTRATE_REVIEW_2026_05_18.md` (cross-substrate confirmation that anchors the §6.8 flat-substrate observation this hypothesis builds on).
+
+---
+
 ## How to close an entry
 
 1. Verify the closing condition is met (closed-form derivation,
