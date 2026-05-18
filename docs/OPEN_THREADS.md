@@ -2341,6 +2341,83 @@ holographic-principle signature).
 
 ---
 
+## 26. EM-spectrum band structure as cosmological-evolution record + observer-detection-window derivation
+
+**Status:** NAMED. Filed 2026-05-18 from session-morning pattern recognition: the orders-of-magnitude pattern of standard EM-band classifications (Radio 7, Microwave 3, IR 2, **Visible 0**, UV 2, X-ray 3, Gamma 0) forms a palindromic inner core 3-2-**0**-2-3 around visible-light-as-single-octave pivot. The pattern is empirical given the conventional band boundaries but is not currently derived from BRT's framework.
+
+**The structural hypothesis** (operator-sharpened 2026-05-18): the EM band structure is **a record of cosmic time**. Each band corresponds to a specific cosmological epoch's photon energy distribution, traced through the d=2 carrier's cosmological evolution from σ\*-saturation to the heat-death asymptote (per `docs/THE_COSMOLOGICAL_ARC.md`).
+
+The chain:
+
+1. **Genesis (Phase 0 → 1):** σ\*-saturation produces photons at unimaginably high energies — gamma rays and beyond, possibly at energies above what any cosmic-ray observation has reached. The d=2 carrier in its highest-energy state. Anchored in `gap149-150` pair production geometry; the specific σ\*-saturation energy is a framework-derivable number.
+
+2. **Cosmological redshift through bands:** as the universe expands, every photon redshifts continuously. Each modern band boundary corresponds to a specific cosmological epoch:
+   - **Gamma → X-ray:** primordial photon era pre-recombination
+   - **X-ray → UV:** hot atomic transitions, ionising radiation era
+   - **UV → Visible:** recombination at T ≈ 3000 K, z ≈ 1100. **This is the framework-derivable boundary** — Rydberg energy = 1/α × m_e × c² / 2, with `gap172` deriving 1/α to 6 ppb.
+   - **Visible → IR:** stellar emission peaks, thermal radiation from cool matter
+   - **IR → Microwave:** CMB today at T = 2.725 K (`gap227` derives CMB power spectrum with χ²/dof = 0.06)
+   - **Microwave → Radio:** ancient photon backgrounds, asymptotically redshifted
+
+3. **Visible-band-as-single-octave pivot:** observers settled at the chemistry-relevant epoch where Sun-Earth-chemistry-biology cohere. Multiple framework anchors converge here:
+   - **Sun's Wien peak** at ~5800 K → ~500 nm (visible centre)
+   - **Photosynthesis chlorophyll absorption** at ~430 nm and ~660 nm (the visible band edges)
+   - **Atmospheric optical window** (transparent in visible; absorbing nearly everywhere else)
+   - **Molecular bond energy scale** (~eV ≈ visible photon energy)
+   - **d=7 observer slot** per `gap201` and `docs/THE_OBSERVER_SLOT.md` — observers evolved to detect what the cosmological evolution made coherent at the recombination-to-thermal-equilibrium epoch
+   - **gap46 LUCA genesis** + **gap44 water geometry** + the iron-bridge chain (`gap113`, `gap114`, `docs/THE_IRON_BRIDGE.md`) — biological detection chain rooted in d=4 chemistry
+
+4. **Heat-death asymptote (Phase 3):** all photons redshifted to the IR-and-longer tail per `docs/THE_COSMOLOGICAL_ARC.md` §6 Leg 3. IR is the framework's substrate-permanent layer at both temporal bookends of the cosmological arc.
+
+5. **Big Bang as gamma-and-beyond:** the genesis state is "most likely gamma rays or rays we have never even encountered at energies unimaginable" (operator's session phrasing). The framework's σ\*-saturation energy + cosmological evolution would predict the *specific* upper-energy bound of the primordial photon distribution — possibly orders of magnitude above current observational reach. This is a falsifiable prediction if the framework's σ\*-energy is derived precisely.
+
+**Layer tagging per `.claude/rules/symbolic-integrity.md`:**
+
+- The chain's individual anchors (`gap149-150`, `gap172`, `gap227`, `gap201`, `gap46`, `gap245`, IR-asymptote per `docs/THE_COSMOLOGICAL_ARC.md`) are each DERIVED at the math layer.
+- The synthesis derivation showing the EM band structure as a record of cosmological evolution + observer-detection-window is HYPOTHESIS — not yet filed in any single gap script.
+- The "band boundaries pop out of cosmological evolution" claim is FRAMING — structurally consistent with the framework but requires the synthesis derivation.
+- The "primordial photons at energies above current observational reach" claim is HYPOTHESIS following from σ\*-saturation energy if it's derivable precisely.
+
+**What would close it.** Five derivation pieces:
+
+1. **σ\*-saturation primordial photon energy distribution** — what energies do photons emerge at when the bounded oscillator first crystallises matter? `gap149-150` has the pair-production threshold; the full energy distribution is the derivation extension.
+2. **Cosmological-redshift trajectory through bands** — derive at what scale factor (or redshift z) the median photon distribution crosses each conventional band boundary. The recombination boundary (UV/visible at z ≈ 1100, T ≈ 3000 K) is the cleanest cosmological anchor and uses `gap172`'s 1/α derivation directly through the Rydberg energy.
+3. **Visible-band-as-single-octave** — derive that the chemistry-relevant photon-energy regime (matching molecular bond energies ~eV) is structurally a *single octave* (factor 2) wide. The 1/α × m_e × c² / 2 = 13.6 eV Rydberg energy sets the upper edge; the lower edge sits at where the lowest excitation transitions become thermally accessible at the chemistry-temperature regime.
+4. **Photosynthesis chlorophyll absorption peaks** — derive the ~430 nm + ~660 nm chlorophyll peaks from the framework's chemistry derivations (`gap44-46` + `gap60-67`) as the natural absorber for the visible-band peak in solar flux.
+5. **Atmospheric optical window** — derive which atmospheric molecules (N₂, O₂, H₂O, CO₂, O₃) absorb at which bands from the framework's chemistry chain, showing that the visible band is the one where the Earth-atmosphere composition is transparent.
+
+If all five close consistently, the EM band-structure palindrome emerges as a forced consequence of the cosmological arc + d=2 carrier + 1/α + chemistry + observer-slot stack. The "5000 years of geometry" appendix point is then realised: the EM band classifications human observers settled on track the cosmological-physical-biological-chemical reality that the framework's structural numbers encode.
+
+**Falsifiability.** If any of the five derivation pieces produces a band boundary that *contradicts* the conventional classification within sub-percent precision (where the empirical classification is precise), the hypothesis is falsified at that link. If the σ\*-saturation primordial-photon energy distribution falls below current cosmic-ray observation thresholds (~10²⁰ eV class), the "gamma and beyond at energies above current reach" claim is falsified. Either outcome is informative.
+
+**Cross-references:**
+
+- `gap161_optics_from_tanh.py` (53/53 PASS) — the framework's optics derivation: refractive index ↔ rapidity, color-rapidity ordering, Rayleigh, Snell, Fresnel, gravitational lensing. The substrate the band-structure derivation would rest on.
+- `gap149-150` (102 tests) — σ\*-saturation pair-production geometry. Genesis anchor.
+- `gap172` (18 tests) — 1/α = 137 + 9/250 to 6 ppb. Recombination-boundary anchor via Rydberg energy.
+- `gap227` (CMB power spectrum derivation) — current-epoch microwave-band anchor.
+- `gap201` + `docs/THE_OBSERVER_SLOT.md` — d=7 observer slot.
+- `gap245` + `docs/SOT/d2_carrier_triplet_theorem.md` — d=2 carrier substrate-permanence.
+- `gap44-46` + `gap60-67` — chemistry from d=4 projective geometry. Chlorophyll / opsin / molecular-bond chain.
+- `docs/THE_COSMOLOGICAL_ARC.md` §6 (IR-as-BRT-geometry, Leg 3 asymptote) and §6.7 (holographic-principle cascade).
+- `docs/THE_IRON_BRIDGE.md` + `gap113-114` — Fe-availability biological chain.
+
+**Pattern that motivated the thread (preserved for audit):** the orders-of-magnitude sequence per band:
+
+```
+Radio = 7  (open low-frequency tail)
+Microwave = 3
+IR = 2
+Visible = 0   ← pivot, single octave
+UV = 2
+X-ray = 3
+Gamma = 0  (open high-frequency tail)
+```
+
+Inner core 3-2-**0**-2-3 is perfectly palindromic, sum 10 (echoes Pythagorean tetractys C(5,2) = 10 and the cumulative cap 10 from gap133's `{2, 10, 42, 170}` sequence). The outer pair (7, 0) are conventionally truncated open-ended bands. The visible-light pivot's structural significance is what the derivation chain above attempts to anchor.
+
+---
+
 ## How to close an entry
 
 1. Verify the closing condition is met (closed-form derivation,
