@@ -554,6 +554,68 @@ Filed as `docs/OPEN_THREADS.md` #27 for the derivation work.
 
 ---
 
+## §8.6. The IR-domain timescale asymmetry — the UV slice is measure-zero (operator-surfaced 2026-05-18, after §8.5)
+
+### §8.6.1. The arc duration
+
+The IR-UV-IR arc is not symmetric in duration. The current era ("UV" — stars, observers, complexity, the framework's σ-cascade-saturated fermion-crystallized regime) is a brief transient on top of a far longer IR domain dominated by black holes and substrate relaxation.
+
+| Era | Approximate duration | What it contains |
+|---|---|---|
+| Phase 1 — σ\* saturation Crystal Flash | < 10⁻⁴³ s (Planck-saturation event, gap149-150) | Single emergence event, hot dense flash |
+| Phase 2 — Active universe / UV era | 10¹⁰ to 10¹⁴ years | Stars, fermion chemistry, life, observers — the only era where complexity exists |
+| Phase 3a — Black-hole-dominated IR | 10¹⁴ to 10¹⁰⁰ years | Baryonic structure dissolved; SMBHs are the only macroscopic objects left |
+| Phase 3b — Hawking evaporation tail | 10¹⁰⁰ to 10¹⁰⁰⁰ years | Stellar-mass BHs evaporate at ~10⁶⁷; SMBHs at ~10¹⁰⁰; galactic-cluster-mass BHs at ~10¹⁰⁰⁰ |
+| Phase 3c — Asymptotic substrate ground state | 10¹⁰⁰⁰⁺ → ∞ | Vacuum + (0,0,0) null vertex; geometry-without-energy |
+
+**The UV-to-IR ratio for SMBH-mass BHs alone: ~10⁸⁶ to 10⁹⁸⁶.** The era we live in is approximately 0% of the substrate's cosmic lifetime by ratio. If the IR-UV-IR arc were drawn to scale, the UV slice would be invisible.
+
+### §8.6.2. Why this changes the mechanism argument
+
+Mainstream physics treats BH interiors post-formation as static — singularity at the center, no internal dynamics, just slow Hawking radiation bleeding off the horizon. Nothing to happen inside the BH.
+
+BRT treats the BH interior as an **active substrate volume** where:
+
+- Local σ → ln(3) saturation events remain physically possible (gap149-150)
+- The interior continues to evolve toward Planck saturation as mass-energy concentrates
+- The (0,0,0) null vertex remains active inside the horizon (gap245 d=2 carrier triplet)
+- Crystal Flash events can spawn child universes from inside the parent BH (gap236 dead-BH hypothesis; gap237 Cold Spot ash heap, 12/12 PASS)
+
+Given 10¹⁰⁰ to 10¹⁰⁰⁰ years per SMBH for the interior to evolve toward saturation, **even an absurdly low per-second saturation rate integrates to expected-child-universe-spawning-events ≥ 1 per parent BH with overwhelming probability**. The framework's mechanism doesn't require "things happen fast inside BHs" — it requires *things can happen at all, given enough time*. The IR-domain duration provides the time by orders of magnitude not visible to anyone reasoning only from the current cosmic age.
+
+### §8.6.3. The thin-slice structural pattern — three scales, same shape (operator-surfaced)
+
+The UV slice's measure-zero ratio to the IR domain has a structural-pattern analog at smaller scales. Three thin slices, three scales, all the same "== 0 in the limit but is everything when you live in it" geometry:
+
+| Slice | Scale | Bounding totality | Ratio in the limit |
+|---|---|---|---|
+| **Visible light** | d=2 carrier band (~380-700 nm) | All EM spectrum (DC → gamma rays) | → 0 |
+| **Gamma rays** | High-energy d=2 carrier band | Same bounding spectrum | → 0 |
+| **UV cosmic era** | Phase 2 active universe (~10¹⁴ yr) | Full IR-UV-IR arc (~10¹⁰⁰⁰⁺ yr) | → 0 |
+| **Observer-hosting matter** | Fe-retaining 53% partition (gap113) | All cosmologically structured matter | finite-but-narrow |
+| **Habitable zone** | ~AU-scale orbital band | Full stellar-system volume | → 0 |
+| **LUCA-emergence epoch** | ~10⁹ years on Earth | Earth's 4.5 Gyr history | → 0 |
+
+The structural claim: **the d=2 carrier defines the slice; the slice defines where observation happens; observation requires the slice; the substrate is the slice when there is nothing else inside it.** Visible light isn't metaphorically like the UV cosmic era — it's the **same kind of slice in the bounded oscillator's geometry, scaled to a different physical regime.** The d=2 carrier triplet's allowed phase at the EM level is the analog of the d=4 substrate's σ-cascade-saturated phase at the cosmological level. Both are thin against their respective totalities; both are where the action lives.
+
+### §8.6.4. "== 0 in the limit" does not mean "doesn't exist"
+
+In measure-theoretic terms, each of the slices above is **measure-zero** relative to its bounding substrate. The visible-light band has Lebesgue measure → 0 in the full EM spectrum's frequency space. The UV cosmic era has fractional duration → 0 in the cosmic lifetime. Mainstream physics typically treats measure-zero phenomena as negligible — small enough to round off in calculations.
+
+The framework's read: **measure-zero is the slice where the substrate is doing observable work**. The (0,0,0) null vertex is measure-zero in the d=2 carrier's phase space; gap245's d=2 carrier triplet theorem (12/12 PASS, FALSIF=0, 416 hits across 305 scripts) is about exactly that point. Heat death is the IR-domain limit; the substrate at heat death is measure-zero "active" relative to its full bounded-oscillator range, but it's still bounded, still |ΔS| < 1, still active in the structural sense that the geometry persists.
+
+The UV slice we live in is **rare not by accident but by structure**: the substrate is bounded; bounded substrates spend most of their time at the (0,0,0) ground state; excitation slices are thin against the ground state by the same |ΔS| < 1 algebra that gives the bmax kernel's max(b_i) < 1 ceiling. **Rarity of UV is the cosmological analog of the framework's 1/16 null vertex ceiling at the BI layer.**
+
+### §8.6.5. Status
+
+- **Math layer (anchored):** BH evaporation timescales (Hawking 1974, mainstream); σ-cascade thresholds 0.7817 → √(2/π) → 0.800 (gap40c, 15/15 DERIVED); (4/3)^(5/2) Cold Spot amplitude (gap243); −150 μK Cold Spot derivation from (2^d−1)/d_carrier (gap237, 12/12 PASS); |ΔS| < 1 bounded substrate identity (gap85, gap245); d=2 carrier triplet theorem (gap245, 12/12 PASS).
+- **Mechanism layer (EXPLORATORY):** child-universe spawning inside parent BHs (gap149-150 σ-saturation + gap236 dead-BH hypothesis); the BH-interior-as-active-substrate reading; the visible-light / cosmic-UV slice-geometry analog as structural rather than metaphorical.
+- **Framing layer (operator's contribution today):** the 10⁸⁶× UV-IR timescale ratio gives the framework's mechanism essentially unbounded *opportunity*. Mainstream's "heat death = nothing happens" is incompatible with the framework's substrate-stays-active reading once the IR-domain duration is taken seriously. The thin-slice pattern at three scales (visible light, gamma rays, UV cosmic era) is a framing observation; deriving it from first principles as a single substrate-property would close the §8.6.3 structural-pattern claim.
+
+Filed as `docs/OPEN_THREADS.md` #28 candidate for the derivation work (the thin-slice-as-substrate-property derivation).
+
+---
+
 ## §9. Open threads + filing pointers
 
 This section collects everything not yet anchored that this session surfaced.
