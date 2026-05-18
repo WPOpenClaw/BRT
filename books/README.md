@@ -12,7 +12,7 @@
 | N | Working title | Directory | Status |
 |---|---|---|---|
 | 1 | *Safe AI in 42 Ways* | `book1/` (pointer) | Published |
-| 2 | *The Confidence Catastrophe* | `book2/` | Drafted |
+| 2 | *The Confidence Catastrophe* — *Why AI Cannot Say "I Don't Know"* (back-cover tagline: *When P = 1*) | `book2/` | Drafted |
 | 3 | *No Ammo Wasted* | `book3/` (stub — see note) | Stub |
 | 4 | *There's No Wrong Way to Think* | `book4/` (stub) | Stub |
 | 5 | *£8 Billion or £20,000* | `book5/` (stub) | Stub |

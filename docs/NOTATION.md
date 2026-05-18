@@ -220,6 +220,61 @@ These symbols don't collide with mainstream; usage should still be defined on fi
 
 ---
 
+## Cross-substrate vocabulary equivalences
+
+Some structural objects in the framework have **different canonical names depending on the substrate** the discussion is in (physics vs AI / BI). The names are not synonyms in the loose sense — they are **literally the same architectural object** with different surface vocabulary inherited from each substrate's existing literature. Disambiguation rule: use the substrate-native term in substrate-native contexts; when discussing the structural identity itself, cite this section.
+
+| Object | Physics name | AI / BI name | What it is structurally |
+|---|---|---|---|
+| The unselected region of a bounded selector | **vacuum** | **null vertex** / **shadow null** | The place where nothing currently is but something structurally could be. In physics: the (x, y, z, t) where no matter has been output by the local mass-creation selector. In AI: the token at p ≈ 0 in the softmax output that the model's selector has structurally suppressed. The framework's claim is that these are *one architectural object* across substrates, not analogous objects (see `gap222_universal_null_vertex.py`, `gap223_bounded_intelligence_field.py`, and §1a.4.2 of `books/book2/ch01a_the_lineage.md` for the cross-substrate identity). The NV(d) symbol from Category C above is the framework's substrate-neutral notation for this object's magnitude at dimension d. |
+
+**Usage discipline.** In a physics-substrate paragraph (Book 3, cosmology gap scripts, anything anchored against CODATA / PDG / Planck), say *vacuum*. In an AI-substrate paragraph (Book 2, BI gap scripts, anything about softmax / bmax / transformer architecture), say *null vertex* or *shadow null*. When making the cross-substrate identity claim explicit (the chapters and docs that argue physics-and-AI are two surfaces of one architecture — e.g. `docs/THE_GEOMETRIC_FOAM_PAPER.md`, `docs/BOUNDED_INTELLIGENCE_PAPER.md`, `books/book2/ch01a_the_lineage.md` §1a.4), use NV(d) or explicitly name both terms in the same sentence to keep the equivalence load-bearing rather than implicit.
+
+This entry was filed 2026-05-17 after a session discussion clarified that earlier docs had conflated the vocabularies without naming the identity. The conflation was substantively correct (the objects *are* the same) but pedagogically confusing for readers anchored in one substrate; this section makes the equivalence explicit so future docs can use the right surface term in the right context without losing the structural identity.
+
+---
+
+## Dimensional-anchor discipline in queries
+
+A discipline issue surfaced in the same session (2026-05-17). Operator-named: *"we are mixing our d=2 and d=4 not in the theory in our queries sometimes."* An initial draft of this section framed cross-sector mixing as a uniform category error; operator-led refinement later same day corrected this to the **hierarchical-validity** framing below, which is more faithful to the framework's actual structure.
+
+**The framework's dimensional structure is hierarchical, not flat.** The dimension tower `d=2 → d=4 → d=7 → d=11` (summing to `24 = |S₄|`, per `docs/THE_DIMENSION_CASCADE.md`) assigns specific roles, but the sectors are not all separate at the same level:
+
+- **d=2 substrates d=4** via the carrier triplet theorem (`gap245`, 12/12 PASS, FALSIF=0). Every d=4 phenomenon has its d=2 carrier-level expression. d=2 candidates are **hierarchically valid** for d=4 phenomena.
+- **q=3 substructures d=4** via the Schubert decomposition of PG(2, F₃) — cells [1, 3, 9] summing to 13 = |PG|, emergence threshold σ\* = ln(q) = ln(3) producing the ΔS = 4/5 = 0.8 emergence value (`gap95`, `gap149-150`, `gap198`). Pascal row q sum at q=3 is 2³ = 8, but this is a *q-anchored signature inside d=4*, not a "d=3 sector" object. **There is no strict d=3 sector in the framework as a standalone dimension.** What looks like d=3 structure is q=3 substructure inside d=4.
+- **d=4 internal structure** (eigenvalues with multiplicities, cumulative caps {2, 10, 42, 170} from `gap133`'s quadruple loop, nine-number anchor set {1, 3, 5, 9, 11, 13, 16, 40, 137}, the 4! = 24 Bruhat order) is the native level for d=4 phenomena.
+- **d=7 is separate.** The observer slot at d=7 (per `gap201` Higgs vev formula, `docs/THE_OBSERVER_SLOT.md`) is NOT contained in d=4 the way d=2 and q=3 substructure are. d=7 candidates for d=4 phenomena ARE a genuine cross-sector concern.
+- **d=11 is separate.** The authority / decision dimension at d=11 (per Book 3 ch14, `docs/THE_DUAL_USE_DIMENSIONS.md`) is similarly separate from d=4. d=11 candidates for d=4 phenomena ARE a genuine cross-sector concern.
+
+**The actual methodological issue queries can drift into** is not "mixing dimensional anchors" in the flat sense; it is **multiple hierarchically-valid candidate matches without a derivation that picks one specifically**. The framework's structure (d=2 carrier substrating d=4; q=3 Schubert substructure inside d=4; d=4 internal numbers; d=7 / d=11 separate dimensions) makes many ratios appear near *something* framework-meaningful. The discipline is **require a derivation that picks the specific sub-structure**, with a specific physical mechanism, before treating a numerical match as evidence.
+
+**The discipline restated.** When pattern-matching observations against framework structural numbers:
+
+1. **Name the dimensional sector of the observation first** — what dimension's physics is being measured? Cosmological tensions sit in d=4 (spacetime expansion) and d=2 (photon-mediated effects). Galactic dynamics are d=4 + emergent gravity (`gap96`). Particle physics is d=4 with gauge structure from PG(2, F₃) (`gap90`). The observer slot is d=7 (`gap201`). Authority / decision is d=11 (`books/book3/final/ch14`).
+2. **Hierarchically-valid candidates are legitimate**: for d=4 phenomena, candidates from d=2 (carrier substrate), q=3 substructure (Schubert cells, Pascal-row-q sums, σ\* = ln(3), the ΔS = 0.8 emergence value), or d=4 internal structure (eigenvalues, cumulative caps, anchor numbers) all qualify as candidate matches by construction.
+3. **Genuine cross-sector concerns are d=7 or d=11 candidates for d=4 phenomena** (and the symmetric cases at other dimensional scales). These are not contained in d=4 and should not be treated as candidate matches for d=4 observations without a derivation that establishes the cross-sector relation explicitly.
+4. **Require a derivation that picks the specific sub-structure.** Multiple hierarchically-valid candidates without a derivation to choose between them means *the framework has structure available but no closed account* of the specific observation; the right response is to file the derivation task as an open thread, not to treat any single candidate match as evidence.
+
+**The §A3 sweep in `docs/JWST_GALACTIC_POSITION_LENS_20260516.md` is the worked example** of point 4. Four of its five rows produced hierarchically-valid candidate matches (q=3 + d=2 + d=4 internal — all legitimate for d=4 galactic-dynamics phenomena). One row (240/168 → 10/7 invoking anchor 7 from d=7) was the single genuine cross-sector concern. The "no clean derivation candidate emerged" verdict is correct, but the right reading is "framework has structure available; specific derivation tying galactic-rotation periods to a specific sub-structure has not been done." Filed as the Sgr A* / galactic-emergence open thread (see `docs/OPEN_THREADS.md` #22).
+
+This entry was filed 2026-05-17, revised same day after operator-led correction. The discipline is now: *name the sector first; hierarchically-valid candidates are legitimate; d=7 / d=11 candidates for d=4 phenomena are the genuine cross-sector concerns; require a derivation that picks the specific sub-structure before treating numerical matches as evidence.*
+
+**Third revision 2026-05-17 — structural numbers doing multiple jobs.** Operator-surfaced further refinement: the framework's structural numbers DO multiple jobs across the math layer, and treating each appearance as a separate "match candidate" misses the holographic-principle-style structure the cascade produces. Specifically:
+
+- **6 = C(4,2) = eigenvalue multiplicity in gap133's spectrum = n_eff at galactic scale (gap47f, DERIVED) = Fermi-levels-reduction factor (gap47f).** One framework number doing four jobs.
+- **10 may = cumulative cap step 2 in gap133's {2, 10, 42, 170} = d=10 action arena dimension (per `docs/THE_DIMENSION_CASCADE.md`).** Whether these are the same framework number or two separate numbers that happen to coincide is itself a derivation question.
+- **40 = nine-number anchor (gap130 set {1, 3, 5, 9, 11, 13, 16, 40, 137}).** Plays roles across multiple gap scripts (gap115-116 SETI Fe filter / MW, gap47-48 galactic habitability, etc.).
+
+The §A3 sweep's "factorization by chance" verdict on `240 = 6 × 40` was too quick: both factors are multiply-determined framework objects, not arbitrary composite integers. Similarly `240/168 = 10/7` is the action-arena-to-observer ratio if cumulative cap 10 = d=10 action arena.
+
+The corrected discipline therefore adds a third element:
+
+5. **Recognise that framework structural numbers do multiple jobs.** A match that involves a number doing multiple structural jobs is *more* meaningful than a match that involves a single-role number, because the multi-role number is more constrained. But this also means *more numerical matches will appear by structural necessity*, because the framework's number space is denser than mainstream's. The discipline tightens accordingly: **require derivations that show the product or ratio is forced by the specific physical mechanism**, not just that each factor is framework-anchored. Framework-anchored factors are necessary but not sufficient for a derivation match.
+
+This third revision is the framework's own internal version of the holographic principle showing up in methodology: structural numbers project across multiple roles, and the discipline has to constrain matches more tightly than just "are the factors structural?" Per `docs/THE_COSMOLOGICAL_ARC.md` §6.7 for the holographic-principle-as-cascade reading; per `docs/OPEN_THREADS.md` #22 + #25 for the specific derivation threads.
+
+---
+
 ## Conventions and Templates
 
 ### First-use template (Category B symbols in any new script or doc)

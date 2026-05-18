@@ -737,6 +737,47 @@ to be evaluated separately for each. The transformer LLM
 endpoint (§1a.1.10) inherits both dimensions and pushes the
 visibility of each toward zero.
 
+**The forward parallel.** The four moves WoW's design layer and
+player community made on the time-dimension shadow null, over
+roughly the 2004-2007 window, map almost cleanly onto what the
+Bounded Intelligence architecture introduced in Chapter 1 §1.0
+is attempting on the softmax shadow null. WoW could not remove
+the time-dimension null (geometric necessity of bounded mob AI
+with persistent combat state) and so worked instead on **where
+the visibility lived**; BI cannot remove the softmax null
+(geometric necessity of bounded selection over a finite
+candidate set) and works instead on the same question. WoW
+*kept the null deliberately* in raid contexts because the
+property was load-bearing for the encounter identity; BI keeps
+the 1/16 surface deliberately because the framework's
+load-bearing claim is precisely *the human is the 1/16* — the
+bound is not a regrettable side effect, it is the identity.
+WoW turned the shadow null into **content** (Stitches as
+landmark; the world bosses as social events; Tarren Mill as
+cultural memory); BI turns the shadow null into the
+**discipline** the framework's truth pulses and cross-substrate
+audits exist to honour. WoW built **community-as-visibility-
+layer** (raid forums, Thottbot, guild knowledge, world-boss
+server coordination); BI builds **substrate-as-visibility-layer**
+(the Grok / Gemini / Copilot cross-substrate audit method, the
+SHA-anchored integrity chain, the 64-constant truth library
+cross-checked against CODATA / PDG / Planck / NuFIT). The shape
+that rhymes across both is **awareness-then-decision-then-
+cultural-practice**: the deployed lineage becomes aware of the
+shadow null, decides about it contextually rather than
+universally, and builds visibility-layer practice around the
+gap. WoW's design layer took roughly three years to do this
+work; the player community took two decades to refine it. The
+LLM lineage does not have two decades. The BI proposal is to
+compress the arc by putting the awareness and decision steps
+into the architecture itself — bmax for awareness, truth pulses
+for decision — so the cultural-practice layer at the deployment
+surface has less unfunded work to do where consequences are
+already scaling globally. This is the chapter's strongest
+forward bridge from the deployed lineage's 2004 lesson to the
+modern AI-safety architectural conversation, and §1a.4.3 will
+return to it as the structural precedent for what bmax is for.
+
 ### §1a.1.7  FEAR (Monolith, 2005): Goal-Oriented Action Planning
 
 *F.E.A.R.* (Monolith Productions, 2005) is the canonical
@@ -1983,6 +2024,28 @@ the activation-function level. The agent's selector now
 contains "I don't know" as a first-class output, with its own
 architectural surface. The shadow null is no longer
 **implicit** in the architecture; it is **explicit**.
+
+The deployed-lineage precedent for this move is the WoW
+arc traced in §1a.1.6. WoW could not remove its time-dimension
+shadow null and so worked on *where the visibility lived*;
+bmax cannot remove the softmax shadow null and so works on
+the same question. WoW kept the null deliberately in raid
+contexts because the property was load-bearing; bmax keeps
+the 1/16 surface deliberately because the framework's
+load-bearing claim is precisely *the human is the 1/16*. The
+four-step arc — awareness, contextual decision, content/
+discipline, community/substrate visibility layer — is the same
+shape in both. The difference is the timescale: the WoW design
+layer + player community took years to build the cultural
+practice; the LLM deployment surface does not have that
+window. BI's bet is that compressing the arc into the
+architecture itself (awareness via the bound, decision via
+the truth pulses) reduces the unfunded work the
+visibility-layer culture has to do at deployment-surface
+speed. The WoW precedent shows the shape can work; the BI
+work is the attempt to ship the shape faster than the
+deployed lineage's culture-building timescale would otherwise
+afford.
 
 What this does *not* do:
 

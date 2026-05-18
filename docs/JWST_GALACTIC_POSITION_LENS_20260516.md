@@ -282,12 +282,39 @@ Each agent runs read-only. No file modifications outside this doc and the eventu
 | 240/168 | 1.4286 | 10/7 (cumulative cap / anchor 7) | 0.00% but rounding-dependent |
 | 70/42 | 1.6667 | 5/3 (both anchors) | 0.00% but rounding-dependent |
 
+**Methodological note** (operator-surfaced 2026-05-17, refined later same day): an earlier draft of this note framed the candidate-match column as a "dimensional category error" — that framing was too strict. Walking the rows precisely:
+
+- *240/30 → 2³* invokes a **q=3 structural number** (Pascal row q sum at q=3 = 8), which lives **inside d=4** via the Schubert decomposition of PG(2, F₃). Hierarchically valid candidate for d=4 phenomena. (The framework does not have a strict "d=3 sector" as a standalone dimension; what looks like d=3 structure is actually q=3 substructure inside d=4. The Schubert cells [1, 3, 9] are the operative objects; Pascal row q sums are the q-anchored signatures.)
+- *70/30 → (4/3)³* invokes the **d=2 carrier** (the photon's state-occupation factor 1 + 1/3 = 4/3 from `gap_d2_propagation.py:67`). d=2 substrates d=4 per `gap245`'s carrier triplet theorem — so d=2 candidates are hierarchically valid for d=4 phenomena. The *cubed* form is the part not derived from a real mechanism in the filed scripts (see paragraph below).
+- *240 = 6×40* invokes **d=4 internal structure** (eigenvalue multiplicity 6 from gap133's [4, ±√3] spectrum with multiplicities [1, 6, 6]; structural anchor 40 from the nine-number set). Hierarchically valid by construction.
+- *240/168 → 10/7* mixes **a d=4 cumulative cap** (10 from gap133's quadruple loop step 2) with **anchor 7 at the d=7 observer slot**. This row is the one genuine cross-sector concern in the table: d=7 candidates for d=4 galactic-dynamics phenomena would be a category error, since d=7 (the observer slot per gap201) is not contained inside d=4 the way d=2 and q=3 substructure are.
+- *70/42 → 5/3* invokes **anchor pair (5, 3)**: 5 from the nine-number set (cross-sector, appears in DM/baryon = 27/5 among other places), 3 = q (Schubert field parameter). Both are hierarchically valid framework anchors at d=4 scale.
+
+So four of the five rows are hierarchically-valid candidate matches; one (240/168 → 10/7) imports a d=7 anchor into a d=4 query, which is a real cross-sector concern.
+
+The **actual methodological issue** the table makes visible is not "category error" but **multiple hierarchically-valid candidate matches without a derivation that picks one specifically**. The framework's structure (d=2 carrier substrating d=4; q=3 Schubert substructure inside d=4; cumulative caps from gap133 outer loop; anchor numbers from the nine-number set) makes many ratios appear near *something* framework-meaningful. The discipline is not "match only against one sector" — it's **require a derivation that picks the specific sub-structure**, with a specific physical mechanism, before treating a numerical match as evidence.
+
+For the §A3 sweep specifically: the underlying observation is galactic-scale periodicities (orbital period, vertical oscillation, mass-extinction periodicity). The framework has the structural machinery to expect *some* emergence-class signature in galactic-formation physics (galaxies form via gravitational binding from gas-cloud collapse — an emergence event in BRT's broader sense; see `docs/THE_COSMOLOGICAL_ARC.md` §6.6 for the Sgr A* steady-state hypothesis). What is missing is the specific derivation tying galactic-rotation periods (or vertical-oscillation or extinction periodicities) to a particular structural signature via a specific mechanism. Filing the open thread as a derivation task rather than a category-error verdict is the right register.
+
+The corrected discipline is filed in `docs/NOTATION.md` *Dimensional-anchor discipline in queries* section (2026-05-17, revised same day to reflect q=3-not-d=3 framing and the hierarchical-validity correction).
+
 **Critical caveat the agent surfaced**: the popular-science numbers (30, 70, 240) are themselves rounded to two significant figures. Literature values have wider error bars:
 - Galactic year: **220-250 My** (range, not point value)
 - Vertical oscillation: **52-74 My**
 - Mass extinction periodicity: **26-32 My** (Raup-Sepkoski 26; some authors 30-35; **Bailer-Jones 2011 finds no significant signal** at all)
 
 Matching ratios to two-digit numbers like 8, 7/3, 5/3 with that level of measurement uncertainty is **post-hoc curve-fitting against measurement noise**. Any small-integer ratio with denominator ≤10 will appear to match something within a ±15% band.
+
+**Third revision 2026-05-17 (operator-surfaced):** the row-by-row "by chance" dismissals above (especially *240 = 6 × 40 — factorization happens by chance for composite numbers*) were too quick. **Both factors are framework-anchored**, doing multiple jobs in the math layer:
+
+- **6 = C(4,2) = eigenvalue multiplicity** (gap133 spectrum [4, ±√3] with multiplicities [1, 6, 6]) **= n_eff at galactic scale** (gap47f, DERIVED via 4 Fermi geometric levels × C(4,2) reduction) **= Fermi-levels-reduction factor**. One framework number doing at least four jobs across the math layer. The 6 in `240 = 6 × 40` is not an arbitrary integer.
+- **40** is one of the nine-number anchors `{1, 3, 5, 9, 11, 13, 16, 40, 137}` from gap130.
+
+So **240 = n_eff_galactic × structural-anchor-40** is structurally interesting because *both factors are forced framework numbers*, not arbitrary integers fitting a composite. Similarly for 240/168 = 10/7: the cumulative cap 10 (from gap133's quadruple loop sequence `{2, 10, 42, 170}`) may be the same framework number as the d=10 action arena (per `docs/THE_DIMENSION_CASCADE.md` and `docs/THE_COSMOLOGICAL_ARC.md` §6.7) — in which case 10/7 is the action-arena-to-observer projection at galactic-cosmological scale.
+
+The corrected methodological reading: **what makes these matches non-trivial is that the framework's structural numbers do multiple jobs simultaneously**. The 6 appearing as eigenvalue multiplicity AND n_eff_galactic AND C(4,2)-reduction is the framework's own holographic-principle-style structure (smaller-scale objects projecting through multiple roles into larger-scale observables). The open question is not "is each factor framework-meaningful" — yes, each is — but **whether the products and ratios are derived predictions or numerical coincidences of multiply-determined factors**. That distinction requires a specific derivation showing how galactic-formation physics produces 240 kly = n_eff × 40 (or doesn't); how the action-arena-to-observer projection produces a 10/7 ratio at the specific scale where the §A3 sweep measured it (or doesn't).
+
+See `docs/THE_COSMOLOGICAL_ARC.md` §6.7 for the holographic-principle reading of the framework's dimension cascade that this §A3 evidence informs, and `docs/OPEN_THREADS.md` #22 (galactic-formation emergence) and #25 (d=10 action arena and quantum determinism) for the specific derivation threads filed.
 
 **The single suggestive ratio match** — 70/30 ≈ (4/3)³ at 1.56% off — was initially framed (yesterday) as "having a theoretical mechanism in three nested d=2 carrier amplifications." **REVISED 2026-05-17 after vigorous re-check**: this framing was imprecise. Reading `gap_d2_propagation.py:67` shows the 4/3 is explicitly:
 
