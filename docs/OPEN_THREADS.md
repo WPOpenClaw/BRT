@@ -2441,6 +2441,33 @@ Both depend on specific counting conventions; both happen to land on 17. The *st
 
 The triple-pivot framing remains load-bearing at the *scale* level regardless of the integer arithmetic: observation + genesis + recycling all landing at the narrow-octave band is structural at the scale-pattern level, because the narrow band's *existence* (and its position at the chemistry-relevant Wien-peak energy) is what the cosmological-evolution + observer-detection chain has to derive. The specific integer sum becomes a secondary question once the scale pattern is anchored.
 
+**Bands are observer-engineering containers, not natural physical units** (operator-clarified 2026-05-18). A further sharpening of the convention-dependence point: the "radio band" wasn't invented by anyone. It was *discovered* as a region of the EM spectrum where electromagnetic radiation propagates with certain shared characteristics, and then **humans developed many different technologies at many different specific frequencies within it**. Marconi (1895 first wireless transmission; 1901 transatlantic; Nobel 1909) used **long-wave** frequencies (~150-300 kHz, what we now call LF/MF) specifically because they reflect off the ionosphere and diffract around Earth's curvature. He did not invent "radio"; he invented **wireless telegraphy at long-wave frequencies**. Each subsequent technology landed at a different sub-band:
+
+- **Hertz** (1887): demonstration apparatus at ~50 MHz (modern UHF range)
+- **Marconi long-wave wireless**: ~150-300 kHz (LF/MF)
+- **AM broadcast**: 535-1605 kHz (MF)
+- **Shortwave (international broadcast)**: 1.7-30 MHz (HF)
+- **FM broadcast**: 88-108 MHz (VHF)
+- **TV broadcast**: 54-700 MHz (VHF + UHF)
+- **WiFi**: 2.4 GHz and 5 GHz (microwave classification, but called WiFi in engineering)
+- **Cellular networks**: 700-2600 MHz across multiple bands
+- **Microwave ovens**: single frequency at 2.45 GHz
+- **Radar**: S-band, X-band, K-band subdivisions
+- **Satellite communications**: C, Ku, Ka bands
+
+The operator's TV-remote example is the cleanest anchor: **a TV remote uses ~940 nm IR — a tiny single-wavelength slice of the IR band, not "all IR."** The "IR band" is a container; the TV-remote use case occupies one specific wavelength within it. Similarly fiber-optic communications occupy ~1310 nm and ~1550 nm (different wavelengths in the same IR band); thermal imaging occupies ~8-14 μm (yet another IR sub-band); CO₂ lasers operate at 10.6 μm.
+
+**The band width therefore reflects engineering-exploitation density, not just natural physics.** The 7-orders-of-magnitude radio band is wide because humans have spent ~130 years building radio-engineering technology at many different specific frequencies for many different specific applications. The "band classification" is a retrospective category drawn around an accumulated cluster of related-physics use cases. The IEEE/ITU boundary-drawing is observer-engineering choice both in *where the boundaries land* and in *how densely each band has been populated*.
+
+**But — and this is the structural point that survives the sharpening** — the *scale pattern* (palindromic, visible-as-single-octave pivot, gamma open-up, radio open-down) remains structural at the underlying-physics level, not the engineering-density level. The reasons:
+
+- **Visible band's narrowness is FORCED by physics, not by lack of engineering use cases.** Visible is densely populated with technology (TVs, computer displays, optical lasers, microscopes, eyes, biological detection chains, chlorophyll absorption, etc.) yet remains a single octave wide because the *physical* band (between chlorophyll's ~430 nm and ~660 nm absorption peaks; bounded by the Sun's Wien peak; constrained by chemistry-relevant photon energies) IS narrow. Engineering didn't widen it; physics fixed it.
+- **Gamma's open-ended-up reflects physics** (no upper bound on photon energy from accessible cosmological / astrophysical sources within current observational reach), not engineering choice.
+- **Radio's open-ended-down reflects physics** (continuous spectrum extends toward DC), not engineering choice.
+- **The palindromic shape** therefore reflects how the physics distributes between the bounded-physics narrow centre (visible) and the open-ended outer extremes — a property of the cosmological-evolution + observer-detection chain, not a property of how IEEE/ITU drew band boundaries.
+
+So the sharpening narrows where the convention-dependence lives (boundary-drawing AND use-case-density both observer-engineering) while strengthening where the structural claim lives (the *physical* narrow centre at visible, the open-ended outer extremes, the palindromic distribution between them). The triple-pivot derivation chain in step 6 above is what would close this — *deriving* visible-band narrowness from chemistry/cosmology, not just noting it empirically.
+
 **Six derivation pieces summary for this thread:**
 
 The derivation chain above (steps 1-5) plus the recycling/observation/genesis triple-pivot point (step 6 below) is the complete derivation list this thread asks for:
