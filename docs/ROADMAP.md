@@ -318,7 +318,7 @@ It is intentionally modular so contributors can pick up any component.
 - [x] **All four PMNS sub-percent** (gap121-122, 44 tests total, avg 0.44%)
 - [x] **Σm_ν = 0.062 eV, Δm²₂₁ = Σ²/52** (gap204, 35/35 PASS, 0.08%, normal ordering)
 - [ ] Radiative correction mechanism for residuals
-- [ ] Derive l=2n ansatz from first principles (the dual-137 Block parameter in `gap56`, where n = SM particle count = 17 and l = 2n = 34; distinct from `gap162`'s fermion-block-index l = 2^d = 16 which IS derived from d² = 2^d at d=4)
+- [x] ~~**Derive l=2n ansatz from first principles**~~ **SUPERSEDED for the headline α derivation** (drift fix, operator-surfaced 2026-05-18). The l=2n ansatz in `gap56` is for a *structural uniqueness side exercise* (proving the dual-137 identity `C(n,2)+1 = Block(2n)−1` has a unique non-trivial solution n=17 *given* the l=2n form), NOT a free parameter in the headline 1/α derivation. gap172 derives 1/α = 137 + 9/250 to 6 ppb with zero free parameters and zero dependence on the l=2n ansatz; the framework's zero-free-parameters claim is intact via that path. gap56's specific ansatz remains as a structural refinement (the gap56 docstring still tags it "motivated but not derived"), but its closure is not load-bearing for the framework's headline derivation. Distinct from `gap162`'s fermion-block-index l = 2^d = 16 (n=8) which IS directly derived from d² = 2^d at d=4 — different l, different n, different physical meaning per gap56 docstring §"NOTE".
 
 # 13. Self-Feeding Universe --- DONE (March 2026)
 
