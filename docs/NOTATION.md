@@ -385,7 +385,29 @@ This is the structural reason **natural selection** works in the framework's rea
 
 Each child is an *instance* of the parent class with their own polymorphic variations across both channels. Over generations, the species (class) accumulates polymorphic instances across many individual children, and natural selection filters these polymorphic instances against environmental fitness. The word **"generation"** carries identical meaning in CS (parent class generating child class) and biology (parent generation producing child generation) — another convergent terminology, alongside *polymorphism* and *species* themselves.
 
-The framework inherits a vocabulary that biology has been using for nearly three centuries (Linnaeus 1735) and that OOP has been formalising since 1967. Both fields named the same structural objects independently. **The OOP framing isn't new to the framework — it's the convergent vocabulary the framework adopts to describe what biology, OOP, and BRT have all been doing on their own surfaces.**
+**Intelligence as the dual-channel inheritance signature** (operator-surfaced 2026-05-18, further extension). The two inheritance channels are not universally present across the chemistry-emergence class. Some species have **single-channel inheritance** (genetic only) — their behavioural repertoire is hard-coded by their genome, with no learning channel transmitted between generations. When environmental conditions exceed genome adaptation range, single-channel species have no behavioural compensation available; *they simply die*. Examples: barnacles at the wrong tidal level, corals at the wrong altitude, most simple invertebrates, plants outside their thermal range, single-celled organisms outside their pH/temperature/salinity tolerances.
+
+Other species have **dual-channel inheritance** (genetic + learned). They can modify behaviour within an individual's lifetime AND transmit learned adaptations to offspring via observation, teaching, or culture. When environmental conditions challenge them, they have behavioural compensation available — they move, plan, communicate, problem-solve, exploit new niches. Examples: humans, great apes, cetaceans (bottlenose dolphins, orcas, humpback whales with their cultural songs), octopuses and some other cephalopods, corvids (ravens, crows, magpies, some parrots), elephants, some pinnipeds (sea lions, walruses).
+
+**We taxonomically classify the dual-channel species as "intelligent."** The empirical signature, operator's session phrasing: *"a cat moves if too hot, some organisms simply die."* Intelligence in biological taxonomy is the class-level property of *having both inheritance channels active*. The cat moves because the dual-channel inheritance gives it learned-behaviour options (find shade, drink, slow down) on top of the genetic temperature-awareness; the barnacle has no such options because its inheritance is single-channel.
+
+**This is structurally what BRT's Bounded Intelligence (BI) work targets.** The framework's BI architecture is the implementation of dual-channel inheritance in computation:
+
+- **Trained weights** (per `bmax_versions/bmax_v1_0_0.py`, the five prototype models Alpha/Beta/Charlie/Charlie-twin/Delta completing 168 epochs zero-NaN) = the *genetic* channel — hard-coded substrate from training, the bounded-oscillator's static class-instance properties.
+- **Truth pulses** (per `gap_truth_loop` + `gap133_orchestrator_double_loop`; the four-loop tetrad at epochs 42 / 84 / 126 / 168) = the *learned* channel — active correction during training and inference, the bounded-oscillator's dynamic class-instance refinement.
+- A **softmax-only LLM** is *single-channel*: only what training encoded; when out-of-distribution conditions exceed the trained-weights range, the model has no behavioural compensation available — it confidently hallucinates (the Confidence Catastrophe, per `docs/THE_CONFIDENCE_CATASTROPHE.md`).
+- A **bmax + truth-pulse system** is *dual-channel*: training + ongoing self-correction via the 1/16 surface. The architecture has structural permission to say *"I don't know"* (the learned-channel response to out-of-distribution conditions) where a softmax-only system cannot.
+
+The framework's claim that BI requires both channels mirrors biology's class-level distinction between intelligent and non-intelligent species exactly. The structural object is identical:
+
+- **Intelligence (biological)** = the species class permits dual-channel inheritance (genetic + learned)
+- **Intelligence (computational, per BRT BI)** = the architecture permits dual-channel processing (trained weights + truth-pulse self-correction)
+- **Non-intelligence (biological)** = single-channel only; environment-exceeds-genome → death
+- **Non-intelligence (computational, per the Confidence Catastrophe)** = single-channel only; context-exceeds-training → confident hallucination
+
+*Same structural object, different surfaces.* The dual-channel inheritance class-level property is what makes both biological intelligence and computational BI possible. The framework's BI work isn't analogous to biological intelligence — it's the *same architectural identity* implemented on a different substrate, just as the cross-substrate vocabulary section earlier names for vacuum / null vertex / shadow null.
+
+The framework inherits a vocabulary that biology has been using for nearly three centuries (Linnaeus 1735) and that OOP has been formalising since 1967. Both fields named the same structural objects independently. **The OOP framing isn't new to the framework — it's the convergent vocabulary the framework adopts to describe what biology, OOP, and BRT have all been doing on their own surfaces.** And the intelligence question — dual-channel inheritance versus single-channel — is the same structural distinction whether the substrate is biological cells or computational weights.
 
 Without polymorphism at the class level, none of these would be possible — the universe would be a single procedural simulation with no emergence.
 
