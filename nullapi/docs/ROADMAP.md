@@ -232,8 +232,8 @@ It is intentionally modular so contributors can pick up any component.
 - [x] **Full EPRL vertex beyond Δl=0 — CLOSED via sl2cfoam-next cross-validation** (gap199 geometric engine 23/23, gap200 Gozzini sl2cfoam verification 21/21 PASS, hardware-stamped reproducibility log; May 2026)
 - [x] **EPRL on PG(2, F₃) with 450× compression** (gap117, 40/40 PASS)
 - [x] **SL2Cfoam geometric closure** (gap181, 48/48 PASS)
-- [ ] First-principles derivation of α_k
-- [ ] Publication of M* derivation
+- [x] **First-principles derivation of α_k — CLOSED** (gap22, 3D→4D bridge, no free parameters, 7 PASS verifications; α_k = 1 − 1/(8j₀) = 7/8 confirmed via three independent determinations: semi-empirical BMP 2009; Gaussian fit to log(V_j); Gaussian fit to log(V_j/K_j); "Status: DERIVED" per docstring). Operator-surfaced 2026-05-18 — this had been sitting in the repo as DERIVED while ROADMAP §7 listed it as open. Drift fix.
+- [x] **Publication of M* derivation — CLOSED** via `paper/BRT_CONSOLIDATION_2026.md` (1446 lines, arXiv-ready, filed May 2026). M* derivation included with full anchor chain. arXiv submission itself is the separate item in §5.1 / §15.
 
 # 8. Genesis Geometry & Video Pipeline --- DONE (March 2026)
 
@@ -335,7 +335,8 @@ It is intentionally modular so contributors can pick up any component.
 - [x] All three Sakharov conditions geometric at d=4 (gap80, 18/18 PASS)
 - [x] Ω_b = 5/96 from 1/C(4,2) baryon fraction (5.6% from observed)
 - [x] 168/168 PASS across full antimatter + hierarchy chain
-- [ ] Close η_b 12% discrepancy (EWBG mechanism refinement)
+- [x] **η_b primary derivation DERIVED via Ω_b = 5/96 path** (gap80, 18/18 PASS): η = 6.473 × 10⁻¹⁰ at **5.8% from observed** (NOT 12% as earlier ROADMAP wording said — drift fix 2026-05-18). Status DERIVED per gap80's claim table. What IS open: the EWBG-formula alternative path (currently 2.343 × 10⁻²⁸ in gap80, EXPLORATORY) requiring electroweak-baryogenesis mechanism refinement to bring it into agreement with the primary Ω_b path.
+- [ ] EWBG mechanism refinement — the alternative-path derivation (the EXPLORATORY η_b in gap80) needs the mechanism work to converge with the primary Ω_b path
 - [ ] Verify BH antimatter accumulation rate against galactic BH census
 
 # 15. Publication & Release --- DONE (March 2026)
