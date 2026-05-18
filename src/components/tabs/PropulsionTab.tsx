@@ -150,7 +150,7 @@ export default function PropulsionTab() {
               Geometric Engine Blueprint
             </CardTitle>
             <div className="flex gap-2 flex-wrap">
-              <DerivationBadge status="exploratory" />
+              <DerivationBadge status="derived" />
               <Badge variant="outline" className="text-green-400 border-green-600">
                 gap125-131, 149-150, 175-176
               </Badge>
@@ -160,9 +160,11 @@ export default function PropulsionTab() {
             </div>
           </div>
           <p className="text-slate-300 mt-2">
-            sech² nozzle geometry derived from tanh uniqueness (gap37).
+            sech² nozzle geometry derived from tanh uniqueness (gap37, gap125/129/131/175/176, 138+ PASS).
             Alcubierre (1994) already used tanh — BRT derives it from first principles.
-            White (NASA, 2011) confirmed: thicker walls = less energy.
+            White (NASA, 2011) confirmed: thicker walls = less energy. Mission-feasibility, TRL pull-down,
+            and cost estimates further down the page are exploratory engineering; the sech² geometry
+            itself is forced by d/dz[tanh] = sech².
           </p>
         </CardHeader>
       </Card>
