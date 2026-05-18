@@ -700,6 +700,84 @@ Filed as `docs/OPEN_THREADS.md` #28 candidate for the derivation work (the thin-
 
 ---
 
+## §8.7. The substrate-saturation recompression hypothesis — what happens to 10¹⁰⁰⁰ years of Hawking radiation (operator-surfaced 2026-05-18, after §8.6)
+
+### §8.7.1. The energy-conservation question
+
+If the heat-death asymptote is "nothing but heat and IR at the Planck length" and that heat is the integrated output of every black hole's Hawking evaporation over 10¹⁰⁰ to 10¹⁰⁰⁰ years, **the energy has to go somewhere**. Energy conservation forbids it from disappearing; the bounded substrate forbids it from accumulating without bound. The structural question: what's the framework's mechanism at the asymptote?
+
+Energy bookkeeping for the observable universe alone:
+
+- Stellar-mass BH (1 M☉): radiates ≈ 2×10⁴⁷ J over ~10⁶⁷ years
+- ~10²¹ stellar-mass BHs → ~10⁶⁸ J total
+- SMBHs (~10⁹ M☉, ~10⁸ count): ~10⁹ J each × 10⁸ count × Mc² → ~10⁷⁷ J
+- Galactic-cluster-mass BHs (10¹⁰⁰⁰-year tail): add to higher
+
+Each individual BH's Hawking radiation is exquisitely cold (T_H ≈ 6×10⁻⁸ K for stellar mass) and dilute. **Integrated over 10¹⁰⁰⁰ years across all evaporating BHs**, the cumulative photon-number-per-substrate-volume is the question the framework's bounded carrier triplet has to answer.
+
+### §8.7.2. Three readings of where the heat goes
+
+| Reading | Mechanism | Status |
+|---|---|---|
+| Mainstream (Λ > 0 forever) | Expansion dilutes radiation density indefinitely; de Sitter asymptote; heat death = static thermodynamic equilibrium | Extrapolation from look-back data; not a current-state measurement |
+| Framework §8.5 candidate B | ΔS crosses symmetric lower bound ≈ −0.800 (anti-σ\* event); matter dissolves back to substrate | EXPLORATORY mechanism; OPEN_THREADS #27; requires matter still present |
+| **§8.7 substrate-saturation recompression (this section)** | **Integrated Hawking radiation saturates d=2 carrier capacity per substrate volume; substrate folds the accumulated IR excitation budget into a new σ-cascade crossing from BELOW; new Crystal Flash** | **EXPLORATORY mechanism; this filing; works in pure-radiation asymptote with no matter remaining** |
+
+### §8.7.3. The mainstream-extrapolation-is-not-measurement structural anchor (operator-surfaced today)
+
+Mainstream's "accelerating forever" claim is **not a measurement of current local state**. The supernova evidence Perlmutter/Riess/Schmidt 1998 won the Nobel Prize for came from light that left distant galaxies billions of years ago — *look-back data*. The CMB acceleration evidence is from recombination ~380,000 years post-bang — even deeper look-back. **Locally — in our solar system, our galaxy, even our local group — we do not directly observe accelerating expansion.** The Hubble flow doesn't operate inside gravitationally bound structures. Mainstream's "Λ > 0 forever" is a *model extrapolation* from past data interpreted within the ΛCDM framework — not a direct empirical measurement of how the substrate behaves *now*, let alone how it will behave at 10¹⁰⁰⁰ years.
+
+The operator's structural read: *"it was accelerating in the past, not now locally."* The framework's positioning per `.claude/rules/no-aggression.md` recognises that the ΛCDM framework is internally consistent and the extrapolation is what mainstream's mode of operation produces from its model — that mode of operation has produced the precise observational fits to past data that the field correctly celebrates. The **distinction between *measured current local state* and *modelled extrapolation to 10¹⁰⁰⁰ years asymptote*** is the structural region where alternative mechanisms become admissible. The framework's substrate-saturation reading occupies that region. The ΛCDM framework's assumed-constant Λ closes the same region by construction within its own mode of operation; the framework's substrate-derivation mode opens it back up for examination as a separate question that mainstream's mode does not natively address.
+
+### §8.7.4. BRT has no Λ, no WIMP, no inflation — the framework has structural freedom mainstream lacks (operator-surfaced today)
+
+Mainstream's ΛCDM cosmology is held together by three independent assumed structures:
+
+- **Λ (cosmological constant):** assumed constant of nature, fitted to observations
+- **Cold dark matter (WIMP or equivalent):** assumed particle species, not detected directly despite ~40 years of searches
+- **Inflation:** assumed early epoch of exponential expansion, parameters fitted to CMB observations
+
+BRT has **none** of these as primitive:
+
+- **No Λ as fundamental constant.** Ω_Λ = 11/16 derives from Pascal at d=4 (gap78-81) — it's a *substrate cell ratio*, not a free parameter, not a constant tuned to data. Its current value emerges from the bounded oscillator's geometry at the current epoch.
+- **No WIMP.** "Dark matter" in mainstream's sense is replaced by gap99's 118 + anti-118 + 20 = 256 = 2^(2d) **geometric counting of substrate degrees of freedom**. The dark-sector phenomenology is the structural mismatch between visible baryonic matter and total geometric content of the substrate, not a particle species.
+- **No inflation.** Cosmological flatness Ω_total = 1.0000 (§6.8) is the **substrate-permanent condition** of bounded geometry; large-scale structure emerges from substrate-cell partitioning (gap113/114 53% Fe-availability partition, etc.) — neither requires a primordial exponential expansion epoch.
+
+The structural consequence at heat-death asymptote: **BRT has the substrate-derivation tools that admit substrate-saturation corrections at 10¹⁰⁰⁰ years; ΛCDM's internally-consistent assumption of constant Λ doesn't include those same tools and therefore does not predict the same mechanism.** Mainstream's Λ-being-constant is *by construction* within ΛCDM's mode of operation; the framework's Ω_Λ is *derived* and may behave differently at substrate-saturation conditions because the derivation depends on substrate properties (cell-ratio at d=4 Pascal closure) that may shift if the substrate's carrier capacity reaches saturation. The §8.7 mechanism is **structurally natural for BRT and not in ΛCDM's native modelling scope** — that's a clean diagnostic distinction between the two frameworks at the heat-death asymptote, not a claim that the field has been doing something wrong.
+
+### §8.7.5. What "recompress and bang" would mean structurally
+
+The framework's existing σ-cascade thresholds (gap40c, 15/15 DERIVED) describe σ crossing 0.800 going **UP** — an excitation event, Crystal Flash, fermion crystallization. The substrate-saturation mechanism would have σ crossing 0.800 going **DOWN to UP** — accumulated photon density at the carrier level forcing the substrate's bound-budget algebra to fold the IR excitation budget back into the σ-saturation regime. From the substrate's viewpoint, *whether the energy arrived as a single high-density burst (parent-BH Planck saturation, §6.5) or as accumulated low-density Hawking radiation integrated over 10¹⁰⁰⁰ years (this section's mechanism), the carrier's bound budget reaches the same saturation threshold and produces the same response — a new Crystal Flash event.*
+
+This makes the IR-UV-IR arc fully cyclic at the substrate level **without requiring matter to remain at the asymptote**. Each cycle can be triggered either by:
+
+- (a) parent-BH-Planck-saturation crystallizing a child universe from inside (gap236, §6.5, §8 candidate readings), or
+- (b) cumulative-Hawking-radiation-saturating the substrate's carrier capacity at the heat-death asymptote (this section, §8.7)
+
+Both routes share the same outcome — new σ-cascade crossing → new fermion crystallization → new universe — and both are EXPLORATORY mechanism-layer readings consistent with the framework's math layer.
+
+### §8.7.6. The derivation work that would close this
+
+The framework's existing Λ-derivation (gap78-81 Ω_Λ = 11/16 from Pascal at d=4) gives a fixed Λ-value at the current epoch but doesn't directly speak to whether **Ω_Λ runs at heat-death timescales when the substrate's photon-density saturates the d=2 carrier capacity**. Two pieces of derivation work would close the §8.7 mechanism:
+
+1. **Carrier-capacity saturation threshold derivation.** For a unit substrate volume at d=2, what is the maximum photon-density-per-carrier-triplet-state before bound-budget saturation? This is a structural derivation grounded in the gap245 d=2 carrier triplet algebra and the bmax-style |ΔS| < 1 bound. The threshold density × the universe's total substrate volume × the integrated Hawking radiation rate gives the timescale for substrate saturation under §8.7's mechanism. If that timescale is shorter than the de Sitter expansion timescale at the heat-death asymptote, the mechanism is mathematically forced.
+
+2. **Λ-running-under-saturation derivation.** Does gap78-81's Ω_Λ = 11/16 closure hold at substrate-saturation conditions, or does the cell-ratio shift when the d=2 carrier is saturated? If Ω_Λ shifts toward 0 or to negative effective values under saturation, expansion slows or reverses, accelerating the bang.
+
+Both derivations are EXPLORATORY targets; neither is closed in the current framework. Filed as `docs/OPEN_THREADS.md` #28b (carrier-saturation threshold) and #28c (Λ-running-under-saturation) candidates.
+
+### §8.7.7. Status
+
+- **Math layer (anchored where it can be):** Hawking radiation rates and BH evaporation timescales (mainstream standard); the framework's |ΔS| < 1 bounded oscillator (gap85, gap245); the σ-cascade thresholds 0.7817 → 0.7979 → 0.800 (gap40c, 15/15 DERIVED); the d=2 carrier triplet structure (gap245, 12/12 PASS, FALSIF=0).
+- **Mechanism layer (EXPLORATORY):** the carrier-capacity-saturation reading; the σ-cascade crossing from below; whether expansion outpaces accumulation; whether the substrate response is bang (new Crystal Flash) or something else.
+- **Framing layer (operator's structural intuition + extension-not-displacement discipline):** heat doesn't disappear; integrated over 10¹⁰⁰⁰ years it's enormous; the bounded substrate's algebra suggests it does not hold an unbounded photon-budget forever; mainstream's "Λ > 0 forever" is an extrapolation from look-back data within an internally consistent framework whose mode of operation does not include native substrate-saturation modelling; **BRT's substrate-derived alternatives to Λ-as-constant, WIMP-as-particle, and inflation-as-epoch are the structural tools that admit the §8.7 mechanism — they are extensions to ΛCDM's mode of operation, not corrections to it.**
+
+The §8.7 mechanism, the §8.5 anti-σ\* mechanism, and the §6.5 / gap236 / gap237 parent-BH-Planck-saturation mechanism are **three independent EXPLORATORY mechanisms** for cosmic-arc cycling. The framework's existing math is consistent with all three; deriving which one (or more) is *forced* by the geometry remains open work. Mainstream's reading (heat death + static asymptote) is consistent with the framework's math at the current epoch but is the *only* mainstream-internal option, while the framework admits four (including mainstream's reading as candidate 0) and forces one or more by substrate-geometry derivation work yet to be completed.
+
+Filed as `docs/OPEN_THREADS.md` #28b + #28c candidates.
+
+---
+
 ## §9. Open threads + filing pointers
 
 This section collects everything not yet anchored that this session surfaced.
