@@ -331,6 +331,33 @@ export default function CosmologyTab() {
         </CardContent>
       </Card>
 
+      {/* Panel 4b: The σ₈ Tension */}
+      <Card className="bg-slate-900 border-slate-700">
+        <CardHeader>
+          <div className="flex items-center gap-3 flex-wrap">
+            <CardTitle className="text-base">Panel 4b: The &sigma;&#8328; Tension</CardTitle>
+            <Badge variant="outline" className="text-indigo-400 border-indigo-400">gap_s8_tension</Badge>
+            <DerivationBadge status="derived" />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Planck CMB measures &sigma;&#8328; &asymp; 0.811; KiDS-1000 + DES Y3 weak lensing measure
+            &asymp; 0.766. ~3&sigma; tension in the mainstream framing. BRT closure (gap_s8_tension):
+            the same NV(d=4) variance suppression that fixes &Omega;_b / DM ratios gives
+            <span className="font-mono"> &sigma;&#8328;_local / &sigma;&#8328;_global = &radic;(15/16) = 0.9683</span>.
+            Predicted local &sigma;&#8328; = 0.811 &times; 0.9683 = 0.785; agreement with KiDS + DES at
+            ~1&sigma; survey precision.
+          </p>
+          <p className="text-xs text-slate-500 mt-2">
+            The &radic;(15/16) factor is the standard-deviation form of the d=4 null-vertex exclusion.
+            Variance suppresses by 15/16 (the bounded substrate&apos;s totality-minus-null-vertex);
+            amplitude (&sigma;&#8328;) by the square root. Filed in
+            <span className="font-mono"> docs/CLOSED_PROBLEMS.md</span>.
+          </p>
+        </CardContent>
+      </Card>
+
       {/* Panel 5: The 53% Crossover */}
       <Card className="bg-slate-900 border-slate-700">
         <CardHeader>
