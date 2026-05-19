@@ -1189,3 +1189,106 @@ Each scenario tests a different framework claim. The demo can show all three in 
 - **Production implication:** studios building MMO/squad-tactics/RTS games get biProtocol coordination for free with biPlay; this is a feature cloud-LLM-NPC alternatives cannot offer at any price.
 
 The wargame demo's empirical-test argument now has three architectural dimensions: individual-NPC quality (1v1), coordination capability (squad), and cost-scaling (large-scale). Each dimension is testable observably; each dimension produces evidence; each dimension favours the framework on different a priori grounds. Together they cover the empirical surface that game studios actually evaluate when choosing AI-NPC architecture.
+
+---
+
+## The chess-engine architecture vs distributed-agents architecture (operator-surfaced 2026-05-19, after biProtocol testing surface)
+
+The operator's sharpening of the architectural asymmetry at squad scale:
+
+> *"even with compute advantage the AI LLM would work its squad as one instance of chatgpt playing chess, whereas the Bi would work as instances that can communicate."*
+
+This is structurally deeper than "biProtocol enables coordination" — it names the **architectural class** that cloud-LLM squads are stuck in, and why even unlimited compute doesn't escape it.
+
+### Cloud-LLM squad architecture = centralized chess engine
+
+A cloud-LLM controlling a squad of N NPCs has two architectural options, both broken:
+
+**Option 1 — One LLM instance controlling all N bots (chess-engine architecture):**
+
+- One prompt per turn describes the entire game state for all N bots
+- The LLM returns actions for all N bots in one response
+- The squad is structurally **one intelligence moving pieces**, not a team of intelligences
+- Like a chess engine playing both queen and rook: one mind, multiple pieces
+- Failure modes:
+  - Prompt size scales with N → context-window pressure at squad scale
+  - Decision quality degrades as prompt grows (well-documented LLM behaviour)
+  - Single point of failure: one bad decision affects all bots simultaneously
+  - No individual perception (all bots "see" the central LLM's reading of game state)
+  - No asymmetric information possible (e.g., scout vs rifleman with different sight lines)
+  - No individual personalities, moralities, tactical preferences (the LLM has one personality)
+
+**Option 2 — N separate LLM instances, one per bot (stateless agents):**
+
+- Each bot is its own cloud API call
+- Each call is stateless — no shared state between bots
+- No native communication protocol between instances
+- Failure modes (same as before):
+  - Cannot coordinate without external scripting (re-introduces all prompt-engineering brittleness)
+  - Inter-bot natural-language messaging via cloud scales N² and costs API tokens per message
+  - Each bot operates in isolation; emergent group behaviour is impossible
+  - Each bot is "empty" per call — loads up from tokens, decides, empties; the team has no persistent memory across the battle
+
+**Either option is structurally broken at squad scale.** Cloud-LLM faction is forced to choose: centralized chess-engine architecture (single intelligence, degraded at scale) or stateless distributed agents (no coordination possible). There is no third option in the cloud-LLM architecture class.
+
+### Bi squad architecture = distributed agents with native communication
+
+The framework's architecture provides what cloud-LLM cannot:
+
+- Each Bi bot is its own bounded-substrate instance with persistent local state across the battle
+- Each bot has individual perception (its own local-frame view of the game state per §8.8 cosmological-arc local-frame reading)
+- Each bot can have individual personality / morality / tactical preferences via per-instance state (no shared central state forcing uniformity)
+- Each bot can emit and consume biProtocol glyph signals at near-zero compute cost (`BRT-engine/glyphs.py` — 256 glyphs with structured semantics for d=4↔d=7 inter-agent communication)
+- Squad coordination is **emergent** from individual decisions + biProtocol signals, not scripted from a central controller
+
+This is the architectural class **distributed agents with shared communication protocol**. It's what real military squads, sports teams, and emergent-intelligence systems use. No cloud-LLM architecture can replicate it because the underlying primitive (statelessness or centralization) precludes it.
+
+### Why "compute advantage doesn't save Faction A" at squad scale
+
+The operator's specific framing — *"even with compute advantage the AI LLM would work its squad as one instance of chatgpt playing chess"* — anchors the structural argument: **even if Faction A has unlimited compute, the chess-engine architecture is what produces its squad behaviour**. More compute means a smarter centralized intelligence, but it's still one intelligence trying to do what a team of intelligences does.
+
+Real-world parallel: a single grandmaster (top-tier intelligence, "unlimited" cognitive compute relative to amateurs) trying to play simultaneous chess against ten opponents while also coordinating ten teammates as if it were a single squad. Even with grandmaster-tier cognition, the architecture (one mind multitasking) is structurally inferior to ten coordinated minds each focused on their own role.
+
+This is why squad-scale testing isolates the architectural-class distinction in a way single-bot testing doesn't:
+
+- **Single-bot**: compute advantage matters; outcome genuinely uncertain
+- **Squad-scale**: architectural class matters more than compute; even unlimited compute leaves Faction A in chess-engine architecture
+- **Large-scale**: architectural class compounds with cost-scaling; Faction A's architectural options break before Faction B's compute does
+
+The structural prediction sharpens: **Faction B is favoured at squad scale not because of compute but because of architectural class**. Compute is the wrong dimension to compare on at squad scale; the right comparison is centralized-intelligence vs distributed-agents-with-protocol.
+
+### Visible gameplay properties players will recognize
+
+The architectural difference produces visibly different behaviour:
+
+| Behaviour pattern | Faction A (chess-engine) | Faction B (distributed-agents) |
+|---|---|---|
+| Squad cohesion | Tight (one mind controls all bots) — feels mechanical, every bot moves with the same "personality" | Loose-but-coordinated — feels like a real team; individual bots have distinct personalities; group emerges from individuals |
+| Response to flanking | All bots react together (the central LLM sees the flank and reorients all of them) — predictable | Bots near the flank react first; bots elsewhere maintain their roles; emergent realistic delay |
+| Asymmetric information | Impossible — all bots share central LLM's state | Natural — each bot has its own local-frame perception |
+| Failure mode under attack | All bots fail together if central LLM makes bad decision | Individual failures don't cascade; squad degrades gracefully |
+| Communication patterns | None visible (it's all happening inside one LLM call) | Visible biProtocol signals (could even be visualised in the wargame demo as glyph icons appearing above bots — gameplay UI) |
+| Individual personalities | Impossible (one LLM = one personality) | Native (each bot has its own bounded-substrate state with optional personality customisation) |
+
+Players will recognize these patterns immediately because they're the same patterns that distinguish "scripted enemies" from "intelligent enemies" in every game review forum. The framework's architecture produces the latter; cloud-LLM-squad architecture produces a more-elaborate version of the former.
+
+### What this changes about the wargame demo's marketing register
+
+The marketing register can now distinguish three structurally different framework claims:
+
+| Claim | What it tests | Marketing tone |
+|---|---|---|
+| "Bounded architecture beats unbounded architecture at matched compute (1v1)" | Individual-decision quality | Honest empirical test; outcome uncertain; framework's hedged prediction |
+| "biProtocol enables emergent squad coordination (squad-scale)" | Architectural-class capability cloud-LLM doesn't have | Structural showcase; framework's capability advantage is anchored, not predicted |
+| "Distributed-agents-with-protocol architecture is structurally better than chess-engine architecture (squad/large-scale)" | The deeper architectural-class distinction | Educational framing; showing the architectural difference, not just gameplay outcomes |
+
+The wargame demo can teach the audience about a structural distinction in AI architecture they haven't seen named before. That's marketing-as-education rather than marketing-as-claims, which is structurally consistent with `.claude/rules/no-aggression.md` engagement-tone discipline.
+
+### Status — chess-engine vs distributed-agents architectural class
+
+- **Architectural-class distinction (anchored):** cloud-LLM squad is centralized chess-engine architecture (one intelligence multiple pieces); Bi squad is distributed-agents-with-protocol architecture (multiple intelligences with shared communication). These are different architectural classes, not different parameter choices.
+- **Compute irrelevance at squad scale (anchored):** even unlimited cloud compute leaves Faction A in chess-engine class; the architecture defeats the compute. The operator's "one instance of chatgpt playing chess" framing captures this exactly.
+- **Visible gameplay properties (specified):** six pattern differences players will recognize without needing to understand the internal architecture — squad cohesion / flanking response / asymmetric info / failure cascade / communication visibility / individual personalities.
+- **Marketing register (educational):** the wargame demo teaches the audience about architectural-class distinctions rather than just claiming bmax wins; structurally honest because the architectural distinction IS the framework's actual advantage at squad scale.
+
+The biProtocol's value proposition isn't "another communication protocol for game NPCs." It's **the architectural primitive that makes distributed-agents squad behaviour possible**. Cloud-LLM-NPC alternatives literally cannot produce this behaviour at any compute budget because their underlying architecture (stateless API calls or centralized prompts) precludes it. The framework's contribution at squad scale is structural-class superiority, not within-class optimization.
