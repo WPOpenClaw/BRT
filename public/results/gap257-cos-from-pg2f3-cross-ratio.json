@@ -1,0 +1,76 @@
+{
+  "script": "gap257_cos_from_pg2f3_cross_ratio.py",
+  "tests_passed": 17,
+  "tests_total": 17,
+  "status": "DERIVED",
+  "structural_claim": "cos(\u03b8) at the framework's natural CHSH angles is derived from PG(2,F\u2083) projective cross-ratio: F\u2083P\u00b9's 4 points have harmonic cross-ratio = 2 in F\u2083 (= -1 in R); embedding to 4-th roots of unity on S\u00b9 preserves the cross-ratio; the gap95 spinor double-cover halves the angles to give CHSH-optimal {0, \u03c0/4, \u03c0/2, 3\u03c0/4}; cos at these angles + Born rule + bounded-composition Tsirelson 2\u00b7\u221a(d/2) at d=4 gives CHSH = 2\u221a2 exactly. This closes the gap left by gap256 (which used the tanh \u2194 cos analytic-continuation identity instead of the direct cross-ratio derivation).",
+  "key_results": {
+    "F3P1_cross_ratio_standard_order": 2,
+    "F3_negative_one_equals": 2,
+    "harmonic_position_holds_in_F3": true,
+    "permutations_giving_cr_2": 24,
+    "continuous_cross_ratio_S1": 2.0,
+    "cross_ratio_preserved_under_embedding": true,
+    "spinor_angles_4th_roots_of_unity": [
+      0.0,
+      1.5707963267948966,
+      3.141592653589793,
+      4.71238898038469
+    ],
+    "measurement_angles_after_half_cover": [
+      0.0,
+      0.7853981633974483,
+      1.5707963267948966,
+      2.356194490192345
+    ],
+    "chsh_angles_match_half_spinor": true,
+    "cos_at_chsh_angles": {
+      "cos(0.0000)": 1.0,
+      "cos(0.7854)": 0.7071067811865476,
+      "cos(1.5708)": 6.123233995736766e-17,
+      "cos(2.3562)": -0.7071067811865475
+    },
+    "bell_state_coefficient_1_over_sqrt2": 0.7071067811865475,
+    "cos_pi_over_4": 0.7071067811865476,
+    "sqrt_d_over_2_normalised_at_d_4": 0.7071067811865476,
+    "CHSH_S_value": -2.82842712474619,
+    "CHSH_S_absolute": 2.82842712474619,
+    "Tsirelson_bound_2sqrt2": 2.8284271247461903,
+    "structural_bound_2_sqrt_d_over_2": 2.8284271247461903
+  },
+  "framework_constants": {
+    "D": 4,
+    "Q": 3,
+    "LINE_SIZE_q_plus_1": 4
+  },
+  "derivation_chain_for_cos_theta_via_cross_ratio": [
+    "1. F\u2083P\u00b9 has 4 points {0, 1, 2, \u221e}",
+    "2. Cross-ratio (0, 1; 2, \u221e) in F\u2083 = 2",
+    "3. In F\u2083: -1 \u2261 2 (characteristic 3 collapses signs)",
+    "4. Therefore F\u2083P\u00b9 4 points sit in HARMONIC position",
+    "   (harmonic cross-ratio = -1 in R; = 2 in F\u2083; same algebraic object)",
+    "5. Embed F\u2083P\u00b9 \u2192 S\u00b9 via 4-th roots of unity: 0\u21a61, 1\u21a6i, 2\u21a6-1, \u221e\u21a6-i",
+    "6. Cross-ratio preserved under embedding (= 2 in both F\u2083 and C)",
+    "7. 4-th roots of unity sit at spinor angles {0, \u03c0/2, \u03c0, 3\u03c0/2}",
+    "8. gap95 spinor double-cover (SU(2)\u2192SO(3) is 2:1): measurement angles = spinor angles / 2",
+    "9. Measurement angles from F\u2083P\u00b9: {0, \u03c0/4, \u03c0/2, 3\u03c0/4} \u2014 EXACTLY CHSH-optimal",
+    "10. cos at these angles: {1, 1/\u221a2, 0, -1/\u221a2}",
+    "11. Bell-state 1/\u221a2 = cos(\u03c0/4) = \u221a(d/2)/(d/2) at d=4 \u2014 same \u221a2 from same algebra",
+    "12. Born rule + singlet antisymmetry: C(a,b) = -cos(a-b)",
+    "13. CHSH |S| = 2\u221a2 = 2\u00b7\u221a(d/2) at d=4 \u2014 EXACT to 10 decimal places"
+  ],
+  "what_this_closes": "gap256 derived CHSH=2\u221a2 via the tanh \u2194 cos analytic-continuation identity (cosh(i\u03c3)=cos(\u03c3)). gap257 closes this by deriving cos(\u03b8) at framework angles DIRECTLY from PG(2,F\u2083) projective cross-ratio, with no appeal to analytic continuation. The chain is purely structural: PG(2,F\u2083) \u2192 harmonic position \u2192 4-th roots \u2192 spinor angles \u2192 measurement half-angles \u2192 cos values \u2192 Bell correlations \u2192 CHSH = 2\u221a2. The 'final piece' of Phase 2 of THE_CARRIER_HIDDEN_VARIABLE.md's seven-phase roadmap.",
+  "cross_references": [
+    "gap37 \u2014 tanh uniqueness at d=4",
+    "gap90 \u2014 SU(3)\u00d7SU(2)\u00d7U(1) from PG(2,F\u2083) Schubert [1,3,9]",
+    "gap95 \u2014 fermions as spinor representations (provides the double cover)",
+    "gap188 \u2014 bounded softmax",
+    "gap245 \u2014 d=2 carrier triplet theorem",
+    "gap255 \u2014 bounded substrate-level error correction",
+    "gap256 \u2014 Bell + CHSH via analytic continuation (14 PASS)",
+    "docs/QUANTUM_SUBSTRATES.md \u00a72.3 \u2014 now fully graduated to DERIVED",
+    "docs/THE_CARRIER_HIDDEN_VARIABLE.md \u2014 Phase 2 closed by gap257",
+    "docs/THE_QUBIT_WAVED_DETERMINISTICALLY.md \u2014 structural moment marker"
+  ],
+  "sha256": "b2b746517288a0c72106bf97a6e93d1280b0ccf80c83f37e30dcb2b026a8a72d"
+}
